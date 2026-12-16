@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `n8n-io/n8n` — 26 default patterns, 0 followed patterns, 181 file(s) materialized.
+Mirror of `n8n-io/n8n` — 26 default patterns, 0 followed patterns, 183 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `n8n-io/n8n` — 26 default patterns, 0 followed patterns, 181 file(s)
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 181 |
+| Files         | 183 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -193,53 +193,55 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 132 | ✓ | [`packages/@n8n/ai-utilities/AGENTS.md`](packages/@n8n/ai-utilities/AGENTS.md) |
 | 133 | ✓ | [`packages/@n8n/ai-workflow-builder.ee/AGENTS.md`](packages/@n8n/ai-workflow-builder.ee/AGENTS.md) |
 | 134 | ✓ | [`packages/@n8n/ai-workflow-builder.ee/CLAUDE.md`](packages/@n8n/ai-workflow-builder.ee/CLAUDE.md) |
-| 135 | ✓ | [`packages/@n8n/cli/skills/n8n-cli/SKILL.md`](packages/@n8n/cli/skills/n8n-cli/SKILL.md) |
-| 136 | ✓ | [`packages/@n8n/db/AGENTS.md`](packages/@n8n/db/AGENTS.md) |
-| 137 | ✓ | [`packages/@n8n/engine/AGENTS.md`](packages/@n8n/engine/AGENTS.md) |
-| 138 | ✓ | [`packages/@n8n/instance-ai/CLAUDE.md`](packages/@n8n/instance-ai/CLAUDE.md) |
-| 139 | ✓ | [`packages/@n8n/instance-ai/skills/agent-builder/SKILL.md`](packages/@n8n/instance-ai/skills/agent-builder/SKILL.md) |
-| 140 | ✓ | [`packages/@n8n/instance-ai/skills/app-builder/SKILL.md`](packages/@n8n/instance-ai/skills/app-builder/SKILL.md) |
-| 141 | ✓ | [`packages/@n8n/instance-ai/skills/data-table-manager/SKILL.md`](packages/@n8n/instance-ai/skills/data-table-manager/SKILL.md) |
-| 142 | ✓ | [`packages/@n8n/instance-ai/skills/debugging-executions/SKILL.md`](packages/@n8n/instance-ai/skills/debugging-executions/SKILL.md) |
-| 143 | ✓ | [`packages/@n8n/instance-ai/skills/instance-awareness/SKILL.md`](packages/@n8n/instance-ai/skills/instance-awareness/SKILL.md) |
-| 144 | ✓ | [`packages/@n8n/instance-ai/skills/intent-recognition/SKILL.md`](packages/@n8n/instance-ai/skills/intent-recognition/SKILL.md) |
-| 145 | ✓ | [`packages/@n8n/instance-ai/skills/n8n-docs-assistant/SKILL.md`](packages/@n8n/instance-ai/skills/n8n-docs-assistant/SKILL.md) |
-| 146 | ✓ | [`packages/@n8n/instance-ai/skills/suggest-automations/SKILL.md`](packages/@n8n/instance-ai/skills/suggest-automations/SKILL.md) |
-| 147 | ✓ | [`packages/@n8n/instance-ai/skills/v3-migration/SKILL.md`](packages/@n8n/instance-ai/skills/v3-migration/SKILL.md) |
-| 148 | ✓ | [`packages/@n8n/instance-ai/skills/workflow-builder/SKILL.md`](packages/@n8n/instance-ai/skills/workflow-builder/SKILL.md) |
-| 149 | ✓ | [`packages/@n8n/node-cli/src/template/templates/shared/default/AGENTS.md`](packages/@n8n/node-cli/src/template/templates/shared/default/AGENTS.md) |
-| 150 | ✓ | [`packages/@n8n/node-cli/src/template/templates/shared/default/CLAUDE.md`](packages/@n8n/node-cli/src/template/templates/shared/default/CLAUDE.md) |
-| 151 | ✓ | [`packages/@n8n/nodes-langchain/AGENTS.md`](packages/@n8n/nodes-langchain/AGENTS.md) |
-| 152 | ✓ | [`packages/@n8n/workflow-sdk/AGENTS.md`](packages/@n8n/workflow-sdk/AGENTS.md) |
-| 153 | ✓ | [`packages/@n8n/workflow-sdk/CLAUDE.md`](packages/@n8n/workflow-sdk/CLAUDE.md) |
-| 154 | ✓ | [`packages/cli/src/modules/agents/AGENTS.md`](packages/cli/src/modules/agents/AGENTS.md) |
-| 155 | ✓ | [`packages/cli/src/modules/instance-ai/AGENTS.md`](packages/cli/src/modules/instance-ai/AGENTS.md) |
-| 156 | ✓ | [`packages/cli/src/modules/knowledge/AGENTS.md`](packages/cli/src/modules/knowledge/AGENTS.md) |
-| 157 | ✓ | [`packages/cli/src/modules/n8n-packages/CLAUDE.md`](packages/cli/src/modules/n8n-packages/CLAUDE.md) |
-| 158 | ✓ | [`packages/cli/src/modules/skills/AGENTS.md`](packages/cli/src/modules/skills/AGENTS.md) |
-| 159 | ✓ | [`packages/frontend/@n8n/design-system/AGENTS.md`](packages/frontend/@n8n/design-system/AGENTS.md) |
-| 160 | ✓ | [`packages/frontend/@n8n/design-system/CLAUDE.md`](packages/frontend/@n8n/design-system/CLAUDE.md) |
-| 161 | ✓ | [`packages/frontend/AGENTS.md`](packages/frontend/AGENTS.md) |
-| 162 | ✓ | [`packages/frontend/CLAUDE.md`](packages/frontend/CLAUDE.md) |
-| 163 | ✓ | [`packages/frontend/editor-ui/src/app/stores/workflowDocument/AGENTS.md`](packages/frontend/editor-ui/src/app/stores/workflowDocument/AGENTS.md) |
-| 164 | ✓ | [`packages/frontend/editor-ui/src/app/stores/workflowDocument/CLAUDE.md`](packages/frontend/editor-ui/src/app/stores/workflowDocument/CLAUDE.md) |
-| 165 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/cold-email/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/cold-email/SKILL.md) |
-| 166 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/humanizer/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/humanizer/SKILL.md) |
-| 167 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/research/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/research/SKILL.md) |
-| 168 | ✓ | [`packages/frontend/editor-ui/src/features/agents/AGENTS.md`](packages/frontend/editor-ui/src/features/agents/AGENTS.md) |
-| 169 | ✓ | [`packages/frontend/editor-ui/src/features/agents/CLAUDE.md`](packages/frontend/editor-ui/src/features/agents/CLAUDE.md) |
-| 170 | ✓ | [`packages/modules/AGENTS.md`](packages/modules/AGENTS.md) |
-| 171 | ✓ | [`packages/modules/CLAUDE.md`](packages/modules/CLAUDE.md) |
-| 172 | ✓ | [`packages/modules/mcp-servers/backend/src/AGENTS.md`](packages/modules/mcp-servers/backend/src/AGENTS.md) |
-| 173 | ✓ | [`packages/nodes-base/AGENTS.md`](packages/nodes-base/AGENTS.md) |
-| 174 | ✓ | [`packages/nodes-base/CLAUDE.md`](packages/nodes-base/CLAUDE.md) |
-| 175 | ✓ | [`packages/quality/AGENTS.md`](packages/quality/AGENTS.md) |
-| 176 | ✓ | [`packages/quality/environments/AGENTS.md`](packages/quality/environments/AGENTS.md) |
-| 177 | ✓ | [`packages/quality/policy/AGENTS.md`](packages/quality/policy/AGENTS.md) |
-| 178 | ✓ | [`packages/quality/testing/janitor/CLAUDE.md`](packages/quality/testing/janitor/CLAUDE.md) |
-| 179 | ✓ | [`packages/quality/testing/playwright/AGENTS.md`](packages/quality/testing/playwright/AGENTS.md) |
-| 180 | ✓ | [`packages/quality/testing/playwright/CLAUDE.md`](packages/quality/testing/playwright/CLAUDE.md) |
-| 181 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md) |
+| 135 | ✓ | [`packages/@n8n/api-types/AGENTS.md`](packages/@n8n/api-types/AGENTS.md) |
+| 136 | ✓ | [`packages/@n8n/cli/skills/n8n-cli/SKILL.md`](packages/@n8n/cli/skills/n8n-cli/SKILL.md) |
+| 137 | ✓ | [`packages/@n8n/db/AGENTS.md`](packages/@n8n/db/AGENTS.md) |
+| 138 | ✓ | [`packages/@n8n/engine/AGENTS.md`](packages/@n8n/engine/AGENTS.md) |
+| 139 | ✓ | [`packages/@n8n/engine/GLOSSARY.md`](packages/@n8n/engine/GLOSSARY.md) |
+| 140 | ✓ | [`packages/@n8n/instance-ai/CLAUDE.md`](packages/@n8n/instance-ai/CLAUDE.md) |
+| 141 | ✓ | [`packages/@n8n/instance-ai/skills/agent-builder/SKILL.md`](packages/@n8n/instance-ai/skills/agent-builder/SKILL.md) |
+| 142 | ✓ | [`packages/@n8n/instance-ai/skills/app-builder/SKILL.md`](packages/@n8n/instance-ai/skills/app-builder/SKILL.md) |
+| 143 | ✓ | [`packages/@n8n/instance-ai/skills/data-table-manager/SKILL.md`](packages/@n8n/instance-ai/skills/data-table-manager/SKILL.md) |
+| 144 | ✓ | [`packages/@n8n/instance-ai/skills/debugging-executions/SKILL.md`](packages/@n8n/instance-ai/skills/debugging-executions/SKILL.md) |
+| 145 | ✓ | [`packages/@n8n/instance-ai/skills/instance-awareness/SKILL.md`](packages/@n8n/instance-ai/skills/instance-awareness/SKILL.md) |
+| 146 | ✓ | [`packages/@n8n/instance-ai/skills/intent-recognition/SKILL.md`](packages/@n8n/instance-ai/skills/intent-recognition/SKILL.md) |
+| 147 | ✓ | [`packages/@n8n/instance-ai/skills/n8n-docs-assistant/SKILL.md`](packages/@n8n/instance-ai/skills/n8n-docs-assistant/SKILL.md) |
+| 148 | ✓ | [`packages/@n8n/instance-ai/skills/suggest-automations/SKILL.md`](packages/@n8n/instance-ai/skills/suggest-automations/SKILL.md) |
+| 149 | ✓ | [`packages/@n8n/instance-ai/skills/v3-migration/SKILL.md`](packages/@n8n/instance-ai/skills/v3-migration/SKILL.md) |
+| 150 | ✓ | [`packages/@n8n/instance-ai/skills/workflow-builder/SKILL.md`](packages/@n8n/instance-ai/skills/workflow-builder/SKILL.md) |
+| 151 | ✓ | [`packages/@n8n/node-cli/src/template/templates/shared/default/AGENTS.md`](packages/@n8n/node-cli/src/template/templates/shared/default/AGENTS.md) |
+| 152 | ✓ | [`packages/@n8n/node-cli/src/template/templates/shared/default/CLAUDE.md`](packages/@n8n/node-cli/src/template/templates/shared/default/CLAUDE.md) |
+| 153 | ✓ | [`packages/@n8n/nodes-langchain/AGENTS.md`](packages/@n8n/nodes-langchain/AGENTS.md) |
+| 154 | ✓ | [`packages/@n8n/workflow-sdk/AGENTS.md`](packages/@n8n/workflow-sdk/AGENTS.md) |
+| 155 | ✓ | [`packages/@n8n/workflow-sdk/CLAUDE.md`](packages/@n8n/workflow-sdk/CLAUDE.md) |
+| 156 | ✓ | [`packages/cli/src/modules/agents/AGENTS.md`](packages/cli/src/modules/agents/AGENTS.md) |
+| 157 | ✓ | [`packages/cli/src/modules/instance-ai/AGENTS.md`](packages/cli/src/modules/instance-ai/AGENTS.md) |
+| 158 | ✓ | [`packages/cli/src/modules/knowledge/AGENTS.md`](packages/cli/src/modules/knowledge/AGENTS.md) |
+| 159 | ✓ | [`packages/cli/src/modules/n8n-packages/CLAUDE.md`](packages/cli/src/modules/n8n-packages/CLAUDE.md) |
+| 160 | ✓ | [`packages/cli/src/modules/skills/AGENTS.md`](packages/cli/src/modules/skills/AGENTS.md) |
+| 161 | ✓ | [`packages/frontend/@n8n/design-system/AGENTS.md`](packages/frontend/@n8n/design-system/AGENTS.md) |
+| 162 | ✓ | [`packages/frontend/@n8n/design-system/CLAUDE.md`](packages/frontend/@n8n/design-system/CLAUDE.md) |
+| 163 | ✓ | [`packages/frontend/AGENTS.md`](packages/frontend/AGENTS.md) |
+| 164 | ✓ | [`packages/frontend/CLAUDE.md`](packages/frontend/CLAUDE.md) |
+| 165 | ✓ | [`packages/frontend/editor-ui/src/app/stores/workflowDocument/AGENTS.md`](packages/frontend/editor-ui/src/app/stores/workflowDocument/AGENTS.md) |
+| 166 | ✓ | [`packages/frontend/editor-ui/src/app/stores/workflowDocument/CLAUDE.md`](packages/frontend/editor-ui/src/app/stores/workflowDocument/CLAUDE.md) |
+| 167 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/cold-email/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/cold-email/SKILL.md) |
+| 168 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/humanizer/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/humanizer/SKILL.md) |
+| 169 | ✓ | [`packages/frontend/editor-ui/src/experiments/recommendedSkills/content/research/SKILL.md`](packages/frontend/editor-ui/src/experiments/recommendedSkills/content/research/SKILL.md) |
+| 170 | ✓ | [`packages/frontend/editor-ui/src/features/agents/AGENTS.md`](packages/frontend/editor-ui/src/features/agents/AGENTS.md) |
+| 171 | ✓ | [`packages/frontend/editor-ui/src/features/agents/CLAUDE.md`](packages/frontend/editor-ui/src/features/agents/CLAUDE.md) |
+| 172 | ✓ | [`packages/modules/AGENTS.md`](packages/modules/AGENTS.md) |
+| 173 | ✓ | [`packages/modules/CLAUDE.md`](packages/modules/CLAUDE.md) |
+| 174 | ✓ | [`packages/modules/mcp-servers/backend/src/AGENTS.md`](packages/modules/mcp-servers/backend/src/AGENTS.md) |
+| 175 | ✓ | [`packages/nodes-base/AGENTS.md`](packages/nodes-base/AGENTS.md) |
+| 176 | ✓ | [`packages/nodes-base/CLAUDE.md`](packages/nodes-base/CLAUDE.md) |
+| 177 | ✓ | [`packages/quality/AGENTS.md`](packages/quality/AGENTS.md) |
+| 178 | ✓ | [`packages/quality/environments/AGENTS.md`](packages/quality/environments/AGENTS.md) |
+| 179 | ✓ | [`packages/quality/policy/AGENTS.md`](packages/quality/policy/AGENTS.md) |
+| 180 | ✓ | [`packages/quality/testing/janitor/CLAUDE.md`](packages/quality/testing/janitor/CLAUDE.md) |
+| 181 | ✓ | [`packages/quality/testing/playwright/AGENTS.md`](packages/quality/testing/playwright/AGENTS.md) |
+| 182 | ✓ | [`packages/quality/testing/playwright/CLAUDE.md`](packages/quality/testing/playwright/CLAUDE.md) |
+| 183 | ✓ | [`packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md`](packages/quality/testing/playwright/tests/infrastructure/benchmarks/AGENTS.md) |
 
 ---
 

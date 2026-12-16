@@ -1,0 +1,1 @@
+cache/repos/github.com/pingdotgg@t3code/.repos/alchemy/.claude/skills/write-docs/../../../.agents/skills/write-docs/SKILL.md

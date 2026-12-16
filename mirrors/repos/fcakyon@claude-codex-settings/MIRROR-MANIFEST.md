@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed patterns, 155 file(s) materialized.
+Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed patterns, 158 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `fcakyon/claude-codex-settings` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 155 |
+| Files         | 158 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -203,17 +203,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 142 | ✓ | [`plugins/supabase-skills/skills/supabase-js/SKILL.md`](plugins/supabase-skills/skills/supabase-js/SKILL.md) |
 | 143 | ✓ | [`plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md`](plugins/supabase-skills/skills/supabase-postgres-best-practices/SKILL.md) |
 | 144 | ✓ | [`plugins/supabase-skills/skills/supabase/SKILL.md`](plugins/supabase-skills/skills/supabase/SKILL.md) |
-| 145 | ✓ | [`plugins/swift-skills/skills/macos-release/SKILL.md`](plugins/swift-skills/skills/macos-release/SKILL.md) |
-| 146 | ✓ | [`plugins/swift-skills/skills/swiftui-audit/SKILL.md`](plugins/swift-skills/skills/swiftui-audit/SKILL.md) |
-| 147 | ✓ | [`plugins/swift-skills/skills/swiftui-best-practices/SKILL.md`](plugins/swift-skills/skills/swiftui-best-practices/SKILL.md) |
-| 148 | ✓ | [`plugins/tavily-tools/skills/setup/SKILL.md`](plugins/tavily-tools/skills/setup/SKILL.md) |
-| 149 | ✓ | [`plugins/tavily-tools/skills/tavily-usage/SKILL.md`](plugins/tavily-tools/skills/tavily-usage/SKILL.md) |
-| 150 | ✓ | [`plugins/test-audit/skills/test-audit/SKILL.md`](plugins/test-audit/skills/test-audit/SKILL.md) |
-| 151 | ✓ | [`plugins/typescript-skills/skills/typescript-best-practices/SKILL.md`](plugins/typescript-skills/skills/typescript-best-practices/SKILL.md) |
-| 152 | ✓ | [`plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md`](plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md) |
-| 153 | ✓ | [`plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md`](plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md) |
-| 154 | ✓ | [`plugins/ultralytics-dev/skills/yolo-training/SKILL.md`](plugins/ultralytics-dev/skills/yolo-training/SKILL.md) |
-| 155 | ✓ | [`plugins/zendriver/skills/zendriver/SKILL.md`](plugins/zendriver/skills/zendriver/SKILL.md) |
+| 145 | ✓ | [`plugins/swift-skills/skills/macos-app-patterns/SKILL.md`](plugins/swift-skills/skills/macos-app-patterns/SKILL.md) |
+| 146 | ✓ | [`plugins/swift-skills/skills/macos-release/SKILL.md`](plugins/swift-skills/skills/macos-release/SKILL.md) |
+| 147 | ✓ | [`plugins/swift-skills/skills/swift-concurrency/SKILL.md`](plugins/swift-skills/skills/swift-concurrency/SKILL.md) |
+| 148 | ✓ | [`plugins/swift-skills/skills/swift-testing/SKILL.md`](plugins/swift-skills/skills/swift-testing/SKILL.md) |
+| 149 | ✓ | [`plugins/swift-skills/skills/swiftui-audit/SKILL.md`](plugins/swift-skills/skills/swiftui-audit/SKILL.md) |
+| 150 | ✓ | [`plugins/swift-skills/skills/swiftui-best-practices/SKILL.md`](plugins/swift-skills/skills/swiftui-best-practices/SKILL.md) |
+| 151 | ✓ | [`plugins/tavily-tools/skills/setup/SKILL.md`](plugins/tavily-tools/skills/setup/SKILL.md) |
+| 152 | ✓ | [`plugins/tavily-tools/skills/tavily-usage/SKILL.md`](plugins/tavily-tools/skills/tavily-usage/SKILL.md) |
+| 153 | ✓ | [`plugins/test-audit/skills/test-audit/SKILL.md`](plugins/test-audit/skills/test-audit/SKILL.md) |
+| 154 | ✓ | [`plugins/typescript-skills/skills/typescript-best-practices/SKILL.md`](plugins/typescript-skills/skills/typescript-best-practices/SKILL.md) |
+| 155 | ✓ | [`plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md`](plugins/ultralytics-branding/skills/ultralytics-branding/SKILL.md) |
+| 156 | ✓ | [`plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md`](plugins/ultralytics-dev/skills/ultralytics-platform/SKILL.md) |
+| 157 | ✓ | [`plugins/ultralytics-dev/skills/yolo-training/SKILL.md`](plugins/ultralytics-dev/skills/yolo-training/SKILL.md) |
+| 158 | ✓ | [`plugins/zendriver/skills/zendriver/SKILL.md`](plugins/zendriver/skills/zendriver/SKILL.md) |
 
 ---
 

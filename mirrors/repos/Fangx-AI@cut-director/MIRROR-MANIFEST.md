@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Fangx-AI/cut-director` — 26 default patterns, 3 followed patterns, 5 file(s) materialized.
+Mirror of `Fangx-AI/cut-director` — 26 default patterns, 12 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Fangx-AI/cut-director` — 26 default patterns, 3 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 3 |
-| Files         | 5 |
+| Followed pats | 12 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,9 +51,18 @@ Mirror of `Fangx-AI/cut-director` — 26 default patterns, 3 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `references/batch.md`
+- `references/cover-copy.md`
 - `references/cut.md`
 - `references/subtitles.md`
 - `references/subtitle-styles.md`
+- `references/directing.md`
+- `references/effects.md`
+- `references/whiteboard-motion.md`
+- `references/schemas.md`
+- `references/review.md`
+- `references/execution.md`
+- `references/sources.md`
 
 ## File Index
 
@@ -63,9 +72,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
 | 2 | ✓ | [`SKILL.md`](SKILL.md) |
-| 3 | → | [`references/cut.md`](references/cut.md) |
-| 4 | → | [`references/subtitle-styles.md`](references/subtitle-styles.md) |
-| 5 | → | [`references/subtitles.md`](references/subtitles.md) |
+| 3 | → | [`references/batch.md`](references/batch.md) |
+| 4 | → | [`references/cover-copy.md`](references/cover-copy.md) |
+| 5 | → | [`references/cut.md`](references/cut.md) |
+| 6 | → | [`references/directing.md`](references/directing.md) |
+| 7 | → | [`references/effects.md`](references/effects.md) |
+| 8 | → | [`references/execution.md`](references/execution.md) |
+| 9 | → | [`references/review.md`](references/review.md) |
+| 10 | → | [`references/schemas.md`](references/schemas.md) |
+| 11 | → | [`references/sources.md`](references/sources.md) |
+| 12 | → | [`references/subtitle-styles.md`](references/subtitle-styles.md) |
+| 13 | → | [`references/subtitles.md`](references/subtitles.md) |
+| 14 | → | [`references/whiteboard-motion.md`](references/whiteboard-motion.md) |
 
 ---
 

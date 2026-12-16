@@ -309,6 +309,14 @@ until the target route/state is independently proven.
 
 ### 4. Capture And Inspect Rendered Evidence
 
+Use the [blind perceptual review workflow](references/blind-perceptual-critic.md)
+as the primary craft check. Capture populated routes and overlays with
+[visual_review_packet.mjs](scripts/visual_review_packet.mjs), give an isolated
+reviewer the blind brief and PNGs, and require a passing
+[visual_review_gate.mjs](scripts/visual_review_gate.mjs) result before delivery.
+Verify matrix captures with the original `--spec` and a verdict that binds every
+full viewport and zone crop.
+
 Capture the whole visible composition before zooming into the defect, then the
 affected component, relevant responsive widths, and lower sections. Open every
 screenshot with an image viewer and record what you saw; an uninspected file is
@@ -337,6 +345,9 @@ so fixed overlays or over-broad `inert`/`aria-hidden` isolation cannot silently 
 For a promised continuous same-map overview-to-detail interaction, load
 [Continuous zoomable maps](references/journey-and-page-contracts.md#continuous-zoomable-maps)
 and exercise intermediate disclosure, reversal and the affected return paths.
+
+For a map or decision workbench with a frozen `craft.json`, run the
+[canvas craft audit](references/canvas-craft-audit.md) against the delivered browser entry.
 
 Load [references/history-derived-checklist.md](references/history-derived-checklist.md)
 for the core visual/responsive defect catalog and standards-backed checks,
@@ -753,6 +764,11 @@ Otherwise report **partial** or **blocked**. Never ask the user to perform a
 check the available agent tools can perform.
 
 ## Bundled Resources
+
+- [Review contract](scripts/visual_review_contract.mjs) and [zone probe](scripts/visual_review_zones.mjs) — shared evidence bindings and browser-side crop discovery.
+- scripts/canvas_craft_audit.mjs — action-driven craft audit for maps and workbenches.
+  See the [CLI reference](references/canvas-craft-audit.md) and
+  [example contract](assets/canvas-craft.example.json).
 
 - scripts/visual_layout_audit.mjs — Playwright-powered mechanical viewport,
   layout, and media-state sweep with screenshots and JSON evidence.

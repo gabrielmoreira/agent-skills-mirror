@@ -153,6 +153,34 @@ command identity and never saves a domain grant.
 An unavailable engine, invalid reply, 30-second timeout, or more than 32 pending checks
 denies the affected request. Without `--policy-socket`, misses stay denied.
 
+#### Review individual HTTP requests
+
+Add `--review-requests --ignore-proxy-env` to the strict policy socket command.
+Only a parsed HTTP request can be approved. A CONNECT miss by itself is denied.
+Explicit denials still win. On an eligible miss the proxy holds one request
+before upstream DNS, dialing, or credential substitution. Static allows retain
+their usual behavior. Direct transport is required. Opaque tunnels, upgrades,
+trailers, ambiguous paths, unsupported methods, and bodies over 16 MiB cannot
+escalate. The shared buffer budget limits concurrency. Body reads time out
+after 30 seconds.
+
+The JSON line adds `protocol` and a `transaction` with `method`, `body_bytes`,
+`target_sha256`, `headers_sha256`, and `body_sha256`. The lower-case hex hashes
+cover the original path with query, parsed header fields, and untransformed body.
+Header fields are sorted by lower-case name with values in received order. Each
+name and value is prefixed by its byte length as a big-endian u64. The engine
+can recognize known inputs but cannot inspect their contents. Treat hashes as
+sensitive. Return the JSON string `"allow_once"` and close this stream to approve
+only that request. A boolean, malformed answer, timeout or disconnect denies it.
+
+For HTTPS misses, enable `network.mitm` and supply `--mitm-ca-certificate`
+and `--mitm-ca-key`. Only the public certificate belongs in the client's trust
+store. CONNECT starts a local TLS handshake. The proxy allows up to 32 pending
+review handshakes, each with a 10-second deadline. This deadline does not
+apply to established tunnels. Every inner request gets a fresh
+decision with `protocol: "https_connect"`, including repeats on the same tunnel.
+Without interception only plain HTTP misses can be reviewed.
+
 ### Run under a supervisor
 
 For a host supervisor, `--http-addr 127.0.0.1:0` and `--socks-addr 127.0.0.1:0`
@@ -392,3 +420,22 @@ combine body bindings in one action to avoid ambiguous transformation order.
 All native buffering stages share eight request slots, with a five-second bounded
 wait. Each lease follows the prepared body until consumed or dropped; the 16 MiB
 body cap bounds retained memory even when upstream connections are slow.
+
+### Controller lifetime on Linux
+
+With `--strict --policy-socket PATH --policy-session`, omit `--config`. The first
+stream receives a four-byte big-endian length and at most 1 MiB of JSON
+`[strict_policy_json_string, managed_review_domains]`. Managed review selectors
+travel separately because ordinary JSON cannot grant or override them. The
+controller holds the stream open. The proxy watches it during startup and while
+serving requests. EOF, a read error or unexpected data cancels startup or stops
+the running proxy and its tunnels. There is no heartbeat. If the controller hangs
+or another process keeps its end open after a crash, statically allowed traffic
+can continue.
+
+The proxy can exit during a stalled readiness write. Use a fresh private directory
+for each launch and clean up any remaining files after the process exits.
+Further connections must have the same controller PID and add
+`protocol` (`http`, `https_connect`, or `socks5_tcp`) to the question.
+Use a new socket and process for each session. The server must authenticate
+the expected child before sending the policy or handling any questions.

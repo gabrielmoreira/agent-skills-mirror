@@ -19,8 +19,8 @@ A flag-gated skill exists only while its flag is on.
   repository (Kortix hosts it, or GitHub), or as versions on its config volume.
 - A **session** is one unit of agent work: one sandbox and one Git branch,
   `$KORTIX_BRANCH_NAME`. Sessions run in parallel and share no sandbox.
-- An **agent** is one block under `agents:` in `kortix.yaml`: prompt, model,
-  permission rules, and the things it may use.
+- An **agent** is one block under `agents:` in `kortix.yaml` or
+  `agents/<name>.yaml`: prompt, model, permission rules, and the things it may use.
 - Every session starts from the current config. A change reaches other sessions only when it is saved: a new config version, or a merged CR.
 - `/workspace` starts empty: Kortix checks out the repository there only when
   your agent's environment declares a clone in `repos` (your prompt then names
@@ -59,7 +59,7 @@ Explicit download formats and other file outputs use `kortix-drives`; do not sub
 `kortix.yaml` and the files it names (prompts, skills, tools, commands, extensions, triggers) change only with `kortix config`, on every workspace. Never clone, branch or `git push` for config.
 1. `kortix config pull <dir>`: a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
 2. `kortix config push <dir> -m "<imperative summary>"`, then do what it prints. `Saved version vc_…`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
-   Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Tell the user the reason in one line, and who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
+   Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Config/agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Tell the user the reason in one line, and who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
    Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it. `kortix config restore <version>` only when the user asks.
 </config>
 <change-requests>
@@ -69,7 +69,7 @@ A change request (CR) is the only way to the default branch. Do every step:
 1. Sync: `git fetch origin && git rebase origin/main` (`main` or the default branch `kortix workspaces info` names). Resolve conflicts now.
 2. Commit small, working commits. Run `kortix validate` after a `kortix.yaml` change. Keep big files out of Git (`<machine>`).
 3. Push: `git push origin HEAD`. Rejected because the remote branch moved? `git fetch origin && git push --force-with-lease origin HEAD`. Force only your own session branch.
-4. Open: `kortix cr open --title "<imperative summary>" --description "<what, why, how you tested, risks>"` (head: `$KORTIX_BRANCH_NAME`).
+4. Open: `kortix cr open --title "<imperative summary>" --description "<what, why, how you tested, risks>"` (head: `$KORTIX_BRANCH_NAME`), plus Review's `--summary` (one sentence), `--changed` and `--checked` (one line each, up to 8) and `--preview-url`; when the person must decide, add choices: `--option "<label>"` (up to 3) and `--recommend <n>`.
    On `422 CR_HEAD_NOT_AHEAD`, your push did not land. On `422 MANIFEST_INVALID`, fix the kortix.yaml issues it lists.
    On `409 MERGE_CONFLICT`, merge the base branch into yours and resolve the files it lists. After each fix: push, open again.
    `Updated CR #<n>` instead of `Opened`: your open request from this branch took the new title and commits. It is still one request.
@@ -110,7 +110,7 @@ Use it for Kortix cloud state and the config (`<config>`). Use `git` and the fil
 | Task | Command |
 | --- | --- |
 | What every session does, talk to one | `kortix sessions status`, `sessions log <id>` (read-only), `sessions chat <id> --prompt "…"`; your token reads every session it may message; parent and root markers: `references/session-model.md` |
-| Post to and read your chat with a person (flag `kortix_bot`) | `kortix board post "…" [--file <path>]`, `kortix board history [--search …]`, `kortix board suggest "…" --detail "…"` (a task the person can start), `kortix board remind "…" --in 30m` (a reminder in this chat): `references/agent-chat.md` |
+| Post to and read your chat with a person (flag `kortix_bot`) | `kortix board post "…" [--file <path>]`, `kortix board history [--search …] [--thread <root_id>]`, `kortix board suggest "…" --detail "…"` (a task the person can start), `kortix board remind "…" --in 30m` (a reminder in this chat): `references/agent-chat.md` |
 | Hand a task to another agent | The `agent` tool (default `session: "separate"`: its own session). From a session a person started it runs in the background: the report arrives later as a message. Deeper, one call waits up to 30 min. A follow-up goes to the same agent: `send_message` to its name, or `agent` with its `task_id` or name; a new agent only for separate parallel work. Not `sessions new` + `wait-for` |
 | Tell another session something; a team's task list | `send_message` (`list_agents` lists who you can reach), `task_create`/`task_list`/`task_update` (flag `agent_teams`; a teammate starts with `agent({ name, team: true })`, its role is for its session only); from a shell `kortix sessions message <to> "…"`, `sessions reachable`, `sessions inbound <id> accept\|hold\|refuse`, `kortix tasks ls\|add\|claim\|done` |
 | Change requests, the review inbox | `kortix cr ls\|show\|diff\|merge-preview\|revert`, `kortix review ls` |

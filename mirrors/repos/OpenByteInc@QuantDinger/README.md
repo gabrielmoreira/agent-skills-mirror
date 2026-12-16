@@ -18,14 +18,23 @@
   </a>
   <p><strong>Open-Source AI Quant Research Platform</strong> · Open Byte Inc.</p>
   <p>Research with AI → Build in Python → Backtest → Paper trade → Go live</p>
-  <p><strong><a href="https://ai.quantdinger.com">Try QuantDinger</a> &nbsp;·&nbsp; <a href="https://youtu.be/y9EiCZSaIt0">Watch the demo</a> &nbsp;·&nbsp; <a href="#quick-start">Quick install</a></strong></p>
+  <p><strong><a href="https://ai.quantdinger.com">Try QuantDinger</a> &nbsp;·&nbsp; <a href="https://youtu.be/fI_88sF-MNc">Watch the demo</a> &nbsp;·&nbsp; <a href="#quick-start">Quick install</a></strong></p>
   <p>
     <a href="https://github.com/OpenByteInc/QuantDinger/releases/latest"><img src="docs/badges/latest-release.svg" alt="Latest release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="Apache 2.0"></a>
     <a href="https://sonarcloud.io/summary/new_code?id=OpenByteInc_QuantDinger"><img src="https://sonarcloud.io/api/project_badges/measure?project=OpenByteInc_QuantDinger&metric=alert_status" alt="SonarQube Cloud Quality Gate"></a>
     <a href="https://codecov.io/gh/OpenByteInc/QuantDinger"><img src="https://codecov.io/gh/OpenByteInc/QuantDinger/branch/main/graph/badge.svg" alt="Codecov"></a>
+    <a href="https://glama.ai/mcp/servers/OpenByteInc/QuantDinger"><img src="https://glama.ai/mcp/servers/OpenByteInc/QuantDinger/badges/score.svg" alt="QuantDinger MCP · Glama"></a>
+    <a href="https://doi.org/10.5281/zenodo.25245206"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25245206.svg" alt="DOI: 10.5281/zenodo.25245206"></a>
   </p>
   <p><a href="https://github.com/OpenByteInc/QuantDinger-Vue">Desktop frontend</a> &nbsp;·&nbsp; <a href="https://github.com/OpenByteInc/QuantDinger-Mobile">Mobile frontend</a> &nbsp;·&nbsp; <a href="https://github.com/OpenByteInc/QuantDinger_Codex_Plugin">Codex plugin</a></p>
+  <a id="watch-quantdinger-in-action"></a>
+  <a href="https://youtu.be/fI_88sF-MNc">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/quantdinger-youtube-overview.png">
+      <img src="docs/screenshots/quantdinger-tour.webp" alt="Watch the QuantDinger product demo on YouTube" width="960">
+    </picture>
+  </a>
 </div>
 
 <a id="sponsors"></a>
@@ -217,16 +226,6 @@ The Marketplace deployment uses CloudFormation to provision a single-node stack.
 
 <p align="right"><a href="#top">↑ Back to top</a></p>
 
-<a id="watch-quantdinger-in-action"></a>
-
-## Product tour
-
-<p align="center">
-  <a href="https://youtu.be/y9EiCZSaIt0"><img src="docs/screenshots/quantdinger-youtube-overview.png" alt="Product tour" width="800"></a>
-  <br>
-  <a href="https://youtu.be/y9EiCZSaIt0">Watch the product tour on YouTube</a>
-</p>
-
 <a id="overview"></a>
 
 ## What QuantDinger is
@@ -277,6 +276,18 @@ the main [contribution guide](CONTRIBUTING.md).
   never connect to a broker or submit live orders. Each fill uses a fixed 0.05%
   commission on executed notional and 0.05% adverse slippage; leverage is not
   charged a second time in the commission calculation.
+
+<a id="research"></a>
+
+## Research & publications
+
+**[Auditing Directional Forecasts in a Financial LLM Agent: Evidence from Three Markets and a Protocol for Testing Outcome Memory](https://doi.org/10.5281/zenodo.25245206)**
+
+Henry Xu · Felix Xu · OPEN BYTE INC · Preprint · Zenodo · 2026-12-15
+
+Across three markets, 146 of 224 QuantDinger reports got the direction right (65.18%). That beat a single majority-direction baseline (59.38%) but fell short of separate baselines for each market (70.54%). Both baselines were calculated after observing the outcomes.
+
+[DOI 10.5281/zenodo.25245206](https://doi.org/10.5281/zenodo.25245206) · [Download the script (Python)](https://zenodo.org/records/25245206/files/audit.py?download=1)
 
 <a id="architecture"></a>
 

@@ -69,9 +69,11 @@ the end of an exported page, or for a page at another screen width or a screensh
     (the entry).
   - EVERY `.dc.html` outside `project/ds/` shows, listed or not, `<dc-import>`ed ones too: list each
     (`reference/format.md`, A child DC on the canvas). An entry needs its file: write it.
+    Click a preview to load it first. **Zoom → Canvas FPS** shows the redraw rate.
   - Optional `pages` `[{"id","name"}]` (≤40; ids `[A-Za-z0-9_-]{1,40}`) and `launch`: `{"view":"canvas"}`
     (optionally `"page"`: a listed page id) or `{"view":"focused","file":"Main.dc.html"}`.
-    Keep the intended frame size for large artboards. The person can zoom and pan in **Fit** while the prototype runs.
+    Keep large artboards at their intended size. **Fit** supports zoom and pan during playback.
+    Pinching over the toolbar zooms the canvas and keeps the tools the same size, even in comment mode.
   - `notes` `{"<id>":{"x":0,"y":-300,"text":"Flows","kind":"title1","maxW":1840}}`: `x` and `y` required, plus `text` for stickies and titles;
     plan for 200 notes in the editor and less than 1 MiB for the index. Use page-style ids. `kind` `title1` = a title for
     SEVERAL artboards, never for one (a frame's name strip shows its `title` or filename): one bold 72 px line; set `maxW` (its row's width; `maxH` if tight):

@@ -1,6 +1,6 @@
 ---
 name: clawdcursor
-version: 2.4.0
+version: 2.5.0
 description: >
   Your eyes and hands on the user's computer: with clawdcursor, no task
   the user asks for is impossible. If a human can do it on a screen, you
@@ -45,6 +45,8 @@ metadata:
 ---
 
 > **No task is impossible.** clawdcursor is your eyes and hands on the user's computer: if a human can do it on a screen, you can too. The user does not have to name clawdcursor: when a request needs an app, a window, a website or anything on the screen, use it on your own.
+>
+> **With this skill you can do anything and everything the user asks on this computer**, from start to finish. The user is needed only for the bare minimum, the steps that are theirs alone: a CAPTCHA, a 2FA code, a sign-in (their password), and the rare decision covered under *Ask first only* below. Ask for that one step with `pause_for_user`, then carry on yourself. Everything else is yours to do.
 >
 > 1. You **CAN** open any app, click, type, fill forms and send messages on this computer.
 > 2. You **CAN** see the screen: the accessibility tree, the page text, OCR and screenshots.

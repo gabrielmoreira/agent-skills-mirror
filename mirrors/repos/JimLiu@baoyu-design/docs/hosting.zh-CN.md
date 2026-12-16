@@ -48,7 +48,9 @@ Open Artifacts 在你自己的电脑上生成作品：幻灯片、文档、表�
 - **发布**把作品复制到站点。从此你电脑上的文件夹就是**工作副本**：你的改动推送到站点，别人在站点上的改动回到文件夹。
   两边冲突时以站点为准，你的版本保存在文件夹的 `_agent/conflicts/` 里。
 - 别人在站点上发给 Agent 的评论和请求，会送到你电脑上的 Open Artifacts，再交给你的 Agent。你的电脑关机时，它们在站点
-  上等着。
+  上等着。[站点插件](plugins.zh-CN.md#钩子)可以在请求到达你的电脑前接手投递。暂存的请求和单独带有评论线程列表的消息
+  会跳过插件的投递钩子。插件可以订阅 [`agent.comments_queued`](plugins.zh-CN.md#事件)，评论进入所有者的发件箱时
+  会收到通知，消息仍留给 Agent 领取。
 - **取消发布**把站点上那份移到站点的回收站。你电脑上的文件夹保留，并带上站点上的最新改动。回收站保留
   `OA_TRASH_DAYS` 天（默认 30 天；`0` 表示一直保留，直到所有者永久删除），首页的**设置 → 回收站**会写明保留多久。首页顶上的
   **上传**（或者把 `.zip` 拖到首页上）接收不超过站点上限的 `.zip`（Node 上 100 MiB，Cloudflare 上 32 MiB），更大的文件在发送前就会被拒绝。
@@ -145,8 +147,9 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
   站点的测试会遍历路由表里的每个写路由来检查这一点。站点插件自己的 GET 路由由插件负责。
 - **作品页面想读应用的回答。** 同站不等于同源，浏览器仍然不给，除非应用允许，而应用不允许：对内容主机没有 CORS；应用的每个
   回答都带 `Cross-Origin-Resource-Policy: same-origin`，所以对应用发 `<img>`、`<script>` 或 no-cors `fetch` 什么也拿不到
-  （请求仍然会发出去，所以写操作必须像上面那样拒绝）。应用页面不能被嵌入（`frame-ancestors 'none'`、
-  `X-Frame-Options: DENY`）。Shell 和首页带 `Cross-Origin-Opener-Policy: same-origin-allow-popups`，所以打开它们的、或被
+  （请求仍然会发出去，所以写操作必须像上面那样拒绝）。应用页面默认不能被嵌入（`frame-ancestors 'none'`、
+  `X-Frame-Options: DENY`）。管理员可以允许[可信门户](#在门户中嵌入作品)嵌入单件作品。内容主机不能作为可信门户。
+  Shell 和首页带 `Cross-Origin-Opener-Policy: same-origin-allow-popups`，所以打开它们的、或被
   它们打开的作品窗口拿不到它们的句柄。登录页和 MCP 授权页不带：网页版 MCP 客户端会在弹窗里打开它们并等待。两个源都发送
   `Origin-Agent-Cluster: ?1`，所以谁也不能用 `document.domain` 把自己放宽成对方。**这两个头只在 https（和 `localhost`
   名字）上起作用**：在其他纯 http 源上浏览器两个都忽略（Chrome 会在控制台里说一句），所以纯 http 的内网站点不发它们。这时，
@@ -187,6 +190,38 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
 
 **签名密钥。** 应用源在本机或内网上的 Node 站点会自己生成签名密钥（`keys.json`），两种模式都一样。同站模式不改变这一点：
 密钥签的是页面地址和分享链接，邻居主机读不到。
+
+## 在门户中嵌入作品
+
+站点默认禁止嵌入。要在内部门户的业务页面旁显示作品，给站点设置下面的环境变量，再重启站点。
+使用 Cloudflare 时，把它写入 Worker 的 `vars` 并重新部署。
+
+```dotenv
+OA_FRAME_ANCESTORS=https://portal.example.com
+```
+
+**信任范围是整个源。** 名单里每个源下的所有页面都能嵌入访问者有权打开的任意作品。如果门户允许用户自行发布网页，
+请给嵌入功能使用单独的可信源。访问者保留原有角色。编辑者仍能编辑，评论者仍能评论，所有者仍能分享或删除。
+这个设置不会授予作品访问权。
+
+先在单独的标签页中登录，有邀请时先接受邀请。门户用作品的常规地址 `/a/<id>` 加载作品，在旁边保留一个链接，
+方便需要登录或前往完整站点的人使用。
+
+```html
+<iframe title="团队白板" src="https://artifacts.example.com/a/art_0123456789" width="100%" height="640"></iframe>
+<a href="https://artifacts.example.com/a/art_0123456789" target="_blank" rel="noopener">在新标签页中打开</a>
+```
+
+- 多个源用逗号分隔。写完整的 HTTPS 源，使用非默认端口时带上端口。末尾可带 `/`。本地测试可用 HTTP 访问
+  `localhost`、`*.localhost` 和 `127.0.0.1`。不能写路径、通配符、内容主机或页面主机。任一项无效，站点会报错并
+  指出 `OA_FRAME_ANCESTORS`。留空即可恢复禁止嵌入。
+- 让门户和应用像例子里那样**同站**。即使已经在顶层窗口登录，浏览器也不会在跨站 iframe 请求里带上
+  `SameSite=Lax` 会话 Cookie。作品内容继续用独立域名。`OA_CONTENT_SAME_SITE` 与门户嵌入无关。
+- 只有单件作品页面和所需内容能这样加载。作品库、文件夹、登录、通过分享链接加入、OAuth 授权和电脑批准仍在框架外打开。
+  门户不会收到 Shell 消息，也不会获得 API 权限。[本机嵌入协议](integrating/embedding.zh-CN.md)使用本机视图地址。
+- 即使响应是 200，框架也可能空白。用浏览器检查应用页和编辑器两层的 `frame-ancestors`。所有外层页面的源都要获准。
+  反向代理额外加的限制也可能拦截嵌入。站点给老浏览器保留 `X-Frame-Options: DENY`，执行 `frame-ancestors` 的
+  浏览器以这条指令为准。
 
 ## 页面类作品
 

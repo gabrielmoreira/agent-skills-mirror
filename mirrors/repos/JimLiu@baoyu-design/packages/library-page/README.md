@@ -20,7 +20,7 @@ below, maps the page's `--oa-page-*` tokens onto its own design tokens, and sets
 | `@openartifactsai/library-page/library` | What a host's server needs too: the route answers' shapes (`PageArtifact`, `ArtifactList`, `OpenAnswer`, `DeleteAnswer`, `TypeTile`), the Library API answers in those shapes (`pageView`, `artifactList`, `openAnswer`, `deleteAnswer`, `typeTiles`, `thumbnailStamp`), `isNewer`, `latestOf`, the changelog parser (`parseChangelog`, `releasesBetween`, …), `fetchReleaseNotes` and `repositoryChangelogSources` (a release's CHANGELOG.md from the web), `captureRecipe`, and the settings view's routes (`SETTINGS_ROUTES`, `settingsRouteOf`, `SettingsRoute`) | neither |
 | `@openartifactsai/library-page/settings` | The settings view's logic: how model use is said (`usageRows`, `usageCsv`, `harnessDetailOf`, …), the model source form (`emptyDraft`, `draftProblem`, `saveRequestOf`, …), the model picker, "Always allow" and the limits (`alwaysAllowOf`, `limitsRequestOf`, …), and the types of connected sites (`typesSitesOf`, `siteTypeOffer`) | neither |
 | `@openartifactsai/library-page/styles` | `PAGE_CSS`, `UPDATE_CSS`, `injectStyles` | DOM only |
-| `@openartifactsai/library-page/words` | The page's words in Chinese and English (`zh`, `en`), `translator`, `fill`, `isKey`; the settings view's own (`SETTINGS_ZH`, `SETTINGS_EN`, `SettingsKey`), which `zh` and `en` include and a host's own words may spread too | neither |
+| `@openartifactsai/library-page/words` | The page's words in Simplified Chinese, English and Brazilian Portuguese (`zh`, `en`, `ptBR`), plus `translator`, `fill` and `isKey`. Each dictionary includes its settings words, also available separately as `SETTINGS_ZH`, `SETTINGS_EN` and `SETTINGS_PT_BR`, keyed by `SettingsKey`. | neither |
 
 The package ships TypeScript source (`src/`); a host bundles it. React and `react/jsx-runtime` are imported, not
 bundled in: the host's bundler decides where they come from.
@@ -31,7 +31,7 @@ bundled in: the host's bundler decides where they come from.
 import { ArtifactsPage, createPageStore, EnvProvider, StoreProvider, translator, PAGE_CSS, UPDATE_CSS, injectStyles } from '@openartifactsai/library-page';
 
 injectStyles('my-app/page.css', MY_TOKEN_CSS + PAGE_CSS + UPDATE_CSS);
-const t = translator(myLocaleLookup); // undefined: the page's own Chinese/English words
+const t = translator(myLocaleLookup); // An undefined lookup falls back to English.
 const store = createPageStore({ api, host, t });
 
 <EnvProvider env={{ t, api, sessions, updates, changelog, settings }}>

@@ -53,7 +53,10 @@ The product and the code use different words for the same things. The guides use
   changes are pushed to the site, and changes people make on the site come back to the folder. If the two collide,
   the site's version wins and yours is kept under `_agent/conflicts/` in the folder.
 - Comments and requests people send to "the agent" on the site reach your computer's Open Artifacts, which hands them
-  to your agent. If your computer is off, they wait on the site.
+  to your agent. If your computer is off, they wait on the site. A [site plugin](plugins.md#hooks) can take a sent
+  request before it reaches your computer. Staged requests and messages with a separate list of comment threads
+  bypass the plugin's delivery hook. A plugin can subscribe to [`agent.comments_queued`](plugins.md#events) to
+  learn when comments enter the owner's outbox without taking the message.
 - **Unpublish** moves the site's copy to the site's trash. The folder stays on your computer with the latest changes.
   The trash keeps it for `OA_TRASH_DAYS` days (30 by default; `0` keeps it until its owner deletes it forever), and
   the home page's **Settings → Trash** says how long. **Upload**, at the top of the home page (or a `.zip` dropped on
@@ -168,8 +171,9 @@ browser knows. On one site, the browser treats the two as neighbours. Each way t
 - **An artifact page tries to read the app's answers.** Same-site does not mean same-origin, so the browser still
   withholds them unless the app allows it, and it does not: no CORS for content hosts, and every app answer carries
   `Cross-Origin-Resource-Policy: same-origin`, so an `<img>`, `<script>` or no-cors `fetch` to the app gets nothing
-  (the request is still sent, which is why writes must be refused as above). App pages cannot be framed
-  (`frame-ancestors 'none'`, `X-Frame-Options: DENY`). The Shell and the home page carry
+  (the request is still sent, which is why writes must be refused as above). By default, app pages cannot be framed
+  (`frame-ancestors 'none'`, `X-Frame-Options: DENY`). A [trusted portal](#embedding-an-artifact-in-a-portal) can be
+  allowed to frame individual artifacts. A content host cannot be a trusted portal. The Shell and the home page carry
   `Cross-Origin-Opener-Policy: same-origin-allow-popups`, so a window an artifact page opened them from, or that
   opened them, has no handle on them. The sign-in and MCP approval pages do not: a web MCP client opens them in a
   popup and waits on it. Both origins send `Origin-Agent-Cluster: ?1`, so neither can relax itself into the other with
@@ -221,6 +225,42 @@ noticing. On a LAN, prefer two names: `nip.io` for the artifacts needs nothing b
 **Signing keys.** A Node site whose app origin is on this computer or a private network makes its own signing key
 (`keys.json`), in either mode. Same-site mode changes nothing there: the key signs page addresses and share links,
 which no neighbour host can read.
+
+## Embedding an artifact in a portal
+
+By default a site blocks embedding. To put an artifact next to a page in an internal portal, set this on the site
+and restart it (on Cloudflare, set it in the Worker's `vars` and redeploy).
+
+```dotenv
+OA_FRAME_ANCESTORS=https://portal.example.com
+```
+
+**Trust the entire origin.** Every page on a listed origin can frame any artifact the visitor can open. Use a
+dedicated origin if people can publish their own pages on the portal. The visitor keeps their role. An editor can
+still edit, a commenter can comment, and an owner can share or delete. The setting grants no access to an artifact.
+
+Sign in and accept any invitation in a separate tab first. Put the artifact's normal `/a/<id>` address in the portal
+and keep a link beside it for anyone who needs to sign in or open the full site.
+
+```html
+<iframe title="Team board" src="https://artifacts.example.com/a/art_0123456789" width="100%" height="640"></iframe>
+<a href="https://artifacts.example.com/a/art_0123456789" target="_blank" rel="noopener">Open in a new tab</a>
+```
+
+- Separate origins with commas. Give the full HTTPS origin, including any non-default port. A final `/` is optional.
+  For local tests, HTTP works on `localhost`, `*.localhost` and `127.0.0.1`. Paths, wildcards, content hosts and
+  page hosts are refused. If any entry is invalid the site reports `OA_FRAME_ANCESTORS`. Leave it empty to disable
+  embedding again.
+- Use the **same site** for the portal and the app, as in the example. On a cross-site iframe request the browser
+  omits the `SameSite=Lax` session cookie even after a top-level sign-in. Keep the content domain separate.
+  `OA_CONTENT_SAME_SITE` is unrelated to the portal.
+- Only individual artifact pages and their content can load this way. The library, folders, sign-in, joining a
+  share link, OAuth consent and computer approval stay outside the frame. A portal gets no Shell messages or API
+  privileges. The [local embedding protocol](integrating/embedding.md) uses a local view address.
+- A blank frame can still mean a 200 response. Check `frame-ancestors` on both the app and the editor in the
+  browser. Every enclosing origin must be allowed. A reverse proxy adding another restrictive policy can block
+  the frame. The site keeps `X-Frame-Options: DENY` for older browsers. Browsers enforcing `frame-ancestors` use
+  that directive instead.
 
 ## Page artifacts
 

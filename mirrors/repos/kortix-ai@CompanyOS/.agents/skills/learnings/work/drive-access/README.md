@@ -1,8 +1,8 @@
 ---
 title: Drive-style Access Plan — one access model for workspace config and Files, for people, teams and agents
-status: in progress (started 2026-12-10); A0 to A7 are on dev behind the hidden flag, off on every workspace; the security review (A8.3) and the speed measurement (A5.4) are done; left: the dev run of the matrix (A8.2), one prod folder backfill (A2.15, waits for a release cut from `dev`), the public user guide (A8.4) and the fold into `config_volume` (A8.5, needs the owner's go)
+status: done on dev (started 2026-12-10, finished 2026-12-15); all 70 tasks are done and live on dev (the fold #14602, the own-folder edge cases and the user guide #14603, the system skill #14604); the prod folder backfill (A2.15) ran on 2026-12-15; the rollout waits for the Config Volume Plan's P8 and the user's go, and the release note below ships with it
 owner: Dimitrije; canonical branches `drive-access-plan`, `drive-access-a0` to `drive-access-fold`, one per pull request
-updated: 2026-12-14 (AD48 to AD76; the security review of A8.3 fixed 12 findings, and the reviews of its pull request 41 more, and my own passes over the sibling routes 14 more)
+updated: 2026-12-15 (one config folder, `/Config`, AD81; the fold, A8.5, with AD78 and AD79; AD77 from the dev run of A8.2; AD48 to AD76; the security review of A8.3 fixed 12 findings, and the reviews of its pull request 41 more, and my own passes over the sibling routes 14 more)
 ---
 
 # Drive-style Access Plan
@@ -57,10 +57,30 @@ change a phase, the phase names them.
 
 ## The flag
 
-- `path_access`: per project, operator-only, hidden. It resolves on only while `config_volume` is on. Deployment switch `KORTIX_PATH_ACCESS`: `on`, `off` (kill switch), unset (per project).
+- `path_access`: per project, operator-only, hidden. It resolves on only while `config_volume` is on. Deployment switch `KORTIX_PATH_ACCESS=off`: the kill switch (the flag resolves off everywhere, and nothing switches). `on` is gone with the fold.
 - Turning it on splits `kortix.yaml` into one file per agent and writes today's access as grants, in the same call. A refused split keeps the flag off.
 - Turning it off restores today's rules. Grants stay stored and count for nothing.
-- At the end (A8.5) the flag folds into `config_volume`, and the Config Volume rollout (P8) ships the new rules.
+- **Folded into `config_volume` (A8.5, 2026-12-15).** A write that turns `config_volume` on stores `path_access` on with it and runs the switch in the same call (`feature-flags/write.ts`). A refused switch keeps both off. A workspace created on the config volume saves its starter already split, one file per agent, and starts closed (AD55). `apps/api/scripts/path-access-seed.ts --switch [--apply]` switches a workspace that was on the config volume before the fold. A stored `path_access: false` (an operator's rollback) keeps one workspace on today's rules. The Config Volume rollout (P8) ships the new rules. Step 2, after P8: delete the flag.
+
+## The config tree (AD81, 2026-12-15)
+
+With `path_access` on, Files shows the workspace config in one folder, `/Config`. It mirrors the repository path for path, so Files, `kortix config pull`/`push` and git name the same file the same way.
+
+| Files path | Repository path | Rule term of the area |
+|---|---|---|
+| `/Config` | the whole repository | `project.file.write` |
+| `/Config/kortix.yaml` | `kortix.yaml` | `project.file.write` |
+| `/Config/agents/<name>.yaml`, `/Config/agents/<name>/prompt.md` | `agents/…` | `project.agent.write` |
+| `/Config/skills/<slug>/SKILL.md` | `skills/…` | `project.skill.write` |
+| `/Config/workflows/…` and every other path | the same path | `project.file.write` |
+
+- A level on a folder covers everything below it, `/Config` included. Access only adds: a subfolder never lowers it.
+- `/Config` is the root. Owners and admins manage it. Manage on `/Config` is the git right (M1).
+- To give a person only the workspace settings, share `/Config/kortix.yaml` or `/Config/workflows`, not `/Config`.
+- The switch seed keeps today's access with one row per area: `/Config` at the lowest of the three area levels, `/Config/agents` and `/Config/skills` at their level where it is higher, and the rest at its level on each top-level entry of the repository (the root manifest, the fixed folders, every other top-level file or folder but `agents/` and `skills/`). A top-level entry made later takes the level of `/Config`.
+- `/Agents/<agent>/` is each agent's own Files folder on the Drive, as `/Users/<name>/` is a person's. It holds no config.
+- Only a top-level Drive folder that looks like `Config` is a reserved name (409 `files_reserved_name_taken`). A root manifest in a folder (`config/kortix.yaml`) cannot turn `path_access` on: 409 `path_access_root_in_folder`.
+- Before AD81 the tree had three top folders: `/Agents/<name>.yaml`, `/Skills/<name>` and `/Config` for the rest (AD15), and `/Agents` also held each Bot's folder (AD36). The migration `config_tree_one_folder` moved the stored grants.
 
 ## Phases
 
@@ -80,7 +100,7 @@ A task id in a code comment or a pull request (`A0.2`, `A5.5`) is `<phase>.<task
 
 ## State
 
-- Decisions: `decisions.md` (M1 to M5, AD1 to AD76), the full log with what refined or superseded each one.
+- Decisions: `decisions.md` (M1 to M5, AD1 to AD81), the full log with what refined or superseded each one.
 - Tasks: the tracker and the doc of each phase are on the team's Miro board "Config Volume Plan", in the "Drive-style Access Plan" area left of the Config Volume Plan. The board is the task state.
 
 ### Shipped on dev (behind `path_access`, off on every workspace)
@@ -95,12 +115,12 @@ A task id in a code comment or a pull request (`A0.2`, `A5.5`) is `<phase>.<task
 | #14151 | a kortix.yaml in a subfolder keeps its agent and skill rules |
 | #14167 | A2.4, A3.1, A3.2, A7.1 save, suggestion or 404; who accepts; permission lines need manage |
 | #14170 | A5.2 daemon half: the box purges files its view hides |
-| #14173 | A2.1 `/Agents`, `/Skills`, `/Config` in Files |
+| #14173 | A2.1 `/Agents`, `/Skills`, `/Config` in Files (one `/Config` folder since AD81) |
 | #14175 | A2.3, A2.5, A2.7 today's access seeded; share routes for config paths; `/Project` grants |
 | #14179 | A4.4 publish needs write; revoke unpublishes |
 | #14190 | A5.1 the box gets the session's view |
 | #14197 | A6.1 SDK: sharing and suggestions |
-| #14199 | A2.9 one `/Agents` folder for definitions and Bot folders |
+| #14199 | A2.9 one `/Agents` folder for definitions and Bot folders (superseded by AD81) |
 | #14200 | A2.10 Files folders shared with people and teams |
 | #14202 | A5.2 API half: a grant change reaches running boxes |
 | #14209 | A6 the CLI: sharing, suggestions, push to the config volume |
@@ -128,10 +148,10 @@ A local API against real Platinum boxes and volumes, flag on against flag off.
 | One config save (p50 / p95, 25 saves, second run) | 1,235 / 1,526 ms | 1,253 / 1,576 ms | no regression: met |
 | A removed share reaches a running box (p50 / max, 10 times) | none | 14.3 / 28.3 s | at most 90 s: met |
 
-- The files leave the disk: a running box held 171 skill files after a share of `/Skills`, and 0 when its new release arrived 26.9 s after the share was removed.
+- The files leave the disk: a running box held 171 skill files after a share of `/Skills` (now `/Config/skills`), and 0 when its new release arrived 26.9 s after the share was removed.
 - The switch of a workspace with 1,502 config files took 1.6 s.
 
-### Known limits (accepted until the flag folds, A8.5)
+### Known limits
 
 - A file that breaks the config: the 422 `MANIFEST_INVALID` of a save names the broken imported file, also to a session that cannot read it.
 - Deleting a workspace as its owner leaves another member's private session computer running.
@@ -139,6 +159,9 @@ A local API against real Platinum boxes and volumes, flag on against flag off.
 - An agent's key (no session) cannot use Files: 404.
 - An agent that suggests a blind change to another agent's file learns from the reason (write or manage) whether it guessed that file's permission lines.
 - Not covered by the security review: the Platinum side of the config volume, connector gateway tools, workspace copies and transfers, and region moves.
+- After the switch, a restore of a version from before the split is refused (422 `config_agent_file_invalid`: an agent declared in `kortix.yaml`). A workspace created on the config volume has no such version: its starter is saved split.
+- A suggestion held before the AD81 migration keeps its old tree path (`/Agents/…`, `/Skills/…`): it shows no detail. An open access request for such a path is refused when a person decides it.
+- Before the Config Volume rollout (P8) turns the volume on in prod, run the split's plan over each workspace's git config: a workspace whose split refuses cannot turn the volume on (the fold, AD78). The dev dry run of 2026-12-15 found one, an empty prompt file, fixed in the same pull request.
 
 ### Open questions for the owner
 
@@ -149,7 +172,7 @@ A local API against real Platinum boxes and volumes, flag on against flag off.
 
 > **Share agents, skills and config like files**
 >
-> Every agent, skill and config file now has its own access, next to your Files. Share one with a person, a team or an agent: they can read it, edit it, or manage it.
+> Every agent, skill and config file now has its own access, in one Config folder next to your Files. Share one with a person, a team or an agent: they can read it, edit it, or manage it.
 >
 > - **People and agents follow the same rule.** What nobody shared with you, you do not see. An agent's computer holds only the files that agent may read.
 > - **Read access still lets you help.** Save a change to a file you can read, and it becomes a suggestion that someone with write access accepts.

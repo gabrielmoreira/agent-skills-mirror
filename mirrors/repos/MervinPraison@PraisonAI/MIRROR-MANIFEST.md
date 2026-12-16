@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `MervinPraison/PraisonAI` — 26 default patterns, 13 followed patterns, 24 file(s) materialized.
+Mirror of `MervinPraison/PraisonAI` — 26 default patterns, 14 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `MervinPraison/PraisonAI` — 26 default patterns, 13 followed pattern
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 13 |
-| Files         | 24 |
+| Followed pats | 14 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,6 +59,7 @@ Mirror of `MervinPraison/PraisonAI` — 26 default patterns, 13 followed pattern
 - `src/praisonai/tests/PRAISONAI_SANDBOX_MANIFEST.md`
 - `src/praisonai/tests/PRAISONAI_DEPLOY_MANIFEST.md`
 - `.github/PR_MAINTENANCE.md`
+- `SECURITY.md`
 - `src/praisonai/tests/C7.1_BOUNDARIES.md`
 - `src/praisonai/tests/C9.1_BOUNDARIES.md`
 - `src/praisonai/tests/C7_VERIFICATION.md`
@@ -73,28 +74,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.github/prompts/outsider-security-review.md`](.github/prompts/outsider-security-review.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`examples/skills/pdf-processing/SKILL.md`](examples/skills/pdf-processing/SKILL.md) |
-| 4 | ✓ | [`src/praisonai-agents/.cursorrules`](src/praisonai-agents/.cursorrules) |
-| 5 | ✓ | [`src/praisonai-agents/AGENTS.md`](src/praisonai-agents/AGENTS.md) |
-| 6 | ✓ | [`src/praisonai-agents/tests/.windsurfrules`](src/praisonai-agents/tests/.windsurfrules) |
-| 7 | ✓ | [`src/praisonai-rust/AGENTS.md`](src/praisonai-rust/AGENTS.md) |
-| 8 | ✓ | [`src/praisonai-ts/.cursorrules`](src/praisonai-ts/.cursorrules) |
-| 9 | ✓ | [`src/praisonai-ts/.windsurfrules`](src/praisonai-ts/.windsurfrules) |
-| 10 | ✓ | [`src/praisonai-ts/AGENTS.md`](src/praisonai-ts/AGENTS.md) |
-| 11 | ✓ | [`src/praisonai/benchmarks/suite/fixtures/project/AGENTS.md`](src/praisonai/benchmarks/suite/fixtures/project/AGENTS.md) |
-| 12 | → | [`.github/PR_MAINTENANCE.md`](.github/PR_MAINTENANCE.md) |
-| 13 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 14 | → | [`src/praisonai/tests/C7_VERIFICATION.md`](src/praisonai/tests/C7_VERIFICATION.md) |
-| 15 | → | [`src/praisonai/tests/C7.1_BOUNDARIES.md`](src/praisonai/tests/C7.1_BOUNDARIES.md) |
-| 16 | → | [`src/praisonai/tests/C8_BACKLOG.md`](src/praisonai/tests/C8_BACKLOG.md) |
-| 17 | → | [`src/praisonai/tests/C9_VERIFICATION.md`](src/praisonai/tests/C9_VERIFICATION.md) |
-| 18 | → | [`src/praisonai/tests/C9.1_BOUNDARIES.md`](src/praisonai/tests/C9.1_BOUNDARIES.md) |
-| 19 | → | [`src/praisonai/tests/PRAISONAI_BOT_MANIFEST.md`](src/praisonai/tests/PRAISONAI_BOT_MANIFEST.md) |
-| 20 | → | [`src/praisonai/tests/PRAISONAI_BROWSER_MANIFEST.md`](src/praisonai/tests/PRAISONAI_BROWSER_MANIFEST.md) |
-| 21 | → | [`src/praisonai/tests/PRAISONAI_DEPLOY_MANIFEST.md`](src/praisonai/tests/PRAISONAI_DEPLOY_MANIFEST.md) |
-| 22 | → | [`src/praisonai/tests/PRAISONAI_MCP_MANIFEST.md`](src/praisonai/tests/PRAISONAI_MCP_MANIFEST.md) |
-| 23 | → | [`src/praisonai/tests/PRAISONAI_SANDBOX_MANIFEST.md`](src/praisonai/tests/PRAISONAI_SANDBOX_MANIFEST.md) |
-| 24 | → | [`src/praisonai/tests/PRAISONAI_TRAIN_MANIFEST.md`](src/praisonai/tests/PRAISONAI_TRAIN_MANIFEST.md) |
+| 3 | ✓ | [`examples/cookbooks/release_brief/skills/release-brief/SKILL.md`](examples/cookbooks/release_brief/skills/release-brief/SKILL.md) |
+| 4 | ✓ | [`examples/skills/pdf-processing/SKILL.md`](examples/skills/pdf-processing/SKILL.md) |
+| 5 | ✓ | [`src/praisonai-agents/.cursorrules`](src/praisonai-agents/.cursorrules) |
+| 6 | ✓ | [`src/praisonai-agents/AGENTS.md`](src/praisonai-agents/AGENTS.md) |
+| 7 | ✓ | [`src/praisonai-agents/tests/.windsurfrules`](src/praisonai-agents/tests/.windsurfrules) |
+| 8 | ✓ | [`src/praisonai-rust/AGENTS.md`](src/praisonai-rust/AGENTS.md) |
+| 9 | ✓ | [`src/praisonai-ts/.cursorrules`](src/praisonai-ts/.cursorrules) |
+| 10 | ✓ | [`src/praisonai-ts/.windsurfrules`](src/praisonai-ts/.windsurfrules) |
+| 11 | ✓ | [`src/praisonai-ts/AGENTS.md`](src/praisonai-ts/AGENTS.md) |
+| 12 | ✓ | [`src/praisonai/benchmarks/suite/fixtures/project/AGENTS.md`](src/praisonai/benchmarks/suite/fixtures/project/AGENTS.md) |
+| 13 | → | [`.github/PR_MAINTENANCE.md`](.github/PR_MAINTENANCE.md) |
+| 14 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 15 | → | [`SECURITY.md`](SECURITY.md) |
+| 16 | → | [`src/praisonai/tests/C7_VERIFICATION.md`](src/praisonai/tests/C7_VERIFICATION.md) |
+| 17 | → | [`src/praisonai/tests/C7.1_BOUNDARIES.md`](src/praisonai/tests/C7.1_BOUNDARIES.md) |
+| 18 | → | [`src/praisonai/tests/C8_BACKLOG.md`](src/praisonai/tests/C8_BACKLOG.md) |
+| 19 | → | [`src/praisonai/tests/C9_VERIFICATION.md`](src/praisonai/tests/C9_VERIFICATION.md) |
+| 20 | → | [`src/praisonai/tests/C9.1_BOUNDARIES.md`](src/praisonai/tests/C9.1_BOUNDARIES.md) |
+| 21 | → | [`src/praisonai/tests/PRAISONAI_BOT_MANIFEST.md`](src/praisonai/tests/PRAISONAI_BOT_MANIFEST.md) |
+| 22 | → | [`src/praisonai/tests/PRAISONAI_BROWSER_MANIFEST.md`](src/praisonai/tests/PRAISONAI_BROWSER_MANIFEST.md) |
+| 23 | → | [`src/praisonai/tests/PRAISONAI_DEPLOY_MANIFEST.md`](src/praisonai/tests/PRAISONAI_DEPLOY_MANIFEST.md) |
+| 24 | → | [`src/praisonai/tests/PRAISONAI_MCP_MANIFEST.md`](src/praisonai/tests/PRAISONAI_MCP_MANIFEST.md) |
+| 25 | → | [`src/praisonai/tests/PRAISONAI_SANDBOX_MANIFEST.md`](src/praisonai/tests/PRAISONAI_SANDBOX_MANIFEST.md) |
+| 26 | → | [`src/praisonai/tests/PRAISONAI_TRAIN_MANIFEST.md`](src/praisonai/tests/PRAISONAI_TRAIN_MANIFEST.md) |
 
 ---
 

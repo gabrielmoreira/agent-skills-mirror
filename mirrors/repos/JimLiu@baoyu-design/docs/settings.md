@@ -243,6 +243,9 @@ at the end of the row) and **Settings**. The Settings tab shows the settings in 
 tabs; the sections are listed on the left (a row of pills when the page is narrow, as in a side panel). The Artifacts
 tab, or the browser's Back, returns to the library.
 
+In the browser, Settings follows the [library's language](library.md). If your browser is set to Portuguese,
+open **Configurações** and choose a section such as **Compartilhamento** (Sharing) or **Acesso e limites** (Access & limits).
+
 | Section | What you do there |
 | --- | --- |
 | **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). |

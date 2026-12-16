@@ -1,6 +1,6 @@
-# IMPOSSIBLE.md rules for failed agent tasks
+# IMPOSSIBLE.md: log failed agent tasks to rerun on new models
 
-Failed agent tasks vanish with the session: an IMPOSSIBLE.md entry each, with prompt and failed check, to rerun on new models.
+Our Codex task failed 6/6 runs, then passed 6/6 after one skill edit. Log the starting revision, prompt and failed check.
 
 ## Steps
 

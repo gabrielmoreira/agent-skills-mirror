@@ -18,7 +18,7 @@ tokens. There is no browser or DOM UI product.
 
 ## Crates (`crates/`)
 
-All 38 workspace crates grouped by architectural domain:
+All 39 workspace crates grouped by architectural domain:
 
 ### Core, Model & Runtime
 | Crate | Responsibility |
@@ -49,6 +49,7 @@ All 38 workspace crates grouped by architectural domain:
 | `crates/db` | SQLite persistence, WAL configuration, schema migrations, and durable repositories |
 | `crates/fs` | Workspace filesystem service with path canonicalization, revision guards, and symlink safety |
 | `crates/git` | Git status, staging, commit, diff, branch checkout, and managed worktree lifecycle |
+| `crates/workspace-snapshot` | Workspace Snapshot packer/unpacker: git bundle via a private staging repo, byte-for-byte overlay, path safety, secret-scan hook, staged restore |
 | `crates/terminal` | PTY ownership, `TerminalManager`, and bounded terminal session lifecycle |
 | `crates/content` | Native PDF, Office document, and terminal content rendering/inspection adapters |
 | `crates/diagnostics` | Redacted diagnostic bundle export and support evidence collection |
@@ -86,6 +87,8 @@ All 38 workspace crates grouped by architectural domain:
 | `crates/vibex-mobile-ui` | Native Shell (`nsh`) mobile screens, panels, compact composition, and `assets/icons/`; no GPUI, transport, or runtime dependencies |
 | `crates/vibex-bot-ui` | Native Shell (`nsh`) Bot Space UI embedded inside `apps/desktop` via `nsh_platform_gpui::AppView` and `BotSpaceBridge` |
 | `crates/vibex-usage-ui` | Native Shell (`nsh`) Usage Statistics dashboard & GPU canvas charts embedded inside `apps/desktop` via `nsh_platform_gpui::AppView` and `UsageBridge` |
+| `crates/vibex-topbar-ui` | Native Shell (`nsh`) Desktop Topbar surfaces (Global Search / Command Palette, Remote Instances Manager, and Mobile Device Pairing) embedded inside `apps/desktop` via `nsh_platform_gpui::AppView` |
+| `crates/vibex-settings-ui` | Native Shell (`nsh`) Desktop Settings workbench (17 sections, localized search, borderless tonal color-block controls, and inline modal overlays) embedded inside `apps/desktop` via `nsh_platform_gpui::AppView` and `SettingsBridge` |
 | `crates/vibex-tui` | Character-grid (`ratatui`) client library over `vibex-backend` traits and `vibex-ui` (`default-features = false`); no GPUI, DB, or runtime dependencies |
 | `crates/vibex-brands` | Shared Agent and model brand marks (with optional `raster` feature for terminal image protocols) |
 | `crates/vibex-locale` | Shipped locales (`en`, `zh-CN`, `zh-TW`) and platform-neutral product copy tables |

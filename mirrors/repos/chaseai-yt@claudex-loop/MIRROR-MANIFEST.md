@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `chaseai-yt/claudex-loop` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
+Mirror of `chaseai-yt/claudex-loop` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `chaseai-yt/claudex-loop` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 13 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,15 +63,38 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`legacy/grill-with-docs-codex/ADR-FORMAT.md`](legacy/grill-with-docs-codex/ADR-FORMAT.md) |
 | 3 | ✓ | [`legacy/grill-with-docs-codex/CONTEXT-FORMAT.md`](legacy/grill-with-docs-codex/CONTEXT-FORMAT.md) |
 | 4 | ✓ | [`legacy/grill-with-docs-codex/SKILL.md`](legacy/grill-with-docs-codex/SKILL.md) |
-| 5 | ✓ | [`skills/claudex-loop/ADR-FORMAT.md`](skills/claudex-loop/ADR-FORMAT.md) |
-| 6 | ✓ | [`skills/claudex-loop/CONTEXT-FORMAT.md`](skills/claudex-loop/CONTEXT-FORMAT.md) |
-| 7 | ✓ | [`skills/claudex-loop/references/build.md`](skills/claudex-loop/references/build.md) |
-| 8 | ✓ | [`skills/claudex-loop/references/runtime.md`](skills/claudex-loop/references/runtime.md) |
-| 9 | ✓ | [`skills/claudex-loop/scripts/runner.py`](skills/claudex-loop/scripts/runner.py) |
-| 10 | ✓ | [`skills/claudex-loop/SKILL.md`](skills/claudex-loop/SKILL.md) |
-| 11 | ✓ | [`skills/claudex-route/SKILL.md`](skills/claudex-route/SKILL.md) |
-| 12 | ✓ | [`skills/codex-build/SKILL.md`](skills/codex-build/SKILL.md) |
-| 13 | ✓ | [`skills/codex-review/SKILL.md`](skills/codex-review/SKILL.md) |
+| 5 | ✓ | [`skills/claudex-loop/scripts/runner.py`](skills/claudex-loop/scripts/runner.py) |
+| 6 | ✓ | [`skills/claudex-loop/SKILL.md`](skills/claudex-loop/SKILL.md) |
+| 7 | ✓ | [`skills/claudex-route/SKILL.md`](skills/claudex-route/SKILL.md) |
+| 8 | ✓ | [`skills/codex-build/SKILL.md`](skills/codex-build/SKILL.md) |
+| 9 | ✓ | [`skills/codex-review/SKILL.md`](skills/codex-review/SKILL.md) |
+| 10 | ✓ | [`skills/council/formats/ADR-FORMAT.md`](skills/council/formats/ADR-FORMAT.md) |
+| 11 | ✓ | [`skills/council/formats/CONTEXT-FORMAT.md`](skills/council/formats/CONTEXT-FORMAT.md) |
+| 12 | ✓ | [`skills/council/levels/back-and-forth.md`](skills/council/levels/back-and-forth.md) |
+| 13 | ✓ | [`skills/council/levels/hand-off.md`](skills/council/levels/hand-off.md) |
+| 14 | ✓ | [`skills/council/levels/loop.md`](skills/council/levels/loop.md) |
+| 15 | ✓ | [`skills/council/references/build.md`](skills/council/references/build.md) |
+| 16 | ✓ | [`skills/council/references/runtime.md`](skills/council/references/runtime.md) |
+| 17 | ✓ | [`skills/council/scripts/ask.py`](skills/council/scripts/ask.py) |
+| 18 | ✓ | [`skills/council/scripts/challenge.py`](skills/council/scripts/challenge.py) |
+| 19 | ✓ | [`skills/council/scripts/runner.py`](skills/council/scripts/runner.py) |
+| 20 | ✓ | [`skills/council/scripts/watch.py`](skills/council/scripts/watch.py) |
+| 21 | ✓ | [`skills/council/scripts/watch/dither.png`](skills/council/scripts/watch/dither.png) |
+| 22 | ✓ | [`skills/council/scripts/watch/geist.txt`](skills/council/scripts/watch/geist.txt) |
+| 23 | ✓ | [`skills/council/scripts/watch/glass.css`](skills/council/scripts/watch/glass.css) |
+| 24 | ✓ | [`skills/council/scripts/watch/hanken.txt`](skills/council/scripts/watch/hanken.txt) |
+| 25 | ✓ | [`skills/council/scripts/watch/hanken400.woff2`](skills/council/scripts/watch/hanken400.woff2) |
+| 26 | ✓ | [`skills/council/scripts/watch/hanken600.woff2`](skills/council/scripts/watch/hanken600.woff2) |
+| 27 | ✓ | [`skills/council/scripts/watch/hanken800.woff2`](skills/council/scripts/watch/hanken800.woff2) |
+| 28 | ✓ | [`skills/council/scripts/watch/index.html`](skills/council/scripts/watch/index.html) |
+| 29 | ✓ | [`skills/council/scripts/watch/mono.woff2`](skills/council/scripts/watch/mono.woff2) |
+| 30 | ✓ | [`skills/council/scripts/watch/simple-icons.txt`](skills/council/scripts/watch/simple-icons.txt) |
+| 31 | ✓ | [`skills/council/scripts/watch/sky.png`](skills/council/scripts/watch/sky.png) |
+| 32 | ✓ | [`skills/council/seats/claude.md`](skills/council/seats/claude.md) |
+| 33 | ✓ | [`skills/council/seats/codex.md`](skills/council/seats/codex.md) |
+| 34 | ✓ | [`skills/council/seats/gemini.md`](skills/council/seats/gemini.md) |
+| 35 | ✓ | [`skills/council/SKILL.md`](skills/council/SKILL.md) |
+| 36 | ✓ | [`skills/jury/SKILL.md`](skills/jury/SKILL.md) |
 
 ---
 

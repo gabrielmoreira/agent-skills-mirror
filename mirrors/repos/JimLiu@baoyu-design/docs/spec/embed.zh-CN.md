@@ -6,6 +6,9 @@
 
 ## 通道
 
+[展示站点作品的门户](../hosting.zh-CN.md#在门户中嵌入作品)不使用下面两种通道。框架不向父页面发送
+`shell_hello`，也不处理父页面发来的 `host_hello` 或 `goto`。
+
 | 方式 | 消息怎么传递 |
 | --- | --- |
 | 框架 | 在你的页面和 Shell 的 iframe 之间用 `window.postMessage`。Shell 把 `shell_hello` 发给 `*`；之后的每条消息都只发给宿主的源。 |

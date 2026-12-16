@@ -186,6 +186,10 @@ Not run here (it needs the account).
 
 ### 4. Write your own config file
 
+For a [trusted internal portal](hosting.md#embedding-an-artifact-in-a-portal), add `"OA_FRAME_ANCESTORS": "https://portal.example.com"`
+to `vars`. Leave it out to block embedding. For signed-in use, choose an app domain on the same site as the portal.
+An app on `workers.dev` and a portal on `example.com` are cross-site.
+
 Your account id, database id and domain do not belong in the repository's `wrangler.jsonc`. Copy it to
 `wrangler.local.jsonc` (this name is in `deploy/cloudflare/.gitignore`, so git never sees it):
 

@@ -53,8 +53,11 @@ const oa = await createHarness({
 
 ### Frame
 
-Your UI is a web page; it puts the Shell in an `<iframe>` and talks to it with `postMessage`. Use `embedArtifact` from
-`@openartifactsai/harness-kit/embed` (no Node imports, it runs in the renderer):
+For an artifact on this computer, load the local daemon's `viewUrl` in an `<iframe>`. For a published artifact's
+site address, see [Portals](#portals).
+
+Use `embedArtifact` from `@openartifactsai/harness-kit/embed` to talk to the Shell over `postMessage`.
+It runs in the renderer without Node imports.
 
 ```js
 import { embedArtifact } from '@openartifactsai/harness-kit/embed';
@@ -335,7 +338,9 @@ The Electron example (`examples/harness-electron/src/pane.mjs`) follows each ite
 - [ ] Send `host_hello` again on a theme change.
 - [ ] Never make a page loaded from `file://` a frame host; it may frame a view's ticketed `embedUrl`.
 
-## Not yet
+## Portals
 
-A Shell served by a site (a published artifact opened at its site address) cannot read the daemon's declared origins, so
-it treats every host as undeclared. [Limits](limits.md) lists this and the rest.
+A site blocks framing by default. If the operator [lists your portal](../hosting.md#embedding-an-artifact-in-a-portal)
+in `OA_FRAME_ANCESTORS`, put the normal `/a/<id>` address in a plain iframe. Keep a link to open it in a new tab.
+The signed-in person keeps their role. The portal receives no `shell_hello` and the site ignores `host_hello`.
+Use the local daemon's `viewUrl` for `embedArtifact`. Declaring `embed.origins` there cannot change a site's policy.

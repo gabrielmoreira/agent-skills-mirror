@@ -4,12 +4,14 @@ description: Model hard-surface props, furniture, vehicles and mechanical parts 
 license: MIT
 metadata:
   author: blender-agent-skills
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Hard-surface modeling
 
 Establish the dominant shapes from the front, side and three-quarter views at the intended viewing distance. Record at least one known dimension. Resolve proportions and contact points before cutting panels or adding fasteners.
+
+For a close product shot, choose a construction detail the viewer can follow. Seat each control on a collar with a visible gap, give openings a rim and a recessed interior, and let a real edge catch the light at material transitions. Check the visible side as carefully as the front. Align repeating grooves with the mechanism and keep their spacing readable at delivery size. A feature that disappears in the preview needs a full-scale check before adding more geometry.
 
 | Surface and destination | Construction |
 |---|---|

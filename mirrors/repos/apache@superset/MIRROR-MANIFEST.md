@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `apache/superset` — 26 default patterns, 3 followed patterns, 17 file(s) materialized.
+Mirror of `apache/superset` — 26 default patterns, 3 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `apache/superset` — 26 default patterns, 3 followed patterns, 17 fil
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 17 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,16 +68,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
 | 6 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
 | 7 | ✓ | [`docs/decisions/chart-query-write-consistency.md`](docs/decisions/chart-query-write-consistency.md) |
-| 8 | ✓ | [`docs/decisions/echarts-category-axis-ordering.md`](docs/decisions/echarts-category-axis-ordering.md) |
-| 9 | ✓ | [`docs/GEMINI.md`](docs/GEMINI.md) |
-| 10 | ✓ | [`docs/GPT.md`](docs/GPT.md) |
-| 11 | ✓ | [`docs/static/llms.txt`](docs/static/llms.txt) |
-| 12 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 13 | ✓ | [`superset/mcp_service/CLAUDE.md`](superset/mcp_service/CLAUDE.md) |
-| 14 | ✓ | [`superset/mcp_service/SECURITY.md`](superset/mcp_service/SECURITY.md) |
-| 15 | → | [`docs/decisions/README.md`](docs/decisions/README.md) |
-| 16 | → | [`GPT.md`](GPT.md) |
-| 17 | → | [`SECURITY.md`](SECURITY.md) |
+| 8 | ✓ | [`docs/decisions/dashboard-metadata-merge-locking.md`](docs/decisions/dashboard-metadata-merge-locking.md) |
+| 9 | ✓ | [`docs/decisions/echarts-category-axis-ordering.md`](docs/decisions/echarts-category-axis-ordering.md) |
+| 10 | ✓ | [`docs/GEMINI.md`](docs/GEMINI.md) |
+| 11 | ✓ | [`docs/GPT.md`](docs/GPT.md) |
+| 12 | ✓ | [`docs/static/llms.txt`](docs/static/llms.txt) |
+| 13 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 14 | ✓ | [`superset/mcp_service/CLAUDE.md`](superset/mcp_service/CLAUDE.md) |
+| 15 | ✓ | [`superset/mcp_service/SECURITY.md`](superset/mcp_service/SECURITY.md) |
+| 16 | → | [`docs/decisions/README.md`](docs/decisions/README.md) |
+| 17 | → | [`GPT.md`](GPT.md) |
+| 18 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

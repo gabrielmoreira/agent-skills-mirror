@@ -307,7 +307,10 @@ Codex review: needs real behavior proof before merge.
 PR comments use a verdict-first shape. The visible part answers "should this
 merge, and why not yet" in this order:
 
-1. The verdict line (`Codex review: ...`).
+1. The verdict line. When a passing review has a failing required check on
+   the reviewed head, it says `Code review passed.` and links to the PR
+   conversation. Its status summary includes check runs and commit statuses.
+   The checklist, labels and automation stay unchanged.
 2. `## What this changes` comes from the typed `changeSummary` field and
    should define unfamiliar subsystem terms briefly and explain the effect in
    plain language. When the typed `changeExample` has a scenario, before,
@@ -322,7 +325,7 @@ merge, and why not yet" in this order:
    It lists the concrete question, the recommended option (or every option when
    none is recommended), and why, as bullet points.
 5. `## Before merge` uses native Markdown task checkboxes for real remaining
-   actions or risks. Routine CI, ordinary maintainer review, and no-op guidance
+   actions or risks. Pending CI, ordinary maintainer review, and no-op guidance
    collapse to `None.` These items are the one source of merge readiness: the
    PR status label is `status: 👀 ready for maintainer look` only when this
    section is `None.` and no maintainer decision is outstanding, and
@@ -506,14 +509,27 @@ required actions are not reclassified by English wording; fresh producer output
 must record maintainer ownership. Maintainer-only actions may remain even when `workCandidate` is none. Code does not remove
 or rewrite model findings, next steps, risks, correctness, or ratings.
 
+Readers must understand `reviewed_required_checks` before writers start producing it.
+A missing field preserves legacy behavior. A damaged or duplicate field blocks
+readiness. Each saved hold needs a name and failure state. Readers also recognize
+detailed holds and an existing withdrawal. Keep
+these readers in place while any such reports exist, including on rollback.
+The public review markers and typed decision stay at their existing versions.
+
+The collector does not yet resolve workflow-ruleset paths to workflow identities.
+Those requirements remain unresolved maintainer holds and disable cache reuse,
+even when a matching workflow may already have run. A similarly named job is
+not sufficient evidence to clear them.
+
 Historical decisions may omit the assessment, and reports are not migrated or
 rewritten. Missing typed next-step intent requires a fresh review; malformed or
 missing canonical records cannot grant readiness. The compatibility `next_step`
 field, body prose, and fenced examples cannot supply or override the typed
 record. This compatibility limit means old false-positive prose needs a fresh
 producer assessment, not a guess from its summary, rating, or automation markers.
-The producer keeps only unresolved concerns in `risks`: each entry becomes a
-blocking checklist item. Explicit maintainer acceptance resolves only the
+The producer keeps only unresolved concerns in `risks`. Each entry becomes a blocking checklist item.
+
+Explicit maintainer acceptance resolves only the
 specific tradeoff it covers at the reviewed change. The limitation and cited
 decision remain visible in evidence and any applicable merge-risk label rationale;
 they do not reopen the same decision or populate `mergeRiskOptions`. A nonempty
@@ -835,8 +851,9 @@ the published rank-up moves and vision evidence come from the structured
 decision rather than from quoted prose.
 
 Automerge and autofix state belongs in the command/status comment and hidden
-markers, not in the public review section headings. A clean opted-in PR should
-still read as `Codex review: passed.` in the durable review comment.
+markers, not in the public review section headings. A clean opted-in PR
+without a reported required failure still reads as `Codex review: passed.`
+in the durable review comment.
 
 Issues use `**Next step**` instead of the PR-specific `**Next step before
 merge**` heading. Non-PR comments are never repair triggers.

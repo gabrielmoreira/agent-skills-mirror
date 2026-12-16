@@ -556,6 +556,13 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Search and filters: two more uploads, renamed and one pinned through the page's API. The search button opens the box with the keyboard in it; typing keeps the card whose title has the words, whatever their case; Escape clears and closes it. **Pinned** in Sort and filter keeps the pinned one and the button shows a filter is on (`data-active`). A search that leaves nothing says "No artifacts match", and Clear filters and Clear search bring every card back with nothing picked.
 - In Chinese (a browser started with `--lang=zh-CN`, the session's cookies copied over): the tabs say 作品 | 设置, Upload says 上传, and Settings → Trash says 回收站, with pictures.
 
+**Artifacts in a portal** (`host-portal.test.mjs`, Chrome only)
+
+- A listed portal on a sibling host shows a whiteboard and a Page. All four roles keep their permissions for
+  comments and edits. A viewer sees a note saved by an editor. The portal gets no Shell messages.
+- The library, an unlisted origin, a listed portal inside an unlisted outer frame, and the sign-in page reached
+  without a session cookie on a cross-site portal all stay blocked.
+
 **`return_to` stays on a cloud host** (`host-return-to.test.mjs`; the HTTP case needs no browser)
 
 - The real host on a free port with an owner key, and a second small server on `127.0.0.1` standing in for another site (the host is on `localhost`): it counts every request that reaches it, and nothing leaves this computer. The values tried name that server: paths whose dot segments go when they are resolved (`/.//host/x`, `/..//host/x`, `/a/..//host/x`, `/%2e//host/x`, `/%2e%2e//host/x?x=1#y`), which leaves `//host/x`, and the plain ones (`//host/x`, `/\host/x`, `http://host/x`).
@@ -616,6 +623,13 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 - A real daemon from source in a temporary home (`OPEN_ARTIFACTS_OWNER_GONE_MS` 20 s), the built Page type in the Shell, and an artifact a WorkBuddy session made through the tools; its `SessionStart`, `UserPromptSubmit` and `Stop` hooks run through the command line (`open-artifacts hook --harness workbuddy`), as WorkBuddy runs them.
 - The Ask pane says Offline ("The session is offline") before any hook of the session ran; Idle ("WorkBuddy is idle") once its `SessionStart` ran; Working while a turn reads the artifact; Idle once `Stop` ends the turn; Offline again, with no reload, once no hook ran for the 20 s (the daemon's sweep tells the page). Before (issue #144), it said Offline all along: only an adapter's connection counted as online.
+
+**The Ask pane's width and images** (`ask-pane.test.mjs`, Chrome only, one case at a time)
+
+- A real daemon from source in a temporary home, a user type of its own (`note`, a static page), and an owner session from a `createHarness` app whose `wake` records what it gets. Chrome at 1440×900, real mouse and key events.
+- `OA_E2E_SHOTS=<folder>` saves `ask-wide.png`, `ask-images.png` and `ask-sent.png`.
+- Width: the pane starts at 360 px; dragging its left edge 200 px makes it 560, kept in `localStorage` and said by the edge (`aria-valuenow`); dragged past the window's three quarters it stops at 720 and a new page opens at 720. On the focused edge ArrowRight takes 8 px, Home goes to 360 and End to 720; two presses on the edge put it back to 360. The page reports no problems.
+- Images: the pane names the owner as soon as the page has its finished boot (before, a record read while the boot was pending was dropped: the pane said no session owned the artifact and Enter tried to hand it over, #160). A PNG and an SVG picked: the PNG shows as a thumbnail, the SVG is refused by name; a GIF pasted becomes a second thumbnail and the paste is not typed; both are drawn. A file that starts as a GIF and is cut short is kept but shows an icon in place of a picture, and its remove button takes it out. Enter with no words sends nothing and says why. With words, Enter wakes the owner once: `source.requests[0].attachments` names both images with their types, their paths are under the artifact's `_agent/attachments/`, hold the bytes picked, and appear in the agent's text. The tray empties and the log's message names both images. Adding images does not reload the artifact's page.
 
 **Making an artifact without an agent** (`home-new.test.mjs`, Chrome only)
 

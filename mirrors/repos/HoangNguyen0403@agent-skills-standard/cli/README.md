@@ -20,6 +20,7 @@ npx agent-skills-standard@latest sync   # install skills
 
 - **Published version:** Read it from the [npm package page](https://www.npmjs.com/package/agent-skills-standard) badge or your installed binary (`ags --version`). That is the version consumers get from `@latest`.
 - **Source target:** `2.8.2` (see [package.json](package.json)). This patch makes `ags sync` honor hand-edited `.skillsrc` filters without deleting the lockfile or changing the pinned ref. The source version is not a publication claim.
+- **Upgrade:** Run `ags upgrade` to update the CLI and refresh MCP to the compatible version. MCP is checked even when the CLI is already current. Use `ags upgrade --cli-only` to leave MCP alone, or `ags upgrade --dry-run` to check the CLI version without making changes.
 - If `ags -V` still shows an older version after reinstalling, verify your shell's PATH order (e.g. `~/Library/pnpm` before `~/Library/pnpm/bin`), run `hash -r`, and verify with `ags -V` again.
 - **`ags skills` command availability:** Run `ags --help` to check whether your installed build supports `ags skills`. If it does not, edit `.skillsrc` directly.
 
@@ -214,6 +215,7 @@ mcp:
   enabled: true
   scope: project # project | user | snippets-only | disabled
   prompted: true # set to false to be re-asked next sync
+  # context_reuse: off # off (default) | native — Claude Code only, see below
 
 # MCP package-aware routing (on by default; MCP-only, no effect on sync output)
 routing:
@@ -227,6 +229,45 @@ The shadow routing candidate binds this policy: changing `routing.package_aware`
 makes `get_routing_status` report `stale` until the next `ags sync` republishes. Absent `routing` and
 an explicit `package_aware: true` with no packages are equivalent; key and list order do not matter.
 Candidates published before schema v3 read as `unsupported`, never `valid`. The same applies across versions: an older MCP server that predates schema v3 reports a current candidate as `unsupported`.
+
+### Native context reuse (Claude Code only)
+
+By default the MCP returns every matched skill body as a tool result, and Claude Code clears tool
+results as the session fills. Set `mcp.context_reuse: native` to let the host own that context
+instead:
+
+- `load_skills_for_files` / `load_skills_for_keywords` return a short pointer
+  (`delivery: native-skill <category>-<skill>`) instead of the body. `get_skill` and the other tools
+  are unchanged.
+- `ags sync` also writes a flat, byte-identical copy of each installed package to
+  `.claude/skills/<category>-<skill>/` (the same flat name Kiro uses). Claude Code only discovers
+  project skills at that depth, so `Skill(<category>-<skill>)` loads the same bytes as a
+  host-managed skill and re-sends them only when they are no longer in context. The nested
+  `.claude/skills/<category>/<skill>/` tree, indexes, and routing outputs are unchanged.
+- The copies are ownership-tracked like any installed file: edited copies are kept,
+  `custom_overrides` applies to both copies, and they are pruned when the setting returns to `off`,
+  when `claude` leaves `agents`, or when the skill is removed. Nothing else under `.claude/skills/`
+  is touched.
+
+Cost: listing each native skill costs about 12 tokens per skill per session (measured 1,240 tokens
+for 100 skills), and the body returns as a host skill message when invoked. Set
+`context_reuse: off` (or delete the key) and run `ags sync` to remove the copies; invalid values are
+treated as `off`.
+
+Caveats before you turn it on:
+
+- **Edit the nested copy, not the flat one.** The flat copy is a duplicate written by `ags sync`; a
+  user edit to the nested `SKILL.md` or `references/*` is kept (ownership records it), but it is not
+  propagated to the flat copy until the next sync installs it. Until then, the pointer check sees a
+  digest mismatch and serves the full body for that `SKILL.md`, so the rules are never wrong; edited
+  `references/` files are simply not reflected in what `Skill(...)` returns.
+- **A sync mid-session can leave the session on older bytes.** `ags sync` rewrites the flat copy;
+  Claude Code has already loaded the previous body, so `Skill(...)` may reply "already loaded"
+  (or re-send the new body if it was evicted). Re-invoke the skill after syncing, or restart the
+  session, when you changed a skill the session already holds.
+- **Colliding flat names are skipped.** `<category>-<skill>` is not unique (`a`+`b-c` vs `a-b`+`c`).
+  When two selected skills produce the same flat name, `ags sync` writes neither flat copy, warns
+  once, and leaves the nested installs intact; those skills stay on the full-body delivery path.
 
 `routing.package_aware: false` restores #400's merged `load_skills_for_files` output, including its
 manifest-based Angular SSR correction and no Package context block. `routing.packages` overrides package evidence for files
@@ -292,16 +333,18 @@ ags mcp disable                # Clear consent (keeps existing registrations; us
 ags mcp scope project          # Change scope: project | user | snippets-only | disabled
 ags mcp via auto               # auto | npx | global launch mode (auto prefers a version-matched global ags-mcp)
 ags mcp install                # Apply changes
-ags mcp upgrade                # Move a detected global ags-mcp and enabled configs to this CLI's pin
+ags mcp upgrade --compatible   # Refresh MCP at the project or CLI compatibility pin
 ags mcp uninstall --from=all   # Remove our entry from project + user configs; siblings preserved
 ags mcp snippets               # Regenerate ./mcp-config-snippets/ without touching runtime configs
 ```
 
-Launch mode defaults to `auto`: the generated entry uses a globally installed `ags-mcp` only when its `--version` exactly matches the CLI pin, and otherwise falls back to `npx -y --prefer-offline agent-skills-standard-mcp@<pin>`. With `via: global` (saved mode, or `ags mcp enable --via global`), `ags mcp enable` installs `agent-skills-standard-mcp@<pin>` globally via npm, verifies the reported version, then writes the runtime configs; a failed install or mismatched probe exits `1` and leaves `.skillsrc` and the configs untouched. `--install-global` remains available as an explicit trigger for the same install. `ags mcp status` prints the resolved launch line, the pin, and the detected global version; `ags mcp install --via <mode>` overrides the mode for that run without persisting it. `ags upgrade` does not rewrite runtime configs — run `ags sync` (or `ags mcp install`) to move them to the new pin; `ags mcp status` and `ags doctor` flag configured-vs-expected drift.
+Launch mode defaults to `auto`: the generated entry uses a globally installed `ags-mcp` only when its `--version` exactly matches the CLI pin, and otherwise falls back to `npx -y --prefer-offline agent-skills-standard-mcp@<pin>`. With `via: global` (saved mode, or `ags mcp enable --via global`), `ags mcp enable` installs `agent-skills-standard-mcp@<pin>` globally via npm, verifies the reported version, then writes the runtime configs; a failed install or mismatched probe exits `1` and leaves `.skillsrc` and the configs untouched. `--install-global` remains available as an explicit trigger for the same install. `ags mcp status` prints the resolved launch line, the pin, and the detected global version; `ags mcp install --via <mode>` overrides the mode for that run without persisting it. `ags mcp status` and `ags doctor` flag configured-vs-expected drift.
 
 The CLI **never** modifies user-home files (`~/.cursor/mcp.json`, `~/.gemini/settings.json`, etc.) unless you explicitly choose `scope: user` AND confirm each write. See [`mcp/README.md`](../mcp/README.md) for full details and [`mcp/ARCHITECTURE.md`](../mcp/ARCHITECTURE.md) for the threat model.
 
-`ags mcp upgrade [--dry-run] [--via auto|npx|global]` moves the whole integration to the effective pin — `mcp.version` when `.skillsrc` pins one, otherwise the version compiled into the running CLI, so `ags upgrade` is what moves that default. A detected stale global `ags-mcp` is replaced with `agent-skills-standard-mcp@<pin>` and re-probed (nonzero exit plus the manual `npm i -g` line on failure); enabled `project`/`user` configs are then rewritten at the configured scope, keeping configured `via` and the usual per-file user-scope prompts, and `--via` overrides the mode for that run only. With `via: global` (or `--via global`) and no readable global `ags-mcp`, it refuses to write configs that could not start: it prints the manual `npm i -g` line, exits `1`, and leaves existing configs untouched. `--dry-run` reports the plan and changes nothing, and is rejected (exit `1`) by every other `ags mcp` action; an absent global install is reported, never created implicitly; `.skillsrc` is never rewritten and nothing is published. Hosts pick up the new pin on their next MCP start.
+`ags upgrade` refreshes MCP using the upgraded CLI's compatibility pin, unless `.skillsrc` specifies `mcp.version`. It aligns a detected global `ags-mcp` and refreshes enabled configs at their configured scope and launch mode, with the usual per-file user-scope prompts. It does not add a missing global install or change `.skillsrc`. If MCP fails, the CLI stays installed and the command exits nonzero. Retry just MCP with `ags mcp upgrade --compatible`. Hosts pick up the change on their next MCP start.
+
+Standalone `ags mcp upgrade [version]` can follow the npm release or take an explicit target. Use `--compatible` instead of a target version to use the same pin as `ags upgrade`, or combine `--compatible` with `--dry-run` to preview the MCP changes. See the [MCP integration guide](../docs/mcp-integration-guide.md#moving-to-the-cli-pin-ags-mcp-upgrade).
 
 ## Installation Health: `ags doctor`
 

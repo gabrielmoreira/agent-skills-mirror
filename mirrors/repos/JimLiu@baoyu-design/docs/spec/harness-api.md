@@ -71,6 +71,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `inbox.return` | answers `inbox.return`: messages you took from a session's inbox and could not hand to its agent wait there again |
 | `wake.request.parts` | may put `userText` (the person's words) and `selectionSnapshot` (what was selected at Send) on a wake's `source.requests` entries |
 | `wake.comment.marks` | may put a comment's number `n`, its `target` and `space`, its newest `annotation` (marks drawn on the artifact) and `picture` (a PNG in the artifact folder) on a wake's `source.threads` entries and on `source.requests` entries that are comments; the agent's `text` has a `Comment: #n` line and the marks in words |
+| `wake.request.attachments` | may put `attachments` (the images the person added in the Shell's Ask pane: `name`, `type`, and the absolute `path` of each on this computer) on a wake's `source.requests` entries; the agent's `text` names the paths |
 | `sample.create` | calls `sample.create` on an adapter whose caps declare `sample`, takes its `sample.delta` notifications and sends `sample.cancel` |
 | `mcp.proxy` | sends a page's call of `host:<name>` to an adapter whose caps declare `mcp`: calls `mcp.listTools` and `mcp.callTool`, and sends `mcp.cancel` |
 | `session.start` | calls `session.start` on an adapter whose caps declare `sessions.start`, when the person picks its app for an artifact no session owns |

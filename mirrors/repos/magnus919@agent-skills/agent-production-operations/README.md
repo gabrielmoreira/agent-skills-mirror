@@ -88,6 +88,9 @@ alone cannot disable a subscription that can wake it again.
 
 ## Triggers
 
+- Bound fallback spending when a scheduled source check fails.
+- Define when a scheduled investigator should report a change, stay quiet or retire.
+
 Load this bundle when:
 - You are operating an agent that has passed evaluation and is being promoted to production.
 - You need to define a staged rollout with progressive authority expansion.

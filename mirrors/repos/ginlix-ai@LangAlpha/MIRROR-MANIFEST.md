@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 77 file(s) materialized.
+Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 78 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 77
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 77 |
+| Files         | 78 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -109,33 +109,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 48 | ✓ | [`plugins/langalpha_service/skills/langalpha-doc/SKILL.md`](plugins/langalpha_service/skills/langalpha-doc/SKILL.md) |
 | 49 | ✓ | [`plugins/langalpha_service/skills/onboarding/SKILL.md`](plugins/langalpha_service/skills/onboarding/SKILL.md) |
 | 50 | ✓ | [`plugins/langalpha_service/skills/order-execution/SKILL.md`](plugins/langalpha_service/skills/order-execution/SKILL.md) |
-| 51 | ✓ | [`plugins/langalpha_service/skills/run-workflow/SKILL.md`](plugins/langalpha_service/skills/run-workflow/SKILL.md) |
-| 52 | ✓ | [`src/harness/agent/AGENTS.md`](src/harness/agent/AGENTS.md) |
-| 53 | ✓ | [`src/harness/agent/middleware/compaction/AGENTS.md`](src/harness/agent/middleware/compaction/AGENTS.md) |
-| 54 | ✓ | [`src/harness/agent/middleware/member_context/AGENTS.md`](src/harness/agent/middleware/member_context/AGENTS.md) |
-| 55 | ✓ | [`src/harness/agent/prompts/templates/AGENTS.md`](src/harness/agent/prompts/templates/AGENTS.md) |
-| 56 | ✓ | [`src/harness/agent/subagents/AGENTS.md`](src/harness/agent/subagents/AGENTS.md) |
-| 57 | ✓ | [`src/harness/agent/tools/AGENTS.md`](src/harness/agent/tools/AGENTS.md) |
-| 58 | ✓ | [`src/harness/agent/transcript/AGENTS.md`](src/harness/agent/transcript/AGENTS.md) |
-| 59 | ✓ | [`src/harness/AGENTS.md`](src/harness/AGENTS.md) |
-| 60 | ✓ | [`src/harness/core/sandbox/AGENTS.md`](src/harness/core/sandbox/AGENTS.md) |
-| 61 | ✓ | [`src/harness/core/sandbox/browser_runtime/AGENTS.md`](src/harness/core/sandbox/browser_runtime/AGENTS.md) |
-| 62 | ✓ | [`src/harness/core/sandbox/jobs/AGENTS.md`](src/harness/core/sandbox/jobs/AGENTS.md) |
-| 63 | ✓ | [`src/harness/core/sandbox/livefs_runtime/AGENTS.md`](src/harness/core/sandbox/livefs_runtime/AGENTS.md) |
-| 64 | ✓ | [`src/harness/core/sandbox/toolset_runtime/AGENTS.md`](src/harness/core/sandbox/toolset_runtime/AGENTS.md) |
-| 65 | ✓ | [`src/packs/AGENTS.md`](src/packs/AGENTS.md) |
-| 66 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
-| 67 | ✓ | [`src/server/services/forks/AGENTS.md`](src/server/services/forks/AGENTS.md) |
-| 68 | ✓ | [`src/server/services/setup_settings/AGENTS.md`](src/server/services/setup_settings/AGENTS.md) |
-| 69 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
-| 70 | ✓ | [`src/tools/wakeups/AGENTS.md`](src/tools/wakeups/AGENTS.md) |
-| 71 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
-| 72 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
-| 73 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
-| 74 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
-| 75 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
-| 76 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 77 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 51 | ✓ | [`plugins/langalpha_service/skills/org-catalog/SKILL.md`](plugins/langalpha_service/skills/org-catalog/SKILL.md) |
+| 52 | ✓ | [`plugins/langalpha_service/skills/run-workflow/SKILL.md`](plugins/langalpha_service/skills/run-workflow/SKILL.md) |
+| 53 | ✓ | [`src/harness/agent/AGENTS.md`](src/harness/agent/AGENTS.md) |
+| 54 | ✓ | [`src/harness/agent/middleware/compaction/AGENTS.md`](src/harness/agent/middleware/compaction/AGENTS.md) |
+| 55 | ✓ | [`src/harness/agent/middleware/member_context/AGENTS.md`](src/harness/agent/middleware/member_context/AGENTS.md) |
+| 56 | ✓ | [`src/harness/agent/prompts/templates/AGENTS.md`](src/harness/agent/prompts/templates/AGENTS.md) |
+| 57 | ✓ | [`src/harness/agent/subagents/AGENTS.md`](src/harness/agent/subagents/AGENTS.md) |
+| 58 | ✓ | [`src/harness/agent/tools/AGENTS.md`](src/harness/agent/tools/AGENTS.md) |
+| 59 | ✓ | [`src/harness/agent/transcript/AGENTS.md`](src/harness/agent/transcript/AGENTS.md) |
+| 60 | ✓ | [`src/harness/AGENTS.md`](src/harness/AGENTS.md) |
+| 61 | ✓ | [`src/harness/core/sandbox/AGENTS.md`](src/harness/core/sandbox/AGENTS.md) |
+| 62 | ✓ | [`src/harness/core/sandbox/browser_runtime/AGENTS.md`](src/harness/core/sandbox/browser_runtime/AGENTS.md) |
+| 63 | ✓ | [`src/harness/core/sandbox/jobs/AGENTS.md`](src/harness/core/sandbox/jobs/AGENTS.md) |
+| 64 | ✓ | [`src/harness/core/sandbox/livefs_runtime/AGENTS.md`](src/harness/core/sandbox/livefs_runtime/AGENTS.md) |
+| 65 | ✓ | [`src/harness/core/sandbox/toolset_runtime/AGENTS.md`](src/harness/core/sandbox/toolset_runtime/AGENTS.md) |
+| 66 | ✓ | [`src/packs/AGENTS.md`](src/packs/AGENTS.md) |
+| 67 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
+| 68 | ✓ | [`src/server/services/forks/AGENTS.md`](src/server/services/forks/AGENTS.md) |
+| 69 | ✓ | [`src/server/services/setup_settings/AGENTS.md`](src/server/services/setup_settings/AGENTS.md) |
+| 70 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
+| 71 | ✓ | [`src/tools/wakeups/AGENTS.md`](src/tools/wakeups/AGENTS.md) |
+| 72 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
+| 73 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
+| 74 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
+| 75 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
+| 76 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
+| 77 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 78 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
 
 ---
 

@@ -89,6 +89,10 @@ refuses the write). See [Settings](../../docs/settings.md).
 - `skills/open-artifacts/`: the skill, carrying the daemon;
 - `hooks/hooks.json`: SessionStart, UserPromptSubmit and Stop.
 
+On Windows, all three hooks use `commandWindows`. Node reads `PLUGIN_ROOT` directly from the environment, so the
+same command works in PowerShell and `cmd.exe`, even when the plugin path contains spaces. Codex sets this variable
+for you.
+
 ## Pages that ask a model
 
 A page can ask a model for text (`use("sample")`). The Codex CLI can answer it with your own Codex plan: the page's

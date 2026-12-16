@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 40 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 5 followed patterns, 41 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 40 file(
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 40 |
+| Followed pats | 5 |
+| Files         | 41 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 4 followed patterns, 40 file(
 
 - `docs/subsystems/README.md`
 - `docs/code-standards.md`
+- `docs/translating.md`
 - `docs/contributors.md`
 - `LESSONS.md`
 
@@ -101,7 +102,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 37 | → | [`docs/code-standards.md`](docs/code-standards.md) |
 | 38 | → | [`docs/contributors.md`](docs/contributors.md) |
 | 39 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 40 | → | [`LESSONS.md`](LESSONS.md) |
+| 40 | → | [`docs/translating.md`](docs/translating.md) |
+| 41 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

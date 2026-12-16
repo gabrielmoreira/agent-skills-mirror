@@ -5,7 +5,7 @@ description: "In Codex, when asked to install, update, or save a Copybook tip, p
 
 # Copybook
 
-Copybook has 136 tips for coding agents: prompts, rules, checklists and setups, each from a post readers saved on X. They are filed under the 7 topics below. Each topic's list is a file beside this one; each tip's text is a file in its topic skill's references/.
+Copybook has 137 tips for coding agents: prompts, rules, checklists and setups, each from a post readers saved on X. They are filed under the 7 topics below. Each topic's list is a file beside this one; each tip's text is a file in its topic skill's references/.
 
 Pick the method for the user and use it: an installed skill, a Copybook tip, or both in order. They want the right one used, not a list to choose from.
 
@@ -85,11 +85,11 @@ Multi-agent roles, progress dashboards, handoffs, remote workflows. List: [long-
 
 Tips: 7-role-prompts-from-idea-to-done, bedtime-report-of-safe-tasks, coordinator-for-claude-and-codex, decision-page-for-long-tasks, goal-wrapper-and-5-prompts, grok-bot-team-of-6-roles, handoff-md-for-the-next-agent, herdr-app-opus-5-5-coordinates, herdr-claude-and-codex-panes, job-worth-a-dynamic-workflow, later-items-from-20-sessions, one-way-door-rules-when-to-ask, overnight-goal-for-open-issues, progress-dashboard-subagent, scheduled-agents-review, slow-computer-audit-for-agents, to-dos-first-in-long-reports, week-calendar-from-sessions.
 
-### Models and cost · 16 tips
+### Models and cost · 17 tips
 
 Model pairings, effort, cache timing, leftover quota. List: [model.md](model.md)
 
-Tips: 3-habits-burning-your-usage, advisor-opus-on-call, astra-without-default-subagents, claude-code-token-waste-audit, codex-setup-vs-the-gpt-6-2-guide, fable-5-2-agent-tree, fable-main-opus-subagents, hillclimb-a-cheaper-feature, leftover-quota-5-goal-prompts, old-rules-review-for-astra, old-rules-review-for-fable-5-2, openais-5-cheap-harness-rules, setup-review-by-the-model-guide, state-md-and-new-session-rules, status-line-cache-countdown, think-carefully-cleanup.
+Tips: 3-habits-burning-your-usage, advisor-opus-on-call, astra-without-default-subagents, claude-code-token-waste-audit, codex-setup-vs-the-gpt-6-2-guide, fable-5-2-agent-tree, fable-main-opus-subagents, gpt-6-3-astra-setup-review, hillclimb-a-cheaper-feature, leftover-quota-5-goal-prompts, old-rules-review-for-astra, old-rules-review-for-fable-5-2, openais-5-cheap-harness-rules, setup-review-by-the-model-guide, state-md-and-new-session-rules, status-line-cache-countdown, think-carefully-cleanup.
 
 ### Launch · 12 tips
 

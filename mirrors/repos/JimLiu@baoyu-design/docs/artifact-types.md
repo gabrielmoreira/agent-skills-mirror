@@ -21,7 +21,13 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 | `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
 | `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link | — (publishes to a Node or Cloudflare site) | No |
 
+On a Design page with many artboards, click a preview to load that artboard first.
+Turn on **Canvas FPS** in the zoom menu to check canvas redraws and the longest frame gap while panning or zooming.
+
 In Design, use the floating toolbar to format text and **Properties → Tweaks** to preview effects on a selected element. You can zoom and pan while a prototype runs. In a [multi-screen prototype](types/design.md#multi-screen-prototypes), edit screens separately and play the whole flow from Main. Design also supports area comments that follow the reviewed part of a layout and tell your agent which elements were inside.
+
+In Design, Whiteboard, Slides, Sheets and Docs, pinching over the toolbar zooms the content by default, even in comment mode. The tools stay the same size.
+In Motion, pinch over the timeline or the versions grid to zoom that view. The title bar in these editors ignores pinches.
 
 In Motion, use the scene names and durations below the picture to find a shot. The editing tools sit below the timeline.
 Open **Version history** from the top bar to preview earlier cuts. Restoring one creates a
@@ -104,11 +110,16 @@ An editor’s own Ask field (Slides, Design, Design System, Whiteboard, Sheets, 
 neither is what the editor adds after them (the selection, the slide). The whiteboard’s cursor chat is a short bubble
 and stops at 500 characters.
 
-In the Shell’s Ask pane, press **Enter** to send or hand over, and **Shift+Enter** or **Alt+Enter** (Option+Enter
-on Mac) for a new line. Hiding the pane keeps your draft along with the session, app, model and reasoning effort
-you picked. If your choice becomes unavailable, pick again before sending. Reopening the pane while a hand-over
-is in progress lets you keep writing, and sending stays disabled until the hand-over finishes. Refreshing the page
-or switching artifacts clears the draft.
+In the Shell’s Ask pane, press **Enter** to send or hand over, and **Shift+Enter** or **Alt+Enter** (Option+Enter on
+Mac) for a new line. Add up to 4 images to a message (PNG, JPEG, GIF or WebP, at most 20 MB each) with the image
+button, by pasting, or by dropping them on the box; a message with images needs a few words too. The agent gets each
+image as a file on this computer, and your message in Ask history names them. Images are offered on this computer’s
+Shell only, not on a cloud host. Drag the pane’s left edge to make it wider or narrower (360 to 720 pixels, at most
+three quarters of the window), or focus the edge and use the arrow keys (Shift for bigger steps), **Home** and
+**End**; double-click it to go back to the first width. The width is kept for every artifact. Hiding the pane keeps
+your draft along with the session, app, model and reasoning effort you picked. If your choice becomes unavailable,
+pick again before sending. Reopening the pane while a hand-over is in progress lets you keep writing, and sending
+stays disabled until the hand-over finishes. Refreshing the page or switching artifacts clears the draft.
 
 When you hand an empty artifact to a local session, the agent gets your brief and instructions for taking over.
 Your message in Ask history shows just the brief, even in a new tab.

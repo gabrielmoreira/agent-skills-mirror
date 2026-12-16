@@ -170,6 +170,9 @@ Token**，从 **Edit Cloudflare Workers** 模板开始），存在权限 600 的
 
 ### 4. 写你自己的配置文件
 
+要允许[可信内部门户](hosting.zh-CN.md#在门户中嵌入作品)嵌入作品，在 `vars` 中加入 `"OA_FRAME_ANCESTORS": "https://portal.example.com"`。
+省略此项时禁止嵌入。需要登录时，给应用选一个与门户同站的域名。`workers.dev` 上的应用与 `example.com` 上的门户跨站。
+
 你的账号 id、数据库 id 和域名不应该放进仓库里的 `wrangler.jsonc`。把它复制成 `wrangler.local.jsonc`（这个名字在
 `deploy/cloudflare/.gitignore` 里，git 永远看不到它）：
 

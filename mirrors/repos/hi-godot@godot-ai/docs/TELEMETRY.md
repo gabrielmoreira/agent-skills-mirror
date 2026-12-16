@@ -25,7 +25,7 @@ Every **failed** MCP tool call, and every resource call, emits one
 - `sub_action` — for rollup tools, the `op` (e.g. `save_as` for `scene_manage`)
 - `success` bool
 - `duration_ms`
-- an error *category* on failure — the structured error-code value for `GodotCommandError` (plus an allowlisted `sub_code` for `EDITOR_NOT_READY`, `TRANSPORT_OUTCOME_UNKNOWN` or `FILESYSTEM_DISCOVERY_FAILED`, and for `INVALID_PARAMS` from `filesystem_manage` only), otherwise just the exception class name. Exception message text never leaves the process (it can embed project paths).
+- an error *category* on failure — the structured error-code value for `GodotCommandError`, otherwise just the exception class name. Fixed subcodes can identify editor readiness, unknown transport outcomes, filesystem discovery failures, invalid filesystem mutations and game readiness. For `game_manage` and `editor_screenshot`, `INTERNAL_ERROR` can also identify a missing session, timeout, runtime control failure or game-reported error. A readiness subcode can show that the game was paused at a debugger break. Messages, paths and raw debugger details are excluded.
 - the hashed `session_id` if the tool targets a specific editor
 
 **Successful** tool calls are not sent individually. The server counts them
@@ -41,6 +41,11 @@ the window since the previous flush. Its `data` holds `window_start` /
   60000 ms, the last bucket counting everything slower (`ok` = `sum(h)`)
 
 Successful calls have no individual timestamps or exact durations.
+
+For failed filesystem mutations, `error_detail` can identify which check
+refused an oversized owner or whether streaming had started when discovery
+expired. These are fixed categories. Filenames, UID values and file contents
+stay local.
 
 ### Startup
 

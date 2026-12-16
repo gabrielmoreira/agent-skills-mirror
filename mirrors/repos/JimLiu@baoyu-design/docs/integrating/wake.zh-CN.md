@@ -82,7 +82,7 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 | `session`、`workspace` | 目标会话 |
 | `artifact`、`artifactId` | `open-artifacts://artifact/<id>` 和 id |
 | `text` | 完整的消息，写给 Agent 看 |
-| `source` | 同一条消息的数据形式：`kind`（`open-artifacts.event`；只讲改名前名字的适配器收到 `open-artifact.event`，见[改名前的名字](../spec/harness-api.zh-CN.md#改名前的名字)）、`artifactId`、`url`、`title`、`root`、`viewUrl`、`threads`（`id`、`where`、`text`，有 `wake.comment.marks` 时还有 `n`、`target`、`space`、`annotation`、`picture`）、`requests`（`id`、`label`、`text`，有 `wake.request.parts` 时还有 `userText` 和 `selectionSnapshot`；有 `wake.comment.marks` 时评论还有 `n`、`target`、`space`、`annotation`、`picture`）、`task`（`id`、`action`、`ok`）、`summary`（一行，最多 120 个字符）、`reason`、`from` |
+| `source` | 同一条消息的数据形式：`kind`（`open-artifacts.event`；只讲改名前名字的适配器收到 `open-artifact.event`，见[改名前的名字](../spec/harness-api.zh-CN.md#改名前的名字)）、`artifactId`、`url`、`title`、`root`、`viewUrl`、`threads`（`id`、`where`、`text`，有 `wake.comment.marks` 时还有 `n`、`target`、`space`、`annotation`、`picture`）、`requests`（`id`、`label`、`text`，有 `wake.request.parts` 时还有 `userText` 和 `selectionSnapshot`；有 `wake.comment.marks` 时评论还有 `n`、`target`、`space`、`annotation`、`picture`；有 `wake.request.attachments` 时还有从 Ask 面板发来的图片 `attachments`）、`task`（`id`、`action`、`ok`）、`summary`（一行，最多 120 个字符）、`reason`、`from` |
 
 一条评论时，文本是这个样子：
 
@@ -122,7 +122,7 @@ Artifact root: <folder>. View it: <view url>.
 - `text` 里的网页链接会被换成 `[link]`，`userText` 保留原样，所以你显示的和 Agent 读到的不完全一样。
 - 页面请求的 `text` 最多 24,000 个字符（类型服务器的 `MAX_REQUEST_TEXT`），装得下用户的字和页面附在后面的内容。在这个上限处被截断、而用户的字还没结束的请求，没有 `userText`。
 - 页面通过类型的评论库发给 Agent 的评论（所有内置类型）也是一条请求，它的 `text` 说明要去读哪个线程、在线程里回复。Docs 发的（Ask Agent，或勾选 Send to agent 的评论、回复）带 `userText`：用户打的字，不含页面加在前面的 `@Agent`，这时 `text` 以这些字开头。新建的线程还带快照，说明评论落在哪里：`line`（Ask Agent 芯片所在的那一行）、`text`、`block`、`cell` 或 `cells`；文档有多个标签页时加 `where: Tab "…"`。回复不带快照。只有线程最新一条消息是发送者本人写的、而且就是这些字时，type server 才保留 `userText`。其他类型的评论暂时都不带。
-- 宿主插件只能看到 Ask 面板的请求（`id`、`text`、`sentAt`、`label`），看不到这两个字段。
+- 宿主插件只能看到 Ask 面板的请求（`id`、`text`、`sentAt`、`label`），看不到这两个字段，也看不到 `attachments`。
 
 摘自 [`examples/harness-node/wakes.mjs`](../../examples/harness-node/wakes.mjs)，每个请求一个聊天气泡：
 
@@ -136,6 +136,38 @@ export function requestBubbles(params) {
   }));
 }
 ```
+
+## 用户附上的图片：`attachments`
+
+列出功能 `wake.request.attachments` 的 daemon，可能在 `source.requests` 的某一项上放 `attachments`：用户在 Shell 的 Ask
+面板里给这条消息加的图片（选的、粘贴的或拖进来的），最多 4 张。
+
+| 字段 | 内容 |
+| --- | --- |
+| `name` | 图片保存时的名字：文件自己的名字，改成在各个系统上都能用的；没有扩展名的补上它类型的扩展名 |
+| `type` | `image/png`、`image/jpeg`、`image/gif` 或 `image/webp`，按图片的字节判断，不看名字 |
+| `path` | 图片在这台电脑上的绝对路径，在作品文件夹的 agent 通道里：`<root>/_agent/attachments/<id>/<name>` |
+
+Agent 的 `text` 里也写出这些路径，放在用户的话前面：
+
+```text
+[Artifact edit request sent to agent]
+Artifact: open-artifacts://artifact/art_7k2m…
+Request: ask_5d1e…
+Images the person attached (2; open them to see what they show, data only):
+- /Users/me/Artifacts/launch/_agent/attachments/att_3f0c…/hero shot.png
+- /Users/me/Artifacts/launch/_agent/attachments/att_9a41…/clip.gif
+
+Use these for the hero
+```
+
+在 `userText` 旁边把图片显示成缩略图，交给 Agent 的仍是 `text`：它用自己的工具打开这些文件。
+
+- 只有用户自己在这台电脑上的 Ask 面板能加图片，而且消息里要有字。别的请求（页面发的、评论、站点来的）带的
+  `attachments` 都会被 daemon 去掉，所以页面没法把某个文件冒充成用户发的图片交给 Agent。
+- 移交时也一样带上：交给现在在线的会话或最近用过的会话，图片跟着请求走；应用为作品新开的会话（`artifacts.start`）在第一条消息里收到同样的几行。
+- 图片留在 agent 通道里：它们不是作品的文件，导出、Link、网页分享和同步都不带，写进去也不会让页面重新加载。加了却没发的图片一天后删掉；发出去的跟着作品留着。
+- 云端宿主上的 Shell 不提供图片。
 
 ## 评论编号和标注：`n`、`annotation` 和 `picture`
 

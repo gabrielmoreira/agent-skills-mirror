@@ -37,6 +37,11 @@ agent's restart need it. `p4dev server --pi dev` runs it in the foreground inste
 `~/.local/state/pi/pis/dev/logs/server.log` on Linux). Plugins of your own go in `~/.config/pi/server/dev/plugins/`
 (the Pi's plugin root, one folder or repository each, [plugins.md](plugins.md) §1); those in
 `~/.config/pi/plugins/` every Pi loads, the Pi's own winning a name they share.
+A plugin in a repository of its own, outside the checkout, follows [writing-plugins.md](writing-plugins.md): `p4 plugin
+new` writes it and adds it as a source of the Pi (planned), and against a checkout it depends on a local release
+(`npm run release:p4:local`, then `--p4 <release folder>`), never on the checkout's files. After a version bump, a pin
+change or an edit of `docs/recipes/rc-counter`, `npm run examples:write` regenerates `examples/hello`, the scaffold's
+output (`test/plugin-scaffold.test.ts` fails while it differs).
 
 Open the owner link, then make the place the agent works in: in the coding app, **+ New** → **Project**, its Folder
 **This device** and `~/pi`. Its sessions work in the checkout with the coding tools (read, write, edit, bash), and
@@ -49,6 +54,8 @@ After editing plugin files, apply them from a script: await tools.pi__control__p
   (or in your shell: node --conditions=source --disable-warning=ExperimentalWarning apps/p4/src/bin.ts apply --pi dev).
 If the apply says "restart needed", check (cd apps/p4 && npm run check), then restart from a script:
   await tools.pi__control__plugins__restart({}); your run goes on after it. Never p4 restart from your shell.
+  A restart is refused while the checkout isn't installed or built (after a pull or checkout): run what it says
+  (npm ci --ignore-scripts, npm run build at the repository's root), then restart again.
 Commit small, by explicit paths (docs/process.md).
 ```
 
@@ -72,7 +79,13 @@ Commit small, by explicit paths (docs/process.md).
 
    The server, every running worker and the pages reload the changed plugins; running calls finish on the old code;
    tables stay. A plugin whose new code fails keeps its old code: the failure shows on the Plugins page and in the
-   apply's lines, and nothing else is hurt. Fix and apply again.
+   apply's lines, and nothing else is hurt. Fix and apply again. The apply only publishes the pages' new scripts: the
+   pages load them after it answered, so a web facet that builds but throws in the page (`failed to load in a page:
+   …`) shows on the Plugins page and in the server's log as soon as the owner's page reports it, and in the next
+   apply's `web` line. While a file of the page's base changed (`/v1`, `src/web/`: restart needed), an apply publishes
+   no page scripts: its `web` line fails with `base code changed: restart first` and those files, the page plugins stay
+   changed, and the first apply after the restart publishes them (scripts built against the new `/v1` would fail on the
+   page's old base).
 3. **Restart for a base change.** The base is what the server's, the workers' and the page's bases read: `src/` (the
    `/v1*` entry points and the things layer among it) and Chord, never a plugin's file (a built-in's contract is
    bundled into the plugins that import it) ([base.md](base.md), "Apply and restart"). An apply changes none of it and
@@ -86,6 +99,11 @@ Commit small, by explicit paths (docs/process.md).
      end (the server's close stops it; at most 2 minutes, else it fails saying the server did not restart), runs again
      on the next worker, sees a newer server and answers `{ restarted: true }` without asking again; the run goes on
      from there.
+
+   Both first check that the server would start on the checkout as it is: its packages installed as
+   `package-lock.json` says, no built file its bases load older than its source, its code loading. If not, the
+   restart is refused, the server keeps running, and the answer says each problem and what to run (`npm ci
+   --ignore-scripts`, `npm run build` at the repository's root); `p4 restart` refuses the same way.
 
    The server closes and its supervisor starts it again at once on the new base; open pages come back on it (a page
    whose base changed reloads); the session's worker comes back and the agent's run goes on through Durable (a read
@@ -116,8 +134,13 @@ session `p4dev restart --pi dev` is safe: it restarts another Pi.
 
 What the supervisor does (`src/supervisor.ts`) decides what you see:
 
-- **The server fails before it listens** (a syntax error, a throw in a start step): the supervisor gives up and ends.
-  The page says offline (the service worker keeps it) and stays so; `p4dev status --pi dev` says nothing runs.
+- **The server fails before it listens** (a syntax error, a throw in a start step) at the supervisor's first start:
+  the supervisor gives up and ends. The page says offline (the service worker keeps it) and stays so; `p4dev status
+  --pi dev` says nothing runs.
+- **It fails before it listens after a restart** (an earlier start served): the supervisor starts it again after 1,
+  2, 4, 8 and 16 s (`the server died before it served (exit 1); starting it again in 1000 ms (1 of 5)`), then gives
+  up and ends. A start that comes up after such tries says so: `p4dev status --pi dev`'s `failed starts` row, and the
+  agent's restart answer.
 - **It crashes after it listened:** the supervisor starts it again after 1 s, doubling per crash in a row up to 30 s
   (a minute up resets it). The log shows `the server exited with <code>; starting it again in <ms> ms`.
 
@@ -150,7 +173,8 @@ dev`). Once the server runs, the session resumes where it was; give its agent th
   run.
 - **Never leave a broken change in the checkout over a restart.** Set it aside first (above).
 - **Pulling** (`git pull --rebase`) changes the running Pi too: apply for plugin changes, restart when it says restart
-  needed; stored data migrates as each store opens.
+  needed; stored data migrates as each store opens. A pull that changed the lockfile or a package's sources needs `npm
+  ci --ignore-scripts` and `npm run build` before the restart, which refuses until then.
 - **By explicit paths:** other sessions of the same Pi may be editing the checkout.
 
 ## Several people and agents

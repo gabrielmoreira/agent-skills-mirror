@@ -46,7 +46,10 @@ While working, only what the change touches; every command is in [testing.md](te
 
 | When | Run |
 | --- | --- |
-| every commit | the root check (the pre-commit hook runs it), `cd apps/p4 && npm run check` (it type-checks `bench/**` and every page stand-in test: one beside its browser twin is named `<name>.stand-ins.test.tsx`, as the api-surface test holds, since TypeScript drops an `x.test.tsx` beside an `x.test.ts`), the test files of what you changed |
+| every commit | `npm run check` at the repository root (the pre-commit hook runs it: hooks stay on, never `--no-verify`); it includes p4's check, `cd apps/p4 && npm run check` (which type-checks `bench/**` and every page stand-in test: one beside its browser twin is named `<name>.stand-ins.test.tsx`, as the api-surface test holds, since TypeScript drops an `x.test.tsx` beside an `x.test.ts`), the gating tests below, the test files of what you changed |
+| every commit, the gating tests (fast, no browser) | `npm test -- test/api-surface.test.ts test/mutation-paths.test.ts test/assert-operands.test.ts test/entry-points.test.ts plugins/translations-de/test/catalogs.test.ts`: what a plugin may import, every mutation rule's `find` still in its file, no element in a comparing assertion, the entry points' names, every text translated |
+| an interface's new version | every reader of the interface moves to it in the same change, not only its implementers (target-api §7) |
+| a change to a flow (what a person does, step by step) | the Linear issue that owns the flow first, for the decisions already taken there |
 | a doc's code imports or an API name changed (renamed, moved, removed) | `npm run check:doc-imports`, and a grep of the docs' prose for the name |
 | a page or a view changed | its browser tests (`P4_BROWSER_TESTS=1 CHROMIUM_BIN=…`), at phone and desktop |
 | a rule added or changed in the base, the things layer or the harness | the mutation rules over it (`testing.md` rule 12) |
@@ -72,6 +75,12 @@ The loop, for every change a person sees:
    `openai-codex/gpt-6.3-astra`): correctness and robustness (concurrency, failures, cost). Bugs and
    design misfits are fixed in follow-up commits; a reviewer's reproduction becomes a test named after its rule.
    Plugins and UI get no separate review round; Mario's and Armin's code review on main catches the rest.
+
+**An agent given a task** (a review, a build, a fix): reads the area's guide ([README.md](README.md) gives the reading
+path) and the change in full first; replies with the task in a few sentences and its open questions before it works;
+works in a worktree of its own, never another agent's; backs each finding with a failing test where one can show it;
+runs every command with a timeout, and nothing long in the foreground (start it in the background, read its log).
+Brief Astra as a correctness and robustness reviewer, never as an attacker: its provider refuses such sessions.
 
 ## Land
 

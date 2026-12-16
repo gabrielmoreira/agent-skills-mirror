@@ -1,7 +1,7 @@
-# Kortix Bot over iMessage (v1, built, behind `kortix_bot`)
+# Kortix Bot over iMessage (v1, built, behind `kortix_v2_ux`)
 
-Status: v1 is built. Bots have one flag, `kortix_bot`; iMessage has no flag of its
-own. iMessage is on for a workspace when `kortix_bot` is on for it AND the server
+Status: v1 is built. Bots have one flag, `kortix_v2_ux`; iMessage has no flag of its
+own. iMessage is on for a workspace when `kortix_v2_ux` is on for it AND the server
 has an iMessage provider configured (`imessageConfigured()`, section 5.7). Only the
 `local` provider is tested; the hosted adapter (`provider-linq.ts`) follows the
 provider's public docs and is UNVERIFIED until a provider trial. Section 9 lists
@@ -75,7 +75,7 @@ ask for a quote. Name the chosen provider in this file when the trial ends.
 The Bot settings modal (`packages/ui/src/workspace/bots/bot-settings-modal.tsx`) has
 an **iMessage** pane (`bot-settings-imessage.tsx`). It shows when the handles read
 says `available: true` (the server has a provider) and the Bot is not archived; the
-Bots area itself renders only under `kortix_bot`. A person with only `use` gets the gear, and it opens this
+Bots area itself renders only under `kortix_v2_ux`. A person with only `use` gets the gear, and it opens this
 pane. The pane shows:
 
 1. **Open Messages**: the link `sms:<line>&body=<pairing text>`. On a Mac or iPhone
@@ -188,7 +188,7 @@ The job (`handleImessageInbound`), in order:
 2. A pairing text → section 5.5.
 3. An unknown handle → "isn't connected", at most once per hour per handle.
 4. A line command → section 4.4.
-5. `imessageBotGate`: `kortix_bot` on for the Bot's workspace and an iMessage
+5. `imessageBotGate`: `kortix_v2_ux` on for the Bot's workspace and an iMessage
    provider configured, Bot not archived, the person may start sessions and has
    `use`. Flag off or no provider → "iMessage is unavailable right now." and the
    pairing stays. Anything else → the pairing is deleted and the
@@ -248,7 +248,7 @@ The job (`handleImessageInbound`), in order:
 | `DELETE /bots/{botId}/imessage/handles/{handle}` | the handle's owner, or `configure`; a person | `204`; no provider → `404 imessage_unavailable` |
 | `POST /v1/webhooks/imessage` | provider HMAC | section 5.4 |
 
-All three routes sit behind the `kortix_bot` gate (`403 feature_disabled` while it
+All three routes sit behind the `kortix_v2_ux` gate (`403 feature_disabled` while it
 is off). A session token gets `403 bot_forbidden` on them. Errors are the Bot
 errors plus `404 imessage_unavailable`.
 

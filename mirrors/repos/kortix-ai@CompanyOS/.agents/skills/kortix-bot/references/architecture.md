@@ -5,7 +5,7 @@
 How the Kortix Bot works end to end, from the database row to the bubble on screen. Each claim points at the file that makes it true.
 
 - **Version:** v0, the first release behind the flag.
-- **Flag:** `kortix_bot`, off by default, scoped to one workspace at a time.
+- **Flag:** `kortix_v2_ux`, off by default, scoped to one workspace at a time.
 - **Code read:** 2026-12-03. Update this file in the same change as the code it describes.
 
 ---
@@ -39,7 +39,7 @@ Bots and Spaces are separate: no Bot work goes through Spaces.
 
 ## 2. Feature flag
 
-- **Key:** `kortix_bot`, defined in `apps/api/src/feature-flags/registry.ts`.
+- **Key:** `kortix_v2_ux` (was `kortix_bot` until 2026-12-15; that key is withdrawn into it), defined in `apps/api/src/feature-flags/registry.ts`.
 - **State:** stability experimental, `wip: true`, platform default off.
 
 **While it is off:**
@@ -472,7 +472,7 @@ The app answers only while the task's sandbox runs. When it has stopped, the bro
 - **Duplicates:** the server gives a waiting prompt a new id when it delivers it. The session's own prompt list pairs the two ids, so the optimistic bubble and the delivered message never both show.
 - **Other people's queued prompts:** they wait for the log, where they carry their sender's name.
 
-**Navigation entry points (flag `kortix_bot`):**
+**Navigation entry points (flag `kortix_v2_ux`):**
 - the icon rail's Bots button, when `sidebar_rail` is on;
 - the sidebar's Bots row, when `sidebar_rail` is off (first row, or top of the Spaces list with `chat` on);
 - ⌘K "Bots" (`proj-bots` in `apps/web/src/lib/menu-registry.ts`).

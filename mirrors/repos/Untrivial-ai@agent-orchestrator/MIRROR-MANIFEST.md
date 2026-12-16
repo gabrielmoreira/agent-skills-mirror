@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 19 followed patterns, 77 file(s) materialized.
+Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 19 followed patterns, 76 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 19 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 19 |
-| Files         | 77 |
+| Files         | 76 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -115,45 +115,44 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 36 | ✓ | [`integrations/grok-bot/skills/ao-actions/SKILL.md`](integrations/grok-bot/skills/ao-actions/SKILL.md) |
 | 37 | ✓ | [`integrations/grok-bot/skills/ao-answer/SKILL.md`](integrations/grok-bot/skills/ao-answer/SKILL.md) |
 | 38 | ✓ | [`integrations/grok-bot/skills/ao-checkup/SKILL.md`](integrations/grok-bot/skills/ao-checkup/SKILL.md) |
-| 39 | ✓ | [`integrations/grok-bot/skills/ao-cleanup/SKILL.md`](integrations/grok-bot/skills/ao-cleanup/SKILL.md) |
-| 40 | ✓ | [`integrations/grok-bot/skills/ao-event/SKILL.md`](integrations/grok-bot/skills/ao-event/SKILL.md) |
-| 41 | ✓ | [`integrations/grok-bot/skills/ao-handoff/SKILL.md`](integrations/grok-bot/skills/ao-handoff/SKILL.md) |
-| 42 | ✓ | [`integrations/grok-bot/skills/ao-learnings/SKILL.md`](integrations/grok-bot/skills/ao-learnings/SKILL.md) |
-| 43 | ✓ | [`integrations/grok-bot/skills/ao-orchestrator/SKILL.md`](integrations/grok-bot/skills/ao-orchestrator/SKILL.md) |
-| 44 | ✓ | [`integrations/grok-bot/skills/ao-proof/SKILL.md`](integrations/grok-bot/skills/ao-proof/SKILL.md) |
-| 45 | ✓ | [`integrations/grok-bot/skills/ao-report/SKILL.md`](integrations/grok-bot/skills/ao-report/SKILL.md) |
-| 46 | ✓ | [`integrations/grok-bot/skills/ao-rules/SKILL.md`](integrations/grok-bot/skills/ao-rules/SKILL.md) |
-| 47 | ✓ | [`integrations/grok-bot/skills/ao-setup/SKILL.md`](integrations/grok-bot/skills/ao-setup/SKILL.md) |
-| 48 | ✓ | [`integrations/grok-bot/skills/ao-status/SKILL.md`](integrations/grok-bot/skills/ao-status/SKILL.md) |
-| 49 | ✓ | [`integrations/grok-bot/skills/ao-templates/SKILL.md`](integrations/grok-bot/skills/ao-templates/SKILL.md) |
-| 50 | ✓ | [`integrations/grok-bot/skills/ao-tracker/SKILL.md`](integrations/grok-bot/skills/ao-tracker/SKILL.md) |
-| 51 | ✓ | [`integrations/grok-bot/skills/ao-update/SKILL.md`](integrations/grok-bot/skills/ao-update/SKILL.md) |
-| 52 | ✓ | [`integrations/grok-bot/skills/ao-usage/SKILL.md`](integrations/grok-bot/skills/ao-usage/SKILL.md) |
-| 53 | ✓ | [`integrations/grok-bot/skills/ao-watch/SKILL.md`](integrations/grok-bot/skills/ao-watch/SKILL.md) |
-| 54 | ✓ | [`packages/cloud-client/README.md`](packages/cloud-client/README.md) |
-| 55 | ✓ | [`packages/mobile/README.md`](packages/mobile/README.md) |
-| 56 | ✓ | [`packages/mobile/scripts/README.md`](packages/mobile/scripts/README.md) |
-| 57 | ✓ | [`packages/product-ui/README.md`](packages/product-ui/README.md) |
-| 58 | ✓ | [`test/cli/README.md`](test/cli/README.md) |
-| 59 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 60 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 61 | → | [`DESIGN.md`](DESIGN.md) |
-| 62 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 63 | → | [`docs/backend-code-structure.md`](docs/backend-code-structure.md) |
-| 64 | → | [`docs/cli/README.md`](docs/cli/README.md) |
-| 65 | → | [`docs/development.md`](docs/development.md) |
-| 66 | → | [`docs/documentation-map.md`](docs/documentation-map.md) |
-| 67 | → | [`docs/self-hosted-remote.md`](docs/self-hosted-remote.md) |
-| 68 | → | [`docs/STATUS.md`](docs/STATUS.md) |
-| 69 | → | [`docs/telemetry.md`](docs/telemetry.md) |
-| 70 | → | [`README.md`](README.md) |
-| 71 | → | [`translations/README.de.md`](translations/README.de.md) |
-| 72 | → | [`translations/README.es.md`](translations/README.es.md) |
-| 73 | → | [`translations/README.fr.md`](translations/README.fr.md) |
-| 74 | → | [`translations/README.ja.md`](translations/README.ja.md) |
-| 75 | → | [`translations/README.ko.md`](translations/README.ko.md) |
-| 76 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
-| 77 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
+| 39 | ✓ | [`integrations/grok-bot/skills/ao-event/SKILL.md`](integrations/grok-bot/skills/ao-event/SKILL.md) |
+| 40 | ✓ | [`integrations/grok-bot/skills/ao-handoff/SKILL.md`](integrations/grok-bot/skills/ao-handoff/SKILL.md) |
+| 41 | ✓ | [`integrations/grok-bot/skills/ao-learnings/SKILL.md`](integrations/grok-bot/skills/ao-learnings/SKILL.md) |
+| 42 | ✓ | [`integrations/grok-bot/skills/ao-orchestrator/SKILL.md`](integrations/grok-bot/skills/ao-orchestrator/SKILL.md) |
+| 43 | ✓ | [`integrations/grok-bot/skills/ao-proof/SKILL.md`](integrations/grok-bot/skills/ao-proof/SKILL.md) |
+| 44 | ✓ | [`integrations/grok-bot/skills/ao-report/SKILL.md`](integrations/grok-bot/skills/ao-report/SKILL.md) |
+| 45 | ✓ | [`integrations/grok-bot/skills/ao-rules/SKILL.md`](integrations/grok-bot/skills/ao-rules/SKILL.md) |
+| 46 | ✓ | [`integrations/grok-bot/skills/ao-setup/SKILL.md`](integrations/grok-bot/skills/ao-setup/SKILL.md) |
+| 47 | ✓ | [`integrations/grok-bot/skills/ao-status/SKILL.md`](integrations/grok-bot/skills/ao-status/SKILL.md) |
+| 48 | ✓ | [`integrations/grok-bot/skills/ao-templates/SKILL.md`](integrations/grok-bot/skills/ao-templates/SKILL.md) |
+| 49 | ✓ | [`integrations/grok-bot/skills/ao-tracker/SKILL.md`](integrations/grok-bot/skills/ao-tracker/SKILL.md) |
+| 50 | ✓ | [`integrations/grok-bot/skills/ao-update/SKILL.md`](integrations/grok-bot/skills/ao-update/SKILL.md) |
+| 51 | ✓ | [`integrations/grok-bot/skills/ao-usage/SKILL.md`](integrations/grok-bot/skills/ao-usage/SKILL.md) |
+| 52 | ✓ | [`integrations/grok-bot/skills/ao-watch/SKILL.md`](integrations/grok-bot/skills/ao-watch/SKILL.md) |
+| 53 | ✓ | [`packages/cloud-client/README.md`](packages/cloud-client/README.md) |
+| 54 | ✓ | [`packages/mobile/README.md`](packages/mobile/README.md) |
+| 55 | ✓ | [`packages/mobile/scripts/README.md`](packages/mobile/scripts/README.md) |
+| 56 | ✓ | [`packages/product-ui/README.md`](packages/product-ui/README.md) |
+| 57 | ✓ | [`test/cli/README.md`](test/cli/README.md) |
+| 58 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 59 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 60 | → | [`DESIGN.md`](DESIGN.md) |
+| 61 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 62 | → | [`docs/backend-code-structure.md`](docs/backend-code-structure.md) |
+| 63 | → | [`docs/cli/README.md`](docs/cli/README.md) |
+| 64 | → | [`docs/development.md`](docs/development.md) |
+| 65 | → | [`docs/documentation-map.md`](docs/documentation-map.md) |
+| 66 | → | [`docs/self-hosted-remote.md`](docs/self-hosted-remote.md) |
+| 67 | → | [`docs/STATUS.md`](docs/STATUS.md) |
+| 68 | → | [`docs/telemetry.md`](docs/telemetry.md) |
+| 69 | → | [`README.md`](README.md) |
+| 70 | → | [`translations/README.de.md`](translations/README.de.md) |
+| 71 | → | [`translations/README.es.md`](translations/README.es.md) |
+| 72 | → | [`translations/README.fr.md`](translations/README.fr.md) |
+| 73 | → | [`translations/README.ja.md`](translations/README.ja.md) |
+| 74 | → | [`translations/README.ko.md`](translations/README.ko.md) |
+| 75 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
+| 76 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
 
 ---
 

@@ -8,6 +8,77 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.28.6] - 2026-12-15
+
+Hosted sites can let trusted portals display individual artifacts and notify plugins when comments enter the owner’s outbox.
+
+### Added
+
+- Site administrators can allow trusted portals to embed individual artifacts with existing access permissions. Other site pages remain protected ([#164](https://github.com/openartifactsai/open-artifacts/issues/164)).
+- Site plugins can subscribe to queued Page comments and editor feedback ([#165](https://github.com/openartifactsai/open-artifacts/issues/165)).
+
+### Fixed
+
+- Staged page requests stay out of delivery plugins until the owner confirms them, on both Node and Cloudflare ([#165](https://github.com/openartifactsai/open-artifacts/issues/165)).
+
+### Integrators
+
+- Set `OA_FRAME_ANCESTORS` to allow trusted portal origins. Hosted frames do not participate in the local Shell host protocol.
+- Subscribe to `agent.comments_queued` for a stable ID per send. Drafts, denied requests and directly delivered requests do not trigger the event. Link or remote MCP still handles delivery.
+
+## [0.28.5] - 2026-12-15
+
+Hermes gateway profiles now keep their Open Artifacts sessions and publishing accounts separate.
+
+### Fixed
+
+- Hermes uses each profile’s own CLI, session map and site credentials even when profiles share a plugin folder. Profiles without a configured Open Artifacts home get a separate runtime directory ([#163](https://github.com/openartifactsai/open-artifacts/issues/163)).
+- Corrected Brazilian Portuguese labels and messages in Slides, including the table, crop and canvas commands ([#162](https://github.com/openartifactsai/open-artifacts/issues/162)).
+
+## [0.28.4] - 2026-12-15
+
+You can resize the Ask pane and send images alongside your message from the local Shell.
+
+### Added
+
+- Drag the Ask pane's edge or use the arrow keys to resize it. The Shell remembers the width across artifacts. [#160](https://github.com/openartifactsai/open-artifacts/issues/160)
+- Paste, drop or choose up to four PNG, JPEG, GIF or WebP images per message, up to 20 MB each.
+- The Shell, library and settings now support Brazilian Portuguese. Thanks to @gustavo-sacchi for [#161](https://github.com/openartifactsai/open-artifacts/pull/161).
+
+### Changed
+
+- Large pages in Design respond faster.
+
+### Fixed
+
+- The Ask pane now finds the owning session even when the artifact finishes loading after the Shell starts.
+- This release includes the Windows Codex hook launcher fix from the npm-only 0.28.3 release.
+
+### Integrators
+
+- With `wake.request.attachments`, each entry in `source.requests[]` can carry an `attachments` list with image names, types and local paths. The agent also receives the paths in the message text.
+
+## [0.28.3] - 2026-12-15
+
+Codex hooks on Windows can now find their launcher from any working directory.
+
+### Fixed
+
+- The three Codex hooks resolve the launcher from the plugin directory in PowerShell and cmd.exe. [#159](https://github.com/openartifactsai/open-artifacts/issues/159)
+- Chrome relaunch tests retry temporary profile removal when a late file write leaves the directory nonempty.
+
+## [0.28.2] - 2026-12-14
+
+Large Design canvases stay responsive while loading, and trackpad pinches keep zooming the active view.
+
+### Changed
+
+- **Design** loads visible and selected artboards first and shows previews of the others. Click an artboard to move it to the front of the loading queue.
+
+### Fixed
+
+- **Design, Whiteboard, Slides, Sheets, Docs and Motion** now handle trackpad pinches over floating controls and comment marks. The title bar stays fixed, and pinching over film annotations in Motion leaves the timeline zoom unchanged.
+
 ## [0.28.1] - 2026-12-14
 
 Recover unsaved Docs text and keep comment marks where they were drawn.
@@ -1318,6 +1389,11 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.28.6]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.5...v0.28.6
+[0.28.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.4...v0.28.5
+[0.28.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.2...v0.28.4
+[0.28.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.2...1b5e3916
+[0.28.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.1...v0.28.2
 [0.28.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.0...v0.28.1
 [0.28.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.27.0...v0.28.0
 [0.27.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.26.3...v0.27.0

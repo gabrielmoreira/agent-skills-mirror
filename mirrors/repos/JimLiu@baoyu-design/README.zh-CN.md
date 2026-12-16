@@ -85,7 +85,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | Agent 应用 | 安装方法 |
 |---|---|
 | [Claude Code](plugins/claude-code/README.md)（CLI、桌面版、IDE） | 运行 `claude plugin marketplace add openartifactsai/open-artifacts-claude-code`，再运行 `claude plugin install open-artifacts@open-artifacts`。 |
-| [Codex](plugins/codex/README.md)（CLI、应用）和 ChatGPT 桌面版 | 运行 `codex plugin marketplace add openartifactsai/open-artifacts-codex`，再到 Plugins 安装 **Open Artifacts**。 |
+| [Codex](plugins/codex/README.md)（CLI、应用）和 ChatGPT 桌面版 | 运行 `codex plugin marketplace add openartifactsai/open-artifacts-codex`，再到 Plugins 安装 **Open Artifacts**。安装及每次更新后，重启 Codex 并在 `/hooks` 中批准插件的 hooks。 |
 | [Cursor](plugins/cursor/README.md) | 运行 `git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.cursor/plugins/local/open-artifacts`，再运行 **Developer: Reload Window**。 |
 | [GitHub Copilot](plugins/copilot/README.md) CLI | 运行 `copilot plugin marketplace add openartifactsai/open-artifacts-copilot`，再运行 `copilot plugin install open-artifacts@open-artifacts`。 |
 | VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 克隆 `https://github.com/openartifactsai/open-artifacts-copilot`，运行 **Chat: Install Plugin from Source**，选择克隆出的文件夹。 |
@@ -103,7 +103,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
 | [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
 | [OpenCode](plugins/opencode/README.zh-CN.md)（OpenCode 2） | 运行 `opencode plugin add opencode-open-artifacts`，再开一个新会话。 |
-| [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把 `https://github.com/openartifactsai/open-artifacts-hermes` 克隆为 `~/.hermes/plugins/open-artifacts`，运行 `hermes plugins enable open-artifacts`，再用 `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` 允许它发起新一轮。 |
+| [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把 `https://github.com/openartifactsai/open-artifacts-hermes` 克隆为 `~/.hermes/plugins/open-artifacts`，运行 `hermes plugins enable open-artifacts`，再用 `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` 允许它发起新一轮。多个 profile 共用一个网关时，[为每个 profile 分别关联账号](plugins/hermes/README.zh-CN.md#多个-profile-共用一个网关)。 |
 
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
 `devin plugins update`，克隆出的文件夹用 `git pull`）：每次发版都会更新这些仓库。如果是用 `open-artifacts agents install`

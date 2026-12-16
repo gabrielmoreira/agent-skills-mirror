@@ -139,6 +139,27 @@ Settings, all optional: `OPEN_ARTIFACTS_CLI` (how to run the command line instea
 (where it keeps its sessions), `OPEN_ARTIFACTS_HERMES_DISABLE` (load nothing). To check a session, run
 `open-artifacts doctor --harness hermes --session <session key or id>`.
 
+## Multiple profiles in one gateway
+
+With `gateway.multiplex_profiles: true`, each profile keeps its sessions and cached tools in its own
+`plugin_data/open-artifacts/`, even when the plugin folders link to the same installation.
+
+To publish as different people, set `OPEN_ARTIFACTS_HOME` in each profile's `.env` to a different absolute path.
+For example, put `OPEN_ARTIFACTS_HOME=/srv/oa/alice` in Alice's profile and `OPEN_ARTIFACTS_HOME=/srv/oa/bob` in
+Bob's. In your terminal, [connect the site](../../docs/connecting-agents.md#connect-a-computer-to-a-site) once per
+home, approving each connection as the right person. For Alice, run
+`OPEN_ARTIFACTS_HOME=/srv/oa/alice open-artifacts remote add work https://artifacts.example.com` with your site's
+address. If the home is already linked, check it with `OPEN_ARTIFACTS_HOME=/srv/oa/alice open-artifacts remote list`.
+Restart the gateway after changing settings.
+
+When the plugin runs in the gateway process, the launch profile keeps its existing environment. Other profiles
+use their own Open Artifacts settings, including `OPEN_ARTIFACTS_CLI`. Without an explicit home, each of those
+profiles uses `runtime/` under its plugin data directory. With `plugins.isolation: host`, each profile runs in a
+separate process, so set distinct homes explicitly.
+
+To keep project files separate too, set a different `homeWorkspace` in each home. Changing homes leaves earlier
+publications and session records in place.
+
 ## Known limits
 
 - **Use the tools, not the command line.** The agent should make and change artifacts with the three tools. An

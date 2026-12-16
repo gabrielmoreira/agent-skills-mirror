@@ -63,6 +63,10 @@ an integer timeout of 1 to 10 seconds and no `args`, `shell`, `if` or `async`; e
 - `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `hermes`, `workbuddy`, `kimi`, `minimax`, `doubao`, `chatgpt`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`. `doubao` carries its light skill and also writes `dist/plugins/open-artifacts-doubao.zip`.
 - `node scripts/build-wasm.mjs` — compiles Rust crates under `crates/` and updates committed output under `packages/wasm-*/generated/`.
 
+After a full build, `sh deploy/docker/stage.sh <empty-directory>` prepares the host files the Dockerfile copies into
+the image. `packages/host/test/docker-stage.test.ts` compares the reference files remote MCP can read there with
+those in the checkout.
+
 ## Testing & verification
 
 ```bash

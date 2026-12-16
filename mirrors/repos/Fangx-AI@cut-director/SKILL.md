@@ -1,41 +1,33 @@
 ---
-name: cut-director
-description: 把原始口播剪干净并配上字幕。Use when the user asks to clean up, rough-cut, or subtitle a talking-head (口播) video: remove long pauses, filler sounds, stutters, retakes and slips, then add subtitles.
+name: fangxin-cut
+description: 方鑫的口播与录屏剪辑 Skill（原 CutDirector）。用于把一次连录拆成多条口播、选重录、剪口误、校字幕、精剪录屏、画中画、焦点标注、配乐与动效、审片返修、选帧和封面大字对照。Use for video editing, splitting a recording into separate clips, selecting takes, captions, screen tutorials, B-roll, motion graphics, edit review and cover design.
 ---
 
-# CutDirector
+# Fangxin Cut Skill
 
-只做一件事：把原始口播剪干净，再配上字幕。不加特效、音乐、B-roll，不调色，不改说话人的原话。字幕默认朴素，用户要美化时可以换样式。
+口播项目先查当前项目的 `edit-notes.md`。封面偏好先查 `~/.fangxin-cut/cover-notes.md`，没有再读旧路径 `~/.cut-director/cover-notes.md`。只采用与作者和任务相符的确认项。个人反馈与素材仅留本机。
 
-这是一本手册，不是工具。用当前环境里已有的能力剪辑和识别，不要让用户安装软件或注册服务。
+先说清这段要让观众看见、听懂或感受到什么。用素材中的一个时刻作为依据。能直接做的就做，别让用户填写制作表。
 
-## 流程
+## 先选任务
 
-1. **转写**：拿到逐字时间的转写，识别前给出热词（见 cut.md「转写」）。拿不到时只去停顿，不做字幕，交付时说明"语气词、口误和重录没有处理"。
-2. **剪辑**：按 [references/cut.md](references/cut.md)。
-3. **字幕**：按 [references/subtitles.md](references/subtitles.md)，复用同一份转写。用户要美化、重点强调时，样式按 [references/subtitle-styles.md](references/subtitle-styles.md)。用户说不要字幕就跳过。剪辑和字幕连着做时只编码一次，出片时直接烧字幕。
-4. **自检**：两份文档末尾各有清单，不通过不交付。
-5. **交付**：一步到位，事后说明（见下）。
+- **一次连录了多条**。按[连录分条](references/batch.md)先划分内容边界，再在每条内选重录。整批共用一次转写。每条独立核对开头、字幕、封面和导出文件。
 
-## 硬规则
+- **封面、封面大字或同图改稿**。先读[封面选帧、文案与复用](references/cover-copy.md)。检查陌生观众只看一秒能否说出主题和观看价值。保留原稿，在本机用[双稿封面编辑器](assets/cover-compare.html)对照同一原帧上的两版大字。选中后导出 JPG，可编辑副本含原图，留在本机。只改封面时跳过视频剪辑，成片含封面时核对标题、首屏与正片。
+- **剪干净、剪口播、只配字幕**。默认自然节奏，按[清剪](references/cut.md)和[字幕](references/subtitles.md)执行。只配字幕不剪画面，只清剪且不要字幕就跳过字幕。没有额外要求时保留原声原画。要美化或强调时再用[六套字幕样式](references/subtitle-styles.md)。
+- **精剪、导演版、做成片、配画面**。先读[导演判断与声音](references/directing.md)。口播先完成清剪，其他素材按镜头和主声轨组织。逐段决定保留、补充或切走。需要特效再查[效果库](references/effects.md)，不按固定间隔插入。
+- **YouTube 级口播白板动效与一站式精剪**。读[白板与 MG 动效规范](references/whiteboard-motion.md)和[数据契约](references/schemas.md)，复用[暖象牙白板模板](assets/whiteboard-template/whiteboard_editorial.html)，配合 `scripts/transcribe.py`（原生 `whisper-cli` + `takes_packed.md`）、`scripts/analyze_audio.py`（10ms 底噪贴靠）、`scripts/render_chrome_overlay.py`（Chrome RGBA 矢量渲染）、`scripts/gen_lofi_bed.py`（Lo-Fi 底乐）、`scripts/subtitle_pipeline.py`（横竖屏自适应与校对后重对齐）、`scripts/render.py`（4:6 人物让位缓推 + Sidechain 闪避 + Foley 音效 + FCPXML）与 `scripts/qa_check.py`（数值 + Contact Sheet 拼图质检）。
+- **照参考学、做一个特效**。先找参考里的触发动作、视线落点、稳定阅读时间和退出方式。按[效果库](references/effects.md)选接近的做法，用自己的素材试最短完整一拍。只要单镜就保留前后剪辑。
+- **审片、改一处、记住这种剪法**。按[审片和案例](references/review.md)定位成片时间、回查源素材、局部修改、比较版本。只分析就给判断和证据，不动工程。
 
-- 不改原片，输出新文件。
-- 只在字与字之间下刀，尽量落在静音上，每个剪辑点做 20–30 毫秒音频淡入淡出。
-- 拿不准就保留。
-- 不往视频和字幕里加说话人没说过的话。
-- 自检结果如实说：哪些只做了文件检查，哪些真的看过、听过。
+## 执行
+
+1. 查本地素材和已有工程，确认分辨率、同步、授权及交付目标。保护原片和用户改过的轨道。外发、上传、付费生成或公开案例须有相应授权。
+2. 有口播先收集人名和产品热词，取逐字时间，剪辑、字幕和重音共用同份转写。没有逐字时间就只处理有把握的静音，说明语气词、口误、重录及逐字字幕未处理。不确定就留。纯画面按动作定位。
+3. 先定声音和内容，再定画面。只在字间下刀，尽量靠静音，接缝做 20–30 毫秒淡入淡出。原话、顺序含义和限定条件必须保真。图解与引语分开，模拟画面注明性质。
+4. 有工程沿用原编辑器。需要本地预演或重算时间，按[执行手册](references/execution.md)使用 [director.py](scripts/director.py) 和[可运行样例](examples/director.json)。没有渲染条件就明确交付物是剪辑表或工程。最终尽量从原素材一次合成，字幕最后叠。
+5. 执行相应文档的自检及[成片验收](references/review.md)。区分程序检查、看过的帧、听过的接缝和未验证项。工具成功退出不能证明内容正确。
 
 ## 交付
 
-默认不给删除清单，直接出成片，用几句话说明：
-
-> 剪好了：`成片_字幕版.mp4`，4:19 剪到 3:09，另附 `成片.srt`。
->
-> 有两处你可以听一下：成片 1:05 那句你说了好几遍，我留了最后一遍；2:58 的"心理概念"我按识别结果写的，如果你说的是别的词告诉我。
->
-> 哪里不对直接说，比如"1:05 换成前一遍"，我改完重新出。
-
-- 最多提三处，优先：接缝落在人声上的地方、内容在变的多遍重录、远距离更正、拿不准的名字和近音词。时间用成片里的时间。
-- 完整删除清单和字幕改动清单存成文件放在成片旁边，用户想看再给。
-- 用户说"先给我看清单"时，才在出片前列出要删的内容等确认。
-- 节奏默认"自然"，用户没说就不问。
+给成片或实际产物路径、时长变化和最多三处值得复听的**成片时间**，优先人声接缝、意思变过的重录、名字与近音词。删除原因、原片与成片时间映射、字幕改动、特效参数和素材来源留在工程旁。只有用户要先审清单才在执行前停下来。有人要求复用时先查本项目已确认案例，再查通用方法。外部方法的溯源见[来源表](references/sources.md)。

@@ -261,6 +261,7 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Composer chips: thinking, read-only access                                                                                | `tab thinking` (off/on/sticky/cycle), `tab read-only`                                                                       |
 | Model / effort pills on one tab                                                                                           | `tab model`, `tab effort` (`inherit` clears the override)                                                                   |
 | Refresh the model list (pill dropdown, Model & Effort console, Settings)                                                  | `list models <provider> --refresh`; read: `list models <provider>`                                                          |
+| Codex Cyber Access Program (Daybreak), New / Edit Agent                                                                   | `create-agent`, `update-agent --cyber-access-program`; read: `show agent`                                                   |
 | Enter-to-send chip                                                                                                        | `tab enter-to-send`                                                                                                         |
 | Read one tab's settings back                                                                                              | `tab show`, or `session list --json`                                                                                        |
 | Move Tab to First / Last                                                                                                  | `tab move <tab-id> first\|last\|<index>`                                                                                    |
@@ -298,6 +299,7 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Start / End Performance Profiling                                                                                         | `profiling start`, `profiling status`, `profiling stop -o <zip>`                                                            |
 | LIVE panel: web interface on/off, Cloudflare tunnel on/off, URLs                                                          | `live on [--tunnel]`, `live off`, `live tunnel on\|off`; read: `live status`                                                |
 | Cue dashboard: subscription on/off switch                                                                                 | `cue enable <sub>`, `cue disable <sub>` (any event type)                                                                    |
+| Cue Pipeline List: Suspend / Resume (row), Suspend all / Resume all (By agent, By group sections)                         | `cue suspend\|resume [pipeline...] [--agent] [--group] [--dry-run]`; read: `cue pipelines [--agent] [--group]`              |
 | Cue dashboard: activity log                                                                                               | `cue activity [-a <agent>] [-n <limit>]`                                                                                    |
 | Cue dashboard: engine status and lease-blocked notice                                                                     | `cue status [--json]` (also shown in `cue list` text output)                                                                |
 | Auto Run panel: progress                                                                                                  | `auto-run-status -a <agent>`                                                                                                |
@@ -333,6 +335,7 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Browser tab: viewport preset (toolbar Viewport control, palette "Browser: Viewport ...")                                  | `browser-viewport <tab> [preset] [-a <agent>] [--json]` (omit the preset to read it)                                        |
 | Install updates automatically (Settings -> General -> Updates; a setting, no new verb)                                    | `settings set autoInstallUpdates true\|false`; read: `settings get autoInstallUpdates`                                      |
 | Automatic updates: wait for Auto Runs that finish within N hours (a setting, no new verb)                                 | `settings set autoInstallUpdatesMaxWaitHours <hours>`; read: `settings get <key>`                                           |
+| Confirm before quitting while agents are working (Settings -> General -> Quit Confirmation; a setting, no new verb)       | `settings set confirmQuitWhileBusy true\|false`; read: `settings get confirmQuitWhileBusy`                                  |
 | Browser Design Mode: fold the side bars while it is on (a setting; `settings` covers it, no new verb)                     | `settings set designModeCollapsePanels true\|false`; read: `settings get <key>`                                             |
 
 ## Open gaps
@@ -451,6 +454,21 @@ pipeline` reaches the graph but cannot name what it shows. Pure view state
     does not need a model to turn a request into a command line: it writes the
     command and runs it with `dispatch --shell`. Deleting a card shares its path
     with deleting a chat message, which has no verb either.
+18. **List an agent's Auto Run documents, and the over-cap warning.** The
+    document selector and the Auto Run panel's "Auto Run Folder Too Large"
+    banner (a folder with more than `MAX_AUTO_RUN_DOCUMENTS` documents) have
+    no read verb: `refresh-auto-run` reports only success. The data is behind
+    the `get_auto_run_docs` WS message, which returns the capped list with
+    task counts but not `truncated` / `totalFound`. Closing it means returning
+    those two fields from that message and adding a verb over it
+    (`auto-run docs <agent> --json`).
+19. **Select next / previous occurrence (`Cmd+D` / `Cmd+Shift+D`) in a text
+    field.** Not a gap to close: it edits the text under the user's caret, the
+    same class of keystroke as typing or `Cmd+Z`, and has no state outside the
+    focused field. An agent that wants to change every match in a draft edits
+    the draft itself (`draft` verbs) or the file. Lives in
+    `src/renderer/services/textFieldMultiSelection.ts` and
+    `markdownEditor/occurrenceKeymap.ts`.
 
 ### Audit backlog (2026-09-27)
 

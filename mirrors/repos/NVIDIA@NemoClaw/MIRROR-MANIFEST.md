@@ -7,7 +7,7 @@ ref: v1
 
 # Mirror Manifest
 
-Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 5 followed patterns, 76 file(s) materialized.
+Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 5 followed patterns, 77 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `NVIDIA/NemoClaw` — 26 default patterns, 5 followed patterns, 76 fil
 | Ref           | `v1` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 76 |
+| Files         | 77 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,55 +90,56 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 25 | ✓ | [`.agents/skills/nvidia-style-guide/word-choice.md`](.agents/skills/nvidia-style-guide/word-choice.md) |
 | 26 | ✓ | [`.agents/skills/nvidia-style-guide/writing-with-ai.md`](.agents/skills/nvidia-style-guide/writing-with-ai.md) |
 | 27 | ✓ | [`.agents/skills/safe-refactoring/SKILL.md`](.agents/skills/safe-refactoring/SKILL.md) |
-| 28 | ✓ | [`.agents/skills/statechart/SKILL.md`](.agents/skills/statechart/SKILL.md) |
-| 29 | ✓ | [`.agents/skills/terminal-ux/SKILL.md`](.agents/skills/terminal-ux/SKILL.md) |
-| 30 | ✓ | [`.agents/skills/test-desiderata-review/references/desiderata.md`](.agents/skills/test-desiderata-review/references/desiderata.md) |
-| 31 | ✓ | [`.agents/skills/test-desiderata-review/SKILL.md`](.agents/skills/test-desiderata-review/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/test-driven-development/SKILL.md`](.agents/skills/test-driven-development/SKILL.md) |
-| 33 | ✓ | [`.agents/skills/verify-fabric-boundary/features/invoke-and-tools.md`](.agents/skills/verify-fabric-boundary/features/invoke-and-tools.md) |
-| 34 | ✓ | [`.agents/skills/verify-fabric-boundary/features/lifecycle-and-retention.md`](.agents/skills/verify-fabric-boundary/features/lifecycle-and-retention.md) |
-| 35 | ✓ | [`.agents/skills/verify-fabric-boundary/features/mounted-extensions.md`](.agents/skills/verify-fabric-boundary/features/mounted-extensions.md) |
-| 36 | ✓ | [`.agents/skills/verify-fabric-boundary/features/native-interfaces.md`](.agents/skills/verify-fabric-boundary/features/native-interfaces.md) |
-| 37 | ✓ | [`.agents/skills/verify-fabric-boundary/features/plugins.md`](.agents/skills/verify-fabric-boundary/features/plugins.md) |
-| 38 | ✓ | [`.agents/skills/verify-fabric-boundary/features/README.md`](.agents/skills/verify-fabric-boundary/features/README.md) |
-| 39 | ✓ | [`.agents/skills/verify-fabric-boundary/references/hermes-bundled-plugin.md`](.agents/skills/verify-fabric-boundary/references/hermes-bundled-plugin.md) |
-| 40 | ✓ | [`.agents/skills/verify-fabric-boundary/SKILL.md`](.agents/skills/verify-fabric-boundary/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/verify-onboarding/features/answer-each-question.md`](.agents/skills/verify-onboarding/features/answer-each-question.md) |
-| 42 | ✓ | [`.agents/skills/verify-onboarding/features/credential-reference.md`](.agents/skills/verify-onboarding/features/credential-reference.md) |
-| 43 | ✓ | [`.agents/skills/verify-onboarding/features/exit-without-saving.md`](.agents/skills/verify-onboarding/features/exit-without-saving.md) |
-| 44 | ✓ | [`.agents/skills/verify-onboarding/features/express-review.md`](.agents/skills/verify-onboarding/features/express-review.md) |
-| 45 | ✓ | [`.agents/skills/verify-onboarding/features/README.md`](.agents/skills/verify-onboarding/features/README.md) |
-| 46 | ✓ | [`.agents/skills/verify-onboarding/SKILL.md`](.agents/skills/verify-onboarding/SKILL.md) |
-| 47 | ✓ | [`.agents/skills/verify-yaml-deployment/agents/hermes.md`](.agents/skills/verify-yaml-deployment/agents/hermes.md) |
-| 48 | ✓ | [`.agents/skills/verify-yaml-deployment/agents/openclaw.md`](.agents/skills/verify-yaml-deployment/agents/openclaw.md) |
-| 49 | ✓ | [`.agents/skills/verify-yaml-deployment/features/deploy-and-answer.md`](.agents/skills/verify-yaml-deployment/features/deploy-and-answer.md) |
-| 50 | ✓ | [`.agents/skills/verify-yaml-deployment/features/export-reapply.md`](.agents/skills/verify-yaml-deployment/features/export-reapply.md) |
-| 51 | ✓ | [`.agents/skills/verify-yaml-deployment/features/exposure-change.md`](.agents/skills/verify-yaml-deployment/features/exposure-change.md) |
-| 52 | ✓ | [`.agents/skills/verify-yaml-deployment/features/hermes-interfaces.md`](.agents/skills/verify-yaml-deployment/features/hermes-interfaces.md) |
-| 53 | ✓ | [`.agents/skills/verify-yaml-deployment/features/openclaw-dashboard.md`](.agents/skills/verify-yaml-deployment/features/openclaw-dashboard.md) |
-| 54 | ✓ | [`.agents/skills/verify-yaml-deployment/features/README.md`](.agents/skills/verify-yaml-deployment/features/README.md) |
-| 55 | ✓ | [`.agents/skills/verify-yaml-deployment/SKILL.md`](.agents/skills/verify-yaml-deployment/SKILL.md) |
-| 56 | ✓ | [`.agents/skills/verify-yaml-deployment/targets/dgx-spark.md`](.agents/skills/verify-yaml-deployment/targets/dgx-spark.md) |
-| 57 | ✓ | [`.agents/skills/write-tests/references/tofu-test.md`](.agents/skills/write-tests/references/tofu-test.md) |
-| 58 | ✓ | [`.agents/skills/write-tests/SKILL.md`](.agents/skills/write-tests/SKILL.md) |
-| 59 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 60 | ✓ | [`docs/agents-inference/recipes.md`](docs/agents-inference/recipes.md) |
-| 61 | ✓ | [`docs/contributing/configuration-schema.md`](docs/contributing/configuration-schema.md) |
-| 62 | ✓ | [`docs/resources/resources.md`](docs/resources/resources.md) |
-| 63 | ✓ | [`internal-docs/contributing/configuration-schema.md`](internal-docs/contributing/configuration-schema.md) |
-| 64 | ✓ | [`internal-docs/contributing/documentation-build.md`](internal-docs/contributing/documentation-build.md) |
-| 65 | ✓ | [`internal-docs/contributing/image-assessment.md`](internal-docs/contributing/image-assessment.md) |
-| 66 | ✓ | [`internal-docs/contributing/image-licenses.md`](internal-docs/contributing/image-licenses.md) |
-| 67 | ✓ | [`internal-docs/contributing/testing.md`](internal-docs/contributing/testing.md) |
-| 68 | ✓ | [`internal-docs/design/architecture.md`](internal-docs/design/architecture.md) |
-| 69 | ✓ | [`internal-docs/design/execution-targets.md`](internal-docs/design/execution-targets.md) |
-| 70 | ✓ | [`internal-docs/design/recipes.md`](internal-docs/design/recipes.md) |
-| 71 | ✓ | [`internal-docs/design/runtime.md`](internal-docs/design/runtime.md) |
-| 72 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 73 | → | [`internal-docs/contributing/documentation.md`](internal-docs/contributing/documentation.md) |
-| 74 | → | [`internal-docs/contributing/releases.md`](internal-docs/contributing/releases.md) |
-| 75 | → | [`internal-docs/design/scope.md`](internal-docs/design/scope.md) |
-| 76 | → | [`WRITING.md`](WRITING.md) |
+| 28 | ✓ | [`.agents/skills/scope-feature/SKILL.md`](.agents/skills/scope-feature/SKILL.md) |
+| 29 | ✓ | [`.agents/skills/statechart/SKILL.md`](.agents/skills/statechart/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/terminal-ux/SKILL.md`](.agents/skills/terminal-ux/SKILL.md) |
+| 31 | ✓ | [`.agents/skills/test-desiderata-review/references/desiderata.md`](.agents/skills/test-desiderata-review/references/desiderata.md) |
+| 32 | ✓ | [`.agents/skills/test-desiderata-review/SKILL.md`](.agents/skills/test-desiderata-review/SKILL.md) |
+| 33 | ✓ | [`.agents/skills/test-driven-development/SKILL.md`](.agents/skills/test-driven-development/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/verify-fabric-boundary/features/invoke-and-tools.md`](.agents/skills/verify-fabric-boundary/features/invoke-and-tools.md) |
+| 35 | ✓ | [`.agents/skills/verify-fabric-boundary/features/lifecycle-and-retention.md`](.agents/skills/verify-fabric-boundary/features/lifecycle-and-retention.md) |
+| 36 | ✓ | [`.agents/skills/verify-fabric-boundary/features/mounted-extensions.md`](.agents/skills/verify-fabric-boundary/features/mounted-extensions.md) |
+| 37 | ✓ | [`.agents/skills/verify-fabric-boundary/features/native-interfaces.md`](.agents/skills/verify-fabric-boundary/features/native-interfaces.md) |
+| 38 | ✓ | [`.agents/skills/verify-fabric-boundary/features/plugins.md`](.agents/skills/verify-fabric-boundary/features/plugins.md) |
+| 39 | ✓ | [`.agents/skills/verify-fabric-boundary/features/README.md`](.agents/skills/verify-fabric-boundary/features/README.md) |
+| 40 | ✓ | [`.agents/skills/verify-fabric-boundary/references/hermes-bundled-plugin.md`](.agents/skills/verify-fabric-boundary/references/hermes-bundled-plugin.md) |
+| 41 | ✓ | [`.agents/skills/verify-fabric-boundary/SKILL.md`](.agents/skills/verify-fabric-boundary/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/verify-onboarding/features/answer-each-question.md`](.agents/skills/verify-onboarding/features/answer-each-question.md) |
+| 43 | ✓ | [`.agents/skills/verify-onboarding/features/credential-reference.md`](.agents/skills/verify-onboarding/features/credential-reference.md) |
+| 44 | ✓ | [`.agents/skills/verify-onboarding/features/exit-without-saving.md`](.agents/skills/verify-onboarding/features/exit-without-saving.md) |
+| 45 | ✓ | [`.agents/skills/verify-onboarding/features/express-review.md`](.agents/skills/verify-onboarding/features/express-review.md) |
+| 46 | ✓ | [`.agents/skills/verify-onboarding/features/README.md`](.agents/skills/verify-onboarding/features/README.md) |
+| 47 | ✓ | [`.agents/skills/verify-onboarding/SKILL.md`](.agents/skills/verify-onboarding/SKILL.md) |
+| 48 | ✓ | [`.agents/skills/verify-yaml-deployment/agents/hermes.md`](.agents/skills/verify-yaml-deployment/agents/hermes.md) |
+| 49 | ✓ | [`.agents/skills/verify-yaml-deployment/agents/openclaw.md`](.agents/skills/verify-yaml-deployment/agents/openclaw.md) |
+| 50 | ✓ | [`.agents/skills/verify-yaml-deployment/features/deploy-and-answer.md`](.agents/skills/verify-yaml-deployment/features/deploy-and-answer.md) |
+| 51 | ✓ | [`.agents/skills/verify-yaml-deployment/features/export-reapply.md`](.agents/skills/verify-yaml-deployment/features/export-reapply.md) |
+| 52 | ✓ | [`.agents/skills/verify-yaml-deployment/features/exposure-change.md`](.agents/skills/verify-yaml-deployment/features/exposure-change.md) |
+| 53 | ✓ | [`.agents/skills/verify-yaml-deployment/features/hermes-interfaces.md`](.agents/skills/verify-yaml-deployment/features/hermes-interfaces.md) |
+| 54 | ✓ | [`.agents/skills/verify-yaml-deployment/features/openclaw-dashboard.md`](.agents/skills/verify-yaml-deployment/features/openclaw-dashboard.md) |
+| 55 | ✓ | [`.agents/skills/verify-yaml-deployment/features/README.md`](.agents/skills/verify-yaml-deployment/features/README.md) |
+| 56 | ✓ | [`.agents/skills/verify-yaml-deployment/SKILL.md`](.agents/skills/verify-yaml-deployment/SKILL.md) |
+| 57 | ✓ | [`.agents/skills/verify-yaml-deployment/targets/dgx-spark.md`](.agents/skills/verify-yaml-deployment/targets/dgx-spark.md) |
+| 58 | ✓ | [`.agents/skills/write-tests/references/tofu-test.md`](.agents/skills/write-tests/references/tofu-test.md) |
+| 59 | ✓ | [`.agents/skills/write-tests/SKILL.md`](.agents/skills/write-tests/SKILL.md) |
+| 60 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 61 | ✓ | [`docs/agents-inference/recipes.md`](docs/agents-inference/recipes.md) |
+| 62 | ✓ | [`docs/contributing/configuration-schema.md`](docs/contributing/configuration-schema.md) |
+| 63 | ✓ | [`docs/resources/resources.md`](docs/resources/resources.md) |
+| 64 | ✓ | [`internal-docs/contributing/configuration-schema.md`](internal-docs/contributing/configuration-schema.md) |
+| 65 | ✓ | [`internal-docs/contributing/documentation-build.md`](internal-docs/contributing/documentation-build.md) |
+| 66 | ✓ | [`internal-docs/contributing/image-assessment.md`](internal-docs/contributing/image-assessment.md) |
+| 67 | ✓ | [`internal-docs/contributing/image-licenses.md`](internal-docs/contributing/image-licenses.md) |
+| 68 | ✓ | [`internal-docs/contributing/testing.md`](internal-docs/contributing/testing.md) |
+| 69 | ✓ | [`internal-docs/design/architecture.md`](internal-docs/design/architecture.md) |
+| 70 | ✓ | [`internal-docs/design/execution-targets.md`](internal-docs/design/execution-targets.md) |
+| 71 | ✓ | [`internal-docs/design/recipes.md`](internal-docs/design/recipes.md) |
+| 72 | ✓ | [`internal-docs/design/runtime.md`](internal-docs/design/runtime.md) |
+| 73 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 74 | → | [`internal-docs/contributing/documentation.md`](internal-docs/contributing/documentation.md) |
+| 75 | → | [`internal-docs/contributing/releases.md`](internal-docs/contributing/releases.md) |
+| 76 | → | [`internal-docs/design/scope.md`](internal-docs/design/scope.md) |
+| 77 | → | [`WRITING.md`](WRITING.md) |
 
 ---
 

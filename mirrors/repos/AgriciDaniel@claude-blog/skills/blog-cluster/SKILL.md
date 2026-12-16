@@ -14,7 +14,7 @@ license: MIT
 compatibility: Requires Claude Code and claude-blog (provides blog-write, blog-chart, blog-image)
 metadata:
   author: AgriciDaniel
-  version: "2.4.0"
+  version: "2.4.1"
   category: blog
 user-invocable: true
 argument-hint: "[plan|execute] [seed-keyword|cluster-plan.json]"
@@ -91,7 +91,7 @@ All plan and execute artifacts go into a single subdirectory of the current work
 
 #### `cluster-plan.json` schema
 
-Emit `cluster-plan.json` following the JSON schema in `${CLAUDE_SKILL_DIR}/references/cluster-architecture.md` (`seed_keyword`, `generated_at`, `pillar`, `clusters[]` with `posts[]` including `links_to`/`links_from`, `total_posts`, `total_interlinks`, `estimated_total_words`). Volume estimates (`high|medium|low`) are relative SERP indicators; consult Ahrefs, SEMrush, or DataForSEO (`seo-dataforseo` from `claude-seo`, if installed) for exact volumes.
+Emit `cluster-plan.json` following the JSON schema in `${CLAUDE_SKILL_DIR}/references/cluster-architecture.md` (`seed_keyword`, `generated_at`, `pillar`, `clusters[]` with `posts[]` including `links_to`/`links_from`, `total_posts`, `total_interlinks`, `estimated_total_words`). Volume estimates (`high|medium|low`) are relative SERP indicators; consult DataForSEO (`seo-dataforseo` from `claude-seo`, if installed) for exact volumes.
 
 #### `cluster-map.html` (XSS-safe)
 

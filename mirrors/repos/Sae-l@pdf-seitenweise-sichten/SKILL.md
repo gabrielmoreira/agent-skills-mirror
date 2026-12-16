@@ -33,9 +33,9 @@ Ressourcenpfade relativ zu dieser geladenen `SKILL.md` auflösen und den vollst�
 
 `search`, `read` und `save` prüfen vorhandene Sichtungen vor Verwendung. Ein fehlgeschlagener Check ist kein aktueller Nachweis: Quelle klären oder in einen neuen Ordner extrahieren. Vor Aufruf fremder Projekt-Helfer deren Schreibziele prüfen; bestehende Indizes und Manifeste können sonst verloren gehen.
 
-Ausgabe: `Seitenindex.md`, `manifest.json`, `md/<pdf>.md` mit `## PDF-Seite N`, `bilder/`. Flags: `[wenig Text]` unter 80 Zeichen, `[Zeichen prüfen]` bei Ersatz-/Privatzeichen, `[Aufgabe/Beispiel]`, `[Endantworten-Abschnitt]`. Fehlende Flags beweisen weder richtige Formeln noch fehlende Bilder. Wiederkehrende Kopfzeilen werden bei Vorschauen gefiltert.
+Ausgabe: `Seitenindex.md`, `manifest.json`, `md/<pdf>.md` mit `## PDF-Seite N`, `bilder/`. Flags: `[wenig Text]` unter 80 Zeichen, `[Zeichen prüfen]` bei Ersatz-/Privatzeichen, `[Formel]` bei Hoch-/Tiefstellung oder Mathezeichen (im Rohtext wird `mc²` zu `mc2`), `[Grafik]` bei großem Rasterbild oder vielen Vektorpfaden (Diagramm, Tabelle), `[Aufgabe/Beispiel]`, `[Endantworten-Abschnitt]`. Seiten mit `[Formel]`, `[Grafik]`, `[wenig Text]` oder `[Zeichen prüfen]` werden vorab gerendert. Fehlende Flags beweisen weder richtige Formeln noch fehlende Bilder. Wiederkehrende Kopfzeilen werden bei Vorschauen gefiltert.
 
-`--alt` übernimmt Prüfstatus und Bilder nur bei gleicher vorhandener PDF-SHA-256. Ohne alten Hash keine alte Sichtung nachträglich belegen. Mehrdeutige alte Nachweise erst klären. Alte Ausgabe erhalten und neue vergleichen. Arbeitsfassungen werden nicht automatisch migriert.
+`--alt` übernimmt Prüfstatus und Bilder nur bei gleicher vorhandener PDF-SHA-256; erhält eine Seite neu `[Formel]` oder `[Grafik]` und wurde das Original nicht angesehen, wird `subject_review` wieder „offen“. Ohne alten Hash keine alte Sichtung nachträglich belegen. Mehrdeutige alte Nachweise erst klären. Alte Ausgabe erhalten und neue vergleichen. Arbeitsfassungen werden nicht automatisch migriert.
 
 ## Text, Bilder und Arbeitsfassungen
 

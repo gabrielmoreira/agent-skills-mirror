@@ -4,7 +4,7 @@ description: Create anime, cartoon or cel shading in Blender. Use for toon bands
 license: MIT
 metadata:
   author: blender-agent-skills
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Cel shading, ink and Grease Pencil
@@ -38,4 +38,4 @@ For a face with noisy bands, test custom normals transferred from a smooth proxy
 
 Render a front view, three-quarter angle and motion sample at output size. Check highlights, outline breaks, unintended inner lines and silhouette contrast. Use `--remove` on the same objects to restore recorded surface links. Include `--line-art` to remove the generated scene-wide drawing. Check the active light and color settings afterward.
 
-For games, preserve base textures and record band thresholds, shadow colors, Sun direction and outline units. Recreate shading in the target renderer. Export a shell only if its geometry cost is accepted. Verify the re-import with `blender-interchange-qa`.
+For games, preserve base textures and record band thresholds, shadow colors, Sun direction and outline units. Recreate shading in the target renderer. Export a shell only if its geometry cost is accepted. Verify the re-import with `blender-export-pipelines`.

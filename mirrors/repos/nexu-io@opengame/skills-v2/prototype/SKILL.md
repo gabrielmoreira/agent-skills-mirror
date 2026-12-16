@@ -18,15 +18,21 @@ Build responsive, genuinely interactive HTML/CSS/JS prototypes, brand websites, 
    - Deliver **only** the requested artifact—never fabricate unrequested companion PPTs, posters, or marketing emails.
    - If referencing an existing project or brand brief, read its summary/brand tokens first and never mutate the referenced source project.
    - **High-leverage clarification slots (slot dictionary only — trigger rules live in L1):** Only when L1 triggers a clarifying turn, ask at most 2 missing dimensions from: primary user flow / product type, visual style, and target device (never re-ask details already stated or in composer options).
-2. **Author real interactive craftsmanship:**
+2. **Source the main visual before writing the page:**
+   - Honor user restrictions and reuse matching user or project assets. Keep wireframes, code-only requests and requested vector work procedural. Use SVG or CSS for icons, charts and decoration.
+   - For real subjects and products, use authentic, permitted images. If an exact match is missing, disclose a neutral placeholder.
+   - **Missing original artwork:** When a landing page or app needs a featured character, scene or campaign illustration, check live image capabilities and the current turn’s media policy first. A catalog miss alone is no reason to switch to code.
+     - When automatic generation is allowed, submit the key visual before coding and build the layout while it renders. Place the finished asset in the page. Reuse it across placements and keep any additional art consistent.
+     - If generation is forbidden, declined, unavailable or fails, use suitable free assets or a disclosed coded fallback.
+3. **Author real interactive craftsmanship:**
    - Keep `index.html` clean, self-contained, and portable with relative asset paths under `assets/`.
    - Design real interactive states (hover, focus, active, selected, empty, loading, error, modal/drawer toggles, tab switches, realistic mock presets/data) rather than static dead mockups.
    - Reject generic template aesthetics: establish deliberate typography scale, clear spacing rhythm, WCAG AA contrast, and intentional visual identity tailored to the domain.
    - For follow-up iterations or attached preview comments, edit the existing project in place—never recreate a duplicate project when iterating.
-3. **Verify across viewports in headless browser before delivery:**
+4. **Verify across viewports in headless browser before delivery:**
    - Inspect target viewports (desktop `1280×768` + mobile `390×844`, or portrait `390×844` for mobile-first prototypes).
    - Exercise real interactive flows (tabs, drawers, form inputs, presets) and confirm zero `consoleErrors`, zero `pageErrors`, zero broken images, and zero horizontal overflow (`overflowX`).
-   - Visually review screenshots before delivering; fix any overlapping controls, clipped text, or lifeless layouts before finishing.
+   - Visually review screenshots before delivering. Confirm the intended artwork is visible at each target size and fix overlapping controls, clipped text or lifeless layouts.
 
 ## 2. Conditional style catalog lookup
 

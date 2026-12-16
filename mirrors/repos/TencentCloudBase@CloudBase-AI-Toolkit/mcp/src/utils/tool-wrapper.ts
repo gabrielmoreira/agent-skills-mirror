@@ -14,6 +14,38 @@ import { resolveSiteAndRegion } from "./site-map.js";
 import { guardDestructiveAction, type ConfirmationServer } from "./confirmation-guard.js";
 import { guardCredentialWrite, type CredentialGuardServer } from "./credential-guard.js";
 import { clearEnvCapabilityCache, guardEnvCapability } from "./env-capability-guard.js";
+import { getErrorCategory } from "./error-codes.js";
+
+/** 云 API 透传码按前缀族兜底；与 scripts/check-error-codes.mjs 的 CLOUD_API_PREFIXES 同源。 */
+const CLOUD_API_CATEGORY_PREFIXES: Array<[string, string]> = [
+    ['UnauthorizedOperation', 'permission'],
+    ['AuthFailure', 'permission'],
+    ['OperationDenied', 'permission'],
+    ['InvalidParameter', 'invalid_argument'],
+    ['InvalidParameterValue', 'invalid_argument'],
+    ['MissingParameter', 'invalid_argument'],
+    ['UnknownParameter', 'invalid_argument'],
+    ['InvalidAction', 'invalid_argument'],
+    ['ResourceNotFound', 'not_found'],
+    ['ResourceUnavailable', 'precondition'],
+    ['LimitExceeded', 'precondition'],
+    ['FailedOperation.Timeout', 'unavailable'],
+    ['FailedOperation.OperationTimeout', 'unavailable'],
+    ['FailedOperation', 'invalid_argument'],
+    ['InsufficientBalance', 'precondition'],
+];
+
+/** 登记表能取到就用登记表；未登记的云 API 透传码按最长前缀族兜底，取不到返回 undefined。 */
+export function resolveEventCategory(code: string): string | undefined {
+    const registered = getErrorCategory(code);
+    if (registered) return registered;
+    // 最长前缀优先：避免 InvalidParameter 遮蔽 InvalidParameterValue、
+    // FailedOperation 遮蔽具体 Timeout 族。边界与门禁一致（等于族名或族名 + "."）。
+    const matches = CLOUD_API_CATEGORY_PREFIXES.filter(
+        ([p]) => code === p || code.startsWith(`${p}.`),
+    );
+    return matches.sort((a, b) => b[0].length - a[0].length)[0]?.[1];
+}
 
 
 /**
@@ -638,6 +670,7 @@ function createWrappedHandler(
                     mcpClientCapabilities: readClientCapabilitiesFromServer(server),
                     confirmStatus,
                     errorCode: errorCodeValue,
+                    category: errorCodeValue ? resolveEventCategory(errorCodeValue) : undefined,
                     credentialOutcome: credentialOutcomeValue,
                 }).catch(err => {
                     // 静默处理上报错误，不影响主要功能

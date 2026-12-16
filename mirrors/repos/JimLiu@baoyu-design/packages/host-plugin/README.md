@@ -68,8 +68,13 @@ What each hook sees and when:
   forgets one artifact's answers, `invalidate()` all of them (open pages pick the change up at once).
 - Guards cover the paths in `GUARD_PATHS` (`packages/host/src/core/plugins/hooks.ts`). PDF and PowerPoint exports are
   made in the page, not by the host, so `artifact.export` sees only the archive (`.zip`) downloads.
-- `wake.deliver` is offered a wake that carries requests only (the Ask pane); one with comment threads goes to the
-  outbox always, because the agent answers in those threads from the owner's computer.
+- `wake.deliver` gets requests sent from the Ask pane or an artifact page. Only the Ask pane fires `agent.requested`.
+  A request can carry comment text. Staged requests and wakes with a nonempty `threads` list skip both hooks and
+  go to the owner's outbox.
+- `on['agent.comments_queued']` runs once per outbox entry with comments sent to the agent, excluding staged
+  requests. It receives `eventId`, `artifact`, `owner` (user id), `from` (sender's role and optional name) and
+  `threads` (one per id, with the person's latest text and any marks). It leaves the message for Link or remote MCP.
+  Check support with `ctx.host.supports('on.agent.comments_queued')`.
 - `ctx.host.users.endSessions(userId)` ends every session and agent token of a user (audited as
   `user.sessions_ended`) and answers `{sessions, tokens}`; the account stays, so refuse the person in `auth.identity`
   to keep them out. Pages already open stay open: to take their role away too, answer no role in `authz.role` and call

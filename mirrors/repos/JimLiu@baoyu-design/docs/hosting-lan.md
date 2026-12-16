@@ -648,6 +648,8 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 ## Limits
 
 - Everyone must be on the network (or on a VPN into it).
+- [Embedding in a portal](hosting.md#embedding-an-artifact-in-a-portal) needs an HTTPS portal origin except for
+  local tests. Allowing HTTP for the site on a LAN does not relax this requirement.
 - Pictures and PDFs are made on people's own computers, never on the site.
 - A dashboard's figures on the site come from the owner's computer: as of the last refresh (every 6 hours by
   default), and only after the owner confirms that its data may be published.

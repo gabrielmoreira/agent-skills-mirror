@@ -292,6 +292,9 @@ In a second terminal, `open-artifacts doctor --harness example-node` shows the a
 
 ## Level 3: show pages in your UI
 
+If you only need to show a published artifact in an internal portal, see
+[Embedding an artifact in a portal](hosting.md#embedding-an-artifact-in-a-portal). The modes below use the local daemon.
+
 A dashboard can address a chart with a fragment such as `#traffic`. Opening a card address inside an outer iframe
 requests a read-only view. To keep the full editor, open the base address first and then use `goto(hash)`.
 See [embedding a view](integrating/embedding.md) for details.

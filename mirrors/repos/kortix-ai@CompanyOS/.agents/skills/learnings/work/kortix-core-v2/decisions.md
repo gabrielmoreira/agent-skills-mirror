@@ -24,6 +24,6 @@ Decided by Marko on 2026-12-11 unless marked otherwise. Numbers match the notes 
 | 20 | Two tracks: the functional core ships to every workspace; `kortix_v2_ux` is one binary switch for the complete new UX. |
 | — | Using an agent gives its reach 1:1, so sharing an agent shares its reach; the share dialog shows it first. |
 | M1–M5 | Owner decisions of 2026-12-10 in `../drive-access/` (PR #14147): git admin-only; roles grant administration only; YAML is the source of truth for rules; rule changes need manage; rules move into YAML at the switch. |
-| AD36 | `/Agents` holds each definition (`/Agents/<name>.yaml`) and each agent's Drive folder (`/Agents/<name>/`) (#14199). |
+| AD36 | `/Agents` holds each definition (`/Agents/<name>.yaml`) and each agent's Drive folder (`/Agents/<name>/`) (#14199). Superseded by AD81 (Dimitrije, 2026-12-15, in `../drive-access/decisions.md`): one config folder, `/Config`, mirrors the repository (`/Config/agents/<name>.yaml`); `/Agents/<name>/` is only the agent's own Drive folder. |
 
 Proposal, not decided: channels as `/Channels/<name>` paths in the same access tree.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 35 file(s) materialized.
+Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 35 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 35 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,41 +59,42 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`skills/android-surface/SKILL.md`](skills/android-surface/SKILL.md) |
-| 2 | ✓ | [`skills/api-recon/reference.md`](skills/api-recon/reference.md) |
-| 3 | ✓ | [`skills/api-recon/scripts/build_perm_tree.py`](skills/api-recon/scripts/build_perm_tree.py) |
-| 4 | ✓ | [`skills/api-recon/scripts/extract_route_map.py`](skills/api-recon/scripts/extract_route_map.py) |
-| 5 | ✓ | [`skills/api-recon/scripts/harvest_static.py`](skills/api-recon/scripts/harvest_static.py) |
-| 6 | ✓ | [`skills/api-recon/scripts/package-lock.json`](skills/api-recon/scripts/package-lock.json) |
-| 7 | ✓ | [`skills/api-recon/scripts/package.json`](skills/api-recon/scripts/package.json) |
-| 8 | ✓ | [`skills/api-recon/scripts/preload.js`](skills/api-recon/scripts/preload.js) |
-| 9 | ✓ | [`skills/api-recon/scripts/runtime_harvest.js`](skills/api-recon/scripts/runtime_harvest.js) |
-| 10 | ✓ | [`skills/api-recon/scripts/spider_mpa.py`](skills/api-recon/scripts/spider_mpa.py) |
-| 11 | ✓ | [`skills/api-recon/SKILL.md`](skills/api-recon/SKILL.md) |
-| 12 | ✓ | [`skills/api-recon/wordlists/api.txt`](skills/api-recon/wordlists/api.txt) |
-| 13 | ✓ | [`skills/api-security/SKILL.md`](skills/api-security/SKILL.md) |
-| 14 | ✓ | [`skills/bbot-recon/SKILL.md`](skills/bbot-recon/SKILL.md) |
-| 15 | ✓ | [`skills/codeaudit/SKILL.md`](skills/codeaudit/SKILL.md) |
-| 16 | ✓ | [`skills/edr-bypass-re/SKILL.md`](skills/edr-bypass-re/SKILL.md) |
-| 17 | ✓ | [`skills/finding-evidence/SKILL.md`](skills/finding-evidence/SKILL.md) |
-| 18 | ✓ | [`skills/ghidra/SKILL.md`](skills/ghidra/SKILL.md) |
-| 19 | ✓ | [`skills/gsc-sast/SKILL.md`](skills/gsc-sast/SKILL.md) |
-| 20 | ✓ | [`skills/nuclei-scan/reference.md`](skills/nuclei-scan/reference.md) |
-| 21 | ✓ | [`skills/nuclei-scan/SKILL.md`](skills/nuclei-scan/SKILL.md) |
-| 22 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
-| 23 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
-| 24 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
-| 25 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
-| 26 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
-| 27 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
-| 28 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
-| 29 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
-| 30 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
-| 31 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
-| 32 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
-| 33 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
-| 34 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
-| 35 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
+| 1 | ✓ | [`skills/ai-app-security/SKILL.md`](skills/ai-app-security/SKILL.md) |
+| 2 | ✓ | [`skills/android-surface/SKILL.md`](skills/android-surface/SKILL.md) |
+| 3 | ✓ | [`skills/api-recon/reference.md`](skills/api-recon/reference.md) |
+| 4 | ✓ | [`skills/api-recon/scripts/build_perm_tree.py`](skills/api-recon/scripts/build_perm_tree.py) |
+| 5 | ✓ | [`skills/api-recon/scripts/extract_route_map.py`](skills/api-recon/scripts/extract_route_map.py) |
+| 6 | ✓ | [`skills/api-recon/scripts/harvest_static.py`](skills/api-recon/scripts/harvest_static.py) |
+| 7 | ✓ | [`skills/api-recon/scripts/package-lock.json`](skills/api-recon/scripts/package-lock.json) |
+| 8 | ✓ | [`skills/api-recon/scripts/package.json`](skills/api-recon/scripts/package.json) |
+| 9 | ✓ | [`skills/api-recon/scripts/preload.js`](skills/api-recon/scripts/preload.js) |
+| 10 | ✓ | [`skills/api-recon/scripts/runtime_harvest.js`](skills/api-recon/scripts/runtime_harvest.js) |
+| 11 | ✓ | [`skills/api-recon/scripts/spider_mpa.py`](skills/api-recon/scripts/spider_mpa.py) |
+| 12 | ✓ | [`skills/api-recon/SKILL.md`](skills/api-recon/SKILL.md) |
+| 13 | ✓ | [`skills/api-recon/wordlists/api.txt`](skills/api-recon/wordlists/api.txt) |
+| 14 | ✓ | [`skills/api-security/SKILL.md`](skills/api-security/SKILL.md) |
+| 15 | ✓ | [`skills/bbot-recon/SKILL.md`](skills/bbot-recon/SKILL.md) |
+| 16 | ✓ | [`skills/codeaudit/SKILL.md`](skills/codeaudit/SKILL.md) |
+| 17 | ✓ | [`skills/edr-bypass-re/SKILL.md`](skills/edr-bypass-re/SKILL.md) |
+| 18 | ✓ | [`skills/finding-evidence/SKILL.md`](skills/finding-evidence/SKILL.md) |
+| 19 | ✓ | [`skills/ghidra/SKILL.md`](skills/ghidra/SKILL.md) |
+| 20 | ✓ | [`skills/gsc-sast/SKILL.md`](skills/gsc-sast/SKILL.md) |
+| 21 | ✓ | [`skills/nuclei-scan/reference.md`](skills/nuclei-scan/reference.md) |
+| 22 | ✓ | [`skills/nuclei-scan/SKILL.md`](skills/nuclei-scan/SKILL.md) |
+| 23 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
+| 24 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
+| 25 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
+| 26 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
+| 27 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
+| 28 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
+| 29 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
+| 30 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
+| 31 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
+| 32 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
+| 33 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
+| 34 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
+| 35 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
+| 36 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
 
 ---
 

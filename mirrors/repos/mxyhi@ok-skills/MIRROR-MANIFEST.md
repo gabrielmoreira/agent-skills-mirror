@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mxyhi/ok-skills` — 26 default patterns, 0 followed patterns, 35 file(s) materialized.
+Mirror of `mxyhi/ok-skills` — 26 default patterns, 0 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mxyhi/ok-skills` — 26 default patterns, 0 followed patterns, 35 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 35 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,40 +60,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`agent-browser/SKILL.md`](agent-browser/SKILL.md) |
-| 2 | ✓ | [`agent-desktop-ffi/SKILL.md`](agent-desktop-ffi/SKILL.md) |
-| 3 | ✓ | [`agent-desktop-linux/SKILL.md`](agent-desktop-linux/SKILL.md) |
-| 4 | ✓ | [`agent-desktop-macos/SKILL.md`](agent-desktop-macos/SKILL.md) |
-| 5 | ✓ | [`agent-desktop-windows/SKILL.md`](agent-desktop-windows/SKILL.md) |
-| 6 | ✓ | [`agent-desktop/SKILL.md`](agent-desktop/SKILL.md) |
-| 7 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 8 | ✓ | [`ax/SKILL.md`](ax/SKILL.md) |
-| 9 | ✓ | [`better-icons/SKILL.md`](better-icons/SKILL.md) |
-| 10 | ✓ | [`deep-research/SKILL.md`](deep-research/SKILL.md) |
-| 11 | ✓ | [`diagnosing-bugs/SKILL.md`](diagnosing-bugs/SKILL.md) |
-| 12 | ✓ | [`domain-modeling/ADR-FORMAT.md`](domain-modeling/ADR-FORMAT.md) |
-| 13 | ✓ | [`domain-modeling/GLOSSARY-FORMAT.md`](domain-modeling/GLOSSARY-FORMAT.md) |
-| 14 | ✓ | [`domain-modeling/SKILL.md`](domain-modeling/SKILL.md) |
-| 15 | ✓ | [`exa-search/SKILL.md`](exa-search/SKILL.md) |
-| 16 | ✓ | [`find-docs/SKILL.md`](find-docs/SKILL.md) |
-| 17 | ✓ | [`find-skills/SKILL.md`](find-skills/SKILL.md) |
-| 18 | ✓ | [`get-api-docs/SKILL.md`](get-api-docs/SKILL.md) |
-| 19 | ✓ | [`grilling/SKILL.md`](grilling/SKILL.md) |
-| 20 | ✓ | [`jev-desktop/SKILL.md`](jev-desktop/SKILL.md) |
-| 21 | ✓ | [`karpathy-guidelines/SKILL.md`](karpathy-guidelines/SKILL.md) |
-| 22 | ✓ | [`kimi-webbridge/SKILL.md`](kimi-webbridge/SKILL.md) |
-| 23 | ✓ | [`planning-with-files/SKILL.md`](planning-with-files/SKILL.md) |
-| 24 | ✓ | [`ponytail/SKILL.md`](ponytail/SKILL.md) |
-| 25 | ✓ | [`reverse-engineer-anything/SKILL.md`](reverse-engineer-anything/SKILL.md) |
-| 26 | ✓ | [`security-audit/SKILL.md`](security-audit/SKILL.md) |
-| 27 | ✓ | [`tdd/mocking.md`](tdd/mocking.md) |
-| 28 | ✓ | [`tdd/SKILL.md`](tdd/SKILL.md) |
-| 29 | ✓ | [`tdd/tests.md`](tdd/tests.md) |
-| 30 | ✓ | [`teach/GLOSSARY-FORMAT.md`](teach/GLOSSARY-FORMAT.md) |
-| 31 | ✓ | [`teach/LEARNING-RECORD-FORMAT.md`](teach/LEARNING-RECORD-FORMAT.md) |
-| 32 | ✓ | [`teach/MISSION-FORMAT.md`](teach/MISSION-FORMAT.md) |
-| 33 | ✓ | [`teach/RESOURCES-FORMAT.md`](teach/RESOURCES-FORMAT.md) |
-| 34 | ✓ | [`teach/SKILL.md`](teach/SKILL.md) |
-| 35 | ✓ | [`unslop/SKILL.md`](unslop/SKILL.md) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`ax/SKILL.md`](ax/SKILL.md) |
+| 4 | ✓ | [`better-icons/SKILL.md`](better-icons/SKILL.md) |
+| 5 | ✓ | [`deep-research/SKILL.md`](deep-research/SKILL.md) |
+| 6 | ✓ | [`diagnosing-bugs/SKILL.md`](diagnosing-bugs/SKILL.md) |
+| 7 | ✓ | [`domain-modeling/ADR-FORMAT.md`](domain-modeling/ADR-FORMAT.md) |
+| 8 | ✓ | [`domain-modeling/GLOSSARY-FORMAT.md`](domain-modeling/GLOSSARY-FORMAT.md) |
+| 9 | ✓ | [`domain-modeling/SKILL.md`](domain-modeling/SKILL.md) |
+| 10 | ✓ | [`exa-search/SKILL.md`](exa-search/SKILL.md) |
+| 11 | ✓ | [`find-docs/SKILL.md`](find-docs/SKILL.md) |
+| 12 | ✓ | [`find-skills/SKILL.md`](find-skills/SKILL.md) |
+| 13 | ✓ | [`get-api-docs/SKILL.md`](get-api-docs/SKILL.md) |
+| 14 | ✓ | [`grilling/SKILL.md`](grilling/SKILL.md) |
+| 15 | ✓ | [`karpathy-guidelines/SKILL.md`](karpathy-guidelines/SKILL.md) |
+| 16 | ✓ | [`kimi-webbridge/SKILL.md`](kimi-webbridge/SKILL.md) |
+| 17 | ✓ | [`planning-with-files/SKILL.md`](planning-with-files/SKILL.md) |
+| 18 | ✓ | [`ponytail/SKILL.md`](ponytail/SKILL.md) |
+| 19 | ✓ | [`reverse-engineer-anything/SKILL.md`](reverse-engineer-anything/SKILL.md) |
+| 20 | ✓ | [`security-audit/SKILL.md`](security-audit/SKILL.md) |
+| 21 | ✓ | [`tdd/mocking.md`](tdd/mocking.md) |
+| 22 | ✓ | [`tdd/SKILL.md`](tdd/SKILL.md) |
+| 23 | ✓ | [`tdd/tests.md`](tdd/tests.md) |
+| 24 | ✓ | [`teach/GLOSSARY-FORMAT.md`](teach/GLOSSARY-FORMAT.md) |
+| 25 | ✓ | [`teach/LEARNING-RECORD-FORMAT.md`](teach/LEARNING-RECORD-FORMAT.md) |
+| 26 | ✓ | [`teach/MISSION-FORMAT.md`](teach/MISSION-FORMAT.md) |
+| 27 | ✓ | [`teach/RESOURCES-FORMAT.md`](teach/RESOURCES-FORMAT.md) |
+| 28 | ✓ | [`teach/SKILL.md`](teach/SKILL.md) |
+| 29 | ✓ | [`unslop/SKILL.md`](unslop/SKILL.md) |
 
 ---
 

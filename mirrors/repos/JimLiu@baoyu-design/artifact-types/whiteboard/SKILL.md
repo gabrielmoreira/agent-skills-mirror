@@ -264,7 +264,7 @@ claim), then answer with `ArtifactComments {action: "reply", url, thread_id, tex
 
 People can also draw on the board in comment mode to show what they mean; such a message carries `Comment: #n`,
 `Marks` and a `Picture:`. Those marks are never copied onto the board: read `reference/existing-board.md`, Requests
-from the board, first.
+from the board, first. By default, pinching over the toolbar zooms just the board, even in comment mode.
 
 ## Sharing, exports, history
 

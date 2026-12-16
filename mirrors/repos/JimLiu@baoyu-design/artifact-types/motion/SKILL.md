@@ -42,6 +42,7 @@ if there is no visible preview. Supply the link when the person needs to open it
   `version-edits/`, `sources/on`, `look/seen` and `look/notes` to the editor. If any such module besides
   `fetched-fonts.json` exists, read `reference/by-hand.md` before editing. Set type in `scenes.json`.
   A person's `refaced.json` overrides it. `fetched-fonts.json` only lists stored fonts.
+  Zooming the timeline or the optional versions grid changes only that view.
 
 - **Nothing the person says goes into the film's data unless they asked for it there:** whoever can open it can read
   it all, shown or not. Write no log, note or reason beside a change.

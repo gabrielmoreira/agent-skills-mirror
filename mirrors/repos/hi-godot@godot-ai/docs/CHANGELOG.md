@@ -5,6 +5,54 @@ this file at the release's exact source commit, and its "What's Changed"
 section lists every merged pull request; this file keeps the part worth
 reading. Release engineering: [docs/releasing.md](releasing.md).
 
+## 4.6.2 (2026-12-15)
+
+### Added
+
+- `node_set_property` warns when a node has no owner or a property lacks
+  storage usage, so you can check whether the edit will survive a save.
+- Use `game_manage` to start and stop profiling a running game, check
+  capture status, and inspect script costs, rendering times and monitors.
+  A capture shares the editor's profiler controls. Stop it before using
+  the Profiler panel.
+- Use `scene_manage(op="inherit")` to create a scene that inherits from a
+  saved base. Unsaved scenes and edits in global undo history block
+  creation. Preserve embedded resource edits in their owning scenes
+  before restarting the editor to clear global history.
+
+### Fixed
+
+- Undoing a signal disconnect restores the original callable, bound
+  arguments and connection flags so saved connections survive a reopen.
+- GridMap cell writes and fills reject orientations outside 0 through 23
+  before changing any cells or adding an undo action.
+- Reloading the plugin keeps the server running while an attached client
+  holds a live lease. This avoids interrupting other clients during reload.
+- Creating environments with a procedural sky no longer leaks OpenGL
+  textures when the Compatibility renderer releases the sky before drawing.
+- If a game evaluation fails while you switch editors, Godot AI resumes
+  the debugger session that received the request. Compile errors in
+  dependencies keep their original file and line numbers.
+- Large scenes can now be moved or renamed without their own UID
+  blocking the operation. Removing a file or folder ignores references
+  inside the files being removed. References from outside still count.
+- OpenCode configuration now stops before writing if a legacy setting
+  is malformed or an old entry cannot be removed safely.
+
+### Changed
+
+- When a node or property is missing, or the editor confirms it is busy
+  importing or playing, selected errors now suggest a read-only check in
+  the same editor. The caller decides whether to retry.
+- Game commands, screenshots and file operations report more specific
+  reasons for failures, including timeouts and oversized files that may
+  reference a target. When a large file contains both a matching filename
+  and a matching UID, the scan now reports the UID match even if it
+  finds the filename first.
+- [Telemetry](TELEMETRY.md) now covers blocked server starts, update
+  attempts, the server HTTP port and attach startup failures. The existing
+  opt-out applies.
+
 ## 4.6.1 (2026-12-13)
 
 ### Fixed

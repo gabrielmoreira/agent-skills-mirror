@@ -679,6 +679,23 @@ case_receipt_bad_since() {
 }
 check "receipt rejects invalid --since values even without a ledger" case_receipt_bad_since
 
+case_backfill_bad_since() {
+    local since rc out="$ROOT/backfill.out" err="$ROOT/backfill.err"
+    local expected="review-backfill: --since needs YYYY-MM-DD"
+    local backfill="$HERE/../review-backfill.sh"
+    local -x CODEX_SESSIONS_DIR="$ROOT/backfill-sessions" REVIEW_ARCHIVE_DIR="$ROOT/backfill-archive"
+    mkdir -p "$CODEX_SESSIONS_DIR" || return 1
+    for since in yesterday 7d 12/01/2026 ""; do
+        rc=0
+        bash "$backfill" --dry-run --since "$since" >"$out" 2>"$err" || rc=$?
+        [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
+        cmp -s "$err" - <<<"$expected" || return 1
+    done
+    bash "$backfill" --dry-run --since 2026-12-01 >/dev/null 2>&1 || return 1
+    bash "$backfill" --dry-run >/dev/null 2>&1
+}
+check "backfill rejects invalid --since values and accepts a date or no --since" case_backfill_bad_since
+
 case_help() {
     local script="$1" synopsis="$2" flag out failed=0 err="$ROOT/help.err"
     for flag in -h --help; do
@@ -804,6 +821,24 @@ REP
 }
 check "findings are recorded per file; a repeat updates the row, not a new one" case_findings
 
+case_findings_record_unknown_option() {
+    local store="$ROOT/record.jsonl" rep="$ROOT/record.md" out="$ROOT/record.out" err="$ROOT/record.err" rc=0
+    printf '%s\n' '- [high] Retry replays the write (src/queue.ts:12)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    [[ -s "$store" ]] || return 1
+    cp -- "$store" "$store.before" || return 1
+
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" --rnu r1 >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< "review-findings record: unknown option '--rnu'"; then
+        printf 'record --rnu r1: expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        return 1
+    fi
+    cmp -s "$store" "$store.before" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" --run r1 --scope --x >/dev/null 2>&1
+}
+check "record rejects unknown options without changing findings and accepts --x as a scope value" case_findings_record_unknown_option
+
 case_findings_bad_limit() {
     local store="$ROOT/findings.jsonl" out="$ROOT/limit.out" err="$ROOT/limit.err" limit rc failed=0
     for limit in abc -1 1.5; do
@@ -820,6 +855,32 @@ case_findings_bad_limit() {
 }
 check "list rejects invalid limits and --limit 1 prints one finding" case_findings_bad_limit
 
+case_findings_bad_filter() {
+    local store="$ROOT/findings-filter.jsonl" rep="$ROOT/filter.md" out="$ROOT/filter.out" err="$ROOT/filter.err"
+    local rc=0 failed=0
+    printf '%s\n' '- [high] Missing row (src/list.ts:1)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --status acepted >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< "review-findings list: bad status 'acepted'"; then
+        printf 'list --status acepted: expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        failed=1
+    fi
+    rc=0
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --severity hgih >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< "review-findings list: bad severity 'hgih'"; then
+        printf 'list --severity hgih: expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        failed=1
+    fi
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --status undecided >"$out" || return 1
+    [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 ]] || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --severity high >"$out" || return 1
+    [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 && "$failed" -eq 0 ]]
+}
+check "list rejects unknown status and severity values and prints one finding for each valid filter" case_findings_bad_filter
+
 case_findings_unknown_option() {
     local store="$ROOT/findings.jsonl" out="$ROOT/unknown.out" err="$ROOT/unknown.err" rc=0
     FINDINGS_FILE="$store" bash "$FINDINGS" list --staus undecided >"$out" 2>"$err" || rc=$?
@@ -832,6 +893,26 @@ case_findings_unknown_option() {
     [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 ]]
 }
 check "list rejects an unknown option and --status undecided --limit 1 prints one finding" case_findings_unknown_option
+
+case_findings_record_unreadable() {
+    local store="$ROOT/unreadable.jsonl" rep="$ROOT/readable.md" missing="$ROOT/missing.md" clean="$ROOT/clean.md"
+    local out="$ROOT/unreadable.out" err="$ROOT/unreadable.err" rc=0
+    printf '%s\n' '- [high] Retry repeats the write (src/queue.ts:12)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    grep -Fq 'Retry repeats the write' "$store" || return 1
+    cp -- "$store" "$store.before" || return 1
+
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" "$missing" >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 1 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< "review-findings record: cannot read $missing"; then
+        printf 'record with a missing report: expected a read error (exit 1), got exit %s\n' "$rc" >&2
+        return 1
+    fi
+    cmp -s "$store.before" "$store" || return 1
+    printf 'Findings: none\n' > "$clean" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$clean" >/dev/null 2>&1
+}
+check "record refuses an unreadable report without changing findings and accepts a clean report" case_findings_record_unreadable
 
 # ---- 17. a ruling sticks, and only settled rulings are replayed, bounded ----
 case_findings_status() {
@@ -855,6 +936,19 @@ for l in open(sys.argv[1]):
     [[ -z "$(FINDINGS_FILE="$store" bash "$FINDINGS" prior src/queue.ts 2>&1)" ]]
 }
 check "a ruling sticks and only settled rulings are replayed to a later review" case_findings_status
+
+case_findings_prior_no_file() {
+    local store="$ROOT/findings-prior.jsonl" out="$ROOT/prior.out" err="$ROOT/prior.err" rc=0
+    FINDINGS_FILE="$store" bash "$FINDINGS" prior >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< 'review-findings prior: needs at least one file'; then
+        printf 'prior without a file: expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        return 1
+    fi
+    FINDINGS_FILE="$store" bash "$FINDINGS" prior src/none.ts >"$out" || return 1
+    [[ ! -s "$out" ]]
+}
+check "prior requires a file and prints nothing for a file with no ruling" case_findings_prior_no_file
 
 # ---- 18. a successful review files its own findings, unprompted -------------
 case_findings_wired() {

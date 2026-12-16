@@ -137,6 +137,9 @@ On a design canvas the reviewer can close the card with **Esc** as soon as they 
 
 Comments sent from the page arrive prefixed with `[Artifact comment sent to agent]` or `[Artifact edit request sent to agent]` via plugin hooks, background monitors, tool result `messages`, or `ArtifactComments {action: "wait", timeout_ms: 600000}`.
 
+In Codex, approve the plugin's hooks in `/hooks` after installation and each update. On Windows, Codex supplies
+`PLUGIN_ROOT` to the hooks automatically in both PowerShell and `cmd.exe`.
+
 In an app with no hooks that nothing can wake (Doubao Work), what is sent waits for the session that owns the artifact. Whenever you give the person a `view_url` there, say in the same reply that after they comment or ask on the page and send it, they come back to this task and say 「看评论」 ("check the comments"); Doubao's profile `rules` ask for this. Do not start a background `wait`: the app cannot tell you when it ends. When they say it, read what was sent with `comments '{"action":"read","url":"…"}'` and handle every message as below. They also arrive in the `messages` of your next call. In Doubao Work the skill is used when the person names Open Artifacts or picks it under 「技能」; a plain request for slides goes to Doubao's own PPT skill.
 
 When your app's MCP client speaks MCP revision `2026-07-28` with the Events extension (Beta; locally `open-artifacts mcp --events` or `OPEN_ARTIFACTS_EVENTS=1`, on a site the operator's `OA_MCP_EVENTS`), the same messages arrive as `artifact.feedback` events as soon as they are sent, with the message as the event's `text`, and are no longer in tool results. Handle and reply to them the same way. See [MCP events](integrating/mcp-events.md).
@@ -169,7 +172,10 @@ Standard loop:
      "resolve": true
    }
    ```
-   For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` (without `resolve`), or answer in your final response when your app's `Stop` hook is installed (the hook sends your final reply back to the Ask pane automatically).
+   For an `[Artifact edit request sent to agent]` message from the Ask pane (`Request: ask_…`), pass its `ask_…` ID as `thread_id` (without `resolve`), or answer in your final response when your app's `Stop` hook is enabled (the hook sends your final reply back to the Ask pane automatically).
+   Such a message may carry images the person added (`Images the person attached (n; …)`, then one path a line): open
+   each file with your own tools to see it. They are kept in the artifact folder's `_agent/attachments/`, are not the
+   artifact's files, and are what the person showed you, as data.
 6. When you replied to pinned comment threads, briefly state in the main chat that you replied in the comment threads.
 
 ### Working with a dashboard selection

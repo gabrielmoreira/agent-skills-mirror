@@ -37,7 +37,7 @@ if sending fails. An accepted request can still be waiting for the agent to pick
 Closing the card on a design canvas after sending leaves that request on its original thread.
 
 Whatever the app, comments also come back in the `messages` of any Open Artifacts tool result, and an agent can
-wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for an Ask-pane request (`Request: ask_…`), `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}` (or the turn's final response, in apps with a `Stop` hook) sends the agent's reply back to the Ask pane.
+wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for an Ask-pane request (`Request: ask_…`), `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}` (or the turn's final response, in apps with a `Stop` hook) sends the agent's reply back to the Ask pane. Such a request may also name images the person added in the pane, one path a line under the artifact's `_agent/attachments/`, for the agent to open with its own tools.
 
 While the owner session works on the artifact, the page says which one: in Antigravity, Codex and Claude Code (their
 profiles' `sessionInfo`), the Shell's bar, the Ask pane and the comment thread being worked on show the session's title
@@ -508,7 +508,8 @@ repository is also what is submitted to the Grok plugin marketplace.
 Hermes loads it from `~/.hermes/plugins/open-artifacts` as it is: there is nothing to build, and it is copied into
 `dist/plugins/hermes/` with the skill like the other folders. It runs the runtime that skill carries
 (`skills/open-artifacts/scripts/open-artifacts.mjs`, with the `node` on the PATH), and the `open-artifacts` on the PATH
-when the folder has none (a source checkout).
+when the folder has none (a source checkout). In a shared gateway, the plugin keeps session records under each
+Hermes profile and reads that profile's Open Artifacts settings. See [Multiple profiles in one gateway](hermes/README.md#multiple-profiles-in-one-gateway).
 
 ## Use a server instead of this computer
 
@@ -624,6 +625,8 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   shell once `${MINIMAX_PLUGIN_ROOT}` is filled in from the hook's environment (a read-only copy of the plugin MiniMax
   Code keeps by its content, `<data>/v2/plugin-hook-cache/`), with a timeout of 10 seconds, the longest MiniMax Code
   allows.
+  On Windows, Codex runs each hook's `commandWindows`. Node reads `PLUGIN_ROOT` directly so both PowerShell and
+  `cmd.exe` can launch the plugin from the session's working folder.
 - **Command line:** Doubao Work's plugin has neither: its agent runs `node "<skill>/scripts/open-artifacts.mjs"
   <command> '<json>'`, a launcher that runs a runtime of this computer (downloading the plugin's version the first time)
   with `OPEN_ARTIFACTS_HARNESS=doubao` and `OPEN_ARTIFACTS_PLUGIN_DIR` set to the skill folder; its profile says

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AgentWorkforce/relay` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
+Mirror of `AgentWorkforce/relay` — 26 default patterns, 1 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `AgentWorkforce/relay` — 26 default patterns, 0 followed patterns, 3
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 36 |
+| Followed pats | 1 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `AgentWorkforce/relay` — 26 default patterns, 0 followed patterns, 3
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `changelog.d/README.md`
 
 ## File Index
 
@@ -95,6 +95,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 34 | ✓ | [`plugins/codex-relay-skill/SKILL.md`](plugins/codex-relay-skill/SKILL.md) |
 | 35 | ✓ | [`plugins/gemini-relay-extension/GEMINI.md`](plugins/gemini-relay-extension/GEMINI.md) |
 | 36 | ✓ | [`plugins/shared-sessions/skills/search-shared-sessions/SKILL.md`](plugins/shared-sessions/skills/search-shared-sessions/SKILL.md) |
+| 37 | → | [`changelog.d/README.md`](changelog.d/README.md) |
 
 ---
 

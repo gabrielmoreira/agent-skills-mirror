@@ -119,6 +119,7 @@ Tables can extend beyond the text. In the editor, drag the handles to move rows 
 See `reference/writing.md` under Tables for column widths and the controls on the page.
 
 The floating toolbar offers **Text color**, **Fill color** and **Link options → Copy link to selection**.
+By default, pinching over the text or the bottom toolbar scales the document from 50% to 200%.
 For the **Selection** tools in **More → Review**, writing with a model or catching up on discussions, read
 `reference/model.md`. The agent can still write and suggest edits through the calls below without a model on the page.
 

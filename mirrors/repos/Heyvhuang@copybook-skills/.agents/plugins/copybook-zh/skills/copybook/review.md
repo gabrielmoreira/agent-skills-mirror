@@ -25,4 +25,4 @@ Copybook's 22 tips on review. The order is by saves, not by fit: read the whole 
 | ai-written-code-review-5-checks | An agent's diff can pass its tests and still break things: 5 fresh-session checks, APPROVE or CHANGES; tested on a planted diff. |
 | divide-by-30-roadmap-rewrite | Agents build faster but the plan runs at human pace: estimates cut to a thirtieth, blockers sorted, tests with kill dates. |
 | parallel-cloud-pr-checks | PRs wait their turn for one machine's checks: each head runs your gate in its own cloud session and gets a PASS or FAIL comment. |
-| passing-check-rule | All checks pass and a bug still ships: each check's command, output and coverage, and for each pass one bug it would let through. |
+| passing-check-rule | 3/3 runs passed with the rule, 0/3 without. Your AI reports each check's command, output and one bug that could still ship. |

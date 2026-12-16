@@ -574,12 +574,19 @@ example a "custom connector" or `mcp add --transport http`), see the app's docum
 What it can and cannot do: there is no picture made on the site. `Artifact {action: "call", name: "snapshot"}` answers
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
 Exports and PDFs need a person's browser or a connected computer. A browser-based client must call from the app origin
-or an origin listed in `OA_MCP_ORIGINS`. Library folders: `list` gives each artifact's `library_folder` (the path is
+or an origin listed in `OA_MCP_ORIGINS`. Allowing a [portal to frame artifacts](hosting.md#embedding-an-artifact-in-a-portal)
+with `OA_FRAME_ANCESTORS` grants no access to MCP. OAuth consent and computer approval still open outside the frame.
+
+For library folders, `list` gives each artifact's `library_folder` (the path is
 made of folders the person can see), `list` with `scope: "folders"` lists the person's folders, and `move` files one of
 their own artifacts in a folder or at the top level (`library_folder` on a create too). A move into or out of a folder
 shared with others changes who can open the artifact, so it is refused (`not_granted`): the person does it with
 **Move to** on the site ([Folders on a site](library.md#folders-on-a-site)). The agent does not make, rename, delete or
 share folders there.
+
+When a built-in type's instructions name a file under `reference/`, read it with that type's `type_url`.
+For example, the Design canvas guide is available through
+`Artifact {action: "read", type_url: "open-artifacts://type/design", path: "reference/canvas.md"}`.
 
 Types people published to the site: `Artifact {action: "list", scope: "types"}` and `quickstart` show the ones the
 person may list beside the built-in types, each with `source: "site"`, `published_by`, its `version` and a
@@ -589,10 +596,21 @@ changes or unpublishes a type: the person does that from their computer or the t
 ([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
 
 Comments and requests sent to the agent reach a remote MCP client in the next tool call that names the artifact, or in
-`ArtifactComments {action: "wait"}`. When the site's operator sets `OA_MCP_EVENTS` (Beta), a client that speaks MCP
+`ArtifactComments {action: "wait"}`. With the owner's `comments` scope, omit `url` to wait across that owner's
+artifacts, including ones this connection has never read. Repeat the call after each result or timeout. A wait
+claims the messages it returns, so a linked computer cannot pick them up again.
+
+When the site's operator sets `OA_MCP_EVENTS` (Beta), a client that speaks MCP
 revision `2026-07-28` with the Events extension can have them pushed as `artifact.feedback` events instead: by
 `events/poll`, an `events/stream`, or, when the site offers `webhook`, signed POSTs to a URL. A connection gets the
 feedback on artifacts it read or wrote, once. [MCP events](integrating/mcp-events.md) has the details.
+
+If you run the site and just need to know when someone sends a comment, a [site plugin](plugins.md#events)
+can listen for `agent.comments_queued`. This leaves the message for the owner's linked computer or MCP client.
+
+A page can also stage a request for confirmation. This skips the [site plugin's delivery hook](plugins.md#hooks)
+but can still reach a remote client through `wait` or an event. If the message says the person staged the request,
+ask them to confirm before acting on it.
 
 ## Comments with marks
 

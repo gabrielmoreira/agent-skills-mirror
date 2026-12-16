@@ -11,7 +11,7 @@ Copybook's 22 tips on review, most saved first. Each tip's text, where it goes a
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 136 tips.
+- If none fits, say so and suggest copybook, which looks through all 137 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -36,4 +36,4 @@ Copybook's 22 tips on review, most saved first. Each tip's text, where it goes a
 | [AI code review checklist: 5 checks](references/ai-written-code-review-5-checks.md) `ai-written-code-review-5-checks` | An agent's diff can pass its tests and still break things: 5 fresh-session checks, APPROVE or CHANGES; tested on a planted diff. |
 | [Divide-by-30 roadmap rewrite](references/divide-by-30-roadmap-rewrite.md) `divide-by-30-roadmap-rewrite` | Agents build faster but the plan runs at human pace: estimates cut to a thirtieth, blockers sorted, tests with kill dates. |
 | [Parallel PR checks with claude --cloud](references/parallel-cloud-pr-checks.md) `parallel-cloud-pr-checks` | PRs wait their turn for one machine's checks: each head runs your gate in its own cloud session and gets a PASS or FAIL comment. |
-| [Passing-check rule: what each check misses](references/passing-check-rule.md) `passing-check-rule` | All checks pass and a bug still ships: each check's command, output and coverage, and for each pass one bug it would let through. |
+| [Passing-check rule for bugs that AI tests miss](references/passing-check-rule.md) `passing-check-rule` | 3/3 runs passed with the rule, 0/3 without. Your AI reports each check's command, output and one bug that could still ship. |

@@ -1,17 +1,17 @@
 ---
 name: model-tips
-description: "Models and cost · 16 tips: model pairings, effort, cache timing, leftover quota."
+description: "Models and cost · 17 tips: model pairings, effort, cache timing, leftover quota."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Models and cost · 16 tips
+# Models and cost · 17 tips
 
-Copybook's 16 tips on models and cost, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 17 tips on models and cost, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 136 tips.
+- If none fits, say so and suggest copybook, which looks through all 137 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -21,6 +21,7 @@ Copybook's 16 tips on models and cost, most saved first. Each tip's text, where 
 | [Cache countdown in the status line](references/status-line-cache-countdown.md) `status-line-cache-countdown` | The cache expires without warning: the status line shows minutes left, then what the next message re-caches. |
 | [Think-carefully cleanup for Opus 5.5](references/think-carefully-cleanup.md) `think-carefully-cleanup` | Opus 5.5 already thinks before it answers: rules that push extra thinking, dole out steps or stop to confirm, quoted with a fix. |
 | [Codex setup review by OpenAI's GPT-6.2 guide](references/codex-setup-vs-the-gpt-6-2-guide.md) `codex-setup-vs-the-gpt-6-2-guide` | Maxing out Astra when Sol would do: model, effort, subagent and AGENTS.md problems found, each with a config fix to paste. |
+| [Setup review by OpenAI's GPT-6.3 Astra guide](references/gpt-6-3-astra-setup-review.md) `gpt-6-3-astra-setup-review` | Prompts, rules and API calls not updated for GPT-6.3 Astra: broad style rules and Pro or Ultrafast configs flagged, a diff each. |
 | [hillclimb: a cheaper Claude API feature](references/hillclimb-a-cheaper-feature.md) `hillclimb-a-cheaper-feature` | Your costliest Claude API feature: a test set first, then cheaper models and lower effort step by step while accuracy holds. |
 | [Fable 5.2 agent tree with Opus 5.5 and Haiku](references/fable-5-2-agent-tree.md) `fable-5-2-agent-tree` | Picking a model and effort per role: Haiku 5.5 finds files and runs tests, Opus 5.5 edits code, Fable on high only if stuck. |
 | [/advisor: Sonnet 5.5 works, Opus on call](references/advisor-opus-on-call.md) `advisor-opus-on-call` | \$20 plan on Opus 5.5 by default: Haiku reads code, looks up docs; Opus advises before plans, on repeat errors, before 'done'. |

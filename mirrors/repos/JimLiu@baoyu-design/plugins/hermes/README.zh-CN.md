@@ -82,6 +82,22 @@ daemon 给 Hermes 用的 profile 是 `packages/daemon/harnesses/hermes.json`（h
 
 可选设置：`OPEN_ARTIFACTS_CLI`（不用文件夹自带的运行时，改用别的方式运行命令行，例如 `npx @openartifactsai/cli`）、`OPEN_ARTIFACTS_HERMES_AGENT_NAME`（Shell 里怎么称呼这个 agent，默认 `Hermes`）、`OPEN_ARTIFACTS_HERMES_DATA`（会话记录放在哪里）、`OPEN_ARTIFACTS_HERMES_DISABLE`（什么也不加载）。检查一个会话：`open-artifacts doctor --harness hermes --session <会话 key 或 id>`。
 
+## 多个 profile 共用一个网关
+
+开启 `gateway.multiplex_profiles: true` 后，即使多个 profile 都链接到同一份插件，每个 profile 也会在自己的
+`plugin_data/open-artifacts/` 下保存会话记录和工具缓存。
+
+要分别以不同的账号发布，在每个 profile 的 `.env` 里把 `OPEN_ARTIFACTS_HOME` 设为不同的绝对路径。例如，Alice 用
+`OPEN_ARTIFACTS_HOME=/srv/oa/alice`，Bob 用 `OPEN_ARTIFACTS_HOME=/srv/oa/bob`。在自己的终端里为每个目录分别[连接站点](../../docs/connecting-agents.zh-CN.md)，用对应的账号批准连接。以 Alice 为例，把下面的地址换成你的站点，运行
+`OPEN_ARTIFACTS_HOME=/srv/oa/alice open-artifacts remote add work https://artifacts.example.com`。如果已经关联过账号，运行
+`OPEN_ARTIFACTS_HOME=/srv/oa/alice open-artifacts remote list` 核对。修改设置后重启网关。
+
+插件在网关进程内运行时，启动网关的 profile 沿用原来的环境。其他 profile 读取各自的 Open Artifacts 设置，包括
+`OPEN_ARTIFACTS_CLI`。这些 profile 如果没指定 `OPEN_ARTIFACTS_HOME`，就用各自插件数据目录下的 `runtime/`。
+如果开启了 `plugins.isolation: host`，每个 profile 的插件都在独立进程中运行，请显式指定不同的目录。
+
+要把作品文件也分开放，在每个目录中设置不同的 `homeWorkspace`。切换目录不会迁移已发布的作品或旧会话记录。
+
 ## 已知限制
 
 - **用工具，不用命令行。** agent 应当用这三个工具做作品、改作品。它在 shell 里运行的 `open-artifacts` 命令，不加 `--harness hermes` 时以 harness `cli` 的身份说话；加了也只有在设置了 `HERMES_SESSION_KEY` 的地方（经典 CLI 会话没有）才能指明会话。daemon 会把它当成和会话工具不同的另一个主人，那份作品的评论就会送到那边，而不是这个对话。用 `--harness hermes` 渲染的 skill 会让 agent 使用工具。

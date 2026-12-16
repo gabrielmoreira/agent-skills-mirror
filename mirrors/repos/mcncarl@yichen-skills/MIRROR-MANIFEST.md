@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
+Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 18 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,15 +68,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`yichen-codex-chatgpt/SKILL.md`](yichen-codex-chatgpt/SKILL.md) |
 | 8 | ✓ | [`yichen-content-archive/SKILL.md`](yichen-content-archive/SKILL.md) |
 | 9 | ✓ | [`yichen-mac-wechat-dual-open/SKILL.md`](yichen-mac-wechat-dual-open/SKILL.md) |
-| 10 | ✓ | [`yichen-unified-search/SKILL.md`](yichen-unified-search/SKILL.md) |
-| 11 | ✓ | [`yichen-web-research/SKILL.md`](yichen-web-research/SKILL.md) |
-| 12 | ✓ | [`yichen-wechat-local-vault/SKILL.md`](yichen-wechat-local-vault/SKILL.md) |
-| 13 | ✓ | [`yichen-wechat-mp-batch-exporter/SKILL.md`](yichen-wechat-mp-batch-exporter/SKILL.md) |
-| 14 | ✓ | [`yichen-wecom-local-vault/SKILL.md`](yichen-wecom-local-vault/SKILL.md) |
-| 15 | ✓ | [`yichen-wecom-operations/SKILL.md`](yichen-wecom-operations/SKILL.md) |
-| 16 | ✓ | [`yichen-worldforge-3d/SKILL.md`](yichen-worldforge-3d/SKILL.md) |
-| 17 | ✓ | [`yichen-x-article-draft-uploader/SKILL.md`](yichen-x-article-draft-uploader/SKILL.md) |
-| 18 | ✓ | [`yichen-x-slicer/SKILL.md`](yichen-x-slicer/SKILL.md) |
+| 10 | ✓ | [`yichen-qq-local-vault/SKILL.md`](yichen-qq-local-vault/SKILL.md) |
+| 11 | ✓ | [`yichen-unified-search/SKILL.md`](yichen-unified-search/SKILL.md) |
+| 12 | ✓ | [`yichen-web-research/SKILL.md`](yichen-web-research/SKILL.md) |
+| 13 | ✓ | [`yichen-wechat-local-vault/SKILL.md`](yichen-wechat-local-vault/SKILL.md) |
+| 14 | ✓ | [`yichen-wechat-mp-batch-exporter/SKILL.md`](yichen-wechat-mp-batch-exporter/SKILL.md) |
+| 15 | ✓ | [`yichen-wecom-local-vault/SKILL.md`](yichen-wecom-local-vault/SKILL.md) |
+| 16 | ✓ | [`yichen-wecom-operations/SKILL.md`](yichen-wecom-operations/SKILL.md) |
+| 17 | ✓ | [`yichen-worldforge-3d/SKILL.md`](yichen-worldforge-3d/SKILL.md) |
+| 18 | ✓ | [`yichen-x-article-draft-uploader/SKILL.md`](yichen-x-article-draft-uploader/SKILL.md) |
+| 19 | ✓ | [`yichen-x-slicer/SKILL.md`](yichen-x-slicer/SKILL.md) |
 
 ---
 

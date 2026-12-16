@@ -919,6 +919,31 @@ Codex's newest rollout's last line before magpie restarts Codex
 `TestSettleReadsKeepsWhatWasThere`, `TestSessionReadsRoutes`,
 `sessions-reads.test.cjs`.
 
+Kiro Crew's conversations ([`kirocrew.go`](../../internal/sessions/kirocrew.go))
+were checked against Kiro Crew 0.15.0 on macOS. Magpie reads
+`sessions/<id>.jsonl` under the [home used for its settings](../../internal/kirocrew/home.go)
+(`KIROCREW_HOME` or `~/.kiro/crew`). The `kirocrew` consent covers this
+store independently of the backend, including KAS. Only regular files
+with a Crew metadata header and persistent memory mode are listed. Missing
+and null modes mean legacy persistent. Incognito, temporary, unknown and
+malformed modes also block transcript reads, search and conversion through
+an older row. A rewrite may preserve both size and mtime, so discovery,
+summary and search use the file's change time or, while the clock can
+still repeat that stamp or when unavailable, a digest of the file.
+The conversation list skips files without a prompt or reply, even when
+already named. The title falls back to the first prompt, then the first
+reply for a session without a prompt. The transcript and search use
+user and assistant text, leaving out tools, instructions and status events.
+Crew escapes non-ASCII text in JSON, so a search with non-ASCII words
+matches decoded text without requiring those bytes in the file.
+Crew's files stay read only, with no in-place resume, deletion or calls
+reader. A conversation with a confirmed human prompt can be
+[copied to another agent](#carrying-a-session-on-in-another-agent).
+Crew credits are not token counts or a USD cost.
+Tests include `TestKiroCrewPrivacy`, `TestKiroCrewHumanTurns`,
+`TestKiroCrewPreservedMtime` and `TestKiroCrewCarry` in
+[`kirocrew_test.go`](../../internal/sessions/kirocrew_test.go).
+
 LiveAgent's sessions (#6741,
 [`liveagent.go`](../../internal/sessions/liveagent.go)) are K-brain's
 `<root>/sessions/<project>/<id>/session.jsonl` (older ones right under
@@ -1540,9 +1565,10 @@ and `TestGatewayConversationClientRequestPrefixedSession` for the two rules abov
 A session row's Continue in (`carryPick` in the Sessions plugin's
 `client.js`) lists the other agents that can go on from it, from
 `Session.Carry` (`carries` in
-[`internal/sessions/carry.go`](../../internal/sessions/carry.go)). Nothing is
-offered for a read-only or WSL session, or one with no file or folder. There
-are two kinds:
+[`internal/sessions/carry.go`](../../internal/sessions/carry.go)). Sessions
+in WSL and sessions without a local file have no carry. Kiro Crew is the
+only read-only source and the only one that can ask for a missing project.
+Other sessions need a folder. There are two kinds:
 
 - **From the file as it is.** oh-my-pi forks a Pi session: `Carry.Command`
   is `omp --fork <file>` run in the session's folder (#845). A Claude Code
@@ -1590,6 +1616,21 @@ are two kinds:
   a **new** session in the target's own store and returns `{agent, id,
   command}`, the target's resume line. The page copies it, or with `open`
   (macOS app only) opens it in the session terminal.
+
+For **Kiro Crew**, Continue in offers Codex, Claude Code and Pi for a
+conversation with at least one prompt marked `meta.human: true`.
+The preview still shows unmarked questions from older files. Scheduled
+jobs can use the same role, so only confirmed human turns and their
+replies go to the new agent. A relay, a retracted steer or an unmarked
+user row ends the preceding turn. Tools, injected context, status
+messages and attachments stay behind. Reading the list creates no files
+in the target. The desktop asks for a local project when the executor is
+remote (even for a matching local path) or the folder is missing or
+unavailable. Cancel returns `{canceled: true}` and leaves the clipboard
+and terminal alone. After a pick the server checks consent, the current
+header and the presence of human turns again. The chosen
+folder applies only to the copy. See `TestKiroCrewCarryAPI` in
+[`sessions_kirocrew_test.go`](../../internal/gui/sessions_kirocrew_test.go).
 
 What a conversion carries:
 
@@ -1682,9 +1723,11 @@ What it writes:
 
 The source file is only read. The new file is written to a temp file
 beside it, synced and renamed, and is never written over an existing path.
-`CarryOver` keeps the result per source path, target, size and mtime while
-the new file exists, so asking twice for an unchanged session gives the
-same one.
+`CarryOver` keeps the result in memory per source path, target, size and
+mtime. Crew uses the destination project and a SHA-256 digest of the
+complete message rows read on each click in place of size and mtime.
+While the new file exists, asking twice for an unchanged session in
+the same project gives the same one.
 
 Not converted: Kimi, Cursor and the other agents, and sessions in WSL. Grok Build's sessions still have no transcript (`TranscriptOf`).
 
@@ -1811,9 +1854,15 @@ count the same bytes once. Rows sum into `Totals` and into each chart
 point's `Part` (`add` from rows, `plus` from the request page's cells).
 The Requests chart's Traffic metric draws them per hour/day by model,
 provider or agent. `GET /api/usage/traffic` answers the totals with the
-requests in flight (`{}` when another magpie serves the gateway); the
-Requests card reads it a second apart while it is shown and says
-"↑ x/s · ↓ y/s" over the last ~3s while requests are in flight. Not counted:
+requests in flight and `sampled_ms`, when the totals were read (Unix
+milliseconds moved on the monotonic clock, `trafficEpoch`), or `{}` when
+another magpie serves the gateway. The Requests card reads it a second
+apart while it is shown and says "↑ x/s · ↓ y/s" over the last ~3s while
+requests are in flight, dividing by the time between two `sampled_ms`,
+not between the replies' arrivals: on a busy machine a reply can arrive a
+third of a second late and read as 1.3 MB/s for 1 MB/s (#8785). A reply
+without it (a magpie from before) is timed on the page's clock as
+before, and a switch between the two starts the samples again. Not counted:
 Claude bridge turns (no HTTP to the vendor), and a plugin's row counts the
 local hop to the plugin host. An upload is counted when its try is sent, so
 a large body shows as a burst. `TestTrafficCountsWhatRowsCount`,
@@ -2030,25 +2079,35 @@ slot. agy's chunked transcripts (`logs/chunks/transcript_full/*.jsonl`,
 which Orca's own reader also reads) are not read here or anywhere else in
 magpie: such a conversation is listed from its summaries row alone.
 Verification: `TestOrcaAgySessions`, `TestOrcaAgyDirsOnEachSystem`.
-agy's calls and discovery also include the default ACP server's
-`~/.gemini/antigravity-acp` folder, beside the CLI's folder
-(`agyCallOnlyDirs`, [`calls_agy.go`](../../internal/sessions/calls_agy.go);
+agy's sessions, calls and discovery also include the folder agy's ACP
+server keeps an editor's conversations in when it asks for
+`--app-data-dir antigravity-acp` (Android Studio's Google Antigravity;
+`agy acp`'s own default is the CLI's folder), `~/.gemini/antigravity-acp`
+(`agyAcpDir`, [`calls_agy.go`](../../internal/sessions/calls_agy.go);
 #8355, `TestAgyCallsInDefaultFolders`, using agy 1.5.10's ACP output).
-This folder is a call source alone: resuming with `agy --conversation`
-would look in the CLI's folder.
-agy's calls are also read from the profile T3 Code gives each of its
+They are also read from the profile T3 Code gives each of its
 Antigravity instances (`t3AgyDirs`): T3 Code runs `agy acp --gemini-dir
 <profile> --app-data-dir antigravity-acp` on the instance's own Google
 sign-in, the profile under `<T3 Code's folder>/userdata/providers/antigravity/`
 (or `dev/…` for its dev server; the folder is `$T3CODE_HOME` or `~/.t3`,
 `appdir.T3Code`), and those requests go to Google, not through the gateway
 (zzzkl on X; `TestAgyCallsInT3Code`, on what agy 1.5.10 wrote run that way).
-`Found` lists agy for those folders too. The Sessions page doesn't list
-them: `agy --conversation` would look in agy's own folder. T3 Code run in
-a WSL distro keeps its profiles under the distro's `~/.t3`, read with the
-distro's listing as call sources alone (`wslT3Agy`, entries marked
-`callsOnly`; tovelo on Discord, `TestWSLAgyCallsInT3Code`); a
-`$T3CODE_HOME` set in the distro can't be read from Windows.
+Both are `agySources`, listed read only with agy's own ids and no resume
+(`agy --conversation` would look in agy's own folder), so Memory reads
+them as it reads every listed conversation (SSNQT on X: T3 Code's
+Antigravity chats never reached Memory; `TestT3CodeAgySessions`,
+memdistill's `TestT3CodeAgyChatsRead`). Each conversation and its calls
+come from one folder, once. `Dirs` names T3 Code's folder of its
+instances once (`t3AgyShown`), not each profile. T3 Code's other
+providers keep their own folders (Claude Code's, Codex's through a shadow
+home linked to `~/.codex`, Pi's `~/.pi/agent`), read already; T3 Code's
+own copy of a thread (`statev2.sqlite`) is not read. T3 Code run in a WSL
+distro keeps its profiles under the distro's `~/.t3`, listed read only
+with the distro's listing (`wslT3Agy`; each entry's `dir` is what `Dirs`
+names; tovelo on Discord, `TestWSLAgyCallsInT3Code`). An entry a listing
+kept on disk before marks `callsOnly` is read for its calls alone until
+the distro is listed again. A `$T3CODE_HOME` set in the distro can't be
+read from Windows, and a distro's `~/.gemini/antigravity-acp` isn't read.
 Verification: `TestAgySessions`, `TestAgyTitleLater`, `TestAgyGrows`,
 `TestAgyTranscript`, `TestAgyFolder`, `TestAgyRowOnly`, on conversations agy 1.3.5 and 1.4.7
 wrote in a sandbox.
@@ -2439,7 +2498,8 @@ for: `provider_test`, `api_detect` or `model_list`
   all leaves them out.
 - **A model list answered is no row:** magpie fetches lists by itself
   (start-up's `FetchNew`, the panel's and the Providers page's, and
-  `KeepListsFresh`, which asks a Remote magpie every 10 minutes, and
+  `KeepListsFresh`, which asks a Remote magpie every 10 minutes and
+  any other fetched list every 6 hours, and
   `KeepRemoteListsFollowed`, as soon as its list changes there), so a
   `model_list` row with a 2xx/3xx status and no error is neither written
   (`usage`'s `probelog.Sink`) nor read back from an older log

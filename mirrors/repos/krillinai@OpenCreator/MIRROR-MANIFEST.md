@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `krillinai/OpenCreator` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `krillinai/OpenCreator` — 26 default patterns, 0 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `krillinai/OpenCreator` — 26 default patterns, 0 followed patterns, 
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,23 +59,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`apps/daemon/runtime/opencreator-runtime/SKILL.md`](apps/daemon/runtime/opencreator-runtime/SKILL.md) |
-| 3 | ✓ | [`packages/writing-templates/templates/community/khazix-writer/skill/SKILL.md`](packages/writing-templates/templates/community/khazix-writer/skill/SKILL.md) |
-| 4 | ✓ | [`packages/writing-templates/templates/community/research-paper-writing/skill/SKILL.md`](packages/writing-templates/templates/community/research-paper-writing/skill/SKILL.md) |
-| 5 | ✓ | [`packages/writing-templates/templates/community/sun-style-writing/skill/SKILL.md`](packages/writing-templates/templates/community/sun-style-writing/skill/SKILL.md) |
-| 6 | ✓ | [`packages/writing-templates/templates/official/insight/skill/SKILL.md`](packages/writing-templates/templates/official/insight/skill/SKILL.md) |
-| 7 | ✓ | [`packages/writing-templates/templates/official/news-analysis/skill/SKILL.md`](packages/writing-templates/templates/official/news-analysis/skill/SKILL.md) |
-| 8 | ✓ | [`packages/writing-templates/templates/official/story/skill/SKILL.md`](packages/writing-templates/templates/official/story/skill/SKILL.md) |
-| 9 | ✓ | [`packages/writing-templates/templates/official/tutorial/skill/SKILL.md`](packages/writing-templates/templates/official/tutorial/skill/SKILL.md) |
-| 10 | ✓ | [`skills/krillinai-cli/references/cli-contract.md`](skills/krillinai-cli/references/cli-contract.md) |
-| 11 | ✓ | [`skills/krillinai-cli/SKILL.md`](skills/krillinai-cli/SKILL.md) |
-| 12 | ✓ | [`skills/krillinai-cover/SKILL.md`](skills/krillinai-cover/SKILL.md) |
-| 13 | ✓ | [`skills/krillinai-pipeline/SKILL.md`](skills/krillinai-pipeline/SKILL.md) |
-| 14 | ✓ | [`skills/krillinai-render-horizontal/SKILL.md`](skills/krillinai-render-horizontal/SKILL.md) |
-| 15 | ✓ | [`skills/krillinai-render-vertical/SKILL.md`](skills/krillinai-render-vertical/SKILL.md) |
-| 16 | ✓ | [`skills/krillinai-subtitle/SKILL.md`](skills/krillinai-subtitle/SKILL.md) |
-| 17 | ✓ | [`skills/krillinai-tts/SKILL.md`](skills/krillinai-tts/SKILL.md) |
+| 1 | ✓ | [`.agents/skills/oc-bugfix/agents/openai.yaml`](.agents/skills/oc-bugfix/agents/openai.yaml) |
+| 2 | ✓ | [`.agents/skills/oc-bugfix/references/creator-bug-guide.md`](.agents/skills/oc-bugfix/references/creator-bug-guide.md) |
+| 3 | ✓ | [`.agents/skills/oc-bugfix/SKILL.md`](.agents/skills/oc-bugfix/SKILL.md) |
+| 4 | ✓ | [`.agents/skills/oc-deploy/agents/openai.yaml`](.agents/skills/oc-deploy/agents/openai.yaml) |
+| 5 | ✓ | [`.agents/skills/oc-deploy/references/runbook.md`](.agents/skills/oc-deploy/references/runbook.md) |
+| 6 | ✓ | [`.agents/skills/oc-deploy/SKILL.md`](.agents/skills/oc-deploy/SKILL.md) |
+| 7 | ✓ | [`.agents/skills/oc-pr/agents/openai.yaml`](.agents/skills/oc-pr/agents/openai.yaml) |
+| 8 | ✓ | [`.agents/skills/oc-pr/references/review-checklist.md`](.agents/skills/oc-pr/references/review-checklist.md) |
+| 9 | ✓ | [`.agents/skills/oc-pr/SKILL.md`](.agents/skills/oc-pr/SKILL.md) |
+| 10 | ✓ | [`.agents/skills/oc-verify/agents/openai.yaml`](.agents/skills/oc-verify/agents/openai.yaml) |
+| 11 | ✓ | [`.agents/skills/oc-verify/references/verification-matrix.md`](.agents/skills/oc-verify/references/verification-matrix.md) |
+| 12 | ✓ | [`.agents/skills/oc-verify/SKILL.md`](.agents/skills/oc-verify/SKILL.md) |
+| 13 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 14 | ✓ | [`apps/daemon/runtime/opencreator-runtime/SKILL.md`](apps/daemon/runtime/opencreator-runtime/SKILL.md) |
+| 15 | ✓ | [`packages/writing-templates/templates/community/khazix-writer/skill/SKILL.md`](packages/writing-templates/templates/community/khazix-writer/skill/SKILL.md) |
+| 16 | ✓ | [`packages/writing-templates/templates/community/research-paper-writing/skill/SKILL.md`](packages/writing-templates/templates/community/research-paper-writing/skill/SKILL.md) |
+| 17 | ✓ | [`packages/writing-templates/templates/community/sun-style-writing/skill/SKILL.md`](packages/writing-templates/templates/community/sun-style-writing/skill/SKILL.md) |
+| 18 | ✓ | [`packages/writing-templates/templates/official/insight/skill/SKILL.md`](packages/writing-templates/templates/official/insight/skill/SKILL.md) |
+| 19 | ✓ | [`packages/writing-templates/templates/official/news-analysis/skill/SKILL.md`](packages/writing-templates/templates/official/news-analysis/skill/SKILL.md) |
+| 20 | ✓ | [`packages/writing-templates/templates/official/story/skill/SKILL.md`](packages/writing-templates/templates/official/story/skill/SKILL.md) |
+| 21 | ✓ | [`packages/writing-templates/templates/official/tutorial/skill/SKILL.md`](packages/writing-templates/templates/official/tutorial/skill/SKILL.md) |
+| 22 | ✓ | [`skills/krillinai-cli/references/cli-contract.md`](skills/krillinai-cli/references/cli-contract.md) |
+| 23 | ✓ | [`skills/krillinai-cli/SKILL.md`](skills/krillinai-cli/SKILL.md) |
+| 24 | ✓ | [`skills/krillinai-cover/SKILL.md`](skills/krillinai-cover/SKILL.md) |
+| 25 | ✓ | [`skills/krillinai-pipeline/SKILL.md`](skills/krillinai-pipeline/SKILL.md) |
+| 26 | ✓ | [`skills/krillinai-render-horizontal/SKILL.md`](skills/krillinai-render-horizontal/SKILL.md) |
+| 27 | ✓ | [`skills/krillinai-render-vertical/SKILL.md`](skills/krillinai-render-vertical/SKILL.md) |
+| 28 | ✓ | [`skills/krillinai-subtitle/SKILL.md`](skills/krillinai-subtitle/SKILL.md) |
+| 29 | ✓ | [`skills/krillinai-tts/SKILL.md`](skills/krillinai-tts/SKILL.md) |
 
 ---
 

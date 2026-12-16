@@ -133,3 +133,11 @@ For post-merge autonomy comparisons, follow actual exposure and preserve unknown
 ## Engineering capability objectives
 
 When teams depend on unattended engineering work, define service indicators from eligible demand and observed outcomes. Use the [engineering capability objectives procedure](references/engineering-capability-objectives.md) and [record](templates/engineering-capability-objectives.md). Route whole-operation assessments to `repository-readiness`.
+
+## Quiet investigations
+
+Distinguish a quiet monitoring interval from a failed investigation. See [monitoring alerting](references/monitoring-alerting.md).
+
+## Production follow-up
+
+Verify that a quiet error monitor still sees the affected production path. See [agentic evidence and evals](references/agentic-evidence-and-evals.md).

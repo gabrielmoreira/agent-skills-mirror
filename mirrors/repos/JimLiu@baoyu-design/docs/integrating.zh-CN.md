@@ -219,6 +219,8 @@ node examples/harness-node/main.mjs --workspace /tmp/demo --once
 
 ## 第 3 层：把页面放进你的界面
 
+只需要在内部门户中展示已发布的作品时，见[在门户中嵌入作品](hosting.zh-CN.md#在门户中嵌入作品)。下面两种方式使用本机 daemon。
+
 数据看板可用 `#traffic` 这样的片段标记图表。在外层 iframe 中用带卡片片段的地址打开看板时，它会以只读方式展示卡片。
 需要完整编辑器时，先用不带片段的地址加载，再调用 `goto(hash)`。详见[嵌入指南](integrating/embedding.zh-CN.md)。
 

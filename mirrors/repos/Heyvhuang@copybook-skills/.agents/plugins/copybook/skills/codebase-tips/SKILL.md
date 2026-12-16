@@ -11,7 +11,7 @@ Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 136 tips.
+- If none fits, say so and suggest copybook, which looks through all 137 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -46,4 +46,4 @@ Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes
 | [Claude Code settings that block .env and key reads](references/settings-that-block-env-reads.md) `settings-that-block-env-reads` | Claude Code opened in your home folder can read every key: .env, ~/.ssh and ~/.aws reads denied, bypass mode off, sandbox on. |
 | [Situation routing rules for skills](references/situation-routing-for-skills.md) `situation-routing-for-skills` | Your agent often forgets to use what you install, so you call each by name: the best fit per task, with one line on which and why. |
 | [Claude Code Co-Authored-By off: commits and PRs](references/claude-code-attribution-off.md) `claude-code-attribution-off` | Claude Code adds Co-Authored-By to commits and a Generated line to PRs: one setting hides both, tested on Claude Code 2.1.333. |
-| [IMPOSSIBLE.md rules for failed agent tasks](references/impossible-md-for-failed-tasks.md) `impossible-md-for-failed-tasks` | Failed agent tasks vanish with the session: an IMPOSSIBLE.md entry each, with prompt and failed check, to rerun on new models. |
+| [IMPOSSIBLE.md: log failed agent tasks to rerun on new models](references/impossible-md-for-failed-tasks.md) `impossible-md-for-failed-tasks` | Our Codex task failed 6/6 runs, then passed 6/6 after one skill edit. Log the starting revision, prompt and failed check. |

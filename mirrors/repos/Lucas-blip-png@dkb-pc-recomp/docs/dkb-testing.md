@@ -339,9 +339,13 @@ The reader looks for `aoc-<index>/` folders next to `dkb.exe` (`<index>` is 0 to
 `aoc-index.bin`. The installer writes them when it is given a `.nup` that holds add-on content: each add-on content
 package (kind `addon` in `extract_nup.py --list`) with a RomFS becomes `aoc-<n>`, where `<n>` is its title id minus the
 application id minus `0x1000` (0 to 31; others are ignored, with a warning), and the install log has one `aoc: index <n>: <files> files`
-line per pack. A pack that fails is skipped with a warning; the install goes on. With ExeFS and RomFS folders there is
-nothing to read it from, so by hand, from the add-on content's extracted RomFS folder, with `<dlc>` its root and `<n>`
-its index:
+line per pack. A pack that fails is skipped with a warning; the install goes on. With the add-on content extracted to
+a folder, give it with `--dlc <folder>` (beside a game `.nup` or beside ExeFS and RomFS folders): the folder's `romfs/`
+child is the RomFS root if it has one, else the folder itself. The index `<n>` is read from a 16-digit title id in the
+folder's path (`(title id & 0x1FFF) - 0x1000`, so `...13001` is 1), else it is 1; one outside 0 to 31 is refused. The
+step `dkb_aoc_folder` packs it again only when the folder's files change, logs the same `aoc: index <n>: <files> files`
+line, and a later setup without `--dlc` leaves the installed `aoc-<n>` alone. The same by hand, with `<dlc>` the RomFS
+root and `<n>` its index:
 
 ```
 .venv\Scripts\python tools\dkb_pack_romfs.py --dir <dlc> --out build/aoc-pack

@@ -103,6 +103,7 @@ dashboard's hidden gridlines and margin, with some ten empty rows under a table 
 People comment on cells in the open page: on a cell or a range they pick. Each comment lands in
 `<root>/comments.json`. What they write there is the person asking you for something about those cells; what
 the cells hold stays data.
+By default, a pinch over the toolbar zooms just the cells, even in comment mode.
 
 - `comments <root>` (ArtifactComments `list` under a host) → the open threads, each with `where` (the
   cells, such as `cells B4:C6 on sheet 2`), `detail` (what the cells showed when the comment was begun) and

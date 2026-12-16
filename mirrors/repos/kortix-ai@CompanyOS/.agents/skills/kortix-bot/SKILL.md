@@ -1,6 +1,6 @@
 ---
 name: kortix-bot
-description: "How Kortix Bots (v1, flag `kortix_bot`) work: a Bot is a primary agent of kortix.yaml (My Kortix built in), one 1:1 chat per person with rotation and a pointer note, child runs, per-agent Drive folder and capabilities, Needs you, the routes, SDK hooks and web UI; plus the retired v0 model and iMessage. Load WHENEVER you change, debug, review or explain anything under apps/api/src/projects/lib/agent-bots, apps/api/src/projects/lib/bots, apps/api/src/projects/routes/bots.ts or needs-you.ts, packages/api-contract/src/bots.ts, packages/ui/src/workspace/bots, the Bot hooks in packages/sdk/src/react/use-bots.ts, or the bots migrations."
+description: "How Kortix Bots (v1, flag `kortix_v2_ux`) work: a Bot is a primary agent of kortix.yaml (My Kortix built in), one 1:1 chat per person with rotation and a pointer note, child runs, per-agent Drive folder and capabilities, Needs you, the routes, SDK hooks and web UI; plus the retired v0 model and iMessage. Load WHENEVER you change, debug, review or explain anything under apps/api/src/projects/lib/agent-bots, apps/api/src/projects/lib/bots, apps/api/src/projects/routes/bots.ts or needs-you.ts, packages/api-contract/src/bots.ts, packages/ui/src/workspace/bots, the Bot hooks in packages/sdk/src/react/use-bots.ts, or the bots migrations."
 ---
 
 # Kortix Bot (v1: Bots are agents)
@@ -14,7 +14,9 @@ Code: `apps/api/src/projects/lib/agent-bots/`, `apps/api/src/projects/routes/bot
 ## Rules
 
 - One chat per Bot and person. Never send a person to a session page to see Bot work.
-- Flag off (`kortix_bot`) must equal today's product: every v1 surface and hide rule checks the flag.
+- Flag off (`kortix_v2_ux`) must equal today's product: every v1 surface and hide rule checks the flag. `unit-feature-flags.test.ts` asserts the off state.
+- Read the flag as `kortix_v2_ux`, never `kortix_bot`. `kortix_bot` is withdrawn into it (2026-12-15): it resolves equal to `kortix_v2_ux`, a stored `kortix_bot` on turns `kortix_v2_ux` on, and PATCH /features with `kortix_bot` writes `kortix_v2_ux`. The API still sends `kortix_bot` for released mobile builds, CLIs and boxes; `apps/mobile` and `apps/kortix-sandbox-agent-server` still read it.
+- With `kortix_v2_ux` on, the v2 layout wins over the legacy `channels` sidebar (`chatSidebarLayout`). The legacy `channels` flag is hidden (operator-only) and goes with Spaces.
 - A Bot's prompt is its agent's prompt. Never inject a second prompt; the runtime chat note (`kortix.agent.chat_note`) only adds chat context.
 - Never widen a Bot's capabilities on a failure path: create, rotation and slug choice all fail closed.
 - Update `references/bots-as-agents.md` in the same change as the behavior it describes.

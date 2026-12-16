@@ -37,6 +37,7 @@
 | 应用的主机名 | `APP_HOST` | 无 |
 | 内容域名（另一个可注册域名） | `CONTENT_DOMAIN` | 无 |
 | 内容域名就是应用自己的域名（[只有一个域名](#只有一个域名)） | `OA_CONTENT_SAME_SITE` | `false` |
+| [可嵌入单件作品的可信门户](hosting.zh-CN.md#在门户中嵌入作品) | `OA_FRAME_ANCESTORS` | 无 |
 | 每个作品按需申请证书，还是用 DNS 申请一张通配证书 | `COMPOSE_FILE` | 按需 |
 | 登录方式 | `OA_AUTH` | 只有 owner key |
 | 谁登录时会自动建账号 | `OA_SIGNUP` | `invite` |
@@ -137,6 +138,8 @@ docker compose up -d --build
 ```
 
 **预期：** 两个服务，`host` 和 `caddy`。`host` 健康之后 Caddy 才启动（健康检查每 30 秒访问一次 `/__open-artifacts/health`）。
+
+镜像里包含内置类型的 `reference/` 目录。Agent 可以[通过远程 MCP](connecting-agents.zh-CN.md#远程-mcp) 读取类型说明中提到的文件，无需另挂数据卷。
 
 **检查：**
 

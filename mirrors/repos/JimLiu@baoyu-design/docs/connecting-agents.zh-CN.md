@@ -513,10 +513,16 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
 （`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。浏览器里的客户端
-必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。作品库文件夹：`list` 给出每个作品的 `library_folder`（路径只由这个人
+必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。通过 `OA_FRAME_ANCESTORS` 允许[门户嵌入作品](hosting.zh-CN.md#在门户中嵌入作品)
+不会授予 MCP 访问权。OAuth 授权和电脑批准仍在框架外完成。
+
+查询作品库文件夹时，`list` 给出每个作品的 `library_folder`（路径只由这个人
 看得到的文件夹组成），`scope: "folders"` 的 `list` 列出这个人的文件夹，`move` 把他自己的一件作品放进文件夹或移回最上层
 （创建时也接受 `library_folder`）。移进或移出分享给别人的文件夹会改变谁能打开作品，所以会被拒绝（`not_granted`），由这个人
 在站点上用**移动到**来做（[站点上的文件夹](library.zh-CN.md#在站点上的文件夹)）。agent 不会在那里新建、重命名、删除或分享文件夹。
+
+内置类型的说明里提到 `reference/` 下的文件时，用该类型的 `type_url` 读取。例如，读取 Design 的画布指南可以调用
+`Artifact {action: "read", type_url: "open-artifacts://type/design", path: "reference/canvas.md"}`。
 
 人们发布到站点的类型：`Artifact {action: "list", scope: "types"}` 和 `quickstart` 会在内置类型旁边列出这个人能列出的
 已发布类型，每个都带 `source: "site"`、`published_by`、`version` 和 `third_party_notice`；用它的 `type_url` 调 `publish`
@@ -525,9 +531,18 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 （见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。
 
 发给 Agent 的评论和请求，会在远程 MCP 客户端下一次点名这个作品的工具调用里送到，或在 `ArtifactComments {action: "wait"}` 里。
+客户端取得所有者授予的 `comments` 权限后，调用 `wait` 时省略 `url` 就能等这个账号所有作品的反馈，包括这个连接从未读过的作品。
+收到结果或超时后再次调用即可。`wait` 会领取返回的消息，已连接的电脑不会再收到同一条消息。
+
 站点运营者设了 `OA_MCP_EVENTS`（Beta）时，用 MCP 修订版 `2026-07-28` 和 Events 扩展通信的客户端，可以改为让它们以
 `artifact.feedback` 事件推过来：通过 `events/poll`、`events/stream`，或者在站点提供 `webhook` 时，签名后 POST 到一个 URL。
 一个连接收到它读过或写过的作品上的反馈，只收一次。详见 [MCP 事件](integrating/mcp-events.zh-CN.md)。
+
+如果你运营站点，只想知道何时有人把评论发给 Agent，可以用[站点插件](plugins.zh-CN.md#事件)监听 `agent.comments_queued`。
+消息仍留给所有者已连接的电脑或 MCP 客户端领取。
+
+页面还可以暂存请求，留给用户确认。这类请求会跳过[站点插件的投递钩子](plugins.zh-CN.md#钩子)，远程客户端仍可能通过
+`wait` 或事件收到。正文提示请求已暂存时，先向用户确认，再执行。
 
 ## 带标注的评论
 

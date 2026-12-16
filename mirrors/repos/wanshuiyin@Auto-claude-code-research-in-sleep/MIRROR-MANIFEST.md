@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `wanshuiyin/Auto-claude-code-research-in-sleep` — 26 default patterns, 0 followed patterns, 367 file(s) materialized.
+Mirror of `wanshuiyin/Auto-claude-code-research-in-sleep` — 26 default patterns, 0 followed patterns, 370 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `wanshuiyin/Auto-claude-code-research-in-sleep` — 26 default pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 367 |
+| Files         | 370 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -416,16 +416,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 355 | ✓ | [`skills/skills-codex/training-check/SKILL.md`](skills/skills-codex/training-check/SKILL.md) |
 | 356 | ✓ | [`skills/skills-codex/vast-gpu/SKILL.md`](skills/skills-codex/vast-gpu/SKILL.md) |
 | 357 | ✓ | [`skills/skills-codex/web-debug-search/SKILL.md`](skills/skills-codex/web-debug-search/SKILL.md) |
-| 358 | ✓ | [`skills/skills-codex/wiki-enrich/SKILL.md`](skills/skills-codex/wiki-enrich/SKILL.md) |
-| 359 | ✓ | [`skills/skills-codex/writing-systems-papers/SKILL.md`](skills/skills-codex/writing-systems-papers/SKILL.md) |
-| 360 | ✓ | [`skills/slides-polish/SKILL.md`](skills/slides-polish/SKILL.md) |
-| 361 | ✓ | [`skills/specification-writing/SKILL.md`](skills/specification-writing/SKILL.md) |
-| 362 | ✓ | [`skills/system-profile/SKILL.md`](skills/system-profile/SKILL.md) |
-| 363 | ✓ | [`skills/training-check/SKILL.md`](skills/training-check/SKILL.md) |
-| 364 | ✓ | [`skills/vast-gpu/SKILL.md`](skills/vast-gpu/SKILL.md) |
-| 365 | ✓ | [`skills/web-debug-search/SKILL.md`](skills/web-debug-search/SKILL.md) |
-| 366 | ✓ | [`skills/wiki-enrich/SKILL.md`](skills/wiki-enrich/SKILL.md) |
-| 367 | ✓ | [`skills/writing-systems-papers/SKILL.md`](skills/writing-systems-papers/SKILL.md) |
+| 358 | ✓ | [`skills/skills-codex/webrouter-search/agents/openai.yaml`](skills/skills-codex/webrouter-search/agents/openai.yaml) |
+| 359 | ✓ | [`skills/skills-codex/webrouter-search/SKILL.md`](skills/skills-codex/webrouter-search/SKILL.md) |
+| 360 | ✓ | [`skills/skills-codex/wiki-enrich/SKILL.md`](skills/skills-codex/wiki-enrich/SKILL.md) |
+| 361 | ✓ | [`skills/skills-codex/writing-systems-papers/SKILL.md`](skills/skills-codex/writing-systems-papers/SKILL.md) |
+| 362 | ✓ | [`skills/slides-polish/SKILL.md`](skills/slides-polish/SKILL.md) |
+| 363 | ✓ | [`skills/specification-writing/SKILL.md`](skills/specification-writing/SKILL.md) |
+| 364 | ✓ | [`skills/system-profile/SKILL.md`](skills/system-profile/SKILL.md) |
+| 365 | ✓ | [`skills/training-check/SKILL.md`](skills/training-check/SKILL.md) |
+| 366 | ✓ | [`skills/vast-gpu/SKILL.md`](skills/vast-gpu/SKILL.md) |
+| 367 | ✓ | [`skills/web-debug-search/SKILL.md`](skills/web-debug-search/SKILL.md) |
+| 368 | ✓ | [`skills/webrouter-search/SKILL.md`](skills/webrouter-search/SKILL.md) |
+| 369 | ✓ | [`skills/wiki-enrich/SKILL.md`](skills/wiki-enrich/SKILL.md) |
+| 370 | ✓ | [`skills/writing-systems-papers/SKILL.md`](skills/writing-systems-papers/SKILL.md) |
 
 ---
 

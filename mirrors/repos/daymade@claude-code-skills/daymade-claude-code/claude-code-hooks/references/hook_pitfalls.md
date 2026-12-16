@@ -3778,6 +3778,19 @@ action, and a nonblocking fault must not be reported as a healthy no-match.
   `{"command": null, "patch": "..."}` payload (expect no fallback), and Codex
   rollout `Stop` fixtures covering unverified block, one-bite
   `stop_hook_active: true` pass, and verified pass.
+- **Shell events.** Replay the active host's event through the registered matcher
+  and dispatcher. The `Bash` input (`tool_input.command`), direct `exec_command`
+  input (`tool_input.cmd`) and `exec` envelope (`tool_input.code`) take different
+  paths. Include namespaced forms when the host emits them.
+  Test literals and supported ways of building the same call, such as a constant
+  in a template, a joined argument list or a bound options object. Never execute
+  the embedded code. Include a mock tool and an unresolved value as controls.
+- **Directory-sensitive decisions.** Keep a relative operand fixed and vary
+  `workdir` independently of the event's `cwd`. Use a small and a large file
+  of the same name. If the host projects only a command, test how the adapter
+  binds it to the originating call. Include a completed call with the same text
+  and a different directory. Check the specific denial, the allowed namesake
+  and the suggested alternative. Report unresolved inputs separately.
 
 ## 80. Inline long CJK arguments can fail a guard's request parsing — route the payload through a file
 
@@ -4288,6 +4301,10 @@ action, and a nonblocking fault must not be reported as a healthy no-match.
      `-k` patterns) instead of `"test_a or test_b"`, and verify that the run
      actually executed the expected tests (`Ran N tests` with `N >= expected`)
      rather than treating exit `0` alone as proof (#46).
+     If a test loads a second suite in-process, use a fresh `unittest.TestLoader()`
+     for that suite. The outer runner can leave its `-k` filter on
+     `defaultTestLoader`. Run with a filter matching only the parent and
+     assert the intended child test IDs still ran.
 
 ## 91. Git hooks inheriting `GIT_DIR` into temp `git init` corrupt parent repos into `core.bare = true`, and mocked CLI stubs hide format-template bugs
 

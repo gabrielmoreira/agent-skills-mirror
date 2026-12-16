@@ -24,6 +24,8 @@ const harness = await createHarness({
   // source.requests[] may carry userText and selectionSnapshot (feature wake.request.parts) for the chat to show.
   // A comment's entry (source.threads[], or source.requests[] for a comment sent as a request) may carry its number n,
   // target, space, newest annotation (marks) and picture, a PNG path on this computer (feature wake.comment.marks).
+  // source.requests[] from the Ask pane may carry attachments: name, type and path of each image the person added
+  // (feature wake.request.attachments); text names the paths for the agent.
   wake: async ({ session, text, source }) => ((await myApp.deliver(session, text, source)) ? 'delivered' : 'failed'),
   // Show a page in the app's own UI; return false when it was not shown.
   embed: { origins: [], mode: 'view', remote: 'ask' },
@@ -210,7 +212,8 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   This preserves a Motion version and watch mode or a dashboard card. To edit a dashboard at a card, load the
   base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
   view. Clear the previous place on an empty hash.
-  Reference: [docs/spec/embed.md](../../docs/spec/embed.md).
+  A [trusted portal](../../docs/hosting.md#embedding-an-artifact-in-a-portal) can use a site's `/a/<id>` in a plain
+  iframe. Site addresses have no host protocol. See [docs/spec/embed.md](../../docs/spec/embed.md).
 - `./legacy` (also exported from `.`): the names from before 0.23, when Open Artifacts was "Open Artifact", that
   installs still use. `adoptLegacyEnv(env)` copies each `OPEN_ARTIFACT_*` variable to its `OPEN_ARTIFACTS_*` name when
   that one is unset (call it first thing in a process's entry; `ensureDaemon` and `createHarness` also read both).

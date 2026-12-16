@@ -657,9 +657,11 @@ const AIDetector = (() => {
     'hedge-stack': 6,
     'future-narrative': 12,
     'real-actual-inflation': 5,
-    // Social endorsement / CTA closer. Weighted like formulaic-opener: a
-    // strong single-hit social tell that the length divisor would
-    // otherwise wash out on a short LinkedIn-length post.
+    // Social endorsement / CTA closer. Weighted like formulaic-opener so the
+    // length divisor does not wash out a single hit on a short
+    // LinkedIn-length post. How often models or people write these closers
+    // is unmeasured (references/patterns.md), so this weight is a design
+    // choice, not a measured rate.
     'social-cta-closer': 8,
     // Performed-insight tics: single hits are common in human essays, so
     // weighted like tier2 vocabulary — density does the classifying.
@@ -2663,7 +2665,7 @@ const AIDetector = (() => {
   ];
 
   // ─── Social endorsement / CTA closers ──────────────────────────────
-  // The curatorial sign-off LLMs append to LinkedIn / X posts that share
+  // The curatorial sign-off appended to LinkedIn / X posts that share
   // or recommend something — usually a colon teeing up a link. Distinct
   // from the bare "worth reading" word-table entry (a single weak word)
   // and from infomercial hooks (mid-flow teasers): this is the
@@ -4189,7 +4191,7 @@ const AIDetector = (() => {
     // merge adjacent flagged sentences into contiguous regions for UI
     // highlighting. Borrowed from GPTZero's sentence-highlighting model
     // — gives users "this paragraph is AI" rather than scattered hits.
-    const regions = buildSentenceRegions(text, deduped, sourceMode === 'rendered-markdown', highlightAt);
+    const regions = buildSentenceRegions(text, deduped, highlightAt);
 
     // Stats derived from the same deduped list so tier counts + patternCount
     // sum to `deduped.length`. Previously patternCount subtracted
@@ -4315,7 +4317,7 @@ const AIDetector = (() => {
     return spans;
   }
 
-  function buildSentenceRegions(text, issues, trimBoundaryWhitespace = false, highlightAt = null) {
+  function buildSentenceRegions(text, issues, highlightAt = null) {
     // Split text into sentences with source offsets preserved so the UI
     // can highlight spans accurately. Sentence boundaries are coarse
     // (.!?) — fine for highlighting, not for linguistic correctness.
@@ -4324,15 +4326,14 @@ const AIDetector = (() => {
       const raw = text.slice(spanStart, spanEnd);
       const sentenceText = raw.trim();
       if (sentenceText.length < 4) continue;
-      let start = spanStart;
-      let end = spanEnd;
-      if (trimBoundaryWhitespace) {
-        // trimStart/trimEnd, not `\s*$`: that regex retries from every
-        // position of a leading whitespace run and was quadratic on a span
-        // that began with a masked comment block (#235).
-        start += raw.length - raw.trimStart().length;
-        end -= raw.length - raw.trimEnd().length;
-      }
+      // Trim boundary whitespace in both source modes, so a highlight starts
+      // at its sentence rather than at the separators, stripped blockquote
+      // lines or masked regions before it (avoid-ai-writing-mcp #16).
+      // trimStart/trimEnd, not `\s*$`: that regex retries from every
+      // position of a leading whitespace run and was quadratic on a span
+      // that began with a masked comment block (#235).
+      const start = spanStart + raw.length - raw.trimStart().length;
+      const end = spanEnd - (raw.length - raw.trimEnd().length);
       sentences.push({ start, end, text: sentenceText });
     }
     if (sentences.length === 0) return [];

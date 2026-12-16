@@ -414,9 +414,9 @@ python -m installer --base FILE --update FILE --keys FILE --lang CODE --dest DIR
   the merged RomFS (15.9 GiB) before it deletes them. The check computes the exact figure.
 - Window (`python -m installer.gui`, `installer/gui.py` draws, `installer/guilogic.py` decides): form, step list with
   progress, space line, collapsible log, Cancel (Ctrl+Break to the CLI's process group, then it waits for the exit),
-  finish screen with Open folder. English, Russian or Chinese, chosen from the Windows display language (its primary
-  language id, so both Chinese ids select the Simplified catalog), switchable in the window; every sentence is an id
-  in `installer/text/<en|ru|zh>.json`. A folder with `totk-install.json` needs only the folder.
+  finish screen with Open folder. English, Russian, Chinese or Italian, chosen from the Windows display language (its
+  primary language id, so both Chinese ids select the Simplified catalog), switchable in the window; every sentence is
+  an id in `installer/text/<en|ru|zh|it>.json`. A folder with `totk-install.json` needs only the folder.
   `--selftest [--shots DIR]` builds every screen in each language and closes itself.
   The look follows the in-game menu (bark browns, banana yellow, cream text, red and green accents) as a ttk theme on
   clam with a drawn banana-bunch header; no game art or fonts. Text colours keep at least 4.5:1 on their background.

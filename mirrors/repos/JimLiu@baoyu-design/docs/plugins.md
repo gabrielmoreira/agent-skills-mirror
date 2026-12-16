@@ -38,6 +38,7 @@ this page. The second half is for people who **write** one.
 | A web address of its own (a webhook, a small page) | `routes` | `http-authz.mjs` (`/plugins/http-authz/invalidate`) |
 | Say what an account has in a linked computer's Share panel (live sharing only on a paid plan, an upgrade page) | `capabilities`, with `guard` to enforce it | `plan-limits.mjs` |
 | Hand requests for the owner's agent to your own runner | `wake.deliver` | none yet |
+| Get notified when comments enter the owner's outbox | `on.agent.comments_queued` | [Events](#events) |
 
 What a plugin cannot do yet is listed under [What a plugin cannot do](#what-a-plugin-cannot-do).
 
@@ -322,6 +323,9 @@ You need the Open Artifacts source folder with `npm install` done, Node 22 or la
 In every new terminal, `cd` to the Open Artifacts folder and `source ~/oa-plugins-demo/env.sh` first.
 
 ### 1. Sign in through your company's proxy (`header-auth`)
+
+If the company portal also needs to [show an artifact in a frame](hosting.md#embedding-an-artifact-in-a-portal),
+set `OA_FRAME_ANCESTORS` on the site. The proxy and plugins still determine the visitor's identity and permissions.
 
 Many companies put a sign-in proxy (oauth2-proxy, an SSO gateway, an ingress) in front of internal sites. It signs the
 person in and passes their address in a header. `header-auth` trusts that header only when it also carries a shared
@@ -1044,7 +1048,7 @@ Every hook is `(input, ctx) => answer`, may be `async`, and is optional.
 | `guard` | `{action, principal, artifact?, detail}` | nothing, or `{deny: sentence}` | closed (refused) |
 | `on.<event>` | the event (below) | nothing; runs after the fact, in the background | open |
 | `capabilities` | `{principal}`, the account a linked computer signed in as (a `{kind: 'agent', user}`) | what the account has of live sharing, `{live?, upgrade?}` (below), or nothing | open (the site's own offer stands) |
-| `wake.deliver` | `{artifact, owner, payload, from}`, a request for the owner's agent from the Ask pane | `{delivered: true}`, or nothing (it goes to the outbox) | open |
+| `wake.deliver` | `{artifact, owner, payload, from}`, requests sent from the Ask pane or an artifact page | `{delivered: true}`, or nothing (it goes to the outbox) | open |
 | `routes` | a list of `{method, path, public?, handler({request, principal, params}, ctx)}` | a `Response` | error answer |
 | `ui` | (an object) `{links: [{label, href, where: 'account-menu' \| 'home'}], brand: {name?, logoUrl?}}` | | |
 
@@ -1081,8 +1085,13 @@ that arrives there.
 
 `examples/host-plugins/hosted-login.mjs` is a complete one, with its test.
 
-`wake.deliver` is asked for requests from the Ask pane only. A comment that asks for the agent always goes to the
-owner's outbox, because the agent answers in the comment thread from the owner's computer.
+The Ask pane fires `agent.requested` and offers the request to `wake.deliver`. An artifact page can also send
+requests to `wake.deliver` without firing that event. A built-in editor can send a comment this way as request
+text. The hook receives the request's `id`, `text`, `sentAt` and optional `label`, without the structured comment.
+
+The host skips both hooks for staged requests (`stage: true`) and for any message carrying a separate `threads`
+list with one or more comments, even when it also carries requests. These go to the owner's outbox. Staged
+requests keep their flag there. To pick up queued feedback on a server, see [Remote MCP](connecting-agents.md#remote-mcp).
 
 ### What a linked computer's Share panel shows (`capabilities`)
 
@@ -1139,7 +1148,32 @@ Every event also carries `event` (its name) and `at` (an ISO time). `artifact` i
 | `share.changed` | `artifact`, `by`, `changes {access?, grants?, links?, guests?, settings?}` |
 | `share.invited` | `artifact`, `by`, `invitee {email?, userId?, name?}`, `role`, `url` |
 | `agent.requested` | `artifact`, `by`, `owner`, `text`, `label?` |
+| `agent.comments_queued` | `eventId`, `artifact`, `owner` (user id), `from {role, name?}`, `threads` |
 | `audit` | `action`, `actor`, `artifact`, `detail`: every audit entry except the plugin's own |
+
+**Comments sent to the agent.** Subscribe to `agent.comments_queued` to hear when the site puts comments in the
+owner's outbox. The handler runs in the background and leaves the message available to Link or remote MCP.
+
+```js
+export default {
+  id: 'comment-log',
+  apiVersion: 1,
+  on: {
+    'agent.comments_queued'({ eventId, artifact, threads }, ctx) {
+      ctx.log('Comments queued', { eventId, artifact: artifact.id, count: threads.length });
+    },
+  },
+};
+```
+
+The site emits one event per queued message with comments. Use its stable `eventId` to deduplicate notifications.
+Each thread id appears once, even if the message carries both `threads[]` and comments in `requests[].comment`.
+The site skips comments saved without sending, staged requests, failed or denied sends and requests a plugin took
+through `wake.deliver`.
+
+`from.role` is the sender's role (`owner` or `editor`). As in [MCP feedback](integrating/mcp-events.md), each thread
+has `id`, `where`, the person's latest `text` and, when present, `n`, `target`, `space`, `annotation` (including marks)
+and `picture` (a path under the artifact folder). The event omits earlier messages and unrelated request text.
 
 A change in inherited access can affect many artifacts at once. To follow those changes, watch folder audit
 events too. An artifact's direct settings can stay the same throughout a move or a change of folder membership.
@@ -1366,9 +1400,9 @@ In API version 1, a plugin cannot:
   signing out of the company, or someone else on the same browser, ends it. Sessions from the site's own sign-in
   methods (and a plugin with `recheck: false`) last 30 days or until people sign out on the site; for leavers, disable
   the account on the site as well.
-- **What leaves the site:** a permission plugin sends each person's e-mail and groups and the artifact's title to its
-  service; an events plugin sends what its events carry (titles, addresses, request text). Decide that before you
-  turn it on.
+- **Check what leaves the site** before enabling a plugin. A permission plugin sends each person's e-mail and groups
+  and the artifact's title to its service. An events plugin can forward titles, addresses, request text and, for
+  `agent.comments_queued`, comments and marks.
 - **The audit trail** records sign-ins, refusals (`auth.sign_in_refused`), failures (`plugin.failed`), refusals by a
   guard (`plugin.denied`) and what plugins write themselves.
 

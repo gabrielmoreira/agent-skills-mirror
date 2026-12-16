@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 24 file(s) materialized.
+Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 24 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 24 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -80,13 +80,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) |
 | 16 | ✓ | [`src/main/daemon/AGENTS.md`](src/main/daemon/AGENTS.md) |
 | 17 | ✓ | [`src/renderer/src/components/native-chat/composer/AGENTS.md`](src/renderer/src/components/native-chat/composer/AGENTS.md) |
-| 18 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 19 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
-| 20 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
-| 21 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
-| 22 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
-| 23 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
-| 24 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
+| 18 | ✓ | [`src/renderer/src/store/AGENTS.md`](src/renderer/src/store/AGENTS.md) |
+| 19 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 20 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
+| 21 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
+| 22 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
+| 23 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
+| 24 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
+| 25 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,6 +76,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`docs/zh-CN/architecture.md`](docs/zh-CN/architecture.md) |
 | 16 | ✓ | [`docs/zh-CN/privacy-and-data-flow.md`](docs/zh-CN/privacy-and-data-flow.md) |
 | 17 | ✓ | [`docs/zh-CN/skills.md`](docs/zh-CN/skills.md) |
+| 18 | ✓ | [`web/llms.txt`](web/llms.txt) |
 
 ---
 

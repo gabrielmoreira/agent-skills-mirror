@@ -346,7 +346,10 @@ win:
   (`Screen(avoidKeyboard = true)`); the first screen never does. Palette: blue and violet
   over near-black (dark) or their tints over lavender white (light), no
   green or orange, text AA or better. The shader runs on Android 13+
-  (`RuntimeShader`), at the display's rate (120 on the Fold) while resumed.
+  (`RuntimeShader`), at the display's rate (120 on the Fold) while resumed,
+  in a layer of its own; onboarding's AI and Tools steps cap it at 30
+  (`CloudSpec.LIST_SKY_RATE`, iOS's), and every `CloudFrame` holds it still
+  while its scroll moves (`GrainClock`), as iOS's do.
   The sky and the Happy Cloud mark (`LiquidMetalMark`) are always the
   shaders' own pictures, grain and metal included, never a flat stand-in,
   and nothing fades in: a screen opens straight onto the live shader or
@@ -527,6 +530,19 @@ win:
   /v0/account-usage/{connectionId}` for each connection whose credentials
   are listed, as the list loads and every minute. No reordering, moving,
   renaming or members' groups on the phone. Add stays.
+  - **A plugin's providers** (`pluginProviders[]`, `PluginProvider`,
+    `ui/connection/CloudPluginProviders.kt`), only for those with its
+    `canManage`: one not added yet (no `modelIds`) is a row in Add's sheet
+    after the families, by its name with the plugin's picture, opening its
+    model checklist in the sheet (the plugin's note, Add provider once one
+    is checked: `PUT /v0/cloud/providers/plugins/{id}` `{modelIds}`). Added
+    ones are listed under Plugins with "N models"; a tap is Manage models
+    in a sheet (Save, and Remove provider, which asks, then PUTs `[]`).
+    `config.updated` and `plugins.changed` read the list again.
+    `PluginProviderFixtures` (debug) is the shared fixture: the picker's
+    groups and both plugins with their drawn pictures
+    (`ModelPickerTest`'s `model-picker-groups`, `ProviderMarksShots`'
+    `android-plugin-*`, `CloudProvidersFixturesActivity`).
   - **ChatGPT's plan is one button** (Steve), the app's own large
     `RoundButton`, inline where ChatGPT is chosen: in Settings it is
     ChatGPT's family page in Add's sheet (`ChatGptSignIn`, no pushed page of
@@ -567,6 +583,21 @@ win:
   Settings shows, never on connect; any refusal, 403 included, hides it
   silently). The page reads again on `payments.updated`, `hello` and each
   resume after the first.
+- **Cloud onboarding's card step** (`CardStep`, `agent/Promotion.kt`) is
+  the one place the phone touches a card (Steve, 2026-12-15: every country,
+  Play's billing-policy risk accepted): the owner's `paymentMethod` gate is
+  required after skipping Connect AI, optional after connecting AI. The
+  server supplies the requirement. Add card is `POST /v0/payments/setup` `{returnTo: "app"}` in
+  a Custom Tab; a resume or `payments.updated` runs `POST /v0/payments/sync`
+  and reads onboarding again, and the done gate moves on by itself. The
+  bonus words come from `GET /v0/promotions/card-bonus` only while it is
+  `available` (any error is no promotion); `503 payments_unavailable`
+  offers retry, and Skip only on an optional card step. With the bonus available the step sells it (Steve): the 🪩
+  (`StateArt.MirrorBall`, desktop's `mirror-ball.json` byte for byte), the
+  promotion's `headline` as the title, the reward line, its `perks` (emoji,
+  title, detail; up to 8) as a list, and a strong Add card; without one it
+  is the calm Add a card. Skip for now is in the bar (`CloudFrame`'s
+  `barAction`), as iOS's. Buying credit (`payment`) is still passed over.
 - **Settings › System monitor** (`ui/monitor/SystemMonitorSettings.kt`;
   desktop ce24ec454) is the machine the agent runs on, live, in Server after
   Members (`SystemMonitorTags.ROW`), listed where health says
@@ -1204,6 +1235,15 @@ Lean in `proofs/` (see its README for the theorems). Change the model with the c
 
 ## Build and test
 
+- Use loopback TCP with OS-assigned ports for local test servers and clients,
+  including helpers. Bind port 0 and pass the bound port to the client. Never
+  use Unix-domain sockets or probe a free port and close it before binding.
+- Keep scratch out of `/tmp`, which is often memory-backed. Use a fresh
+  directory on workspace disk under ignored `.context/` or `build/` for each
+  run. Pass `TMPDIR`, `TEMP` and `TMP` to children and clean up on exit.
+  Gradle routes each test JVM's `java.io.tmpdir` and environment there. On a
+  device use the isolated test app's own storage and clean it up.
+
 Run agent Android builds, unit tests and device checks on Kirill's Mac Mini
 over SSH, syncing the sources first. The commands below run there; CI keeps
 its configured Linux runner.
@@ -1822,7 +1862,13 @@ change its wire behaviour on Android alone.
   server signed in to outside the flow (an invite's, Sign in again:
   `ServerSignInRoute`) that answers waitlisted draws the joined page too.
   Banned is `CloudAccessScreen`; a failed connect, `CloudConnectingScreen`
-  with Try again (the flow's `retry`).
+  with Try again (the flow's `retry`). Create your server's Create is on
+  for any valid name, the availability check only turning it off for a
+  taken or reserved one; tapped, the form stays, spinning, its field off
+  and the keyboard down, through making, asking and signing in to the
+  server (`createFormShows`, iOS's 0e742d98e), and takes the keyboard back
+  when refused. A server made but not reached is Connecting's Try again,
+  never the form again, which could make a second server.
   A create refused because the account already has a server while the
   waitlist is on is `409 {"code":"limit","error":...}`
   (`CloudException.Reason.Limit`, `CloudException.error`): the service's
@@ -2078,21 +2124,31 @@ change its wire behaviour on Android alone.
   complete answered once, within 10 s). The cover over home, opening and
   taking down the walk and where the server lands the person are all its
   screen; `CloudOnboardingEffect` only makes the stack
-  match it. Never add a flag beside it or navigate from a callback. A
+  match it. A walk under way is kept per sign-in
+  (`CloudOnboardingMarks.walking`, from `OnboardingFlow.walks`: set while a
+  step or its completion shows, cleared once it lands or a read leaves
+  nothing to walk), and a launch into one opens with `resumed`, so the
+  cover (the grain gradient) is over home from its first frame until the
+  step is up or the server says nothing is left, 6 s at most while nothing
+  is read (Steve, iOS's 176784697; `CloudOnboardingLaunchTest`). Never add a flag beside it or navigate from a callback. A
   step on screen is the server's word that the person can do it
   (`canComplete`): no step checks permissions of its own before it
-  offers what it asks. The walk is desktop's step for step, its order, words and
-  progress bar and Save and exit (a round ✕ in the back's style,
-  `CloudOnboardingTags.SAVE_EXIT`), but for what a phone doesn't do: no server creation, profile and photo one step (the
+  offers what it asks. The walk follows desktop's order and words,
+  but for what a phone doesn't do: no server creation, profile and photo one step (the
   retired `avatar` and `adminBot` gates dropped), `computer` and the
   payment gates passed over, and the phone's own step Turn on
-  notifications. There is no Back between steps, and the system back
-  closes the walk as ✕ does. ✕ always closes the walk onto the server's
-  home, even while a step blocks; a step that blocks comes back when the
+  notifications, passed over too while it doesn't block once the
+  notification permission is decided (`withNotificationsDecided`,
+  `notificationsDecided`; shown off, it opens on Open settings). The
+  computer step is never added for someone who already has a desktop
+  (`CloudOnboarding.hasDesktop`: `desktopHandoff.desktop`, else the
+  computer gate's `own`). As on iOS, onboarding steps have no Back or Save
+  and exit button. System back closes the walk onto the server's home, even
+  while a step blocks; a step that blocks comes back when the
   server is opened again or the app returns to the foreground. Every step is raised (`CloudFrame(raised = true)`): a
   128 scene 8 under the bar, the title and body at their gaps, the list
   right under the body scrolling alone between it and the pinned actions,
-  faded at both; the bar and progress never hide. With the keyboard up the
+  faded at both; the bar never hides. With the keyboard up the
   actions ride 16 over it, and where that leaves the list under a still
   header less than 160 (a small phone) the header scrolls with it, so Invite
   your team's field comes into sight once; a step that fits never scrolls or
@@ -2101,19 +2157,114 @@ change its wire behaviour on Android alone.
   its field asks for no keyboard suggestions (`NoSuggestions`), and its Skip
   for now is a ghost pill (`RoundButtonDisplay.Ghost`, `ghostSecondary`), as
   is the computer step's, which is titled Set up your desktop while AI is
-  already linked (Steve, 2026-12-14). The AI step is desktop's
+  already linked (Steve, 2026-12-14). The bar starts with home's own bar, not a
+  progress bar (iOS's 176784697, Kirill: switch servers mid-walk;
+  `OnboardingAccountBar`): home's account button and the server's name,
+  where and as home has them (no glass; on a phone after the drawer's ☰,
+  so they are on home's pixels and a switch moves nothing), steady across
+  steps, opening home's menu (switch, Add). This header is shown only on
+  the server's walk (and its cover), and there only while the phone has
+  more than one account, the one being onboarded counted; with a single
+  account no screen has it (Kirill, 2026-12-15). One rule decides it,
+  `showsOnboardingHeader`; nothing else may. Where shown it is opaque,
+  home's surface and ink up under the status bar, and stays over the cover
+  too (the cover leaves the bar's room). The steps before the server
+  exists (Connect, Pair my computer, Happy Cloud's sign-in, Your servers,
+  Create server) never show it, whatever the accounts (Kirill, 2026-12-15,
+  as iOS's modal): each keeps its own clear bar, back or ✕ (Connect's ✕
+  at the top left), and the ⋮. Without the header the walk's steps keep
+  their own clear bar too (`CloudBar`, the walk's one over every step):
+  Get help's ⋮ and Add a card's Skip, no account button and no ☰. A pinned
+  step's scroll stops at the header but goes on under a clear bar, up to
+  the system's (`LocalHeaderOver`, `CloudFrame`; Kirill, 2026-12-15). Every step has a ⋮ at the top right, Get help
+  where it has nothing else there (`CloudStepBar`, `GetHelpMenu`), the
+  walk's steps in its one bar, after Add a card's Skip (Kirill, 2026-12-15). The drawer over the walk is its
+  header, "Nothing here so far…" (`onboarding.drawerEmpty`, left-aligned,
+  vertically centred) and Logout in Settings' place (Kirill;
+  `AgentDrawer(onLogout)`, Settings' confirm and removal). The AI step is desktop's
   (`ui/gates/CloudAiProviders.kt`, CloudOnboardingProviderRows and
   ProviderDialog): ChatGPT, Claude, xAI, Amazon Bedrock, Custom endpoint,
   as `capabilities` offers them (Bedrock and Custom for providers.manage
   only), each with its accounts counted from `GET /v0/cloud/providers`'
   credentials (a custom endpoint from `/v0/config`'s providers with a
-  `protocol`), opening that provider's own bottom sheet: save line,
+  `protocol`), opening that provider's own bottom sheet:
   Connect with, its steps, then "<Provider> connected" with Add another
-  and Done. Continue is on once an account is or the gate is done.
-  `CloudOnboardingFixturesActivity --es ai chatgpt=2,claude=1` shows it. A joiner, or
+  and Done. During onboarding the sheet has no save line (Kirill): a
+  credential goes to the team where the person may add for it, else their
+  own, and the connected view says which. "Connect with" is tight, its
+  segments one width at the sheet's start (`SegmentedTabs(equal = true)`).
+  The sheet keeps one height, its tallest state's (each way,
+  Bedrock's two kinds of key, connected), measured
+  once over a host with nothing behind it (`StableHeight`), its actions at
+  its foot, 16 over the keyboard. The step's one action (iOS's, Steve
+  2026-12-14) is a ghost Skip while the gate is optional and nothing is
+  connected, then Continue in its place; a required gate's Continue is off
+  until something is connected.
+  `CloudOnboardingFixturesActivity --es ai chatgpt=2,claude=1` shows it.
+  The tools step (`PluginsStep`) scrolls whole (`CloudFrame`'s
+  `scrollsHeader`), to the screen's edges: under the bar, the header or
+  the clear one, and under its action, which floats over it, with no fade
+  at either (Kirill); at its
+  end the last card rests the margin over the action. It is the title alone, no body line, over
+  GitHub's card (`ui/gates/GitHubCard.kt`: its name beside its logo and why one would connect it under
+  ("Let your agents ship"; the card says Connect once, on its button), then desktop's three points, on a
+  dark ground of its own with the code doodles behind, on either theme),
+  then any other plugin the server needs as a row, then the other tools by
+  group one gap under, a card each (`ToolCard`, `ToolJob`): a flat
+  generated backdrop as wide as the card
+  (`drawable-nodpi/onboarding_tools_*.jpg`, 1280 by 704: no glow, one
+  small drawing in the top end corner and a few faint line doodles behind
+  it, the lower half empty), fading into the card's own dark ground. The
+  drawing's safe corner is in shares of the card's width, so it is the
+  same on every phone (`ToolsSpec.ART_SAFE_*`: 0.80 to 0.96 across, 0.03
+  to 0.20 down; a new backdrop is cropped to keep it, and
+  `everyBackdropKeepsItsDrawingInTheSafeCorner` checks), and the words
+  start under it (`ART_ROOM`): why one would want those tools on two
+  lines, always two (its string says where the line turns; the text
+  shrinks before it takes a third), a line of subtext under it, then the
+  group's logos alone, five across (`TOOLS_PER_SECTION`), no names under
+  them (a screen reader hears them), each opening its tool. `ToolJob`'s
+  ids are happy-cluster's plugin ids (`search_console`, `app_store`…).
+  The logos of every plugin the step names are in the app
+  (`ui/gates/ToolLogos.kt`'s `BUNDLED_TOOLS`,
+  `drawable-nodpi/plugin_logo_<id>.png`, happy-cluster's own at 224), so
+  the step's first frame has them with no catalog and no fetch (Kirill):
+  `ToolLogo` draws the app's wherever it has one, the server's for any
+  other plugin. Before the catalog answers, and where it can't be read,
+  the cards are the app's own lists (`toolSections`), their logos opening
+  nothing yet; the catalog arriving moves nothing. A plugin added to the
+  step is added to `BUNDLED_TOOLS` with its logo
+  (`everyToolTheStepNamesHasItsLogoInTheApp` checks).
+  The last card counts the catalog in tens (`libraryCount`). Only the card's Connect is a button, and does what
+  a row's Set up does; connected, the pill stays where it is, disabled, and says
+  "Connected" after a check; nothing moves. Its one action: Set up later,
+  a ghost pill (`RoundButtonDisplay.Ghost`, as Skip for now is under Send
+  invite) in the filled one's box (`CloudAction.ghost`) and opaque as it
+  is (a ghost primary stands on the whole surface: the step scrolls under it), until a tool on the step is
+  connected (`toolConnected`), then Continue in the same place; a required
+  gate offers neither until it is done. The fixture shows it with
+  `--es gates tools --es connected github`, and with `--es catalog
+  loading` as its first frame has it. A joiner, or
   anyone who walked a step, ends where `POST /v0/onboarding/complete`
   lands them (`landOn: "chief"`, `landingAgentId`): their own Chief of
-  Staff conversation, owner or member; `home` (an older server) is home. The choice, sign-in, servers, onboarding and scanner stay
+  Staff conversation, owner or member; `home` (an older server) is home.
+  The phone completes with `chiefIntro: true`, so the server starts no
+  first turn (Steve, 2026-12-16: one started inside the completion went to
+  a provider not yet usable); where it answers `chiefStarted: false` the
+  walk's last page is the Chief of Staff's intro (`Screen.Intro`,
+  `ChiefIntroStep`, the same on every app, Steve): its own default avatar
+  played once and muted from `raw/chief_of_staff.mp4` over the still
+  `chief_of_staff` (`ChiefOfStaffAvatar`, `MediaPlayer`; the still alone
+  with animations off), "Meet
+  your Chief of Staff" (never the bot's name, anywhere on the page),
+  "Your personal agent.", three glyph-and-line points in a
+  compact left-aligned block, no paragraphs, and Start, which posts
+  `/v0/onboarding/chief/start` (`OnboardingDriver.startChief`) and lands in
+  the `agentId` it answers; a failure or 20 s without an answer stops the
+  spinner and stays on the page with its error. It
+  comes back over home on any later open or read while onboarding is
+  finished and `steps.chiefOfStaff.started` is false (absent: true);
+  back closes it until the server is opened again. The choice, sign-in, servers, onboarding and scanner stay
   upright on a phone (`PortraitOnPhone`); a tablet turns.
   Besides Apple and GitHub, one sign-in is hidden: the welcome's slide art pressed ten
   times within four seconds (`CloudWelcome`) reveal a test account's login
@@ -3025,10 +3176,22 @@ Each opens its own list (`ui/conversation/ModelPicker`), in Android's
 menu card instead of iOS glass. The list's trailing edge sits on the
 chip's, 10 dp above it, and it opens scrolled to the checked line.
 `conversation/ModelMenus` builds the model list from `ModeCatalog`'s
-providers: one service per provider type under a heading with the
-selected account, its readings and a chevron. A hidden account or
+providers: one section per `group` the server sends (`/v0/config`'s
+providers, `/v0/cloud/providers`' connections), titled with the group's
+name, subscriptions first, then API keys, then plugins, in the catalog's
+order within each; a provider without a group is its own section after
+them, under its own name. Nothing is titled from a provider's type or
+id. A section's accounts are its providers by their names; its heading
+names the account it lists only when it has two or more, then its
+readings and a chevron. No heading draws a picture, a plugin's group's
+included (Steve): the plugin's picture is for Add's row, its model
+checklist and Settings' Plugins list. On
+Happy Cloud the picker keeps the team's own endpoints and the config
+providers of a `plugin` group beside the connections
+(`ModeCatalog.withConnections`), and reads again on `plugins.changed`
+too. A hidden account or
 model is left out unless it is the selection. A switched-off account is
-listed dimmed, and its service opens on an account that works. A
+listed dimmed, and its section opens on an account that works. A
 selection that is gone, off or hidden gets a notice. The chevron
 stacks that service's accounts over the list in place (same trailing edge
 and bottom), each with its week reading and the selected one's windows.
@@ -3325,10 +3488,9 @@ is `packages/happy-ios`. The wire keeps its own names
   steps and a third, tap Scan QR code, which signs the computer in to this
   server (above). With no AI provider linked it has no Skip; with one,
   Skip for now is kept on the phone (`CloudOnboardingMarks.computerStep`).
-  The AI step's "Set up AI on your computer" (a secondary under Continue,
-  offered until an account is linked here, with Skip for now under it
-  while optional; `OnboardingActions.onComputer`) goes on to that step.
-  Once the computer is signed in the walk goes on, or, with no AI linked,
+  The AI step has no way to it (iOS's, Steve 2026-12-14): its one action,
+  Skip or Continue, sits alone where every step's last action does; once
+  skipped with nothing linked, the walk reaches it. Once the computer is signed in the walk goes on, or, with no AI linked,
   the same `awaitsSetup` is set on the server's connection, unless its
   onboarding already says `finished` (`AgentSession.awaitComputerSetup`),
   and the walk is taken off the stack untouched. Home is then "Continue setup on your
@@ -3341,8 +3503,7 @@ is `packages/happy-ios`. The wire keeps its own names
   cover) and the driver's `complete` is refused, so the waiting phone posts
   no `complete` and skips nothing. The page's way out reads "Continue on
   this phone" (iOS's): it ends the wait for good and the phone's own
-  onboarding takes over where it was. The walk is put away (as Save and
-  exit) once the server says finished. The wait is kept with the
+  onboarding takes over where it was. The walk is put away once the server says finished. The wait is kept with the
   connection, so a relaunch waits too.
 - **Transport** (`TailcatTransport`): tailcat-kotlin, with iOS's `IdleFlows`
   per client: four newest idle TCP connections, kept for 50 s and watched

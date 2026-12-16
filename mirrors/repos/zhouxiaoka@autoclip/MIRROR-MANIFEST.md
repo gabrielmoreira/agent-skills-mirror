@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 15 file(s) materialized.
+Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `zhouxiaoka/autoclip` — 26 default patterns, 3 followed patterns, 15
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 15 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,21 +61,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`.cursor/rules/autoclip.mdc`](.cursor/rules/autoclip.mdc) |
-| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
-| 6 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
-| 7 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
-| 8 | ✓ | [`skills/autoclip/references/recipes.md`](skills/autoclip/references/recipes.md) |
-| 9 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
-| 10 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
-| 11 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
-| 12 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
-| 13 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
-| 14 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
-| 15 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 3 | ✓ | [`docs/PROVIDER_E2E_GATE.md`](docs/PROVIDER_E2E_GATE.md) |
+| 4 | ✓ | [`docs/SUCCESS_RATE_CONTRACT.md`](docs/SUCCESS_RATE_CONTRACT.md) |
+| 5 | ✓ | [`skills/autoclip/references/legacy.md`](skills/autoclip/references/legacy.md) |
+| 6 | ✓ | [`skills/autoclip/references/recipes.md`](skills/autoclip/references/recipes.md) |
+| 7 | ✓ | [`skills/autoclip/SKILL.md`](skills/autoclip/SKILL.md) |
+| 8 | ✓ | [`skills/product-board/SKILL.md`](skills/product-board/SKILL.md) |
+| 9 | ✓ | [`skills/template-cloner/references/spec-v2-cheatsheet.md`](skills/template-cloner/references/spec-v2-cheatsheet.md) |
+| 10 | ✓ | [`skills/template-cloner/SKILL.md`](skills/template-cloner/SKILL.md) |
+| 11 | → | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 12 | → | [`docs/TESTING_ACCEPTANCE.md`](docs/TESTING_ACCEPTANCE.md) |
+| 13 | → | [`scripts/winqa/README.md`](scripts/winqa/README.md) |
 
 ---
 

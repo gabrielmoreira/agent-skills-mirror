@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **git-safety-net** (v1.33.24 → v1.33.25). Route stale checkout contents to mixed-WIP recovery and clarify the stop when guarded synchronization refuses a path.
+- **git-safety-net** (v1.33.23 → v1.33.24). Refuse shared worktree redirects and verify the destination before each sparse checkout write.
+- **git-safety-net** (v1.33.22 → v1.33.23). Trace staged residue to former checkout tips and verify the index, disk and affected local checks after synchronization.
+- **meme-creator** (v1.1.1 → v1.2.0). Require canonical original-template reuse for established static meme formats, preserve the video/GIF tracking route, and verify caption placement against the final rendered image.
+- **github-ops** (v1.20.33 → v1.20.34). Document private-repo Merge Queue plan gating (public or Enterprise Cloud only), explicit `strict_required_status_checks_policy` trade-offs, and preserving all existing rules on ruleset `PUT`.
+- **github-review-pr** (v1.4.12 → v1.4.13). Flag cross-PR semantic regressions hidden behind clean three-way merges and green typechecks: whole-module test mocks dropping newly added exports and hard-coded aggregate catalog counts.
+
+- **claude-code-hooks** (`daymade-claude-code` v5.3.62). Test constructed shell arguments and replay relative paths against the call that issued them.
+
+- **github-ops** (v1.20.32 → v1.20.33). Check the author address chosen for a public squash merge and verify attribution on the landed commit.
+- **github-ops** (v1.20.31 → v1.20.32). Forbid memory-typed PR/issue numbers in mutations: read the number from a fresh list/search read at mutation time and verify the target title matches intent before any merge/close/edit (2026-12-15 incident: a memory-typed number merged an unrelated PR irreversibly).
+- **github-ops** (v1.20.30 → v1.20.31). Check example provenance before public pushes and verify anonymous access separately from retained permissions after a visibility change.
+- **github-sensitive-data-cleanup** (v2.1.0 → v2.1.1). Verify fixture identifiers and quoted text separately against authorized local evidence, including intermediate commits and metadata.
+- **frontend-visual-qa** (v1.24.0 → v1.24.1). Time search through the exact readable occurrence and distinguish a changed journey from a like-for-like speed comparison.
+- **claude-code-hooks** (`daymade-claude-code` v5.3.60 → v5.3.61). Replay shell events with per-call working directories and verify nested test selection under filtered runs.
+
+- **transcript-fixer** (`daymade-audio` v1.65.42 → v1.65.43). Lift the hard text-inference ban on speaker identity (2026-12-15 user ruling: former rule was a false-block); default posture is evidence-based inference with recorded provenance, never presented as human confirmation; non-convergent cases stay anonymous.
+
+- **frontend-visual-qa** (`frontend-visual-qa` v1.22.32 → v1.23.0). Capture populated state matrices and native DPR-2 semantic crops. Gate delivery on browser physics, intact PNGs, and an isolated visual verdict.
+- **frontend-visual-qa** (`frontend-visual-qa` v1.23.0 → v1.24.0). Audit canvas camera stability, exclusion paint, topology, zoom disclosure, rendered type, and editing journeys from a browser contract.
+- **ui-designer** (`ui-designer` v1.0.0 → v1.1.0). Freeze interaction craft and browser acceptance before building a workbench or canvas.
+- **report-with-html** (`report-with-html` v1.7.15 → v1.7.16). Route interactive decision workbenches to the pre-build craft contract.
+- **data-visualization-discipline** (`data-visualization-discipline` v1.1.12 → v1.1.13). Route spatial topology and empty-count suppression to the craft contract.
+- **interaction-design-board** (`daymade-codex` v2.4.32 → v2.4.33). Apply the craft contract when freezing a workbench or canvas comparison.
+
 - **skill-governance** (`daymade-skill` v1.84.31 → v1.84.32). Recognize Codex catalog rows that contain just a name and a file locator. Report missing descriptions separately. Check the requested name and selected source together even when the direct entry is disabled.
 - **transcript-fixer** (`daymade-audio` v1.65.41 → v1.65.42). Remove the repeated guide opening and duplicate gain check from the advanced correction reference. Link directly to the shared service instructions in audio-router.
 - **frontend-visual-qa** (`frontend-visual-qa` v1.22.31 → v1.22.32). Detect avoidable desktop toolbar wraps and sibling control height mismatches. Check the top-chrome budget and inspect 1:1 header crops across populated conditional branches.

@@ -8,6 +8,10 @@ home page of a [site you run](hosting.md) are the same page. This guide covers *
 way to sort a long list of artifacts into places, on your computer and [on a site](#folders-on-a-site), where a folder
 can also be shared with other people. For the page's **Settings** tab see [Settings](settings.md#settings-on-the-home-page).
 
+In a browser, the library, Settings and the toolbar around each artifact follow the browser language.
+Portuguese (`pt`, including `pt-BR` and `pt-PT`) uses Brazilian Portuguese, Chinese (`zh`) uses Simplified Chinese,
+and other languages use English. Each editor handles its own interface language. Your content stays as written.
+
 ## What a folder is
 
 A library folder is a way to organize the list. It is **not** a folder on your disk.

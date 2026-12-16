@@ -124,10 +124,8 @@ def norm(title):
 
 def parse(report_path):
     out = []
-    try:
-        text = open(report_path, encoding="utf-8", errors="replace").read()
-    except OSError:
-        return out
+    with open(report_path, encoding="utf-8", errors="replace") as f:
+        text = f.read()
     for line in text.splitlines():
         m = HEAD.match(line.strip())
         if not m:
@@ -160,9 +158,20 @@ if cmd == "record":
         if name in args:
             i = args.index(name)
             flagged.add(i); flagged.add(i + 1)
+    for i, name in enumerate(args):
+        if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
+            print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
     reports = [a for i, a in enumerate(args) if i not in flagged and not a.startswith("--")]
     if not reports:
         print("review-findings record: needs at least one report file", file=sys.stderr); sys.exit(2)
+    parsed = []
+    for report in reports:
+        try:
+            parsed.append((report, parse(report)))
+        except OSError:
+            print(f"review-findings record: cannot read {report}", file=sys.stderr)
+    if len(parsed) != len(reports):
+        sys.exit(1)
     run, scope, kind = opt("--run", ""), opt("--scope", ""), opt("--kind", "")
     default_date = opt("--date") or datetime.date.today().isoformat()
     lock = Lock(store); lock.__enter__()
@@ -170,14 +179,14 @@ if cmd == "record":
     by_id = {r["id"]: r for r in rows}
     order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
     added = updated = 0
-    for report in reports:
+    for report, findings in parsed:
         # A backfilled report is dated by its own archive folder, not by today,
         # or every recovered finding would claim it was first seen at recovery.
         day = default_date
         parent = os.path.basename(os.path.dirname(os.path.abspath(report)))
         if re.fullmatch(r'\d{4}-\d{2}-\d{2}', parent):
             day = parent
-        for f in parse(report):
+        for f in findings:
             fid = hashlib.sha1(f"{f['file']}|{norm(f['title'])}".encode()).hexdigest()[:12]
             if fid in by_id:
                 r = by_id[fid]
@@ -212,6 +221,11 @@ elif cmd == "list":
             print(f"review-findings list: unknown option '{name}'", file=sys.stderr); sys.exit(2)
     rows = load()
     st, fl, sv = opt("--status"), opt("--file"), opt("--severity")
+    if st and st not in ("accepted", "rejected", "superseded", "undecided"):
+        print(f"review-findings list: bad status '{st}'", file=sys.stderr); sys.exit(2)
+    order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    if sv and sv not in order:
+        print(f"review-findings list: bad severity '{sv}'", file=sys.stderr); sys.exit(2)
     raw_limit = opt("--limit") or "0"
     if not raw_limit.isdecimal():
         print("review-findings list: --limit needs a whole number", file=sys.stderr); sys.exit(2)
@@ -219,7 +233,6 @@ elif cmd == "list":
     if st: rows = [r for r in rows if r.get("status") == st]
     if fl: rows = [r for r in rows if fl in r.get("file", "")]
     if sv: rows = [r for r in rows if r.get("severity") == sv]
-    order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
     rows.sort(key=lambda r: (order.get(r.get("severity"), 9), -r.get("times_seen", 1)))
     if limit: rows = rows[:limit]
     if not rows:
@@ -259,6 +272,8 @@ elif cmd == "prior":
     # only rulings a reviewer should not re-litigate are worth the bytes.
     MAX_ROWS, MAX_CHARS = 40, 4000
     want = [a for a in args if not a.startswith("--")]
+    if not want:
+        print("review-findings prior: needs at least one file", file=sys.stderr); sys.exit(2)
     rows = [r for r in load()
             if r.get("status") in ("rejected", "superseded")
             and any(r.get("file", "") == w or os.path.basename(r.get("file", "")) == os.path.basename(w)

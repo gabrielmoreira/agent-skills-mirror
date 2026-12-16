@@ -1,6 +1,6 @@
-# Passing-check rule: what each check misses
+# Passing-check rule for bugs that AI tests miss
 
-All checks pass and a bug still ships: each check's command, output and coverage, and for each pass one bug it would let through.
+3/3 runs passed with the rule, 0/3 without. Your AI reports each check's command, output and one bug that could still ship.
 
 ## Steps
 

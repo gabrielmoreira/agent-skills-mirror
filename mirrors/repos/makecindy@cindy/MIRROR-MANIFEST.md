@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `makecindy/cindy` — 26 default patterns, 18 followed patterns, 149 file(s) materialized.
+Mirror of `makecindy/cindy` — 26 default patterns, 19 followed patterns, 149 file(s) materialized.
 
 ## Metadata
 
@@ -17,7 +17,7 @@ Mirror of `makecindy/cindy` — 26 default patterns, 18 followed patterns, 149 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 18 |
+| Followed pats | 19 |
 | Files         | 149 |
 
 ## Default Sparse Patterns  *(included from config)*
@@ -56,6 +56,7 @@ Mirror of `makecindy/cindy` — 26 default patterns, 18 followed patterns, 149 f
 - `docs/design-rules/DESIGN.md`
 - `docs/dev-rules/architecture-invariants.md`
 - `docs/dev-rules/rule-index.md`
+- `docs/dev-rules/engineering-conventions.md`
 - `README.md`
 - `docs/mcp-apps.md`
 - `docs/faq.md`
@@ -171,49 +172,49 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 93 | ✓ | [`docs/dev-rules/desktop-development.md`](docs/dev-rules/desktop-development.md) |
 | 94 | ✓ | [`docs/dev-rules/development-workflow.md`](docs/dev-rules/development-workflow.md) |
 | 95 | ✓ | [`docs/dev-rules/electron-security-and-process-boundaries.md`](docs/dev-rules/electron-security-and-process-boundaries.md) |
-| 96 | ✓ | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
-| 97 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
-| 98 | ✓ | [`docs/dev-rules/harmony-development.md`](docs/dev-rules/harmony-development.md) |
-| 99 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
-| 100 | ✓ | [`docs/dev-rules/interactive-views.md`](docs/dev-rules/interactive-views.md) |
-| 101 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
-| 102 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
-| 103 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
-| 104 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
-| 105 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
-| 106 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
-| 107 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
-| 108 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
-| 109 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
-| 110 | ✓ | [`docs/examples/cindy-buddy-workflow/SKILL.md`](docs/examples/cindy-buddy-workflow/SKILL.md) |
-| 111 | ✓ | [`docs/faq.zh-CN.md`](docs/faq.zh-CN.md) |
-| 112 | ✓ | [`docs/legal/notices/README.md`](docs/legal/notices/README.md) |
-| 113 | ✓ | [`docs/legal/README.md`](docs/legal/README.md) |
-| 114 | ✓ | [`docs/offline-buddy-setup.zh-CN.md`](docs/offline-buddy-setup.zh-CN.md) |
-| 115 | ✓ | [`docs/privacy-and-telemetry.zh-CN.md`](docs/privacy-and-telemetry.zh-CN.md) |
-| 116 | ✓ | [`docs/README.md`](docs/README.md) |
-| 117 | ✓ | [`packages/browser-control-runtime/README.md`](packages/browser-control-runtime/README.md) |
-| 118 | ✓ | [`packages/heartbeat-client/README.md`](packages/heartbeat-client/README.md) |
-| 119 | ✓ | [`packages/lizi-im/README.md`](packages/lizi-im/README.md) |
-| 120 | ✓ | [`packages/lizi-mcps/src/computer/README.md`](packages/lizi-mcps/src/computer/README.md) |
-| 121 | ✓ | [`packages/maker-core/AGENTS.md`](packages/maker-core/AGENTS.md) |
-| 122 | ✓ | [`packages/maker-shared/app-icons/README.md`](packages/maker-shared/app-icons/README.md) |
-| 123 | ✓ | [`packages/model-providers/AGENTS.md`](packages/model-providers/AGENTS.md) |
-| 124 | ✓ | [`packages/opencli-vendor/README.md`](packages/opencli-vendor/README.md) |
-| 125 | ✓ | [`packages/plugin-protocol/author/README.md`](packages/plugin-protocol/author/README.md) |
-| 126 | ✓ | [`packages/remote-credentials-native/README.md`](packages/remote-credentials-native/README.md) |
-| 127 | ✓ | [`packages/wechat-ilink/README.md`](packages/wechat-ilink/README.md) |
-| 128 | ✓ | [`scripts/examples/plugin-model-picker/README.md`](scripts/examples/plugin-model-picker/README.md) |
-| 129 | ✓ | [`scripts/host-signing/README.md`](scripts/host-signing/README.md) |
-| 130 | ✓ | [`scripts/macos-qualification/README.md`](scripts/macos-qualification/README.md) |
-| 131 | ✓ | [`tools/model-catalog/README.md`](tools/model-catalog/README.md) |
-| 132 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
-| 133 | → | [`CODE_OF_CONDUCT.en.md`](CODE_OF_CONDUCT.en.md) |
-| 134 | → | [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) |
-| 135 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
-| 136 | → | [`docs/auth-realm-routing.md`](docs/auth-realm-routing.md) |
-| 137 | → | [`docs/design-rules/DESIGN.md`](docs/design-rules/DESIGN.md) |
-| 138 | → | [`docs/dev-rules/architecture-invariants.md`](docs/dev-rules/architecture-invariants.md) |
+| 96 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
+| 97 | ✓ | [`docs/dev-rules/harmony-development.md`](docs/dev-rules/harmony-development.md) |
+| 98 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
+| 99 | ✓ | [`docs/dev-rules/interactive-views.md`](docs/dev-rules/interactive-views.md) |
+| 100 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
+| 101 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
+| 102 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
+| 103 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
+| 104 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
+| 105 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
+| 106 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
+| 107 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
+| 108 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
+| 109 | ✓ | [`docs/examples/cindy-buddy-workflow/SKILL.md`](docs/examples/cindy-buddy-workflow/SKILL.md) |
+| 110 | ✓ | [`docs/faq.zh-CN.md`](docs/faq.zh-CN.md) |
+| 111 | ✓ | [`docs/legal/notices/README.md`](docs/legal/notices/README.md) |
+| 112 | ✓ | [`docs/legal/README.md`](docs/legal/README.md) |
+| 113 | ✓ | [`docs/offline-buddy-setup.zh-CN.md`](docs/offline-buddy-setup.zh-CN.md) |
+| 114 | ✓ | [`docs/privacy-and-telemetry.zh-CN.md`](docs/privacy-and-telemetry.zh-CN.md) |
+| 115 | ✓ | [`docs/README.md`](docs/README.md) |
+| 116 | ✓ | [`packages/browser-control-runtime/README.md`](packages/browser-control-runtime/README.md) |
+| 117 | ✓ | [`packages/heartbeat-client/README.md`](packages/heartbeat-client/README.md) |
+| 118 | ✓ | [`packages/lizi-im/README.md`](packages/lizi-im/README.md) |
+| 119 | ✓ | [`packages/lizi-mcps/src/computer/README.md`](packages/lizi-mcps/src/computer/README.md) |
+| 120 | ✓ | [`packages/maker-core/AGENTS.md`](packages/maker-core/AGENTS.md) |
+| 121 | ✓ | [`packages/maker-shared/app-icons/README.md`](packages/maker-shared/app-icons/README.md) |
+| 122 | ✓ | [`packages/model-providers/AGENTS.md`](packages/model-providers/AGENTS.md) |
+| 123 | ✓ | [`packages/opencli-vendor/README.md`](packages/opencli-vendor/README.md) |
+| 124 | ✓ | [`packages/plugin-protocol/author/README.md`](packages/plugin-protocol/author/README.md) |
+| 125 | ✓ | [`packages/remote-credentials-native/README.md`](packages/remote-credentials-native/README.md) |
+| 126 | ✓ | [`packages/wechat-ilink/README.md`](packages/wechat-ilink/README.md) |
+| 127 | ✓ | [`scripts/examples/plugin-model-picker/README.md`](scripts/examples/plugin-model-picker/README.md) |
+| 128 | ✓ | [`scripts/host-signing/README.md`](scripts/host-signing/README.md) |
+| 129 | ✓ | [`scripts/macos-qualification/README.md`](scripts/macos-qualification/README.md) |
+| 130 | ✓ | [`tools/model-catalog/README.md`](tools/model-catalog/README.md) |
+| 131 | → | [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) |
+| 132 | → | [`CODE_OF_CONDUCT.en.md`](CODE_OF_CONDUCT.en.md) |
+| 133 | → | [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md) |
+| 134 | → | [`CONTRIBUTORS.md`](CONTRIBUTORS.md) |
+| 135 | → | [`docs/auth-realm-routing.md`](docs/auth-realm-routing.md) |
+| 136 | → | [`docs/design-rules/DESIGN.md`](docs/design-rules/DESIGN.md) |
+| 137 | → | [`docs/dev-rules/architecture-invariants.md`](docs/dev-rules/architecture-invariants.md) |
+| 138 | → | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
 | 139 | → | [`docs/dev-rules/repo-map.md`](docs/dev-rules/repo-map.md) |
 | 140 | → | [`docs/dev-rules/rule-index.md`](docs/dev-rules/rule-index.md) |
 | 141 | → | [`docs/faq.md`](docs/faq.md) |

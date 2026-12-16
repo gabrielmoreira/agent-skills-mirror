@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 156 file(s) materialized.
+Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 157 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Kiln-AI/Kiln` — 26 default patterns, 0 followed patterns, 156 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 156 |
+| Files         | 157 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -213,8 +213,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 152 | ✓ | [`.agents/skills/release-digest/SKILL.md`](.agents/skills/release-digest/SKILL.md) |
 | 153 | ✓ | [`.agents/tables_style.md`](.agents/tables_style.md) |
 | 154 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 155 | ✓ | [`app/mcp/kiln_mcp_server/skill/references/docs/skills.md`](app/mcp/kiln_mcp_server/skill/references/docs/skills.md) |
-| 156 | ✓ | [`app/mcp/kiln_mcp_server/skill/SKILL.md`](app/mcp/kiln_mcp_server/skill/SKILL.md) |
+| 155 | ✓ | [`app/harness-tuner/AGENTS.md`](app/harness-tuner/AGENTS.md) |
+| 156 | ✓ | [`app/mcp/kiln_mcp_server/skill/references/docs/skills.md`](app/mcp/kiln_mcp_server/skill/references/docs/skills.md) |
+| 157 | ✓ | [`app/mcp/kiln_mcp_server/skill/SKILL.md`](app/mcp/kiln_mcp_server/skill/SKILL.md) |
 
 ---
 

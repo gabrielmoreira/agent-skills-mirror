@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `SimoneAvogadro/android-reverse-engineering-skill` — 26 default patterns, 0 followed patterns, 1 file(s) materialized.
+Mirror of `SimoneAvogadro/android-reverse-engineering-skill` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `SimoneAvogadro/android-reverse-engineering-skill` — 26 default patt
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,7 +59,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`plugins/android-reverse-engineering/skills/android-reverse-engineering/SKILL.md`](plugins/android-reverse-engineering/skills/android-reverse-engineering/SKILL.md) |
+| 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 2 | ✓ | [`plugins/android-reverse-engineering/skills/ad-analysis/SKILL.md`](plugins/android-reverse-engineering/skills/ad-analysis/SKILL.md) |
+| 3 | ✓ | [`plugins/android-reverse-engineering/skills/android-reverse-engineering/SKILL.md`](plugins/android-reverse-engineering/skills/android-reverse-engineering/SKILL.md) |
+| 4 | ✓ | [`plugins/android-reverse-engineering/skills/sdk-neutralizer/SKILL.md`](plugins/android-reverse-engineering/skills/sdk-neutralizer/SKILL.md) |
+| 5 | ✓ | [`plugins/android-reverse-engineering/skills/tracker-analysis/SKILL.md`](plugins/android-reverse-engineering/skills/tracker-analysis/SKILL.md) |
 
 ---
 

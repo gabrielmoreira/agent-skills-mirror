@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hermes-labs-ai/lintlang` — 26 default patterns, 0 followed patterns, 24 file(s) materialized.
+Mirror of `hermes-labs-ai/lintlang` — 26 default patterns, 1 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `hermes-labs-ai/lintlang` — 26 default patterns, 0 followed patterns
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 24 |
+| Followed pats | 1 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `hermes-labs-ai/lintlang` — 26 default patterns, 0 followed patterns
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/github.md`
 
 ## File Index
 
@@ -62,27 +62,31 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/skills/lintlang-release/SKILL.md`](.agents/skills/lintlang-release/SKILL.md) |
 | 2 | ✓ | [`.agents/skills/lintlang/SKILL.md`](.agents/skills/lintlang/SKILL.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 4 | ✓ | [`examples/dotnet-skill-loading/skills/meeting-notes/SKILL.md`](examples/dotnet-skill-loading/skills/meeting-notes/SKILL.md) |
-| 5 | ✓ | [`examples/instruction-release-audit/fixtures/skills/adjust-hold/SKILL.md`](examples/instruction-release-audit/fixtures/skills/adjust-hold/SKILL.md) |
-| 6 | ✓ | [`examples/instruction-release-audit/fixtures/skills/find-hold/SKILL.md`](examples/instruction-release-audit/fixtures/skills/find-hold/SKILL.md) |
-| 7 | ✓ | [`examples/real-world/retry-bounds/fixtures/bounded/retry-example/SKILL.md`](examples/real-world/retry-bounds/fixtures/bounded/retry-example/SKILL.md) |
-| 8 | ✓ | [`examples/real-world/retry-bounds/fixtures/unbounded/retry-example/SKILL.md`](examples/real-world/retry-bounds/fixtures/unbounded/retry-example/SKILL.md) |
-| 9 | ✓ | [`examples/real-world/skill-description-length/fixtures/broken/release-drafter/SKILL.md`](examples/real-world/skill-description-length/fixtures/broken/release-drafter/SKILL.md) |
-| 10 | ✓ | [`examples/real-world/skill-description-length/fixtures/fixed/release-drafter/SKILL.md`](examples/real-world/skill-description-length/fixtures/fixed/release-drafter/SKILL.md) |
-| 11 | ✓ | [`examples/real-world/skill-empty-description/fixtures/broken/release-notes-drafter/SKILL.md`](examples/real-world/skill-empty-description/fixtures/broken/release-notes-drafter/SKILL.md) |
-| 12 | ✓ | [`examples/real-world/skill-empty-description/fixtures/fixed/release-notes-drafter/SKILL.md`](examples/real-world/skill-empty-description/fixtures/fixed/release-notes-drafter/SKILL.md) |
-| 13 | ✓ | [`integrations/claude-code/skills/lintlang-audit/SKILL.md`](integrations/claude-code/skills/lintlang-audit/SKILL.md) |
-| 14 | ✓ | [`integrations/copilot-cli/skills/lintlang-audit/SKILL.md`](integrations/copilot-cli/skills/lintlang-audit/SKILL.md) |
-| 15 | ✓ | [`integrations/deepseek-harness/skills/lintlang/SKILL.md`](integrations/deepseek-harness/skills/lintlang/SKILL.md) |
-| 16 | ✓ | [`llms.txt`](llms.txt) |
-| 17 | ✓ | [`samples/fixtures/frontmatter-boundary/manual-report/SKILL.md`](samples/fixtures/frontmatter-boundary/manual-report/SKILL.md) |
-| 18 | ✓ | [`samples/fixtures/frontmatter-boundary/missing-description/SKILL.md`](samples/fixtures/frontmatter-boundary/missing-description/SKILL.md) |
-| 19 | ✓ | [`samples/fixtures/frontmatter-boundary/missing-trigger/SKILL.md`](samples/fixtures/frontmatter-boundary/missing-trigger/SKILL.md) |
-| 20 | ✓ | [`samples/fixtures/orchestration-precision/AGENTS.md`](samples/fixtures/orchestration-precision/AGENTS.md) |
-| 21 | ✓ | [`samples/fixtures/skill-location/ticket-triage/SKILL.md`](samples/fixtures/skill-location/ticket-triage/SKILL.md) |
-| 22 | ✓ | [`samples/h45-context/AGENTS.md`](samples/h45-context/AGENTS.md) |
-| 23 | ✓ | [`samples/h45-context/fixtures/skills/main/SKILL.md`](samples/h45-context/fixtures/skills/main/SKILL.md) |
-| 24 | ✓ | [`skills/lintlang/SKILL.md`](skills/lintlang/SKILL.md) |
+| 4 | ✓ | [`docs/baselines.md`](docs/baselines.md) |
+| 5 | ✓ | [`docs/codex-instruction-overrides.md`](docs/codex-instruction-overrides.md) |
+| 6 | ✓ | [`docs/integrations.md`](docs/integrations.md) |
+| 7 | ✓ | [`examples/dotnet-skill-loading/skills/meeting-notes/SKILL.md`](examples/dotnet-skill-loading/skills/meeting-notes/SKILL.md) |
+| 8 | ✓ | [`examples/instruction-release-audit/fixtures/skills/adjust-hold/SKILL.md`](examples/instruction-release-audit/fixtures/skills/adjust-hold/SKILL.md) |
+| 9 | ✓ | [`examples/instruction-release-audit/fixtures/skills/find-hold/SKILL.md`](examples/instruction-release-audit/fixtures/skills/find-hold/SKILL.md) |
+| 10 | ✓ | [`examples/real-world/retry-bounds/fixtures/bounded/retry-example/SKILL.md`](examples/real-world/retry-bounds/fixtures/bounded/retry-example/SKILL.md) |
+| 11 | ✓ | [`examples/real-world/retry-bounds/fixtures/unbounded/retry-example/SKILL.md`](examples/real-world/retry-bounds/fixtures/unbounded/retry-example/SKILL.md) |
+| 12 | ✓ | [`examples/real-world/skill-description-length/fixtures/broken/release-drafter/SKILL.md`](examples/real-world/skill-description-length/fixtures/broken/release-drafter/SKILL.md) |
+| 13 | ✓ | [`examples/real-world/skill-description-length/fixtures/fixed/release-drafter/SKILL.md`](examples/real-world/skill-description-length/fixtures/fixed/release-drafter/SKILL.md) |
+| 14 | ✓ | [`examples/real-world/skill-empty-description/fixtures/broken/release-notes-drafter/SKILL.md`](examples/real-world/skill-empty-description/fixtures/broken/release-notes-drafter/SKILL.md) |
+| 15 | ✓ | [`examples/real-world/skill-empty-description/fixtures/fixed/release-notes-drafter/SKILL.md`](examples/real-world/skill-empty-description/fixtures/fixed/release-notes-drafter/SKILL.md) |
+| 16 | ✓ | [`integrations/claude-code/skills/lintlang-audit/SKILL.md`](integrations/claude-code/skills/lintlang-audit/SKILL.md) |
+| 17 | ✓ | [`integrations/copilot-cli/skills/lintlang-audit/SKILL.md`](integrations/copilot-cli/skills/lintlang-audit/SKILL.md) |
+| 18 | ✓ | [`integrations/deepseek-harness/skills/lintlang/SKILL.md`](integrations/deepseek-harness/skills/lintlang/SKILL.md) |
+| 19 | ✓ | [`llms.txt`](llms.txt) |
+| 20 | ✓ | [`samples/fixtures/frontmatter-boundary/manual-report/SKILL.md`](samples/fixtures/frontmatter-boundary/manual-report/SKILL.md) |
+| 21 | ✓ | [`samples/fixtures/frontmatter-boundary/missing-description/SKILL.md`](samples/fixtures/frontmatter-boundary/missing-description/SKILL.md) |
+| 22 | ✓ | [`samples/fixtures/frontmatter-boundary/missing-trigger/SKILL.md`](samples/fixtures/frontmatter-boundary/missing-trigger/SKILL.md) |
+| 23 | ✓ | [`samples/fixtures/orchestration-precision/AGENTS.md`](samples/fixtures/orchestration-precision/AGENTS.md) |
+| 24 | ✓ | [`samples/fixtures/skill-location/ticket-triage/SKILL.md`](samples/fixtures/skill-location/ticket-triage/SKILL.md) |
+| 25 | ✓ | [`samples/h45-context/AGENTS.md`](samples/h45-context/AGENTS.md) |
+| 26 | ✓ | [`samples/h45-context/fixtures/skills/main/SKILL.md`](samples/h45-context/fixtures/skills/main/SKILL.md) |
+| 27 | ✓ | [`skills/lintlang/SKILL.md`](skills/lintlang/SKILL.md) |
+| 28 | → | [`docs/github.md`](docs/github.md) |
 
 ---
 

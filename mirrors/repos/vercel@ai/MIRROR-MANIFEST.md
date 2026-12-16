@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel/ai` — 26 default patterns, 1 followed patterns, 47 file(s) materialized.
+Mirror of `vercel/ai` — 26 default patterns, 2 followed patterns, 48 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `vercel/ai` — 26 default patterns, 1 followed patterns, 47 file(s) m
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 47 |
+| Followed pats | 2 |
+| Files         | 48 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `vercel/ai` — 26 default patterns, 1 followed patterns, 47 file(s) m
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `architecture/model-capabilities.md`
 - `contributing/secure-url-handling.md`
 
 ## File Index
@@ -105,7 +106,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`skills/migrate-ai-sdk-v6-to-v7/SKILL.md`](skills/migrate-ai-sdk-v6-to-v7/SKILL.md) |
 | 45 | ✓ | [`skills/update-harness-dependencies/SKILL.md`](skills/update-harness-dependencies/SKILL.md) |
 | 46 | ✓ | [`skills/update-provider-models/SKILL.md`](skills/update-provider-models/SKILL.md) |
-| 47 | → | [`contributing/secure-url-handling.md`](contributing/secure-url-handling.md) |
+| 47 | → | [`architecture/model-capabilities.md`](architecture/model-capabilities.md) |
+| 48 | → | [`contributing/secure-url-handling.md`](contributing/secure-url-handling.md) |
 
 ---
 

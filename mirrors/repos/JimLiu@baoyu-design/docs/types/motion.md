@@ -48,6 +48,7 @@ To try optional tools, set the `open-artifacts.video.flags` entry in the browser
 
 ### Play, tweak by hand & export
 - **Find the controls.** Playback is at the top left and actions such as Export are at the top right. Below the picture, each scene shows its name and duration. The editing tools sit below the timeline. In a narrow window or full screen, playback and actions share a bottom bar.
+- **Zoom the timeline.** Pinch over the timeline or its zoom controls to change the time scale. In **Side by side**, pinching over the zoom controls scales only the versions grid. Pinching over the title bar or the marking tools on the picture leaves both the page and the timeline unchanged.
 - **Watch and scrub.** Play or pause, drag the playhead, toggle captions or audio, and watch scenes arrive live starting from the rough cut.
 - **Tweak directly**: Click on-screen copy to retype it, swap colors or fonts, trim/extend scene durations, change a transition, add a title or a shape, or restyle single elements by hand.
 - **Set two keyframes.** In Properties, open **Tweaks**. Pick a scene and a slider with a diamond. Store its first value, advance the playhead, then set another keyframe with a different value. Scrub back to see the in-between frames. Drag a diamond on the timeline to retime it. With a diamond focused, use the arrow keys to visit other keyframes, **Shift+Left/Right** to move it by a tenth of a second or **Delete** to remove it. Reset a field to recover its authored setting.

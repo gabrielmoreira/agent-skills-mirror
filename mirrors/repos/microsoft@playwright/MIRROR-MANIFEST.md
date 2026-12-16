@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/playwright` — 26 default patterns, 4 followed patterns, 22 file(s) materialized.
+Mirror of `microsoft/playwright` — 26 default patterns, 4 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/playwright` — 26 default patterns, 4 followed patterns, 2
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,24 +66,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.claude/skills/playwright-audit-deps/SKILL.md`](.claude/skills/playwright-audit-deps/SKILL.md) |
 | 3 | ✓ | [`.claude/skills/playwright-bisect-chromium/SKILL.md`](.claude/skills/playwright-bisect-chromium/SKILL.md) |
 | 4 | ✓ | [`.claude/skills/playwright-cherry-pick/SKILL.md`](.claude/skills/playwright-cherry-pick/SKILL.md) |
-| 5 | ✓ | [`.claude/skills/playwright-dev/bisect-published-versions.md`](.claude/skills/playwright-dev/bisect-published-versions.md) |
-| 6 | ✓ | [`.claude/skills/playwright-dev/dashboard.md`](.claude/skills/playwright-dev/dashboard.md) |
-| 7 | ✓ | [`.claude/skills/playwright-dev/SKILL.md`](.claude/skills/playwright-dev/SKILL.md) |
-| 8 | ✓ | [`.claude/skills/playwright-dev/webkit-safari-version.md`](.claude/skills/playwright-dev/webkit-safari-version.md) |
-| 9 | ✓ | [`.claude/skills/playwright-dev/webview.md`](.claude/skills/playwright-dev/webview.md) |
-| 10 | ✓ | [`.claude/skills/playwright-devops/commit-failures.md`](.claude/skills/playwright-devops/commit-failures.md) |
-| 11 | ✓ | [`.claude/skills/playwright-devops/SKILL.md`](.claude/skills/playwright-devops/SKILL.md) |
-| 12 | ✓ | [`.claude/skills/playwright-release-notes/SKILL.md`](.claude/skills/playwright-release-notes/SKILL.md) |
-| 13 | ✓ | [`.claude/skills/playwright-test-results/SKILL.md`](.claude/skills/playwright-test-results/SKILL.md) |
-| 14 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 15 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 16 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md) |
-| 17 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md) |
-| 18 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md) |
-| 19 | → | [`.claude/skills/playwright-dev/api.md`](.claude/skills/playwright-dev/api.md) |
-| 20 | → | [`.claude/skills/playwright-dev/library.md`](.claude/skills/playwright-dev/library.md) |
-| 21 | → | [`.claude/skills/playwright-dev/tools.md`](.claude/skills/playwright-dev/tools.md) |
-| 22 | → | [`.claude/skills/playwright-dev/vendor.md`](.claude/skills/playwright-dev/vendor.md) |
+| 5 | ✓ | [`.claude/skills/playwright-chromium-report/SKILL.md`](.claude/skills/playwright-chromium-report/SKILL.md) |
+| 6 | ✓ | [`.claude/skills/playwright-dev/bisect-published-versions.md`](.claude/skills/playwright-dev/bisect-published-versions.md) |
+| 7 | ✓ | [`.claude/skills/playwright-dev/dashboard.md`](.claude/skills/playwright-dev/dashboard.md) |
+| 8 | ✓ | [`.claude/skills/playwright-dev/SKILL.md`](.claude/skills/playwright-dev/SKILL.md) |
+| 9 | ✓ | [`.claude/skills/playwright-dev/webkit-safari-version.md`](.claude/skills/playwright-dev/webkit-safari-version.md) |
+| 10 | ✓ | [`.claude/skills/playwright-dev/webview.md`](.claude/skills/playwright-dev/webview.md) |
+| 11 | ✓ | [`.claude/skills/playwright-devops/commit-failures.md`](.claude/skills/playwright-devops/commit-failures.md) |
+| 12 | ✓ | [`.claude/skills/playwright-devops/SKILL.md`](.claude/skills/playwright-devops/SKILL.md) |
+| 13 | ✓ | [`.claude/skills/playwright-release-notes/SKILL.md`](.claude/skills/playwright-release-notes/SKILL.md) |
+| 14 | ✓ | [`.claude/skills/playwright-test-results/SKILL.md`](.claude/skills/playwright-test-results/SKILL.md) |
+| 15 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 16 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 17 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md) |
+| 18 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md) |
+| 19 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md) |
+| 20 | → | [`.claude/skills/playwright-dev/api.md`](.claude/skills/playwright-dev/api.md) |
+| 21 | → | [`.claude/skills/playwright-dev/library.md`](.claude/skills/playwright-dev/library.md) |
+| 22 | → | [`.claude/skills/playwright-dev/tools.md`](.claude/skills/playwright-dev/tools.md) |
+| 23 | → | [`.claude/skills/playwright-dev/vendor.md`](.claude/skills/playwright-dev/vendor.md) |
 
 ---
 

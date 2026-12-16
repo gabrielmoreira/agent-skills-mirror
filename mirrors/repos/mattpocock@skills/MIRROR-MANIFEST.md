@@ -136,10 +136,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 67 | ✓ | [`skills/engineering/wizard/agents/openai.yaml`](skills/engineering/wizard/agents/openai.yaml) |
 | 68 | ✓ | [`skills/engineering/wizard/SKILL.md`](skills/engineering/wizard/SKILL.md) |
 | 69 | ✓ | [`skills/engineering/wizard/template.sh`](skills/engineering/wizard/template.sh) |
-| 70 | ✓ | [`skills/in-progress/chief-of-staff/agents/openai.yaml`](skills/in-progress/chief-of-staff/agents/openai.yaml) |
-| 71 | ✓ | [`skills/in-progress/chief-of-staff/SKILL.md`](skills/in-progress/chief-of-staff/SKILL.md) |
-| 72 | ✓ | [`skills/in-progress/claude-handoff/agents/openai.yaml`](skills/in-progress/claude-handoff/agents/openai.yaml) |
-| 73 | ✓ | [`skills/in-progress/claude-handoff/SKILL.md`](skills/in-progress/claude-handoff/SKILL.md) |
+| 70 | ✓ | [`skills/in-progress/claude-handoff/agents/openai.yaml`](skills/in-progress/claude-handoff/agents/openai.yaml) |
+| 71 | ✓ | [`skills/in-progress/claude-handoff/SKILL.md`](skills/in-progress/claude-handoff/SKILL.md) |
+| 72 | ✓ | [`skills/in-progress/ea/agents/openai.yaml`](skills/in-progress/ea/agents/openai.yaml) |
+| 73 | ✓ | [`skills/in-progress/ea/SKILL.md`](skills/in-progress/ea/SKILL.md) |
 | 74 | ✓ | [`skills/in-progress/loop-me/agents/openai.yaml`](skills/in-progress/loop-me/agents/openai.yaml) |
 | 75 | ✓ | [`skills/in-progress/loop-me/SKILL.md`](skills/in-progress/loop-me/SKILL.md) |
 | 76 | ✓ | [`skills/in-progress/perfect-docs/agents/openai.yaml`](skills/in-progress/perfect-docs/agents/openai.yaml) |

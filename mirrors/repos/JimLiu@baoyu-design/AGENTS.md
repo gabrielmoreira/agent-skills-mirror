@@ -19,6 +19,7 @@ plain folders on disk.
 | `apps/desktop/` | Open Artifacts Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
 | `docs/` | Bilingual user & agent guides (`*.md` and `*.zh-CN.md`), `docs/types/`, the integrator guide (`docs/integrating*`, `docs/spec/`), and contributor `docs/references/`. |
 | `scripts/` | Build, plugin packaging, WASM, npm staging/publishing, and changelog scripts. |
+| `deploy/docker/stage.sh` | Files the host image needs, including type references. Check with `packages/host/test/docker-stage.test.ts` after building. |
 | `e2e/` | End-to-end tests driving built artifact types via CLI and Chrome DevTools Protocol. |
 
 ## Essential commands
@@ -46,6 +47,12 @@ Check (`.github/workflows/ci.yml`) and Check (Windows) (`ci-windows.yml`) run `n
 `npm run check` on Node 24 for every pull request and push to `main`. Ubuntu also runs `node scripts/build-skill.mjs`
 and `node scripts/build-npm.mjs` to catch package and declaration errors before release. Run `npm run e2e` locally.
 Tests must pass on both platforms. See "Tests that also run on Windows" in `docs/references/build-test-release.md`.
+
+## Issue attribution
+
+When a commit addresses a GitHub issue, include the issue author as a co-author by default. Leave a blank line after
+the commit message body, then add one `Co-authored-by: Name <ID+LOGIN@users.noreply.github.com>` trailer per distinct
+issue author. Use their login if they have no display name. Keep these trailers when squashing commits.
 
 ## Documentation sync rule (mandatory)
 

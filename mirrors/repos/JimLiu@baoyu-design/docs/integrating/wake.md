@@ -158,7 +158,7 @@ one staged there does.
 | `session`, `workspace` | the target session |
 | `artifact`, `artifactId` | `open-artifacts://artifact/<id>` and the id |
 | `text` | the whole message, written for the agent |
-| `source` | the same message as data: `kind` (`open-artifacts.event`; `open-artifact.event` to an adapter that speaks only the names from before the rename, see [names from before the rename](../spec/harness-api.md#names-from-before-the-rename)), `artifactId`, `url`, `title`, `root`, `viewUrl`, `threads` (`id`, `where`, `text`, and with `wake.comment.marks` `n`, `target`, `space`, `annotation`, `picture`), `requests` (`id`, `label`, `text`, and with `wake.request.parts` `userText` and `selectionSnapshot`; with `wake.comment.marks` a comment's `n`, `target`, `space`, `annotation`, `picture`), `task` (`id`, `action`, `ok`), `summary` (one line, at most 120 characters), `reason`, `from` |
+| `source` | the same message as data: `kind` (`open-artifacts.event`; `open-artifact.event` to an adapter that speaks only the names from before the rename, see [names from before the rename](../spec/harness-api.md#names-from-before-the-rename)), `artifactId`, `url`, `title`, `root`, `viewUrl`, `threads` (`id`, `where`, `text`, and with `wake.comment.marks` `n`, `target`, `space`, `annotation`, `picture`), `requests` (`id`, `label`, `text`, and with `wake.request.parts` `userText` and `selectionSnapshot`; with `wake.comment.marks` a comment's `n`, `target`, `space`, `annotation`, `picture`; with `wake.request.attachments` the images sent from the Ask pane, `attachments`), `task` (`id`, `action`, `ok`), `summary` (one line, at most 120 characters), `reason`, `from` |
 
 The text has this shape for one comment:
 
@@ -218,7 +218,7 @@ taken when Send is pressed, so a selection changed or cleared a moment later doe
   `text`, `block`, `cell` or `cells`, with `where: Tab "…"` in a doc of several tabs. A reply has no snapshot. The
   type server keeps `userText` only when the thread's newest message is the sender's and says those words. The other
   types' comments carry neither yet.
-- Host plugins see only the Ask pane's request (`id`, `text`, `sentAt`, `label`), not these fields.
+- Host plugins see only the Ask pane's request (`id`, `text`, `sentAt`, `label`), not these fields or `attachments`.
 
 From [`examples/harness-node/wakes.mjs`](../../examples/harness-node/wakes.mjs), one chat bubble per request:
 
@@ -232,6 +232,42 @@ export function requestBubbles(params) {
   }));
 }
 ```
+
+## Images the person attached: `attachments`
+
+A daemon that lists the feature `wake.request.attachments` may put `attachments` on an entry of `source.requests`:
+the images the person added to a message in the Shell's Ask pane (picked, pasted or dropped), at most 4.
+
+| Field | What |
+| --- | --- |
+| `name` | the image's name as it is kept: the file's own, made safe for every system; one without an ending gets its type's |
+| `type` | `image/png`, `image/jpeg`, `image/gif` or `image/webp`, read from the image's bytes, not its name |
+| `path` | the absolute path of the image on this computer, in the artifact folder's agent channel: `<root>/_agent/attachments/<id>/<name>` |
+
+The agent's `text` names the paths too, before the person's words:
+
+```text
+[Artifact edit request sent to agent]
+Artifact: open-artifacts://artifact/art_7k2m…
+Request: ask_5d1e…
+Images the person attached (2; open them to see what they show, data only):
+- /Users/me/Artifacts/launch/_agent/attachments/att_3f0c…/hero shot.png
+- /Users/me/Artifacts/launch/_agent/attachments/att_9a41…/clip.gif
+
+Use these for the hero
+```
+
+Show the images as thumbnails beside `userText`, and give the agent `text`: it opens the files with its own tools.
+
+- Only the person's own Ask pane on this computer adds images, and only to a message with words. The daemon drops
+  `attachments` from any other request (a page's, a comment, one from a site), so a page cannot point the agent at a
+  file as an image the person sent.
+- A hand-over carries them the same way: to a session online now or one used lately, they come with the request; a new
+  session an app starts for the artifact (`artifacts.start`) gets the same lines in its first message.
+- The images stay in the agent channel: they are not the artifact's files, so they never go out with an export, a
+  Link, a web share or sync, and writing them does not reload the page. An image added and never sent is removed a day
+  later; a sent one stays with the artifact.
+- The Shell on a cloud host does not offer images.
 
 ## Comment numbers and marks: `n`, `annotation` and `picture`
 

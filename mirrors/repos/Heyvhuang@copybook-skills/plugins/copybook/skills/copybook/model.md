@@ -1,6 +1,6 @@
-# Models and cost · 16 tips
+# Models and cost · 17 tips
 
-Copybook's 16 tips on models and cost. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../model-tips/references/<name>.md`.
+Copybook's 17 tips on models and cost. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../model-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -10,6 +10,7 @@ Copybook's 16 tips on models and cost. The order is by saves, not by fit: read t
 | status-line-cache-countdown | The cache expires without warning: the status line shows minutes left, then what the next message re-caches. |
 | think-carefully-cleanup | Opus 5.5 already thinks before it answers: rules that push extra thinking, dole out steps or stop to confirm, quoted with a fix. |
 | codex-setup-vs-the-gpt-6-2-guide | Maxing out Astra when Sol would do: model, effort, subagent and AGENTS.md problems found, each with a config fix to paste. |
+| gpt-6-3-astra-setup-review | Prompts, rules and API calls not updated for GPT-6.3 Astra: broad style rules and Pro or Ultrafast configs flagged, a diff each. |
 | hillclimb-a-cheaper-feature | Your costliest Claude API feature: a test set first, then cheaper models and lower effort step by step while accuracy holds. |
 | fable-5-2-agent-tree | Picking a model and effort per role: Haiku 5.5 finds files and runs tests, Opus 5.5 edits code, Fable on high only if stuck. |
 | advisor-opus-on-call | $20 plan on Opus 5.5 by default: Haiku reads code, looks up docs; Opus advises before plans, on repeat errors, before 'done'. |

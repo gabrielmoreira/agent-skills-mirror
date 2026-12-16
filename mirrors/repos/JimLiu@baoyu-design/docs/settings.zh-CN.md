@@ -214,6 +214,9 @@ open-artifacts config unset artifactsLocation [--local | --project]
 同一个位置，标题和标签页都还在；各个分区列在左边（页面窄的时候，比如在侧边面板里，变成上方的一排标签）。点**作品**，
 或者用浏览器的后退，回到作品库。
 
+浏览器里的设置页跟随[作品库的界面语言](library.zh-CN.md)。浏览器设为葡萄牙语时，点 **Configurações**（设置），
+即可选择 **Compartilhamento**（分享）、**Acesso e limites**（权限与限额）等分区。
+
 | 分区 | 在这里做什么 |
 | --- | --- |
 | **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。 |

@@ -162,6 +162,7 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_SSE_HEARTBEAT_MS` | How often an idle event stream of a page gets an SSE comment, in ms (default 1000, `0` never). The write is how the object notices a page that left. See [Going quiet](#going-quiet) before you change it. |
 | `OA_APP_ORIGIN`, `OA_CONTENT_ORIGIN` | Must be `https`, except a `localhost` origin. `OA_ALLOW_HTTP` is refused. |
 | `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. With it, the site runs no `page` artifacts. |
+| `OA_FRAME_ANCESTORS` | Comma-separated [trusted HTTPS portals](../../docs/hosting.md#embedding-an-artifact-in-a-portal) allowed to frame individual artifacts with existing permissions. Off by default. For signed-in use, keep the portal and app on the same site. |
 | `OA_PAGE_NETWORK` | What a `page` artifact may fetch: `self` (default) its own origin only, `https` any https origin too. Another value is a configuration error naming it. |
 | `OA_PAGE_CDN_ORIGINS` | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN); never fetch from. Unset by default. A path, a wildcard or plain http is a configuration error naming it. |
 | `OA_TYPES_PUBLISH` | Who may publish a type to the site: `admins` (default), `members` or `off`, as on Node; always `off` with `OA_CONTENT_SAME_SITE`. Another value is a configuration error naming it. See [Published types](#published-types). |

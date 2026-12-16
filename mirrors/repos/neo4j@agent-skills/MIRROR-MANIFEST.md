@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `neo4j/agent-skills` — 26 default patterns, 0 followed patterns, 36 file(s) materialized.
+Mirror of `neo4j/agent-skills` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `neo4j/agent-skills` — 26 default patterns, 0 followed patterns, 36 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 36 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,35 +66,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`neo4j-aura-agent-skill/SKILL.md`](neo4j-aura-agent-skill/SKILL.md) |
 | 6 | ✓ | [`neo4j-aura-graph-analytics-skill/SKILL.md`](neo4j-aura-graph-analytics-skill/SKILL.md) |
 | 7 | ✓ | [`neo4j-aura-provisioning-skill/SKILL.md`](neo4j-aura-provisioning-skill/SKILL.md) |
-| 8 | ✓ | [`neo4j-cli-tools-skill/SKILL.md`](neo4j-cli-tools-skill/SKILL.md) |
-| 9 | ✓ | [`neo4j-cypher-skill/SKILL.md`](neo4j-cypher-skill/SKILL.md) |
-| 10 | ✓ | [`neo4j-document-import-skill/SKILL.md`](neo4j-document-import-skill/SKILL.md) |
-| 11 | ✓ | [`neo4j-driver-dotnet-skill/SKILL.md`](neo4j-driver-dotnet-skill/SKILL.md) |
-| 12 | ✓ | [`neo4j-driver-go-skill/SKILL.md`](neo4j-driver-go-skill/SKILL.md) |
-| 13 | ✓ | [`neo4j-driver-java-skill/SKILL.md`](neo4j-driver-java-skill/SKILL.md) |
-| 14 | ✓ | [`neo4j-driver-javascript-skill/SKILL.md`](neo4j-driver-javascript-skill/SKILL.md) |
-| 15 | ✓ | [`neo4j-driver-php-skill/SKILL.md`](neo4j-driver-php-skill/SKILL.md) |
-| 16 | ✓ | [`neo4j-driver-python-skill/SKILL.md`](neo4j-driver-python-skill/SKILL.md) |
-| 17 | ✓ | [`neo4j-gds-skill/SKILL.md`](neo4j-gds-skill/SKILL.md) |
-| 18 | ✓ | [`neo4j-genai-plugin-skill/SKILL.md`](neo4j-genai-plugin-skill/SKILL.md) |
-| 19 | ✓ | [`neo4j-getting-started-skill/AGENTS.md`](neo4j-getting-started-skill/AGENTS.md) |
-| 20 | ✓ | [`neo4j-getting-started-skill/SKILL.md`](neo4j-getting-started-skill/SKILL.md) |
-| 21 | ✓ | [`neo4j-graphql-skill/SKILL.md`](neo4j-graphql-skill/SKILL.md) |
-| 22 | ✓ | [`neo4j-graphrag-skill/SKILL.md`](neo4j-graphrag-skill/SKILL.md) |
-| 23 | ✓ | [`neo4j-import-skill/SKILL.md`](neo4j-import-skill/SKILL.md) |
-| 24 | ✓ | [`neo4j-kafka-skill/SKILL.md`](neo4j-kafka-skill/SKILL.md) |
-| 25 | ✓ | [`neo4j-laravel-boost-skill/SKILL.md`](neo4j-laravel-boost-skill/SKILL.md) |
-| 26 | ✓ | [`neo4j-mcp-skill/SKILL.md`](neo4j-mcp-skill/SKILL.md) |
-| 27 | ✓ | [`neo4j-migration-skill/SKILL.md`](neo4j-migration-skill/SKILL.md) |
-| 28 | ✓ | [`neo4j-modeling-skill/SKILL.md`](neo4j-modeling-skill/SKILL.md) |
-| 29 | ✓ | [`neo4j-nvl-skill/SKILL.md`](neo4j-nvl-skill/SKILL.md) |
-| 30 | ✓ | [`neo4j-ontology-skill/SKILL.md`](neo4j-ontology-skill/SKILL.md) |
-| 31 | ✓ | [`neo4j-query-tuning-skill/SKILL.md`](neo4j-query-tuning-skill/SKILL.md) |
-| 32 | ✓ | [`neo4j-security-skill/SKILL.md`](neo4j-security-skill/SKILL.md) |
-| 33 | ✓ | [`neo4j-snowflake-graph-analytics-skill/SKILL.md`](neo4j-snowflake-graph-analytics-skill/SKILL.md) |
-| 34 | ✓ | [`neo4j-spark-skill/SKILL.md`](neo4j-spark-skill/SKILL.md) |
-| 35 | ✓ | [`neo4j-spring-data-skill/SKILL.md`](neo4j-spring-data-skill/SKILL.md) |
-| 36 | ✓ | [`neo4j-vector-index-skill/SKILL.md`](neo4j-vector-index-skill/SKILL.md) |
+| 8 | ✓ | [`neo4j-aws-glue-skill/SKILL.md`](neo4j-aws-glue-skill/SKILL.md) |
+| 9 | ✓ | [`neo4j-cli-tools-skill/SKILL.md`](neo4j-cli-tools-skill/SKILL.md) |
+| 10 | ✓ | [`neo4j-cypher-skill/SKILL.md`](neo4j-cypher-skill/SKILL.md) |
+| 11 | ✓ | [`neo4j-document-import-skill/SKILL.md`](neo4j-document-import-skill/SKILL.md) |
+| 12 | ✓ | [`neo4j-driver-dotnet-skill/SKILL.md`](neo4j-driver-dotnet-skill/SKILL.md) |
+| 13 | ✓ | [`neo4j-driver-go-skill/SKILL.md`](neo4j-driver-go-skill/SKILL.md) |
+| 14 | ✓ | [`neo4j-driver-java-skill/SKILL.md`](neo4j-driver-java-skill/SKILL.md) |
+| 15 | ✓ | [`neo4j-driver-javascript-skill/SKILL.md`](neo4j-driver-javascript-skill/SKILL.md) |
+| 16 | ✓ | [`neo4j-driver-php-skill/SKILL.md`](neo4j-driver-php-skill/SKILL.md) |
+| 17 | ✓ | [`neo4j-driver-python-skill/SKILL.md`](neo4j-driver-python-skill/SKILL.md) |
+| 18 | ✓ | [`neo4j-gds-skill/SKILL.md`](neo4j-gds-skill/SKILL.md) |
+| 19 | ✓ | [`neo4j-genai-plugin-skill/SKILL.md`](neo4j-genai-plugin-skill/SKILL.md) |
+| 20 | ✓ | [`neo4j-getting-started-skill/AGENTS.md`](neo4j-getting-started-skill/AGENTS.md) |
+| 21 | ✓ | [`neo4j-getting-started-skill/SKILL.md`](neo4j-getting-started-skill/SKILL.md) |
+| 22 | ✓ | [`neo4j-graphql-skill/SKILL.md`](neo4j-graphql-skill/SKILL.md) |
+| 23 | ✓ | [`neo4j-graphrag-skill/SKILL.md`](neo4j-graphrag-skill/SKILL.md) |
+| 24 | ✓ | [`neo4j-import-skill/SKILL.md`](neo4j-import-skill/SKILL.md) |
+| 25 | ✓ | [`neo4j-kafka-skill/SKILL.md`](neo4j-kafka-skill/SKILL.md) |
+| 26 | ✓ | [`neo4j-laravel-boost-skill/SKILL.md`](neo4j-laravel-boost-skill/SKILL.md) |
+| 27 | ✓ | [`neo4j-mcp-skill/SKILL.md`](neo4j-mcp-skill/SKILL.md) |
+| 28 | ✓ | [`neo4j-migration-skill/SKILL.md`](neo4j-migration-skill/SKILL.md) |
+| 29 | ✓ | [`neo4j-modeling-skill/SKILL.md`](neo4j-modeling-skill/SKILL.md) |
+| 30 | ✓ | [`neo4j-nvl-skill/SKILL.md`](neo4j-nvl-skill/SKILL.md) |
+| 31 | ✓ | [`neo4j-ontology-skill/SKILL.md`](neo4j-ontology-skill/SKILL.md) |
+| 32 | ✓ | [`neo4j-query-tuning-skill/SKILL.md`](neo4j-query-tuning-skill/SKILL.md) |
+| 33 | ✓ | [`neo4j-security-skill/SKILL.md`](neo4j-security-skill/SKILL.md) |
+| 34 | ✓ | [`neo4j-snowflake-graph-analytics-skill/SKILL.md`](neo4j-snowflake-graph-analytics-skill/SKILL.md) |
+| 35 | ✓ | [`neo4j-spark-skill/SKILL.md`](neo4j-spark-skill/SKILL.md) |
+| 36 | ✓ | [`neo4j-spring-data-skill/SKILL.md`](neo4j-spring-data-skill/SKILL.md) |
+| 37 | ✓ | [`neo4j-vector-index-skill/SKILL.md`](neo4j-vector-index-skill/SKILL.md) |
 
 ---
 

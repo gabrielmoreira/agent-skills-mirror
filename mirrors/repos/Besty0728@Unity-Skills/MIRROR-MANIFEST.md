@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Besty0728/Unity-Skills` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
+Mirror of `Besty0728/Unity-Skills` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Besty0728/Unity-Skills` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 13 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,11 +67,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
 | 7 | ✓ | [`.claude/skills/skillcheck/SKILL.md`](.claude/skills/skillcheck/SKILL.md) |
 | 8 | ✓ | [`.claude/skills/updateversion/SKILL.md`](.claude/skills/updateversion/SKILL.md) |
-| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 10 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 11 | ✓ | [`SkillsForUnity/unity-skills-eval~/SKILL.md`](SkillsForUnity/unity-skills-eval~/SKILL.md) |
-| 12 | ✓ | [`SkillsForUnity/unity-skills~/SKILL_GUIDE.md`](SkillsForUnity/unity-skills~/SKILL_GUIDE.md) |
-| 13 | ✓ | [`SkillsForUnity/unity-skills~/SKILL.md`](SkillsForUnity/unity-skills~/SKILL.md) |
+| 9 | ✓ | [`.github/AGENTS.md`](.github/AGENTS.md) |
+| 10 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 11 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 12 | ✓ | [`eval/AGENTS.md`](eval/AGENTS.md) |
+| 13 | ✓ | [`SkillsForUnity/unity-skills-eval~/SKILL.md`](SkillsForUnity/unity-skills-eval~/SKILL.md) |
+| 14 | ✓ | [`SkillsForUnity/unity-skills~/SKILL_GUIDE.md`](SkillsForUnity/unity-skills~/SKILL_GUIDE.md) |
+| 15 | ✓ | [`SkillsForUnity/unity-skills~/SKILL.md`](SkillsForUnity/unity-skills~/SKILL.md) |
 
 ---
 

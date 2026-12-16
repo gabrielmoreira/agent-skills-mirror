@@ -43,6 +43,7 @@ restore script, and every host command and message quoted. Steps that use Docker
 | The app's host name | `APP_HOST` | none |
 | The content domain (another registrable domain) | `CONTENT_DOMAIN` | none |
 | The content domain is the app's own domain ([One domain for both](#one-domain-for-both)) | `OA_CONTENT_SAME_SITE` | `false` |
+| [Trusted portals that may frame individual artifacts](hosting.md#embedding-an-artifact-in-a-portal) | `OA_FRAME_ANCESTORS` | none |
 | One certificate per artifact on demand, or one wildcard by DNS | `COMPOSE_FILE` | on demand |
 | Sign-in methods | `OA_AUTH` | the owner key only |
 | Who gets an account by signing in | `OA_SIGNUP` | `invite` |
@@ -148,6 +149,9 @@ docker compose up -d --build
 
 **Expect:** two services, `host` and `caddy`. Caddy starts once `host` is healthy (its health check calls
 `/__open-artifacts/health` every 30 s).
+
+The image includes the built-in types' `reference/` folders. Agents can read the files named in the type instructions
+[over remote MCP](connecting-agents.md#remote-mcp) without a separate volume.
 
 **Check:**
 

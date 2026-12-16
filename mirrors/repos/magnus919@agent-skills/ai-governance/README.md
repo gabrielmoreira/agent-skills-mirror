@@ -63,6 +63,9 @@ Example input shapes are documented in each script's `--help`.
 
 ## Triggers
 
+- Review recording permissions before a behavioral investigation.
+- Check which evidence a recurring investigator may collect, retain or share.
+
 Load this skill when you or your agent need to:
 
 - Stand up or mature an AI governance program, or design the operating model and decision rights.

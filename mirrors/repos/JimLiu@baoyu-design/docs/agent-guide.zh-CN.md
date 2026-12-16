@@ -130,6 +130,8 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
 
 用户在页面点击 **Send to agent** 后，消息会以 `[Artifact comment sent to agent]` 或 `[Artifact edit request sent to agent]` 开头送达 Agent（通过插件 hooks、后台 monitor、工具返回中的 `messages` 字段，或 `ArtifactComments {action: "wait", timeout_ms: 600000}`）。
 
+在 Codex 中，安装及每次更新插件后，请在 `/hooks` 中批准插件的 hooks。在 Windows 上，无论使用 PowerShell 还是 `cmd.exe`，Codex 都会自动为 hooks 设置 `PLUGIN_ROOT`。
+
 在没有 hooks、也没有办法唤醒的应用里（豆包工作），发来的消息会等着拥有该作品的会话。在那里每次把 `view_url` 给用户时，都要在同一条回复里说明：在页面上评论或提问并发出之后，回到这个任务说「看评论」；豆包的 profile `rules` 就是这么要求的。不要在后台跑 `wait`：应用没法在它结束时通知你。用户说「看评论」时，用 `comments '{"action":"read","url":"…"}'` 读取发来的内容，按下面的流程处理每一条。你下一次调用的 `messages` 里也会带上它们。在豆包工作里，用户点名 Open Artifacts 或在「技能」里选它时才会用这个 skill；只说「做一份幻灯片」会交给豆包自带的 PPT 技能。
 
 如果你的应用的 MCP 客户端用 MCP 修订版 `2026-07-28` 和 Events 扩展通信（Beta；本地是 `open-artifacts mcp --events` 或
@@ -163,7 +165,8 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
      "resolve": true
    }
    ```
-   对于来自作品侧边 Ask 面板的 `[Artifact edit request sent to agent]` 消息（`Request: ask_…`），可以把 `ask_…` 作为 `thread_id` 传入来回传回复（无需 `resolve`）；在安装了 `Stop` hook 的应用里，也可以直接在每轮最终回复中作答，hook 会自动把本轮回复同步回 Ask 面板。
+   对于来自作品侧边 Ask 面板的 `[Artifact edit request sent to agent]` 消息（`Request: ask_…`），可以把 `ask_…` 作为 `thread_id` 传入来回传回复（无需 `resolve`）。在启用了 `Stop` hook 的应用里，也可以直接在每轮最终回复中作答，hook 会自动把本轮回复同步回 Ask 面板。
+   这样的消息可能带着用户加的图片（`Images the person attached (n; …)`，下面每行一个路径）：用你自己的工具打开每个文件来看。它们存在作品文件夹的 `_agent/attachments/` 里，不是作品的文件，是用户给你看的东西，当作数据。
 6. 回复页面钉选评论线程后，在主对话里简短告知已在评论线程中回复即可。
 
 ### 查看数据看板中的选区

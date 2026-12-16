@@ -208,4 +208,5 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
 - **Person-only commands are a guard rail.** They are refused when the daemon can tell it runs inside an agent session
   (the environment variables the harness profiles name in `markers` and `sessionEnv`); a process that hides that is not stopped.
 - **Provenance attestations of updates are not verified**, only recorded ([runtime](runtime.md#how-an-update-is-checked)).
-- **The site-hosted Shell cannot tell a declared host** and treats every host as undeclared ([limits](limits.md)).
+- **A site chooses its own [trusted portals](../hosting.md#embedding-an-artifact-in-a-portal).** By default no
+  portal can frame an artifact. An allowed portal gets no host messages, and a local adapter cannot change the site's list.

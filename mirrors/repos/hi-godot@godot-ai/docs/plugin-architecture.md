@@ -56,7 +56,9 @@ leaves it running. A plugin-launched backend is stopped only with its matching
 owned-process grant, except when `keep_server_on_exit` is enabled or a live
 attach lease requires continuity; in either case the plugin deliberately
 detaches. Lease counts are finite and authenticated like every other HTTP
-route.
+route. During planned teardown the plugin disconnects its socket-loss listener
+before closing the socket. This keeps the authenticated status endpoint
+available until the lifecycle checks for live leases.
 
 On socket loss, probe before launching. A lost connection never authorizes
 stopping a healthy backend. Repeated losses back off for 1, 2, 4, 8 and 16
@@ -101,12 +103,29 @@ Keep the top-level `EDITOR_NOT_READY` code and put the concrete reason
 in `data.sub_code`. Use `ErrorCodes.make_not_ready` and keep the Python and
 GDScript vocabularies in sync. Allow stopping a playing project.
 
+Selected structured MCP errors may also include optional `error.data.next_call`:
+`tool`, `arguments` (pinned to the original editor `session_id`), and `reason`.
+It suggests only existing read-only tools: `scene_get_hierarchy` for
+`NODE_NOT_FOUND` while editing a node property, `node_get_properties` for
+`PROPERTY_NOT_ON_CLASS` in node edits (not inline Resource validation), and
+`editor_state` for live-confirmed importing/playing rejections. Suggestions
+are advisory: the client must verify the scene and decide separately whether
+any retry is safe. Nothing executes or retries automatically. Omit the field
+without a known original session, on an inconclusive readiness probe, or
+when a write outcome is uncertain; preserve the other error metadata.
+
 `ScanSettleTracker` waits for `sources_changed` because `is_scanning()` may
 clear before script classes register. An external scan can still briefly
 appear ready before Godot installs the new root. See `FAIL_OPEN_MSEC` for
 the fallback when the editor reports no activity.
 
 ## Security Model
+
+Give Godot AI access only to clients and projects you trust. An authenticated
+client can write project scripts and run code in the editor with your user
+account’s permissions. For example, creating a custom `@tool` resource with
+`resource_manage(op="create")` can run its `_init()` method in the editor
+even when the game is stopped.
 
 The editor WebSocket always binds `127.0.0.1`; `--allow-host` never widens it.
 The HTTP listener binds `127.0.0.1` unless `--allow-host` names a range, and
@@ -223,4 +242,9 @@ server handler). `deferred = true` tools must reply via
 server-side future too); a handler that defers without declaring it is an
 error, and deferred tools are rejected from `batch_execute` (their reply
 would outlive the batch response). Only `undoable = true` tools may join
-`batch_execute(undo=true)`.
+`batch_execute(undo=true)`. Before the editor releases a materialized handler
+(editor exit, plugin disable, hot-update reload, or a custom tool being
+unregistered or replaced), the dispatcher calls its `on_teardown()` if it
+defines one, built-in and custom-tool handlers alike:
+switch off anything the handler started outside the editor and drop its
+signal connections there.

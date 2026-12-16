@@ -1,10 +1,10 @@
 ---
 name: tiana-web
-description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；根据实时模板目录和需求决定采用模板或直接开发，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求“部署到公网”“让公网可访问”“发布到 Cloudflare Pages”或为公网应用按需接入登录认证时也必须使用。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
+description: 使用 Tiana 创建、修改、预览和发布 Web 应用。用户要求制作账单、笔记、日历或其他 Web app 时使用；站内和公网应用都先查询实时模板目录，根据需求决定是否复用模板源码，并按业务选择直接连接 SQLite 或通过后端服务访问数据库。用户要求“部署到公网”“让公网可访问”“发布到 Cloudflare Pages”或为公网应用按需接入登录认证时也必须使用。用户要求管理应用分享或自动批准、把已有 Web app 发布为模板、分享可安装应用链接，或查看、管理统一模板及从模板取得源码时也使用。
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.45"
+  version: "1.0.46"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-web
 ---
@@ -27,6 +27,15 @@ CLI 与 Skills 各自独立比较本包的 npm 最新正式版。下面的版本
 实际发起检查命令后才记录已尝试，保留检查结果或执行错误，以及两个包的安装与核验结果。各 Tiana 技能共享这份记录；后续轮次、重复加载或切换技能复用记录，每个包失败后本会话不自动重试。上下文压缩或任务交接时保留记录，新会话重新检查。仅运行 `tiana version` 只完成第 1 步。
 
 CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理 `should_notify`、用户选择和安装核验；未升级时，当前 CLI 满足基线且所需技能可加载即可继续原任务。
+
+## 先查询并参考模板
+
+**每次创建、修改或发布 Web 应用，都必须在选择托管方式前实际执行 `tiana web list-template --json`。站内、自有域名和 Cloudflare Pages 应用都要查，即使用户未提模板或本会话已查过。** 有 `data.next_cursor` 时，用 `--after CURSOR` 继续查询本次需要的目录页。查询失败时说明原因，按需求继续，不从旧列表选包。
+
+根据本次返回的 `display_name`、`description` 和可用的预览，对照需求判断哪些功能、界面和数据模型值得参考。向用户简述参考了哪个模板、借鉴了什么、是否复用源码及理由。没有匹配项时简要说明并直接开发。由 Agent 判断，无需用户选模板。
+
+- 新应用适合复用源码且 `current_version.has_source=true` 时，确定托管方式后用本次返回的 `template_id` 按[模板初始化](references/template-init.md)创建工程，再按目标托管方式定制。仅借鉴设计时直接开发。
+- 修改或发布已有应用时沿用原工程和绑定，在原工程上完成用户要求的改动。
 
 ## 选择托管与分享方式
 
@@ -58,7 +67,7 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 - 自有域名托管：无需 Cloudflare 账号，可先用受分享名额限制的预览地址测试，正式访问需要自有已备案域名和 A 记录。
 - Cloudflare Pages：需要连接当前空间的 Cloudflare 账号，可直接获得免备案的 `*.pages.dev` 地址。
 
-两种公网方式共用同一套静态 SPA 和 Function 代码，均不支持微信小程序。公网 SPA 直接加载根目录 `index.html`；站内的 `mount()`、`window.tiana.*` 和 `./_tiana/session` 仅适用于站内应用。
+两种公网方式共用同一套静态 SPA 和 Function 代码，均不支持微信小程序。复用模板源码时，按下列步骤将初始化后的工程适配到公网。公网 SPA 直接加载根目录 `index.html`；站内的 `mount()`、`window.tiana.*` 和 `./_tiana/session` 仅适用于站内应用。
 
 1. **改造 WebApp 以适配公网托管**：
    - 确认前端为独立构建的静态／SPA 目录（根目录包含 `index.html`，不强依赖 Tiana Site 专属运行时）；
@@ -68,15 +77,7 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 3. Function 默认由浏览器直连。需要同源 Cookie、带登录态 WebSocket 或用户指定边缘代理时，配置 `tiana web hosting entry WEB_ID --proxy-route /api=FUNCTION_ID --json`。两种托管均使用通用入口命令。
 4. 自有域名托管先交付 `self_hosted.preview_url` 和 `proxy_eip` 给有访问资格的测试者。用户准备好域名后，执行 `tiana web hosting entry WEB_ID --domain DOMAIN --json`，提示设置 A 记录，再用 `tiana web hosting status WEB_ID --json` 核对 DNS 和证书。域名已绑定时，正式入口使用该域名。Cloudflare 发布后交付 `cloudflare.production_url`；用户在 Pages 已完成域名绑定后，用同一条 `hosting entry --domain` 命令登记新地址。
 
-> **公网托管流程到此结束**：凡公网托管任务，按本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)（涉及 Go 后端时配合 `tiana-function`）即可完成全部改造、发布与验收。**不要**继续往下执行仅适用于 `tiana_site` 站内托管的模板查询、`backend-apps.md`、`csr-apps.md` 库模式、`context.files` 与小程序三入口交付。
-
-## 开发与普通发布：查询当前模板目录
-
-> 仅适用于 `tiana_site` 站内托管（默认）；公网部署无需执行本节。
-
-**每次创建、修改或普通发布 Web 应用，都必须实际执行 `tiana web list-template --json`。同一会话之前查过、记得某个模板、用户未提模板，都不能代替这次调用。** 有 `data.next_cursor` 时，以 `--after CURSOR` 继续查询本次需求需要的目录页。检查命令实际成功；当前目录不可用时说明结果并按通用方式继续，不能从旧列表选包。
-
-用户只需描述应用。根据本次返回的 `template_id`、`display_name`、`description` 及 `current_version.has_source` 判断核心功能、数据模型、是否可获取源码与可定制范围：合适的模板可加速制作，局部差异在工程中修改；没有合适模板就直接开发。已有工程继续修改自己的工程。以需求为依据决定，不要求用户选择模板，也不硬编码模板名称或模板版本。
+> **公网托管流程到此结束**：凡公网托管任务，按本节与 [公网托管与内置 Tiana 登录](references/public-web-hosting.md)（涉及 Go 后端时配合 `tiana-function`）即可完成全部改造、发布与验收。**不要**继续往下执行仅适用于 `tiana_site` 站内托管的 `backend-apps.md`、`csr-apps.md` 库模式、`context.files` 与小程序三入口交付。
 
 ## 选择数据访问方式
 

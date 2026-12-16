@@ -4,7 +4,7 @@ description: Organize a Blender scene by units, naming conventions, origins and 
 license: MIT
 metadata:
   author: blender-agent-skills
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Scene setup and handoff
@@ -65,4 +65,4 @@ with bpy.context.temp_override(collection=col):
 - Use `ob.asset_mark()` and `ob.asset_generate_preview()` for an asset. Set the description, license, author, tags and catalog UUID on `ob.asset_data`. Preserve existing UUIDs in `blender_assets.cats.txt` at the library root. Its catalog records use `UUID:Path/Sub:Simple Name`.
 - Register a library in preferences only when requested. A file handoff can include its catalog without changing the recipient's preferences.
 
-Reopen from a clean session and check the intended scene, active camera or asset collection, linked paths and exported file. Use `blender-asset-qa` for geometry and `blender-interchange-qa` for an exported mesh.
+Reopen from a clean session and check the intended scene, active camera or asset collection, linked paths and exported file. Use `blender-asset-qa` for geometry and `blender-export-pipelines` for an exported mesh.

@@ -311,7 +311,7 @@ made with it is still needed.
 | `OA_INTERNAL_BIND` | `127.0.0.1` | Where the internal listener listens. Compose sets `0.0.0.0` inside its private network. |
 | `OA_ASSETS_DIR` | the checkout's `dist/server` | The built editors, Shell and `support.js`. |
 | `OA_UI_DIR` | the checkout's `dist/daemon` | The built Shell and home pages. |
-| `OA_TYPES_DIR` | the checkout's `artifact-types` | Each type's `artifact-type.json` and `SKILL.md`, which the MCP tools describe to agents; its `page` folder is the page type the host runs. |
+| `OA_TYPES_DIR` | the checkout's `artifact-types` | The host reads each type's `artifact-type.json`, `SKILL.md` and optional `reference/` files here for remote MCP. The `page` folder supplies the page runtime. |
 | `OA_PAGE_NETWORK` | `self` | What a `page` artifact may fetch: `self` (its own origin only) or `https` (any https origin too). |
 | `OA_PAGE_CDN_ORIGINS` | none | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN), without being able to fetch from them. |
 | `OA_TYPES_PUBLISH` | `admins` | Who may publish a type to the site: `admins`, `members` or `off`. Always `off` with `OA_CONTENT_SAME_SITE=true`. Published types live in `<OA_DATA_DIR>/types/<uid>/<version>/`; their pages fetch only what their manifest's `openArtifacts.network` lists. |
@@ -323,6 +323,7 @@ made with it is still needed.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `OA_MCP_ORIGINS` | none | Comma-separated browser origins, besides the app origin, that can call `/mcp`. |
+| `OA_FRAME_ANCESTORS` | none | Comma-separated [trusted portal origins](../../docs/hosting.md#embedding-an-artifact-in-a-portal) allowed to frame `/a/<id>` and its content. The visitor keeps their permissions. Use HTTPS and the same site as the app for signed-in access. |
 | `OA_OAUTH_CLIENTS` | none | Pre-registered OAuth clients: `[{"client_id":"…","client_name":"…","redirect_uris":["https://…"]}]`. |
 | `OA_MCP_EVENTS` | off | Feedback as MCP events (Beta): `/mcp` also serves MCP revision `2026-07-28` with the Events extension. `1` offers `poll` and `push`; a comma-separated list offers exactly those of `poll`, `push`, `webhook`. `webhook` (the host POSTs events to URLs clients subscribe) is on only when named. Another word stops the host with a configuration error. |
 
@@ -555,6 +556,12 @@ After `publish`:
 - `unpublish` takes the artifact off the host, and the folder is local only again.
 
 An agent on that computer keeps using its local tools on the working copy.
+
+A [site plugin](../../docs/plugins.md#hooks) can take sent requests through `wake.deliver`. The Node and Cloudflare
+hosts queue staged requests with `stage: true` and send messages with a nonempty `threads` list to the owner's
+outbox. Neither goes through the delivery hook. After queuing comments sent to the agent, both hosts emit
+[`agent.comments_queued`](../../docs/plugins.md#events) once per outbox entry. This skips staged requests and
+leaves delivery to Link or remote MCP.
 
 `open-artifacts remote default <name>` picks the remote `publish` uses when none is named (the first one added is the
 default; with one remote, that one is always the default). `open-artifacts remote auto on` publishes every artifact

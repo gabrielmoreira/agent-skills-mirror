@@ -52,9 +52,9 @@ Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 6 followed patterns,
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `CONTRIBUTING.md`
-- `packages/browseros-agent/CONTRIBUTING.md`
-- `packages/browseros/README.md`
-- `packages/browseros/bos_build/README.md`
+- `agent/CONTRIBUTING.md`
+- `tools/build/README.md`
+- `tools/build/bos_build/README.md`
 - `CLA.md`
 - `.github/SECURITY.md`
 
@@ -66,28 +66,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.claude/skills/write-docs/SKILL.md`](.claude/skills/write-docs/SKILL.md) |
 | 2 | ✓ | [`.claude/skills/writing-plans/SKILL.md`](.claude/skills/writing-plans/SKILL.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md`](packages/browseros-agent/.agents/skills/ai-sdk/SKILL.md) |
-| 5 | ✓ | [`packages/browseros-agent/.claude/skills/test-ui/SKILL.md`](packages/browseros-agent/.claude/skills/test-ui/SKILL.md) |
-| 6 | ✓ | [`packages/browseros-agent/AGENTS.md`](packages/browseros-agent/AGENTS.md) |
-| 7 | ✓ | [`packages/browseros-agent/apps/app/AGENTS.md`](packages/browseros-agent/apps/app/AGENTS.md) |
-| 8 | ✓ | [`packages/browseros-agent/apps/app/CLAUDE.md`](packages/browseros-agent/apps/app/CLAUDE.md) |
-| 9 | ✓ | [`packages/browseros-agent/apps/server/AGENTS.md`](packages/browseros-agent/apps/server/AGENTS.md) |
-| 10 | ✓ | [`packages/browseros-agent/apps/server/CLAUDE.md`](packages/browseros-agent/apps/server/CLAUDE.md) |
-| 11 | ✓ | [`packages/browseros-agent/CLA.md`](packages/browseros-agent/CLA.md) |
-| 12 | ✓ | [`packages/browseros-agent/CLAUDE.md`](packages/browseros-agent/CLAUDE.md) |
-| 13 | ✓ | [`packages/browseros-agent/crates/neo-sdk/AGENTS.md`](packages/browseros-agent/crates/neo-sdk/AGENTS.md) |
-| 14 | ✓ | [`packages/browseros-agent/crates/neo-sdk/CLAUDE.md`](packages/browseros-agent/crates/neo-sdk/CLAUDE.md) |
-| 15 | ✓ | [`packages/browseros-agent/crates/neo-sdk/neo-server/docker/AGENTS.md`](packages/browseros-agent/crates/neo-sdk/neo-server/docker/AGENTS.md) |
-| 16 | ✓ | [`packages/browseros-agent/crates/neo-sdk/neo-server/docker/CLAUDE.md`](packages/browseros-agent/crates/neo-sdk/neo-server/docker/CLAUDE.md) |
-| 17 | ✓ | [`packages/browseros-agent/resources/skills/browserclaw/SKILL.md`](packages/browseros-agent/resources/skills/browserclaw/SKILL.md) |
+| 3 | ✓ | [`agent/.agents/skills/ai-sdk/SKILL.md`](agent/.agents/skills/ai-sdk/SKILL.md) |
+| 4 | ✓ | [`agent/.claude/skills/test-ui/SKILL.md`](agent/.claude/skills/test-ui/SKILL.md) |
+| 5 | ✓ | [`agent/AGENTS.md`](agent/AGENTS.md) |
+| 6 | ✓ | [`agent/apps/app/AGENTS.md`](agent/apps/app/AGENTS.md) |
+| 7 | ✓ | [`agent/apps/app/CLAUDE.md`](agent/apps/app/CLAUDE.md) |
+| 8 | ✓ | [`agent/apps/server/AGENTS.md`](agent/apps/server/AGENTS.md) |
+| 9 | ✓ | [`agent/apps/server/CLAUDE.md`](agent/apps/server/CLAUDE.md) |
+| 10 | ✓ | [`agent/CLA.md`](agent/CLA.md) |
+| 11 | ✓ | [`agent/CLAUDE.md`](agent/CLAUDE.md) |
+| 12 | ✓ | [`agent/crates/neo-sdk/AGENTS.md`](agent/crates/neo-sdk/AGENTS.md) |
+| 13 | ✓ | [`agent/crates/neo-sdk/CLAUDE.md`](agent/crates/neo-sdk/CLAUDE.md) |
+| 14 | ✓ | [`agent/crates/neo-sdk/neo-server/docker/AGENTS.md`](agent/crates/neo-sdk/neo-server/docker/AGENTS.md) |
+| 15 | ✓ | [`agent/crates/neo-sdk/neo-server/docker/CLAUDE.md`](agent/crates/neo-sdk/neo-server/docker/CLAUDE.md) |
+| 16 | ✓ | [`agent/resources/skills/browserclaw/SKILL.md`](agent/resources/skills/browserclaw/SKILL.md) |
+| 17 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 18 | ✓ | [`skills/browseros-neo/SKILL.md`](skills/browseros-neo/SKILL.md) |
 | 19 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 20 | → | [`CLA.md`](CLA.md) |
-| 21 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 22 | → | [`packages/browseros-agent/CONTRIBUTING.md`](packages/browseros-agent/CONTRIBUTING.md) |
-| 23 | → | [`packages/browseros/bos_build/README.md`](packages/browseros/bos_build/README.md) |
-| 24 | → | [`packages/browseros/README.md`](packages/browseros/README.md) |
+| 20 | → | [`agent/CONTRIBUTING.md`](agent/CONTRIBUTING.md) |
+| 21 | → | [`CLA.md`](CLA.md) |
+| 22 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 23 | → | [`tools/build/bos_build/README.md`](tools/build/bos_build/README.md) |
+| 24 | → | [`tools/build/README.md`](tools/build/README.md) |
 
 ---
 
