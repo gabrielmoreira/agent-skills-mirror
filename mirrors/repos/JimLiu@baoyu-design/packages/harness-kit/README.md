@@ -213,7 +213,7 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
   view. Clear the previous place on an empty hash.
   A [trusted portal](../../docs/hosting.md#embedding-an-artifact-in-a-portal) can use a site's `/a/<id>` in a plain
-  iframe. Site addresses have no host protocol. See [docs/spec/embed.md](../../docs/spec/embed.md).
+  iframe. It hears which artifact is shown and cannot answer. See [docs/spec/embed.md](../../docs/spec/embed.md).
 - `./legacy` (also exported from `.`): the names from before 0.23, when Open Artifacts was "Open Artifact", that
   installs still use. `adoptLegacyEnv(env)` copies each `OPEN_ARTIFACT_*` variable to its `OPEN_ARTIFACTS_*` name when
   that one is unset (call it first thing in a process's entry; `ensureDaemon` and `createHarness` also read both).

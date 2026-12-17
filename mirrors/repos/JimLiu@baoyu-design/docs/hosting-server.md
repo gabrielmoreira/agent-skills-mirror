@@ -234,6 +234,9 @@ real provider; the callback path is `callbackUrl()` in `packages/host/src/core/a
 | `domain:example.com` | anyone whose verified email is at that domain |
 | `open` | anyone who can sign in with one of your providers |
 
+Docker Compose reads `OA_ACCOUNT_LINKING` from `.env`. The default `email` links a new sign-in only when both
+it and an active account have verified the same address. Use `off` to match only by provider and subject.
+
 People without an account can still open an artifact through a share link as a named guest, up to
 `OA_LINK_MAX_ROLE`.
 

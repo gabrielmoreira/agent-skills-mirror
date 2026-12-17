@@ -116,7 +116,7 @@ prompt: |
   [Step 3 statements for the sections to update, reason, and expected outcome, copied verbatim]
 
   Update the document to reflect the specified changes.
-  Add change history entry.
+  Maintain version or history entries only when required by the project's document conventions.
 ```
 
 ### Step 5: Document Review
@@ -139,10 +139,10 @@ prompt: |
 Invoke document-reviewer with the applicable exact shape:
 
 - Design Doc: `doc_type: DesignDoc`, `target: [path from Step 1]`, `review_context: update`, and `verification_evidence: $CODE_VERIFICATION_OUTPUT`.
-- PRD: `doc_type: PRD` and `target: [path from Step 1]`.
+- PRD: `doc_type: PRD`, `target: [path from Step 1]`, `review_context: update`, and `requirements_verbatim` from the user’s requested changes and clarifications.
 - ADR: `doc_type: ADRBatch`, `targets: [path from Step 1]`, and `review_context: update`.
 
-For each type, review consistency of the changed sections and their dependent statements, governing requirements, and change history.
+Check changed sections and dependent statements against governing requirements and applicable document conventions. For a conflict requiring edits outside the selected PRD, report the affected source and consequence for the user’s decision before expanding the update scope.
 
 **Store output as**: `$STEP_5_OUTPUT`
 
@@ -166,14 +166,14 @@ For each type, review consistency of the changed sections and their dependent st
 
 ### Step 6: Consistency Verification and Final Approval `[Stop: Final approval]`
 
-**For Design Doc only**, invoke design-sync first:
+**For Design Doc only**, invoke design-sync once:
 ```
 subagent_type: design-sync
 description: "Verify consistency"
 prompt: "source_design: [path from Step 1]"
 ```
 
-When conflicts are detected, apply the Review Resolution Gate and follow its bounded verifier handoff and convergence rules, returning selected corrections to Step 4 for the owning document.
+Apply the Review Resolution Gate to conflicts. Use Step 4 for each document with `apply` findings. Once those corrections are complete, return directly to final approval here.
 
 **For every document type**, present the updated document, the review outcome, any resolved declines, and the sync result when one ran. This is the only approval gate in the flow: wait for the user's decision before completing.
 

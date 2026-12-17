@@ -1,6 +1,6 @@
 ---
 name: how
-description: Walk through how a subsystem works — a fast explorer maps the territory, an explainer writes the layered walkthrough. Use for "how does X work", onboarding on unfamiliar code, or before changing a subsystem you cannot yet explain.
+description: "Explain how a subsystem works in one read-only pass, with a layered walkthrough for a senior engineer. Use for \"how does X work\", onboarding, or before changing unfamiliar code."
 aliases: []
 metadata:
   credits:
@@ -14,15 +14,33 @@ metadata:
 
 # How
 
-Explain how a subsystem works, layered so each layer stands alone. Two roles,
-two passes:
+Explain how a subsystem works, layered so each layer stands alone. If the
+scope is ambiguous, state the interpretation you are taking before
+exploring; the user can redirect.
 
-1. **Explore** (read-only, fast): dispatch `oh-my-claudecode:explore` to map
-   the subsystem — entry points, main flows, data shapes, state, external
-   calls, and the files that own each. Explorer returns a map with file:line
-   citations, not prose.
-2. **Explain** (lead): write the walkthrough from the map, reading the cited
-   code yourself where the claim is load-bearing.
+## Workflow
+
+Use the existing role's read-only restrictions and the session's delegation
+permissions. If delegation is unavailable or forbidden, report the delegation
+gap instead of substituting a lead-written answer.
+
+1. **Explain**: dispatch one `oh-my-claudecode:architect` subagent in
+   **explanation mode** -- the existing read-only role from the agent
+   registry, not a second role -- and let it explore and explain in one
+   pass. Give it the user's question, the output shape below, and this
+   brief:
+
+> You are writing an architectural explanation for a senior engineer
+> unfamiliar with this area. Read the code and explore and explain in one
+> pass so they can build a solid mental model and start working
+> confidently. Read-only access: Do not edit files, delegate further, or
+> run state-changing commands. Return the complete explanation in your
+> final response, with `file:line` citations, uncertainty, and any coverage
+> gaps, rather than a search map or design review.
+
+2. Present the subagent's explanation. Light edits for clarity or
+   conversation context are fine. Do not substantially rewrite it.
+   Preserve its citations, uncertainty, and stated coverage gaps.
 
 ## Output shape
 
@@ -36,7 +54,7 @@ two passes:
 
 ## Rules
 
-- Every behavioral claim cites code you or the explorer read this session;
+- Every behavioral claim cites code the explanation subagent read this session;
   an uncited claim is labeled a guess.
 - The walkthrough explains the code as it is, not as it should be; design
   critique belongs to `why` and `review`.

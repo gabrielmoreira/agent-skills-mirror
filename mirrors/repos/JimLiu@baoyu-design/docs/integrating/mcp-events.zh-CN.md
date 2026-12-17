@@ -52,7 +52,8 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 改用 `2026-07-28` 而不是 `initialize`，客户端会失去：没有 `Mcp-Session-Id`，桥就没法转发 MCP sampling，客户端也就不能以这种方式
 给页面当模型来源（[替页面调用模型](sampling.zh-CN.md)）。其余的（工具；客户端在每个请求的 `_meta` 里声明 MCP Apps 时的
-`ShowArtifact`）两边都能用。
+`ShowArtifact`）两边都能用。使用 `2026-07-28` 时，要让多次调用使用[同一个视图](tools.zh-CN.md)，请在每个请求的 `_meta` 里同时带上
+`io.modelcontextprotocol/clientInfo` 和 `io.modelcontextprotocol/clientCapabilities`，包括 `resources/read` 和 `tools/call`。
 
 ### 站点：`OA_MCP_EVENTS`
 

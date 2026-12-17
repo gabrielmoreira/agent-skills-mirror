@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Relay"
+  short_description: "Find GitHub skills for your workflow · 업무별 스킬 추천"
+  default_prompt: "Use $skill-relay to plan an online store."

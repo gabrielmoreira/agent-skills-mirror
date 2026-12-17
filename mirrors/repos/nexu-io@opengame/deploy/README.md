@@ -139,3 +139,29 @@ To deploy OpenMotion as a cloud or team control plane behind a TLS reverse proxy
 3. Generate scoped Streamable HTTP MCP tokens (`om_mcp_*`) in **Settings -> Local Agents -> Runtimes & Cloud Bridge** for remote Agents, or generate bridge tokens (`om_brg_*`) so macOS, Windows, and Linux workstations connect local Agents outbound over SSE.
 
 The [optional API and worker stack](services.md) has its own Compose file and environment examples.
+
+## Scoped trailer recording (optional, requires security approval)
+
+The tracked deployment defaults to `TRAILER_RECORDING_MODE=legacy`. The public
+16m ingress and the render sandbox's egress rules cannot support scoped recording.
+Before enabling it, obtain security approval and complete these steps in the deployment overlay.
+
+1. Expose only POST `/internal/trailer-recording/{claim,read,submit,fail}` on a
+   private HTTPS listener backed by the API. Block this prefix on public catch-all
+   routes, including the tracked API ingress. Use a trusted certificate, no redirects,
+   and preserve Authorization, X-* headers and Content-Length. Never log bearer tokens.
+2. Allow worker-render egress only to that private listener on TCP 443 in addition
+   to the existing rules. Restrict the listener to render workers and permit its
+   controller to reach the API. Verify DNS, TLS and both policy directions.
+   Do not open general internet egress.
+3. Permit at least **256 MiB** on the private submit path at every proxy
+   (three 64 MiB clips plus a 64 MiB cover in one binary request). Size API memory
+   for concurrent uploads. Keep the public limit unchanged.
+4. Map `TRAILER_BROKER_ORIGIN` into the worker-render Deployment as a canonical
+   origin such as `https://trailers.internal.example.com` without a path or trailing
+   slash. Map `TRAILER_RECORDING_MODE` into the API Deployment. The manifests
+   use explicit env entries, so ConfigMap keys alone have no effect.
+   Roll out workers first, then all APIs in `drain` (serve existing scoped requests,
+   enqueue legacy jobs). Verify private connectivity, upload limits and public
+   denial before switching APIs to `scoped`. To roll back, return to `drain`
+   until scoped jobs finish before restoring `legacy` and removing private access.

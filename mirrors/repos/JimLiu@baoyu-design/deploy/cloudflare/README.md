@@ -162,6 +162,7 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_SSE_HEARTBEAT_MS` | How often an idle event stream of a page gets an SSE comment, in ms (default 1000, `0` never). The write is how the object notices a page that left. See [Going quiet](#going-quiet) before you change it. |
 | `OA_APP_ORIGIN`, `OA_CONTENT_ORIGIN` | Must be `https`, except a `localhost` origin. `OA_ALLOW_HTTP` is refused. |
 | `OA_CONTENT_SAME_SITE` | `true` for one zone serving both origins (step 4). Off by default; the person's decision. With it, the site runs no `page` artifacts. |
+| `OA_GROUP_FOLDERS` | A JSON string mapping sign-in groups to [suggested default folders](../../docs/hosting.md#suggesting-default-folders-by-group). |
 | `OA_FRAME_ANCESTORS` | Comma-separated [trusted HTTPS portals](../../docs/hosting.md#embedding-an-artifact-in-a-portal) allowed to frame individual artifacts with existing permissions. Off by default. For signed-in use, keep the portal and app on the same site. |
 | `OA_PAGE_NETWORK` | What a `page` artifact may fetch: `self` (default) its own origin only, `https` any https origin too. Another value is a configuration error naming it. |
 | `OA_PAGE_CDN_ORIGINS` | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN); never fetch from. Unset by default. A path, a wildcard or plain http is a configuration error naming it. |
@@ -432,7 +433,7 @@ Open Artifacts' own limits on this host:
 | One file in a Link push | 16 MiB | 64 MiB |
 | A `/mcp` request body | 32 MiB | 32 MiB |
 | `ArtifactComments wait` | 25 s | 25 s |
-| An archive unpacked inside an artifact's object | 256 MiB, 20000 files | (the type server's caps) |
+| An archive unpacked inside an artifact's object | 256 MiB, 20,000 entries including folders | 65,535 entries including folders, subject to the type server's size limits |
 | A published type's package (`types.import`) | 16 MiB | 100 MiB request; inside, both: 2000 files, 16 MiB a file, 64 MiB unpacked |
 
 - Why lower: the Worker holds a body whole in a 128 MB isolate, and the artifact's object parses it again in its own;

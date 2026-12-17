@@ -87,8 +87,8 @@ node packages/host/src/node/main.ts link-token --revoke <id>
 ```
 
 - `owner-key` works while the host is running. The old key stops working at once.
-- `import` takes an artifact folder or a `.zip` from the Shell's "Download .zip". It belongs to the owner-key user,
-  or to `--owner <email>`; that user is created if it does not exist yet.
+- `import` takes an artifact folder or an [artifact ZIP](#getting-artifacts-onto-the-host). It belongs to the
+  owner-key user or to `--owner <email>`. The host creates that user if needed.
 - `link-token` makes a Link token for a person (created if missing), for setting up a computer without a browser
   approval: see [Set a computer up in advance](#set-a-computer-up-in-advance).
 - Stop the host with Ctrl-C or SIGTERM. It closes its connections and the database, then exits.
@@ -131,8 +131,15 @@ Add AAAA records as well if the server has IPv6.
 A `page` artifact uses one more name per person under the same wildcard: the artifact's content host serves the inner
 shell at `/page/<page token>/`, and the page itself runs on `art-<id>--<opaque>.oa-content.example.net`, read only. The
 opaque part is an HMAC of the signing key over the artifact, the person and the site epoch; it lasts while the person
-keeps access. `docs/hosting.md` ("Page artifacts") has the details; `OA_PAGE_NETWORK` sets what pages may fetch, `OA_PAGE_CDN_ORIGINS` where they may load scripts, stylesheets and fonts from. With
-`OA_CONTENT_SAME_SITE=true` the host runs no pages and refuses to take one. A page that declares `sample` asks a model with
+keeps access. See [Page artifacts](../../docs/hosting.md#page-artifacts) for details. `OA_PAGE_NETWORK` sets what
+pages may fetch. `OA_PAGE_CDN_ORIGINS` sets where they may load scripts, stylesheets and fonts from.
+
+With `OA_CONTENT_SAME_SITE=true` the host runs no Page artifacts or published types. Only site admins see
+**Settings → Types**. It lists the names and IDs of the host's built-in editors, with no management controls.
+Agents can list the types available to them by calling `Artifact {action: "list", scope: "types"}` on the
+[site's MCP server](../../docs/connecting-agents.md#remote-mcp).
+
+A page that declares `sample` asks a model with
 the viewer's own key, which their browser keeps and calls the endpoint with (`OA_SAMPLE`, `OA_SAMPLE_ENDPOINTS`; see
 `docs/hosting.md`, "Pages and editors that ask a model").
 
@@ -290,7 +297,7 @@ made with it is still needed.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `OA_AUTH` | `[{"kind":"owner-key"}]` | A JSON array of sign-in methods; `[]` for none, so people sign in only through plugins; see [Sign-in](#sign-in). |
-| `OA_ACCOUNT_LINKING` | `email` | `email`: a first sign-in whose verified email an existing account has signs in as that account. `off`: only the same provider and subject find an account; see [Accounts and sharing](#accounts-and-sharing). |
+| `OA_ACCOUNT_LINKING` | `email` | `email` links a new identity to an active account when both have verified the same address. `off` matches only by provider and subject. See [Accounts and sharing](#accounts-and-sharing). |
 | `OA_OWNERS` | none | Site admins, as comma-separated emails. They can open and manage every artifact. |
 | `OA_SIGNUP` | `invite` | Who can create an account: `owners-only`, `invite`, `domain:<name>` or `open`. |
 | `OA_LINK_MAX_ROLE` | `editor` | The highest role a share link can give: `editor`, `commenter` or `viewer`. |
@@ -323,6 +330,7 @@ made with it is still needed.
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `OA_MCP_ORIGINS` | none | Comma-separated browser origins, besides the app origin, that can call `/mcp`. |
+| `OA_GROUP_FOLDERS` | none | JSON map of sign-in groups to [suggested library folders](../../docs/hosting.md#suggesting-default-folders-by-group). Only a person's save enables filing. |
 | `OA_FRAME_ANCESTORS` | none | Comma-separated [trusted portal origins](../../docs/hosting.md#embedding-an-artifact-in-a-portal) allowed to frame `/a/<id>` and its content. The visitor keeps their permissions. Use HTTPS and the same site as the app for signed-in access. |
 | `OA_OAUTH_CLIENTS` | none | Pre-registered OAuth clients: `[{"client_id":"…","client_name":"…","redirect_uris":["https://…"]}]`. |
 | `OA_MCP_EVENTS` | off | Feedback as MCP events (Beta): `/mcp` also serves MCP revision `2026-07-28` with the Events extension. `1` offers `poll` and `push`; a comma-separated list offers exactly those of `poll`, `push`, `webhook`. `webhook` (the host POSTs events to URLs clients subscribe) is on only when named. Another word stops the host with a configuration error. |
@@ -386,6 +394,9 @@ the 10 minutes are over), so the same cookie and callback sent again, or two sen
 built-in OIDC and GitHub sign-ins record nothing: their provider's authorization code is single use. `start` and
 `finish` get the sign-in page's language (`language`: `en` or `zh-CN`) for a `{reject}` sentence in it.
 
+**Directory removal.** A session from `auth.signIn` can renew without another directory check.
+Only `auth.authenticate` sessions use `auth.recheck`. See [how a plugin can end sessions and revoke tokens](../../docs/plugins.md#when-someone-leaves-your-directory).
+
 ## Accounts and sharing
 
 The artifact detail response includes `permissions.ask` and `permissions.export` for the caller. Refresh them
@@ -402,9 +413,12 @@ exports check before rendering and again before saving or printing. See [Roles a
 The site admins are the `OA_OWNERS` emails, plus the owner-key user. If `OA_OWNERS` is empty, the first user ever
 created is also an admin.
 
-**Linking by email** (`OA_ACCOUNT_LINKING`). By default (`email`), a sign-in the site has not seen before (a new
-provider and subject) whose verified email an existing account has is linked to that account: one person, several
-ways in. Turn it off (`off`) when your identity provider can give an address to someone else over time (an address
+**Linking by email** (`OA_ACCOUNT_LINKING`). By default (`email`), a new provider and subject can join an account
+only when both sides have verified the same address. A disabled verified account refuses the sign-in without
+binding the new identity. If the existing account has the address unverified, the site checks `OA_SIGNUP`
+before moving the address to a separate new account. The original account keeps its identities, roles and artifacts.
+
+Turn it off (`off`) when your identity provider can give an address to someone else over time (an address
 freed by a deleted account and taken by a new person): then only the same provider and subject find an account, and
 a new identity always makes a new account, even when its address is in use. Addresses stay unique among accounts, so
 the address moves to whoever last signed in proving it: the account that had it keeps everything else, its email is
@@ -413,6 +427,10 @@ email shares and invitations that are still addressed to the email, and admin by
 earlier stays admin until an admin changes it). A share made to an address after someone signed in with it went to
 that account and stays with it. The cost: one person who signs in two ways (or two providers) gets two accounts, and
 the address goes back and forth between them as they sign in.
+
+**Addresses specified by an operator.** `import --owner`, `link-token --user` and the Cloudflare Link token API
+use the verified account for the address and refuse a disabled verified account. If no account has verified the
+address, the site creates one, moving the address from any unverified holder.
 
 The library and Share panel include active inherited grants in the shared flag. Only the detail view returns
 visible sources. The Page people list includes named members, deduplicated across direct grants and folders.
@@ -424,8 +442,11 @@ No invitation URL or membership list is returned by that query.
 Sharing works like this:
 
 1. Each artifact has one owner. The owner and site admins manage its sharing in the Shell's Share panel.
-2. People get a role: `editor`, `commenter` or `viewer`. You can give it to an email, a whole email domain, or an OIDC
-   group, as far as `OA_SHARE_PEOPLE` allows.
+2. People get a role: `editor`, `commenter` or `viewer`. You can give it to an email, a whole email domain, or a
+   sign-in group, as far as `OA_SHARE_PEOPLE` allows. Use the full member id in artifact and folder shares, such as
+   `group:oidc:corp:design` or `group:plugin:teams:design`. Names after the provider may contain colons, slashes
+   and Unicode text. Site sharing managers get their own sign-in groups in `cloud.groups` when group sharing is on.
+   Linked computers and people who cannot manage the share receive no group suggestions.
 3. General access is `restricted`, `link` (a role link), or `public` (anyone can view, if `OA_PUBLIC_ACCESS` allows
    it).
 4. A role link gives at most `OA_LINK_MAX_ROLE`. Signed-in people join through it as themselves; anyone else joins
@@ -450,6 +471,15 @@ before stay in the catalog and in the Share panel, but `sharedRole` (and `folder
 while the kind is off, so they give no role, on a folder or on anything in it; turning the kind back on makes them count again. The discovery document and `link.hello`'s `capabilities` list only the kinds that are
 on.
 
+### Member sessions
+
+From **Settings → Member sessions** on the site home page, admins can sign out a member. They cannot target
+themselves or another admin. [Look up the account](../../docs/hosting.md#member-sessions) by full email or user ID
+with `POST /api/open-artifacts.admin.users.lookup`. Confirm the ID and send it as `userId` to
+`POST /api/open-artifacts.admin.sessions.revoke`. The host ends all browser sessions and revokes Link and MCP tokens.
+The audit entry `user.sessions_ended` records the admin's ID in `actorId` and the member's ID and both counts in
+`detail` as `{user, sessions, tokens}`. This leaves the account active and roles on open pages unchanged.
+
 ## Library folders
 
 A person sorts their library into folders on the home page (the library page), and shares a folder like an artifact
@@ -458,6 +488,11 @@ A person sorts their library into folders on the home page (the library page), a
 artifact's `grants`, `links` and link members, so no query over those changes), and `folder_pins` (per person).
 Migration 15 adds `folders.home_artifact` (the folder's home page) and `folders.link_key` (the id a linked computer
 knows the folder by, unique per owner).
+
+Migration 19 adds `default_folders`, one choice per user. The home page sends `useDefaultFolder=1` to
+`artifacts.import` for top-level uploads, as does a linked computer with sharing permission to `link.import`
+when publishing a single artifact for the first time. With MCP, omit `library_folder` to use this choice.
+New artifacts inherit current folder access. A refusal to file leaves the artifact at the top level.
 
 Renaming an artifact from a folder or the home page uses the same editor store as a rename in the artifact.
 Owners and editors can rename. A locked document refuses the change (HTTP 423) until its owner unlocks it.
@@ -471,6 +506,9 @@ token; every write from the app origin only):
 
 | Route | Does | Who |
 | --- | --- | --- |
+| `GET artifacts?folder=<id>` | [Filter the list](../../docs/hosting.md#listing-a-folder-in-a-portal) to visible works in a folder and all descendants. Missing or invisible folders give 404. An empty, malformed or repeated ID or a request with `trashed=1` gives 400. | signed in, any role on the folder |
+| `GET folders.default` | Personal `{ folderId, unavailable, suggestedFolderIds }`. A saved top level suppresses suggestions. An inaccessible saved folder returns a null ID and `unavailable: true`. | signed in |
+| `POST folders.default` `{ folderId }` | Save a personal choice. Use `null` for the top level. Returns the same shape as GET. | signed in, can add to the target |
 | `GET folders` | `{ folders, limits }`: their own folders, the folders shared with them (or whose link they opened), and the folders inside those. A `FolderView` has `role`, `owner` (when it is someone else's), `shared`, `can`, `home` (the home page's artifact id, or `null`) and `description` (when set). | signed in |
 | `POST folders.create` `{ name, parentId? }` | 201 `{ folder }`. In someone else's folder, the folder is made in the owner's tree. | the owner; an editor of the parent |
 | `POST folders.update` `{ id, name?, pinned?, description?, home?, etag? }` | Rename; pin is each person's own; `description` (plain text, at most 2,000 code points, empty clears it; 400 `folder_description_invalid`); `home` (an artifact directly in the folder, outside the trash, that the asker can open, or `null`; 400 `folder_home_invalid`). The home is cleared when its artifact is moved out, trashed or deleted. | rename, description, home: the owner; pin: anyone with a role |
@@ -480,7 +518,7 @@ token; every write from the app origin only):
 | `POST folder.share` `{ id, access?, members?, links?, reset?, guests? }` | Changes it, checked whole before any of it is applied (`access` is `restricted` or `link`; `guests` is `{<id>: null}` and only removes, a role is 400 and an unknown id 404; no `settings` or `lan`). Answers the new `FolderShareView`. | the owner, or a site admin, signed in as a person (an agent's session is refused) |
 
 A person with no role on a folder gets 404 `not_found` on every folder route, as for a folder that is not there. Every
-write sends `folders/changed` on the signed-in people's event streams, and `access-changed` for each artifact whose
+change to a folder sends `folders/changed` on the signed-in people's event streams, and `access-changed` for each artifact whose
 access it changed; the open pages of all of them, however many, are re-checked with one `refreshAccessMany` call
 (Node's rooms re-check only artifacts with a page open; Cloudflare's hub queues the live rooms). `artifacts`' `ArtifactView.folderId` is the artifact's folder only when the asker
 has a role on that folder, else `null`.
@@ -514,10 +552,10 @@ has a role on that folder, else `null`.
   skipped without an error). `link.folders.stop` makes the folder restricted (no shares,
   links off) and forgets the keys of it and its subfolders. `link.folder.share` reads and changes the sharing of the
   caller's own folders as `folder.share` does.
-- **Plugins.** The guards `folder.share` and `folder.move` (with `via`: `site` or `link`) and `folder.publish` (a linked
+- **Plugins.** The guards `folder.share` and `folder.move` (`via` is `site` or `link`, also `mcp` for a default move) and `folder.publish` (a linked
   computer's `link.folders`) ([Plugins](../../docs/plugins.md#guarded-actions)). A folder's sharing sends no
   `share.changed` or `share.invited` event; the audit log has `folder.create`, `folder.rename`, `folder.update`,
-  `folder.delete`, `folder.share`, `folder.join`, `folder.move`, `link.folders` and `link.folders.stop`.
+  `folder.default`, `folder.delete`, `folder.share`, `folder.join`, `folder.move`, `link.folders` and `link.folders.stop`.
 - Cloudflare registers the same routes (`packages/host-cloudflare`).
 
 ## Getting artifacts onto the host
@@ -531,6 +569,10 @@ There are four ways to get an artifact onto the host:
   home page's Upload button (or dropping a `.zip` on the page) uses it.
 - **Link a computer's daemon and publish** (next section).
 - **Create one over remote MCP.**
+
+For both import and upload, the ZIP must have one top-level folder. The host checks and skips zero-byte
+folder entries, which count toward the entry limit. It creates directories only as it writes files. Files
+must have Unix regular-file attributes and paths allowed by the artifact exporter.
 
 ## Linking a computer's daemon
 
@@ -553,6 +595,8 @@ After `publish`:
 - If your change and the host's change collide, the host's version wins. Your version is kept under
   `_agent/conflicts/` in the folder.
 - The `doc/` and `sheet/` folders become a read-only mirror of the host.
+- If a local file cannot be replaced, the daemon backs off for that artifact. The next attempt checks both the
+  working copy and the latest host manifest. See [how to check sync status](../../docs/connecting-agents.md#check-that-a-change-on-your-computer-reached-the-site).
 - `unpublish` takes the artifact off the host, and the folder is local only again.
 
 An agent on that computer keeps using its local tools on the working copy.

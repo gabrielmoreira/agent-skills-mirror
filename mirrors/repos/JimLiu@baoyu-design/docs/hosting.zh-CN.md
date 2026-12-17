@@ -54,6 +54,7 @@ Open Artifacts 在你自己的电脑上生成作品：幻灯片、文档、表�
 - **取消发布**把站点上那份移到站点的回收站。你电脑上的文件夹保留，并带上站点上的最新改动。回收站保留
   `OA_TRASH_DAYS` 天（默认 30 天；`0` 表示一直保留，直到所有者永久删除），首页的**设置 → 回收站**会写明保留多久。首页顶上的
   **上传**（或者把 `.zip` 拖到首页上）接收不超过站点上限的 `.zip`（Node 上 100 MiB，Cloudflare 上 32 MiB），更大的文件在发送前就会被拒绝。
+  重新打包导出的作品时，保留作品文件夹作为 ZIP 里唯一的顶层目录。站点会跳过零字节的目录条目，只创建存放文件所需的目录。
   在有权添加作品的[作品库文件夹](library.zh-CN.md#在站点上的文件夹)里上传，作品会放进该文件夹。移动会改变访问范围时，站点会先请你确认。作品所有者也可以在标题菜单里选**移到回收站**。
 - 首页就是[作品库页面](library.zh-CN.md)，标题是站点的名字（插件给的品牌名，没有就是“Open Artifacts”），上传旁边是你的账号（没登录时是
   **登录**），站点的链接在窗口底部。它的**作品**标签以卡片（或列表：**网格视图** / **列表视图**）列出你的作品和别人分享给你的作品。搜索按钮按标题找作品，
@@ -130,6 +131,16 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
 具体怎么设置见各篇指南：[内网](hosting-lan.zh-CN.md#只有一个域名)、[服务器](hosting-server.zh-CN.md#只有一个域名)、
 [Cloudflare](hosting-cloudflare.zh-CN.md#只有一个域名)。
 
+站点管理员可以在**设置 → 类型**查看本站能打开的内置类型。这个只读列表显示每种类型的名称和 ID，
+即使站点还没有作品也能查看。其他成员在这个模式下看不到「类型」。
+
+这个模式对所有人停用[页面类作品](#页面类作品)和[发布的类型](#发布的类型)，管理员也一样。设置
+`OA_TYPES_PUBLISH=admins` 或通过 `OA_FRAME_ANCESTORS` [允许门户嵌入作品](#在门户中嵌入作品)都不会解除限制。
+
+要查 Agent 能在本站使用哪些内置类型，让它通过[站点远程 MCP](connecting-agents.zh-CN.md#远程-mcp) 调用
+`Artifact {action: "list", scope: "types"}`。要运行页面类作品或发布的类型，请让内容源和应用源使用不同的
+可注册域名，并取消设置 `OA_CONTENT_SAME_SITE`。需要登录后在门户中查看作品时，门户和应用仍应同站。
+
 ### 它削弱了什么，站点做了什么
 
 两个源分属两个站点时，浏览器知道的每一条路都把作品页面（人或 Agent 写的 HTML）和应用隔开。放在同一个站点上，浏览器就把
@@ -200,7 +211,7 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
 OA_FRAME_ANCESTORS=https://portal.example.com
 ```
 
-**信任范围是整个源。** 名单里每个源下的所有页面都能嵌入访问者有权打开的任意作品。如果门户允许用户自行发布网页，
+**信任范围是整个源。** 名单里每个源下的所有页面都能嵌入访问者有权打开的任意作品，也会得知框架里作品的 id、标题和类型。如果门户允许用户自行发布网页，
 请给嵌入功能使用单独的可信源。访问者保留原有角色。编辑者仍能编辑，评论者仍能评论，所有者仍能分享或删除。
 这个设置不会授予作品访问权。
 
@@ -218,10 +229,41 @@ OA_FRAME_ANCESTORS=https://portal.example.com
 - 让门户和应用像例子里那样**同站**。即使已经在顶层窗口登录，浏览器也不会在跨站 iframe 请求里带上
   `SameSite=Lax` 会话 Cookie。作品内容继续用独立域名。`OA_CONTENT_SAME_SITE` 与门户嵌入无关。
 - 只有单件作品页面和所需内容能这样加载。作品库、文件夹、登录、通过分享链接加入、OAuth 授权和电脑批准仍在框架外打开。
-  门户不会收到 Shell 消息，也不会获得 API 权限。[本机嵌入协议](integrating/embedding.zh-CN.md)使用本机视图地址。
+  作品库和登录的入口会打开新标签页，iframe 设了 `sandbox` 时要加 `allow-popups allow-popups-to-escape-sandbox`。框架里没有关闭按钮。
+  门户不会获得 API 权限，也不能控制页面。[本机嵌入协议](integrating/embedding.zh-CN.md)使用本机视图地址。
 - 即使响应是 200，框架也可能空白。用浏览器检查应用页和编辑器两层的 `frame-ancestors`。所有外层页面的源都要获准。
   反向代理额外加的限制也可能拦截嵌入。站点给老浏览器保留 `X-Frame-Options: DENY`，执行 `frame-ancestors` 的
   浏览器以这条指令为准。
+
+### 跟上框架里的作品
+
+**切换作品**会在框架内换成另一件作品。页面会告诉门户当前是哪一件，门户自己的标题和地址就能跟着变。每次加载作品
+（包括浏览器后退和前进）都发一次 `shell_hello`，标题改了再发一次。消息只发给名单里正在嵌入它的那个源。
+
+```js
+const frame = document.querySelector('iframe');
+addEventListener('message', (event) => {
+  if (event.source !== frame.contentWindow || event.origin !== 'https://artifacts.example.com') return;
+  if (event.data?.openArtifacts !== 'shell_hello') return;
+  const { id, title, type, artifact } = event.data; // artifact：作品在站点上的地址
+  document.title = title;
+  history.replaceState(history.state, '', '/boards/' + id); // 门户自己给它的地址
+});
+```
+
+切换时浏览器历史里已经多了一步，所以用 `replaceState`。不要重设 iframe 的 `src`，否则作品会加载两次。
+站点不接收门户发来的消息，发 `host_hello` 不起作用。
+
+### 在门户中列出一个文件夹
+
+如果集成方已经能以登录访客的身份调用作品库 API，可请求
+`GET /api/open-artifacts.artifacts?folder=fld_0123456789`。把示例 ID 换成文件夹地址 `/f/<id>` 里的 ID。
+返回的 `artifacts` 数组只包含访客在这个文件夹和各级子文件夹中能打开的作品。空文件夹返回空数组。
+省略 `folder` 时仍返回常规列表。
+
+文件夹不存在或无权访问都返回 404。ID 为空、格式错误、重复传入或与 `trashed=1` 同用时返回 400。
+门户应提示错误，避免去掉筛选参数后重试。筛选只缩小本次返回的范围，既不授予权限，也不限制访客的其他请求。
+嵌入白名单不会允许跨源读取 API。无法调用 API 的门户可以在新标签页打开 `/f/<id>?list`。
 
 ## 页面类作品
 
@@ -285,9 +327,10 @@ OA_FRAME_ANCESTORS=https://portal.example.com
 运行页面的 **Node** 站点也会保存人们发布给它的类型（`open-artifacts types publish`，见
 [发布到网站](custom-types.zh-CN.md#发布到网站)），并运行用它们做的作品。
 
-- **`OA_TYPES_PUBLISH`**：谁可以发布类型。`admins`（默认：站点管理员）、`members`（任何有账号的人）或 `off`（谁都不行；
-  已经发布的照常运行）。只有一个域名（`OA_CONTENT_SAME_SITE=true`）时它总是 `off`，因为这样的站点不运行页面。启动输出里的
-  `types:` 一行写明当前生效的设置和保存位置。
+- **`OA_TYPES_PUBLISH`** 控制谁能发布类型包。可选 `admins`（默认，站点管理员）、`members`（任何有账号的人）
+  或 `off`（谁都不行）。在支持页面的站点上，即使设为 `off`，已发布的类型也照常运行，成员仍能创建页面类作品。
+  Node 启动时会在 `types:` 一行写明生效的设置和保存位置。[只有一个域名](#只有一个域名)时，这项设置始终为 `off`，
+  Node 会输出 `pages: off`，省略 `types:` 一行。
 - **保存在哪里**：`<OA_DATA_DIR>/types/<uid>/<version>/`，里面是发布时的包（`package.oatype`）和解开的文件（`files/`，
   普通的 `0644` 文件）；每个类型只留一个版本，新版本会替换旧版本的文件夹。类型目录（id、uid、版本、发布者、可见性、sha256）
   在站点数据库的 `types` 表里。备份时和数据文件夹的其他内容一起备份。
@@ -309,8 +352,7 @@ OA_FRAME_ANCESTORS=https://portal.example.com
 - **站点上的 agent**：站点的 MCP 在内置类型旁边列出这个人能列出的已发布类型，标明出自发布者（`third_party_notice`），
   并能用它们做作品；已下架的类型不能再做新作品，MCP 的工具都不能发布、修改或取消发布类型。
 - Cloudflare 站点也保存发布的类型，存在 D1 里，每个包最多 16 MiB（见 [Cloudflare 上发布的类型](hosting-cloudflare.zh-CN.md#发布的类型)）。
-  站点运行页面时（不是 `OA_CONTENT_SAME_SITE`），它也有类型页面、设置 → 类型和站点 MCP 里的已发布类型；在那里下载时，包从 D1
-  以流的方式发出。
+  站点运行页面时，已发布的类型各有自己的页面，也会出现在设置和站点 MCP 里。下载时，包从 D1 以流的方式发出。
 
 ## 角色和分享
 
@@ -328,6 +370,10 @@ Agent 读到的带标注评论是什么样，见[连接电脑和 Agent](connecti
   而且要在提供这项能力的站点上批准过那台电脑才行（批准页会写明这台电脑可以更改分享）。之前关联的电脑要重新连接才有这项权限。
   站点的 MCP 工具不能更改分享。
 - 每个人有一个角色：**编辑者**、**评论者**或**查看者**。角色可以给一个邮箱、整个邮箱域名，或一个登录方提供的群组。
+  用作品或文件夹的分享 API 时，在 `members` 里给 `group:` 加上完整的群组标识，例如
+  `{"group:oidc:corp:design":"viewer"}` 或 `{"group:plugin:teams:design":"editor"}`。其他登录方的同名群组不会获得权限。
+  管理分享的人也可以在分享面板选择自己所属的组。群组名称和登录方分开显示。组名可包含斜杠、冒号和中文，
+  例如 `group:oidc:corp:/design` 和 `group:plugin:teams:role:设计`。
 - **能点名分享给谁**（`OA_SHARE_PEOPLE`，默认 `email,domain,group`）：作品能按名字分享给哪几类人，用逗号分隔，取值
   `email`（一个人，按邮箱或按他在这个站点上的账号）、`domain`（邮箱已验证、属于某个域名的所有人）、`group`（登录方提供的群组）。
   留空或写 `none`：谁也不能点名，只能用链接和公开访问分享。账号来自公共登录方（Google、GitHub）的站点应该设
@@ -357,10 +403,44 @@ Agent 读到的带标注评论是什么样，见[连接电脑和 Agent](connecti
 - **只有一种登录方式时直接跳过去。** 站点恰好只有一种登录方式、并且它要把人送到别处（一个 OIDC 或 GitHub 提供方，或者一个插件的
   按钮）时，登录页直接跳到那里，登录完回到这人原本要去的地方。`/auth/sign-in?choose=1` 仍然显示登录页。登录失败时落在登录页上，
   写明原因并给一个“再试一次”按钮，不会再自动跳一轮。
-- **按邮箱关联账号**（`OA_ACCOUNT_LINKING`）。默认（`email`）时，一个新身份第一次登录，如果它验证过的邮箱已经属于某个账号，
-  就并入那个账号。设成 `off` 后，只有同一个提供方加同一个 subject 才能找到账号，新身份总是建新账号：如果你的身份提供方以后可能把
-  一个邮箱交给另一个人（已删除账号的邮箱被重新使用），就用它。这时邮箱属于最近一次证明它的人，从原来持有它的账号移过来（记入审计
-  日志）；仍然按这个邮箱发出的分享、邀请，以及 `OA_OWNERS` 给的管理员身份都跟着邮箱走（已经成为管理员的账号仍是管理员，直到管理员改掉）。代价是：同一个人用两种方式登录会得到两个账号。
+- **按邮箱关联账号**（`OA_ACCOUNT_LINKING`）。默认（`email`）时，只有新身份和已有账号都验证过同一个邮箱，且账号未被禁用，
+  站点才会关联两者。若只有新身份验证过该邮箱，站点先检查 `OA_SIGNUP`。允许注册时，站点会把邮箱移到独立的新账号，
+  并记录 `user.email_moved`。原账号保留自己的登录方式、角色和作品。若已验证该邮箱的账号被禁用，站点会拒绝这次
+  按邮箱登录的请求，也不会绑定新身份。
+  如果登录服务可能把邮箱重新分配给其他人，可以设为 `off`。此时只按提供方和 subject 查找账号，同一个人用两种方式登录会得到两个账号。
+  邮箱归最近一次验证它的人，仍按邮箱发出的分享、邀请和 `OA_OWNERS` 授予的管理员身份都跟着邮箱走。
+  切换设置会保留已有的身份关联和已授予的管理员权限。
+
+### 按群组推荐默认文件夹
+
+把文件夹分享给登录群组，角色选**编辑者**。从地址中复制文件夹 ID，给站点设置 JSON 格式的
+`OA_GROUP_FOLDERS`。下面的配置分别给两个组推荐文件夹。
+
+```sh
+OA_GROUP_FOLDERS='{"plugin:teams:design":"fld_0123456789","oidc:corp:/sales":"fld_9876543210"}'
+```
+
+键是登录时保存的群组标识，省去分享 API 成员 ID 开头的 `group:`。站点须允许群组分享，文件夹或其上级有对这个组的有效授权，
+本人也有权向其中添加作品。映射本身不授予权限。只匹配一个文件夹时，**设置 → 默认文件夹**会预选它，匹配多个时由本人选择。
+只有本人保存后才影响[新作品](library.zh-CN.md#在站点上的文件夹)。要停用，选择**作品库顶层**并保存。
+修改映射不会影响已保存的设置或已有作品。
+
+### 成员会话
+
+站点管理员可以让普通成员在所有设备上退出登录。在站点首页打开**设置 → 成员会话**，输入完整邮箱地址或用户 ID。
+核对姓名、邮箱（如有）和用户 ID 后再确认。管理员不能对自己或其他管理员执行这项操作。
+
+站点会结束该账号的全部浏览器会话，撤销其 Link 和 MCP 令牌，并分别显示数量。账号仍然有效，符合登录条件的成员可以再次登录。
+结束会话不会改变成员在已打开作品中的角色。
+
+如果只从外部目录移除用户，`auth.signIn` 创建的会话仍可续期。参见[插件如何处理目录通知、新登录和已打开的页面](plugins.zh-CN.md#从外部目录移除用户)。
+
+已登录的站点管理员也可以通过 API 完成这两步。
+
+| 请求 | JSON 请求体 | 结果 |
+| --- | --- | --- |
+| `POST /api/open-artifacts.admin.users.lookup` | `{"user":"alex@example.com"}`，也可以在 `user` 中传入完整用户 ID | 精确匹配后返回 `{id, name, email, emailVerified}`。邮箱可以是 `null`。 |
+| `POST /api/open-artifacts.admin.sessions.revoke` | `{"userId":"usr_…"}`，只接受核对过的用户 ID，不能用邮箱 | 返回 `{sessions, tokens}`，并写入 `user.sessions_ended` 审计记录。 |
 
 ## 客户端看到的你的站点
 

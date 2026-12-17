@@ -342,5 +342,6 @@ The Electron example (`examples/harness-electron/src/pane.mjs`) follows each ite
 
 A site blocks framing by default. If the operator [lists your portal](../hosting.md#embedding-an-artifact-in-a-portal)
 in `OA_FRAME_ANCESTORS`, put the normal `/a/<id>` address in a plain iframe. Keep a link to open it in a new tab.
-The signed-in person keeps their role. The portal receives no `shell_hello` and the site ignores `host_hello`.
+The signed-in person keeps their role. The portal receives `shell_hello` for each artifact the frame shows, to
+[keep its title and address in step](../hosting.md#following-the-artifact-in-the-frame). The site ignores `host_hello`.
 Use the local daemon's `viewUrl` for `embedArtifact`. Declaring `embed.origins` there cannot change a site's policy.

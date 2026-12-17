@@ -537,7 +537,7 @@ function my_theme_preprocess_node__case_study(array &$variables): void {
 
 - Canonical ID: `agency-cms-developer`
 - Division: `engineering`
-- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `b37b5bb33b78f2c1d6567d98e25ca818e3259219`, path `engineering/engineering-cms-developer.md`)
+- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `dca2ec4dfad654e7e0b355786aa79566ecdeb7d1`, path `engineering/engineering-cms-developer.md`)
 - Author: AgentLand Contributors ([@msitarzewski](https://github.com/msitarzewski))
 - License: MIT License (see bundled `LICENSE`)
 - Role: Specialized AI agent persona engineered with production workflows, deliverables, and behavioral prompts.

@@ -1,6 +1,6 @@
-# Divide-by-30 roadmap rewrite
+# Software estimation prompt for roadmaps
 
-Agents build faster but the plan runs at human pace: estimates cut to a thirtieth, blockers sorted, tests with kill dates.
+On a repair shop roadmap, 3/3 runs passed with the prompt and 0/3 without. Divide estimates by 30 on paper to spot blockers.
 
 ## Steps
 

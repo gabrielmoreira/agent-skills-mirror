@@ -44,6 +44,16 @@ OpenMotion 是一个**由 AI Agent 驱动的全栈视频创作工作台**，也�
 - 🧩 OpenMotion 首次定义了 **Motion.md**，用 Markdown 记录镜头顺序、时长和转场。品牌宣传片的拆解可以随工程一起分享。
 - 🎛️ **图片、视频、音乐和语音。** 用 GPT Image 2.6 生成画面、Seedance 2.5 补镜头、Suno 配乐，再用 Eleven v4 生成旁白。[查看模型与接入方式](#model-wall)
 
+<a id="cloud-app"></a>
+
+### ☁️ 立即在线使用 OpenDesign 云端版（推荐）
+
+无需在本地安装 Node.js、FFmpeg 或配置 API Key，直接打开 **[OpenDesign 云端版](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_zh)**，在浏览器里一站式体验 **Super Agent**（Motion 动效、游戏、设计、图片、视频与音频创作）。
+
+**[立即打开 OpenDesign 云端版 →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_zh)**
+
+---
+
 <a id="desktop-app"></a>
 
 ### 下载桌面客户端（macOS / Windows）

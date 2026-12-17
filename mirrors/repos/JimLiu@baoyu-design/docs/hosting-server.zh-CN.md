@@ -221,6 +221,9 @@ OA_AUTH=[{"kind":"owner-key"},{"kind":"github","clientId":"Iv1.abc","clientSecre
 | `domain:example.com` | 已验证邮箱在这个域名下的任何人 |
 | `open` | 能用你的任一登录方式登录的任何人 |
 
+Docker Compose 从 `.env` 读取 `OA_ACCOUNT_LINKING`。默认值为 `email`，只有新身份和未被禁用的账号都验证过同一个
+邮箱时才会关联。设为 `off` 后只按提供方和 subject 匹配。
+
 没有账号的人，仍然可以通过分享链接以具名访客身份打开作品，角色最高到 `OA_LINK_MAX_ROLE`。
 
 ## 在 AWS 上用 CloudFormation

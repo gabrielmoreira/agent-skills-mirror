@@ -161,6 +161,8 @@ if cmd == "record":
     for i, name in enumerate(args):
         if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
             print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
+        if name == "--date" and (i + 1 == len(args) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args[i + 1])):
+            print("review-findings record: --date needs YYYY-MM-DD", file=sys.stderr); sys.exit(2)
     reports = [a for i, a in enumerate(args) if i not in flagged and not a.startswith("--")]
     if not reports:
         print("review-findings record: needs at least one report file", file=sys.stderr); sys.exit(2)
@@ -219,6 +221,8 @@ elif cmd == "list":
     for name in args[::2]:
         if name not in ("--status", "--file", "--severity", "--limit"):
             print(f"review-findings list: unknown option '{name}'", file=sys.stderr); sys.exit(2)
+    if len(args) % 2:
+        print(f"review-findings list: {args[-1]} needs a value", file=sys.stderr); sys.exit(2)
     rows = load()
     st, fl, sv = opt("--status"), opt("--file"), opt("--severity")
     if st and st not in ("accepted", "rejected", "superseded", "undecided"):
@@ -245,7 +249,7 @@ elif cmd == "list":
     print(f"\n{undecided} finding(s) still undecided — `review-findings.sh set <id> <accepted|rejected|superseded>`")
 
 elif cmd == "set":
-    if len(args) < 2:
+    if len(args) < 2 or not args[0]:
         print("review-findings set: needs <id-prefix> <status> [note]", file=sys.stderr); sys.exit(2)
     prefix, status = args[0], args[1]
     note = " ".join(args[2:])

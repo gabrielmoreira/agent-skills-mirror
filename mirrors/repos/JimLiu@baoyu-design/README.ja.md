@@ -149,8 +149,10 @@ DeepSeek Harness では、新しいバージョンが提供されたら、Open A
 [plugins/README.md](plugins/README.md) に書かれています。
 
 [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) を表示できるアプリでは、エージェントは
-`ShowArtifact` ツールも使えます。このツールは Artifact のライブなページを会話の中に表示し、チャットを離れずに編集やコメントをしたり、
-全画面にしたり、ブラウザで開いたり、コメントをエージェントに送ったりできます。MCP Apps を表示しないアプリには、このツールは表示されません。Codex はこのカードに https のページしか表示しないため、Codex ではカードに「Open in browser」ボタンとページのアドレスが表示されます。
+`ShowArtifact` ツールも使えます。[Codex](plugins/codex/README.md#the-card-in-the-conversation) と
+[GitHub Copilot](plugins/copilot/README.md#github-copilot-desktop-app) のデスクトップアプリでは、読み取り専用のプレビューで
+スライドをめくったり、棒グラフの値を確認したりできます。編集やコメントには **Open in browser** を選びます。
+ほかのアプリでローカルページの埋め込みが許可されている場合は、チャット内で直接編集やコメント、全画面表示ができます。
 
 ### 2. ほかのエージェント向けの skill として使う
 

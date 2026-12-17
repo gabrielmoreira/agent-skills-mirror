@@ -43,9 +43,9 @@ npm --prefix "$AAS_SOURCE" ci --omit=dev --ignore-scripts
 
 For a complete setup through your first skill selection and installation preview, follow [Codex setup](codex-cli-skills.md) or [Claude Code setup](claude-code-skills.md).
 
-In release 22.4.0, `node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` prepares a direct-installer dry run from the agent-selected IDs. It does not execute installation or choose skills; destination names must satisfy the installer's filename restrictions. See [the manifest handoff](aas-core.md#use-the-reviewed-selection).
+In release 22.5.0, `node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview --manifest <file> --destination <skill-directory>` prepares a direct-installer dry run from the agent-selected IDs. It does not execute installation or choose skills; destination names must satisfy the installer's filename restrictions. See [the manifest handoff](aas-core.md#use-the-reviewed-selection).
 
-AAS Core is the primary product path. Codex or Claude inspects your project, searches and reads the complete catalog through the local read-only AAS MCP, chooses the exact skill IDs, and uses `compose_stack` to propose an `aas-stack.json`. You review those IDs before using the `aas` CLI to validate the manifest and preview a plan.
+For a local AAS Core setup, Codex or Claude inspects your project, searches and reads the complete catalog through the local read-only AAS MCP, chooses the exact skill IDs, and uses `compose_stack` to propose an `aas-stack.json`. You review those IDs before using the `aas` CLI to validate the manifest and preview a plan.
 
 ```text
 project -> agent -> full local catalog -> agent selection -> compose_stack -> aas-stack.json
@@ -83,20 +83,23 @@ If you prefer a packaged install for **Claude Code**, **Codex**, or another Agen
 Install [GitHub CLI](https://cli.github.com/) and sign in with `gh auth login`. Use a version with `gh skill install` available. These commands preview and install the `brainstorming` skill for Codex:
 
 ```sh
-gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.4.0
-gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.4.0
+gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v22.5.0
+gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v22.5.0
 ```
 
 Use the exact path to the skill's `SKILL.md` on GitHub. Review its instructions and supporting files before activating it. Change `--agent` to your host, such as `claude-code`, `cursor`, or `gemini-cli`. Run `gh skill install --help` for the complete list. Use `--scope project` from your project for a project-level install, or `--dir <directory>` for a custom path. With Antigravity, start with a small selection to avoid context overload.
 
-If GitHub shows the skill at the selected tag but `gh skill` reports that the directory is missing, use the skill name with the same tag. Some GitHub CLI versions look up exact paths through the [repository contents API](https://docs.github.com/en/rest/repos/contents#get-repository-content), which returns up to 1,000 entries per directory. The AAS `skills/` directory exceeds that limit.
+#### If GitHub CLI cannot find a skill
+
+A skill can exist at the selected tag even when an exact path reports a missing directory. The [repository contents API](https://docs.github.com/en/rest/repos/contents#get-repository-content) lists at most 1,000 entries per directory. Searching by name can also fail with “repository tree … is too large for full discovery”.
+
+Open the exact selected tag under [GitHub Releases](https://github.com/sickn33/agentic-awesome-skills/releases), download **Source code (zip)**, and open its extracted root. Review the entire `skills/little-canary` folder, including `SKILL.md` and the license. With a GitHub CLI that supports `--from-local`, stage a copy in a new directory outside your agent’s skill folders:
 
 ```sh
-gh skill preview sickn33/agentic-awesome-skills little-canary@v22.1.0
-gh skill install sickn33/agentic-awesome-skills little-canary --agent codex --scope user --pin v22.4.0
+gh skill install ./skills/little-canary little-canary --from-local --dir ../aas-review
 ```
 
-If the name matches multiple skills, use the [release checkout](#download-the-repository-or-update-a-git-clone) and copy the exact reviewed directory.
+For another skill, substitute its folder path and the `name` in its frontmatter. Inspect the staged files before copying the reviewed skill folder to your agent. GitHub CLI records the local source path in the installed frontmatter. This copy has no remote release pin. Repeat the local steps with a fresh release and staging directory to update it.
 
 #### Update a skill or switch from npm
 
@@ -127,7 +130,7 @@ Review the changes before copying updated skill folders into your agent's direct
 For filtered, multi-skill installs, [prepare the GitHub release checkout](#prepare-the-github-release-checkout) and run the installer:
 
 ```bash
-node "$AAS_SOURCE/tools/bin/install.js" --tag v22.4.0 --codex --skills brainstorming --dry-run
+node "$AAS_SOURCE/tools/bin/install.js" --tag v22.5.0 --codex --skills brainstorming --dry-run
 ```
 
 Keep `AAS_SOURCE` set in the terminal when using other installer examples. Compare the tag and commit with the corresponding GitHub Release. The installer fetches the Git tag directly, so review the selected files and destination before repeating the command without `--dry-run`.
@@ -156,12 +159,12 @@ If `skills.aas-update-lock` remains, first confirm no installer is running. Copy
 
 Find the bundle that matches your role (see [bundles.md](bundles.md)):
 
-| Persona               | Bundle Name    | What's Inside?                                    |
-| :-------------------- | :------------- | :------------------------------------------------ |
-| **Web Developer**     | `Web Wizard`   | React Patterns, Tailwind mastery, Frontend Design |
-| **Security Engineer** | `Hacker Pack`  | OWASP, Metasploit, Pentest Methodology            |
-| **Manager / PM**      | `Product Pack` | Brainstorming, Planning, SEO, Strategy            |
-| **Everything**        | `Essentials`   | Clean Code, Planning, Validation (The Basics)     |
+| Role | Bundle | Example tasks |
+| --- | --- | --- |
+| Web developer | `AAS Web App Builder` | Design a frontend, improve accessibility and review React patterns |
+| Application developer | `AAS Secure App Builder` | Review API security and authentication |
+| Product manager | `AAS AI Product & Evaluation Ops` | Plan experiments and measure product outcomes |
+| General development | `Essentials` | Plan work, debug issues and run checks |
 
 ---
 
@@ -186,17 +189,17 @@ Once installed, just talk to your AI naturally.
 
 ### Example 1: Planning a Feature (**Essentials**)
 
-> "Use **@brainstorming** to help me design a new login flow."
+> "Use **@concise-planning** to plan a new login flow."
 
-**What happens:** The AI loads the brainstorming skill, asks you structured questions, and produces a professional spec.
+**What happens:** The agent turns the request into a short, actionable plan.
 
-### Example 2: Checking Your Code (**Web Wizard**)
+### Example 2: Checking Your Code (**Essentials**)
 
 > "Run **@lint-and-validate** on this file and fix errors."
 
 **What happens:** The AI follows strict linting rules defined in the skill to clean your code.
 
-### Example 3: Security Audit (**Hacker Pack**)
+### Example 3: Security Audit (**AAS Secure App Builder**)
 
 > "Use **@api-security-best-practices** to review my API endpoints."
 
@@ -210,7 +213,7 @@ Once installed, just talk to your AI naturally.
 | :-------------- | :-------------- | :-------------------------------------------------------------------- |
 | **Claude Code** | ✅ Full Support | `.claude/skills/` or install via `/plugin marketplace add sickn33/agentic-awesome-skills` |
 | **Gemini CLI**  | ✅ Full Support | `.gemini/skills/`                                                     |
-| **Codex CLI**   | ✅ Full Support | `.codex/skills/` or use the repo-local plugin metadata described in [plugins.md](plugins.md) |
+| **Codex** | ✅ Full Support | `gh skill install ... --agent codex` or see the [plugin options](plugins.md#codex-plugin-surface) |
 | **Kiro CLI**    | ✅ Full Support | Global: `~/.kiro/skills/` · Workspace: `.kiro/skills/`                |
 | **Kiro IDE**    | ✅ Full Support | Global: `~/.kiro/skills/` · Workspace: `.kiro/skills/`                |
 | **Antigravity** | ✅ Native       | Global: `~/.agents/skills/` · Workspace: `.agent/skills/` |
@@ -249,7 +252,7 @@ For Claude Code, use:
 /plugin install agentic-awesome-skills
 ```
 
-For Codex, this repository also ships a root plugin plus bundle plugins through the repo-local metadata described in [plugins.md](plugins.md).
+For Codex, [compare the hosted AAS Core plugin with the repository packs](plugins.md#codex-plugin-surface).
 
 For clients implementing Agent Plugins 1.0, use a specialized bundle whose generated status says `Agent Plugins 1.0 portable`. Its directory contains the standard root `plugin.json` and directly discoverable `skills/`; installation itself follows the client's instructions.
 

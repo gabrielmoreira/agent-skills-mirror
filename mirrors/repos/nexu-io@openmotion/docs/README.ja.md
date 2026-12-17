@@ -44,6 +44,16 @@ OpenMotion は、**AI エージェントが動画制作の全工程を担うフ�
 - 🧩 **Motion.md** は、OpenMotion が定義した Markdown 形式です。カットの順番、尺、トランジションを記録し、ブランド動画の演出をプロジェクトと一緒に共有できます。
 - 🎛️ **画像・動画・音楽・音声。** GPT Image 2.6 で画像を、Seedance 2.5 で追加カットを作成。Suno で音楽を付け、Eleven v4 でナレーションを生成できます。[モデルと接続方法を見る](#model-wall)
 
+<a id="cloud-app"></a>
+
+### ☁️ OpenDesign Cloud ですぐに始める（おすすめ）
+
+ローカルへの Node.js や FFmpeg のインストール、API キー設定は不要です。**[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_ja)** を開くだけで、ホスト版 **Super Agent**（Motion、Game、Design、画像・動画・音声制作）をブラウザ上でそのまま使えます。
+
+**[OpenDesign Cloud を開く →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_ja)**
+
+---
+
 <a id="desktop-app"></a>
 
 ### デスクトップアプリをダウンロード（macOS / Windows）

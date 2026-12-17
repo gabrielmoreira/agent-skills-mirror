@@ -58,6 +58,11 @@ Use `Get-StalePrReviewQueue.ps1` for PR discovery and
 report it. Refill after completion even when the queue has not changed.
 Cloud waits use read-only status checks, not occupied heavy workers.
 Compilations share one exclusive build slot.
+Start independent assignments concurrently when agents are available: normal
+plans default to three review plus two assessment workers; drains to six plus
+two. Honor each lane's actual capacity and existing owners, refill on waits,
+and keep publication serialized. Do not satisfy a parallel plan with a serial
+full-PR loop or duplicate workers.
 Both normal delta and drain PRs use the same worker loop: at most three total
 cloud requests, localized fixes, then validation and drafting, with grounded
 architectural early exit. Selection and deadline differ, not review policy.
@@ -88,8 +93,9 @@ acknowledge the other. See `publication.md` for the scoped inputs and receipts.
 - Every proposed review must request a concrete author change. Never offer a
   no-change assessment or operator diagnostic as a postable suggestion. Preserve
   incomplete assessments privately with neutral pending metadata in public data.
-- Keep cloud review required. Use the PR skill's three-request loop and
-  architectural exit; do not invent another review policy here.
+- Use the PR skill's three-request cloud loop, terminal cap and architectural
+  exit. Confirmed cloud limitations use its single local pass; never park those
+  PRs indefinitely or invent a second review policy here.
 - A fully validated review with all cloud findings conclusively disposed may
   recommend human `approve`; do not require a zero-comment rerun or post approval.
 - A failed PR does not prevent other PRs from delivering. Notifications and

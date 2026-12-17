@@ -1,0 +1,11 @@
+{
+  "name": "skill-relay-tools",
+  "plugins": [
+    {
+      "name": "skill-relay",
+      "source": { "source": "local", "path": "./plugins/skill-relay" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

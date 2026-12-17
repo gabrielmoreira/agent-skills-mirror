@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 119 file(s) materialized.
+Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 120 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 119 f
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 119 |
+| Files         | 120 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -167,17 +167,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 106 | ✓ | [`skills/user-skills/generated/api/tenant-manager/SKILL.md`](skills/user-skills/generated/api/tenant-manager/SKILL.md) |
 | 107 | ✓ | [`skills/user-skills/generated/api/webhooks/SKILL.md`](skills/user-skills/generated/api/webhooks/SKILL.md) |
 | 108 | ✓ | [`skills/user-skills/generated/api/website-builder/SKILL.md`](skills/user-skills/generated/api/website-builder/SKILL.md) |
-| 109 | ✓ | [`skills/user-skills/generated/cli/command/SKILL.md`](skills/user-skills/generated/cli/command/SKILL.md) |
-| 110 | ✓ | [`skills/user-skills/generated/cli/SKILL.md`](skills/user-skills/generated/cli/SKILL.md) |
-| 111 | ✓ | [`skills/user-skills/generated/extensions/SKILL.md`](skills/user-skills/generated/extensions/SKILL.md) |
-| 112 | ✓ | [`skills/user-skills/generated/infra/SKILL.md`](skills/user-skills/generated/infra/SKILL.md) |
-| 113 | ✓ | [`skills/user-skills/infrastructure-extensions/SKILL.md`](skills/user-skills/infrastructure-extensions/SKILL.md) |
-| 114 | ✓ | [`skills/user-skills/local-development/SKILL.md`](skills/user-skills/local-development/SKILL.md) |
-| 115 | ✓ | [`skills/user-skills/mailer-providers/SKILL.md`](skills/user-skills/mailer-providers/SKILL.md) |
-| 116 | ✓ | [`skills/user-skills/mailer-smtp/SKILL.md`](skills/user-skills/mailer-smtp/SKILL.md) |
-| 117 | ✓ | [`skills/user-skills/project-structure/SKILL.md`](skills/user-skills/project-structure/SKILL.md) |
-| 118 | ✓ | [`skills/user-skills/webiny-sdk/SKILL.md`](skills/user-skills/webiny-sdk/SKILL.md) |
-| 119 | ✓ | [`skills/user-skills/website-builder/SKILL.md`](skills/user-skills/website-builder/SKILL.md) |
+| 109 | ✓ | [`skills/user-skills/generated/api/workflows/SKILL.md`](skills/user-skills/generated/api/workflows/SKILL.md) |
+| 110 | ✓ | [`skills/user-skills/generated/cli/command/SKILL.md`](skills/user-skills/generated/cli/command/SKILL.md) |
+| 111 | ✓ | [`skills/user-skills/generated/cli/SKILL.md`](skills/user-skills/generated/cli/SKILL.md) |
+| 112 | ✓ | [`skills/user-skills/generated/extensions/SKILL.md`](skills/user-skills/generated/extensions/SKILL.md) |
+| 113 | ✓ | [`skills/user-skills/generated/infra/SKILL.md`](skills/user-skills/generated/infra/SKILL.md) |
+| 114 | ✓ | [`skills/user-skills/infrastructure-extensions/SKILL.md`](skills/user-skills/infrastructure-extensions/SKILL.md) |
+| 115 | ✓ | [`skills/user-skills/local-development/SKILL.md`](skills/user-skills/local-development/SKILL.md) |
+| 116 | ✓ | [`skills/user-skills/mailer-providers/SKILL.md`](skills/user-skills/mailer-providers/SKILL.md) |
+| 117 | ✓ | [`skills/user-skills/mailer-smtp/SKILL.md`](skills/user-skills/mailer-smtp/SKILL.md) |
+| 118 | ✓ | [`skills/user-skills/project-structure/SKILL.md`](skills/user-skills/project-structure/SKILL.md) |
+| 119 | ✓ | [`skills/user-skills/webiny-sdk/SKILL.md`](skills/user-skills/webiny-sdk/SKILL.md) |
+| 120 | ✓ | [`skills/user-skills/website-builder/SKILL.md`](skills/user-skills/website-builder/SKILL.md) |
 
 ---
 

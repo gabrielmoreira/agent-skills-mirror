@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 154 file(s) materialized.
+Mirror of `github/gh-aw` — 26 default patterns, 4 followed patterns, 156 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 154 file(
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 154 |
+| Followed pats | 4 |
+| Files         | 156 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,8 @@ Mirror of `github/gh-aw` — 26 default patterns, 2 followed patterns, 154 file(
 
 - `.github/aw/token-optimization.md`
 - `.github/aw/debug-bootstrap.md`
+- `install.md`
+- `.github/aw/install.md`
 
 ## File Index
 
@@ -213,7 +215,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 151 | ✓ | [`pkg/workflow/data/engines/gemini.md`](pkg/workflow/data/engines/gemini.md) |
 | 152 | ✓ | [`SKILL.md`](SKILL.md) |
 | 153 | → | [`.github/aw/debug-bootstrap.md`](.github/aw/debug-bootstrap.md) |
-| 154 | → | [`.github/aw/token-optimization.md`](.github/aw/token-optimization.md) |
+| 154 | → | [`.github/aw/install.md`](.github/aw/install.md) |
+| 155 | → | [`.github/aw/token-optimization.md`](.github/aw/token-optimization.md) |
+| 156 | → | [`install.md`](install.md) |
 
 ---
 

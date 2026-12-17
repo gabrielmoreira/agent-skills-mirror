@@ -839,6 +839,32 @@ case_findings_record_unknown_option() {
 }
 check "record rejects unknown options without changing findings and accepts --x as a scope value" case_findings_record_unknown_option
 
+case_findings_record_bad_date() {
+    local store="$ROOT/date.jsonl" rep="$ROOT/date.md" out="$ROOT/date.out" err="$ROOT/date.err"
+    local date rc failed=0
+    local -a args
+    printf '%s\n' '- [high] Retry replays the write (src/queue.ts:12)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    [[ -s "$store" ]] || return 1
+    cp -- "$store" "$store.before" || return 1
+
+    for date in yesterday 12/01/2026 "" missing; do
+        args=(--date)
+        [[ "$date" == missing ]] || args+=("$date")
+        rc=0
+        FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" "${args[@]}" >"$out" 2>"$err" || rc=$?
+        if [[ "$rc" -ne 2 || -s "$out" ]] ||
+            ! cmp -s - "$err" <<< 'review-findings record: --date needs YYYY-MM-DD' ||
+            ! cmp -s "$store" "$store.before"; then
+            printf 'record --date %q: expected exit 2 and unchanged findings, got exit %s\n' "$date" "$rc" >&2
+            failed=1
+        fi
+    done
+    FINDINGS_FILE="$ROOT/dated.jsonl" bash "$FINDINGS" record "$rep" --date 2026-12-01 >/dev/null 2>&1 || return 1
+    grep -Fq '"first_seen": "2026-12-01"' "$ROOT/dated.jsonl" && [[ "$failed" -eq 0 ]]
+}
+check "record rejects invalid or missing dates without changing findings and stores a valid date" case_findings_record_bad_date
+
 case_findings_bad_limit() {
     local store="$ROOT/findings.jsonl" out="$ROOT/limit.out" err="$ROOT/limit.err" limit rc failed=0
     for limit in abc -1 1.5; do
@@ -893,6 +919,27 @@ case_findings_unknown_option() {
     [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 ]]
 }
 check "list rejects an unknown option and --status undecided --limit 1 prints one finding" case_findings_unknown_option
+
+case_findings_list_missing_value() {
+    local store="$ROOT/missing-value.jsonl" rep="$ROOT/missing-value.md"
+    local out="$ROOT/missing-value.out" err="$ROOT/missing-value.err" option rc failed=0
+    printf '%s\n' '- [high] Missing row (src/list.ts:1)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+
+    for option in --status --file --severity --limit; do
+        rc=0
+        FINDINGS_FILE="$store" bash "$FINDINGS" list "$option" >"$out" 2>"$err" || rc=$?
+        if [[ "$rc" -ne 2 || -s "$out" ]] ||
+            ! cmp -s - "$err" <<< "review-findings list: $option needs a value"; then
+            printf 'list %s: expected usage error (exit 2), got exit %s\n' "$option" "$rc" >&2
+            failed=1
+        fi
+    done
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --file "" >"$out" || return 1
+    grep -Fq 'Missing row' "$out" || return 1
+    [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 && "$failed" -eq 0 ]]
+}
+check "list rejects missing option values and accepts an empty file filter" case_findings_list_missing_value
 
 case_findings_record_unreadable() {
     local store="$ROOT/unreadable.jsonl" rep="$ROOT/readable.md" missing="$ROOT/missing.md" clean="$ROOT/clean.md"
@@ -949,6 +996,25 @@ case_findings_prior_no_file() {
     [[ ! -s "$out" ]]
 }
 check "prior requires a file and prints nothing for a file with no ruling" case_findings_prior_no_file
+
+case_findings_set_empty_prefix() {
+    local store="$ROOT/findings-set.jsonl" rep="$ROOT/set.md" out="$ROOT/set.out" err="$ROOT/set.err" rc=0 id
+    printf '%s\n' '- [high] Retry replays the write (src/queue.ts:12)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    id="$(jq -ser 'select(length == 1 and .[0].status == "undecided") | .[0].id' "$store")" || return 1
+    cp -- "$store" "$store.before" || return 1
+
+    FINDINGS_FILE="$store" bash "$FINDINGS" set "" accepted >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< 'review-findings set: needs <id-prefix> <status> [note]'; then
+        printf 'set with an empty prefix: expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        return 1
+    fi
+    cmp -s "$store.before" "$store" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" set "${id:0:6}" accepted >/dev/null 2>&1 || return 1
+    jq -se --arg id "$id" 'length == 1 and .[0].id == $id and .[0].status == "accepted"' "$store" >/dev/null
+}
+check "set rejects an empty prefix without changing findings and accepts a real prefix" case_findings_set_empty_prefix
 
 # ---- 18. a successful review files its own findings, unprompted -------------
 case_findings_wired() {

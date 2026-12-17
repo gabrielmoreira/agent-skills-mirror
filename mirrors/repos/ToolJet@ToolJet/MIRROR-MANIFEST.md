@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 98 file(s) materialized.
+Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 103 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 98 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 98 |
+| Files         | 103 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -127,36 +127,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 66 | ✓ | [`frontend/src/AppBuilder/CodeBuilder/Elements/AGENTS.md`](frontend/src/AppBuilder/CodeBuilder/Elements/AGENTS.md) |
 | 67 | ✓ | [`frontend/src/AppBuilder/RightSideBar/Inspector/Components/LibraryComponent/AGENTS.md`](frontend/src/AppBuilder/RightSideBar/Inspector/Components/LibraryComponent/AGENTS.md) |
 | 68 | ✓ | [`frontend/src/AppBuilder/Widgets/NewTable/AGENTS.md`](frontend/src/AppBuilder/Widgets/NewTable/AGENTS.md) |
-| 69 | ✓ | [`marketplace/AGENTS.md`](marketplace/AGENTS.md) |
-| 70 | ✓ | [`packs/AGENTS.md`](packs/AGENTS.md) |
-| 71 | ✓ | [`server/AGENTS.md`](server/AGENTS.md) |
-| 72 | ✓ | [`server/CLAUDE.md`](server/CLAUDE.md) |
-| 73 | ✓ | [`server/src/modules/app-environments/AGENTS.md`](server/src/modules/app-environments/AGENTS.md) |
-| 74 | ✓ | [`server/src/modules/app-usage-analytics/AGENTS.md`](server/src/modules/app-usage-analytics/AGENTS.md) |
-| 75 | ✓ | [`server/src/modules/app-validation/AGENTS.md`](server/src/modules/app-validation/AGENTS.md) |
-| 76 | ✓ | [`server/src/modules/app/AGENTS.md`](server/src/modules/app/AGENTS.md) |
-| 77 | ✓ | [`server/src/modules/apps/AGENTS.md`](server/src/modules/apps/AGENTS.md) |
-| 78 | ✓ | [`server/src/modules/auth/AGENTS.md`](server/src/modules/auth/AGENTS.md) |
-| 79 | ✓ | [`server/src/modules/builtin-packs/AGENTS.md`](server/src/modules/builtin-packs/AGENTS.md) |
-| 80 | ✓ | [`server/src/modules/custom-domains/AGENTS.md`](server/src/modules/custom-domains/AGENTS.md) |
-| 81 | ✓ | [`server/src/modules/data-queries/AGENTS.md`](server/src/modules/data-queries/AGENTS.md) |
-| 82 | ✓ | [`server/src/modules/data-query-folders/AGENTS.md`](server/src/modules/data-query-folders/AGENTS.md) |
-| 83 | ✓ | [`server/src/modules/data-sources/AGENTS.md`](server/src/modules/data-sources/AGENTS.md) |
-| 84 | ✓ | [`server/src/modules/folder-data-sources/AGENTS.md`](server/src/modules/folder-data-sources/AGENTS.md) |
-| 85 | ✓ | [`server/src/modules/git-sync/AGENTS.md`](server/src/modules/git-sync/AGENTS.md) |
-| 86 | ✓ | [`server/src/modules/group-permissions/AGENTS.md`](server/src/modules/group-permissions/AGENTS.md) |
-| 87 | ✓ | [`server/src/modules/import-export-resources/AGENTS.md`](server/src/modules/import-export-resources/AGENTS.md) |
-| 88 | ✓ | [`server/src/modules/licensing/AGENTS.md`](server/src/modules/licensing/AGENTS.md) |
-| 89 | ✓ | [`server/src/modules/login-configs/AGENTS.md`](server/src/modules/login-configs/AGENTS.md) |
-| 90 | ✓ | [`server/src/modules/mcp-oauth/AGENTS.md`](server/src/modules/mcp-oauth/AGENTS.md) |
-| 91 | ✓ | [`server/src/modules/organization-payments/AGENTS.md`](server/src/modules/organization-payments/AGENTS.md) |
-| 92 | ✓ | [`server/src/modules/personal-access-tokens/AGENTS.md`](server/src/modules/personal-access-tokens/AGENTS.md) |
-| 93 | ✓ | [`server/src/modules/scim/AGENTS.md`](server/src/modules/scim/AGENTS.md) |
-| 94 | ✓ | [`server/src/modules/ssrf/AGENTS.md`](server/src/modules/ssrf/AGENTS.md) |
-| 95 | ✓ | [`server/src/modules/templates/AGENTS.md`](server/src/modules/templates/AGENTS.md) |
-| 96 | ✓ | [`server/src/modules/tooljet-db/AGENTS.md`](server/src/modules/tooljet-db/AGENTS.md) |
-| 97 | ✓ | [`server/src/modules/versions/AGENTS.md`](server/src/modules/versions/AGENTS.md) |
-| 98 | ✓ | [`server/src/modules/workflows/AGENTS.md`](server/src/modules/workflows/AGENTS.md) |
+| 69 | ✓ | [`frontend/src/modules/dataSources/AGENTS.md`](frontend/src/modules/dataSources/AGENTS.md) |
+| 70 | ✓ | [`marketplace/AGENTS.md`](marketplace/AGENTS.md) |
+| 71 | ✓ | [`packs/AGENTS.md`](packs/AGENTS.md) |
+| 72 | ✓ | [`server/AGENTS.md`](server/AGENTS.md) |
+| 73 | ✓ | [`server/CLAUDE.md`](server/CLAUDE.md) |
+| 74 | ✓ | [`server/src/modules/app-environments/AGENTS.md`](server/src/modules/app-environments/AGENTS.md) |
+| 75 | ✓ | [`server/src/modules/app-usage-analytics/AGENTS.md`](server/src/modules/app-usage-analytics/AGENTS.md) |
+| 76 | ✓ | [`server/src/modules/app-validation/AGENTS.md`](server/src/modules/app-validation/AGENTS.md) |
+| 77 | ✓ | [`server/src/modules/app/AGENTS.md`](server/src/modules/app/AGENTS.md) |
+| 78 | ✓ | [`server/src/modules/apps/AGENTS.md`](server/src/modules/apps/AGENTS.md) |
+| 79 | ✓ | [`server/src/modules/audit-logs/AGENTS.md`](server/src/modules/audit-logs/AGENTS.md) |
+| 80 | ✓ | [`server/src/modules/auth/AGENTS.md`](server/src/modules/auth/AGENTS.md) |
+| 81 | ✓ | [`server/src/modules/builtin-packs/AGENTS.md`](server/src/modules/builtin-packs/AGENTS.md) |
+| 82 | ✓ | [`server/src/modules/custom-domains/AGENTS.md`](server/src/modules/custom-domains/AGENTS.md) |
+| 83 | ✓ | [`server/src/modules/data-queries/AGENTS.md`](server/src/modules/data-queries/AGENTS.md) |
+| 84 | ✓ | [`server/src/modules/data-query-folders/AGENTS.md`](server/src/modules/data-query-folders/AGENTS.md) |
+| 85 | ✓ | [`server/src/modules/data-sources/AGENTS.md`](server/src/modules/data-sources/AGENTS.md) |
+| 86 | ✓ | [`server/src/modules/folder-data-sources/AGENTS.md`](server/src/modules/folder-data-sources/AGENTS.md) |
+| 87 | ✓ | [`server/src/modules/git-sync-audit/AGENTS.md`](server/src/modules/git-sync-audit/AGENTS.md) |
+| 88 | ✓ | [`server/src/modules/git-sync/AGENTS.md`](server/src/modules/git-sync/AGENTS.md) |
+| 89 | ✓ | [`server/src/modules/group-permissions/AGENTS.md`](server/src/modules/group-permissions/AGENTS.md) |
+| 90 | ✓ | [`server/src/modules/idempotency/AGENTS.md`](server/src/modules/idempotency/AGENTS.md) |
+| 91 | ✓ | [`server/src/modules/import-export-resources/AGENTS.md`](server/src/modules/import-export-resources/AGENTS.md) |
+| 92 | ✓ | [`server/src/modules/licensing/AGENTS.md`](server/src/modules/licensing/AGENTS.md) |
+| 93 | ✓ | [`server/src/modules/login-configs/AGENTS.md`](server/src/modules/login-configs/AGENTS.md) |
+| 94 | ✓ | [`server/src/modules/mcp-oauth/AGENTS.md`](server/src/modules/mcp-oauth/AGENTS.md) |
+| 95 | ✓ | [`server/src/modules/organization-payments/AGENTS.md`](server/src/modules/organization-payments/AGENTS.md) |
+| 96 | ✓ | [`server/src/modules/personal-access-tokens/AGENTS.md`](server/src/modules/personal-access-tokens/AGENTS.md) |
+| 97 | ✓ | [`server/src/modules/scim/AGENTS.md`](server/src/modules/scim/AGENTS.md) |
+| 98 | ✓ | [`server/src/modules/ssrf/AGENTS.md`](server/src/modules/ssrf/AGENTS.md) |
+| 99 | ✓ | [`server/src/modules/templates/AGENTS.md`](server/src/modules/templates/AGENTS.md) |
+| 100 | ✓ | [`server/src/modules/tooljet-db/AGENTS.md`](server/src/modules/tooljet-db/AGENTS.md) |
+| 101 | ✓ | [`server/src/modules/versions/AGENTS.md`](server/src/modules/versions/AGENTS.md) |
+| 102 | ✓ | [`server/src/modules/workflows/AGENTS.md`](server/src/modules/workflows/AGENTS.md) |
+| 103 | ✓ | [`server/src/modules/workspace-branches/AGENTS.md`](server/src/modules/workspace-branches/AGENTS.md) |
 
 ---
 

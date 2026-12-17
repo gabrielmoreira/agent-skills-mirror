@@ -73,6 +73,7 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 ```
 
 `--harness` 指明你的 harness，这样它发出的调用会对应到你的 profile（Agent 名字、会话）。Agent 会拿到 `Artifact`、`ArtifactData` 和 `ArtifactComments`；客户端能显示 MCP Apps 时还有 `ShowArtifact`。
+默认视图会嵌入实时页面。Codex 和 GitHub Copilot 桌面应用会显示[只读预览](integrating/tools.zh-CN.md)，其中的 `ArtifactPreview` 工具仅供卡片调用。
 
 会话 id 来自 profile 的 `sessionEnv`。如果你的应用在它打开的每个终端里都设置这个变量，连人自己运行的命令也有（比如 Orca 的 `ORCA_PANE_KEY`），它就不能当 `sessionEnv`，因为 `sessionEnv` 会把命令标记为 agent 的；改在命令行上指明：`mcp --harness my-agent --session-env MY_PANE_ID`。
 

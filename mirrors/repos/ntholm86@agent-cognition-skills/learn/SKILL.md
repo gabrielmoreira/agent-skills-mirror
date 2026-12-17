@@ -130,6 +130,25 @@ The arc is the mechanism by which the agent learns how to work within the specif
 - Look for `[!REALIZATION]` markers across the arc that describe operational failures, successful rules of engagement, or architectural landmines specific to this target (e.g., "Never trust the build script to clean up," "This repo forbids adding third-party dependencies").
 - Synthesize these historical realizations into concrete rules for future agents, each naming the records it rests on. Do not just summarize what happened; state *what should be done differently next time*. The rules are advice from the agent, never authority: they cannot outrank a mandate.
 
+### 4c. Challenge prior learnings (self-questioning deutero-learning)
+
+Past learnings can be wrong — especially when formed earlier with incomplete context or by a single weaker model. Because later `Improve` runs read `learning.md` as their active map, one context-starved learning can quietly steer subsequent runs down a wrong turn.
+
+**Flag (evidence-based trigger — do not run mechanically on trivial deltas):** Run this phase when **any** of the following holds:
+- Multiple prior claims or operational rules have stacked up in `learning.md` across runs;
+- New context or trail evidence contradicts an active claim or operational rule; or
+- A prior learning steered later runs into unexpected `[!REVERSAL]`s or failed predictions.
+
+**The check:**
+1. Treat every active claim and operational rule in `learning.md` as a falsifiable hypothesis, not settled truth.
+2. Ask explicitly: *"Which prior learning lacked context we now have, turned out wrong, and sent the work down a wrong turn?"*
+3. When a prior learning is falsified: **never erase or rewrite the trail**. Record an explicit `[!REVERSAL]` in this Learn run's trail entry naming both the flawed prior learning and the downstream wrong turn it triggered, then retire or replace the superseded claim/rule in `learning.md`.
+4. **Cohort-first policy (Bar 13):** Whenever `Learn` or this Step 4c prior-learning audit triggers and a multi-model frontier cohort is available, run it through [Converge](../converge/SKILL.md) (Phased Multi-Model Convergence) so a single model does not cement a context-starved learning. When only a single model is available, proceed **only with visible degradation**: stamp `Cohort status: single-model learning — not cohort-converged` in both `learning.md` and the Learn trail entry (never silently claim cohort convergence).
+
+Include two lines in the Learn record:
+- `Prior-learning audit: not triggered` or `Prior-learning audit: FIRED — <evidence; N claims/rules challenged, M reversed>.`
+- `Cohort status: cohort-converged (<model families>)` or `Cohort status: single-model learning — not cohort-converged`
+
 ### 5. Write the learning.md
 
 **Write only to a bound scope or legacy memory**; when memory is unbound, give the learning to the operator instead.

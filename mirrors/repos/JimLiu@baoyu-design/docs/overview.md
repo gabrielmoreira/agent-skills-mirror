@@ -35,7 +35,7 @@ by the agent app and your choice: see [Settings, and where artifacts are kept](s
 ## How the pieces fit together
 
 1. **One local daemon**: A single background `open-artifacts` process on your machine manages your artifact library, starts type servers on demand, exposes MCP tools to agent apps, and routes comments back to agent sessions.
-2. **One unified Shell**: Every artifact opens at `http://127.0.0.1:<port>/a/<id>` (or inline inside apps that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) via `ShowArtifact`). The Shell provides the title bar, version history, **Share**, **Export**, and **Send to agent**, while hosting each type's specialized editor inside.
+2. **One unified Shell** hosts each type's editor at `http://127.0.0.1:<port>/a/<id>` with a title bar, version history, **Share**, **Export**, and **Send to agent**. In apps that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps), `ShowArtifact` embeds the page when the app allows it. The [Codex](../plugins/codex/README.md#the-card-in-the-conversation) and [GitHub Copilot](../plugins/copilot/README.md#github-copilot-desktop-app) desktop apps show a read-only preview in chat. Choose **Open in browser** to edit or comment.
 3. **Nine built-in artifact types**: `slides`, `design`, `design-system`, `whiteboard`, `sheets`, `data`, `docs`, `motion`, and `page` (a free HTML page). See [Artifact types overview](artifact-types.md) to compare them all.
 4. **Optional site hosting**: Connect your computer to a self-hosted site with `open-artifacts remote add` to get shareable web URLs and real-time team editing. See [Putting artifacts on a site](hosting.md).
 

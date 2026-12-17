@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 6 followed patterns, 24 file(s) materialized.
+Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 7 followed patterns, 26 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 6 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 24 |
+| Followed pats | 7 |
+| Files         | 26 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `browseros-ai/BrowserOS` — 26 default patterns, 6 followed patterns,
 - `agent/CONTRIBUTING.md`
 - `tools/build/README.md`
 - `tools/build/bos_build/README.md`
+- `tools/bpatch/README.md`
 - `CLA.md`
 - `.github/SECURITY.md`
 
@@ -80,14 +81,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`agent/crates/neo-sdk/neo-server/docker/AGENTS.md`](agent/crates/neo-sdk/neo-server/docker/AGENTS.md) |
 | 15 | ✓ | [`agent/crates/neo-sdk/neo-server/docker/CLAUDE.md`](agent/crates/neo-sdk/neo-server/docker/CLAUDE.md) |
 | 16 | ✓ | [`agent/resources/skills/browserclaw/SKILL.md`](agent/resources/skills/browserclaw/SKILL.md) |
-| 17 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 18 | ✓ | [`skills/browseros-neo/SKILL.md`](skills/browseros-neo/SKILL.md) |
-| 19 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 20 | → | [`agent/CONTRIBUTING.md`](agent/CONTRIBUTING.md) |
-| 21 | → | [`CLA.md`](CLA.md) |
-| 22 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 23 | → | [`tools/build/bos_build/README.md`](tools/build/bos_build/README.md) |
-| 24 | → | [`tools/build/README.md`](tools/build/README.md) |
+| 17 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 18 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 19 | ✓ | [`skills/browseros-neo/SKILL.md`](skills/browseros-neo/SKILL.md) |
+| 20 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 21 | → | [`agent/CONTRIBUTING.md`](agent/CONTRIBUTING.md) |
+| 22 | → | [`CLA.md`](CLA.md) |
+| 23 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 24 | → | [`tools/bpatch/README.md`](tools/bpatch/README.md) |
+| 25 | → | [`tools/build/bos_build/README.md`](tools/build/bos_build/README.md) |
+| 26 | → | [`tools/build/README.md`](tools/build/README.md) |
 
 ---
 

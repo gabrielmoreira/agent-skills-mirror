@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "pdf-seitenweise-sichten",
+      "name": "pagecite",
       "source": {
         "source": "local",
-        "path": "./plugins/pdf-seitenweise-sichten"
+        "path": "./plugins/pagecite"
       },
       "policy": {
         "installation": "AVAILABLE",

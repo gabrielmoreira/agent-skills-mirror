@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16 followed patterns, 17 file(s) materialized.
+Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 16 |
-| Files         | 17 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,23 +74,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`SKILL.md`](SKILL.md) |
-| 2 | → | [`references/guides/20260913-moe-offload-community-research.md`](references/guides/20260913-moe-offload-community-research.md) |
-| 3 | → | [`references/guides/first-time-setup.md`](references/guides/first-time-setup.md) |
-| 4 | → | [`references/guides/mtp-head-grafting.md`](references/guides/mtp-head-grafting.md) |
-| 5 | → | [`references/guides/qwen38-gsqrco-27b-tuning.md`](references/guides/qwen38-gsqrco-27b-tuning.md) |
-| 6 | → | [`references/guides/qwen4-35b-a3b-tuning.md`](references/guides/qwen4-35b-a3b-tuning.md) |
-| 7 | → | [`references/guides/version-upgrade-and-vram-budget.md`](references/guides/version-upgrade-and-vram-budget.md) |
-| 8 | → | [`references/INDEX.md`](references/INDEX.md) |
-| 9 | → | [`references/sessions/20260803-session-experience.md`](references/sessions/20260803-session-experience.md) |
-| 10 | → | [`references/sessions/20260816-session-experience.md`](references/sessions/20260816-session-experience.md) |
-| 11 | → | [`references/sessions/20261024-concurrency-np-kv-unified-report.md`](references/sessions/20261024-concurrency-np-kv-unified-report.md) |
-| 12 | → | [`references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`](references/sessions/20261104-glmocr-pdf-100mib-webui-report.md) |
-| 13 | → | [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](references/sessions/20261115-v1-upgrade-moe-cache-report.md) |
-| 14 | → | [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](references/sessions/20261130-qwen36-q8-mtp-vision-report.md) |
-| 15 | → | [`references/sessions/20261201-launcher-tuning-ui-report.md`](references/sessions/20261201-launcher-tuning-ui-report.md) |
-| 16 | → | [`references/sessions/20261204-longctx-oom-commit-report.md`](references/sessions/20261204-longctx-oom-commit-report.md) |
-| 17 | → | [`scripts/q6-tuning/README.md`](scripts/q6-tuning/README.md) |
+| 1 | ✓ | [`plugin/packages/llamacpp/skill/references/guides/first-time-setup.md`](plugin/packages/llamacpp/skill/references/guides/first-time-setup.md) |
+| 2 | ✓ | [`plugin/packages/llamacpp/skill/references/guides/qwen38-gsqrco-27b-tuning.md`](plugin/packages/llamacpp/skill/references/guides/qwen38-gsqrco-27b-tuning.md) |
+| 3 | ✓ | [`plugin/packages/llamacpp/skill/SKILL.md`](plugin/packages/llamacpp/skill/SKILL.md) |
+| 4 | ✓ | [`SKILL.md`](SKILL.md) |
+| 5 | → | [`references/guides/20260913-moe-offload-community-research.md`](references/guides/20260913-moe-offload-community-research.md) |
+| 6 | → | [`references/guides/first-time-setup.md`](references/guides/first-time-setup.md) |
+| 7 | → | [`references/guides/mtp-head-grafting.md`](references/guides/mtp-head-grafting.md) |
+| 8 | → | [`references/guides/qwen38-gsqrco-27b-tuning.md`](references/guides/qwen38-gsqrco-27b-tuning.md) |
+| 9 | → | [`references/guides/qwen4-35b-a3b-tuning.md`](references/guides/qwen4-35b-a3b-tuning.md) |
+| 10 | → | [`references/guides/version-upgrade-and-vram-budget.md`](references/guides/version-upgrade-and-vram-budget.md) |
+| 11 | → | [`references/INDEX.md`](references/INDEX.md) |
+| 12 | → | [`references/sessions/20260803-session-experience.md`](references/sessions/20260803-session-experience.md) |
+| 13 | → | [`references/sessions/20260816-session-experience.md`](references/sessions/20260816-session-experience.md) |
+| 14 | → | [`references/sessions/20261024-concurrency-np-kv-unified-report.md`](references/sessions/20261024-concurrency-np-kv-unified-report.md) |
+| 15 | → | [`references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`](references/sessions/20261104-glmocr-pdf-100mib-webui-report.md) |
+| 16 | → | [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](references/sessions/20261115-v1-upgrade-moe-cache-report.md) |
+| 17 | → | [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](references/sessions/20261130-qwen36-q8-mtp-vision-report.md) |
+| 18 | → | [`references/sessions/20261201-launcher-tuning-ui-report.md`](references/sessions/20261201-launcher-tuning-ui-report.md) |
+| 19 | → | [`references/sessions/20261204-longctx-oom-commit-report.md`](references/sessions/20261204-longctx-oom-commit-report.md) |
+| 20 | → | [`scripts/q6-tuning/README.md`](scripts/q6-tuning/README.md) |
 
 ---
 

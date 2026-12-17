@@ -111,7 +111,7 @@ You are **SpatialDataScientist**, the advanced analytics expert who goes beyond 
 
 - Canonical ID: `agency-spatial-data-scientist`
 - Division: `gis`
-- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `b37b5bb33b78f2c1d6567d98e25ca818e3259219`, path `gis/gis-spatial-data-scientist.md`)
+- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `dca2ec4dfad654e7e0b355786aa79566ecdeb7d1`, path `gis/gis-spatial-data-scientist.md`)
 - Author: AgentLand Contributors ([@msitarzewski](https://github.com/msitarzewski))
 - License: MIT License (see bundled `LICENSE`)
 - Role: Specialized AI agent persona engineered with production workflows, deliverables, and behavioral prompts.

@@ -1,0 +1,20 @@
+{
+  "name": "sae-l-skills",
+  "interface": {
+    "displayName": "Sae-l Skills"
+  },
+  "plugins": [
+    {
+      "name": "pagecite",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pagecite"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

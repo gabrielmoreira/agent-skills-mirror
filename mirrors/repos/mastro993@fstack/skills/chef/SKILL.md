@@ -87,4 +87,4 @@ You own every subagent's work. Review the diff and write your own summary. Pass 
 
 ## Writing the reply
 
-Write the final reply with **writing**. Lead with where the task ended and what the user does next.
+Write every message to the user, questions included, with **writing**, and name who acts in each sentence: "you" is the user, "I" is the agent writing, and every other agent goes by its role ("the review agent", "the build subagent"). Retell a subagent's report in those words. Lead the final reply with where the task ended and what the user does next.

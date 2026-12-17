@@ -263,10 +263,12 @@ site with one domain for both, `OA_CONTENT_SAME_SITE=true`, which runs no pages)
 
 ## A type's page on a site
 
-Every type on a site (a Node site, or a Cloudflare site that runs pages) has a page,
-`https://<site>/t/<id>`, and the site's home page has a **Types** section in its **Settings** (`/#settings/types`; the
-older `/#types` opens it too) listing the ones you may see (the `site` ones, your own, and every one for a site admin),
-each a link to its page. The page is drawn like the home page, under the site's name (a link home), with your account
+With [one domain for both](hosting.md#one-domain-for-both), only admins see **Settings → Types**. The list is
+read-only and shows the site's built-in editors. There are no published types or type pages in this mode.
+
+On Node and Cloudflare sites that run pages, each published type has a page at `https://<site>/t/<id>`.
+**Settings → Types** (`/#settings/types` or `/#types`) links to your own types and the types shared with the
+whole site. Site admins see all published types. Each page shows the site's name (a link home), with your account
 or **Sign in** beside it and, when you are signed in, a link back to Settings → Types. It shows
 its name, version, who published it, when it changed, what its page may use and which sites it may reach (the words
 the install shows), its `SKILL.md` as plain text, the command that installs it, and a download of its package.

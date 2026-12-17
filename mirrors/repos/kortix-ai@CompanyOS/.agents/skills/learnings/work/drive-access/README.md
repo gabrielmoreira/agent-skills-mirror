@@ -1,8 +1,8 @@
 ---
 title: Drive-style Access Plan — one access model for workspace config and Files, for people, teams and agents
-status: done on dev (started 2026-12-10, finished 2026-12-15); all 70 tasks are done and live on dev (the fold #14602, the own-folder edge cases and the user guide #14603, the system skill #14604); the prod folder backfill (A2.15) ran on 2026-12-15; the rollout waits for the Config Volume Plan's P8 and the user's go, and the release note below ships with it
-owner: Dimitrije; canonical branches `drive-access-plan`, `drive-access-a0` to `drive-access-fold`, one per pull request
-updated: 2026-12-15 (one config folder, `/Config`, AD81; the fold, A8.5, with AD78 and AD79; AD77 from the dev run of A8.2; AD48 to AD76; the security review of A8.3 fixed 12 findings, and the reviews of its pull request 41 more, and my own passes over the sibling routes 14 more)
+status: done on dev (started 2026-12-10, finished 2026-12-15); Phase B (the team meeting of 2026-12-15, tasks B1 to B6) in progress since 2026-12-16; all 70 tasks are done and live on dev (the fold #14602, the own-folder edge cases and the user guide #14603, the system skill #14604); the prod folder backfill (A2.15) ran on 2026-12-15; the rollout waits for the Config Volume Plan's P8 and the user's go, and the release note below ships with it
+owner: Dimitrije; canonical branches `drive-access-plan`, `drive-access-a0` to `drive-access-fold`, one per pull request; Phase B: `access-list-level`, `access-roles-guest`, `config-one-file`, `agent-tool-permissions`, `agent-roles-authority`, `session-files-menu`
+updated: 2026-12-16 (Phase B from the team meeting of 2026-12-15, AD82 to AD97; one config folder, `/Config`, AD81; the fold, A8.5, with AD78 and AD79; AD77 from the dev run of A8.2; AD48 to AD76; the security review of A8.3 fixed 12 findings, and the reviews of its pull request 41 more, and my own passes over the sibling routes 14 more)
 ---
 
 # Drive-style Access Plan
@@ -18,7 +18,7 @@ updated: 2026-12-15 (one config folder, `/Config`, AD81; the fold, A8.5, with AD
 - One model, as in Google Drive: share a file or folder with a person, a team or an agent at read, write or manage. A level inherits down the tree.
 - Write saves directly. Read makes a suggestion: a held change that a person with write accepts. No access: the path answers 404.
 - Each agent is one file, `agents/<name>.yaml`, with its prompt inside. Skills stay folders. Who may read, change or delete an agent is who has access to that file. A change to the agent's permission lines (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`) needs manage. Its skills list needs write, plus read on each skill it adds (AD39).
-- A session's box holds only the files its agent may read. A session a person starts also sees the person's own folder, and the person can narrow that to picked files or folders.
+- A session's box holds only the files its agent may read. A person adds their own files to a session in its settings menu: none by default, all, or picked files and folders (AD84). My Kortix acts as its person and sees all of them.
 - One live tree: no branches and no per-session copies. `kortix config pull` and `kortix config push` edit it from a laptop.
 
 ## Owner decisions (Marko, 2026-12-10)
@@ -95,12 +95,28 @@ With `path_access` on, Files shows the workspace config in one folder, `/Config`
 | A6 | SDK, share dialog, suggestions, file history, file picker, CLI |
 | A7 | Permission lines in an agent file need manage |
 | A8 | Flows, dev matrix, security review, docs; fold `path_access` into `config_volume` |
+| B | The team meeting of 2026-12-15: the list level, roles for guests and agents, one file per resource, tool permissions, the session settings menu (see "Phase B") |
 
 A task id in a code comment or a pull request (`A0.2`, `A5.5`) is `<phase>.<task>` of this plan.
 
+## Phase B (team meeting 2026-12-15, owner answers 2026-12-16)
+
+The meeting and the owner's answers added AD82 to AD97. Every behavior change rides `path_access`; with it off nothing changes. Each task is one pull request into `dev`.
+
+| Task | Content | Decisions |
+|---|---|---|
+| B1 | A `list` level below read and "Can list" general access on every folder but a person's own; use of an agent gives read on its files; the level labels | AD82, AD83, AD96 |
+| B2 | A guest role; members create agents and connectors; a warning when sharing a stronger agent; apps shared with agents | AD87, AD88, AD89, AD90 |
+| B3 | One file per resource: a folder per connector, a file per trigger, app, environment, tool, command and extension; `kortix.yaml` only imports | AD91 |
+| B4 | `permission` becomes `tool_permissions`; one Allow / Ask / Block control for tools and connectors | AD93, AD94 |
+| B5 | Every agent holds an explicit workspace role; `kortix_permissions` becomes the role plus `policy_sets.kortix` | AD86, AD95 |
+| B6 | The session settings menu adds the person's files (none by default) and their own secrets; My Kortix follows its person's level; leftovers removed | AD84, AD85, AD97 |
+
+Secrets stay database values with an audience (AD92). Two-way git sync and recording merged suggestions in git history stay for the Config Volume rollout.
+
 ## State
 
-- Decisions: `decisions.md` (M1 to M5, AD1 to AD81), the full log with what refined or superseded each one.
+- Decisions: `decisions.md` (M1 to M5, AD1 to AD97), the full log with what refined or superseded each one.
 - Tasks: the tracker and the doc of each phase are on the team's Miro board "Config Volume Plan", in the "Drive-style Access Plan" area left of the Config Volume Plan. The board is the task state.
 
 ### Shipped on dev (behind `path_access`, off on every workspace)

@@ -3,7 +3,7 @@ title: SBOM Verification
 description: Verify, download, and inspect the Software Bill of Materials published with each HVE Core release
 sidebar_position: 5
 author: Microsoft
-ms.date: 2026-12-15
+ms.date: 2026-12-16
 ms.topic: how-to
 keywords:
   - SBOM
@@ -69,7 +69,7 @@ TAG='v<version>'
 SOURCE_SHA=$(gh api "repos/microsoft/hve-core/commits/$TAG" --jq '.sha')
 gh attestation verify hve-core-<version>.vsix -R microsoft/hve-core \
   --signer-workflow microsoft/hve-core/.github/workflows/extension-provenance-signer.yml \
-  --signer-digest a2f0596280bff57996c534091194cbc92e73a472 \
+  --signer-digest c9690686c886f925e614c781f5b8d1d937fb934b \
   --source-digest "$SOURCE_SHA" --source-ref "refs/tags/$TAG" \
   --predicate-type https://spdx.dev/Document/v2.3
 
@@ -78,7 +78,7 @@ TAG='prerelease-v<version>'
 SOURCE_SHA=$(gh api "repos/microsoft/hve-core/commits/$TAG" --jq '.sha')
 gh attestation verify hve-core-<version>.vsix -R microsoft/hve-core \
   --signer-workflow microsoft/hve-core/.github/workflows/extension-provenance-signer.yml \
-  --signer-digest a2f0596280bff57996c534091194cbc92e73a472 \
+  --signer-digest c9690686c886f925e614c781f5b8d1d937fb934b \
   --source-digest "$SOURCE_SHA" --source-ref "refs/tags/$TAG" \
   --predicate-type https://spdx.dev/Document/v2.3
 ```

@@ -26,8 +26,8 @@ wait for events. Every answer to a token carries the header `Collie-Api: experim
 client, such as Claude Code or Codex, uses a token through [the MCP server](mcp.md).
 
 Collie keeps only a hash of the token, so it cannot show the token again. If you lose it, revoke it
-and make a new one. The name is what the audit log shows for every request of the token. It holds
-letters, digits, `.`, `_` and `-`, at most 40 characters.
+and make a new one. The name is what the audit log shows for every request of the token. It starts
+with a letter or digit and holds letters, digits, `.`, `_` and `-`, at most 40 characters.
 
 | Flag | What it sets |
 | --- | --- |
@@ -35,7 +35,7 @@ letters, digits, `.`, `_` and `-`, at most 40 characters.
 | `--level read` | The default. Also reads the screens and the messages of the sessions. |
 | `--level send` | Experimental. All of `read`, and a program's message to one agent session at a time, with its replies in the token's mailbox. It can also ask you a question on the phone. See [A program's message](#a-programs-message) and [A program's ask](#a-programs-ask). |
 | `--level control` | Experimental. All of `send`, and it starts a program listed in your `launchers.toml` on this machine and stops a session it started. See [Start and stop a session](#start-and-stop-a-session). |
-| `--expires 30d` | Ends the token after 30 days. Units: `h`, `d`, `w`. The default is 90 days. |
+| `--expires 30d` | Ends the token after 30 days. Units: `h`, `d`, `w`, up to `3650d` (10 years). The default is 90 days. |
 | `--expires never` | The token does not expire. Revoke it when you no longer need it. |
 | `--owner` | Makes a token for your own client. See [Your own client](#your-own-client). It takes no `--level`. |
 | `--out <file>` | Writes the token into a new file only your account can read, and prints the path instead of the token. It never writes over a file. |
@@ -53,7 +53,7 @@ refuses every other route, before it does anything else.
 
 | Level | Routes |
 | --- | --- |
-| `see` | `GET /api/snapshot` and `GET /api/config` with no screen or message text, `POST /api/refresh`, `GET /api/crew`, `GET /api/telemetry`, `GET /api/events` (ids and states, never text), and the short forms of `GET /api/tricks` and `GET /api/update/check`. |
+| `see` | `GET /api/snapshot` and `GET /api/config` with no screen or message text, `POST /api/refresh`, `GET /api/crew`, `GET /api/telemetry`, `GET /api/events` (ids and states, never text), `POST /api/mcp` (the MCP server, held to the token's level), and the short forms of `GET /api/tricks` and `GET /api/update/check`. |
 | `read` | All of `see`, the full snapshot and config, and a pane's screen, Chat view, scrollback and pins (`GET /api/pane/<id>`, `…/chat`, `…/history`, `…/pins`), pictures (`/api/blobs/<hash>`), a durable agent's conversations, the send receipts, and the parts of this machine's tricks (`GET /api/tricks/parts`). |
 | `send` | All of `read`, `POST /api/pane/<session id>/message` (a program's message to one session), `GET /api/client/inbox` (the replies and the answers), and `POST /api/client/ask`, `GET` and `DELETE /api/client/ask/<id>` (a program's ask). |
 | `control` | All of `send`, `GET /api/client/launchers` (your `launchers.toml` rows), `POST /api/client/session` (start one) and `POST /api/client/session/<session id>/stop` (stop a session it started). |
@@ -69,17 +69,21 @@ token also gets the listening ports (`ports`, each a port number and perhaps a l
 copy mark (`clipboard`) or the copy's text (`POST /api/pane/<id>/clipboard`), at any level, the owner's
 included: a copy can hold anything a person selected.
 
-The pane's command list for the composer (`…/claude-commands`) reads this machine's disk, so it stays with a paired device: a token gets `403` there.
+The pane's command list for the composer (`…/claude-commands`) reads this machine's disk, so `see`,
+`read`, `send` and `control` tokens get `403` there; only an owner token and a paired device reach it.
 
 An unknown, revoked, switched-off or expired token answers `403` over HTTP and `401` on the MCP server.
 The pairing routes are open routes for an unpaired phone and ignore a bearer token, so a token gains
 nothing there.
 
-A token never reaches pairing, the device list, other tokens, updates, settings that change,
-uploads, push, tricks other than their list and their parts, the Hill, WalkyTalky, the Changes view or the crew's own
-routes. It never taps a trick, switches one, approves one or reads its code. Only an owner token reaches the Files view of a pane, and no token reaches the Files view of a
-space. In a crew, a `read` token on the lead can read a member's pane with `?host=`. The
-member sees the request as `token:<name>`.
+No token reaches pairing, the device list, other tokens, updates, settings that change, push, tricks
+other than their list and their parts, the operator's Asks routes, WalkyTalky, the Files view of a space or the crew's
+own routes. No token taps a trick, switches one, approves one or reads its code.
+
+Only an owner token reaches a pane's Files view, the Changes view of a pane or a space, pane uploads,
+and the composer command list (`…/claude-commands`); `see`, `read`, `send` and `control` tokens get
+`403` on all of them. In a crew, a `read` token on the lead can read a member's pane with `?host=`.
+The member sees the request as `token:<name>`.
 
 Secrets on a screen are masked for a token as for a phone, unless `COLLIE_REDACT=off` turns the
 mask off.
@@ -302,9 +306,13 @@ until you close them.
 
 ## Your own client
 
-An owner token is for a client that you use yourself, such as a terminal client on your desk. It does
-what you do on the phone for your sessions: it reads them, sends, presses keys, answers questions,
-starts a session from your launchers, closes a pane or a tab, stops an agent, and reads a pane's files.
+An owner token is for a client that you use yourself, such as a terminal client on your desk. It
+reaches every `read`-level route (including read-only tools on `POST /api/mcp`), and does what you do
+on the phone for your sessions: it sends, presses keys, answers questions, starts a session from your
+launchers, closes a pane or a tab, stops an agent, reorders rows (`/api/order`), marks finished
+sessions seen or unseen (`…/seen`), sets a session's parent (`…/parent`), reads a pane's files, reads
+the Changes view of a pane or a space, uploads attachments for a pane, and reads a pane's composer
+command list (`…/claude-commands`, on this machine only).
 
 ```sh
 collie token mint desk --owner --out ~/.config/my-client/token
@@ -320,12 +328,25 @@ Use it only for a client that you drive. For an agent, a script or an assistant,
 `read` token instead.
 
 An owner token does not reach pairing, devices, tokens, crew trust, updates, settings that change,
-tricks beyond their list and their parts, push or uploads. It cannot start a one-off line or a sign-in. On a crew lead it writes to a
-member's panes with `?host=`, as the phone does: the lead checks the token, and the member takes the
-write on its lead's word, also when the member's own device list would not name it. A member that runs
-an older Collie answers `409` with the code `owner.member_too_old`; update Collie on that member. A send
-from it is your own turn, as from the phone, and the receipts and the audit log name the token, on the
-lead and on the member. [The API over HTTP](api.md#the-owners-client) lists its routes and the request id each one needs.
+tricks beyond their list and their parts, or push. It cannot start a one-off line or a sign-in.
+Uploads (`POST /api/pane/<id>/upload`, with the file in the multipart `file` field) need no request
+id, save temporary files under `<stateDir>/uploads` (subject to `COLLIE_MAX_UPLOAD_MB` and the
+allowed file types, swept after 48 hours), and return a `path` on the target pane's host (the crew
+member when `?host=` is set) to pass back in a reply or send.
+
+On a crew lead an owner token reads a member's Changes view and writes to a member's panes (uploads
+included) with `?host=`, as the phone does: the lead checks the token, and the member takes the write
+on its lead's word, also when the member's own device list would not name it. A member that runs an
+older Collie answers `409` with the code `owner.member_too_old`; update Collie on that member. Crew
+Changes reads forward with `X-Crew-Device: token:<name>`, so on a member whose
+`COLLIE_DEVICE_ALLOWLIST` is set and does not name `token:<name>`, `wide` repo discovery narrows to
+the workspace root.
+
+`GET /api/pane/<id>/claude-commands` is local-only: passing `?host=` returns `501`
+(`route_not_federated`), matching paired phones, so clients should skip it for remote panes rather
+than treating it as an auth error. A send from an owner token is your own turn, as from the phone,
+and the receipts and the audit log name the token, on the lead and on the member.
+[The API over HTTP](api.md#the-owners-client) lists its routes and the request id each one needs.
 
 `collie token off` and `collie token revoke` stop an owner token as they stop every other token, from
 the next request, and they end a wait that is open.
@@ -339,8 +360,9 @@ collie token list
 ```
 
 It prints the name, the id, the level, the kind (`owner` or `client`), when the token was made, when
-it was last used and when it expires. The id is the eight letters after `ct_` in the token, so you can match a token you hold to
-its row.
+it was last used and when it expires (`collie token list --json` prints the same rows as JSON). The
+id is the eight lowercase base32 characters (letters `a-z` and digits `2-7`) after `ct_` in the token,
+so you can match a token you hold to its row.
 
 | Command | What it does |
 | --- | --- |
@@ -348,9 +370,10 @@ its row.
 | `collie token off` | Refuses every client token. Paired phones keep working. |
 | `collie token on` | Lets the tokens work again, until each expires or is revoked. |
 
-Each command takes effect from the next request, with no restart. Every command refuses in a pane
-where an agent works: a person runs it in a shell pane or a terminal of their own. That check is a
-speed bump, not a wall.
+Each command takes effect from the next request, with no restart. Every command refuses in a
+multiplexer pane the running bridge does not prove is a shell (including when the bridge is stopped or
+unreachable): a person runs it in a proven shell pane or a terminal outside the multiplexer. That check
+is a speed bump, not a wall.
 
 ## Use one from another machine
 

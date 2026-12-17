@@ -34,6 +34,12 @@ node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifac
 
 ## 升级
 
+**多个 profile 共用网关时如何沿用已关联的账号。** 从 Open Artifacts 0.28.5 起，在同一网关进程中，启动网关的 profile 沿用原来的设置，其他 profile 默认使用各自的 `runtime/` 目录。如果 `default` 只负责启动网关，所有为用户提供服务的 profile 都会用各自的目录。
+
+要继续以原账号发布，请在对应 profile 的 `.env` 里将 `OPEN_ARTIFACTS_HOME` 设为该账号已关联目录的绝对路径。例如，在 macOS 上，如果原来用的是 CLI 默认目录（`~/.agents/open-artifacts`），就在这个 profile 的 `.env` 里写入 `OPEN_ARTIFACTS_HOME=/Users/you/.agents/open-artifacts`，把 `you` 换成你的用户名。[不同账号要用不同的目录](#多个-profile-共用一个网关)。
+
+如果已经升级，原来的关联仍保存在旧目录中。设置好路径后重启网关即可。
+
 ```bash
 git -C ~/.hermes/plugins/open-artifacts pull
 node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes

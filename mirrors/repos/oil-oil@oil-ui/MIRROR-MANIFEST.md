@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `oil-oil/oil-ui` — 26 default patterns, 15 followed patterns, 51 file(s) materialized.
+Mirror of `oil-oil/oil-ui` — 26 default patterns, 14 followed patterns, 52 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `oil-oil/oil-ui` — 26 default patterns, 15 followed patterns, 51 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 15 |
-| Files         | 51 |
+| Followed pats | 14 |
+| Files         | 52 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,7 +65,6 @@ Mirror of `oil-oil/oil-ui` — 26 default patterns, 15 followed patterns, 51 fil
 - `references/motion.md`
 - `references/scroll-narrative.md`
 - `references/tools.md`
-- `references/ux-review.md`
 
 ## File Index
 
@@ -74,56 +73,57 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`references/style-explorer.md`](references/style-explorer.md) |
-| 2 | ✓ | [`references/ux-reviewer.md`](references/ux-reviewer.md) |
-| 3 | ✓ | [`references/visual-review.md`](references/visual-review.md) |
-| 4 | ✓ | [`SKILL.md`](SKILL.md) |
-| 5 | ✓ | [`skills/oil-motion-effect/assets/motion-kit.js`](skills/oil-motion-effect/assets/motion-kit.js) |
-| 6 | ✓ | [`skills/oil-motion-effect/assets/water.js`](skills/oil-motion-effect/assets/water.js) |
-| 7 | ✓ | [`skills/oil-motion-effect/LICENSE`](skills/oil-motion-effect/LICENSE) |
-| 8 | ✓ | [`skills/oil-motion-effect/README.md`](skills/oil-motion-effect/README.md) |
-| 9 | ✓ | [`skills/oil-motion-effect/references/check.md`](skills/oil-motion-effect/references/check.md) |
-| 10 | ✓ | [`skills/oil-motion-effect/references/coverage.md`](skills/oil-motion-effect/references/coverage.md) |
-| 11 | ✓ | [`skills/oil-motion-effect/references/feel.md`](skills/oil-motion-effect/references/feel.md) |
-| 12 | ✓ | [`skills/oil-motion-effect/references/kit.md`](skills/oil-motion-effect/references/kit.md) |
-| 13 | ✓ | [`skills/oil-motion-effect/references/patterns-ai.md`](skills/oil-motion-effect/references/patterns-ai.md) |
-| 14 | ✓ | [`skills/oil-motion-effect/references/patterns-ambient.md`](skills/oil-motion-effect/references/patterns-ambient.md) |
-| 15 | ✓ | [`skills/oil-motion-effect/references/patterns-card.md`](skills/oil-motion-effect/references/patterns-card.md) |
-| 16 | ✓ | [`skills/oil-motion-effect/references/patterns-data.md`](skills/oil-motion-effect/references/patterns-data.md) |
-| 17 | ✓ | [`skills/oil-motion-effect/references/patterns-delight.md`](skills/oil-motion-effect/references/patterns-delight.md) |
-| 18 | ✓ | [`skills/oil-motion-effect/references/patterns-entrance.md`](skills/oil-motion-effect/references/patterns-entrance.md) |
-| 19 | ✓ | [`skills/oil-motion-effect/references/patterns-feedback.md`](skills/oil-motion-effect/references/patterns-feedback.md) |
-| 20 | ✓ | [`skills/oil-motion-effect/references/patterns-form.md`](skills/oil-motion-effect/references/patterns-form.md) |
-| 21 | ✓ | [`skills/oil-motion-effect/references/patterns-game.md`](skills/oil-motion-effect/references/patterns-game.md) |
-| 22 | ✓ | [`skills/oil-motion-effect/references/patterns-gesture.md`](skills/oil-motion-effect/references/patterns-gesture.md) |
-| 23 | ✓ | [`skills/oil-motion-effect/references/patterns-media.md`](skills/oil-motion-effect/references/patterns-media.md) |
-| 24 | ✓ | [`skills/oil-motion-effect/references/patterns-navigation.md`](skills/oil-motion-effect/references/patterns-navigation.md) |
-| 25 | ✓ | [`skills/oil-motion-effect/references/patterns-one-take.md`](skills/oil-motion-effect/references/patterns-one-take.md) |
-| 26 | ✓ | [`skills/oil-motion-effect/references/patterns-page.md`](skills/oil-motion-effect/references/patterns-page.md) |
-| 27 | ✓ | [`skills/oil-motion-effect/references/patterns-scroll-story.md`](skills/oil-motion-effect/references/patterns-scroll-story.md) |
-| 28 | ✓ | [`skills/oil-motion-effect/references/patterns-scroll.md`](skills/oil-motion-effect/references/patterns-scroll.md) |
-| 29 | ✓ | [`skills/oil-motion-effect/references/patterns-text.md`](skills/oil-motion-effect/references/patterns-text.md) |
-| 30 | ✓ | [`skills/oil-motion-effect/references/patterns-transition.md`](skills/oil-motion-effect/references/patterns-transition.md) |
-| 31 | ✓ | [`skills/oil-motion-effect/references/patterns.md`](skills/oil-motion-effect/references/patterns.md) |
-| 32 | ✓ | [`skills/oil-motion-effect/references/principles.md`](skills/oil-motion-effect/references/principles.md) |
-| 33 | ✓ | [`skills/oil-motion-effect/references/stacks.md`](skills/oil-motion-effect/references/stacks.md) |
-| 34 | ✓ | [`skills/oil-motion-effect/scripts/motion_check.mjs`](skills/oil-motion-effect/scripts/motion_check.mjs) |
-| 35 | ✓ | [`skills/oil-motion-effect/scripts/spring.mjs`](skills/oil-motion-effect/scripts/spring.mjs) |
-| 36 | ✓ | [`skills/oil-motion-effect/SKILL.md`](skills/oil-motion-effect/SKILL.md) |
-| 37 | → | [`references/design-direction.md`](references/design-direction.md) |
-| 38 | → | [`references/direction-persuasion.md`](references/direction-persuasion.md) |
-| 39 | → | [`references/image-ideation.md`](references/image-ideation.md) |
-| 40 | → | [`references/layout-and-viewport.md`](references/layout-and-viewport.md) |
-| 41 | → | [`references/light-path.md`](references/light-path.md) |
-| 42 | → | [`references/media.md`](references/media.md) |
-| 43 | → | [`references/motion.md`](references/motion.md) |
-| 44 | → | [`references/play.md`](references/play.md) |
-| 45 | → | [`references/scroll-narrative.md`](references/scroll-narrative.md) |
-| 46 | → | [`references/task-explore.md`](references/task-explore.md) |
-| 47 | → | [`references/task-review.md`](references/task-review.md) |
-| 48 | → | [`references/tools.md`](references/tools.md) |
-| 49 | → | [`references/ux-review.md`](references/ux-review.md) |
-| 50 | → | [`references/visual-language.md`](references/visual-language.md) |
-| 51 | → | [`references/workdir.md`](references/workdir.md) |
+| 2 | ✓ | [`references/visual-review.md`](references/visual-review.md) |
+| 3 | ✓ | [`SKILL.md`](SKILL.md) |
+| 4 | ✓ | [`skills/oil-motion-effect/assets/motion-kit.js`](skills/oil-motion-effect/assets/motion-kit.js) |
+| 5 | ✓ | [`skills/oil-motion-effect/assets/water.js`](skills/oil-motion-effect/assets/water.js) |
+| 6 | ✓ | [`skills/oil-motion-effect/LICENSE`](skills/oil-motion-effect/LICENSE) |
+| 7 | ✓ | [`skills/oil-motion-effect/README.md`](skills/oil-motion-effect/README.md) |
+| 8 | ✓ | [`skills/oil-motion-effect/references/check.md`](skills/oil-motion-effect/references/check.md) |
+| 9 | ✓ | [`skills/oil-motion-effect/references/coverage.md`](skills/oil-motion-effect/references/coverage.md) |
+| 10 | ✓ | [`skills/oil-motion-effect/references/feel.md`](skills/oil-motion-effect/references/feel.md) |
+| 11 | ✓ | [`skills/oil-motion-effect/references/kit.md`](skills/oil-motion-effect/references/kit.md) |
+| 12 | ✓ | [`skills/oil-motion-effect/references/patterns-ai.md`](skills/oil-motion-effect/references/patterns-ai.md) |
+| 13 | ✓ | [`skills/oil-motion-effect/references/patterns-ambient.md`](skills/oil-motion-effect/references/patterns-ambient.md) |
+| 14 | ✓ | [`skills/oil-motion-effect/references/patterns-card.md`](skills/oil-motion-effect/references/patterns-card.md) |
+| 15 | ✓ | [`skills/oil-motion-effect/references/patterns-data.md`](skills/oil-motion-effect/references/patterns-data.md) |
+| 16 | ✓ | [`skills/oil-motion-effect/references/patterns-delight.md`](skills/oil-motion-effect/references/patterns-delight.md) |
+| 17 | ✓ | [`skills/oil-motion-effect/references/patterns-entrance.md`](skills/oil-motion-effect/references/patterns-entrance.md) |
+| 18 | ✓ | [`skills/oil-motion-effect/references/patterns-feedback.md`](skills/oil-motion-effect/references/patterns-feedback.md) |
+| 19 | ✓ | [`skills/oil-motion-effect/references/patterns-form.md`](skills/oil-motion-effect/references/patterns-form.md) |
+| 20 | ✓ | [`skills/oil-motion-effect/references/patterns-game.md`](skills/oil-motion-effect/references/patterns-game.md) |
+| 21 | ✓ | [`skills/oil-motion-effect/references/patterns-gesture.md`](skills/oil-motion-effect/references/patterns-gesture.md) |
+| 22 | ✓ | [`skills/oil-motion-effect/references/patterns-media.md`](skills/oil-motion-effect/references/patterns-media.md) |
+| 23 | ✓ | [`skills/oil-motion-effect/references/patterns-navigation.md`](skills/oil-motion-effect/references/patterns-navigation.md) |
+| 24 | ✓ | [`skills/oil-motion-effect/references/patterns-one-take.md`](skills/oil-motion-effect/references/patterns-one-take.md) |
+| 25 | ✓ | [`skills/oil-motion-effect/references/patterns-page.md`](skills/oil-motion-effect/references/patterns-page.md) |
+| 26 | ✓ | [`skills/oil-motion-effect/references/patterns-scroll-story.md`](skills/oil-motion-effect/references/patterns-scroll-story.md) |
+| 27 | ✓ | [`skills/oil-motion-effect/references/patterns-scroll.md`](skills/oil-motion-effect/references/patterns-scroll.md) |
+| 28 | ✓ | [`skills/oil-motion-effect/references/patterns-text.md`](skills/oil-motion-effect/references/patterns-text.md) |
+| 29 | ✓ | [`skills/oil-motion-effect/references/patterns-transition.md`](skills/oil-motion-effect/references/patterns-transition.md) |
+| 30 | ✓ | [`skills/oil-motion-effect/references/patterns.md`](skills/oil-motion-effect/references/patterns.md) |
+| 31 | ✓ | [`skills/oil-motion-effect/references/principles.md`](skills/oil-motion-effect/references/principles.md) |
+| 32 | ✓ | [`skills/oil-motion-effect/references/stacks.md`](skills/oil-motion-effect/references/stacks.md) |
+| 33 | ✓ | [`skills/oil-motion-effect/scripts/motion_check.mjs`](skills/oil-motion-effect/scripts/motion_check.mjs) |
+| 34 | ✓ | [`skills/oil-motion-effect/scripts/spring.mjs`](skills/oil-motion-effect/scripts/spring.mjs) |
+| 35 | ✓ | [`skills/oil-motion-effect/SKILL.md`](skills/oil-motion-effect/SKILL.md) |
+| 36 | ✓ | [`skills/oil-ux/LICENSE`](skills/oil-ux/LICENSE) |
+| 37 | ✓ | [`skills/oil-ux/README.md`](skills/oil-ux/README.md) |
+| 38 | ✓ | [`skills/oil-ux/SKILL.md`](skills/oil-ux/SKILL.md) |
+| 39 | → | [`references/design-direction.md`](references/design-direction.md) |
+| 40 | → | [`references/direction-persuasion.md`](references/direction-persuasion.md) |
+| 41 | → | [`references/image-ideation.md`](references/image-ideation.md) |
+| 42 | → | [`references/layout-and-viewport.md`](references/layout-and-viewport.md) |
+| 43 | → | [`references/light-path.md`](references/light-path.md) |
+| 44 | → | [`references/media.md`](references/media.md) |
+| 45 | → | [`references/motion.md`](references/motion.md) |
+| 46 | → | [`references/play.md`](references/play.md) |
+| 47 | → | [`references/scroll-narrative.md`](references/scroll-narrative.md) |
+| 48 | → | [`references/task-explore.md`](references/task-explore.md) |
+| 49 | → | [`references/task-review.md`](references/task-review.md) |
+| 50 | → | [`references/tools.md`](references/tools.md) |
+| 51 | → | [`references/visual-language.md`](references/visual-language.md) |
+| 52 | → | [`references/workdir.md`](references/workdir.md) |
 
 ---
 

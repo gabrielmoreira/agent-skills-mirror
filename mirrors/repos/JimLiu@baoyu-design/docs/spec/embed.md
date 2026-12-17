@@ -9,7 +9,8 @@ This page lists the messages between an artifact's Shell (or the home page) and 
 ## Channels
 
 A [portal displaying a site artifact](../hosting.md#embedding-an-artifact-in-a-portal) uses neither channel.
-Its iframe sends no `shell_hello` and ignores `host_hello` and `goto` from the parent.
+Its iframe sends `shell_hello` to the portal's origin (not to `*`) on each load and when the title changes, with the
+artifact's address on the site in `artifact`. It sends nothing else and ignores `host_hello` and `goto`.
 
 | Mode | How messages travel |
 | --- | --- |

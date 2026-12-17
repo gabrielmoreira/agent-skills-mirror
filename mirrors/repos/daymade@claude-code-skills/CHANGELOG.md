@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **cloudflare-troubleshooting** (v1.1.2 → v1.1.3). Document R2 custom-domain `HTTP 403` / error `1010` Browser Integrity Check rejections on bare `Python-urllib/*` probes in `references/common_issues.md`, with UA comparison and probe-header configuration before weakening zone-wide protection.
+
+- **tunnel-doctor** (v1.18.32 → v1.18.33). Add custom/private DERP rollout acceptance in `references/tailscale_peer_relay_acceptance.md`: distinguish `tailscale netcheck` nearest-DERP latency from active `Self.Relay` / `tailscale ping` relay paths when already-connected peers stay pinned to an older Home DERP until `tailscaled` re-elects or restarts.
+
+- **macos-cleaner** (`daymade-macos` v1.36.14 → v1.36.15). Deduplicate the high-inode volume `lsof` fallback by keeping the canonical rule in `references/whole-volume-diagnosis.md` and linking to it from `references/cleanup_targets.md`.
+
+- **macos-cleaner** (`daymade-macos` v1.36.13 → v1.36.14). Document high-inode volume guardrails in `references/whole-volume-diagnosis.md` and `references/cleanup_targets.md`: avoid recursive `lsof +D` across an entire high-inode volume root (prefer mountpoint-level `lsof <mountpoint>` or filtered `lsof -nP`) and use bounded parallel per-child `du -x -k -s` when a single-threaded `du -d 1` times out.
+
+- **ghostty-use** (v1.20.8 → v1.20.9). Make `apply_recorded_tab_order` survive Ghostty 1.4 `move_tab` semantics (verified 2026-12-16 on Ghostty 1.4.0): plan selection sort with nonpositive deltas only — every `+N` lands the tab at the end of the window — and select each target tab before its dedicated single-move osascript, because the action applies to the focused tab regardless of the AppleScript target.
+
+- **claude-switch-models-setup** (`daymade-claude-code` v5.3.62 → v5.3.63). Restore global `CLAUDE.md` loading for isolated profiles after Claude Code 2.1.347, preserve profile-local instructions, and reject unsafe import targets.
+
+- **skill-creator** (`daymade-skill` v1.84.32 → v1.85.0). Add the domain-agnostic 6-gate evidence-first skill design reference (`references/evidence-first-skill-design.md`) and 30-second Pre-Ship Anti-Trap Checklist (Composition Verdict, Empirical Ground-Truth & Failure Archaeology, Pre-Code Cross-Rule Conflict Resolution, Thin Prose + Deterministic Stdlib Gates, Independent Bidirectional Adversarial Probe, and Mandatory Real-Task Dogfooding).
 - **git-safety-net** (v1.33.24 → v1.33.25). Route stale checkout contents to mixed-WIP recovery and clarify the stop when guarded synchronization refuses a path.
 - **git-safety-net** (v1.33.23 → v1.33.24). Refuse shared worktree redirects and verify the destination before each sparse checkout write.
 - **git-safety-net** (v1.33.22 → v1.33.23). Trace staged residue to former checkout tips and verify the index, disk and affected local checks after synchronization.

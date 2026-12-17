@@ -1,0 +1,30 @@
+# Skill Relay
+
+> Find GitHub agent skills for a task in English or Korean. Compare steps, remove overlaps and review source links. Codex, Claude Code and GitHub Copilot CLI setup is available. Chat sharing is optional.
+
+## Read-only data
+
+- [Catalog](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/catalog): Match a task locally against skills[].keywords and purpose. Check the pinned SKILL.md hash, source and license before use.
+- [Plans](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/packages): Choose en or ko for single workflows. The combined map contains ordered two-goal plans with optional steps and link fragments. Missing evidence is unknown.
+- [Manual references](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/references): Review links and cautions separately from executable skills.
+- [Pending candidates](https://skill-relay-online-v03.kisikisi89.chatgpt.site/api/candidates): Public project observations for further review. Pending entries are outside the curated catalog.
+
+These GET endpoints take no chat text. Keep search terms and private project data local. Download, installation and statistics sharing are separate choices.
+
+## Worked examples
+
+- [Stock ledger and reorder review](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/inventory) · [재고 수불표와 발주 검토](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/inventory)
+- [Product listings and checkout tests](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/store) · [쇼핑몰 상품 등록과 주문 테스트](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/store)
+- [Website launch and sign-up checks](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/site) · [웹사이트 출시 전 화면과 가입 절차 점검](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/site)
+- [From business plan to pitch deck](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/pitch) · [사업계획서에서 투자 발표 자료까지](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/pitch)
+- [Monthly sales analysis and reporting](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/report) · [매출 분석과 월간 보고서 작성](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/report)
+- [Meeting agendas, minutes and follow-up](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/meeting) · [회의 안건부터 담당자별 후속 조치까지](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/meeting)
+- [Design a skill or an MCP tool](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/packages/agent) · [반복 업무를 스킬이나 MCP 도구로 설계하기](https://skill-relay-online-v03.kisikisi89.chatgpt.site/packages/agent)
+
+## Setup and review
+
+- [English installation guide](https://skill-relay-online-v03.kisikisi89.chatgpt.site/en/install) · [한국어 설치 안내](https://skill-relay-online-v03.kisikisi89.chatgpt.site/install)
+- [Agent skills index](https://skill-relay-online-v03.kisikisi89.chatgpt.site/.well-known/agent-skills/index.json): Published skill metadata.
+- [Review candidates](https://skill-relay-online-v03.kisikisi89.chatgpt.site/candidates): Source, license and checksum availability.
+- [Sharing settings](https://skill-relay-online-v03.kisikisi89.chatgpt.site/connect): Sharing choices and withdrawal.
+- [Source repository](https://github.com/mr77555-debug/skill-relay): Offline planner, optional installer and local candidate search.

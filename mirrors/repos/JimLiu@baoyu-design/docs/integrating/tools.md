@@ -16,17 +16,25 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page; `thread_id` takes an id, a unique prefix or a number (`"#12"`), and `read` answers each thread's number `n` and a message's `annotation` (marks, and `picture`: a PNG in the artifact folder, an absolute path on this computer; through a site's remote MCP, its path under the artifact folder) |
 
-An MCP client also gets `ShowArtifact` when it declares MCP Apps (`io.modelcontextprotocol/ui`). A native-tools adapter
-does not need it: it shows pages itself ([embedding](embedding.md)).
+The local daemon offers `ShowArtifact` to clients that declare MCP Apps (`io.modelcontextprotocol/ui`).
+If the client lists `mimeTypes`, include `text/html;profile=mcp-app`. A native-tools adapter
+[shows pages itself](embedding.md).
 
-The view `ShowArtifact` shows frames the page from the daemon's address on this computer. Its `_meta.ui.csp.frameDomains`
-names that origin, and `_meta["openai/ui"].permissions.loopbackNetwork` asks a host that keeps MCP Apps on a public
-origin to let the frame through, since Chromium's Local Network Access blocks it otherwise. A host must also keep that
-http origin in the view's `frame-src`: Codex keeps only https frame domains, so its cards refuse the page. The view knows
-the page showed when the Shell sends `shell_hello` to its parent. When the view's CSP refuses the frame
-(`securitypolicyviolation`), it says so at once, with Open in browser and the address to copy. When no `shell_hello`
-comes in time, it says the page did not show, with Retry as well. When `ui/open-link` fails, returns `isError` or gets
-no answer within 3 seconds, it points to the address to copy.
+The default view (`ui://open-artifacts/view.html`) frames the live page. Its `_meta.ui.csp.frameDomains` names
+the daemon's origin. Keep that HTTP origin in the view's `frame-src`. When the host serves MCP Apps from a public
+origin, `_meta["openai/ui"].permissions.loopbackNetwork` asks it to allow the frame through Chromium's Local
+Network Access check. The Shell sends `shell_hello` when it appears. If the frame violates the content security
+policy (`securitypolicyviolation`), the view offers **Open in browser** and the address to copy immediately. If
+`shell_hello` times out, it also offers **Retry**. If `ui/open-link` fails, returns `isError` or gets no answer
+within 3 seconds, the view points to the address to copy.
+
+With MCP Apps enabled, `clientInfo.name` selects a read-only card for `codex-mcp-client` (Codex Desktop) and
+`github/autopilot` (GitHub Copilot desktop app). Read `ui://open-artifacts/preview.html` from the tool's
+`_meta.ui.resourceUri`. The card uses MCP `tools/call` to call `ArtifactPreview {url, page?}` for an image, a
+slide (numbered from 1) or Data chart values. Honor `_meta.ui.visibility: ["app"]` and expose only
+`ShowArtifact` to the model for previews. The card links to the full editor for changes and comments, or to
+the library if `url` is omitted. In this mode, the daemon also accepts the earlier
+`ui://open-artifacts/copilot.html` and `ui://open-artifacts/view.html` addresses for cached tool definitions.
 
 Each call returns a result object. Besides what the action returns, it may carry `error` (`code`, `message`, `fix`),
 `next` and `note` (what to do next), `notes` (lines such as an ownership change), `current` (the newer content on a

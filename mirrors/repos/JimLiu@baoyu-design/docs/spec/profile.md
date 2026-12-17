@@ -62,7 +62,7 @@ somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`). They 
 | --- | --- | --- |
 | `offer` | `asked` (default), `allowed` | make artifacts only when asked, or offer them for the types the person allowed |
 | `reuse` | `workspace` (default), `session`, `none` | how far `quickstart` looks for an existing artifact to reuse |
-| `artifacts` | `home`, `workspace` | where a session's new artifacts go when the call names no folder and neither the person nor the project chose: under the person's Open Artifacts folder (`~/OpenArtifacts/<project>/<slug>`), or in the session's workspace (`<workspace>/artifacts/<slug>`, with a `.gitignore` when the daemon makes that folder in a Git checkout). Left out: `home`. Say `workspace` when your app does not let its agent write outside the working folder ([Settings](../settings.md)) |
+| `artifacts` | `home`, `workspace` | where a session's new artifacts go when the call names no folder and neither the person nor the project chose: under the person's Open Artifacts folder (`~/OpenArtifacts/<project>/<slug>`), or in the session's workspace (`<workspace>/artifacts/<slug>`, with a `.gitignore` when the daemon makes that folder in a Git checkout). Left out: `home`. Say `workspace` when your app does not let its agent write outside the working folder ([Settings](../settings.md)) This policy controls files on this computer. The [site default folder](../library.md#folders-on-a-site) applies separately. |
 | `roles` | `{ <role>: { create?, modify?, remove?, reply? } }` | what a session of each role may do ([tools](../integrating/tools.md#session-permissions)) |
 | `confirm` | `ActionKind[]` | the action kinds the person approves each time; the skill tells the agent so |
 

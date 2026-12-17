@@ -98,6 +98,8 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 `--harness` names your harness, so calls from it are tied to your profile (its agent name, its sessions). The agent gets
 `Artifact`, `ArtifactData` and `ArtifactComments`, and `ShowArtifact` when the client shows MCP Apps.
+The default view embeds the live page. The Codex and GitHub Copilot desktop apps use a
+[read-only preview](integrating/tools.md) with an app-only tool, `ArtifactPreview`.
 
 The session id comes from your profile's `sessionEnv`. When your app's variable is set in every terminal it opens, the
 person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `sessionEnv`, which marks a command as an

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 4 followed patterns, 921 file(s) materialized.
+Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 4 followed patterns, 923 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rlaope/oh-my-hermes` — 26 default patterns, 4 followed patterns, 92
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 921 |
+| Files         | 923 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -914,75 +914,77 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 850 | ✓ | [`skills/omh-verification-gate/references/requirement-coverage-map.md`](skills/omh-verification-gate/references/requirement-coverage-map.md) |
 | 851 | ✓ | [`skills/omh-verification-gate/references/test-authoring.md`](skills/omh-verification-gate/references/test-authoring.md) |
 | 852 | ✓ | [`skills/omh-verification-gate/SKILL.md`](skills/omh-verification-gate/SKILL.md) |
-| 853 | ✓ | [`skills/omh-visual-qa/references/design-study.md`](skills/omh-visual-qa/references/design-study.md) |
-| 854 | ✓ | [`skills/omh-visual-qa/references/full-contract.md`](skills/omh-visual-qa/references/full-contract.md) |
-| 855 | ✓ | [`skills/omh-visual-qa/references/interaction-engineering.md`](skills/omh-visual-qa/references/interaction-engineering.md) |
-| 856 | ✓ | [`skills/omh-visual-qa/references/motion-continuity.md`](skills/omh-visual-qa/references/motion-continuity.md) |
-| 857 | ✓ | [`skills/omh-visual-qa/references/playable-check.md`](skills/omh-visual-qa/references/playable-check.md) |
-| 858 | ✓ | [`skills/omh-visual-qa/references/visual-verdict-contract.md`](skills/omh-visual-qa/references/visual-verdict-contract.md) |
-| 859 | ✓ | [`skills/omh-visual-qa/SKILL.md`](skills/omh-visual-qa/SKILL.md) |
-| 860 | ✓ | [`skills/omh-voice-input/references/full-contract.md`](skills/omh-voice-input/references/full-contract.md) |
-| 861 | ✓ | [`skills/omh-voice-input/SKILL.md`](skills/omh-voice-input/SKILL.md) |
-| 862 | ✓ | [`skills/omh-web-research/references/design-study.md`](skills/omh-web-research/references/design-study.md) |
-| 863 | ✓ | [`skills/omh-web-research/references/full-contract.md`](skills/omh-web-research/references/full-contract.md) |
-| 864 | ✓ | [`skills/omh-web-research/references/search-examples.md`](skills/omh-web-research/references/search-examples.md) |
-| 865 | ✓ | [`skills/omh-web-research/references/search-fields.md`](skills/omh-web-research/references/search-fields.md) |
-| 866 | ✓ | [`skills/omh-web-research/references/search-method.md`](skills/omh-web-research/references/search-method.md) |
-| 867 | ✓ | [`skills/omh-web-research/SKILL.md`](skills/omh-web-research/SKILL.md) |
-| 868 | ✓ | [`skills/omh-websearch-setup/references/full-contract.md`](skills/omh-websearch-setup/references/full-contract.md) |
-| 869 | ✓ | [`skills/omh-websearch-setup/SKILL.md`](skills/omh-websearch-setup/SKILL.md) |
-| 870 | ✓ | [`skills/omh-wiki/references/handover-artifacts.md`](skills/omh-wiki/references/handover-artifacts.md) |
-| 871 | ✓ | [`skills/omh-wiki/references/vault-knowledge.md`](skills/omh-wiki/references/vault-knowledge.md) |
-| 872 | ✓ | [`skills/omh-wiki/references/wiki-blueprint.md`](skills/omh-wiki/references/wiki-blueprint.md) |
-| 873 | ✓ | [`skills/omh-wiki/references/wiki-ecosystem.md`](skills/omh-wiki/references/wiki-ecosystem.md) |
-| 874 | ✓ | [`skills/omh-wiki/references/wiki-operations.md`](skills/omh-wiki/references/wiki-operations.md) |
-| 875 | ✓ | [`skills/omh-wiki/references/wiki-patterns.md`](skills/omh-wiki/references/wiki-patterns.md) |
-| 876 | ✓ | [`skills/omh-wiki/SKILL.md`](skills/omh-wiki/SKILL.md) |
-| 877 | ✓ | [`skills/omh-workflow-learning/references/full-contract.md`](skills/omh-workflow-learning/references/full-contract.md) |
-| 878 | ✓ | [`skills/omh-workflow-learning/SKILL.md`](skills/omh-workflow-learning/SKILL.md) |
-| 879 | ✓ | [`skills/omh-workspace-audit/references/full-contract.md`](skills/omh-workspace-audit/references/full-contract.md) |
-| 880 | ✓ | [`skills/omh-workspace-audit/SKILL.md`](skills/omh-workspace-audit/SKILL.md) |
-| 881 | ✓ | [`skills/ulw-context/references/decision-frontier.md`](skills/ulw-context/references/decision-frontier.md) |
-| 882 | ✓ | [`skills/ulw-context/references/project-terms.md`](skills/ulw-context/references/project-terms.md) |
-| 883 | ✓ | [`skills/ulw-context/SKILL.md`](skills/ulw-context/SKILL.md) |
-| 884 | ✓ | [`skills/ulw-interview/references/ambiguity-taxonomy.md`](skills/ulw-interview/references/ambiguity-taxonomy.md) |
-| 885 | ✓ | [`skills/ulw-interview/SKILL.md`](skills/ulw-interview/SKILL.md) |
-| 886 | ✓ | [`skills/ulw-loop/references/board-iteration.md`](skills/ulw-loop/references/board-iteration.md) |
-| 887 | ✓ | [`skills/ulw-loop/references/design-study.md`](skills/ulw-loop/references/design-study.md) |
-| 888 | ✓ | [`skills/ulw-loop/references/experiment-tree.md`](skills/ulw-loop/references/experiment-tree.md) |
-| 889 | ✓ | [`skills/ulw-loop/references/goal-constraint-discipline.md`](skills/ulw-loop/references/goal-constraint-discipline.md) |
-| 890 | ✓ | [`skills/ulw-loop/references/loop-design-review.md`](skills/ulw-loop/references/loop-design-review.md) |
-| 891 | ✓ | [`skills/ulw-loop/references/measured-loop-discipline.md`](skills/ulw-loop/references/measured-loop-discipline.md) |
-| 892 | ✓ | [`skills/ulw-loop/SKILL.md`](skills/ulw-loop/SKILL.md) |
-| 893 | ✓ | [`skills/ulw-maestro/references/executor-prompt-composition.md`](skills/ulw-maestro/references/executor-prompt-composition.md) |
-| 894 | ✓ | [`skills/ulw-maestro/SKILL.md`](skills/ulw-maestro/SKILL.md) |
-| 895 | ✓ | [`skills/ulw-perf/SKILL.md`](skills/ulw-perf/SKILL.md) |
-| 896 | ✓ | [`skills/ulw-plan/SKILL.md`](skills/ulw-plan/SKILL.md) |
-| 897 | ✓ | [`skills/ulw-qa/references/board-fanin.md`](skills/ulw-qa/references/board-fanin.md) |
-| 898 | ✓ | [`skills/ulw-qa/references/design-study.md`](skills/ulw-qa/references/design-study.md) |
-| 899 | ✓ | [`skills/ulw-qa/references/interaction-engineering.md`](skills/ulw-qa/references/interaction-engineering.md) |
-| 900 | ✓ | [`skills/ulw-qa/references/manual-test-guide.md`](skills/ulw-qa/references/manual-test-guide.md) |
-| 901 | ✓ | [`skills/ulw-qa/SKILL.md`](skills/ulw-qa/SKILL.md) |
-| 902 | ✓ | [`skills/ulw-research/references/briefing-format.md`](skills/ulw-research/references/briefing-format.md) |
-| 903 | ✓ | [`skills/ulw-research/references/design-study.md`](skills/ulw-research/references/design-study.md) |
-| 904 | ✓ | [`skills/ulw-research/references/evidence-records.md`](skills/ulw-research/references/evidence-records.md) |
-| 905 | ✓ | [`skills/ulw-research/references/search-examples.md`](skills/ulw-research/references/search-examples.md) |
-| 906 | ✓ | [`skills/ulw-research/references/search-fields.md`](skills/ulw-research/references/search-fields.md) |
-| 907 | ✓ | [`skills/ulw-research/references/search-method.md`](skills/ulw-research/references/search-method.md) |
-| 908 | ✓ | [`skills/ulw-research/SKILL.md`](skills/ulw-research/SKILL.md) |
-| 909 | ✓ | [`skills/ulw-work/references/campaign-orchestrator.md`](skills/ulw-work/references/campaign-orchestrator.md) |
-| 910 | ✓ | [`skills/ulw-work/references/dependency-topology.md`](skills/ulw-work/references/dependency-topology.md) |
-| 911 | ✓ | [`skills/ulw-work/references/execution-rulings.md`](skills/ulw-work/references/execution-rulings.md) |
-| 912 | ✓ | [`skills/ulw-work/references/file-ownership-manifest.md`](skills/ulw-work/references/file-ownership-manifest.md) |
-| 913 | ✓ | [`skills/ulw-work/references/kanban-lane.md`](skills/ulw-work/references/kanban-lane.md) |
-| 914 | ✓ | [`skills/ulw-work/references/native-delegation.md`](skills/ulw-work/references/native-delegation.md) |
-| 915 | ✓ | [`skills/ulw-work/references/tdd-red-green.md`](skills/ulw-work/references/tdd-red-green.md) |
-| 916 | ✓ | [`skills/ulw-work/references/team-lane.md`](skills/ulw-work/references/team-lane.md) |
-| 917 | ✓ | [`skills/ulw-work/SKILL.md`](skills/ulw-work/SKILL.md) |
-| 918 | → | [`apps/omher/DESIGN.md`](apps/omher/DESIGN.md) |
-| 919 | → | [`docs/AGENT-INVARIANTS.md`](docs/AGENT-INVARIANTS.md) |
-| 920 | → | [`docs/OMH-TUI-BOUNDARY.md`](docs/OMH-TUI-BOUNDARY.md) |
-| 921 | → | [`docs/OMHER-BOUNDARY.md`](docs/OMHER-BOUNDARY.md) |
+| 853 | ✓ | [`skills/omh-verification-gate/toolkit/README.md`](skills/omh-verification-gate/toolkit/README.md) |
+| 854 | ✓ | [`skills/omh-verification-gate/toolkit/scripts/witness.py`](skills/omh-verification-gate/toolkit/scripts/witness.py) |
+| 855 | ✓ | [`skills/omh-visual-qa/references/design-study.md`](skills/omh-visual-qa/references/design-study.md) |
+| 856 | ✓ | [`skills/omh-visual-qa/references/full-contract.md`](skills/omh-visual-qa/references/full-contract.md) |
+| 857 | ✓ | [`skills/omh-visual-qa/references/interaction-engineering.md`](skills/omh-visual-qa/references/interaction-engineering.md) |
+| 858 | ✓ | [`skills/omh-visual-qa/references/motion-continuity.md`](skills/omh-visual-qa/references/motion-continuity.md) |
+| 859 | ✓ | [`skills/omh-visual-qa/references/playable-check.md`](skills/omh-visual-qa/references/playable-check.md) |
+| 860 | ✓ | [`skills/omh-visual-qa/references/visual-verdict-contract.md`](skills/omh-visual-qa/references/visual-verdict-contract.md) |
+| 861 | ✓ | [`skills/omh-visual-qa/SKILL.md`](skills/omh-visual-qa/SKILL.md) |
+| 862 | ✓ | [`skills/omh-voice-input/references/full-contract.md`](skills/omh-voice-input/references/full-contract.md) |
+| 863 | ✓ | [`skills/omh-voice-input/SKILL.md`](skills/omh-voice-input/SKILL.md) |
+| 864 | ✓ | [`skills/omh-web-research/references/design-study.md`](skills/omh-web-research/references/design-study.md) |
+| 865 | ✓ | [`skills/omh-web-research/references/full-contract.md`](skills/omh-web-research/references/full-contract.md) |
+| 866 | ✓ | [`skills/omh-web-research/references/search-examples.md`](skills/omh-web-research/references/search-examples.md) |
+| 867 | ✓ | [`skills/omh-web-research/references/search-fields.md`](skills/omh-web-research/references/search-fields.md) |
+| 868 | ✓ | [`skills/omh-web-research/references/search-method.md`](skills/omh-web-research/references/search-method.md) |
+| 869 | ✓ | [`skills/omh-web-research/SKILL.md`](skills/omh-web-research/SKILL.md) |
+| 870 | ✓ | [`skills/omh-websearch-setup/references/full-contract.md`](skills/omh-websearch-setup/references/full-contract.md) |
+| 871 | ✓ | [`skills/omh-websearch-setup/SKILL.md`](skills/omh-websearch-setup/SKILL.md) |
+| 872 | ✓ | [`skills/omh-wiki/references/handover-artifacts.md`](skills/omh-wiki/references/handover-artifacts.md) |
+| 873 | ✓ | [`skills/omh-wiki/references/vault-knowledge.md`](skills/omh-wiki/references/vault-knowledge.md) |
+| 874 | ✓ | [`skills/omh-wiki/references/wiki-blueprint.md`](skills/omh-wiki/references/wiki-blueprint.md) |
+| 875 | ✓ | [`skills/omh-wiki/references/wiki-ecosystem.md`](skills/omh-wiki/references/wiki-ecosystem.md) |
+| 876 | ✓ | [`skills/omh-wiki/references/wiki-operations.md`](skills/omh-wiki/references/wiki-operations.md) |
+| 877 | ✓ | [`skills/omh-wiki/references/wiki-patterns.md`](skills/omh-wiki/references/wiki-patterns.md) |
+| 878 | ✓ | [`skills/omh-wiki/SKILL.md`](skills/omh-wiki/SKILL.md) |
+| 879 | ✓ | [`skills/omh-workflow-learning/references/full-contract.md`](skills/omh-workflow-learning/references/full-contract.md) |
+| 880 | ✓ | [`skills/omh-workflow-learning/SKILL.md`](skills/omh-workflow-learning/SKILL.md) |
+| 881 | ✓ | [`skills/omh-workspace-audit/references/full-contract.md`](skills/omh-workspace-audit/references/full-contract.md) |
+| 882 | ✓ | [`skills/omh-workspace-audit/SKILL.md`](skills/omh-workspace-audit/SKILL.md) |
+| 883 | ✓ | [`skills/ulw-context/references/decision-frontier.md`](skills/ulw-context/references/decision-frontier.md) |
+| 884 | ✓ | [`skills/ulw-context/references/project-terms.md`](skills/ulw-context/references/project-terms.md) |
+| 885 | ✓ | [`skills/ulw-context/SKILL.md`](skills/ulw-context/SKILL.md) |
+| 886 | ✓ | [`skills/ulw-interview/references/ambiguity-taxonomy.md`](skills/ulw-interview/references/ambiguity-taxonomy.md) |
+| 887 | ✓ | [`skills/ulw-interview/SKILL.md`](skills/ulw-interview/SKILL.md) |
+| 888 | ✓ | [`skills/ulw-loop/references/board-iteration.md`](skills/ulw-loop/references/board-iteration.md) |
+| 889 | ✓ | [`skills/ulw-loop/references/design-study.md`](skills/ulw-loop/references/design-study.md) |
+| 890 | ✓ | [`skills/ulw-loop/references/experiment-tree.md`](skills/ulw-loop/references/experiment-tree.md) |
+| 891 | ✓ | [`skills/ulw-loop/references/goal-constraint-discipline.md`](skills/ulw-loop/references/goal-constraint-discipline.md) |
+| 892 | ✓ | [`skills/ulw-loop/references/loop-design-review.md`](skills/ulw-loop/references/loop-design-review.md) |
+| 893 | ✓ | [`skills/ulw-loop/references/measured-loop-discipline.md`](skills/ulw-loop/references/measured-loop-discipline.md) |
+| 894 | ✓ | [`skills/ulw-loop/SKILL.md`](skills/ulw-loop/SKILL.md) |
+| 895 | ✓ | [`skills/ulw-maestro/references/executor-prompt-composition.md`](skills/ulw-maestro/references/executor-prompt-composition.md) |
+| 896 | ✓ | [`skills/ulw-maestro/SKILL.md`](skills/ulw-maestro/SKILL.md) |
+| 897 | ✓ | [`skills/ulw-perf/SKILL.md`](skills/ulw-perf/SKILL.md) |
+| 898 | ✓ | [`skills/ulw-plan/SKILL.md`](skills/ulw-plan/SKILL.md) |
+| 899 | ✓ | [`skills/ulw-qa/references/board-fanin.md`](skills/ulw-qa/references/board-fanin.md) |
+| 900 | ✓ | [`skills/ulw-qa/references/design-study.md`](skills/ulw-qa/references/design-study.md) |
+| 901 | ✓ | [`skills/ulw-qa/references/interaction-engineering.md`](skills/ulw-qa/references/interaction-engineering.md) |
+| 902 | ✓ | [`skills/ulw-qa/references/manual-test-guide.md`](skills/ulw-qa/references/manual-test-guide.md) |
+| 903 | ✓ | [`skills/ulw-qa/SKILL.md`](skills/ulw-qa/SKILL.md) |
+| 904 | ✓ | [`skills/ulw-research/references/briefing-format.md`](skills/ulw-research/references/briefing-format.md) |
+| 905 | ✓ | [`skills/ulw-research/references/design-study.md`](skills/ulw-research/references/design-study.md) |
+| 906 | ✓ | [`skills/ulw-research/references/evidence-records.md`](skills/ulw-research/references/evidence-records.md) |
+| 907 | ✓ | [`skills/ulw-research/references/search-examples.md`](skills/ulw-research/references/search-examples.md) |
+| 908 | ✓ | [`skills/ulw-research/references/search-fields.md`](skills/ulw-research/references/search-fields.md) |
+| 909 | ✓ | [`skills/ulw-research/references/search-method.md`](skills/ulw-research/references/search-method.md) |
+| 910 | ✓ | [`skills/ulw-research/SKILL.md`](skills/ulw-research/SKILL.md) |
+| 911 | ✓ | [`skills/ulw-work/references/campaign-orchestrator.md`](skills/ulw-work/references/campaign-orchestrator.md) |
+| 912 | ✓ | [`skills/ulw-work/references/dependency-topology.md`](skills/ulw-work/references/dependency-topology.md) |
+| 913 | ✓ | [`skills/ulw-work/references/execution-rulings.md`](skills/ulw-work/references/execution-rulings.md) |
+| 914 | ✓ | [`skills/ulw-work/references/file-ownership-manifest.md`](skills/ulw-work/references/file-ownership-manifest.md) |
+| 915 | ✓ | [`skills/ulw-work/references/kanban-lane.md`](skills/ulw-work/references/kanban-lane.md) |
+| 916 | ✓ | [`skills/ulw-work/references/native-delegation.md`](skills/ulw-work/references/native-delegation.md) |
+| 917 | ✓ | [`skills/ulw-work/references/tdd-red-green.md`](skills/ulw-work/references/tdd-red-green.md) |
+| 918 | ✓ | [`skills/ulw-work/references/team-lane.md`](skills/ulw-work/references/team-lane.md) |
+| 919 | ✓ | [`skills/ulw-work/SKILL.md`](skills/ulw-work/SKILL.md) |
+| 920 | → | [`apps/omher/DESIGN.md`](apps/omher/DESIGN.md) |
+| 921 | → | [`docs/AGENT-INVARIANTS.md`](docs/AGENT-INVARIANTS.md) |
+| 922 | → | [`docs/OMH-TUI-BOUNDARY.md`](docs/OMH-TUI-BOUNDARY.md) |
+| 923 | → | [`docs/OMHER-BOUNDARY.md`](docs/OMHER-BOUNDARY.md) |
 
 ---
 

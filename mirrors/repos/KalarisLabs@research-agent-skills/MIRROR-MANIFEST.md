@@ -2493,7 +2493,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2432 | ✓ | [`skills/zarr-python/references/storage_backends.md`](skills/zarr-python/references/storage_backends.md) |
 | 2433 | ✓ | [`skills/zarr-python/references/v3_migration.md`](skills/zarr-python/references/v3_migration.md) |
 | 2434 | ✓ | [`skills/zarr-python/SKILL.md`](skills/zarr-python/SKILL.md) |
-| 2435 | ✓ | [`web/llms.txt`](web/llms.txt) |
+| 2435 | ✓ | [`web/public/llms.txt`](web/public/llms.txt) |
 
 ---
 

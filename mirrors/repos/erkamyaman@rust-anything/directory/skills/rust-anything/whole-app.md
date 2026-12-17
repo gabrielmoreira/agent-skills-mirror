@@ -314,6 +314,8 @@ mismatches as shapes in `rust/app-cases/shadow/mismatches.jsonl`. With `--keep`,
 request goes to `rust/app-cases/shadow/inputs.jsonl`; `app record --inputs` on it turns them into
 cases to fix with `app replay --case`.
 
+For nondeterministic dependencies, check whether the installed CLI supports `app shadow-replay`. Capture approved samples once and replay offline with an independent expected count. Change a request and confirm the runner withholds its reply. For client ports use `app client-check` with separate measurements from both implementations. Never infer coverage from a generated plan alone.
+
 <!-- skillunit:start cli-app-shadow-sampling -->
 Use `--path-prefix /v1` or `--sample-every <N>` to restrict `app shadow` comparisons to
 eligible `GET`, `HEAD` and `OPTIONS` requests. `--requests <N>` stops the proxy after N

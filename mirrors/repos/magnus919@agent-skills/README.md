@@ -184,6 +184,94 @@ Expert-level ICC profile color management for open-source workflows. Covers colo
 
 Create, adapt, and revise practical community guides with local evidence, participant activities and worksheets, facilitator instructions, and maintenance plans. Supports short workshops and longer programs, with an original apartment-community example, an offline consistency checker, and eight output-quality eval scenarios.
 
+### [compliance](compliance/SKILL.md)
+
+Triage buyer questionnaires and overlapping obligations, compare evidence by scope and period, and assign open questions to reviewers.
+
+### [compliance-ccpa](compliance-ccpa/SKILL.md)
+
+Prepare a California notice, rights and advertising partner matrix for California CCPA and CPRA.
+
+### [compliance-cmmc](compliance-cmmc/SKILL.md)
+
+Prepare a level, assessment, affirmation and supplier obligations register for CMMC acquisition readiness.
+
+### [compliance-cyber-essentials](compliance-cyber-essentials/SKILL.md)
+
+Prepare a scope statement, questionnaire evidence pack and Plus preparation plan for UK Cyber Essentials.
+
+### [compliance-dora](compliance-dora/SKILL.md)
+
+Prepare an ICT register, contract gap review and incident reporting plan for EU DORA operational resilience.
+
+### [compliance-eu-ai-act](compliance-eu-ai-act/SKILL.md)
+
+Prepare an operator classification, obligation map and monitoring file for EU AI Act.
+
+### [compliance-eu-cra](compliance-eu-cra/SKILL.md)
+
+Prepare a product file, conformity route and vulnerability handling register for EU Cyber Resilience Act.
+
+### [compliance-fedramp](compliance-fedramp/SKILL.md)
+
+Prepare a certification path decision, package inventory and monitoring plan for FedRAMP cloud service.
+
+### [compliance-gdpr](compliance-gdpr/SKILL.md)
+
+Prepare a purpose register and rights, DPIA and transfer decision record for EU GDPR processing.
+
+### [compliance-glba](compliance-glba/SKILL.md)
+
+Prepare a scope memo, safeguards program and notification checklist for FTC GLBA Safeguards Rule.
+
+### [compliance-hipaa](compliance-hipaa/SKILL.md)
+
+Prepare a role map, agreement gap list and incident review for US HIPAA applicability.
+
+### [compliance-iso22301](compliance-iso22301/SKILL.md)
+
+Prepare a business impact analysis, continuity strategy and exercise record for ISO 22301 business continuity.
+
+### [compliance-iso27001](compliance-iso27001/SKILL.md)
+
+Compare certificate scope with actual services and prepare an ISMS treatment plan, Statement of Applicability and internal audit packet.
+
+### [compliance-iso42001](compliance-iso42001/SKILL.md)
+
+Prepare an AIMS scope, impact assessment and audit file for ISO/IEC 42001 AI management.
+
+### [compliance-iso9001](compliance-iso9001/SKILL.md)
+
+Prepare a QMS process map and corrective action record for ISO 9001 quality management.
+
+### [compliance-nis2](compliance-nis2/SKILL.md)
+
+Prepare a national scope dossier and incident decision tree for EU NIS2 national applicability.
+
+### [compliance-nist-800-171](compliance-nist-800-171/SKILL.md)
+
+Prepare a system security plan and objective evidence register for NIST SP 800-171 contract readiness.
+
+### [compliance-nist-csf](compliance-nist-csf/SKILL.md)
+
+Prepare current and target organizational profiles with an improvement plan for NIST CSF 2.0.
+
+### [compliance-pcidss](compliance-pcidss/SKILL.md)
+
+Prepare a payment boundary diagram and validation responsibility matrix for PCI DSS validation.
+
+### [compliance-soc1](compliance-soc1/SKILL.md)
+
+Prepare a service control objective map and user auditor handoff for SOC 1 financial reporting controls.
+
+### [compliance-soc2](compliance-soc2/SKILL.md)
+
+Prepare a SOC 2 system description, evidence tests and CPA requests for a defined service and period.
+
+### [compliance-sox](compliance-sox/SKILL.md)
+
+Prepare an ICFR risk-control matrix and deficiency escalation record for US SOX financial reporting.
+
 ### [conditional-customer-success](conditional-customer-success/SKILL.md)
 
 A conditional skill for products with recurring human relationships — success plans, health evidence, renewal and expansion signals, QBRs, escalation, and closed-loop Voice of Customer. Declines to load for products without accounts, renewals, QBRs, or a customer-success team (internal tools, transactional products, public services without account-based engagement). Provides four product-model adaptations (B2B subscription, transactional, public-service, internal product), reference material on privacy and human-judgment boundaries, and four templates (applicability decision, success plan, health/risk record, escalation and feedback closure).
@@ -298,11 +386,7 @@ Fireflies.ai meeting intelligence from the terminal. Query transcripts, summarie
 
 ### [flaresolverr](flaresolverr/SKILL.md)
 
-Use a private FlareSolverr service through a dependency-free JSON CLI when ordinary HTTP retrieval is blocked by a browser challenge.
-
-### [flaresolverr-cli](flaresolverr-cli/SKILL.md)
-
-Use a small FlareSolverr JSON CLI for browser-backed GET and POST requests, readiness checks, and session lifecycle management.
+Check a private FlareSolverr service, make authorized browser-backed requests and manage sessions. Includes the former flaresolverr-cli skill.
 
 ### [forgejo-cli](forgejo-cli/SKILL.md)
 

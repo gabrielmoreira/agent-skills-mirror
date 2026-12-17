@@ -179,3 +179,11 @@ When inherited advice shapes several decisions, trace the original observation a
 ## Interrupted delegation
 
 When delegated work loses acknowledgement or permission, trace the next effect across queued and running workers. Use the [interrupted delegation procedure](references/interrupted-delegation.md) and [record](templates/interrupted-delegation.md). Route whole-operation assessments to `repository-readiness`.
+
+## Review authority
+
+Separate review recommendations from permission to modify or merge a change. See [authority and recovery](references/authority-and-recovery.md).
+
+## Changing dependencies
+
+Reconcile dependent assignments when a feature slice is cancelled. See [ownership and flow](references/ownership-and-flow.md).

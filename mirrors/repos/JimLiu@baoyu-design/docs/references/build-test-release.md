@@ -21,6 +21,10 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
 
 `scripts/plugin-wrappers.mjs` is shared by `build-skill.mjs` and `build-plugins.mjs`. `build-plugins.mjs` writes `dist/plugins/<name>/` (a plugin's own files, bundled where needed, plus the skill in `skills/open-artifacts/`, or at the plugin's root for a plugin in `SKILL_AT`: WorkBuddy, which loads every `SKILL.md` under a plugin's `skills/`, and Kimi Work, which takes a plugin's root `SKILL.md` as its only skill when its manifest names no `skills`; the build refuses plugin files where the skill goes); `build-skill.mjs` also writes the same plugin files without the skill to `skills/open-artifacts/vendor/agent-plugins/<name>/`, with the marketplace files in `vendor/agent-plugins/marketplace/`. The `open-artifacts agents` command installs from that folder, so the skill, the npm package `@openartifactsai/cli`, Desktop's runtime (`apps/desktop/scripts/build-runtime.ts`) and every plugin's copy of the skill carry it, and `scripts/vendor-types.mjs` checks it is there. A unit test (`packages/daemon/test/agent-apps-files.test.ts`) asserts a plugin the engine assembles from the skill is identical to `dist/plugins/<name>/`; it skips itself until `npm run build`, `node scripts/build-skill.mjs` and `node scripts/build-plugins.mjs` have run. After changing a plugin's files, run both skill and plugin builds.
 
+For Copilot, `scripts/publish-plugin-repo.mjs` checks that `dist/plugins/copilot/` contains the Agent Plugins 1.0.0
+manifest `plugin.json`, the server configuration `mcp.json` and `com.github.copilot/hooks/hooks.json`.
+Keep its `PLUGIN_REPOS.copilot` entry in sync with `plugins/copilot/`.
+
 A plugin in `LIGHT_SKILL` (`plugins/doubao`, for Doubao Work, whose personal plugins hold only skills and at most 16 MB)
 gets no copy of the skill: `writeWrapper` writes a light skill into it instead, `skills/open-artifacts/SKILL.md`
 rendered for its harness in a process of its own with an empty temporary home (so nothing of this computer's settings

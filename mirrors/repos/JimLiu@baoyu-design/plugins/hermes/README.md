@@ -62,6 +62,17 @@ session on. Without step 2 the tools still work, and comments wait for the sessi
 
 ## Upgrade
 
+**Keep your linked account on a shared gateway.** Since Open Artifacts 0.28.5, the profile that starts the
+gateway keeps its settings. Other profiles running in the same process default to their own `runtime/` folders.
+If `default` only starts the gateway, every profile that serves users gets its own folder.
+
+To keep publishing under an existing account, set `OPEN_ARTIFACTS_HOME` in the profile's `.env` to the absolute
+path of the folder linked to that account. For example, if you used the CLI default (`~/.agents/open-artifacts`)
+on macOS, enter `OPEN_ARTIFACTS_HOME=/Users/you/.agents/open-artifacts` and replace `you` with your username.
+Use a [different folder for each account](#multiple-profiles-in-one-gateway).
+
+If you've already upgraded, the link is still in the old folder. Set the path and restart the gateway.
+
 ```bash
 git -C ~/.hermes/plugins/open-artifacts pull
 node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes

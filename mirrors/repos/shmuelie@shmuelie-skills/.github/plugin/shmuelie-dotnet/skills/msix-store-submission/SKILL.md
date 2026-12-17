@@ -64,6 +64,12 @@ If distributing outside the Store, you need to sign with your own certificate:
 <PackageCertificateThumbprint>YOUR_CERT_THUMBPRINT</PackageCertificateThumbprint>
 ```
 
+### For Unsigned Development / Internal Distribution
+When producing unsigned MSIX packages (`AppxPackageSigningEnabled=false`),
+**never append the unsigned OID (`OID.2.25.311729368913984317654407730594956997722=1`)**
+to the `Identity Publisher` attribute. Keep the clean publisher subject string
+consistent across signed, unsigned, and Store manifests.
+
 ## Self-Contained Packaging
 
 ### Why Self-Contained
@@ -71,12 +77,22 @@ Self-contained apps bundle the .NET runtime and don't require users to install i
 For Store apps, this ensures the app works on any Windows machine without prerequisites.
 
 ### Configuration
+Gate `SelfContained` on a `RuntimeIdentifier` being set so per-architecture MSIX
+packaging bundles the runtime while plain builds and test P2P references remain
+framework-dependent:
+
 ```xml
-<PropertyGroup>
+<PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
     <SelfContained>true</SelfContained>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 </PropertyGroup>
 ```
+
+- **Multi-RID restore nuance (.NET 9 vs .NET 10)**: on .NET 9, multi-RID restore
+  can demand foreign-architecture runtime packs even for framework-dependent
+  builds (`NU1100` if absent from feeds/cache); on .NET 10, an ARM64 build only
+  needs the ARM64 apphost pack when framework-dependent, while self-contained
+  packaging still needs the target RID's runtime pack.
 
 ### Framework Dependency Stripping (CRITICAL)
 `WindowsAppSDKSelfContained=true` does NOT automatically remove the `PackageDependency` element
@@ -117,6 +133,28 @@ package at install time unless you strip it.
 <Identity Version="1.2.0.0" ... />
 ```
 
+### Date-Based Pre-Release Versioning Gotchas
+- Each of the 4 MSIX version fields is a **`uint16` (0–65535)** — a full
+  `yyyyMMdd` value like `20260820` overflows and fails packaging. Encode dates
+  as `Year.MMdd.HHmm.0` (e.g., `2026.820.1150.0`), which stays monotonic within
+  a day and preserves `0` in the 4th field for Store compliance.
+- When stamping `Identity Version` programmatically in PowerShell, use a
+  **case-sensitive, anchored** replacement (or XML DOM update) targeting only
+  `<Identity ... Version="..."` — a broad case-insensitive `-replace` on
+  `version="..."` will corrupt `<?xml version="1.0"?>`, `MinVersion`, or
+  `MaxVersionTested`.
+
+### Symbols, Deterministic Builds & Third-Party Notices
+- **Native AOT `.appxsym` parity**: for `PublishAot=true` builds, pack the
+  **actual Native AOT publish PDB** matching the packaged native `.exe` into
+  `.appxsym` for both `x64` and `arm64` inside the Store `.msixupload`.
+- **Strip private source paths**: enable `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>`
+  (or pass `-p:ContinuousIntegrationBuild=true` in CI) so local workstation
+  paths are not embedded in release binaries or `.appxsym` PDBs.
+- **Bundle `THIRD-PARTY-NOTICES.txt`**: include attribution notices for bundled
+  NuGet and native dependencies in the package payload before public/Store
+  release.
+
 ## Solution Configuration
 
 ### Platform Locking
@@ -146,6 +184,11 @@ name: Store Build
 on:
   push:
     tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: store-build-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
@@ -158,7 +201,7 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - uses: microsoft/setup-msbuild@v2
-      - run: msbuild MyApp.csproj -restore -p:Platform=${{ matrix.platform }} -p:Configuration=Release
+      - run: msbuild MyApp.csproj -restore -p:Platform=${{ matrix.platform }} -p:Configuration=Release -p:ContinuousIntegrationBuild=true
       - uses: actions/upload-artifact@v4
         with:
           name: msix-${{ matrix.platform }}

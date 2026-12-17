@@ -1,6 +1,6 @@
-# HTML page prompt: less text, more diagrams
+# Claude Code prompt for HTML diagrams
 
-Claude Code's HTML pages are a wall of text: diagrams built to fit, real photos and data, the screen checked before publishing.
+When a page reads like a wall of text, show the main ideas in diagrams and keep the details in tooltips and toggles.
 
 ## Steps
 

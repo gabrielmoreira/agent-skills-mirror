@@ -126,10 +126,12 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     (the preset's publish policy, a preset address the person removed) is not shown.
   - **Sites' pages**: a published artifact's tab (the daemon's redirect to its site) and a site's home page open in a
     partition of their own (`persist:open-artifacts-servers`: no preload, no daemon channel, never the token). Only
-    the `remotes` origins are shown at the top level; any other address (a third-party sign-in too) goes to the system
-    browser. Such a tab has no saved state and no place, its title is the library's, and it closes without asking.
-    When the site cannot be reached, the same tab shows the working copy here, editable; it stays local until
-    reloaded. The site's own sign-in is needed once in that partition.
+    the `remotes` origins are shown at the top level. Other web addresses open in the system browser. When a site's
+    sign-in redirects to an external provider, the browser opens the site's sign-in page with the return path so it
+    can use its own session or start a new sign-in. The site tab keeps its sign-in choices. Only a sign-in completed
+    in Desktop signs that partition in. Neither browser cookies nor the computer's Link token are imported.
+    Such a tab has no saved state or place, takes its title from the library and closes without asking. When the
+    site cannot be reached, the same tab shows the editable working copy here until reloaded.
 - **Service panel**: the daemon this app shares with the agent apps (its version, and whether it is the one the app
   carries; address and process; the profile folder), the apps connected with their sessions, the editors (type
   servers) running with a restart each (`types.restart`), the runtime and its updates, Restart and Stop (each asked

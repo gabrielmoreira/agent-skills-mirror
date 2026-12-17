@@ -33,6 +33,14 @@ Without Git, download `open-artifacts-plugins.zip` from [GitHub Releases](https:
 extract it and copy its `cursor/` folder to `~/.cursor/plugins/local/open-artifacts`. The extracted bundle also
 includes the Cursor team marketplace catalog at `.cursor-plugin/marketplace.json`.
 
+## Grok Build 3.35.4
+
+In the Agents Window, `ShowArtifact` shows only the tool call. Open the `view_url` link in a browser to use the artifact.
+
+For the live editor in chat, press **Cmd+Shift+N** on macOS (**Open IDE**) and open the same project in the
+classic editor. Enable Open Artifacts under **Customize → MCPs**, then start a new chat and ask the agent to
+call `ShowArtifact {url}`. You can turn pages in Slides and use the dashboard controls in Data directly in chat.
+
 ## Upgrade
 
 From Open Artifacts: `open-artifacts agents update cursor` (or **Update** in Desktop's **Agent plugins** in the sidebar;

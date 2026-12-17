@@ -295,11 +295,19 @@ and how it went, done or the error with the step that failed, shows under that r
 installs, you can install or update the others. **Re-detect** becomes available once the list has refreshed for all
 completed actions. Use it after changing a plugin outside Desktop to see the new version.
 
-On a [site](hosting.md) the home page is the same page, titled with the site's name. Its Settings has the site's own
-sections, each only where it applies: **Types** (the types published to the site that you may see, each a link to its
-page), **Models**, **Access & limits** and **Usage** (your model keys kept in this browser, when the site lets viewers
-use their own key), and **Trash** (Restore, and Delete forever for the owner). Someone not signed in has no Settings.
-`/#types`, `/#models` and `/#trash`, the site's addresses from before, open those sections.
+On a [site](hosting.md), the home page uses the site's name. Sign in to see **Settings**. The sections depend on
+the site and your role.
+
+- **Types** lists the types published to the site that you can see, each with a link to its page. With
+  [one domain for both](hosting.md#one-domain-for-both), only site admins see this section. It shows a read-only
+  list of the built-in types the site can open, with their names and IDs. The
+  [site's MCP server](connecting-agents.md#remote-mcp) lists the types an agent can use.
+- **Models**, **Access & limits** and **Usage** apply when the site lets viewers use their own model keys in this browser.
+- [**Default folder**](library.md#folders-on-a-site) sets where new artifacts go.
+- [**Member sessions**](hosting.md#member-sessions) lets a site admin sign a member out on all devices.
+- **Trash** lets you restore an artifact. Its owner can also delete it forever.
+
+The older addresses `/#types`, `/#models` and `/#trash` open the corresponding sections when available.
 
 ## Models, permissions and connectors
 

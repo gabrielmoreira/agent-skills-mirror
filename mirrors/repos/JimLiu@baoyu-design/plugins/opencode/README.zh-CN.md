@@ -26,6 +26,23 @@ opencode plugin add opencode-open-artifacts@<版本>
 
 OpenCode 用它可执行文件里自带的 Bun 直接运行插件的 TypeScript。OpenCode Desktop 只为写在这个全局 `opencode.json` 里的插件运行它给窗口的那部分（`dist/gui-experimental.cjs`，由 `npm run build` 构建）；`opencode plugin add` 和 `agents install` 都写在这里，写在项目的配置里则不行。
 
+## 在 OpenCode Desktop 中启用预览卡片（可选）
+
+要在聊天中显示只读卡片，请在 OpenCode Desktop 的实验性设置中启用 **MCP Apps**，并为插件设置 `options.preview`。也可以在全局 `opencode.json` 或 `opencode.jsonc` 里同时设置两项。把原有插件条目从字符串改成对象，`package` 填原来完整的包名和版本号或本地路径，保留其他插件和设置。
+
+```json
+{
+  "experimental": { "mcp_apps": true },
+  "plugins": [
+    { "package": "opencode-open-artifacts@<版本>", "options": { "preview": true } }
+  ]
+}
+```
+
+新开一个会话，让 OpenCode 预览一份幻灯片。在 OpenCode 2.5.1 中，插件会注册名为 `open_artifacts` 的本地 MCP 服务。打开 MCP Apps 后，模型除了三个原生工具，还能调用 `open_artifacts_ShowArtifact`。卡片通过 `ArtifactPreview` 加载幻灯片和已保存的 Data 表格图表。你可以在聊天里翻页、切换指标，要编辑或评论时在侧边浏览器里打开完整页面。
+
+已有同名的 `open_artifacts` MCP 服务时，插件会保留原配置。移除 `options.preview` 即可停止注册这个额外的服务。要在升级时保留插件设置，可只改 `package` 里的版本号。如果使用 `agents update opencode` 或修复安装，请在插件条目被替换后重新添加选项。
+
 ## 给 OpenCode 带来什么
 
 | 部分 | 作用 |
@@ -54,7 +71,7 @@ OpenCode 用它可执行文件里自带的 Bun 直接运行插件的 TypeScript�
 
 ## 它怎样启动 daemon
 
-从不做作品的 OpenCode 什么也不启动。插件加载时如果已有 daemon 在运行，就连上它，评论能送到会话。否则，第一次调用 Open Artifacts 工具时，启动这台电脑上最新的兼容运行时（本包的 `@openartifactsai/cli` 是其中之一）并连接。OpenCode 每打开一个项目就加载一次插件，都在同一个进程里：它们共用一个连接，每个会话的调用和评论都经由它自己项目的那一份。
+插件加载时如果已有 daemon 在运行，就连上它，评论能送到会话。否则，默认在第一次调用 Open Artifacts 工具时启动这台电脑上最新的兼容运行时（本包的 `@openartifactsai/cli` 是其中之一）并连接。启用 `options.preview` 后，OpenCode 加载项目时连接额外的 MCP 服务就可能启动 daemon。OpenCode 每打开一个项目就加载一次插件，都在同一个进程里，共用一个 Harness API 连接，每个会话的调用和评论都经由它自己项目的那一份。
 
 OpenCode 的可执行文件是用 Bun 构建的，所以 daemon 用 Node.js 22.18 及以上启动，按这个顺序找：`OPEN_ARTIFACTS_NODE`（指向 `node` 的路径）、`PATH` 上的 `node`、登录 shell 找到的那个（`$SHELL -ilc 'command -v node'`，Windows 上不找），然后是常见位置（Homebrew、`/usr/local/bin`、`/usr/bin`、Volta、nvm 里最新的版本、mise 和 asdf 的 shim；Windows 上是 Program Files 和 nvm for Windows）。一个都找不到时，调用失败，并提示安装 Node.js 或设置 `OPEN_ARTIFACTS_NODE`。daemon 的输出写到 Open Artifacts 主目录的 `logs/daemon.out`。
 

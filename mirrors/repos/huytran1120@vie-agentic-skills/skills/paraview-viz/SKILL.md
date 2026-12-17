@@ -407,7 +407,7 @@ lut = GetColorTransferFunction('fieldName')
 ApplyPreset(lut, 'Cool to Warm', True)
 
 # Available presets:
-# 'Blue-Red', 'Cool to Warm', 'Viridis', 'Plasma', 'Magma', 
+# 'Blue-Red', 'Cool to Warm', 'Viridis', 'Plasma', 'Magma',
 # 'Inferno', 'Rainbow', 'Grayscale'
 ```
 

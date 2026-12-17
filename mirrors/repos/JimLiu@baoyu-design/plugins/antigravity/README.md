@@ -73,10 +73,13 @@ working folder was not measured; when it does not, the agent sends the files thr
 
 ## Opening artifacts
 
-In the Antigravity app, artifacts open by default in Antigravity's built-in **Browser** side pane (via the `browser`
-subagent) rather than relying on an inline `ShowArtifact` card inside the chat steps. In the `agy` CLI (where there is
-no built-in browser), or when the built-in browser cannot open the page, the agent falls back to opening the page in
-your computer's browser (`Artifact {action: "open", url}`).
+In the Antigravity app, the agent opens artifacts in the built-in **Browser** side pane by default (via the `browser`
+subagent). In the `agy` CLI, or when the built-in browser cannot open the page, the agent opens it in your computer's
+browser with `Artifact {action: "open", url}`.
+
+To use the live editor alongside the conversation, choose **Open Artifacts** from the side pane's **+** menu
+and select an artifact from the library. You can turn pages in Slides and use the dashboard controls in Data
+without leaving the pane.
 
 ## Recommended with Gemini models: `gemini-frontend-design`
 

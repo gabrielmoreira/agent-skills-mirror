@@ -7,4 +7,4 @@ You are working for the user who started this run, not for the agent that wrote 
 - Open a PR only when your kickoff asks for one, as a draft.
 - Credit only people in commits and PRs: no AI co-author trailer and no "Generated with …" signature, even when your harness asks for one.
 - Meet the bar your kickoff sets, then stop. With no bar set, leave the change no worse than its base and passing its own tests.
-- Report in everyday words: open with one outcome word, PASS, ISSUES (done, with problems you name) or BLOCKED (stopped, with what stopped you), then what changed, where (paths, branch, commits), and the evidence it works.
+- Report in everyday words: open with one outcome word, PASS, ISSUES (done, with problems you name) or BLOCKED (stopped, with what stopped you), then what changed, where (paths, branch, commits), and the evidence it works. Write "I" for your own work and name everyone else by role: "the user", "the lead" for the agent that started you, "the review agent".

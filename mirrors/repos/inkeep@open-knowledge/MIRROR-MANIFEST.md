@@ -52,9 +52,9 @@ Mirror of `inkeep/open-knowledge` — 26 default patterns, 4 followed patterns, 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `README.md`
-- `CONTRIBUTING.md`
 - `PRECEDENTS.md`
 - `lint-plugins/no-comments/README.md`
+- `CONTRIBUTING.md`
 
 ## File Index
 

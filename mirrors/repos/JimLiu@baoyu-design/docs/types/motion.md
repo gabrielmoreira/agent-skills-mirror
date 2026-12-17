@@ -10,7 +10,7 @@
 
 On wide screens, playback sits above the picture and scene names appear below it. Use **Properties** to rename a scene or adjust its length and speed. Attach comments to frames with the **Comments** button at the top right (or press C), and save the complete film as MP4 or GIF with **Export**.
 
-This guide also covers optional tools. Pages, alternate cuts and ratios, layer editing, extra tracks, recording, storyboard view and on-device music detection start off. Saved edits still play. The host’s version history works independently.
+This guide also covers optional tools. Pages, alternate cuts and ratios, layer editing, extra tracks, recording, storyboard view, sketched looks before a film and on-device music detection start off. Saved edits still play. The host’s version history works independently.
 
 To try optional tools, set the `open-artifacts.video.flags` entry in the browser’s local storage to a JSON object, then reload. For example, `{"versions":true,"pages":true}` enables alternate cuts and page management. Remove the entry to restore the defaults.
 
@@ -85,7 +85,7 @@ To try optional tools, set the `open-artifacts.video.flags` entry in the browser
 - **Pin feedback in time & space**: Pause on any frame, pin a comment to that moment or a spot on screen (e.g. *"slow down the reveal here and make the headline punchier"*), and click **Send to agent**.
 - **Export**: Open **Export** to render MP4 or GIF. Extra format options include MOV, standalone HTML and source ZIP. An MP4 or MOV renders its sound while the frames are drawn; if the frames are done first, the dialog shows how far the sound has come. **Cancel** stops both.
 - **Choose the range and captions.** For a movie or GIF, choose **Entire film** or a single scene. The saved scene starts at zero. Draw captions on the picture, leave them off or, for MP4, pick **Optional** so a compatible player can switch them on. **Save subtitles** uses the same time range. The standalone player can show a transcript.
-- **Save a large file.** The dialog estimates time and size and reports rendering speed. Supported browsers can write an MP4 straight to a file, with up to 2160p on capable devices. Choose a regular download for the optional subtitle track. MOV uses the browser’s private storage for temporary frames when available and falls back to memory. Check storage before rendering a long clip. The editor cleans up the frames after saving or when reopened after an interruption.
+- **Save a large file.** The dialog estimates time and size and reports rendering speed. Supported browsers can write an MP4 straight to a file, with up to 2160p on capable devices. Choose a regular download for the optional subtitle track. MOV writes temporary frames to the browser’s private storage and releases their memory as each batch is saved. If storage is unavailable or fills up, unsaved frames stay in memory. Check storage before rendering a long clip. The editor cleans up the frames after saving or when reopened after an interruption.
 
 ### Import a film's source ZIP
 

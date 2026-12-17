@@ -51,11 +51,12 @@ People finish decks by hand. Once a .pptx has been saved by PowerPoint, **that f
 the source of truth and the build script is stale.** Detect it with
 `unzip -p deck.pptx docProps/app.xml | grep Application`.
 
-- **Default — edit that file directly**, into a new version (`Deck_v2.pptx`, never over
-  the original): unpack the .pptx, change the slide XML, repack. Anthropic's `pptx`
-  skill provides `unpack.py` / `pack.py` for this; install it separately (it is not
-  bundled here). Hand-made fonts, positions and tweaks survive. Do **not** run the
-  LibreOffice re-save on such files; it exists only to clean pptxgenjs output.
+- **Default — edit a versioned copy** (`Deck_v2.pptx`) in PowerPoint to preserve
+  hand-edited fonts, positions and layout. For a targeted programmatic edit,
+  copy the PPTX ZIP entries with Python's standard-library `zipfile`, changing
+  only the intended slide XML. Keep relationships and untouched entries intact.
+  Reopen the new deck and check the edited slide. Reserve the LibreOffice
+  re-save for freshly generated pptxgenjs output.
 - **New slides inside an edited deck**: build them with `theme.js` in a small separate
   deck, then copy them in or hand them over to paste. Say which you did.
 - **Large restructuring only — rebuild from the script**: run

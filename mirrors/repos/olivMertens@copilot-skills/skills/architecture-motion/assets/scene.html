@@ -1,0 +1,168 @@
+<template>
+<style>
+#root { position:absolute; inset:0 }
+#board {
+  --edge:104px; --ink:#f6f9ff; --navy:#09172b; --out:#ff9e82; --in:#64ecd3;
+  position:absolute; inset:0; overflow:hidden; color:var(--ink);
+  font:400 30px Inter, sans-serif;
+  background:radial-gradient(ellipse at 74% 46%, #122d42, transparent 62%),
+             radial-gradient(ellipse at 8% 20%, #1c2345, transparent 45%), var(--navy);
+}
+#board * { box-sizing:border-box }
+#board.feed { --edge:56px }
+#board::before {
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(circle, #9fc8e730 1.4px, transparent 1.6px) 0 0 / 28px 28px;
+  mask-image:linear-gradient(transparent 4%, #000 36%, #000 66%, transparent 94%);
+}
+#board .request { --signal:var(--out) }
+#board .reply { --signal:var(--in) }
+#board header, #board h1, #board footer { position:absolute; left:var(--edge); right:var(--edge) }
+#board header, #board .key, #board .logo, #board .badge, #board .packet, #board .cue { display:flex; align-items:center }
+#board header { top:60px; gap:20px; height:56px; white-space:nowrap }
+#board .logo, #board .badge { flex:none; justify-content:center; background:#fff; color:#152e47 }
+#board .logo { width:56px; height:56px; border-radius:13px }
+#board .logo > * { width:86%; height:86%; object-fit:contain }
+#board header b { font-size:36px; letter-spacing:-1.2px }
+#board .note { color:#c7d3e6; border-left:2px solid #5a6a82; padding-left:22px }
+#board .key { margin-left:auto; gap:38px; font-weight:700; font-size:28px }
+#board .key span { color:var(--signal); display:flex; align-items:center; gap:14px }
+#board .key i { display:block; width:57px; height:4px; position:relative; background:currentColor }
+#board .key .reply i { transform:rotate(180deg) }
+#board .key i::after, #board .rail::after {
+  content:""; position:absolute; right:-1px; top:-8px;
+  border:10px solid transparent; border-right:none; border-left:16px solid currentColor;
+}
+#board h1 { top:139px; margin:0; font-size:80px; line-height:1.1; letter-spacing:-3px; white-space:nowrap }
+#board.feed header { top:50px; gap:14px }
+#board.feed header b { font-size:32px }
+#board.feed .note { padding-left:16px; font-size:28px }
+#board.feed .key { gap:25px }
+#board.feed .key i { width:39px }
+#board.feed h1 { top:137px; font-size:63px; letter-spacing:-2px }
+#board .card {
+  position:absolute; z-index:3; display:flex; align-items:center; gap:23px;
+  padding:0 26px; color:var(--ink); border:2px solid color-mix(in srgb, var(--accent) 51%, var(--navy));
+  background:linear-gradient(110deg, color-mix(in srgb, var(--accent) 30%, var(--navy)),
+                                    color-mix(in srgb, var(--accent) 11%, var(--navy)));
+  box-shadow:0 14px 26px #020a194d;
+}
+#board .card::before {
+  content:""; position:absolute; inset:-2px -2px auto; height:6px; background:var(--accent);
+}
+#board .halo {
+  opacity:0; position:absolute; inset:-3px; border:4px solid var(--accent); pointer-events:none;
+  box-shadow:0 0 30px color-mix(in srgb, var(--accent) 68%, transparent),
+             inset 0 0 60px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+#board .badge { width:90px; height:90px; border-radius:20px }
+#board .badge > * { width:70%; height:70%; object-fit:contain }
+#board .copy { display:flex; flex-direction:column; min-width:0; gap:10px; white-space:nowrap }
+#board .copy b { font-size:36px; line-height:1.2; letter-spacing:-1.35px }
+#board .card span { font-size:28px; line-height:1.25; color:#e1ebf6; letter-spacing:-.55px }
+#board.feed .card { padding:0 20px; gap:18px }
+#board.feed .badge { width:80px; height:80px; border-radius:17px }
+#board.feed .card b { font-size:34px }
+#board.slides.single .card { flex-direction:column; justify-content:center; text-align:center }
+#board.single .badge { width:100px; height:100px }
+#board.single .card b { font-size:43px }
+#board.single .card span { font-size:32px }
+#board .rail {
+  position:absolute; z-index:1; color:var(--signal); height:32px; margin-top:-16px; transform-origin:0 50%;
+}
+#board .rail::before {
+  content:""; position:absolute; inset:14px 0; background:color-mix(in srgb, currentColor 50%, transparent);
+}
+#board .rail::after { right:0; top:5px; border-width:11px 0 11px 19px }
+#board .dots {
+  position:absolute; inset:0 14px 0 0;
+  background:radial-gradient(circle, currentColor 3px, color-mix(in srgb, currentColor 35%, transparent) 5px,
+                             transparent 13px) 0 50% / 82px 100%;
+}
+#board .trace {
+  position:absolute; inset:13px 0; opacity:0; transform-origin:left; background:currentColor;
+  box-shadow:0 0 16px 2px currentColor;
+}
+#board .flight { position:absolute; z-index:2; opacity:0 }
+#board .packet {
+  position:absolute; transform:translate(-50%,-50%); padding:0 12px; min-width:62px; height:55px;
+  border-radius:13px; width:max-content; justify-content:center; color:#091728; background:var(--signal);
+  border:2px solid #ffffffb3; box-shadow:0 0 18px var(--signal), 0 6px 15px #030b25a0;
+  font:700 28px/1 "JetBrains Mono", monospace; letter-spacing:-1px;
+}
+#board .packet > * { width:36px; height:36px; object-fit:contain }
+#board .packet:has(img) { background:white }
+#board footer { bottom:62px; height:168px; background:#f3f7ff; color:#0c2137; box-shadow:0 16px 36px #0002 }
+#board .cue { position:absolute; inset:0; padding:0 44px; gap:43px; opacity:0 }
+#board .cue:first-child { opacity:1 }
+#board .count { padding-right:42px; border-right:2px solid #b0c3d7; font-size:74px; font-weight:700; letter-spacing:-3px; font-variant-numeric:tabular-nums }
+#board .count small { font-size:30px; color:#486077; letter-spacing:-1px }
+#board .cue .copy b { font-size:43px; letter-spacing:-1.35px }
+#board code { font:500 32px/1.25 "JetBrains Mono", monospace; color:#046458; letter-spacing:-.7px }
+#board.feed footer { bottom:56px; height:210px }
+#board.feed .cue { padding:0 25px; gap:24px }
+#board.feed .count { padding-right:24px; font-size:58px; line-height:1.05 }
+#board.feed .count small { display:block; font-size:28px; margin-top:8px }
+#board.feed .cue .copy { gap:16px }
+#board.feed .cue .copy b { font-size:36px; letter-spacing:-1px }
+#board.feed code { font-size:29px }
+</style>
+<div id="root" data-composition-id="flow" data-width="$width" data-height="$height" data-duration="$duration">
+<div id="board" class="$layout">
+  <header>$logo<b>$brand</b><span class="note">$note</span>
+    <div class="key"><span class="request"><i></i>$request</span><span class="reply"><i></i>$reply</span></div>
+  </header>
+  <h1>$title</h1>
+  $rails
+  $cards
+  $flights
+  <footer>$captions</footer>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+const duration = $duration;
+const cycles = Math.round(duration / 1.2);
+tl.fromTo("#board .dots", {backgroundPositionX:"0px"},
+  {backgroundPositionX:"82px", duration:duration/cycles, repeat:cycles-1, ease:"none"}, 0);
+
+const flights = [...document.querySelectorAll("#board .flight")];
+const halo = n => "#node-" + n + " .halo";
+flights.forEach((flight, index) => {
+  const {src, dst, rail, dx, dy, at, span} = flight.dataset;
+  const t = Number(at), s = Number(span);
+  const next = flights[(index+1) % flights.length].dataset.src;
+  const trace = "#rail-" + rail + " .trace";
+  if (index === 0) tl.set(halo(src), {opacity:1}, 0);
+  tl.to(halo(src), {opacity:0, duration:s*.35, ease:"power2.in"}, t+s*.18);
+  // Grow from the port and shrink into the next one without slicing a word in half.
+  const packet = flight.firstElementChild;
+  const clearance = (+dx ? packet.offsetWidth : packet.offsetHeight) / 2 + 5;
+  const pad = clearance / (Math.abs(dx) + Math.abs(dy));
+  tl.set(trace, {opacity:1, scaleX:0}, t);
+  tl.set(flight, {opacity:0, scale:0}, t);
+  function travel(phase, length, progress, scale, ease) {
+    tl.to(trace, {scaleX:progress, duration:s*length, ease}, t+s*phase);
+    tl.to(flight, {x:dx*progress, y:dy*progress, scale, opacity:scale, duration:s*length, ease}, t+s*phase);
+  }
+  travel(0, .2, pad, 1, "power1.out");
+  travel(.2, .5, 1-pad, 1, "none");
+  travel(.7, .2, 1, 0, "power1.in");
+  tl.to(trace, {opacity:0, duration:s*.1}, t+s*.9);
+  tl.fromTo(halo(dst), {opacity:0}, {opacity:1, duration:s*.28, immediateRender:false}, t+s*.57);
+  if (dst !== next) {
+    tl.to(halo(dst), {opacity:0, duration:s*.15}, t+s*.85);
+    tl.to(halo(next), {opacity:1, duration:s*.15}, t+s*.85);
+  }
+});
+
+const cues = [...document.querySelectorAll("#board .cue")];
+if (cues.length > 1) cues.forEach((cue, index) => {
+  // Switch at the hand-off, with the initial caption back for the loop seam.
+  const at = Number(cue.dataset.at) + Number(cue.dataset.span) - .08;
+  tl.set(cue, {opacity:0}, at);
+  tl.set(cues[(index+1) % cues.length], {opacity:1}, at);
+});
+window.__timelines["flow"] = tl;
+</script>
+</template>

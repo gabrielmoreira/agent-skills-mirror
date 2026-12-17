@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xuzhougeng/wisp-science` — 26 default patterns, 1 followed patterns, 137 file(s) materialized.
+Mirror of `xuzhougeng/wisp-science` — 26 default patterns, 3 followed patterns, 139 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `xuzhougeng/wisp-science` — 26 default patterns, 1 followed patterns
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 137 |
+| Followed pats | 3 |
+| Files         | 139 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,9 @@ Mirror of `xuzhougeng/wisp-science` — 26 default patterns, 1 followed patterns
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `.github/CI.md`
 - `docs/app-updates.md`
+- `apps/android/README.md`
 
 ## File Index
 
@@ -195,7 +197,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 134 | ✓ | [`skills/word-zotero-citations/scripts/validate_word_zotero_ui.ps1`](skills/word-zotero-citations/scripts/validate_word_zotero_ui.ps1) |
 | 135 | ✓ | [`skills/word-zotero-citations/scripts/verify_skill.py`](skills/word-zotero-citations/scripts/verify_skill.py) |
 | 136 | ✓ | [`skills/word-zotero-citations/SKILL.md`](skills/word-zotero-citations/SKILL.md) |
-| 137 | → | [`docs/app-updates.md`](docs/app-updates.md) |
+| 137 | → | [`.github/CI.md`](.github/CI.md) |
+| 138 | → | [`apps/android/README.md`](apps/android/README.md) |
+| 139 | → | [`docs/app-updates.md`](docs/app-updates.md) |
 
 ---
 

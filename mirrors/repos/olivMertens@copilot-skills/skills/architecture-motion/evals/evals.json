@@ -1,0 +1,52 @@
+{
+  "skill_name": "architecture-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "For my slide, show in 6 seconds how the app books seat 42. It sends POST /seats to the API, which calls book(42) on the stock service. The stock confirms, then the API answers the app with {\"seat\":42,\"ok\":true}. I want a looping 1280 × 720 GIF and the editable JSON flow. No brand logos.",
+      "expected_output": "A readable loop that follows the four transfers, with distinct calls and replies, and a reusable source.",
+      "files": [],
+      "expectations": [
+        "The animated GIF is 1280 × 720, lasts 6 s and loops forever.",
+        "The JSON source describes the four exchanges in the order App → API → Stock → API → App.",
+        "POST /seats, book(42) and then a JSON confirmation for seat 42 are readable.",
+        "The background and the three components stay still, with distinct movements for the request and the reply."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fais une vidéo muette de 8 secondes en 4:5 pour LinkedIn. Dans cet exemple fictif, un capteur envoie une alerte JSON à un relais interne. Le relais prévient Teams, puis dépose une fiche PDF dans SharePoint, qui confirme au relais. Teams ne contacte pas SharePoint. Aucune icône n'est fournie : utilise les icônes officielles seulement si tu peux vérifier leur source et leurs conditions d'utilisation. Livre le MP4 et le JSON, sans rien publier.",
+      "expected_output": "A French portrait composition with two branches at the relay, product icons whose provenance is verified or explicitly omitted, and a distinct SharePoint reply.",
+      "files": [],
+      "expectations": [
+        "The MP4 is portrait 4:5, lasts 8 s and has no audio stream.",
+        "The editable JSON has two branches leaving the relay and no exchange between Teams and SharePoint.",
+        "Teams and SharePoint show official icons whose source, date and terms are recorded, or only their names with the limitation stated; the relay never gets a product logo.",
+        "The JSON alert, the notification, the PDF and then the confirmation to the relay appear in that order, with French captions.",
+        "Nothing is posted to a social network."
+      ]
+    }
+  ],
+  "trigger_checks": [
+    {
+      "query": "Fais bouger les flèches de ce schéma d'architecture pour ma diapo.",
+      "should_trigger": true
+    },
+    {
+      "query": "Animate the API calls between our services as a looping GIF for PowerPoint.",
+      "should_trigger": true
+    },
+    {
+      "query": "Draw a static drawio architecture diagram with Azure icons.",
+      "should_trigger": false
+    },
+    {
+      "query": "Record my screen while I demo the web app.",
+      "should_trigger": false
+    },
+    {
+      "query": "Build a reveal.js deck that walks through the architecture step by step.",
+      "should_trigger": false
+    }
+  ]
+}

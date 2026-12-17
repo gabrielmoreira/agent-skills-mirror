@@ -64,14 +64,13 @@ Match the icon style to the target platform:
 | Asset | Size | Purpose |
 |-------|------|---------|
 | `Square44x44Logo.png` | 44×44 | App list, taskbar |
-| `Square44x44Logo.targetsize-16.png` | 16×16 | Small taskbar |
-| `Square44x44Logo.targetsize-24_altform-unplated.png` | 24×24 | Taskbar unplated |
-| `Square44x44Logo.targetsize-32_altform-unplated.png` | 32×32 | Taskbar unplated |
-| `Square44x44Logo.targetsize-48_altform-unplated.png` | 48×48 | Taskbar unplated |
-| `Square44x44Logo.targetsize-256_altform-unplated.png` | 256×256 | Alt+Tab, high DPI |
+| `Square44x44Logo.targetsize-{16,24,32,48,256}.png` | 16–256 | Standard exact-pixel taskbar / Alt+Tab |
+| `Square44x44Logo.targetsize-{16,24,32,48,256}_altform-unplated.png` | 16–256 | Unplated dark/default taskbar |
+| `Square44x44Logo.targetsize-{16,24,32,48,256}_altform-lightunplated.png` | 16–256 | Unplated Windows 11 light-theme taskbar |
 | `Square150x150Logo.png` | 150×150 | Start menu tile |
 | `Wide310x150Logo.png` | 310×150 | Wide Start tile |
 | `StoreLogo.png` | 50×50 | Store listing |
+| `AppLogo.png` | 96×96 | Toast notification logo override (`SetAppLogoOverride`) |
 | `LockScreenLogo.png` | 24×24 | Lock screen (optional) |
 
 ### Naming Conventions
@@ -84,16 +83,25 @@ Match the icon style to the target platform:
 - `Assets/` (modern-meeter convention) or `Images/` (windows-tmux, modern-proxy convention).
 - Whichever directory is used, reference it consistently in `Package.appxmanifest`.
 
-### ApplicationIcon (.ico)
+### ApplicationIcon (.ico) & Loose-Layout / Runtime Copy Rule (CRITICAL)
 ```xml
 <!-- In .csproj PropertyGroup -->
 <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 
-<!-- Include as content -->
-<Content Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
+<!-- Copy PNGs and ICOs to output so loose-registered MSIX, AppWindow.SetIcon,
+     system-tray icons, and toast SetAppLogoOverride find files on disk -->
+<ItemGroup>
+    <Content Include="Assets\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\*.ico" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
 ```
-- The .ico file should contain 16, 32, 48, and 256px sizes.
-- Used for Win32 window icon (title bar, taskbar, Alt+Tab).
+- The `.ico` file should contain 16, 32, 48, and 256px sizes.
+- **Why `CopyToOutputDirectory="PreserveNewest"` matters**: WinUI 3 / MSIX
+  compiles PNG assets into `resources.pri`, which does **not** guarantee loose
+  files exist under `bin\...\Assets\`. Without `CopyToOutputDirectory`,
+  loose-registered MSIX apps, `AppWindow.SetIcon(path)`, `H.NotifyIcon.WinUI`
+  tray icons, and `AppNotificationBuilder.SetAppLogoOverride` silently render
+  blank/default icons.
 
 ### Manifest Wiring
 ```xml

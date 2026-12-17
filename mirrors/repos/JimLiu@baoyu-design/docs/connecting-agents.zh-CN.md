@@ -117,6 +117,13 @@ Linked work (https://artifacts.example.com) as Owner.
 站点提供这项能力之前就关联的电脑，其他功能照常，但不能改分享，要等它重新连接站点、你再批准一次之后才行（在那之前站点回答
 `scope_missing`）。预先生成的令牌（下面的 `link-token`）也不带这项权限。
 
+拥有 `share` 权限的已连接电脑首次发布单件作品时，会使用本人设置的[默认文件夹](library.zh-CN.md#在站点上的文件夹)，
+并继承共享权限。发送整个文件夹、替换已有作品时跳过此步骤。未发送 `useDefaultFolder=1` 的旧客户端仍放在顶层。
+
+通过 `link.share` 或 `link.folder.share` 更改登录群组的角色时，保留站点返回的完整成员 ID，包括登录方的标识
+（例如 `group:plugin:teams:design` 或 `group:oidc:corp:design`）。组名可以包含冒号、斜杠或中文。
+站点分享面板可以选择自己所属的组。已连接的电脑会收到现有授权，看不到你所属的其他组。
+
 实时同步的作品可以只对自己开放。面板里能看见继承的权限，不代表可以管理上级文件夹。首次选择凭链接分享时，电脑只请求开启所选角色的链接，默认是查看者。发出更高权限的邀请前，请单独核对角色。
 
 **完全不用浏览器（仅限测试）。** 批准就是一次普通的表单提交，所以手里有这个人会话 cookie 的脚本也能批准代码。写这篇指南
@@ -163,6 +170,9 @@ work (https://artifacts.example.com): signed in as Owner, connected
 audit: connecting the site work (https://artifacts.example.com), asked by the open-artifacts command line, route remotes.add
 link: signed in to work (https://artifacts.example.com) as Owner
 ```
+
+站点管理员[结束你的会话](hosting.zh-CN.md#成员会话)或插件对你的账号调用 [`endSessions`](plugins.zh-CN.md#从外部目录移除用户) 时，
+站点也会撤销已连接电脑和 MCP 客户端的令牌。要继续使用，请重新登录并连接这些设备和客户端。
 
 **移除站点：**
 
@@ -244,10 +254,17 @@ work (https://artifacts.example.com): signed in as Owner, connected
 （用这个人的会话请求它的 Library API `GET /api/open-artifacts.artifact?id=…`，回答 `"title": "Team board"`）。打开网址也能
 看到改动。如果那一行不是 `in sync`，而是 `1 change waiting` 或 `sync failed (…): …`，说明卡在哪里；细节在 `daemon.log` 里。
 
+如果 daemon 无法替换本地文件，会保留原文件，并尝试清理本次写入的临时文件。这个作品首次重试约等 1 秒，
+之后每次等待时间翻倍，最长约 1 分钟。等待期间的改动会在下次重试时一起同步。遇到 `EPERM` 或 `EACCES`，
+请检查应用能否在相应文件夹里替换报错中提到的文件。恢复写入权限后，可以等它自动重试，也可以对实时分享的作品
+运行 `open-artifacts share <id> --site <site> --update`。再用 `open-artifacts remote status` 确认状态回到 `in sync`。
+
 ### 你电脑上的文件夹会怎样
 
 - 它变成**工作副本**。作品现在以站点上的为准。Agent 在文件夹里写的文件几秒内就送到站点（看到过：白板上新加的元素 5 秒内
   出现在站点上），别人在站点上的改动也会回到文件夹。
+- 如果同步中途失败，daemon 会记住哪些文件已经传到站点。等它重试其他文件时，你可以继续编辑已经传好的文件。
+  从站点下载到电脑的改动，Agent 下次读取作品时仍能在 `changed_files` 里看到。
 - 两边改了同一处时，以站点的版本为准，你的版本保存在文件夹的 `_agent/conflicts/` 里。
 - 在你电脑上打开这个作品（本地端口上的 `/a/<id>`），站点连得上时会跳到网址；连不上时，本地页面显示工作副本，改动先等着。
 - Agent 的截图和导出仍然在你的电脑上、用工作副本完成。
@@ -408,8 +425,10 @@ It is good for one sign-in within 90 days. Revoke it: open-artifacts-host link-t
 ```
 
 用 Docker 时：`docker compose exec host node packages/host/src/node/main.ts link-token --user …`（在这里没有运行）。如果
-运行时没有站点的 `OA_APP_ORIGIN`，它会输出 `http://localhost:4900`，并警告这只是默认地址：要用大家实际打开的地址。账号不
-存在时会被创建，那个邮箱算作已验证。
+运行时没有站点的 `OA_APP_ORIGIN`，它会输出 `http://localhost:4900`，并警告这只是默认地址。要用大家实际打开的地址。
+
+Node 和 Cloudflare 站点都把你指定的邮箱视为已验证。令牌发给已验证该邮箱的账号。若该账号被禁用，站点会拒绝签发。
+若只有未验证的账号使用该邮箱，站点会把邮箱移到独立的新账号。若没有人使用该邮箱，站点会创建账号。
 
 撤销：`link-token --revoke agt_…` 回答 `Revoked agt_…: the computer that used it is signed out.`
 
@@ -516,6 +535,9 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。通过 `OA_FRAME_ANCESTORS` 允许[门户嵌入作品](hosting.zh-CN.md#在门户中嵌入作品)
 不会授予 MCP 访问权。OAuth 授权和电脑批准仍在框架外完成。
 
+新建时省略 `library_folder`，站点会使用本人保存的默认文件夹并继承共享权限。指定
+`library_folder: "top"` 会留在顶层。显式指定文件夹时仍须符合原来的限制，不能改变访问范围。
+
 查询作品库文件夹时，`list` 给出每个作品的 `library_folder`（路径只由这个人
 看得到的文件夹组成），`scope: "folders"` 的 `list` 列出这个人的文件夹，`move` 把他自己的一件作品放进文件夹或移回最上层
 （创建时也接受 `library_folder`）。移进或移出分享给别人的文件夹会改变谁能打开作品，所以会被拒绝（`not_granted`），由这个人
@@ -524,11 +546,16 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 内置类型的说明里提到 `reference/` 下的文件时，用该类型的 `type_url` 读取。例如，读取 Design 的画布指南可以调用
 `Artifact {action: "read", type_url: "open-artifacts://type/design", path: "reference/canvas.md"}`。
 
-人们发布到站点的类型：`Artifact {action: "list", scope: "types"}` 和 `quickstart` 会在内置类型旁边列出这个人能列出的
-已发布类型，每个都带 `source: "site"`、`published_by`、`version` 和 `third_party_notice`；用它的 `type_url` 调 `publish`
-就能做一个这种作品，指令是那段说明之后的 `SKILL.md`。已下架的类型会被拒绝（对发布者是 `not_granted`，对其他人就像不存在
-的类型）。没有工具能发布、修改或取消发布类型：这些由人在自己的电脑上或类型的页面上做
-（见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)）。
+在站点的 MCP 服务上调用 `Artifact {action: "list", scope: "types"}`，可以查看 Agent 能在本站使用的内置类型。
+[只有一个域名](hosting.zh-CN.md#只有一个域名)时，列表里没有 `page` 和已发布的类型。站点管理员可以在
+**设置 → 类型**查看本站的内置编辑器。Node 站点若自定义了 `OA_TYPES_DIR`，Agent 能用的类型可能比管理员看到的少。
+
+在运行页面的站点上，列表和 `quickstart` 还会显示这个人能看到的已发布类型。
+每个类型都带 `source: "site"`、`published_by`、`version` 和 `third_party_notice`。用它的 `type_url` 调用 `publish`
+就能创建该类型的作品。返回的指令在提示之后附上类型的 `SKILL.md`。已下架的类型会被拒绝（对发布者返回
+`not_granted`，对其他人显示类型不存在）。站点的 MCP 工具不能发布、修改或取消发布类型。
+请在自己的电脑上[发布类型包](custom-types.zh-CN.md#发布到网站)。发布者或站点管理员可以在
+[类型的页面](custom-types.zh-CN.md#网站上类型的页面)上管理它。
 
 发给 Agent 的评论和请求，会在远程 MCP 客户端下一次点名这个作品的工具调用里送到，或在 `ArtifactComments {action: "wait"}` 里。
 客户端取得所有者授予的 `comments` 权限后，调用 `wait` 时省略 `url` 就能等这个账号所有作品的反馈，包括这个连接从未读过的作品。

@@ -516,7 +516,8 @@ as `*-oa.example.com` is taken from that rule, not seen. On the Node host in Chr
 ## Link tokens on Cloudflare
 
 A Worker has no command line next to its catalog, so `open-artifacts-host link-token` is an API on the app origin,
-for a signed-in site admin. In the browser console on the site, signed in:
+for a signed-in site admin. It follows the same [verified address rules](connecting-agents.md#make-a-link-token)
+as the Node command. In the browser console on the site, signed in:
 
 ```js
 await (await fetch('/api/open-artifacts.admin.link-tokens', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'ada@example.com', label: 'Ada laptop' }) })).json();
@@ -652,6 +653,7 @@ through the hub, a poll, and a signed webhook POST from the hub's alarm). Not ru
 | | Cloudflare | Node |
 | --- | --- | --- |
 | Upload (`.zip`) | 32 MiB | 100 MiB |
+| Entries per artifact ZIP, including folders | 20,000 | 65,535 |
 | A Link push | 32 MiB, one file up to 16 MiB | 100 MiB, one file up to 64 MiB |
 | Storage per artifact | 10 GB (Paid), 1 GB (Free) | the disk |
 | Catalog | D1: 10 GB (Paid), 500 MB (Free) | the disk |
@@ -721,9 +723,10 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
 - **16 MiB per package** (the `.oatype` file). A larger one is refused with `too_large` (413), naming the limit and
   that a Node site takes more, before the body is read whole. Inside it the limits are the Node site's: at most 2000
   files, 16 MiB per file, 64 MiB unpacked.
-- **Type pages, Settings → Types and the site's MCP**, while the site runs pages (never with `OA_CONTENT_SAME_SITE=true`,
-  where it keeps no published types): as on a Node site ([A type's page on a site](custom-types.md#a-types-page-on-a-site)),
-  each type has its page at `/t/<id>` (its publisher, its SKILL.md drawn as text, the install command, and who sees it
+- With [one domain for both](#one-domain-for-both), only admins see **Settings → Types**. It lists the built-in
+  editors in the Worker build. These rows have no type page or publishing controls.
+- **Published types** on a site that runs pages work as on [a Node site](custom-types.md#a-types-page-on-a-site).
+  Each type has its page at `/t/<id>` (its publisher, its SKILL.md drawn as text, the install command, and who sees it
   for its publisher or a site admin to change), the home page's Settings has a Types section, and the app's API has the site type
   routes (`/api/open-artifacts.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`). Who sees a type
   is the Node site's rule: `private` answers someone else as an unknown id does, `site` lists it to every member, `link`

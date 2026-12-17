@@ -76,7 +76,7 @@ Leave a short note in the project's brief, or in docs/states.md if there is none
 
 ## Background
 
-Before you ship, use `/goal` to stress-test your app's most important component in every state that matters. A component working with sample data only proves that the sample didn't break it. What happens with no data? Does a long title push the button off a phone screen? When the API fails, does the user still have a next step?
+Before you ship, use `/goal` to [stress-test your app's most important component](https://copybook.page/pro/skills/test-ui-worst-case) in every state that matters. A component working with sample data only proves that the sample didn't break it. What happens with no data? Does a long title push the button off a phone screen? When the API fails, does the user still have a next step?
 
 This `/goal` puts the real component on a temporary page and runs all those states at once. It only changes the component when a failure can be reproduced, then reruns the exact same state after each fix.
 

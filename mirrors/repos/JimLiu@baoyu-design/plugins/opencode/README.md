@@ -41,6 +41,31 @@ OpenCode runs the plugin's TypeScript as it is, under the Bun built into its own
 plugin's part for its windows (`dist/gui-experimental.cjs`, which `npm run build` builds) only for a plugin listed in
 this global `opencode.json`, where `opencode plugin add` and `agents install` put it, not in a project's.
 
+## Optional preview cards in OpenCode Desktop
+
+To show a read-only card in chat, enable **MCP Apps** in OpenCode Desktop's experimental settings and set
+`options.preview` on the plugin. You can set both in the global `opencode.json` or `opencode.jsonc`. Replace the existing
+plugin string with an object, keeping the exact installed package and version or local path in `package`. Keep your
+other plugins and settings.
+
+```json
+{
+  "experimental": { "mcp_apps": true },
+  "plugins": [
+    { "package": "opencode-open-artifacts@<version>", "options": { "preview": true } }
+  ]
+}
+```
+
+Start a new chat and ask OpenCode to preview a deck. On OpenCode 2.5.1, the plugin registers a local MCP server
+named `open_artifacts`. With MCP Apps enabled, the model gets `open_artifacts_ShowArtifact` alongside the three native
+tools. The card uses `ArtifactPreview` to load slides and charts from saved Data tables. You can turn pages and
+switch metrics in chat. Open the full page in the side browser to edit and comment.
+
+The plugin leaves an existing `open_artifacts` MCP server alone. Remove `options.preview` to stop registering the
+extra server. To keep plugin options on upgrade, edit only the version in `package`. If you use
+`agents update opencode` or repair the installation, reapply the options after the entry is replaced.
+
 ## What it gives OpenCode
 
 | Part | Does |
@@ -78,11 +103,11 @@ artifactsLocation workspace` in your terminal, with `--local` for one project on
 
 ## How it starts the daemon
 
-OpenCode that never makes an artifact starts nothing. When a daemon already runs as the plugin loads, it connects, so
-comments reach the sessions. Otherwise the first Open Artifacts tool call starts the newest compatible runtime on this
-computer (this package's `@openartifactsai/cli` is one) and connects. OpenCode loads the plugin once per project it
-opens, all in one process: they share one connection, and each session's calls and comments go through its own
-project's instance.
+When the plugin loads, it connects to any running daemon so comments reach the sessions. Otherwise, by default,
+the first Open Artifacts tool call starts the newest compatible runtime on this computer (this package's
+`@openartifactsai/cli` is one) and connects. With `options.preview` enabled, connecting the extra MCP server can start
+the daemon when a project loads. OpenCode loads the plugin once per project in a single process. These instances
+share one Harness API connection, and each session's calls and comments go through its own project's instance.
 
 OpenCode's executable is built with Bun, so the daemon is started with Node.js 22.18 or later, found in this order:
 `OPEN_ARTIFACTS_NODE` (a path to `node`), `node` on `PATH`, the one your login shell finds (`$SHELL -ilc 'command -v

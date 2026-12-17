@@ -8,6 +8,35 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.29.0] - 2026-12-16
+
+Teams can share folders and artifacts with sign-in groups, choose where new work goes and manage member sessions on hosted sites.
+
+### Added
+
+- Share a folder or an individual artifact with a group from your sign-in provider. Folder access extends to subfolders ([#173](https://github.com/openartifactsai/open-artifacts/issues/173), [#174](https://github.com/openartifactsai/open-artifacts/issues/174)).
+- Choose a personal default folder for new site artifacts. An explicit destination takes priority ([#173](https://github.com/openartifactsai/open-artifacts/issues/173)).
+- Site admins can look up a member, end their sessions and revoke their agent tokens without disabling the account ([#169](https://github.com/openartifactsai/open-artifacts/issues/169)).
+- On one-domain sites, admins can see a read-only list of built-in editors in Settings ([#171](https://github.com/openartifactsai/open-artifacts/issues/171)).
+
+### Changed
+
+- Desktop opens external site sign-ins in the system browser ([#172](https://github.com/openartifactsai/open-artifacts/issues/172)).
+- Linking accounts by email now requires a verified address on both accounts.
+
+### Fixed
+
+- Live sync keeps its retry schedule while files change, preserves completed changes after an interruption and cleans up temporary files after failed writes ([#175](https://github.com/openartifactsai/open-artifacts/issues/175)).
+- Site APIs and plugin routes return renewed session cookies ([#170](https://github.com/openartifactsai/open-artifacts/issues/170)).
+- Artifact ZIP uploads and imports accept explicit directory entries ([#168](https://github.com/openartifactsai/open-artifacts/issues/168)).
+- Docs keeps lock details clear of the heading and lets owners expand the note to unlock the document ([#167](https://github.com/openartifactsai/open-artifacts/issues/167)).
+- The Docker host image includes the type reference guides that agents read over remote MCP ([#166](https://github.com/openartifactsai/open-artifacts/issues/166)).
+
+### Integrators
+
+- Portals can filter the library by folder and include its subfolders. Results respect the caller’s access ([#173](https://github.com/openartifactsai/open-artifacts/issues/173)).
+- Sign-in plugins and OIDC providers can supply groups for sharing. Grants distinguish groups from different providers ([#173](https://github.com/openartifactsai/open-artifacts/issues/173)).
+
 ## [0.28.6] - 2026-12-15
 
 Hosted sites can let trusted portals display individual artifacts and notify plugins when comments enter the owner’s outbox.
@@ -1389,6 +1418,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.29.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.6...v0.29.0
 [0.28.6]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.5...v0.28.6
 [0.28.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.4...v0.28.5
 [0.28.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.2...v0.28.4

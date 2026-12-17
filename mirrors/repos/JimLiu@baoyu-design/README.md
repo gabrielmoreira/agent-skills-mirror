@@ -101,10 +101,12 @@ own repository with the app's own commands. Keep to one way per computer;
 | Agent app | Install |
 |---|---|
 | [Claude Code](plugins/claude-code/README.md) (CLI, desktop, IDE) | Run `claude plugin marketplace add openartifactsai/open-artifacts-claude-code`, then `claude plugin install open-artifacts@open-artifacts`. |
+| [Claude Desktop](plugins/claude-code/README.md#claude-desktop) (chat) | Add `open-artifacts mcp --harness claude-code` once as a local MCP server. No Claude Code plugin is required. |
 | [Codex](plugins/codex/README.md) (CLI, app) and ChatGPT desktop | Run `codex plugin marketplace add openartifactsai/open-artifacts-codex`, then install **Open Artifacts** in Plugins. Restart Codex and approve the hooks in `/hooks` after installation and each update. |
 | [Cursor](plugins/cursor/README.md) | Run `git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.cursor/plugins/local/open-artifacts`, then run **Developer: Reload Window**. |
 | [GitHub Copilot](plugins/copilot/README.md) CLI | Run `copilot plugin marketplace add openartifactsai/open-artifacts-copilot`, then `copilot plugin install open-artifacts@open-artifacts`. |
-| [GitHub Copilot](plugins/copilot/README.md) in VS Code | Clone `https://github.com/openartifactsai/open-artifacts-copilot`, run **Chat: Install Plugin from Source** and select the cloned folder. |
+| [GitHub Copilot desktop app](plugins/copilot/README.md#github-copilot-desktop-app) | With MCP Apps enabled, use the Open Artifacts MCP server configured for Copilot CLI or add `open-artifacts mcp --harness copilot` under **Customize → MCP**. |
+| [GitHub Copilot](plugins/copilot/README.md) in VS Code | Clone `https://github.com/openartifactsai/open-artifacts-copilot`, run **Chat: Install Plugin from Source** and select the folder containing `plugin.json` and `mcp.json`. |
 | [Antigravity](plugins/antigravity/README.md) | Run `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` (or copy the extracted `antigravity/` folder to `~/.gemini/config/plugins/open-artifacts`), then restart the app. |
 | [Grok Build](plugins/grok/README.md) | Run `grok plugin install openartifactsai/open-artifacts-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
 | [ZCode](plugins/zcode/README.md) | Clone `https://github.com/openartifactsai/open-artifacts-zcode` to a permanent location, add that folder as a plugin marketplace in Plugin Marketplace, then install **Open Artifacts** from the listing. |
@@ -158,11 +160,13 @@ page comments back into the session. Doubao Work's plugin is the skill alone: it
 after you send comments you tell it to check them. How each app gets comments back, and what was tested in each, is in
 [plugins/README.md](plugins/README.md).
 
-In an app that shows [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps), the agent also gets a
-`ShowArtifact` tool: it puts the artifact's live page in the conversation, where you can edit and comment without
-leaving the chat, go full screen, open it in a browser or send your comments to the agent. Apps that don't show
-MCP Apps never see the tool. Codex shows only https pages in these cards, so there the card offers Open in browser and
-the page's address instead.
+Only apps that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) get `ShowArtifact`.
+In [Claude Desktop](plugins/claude-code/README.md#claude-desktop), [Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation)
+and the [GitHub Copilot desktop app](plugins/copilot/README.md#github-copilot-desktop-app), you can page through slides
+or explore a bar chart in a read-only preview. [OpenCode Desktop](plugins/opencode/README.md#optional-preview-cards-in-opencode-desktop)
+offers the same card as an option. Choose **Open in browser** to edit or comment.
+[VS Code local chat](plugins/copilot/README.md#vs-code-local-chat), [Grok Build's classic IDE](plugins/cursor/README.md#grok-build-3354)
+and [Antigravity](plugins/antigravity/README.md) can embed the live editor.
 
 ### 2. As a skill for any other agent
 

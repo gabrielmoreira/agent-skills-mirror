@@ -25,6 +25,7 @@ local customizations blindly.
 | [`reveal-slide-builder`](skills/reveal-slide-builder/SKILL.md) | reveal.js decks, with a guided step-by-step architecture walkthrough and a facilitator script per step. | "reveal.js deck", "schéma pas à pas" |
 | **Diagrams** | | |
 | [`architecture-diagram-author`](skills/architecture-diagram-author/SKILL.md) | Editable drawio architecture diagrams with SVG/PNG exports, verified Microsoft icons, clean routing, default or prevaiq theme. | architecture diagrams, icon selection |
+| [`architecture-motion`](skills/architecture-motion/SKILL.md) | Silent looping animation of one data flow across a still architecture diagram: travelling packets, halos and captions. One editable JSON gives a GIF for PowerPoint and a 4:5 MP4 for LinkedIn, rendered locally with HyperFrames. | "animate the architecture diagram", "fais bouger les flèches" |
 | **Video** | | |
 | [`app-demo-video`](skills/app-demo-video/SKILL.md) | Narrated demo or marketing video of a live web app with Remotion and Azure TTS, from a URL and a brief. | "demo video", "product video" |
 | [`exec-demo-video`](skills/exec-demo-video/SKILL.md) | 30–60 s executive teaser: questionnaire, then the app-demo-video pipeline. | "exec demo video", "teaser" |
@@ -49,6 +50,11 @@ skills/
     SKILL.md
     scripts/       # theme_prevaiq.py (applies the prevaiq colour theme to a .drawio)
     references/    # themes.md (default and prevaiq palettes, role styles)
+  architecture-motion/
+    SKILL.md
+    assets/        # example.json (bookshop flow), scene.html (visual template), preview.gif
+    scripts/       # flow.py (JSON flow -> HyperFrames project, local check and export)
+    evals/         # rendering, icon-provenance and trigger scenarios
   back-from-ignite-deck/
     SKILL.md       # intake questionnaire, locked UX/UI, workflow, quality gates
     references/    # intake, research-and-facts, storyline-and-notes, slide-patterns, media, demo-video, export, lessons-learned

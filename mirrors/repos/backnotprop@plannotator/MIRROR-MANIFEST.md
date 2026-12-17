@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed patterns, 72 file(s) materialized.
+Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed patterns, 73 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `backnotprop/plannotator` — 26 default patterns, 13 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 13 |
-| Files         | 72 |
+| Files         | 73 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -113,36 +113,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 40 | ✓ | [`docs/agent-guides/inbox-grid.md`](docs/agent-guides/inbox-grid.md) |
 | 41 | ✓ | [`docs/agent-guides/inbox-launch.md`](docs/agent-guides/inbox-launch.md) |
 | 42 | ✓ | [`docs/agent-guides/inbox-messages.md`](docs/agent-guides/inbox-messages.md) |
-| 43 | ✓ | [`docs/agent-guides/inbox-notifications-and-agents.md`](docs/agent-guides/inbox-notifications-and-agents.md) |
-| 44 | ✓ | [`docs/agent-guides/inbox-phones-and-security.md`](docs/agent-guides/inbox-phones-and-security.md) |
-| 45 | ✓ | [`docs/agent-guides/inbox-plan-card.md`](docs/agent-guides/inbox-plan-card.md) |
-| 46 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
-| 47 | ✓ | [`docs/agent-guides/inbox-review.md`](docs/agent-guides/inbox-review.md) |
-| 48 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
-| 49 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
-| 50 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
-| 51 | ✓ | [`docs/agent-guides/inbox-spaces.md`](docs/agent-guides/inbox-spaces.md) |
-| 52 | ✓ | [`docs/agent-guides/inbox-subagents.md`](docs/agent-guides/inbox-subagents.md) |
-| 53 | ✓ | [`docs/agent-guides/inbox-super-threads.md`](docs/agent-guides/inbox-super-threads.md) |
-| 54 | ✓ | [`docs/agent-guides/inbox-swarm.md`](docs/agent-guides/inbox-swarm.md) |
-| 55 | ✓ | [`docs/agent-guides/inbox-system.md`](docs/agent-guides/inbox-system.md) |
-| 56 | ✓ | [`docs/agent-guides/inbox-window.md`](docs/agent-guides/inbox-window.md) |
-| 57 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
-| 58 | ✓ | [`packages/ui/CLAUDE.md`](packages/ui/CLAUDE.md) |
-| 59 | ✓ | [`packages/ui/PELE.md`](packages/ui/PELE.md) |
-| 60 | → | [`docs/agent-guides/annotate.md`](docs/agent-guides/annotate.md) |
-| 61 | → | [`docs/agent-guides/claude-code-mod.md`](docs/agent-guides/claude-code-mod.md) |
-| 62 | → | [`docs/agent-guides/code-review.md`](docs/agent-guides/code-review.md) |
-| 63 | → | [`docs/agent-guides/environment.md`](docs/agent-guides/environment.md) |
-| 64 | → | [`docs/agent-guides/guides-and-shared-ui.md`](docs/agent-guides/guides-and-shared-ui.md) |
-| 65 | → | [`docs/agent-guides/inbox-machines.md`](docs/agent-guides/inbox-machines.md) |
-| 66 | → | [`docs/agent-guides/inbox.md`](docs/agent-guides/inbox.md) |
-| 67 | → | [`docs/agent-guides/mobile.md`](docs/agent-guides/mobile.md) |
-| 68 | → | [`docs/agent-guides/opencode-t3-and-codex.md`](docs/agent-guides/opencode-t3-and-codex.md) |
-| 69 | → | [`docs/agent-guides/plan-review.md`](docs/agent-guides/plan-review.md) |
-| 70 | → | [`docs/agent-guides/project-and-development.md`](docs/agent-guides/project-and-development.md) |
-| 71 | → | [`docs/agent-guides/server-and-storage.md`](docs/agent-guides/server-and-storage.md) |
-| 72 | → | [`packages/ui/README.md`](packages/ui/README.md) |
+| 43 | ✓ | [`docs/agent-guides/inbox-motion.md`](docs/agent-guides/inbox-motion.md) |
+| 44 | ✓ | [`docs/agent-guides/inbox-notifications-and-agents.md`](docs/agent-guides/inbox-notifications-and-agents.md) |
+| 45 | ✓ | [`docs/agent-guides/inbox-phones-and-security.md`](docs/agent-guides/inbox-phones-and-security.md) |
+| 46 | ✓ | [`docs/agent-guides/inbox-plan-card.md`](docs/agent-guides/inbox-plan-card.md) |
+| 47 | ✓ | [`docs/agent-guides/inbox-review-only.md`](docs/agent-guides/inbox-review-only.md) |
+| 48 | ✓ | [`docs/agent-guides/inbox-review.md`](docs/agent-guides/inbox-review.md) |
+| 49 | ✓ | [`docs/agent-guides/inbox-routines.md`](docs/agent-guides/inbox-routines.md) |
+| 50 | ✓ | [`docs/agent-guides/inbox-run-and-secrets.md`](docs/agent-guides/inbox-run-and-secrets.md) |
+| 51 | ✓ | [`docs/agent-guides/inbox-ship.md`](docs/agent-guides/inbox-ship.md) |
+| 52 | ✓ | [`docs/agent-guides/inbox-spaces.md`](docs/agent-guides/inbox-spaces.md) |
+| 53 | ✓ | [`docs/agent-guides/inbox-subagents.md`](docs/agent-guides/inbox-subagents.md) |
+| 54 | ✓ | [`docs/agent-guides/inbox-super-threads.md`](docs/agent-guides/inbox-super-threads.md) |
+| 55 | ✓ | [`docs/agent-guides/inbox-swarm.md`](docs/agent-guides/inbox-swarm.md) |
+| 56 | ✓ | [`docs/agent-guides/inbox-system.md`](docs/agent-guides/inbox-system.md) |
+| 57 | ✓ | [`docs/agent-guides/inbox-window.md`](docs/agent-guides/inbox-window.md) |
+| 58 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
+| 59 | ✓ | [`packages/ui/CLAUDE.md`](packages/ui/CLAUDE.md) |
+| 60 | ✓ | [`packages/ui/PELE.md`](packages/ui/PELE.md) |
+| 61 | → | [`docs/agent-guides/annotate.md`](docs/agent-guides/annotate.md) |
+| 62 | → | [`docs/agent-guides/claude-code-mod.md`](docs/agent-guides/claude-code-mod.md) |
+| 63 | → | [`docs/agent-guides/code-review.md`](docs/agent-guides/code-review.md) |
+| 64 | → | [`docs/agent-guides/environment.md`](docs/agent-guides/environment.md) |
+| 65 | → | [`docs/agent-guides/guides-and-shared-ui.md`](docs/agent-guides/guides-and-shared-ui.md) |
+| 66 | → | [`docs/agent-guides/inbox-machines.md`](docs/agent-guides/inbox-machines.md) |
+| 67 | → | [`docs/agent-guides/inbox.md`](docs/agent-guides/inbox.md) |
+| 68 | → | [`docs/agent-guides/mobile.md`](docs/agent-guides/mobile.md) |
+| 69 | → | [`docs/agent-guides/opencode-t3-and-codex.md`](docs/agent-guides/opencode-t3-and-codex.md) |
+| 70 | → | [`docs/agent-guides/plan-review.md`](docs/agent-guides/plan-review.md) |
+| 71 | → | [`docs/agent-guides/project-and-development.md`](docs/agent-guides/project-and-development.md) |
+| 72 | → | [`docs/agent-guides/server-and-storage.md`](docs/agent-guides/server-and-storage.md) |
+| 73 | → | [`packages/ui/README.md`](packages/ui/README.md) |
 
 ---
 

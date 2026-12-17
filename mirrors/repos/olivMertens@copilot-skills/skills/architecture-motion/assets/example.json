@@ -1,0 +1,32 @@
+{
+  "brand": "Studio",
+  "title": "Is this book in stock?",
+  "note": "Fictitious example",
+  "legend": ["Request", "Reply"],
+  "grid": [["site", "api", "stock"]],
+  "nodes": {
+    "site": {"title": "Bookshop", "sub": "Book page", "icon": "@chat"},
+    "api": {"title": "API", "sub": "Availability", "icon": "@code"},
+    "stock": {"title": "Catalogue", "sub": "Stock per book", "icon": "@data"}
+  },
+  "steps": [
+    {
+      "caption": "The page asks whether the book is available.",
+      "detail": "GET /books/42",
+      "moves": [{"from": "site", "to": "api", "packet": "GET"}]
+    },
+    {
+      "caption": "The API checks the stock.",
+      "detail": "stock(42)",
+      "moves": [
+        {"from": "api", "to": "stock", "icon": "@search"},
+        {"from": "stock", "to": "api", "reply": true, "packet": "3"}
+      ]
+    },
+    {
+      "caption": "The reader sees three copies.",
+      "detail": {"id": 42, "stock": 3},
+      "moves": [{"from": "api", "to": "site", "reply": true, "packet": "{ }"}]
+    }
+  ]
+}

@@ -27,7 +27,8 @@ this page. The second half is for people who **write** one.
 | --- | --- | --- |
 | People sign in with the company login (a proxy header, your JWT cookie, your SSO) | `auth.authenticate`, `auth.signIn` | `header-auth.mjs`, `company-jwt.mjs` |
 | A "Sign in with …" button to your own login page, refusing closed accounts in your words; the only way in with `OA_AUTH=[]` | `auth.signIn` with `state: true`, `{reject}` | `hosted-login.mjs` |
-| Apply an account closure or a plan limit (end someone's sessions, count what they own) | `ctx.host.users.endSessions`, `ctx.host.usage` | `plan-limits.mjs` (`freeArtifacts`) |
+| End a user's sessions after directory removal | `ctx.host.users.bySubject`, `ctx.host.users.endSessions` | [Directory removal](#when-someone-leaves-your-directory) |
+| Count artifacts for a plan limit | `ctx.host.usage` | `plan-limits.mjs` (`freeArtifacts`) |
 | Add groups after any sign-in, or refuse some people | `auth.identity` | `company-jwt.mjs` (refuses unlisted departments) |
 | Permissions from your own service | `authz.role` | `http-authz.mjs` |
 | Permissions from a table in the settings ("design edits everything") | `authz.role` | `static-groups.mjs`, `company-jwt.mjs` |
@@ -469,7 +470,8 @@ session, and no header (signed out of the company) ends it. The proxy has nothin
 ### 2. Roles from a table (`static-groups`)
 
 `static-groups` names groups of people in its settings and gives each group a role on every artifact (or on one
-person's artifacts). It never lowers a role the site already gives. This example needs only step 0: no proxy and no
+person's artifacts). Both group membership and owner-specific rules use only verified addresses.
+It never lowers a role the site already gives. This example needs only step 0: no proxy and no
 running site, because `oah plugin role` asks the plugin what someone would get. (If you did example 1, its
 `header-auth` entry stays in the list; that changes nothing here.)
 
@@ -1182,9 +1184,13 @@ Library folders send no `share.changed` or `share.invited` event, and no invitat
 and a folder's sharing is about a folder. A plugin that wants to know sees it in the `audit` event: `folder.create`,
 `folder.rename`, `folder.update` (a description or home page), `folder.delete` and `folder.join` (someone opened a
 folder's link; the actor is a guest when they joined by name), `folder.share` (`detail` has the folder, its owner, what
-was asked: `access`, `members`, `links`, `reset`, `guests`, and `via`) and `folder.move` (written only for a move that
+was asked: `access`, `members`, `links`, `reset`, `guests`, and `via`) and `folder.move` (for a manual move that
 changed who may open something, after it was done: `kind`, `id`, `from`, `to`, `gains`, `loses`). A linked computer's
 folder writes `link.folders` and `link.folders.stop`, and `folder.delete` and `folder.move` with `via: 'link'`.
+
+Saving a default folder records `folder.default`. Filing a new artifact there records `folder.move` with
+`defaultFolder: true` and the source in `via`, including for a private folder. If filing changes access, the site
+calls the move guard with `via` set to `site`, `link` or `mcp`. A refusal leaves the new artifact at the top level.
 
 ### Guarded actions
 
@@ -1200,7 +1206,7 @@ folder writes `link.folders` and `link.folders.stop`, and `folder.delete` and `f
 | `folder.publish` | `{key, name, artifacts, remove, replaces, folder?}` (`key` the computer's id for its folder, `artifacts` the ids it files there, `remove` the ids it took out since, which go to the top level when they are still the person's own and in the folder, `replaces` true, and `folder {id, name, owner}`, when the folder is already on the site) | a linked computer putting one of its library's folders on the site (`link.folders`), before anything of it is made or changed. The principal is that computer. |
 | `link.connect` | `{client {name, harness?, version?}}` | approving a computer's connection |
 | `link.publish` | `{type, bytes, replaces}` | a computer publishing or replacing an artifact |
-| `type.publish` | `{id, uid, version, bytes, visibility, replaces}` (`visibility`: `private`, `site`, `link`) | a type published to the site's catalog (`open-artifacts types publish`), after the package is checked and before anything of it is kept; `replaces` for a new version (or the same one again) of a type already there. Who may publish at all is `OA_TYPES_PUBLISH`, asked first. |
+| `type.publish` | `{id, uid, version, bytes, visibility, replaces}` (`visibility`: `private`, `site`, `link`) | a type published to the site's catalog (`open-artifacts types publish`), after the package is checked and before anything of it is kept; `replaces` for a new version (or the same one again) of a type already there. The site checks `OA_TYPES_PUBLISH` first. Viewing the read-only list of built-in types on a [one-domain site](hosting.md#one-domain-for-both) never calls this guard. |
 | `mcp.connect` | `{client {id, name}}` | approving a remote MCP client |
 | `agent.ask` | `{text, label?}` | a request to the owner's agent from the Ask pane |
 
@@ -1221,9 +1227,9 @@ A refusal answers 403 with your sentence (`{"code":"not_granted","message":"<you
 | `ctx.host.apiVersion`, `ctx.host.version` | The plugin API version and the site's release. |
 | `ctx.host.appOrigin` | The site's address (`https://artifacts.example.com`). |
 | `ctx.host.supports(name)` | Whether this site has a hook, event or guard action (`'on.share.invited'`, `'guard.agent.ask'`), a `ctx` member (`'ctx.host.usage'`), or a part of a hook (`'auth.signIn.state'`, `'auth.signIn.reject'`, `'auth.signIn.language'`). |
-| `ctx.host.users.get(id)`, `.findByEmail(email)` | A user `{id, name, email, emailVerified, avatar, siteRole, createdAt, disabled}`, or null. |
+| `ctx.host.users.get(id)`, `.findByEmail(email)` | A user `{id, name, email, emailVerified, avatar, siteRole, createdAt, disabled}`, or null. Lookups include unverified addresses. Check `emailVerified` before granting access by email. |
 | `ctx.host.users.bySubject(provider, subject)` | The user a sign-in method's account is bound to (`provider`: `plugin:<id>` for yours, `oidc:<id>`, `github`, …), or null. |
-| `ctx.host.users.endSessions(userId)` | Ends every session and agent token (linked computers, MCP clients) of the user at once, audited as `user.sessions_ended` with your plugin as the actor: `{sessions, tokens}`, how many ended. The account stays, so the person can sign in again unless your `auth.identity` refuses them: that pair is how a plugin applies an account closure. Pages the person already has open are not closed by it: their page tokens keep working until the role is asked again. To take a role away from open pages too, answer no role (`null`) for that person in your `authz.role` and call `ctx.host.access.invalidate()`, so the pages open now are checked again at once. |
+| `ctx.host.users.endSessions(userId)` | Ends all browser sessions and revokes all agent tokens for the site account. Returns the counts `{sessions, tokens}` and records `user.sessions_ended` with your plugin as the actor. See [directory removal](#when-someone-leaves-your-directory) for new sign-ins and open pages. |
 | `ctx.host.usage(userId)` | What the user owns: `{artifacts, bytes}`, `artifacts` counting those outside the trash. `bytes` is null: the site does not record artifact sizes (and does not list its storage to find out). |
 | `ctx.host.artifacts.get(id)` | An artifact, or null. |
 | `ctx.host.artifacts.list({owner?, after?, limit?})` | A page of the site's artifacts outside the trash, by id: `{artifacts: [{id, title, type, owner, updatedAt}], next}` (pass `next` as `after`; null on the last page). `limit` defaults to 50, at most 200. For small sites: keep what you build from it in `ctx.kv` rather than listing on every request. |
@@ -1255,20 +1261,50 @@ throw. It must answer at once: a promise is a problem too. The `description` sho
 ### Who someone is: the rules
 
 - `subject` is the stable id of the person in your system (at most 256 characters). Never reuse one for somebody else.
-- The site finds the account by provider and subject. If there is none, it links to an existing account only by an
-  e-mail address you mark `emailVerified: true` (never with `OA_ACCOUNT_LINKING=off`: then a new subject is always a
-  new account, and the address moves to it), then creates one if the site's sign-up rule (`OA_SIGNUP`) allows.
-  Say `emailVerified: true` only when your system has checked the address.
+- The site finds the account by provider and subject. A new identity can link by email only when both your system
+  and an active account have verified the same address. Set `emailVerified: true` only after verifying the address.
+  If the existing address is unverified, or `OA_ACCOUNT_LINKING=off`, the site checks `OA_SIGNUP` before creating a
+  separate account and moving the verified address to it.
 - `OA_OWNERS` makes those addresses site admins, whichever way they sign in.
 - `auth.identity` may add groups or change the name, but not `subject`: a changed subject refuses the sign-in.
-- Groups are stored as `plugin:<id>:<group>`; that is how `authz.role` sees them and how a share names a group.
-- `auth.authenticate`'s answer becomes a session (30 days or until sign-out), and the plugin is asked again on every
-  request of it: the same `subject` keeps the session, another identity ends it and signs that one in, `null` or
-  nothing ends it. When the plugin throws or runs out of time, that request is anonymous and the session is kept.
-  With `recheck: false` in `auth`, the plugin is asked only when there is no session, and the session lasts whatever
-  the upstream says later. Groups and name are taken when the session starts.
+- The site stores a sign-in plugin's groups as `plugin:<id>:<group>`. If `authz.role` sees `plugin:teams:design`,
+  use `group:plugin:teams:design` as the member id when sharing an artifact or folder through the API.
+  Keep the complete group name after the provider, including any colons, slashes and non-Latin text.
+  Use nonblank names of up to 200 UTF-16 code units without control characters, directional overrides or line separators.
+  Set that member's role to `null` to remove the grant.
+- A browser session expires 30 days after its last recorded use. The site extends it at most once an hour.
+  An active session can last longer than 30 days.
+- By default, the site calls `auth.authenticate` on each request using a session that hook created. The same
+  `subject` keeps the session, a different identity replaces it, and returning `null` or `undefined` ends it. If the plugin
+  throws or times out, that request is anonymous and the session stays. With `auth.recheck: false` the site
+  asks only when there is no session. It reads groups and name when the session starts.
 - A person `authenticate` names but the site refuses (its sign-up rule, a plugin's `auth.identity`) is told why: the
   sign-in page on a page visit, a 401 `sign_in_refused` with the reason on the API. Other sign-in methods still work.
+
+### When someone leaves your directory
+
+A plugin using `auth.signIn` checks identity at sign-in. Renewing the site session never calls `finish` again.
+`auth.recheck` applies only to `auth.authenticate`. Site admins can [end a member's sessions](hosting.md#member-sessions)
+in **Settings → Member sessions** without disabling the account. `POST /api/open-artifacts.auth.sessions.revoke`
+handles only the caller's sessions.
+
+To automate this when the directory sends removal events, verify the event's signature in a [plugin route](#routes).
+In the sign-in plugin, use the same stable `subject` that `finish` returned.
+
+```js
+const user = await ctx.host.users.bySubject('plugin:' + ctx.plugin.id, subject);
+if (user) await ctx.host.users.endSessions(user.id);
+```
+
+If a different plugin handles the event, use the sign-in plugin's provider (`plugin:<id>`). `bySubject` returns
+`null` if there is no match. `endSessions` ends all browser sessions for the site account, including those from
+other sign-in methods, and revokes its Link and MCP tokens. Check the `user.sessions_ended` audit entry for the counts.
+
+- **New sign-ins.** The account stays. Reject the removed identity in `auth.signIn.finish`. If other sign-in
+  methods can reach the same account, cover them too, for example with `auth.identity`.
+- **Open artifacts.** Ending sessions leaves existing page roles in place. To withdraw access, have `authz.role`
+  return `null` for that user. Check that later plugins keep that decision, then call `ctx.host.access.invalidate()`
+  to have open pages check again. Clearing the cache alone does not withdraw access.
 
 ### Roles and caching
 
@@ -1302,6 +1338,8 @@ routes: [
 
 - A route lives at `/plugins/<id><path>`; `:name` matches one path part into `params.name`, a final `*` the rest.
 - `principal` is the signed-in person from the site's cookie (a request with `Authorization: Bearer` is anonymous).
+  The request counts as use of that session: when the site renews the session cookie (at most once an hour), your
+  answer carries the `Set-Cookie`, so a page that talks to the site only through your routes stays signed in.
 - A write (not GET, HEAD, OPTIONS) is accepted only from the site's own pages
   (403 `Cross-site requests may not change anything here.`) unless `public: true`. A public route is for other
   servers, and must check a signature itself.
@@ -1396,10 +1434,8 @@ In API version 1, a plugin cannot:
 - **Permissions fail closed.** A permission service that is down locks people out, owners included; they are told a
   check could not be completed, and `plugin.failed` in the audit log says why. Watch it like the site; to let people in
   meanwhile, turn the plugin off ([When a plugin fails](#when-a-plugin-fails)).
-- **Sessions follow the upstream sign-in.** A session a plugin's `auth.authenticate` made is checked on every request:
-  signing out of the company, or someone else on the same browser, ends it. Sessions from the site's own sign-in
-  methods (and a plugin with `recheck: false`) last 30 days or until people sign out on the site; for leavers, disable
-  the account on the site as well.
+- **When someone leaves**, [end their sessions](#when-someone-leaves-your-directory) and refuse new sign-ins.
+  Active sessions can still renew after removal from a directory used by `auth.signIn`.
 - **Check what leaves the site** before enabling a plugin. A permission plugin sends each person's e-mail and groups
   and the artifact's title to its service. An events plugin can forward titles, addresses, request text and, for
   `agent.comments_queued`, comments and marks.

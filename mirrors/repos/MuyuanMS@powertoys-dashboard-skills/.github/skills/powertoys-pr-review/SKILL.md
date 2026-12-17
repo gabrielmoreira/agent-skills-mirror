@@ -67,7 +67,8 @@ validate the final supported output -> draft -> return
 Three is the initial request plus at most two re-requests, not three per
 session/lane/head. Timeouts consume allowance. Never request a fourth.
 The cap ends requests, not assessment, validation or drafting.
-Cloud review remains required; no automatic local-review substitute.
+Cloud is the default. Confirmed technical inability uses exactly one
+[local review pass](./references/local-review.md), never an endless cloud wait.
 
 ## Validation and drafting
 
@@ -85,6 +86,8 @@ Validate the literal final suggestion blocks on the pinned upstream tree,
 including raw-blob EOL safety. A passing altered fork is not proof of the
 upstream tree. Architectural concerns need grounded evidence, not an invented
 replacement implementation. Never copy unassessed cloud comments.
+Before returning, complete [final quality and retained receipts](./references/review-quality.md).
+The cap finishes supported drafts; it does not mark unanswered reviews clean.
 
 ## Return exactly one outcome
 

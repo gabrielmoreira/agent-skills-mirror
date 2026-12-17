@@ -59,9 +59,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`agents/nimble-analyst.md`](agents/nimble-analyst.md) |
-| 2 | ✓ | [`agents/nimble-researcher.md`](agents/nimble-researcher.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 1 | ✓ | [`.claude/CLAUDE.md`](.claude/CLAUDE.md) |
+| 2 | ✓ | [`agents/nimble-analyst.md`](agents/nimble-analyst.md) |
+| 3 | ✓ | [`agents/nimble-researcher.md`](agents/nimble-researcher.md) |
 | 4 | ✓ | [`skills/account-brief/SKILL.md`](skills/account-brief/SKILL.md) |
 | 5 | ✓ | [`skills/account-deep-research/agents/account-brief.json`](skills/account-deep-research/agents/account-brief.json) |
 | 6 | ✓ | [`skills/account-deep-research/agents/account-discovery.json`](skills/account-deep-research/agents/account-discovery.json) |

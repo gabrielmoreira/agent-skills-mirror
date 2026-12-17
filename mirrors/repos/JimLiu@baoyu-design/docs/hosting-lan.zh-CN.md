@@ -332,10 +332,10 @@ Imported "Whiteboard element test" (whiteboard) as art_0mwrwyd1w7a6a58eb2f431e47
   http://192.168.1.20:4900/a/art_0mwrwyd1w7a6a58eb2f431e47
 ```
 
-它属于 owner key 的主人（`--owner <email>` 把它给别人，账号不存在时会创建）。站点运行时也能用；打印的地址由
-`OA_APP_ORIGIN` 拼出来，所以漏了 export 会打印 `http://localhost:4900`。
+导入的作品默认属于 owner key 的主人。指定 `--owner <email>` 后，作品归已验证该邮箱的账号。若该账号被禁用，站点会拒绝导入。
+若还没有账号验证过该邮箱，站点会创建独立账号。站点运行时也能导入。打印的地址由 `OA_APP_ORIGIN` 拼出来，默认是 `http://localhost:4900`。
 
-**在浏览器里：**首页的**上传**按钮接受作品“导出”页签生成的 `.zip`（“Whole folder (.zip)”），最大 100 MiB。用 curl 和
+**在浏览器里：**首页的**上传**按钮接受作品“导出”页签生成的 `.zip`（“整个文件夹（.zip）”），最大 100 MiB。用 curl 和
 第 6 步的会话做同样的上传：
 
 ```bash
@@ -343,15 +343,16 @@ curl -s -b jar -H 'Origin: http://192.168.1.20:4900' -H 'content-type: applicati
   --data-binary @team-board.zip http://192.168.1.20:4900/api/open-artifacts.artifacts.import
 ```
 
-**预期：**一个 JSON 回答，开头是 `{"id":"art_…","url":"http://192.168.1.20:4900/a/art_…","title":…`。zip 里必须是一个只装
-文件的文件夹：对文件夹里的内容直接 `zip -r` 会被拒绝，提示 `".artifact.json" is at the top of the zip; an artifact
-archive holds one folder.`；带文件夹条目的会被拒绝，提示 `"team-board/" is a folder entry …`；在文件夹的上一级运行
-`zip -qrD team-board.zip team-board` 能做出合格的 zip。
+**预期：**一个 JSON 回答，开头是 `{"id":"art_…","url":"http://192.168.1.20:4900/a/art_…","title":…`。
+
+重新打包导出的作品时，保留作品文件夹作为 ZIP 里唯一的顶层目录。例如，在它的上一级运行
+`zip -r team-board.zip team-board` 新建压缩包。`team-board/`、`team-board/db/` 这样的目录条目可有可无。
+站点会跳过零字节的目录条目，写入文件时按需创建目录，空文件夹不会保留。
+
+文件仍须带有 Unix 普通文件属性。如果 ZIP 根目录直接放了文件、多出 `__MACOSX` 等顶层目录，或包含
+`.DS_Store` 等导出时排除的文件，导入会失败。这时可以直接上传 **整个文件夹（.zip）** 导出的压缩包。
 
 **检查：**首页列出了它，它的地址能打开。
-
-在这里对 `http://127.0.0.1:4977` 运行过：文件夹导入、用命令行导入 zip、两种拒绝，以及用 curl 上传。未运行：在浏览器里点
-**上传**按钮。
 
 ### 8. 连接你的电脑
 

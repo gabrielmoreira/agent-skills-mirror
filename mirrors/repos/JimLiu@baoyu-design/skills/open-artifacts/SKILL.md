@@ -137,10 +137,12 @@ that alone is no reason to refuse an artifact they asked for.
 5. **Show it.** If the create result says `open: "after_first_write"` (the default when your app shows pages), the
    page opens by itself in your app once you write. Otherwise, once the content is written — or right after the first
    playable batch when the type's instructions ask to show progress live (never while it is empty) — open `view_url` in
-   your app's built-in browser (its browser panel, tab, or browser subagent) by default whenever you have one: that is
-   where the person is. Do not use `ShowArtifact` in place of the built-in browser (`ShowArtifact` only renders an
-   inline card in the chat, does not open a browser tab, and can collapse or scroll out of view in multi-step builds).
-   When you have no built-in browser — use `ShowArtifact {url}` if your app visibly renders MCP Apps inline, or call
+   your app's built-in browser (its browser panel, tab, or browser subagent) whenever available, even if you
+   show a card. Cards can scroll out of view and do not open a browser tab.
+   In Claude Desktop, Codex Desktop, GitHub Copilot desktop and OpenCode Desktop, call `ShowArtifact {url}`
+   (`open_artifacts_ShowArtifact` in the OpenCode plugin) when available after creating or updating an artifact.
+   The card is read-only. Give `view_url` for editing and comments.
+   Without a built-in browser, use `ShowArtifact {url}` if your app displays MCP Apps inline, or call
    `Artifact {action: "open", url}` once (if no preview opened visibly),
    which opens it in the computer's browser (with the command line, `node <skill>/scripts/open-artifacts.mjs open <url> --browser`).
    The page refreshes by itself after later changes.
@@ -222,7 +224,8 @@ beyond it (running commands, sending things, opening links).
   rename them and give them a description or a home page, when the person asks. What you file in a folder that is
   shared to a site waits there, not sent, until the person sends it. Sharing a folder, stopping it, leaving things out
   of its share and `follow auto` are the person's (`open-artifacts folder share` refuses inside your session); a
-  shared folder is not deleted.
+  shared folder is not deleted. On a site, creating through MCP without `library_folder` uses the person's saved
+  default folder and its sharing. Use `library_folder: "top"` if they ask for the top level on that site.
 - A share call that answers `scope_missing` needs this computer connected again: the person runs
   `open-artifacts site login <site>`. One that answers `upgrade_required`: tell the person and give them its
   address (`current.url`); do not try another way.

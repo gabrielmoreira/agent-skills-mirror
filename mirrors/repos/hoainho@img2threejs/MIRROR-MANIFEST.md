@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `hoainho/img2threejs` — 26 default patterns, 4 followed patterns, 8 file(s) materialized.
+Mirror of `hoainho/img2threejs` — 26 default patterns, 10 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `hoainho/img2threejs` — 26 default patterns, 4 followed patterns, 8 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 8 |
+| Followed pats | 10 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,9 +52,15 @@ Mirror of `hoainho/img2threejs` — 26 default patterns, 4 followed patterns, 8 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/INSTALL.md`
+- `grimoire/build/detail_construction.md`
 - `grimoire/intake/routing.md`
 - `docs/E2E.md`
 - `docs/TEXTURED.md`
+- `grimoire/intake/image_analysis.md`
+- `grimoire/intake/procedural_decisions.md`
+- `grimoire/build/mechanical_fits.md`
+- `grimoire/review/procedural_evidence.md`
+- `grimoire/glossary/3d_vocabulary.md`
 
 ## File Index
 
@@ -64,12 +70,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 2 | ✓ | [`docs/PLUGINS.md`](docs/PLUGINS.md) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
-| 4 | ✓ | [`skills/generic-extract-skill.md`](skills/generic-extract-skill.md) |
-| 5 | → | [`docs/E2E.md`](docs/E2E.md) |
-| 6 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
-| 7 | → | [`docs/TEXTURED.md`](docs/TEXTURED.md) |
-| 8 | → | [`grimoire/intake/routing.md`](grimoire/intake/routing.md) |
+| 3 | ✓ | [`grimoire/build/geometry_patterns.md`](grimoire/build/geometry_patterns.md) |
+| 4 | ✓ | [`grimoire/build/implicit_sdf_modeling.md`](grimoire/build/implicit_sdf_modeling.md) |
+| 5 | ✓ | [`grimoire/review/divine_eye_microscope.md`](grimoire/review/divine_eye_microscope.md) |
+| 6 | ✓ | [`grimoire/review/gates_reference.md`](grimoire/review/gates_reference.md) |
+| 7 | ✓ | [`grimoire/review/self_correction.md`](grimoire/review/self_correction.md) |
+| 8 | ✓ | [`SKILL.md`](SKILL.md) |
+| 9 | ✓ | [`skills/generic-extract-skill.md`](skills/generic-extract-skill.md) |
+| 10 | → | [`docs/E2E.md`](docs/E2E.md) |
+| 11 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
+| 12 | → | [`docs/TEXTURED.md`](docs/TEXTURED.md) |
+| 13 | → | [`grimoire/build/detail_construction.md`](grimoire/build/detail_construction.md) |
+| 14 | → | [`grimoire/build/mechanical_fits.md`](grimoire/build/mechanical_fits.md) |
+| 15 | → | [`grimoire/glossary/3d_vocabulary.md`](grimoire/glossary/3d_vocabulary.md) |
+| 16 | → | [`grimoire/intake/image_analysis.md`](grimoire/intake/image_analysis.md) |
+| 17 | → | [`grimoire/intake/procedural_decisions.md`](grimoire/intake/procedural_decisions.md) |
+| 18 | → | [`grimoire/intake/routing.md`](grimoire/intake/routing.md) |
+| 19 | → | [`grimoire/review/procedural_evidence.md`](grimoire/review/procedural_evidence.md) |
 
 ---
 

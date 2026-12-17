@@ -44,6 +44,16 @@ OpenMotion is a **full-stack agentic video** studio and an **open-source alterna
 - 🧩 OpenMotion introduces **Motion.md**, a Markdown format for shot order, timing and transitions. Use it to share how a brand film works, shot by shot.
 - 🎛️ **Images, video, music and voice.** Create artwork with GPT Image 2.6, add a shot with Seedance 2.5, score it with Suno and narrate it with Eleven v4. [Explore the models and providers](#model-wall).
 
+<a id="cloud-app"></a>
+
+### ☁️ Start Instantly in OpenDesign Cloud (Recommended)
+
+No local Node.js, FFmpeg, or API key setup required — open **[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_en)** to run the hosted **Super Agent** (Motion, Game, Design, Image, Video & Audio) straight in your browser.
+
+**[Launch OpenDesign Cloud →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_en)**
+
+---
+
 <a id="desktop-app"></a>
 
 ### Download the Desktop App (macOS & Windows)

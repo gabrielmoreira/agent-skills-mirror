@@ -135,6 +135,15 @@ offered this keeps working for everything else, but it may not change sharing un
 and you approve it once more (the site answers it `scope_missing`). A token made in advance (`link-token`, below) does
 not carry it either.
 
+An individual artifact's first publish from a linked computer with the `share` scope uses the person's
+[default folder](library.md#folders-on-a-site) and inherits its sharing. Sending a folder or replacing an existing
+artifact skips this step. Older clients that omit `useDefaultFolder=1` keep the top-level behavior.
+
+When updating a sign-in group's role through `link.share` or `link.folder.share`, keep the full member id returned
+by the site, including the provider id (for example, `group:plugin:teams:design` or `group:oidc:corp:design`).
+The group name can contain colons, slashes or Unicode text. The picker for your own groups is available on the site.
+Linked computers receive the grants, without a list of other groups you belong to.
+
 The panel can show inherited access without granting control of the parent folder. A live sync may be
 private. When sharing by link for the first time, the computer requests just the selected role (viewer by
 default). Check higher roles separately before sending an invitation.
@@ -185,6 +194,10 @@ The sign-in is kept in `<OPEN_ARTIFACTS_HOME>/remotes.json` (mode 600). The daem
 audit: connecting the site work (https://artifacts.example.com), asked by the open-artifacts command line, route remotes.add
 link: signed in to work (https://artifacts.example.com) as Owner
 ```
+
+When a site admin [ends your sessions](hosting.md#member-sessions) or a plugin calls
+[`endSessions`](plugins.md#when-someone-leaves-your-directory), the site revokes the tokens for your linked
+computers and MCP clients. To use them again, sign in and reconnect them.
 
 **Remove a site:**
 
@@ -273,11 +286,20 @@ the site had the new title within 4 seconds (its Library API, `GET /api/open-art
 session, answered `"title": "Team board"`). Opening the web address shows the change too. A line `1 change waiting` or
 `sync failed (…): …` instead of `in sync` says what is stuck; `daemon.log` has the details.
 
+If the daemon cannot replace a local file, it keeps the original and tries to remove the temporary file it just
+wrote. It retries that artifact after about a second, then doubles the delay up to about a minute. Edits made while
+it waits are picked up on the next attempt. For `EPERM` or `EACCES`, check that the app can replace the named file
+in its folder. Once the file is writable, wait for the retry or run `open-artifacts share <id> --site <site> --update`
+for the live share. Check `open-artifacts remote status` for `in sync`.
+
 ### What happens to the folder on your computer
 
 - It becomes a **working copy**. The site holds the artifact now. Files the agent writes in the folder are sent to the
   site within seconds (seen: a new whiteboard element appeared on the site within 5 s), and changes people make on the
   site come back to the folder.
+- If a sync stops partway through, the daemon remembers which files reached the site. You can keep editing those
+  files while it retries the others. The agent still sees changes that reached your computer in `changed_files`
+  on its next read.
 - If both change the same thing, the site's version wins and yours is kept in `_agent/conflicts/` in the folder.
 - Opening the artifact on your computer (`/a/<id>` on the local port) sends you to the web address while the site can
   be reached; when it cannot, the local page shows the working copy and changes wait.
@@ -463,7 +485,11 @@ It is good for one sign-in within 90 days. Revoke it: open-artifacts-host link-t
 
 With Docker: `docker compose exec host node packages/host/src/node/main.ts link-token --user …` (not run here). Run
 without the site's `OA_APP_ORIGIN`, it prints `http://localhost:4900` and warns that this is only the default address:
-use the address people open. The person is made if missing, with that email counted as verified.
+use the address people open.
+
+On both Node and Cloudflare, the site treats the address you specify as verified. It issues the token to the account
+that verified it and refuses a disabled verified account. If only an unverified account has the address, the site
+moves it to a separate new account. If nobody has it, the site creates the account.
 
 Revoke: `link-token --revoke agt_…` answers `Revoked agt_…: the computer that used it is signed out.`
 
@@ -577,6 +603,10 @@ Exports and PDFs need a person's browser or a connected computer. A browser-base
 or an origin listed in `OA_MCP_ORIGINS`. Allowing a [portal to frame artifacts](hosting.md#embedding-an-artifact-in-a-portal)
 with `OA_FRAME_ANCESTORS` grants no access to MCP. OAuth consent and computer approval still open outside the frame.
 
+On creation, omitting `library_folder` uses the person's saved site folder and its sharing. An explicit
+`library_folder: "top"` keeps the new artifact at the top level. Naming a folder explicitly still requires that
+filing there leaves the audience unchanged.
+
 For library folders, `list` gives each artifact's `library_folder` (the path is
 made of folders the person can see), `list` with `scope: "folders"` lists the person's folders, and `move` files one of
 their own artifacts in a folder or at the top level (`library_folder` on a create too). A move into or out of a folder
@@ -588,12 +618,17 @@ When a built-in type's instructions name a file under `reference/`, read it with
 For example, the Design canvas guide is available through
 `Artifact {action: "read", type_url: "open-artifacts://type/design", path: "reference/canvas.md"}`.
 
-Types people published to the site: `Artifact {action: "list", scope: "types"}` and `quickstart` show the ones the
-person may list beside the built-in types, each with `source: "site"`, `published_by`, its `version` and a
-`third_party_notice`; `publish` with its `type_url` makes an artifact of one, with its `SKILL.md` as instructions after
-that notice. A delisted type is refused (`not_granted` to its publisher, an unknown type to others). No tool publishes,
-changes or unpublishes a type: the person does that from their computer or the type's page
-([A type's page on a site](custom-types.md#a-types-page-on-a-site)).
+Call `Artifact {action: "list", scope: "types"}` on the site's MCP server to see the built-in types available to
+your agent. With [one domain for both](hosting.md#one-domain-for-both), the list omits `page` and all published
+types. Site admins can see the built-in editors under **Settings → Types** in this mode. On Node, a custom
+`OA_TYPES_DIR` can give agents a shorter list than the one admins see there.
+
+On a site that runs pages, the list and `quickstart` also show the published types the person can see.
+Each includes `source: "site"`, `published_by`, `version` and `third_party_notice`. Call `publish` with its `type_url`
+to create an artifact of that type. Its `SKILL.md` follows the notice in the instructions.
+A delisted type is refused (`not_granted` to its publisher, an unknown type to others).
+The site's MCP tools cannot publish, change or unpublish a type. [Publish the package](custom-types.md#publish-to-a-site)
+from your computer. Its publisher or a site admin can manage it on [the type's page](custom-types.md#a-types-page-on-a-site).
 
 Comments and requests sent to the agent reach a remote MCP client in the next tool call that names the artifact, or in
 `ArtifactComments {action: "wait"}`. With the owner's `comments` scope, omit `url` to wait across that owner's

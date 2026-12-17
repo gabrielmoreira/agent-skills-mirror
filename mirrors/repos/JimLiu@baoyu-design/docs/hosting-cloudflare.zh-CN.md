@@ -480,7 +480,7 @@ Worker 回答 421。这样每个名字都要一条不指定 Worker 的路由，�
 ## Cloudflare 上的 Link 令牌
 
 Worker 旁边没有能操作目录库的命令行，所以 `open-artifacts-host link-token` 在这里是应用源上的一个 API，给已登录的站点
-管理员用。登录后在站点页面的浏览器控制台里：
+管理员用。它和 Node 命令采用相同的[邮箱验证规则](connecting-agents.zh-CN.md#生成-link-令牌)。登录后在站点页面的浏览器控制台里：
 
 ```js
 await (await fetch('/api/open-artifacts.admin.link-tokens', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'ada@example.com', label: 'Ada laptop' }) })).json();
@@ -598,6 +598,7 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
 | | Cloudflare | Node |
 | --- | --- | --- |
 | 上传（`.zip`） | 32 MiB | 100 MiB |
+| 每个作品 ZIP 的条目数（含目录） | 20,000 | 65,535 |
 | 一次 Link 推送 | 32 MiB，单个文件最大 16 MiB | 100 MiB，单个文件最大 64 MiB |
 | 每个作品的存储 | 10 GB（Paid），1 GB（Free） | 磁盘大小 |
 | 目录库 | D1：10 GB（Paid），500 MB（Free） | 磁盘大小 |
@@ -654,8 +655,10 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
   部分。D1 Time Travel 和目录库的其余部分一起恢复它们。
 - **每个包 16 MiB**（`.oatype` 文件）。更大的包会以 `too_large`（413）被拒绝，消息写明这个上限，并说明 Node 站点能收更大的，
   而且在整个请求体读进来之前就拒绝。包里面的上限和 Node 站点一样：最多 2000 个文件，单个文件 16 MiB，解开后共 64 MiB。
-- **类型的页面、设置 → 类型和站点 MCP**，在站点运行页面时才有（`OA_CONTENT_SAME_SITE=true` 时从来没有，那时站点不保存发布的
-  类型）：和 Node 站点一样（见[网站上类型的页面](custom-types.zh-CN.md#网站上类型的页面)），每个类型在 `/t/<id>` 有自己的页面（发布者、
+- [只有一个域名](#只有一个域名)时，只有管理员能看到**设置 → 类型**。这里列出 Worker 构建时包含的内置编辑器，
+  没有类型页面链接或发布操作。
+- 站点运行页面时，**已发布的类型**和 [Node 站点](custom-types.zh-CN.md#网站上类型的页面)上的一样。
+  每个类型在 `/t/<id>` 有自己的页面（发布者、
   当作文字显示的 SKILL.md、安装命令，以及谁能看到它，发布者或站点管理员可以在这里改），首页的设置里有类型，应用 API 有站点类型的
   路由（`/api/open-artifacts.types`、`.type`、`.types.package`、`.types.update`、`.types.unpublish`）。谁能看到一个类型，规则和
   Node 站点相同：`private` 对别人的回答和不存在的 id 一样，`site` 列给每个成员，`link` 给任何有地址的人看（站点允许公开访问时，

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 2 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 0 followed patterns, 2
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 2 |
+| Followed pats | 2 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,8 @@ Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 0 followed patterns, 2
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/roadmap/full-stack-roadmap.md`
+- `docs/interview-preparation/frontend-backend-interaction-interview-questions.md`
 
 ## File Index
 
@@ -59,8 +60,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`docs/ai/agent/multi-agent.md`](docs/ai/agent/multi-agent.md) |
-| 2 | ✓ | [`docs/ai/agent/skills.md`](docs/ai/agent/skills.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`docs/ai/agent/multi-agent.md`](docs/ai/agent/multi-agent.md) |
+| 3 | ✓ | [`docs/ai/agent/prompt-engineering.md`](docs/ai/agent/prompt-engineering.md) |
+| 4 | ✓ | [`docs/ai/agent/skills.md`](docs/ai/agent/skills.md) |
+| 5 | ✓ | [`docs/interview-preparation/java-roadmap.md`](docs/interview-preparation/java-roadmap.md) |
+| 6 | ✓ | [`docs/roadmap/java-roadmap.md`](docs/roadmap/java-roadmap.md) |
+| 7 | → | [`docs/interview-preparation/frontend-backend-interaction-interview-questions.md`](docs/interview-preparation/frontend-backend-interaction-interview-questions.md) |
+| 8 | → | [`docs/roadmap/full-stack-roadmap.md`](docs/roadmap/full-stack-roadmap.md) |
 
 ---
 

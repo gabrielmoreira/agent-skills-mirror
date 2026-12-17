@@ -123,7 +123,7 @@ Stack(children: any[], direction?: "col" | "row", layout?: "list" | "grid") — 
 - A Marker's value is the number the user asked about (a rating, a price, a population), never a word (no 'Luxury'): otherwise leave it empty.
 - To map places you know only by name or address, look them all up in ONE bash call, one request per second: printf "%s\n" "Place One, City" "Place Two, City" | while IFS= read -r q; do curl -sG -A "Kortix agent (https://kortix.com)" https://nominatim.openstreetmap.org/search -d format=jsonv2 -d limit=1 --data-urlencode "q=$q"; echo; sleep 1; done. Keep a place only when its display_name names it; otherwise look it up once more, in a second bash call, with its street address from your web_search results, and keep that result when its display_name has the same street and house number. Write the Map with source "OpenStreetMap Nominatim". If fewer than 2 places are found, give links instead of a Map.
 - When the user asks to see an answer as cards, a list, a chart, a table, or a map, write the block in this reply. Do not call the show tool, build a page, or write a file unless they ask you to build or save one.
-- Write openui blocks only in your chat reply. Never put them in messages you send to Slack, Teams, email, or files.
+- Write openui blocks only in your chat reply or a `kortix board post`, never in messages to Slack, Teams, email, or files.
 
 ## Examples
 

@@ -1,8 +1,9 @@
 # Open Artifacts for GitHub Copilot
 
-For the Copilot CLI and VS Code agent mode (the Copilot harness). Slide decks, design canvases, whiteboards, spreadsheets, data dashboards, docs, animated films and design systems as
-folders of files that open in one local page where you view, edit and comment: `/open-artifacts slides …`,
-`design …`, `whiteboard …`, `sheets …`, `data …`, `docs …`, `motion …` or `page …`.
+The plugin works with Copilot CLI and VS Code agent mode. The [GitHub Copilot desktop app](#github-copilot-desktop-app)
+can also show previews in chat. Use `/open-artifacts slides …`, `design …`, `design-system …`, `whiteboard …`,
+`sheets …`, `data …`, `docs …`, `motion …` or `page …`. Each artifact lives in a folder on disk and opens in a
+local page where you can view, edit and comment.
 
 ## Install
 
@@ -35,6 +36,32 @@ Without network access to GitHub, download `open-artifacts-plugins.zip` from [Gi
 and extract it to a permanent location. Add that folder as the marketplace instead
 (`copilot plugin marketplace add "/path/to/open-artifacts-plugins"`), or select its `copilot/` folder in VS Code. To
 try the plugin in one CLI session, run `copilot --plugin-dir "/path/to/open-artifacts-plugins/copilot"`.
+
+## VS Code local chat
+
+In VS Code 1.151.0, local chat with MCP Apps enabled (`chat.mcp.apps.enabled`) can embed the live page when
+the agent calls `ShowArtifact {url}`. You can open a slide deck or a Data dashboard directly in the conversation.
+
+## GitHub Copilot desktop app
+
+1. In **Customize → MCP**, check for the Open Artifacts server. The app picks up MCP servers configured for Copilot CLI
+   or the repository. If the server is missing, add a custom **stdio** server named `open-artifacts` with command
+   `open-artifacts` and arguments `mcp --harness copilot`. This requires the Open Artifacts CLI (`npm install -g @openartifactsai/cli`).
+2. Check **Settings → Experimental → Sessions → MCP Apps**. [Copilot 1.8.0](https://github.com/github/app/releases/tag/v1.8.0)
+   enables it by default. Restart the app if you change the [MCP Apps setting](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app#using-mcp-apps).
+3. In a local session, try “Use Open Artifacts to make a three-slide deck, then call ShowArtifact to show it in chat.”
+
+Copilot 1.8.0 blocks the local editor in an embedded frame. The agent calls `ShowArtifact {url}` for the same
+read-only preview as [Codex Desktop](../codex/README.md#the-card-in-the-conversation). Choose **Refresh** to see changes.
+
+- **Slides** lets you page through the deck in chat with the buttons or arrow keys. The browser opens at that slide.
+- **Data** lets you switch numeric columns in a bar chart. The preview uses up to the first 50 rows of a locally
+  saved CSV, TSV, JSON file or shared table. It can show up to six datasets with six numeric columns each.
+  The card checks the first 24 saved dataset declarations. Each file or the first 50 rows of a shared table
+  must fit within 256 KiB. Open the full dashboard for its own charts, scripts, live queries and filters.
+
+Choose **Open in browser** to edit or comment. This also works if local Chromium cannot render a preview image.
+When called without an artifact URL, `ShowArtifact` offers to open the library in the browser.
 
 ## Upgrade
 
@@ -94,9 +121,12 @@ To keep them under your own Open Artifacts folder instead (`~/OpenArtifacts/<pro
 
 ## What it adds
 
-- `.mcp.json`: the `Artifact`, `ArtifactData` and `ArtifactComments` tools (stdio, through the local daemon);
-- `skills/open-artifacts/`: the skill, carrying the daemon;
-- `hooks.json`: `sessionStart`, `userPromptTransformed` and `agentStop`.
+The plugin follows Agent Plugins 1.0.0. The files below are relative to the folder containing `plugin.json`.
+
+- `mcp.json` provides `Artifact`, `ArtifactData` and `ArtifactComments` over stdio through the local daemon.
+  With MCP Apps enabled, the desktop app gives the model `ShowArtifact` and the card a read-only `ArtifactPreview` tool.
+- `skills/open-artifacts/` contains the skill and the daemon.
+- `com.github.copilot/hooks/hooks.json` registers `sessionStart`, `userPromptTransformed` and `agentStop`.
 
 ## Pages that ask a model
 

@@ -1616,6 +1616,9 @@
                 }
               ]
             },
+            "installDependency": {
+              "type": "boolean"
+            },
             "isWaitInstall": {
               "type": "boolean"
             },
@@ -4053,7 +4056,9 @@
           "enum": [
             "DIRECT",
             "CDN",
-            "CUSTOM"
+            "CUSTOM",
+            "EO",
+            "NONE"
           ]
         },
         "customCname": {

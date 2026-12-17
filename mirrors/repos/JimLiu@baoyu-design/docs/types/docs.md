@@ -42,7 +42,7 @@ Or start with no agent: on the home page, click the **Docs** tile under **Make s
 - **Write and organize**. Type directly in the editor and insert dates, dropdowns or checklists.
 To rename the whole document, choose **Rename** from its title menu and type in place. The library card
 shows the same name. While the document is locked, the owner must unlock it before anyone can rename it,
-including from the library.
+including from the library. Expand **Locked by …** above the document to see the lock note and, as an owner, choose **Unlock document**. The notice scrolls with the page.
 
 - **Bottom toolbar**. Use **Table**, **Media**, **List** or **Insert** to add content. Open **More** (⋯) for the word count, **Font styles**, **Make page wide**, **Review** and **Print**. When an agent is listening, **Ask Agent** opens a prompt at the caret. Press Esc in the text to reach the toolbar.
 - **Mode and zoom**. At the top right, switch between **Editing** and **Suggesting** or open **Zoom** for **Fit**, 50% to 200% zoom and **Find and replace** (⌘/Ctrl+F). In read-only desktop views without a bottom toolbar, **Zoom** also offers **Review** and **Print** when available.

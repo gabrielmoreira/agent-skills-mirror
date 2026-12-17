@@ -13,6 +13,11 @@ metadata:
 
 # Review, Validation & Automated Remediation
 
+VAS installs this runbook. Running Goldfish Review requires the [full EGM
+plugin](https://egm.dev/install), its shared resources and a harness that can
+spawn fresh-context subagents. Resolve the plugin root before starting. If the
+required resources are unavailable, stop and report the missing prerequisite.
+
 In Codex or ChatGPT, apply [Codex integration](../../docs/codex.md) preflight
 before each phase. Stop and report if unreadable.
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.

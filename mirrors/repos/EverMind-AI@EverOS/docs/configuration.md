@@ -322,7 +322,7 @@ values instead of `[llm]`'s:
 |---|---|---|
 | `temperature` | `0.0` | The same conversation is named the same way every time. |
 | `max_tokens` | `64` | The reply is one label; a model that thinks before it answers runs out, so give this task a model with thinking off. |
-| `timeout_seconds` | `3.0` | A synchronous `/add` waits for it. A call that runs out of time only leaves the language to the episode model. |
+| `timeout_seconds` | `3.0` | A synchronous `/add` waits for it. A call that runs out of time falls back to the source script for a clearly Chinese or Japanese conversation; otherwise it leaves the language to the episode model. |
 | `sdk_max_retries` | `0` | The timeout is the whole wait. |
 | `invalid_reply_retries` | `0` | An unusable reply is given up, as a timeout is. |
 
@@ -689,16 +689,22 @@ joins it only behind its session's backlog)
 
 ### `[memorize.input_log]`
 
-An append-only JSONL record of accepted `/add` and `/device/add` requests,
-independent of extraction (issue #537). A device batch is normalized first,
-so its lines carry one sender per person rather than the device envelope. A session deletion removes that session's lines; an
+An append-only JSONL record of **validated** `/add` and `/device/add`
+requests, independent of extraction (issue #537). Validation and the purge
+refusal happen before queue admission, so a request later rejected with
+`429 QUEUE_SATURATED` can still have a line: the log records what the server
+was willing to consider, not only what the queue admitted. Requests refused
+by the purge guard and device batches with no messages after normalization
+have no line. An audit write can also fail independently of the request.
+A device batch is normalized first, so its lines carry one sender per person.
+A session deletion removes that session's lines; an
 owner-only deletion removes every line that contains that owner's messages,
 even when another owner also appears in it. A purge removes the covered
 scopes' `.input_log/` directories.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `enabled` | bool | `true` | One line per accepted `/add` goes to `<root>/<app>/<project>/.input_log/YYYY-MM-DD.jsonl`. `/flush` is not logged. Off stops new lines; existing lines are still deleted by session deletion/purge. |
+| `enabled` | bool | `true` | Attempts to append one line per eligible `/add` and `/device/add` to `<root>/<app>/<project>/.input_log/YYYY-MM-DD.jsonl`. `/flush` is not logged. Off stops new lines; existing lines are still deleted by session deletion/purge. |
 | `retention_days` | int | `30` | Daily files older than this are removed when the scope next writes. |
 | `max_inline_bytes` | int | `1048576` | A line larger than this keeps text verbatim but replaces each `base64` attachment with its byte length and SHA-256. |
 
@@ -904,8 +910,60 @@ switches from an inline connection to a named provider, inherited request
 options such as `top_p` still apply. Headers in the former connection's
 `extra.extra_headers` stay with that connection.
 
-Chat selects the single `openai` endpoint that offers chat. If several match,
+Chat selects the single endpoint that offers chat over a supported protocol.
+If several match,
 set `endpoint = "primary"` in the chat section. An unknown name, ambiguous
 selection or incompatible API type fails startup. For a local service that
 expects no bearer credential, set `auth = "none"` on its endpoint. EverOS
 omits the Authorization header on its requests.
+
+### Optional LiteLLM routes
+
+Use the `everos[litellm]` extra (Python 3.12 through 3.15) for a provider's
+native chat or embedding API. Set `api_type = "litellm"` and `base_url` on its
+named endpoint, give the route a provider-prefixed model ID, and supply an
+explicit API key.
+For local development, install the extra with `uv sync --extra litellm`.
+
+```toml
+[providers.claude.endpoints.messages]
+api_type = "litellm"
+capabilities = ["chat"]
+base_url = "https://api.anthropic.com/v1/messages"
+
+[llm.search]
+provider_ref = "claude"
+model = "anthropic/claude-sonnet-4-6"
+
+[providers.cohere.endpoints.vectors]
+api_type = "litellm"
+capabilities = ["embedding"]
+base_url = "https://api.cohere.ai/v1/embed"
+
+[embedding]
+provider_ref = "cohere"
+model = "cohere/embed-english-v3.0"
+dim = 1024
+```
+
+Supply keys through `EVEROS_PROVIDERS__CLAUDE__API_KEY` and
+`EVEROS_PROVIDERS__COHERE__API_KEY`. Keep an existing default chat connection
+for tasks that do not select the new provider. Remove old inline embedding
+credentials and URLs if the named connection should supply them. An embedding
+model change on an existing index still requires a rebuild.
+
+The explicit `base_url` fixes where the SDK sends the named provider's key.
+Use the SDK's URL convention for that provider. For example, Cohere embedding
+expects a full URL ending in `/embed`. Explicit provider headers live under
+`[providers.<name>].headers`. Select `endpoint` when both an OpenAI-compatible
+and a LiteLLM endpoint offer the same capability.
+
+Set the chat route's `response_format_mode` to a mode the chosen model
+supports. EverOS validates replies locally even in `prompt_only` mode.
+Use `extra_body` for provider request parameters and keep connection values
+on the named endpoint or in the section's explicit connection overrides.
+`everos config show` reports the selected transport without loading the SDK.
+The server imports LiteLLM only when assembling a route that selects it and
+uses the bundled model map. Native OpenAI-compatible routes use EverOS's
+OpenAI client. Use `api_type = "openai"` for OpenAI-compatible APIs and
+keep LiteLLM's global proxy disabled when using named LiteLLM endpoints.

@@ -1688,6 +1688,11 @@ CloudBase 云函数统一写入口。支持创建函数、更新代码、更新�
           description: `忽略文件`,
         },
         {
+          name: "installDependency",
+          type: "boolean",
+          description: `是否由云端安装依赖；代码包已自带 node_modules 时设为 false，不传则由运行时默认行为决定`,
+        },
+        {
           name: "isWaitInstall",
           type: "boolean",
           description: `是否等待依赖安装`,
@@ -1875,7 +1880,7 @@ CloudBase 云函数统一写入口。支持创建函数、更新代码、更新�
     {
       name: "code",
       type: "object",
-      description: `ZIP 两段式部署阶段 B：代码包已通过 queryFunctions action=getFunctionUploadUrl 上传。按该 action 返回值原样透传 code：服务端签发的 tempCosObjectName 直接使用该 action 返回值原样透传，cosBucketRegion 可省略。传入 code 后 createFunction/updateFunctionCode 不再读取本地目录（functionRootPath/zipFile 均不需要），默认不触发云端依赖安装（可用 func.installDependency 覆盖）。`,
+      description: `ZIP 两段式部署阶段 B：代码包已通过 queryFunctions action=getFunctionUploadUrl 上传。按该 action 返回值原样透传 code：服务端签发的 tempCosObjectName 直接使用该 action 返回值原样透传，cosBucketRegion 可省略。传入 code 后 createFunction/updateFunctionCode 不再读取本地目录（functionRootPath/zipFile 均不需要），云端是否安装依赖由 func.installDependency 指定。`,
       children: [
         {
           name: "tempCosObjectName",
@@ -3724,7 +3729,7 @@ CloudBase HTTP 网关统一写入口（Domain/Route）。createRoute/updateRoute
     {
       name: "protocol",
       type: "string",
-      description: `域名协议，仅 createRoute/updateRoute/bindCustomDomain 生效。省略则沿用域名现有配置。 可填写的值: "HTTP", "HTTPS", "HTTP_AND_HTTPS", "HTTP_TO_HTTPS", "HTTPS_TO_HTTP"`,
+      description: `域名协议，仅 createRoute/updateRoute/bindCustomDomain 生效。省略则沿用域名现有配置；accessType=NONE（继承泛域名）时会被忽略，协议跟随父级泛域名。 可填写的值: "HTTP", "HTTPS", "HTTP_AND_HTTPS", "HTTP_TO_HTTPS", "HTTPS_TO_HTTP"`,
     },
     {
       name: "route",
@@ -3984,12 +3989,12 @@ CloudBase HTTP 网关统一写入口（Domain/Route）。createRoute/updateRoute
     {
       name: "certificateId",
       type: "string",
-      description: `证书 ID。仅 bindCustomDomain 使用：显式传入时跳过自动检索；省略时按 domain 调用 describeCertificates(SearchKey=domain)——单证书自动选用，无证书报错，多证书返回结构化选择指引（MCP 非交互）。在已有自定义域名上 createRoute / updateRoute / deleteRoute 不需要 certificateId。`,
+      description: `证书 ID。仅 bindCustomDomain 使用：显式传入时跳过自动检索；省略时按 domain 调用 describeCertificates(SearchKey=domain)——单证书自动选用，无证书报错，多证书返回结构化选择指引（MCP 非交互）。在已有自定义域名上 createRoute / updateRoute / deleteRoute 不需要 certificateId；accessType=NONE（继承泛域名）时不需要，传入的值会被忽略。`,
     },
     {
       name: "accessType",
       type: "string",
-      description: `绑定类型（仅 bindCustomDomain，默认 DIRECT）。DIRECT=直连（普通绑域名用这个）；CDN=云开发 CDN；CUSTOM=自有 CDN/WAF（需 customCname）。详见 https://docs.cloudbase.net/service/custom-domain 可填写的值: "DIRECT", "CDN", "CUSTOM"`,
+      description: `绑定类型（仅 bindCustomDomain，默认 DIRECT）。DIRECT=直连（普通绑域名用这个）；EO=云开发边缘加速；CDN=存量云开发 CDN；CUSTOM=自有 CDN/WAF（需 customCname）；NONE=继承泛域名（精准子域名复用已接入泛域名的证书、协议与解析，无需证书 ID，仅单环境可用）。详见 https://docs.cloudbase.net/service/custom-domain 与 https://docs.cloudbase.net/service/wildcard-domain 可填写的值: "DIRECT", "CDN", "CUSTOM", "EO", "NONE"`,
     },
     {
       name: "customCname",

@@ -298,6 +298,8 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Codex visualization frame: Open in browser                                                                                | `open-visualization <path> [--agent] [-o <file>] [--no-open] [--json]` (read: the written path)                             |
 | Start / End Performance Profiling                                                                                         | `profiling start`, `profiling status`, `profiling stop -o <zip>`                                                            |
 | LIVE panel: web interface on/off, Cloudflare tunnel on/off, URLs                                                          | `live on [--tunnel]`, `live off`, `live tunnel on\|off`; read: `live status`                                                |
+| LIVE panel: Remote Control "Use your own domain" (named Cloudflare tunnel)                                                | `live tunnel-config --hostname <h> --token-file <f>\|--name <n>`, `--clear`; read: `live tunnel-config`                     |
+| LIVE panel: Stable Link toggle and "New link" (fixed address through runmaestro.ai)                                       | `live stable-link on\|off\|rotate`; read: `live stable-link`                                                                |
 | Cue dashboard: subscription on/off switch                                                                                 | `cue enable <sub>`, `cue disable <sub>` (any event type)                                                                    |
 | Cue Pipeline List: Suspend / Resume (row), Suspend all / Resume all (By agent, By group sections)                         | `cue suspend\|resume [pipeline...] [--agent] [--group] [--dry-run]`; read: `cue pipelines [--agent] [--group]`              |
 | Cue dashboard: activity log                                                                                               | `cue activity [-a <agent>] [-n <limit>]`                                                                                    |
@@ -387,9 +389,12 @@ a design constraint; they are simply not built yet.
    viewing; there is no result for an agent to read back.
 10. **Drag-resized pane sizes kept in renderer localStorage** (the Auto Run
     document dropdown's height via `useResizableDropdownHeight`, the Document
-    Graph preview width via `usePersistedPanelWidth`). Pure view preferences
-    with nothing for an agent to act on; the values never reach main, so a
-    verb needs a renderer round trip. Double-click on the grip resets them.
+    Graph preview width via `usePersistedPanelWidth`, and a web-desktop
+    browser's own Left Bar and Right Bar widths via `sidePanelWidth.ts`). Pure
+    view preferences with nothing for an agent to act on; the values never
+    reach main, so a verb needs a renderer round trip. Double-click on the grip
+    resets the first two. The DESKTOP's side panel widths stay reachable:
+    `maestro-cli settings set leftSidebarWidth|rightPanelWidth`.
 11. **Log in to a provider account** (Usage Dashboard quota row "Log in",
     palette "Reauthenticate Provider"). The login is an interactive OAuth or
     device-code flow in a PTY, so there is nothing a non-interactive verb could
@@ -501,8 +506,9 @@ still missing. Grouped, highest value first:
   `rollback`; its restart is the same install verb missing here.) A CLI install verb must call
   `saveAutoRunsForRestart('update')` (`src/renderer/services/autoRunRestartResume.ts`) first, the
   same as the modal's Restart and Resume, or running Auto Runs will not resume.
-- **Quit:** there is no `maestro-cli` quit verb. One must call `saveAutoRunsForRestart('quit')`
-  before `confirmQuit()`, as `handleConfirmQuit` does.
+- **Quit:** there is no `maestro-cli` quit verb. One must go through `quitApp()`
+  (`src/renderer/services/appQuit.ts`), which saves Auto Runs before `confirmQuit()`, as
+  `handleConfirmQuit` and the Quit when idle watcher do.
 - **Exports:** tab as HTML.
 - **Usage Dashboard:** plan usage Refresh (re-sample every account), and the Shortcuts tab's
   keyboard mastery figure (the math lives in `src/renderer/constants/keyboardMastery.ts`, which

@@ -4,7 +4,7 @@ Danke für nachvollziehbare Fehlerberichte und kleine, gezielte Verbesserungen.
 
 ## Fehler melden
 
-Eröffne ein [Issue](https://github.com/Sae-l/pdf-seitenweise-sichten/issues/new) mit:
+Eröffne ein [Issue](https://github.com/Sae-l/pagecite/issues/new) mit:
 
 - verwendetem Release oder Commit;
 - Betriebssystem, Python-Version und ausgeführtem Befehl;

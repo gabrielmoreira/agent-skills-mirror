@@ -61,9 +61,10 @@ The product and the code use different words for the same things. The guides use
   The trash keeps it for `OA_TRASH_DAYS` days (30 by default; `0` keeps it until its owner deletes it forever), and
   the home page's **Settings → Trash** says how long. **Upload**, at the top of the home page (or a `.zip` dropped on
   it), takes a `.zip` up to the site's limit (100 MiB on Node, 32 MiB on Cloudflare) and refuses a larger one before
-  sending it. Uploading inside a [library folder](library.md#folders-on-a-site) puts the artifact there if
-  you can add to it. The site asks before a move changes access. Owners can also choose **Move to trash**
-  from the artifact's title menu.
+  sending it. If you repack an export, keep the artifact folder as the ZIP's only top-level folder. The host skips
+  zero-byte folder entries and creates only the folders needed for files.
+  Uploading inside a [library folder](library.md#folders-on-a-site) puts the artifact there if you can add to it.
+  The site asks before a move changes access. Owners can also choose **Move to trash** from the artifact's title menu.
 - The home page is the [library page](library.md), titled with the site's name (its plugins' brand, else "Open
   Artifacts"), with your account (or **Sign in**) beside Upload and the site's links at the foot of the window. Its
   **Artifacts** tab lists your artifacts and those shared with you as cards (or a list: **Grid view** / **List view**). The search button finds artifacts by title, and **Sort and
@@ -148,6 +149,18 @@ Even with it, the hosts stay apart. The app's host is never a content host nor a
 
 The guides show how to set it up: [LAN](hosting-lan.md#one-domain-for-both),
 [server](hosting-server.md#one-domain-for-both), [Cloudflare](hosting-cloudflare.md#one-domain-for-both).
+
+**Settings → Types** shows site admins a read-only list of the built-in editors on this site. It includes each
+type's name and ID, even on an empty site. Other members have no Types section in this mode.
+
+[Page artifacts](#page-artifacts) and [published types](#published-types) are disabled for everyone, including
+admins. Setting `OA_TYPES_PUBLISH=admins` or allowing a [trusted portal](#embedding-an-artifact-in-a-portal)
+in `OA_FRAME_ANCESTORS` leaves that restriction in place.
+
+To see which built-in types an agent can use, ask it to call `Artifact {action: "list", scope: "types"}` on
+the [site's MCP server](connecting-agents.md#remote-mcp). To run Page artifacts or published types, use a different
+registrable domain for the content origin and leave `OA_CONTENT_SAME_SITE` unset. Keep the portal and the app on the
+same site for signed-in access.
 
 ### What it weakens, and what the site does about it
 
@@ -235,8 +248,8 @@ and restart it (on Cloudflare, set it in the Worker's `vars` and redeploy).
 OA_FRAME_ANCESTORS=https://portal.example.com
 ```
 
-**Trust the entire origin.** Every page on a listed origin can frame any artifact the visitor can open. Use a
-dedicated origin if people can publish their own pages on the portal. The visitor keeps their role. An editor can
+**Trust the entire origin.** Every page on a listed origin can frame any artifact the visitor can open, and is told
+the id, title and type of the artifact in the frame. Use a dedicated origin if people can publish their own pages on the portal. The visitor keeps their role. An editor can
 still edit, a commenter can comment, and an owner can share or delete. The setting grants no access to an artifact.
 
 Sign in and accept any invitation in a separate tab first. Put the artifact's normal `/a/<id>` address in the portal
@@ -255,12 +268,47 @@ and keep a link beside it for anyone who needs to sign in or open the full site.
   omits the `SameSite=Lax` session cookie even after a top-level sign-in. Keep the content domain separate.
   `OA_CONTENT_SAME_SITE` is unrelated to the portal.
 - Only individual artifact pages and their content can load this way. The library, folders, sign-in, joining a
-  share link, OAuth consent and computer approval stay outside the frame. A portal gets no Shell messages or API
-  privileges. The [local embedding protocol](integrating/embedding.md) uses a local view address.
+  share link, OAuth consent and computer approval stay outside the frame. Links to the library and sign-in open in a
+  new tab, so a sandboxed iframe needs `allow-popups allow-popups-to-escape-sandbox`. There is no Close button. A
+  portal gets no API privileges and cannot control the page. The [local embedding
+  protocol](integrating/embedding.md) uses a local view address.
 - A blank frame can still mean a 200 response. Check `frame-ancestors` on both the app and the editor in the
   browser. Every enclosing origin must be allowed. A reverse proxy adding another restrictive policy can block
   the frame. The site keeps `X-Frame-Options: DENY` for older browsers. Browsers enforcing `frame-ancestors` use
   that directive instead.
+
+### Following the artifact in the frame
+
+**Switch artifact** changes the artifact inside the frame. The page tells the portal which one it shows, so the
+portal's own title and address can follow. It sends `shell_hello` each time an artifact loads, Back and Forward
+included, and again when the title changes. The message goes only to the listed origin that frames the page.
+
+```js
+const frame = document.querySelector('iframe');
+addEventListener('message', (event) => {
+  if (event.source !== frame.contentWindow || event.origin !== 'https://artifacts.example.com') return;
+  if (event.data?.openArtifacts !== 'shell_hello') return;
+  const { id, title, type, artifact } = event.data; // artifact: its address on the site
+  document.title = title;
+  history.replaceState(history.state, '', '/boards/' + id); // the portal's own address for it
+});
+```
+
+Use `replaceState`, as the switch already added a step to the browser's history. Don't set the iframe's `src` again,
+which would load the artifact twice. The site takes no messages from the portal, so a `host_hello` has no effect.
+
+### Listing a folder in a portal
+
+If your integration can already call the Library API as the signed-in visitor, use
+`GET /api/open-artifacts.artifacts?folder=fld_0123456789`. Replace the example ID with the one from the folder's
+`/f/<id>` address. The usual `artifacts` array contains only the works the visitor can open in that folder and its
+subfolders. An empty folder returns an empty array. Leave out `folder` to request the ordinary list.
+
+A missing or inaccessible folder returns 404. An empty, malformed or repeated ID, or combining the filter with
+`trashed=1`, returns 400. Handle the error in the portal without retrying an unfiltered request.
+Filtering limits this response only. It grants no permissions and does not restrict other calls the visitor can make.
+The embedding allowlist does not enable cross-origin API reads. A portal without API access can link to
+`/f/<id>?list` in a new tab.
 
 ## Page artifacts
 
@@ -340,10 +388,11 @@ agent apps.
 A **Node** site that runs pages also keeps the types people publish to it (`open-artifacts types publish`, see
 [Publish to a site](custom-types.md#publish-to-a-site)), and runs the artifacts made with them.
 
-- **`OA_TYPES_PUBLISH`**: who may publish a type. `admins` (default: the site admins), `members` (anyone with an
-  account) or `off` (nobody; what is published keeps running). With one domain for both (`OA_CONTENT_SAME_SITE=true`)
-  it is always `off`, since such a site runs no pages. The start-up line `types:` says which is in effect and where
-  they are kept.
+- **`OA_TYPES_PUBLISH`** controls who may publish a type package. Choose `admins` (default), `members` (anyone with
+  an account) or `off` (nobody). On a site that runs pages, even `off` keeps existing types running and lets members
+  create Page artifacts. Node prints the policy and storage location on the `types:` line at startup.
+  With [one domain for both](#one-domain-for-both), the policy is always `off`. Node prints `pages: off` and omits
+  the `types:` line.
 - **Where they are kept**: `<OA_DATA_DIR>/types/<uid>/<version>/`, holding the package as published
   (`package.oatype`) and its files unpacked (`files/`, plain `0644` files), one version per type: a new version
   replaces the old one's folder. The catalog (id, uid, version, publisher, visibility, sha256) is the `types` table of
@@ -370,9 +419,8 @@ A **Node** site that runs pages also keeps the types people publish to it (`open
   as their publisher's (`third_party_notice`), and makes artifacts of them; a delisted one takes no new artifacts, and
   no MCP tool publishes, changes or unpublishes a type.
 - The Cloudflare host keeps published types too, in D1, with a 16 MiB limit per package
-  ([Published types on Cloudflare](hosting-cloudflare.md#published-types)). It has type pages, Settings → Types and published
-  types in the site's MCP too, while it runs pages (not with `OA_CONTENT_SAME_SITE`); a download there streams the
-  package from D1.
+  ([Published types on Cloudflare](hosting-cloudflare.md#published-types)). When the site runs pages, its published
+  types have type pages and appear in Settings and the site's MCP. Downloads stream from D1.
 
 ## Roles and sharing
 
@@ -399,7 +447,11 @@ agent reads of a comment with marks is in [Connecting agents](connecting-agents.
   only once they approved that computer on a site that offers it (the approval page says the computer may change
   sharing). A computer linked before must be connected again to get it. The site's MCP tools cannot change sharing.
 - People get a role: **editor**, **commenter** or **viewer**. A role can go to an email, a whole email domain, or a
-  sign-in group.
+  sign-in group. In the sharing API for an artifact or folder, use the full group id after `group:` in
+  `members`, for example `{"group:oidc:corp:design":"viewer"}` or `{"group:plugin:teams:design":"editor"}`.
+  Each grant applies only to the named provider's group. The Share panel lets a person managing access choose
+  from their own sign-in groups. It shows the group name and identifies its provider separately. A group name may
+  include slashes, colons and non-Latin text, as in `group:oidc:corp:/design` or `group:plugin:teams:role:设计`.
 - **Who can be named** (`OA_SHARE_PEOPLE`, default `email,domain,group`): the kinds of people an artifact may be shared
   with by name, a comma list of `email` (a person, by address or by their account here),
   `domain` (everyone with a verified address at a domain) and `group` (a sign-in group). Empty or `none`: nobody is
@@ -442,12 +494,49 @@ agent reads of a comment with marks is in [Connecting agents](connecting-agents.
   or GitHub provider, or one plugin's button), its sign-in page goes straight there and comes back to where the person
   was going. `/auth/sign-in?choose=1` shows the page anyway. A sign-in that fails lands on the sign-in page with the
   reason and a "Try again" button, never on another round trip.
-- **Linking accounts by email** (`OA_ACCOUNT_LINKING`). By default (`email`), the first sign-in of a new identity whose
-  verified address an existing account has joins that account. With `off`, only the same provider and subject find an
-  account, and a new identity always makes a new one: use it when your identity provider can hand an address to
-  someone else later (a deleted account's address reused). The address then belongs to whoever last signed in proving
-  it, and moves to them from the account that had it (audited); shares still addressed to the email, invitations, and
-  admin by `OA_OWNERS` follow it (an account already made admin stays one until an admin changes it). The cost: one person who signs in two ways gets two accounts.
+- **Linking accounts by email** (`OA_ACCOUNT_LINKING`). By default (`email`), a new identity joins an active account
+  only when both have verified the same address. If the account has that address unverified, the site checks
+  `OA_SIGNUP` first. If allowed, it moves the address to a separate new account and records `user.email_moved`.
+  The original account keeps its sign-ins, roles and artifacts. A disabled account with a verified address blocks
+  sign-in by that address without linking the new identity.
+  Use `off` if your provider reassigns addresses. Only the provider and subject identify the account, so signing in
+  two ways creates two accounts. The address moves to whoever last proved it. Email shares, invitations and
+  `OA_OWNERS` follow it. Changing this setting leaves existing identity links and previously granted admin roles in place.
+
+### Suggesting default folders by group
+
+Share a folder with a sign-in group as **Editor**. Copy the folder ID from its address and set
+`OA_GROUP_FOLDERS` to a JSON object on the site. For example, two teams could use these folders.
+
+```sh
+OA_GROUP_FOLDERS='{"plugin:teams:design":"fld_0123456789","oidc:corp:/sales":"fld_9876543210"}'
+```
+
+Keys are the groups as stored at sign-in, without the sharing API's initial `group:`. A suggestion requires an
+active share with that group on the folder or an ancestor, group sharing enabled and permission to add artifacts.
+The mapping grants no access. A single match is preselected in **Settings → Default folder**. For multiple matches
+the person chooses. Only their saved choice affects [new artifacts](library.md#folders-on-a-site). To turn filing off,
+save **Top level**. Changing the mapping leaves saved preferences and existing artifacts alone.
+
+### Member sessions
+
+Site admins can sign a member out on all devices. On the site's home page, open **Settings → Member sessions**.
+Enter the member's full email address or user ID. Check the name, email (if any) and user ID before confirming.
+Admins cannot use this action on themselves or other admins.
+
+The site ends all browser sessions for that account and revokes its Link and MCP tokens. It shows both counts.
+The account stays active. Anyone who still meets the sign-in rules can sign in again. Ending sessions
+leaves the member's roles on open artifacts unchanged.
+
+Removing someone from an external directory alone lets existing `auth.signIn` sessions keep renewing.
+See [how a plugin can handle directory notifications, new sign-ins and open pages](plugins.md#when-someone-leaves-your-directory).
+
+The same two steps are available to a signed-in site admin through the API.
+
+| Request | JSON body | Result |
+| --- | --- | --- |
+| `POST /api/open-artifacts.admin.users.lookup` | `{"user":"alex@example.com"}` or a full user ID in `user` | `{id, name, email, emailVerified}` for an exact match. The email can be `null`. |
+| `POST /api/open-artifacts.admin.sessions.revoke` | `{"userId":"usr_…"}` with the ID you checked, never an email | `{sessions, tokens}` and a `user.sessions_ended` audit entry. |
 
 ## What clients see of your site
 

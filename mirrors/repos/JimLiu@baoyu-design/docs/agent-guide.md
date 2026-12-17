@@ -29,7 +29,29 @@ Check available types silently with `Artifact {action: "list", scope: "types"}` 
 | `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share` | Discover types/artifacts, create/update project files, invoke type actions (`check`, `upload`, `context`, `snapshot`, `read`, `update`, `export`, `import`, `asking`, …), open pages/panels, make a local copy of an artifact shared to the web from its copy link, or of a design canvas, slide deck, design system or page shared on claude.ai from its link (`import`). |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | Read and atomically write JSON documents for `db`-backed types (`whiteboard`, `data`, `motion`). |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | Read comment threads, reply as the agent, resolve/reopen threads, or block waiting for user comments. |
-| `ShowArtifact` | `{url?}` | *Shown only in apps supporting MCP Apps (`io.modelcontextprotocol/ui`).* Embeds the live artifact page (or the Open Artifacts library when `url` is omitted, such as when opened from Antigravity's left sidebar or side-pane `+` menu: the library page DSH and Desktop show, whose cards open an artifact in the same view, where the artifact's own bar starts with a home icon back to the library and its title menu has Open in browser, and whose type tiles make a new one). When the app keeps the page out of the card (Codex shows only https pages in its cards, so it refuses the local page), the card says so at once and offers Open in browser and the page's address to copy. |
+| `ShowArtifact` | `{url?}` | Available in apps that declare MCP Apps (`io.modelcontextprotocol/ui`). Pass the artifact's `url` to show it in chat. Omit `url` for the Open Artifacts library. |
+
+The card can embed the live page in [VS Code local chat](../plugins/copilot/README.md#vs-code-local-chat),
+[Grok Build's classic IDE](../plugins/cursor/README.md#grok-build-3354) and Antigravity. In Grok Build 3.35.4's
+Agents Window, share `view_url` because only the tool call appears. Antigravity's left sidebar and side-pane `+` menu open
+the same library as DSH and Desktop. Choose a type to create an artifact or a card to open one in place. The home
+icon returns to the library and the title menu offers **Open in browser**. If the host blocks the frame, the card
+offers **Open in browser** and the address to copy.
+
+In [Claude Desktop](../plugins/claude-code/README.md#claude-desktop), [Codex Desktop](../plugins/codex/README.md#the-card-in-the-conversation)
+and the [GitHub Copilot desktop app](../plugins/copilot/README.md#github-copilot-desktop-app), `ShowArtifact {url}`
+shows a read-only preview. In [OpenCode Desktop](../plugins/opencode/README.md#optional-preview-cards-in-opencode-desktop),
+enable `experimental.mcp_apps` and the plugin's `options.preview` to use `open_artifacts_ShowArtifact {url}` alongside
+the native tools. Only the card calls `ArtifactPreview`. Choose **Refresh** to see changes.
+
+- **Slides** supports paging with buttons or arrow keys. **Open in browser** opens the current slide.
+- **Data** lets you switch datasets and numeric columns or select a bar to inspect a value. The card checks the
+  first 24 saved dataset declarations for local CSV, TSV or JSON files and shared tables. It shows up to six
+  datasets, six numeric columns per dataset and the first 50 rows. The 256 KiB limit applies to each file or
+  the first 50 rows of each shared table.
+
+For the full dashboard, editing or comments, choose **Open in browser**. With no `url`, the card offers to open
+the library in the browser. CLI clients without MCP Apps get neither preview tool.
 
 ### B. CLI fallback (any agent without MCP tools)
 
@@ -91,7 +113,7 @@ Artifacts folder. Run the command from the folder you work in.
    }
    ```
    The response returns `url` (`open-artifacts://artifact/<id>`), `root` (local folder path), `view_url`, and the type's `instructions`. An `open-artifact://` address from before the rename still works wherever a `url` or `type_url` is taken.
-   - **Library folder**: add `library_folder: "fld_…"` only when the person or your prompt gave a library folder id (see the safety rules below).
+   - **Library folder**: add `library_folder: "fld_…"` only when the person or your prompt gave a library folder id (see the safety rules below). On a site, omitting it on creation uses the person's saved default and its sharing. For an explicit request to keep a new site artifact at the top level, use `library_folder: "top"`.
    - **Where the folder goes**: leave `folder` out. The daemon chooses the folder and names it from the title: `<workspace>/artifacts/<slug>` or `~/OpenArtifacts/<project>/<slug>`, by the app and the person's [settings](settings.md). Pass `location: "workspace"` when the person asks for it in the project, `location: "home"` for their Open Artifacts folder, and `folder` only for an exact path they name.
    - **A `root` outside your working folder**: the result's `notes` say so. Tell the person where the folder is; if your app does not let you write there, send the files with `Artifact {action: "publish", url, files}` instead of your own file tools.
 4. **Follow the type's instructions & write content**
@@ -105,9 +127,10 @@ Artifacts folder. Run the command from the folder you work in.
    - Run `Artifact {action: "call", url, name: "check"}` (for types that support `check`) and fix every reported error.
    - Where visual inspection is helpful and supported, call `Artifact {action: "call", url, name: "snapshot"}` (or `stills` for Motion). A free page and every page-kind type take `args: {width, height, scheme}` (`scheme`: `light` or `dark`), and their snapshot only reads.
 6. **Show the page**
-   - If the create result already set `open: "after_first_write"`, the host opens it automatically once you write.
-   - Otherwise, once filled (or right after the first playable batch for streaming types like `motion` and `docs`), **open `view_url` in your app's built-in browser by default** (its browser panel, tab, or browser subagent) whenever one is available. Do not use `ShowArtifact` in place of the built-in browser (`ShowArtifact` only embeds an inline card in the chat, which can collapse or scroll out of view in long builds and does not open a browser tab).
-   - When no built-in browser is available, call `ShowArtifact {url}` if your app visibly renders MCP Apps inline (or in addition when an inline card is helpful); if no built-in browser exists and no inline preview opened visibly, call `Artifact {action: "open", url}` once.
+   - In Claude Desktop, Codex Desktop and the GitHub Copilot desktop app, **call `ShowArtifact {url}` by default** after creating or updating an artifact when the tool is available. In OpenCode Desktop, use `open_artifacts_ShowArtifact {url}` when enabled. Include `view_url` for editing and comments.
+   - If the create result already set `open: "after_first_write"`, the host opens the page automatically once you write.
+   - Otherwise, once filled (or right after the first playable batch for streaming types like `motion` and `docs`), **open `view_url` in your app's built-in browser by default** whenever one is available. Do this even if a card is visible in chat. The card does not open a browser tab and can scroll out of view during long builds.
+   - Without a built-in browser, use `ShowArtifact {url}` if your app displays MCP Apps inline. If no preview appeared, call `Artifact {action: "open", url}` once.
    - When the person has turned on **Open agents' artifacts in this app** in Open Artifacts Desktop's settings (off by default), the browser step of `Artifact {action: "open"}` goes to that app: a tab there (or the app is started with the artifact's `open-artifacts://` link when it is not running; the browser when that fails). The result then says `opened_in: "desktop"`. Apps that show pages themselves are not affected. Only the person changes this setting: the daemon refuses it from inside an agent's session.
    - When the daemon cannot open this computer's browser (it has no screen, as on a server), or you run in a terminal of an Orca server (one with a screen too), and Orca's command line is there, `Artifact {action: "open"}` opens the page as a tab in the Orca workspace that holds your working folder, or brings its tab to the front. With a Remote Orca Server, that tab shows on the Orca desktop paired with it. The result then says `opened_in: "orca"`. `OPEN_ARTIFACTS_BROWSER=orca` asks for this even on a computer with a screen, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 7. **Summarize briefly**

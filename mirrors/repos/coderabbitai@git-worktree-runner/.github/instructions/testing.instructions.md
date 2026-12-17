@@ -9,13 +9,13 @@ Run the automated checks after any change, then the manual matrix for the areas 
 ## Automated Checks (CI gates)
 
 ```bash
-bats tests/                          # BATS suite, 29 files; fixtures in tests/test_helper.bash
+bats tests/                          # Full BATS suite, fixtures in tests/test_helper.bash
 bats tests/cmd_list.bats             # one file; add --filter "name" for one test
 shellcheck bin/gtr bin/git-gtr lib/*.sh lib/commands/*.sh adapters/editor/*.sh adapters/ai/*.sh
 ./scripts/generate-completions.sh --check   # committed completions match the generator
 ```
 
-These three jobs are exactly what `.github/workflows/lint.yml` runs on every pull request.
+CI runs these checks on code changes. `scripts/ci-tests.sh` divides the full suite across Linux jobs and across macOS Bash 3.2 jobs.
 
 ## Manual Matrix
 

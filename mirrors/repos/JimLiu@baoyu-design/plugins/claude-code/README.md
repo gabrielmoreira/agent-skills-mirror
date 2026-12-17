@@ -3,6 +3,8 @@
 Slide decks, design canvases, whiteboards, spreadsheets, data dashboards, docs, animated films and design systems as folders of files that open in one local page where you view, edit
 and comment. Type `/open-artifacts slides a 6-slide pitch for this repo` (or `design …`, `whiteboard …`, `sheets …`, `data …`, `docs …`, `motion …`, `page …`).
 
+For chat in **Claude Desktop**, use the [local MCP server](#claude-desktop). The plugin instructions below are for Claude Code.
+
 ## Install
 
 Install the plugin that Open Artifacts carries, with one command or with Open Artifacts Desktop's
@@ -33,6 +35,29 @@ Without network access to GitHub, download `open-artifacts-plugins.zip` from [Gi
 extract it to a permanent location and add that folder instead:
 `claude plugin marketplace add "/path/to/open-artifacts-plugins"`. To try the plugin in one session, run
 `claude --plugin-dir "/path/to/open-artifacts-plugins/claude-code"`.
+
+## Claude Desktop
+
+Claude Desktop chat needs one local Open Artifacts MCP server. If a desktop extension already provides it, skip
+the manual setup. Otherwise, install the command with `npm install -g @openartifactsai/cli` (Node.js 22.18+) and
+add this entry to `claude_desktop_config.json`, keeping any other servers. You can use the full path to
+`open-artifacts` if Claude cannot find it.
+
+```json
+{
+  "mcpServers": {
+    "open-artifacts": {
+      "command": "open-artifacts",
+      "args": ["mcp", "--harness", "claude-code"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop and ask it to show a deck with `ShowArtifact`. In chat you can turn slides, switch chart
+metrics for saved Data tables and refresh the read-only preview. Choose **Open in browser** to edit or comment.
+Cowork can share the same server. The MCP handshake selects the preview there, but we have only checked the
+card interactions in Claude Desktop chat.
 
 ## Upgrade
 

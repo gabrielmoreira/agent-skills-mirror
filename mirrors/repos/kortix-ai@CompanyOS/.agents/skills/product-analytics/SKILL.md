@@ -28,7 +28,8 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | Adoption events for a person, their agent or an automation (`actor`) | `apps/api/src/analytics/actor-event.ts` |
 | Daily usage summaries per workspace (worker job `product-usage-daily`) | `apps/api/src/analytics/usage-daily.ts`, `apps/api/src/worker/jobs/product-usage.ts` |
 | The request surface (`source`) | `apps/api/src/middleware/analytics-source.ts` |
-| Dashboards as code | `infra/posthog/` |
+| Dashboards and A/B experiments as code | `infra/posthog/` |
+| A/B experiment arms in the web | `apps/web/src/lib/analytics/experiments.ts` |
 | Same-origin proxy `/ingest` | `apps/web/next.config.ts` rewrites |
 | Mobile: which builds report, screen names, the closed event list | `apps/mobile/lib/analytics/config.ts` (+ `.test.ts`) |
 | Mobile: the client (posthog-react-native), sign-in events | `apps/mobile/lib/analytics/analytics.ts` (+ `.test.ts`, the real SDK against a sink), `index.ts`, `hooks/useAuth.ts` |
@@ -324,6 +325,33 @@ was not a replay.
 
   Without cookie consent a visitor's id lasts one page view, so `visitors` is
   an upper bound.
+
+## A/B experiments
+
+An experiment is a PostHog multivariate flag (`control` plus the test arms)
+and a `posthog_experiment` on it, both in `infra/posthog/experiments.tf`. Its
+README section "Experiments" lists them and holds the launch steps.
+
+- The web asks for the person's arm with `useExperimentVariant(key, { enabled })`.
+  The `EXPERIMENTS` map in `experiments.ts` names each flag key once.
+- Reading the arm is the exposure (`$feature_flag_called`). Pass `enabled`
+  only on the screen the experiment changes, so people it never reaches do
+  not count.
+- The arm is read only from flags for the signed-in person's own id, never
+  for an anonymous id that `identify` replaces. Flags that do not answer in
+  4 s give control and no exposure.
+- The metric events are API events on the same person (rule 3). Write the
+  experiment's metrics against them, never against a browser click.
+- The flags live in the production project only (rule 4), so local, dev and
+  staging show control. To see an arm on any host, sign in, then (a sign-in
+  clears `kortix:` keys) `localStorage.setItem('kortix:experiment:<flag>', '<arm>')`
+  and reload. A forced arm reads no flag: no exposure, the tester never counts.
+- Launch only after the code that reads the flag is live in production: the
+  flag stays `active = false` until then.
+
+| Flag | Since | Question | Primary metric |
+|---|---|---|---|
+| `signup-workspace-name-step` | 2026-12-16 | Does a "Name your workspace" step right before the trial card change how many people add the card? Browser event `onboarding_workspace_named` (`named`) says whether the person typed a name or skipped | `subscription_activated`, `signup_trial = true` |
 
 ## Activation funnels
 

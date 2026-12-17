@@ -31,6 +31,36 @@ When working on projects related to c# native interop patterns, apply this domai
 - Testing pointer-based COM methods (`GetIconInfo(nint, ...)`) requires
   `<AllowUnsafeBlocks>true</AllowUnsafeBlocks>` in the **test** project too.
 
+### `IInspectable`-Derived WinRT Interop Interfaces (CRITICAL Vtable Gotcha)
+`[GeneratedComInterface]` generates an **`IUnknown`-only** (3-slot) vtable. When
+declaring a WinRT interop interface that derives from **`IInspectable`** (such
+as `IUserConsentVerifierInterop`), omitting the 3 `IInspectable` slots causes
+the first declared method to land on `IInspectable.GetIids` and crash with an
+access violation (`0xc0000005`).
+
+Pad the 3 `IInspectable` placeholder methods before the real interop methods:
+```csharp
+[GeneratedComInterface]
+[Guid("39E050C3-4E74-441A-8DC0-B81104DF949C")]
+internal partial interface IUserConsentVerifierInterop
+{
+    // IInspectable vtable slots (3 placeholders required after IUnknown)
+    void GetIids(out uint iidCount, out nint iids);
+    void GetRuntimeClassName(out nint className);
+    void GetTrustLevel(out int trustLevel);
+
+    [PreserveSig]
+    int RequestVerificationForWindowAsync(nint appWindow, nint message, in Guid riid, out nint asyncOperation);
+}
+```
+- **WinRT projection name collision**: avoid naming a custom wrapper class
+  `UserConsentVerifierInterop` — it collides with the projected
+  `Windows.Security.Credentials.UI.UserConsentVerifierInterop` type.
+- **Avoid hand-written window/icon P/Invokes**: prefer `AppWindow.SetIcon(path)`
+  over hand-written `ExtractIconExW` (which leaks `HICON` handles unless freed
+  with `DestroyIcon`), and use `CsWin32` for `SetForegroundWindow`,
+  `EnumDisplayMonitors`, and `GetMonitorInfo`.
+
 ## Shell Icon Handler (IExtractIconW / custom file types)
 - A shell icon handler is a COM in-proc server registered for a file extension; it needs a
   desktop/COM surface (packaged desktop extension or classic registration).

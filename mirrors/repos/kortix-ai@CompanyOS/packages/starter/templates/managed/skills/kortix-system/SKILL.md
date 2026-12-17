@@ -20,7 +20,7 @@ A flag-gated skill exists only while its flag is on.
 - A **session** is one unit of agent work: one sandbox and one Git branch,
   `$KORTIX_BRANCH_NAME`. Sessions run in parallel and share no sandbox.
 - An **agent** is one block under `agents:` in `kortix.yaml` or
-  `agents/<name>.yaml`: prompt, model, permission rules, and the things it may use.
+  `agents/<name>.yaml`: prompt, model, tool permissions, and the things it may use.
 - Every session starts from the current config. A change reaches other sessions only when it is saved: a new config version, or a merged CR.
 - `/workspace` starts empty: Kortix checks out the repository there only when
   your agent's environment declares a clone in `repos` (your prompt then names
@@ -30,7 +30,7 @@ A flag-gated skill exists only while its flag is on.
   `workspace.gitops.read` in your agent's `kortix_permissions`.
 - You hold your own access, like a person: never your person's private accounts, keys or secrets. Refused something a grant fixes (`403` with
   `request_access` and `ask`)? Run the `ask` line once: `kortix access ask <app|connector|secret|permission|skill|command|extension|tool|folder> <id> --reason "<why>"`
-  (a folder: `<drive id>:<path>`, `--level read|write|manage`). A person decides; you get a message. Tell the user what waits; go on or end the turn.
+  (a folder: `<drive id>:<path>`, `--level read|write|manage`; also a name you see at `list`, `403 list_only`). A person decides; you get a message. Tell the user what waits; go on or end the turn.
   A refusal with no `ask` (people-only, ceiling, a call to another agent) no grant fixes: tell the person.
 - Asked what Kortix can do: answer as `references/capabilities.md` says.
 </overview>
@@ -236,7 +236,7 @@ agents:
     description: Front-door agent.
     primary: true                         # shown up front (sidebar); leave it out otherwise
     prompt_file: agents/kortix.md         # or prompt: "…"
-    permission: { bash: { "git push --force *": ask, "*": allow } }
+    tool_permissions: { bash: { "git push --force *": ask, "*": allow } }
     tools: "*"                            # "*" is every name; `all` is the same
     skills: "*"                           # omitted = none, Kortix skills too
     commands: [standup]
@@ -274,8 +274,8 @@ triggers:
 - `tools`: set it on every agent: `all`, `none`, a list, or `{ exclude:
   [names] }`. Omitted, the agent gets every tool and `kortix validate` warns.
   A `tools:` registry entry with a Kortix tool's name replaces that tool.
-- `permission`: per key `allow | ask | deny`, or a pattern map where the
-  longest matching pattern wins. Omitted: `allow`.
+- `tool_permissions` (old name `permission`): per key `allow | ask | deny`,
+  or a pattern map where the longest matching pattern wins. Omitted: `allow`.
 - `kortix_permissions`: what the agent may do to the workspace.
   `kortix validate --scopes` lists the values. You grant only what you hold.
 - `env.required`: a session starts without it; its prompt names a missing one (`<credentials>`).

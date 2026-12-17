@@ -245,6 +245,13 @@ last row, "no, and tell Hermes what to do instead", sends the explicit deny at
 once, interrupts nothing, and then opens the composer for what the person tells
 Hermes instead; Esc there sends nothing more.
 
+A grant requires a readable command preview (or the supplied description for
+a non-command request) and the current approval scope on screen. Empty or
+invisible targets can be denied but cannot be granted.
+The quiet interval for granting starts with the first readable frame
+after opening or resizing. An earlier Enter cannot carry over into that frame.
+The denial keys retain their original timing.
+
 The one prompt it sends that the person did not type is the onboarding prompt.
 It goes only when `omh` was launched with `--onboard model-setup`. The accepted
 "Set up your models now?" question at the end of an interactive `omh setup` is
@@ -408,7 +415,8 @@ in its mark's glyph and colour as the dag view draws it (running blue `○`, don
 green `●`, failed red `✗`), its name in its tool family's hue at 4.5:1 on dark
 and light, consecutive skill loads and tool-detail reads folded into one row,
 consecutive calls of one other tool folded into one row over their commands,
-and the composer between two full-width rules with no side edges; none of it
+the composer between two full-width rules with no side edges, and a framed
+clarify question's key row immediately inside its lower rule; none of it
 changes what the TUI sends or answers.
 
 Every escape sequence in text is still removed before it reaches the terminal

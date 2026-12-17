@@ -63,10 +63,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`.github/skills/pdf-seitenweise-sichten/SKILL.md`](.github/skills/pdf-seitenweise-sichten/SKILL.md) |
+| 2 | ✓ | [`.github/skills/pagecite/SKILL.md`](.github/skills/pagecite/SKILL.md) |
 | 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`plugins/pdf-seitenweise-sichten/skills/pdf-seitenweise-sichten/SKILL.md`](plugins/pdf-seitenweise-sichten/skills/pdf-seitenweise-sichten/SKILL.md) |
+| 5 | ✓ | [`plugins/pagecite/skills/pagecite/SKILL.md`](plugins/pagecite/skills/pagecite/SKILL.md) |
 | 6 | ✓ | [`SKILL.md`](SKILL.md) |
 | 7 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 8 | → | [`docs/installation.md`](docs/installation.md) |

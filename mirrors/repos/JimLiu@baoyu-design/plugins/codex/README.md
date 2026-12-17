@@ -132,12 +132,18 @@ While the thread works on the artifact, the Shell's bar, the Ask pane and the co
 Codex (`session_index.jsonl`), with the model and reasoning effort of its latest turn (its rollout file), to you on
 this computer only.
 
-The page opens in the app's built-in browser, which the agent opens with the page's `view_url`, not in the
-computer's browser.
-
 ## The card in the conversation
 
-Codex shows MCP Apps, so the agent also gets `ShowArtifact`. Codex frames only https pages inside these cards, and the
-daemon serves the page over http on this computer, so the card cannot show the page itself: it says so at once and
-offers Open in browser (Codex opens the address where its *Local URL open destination* setting says) and the page's
-address to copy. The agent's reply still carries `view_url`.
+In Codex Desktop with MCP Apps, ask “Use Open Artifacts to make a three-slide deck and show it in chat.”
+After creating or updating an artifact, the agent calls `ShowArtifact {url}` by default for a read-only preview.
+It also opens `view_url` in the built-in browser when available and includes the link in its reply.
+
+- Choose **Refresh** to see changes. Only the card calls the read-only `ArtifactPreview` tool.
+- In **Slides**, use the buttons or arrow keys to turn pages. **Open in browser** takes you to the current slide.
+- In **Data**, switch between saved datasets and numeric columns, then select a bar to see its value.
+  The chart shows up to the first 50 rows from a local CSV, TSV or JSON file or a shared table.
+  Open the full dashboard for its own charts, scripts, live queries and filters.
+
+Choose **Open in browser** to edit or comment, even if local Chromium cannot render an image. Codex uses its
+*Local URL open destination* setting. If opening the link fails, copy the address from the card.
+With no `url`, `ShowArtifact` offers to open the library. CLI sessions without MCP Apps use the page link.

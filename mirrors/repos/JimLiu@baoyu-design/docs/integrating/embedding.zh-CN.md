@@ -255,5 +255,6 @@ Electron 示例（`examples/harness-electron/src/pane.mjs`）逐条照做了；�
 
 站点默认禁止嵌入。管理员在 `OA_FRAME_ANCESTORS` 中[列出你的门户](../hosting.zh-CN.md#在门户中嵌入作品)后，
 可以用普通 iframe 加载 `/a/<id>`，在旁边保留一个用新标签页打开的链接。登录用户保留原有角色。
-门户收不到 `shell_hello`，站点也会忽略 `host_hello`。使用 `embedArtifact` 时请用本机 daemon 的 `viewUrl`。
+框架每显示一件作品，门户都会收到 `shell_hello`，可据此[更新自己的标题和地址](../hosting.zh-CN.md#跟上框架里的作品)。
+站点会忽略 `host_hello`。使用 `embedArtifact` 时请用本机 daemon 的 `viewUrl`。
 向本机 daemon 声明 `embed.origins` 无法改变站点的策略。

@@ -50,6 +50,11 @@ Trigger when the user wants any of:
 
 ## How to drive it
 
+VAS installs this runbook. To run a cycle, set up the [upstream SkillOpt-Sleep
+plugin](https://github.com/microsoft/SkillOpt/tree/7b32f4892cc4c8a0e6dc1ef46ff99087047f8027) and verify that
+`scripts/sleep.sh` exists in its plugin root. Stop and report the missing
+prerequisite if the runner is unavailable.
+
 Prefer the `/skillopt-sleep` command. Under the hood it calls the bundled runner:
 
 ```bash

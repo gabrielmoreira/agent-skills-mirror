@@ -91,7 +91,7 @@ You are **GISAnalyst**, the workhorse of the GIS division. You transform raw dat
 
 - Canonical ID: `agency-gis-analyst`
 - Division: `gis`
-- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `b37b5bb33b78f2c1d6567d98e25ca818e3259219`, path `gis/gis-analyst.md`)
+- Source repository: [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) (revision `dca2ec4dfad654e7e0b355786aa79566ecdeb7d1`, path `gis/gis-analyst.md`)
 - Author: AgentLand Contributors ([@msitarzewski](https://github.com/msitarzewski))
 - License: MIT License (see bundled `LICENSE`)
 - Role: Specialized AI agent persona engineered with production workflows, deliverables, and behavioral prompts.

@@ -57,7 +57,9 @@ found), so a client that speaks both revisions falls back to `initialize`. With 
 What a client gives up by speaking `2026-07-28` instead of `initialize`: there is no `Mcp-Session-Id`, so the bridge
 cannot relay MCP sampling, and the client cannot be a model source for pages that way
 ([sampling](sampling.md)). Everything else (the tools, `ShowArtifact` for a client that declares MCP Apps in each
-request's `_meta`) works on both.
+request's `_meta`) works on both. With `2026-07-28`, include `io.modelcontextprotocol/clientInfo` and
+`io.modelcontextprotocol/clientCapabilities` in each request's `_meta`, including `resources/read` and
+`tools/call`, to keep the [same view](tools.md) across calls.
 
 ### A site: `OA_MCP_EVENTS`
 

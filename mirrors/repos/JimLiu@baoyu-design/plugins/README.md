@@ -12,9 +12,11 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
 | [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (monitor, once the session has used the skill) |
-| [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
+| [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser and ask Claude to read the thread with `ArtifactComments` |
+| [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks, a [read-only preview in Codex Desktop](codex/README.md#the-card-in-the-conversation) with MCP Apps | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
 | [`cursor/`](cursor/README.md) | Cursor (editor) | MCP tools, skill, hooks | at session start, after each tool call, and at the end of a turn as a follow-up message |
 | [`copilot/`](copilot/README.md) | GitHub Copilot CLI, VS Code agent mode (Copilot harness) | MCP tools, skill, hooks | at session start, with the next message (CLI), at the end of a turn |
+| [`copilot/`](copilot/README.md#github-copilot-desktop-app) | GitHub Copilot desktop app (local sessions with MCP Apps) | MCP tools and a read-only preview in chat with `ShowArtifact` | open the full page to comment and ask Copilot to read the thread with `ArtifactComments` |
 | [`antigravity/`](antigravity/README.md) | Google Antigravity (`agy` CLI, app) | MCP tools, skill, hooks, a new conversation started from an artifact's page with the model you pick (while the app is running) | at session start, before each model call, at the end of a turn (the turn goes on); an idle conversation is started with `agentapi send-message` |
 | [`grok/`](grok/README.md) | Grok Build (`grok` CLI and terminal UI) | MCP tools, skill, hooks | after each tool call, and at the end of a turn (the turn goes on); an idle session gets them on its next turn |
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
@@ -92,6 +94,8 @@ delete` are an agent's when the person asks, and what it files in a shared folde
 ([the library page and its folders](../docs/library.md)). The `Artifact` tool lists folders (`list` with `scope:
 "folders"`) and files one artifact (`move {url, library_folder, from?}`) on this computer and on a site; on a site a
 move that changes who can open the artifact is refused and left to the person's **Move to**.
+On a site's MCP, creating without `library_folder` uses the [default folder](../docs/library.md#folders-on-a-site)
+the person saved on the site, including its sharing. An explicit `"top"` keeps a new artifact at the top level.
 
 A page that asks a model (`use("sample")`) can be answered by an agent app with its own model and plan, once the
 person picks that app in the consent dialog. The daemon reaches each app by the best way it has
@@ -209,7 +213,7 @@ and you run `update`.
 |---|---|---|
 | Claude Code, Codex (also the `codex` inside the ChatGPT desktop app), GitHub Copilot CLI, Grok Build | Through the app's own command line (`claude plugin …`, `codex plugin …`, `copilot plugin …`, `grok plugin …`), from a marketplace folder Open Artifacts keeps in `<home>/agent-plugins/` | Claude Code: `/reload-plugins` or a new session. Codex: restart it, and approve the plugin's hooks in `/hooks` after every update. Copilot CLI: a new session or `/restart`. Grok Build: a new session |
 | Cursor, Antigravity | The plugin folder is copied into the app's own plugin folder (`~/.cursor/plugins/local/open-artifacts`, `~/.gemini/config/plugins/open-artifacts`) | Cursor: **Developer: Reload Window**. Antigravity: restart it; its first Open Artifacts tool call asks for permission once |
-| Hermes Agent | `~/.hermes/plugins/open-artifacts` becomes a link (a junction on Windows) to `<home>/agent-plugins/hermes`; the skill is rendered into `~/.hermes/skills/open-artifacts` by the runtime the plugin carries (`node …/open-artifacts.mjs skill install --harness hermes`); then `hermes plugins enable open-artifacts` and `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. An update replaces the folder the link leads to and renders the skill again | Restart Hermes (`hermes gateway restart` for the gateway) or start a new session. To let pages ask for a model by name, run `hermes plugins enable open-artifacts` in a terminal and grant `llm.model_override` |
+| Hermes Agent | `~/.hermes/plugins/open-artifacts` becomes a link (a junction on Windows) to `<home>/agent-plugins/hermes`; the skill is rendered into `~/.hermes/skills/open-artifacts` by the runtime the plugin carries (`node …/open-artifacts.mjs skill install --harness hermes`); then `hermes plugins enable open-artifacts` and `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. An update replaces the folder the link leads to and renders the skill again | If you share a gateway, [check the account settings](hermes/README.md#upgrade) first. Restart Hermes (`hermes gateway restart` for the gateway) or start a new session. To let pages ask for a model by name, run `hermes plugins enable open-artifacts` in a terminal and grant `llm.model_override` |
 | Devin | `devin plugins install --local -y <home>/agent-plugins/devin` (Devin reads the folder, so an update replaces it). Signed out, it stops with `sign_in_first`: run `devin auth login` first | A new session |
 | WorkBuddy (macOS) | The app's own command line, `WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/bin/codebuddy`, run with `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and `CODEBUDDY_CONFIG_DIR=~/.workbuddy-ai`: `plugin marketplace add <home>/agent-plugins`, then `plugin install open-artifacts@open-artifacts --scope user`; an update runs `plugin update`. Only the command line inside the app is used: a `codebuddy` on PATH is CodeBuddy Code itself, with its own folder (`~/.codebuddy`). Signed out of WorkBuddy, it stops with `app_signed_out`: open the app and sign in first. On Windows and Linux, the steps by hand (`agents guide workbuddy`) | A new task |
 | Kimi Work (macOS) | The app's own command line, `Kimi.app/Contents/Resources/resources/daimon-bundle/bin/kimi-daimon`, run with `DAIMON_BUNDLE_NODE_BIN` set to the Node.js the app carries (`…/resources/runtime/node`): `kimi-plugin register-personal <home>/agent-plugins/kimi --share-dir <share> --json` registers the folder in Kimi Work's Personal plugins, without installing it. `<share>` is `KIMI_SHARE_DIR`, else the one Kimi Work's `daimon-storage.json` names, else `~/Library/Application Support/kimi-desktop/daimon-share`. `install` and `update` both run it (an update assembles the folder again first); there is no `uninstall`. It needs no sign-in, and Kimi Work need not be running. Only the command line inside the app is used: a `kimi` on PATH is Kimi Code's own (`OPEN_ARTIFACTS_KIMI_BIN` names another `kimi-daimon`). On other systems Kimi Work is not looked for | In Kimi Work, **Plugins**, the **Personal** tab: install **Open Artifacts** (+), or after an update click **Update** (while a chat runs, Kimi Work defers it); chats use it without a restart. To remove it: uninstall it there, then **Delete** |
@@ -338,7 +342,7 @@ command and upgrades it the same way, with nothing downloaded by hand:
 | Cursor | [`open-artifacts-cursor`](https://github.com/openartifactsai/open-artifacts-cursor) | `git clone` into `~/.cursor/plugins/local/open-artifacts` | `git pull` there |
 | Devin | [`open-artifacts-devin`](https://github.com/openartifactsai/open-artifacts-devin) | `devin plugins install openartifactsai/open-artifacts-devin` | `devin plugins update open-artifacts` |
 | ZCode | [`open-artifacts-zcode`](https://github.com/openartifactsai/open-artifacts-zcode) | `git clone`, then add the folder as a plugin marketplace | `git pull` there, then update in the plugin store |
-| Hermes Agent | [`open-artifacts-hermes`](https://github.com/openartifactsai/open-artifacts-hermes) | `git clone` as `~/.hermes/plugins/open-artifacts` | `git pull` there |
+| Hermes Agent | [`open-artifacts-hermes`](https://github.com/openartifactsai/open-artifacts-hermes) | `git clone` as `~/.hermes/plugins/open-artifacts` | `git pull` there, then [update the skill and check linked accounts](hermes/README.md#upgrade) |
 | Antigravity | [`open-artifacts-agy`](https://github.com/openartifactsai/open-artifacts-agy) | `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` | the same command |
 | Grok Build | [`open-artifacts-grok`](https://github.com/openartifactsai/open-artifacts-grok) | `grok plugin install openartifactsai/open-artifacts-grok --trust` | `grok plugin update open-artifacts` |
 | WorkBuddy | [`open-artifacts-workbuddy`](https://github.com/openartifactsai/open-artifacts-workbuddy) | in WorkBuddy, add `openartifactsai/open-artifacts-workbuddy` as a plugin marketplace, then install **Open Artifacts** | update the marketplace and the plugin in WorkBuddy |
@@ -443,6 +447,9 @@ run the new entry and bundle) and the `openArtifact.protocols` field beside `ope
 `open-artifact` plugin of 0.22 still installed on the same computer finds and starts this runtime by those names.
 
 `node scripts/build-plugins.mjs --only codex` builds one; `--no-skill` reuses the built skill.
+
+The [Copilot plugin](copilot/README.md#what-it-adds) uses the Agent Plugins 1.0.0 layout. In `dist/plugins/copilot/`,
+`plugin.json` and `mcp.json` sit at the root. Copilot loads its hooks from `com.github.copilot/hooks/hooks.json`.
 
 `dsh/` is different: it is an npm workspace package (`dsh-open-artifacts`) with its own build, `node plugins/dsh/scripts/build.mjs`
 (run by `npm run build`), which writes `lib/` and vendors the daemon into `vendor/`. DeepSeek Harness installs it from
@@ -609,6 +616,16 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   started with `--no-workspace` (below).
   The `--harness` it names wins over the session variables of other agent apps (`CLAUDECODE`, `CODEX_THREAD_ID`), which
   an app started from inside another agent's session inherits.
+- With MCP Apps, [Claude Desktop](claude-code/README.md#claude-desktop), [Codex Desktop](codex/README.md#the-card-in-the-conversation)
+  and the [GitHub Copilot desktop app](copilot/README.md#github-copilot-desktop-app) share a read-only preview card.
+  [OpenCode Desktop](opencode/README.md#optional-preview-cards-in-opencode-desktop) adds it alongside the native
+  tools when you enable `experimental.mcp_apps` and the plugin's `options.preview`.
+  The agent calls `ShowArtifact {url}`. Only the card calls `ArtifactPreview` to refresh the image, turn slides
+  or load chart data. Use **Open in browser** for editing, comments and the full dashboard.
+  Clients that do not declare MCP Apps, including CLI sessions without a UI, get neither tool.
+- [VS Code local chat](copilot/README.md#vs-code-local-chat), [Grok Build's classic IDE](cursor/README.md#grok-build-3354)
+  and [Antigravity](antigravity/README.md) can embed the live editor. In Grok Build 3.35.4's Agents Window,
+  open `view_url` in a browser.
 - **Hooks:** `… open-artifacts.mjs hook <event> --harness <name>` registers the session (and its processes, so the MCP
   bridge's calls are tied to it) and prints the messages that wait, in the app's own hook format: Claude Code and
   Codex `hookSpecificOutput.additionalContext` and Stop `decision: "block"`; Cursor `additional_context` and stop

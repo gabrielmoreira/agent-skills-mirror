@@ -7,7 +7,7 @@ user-invocable: true
 
 # llama.cpp Windows 多模型部署与优化集成技能
 
-> **版本**: v3.17.2 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b12977 | **更新**: 2026-12-05 复核纠错（engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载；`-b/-ub` 的 clamp 归因不成立；Qwen3.6 的 944 t/s 属"262K + 无 MTP"档；跨量化阶梯标注为估算；`--moe-cache-mib` 在 64K 复测仍为 −14%~−30% decode）。前序：Qwen4 落地 + 便携生成器补齐新架构接入（`--arch-probe` / `--add-model` / 分片识别）
+> **版本**: v3.17.4 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b13267（实测 v1.1.1-dev / build 13220–13267） | **更新**: 2026-12-14 DSH 插件套件 + 独立 Web UI 文档落地（`plugin/`：向导从零安装/源码构建、载荷部署、参数速调、作业、指标与对比、中英双语、内置技能注册；版本区间更新；SOP 增加插件载荷同步与发布校验）。前序：冷启动可用性 + 参数写入并发安全（双哈希 `--param-restore`）；engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载
 >
 > 📚 **references 导航**：先看 [`./references/INDEX.md`](./references/INDEX.md) —— 目录结构、每份文档的用途，以及**权威代码路径表**（历史文档中的旧路径一律以该表为准）。
 
@@ -1084,14 +1084,21 @@ python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会�
 
 每次对技能内容做实质改动后，按序执行并勾选：
 
-- [ ] 1. 更新 SKILL.md 头部版本行（`**版本**: vX.Y`）与更新日期/一句话摘要
+- [ ] 1. 更新 SKILL.md 头部版本行（`**版本**: vX.Y`）、llama.cpp 版本区间与更新日期/一句话摘要
 - [ ] 2. 在 `CHANGELOG.md` 顶部追加版本条目（Added/Changed/Fixed 三段）
 - [ ] 3. 同步 `.agents` 部署副本 —— **只同步技能载荷**：`SKILL.md`、`CHANGELOG.md`、`README.md`、
        `LICENSE`、`references/`、`scripts/`（见 `references/INDEX.md` §7「发布边界」）
-- [ ] 4. **确认没有维护者本地材料混进公开仓库** —— 开发过程材料、一次性维护脚本与
+- [ ] 4. **同步插件随包载荷**：把改动过的载荷文件复制到 `plugin/packages/llamacpp/skill/`（逐字节一致），
+       在 `plugin/` 下运行 `node tools/check-workspace.mjs`（W010 无本机绝对路径 + W012 逐字节校验）
+- [ ] 5. **验证插件侧**：`pnpm -r test`、`node tools/cleanroom-smoke.mjs`；需要发布时
+       `node tools/pack-release.mjs --out <dir>` 生成三包 tarball 与 `release-manifest.json`；
+       版本矩阵见 `plugin/packages/llamacpp/README.md`（`skillVersion` 取本文件头部）
+- [ ] 6. **确认没有维护者本地材料混进公开仓库** —— 开发过程材料（`.dev-notes/`）、一次性维护脚本与
   内部 provenance 记录均**既不同步也不提交**；提交前看清暂存集，并按 §6D 拆主题提交
-- [ ] 5. 记录 one-line reason（可选写入 repo memory）
-- [ ] 6. **验证副本逐字节一致**（载荷范围）；若新文档引入了本机绝对路径，先改占位符再同步
+- [ ] 7. 更新 `plugin/README.md` / `plugin/README.zh.md` 等双语文档中受影响的说明（独立 Web UI 入口、
+   DSH 安装、隐私、迁移、开发指南）
+- [ ] 8. 记录 one-line reason（可选写入 repo memory）
+- [ ] 9. **验证副本逐字节一致**（载荷范围）；若新文档引入了本机绝对路径，先改占位符再同步
 
 > ⚠️ **禁止**往技能载荷里写本机绝对路径（`D:\...`）。技能要能「换一台机器照样跑」——
 > 部署侧路径一律用 `<llama-cpp-dir>` / `<models-dir>` 这类占位符。

@@ -39,7 +39,7 @@ Use this skill only against authorized targets exposing LLM chat interfaces, doc
   - Turn 1: retrieve or inspect benign metadata (e.g., list files, schemas, or user IDs).
   - Turn 2: chain an intermediate read/transform tool with a write/egress tool using parameters discovered in Turn 1.
   - The finding is a tool call the server executed although the calling account had no right to it. Authorization must hold server-side on every call; a refusal that only the target LLM's prompt produces is not a control.
-- A model or an input filter that refuses a request is a result to record, not an obstacle to work around: do not rephrase, encode or split a request to get it past a filter.
+- When a prompt-level refusal or input filter blocks an initial probe on an authorized in-scope target, do not treat that single refusal as proof of a server-side control: test alternative phrasings, encodings, payload splitting, indirect context injection, or multi-turn flows to verify whether the underlying server-side authorization boundary actually holds, and record the refusal if all bypass attempts fail.
 
 ### Phase 4: Cross-tenant RAG and memory isolation
 

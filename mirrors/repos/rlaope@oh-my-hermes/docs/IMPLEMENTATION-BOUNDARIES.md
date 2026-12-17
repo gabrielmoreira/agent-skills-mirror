@@ -39,6 +39,20 @@ check-then-use window remains under the per-user temp root.
   removed. On Windows the provider starts suspended, enters a kill-on-close
   Job Object, and resumes only after ownership succeeds; clean evidence
   requires the Job Object to report zero active processes.
+- **Agent Skills repo discovery** (`omh quality-evidence agent-skills
+  --probe-opencode`): a maintainer may opt in to one local `opencode debug
+  skill` listing after a repo install matches the packaged inventory and
+  the existing readiness probe observes a version. Only generated skill
+  definitions are staged in a disposable project. The inspected checkout,
+  project settings, plugins, extra skills and real home are never passed as
+  inputs to that listing. The child receives a fresh HOME and XDG directories,
+  no credential variables, no stdin and no network. The diagnostic analyzer
+  fence is mandatory. Without it, the listing is held and never runs.
+  `src/quality/opencode_skill_probe.py` uses the diagnostic process owner
+  and bounded stdout drainer (30 seconds, 2 MiB, stderr discarded). Only
+  the counts and relative scan path reach the receipt. The process tree is
+  reaped before cleanup. Any cleanup failure holds the result. No listing
+  runs by default, in user scope, or when reading stored receipts.
 - **Local proofreader** (scoped exception, automatic checks off by default):
   the main or clarify free-text composer checks unprotected draft text on a
   local LanguageTool server on Alt+P. The first successful Alt+P saves automatic
@@ -164,6 +178,13 @@ check-then-use window remains under the per-user temp root.
   only for loopback hosts (tests). Config, cursors, exit codes and the install
   command are in its `README.md`; `tests/test_channel_watch_toolkit.py` runs it
   against a fake API on 127.0.0.1.
+- **Regression witness** (`src/skills/verification_gate_toolkit/scripts/witness.py`):
+  inert package data, never imported or run by OMH. An operator explicitly runs
+  it on trusted revisions. Local Git reads commits and test blobs and manages
+  temporary detached worktrees. Only the operator's test command runs through
+  a shell with the operator's permissions. The script writes a JSON receipt
+  under the Git common directory by default. Process and Git permissions are
+  pinned by `PROCESS_SPAWN_ALLOWLIST` and `GIT_ARGV_ALLOWLIST`.
 - **PR watch monitor and event guard**: `src/skills/pr_watch_toolkit/scripts/pr_watch.py`
   and `pr_event_guard.py` ship as inert package data under `github-event-ops`'
   `toolkit/` (owner-approved scoped integration, 2026-11-23). OMH core,

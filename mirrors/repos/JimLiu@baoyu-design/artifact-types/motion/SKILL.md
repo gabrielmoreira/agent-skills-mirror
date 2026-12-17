@@ -16,7 +16,7 @@ the plan, layout, drawings and sound. Read each guide in `reference/` as its tas
 
 Check the open film's context before suggesting optional tools. The usual workflow is to edit the scene
 documents, review the result in the player and export an MP4 or GIF. Only offer the versions strip,
-pages, alternate ratios, sliders, recording or extra media sources when the page reports those features.
+pages, alternate ratios, sliders or recording when the page reports those features.
 Keep any saved variants and editing records intact. Use offline stills if the page declines a preview.
 
 **With a host**, reuse the given film. To create one use `Artifact {action: "publish", type_url:
@@ -39,7 +39,7 @@ if there is no visible preview. Supply the link when the person needs to open it
 ## Rules that hold on every turn
 
 - **Respect edits made on the page.** Leave `modules/{retyped,recolored,refaced,fetched-fonts,recut,retouched,laid,hand-titles,tuned,clip-music}.json`,
-  `version-edits/`, `sources/on`, `look/seen` and `look/notes` to the editor. If any such module besides
+  `version-edits/` and `look/seen` to the editor. If any such module besides
   `fetched-fonts.json` exists, read `reference/by-hand.md` before editing. Set type in `scenes.json`.
   A person's `refaced.json` overrides it. `fetched-fonts.json` only lists stored fonts.
   Zooming the timeline or the optional versions grid changes only that view.
@@ -84,7 +84,9 @@ Let the subject suggest the structure. A run of text cards gives the viewer litt
 
 Direct the picture, action, timing and sound together. Give each important word enough room and time
 to read. Keep their names, figures and facts exact. Make the first image specific to this film and the
-last one worth holding. Most briefs fit 10 to 30 seconds. Check the finished picture carefully before
+last one worth holding. Every line must make sense on a single hearing to someone who never saw your chat: keep the
+voice and the detail, state outright what happened and why, and drop clever sayings no real person would use, except in
+a comedy, a poem or a slogan they asked for. Most briefs fit 10 to 30 seconds. Check the finished picture carefully before
 delivery. A working player is only the beginning.
 
 For an original cast use the illustrated figures in `reference/people.md` and `reference/animals.md`.
@@ -222,11 +224,12 @@ For undo, restore, archives, LAN sharing or git, read `reference/cli.md`. Never 
 
 | Read | Before |
 |---|---|
-| `reference/their-work.md` | choosing sources, working with their files, or acting on a Context selection |
+| `reference/their-work.md` | choosing sources or working with their files |
+| `reference/looks-first.md` | sketching looks to pick from before the film, or "Make the video from look N." |
 | `reference/questions.md` | asking, before a new film |
 | `reference/drawing.md` | the looks' pictures on the question form |
 | `reference/kinds.md` | a no, or the form, near a kind of film this type doesn't make |
-| `reference/voice.md` | a voiceover, a narration, their audio, a clip's own sound; a film that speaks |
+| `reference/voice.md` | a voiceover, a narration, their audio, a clip's own sound; a film that speaks; writing a spoken line |
 | `reference/local-footage.md` | editing `local:` video or working from a folder of originals |
 | `reference/footage.md` | anything with their own video |
 | `reference/rebuild.md` | rebuilding a screen recording as editable layers, only when asked |

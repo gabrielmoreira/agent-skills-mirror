@@ -209,4 +209,5 @@ A type package (`.oatype`, `types install`) and an artifact archive (`open-artif
   (the environment variables the harness profiles name in `markers` and `sessionEnv`); a process that hides that is not stopped.
 - **Provenance attestations of updates are not verified**, only recorded ([runtime](runtime.md#how-an-update-is-checked)).
 - **A site chooses its own [trusted portals](../hosting.md#embedding-an-artifact-in-a-portal).** By default no
-  portal can frame an artifact. An allowed portal gets no host messages, and a local adapter cannot change the site's list.
+  portal can frame an artifact. An allowed portal hears only which artifact is in its frame and cannot control
+  it. A local adapter cannot change the site's list.

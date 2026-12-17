@@ -41,7 +41,7 @@ For new features, he works in four steps:
 1. Have Claude ask you questions first and fill in what the spec is missing.
 2. Build it on low. It's fast, and you can step in anytime.
 3. Look it over, and if it needs changes, stay on low.
-4. Switch to high at the end to verify and test.
+4. Switch to high at the end to [verify and test](https://copybook.page/pro/skills/verify-work-done).
 
 ## Source
 

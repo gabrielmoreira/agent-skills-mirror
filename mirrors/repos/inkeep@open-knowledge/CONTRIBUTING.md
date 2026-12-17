@@ -32,7 +32,7 @@ Install Node.js 24.24.0, pnpm 12.18.0 via Corepack, and Rust 1.99.0 via [rustup]
 
 - **macOS** requires Xcode Command Line Tools, plus `pkg-config` and `xz` for the desktop package's native rebuild (for example `brew install pkg-config xz`).
 - **Linux** requires `make` and a C/C++ compiler. Building RPM packages also requires `rpmbuild` (install the `rpm` package on Debian or Ubuntu).
-- **Windows** requires Visual Studio's **Desktop development with C++** workload (MSVC), [CMake](https://cmake.org/download/) on your `PATH`, and [Git for Windows](https://gitforwindows.org). In Visual Studio Installer, add **C++ Spectre-mitigated libraries** from **Individual components** for your installed MSVC toolset and target architecture (for example, `Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre` for x64). The native rebuild reports `MSB8040` if the matching libraries are missing. Run the commands below from Git Bash, and set pnpm's script shell to it: run `corepack enable pnpm`, then `pnpm config set --location=global script-shell 'C:/Program Files/Git/bin/bash.exe'`. With Visual Studio 2026, set the `CMAKE_GENERATOR` environment variable to `Visual Studio 18 2026` (CMake 4.2 or later) before `pnpm install`, because the desktop package's native rebuild otherwise looks for Visual Studio 2022. On Windows on Arm, set `TSRS_BINARY` after installing dependencies and before running checks (see [Toolchain](#toolchain)).
+- **Windows** requires Visual Studio's **Desktop development with C++** workload (MSVC) and [Git for Windows](https://gitforwindows.org). In Visual Studio Installer, add **C++ Spectre-mitigated libraries** from **Individual components** for your installed MSVC toolset and target architecture (for example, `Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre` for x64). Rebuilding `node-pty` reports `MSB8040` if the matching libraries are missing. Run the commands below from Git Bash, and set pnpm's script shell to it: run `corepack enable pnpm`, then `pnpm config set --location=global script-shell 'C:/Program Files/Git/bin/bash.exe'`. On Windows on Arm, set `TSRS_BINARY` after installing dependencies and before running checks (see [Toolchain](#toolchain)).
 
 Install dependencies and Playwright Chromium before running checks.
 
@@ -53,26 +53,20 @@ For desktop development, set `OK_CLOUD_ORIGIN` in your shell to the origin of th
 
 To package the desktop app, set `OK_CLOUD_ORIGIN` first, as for desktop development: `build:desktop` embeds it, and a package built without it exits at launch unless `OK_CLOUD_ORIGIN` is set when it starts. Each step below runs on the pinned Node.js through `pnpm run` or `pnpm exec`.
 
-On Linux, `build:linux` targets both x64 and ARM64. To build only x64 packages on an x64 host, run these commands from the repository root. On an ARM64 host, use `deb:arm64 rpm:arm64` in the last command.
+From the repository root, build the desktop app's workspace dependencies first. This builds the web app, the bundled CLI and the native addon for your machine.
 
 ```bash
-cd packages/desktop
-pnpm run build:desktop
-pnpm exec node scripts/prepare-platform-natives.mjs
-pnpm exec node scripts/stage-parcel-watcher.mjs
-pnpm exec node scripts/run-electron-builder.mjs --linux deb:x64 rpm:x64 --publish never
+pnpm exec turbo run build --filter='@inkeep/open-knowledge-desktop^...'
 ```
 
-On Windows, `build:win` targets both x64 and ARM64 and requires ARM64 build tools.
-To build just the x64 installer, run these commands from the repository root in Git Bash.
+Run the installer command for your operating system from the same directory. Linux and Windows use the architecture of the Node.js process running the build (x64 or arm64). You can omit the CPU flag or pass the matching one, for example `pnpm --dir packages/desktop run build:linux -- --x64` on x64 Linux.
 
-```bash
-cd packages/desktop
-pnpm run build:desktop
-pnpm exec node scripts/prepare-platform-natives.mjs
-pnpm exec node scripts/stage-parcel-watcher.mjs
-pnpm exec node scripts/run-electron-builder.mjs --win nsis:x64 --publish never
-```
+| Host | Command | Output in `packages/desktop/dist-desktop/` |
+| --- | --- | --- |
+| Linux | `pnpm --dir packages/desktop run build:linux` | One DEB and one RPM |
+| Windows (Git Bash) | `pnpm --dir packages/desktop run build:win` | One NSIS installer |
+
+For both Linux architectures, run the dependency build and `build:linux` on an x64 Linux host and again on an arm64 Linux host. Each needs its own native SQLite binding. For a Windows installer for another CPU, run both commands on a Windows machine with that CPU.
 
 Run the docs site:
 
@@ -84,7 +78,7 @@ See `.env.example` for optional settings (OpenTelemetry, a custom dev port).
 
 ### Toolchain
 
-The repo pins **Node.js 24.24.0** in `.node-version` and in `package.json`'s `devEngines.runtime`, and the `packageManager` field selects the exact **pnpm 12** version. `pnpm install` downloads that Node.js into the pnpm store the first time, from the per-platform archives `pnpm-lock.yaml` pins by checksum, so the first install needs network access. After that, every command started through `pnpm run`, `pnpm exec` or a package script runs on it, whichever `node` is on your `PATH`, and `engineStrict` in `pnpm-workspace.yaml` checks the `engines.node` range against it. Keep the two pins equal, and run `pnpm install` after changing them so the commands, and the Turbo cache key the install writes, pick up the new version. Corepack and npm both need a Node.js to provide pnpm, so install the `.node-version` release first with your Node version manager (for example `fnm install`), then run `corepack enable pnpm` once so the `pnpm` commands below use Corepack's shim, or install pnpm 12 with `npm install -g pnpm@12`. The standalone installer from [pnpm.io/installation](https://pnpm.io/installation) needs no Node.js. A pnpm 10 older than 10.34.5 on your `PATH` cannot switch itself to pnpm 12, so upgrade it or use Corepack. For a script you start with `node` directly, select `.node-version` first with your Node version manager, for example `fnm use`.
+The repo pins **Node.js 24.24.0** in `.node-version` and in `package.json`'s `devEngines.runtime`, and the `packageManager` field selects the exact **pnpm 12** version. `pnpm install` downloads that Node.js into the pnpm store the first time, from the per-platform archives `pnpm-lock.yaml` pins by checksum, so the first install needs network access. After that, every command started through `pnpm run`, `pnpm exec` or a package script runs on it, whichever `node` is on your `PATH`, and `engineStrict` in `pnpm-workspace.yaml` checks the `engines.node` range against it. Keep the two pins equal, and run `pnpm install` after changing them so the commands, and the Turbo cache key the install writes, pick up the new version. The Node.js the server downloads to run `npx` agents is pinned a third time, in `packages/server/src/acp/runtime-pins.ts`: when you change the version, also update the archive filenames and SHA-256 digests there, taking each digest from the release's `SHASUMS256.txt` or from the `integrity` value of the same archive under `node@runtime` in `pnpm-lock.yaml`. The pins are lowercase hex, while a lockfile `integrity` value is `sha256-` followed by base64, so drop the prefix and convert the rest, for example with `node -p "Buffer.from('<base64>', 'base64').toString('hex')"`. `managed-runtime.uncached.test.ts` checks that version against `.node-version` and those digests against the lockfile. Corepack and npm both need a Node.js to provide pnpm, so install the `.node-version` release first with your Node version manager (for example `fnm install`), then run `corepack enable pnpm` once so the `pnpm` commands below use Corepack's shim, or install pnpm 12 with `npm install -g pnpm@12`. The standalone installer from [pnpm.io/installation](https://pnpm.io/installation) needs no Node.js. A pnpm 10 older than 10.34.5 on your `PATH` cannot switch itself to pnpm 12, so upgrade it or use Corepack. For a script you start with `node` directly, select `.node-version` first with your Node version manager, for example `fnm use`.
 
 Rust is pinned to one exact release. `rust-toolchain.toml` at the repo root declares it, and rustup applies it to every `cargo` and `rustc` call inside the repository and installs that release on the first build, so that build needs network access once. Install rustup from [rustup.rs](https://rustup.rs). The native-config package's build script refuses any other compiler: a `RUSTUP_TOOLCHAIN` variable, a `+toolchain` argument, a `rustup override` set on the directory, or a `cargo` or `rustc` earlier on your `PATH` that rustup does not manage (a Homebrew, distribution or Nix install, for example). Its error names the compiler it found and the release the file declares.
 

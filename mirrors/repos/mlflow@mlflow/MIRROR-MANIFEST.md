@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `mlflow/mlflow` — 26 default patterns, 3 followed patterns, 132 file(s) materialized.
+Mirror of `mlflow/mlflow` — 26 default patterns, 3 followed patterns, 133 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mlflow/mlflow` — 26 default patterns, 3 followed patterns, 132 file
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 132 |
+| Files         | 133 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -172,27 +172,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 109 | ✓ | [`libs/typescript/README.md`](libs/typescript/README.md) |
 | 110 | ✓ | [`mlflow/claude_code/README.md`](mlflow/claude_code/README.md) |
 | 111 | ✓ | [`mlflow/demo/README.md`](mlflow/demo/README.md) |
-| 112 | ✓ | [`mlflow/genai/scorers/online/CLAUDE.md`](mlflow/genai/scorers/online/CLAUDE.md) |
-| 113 | ✓ | [`mlflow/java/client/README.md`](mlflow/java/client/README.md) |
-| 114 | ✓ | [`mlflow/protos/opentelemetry/README.md`](mlflow/protos/opentelemetry/README.md) |
-| 115 | ✓ | [`mlflow/R/mlflow/README.md`](mlflow/R/mlflow/README.md) |
-| 116 | ✓ | [`mlflow/server/AGENTS.md`](mlflow/server/AGENTS.md) |
-| 117 | ✓ | [`mlflow/server/jobs/CLAUDE.md`](mlflow/server/jobs/CLAUDE.md) |
-| 118 | ✓ | [`mlflow/server/js/CLAUDE.md`](mlflow/server/js/CLAUDE.md) |
-| 119 | ✓ | [`mlflow/server/js/mlflow-eslint-plugin/README.md`](mlflow/server/js/mlflow-eslint-plugin/README.md) |
-| 120 | ✓ | [`mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md`](mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md) |
-| 121 | ✓ | [`mlflow/server/js/src/shared/web-shared/model-trace-explorer/oss-notebook-renderer/README.md`](mlflow/server/js/src/shared/web-shared/model-trace-explorer/oss-notebook-renderer/README.md) |
-| 122 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md) |
-| 123 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md) |
-| 124 | ✓ | [`mlflow/server/js/src/telemetry/README.md`](mlflow/server/js/src/telemetry/README.md) |
-| 125 | ✓ | [`mlflow/server/sandbox/README.md`](mlflow/server/sandbox/README.md) |
-| 126 | ✓ | [`mlflow/store/db_migrations/README.md`](mlflow/store/db_migrations/README.md) |
-| 127 | ✓ | [`tests/db/README.md`](tests/db/README.md) |
-| 128 | ✓ | [`tests/examples/README.md`](tests/examples/README.md) |
-| 129 | ✓ | [`tests/resources/pyfunc_models/README.md`](tests/resources/pyfunc_models/README.md) |
-| 130 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 131 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 132 | → | [`README.md`](README.md) |
+| 112 | ✓ | [`mlflow/demo/resources/skills/setup/SKILL.md`](mlflow/demo/resources/skills/setup/SKILL.md) |
+| 113 | ✓ | [`mlflow/genai/scorers/online/CLAUDE.md`](mlflow/genai/scorers/online/CLAUDE.md) |
+| 114 | ✓ | [`mlflow/java/client/README.md`](mlflow/java/client/README.md) |
+| 115 | ✓ | [`mlflow/protos/opentelemetry/README.md`](mlflow/protos/opentelemetry/README.md) |
+| 116 | ✓ | [`mlflow/R/mlflow/README.md`](mlflow/R/mlflow/README.md) |
+| 117 | ✓ | [`mlflow/server/AGENTS.md`](mlflow/server/AGENTS.md) |
+| 118 | ✓ | [`mlflow/server/jobs/CLAUDE.md`](mlflow/server/jobs/CLAUDE.md) |
+| 119 | ✓ | [`mlflow/server/js/CLAUDE.md`](mlflow/server/js/CLAUDE.md) |
+| 120 | ✓ | [`mlflow/server/js/mlflow-eslint-plugin/README.md`](mlflow/server/js/mlflow-eslint-plugin/README.md) |
+| 121 | ✓ | [`mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md`](mlflow/server/js/src/experiment-tracking/pages/experiment-scorers/CLAUDE.md) |
+| 122 | ✓ | [`mlflow/server/js/src/shared/web-shared/model-trace-explorer/oss-notebook-renderer/README.md`](mlflow/server/js/src/shared/web-shared/model-trace-explorer/oss-notebook-renderer/README.md) |
+| 123 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/CLAUDE.md) |
+| 124 | ✓ | [`mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md`](mlflow/server/js/src/shared/web-shared/traces-table/data/CLAUDE.md) |
+| 125 | ✓ | [`mlflow/server/js/src/telemetry/README.md`](mlflow/server/js/src/telemetry/README.md) |
+| 126 | ✓ | [`mlflow/server/sandbox/README.md`](mlflow/server/sandbox/README.md) |
+| 127 | ✓ | [`mlflow/store/db_migrations/README.md`](mlflow/store/db_migrations/README.md) |
+| 128 | ✓ | [`tests/db/README.md`](tests/db/README.md) |
+| 129 | ✓ | [`tests/examples/README.md`](tests/examples/README.md) |
+| 130 | ✓ | [`tests/resources/pyfunc_models/README.md`](tests/resources/pyfunc_models/README.md) |
+| 131 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 132 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 133 | → | [`README.md`](README.md) |
 
 ---
 

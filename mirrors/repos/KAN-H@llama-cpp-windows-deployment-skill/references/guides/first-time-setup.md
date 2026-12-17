@@ -45,6 +45,13 @@ cd <llama-cpp-dir>
 > 报「不是内部或外部命令 / 缺少 DLL」→ 解压层级错了（zip 里常多套一层目录），或 cudart 未解压。
 > 拿到 build 号后，按 `SKILL.md` §四 Step 1 做**参数指纹检查**（`--spec-*` vs `--draft-*` 命名）。
 
+> ⚠️ **干净 Windows 镜像缺 MSVC 运行库**（2026-12-14 在 Windows 11 家庭版 25H2 VM 实测）：
+> 全新系统上 `llama-server.exe` 立即退出、退出码 `-1073741515`（`0xC0000135`，STATUS_DLL_NOT_FOUND），
+> 常见原因是 `C:\Windows\System32` 里没有 `vcruntime140.dll` / `vcruntime140_1.dll` / `msvcp140.dll` / `concrt140.dll`。
+> 安装官方 VC++ Redistributable x64（<https://aka.ms/vs/17/release/vc_redist.x64.exe>，
+> 静默参数 `/install /quiet /norestart`）后 `llama-server.exe --version` 即可打印
+> `version: 1.1.1-dev (build 13263, commit 0c3b20525…）`。这与 GPU 驱动、cudart 无关，是独立的系统前置条件。
+
 ## 3. 获取模型（GGUF）
 
 **来源**（二选一）：

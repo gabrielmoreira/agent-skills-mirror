@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Piebald-AI/claude-code-system-prompts` — 26 default patterns, 1 followed patterns, 2 file(s) materialized.
+Mirror of `Piebald-AI/claude-code-system-prompts` — 26 default patterns, 2 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Piebald-AI/claude-code-system-prompts` — 26 default patterns, 1 fol
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 2 |
+| Followed pats | 2 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `Piebald-AI/claude-code-system-prompts` — 26 default patterns, 1 fol
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `CHANGELOG.md`
+- `COMPILED-PROMPT-CHANGES.md`
 
 ## File Index
 
@@ -61,6 +62,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 2 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 3 | → | [`COMPILED-PROMPT-CHANGES.md`](COMPILED-PROMPT-CHANGES.md) |
 
 ---
 

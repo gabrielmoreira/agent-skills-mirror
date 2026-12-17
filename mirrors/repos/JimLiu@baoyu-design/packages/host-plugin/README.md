@@ -55,6 +55,10 @@ Every hook is `(input, ctx)` and optional.
 `timeoutMs`). A hook that throws, runs out of time or answers the wrong shape is logged; the policy above decides
 what happens next.
 
+`ctx.host.users.findByEmail` can return an unverified address. Check `emailVerified` before using the address
+to grant access. For sign-in, the site links by email only when both the plugin identity and an active account
+have verified that address and email linking is enabled.
+
 Helpers: `json`, `readJson`, `readText`, `HttpError`, `timingSafeEqual`, `signHmacSha256`, `verifyHmacSha256`,
 `verifyJwt` (RS256, ES256, HS256, with a JWKS URL or a key).
 

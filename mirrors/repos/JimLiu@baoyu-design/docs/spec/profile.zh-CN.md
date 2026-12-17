@@ -57,7 +57,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | --- | --- | --- |
 | `offer` | `asked`（默认）、`allowed` | 只在被要求时创建作品，或对人允许的类型主动提出 |
 | `reuse` | `workspace`（默认）、`session`、`none` | `quickstart` 在多大范围内找可复用的已有作品 |
-| `artifacts` | `home`、`workspace` | 调用没有指定文件夹、人和项目也都没选时，会话的新作品放在哪：人的 Open Artifacts 文件夹下（`~/OpenArtifacts/<项目>/<slug>`），或会话的工作区里（`<workspace>/artifacts/<slug>`；这个文件夹是 daemon 在 Git 检出目录里新建的时候，会带一个 `.gitignore`）。不写：`home`。你的应用不让 Agent 往工作文件夹之外写时，写 `workspace`（[设置](../settings.zh-CN.md)） |
+| `artifacts` | `home`、`workspace` | 调用没有指定文件夹、人和项目也都没选时，会话的新作品放在哪：人的 Open Artifacts 文件夹下（`~/OpenArtifacts/<项目>/<slug>`），或会话的工作区里（`<workspace>/artifacts/<slug>`；这个文件夹是 daemon 在 Git 检出目录里新建的时候，会带一个 `.gitignore`）。不写：`home`。你的应用不让 Agent 往工作文件夹之外写时，写 `workspace`（[设置](../settings.zh-CN.md)） 此项只决定本机文件的位置。[站点默认文件夹](../library.zh-CN.md#在站点上的文件夹)单独设置。 |
 | `roles` | `{ <role>: { create?, modify?, remove?, reply? } }` | 每种角色的会话可以做什么（[Agent 工具](../integrating/tools.zh-CN.md#会话权限)） |
 | `confirm` | `ActionKind[]` | 每次都要人批准的操作类别；skill 会告诉 Agent |
 
