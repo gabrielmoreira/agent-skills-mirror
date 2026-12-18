@@ -1,6 +1,6 @@
-# Overnight market research for startup ideas
+# Market research prompt for startup ideas
 
-Looking for a startup idea people would pay for: a night of quoted, linked complaints, then 3 scored ideas with a 14-day MVP plan.
+To find a problem people would pay to solve, the prompt ranks three startup ideas using customer complaints with links.
 
 ## Steps
 

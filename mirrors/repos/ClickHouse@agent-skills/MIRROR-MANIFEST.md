@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ClickHouse/agent-skills` — 26 default patterns, 0 followed patterns, 317 file(s) materialized.
+Mirror of `ClickHouse/agent-skills` — 26 default patterns, 0 followed patterns, 319 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ClickHouse/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 317 |
+| Files         | 319 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -364,18 +364,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 303 | ✓ | [`skills/clickhouse-managed-postgres-rca/rules/triage.md`](skills/clickhouse-managed-postgres-rca/rules/triage.md) |
 | 304 | ✓ | [`skills/clickhouse-managed-postgres-rca/SKILL.md`](skills/clickhouse-managed-postgres-rca/SKILL.md) |
 | 305 | ✓ | [`skills/clickstack-otel-collector/metadata.json`](skills/clickstack-otel-collector/metadata.json) |
-| 306 | ✓ | [`skills/clickstack-otel-collector/SKILL.md`](skills/clickstack-otel-collector/SKILL.md) |
-| 307 | ✓ | [`skills/infra-clickhouse/metadata.json`](skills/infra-clickhouse/metadata.json) |
-| 308 | ✓ | [`skills/infra-clickhouse/README.md`](skills/infra-clickhouse/README.md) |
-| 309 | ✓ | [`skills/infra-clickhouse/ref/cloud.md`](skills/infra-clickhouse/ref/cloud.md) |
-| 310 | ✓ | [`skills/infra-clickhouse/ref/local.md`](skills/infra-clickhouse/ref/local.md) |
-| 311 | ✓ | [`skills/infra-clickhouse/SKILL.md`](skills/infra-clickhouse/SKILL.md) |
-| 312 | ✓ | [`skills/infra-postgres/metadata.json`](skills/infra-postgres/metadata.json) |
-| 313 | ✓ | [`skills/infra-postgres/README.md`](skills/infra-postgres/README.md) |
-| 314 | ✓ | [`skills/infra-postgres/ref/cloud.md`](skills/infra-postgres/ref/cloud.md) |
-| 315 | ✓ | [`skills/infra-postgres/ref/local.md`](skills/infra-postgres/ref/local.md) |
-| 316 | ✓ | [`skills/infra-postgres/ref/migrate.md`](skills/infra-postgres/ref/migrate.md) |
-| 317 | ✓ | [`skills/infra-postgres/SKILL.md`](skills/infra-postgres/SKILL.md) |
+| 306 | ✓ | [`skills/clickstack-otel-collector/references/collector.md`](skills/clickstack-otel-collector/references/collector.md) |
+| 307 | ✓ | [`skills/clickstack-otel-collector/references/verification.md`](skills/clickstack-otel-collector/references/verification.md) |
+| 308 | ✓ | [`skills/clickstack-otel-collector/SKILL.md`](skills/clickstack-otel-collector/SKILL.md) |
+| 309 | ✓ | [`skills/infra-clickhouse/metadata.json`](skills/infra-clickhouse/metadata.json) |
+| 310 | ✓ | [`skills/infra-clickhouse/README.md`](skills/infra-clickhouse/README.md) |
+| 311 | ✓ | [`skills/infra-clickhouse/ref/cloud.md`](skills/infra-clickhouse/ref/cloud.md) |
+| 312 | ✓ | [`skills/infra-clickhouse/ref/local.md`](skills/infra-clickhouse/ref/local.md) |
+| 313 | ✓ | [`skills/infra-clickhouse/SKILL.md`](skills/infra-clickhouse/SKILL.md) |
+| 314 | ✓ | [`skills/infra-postgres/metadata.json`](skills/infra-postgres/metadata.json) |
+| 315 | ✓ | [`skills/infra-postgres/README.md`](skills/infra-postgres/README.md) |
+| 316 | ✓ | [`skills/infra-postgres/ref/cloud.md`](skills/infra-postgres/ref/cloud.md) |
+| 317 | ✓ | [`skills/infra-postgres/ref/local.md`](skills/infra-postgres/ref/local.md) |
+| 318 | ✓ | [`skills/infra-postgres/ref/migrate.md`](skills/infra-postgres/ref/migrate.md) |
+| 319 | ✓ | [`skills/infra-postgres/SKILL.md`](skills/infra-postgres/SKILL.md) |
 
 ---
 

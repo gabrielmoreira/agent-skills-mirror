@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-给豆包工作（Doubao Work，字节跳动的桌面 agent 应用）用，在「本地电脑」任务里。让豆包做幻灯片、设计画布、白板、电子表格、数据看板、文档、动画短片和设计系统：每件作品是本机的一个文件夹，在同一个本地页面里查看、修改、评论和导出。不用另装别的：豆包工作自带的 Node.js 就能运行它，第一次使用时会下载 Open Artifacts 运行时（约 26 MB，解开后约 75 MB）。
+给豆包工作（Doubao Work，字节跳动的桌面 agent 应用）用，在「本地电脑」任务里。让豆包做幻灯片、设计画布、白板、电子表格、数据看板、文档、动画短片和设计系统：每件作品是本机的一个文件夹，在同一个本地页面里查看、修改、评论和导出。豆包工作使用自带的 Node.js。直接上传 `open-artifacts-doubao.zip`，无需解压。这个小包（0.30.0 约 63 KiB）包含 skill 和启动器。电脑上缺少兼容运行时，启动器才会在首次使用时下载（0.30.0 下载量为 39.3 MB，解压后为 112.9 MB）。
 
 ## 安装
 
@@ -79,7 +79,7 @@ node "<skill>/scripts/open-artifacts.mjs" artifact '{"action":"list","scope":"ty
 启动器做这几件事：
 
 1. 在这台电脑上挑版本最高的运行时：登记在 `<主目录>/runtimes.json` 里的（Open Artifacts Desktop 和别的应用会登记自己的），或者在 `<主目录>/runtime/<版本>/` 里的；版本不低于插件的版本，Harness API 版本也要对得上，并且在你的 `runtime.pin` 范围内。`<主目录>` 是 `~/.agents/open-artifacts`（或 `$OPEN_ARTIFACTS_HOME`）。
-2. 一个都没有时，下载插件对应的那个版本的 `@openartifactsai/cli`（压缩包约 26 MB），不是最新版。先用 npm 配置的 registry（豆包工作里是它的镜像 npmmirror），那里还没有这个版本时换 `https://registry.npmjs.org/`；设了 `OPEN_ARTIFACTS_REGISTRY` 或 `settings.json` 的 `runtime.registry` 时只用它。下载不带任何凭据。sha512 和 registry 给的对不上就不装；对得上就解到一个临时文件夹，再改名成 `<主目录>/runtime/<版本>/`。下载中途断了不留半截文件，下一条命令会重新下载。下载进度写在 stderr 上，agent 看得到。
+2. 一个都没有时，下载插件对应的那个版本的 `@openartifactsai/cli`，不是最新版。先用 npm 配置的 registry（豆包工作里是它的镜像 npmmirror），那里还没有这个版本时换 `https://registry.npmjs.org/`；设了 `OPEN_ARTIFACTS_REGISTRY` 或 `settings.json` 的 `runtime.registry` 时只用它。下载不带任何凭据。sha512 和 registry 给的对不上就不装；对得上就解到一个临时文件夹，再改名成 `<主目录>/runtime/<版本>/`。下载中途断了不留半截文件，下一条命令会重新下载。下载进度写在 stderr 上，agent 看得到。
 3. 用同样的参数运行那个运行时的 `scripts/open-artifacts.mjs`，harness 是 `doubao`（`OPEN_ARTIFACTS_HARNESS`，已经设了别的就用它），`OPEN_ARTIFACTS_PLUGIN_DIR` 设为 skill 文件夹，退出码原样传回。豆包工作自己的凭据（名字以 `DOUBAO_` 开头、含 `TOKEN`、`KEY` 或 `SECRET` 的环境变量）会从运行时的环境里去掉，它们的值从来不读。
 
 `open-artifacts runtime update` 在 agent 会话里会被拒绝。启动器只下载插件构建时对应的那个版本，这是你装插件时就选定了的；它从不改 pin。这台电脑关掉了运行时下载（`OPEN_ARTIFACTS_RUNTIME_UPDATE=off`，或机器策略文件里写了 `"runtimeUpdate": "off"`）时，或者你的 pin 把插件的版本和所有更新的版本都排除在外时，它不下载，命令停下并说明要你在自己的终端里做什么：装 Open Artifacts Desktop，或者运行 `npm install -g @openartifactsai/cli@<版本>`，再运行 `open-artifacts daemon restart`；pin 的问题用 `open-artifacts runtime pin --clear`。

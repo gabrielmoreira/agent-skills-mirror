@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `PaulRBerg/agent-skills` — 26 default patterns, 0 followed patterns, 328 file(s) materialized.
+Mirror of `PaulRBerg/agent-skills` — 26 default patterns, 0 followed patterns, 332 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `PaulRBerg/agent-skills` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 328 |
+| Files         | 332 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -313,80 +313,84 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 252 | ✓ | [`skills/retro/agents/openai.yaml`](skills/retro/agents/openai.yaml) |
 | 253 | ✓ | [`skills/retro/SKILL.md`](skills/retro/SKILL.md) |
 | 254 | ✓ | [`skills/seo-overhaul/agents/openai.yaml`](skills/seo-overhaul/agents/openai.yaml) |
-| 255 | ✓ | [`skills/seo-overhaul/references/agent-readiness.md`](skills/seo-overhaul/references/agent-readiness.md) |
-| 256 | ✓ | [`skills/seo-overhaul/references/ai-search.md`](skills/seo-overhaul/references/ai-search.md) |
-| 257 | ✓ | [`skills/seo-overhaul/references/implementation.md`](skills/seo-overhaul/references/implementation.md) |
-| 258 | ✓ | [`skills/seo-overhaul/references/search-engines.md`](skills/seo-overhaul/references/search-engines.md) |
-| 259 | ✓ | [`skills/seo-overhaul/references/structured-data.md`](skills/seo-overhaul/references/structured-data.md) |
-| 260 | ✓ | [`skills/seo-overhaul/scripts/browser-fetch.js`](skills/seo-overhaul/scripts/browser-fetch.js) |
-| 261 | ✓ | [`skills/seo-overhaul/scripts/probe-site.ts`](skills/seo-overhaul/scripts/probe-site.ts) |
-| 262 | ✓ | [`skills/seo-overhaul/SKILL.md`](skills/seo-overhaul/SKILL.md) |
-| 263 | ✓ | [`skills/skill-harmonization/agents/openai.yaml`](skills/skill-harmonization/agents/openai.yaml) |
-| 264 | ✓ | [`skills/skill-harmonization/SKILL.md`](skills/skill-harmonization/SKILL.md) |
-| 265 | ✓ | [`skills/spreadsheets/agents/openai.yaml`](skills/spreadsheets/agents/openai.yaml) |
-| 266 | ✓ | [`skills/spreadsheets/references/recipes.md`](skills/spreadsheets/references/recipes.md) |
-| 267 | ✓ | [`skills/spreadsheets/references/text-table-design.md`](skills/spreadsheets/references/text-table-design.md) |
-| 268 | ✓ | [`skills/spreadsheets/references/xlsx.md`](skills/spreadsheets/references/xlsx.md) |
-| 269 | ✓ | [`skills/spreadsheets/scripts/peek.py`](skills/spreadsheets/scripts/peek.py) |
-| 270 | ✓ | [`skills/spreadsheets/scripts/profile.py`](skills/spreadsheets/scripts/profile.py) |
-| 271 | ✓ | [`skills/spreadsheets/scripts/recalc.py`](skills/spreadsheets/scripts/recalc.py) |
-| 272 | ✓ | [`skills/spreadsheets/SKILL.md`](skills/spreadsheets/SKILL.md) |
-| 273 | ✓ | [`skills/tailwind-css/agents/openai.yaml`](skills/tailwind-css/agents/openai.yaml) |
-| 274 | ✓ | [`skills/tailwind-css/references/coding-preferences.md`](skills/tailwind-css/references/coding-preferences.md) |
-| 275 | ✓ | [`skills/tailwind-css/references/eslint.md`](skills/tailwind-css/references/eslint.md) |
-| 276 | ✓ | [`skills/tailwind-css/references/tailwind-v4-rules.md`](skills/tailwind-css/references/tailwind-v4-rules.md) |
-| 277 | ✓ | [`skills/tailwind-css/references/tailwind-variants.md`](skills/tailwind-css/references/tailwind-variants.md) |
-| 278 | ✓ | [`skills/tailwind-css/references/tw-animate-css.md`](skills/tailwind-css/references/tw-animate-css.md) |
-| 279 | ✓ | [`skills/tailwind-css/SKILL.md`](skills/tailwind-css/SKILL.md) |
-| 280 | ✓ | [`skills/task-handoff/agents/openai.yaml`](skills/task-handoff/agents/openai.yaml) |
-| 281 | ✓ | [`skills/task-handoff/SKILL.md`](skills/task-handoff/SKILL.md) |
-| 282 | ✓ | [`skills/todo-archive/agents/openai.yaml`](skills/todo-archive/agents/openai.yaml) |
-| 283 | ✓ | [`skills/todo-archive/scripts/archive_todo.py`](skills/todo-archive/scripts/archive_todo.py) |
-| 284 | ✓ | [`skills/todo-archive/SKILL.md`](skills/todo-archive/SKILL.md) |
-| 285 | ✓ | [`skills/tool-finder/agents/openai.yaml`](skills/tool-finder/agents/openai.yaml) |
-| 286 | ✓ | [`skills/tool-finder/references/tool-finder.md`](skills/tool-finder/references/tool-finder.md) |
-| 287 | ✓ | [`skills/tool-finder/SKILL.md`](skills/tool-finder/SKILL.md) |
-| 288 | ✓ | [`skills/vitest/agents/openai.yaml`](skills/vitest/agents/openai.yaml) |
-| 289 | ✓ | [`skills/vitest/references/configuration.md`](skills/vitest/references/configuration.md) |
-| 290 | ✓ | [`skills/vitest/references/mocking.md`](skills/vitest/references/mocking.md) |
-| 291 | ✓ | [`skills/vitest/references/testing-patterns.md`](skills/vitest/references/testing-patterns.md) |
-| 292 | ✓ | [`skills/vitest/references/troubleshooting.md`](skills/vitest/references/troubleshooting.md) |
-| 293 | ✓ | [`skills/vitest/SKILL.md`](skills/vitest/SKILL.md) |
-| 294 | ✓ | [`skills/website-bootstrap/agents/openai.yaml`](skills/website-bootstrap/agents/openai.yaml) |
-| 295 | ✓ | [`skills/website-bootstrap/SKILL.md`](skills/website-bootstrap/SKILL.md) |
-| 296 | ✓ | [`skills/wrap-up/agents/openai.yaml`](skills/wrap-up/agents/openai.yaml) |
-| 297 | ✓ | [`skills/wrap-up/SKILL.md`](skills/wrap-up/SKILL.md) |
-| 298 | ✓ | [`skills/writing-editor/agents/openai.yaml`](skills/writing-editor/agents/openai.yaml) |
-| 299 | ✓ | [`skills/writing-editor/SKILL.md`](skills/writing-editor/SKILL.md) |
-| 300 | ✓ | [`skills/yeet/agents/openai.yaml`](skills/yeet/agents/openai.yaml) |
-| 301 | ✓ | [`skills/yeet/references/comment-discussion.md`](skills/yeet/references/comment-discussion.md) |
-| 302 | ✓ | [`skills/yeet/references/comment-issue.md`](skills/yeet/references/comment-issue.md) |
-| 303 | ✓ | [`skills/yeet/references/context.md`](skills/yeet/references/context.md) |
-| 304 | ✓ | [`skills/yeet/references/create-discussion.md`](skills/yeet/references/create-discussion.md) |
-| 305 | ✓ | [`skills/yeet/references/create-issue.md`](skills/yeet/references/create-issue.md) |
-| 306 | ✓ | [`skills/yeet/references/create-pr.md`](skills/yeet/references/create-pr.md) |
-| 307 | ✓ | [`skills/yeet/references/issue-claude-code.md`](skills/yeet/references/issue-claude-code.md) |
-| 308 | ✓ | [`skills/yeet/references/issue-codex-cli.md`](skills/yeet/references/issue-codex-cli.md) |
-| 309 | ✓ | [`skills/yeet/references/issue-sablier.md`](skills/yeet/references/issue-sablier.md) |
-| 310 | ✓ | [`skills/yeet/references/posting.md`](skills/yeet/references/posting.md) |
-| 311 | ✓ | [`skills/yeet/references/update-discussion.md`](skills/yeet/references/update-discussion.md) |
-| 312 | ✓ | [`skills/yeet/references/update-issue.md`](skills/yeet/references/update-issue.md) |
-| 313 | ✓ | [`skills/yeet/references/update-pr.md`](skills/yeet/references/update-pr.md) |
-| 314 | ✓ | [`skills/yeet/references/writing.md`](skills/yeet/references/writing.md) |
-| 315 | ✓ | [`skills/yeet/scripts/get-macos-version.sh`](skills/yeet/scripts/get-macos-version.sh) |
-| 316 | ✓ | [`skills/yeet/scripts/issue-form.py`](skills/yeet/scripts/issue-form.py) |
-| 317 | ✓ | [`skills/yeet/scripts/yeet-context.sh`](skills/yeet/scripts/yeet-context.sh) |
-| 318 | ✓ | [`skills/yeet/SKILL.md`](skills/yeet/SKILL.md) |
-| 319 | ✓ | [`toolkit/AGENTS.md`](toolkit/AGENTS.md) |
-| 320 | ✓ | [`toolkit/apps/coord-dashboard/AGENTS.md`](toolkit/apps/coord-dashboard/AGENTS.md) |
-| 321 | ✓ | [`toolkit/commit/AGENTS.md`](toolkit/commit/AGENTS.md) |
-| 322 | ✓ | [`toolkit/coord/AGENTS.md`](toolkit/coord/AGENTS.md) |
-| 323 | ✓ | [`toolkit/handoff/AGENTS.md`](toolkit/handoff/AGENTS.md) |
-| 324 | ✓ | [`toolkit/notify/AGENTS.md`](toolkit/notify/AGENTS.md) |
-| 325 | ✓ | [`toolkit/skillet/AGENTS.md`](toolkit/skillet/AGENTS.md) |
-| 326 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/alpha/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/alpha/SKILL.md) |
-| 327 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/beta/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/beta/SKILL.md) |
-| 328 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/ignored/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/ignored/SKILL.md) |
+| 255 | ✓ | [`skills/seo-overhaul/examples/audit.ro.json`](skills/seo-overhaul/examples/audit.ro.json) |
+| 256 | ✓ | [`skills/seo-overhaul/references/agent-readiness.md`](skills/seo-overhaul/references/agent-readiness.md) |
+| 257 | ✓ | [`skills/seo-overhaul/references/ai-search.md`](skills/seo-overhaul/references/ai-search.md) |
+| 258 | ✓ | [`skills/seo-overhaul/references/external-reports.md`](skills/seo-overhaul/references/external-reports.md) |
+| 259 | ✓ | [`skills/seo-overhaul/references/implementation.md`](skills/seo-overhaul/references/implementation.md) |
+| 260 | ✓ | [`skills/seo-overhaul/references/search-engines.md`](skills/seo-overhaul/references/search-engines.md) |
+| 261 | ✓ | [`skills/seo-overhaul/references/structured-data.md`](skills/seo-overhaul/references/structured-data.md) |
+| 262 | ✓ | [`skills/seo-overhaul/scripts/browser-fetch.js`](skills/seo-overhaul/scripts/browser-fetch.js) |
+| 263 | ✓ | [`skills/seo-overhaul/scripts/probe-site.ts`](skills/seo-overhaul/scripts/probe-site.ts) |
+| 264 | ✓ | [`skills/seo-overhaul/scripts/report_pdf.py`](skills/seo-overhaul/scripts/report_pdf.py) |
+| 265 | ✓ | [`skills/seo-overhaul/scripts/report.py`](skills/seo-overhaul/scripts/report.py) |
+| 266 | ✓ | [`skills/seo-overhaul/SKILL.md`](skills/seo-overhaul/SKILL.md) |
+| 267 | ✓ | [`skills/skill-harmonization/agents/openai.yaml`](skills/skill-harmonization/agents/openai.yaml) |
+| 268 | ✓ | [`skills/skill-harmonization/SKILL.md`](skills/skill-harmonization/SKILL.md) |
+| 269 | ✓ | [`skills/spreadsheets/agents/openai.yaml`](skills/spreadsheets/agents/openai.yaml) |
+| 270 | ✓ | [`skills/spreadsheets/references/recipes.md`](skills/spreadsheets/references/recipes.md) |
+| 271 | ✓ | [`skills/spreadsheets/references/text-table-design.md`](skills/spreadsheets/references/text-table-design.md) |
+| 272 | ✓ | [`skills/spreadsheets/references/xlsx.md`](skills/spreadsheets/references/xlsx.md) |
+| 273 | ✓ | [`skills/spreadsheets/scripts/peek.py`](skills/spreadsheets/scripts/peek.py) |
+| 274 | ✓ | [`skills/spreadsheets/scripts/profile.py`](skills/spreadsheets/scripts/profile.py) |
+| 275 | ✓ | [`skills/spreadsheets/scripts/recalc.py`](skills/spreadsheets/scripts/recalc.py) |
+| 276 | ✓ | [`skills/spreadsheets/SKILL.md`](skills/spreadsheets/SKILL.md) |
+| 277 | ✓ | [`skills/tailwind-css/agents/openai.yaml`](skills/tailwind-css/agents/openai.yaml) |
+| 278 | ✓ | [`skills/tailwind-css/references/coding-preferences.md`](skills/tailwind-css/references/coding-preferences.md) |
+| 279 | ✓ | [`skills/tailwind-css/references/eslint.md`](skills/tailwind-css/references/eslint.md) |
+| 280 | ✓ | [`skills/tailwind-css/references/tailwind-v4-rules.md`](skills/tailwind-css/references/tailwind-v4-rules.md) |
+| 281 | ✓ | [`skills/tailwind-css/references/tailwind-variants.md`](skills/tailwind-css/references/tailwind-variants.md) |
+| 282 | ✓ | [`skills/tailwind-css/references/tw-animate-css.md`](skills/tailwind-css/references/tw-animate-css.md) |
+| 283 | ✓ | [`skills/tailwind-css/SKILL.md`](skills/tailwind-css/SKILL.md) |
+| 284 | ✓ | [`skills/task-handoff/agents/openai.yaml`](skills/task-handoff/agents/openai.yaml) |
+| 285 | ✓ | [`skills/task-handoff/SKILL.md`](skills/task-handoff/SKILL.md) |
+| 286 | ✓ | [`skills/todo-archive/agents/openai.yaml`](skills/todo-archive/agents/openai.yaml) |
+| 287 | ✓ | [`skills/todo-archive/scripts/archive_todo.py`](skills/todo-archive/scripts/archive_todo.py) |
+| 288 | ✓ | [`skills/todo-archive/SKILL.md`](skills/todo-archive/SKILL.md) |
+| 289 | ✓ | [`skills/tool-finder/agents/openai.yaml`](skills/tool-finder/agents/openai.yaml) |
+| 290 | ✓ | [`skills/tool-finder/references/tool-finder.md`](skills/tool-finder/references/tool-finder.md) |
+| 291 | ✓ | [`skills/tool-finder/SKILL.md`](skills/tool-finder/SKILL.md) |
+| 292 | ✓ | [`skills/vitest/agents/openai.yaml`](skills/vitest/agents/openai.yaml) |
+| 293 | ✓ | [`skills/vitest/references/configuration.md`](skills/vitest/references/configuration.md) |
+| 294 | ✓ | [`skills/vitest/references/mocking.md`](skills/vitest/references/mocking.md) |
+| 295 | ✓ | [`skills/vitest/references/testing-patterns.md`](skills/vitest/references/testing-patterns.md) |
+| 296 | ✓ | [`skills/vitest/references/troubleshooting.md`](skills/vitest/references/troubleshooting.md) |
+| 297 | ✓ | [`skills/vitest/SKILL.md`](skills/vitest/SKILL.md) |
+| 298 | ✓ | [`skills/website-bootstrap/agents/openai.yaml`](skills/website-bootstrap/agents/openai.yaml) |
+| 299 | ✓ | [`skills/website-bootstrap/SKILL.md`](skills/website-bootstrap/SKILL.md) |
+| 300 | ✓ | [`skills/wrap-up/agents/openai.yaml`](skills/wrap-up/agents/openai.yaml) |
+| 301 | ✓ | [`skills/wrap-up/SKILL.md`](skills/wrap-up/SKILL.md) |
+| 302 | ✓ | [`skills/writing-editor/agents/openai.yaml`](skills/writing-editor/agents/openai.yaml) |
+| 303 | ✓ | [`skills/writing-editor/SKILL.md`](skills/writing-editor/SKILL.md) |
+| 304 | ✓ | [`skills/yeet/agents/openai.yaml`](skills/yeet/agents/openai.yaml) |
+| 305 | ✓ | [`skills/yeet/references/comment-discussion.md`](skills/yeet/references/comment-discussion.md) |
+| 306 | ✓ | [`skills/yeet/references/comment-issue.md`](skills/yeet/references/comment-issue.md) |
+| 307 | ✓ | [`skills/yeet/references/context.md`](skills/yeet/references/context.md) |
+| 308 | ✓ | [`skills/yeet/references/create-discussion.md`](skills/yeet/references/create-discussion.md) |
+| 309 | ✓ | [`skills/yeet/references/create-issue.md`](skills/yeet/references/create-issue.md) |
+| 310 | ✓ | [`skills/yeet/references/create-pr.md`](skills/yeet/references/create-pr.md) |
+| 311 | ✓ | [`skills/yeet/references/issue-claude-code.md`](skills/yeet/references/issue-claude-code.md) |
+| 312 | ✓ | [`skills/yeet/references/issue-codex-cli.md`](skills/yeet/references/issue-codex-cli.md) |
+| 313 | ✓ | [`skills/yeet/references/issue-sablier.md`](skills/yeet/references/issue-sablier.md) |
+| 314 | ✓ | [`skills/yeet/references/posting.md`](skills/yeet/references/posting.md) |
+| 315 | ✓ | [`skills/yeet/references/update-discussion.md`](skills/yeet/references/update-discussion.md) |
+| 316 | ✓ | [`skills/yeet/references/update-issue.md`](skills/yeet/references/update-issue.md) |
+| 317 | ✓ | [`skills/yeet/references/update-pr.md`](skills/yeet/references/update-pr.md) |
+| 318 | ✓ | [`skills/yeet/references/writing.md`](skills/yeet/references/writing.md) |
+| 319 | ✓ | [`skills/yeet/scripts/get-macos-version.sh`](skills/yeet/scripts/get-macos-version.sh) |
+| 320 | ✓ | [`skills/yeet/scripts/issue-form.py`](skills/yeet/scripts/issue-form.py) |
+| 321 | ✓ | [`skills/yeet/scripts/yeet-context.sh`](skills/yeet/scripts/yeet-context.sh) |
+| 322 | ✓ | [`skills/yeet/SKILL.md`](skills/yeet/SKILL.md) |
+| 323 | ✓ | [`toolkit/AGENTS.md`](toolkit/AGENTS.md) |
+| 324 | ✓ | [`toolkit/apps/coord-dashboard/AGENTS.md`](toolkit/apps/coord-dashboard/AGENTS.md) |
+| 325 | ✓ | [`toolkit/commit/AGENTS.md`](toolkit/commit/AGENTS.md) |
+| 326 | ✓ | [`toolkit/coord/AGENTS.md`](toolkit/coord/AGENTS.md) |
+| 327 | ✓ | [`toolkit/handoff/AGENTS.md`](toolkit/handoff/AGENTS.md) |
+| 328 | ✓ | [`toolkit/notify/AGENTS.md`](toolkit/notify/AGENTS.md) |
+| 329 | ✓ | [`toolkit/skillet/AGENTS.md`](toolkit/skillet/AGENTS.md) |
+| 330 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/alpha/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/alpha/SKILL.md) |
+| 331 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/beta/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/beta/SKILL.md) |
+| 332 | ✓ | [`toolkit/skillet/tests/fixtures/map/catalog/skills/ignored/SKILL.md`](toolkit/skillet/tests/fixtures/map/catalog/skills/ignored/SKILL.md) |
 
 ---
 

@@ -5,8 +5,9 @@
 For Doubao Work (豆包工作, ByteDance's desktop agent app), in tasks that run on your own computer (「本地电脑」, Local
 computer). Slide decks, design canvases, whiteboards, spreadsheets, data dashboards, docs, animated films and design
 systems as folders of files that open in one local page where you view, edit, comment and export. Nothing else to
-install: Doubao Work's own Node.js runs it, and the first use downloads the Open Artifacts runtime (about 26 MB, 75 MB
-unpacked).
+install. Doubao Work uses its own Node.js. Upload `open-artifacts-doubao.zip` directly. The small ZIP (about 63 KiB
+in 0.30.0) contains the skill and launcher. If no compatible runtime is installed, the launcher downloads it on
+first use (39.3 MB in 0.30.0, 112.9 MB unpacked).
 
 ## Install
 
@@ -126,7 +127,7 @@ The launcher:
 1. Picks the highest runtime on this computer, registered in `<home>/runtimes.json` (Open Artifacts Desktop and other
    apps register theirs) or in `<home>/runtime/<version>/`, whose version is at least the plugin's and whose Harness
    API versions fit, within your `runtime.pin`. `<home>` is `~/.agents/open-artifacts` (or `$OPEN_ARTIFACTS_HOME`).
-2. When there is none, downloads exactly the plugin's version of `@openartifactsai/cli` (a tarball of about 26 MB),
+2. When there is none, downloads exactly the plugin's version of `@openartifactsai/cli`,
    never the latest. It asks the registry npm is set to first (in Doubao Work, its mirror, npmmirror), and
    `https://registry.npmjs.org/` when that one lacks the version; `OPEN_ARTIFACTS_REGISTRY`, or `runtime.registry` in `settings.json`, names the only one to
    use. The download carries no credentials. It is refused unless its sha512 matches the registry's, unpacked into a

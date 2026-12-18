@@ -48,7 +48,7 @@ All configuration options can be set via environment variables using the `MARMOT
 | `server.request_body_timeout`    | Seconds a request body may take to arrive                                           | `60`      |
 | `server.ingest_body_timeout`     | Seconds an ingestion run's batch may take to arrive                                 | `600`     |
 
-Marmot answers a request whose body is over its limit with `413 Request Entity Too Large` before reading the rest of it. An ingestion run sends every asset it discovered in one request, so its batch has the larger `server.max_ingest_body_bytes`. Raise that if a run with a very large catalog is refused, and keep any reverse proxy in front of Marmot at least as generous on that path. Setting either to `0` uses its default, and there is no setting that removes the limit.
+Marmot answers a request whose body is over its limit with `413 Request Entity Too Large` before reading the rest of it. An ingestion run sends every asset it discovered in one request, so its batch has the larger `server.max_ingest_body_bytes`. Raise that if a run with a large catalog is refused, and keep any reverse proxy in front of Marmot at least as generous on that path. Setting either to `0` uses its default, and there is no setting that removes the limit.
 
 A request whose body has not fully arrived within `server.request_body_timeout` seconds, or `server.ingest_body_timeout` for an ingestion run's batch, is answered with `408 Request Timeout`. The time runs from when Marmot has the request's headers until the handler has read the whole body, so a request that takes long to process is not cut off once its body has been read. If runs from a slow network are refused, raise `server.ingest_body_timeout`. Setting either to `0` uses its default, and there is no setting that turns the timeout off.
 
@@ -108,7 +108,7 @@ Set the format to `console` for readable output while you develop.
 | `auth.anonymous.role`              | Role assigned to anonymous users                                             | `user`  |
 | `auth.dcr.allowed_redirect_hosts`  | Hosts allowed in https redirect URIs for dynamically registered OAuth clients; empty keeps registration loopback-only | -       |
 
-See [anonymous access](./anonymous-access.md) for anonymous browsing and [MCP authentication](../MCP/index.md#hosted-clients) for allowing hosted MCP clients such as claude.ai to sign in with OAuth.
+See [anonymous access](./anonymous-access.md) for anonymous browsing and [allow a hosted client](../MCP/connect-a-client.md#allow-a-hosted-client) for allowing hosted MCP clients such as claude.ai to sign in with OAuth.
 
 ### Single sign-on providers
 
@@ -145,7 +145,6 @@ The optional Elasticsearch backend is configured under `search.elasticsearch`. S
 | `metrics.pprof.enabled`                 | Serve Go pprof profiles at `/debug/pprof/` on the metrics port      | `false`                          |
 | `metrics.pprof.mutex_profile_fraction`  | Sample one in this many mutex contention events while pprof is on   | `10`                             |
 | `metrics.pprof.block_profile_rate`      | Sample one blocking event per this many nanoseconds while pprof is on | `10000`                        |
-| `metrics.owner_metadata_fields`         | Metadata fields used to attribute asset ownership in catalog metrics | `owner, ownedBy, owningTeam`     |
 | `metrics.schemas.excluded_asset_types`  | Asset types excluded from schema coverage metrics                   | `Service`                        |
 | `metrics.schemas.excluded_providers`    | Providers excluded from schema coverage metrics                     | -                                |
 
@@ -204,6 +203,8 @@ See [serve queries from your network](./serving-plugins.md).
 | `rate_limit.enabled` | Enable in-memory API rate limiting  | `false` |
 
 Limits are counted per caller and per route. A signed-in member, service account or other credential is counted by its identity, and a request without credentials by its client IP address, so a new connection does not start a fresh allowance. A route counts once whatever its trailing slash or path parameters, so `/invites/<token>` is one route for every token. Behind a reverse proxy every request without credentials shares the proxy's address.
+
+Signing in with a password and confirming your password for a sensitive action are limited to 10 attempts a minute per caller even when `rate_limit.enabled` is `false`.
 
 ## Banner
 

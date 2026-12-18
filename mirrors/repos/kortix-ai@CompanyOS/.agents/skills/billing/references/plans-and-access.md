@@ -181,6 +181,19 @@ runs and new workspaces stay on Free.
   the trial's own 500 credits apart from it. A retry from any page or locale reuses the account's open trial
   Checkout (Stripe expires an open one after 24 h), so a second tab or a
   retry after a cancel never opens a second subscription.
+- Left without a card (2026-12-17): each time the trial Checkout opens,
+  `startSignupTrial` writes `last_checkout_at` on the account's row in
+  `kortix.signup_trial_reminders`. The leader job `signup-trial-reminders`
+  (every 5 min, only where billing and the trial are on) emails reminder 1
+  an hour after the last Checkout and reminder 2 a day after reminder 1,
+  then never again; a Checkout older than 3 days gets nothing. Each send
+  re-checks eligibility: a person who can no longer start the trial is
+  closed (`closed_reason = 'ineligible'`), not emailed. The card's
+  activation webhook closes the row (`'card'`) and puts `reminders_sent` on
+  `subscription_activated`. The email's button opens
+  `/workspaces/<id>?signup_trial_resume=<account>&trial_reminder=<step>`,
+  which goes straight back to the Checkout (`SignupTrialReturnWatcher`).
+  There is no reminder before the first charge (decision 2026-12-17).
 - While it trials (`status: trialing`, the marker set): the plan is
   `credits` (managed models), and the activation grant is the trial's own
   500 credits, not the plan's (`allowanceForSubscription`). The grant is a

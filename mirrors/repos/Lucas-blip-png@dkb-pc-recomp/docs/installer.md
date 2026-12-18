@@ -157,8 +157,9 @@ Changed input, generator, required patch table, runtime, dependencies or transla
 corresponding steps. `--temp` selects a workspace base, separate from the destination and sources. Re-running setup
 preserves `profile/`.
 
-A finished Bananza install keeps its generated C and objects in the work folder so a later run does not lift or compile
-again. `python -m installer --dest "<install folder>" --clean` (add `--temp` if setup used it) deletes that folder, only
+A finished Bananza install keeps its generated C and objects in the work folder (about 1.2 GB), so a later run or
+update lifts and compiles only what changed. Without `--temp` the work folder is `.dkb-setup` beside the install folder
+on every system, never inside the release folder, which the launcher replaces at each update. `python -m installer --dest "<install folder>" --clean` (add `--temp` if setup used it) deletes that folder, only
 when its owner file says it belongs to that destination, and prints its path and the freed size; it exits 1 when there
 is nothing to delete or the folder is not ours. The install folder is never touched. The finish screen shows the same
 folder and size with a Delete build files button.
@@ -211,6 +212,11 @@ What the player does:
    picks the `.nup` or the ExeFS and RomFS folders, as with the zip, and the setup builds the game.
 4. From then on the launcher opens on its home screen: Play (starts `dkb.exe` from the install folder and closes the
    launcher), Open folder, Install or rebuild (the form), and the release check.
+   Settings (Bananza) edits the common `dkb.ini` keys of the install folder (window mode, resolutions, upscaler, aspect,
+   frame rate limit, volume, rumble, trigger threshold) before the game starts: it shows the current value of each,
+   writes only the keys the player changed, and has a button that opens `dkb.ini` for the rest. It is off while a setup
+   or an update runs. The setup form has an optional "DLC folder" row (an extracted add-on content folder, passed as
+   `--dlc`).
 
 Everything the launcher keeps is in `DKB-Recomp` beside it (`installer/update.py` describes each file):
 
@@ -235,7 +241,11 @@ offered, unless the window was started with `--allow-downgrade`); or GitHub coul
 works). A release made before the launcher (no `dkb-release.txt`) is offered with its page only. Versions compare by
 their numbers (0.10.0 is newer than 0.9.9, the commit after `+` does not count); pre-releases and drafts are never
 offered. The tick box under it turns the check at start off (`launcher.json` `"check_updates": false`); Check now still
-asks once. `--no-update-check` and `DKB_NO_UPDATE_CHECK=1` turn it off as well.
+asks once. While the window stays open with the tick box on, it asks again 6 hours after each answer (15 minutes after one that
+failed), never during an update. When a check finds an installable newer release, the window asks once per start, from
+the home screen only: Update now (the same as the Update button), Later (the home screen keeps its Update button and the
+next start asks again) or Skip this version (`launcher.json` `"skip_tag"`; a later release asks again, and the Update
+button stays). `--no-update-check` and `DKB_NO_UPDATE_CHECK=1` turn it off as well.
 
 **The update**, on one click:
 
@@ -263,7 +273,11 @@ asks once. `--no-update-check` and `DKB_NO_UPDATE_CHECK=1` turn it off as well.
    left behind.
 6. It runs the setup on the recorded install folder (`--dest` only, as a resume). The step keys decide what runs
    again: a release that changes the runtime recompiles, one that changes the lifter relifts, one that changes nothing
-   game-derived skips the build. For 3.2.0 the generated code and objects in the shared `temp/` are reused. If the
+   game-derived skips the build. The generated code and objects in the work folder are reused: the lifter rewrites
+   only the chunks that changed, and `build_game.py --stage-runtime` compiles from a copy of the runtime that changes
+   only where its files do, so a release that changes a few runtime files recompiles those and relinks. On the test
+   machine (6 jobs) an update that changed one runtime file took 58 s, where the same update from 0.7.1 took 682 s,
+   487 of them compiling. If the
    recorded dump is unavailable, setup verifies and reuses the installed ExeFS and packed RomFS. Saves (`profile/`)
    and the `dkb.ini` settings are kept, as on every setup run.
 
@@ -383,7 +397,8 @@ keeps `profile/`. Saves carry over both ways: 1.4.3 converts a 1.2.1 save on loa
    writes the translations it makes in play as loose files; running the tool again with the game closed folds those in.
    The patches are written twice: `romfs-patches` and `romfs-patches-xbox` (`--xbox-prompts`, the A/B and X/Y prompts
    swapped for `pad_layout = xbox_prompts`).
-6. **Clean up** the temp folder (generated C and objects, about 1.3 GB).
+6. **Clean up** the temp folder's step files (the data stage, the translator's build); the generated C and objects
+   stay for the next update (about 1.2 GB; `--clean` deletes them).
 
 A cancelled or failed setup resumes from the last finished step (`totk-install.json`).
 
@@ -478,7 +493,10 @@ The flow: unzip (the executable bit is kept), run `./setup.sh --check` to list w
 Opus, libvpx, zstd, Vulkan headers, spirv-tools, .NET 10 SDK, uv, Git; Linux 6.7 or later, or macOS 14.4 or later on
 arm64) with the apt, dnf, pacman or brew command that installs it, then `./setup.sh --exefs DIR --romfs DIR --dest DIR`.
 Without `--check` the script creates `.venv` with uv (Python 3.12), installs `tools/requirements-installer.txt` and runs
-`python -m installer --game bananza` with the same arguments. It never uses sudo. The CI jobs run `--check` and
+`python -m installer --game bananza` with the same arguments. It never uses sudo. On Linux x86-64, when only uv and/or the .NET 10 SDK are missing (a Steam Deck on SteamOS, whose
+system is read-only), the script downloads pinned copies into `build/tools` of the package folder, checks them against
+the SHA-256 (uv) and SHA-512 (.NET) their publishers list, puts them first on `PATH`, and continues; `--fetch-tools`
+does only that, and `--check` never downloads. The CI jobs run `--check` and
 `python -m installer --help` inside the assembled folder; they never see game files. The folder has no `python/`, so the
 installer runs in its repository mode: system clang, ninja and libraries, temp folder `build/install-temp`. Status: on
 Linux the build from source is verified on AMD and NVIDIA; macOS boots to the mode select without the destructible
@@ -529,7 +547,7 @@ bin/                  dkb_xlate, hactool, ninja, libSDL3.so.0; Bananza: spirv-as
   message on an older system.
 - The setup's temp folder (`--temp` changes it) is `.setup-temp` inside the install folder for TotK. For Bananza it is
   `.dkb-setup` inside the install folder (AppImage, #402; a `--temp` inside the install folder is still refused), or
-  `build/install-temp` in a source package. The AppImage is mounted
+  `.dkb-setup` beside it otherwise, the source package included. The AppImage is mounted
   read-only, and a Steam Deck's `/home` is often too full for the generated C while the game goes to the SD card.
 - The game keeps Mesa's shader cache in `mesa-cache` beside `dkb` unless `MESA_SHADER_CACHE_DIR` is set, for the
   same reason: RADV fills its default folder in `~/.cache` up to 1 GB. The game raises that cap to 10 GiB

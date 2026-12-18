@@ -73,4 +73,5 @@ npm、插件 ZIP 和完整 ZIP 共用 `scripts/distribution.ts` 的文件清单�
 
 使用项目自身的确定性检查，按变化运行相应类型检查、单测与真实环境验收。区分本地通过、CI 通过、目标机安装、宿主加载、模型创作和人工视觉验收，不将一种证据替代另一种。
 
+- Draft PRs scan tracked source. When you [mark a PR ready for review](../CONTRIBUTING.md#follow-through-on-review), CI selects checks from the entire PR diff, including changes from earlier pushes.
 - [Generation options](generation-options.md): shared model-specific controls, parameter types and resizable asset panes.

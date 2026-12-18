@@ -31,10 +31,10 @@ claude plugin install open-artifacts@open-artifacts
 In a session, `/plugin marketplace add openartifactsai/open-artifacts-claude-code` and
 `/plugin install open-artifacts@open-artifacts` do the same.
 
-Without network access to GitHub, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without network access to GitHub, download `open-artifacts-claude-code.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and add that folder instead:
-`claude plugin marketplace add "/path/to/open-artifacts-plugins"`. To try the plugin in one session, run
-`claude --plugin-dir "/path/to/open-artifacts-plugins/claude-code"`.
+`claude plugin marketplace add "/path/to/open-artifacts-claude-code"`. To try the plugin in one session, run
+`claude --plugin-dir "/path/to/open-artifacts-claude-code/claude-code"`.
 
 ## Claude Desktop
 
@@ -77,9 +77,16 @@ claude plugin update open-artifacts@open-artifacts
 Then restart Claude Code, or run `/reload-plugins`. To have Claude Code fetch new releases by itself when it starts,
 turn on auto-update for the `open-artifacts` marketplace under `/plugin` → Marketplaces.
 
-If you installed from the extracted ZIP or from a checkout's `dist/plugins`, run the `marketplace add` command of
-[Install](#install) once: the marketplace keeps its name, `open-artifacts`, and the installed plugin then updates
-from the repository. To stay on the ZIP, replace the extracted folder at the same path with the one from the new ZIP
+If you installed from the extracted ZIP or from a checkout's `dist/plugins`, remove that marketplace, then follow
+[Install](#install) to switch to the repository. Claude Code 2.1.337 refuses to add the repository while the name
+`open-artifacts` belongs to a folder. Removing the marketplace also uninstalls the plugin and deletes its saved options;
+your artifacts stay.
+
+```bash
+claude plugin marketplace remove open-artifacts
+```
+
+To stay on the ZIP, replace the extracted folder at the same path with the one from the new ZIP
 and run `/reload-plugins`.
 
 ## Switching from `open-artifact`

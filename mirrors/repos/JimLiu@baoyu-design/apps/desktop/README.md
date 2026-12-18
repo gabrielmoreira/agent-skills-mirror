@@ -140,14 +140,23 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   reads `daemon.json` every 1.5 s meanwhile, so when another app starts it again the panel says so and offers to
   connect. `doctor` and the runtime commands run with the app's own executable as Node (`ELECTRON_RUN_AS_NODE=1`)
   and the carried runtime's entry; no `node` needs to be installed.
-- **Runtime updates**: the shared update panel at the top of the library (`PageUpdates`): Update and Later, then
+- **Updates**: one update for the app and the service. The app carries the runtime of its own version, and the kit
+  replaces a running older daemon with it on connect, so where the app updates itself (a released build for macOS on
+  Apple silicon) its own update is the only offer: the button beside Settings in the sidebar, a dot on the version
+  beside the library's title, and Update in the changelog (`PageUpdates.quiet`: no panel over the cards). The service
+  panel then says "Updated together with the app" and has no Check. When the service was updated first (the command
+  line, a plugin or another app), the app follows (`AppUpdates.follow`): while automatic checks are on it downloads its
+  own release of that version, automatic downloads on or not, and installs it at Restart or on quit. A download the
+  person cancelled is not started again this way.
+- **Runtime updates where the app has no updates of its own** (Windows, Linux, Intel Macs, development and ad hoc
+  builds): the shared update panel at the top of the library (`PageUpdates`): Update and Later, then
   "It takes effect when the service restarts" with Restart now, which asks in the service panel as its Restart does.
   The service panel and Settings → Service & updates show the version running, the last check, a newer one and Check (the command line's
   `runtime status --json --check`). Nothing is offered or checked when updates are off for the computer or the
   person set `bundled`.
 - **Release notes**: the library shows the version of the runtime that runs beside its title (a dot while a newer one
-  is offered; a click opens the changelog), "What's new" once after it changed, and what an offered runtime brings in
-  its offer. The notes are the repository's `CHANGELOG.md`, copied into the app by the build (`out/CHANGELOG.md`,
+  is offered, a quiet grey one after it changed until the changelog was opened; a click opens the changelog), and what
+  an offered version brings in its offer. No panel announces a new version's notes. The notes are the repository's `CHANGELOG.md`, copied into the app by the build (`out/CHANGELOG.md`,
   read by `src/changelog.ts` over `desktop.changelog(upcoming)`); a runtime newer than that copy, and an offered one,
   are asked for at the repository's release tag (jsDelivr, then GitHub). `OPEN_ARTIFACTS_RELEASE_NOTES=off` asks the
   web for none, and a URL with `{version}` in it asks there instead.
@@ -163,9 +172,12 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     (the app started with the `open-artifacts://artifact/<id>` link when it is not running; that start has unit tests
     only, no run on a real machine).
   - **Models**, **Access & limits**, **Usage**, **Types**: the view's own sections, through `library.settings` (below).
-  - **Service & updates**: the service's state and its panel; the runtime, Check, and the "check for updates"
-    switch (on is `prompt`, off is `bundled`, written by the person-only `runtime policy`; shown read-only under
-    `auto` or the computer's switch); the app's own updates. Check for App Updates opens this section.
+  - **Service & updates**: the service's state and its panel; the updates. Where the app updates itself they are one
+    group: the version and Check, the automatic check and download, and "Offer updates in other apps" (the runtime
+    policy, which other apps' pages follow). Elsewhere the runtime has its group (Check and the "check for updates"
+    switch) and the app says why it has no updates. The policy's switch on is `prompt`, off is `bundled`, written by the
+    person-only `runtime policy`; it is read-only under `auto` or the computer's switch. Check for Updates… opens this
+    section.
   - **Advanced**: the profile folder with Show in Finder, the versions.
 - **Menu bar** (`src/menu.ts`, built again when the language, the types or the tab in front change): the app menu
   (About, Settings… `⌘,`, Services, Hide, Quit); File (New ▸ each type in the new dialog's two groups, New… `⌘N`,
@@ -189,7 +201,7 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   Artifacts (Electron's about panel, given the name, version and icon); Window has Minimize and Previous and Next Tab
   `Ctrl+Shift+Tab` `Ctrl+Tab`. Redo is `Ctrl+Y` (`Ctrl+Shift+Z` on Linux), paste as plain text `Ctrl+Shift+V`, full
   screen `F11`, the sidebar `Ctrl+Shift+S`. Not there: Install as App… (anywhere: menu bar, card, row and tab menus)
-  and Check for App Updates (app updates are macOS-only; Settings → Service & updates says so and leaves out the
+  and Check for Updates… (app updates are macOS-only; Settings → Service & updates says so and leaves out the
   automatic check and download switches). The words follow the system (`PLATFORM_WORDS` in `renderer/src/words.ts`):
   Show in File Explorer / 在文件资源管理器中显示 where macOS says the Finder, This PC where it says This Mac, and the
   Windows menus' own Chinese words (复制, 查看, 粘贴为纯文本). Scroll bars are thin and in the look's colours, and the
@@ -427,6 +439,8 @@ timers. Only in test
 mode: `--locale en|zh` and `--theme light|dark` set the language and the look, before the settings, and
 `--thumbnails` takes thumbnails although the window is never shown, and `--offline` refuses every request a page of
 the app makes past this computer (the window's, the views', the thumbnails'), logged as `offline: blocked …`.
+`--app-update <x.y.z>` stands in for a newer release of the app: the offer, its download and "ready" run in the app
+with nothing asked of the web, downloaded or installed.
 
 ## Artifacts installed as apps
 
@@ -602,10 +616,13 @@ npm test         # builds, then runs test/*.test.ts one file at a time
 - `update.test.ts`: runtime updates against a fake registry on `127.0.0.1` serving a newer runtime that runs:
   Check, the offer, Update and Restart now (asked first; the daemon then runs the newer one), a failed check, the
   "check for updates" switch (`bundled` and back), and updates off for the computer (nothing offered, no buttons).
+- `one-update.test.ts`: one update for the app and the service, with a stand-in release (`--app-update`): a new
+  version's notes as a dot on the version and no panel, the app's update as the only offer (sidebar, dot, changelog),
+  the one Updates group in Settings, and the app following a service that was updated first.
 - `settings-view.test.ts`: the settings view in the Library tab: the sections' order, names and icons, the sidebar's
   current row, the success and warning colors in both looks, the page's Artifacts and Settings tabs, Search and the
   Library row; Settings,
-  `⌘,` and Check for App Updates bringing the Library tab forward with an artifact in front; the app's updates and
+  `⌘,` and Check for Updates… bringing the Library tab forward with an artifact in front; the app's updates and
   the service line (its panel over the view, the section kept); `library.settings` against the real daemon (the
   view's routes answer, `runtime.update` and other names refused) and the shared sections drawn; the look at once,
   a changed language with Reopen (only logged), the folder for new artifacts and the names made in it, Show in Finder

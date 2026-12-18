@@ -1,6 +1,6 @@
-# Screenshot-first UI rebuild prompt
+# Claude Code UI redesign from screenshots
 
-UI hierarchy and density problems: every page screenshotted, then rebuilt on only a spacing scale, type scale and up to 5 colors.
+For crowded pages, Claude Code flags the five biggest layout problems and rebuilds each page with consistent spacing and type.
 
 ## Steps
 

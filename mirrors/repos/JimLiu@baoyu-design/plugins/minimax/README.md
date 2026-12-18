@@ -48,7 +48,7 @@ replaced only after you agree: Desktop asks, and the command needs `--replace`.
 
 There is no plugin repository for MiniMax Code: a plugin imported from GitHub in MiniMax Code is a copy of one commit
 that it never updates, and the plugin marketplaces a person can add are a beta feature, off by default. By hand,
-download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+download `open-artifacts-minimax.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it and copy its `minimax/` folder to `~/.minimax/plugins/open-artifacts`. Keep that folder name: `agents`
 looks for the plugin there, and under another name a later `agents install` would add a second Open Artifacts, which
 MiniMax Code would not load. From a source checkout, `node scripts/build-plugins.mjs` writes `dist/plugins/minimax/`:

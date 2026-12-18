@@ -15,6 +15,44 @@ A single multi-target [Dockerfile](Dockerfile) (`node:26.11.1-bookworm-slim`, ma
 
 Both `api` and `worker-render` bake the exact same `/app/fonts/` catalog (bundled Studio/template fonts and Noto Core/CJK/Color Emoji) so preview typography matches headless Chromium exports without placing browser or media binaries on `api`.
 
+### Temporary storage
+
+Give each pod a private writable temporary directory. The API image applies
+[the pinned font patch](../scripts/patch-api-font-cache.mjs) at build time.
+Preview requests reuse Redis stylesheets and a per-process segmented WOFF2 LRU
+(128 MiB, 4,096 entries). Frequently reused subsets can occupy up to 75% of
+each limit. Recheck the patch when upgrading Hyperframes. If enabling the
+optional Prism game catalog, set `PRISM_GAME_CACHE_DIR` to a dedicated volume
+with room for its 2.5 GiB retention budget and concurrent staging.
+
+Legacy Linux exports **observe scratch usage by default**. The worker subtracts
+shared `/tmp/hf-font-cache` usage from `RENDER_SCRATCH_LIMIT_BYTES` (9.25 GiB by
+default) and divides the remainder by render concurrency. It checks cumulative
+selected input bytes before each hydration batch and samples allocated bytes
+during hydration and rendering, waiting two seconds between scans. The first
+overrun per job logs a warning with the job ID, phase, bytes and threshold and
+increments `openmotion_render_scratch_would_exceed_total` on the render worker.
+The job continues normally. Observation alone cannot prevent a volume eviction.
+
+`RENDER_SCRATCH_ENFORCE` defaults to `false`, including for blank values.
+Setting the byte threshold alone leaves observation enabled. **Enabling
+enforcement requires separate approval** because a job may fit in the volume
+despite crossing the threshold. With `RENDER_SCRATCH_ENFORCE=true`, the worker
+rejects an over-budget hydration batch or immediately kills the running export
+process group and fails the job with `EXPORT_SCRATCH_LIMIT`. Allow headroom for
+bursts, scan time and other files.
+
+Kubernetes media workers remove abandoned job directories before consuming jobs.
+
+API and workers sample `openmotion_tmp_used_bytes` every 15 seconds. They log
+the first sample, changes of at least 4 MiB since the last log and a heartbeat
+after five minutes without a log. Set
+`TMP_METRICS_PORT` to a separate, network-restricted port to opt into
+Prometheus scraping at `GET /metrics` on each pod. The listener binds all IPv4
+interfaces without authentication. Keep it off public ingress. Missing or stale
+samples return 503. Compare allocated bytes with the configured volume size,
+alert on missing samples separately, and allow for files deleted between scans.
+
 ## Local Docker Compose Quick Start (`AUTH_MODE=dev`)
 
 ### Prerequisites

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `trycua/cua` — 26 default patterns, 6 followed patterns, 100 file(s) materialized.
+Mirror of `trycua/cua` — 26 default patterns, 4 followed patterns, 84 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `trycua/cua` — 26 default patterns, 6 followed patterns, 100 file(s)
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 100 |
+| Followed pats | 4 |
+| Files         | 84 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,12 +51,10 @@ Mirror of `trycua/cua` — 26 default patterns, 6 followed patterns, 100 file(s)
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `docs/rfcs/README.md`
+- `.github/CONTRIBUTING.md`
 - `.github/SECURITY.md`
-- `docs/contributing/Development.md`
-- `docs/contributing/TESTING.md`
-- `docs/contributing/releasing-cua-spaces.md`
-- `docs/component-release-workflow.md`
+- `.github/workflows/README.md`
+- `.github/workflows/FLAKY.md`
 
 ## File Index
 
@@ -97,8 +95,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 31 | ✓ | [`.cursor/skills/formally-verify-cua-driver/models/windows_typing_always.cfg`](.cursor/skills/formally-verify-cua-driver/models/windows_typing_always.cfg) |
 | 32 | ✓ | [`.cursor/skills/formally-verify-cua-driver/models/windows_typing.cfg`](.cursor/skills/formally-verify-cua-driver/models/windows_typing.cfg) |
 | 33 | ✓ | [`.cursor/skills/formally-verify-cua-driver/models/windows_typing.tla`](.cursor/skills/formally-verify-cua-driver/models/windows_typing.tla) |
-| 34 | ✓ | [`.cursor/skills/formally-verify-cua-driver/scripts/check-models.sh`](.cursor/skills/formally-verify-cua-driver/scripts/check-models.sh) |
-| 35 | ✓ | [`.cursor/skills/formally-verify-cua-driver/SKILL.md`](.cursor/skills/formally-verify-cua-driver/SKILL.md) |
+| 34 | ✓ | [`.cursor/skills/formally-verify-cua-driver/scripts/check_models.py`](.cursor/skills/formally-verify-cua-driver/scripts/check_models.py) |
+| 35 | ✓ | [`.cursor/skills/formally-verify-cua-driver/scripts/check-models.sh`](.cursor/skills/formally-verify-cua-driver/scripts/check-models.sh) |
 | 36 | ✓ | [`.cursor/skills/verify-cua-driver/execution.md`](.cursor/skills/verify-cua-driver/execution.md) |
 | 37 | ✓ | [`.cursor/skills/verify-cua-driver/features/background-input.md`](.cursor/skills/verify-cua-driver/features/background-input.md) |
 | 38 | ✓ | [`.cursor/skills/verify-cua-driver/features/click.md`](.cursor/skills/verify-cua-driver/features/click.md) |
@@ -119,51 +117,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 53 | ✓ | [`.cursor/skills/verify-cua-spaces/features/register-and-list.md`](.cursor/skills/verify-cua-spaces/features/register-and-list.md) |
 | 54 | ✓ | [`.cursor/skills/verify-cua-spaces/features/viewer.md`](.cursor/skills/verify-cua-spaces/features/viewer.md) |
 | 55 | ✓ | [`.cursor/skills/verify-cua-spaces/macos-app.md`](.cursor/skills/verify-cua-spaces/macos-app.md) |
-| 56 | ✓ | [`.cursor/skills/verify-cua-spaces/scripts/drive-viewer.mjs`](.cursor/skills/verify-cua-spaces/scripts/drive-viewer.mjs) |
-| 57 | ✓ | [`.cursor/skills/verify-cua-spaces/scripts/spaces-desk.sh`](.cursor/skills/verify-cua-spaces/scripts/spaces-desk.sh) |
-| 58 | ✓ | [`.cursor/skills/verify-cua-spaces/SKILL.md`](.cursor/skills/verify-cua-spaces/SKILL.md) |
-| 59 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 60 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 61 | ✓ | [`docs/contributing/CI.md`](docs/contributing/CI.md) |
-| 62 | ✓ | [`docs/rfcs/0000-template.md`](docs/rfcs/0000-template.md) |
-| 63 | ✓ | [`libs/cua-bench/cua_bench/templates/starter_env/CLAUDE.md`](libs/cua-bench/cua_bench/templates/starter_env/CLAUDE.md) |
-| 64 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/click-button/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/click-button/CLAUDE.md) |
-| 65 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/click-icon/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/click-icon/CLAUDE.md) |
-| 66 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/color-picker/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/color-picker/CLAUDE.md) |
-| 67 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/date-picker/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/date-picker/CLAUDE.md) |
-| 68 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/drag-drop/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/drag-drop/CLAUDE.md) |
-| 69 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/drag-slider/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/drag-slider/CLAUDE.md) |
-| 70 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/fill-form/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/fill-form/CLAUDE.md) |
-| 71 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/right-click-menu/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/right-click-menu/CLAUDE.md) |
-| 72 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/select-dropdown/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/select-dropdown/CLAUDE.md) |
-| 73 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/spreadsheet-cell/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/spreadsheet-cell/CLAUDE.md) |
-| 74 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/toggle-switch/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/toggle-switch/CLAUDE.md) |
-| 75 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/typing-input/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/typing-input/CLAUDE.md) |
-| 76 | ✓ | [`libs/cua-bench/datasets/cua-bench-basic/video-player/CLAUDE.md`](libs/cua-bench/datasets/cua-bench-basic/video-player/CLAUDE.md) |
-| 77 | ✓ | [`libs/cua-bench/example_tasks/minesweeper_game_env/CLAUDE.md`](libs/cua-bench/example_tasks/minesweeper_game_env/CLAUDE.md) |
-| 78 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/BROWSER.md`](libs/cua-driver/rust/Skills/cua-driver/BROWSER.md) |
-| 79 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/EMBEDDING.md`](libs/cua-driver/rust/Skills/cua-driver/EMBEDDING.md) |
-| 80 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/LINUX.md`](libs/cua-driver/rust/Skills/cua-driver/LINUX.md) |
-| 81 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/MACOS.md`](libs/cua-driver/rust/Skills/cua-driver/MACOS.md) |
-| 82 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/RECORDING.md`](libs/cua-driver/rust/Skills/cua-driver/RECORDING.md) |
-| 83 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/RUNTIME.md`](libs/cua-driver/rust/Skills/cua-driver/RUNTIME.md) |
-| 84 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/SKILL.md`](libs/cua-driver/rust/Skills/cua-driver/SKILL.md) |
-| 85 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/WINDOWS.md`](libs/cua-driver/rust/Skills/cua-driver/WINDOWS.md) |
-| 86 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md`](libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md) |
-| 87 | ✓ | [`libs/cua/skills/cua-sandboxes/SKILL.md`](libs/cua/skills/cua-sandboxes/SKILL.md) |
-| 88 | ✓ | [`libs/cua/skills/cua-spaces/SKILL.md`](libs/cua/skills/cua-spaces/SKILL.md) |
-| 89 | ✓ | [`libs/cua/skills/cua-volume/SKILL.md`](libs/cua/skills/cua-volume/SKILL.md) |
-| 90 | ✓ | [`libs/cua/skills/gui-automation/SKILL.md`](libs/cua/skills/gui-automation/SKILL.md) |
-| 91 | ✓ | [`libs/cua/skills/supercomputer/SKILL.md`](libs/cua/skills/supercomputer/SKILL.md) |
-| 92 | ✓ | [`skills/gui-automation/references/command-reference.md`](skills/gui-automation/references/command-reference.md) |
-| 93 | ✓ | [`skills/gui-automation/SKILL.md`](skills/gui-automation/SKILL.md) |
-| 94 | ✓ | [`skills/jev-use/SKILL.md`](skills/jev-use/SKILL.md) |
-| 95 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 96 | → | [`docs/component-release-workflow.md`](docs/component-release-workflow.md) |
-| 97 | → | [`docs/contributing/Development.md`](docs/contributing/Development.md) |
-| 98 | → | [`docs/contributing/releasing-cua-spaces.md`](docs/contributing/releasing-cua-spaces.md) |
-| 99 | → | [`docs/contributing/TESTING.md`](docs/contributing/TESTING.md) |
-| 100 | → | [`docs/rfcs/README.md`](docs/rfcs/README.md) |
+| 56 | ✓ | [`.cursor/skills/verify-cua-spaces/scripts/check-registration.py`](.cursor/skills/verify-cua-spaces/scripts/check-registration.py) |
+| 57 | ✓ | [`.cursor/skills/verify-cua-spaces/scripts/drive-viewer.mjs`](.cursor/skills/verify-cua-spaces/scripts/drive-viewer.mjs) |
+| 58 | ✓ | [`.cursor/skills/verify-cua-spaces/scripts/spaces-desk.sh`](.cursor/skills/verify-cua-spaces/scripts/spaces-desk.sh) |
+| 59 | ✓ | [`.cursor/skills/verify-cua-spaces/SKILL.md`](.cursor/skills/verify-cua-spaces/SKILL.md) |
+| 60 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 61 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 62 | ✓ | [`libs/cua-bench/cua_bench/templates/starter_env/CLAUDE.md`](libs/cua-bench/cua_bench/templates/starter_env/CLAUDE.md) |
+| 63 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/BROWSER.md`](libs/cua-driver/rust/Skills/cua-driver/BROWSER.md) |
+| 64 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/EMBEDDING.md`](libs/cua-driver/rust/Skills/cua-driver/EMBEDDING.md) |
+| 65 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/LINUX.md`](libs/cua-driver/rust/Skills/cua-driver/LINUX.md) |
+| 66 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/MACOS.md`](libs/cua-driver/rust/Skills/cua-driver/MACOS.md) |
+| 67 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/RECORDING.md`](libs/cua-driver/rust/Skills/cua-driver/RECORDING.md) |
+| 68 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/RUNTIME.md`](libs/cua-driver/rust/Skills/cua-driver/RUNTIME.md) |
+| 69 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/SKILL.md`](libs/cua-driver/rust/Skills/cua-driver/SKILL.md) |
+| 70 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/WINDOWS.md`](libs/cua-driver/rust/Skills/cua-driver/WINDOWS.md) |
+| 71 | ✓ | [`libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md`](libs/cua-driver/rust/Skills/cua-driver/WORKFLOW.md) |
+| 72 | ✓ | [`libs/cua-s1/SECURITY.md`](libs/cua-s1/SECURITY.md) |
+| 73 | ✓ | [`libs/cua/skills/cua-sandboxes/SKILL.md`](libs/cua/skills/cua-sandboxes/SKILL.md) |
+| 74 | ✓ | [`libs/cua/skills/cua-spaces/SKILL.md`](libs/cua/skills/cua-spaces/SKILL.md) |
+| 75 | ✓ | [`libs/cua/skills/cua-volume/SKILL.md`](libs/cua/skills/cua-volume/SKILL.md) |
+| 76 | ✓ | [`libs/cua/skills/gui-automation/SKILL.md`](libs/cua/skills/gui-automation/SKILL.md) |
+| 77 | ✓ | [`libs/cua/skills/supercomputer/SKILL.md`](libs/cua/skills/supercomputer/SKILL.md) |
+| 78 | ✓ | [`skills/gui-automation/references/command-reference.md`](skills/gui-automation/references/command-reference.md) |
+| 79 | ✓ | [`skills/gui-automation/SKILL.md`](skills/gui-automation/SKILL.md) |
+| 80 | ✓ | [`skills/jev-use/SKILL.md`](skills/jev-use/SKILL.md) |
+| 81 | → | [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) |
+| 82 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 83 | → | [`.github/workflows/FLAKY.md`](.github/workflows/FLAKY.md) |
+| 84 | → | [`.github/workflows/README.md`](.github/workflows/README.md) |
 
 ---
 

@@ -33,6 +33,24 @@ const oa = await createHarness({
 
 kit 以 `<你的 Node 或 Electron> <runtime>/scripts/open-artifacts.mjs daemon run` 的方式、在后台、带 `ELECTRON_RUN_AS_NODE=1` 启动它，所以 Electron 应用不需要另外的 Node。它的输出写到 `<home>/logs/daemon.out`；启动失败时抛出 `daemon_failed`，写明这个文件。关掉了 `RunAsNode` fuse 的 Electron 应用要自己启动它（[见下文](#关掉-runasnode-fuse-的-electron-应用)）。
 
+## 应用退出时
+
+kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的页面可能还在用它，没有任何连接满 30 分钟后它才自己退出。但它跑在你的可执行文件上，它的类型服务器也是。Windows 上，正被进程运行的文件不能替换，所以只要它们还在，原地替换应用的更新程序就会失败。这时设 `daemon.endWithApp`：
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  runtime: { dir: runtimeDir, version: '0.31.0' },
+  daemon: { endWithApp: process.platform === 'win32' },
+});
+```
+
+daemon 会盯着调用 kit 的那个进程。它一消失（正常退出、崩溃或被结束，退出时不需要运行任何代码），daemon 就停下类型服务器并退出，大约在一秒之内，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (the app that started it, pid <pid>, has quit)`。它不等正在进行的工作。daemon 切换到更新的运行时后，盯着的仍是同一个进程。
+
+当时连着的别的应用会重新连接，开着 `autoStart`（默认）的会用它自己的可执行文件启动一个 daemon；一个都没有时，打开着的页面会停止工作，直到有应用再启动 daemon。只有你的应用启动的 daemon 才和它绑定：已经在运行的 daemon 照常使用。默认是 `false`。比这个选项更旧的运行时会忽略它。
+
+kit 把进程号作为 `OPEN_ARTIFACTS_APP_PID` 放进 daemon 的环境变量，你自己的 `daemon.spawn` 收到的 `env` 里也有。每个版本装进各自目录的安装程序（Squirrel.Windows）不需要这个选项。
+
 ## 关掉 RunAsNode fuse 的 Electron 应用
 
 `RunAsNode` fuse 关掉后，Electron 应用不能用 `ELECTRON_RUN_AS_NODE=1` 运行脚本，kit 自己的启动方式会失败。这时把 `daemon.spawn` 交给 kit，用 [`utilityProcess.fork`](https://www.electronjs.org/docs/latest/api/utility-process) 启动 daemon：

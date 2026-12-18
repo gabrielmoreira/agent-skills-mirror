@@ -1,6 +1,6 @@
 ---
 name: pr-babysit
-description: Watch a pull request through CI, review, and merge, fixing what blocks it until it is ready.
+description: Watch a pull request through CI and review until the user merges it, fixing what blocks it on the way.
 disable-model-invocation: true
 compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of the PR's repository to push fixes from, and the resolve-merge-conflicts and receiving-code-review skills from the same plugin.
 ---
@@ -30,20 +30,20 @@ Fix failures as you normally would, minding these:
 - **CI.** Fetch a failed run's logs once (`gh run view <id> --log-failed`) and work from that output; to look over many runs or checks, use one `gh run list` or `gh pr checks` call with `--json` and only the fields you need. A failure that also happens on the base branch isn't this PR's to fix: report it. Infra failures (runner lost, network timeouts) get one `gh run rerun <id> --failed`. Stop and ask after two failed attempts at the same check.
 - **Commits.** Stage only the files you changed (`git add <paths>`): tests and builds leave artifacts like `__pycache__/` that a broad add pushes into the PR for good. Never force-push a shared branch.
 - **Re-review.** Once every thread from a human reviewer has a reply, `gh pr edit <n> --add-reviewer <login>`; hold off while a needs-human or clarify item of theirs still waits on the user.
-- **Merging.** Only if the user asked. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
+- **Merging.** The user merges, even when they ask you to: tell them the PR is ready and leave the merge to them. Leave a draft a draft, and read whether it is one from the latest snapshot's `state` line, not from memory: its author can mark it ready on GitHub at any moment, even a PR you opened as a draft yourself.
 
 After each push, tell the user in a line what changed, then go back to waiting.
 
 ## Review rounds
 
-Run rounds only when the user or the caller asks for the automated reviewers' sign-off: shipping asks for it, and so does "till the bots have nothing left to say". With no automated reviewer on the repo, there are no rounds.
+Run rounds only when the user or the caller asks for the automated reviewers' sign-off: a request to get the PR merged asks for it, and so does "till the bots have nothing left to say". With no automated reviewer on the repo, there are no rounds.
 
 A **round** is one review of the current head from each automated reviewer on the repo. A round is **clean** when none of those reviews raises a new finding you change code for: a new thread, `CHANGES_REQUESTED`, or an actionable item in a review or summary body. A finding you answered without a code change, because the bot was wrong, keeps the round clean.
 
 1. **Find the reviewers**: bots that reviewed or commented on this PR or recent ones, and bots whose config or workflow is in the repo. [references/review-bots.md](references/review-bots.md) has, per common bot, its trigger, whether it re-reviews each push on its own, and what clean looks like; for an unlisted bot, its earlier comments show the trigger.
-2. **Get a review of the current head from each.** Bots that review on open or push need only a few minutes' wait; ask the others once per head with their trigger. A bot still silent 15 minutes after it should have answered gets asked once more; after that, leave it out of the round and tell the user.
+2. **Get a review of the current head from each.** Bots that review on open or push need only a few minutes' wait; ask the others once per head with their trigger. A bot has reviewed the head once its result for that head shows, as [Reading a round](references/review-bots.md#reading-a-round) says; until then its review is **pending**, and a quiet bot is pending, not clean. A bot still silent 15 minutes after it should have answered gets asked once more; after that, tell the user. Its review stays pending until it lands on the head or the user says to go on without it.
 3. **Handle the findings** through the receiving-code-review skill, as Acting's review feedback bullet says.
-4. **Repeat** for each new head. Count the rounds whose findings you pushed fixes for. If the review after the third round of fixes still raises a new finding, stop: tell the user what is still being raised and that three rounds already ran, and ask whether to fix and continue or stop, or, when the user or the caller is merging, to merge as is. Reviewers can produce new nits forever; the user decides when it's enough.
+4. **Repeat** for each new head. Count the rounds whose findings you pushed fixes for. If the review after the third round of fixes still raises a new finding, stop: tell the user what is still being raised and that three rounds already ran, and ask whether to fix and continue or stop. Reviewers can produce new nits forever; the user decides when it's enough.
 
 While rounds run, ready also needs the latest round on the head to be clean, with no bot review still pending on it. Say so in the ready line ("ready, with a clean round") so a caller can read it off.
 

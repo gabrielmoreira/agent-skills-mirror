@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `talfri1/copilot-skills` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `talfri1/copilot-skills` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `talfri1/copilot-skills` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,19 +63,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`.github/prompts/copilot-doctor.prompt.md`](.github/prompts/copilot-doctor.prompt.md) |
 | 3 | ✓ | [`.github/prompts/hooks-setup.prompt.md`](.github/prompts/hooks-setup.prompt.md) |
 | 4 | ✓ | [`.github/prompts/prompt-audit.prompt.md`](.github/prompts/prompt-audit.prompt.md) |
-| 5 | ✓ | [`evals/fixtures/messy-repo/.github/copilot-instructions.md`](evals/fixtures/messy-repo/.github/copilot-instructions.md) |
-| 6 | ✓ | [`evals/fixtures/messy-repo/.github/skills/bad-folder-name/SKILL.md`](evals/fixtures/messy-repo/.github/skills/bad-folder-name/SKILL.md) |
-| 7 | ✓ | [`evals/fixtures/messy-repo/AGENTS.md`](evals/fixtures/messy-repo/AGENTS.md) |
-| 8 | ✓ | [`skills/control-session/assets/agents/control-session.agent.md`](skills/control-session/assets/agents/control-session.agent.md) |
-| 9 | ✓ | [`skills/control-session/assets/agents/scout-worker.agent.md`](skills/control-session/assets/agents/scout-worker.agent.md) |
-| 10 | ✓ | [`skills/control-session/assets/agents/ship-worker.agent.md`](skills/control-session/assets/agents/ship-worker.agent.md) |
-| 11 | ✓ | [`skills/control-session/assets/hooks/control-session-bearings.json`](skills/control-session/assets/hooks/control-session-bearings.json) |
-| 12 | ✓ | [`skills/control-session/scripts/control-session.py`](skills/control-session/scripts/control-session.py) |
-| 13 | ✓ | [`skills/control-session/scripts/guard-controller.py`](skills/control-session/scripts/guard-controller.py) |
-| 14 | ✓ | [`skills/control-session/SKILL.md`](skills/control-session/SKILL.md) |
-| 15 | ✓ | [`skills/copilot-doctor/SKILL.md`](skills/copilot-doctor/SKILL.md) |
-| 16 | ✓ | [`skills/hooks-setup/SKILL.md`](skills/hooks-setup/SKILL.md) |
-| 17 | ✓ | [`skills/prompt-audit/SKILL.md`](skills/prompt-audit/SKILL.md) |
+| 5 | ✓ | [`.github/prompts/simplify.prompt.md`](.github/prompts/simplify.prompt.md) |
+| 6 | ✓ | [`evals/fixtures/messy-repo/.github/copilot-instructions.md`](evals/fixtures/messy-repo/.github/copilot-instructions.md) |
+| 7 | ✓ | [`evals/fixtures/messy-repo/.github/skills/bad-folder-name/SKILL.md`](evals/fixtures/messy-repo/.github/skills/bad-folder-name/SKILL.md) |
+| 8 | ✓ | [`evals/fixtures/messy-repo/AGENTS.md`](evals/fixtures/messy-repo/AGENTS.md) |
+| 9 | ✓ | [`skills/control-session/assets/agents/control-session.agent.md`](skills/control-session/assets/agents/control-session.agent.md) |
+| 10 | ✓ | [`skills/control-session/assets/agents/scout-worker.agent.md`](skills/control-session/assets/agents/scout-worker.agent.md) |
+| 11 | ✓ | [`skills/control-session/assets/agents/ship-worker.agent.md`](skills/control-session/assets/agents/ship-worker.agent.md) |
+| 12 | ✓ | [`skills/control-session/assets/hooks/control-session-bearings.json`](skills/control-session/assets/hooks/control-session-bearings.json) |
+| 13 | ✓ | [`skills/control-session/scripts/control-session.py`](skills/control-session/scripts/control-session.py) |
+| 14 | ✓ | [`skills/control-session/scripts/guard-controller.py`](skills/control-session/scripts/guard-controller.py) |
+| 15 | ✓ | [`skills/control-session/SKILL.md`](skills/control-session/SKILL.md) |
+| 16 | ✓ | [`skills/copilot-doctor/SKILL.md`](skills/copilot-doctor/SKILL.md) |
+| 17 | ✓ | [`skills/hooks-setup/SKILL.md`](skills/hooks-setup/SKILL.md) |
+| 18 | ✓ | [`skills/prompt-audit/SKILL.md`](skills/prompt-audit/SKILL.md) |
+| 19 | ✓ | [`skills/simplify/SKILL.md`](skills/simplify/SKILL.md) |
 
 ---
 

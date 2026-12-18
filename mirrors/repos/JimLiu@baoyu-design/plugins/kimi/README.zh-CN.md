@@ -30,7 +30,7 @@ Kimi Work 已经装了一个从别处（不是从个人插件）装的、名叫 
 
 `open-artifacts agents guide kimi`（Desktop：**查看步骤**）会打印手动安装的步骤：组装文件夹（`open-artifacts agents prepare kimi`，Desktop：**准备文件夹**），运行上面的命令，再到「插件」→「个人」里安装。在其他系统上，不知道 Kimi Work 把文件放在哪里，Open Artifacts 不去找它。
 
-Kimi Work 没有插件仓库：Kimi Work 不会检查从 GitHub 装的插件有没有更新，建了仓库也换不来更新。插件也在 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 的 `open-artifacts-plugins.zip` 里（其中的 `kimi/` 文件夹）：解压到一个长期保留的位置，再用上面的命令登记那个文件夹。
+Kimi Work 没有插件仓库：Kimi Work 不会检查从 GitHub 装的插件有没有更新，建了仓库也换不来更新。插件也在 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 的 `open-artifacts-kimi.zip` 里（其中的 `kimi/` 文件夹）：解压到一个长期保留的位置，再用上面的命令登记那个文件夹。
 
 ## 升级
 

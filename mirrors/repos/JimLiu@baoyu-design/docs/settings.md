@@ -261,7 +261,9 @@ The old address of the home page, `/_open-artifacts/home/`, takes you to `/`.
 
 In Open Artifacts Desktop, **Settings** in the sidebar (or **Settings…**, `⌘,` in the app menu on macOS, `Ctrl+,` in the
 **File** menu on Windows) opens the same view in the home tab, with the app's own
-sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. In
+sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. Where
+Desktop updates itself (macOS on Apple silicon), one update covers the app and the service on this computer, and
+**Offer updates in other apps** only decides what the library in the browser and your agent apps say. In
 DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
 from there on its own.
 
@@ -276,7 +278,7 @@ sign-in code with **Open the Sign-in Page**, and once you approve there you pres
 Its **Steps** (in the row's **⋯** menu when **Install** or **Update** is the row's button, or once the plugin is up to
 date: the row then has no button, as for the other apps) have **Download the ZIP**, which saves the plugin ZIP to your Downloads folder as
 `open-artifacts-doubao-<version>.zip` and shows it, and **Copy the Prompt**, a message in this app's language to paste
-into a 「本地电脑」 task so Doubao's agent installs it itself. Kimi Work's **Install** and **Update** register the plugin
+into a 「本地电脑」 task so Doubao's agent installs it itself. For manual installation, upload the ZIP directly. On first use the launcher downloads the runtime if no compatible version is installed. Kimi Work's **Install** and **Update** register the plugin
 in Kimi Work's Personal plugins with the command line inside the app; the row's note then says what to click in Kimi
 Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
 **Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin

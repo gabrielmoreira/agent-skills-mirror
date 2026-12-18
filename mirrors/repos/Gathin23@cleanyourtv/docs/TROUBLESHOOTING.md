@@ -1247,6 +1247,26 @@ Things that bit us or contributors, so they don't bite you. Commands use `tools/
   left the receiver at `isFrozen=false` with 8008 and 8009 open, and casting worked again. It is the Developer
   options switch "Suspend execution for cached apps", it covers every cached app, not only the receiver, and
   `device_default` undoes it ([the MOEU0 list](../examples/xiaomi-mitv-moeu0/debloat.txt), fourth unit).
+- **Phones stop listing the TV, and the Cast receiver never opens 8008/8009, after a Google Play services
+  beta update**, seen on a Philips 65OLED718/12 (Philips Google TV TA1, `UKN2.241117.001/3000518`) the same day
+  as its debloat, so the list looked guilty and was not. `com.google.android.apps.mediashell` runs with
+  `CastReceiverService` in the foreground, but nothing listens on 8008/8009, the TV does not answer an mDNS
+  query for `_googlecast._tcp`, and the receiver's log stops at `cast_CastReceiverService: Attempting to connect
+  to CastAuth gmscore module...`, followed by `cast_LocalGrpcAuthService: CastReceiver not initialized yet.` at
+  growing intervals. Google Play services answers with `ProviderHelper: Unknown dynamite feature
+  cast_tv_dynamite`: the installed build has no Cast module for TV. There it was beta 26.50.31, installed by
+  itself that morning because the owner's Google account was enrolled in the Play services beta (Play Store
+  titles the app "Google Play services (Beta)"). Enabling every package of the list again, switching the key
+  helper off and Private DNS to automatic changed nothing. Leaving the beta at
+  https://play.google.com/apps/testing/com.google.android.gms with that account, then Play Store > Google Play
+  services > Uninstall (updates only; the set went back to 25.22.34) and a reboot brought 8008/8009 and
+  discovery back, and Cast stayed up with the whole list applied again. Check the version before blaming a
+  list: `tools/tv.py "dumpsys package com.google.android.gms | grep -m1 versionName"`. While looking, do not
+  use `am force-stop` or `pm clear` on the receiver: on that set both left it `stopped=true` in `dumpsys
+  package`, a stopped package gets no `BOOT_COMPLETED`, and it did not start again even after a reboot, unlike
+  the TCL case above where the TV started it on demand. Opening its settings screen once, `tools/tv.py "am
+  start -n com.google.android.apps.mediashell/.settings.CastSettingsActivity"`, cleared the stopped state
+  ([the TA1 notes](../examples/philips-google-tv-ta1/README.md)).
 - **Video & TV SideView will not register the TV, so the network remote does not work**, seen on a
   China-market 2015 Sony (KD-55X8000C, `SVP-DTV15`, Android TV 7.0, build
   `SVP4KDTV15_CN-user 7.0 NRD91N.S47 5.465`,
@@ -1711,6 +1731,23 @@ installer writes back only the helpers its switches ask for, so upgrade with the
   arrives as a key Android does not map ([that list's header](../examples/tcl-65c735/debloat.txt)), and
   `"178:inputs"` in [the VU31's config](../examples/sony-bravia-vu31/config.json). `input_key_keycodes`
   holds keycodes, so it cannot answer a press that has none, and `settings_key_scancodes` opens Settings.
+- **The Input key opens the stock input switcher instead of the configured source panel** (a theme
+  with `source_panel_service` set, `INPUT_KEY_SERVICE=1`). The helper sends the press to the panel
+  through `MainActivity.openSourcePanel()`, and since the panel's fallback went in
+  ([#4884](https://github.com/Gathin23/cleanyourtv/pull/4884)) it answers the key with an implicit
+  `com.android.tv.action.VIEW_INPUTS` when no panel is configured or the panel did not start, so the
+  stock switcher (or, with `handle_view_inputs` on, this launcher's Inputs menu) is that fallback and
+  not the setting taking effect. The panel does not start when nothing resolves its component and
+  `startService()` returns `null`, or when starting it throws into the launcher's "Not available on
+  this TV" toast and the fallback runs after it; a firmware update can move the component and a
+  theme copied from another model can name a package the set does not have, so check the component
+  is still on the TV before blaming the theme:
+  ```sh
+  tools/tv.py 'dumpsys package com.tcl.settings | grep -i ShowWindowService'
+  ```
+  and put the component the dump lists in `source_panel_service`. A theme that sets only
+  `source_panel_action` never opens its panel from the Input key: `needsInputsFallback()` answers
+  true for an empty `source_panel_service` before the action is tried.
 - **All vendor buttons die at once** and `logcat` says `GLOBAL_BUTTON ... process is bad`: the
   global-key receiver crashes on the disabled launcherx and Android stops starting it. Map every such
   keycode in the helpers, also for disabled apps. See [the MOSR4 note](devices/xiaomi-mitv-mosr4.md).

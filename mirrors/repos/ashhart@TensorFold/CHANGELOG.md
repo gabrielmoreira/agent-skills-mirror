@@ -4,6 +4,209 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- nanbeige43(cuda): add DFlash2 speculative drafter with exact target verification (#7673, thanks @jschmied)
+
+- perf(hip): tile exact Flash Next scores and stripe selection on gfx1151 (#8057, thanks @AbrahamCete)
+
+- GLM CUDA: price sampled MTP prefixes by observed agreement at each depth without extra copies. Thanks @Bizuayeu!
+
+- GLM CUDA: gate q4 cluster split-K on `sm_90+` GPUs so Ampere (`sm_80`) paths do not dispatch unsupported cluster kernels. Thanks @Analyst4m456!
+
+- Server: harden suffix-gate lead release with idempotent leases and pace prompt-only wait cancellation retries.
+
+- Qwen4 CUDA: bound native prefill admission logit VRAM reservation to verified rows instead of all prefill rows (Refs #8040).
+
+- qwen4(cuda): rank all 256 expert logits in parallel before ordered softmax (#7814, thanks @aakaash9)
+
+
+
+- Flash Next CUDA: add opt-in certified-lossless 4-bit shadow LM-head screening for batched greedy decoding (`>=17` rows) with exact BF16 rescore. Thanks @jayleaton!
+
+- Added a byte-split-invariant streamed tool-call parser and bounded JSON-Schema argument guard.
+
+- ernie5_5(cuda): skip zero-fill of unowned rank slots in MoE combine while preserving exact FMA order (#7860, thanks @Bizuayeu)
+
+- Added a deterministic SoloSpec forge planner and strict fail-closed bit-exact logit/token receipt verifier under core/solospec_forge.
+
+- ernie5_5(cuda): skip zero-fill of unowned rank slots in MoE combine while preserving exact FMA order (#7860, thanks @Bizuayeu)
+
+
+
+app(settings): add opt-in Day-0 Hugging Face Transformers fallback toggle under Advanced Engine Settings
+
+- core(metal_vm): add macOS NSProcessInfo latency-critical guard and page-aligned tail VM eviction (#10011)
+
+- Added exactness-sealed autotune knob dispatch with canonical blacklist identity and per-bucket idle scheduler winner tracking.
+
+- core: add split TTFT telemetry and 3-tier residency HUD formatter (#10107)
+
+
+
+- core: add canonical stored-form KV and sparse-indexer read invariant (#10061)
+
+
+
+- Prompt cache: retain and reuse an earlier affordable message-start state when recent candidates exceed budget. Thanks @Haki0x!
+
+- core: add SiOQ v0.9 indexed L0 container reader (#8404). Thanks to @Haki0x.
+
+- core(csa2_prune): add Higham-certified 0-ULP sub-page pruning core for long-context sparse indexing (#9993)
+
+- Lanes: strip consecutive tool line-number prefixes in the lazy JSON copy shadow index while keeping full target verification. Thanks @npushkarev!
+
+- **JSON shadow copy-drafter numbered-line stripping:** Strips consecutive tool line-number prefixes (`\t`, `→`, `: `, `|`) inside lazy `JsonCopy` shadow indexing so multi-line JSON file edits copy across line boundaries.
+- core(inflight_prefix): add non-identical in-flight prefix prefill coalescing and audit bypass (#10093)
+
+- core(bos_sink_guard): add opt-in digest-keyed BOS-sink MoE router guard (#10092)
+
+
+
+- qwen4(metal): add Metal 4 NAX uint8 dense, SwiGLU, HC up-mix, and TFQ MoE shaders and contracts (#9947)
+
+- qwen4(cuda): save GDN convolution frames in one launch per layer (#7818, thanks @aakaash9)
+
+- dsv41(metal): enable native DSpark speculative decode on EXL3 packs (#10081, thanks @EugeneClaw)
+
+- ernie5_5(cuda): allocate rank-local attention and dense scratch for split half-weight runs (#7967, thanks @Bizuayeu)
+
+
+
+- contract: skip host sum of sparse pool blocks with no active rows (#8988, thanks @ajensenwaud)
+
+- TP (RoCE): support `TF_TP_ROCE_CPU=auto` for hybrid P-core proxy CPU selection without colliding with PlanLink. Thanks @npushkarev!
+
+- cuda: admit switchless ring of one-GPU nodes via TF_CUDA_PEER_RING (#9775, thanks @cswenor)
+
+- server: add byte-split-proof incremental streaming tool-call and thinking parser (#10068)
+
+- Metal: share residency inventory helper across Flint, Llama, Step5, and MiniMax-M3 adapters. Thanks @Haki0x!
+
+- DeepSeek-V4.1 TP (RoCE): synchronize ranks before boot collectives and propagate sticky RoCE transport failures. Thanks @npushkarev!
+
+- HIP (gfx1151): reuse TFQ6 WMMA weights across prompt panels without altering arithmetic order. Thanks @AbrahamCete!
+
+- HIP (Flash Next): match serial reciprocal-first GDN rounding across split-ring, fused anchor, and one-row paths. Thanks @AbrahamCete!
+
+- cli(info): update 16 GiB Metal working-set test for scaled 2.0 GiB margin (#8026, thanks @karthikodes)
+
+- **Host CI build list fix:** drop three undeclared step names from `zig/build/host_ci.zig` so `zig build test-host` passes cleanly on `main`.
+
+- Web UI: require owner access atomically under lock for API-key rotation and share-key minting while Myelin Hive is enabled (carries #10117). Thanks @Coinupbtc!
+
+- **Standalone engine hardening:** `mlx_tf`: use checked overflow-safe byte-length and alignment arithmetic in Ergo weight loading.
+
+- Web UI: validate `get_weather` tool arguments (`city` string) in OpenAI and Anthropic Connect checks. Thanks @garvrao80!
+
+- Bench: require observed warm-turn readiness before qualifying `--phase ready` runs. Thanks @garvrao80!
+
+- Web UI: treat `--myelin-*` serve flags as managed in `extra_args` validation and launch sanitization. Thanks @Coinupbtc!
+
+- Bench: retain observed prompt/cached token counts and cache states across solo and concurrent comparison summaries. Thanks @garvrao80!
+
+- Qwen4 Metal: add exact safetensors routed-MoE dispatch tile planner and FP64 verification oracle (Refs #7695).
+
+- Fixed Qwen4 sampled DFlash2 chain selector Gumbel noise_weight (0.7 -> 1.0) to match target unit keyed Gumbel noise (Refs #7472).
+
+## 1.4.5
+
+- core: add 0-ULP certified proxy lm_head screener with outward-rounded Cauchy-Schwarz bounds (#10102)
+
+- core: add PCIe TP preflight doctor, occupied VRAM cap planner, and bounded autotune scratch arena (#10101)
+
+- core(cow_prefix): add zero-copy CoW agent prefix KV tree and pin-safe page pool (#10089)
+
+- metal: add FP32-metadata GGUF row projection for group sizes 16 and 32 (#9950). Thanks to @Haki0x.
+
+- dsv41/metal: add direct safetensors Engram fallback when engram-manifest.json is absent (#10091)
+
+- core(kv_brain): add cross-restart content-addressed NVMe KV brain with exact edit-prefix preservation (#9996)
+
+- core: add SHA-256 cross-backend exactness seal and live speed HUD contract (#10078)
+
+- Added an opt-in DeepSeek-V4.1 batch-invariance policy and per-stream solo-versus-cohort invariance runner (Refs #8506).
+
+- Fixed wall-clock preemption test flakes in autotune host tests by asserting deterministic post-arrival yield bounds.
+
+- deepseek_v41: add opt-in prepared-only serving without raw checkpoint directory (#9925; closes #8510)
+
+- core: add epoch-stamped workspace suffix drafter cache and verify-outcome backoff (#10077)
+
+- dsv41/metal: support TFQ A8 Hadamard activations and 0.5/1.0 bpw low rates (#10080)
+
+- cli: wire run, setup, doctor, estimate, and cluster join wizard into live subcommand dispatch (#9935)
+
+- MLX engine: validate speculative verification-tree node bounds, root invariants, and acyclicity before staging tree steps.
+
+- Hardened mlx_tf drafter context, backlog, and proposal bounds checks against underflow and narrowing overflow.
+
+- web: add live 3-tier residency HUD, plain-English fit cards, and heterogeneous multi-GPU monitor (#9992)
+
+- app: add sandboxed live HTML/Canvas/SVG artifact preview and live tok/s pill (#10108)
+
+- core: wire in-flight prefix sharing, edited-prompt partial resume, adaptive draft cuts, and SPF admission (#9991)
+
+- core(autotune): add idle-only micro-bench governor and tune plan contract (#10075)
+
+- core: add full-step compiled decode graph replay contract (#10063)
+
+- test(server,metal): add regression tests for HTTP spill framing and Metal safety guards (#10052)
+
+- core: add checksummed KV transfer lease and epoch-fenced mesh contract (#10073)
+
+- core: add exact multi-stream speculative decoding roofline and batch-verify contract (#10071)
+
+- cli(pull): harden APFS case-folding snapshot paths and EXLR8 unit run bounds (#10046)
+
+- server: add bit-exact tree and ranked speculative grammar verification (#10045)
+
+- tools,ci: verify perf receipts from trusted git objects and bind docs example to loopback (#10032)
+
+- web,hive: enforce owner auth on settings changes and harden worker signing objects (#10040)
+
+- families: enforce strict JSON types and integer bounds in model config loaders (#10049)
+
+- server: enforce Cortheon tool-URL allowlist and shared shard-index hardening (#10035)
+
+- qwen4(cuda): fuse wide-prefill PLE history and preserve PLE on fused greedy forwards (Refs #6558, #8040) (#9979)
+
+- core(ue8m0_codec): add lossless hybrid 1-bit/2-bit UE8M0 expert scale packing codec (#9995)
+
+- core(lanes): add exact drafter shortlist selection and target-row rescoring contract (Refs #3627) (#9980)
+
+- core(autotune): add SHA-256 exactness-sealed self-tuning kernel engine core and idle governor (#10000)
+
+- qwen4(cuda): partition wide-prefill scratch by phase lifetime unlocking 2x wider prompt chunks (Refs #6568, #8040) (#9981)
+
+- web: sync desktop theme receipt, satisfy ruff TRY004, and restore web pytest CI (#10047)
+
+- fabric: enforce rank peer account proof and stage-ring connector authentication (#10043)
+
+- draft(deepseek_v41): add opt-in adaptive speculative draft autoskip controller (#10041)
+
+- flashnext(cuda): harden long-context multi-stream draft bounds and graph upload ownership (#9924; refs #8067)
+
+- cli,server,docs: transparently hand off deepseek_v41 serve to tensorfold-dsv41 and document 96 GB Metal recipe (#10015)
+
+- dist: bundle tensorfold-dsv41 in macOS arm64 release archives (#10027)
+
+- engines(tests): give mlx and vulkan sdk lookup pytest modules unique basenames (#10038)
+
+- server,cli: wire multi-model auto-router, GPU sleep/wake LRU eviction, and cluster link recovery (#10013)
+
+- metal(glm): share GLM vision attention head packing (carries #9627) (#9962). Thanks to @Haki0x.
+
+- exl3(metal): stage3a v2 TensorOps prefill tiling and h5 2.5 bpw MoE support (#9933; carries #9920). Thanks to @EugeneClaw.
+
+- app: neutralize terminal OSC links and restrict remote workspace actions (#10025)
+
+- app: tighten agent sandbox network isolation and credential-read approval gates (#10024)
+
+- app: scope computer-use actions to per-app user grants (#10023)
+
+- engines: enforce cross-origin Host/CORS refusal, socket timeouts, and parser bounds (#10022)
+
+- deepseek_v41(cuda): add opt-in TFQ MoE cp.async, down_a8_64, and expert top-p dispatch (#10004)
+
 - metal(core): add WSP readout shader, source-registry wiring, and host contract (Refs #7698) (#9982)
 
 - metal(tfq): share common decoders and prefill tile helpers between GLM and FlashNext (#9930). Thanks to @lxman.
@@ -11,8 +214,6 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - deepseek_v41(cuda): add opt-in MXFP4 dense/grouped and lm_head kernels (#9985)
 
 - deepseek_v41(cuda): add world=1 zero-copy wo_b/MoE, ATTN_SPLIT=4 ticket sizing, and 3840-row replay prefill (#9984)
-
-
 
 - qwen4(cuda): fix FP8 MTP/DFlash2 acceptance and preserve NVFP4 batch arithmetic (Refs #7472) (#9948)
 
@@ -99,8 +300,6 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - **Unbounded core stream concurrency (`--parallel 0|auto|unlimited`):** Replaces hardcoded small-stream ceilings in core CLI, auto-fit, KV pool ownership, and lane admission with dynamic memory-bounded stream scaling.
 
 - **Qwen4 Metal4 exact kernel selection & cumulative MTP budget accounting:** Keeps `TF_METAL4=1` on exact Metal 3 Qwen4 kernels by default (fixing greedy `token_sha` drift) and accounts for cumulative per-lane MTP state budgets during memory admission.
-
-
 
 - app: wire AgentConnectCard live into Models API panel and first-run onboarding (#9900)
 
@@ -335,8 +534,6 @@ Qwen4 Metal: allow 256-row opt-in TFQ prefill via TF_QWEN4_TFP6_PREFILL_ROWS (re
 - tools/boxq: harden ek_stream JSON depth, speculative, and row guards (#9738).
 
 Web UI adds a hardware-aware quick-start model picker with shipped CLI copy-paste commands.
-
-- tools/boxq: harden ek_stream JSON depth, speculative, and row guards (#9738).
 
 Web UI adds a hardware-aware quick-start model picker with shipped CLI copy-paste commands.
 
@@ -2190,7 +2387,7 @@ Tools: fail closed on incomplete filtered restart checks in exact_restarts. Than
 
 - fix(mlx_tf): defer target tap schedule update until Ergo drafter init succeeds.
 
-- fix(mlx_tf): reserve list capacity before duplicating TFQ5 filenames.
+- fix(mlx_tf): reserve list capacity before duplicating TFQ filenames.
 
 - Restricted web relay Myelin kernel changes to owner-only access (rejecting admin engine keys with 403).
 
@@ -2300,7 +2497,7 @@ Tools: fail closed on incomplete filtered restart checks in exact_restarts. Than
 
 - **SealKV bounded budget controller:** Add progressive bounded-memory SealKV middle-block budget controller with host verification tests.
 
-- **Metal TFQ3 shared routed `moe_mv` helpers (carries #8229):** Consolidates routed TFQ3 MoE matrix-vector helpers cleanly while preserving exact default serving outputs.
+- **Metal TFQ shared routed `moe_mv` helpers (carries #8229):** Consolidates routed TFQ MoE matrix-vector helpers cleanly while preserving exact default serving outputs.
 
 - **Vulkan Engine completion OOM ownership:** Fix chat content text leak on hand-off failure in `engines/vulkan_tf`.
 
@@ -2310,7 +2507,7 @@ Tools: fail closed on incomplete filtered restart checks in exact_restarts. Than
 
 - **MLX Engine Ergo-dspark bounds:** Refuse out-of-range `u32` Ergo-dspark fields in `engines/mlx_tf` with host regression coverage.
 
-- **mlx_tf TFQ store hardening:** mlx_tf: guard TFQ5 store section spans, rowblock resize, open.
+- **mlx_tf TFQ store hardening:** mlx_tf: guard TFQ store section spans, rowblock resize, open.
 
 - **mlx_tf hardening:** mlx_tf: refuse commitKeep rows the last verify cannot hold.
 

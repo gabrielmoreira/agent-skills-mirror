@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 25 file(s) materialized.
+Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 35 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `deepset-ai/haystack` — 26 default patterns, 1 followed patterns, 25
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 25 |
+| Files         | 35 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -75,15 +75,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`releasenotes/notes/AGENTS.md`](releasenotes/notes/AGENTS.md) |
 | 15 | ✓ | [`releasenotes/notes/CLAUDE.md`](releasenotes/notes/CLAUDE.md) |
 | 16 | ✓ | [`skills/langchain-to-haystack/assets/spec-0.1.schema.json`](skills/langchain-to-haystack/assets/spec-0.1.schema.json) |
-| 17 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md) |
-| 18 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md) |
-| 19 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md`](skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md) |
-| 20 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md`](skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md) |
-| 21 | ✓ | [`skills/langchain-to-haystack/references/spec-format.md`](skills/langchain-to-haystack/references/spec-format.md) |
-| 22 | ✓ | [`skills/langchain-to-haystack/scripts/check_spec.py`](skills/langchain-to-haystack/scripts/check_spec.py) |
-| 23 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 24 | ✓ | [`test/CLAUDE.md`](test/CLAUDE.md) |
-| 25 | → | [`.github/REJECTED_PULL_REQUESTS.md`](.github/REJECTED_PULL_REQUESTS.md) |
+| 17 | ✓ | [`skills/langchain-to-haystack/references/agent-or-pipeline.md`](skills/langchain-to-haystack/references/agent-or-pipeline.md) |
+| 18 | ✓ | [`skills/langchain-to-haystack/references/chat-models.md`](skills/langchain-to-haystack/references/chat-models.md) |
+| 19 | ✓ | [`skills/langchain-to-haystack/references/concept-mapping.md`](skills/langchain-to-haystack/references/concept-mapping.md) |
+| 20 | ✓ | [`skills/langchain-to-haystack/references/document-search.md`](skills/langchain-to-haystack/references/document-search.md) |
+| 21 | ✓ | [`skills/langchain-to-haystack/references/gaps.md`](skills/langchain-to-haystack/references/gaps.md) |
+| 22 | ✓ | [`skills/langchain-to-haystack/references/graphs.md`](skills/langchain-to-haystack/references/graphs.md) |
+| 23 | ✓ | [`skills/langchain-to-haystack/references/legacy-langchain.md`](skills/langchain-to-haystack/references/legacy-langchain.md) |
+| 24 | ✓ | [`skills/langchain-to-haystack/references/live-runs.md`](skills/langchain-to-haystack/references/live-runs.md) |
+| 25 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-agent.md) |
+| 26 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md`](skills/langchain-to-haystack/references/spec-examples/deep-research-researcher.md) |
+| 27 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md`](skills/langchain-to-haystack/references/spec-examples/it-helpdesk-agent.md) |
+| 28 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md`](skills/langchain-to-haystack/references/spec-examples/plain-language-editor.md) |
+| 29 | ✓ | [`skills/langchain-to-haystack/references/spec-examples/ticket-triage.md`](skills/langchain-to-haystack/references/spec-examples/ticket-triage.md) |
+| 30 | ✓ | [`skills/langchain-to-haystack/references/spec-format.md`](skills/langchain-to-haystack/references/spec-format.md) |
+| 31 | ✓ | [`skills/langchain-to-haystack/scripts/check_spec.py`](skills/langchain-to-haystack/scripts/check_spec.py) |
+| 32 | ✓ | [`skills/langchain-to-haystack/SKILL.md`](skills/langchain-to-haystack/SKILL.md) |
+| 33 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 34 | ✓ | [`test/CLAUDE.md`](test/CLAUDE.md) |
+| 35 | → | [`.github/REJECTED_PULL_REQUESTS.md`](.github/REJECTED_PULL_REQUESTS.md) |
 
 ---
 

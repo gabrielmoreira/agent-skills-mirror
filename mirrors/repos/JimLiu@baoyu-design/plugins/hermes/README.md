@@ -44,9 +44,9 @@ node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifac
 Clone the repository rather than run `hermes plugins install openartifactsai/open-artifacts-hermes`: that command's
 security scan reads the runtime's minified files as obfuscated code and blocks the install (Hermes Agent 0.23.4).
 
-Without Git, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without Git, download `open-artifacts-hermes.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and link its `hermes/` folder instead
-(`ln -s /path/to/open-artifacts-plugins/hermes ~/.hermes/plugins/open-artifacts`). From a source checkout, link
+(`ln -s /path/to/open-artifacts-hermes/hermes ~/.hermes/plugins/open-artifacts`). From a source checkout, link
 `plugins/hermes` and run step 3 as `open-artifacts skill install …` with the same arguments.
 
 The steps `open-artifacts agents guide hermes` prints are what `agents install` runs, and differ in step 1: they link

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 68 file(s) materialized.
+Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vllm-project/vllm` — 26 default patterns, 5 followed patterns, 68 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 68 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -104,33 +104,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 39 | ✓ | [`csrc/CLAUDE.md`](csrc/CLAUDE.md) |
 | 40 | ✓ | [`docs/contributing/incremental_build.md`](docs/contributing/incremental_build.md) |
 | 41 | ✓ | [`docs/contributing/model/registration.md`](docs/contributing/model/registration.md) |
-| 42 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
-| 43 | ✓ | [`rust/CLAUDE.md`](rust/CLAUDE.md) |
-| 44 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
-| 45 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
-| 46 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 47 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
-| 48 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md) |
-| 49 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md) |
-| 50 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
-| 51 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
-| 52 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
-| 53 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
-| 54 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
-| 55 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
-| 56 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
-| 57 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
-| 58 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
-| 59 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
-| 60 | ✓ | [`vllm/v1/kv_offload/AGENTS.md`](vllm/v1/kv_offload/AGENTS.md) |
-| 61 | ✓ | [`vllm/v1/kv_offload/ARCHITECTURE.md`](vllm/v1/kv_offload/ARCHITECTURE.md) |
-| 62 | ✓ | [`vllm/v1/kv_offload/CLAUDE.md`](vllm/v1/kv_offload/CLAUDE.md) |
-| 63 | ✓ | [`vllm/v1/kv_offload/CODE_PRINCIPLES.md`](vllm/v1/kv_offload/CODE_PRINCIPLES.md) |
-| 64 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
-| 65 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
-| 66 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
-| 67 | → | [`docs/usage/security.md`](docs/usage/security.md) |
-| 68 | → | [`SECURITY.md`](SECURITY.md) |
+| 42 | ✓ | [`docs/contributing/model/weight_reload.md`](docs/contributing/model/weight_reload.md) |
+| 43 | ✓ | [`rust/AGENTS.md`](rust/AGENTS.md) |
+| 44 | ✓ | [`rust/CLAUDE.md`](rust/CLAUDE.md) |
+| 45 | ✓ | [`rust/src/bench/AGENTS.md`](rust/src/bench/AGENTS.md) |
+| 46 | ✓ | [`rust/src/bench/CLAUDE.md`](rust/src/bench/CLAUDE.md) |
+| 47 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 48 | ✓ | [`tests/CLAUDE.md`](tests/CLAUDE.md) |
+| 49 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/AGENTS.md) |
+| 50 | ✓ | [`vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md`](vllm/distributed/kv_transfer/kv_connector/v1/offloading/CLAUDE.md) |
+| 51 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/AGENTS.md) |
+| 52 | ✓ | [`vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md`](vllm/models/deepseek_v41/nvidia/specialized_decode/CLAUDE.md) |
+| 53 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md`](vllm/models/minimax_m3/nvidia/specialized_decode/AGENTS.md) |
+| 54 | ✓ | [`vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md`](vllm/models/minimax_m3/nvidia/specialized_decode/CLAUDE.md) |
+| 55 | ✓ | [`vllm/parser/AGENTS.md`](vllm/parser/AGENTS.md) |
+| 56 | ✓ | [`vllm/parser/CLAUDE.md`](vllm/parser/CLAUDE.md) |
+| 57 | ✓ | [`vllm/reasoning/AGENTS.md`](vllm/reasoning/AGENTS.md) |
+| 58 | ✓ | [`vllm/reasoning/CLAUDE.md`](vllm/reasoning/CLAUDE.md) |
+| 59 | ✓ | [`vllm/tool_parsers/AGENTS.md`](vllm/tool_parsers/AGENTS.md) |
+| 60 | ✓ | [`vllm/tool_parsers/CLAUDE.md`](vllm/tool_parsers/CLAUDE.md) |
+| 61 | ✓ | [`vllm/v1/kv_offload/AGENTS.md`](vllm/v1/kv_offload/AGENTS.md) |
+| 62 | ✓ | [`vllm/v1/kv_offload/ARCHITECTURE.md`](vllm/v1/kv_offload/ARCHITECTURE.md) |
+| 63 | ✓ | [`vllm/v1/kv_offload/CLAUDE.md`](vllm/v1/kv_offload/CLAUDE.md) |
+| 64 | ✓ | [`vllm/v1/kv_offload/CODE_PRINCIPLES.md`](vllm/v1/kv_offload/CODE_PRINCIPLES.md) |
+| 65 | → | [`docs/contributing/agent-workflow.md`](docs/contributing/agent-workflow.md) |
+| 66 | → | [`docs/contributing/editing-agent-instructions.md`](docs/contributing/editing-agent-instructions.md) |
+| 67 | → | [`docs/contributing/model/basic.md`](docs/contributing/model/basic.md) |
+| 68 | → | [`docs/usage/security.md`](docs/usage/security.md) |
+| 69 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

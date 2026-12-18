@@ -2,7 +2,7 @@
 
 本文档约束新增或修改的业务代码；存量代码在修改相关模块时渐进对齐，不借无关 PR 批量重构。已由 [eslint.config.mjs](../../eslint.config.mjs)（`pnpm lint:diff`）强制校验的语法与导入边界红线不再在此重复；方案取舍见[工程设计原则与质量把控](./design-principles.md)。
 
-按改动查阅：[模块分层](#模块边界与目录分层) · [契约与兼容](#契约类型与兼容) · [异步、权限与资源清理](#状态闭环与安全边界) · [数据库](#数据库与持久化访问) · [前端](#前端组件规范) · [翻译](#i18n-与翻译规范) · [包导出与类型检查](#typescript-编译性能与-composite-规范)。
+按改动查阅：[模块分层](#模块边界与目录分层) · [契约与兼容](#契约类型与兼容) · [异步、权限与资源清理](#状态闭环与安全边界) · [数据库](#数据库与持久化访问) · [DAL 仓储设计](./dal.md) · [前端](#前端组件规范) · [翻译](#i18n-与翻译规范) · [包导出与类型检查](#typescript-编译性能与-composite-规范)。
 
 ## 模块边界与目录分层
 
@@ -185,7 +185,7 @@ export type MessageParam = z.infer<typeof MessageParamSchema>;
 
 ### 类型守卫与 `unknown` 收窄
 
-- **边界值先校验再收窄**：外部输入、JSON/文件载荷、上游 HTTP 2xx 业务载荷与 `catch` 捕获的 `unknown`，统一通过 Zod Schema 或 `is` 类型守卫收窄，**禁止用类型断言绕过运行时校验**（测试同理：用真实工厂或窄契约替身，不将残缺对象强转为完整上下文）。实体 ID 同样在边界校验并规范化：外部入参用 `createEntityIdSchema` / `EntityIdStringSchema` 校验并统一为小写 hex；`normalizeEntityId` 不做校验（非法值原样返回），只用于已确认合法的 ID。后续的比较、去重、`Map` key、置顶与排除都使用规范化后的值，与数据库等值语义保持一致。
+- **边界值先校验再收窄**：外部输入、JSON/文件载荷、上游 HTTP 2xx 业务载荷与 `catch` 捕获的 `unknown`，统一通过 Zod Schema 或 `is` 类型守卫收窄，**禁止用类型断言绕过运行时校验**（测试同理：用真实工厂或窄契约替身，不将残缺对象强转为完整上下文）。实体 ID 同样在边界校验并规范化：外部入参用 `createEntityIdSchema` / `EntityIdStringSchema` 校验并统一为小写 hex；`normalizeEntityId` 不做校验（非法值原样返回），只用于已确认合法的 ID。后续的比较、去重、`Map` key、缓存键、权限比对、置顶与排除都使用规范化后的值，与数据库等值语义保持一致。
 - **读取 `unknown` 对象属性用 `in` 检查存在性**：对象判非空后以 `'code' in err` 或 `Object.hasOwn` 判定，不靠 `as { code?: string }` 扩充形状，避免 `null` 或非对象抛出新异常。
 - **禁止半截类型守卫**：守卫声明的目标类型所依赖的所有字段都须经过验证，不能仅查单个判别字段（如 `role`）即断言为完整复杂类型。
 
@@ -337,8 +337,8 @@ await cleanupReplacedVectors(oldVectorIds);
 
 - **隔离在途异步响应**：流式输出、保存后重拉、切换应用/会话等并发场景，须通过请求序号、`AbortController` 或版本标识校验响应归属，防止陈旧响应覆盖新状态或误推进分页游标。请求的来源、目标 ID 与版本随当次请求传递，响应处理不读取期间可能被改写的共享 ref；loading 与互斥锁在 `finally` 中释放，且只由当前持有者（请求序号或令牌仍匹配）释放，避免旧请求结束时解除新请求的保护；不等待可能被后续请求取代而永不结束的 Promise（如 ahooks `runAsync`）；乐观插入的本地项只在渲染层与服务端结果合并，不参与服务端分页游标与总数。同一份流式数据的实时展示与最终结果使用同一个解析函数，已确认的判定不被后续分块改写。
 - **不丢失异常，不让清理覆写主结果**：独立后台异步任务不得只写 `void promise`，必须 `.catch(onError)` 接住 rejection；Node Stream 与 `pipeline` 在消费前绑定 `error` 监听避免未处理事件击穿进程；`finally` 与非关键清理（如删临时目录、关辅助连接）统一用 `.catch(() => {})` 或独立 `try/catch` 隔离，防止清理异常中断主流程或覆盖已提交结果。
-- **结果未知时保留未知状态**：超时、连接中断或提交应答丢失只说明结果未知，不能直接报告失败或触发回滚、补偿；先查询权威状态确认终态，无法确认时向上暴露「结果未知」（数据库事务提交结果未知由 DAL 抛出 `DbTransactionOutcomeUnknownError`，不得吞掉或改判失败）。
-- **自动重试必须重放安全**：只对确认未生效或可安全重放的操作自动重试，通过幂等键、版本号或 compare-and-set 保证重放不重复生效；数据库事务冲突重试交由 `runInTransaction`。一次性凭据（下载票据、验证码）、扣费与无幂等键外部写入不得自动重试；断点续跑不得重复计数已完成项。
+- **结果未知时保留未知状态**：超时、连接中断、验签失败或提交应答丢失只说明结果未知，不能直接报告失败或触发回滚、补偿；先查询权威状态确认终态，无法确认时向上暴露「结果未知」（数据库事务提交结果未知由 DAL 抛出 `DbTransactionOutcomeUnknownError`，不得吞掉或改判失败）。外部查询同样区分三态：支付查单异常不等于未支付，多渠道查询时一个渠道的「未支付」也不能覆盖另一渠道的异常，不得据此关单、退券或回收资源。
+- **自动重试必须重放安全**：只对确认未生效或可安全重放的操作自动重试，通过幂等键、版本号或 compare-and-set 保证重放不重复生效；数据库事务冲突重试交由 `runInTransaction`，事务回调内不嵌套 `retryFn`，回调本身须可重放（见 [DAL 规范 · 事务体可重放](./dal.md#42-事务体可重放i3)）。一次性凭据（下载票据、验证码）、扣费与无幂等键外部写入不得自动重试；断点续跑不得重复计数已完成项。
 - **副作用不越过事务与验收边界**：数据库事务内的缓存失效、消息唤醒、外部清理等不可回滚动作统一挂入 `tx.afterCommit(...)` 或在提交成功后执行；新增或修改受审计字段时同步审计映射与展示文案，审计内容以本次事务实际提交状态为准，且审计补充查询失败不得使已提交写入报错；升级/迁移旧资源须在切换验收确认后再做破坏性删除。
 
 ### 错误分类与统一日志
@@ -359,6 +359,8 @@ await cleanupReplacedVectors(oldVectorIds);
 - **生命周期闭环**：使用原生 `fetch` 时，未消费或非 2xx 响应体显式 `cancel()` 或消费释放连接；连接池、socket、Stream、定时器与事件监听器在超时、取消及进程退出路径确定释放并排空缓冲。
 
 ## 数据库与持久化访问
+
+本节保留跨层通用约束；DAL 仓储的契约、Mongo 实现、软删除与历史数据兼容、事务并发与测试要求见 [DAL 设计规范](./dal.md)。
 
 ### 数据写操作支持可选 `tx?: DbSession` 显式事务参数
 
@@ -454,29 +456,18 @@ await runInTransaction(async (tx) => {
 
 跨集合补充展示字段，且外键高度重复、被关联文档较大无覆盖索引，或展示列可选时，优先在应用层按需批量回表：
 
-- 入库已由 Mongoose `Schema.Types.ObjectId` 强约束的字段，业务读取与构建/查询 `Map` 直接使用 `String(id)`，不做多余的二次类型校验。
-- 全局 `find` post hook（`convertObjectIds`）会将顶层 `ObjectId` 转为 `string`：传给后续 `find({ _id: { $in } })` 时由 Mongoose 自动转型，传给 `aggregate` `$match` 时需显式 `new Types.ObjectId(id)`（`aggregate` 不做自动转型）。
-- 多批次弱一致性从库读取（如日志流式导出）可统一走 `readFromSecondary`；跨批次缓存应**仅持久化实际命中的结果**，不得将从库查空永久固化为整次导出内已确认的缺失。对未命中 ID 可采用**批次指数退避 + TTL 过期重查**（如 `createAppVersionNameLoader`），兼顾跨多批复制延迟自动追平与防止已删除历史外键在数百批次中线性空查。
+- 业务层去重收集 `EntityId` 后调用目标域仓储的批量窄投影方法（仓储内部用 `findManyByInChunks` 分片），用返回的字符串 ID 建 `Map`；不在业务层引用裸 `MongoXxx` Model 或自行转换 `ObjectId`。
+- 多批次弱一致性从库读取（如日志流式导出）传 `useReadReplica: true`；跨批次缓存应**仅持久化实际命中的结果**，不得将从库查空永久固化为整次导出内已确认的缺失。对未命中 ID 可采用**批次指数退避 + TTL 过期重查**（如 `createAppVersionNameLoader`），兼顾跨多批复制延迟自动追平与防止已删除历史外键在数百批次中线性空查。
 - 同一业务域（如列表与导出）的底层批量查询与统计口径应沉淀在仓储/数据访问层共用，避免在 API 路由层双写导致口径漂移。
 
 ```typescript
-import { readFromSecondary } from '@fastgpt/service/common/mongo/utils';
-
-// ✅ 好的实践：Schema 已强约束为 ObjectId，显式投影批量回表并用 String(id) 建 Map
-const versionIds = Array.from(
-  new Set(rows.map((row) => row.appVersionId).filter(Boolean).map(String))
-);
+// ✅ 好的实践：去重后经仓储窄投影批量回表，用字符串 ID 建 Map
+const versionIds = Array.from(new Set(rows.map((row) => row.appVersionId).filter(Boolean)));
 const versions =
   versionIds.length > 0
-    ? await MongoAppVersion.find(
-        { _id: { $in: versionIds } },
-        { _id: 1, versionName: 1 },
-        readFromSecondary
-      ).lean()
+    ? await appVersionRepo.listNamesByIds({ teamId, ids: versionIds, useReadReplica: true })
     : [];
-const versionNameMap = new Map(
-  versions.map((version) => [String(version._id), version.versionName ?? null])
-);
+const versionNameMap = new Map(versions.map((version) => [version._id, version.versionName ?? null]));
 ```
 
 ## 前端组件规范

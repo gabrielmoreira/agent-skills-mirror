@@ -4,6 +4,11 @@
 before changing where something is computed, checked or deployed. Its roles section says how a project's `moon.yml`
 tags tell you where new code goes.
 
+At the start of a change, read the nearest `moon.yml` and the relevant section of the map. Name the owning brick,
+its public entry and callers before adding a second implementation. Check the existing tests and the affected tasks
+in `.moon/tasks/check.yml`. For project pages follow [Project documents](docs/system/map.md#project-documents).
+When a boundary moves, update the map, the moon edge and an executable probe in the same change.
+
 Before a pull request, run `tools/check`: every gate your change touches, as moon tasks (`--all` for every gate;
 CI runs the same list). A finding prints as `raea check` prints one: severity, id, where, what.
 

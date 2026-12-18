@@ -25,8 +25,8 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 
 | Surface | Canonical URL | Notes |
 | --- | --- | --- |
-| Super Agent | `/agent` (optional `?mode=game`) | Opens in game mode (`superAgentMode: 'game'`); retired `?page=api` links redirect here. |
-| Explore | `/explore` (filters in `?community=...&medium=...`) | Default workspace landing: bare `/` redirects here via `LegacyQueryRedirect`. Discovery & featured showcase; `/explore/:community` is also accepted on direct load. |
+| Super Agent | `/agent` (optional `?mode=game`) | Bare `/` opens Create at `/agent` via `LegacyQueryRedirect`. Retired `?page=api` links still open game mode. |
+| Explore | `/explore` (filters in `?community=...&medium=...`) | Discovery and featured work. Direct links to `/explore/:community` are supported. The Explore inspiration shortcut opens `/explore?entry=workspace` with the workspace sidebar docked. |
 | Motion Studio | `/motion` | Motion Studio landing & template catalog. |
 | Focused media generator | `/create/:scene` (optional `?model=...&skill=...&cinemaTemplate=...`) | Unified image/video landing generator (`text-to-image`, `image-edit`, `text-to-video`, `image-to-video`, etc.). |
 | Cinema Studio | `/cinema` · `/cinema/:scene` | Cinema Studio landing and scene generator. |
@@ -44,6 +44,7 @@ Every workspace destination has a canonical semantic pathname. Do not add new `/
 
 ### Orthogonal query parameters and legacy compatibility
 
+- **Workspace entry** uses `?entry=workspace` on Explore, media generators, Cinema Studio, Sound Studio, Skills and MCP setup to keep the desktop sidebar across navigation, history and reloads. Sidebar search records the originating history entry for return actions, including after closing a Skill detail. Task results open the existing `/agent/:chatId` route. Direct links without the parameter use the default layout. The workspace logo opens standalone Explore.
 - **Cross-page overlays and host embeds** remain orthogonal query parameters that compose cleanly on top of any canonical path: `?templates=1`, `?collection=...`, `?view=creators`, `?creator=...`, `?template=...`, `?embed=1`, `?hostChrome=1`, `?tracking_context=...`. Root template/embed links (`/?templates=1&embed=1`, `/?hostChrome=1`) intentionally stay at `/` without redirecting.
 - **Legacy bookmarks** (`/?page=...`, bare `/`, `/?project=...#project/...`, `/#project/...`, `/?session=...`) are transparently redirected in place via `LegacyQueryRedirect.tsx` (`replace`), preserving all orthogonal query parameters and `#project/...` hashes.
 - **Model hub aliases and fallbacks** (`/model-hub`, `/model-hub/image`, `/model-hub/<unknown>`, `/?page=model-hub`) are not handled by `LegacyQueryRedirect`: `readWorkspacePage` resolves them to a hub or to Explore, and an effect in `WorkspaceFrame.tsx` rewrites the address in place (`replace`) to `/model-hub/<hub-id>` or `/explore`, preserving orthogonal query parameters.

@@ -24,7 +24,7 @@ REST shows a bot as `<login>[bot]`; GraphQL's `author.login` drops the `[bot]`.
 - Bots that finish without posting a review (CodeRabbit, Bugbot) say so in their check run or in a summary comment they edit in place, so a quiet bot may still be done.
 - Bots ignore commands posted by other bots; comment as the authenticated user.
 - `@claude review` starts both Claude Code Review and claude-code-action when both are installed: one comment, two reviewers.
-- Plan limits run out (CodeRabbit's hourly allowance, Bugbot usage, Copilot quota). A rate-limit or usage-limit reply ends that bot's part in the round; tell the user instead of retrying.
+- Plan limits run out (CodeRabbit's hourly allowance, Bugbot usage, Copilot quota). A rate-limit or usage-limit reply leaves that bot's review pending; tell the user instead of retrying.
 
 ## Docs
 

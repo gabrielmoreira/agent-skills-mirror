@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 2 followed patterns, 8 file(s) materialized.
+Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 2 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 2 followed patterns, 8
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,7 +52,7 @@ Mirror of `Snailclimb/JavaGuide` — 26 default patterns, 2 followed patterns, 8
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/roadmap/full-stack-roadmap.md`
-- `docs/interview-preparation/frontend-backend-interaction-interview-questions.md`
+- `docs/full-stack/frontend-backend-interaction-interview-questions.md`
 
 ## File Index
 
@@ -64,10 +64,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`docs/ai/agent/multi-agent.md`](docs/ai/agent/multi-agent.md) |
 | 3 | ✓ | [`docs/ai/agent/prompt-engineering.md`](docs/ai/agent/prompt-engineering.md) |
 | 4 | ✓ | [`docs/ai/agent/skills.md`](docs/ai/agent/skills.md) |
-| 5 | ✓ | [`docs/interview-preparation/java-roadmap.md`](docs/interview-preparation/java-roadmap.md) |
-| 6 | ✓ | [`docs/roadmap/java-roadmap.md`](docs/roadmap/java-roadmap.md) |
-| 7 | → | [`docs/interview-preparation/frontend-backend-interaction-interview-questions.md`](docs/interview-preparation/frontend-backend-interaction-interview-questions.md) |
-| 8 | → | [`docs/roadmap/full-stack-roadmap.md`](docs/roadmap/full-stack-roadmap.md) |
+| 5 | ✓ | [`docs/full-stack/spring-dto-compatibility.md`](docs/full-stack/spring-dto-compatibility.md) |
+| 6 | ✓ | [`docs/interview-preparation/java-roadmap.md`](docs/interview-preparation/java-roadmap.md) |
+| 7 | ✓ | [`docs/roadmap/java-roadmap.md`](docs/roadmap/java-roadmap.md) |
+| 8 | → | [`docs/full-stack/frontend-backend-interaction-interview-questions.md`](docs/full-stack/frontend-backend-interaction-interview-questions.md) |
+| 9 | → | [`docs/roadmap/full-stack-roadmap.md`](docs/roadmap/full-stack-roadmap.md) |
 
 ---
 

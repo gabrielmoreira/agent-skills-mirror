@@ -27,7 +27,7 @@ A flag-gated skill exists only while its flag is on.
   it and its setup progress). Otherwise `kortix workspaces clone` clones the
   repository onto your session branch. Send it with `kortix cr`; config: `<config>`.
 - Only your session branch accepts your push. The push needs
-  `workspace.gitops.read` in your agent's `kortix_permissions`.
+  `workspace.gitops.read` in your agent's Kortix permissions (`kortix_permissions`).
 - You hold your own access, like a person: never your person's private accounts, keys or secrets. Refused something a grant fixes (`403` with
   `request_access` and `ask`)? Run the `ask` line once: `kortix access ask <app|connector|secret|permission|skill|command|extension|tool|folder> <id> --reason "<why>"`
   (a folder: `<drive id>:<path>`, `--level read|write|manage`; also a name you see at `list`, `403 list_only`). A person decides; you get a message. Tell the user what waits; go on or end the turn.
@@ -276,8 +276,8 @@ triggers:
   A `tools:` registry entry with a Kortix tool's name replaces that tool.
 - `tool_permissions` (old name `permission`): per key `allow | ask | deny`,
   or a pattern map where the longest matching pattern wins. Omitted: `allow`.
-- `kortix_permissions`: what the agent may do to the workspace.
-  `kortix validate --scopes` lists the values. You grant only what you hold.
+- `kortix_permissions`: what the agent may do to the workspace, within its role. With
+  Drive-style access: rules in `policy_sets.kortix` (`kortix-yaml.md`). `--scopes` lists values. You grant only what you hold.
 - `env.required`: a session starts without it; its prompt names a missing one (`<credentials>`).
 - A skill: `skills/<name>/SKILL.md`, the folder named like the skill, not
   `kortix-*`; frontmatter `name` and a quoted `description` that says when

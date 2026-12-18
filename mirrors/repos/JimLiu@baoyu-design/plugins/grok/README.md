@@ -26,11 +26,11 @@ Install it from the [prebuilt Grok plugin repository](https://github.com/openart
 grok plugin install openartifactsai/open-artifacts-grok --trust
 ```
 
-Without network access to GitHub, download `open-artifacts-plugins.zip` from
+Without network access to GitHub, download `open-artifacts-grok.zip` from
 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases), extract it, and install the `grok/` folder:
 
 ```bash
-grok plugin install "/path/to/open-artifacts-plugins/grok" --trust
+grok plugin install "/path/to/open-artifacts-grok/grok" --trust
 ```
 
 `--trust` lets the plugin's hooks and MCP server run; without it Grok asks first. Start a new `grok` session to load

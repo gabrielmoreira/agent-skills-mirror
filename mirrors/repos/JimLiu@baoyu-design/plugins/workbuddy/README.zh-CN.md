@@ -20,7 +20,7 @@ open-artifacts agents install workbuddy
 
 手动安装，在 WorkBuddy 里：用[预构建插件仓库](https://github.com/openartifactsai/open-artifacts-workbuddy) `openartifactsai/open-artifacts-workbuddy` 添加一个插件市场（WorkBuddy 接受 `owner/repo`、git 地址、ZIP 地址或本地文件夹），再从里面安装 **Open Artifacts**。然后新建一个任务。
 
-连不上 GitHub 时，从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-plugins.zip`，解压到一个长期保留的位置，改为把解压出的 `open-artifacts-plugins` 文件夹添加为插件市场。WorkBuddy 先读插件市场的 `.codebuddy-plugin/marketplace.json`，再读 `.claude-plugin/` 里的，所以从这个文件夹装上的是这个插件（`workbuddy/`），不是 Claude Code 的那个。
+连不上 GitHub 时，从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-workbuddy.zip`，解压到一个长期保留的位置，改为把解压出的 `open-artifacts-workbuddy` 文件夹添加为插件市场。WorkBuddy 先读插件市场的 `.codebuddy-plugin/marketplace.json`，再读 `.claude-plugin/` 里的，所以从这个文件夹装上的是这个插件（`workbuddy/`），不是 Claude Code 的那个。
 
 ## 升级
 

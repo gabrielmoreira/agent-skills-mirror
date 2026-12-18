@@ -63,9 +63,8 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 ### 1. 作为 Agent 应用的插件（推荐）
 
-安装 **Node.js 22.18+**，然后按下表从各应用自己的预构建仓库或 npm 包安装插件：不用手动下载，插件内已包含 skill、
-后台服务和编辑器。连不上 GitHub 时，改为到 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 的
-**Assets** 下载 `open-artifacts-plugins.zip`，解压到一个长期保留的位置，按对应指南里的 ZIP 步骤安装。
+安装 **Node.js 22.18+**（从 GitHub 安装的应用还需要 Git），再运行下表中对应应用的命令，不用自己下载或解压文件。多数插件自带运行时和编辑器。豆包工作和 MiniMax Code 使用轻量启动器，首次使用时如果缺少兼容的运行时，会自动下载。电脑连不上 GitHub 时，可以用 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases)
+的 **Assets** 里每个应用各自的 ZIP（例如 `open-artifacts-codex.zip`），步骤见对应应用的指南。
 
 如果已经有 Open Artifacts，也可以让它来装：装的是它自带的插件，不用下载，离线也能装。用 Open Artifacts Desktop
 （侧边栏的 **Agent 插件**）或命令行（`npm install -g @openartifactsai/cli`），它会找到你电脑上的 agent 应用，显示每个应用里的插件版本，并为 Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、
@@ -90,17 +89,17 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [Cursor](plugins/cursor/README.md) | 运行 `git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.cursor/plugins/local/open-artifacts`，再运行 **Developer: Reload Window**。 |
 | [GitHub Copilot](plugins/copilot/README.md) CLI | 运行 `copilot plugin marketplace add openartifactsai/open-artifacts-copilot`，再运行 `copilot plugin install open-artifacts@open-artifacts`。 |
 | [GitHub Copilot 桌面应用](plugins/copilot/README.md#github-copilot-desktop-app) | 启用 MCP Apps 后，沿用 Copilot CLI 配置的 Open Artifacts MCP 服务，或在 **Customize → MCP** 添加 `open-artifacts mcp --harness copilot`。 |
-| VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 克隆 `https://github.com/openartifactsai/open-artifacts-copilot`，运行 **Chat: Install Plugin from Source**，选择包含 `plugin.json` 和 `mcp.json` 的文件夹。 |
+| VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 运行 **Chat: Install Plugin from Source**，填入 `https://github.com/openartifactsai/open-artifacts-copilot`。 |
 | [Antigravity](plugins/antigravity/README.md) | 运行 `agy plugin install https://github.com/openartifactsai/open-artifacts-agy`（或把解压出的 `antigravity/` 复制到 `~/.gemini/config/plugins/open-artifacts`），然后重启应用。 |
 | [Grok Build](plugins/grok/README.md) | 运行 `grok plugin install openartifactsai/open-artifacts-grok --trust`（或用 `grok plugin install` 安装解压出的 `grok/`），再开一个新的 `grok` 会话。 |
 | [ZCode](plugins/zcode/README.md) | 把 `https://github.com/openartifactsai/open-artifacts-zcode` 克隆到一个长期保留的位置，在插件市场里把这个文件夹添加为插件市场，再从列表安装 **Open Artifacts**。 |
 | [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | 运行 `devin plugins install openartifactsai/open-artifacts-devin`，再开一个新会话。 |
-| [WorkBuddy](plugins/workbuddy/README.zh-CN.md)（WorkBuddy AI 桌面应用） | 在 WorkBuddy 里把 `openartifactsai/open-artifacts-workbuddy`（或解压出的 `open-artifacts-plugins` 文件夹）添加为插件市场，从中安装 **Open Artifacts**，再新建一个任务。 |
-| [豆包工作](plugins/doubao/README.zh-CN.md)（Doubao Work，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install doubao`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**；npm 镜像还没同步时，在 `-y` 后面加上 `--registry=https://registry.npmjs.org`）。第一次会打印登录链接：打开它，核对验证码并同意授权，再运行一次。然后新建一个「本地电脑」任务，点名使用（「用 Open Artifacts 做……」），或在「技能」里选它；不点名的话豆包会用自带的技能。手动安装：从 Release 的 **Assets** 下载 `open-artifacts-doubao.zip`，在「插件 · 技能」的「插件」标签点「+ 添加」→「上传插件」。第一次使用会下载运行时（约 26 MB）。 |
-| [Kimi Work](plugins/kimi/README.zh-CN.md)（月之暗面的桌面应用，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install kimi`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 Kimi Work 里打开「插件」→「个人」，安装 **Open Artifacts**（＋）。它没有自己的仓库：手动安装时，把 `open-artifacts-plugins.zip` 解压到一个长期保留的位置，用指南里的命令登记其中的 `kimi/` 文件夹。 |
-| [MiniMax Code](plugins/minimax/README.zh-CN.md)（MiniMax 的桌面 agent 应用） | 运行 `npx -y @openartifactsai/cli@latest agents install minimax`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 MiniMax Code 里开一个新会话。它没有自己的仓库：手动安装时，把 `open-artifacts-plugins.zip` 里的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。电脑上没有运行时时，第一次使用会下载它。 |
+| [WorkBuddy](plugins/workbuddy/README.zh-CN.md)（WorkBuddy AI 桌面应用） | 在 WorkBuddy 里把 `openartifactsai/open-artifacts-workbuddy`（或解压出的 `open-artifacts-workbuddy` 文件夹）添加为插件市场，从中安装 **Open Artifacts**，再新建一个任务。 |
+| [豆包工作](plugins/doubao/README.zh-CN.md)（Doubao Work，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install doubao`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**；npm 镜像还没同步时，在 `-y` 后面加上 `--registry=https://registry.npmjs.org`）。第一次会打印登录链接：打开它，核对验证码并同意授权，再运行一次。然后新建一个「本地电脑」任务，点名使用（「用 Open Artifacts 做……」），或在「技能」里选它；不点名的话豆包会用自带的技能。手动安装：从 Release 的 **Assets** 下载 `open-artifacts-doubao.zip`，在「插件 · 技能」的「插件」标签点「+ 添加」→「上传插件」。缺少兼容运行时才会在首次使用时下载（约 40 MB）。 |
+| [Kimi Work](plugins/kimi/README.zh-CN.md)（月之暗面的桌面应用，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install kimi`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 Kimi Work 里打开「插件」→「个人」，安装 **Open Artifacts**（＋）。它没有自己的仓库：手动安装时，把 `open-artifacts-kimi.zip` 解压到一个长期保留的位置，用指南里的命令登记其中的 `kimi/` 文件夹。 |
+| [MiniMax Code](plugins/minimax/README.zh-CN.md)（MiniMax 的桌面 agent 应用） | 运行 `npx -y @openartifactsai/cli@latest agents install minimax`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 MiniMax Code 里开一个新会话。它没有自己的仓库：手动安装时，把 `open-artifacts-minimax.zip` 里的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。电脑上没有运行时时，第一次使用会下载它。 |
 | [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
-| [网页版 ChatGPT](plugins/chatgpt/README.md) | 从解压出的 `chatgpt/` 运行预构建连接器，再通过 HTTPS 接入。 |
+| [网页版 ChatGPT](plugins/chatgpt/README.md) | 用 `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` 运行连接器，再通过 HTTPS 接入。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifacts`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifacts`（没装 dsh 的话用 `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`，需要 pnpm）。 |
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
 | [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
@@ -150,8 +149,8 @@ npx skills add openartifactsai/open-artifacts-skills -g
 升级用 `npx skills update`。Open Artifacts 也能自己装这个 skill：`open-artifacts agents skill install --global`（在 `~/.agents/skills`
 里放一份完整副本），或 `open-artifacts agents skill install --project <文件夹>`（给项目放一份完整副本，大约 70 MB，别提交进 git；加 `--light` 则只放一个运行全局副本的很小的 `SKILL.md`，可以提交进仓库；加上 `--link .claude/skills`，Claude Code 读的也是这一份），
 见[安装与升级](plugins/README.md#for-any-other-agent-the-skill)。每个版本都会提交到 [openartifactsai/open-artifacts-skills](https://github.com/openartifactsai/open-artifacts-skills)
-并打上 `vX.Y.Z` tag。不用 Skills CLI 的话，把解压目录里的 `codex/skills/open-artifacts/` 复制到 Agent 的 skill 目录。
-在解压目录中可以运行：
+并打上 `vX.Y.Z` tag。不用 Skills CLI 的话，解压 `open-artifacts-codex.zip`，把 `open-artifacts-codex/` 下的 `codex/skills/open-artifacts/` 复制到 Agent 的 skill 目录。
+在 `open-artifacts-codex/` 目录中可以运行以下命令。
 
 ```bash
 node codex/skills/open-artifacts/scripts/open-artifacts.mjs artifact '{"action":"list","scope":"types"}'
@@ -228,7 +227,7 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
    `## [x.y.z] - 日期`，按 Added / Changed / Fixed 写清用户能感知的变化，并在文末补上对比链接。
 3. 提交后推送 tag（如 `v0.9.0`）。CHANGELOG.md 里没有这个版本的条目时，[Publish to npm](.github/workflows/publish-npm.yml)
    工作流会直接停下。有对应条目时，工作流通过 trusted publishing 发布 npm 上还没有的版本，并在该 tag 的 GitHub Release
-   上传 `open-artifacts-plugins.zip` 和豆包工作插件 `open-artifacts-doubao.zip`，用该条目作为发布说明。随后把每个插件的构建产物提交到各应用安装它的仓库
+   为每个插件分别上传 `open-artifacts-<app>.zip`，用该条目作为发布说明。随后把每个插件的构建产物提交到各应用安装它的仓库
    （`open-artifacts-claude-code`、`-codex`、`-copilot`、`-cursor`、`-devin`、`-zcode`、`-hermes`、`-agy`、`-grok`、`-workbuddy`、`-orca`），
    把 skill 提交到 `open-artifacts-skills`，并打上版本 tag，已安装的插件用各应用自己的更新命令就能升级。官网不在本仓库维护，在发布之后另行部署。
 
@@ -243,7 +242,7 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 Open Artifacts Desktop 共用版本号，使用独立的 `desktop-v<版本>` tag。[Desktop release 工作流](.github/workflows/desktop-release.yml)
 为 macOS 应用完成 Developer ID 签名、Apple 公证并在 GitHub 发布 ZIP / DMG 和更新清单，同一个 release 里还有 Windows x64
 安装程序和免安装 ZIP（暂未做代码签名）。macOS Apple Silicon 正式签名版默认从
-GitHub 检查桌面应用更新；有更新时，侧边栏“设置”右边显示更新按钮，点击可查看下载进度并重启安装，也可开启自动下载。
+GitHub 检查桌面应用更新；有更新时，侧边栏“设置”右边显示更新按钮，点击可查看下载进度并重启安装，本机服务随之一起更新，也可开启自动下载。
 Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装成应用的作品和 `open-artifact://` 链接都保留。
 配置见[桌面应用发布指南](apps/desktop/RELEASING.zh-CN.md)。
 

@@ -3,7 +3,7 @@
 # 🧠 Agent Master Skills
 
 <a href="https://myclaw.ai"><img src="https://img.shields.io/badge/Powered%20by-MyClaw.ai-blue?style=for-the-badge" /></a>
-<img src="https://img.shields.io/badge/Skills-3236%2B-orange?style=for-the-badge" alt="3236+ Skills" />
+<img src="https://img.shields.io/badge/Skills-3250%2B-orange?style=for-the-badge" alt="3250+ Skills" />
 <img src="https://img.shields.io/badge/Wöchentlich%20aktualisiert-green?style=for-the-badge" />
 
 **Sprachen:**

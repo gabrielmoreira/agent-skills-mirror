@@ -25,9 +25,9 @@ Install directly from the [prebuilt Antigravity plugin repository](https://githu
 agy plugin install https://github.com/openartifactsai/open-artifacts-agy
 ```
 
-If you prefer an offline ZIP or do not have the `agy` CLI, download `open-artifacts-plugins.zip` from
+If you prefer an offline ZIP or do not have the `agy` CLI, download `open-artifacts-antigravity.zip` from
 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases), extract it, and either install the `antigravity/`
-folder with `agy plugin install "/path/to/open-artifacts-plugins/antigravity"` or copy it to
+folder with `agy plugin install "/path/to/open-artifacts-antigravity/antigravity"` or copy it to
 `~/.gemini/config/plugins/open-artifacts/`.
 
 Restart Antigravity to load the MCP server. Antigravity asks you to allow each Open Artifacts tool call until you choose
@@ -67,7 +67,7 @@ working folder was not measured; when it does not, the agent sends the files thr
 
 - `mcp_config.json`: the `Artifact`, `ArtifactData`, `ArtifactComments` and `ShowArtifact` tools (stdio, through the local daemon),
   namespaced by Antigravity as `open-artifacts_open-artifacts`;
-  - `ShowArtifact` declares Antigravity MCP App entrypoints (`global` and `aux_pane`), so **Open Artifacts** appears in Antigravity's left sidebar (full page) and side pane `+` menu. Launched directly, it shows the same library page as the DSH plugin, Open Artifacts Desktop and the daemon's own address (`http://127.0.0.1:<port>/`): the running runtime's version beside the title (clicking it opens the changelog), "What's new", **Make something new** type tiles, artifact cards with thumbnails, search, filters, a New button (+) listing the types as the tiles do, the runtime update offer, under the title an Artifacts tab (the library) and a Settings tab (Models, Access & limits, Usage, Types, About; see [Settings](../../docs/settings.md#settings-on-the-home-page)). A card opens the artifact in the same view, with no top bar of the view's own: the artifact's bar starts with a home icon back to the library, and its title menu has **Open in browser**; a type tile makes an untitled artifact of that type and opens it (an editor that starts blank opens ready to edit, any other type opens on its hand-over prompt);
+  - `ShowArtifact` declares Antigravity MCP App entrypoints (`global` and `aux_pane`), so **Open Artifacts** appears in Antigravity's left sidebar (full page) and side pane `+` menu. Launched directly, it shows the same library page as the DSH plugin, Open Artifacts Desktop and the daemon's own address (`http://127.0.0.1:<port>/`): the running runtime's version beside the title (clicking it opens the changelog; a small dot marks notes not opened yet), **Make something new** type tiles, artifact cards with thumbnails, search, filters, a New button (+) listing the types as the tiles do, the runtime update offer, under the title an Artifacts tab (the library) and a Settings tab (Models, Access & limits, Usage, Types, About; see [Settings](../../docs/settings.md#settings-on-the-home-page)). A card opens the artifact in the same view, with no top bar of the view's own: the artifact's bar starts with a home icon back to the library, and its title menu has **Open in browser**; a type tile makes an untitled artifact of that type and opens it (an editor that starts blank opens ready to edit, any other type opens on its hand-over prompt);
 - `skills/open-artifacts/`: the skill, carrying the daemon;
 - `hooks.json`: `SessionStart`, `PreInvocation` and `Stop`.
 

@@ -1,25 +1,25 @@
-# Hinweise für KI-Agenten
+# Notes for AI agents
 
-Dieses Repository enthält den Skill `pagecite`: lokale PDFs über Seitenindex und seitenweise Markdown-Dateien sparsam sichten. Die Verfahrensanweisungen für die Nutzung stehen nur in [SKILL.md](SKILL.md).
+This repository contains the skill `pagecite`: review local PDFs economically through a page index and per-page Markdown files. The instructions for using it are only in [SKILL.md](SKILL.md).
 
-## Installation für Nutzer
+## Installation for users
 
-Wenn ein Nutzer dich bittet, das Werkzeug einzurichten:
+If a user asks you to set up the tool:
 
-1. Python 3.12 oder neuer prüfen (`python --version`, unter macOS/Linux `python3`). Fehlt `pypdfium2` oder `Pillow`, den Nutzer fragen und dann `python -m pip install -r scripts/requirements.txt` aus dem Skill-Ordner ausführen. Keine Systemeinstellungen oder Ausführungsrichtlinien ändern.
-2. Passenden Weg wählen:
+1. Check for Python 3.12 or newer (`python --version`, on macOS/Linux `python3`). If `pypdfium2` or `Pillow` is missing, ask the user and then run `python -m pip install -r scripts/requirements.txt` from the skill folder. Do not change system settings or execution policies.
+2. Choose the matching route:
    - **Claude Code:** `/plugin install pagecite --marketplace Sae-l/pagecite`
-   - **Codex:** `codex plugin marketplace add Sae-l/pagecite` und `codex plugin add pagecite@sae-l-skills`, danach neue Sitzung
-   - **Cursor, VS Code/Copilot oder ein bestimmtes Projekt:** Repository klonen, dann `python scripts/install_projekt.py "<vorhandener-projektordner>"`
-   Meldet Windows `Filename too long`, den Nutzer fragen, ob `git config --global core.longpaths true` gesetzt werden darf, und dann wiederholen.
-3. Prüfen: `python <skill-ordner>/scripts/sichtung.py --help` muss die Befehle `extract`, `check`, `search`, `read`, `render`, `save` zeigen.
-4. Erste Nutzung: `extract <pdf-ordner> <neuer-ausgabeordner>`, danach `search` und `read` wie in SKILL.md. Ausgabeordner nie in den PDF-Ordner legen und nie überschreiben.
+   - **Codex:** `codex plugin marketplace add Sae-l/pagecite` and `codex plugin add pagecite@sae-l-skills`, then a new session
+   - **Cursor, VS Code/Copilot or one specific project:** clone the repository, then `python scripts/install_projekt.py "<existing-project-folder>"`
+   If Windows reports `Filename too long`, ask the user whether `git config --global core.longpaths true` may be set, then retry.
+3. Check: `python <skill-folder>/scripts/sichtung.py --help` must list the commands `extract`, `check`, `search`, `read`, `render`, `save`.
+4. First use: `extract <pdf-folder> <new-output-folder>`, then `search` and `read` as in SKILL.md. Never put the output folder inside the PDF folder and never overwrite it.
 
-Details und Grenzen (Cloud ohne lokale Laufwerke, Updates): [docs/installation.md](docs/installation.md).
+Details and limits (cloud without local drives, updates): [docs/installation.md](docs/installation.md).
 
-## Arbeit am Repository
+## Working on the repository
 
-- Prüfungen wie in der CI (benötigt `reportlab`):
+- Checks as in CI (need `reportlab`):
   ```sh
   python -m pip install -r scripts/requirements.txt reportlab
   python scripts/selbsttest.py
@@ -28,9 +28,9 @@ Details und Grenzen (Cloud ohne lokale Laufwerke, Updates): [docs/installation.m
   python scripts/plugin_paket.py --check
   python scripts/pruefsummen.py
   ```
-- Nach Änderungen an `SKILL.md`, `scripts/`, `references/` oder `ARCHIVE.json`: `python scripts/plugin_paket.py`. `plugins/` ist eine erzeugte Kopie und wird nie von Hand bearbeitet.
-- Danach `python scripts/pruefsummen.py --fix`. Das Skript erneuert `SHA256SUMS` und `skill_sha256` in `ARCHIVE.json`. Neue Dateien zuerst als Zeile in `SHA256SUMS` eintragen.
-- `.gitattributes` setzt `* -text`: Zeilenenden jeder Datei unverändert lassen (`CHANGELOG.md` hat CRLF, die Skripte haben LF). Steuerzeichen wie `U+FFFE` im Quelltext als Escape `\ufffe` schreiben, nie als echtes Zeichen.
-- Lehrmaterialien, Kurs-PDFs und erzeugte Sichtungen gehören nicht ins Repository (siehe `.gitignore`); für Tests synthetische PDFs mit `reportlab` erzeugen.
-- `README.de.md` (Deutsch) inhaltlich parallel zu `README.md` (Englisch, Einstieg) halten, auch Versionsnummern bei Releases.
-- Einträge in `CHANGELOG.md` unter „Unveröffentlicht“; Commit-Titel kurz, z. B. `fix: …`, `feat: …`, `docs: …`. Weiteres in [CONTRIBUTING.md](CONTRIBUTING.md).
+- After changes to `SKILL.md`, `scripts/`, `references/` or `ARCHIVE.json`: `python scripts/plugin_paket.py`. `plugins/` is a generated copy and is never edited by hand.
+- Then `python scripts/pruefsummen.py --fix`. The script renews `SHA256SUMS` and `skill_sha256` in `ARCHIVE.json`. Add new files to `SHA256SUMS` as a line first.
+- `.gitattributes` sets `* -text`: keep every file's line endings unchanged (`CHANGELOG.md` has CRLF, the scripts have LF). Write control characters such as `U+FFFE` in source code as the escape `\ufffe`, never as the real character.
+- Teaching material, course PDFs and generated reviews do not belong in the repository (see `.gitignore`); for tests, create synthetic PDFs with `reportlab`.
+- Keep `README.de.md` (German) in line with `README.md` (English, entry point), including version numbers at releases.
+- Add entries to `CHANGELOG.md` under "Unreleased"; keep commit titles short, e.g. `fix: …`, `feat: …`, `docs: …`. More in [CONTRIBUTING.md](CONTRIBUTING.md).

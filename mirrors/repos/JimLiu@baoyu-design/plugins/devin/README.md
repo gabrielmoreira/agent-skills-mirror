@@ -36,9 +36,9 @@ cannot reach GitHub or to install the plugin that this Open Artifacts carries. `
 (Desktop: **Prepare the Folder**) assembles that folder in `<home>/agent-plugins/devin/` from the plugin Open Artifacts
 carries (nothing is downloaded), and the last step is `devin plugins install --local <that folder>`.
 
-Without network access to GitHub and without Open Artifacts, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without network access to GitHub and without Open Artifacts, download `open-artifacts-devin.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and install its `devin/` folder:
-`devin plugins install --local "/path/to/open-artifacts-plugins/devin"`. A plugin from a local folder installs only
+`devin plugins install --local "/path/to/open-artifacts-devin/devin"`. A plugin from a local folder installs only
 with `--local`, and is linked to that folder.
 
 ## Upgrade

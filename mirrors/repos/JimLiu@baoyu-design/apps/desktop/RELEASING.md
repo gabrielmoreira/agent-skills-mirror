@@ -151,12 +151,18 @@ in all upload and public download checks. No mutable branch feed, update server 
 The app checks the public `openartifactsai/open-artifacts` GitHub Releases API 15 seconds after launch and every 6 hours,
 selecting the highest newer stable `desktop-v*` release with an uploaded arm64 ZIP and feed. Drafts, prereleases,
 npm tags and releases without update metadata are skipped. API or metadata failures show a retryable error.
-Settings → Service & updates and the app menu's Check for App Updates offer manual checks. A newer version
+Settings → Service & updates and the app menu's Check for Updates… offer manual checks. A newer version
 adds an Update button at the bottom of the sidebar, to the right of Settings; with no update, the button is absent.
 Clicking it starts the download and opens a window with actual byte progress, percentage and transferred/total MB.
 Cancel Download stops the remote transfer; closing the window lets it continue in the background. Automatic
 checks default on; automatic downloads default off. These preferences are stored as `appAutoCheck` and
-`appAutoDownload` in the app's `<userData>/settings.json`, independently of runtime update policy.
+`appAutoDownload` in the app's `<userData>/settings.json`.
+
+The app's update is the only one it offers: the runtime of the same version is inside, and takes a running older
+daemon's place when the new app connects. The runtime update policy is about other apps' pages. When the daemon was
+updated first (the command line, a plugin), the app downloads its own release of that version by itself while automatic
+checks are on, even with automatic downloads off, and installs it on restart or quit; a version whose download the
+person cancelled is not downloaded again this way.
 
 Chromium downloads the ZIP with progress and verifies its exact size and SHA-256. A capability-protected loopback
 endpoint hands only that verified ZIP to Electron's native macOS updater, which checks integrity and code signing

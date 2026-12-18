@@ -355,7 +355,11 @@ is no other door: the read-only `x-kortix-admin-bypass` header was retired on
   Exit revokes it. A new grant revokes the one it replaces.
 - Inside the grant the operator acts as the account owner and holds session
   oversight: a member's private session opens. Routes that create access
-  outliving the grant (tokens, members, SSO, shares, connections) answer 403.
+  outliving the grant (tokens, members, SSO, shares, connections, channels,
+  the model policy) answer 403 `impersonation_invalid`. So does a session
+  create that files the session into a Space or a group, forks one or starts
+  a child, and a route a grant decision replays in-process
+  (`shared/in-process-caller.ts`).
 - The customer's audit log records `admin.impersonate.start`, `.stop`, one
   `admin.impersonate.action` per write, and
   `project.admin_oversight_session_read` the first time each private session

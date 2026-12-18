@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/hve-core` — 26 default patterns, 4 followed patterns, 79 file(s) materialized.
+Mirror of `microsoft/hve-core` — 26 default patterns, 4 followed patterns, 62 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/hve-core` — 26 default patterns, 4 followed patterns, 79 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 79 |
+| Files         | 62 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,71 +76,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`.github/skills/session-log-canvas-update/SKILL.md`](.github/skills/session-log-canvas-update/SKILL.md) |
 | 13 | ✓ | [`.github/skills/setup-local-dev/SKILL.md`](.github/skills/setup-local-dev/SKILL.md) |
 | 14 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 15 | ✓ | [`docs/contributing/ai-artifacts-common.md`](docs/contributing/ai-artifacts-common.md) |
-| 16 | ✓ | [`docs/contributing/branch-protection.md`](docs/contributing/branch-protection.md) |
-| 17 | ✓ | [`docs/contributing/custom-agents.md`](docs/contributing/custom-agents.md) |
-| 18 | ✓ | [`docs/contributing/instructions.md`](docs/contributing/instructions.md) |
-| 19 | ✓ | [`docs/contributing/prompts.md`](docs/contributing/prompts.md) |
-| 20 | ✓ | [`docs/contributing/skills.md`](docs/contributing/skills.md) |
-| 21 | ✓ | [`docs/customization/custom-agents.md`](docs/customization/custom-agents.md) |
-| 22 | ✓ | [`docs/customization/instructions.md`](docs/customization/instructions.md) |
-| 23 | ✓ | [`docs/customization/prompts.md`](docs/customization/prompts.md) |
-| 24 | ✓ | [`docs/customization/skills.md`](docs/customization/skills.md) |
-| 25 | ✓ | [`docs/security/branch-protection.md`](docs/security/branch-protection.md) |
-| 26 | ✓ | [`docs/security/code-scanning-alert-lifecycle.md`](docs/security/code-scanning-alert-lifecycle.md) |
-| 27 | ✓ | [`docs/security/dangerous-workflow-detection.md`](docs/security/dangerous-workflow-detection.md) |
-| 28 | ✓ | [`docs/security/dependency-pinning.md`](docs/security/dependency-pinning.md) |
-| 29 | ✓ | [`docs/security/fuzzing.md`](docs/security/fuzzing.md) |
-| 30 | ✓ | [`docs/security/security-model.md`](docs/security/security-model.md) |
-| 31 | ✓ | [`plugins/base/skills/code-review/SECURITY.md`](plugins/base/skills/code-review/SECURITY.md) |
-| 32 | ✓ | [`plugins/base/skills/code-review/SKILL.md`](plugins/base/skills/code-review/SKILL.md) |
-| 33 | ✓ | [`plugins/base/skills/hve-builder/references/vally/eval-suite-routing.md`](plugins/base/skills/hve-builder/references/vally/eval-suite-routing.md) |
-| 34 | ✓ | [`plugins/base/skills/hve-builder/references/vally/grader-catalog.md`](plugins/base/skills/hve-builder/references/vally/grader-catalog.md) |
-| 35 | ✓ | [`plugins/base/skills/hve-builder/references/vally/grader-robustness.md`](plugins/base/skills/hve-builder/references/vally/grader-robustness.md) |
-| 36 | ✓ | [`plugins/base/skills/hve-builder/references/vally/instructions.md`](plugins/base/skills/hve-builder/references/vally/instructions.md) |
-| 37 | ✓ | [`plugins/base/skills/hve-builder/references/vally/prompts.md`](plugins/base/skills/hve-builder/references/vally/prompts.md) |
-| 38 | ✓ | [`plugins/base/skills/hve-builder/references/vally/refusal-taxonomy.md`](plugins/base/skills/hve-builder/references/vally/refusal-taxonomy.md) |
-| 39 | ✓ | [`plugins/base/skills/hve-builder/references/vally/skills.md`](plugins/base/skills/hve-builder/references/vally/skills.md) |
-| 40 | ✓ | [`plugins/base/skills/hve-builder/SKILL.md`](plugins/base/skills/hve-builder/SKILL.md) |
-| 41 | ✓ | [`plugins/base/skills/hve-setup/SECURITY.md`](plugins/base/skills/hve-setup/SECURITY.md) |
-| 42 | ✓ | [`plugins/base/skills/hve-setup/SKILL.md`](plugins/base/skills/hve-setup/SKILL.md) |
-| 43 | ✓ | [`plugins/base/skills/rpi/SKILL.md`](plugins/base/skills/rpi/SKILL.md) |
-| 44 | ✓ | [`plugins/delivery/skills/backlog/SECURITY.md`](plugins/delivery/skills/backlog/SECURITY.md) |
-| 45 | ✓ | [`plugins/delivery/skills/backlog/SKILL.md`](plugins/delivery/skills/backlog/SKILL.md) |
-| 46 | ✓ | [`plugins/delivery/skills/documentation/SKILL.md`](plugins/delivery/skills/documentation/SKILL.md) |
-| 47 | ✓ | [`plugins/delivery/skills/git-workflow/SECURITY.md`](plugins/delivery/skills/git-workflow/SECURITY.md) |
-| 48 | ✓ | [`plugins/delivery/skills/git-workflow/SKILL.md`](plugins/delivery/skills/git-workflow/SKILL.md) |
-| 49 | ✓ | [`plugins/delivery/skills/investigation/SKILL.md`](plugins/delivery/skills/investigation/SKILL.md) |
-| 50 | ✓ | [`plugins/experimentation/skills/caveman/SKILL.md`](plugins/experimentation/skills/caveman/SKILL.md) |
-| 51 | ✓ | [`plugins/experimentation/skills/copilot-otel-metrics/SECURITY.md`](plugins/experimentation/skills/copilot-otel-metrics/SECURITY.md) |
-| 52 | ✓ | [`plugins/experimentation/skills/copilot-otel-metrics/SKILL.md`](plugins/experimentation/skills/copilot-otel-metrics/SKILL.md) |
-| 53 | ✓ | [`plugins/experimentation/skills/demo-setup/SKILL.md`](plugins/experimentation/skills/demo-setup/SKILL.md) |
-| 54 | ✓ | [`plugins/experimentation/skills/mural/SECURITY.md`](plugins/experimentation/skills/mural/SECURITY.md) |
-| 55 | ✓ | [`plugins/experimentation/skills/mural/SKILL.md`](plugins/experimentation/skills/mural/SKILL.md) |
-| 56 | ✓ | [`plugins/planning/skills/ai-evaluation/SKILL.md`](plugins/planning/skills/ai-evaluation/SKILL.md) |
-| 57 | ✓ | [`plugins/planning/skills/architecture/SKILL.md`](plugins/planning/skills/architecture/SKILL.md) |
-| 58 | ✓ | [`plugins/planning/skills/data-engineering/SKILL.md`](plugins/planning/skills/data-engineering/SKILL.md) |
-| 59 | ✓ | [`plugins/planning/skills/data-science/SKILL.md`](plugins/planning/skills/data-science/SKILL.md) |
-| 60 | ✓ | [`plugins/planning/skills/design-thinking/SECURITY.md`](plugins/planning/skills/design-thinking/SECURITY.md) |
-| 61 | ✓ | [`plugins/planning/skills/design-thinking/SKILL.md`](plugins/planning/skills/design-thinking/SKILL.md) |
-| 62 | ✓ | [`plugins/planning/skills/engagement-reporting/SKILL.md`](plugins/planning/skills/engagement-reporting/SKILL.md) |
-| 63 | ✓ | [`plugins/planning/skills/presentation-media-production/SECURITY.md`](plugins/planning/skills/presentation-media-production/SECURITY.md) |
-| 64 | ✓ | [`plugins/planning/skills/presentation-media-production/SKILL.md`](plugins/planning/skills/presentation-media-production/SKILL.md) |
-| 65 | ✓ | [`plugins/planning/skills/requirements/SKILL.md`](plugins/planning/skills/requirements/SKILL.md) |
-| 66 | ✓ | [`plugins/planning/skills/ux-design/SKILL.md`](plugins/planning/skills/ux-design/SKILL.md) |
-| 67 | ✓ | [`plugins/trust-and-safety/skills/accessibility/SECURITY.md`](plugins/trust-and-safety/skills/accessibility/SECURITY.md) |
-| 68 | ✓ | [`plugins/trust-and-safety/skills/accessibility/SKILL.md`](plugins/trust-and-safety/skills/accessibility/SKILL.md) |
-| 69 | ✓ | [`plugins/trust-and-safety/skills/privacy/SKILL.md`](plugins/trust-and-safety/skills/privacy/SKILL.md) |
-| 70 | ✓ | [`plugins/trust-and-safety/skills/responsible-ai/references/risk-and-harm/security-model.md`](plugins/trust-and-safety/skills/responsible-ai/references/risk-and-harm/security-model.md) |
-| 71 | ✓ | [`plugins/trust-and-safety/skills/responsible-ai/SKILL.md`](plugins/trust-and-safety/skills/responsible-ai/SKILL.md) |
-| 72 | ✓ | [`plugins/trust-and-safety/skills/security/SECURITY.md`](plugins/trust-and-safety/skills/security/SECURITY.md) |
-| 73 | ✓ | [`plugins/trust-and-safety/skills/security/SKILL.md`](plugins/trust-and-safety/skills/security/SKILL.md) |
-| 74 | ✓ | [`plugins/trust-and-safety/skills/supply-chain/SECURITY.md`](plugins/trust-and-safety/skills/supply-chain/SECURITY.md) |
-| 75 | ✓ | [`plugins/trust-and-safety/skills/supply-chain/SKILL.md`](plugins/trust-and-safety/skills/supply-chain/SKILL.md) |
-| 76 | → | [`docs/security/README.md`](docs/security/README.md) |
-| 77 | → | [`docs/security/sbom-verification.md`](docs/security/sbom-verification.md) |
-| 78 | → | [`docs/security/vex-verification.md`](docs/security/vex-verification.md) |
-| 79 | → | [`SECURITY.md`](SECURITY.md) |
+| 15 | ✓ | [`docs/contributing/skills.md`](docs/contributing/skills.md) |
+| 16 | ✓ | [`docs/customization/skills.md`](docs/customization/skills.md) |
+| 17 | ✓ | [`plugins/base/skills/code-review/SECURITY.md`](plugins/base/skills/code-review/SECURITY.md) |
+| 18 | ✓ | [`plugins/base/skills/code-review/SKILL.md`](plugins/base/skills/code-review/SKILL.md) |
+| 19 | ✓ | [`plugins/base/skills/hve-builder/references/vally/eval-suite-routing.md`](plugins/base/skills/hve-builder/references/vally/eval-suite-routing.md) |
+| 20 | ✓ | [`plugins/base/skills/hve-builder/references/vally/grader-catalog.md`](plugins/base/skills/hve-builder/references/vally/grader-catalog.md) |
+| 21 | ✓ | [`plugins/base/skills/hve-builder/references/vally/grader-robustness.md`](plugins/base/skills/hve-builder/references/vally/grader-robustness.md) |
+| 22 | ✓ | [`plugins/base/skills/hve-builder/references/vally/refusal-taxonomy.md`](plugins/base/skills/hve-builder/references/vally/refusal-taxonomy.md) |
+| 23 | ✓ | [`plugins/base/skills/hve-builder/references/vally/skills.md`](plugins/base/skills/hve-builder/references/vally/skills.md) |
+| 24 | ✓ | [`plugins/base/skills/hve-builder/SKILL.md`](plugins/base/skills/hve-builder/SKILL.md) |
+| 25 | ✓ | [`plugins/base/skills/hve-setup/SECURITY.md`](plugins/base/skills/hve-setup/SECURITY.md) |
+| 26 | ✓ | [`plugins/base/skills/hve-setup/SKILL.md`](plugins/base/skills/hve-setup/SKILL.md) |
+| 27 | ✓ | [`plugins/base/skills/rpi/SKILL.md`](plugins/base/skills/rpi/SKILL.md) |
+| 28 | ✓ | [`plugins/delivery/skills/backlog/SECURITY.md`](plugins/delivery/skills/backlog/SECURITY.md) |
+| 29 | ✓ | [`plugins/delivery/skills/backlog/SKILL.md`](plugins/delivery/skills/backlog/SKILL.md) |
+| 30 | ✓ | [`plugins/delivery/skills/documentation/SKILL.md`](plugins/delivery/skills/documentation/SKILL.md) |
+| 31 | ✓ | [`plugins/delivery/skills/git-workflow/SECURITY.md`](plugins/delivery/skills/git-workflow/SECURITY.md) |
+| 32 | ✓ | [`plugins/delivery/skills/git-workflow/SKILL.md`](plugins/delivery/skills/git-workflow/SKILL.md) |
+| 33 | ✓ | [`plugins/delivery/skills/investigation/SKILL.md`](plugins/delivery/skills/investigation/SKILL.md) |
+| 34 | ✓ | [`plugins/experimentation/skills/caveman/SKILL.md`](plugins/experimentation/skills/caveman/SKILL.md) |
+| 35 | ✓ | [`plugins/experimentation/skills/copilot-otel-metrics/SECURITY.md`](plugins/experimentation/skills/copilot-otel-metrics/SECURITY.md) |
+| 36 | ✓ | [`plugins/experimentation/skills/copilot-otel-metrics/SKILL.md`](plugins/experimentation/skills/copilot-otel-metrics/SKILL.md) |
+| 37 | ✓ | [`plugins/experimentation/skills/demo-setup/SKILL.md`](plugins/experimentation/skills/demo-setup/SKILL.md) |
+| 38 | ✓ | [`plugins/experimentation/skills/mural/SECURITY.md`](plugins/experimentation/skills/mural/SECURITY.md) |
+| 39 | ✓ | [`plugins/experimentation/skills/mural/SKILL.md`](plugins/experimentation/skills/mural/SKILL.md) |
+| 40 | ✓ | [`plugins/planning/skills/ai-evaluation/SKILL.md`](plugins/planning/skills/ai-evaluation/SKILL.md) |
+| 41 | ✓ | [`plugins/planning/skills/architecture/SKILL.md`](plugins/planning/skills/architecture/SKILL.md) |
+| 42 | ✓ | [`plugins/planning/skills/data-engineering/SKILL.md`](plugins/planning/skills/data-engineering/SKILL.md) |
+| 43 | ✓ | [`plugins/planning/skills/data-science/SKILL.md`](plugins/planning/skills/data-science/SKILL.md) |
+| 44 | ✓ | [`plugins/planning/skills/design-thinking/SECURITY.md`](plugins/planning/skills/design-thinking/SECURITY.md) |
+| 45 | ✓ | [`plugins/planning/skills/design-thinking/SKILL.md`](plugins/planning/skills/design-thinking/SKILL.md) |
+| 46 | ✓ | [`plugins/planning/skills/engagement-reporting/SKILL.md`](plugins/planning/skills/engagement-reporting/SKILL.md) |
+| 47 | ✓ | [`plugins/planning/skills/presentation-media-production/SECURITY.md`](plugins/planning/skills/presentation-media-production/SECURITY.md) |
+| 48 | ✓ | [`plugins/planning/skills/presentation-media-production/SKILL.md`](plugins/planning/skills/presentation-media-production/SKILL.md) |
+| 49 | ✓ | [`plugins/planning/skills/requirements/SKILL.md`](plugins/planning/skills/requirements/SKILL.md) |
+| 50 | ✓ | [`plugins/planning/skills/ux-design/SKILL.md`](plugins/planning/skills/ux-design/SKILL.md) |
+| 51 | ✓ | [`plugins/trust-and-safety/skills/accessibility/SECURITY.md`](plugins/trust-and-safety/skills/accessibility/SECURITY.md) |
+| 52 | ✓ | [`plugins/trust-and-safety/skills/accessibility/SKILL.md`](plugins/trust-and-safety/skills/accessibility/SKILL.md) |
+| 53 | ✓ | [`plugins/trust-and-safety/skills/privacy/SKILL.md`](plugins/trust-and-safety/skills/privacy/SKILL.md) |
+| 54 | ✓ | [`plugins/trust-and-safety/skills/responsible-ai/SKILL.md`](plugins/trust-and-safety/skills/responsible-ai/SKILL.md) |
+| 55 | ✓ | [`plugins/trust-and-safety/skills/security/SECURITY.md`](plugins/trust-and-safety/skills/security/SECURITY.md) |
+| 56 | ✓ | [`plugins/trust-and-safety/skills/security/SKILL.md`](plugins/trust-and-safety/skills/security/SKILL.md) |
+| 57 | ✓ | [`plugins/trust-and-safety/skills/supply-chain/SECURITY.md`](plugins/trust-and-safety/skills/supply-chain/SECURITY.md) |
+| 58 | ✓ | [`plugins/trust-and-safety/skills/supply-chain/SKILL.md`](plugins/trust-and-safety/skills/supply-chain/SKILL.md) |
+| 59 | → | [`docs/security/README.md`](docs/security/README.md) |
+| 60 | → | [`docs/security/sbom-verification.md`](docs/security/sbom-verification.md) |
+| 61 | → | [`docs/security/vex-verification.md`](docs/security/vex-verification.md) |
+| 62 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

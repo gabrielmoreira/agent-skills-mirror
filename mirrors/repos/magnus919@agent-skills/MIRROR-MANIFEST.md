@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `magnus919/agent-skills` — 26 default patterns, 17 followed patterns, 502 file(s) materialized.
+Mirror of `magnus919/agent-skills` — 26 default patterns, 18 followed patterns, 503 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `magnus919/agent-skills` — 26 default patterns, 17 followed patterns
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 17 |
-| Files         | 502 |
+| Followed pats | 18 |
+| Files         | 503 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -57,6 +57,7 @@ Mirror of `magnus919/agent-skills` — 26 default patterns, 17 followed patterns
 - `references/skill-triggers.md`
 - `agent-skills/references/skill-boundaries.md`
 - `agent-skills/references/skill-migration.md`
+- `docs/release-notes.md`
 - `references/agent-trust-routes.md`
 - `meshcore/references/skill-migration.md`
 - `docs/repository-readiness-qualification.md`
@@ -569,14 +570,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 492 | → | [`docs/harness-installation.md`](docs/harness-installation.md) |
 | 493 | → | [`docs/jev-ci-reference-runlog.md`](docs/jev-ci-reference-runlog.md) |
 | 494 | → | [`docs/magnus-mode-maintenance.md`](docs/magnus-mode-maintenance.md) |
-| 495 | → | [`docs/repository-readiness-qualification.md`](docs/repository-readiness-qualification.md) |
-| 496 | → | [`docs/skill-consolidation-pilot.md`](docs/skill-consolidation-pilot.md) |
-| 497 | → | [`FAILURE-MODE-INDEX.md`](FAILURE-MODE-INDEX.md) |
-| 498 | → | [`LICENSE.md`](LICENSE.md) |
-| 499 | → | [`meshcore/references/skill-migration.md`](meshcore/references/skill-migration.md) |
-| 500 | → | [`README.md`](README.md) |
-| 501 | → | [`references/agent-trust-routes.md`](references/agent-trust-routes.md) |
-| 502 | → | [`references/skill-triggers.md`](references/skill-triggers.md) |
+| 495 | → | [`docs/release-notes.md`](docs/release-notes.md) |
+| 496 | → | [`docs/repository-readiness-qualification.md`](docs/repository-readiness-qualification.md) |
+| 497 | → | [`docs/skill-consolidation-pilot.md`](docs/skill-consolidation-pilot.md) |
+| 498 | → | [`FAILURE-MODE-INDEX.md`](FAILURE-MODE-INDEX.md) |
+| 499 | → | [`LICENSE.md`](LICENSE.md) |
+| 500 | → | [`meshcore/references/skill-migration.md`](meshcore/references/skill-migration.md) |
+| 501 | → | [`README.md`](README.md) |
+| 502 | → | [`references/agent-trust-routes.md`](references/agent-trust-routes.md) |
+| 503 | → | [`references/skill-triggers.md`](references/skill-triggers.md) |
 
 ---
 

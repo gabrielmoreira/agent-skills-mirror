@@ -142,7 +142,7 @@ refused (`chip_place`).
 | `type` | Where | Fields |
 |---|---|---|
 | `pending` | alone on its line | `intent`: what the section will hold. Shown as a placeholder until replaced; an export leaves it out and counts it in `notes`. |
-| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional `caption`. See `reference/charts.md`. |
+| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional `caption`, `align` (`left`, `center`, `right`) and `width` (`small`, `medium`, `large`, `full` for the text's width, or `1200` for the whole page's width, past the text on both sides). See `reference/charts.md`. |
 | `paragraph` | alone on its line | An empty paragraph whose id you want (`keys`). |
 | `date` | in text | `value`: `YYYY-MM-DD`. |
 | `mention` | in text | `user: "me"` (the person at this computer, for whom you act), or `ref: "file/<tab id>"`, a link to a tab (`file/$lid:<alias>` at birth). Read back, a chip a person put in carries the name it showed as `label`; a link chip always shows its tab's current name. |

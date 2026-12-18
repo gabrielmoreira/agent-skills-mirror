@@ -69,7 +69,7 @@ node <skill>/scripts/open-artifacts.mjs artifact --file request.json
 `node <skill>/scripts/open-artifacts.mjs --version`（或 `-v`）打印运行时的版本。
 
 轻量 skill（比如豆包工作或 MiniMax Code 插件里的那个）不带 daemon：它的 `scripts/open-artifacts.mjs` 是一个小启动器，运行这台电脑上不低于
-skill 版本的最新运行时；一个都没有时，第一次运行会下载正好这个版本（下载约 26 MB，进度写在 stderr 上，等它下完）。在 MiniMax Code 里，
+skill 版本的最新运行时；一个都没有时，第一次运行会下载正好这个版本（下载约 40 MB，进度写在 stderr 上，等它下完）。在 MiniMax Code 里，
 插件的 MCP 服务器也经这个启动器运行，所以它第一次启动可能要这么久。豆包工作的 skill
 目录在 `Application Support` 下面，路径要加引号：`node "<skill>/scripts/open-artifacts.mjs" …`。
 `node "<skill>/scripts/open-artifacts.mjs" runtime-path` 告诉你会用哪个运行时，不下载任何东西。下载被拒或失败时，把命令

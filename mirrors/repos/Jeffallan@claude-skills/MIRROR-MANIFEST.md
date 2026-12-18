@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Jeffallan/claude-skills` — 26 default patterns, 2 followed patterns, 87 file(s) materialized.
+Mirror of `Jeffallan/claude-skills` — 26 default patterns, 2 followed patterns, 86 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Jeffallan/claude-skills` — 26 default patterns, 2 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 87 |
+| Files         | 86 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -139,14 +139,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 77 | ✓ | [`plugin/skills/terraform-engineer/SKILL.md`](plugin/skills/terraform-engineer/SKILL.md) |
 | 78 | ✓ | [`plugin/skills/test-master/SKILL.md`](plugin/skills/test-master/SKILL.md) |
 | 79 | ✓ | [`plugin/skills/the-fool/SKILL.md`](plugin/skills/the-fool/SKILL.md) |
-| 80 | ✓ | [`plugin/skills/ticket-guard/SKILL.md`](plugin/skills/ticket-guard/SKILL.md) |
-| 81 | ✓ | [`plugin/skills/typescript-pro/SKILL.md`](plugin/skills/typescript-pro/SKILL.md) |
-| 82 | ✓ | [`plugin/skills/vue-expert-js/SKILL.md`](plugin/skills/vue-expert-js/SKILL.md) |
-| 83 | ✓ | [`plugin/skills/vue-expert/SKILL.md`](plugin/skills/vue-expert/SKILL.md) |
-| 84 | ✓ | [`plugin/skills/websocket-engineer/SKILL.md`](plugin/skills/websocket-engineer/SKILL.md) |
-| 85 | ✓ | [`plugin/skills/wordpress-pro/SKILL.md`](plugin/skills/wordpress-pro/SKILL.md) |
-| 86 | → | [`docs/intake-findings.md`](docs/intake-findings.md) |
-| 87 | → | [`docs/README.md`](docs/README.md) |
+| 80 | ✓ | [`plugin/skills/typescript-pro/SKILL.md`](plugin/skills/typescript-pro/SKILL.md) |
+| 81 | ✓ | [`plugin/skills/vue-expert-js/SKILL.md`](plugin/skills/vue-expert-js/SKILL.md) |
+| 82 | ✓ | [`plugin/skills/vue-expert/SKILL.md`](plugin/skills/vue-expert/SKILL.md) |
+| 83 | ✓ | [`plugin/skills/websocket-engineer/SKILL.md`](plugin/skills/websocket-engineer/SKILL.md) |
+| 84 | ✓ | [`plugin/skills/wordpress-pro/SKILL.md`](plugin/skills/wordpress-pro/SKILL.md) |
+| 85 | → | [`docs/intake-findings.md`](docs/intake-findings.md) |
+| 86 | → | [`docs/README.md`](docs/README.md) |
 
 ---
 

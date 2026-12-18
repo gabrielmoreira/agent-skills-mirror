@@ -352,6 +352,15 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - At 1200px two bars float on top. Playback holds Play, Back to the start and Loop, a divider, then the time (and Mute, for a film with sound); Actions ends with Export, Full screen, More and Properties. Neither has a shape menu or a Comments button (comments sit in the Shell's header).
 - At 340px the two join into one bar at the bottom, with Properties in it.
 
+**Motion: the scene cards as the playhead's track, and comment pins over them** (`motion.test.mjs`, "scene cards and timeline pins", the 5 s playback film at 1200×800, Chrome only)
+
+- One slider, **Playhead**, lies on the cards and no scrub track sits over them. A press at 80% goes to 0:04 and marks the Outro card, a drag to 30% takes the film to 0:01.5 with the line under the pointer, and a resting pointer shows a line at its moment without moving the film. With no comments no room is kept for pins.
+- A drag from 30% to 60% runs a bar over the cards from 0:01.5 to 0:03 with the playhead at the pointer, and the preview says the stretch. On release **Comment on 0:01.5–0:03.0** and **Loop** stand over its middle; Escape, or a step of the playhead, takes them away, and a drag of 2 px offers nothing. Two clicks offer what lies between them, and **Loop** plays it over and over.
+- **Comment on…** opens the composer right of the stretch's middle, over the cards. The thread opens beside its pin, level with the pin's foot, from the pin and from a press on the cards inside the stretch, with the playhead at the stretch's start.
+- Focus on the playhead and on a scene's button keeps the page up (before the fix a hook behind a condition crashed it), and the arrow keys move the film.
+- A comment at 0:01 has a stem there and a pin over the cards with its author's initial and no number; one on 0:03.5–0:04.5 has a bar along that stretch and its pin at the middle. A press on a pin goes to the moment and opens the thread.
+- Six comments within 50 ms show three pins and **+3**, with all six stems. **+3** opens the group with the row to itself, and Escape closes it.
+
 **Motion: an export's sound, how far it has come and its cancel** (`motion.test.mjs`, three cases in "band" that render from the audio package itself, and the "says how far the sound has come" case in "current format", Chrome only)
 
 - A 30 s score under a loudness target with a line said over it renders in two passes (the score alone, measured, then the film), telling how far it has come from 0 to 1 at each stretch's stop, the measure as the first half and the film as the second. Before the fix it said nothing until the sound was made.
@@ -385,6 +394,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A stale `base`, an unknown edit and an unknown key are refused as JSON on stderr, and the revision stays.
 - `check` passes the Sheet. `export` writes an Excel file, and `--csv --sheet` the shown values of one sheet.
 - A Sheet with a named range, default values with limits and a protected range: `export` lists what Excel loses in words (cells can't be reset to their defaults, protected cells are locked with no password), never an engine code such as `defaultValues`. The three are set with `setNamedRange`, `saveAsDefaults` and `setLimits`, and `setProtection`. After the named cells' column is deleted, `readSheets` gives the name with a `null` range, not `#REF!`.
+- `TODAY()` and `NOW()` the agent wrote show the date as soon as the page opens, and move to the next day in a page left open (its clock put forward, its minute timers sped up) with no word from the server.
 - `open` serves the page and reuses the address. In Chrome, the grid shows the sheet, and an `update` sent while it is open reaches the formula bar at once.
 - A connected table the agent fetches when the owner presses **Load data** (after **Run**): the records sent with `refresh` reach the grid and the bar counts them; a `refresh` with `failed` shows its reason on the bar.
 - A refresh the agent took and never answered (Chrome only, about a minute): a second tab's press is turned away with "Couldn’t refresh right now", and 61 s after the first request a press reaches the agent again. Before, the server held every press back for 15 minutes after an agent that ended its turn without records or `failed`.
@@ -455,10 +465,20 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A new doc is opened in the Shell and the daemon is stopped and started again under it. A call on the doc starts the Docs server again on its old port, which no longer has the old page open. A phrase is entered as one edit because the server can answer between keystrokes. Within 5 seconds the banner is `outdated` ("This page is out of date, so it can’t save"). The page shows the whole draft, refuses a further keystroke and has saved nothing. Its Reload saves the words once, and the reloaded page shows them with no banner.
 - The same with the words typed while the daemon is down: the banner says the edits wait (`unsaved`), the page waits out its retries for 6 seconds, and within 5 seconds of the daemon being back the banner is `outdated`; Reload saves the words once. Before, the page took the old port's `not_found` (refused with no CORS header, so the Shell saw a network error) for a server it could not reach, and kept saying "Some edits aren't saved. They're only on this page, so keep it open." although they could never be saved there.
 
-**Docs: wide tables** (`docs.test.mjs`, two cases in the "wide tables and folded sections" group, Chrome only)
+**Docs: wide tables** (`docs.test.mjs`, three cases in the "wide tables and folded sections" group, Chrome only)
 
 - A tall 16-column table docks a scrollbar at the foot of the window, from its wrapper's left edge; the bar and the table scroll together, and at the right end the table is no longer cut off on its right.
 - A 26-column table starts at the text's left edge, and its wrapper reaches to 24 px from the page's left edge. Scrolled by the width of the space left of the text, it is drawn there (a cell is under a point 40 px from the page's edge) and is cut off on both sides (`data-clip="left right"`, with the left edge drawn); at its right end only on the left. An 8-column table wider than the text that fits the room beside it starts at the text and does not scroll. Before the fix for issue #26, the wrapper stopped 48 px left of the text, so a scrolled table was cut off there and the space left of the centred text stayed empty.
+- A four-column table in a doc that is only read: for a guest with a view link and in Viewing, both 375 px wide with touch, and in a past version in a 760 px window. The table scrolls to its last column and the page has nothing to scroll sideways. Before, only an editable text put a table in a wrapper of its own, so it made the whole page 254 px wider than the phone.
+
+**Docs: text on a phone** (`docs.test.mjs`, the "a phone reads the text…" case in the "wide tables and folded sections" group, Chrome only)
+
+- A tab in Chinese at 375 px: the text is 17 px with lines 1.75 apart (29.75 px), an h2 is 23.375 px, the text is 20 px from the page's edges on both sides, the page does not scroll sideways and there are no page-edge marks (the tabs are in the menu). At 1440 px: 16 px, lines 28 px apart, 672 px wide. A tab in English: 17 px with lines 25.5 px apart on the phone, 16 px and 24 px on the desktop. Before, the text was 16 px with lines 1.5 apart in every script, between 52 px margins on a phone, and in a narrow desktop window the page-edge marks lay over the text.
+
+**Docs: a chart's width** (`docs.test.mjs`, the "a chart keeps its width…" case in the "wide tables and folded sections" group, Chrome only)
+
+- A bar chart (760 units wide) at 375 px with touch: it is drawn 672 px wide, the text's own width, and scrolls sideways in its frame; the page has nothing to scroll sideways. Before, it was shrunk to the phone's width, so its labels were too small to read.
+- In an 1800 px window it fits the text. **Set size** → **Full page width** saves `width: 1200` and lays it 1200 px wide, centred on the text; back at 375 px it is as wide as the text again and scrolls. The widget's **More actions** menu lists Refresh, Full page width (checked) and Delete widget; choosing Full page width there saves `width: "full"` and it fits the text, and Delete widget takes the chart out of the tab's file. Before, a chart had no full page width and no More actions menu.
 
 **Docs: the heading gutter and check items** (`docs.test.mjs`, a case in the "wide tables and folded sections" group, Chrome only)
 
@@ -638,6 +658,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 - A real daemon, started in the test's own process from source in a temporary home, and no agent session.
 - The home page (the library page, at `/`): its **Docs** tile makes an untitled doc and opens the Shell on the doc's editor, not the empty state, and the doc has `doc/doc.json` and no owner; its **Design** tile makes an untitled design, owned by nobody, that opens on the empty state.
+- The release notes of the version installed are no panel at the top of the home page: the version beside the title has a dot until the changelog was opened (a click on it), and it stays gone after a reload.
 - Its **New** button (+), at the end of the tab row, lists **Folder** and a rule, then the types, the same as the tiles (no **New session**: this page starts none), then a rule and **Import from link…**; **Sheets** from it makes an untitled sheet, owned by nobody, and opens its editor.
 - An empty whiteboard opens on the empty state with its hand-over prompt; **Start blank** opens its editor. An empty design shows no **Start blank**; its hand-over prompt tells the agent to ask the person what it should be when nothing says, and what the person types in **What should it be?** goes before that prompt. The prompt ends telling an agent on another home not to adopt the folder; the command line on a home of its own (its own daemon) adopting the url the prompt names is told the artifact is another home's (`not_found`, "Do not adopt the artifact's folder"), makes nothing there, and leaves the folder's `.artifact.json` and the artifact's owner as they were.
 - A Design System made blank opens on its welcome page; **Start by hand** brings its Colors section into view.
@@ -802,7 +823,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 **The Doubao Work plugin** (`doubao.test.mjs`, no browser; skipped, and says why, before `npm run build` and `node scripts/build-skill.mjs`)
 
 - The plugin the skill build writes (`skills/open-artifacts/vendor/agent-plugins/doubao/`, the same files as `dist/plugins/doubao/`), zipped with `writeDoubaoZip` as `node scripts/build-plugins.mjs` zips it, installed where Doubao Work copies a personal plugin's skill (`…/Application Support/DoubaoWork/…/.user_skills/open-artifacts/`, a path with a space) and run as Doubao runs a command: `node "<skill>/scripts/open-artifacts.mjs" …` in a task folder (`~/DoubaoWork/chats/<date>/<task>`) with `DOUBAO_OFFICE_AGENT_NAME`, `DOUBAO_SANDBOX_TYPE` and `MCP_VM_CONVERSATION_ID`, on a temporary `HOME` and `OPEN_ARTIFACTS_HOME`. The runtime it downloads is this build's `@openartifactsai/cli` (the built skill with the package's `package.json`, `npm pack`ed) on a fake npm registry on 127.0.0.1 (`OPEN_ARTIFACTS_REGISTRY`); nothing reaches the network. `note` is a static user type.
-- (a) The ZIP has no problem by `doubaoZipProblems`: within Doubao's limits (16 MB, 1024 entries, 2 MB a file), `plugin.json` at this build's version, the icon, `skills/open-artifacts/` with `SKILL.md` (`name`, `metadata.generated-by`, the quoted command line), `reference/new-type.md` and the launcher (under 200 KB, importing Node's built-ins only); no `src/`, `test/`, hooks or `README.md`. `dist/plugins/open-artifacts-doubao.zip` is checked too when it is there.
+- (a) The upload-ready `open-artifacts-doubao.zip` has no problem by `doubaoZipProblems`: within Doubao's limits (16 MB, 1024 entries, 2 MB a file), `plugin.json` at this build's version, the icon, `skills/open-artifacts/` with `SKILL.md` (`name`, `metadata.generated-by`, the quoted command line), `reference/new-type.md` and the launcher (under 200 KB, importing Node's built-ins only); no `src/`, `test/`, hooks or `README.md`. `dist/plugins/open-artifacts-doubao.zip` is checked too when it is there.
 - (b) `runtime-path` with nothing installed: no runtime, the version required, the home, and the registry the first call downloads from; the registry is asked nothing.
 - (c) With `OPEN_ARTIFACTS_RUNTIME_UPDATE=off` a command exits 1 with how to install a runtime by hand (Open Artifacts Desktop, or `npm install -g @openartifactsai/cli@<version>`); the registry is asked nothing and no runtime is installed.
 - (d) The first `artifact` call downloads exactly this version (the package metadata, sent gzip-encoded with the encoded size as `content-length` as registry.npmmirror.com sends it, then the tarball), says so on stderr (`正在下载…`, `已装好（sha512 已核对）`), installs it in `<home>/runtime/<version>/` with `.install.json` (the registry's integrity) and no staging folder left, and answers from a daemon of this version started from that folder.
@@ -907,6 +928,13 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - (a) While the app and its shell run, watch keeps running.
 - (b) The shell is killed outright: watch exits.
 - (c) The app is killed and its shell stays (as a monitor does on Windows): watch exits, and the shell ends after it.
+
+**Quitting DSH** (`dsh-quit.test.mjs`, no browser)
+
+- The built DSH plugin (`plugins/dsh/lib`, `vendor/`) runs in a process standing in for DSH (`lib/dsh-app.mjs`), in a temporary `OPEN_ARTIFACTS_HOME`. It starts the daemon from the vendored runtime and opens a data dashboard through its own `Artifact` tool, so a Data type server runs too. Skipped when the plugin is not built.
+- (a) With `endWithApp: true` the app is killed outright: the daemon and the type server end within 10 s, `daemon.json` and `daemon.lock` are gone, and `daemon.log` says which app quit.
+- (b) With `endWithApp: false` both still run 3 s after the app is killed.
+- (c) The app and then the daemon are killed outright, as Windows stops a daemon from outside: the type server ends by itself.
 
 **An agent's page in Orca** (`orca-open.test.mjs`, no browser; skipped on Windows)
 
@@ -1428,10 +1456,21 @@ suite becomes a source and the first dialog has none.
 - When two OIDC subjects have the same email address and only the second has verified it, the verified owner gets a separate admin account. The first person's existing session and a fresh sign-in both keep their member account without that email address.
 - Cloudflare Access with a team domain that does not resolve (`.invalid`, nothing reaches Cloudflare): an assertion signs nobody in, and the Worker's log has one `cloudflare access: assertion refused (keys: …)` line for two requests.
 
+**Cloudflare: a site Worker built from another entry** (`cloudflare-worker-entry.test.mjs`, no browser; `OA_WORKER_ENTRY` names `fixtures/cloudflare-worker-entry.mjs`, built into `deploy/cloudflare/dist-e2e-worker-entry`)
+
+- The entry is given as a path relative to the build's working directory. The route it adds answers with the version from `open-artifacts:build`; the product's health check still answers through the product's handler.
+- The rooms test Worker of the same build does not hold the entry.
+
 **Cloudflare: an artifact's object goes quiet** (`cloudflare-idle.test.mjs`, no browser; `wrangler dev` with `OA_DEBUG_STATS=1`)
 
 - One page left alone for 60 s: over an event stream the object stays the same instance, runs no SQL and only the two keep-alive timers. Over a WebSocket it must hibernate: the room's stats after the 60 s come from a new instance (`instance.id`) that took the socket over (`instance.resumedSockets` 1) and wrote no row, and no timer runs.
+- One artifact of each built-in type, each with a WebSocket open and left alone for 60 s: every object hibernates and sends its page nothing (a Sheet's used to send the time every minute, from a timer that kept it in memory).
 - After the last page leaves, the artifact closes within `OA_ROOM_IDLE_CLOSE_MS` and stops every timer; a request opens it again with the write made before. A page is closed in a `finally`, so one failed case does not leave a connection that the next case counts.
+
+**Cloudflare: the site hub hibernates with people connected** (`cloudflare-hub.test.mjs`; `wrangler dev` with `OA_DEBUG_STATS=1`; its second case needs Chrome)
+
+- A real daemon, linked, and nothing else for 60 s: the hub's stats then come from a new instance (`hub.instance`) with the daemon's socket kept; its person's agent still reads as online; a request sent then reaches the session once.
+- The same with the artifact's page and the library open in Chrome: no event stream is open, the hub hibernates, and a new title then shows in both without a reload.
 
 **Cloudflare: pages connected while the object hibernates** (`cloudflare-hibernation.test.mjs`, no browser; `wrangler dev` with `OA_DEBUG_STATS=1`)
 

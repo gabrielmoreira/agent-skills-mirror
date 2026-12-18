@@ -167,7 +167,9 @@ someone who already has Open Artifacts Desktop or the command line. The plugin i
   **Update**) after Open Artifacts is.
 - **From the plugin's own repository, with the app's own commands**, for someone starting from the agent app. Each
   release updates the repository, and the plugin updates through the app's own plugin update.
-- **From the ZIP** (`open-artifacts-plugins.zip` on GitHub Releases), the offline fallback: each guide has the steps.
+- **From a ZIP**, choose only your app's `open-artifacts-<app>.zip` on [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases).
+  When upgrading from the combined ZIP, follow the app's guide to register the new folder or keep the existing
+  registered path. Doubao Work and MiniMax Code need a network connection on first use if no compatible runtime is installed.
 
 Doubao Work, Kimi Work and MiniMax Code are the exceptions: their plugins have no repository. `open-artifacts agents install doubao`
 uploads Doubao Work's as a personal plugin with Doubao's developer command line (`dbx`), or a prompt pasted into a
@@ -176,10 +178,10 @@ release has and `open-artifacts agents prepare doubao` writes ([its guide](douba
 `open-artifacts agents install kimi` registers the folder it assembles in Kimi Work's Personal plugins with the
 command line inside the app, and you install it there with one click; Kimi Work reads that folder's version each time
 it lists its plugins, so after `agents update kimi` it offers **Update**. By hand, you register the `kimi/` folder of
-`open-artifacts-plugins.zip` with the same command ([its guide](kimi/README.md#install)). A repository would bring no
+`open-artifacts-kimi.zip` with the same command ([its guide](kimi/README.md#install)). A repository would bring no
 updates: Kimi Work does not check a plugin installed from GitHub for them. `open-artifacts agents install minimax`
 copies the plugin into MiniMax Code's plugins folder, `~/.minimax/plugins/open-artifacts`, and by hand you copy the
-`minimax/` folder of `open-artifacts-plugins.zip` there ([its guide](minimax/README.md#install)); MiniMax Code imports
+`minimax/` folder of `open-artifacts-minimax.zip` there ([its guide](minimax/README.md#install)); MiniMax Code imports
 a plugin from GitHub as a copy of one commit and never updates it.
 
 Keep to one way per computer. If the plugin was installed from a repository, the ZIP or a checkout and you then use
@@ -354,8 +356,8 @@ repositories: Claude Code 2.1.337, Codex CLI 0.171 and Copilot CLI 1.0.121 insta
 refuses `hermes plugins install` for this plugin (its scan reads the minified runtime as obfuscated code), which is
 why its guide clones. Devin's commands are as its help describes them, and were not run.
 
-GitHub Releases also includes `open-artifacts-plugins.zip` with the same prebuilt plugin folders, the ChatGPT web
-connector and the local marketplace catalogs, for a computer that cannot reach those repositories; each guide has the
+GitHub Releases provides one `open-artifacts-<app>.zip` per plugin, including the ChatGPT web
+connector. Each ZIP includes its own marketplace catalog where applicable. Each guide has the
 ZIP steps. Doubao Work's plugin has no repository: `agents install doubao` uploads it, and `open-artifacts-doubao.zip`,
 a release asset of its own, is the file to upload in Doubao Work by hand. Kimi Work's has none either:
 `agents install kimi` registers it, and by hand you register the ZIP's `kimi/` folder. Nor has MiniMax Code's:
@@ -412,7 +414,7 @@ shell's PATH. While there is no global copy it says so, with Install.
 
 Up to 0.22 this project was called Open Artifact, and its plugins were named `open-artifact` (on npm
 `dsh-open-artifact`, `pi-open-artifact` and `omp-open-artifact`; the command line was `@open-artifact/cli`). From 0.23
-the plugins are named `open-artifacts`, and the catalogs in the plugin repositories and in `open-artifacts-plugins.zip` list only those, so an
+the plugins are named `open-artifacts`, and the catalogs in the plugin repositories and in `open-artifacts-<app>.zip` list only those, so an
 upgrade in place does not reach them: switch once. Until you do, the old plugin keeps working. Its runtime updates
 itself as before, to the last release under the old name (0.23.0, the same code as `@openartifactsai/cli` 0.23.0) and
 from there to each new release of `@openartifactsai/cli`. Your artifacts and settings stay where they are.
@@ -500,7 +502,7 @@ fails when it breaks one of the rules MiniMax Code loads a plugin by (`miniMaxPl
 portable ASCII paths; the manifest's fields; the MCP file's schema and its `./` arguments inside the plugin; known
 hook events, `type: "command"` and a timeout of 1 to 10 seconds; each skill's `name` and `description`), and
 `build-skill.mjs` checks the copy the skill carries in `vendor/agent-plugins/minimax/`, which `agents install minimax`
-copies whole, the same way. It is in no marketplace file and goes to no repository: it is in `open-artifacts-plugins.zip`.
+copies whole, the same way. It is in no marketplace file and goes to no repository: it is in `open-artifacts-minimax.zip`.
 
 Every agent plugin but the npm ones, Doubao Work's, Kimi Work's and MiniMax Code's also goes to a repository of its own, whose root is the plugin folder
 (`openartifactsai/open-artifacts-claude-code`, `-codex`, `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy` for

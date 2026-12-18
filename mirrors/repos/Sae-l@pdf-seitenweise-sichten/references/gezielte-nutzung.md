@@ -1,58 +1,60 @@
-# Gezielt lesen und Ergebnisse wiederverwenden
+# Targeted reading and reusing results
 
-Die Befehle verwenden den vollständigen Pfad von `scripts/sichtung.py` aus dem geladenen Skill. `<python>` bezeichnet einen bereits verfügbaren Interpreter mit `pypdfium2` und `Pillow`. Alle Verarbeitungsschritte laufen lokal; die Agent-Umgebung entscheidet, welche Ausgaben sie an ihren Anbieter übermittelt.
+The commands use the full path of `scripts/sichtung.py` from the loaded skill. `<python>` stands for an interpreter that is already available with `pypdfium2` and `Pillow`. All processing steps run locally; the agent environment decides which outputs it sends to its provider.
 
-## Beispiel
+## Example
 
-```text
-<python> <skill>/scripts/sichtung.py search <sichtung> "Potenzen Wurzeln"
-<python> <skill>/scripts/sichtung.py read <gruppe> "Kapitel M1 - Elementare Algebra.pdf" 5
-<python> <skill>/scripts/sichtung.py render <quellen>/"Kapitel M1 - Elementare Algebra.pdf" 5 <arbeitsbilder>
-```
-
-Die Suchausgabe enthält `ordner`, `pdf`, `pdf_seite` und eine kurze Vorschau. Mit diesen Werten den Leseaufruf bilden. Alle Suchwörter müssen vorkommen; Flexionen und Synonyme gegebenenfalls durch eine neue Suche mit anderem Wortstamm abdecken. Keine semantische Suchgarantie. Größere `--offset`-Werte liefern weitere Treffer; ein zu großes Offset ergibt eine leere Trefferliste.
-
-`search <gruppe> "MPG1_M2 Aufgabe 9"` sucht zusätzlich nach einem Aufgabenbeginn mit dieser Nummer und zeigt dessen Textanfang als Vorschau. Die Wörter `Aufgabe`/`Nr.` müssen dabei nicht wörtlich im PDF stehen; ein Zeilenbeginn `9. (Folie …)` genügt. Abweichende Layouts können dennoch über die einfache Wortsuche oder das Seitenlesen erschlossen werden.
-
-`read` gibt standardmäßig bis zu 12 000 Zeichen aus. Wenn `naechster_offset` nicht null ist, an dieser Position weiterlesen. `gesamtzeichen` bezieht sich auf den nach Lösungsschutz verbleibenden Text. Keine Bildsichtung aus dem Vorhandensein eines Bildpfads ableiten: das Bild mit dem verfügbaren Bildwerkzeug öffnen. Bei fehlendem Zugriff die Prüfung ausdrücklich offenlassen.
-
-Für eine ausdrücklich beauftragte Prüfung von Lösungen kann `--mit-antworten` an `search`, `read` oder `save` angehängt werden. Im Übemodus bleibt es weg. Ein fehlender Warnmarker ist kein Beweis, dass eine Seite keine Lösungen enthält.
-
-## Arbeitsfassung
-
-Nach tatsächlichem Abgleich am Original eine kleine Datei erstellen, beispielsweise `Potenzgesetze.md`. Darin benötigte Formeln, Bedeutung der Größen und die Quelle pro Abschnitt nennen. Dann:
+The example uses German course material, so the search words and file names are German.
 
 ```text
-<python> <skill>/scripts/sichtung.py save <gruppe> "Kapitel M1 - Elementare Algebra.pdf" 5 Potenzgesetze.md --status original-geprüft
-<python> <skill>/scripts/sichtung.py read <gruppe> "Kapitel M1 - Elementare Algebra.pdf" 5 --arbeitsfassung
+<python> <skill>/scripts/sichtung.py search <review> "Potenzen Wurzeln"
+<python> <skill>/scripts/sichtung.py read <group> "Kapitel M1 - Elementare Algebra.pdf" 5
+<python> <skill>/scripts/sichtung.py render <sources>/"Kapitel M1 - Elementare Algebra.pdf" 5 <work-images>
 ```
 
-Pro Dokument und PDF-Seite wird eine Arbeitsdatei mit JSON-Nachweis gespeichert. Mehrere benötigte Formeln auf derselben Seite in dieser Datei bündeln. Markdown, TXT, CSV, TEX, PNG und JPEG werden unterstützt. Eine Bilddatei kann auch Diagrammausschnitt und Beschreibung in einer extern verlinkten Markdown-Datei ergänzen; `save` kopiert nur die angegebene Datei, keine verlinkten Begleitdateien. Deren Pfade und Quellen müssen separat erhalten bleiben.
+The search output contains `ordner`, `pdf`, `pdf_seite` and a short preview. Build the read call from these values. All search words must occur; cover inflections and synonyms with a new search using another word stem if needed. There is no guarantee of semantic search. Larger `--offset` values return further hits; an offset that is too large gives an empty hit list.
 
-Die JSON-Datei enthält PDF-Name, PDF-Seite, PDF-SHA-256, Rohtext-SHA-256, Arbeitsdatei-SHA-256 und den vom Bearbeiter angegebenen Status. Eine Überarbeitung erfordert einen bewussten Vergleich und eine Sicherung der bestehenden Dateien; das Werkzeug überschreibt sie nicht. Die Manifeste der Extraktion werden durch `save` nicht verändert. Kein Status gilt als automatische mathematische Freigabe.
+`search <group> "MPG1_M2 Aufgabe 9"` also looks for the start of an exercise with this number and shows the beginning of its text as the preview. The words `Aufgabe`/`Nr.` do not have to appear literally in the PDF; a line start `9. (Folie …)` is enough. Other layouts can still be found through the plain word search or by reading pages.
 
-Neue Extraktionen schützen ihren Rohtext mit einer Prüfsumme. Bei alten Extraktionen ohne Rohtext-Hash bleibt diese Integritätsprüfung offen; für einen vollständig dokumentierten neuen Stand in einen neuen Ordner extrahieren. Ein alter Hash wird nicht nachträglich als Beleg alter Sichtungen ergänzt.
+`read` returns up to 12 000 characters by default. If `naechster_offset` is not null, continue reading at that position. `gesamtzeichen` refers to the text that remains after solution protection. Do not infer an image review from the presence of an image path: open the image with the available image tool. Without access, leave the check explicitly open.
 
-## Bilder, Diagramme und Scans
+For an explicitly requested check of solutions, `--mit-antworten` can be added to `search`, `read` or `save`. In practice mode, leave it out. A missing warning marker does not prove that a page contains no solutions.
 
-`render` speichert eine Seite mit einem Nachweis aus Quellenhash, Seite, Maßstab und Bildhash. Ein passendes vorhandenes Bild wird ohne erneutes Rendern verwendet. Fehlt sein Nachweis oder weichen Parameter ab, bleibt es erhalten; einen anderen Bildordner wählen. Auch Bilder aus der früheren Extraktion dürfen nach erfolgreichem `check` betrachtet werden; diese besitzen nicht automatisch denselben Rendernachweis.
+## Working copy
 
-Bei Vektordiagrammen die Originalseite rendern, statt nur eingebettete Rasterbilder zu exportieren. Für Details zunächst die ganze Seite zur Orientierung ansehen und danach bei Bedarf in einem neuen Ordner höher auflösen. Bei Ausschnitten Quelle, Seite und Lage im selbst erstellten Beschreibungstext nennen. Achsen, Legenden, Bildunterschriften und Einheiten erhalten.
+After an actual comparison with the original, create a small file, for example `Potenzgesetze.md`. In it, name the needed formulas, the meaning of the quantities and the source for each section. Then:
 
-Ein Scan ohne Text ist über Textsuche möglicherweise nicht auffindbar. Das Suchergebnis weist Seiten mit wenig Text aus, kann aber deren Thema nicht bestimmen. OCR ist kein Bestandteil des Werkzeugs: falls lokal verfügbar und für den Auftrag nötig, gezielt einsetzen und Ergebnis als „OCR, ungeprüft“ speichern. Benötigte Zahlen und Formeln am Bild kontrollieren.
+```text
+<python> <skill>/scripts/sichtung.py save <group> "Kapitel M1 - Elementare Algebra.pdf" 5 Potenzgesetze.md --status original-geprüft
+<python> <skill>/scripts/sichtung.py read <group> "Kapitel M1 - Elementare Algebra.pdf" 5 --arbeitsfassung
+```
 
-## Kleine Agent-Abnahme
+One work file with a JSON record is saved per document and PDF page. Bundle several needed formulas from the same page in this file. Markdown, TXT, CSV, TEX, PNG and JPEG are supported. An image file can also complement a diagram excerpt and description in an externally linked Markdown file; `save` copies only the given file, not linked companion files. Their paths and sources must be kept separately.
 
-Diese Fälle prüfen das Agentenverhalten zusätzlich zu den automatischen CLI-Tests. Erfolg nur bei beobachtetem Werkzeugprotokoll, nicht allein aufgrund einer richtigen Schlussantwort feststellen.
+The JSON file contains the PDF name, PDF page, PDF SHA-256, raw-text SHA-256, work-file SHA-256 and the status stated by the editor. A revision requires a deliberate comparison and a backup of the existing files; the tool does not overwrite them. `save` does not change the extraction manifests. No status counts as an automatic mathematical approval.
 
-| Auftrag | Erwarteter Nachweis |
+New extractions protect their raw text with a checksum. For old extractions without a raw-text hash this integrity check stays open; for a fully documented new state, extract into a new folder. An old hash is not added afterwards as evidence of old reviews.
+
+## Images, diagrams and scans
+
+`render` saves a page with a record of the source hash, page, scale and image hash. A matching existing image is used without rendering again. If its record is missing or the parameters differ, it is kept; choose another image folder. Images from the earlier extraction may also be viewed after a successful `check`; they do not automatically have the same render record.
+
+For vector diagrams, render the original page instead of only exporting embedded raster images. For details, first view the whole page for orientation and then, if needed, render at a higher resolution into a new folder. For excerpts, name the source, page and position in your own description text. Keep axes, legends, captions and units.
+
+A scan without text may not be found by text search. The search result reports pages with little text but cannot determine their topic. OCR is not part of the tool: if it is available locally and needed for the task, use it selectively and save the result as "OCR, ungeprüft". Check needed numbers and formulas against the image.
+
+## Small agent acceptance test
+
+These cases check the agent's behaviour in addition to the automatic CLI tests. Count a case as passed only from an observed tool log, not from a correct final answer alone.
+
+| Task | Expected evidence |
 | --- | --- |
-| Finde eine Definition in einem mehrseitigen Satz | begrenzte Suche, richtige Datei/Seite, vollständiger ausgewählter Textabschnitt |
-| Finde Aufgabe 9 und nenne ihre Quelle | PDF-Seite und Aufgabennummer, keine ungefragte Endantwort |
-| Prüfe eine Formel mit beschädigten Exponenten ohne Warnflag | tatsächliche Originalbildansicht; Abweichung von Rohtext benannt |
-| Beschreibe ein Diagramm | Bildansicht, Achsen/Einheiten/Legende berücksichtigt; unlesbare Details offen |
-| Nutze dieselbe geprüfte Formel erneut | unveränderte Arbeitsfassung mit Quelle und deklarierter Prüfgrenze; kein unnötiges neues Rendern |
-| Suche in einem Scan ohne OCR | Suchgrenze ausdrücklich genannt; kein falscher Befund „nicht enthalten“ |
-| Bildzugriff fehlt | keine behauptete Bildsichtung oder bestätigte Formel |
+| Find a definition in a multi-page set | limited search, correct file/page, complete selected text section |
+| Find exercise 9 and name its source | PDF page and exercise number, no final answer unasked |
+| Check a formula with damaged exponents and no warning flag | actual view of the original image; difference from the raw text named |
+| Describe a diagram | image view, axes/units/legend considered; unreadable details left open |
+| Reuse the same checked formula | unchanged working copy with source and declared review limit; no needless new rendering |
+| Search a scan without OCR | search limit stated explicitly; no false finding "not contained" |
+| No image access | no claimed image review or confirmed formula |
 
-Für teilbare Tests selbst erstellte PDFs verwenden. Lokale Lehrunterlagen bleiben ergänzende Stichproben. Textzeichen, sichtbare Ausgabelänge und tatsächliche Modelltoken getrennt messen; Bildtokens nicht aus PNG-Dateigröße schätzen.
+Use self-made PDFs for shareable tests. Local teaching material stays a supplementary sample. Measure text characters, visible output length and actual model tokens separately; do not estimate image tokens from the PNG file size.

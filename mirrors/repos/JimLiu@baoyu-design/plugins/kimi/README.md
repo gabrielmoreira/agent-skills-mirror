@@ -50,7 +50,7 @@ Desktop asks, and the command needs `--replace`.
 does not look for it.
 
 There is no plugin repository for Kimi Work: Kimi Work does not check a plugin installed from GitHub for updates, so
-a repository would bring none. The plugin is also in `open-artifacts-plugins.zip` on
+a repository would bring none. The plugin is also in `open-artifacts-kimi.zip` on
 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) (its `kimi/` folder): extract it to a
 permanent location and register that folder with the command above.
 

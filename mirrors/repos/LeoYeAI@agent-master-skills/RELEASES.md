@@ -3,6 +3,31 @@
 每次更新的详细发布说明。
 
 
+## v0.22.18 — 2026-12-18
+
+### 🚀 日更：新增 14 个 Skills，总计 3250
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选（SKILL.md 800B-30KB、完整 YAML 元数据、有效 description）。
+
+#### 部分新增亮点（前 30 个）
+- `illustrate` — Draw a product, its output or a game's world for a drawn page (a game, a mascot app, an illustrated brand) when suitable
+- `image-direction` — Compose local photographs into an editorial sequence for a place, project or product. Use it when crop, scale and the re
+- `mascot` — Draw an original SVG brand character and a small family of poses when a landing page has a recurring role for a host or 
+- `data-picture` — Make a page claim visible as a time trace, comparison, range, schedule or meter. Use it when the reader needs to see a r
+- `brand-mark` — Construct a one-colour logo, wordmark, lockups and favicon for a client whose page has no existing identity.
+- `taste-copywriting` — Write or edit website and interface copy in ordinary language. Use for landing pages, portfolios, product descriptions, 
+- `operations` — Use with Taste Skill operations directions for scheduling, reconciliation, allocation, monitoring or review.
+- `character` — Use with character directions in Taste Skill for original figures that teach an interaction or react to state.
+- `type` — Use for type directions in Taste Skill and pages led by lettering.
+- `workspace` — Use with workspace directions in Taste Skill for editors, settings, dashboards and queues.
+- `signal` — Use with signal directions in Taste Skill for software marketing, sound and data examples.
+- `print` — Use with print directions in Taste Skill for posters, publications and invitations.
+- `objects` — Use with object directions in Taste Skill for a product, material sample or still life.
+- `photographic` — Frame photos or film for Taste Skill on phones and desktops.
+
+---
+
+
 ## v0.22.17 — 2026-12-13
 
 ### 🚀 日更：新增 1 个 Skills，总计 3236

@@ -29,7 +29,7 @@ In Design, use the floating toolbar to format text and **Properties → Tweaks**
 In Design, Whiteboard, Slides, Sheets and Docs, pinching over the toolbar zooms the content by default, even in comment mode. The tools stay the same size.
 In Motion, pinch over the timeline or the versions grid to zoom that view. The title bar in these editors ignores pinches.
 
-In Motion, use the scene names and durations below the picture to find a shot. The editing tools sit below the timeline.
+In Motion, use the scene cards below the picture to find a shot: press or drag on them to move the playhead. Dragging also selects a stretch to comment on or loop. Open comments stand over them as pins. The editing tools sit below the timeline.
 Open **Version history** from the top bar to preview earlier cuts. Restoring one creates a
 new version. On a Page, the owner's sharing settings also apply to the page's built-in agent and download tools.
 

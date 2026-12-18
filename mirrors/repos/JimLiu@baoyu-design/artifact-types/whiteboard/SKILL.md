@@ -226,7 +226,7 @@ Four more are a file each, read before you write one:
 - A link card, `{"type": "link", …}`: `reference/links.md`.
 
 Read `reference/drawing.md` before changing a drawing. When `context` has `partId`, work on that layer.
-Use the requested style for new drawings, otherwise honour the pinned style. Keep the layers named in `edits` in place. Leave out
+Use the requested style for new drawings, otherwise honour the pinned style, even beside drawings in another style. Keep the layers named in `edits` in place. Leave out
 anything people erased when describing the picture.
 
 For pen lines (`stroke`), brush recordings and other fields, read `reference/elements.md`.

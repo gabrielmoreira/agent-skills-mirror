@@ -5,18 +5,22 @@
 Source of truth:
 
 ```text
-https://github.com/NVIDIA/simready-foundation/blob/v2026.04.1/skills/simready-foundation-conform-fet-001-minimal/SKILL.md
+https://github.com/NVIDIA/simready-foundation/blob/v2026.08.0/skills/simready-foundation-conform-fet-001-standard/SKILL.md
 ```
 
 Use an authenticated local checkout at
-`$SIMREADY_FOUNDATION_ROOT/skills/simready-foundation-conform-fet-001-minimal/SKILL.md`
+`$SIMREADY_FOUNDATION_ROOT/skills/simready-foundation-conform-fet-001-standard/SKILL.md`
 or
-`$OMNIVERSE_CAD_TO_SIMREADY_UPSTREAM_ROOT/simready-foundation/skills/simready-foundation-conform-fet-001-minimal/SKILL.md`
+`$OMNIVERSE_CAD_TO_SIMREADY_UPSTREAM_ROOT/simready-foundation/skills/simready-foundation-conform-fet-001-standard/SKILL.md`
 when browser access is unavailable.
 
 Do not copy FET001 requirement summaries or repair policy into this repo.
 
 ## Local Helper
+
+Use a separate output by default. Only use `--in-place --force` after explicit
+approval to overwrite the original USD without a backup. Keep a separate copy
+before proceeding. Linked inputs require a separate output.
 
 This directory only keeps a legacy Omniverse CAD-to-SimReady helper script for deterministic
 unit normalization and JSON reports:
@@ -24,8 +28,7 @@ unit normalization and JSON reports:
 ```bash
 python3 scripts/run.py <usd-asset> \
   --output-dir <output-root>/conform/minimal \
-  --profile Prop-Robotics-Neutral \
-  --profile-version 1.0.0 \
+  --profile Robotics-Prop \
   --report <output-root>/fet001-minimal.json
 ```
 

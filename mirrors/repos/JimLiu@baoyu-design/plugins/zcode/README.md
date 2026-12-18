@@ -24,7 +24,7 @@ cannot reach GitHub or to install the plugin that this Open Artifacts carries: `
 (Desktop: **Prepare the Folder**) assembles it in `<home>/agent-plugins/zcode/` (nothing is downloaded), and the steps
 add that folder as the plugin marketplace and install **Open Artifacts** from the listing.
 
-Without Git or Open Artifacts, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without Git or Open Artifacts, download `open-artifacts-zcode.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and add its `zcode/` folder the same way. From a source checkout, point the
 marketplace at the built `dist/plugins/zcode` folder.
 

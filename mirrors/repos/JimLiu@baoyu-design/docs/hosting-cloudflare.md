@@ -574,9 +574,14 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
   artifact, and nothing else; and most tabs not even that: a page's WebSocket is hibernatable, so an object whose pages
   are all idle leaves memory after about 10 seconds and is not billed for duration while they stay connected
   ([Open pages and access changes](#open-pages-and-access-changes)). The one poll: while an artifact of a published type has pages open, its object reads
-  that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time. **What keeps the site hub awake:** any open Shell tab, and every
-  connected computer (it holds the computer's event stream). A computer left on and connected keeps the hub in memory
-  all the time.
+  that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time. **The site hub sleeps too** while
+  computers stay connected and tabs stay open: they hold WebSockets, and each change wakes it for about 10 seconds.
+  **What keeps it awake** is an open event stream: an MCP client's `events/stream`, a computer or a tab from before the
+  site took WebSockets, and one whose network does not pass them. One that is always open keeps the hub in memory all
+  the time, with nothing happening too: about 11,000 GB-s a day, or 335,000 a month, of the 400,000 Workers Paid
+  includes for the whole account. More of them do not add to it: a site has one hub. So after an update of the site,
+  update Open Artifacts on **every** connected computer and reload the tabs left open; one old computer is enough to
+  keep the hub awake. Seen under `wrangler dev`, not measured on a bill.
 - **D1:** rows read and written. Local counts: the home page 3 queries, the artifact list 10 queries whatever its
   length.
 
@@ -593,8 +598,10 @@ A doc page also takes a new writing session on its next write after a sleep, and
 the sleep can no longer be taken back on the server. A page's address longer than 4 KiB cannot open its connection
 (414).
 
-These keep an object in memory, as before: an open event stream (the fallback when a WebSocket cannot be used), an open
-spreadsheet (its clock ticks every minute), and an artifact of a published type (it checks its type every 30 seconds).
+These keep an object in memory, as before: an open event stream (the fallback when a WebSocket cannot be used), and an
+artifact of a published type (it checks its type every 30 seconds). A spreadsheet's object sleeps too, but the page wakes
+it: a tab being looked at asks every 30 seconds whether it missed an edit, one in the background about every 5 minutes,
+and each time the object stays in memory for about 10 seconds.
 
 **Access changes reach open pages within seconds.** When a share, a link or a grant changes (an artifact's, or a
 library folder's, which reaches everything in it however many artifacts that is; a folder moved or deleted and an
@@ -690,9 +697,8 @@ Object, next to its files and database.
   instead.
 - The frame's own scripts are kept as Worker assets at `/_open-artifacts/frame/<hash>/`, a new path each build. The
   object reads them from there once per isolate and serves them to the page itself, uncached, as the Node site does.
-- An open page holds a WebSocket to its object, and the object takes it with `accept()` (no hibernation), so the
-  object stays in memory while the page is open, like any open tab of an artifact ([Costs](#costs)); it closes about
-  a minute after the last one goes (`OA_ROOM_IDLE_CLOSE_MS`).
+- An open page holds a WebSocket to its object, which can sleep while the page is open and idle, like the object of any
+  other artifact ([Costs](#costs)); it closes about a minute after the last one goes (`OA_ROOM_IDLE_CLOSE_MS`).
 
 **Run here** only under `wrangler dev` (`e2e/cloudflare-page.test.mjs`, page hosts on `*.content.localhost`): a page
 published from a computer, opened by the owner and by a person who joined by the viewer link and was then made a

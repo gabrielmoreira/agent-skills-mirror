@@ -98,14 +98,33 @@ reading the verification bullets. Record it with agent-browser on your worktree'
   a second flow, each with its own caption.
 - No user-visible surface (API, CLI, infra): record the terminal, or say in one sentence why
   a video adds nothing.
-- Add a screenshot only for a static state the video does not make obvious. For
-  before/after, use a two-column table:
+- Add a screenshot only for a static state the video does not make obvious.
+- Put every image in a markdown table, also a single image. Never stack images one under
+  another. The header row names each image (state, viewport or theme). Use at most 3
+  images per row; start a new row for more. A table keeps images side by side, so the
+  reviewer compares them at a glance.
+
+  One image:
+
+  ```markdown
+  | Settings, 1440×900, dark theme |
+  | --- |
+  | ![after](./output/pr/after.png) |
+  ```
+
+  Before/after, or several states:
 
   ```markdown
   | Before | After |
   | --- | --- |
   | ![before](./output/pr/before.png) | ![after](./output/pr/after.png) |
+
+  | Desktop | Phone | Dark theme |
+  | --- | --- | --- |
+  | ![desktop](./output/pr/desktop.png) | ![phone](./output/pr/phone.png) | ![dark](./output/pr/dark.png) |
   ```
+
+- The video rules above do not change. A video stays on its own line, outside any table.
 
 - Crop to the element (`agent-browser screenshot @eN "$PWD/output/pr/after.png"`) when the
   change is small on a big page, and say so in the caption.

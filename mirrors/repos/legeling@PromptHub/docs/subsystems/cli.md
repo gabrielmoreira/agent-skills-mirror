@@ -17,13 +17,14 @@
 | 层级 | 源码路径 | 关键职责与符号 |
 | --- | --- | --- |
 | CLI 入口与版本 | `apps/cli/src/index.ts`、`packages/core/src/cli/run.ts`、`packages/core/src/cli/types.ts` | 可执行入口、命令分发与 `CLI_VERSION` 运行时版本常量 |
-| Prompt 命令 | `packages/core/src/cli/prompt-command.ts`、`packages/core/src/cli/prompt-store-command.ts`、`packages/core/src/cli/prompt-utils.ts` | `prompt` 增删改查、中文标题前缀检索、标签筛选、变量渲染复制、版本 diff 与回滚，以及 `prompt store search\|show\|install` 零后端商店命令 |
+| Prompt 命令 | `packages/core/src/cli/prompt-command.ts`、`packages/core/src/cli/prompt-store-command.ts`、`packages/core/src/cli/prompt-utils.ts` | `prompt` 增删改查、中文标题前缀检索、标签筛选、变量渲染复制、版本 diff 与回滚，以及 `prompt store search\|show\|install` 官方精选与社区公开商店命令（含导入溯源与匿名设备哈希） |
 | 资产命令 | `packages/core/src/cli/skill-command.ts`、`packages/core/src/cli/skill-npx-command.ts`、`packages/core/src/cli/rules-command.ts`、`packages/core/src/cli/mcp-command.ts`、`packages/core/src/cli/mcp-version-command.ts`、`packages/core/src/cli/plugin-command.ts` | Skill（含 `npx skills` 双向导入/导出）、Rules、MCP（含版本历史）与 Plugin 命令行管理 |
+| 社区投稿命令 | `packages/core/src/cli/share-command.ts`、`packages/core/src/cli/share-assets.ts`、`packages/core/src/community-share/snapshot-builder.ts`、`packages/core/src/community-share/standalone-assets.ts`、`packages/core/src/community-share/store-lock.ts` | `prompthub share` 全 5 类资产一条命令快速投稿与 `list` / `update` / `remove` 管理（共享脱敏快照、直投资产解析、跨进程资产/台账互斥锁与 `secrets/community-shares.json` 双向台账） |
 | Agent 与环境命令 | `packages/core/src/cli/agent-command.ts`、`packages/core/src/cli/agent-assets.ts`、`packages/core/src/cli/doctor-command.ts`、`packages/core/src/cli/workspace-command.ts`、`packages/core/src/cli/sync-command.ts` | Agent 列表/配置、健康检查（`doctor`）、工作区导入导出与同步命令 |
 | Agent 注册表 | `packages/shared/constants/platforms.ts`、`packages/shared/constants/agent-definitions/index.ts`、`packages/shared/constants/agent-platform-capabilities.ts` | 平台 ID、全局规则文件、Skill/MCP/Plugin 支持能力矩阵 |
 | Core Agent 管理 | `packages/core/src/agent-management/agent-inventory.ts`、`packages/core/src/agent-management/agent-root-config.ts`、`packages/core/src/agent-management/agent-settings-repository.ts`、`packages/core/src/agent-management/agent-provider-profile-service.ts` | Agent 发现、自定义根目录解析、4 项设置键读写与供应商配置档案 |
 | 历史设置迁移 | `packages/core/src/migrations/agent-settings-v1.ts`、`packages/core/src/migrations/legacy-custom-agents.ts` | v0.5.2 自定义扫描根目录兼容转换与旧字段一次性升级 |
-| Desktop CLI 安装 | `apps/desktop/src/main/services/cli-installer.ts`、`apps/desktop/src/main/ipc/cli.ipc.ts`、`apps/desktop/src/preload/api/cli.ts` | Desktop 内安装/检测全局 `prompthub` CLI 可执行入口 |
+| Desktop CLI 安装 | `apps/desktop/src/main/services/cli-install-source.ts`、`apps/desktop/src/main/services/cli-installer.ts`、`apps/desktop/src/main/ipc/cli.ipc.ts`、`apps/desktop/src/preload/api/cli.ts` | Desktop 内多线路解析已发布 CLI 安装源（R2 镜像/GitHub 最新重定向/Releases API/随包稳定版保底）并安装/检测全局 `prompthub` CLI 可执行入口 |
 
 ---
 
@@ -66,6 +67,36 @@
 - `prompthub skill import-npx [--lock <path>] [--project <dir>] [--strategy skip|overwrite|rename] [--skills <names>] [--include-remote] [--dry-run] [--json]` 复用 Core `npx skills` 引擎，支持受管目录复制导入、三种冲突策略、`--dry-run` 预览与可选安全远端拉取；未传 `--lock` 与 `--project` 时，若当前工作目录存在非软链普通文件 `skills-lock.json` 会自动将其与全局锁一并扫描（Desktop Core API 不隐式读取 `cwd`）。显式传入空 `--skills` 过滤按用法错误退出；当存在失败条目（`summary.failed > 0`）时，先输出完整结构化结果再返回非零退出码。
 - `prompthub skill export-npx [--out <path>] [--skill <name>] [--overwrite] [--json]` 将受管 Skill 导出为对齐上游 `vercel-labs/skills` v1 SHA-256 规范的 `skills-lock.json`（排除 `.git`、`node_modules` 与托管元数据，绝不泄露凭据或本机私密路径），显式传入空 `--skill` 过滤按用法错误退出，目标文件已存在且未传 `--overwrite` 时返回冲突退出码。
 
+### 3.5 Desktop 内置 CLI 安装源解析与降级契约
+
+- `apps/desktop/src/main/services/cli-install-source.ts` 解除对匿名 `api.github.com/repos/legeling/PromptHub/releases` 的单点强依赖，按以下顺序解析稳定版 `prompthub-cli-<ver>.tgz`（全链路严格校验官方域名白名单并拦截草稿、预发布与 shell 元字符）：
+  1. 当 `release-channels.json` 开启 R2 镜像（`mirrors.cdnMirrorOptIn === true`）且域名匹配白名单时，优先查询 R2 `latest/latest.json` 并指向对应版本归档 `v<ver>/prompthub-cli-<ver>.tgz`；
+  2. 轻量查询 `https://github.com/legeling/PromptHub/releases/latest` 重定向并通过 `HEAD` 校验 tarball 存在性，绕开匿名 GitHub API 60 次/小时限流；
+  3. 当最新 Release 未附带 CLI 包或重定向受限时，回退查询 GitHub Releases API 检索最近包含 CLI 资产的稳定版；
+  4. 若全部在线探测均触发 403 限流、超时或断网，保底返回随应用打包的 `release-channels.json` 中已发布稳定版（`published === true` 且 `>= 0.7.0`）的确定性 tarball 地址，同时标记 `releaseLookupFallback: true` 与分类提示码（不写入 24 小时成功缓存，也不清空 `installSource`）。
+- `apps/desktop/src/renderer/components/settings/CLISettings.tsx` 严格分离「本地环境探测失败」与「远端版本检查降级」：当本地已检出 `pnpm`/`npm` 或旧版桌面包装器时，绝不再笼统报「加载 PromptHub CLI 状态失败」，而是展示清晰的 7 语降级提示并保留「使用 pnpm/npm 安装或替换」按钮可点击、手动安装命令始终展示可复制与刷新重试入口；仅在本机确实未检测到 `pnpm`/`npm` 时才禁用一键安装按钮。
+
+### 3.6 Prompt Store 两档筛选口径与社区导入溯源
+
+- `prompthub prompt store search [query] [--type all|text|image|video] [--trust all|curated] [--tag <tag>] [--refresh]`、`show <id>` 与 `install <id> [--locale zh|en] [--folder-id <id>]` 复用 Core `createPromptStoreService`，与桌面端社区商店保持一致的两档主口径：`all`（默认，合并官方精选 `curated` 与社区公开分享 `community-<shareId>`）与 `curated`（仅官方精选）；为不破坏既有脚本，解析器仍向后兼容旧值 `upstream` 与 `unreviewed`，非法 `--trust` 值返回 `USAGE_ERROR`（退出码 `2`）。
+- 社区公开条目未经人工审核，帮助文案提醒用户在 `install` 前先使用 `prompthub prompt store show <id>` 核验正文与安全告警。
+- `--output table` 视图标题按 `title.zh || title.en || id` 自动回退，并显式输出 `source`（`curated` / `community`）与 `curated`（`yes` / `no`）列；`--json`（默认）继续输出完整 `PromptStoreListResponse` / `PromptStoreEntryDetail` / `PromptStoreInstallResult`，保持向后兼容。
+- `install` 接入 `createCommunityShareLocalStore()`（绑定当前 `--data-dir` 下的隔离 `secrets/community-shares.json`，不触碰宿主机真实用户目录）：收藏社区条目 `community-<shareId>` 时自动校验媒体 SHA-256、写入 `source = prompthub-store:community-<shareId>@<version>`（重复安装幂等），同步落盘本地 `imported` 溯源记录与持久化匿名 `deviceId` 派生的 `deviceHash`，与桌面端共享安装记录及社区使用去重统计。
+
+### 3.7 社区分享与一条命令快速投稿（`prompthub share`）
+
+- 顶级资源 `prompthub share` 支持全 5 类资产零必填附加参数直投社区商店（默认 `visibility = public`；协议按显式 `--license` > Skill/Plugin 源包声明的 `MIT|Apache-2.0|CC-BY-4.0|CC0-1.0` > 默认 `CC-BY-4.0` 解析），并配套 3 个管理子命令：
+  - `prompthub share prompt <id|标题|关键词>`：复用既有 `prompt` 选择器与 `buildCommunityShareSnapshot`（加载最多 4 张样例图并校验魔数与 2 MiB 上限）。
+  - `prompthub share mcp <id|名称>`：经 `sanitizeMcpServerForShare` 自动剥离 `env`/`headers`/`args`/URL 明文密钥转 `${PLACEHOLDER}` 与 `inputSpecs`，绝不在网络请求或输出中泄露真实凭据。
+  - `prompthub share rule <id|名称|文件路径>`：同时支持工作区纳管规则与直接传入本地 `.md`/`.mdc` 规则文件路径（经 `standalone-assets.ts` 拒绝符号链接与二进制文件，本地文件以 `file:<绝对路径>` 记入本地台账，桌面端可直接列出、检测变更并更新）。
+  - `prompthub share skill <id|名称|本地目录路径>` 与 `prompthub share plugin <id|名称|本地目录路径>`：复用 `packages/core/src/community-share/` 的 `standalone-assets.ts`、`inspectPackageDirectoryForShare`、`parseGitHubRepoForShare` 与 `buildCommunityPackagePublishInput`，自动判定 GitHub 公开源登记或安检后 ZIP 直传，用户无需手工选择模式（直接目录以 `path:<绝对目录>` 记入本地台账，桌面端可直接更新 GitHub 与 ZIP 两种模式）。
+  - `prompthub share list [--kind all|prompt|skill|mcp|plugin|rule]`、`prompthub share update <shareId>` 与 `prompthub share remove <shareId>`：读写与桌面端完全共享的 `secrets/community-shares.json`（`0600` 权限，对外输出强制剥离 `manageToken`）；`update` 自动按本地记录重新扫描原资产、保留上次发布或显式清空（`--description ""` / `--tags ""`）后的展示元数据并校验同源后更新版本（仅在旧版记录缺失字段时回退到源资产默认值），桌面端同时基于同源内容摘要实时检测 Rule、Prompt、MCP、Skill 与 Plugin（含 `file:` / `path:` 直投）本地变更漂移；`remove` 校验同源后携带本机 `manageToken` 下架并清理本地记录。
+- 可选参数全部可选：`--title`、`--description`、`--author`、`--tags`、`--license`（`MIT|Apache-2.0|CC-BY-4.0|CC0-1.0`）、`--unlisted` / `--public`、`--dry-run`（仅执行脱敏与安全预检并输出摘要，不发网络请求也不写本地台账）与 `--service-url`；`--help`/`-h` 与 `share list` 均不初始化 SQLite、不创建锁目录。
+- 并发互斥、本地写盘保障与安全底线：
+  - CLI 与桌面端共用同一套跨进程资产锁与台账锁（支持有界递归回收闸门，持锁进程与前序回收进程先后异常中止时仍可复核归属后安全接管，遇活体锁、跨主机锁或畸形锁文件 fail-closed 保留现场）；两端发布路径均在资产锁内二次查重，整份 `secrets/community-shares.json` 的读写修改受台账锁序列化，避免跨端或双进程并发重复公开与覆盖丢失管理记录。
+  - 发远端请求前先校验 `secrets/` 与台账真实可写；若目录只读或在远端创建成功后落盘突发失败，立即返回 `SHARE_LOCAL_STORE_ERROR`（退出码 `5`），后者自动使用刚返回的管理 Token 撤回远端条目并在错误详情中如实报告回滚状态（绝不泄露明文 Token）。
+  - 命中明文 API Key、私钥、广告外链、本机隐私路径或越界软链一律返回 `SHARE_SECURITY_BLOCKED`（退出码 `4`）并附可读修复建议；若同一本地资产已发布，重复执行 `share <kind>` 返回 `CONFLICT`（退出码 `4`）并提示改用 `prompthub share update <shareId>`；更新/下架时目标服务源不匹配返回 `SHARE_ORIGIN_MISMATCH`（退出码 `4`），绝不向错源发送管理 Token。
+
 ---
 
 ## 4. 重要约束与故障语义
@@ -86,6 +117,7 @@ pnpm typecheck:cli && pnpm build:cli
 pnpm --dir apps/cli exec vitest run \
   tests/prompt.test.ts \
   tests/prompt-store.test.ts \
+  tests/share.test.ts \
   tests/agent-root-distribution.test.ts
 
 # Core Agent 设置升级与迁移测试

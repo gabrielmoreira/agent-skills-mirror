@@ -38,9 +38,9 @@ By hand, in WorkBuddy: add a plugin marketplace from the
 `openartifactsai/open-artifacts-workbuddy` (WorkBuddy takes `owner/repo`, a git URL, a ZIP URL or a local folder), and
 install **Open Artifacts** from it. Then start a new task.
 
-Without network access to GitHub, download `open-artifacts-plugins.zip` from
+Without network access to GitHub, download `open-artifacts-workbuddy.zip` from
 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases), extract it to a permanent location, and
-add the extracted `open-artifacts-plugins` folder as a plugin marketplace instead. WorkBuddy reads a marketplace's
+add the extracted `open-artifacts-workbuddy` folder as a plugin marketplace instead. WorkBuddy reads a marketplace's
 `.codebuddy-plugin/marketplace.json` before its `.claude-plugin/` one, so from that folder it installs this plugin
 (`workbuddy/`), not the Claude Code one.
 

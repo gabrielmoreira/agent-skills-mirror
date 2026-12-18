@@ -3,11 +3,18 @@
 **ChatGPT desktop** can install the Codex plugin from its Plugins tab. Follow the [Codex installation and upgrade guide](../codex/README.md).
 
 **ChatGPT on the web** uses a connector that runs on your computer behind an HTTPS tunnel. With Node.js 22.18+
-installed, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
-extract it and run the connector.
+installed, run the connector and leave it running:
 
 ```bash
-node "/path/to/open-artifacts-plugins/chatgpt/skills/open-artifacts/scripts/open-artifacts.mjs" chatgpt --workspace ~/Documents
+npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents
+```
+
+With the command line installed (`npm install -g @openartifactsai/cli`), that is `open-artifacts chatgpt --workspace
+~/Documents`. Without access to npm, download `open-artifacts-chatgpt.zip` from
+[GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases), extract it and run the same connector from it:
+
+```bash
+node "/path/to/open-artifacts-chatgpt/chatgpt/skills/open-artifacts/scripts/open-artifacts.mjs" chatgpt --workspace ~/Documents
 ```
 
 It prints a local address with a secret path, `http://127.0.0.1:4891/mcp/<secret>`. Then:
@@ -21,8 +28,8 @@ The secret path is the only key: anyone who has it can make and change artifacts
 yourself; `--rotate` makes a new one. New artifacts go in `<workspace>/artifacts/`: the connector knows its artifacts
 by that path, so it keeps them there ([Settings](../../docs/settings.md)).
 
-To upgrade, stop the connector, replace the extracted folder with the one from the new ZIP and run the same
-command again.
+To upgrade, stop the connector and run the same command again: `@latest` runs the newest release. For the ZIP, replace
+the extracted folder with the one from the new ZIP first.
 
 From the folder of 0.22 or earlier (`open-artifact-plugins/`), the command changes with the new names: run the one
 above, `chatgpt/skills/open-artifacts/scripts/open-artifacts.mjs`, from the new folder.

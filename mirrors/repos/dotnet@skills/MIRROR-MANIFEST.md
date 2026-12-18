@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dotnet/skills` — 26 default patterns, 0 followed patterns, 106 file(s) materialized.
+Mirror of `dotnet/skills` — 26 default patterns, 0 followed patterns, 104 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dotnet/skills` — 26 default patterns, 0 followed patterns, 106 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 106 |
+| Files         | 104 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -100,71 +100,69 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 39 | ✓ | [`plugins/dotnet-diag/skills/dotnet-trace-collect/SKILL.md`](plugins/dotnet-diag/skills/dotnet-trace-collect/SKILL.md) |
 | 40 | ✓ | [`plugins/dotnet-diag/skills/dump-collect/SKILL.md`](plugins/dotnet-diag/skills/dump-collect/SKILL.md) |
 | 41 | ✓ | [`plugins/dotnet-diag/skills/microbenchmarking/SKILL.md`](plugins/dotnet-diag/skills/microbenchmarking/SKILL.md) |
-| 42 | ✓ | [`plugins/dotnet-experimental/skills/exp-mock-usage-analysis/SKILL.md`](plugins/dotnet-experimental/skills/exp-mock-usage-analysis/SKILL.md) |
-| 43 | ✓ | [`plugins/dotnet-experimental/skills/exp-test-maintainability/SKILL.md`](plugins/dotnet-experimental/skills/exp-test-maintainability/SKILL.md) |
-| 44 | ✓ | [`plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md`](plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md) |
-| 45 | ✓ | [`plugins/dotnet-maui/skills/maui-app-lifecycle/SKILL.md`](plugins/dotnet-maui/skills/maui-app-lifecycle/SKILL.md) |
-| 46 | ✓ | [`plugins/dotnet-maui/skills/maui-collectionview/SKILL.md`](plugins/dotnet-maui/skills/maui-collectionview/SKILL.md) |
-| 47 | ✓ | [`plugins/dotnet-maui/skills/maui-data-binding/SKILL.md`](plugins/dotnet-maui/skills/maui-data-binding/SKILL.md) |
-| 48 | ✓ | [`plugins/dotnet-maui/skills/maui-dependency-injection/SKILL.md`](plugins/dotnet-maui/skills/maui-dependency-injection/SKILL.md) |
-| 49 | ✓ | [`plugins/dotnet-maui/skills/maui-safe-area/SKILL.md`](plugins/dotnet-maui/skills/maui-safe-area/SKILL.md) |
-| 50 | ✓ | [`plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md`](plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md) |
-| 51 | ✓ | [`plugins/dotnet-maui/skills/maui-theming/SKILL.md`](plugins/dotnet-maui/skills/maui-theming/SKILL.md) |
-| 52 | ✓ | [`plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md`](plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md) |
-| 53 | ✓ | [`plugins/dotnet-msbuild/skills/binlog-generation/SKILL.md`](plugins/dotnet-msbuild/skills/binlog-generation/SKILL.md) |
-| 54 | ✓ | [`plugins/dotnet-msbuild/skills/build-parallelism/SKILL.md`](plugins/dotnet-msbuild/skills/build-parallelism/SKILL.md) |
-| 55 | ✓ | [`plugins/dotnet-msbuild/skills/build-perf-baseline/SKILL.md`](plugins/dotnet-msbuild/skills/build-perf-baseline/SKILL.md) |
-| 56 | ✓ | [`plugins/dotnet-msbuild/skills/build-perf-diagnostics/SKILL.md`](plugins/dotnet-msbuild/skills/build-perf-diagnostics/SKILL.md) |
-| 57 | ✓ | [`plugins/dotnet-msbuild/skills/check-bin-obj-clash/SKILL.md`](plugins/dotnet-msbuild/skills/check-bin-obj-clash/SKILL.md) |
-| 58 | ✓ | [`plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md`](plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md) |
-| 59 | ✓ | [`plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md`](plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md) |
-| 60 | ✓ | [`plugins/dotnet-msbuild/skills/eliminate-redundant-restores/SKILL.md`](plugins/dotnet-msbuild/skills/eliminate-redundant-restores/SKILL.md) |
-| 61 | ✓ | [`plugins/dotnet-msbuild/skills/eval-performance/SKILL.md`](plugins/dotnet-msbuild/skills/eval-performance/SKILL.md) |
-| 62 | ✓ | [`plugins/dotnet-msbuild/skills/extension-points/SKILL.md`](plugins/dotnet-msbuild/skills/extension-points/SKILL.md) |
-| 63 | ✓ | [`plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build/SKILL.md`](plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build/SKILL.md) |
-| 64 | ✓ | [`plugins/dotnet-msbuild/skills/including-generated-files/SKILL.md`](plugins/dotnet-msbuild/skills/including-generated-files/SKILL.md) |
-| 65 | ✓ | [`plugins/dotnet-msbuild/skills/incremental-build/SKILL.md`](plugins/dotnet-msbuild/skills/incremental-build/SKILL.md) |
-| 66 | ✓ | [`plugins/dotnet-msbuild/skills/item-management/SKILL.md`](plugins/dotnet-msbuild/skills/item-management/SKILL.md) |
-| 67 | ✓ | [`plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md`](plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md) |
-| 68 | ✓ | [`plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md`](plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md) |
-| 69 | ✓ | [`plugins/dotnet-msbuild/skills/property-patterns/SKILL.md`](plugins/dotnet-msbuild/skills/property-patterns/SKILL.md) |
-| 70 | ✓ | [`plugins/dotnet-msbuild/skills/resolve-project-references/SKILL.md`](plugins/dotnet-msbuild/skills/resolve-project-references/SKILL.md) |
-| 71 | ✓ | [`plugins/dotnet-msbuild/skills/target-authoring/SKILL.md`](plugins/dotnet-msbuild/skills/target-authoring/SKILL.md) |
-| 72 | ✓ | [`plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp/SKILL.md`](plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp/SKILL.md) |
-| 73 | ✓ | [`plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md`](plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md) |
-| 74 | ✓ | [`plugins/dotnet-template-engine/skills/template-authoring/SKILL.md`](plugins/dotnet-template-engine/skills/template-authoring/SKILL.md) |
-| 75 | ✓ | [`plugins/dotnet-template-engine/skills/template-comparison/SKILL.md`](plugins/dotnet-template-engine/skills/template-comparison/SKILL.md) |
-| 76 | ✓ | [`plugins/dotnet-template-engine/skills/template-discovery/SKILL.md`](plugins/dotnet-template-engine/skills/template-discovery/SKILL.md) |
-| 77 | ✓ | [`plugins/dotnet-template-engine/skills/template-instantiation/SKILL.md`](plugins/dotnet-template-engine/skills/template-instantiation/SKILL.md) |
-| 78 | ✓ | [`plugins/dotnet-template-engine/skills/template-smart-defaults/SKILL.md`](plugins/dotnet-template-engine/skills/template-smart-defaults/SKILL.md) |
-| 79 | ✓ | [`plugins/dotnet-template-engine/skills/template-validation/SKILL.md`](plugins/dotnet-template-engine/skills/template-validation/SKILL.md) |
-| 80 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3/SKILL.md) |
-| 81 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4/SKILL.md) |
-| 82 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest/SKILL.md) |
-| 83 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-runsettings-to-testconfig/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-runsettings-to-testconfig/SKILL.md) |
-| 84 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md) |
-| 85 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md) |
-| 86 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md) |
-| 87 | ✓ | [`plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md`](plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md) |
-| 88 | ✓ | [`plugins/dotnet-test/skills/dotnet-testability/SKILL.md`](plugins/dotnet-test/skills/dotnet-testability/SKILL.md) |
-| 89 | ✓ | [`plugins/dotnet-test/skills/test-authoring/SKILL.md`](plugins/dotnet-test/skills/test-authoring/SKILL.md) |
-| 90 | ✓ | [`plugins/dotnet-test/skills/test-evidence/SKILL.md`](plugins/dotnet-test/skills/test-evidence/SKILL.md) |
-| 91 | ✓ | [`plugins/dotnet-test/skills/test-review/SKILL.md`](plugins/dotnet-test/skills/test-review/SKILL.md) |
-| 92 | ✓ | [`plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md`](plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md) |
-| 93 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md) |
-| 94 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md) |
-| 95 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md) |
-| 96 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md) |
-| 97 | ✓ | [`plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md`](plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md) |
-| 98 | ✓ | [`plugins/dotnet-winforms/skills/winforms-expert/SKILL.md`](plugins/dotnet-winforms/skills/winforms-expert/SKILL.md) |
-| 99 | ✓ | [`plugins/dotnet/skills/csharp-expert/SKILL.md`](plugins/dotnet/skills/csharp-expert/SKILL.md) |
-| 100 | ✓ | [`plugins/dotnet/skills/csharp-refactoring/SKILL.md`](plugins/dotnet/skills/csharp-refactoring/SKILL.md) |
-| 101 | ✓ | [`plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md`](plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md) |
-| 102 | ✓ | [`plugins/dotnet/skills/msbuild/SKILL.md`](plugins/dotnet/skills/msbuild/SKILL.md) |
-| 103 | ✓ | [`plugins/dotnet/skills/setup-local-sdk/SKILL.md`](plugins/dotnet/skills/setup-local-sdk/SKILL.md) |
-| 104 | ✓ | [`plugins/dotnet11/skills/process-api-net11/SKILL.md`](plugins/dotnet11/skills/process-api-net11/SKILL.md) |
-| 105 | ✓ | [`plugins/dotnet11/skills/system-text-json-net11/SKILL.md`](plugins/dotnet11/skills/system-text-json-net11/SKILL.md) |
-| 106 | ✓ | [`tests/dotnet-test/test-authoring/fixtures/writing-mstest-tests/repository-overlay/AGENTS.md`](tests/dotnet-test/test-authoring/fixtures/writing-mstest-tests/repository-overlay/AGENTS.md) |
+| 42 | ✓ | [`plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md`](plugins/dotnet-maui/skills/dotnet-maui-doctor/SKILL.md) |
+| 43 | ✓ | [`plugins/dotnet-maui/skills/maui-app-lifecycle/SKILL.md`](plugins/dotnet-maui/skills/maui-app-lifecycle/SKILL.md) |
+| 44 | ✓ | [`plugins/dotnet-maui/skills/maui-collectionview/SKILL.md`](plugins/dotnet-maui/skills/maui-collectionview/SKILL.md) |
+| 45 | ✓ | [`plugins/dotnet-maui/skills/maui-data-binding/SKILL.md`](plugins/dotnet-maui/skills/maui-data-binding/SKILL.md) |
+| 46 | ✓ | [`plugins/dotnet-maui/skills/maui-dependency-injection/SKILL.md`](plugins/dotnet-maui/skills/maui-dependency-injection/SKILL.md) |
+| 47 | ✓ | [`plugins/dotnet-maui/skills/maui-safe-area/SKILL.md`](plugins/dotnet-maui/skills/maui-safe-area/SKILL.md) |
+| 48 | ✓ | [`plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md`](plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md) |
+| 49 | ✓ | [`plugins/dotnet-maui/skills/maui-theming/SKILL.md`](plugins/dotnet-maui/skills/maui-theming/SKILL.md) |
+| 50 | ✓ | [`plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md`](plugins/dotnet-msbuild/skills/binlog-failure-analysis/SKILL.md) |
+| 51 | ✓ | [`plugins/dotnet-msbuild/skills/binlog-generation/SKILL.md`](plugins/dotnet-msbuild/skills/binlog-generation/SKILL.md) |
+| 52 | ✓ | [`plugins/dotnet-msbuild/skills/build-parallelism/SKILL.md`](plugins/dotnet-msbuild/skills/build-parallelism/SKILL.md) |
+| 53 | ✓ | [`plugins/dotnet-msbuild/skills/build-perf-baseline/SKILL.md`](plugins/dotnet-msbuild/skills/build-perf-baseline/SKILL.md) |
+| 54 | ✓ | [`plugins/dotnet-msbuild/skills/build-perf-diagnostics/SKILL.md`](plugins/dotnet-msbuild/skills/build-perf-diagnostics/SKILL.md) |
+| 55 | ✓ | [`plugins/dotnet-msbuild/skills/check-bin-obj-clash/SKILL.md`](plugins/dotnet-msbuild/skills/check-bin-obj-clash/SKILL.md) |
+| 56 | ✓ | [`plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md`](plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md) |
+| 57 | ✓ | [`plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md`](plugins/dotnet-msbuild/skills/directory-build-organization/SKILL.md) |
+| 58 | ✓ | [`plugins/dotnet-msbuild/skills/eliminate-redundant-restores/SKILL.md`](plugins/dotnet-msbuild/skills/eliminate-redundant-restores/SKILL.md) |
+| 59 | ✓ | [`plugins/dotnet-msbuild/skills/eval-performance/SKILL.md`](plugins/dotnet-msbuild/skills/eval-performance/SKILL.md) |
+| 60 | ✓ | [`plugins/dotnet-msbuild/skills/extension-points/SKILL.md`](plugins/dotnet-msbuild/skills/extension-points/SKILL.md) |
+| 61 | ✓ | [`plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build/SKILL.md`](plugins/dotnet-msbuild/skills/find-repeated-work-within-one-build/SKILL.md) |
+| 62 | ✓ | [`plugins/dotnet-msbuild/skills/including-generated-files/SKILL.md`](plugins/dotnet-msbuild/skills/including-generated-files/SKILL.md) |
+| 63 | ✓ | [`plugins/dotnet-msbuild/skills/incremental-build/SKILL.md`](plugins/dotnet-msbuild/skills/incremental-build/SKILL.md) |
+| 64 | ✓ | [`plugins/dotnet-msbuild/skills/item-management/SKILL.md`](plugins/dotnet-msbuild/skills/item-management/SKILL.md) |
+| 65 | ✓ | [`plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md`](plugins/dotnet-msbuild/skills/msbuild-antipatterns/SKILL.md) |
+| 66 | ✓ | [`plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md`](plugins/dotnet-msbuild/skills/msbuild-modernization/SKILL.md) |
+| 67 | ✓ | [`plugins/dotnet-msbuild/skills/property-patterns/SKILL.md`](plugins/dotnet-msbuild/skills/property-patterns/SKILL.md) |
+| 68 | ✓ | [`plugins/dotnet-msbuild/skills/resolve-project-references/SKILL.md`](plugins/dotnet-msbuild/skills/resolve-project-references/SKILL.md) |
+| 69 | ✓ | [`plugins/dotnet-msbuild/skills/target-authoring/SKILL.md`](plugins/dotnet-msbuild/skills/target-authoring/SKILL.md) |
+| 70 | ✓ | [`plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp/SKILL.md`](plugins/dotnet-msbuild/skills/troubleshoot-binlog-mcp/SKILL.md) |
+| 71 | ✓ | [`plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md`](plugins/dotnet-nuget/skills/convert-to-cpm/SKILL.md) |
+| 72 | ✓ | [`plugins/dotnet-template-engine/skills/template-authoring/SKILL.md`](plugins/dotnet-template-engine/skills/template-authoring/SKILL.md) |
+| 73 | ✓ | [`plugins/dotnet-template-engine/skills/template-comparison/SKILL.md`](plugins/dotnet-template-engine/skills/template-comparison/SKILL.md) |
+| 74 | ✓ | [`plugins/dotnet-template-engine/skills/template-discovery/SKILL.md`](plugins/dotnet-template-engine/skills/template-discovery/SKILL.md) |
+| 75 | ✓ | [`plugins/dotnet-template-engine/skills/template-instantiation/SKILL.md`](plugins/dotnet-template-engine/skills/template-instantiation/SKILL.md) |
+| 76 | ✓ | [`plugins/dotnet-template-engine/skills/template-smart-defaults/SKILL.md`](plugins/dotnet-template-engine/skills/template-smart-defaults/SKILL.md) |
+| 77 | ✓ | [`plugins/dotnet-template-engine/skills/template-validation/SKILL.md`](plugins/dotnet-template-engine/skills/template-validation/SKILL.md) |
+| 78 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-mstest-v1v2-to-v3/SKILL.md) |
+| 79 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-mstest-v3-to-v4/SKILL.md) |
+| 80 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-nunit-to-mstest/SKILL.md) |
+| 81 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-runsettings-to-testconfig/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-runsettings-to-testconfig/SKILL.md) |
+| 82 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-vstest-to-mtp/SKILL.md) |
+| 83 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-xunit-to-mstest/SKILL.md) |
+| 84 | ✓ | [`plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md`](plugins/dotnet-test-migration/skills/migrate-xunit-to-xunit-v3/SKILL.md) |
+| 85 | ✓ | [`plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md`](plugins/dotnet-test/skills/dotnet-test-runner/SKILL.md) |
+| 86 | ✓ | [`plugins/dotnet-test/skills/dotnet-testability/SKILL.md`](plugins/dotnet-test/skills/dotnet-testability/SKILL.md) |
+| 87 | ✓ | [`plugins/dotnet-test/skills/test-authoring/SKILL.md`](plugins/dotnet-test/skills/test-authoring/SKILL.md) |
+| 88 | ✓ | [`plugins/dotnet-test/skills/test-evidence/SKILL.md`](plugins/dotnet-test/skills/test-evidence/SKILL.md) |
+| 89 | ✓ | [`plugins/dotnet-test/skills/test-review/SKILL.md`](plugins/dotnet-test/skills/test-review/SKILL.md) |
+| 90 | ✓ | [`plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md`](plugins/dotnet-upgrade/skills/dotnet-aot-compat/SKILL.md) |
+| 91 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet10-to-dotnet11/SKILL.md) |
+| 92 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md) |
+| 93 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md) |
+| 94 | ✓ | [`plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md`](plugins/dotnet-upgrade/skills/migrate-nullable-references/SKILL.md) |
+| 95 | ✓ | [`plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md`](plugins/dotnet-upgrade/skills/thread-abort-migration/SKILL.md) |
+| 96 | ✓ | [`plugins/dotnet-winforms/skills/winforms-expert/SKILL.md`](plugins/dotnet-winforms/skills/winforms-expert/SKILL.md) |
+| 97 | ✓ | [`plugins/dotnet/skills/csharp-expert/SKILL.md`](plugins/dotnet/skills/csharp-expert/SKILL.md) |
+| 98 | ✓ | [`plugins/dotnet/skills/csharp-refactoring/SKILL.md`](plugins/dotnet/skills/csharp-refactoring/SKILL.md) |
+| 99 | ✓ | [`plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md`](plugins/dotnet/skills/dotnet-breaking-changes/SKILL.md) |
+| 100 | ✓ | [`plugins/dotnet/skills/msbuild/SKILL.md`](plugins/dotnet/skills/msbuild/SKILL.md) |
+| 101 | ✓ | [`plugins/dotnet/skills/setup-local-sdk/SKILL.md`](plugins/dotnet/skills/setup-local-sdk/SKILL.md) |
+| 102 | ✓ | [`plugins/dotnet11/skills/process-api-net11/SKILL.md`](plugins/dotnet11/skills/process-api-net11/SKILL.md) |
+| 103 | ✓ | [`plugins/dotnet11/skills/system-text-json-net11/SKILL.md`](plugins/dotnet11/skills/system-text-json-net11/SKILL.md) |
+| 104 | ✓ | [`tests/dotnet-test/test-authoring/fixtures/writing-mstest-tests/repository-overlay/AGENTS.md`](tests/dotnet-test/test-authoring/fixtures/writing-mstest-tests/repository-overlay/AGENTS.md) |
 
 ---
 

@@ -59,6 +59,10 @@ harness.on('artifact', ({ session, artifact, change }) => myApp.card(session, ar
   `openArtifacts` and `openArtifact`, so a Shell of that time works too. A 0.22 daemon still running is found
   (`readDaemon`, `daemonHealth`) and called (`api`) at its older paths, and `ensureDaemon` replaces it with a newer
   runtime ([harness API](../../docs/spec/harness-api.md#names-from-before-the-rename)).
+- `daemon: { endWithApp: true }` ties a daemon the kit starts to your process: once it is gone, the daemon stops its type
+  servers and exits within about a second. For an app on Windows whose updater replaces its executable in place, which
+  fails while a daemon runs on it; a daemon that already ran is not tied
+  ([runtime guide](../../docs/integrating/runtime.md#when-your-app-quits)). The default leaves the daemon running.
 - `daemon: { spawn }` starts the daemon process yourself. The kit passes `{ bin, args, env, logFile }` (no
   `ELECTRON_RUN_AS_NODE` in `env`) and still chooses the runtime, waits for the daemon, checks its version and tries
   the next runtime; return the process (anything with `once('exit')`) so a failed one is left at once. An Electron app

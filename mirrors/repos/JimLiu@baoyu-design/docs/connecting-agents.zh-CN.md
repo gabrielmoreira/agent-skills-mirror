@@ -26,7 +26,7 @@
 
 | 在哪里 | 运行 | 检查过 |
 | --- | --- | --- |
-| 装了 Open Artifacts 插件或 skill 的 Agent 应用所在的电脑 | `node <skill folder>/scripts/open-artifacts.mjs`，`<skill folder>` 是装好的 `open-artifacts` skill（比如插件包里的 `codex/skills/open-artifacts`） | 运行过（从仓库里，见下一行） |
+| 装了 Open Artifacts 插件或 skill 的 Agent 应用所在的电脑 | `node <skill folder>/scripts/open-artifacts.mjs`，`<skill folder>` 是装好的 `open-artifacts` skill（比如解压后的 `open-artifacts-codex/` 下的 `codex/skills/open-artifacts`） | 运行过（从仓库里，见下一行） |
 | 这个仓库的克隆 | `node skills/open-artifacts/scripts/open-artifacts.mjs`。它运行的是 `skills/open-artifacts/vendor/`；`npm run build` **不会**重建这个文件夹，所以拉取新代码后要运行 `node scripts/build-skill.mjs`（没有 `vendor/` 时它直接从源码运行 daemon） | 运行过 |
 | 任何装了 Node 22.18 或更高版本的地方 | `npm install -g @openartifactsai/cli`，然后用 `open-artifacts` | 没有运行（这个包在 npm 上：`npm view @openartifactsai/cli bin` 回答 `{ 'open-artifacts': 'scripts/open-artifacts.mjs' }`） |
 

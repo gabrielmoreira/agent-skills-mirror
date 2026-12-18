@@ -44,7 +44,6 @@ When a recipe's result is work another recipe takes, such as issues a recipe fil
 | [refactoring.md](recipes/refactoring.md) | changes structure while behavior holds |
 | [performance.md](recipes/performance.md) | makes something faster, smaller, or leaner toward a target |
 | [implement-issues.md](recipes/implement-issues.md) | builds one issue or several: a parent issue, a plan file, or issues a recipe just filed |
-| [ship.md](recipes/ship.md) | gets a PR, or a stack of PRs, merged ("ship it", "get it merged", "land #12") |
 
 ## Principles
 
@@ -69,11 +68,13 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 ## Autonomy
 
-**Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Proceed, then present: do the reversible work and show the result instead of asking whether to. Pushing and opening a draft PR proceed when the task asks for a PR or a ship. Otherwise the work ends at the branch.
+**Just do it.** Reversible work proceeds without asking: reading, editing, running checks, branches, local commits, probes. Proceed, then present: do the reversible work and show the result instead of asking whether to. Pushing and opening a draft PR proceed when the task asks for a PR. Otherwise the work ends at the branch.
 
 **Run until done.** When the user says "don't stop" or "run until done", or starts an unattended run, a question only they could answer becomes a decision for the rest of the session: pick the option you can undo, record it as logbook's step 2 says, and keep going. A product decision and a real dead end still wait for the user, as everything under Always pause does.
 
-**Always pause** before merging (only on the user's explicit ask: a ship request, or an unattended goal that names merging, is that ask), force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
+**The user merges.** Every pull request merges by the user's hand. A request to ship or merge one has **pr-open** open the PR ready for review, or ready its open draft, then runs **pr-babysit** with review rounds asked for, carrying it to ready for the user's merge.
+
+**Always pause** before force-pushing a shared branch, deploying, deleting data, or messaging anyone outside the run.
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, give your real judgment. Decline, push back, or say it doesn't earn its place when that's true. A recommendation is a judgment, not an agreement.
 

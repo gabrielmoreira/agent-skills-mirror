@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `marmotdata/marmot` — 26 default patterns, 2 followed patterns, 114 file(s) materialized.
+Mirror of `marmotdata/marmot` — 26 default patterns, 2 followed patterns, 127 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `marmotdata/marmot` — 26 default patterns, 2 followed patterns, 114 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 114 |
+| Files         | 127 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -152,28 +152,41 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 90 | ✓ | [`web/docs/versioned_docs/version-0.14/Plugins/index.md`](web/docs/versioned_docs/version-0.14/Plugins/index.md) |
 | 91 | ✓ | [`web/docs/versioned_docs/version-0.14/Populating/index.md`](web/docs/versioned_docs/version-0.14/Populating/index.md) |
 | 92 | ✓ | [`web/docs/versioned_docs/version-0.14/SDK/index.md`](web/docs/versioned_docs/version-0.14/SDK/index.md) |
-| 93 | ✓ | [`web/docs/versioned_docs/version-0.8/Configure/Authentication/index.md`](web/docs/versioned_docs/version-0.8/Configure/Authentication/index.md) |
-| 94 | ✓ | [`web/docs/versioned_docs/version-0.8/Configure/index.md`](web/docs/versioned_docs/version-0.8/Configure/index.md) |
-| 95 | ✓ | [`web/docs/versioned_docs/version-0.8/Deploy/index.md`](web/docs/versioned_docs/version-0.8/Deploy/index.md) |
-| 96 | ✓ | [`web/docs/versioned_docs/version-0.8/MCP/index.md`](web/docs/versioned_docs/version-0.8/MCP/index.md) |
-| 97 | ✓ | [`web/docs/versioned_docs/version-0.8/MCP/skills.md`](web/docs/versioned_docs/version-0.8/MCP/skills.md) |
-| 98 | ✓ | [`web/docs/versioned_docs/version-0.8/Notifications/index.md`](web/docs/versioned_docs/version-0.8/Notifications/index.md) |
-| 99 | ✓ | [`web/docs/versioned_docs/version-0.8/Plugins/index.md`](web/docs/versioned_docs/version-0.8/Plugins/index.md) |
-| 100 | ✓ | [`web/docs/versioned_docs/version-0.8/Populating/index.md`](web/docs/versioned_docs/version-0.8/Populating/index.md) |
-| 101 | ✓ | [`web/docs/versioned_docs/version-0.9/Agents/index.md`](web/docs/versioned_docs/version-0.9/Agents/index.md) |
-| 102 | ✓ | [`web/docs/versioned_docs/version-0.9/Configure/Authentication/index.md`](web/docs/versioned_docs/version-0.9/Configure/Authentication/index.md) |
-| 103 | ✓ | [`web/docs/versioned_docs/version-0.9/Configure/index.md`](web/docs/versioned_docs/version-0.9/Configure/index.md) |
-| 104 | ✓ | [`web/docs/versioned_docs/version-0.9/Deploy/index.md`](web/docs/versioned_docs/version-0.9/Deploy/index.md) |
-| 105 | ✓ | [`web/docs/versioned_docs/version-0.9/MCP/index.md`](web/docs/versioned_docs/version-0.9/MCP/index.md) |
-| 106 | ✓ | [`web/docs/versioned_docs/version-0.9/MCP/skills.md`](web/docs/versioned_docs/version-0.9/MCP/skills.md) |
-| 107 | ✓ | [`web/docs/versioned_docs/version-0.9/Notifications/index.md`](web/docs/versioned_docs/version-0.9/Notifications/index.md) |
-| 108 | ✓ | [`web/docs/versioned_docs/version-0.9/Plugins/index.md`](web/docs/versioned_docs/version-0.9/Plugins/index.md) |
-| 109 | ✓ | [`web/docs/versioned_docs/version-0.9/Populating/index.md`](web/docs/versioned_docs/version-0.9/Populating/index.md) |
-| 110 | ✓ | [`web/docs/versioned_docs/version-0.9/SDK/index.md`](web/docs/versioned_docs/version-0.9/SDK/index.md) |
-| 111 | ✓ | [`web/marmot/AGENTS.md`](web/marmot/AGENTS.md) |
-| 112 | ✓ | [`web/marmot/CLAUDE.md`](web/marmot/CLAUDE.md) |
-| 113 | → | [`RULES.md`](RULES.md) |
-| 114 | → | [`test/e2e/README.md`](test/e2e/README.md) |
+| 93 | ✓ | [`web/docs/versioned_docs/version-0.15/Agents/index.md`](web/docs/versioned_docs/version-0.15/Agents/index.md) |
+| 94 | ✓ | [`web/docs/versioned_docs/version-0.15/Cloud/index.md`](web/docs/versioned_docs/version-0.15/Cloud/index.md) |
+| 95 | ✓ | [`web/docs/versioned_docs/version-0.15/Cloud/Tasks/index.md`](web/docs/versioned_docs/version-0.15/Cloud/Tasks/index.md) |
+| 96 | ✓ | [`web/docs/versioned_docs/version-0.15/Configure/Authentication/index.md`](web/docs/versioned_docs/version-0.15/Configure/Authentication/index.md) |
+| 97 | ✓ | [`web/docs/versioned_docs/version-0.15/Configure/index.md`](web/docs/versioned_docs/version-0.15/Configure/index.md) |
+| 98 | ✓ | [`web/docs/versioned_docs/version-0.15/Deploy/index.md`](web/docs/versioned_docs/version-0.15/Deploy/index.md) |
+| 99 | ✓ | [`web/docs/versioned_docs/version-0.15/MCP/index.md`](web/docs/versioned_docs/version-0.15/MCP/index.md) |
+| 100 | ✓ | [`web/docs/versioned_docs/version-0.15/MCP/skills.md`](web/docs/versioned_docs/version-0.15/MCP/skills.md) |
+| 101 | ✓ | [`web/docs/versioned_docs/version-0.15/MRNs/index.md`](web/docs/versioned_docs/version-0.15/MRNs/index.md) |
+| 102 | ✓ | [`web/docs/versioned_docs/version-0.15/Notifications/index.md`](web/docs/versioned_docs/version-0.15/Notifications/index.md) |
+| 103 | ✓ | [`web/docs/versioned_docs/version-0.15/Plugins/index.md`](web/docs/versioned_docs/version-0.15/Plugins/index.md) |
+| 104 | ✓ | [`web/docs/versioned_docs/version-0.15/Populating/index.md`](web/docs/versioned_docs/version-0.15/Populating/index.md) |
+| 105 | ✓ | [`web/docs/versioned_docs/version-0.15/SDK/index.md`](web/docs/versioned_docs/version-0.15/SDK/index.md) |
+| 106 | ✓ | [`web/docs/versioned_docs/version-0.8/Configure/Authentication/index.md`](web/docs/versioned_docs/version-0.8/Configure/Authentication/index.md) |
+| 107 | ✓ | [`web/docs/versioned_docs/version-0.8/Configure/index.md`](web/docs/versioned_docs/version-0.8/Configure/index.md) |
+| 108 | ✓ | [`web/docs/versioned_docs/version-0.8/Deploy/index.md`](web/docs/versioned_docs/version-0.8/Deploy/index.md) |
+| 109 | ✓ | [`web/docs/versioned_docs/version-0.8/MCP/index.md`](web/docs/versioned_docs/version-0.8/MCP/index.md) |
+| 110 | ✓ | [`web/docs/versioned_docs/version-0.8/MCP/skills.md`](web/docs/versioned_docs/version-0.8/MCP/skills.md) |
+| 111 | ✓ | [`web/docs/versioned_docs/version-0.8/Notifications/index.md`](web/docs/versioned_docs/version-0.8/Notifications/index.md) |
+| 112 | ✓ | [`web/docs/versioned_docs/version-0.8/Plugins/index.md`](web/docs/versioned_docs/version-0.8/Plugins/index.md) |
+| 113 | ✓ | [`web/docs/versioned_docs/version-0.8/Populating/index.md`](web/docs/versioned_docs/version-0.8/Populating/index.md) |
+| 114 | ✓ | [`web/docs/versioned_docs/version-0.9/Agents/index.md`](web/docs/versioned_docs/version-0.9/Agents/index.md) |
+| 115 | ✓ | [`web/docs/versioned_docs/version-0.9/Configure/Authentication/index.md`](web/docs/versioned_docs/version-0.9/Configure/Authentication/index.md) |
+| 116 | ✓ | [`web/docs/versioned_docs/version-0.9/Configure/index.md`](web/docs/versioned_docs/version-0.9/Configure/index.md) |
+| 117 | ✓ | [`web/docs/versioned_docs/version-0.9/Deploy/index.md`](web/docs/versioned_docs/version-0.9/Deploy/index.md) |
+| 118 | ✓ | [`web/docs/versioned_docs/version-0.9/MCP/index.md`](web/docs/versioned_docs/version-0.9/MCP/index.md) |
+| 119 | ✓ | [`web/docs/versioned_docs/version-0.9/MCP/skills.md`](web/docs/versioned_docs/version-0.9/MCP/skills.md) |
+| 120 | ✓ | [`web/docs/versioned_docs/version-0.9/Notifications/index.md`](web/docs/versioned_docs/version-0.9/Notifications/index.md) |
+| 121 | ✓ | [`web/docs/versioned_docs/version-0.9/Plugins/index.md`](web/docs/versioned_docs/version-0.9/Plugins/index.md) |
+| 122 | ✓ | [`web/docs/versioned_docs/version-0.9/Populating/index.md`](web/docs/versioned_docs/version-0.9/Populating/index.md) |
+| 123 | ✓ | [`web/docs/versioned_docs/version-0.9/SDK/index.md`](web/docs/versioned_docs/version-0.9/SDK/index.md) |
+| 124 | ✓ | [`web/marmot/AGENTS.md`](web/marmot/AGENTS.md) |
+| 125 | ✓ | [`web/marmot/CLAUDE.md`](web/marmot/CLAUDE.md) |
+| 126 | → | [`RULES.md`](RULES.md) |
+| 127 | → | [`test/e2e/README.md`](test/e2e/README.md) |
 
 ---
 

@@ -2,9 +2,9 @@
 
 ## When to Use
 
-Use this reference before `convert-to-usd` and before Content Agents property assignment when the original source asset may contain product names, part numbers, manufacturer clues, CAD metadata, or other identifiers. The goal is to replace pure visual guessing with a small evidence-backed context report that can be passed into `material-agent-client` and `physics-agent-client` prompts.
+Use this reference before `convert-to-usd` and before Content Agents property assignment when the original source asset may contain product names, part numbers, manufacturer clues, CAD metadata, or other identifiers. The goal is to replace pure visual guessing with a small evidence-backed context report that can be passed into `content-workflow-material` and `content-workflow-physics` prompts.
 
-This reference combines deterministic local inspection with web research. The reference's `scripts/run.py` extracts local clues from the source file; the agent then uses the recommended queries plus exact filename searches to gather public evidence and write an asset context report.
+This reference combines deterministic local inspection with web research. The reference's `scripts/run.py` extracts local clues from the source file; the agent uses generic product descriptions to gather public evidence when permitted.
 
 ## Inputs
 
@@ -14,7 +14,7 @@ Collect:
 |---|---|
 | `source_asset` | Required raw source asset path, preferably before conversion. |
 | `output_directory` | Required directory for local inspection and research reports. |
-| `web_search` | Required when network/tools are available; if unavailable, mark web research blocked. |
+| `web_search` | Use only when permitted and available. Otherwise record web research as blocked. |
 | `converted_usd_path` | Optional converted USD path for render or geometry context after conversion. |
 | `preview_image_path` | Optional render preview used only as secondary visual evidence. |
 
@@ -22,7 +22,7 @@ Collect:
 
 1. Confirm the source asset exists.
 2. Run this reference's `scripts/run.py` on the original source file and save JSON plus Markdown reports.
-3. Search the web using the exact source filename, internal filename from the report when present, local identifiers, and recommended query list.
+3. Before any search, explain that third-party services receive queries. For confidential sources or an opt-out, keep inspection offline and skip external searches and agentic assignment.
 4. Prefer manufacturer datasheets, product pages, standards documents, package labels, or official catalogs over forums and reseller snippets.
 5. Summarize likely identity, manufacturer, product family, application, material candidates, physics/use assumptions, confidence, and cited evidence.
 6. Produce a concise `material_physics_prompt` suitable for `--prompt` on Material and Physics Agent commands.
@@ -38,7 +38,9 @@ python3 /path/to/skills/omniverse-cad-to-simready/references/identify-asset-cont
   --markdown-report /path/to/output_dir/asset-context/asset-context.md
 ```
 
-Use the report's `recommended_web_queries` as the starting query list. Always add exact filename and internal STEP/IGES `FILE_NAME` searches when those differ.
+Use `recommended_web_queries` as templates. Substitute a generic object type such as wheel bearing. If no safe description is available, keep research offline.
+
+Filenames, STEP/IGES `FILE_NAME`, local identifiers and metadata can expose proprietary information. Keep the source report local. Never send paths, customer or project names, or raw excerpts to search or assignment services. Use an exact public product identifier only after the user explicitly approves that identifier for the selected service.
 
 ## Research Report
 
@@ -57,18 +59,20 @@ Write `asset-context.md` and, when useful, `asset-context.json` with:
 | `material_hints` | Evidence-backed or clearly inferred visual material candidates. |
 | `physics_hints` | Rigid-body, collider, mass, friction, compliance, and use-case assumptions. |
 | `confidence` | `high`, `medium`, or `low`, with a short reason. |
+| `expected_size_m` | For unitless sources (STL, OBJ, PLY): `[min, max]` largest real-world dimension in metres for the identified object, with the reason (for example, a coffee mug is about 0.07–0.15 m tall). The workflow uses it to choose the source unit. |
+| `resting_orientation` | For unitless sources: how the identified object normally rests, with the reason (for example, a coffee mug stands on its flat base with the opening up). The workflow compares it with the converted geometry's resting face to choose the up axis. |
 | `material_physics_prompt` | A compact prompt to pass into assignment agents. |
 
 ## Handoff Prompts
 
-For `material-agent-client`, include:
+For `content-workflow-material`, include:
 
 - likely asset identity and manufacturer
 - product family/application
 - visible material candidates and finish, clearly separating evidence from inference
 - any constraints, such as connector housing, metal latch, gold contacts, rubber cable, or PCB laminate
 
-For `physics-agent-client`, include:
+For `content-workflow-physics`, include:
 
 - whether the asset is a connector, cover, bracket, robot, tool, fixture, or flexible object
 - likely rigid/static behavior for robotics simulation
@@ -85,5 +89,5 @@ Block when the source file is missing. Mark web research as blocked, not failed,
 ## Next Steps
 
 - Run `convert-to-usd` after the context report is created.
-- Pass the `material_physics_prompt` into `material-agent-client --prompt` and `physics-agent-client --prompt`.
+- Pass the `material_physics_prompt` into the upstream Material/Physics `--additional-instructions-file` inputs.
 - Include source links and confidence in the final CAD-to-SimReady report.

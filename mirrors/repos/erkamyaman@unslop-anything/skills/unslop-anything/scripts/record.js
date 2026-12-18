@@ -293,7 +293,7 @@ function closureBody(code, at) {
 
 function routeTagProps(code, from, prop = "path", ends) {
   // the whole attribute name: `data-name=` is not `name=` (issue #1632)
-  const before = new RegExp(String.raw`(?:^|\s)(?:v-bind:|:)?${prop}\s*=\s*$`);
+  const before = new RegExp(String.raw`(?:^|\s)(?:(?:v-bind:|:)?${prop}|\[(?:attr\.)?${prop}\])\s*=\s*$`);
   let top = "";
   let depth = 0;
   let q = "";
@@ -508,7 +508,7 @@ function extract(text, file) {
   };
 
   each(/(?<![\w:-])(?:href|to|routerLink|:href|:to|v-bind:href|v-bind:to)\s*=\s*\{?\s*["'`]([^"'`\s{}]+)["'`]/, (m) => add("link", m[1], m.index));
-  each(/(?<![\w:-])(?:v-bind:|:)(?:href|to)\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
+  each(/(?<![\w:-])(?:(?:v-bind:|:)(?:href|to)|\[(?:attr\.)?href\])\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
   // htmx declares its request endpoint as an attribute (issue #1755): hx-get, hx-post, hx-put,
   // hx-patch and hx-delete. The attribute names the URL exactly as href or action does.
   // #1767: htmx reads the data- prefixed form too (data-hx-post), which keeps the markup valid HTML;
@@ -522,7 +522,7 @@ function extract(text, file) {
   // an expression like "base + '/edit'" is not
   each(/(?<![\w:-])\[routerLink\]\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
   each(/(?:\b(?:navigate|navigateByUrl|navigateTo|createUrlTree)|(?<![\w$])(?:\$?\w*[Rr]outer|navigation|history)\s*\??\.\s*(?:push|replace))\s*\(\s*\[?\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
-  each(/\bnavigate\s*\(\s*\{\s*to\s*:\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.]|\.\s+)(?:navigate|redirect)\s*\(\s*\{\s*(?:to|pathname)\s*:\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
   // #1768: SvelteKit's redirect(303, "/login") passes the status first, and Next.js also has permanentRedirect.
   // A member call is not one even with a space after the dot (res. redirect), and the path must be the
   // whole argument, so "/account/" + id records no prefix. #1795: a typed route cast, "/login" as Route, still is one.
@@ -530,8 +530,9 @@ function extract(text, file) {
   // #1805: Next.js middleware redirects with NextResponse.redirect(new URL("/login", request.url));
   // the path is new URL's first argument and must be the whole of it, so a variable or
   // "/account/" + id records nothing, and another object's redirect is still not read
-  each(/(?<![\w$.])NextResponse\s*\.\s*redirect\s*\(\s*new\s+URL\s*\(\s*["'`](\/[^"'`\s]*)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.])NextResponse\s*\.\s*(?:redirect|rewrite)\s*\(\s*new\s+URL\s*\(\s*["'`](\/[^"'`\s]*)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
   each(/(?<![\w$.])(?:window\.)?location\s*\.\s*(?:assign|replace)\s*\(\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.])(?:window\.)?location\s*=(?!=)\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
   each(/(?<![\w$.])(?:window\.)?history\s*\.\s*(?:pushState|replaceState)\s*\([^,()]+,[^,()]+,\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
   each(/(?<![\w$.])window\s*\.\s*open\s*\(\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
   each(/(?<![\w$])(?:\$?\w*[Rr]outer|navigation|history)\s*\??\.\s*(?:push|replace)\s*\(\s*\{\s*(?:pathname|name)\s*:\s*["'`]([^"'`\s]+)["'`]/, (m) => add("link", m[1], m.index));
@@ -584,7 +585,7 @@ function extract(text, file) {
   // Mantine's named PasswordInput, NumberInput and MultiSelect are fields too (issue #1798).
   let fieldUnclosed = false;
   let fieldEnd = -1;
-  each(/<(?:(?:input|select|textarea|Input|Select|Textarea|TextField|TextInput|Checkbox|Radio|Switch)\b|(?:PasswordInput|NumberInput|MultiSelect)\b(?!-|\s*\.)|(?:FormField|Controller|Field|FastField|Form\.Item|Form\.Control|Form\.Select|Form\.Check|a-form-item)\b(?![.-]))/, (m) => {
+  each(/<(?:(?:input|select|textarea|Input|Select|Textarea|TextField|TextInput|Checkbox|CheckboxGroup|Radio|RadioGroup|Switch)\b|(?:PasswordInput|NumberInput|MultiSelect)\b(?!-|\s*\.)|(?:FormField|Controller|Field|FastField|Form\.Item|Form\.Control|Form\.Select|Form\.Check|a-form-item)\b(?![.-]))/, (m) => {
     if(fieldUnclosed || m.index < fieldEnd) return;
 
     const tag = routeTagProps(code, m.index + m[0].length, "name");
@@ -594,7 +595,7 @@ function extract(text, file) {
     }
 
     fieldEnd = tag.end;
-    const f = /(?:^|\s)(?:v-bind:|:)?name\s*=\s*(?:\{?\s*["'`]([^"'`]+)["'`]|"\s*'([^']+)'\s*"|'\s*"([^"]+)"\s*')/.exec(tag.top);
+    const f = /(?:^|\s)(?:(?:v-bind:|:)?name|\[(?:attr\.)?name\])\s*=\s*(?:\{?\s*["'`]([^"'`]+)["'`]|"\s*'([^']+)'\s*"|'\s*"([^"]+)"\s*')/.exec(tag.top);
     if(f) add("field", f[1] ?? f[2] ?? f[3], m.index);
   });
   each(/(?<![\w-])(?:formControlName|v-model(?::[\w-]+)?(?:\.[\w]+)*|\[\(ngModel\)\]|bind:value|bind:checked|bind:group)\s*=\s*\{?\s*["'`]?([\w$.[\]]+)/, (m) => add("field", m[1], m.index));
@@ -760,7 +761,9 @@ function extract(text, file) {
 
   each(/(?<![\w-])(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e|testID|testId)\s*=\s*\{?\s*["'`]([^"'`]+)["'`]/, (m) => add("testid", m[1], m.index));
   each(/(?<![\w-])(?:v-bind:|:)(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e|testID|testId)\s*=\s*(?:"\s*'([^'\n]+)'\s*"|'\s*"([^"\n]+)"\s*')/, (m) => add("testid", m[1] ?? m[2], m.index));
+  each(/(?<![\w-])\[attr\.(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e)\]\s*=\s*(?:"\s*'([^'\n]+)'\s*"|'\s*"([^"\n]+)"\s*')/, (m) => add("testid", m[1] ?? m[2], m.index));
   each(/\b(?:accessibilityIdentifier|testTag)\s*(?:\(\s*"([^"]+)"|=\s*"([^"]+)")/, (m) => add("testid", m[1] ?? m[2], m.index));
+  if(stack === "swift") each(/\.accessibility\s*\(\s*identifier\s*:\s*"([^"]+)"/, (m) => add("testid", m[1], m.index));
   each(/\b(?:Key|ValueKey)\(\s*["']([^"']+)["']\s*\)/, (m) => add("testid", m[1], m.index));
   // #1770: in Dart, a typed key, ValueKey<String>('password'), names the same test id; a trailing comma is allowed.
   // A TypeScript generic call with the same name is not a Flutter key.
@@ -769,10 +772,13 @@ function extract(text, file) {
   // where a form posts is wiring too: <form action="/login">, <button formAction="/save">
   if(stack === "js" || stack === "web") {
     each(/(?<![\w:.-])(?:action|formAction|formaction)\s*=\s*\{?\s*["'`]([^"'`\s{}#][^"'`\s{}]*)["'`]/, (m) => add("link", m[1], m.index));
-    each(/(?<![\w:.-])(?:v-bind:|:)(?:action|formAction|formaction)\s*=\s*(?:"\s*'([^'\s{}#][^'\s{}]*)'\s*"|'\s*"([^"\s{}#][^"\s{}]*)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
+    each(/(?<![\w:.-])(?:(?:v-bind:|:)(?:action|formAction|formaction)|\[(?:attr\.)?(?:action|formaction)\])\s*=\s*(?:"\s*'([^'\s{}#][^'\s{}]*)'\s*"|'\s*"([^"\s{}#][^"\s{}]*)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
   }
 
-  if (stack === "web" || stack === "js") each(/(?<![\w:.-])id\s*=\s*\{?\s*["'`]([^"'`\s{}$]+)["'`]/, (m) => add("id", m[1], m.index));
+  if (stack === "web" || stack === "js") {
+    each(/(?<![\w:.-])id\s*=\s*\{?\s*["'`]([^"'`\s{}$]+)["'`]/, (m) => add("id", m[1], m.index));
+    each(/(?<![\w:.-])(?:(?:v-bind:|:)id|\[(?:attr\.)?id\])\s*=\s*(?:"\s*'([^'\s{}$]+)'\s*"|'\s*"([^"\s{}$]+)"\s*')/, (m) => add("id", m[1] ?? m[2], m.index));
+  }
 
   // #1622: HTML also allows an unquoted value (href=/orders), which runs to whitespace or `>`.
   // Each tag is walked attribute by attribute, stepping over quoted values and framework syntax
@@ -942,6 +948,7 @@ function extract(text, file) {
     if (m.index >= linkEnd && !inJsOpaque(m.index)) add("route", m[1], m.index);
   }, markup);
   each(/\bcomposable\(\s*(?:route\s*=\s*)?["']([^"']+)["']/, (m) => add("route", m[1], m.index));
+  if (stack === "kotlin") each(/\b(?:dialog|bottomSheet)\(\s*(?:route\s*=\s*)?["']([^"']+)["']/, (m) => add("route", m[1], m.index));
 
   // #1634: Flutter's named route table, MaterialApp(routes: {'/settings': (context) => ...}).
   // Strings are masked first, so builder text can neither start a table nor move its braces,

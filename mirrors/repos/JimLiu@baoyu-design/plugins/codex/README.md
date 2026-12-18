@@ -32,9 +32,9 @@ approve them in `/hooks` (again after each update); the tools work before that. 
 hooks of a plugin in this format (`/hooks` lists none to approve), and 0.176 runs them; until then comments reach an
 idle thread through `codex queue` (see [Send to agent](#send-to-agent)).
 
-Without network access to GitHub, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without network access to GitHub, download `open-artifacts-codex.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it to a permanent location and register that folder instead:
-`codex plugin marketplace add "/path/to/open-artifacts-plugins"`.
+`codex plugin marketplace add "/path/to/open-artifacts-codex"`.
 
 ## Upgrade
 

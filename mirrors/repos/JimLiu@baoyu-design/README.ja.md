@@ -69,10 +69,9 @@ Artifact をその一部にできます。エージェントは自身のツー�
 
 ### 1. エージェントアプリのプラグインとして使う（推奨）
 
-**Node.js 22.18+** をインストールしてから、お使いのアプリ用のプラグインを、専用のビルド済みリポジトリーまたは npm パッケージからインストールします。
-手動でダウンロードするものはなく、プラグインには skill、デーモン、エディターが含まれています。GitHub に接続できない場合は、
-[GitHub Release](https://github.com/openartifactsai/open-artifacts/releases) の **Assets** セクションから `open-artifacts-plugins.zip` をダウンロードして恒久的な場所に展開し、
-各アプリのガイドにある ZIP の手順に従ってください。
+**Node.js 22.18+**（GitHub からインストールするアプリでは Git も）をインストールしてから、お使いのアプリ用のプラグインを、専用のビルド済みリポジトリーまたは npm パッケージからインストールします。
+ファイルを自分でダウンロードしたり展開したりする必要はありません。GitHub に接続できないコンピューターでは、[GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) の **Assets** にあるアプリごとの ZIP（例 `open-artifacts-codex.zip`）を使えます。手順は各アプリのガイドにあります。
+多くのプラグインにはランタイムとエディターが含まれます。豆包工作と MiniMax Code は互換性のあるランタイムがない場合に初回起動時にダウンロードします。
 
 すでに Open Artifacts がある場合は、Open Artifacts 自身が持っているプラグインを使って、これを代わりに任せることもできます（ダウンロードは不要で、オフラインでも動きます）。
 Open Artifacts Desktop（サイドバーの **Agent plugins**）またはコマンドライン（`npm install -g @openartifactsai/cli`）を使うと、コンピューター上のエージェントアプリを見つけ、
@@ -97,17 +96,17 @@ Orca は、プラグインに何を許可するかを一度だけ確認します
 | [Codex](plugins/codex/README.md)（CLI、アプリ）と ChatGPT デスクトップ | `codex plugin marketplace add openartifactsai/open-artifacts-codex` を実行し、Plugins で **Open Artifacts** をインストールします。 |
 | [Cursor](plugins/cursor/README.md) | `git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.cursor/plugins/local/open-artifacts` を実行し、**Developer: Reload Window** を実行します。 |
 | [GitHub Copilot](plugins/copilot/README.md) CLI | `copilot plugin marketplace add openartifactsai/open-artifacts-copilot` を実行し、続けて `copilot plugin install open-artifacts@open-artifacts` を実行します。 |
-| VS Code の [GitHub Copilot](plugins/copilot/README.md) | `https://github.com/openartifactsai/open-artifacts-copilot` をクローンし、**Chat: Install Plugin from Source** を実行して、クローンしたフォルダーを選びます。 |
+| VS Code の [GitHub Copilot](plugins/copilot/README.md) | **Chat: Install Plugin from Source** を実行し、`https://github.com/openartifactsai/open-artifacts-copilot` を入力します。 |
 | [Antigravity](plugins/antigravity/README.md) | `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` を実行する（または展開した `antigravity/` フォルダーを `~/.gemini/config/plugins/open-artifacts` にコピーする）してから、アプリを再起動します。 |
 | [Grok Build](plugins/grok/README.md) | `grok plugin install openartifactsai/open-artifacts-grok --trust` を実行し（または展開した `grok/` フォルダーを `grok plugin install` でインストールし）、新しい `grok` セッションを始めます。 |
 | [ZCode](plugins/zcode/README.md) | `https://github.com/openartifactsai/open-artifacts-zcode` を恒久的な場所にクローンし、Plugin Marketplace でそのフォルダーをプラグインマーケットプレイスとして追加して、一覧から **Open Artifacts** をインストールします。 |
 | [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | `devin plugins install openartifactsai/open-artifacts-devin` を実行し、新しいセッションを始めます。 |
-| [WorkBuddy](plugins/workbuddy/README.md)（WorkBuddy AI デスクトップアプリ） | WorkBuddy で `openartifactsai/open-artifacts-workbuddy`（または展開した `open-artifacts-plugins` フォルダー）をプラグインマーケットプレイスとして追加し、そこから **Open Artifacts** をインストールして、新しいタスクを始めます。 |
-| [豆包工作](plugins/doubao/README.md)（Doubao Work、macOS） | `npx -y @openartifactsai/cli@latest agents install doubao` を実行します（または Open Artifacts Desktop の **Agent plugins** で **Install**。npm のミラーが最新版に追いついていないときは `-y` の後に `--registry=https://registry.npmjs.org` を付けます）。初回は表示されるサインインのリンクを開き、コードを確かめて承認してから、もう一度実行します。そのあと新しい「本地电脑」（ローカルコンピューター）のタスクで、名前を挙げて頼む（「用 Open Artifacts 做……」）か、「技能」（スキル）から選びます。名前を挙げない依頼は豆包自身のスキルが受けます。手でインストールする場合は、リリースの **Assets** にある `open-artifacts-doubao.zip` を「插件 · 技能」（プラグイン・スキル）の「插件」タブの「+ 添加」（追加）→「上传插件」（プラグインをアップロード）でアップロードします。初回の利用時にランタイム（約 26 MB）をダウンロードします。 |
-| [Kimi Work](plugins/kimi/README.md)（Moonshot AI のデスクトップアプリ、macOS） | `npx -y @openartifactsai/cli@latest agents install kimi` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、Kimi Work で **Plugins** の **Personal** タブを開いて **Open Artifacts** をインストールします（＋）。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-plugins.zip` を恒久的な場所に展開し、その `kimi/` フォルダーをガイドにあるコマンドで登録します。 |
-| [MiniMax Code](plugins/minimax/README.md)（MiniMax のデスクトップエージェントアプリ） | `npx -y @openartifactsai/cli@latest agents install minimax` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、MiniMax Code で新しいセッションを始めます。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-plugins.zip` の `minimax/` フォルダーを `~/.minimax/plugins/open-artifacts` としてコピーします。コンピューターにランタイムがないときは、初回の利用時にダウンロードします。 |
+| [WorkBuddy](plugins/workbuddy/README.md)（WorkBuddy AI デスクトップアプリ） | WorkBuddy で `openartifactsai/open-artifacts-workbuddy`（または展開した `open-artifacts-workbuddy` フォルダー）をプラグインマーケットプレイスとして追加し、そこから **Open Artifacts** をインストールして、新しいタスクを始めます。 |
+| [豆包工作](plugins/doubao/README.md)（Doubao Work、macOS） | `npx -y @openartifactsai/cli@latest agents install doubao` を実行します（または Open Artifacts Desktop の **Agent plugins** で **Install**。npm のミラーが最新版に追いついていないときは `-y` の後に `--registry=https://registry.npmjs.org` を付けます）。初回は表示されるサインインのリンクを開き、コードを確かめて承認してから、もう一度実行します。そのあと新しい「本地电脑」（ローカルコンピューター）のタスクで、名前を挙げて頼む（「用 Open Artifacts 做……」）か、「技能」（スキル）から選びます。名前を挙げない依頼は豆包自身のスキルが受けます。手でインストールする場合は、リリースの **Assets** にある `open-artifacts-doubao.zip` を「插件 · 技能」（プラグイン・スキル）の「插件」タブの「+ 添加」（追加）→「上传插件」（プラグインをアップロード）でアップロードします。必要に応じて初回の利用時にランタイム（約 40 MB）をダウンロードします。 |
+| [Kimi Work](plugins/kimi/README.md)（Moonshot AI のデスクトップアプリ、macOS） | `npx -y @openartifactsai/cli@latest agents install kimi` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、Kimi Work で **Plugins** の **Personal** タブを開いて **Open Artifacts** をインストールします（＋）。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-kimi.zip` を恒久的な場所に展開し、その `kimi/` フォルダーをガイドにあるコマンドで登録します。 |
+| [MiniMax Code](plugins/minimax/README.md)（MiniMax のデスクトップエージェントアプリ） | `npx -y @openartifactsai/cli@latest agents install minimax` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、MiniMax Code で新しいセッションを始めます。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-minimax.zip` の `minimax/` フォルダーを `~/.minimax/plugins/open-artifacts` としてコピーします。コンピューターにランタイムがないときは、初回の利用時にダウンロードします。 |
 | [Orca](plugins/orca/README.md)（1.4.276 以降） | 各エージェント自身のプラグインと併用します。`orca plugin install https://github.com/openartifactsai/open-artifacts-orca` を実行し、表示されるアクセス権を確認してから、出力された `--approve <fingerprint>` を付けてもう一度実行します。 |
-| [Web 版の ChatGPT](plugins/chatgpt/README.md) | 展開した `chatgpt/` フォルダーにあるビルド済みのコネクターを実行し、HTTPS で接続します。 |
+| [Web 版の ChatGPT](plugins/chatgpt/README.md) | `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` でコネクターを実行し、HTTPS で接続します。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | Plugins で **Add plugin** を選び、npm パッケージとして `dsh-open-artifacts` を入力します。CLI では、Web プロファイル向けに `dsh plugin --profile web add dsh-open-artifacts` を実行します（dsh をインストールしていない場合は `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`。pnpm が必要です）。 |
 | [Pi](plugins/pi/README.md) | `pi install npm:pi-open-artifacts` を実行してから、Pi の新しいセッションを始めます。 |
 | [OMP](plugins/omp/README.md) | `omp plugin install npm:omp-open-artifacts` を実行してから、OMP の新しいセッションを始めます。 |
@@ -166,8 +165,8 @@ npx skills add openartifactsai/open-artifacts-skills -g
 `npx skills update` でアップグレードします。Open Artifacts 自身でも skill をインストールできます。`open-artifacts agents skill install --global`（`~/.agents/skills` に完全なコピー）、
 または `open-artifacts agents skill install --project <folder>`（プロジェクトに完全なコピー、約 70 MB で git には入れない。`--light` ならグローバルのコピーを実行する小さな `SKILL.md` だけで、コミットしても安全。`--link .claude/skills` を付けると Claude Code も同じコピーを読みます）です。
 詳しくは [Install and upgrade](plugins/README.md#for-any-other-agent-the-skill) を参照してください。各リリースは [openartifactsai/open-artifacts-skills](https://github.com/openartifactsai/open-artifacts-skills)
-にコミットされ、`vX.Y.Z` タグが付きます。Skills CLI を使わない場合は、展開したプラグインバンドルから
-`codex/skills/open-artifacts/` をエージェントの skill ディレクトリにコピーします。展開したバンドルのルートで、次を試せます。
+にコミットされ、`vX.Y.Z` タグが付きます。Skills CLI を使わない場合は、`open-artifacts-codex.zip` を展開し、`open-artifacts-codex/` 内の
+`codex/skills/open-artifacts/` をエージェントの skill ディレクトリにコピーします。`open-artifacts-codex/` で、次を試せます。
 
 ```bash
 node codex/skills/open-artifacts/scripts/open-artifacts.mjs artifact '{"action":"list","scope":"types"}'
@@ -248,7 +247,7 @@ JavaScript にコンパイル）、`@openartifactsai/cli`（デーモンを同�
    末尾にその比較リンクを追加します。
 3. コミットしてから、タグ（`v0.9.0`）をプッシュします。[Publish to npm](.github/workflows/publish-npm.yml) ワークフローは、
    そのタグの変更履歴のエントリーを必須とします。npm の trusted publishing で新しいバージョンのパッケージを公開し、
-   タグの GitHub リリースに `open-artifacts-plugins.zip` と豆包工作のプラグイン `open-artifacts-doubao.zip` を添付して、変更履歴のエントリーをリリースノートとして使います。
+   タグの GitHub リリースに 各プラグインの `open-artifacts-<app>.zip` を添付して、変更履歴のエントリーをリリースノートとして使います。
    続いて、各プラグインのビルドを、アプリがインストール元にするリポジトリー（`open-artifacts-claude-code`、`-codex`、`-copilot`、
    `-cursor`、`-devin`、`-zcode`、`-hermes`、`-agy`、`-grok`、`-workbuddy`、`-orca`）に、skill を `open-artifacts-skills` にコミットし、
    バージョンのタグを付けます。インストール済みのプラグインは、各アプリの更新コマンドで更新できます。

@@ -695,6 +695,17 @@ win:
     (`AgentHomeActions.onOpenPerson`); each wears their face from the team
     directory (`TeamDirectory`, `GET /v0/users?ids=`, never a profile read
     per row) and opens their profile.
+  - Where health says `capabilities.searchV2` (happy-cluster's §4,
+    `ConversationFeatures.searchV2`), the ask names every `types` the phone
+    reads (`SearchHit.TYPES + V2_TYPES`, never `page`), so tasks come as
+    `task`. A task, a bot or an automaton fuses under its conversation
+    (`SearchHit.fusionKey`, `agent:<agentId>`), one row with home's; one
+    with no conversation, and an archived channel the reader isn't in, are
+    left out. Each opens where it lives: a task, bot or automaton its
+    conversation; a channel or DM its page (one not joined to read, with
+    Join); a message its
+    conversation on the message, lit, where `messageWindow` reads a window
+    around one (`AgentHomeActions.onOpenMessage`).
   - Every found row is a title and desktop's meta under it (66 high): a
     conversation's kind (Bot, Task, Subtask) or, for a project's chat, its
     project and worktree; a Surface's kind; an artifact's type; a todo's
@@ -3780,16 +3791,13 @@ vaults-design.md; iOS's port is `packages/happy-ios`. `vaults/` is the wire
 and state, `ui/vaults/` the screens. Strings are `strings_vaults.xml` in
 every locale, not happy-i18n.
 
-**Hidden for now.** Chat and vault Surfaces are switched off behind
-`SurfaceType.CHATS_AND_VAULTS_ENABLED` (false; desktop ce24ec454's
-`HAPPY_AGENT_SURFACE_CHATS_AND_VAULTS_ENABLED`), and a system monitor is in
-Settings, not a Surface: `SurfaceType.shown` is false for all three. Search
-finds none of them, nor the daemon's vault files and folders
-(`searchHitOpens`); Activity lists no entry or place about one; a link to
-one opens "Not available" (`SurfaceNotAvailable`) and joins nothing.
-Cloud's Policy vault under Settings › Instructions still opens
-(`SurfaceScreens(fromSettings = true)`). The screens, stores and tests stay;
-the search tests that need chats or vaults skip while the flag is off.
+**Shown again (2026-12-15).** Vaults are on behind
+`SurfaceType.VAULTS_ENABLED` (true; desktop's
+`HAPPY_AGENT_SURFACE_VAULTS_ENABLED`), so agents' `happy://surfaces/<id>`
+links to a vault open it. Chat Surfaces stay retired for Happy Messaging and
+a system monitor is in Settings, not a Surface: `SurfaceType.shown` is false
+for both, search finds neither, and a link to one opens "Not available"
+(`SurfaceNotAvailable`) and joins nothing.
 
 - **Items** (`VaultItem`): the wire's folders (`/folders`,
   `vault.folder.*`) and files (`/files`, `vault.file.*`, plain or
@@ -4000,43 +4008,75 @@ The
 tablet's sidebar is home as before, its places card in the drawer's
 order. Happy CLI accounts have no drawer.
 
-### Pinned tasks and Recent
+### Home's sections
 
-A Happy Cloud server's pins (happy-cluster docs/pinned-tasks.md), private to
-the person; desktop and iOS have the same. `agent/TaskPins.kt` is the state and
-the changes, `ui/connection/PinGroups.kt` the titles, menus, picker and editor;
-words are `strings_pins.xml` in every locale.
+Steve: every section of an agent connection's home keeps its title on a
+phone, as desktop's sidebar does (`HomeSectionTitle`, `AgentFeedSection.titled`:
+all but the places card). A title (`HomeSectionSpec`: 15 semibold, 36 high)
+has a 28 + at its end where it has
+one (`HomeSectionAdds`): Bots asks the Chief of Staff for a new bot (desktop's
+Cloud `botCreate` words in its composer, wherever a Chief of Staff is listed
+and the person has `bots.manage`), Recent is New thread, Channels makes or
+browses channels (a search glyph named Browse where the person may only
+join), Direct messages starts one. Projects and Spaces have none. Channels
+and Direct messages are listed empty too, so a home with nothing else is
+no empty page: their + is the way in.
+A held bot row whose bot says `canRename` (docs/sidebar-folders-mentions-presence.md
+§7) offers Rename bot, Change picture and Remove picture
+(`ui/bots/BotRowActions`); a name that can't be saved keeps the prompt open
+saying why, and a picked picture goes to the bot it was picked for
+(`rememberPhotoPickerFor` keeps the target across recreation). Bot Settings
+takes its name and picture from `canRename` and its instructions from
+`editable`.
 
-- **Home:** places, bots, then each pin group as its own card under a title
-  (icon, name, ⋯, chevron) in the server's order, then "Recent" over the
-  joined tasks in no group, then projects. Recent is ordered by
-  `max(agent.lastActivityAt, membership.returnedAt)`, newest first, then task
-  ID, so an unpinned task comes back on top. A bootstrap without `taskPins`
-  (a Happy Agent, an older server) keeps the list's `orderKey` order, no
-  titles, and no Pin. The compose action reads "New thread" either way.
-- **State:** `AgentCatalog.taskPins` is the server's whole state, the highest
-  `revision` seen, from the bootstrap (gaps read it again), each change's
-  answer and `task_pins.updated`; `task.membership.updated` brings a
-  membership's `returnedAt`. A change made here (`AgentSession.changePins`,
-  a `PinChange`) shows at once over that state with the `returnedAt` it
-  gives, goes out in order with its `mutationId`, and is tried again with
-  the same body until answered; a refusal drops it and says why in home's
-  notice. Pending changes live in memory only. New groups' IDs are made
-  here (`newGroup.id` always sent).
-- **Actions:** a held task row's preview has iOS's menu under the card
-  (`ChatPreviewOverlay(menu)`): Pin while in Recent, which opens the group
-  sheet (the groups, then New group…; a pick goes last in the group); in a
-  group Move up, Move down, Move to group… and Unpin. A title's tap folds or
-  unfolds the group (`PATCH collapsed`, so every device follows); its ⋯ or a
-  hold offers Edit group… (name, a glyph, None, or a photo from the photo
-  picker, sent as a square JPEG with `PUT …/image`), Remove image, Move up,
-  Move down and Delete group (confirmed; its tasks go back to Recent). No
-  drag to reorder yet.
-- **Glyphs:** a wire glyph is a bare Ionicons name, `ionicons:` or
-  `octicons:` and a name; it is drawn from the bundled Ionicons and Octicons
-  fonts by name (`ui/components/GlyphNames.kt`, generated from the fonts'
-  own tables), so it is the glyph desktop draws; anything unknown is
-  `folder-outline`.
+### Hide subtasks
+
+`sidebar.hideSubtasks` (§11), a user setting on unless explicitly `false`,
+behind `capabilities.hideSubtasksSetting` (`AgentSession.hideSubtasksAvailable`).
+On, `AgentFeed.derive(hideSubtasks = true)` draws no subtask rows;
+a parent with one at work still shows as delegating. Settings › Appearance
+has the switch (`AgentPagesTags.HIDE_SUBTASKS`), written with `setSetting`.
+
+### Inbox
+
+The person's Activity inbox (happy-cluster's §12, iOS `InboxViewController`),
+behind `capabilities.inbox` (`ConversationFeatures.inbox`) on Happy Cloud:
+the Inbox place first among home's (the drawer's on a phone), its unread
+beside it, and its page. `inbox/Inbox.kt` is the entry and `InboxStore`, read
+on every reconnect and on each `inbox.updated` (a count only, so the held
+pages are read again, at most 20); an `inbox.created` joins at once and
+stays across a read that started before it; the bootstrap's `inboxUnread`
+is the count until the first read. Marking read shows at once; the asks go
+in order, one mutation ID for an entry's tries (three), and a "read all" is
+never retried (it would read what came since). What the person may see
+changing (`InboxStore.sightChanged`: a task left, a channel's
+membership, a policy) reads it again; where the event names the place, its
+entries go at once, and a read sent before the change is let go, so a lost
+channel's excerpt never comes back. A read that fails is tried again, ever
+more slowly, until one is taken; an older page that fails waits for Show
+older. The page
+(`ui/inbox/`) is New (unread) and Earlier, each a card, older pages read at
+the list's end, ✓✓ for Mark all as read. A tap reads the entry and opens it:
+a channel's or conversation's message, lit where `messageWindow` says so. A
+`folder_shared` entry, left from when the server had folders, is no entry
+(`InboxEntry.parse` knows no such kind). Tests: `InboxTest`, `InboxLayoutTest`.
+
+### Recent, and no folders or pins
+
+Steve took folders and pin groups off (the server sends `taskPins` empty and
+refuses pin writes), so the phone has neither: no folder or group rows,
+titles or menus, no Pin or Unpin on a task, and nothing reads `taskPins`,
+`folders`, `task_pins.updated` or the folder events. Don't bring them back
+from git history. Home is the places, Channels, Direct messages, Bots, then
+Recent over every task the person is in, then projects. On Happy Cloud
+(`AgentFeed.derive(recent = true)`) Recent is ordered by
+`max(agent.lastActivityAt, membership.returnedAt)`, newest first, then task
+ID; elsewhere (a Happy Agent) by the list's `orderKey`. A Space stays in the
+places card while open (`OpenSpace`), and automata have no home section
+(desktop's sidebar has none either): search finds them (`searchV2`'s
+`automaton`). A held draft task's preview menu ends with Discard draft.
+Words are `strings_pins.xml` (Recent, a message's Pin and Unpin, Draft,
+Discard draft) in every locale. Tests: `AgentFeedTest`, `ConversationReadsTest`.
 
 ### Plugins
 
@@ -4114,15 +4154,17 @@ words are `strings_plugins.xml` in every locale.
 Every Happy Cloud bot is personal (happy-cluster's `kind` is always
 `personal`, and nothing here reads it): the team's definition, which each
 member talks to in a conversation of their own, the Chief of Staff's too.
-`agent/Bots.kt` reads what may be changed (`botEditable`) and edits one
+`agent/Bots.kt` reads what may be changed (`botCanRename` for the name
+and picture, `botEditable` for the instructions) and edits one
 (`BotEditForm`, `BotEditor`).
 
 - **Where:** every bot, the Chief of Staff among them, is in the Bots
   section in catalog order, each `agent` the caller's own conversation;
   the places card holds only places (Activity, Artifacts, Plugins,
-  Pipelines). Editing follows `editable` alone, never `isAdmin` or
-  `systemKey`: the server says no for an admin bot, and for a member
-  without `bots.manage`.
+  Pipelines). Editing follows the bot's own `canRename` (name, picture)
+  and `editable` (instructions), never `isAdmin` or `systemKey`, and no
+  field stands in for an absent one: the server says no for an admin bot,
+  and for a member without `bots.manage`.
 - **No making bots, anywhere, for now** (Kirill): every agent connection,
   local Happy Agent and Happy Cloud alike (`AgentSession.makesBots` is
   false), makes new work a task: no Task | Bot choice, and a kept or
@@ -4131,14 +4173,16 @@ member talks to in a conversation of their own, the Chief of Staff's too.
   account's empty chat offers Session | Task and `/new` no Session | Bot.
   The bot-making code under them (`/v0/bots`, the spawn's bot target,
   `BotKindHeader`, `NewWorkPanel`'s choice) stays for when it comes back.
-- **Settings:** an `editable` bot's agent page has a Bot Settings row
+- **Settings:** a bot that is `editable` or `canRename` has a Bot Settings
+  row on its agent page, Save in the bar for either; a field the bot doesn't
+  allow is read only
   (`ui/bots/BotSettingsRoute`): its picture (`PUT`/`DELETE
   /v0/bots/:id/avatar`, at once), name and multiline instructions, Save in
   the bar (`PATCH /v0/bots/:id` with only what changed, `If-Match`, once
   more over a `409`'s newer version). The page waits for `GET /v0/bots/:id`,
   whose instructions the catalog's copy may lack; a field not touched
   follows `bot.updated`, one being typed keeps what was typed. Back with
-  unsaved changes asks first. A bot that isn't editable (the Chief of
+  unsaved changes asks first. A bot that allows neither (the Chief of
   Staff) has no row and no edit affordances.
 - **Fixture:** debug builds have `ui.bots.BotsFixturesActivity`
   (`--es bots.scene owner|member|page|edit`).

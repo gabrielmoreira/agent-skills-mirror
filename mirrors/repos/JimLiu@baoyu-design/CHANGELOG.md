@@ -8,6 +8,57 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.31.0] - 2026-12-17
+
+Bring your own fonts to Design, start a whiteboard from a card and update Desktop and its runtime together.
+
+### Added
+
+- Design accepts font files, prompts for missing fonts, outlines artboards an agent is editing and supports twelve more languages.
+- Whiteboards offer starter cards, route arrows around items and let an embedded page request a connection to the board.
+- Each agent plugin has its own release ZIP. The quick start also shows how to install directly from each app.
+
+### Changed
+
+- Where Desktop supports automatic updates, one update covers the app and its runtime. A dot on the version marks unread release notes.
+- Cloudflare sites can let the hub hibernate while computers stay linked and tabs stay open. **Update the site and every connected computer, then reload open tabs** to get the savings.
+
+### Fixed
+
+- Design asks once about an external artboard change even if a save finishes while you decide.
+- Design System keeps focus through undo and rename, preserves nested list numbering and handles tables pasted with text.
+- Sheets shows TODAY and NOW on opening and lets idle Cloudflare objects sleep.
+- On Windows, DeepSeek Harness releases its executable on exit so its updater can replace it. Temporary folder cleanup failures no longer hide CLI results.
+
+### Integrators
+
+- Set `daemon.endWithApp` in harness-kit to stop a newly launched daemon and its type servers when the calling process exits. Existing daemons are unaffected. The DSH desktop plugin enables this on Windows by default.
+
+## [0.30.0] - 2026-12-17
+
+Preview artifacts in four desktop clients and select a stretch of a Motion film to comment on or play in a loop.
+
+### Added
+
+- Codex Desktop, GitHub Copilot, Claude Desktop and OpenCode can show interactive, read-only previews through MCP Apps. Browse slides, explore saved dashboard data or open the editor at the selected slide.
+- Scrub directly on Motion scene cards. Drag or click twice to select a range, then add a timed comment or loop the selection.
+- Preview sketched styles before making a film and adjust the size, shape and placement of a filmed voiceover's camera view.
+
+### Changed
+
+- Motion saves long video exports as it renders them and reports progress by phase. Trimming a scene now warns when voiceover lines overlap.
+- The Copilot package follows the Agent Plugins 1.0 layout.
+
+### Fixed
+
+- Large MOV exports use less peak memory while retaining unsaved frames if a write fails.
+- Embedded artifacts open the library and sign-in page in a new tab and show a confirmation inside the frame after moving an artifact to the trash.
+
+### Integrators
+
+- An embedded artifact sends `shell_hello` to its configured framing origin on load and when its title changes. Portals can keep their title and address in sync when a user switches artifacts.
+- Cloudflare builds accept a custom Worker entry through `OA_WORKER_ENTRY`. Room folders are now mounted by object identity.
+
 ## [0.29.0] - 2026-12-16
 
 Teams can share folders and artifacts with sign-in groups, choose where new work goes and manage member sessions on hosted sites.
@@ -22,7 +73,7 @@ Teams can share folders and artifacts with sign-in groups, choose where new work
 ### Changed
 
 - Desktop opens external site sign-ins in the system browser ([#172](https://github.com/openartifactsai/open-artifacts/issues/172)).
-- Linking accounts by email now requires a verified address on both accounts.
+- Linking accounts by email now requires a verified address on both accounts. Thanks to [Qedix by Qohere](https://qedix.qohere.ai) ([@qedix](https://github.com/qedix)) for privately reporting this issue.
 
 ### Fixed
 
@@ -1418,6 +1469,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.31.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.30.0...v0.31.0
+[0.30.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.6...v0.29.0
 [0.28.6]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.5...v0.28.6
 [0.28.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.4...v0.28.5

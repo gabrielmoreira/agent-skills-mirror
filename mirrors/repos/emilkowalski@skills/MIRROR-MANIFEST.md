@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 32 file(s) materialized.
+Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 32
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 32 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -90,7 +90,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 29 | ✓ | [`skills/remove-animations/SKILL.md`](skills/remove-animations/SKILL.md) |
 | 30 | ✓ | [`skills/review-animations/SKILL.md`](skills/review-animations/SKILL.md) |
 | 31 | ✓ | [`skills/review-animations/STANDARDS.md`](skills/review-animations/STANDARDS.md) |
-| 32 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
+| 32 | ✓ | [`skills/ui-research/SKILL.md`](skills/ui-research/SKILL.md) |
+| 33 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
 
 ---
 

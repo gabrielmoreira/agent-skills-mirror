@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `elastic/elasticsearch` — 26 default patterns, 0 followed patterns, 24 file(s) materialized.
+Mirror of `elastic/elasticsearch` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `elastic/elasticsearch` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 24 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,22 +67,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`docs/reference/query-languages/promql/AGENTS.md`](docs/reference/query-languages/promql/AGENTS.md) |
 | 7 | ✓ | [`docs/reference/query-languages/promql/CLAUDE.md`](docs/reference/query-languages/promql/CLAUDE.md) |
 | 8 | ✓ | [`libs/columnar/AGENTS.md`](libs/columnar/AGENTS.md) |
-| 9 | ✓ | [`server/src/test/java/org/elasticsearch/index/mapper/coveringarray/CLAUDE.md`](server/src/test/java/org/elasticsearch/index/mapper/coveringarray/CLAUDE.md) |
-| 10 | ✓ | [`test/framework/src/main/java/org/elasticsearch/test/coveringarray/AGENTS.md`](test/framework/src/main/java/org/elasticsearch/test/coveringarray/AGENTS.md) |
-| 11 | ✓ | [`test/framework/src/main/java/org/elasticsearch/test/coveringarray/CLAUDE.md`](test/framework/src/main/java/org/elasticsearch/test/coveringarray/CLAUDE.md) |
-| 12 | ✓ | [`x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/AGENTS.md`](x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/AGENTS.md) |
-| 13 | ✓ | [`x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/CLAUDE.md`](x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/CLAUDE.md) |
-| 14 | ✓ | [`x-pack/plugin/esql/compute/AGENTS.md`](x-pack/plugin/esql/compute/AGENTS.md) |
-| 15 | ✓ | [`x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/AGENTS.md`](x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/AGENTS.md) |
-| 16 | ✓ | [`x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/CLAUDE.md`](x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/CLAUDE.md) |
-| 17 | ✓ | [`x-pack/plugin/inference/AGENTS.md`](x-pack/plugin/inference/AGENTS.md) |
-| 18 | ✓ | [`x-pack/plugin/inference/CLAUDE.md`](x-pack/plugin/inference/CLAUDE.md) |
-| 19 | ✓ | [`x-pack/plugin/ml/AGENTS.md`](x-pack/plugin/ml/AGENTS.md) |
-| 20 | ✓ | [`x-pack/plugin/ml/CLAUDE.md`](x-pack/plugin/ml/CLAUDE.md) |
-| 21 | ✓ | [`x-pack/plugin/otel-data/AGENTS.md`](x-pack/plugin/otel-data/AGENTS.md) |
-| 22 | ✓ | [`x-pack/plugin/otel-data/CLAUDE.md`](x-pack/plugin/otel-data/CLAUDE.md) |
-| 23 | ✓ | [`x-pack/plugin/transform/AGENTS.md`](x-pack/plugin/transform/AGENTS.md) |
-| 24 | ✓ | [`x-pack/plugin/transform/CLAUDE.md`](x-pack/plugin/transform/CLAUDE.md) |
+| 9 | ✓ | [`server/src/main/java/org/elasticsearch/index/mapper/AGENTS.md`](server/src/main/java/org/elasticsearch/index/mapper/AGENTS.md) |
+| 10 | ✓ | [`server/src/test/java/org/elasticsearch/index/mapper/coveringarray/CLAUDE.md`](server/src/test/java/org/elasticsearch/index/mapper/coveringarray/CLAUDE.md) |
+| 11 | ✓ | [`test/framework/src/main/java/org/elasticsearch/test/coveringarray/AGENTS.md`](test/framework/src/main/java/org/elasticsearch/test/coveringarray/AGENTS.md) |
+| 12 | ✓ | [`test/framework/src/main/java/org/elasticsearch/test/coveringarray/CLAUDE.md`](test/framework/src/main/java/org/elasticsearch/test/coveringarray/CLAUDE.md) |
+| 13 | ✓ | [`x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/AGENTS.md`](x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/AGENTS.md) |
+| 14 | ✓ | [`x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/CLAUDE.md`](x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/CLAUDE.md) |
+| 15 | ✓ | [`x-pack/plugin/esql/compute/AGENTS.md`](x-pack/plugin/esql/compute/AGENTS.md) |
+| 16 | ✓ | [`x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/AGENTS.md`](x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/AGENTS.md) |
+| 17 | ✓ | [`x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/CLAUDE.md`](x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/promql/CLAUDE.md) |
+| 18 | ✓ | [`x-pack/plugin/inference/AGENTS.md`](x-pack/plugin/inference/AGENTS.md) |
+| 19 | ✓ | [`x-pack/plugin/inference/CLAUDE.md`](x-pack/plugin/inference/CLAUDE.md) |
+| 20 | ✓ | [`x-pack/plugin/ml/AGENTS.md`](x-pack/plugin/ml/AGENTS.md) |
+| 21 | ✓ | [`x-pack/plugin/ml/CLAUDE.md`](x-pack/plugin/ml/CLAUDE.md) |
+| 22 | ✓ | [`x-pack/plugin/otel-data/AGENTS.md`](x-pack/plugin/otel-data/AGENTS.md) |
+| 23 | ✓ | [`x-pack/plugin/otel-data/CLAUDE.md`](x-pack/plugin/otel-data/CLAUDE.md) |
+| 24 | ✓ | [`x-pack/plugin/transform/AGENTS.md`](x-pack/plugin/transform/AGENTS.md) |
+| 25 | ✓ | [`x-pack/plugin/transform/CLAUDE.md`](x-pack/plugin/transform/CLAUDE.md) |
 
 ---
 

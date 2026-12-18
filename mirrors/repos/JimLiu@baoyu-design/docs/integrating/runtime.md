@@ -55,6 +55,33 @@ The kit starts it as `<your Node or Electron> <runtime>/scripts/open-artifacts.m
 start that fails throws `daemon_failed` naming that file. An Electron app with its `RunAsNode` fuse off starts it itself
 ([below](#electron-apps-with-the-runasnode-fuse-off)).
 
+## When your app quits
+
+A daemon the kit starts outlives your app: other apps and open pages may be using it, and it exits by itself after 30
+minutes with nothing connected. It runs on your executable, though, and so do its type servers. On Windows a file a
+process runs on cannot be replaced, so an updater that replaces your app in place fails while they run. Set
+`daemon.endWithApp` there:
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  runtime: { dir: runtimeDir, version: '0.31.0' },
+  daemon: { endWithApp: process.platform === 'win32' },
+});
+```
+
+The daemon then watches the process that called the kit. Once it is gone (it quit, crashed or was killed; nothing has to
+run on the way out), the daemon stops its type servers and exits, within about a second, and writes
+`daemon <version> stopped (the app that started it, pid <pid>, has quit)` to `<home>/logs/daemon.log`. It does not wait
+for work in progress. A newer runtime the daemon switches to keeps watching the same process.
+
+Other apps connected at that moment reconnect, and one with `autoStart` (the default) starts a daemon on its own
+executable; with none, open pages stop working until an app starts the daemon again. Only a daemon your app starts is
+tied to it: one that already ran is used as it is. The default is `false`. A runtime older than this option ignores it.
+
+The kit passes the process id as `OPEN_ARTIFACTS_APP_PID` in the daemon's environment, also in the `env` your own
+`daemon.spawn` gets. Installers that put each version in a folder of its own (Squirrel.Windows) do not need the option.
+
 ## Electron apps with the RunAsNode fuse off
 
 An Electron app whose `RunAsNode` fuse is off cannot run a script with `ELECTRON_RUN_AS_NODE=1`, so the kit's own start

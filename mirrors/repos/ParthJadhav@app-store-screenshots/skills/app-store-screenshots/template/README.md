@@ -55,7 +55,9 @@ The arrow beside **Export bundle** has two more choices:
 
 On phones narrower than 361 px the two choices are in the **More** menu instead.
 
-Exports lock the editor through preparation and bundling and render a fixed project snapshot. Referenced images that cannot be loaded stop the export with an error; empty screenshot fields still produce the existing placeholder warning.
+The progress bar shows the device, language and screen being rendered. The editor stays locked while it exports a snapshot of your project. Choose **Cancel** at any point before download to resume editing without saving a partial bundle.
+
+If a referenced image fails to load, the export stops with an error. An empty screenshot field still produces a placeholder warning.
 
 Each screen is rendered once per locale at canvas resolution (`src/lib/export-render.ts`) and scaled to every size; slots whose aspect differs slightly are cover-scaled rather than stretched. Before saving, the exporter redraws until every visible screenshot has painted, because WebKit decodes images inside the html-to-image SVG asynchronously and a single draw can leave device screens blank. If a screenshot never appears, a toast names the screen. Files are written as opaque 24-bit RGB PNGs (`src/lib/png-rgb.ts`, encoded in a small worker pool) because Google Play rejects PNGs with an alpha channel and canvas can only produce RGBA.
 
@@ -145,7 +147,11 @@ The toolbar font menu sets the typeface of the screenshot canvas and exports (no
 
 ### Languages
 
-**More → Languages…** lists the project's languages. Type a language code (`de`, `pt-BR`, `zh-Hans`; common ones are suggested) and press **Add**: the new language opens, and each screen shows its English copy until you write that language's. The toolbar's language menu appears once a project has more than one language. Removing a language removes its copy from every screen; copy that existed only in that language moves to the first remaining one instead of being lost, and Undo brings everything back. A project always keeps one language. Each language exports to its own folder, and `{locale}` in a screenshot path picks a different capture per language.
+**More → Languages…** lists the project's languages. Type a language code (`de`, `pt-BR`, `zh-Hans`; common ones are suggested) and press **Add**: the new language opens, and missing translations use English or the first available translation. The toolbar's language menu appears once a project has more than one language. Removing a language removes its copy from every screen; copy that existed only in that language moves to the first remaining one instead of being lost, and Undo brings everything back. A project always keeps one language. Each language exports to its own folder, and `{locale}` in a screenshot path picks a different capture per language.
+
+With two or more languages, open **Review translations…** from **More** or the language menu. Pick a language to see every screen in the current device deck beside its source text. **Next missing** jumps between untranslated labels, headlines, overlays and feature graphic taglines. Fields left blank in every language don't count as missing.
+
+Type a translation or use the copy button to keep the source wording, for example a brand name. Clearing a translation restores the fallback. Changes apply as you type. When you close the dialog, the editor stays on the selected language and screen. Undo steps through edits to different fields separately.
 
 ### Image overlays
 
@@ -181,6 +187,7 @@ In the inspector, **Magnifier → Add** places a loupe over the device. Click or
 
 ### Canvas controls
 
+- **Find a screen** with the search button beside **Screens**, or press `⌘K` / `Ctrl+K` outside a text field. Search the open deck and other edited decks by device, layout, headline, label or text overlay in the current language. Type `3` for the third screen or `watch #3` for the third Apple Watch screen. Use the arrow keys and Enter to jump, or Escape to stay put. Each device remembers its last screen until you reload.
 - **Zoom** with the buttons at the bottom right, `Ctrl`/`⌘` + scroll, a trackpad pinch, or a two-finger pinch on a touch screen. The canvas zooms around the pointer, from a quarter of the fitted size up to 4×.
 - **Arrow keys** move the selected element by about one preview pixel, or ten with `Shift`. With nothing selected (`Esc` deselects), `↑`/`↓` or `j`/`k` change screen.
 - **Dragging** snaps an element's centre to the centre line of the screen it is over, and to the vertical middle of the canvas; a pink guide shows the line. Hold `Alt` to place it freely.

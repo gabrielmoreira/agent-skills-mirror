@@ -21,7 +21,8 @@ TEXTUAL_EXTENSIONS = {".dae", ".ifc", ".iges", ".igs", ".mjcf", ".obj", ".step",
 CAD_EXTENSIONS = {".dgn", ".ifc", ".ifczip", ".iges", ".igs", ".step", ".stp"}
 USD_EXTENSIONS = {".usd", ".usda", ".usdc", ".usdz"}
 MESH_EXTENSIONS = {".fbx", ".obj", ".gltf", ".glb", ".dae", ".stl"}
-GSPLAT_EXTENSIONS = {".ply", ".spz"}
+GSPLAT_EXTENSIONS = {".spz"}
+GSPLAT_PLY_PROPERTIES = {"scale_0", "rot_0", "opacity", "f_dc_0"}
 PRODUCT_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])[A-Z0-9]{2,}(?:[-_][A-Z0-9]{2,})+(?=[^A-Za-z0-9]|$)")
 TIMESTAMP_TOKEN_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{1,2}$")
 FILE_NAME_RE = re.compile(r"FILE_NAME\s*\(\s*'([^']*)'", re.IGNORECASE)
@@ -61,6 +62,19 @@ def _detect_source_format(path: Path) -> str:
         return "cad"
     if suffix in MESH_EXTENSIONS:
         return "mesh"
+    if suffix == ".ply":
+        try:
+            with path.open("rb") as stream:
+                header = stream.read(64 * 1024).decode("ascii", errors="ignore").lower()
+        except OSError:
+            return "mesh"
+        header = header.split("end_header", 1)[0]
+        properties = {
+            line.rsplit(maxsplit=1)[-1]
+            for line in header.splitlines()
+            if line.strip().startswith("property ")
+        }
+        return "gsplat" if GSPLAT_PLY_PROPERTIES.issubset(properties) else "mesh"
     if suffix in GSPLAT_EXTENSIONS:
         return "gsplat"
     if suffix == ".urdf":
@@ -155,40 +169,6 @@ def _local_identifiers(asset_path: Path, excerpt: str, metadata: dict[str, Any])
     return _dedupe(candidates)
 
 
-def _recommended_web_queries(asset_path: Path, identifiers: list[str], metadata: dict[str, Any]) -> list[str]:
-    queries = [f'"{asset_path.name}"', f'"{asset_path.stem}"']
-    for identifier in identifiers:
-        if identifier not in {asset_path.name, asset_path.stem}:
-            queries.append(f'"{identifier}"')
-    file_schema = metadata.get("file_schema")
-    query_identifiers = [
-        identifier
-        for identifier in identifiers
-        if identifier not in {asset_path.name, asset_path.stem} and "." not in identifier and " " not in identifier
-    ]
-    query_identifiers.extend(identifier for identifier in identifiers if identifier not in query_identifiers)
-    if isinstance(file_schema, str):
-        for identifier in query_identifiers[:4]:
-            queries.append(f'"{identifier}" "{file_schema}"')
-    for identifier in query_identifiers[:4]:
-        queries.append(f'"{identifier}" CAD')
-    return _dedupe(queries)[:12]
-
-
-def _prompt_seed(identifiers: list[str], metadata: dict[str, Any]) -> str:
-    parts = ["Use the source asset context and cited web evidence when predicting visual materials and physics."]
-    if identifiers:
-        parts.append(f"Local identifiers: {', '.join(identifiers[:8])}.")
-    file_schema = metadata.get("file_schema")
-    if file_schema:
-        parts.append(f"Source schema: {file_schema}.")
-    systems = metadata.get("authoring_systems")
-    if isinstance(systems, list) and systems:
-        parts.append(f"Authoring/export systems: {', '.join(str(value) for value in systems[:4])}.")
-    parts.append("Prefer specific manufacturer/product information over visual guesses; mark uncertain material or physics assumptions.")
-    return " ".join(parts)
-
-
 def inspect_source_asset(asset_path: Path, *, max_excerpt_chars: int) -> dict[str, Any]:
     asset_path = asset_path.resolve()
     warnings: list[str] = []
@@ -230,8 +210,8 @@ def inspect_source_asset(asset_path: Path, *, max_excerpt_chars: int) -> dict[st
         "source_metadata": metadata,
         "geometry_summary": {},
         "content_excerpt": excerpt,
-        "recommended_web_queries": _recommended_web_queries(asset_path, identifiers, metadata),
-        "material_physics_prompt_seed": _prompt_seed(identifiers, metadata),
+        "recommended_web_queries": ["<generic object type> material properties", "<generic object type> dimensions"],
+        "material_physics_prompt_seed": "Use public evidence for material and physics assumptions. Mark uncertainty.",
         "warnings": warnings,
         "errors": errors,
         "next_step": "web-research-asset-context",
@@ -256,7 +236,7 @@ def _markdown(report: dict[str, Any]) -> str:
     lines.extend(f"- `{identifier}`" for identifier in report["local_identifiers"])
     if not report["local_identifiers"]:
         lines.append("- None")
-    lines.extend(["", "## Recommended Web Queries", ""])
+    lines.extend(["", "## Search templates (use generic descriptions only)", ""])
     lines.extend(f"- `{query}`" for query in report["recommended_web_queries"])
     if not report["recommended_web_queries"]:
         lines.append("- None")

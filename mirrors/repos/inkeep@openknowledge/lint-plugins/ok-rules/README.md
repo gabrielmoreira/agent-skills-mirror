@@ -193,7 +193,7 @@ UI primitives discipline. Forbids raw JSX `<button>`, `<input>`, `<textarea>`, `
 - `!packages/app/src/components/ui/**` — these files ARE the shadcn primitive wrappers; they MUST render raw HTML by definition.
 - `!**/*.test.tsx` + `!**/*.dom.test.tsx` + `!**/*.test-helper.tsx` — test fixtures and shared test doubles aren't user-facing UI.
 
-**Pre-rule backlog (ratchet pattern).** Files that pre-date the rule and use raw `<button>` / `<input>` / `<textarea>` carry a file-level `// oxlint-disable ok/no-raw-html-interactive-element -- pre-rule backlog — ...` comment at the top of the file. The comment list across the codebase IS the visible migration backlog — review treats each `oxlint-disable` file header as a backlog marker, not a free pass. Drain by migrating the file to shadcn primitives, then deleting the suppression header (the rule starts firing again immediately, so a partial migration that misses a raw `<button>` fails the gate). Reference migration: `packages/app/src/components/NavigatorApp.tsx` (three raw `<button>` → shadcn `<Button variant="ghost|outline|link">`).
+**Pre-rule backlog (ratchet pattern).** Files that pre-date the rule and use raw `<button>` / `<input>` / `<textarea>` carry a file-level `// oxlint-disable ok/no-raw-html-interactive-element -- pre-rule backlog — ...` comment at the top of the file. The comment list across the codebase IS the visible migration backlog — review treats each `oxlint-disable` file header as a backlog marker, not a free pass. Drain by migrating the file to shadcn primitives, then deleting the suppression header (the rule starts firing again immediately, so a partial migration that misses a raw `<button>` fails the gate).
 
 The rule does NOT catch:
 - PascalCase composite components whose name starts with `Button` / `Input` (e.g. `<ButtonGroup>`, `<InputGroup>`) — pattern scopes to lowercase JSX tag names only.
@@ -215,7 +215,7 @@ The `theme` check reads the `options` object, not the whole prop list, so a `the
 
 Both halves are load-bearing. A themeless renderer falls back to pierre's `pierre-dark` and `pierre-light` themes, and the app's web, desktop and browser-test builds resolve `@pierre/theming/themes` to [`pierre-theming-themes-shim.ts`](../../packages/app/src/lib/pierre-theming-themes-shim.ts), which ships no theme. Pierre's theme resolution then rejects with `No valid theme loader registered for "pierre-dark"` and the pane renders empty, so a themeless call site shows no diff at all. And `diffStyle: 'split'` renders the two sides as separate DOM subtrees, so the change-stepper's DOM-order adjacency grouping counts roughly 2x the real groups — the displayed denominator desyncs from the anchors the stepper can actually reach.
 
-This rule replaces a `readFileSync` + regex meta-test that asserted the same invariant over source text. That test violated the AGENTS.md rule against asserting raw source text for props ("Source guards need proof runtime coverage is impossible" — it wasn't), and it carried a tautological self-test that ran a regex over its own string literals. The per-component half of its intent now lives in runtime assertions in `ActivityPanelDiffView.dom.test.tsx` (`pre[data-diff-type="single"]` for unified; the injected `:host` token block for theme). Lint is the right layer for the codebase-wide "no call site omits it" half — [PRECEDENTS.md #lint-rules-are-oxlint-plugins](../../PRECEDENTS.md#custom-lint-enforcement).
+Runtime assertions cover the per-component behavior in `ActivityPanelDiffView.browser.test.tsx` (`pre[data-diff-type="single"]` for unified; the injected `:host` token block for theme). Lint is the right layer for the codebase-wide "no call site omits it" half — [PRECEDENTS.md #lint-rules-are-oxlint-plugins](../../PRECEDENTS.md#custom-lint-enforcement).
 
 The rule does NOT catch:
 - a `@pierre/diffs` constructor called by a name other than `UnresolvedFile` or `PierreFile`: `new File(...)` under its own name, or any other alias. The rule matches the identifier as written, so the `File as PierreFile` import in [`ConflictFilePreview.tsx`](../../packages/app/src/components/ConflictFilePreview.tsx) is covered and a different alias is not
@@ -223,7 +223,7 @@ The rule does NOT catch:
 - the other `@pierre/diffs/react` renderers, `<File>`, `<FileDiff>`, `<PatchDiff>`, `<UnresolvedFile>` and `<CodeView>`: the JSX half looks at `MultiFileDiff` only. `ActivityPanelDiffView.tsx` renders `<FileDiff>`, which the runtime complement below guards instead
 - a theme reaching the renderer through a spread or a variable (`options={{ ...baseOptions }}`, `options={opts}`) — the check reads the object literal, and there is no occurrence today
 
-Runtime complement: `packages/app/src/components/ActivityPanelDiffView.dom.test.tsx` asserts the rendered result on the one surface this migration adds — `pre[data-diff-type="single"]` for unified, and the injected `:host` token block for theme.
+Runtime complement: `packages/app/src/components/ActivityPanelDiffView.browser.test.tsx` asserts the rendered result on the one surface this migration adds — `pre[data-diff-type="single"]` for unified, and the injected `:host` token block for theme.
 
 **Scope** (`RULE_SCOPES['no-themeless-pierre-diff']` in [`scope.mjs`](scope.mjs)). @pierre/diffs render contract. Every construction site passes an explicit theme and renders unified. Scoped to production .tsx under packages/app/src; the fixture is opted in so its deliberate violations are what the rule's fixture test counts.
 
@@ -246,7 +246,7 @@ The rule does NOT catch:
 - a second dispatch made inside a delegated item body (`item.command(editor)` running its own `editor.chain().run()`) — lint can't see through delegation
 - raw `view.dispatch(tr.delete(...))` inside a Suggestion config — no occurrence today
 
-Runtime complement: `packages/app/src/editor/extensions/suggestion-atomicity.dom.test.tsx` + `slash-command-atomicity.dom.test.tsx` drive every registered suggestion surface through a real Enter and assert exactly one doc-changing transaction — they catch the delegated-dispatch shapes the lint can't.
+Runtime complement: `packages/app/src/editor/extensions/suggestion-atomicity.browser.test.tsx` + `slash-command-atomicity.browser.test.tsx` drive every registered suggestion surface through a real Enter and assert exactly one doc-changing transaction — they catch the delegated-dispatch shapes the lint can't.
 
 Rule: [`lint-plugins/ok-rules/rules/no-split-suggestion-dispatch.mjs`](rules/no-split-suggestion-dispatch.mjs). Fixture: [`lint-plugins/ok-rules/__fixtures__/no-split-suggestion-dispatch.fixture.tsx`](__fixtures__/no-split-suggestion-dispatch.fixture.tsx). Test: [`lint-plugins/ok-rules/tests/no-split-suggestion-dispatch.uncached.test.mjs`](tests/no-split-suggestion-dispatch.uncached.test.mjs).
 
@@ -477,7 +477,7 @@ Reading-direction discipline. Chrome layout takes its side from the reading dire
 
 **Scoped** (see the rule's `RULE_SCOPES` entry in [`scope.mjs`](scope.mjs)) to `packages/{app,desktop,plugin}/src/**/*.tsx`. `.tsx` only: the single branch matches a JSX attribute, so a `.ts` glob would be dead scope rather than extra coverage. Exemptions as negative `!`-globs: `!packages/app/src/editor/**` (ProseMirror and CodeMirror own their DOM and take per-string direction from the text rather than from the chrome), `!packages/app/src/components/ui/**` (shadcn primitives are regenerated by `shadcn add`, so an edit there is overwritten on the next pull), and `!**/*.test.tsx` / `!**/*.dom.test.tsx`.
 
-**Pre-rule backlog (ratchet pattern).** The 66 files that pre-date the rule carry a file-level `// oxlint-disable ok/no-physical-direction-utility -- pre-rule backlog — …` header, same contract as `no-raw-html-interactive-element`: the comment list across the codebase IS the visible backlog, and review treats each header as a backlog marker rather than a free pass. Drain a file by swapping `ml`/`mr` → `ms`/`me`, `pl`/`pr` → `ps`/`pe`, `left`/`right` → `start`/`end`, then deleting the header — the rule starts firing again immediately, so a partial pass that misses one utility fails the gate. 66 of the 375 chrome files in scope carry a header (127 utilities in total), so the rule is live on the other 309 today.
+**Pre-rule backlog (ratchet pattern).** File-level `oxlint-disable ok/no-physical-direction-utility` headers mark the remaining backlog. Find the current headers under [Suppression](#suppression). Drain a file by swapping `ml`/`mr` for `ms`/`me`, `pl`/`pr` for `ps`/`pe`, and `left`/`right` for `start`/`end`, then delete the header. The rule fires on any covered utility left behind.
 
 The rule does NOT catch:
 
@@ -597,14 +597,14 @@ Rule: [`lint-plugins/ok-rules/rules/no-unconverted-git-pathspec.mjs`](rules/no-u
 
 Owned-process signalling. `process.kill(target, signal)` — and the desktop test-support reaper seam `signalOwnedGroup` / `signalOwnedPids` / `reapOwnedTree` when no sender is injected (that seam is not in this tree yet; the rule covers it ahead of time so the gate is in place the day it lands) — never receive a target that is (a) a literal `0`, `1` or `-1`, (b) a `?? <n>` / `|| <n>` fallback to a number, or (c) a parse of text — `Number(...)`, `parseInt(...)`, `parseFloat(...)`, or the `Number.` spellings of the latter two. A signal-`0` liveness probe (`process.kill(pid, 0)`) sends nothing and is exempt, whatever the target.
 
-**Why.** On POSIX, `kill(0, sig)` signals the caller's whole process group, `kill(-1, sig)` every process the user owns, and `kill(-pid, sig)` a group. On 2026-09-20 and 21 a desktop unit test killed every process on a developer's Mac three times, Terminal included: it called `signalOwnedGroup(1, 'SIGKILL')` to prove a guard refused it, a mutation loop had weakened the guard to `pid > 0`, and `process.kill(-1, …)` went through. The mutation loop was killed before its own revert step, so the mutant stayed on disk and every later run of the suite repeated the kill. The same sentinel shape was already live on `main`: `process.kill(pid ?? 0, 'SIGKILL')` in a test reaper, and `process.kill(Number(readFileSync(pidFile)), 'SIGKILL')` in a `finally` — an empty pidfile parses to `0`. Both shipped green: nothing in `pnpm lint` or `pnpm check` looked at what a kill was fed. Canonical prose: the "Never signal a pid you did not spawn" STOP rule in the workspace `AGENTS.md`; this rule encodes its decidable subset.
+**Why.** On POSIX, `kill(0, sig)` signals the caller's whole process group, `kill(-1, sig)` every process the user owns, and `kill(-pid, sig)` a group. Signal only a process or group the caller started and still owns. A missing or empty pid must never become a group signal.
 
 **Sanctioned shapes.** Every shape in this list works on this head and needs no seam; only the injected sender below waits on one.
 
 - **Signal the handle you spawned** — `child.kill(signal)`.
 - **Or a pid you took from that handle** — `child.pid`, wrapped or negated for its group, only while the handle has not reported exit, checked in the same turn as the signal. Negation reaches a group only if you spawned it detached, since `-pid` addresses the group whose pgid is that pid and an ordinary child leads none; on a non-detached child it raises `ESRCH`, which a `catch {}` around the kill turns into a surviving process.
-- **Or that group after the handle reports exit, only while its lifeline holds it.** The maintainers' gate tooling, which the public mirror does not carry, starts each gate step under a guard that forks a lifeline watcher into the step's process group before it runs the step. While that watcher, a live member, holds the group, no other group can take its pgid, so the step's supervisor may still signal `-child.pid` after the step's first process exits. Once the lifeline has closed or been released, the group is no longer a target. The server's ACP terminals (`packages/server/src/acp/terminals.ts`) fork the same kind of lifeline into each terminal command's group on macOS and Linux, but their supervisor signals `-child.pid` only before the command exits; after that, only the lifeline signals the group: `kill -s TERM 0`, a two-second grace, then `kill -s KILL 0`.
-- **The lifeline's own `kill -s KILL 0`, and in the ACP terminals the `kill -s TERM 0` before it.** That watcher ends the group it belongs to with `kill -s KILL 0` when its supervisor's end of the lifeline closes. An ACP terminal's lifeline first sends its group `kill -s TERM 0` and waits two seconds, so a process the command left running can exit cleanly; when the supervisor's own SIGTERM, sent while the command was still running, has already had that grace, the supervisor asks the lifeline for `kill -s KILL 0` alone. These are the only signals to a literal `0` the STOP rule allows. This bullet and the one above it are the only acts the rule allows beyond signalling a handle before it exits.
+- **Or that group after the handle reports exit, only while its lifeline holds it.** A supervisor can start a lifeline watcher inside the process group before running a command. While that watcher, a live member, holds the group, no other group can take its pgid, so the supervisor may still signal `-child.pid` after the first process exits. Once the lifeline has closed or been released, the group is no longer a target. The server's ACP terminals (`packages/server/src/acp/terminals.ts`) fork the same kind of lifeline into each terminal command's group on macOS and Linux, but their supervisor signals `-child.pid` only before the command exits; after that, only the lifeline signals the group: `kill -s TERM 0`, a two-second grace, then `kill -s KILL 0`.
+- **The lifeline's own `kill -s KILL 0`, and in the ACP terminals the `kill -s TERM 0` before it.** That watcher ends the group it belongs to with `kill -s KILL 0` when its supervisor's end of the lifeline closes. An ACP terminal's lifeline first sends its group `kill -s TERM 0` and waits two seconds, so a process the command left running can exit cleanly; when the supervisor's own SIGTERM, sent while the command was still running, has already had that grace, the supervisor asks the lifeline for `kill -s KILL 0` alone. These are the only signals to a literal `0` this policy allows. This bullet and the one above it are the only acts the rule allows beyond signalling a handle before it exits.
 - **Negation is not laundering.** `-<expr>` is judged by exactly the same tests as `<expr>`, so a negated `?? <n>` fallback fires just as the bare fallback does, and only a pid already taken from a handle survives the minus sign.
 - **Filter a nullable pid out of a list** instead of substituting a sentinel.
 - **A pid parsed from a file or a `ps` row is not a signal target**, because `isValidLockPid()` checks its range, not its owner. Stop that process through its owner, or report it. Two exceptions are sanctioned, and both re-check the process's identity right before each signal; a pid reused by another process fails that check and is never signalled. The first is a `server.lock` pid at the one site that signals a server through its lock, `runStop` (`packages/cli/src/commands/stop.ts`); the desktop app only asks a server to retire through `/v1/local/server/retire`. `runStop` signals only after `assessLockHolder` (`packages/server/src/process-identity.ts`) reads the pid's current holder as the process that wrote the lock, immediately before every signal, and refuses otherwise. A new site that stops a server through its lock asks it to retire or routes through `runStop`, rather than adding its own kill. The second is a record that also captured the process's OS start time: re-read that start time right before each signal and send nothing unless it still matches, as the Cloud background-process registry does.
@@ -613,12 +613,12 @@ Owned-process signalling. `process.kill(target, signal)` — and the desktop tes
 
 The rule does NOT catch:
 
-- **A sentinel held in a variable** (`const target = 1; process.kill(target, …)`) or a `ps`-parsed pid that reaches a kill through an untyped variable — data flow the untyped AST cannot see, left to the STOP rule and review.
+- **A sentinel held in a variable** (`const target = 1; process.kill(target, …)`) or a `ps`-parsed pid that reaches a kill through an untyped variable — data flow the untyped AST cannot see, so reviewers must verify the target belongs to the caller.
 - **A guard weakened inside the seam** — that is what the seam's injected sender exists for, since the mutant then fails a test instead of the host.
-- **Whether a pid taken from a handle is signalled while that handle is still unreaped**: a handle's pid, negated or not, passes whatever the child's state (fixture n2, n3, n12); lifecycle is data flow the AST cannot see, left to the STOP rule and review until a seam that takes held, unreaped handles lands on `main`.
-- **Anything `oxlint.config.ts` excludes from selection** — `ignorePatterns` drops `/reports/**` and `/specs/**` before any rule sees them, and naming such a file positionally on the command line does not override it. Those two trees hold 164 executable `.ts`/`.mjs`/`.js` files, 4 of which call `process.kill` today; they are the local spike-harness class of script this incident came from, and no oxlint rule reaches them. See [§3 of the authoring guide](#3-scope-it-if-it-is-not-workspace-wide) for the measurement.
+- **Whether the caller still owns the target.** A handle's pid, negated or not, passes whatever the child's state (fixtures n2, n3, n12). Reviewers must check that the child has not exited or, for a group signal after exit, that the lifeline still holds the group.
+- **Files excluded by `oxlint.config.ts`.** Naming an ignored file on the command line does not override `ignorePatterns`. See [§3 of the authoring guide](#3-scope-it-if-it-is-not-workspace-wide).
 
-**Unscoped** (workspace-wide in the scope table's sense — it carries no `RULE_SCOPES` entry and sits in `UNSCOPED_RULES` in [`scope.mjs`](scope.mjs), so nothing here narrows it; selection still excludes the trees named just above): a fabricated signal target is wrong in every package, and in test code most of all.
+**Unscoped** (workspace-wide in the scope table's sense — it carries no `RULE_SCOPES` entry and sits in `UNSCOPED_RULES` in [`scope.mjs`](scope.mjs), so nothing here narrows it; selection still respects `ignorePatterns`): a fabricated signal target is wrong in every package, and in test code most of all.
 
 **Opting out.** There is no legitimate sentinel signal target. A liveness probe is already exempt by its signal argument; anything else is fixed at the source, not suppressed.
 
@@ -650,7 +650,7 @@ Rule: [`lint-plugins/ok-rules/rules/no-config-dir-literal.mjs`](rules/no-config-
 
 Only the background process writes this computer's settings and saved themes: the file `settings.yml`, which holds your settings and settings kept on this device, and the saved-theme files in the product's home folder. The rule reports a use, by name, of the store's write code outside the background process's code: `thisComputersSettingsFile`, from core's `background-host/personal-settings.ts`, the one module that names the file; `createThisComputersSettings`, the store in the endpoint's `me-settings.ts`; `createDeviceSettings`, the device resource, and `createDeviceBrainSectionSettings`, the resource over one brain's section, both in `device-settings.ts`; `createDeviceBrainSettings`, the resource for one brain on this device in `device-brain-settings.ts`; `saveSavedTheme`, `updateSavedTheme` and `deleteSavedTheme` in the server's `saved-themes-write.ts`; and `savedThemesInFolder`, the adapter that exposes those writes in `saved-themes-answers.ts`. It fires on each name wherever it is imported or re-exported by name, accessed as a property of any object or module (a computed access with the name as a string included), or destructured as a key.
 
-**Why.** Where a change goes depends on who is signed in: with an account, to the account on the Cloud; with nobody, to these files. Only the background process decides that, in one place. A program that wrote these files itself while an account was signed in would change values no read answers, and the person would see nothing happen. Settings kept on this device follow no account, but they are kept in the same file, and it has one writer: the background process, whose device resource checks each change against the list and sends `settings` after storing it. Other programs read the values through the background process's `/v1/local/me/settings`, `/v1/local/device/settings` and `/v1/local/device/brains/{brainKey}/settings`, or, for the two startup consumers only, with `readSettingsAtStart`, as the [startup-reader rule](#no-personal-settings-startup-reader-import) enforces. [The endpoint's README](../../packages/cli/src/background-host/endpoint/README.md#your-settings-on-this-computer) says where the values are kept and who writes them.
+**Why.** Where a change goes depends on who is signed in: with an account, to the account on the Cloud; with nobody, to these files. Only the background process decides that, in one place. A program that wrote these files itself while an account was signed in would change values no read answers, and the person would see nothing happen. Settings kept on this device follow no account, but they are kept in the same file, and it has one writer: the background process, whose device resource checks each change against the list and sends `settings` after storing it. Other programs read the values through the background process's `/v1/local/me/settings`, `/v1/local/device/settings` and `/v1/local/device/brains/{brainKey}/settings`, or, for the two startup consumers only, with `readSettingsAtStart`, as the [startup-reader rule](#no-personal-settings-startup-reader-import) enforces. The upstream background-host endpoint README documents storage and write ownership under “Your settings on this computer”.
 
 **Severity.** `error`. A use in scope is refused by `lint:oxlint` in the CI lint job, for every kind in scope.
 
@@ -810,7 +810,7 @@ The remedy is to pass the full path through unchanged, look a document up with `
 - **Wiki-link dependency keys** (`server/src/link-resolution.ts`), which match extensionless link text and so are computed from the stem.
 - **File names that are not document names:** the file name of a downloaded Markdown copy (`download-markdown.ts`) and the name of an image extracted during a Notion import (`base64-images.ts`).
 
-Other allowed sites need no exemption because the rule does not see them: the projected-brain rule in `storedDocFileName`, the rename default in `renamedDocumentPath`, Notion stub pages and `local-deck` append through template literals; display titles, the heading `SkillFileCreateDialog` writes into a new skill file among them, go through `fileNameTitle`; and the `foo.md`/`foo.mdx` stem rule sites that PRD-14766 deletes use `wikiLinkStem` or compare suffixes.
+Other allowed sites need no exemption because the rule does not see them: the projected-brain rule in `storedDocFileName`, the rename default in `renamedDocumentPath`, Notion stub pages and `local-deck` append through template literals; display titles, the heading `SkillFileCreateDialog` writes into a new skill file among them, go through `fileNameTitle`; and the `foo.md`/`foo.mdx` stem checks use `wikiLinkStem` or compare suffixes.
 
 The rule does NOT catch:
 
@@ -918,7 +918,7 @@ Rule: [`no-redundant-jsx-element-braces.ts`](rules/no-redundant-jsx-element-brac
 
 ### `no-native-renderer-dialog`
 
-Feedback-surface discipline, from the display guide at [`plugins/ok/skills/feedback-surfaces/SKILL.md`][feedback-surfaces-guide]. Renderer code never opens the browser's native `confirm`, `alert` or `prompt` dialog. The native dialog has no title, no destructive button, no app theme and no focus handling, and its button labels come from the browser, so Lingui cannot translate them. Confirmations use `AlertDialog` from `@/components/ui/base-alert-dialog`, or `DeleteConfirmationDialog` for a delete.
+The upstream `feedback-surfaces` skill describes when to use each feedback surface. Renderer code never opens the browser's native `confirm`, `alert` or `prompt` dialog. The native dialog has no title, no destructive button, no app theme and no focus handling, and its button labels come from the browser, so Lingui cannot translate them. Confirmations use `AlertDialog` from `@/components/ui/base-alert-dialog`, or `DeleteConfirmationDialog` for a delete.
 
 The rule fires on a call of `window.confirm`, `window.alert` or `window.prompt` (also through `globalThis` or `self`), and on a bare `confirm(...)`, `alert(...)` or `prompt(...)` call whose name resolves to the global. Resolution walks the scope chain from the call: an import, a parameter, or a function or variable declared in any enclosing scope is a local binding, so `consentStore.confirm(...)`, `threadClient.prompt(...)`, an imported `prompt` and a local `function confirm` stay silent. A parameter named `window` is local too, so `window.confirm` on it is not flagged.
 
@@ -932,7 +932,7 @@ Rule: [`no-native-renderer-dialog.mjs`](rules/no-native-renderer-dialog.mjs). Fi
 
 ### `no-raw-error-toast`
 
-Error-copy discipline, from the display guide at [`plugins/ok/skills/feedback-surfaces/SKILL.md`][feedback-surfaces-guide]. A toast never shows raw error text. Raw text is untranslatable, often an internal message, and frequently wrong for the user; the guide asks for the failure to be mapped to a reason with copy written for it ("Couldn't {verb} {thing}."), and for raw detail to go behind a "Show details" disclosure or into Report a bug.
+The upstream `feedback-surfaces` skill describes the error-copy guidance. A toast never shows raw error text. Raw text is untranslatable, often an internal message, and frequently wrong for the user; the guide asks for the failure to be mapped to a reason with copy written for it ("Couldn't {verb} {thing}."), and for raw detail to go behind a "Show details" disclosure or into Report a bug.
 
 The rule checks the inline `title` and `description` of `toast.show` on the app's `lib/toast` binding. Both named import aliases and namespace imports are recognized. It fires when that value is raw error text, which it recognizes syntactically:
 
@@ -1014,7 +1014,7 @@ Rule: [`no-raw-browser-storage.mjs`](rules/no-raw-browser-storage.mjs). Fixture:
 
 ### `no-workspace-role-parse`
 
-App, Desktop and plugin code decides what the viewer may do in a workspace from the workspace's `capabilities`, with `can(readWorkspaceCapabilities(entry.capabilities), action)` and `whyNot`, never from the viewer's role. The capabilities object is built from the same rules table that refuses the action on the server, so a screen that reads it cannot drift from what the server allows; a screen that compares the role to `owner` or `admin` can, and stays green while it does. The canonical statement is [API.md, Report what the caller can do](../../API.md#report-what-the-caller-can-do).
+App, Desktop and plugin code decides what the viewer may do in a workspace from the workspace's `capabilities`, with `can(readWorkspaceCapabilities(entry.capabilities), action)` and `whyNot`, never from the viewer's role. The capabilities object is built from the same rules table that refuses the action on the server, so a screen that reads it cannot drift from what the server allows; a screen that compares the role to `owner` or `admin` can, and stays green while it does. The upstream `API.md` guide records this policy under “Report what the caller can do”.
 
 **Why.** Your own role on a workspace arrives as a wire string that can hold several roles, so any correct read of it goes through core's readers: `parseWorkspaceRoles` and `highestWorkspaceRole`. The rule fires wherever one of them is named: a named, renamed or relative import, a re-export, a namespace member, a computed member with a string, and a name destructured from a dynamic import. After every screen had moved onto capabilities, the Storage settings page went back to deciding from the role (`role === 'owner' || role === 'admin'`) through `parseWorkspaceRoles`; that read is what this rule refuses.
 
@@ -1037,7 +1037,7 @@ Rule: [`no-workspace-role-parse.mjs`](rules/no-workspace-role-parse.mjs). Fixtur
 
 ### `no-handler-permission-refusal`
 
-A public API route that names a workspace or an invitation gets its refusals from one place: the scope guard in the control plane's `scope-guard.ts`. It reads the route's scope from the permission the route already declares in its contract, then answers a caller outside the scope `404`, the same answer as for a workspace or invitation that does not exist, and a member the role refuses `403` with the reasons from the rules table. The handler does neither. The canonical statement is [API.md, Declare the permission](../../API.md#declare-the-permission), from the team's decided row "Outsiders always get 404 and members without permission get 403".
+A public API route that names a workspace or an invitation gets its refusals from one place: the scope guard in the control plane's `scope-guard.ts`. It reads the route's scope from the permission the route already declares in its contract, then answers a caller outside the scope `404`, the same answer as for a workspace or invitation that does not exist, and a member the role refuses `403` with the reasons from the rules table. The handler does neither. The upstream `API.md` guide records this policy under “Declare the permission”, in the row “Outsiders always get 404 and members without permission get 403”.
 
 **Why.** Before the guard, each handler checked membership and refused callers itself, with a hand-picked answer for an unlisted caller. Ten workspace routes answered outsiders `403`. Three invitation writes told a real invitation from a made-up one. The rule fires wherever a public handler module calls or constructs one of those refusals: `organizationPermissionDenied`, `workspaceRoleRefusal`, `new WorkspaceRoleRefusal`, `workspaceRuleRefusal`, `requireOrganizationPermission`, `requireWorkspaceRole`, `roleRecheckRefusal`, `guardWorkspaceAction`, the handler-side checks `requireWorkspaceAction` and `requireWorkspaceMemberAction`, the guard factories `createWorkspaceActionGuard` and `createWorkspaceMemberGuard`, and the retired `UNLISTED_CALLER` table.
 
@@ -1149,8 +1149,8 @@ Current production suppressions:
 
 | rule | line-level | file-level (backlog) |
 | - | - | - |
-| `no-physical-direction-utility` | 4 | 66 |
-| `no-raw-html-interactive-element` | 0 | 19 |
+| `no-physical-direction-utility` | See lookup below | See lookup below |
+| `no-raw-html-interactive-element` | 0 | See lookup below |
 | `require-windowshide-on-spawn` | 6 | 0 |
 | `microcopy-ellipsis` | 2 | 0 |
 | `no-unwrapped-user-facing-string` | 1 | 0 |
@@ -1158,7 +1158,13 @@ Current production suppressions:
 | `no-raw-error-toast` | 0 | 7 |
 | `no-raw-uuid-validator` | 16 | 0 |
 
-The file-level counts track suppressions. The [raw-error backlog](#no-raw-error-toast) also lists notices outside the matcher.
+Find the live direction and interactive-element directives from the workspace root.
+
+```sh
+rg -n -g '*.tsx' 'oxlint-disable(-next-line|-line)?[ \t]+.*\bok/(no-physical-direction-utility|no-raw-html-interactive-element)\b' packages
+```
+
+Read the rule names before the reason separator and use [the rule scopes](scope.mjs) to identify in-scope production files. File-level `oxlint-disable` headers track the backlog. `oxlint-disable-next-line` and `oxlint-disable-line` mark line-level exceptions. The [raw-error backlog](#no-raw-error-toast) also lists notices outside the matcher.
 
 **Where an inline suppression can and cannot sit.** A suppression comment needs a line of its own directly above the reported span, which is a property of the *formatting* rather than of the rule. On a JSX attribute that means the attribute must already be on its own line. A `{/* oxlint-disable-next-line */}` child covers the element that follows it, not a text node that starts after that element.
 
@@ -1284,8 +1290,6 @@ Add a `### \`<rule-name>\`` section: what it catches, what it deliberately does 
 - [oxlint custom JS plugins](https://oxc.rs/docs/guide/usage/linter/plugins.html)
 - [PRECEDENTS.md #lint-rules-are-oxlint-plugins](../../PRECEDENTS.md#custom-lint-enforcement) — the custom-lint-enforcement convention
 - [`lint-plugins/no-comments/README.md`](../no-comments/README.md) — the sibling oxlint plugin and the comment policy that governs these modules
-
-[feedback-surfaces-guide]: ../../plugins/ok/skills/feedback-surfaces/SKILL.md
 
 ### `no-direct-capability-read`
 

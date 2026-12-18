@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `matlab/matlab-agentic-toolkit` — 26 default patterns, 0 followed patterns, 161 file(s) materialized.
+Mirror of `matlab/matlab-agentic-toolkit` — 26 default patterns, 0 followed patterns, 162 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `matlab/matlab-agentic-toolkit` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 161 |
+| Files         | 162 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -215,11 +215,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 154 | ✓ | [`skills-catalog/wireless-communications/matlab-generate-ble-waveform/SKILL.md`](skills-catalog/wireless-communications/matlab-generate-ble-waveform/SKILL.md) |
 | 155 | ✓ | [`skills-catalog/wireless-communications/matlab-generate-gnss-waveform/SKILL.md`](skills-catalog/wireless-communications/matlab-generate-gnss-waveform/SKILL.md) |
 | 156 | ✓ | [`skills-catalog/wireless-communications/matlab-generate-wlan-waveform/SKILL.md`](skills-catalog/wireless-communications/matlab-generate-wlan-waveform/SKILL.md) |
-| 157 | ✓ | [`skills-catalog/wireless-communications/matlab-set-up-usrp-radio/SKILL.md`](skills-catalog/wireless-communications/matlab-set-up-usrp-radio/SKILL.md) |
-| 158 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-6g-system/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-6g-system/SKILL.md) |
-| 159 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-bluetooth-network/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-bluetooth-network/SKILL.md) |
-| 160 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-wireless-network/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-wireless-network/SKILL.md) |
-| 161 | ✓ | [`skills-catalog/wireless-communications/matlab-transmit-capture-usrp/SKILL.md`](skills-catalog/wireless-communications/matlab-transmit-capture-usrp/SKILL.md) |
+| 157 | ✓ | [`skills-catalog/wireless-communications/matlab-receive-gnss-signal/SKILL.md`](skills-catalog/wireless-communications/matlab-receive-gnss-signal/SKILL.md) |
+| 158 | ✓ | [`skills-catalog/wireless-communications/matlab-set-up-usrp-radio/SKILL.md`](skills-catalog/wireless-communications/matlab-set-up-usrp-radio/SKILL.md) |
+| 159 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-6g-system/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-6g-system/SKILL.md) |
+| 160 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-bluetooth-network/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-bluetooth-network/SKILL.md) |
+| 161 | ✓ | [`skills-catalog/wireless-communications/matlab-simulate-wireless-network/SKILL.md`](skills-catalog/wireless-communications/matlab-simulate-wireless-network/SKILL.md) |
+| 162 | ✓ | [`skills-catalog/wireless-communications/matlab-transmit-capture-usrp/SKILL.md`](skills-catalog/wireless-communications/matlab-transmit-capture-usrp/SKILL.md) |
 
 ---
 

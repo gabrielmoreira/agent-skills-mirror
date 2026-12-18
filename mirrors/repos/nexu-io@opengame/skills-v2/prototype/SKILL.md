@@ -25,14 +25,17 @@ Build responsive, genuinely interactive HTML/CSS/JS prototypes, brand websites, 
      - When automatic generation is allowed, submit the key visual before coding and build the layout while it renders. Place the finished asset in the page. Reuse it across placements and keep any additional art consistent.
      - If generation is forbidden, declined, unavailable or fails, use suitable free assets or a disclosed coded fallback.
 3. **Author real interactive craftsmanship:**
+   - Build the requested journeys around shared data, components and styles. Use representative content and reuse patterns for repeated items. Avoid speculative features and parallel implementations of the same flow.
    - Keep `index.html` clean, self-contained, and portable with relative asset paths under `assets/`.
    - Design real interactive states (hover, focus, active, selected, empty, loading, error, modal/drawer toggles, tab switches, realistic mock presets/data) rather than static dead mockups.
    - Reject generic template aesthetics: establish deliberate typography scale, clear spacing rhythm, WCAG AA contrast, and intentional visual identity tailored to the domain.
    - For follow-up iterations or attached preview comments, edit the existing project in place—never recreate a duplicate project when iterating.
-4. **Verify across viewports in headless browser before delivery:**
-   - Inspect target viewports (desktop `1280×768` + mobile `390×844`, or portrait `390×844` for mobile-first prototypes).
-   - Exercise real interactive flows (tabs, drawers, form inputs, presets) and confirm zero `consoleErrors`, zero `pageErrors`, zero broken images, and zero horizontal overflow (`overflowX`).
-   - Visually review screenshots before delivering. Confirm the intended artwork is visible at each target size and fix overlapping controls, clipped text or lifeless layouts.
+4. **Verify the deliverable in a headless browser and finish:**
+   - Before the single full review, finish the requested flows and plan the main journeys, expected outcomes and defining visual details. Include desktop 1280×768 and mobile 390×844, or portrait 390×844 for mobile-first prototypes. Check below the fold and exercise real interactions. Confirm zero horizontal overflow, console errors, page errors and broken images. Preserve scrolling and animations.
+   - Run all journeys together on the same mounted project revision, with stable IDs and viewports. Give independent flows a fresh browser context each and keep dependent actions together. Use real inputs on visible and enabled targets. Assert the expected visible result or state change, including dismissal and focus return. Use host checks for routine measurements when available.
+   - Record each result, continue independent checks after a failure and close resources even on timeout. Missing, skipped or interrupted checks remain unverified even on exit zero. Follow the host's recovery scope and stop when its review closes.
+   - In the full review create and read at most three JPEGs across all viewports combined. Use scaled overviews and crops. Check final JPEG dimensions before opening (800 px wide and 2000 px tall maximum). Rescale or split within that budget. Confirm the intended artwork is visible at each target size. Review hierarchy, legibility, key states and visual identity together with the test results. Include overlapping controls, clipped text or lifeless layouts in the repair batch. If no material defect or required evidence gap remains, present and finish. Do not reopen for optional polish.
+   - Separate user-facing defects from test mistakes and advisory notices. Keep the intended behavior and assertions intact. For a material defect or missing required evidence, make one repair batch and at most one targeted confirmation. Identify affected original checks and explain the repair. Include affected boundaries for shared styles, navigation, scripts or breakpoints. Allow one additional JPEG for a changed detail. Stop after confirmation. Report failed or unverified flows and later edits. Present the same project and verify delivery separately.
 
 ## 2. Conditional style catalog lookup
 

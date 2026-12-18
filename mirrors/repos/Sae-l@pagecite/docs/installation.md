@@ -1,21 +1,21 @@
-# Installation und Updates
+# Installation and updates
 
-[Zur Startseite](../README.de.md) · [Nutzungsbeispiele](../references/gezielte-nutzung.md)
+[Home](../README.md) · [Usage examples](../references/gezielte-nutzung.md)
 
-## Welcher Weg passt?
+## Which route fits?
 
-| Ziel | Empfohlener Einstieg |
+| Goal | Recommended start |
 | --- | --- |
-| Als Plugin in Claude Code oder Codex | [Plugin-Marketplace](#plugin-marketplace) dieses Repositorys hinzufügen |
-| Das Werkzeug ohne Agenten nutzen | Repository klonen, Python-Abhängigkeiten bereitstellen, CLI verwenden |
-| Den Skill in einem Projekt nutzen | Portable Projektkopien mit `install_projekt.py` erzeugen |
-| Einen festen Stand ohne Git herunterladen | Skill-ZIP aus dem [Release v2.0.0](https://github.com/Sae-l/pagecite/releases/tag/v2.0.0) entpacken |
-| Einen Klon für mehrere lokale Agenten verwenden | Globale Verknüpfungen aus dem vollständigen Repository einrichten |
-| GitHub Copilot Cloud verwenden | Skill-Dateien und geeignete Quellen im Zielrepository bereitstellen |
+| As a plugin in Claude Code or Codex | Add this repository's [plugin marketplace](#plugin-marketplace) |
+| Use the tool without an agent | Clone the repository, install the Python dependencies, use the CLI |
+| Use the skill in one project | Create portable project copies with `install_projekt.py` |
+| Download a fixed version without Git | Unpack the skill ZIP from [release v2.0.0](https://github.com/Sae-l/pagecite/releases/tag/v2.0.0) |
+| Use one clone for several local agents | Set up global links from the full repository |
+| Use GitHub Copilot cloud | Provide the skill files and suitable sources in the target repository |
 
-## Voraussetzungen
+## Requirements
 
-Python 3.12 oder neuer; für den Klon zusätzlich Git. Benötigte Pakete stehen in `scripts/requirements.txt`: `pypdfium2` und `Pillow`. Ein vorhandenes virtuelles Python-Environment kann genutzt werden. `reportlab` ist nur für Tests erforderlich.
+Python 3.12 or newer; for the clone also Git. The required packages are in `scripts/requirements.txt`: `pypdfium2` and `Pillow`. An existing Python virtual environment can be used. `reportlab` is only needed for tests.
 
 ```sh
 git clone --branch v2.0.0 --depth 1 https://github.com/Sae-l/pagecite.git
@@ -23,78 +23,78 @@ cd pagecite
 python -m pip install -r scripts/requirements.txt
 ```
 
-Unter macOS/Linux gegebenenfalls `python3` verwenden. Die CLI-Aufrufe stehen im [Schnellstart](../README.de.md#schnellstart).
+On macOS/Linux use `python3` if needed. The CLI calls are in the [quick start](../README.md#quick-start).
 
-## Plugin-Marketplace
+## Plugin marketplace
 
-Das Repository ist selbst ein Marketplace (`sae-l-skills`) mit dem Plugin `pagecite`. Python und `scripts/requirements.txt` müssen dort vorhanden sein, wo der Agent Befehle ausführt.
+The repository is itself a marketplace (`sae-l-skills`) with the plugin `pagecite`. Python and `scripts/requirements.txt` must be available where the agent runs commands.
 
-| Agent | Befehle |
+| Agent | Commands |
 | --- | --- |
-| Claude Code | `/plugin marketplace add Sae-l/pagecite`, dann `/plugin install pagecite@sae-l-skills`. Aufruf: `/pagecite:pagecite` |
-| Codex CLI / App | `codex plugin marketplace add Sae-l/pagecite`, dann `codex plugin add pagecite@sae-l-skills`, danach neue Sitzung |
-| Cursor, VS Code/Copilot | kein gemeinsamer Plugin-Marketplace; [portable Projektinstallation](#portable-projektinstallation) verwenden. Cursor liest `.agents/skills/`, VS Code zusätzlich `.claude/skills/` |
+| Claude Code | `/plugin marketplace add Sae-l/pagecite`, then `/plugin install pagecite@sae-l-skills`. Invoke: `/pagecite:pagecite` |
+| Codex CLI / app | `codex plugin marketplace add Sae-l/pagecite`, then `codex plugin add pagecite@sae-l-skills`, then a new session |
+| Cursor, VS Code/Copilot | no shared plugin marketplace; use the [portable project installation](#portable-project-installation). Cursor reads `.agents/skills/`, VS Code also `.claude/skills/` |
 
-Der Plugin-Inhalt liegt in `plugins/pagecite/`. Er wird mit `python scripts/plugin_paket.py` aus `SKILL.md`, `scripts/` und `references/` erzeugt und nie von Hand bearbeitet. Updates erhalten Nutzer mit einer neuen Version in `ARCHIVE.json` (`/plugin update` bzw. `codex plugin marketplace upgrade`). ChatGPT im Browser und claude.ai haben keinen Zugriff auf lokale Laufwerke. Dort hilft das Plugin nur bei hochgeladenen Dateien und einer Python-Umgebung mit `pypdfium2`.
+The plugin content is in `plugins/pagecite/`. It is generated with `python scripts/plugin_paket.py` from `SKILL.md`, `scripts/` and `references/` and never edited by hand. Users get updates with a new version in `ARCHIVE.json` (`/plugin update` or `codex plugin marketplace upgrade`). ChatGPT in the browser and claude.ai have no access to local drives. There the plugin only helps with uploaded files and a Python environment with `pypdfium2`.
 
-Getestet am 29.10.2026 mit Claude Code 2.1.300 und Codex CLI 0.163.0, jeweils in leeren Konfigurationsordnern: `claude plugin validate --strict` bestanden, Installation erfolgreich, `sichtung.py` aus dem Plugin-Cache lauffähig. Installation direkt von GitHub ebenfalls erfolgreich.
+Tested on 2026-10-29 with Claude Code 2.1.300 and Codex CLI 0.163.0, each in empty configuration folders: `claude plugin validate --strict` passed, installation succeeded, `sichtung.py` runs from the plugin cache. Installing directly from GitHub also succeeded.
 
-**Windows: `Filename too long`.** Bricht das Hinzufügen des Marketplace mit `fatal: cannot create directory … Filename too long` ab, ist der Pfad länger als die Windows-Grenze von 260 Zeichen. Das betrifft lange Benutzernamen oder OneDrive-Profile, denn Pfade im Repository haben bis zu 93 Zeichen. Abhilfe: `git config --global core.longpaths true`, dann den Befehl wiederholen.
+**Windows: `Filename too long`.** If adding the marketplace stops with `fatal: cannot create directory … Filename too long`, the path is longer than the Windows limit of 260 characters. This affects long user names or OneDrive profiles, because paths in the repository have up to 93 characters. Fix: `git config --global core.longpaths true`, then repeat the command.
 
-## Portable Projektinstallation
+## Portable project installation
 
 ```sh
-python scripts/install_projekt.py "../Mein-Projekt"
+python scripts/install_projekt.py "../My-Project"
 ```
 
-Das Zielprojekt muss bereits existieren. Der Installer erzeugt zwei vollständige Kopien:
+The target project must already exist. The installer creates two complete copies:
 
 - `.agents/skills/pagecite/`
 - `.claude/skills/pagecite/`
 
-Sie enthalten Anweisung, Skripte, Referenzen, Lizenz und Versionsnachweis. Bestehende Ziele führen zum Abbruch. Ein `git pull` im ursprünglichen Klon aktualisiert solche Kopien nicht.
+They contain the instructions, scripts, references, licence and version record. Existing targets cause an abort. A `git pull` in the original clone does not update such copies.
 
-Den Skill im jeweiligen Agenten aktivieren. Für Codex ist `$pagecite` vorgesehen, für Claude Code `/pagecite`. Weitere Pfade und Aktivierungswege sowie der getrennte Prüfstand stehen unter [Plattformen und Installation](../Obsidian-Plan/31%20Plattformen%20und%20Installation.md). Bereitstellung allein ist keine vollständige Agent-Abnahme.
+Activate the skill in the agent. Codex uses `$pagecite`, Claude Code `/pagecite`. More paths and activation routes, and the separate test record, are in [Plattformen und Installation](../Obsidian-Plan/31%20Plattformen%20und%20Installation.md) (German planning notes). Providing the files alone is not a full agent acceptance test.
 
-## ZIP verwenden
+## Using the ZIP
 
-Lade das Skill-ZIP und `SHA256SUMS` von derselben Release-Seite herunter und vergleiche den ZIP-Hash. Beispielsweise mit PowerShell:
+Download the skill ZIP and `SHA256SUMS` from the same release page and compare the ZIP hash, for example with PowerShell:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\pagecite-v2.0.0.zip
 ```
 
-Nach dem Entpacken im enthaltenen Skill-Ordner die Python-Abhängigkeiten bereitstellen und bei Bedarf `scripts/install_projekt.py` ausführen. Das ZIP enthält `SKILL.md`, `LICENSE`, `ARCHIVE.json`, `scripts/` und `references/`. README, globale Installer und Plan-Vault gehören zum vollständigen Repository. Die vollständigen Plattformtests deshalb aus dem Repository ausführen.
+After unpacking, install the Python dependencies in the contained skill folder and run `scripts/install_projekt.py` if needed. The ZIP contains `SKILL.md`, `LICENSE`, `ARCHIVE.json`, `scripts/` and `references/`. The README, global installers and plan vault belong to the full repository, so run the full platform tests from the repository.
 
-## Globale Verknüpfungen
+## Global links
 
-Aus dem vollständigen Repository:
+From the full repository:
 
-| System | Befehl |
+| System | Command |
 | --- | --- |
 | Windows | `powershell -File install.ps1` |
 | macOS / Linux | `bash install.sh` |
 
-Die Skripte verknüpfen den Klon mit `.claude/skills/`, `.agents/skills/`, `.gemini/config/skills/` und `.gemini/antigravity-cli/skills/` im Benutzerprofil. Passende vorhandene Links sind wiederverwendbar. Echte Kopien oder fremde Verknüpfungen bleiben unverändert und führen zu einem Fehlerstatus.
+The scripts link the clone into `.claude/skills/`, `.agents/skills/`, `.gemini/config/skills/` and `.gemini/antigravity-cli/skills/` in the user profile. Matching existing links are reused. Real copies or foreign links stay unchanged and lead to an error status.
 
-Blockiert Windows `.ps1`, die portable Python-Projektinstallation verwenden. Dafür keine Ausführungsrichtlinie ändern. Ältere Kopien unter `.codex/skills/` separat vergleichen, damit nicht unbeabsichtigt ein alter Stand geladen wird.
+If Windows blocks `.ps1`, use the portable Python project installation. Do not change the execution policy for this. Compare older copies under `.codex/skills/` separately so that an old version is not loaded by accident.
 
-Ein fest auf `v2.0.0` ausgecheckter Klon bleibt bei diesem Stand. Wer bewusst den Entwicklungszweig nutzt, kann verknüpfte Installationen über dessen Updates gemeinsam aktualisieren; vorher Änderungen und Prüfnachweise vergleichen.
+A clone checked out at `v2.0.0` stays at that version. If you deliberately use the development branch, linked installations update together with it; compare changes and test records first.
 
-## GitHub Copilot Cloud
+## GitHub Copilot cloud
 
-Die erzeugten Skill-Dateien im Zielrepository committen und die Python-Abhängigkeiten in dessen Agent-Umgebung installieren. Quellen müssen dort vorhanden und freigegeben sein; lokale Laufwerkspfade und persönliche globale Links sind in der Cloud nicht verfügbar.
+Commit the generated skill files in the target repository and install the Python dependencies in its agent environment. Sources must be present and approved there; local drive paths and personal global links are not available in the cloud.
 
-Dieses Repository enthält einen [GitHub-Einstieg](../.github/skills/pagecite/SKILL.md) und [Copilot-Setup-Schritte](../.github/workflows/copilot-setup-steps.yml). Das Setup anderer Projekte gezielt ergänzen, nicht ersetzen. Ein Setup-Lauf bestätigt keinen vollständigen Agent-Auftrag oder Bildzugriff.
+This repository contains a [GitHub entry point](../.github/skills/pagecite/SKILL.md) and [Copilot setup steps](../.github/workflows/copilot-setup-steps.yml). Extend the setup of other projects selectively, do not replace it. A setup run does not confirm a complete agent task or image access.
 
-## Sicher aktualisieren
+## Updating safely
 
-1. Vorhandene Version, eigene Ergänzungen und Sichtungsnachweise vergleichen und sichern.
-2. Neuen Stand separat bereitstellen und prüfen. Bestehende Kopien werden nicht automatisch überschrieben.
-3. Bei geänderten PDF-Quellen in einen neuen Sichtungsordner extrahieren:
+1. Compare and back up the existing version, your own additions and review records.
+2. Provide and check the new version separately. Existing copies are not overwritten automatically.
+3. If PDF sources changed, extract into a new review folder:
 
 ```sh
-python scripts/sichtung.py extract "../Unterlagen" "../Unterlagen_Sichtung_neu" --alt "../Unterlagen_Sichtung"
+python scripts/sichtung.py extract "../Material" "../Material_review_new" --alt "../Material_review"
 ```
 
-Alte Sichtung erhalten, Ergebnisse vergleichen und erst danach übernehmen. Status und Bilder werden nur bei gleicher vorhandener Quellenprüfsumme übernommen; Arbeitsfassungen werden nicht automatisch migriert.
+Keep the old review, compare the results and adopt them only afterwards. Status and images are carried over only when the existing source checksum matches; working copies are not migrated automatically.

@@ -466,8 +466,9 @@ last updated Oct 30, 2026; read 2026-11-22). Prices are USD and change; check th
   exceed (not measured on Cloudflare).
 - **Durable Objects:** 1 million requests a month included, then $0.15 a million; 400,000 GB-s of duration included,
   then $12.50 a million GB-s. An object costs duration only while it is in memory; a hibernated object with WebSockets
-  open costs none ([Hibernation](#hibernation)). An open event stream (a Shell tab, a linked daemon) keeps the site
-  hub in memory. SQLite storage: 5 GB-month included, then
+  open costs none ([Hibernation](#hibernation)). Linked daemons and Shell
+  tabs hold such WebSockets to the site hub ([The site hub](#the-site-hub)). An open event stream (an MCP client's
+  `events/stream`, a daemon or tab from before the socket) keeps the hub in memory, about 335,000 GB-s a month when one is always open. SQLite storage: 5 GB-month included, then
   $0.20 per GB-month; rows read and written priced as D1.
 - **D1:** 25 billion rows read and 50 million rows written a month included, then $0.001 a million read and $1.00 a
   million written; 5 GB stored included, then $0.75 per GB-month.
@@ -565,16 +566,20 @@ What is in memory, and what happens to it across a sleep:
 | The agent's status | asked of the site hub again |
 | The last access check (`REVALIDATE_MS`, 30 s) | reset: the first request after a wake reads the artifact's access |
 | A doc's writing sessions (`DocHost.sessions`) | lost: a page's next write is answered `not_your_session`, it takes a new session and sends again (no prompt; the page re-reads the tab first) |
-| A doc's replay table (`DocHost.replays`: the first answer of a call, by `opId`) | lost: a call whose answer was lost and that is sent again after a sleep is not answered from it; it gets `not_your_session` first (no session is held), and the page then re-reads the tab and sends its queued ops under a new `opId`. Ops that had landed and are not refused on the re-read tab could land twice; see Risks below |
+| A doc's replay table (`DocHost.replays`: the first answer of a call, by `opId`) | lost: a call whose answer was lost and that is sent again after a sleep is not answered from it; it gets `not_your_session` first (no session is held), and the page then re-reads the tab and sends its queued ops under a new `opId`. Ops that had landed and are not refused on the re-read tab could land twice; see [Risks](#risks) |
 | A doc's decision journal (`DecisionJournal`: decisions a page may still take back) | lost: undoing an accept or reject made before the sleep restores nothing on the server; the page's own undo list still shows it |
 | The type server's `usedAt` (which of the owner's pages was used last) | lost: a walkthrough the agent starts goes to whichever of the owner's pages reconnects or speaks first |
 
-What still keeps an object in memory (no hibernation while it runs): an open event stream (SSE heartbeats), an open
-spreadsheet (its 60 s clock), an artifact of a published type with pages open (its 30 s type check), the type server's
+What still keeps an object in memory (no hibernation while it runs): an open event stream (SSE heartbeats), an
+artifact of a published type with pages open (its 30 s type check), the type server's
 idle-close timer for `OA_ROOM_IDLE_CLOSE_MS` after the last page leaves, a snapshot viewer's expiry `setTimeout`, the
 events-mode status deadline (`scheduleStatusDeadline`: the next agent status change that comes with time), the stores'
 and pages' debounce timers while they run, and the room's calls to the site hub that are not awaited (`hub.live`,
-`hub.forget`) until they answer. All but the first three end on their own; the object hibernates after them.
+`hub.forget`) until they answer. All but the first two end on their own; the object hibernates after them.
+
+A spreadsheet runs no timer in the object: the page is told the time once and keeps `NOW()` and `TODAY()` going itself.
+Its page does ask for the revision, which wakes the object: every 30 s while the tab is visible, about every 5 minutes
+while it is hidden.
 
 Seen under `wrangler dev` (local workerd; `e2e/cloudflare-idle.test.mjs` and `e2e/cloudflare-hibernation.test.mjs`
 assert it): with only WebSockets open and nothing happening for 20–60 s, a new instance of the object took the sockets
@@ -586,7 +591,30 @@ from `accept()`: when the object closes a hibernatable socket, the Close frame r
 within 25 ms). Browsers act on the Close frame; whether the deployed runtime keeps the connection that long was not
 checked.
 
-Risks: a doc page whose write landed, whose answer was lost, and whose retry comes after a sleep could have ops land
+#### The site hub
+
+The hub (`hub.ts`) takes a linked daemon's `link.events` and the pages' `open-artifacts.events` as hibernatable
+WebSockets (`hub-sockets.ts`): one message per event, the JSON of a stream's `data:`. A daemon learns of it from
+`link.hello` (`features.eventSocket`), a page from its boot (`cloud.eventSocket`); each goes back to the event stream
+when the handshake does not get through. Clients send `ping` every 25 s, which the runtime answers (`pong`) without
+waking the object. What is kept across a sleep:
+
+| State | Where |
+| --- | --- |
+| A daemon's user, token id and outbox position; a delivery cut short | the socket's attachment |
+| Whom a page's socket is for | the socket's attachment (the artifacts it knows: `oa_hub_streams`) |
+| Who is online | the runtime's list of sockets; one silent for 80 s no longer counts |
+| Which rooms asked about a person, run a published type, or have roles a plugin decides | `oa_hub_rooms` |
+
+The daemon's token is read again before each delivery; a revoked one closes the socket (4401). A page's socket ends
+after an hour, at the next event, and the page connects again with its current cookies. Seen under `wrangler dev`
+(`e2e/cloudflare-hub.test.mjs`): with a daemon linked, and then the Shell and the library open too, 60 quiet seconds end in a
+new instance (`hub.instance` in the debug stats) with every socket kept, and the next request or change arrives.
+Not measured on a Cloudflare account.
+
+#### Risks
+
+A doc page whose write landed, whose answer was lost, and whose retry comes after a sleep could have ops land
 twice (the replay table is in memory in the type server; keeping it in the object's storage is a change to
 `packages/type-server`). A page reconnecting after a wake gets a database `resync` even when nothing changed (the
 database's epoch is in memory in the type server: keeping it is the same kind of change).
@@ -643,6 +671,11 @@ record on a zone, and two secrets that must be chosen by the person deploying. T
   `find_additional_modules`, which is on by default with `no_bundle`, and the rules include `.html`, `.txt` and `.wasm`.
   So the static assets, `dist/assets/`, and the other Worker are sibling folders outside it. Both configs set
   `base_dir` explicitly.
+- `OA_WORKER_ENTRY=<file>` bundles that file as `dist/site/worker.js` in place of `src/worker.ts`, for a Worker that wraps
+  the product's classes, for example with more bindings or a router of its own. It is built with everything below, and may
+  import `open-artifacts:build` and `open-artifacts:plugins`. Those classes are internal and can change in any release.
+  A relative path is resolved from the build's working directory, which is `deploy/cloudflare` under `npm run build`. The
+  rooms test Worker is not affected.
 - `node:fs` and `node:fs/promises` are replaced with the SQLite file system in `packages/host-cloudflare/src/fs`.
 - `node:zlib` is replaced with `packages/host-cloudflare/src/zlib.ts`. workerd's `inflateRaw` checks `maxOutputLength`
   against the buffer it grows rather than the bytes unpacked, so it refused a 52 KB file at its exact size.

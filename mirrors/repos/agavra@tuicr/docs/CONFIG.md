@@ -187,7 +187,14 @@ action name, or to `"none"` to remove a binding.
 
 [keys.file-tree]
 "H" = "toggle-show-reviewed"
+
+[keys.diff]
+"M" = "go-to-viewport-middle"
 ```
+
+`H`/`L` jump to the top/bottom of the diff viewport by default. `M` is
+already previous comment there; binding `go-to-viewport-middle` to `M` under
+`[keys.diff]` replaces it for the diff only.
 
 ### Key notation
 
@@ -289,6 +296,9 @@ such as `toggle-select` in lists and `comment-range` in visual selection.
 | `center-cursor`           | Center the cursor line                                             |                                 |
 | `cursor-to-top`           | Scroll the cursor line to the top                                  |                                 |
 | `cursor-to-bottom`        | Scroll the cursor line to the bottom                               |                                 |
+| `go-to-viewport-top`      | Move the cursor to the top of the viewport                         |                                 |
+| `go-to-viewport-middle`   | Move the cursor to the middle of the viewport                      |                                 |
+| `go-to-viewport-bottom`   | Move the cursor to the bottom of the viewport                      |                                 |
 | `focus-next`              | Focus next pane                                                    |                                 |
 | `focus-prev`              | Focus previous pane                                                |                                 |
 | `focus-left`              | Focus the pane to the left                                         |                                 |
@@ -307,7 +317,7 @@ such as `toggle-select` in lists and `comment-range` in visual selection.
 | `clear-include`           | Clear the include filter                                           |                                 |
 | `clear-exclude`           | Clear the exclude filter                                           |                                 |
 | `quit`                    | Quit                                                               |                                 |
-| `quit-if-saved`           | Quit, refusing while comments are unsaved                          | `:q`, `:quit`                   |
+| `quit-if-saved`           | Save unsaved changes, then quit                                    | `:q`, `:quit`                   |
 | `force-quit`              | Quit without saving                                                | `:q!`, `:quit!`                 |
 | `write`                   | Save the session                                                   | `:w`, `:write`                  |
 | `write-quit`              | Save and quit, asking to copy the review if comments exist         | `:x`, `:wq`                     |

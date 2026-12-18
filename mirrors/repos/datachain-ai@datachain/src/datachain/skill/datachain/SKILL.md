@@ -18,7 +18,7 @@ datachain dataset describe <name>     # schema, versions, lineage, saved code
 datachain show <name> --limit 5       # peek at rows
 ```
 
-Query saved datasets with `dc.read_dataset(name, version=...)` (inspect metadata in Python via `dc.describe(name)`). `read_storage` reuses listings under 4 hours old; pass `update=True` only when storage changed or refresh is requested. End costly pipelines (decoding, embeddings, LLM/judge calls) with `.save("name")`.
+Query saved datasets with `dc.read_dataset(name, version=...)` (inspect metadata in Python via `dc.describe(name)`). `read_storage` reuses listings under 4 hours old; pass `update=True` only when storage changed or refresh is requested. End costly pipelines (decoding, embeddings, LLM/judge calls) with `.save("name")` (Dataset DB — fast repeated SQL queries and team collaboration); pass `to="runs"` (`.save("name", to="runs")`) for open-format Parquet/Lance/CSV deliverables, or `dc.register_dataset("name", uri)` to version existing files without copying.
 
 ```python
 import datachain as dc
@@ -40,6 +40,7 @@ print(long_videos.to_list("file.path", "info.duration"))
 | 1:N expansion keeping parent columns | `.flat_map(col=fn)` (use `.gen()` only to replace schema) |
 | Expand existing list column natively | `.unnest("col", output="item")` |
 | Selective recompute / scalar defaults | `.fill_map(where=..., col=...)` / `.fillna(...)` |
+| Open-file dataset / zero-copy register | `.save("name", to="runs")` / `dc.register_dataset("name", uri)` |
 | Incremental file refresh | `dc.read_storage(..., update=True, delta=True)` |
 
 ## Core rules

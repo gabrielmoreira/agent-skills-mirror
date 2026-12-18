@@ -102,6 +102,7 @@ still knows it as `dsh-open-artifact`, does not load it (no Open Artifacts page 
 | `agentName` | `Agent` | what the Shell calls the agent |
 | `autoStart` | `true` | start the daemon when none runs |
 | `daemonBin` | — | an `open-artifacts.mjs` to start, skipping the runtime choice |
+| `endWithApp` | `true` in the desktop app on Windows, else `false` | a daemon the plugin starts ends when DSH quits ([below](#when-dsh-quits)) |
 | `workspace` | — | the folder new artifacts go to when a session has none |
 
 ## Where artifacts go
@@ -148,6 +149,21 @@ old one: until 0.26.3 the daemon ran from the plugin folder, an in-app update fa
 Updating from 0.26.3 or earlier on Windows meets the lock once more, since the old version's daemon is the one running:
 turn off the plugin's `autoStart` setting (the plugin then does not start the daemon again), stop the daemon and the
 type servers it started (restarting Windows does it), update the plugin in Plugins, and turn `autoStart` back on.
+
+### When DSH quits
+
+The daemon runs on the executable DSH runs on. In the desktop app that is DSH's own, started as Node, so the daemon and
+its type servers show as "DeepSeek Harness" in the task manager. By itself the daemon would stay after DSH quits, for
+the other apps on this computer and the pages still open, until 30 minutes with nothing connected. On Windows that kept
+DSH from updating itself: a file a process runs on cannot be replaced
+([#181](https://github.com/openartifactsai/open-artifacts/issues/181)).
+
+So in the desktop app on Windows the plugin starts the daemon with the kit's `daemon.endWithApp`: once DSH has quit,
+crashed or been ended, the daemon stops its type servers and exits within about a second. Another app connected to it
+reconnects and starts a daemon on its own executable; with none, a page still open in a browser stops working until an
+app starts the daemon again. Only a daemon this plugin started ends this way: one that another app started runs on that
+app's executable, and stays. On macOS and Linux a running app can be replaced, so there the daemon stays as before.
+`endWithApp: true` or `false` in the plugin's settings decides it on any system.
 
 ## Remote type pages
 

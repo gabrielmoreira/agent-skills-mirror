@@ -168,6 +168,21 @@ Measured and left as it is: on 4 logical processors the Hilltop's limit is the g
 the recorder thread on or off and the job workers' short sleeps spun, yielded or put on the OS timer all land at 55.6
 to 56.8 fps (#141). The dynamic HUD of #704 has no safe per-frame point on the HUD's thread yet.
 
+## 0.7.1 (released 17 December)
+
+A patch on 0.7.0: the dynamic HUD (#704), the trigger threshold (#743), the vibration sliders on RenHDrum (#747),
+RecompLauncher's Play (#756), the add-on content as a folder, Italian in setup, the Groove Layer flicker (#744),
+ultrawide ambient occlusion (#759), RADV's unwritten colour components (#524), the MoltenVK batching crash (#708) and
+the Steam Deck's uv and .NET fetch. Patch releases 0.7.x follow as fixes land; 0.8.0 waits on the owner. 1.0.0 is the
+game played from start to end.
+
+## 0.7.2 (released 17 December)
+
+A patch on 0.7.1 about updates and the launcher: the setup keeps its work folder beside the install and compiles only
+what changed (an update went from 682 s to 52-58 s on a 5700X), the launcher asks before each update and checks every
+6 hours, a Settings page for dkb.ini and the DLC folder in the setup form (#778), the Italian menu, and log lines for
+the audio output device (#762) and AMD's GPU resets (#776).
+
 ## 0.8.0
 
 The open crashes (#126, #642, #573, #707) from the players' recordings, the AMD particles (#524, #571), the #450 haze

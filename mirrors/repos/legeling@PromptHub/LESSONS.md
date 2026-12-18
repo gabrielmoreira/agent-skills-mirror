@@ -83,3 +83,27 @@
 - **原因**：社区市场静态仓与 Cloudflare 边缘服务未上线前即在代码与界面中暴露硬编码链接，而单测又用主仓/假域名替代生产 URL 跑绿，导致真机默认安装态下 Prompt 商店呈空态、投稿指南跳转 404 且分享表单形同死表单。
 - **证据**：`packages/shared/types/community-share.ts:72`、`packages/core/src/community-share/package-share.ts:104-105`、`packages/core/src/market/prompt-store-service.ts:727`、`apps/desktop/tests/unit/components/community-package-share-wizard.test.tsx:38-40`、`apps/desktop/tests/unit/main/community-share-ipc.test.ts:33`（`MARKET-UX-070`）。
 - **Seen**：1
+
+---
+
+## 9. 规则保存防外部静默覆盖必须采用「内部隔离区原子捕获 + 排他替换 + 迟到写入对账 + 全路径删除识别与回滚」
+
+- **规则**：
+  1. 单纯在 `renameSync` 前再读一次盘仍存在外部进程介入间隙，且 POSIX 下 `renameSync` 不会让其他进程已打开的旧文件描述符失效；若发布后直接 `unlink` 隔离原件、恢复原件 A 时直接删除被换下的新文件 B（或在 B 写入同时目标被进程 C 占用时直接删除 B）、或用固定条数上限在宽限期内提前清理原件，旧 fd 的迟到写入都会落入孤儿 inode 被静默销毁。规则保存必须按规范化目标路径串行执行（`AsyncLocalStorage` 同异步栈可重入），先将原件单步原子移入与 `rule-files` 平级的内部数据目录 `<dataDir>/.rule-prior-quarantine/`（同卷保 inode、零项目目录污染、也不混入 SQLite 独占的 `rule-files/`）并紧邻排他放置（`fs.linkSync`/`O_EXCL`），在 `publish` 前与 `finalizeAfterPublish` 均核对原件字节摘要；宽限期（10 分钟）内绝不按条数提前删除未变化原件，恢复/回滚换下目标文件时同样严格遵守错误码回退边界并在归位遇 `EEXIST` 时连同元数据转存 `recovered/` 永久保留（隔离目录非约定异常则原地保留目标并明确报回滚未完成）；同时须如实记录纯 `node:fs` 无单步 `RENAME_SWAP`/`RENAME_EXCHANGE` 时的极端删除改名重叠边界。
+  2. 原件原本存在时，准备阶段与临界区任何安全校验或 `accessSync` 遇到 `ENOENT` 均必须转为 `v1:missing` 删除冲突并在写库前退出，严禁吞成 `sync-error` 后仍落库递增版本；落盘后若托管库/SQLite 发布失败，须在核对目标未被第三方改写的前提下无损回退原件与原 inode；发布后须以最终只读快照对齐入库与返回的 `syncStatus`/`targetContent`/`targetFingerprint`，且 `target-missing` 必须弹警告而非“保存成功”。
+  3. 桌面端草稿保存弹窗与同步弹窗两入口命中 `v1:missing` 均须统一登记待确认删除状态；「查看冲突」严格只读刷新且不因草稿暂与托管正文一致而误清该状态；默认「差异」视图与「并排」视图均需直接明确展示目标缺失而非伪造新增空白行；取消外部删除冲突后再次普通保存必须重弹确认，仅在外部恢复或用户显式确认重建/部署后清除（保留首次正常创建能力）。
+- **原因**：读盘与覆盖 `rename` 间隙可被按路径替换覆盖；POSIX 改名后立即删除原件会销毁已打开 fd 的迟到写入；`accessSync` 的 `ENOENT` 被泛捕获成 `sync-error` 会导致删除原件后仍写入新版本；`generateTextDiff(draft, "")` 会在默认 diff 视图渲染虚假 `+` 空白行并掩盖目标缺失提示。
+- **证据**：`packages/core/src/rules-prior-quarantine.ts`、`packages/core/src/rules-target-commit.ts`、`packages/core/src/rules-workspace.ts`、`apps/desktop/src/main/ipc/rules.ipc.ts`、`apps/desktop/src/renderer/stores/rules.store.ts`、`apps/desktop/src/renderer/components/rules/RuleConflictModal.tsx`、`apps/desktop/src/renderer/components/rules/RulesManager.tsx` 及对应 Core/Desktop 单测。
+- **Seen**：3（已晋升为内部原件隔离区与全载体并发/迟到写入/删除竞态自动化护栏测试）
+
+---
+
+## 10. 禁止对本地资产导入、托管与分发设置脱离真实规模的过低文件数/体积硬上限
+
+- **规则**：
+  1. 本地 Skill、Plugin 与 Agent 资产的导入、扫描、复制托管、目录指纹、文件树读取、编辑保存与分发，本质是管理用户本机文件，**严禁设置 500 文件 / 1,000 项 / 5 MiB / 20 MiB 之类低天花板硬拦截正常大型素材包**（如含数千模板与大型二进制素材的演示文稿/设计类 Skill）。
+  2. 只守真正安全底线：符号链接/硬链接逃逸、目录穿越（`..` / 绝对路径 / 控制字符）、非常规目录项（FIFO/socket）拦截，以及远端不可信 ZIP 解压炸弹（Zip-Slip、失控深度、异常膨胀）的独立边界；防内存 OOM 一律通过**按路径流式复制、分块原生 SHA-256 指纹、按需读取单文件**解决，而不是把整包二进制塞入内存或粗暴拒绝导入。
+  3. 仅在非核心展示与远端上传环节实施温和边界保护：IPC diff 预览与静态文本安全扫描遇到超大文件、二进制或超出扫描配额时按需跳过正文或截断预览，绝不阻断本地添加、托管与分发；社区在线直传保留服务端存储包体约束并清晰说明。
+- **原因**：将面向不可信网络压缩包的 500 文件 / 5–20 MiB 硬上限直接套用到本地目录导入、文件树遍历、托管编辑（全量 base64 读回）与静态安全扫描上，导致包含大量模板与素材文件的真实大型 Skill/Plugin 无法添加或在编辑、扫描时崩溃/静默截断。
+- **证据**：`packages/shared/constants/skill-package.ts`、`packages/core/src/skills/file-snapshot.ts`、`packages/core/src/skills/package-mutation.ts`、`packages/core/src/canonical-plugin-library.ts`、`packages/core/src/agent-asset-file-snapshot.ts`、`apps/desktop/src/main/services/skill-safety-scan.ts`、`packages/core/tests/large-local-asset-limits.test.ts` 与 `apps/desktop/tests/unit/main/skill-installer-repository-files.test.ts`。
+- **Seen**：1

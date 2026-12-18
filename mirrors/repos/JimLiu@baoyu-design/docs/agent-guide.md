@@ -83,7 +83,7 @@ node <skill>/scripts/open-artifacts.mjs artifact --file request.json
 
 A light skill, such as the one in Doubao Work's plugin or MiniMax Code's, carries no daemon: its
 `scripts/open-artifacts.mjs` is a small launcher that runs the newest Open Artifacts runtime on the computer at least as
-new as the skill, and downloads exactly that version the first time (about 26 MB to download, with its progress on
+new as the skill. If none is available, it downloads the skill’s runtime version on first use (about 40 MB, with progress on
 stderr: let it finish). In MiniMax Code the plugin's MCP server runs through the same launcher, so its first start may
 take that long. Doubao Work's skill folder sits under `Application Support`, so quote the path:
 `node "<skill>/scripts/open-artifacts.mjs" …`.

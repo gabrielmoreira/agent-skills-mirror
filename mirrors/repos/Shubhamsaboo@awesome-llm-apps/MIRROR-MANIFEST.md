@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
+Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Shubhamsaboo/awesome-llm-apps` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 19 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,25 +59,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`agent_skills/advisor-orchestrator-worker/SKILL.md`](agent_skills/advisor-orchestrator-worker/SKILL.md) |
-| 2 | ✓ | [`agent_skills/commit-archaeologist/SKILL.md`](agent_skills/commit-archaeologist/SKILL.md) |
-| 3 | ✓ | [`agent_skills/dependency-doctor/SKILL.md`](agent_skills/dependency-doctor/SKILL.md) |
-| 4 | ✓ | [`agent_skills/first-reader/SKILL.md`](agent_skills/first-reader/SKILL.md) |
-| 5 | ✓ | [`agent_skills/notary/SKILL.md`](agent_skills/notary/SKILL.md) |
-| 6 | ✓ | [`agent_skills/project-graveyard/SKILL.md`](agent_skills/project-graveyard/SKILL.md) |
-| 7 | ✓ | [`agent_skills/scope-creep-detector/SKILL.md`](agent_skills/scope-creep-detector/SKILL.md) |
-| 8 | ✓ | [`agent_skills/thinking-out-loud/SKILL.md`](agent_skills/thinking-out-loud/SKILL.md) |
-| 9 | ✓ | [`generative_ui_agents/ai-dashboard-canvas-agent/AGENTS.md`](generative_ui_agents/ai-dashboard-canvas-agent/AGENTS.md) |
-| 10 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/SKILL.md) |
-| 11 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md) |
-| 12 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md) |
-| 13 | ✓ | [`generative_ui_agents/generative-ui-starter-project/CLAUDE.md`](generative_ui_agents/generative-ui-starter-project/CLAUDE.md) |
-| 14 | ✓ | [`plugins/open-capture/skills/capture-edit/SKILL.md`](plugins/open-capture/skills/capture-edit/SKILL.md) |
-| 15 | ✓ | [`plugins/open-capture/skills/capture-plan/SKILL.md`](plugins/open-capture/skills/capture-plan/SKILL.md) |
-| 16 | ✓ | [`plugins/open-capture/skills/capture-pr-offer/SKILL.md`](plugins/open-capture/skills/capture-pr-offer/SKILL.md) |
-| 17 | ✓ | [`plugins/open-capture/skills/capture-screenshot/SKILL.md`](plugins/open-capture/skills/capture-screenshot/SKILL.md) |
-| 18 | ✓ | [`plugins/open-capture/skills/capture-share/SKILL.md`](plugins/open-capture/skills/capture-share/SKILL.md) |
-| 19 | ✓ | [`plugins/open-capture/skills/capture-video/SKILL.md`](plugins/open-capture/skills/capture-video/SKILL.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`agent_skills/advisor-orchestrator-worker/SKILL.md`](agent_skills/advisor-orchestrator-worker/SKILL.md) |
+| 3 | ✓ | [`agent_skills/commit-archaeologist/SKILL.md`](agent_skills/commit-archaeologist/SKILL.md) |
+| 4 | ✓ | [`agent_skills/dependency-doctor/SKILL.md`](agent_skills/dependency-doctor/SKILL.md) |
+| 5 | ✓ | [`agent_skills/first-reader/SKILL.md`](agent_skills/first-reader/SKILL.md) |
+| 6 | ✓ | [`agent_skills/notary/SKILL.md`](agent_skills/notary/SKILL.md) |
+| 7 | ✓ | [`agent_skills/project-graveyard/SKILL.md`](agent_skills/project-graveyard/SKILL.md) |
+| 8 | ✓ | [`agent_skills/scope-creep-detector/SKILL.md`](agent_skills/scope-creep-detector/SKILL.md) |
+| 9 | ✓ | [`agent_skills/thinking-out-loud/SKILL.md`](agent_skills/thinking-out-loud/SKILL.md) |
+| 10 | ✓ | [`generative_ui_agents/ai-dashboard-canvas-agent/AGENTS.md`](generative_ui_agents/ai-dashboard-canvas-agent/AGENTS.md) |
+| 11 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/chatgpt-app-builder/SKILL.md) |
+| 12 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-apps-builder/SKILL.md) |
+| 13 | ✓ | [`generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md`](generative_ui_agents/ai-mcp-app-builder/apps/mcp-use-server/.agent/skills/mcp-builder/SKILL.md) |
+| 14 | ✓ | [`generative_ui_agents/generative-ui-starter-project/CLAUDE.md`](generative_ui_agents/generative-ui-starter-project/CLAUDE.md) |
+| 15 | ✓ | [`plugins/open-capture/skills/capture-edit/SKILL.md`](plugins/open-capture/skills/capture-edit/SKILL.md) |
+| 16 | ✓ | [`plugins/open-capture/skills/capture-plan/SKILL.md`](plugins/open-capture/skills/capture-plan/SKILL.md) |
+| 17 | ✓ | [`plugins/open-capture/skills/capture-pr-offer/SKILL.md`](plugins/open-capture/skills/capture-pr-offer/SKILL.md) |
+| 18 | ✓ | [`plugins/open-capture/skills/capture-screenshot/SKILL.md`](plugins/open-capture/skills/capture-screenshot/SKILL.md) |
+| 19 | ✓ | [`plugins/open-capture/skills/capture-share/SKILL.md`](plugins/open-capture/skills/capture-share/SKILL.md) |
+| 20 | ✓ | [`plugins/open-capture/skills/capture-video/SKILL.md`](plugins/open-capture/skills/capture-video/SKILL.md) |
 
 ---
 

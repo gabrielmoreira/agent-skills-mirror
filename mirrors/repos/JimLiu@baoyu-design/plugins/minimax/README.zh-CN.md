@@ -24,7 +24,7 @@ open-artifacts agents install minimax
 
 MiniMax Code 会读插件文件夹里的每个文件夹，以点开头的也读，同名的插件只加载一个。所以命令把新文件夹建在、把旧文件夹挪到数据文件夹里 `plugins/` 的旁边，从不放进 `plugins/`。那里另有文件夹也装着 Open Artifacts 时（比如 ZIP 里的 `minimax/` 按原名复制了进去，或者手动复制进去的 Claude Code 或 Codex 插件，它们的清单 MiniMax Code 也读），`agents list` 会提示（`minimax-name-taken`）：删掉那个文件夹。MiniMax Code 会跳过插件文件夹里的链接，所以放在 `open-artifacts` 位置上的链接（比如指向源码仓库的 `dist/plugins/minimax`）永远不会被加载：`agents list` 会提示（`minimax-link-skipped`），命令也从不改动链接。从 ZIP 来的或手动复制的文件夹，要等你同意才会替换：Desktop 会问你，命令行要加 `--replace`。
 
-MiniMax Code 没有插件仓库：在 MiniMax Code 里从 GitHub 导入的插件只是某一次提交的拷贝，它从不更新；人能自己添加的插件市场是测试功能，默认关着。手动安装：从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-plugins.zip`，解压后把其中的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。文件夹名请保持不变：`agents` 在那里找插件，换个名字的话，以后运行 `agents install` 会再加一份 Open Artifacts，而 MiniMax Code 不会加载它。在源码仓库里，`node scripts/build-plugins.mjs` 会写出 `dist/plugins/minimax/`：复制它，不要链接它。
+MiniMax Code 没有插件仓库：在 MiniMax Code 里从 GitHub 导入的插件只是某一次提交的拷贝，它从不更新；人能自己添加的插件市场是测试功能，默认关着。手动安装：从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-minimax.zip`，解压后把其中的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。文件夹名请保持不变：`agents` 在那里找插件，换个名字的话，以后运行 `agents install` 会再加一份 Open Artifacts，而 MiniMax Code 不会加载它。在源码仓库里，`node scripts/build-plugins.mjs` 会写出 `dist/plugins/minimax/`：复制它，不要链接它。
 
 ## 升级
 

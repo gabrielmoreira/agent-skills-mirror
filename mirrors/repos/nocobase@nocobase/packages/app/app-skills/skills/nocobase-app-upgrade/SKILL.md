@@ -158,7 +158,7 @@ When the template changes list-return behavior, read [list navigation upgrades](
 
 When the template changes loading, empty, filtered or failed list feedback, follow [list feedback source upgrades](references/list-feedback-upgrade.md). Reconcile copied components, request owners, translations and business empty content together, and verify both new and upgraded applications with retained permissions and records.
 
-When TARGET adds `@nocobase/app-plugin-organization` to the Default template, follow [Organization first install](references/organization-upgrade.md): register it once on each side, apply its migrations and verify that existing accounts and role assignments are unchanged.
+When an application adopts `@nocobase/app-plugin-organization` (or upgrades across a version that registered it), follow [Organization first install](references/organization-upgrade.md): register it once on each side, apply its migrations and verify that existing accounts and role assignments are unchanged. Existing applications that already register `@nocobase/app-plugin-organization` keep it in their own `dependencies`, `client/plugins.ts` and `server/plugins.ts` when upgrading to a Default template that no longer preinstalls it.
 
 When TARGET preinstalls `@nocobase/app-plugin-table-views`, follow [table settings upgrades](references/table-settings-upgrade.md): add it to `devDependencies` only, leave it unregistered and the application's DataTable copy as it is; its DataTable props are merged only when the customer turns table settings on.
 
@@ -211,6 +211,12 @@ The generator rewrites template identity into some files, so those files legitim
 A template upgrade is not a theme reset. Preserve application-owned visual customizations by default; apply non-conflicting presentation changes and obtain a decision before replacing a customized visual result. For theme or shell deltas, inspect the [theme upgrade checks](references/theme-upgrade.md) during planning and merging, not only at final verification. An explicit request to adopt the new default theme authorizes replacement only within the agreed visual scope.
 
 When the right answer is unclear, stop and ask about the concrete conflict and options. Keep the unresolved files and recovery checkpoint, leave `defaultTemplateVersion` at BASE, and do not report a completed upgrade. The user is the only one who knows why their code is the way it is. Resume the same upgrade after the decision; never silently discard a business customization.
+
+### Mobile overlays
+
+When the target introduces `useOverlayBackDismiss`, upgrade `@nocobase/app-client` together with the template. Reconcile application-owned and installed Registry copies of dialog, alert dialog, sheet, drawer, route overlays, personal settings, file preview, filters and chat. Preserve custom handlers, translated labels and nested backdrops. Remove duplicate history pushes, keep URL-driven dialogs opted out and retain submission locks. Install the target's Base UI drawer and reconcile its dependencies instead of adding the upstream vaul drawer. Follow [the overlay guide](../nocobase-app-development/references/frontend/references/overlay.md). At phone width verify Back preserves drafts, manual closes leave no extra stop, and dragging navigation, filters and conversation details dismisses only the intended drawer. Check desktop Escape and outside clicks too.
+
+When the target fits the shell to a phone's soft keyboard (`interactive-widget=resizes-content` in `index.html`, `min-h-dvh` on `body`, `min-h-0 h-dvh` on `AppSidebarProvider` and `client/layouts/use-shell-keyboard-fit.ts`), merge all four together: the meta alone shrinks the shell only on Android, and the hook alone leaves the static `svh` height in place. Keep an application's own changes to the sidebar provider's classes. An installed `agent-chat` Registry copy also takes the target's `use-keyboard-fit.ts`. At phone width with a software keyboard open, check that the header stays at the top of full-height pages, the Agent panel and an ordinary form, and that everything returns to full height once the keyboard closes.
 
 ## 7. Reconcile what is not ordinary source
 

@@ -60,7 +60,6 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 121 followed patterns, 
 - `docs/development/design.md`
 - `docs/development/good-smokes.md`
 - `docs/architecture/rfcs/verify-tree-v0.md`
-- `apps/workbench/README.md`
 - `README.zh-CN.md`
 - `README.ja.md`
 - `docs/guides/installing-loopx.md`
@@ -74,6 +73,7 @@ Mirror of `loopx-project/loopx` — 26 default patterns, 121 followed patterns, 
 - `loopx/capabilities/reward_memory/README.md`
 - `examples/collaboration-delivery/README.md`
 - `docs/product/roadmaps/saas-opportunity-assessment.md`
+- `apps/workbench/README.md`
 - `docs/reference/protocols/lark-manager-context-authority-v0.md`
 - `apps/desktop/loopx-control-plane/README.md`
 - `demo/workspace/README.md`

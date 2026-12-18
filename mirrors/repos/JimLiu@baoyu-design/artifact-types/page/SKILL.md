@@ -185,6 +185,30 @@ none. Everything else stays in the page. `#comment-…`, `#sidebar`, `#settings`
 `#/path`, `#key=value`, `pushState` paths and query strings do not travel. The hash shows in history and in copied
 links: never put a key, a token or a private value in it.
 
+## Shown on a whiteboard
+
+A whiteboard can show the page in place of its link card. Only when the person asks for a page that works with the
+board it sits on, have it ask to be connected: the person then sees **Connect to board** over it, and once they
+connect it, the page gets the board's open page as a whiteboard embed with `"board": "change"` does (the whiteboard
+type's embeds reference has the copy and the edits). Ask once per load, from a script at the end of the page:
+
+```js
+const link = new MessageChannel();
+let board = null, asked = 0;
+link.port1.onmessage = ({ data }) => {
+  if (typeof data.ping === 'number') link.port1.postMessage({ kind: 'echo', n: data.ping });
+  else if ('copy' in data) { board = data.copy === null ? null : { ...JSON.parse(data.copy), self: data.self, canChange: data.canChange }; draw(); }
+  else if (typeof data.answered === 'number') done(data.took === true);
+};
+parent.postMessage({ boardEmbed: 'port', want: true }, '*', [link.port2]);
+addEventListener('pointerdown', (event) => link.port1.postMessage({ kind: 'press', age: performance.now() - event.timeStamp }), true);
+// From a click handler, while board?.canChange: link.port1.postMessage({ kind: 'change', edits: JSON.stringify(edits), nth: ++asked });
+// To bring an item into view: link.port1.postMessage({ kind: 'show', id });
+```
+
+`board` stays `null` outside a board, until the person connects the page and after they disconnect it, so the page
+must work without it. The board takes a change only right after the person clicks or presses a key in the page.
+
 ## Where things go
 
 - `<root>/index.html`: the page. `<root>/<anything>`: files it loads by relative URL.

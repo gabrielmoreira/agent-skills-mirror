@@ -29,7 +29,7 @@ git clone --depth 1 https://github.com/openartifactsai/open-artifacts-cursor ~/.
 Run **Developer: Reload Window**. The repository's root is the plugin (`.cursor-plugin/plugin.json`); Cursor's own
 import of a Git repository (a team marketplace, for one) was not checked with it.
 
-Without Git, download `open-artifacts-plugins.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
+Without Git, download `open-artifacts-cursor.zip` from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases),
 extract it and copy its `cursor/` folder to `~/.cursor/plugins/local/open-artifacts`. The extracted bundle also
 includes the Cursor team marketplace catalog at `.cursor-plugin/marketplace.json`.
 

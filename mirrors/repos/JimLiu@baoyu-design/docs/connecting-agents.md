@@ -36,7 +36,7 @@ on where you are:
 
 | Where | Run | Checked |
 | --- | --- | --- |
-| A computer with an agent app that has the Open Artifacts plugin or skill | `node <skill folder>/scripts/open-artifacts.mjs`, where `<skill folder>` is the installed `open-artifacts` skill (for example `codex/skills/open-artifacts` in the plugin bundle) | Run (from a checkout, below) |
+| A computer with an agent app that has the Open Artifacts plugin or skill | `node <skill folder>/scripts/open-artifacts.mjs`, where `<skill folder>` is the installed `open-artifacts` skill (for example `codex/skills/open-artifacts` inside the extracted `open-artifacts-codex/` folder) | Run (from a checkout, below) |
 | A clone of this repository | `node skills/open-artifacts/scripts/open-artifacts.mjs`. It runs `skills/open-artifacts/vendor/`; `npm run build` does **not** rebuild that folder, so run `node scripts/build-skill.mjs` after pulling (without `vendor/` it runs the daemon from source) | Run |
 | Anywhere with Node 22.18 or later | `npm install -g @openartifactsai/cli`, then `open-artifacts` | Not run (the package is on npm: `npm view @openartifactsai/cli bin` answers `{ 'open-artifacts': 'scripts/open-artifacts.mjs' }`) |
 

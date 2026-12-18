@@ -26,7 +26,7 @@ node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifac
 
 请用克隆，不要运行 `hermes plugins install openartifactsai/open-artifacts-hermes`：这条命令的安全扫描会把运行时里压缩过的文件判为混淆代码，拦下安装（Hermes Agent 0.23.4）。
 
-没有 Git 时，从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-plugins.zip`，解压到一个长期保留的位置，改为链接其中的 `hermes/` 文件夹（`ln -s /path/to/open-artifacts-plugins/hermes ~/.hermes/plugins/open-artifacts`）。从源码检出安装时，链接 `plugins/hermes`，第 3 步用同样的参数运行 `open-artifacts skill install …`。
+没有 Git 时，从 [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) 下载 `open-artifacts-hermes.zip`，解压到一个长期保留的位置，改为链接其中的 `hermes/` 文件夹（`ln -s /path/to/open-artifacts-hermes/hermes ~/.hermes/plugins/open-artifacts`）。从源码检出安装时，链接 `plugins/hermes`，第 3 步用同样的参数运行 `open-artifacts skill install …`。
 
 `open-artifacts agents guide hermes` 打印的就是 `agents install` 运行的步骤，在第 1 步不同：它链接的是这个 Open Artifacts 自带的插件文件夹，而不是克隆仓库，所以离线也能用，插件版本与这个 Open Artifacts 一致。`open-artifacts agents prepare hermes`（Desktop：**准备文件夹**）会把这个文件夹组装到 `<主目录>/agent-plugins/hermes/`（不下载任何东西），步骤再把它链接为 `~/.hermes/plugins/open-artifacts`、启用插件、设置 `allow_gateway_injection`，并从链接的文件夹运行第 3 步。两种做法选一种，不要混用。
 

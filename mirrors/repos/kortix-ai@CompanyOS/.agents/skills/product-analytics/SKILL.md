@@ -233,8 +233,12 @@ Every client event carries `platform`: `web`, `desktop`, `ios` or `android`.
 | `billing_modal_shown` | web | the billing modal opened, once per open, when its view is known (`features/billing/global-upgrade-modal.tsx`) | `view` (plans, subscribe, raise, plan, topup, payment_failed, member), `trigger` (what opened it: `UpgradeTrigger` in `upgrade-dialog-store.ts`), `billing_state`, `account_id` when the opener named it |
 | `billing_modal_clicked` | web | a control in the billing modal was pressed | `action` (subscribe, raise, cut, keep, continue_free, talk_to_sales, update_card, top_up_instead, switch_to_monthly, copy_owner_link, portal), `view`, `trigger`, `billing_state`, `account_id`, `amount_usd` for a plan amount |
 | `checkout_started` | API | a Stripe checkout is created | `kind`, `tier`, `amount_usd` |
-| `subscription_activated` | API | a paid plan becomes active (Stripe or app store) | `tier`, `amount_usd`, `store`, `via` |
-| `subscription_cancelled` | API | a paid plan ends | `store`, `previous_tier`, `amount_usd` |
+| `subscription_activated` | API | a plan becomes active (Stripe or app store). With `signup_trial: true` it is **card connected**: a new person put a card in on the signup trial's Checkout (`stripe-checkout-webhooks.ts`). No money yet. One per subscription (`dedupeKey`) | `tier`, `amount_usd` (per month), `store`, `via`, `signup_trial`, `billing_period`, `previous_tier`, `reminders_sent` (signup trial, Checkout opened since 2026-12-17: how many `trial_reminder_sent` emails came before the card; > 0 = came back after a reminder) |
+| `trial_reminder_sent` | API | a reminder email went to a person who left the signup trial Checkout without a card (`billing/services/signup-trial-reminders.ts`, leader job `signup-trial-reminders`): an hour after the Checkout, then a day after reminder 1, never more. One per account and step (`dedupeKey`) | `step` (1, 2) |
+| `trial_reminder_clicked` | web | the reminder email's button landed (`SignupTrialReturnWatcher`, `?signup_trial_resume=<account>&trial_reminder=<step>`), right before the trial Checkout opens again. Sent by beacon | `step`, `account_id` |
+| `trial_converted` | API | a trial's first charge was paid (`webhooks.ts`, `invoice.paid`): the 7-day trial ran out and Stripe billed the plan, or a plan pick ended the trial early. One per subscription | `via` (`trial_end`, `plan_pick`), `tier`, `amount_usd` (charged), `monthly_usd`, `signup_trial`, `store` |
+| `payment_failed` | API | Stripe could not charge a plan's invoice (`webhooks.ts`, `invoice.payment_failed`, the account's current plan only). One per attempt: Stripe retries a declined invoice, and a later retry can still pay. `trial_charge = true` with `attempt = 1` counts each trial whose first charge was declined | `trial_charge`, `via` (`trial_end`, `plan_pick`, null), `attempt`, `will_retry` (false = the last try), `failure_code` (`card_declined`, …), `decline_code` (the bank's reason: `do_not_honor`, `insufficient_funds`, …), `billing_reason`, `tier`, `amount_usd` (due), `monthly_usd`, `signup_trial`, `store` |
+| `subscription_cancelled` | API | a plan ends. A signup trial that ends unpaid (cancelled, or the card declined at the trial's end) has `paid: false`: a lost trial, not churn | `store`, `previous_tier`, `amount_usd`, `signup_trial`, `paid` |
 | `credits_topped_up` | API | a one-off credit purchase is paid. Since 2026-11-09 only Enterprise and accounts with the `canPurchaseCredits` override may buy one | `amount_usd`, `store` |
 | `plan_raised` | API | a paying plan's monthly amount was raised and its prorated charge was paid (`proration-grants.ts`, after the invoice-keyed grant; `setPlan` and `invoice.paid` report it once) | `charged_usd`, `monthly_usd` (the new amount), `store` |
 | `member_joined` | API | a person joins a workspace someone else made | `via` (invite, auto_claim, direct_add, project_invite, access_request), `role` |
@@ -351,7 +355,7 @@ README section "Experiments" lists them and holds the launch steps.
 
 | Flag | Since | Question | Primary metric |
 |---|---|---|---|
-| `signup-workspace-name-step` | 2026-12-16 | Does a "Name your workspace" step right before the trial card change how many people add the card? Browser event `onboarding_workspace_named` (`named`) says whether the person typed a name or skipped | `subscription_activated`, `signup_trial = true` |
+| `signup-workspace-name-step` | 2026-12-17 | Does a "Name your workspace" step right before the trial card change how many people add the card? Browser event `onboarding_workspace_named` (`named`) says whether the person typed a name or skipped | `subscription_activated`, `signup_trial = true` |
 
 ## Activation funnels
 
@@ -456,39 +460,67 @@ sent to Google. The sign-up is the web event, not `user_signed_up`: the API
 cannot read the banner cookie. GTM cannot fire these conversions because it
 never loads on signed-in pages.
 
-### Website visitor identification (RB2B, decision 2026-12-11)
+### Website visitor identification (RB2B for the US, Leadfeeder for the EU)
 
-RB2B (Retention.com, US) names the company behind a kortix.com visit, and for
-a US visitor the person's business profile. It posts each visit to the team's
-Slack channel; the RB2B dashboard (app.rb2b.com) lists them too. It is not a
-PostHog event and not a DPA subprocessor: it never sees a signed-in page.
+RB2B (Retention.com, US; decision 2026-12-11) names the company behind a
+kortix.com visit, and for a US visitor the person's business profile. It posts
+each visit to the team's Slack channel; the RB2B dashboard (app.rb2b.com) lists
+them too. Leadfeeder (Dealfront, EU) covers Europe: it names only the company
+behind a visit, from its IP address, never the person. Its Web Visitors app
+(app.leadfeeder.com) lists the companies and their pages. A person found at
+such a company later is a research lead, never the visitor: never record or
+present one as the person who visited. Neither is a PostHog event nor a DPA
+subprocessor: neither sees a signed-in page.
 
-- The loader is `components/analytics/rb2b-tracker.tsx`. `ConsentGate` mounts
-  it, so it runs only on marketing pages where the CookieYes banner shows.
-  Never on a signed-in page, /auth or in the desktop app.
-- `rb2bMayLoad` in `lib/analytics/rb2b.ts` decides: host `kortix.com` or
-  `www.kortix.com`, and the CookieYes `advertisement` category granted. GTM's
-  consent defaults grant it in the US and deny it elsewhere until the visitor
-  accepts. Dev, staging and previews never load it.
+- The loader is `components/analytics/visitor-identification.tsx`.
+  `ConsentGate` mounts it, so it runs only on marketing pages where the
+  CookieYes banner shows. Never on a signed-in page, /auth or in the desktop
+  app.
+- `visitorIdentificationMayLoad` in `lib/analytics/visitor-identification.ts`
+  decides for both: host `kortix.com` or `www.kortix.com`, and the CookieYes
+  `advertisement` category granted. GTM's consent defaults grant it in the US
+  and deny it elsewhere until the visitor accepts. Dev, staging and previews
+  never load them.
 - One run of the RB2B script sends one page view, ~3 s after it loads. A
   client-side route change replaces the script element. Leaving the marketing
   pages calls `window._rb2bCleanup()`, so an unsent visit never carries the
   next page's URL.
-- The CSP `script-src` lists `ddwl4m2hdecbv.cloudfront.net` (the script) and
-  `b-code.liadm.com` (LiveIntent, which it loads). Its other calls are
-  `fetch`, which the CSP does not restrict. A blocked host shows as a
-  `[csp-report]` warning in the web logs.
+- Leadfeeder loads once and counts every URL change by itself (its SPA
+  tracking). Leaving the marketing pages, or withdrawing consent, calls
+  `ldfdr.optOut()`: it sends nothing while its `ldfdr_opt_out=1` cookie is
+  set. Back on a marketing page with consent, the loader calls `optIn()` and
+  `pageview()` (`leadfeederStep`).
+- `LEADFEEDER_TRACKER_ID` holds the tracker id of the Leadfeeder account
+  (created 2026-12-17 with Google sign-in, website `kortix.com`; a 14-day
+  trial, then the free plan: 100 companies, 7 days of history). `null` turns
+  Leadfeeder off. The id is the argument at the end of its tracker snippet.
+  "Track form submissions" stays OFF: it names the person who sends a form,
+  and the privacy policy says Leadfeeder never learns who you are. Under
+  Traffic filtering, the hostname rules list `kortix.com` and
+  `www.kortix.com`. Leave its consent mode off: the script loads only after
+  consent anyway. Its
+  Slack integration posts new companies to a channel; its API
+  (api.leadfeeder.com, an `X-Api-Key`) lists them for a later research step.
+  The key is a secret: never in this repository.
+- The CSP `script-src` lists `ddwl4m2hdecbv.cloudfront.net` (RB2B),
+  `b-code.liadm.com` (LiveIntent, which RB2B loads) and `sc.lfeeder.com`
+  (Leadfeeder). Their other calls are `fetch` and images, which the CSP does
+  not restrict. A blocked host shows as a `[csp-report]` warning in the web
+  logs.
 - The privacy policy (`/legal?tab=privacy`, section Cookies and analytics)
-  names RB2B and its opt-out link. Change both together.
-- Test the loader locally with `NEXT_PUBLIC_RB2B_LOCAL=true` in
+  names RB2B with its opt-out link and Leadfeeder. Change both together.
+- Test the loaders locally with `NEXT_PUBLIC_VISITOR_ID_LOCAL=true` in
   `apps/web/.env.local`, then set the banner cookie by hand:
   `document.cookie = 'cookieyes-consent=' + encodeURIComponent('consent:yes,action:yes,advertisement:yes')`
-  and dispatch `cookieyes_consent_update`. The script counts only hosts that
-  contain kortix.com, so a local visit never reaches RB2B.
+  and dispatch `cookieyes_consent_update`. RB2B counts only hosts that
+  contain kortix.com and Leadfeeder only the hosts of its hostname rules, so
+  a local visit reaches neither account.
 - In production, "Test script on website" on RB2B's Script page opens
   kortix.com with `?verifyge=true`; the script reports back and closes the
   popup. Outside the US, accept advertising cookies on kortix.com in that
-  browser first, or the script never loads and the test fails.
+  browser first, or the script never loads and the test fails. Leadfeeder's
+  tracker settings show "Receiving data" within an hour of the first visits
+  (the next day on the Lite plan).
 
 Tag every link we publish. Lowercase, `_` between words, no spaces:
 
@@ -595,7 +627,7 @@ README). They follow the design of the closed PR #7144.
 | Where a prompt's wait and a boot's time go, step by step (`reply_started`, `session_started`) | Kortix · Session speed |
 | Visitors, referrers, UTM, landing pages, first-touch signups, sign-up question answers | Kortix · Acquisition |
 | Each scroll story: visitors, how far they scroll (all, phone vs desktop), which button they press, demo opened → requested → booked, signups | Kortix · Stories |
-| Goals, visitor → paid, signup → paid, time to paid, billing gate → paid (by workspace), billing modal → paid (by trigger) | Kortix · Conversion |
+| Cards connected (the number to move: last 7 days, per day, by sign-up source), card → first charge, first charges declined (`payment_failed`), trials that ended unpaid, card page reminder emails (sent → clicked → card, and per day); goals, visitor → paid, signup → paid, time to paid, billing gate → paid (by workspace), billing modal → paid (by trigger) | Kortix · Conversion |
 | Does the setup prompt end in working loops, which coding agent ran it, where onboard stops | Kortix · Setup |
 | One person's journey | PostHog → People → the person → Events |
 

@@ -76,7 +76,7 @@ an import change and a gravity re-tune.
 - **Rapier** (`@melonjs/rapier2d-adapter`) is a Rust engine compiled to
   WebAssembly. It handles many bodies at once, has continuous collision per
   body for fast projectiles (`(this.body as RapierAdapter.Body).enableCcd(true)`),
-  a kinematic character controller, and simulates a concave polygon exactly.
+  and a kinematic character controller.
   It works in **metres** like planck, with the same `pixelsPerMeter`. The cost
   is the download: about 3 MB of WebAssembly, fetched and compiled on demand,
   so the adapter must be made with `await RapierAdapter.create()`.
@@ -99,7 +99,7 @@ an import change and a gravity re-tune.
 | pinball, physical bullets: bodies much faster than their own size, with no useful cap | planck or Rapier | continuous collision (planck's `setBullet`, Rapier's `enableCcd`); matter has none, and each sub-step is a full extra solve |
 | vehicles, ragdolls, ropes, chains, doors, lifts | planck or Rapier | `world.addJoint()` makes hinge, rope, weld and slider joints the same way on both; matter has only its own constraints, through `adapter.matter` |
 | casual physics toy, prototype, game jam | matter | it works in pixels, so there is nothing to convert; its softer stacking does not show |
-| sandbox with lots of debris | Rapier | many bodies at once, concave pieces simulated exactly |
+| sandbox with lots of debris | Rapier | many bodies at once |
 | playable ad, size-capped portal, instant load | built-in, not Rapier | Rapier downloads and compiles about 3 MB of WebAssembly |
 
 One game can use more than one: `world.setAdapter()` swaps the backend between
@@ -422,7 +422,7 @@ built-in-only spelling of this and are deprecated since 20.7.0.
 |---|---|---|---|---|
 | `Rect` | exact | exact | exact | exact |
 | convex `Polygon` | exact | exact | exact, up to 12 vertices | exact, all its points |
-| concave `Polygon` | **wrong**: SAT is convex-only | exact, split into convex parts | its convex hull | exact, as triangles |
+| concave `Polygon` | exact, as its convex pieces (20.21) | exact, as its convex pieces | exact, as its convex pieces (20.21) | exact, as its convex pieces |
 | `RoundRect` | exact | exact | sampled down to 12 vertices | exact, all its points |
 | `Ellipse` | exact | circle of the average radius | circle of the average radius | circle of the average radius |
 | `Line` | exact | thin quad along the segment | thin quad along the segment | exact segment on a static or kinematic body, thin quad on a dynamic one |
@@ -445,19 +445,36 @@ samples it down and keeps the extent. Rapier has no such cap. Anything the 2D
 backends cannot express is refused loudly on each of them, rather than leaving a
 body with no collision geometry that silently never collides.
 
-A concave polygon is a third. A Tiled map is safe: the loader splits a
-concave collision polygon into convex triangles before any backend sees it,
-and a shape editor exports one already split. A concave `Polygon` you build
-yourself is simulated exactly by matter (split into convex parts) and Rapier
-(as triangles); the built-in tests it as if it were convex and planck fills it
-in to its hull, so on those two split it into convex pieces yourself.
+A concave polygon is split for you. Collision is only tested between convex
+shapes, so a concave `Polygon` becomes convex pieces before any backend sees
+it: in a `bodyDef`, when the renderable joins the world; given to a built-in
+`Body`, when it is added; in a Tiled map, when it loads. The pieces are
+earcut's triangles merged back together while they stay convex, up to 12
+corners each (an L is 2 pieces, a U is 3), so they cover the outline exactly
+and fit planck's cap. A convex polygon is never split. A shape editor exports
+a concave outline already split.
+
+The body then holds the pieces: `getBodyShapes()` and the debug overlay show
+them, and a shape-level collision event names the piece that touched, never
+the polygon you wrote. Each piece keeps the polygon's `collisionType`,
+`collisionMask`, `isTrigger` and `isActive`. To tell two outlines apart, give
+each a body of its own: the body-level hooks name the renderable.
+
+Before 20.21 the built-in tested a concave polygon as if it were convex and
+planck filled it in to its hull; matter split one alone in its body but never
+fired its shape hooks, and hulled one beside other shapes. A concave polygon
+given straight to the `addBody()` of planck, matter or Rapier, without a
+`bodyDef`, still reaches that adapter unsplit.
 
 A polygon may be wound either way: its edge normals are oriented outward from
 its signed area. Before 20.13 they pointed inward on a counter-clockwise
 polygon — a Tiled polygon drawn that way, anything mirrored with
 `scale(-1, 1)` or a `Rect` of negative width — and the built-in circle test
 then collided a circle with it from tens of pixels away, as soon as their
-bounding boxes met. Polygon against polygon was never affected.
+bounding boxes met. Polygon against polygon was never affected. An `Ellipse`
+mirrored the same way, or made with a negative size, is the same ellipse;
+before 20.21 its radii went negative and its bounds inside out, so the
+built-in missed it in collisions and rays.
 
 Whatever a backend really simulates is what `getBodyShapes()` reports, so the
 debug panel is the fastest way to see an approximation for what it is.
@@ -941,7 +958,7 @@ interface Contacts {
 How often the lifecycle fires depends on the adapter. The built-in fires each
 hook once per body pair, per side, per step. matter, planck and Rapier report
 contacts per SHAPE pair, so a body touching through two of its shapes gets two
-calls (on Rapier a concave polygon is one shape per triangle), and matter fires
+calls (a concave polygon is one shape per convex piece), and matter fires
 `onCollisionActive` once per sub-step; planck and Rapier fire it once per
 frame. Guard a one-shot reaction (a pickup, a landing sound) with a flag of
 your own.
@@ -1055,11 +1072,12 @@ capability-gated by `capabilities.raycasts`.
 
 `queryAABB` does not return the same set everywhere. On the built-in it
 returns every non-kinematic renderable whose bounds overlap the rectangle, with
-a body or without; matter, planck and Rapier query their own world, so they
-return only renderables that have a body. On every adapter a ray skips a body
-it starts inside, so a body casting from its own centre does not hit itself
-(before 20.14 the built-in and matter-adapter < 1.6.0 returned that body); on
-Rapier it hits sensors like any other body.
+a body or without, and a body whose shapes do (each by the box round it, so a
+level's ground is found where it reaches); matter, planck and Rapier query
+their own world, so they return only renderables that have a body. On every
+adapter a ray skips a body it starts inside, so a body casting from its own
+centre does not hit itself (before 20.14 the built-in and matter-adapter <
+1.6.0 returned that body); on Rapier it hits sensors like any other body.
 
 On the built-in adapter a 2D ray measures each shape the way the narrowphase
 measures it against a planar shape: polygons, `Rect`, `RoundRect` and `Line`
@@ -1311,9 +1329,8 @@ box on the builtin is the solver telling you the truth, not a drawing bug.
 
 On the adapters that report comes from the engine rather than from your
 definitions, so it shows the approximations they make: an `Ellipse` appears as
-the circle of average radius it is simulated as, a concave polygon as the
-convex parts matter splits it into, the triangles Rapier builds or the hull
-planck fills it in to, and a `Rect` as a `Polygon`. Your
+the circle of average radius it is simulated as, a concave polygon as its
+convex pieces (see below), and a `Rect` as a `Polygon`. Your
 authored shapes are untouched and still readable on `renderable.bodyDef.shapes`.
 
 **If you need rotation to affect collision, use planck, matter or Rapier.** That is the
@@ -1424,6 +1441,9 @@ yourself through `adapter.world` with `world.removeImpulseJoint()` /
 | the console says `collision.maxDepth` or `collision.maxChildren` is deprecated | they sized the broadphase tree before 20.21 and do nothing since: the broadphase follows where the bodies are on its own; remove them |
 | `world.adapter = …` throws a `TypeError` | `world.adapter` is read-only; call `world.setAdapter(adapter)` |
 | a body stops simulating after `world.setAdapter()` | it was added with a direct `adapter.addBody()`; give it a `bodyDef` |
+| a box stops on the rim of a concave polygon (a U, an L) instead of falling in | before 20.21 the built-in tested it as convex and planck (and matter, beside other shapes) as its hull; upgrade, and give it through a `bodyDef` |
+| a shape-level collision event names a piece, not the concave polygon you added | the body holds its convex pieces; to tell outlines apart, give each a body of its own and use the body-level hooks |
+| `body.shapes` holds more shapes than were added | a concave polygon is added as its convex pieces |
 | a dragged body tears its joints apart, and other bodies pass through the gap | `setVelocity()` every frame overrides what the joints ask of the body; cap the speed (the Ropes & Joints example caps its ball at 700 px/s, about its swinging speed) |
 | `addJoint()` throws "the builtin adapter has none" (or matter) | the adapter has no joints (`capabilities.constraints` is `false`); use planck or Rapier, or check the flag first |
 | `setAdapter()` throws "dropped N joints" | the new adapter has no joints; the switch went through without them. Remove them with `world.removeJoint()` before switching |
@@ -1483,8 +1503,10 @@ yourself through `adapter.world` with `world.removeImpulseJoint()` /
 | a ray cast from a body's centre hits that body (built-in, matter) | before 20.14 / matter-adapter 1.6.0 a ray did not skip a body it starts inside; upgrade |
 | `raycast()` / `queryAABB()` find nothing right after the bodies are added (built-in, Rapier) | both index bodies for queries during a world step: query from the next frame on |
 | a circle body is shoved by a polygon it is nowhere near (built-in) | before 20.13 a counter-clockwise polygon (Tiled, mirrored with `scale(-1, 1)`) had inward edge normals; upgrade |
+| a body with an `Ellipse` mirrored with `scale(-1, 1)` misses collisions, and rays pass through it (built-in) | before 20.21 a negative scale or size turned the ellipse's radii and bounds inside out; upgrade |
 | `raycast` throws "reading 'x'" / "reading 'length'" (built-in) | before 20.13 a body carrying a `Point`, `Sphere` or `Box3d` broke the ray walk; upgrade |
 | a ray passes through a rotated ellipse, or stops short of it (built-in) | before 20.13 the raycast ignored `Ellipse#angle`; upgrade |
+| a ray, or `queryAABB`, misses a shape that reaches beyond its renderable, such as a level's ground (built-in) | before 20.21 both only looked within the renderable's bounds; upgrade |
 | the debug hitbox does not follow a spinning body | pre-1.2.1 matter-adapter / pre-1.3.1 planck-adapter returned the authored shapes rather than the rotated ones |
 | a Tiled polyline becomes a solid box on matter | matter-adapter < 1.5.0 built a `Line` as its AABB; upgrade (a degenerate `Polygon` still falls back to one) |
 | the player climbs a tall wall with repeated jumps (matter, planck) | matter-adapter < 1.5.3 / planck-adapter < 1.6.3 counted any contact with a lower body as ground; upgrade |

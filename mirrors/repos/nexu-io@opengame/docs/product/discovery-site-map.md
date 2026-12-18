@@ -4,7 +4,8 @@ Explore, modality menus and Studio shortcuts use one [catalogue](../../shared/st
 
 | Start | Choose | Address and next action |
 | --- | --- | --- |
-| Workspace root or OpenMotion wordmark | Explore | Opens `/explore` with the full Explore feed (bare `/` redirects to `/explore`). Direct `/editor/<id>` or `#project/<id>` project links resume the editor. |
+| Workspace root | Create | Bare `/` opens `/agent` with no studio mode selected. Direct `/editor/<id>` or `#project/<id>` project links resume the editor. |
+| Workspace sidebar | Explore inspiration or the wordmark | Explore inspiration opens `/explore?entry=workspace` with the sidebar docked. The wordmark opens the full-width feed at `/explore`. |
 | Explore heading | Templates or Skills | Opens the complete template overlay (`?templates=1`) or `/skills` library using the same surface as the corresponding shelf action. Close the library to return to Explore. |
 | Primary navigation | Motion Studio | `/motion` shows the Motion banner and four-column template grid. Browse the complete catalog in batches or filter by purpose, industry or editability. Cards show the catalog's purpose and motion style when available. The banner opens the first project in `/editor/<id>`, where the project sidebar is available. The new project card creates a blank project. Template library carries the selected collection to the global library. |
 | First Explore spotlight action | Motion Editor | Opens `/editor/<id>` with the last available project, or the first project on a fresh visit. |

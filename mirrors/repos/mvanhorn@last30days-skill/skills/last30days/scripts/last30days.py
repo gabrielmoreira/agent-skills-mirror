@@ -15,7 +15,9 @@ import os
 import re
 import signal
 import sqlite3
+import stat
 import sys
+import tempfile
 import time
 import uuid
 from collections.abc import Callable, Iterator
@@ -59,7 +61,7 @@ SCRIPT_DIR = Path(__file__).parent.resolve()
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from lib import company_resolve, competitors as competitors_mod, corpus, dates, discovery_handoff, env, fetch_memo, freshness, health, html_render, http, patents, permission_preflight, person, pipeline, proxy, reddit, reddit_arctic, reddit_discover, reddit_envelope, reddit_health, reddit_search, reddit_session, registers, render, report_checklist, schema, shortform_envelope, subproc, treg, ui, web_search_keyless, x_envelope, yahoo_finance
-from lib.private_files import replace_private_text
+from lib.private_files import preserve_report_access, replace_private_text, replace_staged_file
 
 atexit.register(subproc.cleanup_children)
 
@@ -453,17 +455,32 @@ def save_rendered_output(
 ) -> Path:
     out_path = Path(output_file).expanduser().resolve()
     _ensure_output_directory(out_path.parent, private=private)
-    if private and out_path.exists():
-        out_path.chmod(0o600)
-    fd = os.open(
-        out_path,
-        os.O_CREAT | os.O_TRUNC | os.O_WRONLY,
-        0o600 if private else 0o644,
-    )
-    with os.fdopen(fd, "w", encoding="utf-8") as handle:
-        handle.write(rendered_content)
-    if private:
-        out_path.chmod(0o600)
+    try:
+        original = out_path.stat()
+    except FileNotFoundError:
+        original = None
+    if original is not None:
+        if not stat.S_ISREG(original.st_mode):
+            with os.fdopen(os.open(out_path, os.O_WRONLY), "w", encoding="utf-8") as handle:
+                handle.write(rendered_content)
+            return out_path
+        # Rename checks directory permissions, so check write access without truncating.
+        os.close(os.open(out_path, os.O_WRONLY | getattr(os, "O_NONBLOCK", 0)))
+
+    with tempfile.TemporaryDirectory(dir=out_path.parent, prefix=".report-") as staging_dir:
+        target = Path(staging_dir) / "output"
+        fd = os.open(
+            target,
+            os.O_CREAT | os.O_EXCL | os.O_WRONLY,
+            0o600 if private else 0o644,
+        )
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            if private:
+                target.chmod(0o600)
+            handle.write(rendered_content)
+        if original is not None and not private:
+            preserve_report_access(out_path, target, original)
+        replace_staged_file(target, out_path)
     return out_path
 
 
@@ -1210,7 +1227,7 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "JSON mapping of per-entity Step 0.55 targeting for competitor / vs-mode "
             "sub-runs. Schema: {entity_name: {x_handle?, x_related?, subreddits?, "
-            "github_user?, github_repos?, context?}}. Accepts inline JSON or a file "
+            "github_user?, github_repos?, context?, amazon_query?}}. Accepts inline JSON or a file "
             "path. Implies --competitors. Preferred over --competitors-list when the "
             "hosting model has already resolved per-entity handles and subs."
         ),
@@ -1250,7 +1267,7 @@ def parse_competitors_plan(raw: str | None) -> dict[str, dict]:
     known_fields = {
         "x_handle", "x_related", "subreddits",
         "github_user", "github_repos", "trustpilot_domain", "context",
-        "x_posts", "polymarket_hints",
+        "x_posts", "polymarket_hints", "amazon_query",
     }
     normalized: dict[str, dict] = {}
     for entity, entry in parsed.items():
@@ -1270,6 +1287,16 @@ def parse_competitors_plan(raw: str | None) -> dict[str, dict]:
             **{k: v for k, v in entry.items() if k in known_fields},
             "_name": entity.strip(),
         }
+        if "amazon_query" in entry:
+            query = entry["amazon_query"]
+            if isinstance(query, str) and query.strip():
+                normalized[entity.strip().lower()]["amazon_query"] = query.strip()
+            else:
+                sys.stderr.write(
+                    f"[CompetitorsPlan] Entry for {entity!r}: amazon_query must be "
+                    f"a non-empty string; ignoring.\n"
+                )
+                normalized[entity.strip().lower()].pop("amazon_query", None)
         if "polymarket_hints" in entry:
             from lib import planner as _plan_validator
             try:
@@ -6380,6 +6407,9 @@ def _main(
                 plan_entry = comp_plan.get(entity.strip().lower(), {})
                 if plan_entry.get("polymarket_hints"):
                     entity_config["_polymarket_hints"] = plan_entry["polymarket_hints"]
+                if plan_entry.get("amazon_query"):
+                    # The peer's own keyword, never the main topic's.
+                    entity_config["_amazon_query"] = plan_entry["amazon_query"]
                 resolved = {
                     "entity": entity,
                     "x_handle": "",

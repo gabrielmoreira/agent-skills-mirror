@@ -282,7 +282,7 @@ from the command line, or to keep it in git: `reference/cli.md`.
 | `reference/prototypes.md` | sharing state across screens or splitting a large Main |
 | `reference/sections.md` | importing a Figma design or creating, moving or copying a section |
 | `reference/canvas.md` | more of the index: notes, pages, pieces, guides |
-| `reference/craft.md` | a design call the person pushes back on; landing pages, variations, phone prototypes; a Gemini model |
+| `reference/craft.md` | a design call the person pushes back on; landing pages, variations, phone prototypes; any animation (honour Reduce Motion); a Gemini model |
 | `reference/questions.md` | asking before you build |
 | `reference/design-systems.md` | a design system: reading it, installing it, mounting its components |
 | `reference/revising.md` | changing a canvas that exists; a request or a comment from the page; anything locked |
