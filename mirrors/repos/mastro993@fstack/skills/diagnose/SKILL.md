@@ -11,7 +11,7 @@ Find the **cause** of a bug, failing check, crash, slowdown, or leak: the first 
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Start a subagent that runs this skill or a narrowing step as the `deep` role in [roles.md](../chef/roles.md): a wrong cause spreads to every fix built on it.
+Resolve the `deep` role as [roles.md](../chef/roles.md) says: a wrong cause spreads to every fix built on it. When it resolves to a model other than yours or an effort above yours, hand this skill or a narrowing step to a subagent on that model; otherwise run it in this session.
 
 ## Read-only
 

@@ -105,6 +105,8 @@ GET https://artifacts.example.com/.well-known/open-artifacts
 ```
 
 - `snapshot` 和 `live`：这个账号有什么。出现的键**替换**文档里的 `snapshot` 或 `live`（形状同上，不含 `protocol` 和 `api`）；`null` 表示这个账号没有；没写的键保持文档里的。客户端读不懂的值，等于没写。
+- `GET /api/v1/me` 里的 `live` 还可以带 `protocol` 和 `api`，和文档里的 `live` 一样，按同一条规则检查（站点自己的源或它主机名的子域名，见"地址"）。只对部分账号提供实时作品的站点，不在公开文档里写 `live`，而在这里说明实时作品在哪里：这个账号在一台电脑上以快照方式登录期间，电脑在这个地址登录 Link，并把它当作这个站点的地址。这次登录是 Link 自己的登录，有它自己的批准，和文档里的 `live.api` 一样：快照的令牌从不发到那里。它属于这个账号：账号退出后不再使用，同一台电脑上登录的另一个账号也不会继承它。文档自己的 `live.api` 优先于它。不符合规则的地址会被忽略，`capabilities` 的其余部分照常生效。检查函数是 `@openartifactsai/protocol` 里的 `accountLiveApi(capabilities, siteUrl)`。
+- 读得懂这个地址的客户端会说明这一点：它在 `GET /api/v1/me` 上带请求头 `X-Open-Artifacts-Features: account-live`（`@openartifactsai/protocol` 里的 `CLIENT_FEATURES_HEADER` 和 `ACCOUNT_LIVE_FEATURE`）。值是逗号分隔的标记列表，服务端忽略它不认识的标记。不带这个请求头的客户端会从账号的 capabilities 里取 `live`，却到站点自己的地址（或文档里的地址）去找 Link，那里没有回应。所以只对部分账号提供实时作品、不在文档里写 `live` 的站点，应当只在请求写了 `account-live` 时，才在账号的 capabilities 里放 `live`（带 `protocol` 和 `api`）；对没写的请求，按没有实时作品的账号回答，这样的客户端就只提供快照。这个请求头只说明客户端读得懂什么：它不授予任何权限，谁能得到 `live` 仍由站点根据登录的账号决定。
 - `upgrade`：升级后这个账号会有什么，以及去哪里升级。它可以写 `live: true`（整个实时分享）、`roles`、`access`、`people: true`（按名字分享）和 `url`：站点自己的源上的 `https` 地址。面板在这些选项上标"付费功能"，并给出"升级"链接，在用户的浏览器里打开。客户端不显示价格、不经手付款，也不知道套餐。
 
 `capabilities` 只是告诉面板。**站点仍然在做事的那个调用上决定账号能做什么**（`link.publish`、`share.change` 等被拒绝时，用户会看到一句话），因为客户端可能是旧的，也可能是脚本。站点说得比允许的少，面板就少给几个选项；说得比允许的多，用户会看到站点自己的拒绝。

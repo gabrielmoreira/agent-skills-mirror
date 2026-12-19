@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import re
+import unicodedata
 from collections.abc import Iterable
 
 CONFIRMED = "confirmed"
@@ -22,13 +23,8 @@ _DESIGNATORS = frozenset(
     "pbc plc gmbh ag sa nv bv ab kk oy sas pte the".split()
 )
 
-# Words a company adds to its own name for a holding, licensing or numbered
-# entity. Two-word phrases count only as a pair: "technology" or "property"
-# alone is a business line, not structure.
 _STRUCTURE_WORDS = frozenset("opco holdco holding holdings group ip".split())
 _STRUCTURE_PHRASES = (("technology", "licensing"), ("intellectual", "property"))
-# Bare numerals, and roman numerals up to 39, so ordinary words such as "mix"
-# or "civil" are not read as numbers.
 _NUMERAL = re.compile(r"\d+|(?=[ivx])x{0,3}(?:ix|iv|v?i{0,3})")
 
 
@@ -49,12 +45,13 @@ def _structure_only(words: list[str]) -> bool:
 
 
 def name_key(name: str | None) -> str:
-    """A name for comparison: case-folded, HTML entities decoded, punctuation
+    """A name for comparison: case-folded, accents removed, HTML entities decoded, punctuation
     removed, whitespace collapsed, trailing legal designators dropped. The
     last remaining word is never dropped."""
     if not name:
         return ""
-    text = html.unescape(str(name)).casefold()
+    text = unicodedata.normalize("NFKD", html.unescape(str(name)))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).casefold()
     text = re.sub(r"[.'’]", "", text)
     words = re.sub(r"[^\w\s]|_", " ", text).split()
     while len(words) > 1 and words[-1] in _DESIGNATORS:

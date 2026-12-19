@@ -181,6 +181,16 @@ runs and new workspaces stay on Free.
   the trial's own 500 credits apart from it. A retry from any page or locale reuses the account's open trial
   Checkout (Stripe expires an open one after 24 h), so a second tab or a
   retry after a cancel never opens a second subscription.
+- The card must pass its CVC check. Stripe Radar screens the Checkout's
+  card save (SetupIntent): Stripe Dashboard → Settings → Radar → "Use Radar
+  on payment methods saved for future use", on in live and test since
+  2026-12-18. Radar's enabled rule "CVC verification fails" then refuses such
+  a card in Checkout ("Your card's security code is incorrect."), and the
+  person enters another card in the same Checkout. Before, the card started
+  the trial and Radar blocked its first charge (`incorrect_cvc`,
+  `requested_block_on_incorrect_cvc`): 5 of 47 running trials held such a
+  card on 2026-12-18. Stripe bills Radar per SetupIntent attempt. A card
+  saved before the switch is not checked again.
 - Left without a card (2026-12-17): each time the trial Checkout opens,
   `startSignupTrial` writes `last_checkout_at` on the account's row in
   `kortix.signup_trial_reminders`. The leader job `signup-trial-reminders`
@@ -193,6 +203,9 @@ runs and new workspaces stay on Free.
   `subscription_activated`. The email's button opens
   `/workspaces/<id>?signup_trial_resume=<account>&trial_reminder=<step>`,
   which goes straight back to the Checkout (`SignupTrialReturnWatcher`).
+  The email comes from the usual sender, and replies go to hey@kortix.ai
+  (`REMINDER_REPLY_TO`, decision 2026-12-18). The default workspace name
+  "My workspace" reads "Your workspace" in it.
   There is no reminder before the first charge (decision 2026-12-17).
 - While it trials (`status: trialing`, the marker set): the plan is
   `credits` (managed models), and the activation grant is the trial's own

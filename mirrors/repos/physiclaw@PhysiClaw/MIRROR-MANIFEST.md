@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `physiclaw/PhysiClaw` — 26 default patterns, 2 followed patterns, 21 file(s) materialized.
+Mirror of `physiclaw/PhysiClaw` — 26 default patterns, 2 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `physiclaw/PhysiClaw` — 26 default patterns, 2 followed patterns, 21
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 21 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,23 +64,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`docs/README.md`](docs/README.md) |
 | 3 | ✓ | [`firmware/README.md`](firmware/README.md) |
 | 4 | ✓ | [`hardware/AGENTS.md`](hardware/AGENTS.md) |
-| 5 | ✓ | [`hardware/documents/README.md`](hardware/documents/README.md) |
-| 6 | ✓ | [`hardware/README.md`](hardware/README.md) |
-| 7 | ✓ | [`pcb/README.md`](pcb/README.md) |
-| 8 | ✓ | [`playbooks/channel/README.md`](playbooks/channel/README.md) |
-| 9 | ✓ | [`playbooks/channel/wechat/README.md`](playbooks/channel/wechat/README.md) |
-| 10 | ✓ | [`playbooks/README.md`](playbooks/README.md) |
-| 11 | ✓ | [`playbooks/taobao/buy-together/README.md`](playbooks/taobao/buy-together/README.md) |
-| 12 | ✓ | [`playbooks/taobao/buy/README.md`](playbooks/taobao/buy/README.md) |
-| 13 | ✓ | [`playbooks/taobao/hema-buy/README.md`](playbooks/taobao/hema-buy/README.md) |
-| 14 | ✓ | [`playbooks/taobao/README.md`](playbooks/taobao/README.md) |
-| 15 | ✓ | [`playbooks/taobao/shangou-buy/README.md`](playbooks/taobao/shangou-buy/README.md) |
-| 16 | ✓ | [`playbooks/taobao/tmall-buy/README.md`](playbooks/taobao/tmall-buy/README.md) |
-| 17 | ✓ | [`skills/jd/SKILL.md`](skills/jd/SKILL.md) |
-| 18 | ✓ | [`skills/taobao/SKILL.md`](skills/taobao/SKILL.md) |
-| 19 | ✓ | [`tests/studio/README.md`](tests/studio/README.md) |
-| 20 | → | [`README.md`](README.md) |
-| 21 | → | [`RELEASING.md`](RELEASING.md) |
+| 5 | ✓ | [`hardware/blender/README.md`](hardware/blender/README.md) |
+| 6 | ✓ | [`hardware/documents/README.md`](hardware/documents/README.md) |
+| 7 | ✓ | [`hardware/README.md`](hardware/README.md) |
+| 8 | ✓ | [`pcb/README.md`](pcb/README.md) |
+| 9 | ✓ | [`playbooks/channel/README.md`](playbooks/channel/README.md) |
+| 10 | ✓ | [`playbooks/channel/wechat/README.md`](playbooks/channel/wechat/README.md) |
+| 11 | ✓ | [`playbooks/README.md`](playbooks/README.md) |
+| 12 | ✓ | [`playbooks/taobao/buy-together/README.md`](playbooks/taobao/buy-together/README.md) |
+| 13 | ✓ | [`playbooks/taobao/buy/README.md`](playbooks/taobao/buy/README.md) |
+| 14 | ✓ | [`playbooks/taobao/hema-buy/README.md`](playbooks/taobao/hema-buy/README.md) |
+| 15 | ✓ | [`playbooks/taobao/README.md`](playbooks/taobao/README.md) |
+| 16 | ✓ | [`playbooks/taobao/shangou-buy/README.md`](playbooks/taobao/shangou-buy/README.md) |
+| 17 | ✓ | [`playbooks/taobao/tmall-buy/README.md`](playbooks/taobao/tmall-buy/README.md) |
+| 18 | ✓ | [`skills/jd/SKILL.md`](skills/jd/SKILL.md) |
+| 19 | ✓ | [`skills/taobao/SKILL.md`](skills/taobao/SKILL.md) |
+| 20 | ✓ | [`tests/studio/README.md`](tests/studio/README.md) |
+| 21 | → | [`README.md`](README.md) |
+| 22 | → | [`RELEASING.md`](RELEASING.md) |
 
 ---
 

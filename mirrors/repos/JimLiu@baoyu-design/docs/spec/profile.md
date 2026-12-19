@@ -308,20 +308,19 @@ background `wait`.
 `kimi` (Kimi Work) has no `open`: `Artifact {action: "open"}` gives Kimi Work's agent the page's link, which it can
 open in Kimi Work's built-in browser. Its `sessionEnv`, `KIMI_CODE_SESSION_ID`, is set in the agent's own shell
 commands. Kimi Work gives MCP servers no session variable, so the session reaches the daemon through the hooks
-(`session_id`, with the chat's folder as `cwd`), and the bridge's calls go to the Kimi Work session registered most
-recently ([the Kimi Work plugin](../../plugins/kimi/README.md#send-to-agent)).
+(`session_id`, with the chat's folder as `cwd`), and the daemon uses a recent session only when
+just one matches ([the Kimi Work plugin](../../plugins/kimi/README.md#send-to-agent)).
 
 `minimax` (MiniMax Code) has no `sessionEnv` or `markers`: MiniMax Code gives neither its MCP server nor its agent's
 shell commands a session variable. It starts the plugin's MCP server once for all its sessions, in the home folder, so
 the server's command runs `open-artifacts mcp --harness minimax --no-workspace`: the bridge names no workspace, the hooks
-register each session (`session_id`, with the session's folder as `cwd`), and the bridge's calls go to the MiniMax Code
-session registered most recently and into its folder ([the MiniMax Code plugin](../../plugins/minimax/README.md#send-to-agent)).
+register each session (`session_id`, with the session's folder as `cwd`), and the daemon uses a session's folder
+when it can identify the session. Otherwise new artifacts have no owner and default to the Open Artifacts folder ([the MiniMax Code plugin](../../plugins/minimax/README.md#send-to-agent)).
 
 `orca` (the MCP server added in Orca's settings for agents that have no Open Artifacts plugin of their own; see the [Orca plugin](../../plugins/orca/README.md)) has no
 `sessionEnv`: Orca sets `ORCA_PANE_KEY` in every terminal, the person's own commands included, so as a `sessionEnv` it would mark them as
 an agent's. Its MCP command names it instead, with `open-artifacts mcp --session-env ORCA_PANE_KEY`.
 
 `workbuddy` has no `open`: WorkBuddy's agent shows the page from its link in WorkBuddy's own preview panel. WorkBuddy
-gives MCP servers no session variable, so its `CODEBUDDY_SESSION_ID` reaches the daemon through the hooks, and since
-every WorkBuddy task runs in the one app process, the bridge's calls go to the WorkBuddy session registered most
-recently ([the WorkBuddy plugin](../../plugins/workbuddy/README.md#send-to-agent)).
+gives MCP servers no session variable, so its `CODEBUDDY_SESSION_ID` reaches the daemon through the hooks. All
+tasks share an app process. A new artifact stays unowned if several recent tasks match ([the WorkBuddy plugin](../../plugins/workbuddy/README.md#send-to-agent)).

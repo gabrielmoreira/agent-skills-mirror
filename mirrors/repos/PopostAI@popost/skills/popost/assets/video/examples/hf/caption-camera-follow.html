@@ -1,0 +1,537 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/caption-camera-follow, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its composition taken out of the <template> that holds it for a host and put into a root composition of its size, as HyperFrames mounts it; the root composition given the size of its data-width and data-height, as the HyperFrames runtime gives it; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Camera Follow Captions - Demo</title>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "One sentence written across a world far larger than the frame. Each word is sized against everything already written, so the block grows geometrically and the camera pulls back at a steady rate to keep landing the new word at the same size. Old words stay lit and simply become small.",
+ "class": "caption",
+ "tags": [
+  "captions",
+  "caption-style",
+  "camera",
+  "typography",
+  "motion-primitive",
+  "portrait"
+ ],
+ "seconds": 9,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "gold",
+   "options": [
+    "gold",
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Colour of the highlighted words. gold is the original."
+  },
+  {
+   "name": "framing",
+   "type": "choice",
+   "default": "standard",
+   "options": [
+    "tight",
+    "standard",
+    "wide"
+   ],
+   "what": "Air the camera leaves around the written block, so the words land larger or smaller in frame."
+  },
+  {
+   "name": "smear",
+   "type": "choice",
+   "default": "standard",
+   "options": [
+    "off",
+    "subtle",
+    "standard",
+    "heavy"
+   ],
+   "what": "Scales the radial motion blur each camera move carries, from none to a heavy streak."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"accent":"gold","framing":"standard","smear":"standard"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.52,"cue":"whoosh","gain":0.5},{"at":1.04,"cue":"whoosh","gain":0.5},{"at":1.56,"cue":"whoosh","gain":0.5},{"at":2.6,"cue":"whoosh","gain":0.5},{"at":3.12,"cue":"whoosh","gain":0.5},{"at":3.64,"cue":"whoosh","gain":0.5},{"at":5.2,"cue":"whoosh","gain":0.5},{"at":5.72,"cue":"whoosh","gain":0.5},{"at":6.24,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div data-composition-id="popost-host" data-start="0" data-duration="9" data-width="1920" data-height="1080" style="width: 1920px; height: 1080px;">
+      <div
+        id="root"
+        class="clip cf-root"
+        data-composition-id="caption-camera-follow"
+        data-duration="9"
+        data-fps="30"
+       style="width: 100%; height: 100%;">
+        <style>
+          .cf-root {
+            --accent: #ffd84d;
+            --ink: #ffffff;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: #0b0b0d;
+            pointer-events: none;
+          }
+          #cf-stage {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+          }
+          #cf-world {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 0;
+            --amt: 0px;
+          }
+          .cf-word {
+            position: absolute;
+            white-space: nowrap;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.005em;
+            line-height: 0.78;
+            color: var(--ink);
+            opacity: 0;
+            --k: 0;
+            filter: blur(calc(var(--k) * var(--amt)));
+          }
+          .cf-word.is-accent {
+            color: var(--accent);
+          }
+          #cf-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+              ellipse at 50% 50%,
+              rgba(0, 0, 0, 0) 42%,
+              rgba(0, 0, 0, 0.55) 100%
+            );
+          }
+        </style>
+
+        <div id="cf-stage">
+          <div id="cf-world"></div>
+        </div>
+        <div id="cf-vignette"></div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>
+          (function () {
+            gsap.defaults({ immediateRender: false });
+
+            /* Cubic bezier solver. Newton first, bisection as the fallback, so it is
+               exact and deterministic for every input. */
+            function bezier(x1, y1, x2, y2) {
+              function curve(t, a1, a2) {
+                var A = 1 - 3 * a2 + 3 * a1;
+                var B = 3 * a2 - 6 * a1;
+                var C = 3 * a1;
+                return ((A * t + B) * t + C) * t;
+              }
+              function slope(t, a1, a2) {
+                var A = 1 - 3 * a2 + 3 * a1;
+                var B = 3 * a2 - 6 * a1;
+                var C = 3 * a1;
+                return (3 * A * t + 2 * B) * t + C;
+              }
+              return function (p) {
+                if (p <= 0) return 0;
+                if (p >= 1) return 1;
+                var t = p;
+                for (var i = 0; i < 8; i++) {
+                  var d = slope(t, x1, x2);
+                  if (Math.abs(d) < 1e-6) break;
+                  var e = curve(t, x1, x2) - p;
+                  if (Math.abs(e) < 1e-7) return curve(t, y1, y2);
+                  t -= e / d;
+                }
+                var lo = 0;
+                var hi = 1;
+                t = p;
+                for (var j = 0; j < 24; j++) {
+                  var x = curve(t, x1, x2);
+                  if (Math.abs(x - p) < 1e-7) break;
+                  if (x > p) hi = t;
+                  else lo = t;
+                  t = (lo + hi) / 2;
+                }
+                return curve(t, y1, y2);
+              };
+            }
+
+            /* Leaves the mark fast, spends most of its time arriving. */
+            var EASE_STEP = bezier(0.31, 0, 0.11, 1);
+            /* The closing pull back: slower to leave, glides a long way out. */
+            var EASE_WIDE = bezier(0.42, 0, 0.14, 1);
+            /* Word ink coming up. */
+            var EASE_INK = bezier(0.2, 0.7, 0.3, 1);
+            /* Blur rising into the move and wiped off out of it. */
+            var EASE_BLUR_UP = bezier(0.2, 0.8, 0.4, 1);
+            var EASE_BLUR_DOWN = bezier(0.5, 0, 0.2, 1);
+
+            var DUR = 9;
+            var STEP = 0.52;
+            var MOVE = 0.4;
+
+            var WORDS = [
+              { text: "write" },
+              { text: "the" },
+              { text: "html", accent: true },
+              { text: "and" },
+              { text: "the" },
+              { text: "video", accent: true },
+              { text: "renders" },
+              { text: "itself" },
+              { text: "no" },
+              { text: "timeline" },
+              { text: "no" },
+              { text: "keyframes", accent: true },
+              { text: "just" },
+              { text: "code", accent: true },
+            ];
+
+            var world = document.getElementById("cf-world");
+            var stage = document.getElementById("cf-stage");
+            /* The runtime strips the root id on clone, so reach the root through a
+               descendant instead of getElementById. */
+            var root = stage.parentElement;
+            var FRAME_W = root.clientWidth || 1080;
+            var FRAME_H = root.clientHeight || 1920;
+
+            /* Base size is picked so the opening shot sits near 1:1. Everything after it
+               is a pull back, so the world is only ever scaled down and type stays crisp. */
+            var BASE = Math.max(FRAME_W, FRAME_H) * 0.16;
+            /* Each new word is this fraction of the current box height. */
+            var RATIO = 0.72;
+            var MARGIN = 1.36;
+
+            var ruler = document.createElement("div");
+            ruler.style.cssText =
+              "position:absolute;left:-99999px;top:0;white-space:nowrap;visibility:hidden;" +
+              'font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;' +
+              "text-transform:uppercase;letter-spacing:0.005em;line-height:0.78";
+            world.appendChild(ruler);
+
+            var box = null;
+            WORDS.forEach(function (wd, i) {
+              var fs = i === 0 ? BASE : (box.y1 - box.y0) * RATIO;
+              ruler.style.fontSize = fs + "px";
+              ruler.textContent = wd.text;
+              var w = ruler.getBoundingClientRect().width;
+              var h = fs * 0.78;
+              var gap = fs * 0.07;
+
+              var x, y;
+              if (i === 0) {
+                x = 0;
+                y = 0;
+              } else if ((box.x1 - box.x0) / (box.y1 - box.y0) < FRAME_W / FRAME_H) {
+                /* block is narrower than the frame, so grow sideways: to the right of
+                   everything, sitting on the same baseline */
+                x = box.x1 + gap;
+                y = box.y1 - h;
+              } else {
+                /* block is already wide enough, so grow downward: onto a new line under
+                   everything, left edges aligned */
+                x = box.x0;
+                y = box.y1 + gap;
+              }
+
+              wd.fs = fs;
+              wd.x = x;
+              wd.y = y;
+
+              box = box
+                ? {
+                    x0: Math.min(box.x0, x),
+                    y0: Math.min(box.y0, y),
+                    x1: Math.max(box.x1, x + w),
+                    y1: Math.max(box.y1, y + h),
+                  }
+                : { x0: x, y0: y, x1: x + w, y1: y + h };
+              wd.box = { x0: box.x0, y0: box.y0, x1: box.x1, y1: box.y1 };
+            });
+            world.removeChild(ruler);
+
+            var FULL = box;
+
+            function poseFor(b, margin) {
+              var bw = (b.x1 - b.x0) * margin;
+              var bh = (b.y1 - b.y0) * margin;
+              var s = Math.min(FRAME_W / bw, FRAME_H / bh);
+              return {
+                x: FRAME_W / 2 - (s * (b.x0 + b.x1)) / 2,
+                y: FRAME_H / 2 - (s * (b.y0 + b.y1)) / 2,
+                scale: s,
+              };
+            }
+
+            var els = WORDS.map(function (wd) {
+              var el = document.createElement("div");
+              el.className = "cf-word" + (wd.accent ? " is-accent" : "");
+              el.textContent = wd.text;
+              el.style.left = wd.x + "px";
+              el.style.top = wd.y + "px";
+              el.style.fontSize = wd.fs + "px";
+              world.appendChild(el);
+              return el;
+            });
+
+            /* Re-derive every framing box from what the browser actually laid out, so
+               the camera is fitted to real ink and never to arithmetic that drifted. */
+            var run = null;
+            els.forEach(function (el, i) {
+              var r = {
+                x0: el.offsetLeft,
+                y0: el.offsetTop,
+                x1: el.offsetLeft + el.offsetWidth,
+                y1: el.offsetTop + el.offsetHeight,
+              };
+              run = run
+                ? {
+                    x0: Math.min(run.x0, r.x0),
+                    y0: Math.min(run.y0, r.y0),
+                    x1: Math.max(run.x1, r.x1),
+                    y1: Math.max(run.y1, r.y1),
+                  }
+                : r;
+              WORDS[i].box = { x0: run.x0, y0: run.y0, x1: run.x1, y1: run.y1 };
+            });
+            FULL = run;
+
+            /* Rest state is pinned outside the timeline. */
+            var first = poseFor(WORDS[0].box, MARGIN);
+            gsap.set(world, {
+              transformOrigin: "0 0",
+              x: first.x,
+              y: first.y,
+              scale: first.scale,
+            });
+            gsap.set(els, { opacity: 0, "--k": 0 });
+            gsap.set(world, { "--amt": "0px" });
+            /* The first word is already on the page when the shot opens, so frame zero
+               is never empty. */
+            gsap.set(els[0], { opacity: 1 });
+
+            var tl = gsap.timeline({ paused: true });
+            /* Peak smear at the rim of the frame, in screen pixels. */
+            var BLUR = FRAME_W * 0.026;
+            var HALF_DIAG = Math.sqrt(FRAME_W * FRAME_W + FRAME_H * FRAME_H) / 2;
+
+            /* Radial blur, the way a real zoom smears: a point far from the centre of
+               the move sweeps across more of the frame than one sitting on it, so it
+               streaks more. Each word gets its own share, --k, of one shared amount,
+               --amt, which is the only thing that animates. The share is fixed for the
+               length of a move and set with the camera, so this stays one tween per
+               move rather than one per word per move. --amt is authored in world units,
+               because a filter on a scaled child is applied before the scale, so the
+               screen blur has to be divided back out by the camera scale. */
+            function smear(centre, scale, count, at, up, down, peak) {
+              for (var j = 0; j < count; j++) {
+                var el = els[j];
+                var cx = el.offsetLeft + el.offsetWidth / 2;
+                var cy = el.offsetTop + el.offsetHeight / 2;
+                var d =
+                  (scale *
+                    Math.sqrt(
+                      (cx - centre.x) * (cx - centre.x) + (cy - centre.y) * (cy - centre.y),
+                    )) /
+                  HALF_DIAG;
+                tl.set(el, { "--k": (0.2 + 1.15 * Math.min(1, d)).toFixed(3) }, at);
+              }
+              var amt = peak / scale;
+              tl.fromTo(
+                world,
+                { "--amt": "0px" },
+                { "--amt": amt + "px", duration: up, ease: EASE_BLUR_UP },
+                at,
+              );
+              tl.to(world, { "--amt": "0px", duration: down, ease: EASE_BLUR_DOWN }, at + up);
+            }
+
+            WORDS.forEach(function (wd, i) {
+              var t = i * STEP;
+              if (i === 0) return;
+
+              tl.fromTo(els[i], { opacity: 0 }, { opacity: 1, duration: 0.16, ease: EASE_INK }, t);
+
+              var p = poseFor(wd.box, MARGIN);
+              tl.to(world, { x: p.x, y: p.y, scale: p.scale, duration: MOVE, ease: EASE_STEP }, t);
+
+              smear(
+                { x: (wd.box.x0 + wd.box.x1) / 2, y: (wd.box.y0 + wd.box.y1) / 2 },
+                p.scale,
+                i + 1,
+                t,
+                MOVE * 0.24,
+                MOVE * 0.44,
+                BLUR,
+              );
+            });
+
+            /* The resolve: the same pull back, carried all the way out. */
+            var wide = poseFor(FULL, 1.2);
+            var wideAt = (WORDS.length - 1) * STEP + 0.62;
+            tl.to(
+              world,
+              {
+                x: wide.x,
+                y: wide.y,
+                scale: wide.scale,
+                duration: 0.94,
+                ease: EASE_WIDE,
+              },
+              wideAt,
+            );
+            smear(
+              { x: (FULL.x0 + FULL.x1) / 2, y: (FULL.y0 + FULL.y1) / 2 },
+              wide.scale,
+              els.length,
+              wideAt,
+              0.3,
+              0.58,
+              BLUR * 0.8,
+            );
+
+            tl.set({}, {}, DUR);
+            tl.seek(0);
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines["caption-camera-follow"] = tl;
+          })();
+        </script>
+      </div>
+    </div>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

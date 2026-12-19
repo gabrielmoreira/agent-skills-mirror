@@ -67,6 +67,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Format profiling spans (ms):** `formatDuration()` in `src/shared/performance-metrics.ts` (NOT formatters.ts - common mistake).
 - **Format relative time:** `formatRelativeTime()` in `src/shared/formatters.ts`
 - **Format a calendar day:** `formatCalendarDay()` in `src/shared/formatters.ts` renders a `YYYY-MM-DD` string as `"Jul 10, 2026"`.
+- **How long the app has been up:** `describeAppUptime()` in `src/shared/appUptime.ts`, over main's `getAppStartedAt()` (renderer: `useAppStartedAt()`).
 - **Local calendar day keys:** `toLocalYmd()`, `parseLocalYmd()`, `addLocalDays()`, `startOfLocalDay()` in `src/shared/localDay.ts`.
 - **Where a dashboard time range starts:** `getTimeRangeStart()` in `src/shared/statsTimeRange.ts` (re-exported from `src/main/stats/utils.ts`).
 - **Format an hour of day:** `formatHourOfDay()` in `src/shared/formatters.ts` (`13` -> `"1 PM"`).
@@ -146,6 +147,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Deferred main-process store persistence:** `deferStoreWrites()`, `flushPendingSessionWrites()` in `src/main/stores/deferred-writes.ts` / `src/main/stores/instances.ts`
 - **Recovering from a store file that is not JSON:** `createStoreDeserializer()`, `corruptStorePath()` in `src/main/stores/corrupt-store-recovery.ts`.
 - **Writing a Claude session's origin record:** `setClaudeSessionOrigin()`, `mergeClaudeSessionOrigin()` in `src/main/storage/claude-session-origins.ts`
+- **Starring or unstarring a session from the renderer:** `persistSessionStarred(ref, starred)`, `persistTabStarred()` in `src/renderer/utils/starredSessions.ts`.
 - **Toast notifications:** `notifyToast({ color, title, message, dismissible? })` in `src/renderer/stores/notificationStore.ts`.
 - **Whether in-app toasts are on:** `areToastsEnabled()`, `TOAST_DURATION_OFF`, `resolveEnabledToastDuration()` in `src/shared/toastDuration.ts`.
 - **What a toast click does:** `ToastClickAction` + `parseToastClickAction()` in `src/shared/toastClickAction.ts`, dispatched by `dispatchToastClickAction()` in `src/renderer/services/toastClickActions.ts`.
@@ -274,6 +276,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Paginating a list already in memory:** `usePagination(items, pageSize, resetKey)` in `src/renderer/hooks/ui/usePagination.ts`, pure helpers in `src/renderer/utils/pagination.ts`, UI in `<Pager>` (`src/renderer/components/ui/Pager.tsx`).
 - **Keeping a scrolling strip's active item on screen:** `useRevealActiveItem(activeKey, { align? })` + `revealActiveProps(isActive)` in `src/renderer/hooks/ui/useRevealActiveItem.ts` (scrolls the container only, never `scrollIntoView`; re-reveals on resize)
 - **Showing that a scrolling strip has more past its edge:** `<ScrollPositionRail>` + `computeScrollRail()` in `src/renderer/components/ui/ScrollPositionRail.tsx` (rendered INSIDE the scroller as its last child), over `useScrollMeasure(ref, measure, resetKey?)` in `src/renderer/hooks/ui/useScrollMeasure.ts` (re-measures on scroll, resize, and content change).
+- **Find hits on the scrollbar (every find bar and highlighting filter):** `<SearchScrollMarkers>` in `src/renderer/components/ui/SearchScrollMarkers.tsx` (rendered as a SIBLING of the scroller), fed by `rectScrollFractions()`, `offsetLineFractions()`, `editorScrollFractions()`, `markScrollFractions()` in `src/renderer/utils/searchScrollMarkers.ts`; filters use `useFilterScrollMarkers()`, xterm uses `buildTerminalSearchDecorations()`, the browser tab `buildGuestFindPositionsScript()`.
 - **Following streaming output in a capped box:** `useStickToBottom(contentKey)` in `src/renderer/hooks/ui/useStickToBottom.ts`.
 - **Restoring an AI tab's scroll position:** the `initialScrollTop` + `initialIsAtBottom` pair, consumed by `useTerminalOutputScroll()` in `src/renderer/components/TerminalOutput/hooks/useTerminalOutputScroll.ts`.
 - **Reaching an off-screen item while dragging:** `useDragAutoScroll(ref, { active, startInset?, endInset? })` in `src/renderer/hooks/ui/useDragAutoScroll.ts`.

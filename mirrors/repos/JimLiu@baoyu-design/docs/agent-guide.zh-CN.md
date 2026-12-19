@@ -25,7 +25,7 @@
 
 | 工具 | 支持的动作（action） | 用途 |
 | --- | --- | --- |
-| `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 发现类型和已有作品、创建/更新项目文件、调用类型专属动作（`check`、`upload`、`context`、`snapshot`、`read`、`update`、`export`、`import`、`asking` 等）、打开页面或面板、用复制链接在本机复制一份分享到网上的作品，或用链接复制一份 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`）。 |
+| `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 发现类型和已有作品、创建/更新项目文件、调用类型专属动作（`check`、`upload`、`context`、`snapshot`、`capture`、`read`、`update`、`export`、`import`、`asking` 等；page 的 `capture` 在本机把一张网页镜像到它的文件夹）、打开页面或面板、用复制链接在本机复制一份分享到网上的作品，或用链接复制一份 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`）。 |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 读写 `db` 文档库类型（`whiteboard`、`data`、`motion`）的 JSON 文档，支持原子批处理。 |
 | `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 读取评论线程、以 Agent 身份回复、标记已解决/重新打开，或阻塞等待页面发来的评论。 |
 | `ShowArtifact` | `{url?}` | 仅在声明支持 MCP Apps（`io.modelcontextprotocol/ui`）的应用中可用。传入作品的 `url` 在对话里展示作品，省略 `url` 则展示 Open Artifacts 作品库。 |
@@ -100,16 +100,17 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
    - **库文件夹**：只在用户或你的提示词给了库文件夹 id 时，才加 `library_folder: "fld_…"`（见下面的安全规则）。在站点上新建时省略它，会使用本人已保存的默认文件夹并继承共享权限。本人明确要求将新作品放在站点顶层时，用 `library_folder: "top"`。
    - **文件夹放在哪**：不要传 `folder`。daemon 会选好文件夹并按标题起名：`<workspace>/artifacts/<slug>` 或 `~/OpenArtifacts/<项目>/<slug>`，取决于所在的应用和用户的[设置](settings.zh-CN.md)。用户要求放在项目里时传 `location: "workspace"`，要放进他们的 Open Artifacts 文件夹时传 `location: "home"`，只有用户给出确切路径时才传 `folder`。
    - **`root` 在你的工作文件夹之外**：返回结果的 `notes` 会说明。告诉用户文件夹在哪；如果你的应用不让你往那里写，用 `Artifact {action: "publish", url, files}` 发送文件，不要用自己的文件工具。
+   - 如果 `notes` 提示无法确定会话，请使用返回的 `root`，并告诉用户文件放在哪里。多个会话共用 MCP 进程时，评论会等到有会话接手后再送达。用户可以在 Ask 面板里选择接手的会话。不要猜会话 ID，也不要为了接收评论而再建一份作品。
 4. **严格按类型说明写入内容**
    - **说明只写这个类型每个作品都要用到的部分。** 只有一部分作品用得上的内容（少用的元素、导入、类型自己的命令行、怎么改已有的作品）放在类型的 `reference/` 目录里，说明里写着哪个文件对应哪种工作。做到那一步再读，不要提前读：用文件工具从类型目录读（创建结果里有路径）；没有目录可读时（托管服务器）用 `Artifact {action: "read", type_url, path: "reference/<文件>"}`。这种读法只读 `reference/`。
    - **项目文件型（`slides`、`design`、`design-system`）**：用文件工具直接写入 `<root>/project/`（或调用 `Artifact publish`），图片/字体/媒体通过 `Artifact {action: "call", url, name: "upload", args: {file}}` 上传。
    - **实时文档库型（`whiteboard`、`data`、`motion`）**：通过 `ArtifactData`（`batch`、`set`、`update`、`str_replace`）写入。
    - **上传（除 `page` 外的所有类型；`page` 的文件直接放在 `index.html` 旁边）**：图片、字体、视频片段、数据文件都用 `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` 上传，一次一个文件；返回的 `/_blob/<id>` 写到内容里引用这个文件的地方。`publish` 只收 `files`：带 `file_path` 或 `asset` 而没有 `files` 的调用会返回 `invalid_argument`，`fix` 里写着该用的上传调用。
    - **结构化操作型（`sheets`、`docs`）**：通过 `Artifact {action: "call", url, name: "create" | "read" | "update" | "batch" | "import", args: ...}` 操作，绝不手改底层文件。
-   - **自由页面（`page`）**：写 `<root>/index.html`（一份完整的 HTML 文档，带 `<title>`）和它旁边要用的文件。用 `publish` 的 `capabilities` 参数声明页面可用的能力，创建时或之后都可以：`{"db": true}` 是从此以后的完整集合，`{}` 表示不声明（只剩 `artifact` 和 `permissions`），不传则保留当前声明。只有 page 接受 `capabilities`，其他类型会返回 `invalid_argument`。页面里用 `await window.openArtifacts.use("db")` 获取每个能力（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）。页面可以发布到运行页面的站点（Node 或 Cloudflare）（不运行页面的站点，也就是旧版站点或单域名站点，会拒绝发布，页面留在本机）；能力声明会跟着同步过去，所有者也可以在站点上修改。页面要请模型写文字，就声明 `sample`（要发图片就写 `{"sample": {"images": true}}`）；要调用用户的连接器，就声明每个连接器和它调用的每个工具（`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`；Agent 应用借出的服务器写成 `host:<名字>`）。用哪个模型来源、允不允许这个页面，由用户在对话框里决定；你发什么都替代不了这一步，所以页面要能处理调用以 `not_granted` 拒绝的情况（说明需要模型或这个连接器，并给一个再问一次的按钮）。所有选项、上限和错误码见 `page` 类型的 `reference/capabilities.md`。
+   - **自由页面（`page`）**：写 `<root>/index.html`（一份完整的 HTML 文档，带 `<title>`）和它旁边要用的文件。用 `publish` 的 `capabilities` 参数声明页面可用的能力，创建时或之后都可以：`{"db": true}` 是从此以后的完整集合，`{}` 表示不声明（只剩 `artifact` 和 `permissions`），不传则保留当前声明。只有 page 接受 `capabilities`，其他类型会返回 `invalid_argument`。页面里用 `await window.openArtifacts.use("db")` 获取每个能力（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）。页面可以发布到运行页面的站点（Node 或 Cloudflare）（不运行页面的站点，也就是旧版站点或单域名站点，会拒绝发布，页面留在本机）；能力声明会跟着同步过去，所有者也可以在站点上修改。页面要请模型写文字，就声明 `sample`（要发图片就写 `{"sample": {"images": true}}`）；要调用用户的连接器，就声明每个连接器和它调用的每个工具（`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`；Agent 应用借出的服务器写成 `host:<名字>`）。用哪个模型来源、允不允许这个页面，由用户在对话框里决定；你发什么都替代不了这一步，所以页面要能处理调用以 `not_granted` 拒绝的情况（说明需要模型或这个连接器，并给一个再问一次的按钮）。用户想在页面里显示自己的某件作品或它的一部分时，页面用不需要声明的 `embed` 嵌入它（`embed.render(element, {slug: 'art_…#part'})`，在这台电脑上，或在站点上嵌入该站点的作品）：不要照着重画，也不要自己写 `iframe`。所有选项、上限和错误码见 `page` 类型的 `reference/capabilities.md`。
 5. **校验**
    - 对支持校验的类型运行 `Artifact {action: "call", url, name: "check"}`，修复所有报错。
-   - 需要视觉检查且环境支持看图时，可调用 `Artifact {action: "call", url, name: "snapshot"}`（Motion 支持 `stills`）。自由页面和所有页面型类型可以带 `args: {width, height, scheme}`（`scheme` 为 `light` 或 `dark`），它们的截图只读。
+   - 需要视觉检查且环境支持看图时，可调用 `Artifact {action: "call", url, name: "snapshot"}`（Motion 支持 `stills`）。自由页面和所有页面型类型可以带 `args: {width, height, scheme, clicks}`（`scheme` 为 `light` 或 `dark`；`clicks` 是最多 10 个取自回答里 `clickable` 的选择器，依次点击，每点一次多拍一张），它们的截图只读，`problems` 里还会写出页面没加载出来的文件和 console 错误。保留版本历史的内置类型（Docs 和 Sheets 除外）可以带 `args: {width, height, at}`：带 `at`（`Artifact {action: "history", url}` 列出的版本号）时，截的是那一版留下的页面，不管之后改过什么。
 6. **向用户展示页面**
    - 在 Claude Desktop、Codex Desktop 和 GitHub Copilot 桌面应用里，若有 `ShowArtifact` 工具，创建或更新作品后**默认调用 `ShowArtifact {url}`** 展示只读卡片。在 OpenCode Desktop 中启用了预览时，调用 `open_artifacts_ShowArtifact {url}`。附上 `view_url` 供用户编辑和评论。
    - 若创建结果已返回 `open: "after_first_write"`，写入后宿主会自动打开页面。
@@ -121,6 +122,8 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
    - 用一两句话说明做了什么，并提醒用户可以直接在页面编辑、留评论并点 **Send to agent**。无论页面是否已自动打开，最终回复中都应附上 `view_url` 链接，方便用户随时打开或回到页面。
 
 ## 4. 修改已有作品与防止覆盖
+
+本地编辑器打开时，服务会定期检查项目目录，补上文件监听遗漏的变化。外部修改可能需要几秒钟才会显示在页面上。
 
 用户在多轮对话之间可能会直接在页面里手动编辑。修改已有作品时务必遵守：
 
@@ -159,6 +162,8 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
 在评论框里（新评论、回复或编辑时）可以输入 `@` 点名房间里的人；有会话在等这份作品时也可以点名 agent。点名 agent 的评论会像 **Send to agent** 一样发给你，被点名的人记在消息的 `to` 里。在 Docs 的已有线程里，只要提交时勾选 **Send to agent**，用户直接写下的追问也会发给你。评论可以编辑，每种类型的 All comments 面板里都有 **Add comment** 输入框。
 
 用户把空作品交给你时，消息里会在用户需求后附上接管说明。Ask 历史记录只显示用户写的需求，回复时直接回应这些内容。
+
+评论图钉上的 `#12` 是讨论编号，`+2` 表示另有两位参与者。空心圆表示请求正在排队，实心圆表示智能体已收到。
 
 评论缩略图会加粗细标记，让它们在小图中仍然可见。大图和保存的标记坐标保留原来的线宽。
 
@@ -267,6 +272,7 @@ PNG，或者重画；数据看板按它的数据来源重做成一个 `data` 作
   - 用户在主页新建或从文件夹添加的作品不属于任何会话（`owner` 为空），直到有会话 adopt 它、通过工具写它（文件、数据行、会写入的类型动作；只读不算），或者用户在它的页面上把它交给某个会话（在 Ask 面板里，或者在空作品自己的页面上，那里还会写明要做什么：此刻在线的会话，让能新开会话的应用为它新开一个，或者一个最近用过的会话：它的应用会用一条消息唤醒它，说用户把这份作品交给了它）。用户也可以在那里把一份已有会话拥有的作品转给别的会话或新会话；被转走的那个会话不会再收到这份作品页面发来的消息。消息说这是用户新建的、用户选了你或者把它交给了你时，先调 `Artifact {action: "adopt", url}` 取类型说明，刚调过就不用。从空白开始的作品（在主页新建时，或在 Shell 里点「从空白开始」，后者不改变归属）已经有该类型的初始文件，可能还有用户自己写的内容：改之前先读，在原有内容上修改，不要整体替换。接管消息给的 url 调 `adopt` 返回 `not_found` 时，说明这条消息来自另一个 home 上的 Open Artifacts 应用（比如开发版 Desktop 自己的 home，或另一个 `OPEN_ARTIFACTS_HOME`）：不要改为按文件夹 adopt，那个应用的页面看不到你写的内容；请告诉用户从你这个 home 上的应用发消息，或者把你连到那个应用的 home。
   - 模型来源和许可由用户决定：哪个模型替页面回答、哪些页面可以用模型或连接器、限额是多少，都在用户的对话框、页面的 **AI 模型**面板和首页的**设置**（**模型**、**权限与限额**）里定，不由你定。不要编辑 `models.json`、`grants.json` 或 `connectors.json`；改它们的接口会拒绝来自你会话内部的请求。见[设置](settings.zh-CN.md#模型允许和连接器)。
   - 库文件夹是用户整理作品库的方式，不是磁盘上的位置：把作品归到文件夹不会移动它的任何文件。`Artifact` 工具在这台电脑和站点上都能处理它们，但只在用户要求时才做（不要猜 id，也不要自作主张给作品归类；`library_folder` 不是 `folder`，后者是磁盘上的位置）：`Artifact {action: "list"}` 给出每个作品的 `library_folder`（`{ id, path }`，路径是这个人看到的样子）；`{action: "list", scope: "folders"}` 列出文件夹（`id`、`name`、`path`、`parent`、`shared`）；`{action: "move", url, library_folder: "fld_…" | "top", from?}` 把一件作品放进文件夹或移回最上层（带 `from` 时只在它现在就在那里时才移，否则返回 `moved_elsewhere` 并说明它现在在哪）；创建（带 `type_url` 的 `publish`）也接受 `library_folder`。文件夹不存在时以 `not_found` 拒绝，什么都不会建、不会移；带 `url` 的 `publish` 不接受 `library_folder`（请用 `move`）。在站点上只能移动这个人自己的作品，移进或移出分享给别人的文件夹（创建时放进这样的文件夹也一样）会以 `not_granted` 拒绝，因为这会改变谁能打开作品：把 `view_url` 给用户，请他在站点上用**移动到**。用户没要求就不要新建、移动、重命名、写简介或删除文件夹；在这台电脑上，用户要求时，用 `open-artifacts folder list | show | create | rename | describe | home | move | delete`（你的程序则用 Library API 的 `folders`、`folders.create`、`folders.update`、`folders.delete`、`folders.move` 和 `artifacts.create` 的 `folderId`），不要手动改 `folders.json`。你放进已分享到站点的文件夹的东西会在那里等着、不发送，等用户处理；你的移动从不预览，也从不发送任何东西。分享文件夹、停止分享、从分享里排除东西和 `follow auto` 都是用户的事：`open-artifacts folder share`（`--status` 除外）和 `folder follow <id> auto` 在你的会话里会被拒绝，已分享的文件夹不能删除。见[作品库页面和文件夹](library.zh-CN.md)和 [Harness API](spec/harness-api.zh-CN.md#库文件夹)。
+  - 默认设计系统是为新的设计和幻灯片选好的设计系统：作品库文件夹选的（里面的文件夹继承），否则是本人自己的，否则（在站点上）是站点的（见[作品库页面](library.zh-CN.md#默认设计系统)）。`Artifact {action: "list", type: "design-system"}` 和 quickstart 的 `related` 把生效的那个排在最前，标上 `default`（`"folder"`、`"you"` 或 `"site"`）；两者都接受 `library_folder`，即新作品要放进的文件夹（不给时：这台电脑上是最上层，站点上是本人的默认文件夹）。`list {scope: "folders"}` 给有默认设计系统的文件夹带上 `design_system: {url, title, from}`（`from`：选它的文件夹）。设计和幻灯片类型的说明要求列一次设计系统，有标为默认的就直接用，不再问。默认由本人在作品库里选。
   - 设置同样由用户决定：`open-artifacts config set | unset`（作品放哪、Open Artifacts 文件夹、端口）在 agent 会话里会被拒绝，也不要替用户去编辑任何一份设置文件。`open-artifacts config` 和 `config get <key>` 只读取，在哪都能用。见[设置](settings.zh-CN.md)。
   - 0.23 之前（Open Artifacts 还叫「Open Artifact」时）的名字仍然有效，原样留着：`~/.agents/open-artifact`（daemon 会自己搬它的 home）、`~/OpenArtifact`、项目里的 `.agents/open-artifact/settings.json`、`OPEN_ARTIFACT_*` 环境变量。不要自己把它们改名、搬走或复制成新名字。见 [0.23 之前的名字](settings.zh-CN.md#023-之前的名字)。
   - 停用或启用类型（`open-artifacts types enable | disable`）、信任项目里的类型（`types trust | untrust`），以及安装、更新、卸载类型（`types install | update | uninstall`）由用户决定：在 agent 会话里运行这些命令会被拒绝。请用户在自己的终端或首页的**设置 → 类型**里操作。重启 daemon（`open-artifacts daemon restart`）也一样，重启后每个已连接的应用和打开的页面都要重新连接。

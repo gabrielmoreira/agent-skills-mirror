@@ -76,7 +76,7 @@ Kimi Work 没有插件设置，所以插件没有 `remote` 设置项。不管 Ki
 
 hook 按 `kimi` hook 方言回答：`SessionStart` 和 `UserPromptSubmit` 用 `hookSpecificOutput.additionalContext`，和 Claude Code 一样；`Stop` 返回 `hookSpecificOutput.permissionDecision: "deny"`，消息放在 `permissionDecisionReason` 里（Kimi Work 不认 `decision: "block"`），Kimi Work 把它作为一条消息发给 agent，这一轮就接着做。Kimi Work 一轮只续一次：续出来的那一轮再跑 `Stop` 时（输入里是 `stop_hook_active: true`），它的回答会被忽略，所以那次 `Stop` 不取消息，消息留到你的下一条消息。agent 最后的回复在 `Stop` 输入的 `response_text` 里。
 
-hook 拿得到会话（`session_id`）和它的文件夹（`cwd`），并把会话和文件夹一起登记。agent 自己运行的 shell 命令里有 `KIMI_CODE_SESSION_ID`（还有 `KIMI_CODE_WORKSPACE_ID`），所以它运行的命令归这个会话。Kimi Work 不给 MCP 服务器任何会话变量，所以 daemon 把工具调用对应到最近登记的那个 Kimi Work 会话。两个对话同时在干活时，作品可能记到另一个对话名下，评论也会送到那里。一次只让一个对话干活是可靠的。
+hook 拿得到会话（`session_id`）和它的文件夹（`cwd`），并把会话和文件夹一起登记。agent 自己运行的 shell 命令里有 `KIMI_CODE_SESSION_ID`（还有 `KIMI_CODE_WORKSPACE_ID`），所以它运行的命令归这个会话。Kimi Work 不给 MCP 服务器会话变量。只有进程或近期的 hook 能唯一确定会话时，daemon 才会把工具调用归给它。多个会话都匹配时，请查看返回的 `root` 确认文件位置。新作品暂时没有归属，评论会等到有会话接手后再送达。
 
 ## 向模型提问的页面
 

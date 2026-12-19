@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `qixing-jk/all-api-hub` — 26 default patterns, 12 followed patterns, 36 file(s) materialized.
+Mirror of `qixing-jk/all-api-hub` — 26 default patterns, 13 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `qixing-jk/all-api-hub` — 26 default patterns, 12 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 12 |
-| Files         | 36 |
+| Followed pats | 13 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `qixing-jk/all-api-hub` — 26 default patterns, 12 followed patterns,
 - `docs/agents/product.md`
 - `docs/agents/storage.md`
 - `docs/agents/i18n.md`
+- `docs/agents/dev-bridge.md`
 - `docs/development/setup.md`
 - `docs/development/testing.md`
 - `e2e/README.md`
@@ -96,16 +97,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | ✓ | [`docs/development/ci-and-releases.md`](docs/development/ci-and-releases.md) |
 | 25 | → | [`.husky/README.md`](.husky/README.md) |
 | 26 | → | [`CONTEXT.md`](CONTEXT.md) |
-| 27 | → | [`docs/agents/i18n.md`](docs/agents/i18n.md) |
-| 28 | → | [`docs/agents/product.md`](docs/agents/product.md) |
-| 29 | → | [`docs/agents/request-limits.md`](docs/agents/request-limits.md) |
-| 30 | → | [`docs/agents/site-integrations.md`](docs/agents/site-integrations.md) |
-| 31 | → | [`docs/agents/storage.md`](docs/agents/storage.md) |
-| 32 | → | [`docs/agents/task-acceptance.md`](docs/agents/task-acceptance.md) |
-| 33 | → | [`docs/development/setup.md`](docs/development/setup.md) |
-| 34 | → | [`docs/development/testing.md`](docs/development/testing.md) |
-| 35 | → | [`e2e/README.md`](e2e/README.md) |
-| 36 | → | [`REVIEW.md`](REVIEW.md) |
+| 27 | → | [`docs/agents/dev-bridge.md`](docs/agents/dev-bridge.md) |
+| 28 | → | [`docs/agents/i18n.md`](docs/agents/i18n.md) |
+| 29 | → | [`docs/agents/product.md`](docs/agents/product.md) |
+| 30 | → | [`docs/agents/request-limits.md`](docs/agents/request-limits.md) |
+| 31 | → | [`docs/agents/site-integrations.md`](docs/agents/site-integrations.md) |
+| 32 | → | [`docs/agents/storage.md`](docs/agents/storage.md) |
+| 33 | → | [`docs/agents/task-acceptance.md`](docs/agents/task-acceptance.md) |
+| 34 | → | [`docs/development/setup.md`](docs/development/setup.md) |
+| 35 | → | [`docs/development/testing.md`](docs/development/testing.md) |
+| 36 | → | [`e2e/README.md`](e2e/README.md) |
+| 37 | → | [`REVIEW.md`](REVIEW.md) |
 
 ---
 

@@ -1,0 +1,259 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/light-edge, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its WebGPU shader (LightEdge, written at run time by the shaders library, MIT) translated to WebGL2 (tools/video/hyperframes-shaders.json) and drawn from the scene's time; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      [data-composition-id="light-edge"] canvas[data-shader] {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        background: #000;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Purple and cyan light races around the edge of an orb on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+ "class": "background",
+ "tags": [
+  "webgpu",
+  "webgpu-shader",
+  "object",
+  "light",
+  "glow",
+  "neon",
+  "edge"
+ ],
+ "seconds": 2,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // A page that draws on the HyperFrames seek event gets it for every frame; what it waits for resolves before the frame is taken.
+        window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: seconds, waitUntil: function () {} } }));
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      data-composition-id="light-edge"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+     
+      data-no-timeline
+      style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000"
+    >
+      <canvas data-shader="LightEdge" width="1920" height="1080"></canvas>
+    </div>
+    <script type="application/json" id="popost-shader">{"vert":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nsmooth out vec2 _vs2fs_location0;\n\nvoid main() {\n    uint vertexIndex = uint(gl_VertexID);\n    fullScreenTriangle_Output _tmp_return = fullScreenTriangle_Output(vec4(vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0))[vertexIndex], 0.0, 1.0), vec2[3](vec2(0.0, 1.0), vec2(2.0, 1.0), vec2(0.0, -1.0))[vertexIndex]);\n    gl_Position = _tmp_return.pos;\n    _vs2fs_location0 = _tmp_return.uv;\n    return;\n}\n\n","frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nstruct padded {\n    float _opacity;\n    float _pad0_;\n    float _pad1_;\n    float _pad2_;\n};\nstruct struct_1_ {\n    vec2 center;\n    float scale;\n    float rotation;\n    vec4 colorA;\n    vec4 colorB;\n    vec4 colorsArray[8];\n    vec4 positionsArray[2];\n    vec3 convertedColorsArray[8];\n    float stopCount;\n    float colorSpace;\n    float thickness;\n    float softness;\n    float intensity;\n    float bloom;\n    float spots;\n    float spotSize;\n    float pulse;\n    float smoke;\n    float smokeSize;\n    float speed;\n    float seed;\n    float _opacity;\n    float _animTime;\n    float _vfOriginX;\n    float _vfOriginY;\n    float _vfSpanX;\n    float _vfSpanY;\n    float _vfActiveRes;\n    float _vfRBound;\n    float _saRadius;\n    float _saSides;\n    float _saRounding;\n    float _saInnerRatio;\n    float _saRotation;\n    float _saHeight;\n    float _saOffset;\n    float _saAperture;\n};\nstruct struct_2_ {\n    float time;\n    vec2 viewportSize;\n    vec2 logicalViewportSize;\n    float aspect;\n    vec2 pointer;\n    float pointerActive;\n};\nstruct combined {\n    padded n_root;\n    struct_1_ n_fx;\n    struct_2_ _sys;\n};\nstruct EdgeGlowAccum {\n    vec3 rgb;\n    float w;\n    float ba;\n    vec3 ac;\n    float aa;\n};\nstruct final_Input {\n    vec2 uv;\n};\nlayout(std140) uniform combined_block_0Fragment { combined _group_0_binding_0_fs; };\n\nuniform highp sampler2D _group_1_binding_0_fs;\n\nsmooth in vec2 _vs2fs_location0;\nout vec4 _fs2p_location0;\n\nvec2 sdfSpaceUV(vec2 center, float scale, float rotation, vec2 uv_1, float aspect) {\n    float centerX = center.x;\n    float centerY = (1.0 - center.y);\n    float dxAc = ((uv_1.x - centerX) * aspect);\n    float dy = (uv_1.y - centerY);\n    float rotRad = (rotation * 0.017453292);\n    float cosR = cos(rotRad);\n    float sinR = sin(rotRad);\n    float rdx = ((dxAc * cosR) + (dy * sinR));\n    float rdy = ((dy * cosR) - (dxAc * sinR));\n    return vec2(((rdx / scale) + 0.5), ((rdy / scale) + 0.5));\n}\n\nfloat heartbeatPulse(float animTime) {\n    float time = (0.18 * animTime);\n    float first = pow(abs(sin((time * 6.2831855))), 10.0);\n    float second = pow(abs(sin(((time - 0.15) * 6.2831855))), 10.0);\n    return clamp((first + (0.6 * second)), 0.0, 1.0);\n}\n\nvec4 edgeGlowCompose(EdgeGlowAccum st, float bloom) {\n    float k = (bloom * 4.0);\n    vec3 blendPremult = (st.rgb * st.ba);\n    vec3 accumC = mix(blendPremult, st.ac, vec3(k));\n    float accumA = clamp(mix(st.ba, st.aa, k), 0.0, 1.0);\n    vec3 straight = clamp((accumC / vec3(max(accumA, 0.0001))), vec3(0.0), vec3(1.0));\n    return vec4(straight, accumA);\n}\n\nvec3 awMix(vec3 a, vec3 b, float wA, float wB, float sw) {\n    return (((a * wA) + (b * wB)) / vec3(sw));\n}\n\nvec4 variant(vec4 colorA, vec4 colorB, float t) {\n    float weightA = (colorA.w * (1.0 - t));\n    float weightB = (colorB.w * t);\n    float totalWeight = (weightA + weightB);\n    float safeWeight = max(totalWeight, 0.001);\n    vec3 _e14 = awMix(colorA.xyz, colorB.xyz, weightA, weightB, safeWeight);\n    return vec4(_e14, totalWeight);\n}\n\nEdgeGlowAccum edgeGlowAccumColor_0_(EdgeGlowAccum st_1, vec4 color, vec2 sectors) {\n    float wNew = (color.w * sectors.x);\n    float t_1 = (wNew / max((st_1.w + wNew), 1e-5));\n    vec4 _e17 = variant(vec4(st_1.rgb, 1.0), vec4(color.xyz, 1.0), t_1);\n    float ba = (st_1.ba + ((1.0 - st_1.ba) * wNew));\n    vec3 ac = (st_1.ac + (color.xyz * (color.w * sectors.y)));\n    float aa = (st_1.aa + (color.w * sectors.y));\n    return EdgeGlowAccum(_e17.xyz, (st_1.w + wNew), ba, ac, aa);\n}\n\nEdgeGlowAccum edgeGlowAccumZero() {\n    return EdgeGlowAccum(vec3(0.0), 0.0, 0.0, vec3(0.0), 0.0);\n}\n\nvec4 colorAtIndex(vec4 colors[8], float idx) {\n    vec4 c = colors[int(idx)];\n    return vec4(c.x, c.y, c.z, c.w);\n}\n\nuvec2 floatBitsToUint2_(vec2 v) {\n    return floatBitsToUint(v);\n}\n\nvec2 noise_hash22_(vec2 p) {\n    uvec2 _e5 = floatBitsToUint2_((p * vec2(141421360.0, 2718281700.0)));\n    uint h = (_e5.x ^ _e5.y);\n    uvec2 prod = (uvec2(h, h) * uvec2(3141592653u, 1618033988u));\n    return (vec2(float(prod.x), float(prod.y)) / vec2(4294967300.0));\n}\n\nvec2 orbitSpotsAccum(float angle01_, float border, float animTime_1, float beat, float spotsF, float spotSize, float pulse, float intensity, float softness, float seed, float colorIdxF) {\n    float overAcc = 0.0;\n    float addAcc = 0.0;\n    int s = 0;\n    float mask = 0.0;\n    float ss = 0.0;\n    float sector = 0.0;\n    float t_2 = ((animTime_1 * 1.2) + 131.0);\n    float intensityEff = (1.0 + ((1.0 + (4.0 * softness)) * intensity));\n    bool loop_init = true;\n    while(true) {\n        if (!loop_init) {\n            int _e166 = s;\n            s = (_e166 + 1);\n        }\n        loop_init = false;\n        int _e28 = s;\n        if ((_e28 \u003c 5)) {\n        } else {\n            break;\n        }\n        {\n            int _e31 = s;\n            float sF = float(_e31);\n            float gate = ((sF \u003c spotsF) ? 1.0 : 0.0);\n            vec2 _e50 = noise_hash22_(vec2((((sF * 10.0) + 2.0) + (seed * 7.31)), ((40.0 + colorIdxF) + (seed * 3.17))));\n            float speedFactor = (0.1 + (0.15 * abs((sin((sF * (2.0 + colorIdxF))) * cos((sF * (2.0 + (2.5 * colorIdxF))))))));\n            float dir = ((_e50.y \u003c 0.5) ? -1.0 : 1.0);\n            float sTime = (((speedFactor * t_2) + (_e50.x * 3.0)) * dir);\n            bool evenCond = (abs((colorIdxF - (2.0 * floor((colorIdxF * 0.5))))) \u003c 0.5);\n            float sinVal = sin((t_2 + (sF * (5.0 - (1.5 * colorIdxF)))));\n            float cosVal = cos((t_2 + (sF * (3.0 + (1.3 * colorIdxF)))));\n            mask = (0.5 + (0.5 * (evenCond ? sinVal : cosVal)));\n            float pWeight = clamp(((2.0 * pulse) - _e50.x), 0.0, 1.0);\n            float _e115 = mask;\n            mask = mix(_e115, beat, pWeight);\n            float atg = fract((angle01_ + sTime));\n            ss = ((0.05 + ((0.6 * spotSize) * spotSize)) + (0.05 * _e50.x));\n            float _e129 = ss;\n            ss = mix(_e129, 0.1, pWeight);\n            float _e133 = ss;\n            float _e140 = ss;\n            sector = (smoothstep((0.5 - _e133), 0.5, atg) * (1.0 - smoothstep(0.5, (0.5 + _e140), atg)));\n            float _e146 = sector;\n            float _e147 = mask;\n            sector = (clamp((((_e146 * _e147) * border) * intensityEff), 0.0, 1.0) * gate);\n            float _e155 = overAcc;\n            float _e157 = overAcc;\n            float _e159 = sector;\n            overAcc = (_e155 + ((1.0 - _e157) * _e159));\n            float _e162 = addAcc;\n            float _e163 = sector;\n            addAcc = (_e162 + _e163);\n        }\n    }\n    float _e168 = overAcc;\n    float _e169 = addAcc;\n    return vec2(_e168, _e169);\n}\n\nfloat hash12_(vec2 p_1) {\n    uvec2 _e5 = floatBitsToUint2_((p_1 * vec2(141421360.0, 2718281700.0)));\n    return (float(((_e5.x ^ _e5.y) * 3141592653u)) / 4294967300.0);\n}\n\nfloat noise_value12_(vec2 p_2) {\n    vec2 i = floor(p_2);\n    vec2 f0_ = (p_2 - i);\n    vec2 f = ((f0_ * f0_) * (vec2(3.0) - (f0_ * 2.0)));\n    float _e10 = hash12_(i);\n    float _e15 = hash12_((i + vec2(1.0, 0.0)));\n    float _e22 = hash12_((i + vec2(0.0, 1.0)));\n    float _e26 = hash12_((i + vec2(1.0)));\n    return mix(mix(_e10, _e15, f.x), mix(_e22, _e26, f.x), f.y);\n}\n\nvec2 edgeGlowBand(float fieldRaw, vec2 sdfUV, vec2 viewport, float scale_1, float thickness, float softness_1, float smokeSize, float smokeAmt, float animTime_2, float pulse_1, float beat_1) {\n    float border_1 = 0.0;\n    float smoke = 0.0;\n    float t_3 = ((animTime_2 * 1.2) + 131.0);\n    float th = max(((0.5 * thickness) * 0.35), 0.002);\n    float f_1 = ((fieldRaw / max(scale_1, 0.001)) + mix(th, 0.0, softness_1));\n    float bd = abs(f_1);\n    float borderTh = mix(th, (3.0 * th), softness_1);\n    float aa_1 = (2.0 / (viewport.y * max(scale_1, 0.001)));\n    float e0_ = min(mix(borderTh, (borderTh * -1.0), softness_1), (borderTh + aa_1));\n    float e1_ = max(mix(borderTh, (borderTh * -1.0), softness_1), (borderTh + aa_1));\n    border_1 = (1.0 - smoothstep(e0_, e1_, bd));\n    float _e51 = border_1;\n    border_1 = pow(clamp(_e51, 0.0, 1.0), (1.0 + softness_1));\n    vec2 suv = (vec2((sdfUV.x - 0.5), (sdfUV.y - 0.5)) * (0.5 + (2.5 * smokeSize)));\n    float drift = (0.5 * t_3);\n    float _e81 = noise_value12_(vec2(((suv.x * 2.7) + drift), ((suv.y * 2.7) + drift)));\n    float _e91 = noise_value12_(vec2(((suv.x * 3.4) - drift), ((suv.y * 3.4) - drift)));\n    smoke = (clamp((3.0 * _e81), 0.0, 1.0) - _e91);\n    float smokeTh = clamp((th + 0.2), 0.1, 0.4);\n    float smokeBand = pow(clamp((1.0 - smoothstep((smokeTh * -1.0), (smokeTh + aa_1), bd)), 0.0, 1.0), 2.0);\n    float _e115 = smoke;\n    smoke = (_e115 * smokeBand);\n    float _e118 = smoke;\n    float _e120 = smoke;\n    smoke = (((30.0 * _e118) * _e120) * ((0.5 * smokeAmt) * smokeAmt));\n    float _e126 = smoke;\n    smoke = (_e126 * mix(1.0, beat_1, pulse_1));\n    float _e130 = border_1;\n    float _e131 = smoke;\n    border_1 = clamp((_e130 + clamp(_e131, 0.0, 1.0)), 0.0, 1.0);\n    float angle01_1 = (atan((sdfUV.y - 0.5), (sdfUV.x - 0.5)) / 6.2831855);\n    float _e148 = border_1;\n    return vec2(_e148, angle01_1);\n}\n\nvec4 fieldSampleArg(vec2 uv_2, highp sampler2D field, float originX, float originY, float spanX, float spanY, float activeResF, float rBound) {\n    float uxc = clamp(uv_2.x, originX, (originX + spanX));\n    float uyc = clamp(uv_2.y, originY, (originY + spanY));\n    float outsideDist = length(vec2((uv_2.x - uxc), (uv_2.y - uyc)));\n    float px = ((((uxc - originX) / spanX) * activeResF) - 0.5);\n    float py = ((((uyc - originY) / spanY) * activeResF) - 0.5);\n    float x0_ = floor(px);\n    float y0_ = floor(py);\n    float fx = (px - x0_);\n    float fy = (py - y0_);\n    float tx2_ = (fx * fx);\n    float tx3_ = (tx2_ * fx);\n    float wx0_ = (((tx3_ * -0.5) + tx2_) - (fx * 0.5));\n    float wx1_ = (((tx3_ * 1.5) - (tx2_ * 2.5)) + 1.0);\n    float wx2_ = (((tx3_ * -1.5) + (tx2_ * 2.0)) + (fx * 0.5));\n    float wx3_ = ((tx3_ * 0.5) - (tx2_ * 0.5));\n    float ty2_ = (fy * fy);\n    float ty3_ = (ty2_ * fy);\n    float wy0_ = (((ty3_ * -0.5) + ty2_) - (fy * 0.5));\n    float wy1_ = (((ty3_ * 1.5) - (ty2_ * 2.5)) + 1.0);\n    float wy2_ = (((ty3_ * -1.5) + (ty2_ * 2.0)) + (fy * 0.5));\n    float wy3_ = ((ty3_ * 0.5) - (ty2_ * 0.5));\n    float maxT = (activeResF - 1.0);\n    uint cxm = uint(clamp((x0_ - 1.0), 0.0, maxT));\n    uint cx0_ = uint(clamp(x0_, 0.0, maxT));\n    uint cx1_ = uint(clamp((x0_ + 1.0), 0.0, maxT));\n    uint cx2_ = uint(clamp((x0_ + 2.0), 0.0, maxT));\n    uint cym = uint(clamp((y0_ - 1.0), 0.0, maxT));\n    uint cy0_ = uint(clamp(y0_, 0.0, maxT));\n    uint cy1_ = uint(clamp((y0_ + 1.0), 0.0, maxT));\n    uint cy2_ = uint(clamp((y0_ + 2.0), 0.0, maxT));\n    vec4 k00_ = texelFetch(field, ivec2(uvec2(cxm, cym)), 0);\n    vec4 k01_ = texelFetch(field, ivec2(uvec2(cx0_, cym)), 0);\n    vec4 k02_ = texelFetch(field, ivec2(uvec2(cx1_, cym)), 0);\n    vec4 k03_ = texelFetch(field, ivec2(uvec2(cx2_, cym)), 0);\n    vec4 k10_ = texelFetch(field, ivec2(uvec2(cxm, cy0_)), 0);\n    vec4 k11_ = texelFetch(field, ivec2(uvec2(cx0_, cy0_)), 0);\n    vec4 k12_ = texelFetch(field, ivec2(uvec2(cx1_, cy0_)), 0);\n    vec4 k13_ = texelFetch(field, ivec2(uvec2(cx2_, cy0_)), 0);\n    vec4 k20_ = texelFetch(field, ivec2(uvec2(cxm, cy1_)), 0);\n    vec4 k21_ = texelFetch(field, ivec2(uvec2(cx0_, cy1_)), 0);\n    vec4 k22_ = texelFetch(field, ivec2(uvec2(cx1_, cy1_)), 0);\n    vec4 k23_ = texelFetch(field, ivec2(uvec2(cx2_, cy1_)), 0);\n    vec4 k30_ = texelFetch(field, ivec2(uvec2(cxm, cy2_)), 0);\n    vec4 k31_ = texelFetch(field, ivec2(uvec2(cx0_, cy2_)), 0);\n    vec4 k32_ = texelFetch(field, ivec2(uvec2(cx1_, cy2_)), 0);\n    vec4 k33_ = texelFetch(field, ivec2(uvec2(cx2_, cy2_)), 0);\n    float rAcc = (((((((((((((((((k00_.x * wx0_) * wy0_) + ((k01_.x * wx1_) * wy0_)) + ((k02_.x * wx2_) * wy0_)) + ((k03_.x * wx3_) * wy0_)) + ((k10_.x * wx0_) * wy1_)) + ((k11_.x * wx1_) * wy1_)) + ((k12_.x * wx2_) * wy1_)) + ((k13_.x * wx3_) * wy1_)) + ((k20_.x * wx0_) * wy2_)) + ((k21_.x * wx1_) * wy2_)) + ((k22_.x * wx2_) * wy2_)) + ((k23_.x * wx3_) * wy2_)) + ((k30_.x * wx0_) * wy3_)) + ((k31_.x * wx1_) * wy3_)) + ((k32_.x * wx2_) * wy3_)) + ((k33_.x * wx3_) * wy3_));\n    float aAcc = (((((((((((((((((k00_.w * wx0_) * wy0_) + ((k01_.w * wx1_) * wy0_)) + ((k02_.w * wx2_) * wy0_)) + ((k03_.w * wx3_) * wy0_)) + ((k10_.w * wx0_) * wy1_)) + ((k11_.w * wx1_) * wy1_)) + ((k12_.w * wx2_) * wy1_)) + ((k13_.w * wx3_) * wy1_)) + ((k20_.w * wx0_) * wy2_)) + ((k21_.w * wx1_) * wy2_)) + ((k22_.w * wx2_) * wy2_)) + ((k23_.w * wx3_) * wy2_)) + ((k30_.w * wx0_) * wy3_)) + ((k31_.w * wx1_) * wy3_)) + ((k32_.w * wx2_) * wy3_)) + ((k33_.w * wx3_) * wy3_));\n    vec4 bl = mix(mix(k11_, k12_, fx), mix(k21_, k22_, fx), fy);\n    float rMin = min(min(k11_.x, k12_.x), min(k21_.x, k22_.x));\n    float rMax = max(max(k11_.x, k12_.x), max(k21_.x, k22_.x));\n    float aMin = min(min(k11_.w, k12_.w), min(k21_.w, k22_.w));\n    float aMax = max(max(k11_.w, k12_.w), max(k21_.w, k22_.w));\n    float aOut = clamp(aAcc, aMin, aMax);\n    float rNear = (clamp(rAcc, rMin, rMax) + outsideDist);\n    float rCircle = (length(vec2((uv_2.x - 0.5), (uv_2.y - 0.5))) - rBound);\n    float rOut = mix(rNear, max(rCircle, rNear), smoothstep(0.0, 0.25, outsideDist));\n    return vec4(rOut, bl.y, bl.z, aOut);\n}\n\nvec3 linearToSrgb(vec3 color_1) {\n    vec3 a_1 = ((pow(color_1, vec3(0.41666)) * 1.055) - vec3(0.055));\n    vec3 b_1 = (color_1 * 12.92);\n    bvec3 factor = lessThanEqual(color_1, vec3(0.0031308));\n    return mix(a_1, b_1, factor);\n}\n\nvec3 tone_linear(vec3 color_2) {\n    return vec3(color_2.x, color_2.y, color_2.z);\n}\n\nvoid main() {\n    final_Input in_ = final_Input(_vs2fs_location0);\n    vec2 uv = vec2(0.0);\n    vec4 composed_2_ = vec4(0.0);\n    uv = in_.uv;\n    vec2 _e6 = _group_0_binding_0_fs.n_fx.center;\n    float _e10 = _group_0_binding_0_fs.n_fx.scale;\n    float _e14 = _group_0_binding_0_fs.n_fx.rotation;\n    vec2 _e15 = uv;\n    float _e19 = _group_0_binding_0_fs._sys.aspect;\n    vec2 _e20 = sdfSpaceUV(_e6, _e10, _e14, _e15, _e19);\n    float _e24 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e25 = heartbeatPulse(_e24);\n    EdgeGlowAccum _e26 = edgeGlowAccumZero();\n    vec4 _e30[8] = _group_0_binding_0_fs.n_fx.colorsArray;\n    vec4 _e32 = colorAtIndex(_e30, 0.0);\n    float _e37 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e41 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e45 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e49 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e53 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e57 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e58 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e37, _e41, _e45, _e49, _e53, _e57);\n    vec2 _e63 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e67 = _group_0_binding_0_fs.n_fx.scale;\n    float _e71 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e75 = _group_0_binding_0_fs.n_fx.softness;\n    float _e79 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e83 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e87 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e91 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e92 = edgeGlowBand(_e58.x, _e20, _e63, _e67, _e71, _e75, _e79, _e83, _e87, _e91, _e25);\n    float _e98 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e102 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e106 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e110 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e114 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e118 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e119 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e98, _e102, _e106, _e110, _e114, _e118);\n    vec2 _e124 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e128 = _group_0_binding_0_fs.n_fx.scale;\n    float _e132 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e136 = _group_0_binding_0_fs.n_fx.softness;\n    float _e140 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e144 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e148 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e152 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e153 = edgeGlowBand(_e119.x, _e20, _e124, _e128, _e132, _e136, _e140, _e144, _e148, _e152, _e25);\n    float _e158 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e162 = _group_0_binding_0_fs.n_fx.spots;\n    float _e166 = _group_0_binding_0_fs.n_fx.spotSize;\n    float _e170 = _group_0_binding_0_fs.n_fx.pulse;\n    float _e174 = _group_0_binding_0_fs.n_fx.intensity;\n    float _e178 = _group_0_binding_0_fs.n_fx.softness;\n    float _e182 = _group_0_binding_0_fs.n_fx.seed;\n    vec2 _e184 = orbitSpotsAccum(_e92.y, _e153.x, _e158, _e25, _e162, _e166, _e170, _e174, _e178, _e182, 0.0);\n    EdgeGlowAccum _e185 = edgeGlowAccumColor_0_(_e26, _e32, _e184);\n    vec4 _e189[8] = _group_0_binding_0_fs.n_fx.colorsArray;\n    vec4 _e191 = colorAtIndex(_e189, 1.0);\n    float _e196 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e200 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e204 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e208 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e212 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e216 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e217 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e196, _e200, _e204, _e208, _e212, _e216);\n    vec2 _e222 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e226 = _group_0_binding_0_fs.n_fx.scale;\n    float _e230 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e234 = _group_0_binding_0_fs.n_fx.softness;\n    float _e238 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e242 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e246 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e250 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e251 = edgeGlowBand(_e217.x, _e20, _e222, _e226, _e230, _e234, _e238, _e242, _e246, _e250, _e25);\n    float _e257 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e261 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e265 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e269 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e273 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e277 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e278 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e257, _e261, _e265, _e269, _e273, _e277);\n    vec2 _e283 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e287 = _group_0_binding_0_fs.n_fx.scale;\n    float _e291 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e295 = _group_0_binding_0_fs.n_fx.softness;\n    float _e299 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e303 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e307 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e311 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e312 = edgeGlowBand(_e278.x, _e20, _e283, _e287, _e291, _e295, _e299, _e303, _e307, _e311, _e25);\n    float _e317 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e321 = _group_0_binding_0_fs.n_fx.spots;\n    float _e325 = _group_0_binding_0_fs.n_fx.spotSize;\n    float _e329 = _group_0_binding_0_fs.n_fx.pulse;\n    float _e333 = _group_0_binding_0_fs.n_fx.intensity;\n    float _e337 = _group_0_binding_0_fs.n_fx.softness;\n    float _e341 = _group_0_binding_0_fs.n_fx.seed;\n    vec2 _e343 = orbitSpotsAccum(_e251.y, _e312.x, _e317, _e25, _e321, _e325, _e329, _e333, _e337, _e341, 1.0);\n    EdgeGlowAccum _e344 = edgeGlowAccumColor_0_(_e185, _e191, _e343);\n    vec4 _e348[8] = _group_0_binding_0_fs.n_fx.colorsArray;\n    vec4 _e350 = colorAtIndex(_e348, 2.0);\n    float _e355 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e359 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e363 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e367 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e371 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e375 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e376 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e355, _e359, _e363, _e367, _e371, _e375);\n    vec2 _e381 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e385 = _group_0_binding_0_fs.n_fx.scale;\n    float _e389 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e393 = _group_0_binding_0_fs.n_fx.softness;\n    float _e397 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e401 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e405 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e409 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e410 = edgeGlowBand(_e376.x, _e20, _e381, _e385, _e389, _e393, _e397, _e401, _e405, _e409, _e25);\n    float _e416 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e420 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e424 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e428 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e432 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e436 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e437 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e416, _e420, _e424, _e428, _e432, _e436);\n    vec2 _e442 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e446 = _group_0_binding_0_fs.n_fx.scale;\n    float _e450 = _group_0_binding_0_fs.n_fx.thickness;\n    float _e454 = _group_0_binding_0_fs.n_fx.softness;\n    float _e458 = _group_0_binding_0_fs.n_fx.smokeSize;\n    float _e462 = _group_0_binding_0_fs.n_fx.smoke;\n    float _e466 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e470 = _group_0_binding_0_fs.n_fx.pulse;\n    vec2 _e471 = edgeGlowBand(_e437.x, _e20, _e442, _e446, _e450, _e454, _e458, _e462, _e466, _e470, _e25);\n    float _e476 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e480 = _group_0_binding_0_fs.n_fx.spots;\n    float _e484 = _group_0_binding_0_fs.n_fx.spotSize;\n    float _e488 = _group_0_binding_0_fs.n_fx.pulse;\n    float _e492 = _group_0_binding_0_fs.n_fx.intensity;\n    float _e496 = _group_0_binding_0_fs.n_fx.softness;\n    float _e500 = _group_0_binding_0_fs.n_fx.seed;\n    vec2 _e502 = orbitSpotsAccum(_e410.y, _e471.x, _e476, _e25, _e480, _e484, _e488, _e492, _e496, _e500, 2.0);\n    EdgeGlowAccum _e503 = edgeGlowAccumColor_0_(_e344, _e350, _e502);\n    float _e507 = _group_0_binding_0_fs.n_fx.bloom;\n    vec4 _e508 = edgeGlowCompose(_e503, _e507);\n    composed_2_ = _e508;\n    vec4 _e510 = composed_2_;\n    vec3 _e512 = tone_linear(_e510.xyz);\n    vec3 _e513 = linearToSrgb(_e512);\n    float _e515 = composed_2_.w;\n    float _e518 = composed_2_.w;\n    _fs2p_location0 = vec4((_e513 * _e515), _e518);\n    return;\n}\n\n","uniforms":[{"block":"combined_block_0Fragment","bytes":"AACAPwAAAAAAAAAAAAAAAAAAAD8AAAA/AACAPwAAAACv0ko+ut3oPL8bbj8AAIA/AAAAAM/SPj8AAIA/AACAP6/SSj663eg8vxtuPwAAgD8AAAAAz9I+PwAAgD8AAIA/AACAP+QjPz16y2A+AACAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAACv0ko+ut3oPL8bbj8AAAAAAAAAAM/SPj8AAIA/AAAAAAAAgD/kIz89estgPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEAAAAAAAACAPgAAAD+amRk/mpmZPgAAQEAAAAA/AAAAAJqZmT4AAAA/AACAPwAAAAAAAIA/bxKDvArXoz0K16M9PQpXPz0KVz8AAIBEpHC9PjMzsz4AAMBAAAAAAM3MzD4AAAAAAACAPs3MTD4AAIdDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPBEAACHRAAA8EQAAIdEOY7jPwAAAAAAACDBAAAgwQAAAAAAAAAA","lines":[[408,-0.0160000008,0.999999992],[480,0,1]],"viewport":[488,496]}],"textures":[{"sampler":"_group_1_binding_0_fs","size":[1024,1024],"frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct RotStruct {\n    float cx;\n    float sx;\n    float cy;\n    float sy;\n    float cz;\n    float sz;\n};\nstruct MarchParams {\n    RotStruct rot;\n    float rBound;\n    float spanX;\n    float spanY;\n    float originX;\n    float originY;\n    uint activeRes;\n    float pA;\n    float pB;\n    float pC;\n    float pD;\n    vec3 mb0_;\n    vec3 mb1_;\n    vec3 mb2_;\n    vec3 mb3_;\n    vec3 mb4_;\n    vec3 mb5_;\n    vec3 mb6_;\n    vec3 mb7_;\n};\nlayout(std140) uniform type_block_0Fragment { uvec3 _group_0_binding_0_fs; };\n\nlayout(std140) uniform MarchParams_block_1Fragment { MarchParams _group_1_binding_1_fs; };\n\nvec4 popostTexel = vec4(0.0);\n\nout vec4 _fs2p_location0;\n\nvec3 rotateVec3_(vec3 v, RotStruct rot) {\n    float x1_ = ((v.x * rot.cy) + (v.z * rot.sy));\n    float z1_ = ((v.z * rot.cy) - (v.x * rot.sy));\n    float y2_ = ((v.y * rot.cx) - (z1_ * rot.sx));\n    float z2_ = ((v.y * rot.sx) + (z1_ * rot.cx));\n    float x3_ = ((x1_ * rot.cz) - (y2_ * rot.sz));\n    float y3_ = ((x1_ * rot.sz) + (y2_ * rot.cz));\n    return vec3(x3_, y3_, z2_);\n}\n\nfloat sdSphere(vec3 p, float r) {\n    return (length(p) - r);\n}\n\nfloat sdfFn(vec3 p_1) {\n    float _e3 = _group_1_binding_1_fs.pA;\n    float _e4 = sdSphere(p_1, _e3);\n    return _e4;\n}\n\nvec4 raymarchedField(vec2 fuv, RotStruct rot_1, float rBound) {\n    float t = 0.0;\n    float tPrev = 0.0;\n    float minD = 10.0;\n    float hit = 0.0;\n    int i = 0;\n    float fieldVal = 0.0;\n    float viewDepth = 0.0;\n    float eLo = 0.0;\n    float eHi = 0.0;\n    int i_1 = 0;\n    float tExit = 0.0;\n    float sInPrev = 0.0;\n    float sIn = 0.0;\n    int i_2 = 0;\n    float fLo = 0.0;\n    float fHi = 0.0;\n    int i_3 = 0;\n    vec3 ro0_ = vec3((fuv.x - 0.5), (0.5 - fuv.y), -1.2);\n    vec3 rd0_ = vec3(0.0, 0.0, 1.0);\n    vec3 _e15 = rotateVec3_(ro0_, rot_1);\n    vec3 _e16 = rotateVec3_(rd0_, rot_1);\n    int steps = int(clamp((rBound * 220.0), 96.0, 384.0));\n    float b = dot(_e15, _e16);\n    float perp = sqrt(max((dot(_e15, _e15) - (b * b)), 0.0));\n    float halfSpan = sqrt(max(((rBound * rBound) - (perp * perp)), 0.0));\n    float tStart = max(((b * -1.0) - halfSpan), 0.0);\n    float tEnd = (((b * -1.0) + halfSpan) + 0.01);\n    t = tStart;\n    tPrev = tStart;\n    bool loop_init = true;\n    while(true) {\n        if (!loop_init) {\n            int _e73 = i;\n            i = (_e73 + 1);\n        }\n        loop_init = false;\n        int _e54 = i;\n        if ((_e54 \u003c steps)) {\n        } else {\n            break;\n        }\n        {\n            float _e56 = t;\n            vec3 p_2 = (_e15 + (_e16 * _e56));\n            float _e59 = sdfFn(p_2);\n            float _e60 = minD;\n            minD = min(_e60, _e59);\n            if ((_e59 \u003c 0.0)) {\n                hit = 1.0;\n                break;\n            }\n            float _e65 = t;\n            if ((_e65 > tEnd)) {\n                break;\n            }\n            float _e67 = t;\n            tPrev = _e67;\n            float _e68 = t;\n            t = (_e68 + max(_e59, 0.002));\n        }\n    }\n    float _e75 = minD;\n    fieldVal = _e75;\n    viewDepth = (tEnd + 0.4);\n    float _e82 = hit;\n    if ((_e82 > 0.5)) {\n        float _e85 = tPrev;\n        eLo = _e85;\n        float _e87 = t;\n        eHi = _e87;\n        bool loop_init_1 = true;\n        while(true) {\n            if (!loop_init_1) {\n                int _e105 = i_1;\n                i_1 = (_e105 + 1);\n            }\n            loop_init_1 = false;\n            int _e91 = i_1;\n            if ((_e91 \u003c 10)) {\n            } else {\n                break;\n            }\n            {\n                float _e94 = eLo;\n                float _e95 = eHi;\n                float mid = ((_e94 + _e95) * 0.5);\n                float _e101 = sdfFn((_e15 + (_e16 * mid)));\n                if ((_e101 > 0.0)) {\n                    eLo = mid;\n                } else {\n                    eHi = mid;\n                }\n            }\n        }\n        float _e107 = eLo;\n        float _e108 = eHi;\n        float tEnter = ((_e107 + _e108) * 0.5);\n        tExit = tEnter;\n        {\n            float _e113 = eHi;\n            sInPrev = _e113;\n            float _e115 = eHi;\n            sIn = (_e115 + 0.002);\n            bool loop_init_2 = true;\n            while(true) {\n                if (!loop_init_2) {\n                    int _e139 = i_2;\n                    i_2 = (_e139 + 1);\n                }\n                loop_init_2 = false;\n                int _e121 = i_2;\n                if ((_e121 \u003c steps)) {\n                } else {\n                    break;\n                }\n                {\n                    float _e123 = sIn;\n                    float _e126 = sdfFn((_e15 + (_e16 * _e123)));\n                    if ((_e126 >= 0.0)) {\n                        break;\n                    }\n                    float _e129 = sIn;\n                    sInPrev = _e129;\n                    float _e130 = sIn;\n                    sIn = (_e130 + max((_e126 * -1.0), 0.002));\n                    float _e136 = sIn;\n                    if ((_e136 > tEnd)) {\n                        break;\n                    }\n                }\n            }\n            float _e141 = sInPrev;\n            fLo = _e141;\n            float _e143 = sIn;\n            fHi = _e143;\n            bool loop_init_3 = true;\n            while(true) {\n                if (!loop_init_3) {\n                    int _e161 = i_3;\n                    i_3 = (_e161 + 1);\n                }\n                loop_init_3 = false;\n                int _e147 = i_3;\n                if ((_e147 \u003c 10)) {\n                } else {\n                    break;\n                }\n                {\n                    float _e150 = fLo;\n                    float _e151 = fHi;\n                    float mid_1 = ((_e150 + _e151) * 0.5);\n                    float _e157 = sdfFn((_e15 + (_e16 * mid_1)));\n                    if ((_e157 \u003c 0.0)) {\n                        fLo = mid_1;\n                    } else {\n                        fHi = mid_1;\n                    }\n                }\n            }\n            float _e163 = fLo;\n            float _e164 = fHi;\n            tExit = ((_e163 + _e164) * 0.5);\n        }\n        float _e168 = tExit;\n        float halfChord = (max((_e168 - tEnter), 0.0) * 0.5);\n        fieldVal = (halfChord * -1.0);\n        viewDepth = tEnter;\n    }\n    float _e176 = fieldVal;\n    float _e177 = viewDepth;\n    return vec4(_e176, 0.0, 0.0, _e177);\n}\n\nvoid popostStore(uvec2 at, vec4 texel) {\n    popostTexel = texel;\n    return;\n}\n\nvoid volumetricFieldMarch(uint cx, uint cy) {\n    uint _e4 = _group_1_binding_1_fs.activeRes;\n    float activeResF = float(_e4);\n    float _e7 = _group_1_binding_1_fs.originX;\n    float _e13 = _group_1_binding_1_fs.spanX;\n    float _e17 = _group_1_binding_1_fs.originY;\n    float _e23 = _group_1_binding_1_fs.spanY;\n    vec2 uv = vec2((_e7 + (((float(cx) + 0.5) / activeResF) * _e13)), (_e17 + (((float(cy) + 0.5) / activeResF) * _e23)));\n    RotStruct _e28 = _group_1_binding_1_fs.rot;\n    float _e30 = _group_1_binding_1_fs.rBound;\n    vec4 _e31 = raymarchedField(uv, _e28, _e30);\n    popostStore(uvec2(cx, cy), _e31);\n    return;\n}\n\nvoid wrappedCallback(uint cx_1, uint cy_1, uint _arg_2_) {\n    volumetricFieldMarch(cx_1, cy_1);\n    return;\n}\n\nvoid popostCompute(uvec3 id) {\n    uvec3 _e2 = _group_0_binding_0_fs;\n    if (any(greaterThanEqual(id, _e2))) {\n        return;\n    }\n    wrappedCallback(id.x, id.y, id.z);\n    return;\n}\n\nvoid main() {\n    vec4 popostPixel = gl_FragCoord;\n    popostCompute(uvec3(uint(popostPixel.x), uint(popostPixel.y), 0u));\n    vec4 _e8 = popostTexel;\n    _fs2p_location0 = _e8;\n    return;\n}\n\n","uniforms":[{"block":"type_block_0Fragment","bytes":"AAQAAAAEAAABAAAA"},{"block":"MarchParams_block_1Fragment","bytes":"AACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAACkcL0+PQpXPz0KVz8K16M9CtejPQAEAAAzM7M+mpmZPpqZmT4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="}]}]}</script>
+<script>
+  /* popost: the WebGPU shader of the original, translated to WebGL2 and drawn from the scene's time. */
+  (function () {
+    var data = JSON.parse(document.getElementById('popost-shader').textContent);
+    var canvas = document.querySelector('canvas[data-shader]');
+    var gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('This scene needs WebGL2.');
+    var program = function (frag) {
+      var p = gl.createProgram();
+      [[gl.VERTEX_SHADER, data.vert], [gl.FRAGMENT_SHADER, frag]].forEach(function (stage) {
+        var sh = gl.createShader(stage[0]);
+        gl.shaderSource(sh, stage[1]);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+        gl.attachShader(p, sh);
+      });
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader: ' + gl.getProgramInfoLog(p));
+      return p;
+    };
+    var binding = 0;
+    var blocks = function (p, list) {
+      return list.map(function (u) {
+        var raw = atob(u.bytes), index = gl.getUniformBlockIndex(p, u.block);
+        var size = Math.max(raw.length, gl.getActiveUniformBlockParameter(p, index, gl.UNIFORM_BLOCK_DATA_SIZE));
+        var bytes = new Uint8Array((size + 15) & ~15);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var b = { at: binding++, buffer: gl.createBuffer(), bytes: bytes, floats: new Float32Array(bytes.buffer), u: u };
+        gl.uniformBlockBinding(p, index, b.at);
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferData(gl.UNIFORM_BUFFER, bytes, gl.DYNAMIC_DRAW);
+        return b;
+      });
+    };
+    var bind = function (list) { list.forEach(function (b) { gl.bindBufferBase(gl.UNIFORM_BUFFER, b.at, b.buffer); }); };
+    var textures = data.textures.map(function (t) {
+      if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('This scene needs float textures (EXT_color_buffer_float).');
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, t.size[0], t.size[1]);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      var fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      var p = program(t.frag), own = blocks(p, t.uniforms);
+      gl.viewport(0, 0, t.size[0], t.size[1]);
+      gl.useProgram(p);
+      bind(own);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { sampler: t.sampler, texture: tex };
+    });
+    var main = program(data.frag), uniforms = blocks(main, data.uniforms);
+    // Drawn at the size it is shown: the composition's size scaled as the scene's canvas fits it (as the shim does).
+    var fit = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+    var params = document.getElementById('popost-params'), cover = params && (JSON.parse(params.textContent).values || {}).fit === 'cover';
+    var k = Math.min(1, (cover ? Math.max : Math.min)(Number(fit[1]) / canvas.width, Number(fit[2]) / canvas.height));
+    canvas.width = Math.max(1, Math.round(canvas.width * k));
+    canvas.height = Math.max(1, Math.round(canvas.height * k));
+    uniforms.forEach(function (b) { (b.u.viewport || []).forEach(function (o) { b.floats[o / 4] = canvas.width; b.floats[o / 4 + 1] = canvas.height; }); });
+    var draw = function (seconds) {
+      uniforms.forEach(function (b) {
+        (b.u.lines || []).forEach(function (l) { b.floats[l[0] / 4] = l[1] + l[2] * seconds; });
+        (b.u.sines || []).forEach(function (w) { b.floats[w[0] / 4] = w[1] + w[2] * Math.sin(w[3] * seconds + w[4]); });
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferSubData(gl.UNIFORM_BUFFER, 0, b.bytes);
+      });
+      gl.useProgram(main);
+      bind(uniforms);
+      textures.forEach(function (t, i) {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, t.texture);
+        gl.uniform1i(gl.getUniformLocation(main, t.sampler), i);
+      });
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    window.addEventListener('hf-seek', function (e) { draw(e.detail.time); });
+    draw(0);
+  })();
+</script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

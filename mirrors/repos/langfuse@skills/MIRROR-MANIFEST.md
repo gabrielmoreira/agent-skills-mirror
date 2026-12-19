@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
+Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 28 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langfuse/skills` — 26 default patterns, 0 followed patterns, 26 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 26 |
+| Files         | 28 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -80,11 +80,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | ✓ | [`skills/langfuse/references/prompt-migration.md`](skills/langfuse/references/prompt-migration.md) |
 | 20 | ✓ | [`skills/langfuse/references/setting-up-evals.md`](skills/langfuse/references/setting-up-evals.md) |
 | 21 | ✓ | [`skills/langfuse/references/skill-feedback.md`](skills/langfuse/references/skill-feedback.md) |
-| 22 | ✓ | [`skills/langfuse/references/user-feedback.md`](skills/langfuse/references/user-feedback.md) |
-| 23 | ✓ | [`skills/langfuse/references/v4-project-migration.md`](skills/langfuse/references/v4-project-migration.md) |
-| 24 | ✓ | [`skills/langfuse/SKILL.md`](skills/langfuse/SKILL.md) |
-| 25 | ✓ | [`skills/migrate-to-langfuse/references/reingest-history.md`](skills/migrate-to-langfuse/references/reingest-history.md) |
-| 26 | ✓ | [`skills/migrate-to-langfuse/SKILL.md`](skills/migrate-to-langfuse/SKILL.md) |
+| 22 | ✓ | [`skills/langfuse/references/topic-facet-prompts.md`](skills/langfuse/references/topic-facet-prompts.md) |
+| 23 | ✓ | [`skills/langfuse/references/topics.md`](skills/langfuse/references/topics.md) |
+| 24 | ✓ | [`skills/langfuse/references/user-feedback.md`](skills/langfuse/references/user-feedback.md) |
+| 25 | ✓ | [`skills/langfuse/references/v4-project-migration.md`](skills/langfuse/references/v4-project-migration.md) |
+| 26 | ✓ | [`skills/langfuse/SKILL.md`](skills/langfuse/SKILL.md) |
+| 27 | ✓ | [`skills/migrate-to-langfuse/references/reingest-history.md`](skills/migrate-to-langfuse/references/reingest-history.md) |
+| 28 | ✓ | [`skills/migrate-to-langfuse/SKILL.md`](skills/migrate-to-langfuse/SKILL.md) |
 
 ---
 

@@ -30,11 +30,13 @@ writes `artifacts/.gitignore` (one line, `*`), so the artifacts stay out of `git
 them. A folder that was already there, or one that you, the project or the call chose, gets no `.gitignore`: there the
 artifacts are meant to be seen by git.
 
-In Doubao Work the session's folder is the task's own folder, `~/DoubaoWork/chats/<date>/<slug>`. MiniMax Code starts
-the plugin's MCP server once, in your home folder, for every session: run with `--no-workspace`, it names no folder of
-its own, and each call takes the folder of the session its hooks registered. A command run from a
-plugin's or a skill's own folder (the folder `OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT`, `CLAUDE_PLUGIN_ROOT` and the
-like name) has no workspace: what it makes goes to `home`.
+In Doubao Work the session's folder is the task's own folder, `~/DoubaoWork/chats/<date>/<slug>`. MiniMax Code shares
+one MCP server across sessions. With `--no-workspace` it omits its own folder. If the hooks identify one session,
+the daemon uses its folder. When several sessions match and no workspace is known, new artifacts default to
+`~/OpenArtifacts/artifacts/<slug>` and comments wait until a session takes over.
+
+A command run from a plugin's or skill's own folder (given by `OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT` or
+an app's `*_PLUGIN_ROOT`) supplies no workspace of its own. If no session supplies one, artifacts go to `home`.
 
 Artifacts you make on the home page (no session) go to `~/OpenArtifacts/artifacts/<slug>`, as before.
 
@@ -248,7 +250,7 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 
 | Section | What you do there |
 | --- | --- |
-| **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). |
+| **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). In Open Artifacts Desktop a site's **…** menu also has **Open site**: a site with live sharing opens in a Desktop tab, another opens its page in your browser ([Sites in Desktop](sharing.md#sites-in-desktop)). |
 | **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). |
 | **Access & limits** | **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
 | **Usage** | Each artifact's model calls and tokens today, this month and in all; **Export JSON** or **Export CSV**. |

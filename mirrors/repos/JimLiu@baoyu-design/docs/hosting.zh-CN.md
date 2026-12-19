@@ -159,7 +159,8 @@ open-artifacts-host: OA_CONTENT_ORIGIN: must be a different site from OA_APP_ORI
 - **作品页面想读应用的回答。** 同站不等于同源，浏览器仍然不给，除非应用允许，而应用不允许：对内容主机没有 CORS；应用的每个
   回答都带 `Cross-Origin-Resource-Policy: same-origin`，所以对应用发 `<img>`、`<script>` 或 no-cors `fetch` 什么也拿不到
   （请求仍然会发出去，所以写操作必须像上面那样拒绝）。应用页面默认不能被嵌入（`frame-ancestors 'none'`、
-  `X-Frame-Options: DENY`）。管理员可以允许[可信门户](#在门户中嵌入作品)嵌入单件作品。内容主机不能作为可信门户。
+  `X-Frame-Options: DENY`）。管理员可以允许[可信门户](#在门户中嵌入作品)嵌入单件作品；[嵌入其他作品的页面](#嵌入其他作品的页面)
+  由应用自己框住作品。内容主机不能作为可信门户。
   Shell 和首页带 `Cross-Origin-Opener-Policy: same-origin-allow-popups`，所以打开它们的、或被
   它们打开的作品窗口拿不到它们的句柄。登录页和 MCP 授权页不带：网页版 MCP 客户端会在弹窗里打开它们并等待。两个源都发送
   `Origin-Agent-Cluster: ?1`，所以谁也不能用 `document.domain` 把自己放宽成对方。**这两个头只在 https（和 `localhost`
@@ -294,6 +295,23 @@ addEventListener('message', (event) => {
 
 每个角色在页面上能做什么、哪些内容和发布它的电脑同步：见 [站点上的 Page](types/page.zh-CN.md#在站点上)。
 
+### 嵌入其他作品的页面
+
+页面用 `embed` 在自己的某个元素里实时显示同一站点的另一件作品（见[站点上的 Page](types/page.zh-CN.md#在站点上)）。页面跑在
+内容主机上，不能框住应用，所以由这件作品的 Shell 在页面上方、元素所在的位置画出被嵌入的作品：应用源上
+`/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1` 的一个框。
+
+- **应用只为嵌入框住自己。** 只有当 `/a/<id>` 显示的就是这件作品（200）并且地址带 `open_artifacts_embed=1` 时，回答才带
+  `frame-ancestors 'self'`（Shell 在[门户](#在门户中嵌入作品)里时，后面再加上门户的源）。其他回答，包括普通的 `/a/<id>`，
+  策略不变。应用源上没有用户写的内容，所以只有站点自己的 Shell 能框住它。作品的 Shell 页面可以框住应用（`frame-src`
+  加上 `'self'`）。不需要配置。
+- **按每个访问者自己的权限。** 站点以正在看页面的人的身份查找被嵌入的作品，那个框也是带着他的会话的一次普通访问：他打不开的
+  作品被拒绝（`not_found`），元素显示它自己的文字。页面的分享链接不会连带分享它嵌入的作品：凭链接进来的访客只看得到自己打得开的那些（比如公开的作品）。
+- **只读**（`editable: false`）用 `open_artifacts_card=read` 加载 Shell：page 作品的服务端会把这个框当作只能查看的访问者。
+- **防点击劫持**：Shell 给这个框画上自己的页脚（类型、标题、**打开**），框至少 160 × 120 px，只有露出这么大、并且在原地
+  停留半秒后才接受点击。页面不能在它上面画东西。页面的评论打开时，Shell 把它藏起来。
+- 页面只知道嵌入是否在运行：拿不到被嵌入作品的标题，从框里也只收到那件作品的页面主动发出的内容。
+
 ## 调用模型的页面和编辑器
 
 声明了 `sample` 的页面，以及编辑器里用模型的功能（Sheets 的 **Suggest tools**），在站点上（Node 或 Cloudflare）用的是**看的人自己
@@ -376,6 +394,7 @@ Agent 读到的带标注评论是什么样，见[连接电脑和 Agent](connecti
   例如 `group:oidc:corp:/design` 和 `group:plugin:teams:role:设计`。
 - **能点名分享给谁**（`OA_SHARE_PEOPLE`，默认 `email,domain,group`）：作品能按名字分享给哪几类人，用逗号分隔，取值
   `email`（一个人，按邮箱或按他在这个站点上的账号）、`domain`（邮箱已验证、属于某个域名的所有人）、`group`（登录方提供的群组）。
+  在还没人验证某个地址时分享给它，这份分享就一直按地址算：谁验证了这个地址就得到这个角色，改这个成员改的也是这份分享（已经有人验证过的地址，会直接分享给他的账号）。
   留空或写 `none`：谁也不能点名，只能用链接和公开访问分享。账号来自公共登录方（Google、GitHub）的站点应该设
   `OA_SHARE_PEOPLE=email`，免得有人分享给“gmail.com 的所有人”。关掉的那类人不会出现在发现文档和 `link.hello` 里，每一种分享途径
   （站点的分享面板、关联电脑的 `link.share`）都会拒绝它，并给出一句用户看得到的话。之前已经做出的这类分享会保留，仍列出、

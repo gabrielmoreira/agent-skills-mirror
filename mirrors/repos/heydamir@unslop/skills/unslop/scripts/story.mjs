@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { contentType, decodeStoryPath, resolveStoryFile } from "./story-path.mjs";
 
 const usage = "usage: node story.mjs <story.html> <out.mp4> [--wide], or node story.mjs <story.html> --play to watch it live in a browser window";
@@ -31,15 +31,6 @@ async function browserKit() {
   }
   console.error("Playwright is not installed. In your project, run `npm install -D playwright` followed by `npx playwright install chromium`.");
   process.exit(1);
-}
-
-if (!play) {
-  try {
-    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
-  } catch {
-    console.error("ffmpeg is not installed. Install it to render the video, for example `brew install ffmpeg`.");
-    process.exit(1);
-  }
 }
 
 const root = dirname(file);
@@ -72,6 +63,15 @@ if (frame.length !== 3 || frame.some((value) => !Number.isFinite(Number(value)))
   console.error(`unslop-frame must be three numbers, like "0 0 960", with a width above 0 — got "${frameRaw}"`);
   process.exit(1);
 }
+if (!play) {
+  try {
+    execFileSync("ffmpeg", ["-version"], { stdio: "ignore" });
+  } catch {
+    console.error("ffmpeg is not installed. Install it to render the video, for example `brew install ffmpeg`.");
+    process.exit(1);
+  }
+}
+
 const count = (pattern) => html.match(pattern)?.length ?? 0;
 const warn = (text) => console.warn(`warning: ${text}`);
 const swaps = count(/class="(?:[^"]*\s)?swap(?:\s[^"]*)?"/g);
@@ -130,7 +130,7 @@ const stage = `<!doctype html><html><head><meta charset="utf-8"><style>
   .credit { position: absolute; right: 28px; bottom: 24px; z-index: 20; padding: 7px 12px; border-radius: 999px; font: 500 15px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.01em; color: rgba(255,255,255,0.86); background: rgba(12,12,14,0.62); box-shadow: 0 0 0 1px rgba(255,255,255,0.1); backdrop-filter: blur(8px); }
   iframe { position: absolute; left: ${left}px; top: ${top}px; border: 0; width: ${pageWidth}px; height: ${pageHeight}px; transform-origin: 0 0; transform: scale(${scale}); background: transparent; }
 </style></head><body>
-  <iframe id="page" src="/__story/${encodeURIComponent(file.slice(root.length + 1))}"></iframe>
+  <iframe id="page" src="/__story/${encodeURIComponent(basename(file))}"></iframe>
   <div id="story-layer"></div>
   <div class="credit">unslop by @heydamir</div>
   <script>
@@ -411,6 +411,7 @@ const frames = join(root, ".story-frames");
 if (!play) {
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
+  mkdirSync(dirname(resolve(out)), { recursive: true });
 }
 
 const chrome = [process.env.CHROME_PATH, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"].find((path) => path && existsSync(path));

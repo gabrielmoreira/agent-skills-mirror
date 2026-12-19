@@ -1,0 +1,632 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/hw-boil, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      /* Caveat is NOT auto-resolved by the renderer — bundle it. Asset
+         paths are ROOT-RELATIVE (the project root is the base URL for all
+         compositions; ../ traversal is a lint error). Registry installs
+         ship the woff2 as an asset file targeting assets/fonts/. */
+      
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #17161a;
+        overflow: hidden;
+      }
+      /* ---- hw-boil -----------------------------------------------------
+         The hand-drawn "boil": jitter that re-poses only every N frames
+         (quake + frame-drop style). Pose is a pure function of quantized
+         timeline time through a seeded hash — fully seek-safe, renders
+         identically on every pass over the same frame. Ships the control
+         layer on top of the raw mechanic: hwBoilPose (the "boil" control —
+         authored amp/rot poses over the family-locked frameDrop), the
+         stroke matrix (hwStrokeTypes / hwStrokeApply / hwDrawOn — the
+         "strokeType" control: plain | soft | sharp | spray; spray is
+         index-seeded deterministic dots, NO feTurbulence anywhere) and the
+         curvature-adaptive pen-velocity ease (hwPenEase).
+
+         RULES:
+         - hwBoil owns x/y/rotation of the boiled element.
+           Transform-touching entrance/exit tweens go on a WRAPPER
+           around it, never the boiled element (non-transform tweens
+           like opacity don't contend and may ride it).
+         - One timeline has ONE onUpdate — hwOnUpdate is the dispatcher
+           that lets the boil coexist with sweep scalars etc. Register
+           every onUpdate-style render through it.
+         - Never boil an element carrying an SVG transform attribute —
+           nest a positioning <g> (or div) and boil the clean inner group.
+         - A textured path (sharp/spray) lives in its OWN svg inside the
+           boiled wrapper, so the stroke-matrix mask in that svg's defs
+           rides the boil with it (a mask left in a shared static svg
+           would clip the texture at jitter extremes). */
+      #hw-boil-root {
+        --hw-font-print: "Caveat", cursive;
+        --hw-font-script: "Caveat", cursive;
+        --hw-ink: #f4f2ec;
+        --hw-accent: #6d6dff;
+
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #17161a;
+        font-family: var(--hw-font-print, "Caveat", cursive);
+      }
+      #hw-boil-root svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #hw-boil-root path {
+        fill: none;
+        stroke: var(--hw-ink);
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #hw-b-arrow {
+        stroke: var(--hw-accent);
+        stroke-width: 7;
+      }
+      .hw-b-label {
+        position: absolute;
+        font-weight: 700;
+        font-size: 84px;
+        color: var(--hw-ink);
+        white-space: nowrap;
+      }
+      .hw-b-tag {
+        position: absolute;
+        font-family: "Inter", ui-sans-serif, sans-serif;
+        font-weight: 500;
+        font-size: 22px;
+        letter-spacing: 0.12em;
+        color: rgba(244, 242, 236, 0.62);
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-caveat.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-caveat/caveat-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-caveat/caveat-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Hand-drawn jitter that re-poses every N frames, as seek-safe helpers: pose derives from quantized timeline time through a seeded hash; includes the shared onUpdate dispatcher, a wobbled-ellipse path generator, the boil pose control (off/calm/lively over the family-locked frameDrop), a curvature-adaptive pen-velocity ease, and the completed stroke matrix (plain/soft/sharp/spray — spray is index-seeded deterministic dots, no turbulence) with texture-safe draw-on",
+ "class": "overlay",
+ "tags": [
+  "handwritten",
+  "effect",
+  "annotation"
+ ],
+ "seconds": 5.98,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.3,"cue":"draw","gain":0.45},{"at":0.7,"cue":"draw","gain":0.45},{"at":1.1,"cue":"draw","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="hw-boil-root"
+      data-composition-id="hw-boil-demo"
+      data-start="0"
+      data-duration="6"
+      data-width="1920"
+      data-height="1080"
+    >
+      <svg viewBox="0 0 1920 1080">
+        <g id="hw-b-arrow-g">
+          <path
+            id="hw-b-arrow"
+            d="M 910 780 C 1030 840, 1250 860, 1400 760 M 1400 760 l -64 -6 M 1400 760 l -18 58"
+          ></path>
+        </g>
+      </svg>
+      
+      <div
+        id="hw-b-sharp-w"
+        style="position: absolute; left: 185px; top: 320px; width: 390px; height: 280px"
+      >
+        <div id="hw-b-sharp-g" style="position: absolute; inset: 0">
+          <svg viewBox="0 0 390 280" style="overflow: visible">
+            <path id="hw-b-sharp"></path>
+          </svg>
+        </div>
+      </div>
+      <div
+        id="hw-b-spray-w"
+        style="position: absolute; left: 755px; top: 320px; width: 390px; height: 280px"
+      >
+        <div id="hw-b-spray-g" style="position: absolute; inset: 0">
+          <svg viewBox="0 0 390 280" style="overflow: visible">
+            <path id="hw-b-spray"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="hw-b-label" id="hw-b-word" style="left: 1430px; top: 700px">the boil</div>
+      <div class="hw-b-tag" style="left: 260px; top: 660px">STROKE "SHARP" · BOIL "CALM"</div>
+      <div class="hw-b-tag" style="left: 830px; top: 660px">STROKE "SPRAY" · BOIL "CALM"</div>
+      <div class="hw-b-tag" style="left: 1430px; top: 850px">BOIL "LIVELY"</div>
+      <div class="hw-b-tag" style="left: 910px; top: 930px">RAW hwBoil · FRAME DROP 1</div>
+      <div
+        id="hw-b-drv"
+        class="clip"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+      ></div>
+    </div>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+
+        // ---- copy these helpers into the host script ----
+
+        // Dispatcher: a GSAP timeline has ONE onUpdate. Register every
+        // per-frame render (boils, sweep scalars) through this instead of
+        // setting eventCallback directly, and they all coexist.
+        window.hwOnUpdate = function (tl, fn) {
+          if (!tl.__hwRenders) {
+            tl.__hwRenders = [];
+            tl.eventCallback("onUpdate", function () {
+              for (var i = 0; i < tl.__hwRenders.length; i++) tl.__hwRenders[i]();
+            });
+          }
+          tl.__hwRenders.push(fn);
+          fn();
+        };
+
+        window.hwHash = function (n, seed) {
+          var x = Math.sin(n * 127.1 + (seed || 1) * 311.7) * 43758.5453;
+          return (x - Math.floor(x)) * 2 - 1;
+        };
+
+        // The boil. Owns x/y/rotation of its targets — put entrance tweens
+        // on a wrapper. frameDrop = re-pose every N frames (3-4 classic).
+        window.hwBoil = function (tl, target, opts) {
+          opts = opts || {};
+          var amp = opts.amp !== undefined ? opts.amp : 1.6;
+          var rot = opts.rot !== undefined ? opts.rot : 0.5;
+          var fps = opts.fps || 30;
+          var drop = opts.frameDrop || 3;
+          var seed = opts.seed || 1;
+          var els = gsap.utils.toArray(target);
+          window.hwOnUpdate(tl, function () {
+            var step = Math.floor((tl.time() * fps) / drop);
+            for (var i = 0; i < els.length; i++) {
+              gsap.set(els[i], {
+                x: window.hwHash(step * 3 + i * 97, seed) * amp,
+                y: window.hwHash(step * 3 + 1 + i * 97, seed) * amp,
+                rotation: (opts.baseRot || 0) + window.hwHash(step * 3 + 2 + i * 97, seed) * rot,
+              });
+            }
+          });
+        };
+
+        // The boil CONTROL: authored amp/rot poses over the family-locked
+        // frameDrop 3; seed stays locked. Unknown pose → "calm" + console
+        // error (bounded-controls law).
+        window.hwBoilPose = function (tl, target, pose, opts) {
+          opts = opts || {};
+          var poses = { calm: { amp: 1.6, rot: 0.5 }, lively: { amp: 2.6, rot: 0.9 } };
+          if (pose === "off") return;
+          var p = poses[pose];
+          if (!p) {
+            console.error('hw: unknown boil pose "' + pose + '" — falling back to "calm"');
+            p = poses.calm;
+          }
+          window.hwBoil(tl, target, { amp: p.amp, rot: p.rot, frameDrop: 3, seed: opts.seed || 1 });
+        };
+
+        // Seeded hand-wobbled ellipse path (smooth quadratic chain).
+        window.hwWobbleEllipse = function (cx, cy, rx, ry, seed, wobblePct) {
+          wobblePct = wobblePct === undefined ? 3 : wobblePct;
+          var N = 14,
+            pts = [];
+          for (var i = 0; i < N; i++) {
+            var a = (i / N) * Math.PI * 2;
+            var wr = 1 + window.hwHash(i * 13 + 5, seed) * (wobblePct / 100);
+            pts.push([cx + Math.cos(a) * rx * wr, cy + Math.sin(a) * ry * wr]);
+          }
+          var mx = (pts[0][0] + pts[N - 1][0]) / 2,
+            my = (pts[0][1] + pts[N - 1][1]) / 2;
+          var d = "M" + mx.toFixed(1) + " " + my.toFixed(1);
+          for (var j = 0; j < N; j++) {
+            var p = pts[j],
+              q = pts[(j + 1) % N];
+            d +=
+              " Q" +
+              p[0].toFixed(1) +
+              " " +
+              p[1].toFixed(1) +
+              " " +
+              ((p[0] + q[0]) / 2).toFixed(1) +
+              " " +
+              ((p[1] + q[1]) / 2).toFixed(1);
+          }
+          return d;
+        };
+
+        /* ---- pen-velocity ease: pure function of the path geometry ----
+           Sample 25–75 curvature-adaptive points, speed ∝ 1/(1+k·curvature)
+           floored at 0.22 (a pen slows into curves, never stalls), integrate
+           ds/speed, invert to a normalized time→distance ease. Seek-safe:
+           no per-frame state. */
+        window.hwPenEase = function (pathEl, opts) {
+          opts = opts || {};
+          var kCurve = opts.kCurve !== undefined ? opts.kCurve : 10;
+          var L = pathEl.getTotalLength();
+          if (L <= 0)
+            return {
+              ease: function (t) {
+                return t;
+              },
+              samples: 2,
+              inkTime: 1,
+              len: 0,
+            };
+          var PRE = 48;
+          var pts = [];
+          for (var i = 0; i <= PRE; i++) pts.push(pathEl.getPointAtLength((L * i) / PRE));
+          var curv = [0];
+          for (i = 1; i < PRE; i++) {
+            var ax = pts[i].x - pts[i - 1].x,
+              ay = pts[i].y - pts[i - 1].y;
+            var bx = pts[i + 1].x - pts[i].x,
+              by = pts[i + 1].y - pts[i].y;
+            var la = Math.hypot(ax, ay) || 1e-6,
+              lb = Math.hypot(bx, by) || 1e-6;
+            var dot = Math.max(-1, Math.min(1, (ax * bx + ay * by) / (la * lb)));
+            curv.push(Math.acos(dot) / ((la + lb) / 2));
+          }
+          curv.push(0);
+          var mass = 0;
+          for (i = 0; i < curv.length; i++) mass += curv[i];
+          var N = Math.max(25, Math.min(75, Math.round(25 + mass * 18)));
+          var seg = L / N;
+          var times = [0];
+          var t = 0;
+          for (i = 1; i <= N; i++) {
+            var u = ((i - 0.5) / N) * PRE;
+            var i0 = Math.floor(u),
+              f = u - i0;
+            var c = curv[Math.min(i0, PRE)] * (1 - f) + curv[Math.min(i0 + 1, PRE)] * f;
+            var speed = Math.max(1 / (1 + kCurve * c * 14), 0.22);
+            t += seg / speed;
+            times.push(t);
+          }
+          var total = times[N];
+          for (i = 0; i <= N; i++) times[i] /= total;
+          var easeFn = function (p) {
+            if (p <= 0) return 0;
+            if (p >= 1) return 1;
+            var lo = 0,
+              hi = N;
+            while (hi - lo > 1) {
+              var mid = (lo + hi) >> 1;
+              if (times[mid] <= p) lo = mid;
+              else hi = mid;
+            }
+            var span = times[hi] - times[lo] || 1e-9;
+            return (lo + (p - times[lo]) / span) / N;
+          };
+          return { ease: easeFn, samples: N, inkTime: total, len: L };
+        };
+
+        /* ---- stroke matrix: plain | soft | sharp | spray ------------------
+           strokeType is a variant control. Authored constants per type;
+           unknown value → default ("plain") + console error (bounded-controls
+           law). sharp = micro stroke-dasharray gaps (dry marker) — draw-on
+           must therefore ride a MASK clone (the visible dasharray never
+           animates). spray = index-seeded deterministic dots along the path
+           via hwHash: position a pure function of path parameter + seed; NO
+           feTurbulence anywhere.
+           Returns { draw: pathToDashAnimate, group: maskedGroupOrNull } */
+        window.hwStrokeTypes = {
+          plain: {},
+          soft: { blur: 0.6 },
+          sharp: { dash: [3.0, 1.55] }, // × stroke-width
+          spray: {
+            coreOpacity: 0.5,
+            coreBlur: 0.4,
+            density: 0.16,
+            scatter: 2.6,
+            rMin: 1.1,
+            rMax: 2.6,
+          },
+        };
+        window.hwStrokeApply = function (pathEl, type, opts) {
+          opts = opts || {};
+          var cfg = window.hwStrokeTypes[type];
+          if (!cfg) {
+            console.error('hw: unknown strokeType "' + type + '" — falling back to "plain"');
+            type = "plain";
+            cfg = window.hwStrokeTypes.plain;
+          }
+          var svg = pathEl.ownerSVGElement;
+          var ns = "http://www.w3.org/2000/svg";
+          var w = parseFloat(getComputedStyle(pathEl).strokeWidth) || 6;
+          if (type === "plain") return { draw: pathEl, group: null, type: type };
+          if (type === "soft") {
+            pathEl.style.filter = "blur(" + cfg.blur + "px)";
+            return { draw: pathEl, group: null, type: type };
+          }
+          // sharp + spray: wrap in a masked group, draw-on animates the mask clone
+          var id =
+            opts.id ||
+            "hwsm-" + Math.abs(Math.round(window.hwHash((opts.seed || 1) * 13.7, 5) * 1e6));
+          var defs = svg.querySelector("defs");
+          if (!defs) {
+            defs = document.createElementNS(ns, "defs");
+            svg.insertBefore(defs, svg.firstChild);
+          }
+          var mask = document.createElementNS(ns, "mask");
+          mask.setAttribute("id", id);
+          mask.setAttribute("maskUnits", "userSpaceOnUse");
+          var clone = document.createElementNS(ns, "path");
+          clone.setAttribute("d", pathEl.getAttribute("d"));
+          clone.setAttribute("fill", "none");
+          clone.setAttribute("stroke", "#fff");
+          clone.setAttribute(
+            "stroke-width",
+            w * (type === "spray" ? 2 + (cfg.scatter * 2) / w : 1.7),
+          );
+          clone.setAttribute("stroke-linecap", "round");
+          clone.setAttribute("stroke-linejoin", "round");
+          mask.appendChild(clone);
+          defs.appendChild(mask);
+          var group = document.createElementNS(ns, "g");
+          group.setAttribute("mask", "url(#" + id + ")");
+          pathEl.parentNode.insertBefore(group, pathEl);
+          group.appendChild(pathEl);
+          if (type === "sharp") {
+            pathEl.setAttribute(
+              "stroke-dasharray",
+              (cfg.dash[0] * w).toFixed(1) + " " + (cfg.dash[1] * w).toFixed(1),
+            );
+          } else {
+            // spray: faint core + seeded dots
+            pathEl.setAttribute("stroke-opacity", cfg.coreOpacity);
+            pathEl.style.filter = "blur(" + cfg.coreBlur + "px)";
+            var len = pathEl.getTotalLength();
+            var n = Math.round(len * cfg.density * (opts.densityScale || 1));
+            var seed = opts.seed || 1;
+            var dots = document.createElementNS(ns, "g");
+            for (var i = 0; i < n; i++) {
+              var t = Math.min(
+                1,
+                Math.max(0, (i + 0.5) / n + (window.hwHash(i * 7, seed) * 0.35) / n),
+              );
+              var pt = pathEl.getPointAtLength(t * len);
+              var pt2 = pathEl.getPointAtLength(Math.min(len, t * len + 0.5));
+              var tx = pt2.x - pt.x,
+                ty = pt2.y - pt.y;
+              var tl2 = Math.hypot(tx, ty) || 1;
+              var nx = -ty / tl2,
+                nyv = tx / tl2;
+              var off = window.hwHash(i * 7 + 1, seed) * (cfg.scatter + w * 0.55);
+              var r = cfg.rMin + Math.abs(window.hwHash(i * 7 + 2, seed)) * (cfg.rMax - cfg.rMin);
+              var c = document.createElementNS(ns, "circle");
+              c.setAttribute("cx", (pt.x + nx * off).toFixed(1));
+              c.setAttribute("cy", (pt.y + nyv * off).toFixed(1));
+              c.setAttribute("r", r.toFixed(2));
+              c.setAttribute("fill", getComputedStyle(pathEl).stroke);
+              dots.appendChild(c);
+            }
+            group.appendChild(dots);
+          }
+          return { draw: clone, group: group, type: type };
+        };
+
+        /* Draw-on across the stroke matrix: dash-animate whatever
+           hwStrokeApply says. Optionally pen-velocity eased (opts.pen: true). */
+        window.hwDrawOn = function (tl, applied, at, dur, opts) {
+          opts = opts || {};
+          var p = applied.draw;
+          var len = p.getTotalLength();
+          // the draw target is always solid (plain/soft: the path itself; sharp/spray:
+          // the mask clone — the visible path keeps its texture dasharray untouched)
+          p.setAttribute("stroke-dasharray", len + " " + len);
+          p.setAttribute("stroke-dashoffset", len);
+          gsap.set(p, { opacity: 0 }); // kill the round-cap start nub pre-draw
+          var ease = opts.pen ? window.hwPenEase(p, opts).ease : opts.ease || "power2.inOut";
+          tl.set(p, { opacity: 1 }, at);
+          tl.to(
+            p,
+            { strokeDashoffset: 0, duration: dur === undefined ? 0.7 : dur, ease: ease },
+            at,
+          );
+        };
+
+        // ---- demo scene: non-default control states, labeled ----
+        var sharpPath = document.getElementById("hw-b-sharp");
+        sharpPath.setAttribute("d", window.hwWobbleEllipse(195, 140, 175, 120, 4, 3.2));
+        var sprayPath = document.getElementById("hw-b-spray");
+        sprayPath.setAttribute("d", window.hwWobbleEllipse(195, 140, 175, 120, 7, 3.2));
+
+        var tl = gsap.timeline({ paused: true });
+
+        /* stroke matrix, non-default states side by side: sharp (pen-eased
+           draw-on) and spray (index-seeded deterministic dots) — both drawn
+           through the mask-safe hwDrawOn */
+        var sharpApplied = window.hwStrokeApply(sharpPath, "sharp", {
+          seed: 4,
+          id: "hw-b-mask-sharp",
+        });
+        window.hwDrawOn(tl, sharpApplied, 0.3, 0.9, { pen: true });
+        var sprayApplied = window.hwStrokeApply(sprayPath, "spray", {
+          seed: 6,
+          id: "hw-b-mask-spray",
+        });
+        window.hwDrawOn(tl, sprayApplied, 0.7, 0.9, { pen: true });
+
+        /* raw draw-on entrance for the arrow (not routed through the matrix) */
+        var arrow = document.getElementById("hw-b-arrow");
+        var alen = arrow.getTotalLength();
+        gsap.set(arrow, { strokeDasharray: alen, strokeDashoffset: alen });
+        tl.to(arrow, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, 1.1);
+
+        gsap.set("#hw-b-word", { opacity: 0 });
+        tl.to("#hw-b-word", { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.6);
+
+        /* boil control states (calm / calm / lively) + one raw frantic
+           character, one dispatcher */
+        window.hwBoilPose(tl, "#hw-b-sharp-g", "calm", { seed: 2 });
+        window.hwBoilPose(tl, "#hw-b-spray-g", "calm", { seed: 6 });
+        window.hwBoilPose(tl, "#hw-b-word", "lively", { seed: 9 });
+        window.hwBoil(tl, "#hw-b-arrow-g", { amp: 2.6, rot: 0.7, frameDrop: 1, seed: 5 });
+
+        tl.set("#hw-boil-root", { visibility: "hidden" }, 5.98);
+        window.__timelines["hw-boil-demo"] = tl;
+      })();
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

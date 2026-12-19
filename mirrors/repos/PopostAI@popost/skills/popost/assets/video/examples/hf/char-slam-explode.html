@@ -1,0 +1,546 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/char-slam-explode, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (char-slam-explode.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "text", "type": "string", "role": "content", "label": "Headline", "description": "Text split into glyphs for the scatter and slam.", "default": "Impact" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Headline and glow color.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "spread", "type": "enum", "role": "motion", "label": "Spread", "description": "Distance and rotation of the scattered glyphs.", "default": "tight", "options": [{ "value": "tight", "label": "Tight" }, { "value": "wild", "label": "Wild" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Char Slam Explode Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0c0e;
+      }
+
+      #root {
+        --bg: #0b0c0e;
+        --fg: #f7f8fa;
+        --surface: #15181e;
+        --border: #343943;
+        --font-display: Inter, system-ui, sans-serif;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 44%, #1a1722 0%, var(--bg) 72%);
+      }
+
+      .mount-card {
+        width: 82%;
+        height: 64%;
+        left: 9%;
+        top: 18%;
+        container-type: size;
+        overflow: hidden;
+        border: 1px solid rgba(247, 248, 250, 0.12);
+        border-radius: 32px;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        box-shadow: 0 54px 120px rgba(0, 0, 0, 0.46);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Headline glyphs hold in a deterministic scatter, then reassemble with an overshooting slam and a three-frame landing shake.",
+ "class": "particles",
+ "tags": [
+  "motion-primitive",
+  "typography",
+  "text-treatment",
+  "scatter",
+  "slam",
+  "impact"
+ ],
+ "seconds": 3.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "text",
+   "type": "text",
+   "default": "Impact",
+   "maxLength": 200,
+   "what": "Text split into glyphs for the scatter and slam."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Headline and glow color."
+  },
+  {
+   "name": "spread",
+   "type": "choice",
+   "default": "tight",
+   "options": [
+    "tight",
+    "wild"
+   ],
+   "what": "Distance and rotation of the scattered glyphs."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"text":"Detonate","accent":"violet","spread":"wild"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.58,"cue":"impact","gain":0.85}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="char-slam-explode-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="3.5"
+      data-fps="30"
+    >
+      <div
+        id="char-slam-explode-mount"
+        class="mount-card clip"
+        data-composition-id="char-slam-explode"
+       
+        data-variable-values='{"text":"Detonate","accent":"violet","spread":"wild"}'
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="0"
+        data-width="1574"
+        data-height="691"
+       data-popost-variables="--text: Detonate; --accent: violet; --spread: wild;" data-popost-host>
+      <div id="root--m1" data-composition-id="char-slam-explode" data-duration="3.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .cse-clip,
+          .cse-stage {
+            position: absolute;
+            inset: 0;
+            width: 100cqw;
+            height: 100cqh;
+          }
+
+          .cse-clip {
+            overflow: hidden;
+          }
+
+          .cse-stage {
+            display: grid;
+            place-items: center;
+            will-change: transform;
+          }
+
+          .cse-headline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60cqw;
+            min-height: 32cqh;
+            color: var(--cse-accent, #71f5a7);
+            font-size: var(--cse-font-size, min(10cqw, 27cqh));
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.045em;
+            text-align: center;
+            text-shadow:
+              0 0 2.8cqh color-mix(in srgb, var(--cse-accent, #71f5a7) 28%, transparent),
+              0 1.2cqh 4.5cqh color-mix(in srgb, #000 58%, transparent);
+            white-space: nowrap;
+            transform-origin: 50% 50%;
+            will-change: transform, opacity;
+          }
+
+          .cse-glyph {
+            display: inline-block;
+            flex: 0 0 auto;
+            white-space: pre;
+            transform-origin: 50% 55%;
+            will-change: transform;
+          }
+        </style>
+
+        <div
+          id="char-slam-explode-clip"
+          class="cse-clip clip"
+          data-start="0"
+          data-duration="3.5"
+          data-track-index="0"
+        >
+          <div class="cse-stage">
+            <div class="cse-headline" role="heading" aria-level="1"></div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".cse-stage");
+            var headline = root.querySelector(".cse-headline");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var text = vars.text == null ? "Impact" : String(vars.text);
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #b895ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            var spread = vars.spread === "wild" ? "wild" : "tight";
+            var spreadValues = {
+              tight: { x: 9, y: 10, rotation: 12 },
+              wild: { x: 17, y: 19, rotation: 22 },
+            };
+
+            root.style.setProperty("--cse-accent", accentColors[accent]);
+            headline.setAttribute("aria-label", text);
+
+            var characters = Array.from(text);
+            characters.forEach(function (character, index) {
+              var glyph = document.createElement("span");
+              glyph.id = "char-slam-explode-glyph-" + index;
+              glyph.className = "cse-glyph";
+              glyph.textContent = /\s/.test(character) ? "\u00a0" : character;
+              glyph.setAttribute("aria-hidden", "true");
+              headline.appendChild(glyph);
+            });
+
+            // Conservative one-em-per-character fitting keeps any glyph mix
+            // inside the 60cqw composed width. The height cap protects short,
+            // wide mounts, while the surrounding clearance protects wild
+            // scatter and the return overshoot.
+            var fittedCqw = Math.min(13.5, 60 / Math.max(1, characters.length));
+            root.style.setProperty(
+              "--cse-font-size",
+              "min(" + fittedCqw.toFixed(3) + "cqw, 27cqh)",
+            );
+
+            // Fixed-seed LCG table, generated at build time. Each row stores
+            // normalized x, y, and rotation values. Long strings wrap the
+            // authored table without introducing runtime randomness.
+            var scatterTable = [
+              [-0.9, -0.038, 0.677],
+              [0.61, 0.716, -0.967],
+              [0.418, 0.575, 0.822],
+              [-0.76, -0.451, 0.944],
+              [-0.621, 0.579, -0.215],
+              [0.714, 0.437, -0.824],
+              [0.577, 0.567, 0.464],
+              [0.902, 0.346, 0.016],
+              [-0.526, 0.743, -0.275],
+              [-0.571, -0.353, 0.954],
+              [-0.666, 0.61, -0.075],
+              [-0.122, 0.875, -0.783],
+              [-0.141, 0.726, -0.659],
+              [0.606, -0.665, -0.713],
+              [-0.962, 0.131, 0.307],
+              [0.227, 0.813, -0.979],
+              [0.264, -0.754, -0.013],
+              [-0.4, 0.903, 0.573],
+              [0.393, 0.542, -0.992],
+              [0.884, -0.313, -0.834],
+              [-0.048, 0.707, -0.331],
+              [-0.766, 0.226, 0.567],
+              [0.207, 0.734, -0.714],
+              [-0.677, -0.614, 0.462],
+              [0.389, -0.542, -0.384],
+              [0.497, 0.716, 0.414],
+              [0.729, -0.59, -0.774],
+              [0.665, -0.061, -0.58],
+              [-0.758, -0.546, 0.364],
+              [0.113, 0.667, -0.202],
+              [0.963, 0.171, 0.47],
+              [0.662, -0.295, 0.912],
+              [0.555, 0.548, 0.952],
+              [-0.132, -0.677, 0.685],
+              [-0.758, 0.133, -0.469],
+              [-0.296, 0.697, 0.61],
+              [-0.27, 0.786, -0.677],
+              [-0.781, -0.478, -0.384],
+              [-0.216, -0.633, -0.949],
+              [0.721, -0.452, -0.62],
+              [-0.434, 0.816, 0.526],
+              [-0.794, 0.014, -0.971],
+              [-0.683, -0.158, 0.844],
+              [-0.914, 0.066, 0.396],
+              [0.157, -0.721, -0.188],
+              [0.662, -0.087, 0.573],
+              [-0.732, 0.651, -0.935],
+              [0.35, 0.605, 0.152],
+              [-0.317, -0.668, 0.206],
+              [0.139, 0.822, -0.11],
+              [-0.821, 0.464, 0.347],
+              [-0.668, -0.527, -0.879],
+              [-0.578, -0.444, 0.673],
+              [0.573, 0.744, 0.819],
+              [-0.52, -0.449, 0.256],
+              [-0.053, -0.703, 0.258],
+              [-0.646, 0.266, -0.551],
+              [-0.728, -0.448, -0.488],
+              [-0.547, -0.5, -0.099],
+              [0.714, 0.091, 0.084],
+              [-0.114, 0.764, -0.357],
+              [0.02, -0.706, -0.59],
+              [0.144, -0.947, -0.95],
+              [-0.851, 0.232, -0.445],
+            ];
+            var glyphs = Array.from(root.querySelectorAll(".cse-glyph"));
+            var scatter = spreadValues[spread];
+
+            glyphs.forEach(function (glyph, index) {
+              var values = scatterTable[index % scatterTable.length];
+              gsap.set(glyph, {
+                x: (values[0] * scatter.x).toFixed(3) + "cqw",
+                y: (values[1] * scatter.y).toFixed(3) + "cqh",
+                rotation: values[2] * scatter.rotation,
+                scale: 0.82,
+              });
+            });
+
+            var IN_BASE = 1.64;
+            var OUT_BASE = 0.4;
+            var RETURN_AT_BASE = 0.58;
+            var RETURN_DURATION_BASE = 0.66;
+            var STAGGER_BASE = 0.28;
+            var LAND_AT_BASE = RETURN_AT_BASE + RETURN_DURATION_BASE + STAGGER_BASE;
+            var SHAKE_FRAME_BASE = 1 / 30;
+            var STILL_HOLD_BASE = 0.3;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var baseTotal = IN_BASE + OUT_BASE;
+            var envelopeScale = duration < baseTotal ? duration / baseTotal : 1;
+            var IN = IN_BASE * envelopeScale;
+            var OUT = OUT_BASE * envelopeScale;
+            var RETURN_AT = RETURN_AT_BASE * envelopeScale;
+            var RETURN_DURATION = RETURN_DURATION_BASE * envelopeScale;
+            var STAGGER = STAGGER_BASE * envelopeScale;
+            var LAND_AT = LAND_AT_BASE * envelopeScale;
+            var SHAKE_FRAME = SHAKE_FRAME_BASE * envelopeScale;
+            var HOLD = Math.max(0, duration - IN - OUT);
+            var ACTIVE_HOLD = Math.max(0, HOLD - Math.min(STILL_HOLD_BASE, HOLD));
+            var HOLD_START = IN;
+            var OUT_START = IN + HOLD;
+
+            var tl = gsap.timeline({ paused: true });
+
+            tl.to(
+              glyphs,
+              {
+                x: 0,
+                y: 0,
+                rotation: 0,
+                scale: 1,
+                duration: RETURN_DURATION,
+                ease: "back.out(1.7)",
+                stagger: { amount: STAGGER, from: "center" },
+              },
+              RETURN_AT,
+            );
+
+            tl.to(
+              stage,
+              { x: "0.55cqw", y: "-0.3cqh", duration: SHAKE_FRAME, ease: "power2.out" },
+              LAND_AT,
+            );
+            tl.to(stage, {
+              x: "-0.38cqw",
+              y: "0.2cqh",
+              duration: SHAKE_FRAME,
+              ease: "power2.out",
+            });
+            tl.to(stage, { x: 0, y: 0, duration: SHAKE_FRAME, ease: "power2.out" });
+
+            if (ACTIVE_HOLD > 0) {
+              tl.fromTo(
+                headline,
+                { y: 0 },
+                {
+                  y: "-0.4cqh",
+                  duration: ACTIVE_HOLD / 2,
+                  ease: "sine.inOut",
+                  yoyo: true,
+                  repeat: 1,
+                  immediateRender: false,
+                },
+                HOLD_START,
+              );
+            }
+
+            tl.to(
+              headline,
+              { opacity: 0, scale: 0.96, duration: OUT, ease: "power2.in" },
+              OUT_START,
+            );
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["char-slam-explode"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["char-slam-explode-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

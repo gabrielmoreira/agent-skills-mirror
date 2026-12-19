@@ -1279,7 +1279,7 @@ as quoted third-party text inside a directional isolate (such as `<bdi>`) beside
 - `GET /health`
 
 **Sessions** (durable session manager)
-- `GET /v1/sessions?limit=50&search=<fuzzy>&include_archived=false&archived_only=false&workspace=<path>&sort=recent|name|size`
+- `GET /v1/sessions?limit=50&search=<fuzzy>&include_archived=false&archived_only=false&include_non_interactive=false&workspace=<path>&sort=recent|name|size`
 - `GET /v1/sessions/summary?…` (same query params; projected row shape)
 - `GET /v1/sessions/{id}` (add `?peek=true&entries=12` for a bounded, redacted
   read-only peek instead of the full transcript). The full response carries
@@ -1315,7 +1315,10 @@ with the same meaning, and `search` is the same fuzzy match (title, id,
 workspace — substring, then subsequence) the TUI session picker and the workbar
 Sessions list use. All three surfaces run one projection
 (`crates/engine/src/session_projection.rs`), so a listing cannot differ between
-the terminal and the dashboard.
+the terminal and the dashboard. Sessions saved by `exec` or
+`--output-format stream-json` are left out of the default listing until resumed
+interactively; pass `include_non_interactive=true` to include them, and note
+that `GET /v1/sessions/{id}` still serves them by id.
 
 `GET /v1/sessions/summary` returns rows that are field-compatible with
 `GET /v1/threads/summary` — `id`, `title`, `preview`, `model`, `mode`,
@@ -3509,7 +3512,8 @@ missing file a 404.
 **Voice** (host dictation & uploaded voice / TTS, CW-8218)
 - `GET /v1/voice` — capability: `available` (host mic recorder),
   `upload_available`, `tts_available`, detected `recorder` command, resolved
-  `asr` `{kind, model}`, `modes`, `send_phrases`, `max_record_seconds`,
+  `asr` and `tts` `{kind, model, reason, message}` (`reason` and `message`
+  are null when ready), `modes`, `send_phrases`, `max_record_seconds`,
   `max_upload_bytes`, `tts_voices`
 - `POST /v1/voice/dictate` — record then transcribe → `{ ok, text }`
 - `POST /v1/voice/send` — same capture with the "send it" / 发送/發送
@@ -3524,11 +3528,13 @@ missing file a 404.
   requiring a host microphone (`CODEWHALE_DISABLE_VOICE=1` does not block
   uploaded audio)
 - `POST /v1/voice/tts` `{ "text", "voice", "voice_id", "format",
-  "filter_markdown" }` — synthesize speech audio via the active Xiaomi MiMo or
-  configured DeepSeek Tools TTS route and answer JSON `{ ok: true, mime_type,
+  "filter_markdown" }` — synthesize speech with the shared Engine voice
+  backend (Xiaomi MiMo, DeepSeek Tools, or host OS WAV) and answer JSON `{ ok: true, mime_type,
   audio_base64, voice_id, provider, model, format }` or `{ ok: false, reason,
   message }`
 
+The Runtime and terminal read the same `[voice]` settings, configurable via
+`codewhale voice setup`; see [Voice input](VOICE_INPUT.md).
 The runtime owns the host microphone, uploaded audio decoding, TTS synthesis,
 and ASR dispatch — the same implementation the TUI's `/voice` commands run,
 headless. Recording is one blocking capture per host (requests serialize; the
@@ -3539,7 +3545,7 @@ auth; uploaded audio and TTS support DeepSeek `/v1/tools/asr` and
 selected ASR backend. If local whisper or Groq fails, the error stays on that
 backend: the runtime never retries the recording or composer text with the
 active model provider. Select provider ASR explicitly to use that route.
-Failure is data: `no_recorder`, `no_speech`, `no_provider_auth`,
+Failure is data: `no_recorder`, `no_speech`, `no_provider_auth`, `missing_dependency`,
 `invalid_input`, `transcription_failed`, `synthesis_failed`.
 `CODEWHALE_DISABLE_VOICE=1` is an operator kill-switch for host microphone
 recording (`available: false`), while uploaded audio continues to follow
@@ -3746,6 +3752,28 @@ clearing the overlay takes effect from the next turn. The response omits
 `configPath` because no config document is saved.
 Request bodies reject unknown fields, so an older Engine that does not support
 `scope` rejects a session request instead of silently storing its key.
+
+For cloud handoffs, a session-scoped PUT can also carry a `source_revision`
+(`mrev_` followed by 32 lowercase hex digits). The memory-only receipt echoes
+it. `GET /v1/providers/{id}/key/revision` reports
+`session_key_revisions: true`, the active `source_revision` (or `null`),
+and `selected_billing_route` (the selected StepFun route, or `null`).
+`POST /v1/providers/{id}/key/revoke` takes `{"source_revision":"mrev_…"}`
+and returns that revision with `revoked: true` and whether its matching key
+was `cleared`. Both routes report `provider`, `scope: "session"` and
+`backend: "memory"`, never the key. Revocation preserves any other key and
+rejects subsequent PUTs for the revoked revision and exact provider with
+`409`, even when no matching key was present at revocation. A refused PUT
+does not cancel a pending provider browser sign-in. If a revisioned key
+changes or is revoked between preflight and admission, the Engine refuses
+that request before dispatch. An Auto chat classifier and its parent turn
+are admitted separately. If either is refused for a stale key, the same
+`operation_key` can be retried after installing a live key; usage from a
+classifier that already ran is retained. A request already sent finishes,
+but every later model request from a client holding the revoked or replaced
+key is refused before it is sent, including requests from turns, agents and
+other actions already in progress. Revocations are kept in memory until
+Engine restart.
 
 Set `CODEWHALE_RUNTIME_KEY_SCOPE=session` before HTTP startup to require
 session-only provider keys. A durable request, including one that omits

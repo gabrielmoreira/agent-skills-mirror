@@ -130,9 +130,9 @@ the profile's hook dialect is `claude-code`.
 
 The hooks and the agent's own commands have `CODEBUDDY_SESSION_ID`, and the hooks register the session with the task's
 folder. WorkBuddy gives MCP servers no session variable, and every task runs in the one app process (the MCP server's
-`CODEBUDDY_PROJECT_DIR` is `~/WorkBuddy`, not the task's folder), so the daemon matches a tool call to the WorkBuddy
-session registered most recently. With two tasks working at the same time, an artifact may be recorded as the other
-task's, and its comments go there. One task at a time is reliable.
+`CODEBUDDY_PROJECT_DIR` is `~/WorkBuddy`, not the task's folder).
+The daemon uses a process or recent hook only when it identifies one session. If several sessions match, check
+`root` for the folder. The new artifact has no owner, and comments wait until a session takes it over.
 
 ## Pages that ask a model
 

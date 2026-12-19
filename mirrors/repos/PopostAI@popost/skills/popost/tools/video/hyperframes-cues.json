@@ -1,0 +1,1837 @@
+{
+ "ascii-trail-reveal": {
+  "cues": [
+   {
+    "at": 0.367,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "camera-dolly-zoom": {
+  "cues": [
+   {
+    "at": 0.2,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "curtain-reveal": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "device-frame-stage": {
+  "cues": [
+   {
+    "at": 0.2,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "echo-smear": {
+  "cues": [
+   {
+    "at": 0.233,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "hw-scribble-transition": {
+  "cues": [
+   {
+    "at": 0.133,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 1.42,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 1.433,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 1.53,
+    "cue": "type",
+    "gain": 0.3
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "line-swap": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.3,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.52,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.667,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "lt-neon-border": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "notification-pileup": {
+  "cues": [
+   {
+    "at": 0.167,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "stitched-text-draw": {
+  "cues": [
+   {
+    "at": 0.167,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "stop-motion-cadence": {
+  "cues": [
+   {
+    "at": 0.5,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "ui-3d-reveal": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 7.3,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.9,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 8.167,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 8.35,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 8.5,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 11.7,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 2,
+  "removed": 1
+ },
+ "us-map-hex": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 0.83,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "variable-font-flex": {
+  "cues": [
+   {
+    "at": 0.167,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-blur": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9.15,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 12,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 17.1,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-destruction": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 8,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 11.1,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-dissolve": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 12,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 16.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 21.6,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-mechanical": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 4.5,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9.3,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9.42,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 12.6,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-other": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 12,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 17.1,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-push": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 4.5,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 9,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 12,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 13.5,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 16.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 18.1,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 21.6,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-scale": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.233,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 7.5,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 12.6,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "transitions-light": {
+  "cues": [
+   {
+    "at": 5.2,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 5.5,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 15.2,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "extended-keyframe": {
+  "cues": [
+   {
+    "at": 1.9,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.9,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "grid-pixelate-wipe": {
+  "cues": [
+   {
+    "at": 2.133,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "kinetic-type-swap": {
+  "cues": [
+   {
+    "at": 0.567,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.7,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "lt-bold-block": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 4.433,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "lt-mask-reveal": {
+  "cues": [
+   {
+    "at": 0.12,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 0.16,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 4.4,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "news-ticker": {
+  "cues": [
+   {
+    "at": 0.033,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 0.233,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.42,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "per-word-crossfade": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "slot-machine-roll": {
+  "cues": [
+   {
+    "at": 0.6,
+    "cue": "tick",
+    "gain": 0.35
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "card-resize": {
+  "cues": [
+   {
+    "at": 0.533,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 1
+ },
+ "colorama-wipe": {
+  "cues": [
+   {
+    "at": 0.533,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "press-ripple": {
+  "cues": [
+   {
+    "at": 0.3,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "social-proof-card": {
+  "cues": [
+   {
+    "at": 0.367,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "text-shimmer": {
+  "cues": [
+   {
+    "at": 1,
+    "cue": "shimmer",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "code-shader-dissolve": {
+  "cues": [
+   {
+    "at": 0.567,
+    "cue": "type",
+    "gain": 0.35
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "cross-warp-morph": {
+  "cues": [
+   {
+    "at": 1.667,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "domain-warp-dissolve": {
+  "cues": [
+   {
+    "at": 1.367,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "flash-through-white": {
+  "cues": [
+   {
+    "at": 1.3,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "freeze-frame-dressing": {
+  "cues": [
+   {
+    "at": 1.033,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "gravitational-lens": {
+  "cues": [
+   {
+    "at": 1,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "halftone-dissolve": {
+  "cues": [
+   {
+    "at": 1.033,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "parallax-unzoom": {
+  "cues": [
+   {
+    "at": 1.467,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "rack-focus": {
+  "cues": [
+   {
+    "at": 1.5,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "ridged-burn": {
+  "cues": [
+   {
+    "at": 1,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "sdf-iris": {
+  "cues": [
+   {
+    "at": 1.1,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "segmentation-flood": {
+  "cues": [
+   {
+    "at": 0.767,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "skeleton-reveal": {
+  "cues": [
+   {
+    "at": 1.3,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "slit-scan-reveal": {
+  "cues": [
+   {
+    "at": 0.8,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "agent-cursor": {
+  "cues": [
+   {
+    "at": 2.067,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "ai-answer-rank": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.933,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 4.41,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 4.57,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 4.73,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 6.233,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 7.11,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 7.133,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 3,
+  "removed": 0
+ },
+ "apple-money-count": {
+  "cues": [
+   {
+    "at": 0,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.167,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.19,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 4.267,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "canopy-part-title": {
+  "cues": [
+   {
+    "at": 0.567,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "caption-particle-burst": {
+  "cues": [
+   {
+    "at": 2.1,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.21,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.2,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.95,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.11,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 6.567,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.34,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "code-snippet-dark-2026": {
+  "cues": [
+   {
+    "at": 0,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.1,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 1.333,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 1.54,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.633,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 1.82,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.87,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.933,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 3.767,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.07,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.167,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 4.35,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.55,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 5,
+  "removed": 0
+ },
+ "code-snippet-dark-modern": {
+  "cues": [
+   {
+    "at": 0,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.1,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 1.333,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 1.54,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.633,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 1.82,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.87,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.933,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 3.767,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.07,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.233,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 4.35,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 7.55,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 5,
+  "removed": 0
+ },
+ "code-typing": {
+  "cues": [
+   {
+    "at": 0.933,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 0.933,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 2.24,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 2.38,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 2.89,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.42,
+    "cue": "type",
+    "gain": 0.3
+   },
+   {
+    "at": 4.32,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.4,
+    "cue": "type",
+    "gain": 0.3
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "confetti": {
+  "cues": [
+   {
+    "at": 0.767,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "cursor-glyph-trail": {
+  "cues": [
+   {
+    "at": 0.133,
+    "cue": "click",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "cursor-zoom-follow": {
+  "cues": [
+   {
+    "at": 0.167,
+    "cue": "click",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "dart-cursor": {
+  "cues": [
+   {
+    "at": 1.733,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 2.88,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "exploded-stack": {
+  "cues": [
+   {
+    "at": 0.7,
+    "cue": "impact",
+    "gain": 0.85
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "glass-shard-title": {
+  "cues": [
+   {
+    "at": 0.733,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "hf-kinetic-type": {
+  "cues": [
+   {
+    "at": 0,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 0,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 0.9,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 2.1,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 3.23,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 4.7,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 11.4,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "kinetic-type": {
+  "cues": [
+   {
+    "at": 0.2,
+    "cue": "tick",
+    "gain": 0.35
+   }
+  ],
+  "moved": 0,
+  "removed": 4
+ },
+ "marker-checklist-card": {
+  "cues": [
+   {
+    "at": 1.3,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 1.933,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 2.5,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 3.033,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 3,
+  "removed": 0
+ },
+ "mk-usage-arc": {
+  "cues": [
+   {
+    "at": 0.433,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "nyc-paris-flight": {
+  "cues": [
+   {
+    "at": 0.24,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.58,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.73,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 0.89,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 1.11,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 1.16,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 1.37,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 2,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 2.25,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 2.69,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 3.13,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 3.57,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 4.18,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.2,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 4.36,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.99,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 2,
+  "removed": 0
+ },
+ "orbit-card": {
+  "cues": [
+   {
+    "at": 0.333,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "particle-image-reveal": {
+  "cues": [
+   {
+    "at": 0.133,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "particle-text-dissolve": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "play-mode": {
+  "cues": [
+   {
+    "at": 0.433,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 1.87,
+    "cue": "pop",
+    "gain": 0.65
+   },
+   {
+    "at": 14.65,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "rgb-glitch-text": {
+  "cues": [
+   {
+    "at": 0.633,
+    "cue": "glitch",
+    "gain": 0.6
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "scroll-camera-story": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.95,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 2.033,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 3.25,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "settings-toggle-flow": {
+  "cues": [
+   {
+    "at": 0.367,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 0.55,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "shape-morph": {
+  "cues": [
+   {
+    "at": 1.1,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 2.867,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "spain-map": {
+  "cues": [
+   {
+    "at": 0.1,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "spring-pop": {
+  "cues": [
+   {
+    "at": 0.2,
+    "cue": "shimmer",
+    "gain": 0.5
+   },
+   {
+    "at": 0.267,
+    "cue": "sparkle",
+    "gain": 0.48
+   },
+   {
+    "at": 0.33,
+    "cue": "pop",
+    "gain": 0.7
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "swiss-grid": {
+  "cues": [
+   {
+    "at": 0.233,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.86,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 1.86,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 4.68,
+    "cue": "whoosh",
+    "gain": 0.5
+   },
+   {
+    "at": 4.68,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 8.88,
+    "cue": "tick",
+    "gain": 0.3
+   },
+   {
+    "at": 9.16,
+    "cue": "pop",
+    "gain": 0.65
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "ticker-takeover": {
+  "cues": [
+   {
+    "at": 2.4,
+    "cue": "tick",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "us-map": {
+  "cues": [
+   {
+    "at": 0.133,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "us-map-bubble": {
+  "cues": [
+   {
+    "at": 0.167,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 1
+ },
+ "us-map-flow": {
+  "cues": [
+   {
+    "at": 0.133,
+    "cue": "swish",
+    "gain": 0.45
+   },
+   {
+    "at": 3.7,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 3.9,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.1,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.3,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.5,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.7,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 4.9,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 5.1,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 5.3,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 5.5,
+    "cue": "draw",
+    "gain": 0.45
+   },
+   {
+    "at": 5.7,
+    "cue": "draw",
+    "gain": 0.45
+   }
+  ],
+  "moved": 2,
+  "removed": 1
+ },
+ "world-map": {
+  "cues": [
+   {
+    "at": 0.2,
+    "cue": "swish",
+    "gain": 0.45
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "chromatic-radial-split": {
+  "cues": [
+   {
+    "at": 1.733,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "ripple-waves": {
+  "cues": [
+   {
+    "at": 1.367,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "cinematic-zoom": {
+  "cues": [
+   {
+    "at": 1.6,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "swirl-vortex": {
+  "cues": [
+   {
+    "at": 1.067,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "thermal-distortion": {
+  "cues": [
+   {
+    "at": 1.533,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "whip-pan": {
+  "cues": [
+   {
+    "at": 1.033,
+    "cue": "whoosh",
+    "gain": 0.5
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "code-slice-hero": {
+  "cues": [
+   {
+    "at": 1.4,
+    "cue": "type",
+    "gain": 0.35
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "code-snippet-apple-terminal-pro": {
+  "cues": [
+   {
+    "at": 2.3,
+    "cue": "type",
+    "gain": 0.3
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "glitch": {
+  "cues": [
+   {
+    "at": 1.367,
+    "cue": "glitch",
+    "gain": 0.6
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "vfx-magnetic": {
+  "cues": [
+   {
+    "at": 1.033,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ },
+ "vfx-portal": {
+  "cues": [
+   {
+    "at": 1.533,
+    "cue": "swish",
+    "gain": 0.4
+   }
+  ],
+  "moved": 1,
+  "removed": 0
+ }
+}

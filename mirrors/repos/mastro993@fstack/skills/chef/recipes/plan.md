@@ -17,6 +17,8 @@
    - a scenario on the real app through [**verify**](../../verify/SKILL.md): its verdict today is not verified, and its rerun command is kept;
    - a number through [**measure**](../../measure/SKILL.md): its baseline, short of the target.
 
+   Write the check from the outside, the way the user or a caller sees the result, so any good solution passes it. Aim it at what could look fine and still be wrong, such as a migration that leaves the old path in place or works only for new records. Keep it short enough for the user to read every line, since that reading is how they agree what done means.
+
    A check that passes today means the work is done or the check is wrong: settle which with the user. Done when one command runs the done-check and its failing output is in hand.
 
 4. **Units.** Split the work with [**create-issues**](../../create-issues/SKILL.md). Hand it the brief, the spec and ADRs, and the decisions as the contract, with the done-check as the plan's own acceptance criterion and each unit's definition of done naming the check that proves it. create-issues puts the unit most likely to change the plan first. In its confirm step the user picks where the plan lives: filed issues, a plan file, or the reply alone. At XL it proposes cut lines instead: plan the contract the user picks first, from step 3 with its own done-check. An unattended run keeps the plan where a restart finds it, on the tracker or in a plan file; a one-unit plan stays in the reply, and step 1 of [unattended.md](../references/unattended.md) writes it into the run's first logbook entry. Done when every unit is in order with its check, and the plan sits where the user picked, or in the reply for a one-unit unattended plan.

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-launch-news",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "新品或资源发布图文",
+      "summary": "先说发布了什么，再展示内容、适用人和参与条件，给读者清楚的获取或参与方法。",
+      "useWhen": "单次发布或邀请是核心；新品、课程、活动合并为变体，不能虚构稀缺和口碑。",
+      "instructions": "真实发布物、时间、受众、内容、参与条件与入口",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Launch News",
+      "summary": "Create an Instagram news carousel using the launch news structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the launch news format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-launch-news/page-01-31e324993236.webp",
+    "https://static.popost.ai/templates/instagram-launch-news/page-02-b8d5d4698e12.webp",
+    "https://static.popost.ai/templates/instagram-launch-news/page-03-3d976b12ad2d.webp"
+  ],
+  "match": {
+    "goals": [
+      "新品或资源发布图文",
+      "Launch News",
+      "新品发布",
+      "资源发布",
+      "launch announcement",
+      "portrait product launch",
+      "launch offer pack",
+      "free resource launch",
+      "launch teaser diary",
+      "event to invitation",
+      "event action poster",
+      "collaboration open call"
+    ],
+    "imageCues": [
+      "三段黑白发布序列：摄影封面带小型类别kicker与下方窄高衬线标题",
+      "产品页满版实物摄影与底部短字",
+      "黑页仅左上窄栏提案陈述",
+      "可通过真实高对比衬线角色配窄列实现，不写不存在字体名"
+    ],
+    "exclusions": [
+      "更新了什么与该怎么做",
+      "Product Change News"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/2c713b5416c4c116fb6fa72e3135c1c1258e2f95add52fba38b07523959a0396.webp"
+}

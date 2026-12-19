@@ -10,9 +10,20 @@ daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；
 
 | 工具 | 操作 | 用途 |
 | --- | --- | --- |
-| `Artifact` | `quickstart`、`list`、`publish`、`read`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 创建、查找、写入、显示和删除作品，以及复制一份分享到网上的作品或 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`） |
+| `Artifact` | `quickstart`、`list`、`publish`、`move`、`read`、`history`、`open`、`call`、`adopt`、`import`、`delete`、`share` | 创建、查找、写入、显示和删除作品，以及复制一份分享到网上的作品或 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`）；`history` 列出版本，`read` 带 `at` 读某个版本留下的文件 |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 带数据存储的类型（白板、看板、短片）里的文档 |
 | `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程；`thread_id` 可以是 id、唯一前缀或编号（`"#12"`），`read` 给出每个线程的编号 `n` 和消息的 `annotation`（标注，以及 `picture`：作品文件夹里的一张 PNG，在这台电脑上是绝对路径；通过站点的远程 MCP 时是作品文件夹下的路径） |
+
+### 版本历史
+
+`Artifact {action: "history", url, all?}` 按新到旧列出作品的版本，编号和页面 History 面板里的一致：`n`、时间
+（`first`、`at`）、作者（`kind` 为 person、agent 或 system，以及 `name`）、每一版改了哪些文件（`path`、`op`）、
+`restoredFrom`、`note`。列之前先把磁盘上的改动记进去，所以 agent 刚写的内容也在里面。默认返回最新的 30 个，`all`
+为 true 时全部返回（`more` 是没列出的个数）。`open: true` 标出最新一版还可能变：作者接着写会并进这一版，直到停了
+30 秒、跨度到了五分钟，或有人在这一版上写了 note。`Artifact {action: "read", url, path | paths, at: n}` 返回第 `n`
+版留下的文件，形状和现在的 `read` 一样，带 `sha256`；不带路径时列出那一版的文件。不再保留的版本返回 `not_found`。
+viewer 两个都能用。Docs 和 Sheets 自己管版本（doc 用 `call read` 加 `payload.kind: "history"`），page 没有版本历史：
+这几类都返回 `unsupported`。在站点上，经远程 MCP 的每次 `publish` 都单独记一版，作者是连接的 agent。`Artifact {action: "call", url, name: "snapshot", args: {at: n}}` 显示第 `n` 版留下的页面：本机给一张 PNG，站点上给一个短时有效的只读页面地址（回答里有 `version`，地址的签名令牌里也带着版本号）。这个页面用的是那一版的文件，加上文件夹里其余的东西（按现在的样子）的一份副本，之后的编辑不会出现在里面。page、doc 和 Sheet 不接受 `at`。
 
 本机 daemon 会向声明支持 MCP Apps（`io.modelcontextprotocol/ui`）的客户端提供 `ShowArtifact`。
 若客户端列出 `mimeTypes`，请包含 `text/html;profile=mcp-app`。原生工具适配器[自己显示页面](embedding.zh-CN.md)。
@@ -57,7 +68,7 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 
 | 类别 | 含义 | 操作 |
 | --- | --- | --- |
-| `read` | 只读 | `Artifact` 的 `quickstart`、`list`、`read`；`ArtifactData` 的 `get`、`list`、`query`；`ArtifactComments` 的 `read`、`wait` |
+| `read` | 只读 | `Artifact` 的 `quickstart`、`list`、`read`、`history`；`ArtifactData` 的 `get`、`list`、`query`；`ArtifactComments` 的 `read`、`wait` |
 | `write` | 写作品自己的目录或存储 | `Artifact` 的 `publish`、`call`、`import`（从复制链接或 claude.ai 链接复制出的新作品）；`ArtifactData` 的其余操作，包括 `delete`（它删除一个文档）；`ArtifactComments` 的 `reply`、`resolve`、`reopen` |
 | `ui` | 改变人看到的内容 | `Artifact` 的 `open` |
 | `remove` | 删除作品，或从别的会话手里拿走作品 | `Artifact` 的 `delete`、`adopt` |

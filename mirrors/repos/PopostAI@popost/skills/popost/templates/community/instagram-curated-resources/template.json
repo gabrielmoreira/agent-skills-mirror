@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-curated-resources",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "主题资源收藏清单",
+      "summary": "围绕一个明确目的挑选可访问的资源，每项给名称、真实预览和值得打开的理由。",
+      "useWhen": "资源可独立使用，不要求按顺序操作；书、网站、视频只是同一结构的素材变体。",
+      "instructions": "资源名称、链接、预览、筛选理由与使用门槛",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Curated Resource List",
+      "summary": "Create an Instagram list carousel using the curated resource list structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the curated resource list format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-curated-resources/page-01-8886438b7e02.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-02-34a4d5a7947c.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-03-166a4aaac9e3.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-04-4c429a81bbea.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-05-6c46afca166a.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-06-d9d104c54317.webp",
+    "https://static.popost.ai/templates/instagram-curated-resources/page-07-abc022b66200.webp"
+  ],
+  "match": {
+    "goals": [
+      "主题资源收藏清单",
+      "Curated Resource List",
+      "资源清单",
+      "资源合集",
+      "resource list",
+      "resource library",
+      "curated discovery digest"
+    ],
+    "imageCues": [
+      "奶油色褶皱纸底和钴蓝文字",
+      "封面中部偏上两至三行粗衬线标题90–116px，四角2–4件实物剪贴，不把它们框成照片",
+      "内页上方资源名80–100px，理由32–38px",
+      "下方真实资源预览接近满宽，占下部50–60%，可自然延伸至页底"
+    ],
+    "exclusions": [
+      "按任务选工具清单",
+      "Tools by Task List"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/23e98800ee4053237b07404d57b2d8da64a0054b4b842405c15c21c6a14e5c43.webp"
+}

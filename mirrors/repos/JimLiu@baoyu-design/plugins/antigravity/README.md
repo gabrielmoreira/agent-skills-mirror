@@ -63,6 +63,13 @@ To keep them under your own Open Artifacts folder instead (`~/OpenArtifacts/<pro
 working folder was not measured; when it does not, the agent sends the files through the daemon. See
 [Settings](../../docs/settings.md).
 
+If several conversations share the MCP server, Open Artifacts uses the conversation ID or a unique match from the
+hooks. When it cannot tell the conversations apart, the new artifact stays unowned. Check `root` in the publish
+result. Without a known workspace the default is your Open Artifacts folder. Comments wait until a conversation
+takes over. In the Ask pane, pick the intended conversation under **Recent sessions** if available. If the
+conversation can identify itself to Open Artifacts, you can also paste the take-over prompt there.
+Taking over keeps the files where they are.
+
 ## What it adds
 
 - `mcp_config.json`: the `Artifact`, `ArtifactData`, `ArtifactComments` and `ShowArtifact` tools (stdio, through the local daemon),

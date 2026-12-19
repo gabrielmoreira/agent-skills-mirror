@@ -79,9 +79,12 @@ controls are pinned by `tests/test_w1501_release_version_pins.py`.
    6. follow the exact-commit checks below before tagging and publishing.
 3. **After** the tag and package are published, rerun the surface-sync script
    so install examples follow the newly available release, and check the targets
-   with `python scripts/check_install_targets.py --network`. Update the dormant
-   `.github/workflows/roam.yml` reference to a reviewed release SHA in a follow-up
-   commit when refreshing that example.
+   with `python scripts/check_install_targets.py --network`. For the downstream
+   example in `.github/workflows/roam.yml`, update both the Action commit SHA
+   and its explicit `version` input in the follow-up commit. Verify these
+   against the peeled release tag and the available PyPI version. Record the
+   same pair in `tests/test_workflow_dependency_lock_policy.py` and run that
+   test file. The generated installation checks alone can miss this pair.
 4. Aim for **weekly to bi-weekly** releases. Patches (`X.Y.Z`) for
    hotfixes only. Don't bump version per commit.
 
@@ -120,9 +123,24 @@ checkout was just created. Verify Git connectivity before and after qualificatio
 and keep the source commit and final clean-tree check with the test receipt.
 An interrupted or damaged clone does not qualify a release.
 
-Wait for the commit CI run for `release_sha` to pass. Then prove local `HEAD`
-and `origin/main` still name that exact reviewed commit, derive the version from
-its committed `pyproject.toml`, and attach the annotated tag to the captured SHA:
+Before creating the tag, check every workflow named in `REQUIRED_WORKFLOWS`
+in [the publisher](../.github/workflows/publish.yml) for the exact release
+commit. The publisher checks the latest run of each. The
+[CGA Attestation workflow](../.github/workflows/cga-attestation.yml) has
+path filters, so a green push can lack this required run. With a clean
+checkout and `main` still at the release commit, list its checks and
+dispatch the attestation if absent.
+
+```bash
+gh run list --repo Cranot/roam-code --commit "$release_sha" --json name,headSha,status,conclusion,url
+# Only when CGA Attestation is missing for this commit
+gh workflow run cga-attestation.yml --repo Cranot/roam-code --ref main
+```
+
+Wait for the required runs to finish successfully on `release_sha`.
+Prove that local `HEAD` and `origin/main` still name the reviewed commit.
+Derive the version from its committed `pyproject.toml` and attach the
+annotated tag to the captured SHA.
 
 ```bash
 set -eu
@@ -137,6 +155,11 @@ git push origin "v${version}"
 ```
 
 Do not create the tag from a dirty tree or before the commit CI run is green.
+
+If the publisher stopped at the identity check before building, complete
+the missing check and rerun the failed job on the original tag. Keep the
+tag fixed. For a failure after uploading, inspect the published subset
+and manifest before using the workflow's recovery path.
 
 After publication:
 

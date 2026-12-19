@@ -1,0 +1,503 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/colorama-wipe, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Colorama Wipe</title>
+    <script src="../lib/gsap.min.js"></script>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Headline reveal through a feathered, leaning wipe front that is blurred and colour-mapped as it passes, then settles to clean type and wipes off again — the After Effects masked-text + Compound Blur + Colorama 'shiny wipe' as a deterministic canvas effect on any text element",
+ "class": "transition",
+ "tags": [
+  "text",
+  "reveal",
+  "wipe",
+  "colorama",
+  "gradient",
+  "blur",
+  "headline",
+  "saas"
+ ],
+ "seconds": 3.6,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.533,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body style="margin: 0; background: #0a0a0a">
+<div id="popost-stage">
+    <main
+      data-composition-id="colorama-wipe"
+      data-duration="3.6"
+      style="
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        display: grid;
+        place-items: center;
+        background: #0a0a0a;
+      "
+    >
+      <h1
+        id="cw-headline"
+        style="
+          margin: 0;
+          font:
+            800 132px/1 Montserrat,
+            sans-serif;
+          color: #fff;
+        "
+      >
+        COLORAMA WIPE
+      </h1>
+    </main>
+    
+
+    <style>
+      .cw-src {
+        visibility: hidden; /* layout stays; the canvases paint in its place */
+      }
+      .cw-stage {
+        position: absolute;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .cw-stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+
+    <script>
+      (function () {
+        var DEFAULTS = {
+          at: 0,
+          in: 0.75,
+          hold: 2.0,
+          out: 0.55,
+          cycle: [
+            [0.0, [0, 0, 0]],
+            [0.18, [0, 0, 0]],
+            [0.28, [0, 2, 127]],
+            [0.4, [8, 20, 240]],
+            [0.5, [26, 122, 224]],
+            [0.58, [80, 225, 240]],
+            [0.66, [20, 24, 220]],
+            [0.76, [50, 50, 240]],
+            [0.87, [128, 128, 242]],
+            [0.95, [200, 198, 240]],
+            [1.0, [242, 238, 252]],
+          ],
+          feather: 2.4,
+          tilt: 40,
+          blur: 0.15,
+          trail: 0.55,
+          noise: 0.03,
+          crisp: true,
+          scale: 0.5,
+        };
+        var LEVELS = [0.04, 0.14, 0.3, 0.55, 1.0]; // blur radii as fractions of the maximum
+        var ease = gsap.parseEase("power2.inOut");
+
+        function lut(cycle) {
+          var out = new Uint8ClampedArray(256 * 3);
+          for (var i = 0; i < 256; i++) {
+            var v = i / 255,
+              k = 0;
+            while (k < cycle.length - 2 && cycle[k + 1][0] < v) k++;
+            var a = cycle[k][0],
+              ca = cycle[k][1],
+              b = cycle[k + 1][0],
+              cb = cycle[k + 1][1];
+            var u = Math.min(1, Math.max(0, (v - a) / (b - a)));
+            for (var c = 0; c < 3; c++) out[i * 3 + c] = ca[c] + (cb[c] - ca[c]) * u;
+          }
+          return out;
+        }
+        function hash(x, y, f) {
+          var h = (x * 374761393 + y * 668265263 + f * 2147483647) | 0;
+          h = (h ^ (h >>> 13)) * 1274126177;
+          return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+        }
+        function mk(w, h) {
+          var c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          return c;
+        }
+
+        window.attachColoramaWipe = function (target, tl, opts) {
+          var el = typeof target === "string" ? document.querySelector(target) : target;
+          if (!el) {
+            console.warn("[colorama-wipe] no element for", target);
+            return null;
+          }
+          if (el.__cw) return el.__cw;
+          var o = Object.assign({}, DEFAULTS, opts || {});
+          var root = el.closest("[data-composition-id]") || el.parentElement;
+          var cs = getComputedStyle(el);
+          var text = el.textContent.trim();
+          var font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+          var size = parseFloat(cs.fontSize);
+
+          // geometry in composition px: the element's box, padded for feather + blur bleed
+          var rr = root.getBoundingClientRect(),
+            er = el.getBoundingClientRect();
+          var k = root.offsetWidth / rr.width || 1; // undo any preview scaling
+          var ex = (er.left - rr.left) * k,
+            ey = (er.top - rr.top) * k,
+            ew = er.width * k,
+            eh = er.height * k;
+          var F = o.feather * size,
+            MAXB = o.blur * size,
+            TILT = (o.tilt * Math.PI) / 180;
+          var padX = Math.ceil(F * 0.6 + MAXB * 3),
+            padY = Math.ceil(MAXB * 3 + eh * 0.25);
+          var BX = ex - padX,
+            BY = ey - padY,
+            BW = ew + padX * 2,
+            BH = eh + padY * 2;
+
+          // stage over the element
+          var stage = document.createElement("div");
+          stage.className = "cw-stage";
+          stage.style.left = BX + "px";
+          stage.style.top = BY + "px";
+          stage.style.width = BW + "px";
+          stage.style.height = BH + "px";
+          var S = o.scale,
+            FW = Math.max(2, Math.round(BW * S)),
+            FH = Math.max(2, Math.round(BH * S));
+          var fx = mk(FW, FH),
+            fctx = fx.getContext("2d", { willReadFrequently: true });
+          var crisp = mk(Math.round(BW), Math.round(BH)),
+            cctx = crisp.getContext("2d");
+          stage.appendChild(fx);
+          stage.appendChild(crisp);
+          el.classList.add("cw-src");
+          el.parentElement.insertBefore(stage, el.nextSibling);
+          // the stage must position against the composition root like the element does
+          if (getComputedStyle(el.parentElement).position === "static" && el.parentElement !== root)
+            root.appendChild(stage);
+
+          // text geometry inside the box, comp px
+          var tx0 = padX,
+            tw = ew,
+            ty = padY + eh / 2,
+            baseline = 0.04 * size;
+          cctx.font = font;
+          cctx.textBaseline = "middle";
+          cctx.textAlign = "center";
+          var measured = cctx.measureText(text).width;
+          if (measured > 0) {
+            tx0 = padX + (ew - measured) / 2;
+            tw = measured;
+          }
+          var x0 = tx0,
+            x1 = tx0 + tw,
+            cx = tx0 + tw / 2;
+
+          // offscreen buffers (effect res)
+          var textC = mk(FW, FH),
+            tctx = textC.getContext("2d");
+          var maskedC = mk(FW, FH),
+            mctx = maskedC.getContext("2d");
+          var blurC = LEVELS.map(function () {
+            return mk(FW, FH);
+          });
+          var bctx = blurC.map(function (c) {
+            return c.getContext("2d", { willReadFrequently: true });
+          });
+          var mapC = mk(FW, FH),
+            mapctx = mapC.getContext("2d", { willReadFrequently: true });
+          var LUT = lut(o.cycle);
+          var dxT = Math.cos(TILT),
+            dyT = Math.sin(TILT);
+
+          // rasterise the text once (half res) — alpha = glyph coverage = Colorama intensity
+          tctx.clearRect(0, 0, FW, FH);
+          tctx.fillStyle = "#fff";
+          tctx.font = font.replace(cs.fontSize, size * S + "px");
+          tctx.textBaseline = "middle";
+          tctx.textAlign = "center";
+          tctx.fillText(text, cx * S, (ty + baseline) * S);
+
+          function tilted(ctx, fxp, len, c0, c1) {
+            var gx = fxp * S,
+              gy = ty * S;
+            var g = ctx.createLinearGradient(gx, gy, gx + dxT * len * S, gy + dyT * len * S);
+            g.addColorStop(0, c0);
+            g.addColorStop(1, c1);
+            return g;
+          }
+
+          var total = o.in + o.hold + o.out;
+          function draw(lt) {
+            // lt = seconds since `at`
+            if (lt < 0 || lt > total) {
+              fctx.clearRect(0, 0, FW, FH);
+              cctx.clearRect(0, 0, crisp.width, crisp.height);
+              return;
+            }
+            var pIn = Math.min(1, Math.max(0, lt / o.in));
+            var pOut = Math.min(1, Math.max(0, (lt - o.in - o.hold) / o.out));
+            var front = x0 - F * 0.4 + (tw + F * 1.7) * ease(pIn);
+            var back = x0 - F * 0.7 + (tw + F * 1.5) * ease(pOut);
+
+            // 1. feathered mask around the front (and the closing edge on exit)
+            mctx.clearRect(0, 0, FW, FH);
+            mctx.globalCompositeOperation = "source-over";
+            mctx.drawImage(textC, 0, 0);
+            mctx.globalCompositeOperation = "destination-in";
+            mctx.fillStyle = tilted(mctx, front - F, F, "rgba(0,0,0,1)", "rgba(0,0,0,0)");
+            mctx.fillRect(0, 0, FW, FH);
+            if (pOut > 0) {
+              mctx.fillStyle = tilted(mctx, back, F, "rgba(0,0,0,0)", "rgba(0,0,0,1)");
+              mctx.fillRect(0, 0, FW, FH);
+            }
+            mctx.globalCompositeOperation = "source-over";
+
+            // 2. compound blur: blur levels mixed per pixel by a front-following map
+            for (var i = 0; i < LEVELS.length; i++) {
+              var c = bctx[i];
+              c.clearRect(0, 0, FW, FH);
+              c.filter = "blur(" + MAXB * LEVELS[i] * S + "px)";
+              c.drawImage(maskedC, 0, 0);
+              c.filter = "none";
+            }
+            var trail = tw * o.trail;
+            mapctx.fillStyle = tilted(mapctx, front - trail - F, trail + F * 0.8, "#000", "#fff");
+            mapctx.fillRect(0, 0, FW, FH);
+            if (pOut > 0) {
+              mapctx.globalCompositeOperation = "lighter";
+              mapctx.fillStyle = tilted(mapctx, back - F * 0.2, trail + F * 0.2, "#fff", "#000");
+              mapctx.fillRect(0, 0, FW, FH);
+              mapctx.globalCompositeOperation = "source-over";
+            }
+            var map = mapctx.getImageData(0, 0, FW, FH).data;
+            var lv = bctx.map(function (c) {
+              return c.getImageData(0, 0, FW, FH).data;
+            });
+
+            // 3. Colorama with per-pixel whitening: tint only in the transition zone, clean type behind the front,
+            //    tint returning ahead of the closing edge
+            var out = fctx.createImageData(FW, FH),
+              od = out.data,
+              n = LEVELS.length - 1,
+              frame = Math.round(lt * 30);
+            var FS = F * S,
+              frontS = front * S,
+              backS = back * S,
+              tyS = ty * S;
+            for (var p = 0, y = 0; y < FH; y++) {
+              var lean = (y / FH - 0.5) * 0.5,
+                yT = (y - tyS) * dyT;
+              for (var x = 0; x < FW; x++, p += 4) {
+                var sF = (x - frontS) * dxT + yT;
+                var white = (-sF - FS * 0.6) / (FS * 0.5);
+                white = white < 0 ? 0 : white > 1 ? 1 : white;
+                if (pOut > 0) {
+                  var sB = (x - backS) * dxT + yT;
+                  var keep = (sB - FS * 0.7) / (FS * 0.6);
+                  keep = keep < 0 ? 0 : keep > 1 ? 1 : keep;
+                  white *= keep;
+                }
+                var m = map[p] / 255 + lean;
+                m = m < 0 ? 0 : m > 1 ? 1 : m;
+                var f = m * n,
+                  li = Math.min(n - 1, Math.floor(f)),
+                  u = f - li;
+                var cov = (lv[li][p + 3] * (1 - u) + lv[li + 1][p + 3] * u) / 255; // glyph coverage after blur
+                if (cov < 0.002) {
+                  od[p + 3] = 0;
+                  continue;
+                } // no ink: stay transparent
+                var lum = cov + (hash(x, y, frame) - 0.5) * o.noise;
+                var idx = lum <= 0 ? 0 : lum >= 1 ? 255 : (lum * 255) | 0;
+                var g = white >= 1 ? 255 : idx; // clean type is solid white; alpha carries the edge
+                od[p] = LUT[idx * 3] + (g - LUT[idx * 3]) * white;
+                od[p + 1] = LUT[idx * 3 + 1] + (g - LUT[idx * 3 + 1]) * white;
+                od[p + 2] = LUT[idx * 3 + 2] + (g - LUT[idx * 3 + 2]) * white;
+                od[p + 3] = white >= 1 ? Math.min(255, cov * 255) : Math.min(255, cov * 255 * 4); // soft edge where tinted, coverage alpha when clean
+              }
+            }
+            fctx.putImageData(out, 0, 0);
+
+            // 4. crisp duplicate on top, fading up as the front clears the text, dropping on exit
+            cctx.clearRect(0, 0, crisp.width, crisp.height);
+            if (o.crisp) {
+              var opIn = Math.min(1, Math.max(0, (lt - o.in * 0.95) / 0.35)),
+                opOut = 1 - Math.min(1, Math.max(0, pOut / 0.35));
+              cctx.globalAlpha = opIn * opOut;
+              if (cctx.globalAlpha > 0) {
+                cctx.fillStyle = "#fff";
+                cctx.font = font;
+                cctx.textBaseline = "middle";
+                cctx.textAlign = "center";
+                cctx.fillText(text, cx, ty + baseline);
+              }
+              cctx.globalAlpha = 1;
+            }
+          }
+
+          // one linear clock tween at `at`; at progress 0 the mask shows nothing, at progress 1 the exit has closed,
+          // so a seek anywhere outside the window still paints an empty stage
+          var clock = { t: 0 };
+          draw(0);
+          tl.fromTo(
+            clock,
+            { t: 0 },
+            {
+              t: total,
+              duration: total,
+              ease: "none",
+              onUpdate: function () {
+                draw(clock.t);
+              },
+            },
+            o.at,
+          );
+
+          el.__cw = { stage: stage, draw: draw, total: total, options: o };
+          return el.__cw;
+        };
+      })();
+    </script>
+
+    <script>
+      document.fonts.ready.then(function () {
+        var tl = gsap.timeline({ paused: true });
+        attachColoramaWipe("#cw-headline", tl, { at: 0.25, in: 0.75, hold: 1.9, out: 0.7 });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["colorama-wipe"] = tl;
+      });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -12,9 +12,22 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 
 | Tool | Actions | For |
 | --- | --- | --- |
-| `Artifact` | `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share` | making, finding, writing, showing and removing artifacts, and copying one shared to the web or a design canvas, slide deck, design system or page shared on claude.ai (`import`) |
+| `Artifact` | `quickstart`, `list`, `publish`, `move`, `read`, `history`, `open`, `call`, `adopt`, `import`, `delete`, `share` | making, finding, writing, showing and removing artifacts, and copying one shared to the web or a design canvas, slide deck, design system or page shared on claude.ai (`import`); `history` lists the versions and `read` with `at` gives files as one left them |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page; `thread_id` takes an id, a unique prefix or a number (`"#12"`), and `read` answers each thread's number `n` and a message's `annotation` (marks, and `picture`: a PNG in the artifact folder, an absolute path on this computer; through a site's remote MCP, its path under the artifact folder) |
+
+### Version history
+
+`Artifact {action: "history", url, all?}` lists an artifact's versions, newest first, with the numbers the page's History
+panel shows: `n`, when (`first`, `at`), the author (`kind` person, agent or system, and `name`), the files each changed
+(`path`, `op`), `restoredFrom`, `note`. It records what changed on disk first, so the agent's latest edits are in the
+list. The newest 30 come back unless `all` is true (`more` counts the rest). `open: true` marks a newest version that
+may still change: its author's next write joins it until they pause for 30 seconds, it spans five minutes, or someone
+writes a note on it. `Artifact {action: "read", url, path | paths, at: n}` answers files as version `n` left them, in
+the shape `read` answers them now, with their `sha256`; without a path, the files that version held. A version no
+longer kept is `not_found`. A viewer may do both. Docs and Sheets keep their versions their own way (a doc's
+`call read` with `payload.kind: "history"`), and a page keeps none: there both answer `unsupported`. On a site, each
+`publish` through the remote MCP is a version of its own, authored by the connected agent. `Artifact {action: "call", url, name: "snapshot", args: {at: n}}` shows the page as version `n` left it: on this computer a PNG, on a site a short-lived read-only page address (`version` in the answer, and in the address's signed token). That page is a copy of the files of that version and of the rest of the folder as it is now, and later edits do not reach it. A page, a doc and a Sheet refuse `at`.
 
 The local daemon offers `ShowArtifact` to clients that declare MCP Apps (`io.modelcontextprotocol/ui`).
 If the client lists `mimeTypes`, include `text/html;profile=mcp-app`. A native-tools adapter
@@ -69,7 +82,7 @@ cannot set it: the daemon removes one a type server sends.
 
 | Kind | Meaning | Actions |
 | --- | --- | --- |
-| `read` | reads only | `Artifact` `quickstart`, `list`, `read`; `ArtifactData` `get`, `list`, `query`; `ArtifactComments` `read`, `wait` |
+| `read` | reads only | `Artifact` `quickstart`, `list`, `read`, `history`; `ArtifactData` `get`, `list`, `query`; `ArtifactComments` `read`, `wait` |
 | `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`, `import` (a new artifact, copied from a copy link or a claude.ai link); every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
 | `ui` | changes what the person sees | `Artifact` `open` |
 | `remove` | removes an artifact or takes it from another session | `Artifact` `delete`, `adopt` |

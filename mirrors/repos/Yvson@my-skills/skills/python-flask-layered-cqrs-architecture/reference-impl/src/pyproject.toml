@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ref"
+version = "1.0.0"
+description = "Reference implementation for python-flask-layered-cqrs-architecture skill"
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.0,<4.0",
+    "flask-cors>=5.0",
+    "Flask-JWT-Extended>=4.6",
+    "SQLAlchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "alembic>=1.13",
+    "gunicorn>=22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "testcontainers[postgres]>=4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

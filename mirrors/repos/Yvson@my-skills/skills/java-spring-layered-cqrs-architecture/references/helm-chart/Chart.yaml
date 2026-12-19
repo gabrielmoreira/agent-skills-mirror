@@ -1,0 +1,6 @@
+apiVersion: v2
+name: dotnet-service
+description: Generic chart for a service built with the dotnet-layered-cqrs-architecture blueprint (SKILL.md §13.2). One chart, per-service values.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

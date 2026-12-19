@@ -1,0 +1,720 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/testimonial-proof-card, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (testimonial-proof-card.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "quote", "type": "string", "role": "content", "label": "Quote", "description": "The testimonial line. Wraps inside the card; each rendered line reveals through its own mask.", "default": "We shipped our launch video in a single afternoon" },
+    { "id": "name", "type": "string", "role": "content", "label": "Name", "description": "Attribution name in mono. Also seeds the avatar initials.", "default": "Maya Chen" },
+    { "id": "role", "type": "string", "role": "content", "label": "Role", "description": "Attribution role in muted mono. Empty hides the line.", "default": "Head of Product" },
+    { "id": "company", "type": "string", "role": "content", "label": "Company", "description": "Company mark as wide-tracked mono text at the byline end. Empty hides it.", "default": "NORTHWIND" },
+    { "id": "emphasis", "type": "string", "role": "content", "label": "Emphasis", "description": "First case-insensitive substring match in quote, expanded to whole words, gets the accent underline. Empty disables the draw.", "default": "single afternoon" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Underline and glyph ink from the contract token map.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the card holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Testimonial Proof Card Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #0b0c0e);
+      }
+
+      #root {
+        --bg: #0b0c0e;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --surface: #14171c;
+        --border: #343a46;
+        --brand: #71f5a7;
+        --accent: #61a8ff;
+        --accent-2: #c5a3ff;
+        --font-display: Inter, system-ui, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 42%,
+          var(--bg, #171a20) 0%,
+          var(--bg, #0b0c0e) 74%
+        );
+      }
+
+      .mount-stage {
+        width: 66%;
+        height: 72%;
+        left: 17%;
+        top: 14%;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A quote card whose testimonial reveals per-line through a soft mask, with an avatar disc (initials default, image slot), mono name and role, an optional company text mark, and one emphasis substring underlined in accent ink after the quote lands.",
+ "class": "ui",
+ "tags": [
+  "motion-primitive",
+  "proof",
+  "testimonial",
+  "quote",
+  "social-proof",
+  "deterministic"
+ ],
+ "seconds": 1.58,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "quote",
+   "type": "text",
+   "default": "We shipped our launch video in a single afternoon",
+   "maxLength": 200,
+   "what": "The testimonial line. Wraps inside the card; each rendered line reveals through its own mask."
+  },
+  {
+   "name": "name",
+   "type": "text",
+   "default": "Maya Chen",
+   "maxLength": 200,
+   "what": "Attribution name in mono. Also seeds the avatar initials."
+  },
+  {
+   "name": "role",
+   "type": "text",
+   "default": "Head of Product",
+   "maxLength": 200,
+   "what": "Attribution role in muted mono. Empty hides the line."
+  },
+  {
+   "name": "company",
+   "type": "text",
+   "default": "NORTHWIND",
+   "maxLength": 200,
+   "what": "Company mark as wide-tracked mono text at the byline end. Empty hides it."
+  },
+  {
+   "name": "emphasis",
+   "type": "text",
+   "default": "single afternoon",
+   "maxLength": 200,
+   "what": "First case-insensitive substring match in quote, expanded to whole words, gets the accent underline. Empty disables the draw."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Underline and glyph ink from the contract token map."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. Default none: the card holds until the frame cuts."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"quote":"The render pipeline paid for itself in one week","name":"Ana Ferreira","role":"VP Engineering","company":"LUMENWORKS","emphasis":"one week","accent":"violet","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.15,"cue":"whoosh","gain":0.5},{"at":0.33,"cue":"whoosh","gain":0.5},{"at":1.03,"cue":"draw","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="testimonial-proof-card-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4.5"
+      data-fps="30"
+    >
+      <div
+        id="testimonial-proof-card-mount"
+        class="mount-stage clip"
+        data-composition-id="testimonial-proof-card"
+       
+        data-variable-values='{"quote":"The render pipeline paid for itself in one week","emphasis":"one week","name":"Ana Ferreira","role":"VP Engineering","company":"LUMENWORKS","accent":"violet"}'
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="0"
+        data-width="1267"
+        data-height="778"
+       data-popost-variables="--quote: The render pipeline paid for itself in one week; --name: Ana Ferreira; --role: VP Engineering; --company: LUMENWORKS; --emphasis: one week; --accent: violet; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="testimonial-proof-card" data-duration="4.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            display: grid;
+            place-items: center;
+            background: var(--bg, #0b0c0e);
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .tq-clip {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+          }
+
+          .tq-card {
+            width: min(76cqw, 150cqh);
+            padding: 6cqmin 7cqmin;
+            border-radius: var(--radius, 24px);
+            border: 1px solid color-mix(in srgb, var(--border, #343a46) 60%, transparent);
+            background: color-mix(in srgb, var(--surface, #14171c) 88%, transparent);
+            will-change: transform, opacity;
+          }
+
+          .tq-glyph {
+            font-size: 9cqmin;
+            line-height: 0.6;
+            font-weight: 600;
+            color: var(--tq-accent, var(--brand, #71f5a7));
+            margin-bottom: 2.4cqmin;
+          }
+
+          .tq-quote {
+            margin: 0;
+            font-size: var(--tq-font-size, 5cqmin);
+            font-weight: 600;
+            line-height: 1.28;
+            letter-spacing: -0.02em;
+            text-wrap: balance;
+          }
+
+          /* Soft per-line mask. Negative margins cancel the padding so the
+             expanded clip box (room for descenders and the underline ink
+             below the baseline) never shifts layout. */
+          .tq-line-mask {
+            overflow: hidden;
+            padding: 0.12em 0.24em 0.3em;
+            margin: -0.12em -0.24em -0.3em;
+          }
+
+          .tq-line {
+            will-change: transform, opacity;
+          }
+
+          .tq-em {
+            position: relative;
+            display: inline-block;
+            white-space: nowrap;
+          }
+
+          .tq-em-text {
+            position: relative;
+            z-index: 1;
+          }
+
+          /* Underline box below the emphasized words; explicit width/height
+             (svg is replaced), preserveAspectRatio="none" stretches the
+             authored path so the stroke keeps its hand-swiped nib weight. */
+          .tq-mark {
+            position: absolute;
+            left: -2%;
+            bottom: -0.14em;
+            width: 104%;
+            height: 0.24em;
+            overflow: visible;
+            z-index: 2;
+          }
+
+          .tq-byline {
+            display: flex;
+            align-items: center;
+            gap: 3cqmin;
+            margin-top: 5cqmin;
+            will-change: transform, opacity;
+          }
+
+          .tq-avatar {
+            width: 10cqmin;
+            height: 10cqmin;
+            flex: none;
+            border-radius: 50%;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            border: 1px solid color-mix(in srgb, var(--border, #343a46) 70%, transparent);
+            background: color-mix(in srgb, var(--tq-accent, #71f5a7) 16%, var(--surface, #14171c));
+          }
+
+          .tq-avatar img,
+          .tq-avatar video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          .tq-initials {
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            font-size: 3.4cqmin;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--fg, #f8fafc);
+          }
+
+          .tq-person {
+            display: grid;
+            gap: 0.8cqmin;
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+          }
+
+          .tq-name {
+            font-size: 2.9cqmin;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+          }
+
+          .tq-role {
+            font-size: 2.4cqmin;
+            color: var(--muted, #94a3b8);
+          }
+
+          .tq-company {
+            margin-left: auto;
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            font-size: 2.3cqmin;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted, #94a3b8);
+          }
+        </style>
+
+        <div
+          id="testimonial-proof-card-clip"
+          class="tq-clip clip"
+          data-start="0"
+          data-duration="4.5"
+          data-track-index="0"
+        >
+          <figure class="tq-card" style="margin: 0">
+            <div class="tq-glyph" aria-hidden="true">&#8220;</div>
+            <blockquote class="tq-quote" style="margin: 0"></blockquote>
+            <figcaption class="tq-byline">
+              <div class="tq-avatar" data-slot="avatar">
+                <span class="tq-initials"></span>
+              </div>
+              <div class="tq-person">
+                <span class="tq-name"></span>
+                <span class="tq-role"></span>
+              </div>
+              <span class="tq-company"></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            // Literal key: the flattening step strips data-composition-id off
+            // the mounted root, so reading it back would register "null".
+            var compositionId = "testimonial-proof-card";
+            var card = root.querySelector(".tq-card");
+            var quoteEl = root.querySelector(".tq-quote");
+            var bylineEl = root.querySelector(".tq-byline");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            function str(value, fallback) {
+              return (value == null ? fallback : String(value)).trim().replace(/\s+/g, " ");
+            }
+            var quote = str(vars.quote, "We shipped our launch video in a single afternoon");
+            var name = str(vars.name, "Maya Chen");
+            var role = str(vars.role, "Head of Product");
+            var company = str(vars.company, "NORTHWIND");
+            var emphasis = str(vars.emphasis, "single afternoon");
+
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            root.style.setProperty("--tq-accent", accentColors[accent]);
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            // Byline content. Empty strings hide their element.
+            root.querySelector(".tq-name").textContent = name;
+            var roleEl = root.querySelector(".tq-role");
+            if (role) roleEl.textContent = role;
+            else roleEl.setAttribute("hidden", "");
+            var companyEl = root.querySelector(".tq-company");
+            if (company) companyEl.textContent = company;
+            else companyEl.setAttribute("hidden", "");
+
+            // Avatar initials: only when the default initials span is still
+            // in the slot (a user-supplied img replaces the slot children).
+            var initialsEl = root.querySelector(".tq-avatar .tq-initials");
+            if (initialsEl) {
+              var parts = name.split(" ").filter(Boolean);
+              var initials = parts
+                .slice(0, 2)
+                .map(function (part) {
+                  return Array.from(part)[0].toUpperCase();
+                })
+                .join("");
+              initialsEl.textContent = initials;
+            }
+
+            // Emphasis match expanded to whole words so the quote tokenizes
+            // cleanly into word spans (the underline never splits a word).
+            var matchStart = -1;
+            var matchEnd = -1;
+            if (emphasis.length > 0) {
+              var index = quote.toLowerCase().indexOf(emphasis.toLowerCase());
+              if (index >= 0) {
+                matchStart = quote.lastIndexOf(" ", index) + 1;
+                matchEnd = quote.indexOf(" ", index + emphasis.length);
+                if (matchEnd < 0) matchEnd = quote.length;
+              }
+            }
+
+            // Deterministic fit: font size rides 1/sqrt(chars) so the quote
+            // lands around two to three lines at any card width.
+            var characters = Math.max(1, Array.from(quote).length);
+            var fitted = Math.max(3.8, Math.min(7.2, 46 / Math.sqrt(characters)));
+            root.style.setProperty("--tq-font-size", fitted.toFixed(3) + "cqmin");
+
+            // Tokenize into inline-block word spans (emphasis is one nowrap
+            // token), measure wrapped lines, then rebuild one mask per line.
+            var tokens = [];
+            function pushWords(text) {
+              text.split(" ").forEach(function (wordText) {
+                if (!wordText) return;
+                var span = document.createElement("span");
+                span.style.display = "inline-block";
+                span.textContent = wordText;
+                tokens.push(span);
+              });
+            }
+            var pathEl = null;
+            var emEl = null;
+            if (matchStart >= 0) {
+              pushWords(quote.slice(0, matchStart));
+              emEl = document.createElement("span");
+              emEl.className = "tq-em";
+              var svgNS = "http://www.w3.org/2000/svg";
+              var svg = document.createElementNS(svgNS, "svg");
+              svg.setAttribute("class", "tq-mark");
+              svg.setAttribute("viewBox", "0 0 100 12");
+              svg.setAttribute("preserveAspectRatio", "none");
+              svg.setAttribute("aria-hidden", "true");
+              pathEl = document.createElementNS(svgNS, "path");
+              // Authored wobble, marker-highlight underline law: dash reveal
+              // from getTotalLength, never pathLength, never
+              // non-scaling-stroke; the viewBox stretch is the nib feel.
+              pathEl.setAttribute("d", "M 2 7 C 20 4.5, 46 8.5, 66 6 C 80 4.5, 92 7.5, 98 5.5");
+              pathEl.setAttribute("fill", "none");
+              pathEl.setAttribute("stroke-width", "4.5");
+              pathEl.setAttribute("stroke-linecap", "round");
+              pathEl.setAttribute("stroke-linejoin", "round");
+              // style.stroke, not the presentation attribute: var() only
+              // resolves as a CSS value.
+              pathEl.style.stroke = accentColors[accent];
+              svg.appendChild(pathEl);
+              var emText = document.createElement("span");
+              emText.className = "tq-em-text";
+              emText.textContent = quote.slice(matchStart, matchEnd);
+              emEl.appendChild(svg);
+              emEl.appendChild(emText);
+              tokens.push(emEl);
+              pushWords(quote.slice(matchEnd));
+            } else {
+              pushWords(quote);
+            }
+            tokens.forEach(function (token, i) {
+              if (i > 0) quoteEl.appendChild(document.createTextNode(" "));
+              quoteEl.appendChild(token);
+            });
+            quoteEl.setAttribute("aria-label", quote);
+
+            // Group tokens by rendered row, then rebuild per-line masks.
+            var rows = [];
+            var lastTop = null;
+            tokens.forEach(function (token) {
+              var top = token.offsetTop;
+              if (lastTop === null || Math.abs(top - lastTop) > 2) {
+                rows.push([]);
+                lastTop = top;
+              }
+              rows[rows.length - 1].push(token);
+            });
+            quoteEl.textContent = "";
+            var lineEls = rows.map(function (row) {
+              var mask = document.createElement("div");
+              mask.className = "tq-line-mask";
+              var line = document.createElement("div");
+              line.className = "tq-line";
+              row.forEach(function (token, i) {
+                if (i > 0) line.appendChild(document.createTextNode(" "));
+                line.appendChild(token);
+              });
+              mask.appendChild(line);
+              quoteEl.appendChild(mask);
+              return line;
+            });
+
+            // RETIME RANGE: fixed phases; HOLD is the only elastic span.
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var CARD_BASE = 0.5;
+            var LINE_BASE = 0.6;
+            var STAG_BASE = 0.18;
+            var LINES_AT_BASE = 0.15;
+            var BYLINE_BASE = 0.5;
+            var DRAW_BASE = 0.55;
+            var OUT_BASE = exit === "none" ? 0 : 0.45;
+            var quoteEndBase =
+              LINES_AT_BASE + Math.max(0, lineEls.length - 1) * STAG_BASE + LINE_BASE;
+            var bylineAtBase = Math.max(0, quoteEndBase - 0.15);
+            var drawAtBase = quoteEndBase + 0.1;
+            var inEndBase = Math.max(
+              CARD_BASE,
+              bylineAtBase + BYLINE_BASE,
+              pathEl ? drawAtBase + DRAW_BASE : 0,
+            );
+            var s = duration < inEndBase + OUT_BASE ? duration / (inEndBase + OUT_BASE) : 1;
+            var OUT = OUT_BASE * s;
+            var OUT_START = duration - OUT;
+
+            gsap.set(card, { opacity: 0, y: "4cqh" });
+            gsap.set(lineEls, { yPercent: 130, opacity: 0 });
+            gsap.set(bylineEl, { opacity: 0, y: "2.5cqh" });
+
+            var tl = gsap.timeline({ paused: true });
+
+            // IN: the card surface settles up.
+            tl.fromTo(
+              card,
+              { opacity: 0, y: "4cqh" },
+              { opacity: 1, y: "0cqh", duration: CARD_BASE * s, ease: "power3.out" },
+              0,
+            );
+
+            // Quote lines rise through their soft masks, top to bottom.
+            lineEls.forEach(function (line, i) {
+              tl.fromTo(
+                line,
+                { yPercent: 130, opacity: 0 },
+                {
+                  yPercent: 0,
+                  opacity: 1,
+                  duration: LINE_BASE * s,
+                  ease: "power3.out",
+                },
+                (LINES_AT_BASE + i * STAG_BASE) * s,
+              );
+            });
+
+            // Byline fades up, overlapping the last line's landing.
+            tl.fromTo(
+              bylineEl,
+              { opacity: 0, y: "2.5cqh" },
+              { opacity: 1, y: "0cqh", duration: BYLINE_BASE * s, ease: "power3.out" },
+              bylineAtBase * s,
+            );
+
+            // DRAW: the underline after the quote lands; both dash endpoints
+            // explicit so any seek is correct without playing through. At
+            // dashoffset == length the round cap still paints a dot at the
+            // path start, so the ink is opacity 0 until the exact cue frame.
+            if (pathEl) {
+              var length = pathEl.getTotalLength();
+              pathEl.style.strokeDasharray = String(length);
+              gsap.set(pathEl, { strokeDashoffset: length, opacity: 0 });
+              tl.set(pathEl, { opacity: 1 }, drawAtBase * s);
+              tl.fromTo(
+                pathEl,
+                { strokeDashoffset: length },
+                { strokeDashoffset: 0, duration: DRAW_BASE * s, ease: "power2.inOut" },
+                drawAtBase * s,
+              );
+            }
+
+            // HOLD: dead still.
+
+            // OUT: optional departure; exit none holds until the frame cuts.
+            if (exit === "fade") {
+              tl.to(card, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            } else if (exit === "up") {
+              tl.to(card, { opacity: 0, y: "-6cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+            }
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines[compositionId] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["testimonial-proof-card-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

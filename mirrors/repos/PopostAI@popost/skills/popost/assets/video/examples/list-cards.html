@@ -1,0 +1,155 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>List cards on the voice</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: "Inter", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); color: var(--ink); }
+  #title { position: absolute; left: 7%; right: 7%; top: 8%; text-align: center; font-weight: 800; line-height: 1.18; letter-spacing: -0.01em; }
+  #band { position: absolute; left: 6%; right: 6%; bottom: 22%; display: flex; align-items: center; }
+  #list { width: 100%; display: grid; grid-auto-rows: minmax(0, 1fr); }
+  .card { display: flex; align-items: center; box-sizing: border-box; min-width: 0; min-height: 0; background: var(--card); transform-origin: 50% 50%; }
+  .badge { flex: none; height: 1.9em; width: 1.9em; border-radius: 0.5em; background: var(--accent); color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9em; }
+  .text { flex: 1; min-width: 0; }
+  .label { font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .note { margin-top: 0.25em; font-size: 0.66em; line-height: 1.4; opacity: 0.62; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style></head>
+<body>
+  <!-- A title and a list of cards that come on one by one as the voice says them, the newest marked until the next.
+       Each item is "label" or "label :: note"; a template fill can still change the texts by their slots
+       (title, item-1, note-1, ...). -->
+  <div id="stage">
+    <div id="title" data-slot="title"></div>
+    <div id="band"><div id="list"></div></div>
+  </div>
+  <script type="application/json" id="popost-params">
+  {
+   "about": "A title and a list of cards (numbered points, steps, tools, reasons) that come on one by one as the narration says them: at the spoken lines of the shot or when each label is said, the newest card marked until the next. Without a voice they come on at even steps.",
+   "class": "card",
+   "seconds": 4,
+   "tags": [ "list", "checklist", "steps", "ranking", "points", "tools", "cards", "voice", "narration", "explainer", "content" ],
+   "params": [
+    { "name": "title", "type": "text", "maxLength": 60, "default": "Four tools worth saving", "what": "the headline above the list; empty for none" },
+    { "name": "items", "type": "text", "maxLength": 600, "default": "Find ideas :: search what sells and why|Remake :: the structure, with your content|Review :: the script before it is made|Refresh :: an old video, new lines", "what": "the items, separated by |; each is a label, or a label and a note separated by ::" },
+    { "name": "columns", "type": "choice", "default": "auto", "options": [ "auto", "1", "2" ], "what": "cards in a row: auto is 2 on a wide canvas with 4 items or more, else 1" },
+    { "name": "numbered", "type": "choice", "default": "yes", "options": [ "yes", "no" ], "what": "a numbered badge on each card" },
+    { "name": "highlight", "type": "choice", "default": "current", "options": [ "current", "none" ], "what": "current marks the newest card with the accent until the next comes on" },
+    { "name": "follow", "type": "choice", "default": "lines", "options": [ "lines", "words", "even" ], "what": "when each comes on: at the spoken lines of the shot (from firstLine on), when its text is said, or at even steps of stagger; without a voice (a sheet) always at even steps" },
+    { "name": "firstLine", "type": "number", "default": 2, "min": 1, "max": 30, "unit": "line of the shot", "what": "the line of the shot at which the first item comes on (the title is usually said in line 1)" },
+    { "name": "lead", "type": "number", "default": 0.15, "min": 0, "max": 1.5, "unit": "seconds", "what": "how long before its line or word each comes on" },
+    { "name": "stagger", "type": "number", "default": 0.8, "min": 0.1, "max": 6, "unit": "seconds", "what": "the step between two at even steps, and after the last time the voice gives" },
+    { "name": "delay", "type": "number", "default": 0.2, "min": 0, "max": 20, "unit": "seconds", "what": "when the title lands; at even steps the first item follows half a second later" },
+    { "name": "ground", "type": "colour", "default": "#f2f4f7", "what": "the background" },
+    { "name": "card", "type": "colour", "default": "#ffffff", "what": "the cards" },
+    { "name": "ink", "type": "colour", "default": "#16191f", "what": "the text" },
+    { "name": "accent", "type": "colour", "default": "#e4572e", "what": "the badges and the mark of the newest card" }
+   ],
+   "values": {}
+  }
+  </script>
+  <script>
+  (function () {
+    // The voice's times in this shot, which the engine puts in the address of the scene (as popost-times.js reads them):
+    // none in a sheet or a scene alone, and then everything comes on at even steps.
+    var times = (function () {
+      try { var h = String(location.hash), k = h.indexOf('popost-times='); return k < 0 ? null : JSON.parse(decodeURIComponent(h.slice(k + 13))); } catch (e) { return null; }
+    })();
+    var lines = times && times.lines || [], words = times && times.words || [];
+    var plain = function (s) { return String(s).toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ''); };
+    // Where the first spoken word that begins the text starts, not before after; undefined when it is not said.
+    var wordAt = function (text, after) {
+      var want = plain(text);
+      if (!want) return undefined;
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].at < after - 0.001) continue;
+        var own = plain(words[i].text), joined = own;
+        for (var j = i + 1; j < words.length && joined.length < own.length + want.length; j++) joined += plain(words[j].text);
+        var found = joined.indexOf(want);
+        if (found >= 0 && found < Math.max(1, own.length)) return words[i].at;
+      }
+      return undefined;
+    };
+    var block = JSON.parse(document.getElementById('popost-params').textContent), P = {};
+    block.params.forEach(function (p) { P[p.name] = block.values && block.values[p.name] !== undefined ? block.values[p.name] : p.default; });
+    var size = /width:\s*(\d+)px;\s*height:\s*(\d+)px;/.exec(document.querySelector('style').textContent) || [0, 1280, 720];
+    var W = Number(size[1]), H = Number(size[2]);
+    var clamp01 = function (t) { return Math.min(1, Math.max(0, t)); };
+    var out3 = function (t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); };
+    var inOut = function (t) { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; };
+    // When each of count things comes on: at the shot's lines from firstLine, when its text is said, or at even steps;
+    // what the voice does not give follows the one before by stagger. Never two at once.
+    var timesOf = function (texts, first, firstLine) {
+      var at = [], lead = Number(P.lead), stagger = Number(P.stagger);
+      texts.forEach(function (text, k) {
+        var t;
+        if (P.follow === 'words') { var w = wordAt(text, k ? at[k - 1] + lead : 0); if (w !== undefined) t = w - lead; }
+        if (t === undefined && P.follow !== 'even') { var l = lines[firstLine - 1 + k]; if (l) t = l.at - lead; }
+        if (t === undefined) t = k ? at[k - 1] + stagger : first;
+        at.push(Math.max(0, k ? Math.max(t, at[k - 1] + 0.12) : t));
+      });
+      return at;
+    };
+
+    var items = String(P.items).split('|').map(function (s) { var two = s.split('::'); return { label: (two[0] || '').trim(), note: (two.slice(1).join('::') || '').trim() }; })
+      .filter(function (x) { return x.label || x.note; });
+    var stage = document.getElementById('stage'), title = document.getElementById('title'), band = document.getElementById('band'), list = document.getElementById('list');
+    ['ground', 'card', 'ink', 'accent'].forEach(function (c) { stage.style.setProperty('--' + c, P[c]); });
+    var cols = P.columns === 'auto' ? (W > H && items.length >= 4 ? 2 : 1) : Number(P.columns);
+    var rows = Math.max(1, Math.ceil(items.length / cols)), unit = Math.min(W, H), gap = unit * 0.022;
+    var hasNotes = items.some(function (x) { return x.note; });
+    title.textContent = P.title;
+    title.style.fontSize = (unit * 0.072).toFixed(1) + 'px';
+    if (!String(P.title).trim()) title.style.display = 'none';
+    var above = String(P.title).trim() ? 0.25 : 0.1, bandH = H * (1 - 0.22 - above);
+    var rowH = Math.min(bandH / rows, H * (W > H ? 0.16 : 0.12) * (hasNotes ? 1.25 : 1));
+    band.style.top = (above * 100).toFixed(2) + '%';
+    list.style.height = (rowH * rows).toFixed(1) + 'px';
+    list.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+    list.style.gap = gap.toFixed(1) + 'px';
+    var fs = Math.min(unit * 0.046, (rowH - gap) * (hasNotes ? 0.26 : 0.34));
+    items.forEach(function (it, k) {
+      var card = document.createElement('div'), badge = document.createElement('div'), text = document.createElement('div'), label = document.createElement('div');
+      card.className = 'card';
+      card.style.fontSize = fs.toFixed(1) + 'px';
+      card.style.gap = (fs * 0.8).toFixed(1) + 'px';
+      card.style.padding = '0 ' + (fs * 0.9).toFixed(1) + 'px';
+      card.style.borderRadius = (fs * 0.7).toFixed(1) + 'px';
+      badge.className = 'badge';
+      badge.textContent = String(k + 1);
+      if (P.numbered !== 'yes') badge.style.display = 'none';
+      text.className = 'text';
+      label.className = 'label';
+      label.setAttribute('data-slot', 'item-' + (k + 1));
+      label.textContent = it.label;
+      text.appendChild(label);
+      if (it.note) {
+        var note = document.createElement('div');
+        note.className = 'note';
+        note.setAttribute('data-slot', 'note-' + (k + 1));
+        note.textContent = it.note;
+        text.appendChild(note);
+      }
+      card.appendChild(badge);
+      card.appendChild(text);
+      list.appendChild(card);
+    });
+    var cards = Array.prototype.slice.call(list.children);
+    var at = timesOf(items.map(function (x) { return x.label; }), Number(P.delay) + 0.5, Number(P.firstLine));
+
+    // Every frame from its time alone: the title lands and stays, each card rises in at its time and holds.
+    var render = function (seconds) {
+      var e = out3((seconds - Number(P.delay)) / 0.5);
+      title.style.opacity = e.toFixed(4);
+      title.style.transform = 'translateY(' + ((1 - e) * -2.5).toFixed(3) + 'vh)';
+      cards.forEach(function (card, k) {
+        var u = out3((seconds - at[k]) / 0.45);
+        var next = k + 1 < at.length ? at[k + 1] : Infinity;
+        var mark = P.highlight === 'current' ? clamp01((seconds - at[k]) / 0.25) * (1 - clamp01((seconds - next) / 0.25)) : 0;
+        card.style.opacity = u.toFixed(4);
+        card.style.transform = 'translateY(' + ((1 - u) * 4).toFixed(3) + 'vh) scale(' + (0.96 + 0.04 * u + 0.02 * mark).toFixed(4) + ')';
+        card.style.boxShadow = '0 ' + (unit * 0.008).toFixed(1) + 'px ' + (unit * 0.024).toFixed(1) + 'px rgba(0, 0, 0, 0.08), inset 0 0 0 ' + (unit * 0.005 * mark).toFixed(2) + 'px ' + P.accent;
+      });
+    };
+    window.__popostScene = { render: render, cues: at.map(function (t) { return { at: Math.round(t * 1000) / 1000, cue: 'pop', gain: 0.45 }; }) };
+  })();
+  </script>
+</body></html>

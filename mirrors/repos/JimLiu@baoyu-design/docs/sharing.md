@@ -73,6 +73,10 @@ before anything is sent. Someone the artifact was shared with whose kind the sit
 group) is greyed, says they no longer have access, and offers only Remove. The site's own Share panel (a site you run,
 `OA_SHARE_PEOPLE`) does the same.
 
+An address you add keeps its own place in the list. Once someone signs in to the site proving that address, the row
+shows their name with the address under it, no longer pending, and a role you choose there (or **Remove access**)
+changes what was given to that address, so they get exactly what the row says.
+
 On the site, if you manage sharing and the site allows groups, open **Share** on the artifact or folder and
 select **Choose one of your groups**. Pick the group and check its sign-in provider, choose a role and click **Add**.
 The default role is **Viewer**. This list contains your own sign-in groups only.
@@ -131,7 +135,9 @@ are two shares, each with its own link.
 ### A site with both ways
 
 A site can offer both, each at its own address: the official site takes snapshots at its own address and keeps live
-artifacts where its discovery document's `live.api` says (another origin of the same site). It is still **one site**:
+artifacts where its discovery document's `live.api` says (another origin of the same site), or, when it offers live
+artifacts to some accounts only, where your account's capabilities say once you are signed in (a version of Open
+Artifacts too old to read that offers only snapshots on such a site). It is still **one site**:
 one line in `site list`, one card in the Share panel. Signing in for live is a second approval, on the live address:
 `site login official --sync live` after `site login official`. `site status official` says who you are for each way and
 where live artifacts are.
@@ -173,7 +179,8 @@ open-artifacts site logout <site>
 `site add` reads what the site offers, adds it and signs this computer in over the protocol it offers (live first when
 it offers both): it shows a code, opens the site's approval page in your browser (`--no-browser` prints the address
 instead) and waits until you approve. A name is letters, digits, `-` and `_` (at most 32); `local` and `official` are
-taken; without `--name` it is made from the address (`artifacts.example.com` gives `artifacts`). An address is `https`;
+taken; without `--name` it is made from the site's own name (a site called Open Artifacts gives `open-artifacts`), or
+from the address when the site gives no usable name (`artifacts.example.com` gives `artifacts`). An address is `https`;
 plain `http` only for this computer or a private network, and for another host with `--insecure-http` (`site status` then
 says it is plain http). A site that only takes snapshots is kept as `sharing.sites.<name>.url`; one connected through the
 Link keeps its address and sign-in in `remotes.json`. `site login` signs in to a site that is already in the list (`site
@@ -184,6 +191,32 @@ a site has both, and a site with both may ask once for each. `site logout` forge
 in Desktop have their own sign-in. If signing in redirects to an external provider, Desktop opens the site's
 sign-in page in your browser. Continue with your account there to open the site or artifact in the browser.
 The Desktop tab stays signed out. If the site offers a sign-in that stays on the site, you can use it in the tab.
+
+### Sites in Desktop
+
+In Open Artifacts Desktop, the button next to the service status in the library's heading names the [default
+site](#the-default-site), or says **Only on this computer** when there is none. A dot beside the name means this
+computer is signed out there, or the site could not be reached. There is no "current site": the library is always the
+one on this computer, and switching only chooses where a share goes when no site is named.
+
+Click the button to see every site that is on, in the order above: **Only on this computer** (this network) first,
+then each site with its address, **Live collaboration** or **Snapshots**, the account this computer is signed in as,
+and a check on the default.
+
+- **Click a site** to make it the default. A site this computer is not signed in to asks for the sign-in first (the
+  code and the approval page, as in Settings → Sharing), then becomes the default. **Only on this computer** clears the
+  default. Choosing shares nothing, and [automatic sharing](#automatic-sharing) stays as it is in Settings → Sharing.
+- **Open** shows the site: a site with live sharing opens in a Desktop tab, another opens its page in your browser.
+- **Add a site…** (also **File → Add Site…**) opens the same dialog as Settings → Sharing: the address, what the site
+  offers, a name, then the approval in your browser. **Make this the default site** is checked when there is no default
+  site yet. **Manage sites…** opens Settings → Sharing.
+
+**The official site's live address.** When the address you add is the official site's live address and this computer
+has the official site already, the dialog offers **Sign in for live** to the official site instead of adding a second
+site (or says you are signed in for live already). An address on the official site's host that the official site does
+not name yet (such as `https://app.open-artifacts.ai` before the official site offers live sharing there) is added as a
+site of its own, and the dialog says so: once the official site offers live sharing at that address itself, the two
+become one site.
 
 ### Share to a site
 
@@ -295,7 +328,8 @@ The **default site** is the one used when none is named: `open-artifacts share <
 sharing](#automatic-sharing). `site default <site>` chooses it, `site default --clear` says you want **none** (`local`
 cannot be it): every share then names its site. While you have not chosen, the default is the site an install preset
 names (`OPEN_ARTIFACTS_DEFAULT_SITE`), else the official site while it is on, else the only added site that is on. If
-there is none, `share` says `No site to share to: name one` (`--site <site>`).
+there is none, `share` says `No site to share to: name one` (`--site <site>`). In Desktop, the [site
+switcher](#sites-in-desktop) chooses it too.
 
 ### Turning a site off
 

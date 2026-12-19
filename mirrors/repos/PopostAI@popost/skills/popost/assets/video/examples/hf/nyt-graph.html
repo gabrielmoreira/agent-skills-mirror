@@ -1,0 +1,715 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/examples/nyt-graph, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (compositions/nyt-chart.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); its deferred calls (setTimeout) run when the page has loaded, before the first frame; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+<script>
+  /* popost: deferred calls (setTimeout) run in order when the page has loaded, before the first frame. */
+  (function () {
+    var queue = [], n = 0, done = false;
+    var flush = function () { for (var k = 0; queue.length && k < 100000; k++) { var c = queue.shift(); if (!c.cancelled) c.f.apply(null, c.args); } };
+    window.__popostLater = function (f, ms) { var c = { f: typeof f === 'function' ? f : function () {}, args: Array.prototype.slice.call(arguments, 2), id: ++n }; queue.push(c); if (done) flush(); return c.id; };
+    window.__popostCancel = function (id) { queue.forEach(function (c) { if (c.id === id) c.cancelled = true; }); };
+    window.addEventListener('load', function () { done = true; flush(); });
+  })();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>NYT Graph</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #faf9f6;
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-libre-baskerville.css" />
+<link rel="stylesheet" href="../css/latin-roboto.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-libre-baskerville/libre-baskerville-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-libre-baskerville/libre-baskerville-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-libre-baskerville/libre-baskerville-latin-ext-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Baskerville";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-libre-baskerville/libre-baskerville-latin-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  size-adjust: 104.7%;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-roboto/roboto-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  size-adjust: 104.7%;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-roboto/roboto-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  size-adjust: 104.7%;
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-roboto/roboto-latin-ext-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Libre Franklin";
+  size-adjust: 104.7%;
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-roboto/roboto-latin-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Animated data chart in print editorial style",
+ "class": "chart",
+ "placeholders": "Libre Franklin drawn in Roboto",
+ "seconds": 9.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"swish","gain":0.45},{"at":0.2,"cue":"swish","gain":0.45},{"at":4.5,"cue":"draw","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="15"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="nyt-chart-comp"
+        data-composition-id="nyt-chart"
+       
+        data-start="0"
+        data-duration="15"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       style="width: 1920px; height: 1080px;" data-popost-host>
+  <div data-composition-id="nyt-chart" data-width="1920" data-height="1080" data-duration="15" style="width: 1920px; height: 1080px;">
+    
+    
+    
+    
+
+    <div class="chart-container">
+      
+      <div class="header">
+        <h1 class="headline">Monthly Revenue vs. Conversion Rate</h1>
+        <p class="subtitle">Jan–Jun 2024, in thousands</p>
+        <div class="key">
+          <div class="key-item">
+            <div class="key-box revenue-box"></div>
+            <span class="key-text">Revenue</span>
+          </div>
+          <div class="key-item">
+            <div class="key-line conversion-line"></div>
+            <span class="key-text">Conversion Rate</span>
+          </div>
+        </div>
+      </div>
+
+      
+      <svg class="chart-svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet">
+        
+        <g class="gridlines"></g>
+
+        
+        <g class="x-axis-labels"></g>
+
+        
+        <g class="bars-group"></g>
+
+        
+        <g class="bar-labels-group"></g>
+
+        
+        <g class="line-group">
+          <path class="conversion-path" fill="none" stroke="#326FA8" stroke-width="1.5" />
+          <circle class="line-dot" r="5" fill="#326FA8" style="opacity: 0" />
+        </g>
+
+        
+        <g class="line-labels-group"></g>
+
+        
+        <line x1="100" y1="600" x2="1500" y2="600" stroke="black" stroke-width="1" />
+      </svg>
+
+      
+      <div class="source">Source: Internal analytics</div>
+    </div>
+
+    <style>
+      [data-composition-id="nyt-chart"] {
+        width: 1920px;
+        height: 1080px;
+        background-color: #faf9f6;
+        font-family: "Libre Franklin", sans-serif;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      [data-composition-id="nyt-chart"] .chart-container {
+        width: 1600px;
+        height: 900px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        transform: scale(1.15);
+        transform-origin: center center;
+      }
+
+      [data-composition-id="nyt-chart"] .header {
+        margin-bottom: 40px;
+        text-align: left;
+      }
+
+      [data-composition-id="nyt-chart"] .headline {
+        font-family: "Libre Baskerville", serif;
+        font-size: 42px;
+        margin: 0;
+        padding: 0;
+        clip-path: inset(0 100% 0 0);
+        white-space: nowrap;
+      }
+
+      [data-composition-id="nyt-chart"] .subtitle {
+        font-size: 16px;
+        color: #737373;
+        margin: 8px 0 16px 0;
+        clip-path: inset(0 100% 0 0);
+        white-space: nowrap;
+      }
+
+      [data-composition-id="nyt-chart"] .key {
+        display: flex;
+        gap: 24px;
+        opacity: 0;
+      }
+
+      [data-composition-id="nyt-chart"] .key-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      [data-composition-id="nyt-chart"] .key-box {
+        width: 10px;
+        height: 10px;
+        background-color: #5c5c5c;
+      }
+
+      [data-composition-id="nyt-chart"] .key-line {
+        width: 16px;
+        height: 1.5px;
+        background-color: #326fa8;
+      }
+
+      [data-composition-id="nyt-chart"] .key-text {
+        font-size: 13px;
+        color: #666;
+      }
+
+      [data-composition-id="nyt-chart"] .chart-svg {
+        width: 100%;
+        height: 600px;
+        overflow: visible;
+      }
+
+      [data-composition-id="nyt-chart"] .source {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        font-size: 11px;
+        color: #737373;
+        opacity: 0;
+      }
+
+      [data-composition-id="nyt-chart"] .grid-line {
+        stroke: #e8e8e8;
+        stroke-width: 0.5px;
+        opacity: 0;
+      }
+
+      [data-composition-id="nyt-chart"] .axis-label {
+        font-size: 14px;
+        fill: #666;
+        text-anchor: middle;
+      }
+
+      [data-composition-id="nyt-chart"] .bar {
+        fill: #5c5c5c;
+      }
+
+      [data-composition-id="nyt-chart"] .bar-label {
+        font-size: 14px;
+        fill: #333;
+        text-anchor: middle;
+        opacity: 0;
+      }
+
+      [data-composition-id="nyt-chart"] .line-label {
+        font-size: 14px;
+        fill: #326fa8;
+        font-weight: 600;
+        text-anchor: middle;
+        opacity: 0;
+      }
+    </style>
+
+    <script>window.__popostMount(document.currentScript);(function () {
+      (function initChart() {
+        // Wait for DOM — the runtime may not have cloned the template content yet
+        const svg = document.querySelector(`[data-composition-id="nyt-chart"] .chart-svg`);
+        if (!svg) {
+          window.__popostLater(initChart, 50);
+          return;
+        }
+        const tl = gsap.timeline({ paused: true });
+
+        // Data
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+        const revenueData = [8, 12, 15, 11, 18, 22]; // in thousands
+        const conversionData = [2.1, 2.8, 3.2, 2.9, 3.8, 4.2]; // in percentage
+
+        // Chart Dimensions
+        const chartWidth = 1400;
+        const chartHeight = 500;
+        const startX = 100;
+        const startY = 600;
+        const barWidth = 80;
+        const spacing = (chartWidth - barWidth * months.length) / (months.length + 1);
+
+        // Scales
+        const maxRevenue = 25;
+        const maxConversion = 5;
+
+        const getBarY = (val) => startY - (val / maxRevenue) * chartHeight;
+        const getLineY = (val) => startY - (val / maxConversion) * chartHeight;
+        const getX = (i) => startX + spacing + i * (barWidth + spacing) + barWidth / 2;
+
+        // 1. Setup Elements (svg already found above)
+        const gridGroup = svg.querySelector(".gridlines");
+        const xAxisGroup = svg.querySelector(".x-axis-labels");
+        const barsGroup = svg.querySelector(".bars-group");
+        const barLabelsGroup = svg.querySelector(".bar-labels-group");
+        const lineLabelsGroup = svg.querySelector(".line-labels-group");
+        const conversionPath = svg.querySelector(".conversion-path");
+        const lineDot = svg.querySelector(".line-dot");
+
+        // Create Gridlines (5 lines)
+        for (let i = 1; i <= 5; i++) {
+          const y = startY - i * (chartHeight / 5);
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", startX);
+          line.setAttribute("y1", y);
+          line.setAttribute("x2", startX + chartWidth);
+          line.setAttribute("y2", y);
+          line.setAttribute("class", "grid-line");
+          gridGroup.appendChild(line);
+        }
+
+        // Create X-Axis Labels & Bars & Bar Labels
+        const linePoints = [];
+        months.forEach((month, i) => {
+          const x = getX(i);
+
+          // X-Axis Label
+          const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          label.setAttribute("x", x);
+          label.setAttribute("y", startY + 30);
+          label.setAttribute("class", "axis-label");
+          label.textContent = month;
+          xAxisGroup.appendChild(label);
+
+          // Bar
+          const barHeight = (revenueData[i] / maxRevenue) * chartHeight;
+          const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          bar.setAttribute("x", x - barWidth / 2);
+          bar.setAttribute("y", startY);
+          bar.setAttribute("width", barWidth);
+          bar.setAttribute("height", 0);
+          bar.setAttribute("class", "bar");
+          barsGroup.appendChild(bar);
+
+          // Bar Label
+          const barLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          barLabel.setAttribute("x", x);
+          barLabel.setAttribute("y", getBarY(revenueData[i]) - 10);
+          barLabel.setAttribute("class", "bar-label");
+          barLabel.textContent = `$${revenueData[i]}K`;
+          barLabelsGroup.appendChild(barLabel);
+
+          // Line Point
+          linePoints.push(`${x},${getLineY(conversionData[i])}`);
+
+          // Line Label
+          const lineLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          lineLabel.setAttribute("x", x);
+          lineLabel.setAttribute("y", getLineY(conversionData[i]) - 15);
+          lineLabel.setAttribute("class", "line-label");
+          lineLabel.textContent = `${conversionData[i]}%`;
+          lineLabelsGroup.appendChild(lineLabel);
+        });
+
+        // Set Path Data
+        conversionPath.setAttribute("d", `M ${linePoints.join(" L ")}`);
+        const pathLength = conversionPath.getTotalLength();
+        conversionPath.style.strokeDasharray = pathLength;
+        conversionPath.style.strokeDashoffset = pathLength;
+
+        // --- ANIMATION TIMELINE ---
+
+        // 2. Headline & Subtitle (Draw on left-to-right)
+        tl.to(
+          `[data-composition-id="nyt-chart"] .headline`,
+          {
+            clipPath: "inset(0 0% 0 0)",
+            duration: 1.2,
+            ease: "power1.inOut",
+          },
+          0,
+        );
+
+        tl.to(
+          `[data-composition-id="nyt-chart"] .subtitle`,
+          {
+            clipPath: "inset(0 0% 0 0)",
+            duration: 1.2,
+            ease: "power1.inOut",
+          },
+          0.2,
+        );
+
+        // 3. Inline Key
+        tl.to(
+          `[data-composition-id="nyt-chart"] .key`,
+          {
+            opacity: 1,
+            duration: 0.4,
+            ease: "power2.out",
+          },
+          1.0,
+        );
+
+        // 4. Gridlines (Stagger bottom to top)
+        tl.to(
+          `[data-composition-id="nyt-chart"] .grid-line`,
+          {
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.25,
+            ease: "power2.out",
+          },
+          0.5,
+        );
+
+        // 5. Bars (Revenue)
+        const bars = barsGroup.querySelectorAll(".bar");
+        const barLabels = barLabelsGroup.querySelectorAll(".bar-label");
+
+        bars.forEach((bar, i) => {
+          const barHeight = (revenueData[i] / maxRevenue) * chartHeight;
+          const startTime = 1.5 + i * 0.5; // 0.8s duration, 0.3s overlap (0.8 - 0.3 = 0.5 step)
+
+          tl.to(
+            bar,
+            {
+              attr: {
+                height: barHeight,
+                y: startY - barHeight,
+              },
+              duration: 0.8,
+              ease: "power2.out",
+            },
+            startTime,
+          );
+
+          // 6. Bar Labels
+          tl.to(
+            barLabels[i],
+            {
+              opacity: 1,
+              duration: 0.3,
+              ease: "power2.out",
+            },
+            startTime + 0.8,
+          );
+        });
+
+        // 7. Line (Conversion Rate)
+        // Starts 0.5s after the last bar begins
+        const lastBarStartTime = 1.5 + (months.length - 1) * 0.5;
+        const lineStartTime = lastBarStartTime + 0.5;
+
+        tl.to(
+          conversionPath,
+          {
+            strokeDashoffset: 0,
+            duration: 3,
+            ease: "none",
+          },
+          lineStartTime,
+        );
+
+        // 8. Line Dot & 9. Line Labels
+        // We need to sync the dot and labels with the path drawing
+        tl.set(
+          lineDot,
+          { opacity: 1, attr: { cx: getX(0), cy: getLineY(conversionData[0]) } },
+          lineStartTime,
+        );
+
+        const lineLabels = lineLabelsGroup.querySelectorAll(".line-label");
+        months.forEach((_, i) => {
+          if (i > 0) {
+            const x = getX(i);
+            const y = getLineY(conversionData[i]);
+            tl.to(
+              lineDot,
+              {
+                attr: {
+                  cx: x,
+                  cy: y,
+                },
+                duration: 3 / (months.length - 1),
+                ease: "none",
+              },
+              lineStartTime + ((i - 1) / (months.length - 1)) * 3,
+            );
+          }
+
+          const labelTime = lineStartTime + (i / (months.length - 1)) * 3 + 0.2;
+
+          // Set initial text to 0.0%
+          lineLabels[i].textContent = "0.0%";
+
+          // Fade in
+          tl.to(
+            lineLabels[i],
+            {
+              opacity: 1,
+              duration: 0.1,
+              ease: "power2.out",
+            },
+            labelTime,
+          );
+
+          // Animate value
+          const dummy = { val: 0 };
+          tl.to(
+            dummy,
+            {
+              val: conversionData[i],
+              duration: 0.8,
+              ease: "power2.out",
+              onUpdate: () => {
+                lineLabels[i].textContent = dummy.val.toFixed(1) + "%";
+              },
+            },
+            labelTime,
+          );
+        });
+
+        // 11. Source Line
+        tl.to(
+          `[data-composition-id="nyt-chart"] .source`,
+          {
+            opacity: 1,
+            duration: 0.5,
+            ease: "power2.out",
+          },
+          ">+0.5",
+        );
+
+        // Register timeline
+        window.__timelines = window.__timelines || {};
+        window.__timelines["nyt-chart"] = tl;
+      })();
+    })();</script>
+  </div>
+</div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

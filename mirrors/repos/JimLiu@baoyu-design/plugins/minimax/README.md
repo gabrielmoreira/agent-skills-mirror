@@ -120,10 +120,9 @@ Code runs the hooks in that folder and names it in their input (`cwd`); where it
 folder was not measured. In a Git checkout the daemon adds `artifacts/.gitignore` when it makes that folder, so they
 stay out of `git status` (delete the file to track them).
 
-MiniMax Code starts one MCP server for every session, in your home folder, and tells it nothing about the session.
-So the server runs with `--no-workspace`: it names no folder of its own, and each call goes to the session the hooks
-registered and into that session's folder. Without it, the home folder would be taken for the workspace, and
-artifacts would land in `~/artifacts`.
+MiniMax Code starts one MCP server in your home folder for all sessions. The server uses `--no-workspace` so
+that folder does not become your project. When the hooks identify one session, Open Artifacts uses its folder.
+Without a known workspace, the default is `~/OpenArtifacts/artifacts/<slug>`.
 
 To keep artifacts under your own Open Artifacts folder instead (`~/OpenArtifacts/<project>/<slug>`), run
 `open-artifacts config set artifactsLocation home` in your terminal. Whether MiniMax Code asks before its agent writes
@@ -160,9 +159,9 @@ turn that went on (`stop_hook_active: true`) hands over what arrived meanwhile t
 nothing waits.
 
 The hooks have the session (`session_id`) and its folder, and register the session with it. MiniMax Code gives its
-MCP server and its agent's own shell commands no session variable, so the daemon matches a tool call to the MiniMax
-Code session registered most recently. With two sessions working at the same time, an artifact may be recorded as the
-other session's, and its comments go there. One session at a time is reliable.
+MCP server and its agent's own shell commands no session variable.
+The daemon uses a process or recent hook only when it identifies one session. If several sessions match, check
+`root` for the folder. The new artifact has no owner, and comments wait until a session takes it over.
 
 ## Pages that ask a model
 
@@ -179,7 +178,7 @@ model unless MiniMax Code's MCP client declares sampling; such a page offers the
 - **Commands that are yours.** No variable is known that marks MiniMax's agent's commands (the profile has no
   `sessionEnv` or `markers`), so the commands that are yours alone (`open-artifacts agents …`, `config set`,
   `remote …`, `runtime update`) are not refused when its agent runs them.
-- **Two sessions at once** may mix up which one owns an artifact ([above](#send-to-agent)).
+- **Concurrent sessions** may need a handover for comments ([above](#send-to-agent)).
 - **The first session** on a computer without a runtime: the hooks do nothing until the MCP server has downloaded one,
   so until the next hook registers the session its tool calls are tied to no session and no folder, and an artifact
   made then goes to your Open Artifacts folder.

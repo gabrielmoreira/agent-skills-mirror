@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/plastic, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its WebGPU shader (Plastic, written at run time by the shaders library, MIT) translated to WebGL2 (tools/video/hyperframes-shaders.json) and drawn from the scene's time; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      [data-composition-id="plastic"] canvas[data-shader] {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        background: #000;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A glossy white plastic orb with soft studio reflections, on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+ "class": "background",
+ "tags": [
+  "webgpu",
+  "webgpu-shader",
+  "object",
+  "plastic",
+  "material",
+  "white"
+ ],
+ "seconds": 2,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // A page that draws on the HyperFrames seek event gets it for every frame; what it waits for resolves before the frame is taken.
+        window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: seconds, waitUntil: function () {} } }));
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      data-composition-id="plastic"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+     
+      data-no-timeline
+      style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000"
+    >
+      <canvas data-shader="Plastic" width="1920" height="1080"></canvas>
+    </div>
+    <script type="application/json" id="popost-shader">{"vert":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nsmooth out vec2 _vs2fs_location0;\n\nvoid main() {\n    uint vertexIndex = uint(gl_VertexID);\n    fullScreenTriangle_Output _tmp_return = fullScreenTriangle_Output(vec4(vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0))[vertexIndex], 0.0, 1.0), vec2[3](vec2(0.0, 1.0), vec2(2.0, 1.0), vec2(0.0, -1.0))[vertexIndex]);\n    gl_Position = _tmp_return.pos;\n    _vs2fs_location0 = _tmp_return.uv;\n    return;\n}\n\n","frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nstruct padded {\n    float _opacity;\n    float _pad0_;\n    float _pad1_;\n    float _pad2_;\n};\nstruct struct_1_ {\n    vec2 center;\n    float scale;\n    float rotation;\n    vec4 colorA;\n    vec4 colorB;\n    vec4 colorsArray[8];\n    vec4 positionsArray[2];\n    vec3 convertedColorsArray[8];\n    float stopCount;\n    float gradientAngle;\n    float colorSpace;\n    float thickness;\n    float roughness;\n    float reflectivity;\n    float crumple;\n    float crumpleScale;\n    float crumpleCoverage;\n    float seed;\n    float edgeSoftness;\n    float lightAngle;\n    float speed;\n    float shading;\n    float rim;\n    vec4 rimColor;\n    float _opacity;\n    float _animTime;\n    float _vfOriginX;\n    float _vfOriginY;\n    float _vfSpanX;\n    float _vfSpanY;\n    float _vfActiveRes;\n    float _vfRBound;\n    float _saRadius;\n    float _saSides;\n    float _saRounding;\n    float _saInnerRatio;\n    float _saRotation;\n    float _saHeight;\n    float _saOffset;\n    float _saAperture;\n};\nstruct struct_2_ {\n    float time;\n    vec2 viewportSize;\n    vec2 logicalViewportSize;\n    float aspect;\n    vec2 pointer;\n    float pointerActive;\n};\nstruct combined {\n    padded n_root;\n    struct_1_ n_fx;\n    struct_2_ _sys;\n};\nstruct KeyLight {\n    vec3 L;\n    vec3 H;\n};\nstruct final_Input {\n    vec2 uv;\n};\nlayout(std140) uniform combined_block_0Fragment { combined _group_0_binding_0_fs; };\n\nuniform highp sampler2D _group_1_binding_0_fs;\n\nsmooth in vec2 _vs2fs_location0;\nout vec4 _fs2p_location0;\n\nvec2 sdfSpaceUV(vec2 center, float scale, float rotation, vec2 uv_1, float aspect) {\n    float centerX = center.x;\n    float centerY = (1.0 - center.y);\n    float dxAc = ((uv_1.x - centerX) * aspect);\n    float dy_1 = (uv_1.y - centerY);\n    float rotRad = (rotation * 0.017453292);\n    float cosR = cos(rotRad);\n    float sinR = sin(rotRad);\n    float rdx = ((dxAc * cosR) + (dy_1 * sinR));\n    float rdy = ((dy_1 * cosR) - (dxAc * sinR));\n    return vec2(((rdx / scale) + 0.5), ((rdy / scale) + 0.5));\n}\n\nvec4 fieldSampleArg(vec2 uv_2, highp sampler2D field, float originX, float originY, float spanX, float spanY, float activeResF, float rBound) {\n    float uxc = clamp(uv_2.x, originX, (originX + spanX));\n    float uyc = clamp(uv_2.y, originY, (originY + spanY));\n    float outsideDist = length(vec2((uv_2.x - uxc), (uv_2.y - uyc)));\n    float px = ((((uxc - originX) / spanX) * activeResF) - 0.5);\n    float py = ((((uyc - originY) / spanY) * activeResF) - 0.5);\n    float x0_ = floor(px);\n    float y0_ = floor(py);\n    float fx = (px - x0_);\n    float fy = (py - y0_);\n    float tx2_ = (fx * fx);\n    float tx3_ = (tx2_ * fx);\n    float wx0_ = (((tx3_ * -0.5) + tx2_) - (fx * 0.5));\n    float wx1_ = (((tx3_ * 1.5) - (tx2_ * 2.5)) + 1.0);\n    float wx2_ = (((tx3_ * -1.5) + (tx2_ * 2.0)) + (fx * 0.5));\n    float wx3_ = ((tx3_ * 0.5) - (tx2_ * 0.5));\n    float ty2_ = (fy * fy);\n    float ty3_ = (ty2_ * fy);\n    float wy0_ = (((ty3_ * -0.5) + ty2_) - (fy * 0.5));\n    float wy1_ = (((ty3_ * 1.5) - (ty2_ * 2.5)) + 1.0);\n    float wy2_ = (((ty3_ * -1.5) + (ty2_ * 2.0)) + (fy * 0.5));\n    float wy3_ = ((ty3_ * 0.5) - (ty2_ * 0.5));\n    float maxT = (activeResF - 1.0);\n    uint cxm = uint(clamp((x0_ - 1.0), 0.0, maxT));\n    uint cx0_ = uint(clamp(x0_, 0.0, maxT));\n    uint cx1_ = uint(clamp((x0_ + 1.0), 0.0, maxT));\n    uint cx2_ = uint(clamp((x0_ + 2.0), 0.0, maxT));\n    uint cym = uint(clamp((y0_ - 1.0), 0.0, maxT));\n    uint cy0_ = uint(clamp(y0_, 0.0, maxT));\n    uint cy1_ = uint(clamp((y0_ + 1.0), 0.0, maxT));\n    uint cy2_ = uint(clamp((y0_ + 2.0), 0.0, maxT));\n    vec4 k00_ = texelFetch(field, ivec2(uvec2(cxm, cym)), 0);\n    vec4 k01_ = texelFetch(field, ivec2(uvec2(cx0_, cym)), 0);\n    vec4 k02_ = texelFetch(field, ivec2(uvec2(cx1_, cym)), 0);\n    vec4 k03_ = texelFetch(field, ivec2(uvec2(cx2_, cym)), 0);\n    vec4 k10_ = texelFetch(field, ivec2(uvec2(cxm, cy0_)), 0);\n    vec4 k11_ = texelFetch(field, ivec2(uvec2(cx0_, cy0_)), 0);\n    vec4 k12_ = texelFetch(field, ivec2(uvec2(cx1_, cy0_)), 0);\n    vec4 k13_ = texelFetch(field, ivec2(uvec2(cx2_, cy0_)), 0);\n    vec4 k20_ = texelFetch(field, ivec2(uvec2(cxm, cy1_)), 0);\n    vec4 k21_ = texelFetch(field, ivec2(uvec2(cx0_, cy1_)), 0);\n    vec4 k22_ = texelFetch(field, ivec2(uvec2(cx1_, cy1_)), 0);\n    vec4 k23_ = texelFetch(field, ivec2(uvec2(cx2_, cy1_)), 0);\n    vec4 k30_ = texelFetch(field, ivec2(uvec2(cxm, cy2_)), 0);\n    vec4 k31_ = texelFetch(field, ivec2(uvec2(cx0_, cy2_)), 0);\n    vec4 k32_ = texelFetch(field, ivec2(uvec2(cx1_, cy2_)), 0);\n    vec4 k33_ = texelFetch(field, ivec2(uvec2(cx2_, cy2_)), 0);\n    float rAcc = (((((((((((((((((k00_.x * wx0_) * wy0_) + ((k01_.x * wx1_) * wy0_)) + ((k02_.x * wx2_) * wy0_)) + ((k03_.x * wx3_) * wy0_)) + ((k10_.x * wx0_) * wy1_)) + ((k11_.x * wx1_) * wy1_)) + ((k12_.x * wx2_) * wy1_)) + ((k13_.x * wx3_) * wy1_)) + ((k20_.x * wx0_) * wy2_)) + ((k21_.x * wx1_) * wy2_)) + ((k22_.x * wx2_) * wy2_)) + ((k23_.x * wx3_) * wy2_)) + ((k30_.x * wx0_) * wy3_)) + ((k31_.x * wx1_) * wy3_)) + ((k32_.x * wx2_) * wy3_)) + ((k33_.x * wx3_) * wy3_));\n    float aAcc = (((((((((((((((((k00_.w * wx0_) * wy0_) + ((k01_.w * wx1_) * wy0_)) + ((k02_.w * wx2_) * wy0_)) + ((k03_.w * wx3_) * wy0_)) + ((k10_.w * wx0_) * wy1_)) + ((k11_.w * wx1_) * wy1_)) + ((k12_.w * wx2_) * wy1_)) + ((k13_.w * wx3_) * wy1_)) + ((k20_.w * wx0_) * wy2_)) + ((k21_.w * wx1_) * wy2_)) + ((k22_.w * wx2_) * wy2_)) + ((k23_.w * wx3_) * wy2_)) + ((k30_.w * wx0_) * wy3_)) + ((k31_.w * wx1_) * wy3_)) + ((k32_.w * wx2_) * wy3_)) + ((k33_.w * wx3_) * wy3_));\n    vec4 bl = mix(mix(k11_, k12_, fx), mix(k21_, k22_, fx), fy);\n    float rMin = min(min(k11_.x, k12_.x), min(k21_.x, k22_.x));\n    float rMax = max(max(k11_.x, k12_.x), max(k21_.x, k22_.x));\n    float aMin = min(min(k11_.w, k12_.w), min(k21_.w, k22_.w));\n    float aMax = max(max(k11_.w, k12_.w), max(k21_.w, k22_.w));\n    float aOut = clamp(aAcc, aMin, aMax);\n    float rNear = (clamp(rAcc, rMin, rMax) + outsideDist);\n    float rCircle = (length(vec2((uv_2.x - 0.5), (uv_2.y - 0.5))) - rBound);\n    float rOut = mix(rNear, max(rCircle, rNear), smoothstep(0.0, 0.25, outsideDist));\n    return vec4(rOut, bl.y, bl.z, aOut);\n}\n\nbool outsideShape(float sdf, float pxH) {\n    return (sdf > (pxH * 2.0));\n}\n\nvec4 fieldSampleFastArg(vec2 uv_3, highp sampler2D field_1, float originX_1, float originY_1, float spanX_1, float spanY_1, float activeResF_1, float rBound_1) {\n    float uxc_1 = clamp(uv_3.x, originX_1, (originX_1 + spanX_1));\n    float uyc_1 = clamp(uv_3.y, originY_1, (originY_1 + spanY_1));\n    float outsideDist_1 = length(vec2((uv_3.x - uxc_1), (uv_3.y - uyc_1)));\n    float px_1 = ((((uxc_1 - originX_1) / spanX_1) * activeResF_1) - 0.5);\n    float py_1 = ((((uyc_1 - originY_1) / spanY_1) * activeResF_1) - 0.5);\n    float x0_1 = floor(px_1);\n    float y0_1 = floor(py_1);\n    float fx_1 = (px_1 - x0_1);\n    float fy_1 = (py_1 - y0_1);\n    float maxT_1 = (activeResF_1 - 1.0);\n    uint cx0_1 = uint(clamp(x0_1, 0.0, maxT_1));\n    uint cx1_1 = uint(clamp((x0_1 + 1.0), 0.0, maxT_1));\n    uint cy0_1 = uint(clamp(y0_1, 0.0, maxT_1));\n    uint cy1_1 = uint(clamp((y0_1 + 1.0), 0.0, maxT_1));\n    vec4 t00_ = texelFetch(field_1, ivec2(uvec2(cx0_1, cy0_1)), 0);\n    vec4 t10_ = texelFetch(field_1, ivec2(uvec2(cx1_1, cy0_1)), 0);\n    vec4 t01_ = texelFetch(field_1, ivec2(uvec2(cx0_1, cy1_1)), 0);\n    vec4 t11_ = texelFetch(field_1, ivec2(uvec2(cx1_1, cy1_1)), 0);\n    vec4 bl_1 = mix(mix(t00_, t10_, fx_1), mix(t01_, t11_, fx_1), fy_1);\n    float rNear_1 = (bl_1.x + outsideDist_1);\n    float rCircle_1 = (length(vec2((uv_3.x - 0.5), (uv_3.y - 0.5))) - rBound_1);\n    float rOut_1 = mix(rNear_1, max(rCircle_1, rNear_1), smoothstep(0.0, 0.25, outsideDist_1));\n    return vec4(rOut_1, bl_1.y, bl_1.z, bl_1.w);\n}\n\nvec2 offsetUV(vec2 uv_4, float ox, float oy) {\n    return vec2((uv_4.x + ox), (uv_4.y + oy));\n}\n\nvec3 volumetricNormal(vec4 surf0_, vec4 surfX, vec4 surfY, float eps, float gradClamp) {\n    float ddx = clamp(((surfX.w - surf0_.w) / eps), (gradClamp * -1.0), gradClamp);\n    float ddy = clamp(((surfY.w - surf0_.w) / eps), (gradClamp * -1.0), gradClamp);\n    return normalize(vec3(ddx, ddy, -1.0));\n}\n\nvec2 patternCoords(vec2 sdfUV, vec4 surf0_1, float volumetric) {\n    return vec2(((volumetric > 0.5) ? surf0_1.y : (sdfUV.x - 0.5)), ((volumetric > 0.5) ? surf0_1.z : (sdfUV.y - 0.5)));\n}\n\nfloat mxFade(float t) {\n    return (((t * t) * t) * ((t * ((t * 6.0) - 15.0)) + 10.0));\n}\n\nuint mxRotl32_(uint x, int k) {\n    return ((x \u003c\u003c uint(k)) | (x >> uint((32 - k))));\n}\n\nuint mxBjfinal(uint a0_, uint b0_, uint c0_) {\n    uint a = 0u;\n    uint b = 0u;\n    uint c = 0u;\n    a = a0_;\n    b = b0_;\n    c = c0_;\n    uint _e6 = c;\n    uint _e7 = b;\n    c = (_e6 ^ _e7);\n    uint _e9 = c;\n    uint _e10 = b;\n    uint _e12 = mxRotl32_(_e10, 14);\n    c = (_e9 - _e12);\n    uint _e14 = a;\n    uint _e15 = c;\n    a = (_e14 ^ _e15);\n    uint _e17 = a;\n    uint _e18 = c;\n    uint _e20 = mxRotl32_(_e18, 11);\n    a = (_e17 - _e20);\n    uint _e22 = b;\n    uint _e23 = a;\n    b = (_e22 ^ _e23);\n    uint _e25 = b;\n    uint _e26 = a;\n    uint _e28 = mxRotl32_(_e26, 25);\n    b = (_e25 - _e28);\n    uint _e30 = c;\n    uint _e31 = b;\n    c = (_e30 ^ _e31);\n    uint _e33 = c;\n    uint _e34 = b;\n    uint _e36 = mxRotl32_(_e34, 16);\n    c = (_e33 - _e36);\n    uint _e38 = a;\n    uint _e39 = c;\n    a = (_e38 ^ _e39);\n    uint _e41 = a;\n    uint _e42 = c;\n    uint _e44 = mxRotl32_(_e42, 4);\n    a = (_e41 - _e44);\n    uint _e46 = b;\n    uint _e47 = a;\n    b = (_e46 ^ _e47);\n    uint _e49 = b;\n    uint _e50 = a;\n    uint _e52 = mxRotl32_(_e50, 14);\n    b = (_e49 - _e52);\n    uint _e54 = c;\n    uint _e55 = b;\n    c = (_e54 ^ _e55);\n    uint _e57 = c;\n    uint _e58 = b;\n    uint _e60 = mxRotl32_(_e58, 24);\n    c = (_e57 - _e60);\n    uint _e62 = c;\n    return _e62;\n}\n\nuint mxHashInt1_(int x_1, int y) {\n    uint a_2 = (3735928580u + uint(x_1));\n    uint b_2 = (3735928580u + uint(y));\n    uint _e7 = mxBjfinal(a_2, b_2, 3735928580u);\n    return _e7;\n}\n\nfloat mxGradientFloat2_(uint hash, float x_2, float y_1) {\n    uint h = (hash & 7u);\n    float u = ((h \u003c 4u) ? x_2 : y_1);\n    float v_1 = (2.0 * ((h \u003c 4u) ? y_1 : x_2));\n    float uu = (((h & 1u) != 0u) ? -(u) : u);\n    float vv = (((h & 2u) != 0u) ? -(v_1) : v_1);\n    return (uu + vv);\n}\n\nfloat mxBilerp(float v0_, float v1_, float v2_, float v3_, float s, float t_1) {\n    float s1_ = (1.0 - s);\n    return (((1.0 - t_1) * ((v0_ * s1_) + (v1_ * s))) + (t_1 * ((v2_ * s1_) + (v3_ * s))));\n}\n\nfloat mxGradientScale2d(float v) {\n    return (0.6616 * v);\n}\n\nfloat mxPerlinNoiseFloat2_(vec2 p) {\n    int X = int(floor(p.x));\n    int Y = int(floor(p.y));\n    float fx_2 = (p.x - float(X));\n    float fy_2 = (p.y - float(Y));\n    float _e13 = mxFade(fx_2);\n    float _e14 = mxFade(fy_2);\n    uint _e15 = mxHashInt1_(X, Y);\n    float _e16 = mxGradientFloat2_(_e15, fx_2, fy_2);\n    uint _e19 = mxHashInt1_((X + 1), Y);\n    float _e22 = mxGradientFloat2_(_e19, (fx_2 - 1.0), fy_2);\n    uint _e25 = mxHashInt1_(X, (Y + 1));\n    float _e28 = mxGradientFloat2_(_e25, fx_2, (fy_2 - 1.0));\n    uint _e33 = mxHashInt1_((X + 1), (Y + 1));\n    float _e38 = mxGradientFloat2_(_e33, (fx_2 - 1.0), (fy_2 - 1.0));\n    float _e39 = mxBilerp(_e16, _e22, _e28, _e38, _e13, _e14);\n    float _e40 = mxGradientScale2d(_e39);\n    return _e40;\n}\n\nfloat mxNoiseFloat2_(vec2 p_1) {\n    float _e1 = mxPerlinNoiseFloat2_(p_1);\n    return _e1;\n}\n\nvec3 nudgeNormal(vec3 n, float dx, float dy) {\n    return normalize(vec3((n.x + dx), (n.y + dy), n.z));\n}\n\nKeyLight keyLight(float lx, float ly, float lz) {\n    vec3 L = normalize(vec3(lx, ly, lz));\n    vec3 H = normalize((L + vec3(0.0, 0.0, -1.0)));\n    return KeyLight(L, H);\n}\n\nfloat grazingView(vec3 n_1) {\n    return (1.0 - clamp((n_1.z * -1.0), 0.0, 1.0));\n}\n\nvec3 awMix(vec3 a_1, vec3 b_1, float wA, float wB, float sw) {\n    return (((a_1 * wA) + (b_1 * wB)) / vec3(sw));\n}\n\nvec4 mixColors(vec4 colorA, vec4 colorB, float t_2) {\n    float weightA = (colorA.w * (1.0 - t_2));\n    float weightB = (colorB.w * t_2);\n    float totalWeight = (weightA + weightB);\n    float safeWeight = max(totalWeight, 0.001);\n    vec3 _e14 = awMix(colorA.xyz, colorB.xyz, weightA, weightB, safeWeight);\n    return vec4(_e14, totalWeight);\n}\n\nfloat insideMask(float sdf_1, float sharpEdge, float pxH_1, float minPixels) {\n    float w = max((sharpEdge * 0.03125), (pxH_1 * minPixels));\n    return clamp(((sdf_1 * -1.0) / w), 0.0, 1.0);\n}\n\nfloat silhouetteAlpha(float sdf_2, float edgeSoftness, float pxH_2) {\n    float sharpEdge_1 = max((edgeSoftness * 0.5), 0.001);\n    float _e10 = insideMask(sdf_2, sharpEdge_1, pxH_2, 1.5);\n    return smoothstep(0.0, 1.0, _e10);\n}\n\nvec3 linearToSrgb(vec3 color) {\n    vec3 a_3 = ((pow(color, vec3(0.41666)) * 1.055) - vec3(0.055));\n    vec3 b_3 = (color * 12.92);\n    bvec3 factor = lessThanEqual(color, vec3(0.0031308));\n    return mix(a_3, b_3, factor);\n}\n\nvec3 tone_linear(vec3 color_1) {\n    return vec3(color_1.x, color_1.y, color_1.z);\n}\n\nvoid main() {\n    final_Input in_ = final_Input(_vs2fs_location0);\n    vec2 uv = vec2(0.0);\n    vec4 plastic_0_ = vec4(0.0, 0.0, 0.0, 0.0);\n    vec4 composed_44_ = vec4(0.0);\n    uv = in_.uv;\n    vec2 _e6 = _group_0_binding_0_fs.n_fx.center;\n    float _e10 = _group_0_binding_0_fs.n_fx.scale;\n    float _e14 = _group_0_binding_0_fs.n_fx.rotation;\n    vec2 _e15 = uv;\n    float _e19 = _group_0_binding_0_fs._sys.aspect;\n    vec2 _e20 = sdfSpaceUV(_e6, _e10, _e14, _e15, _e19);\n    float _e25 = _group_0_binding_0_fs.n_fx._vfOriginX;\n    float _e29 = _group_0_binding_0_fs.n_fx._vfOriginY;\n    float _e33 = _group_0_binding_0_fs.n_fx._vfSpanX;\n    float _e37 = _group_0_binding_0_fs.n_fx._vfSpanY;\n    float _e41 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n    float _e45 = _group_0_binding_0_fs.n_fx._vfRBound;\n    vec4 _e46 = fieldSampleArg(_e20, _group_1_binding_0_fs, _e25, _e29, _e33, _e37, _e41, _e45);\n    float _e51 = _group_0_binding_0_fs.n_fx.scale;\n    float sdf_1_ = (_e46.x / _e51);\n    float _e57 = _group_0_binding_0_fs._sys.viewportSize.y;\n    float pxH_4_ = (1.0 / _e57);\n    bool _e66 = outsideShape(sdf_1_, pxH_4_);\n    if (!(_e66)) {\n        float _e71 = _group_0_binding_0_fs.n_fx.gradientAngle;\n        float _e78 = _group_0_binding_0_fs.n_fx.gradientAngle;\n        vec2 gDir_7_ = vec2(cos((_e71 * 0.017453292)), sin((_e78 * 0.017453292)));\n        vec2 _e85 = offsetUV(_e20, 0.01, 0.0);\n        float _e90 = _group_0_binding_0_fs.n_fx._vfOriginX;\n        float _e94 = _group_0_binding_0_fs.n_fx._vfOriginY;\n        float _e98 = _group_0_binding_0_fs.n_fx._vfSpanX;\n        float _e102 = _group_0_binding_0_fs.n_fx._vfSpanY;\n        float _e106 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n        float _e110 = _group_0_binding_0_fs.n_fx._vfRBound;\n        vec4 _e111 = fieldSampleFastArg(_e85, _group_1_binding_0_fs, _e90, _e94, _e98, _e102, _e106, _e110);\n        vec2 _e114 = offsetUV(_e20, 0.0, 0.01);\n        float _e119 = _group_0_binding_0_fs.n_fx._vfOriginX;\n        float _e123 = _group_0_binding_0_fs.n_fx._vfOriginY;\n        float _e127 = _group_0_binding_0_fs.n_fx._vfSpanX;\n        float _e131 = _group_0_binding_0_fs.n_fx._vfSpanY;\n        float _e135 = _group_0_binding_0_fs.n_fx._vfActiveRes;\n        float _e139 = _group_0_binding_0_fs.n_fx._vfRBound;\n        vec4 _e140 = fieldSampleFastArg(_e114, _group_1_binding_0_fs, _e119, _e123, _e127, _e131, _e135, _e139);\n        vec3 _e143 = volumetricNormal(_e46, _e111, _e140, 0.01, 4.0);\n        vec2 _e145 = patternCoords(_e20, _e46, 1.0);\n        float _e149 = _group_0_binding_0_fs.n_fx.crumpleScale;\n        float cScale_14_ = (_e149 * 4.0);\n        float _e155 = _group_0_binding_0_fs.n_fx.seed;\n        float seedOff_15_ = (_e155 * 7.31);\n        float _e167 = mxNoiseFloat2_(vec2(((_e145.x * cScale_14_) + seedOff_15_), ((_e145.y * cScale_14_) + (seedOff_15_ * 0.617))));\n        float _e186 = mxNoiseFloat2_(vec2(((((_e145.x * cScale_14_) * 2.3) + 13.1) + seedOff_15_), ((((_e145.y * cScale_14_) * 2.3) + 7.7) + (seedOff_15_ * 0.617))));\n        float cr0_16_ = (abs(_e167) + (abs(_e186) * 0.45));\n        float _e194 = _group_0_binding_0_fs.n_fx.crumpleCoverage;\n        float covThreshold_18_ = (1.25 - (clamp(_e194, 0.0, 1.0) * 1.75));\n        float _e207 = _group_0_binding_0_fs.n_fx.thickness;\n        float depthNorm_19_ = clamp(((sdf_1_ * -1.0) / max((_e207 * 0.3), 0.01)), 0.0, 1.0);\n        float _e219 = _group_0_binding_0_fs.n_fx.crumple;\n        float _e241 = mxNoiseFloat2_(vec2((((_e145.x * 2.6) + seedOff_15_) + 31.7), (((_e145.y * 2.6) + (seedOff_15_ * 0.617)) + 17.3)));\n        float crumpleW_17_ = (((_e219 * 0.9) * smoothstep((covThreshold_18_ - 0.25), (covThreshold_18_ + 0.25), ((_e241 * 0.5) + 0.5))) * ((smoothstep(0.0, 0.35, depthNorm_19_) * 0.85) + 0.15));\n        float _e267 = mxNoiseFloat2_(vec2((((_e145.x + 0.012) * cScale_14_) + seedOff_15_), ((_e145.y * cScale_14_) + (seedOff_15_ * 0.617))));\n        float _e288 = mxNoiseFloat2_(vec2((((((_e145.x + 0.012) * cScale_14_) * 2.3) + 13.1) + seedOff_15_), ((((_e145.y * cScale_14_) * 2.3) + 7.7) + (seedOff_15_ * 0.617))));\n        float _e310 = mxNoiseFloat2_(vec2(((_e145.x * cScale_14_) + seedOff_15_), (((_e145.y + 0.012) * cScale_14_) + (seedOff_15_ * 0.617))));\n        float _e331 = mxNoiseFloat2_(vec2(((((_e145.x * cScale_14_) * 2.3) + 13.1) + seedOff_15_), (((((_e145.y + 0.012) * cScale_14_) * 2.3) + 7.7) + (seedOff_15_ * 0.617))));\n        vec3 _e342 = nudgeNormal(_e143, (((((abs(_e267) + (abs(_e288) * 0.45)) - cr0_16_) / 0.012) * crumpleW_17_) * 0.25), (((((abs(_e310) + (abs(_e331) * 0.45)) - cr0_16_) / 0.012) * crumpleW_17_) * 0.25));\n        float _e346 = _group_0_binding_0_fs.n_fx.lightAngle;\n        float _e350 = _group_0_binding_0_fs.n_fx._animTime;\n        float _e360 = _group_0_binding_0_fs.n_fx.lightAngle;\n        float _e364 = _group_0_binding_0_fs.n_fx._animTime;\n        vec2 light_21_ = vec2(cos(((_e346 + (_e350 * 6.0)) * 0.017453292)), sin(((_e360 + (_e364 * 6.0)) * 0.017453292)));\n        KeyLight _e375 = keyLight(light_21_.x, light_21_.y, -0.8);\n        float lit_8_ = ((clamp(dot(_e342, _e375.L), -1.0, 1.0) * 0.5) + 0.5);\n        float _e388 = _group_0_binding_0_fs.n_fx.roughness;\n        float rough_25_ = clamp(_e388, 0.0, 1.0);\n        float strip2S_37_ = mix(0.02, 0.45, rough_25_);\n        vec3 R_28_ = reflect(vec3(0.0, 0.0, 1.0), _e342);\n        float _e407 = mxNoiseFloat2_(vec2((_e145.x * 140.0), (_e145.y * 140.0)));\n        float rJit_29_ = ((rough_25_ * _e407) * 0.18);\n        float fill1X_40_ = (((R_28_.x * light_21_.x) + (R_28_.y * light_21_.y)) + rJit_29_);\n        float fill2X_42_ = (((R_28_.x * (light_21_.y * -1.0)) + (R_28_.y * light_21_.x)) + (rJit_29_ * 0.6));\n        float mullS_33_ = (strip2S_37_ * 0.6);\n        float strip1S_35_ = (strip2S_37_ * 0.7);\n        float fill1S_39_ = (strip2S_37_ * 1.6);\n        float fill2S_41_ = (strip2S_37_ * 1.6);\n        float _e439 = grazingView(_e342);\n        float _e584 = _group_0_binding_0_fs.n_fx.reflectivity;\n        float specular_22_ = (((((((((smoothstep((0.18 - strip2S_37_), (0.18 + strip2S_37_), fill1X_40_) * (1.0 - smoothstep((0.95 - strip2S_37_), (0.95 + strip2S_37_), fill1X_40_))) * (smoothstep((-0.42 - strip2S_37_), (-0.42 + strip2S_37_), fill2X_42_) * (1.0 - smoothstep((0.42 - strip2S_37_), (0.42 + strip2S_37_), fill2X_42_)))) * (1.0 - (((smoothstep((-0.045 - mullS_33_), (-0.045 + mullS_33_), fill2X_42_) * (1.0 - smoothstep((0.045 - mullS_33_), (0.045 + mullS_33_), fill2X_42_))) * 0.8) * (1.0 - rough_25_)))) + (((smoothstep((-0.16 - strip1S_35_), (-0.16 + strip1S_35_), fill1X_40_) * (1.0 - smoothstep((-0.05 - strip1S_35_), (-0.05 + strip1S_35_), fill1X_40_))) * (smoothstep((-0.85 - strip2S_37_), (-0.85 + strip2S_37_), fill2X_42_) * (1.0 - smoothstep((0.85 - strip2S_37_), (0.85 + strip2S_37_), fill2X_42_)))) * 0.85)) + (((smoothstep((-0.95 - fill1S_39_), (-0.95 + fill1S_39_), fill1X_40_) * (1.0 - smoothstep((-0.45 - fill1S_39_), (-0.45 + fill1S_39_), fill1X_40_))) * (smoothstep((-0.6 - fill2S_41_), (-0.6 + fill2S_41_), fill2X_42_) * (1.0 - smoothstep((0.6 - fill2S_41_), (0.6 + fill2S_41_), fill2X_42_)))) * 0.3)) + (clamp(((fill1X_40_ * 0.5) + 0.5), 0.0, 1.0) * 0.12)) * (1.0 - (rough_25_ * 0.55))) + ((pow(clamp(dot(_e342, _e375.H), 0.0, 1.0), exp2(mix(9.0, 4.0, rough_25_))) * 1.6) * (1.0 - (rough_25_ * 0.7)))) * (_e584 * (0.3 + (pow(_e439, 3.0) * 0.7))));\n        vec4 _e596 = _group_0_binding_0_fs.n_fx.colorA;\n        vec4 _e600 = _group_0_binding_0_fs.n_fx.colorB;\n        vec4 _e617 = mixColors(_e596, _e600, smoothstep(0.0, 1.0, clamp(((dot((_e20.xy - vec2(0.5, 0.5)), gDir_7_) / 0.7) + 0.5), 0.0, 1.0)));\n        float _e622 = _group_0_binding_0_fs.n_fx.shading;\n        float _e630 = _group_0_binding_0_fs.n_fx.shading;\n        vec4 _e656 = _group_0_binding_0_fs.n_fx.rimColor;\n        float _e663 = _group_0_binding_0_fs.n_fx.rim;\n        vec3 plasticRgb_5_ = ((((_e617.xyz * mix((1.0 - (_e622 * 0.75)), (1.0 + (_e630 * 0.45)), lit_8_)) * mix(0.6, 1.0, smoothstep(0.0, 1.0, clamp(((sdf_1_ * -1.0) / 0.025), 0.0, 1.0)))) + vec3(specular_22_)) + (_e656.xyz * (((pow(_e439, 3.5) * _e663) * ((lit_8_ * 0.6) + 0.4)) * 1.6)));\n        float _e677 = _group_0_binding_0_fs.n_fx.edgeSoftness;\n        float _e678 = silhouetteAlpha(sdf_1_, _e677, pxH_4_);\n        plastic_0_ = vec4(plasticRgb_5_, _e678);\n    }\n    vec4 _e680 = plastic_0_;\n    composed_44_ = _e680;\n    vec4 _e682 = composed_44_;\n    vec3 _e684 = tone_linear(_e682.xyz);\n    vec3 _e685 = linearToSrgb(_e684);\n    float _e687 = composed_44_.w;\n    float _e690 = composed_44_.w;\n    _fs2p_location0 = vec4((_e685 * _e687), _e690);\n    return;\n}\n\n","uniforms":[{"block":"combined_block_0Fragment","bytes":"AACAPwAAAAAAAAAAAAAAAAAAAD8AAAA/AACAPwAAAADVwGk/1cBpP78bbj8AAIA/lKExP2p7Mz96/zo/AACAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALRCAAAAAAAAAD+PwvU9AACAPwAAgD4AAIA/AACAPwAAAADNzEw9AICdQwAAgD8zM7M+AACAPgAAAAAAAIA/AACAPwAAgD8AAIA/AACAP28Sg7wK16M9CtejPT0KVz89Clc/AACARKRwvT4zM7M+AADAQAAAAADNzMw+AAAAAAAAgD7NzEw+AACHQwAAAAAAAAAAAADwRAAAh0QAAPBEAACHRDmO4z8AAAAAAAAgwQAAIMEAAAAAAAAAAA==","lines":[[436,-0.0160000008,0.999999992],[496,0,1]],"viewport":[504,512]}],"textures":[{"sampler":"_group_1_binding_0_fs","size":[1024,1024],"frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct RotStruct {\n    float cx;\n    float sx;\n    float cy;\n    float sy;\n    float cz;\n    float sz;\n};\nstruct MarchParams {\n    RotStruct rot;\n    float rBound;\n    float spanX;\n    float spanY;\n    float originX;\n    float originY;\n    uint activeRes;\n    float pA;\n    float pB;\n    float pC;\n    float pD;\n    vec3 mb0_;\n    vec3 mb1_;\n    vec3 mb2_;\n    vec3 mb3_;\n    vec3 mb4_;\n    vec3 mb5_;\n    vec3 mb6_;\n    vec3 mb7_;\n};\nlayout(std140) uniform type_block_0Fragment { uvec3 _group_0_binding_0_fs; };\n\nlayout(std140) uniform MarchParams_block_1Fragment { MarchParams _group_1_binding_1_fs; };\n\nvec4 popostTexel = vec4(0.0);\n\nout vec4 _fs2p_location0;\n\nvec3 rotateVec3_(vec3 v, RotStruct rot) {\n    float x1_ = ((v.x * rot.cy) + (v.z * rot.sy));\n    float z1_ = ((v.z * rot.cy) - (v.x * rot.sy));\n    float y2_ = ((v.y * rot.cx) - (z1_ * rot.sx));\n    float z2_ = ((v.y * rot.sx) + (z1_ * rot.cx));\n    float x3_ = ((x1_ * rot.cz) - (y2_ * rot.sz));\n    float y3_ = ((x1_ * rot.sz) + (y2_ * rot.cz));\n    return vec3(x3_, y3_, z2_);\n}\n\nfloat sdSphere(vec3 p, float r) {\n    return (length(p) - r);\n}\n\nfloat sdfFn(vec3 p_1) {\n    float _e3 = _group_1_binding_1_fs.pA;\n    float _e4 = sdSphere(p_1, _e3);\n    return _e4;\n}\n\nvec4 raymarchedField(vec2 fuv, RotStruct rot_1, float rBound) {\n    float t = 0.0;\n    float tPrev = 0.0;\n    float minD = 10.0;\n    float hit = 0.0;\n    int i = 0;\n    float fieldVal = 0.0;\n    float patternU = 0.0;\n    float patternV = 0.0;\n    float viewDepth = 0.0;\n    float eLo = 0.0;\n    float eHi = 0.0;\n    int i_1 = 0;\n    float tExit = 0.0;\n    float s = 0.0;\n    float sPrev = 0.0;\n    int i_2 = 0;\n    float xLo = 0.0;\n    float xHi = 0.0;\n    int i_3 = 0;\n    vec3 ro0_ = vec3((fuv.x - 0.5), (0.5 - fuv.y), -1.2);\n    vec3 rd0_ = vec3(0.0, 0.0, 1.0);\n    vec3 _e15 = rotateVec3_(ro0_, rot_1);\n    vec3 _e16 = rotateVec3_(rd0_, rot_1);\n    int steps = int(clamp((rBound * 220.0), 96.0, 384.0));\n    float b = dot(_e15, _e16);\n    float perp = sqrt(max((dot(_e15, _e15) - (b * b)), 0.0));\n    float halfSpan = sqrt(max(((rBound * rBound) - (perp * perp)), 0.0));\n    float tStart = max(((b * -1.0) - halfSpan), 0.0);\n    float tEnd = (((b * -1.0) + halfSpan) + 0.01);\n    t = tStart;\n    tPrev = tStart;\n    bool loop_init = true;\n    while(true) {\n        if (!loop_init) {\n            int _e73 = i;\n            i = (_e73 + 1);\n        }\n        loop_init = false;\n        int _e54 = i;\n        if ((_e54 \u003c steps)) {\n        } else {\n            break;\n        }\n        {\n            float _e56 = t;\n            vec3 p_2 = (_e15 + (_e16 * _e56));\n            float _e59 = sdfFn(p_2);\n            float _e60 = minD;\n            minD = min(_e60, _e59);\n            if ((_e59 \u003c 0.0)) {\n                hit = 1.0;\n                break;\n            }\n            float _e65 = t;\n            if ((_e65 > tEnd)) {\n                break;\n            }\n            float _e67 = t;\n            tPrev = _e67;\n            float _e68 = t;\n            t = (_e68 + max(_e59, 0.002));\n        }\n    }\n    float _e75 = minD;\n    fieldVal = _e75;\n    viewDepth = (tEnd + 0.4);\n    float _e84 = hit;\n    if ((_e84 > 0.5)) {\n        float _e87 = tPrev;\n        eLo = _e87;\n        float _e89 = t;\n        eHi = _e89;\n        bool loop_init_1 = true;\n        while(true) {\n            if (!loop_init_1) {\n                int _e107 = i_1;\n                i_1 = (_e107 + 1);\n            }\n            loop_init_1 = false;\n            int _e93 = i_1;\n            if ((_e93 \u003c 10)) {\n            } else {\n                break;\n            }\n            {\n                float _e96 = eLo;\n                float _e97 = eHi;\n                float mid = ((_e96 + _e97) * 0.5);\n                float _e103 = sdfFn((_e15 + (_e16 * mid)));\n                if ((_e103 > 0.0)) {\n                    eLo = mid;\n                } else {\n                    eHi = mid;\n                }\n            }\n        }\n        float _e109 = eLo;\n        float _e110 = eHi;\n        float tEnter = ((_e109 + _e110) * 0.5);\n        tExit = tEnter;\n        {\n            vec3 roB = (_e15 + (_e16 * tEnd));\n            float span = ((tEnd - tStart) + 0.01);\n            bool loop_init_2 = true;\n            while(true) {\n                if (!loop_init_2) {\n                    int _e142 = i_2;\n                    i_2 = (_e142 + 1);\n                }\n                loop_init_2 = false;\n                int _e126 = i_2;\n                if ((_e126 \u003c steps)) {\n                } else {\n                    break;\n                }\n                {\n                    float _e128 = s;\n                    vec3 p_3 = (roB - (_e16 * _e128));\n                    float _e131 = sdfFn(p_3);\n                    if ((_e131 \u003c 0.0)) {\n                        break;\n                    }\n                    float _e134 = s;\n                    if ((_e134 > span)) {\n                        break;\n                    }\n                    float _e136 = s;\n                    sPrev = _e136;\n                    float _e137 = s;\n                    s = (_e137 + max(_e131, 0.002));\n                }\n            }\n            float _e144 = sPrev;\n            xLo = _e144;\n            float _e146 = s;\n            xHi = _e146;\n            bool loop_init_3 = true;\n            while(true) {\n                if (!loop_init_3) {\n                    int _e164 = i_3;\n                    i_3 = (_e164 + 1);\n                }\n                loop_init_3 = false;\n                int _e150 = i_3;\n                if ((_e150 \u003c 10)) {\n                } else {\n                    break;\n                }\n                {\n                    float _e153 = xLo;\n                    float _e154 = xHi;\n                    float mid_1 = ((_e153 + _e154) * 0.5);\n                    float _e160 = sdfFn((roB - (_e16 * mid_1)));\n                    if ((_e160 > 0.0)) {\n                        xLo = mid_1;\n                    } else {\n                        xHi = mid_1;\n                    }\n                }\n            }\n            float _e166 = xLo;\n            float _e167 = xHi;\n            tExit = (tEnd - ((_e166 + _e167) * 0.5));\n        }\n        float _e172 = tExit;\n        float halfChord = (max((_e172 - tEnter), 0.0) * 0.5);\n        fieldVal = (halfChord * -1.0);\n        viewDepth = tEnter;\n        {\n            vec3 hp = (_e15 + (_e16 * tEnter));\n            patternU = (hp.x + (hp.z * 0.7));\n            patternV = (hp.y + (hp.z * 0.5));\n        }\n    }\n    float _e192 = fieldVal;\n    float _e193 = patternU;\n    float _e194 = patternV;\n    float _e195 = viewDepth;\n    return vec4(_e192, _e193, _e194, _e195);\n}\n\nvoid popostStore(uvec2 at, vec4 texel) {\n    popostTexel = texel;\n    return;\n}\n\nvoid volumetricFieldMarch(uint cx, uint cy) {\n    uint _e4 = _group_1_binding_1_fs.activeRes;\n    float activeResF = float(_e4);\n    float _e7 = _group_1_binding_1_fs.originX;\n    float _e13 = _group_1_binding_1_fs.spanX;\n    float _e17 = _group_1_binding_1_fs.originY;\n    float _e23 = _group_1_binding_1_fs.spanY;\n    vec2 uv = vec2((_e7 + (((float(cx) + 0.5) / activeResF) * _e13)), (_e17 + (((float(cy) + 0.5) / activeResF) * _e23)));\n    RotStruct _e28 = _group_1_binding_1_fs.rot;\n    float _e30 = _group_1_binding_1_fs.rBound;\n    vec4 _e31 = raymarchedField(uv, _e28, _e30);\n    popostStore(uvec2(cx, cy), _e31);\n    return;\n}\n\nvoid wrappedCallback(uint cx_1, uint cy_1, uint _arg_2_) {\n    volumetricFieldMarch(cx_1, cy_1);\n    return;\n}\n\nvoid popostCompute(uvec3 id) {\n    uvec3 _e2 = _group_0_binding_0_fs;\n    if (any(greaterThanEqual(id, _e2))) {\n        return;\n    }\n    wrappedCallback(id.x, id.y, id.z);\n    return;\n}\n\nvoid main() {\n    vec4 popostPixel = gl_FragCoord;\n    popostCompute(uvec3(uint(popostPixel.x), uint(popostPixel.y), 0u));\n    vec4 _e8 = popostTexel;\n    _fs2p_location0 = _e8;\n    return;\n}\n\n","uniforms":[{"block":"MarchParams_block_1Fragment","bytes":"AACAPwAAAAAAAIA/AAAAAAAAgD8AAAAAAAAAAAAAAACkcL0+PQpXPz0KVz8K16M9CtejPQAEAAAzM7M+mpmZPpqZmT4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},{"block":"type_block_0Fragment","bytes":"AAQAAAAEAAABAAAA"}]}]}</script>
+<script>
+  /* popost: the WebGPU shader of the original, translated to WebGL2 and drawn from the scene's time. */
+  (function () {
+    var data = JSON.parse(document.getElementById('popost-shader').textContent);
+    var canvas = document.querySelector('canvas[data-shader]');
+    var gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('This scene needs WebGL2.');
+    var program = function (frag) {
+      var p = gl.createProgram();
+      [[gl.VERTEX_SHADER, data.vert], [gl.FRAGMENT_SHADER, frag]].forEach(function (stage) {
+        var sh = gl.createShader(stage[0]);
+        gl.shaderSource(sh, stage[1]);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+        gl.attachShader(p, sh);
+      });
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader: ' + gl.getProgramInfoLog(p));
+      return p;
+    };
+    var binding = 0;
+    var blocks = function (p, list) {
+      return list.map(function (u) {
+        var raw = atob(u.bytes), index = gl.getUniformBlockIndex(p, u.block);
+        var size = Math.max(raw.length, gl.getActiveUniformBlockParameter(p, index, gl.UNIFORM_BLOCK_DATA_SIZE));
+        var bytes = new Uint8Array((size + 15) & ~15);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var b = { at: binding++, buffer: gl.createBuffer(), bytes: bytes, floats: new Float32Array(bytes.buffer), u: u };
+        gl.uniformBlockBinding(p, index, b.at);
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferData(gl.UNIFORM_BUFFER, bytes, gl.DYNAMIC_DRAW);
+        return b;
+      });
+    };
+    var bind = function (list) { list.forEach(function (b) { gl.bindBufferBase(gl.UNIFORM_BUFFER, b.at, b.buffer); }); };
+    var textures = data.textures.map(function (t) {
+      if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('This scene needs float textures (EXT_color_buffer_float).');
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, t.size[0], t.size[1]);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      var fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      var p = program(t.frag), own = blocks(p, t.uniforms);
+      gl.viewport(0, 0, t.size[0], t.size[1]);
+      gl.useProgram(p);
+      bind(own);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { sampler: t.sampler, texture: tex };
+    });
+    var main = program(data.frag), uniforms = blocks(main, data.uniforms);
+    // Drawn at the size it is shown: the composition's size scaled as the scene's canvas fits it (as the shim does).
+    var fit = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+    var params = document.getElementById('popost-params'), cover = params && (JSON.parse(params.textContent).values || {}).fit === 'cover';
+    var k = Math.min(1, (cover ? Math.max : Math.min)(Number(fit[1]) / canvas.width, Number(fit[2]) / canvas.height));
+    canvas.width = Math.max(1, Math.round(canvas.width * k));
+    canvas.height = Math.max(1, Math.round(canvas.height * k));
+    uniforms.forEach(function (b) { (b.u.viewport || []).forEach(function (o) { b.floats[o / 4] = canvas.width; b.floats[o / 4 + 1] = canvas.height; }); });
+    var draw = function (seconds) {
+      uniforms.forEach(function (b) {
+        (b.u.lines || []).forEach(function (l) { b.floats[l[0] / 4] = l[1] + l[2] * seconds; });
+        (b.u.sines || []).forEach(function (w) { b.floats[w[0] / 4] = w[1] + w[2] * Math.sin(w[3] * seconds + w[4]); });
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferSubData(gl.UNIFORM_BUFFER, 0, b.bytes);
+      });
+      gl.useProgram(main);
+      bind(uniforms);
+      textures.forEach(function (t, i) {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, t.texture);
+        gl.uniform1i(gl.getUniformLocation(main, t.sampler), i);
+      });
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    window.addEventListener('hf-seek', function (e) { draw(e.detail.time); });
+    draw(0);
+  })();
+</script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -1,0 +1,837 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/examples/swiss-grid, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the compositions it mounts (compositions/intro.html, compositions/graphics.html, compositions/captions.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); footage (video elements) replaced by picture slots whose drawn stand-in drifts with the scene's time; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; pictures replaced by slots and drawn stand-ins; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swiss Grid - Hyperframes</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 1920px;
+        height: 1080px;
+        background-color: #f2f2f2;
+        overflow: hidden;
+        font-family: "Helvetica", Arial, sans-serif;
+      }
+
+      #master-root {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+      }
+
+      .background-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      /* A-roll styling */
+      #short_mag_cut_frame {
+        position: absolute;
+        border-radius: 8px; /* Required */
+        z-index: 1;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        background: #000;
+      }
+
+      #short_mag_cut,
+      #short_mag_cut_frame > img.__render_frame__,
+      #short_mag_cut_frame > img.__preview_render_frame__ {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      /* Overlay layers */
+      .overlay-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      #intro-comp {
+        z-index: 2;
+      }
+      #graphics-comp {
+        z-index: 3;
+      }
+      #captions-comp {
+        z-index: 4;
+      }
+    
+@keyframes popost-footage-drift { from { scale: 1; } to { scale: 1.12; } }
+</style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Structured grid layout",
+ "class": "motion",
+ "placeholders": "1 footage clip as picture slots (footage-1 ...) with a drawn stand-in that drifts with the time; 1 picture as slots (picture-1 ...) with a drawn stand-in",
+ "seconds": 15.42,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.233,"cue":"whoosh","gain":0.5},{"at":1.86,"cue":"whoosh","gain":0.5},{"at":1.86,"cue":"tick","gain":0.3},{"at":4.68,"cue":"whoosh","gain":0.5},{"at":4.68,"cue":"tick","gain":0.3},{"at":8.88,"cue":"tick","gain":0.3},{"at":9.16,"cue":"pop","gain":0.65}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="master-root"
+      data-composition-id="master"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="__VIDEO_DURATION__"
+    >
+      
+      <img id="bg-grid" class="background-grid"  alt="Grid" / style="background: repeating-linear-gradient(45deg, #9c4f2e 0 40px, #f2b880 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-1">
+
+      
+      <div
+        id="intro-comp"
+        class="overlay-layer"
+        data-composition-id="intro"
+       
+        data-start="0"
+        data-duration="1.86"
+        data-track-index="2"
+       style="width: 1920px; height: 1080px;" data-popost-host>
+  <div data-composition-id="intro" data-width="1920" data-height="1080" data-duration="1.86" style="width: 1920px; height: 1080px;">
+    <div class="container">
+      <div class="grid-line"></div>
+      <div class="text-wrapper">
+        <h1 class="title">HYPERFRAMES</h1>
+        <h2 class="subtitle">THE SURVEY FINDINGS</h2>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="intro"] {
+        background-color: #f5f5f5; /* Off-white */
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      [data-composition-id="intro"] .container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 160px; /* Swiss grid alignment */
+      }
+
+      [data-composition-id="intro"] .grid-line {
+        position: absolute;
+        left: 160px;
+        top: 50%;
+        width: 0px;
+        height: 12px;
+        background-color: #0a1e3d; /* Navy */
+        transform: translateY(-180px); /* Positioned above the text */
+      }
+
+      [data-composition-id="intro"] .text-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        overflow: hidden;
+      }
+
+      [data-composition-id="intro"] .title {
+        color: #0a1e3d;
+        font-size: 180px;
+        font-weight: 900; /* Black weight */
+        line-height: 0.9;
+        margin: 0;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        transform: translateX(-100%); /* Start off-screen left */
+      }
+
+      [data-composition-id="intro"] .subtitle {
+        color: #0a1e3d;
+        font-size: 64px;
+        font-weight: 300; /* Lighter weight for contrast */
+        line-height: 1.2;
+        margin: 0;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transform: translateX(-100%); /* Start off-screen left */
+        margin-top: 20px;
+      }
+    </style>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>window.__popostMount(document.currentScript);(function () {
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Mechanical timing: 200ms (0.2s)
+        const MECHANICAL_DURATION = 0.2;
+        const STAGGER = 0.1;
+
+        // 1. Animate the grid line first
+        tl.to(
+          ".grid-line",
+          {
+            width: "1200px",
+            duration: 0.4,
+            ease: "power4.out",
+          },
+          0.2,
+        );
+
+        // 2. Slide in the title
+        tl.to(
+          ".title",
+          {
+            x: 0,
+            duration: MECHANICAL_DURATION,
+            ease: "power2.inOut",
+          },
+          0.5,
+        );
+
+        // 3. Slide in the subtitle with a slight stagger
+        tl.to(
+          ".subtitle",
+          {
+            x: 0,
+            duration: MECHANICAL_DURATION,
+            ease: "power2.inOut",
+          },
+          0.5 + STAGGER,
+        );
+
+        // 4. Subtle ambient motion (slow drift) to keep it alive
+        tl.to(
+          ".text-wrapper",
+          {
+            x: 30,
+            duration: 1.16, // Adjusted to fit 1.86s total
+            ease: "none",
+          },
+          0.7,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["intro"] = tl;
+      })();
+    })();</script>
+  </div>
+</div>
+
+      
+      <div
+        id="graphics-comp"
+        class="overlay-layer"
+        data-composition-id="graphics"
+       
+        data-start="0"
+        data-duration="__VIDEO_DURATION__"
+        data-track-index="3"
+       style="width: 1920px; height: 1080px;" data-popost-host>
+  <div data-composition-id="graphics" data-width="1920" data-height="1080" data-duration="15" style="width: 1920px; height: 1080px;">
+    <div class="grid-container">
+      
+      <div id="stat1" class="stat-group">
+        <div class="stat-value">47%</div>
+        <div class="stat-label">NEED MOTION GRAPHICS</div>
+      </div>
+
+      
+      <div id="stat2" class="stat-group">
+        <div class="stat-value">62%</div>
+        <div class="stat-label">LOSING ATTENTION</div>
+        <div class="progress-container">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+
+      
+      <div id="stat3" class="stat-group">
+        <div class="stat-value">3 OF 4</div>
+        <div class="stat-label">LACK EDITING SKILLS</div>
+        <div class="grid-blocks">
+          <div class="block gold"></div>
+          <div class="block gold"></div>
+          <div class="block gold"></div>
+          <div class="block navy"></div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="graphics"] {
+        font-family: "Helvetica", Arial, sans-serif;
+        color: #0a1e3d;
+        background: transparent;
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      [data-composition-id="graphics"] .grid-container {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(12, 1fr);
+        width: 100%;
+        height: 100%;
+        padding: 80px;
+        gap: 20px;
+      }
+
+      [data-composition-id="graphics"] .stat-group {
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        background: #f2f2f2;
+        padding: 40px;
+        border-left: 10px solid #d4a017;
+        box-shadow: 20px 20px 0px rgba(10, 30, 61, 0.1);
+      }
+
+      /* Positioning Stats on Grid - Adjusted for A-roll structure */
+      [data-composition-id="graphics"] #stat1 {
+        grid-column: 2 / 6;
+        grid-row: 3 / 7;
+      }
+
+      [data-composition-id="graphics"] #stat2 {
+        grid-column: 2 / 6;
+        grid-row: 3 / 7;
+      }
+
+      [data-composition-id="graphics"] #stat3 {
+        grid-column: 7 / 12;
+        grid-row: 3 / 7;
+      }
+
+      [data-composition-id="graphics"] .stat-value {
+        font-size: 140px;
+        font-weight: 900;
+        color: #d4a017;
+        line-height: 0.8;
+        margin-bottom: 15px;
+      }
+
+      [data-composition-id="graphics"] .stat-label {
+        font-size: 24px;
+        font-weight: 300; /* Lighter weight */
+        color: #0a1e3d;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      /* Progress Bar for Stat 2 */
+      [data-composition-id="graphics"] .progress-container {
+        width: 100%;
+        height: 24px;
+        background: #e0e0e0;
+        margin-top: 30px;
+        border: 2px solid #0a1e3d;
+        position: relative;
+      }
+
+      [data-composition-id="graphics"] .progress-bar {
+        width: 0%;
+        height: 100%;
+        background: #d4a017;
+      }
+
+      /* Grid Blocks for Stat 3 */
+      [data-composition-id="graphics"] .grid-blocks {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      [data-composition-id="graphics"] .block {
+        width: 80px;
+        height: 80px;
+        border: 3px solid #0a1e3d;
+      }
+
+      [data-composition-id="graphics"] .block.gold {
+        background: #d4a017;
+      }
+
+      [data-composition-id="graphics"] .block.navy {
+        background: #0a1e3d;
+      }
+    </style>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>window.__popostMount(document.currentScript);(function () {
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Timing Constants
+        const S1_START = 1.86;
+        const S1_END = 4.5;
+        const S2_START = 4.68;
+        const S2_END = 8.6;
+        const S3_START = 8.88;
+        const S3_END = 14.2;
+
+        const SLIDE_DUR = 0.25; // 250ms
+        const SHARP_EASE = "power2.out";
+
+        // Stat 1 Animation
+        tl.fromTo(
+          "#stat1",
+          { x: -200, opacity: 0 },
+          { x: 0, opacity: 1, duration: SLIDE_DUR, ease: SHARP_EASE },
+          S1_START,
+        );
+        tl.to(
+          "#stat1",
+          { x: 200, opacity: 0, duration: SLIDE_DUR, ease: "power2.in" },
+          S1_END - SLIDE_DUR,
+        );
+
+        // Stat 2 Animation
+        tl.fromTo(
+          "#stat2",
+          { y: 200, opacity: 0 },
+          { y: 0, opacity: 1, duration: SLIDE_DUR, ease: SHARP_EASE },
+          S2_START,
+        );
+        // Progress bar fill
+        tl.to(
+          "#stat2 .progress-bar",
+          { width: "62%", duration: S2_END - S2_START - SLIDE_DUR * 2, ease: "none" },
+          S2_START + SLIDE_DUR,
+        );
+        tl.to(
+          "#stat2",
+          { y: -200, opacity: 0, duration: SLIDE_DUR, ease: "power2.in" },
+          S2_END - SLIDE_DUR,
+        );
+
+        // Stat 3 Animation
+        tl.fromTo(
+          "#stat3",
+          { x: 200, opacity: 0 },
+          { x: 0, opacity: 1, duration: SLIDE_DUR, ease: SHARP_EASE },
+          S3_START,
+        );
+        // Stagger blocks
+        tl.from(
+          "#stat3 .block",
+          { scale: 0, duration: 0.3, stagger: 0.1, ease: "back.out(1.7)" },
+          S3_START + SLIDE_DUR,
+        );
+        tl.to(
+          "#stat3",
+          { x: -200, opacity: 0, duration: SLIDE_DUR, ease: "power2.in" },
+          S3_END - SLIDE_DUR,
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["graphics"] = tl;
+      })();
+    })();</script>
+  </div>
+</div>
+
+      
+      <div
+        id="captions-comp"
+        data-track-kind="captions"
+        class="overlay-layer"
+        data-composition-id="captions"
+       
+        data-start="0"
+        data-duration="__VIDEO_DURATION__"
+        data-track-index="4"
+       style="width: 1920px; height: 1080px;" data-popost-host>
+  <div
+    data-composition-id="captions"
+    data-width="1920"
+    data-height="1080"
+    data-duration="__VIDEO_DURATION__"
+   style="width: 1920px; height: 1080px;">
+    <div id="caption-container"></div>
+
+    <style>
+      [data-composition-id="captions"] {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        font-family: "Helvetica", "Arial", sans-serif;
+        font-weight: bold;
+        overflow: hidden;
+      }
+
+      [data-composition-id="captions"] #caption-container {
+        position: absolute;
+        bottom: 120px; /* Consistent bottom positioning */
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+
+      [data-composition-id="captions"] .caption-box {
+        background-color: #0a1e3d; /* Solid navy */
+        padding: 20px 40px;
+        display: none; /* Hidden by default, shown via GSAP */
+        justify-content: center;
+        align-items: center;
+        /* Swiss Grid: sharp corners, solid block */
+      }
+
+      [data-composition-id="captions"] .caption-text {
+        color: #f2f2f2; /* Off-white */
+        font-size: 72px;
+        text-transform: uppercase; /* Swiss style often uses uppercase for impact */
+        letter-spacing: -2px;
+        line-height: 1;
+        white-space: nowrap;
+        text-align: center;
+        max-width: 1600px;
+        overflow: hidden;
+      }
+    </style>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>window.__popostMount(document.currentScript);(function () {
+      (function () {
+        const TRANSCRIPT = [
+          { text: "We", start: 0.119, end: 0.259 },
+          { text: "asked", start: 0.319, end: 0.479 },
+          { text: "what", start: 0.519, end: 0.659 },
+          { text: "you", start: 0.699, end: 0.819 },
+          { text: "needed.", start: 0.859, end: 1.819 },
+          { text: "Forty-seven", start: 1.86, end: 2.299 },
+          { text: "percent", start: 2.399, end: 2.679 },
+          { text: "of", start: 2.7, end: 2.799 },
+          { text: "you", start: 2.839, end: 2.939 },
+          { text: "said", start: 3.039, end: 3.179 },
+          { text: "motion", start: 3.24, end: 3.559 },
+          { text: "graphics,", start: 3.579, end: 4.599 },
+          { text: "sixty-two", start: 4.679, end: 5.179 },
+          { text: "percent", start: 5.299, end: 5.759 },
+          { text: "said", start: 5.859, end: 5.98 },
+          { text: "static", start: 6.079, end: 6.399 },
+          { text: "content", start: 6.46, end: 6.879 },
+          { text: "was", start: 6.92, end: 7.079 },
+          { text: "costing", start: 7.099, end: 7.48 },
+          { text: "you", start: 7.5, end: 7.579 },
+          { text: "attention,", start: 7.679, end: 8.659 },
+          { text: "and", start: 8.699, end: 8.86 },
+          { text: "three", start: 8.88, end: 9.06 },
+          { text: "out", start: 9.079, end: 9.18 },
+          { text: "of", start: 9.199, end: 9.34 },
+          { text: "four", start: 9.38, end: 9.799 },
+          { text: "said", start: 9.84, end: 10.0 },
+          { text: "you", start: 10.019, end: 10.159 },
+          { text: "know", start: 10.179, end: 10.36 },
+          { text: "the", start: 10.38, end: 10.42 },
+          { text: "look", start: 10.519, end: 10.699 },
+          { text: "you", start: 10.739, end: 10.859 },
+          { text: "want", start: 10.98, end: 11.34 },
+          { text: "but", start: 11.359, end: 11.52 },
+          { text: "don't", start: 11.56, end: 11.779 },
+          { text: "have", start: 11.819, end: 11.94 },
+          { text: "the", start: 11.96, end: 12.06 },
+          { text: "editing", start: 12.079, end: 12.4 },
+          { text: "skills", start: 12.52, end: 12.86 },
+          { text: "to", start: 12.88, end: 13.0 },
+          { text: "get", start: 13.019, end: 13.18 },
+          { text: "there.", start: 13.22, end: 14.22 },
+          { text: "So", start: 14.239, end: 14.399 },
+          { text: "we", start: 14.42, end: 14.52 },
+          { text: "built", start: 14.619, end: 14.88 },
+          { text: "Hyperframes", start: 15.079, end: 15.42 },
+        ];
+        const container = document.getElementById("caption-container");
+        const tl = gsap.timeline({ paused: true });
+
+        if (!TRANSCRIPT || TRANSCRIPT.length === 0) {
+          window.__timelines = window.__timelines || {};
+          window.__timelines["captions"] = tl;
+          return;
+        }
+
+        // Group transcript into max 5 words per group
+        const groups = [];
+        let currentGroup = [];
+
+        TRANSCRIPT.forEach((word, index) => {
+          currentGroup.push(word);
+          // Group by 5 words OR if it's the last word
+          if (currentGroup.length === 5 || index === TRANSCRIPT.length - 1) {
+            groups.push([...currentGroup]);
+            currentGroup = [];
+          }
+        });
+
+        // Create DOM elements and timeline for each group
+        groups.forEach((group, i) => {
+          const box = document.createElement("div");
+          box.className = "caption-box";
+          box.id = `group-${i}`;
+
+          const text = document.createElement("div");
+          text.className = "caption-text";
+          text.textContent = group.map((w) => w.text).join(" ");
+
+          box.appendChild(text);
+          container.appendChild(box);
+
+          const startTime = group[0].start;
+          const endTime = group[group.length - 1].end;
+
+          // Hard cut animation (no fades) as requested
+          tl.set(box, { display: "flex" }, startTime);
+          tl.set(box, { display: "none" }, endTime);
+        });
+
+        window.__timelines["captions"] = tl;
+      })();
+    })();</script>
+  </div>
+</div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+
+        const masterTL = gsap.timeline({ paused: true });
+        const v = document.getElementById("short_mag_cut_frame");
+
+        // --- A-ROLL MOVEMENT (Structured Swiss Layout) ---
+
+        // 1. Entrance (0-1.86s): Slide in from left, settle centered for Intro
+        masterTL.fromTo(
+          v,
+          { x: -1000, y: 120, width: 960, height: 840 },
+          { x: 480, y: 120, width: 960, height: 840, duration: 0.8, ease: "power2.out" },
+          0,
+        );
+
+        // 2. Stat 1 (1.86s - 4.68s): Move to right side (Graphic is on left)
+        masterTL.to(
+          v,
+          {
+            x: 1080,
+            y: 120,
+            width: 720,
+            height: 720,
+            duration: 0.25,
+            ease: "expo.out",
+          },
+          1.86,
+        );
+
+        // 3. Stat 2 (4.68s - 8.88s): Stay right, zoom in slightly
+        masterTL.to(
+          v,
+          {
+            x: 1080,
+            y: 60,
+            width: 780,
+            height: 780,
+            duration: 0.25,
+            ease: "expo.out",
+          },
+          4.68,
+        );
+
+        // 4. Stat 3 (8.88s - 14.2s): Move to left side (Graphic is on right)
+        masterTL.to(
+          v,
+          {
+            x: 120,
+            y: 120,
+            width: 720,
+            height: 720,
+            duration: 0.25,
+            ease: "expo.out",
+          },
+          8.88,
+        );
+
+        // 5. Conclusion (14.2s - 16.04s): Center large
+        masterTL.to(
+          v,
+          {
+            x: 240,
+            y: 60,
+            width: 1440,
+            height: 810,
+            duration: 0.5,
+            ease: "expo.out",
+          },
+          14.2,
+        );
+
+        window.__timelines["master"] = masterTL;
+      </script>
+    </div>
+
+    
+    <div id="short_mag_cut_frame">
+      <img
+        id="short_mag_cut"
+       
+       
+       
+        data-start="0"
+        data-duration="__VIDEO_DURATION__"
+        data-track-index="1"
+       style="animation: popost-footage-drift 10s linear both; background: repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px); object-fit: cover;" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" data-slot="footage-1">
+    </div>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/cursor-glyph-trail, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (cursor-glyph-trail.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "glyphs", "type": "string", "role": "content", "label": "Glyphs (deprecated)", "description": "Deprecated and ignored: the trail draws evenly spaced dots.", "default": "" },
+    { "id": "density", "type": "enum", "role": "style", "label": "Density", "description": "Spacing between trail dots.", "default": "med", "options": [{ "value": "low", "label": "Low" }, { "value": "med", "label": "Medium" }, { "value": "high", "label": "High" }] },
+    { "id": "path", "type": "enum", "role": "style", "label": "Path", "description": "How each move bends: sweep is a gentle curve, arc a deeper one, zigzag a straight line.", "default": "sweep", "options": [{ "value": "sweep", "label": "Sweep" }, { "value": "arc", "label": "Arc" }, { "value": "zigzag", "label": "Zigzag" }] },
+    { "id": "fade", "type": "number", "role": "timing", "label": "Fade", "description": "Seconds a step trail takes to fade once the next move begins, clamped 0.3 to 1.5.", "default": 0.5 },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Trail and step marker color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the finished screen holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Cursor Glyph Trail Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f4f5;
+      }
+
+      #root {
+        --bg: #eef0f3;
+        --fg: #14161b;
+        --muted: #5b6472;
+        --surface: #ffffff;
+        --border: #d3d8e0;
+        --brand: #0a84ff;
+        --accent: #3f3f46;
+        --accent-2: #3f3f46;
+        --font-display: "Inter", system-ui, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f4f5;
+      }
+
+      .mount-bleed {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A tutorial cursor path: on a settings screen the arrow clicks through three steps, leaving a dotted trail spaced evenly by distance and a numbered marker at each click; each step's trail fades as the next move begins.",
+ "class": "cursor",
+ "tags": [
+  "cursor",
+  "motion-primitive",
+  "demonstrate",
+  "trail",
+  "tutorial",
+  "steps",
+  "deterministic"
+ ],
+ "seconds": 3.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "glyphs",
+   "type": "text",
+   "default": "",
+   "maxLength": 200,
+   "what": "Deprecated and ignored: the trail draws evenly spaced dots."
+  },
+  {
+   "name": "density",
+   "type": "choice",
+   "default": "med",
+   "options": [
+    "low",
+    "med",
+    "high"
+   ],
+   "what": "Spacing between trail dots."
+  },
+  {
+   "name": "path",
+   "type": "choice",
+   "default": "sweep",
+   "options": [
+    "sweep",
+    "arc",
+    "zigzag"
+   ],
+   "what": "How each move bends: sweep is a gentle curve, arc a deeper one, zigzag a straight line."
+  },
+  {
+   "name": "fade",
+   "type": "number",
+   "default": 0.5,
+   "min": -100000,
+   "max": 100000,
+   "what": "Seconds a step trail takes to fade once the next move begins, clamped 0.3 to 1.5."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Trail and step marker color: green rides --brand, blue rides --accent, violet rides --accent-2."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. Default none: the finished screen holds until the frame cuts."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"glyphs":"","density":"med","path":"sweep","fade":0.5,"accent":"green","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.133,"cue":"click","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="cursor-glyph-trail-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="3.5"
+      data-fps="30"
+    >
+      <div
+        id="cursor-glyph-trail-mount"
+        class="mount-bleed clip"
+        data-composition-id="cursor-glyph-trail"
+       
+        data-variable-values='{"path":"sweep","density":"med","accent":"green"}'
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       data-popost-variables="--density: med; --path: sweep; --fade: 0.5; --accent: green; --exit: none;" data-popost-host>
+      <style>
+        #root--m1 {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          container-type: size;
+          font-family: Inter, system-ui, sans-serif;
+          -webkit-font-smoothing: antialiased;
+          color: #1d1d1f;
+          pointer-events: none;
+          --cgt-ink: #1d1d1f;
+          --cgt-dim: #6e6e73;
+          --cgt-line: rgba(0, 0, 0, 0.07);
+        }
+        .cgt-stage {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .cgt-win {
+          width: 60cqw;
+          border-radius: 1.1cqw;
+          background: #ffffff;
+          overflow: hidden;
+          box-shadow:
+            0 0 0 1px rgba(0, 0, 0, 0.06),
+            0 0.1cqw 0.2cqw rgba(0, 0, 0, 0.05),
+            0 1.4cqw 3.6cqw rgba(0, 0, 0, 0.1);
+        }
+        .cgt-bar {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 0.45cqw;
+          height: 2.8cqw;
+          padding: 0 1.1cqw;
+          border-bottom: 1px solid var(--cgt-line);
+        }
+        .cgt-bar i {
+          width: 0.62cqw;
+          height: 0.62cqw;
+          border-radius: 50%;
+          background: rgba(0, 0, 0, 0.12);
+        }
+        .cgt-bar span {
+          position: absolute;
+          left: 0;
+          right: 0;
+          text-align: center;
+          font-size: 0.8cqw;
+          font-weight: 600;
+          color: var(--cgt-dim);
+        }
+        .cgt-body {
+          display: flex;
+        }
+        .cgt-nav {
+          width: 14cqw;
+          padding: 1.2cqw 0.8cqw;
+          background: #f7f7f8;
+          border-right: 1px solid var(--cgt-line);
+          font-size: 0.86cqw;
+        }
+        .cgt-nav b {
+          display: block;
+          margin: 0.9cqw 0.6cqw 0.35cqw;
+          font-size: 0.66cqw;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: var(--cgt-dim);
+        }
+        .cgt-nav b:first-child {
+          margin-top: 0;
+        }
+        .cgt-nav div {
+          padding: 0.42cqw 0.6cqw;
+          border-radius: 0.4cqw;
+          color: #3a3a3c;
+        }
+        .cgt-nav .is-on {
+          background: rgba(0, 0, 0, 0.06);
+          color: var(--cgt-ink);
+          font-weight: 600;
+        }
+        .cgt-main {
+          flex: 1;
+          padding: 2cqw 2.4cqw 1.8cqw;
+        }
+        .cgt-main h1 {
+          margin: 0;
+          font-size: 1.5cqw;
+          font-weight: 650;
+          letter-spacing: -0.01em;
+        }
+        .cgt-lede {
+          margin: 0.35cqw 0 1.2cqw;
+          font-size: 0.9cqw;
+          color: var(--cgt-dim);
+        }
+        .cgt-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 2cqw;
+          padding: 1.1cqw 0;
+          border-top: 1px solid var(--cgt-line);
+        }
+        .cgt-label {
+          font-size: 0.98cqw;
+          font-weight: 600;
+        }
+        .cgt-desc {
+          margin-top: 0.2cqw;
+          font-size: 0.84cqw;
+          color: var(--cgt-dim);
+        }
+        .cgt-toggle {
+          --cgt-on: 0;
+          position: relative;
+          flex: none;
+          width: 2.5cqw;
+          height: 1.44cqw;
+          border-radius: 1cqw;
+          background: #e3e3e6;
+        }
+        .cgt-toggle::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: var(--cgt-ink);
+          opacity: var(--cgt-on);
+        }
+        .cgt-toggle i {
+          position: absolute;
+          left: 0.16cqw;
+          top: 0.16cqw;
+          width: 1.12cqw;
+          height: 1.12cqw;
+          border-radius: 50%;
+          background: #ffffff;
+          box-shadow: 0 0.06cqw 0.16cqw rgba(0, 0, 0, 0.25);
+          transform: translateX(calc(var(--cgt-on) * 1.06cqw));
+        }
+        .cgt-seg {
+          position: relative;
+          display: flex;
+          flex: none;
+          padding: 0.16cqw;
+          border-radius: 0.55cqw;
+          background: #efeff1;
+          font-size: 0.84cqw;
+          font-weight: 500;
+        }
+        .cgt-seg span {
+          position: relative;
+          padding: 0.36cqw 0.95cqw;
+        }
+        .cgt-seg .cgt-pill {
+          position: absolute;
+          top: 0.16cqw;
+          bottom: 0.16cqw;
+          left: 0;
+          padding: 0;
+          border-radius: 0.42cqw;
+          background: #ffffff;
+          box-shadow:
+            0 0 0 0.5px rgba(0, 0, 0, 0.06),
+            0 0.06cqw 0.16cqw rgba(0, 0, 0, 0.14);
+        }
+        .cgt-foot {
+          display: flex;
+          justify-content: flex-end;
+          gap: 0.6cqw;
+          padding-top: 1.2cqw;
+          border-top: 1px solid var(--cgt-line);
+        }
+        .cgt-btn {
+          position: relative;
+          padding: 0.5cqw 1cqw;
+          border-radius: 0.5cqw;
+          font-size: 0.86cqw;
+          font-weight: 600;
+          box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+        }
+        .cgt-primary {
+          background: var(--cgt-ink);
+          color: #ffffff;
+          box-shadow: none;
+        }
+        .cgt-primary span {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.3cqw;
+        }
+        .cgt-primary .cgt-saved {
+          position: absolute;
+          inset: 0;
+          opacity: 0;
+        }
+        .cgt-saved svg {
+          width: 0.8cqw;
+          height: 0.8cqw;
+        }
+        .cgt-trail {
+          position: absolute;
+          inset: 0;
+          overflow: visible;
+        }
+        .cgt-trail polyline {
+          fill: none;
+          stroke: var(--cgt-accent);
+          stroke-linecap: round;
+        }
+        .cgt-trail circle {
+          fill: none;
+          stroke: var(--cgt-accent);
+        }
+        .cgt-step {
+          position: absolute;
+          left: 0;
+          top: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          background: var(--cgt-accent);
+          color: #ffffff;
+          font-weight: 650;
+          font-variant-numeric: tabular-nums;
+          box-shadow: 0 0 0 0.12cqw #ffffff;
+          opacity: 0;
+        }
+        .cgt-actor {
+          position: absolute;
+          left: 0;
+          top: 0;
+        }
+        .cgt-cursor {
+          position: absolute;
+          transform-origin: 20.833% 12.5%;
+          filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+        }
+        .cgt-cursor path {
+          fill: #ffffff;
+          stroke: #141414;
+          stroke-width: 1.4;
+          stroke-linejoin: round;
+        }
+        .cgt-slot {
+          position: absolute;
+          transform: translate(-50%, -50%);
+        }
+      </style>
+
+      <div id="root--m1" data-composition-id="cursor-glyph-trail" data-duration="3.5" style="width: 100%; height: 100%;">
+        <div class="cgt-stage" id="cgt-stage">
+          <div class="cgt-win" id="cgt-win">
+            <div class="cgt-bar"><i></i><i></i><i></i><span>Settings</span></div>
+            <div class="cgt-body">
+              <nav class="cgt-nav">
+                <b>Account</b>
+                <div>Profile</div>
+                <div class="is-on">Notifications</div>
+                <div>Appearance</div>
+                <b>Workspace</b>
+                <div>Members</div>
+                <div>Billing</div>
+                <div>Integrations</div>
+              </nav>
+              <section class="cgt-main">
+                <h1>Notifications</h1>
+                <p class="cgt-lede">Choose what we email you, and how often.</p>
+                <div class="cgt-row">
+                  <div>
+                    <div class="cgt-label">Email digest</div>
+                    <div class="cgt-desc">Comments, mentions and file changes in one email.</div>
+                  </div>
+                  <span class="cgt-toggle" id="cgt-digest"><i></i></span>
+                </div>
+                <div class="cgt-row" id="cgt-freq">
+                  <div>
+                    <div class="cgt-label">Frequency</div>
+                    <div class="cgt-desc">When the digest lands in your inbox.</div>
+                  </div>
+                  <div class="cgt-seg">
+                    <span class="cgt-pill" id="cgt-pill"></span><span id="cgt-daily">Daily</span
+                    ><span id="cgt-weekly">Weekly</span><span>Monthly</span>
+                  </div>
+                </div>
+                <div class="cgt-row">
+                  <div>
+                    <div class="cgt-label">Mentions</div>
+                    <div class="cgt-desc">Email me right away when someone mentions me.</div>
+                  </div>
+                  <span class="cgt-toggle" style="--cgt-on: 1"><i></i></span>
+                </div>
+                <div class="cgt-foot">
+                  <span class="cgt-btn">Cancel</span>
+                  <span class="cgt-btn cgt-primary" id="cgt-save"
+                    ><span id="cgt-save-label">Save changes</span
+                    ><span class="cgt-saved" id="cgt-saved"
+                      ><svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path
+                          d="M3 8.5 L6.5 12 L13 4.5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        /></svg
+                      >Saved</span
+                    ></span
+                  >
+                </div>
+              </section>
+            </div>
+          </div>
+          <svg class="cgt-trail" id="cgt-trail" aria-hidden="true">
+            <polyline></polyline>
+            <polyline></polyline>
+            <polyline></polyline>
+            <circle></circle>
+          </svg>
+          <div class="cgt-step">1</div>
+          <div class="cgt-step">2</div>
+          <div class="cgt-step">3</div>
+          <div class="cgt-actor" id="cgt-actor">
+            <svg class="cgt-cursor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <script src="../lib/gsap.min.js"></script>
+      <script>window.__popostMount(document.currentScript);(function () {
+        (function () {
+          "use strict";
+
+          var html = document.documentElement;
+          var root = document.getElementById("root--m1");
+          var stage = document.getElementById("cgt-stage");
+          var win = document.getElementById("cgt-win");
+          var trail = document.getElementById("cgt-trail");
+          var lines = trail.querySelectorAll("polyline");
+          var ring = trail.querySelector("circle");
+          var badges = root.querySelectorAll(".cgt-step");
+          var actor = document.getElementById("cgt-actor");
+          var cursor = actor.querySelector(".cgt-cursor");
+          var digest = document.getElementById("cgt-digest");
+          var freq = document.getElementById("cgt-freq");
+          var pill = document.getElementById("cgt-pill");
+          var daily = document.getElementById("cgt-daily");
+          var weekly = document.getElementById("cgt-weekly");
+          var save = document.getElementById("cgt-save");
+          var saveLabel = document.getElementById("cgt-save-label");
+          var saved = document.getElementById("cgt-saved");
+
+          var DEFAULTS = {};
+          try {
+            JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(
+              function (variable) {
+                DEFAULTS[variable.id] = variable.default;
+              },
+            );
+          } catch (error) {
+            /* malformed declaration falls back to the inline defaults below */
+          }
+          var scopedVariables = {};
+          try {
+            if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+              scopedVariables = window.__hyperframes.getVariables() || {};
+            }
+          } catch (error) {
+            /* no scoped variables API in this context */
+          }
+          var vars = Object.assign({}, DEFAULTS, window.__hfVariables || {}, scopedVariables);
+
+          // Hardcoded: the compositor rewrites the wrapper's attributes on mount.
+          var compositionId = "cursor-glyph-trail";
+          var duration = Math.max(
+            0.001,
+            parseFloat(
+              root.dataset.duration || html.getAttribute("data-composition-duration") || "3.5",
+            ),
+          );
+          var SPACING = { low: 30, med: 21, high: 15 }[vars.density] || 21;
+          var BEND = { sweep: 0.12, arc: 0.26, zigzag: 0 }[vars.path];
+          if (BEND === undefined) BEND = 0.12;
+          var fadeRaw = parseFloat(vars.fade);
+          var fade = isFinite(fadeRaw) ? Math.min(1.5, Math.max(0.3, fadeRaw)) : 0.5;
+          var accentColors = {
+            green: "var(--brand, #34c759)",
+            blue: "var(--accent, #0a84ff)",
+            violet: "var(--accent-2, #af52de)",
+          };
+          root.style.setProperty("--cgt-accent", accentColors[vars.accent] || accentColors.green);
+          var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+          var slot = document.querySelector('template[data-slot="cursor-glyph-trail-actor"]');
+          if (slot) {
+            var slotBox = document.createElement("div");
+            slotBox.className = "cgt-slot";
+            slotBox.appendChild(document.importNode(slot.content, true));
+            cursor.replaceWith(slotBox);
+            cursor = slotBox;
+          }
+
+          var W = root.clientWidth || 1920;
+          var u = W / 1920;
+          var ARROW = 64 * u;
+          if (!slot) {
+            cursor.style.width = cursor.style.height = ARROW + "px";
+            cursor.style.left = (-5 / 24) * ARROW + "px";
+            cursor.style.top = (-3 / 24) * ARROW + "px";
+          }
+          var DOT = 6 * u;
+          var BADGE = 30 * u;
+          lines.forEach(function (line) {
+            line.setAttribute("stroke-width", DOT);
+            line.setAttribute("stroke-dasharray", "0 " + SPACING * u);
+          });
+          ring.setAttribute("stroke-width", 2 * u);
+          badges.forEach(function (badge) {
+            badge.style.width = badge.style.height = BADGE + "px";
+            badge.style.fontSize = 15 * u + "px";
+          });
+
+          var BASE = 3.5;
+          var OUT_BASE = exit === "none" ? 0 : 0.45;
+          var squeeze = Math.min(1, duration / (BASE + OUT_BASE));
+          var MOVE = 0.5 * squeeze;
+          // Per step: move start, click; badge offset from the click point in 1920-wide px.
+          var STEPS = [
+            { go: 0.1, click: 0.8, bx: -34, by: -30 },
+            { go: 1.1, click: 1.8, bx: -28, by: -36 },
+            { go: 2.1, click: 2.8, bx: 34, by: -36 },
+          ];
+          STEPS.forEach(function (s) {
+            s.go *= squeeze;
+            s.click *= squeeze;
+          });
+          var LAST_FADE = 2.95 * squeeze;
+          var OUT = OUT_BASE * squeeze;
+          var OUT_START = duration - OUT;
+
+          var easeOut = gsap.parseEase("power3.out");
+          var easeInOut = gsap.parseEase("power2.inOut");
+          var fadeEase = gsap.parseEase("power1.out");
+          var exitEase = gsap.parseEase("power2.in");
+          var ringEase = gsap.parseEase("power2.out");
+          function seg(t, a, b) {
+            return Math.max(0, Math.min(1, (t - a) / (b - a)));
+          }
+
+          // Layout-space offsets, which ignore any transform a host puts on the player.
+          function offsetIn(el) {
+            var x = 0;
+            var y = 0;
+            while (el && el !== root) {
+              x += el.offsetLeft;
+              y += el.offsetTop;
+              el = el.offsetParent;
+            }
+            return { x: x, y: y };
+          }
+          function pointIn(el, fx, fy) {
+            var o = offsetIn(el);
+            return { x: o.x + el.offsetWidth * fx, y: o.y + el.offsetHeight * fy };
+          }
+
+          // A move is a quadratic curve sampled into a polyline with cumulative lengths.
+          function leg(a, b) {
+            var dx = b.x - a.x;
+            var dy = b.y - a.y;
+            var c = { x: (a.x + b.x) / 2 - dy * BEND, y: (a.y + b.y) / 2 + dx * BEND };
+            var pts = [];
+            var len = [0];
+            for (var i = 0; i <= 48; i++) {
+              var k = i / 48;
+              var m = 1 - k;
+              pts.push({
+                x: m * m * a.x + 2 * m * k * c.x + k * k * b.x,
+                y: m * m * a.y + 2 * m * k * c.y + k * k * b.y,
+              });
+              if (i)
+                len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+            }
+            return { pts: pts, len: len, total: len[48] };
+          }
+          function at(L, s) {
+            var i = 1;
+            while (i < 48 && L.len[i] < s) i++;
+            var k = (s - L.len[i - 1]) / (L.len[i] - L.len[i - 1] || 1);
+            var a = L.pts[i - 1];
+            var b = L.pts[i];
+            return { i: i, x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+          }
+          // Trail dots start clear of the previous marker and stop at the tip.
+          function trailPoints(L, s0, s1) {
+            if (s1 <= s0) return "";
+            var p0 = at(L, s0);
+            var p1 = at(L, s1);
+            var out = [p0.x.toFixed(2) + "," + p0.y.toFixed(2)];
+            for (var i = p0.i; i < p1.i; i++)
+              out.push(L.pts[i].x.toFixed(2) + "," + L.pts[i].y.toFixed(2));
+            out.push(p1.x.toFixed(2) + "," + p1.y.toFixed(2));
+            return out.join(" ");
+          }
+          // Press to 0.9, a short hold, then release.
+          function press(t, click) {
+            var d = t - click;
+            if (d < 0 || d > 0.22 * squeeze) return 1;
+            if (d < 0.06 * squeeze) return 1 - 0.1 * (d / (0.06 * squeeze));
+            if (d < 0.1 * squeeze) return 0.9;
+            return 0.9 + 0.1 * easeOut(seg(d, 0.1 * squeeze, 0.22 * squeeze));
+          }
+
+          function render(t) {
+            var targets = [
+              pointIn(win, 1.1, 1.12),
+              pointIn(digest, 0.34, 0.5),
+              pointIn(weekly, 0.5, 0.55),
+              pointIn(save, 0.84, 0.62),
+            ];
+            var tip = targets[0];
+            var scale = 1;
+            var ringK = 0;
+            var ringAt = tip;
+            STEPS.forEach(function (s, k) {
+              var L = leg(targets[k], targets[k + 1]);
+              var e = easeOut(seg(t, s.go, s.go + MOVE));
+              var fadeFrom = k < 2 ? STEPS[k + 1].go : LAST_FADE;
+              var alpha = 1 - fadeEase(seg(t, fadeFrom, fadeFrom + fade * squeeze));
+              var shown = t > s.go && alpha > 0;
+              lines[k].setAttribute("points", shown ? trailPoints(L, 22 * u, e * L.total) : "");
+              lines[k].style.opacity = shown ? alpha.toFixed(4) : "0";
+              if (t >= s.go) tip = at(L, e * L.total);
+              scale *= press(t, s.click);
+
+              var r = seg(t, s.click, s.click + 0.3 * squeeze);
+              if (r > 0 && r < 1) {
+                ringK = r;
+                ringAt = targets[k + 1];
+              }
+              var b = easeOut(seg(t, s.click, s.click + 0.2 * squeeze));
+              badges[k].style.opacity = b.toFixed(4);
+              badges[k].style.transform =
+                "translate(" +
+                (targets[k + 1].x + s.bx * u - BADGE / 2) +
+                "px," +
+                (targets[k + 1].y + s.by * u - BADGE / 2) +
+                "px) scale(" +
+                (0.9 + 0.1 * b) +
+                ")";
+            });
+            var re = ringEase(ringK);
+            ring.setAttribute("cx", ringAt.x);
+            ring.setAttribute("cy", ringAt.y);
+            ring.setAttribute("r", (10 + 16 * re) * u);
+            ring.style.opacity = ringK > 0 ? (0.5 * (1 - re)).toFixed(4) : "0";
+
+            var on = easeOut(seg(t, STEPS[0].click, STEPS[0].click + 0.2 * squeeze));
+            digest.style.setProperty("--cgt-on", on.toFixed(4));
+            freq.style.opacity = (0.4 + 0.6 * on).toFixed(4);
+            var pick = easeInOut(seg(t, STEPS[1].click, STEPS[1].click + 0.24 * squeeze));
+            pill.style.width =
+              daily.offsetWidth + (weekly.offsetWidth - daily.offsetWidth) * pick + "px";
+            pill.style.transform =
+              "translateX(" +
+              (daily.offsetLeft + (weekly.offsetLeft - daily.offsetLeft) * pick) +
+              "px)";
+            var done = easeOut(
+              seg(t, STEPS[2].click + 0.06 * squeeze, STEPS[2].click + 0.24 * squeeze),
+            );
+            saveLabel.style.opacity = (1 - done).toFixed(4);
+            saved.style.opacity = done.toFixed(4);
+            var pressed = press(t, STEPS[2].click);
+            save.style.transform = "scale(" + (1 - (1 - pressed) * 0.3) + ")";
+
+            actor.style.transform = "translate(" + tip.x + "px," + tip.y + "px)";
+            cursor.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
+
+            var x = exit === "none" ? 0 : exitEase(seg(t, OUT_START, OUT_START + OUT));
+            stage.style.opacity = (1 - x).toFixed(4);
+            stage.style.transform = exit === "up" ? "translateY(" + -4 * x + "cqh)" : "";
+          }
+
+          var clock = { t: 0 };
+          var tl = gsap.timeline({ paused: true });
+          tl.to(
+            clock,
+            {
+              t: duration,
+              duration: duration,
+              ease: "none",
+              onUpdate: function () {
+                render(clock.t);
+              },
+            },
+            0,
+          );
+          render(0);
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines[compositionId] = tl;
+        })();
+      })();</script>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["cursor-glyph-trail-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

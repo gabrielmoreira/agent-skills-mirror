@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-numbers-at-human-scale",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "把数字换成看得见的规模",
+      "summary": "把抽象数字对应到有依据的真实空间或人群规模，让读者先看到数量意味着什么。",
+      "useWhen": "换算后的场景帮助理解同一个数；区别于条形排行和无数值依据的视觉类比。",
+      "instructions": "真实数字、单位、可靠换算关系、对应规模图与来源",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Numbers at Human Scale",
+      "summary": "Create an Instagram reference carousel using the numbers at human scale structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the numbers at human scale format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-01-d725ef792f06.webp",
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-02-88cce7b31cae.webp",
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-03-063474dd1f49.webp",
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-04-14be3abfc5e3.webp",
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-05-cbc3298651db.webp",
+    "https://static.popost.ai/templates/instagram-numbers-at-human-scale/page-06-035a819bd41a.webp"
+  ],
+  "match": {
+    "goals": [
+      "把数字换成看得见的规模",
+      "Numbers at Human Scale",
+      "数字可视化",
+      "规模换算",
+      "human scale numbers",
+      "metric to human scale"
+    ],
+    "imageCues": [
+      "每页为上下各约50%的无缝摄影区",
+      "上半保持同一人物／讲述场景，下半用具有明显不同规模的群体或空间照片回应同一个数字",
+      "短白色粗字置于各半区靠近中缝的空处，32–42px",
+      "摄影对摄影是核心，原生点阵仅能作为辅助核对图，不能替代下半区"
+    ],
+    "exclusions": [
+      "同一数据的两种视角",
+      "Two Views of One Dataset"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/c22792c18a1d9afe93804392570d0f589fbf7d20962c54df186a2c3c526a0f71.webp"
+}

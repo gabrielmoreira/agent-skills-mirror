@@ -186,7 +186,8 @@ browser knows. On one site, the browser treats the two as neighbours. Each way t
   `Cross-Origin-Resource-Policy: same-origin`, so an `<img>`, `<script>` or no-cors `fetch` to the app gets nothing
   (the request is still sent, which is why writes must be refused as above). By default, app pages cannot be framed
   (`frame-ancestors 'none'`, `X-Frame-Options: DENY`). A [trusted portal](#embedding-an-artifact-in-a-portal) can be
-  allowed to frame individual artifacts. A content host cannot be a trusted portal. The Shell and the home page carry
+  allowed to frame individual artifacts, and the app frames an artifact itself for [a page that embeds
+  it](#a-page-that-embeds-other-artifacts). A content host cannot be a trusted portal. The Shell and the home page carry
   `Cross-Origin-Opener-Policy: same-origin-allow-popups`, so a window an artifact page opened them from, or that
   opened them, has no handle on them. The sign-in and MCP approval pages do not: a web MCP client opens them in a
   popup and waits on it. Both origins send `Origin-Agent-Cluster: ?1`, so neither can relax itself into the other with
@@ -346,6 +347,30 @@ Cloudflare) on one more host name per person, under the same wildcard as the con
 What each role may do on a page, and what syncs with the computer it was published from:
 [Page on a site](types/page.md#on-a-site).
 
+### A page that embeds other artifacts
+
+A page shows another artifact of the same site live in one of its elements with `embed` (see
+[Page on a site](types/page.md#on-a-site)). The page runs on a content host, which may not frame the app, so the
+artifact's Shell draws the embedded one itself, over the page, where the element is: a frame of
+`/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1` on the app origin.
+
+- **The app frames itself, for an embed only.** `/a/<id>` answers with `frame-ancestors 'self'` (followed by the
+  [portal](#embedding-an-artifact-in-a-portal) origins, when the Shell is in a portal) only when it shows that artifact
+  (200) and the address has `open_artifacts_embed=1`. Every other answer, a plain `/a/<id>` included, keeps its policy.
+  Nothing on the app origin is written by people, so only the site's own Shell can frame it. The artifact's Shell
+  page may frame the app (`frame-src` adds `'self'`). Nothing to configure.
+- **Each viewer's own access.** The site looks the embedded artifact up as the person viewing the page, and the frame
+  is an ordinary visit with their session: an artifact they cannot open is refused (`not_found`), and the element shows
+  its own words. A share link to the page does not share what it embeds: its guest sees only the embedded artifacts
+  they may open themselves (a public one, say).
+- **View-only** (`editable: false`) loads the Shell with `open_artifacts_card=read`: the page artifact's server then
+  serves that frame as a viewer who may only view.
+- **Against clickjacking**, the Shell draws the frame with its own footer (the kind, the title, **Open**), at least
+  160 × 120 px, and lets it take clicks only while that much of it shows and once it has stayed in place for half a
+  second. A page cannot draw over it. While the page's comments are open, the Shell hides it.
+- The page knows only whether the embed runs: never the embedded artifact's title, and nothing from the frame but what
+  that artifact's page emits.
+
 ## Pages and editors that ask a model
 
 A page that declares `sample`, and an editor's model feature (Sheets' Suggest tools), ask a model on a site (Node or
@@ -454,7 +479,9 @@ agent reads of a comment with marks is in [Connecting agents](connecting-agents.
   include slashes, colons and non-Latin text, as in `group:oidc:corp:/design` or `group:plugin:teams:role:设计`.
 - **Who can be named** (`OA_SHARE_PEOPLE`, default `email,domain,group`): the kinds of people an artifact may be shared
   with by name, a comma list of `email` (a person, by address or by their account here),
-  `domain` (everyone with a verified address at a domain) and `group` (a sign-in group). Empty or `none`: nobody is
+  `domain` (everyone with a verified address at a domain) and `group` (a sign-in group). An address shared with before
+  anyone proved it stays a share with that address: whoever proves it gets that role, and a change of that member
+  changes that share (an address someone has proved already is shared with their account). Empty or `none`: nobody is
   named, sharing is by link and public access only. A site whose accounts come from public sign-in providers (Google,
   GitHub) should set `OA_SHARE_PEOPLE=email`, so nobody shares with "everyone at gmail.com". A kind that is off is left
   out of the discovery document and of `link.hello`, and every way to share (the site's Share panel, a linked computer's

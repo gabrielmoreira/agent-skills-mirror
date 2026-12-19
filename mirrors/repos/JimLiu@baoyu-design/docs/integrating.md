@@ -105,11 +105,16 @@ The session id comes from your profile's `sessionEnv`. When your app's variable 
 person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `sessionEnv`, which marks a command as an
 agent's; name it on the command line instead: `mcp --harness my-agent --session-env MY_PANE_ID`.
 
-When your app starts one MCP server for all its sessions, in a folder that is none of theirs (MiniMax Code starts it in
-the home folder), run the bridge with `--no-workspace` (or `OPEN_ARTIFACTS_NO_WORKSPACE=1`): it names no workspace,
-and each call goes to the session your hooks registered (by process ancestry, else the session of your harness seen
-last) and into that session's folder. Named as the workspace, that folder would match no session, and artifacts would
-land in it.
+If one MCP server serves several conversations, send the conversation ID in each call's `params._meta` as
+`sessionId`, `threadId` or `conversationId`. Use the same ID as your hooks. Include `workspace` when you know its
+absolute path. When the process starts outside the working folders, use `--no-workspace` or
+`OPEN_ARTIFACTS_NO_WORKSPACE=1` to omit the process's own folder.
+
+Without an ID, the daemon checks for a process unique to one session, then for a single recent session of your
+app in the supplied workspace, if any. A shared parent and the order of hooks cannot identify a conversation.
+If several sessions match, a new artifact has no owner and comments wait for handover. A known workspace still
+determines placement. Without one, the default is the person's Open Artifacts folder. A workspace-confined daemon
+requires a workspace and refuses to create an artifact if the request conflicts with the bridge's folder.
 
 A plugin that cannot carry the runtime but does take an MCP server and hooks can run both through the light launcher
 of level 0, as MiniMax Code's does (`plugins/minimax`: the skill as it is, `scripts/open-artifacts.mjs` bundled from

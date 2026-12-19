@@ -150,7 +150,10 @@ where no equivalent exists. iMessage keeps working only where v0 data exists, an
 3. **Bot page** = the DM: the v0 chat stack (`BotView`, `BotConversation`, `BotComposer`, task cards, right panel).
 4. **Bot modal** (agent-first config): General (name, description, color, instructions, model), Access (share),
    Apps, Drive, Capabilities, Advanced (opens the full agent page). Workspace settings stay where they are.
-5. **Create Bot**: template gallery + blank; optimistic row; lands in the DM with the template's starters.
+5. **New agent** (sidebar +, agent rail, All agents page, Customize → Agents): one field, the name
+   (`QuickAgentDialog`). `POST /bots` creates the Agent, the new row joins every cached list, and the dialog itself
+   opens its DM (`/bot/<slug>`), where the person onboards it by chatting. No My Kortix session stands in between.
+   A failed create keeps the dialog and the name. Flag off: the change-request modal (`CreateAgentModal`).
 
 ## 9. Not in this branch
 

@@ -2,7 +2,7 @@
 
 [中文](page.zh-CN.md) · [All artifact types](../artifact-types.md)
 
-**Page** is a free HTML page: one complete document the agent writes itself, kept as `index.html` in the artifact's folder with any files it loads beside it. It opens as a live local page you use and comment on. Use it for small interactive things no other type fits: a widget or tool, a calculator, a mini game, an explainer page, a poll, checklist or sign-up sheet that remembers what people do on it.
+**Page** is a free HTML page: one complete document the agent writes itself, kept as `index.html` in the artifact's folder with any files it loads beside it. It opens as a live local page you use and comment on. Use it for small interactive things no other type fits: a widget or tool, a calculator, a mini game, an explainer page, a poll, checklist or sign-up sheet that remembers what people do on it. It also takes a web page you give by URL to translate, rebuild or keep a copy of.
 
 > **When NOT to use Page:** Don't use it for a slide deck ([Slides](slides.md)), a UI design or landing page to iterate on ([Design](design.md)), a dashboard from data ([Data](data.md)), a document ([Docs](docs.md)), a spreadsheet ([Sheets](sheets.md)) or an animated film ([Motion](motion.md)).
 
@@ -10,7 +10,8 @@
 
 - **Your own page, whole**: no template, framework or build step. The page's `<title>` supplies the initial name. A [library rename](../library.md#rename-an-artifact) keeps the HTML intact and lasts until the page's title changes.
 - **Runtime capabilities you declare**: the page asks `window.openArtifacts.use("db")` (`window.claude` is the same object, for pages written for claude.ai) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
-- **Live updates**. When `index.html` or the declaration changes, open views keep their scroll position. The active text field keeps your draft and selection even in a background tab if its `id` stays the same. A new default or a value the page supplies takes precedence. Sensitive fields are excluded. Database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
+- **Live updates**. When `index.html` or the declaration changes, open views keep their scroll position. The active text field keeps your draft and selection even in a background tab if its `id` stays the same. A new default or a value the page supplies takes precedence. Sensitive fields are excluded. A form the agent builds puts back every field you filled in, never a password, card number or key. Database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
+- **Your other artifacts, live in it**: a page can show another of your artifacts (a dashboard, a doc, a deck, another page), or one part of one, running inside one of its elements (`embed`), instead of a copy redrawn by the agent. You can make it view-only there. It works on this computer and on a site, with the artifacts of that same place.
 - **Views you can link to**: a page that shows its views by `#name` (`#q3-costs`) puts the name in the Shell's address as you move between them, so a reload or a copied link opens the same view.
 - **Found by what it does**: the library's search and the agent's `Artifact list` match a page's `<meta name="description">` as well as its title.
 - **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in Edit details still wins.
@@ -26,6 +27,27 @@
 ```
 
 Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent's quickstart picks `page` when nothing else fits.
+
+### Translate or rebuild a web page
+
+```text
+/open-artifacts page translate https://example.com/blog/post into Chinese, animations included
+/open-artifacts page keep a copy of https://example.com/pricing that works offline
+```
+
+The agent carries the page over rather than redrawing it: it opens the page in a browser, scrolls through it so every
+picture loads, and downloads the page's pictures, SVGs, fonts, stylesheets, video and scripts into the artifact's
+folder. Animations come over with the stylesheets; an interactive part keeps the original's markup and takes its
+numbers and timing from the original's scripts. Only what you asked for changes (the words, for a translation), and a
+line on the page names the original and links to it. When it has finished, the agent compares the copy with the
+original section by section and tells you what did not come over: words inside pictures, a part that needed the
+site's own server, or a file too big for a Cloudflare site (over 16 MB). The copy holds someone else's work: it is
+marked as a copy and never passes for the original site.
+
+An agent with no browser of its own has Open Artifacts capture the page: headless Chrome on your computer loads it,
+with none of your cookies or sign-ins, scrolls through it, takes screenshots, and downloads its files into the
+artifact's folder ([Mirror a web page](#mirror-a-web-page-capture)). A page behind a sign-in captures as its sign-in
+page.
 
 ### Bring a page over from claude.ai
 
@@ -55,6 +77,7 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 - **Type ID**: `page` (`type_url: "open-artifacts://type/page"`)
 - **Storage model**: the folder itself. `<root>/index.html` is the page; other files beside it are served by relative URL. `<root>/db/` holds the database (one JSON file per document), `<root>/_blobs/` uploads, `<root>/comments.json` comments. The declared capabilities are kept in the artifact's record and in `<root>/.artifact.json`.
 - **Runtime**: served by `frame-host` in page mode, on the artifact's own origin (`<id>.frame.localhost`). The type folder has no `index.html`; its manifest says `openArtifacts.style: "page"`.
+- **From a web page**: a URL to translate, rebuild or copy is carried over, never redrawn. The agent reads `artifact-type/reference/from-a-page.md` first: capture the rendered page and every file it loads, bring the pictures, SVGs, fonts, stylesheets and scripts into the folder, change only what was asked, name the source, compare with the original ([Translate or rebuild a web page](#translate-or-rebuild-a-web-page)). An agent with no browser of its own runs the `capture` action, which does the capture and the downloads on this computer ([Mirror a web page](#mirror-a-web-page-capture)).
 - **From claude.ai**: a link to a page shared publicly on claude.ai becomes a page artifact with `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}`, with no capabilities declared. When the result's `notes` say the page asks for capabilities, declare the ones it uses (`Artifact {action: "publish", url, capabilities: {…}}`); the notes also name any upload left out ([Bring a page over from claude.ai](#bring-a-page-over-from-claudeai)).
 
 ### Workflow & commands
@@ -65,12 +88,15 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 | Write the page | Your file tools into `root`, or `Artifact {action: "publish", url, files: {"index.html": "…"}}` |
 | Change the declaration | `Artifact {action: "publish", url, capabilities: {…}}` (files may be left out) |
 | Read or write its database | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
-| Look at it | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?}}` |
+| Look at it | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, clicks?}}` |
+| Mirror a web page into the folder | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?}}` |
 | Answer comments | `ArtifactComments` |
 
 There is no standalone type CLI: a page needs the daemon to be served.
 
 ### The `capabilities` argument
+
+Open local pages reload when their capability declaration changes, even if no page files change.
 
 | Given | Means |
 | --- | --- |
@@ -80,7 +106,7 @@ There is no standalone type CLI: a page needs the daemon to be served.
 
 `capabilities` is only for page artifacts: any other type answers `invalid_argument`. Values are `true` or an object of options (`false` declares nothing). The result of `publish` repeats the declaration in `capabilities` and, in `notes`, names any capability that only answers with an error here (`tts`, `paste`, and `mcp` declared as `true` alone), a declared connector this computer has not set up, or a capability that does not exist.
 
-Capabilities served on this computer: `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`, `sample`, `mcp`. With `sample` declared, `await sample(prompt)` asks one of the person's model sources to write; the person allows each page first in a dialog the first call opens, and until then calls reject `not_granted`. `{"sample": {"images": true}}` also lets a call carry pictures, which the page side makes smaller before they leave. `permissions.state('sample')` tells whether the page may call without asking, `permissions.request('sample')` asks ahead of a call, and `permissions.manage()` opens the person's AI models panel; there, refusals of the same code in the same minute show as one row with ×N. An agent app's command line that can still read files while it writes (Codex, Cursor) can be allowed for one page at a time only, and is never picked first. On a site, `sample` uses the viewer's own key, added in the same dialog and kept in their browser; a site set to `OA_SAMPLE=off` answers `tools_unavailable` ([Hosting](../hosting.md#pages-and-editors-that-ask-a-model)). With `mcp` declared tool by tool (`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`, or `host:<name>` for a connector an agent app lends), `mcp.callTool(server, tool, input)` calls a tool of a connector you set up; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too, and read-only answers can be cached in the view. You allow each connector for that artifact only, on its first call, in a dialog that lists its declared tools, and you confirm each call of a tool the connector does not mark read-only (once, always for that tool, or for every declared tool), seeing its whole arguments and their size; arguments over 64 KB are refused (`bad_request`) without a dialog. One confirmation of an artifact is open at a time. "Don't allow" has the focus, and a refusal rejects `not_granted`; for 30 seconds after "Don't allow" that tool is refused again without asking. An artifact runs 4 connector calls at once, 16 more wait, and 3600 run an hour; past them a call rejects `rate_limited`. The panel is then called **AI models and connectors**: it lists the connectors the page may use, with call counts (never arguments or results), and **Stop allowing**. `permissions.state('mcp:<server>')` tells without asking. On a site connectors are not served: every call rejects `server_not_connected`. With `network` declared, `await network.origins()` lists the external origins granted by the host to the type. The built-in page type has an empty list. Database snapshots are immutable, and unchanged documents keep their identity across listener updates. What each one does is in `artifact-types/page/artifact-type/reference/capabilities.md`, with TypeScript declarations beside it.
+Capabilities served on this computer: `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`, `sample`, `mcp`. With `sample` declared, `await sample(prompt)` asks one of the person's model sources to write; the person allows each page first in a dialog the first call opens, and until then calls reject `not_granted`. `{"sample": {"images": true}}` also lets a call carry pictures, which the page side makes smaller before they leave. `permissions.state('sample')` tells whether the page may call without asking, `permissions.request('sample')` asks ahead of a call, and `permissions.manage()` opens the person's AI models panel; there, refusals of the same code in the same minute show as one row with ×N. An agent app's command line that can still read files while it writes (Codex, Cursor) can be allowed for one page at a time only, and is never picked first. On a site, `sample` uses the viewer's own key, added in the same dialog and kept in their browser; a site set to `OA_SAMPLE=off` answers `tools_unavailable` ([Hosting](../hosting.md#pages-and-editors-that-ask-a-model)). With `mcp` declared tool by tool (`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`, or `host:<name>` for a connector an agent app lends), `mcp.callTool(server, tool, input)` calls a tool of a connector you set up; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too, and read-only answers can be cached in the view. You allow each connector for that artifact only, on its first call, in a dialog that lists its declared tools, and you confirm each call of a tool the connector does not mark read-only (once, always for that tool, or for every declared tool), seeing its whole arguments and their size; arguments over 64 KB are refused (`bad_request`) without a dialog. One confirmation of an artifact is open at a time. "Don't allow" has the focus, and a refusal rejects `not_granted`; for 30 seconds after "Don't allow" that tool is refused again without asking. An artifact runs 4 connector calls at once, 16 more wait, and 3600 run an hour; past them a call rejects `rate_limited`. The panel is then called **AI models and connectors**: it lists the connectors the page may use, with call counts (never arguments or results), and **Stop allowing**. `permissions.state('mcp:<server>')` tells without asking. On a site connectors are not served: every call rejects `server_not_connected`. With `network` declared, `await network.origins()` lists the external origins granted by the host to the type. The built-in page type has an empty list. Database snapshots are immutable, and unchanged documents keep their identity across listener updates. `embed` needs no declaration: `embed.render(element, {slug: 'art_…#part'})` shows another artifact of the same computer or site, or one part of it, live in a `div` or `section` of the page (12 at most; `editable: false` makes it view-only, the embedded page's writes refused; `input` passes JSON to a page made to be embedded, which reads `embed.input()` and answers with `embed.emit()`); the element's own children show where it does not run. What each one does is in `artifact-types/page/artifact-type/reference/capabilities.md`, with TypeScript declarations beside it.
 
 ### On a site
 
@@ -106,47 +132,99 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   origins scripts, stylesheets and fonts may also load from (unset by default). On this computer the built-in page
   type runs without this policy, so a page that loads from a CDN works here and may not on a site.
 - **Not on a site**: snapshots (pictures) are made on this computer from the working copy, as for other types.
+  `capture` runs on this computer only: a site answers `unsupported`, because it never fetches a page for an agent.
+- **Embeds on a site**: a page shows another artifact of the same site, and each viewer sees only the ones they may
+  open themselves; the others are refused (`not_found`) and the element shows its own words. A site's page cannot
+  frame the site, so the Shell draws the embedded artifact over the page, where the element is: the page's own menus,
+  popovers and fixed headers do not cover it. The element is at least 160 × 120 px, and the embed takes clicks only
+  while that much of it shows and once it has stayed in place for half a second; a wheel over it scrolls the page.
+  While comments are open on the page, the embeds are hidden. The site lets its own app frame an artifact only for an
+  embed ([Hosting](../hosting.md#a-page-that-embeds-other-artifacts)).
 
 ### Key rules for agents
 
-1. Write one self-contained document: inline CSS and scripts or put them in files beside it; a CDN may not load.
-2. Give it a `<title>`, and right after it a `<meta name="description">` of two to four plain sentences (what the page is, what someone does on it, how it looks, other names for it). Keep the description true on every change, and name nobody in it.
+1. Write one self-contained document: inline CSS and scripts or put them in files beside it; a CDN may not load. Write new code as plain scripts or modules, neither bundled nor minified; a project that already has a build step keeps it and writes its build into the folder.
+2. Give it a `<title>` (short, in sentence case, or the person's own name for the thing as they wrote it), and right after it a `<meta name="description">` of two to four plain sentences (what the page is, what someone does on it, how it looks, other names for it). Keep the description true on every change, and name nobody in it.
 3. Ask for each capability with `await window.openArtifacts.use(name)` and handle `null`.
 4. Keep state that must last or be shared in `db`, not `localStorage`.
 5. Never write `.artifact.json`, `db/`, `history/`, `comments.json` or names starting with `.` or `_` yourself.
 6. `artifact.publish(html)` from the page replaces `index.html` only if nobody else changed it since that view loaded (else `conflict`); every view reloads. A page that sends its own `outerHTML` gets back the file it was written as: the runtime served in its `<head>` is not saved.
 7. Design it: nothing styles a page for you. Read the type's `artifact-type/reference/design.md` before writing the page (start from the subject and its real content, colour and type as tokens with a dark set, system fonts or font files beside the page, works from 360px wide, complete when loaded, designed loading and empty states), `diagrams.md` before a drawn figure and `charts.md` before a chart.
 8. Look at it once before handing over: `Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` returns the path of a PNG of the page (see below); also one read of what the page stored, and `name: "info"` for its files and declaration. One pass of fixes, no loop: for a chart page the look goes to the chart, and a calculator-like page may also run its calculation once as a pure function.
-9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`. Restoring a draft does not fire an `input` event. Use these hooks to restore form state and update controls such as the Save button. Use `hot.accept(update => …)` to take a change in place ([`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)).
+9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`. Restoring a draft does not fire an `input` event. Use these hooks to restore form state and update controls such as the Save button. Use `hot.accept(update => …)` to take a change in place ([`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)). A page with fields to fill in ends its `<body>` with the field-keeping script `SKILL.md` gives (an `id` on each field; fields for secrets and fields that save or send as they change left out of its selector). A page whose script holds that state keeps it with `hot` instead, never with both.
 10. When changing a page, what people saved must still load: keep `db` shapes, `localStorage` keys and ids, or convert them. Data over about 100 KB goes beside the page as `.csv` or `.json` and is fetched.
 11. Route on `#name` only for views worth linking to; `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` belong to the Shell.
 12. A thumbnail only when you ask for one: a PNG or JPEG next to the page, roughly 1200×630 and no bigger than 1 MB, named by `<link rel="artifact-thumbnail">` within the first 8 KB of the page's `index.html`, plus one with `media="(prefers-color-scheme: dark)"`.
 13. A comment names the element it is on by its `id`, else by a selector ([Where a comment is](#where-a-comment-is)): give the parts people will talk about an `id`, and keep it when you change the page.
+14. To show one of the person's artifacts in the page, embed it (`embed.render`, [`embed`](../../artifact-types/page/artifact-type/reference/capabilities.md)): never redraw it and never write an `iframe` for it. Give the element words or a link of its own for where embeds do not run, and a height for an artifact made from a type.
 
 ### A picture of the page (`snapshot`)
 
-`Artifact {action: "call", url, name: "snapshot", args?}` draws the page in headless Chrome on this computer and answers `{image, width, height, scheme, bytes, outline, problems, note}`; `image` is the path of a PNG under `<root>/_agent/snapshots/` (the last 20 are kept). `outline` lists the page's landmarks in that view (headers, sections, headings, tables, forms, images, buttons), each with its place, size, type style and words; `problems` lists what a person would see is wrong: script errors, sideways scrolling and text cut off by the box it is in. A page whose shell did not answer gives neither. Every artifact of a page-kind type has it, your own types included.
+`Artifact {action: "call", url, name: "snapshot", args?}` draws the page in headless Chrome on this computer and answers `{image, images, width, height, scheme, bytes, outline, clickable, problems, note}`; `image` is the path of a PNG under `<root>/_agent/snapshots/` (the last 20 are kept), and `images` lists it with one more for each click that worked. `outline` lists the page's landmarks in that view (headers, sections, headings, tables, forms, images, buttons), each with its place, size, type style and words. `clickable` lists what can be clicked in the page (tabs, buttons, checkboxes, options, links within the page, and anything else drawn with a pointer cursor), one selector a line, with what it says or its state after ` — `. `problems` lists what a person would see is wrong: a file of the page that did not load (a picture, a font only a stylesheet names, a script; by its path and status), console errors, script errors, sideways scrolling and text cut off by the box it is in. The runtime's own requests are left out, and a file from another site this computer did not reach is marked so: offline, the page may be fine for the person. Every character in the page's text that shows nothing (zero-width, direction marks, tag characters) is written out as its escape (`\u200b`). A page whose shell did not answer gives no outline. Every artifact of a page-kind type has it, your own types included.
 
 | Argument | Values | Default |
 | --- | --- | --- |
 | `width` | 320 to 3840 | 1440 |
 | `height` | 240 to 2160 | 900 |
 | `scheme` | `light` or `dark` (the page's `prefers-color-scheme`) | `light` |
+| `clicks` | Up to 10 selectors clicked in turn inside the page, a PNG after each: a line of `clickable` (`role=tab[name="Pricing"]`, `role=button >> nth=1` for the second) or a CSS selector | none |
 
+- **Clicks, as a mouse would.** Each selector is clicked with a real mouse event in the middle of what it finds on screen, brought into view first; it waits up to 2.5 seconds for it to show, be enabled and not be covered, and the page has 0.7 seconds to answer before its picture. The first click that cannot be made is named in `problems` and ends the list. What the clicks brought (a script error in a handler, text cut off in the tab it opened) is listed as `after the clicks: …`.
 - **It only reads.** The snapshot is a visitor of its own with your view of the page: it can read the database, files and comments, and every write is refused. A page that writes as it loads (a visit counter, a seed) shows that write refused in the picture, where you would see it succeed.
 - **Nobody sees it.** It is no participant for other open views, reloads none of them, wakes no agent, and its pictures are not served, archived, duplicated or synced to a site.
 - **It does not wait forever.** The picture is taken once the page has drawn; an artifact with no `index.html` is pictured with its empty state, and a page that has not started within 8 seconds with its "did not start" card.
 - **This computer only.** It needs Chrome, Chromium or Edge (`OPEN_ARTIFACTS_CHROME` names another); without one the answer is `unsupported`. A page published to a site is drawn from its working copy here; a site makes no pictures.
 
+### Mirror a web page (`capture`)
+
+`Artifact {action: "call", url, name: "capture", args: {source, width?, index?}}` mirrors the web page at `source` (an
+`http` or `https` address) into the page artifact's folder, for an agent that has no browser of its own
+(`from-a-page.md`). Headless Chrome on this computer opens the page at `width` (320 to 3840, default 1440) × 900,
+waits for the network to be quiet, scrolls to the end so lazy pictures load, takes a screenshot of each screen from the
+top, and runs the collector of `from-a-page.md`. Then it downloads every file the page shows (its `inPage` list) and
+points the stylesheets and the rendered page at the copies.
+
+| Where | What |
+| --- | --- |
+| `assets/css/`, `js/`, `fonts/`, `img/`, `media/`, `files/` | The page's files, under their own names, by what they are. Each stylesheet's `url(…)` and `@import` point at the copies. |
+| `_agent/capture/source.html` | The rendered page: every `src`, `srcset`, `href`, `poster`, `data` and `url(…)` pointed at its copy (paths relative to the folder, as `index.html`'s), scripts off (`type="text/plain"`, the original in `data-captured-type`), no `<base>`, `<meta>` CSP, `integrity` or loading hints to the site; links to other pages keep the site's address. |
+| `_agent/capture/screens/01.png`, … | The original, one screen each from the top (at most 12). |
+| `_agent/capture/capture.json` | The collector's lists, every file written and every one left out. |
+| `index.html` | Written only with `index: true`; otherwise never touched. |
+
+It answers `{url, title, lang, source, index?, written, left_out, screenshots, manifest, counts, notes?, limits, note}`:
+`written` lists each file's path, address, kind and size, and `left_out` each file not kept with its `reason`:
+`css_only` (named only by stylesheet rules that match nothing on the page), `embedded_page` (an iframe, which keeps
+its address), `private_address`, `too_large`, `total_limit`, `file_limit`, `http_error`, `not_a_file` (an HTML or JSON answer where a
+file was named: an error or sign-in page is never kept as a picture), `wrong_type`, `failed`, `timeout` or
+`not_saved`. Each list holds at most 100 entries in the answer (`truncated: true`); `capture.json` has them all.
+
+- **Limits.** 16 MB a file (the most a Cloudflare site takes), 100 MB and 400 files in all, about a minute in all.
+  A page that answers an HTTP error, or that is no web page, is refused.
+- **Nothing of yours goes along.** Chrome starts with a fresh profile, and the downloads, made by this computer
+  outside it, carry no cookies or sign-in. An address with a user name or password is refused. A page on the
+  internet that names a file on this computer or its local network (a loopback or private address, directly or by a
+  redirect) gets nothing from there (`private_address`), as Chrome refuses it too; a page served here may.
+- **It writes over nothing you changed.** `_agent/capture/` is replaced by each capture and is never served,
+  archived, shared or synced. A file in `assets/` that an earlier capture wrote, unchanged since, is written again;
+  any other file at that name is kept, and the copy takes the name with a short hash added.
+- **This computer only.** It needs Chrome, Chromium or Edge (`OPEN_ARTIFACTS_CHROME` names another; `unsupported`
+  without one). A site answers `unsupported`.
+
+The agent then builds `index.html` from `source.html` as `from-a-page.md` says: the scripts it turns back on, the
+interactive parts it wires with the original's numbers, the change that was asked for, the source line, and a
+comparison with the screenshots.
+
 ### Design guidance
 
-The type ships three short guides in `artifact-type/reference/`, beside `capabilities.md`, that the agent reads when the page calls for them:
+The type ships four short guides in `artifact-type/reference/`, beside `capabilities.md`, that the agent reads when the page calls for them:
 
 | File | Covers |
 | --- | --- |
-| `design.md` | How much design a request wants (and checking the plan of a page with a point of view against generic looks), starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate (actions that need a click, `mailto:` and `tel:` links, forms, sideways carousels), motion, wording and the tics of generated prose, the looks a generated page falls into, library versions, changing an existing page. |
+| `design.md` | How much design a request wants (and checking the plan of a page with a point of view against generic looks), starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate (actions that need a click, `mailto:` and `tel:` links, forms, sideways carousels, a recurring event's dates), motion, wording and the tics of generated prose, the looks a generated page falls into, library versions, changing an existing page. |
 | `diagrams.md` | When a figure is worth drawing, what to draw (the mechanism, the difference between options, labelled arrows), and how to hand-write it as inline SVG that follows the theme (Mermaid and DOT source is not rendered). |
 | `charts.md` | Whether it is a chart at all, the form for each job, one honest scale, marks, colour by job with a second signal beside colour, hover and accessibility, drawing without a remote library. |
+| `from-a-page.md` | A page made from an existing web page (a translation, a rebuild, a copy): capturing it as a browser renders it, listing every file it loads, bringing its pictures, SVGs, fonts, stylesheets and scripts into the folder, wiring a framework app's widgets with the original's own numbers, changing only what was asked, naming the source and comparing with the original. `design.md` does not apply to such a page. |
 
 You can ask for any of it by name ("make it less generic", "add a diagram of the flow", "chart the votes by day").
 
@@ -168,6 +246,17 @@ The agent reads these as lines of the comment: `Comment: #12`, `Where: Spring sa
 sale" (hero))` and `Target box: x 24, y 120, w 166, h 42, in page pixels`, and `ArtifactComments` `read` gives `target`
 and `space` with the thread. A comment the page places itself with `anchorFor(element)` says the same; one on the page's
 own anchor (`customAnchors`) names the element under its pin. Moving a pin takes the new place with it.
+
+In comment mode, press **Tab** to reach text or an image and **Enter** to write a comment there. **Shift+Tab**
+moves back. Controls and fields keep their keyboard behavior. The page keeps any tab stops you set yourself.
+
+A pin shows the first people to join the discussion. With four or more participants, you see two avatars and the
+number of other participants, such as `+2`. The thread keeps its `#12` badge. A hollow dot means the comment is queued
+for the agent. A filled dot means the agent has received it. The status clears after a reply or resolution.
+
+If your page places its own pins with `customAnchors`, it can track drafts on string anchors by id without reading
+their text. Use `open(id)` to resume one. The `posted` callback reports saved thread ids and `reveal` can ask the
+page to show several overlapping pins together.
 
 A page offers no mark tools (pen, shapes, text): the Comment button stays "Comment". The page runs in a frame of its
 own, so marks drawn above it would trail the page while it scrolls, and only the page itself could take their picture.

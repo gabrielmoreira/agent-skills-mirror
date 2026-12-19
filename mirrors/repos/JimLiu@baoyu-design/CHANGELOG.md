@@ -8,6 +8,75 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.31.3] - 2026-12-18
+
+Embed other artifacts live inside pages, mirror existing web pages with `capture`, and catch failed loads in page snapshots.
+
+### Added
+
+- Pages can embed other artifacts live in an element using `use('embed')` and `embed.render(element, { slug })`, whole or at a named part, both locally and on hosted sites. On hosted sites, the page's Shell draws the embedded artifact's Shell as an overlay for viewers who have access to it.
+- The page type adds a `capture` action that mirrors a web page's rendered HTML, stylesheets, fonts, images, media, and screenshots into the page folder via headless Chrome, with guidance in `from-a-page.md` for translating or rebuilding existing pages without redrawing them.
+- Page `snapshot` reports failed resource requests and console errors inside the page frame, lists clickable elements with ready selectors, and accepts up to 10 `clicks` to capture states after real clicks.
+
+### Changed
+
+- Page guidance adds a script snippet to preserve changed non-secret form fields across reloads via `hot`, and refines writing, design, and planning guidance for pages.
+
+### Integrators
+
+- The daemon's `artifactInfo` now includes the target artifact's `id`.
+- Added Shell embed overlay messages (`embed_frame`, `embed_place`, `embed_drop` from inner shell to Shell, and `embed_event` back) and server-side `FrameEmbeds.resolve(link, req)` support.
+- `/a/<id>` allows `frame-ancestors 'self'` (plus portals) when requested with `open_artifacts_embed=1` for an artifact's own Shell, while keeping `X-Frame-Options: DENY` for other responses. Artifact Shells allow `frame-src 'self'`.
+- `editable: false` opens an embedded Shell with `open_artifacts_card=read`; page inner shells pass `card=read` to frame-host requests so servers enforce read-only view access.
+
+## [0.31.2] - 2026-12-18
+
+Switch sites from Desktop, comment on any page and add timed titles, maps and effects to Motion scenes.
+
+### Added
+
+- Desktop lets you add, manage and switch sites from the title bar. It suggests a short name when you add a site.
+- Motion supports timed title cards, maps and scene effects.
+
+### Changed
+
+- Anyone with comment permission can use the Shell's comment button, keyboard shortcuts and pins on every page. Pages still declare `comments` to call the comments API themselves.
+
+### Fixed
+
+- Changing the role for a verified email address updates its existing artifact or folder grant without leaving the old role in place.
+- Site refreshes retain fresh results when requests overlap. Link sign-in uses the address offered to the signed-in account when the public site document omits it.
+- Fixed TypeScript declarations for Motion and Desktop's default design systems.
+
+### Integrators
+
+- Clients send `X-Open-Artifacts-Features: account-live` on `GET /api/v1/me`. Sites can use this signal to offer a Link endpoint per account. The public discovery address takes precedence.
+- Page integrations can omit `comments` when they only need the Shell's comment controls.
+
+## [0.31.1] - 2026-12-18
+
+Capture a previously approved version, choose a default design system, and read docs more easily on a phone.
+
+### Added
+
+- Comment pins show participants and agent activity. Place page comments with Tab and Enter and group nearby drafts.
+- Agents can list version history and request a snapshot of a retained version on supported canvases. Each MCP publish on a site records a version.
+- Choose a default design system for new designs and slides by folder, person, or site. Viewers can see when a canvas uses an older copy.
+- Embed a YouTube video in a doc by pasting its link.
+
+### Changed
+
+- Docs adapt text and margins to small screens, give CJK text more line spacing, and group widget actions in a menu. Charts can use the full page width.
+
+### Fixed
+
+- Shared MCP bridges use the session and workspace of each call. When several conversations match, feedback stays available for handover instead of going to the wrong session ([#194](https://github.com/openartifactsai/open-artifacts/issues/194)).
+- A design system comment still opens with its saved picture after the item it marked is removed.
+- Local pages pick up their first HTML file and changes to capability declarations even when the folder watcher misses the update.
+- Local editors pick up external edits even when the file watcher misses a change. Stopping the local server no longer waits on unresponsive WebSocket clients.
+- Wide tables scroll independently in read-only docs, and charts keep their width on phones.
+- Hardened file serving so uploaded and stored files cannot run with the site's privileges.
+
 ## [0.31.0] - 2026-12-17
 
 Bring your own fonts to Design, start a whiteboard from a card and update Desktop and its runtime together.
@@ -1469,6 +1538,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.31.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.31.2...v0.31.3
+[0.31.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.31.1...v0.31.2
+[0.31.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.31.0...v0.31.1
 [0.31.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.30.0...v0.31.0
 [0.30.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.29.0...v0.30.0
 [0.29.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.28.6...v0.29.0

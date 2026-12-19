@@ -1,0 +1,973 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/chart-story, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (chart-story.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "type", "type": "enum", "role": "content", "label": "Chart type", "description": "Chart form the data builds into.", "default": "bars", "options": [{ "value": "bars", "label": "Bars" }, { "value": "line", "label": "Line" }, { "value": "donut", "label": "Donut" }, { "value": "progress", "label": "Progress" }] },
+    { "id": "data", "type": "string", "role": "content", "label": "Data", "description": "Comma-separated numbers; the chart lands exactly on these values.", "default": "12, 28, 45, 64" },
+    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "Comma-separated labels, one per datum.", "default": "Q1, Q2, Q3, Q4" },
+    { "id": "emphasize", "type": "number", "role": "content", "label": "Emphasize", "description": "Index of the datum that takes the accent and the value callout. Clamped to the data range.", "default": 3, "step": 1 },
+    { "id": "unit", "type": "string", "role": "content", "label": "Unit", "description": "Suffix appended to every displayed value.", "default": "%" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Contract color used by the emphasized datum and its callout.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. Proof stats end on the still hold, so the default is none.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>chart-story Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #f4f6f9);
+      }
+
+      #root {
+        --bg: #f4f6f9;
+        --fg: #14161b;
+        --surface: #ffffff;
+        --border: #dfe4ec;
+        --brand: #1d4ed8;
+        --accent: #0284c7;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, var(--bg, #f4f6f9) 70%);
+      }
+
+      .mount-stage {
+        width: 80%;
+        height: 76%;
+        left: 10%;
+        top: 12%;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "One chart builds from data in reading order and lands the exact supplied values: staggered bars, a left-to-right line with area fill, a sweeping donut, or filling progress bars, with an accented value callout on the emphasized datum.",
+ "class": "chart",
+ "tags": [
+  "motion-primitive",
+  "proof",
+  "stats",
+  "chart",
+  "bars",
+  "line",
+  "donut",
+  "progress",
+  "deterministic"
+ ],
+ "seconds": 4.7,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "type",
+   "type": "choice",
+   "default": "bars",
+   "options": [
+    "bars",
+    "line",
+    "donut",
+    "progress"
+   ],
+   "what": "Chart form the data builds into."
+  },
+  {
+   "name": "data",
+   "type": "text",
+   "default": "12, 28, 45, 64",
+   "maxLength": 200,
+   "what": "Comma-separated numbers; the chart lands exactly on these values."
+  },
+  {
+   "name": "labels",
+   "type": "text",
+   "default": "Q1, Q2, Q3, Q4",
+   "maxLength": 200,
+   "what": "Comma-separated labels, one per datum."
+  },
+  {
+   "name": "emphasize",
+   "type": "number",
+   "default": 3,
+   "min": -100000,
+   "max": 100000,
+   "what": "Index of the datum that takes the accent and the value callout. Clamped to the data range."
+  },
+  {
+   "name": "unit",
+   "type": "text",
+   "default": "%",
+   "maxLength": 200,
+   "what": "Suffix appended to every displayed value."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Contract color used by the emphasized datum and its callout."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. Proof stats end on the still hold, so the default is none."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"type":"bars","data":"12,28,45,61,88","labels":"Q1,Q2,Q3,Q4,Q5","emphasize":4,"unit":"%","accent":"green","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.15,"cue":"draw","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="chart-story-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="5"
+      data-fps="30"
+    >
+      <div
+        id="chart-story-mount"
+        class="mount-stage clip"
+        data-composition-id="chart-story"
+       
+        data-variable-values='{"type":"bars","data":"12,28,45,61,88","labels":"Q1,Q2,Q3,Q4,Q5","emphasize":4,"unit":"%","accent":"green"}'
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1536"
+        data-height="821"
+       data-popost-variables="--type: bars; --data: 12,28,45,61,88; --labels: Q1,Q2,Q3,Q4,Q5; --emphasize: 4; --unit: %; --accent: green; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="chart-story" data-duration="5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .cs-clip {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: var(--bg, transparent);
+          }
+
+          .cs-stage {
+            position: relative;
+            width: 92cqw;
+            height: 88cqh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-2, 2cqmin);
+            will-change: transform, opacity;
+          }
+
+          .cs-stage svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+          }
+
+          .cs-mono {
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            letter-spacing: 0.03em;
+          }
+
+          .cs-display {
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+          }
+        </style>
+
+        <div
+          id="chart-story-clip"
+          class="cs-clip clip"
+          data-start="0"
+          data-duration="5"
+          data-track-index="0"
+        >
+          <div class="cs-stage" role="img"></div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var NS = "http://www.w3.org/2000/svg";
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".cs-stage");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var typeOptions = { bars: 1, line: 1, donut: 1, progress: 1 };
+            var type = Object.prototype.hasOwnProperty.call(typeOptions, vars.type)
+              ? vars.type
+              : "bars";
+            var unit = vars.unit == null ? "%" : String(vars.unit);
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            // Each enum choice routes to a DIFFERENT contract token so the
+            // variable stays meaningful under a theme.
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            var accentColor = accentColors[accent];
+            var inkColor = "var(--fg, #f8fafc)";
+            // Label ink: raw --muted fails contrast on near-white hosts
+            // (#94a3b8 on #f8fafc is ~2.4:1). Pulling it halfway toward --fg
+            // stays quiet next to inkColor yet passes 4.5:1 on light AND
+            // dark hosts, since --fg is by definition high-contrast on --bg.
+            var mutedColor = "color-mix(in srgb, var(--fg, #f8fafc) 50%, var(--muted, #94a3b8))";
+            var borderColor = "var(--border, #475569)";
+            var baseSeries = "color-mix(in srgb, var(--fg, #f8fafc) 44%, var(--surface, #10161f))";
+            var lineSeries = "color-mix(in srgb, var(--fg, #f8fafc) 82%, var(--surface, #10161f))";
+            var trackColor = "color-mix(in srgb, var(--border, #475569) 55%, transparent)";
+
+            // Values keep their raw tokens: the displayed final numbers are
+            // the exact supplied strings, never a re-rounded float.
+            var tokens = String(vars.data == null ? "" : vars.data)
+              .split(",")
+              .map(function (token) {
+                return token.trim();
+              })
+              .filter(function (token) {
+                return token !== "" && Number.isFinite(Number(token));
+              });
+            if (tokens.length === 0) tokens = ["12", "28", "45", "64"];
+            var values = tokens.map(Number);
+            var n = values.length;
+
+            var labels = String(vars.labels == null ? "Q1, Q2, Q3, Q4" : vars.labels)
+              .split(",")
+              .map(function (label) {
+                return label.trim();
+              });
+            while (labels.length < n) labels.push("");
+
+            var emphasize = Math.round(Number(vars.emphasize));
+            if (!Number.isFinite(emphasize)) emphasize = n - 1;
+            emphasize = Math.min(Math.max(emphasize, 0), n - 1);
+
+            var displays = tokens.map(function (token) {
+              return token + unit;
+            });
+            var emphasizedValue = values[emphasize];
+            var emphasizedDecimals = (tokens[emphasize].split(".")[1] || "").length;
+
+            var maxValue = Math.max(1e-9, Math.max.apply(null, values));
+            var FPS = 30;
+
+            stage.setAttribute(
+              "aria-label",
+              labels
+                .slice(0, n)
+                .map(function (label, index) {
+                  return (label ? label + " " : "") + displays[index];
+                })
+                .join(", "),
+            );
+
+            var svg = document.createElementNS(NS, "svg");
+            svg.setAttribute("viewBox", "0 0 1000 560");
+            svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+            stage.appendChild(svg);
+
+            function make(name, attrs, parent) {
+              var node = document.createElementNS(NS, name);
+              for (var key in attrs) node.setAttribute(key, String(attrs[key]));
+              (parent || svg).appendChild(node);
+              return node;
+            }
+
+            function text(x, y, size, fill, anchor, parent) {
+              var node = make(
+                "text",
+                {
+                  x: x,
+                  y: y,
+                  "font-size": size,
+                  "text-anchor": anchor || "middle",
+                  class: "cs-mono",
+                },
+                parent,
+              );
+              node.style.fill = fill;
+              return node;
+            }
+
+            // Dashed draw setup: length comes from getTotalLength, never the
+            // pathLength attribute, and dashed strokes never use
+            // vector-effect: non-scaling-stroke.
+            function dashPrepare(node) {
+              var length = node.getTotalLength();
+              node.style.strokeDasharray = length + " " + length;
+              gsap.set(node, { strokeDashoffset: length });
+              return length;
+            }
+
+            // Envelope (base seconds, all scaled together, never timeScaled)
+            var IN_BASE = 3.3;
+            var OUT_BASE = exit === "none" ? 0 : 0.5;
+            var STILLNESS = 0.3;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "5"));
+            var totalBase = IN_BASE + OUT_BASE;
+            var s = duration < totalBase ? duration / totalBase : 1;
+            var IN = IN_BASE * s;
+            var OUT = OUT_BASE * s;
+            var HOLD = Math.max(0, duration - (IN + OUT));
+            var HOLD_START = IN;
+            var OUT_START = IN + HOLD;
+
+            var AXIS_AT = 0.15;
+            var AXIS_DUR = 0.5;
+            var BUILD_AT = 0.55;
+            var BUILD_DUR = 1.6;
+            var LABELS_AT = 0.85;
+            var CALLOUT_AT = 2.35;
+            var POP_DUR = 0.45;
+            var ROLL_DUR = 0.7;
+
+            var tl = gsap.timeline({ paused: true });
+
+            gsap.set(stage, { opacity: 0, y: "2.4cqh" });
+            tl.to(stage, { opacity: 1, duration: 0.5 * s, ease: "power2.out" }, 0);
+            tl.to(stage, { y: "0cqh", duration: 0.5 * s, ease: "power3.out" }, 0);
+
+            function fadeIn(node, at, rise) {
+              gsap.set(node, rise ? { opacity: 0, y: 8 } : { opacity: 0 });
+              tl.to(
+                node,
+                rise
+                  ? { opacity: 1, y: 0, duration: 0.4 * s, ease: "power2.out" }
+                  : { opacity: 1, duration: 0.4 * s, ease: "power2.out" },
+                at * s,
+              );
+            }
+
+            function drawBaseline(x0, x1, y) {
+              var baseline = make("path", {
+                d: "M " + x0 + " " + y + " L " + x1 + " " + y,
+                fill: "none",
+                "stroke-width": 3,
+                "stroke-linecap": "round",
+              });
+              baseline.style.stroke = borderColor;
+              var length = dashPrepare(baseline);
+              tl.to(
+                baseline,
+                { strokeDashoffset: 0, duration: AXIS_DUR * s, ease: "power2.inOut" },
+                AXIS_AT * s,
+              );
+              return length;
+            }
+
+            // Callout chip: pops with a smooth settle, number rows are
+            // authored frames that land on the exact supplied token.
+            function makeCallout(anchorX, bottomY) {
+              var label = displays[emphasize];
+              var width = Math.max(96, Array.from(label).length * 17 + 44);
+              var height = 52;
+              var cx = Math.min(Math.max(anchorX, width / 2 + 8), 1000 - width / 2 - 8);
+              var group = make("g", {});
+              var chip = make(
+                "rect",
+                {
+                  x: cx - width / 2,
+                  y: bottomY - height,
+                  width: width,
+                  height: height,
+                  rx: 12,
+                },
+                group,
+              );
+              chip.style.fill = accentColor;
+              var valueNode = text(
+                cx,
+                bottomY - height / 2 + 10,
+                29,
+                "var(--bg, #05070b)",
+                "middle",
+                group,
+              );
+              valueNode.setAttribute("font-weight", "600");
+              popAndRoll(group, valueNode, "50% 100%");
+            }
+
+            function popAndRoll(group, valueNode, origin) {
+              gsap.set(group, { opacity: 0, scale: 0.6, transformOrigin: origin });
+              tl.to(group, { opacity: 1, duration: 0.25 * s, ease: "power2.out" }, CALLOUT_AT * s);
+              tl.to(
+                group,
+                { scale: 1, duration: POP_DUR * s, ease: "back.out(1.7)" },
+                CALLOUT_AT * s,
+              );
+              var frames = Math.max(1, Math.round(ROLL_DUR * s * FPS));
+              var ease = gsap.parseEase("power2.out");
+              var suffix = valueNode.__rollUnitless ? "" : unit;
+              for (var frame = 0; frame <= frames; frame += 1) {
+                var row =
+                  frame === frames
+                    ? tokens[emphasize] + suffix
+                    : (emphasizedValue * ease(frame / frames)).toFixed(emphasizedDecimals) + suffix;
+                tl.set(
+                  valueNode,
+                  { textContent: row },
+                  (CALLOUT_AT + ROLL_DUR * (frame / frames)) * s,
+                );
+              }
+            }
+
+            function buildBars() {
+              var left = 80;
+              var right = 920;
+              var base = 470;
+              var top = 120;
+              var band = (right - left) / n;
+              var barWidth = Math.min(band * 0.62, 150);
+              drawBaseline(left, right, base);
+              var stagger = n > 1 ? (BUILD_DUR - 0.85) / (n - 1) : 0;
+
+              values.forEach(function (value, index) {
+                var height = Math.max((value / maxValue) * (base - top), 3);
+                var cx = left + band * (index + 0.5);
+                var at = BUILD_AT + stagger * index;
+                // Radius never exceeds half the bar height, so tiny data
+                // values render as clean low bars instead of radius-crushed
+                // slivers. Growth animates the rect geometry (not scaleY):
+                // the renderer re-clamps the corner radius against the
+                // current height every frame, so no growth frame shows a
+                // squashed pill either.
+                var bar = make("rect", {
+                  x: cx - barWidth / 2,
+                  y: base,
+                  width: barWidth,
+                  height: 0,
+                  rx: Math.min(10, barWidth * 0.18, height / 2),
+                });
+                bar.style.fill = index === emphasize ? accentColor : baseSeries;
+                tl.to(
+                  bar,
+                  {
+                    attr: { height: height, y: base - height },
+                    duration: 0.85 * s,
+                    ease: "power3.out",
+                  },
+                  at * s,
+                );
+
+                var axisLabel = text(cx, base + 42, 26, mutedColor);
+                axisLabel.textContent = labels[index];
+                fadeIn(axisLabel, LABELS_AT + index * 0.12, true);
+
+                if (index !== emphasize) {
+                  var valueLabel = text(cx, base - height - 16, 27, inkColor);
+                  valueLabel.textContent = displays[index];
+                  fadeIn(valueLabel, at + 0.65, true);
+                }
+              });
+
+              var emphasizedHeight = Math.max((values[emphasize] / maxValue) * (base - top), 3);
+              makeCallout(left + band * (emphasize + 0.5), base - emphasizedHeight - 20);
+            }
+
+            function buildLine() {
+              var left = 80;
+              var right = 920;
+              var base = 470;
+              var top = 120;
+              drawBaseline(left, right, base);
+
+              var points = values.map(function (value, index) {
+                return {
+                  x: left + (right - left) * (n === 1 ? 0.5 : index / (n - 1)),
+                  y: base - (value / maxValue) * (base - top),
+                };
+              });
+              var lineD = points
+                .map(function (point, index) {
+                  return (index === 0 ? "M " : "L ") + point.x + " " + point.y;
+                })
+                .join(" ");
+
+              // Translucent area fill fades in after the stroke finishes.
+              var area = make("path", {
+                d:
+                  lineD +
+                  " L " +
+                  points[n - 1].x +
+                  " " +
+                  base +
+                  " L " +
+                  points[0].x +
+                  " " +
+                  base +
+                  " Z",
+                stroke: "none",
+              });
+              area.style.fill = accentColor;
+              gsap.set(area, { opacity: 0 });
+              tl.to(
+                area,
+                { opacity: 0.14, duration: 0.45 * s, ease: "power2.out" },
+                (BUILD_AT + BUILD_DUR - 0.05) * s,
+              );
+
+              var line = make("path", {
+                d: lineD,
+                fill: "none",
+                "stroke-width": 6,
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+              });
+              line.style.stroke = lineSeries;
+              dashPrepare(line);
+              // ease "none" keeps the dash front aligned with the per-point
+              // cumulative-length timings below.
+              tl.to(
+                line,
+                { strokeDashoffset: 0, duration: (BUILD_DUR - 0.1) * s, ease: "none" },
+                BUILD_AT * s,
+              );
+
+              var cumulative = [0];
+              for (var index = 1; index < n; index += 1) {
+                cumulative.push(
+                  cumulative[index - 1] +
+                    Math.hypot(
+                      points[index].x - points[index - 1].x,
+                      points[index].y - points[index - 1].y,
+                    ),
+                );
+              }
+              var totalLength = Math.max(cumulative[n - 1], 1e-9);
+
+              points.forEach(function (point, index) {
+                var at = BUILD_AT + (BUILD_DUR - 0.1) * (cumulative[index] / totalLength);
+                var dot = make("circle", {
+                  cx: point.x,
+                  cy: point.y,
+                  r: index === emphasize ? 11 : 7,
+                });
+                dot.style.fill = index === emphasize ? accentColor : inkColor;
+                gsap.set(dot, { scale: 0, transformOrigin: "50% 50%" });
+                tl.to(dot, { scale: 1, duration: 0.35 * s, ease: "back.out(2)" }, at * s);
+
+                var axisLabel = text(point.x, base + 42, 26, mutedColor);
+                axisLabel.textContent = labels[index];
+                fadeIn(axisLabel, LABELS_AT + index * 0.12, true);
+
+                if (index !== emphasize) {
+                  var valueLabel = text(point.x, point.y - 20, 25, inkColor);
+                  valueLabel.textContent = displays[index];
+                  fadeIn(valueLabel, at + 0.2, true);
+                }
+              });
+
+              makeCallout(points[emphasize].x, points[emphasize].y - 24);
+            }
+
+            function polar(cx, cy, radius, degrees) {
+              var radians = ((degrees - 90) * Math.PI) / 180;
+              return { x: cx + radius * Math.cos(radians), y: cy + radius * Math.sin(radians) };
+            }
+
+            function arcPath(cx, cy, radius, startDeg, endDeg) {
+              var start = polar(cx, cy, radius, startDeg);
+              var end = polar(cx, cy, radius, endDeg);
+              var large = endDeg - startDeg > 180 ? 1 : 0;
+              return (
+                "M " +
+                start.x +
+                " " +
+                start.y +
+                " A " +
+                radius +
+                " " +
+                radius +
+                " 0 " +
+                large +
+                " 1 " +
+                end.x +
+                " " +
+                end.y
+              );
+            }
+
+            function buildDonut() {
+              var cx = 500;
+              var cy = 252;
+              var radius = 168;
+              var strokeWidth = 54;
+              var total = Math.max(
+                values.reduce(function (sum, value) {
+                  return sum + value;
+                }, 0),
+                1e-9,
+              );
+              var ladder = [72, 50, 36, 26, 18];
+
+              var track = make("circle", {
+                cx: cx,
+                cy: cy,
+                r: radius,
+                fill: "none",
+                "stroke-width": strokeWidth,
+              });
+              track.style.stroke = trackColor;
+              fadeIn(track, AXIS_AT);
+
+              var gap = n > 1 ? 3 : 0;
+              var cursor = 0;
+              values.forEach(function (value, index) {
+                var share = value / total;
+                var startDeg = cursor * 360;
+                var endDeg = (cursor + share) * 360;
+                cursor += share;
+                if (endDeg - startDeg <= gap * 2 + 0.05) return;
+                var segment = make("path", {
+                  d: arcPath(
+                    cx,
+                    cy,
+                    radius,
+                    startDeg + gap / 2,
+                    Math.min(endDeg - gap / 2, 359.98),
+                  ),
+                  fill: "none",
+                  "stroke-width": strokeWidth,
+                });
+                segment.style.stroke =
+                  index === emphasize
+                    ? accentColor
+                    : "color-mix(in srgb, var(--fg, #f8fafc) " +
+                      ladder[index % ladder.length] +
+                      "%, var(--surface, #10161f))";
+                dashPrepare(segment);
+                tl.to(
+                  segment,
+                  {
+                    strokeDashoffset: 0,
+                    duration: Math.max(BUILD_DUR * share, 0.05) * s,
+                    ease: "none",
+                  },
+                  (BUILD_AT + BUILD_DUR * (cursor - share)) * s,
+                );
+              });
+
+              // Legend row beneath, reading order left to right.
+              var itemWidth = Math.min(230, 880 / n);
+              var startX = 500 - (itemWidth * n) / 2;
+              values.forEach(function (value, index) {
+                var x = startX + itemWidth * index;
+                var group = make("g", {});
+                var swatch = make("rect", { x: x, y: 506, width: 20, height: 20, rx: 5 }, group);
+                swatch.style.fill =
+                  index === emphasize
+                    ? accentColor
+                    : "color-mix(in srgb, var(--fg, #f8fafc) " +
+                      ladder[index % ladder.length] +
+                      "%, var(--surface, #10161f))";
+                var entry = text(x + 32, 523, 24, mutedColor, "start", group);
+                entry.textContent = labels[index] ? labels[index] + " " : "";
+                var valueSpan = document.createElementNS(NS, "tspan");
+                valueSpan.style.fill = inkColor;
+                valueSpan.textContent = displays[index];
+                entry.appendChild(valueSpan);
+                fadeIn(group, LABELS_AT + index * 0.14, true);
+              });
+
+              // Center callout: the emphasized value rolls to the exact token.
+              var center = make("g", {});
+              var valueText = make(
+                "text",
+                {
+                  x: cx,
+                  y: cy + 14,
+                  "font-size": 84,
+                  "text-anchor": "middle",
+                  class: "cs-display",
+                },
+                center,
+              );
+              valueText.style.fill = accentColor;
+              var numberSpan = document.createElementNS(NS, "tspan");
+              numberSpan.__rollUnitless = true;
+              valueText.appendChild(numberSpan);
+              var unitSpan = document.createElementNS(NS, "tspan");
+              unitSpan.setAttribute("font-size", 44);
+              unitSpan.style.fill = mutedColor;
+              unitSpan.textContent = unit;
+              valueText.appendChild(unitSpan);
+              if (labels[emphasize]) {
+                var centerLabel = text(cx, cy + 62, 26, mutedColor, "middle", center);
+                centerLabel.textContent = labels[emphasize];
+              }
+              popAndRoll(center, numberSpan, "50% 50%");
+            }
+
+            function buildProgress() {
+              var rowHeight = Math.min(92, 440 / n);
+              var top = Math.max(90, 285 - (rowHeight * n) / 2);
+              var trackX = 300;
+              var trackWidth = 560;
+              // Percent-flavored data fills against 100; otherwise the
+              // largest value owns the full track.
+              var denominator = unit.trim() === "%" ? Math.max(100, maxValue) : maxValue;
+              var stagger = n > 1 ? (BUILD_DUR - 0.9) / (n - 1) : 0;
+
+              values.forEach(function (value, index) {
+                var cy = top + rowHeight * (index + 0.5);
+                var at = BUILD_AT + stagger * index;
+                var fraction = Math.min(Math.max(value / denominator, 0), 1);
+
+                var track = make("rect", {
+                  x: trackX,
+                  y: cy - 10,
+                  width: trackWidth,
+                  height: 20,
+                  rx: 10,
+                });
+                track.style.fill = trackColor;
+                fadeIn(track, AXIS_AT + index * 0.08);
+
+                // Same sliver guard as bars: radius clamped to half the fill
+                // width and growth via rect geometry, never scaleX.
+                var fillWidth = Math.max(trackWidth * fraction, 8);
+                var fill = make("rect", {
+                  x: trackX,
+                  y: cy - 10,
+                  width: 0,
+                  height: 20,
+                  rx: Math.min(10, fillWidth / 2),
+                });
+                fill.style.fill = index === emphasize ? accentColor : baseSeries;
+                tl.to(
+                  fill,
+                  { attr: { width: fillWidth }, duration: 0.9 * s, ease: "power3.out" },
+                  at * s,
+                );
+
+                var rowLabel = text(80, cy + 9, 26, mutedColor, "start");
+                rowLabel.textContent = labels[index];
+                fadeIn(rowLabel, LABELS_AT + index * 0.12, true);
+
+                if (index !== emphasize) {
+                  var valueLabel = text(884, cy + 9, 27, inkColor, "start");
+                  valueLabel.textContent = displays[index];
+                  fadeIn(valueLabel, at + 0.65, true);
+                }
+              });
+
+              var emphasizedFraction = Math.min(Math.max(values[emphasize] / denominator, 0), 1);
+              makeCallout(
+                trackX + trackWidth * emphasizedFraction,
+                top + rowHeight * (emphasize + 0.5) - 26,
+              );
+            }
+
+            if (type === "bars") buildBars();
+            else if (type === "line") buildLine();
+            else if (type === "donut") buildDonut();
+            else buildProgress();
+
+            // HOLD: one finite drift, authored as two explicit tweens, then
+            // stillness to the end (or to the exit).
+            var driftDuration = Math.max(0, HOLD - STILLNESS);
+            if (driftDuration > 0.1) {
+              var half = driftDuration / 2;
+              tl.to(stage, { y: "-0.5cqh", duration: half, ease: "sine.inOut" }, HOLD_START);
+              tl.to(stage, { y: "0cqh", duration: half, ease: "sine.inOut" }, HOLD_START + half);
+            }
+
+            if (exit === "fade") {
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            } else if (exit === "up") {
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+              tl.to(stage, { y: "-3cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+            }
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["chart-story"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["chart-story-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

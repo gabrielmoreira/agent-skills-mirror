@@ -177,6 +177,27 @@ On the library page:
   owner); everyone who can open the folder sees them. A source, suggestions and sharing from a computer are this
   computer's library only.
 
+## A default design system
+
+New designs and decks start from a design system when one was chosen for them. There are up to three places to choose
+one, and the first that has one wins:
+
+1. **The folder.** A folder's menu has **Design system**: **None**, or one of the design systems filed in that folder or
+   a folder above it. The folders inside it start from it too, unless they choose their own. The folder's owner and its
+   editors choose it.
+2. **You.** A design system's menu has **Make my default** (and then **Remove as my default**): any design system you
+   can open.
+3. **The site** (a site only). A design system's **Share** panel, for a site admin, has **The site's default design
+   system**. Only a design system everyone on the site can open can be the default (anyone may view it): for another
+   one, duplicate it, share the copy with everyone on the site, and make the copy the default. Everyone sees in the
+   panel that it is the default.
+
+An agent making a design or a deck asks the library for design systems and uses the one marked as the default without
+asking you. A default stops applying when its design system goes to the trash, is moved out of the folder that chose it
+(and the folders above), or (the site's) can no longer be opened by everyone; it applies again if that changes back.
+Deleting a design system that is a default says so before it goes. This computer's library has the folder and your own
+default; a site has all three.
+
 ## Share a folder from your computer
 
 A folder of your computer's library can be shared to a site as **one link**, with everything inside it: its artifacts

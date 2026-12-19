@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-style-assembly",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "用元素组装一种风格",
+      "summary": "先展示完整风格，再拆出字体、图形、纹理与素材的组合方法。",
+      "useWhen": "要说明元素如何搭配，区别于只提供灵感图或单一效果处理。",
+      "instructions": "完成样例、元素清单、实际素材、组合步骤",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Style Assembly Tutorial",
+      "summary": "Create an Instagram how-to carousel using the style assembly tutorial structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the style assembly tutorial format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-style-assembly/page-01-1d564d4bd449.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-02-71f753ef125f.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-03-f0e5b4bd092a.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-04-e495d0d9d874.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-05-10c996640c3b.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-06-62351ea98249.webp",
+    "https://static.popost.ai/templates/instagram-style-assembly/page-07-a3bcf32d1d5a.webp"
+  ],
+  "match": {
+    "goals": [
+      "用元素组装一种风格",
+      "Style Assembly Tutorial",
+      "风格组装",
+      "风格元素",
+      "style recipe",
+      "style assembly guide",
+      "scrapbook technique recipe"
+    ],
+    "imageCues": [
+      "奶油背景与独立实物材质／配色／灯具拼贴，不带矩形素材板背景",
+      "顶部小型大写衬线分类，实物占中部约60%，底部一行解释",
+      "封面用斜体与颜色强调风格钩子"
+    ],
+    "exclusions": [
+      "品类与用途指南",
+      "Category and Use Guide"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/a1dea0a789a1f01888821d8ed1f9742f541696ae649ebcf8a841fe6e3c70a5b2.webp"
+}

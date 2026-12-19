@@ -1,0 +1,901 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/slack-notification-ad, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); the root composition given the size of its data-width and data-height, as the HyperFrames runtime gives it; pictures its script loads replaced by drawn stand-ins that the first frame waits for; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1080x1920 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html
+  lang="en"
+  data-resolution="portrait"
+  data-composition-variables='[
+    { "id": "request1Title", "type": "string", "role": "content", "label": "Request 1 sender", "description": "First Slack notification sender or channel.", "default": "Sarah Chen" },
+    { "id": "request1Text", "type": "string", "role": "content", "label": "Request 1 message", "description": "First Slack notification message.", "default": "Hey! Any chance you could get the launch video done by Friday?" },
+    { "id": "request2Title", "type": "string", "role": "content", "label": "Request 2 sender", "description": "Second Slack notification sender or channel.", "default": "Marcus Webb" },
+    { "id": "request2Text", "type": "string", "role": "content", "label": "Request 2 message", "description": "Second Slack notification message.", "default": "also need a 30s demo cut for the keynote" },
+    { "id": "request3Title", "type": "string", "role": "content", "label": "Request 3 sender", "description": "Third Slack notification sender or channel.", "default": "#social" },
+    { "id": "request3Text", "type": "string", "role": "content", "label": "Request 3 message", "description": "Third Slack notification message.", "default": "Priya: can we get the launch video resized for TikTok + Reels?" },
+    { "id": "request4Title", "type": "string", "role": "content", "label": "Request 4 sender", "description": "Fourth Slack notification sender or channel.", "default": "Dana Okafor" },
+    { "id": "request4Text", "type": "string", "role": "content", "label": "Request 4 message", "description": "Fourth Slack notification message.", "default": "onboarding video needs a v2 with the new UI" },
+    { "id": "request5Title", "type": "string", "role": "content", "label": "Request 5 sender", "description": "Fifth Slack notification sender or channel.", "default": "#sales" },
+    { "id": "request5Text", "type": "string", "role": "content", "label": "Request 5 message", "description": "Fifth Slack notification message.", "default": "Tom: customer wants a 1-min walkthrough by EOD" },
+    { "id": "request6Title", "type": "string", "role": "content", "label": "Request 6 sender", "description": "Sixth Slack notification sender or channel.", "default": "Leila Haddad" },
+    { "id": "request6Text", "type": "string", "role": "content", "label": "Request 6 message", "description": "Sixth Slack notification message.", "default": "CEO is asking for a sizzle reel for the board deck" },
+    { "id": "request7Title", "type": "string", "role": "content", "label": "Request 7 sender", "description": "Seventh Slack notification sender or channel.", "default": "#events" },
+    { "id": "request7Text", "type": "string", "role": "content", "label": "Request 7 message", "description": "Seventh Slack notification message.", "default": "Jordan: offsite recap video??" },
+    { "id": "request8Title", "type": "string", "role": "content", "label": "Request 8 sender", "description": "Eighth Slack notification sender or channel.", "default": "Miguel Reyes" },
+    { "id": "request8Text", "type": "string", "role": "content", "label": "Request 8 message", "description": "Eighth Slack notification message.", "default": "can you do a Spanish version of the demo too?" },
+    { "id": "request9Title", "type": "string", "role": "content", "label": "Request 9 sender", "description": "Ninth Slack notification sender or channel.", "default": "#marketing" },
+    { "id": "request9Text", "type": "string", "role": "content", "label": "Request 9 message", "description": "Ninth Slack notification message.", "default": "Ava: we need 3 ad variants — portrait, square, landscape" },
+    { "id": "request10Title", "type": "string", "role": "content", "label": "Request 10 sender", "description": "Tenth Slack notification sender or channel.", "default": "Raj Patel" },
+    { "id": "request10Text", "type": "string", "role": "content", "label": "Request 10 message", "description": "Tenth Slack notification message.", "default": "investor update needs a quick video walkthrough" },
+    { "id": "request11Title", "type": "string", "role": "content", "label": "Request 11 sender", "description": "Eleventh Slack notification sender or channel.", "default": "Ben Liu" },
+    { "id": "request11Text", "type": "string", "role": "content", "label": "Request 11 message", "description": "Eleventh Slack notification message.", "default": "one more: Product Hunt launch video" },
+    { "id": "payoffTitle", "type": "string", "role": "content", "label": "Payoff sender", "description": "Sender of the final payoff notification: the brand this video promotes, by its real name.", "portrays": ["subject_name", "recommended_position"], "default": "HeyGen" },
+    { "id": "payoffText", "type": "string", "role": "content", "label": "Payoff message", "description": "Payoff message from the brand this video promotes.", "default": "Heard you needed some videos?" },
+    { "id": "payoffIcon", "type": "image", "role": "content", "label": "Payoff logo", "description": "Mark of the brand this video promotes, shown only in the final payoff notification.", "portrays": ["subject_logo"], "default": "assets/img/heygen-mark.svg" }
+  ]'
+>
+  <head>
+<script>
+  /* popost: pictures a script loads are held in the page, so the first frame waits for them. */
+  (function () {
+    var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'), holder;
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: true, get: d.get, set: function (v) {
+      d.set.call(this, v);
+      if (this.isConnected || !document.body) return;
+      holder = holder || document.body.appendChild(Object.assign(document.createElement('div'), { hidden: true, id: 'popost-held' }));
+      holder.appendChild(this);
+    } });
+  })();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      /* SF Pro is not redistributable. Inter is the OFL stand-in for this
+         public mock-UI catalog block. */
+      
+      
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "NotificationUI", sans-serif;
+      }
+      #sna-root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+
+      /* ---- the phone screen: authored in points, scaled to canvas ---- */
+      :root {
+        --scale: 2.1968;
+      } /* 1920 / 874 */
+      .screen {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 491.55px;
+        height: 874px;
+        margin-left: -245.775px;
+        transform-origin: top center;
+        transform: scale(var(--scale));
+        overflow: hidden;
+      }
+
+      /* ---- wallpaper (smooth iOS-like gradient; wrapper carries the slow push) ---- */
+      #sna-wall {
+        position: absolute;
+        inset: 0;
+      }
+      #sna-wall .grad {
+        position: absolute;
+        inset: -6%;
+        background:
+          radial-gradient(90% 62% at 82% 8%, rgba(94, 66, 166, 0.85) 0%, rgba(94, 66, 166, 0) 60%),
+          radial-gradient(110% 70% at 14% 30%, rgba(38, 76, 154, 0.9) 0%, rgba(38, 76, 154, 0) 65%),
+          radial-gradient(
+            120% 85% at 50% 96%,
+            rgba(196, 108, 74, 0.55) 0%,
+            rgba(196, 108, 74, 0) 55%
+          ),
+          radial-gradient(140% 100% at 50% 55%, #17203c 0%, #0d1226 70%, #090d1c 100%);
+      }
+      #sna-wall .grain {
+        position: absolute;
+        inset: -6%;
+        opacity: 0.05;
+        background-image: repeating-radial-gradient(
+          circle at 30% 40%,
+          rgba(255, 255, 255, 0.5) 0 0.5px,
+          transparent 0.5px 2.4px
+        );
+      }
+
+      /* ---- lock-screen chrome ---- */
+      #sna-chrome {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 30%;
+      }
+      #sna-statusbar {
+        position: absolute;
+        top: 24px;
+        right: 26px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      #sna-statusbar svg {
+        display: block;
+      }
+      #sna-lockglyph {
+        position: absolute;
+        top: 56px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #sna-date {
+        position: absolute;
+        top: 102px;
+        width: 100%;
+        text-align: center;
+        font-family: "NotificationUI";
+        font-weight: 600;
+        font-size: 21px;
+        letter-spacing: 0.1px;
+        color: rgba(235, 240, 255, 0.92);
+      }
+      #sna-clockwrap {
+        position: absolute;
+        top: 118px;
+        width: 100%;
+        height: 116px;
+      }
+      .clock {
+        position: absolute;
+        inset: 0;
+        text-align: center;
+        font-family: "NotificationUI";
+        font-weight: 700;
+        font-size: 97px;
+        line-height: 116px;
+        letter-spacing: -1px;
+        color: rgba(238, 243, 255, 0.95);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* bottom controls */
+      .cornerbtn {
+        position: absolute;
+        bottom: 46px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(64, 66, 78, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #sna-btn-torch {
+        left: 46px;
+      }
+      #sna-btn-camera {
+        right: 46px;
+      }
+      #sna-homebar {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        margin-left: -67px;
+        width: 134px;
+        height: 5px;
+        border-radius: 2.5px;
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      /* ---- notifications ---- */
+      #sna-stack {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        top: 254px;
+        height: 0;
+      }
+      .ncard {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 98px; /* uniform card height — every notification the same slab */
+        border-radius: 22px;
+        padding: 13px 16px 13px 14px;
+        background: rgba(43, 44, 51, 0.96);
+        -webkit-backdrop-filter: blur(24px) saturate(1.6);
+        backdrop-filter: blur(24px) saturate(1.6);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        transform-origin: 50% 0%;
+      }
+      .nicon {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nicon img {
+        width: 24px;
+        height: 24px;
+        display: block;
+      }
+      .nbody {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-top: 0.5px;
+      }
+      .nrow {
+        display: flex;
+        align-items: baseline;
+      }
+      .ntitle {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-weight: 600;
+        font-size: 16.5px;
+        line-height: 22px;
+        color: rgba(255, 255, 255, 0.98);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ntime {
+        flex: 0 0 auto;
+        margin-left: 8px;
+        font-size: 14.3px;
+        line-height: 19px;
+        color: rgba(235, 235, 245, 0.6);
+      }
+      .ntext {
+        font-size: 16.5px;
+        line-height: 22px;
+        color: rgba(255, 255, 255, 0.96);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-inter.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "NotificationUI";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "NotificationUI";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "NotificationUI";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "NotificationUI";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A portrait lock screen fills with escalating Slack video requests before HeyGen delivers the payoff",
+ "class": "ui",
+ "tags": [
+  "showcase",
+  "mock-ui",
+  "notification",
+  "vertical",
+  "ad-template"
+ ],
+ "placeholders": "2 pictures its script loads drawn as stand-ins",
+ "seconds": 12,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1080x1920 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1080, H = 1920, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      var de = document.documentElement, declared = [];
+      try { declared = JSON.parse(de.getAttribute('data-composition-variables') || '[]'); } catch (e) {}
+      declared.forEach(function (d) {
+        var n = cssName(d.id), given = Object.prototype.hasOwnProperty.call(values, d.id), v = given ? vars[d.id] : d.default;
+        if (!((typeof v === 'string' && v !== '') || typeof v === 'number')) return;
+        if (!given && (de.style.getPropertyValue(n) || getComputedStyle(de).getPropertyValue(n)).trim()) return;
+        de.style.setProperty(n, String(v));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":1.15,"cue":"whoosh","gain":0.5},{"at":3.75,"cue":"whoosh","gain":0.5},{"at":4.6,"cue":"whoosh","gain":0.5},{"at":5.34,"cue":"whoosh","gain":0.5},{"at":5.98,"cue":"whoosh","gain":0.5},{"at":6.54,"cue":"whoosh","gain":0.5},{"at":7.02,"cue":"whoosh","gain":0.5},{"at":7.44,"cue":"whoosh","gain":0.5},{"at":7.8,"cue":"whoosh","gain":0.5},{"at":8.11,"cue":"whoosh","gain":0.5},{"at":8.38,"cue":"whoosh","gain":0.5},{"at":8.88,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      data-hf-id="hf-3zu6"
+      id="sna-root"
+      data-composition-id="slack-notification-ad"
+      data-fps="60"
+      data-start="0"
+      data-duration="12"
+      data-width="1080"
+      data-height="1920"
+     style="width: 1080px; height: 1920px;">
+      <div
+        data-hf-id="hf-j5ec"
+        id="sna-scene"
+        class="clip"
+        data-start="0"
+        data-duration="12"
+        data-track-index="1"
+      >
+        <div data-hf-id="hf-cdmk" class="screen">
+          <div data-hf-id="hf-271o" id="sna-wall" data-layout-allow-overflow="">
+            <div data-hf-id="hf-bhk8" class="grad"></div>
+            <div data-hf-id="hf-h60x" class="grain"></div>
+          </div>
+
+          <div data-hf-id="hf-rwb7" id="sna-chrome">
+            <div data-hf-id="hf-ow1u" id="sna-statusbar">
+              
+              <svg data-hf-id="hf-0g06" width="18" height="12" viewBox="0 0 18 12" fill="none">
+                <rect
+                  data-hf-id="hf-8dlt"
+                  x="0"
+                  y="7.5"
+                  width="3"
+                  height="4.5"
+                  rx="1"
+                  fill="#fff"
+                />
+                <rect data-hf-id="hf-neot" x="5" y="5" width="3" height="7" rx="1" fill="#fff" />
+                <rect
+                  data-hf-id="hf-xbtk"
+                  x="10"
+                  y="2.5"
+                  width="3"
+                  height="9.5"
+                  rx="1"
+                  fill="#fff"
+                />
+                <rect data-hf-id="hf-bygt" x="15" y="0" width="3" height="12" rx="1" fill="#fff" />
+              </svg>
+              
+              <svg data-hf-id="hf-8o46" width="17" height="12" viewBox="0 0 17 12" fill="none">
+                <path
+                  data-hf-id="hf-0u94"
+                  d="M8.5 2.4c2.7 0 5.2 1.03 7.06 2.72a.62.62 0 0 0 .87-.02l.93-.95a.65.65 0 0 0-.02-.93A12.47 12.47 0 0 0 8.5 0C5.28 0 2.34 1.22.66 3.22a.65.65 0 0 0-.02.93l.93.95c.24.24.62.25.87.02A10.4 10.4 0 0 1 8.5 2.4Z"
+                  fill="#fff"
+                />
+                <path
+                  data-hf-id="hf-twd0"
+                  d="M8.5 6.6c1.48 0 2.84.55 3.88 1.45.26.22.64.21.88-.03l.93-.95a.65.65 0 0 0-.03-.94A8.3 8.3 0 0 0 8.5 4.2a8.3 8.3 0 0 0-5.66 1.93.65.65 0 0 0-.03.94l.93.95c.24.24.62.25.88.03A6.14 6.14 0 0 1 8.5 6.6Z"
+                  fill="#fff"
+                />
+                <path
+                  data-hf-id="hf-28nw"
+                  d="M10.86 10.11c.3-.3.27-.8-.08-1.05a3.96 3.96 0 0 0-4.56 0c-.35.25-.38.75-.08 1.05l1.9 1.7c.25.25.67.25.92 0l1.9-1.7Z"
+                  fill="#fff"
+                />
+              </svg>
+              
+              <svg data-hf-id="hf-890e" width="27" height="13" viewBox="0 0 27 13" fill="none">
+                <rect
+                  data-hf-id="hf-402j"
+                  x="0.5"
+                  y="0.5"
+                  width="23"
+                  height="12"
+                  rx="3.8"
+                  stroke="#fff"
+                  stroke-opacity="0.4"
+                />
+                <rect data-hf-id="hf-kowz" x="2" y="2" width="20" height="9" rx="2.4" fill="#fff" />
+                <path
+                  data-hf-id="hf-civj"
+                  d="M25.2 4.3v4.4c1.05-.32 1.8-1.2 1.8-2.2s-.75-1.88-1.8-2.2Z"
+                  fill="#fff"
+                  fill-opacity="0.4"
+                />
+              </svg>
+            </div>
+
+            <div data-hf-id="hf-zh2y" id="sna-lockglyph">
+              <svg data-hf-id="hf-xyi2" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                <rect
+                  data-hf-id="hf-5ez6"
+                  x="3.5"
+                  y="9"
+                  width="14"
+                  height="10.5"
+                  rx="3.4"
+                  fill="rgba(235,240,255,0.92)"
+                />
+                <path
+                  data-hf-id="hf-56ov"
+                  d="M6.2 9V6.8a4.3 4.3 0 0 1 8.6 0V9"
+                  stroke="rgba(235,240,255,0.92)"
+                  stroke-width="2.1"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+
+            <div data-hf-id="hf-sscr" id="sna-date" data-layout-allow-overlap="">
+              Thursday, August 14
+            </div>
+            <div data-hf-id="hf-vfft" id="sna-clockwrap">
+              <div data-hf-id="hf-4x4o" class="clock" data-t="0">9:41</div>
+              <div data-hf-id="hf-eb8w" class="clock" data-t="1">9:42</div>
+              <div data-hf-id="hf-hfp6" class="clock" data-t="2">9:45</div>
+              <div data-hf-id="hf-tj9u" class="clock" data-t="3">9:51</div>
+            </div>
+
+            <div data-hf-id="hf-5dr4" class="cornerbtn" id="sna-btn-torch">
+              <svg data-hf-id="hf-9ila" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  data-hf-id="hf-33g6"
+                  d="M6.5 1.5h7v3.2c0 .9-.5 1.6-1.1 2.3-.5.5-.9 1.1-.9 1.9v8.1a1.5 1.5 0 0 1-1.5 1.5h-.9a1.5 1.5 0 0 1-1.5-1.5V8.9c0-.8-.4-1.4-.9-1.9-.7-.7-1.2-1.4-1.2-2.3V1.5Z"
+                  fill="#fff"
+                />
+                <rect
+                  data-hf-id="hf-5kv1"
+                  x="9.2"
+                  y="9.4"
+                  width="1.6"
+                  height="2.6"
+                  rx="0.8"
+                  fill="rgba(64,66,78,0.9)"
+                />
+              </svg>
+            </div>
+            <div data-hf-id="hf-0h7z" class="cornerbtn" id="sna-btn-camera">
+              <svg data-hf-id="hf-w3ny" width="21" height="17" viewBox="0 0 21 17" fill="none">
+                <path
+                  data-hf-id="hf-go8g"
+                  d="M2.8 3.4h2.9l1-1.6c.3-.5.8-.8 1.4-.8h4.8c.6 0 1.1.3 1.4.8l1 1.6h2.9A1.8 1.8 0 0 1 20 5.2v9a1.8 1.8 0 0 1-1.8 1.8H2.8A1.8 1.8 0 0 1 1 14.2v-9a1.8 1.8 0 0 1 1.8-1.8Z"
+                  fill="#fff"
+                />
+                <circle data-hf-id="hf-z4lk" cx="10.5" cy="9.5" r="3.6" fill="rgba(64,66,78,0.9)" />
+                <circle data-hf-id="hf-t33m" cx="10.5" cy="9.5" r="2.5" fill="#fff" />
+              </svg>
+            </div>
+            <div data-hf-id="hf-l2or" id="sna-homebar"></div>
+          </div>
+
+          <div data-hf-id="hf-h4bv" id="sna-stack"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var variables =
+        window.__hyperframes && typeof window.__hyperframes.getVariables === "function"
+          ? window.__hyperframes.getVariables()
+          : {};
+      function content(id, fallback) {
+        return typeof variables[id] === "string" && variables[id].trim() ? variables[id] : fallback;
+      }
+
+      var CONFIG = {
+        icon: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E",
+        notifs: [
+          {
+            title: content("request1Title", "Sarah Chen"),
+            text: content(
+              "request1Text",
+              "Hey! Any chance you could get the launch video done by Friday?",
+            ),
+          },
+          {
+            title: content("request2Title", "Marcus Webb"),
+            text: content("request2Text", "also need a 30s demo cut for the keynote"),
+          },
+          {
+            title: content("request3Title", "#social"),
+            text: content(
+              "request3Text",
+              "Priya: can we get the launch video resized for TikTok + Reels?",
+            ),
+          },
+          {
+            title: content("request4Title", "Dana Okafor"),
+            text: content("request4Text", "onboarding video needs a v2 with the new UI"),
+          },
+          {
+            title: content("request5Title", "#sales"),
+            text: content("request5Text", "Tom: customer wants a 1-min walkthrough by EOD"),
+          },
+          {
+            title: content("request6Title", "Leila Haddad"),
+            text: content("request6Text", "CEO is asking for a sizzle reel for the board deck"),
+          },
+          {
+            title: content("request7Title", "#events"),
+            text: content("request7Text", "Jordan: offsite recap video??"),
+          },
+          {
+            title: content("request8Title", "Miguel Reyes"),
+            text: content("request8Text", "can you do a Spanish version of the demo too?"),
+          },
+          {
+            title: content("request9Title", "#marketing"),
+            text: content(
+              "request9Text",
+              "Ava: we need 3 ad variants — portrait, square, landscape",
+            ),
+          },
+          {
+            title: content("request10Title", "Raj Patel"),
+            text: content("request10Text", "investor update needs a quick video walkthrough"),
+          },
+          {
+            title: content("request11Title", "Ben Liu"),
+            text: content("request11Text", "one more: Product Hunt launch video"),
+          },
+          {
+            title: content("payoffTitle", "HeyGen"),
+            text: content("payoffText", "Heard you needed some videos?"),
+            icon: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E",
+            iconVariable: "payoffIcon",
+          },
+        ],
+      };
+
+      /* ---------------- beat clock ---------------- */
+      var T = {
+        wake: 0.1,
+        /* 11 Slack arrivals with shrinking gaps, then the HeyGen payoff 0.5s
+           after the last Slack notif (the dramatic comma IS the widened gap) */
+        arrivals: [1.15, 3.75, 4.6, 5.34, 5.98, 6.54, 7.02, 7.44, 7.8, 8.11, 8.38, 8.88],
+        clockSwaps: [4.6, 6.54, 8.11], // 9:42 / 9:45 / 9:51
+        end: 12.0,
+      };
+
+      var PEEK = 8; // pt each depth level peeks below the front card
+      var DEPTH_SCALE = 0.045;
+      var MAX_PEEKS = 2; // depths 1..2 visible, deeper hidden
+      var STACK_TOP = 254; // .screen y of the stack anchor (below the clock)
+      var ENTER_FROM = 874 - STACK_TOP; // iOS roll-in: from the bottom edge, up to the slot
+      var ENTER_DUR = 0.65;
+      var REDEPTH_DUR = 0.5;
+
+      /* ---------------- build cards ---------------- */
+      var stackEl = document.getElementById("sna-stack");
+      function node(tag, cls, text) {
+        var n = document.createElement(tag);
+        n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+      }
+      CONFIG.notifs.forEach(function (n, i) {
+        var card = document.createElement("div");
+        card.className = "ncard";
+        card.id = "sna-n" + i;
+        card.setAttribute("data-layout-allow-overlap", ""); // iOS stack: front card occludes the cards tucked behind it
+        card.setAttribute("data-layout-allow-occlusion", "");
+        var img = document.createElement("img");
+        img.alt = "";
+        img.setAttribute("src", n.icon || CONFIG.icon);
+        if (n.iconVariable) img.setAttribute("data-var-src", n.iconVariable);
+        var row = node("div", "nrow");
+        row.append(node("span", "ntitle", n.title), node("span", "ntime", "now"));
+        var body = node("div", "nbody");
+        body.append(row, node("div", "ntext", n.text));
+        var icon = node("div", "nicon");
+        icon.appendChild(img);
+        card.append(icon, body);
+        stackEl.appendChild(card);
+      });
+      var cards = CONFIG.notifs.map(function (_, i) {
+        return document.getElementById("sna-n" + i);
+      });
+
+      /* Heights are measured inside build(): they must be read under the REAL
+         webfont — fallback-face metrics wrap lines differently and poison the
+         stack math (a 1-line card measuring as 2 lines shifts every peek). */
+      var H = [];
+
+      /* state of card i when card k is the front card.
+         Top-anchored stack below the clock: behind cards keep their TOP at the
+         front card's top (never poking above it) and squash on Y so their bottom
+         edge peeks exactly PEEK*d below the front card's bottom — the exposed
+         strip is blank card material, like iOS. */
+      function stateAt(i, k) {
+        var d = k - i;
+        if (d === 0) return { y: 0, sx: 1, sy: 1, alpha: 1 };
+        return {
+          y: 0,
+          sx: Math.max(0.001, 1 - DEPTH_SCALE * d),
+          sy: (H[k] + PEEK * d) / H[i],
+          alpha: d <= MAX_PEEKS ? 1 : 0,
+        };
+      }
+
+      /* ---------------- initial states ---------------- */
+      var wall = document.getElementById("sna-wall");
+      var chrome = document.getElementById("sna-chrome");
+      var clocks = Array.prototype.slice.call(document.querySelectorAll(".clock"));
+      var chromeBits = [
+        document.getElementById("sna-date"),
+        document.getElementById("sna-clockwrap"),
+        document.getElementById("sna-lockglyph"),
+        document.getElementById("sna-statusbar"),
+        document.getElementById("sna-btn-torch"),
+        document.getElementById("sna-btn-camera"),
+        document.getElementById("sna-homebar"),
+      ];
+
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines["slack-notification-ad"] = tl;
+
+      function build() {
+        tl.clear();
+        /* restore natural layout, then measure with the loaded webfont */
+        gsap.set(cards, { clearProps: "transform,opacity,visibility" });
+        H = cards.map(function (c) {
+          return c.offsetHeight;
+        });
+
+        gsap.set(wall, { autoAlpha: 0, scale: 1, transformOrigin: "50% 42%" });
+        gsap.set(chrome, { scale: 1.045 });
+        gsap.set(chromeBits, { autoAlpha: 0, y: 16 });
+        gsap.set(clocks, { autoAlpha: 0 }); // wake reveals clock 0
+        cards.forEach(function (c, i) {
+          gsap.set(c, { autoAlpha: 0, y: ENTER_FROM, scaleX: 0.97, scaleY: 0.97, zIndex: 10 + i });
+        });
+
+        /* ---------------- timeline ---------------- */
+        /* wake: wallpaper up, chrome cascade (overlapped fades, y-) */
+        tl.to(wall, { autoAlpha: 1, duration: 0.55, ease: "power2.out" }, T.wake);
+        tl.to(chrome, { scale: 1, duration: 0.8, ease: "expo.out" }, T.wake + 0.15);
+        var wakeAt = [0.28, 0.3, 0.4, 0.46, 0.5, 0.5, 0.54];
+        chromeBits.forEach(function (el, i) {
+          tl.to(el, { autoAlpha: 1, y: 0, duration: 0.55, ease: "expo.out" }, T.wake + wakeAt[i]);
+        });
+        tl.set(clocks[0], { autoAlpha: 1 }, T.wake + 0.3);
+
+        /* the film's camera: one slow push on the wallpaper, wake to out point */
+        tl.fromTo(
+          wall,
+          { scale: 1 },
+          { scale: 1.05, duration: T.end - T.wake, ease: "none", immediateRender: false },
+          T.wake,
+        );
+
+        /* clock ticks under the flood (hard swaps, faithful iOS) */
+        T.clockSwaps.forEach(function (t, i) {
+          tl.set(clocks[i], { autoAlpha: 0 }, t);
+          tl.set(clocks[i + 1], { autoAlpha: 1 }, t);
+        });
+
+        /* arrivals: new card springs in at the front; everyone behind re-depths the SAME frame */
+        T.arrivals.forEach(function (t, k) {
+          var card = cards[k];
+          tl.fromTo(
+            card,
+            { y: ENTER_FROM, scaleX: 0.97, scaleY: 0.97, autoAlpha: 0 },
+            {
+              y: 0,
+              scaleX: 1,
+              scaleY: 1,
+              autoAlpha: 1,
+              duration: ENTER_DUR,
+              ease: "expo.out",
+              immediateRender: false,
+            },
+            t,
+          );
+          /* fully lit within the first ~18% of the roll-in */
+          tl.fromTo(
+            card,
+            { autoAlpha: 0 },
+            {
+              autoAlpha: 1,
+              duration: 0.12,
+              ease: "none",
+              immediateRender: false,
+              overwrite: false,
+            },
+            t,
+          );
+
+          for (var i = 0; i < k; i++) {
+            var from = stateAt(i, k - 1);
+            var to = stateAt(i, k);
+            tl.fromTo(
+              cards[i],
+              { y: from.y, scaleX: from.sx, scaleY: from.sy },
+              {
+                y: to.y,
+                scaleX: to.sx,
+                scaleY: to.sy,
+                duration: REDEPTH_DUR,
+                ease: "power3.out",
+                immediateRender: false,
+              },
+              t,
+            );
+            if (from.alpha !== to.alpha) {
+              tl.fromTo(
+                cards[i],
+                { autoAlpha: from.alpha },
+                { autoAlpha: to.alpha, duration: 0.3, ease: "power2.in", immediateRender: false },
+                t,
+              );
+            }
+          }
+        });
+
+        /* pin the out point */
+        tl.set({}, {}, T.end);
+      }
+
+      /* Build once synchronously so the timeline exists at parse time, then
+         rebuild when the fonts report ready — deterministic either way; the
+         renderer only seeks after fonts are loaded. */
+      build();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          build();
+        });
+      }
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 An Electron app that shows the local library's artifacts, with no agent attached: one window with a sidebar, a tab bar
 and the library page (the home tab), and one sandboxed `WebContentsView` per artifact tab showing its Shell, with a
-switcher for the Open Artifacts sites (servers) the daemon knows.
+switcher for the default site among the sites the daemon knows.
 
 - It carries its own Open Artifacts runtime (`resources/runtime`, a copy of the built `skills/open-artifacts`) and starts
   the daemon with its own executable as Node (`ELECTRON_RUN_AS_NODE=1`), detached, so no Node.js has to be installed
@@ -105,28 +105,34 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   empty (`src/folders.ts`); without one the daemon decides (`<homeWorkspace>/<artifactsDir>/<slug>`).
 - **Service status** (the first of the home page's heading tools, `headingTools`): a dot and the state (running,
   reconnecting, stopped, started elsewhere, failed) with how many apps are connected; it opens the service panel.
-- **Servers switcher** (next to the service status; `src/servers.ts`, `renderer/src/ServerSwitcher.tsx`): "This
-  Mac" and each site of the daemon's `remotes` with its name, address, signed-in account and whether it can be
-  reached. Everything is the daemon's (`remotes`, `cloud.settings`); the app keeps no copy, and reads them again every
-  3 s while connected (there is no daemon event), when the panel opens and when a site's page fails, so changes made
-  with `open-artifacts remote …` show within seconds.
-  - **Add**: the address and a name (suggested from the host name; letters, digits, `-` and `_`). Only `https://` is
-    taken as it is; a plain `http://` address is asked about first and then sent as `--insecure-http` would be
-    (`insecureHttp`). The app calls `remotes.add` with `browse: false` and waits with `remotes.add.wait`, showing the
-    site's code, a waiting state, Open the approval page (the system browser) and Cancel (`remotes.add.cancel`).
-  - **Choose**: sets only the default (`cloud.settings {default}`); nothing is published. "This Mac" is a state,
-    not a choice: automatic publishing off (new artifacts stay here), whatever the default is. The button shows it then,
-    and the default server's name once automatic publishing is on. With one site, that site is the default.
-  - **Automatic publishing**: the switch "New artifacts go up to “<name>” automatically" (agents' new artifacts too) beside the button and
-    in the panel is `cloud.settings {publish}`, off by default. The first time a server becomes the default the app
-    asks once (`autoPublishAsked` in the app's settings).
-  - **Remove** (`remotes.remove`, asked first; forcing offered when the site still holds artifacts). **Open server
-    home** opens the site's own page in a tab.
-  - **Presets**: a preset site that is not the default and a preset problem are shown. What the daemon does not say
-    (the preset's publish policy, a preset address the person removed) is not shown.
-  - **Sites' pages**: a published artifact's tab (the daemon's redirect to its site) and a site's home page open in a
-    partition of their own (`persist:open-artifacts-servers`: no preload, no daemon channel, never the token). Only
-    the `remotes` origins are shown at the top level. Other web addresses open in the system browser. When a site's
+- **Site switcher** (next to the service status; `renderer/src/SiteSwitcher.tsx`, its logic `renderer/src/site-switcher.ts`):
+  the button names the default site, where a share goes when no site is chosen ("Only on this computer" when there is
+  none), with the site's icon and a dot when it is signed out or cannot be reached. There is no "current site": the
+  library is always this computer's, and switching is choosing the default site. Everything is the daemon's `GET
+  sites` (the same answer as Settings → Sharing); the page reads it when the panel opens, after each change, when the
+  window comes to the front and every 5 s while the window is on screen, so changes made with `open-artifacts site …`
+  or `open-artifacts remote …` show within seconds.
+  - **Rows**: every site that is on, in the daemon's order: "Only on this computer" (this network) first, then each
+    site with its icon, name, host, a badge (Live collaboration or Snapshots), the account it is signed in as and its
+    state. The default is checked (this network's row when there is none).
+  - **Choose**: a click on a row makes it the default (`sites.default`); on this network's row it clears the default.
+    A site that is not signed in is signed in first (`sites.signin`, the code, a waiting state, Open the approval page
+    and Cancel, as in Settings → Sharing), then made the default. Nothing is shared or published by choosing.
+    Automatic sharing stays in Settings → Sharing.
+  - **Open**: on each site but this network, `window.desktop.sites.open(id)`: the main process reads `sites` again and
+    opens that site's live address in a tab, or else its account page (or its address) in the system browser; this
+    network, a turned-off site and an unknown id are refused. The page names a site by its id, never an address.
+  - **Add a site…** (and File → Add Site…, the page command `add-site`): Settings → Sharing's add dialog
+    (`AddSiteDialog` of the library page): the address, what the site offers, a name, "Make this the default site"
+    (checked when there is no default site), then the approval. The official site's live address offers to sign in to
+    the official site for live instead. **Manage sites…** opens Settings → Sharing.
+  - **Main process**: it reads the daemon's `remotes` and `sites` every 3 s while connected, and at once when the page
+    says it changed them (`window.desktop.sites.changed()`). Adding, signing in, the default site and removing are the
+    daemon's `sites.*` routes, called by the page through `library.settings`.
+  - **Sites' pages**: a published artifact's tab (the daemon's redirect to its site) and a site opened with Open are in a
+    partition of their own (`persist:open-artifacts-servers`: no preload, no daemon channel, never the token). Such
+    tabs may load only the remotes' addresses and the live address of each enabled site (https, or http on this
+    computer) at the top level. Other web addresses open in the system browser. When a site's
     sign-in redirects to an external provider, the browser opens the site's sign-in page with the return path so it
     can use its own session or start a new sign-in. The site tab keeps its sign-in choices. Only a sign-in completed
     in Desktop signs that partition in. Neither browser cookies nor the computer's Link token are imported.
@@ -164,9 +170,10 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   library page's settings view, in the Library tab in place of the library (the tab comes to the front first). The
   page's Artifacts tab and the sidebar's Library row go back to the library; the sections are listed on the left, or as a row of pills when the
   window is narrow. The app's own sections are drawn with the view's rows and switches; the service panel, the
-  servers switcher and the update window stay dialogs over the view. In order:
+  site switcher and the update window stay dialogs over the view. In order:
   - **General**: the look, at once; the language, with "Reopen" when it changed.
-  - **Artifacts**: the folder new ones go to (chosen with the system's dialog), the default server with the switcher,
+  - **Artifacts**: the folder new ones go to (chosen with the system's dialog), the default site (from `sites`, with
+    Manage sites…, which opens Settings → Sharing),
     and "Open agents' artifacts in this app" (the daemon's `desktop.settings {openInDesktop}`, off by default): when
     an agent app that shows no pages itself opens an artifact, the page opens in a tab here instead of the browser
     (the app started with the `open-artifacts://artifact/<id>` link when it is not running; that start has unit tests
@@ -188,7 +195,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   claude.ai (the library page's Import from link, as the tab bar's + menu does; the
   home tab comes to the front first, then the dialog opens with its input taking the keyboard; the page sends `{ url }` to
   `artifacts.import` over IPC as `library:import-link`, the copy goes where the daemon puts new ones, as Import…'s
-  does, and the daemon's `notes` on what a copy left out come back with it, for the dialog to say), Show in Finder `⌥⌘R`,
+  does, and the daemon's `notes` on what a copy left out come back with it, for the dialog to say), Add Site… (the site
+  switcher's add dialog over the window), Show in Finder `⌥⌘R`,
   Move Files To…, Close Tab `⌘W`); Edit (the standard items, sent to the tab in
   front, or to the window's page while a dialog is over it); View (Reload Tab `⌘R`, Toggle Sidebar `⌃⌘S`, Actual
   Size, Zoom In and Out, Enter Full Screen `⌃⌘F`); Window (the standard items, Previous and Next Tab `⇧⌘[` `⇧⌘]`);
@@ -586,7 +594,10 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   the links the app takes (`open-artifacts://artifact/<id>`, and `open-artifact://` of before the rename) and the
   arguments that ask to open, what a package adds to its `Info.plist` (nothing, or the URL type with both schemes with
   `OA_DESKTOP_URL_SCHEME=1`), that no source registers the
-  scheme, the sites' navigation rules and the servers switcher's model against a fake daemon; no Electron.
+  scheme, and the sites' navigation rules against a fake daemon; no Electron.
+- `site-switcher.test.ts` (in `npm test`): the site switcher's logic: the button (the default site, or only this
+  computer; its dot and words), the rows (the sites that are on, in order; the default checked; what a click does; which
+  have Open).
 - `no-node.test.ts`: with no `node` on PATH, Electron as Node starts a detached daemon on a free port and the blank
   Docs, Sheets, Slides and Whiteboard artifacts it creates open with their editors (`test/probe/chain-probe.ts`).
 - `smoke.test.ts`: the app in test mode: a blank doc in a tab, typing reaches the artifact's folder, no Node or
@@ -696,12 +707,13 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   whose outcome is reported, not asserted; what was refused is listed (`OA_DESKTOP_OFFLINE_REPORT=<file>` writes it as
   JSON).
 - `servers.test.ts`: against two real sites (`packages/host`, `test/lib/host.ts`) on loopback ports, data in the
-  profile, approved through the site's own forms (no browser): adding from the switcher (an `http://` address asked
-  first, the code, the wait); Settings naming the default server and opening the switcher; choosing sets only the
-  default; automatic publishing on (the app's and an agent's new
-  artifacts go up and open there) and off; changes made on the command line (default, automatic publishing) shown;
-  a site that stops (the tab shows the editable working copy); a site's home tab in the servers' partition (no
-  preload, no token, no ticket) that closes without asking; removing asked first.
+  profile, approved through the site's own forms (no browser): the switcher's rows (the daemon's sites that are on, in
+  order); adding from its Add a site… (what the site offers, the name, "Make this the default site", the code, the
+  wait); Settings naming the default site; choosing a site in the switcher sets only the default, and "Only on this
+  computer" clears it; automatic publishing on (the app's and an agent's new artifacts go up and open there) and off;
+  changes made on the command line (default, automatic publishing) shown; a site that stops (the tab shows the
+  editable working copy); Open site (`desktop.sites.open`: a tab in the servers' partition with no preload, no token,
+  no ticket, that closes without asking; this network, an unknown id and an address refused); removing asked first.
 - `open-in-app.test.ts`: a fake agent app (harness-kit, no `open` of its own): with "Open agents' artifacts in this
   app" off, its `Artifact open` opens no tab; turned on in Settings, it opens a tab here and the browser is not used
   (`opened_in: "desktop"`); the setting refused from an agent's session.

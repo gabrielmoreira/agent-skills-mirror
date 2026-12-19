@@ -851,6 +851,24 @@ How a catalog entry becomes a resource:
   `settings_machine_status_online` / `_offline`). Choose the resource in
   Kotlin; the chooser is not a format argument.
 
+**A connection that failed blames the network, never a server** (Steve).
+No words say Happy Cloud, a team server or a relay is down, unavailable or
+not answering, for an unreachable host, a timeout or a 5xx alike.
+`connection/NetworkDiagnosis.kt` works out why from the default network
+(`NetworkSnapshot`: none is `Offline`; a captive portal or a network that
+doesn't validate is `CaptivePortal`) and, where the exception was kept, how
+the connection failed (`NetworkFailure.of`: DNS, TLS or refused on a
+validated network is `Blocked`); the rest is `Unknown`. Screens say it
+through `ui/connection/NetworkProblem.kt` (`networkProblem(unknown)` in
+composition, `Context.currentNetworkProblem` outside), whose `unknown` is the
+screen's own words for when nothing tells why, worded about the connection
+too ("Happy couldn't connect…"). A Wi-Fi at its sign-in page offers
+`openNetworkSignIn` where the screen has an action. Links redial when the
+network validates as well as when it returns (`validations`,
+`networkReturns`). Server access states (waitlisted, banned, sign-in ended)
+and a person's own computer being offline are not network problems and keep
+their words.
+
 ## Credentials and upgrades from the React Native build
 
 The app reads and writes the account credentials in **exactly** the entry
@@ -4074,9 +4092,134 @@ Recent over every task the person is in, then projects. On Happy Cloud
 ID; elsewhere (a Happy Agent) by the list's `orderKey`. A Space stays in the
 places card while open (`OpenSpace`), and automata have no home section
 (desktop's sidebar has none either): search finds them (`searchV2`'s
-`automaton`). A held draft task's preview menu ends with Discard draft.
+`automaton`, and the phone's own from `GET /v0/automata`). What was shared
+with the person joins Recent (see "Sharing Spaces and automata"). A held draft task's preview menu ends with Discard draft.
 Words are `strings_pins.xml` (Recent, a message's Pin and Unpin, Draft,
 Discard draft) in every locale. Tests: `AgentFeedTest`, `ConversationReadsTest`.
+Where health says `capabilities.sidebarLayout`, the sidebar layout below
+replaces this order; the old pins stay gone.
+
+### Sidebar layout (spaces, pinned widgets, drag and drop)
+
+Steve's new sidebar (happy-cluster docs/sidebar-layout.md; desktop's
+`sidebar-layout` the reference), behind health's `capabilities.sidebarLayout`
+(`AgentSession.sidebarLayoutAvailable`, kept). Without it home is exactly as
+above. With it, home and the phone's drawer draw the server's layout.
+
+- **Data** (`sidebar/`): `SidebarLayout` parses `GET /v0/sidebar` and
+  applies each `SidebarOp` at once as desktop's `apply` does. The layout is
+  kept with the chosen space under `sidebar-layout`, so it draws offline.
+  `SidebarLayoutStore` reads on every HELLO and on a newer
+  `sidebar.updated`, and never takes an older revision. Writes go in order,
+  one at a time, each with one `mutationId` across its tries. A network
+  failure is tried again until it is taken. A 4xx drops the op, reads
+  again and says so (`failed`). New spaces and widgets carry `local-` ids
+  until the server names them.
+- **Blocks** (`ui/connection/HomeLayoutModel.kt`): the feed's rows become
+  item keys (`nav:activity` is Inbox, else Feed; bots, tasks, channels and
+  DMs are listed, and a subtask folds under its task's block; a shared Space
+  or automaton is `space:` or `automaton:`, its hold adding where it stands
+  to Share…, and opening it is an open). Listed items
+  the space hasn't placed show at the top of Recent. Hidden items show
+  nowhere, and Plugins stays in the places card.
+- **Screen** (`HomeLayout`, `HomeLayoutViews.kt`): the space strip is
+  "Name ⌄" (Rename, Add pinned list, Add pinned icons, Delete space, which
+  never deletes the last space), one dot per space, and + (New space, New
+  bot, channel actions). A horizontal swipe changes space when there is
+  one beside it, so the drawer's own swipe still works. List widgets are
+  cards of rows, icons widgets a grid of 4 tiles, and an empty widget is a
+  hint card whose ✕ removes it.
+- **Pins and removal:** a row's or tile's held menu (and the chat preview's)
+  starts with Pin / Pin as icon, or Unpin, then Remove from sidebar.
+  Removing only hides the item (`entries/remove`), never leaves the task,
+  and shows "Removed from sidebar · Undo" for 5 s. Opening a hidden or
+  unplaced item sends `entries/open`.
+- **Drag:** hold, then move, carries a row or tile, which takes the shape
+  of the section under it. A drop sends `entries/move`, with `afterItem`
+  the nearest item above that the server placed. The dropped order holds
+  until the server's matches it (at most 1.5 s), so nothing jumps.
+- **Fixture:** debug `ui.connection.SidebarFixturesActivity` runs the
+  real store over `SidebarFixtureServer` (in memory, the server's
+  refusals included), with extras `sidebar.space`, `sidebar.empty`,
+  `sidebar.raise` (an item the server adds), `sidebar.offline` and
+  `sidebar.latency`. It logs the server's layout after each write under the
+  tag `sidebar-fixture`. Words are `strings_sidebar_layout.xml`, and the
+  tests are `SidebarLayoutTest`.
+
+### Sharing Spaces and automata
+
+Behind health's `capabilities.shares` (`ConversationFeatures.shares`,
+`AgentSession.sharesAvailable`). `shares/Shares.kt` is the wire and
+`SharesStore`: `GET /v0/shares`, read on every connect, on `sidebar.updated` and
+when home resumes; `GET /v0/automata`, mapped by `agentId`, read on connect
+and on any `automaton.*`. Mobile never reads `GET /v0/sidebar`. Opening a
+shared item (`SharesStore.seen`) clears its New at once, and `POST
+/v0/shares/seen` goes once, with one mutation ID, only when the item was new. The
+viewers stream naming the item clears it on the server too.
+`AgentFeed.derive(shared)` puts an `AgentFeedRow.Shared` in Recent by its `at`
+(on Happy Cloud among the tasks by activity, elsewhere before them). A new
+row is 66 high, with "Shared by <name>" and a New pill; once opened it is a
+plain 48 row (`SharedRowLayoutTest`). Its hold offers Share… (only where the
+entry's `canShare` is true) and Share link (the Android sharesheet,
+`shareLink`). Share… (`ui/shares/ShareDialog`) is a searchable multi-select
+of the server's members, with an optional message, that posts `POST
+/v0/shares`. Each refusal (403, 404, 400, 409, other) has its own words. Share…
+also appears in the Spaces catalog's ⋮ (`Space.canShare`), in the Space
+window's top-end controls (`SpacePresence`), and in an automaton's
+conversation bar (`AutomatonBarActions`). Each place hides it when
+`canShare` is missing. While a Space or automaton is on screen, the viewers
+stream names `{type:"space"}` or `{type:"automaton"}`
+(`ViewerTarget.space`/`automaton`). The Space window shows the same
+`ViewersSlot`. Search finds open and shared Spaces and the automata locally
+(`AgentSearchSources.spaces`/`automata`), drawn and opened as the daemon's
+results are. Words are `strings_shares.xml` in every locale.
+
+### Read receipts
+
+Steve's read receipts v2 (happy-cluster docs/sidebar-folders-mentions-presence.md
+§5), behind health's `capabilities.readReceipts`. They replace v1's "Seen by"
+line, which is gone (no `ReadBoard`, `SeenRow` or `ConversationRow.Seen`; don't
+bring it back). `conversationReads` still says a read carries how far it got,
+which is what moves the reader's receipt.
+
+- **The server computes every state.** `ReceiptBoard` (`conversation/Receipts.kt`)
+  asks `…/receipts?messageIds=` (100 at a time) for the reader's own committed
+  messages on screen (`ConversationTranscript`'s `onOwnShown`), and nothing here
+  compares positions. It asks when followed, for new ones as they show, on a
+  reconnect, `receipts.updated` naming the conversation and `receipts.reset`, and
+  at most every 2 s on `conversation.seen` / `messaging.seen.updated` or when one
+  of the reader's messages leaves the queue for a run (`rememberReceipts`). Events
+  only say when to ask; one left out of an answer reads sent.
+- **Ticks** (`deliveryOf`): sent one check, `agent` two in the meta ink, `people`
+  two in the accent (`MessageDelivery.Read`: the bubble's indicator, white on a
+  filled bubble, `DeliverySpec.readOnMedia` over media). Only on the reader's own
+  messages; receipts off here (`enabled` false) shows one check.
+- **Who read it:** a held own message's Info (`receiptsInfo`, only while
+  `enabled`) opens `ReadBySheet`, asking `…/messages/{id}/reads` each time it
+  opens and again as the state moves: "Read by agent", "Read by Ann · 2:14 PM"
+  (no time where `at` is null), "+N more", "Not read yet".
+- **Switches:** the conversation's Read receipts (`PUT …/receipts`) on the agent
+  page (`ReceiptsCard`) and in a channel's or DM's settings, only where
+  `canChange`, shown at once and put back if refused; the person's Send read
+  receipts (`receipts.send`) in Appearance and Settings' search.
+- **Server** (`ui/connection/ServerSettings.kt`): the owner's settings for the
+  whole server, desktop's Settings › Administration. A row after Appearance,
+  and in Settings' search, only for the server's owner (`permissions.owner`;
+  anyone else's `PATCH /v0/config` is `403`) where the server keeps receipts.
+  Its Read receipts section, in desktop's words: the switch
+  (`receipts.enabled`), Keep read times (`receipts.readTimesDays`: Don't keep,
+  7, 30, 90 days, 1 year) and Read times in conversations up to
+  (`receipts.smallGroupMaxMembers`: 10 to 1,000 members), a value set elsewhere
+  listed after the choices. Read from `GET /v0/config` (`settings` over
+  `operatorSettings` over the default); each change is one key of `PATCH`'s
+  `settings`, shown at once and put back where refused. The session keeps the
+  page's `ServerReceiptsEditor` (on the main thread), so leaving the page
+  never drops a change: reads and changes go one at a time in the order
+  asked, a refusal is followed by a read, and the page re-reads on
+  `config.updated` and reconnects while it shows. iOS places it the same.
+
+Words are in `strings_conversation_social.xml` in every locale. Tests:
+`ReceiptBoardTest`, `ReadReceiptsTest`, `DeliveryMarkTest`, `ServerSettingsTest`.
 
 ### Plugins
 

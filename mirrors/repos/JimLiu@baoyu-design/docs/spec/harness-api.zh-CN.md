@@ -351,16 +351,19 @@ WebSocket 和 stdio 桥用同一套数字回答（`@openartifactsai/protocol` �
 | --- | --- | --- |
 | `GET /api/open-artifacts.folders` | | `{ folders, limits }`：每个文件夹的 `FolderView`，以及上限 `{ depth: 8, folders: 1000, children: 1000, name: 200 }` |
 | `POST /api/open-artifacts.folders.create` | `{ name, parentId?, description?, source?, follow?, artifacts? }`（`parentId` 不写或为 `null`：最上层） | 201 `{ folder }` |
-| `POST /api/open-artifacts.folders.update` | `{ id, name?, pinned?, description?, home?, follow?, etag? }` | `{ folder }`；检查后名称没变就什么都不改 |
+| `POST /api/open-artifacts.folders.update` | `{ id, name?, pinned?, description?, home?, follow?, designSystem?, etag? }` | `{ folder }`；检查后名称没变就什么都不改 |
 | `POST /api/open-artifacts.folders.delete` | `{ id, etag?, contents? }` | `{ moved: { artifacts, folders } }`：上移了多少 |
 | `POST /api/open-artifacts.folders.move` | `{ kind: "artifact" \| "folder", id, to, from?, confirm?, publish? }`（`to`：文件夹 id，或 `null` 表示最上层） | `{ kind, id, folderId, folder? }`：它现在在哪，移动的文件夹则带上它现在的样子 |
 | `GET /api/open-artifacts.folders.suggestions?id=` | | `{ id, suggestions }`：文件夹来源里不在任何文件夹的作品，新的在前，每项 `{ id, title, type, updatedAt, source }` |
 | `POST /api/open-artifacts.folders.suggestions.dismiss` | `{ id, artifacts }` | `{ id, suggestions }`：跳过的不再推荐 |
+| `GET /api/open-artifacts.design-systems.default` | | `{ you }`：本人设为自己默认的设计系统（id，或 `null`） |
+| `POST /api/open-artifacts.design-systems.default` | `{ id, level: "you", on }` | `{ you }`；`on: false` 只在正是这一个时才清掉。带 `X-Open-Artifacts-Agent` 的调用方被拒绝（`403 not_granted`）；不是设计系统的答 `design_system_invalid` |
 
-`FolderView` 是 `{ id, name, parentId, path, createdAt, updatedAt, pinned, etag, shared, can, description?, home, source?, follow, suggested?, shares?, sharedBy?, ended? }`。`parentId` 在最上层时是 `null`。`path` 是它所在的各级文件夹，从上到下，每项 `{ id, name }`。`etag` 是字符串，文件夹每次写入都会变；在 `folders.update` 和 `folders.delete` 里原样作为 `etag` 传回，就能拒绝覆盖你没看到的改动。`can` 列出能对它做什么：`add_artifact`、`add_child`、`delete`、`delete_keeps`、`move`、`rename`，分享打开且有站点接收文件夹时还有 `share`。在这台电脑上：
+`FolderView` 是 `{ id, name, parentId, path, createdAt, updatedAt, pinned, etag, shared, can, description?, home, source?, follow, suggested?, shares?, sharedBy?, ended?, designSystem? }`。`parentId` 在最上层时是 `null`。`path` 是它所在的各级文件夹，从上到下，每项 `{ id, name }`。`etag` 是字符串，文件夹每次写入都会变；在 `folders.update` 和 `folders.delete` 里原样作为 `etag` 传回，就能拒绝覆盖你没看到的改动。`can` 列出能对它做什么：`add_artifact`、`add_child`、`delete`、`delete_keeps`、`move`、`rename`，分享打开且有站点接收文件夹时还有 `share`。在这台电脑上：
 
 - `description` 是最多 2,000 个字符的纯文本（否则 `folder_description_invalid`）；空的就清掉。
 - `home` 是直接放在文件夹里的一个作品，或 `null`（其他的答 `folder_home_invalid`）。
+- `folders.update` 的 `designSystem` 是放在这个文件夹或其上层文件夹里的一个设计系统（id 或 URL），或 `null` 表示不选（其他的答 `design_system_invalid`）。视图里的 `designSystem` 是 `{ id, title, from }`，即文件夹里新的设计和幻灯片要用的那个：它自己选的，否则是上层最近的文件夹选的（`from` 是选它的文件夹）。进了回收站或被移出那个文件夹链的会被跳过。作品是本人自己的默认时，它的视图带 `designDefault: { you: true }`（`design-systems.default`，存在 Open Artifacts 文件夹的 `design-systems.json` 里）。
 - `source` 是 `{ kind: "project", project }`（磁盘上的一个文件夹）或 `{ kind: "session", harness, session }`。它里面不在任何文件夹的作品是 `suggested`（个数；`folders.suggestions` 列出它们）。`folders.create` 带 `source` 而不带 `artifacts` 时，会把来源里还不在任何文件夹的作品放进来；`artifacts`（id 或 URL）放进新文件夹，有一个不存在就什么都不建（`not_found`）。
 - `follow` 是 `suggest`（默认）、`auto`（来源通过 `Artifact` 工具新建、又不在任何文件夹的作品，放进用 `auto` 跟随它来源的最早的文件夹，记一行 `audit:`）或 `off`。带 `X-Open-Artifacts-Agent` 的调用方设 `auto` 会被拒绝（`not_granted`）。
 - 文件夹自己或它上层文件夹的某个分享包含它时，`shared` 为 true。`shares`（按站点）是文件夹自己的分享：`{ id, url, endpoint, sync, auto, allow_copy, updated_at, members, folders?, excluded?, behind?, behindBy?, unsent? }`。`sharedBy` 列出每个站点上它上层最近的分享，`{ site, id, name }`。`ended`（按站点）说明没经这台电脑停止就结束了的分享（`revoked`、`removed`、`gone`）。

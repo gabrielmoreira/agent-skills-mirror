@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-version-change-audit",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "旧版与新版逐项检查",
+      "summary": "对照有日期或版本的同一对象，按固定字段逐项指出实际变化与仍未变化的部分。",
+      "useWhen": "需要真实两版本证据；区别于只改一个变量的受控对照。",
+      "instructions": "真实旧新版、版本时间、共享字段和可核对图片",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Version Change Audit",
+      "summary": "Create an Instagram case study carousel using the version change audit structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the version change audit format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-version-change-audit/page-01-8a1e5d788b7d.webp",
+    "https://static.popost.ai/templates/instagram-version-change-audit/page-02-2f3f47de5114.webp",
+    "https://static.popost.ai/templates/instagram-version-change-audit/page-03-478f8e6ae100.webp",
+    "https://static.popost.ai/templates/instagram-version-change-audit/page-04-50da583c61be.webp"
+  ],
+  "match": {
+    "goals": [
+      "旧版与新版逐项检查",
+      "Version Change Audit",
+      "版本变化",
+      "新旧检查",
+      "version audit",
+      "version change audit",
+      "design era comparison"
+    ],
+    "imageCues": [
+      "同一产品的实物版本核对，旧／新样本同尺度并排，薄竖线、酒红版本标签，规格直接紧接图下",
+      "六张纸不变，一根到两根线是唯一变化，只有一个产品时合并为完整密集比较，不重复三张稀疏示意"
+    ],
+    "exclusions": [
+      "常见错误与替代做法",
+      "Mistakes and Better Alternatives",
+      "只改一个变量的对照",
+      "One-variable Comparison"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/6854ca02d0287847a95ade3a51bcab012a25fafa1004d045984d8a8e807e7065.webp"
+}

@@ -4,8 +4,8 @@ description: Use when integrating the NocoBase 3 Mail plugin into an application
 argument-hint: "[action: inspect|configure|integrate|send|diagnose] [target]"
 allowed-tools: Read, Grep, Glob, Bash
 owner: mail-plugin-team
-version: 1.3.0
-last-reviewed: 2026-11-22
+version: 1.0.0-beta.39
+last-reviewed: 2026-12-18
 risk-level: medium
 ---
 
@@ -71,7 +71,7 @@ When the user says “you decide”, use `provider=auto`, `scope=local`, and `va
 
 # Safety Gate
 
-Do not expose credential values in logs, reports, screenshots, or test output. The default credential vault stores plain JSON in the database; promise encryption only when an application-supplied vault is configured.
+Do not expose credential values in logs, reports, screenshots, or test output. The default credential vault encrypts values with the application's secrets keys (`secrets.keys`, `SECRETS_KEYS`) and stores plain JSON only when no key is configured, logging a warning at startup; promise encryption only when a secrets key or an application-supplied vault is configured.
 
 Participant-index upgrades require a backed-up maintenance window with application writes and Mail synchronization stopped; complete and verify the historical backfill before restarting or exposing filtered results. Bounded batches do not make this an online backfill. Read the [upgrade checklist](references/synchronization-and-diagnostics.md#participant-index-upgrade) before deployment.
 

@@ -53,7 +53,7 @@ Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 721
 
 - `contributing/help/testing/writing-tests.md`
 - `CONTRIBUTING.md`
-- `docs/reference/pull-request-review-flow.md`
+- `contributing/reference/pull-request-review-flow.md`
 - `docs/plugins/sdk-provider-plugins/model-catalogs.md`
 - `docs/plugins/sdk-channel-plugins.md`
 - `contributing/reference/database-schemas/code-change-rules.md`
@@ -61,7 +61,7 @@ Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 721
 - `docs/gateway/doctor/config-migrations.md`
 - `docs/gateway/audit.md`
 - `docs/plugins/codex-harness.md`
-- `docs/reference/RELEASING.md`
+- `contributing/reference/RELEASING.md`
 - `docs/gateway/secrets.md`
 - `docs/auth-credential-semantics.md`
 - `SECURITY.md`
@@ -376,23 +376,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 294 | ✓ | [`apps/macos/Tests/Fixtures/SidebarAttention/README.md`](apps/macos/Tests/Fixtures/SidebarAttention/README.md) |
 | 295 | ✓ | [`apps/shared/OpenClawWatchRTC/README.md`](apps/shared/OpenClawWatchRTC/README.md) |
 | 296 | ✓ | [`apps/swabble/README.md`](apps/swabble/README.md) |
-| 297 | ✓ | [`contributing/help/testing.md`](contributing/help/testing.md) |
-| 298 | ✓ | [`contributing/README.md`](contributing/README.md) |
-| 299 | ✓ | [`contributing/reference/database-schemas/worker-access.md`](contributing/reference/database-schemas/worker-access.md) |
-| 300 | ✓ | [`contributing/reference/test/performance.md`](contributing/reference/test/performance.md) |
-| 301 | ✓ | [`crates/openclaw-iroh-ffi/README.md`](crates/openclaw-iroh-ffi/README.md) |
-| 302 | ✓ | [`crates/openclaw-iroh-node/README.md`](crates/openclaw-iroh-node/README.md) |
-| 303 | ✓ | [`custodian-skills/add-model-provider/SKILL.md`](custodian-skills/add-model-provider/SKILL.md) |
-| 304 | ✓ | [`custodian-skills/cloud-image-bake/SKILL.md`](custodian-skills/cloud-image-bake/SKILL.md) |
-| 305 | ✓ | [`custodian-skills/configure-channel/SKILL.md`](custodian-skills/configure-channel/SKILL.md) |
-| 306 | ✓ | [`custodian-skills/diagnose-gateway/SKILL.md`](custodian-skills/diagnose-gateway/SKILL.md) |
-| 307 | ✓ | [`deploy/lightpanda/README.md`](deploy/lightpanda/README.md) |
-| 308 | ✓ | [`docs/.generated/README.md`](docs/.generated/README.md) |
-| 309 | ✓ | [`docs/.i18n/README.md`](docs/.i18n/README.md) |
-| 310 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 311 | ✓ | [`docs/channels/imessage/media.md`](docs/channels/imessage/media.md) |
-| 312 | ✓ | [`docs/channels/slack/media.md`](docs/channels/slack/media.md) |
-| 313 | ✓ | [`docs/channels/telegram/media.md`](docs/channels/telegram/media.md) |
+| 297 | ✓ | [`contributing/ci/release-validation/full-release-validation.md`](contributing/ci/release-validation/full-release-validation.md) |
+| 298 | ✓ | [`contributing/help/testing.md`](contributing/help/testing.md) |
+| 299 | ✓ | [`contributing/README.md`](contributing/README.md) |
+| 300 | ✓ | [`contributing/reference/database-schemas/worker-access.md`](contributing/reference/database-schemas/worker-access.md) |
+| 301 | ✓ | [`contributing/reference/full-release-validation.md`](contributing/reference/full-release-validation.md) |
+| 302 | ✓ | [`contributing/reference/test/performance.md`](contributing/reference/test/performance.md) |
+| 303 | ✓ | [`crates/openclaw-iroh-ffi/README.md`](crates/openclaw-iroh-ffi/README.md) |
+| 304 | ✓ | [`crates/openclaw-iroh-node/README.md`](crates/openclaw-iroh-node/README.md) |
+| 305 | ✓ | [`custodian-skills/add-model-provider/SKILL.md`](custodian-skills/add-model-provider/SKILL.md) |
+| 306 | ✓ | [`custodian-skills/cloud-image-bake/SKILL.md`](custodian-skills/cloud-image-bake/SKILL.md) |
+| 307 | ✓ | [`custodian-skills/configure-channel/SKILL.md`](custodian-skills/configure-channel/SKILL.md) |
+| 308 | ✓ | [`custodian-skills/diagnose-gateway/SKILL.md`](custodian-skills/diagnose-gateway/SKILL.md) |
+| 309 | ✓ | [`deploy/lightpanda/README.md`](deploy/lightpanda/README.md) |
+| 310 | ✓ | [`docs/.generated/README.md`](docs/.generated/README.md) |
+| 311 | ✓ | [`docs/.i18n/README.md`](docs/.i18n/README.md) |
+| 312 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 313 | ✓ | [`docs/channels/imessage/media.md`](docs/channels/imessage/media.md) |
 | 314 | ✓ | [`docs/cli/skills.md`](docs/cli/skills.md) |
 | 315 | ✓ | [`docs/concepts/features.md`](docs/concepts/features.md) |
 | 316 | ✓ | [`docs/platforms/mac/skills.md`](docs/platforms/mac/skills.md) |
@@ -783,18 +783,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 701 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 702 | → | [`contributing/help/testing/writing-tests.md`](contributing/help/testing/writing-tests.md) |
 | 703 | → | [`contributing/reference/database-schemas/code-change-rules.md`](contributing/reference/database-schemas/code-change-rules.md) |
-| 704 | → | [`docs/auth-credential-semantics.md`](docs/auth-credential-semantics.md) |
-| 705 | → | [`docs/cli/mcp.md`](docs/cli/mcp.md) |
-| 706 | → | [`docs/gateway/audit.md`](docs/gateway/audit.md) |
-| 707 | → | [`docs/gateway/doctor/config-migrations.md`](docs/gateway/doctor/config-migrations.md) |
-| 708 | → | [`docs/gateway/secrets.md`](docs/gateway/secrets.md) |
-| 709 | → | [`docs/install/node.md`](docs/install/node.md) |
-| 710 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
-| 711 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
-| 712 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
-| 713 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
-| 714 | → | [`docs/reference/pull-request-review-flow.md`](docs/reference/pull-request-review-flow.md) |
-| 715 | → | [`docs/reference/RELEASING.md`](docs/reference/RELEASING.md) |
+| 704 | → | [`contributing/reference/pull-request-review-flow.md`](contributing/reference/pull-request-review-flow.md) |
+| 705 | → | [`contributing/reference/RELEASING.md`](contributing/reference/RELEASING.md) |
+| 706 | → | [`docs/auth-credential-semantics.md`](docs/auth-credential-semantics.md) |
+| 707 | → | [`docs/cli/mcp.md`](docs/cli/mcp.md) |
+| 708 | → | [`docs/gateway/audit.md`](docs/gateway/audit.md) |
+| 709 | → | [`docs/gateway/doctor/config-migrations.md`](docs/gateway/doctor/config-migrations.md) |
+| 710 | → | [`docs/gateway/secrets.md`](docs/gateway/secrets.md) |
+| 711 | → | [`docs/install/node.md`](docs/install/node.md) |
+| 712 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
+| 713 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
+| 714 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
+| 715 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
 | 716 | → | [`docs/security/incident-response.md`](docs/security/incident-response.md) |
 | 717 | → | [`docs/tools/plugin.md`](docs/tools/plugin.md) |
 | 718 | → | [`README.md`](README.md) |

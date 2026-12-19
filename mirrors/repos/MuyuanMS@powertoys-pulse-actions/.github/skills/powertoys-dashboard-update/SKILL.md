@@ -70,6 +70,9 @@ architectural early exit. Selection and deadline differ, not review policy.
 Follow [readiness-workflow.md](./references/readiness-workflow.md) for independent
 queues and safe result joins. Assessment scores never gate cloud review or its
 artifact publication. Reuse valid current reviews; do not request again for scores.
+Apply the PR skill's materiality test: bounded implementation details do not
+need new direction approval to score 4. Genuine score-3 cases still require
+the evidenced localized-feedback exception or remain `needs_context`.
 Four green scores are not automatic publication approval.
 Publish assessments through `Test-PrAssessment.ps1` and
 `Publish-ScopedAssessmentData.ps1` to `data/assessments/`, not by rewriting

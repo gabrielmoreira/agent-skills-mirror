@@ -1,0 +1,631 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/notes-typing, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Notes Typing</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      body {
+        background: #101413;
+        font-family:
+          ui-sans-serif,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .hf-ui-demo-canvas {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            ellipse 70% 90% at 26% 30%,
+            rgba(60, 230, 172, 0.07) 0%,
+            rgba(60, 230, 172, 0) 60%
+          ),
+          linear-gradient(160deg, #1a201d 0%, #121614 55%, #0e1210 100%);
+      }
+      .spec-phone {
+        position: absolute;
+        left: 430px;
+        top: 158px;
+        width: 438px;
+        height: 764px;
+        border-radius: 64px;
+        background: #3a3d42;
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.22),
+          0 34px 80px rgba(0, 0, 0, 0.55);
+      }
+      .spec-screen {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        width: 410px;
+        height: 736px;
+        border-radius: 52px;
+        overflow: hidden;
+        background: #000;
+        container-type: size;
+      }
+      .spec-paper {
+        position: absolute;
+        left: 330px;
+        top: 90px;
+        width: 640px;
+        height: 900px;
+        container-type: size;
+        background: #ece1d5;
+        background-image: radial-gradient(
+          circle,
+          rgba(178, 150, 138, 0.18) 1.4px,
+          transparent 1.8px
+        );
+        background-size: 26px 26px;
+        border-radius: 10px;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
+      }
+      .spec-cap {
+        position: absolute;
+        left: 1010px;
+        top: 300px;
+        width: 730px;
+      }
+      .spec-cap .name {
+        font:
+          600 46px/1.1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #3ce6ac;
+        letter-spacing: -0.5px;
+      }
+      .spec-cap .rule {
+        width: 84px;
+        height: 3px;
+        background: #3ce6ac;
+        margin: 26px 0;
+      }
+      .spec-cap .desc {
+        font:
+          400 21px/1.6 ui-sans-serif,
+          -apple-system,
+          sans-serif;
+        color: #b9c2bd;
+        max-width: 620px;
+      }
+      .spec-cap .stats {
+        margin-top: 30px;
+        display: grid;
+        gap: 12px;
+      }
+      .spec-cap .stat {
+        font:
+          500 16px/1.5 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #78827d;
+      }
+      .spec-cap .stat b {
+        color: #e8ece9;
+        font-weight: 600;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        container-type: size;
+        isolation: isolate;
+        background: #fefefe;
+        font-family: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+        pointer-events: none;
+      }
+      .nty-nav {
+        position: absolute;
+        left: 4cqw;
+        top: 3.5cqh;
+        width: 10cqmin;
+        height: 10cqmin;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0.4cqmin 1.4cqmin rgba(0, 0, 0, 0.07);
+      }
+      .nty-nav svg {
+        position: absolute;
+        left: 32%;
+        top: 30%;
+        width: 36%;
+        height: 40%;
+      }
+      .nty-check {
+        position: absolute;
+        right: 4cqw;
+        top: 3.5cqh;
+        width: 10cqmin;
+        height: 10cqmin;
+        border-radius: 50%;
+        background: #fec909;
+      }
+      .nty-check svg {
+        position: absolute;
+        left: 26%;
+        top: 30%;
+        width: 50%;
+        height: 42%;
+      }
+      .nty-body {
+        position: absolute;
+        left: 6cqw;
+        right: 6cqw;
+        top: 16cqh;
+      }
+      .nty-title {
+        font-size: 8.4cqmin;
+        font-weight: 700;
+        letter-spacing: -0.005em;
+        color: #191919;
+        line-height: 1.15;
+        margin: 0 0 3.4cqh;
+      }
+      .nty-line {
+        font-size: 4.9cqmin;
+        color: #191919;
+        line-height: 1.5;
+        margin: 0 0 2.6cqh;
+        white-space: pre-wrap;
+        min-height: 1.5em;
+      }
+      .nty-ch {
+        opacity: 0;
+      }
+      #nty-caret {
+        position: absolute;
+        width: 0.42cqmin;
+        height: 5.2cqmin;
+        background: #ffca00;
+        border-radius: 0.2cqmin;
+        left: 0;
+        top: 0;
+        will-change: transform;
+      }
+      .nty-fmt {
+        position: absolute;
+        left: 4cqw;
+        right: 4cqw;
+        bottom: 4cqh;
+        height: 8.5cqh;
+        background: #fdfdfd;
+        border-radius: 100cqmin;
+        box-shadow: 0 0.4cqmin 1.6cqmin rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+      .nty-fmt .aa {
+        font-size: 4.6cqmin;
+        font-weight: 700;
+        color: #111;
+      }
+      .nty-fmt .aa small {
+        font-size: 0.65em;
+        font-weight: 400;
+      }
+      .nty-fmt svg {
+        width: 5.6cqmin;
+        height: 5.6cqmin;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "The notes-app confession as a mountable scene: a bold title, then body lines typed character by character on the measured human keystroke rhythm, the caret riding every landed character and jumping down at each paragraph. For a bare prompt line use typed-prompt; for an even mechanical reveal use typewriter",
+ "class": "text",
+ "tags": [
+  "motion-primitive",
+  "notes",
+  "typing",
+  "mock-ui",
+  "vertical"
+ ],
+ "seconds": 10,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "title",
+   "type": "text",
+   "default": "Things nobody told me|about video.",
+   "maxLength": 200,
+   "what": "Bold note title. A | breaks the line."
+  },
+  {
+   "name": "lines",
+   "type": "text",
+   "default": "my videos sucked|my tools cost $$$|and re-edits never end.",
+   "maxLength": 200,
+   "what": "Pipe-separated body lines, typed one after another."
+  },
+  {
+   "name": "speed",
+   "type": "number",
+   "default": 1,
+   "min": 0.5,
+   "max": 2,
+   "what": "Typing speed multiplier. 1 is the measured human rhythm."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"title":"Things nobody told me|about video.","lines":"my videos sucked|my tools cost $$$|and re-edits never end.","speed":1};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"type","gain":0.35}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      class="hf-ui-demo-canvas"
+      data-composition-id="notes-typing-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="10"
+    >
+      <section
+        class="clip"
+        data-start="0"
+        data-duration="10"
+        data-track-index="1"
+        style="position: absolute; inset: 0"
+      >
+        <div class="spec-phone">
+          <div class="spec-screen">
+            <div id="root" style="position: relative; width: 100%; height: 100%; overflow: hidden">
+              <div class="nty-nav">
+                <svg viewBox="0 0 40 40">
+                  <path
+                    d="M26 4 L10 20 L26 36"
+                    fill="none"
+                    stroke="#111"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="nty-check">
+                <svg viewBox="0 0 56 46">
+                  <path
+                    d="M6 24 L21 38 L50 6"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div class="nty-body" id="nty-body">
+                <div class="nty-title" id="nty-title" data-layout-allow-overlap>
+                  Things nobody told me<br />about video.
+                </div>
+                <div id="nty-lines"></div>
+                <div id="nty-caret"></div>
+              </div>
+              <div class="nty-fmt">
+                <span class="aa">A<small>a</small></span>
+                <svg viewBox="0 0 64 54">
+                  <circle cx="10" cy="12" r="9" fill="none" stroke="#111" stroke-width="4" />
+                  <path
+                    d="M6 12 l3 3 6 -7"
+                    fill="none"
+                    stroke="#111"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="28"
+                    y1="12"
+                    x2="60"
+                    y2="12"
+                    stroke="#111"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="10" cy="42" r="9" fill="none" stroke="#111" stroke-width="4" />
+                  <line
+                    x1="28"
+                    y1="42"
+                    x2="52"
+                    y2="42"
+                    stroke="#111"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <svg viewBox="0 0 62 62">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="56"
+                    height="56"
+                    rx="8"
+                    fill="none"
+                    stroke="#111"
+                    stroke-width="4"
+                  />
+                  <line x1="3" y1="22" x2="59" y2="22" stroke="#111" stroke-width="4" />
+                  <line x1="22" y1="3" x2="22" y2="59" stroke="#111" stroke-width="4" />
+                </svg>
+                <svg viewBox="0 0 46 70">
+                  <path
+                    d="M33 14 v34 a11 11 0 0 1 -22 0 V16 a8 8 0 0 1 16 0 v30 a4 4 0 0 1 -8 0 V20"
+                    fill="none"
+                    stroke="#111"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <svg viewBox="0 0 62 62">
+                  <circle cx="31" cy="31" r="27" fill="none" stroke="#111" stroke-width="4" />
+                  <path d="M22 40 L36 18 a5 5 0 0 1 8 6 L30 46 l-10 4 z" fill="#111" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="spec-cap">
+          <div class="name">notes-typing</div>
+          <div class="rule"></div>
+          <div class="desc">
+            The notes-app confession: body lines typed on the measured human keystroke rhythm, the
+            caret riding every landed character.
+          </div>
+          <div class="stats">
+            <div class="stat"><b>30-gap table</b> — the measured keystroke rhythm</div>
+            <div class="stat"><b>0.85s</b> — the breath before a new thought</div>
+            <div class="stat"><b>caret</b> — measured at mount, rides every char</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var compositionId = "notes-typing-demo";
+        var vars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        function text(v, fb, mx) {
+          if (typeof v !== "string") return fb;
+          var t = v.trim();
+          if (!t) return fb;
+          return t.length > mx ? t.slice(0, mx) : t;
+        }
+        function clampNumber(v, min, max, fb) {
+          var n = typeof v === "number" ? v : parseFloat(v);
+          if (!isFinite(n)) return fb;
+          return Math.min(max, Math.max(min, n));
+        }
+        var titleEl = document.getElementById("nty-title");
+        titleEl.innerHTML = "";
+        text(vars.title, "Things nobody told me|about video.", 60)
+          .split("|")
+          .forEach(function (line, i) {
+            if (i > 0) titleEl.appendChild(document.createElement("br"));
+            titleEl.appendChild(document.createTextNode(line));
+          });
+        var lines = text(
+          vars.lines,
+          "my videos sucked|my tools cost $$$|and re-edits never end.",
+          240,
+        )
+          .split("|")
+          .map(function (l) {
+            return l.trim();
+          })
+          .filter(Boolean)
+          .slice(0, 6);
+        if (lines.length === 0) lines = ["my videos sucked"];
+        var speed = clampNumber(vars.speed, 0.5, 2, 1);
+
+        var linesEl = document.getElementById("nty-lines");
+        var chars = [];
+        lines.forEach(function (line, li) {
+          var p = document.createElement("div");
+          p.className = "nty-line";
+          p.setAttribute("data-layout-allow-overlap", "");
+          p.setAttribute("data-layout-allow-occlusion", "");
+          line.split("").forEach(function (ch) {
+            var s = document.createElement("span");
+            s.className = "nty-ch";
+            s.textContent = ch;
+            p.appendChild(s);
+            chars.push({ el: s, line: li });
+          });
+          linesEl.appendChild(p);
+        });
+
+        /* the measured human keystroke rhythm, cycled */
+        var KEY_GAPS = [
+          0.1, 0.033, 0.2, 0.133, 0.2, 0.033, 0.067, 0.033, 0.1, 0.067, 0.033, 0.067, 0.067, 0.067,
+          0.133, 0.067, 0.033, 0.067, 0.1, 0.1, 0.067, 0.133, 0.1, 0.033, 0.1, 0.033, 0.167, 0.033,
+          0.1, 0.1,
+        ];
+        var LINE_PAUSE = 0.85; /* the measured breath before a new thought */
+
+        var caret = document.getElementById("nty-caret");
+        var body = document.getElementById("nty-body");
+        var tl = gsap.timeline({ paused: true });
+        function build() {
+          tl.clear();
+          var bodyRect = body.getBoundingClientRect();
+          var scale = bodyRect.width / body.offsetWidth || 1;
+          gsap.set(caret, { autoAlpha: 0 });
+          var t = 0.5;
+          var lastLine = -1;
+          chars.forEach(function (c, i) {
+            if (c.line !== lastLine) {
+              if (lastLine >= 0) t += LINE_PAUSE / speed;
+              lastLine = c.line;
+            }
+            var r = c.el.getBoundingClientRect();
+            var x = (r.right - bodyRect.left) / scale;
+            var y = (r.top - bodyRect.top) / scale;
+            tl.set(c.el, { opacity: 1 }, t);
+            tl.set(caret, { x: x + 2, y: y, autoAlpha: 1 }, t);
+            t += KEY_GAPS[i % KEY_GAPS.length] / speed;
+          });
+          /* settle blink, then rest */
+          for (var b = 0; b < 4; b += 1) {
+            tl.set(caret, { autoAlpha: b % 2 === 0 ? 0 : 1 }, t + 0.4 + b * 0.5333);
+          }
+          tl.set({}, {}, 10);
+          tl.seek(0);
+        }
+        build();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            build();
+            tl.pause(0);
+          });
+        }
+        window.__timelines = window.__timelines || {};
+        window.__timelines[compositionId] = tl;
+      })();
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Dev environment values (§13.1, §13.8). Non-secret only — secrets via external-secrets (§13.5).
+replicaCount: 1
+image:
+  repository: ghcr.io/example/service-a
+  tag: "v1.0.0-dev"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+autoscaling:
+  enabled: false
+env:
+  ASPNETCORE_ENVIRONMENT: "Development"
+  Authentication__Authority: "https://identity.dev.example.com/"
+  Authentication__Audience: "service-a"
+existingSecret: "service-a-secrets"

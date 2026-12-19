@@ -253,7 +253,8 @@ From the page's Export menu (`Artifact {action: "open", url, panel: "export"}`) 
 page, JSON with every source's call or a static HTML copy, or prints; from Sources they download a source's rows as
 CSV (`reference/sharing.md`, Exports).
 
-Every change to the dashboard is kept as a version. Asked to undo or go back, to archive a dashboard or to keep it
+Every change to the dashboard is kept as a version: `Artifact {action: "history", url}` lists them, here or on a site,
+and `read` with `at: <n>` gives a file as one left it. Asked to undo or go back, to archive a dashboard or to keep it
 in git: `reference/cli.md`.
 
 ## The references

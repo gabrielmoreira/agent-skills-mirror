@@ -555,7 +555,8 @@ has a role on that folder, else `null`.
 - **Plugins.** The guards `folder.share` and `folder.move` (`via` is `site` or `link`, also `mcp` for a default move) and `folder.publish` (a linked
   computer's `link.folders`) ([Plugins](../../docs/plugins.md#guarded-actions)). A folder's sharing sends no
   `share.changed` or `share.invited` event; the audit log has `folder.create`, `folder.rename`, `folder.update`,
-  `folder.default`, `folder.delete`, `folder.share`, `folder.join`, `folder.move`, `link.folders` and `link.folders.stop`.
+  `folder.default`, `folder.design_system`, `folder.delete`, `folder.share`, `folder.join`, `folder.move`, `link.folders`
+  and `link.folders.stop`, and `design_system.default` (a person's or the site's default design system).
 - Cloudflare registers the same routes (`packages/host-cloudflare`).
 
 ## Getting artifacts onto the host

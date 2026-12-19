@@ -1,0 +1,781 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/agent-cursor, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (agent-cursor.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "agent_name", "type": "string", "role": "content", "label": "Agent name", "default": "Agent" },
+    { "id": "steps", "type": "string", "role": "content", "label": "Status steps", "description": "Comma-separated: a reading line, one line per target, then a done line.", "default": "Reading the page,Opening Settings,Turning on backups,Done" },
+    { "id": "targets", "type": "string", "role": "layout", "label": "Click targets", "description": "Semicolon-separated x,y points in percent of the frame.", "default": "25,47;76,30" },
+    { "id": "accent", "type": "color", "role": "style", "label": "Accent", "default": "#0a84ff" }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Agent Cursor, Demo</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #111318;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .window {
+        position: absolute;
+        left: 360px;
+        top: 170px;
+        width: 1200px;
+        height: 740px;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
+      }
+      .side {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 280px;
+        background: #f5f6fa;
+        border-right: 1px solid #e6e8ef;
+      }
+      .brand {
+        position: absolute;
+        left: 28px;
+        top: 36px;
+        font-size: 22px;
+        font-weight: 750;
+        color: #151827;
+      }
+      .nav {
+        position: absolute;
+        left: 16px;
+        width: 248px;
+        height: 52px;
+        line-height: 52px;
+        padding-left: 18px;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        color: #5b6173;
+      }
+      .nav-sel {
+        position: absolute;
+        left: 16px;
+        width: 248px;
+        height: 52px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(21, 24, 39, 0.08);
+      }
+      .view {
+        position: absolute;
+        left: 280px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        padding: 40px 48px;
+      }
+      .view h2 {
+        margin: 0 0 28px;
+        font-size: 34px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        color: #151827;
+      }
+      .row {
+        position: relative;
+        height: 88px;
+        border-bottom: 1px solid #eceef4;
+      }
+      .row-title {
+        position: absolute;
+        left: 0;
+        top: 18px;
+        font-size: 21px;
+        font-weight: 650;
+        color: #151827;
+      }
+      .row-sub {
+        position: absolute;
+        left: 0;
+        top: 50px;
+        font-size: 17px;
+        color: #7a8094;
+      }
+      .toggle {
+        position: absolute;
+        right: 12px;
+        top: 28px;
+        width: 60px;
+        height: 34px;
+        border-radius: 999px;
+        background: #d6d9e3;
+      }
+      .toggle.on {
+        background: #0a84ff;
+      }
+      .knob {
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      }
+      .toggle.on .knob {
+        transform: translateX(26px);
+      }
+      .pill {
+        position: absolute;
+        right: 12px;
+        top: 26px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 650;
+        color: #5b6173;
+        background: #eef0f5;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "An AI agent operating a UI: a cursor with an accent name label that types out each step, clicks each target with a small ring, and ends on a check.",
+ "class": "cursor",
+ "tags": [
+  "cursor",
+  "motion-primitive",
+  "agent",
+  "ai",
+  "status",
+  "click"
+ ],
+ "seconds": 4.8,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "agent_name",
+   "type": "text",
+   "default": "Agent",
+   "maxLength": 200,
+   "what": "Agent name"
+  },
+  {
+   "name": "steps",
+   "type": "text",
+   "default": "Reading the page,Opening Settings,Turning on backups,Done",
+   "maxLength": 200,
+   "what": "Comma-separated: a reading line, one line per target, then a done line."
+  },
+  {
+   "name": "targets",
+   "type": "text",
+   "default": "25,47;76,30",
+   "maxLength": 200,
+   "what": "Semicolon-separated x,y points in percent of the frame."
+  },
+  {
+   "name": "accent",
+   "type": "colour",
+   "default": "#0a84ff",
+   "what": "Accent"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"agent_name":"Agent","steps":"Reading the page,Opening Settings,Turning on backups,Done","targets":"24.8,47.6;76.1,30.2","accent":"#0a84ff"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":2.067,"cue":"tick","gain":0.3}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="agent-cursor-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4.8"
+    >
+      <div class="window clip" id="window" data-start="0" data-duration="4.8" data-track-index="0">
+        <div class="side">
+          <div class="brand">Workspace</div>
+          <div class="nav-sel" id="nav-sel" style="top: 184px"></div>
+          <div class="nav" style="top: 120px">Home</div>
+          <div class="nav" id="nav-projects" style="top: 184px; color: #151827">Projects</div>
+          <div class="nav" style="top: 248px">Team</div>
+          <div class="nav" id="nav-settings" style="top: 312px">Settings</div>
+        </div>
+
+        <div class="view" id="projects">
+          <h2>Projects</h2>
+          <div class="row">
+            <div class="row-title">Spring campaign</div>
+            <div class="row-sub">Edited 2 hours ago by Priya</div>
+            <div class="pill">In review</div>
+          </div>
+          <div class="row">
+            <div class="row-title">Onboarding emails</div>
+            <div class="row-sub">Edited yesterday by Marco</div>
+            <div class="pill">Draft</div>
+          </div>
+          <div class="row">
+            <div class="row-title">Pricing page refresh</div>
+            <div class="row-sub">Edited Monday by Lena</div>
+            <div class="pill">Shipped</div>
+          </div>
+        </div>
+
+        <div class="view" id="settings" style="opacity: 0">
+          <h2>Settings</h2>
+          <div class="row">
+            <div class="row-title">Automatic backups</div>
+            <div class="row-sub" id="backup-sub">Off. Your workspace is not backed up.</div>
+            <div class="toggle" id="backup-toggle"><div class="knob" id="backup-knob"></div></div>
+          </div>
+          <div class="row">
+            <div class="row-title">Version history</div>
+            <div class="row-sub">Keep every change for 30 days</div>
+            <div class="toggle on"><div class="knob"></div></div>
+          </div>
+          <div class="row">
+            <div class="row-title">Export workspace</div>
+            <div class="row-sub">Download everything as a zip</div>
+            <div class="pill">Export</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="clip"
+        id="agent-cursor"
+        data-composition-id="agent-cursor"
+       
+        data-variable-values='{"agent_name":"Agent","steps":"Reading the page,Opening Settings,Turning on backups,Done","targets":"24.8,47.6;76.1,30.2","accent":"#0a84ff"}'
+        data-start="0"
+        data-duration="4.8"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; width: 1920px; height: 1080px"
+       data-popost-variables="--agent-name: Agent; --steps: Reading the page,Opening Settings,Turning on backups,Done; --accent: #0a84ff;" data-popost-host>
+      <style>
+        #root--m1 {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          isolation: isolate;
+          pointer-events: none;
+          container-type: size;
+          font-family: var(--font-body, Inter, system-ui, sans-serif);
+          --ag-accent: #0a84ff;
+        }
+        .ag-actor {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 0;
+          height: 0;
+        }
+        .ag-arrow {
+          position: absolute;
+          overflow: visible;
+          transform-origin: 20.833% 12.5%;
+          filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+        }
+        .ag-arrow path {
+          fill: #ffffff;
+          stroke: #141414;
+          stroke-width: 1.4;
+          stroke-linejoin: round;
+        }
+        .ag-ring {
+          position: absolute;
+          left: 0;
+          top: 0;
+          box-sizing: border-box;
+          border-radius: 50%;
+          border: 1.5px solid var(--ag-accent);
+          opacity: 0;
+        }
+        .ag-tag {
+          position: absolute;
+          left: 0;
+          top: 0;
+          display: flex;
+          align-items: center;
+          gap: 0.5cqw;
+          padding: 0.45cqw 0.75cqw 0.45cqw 0.6cqw;
+          border-radius: 0.3cqw;
+          background: var(--ag-accent);
+          box-shadow: 0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.22);
+          font-size: 1.15cqw;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+        .ag-mark {
+          position: relative;
+          width: 1cqw;
+          height: 1cqw;
+          flex: none;
+        }
+        .ag-dot,
+        .ag-check {
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: #fff;
+        }
+        .ag-check {
+          opacity: 0;
+        }
+        .ag-check svg {
+          position: absolute;
+          inset: 18%;
+          fill: none;
+          stroke: var(--ag-accent);
+          stroke-width: 3.2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .ag-name {
+          font-weight: 700;
+          color: #fff;
+        }
+        .ag-sep {
+          color: rgba(255, 255, 255, 0.6);
+        }
+        .ag-status {
+          font-weight: 500;
+          color: #fff;
+        }
+      </style>
+
+      <div id="root--m1" data-composition-id="agent-cursor" data-duration="4.8" style="width: 100%; height: 100%;">
+        <div class="ag-tag" id="ag-tag">
+          <span class="ag-mark">
+            <span class="ag-dot" id="ag-dot"></span>
+            <span class="ag-check" id="ag-check">
+              <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </span>
+          </span>
+          <span class="ag-name" id="ag-name"></span>
+          <span class="ag-sep">·</span>
+          <span class="ag-status" id="ag-status"></span>
+        </div>
+        <div class="ag-ring" id="ag-ring"></div>
+        <div class="ag-actor" id="ag-actor">
+          <svg class="ag-arrow" id="ag-arrow" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" />
+          </svg>
+        </div>
+      </div>
+
+      <script>window.__popostMount(document.currentScript);(function () {
+        (function () {
+          "use strict";
+
+          var html = document.documentElement;
+          var root = document.getElementById("root--m1");
+          var actor = document.getElementById("ag-actor");
+          var arrow = document.getElementById("ag-arrow");
+          var ring = document.getElementById("ag-ring");
+          var tag = document.getElementById("ag-tag");
+          var statusEl = document.getElementById("ag-status");
+          var dot = document.getElementById("ag-dot");
+          var check = document.getElementById("ag-check");
+
+          var DEFAULTS = {};
+          try {
+            JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(
+              function (variable) {
+                DEFAULTS[variable.id] = variable.default;
+              },
+            );
+          } catch (error) {
+            /* malformed declaration falls back to the inline defaults below */
+          }
+          var scopedVariables = {};
+          try {
+            if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+              scopedVariables = window.__hyperframes.getVariables() || {};
+            }
+          } catch (error) {
+            /* no scoped variables API in this context */
+          }
+          var vars = Object.assign({}, DEFAULTS, window.__hfVariables || {}, scopedVariables);
+
+          // Hardcoded: the compositor rewrites the wrapper's attributes on mount.
+          var compositionId = "agent-cursor";
+          var duration = Math.max(
+            0.001,
+            parseFloat(
+              root.dataset.duration || html.getAttribute("data-composition-duration") || "4.8",
+            ),
+          );
+          var W = root.clientWidth || 1920;
+          var H = root.clientHeight || 1080;
+          var ARROW = 64 * (W / 1920);
+          arrow.style.width = arrow.style.height = ARROW + "px";
+          arrow.style.left = (-5 / 24) * ARROW + "px";
+          arrow.style.top = (-3 / 24) * ARROW + "px";
+          var accent = /^#[0-9a-f]{3,8}$/i.test(String(vars.accent)) ? vars.accent : "#0a84ff";
+          root.style.setProperty("--ag-accent", accent);
+          document.getElementById("ag-name").textContent = String(vars.agent_name || "Agent");
+
+          var steps = String(vars.steps || "")
+            .split(",")
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(Boolean);
+          var targets = String(vars.targets || "")
+            .split(";")
+            .map(function (pair) {
+              var xy = pair.split(",").map(Number);
+              return { x: (xy[0] / 100) * W, y: (xy[1] / 100) * H };
+            })
+            .filter(function (p) {
+              return isFinite(p.x) && isFinite(p.y);
+            });
+          if (!targets.length) targets = [{ x: 0.5 * W, y: 0.5 * H }];
+          if (!steps.length) steps = ["Working"];
+          function stepText(i) {
+            return steps[Math.min(i, steps.length - 1)];
+          }
+
+          // Beats at the default duration; a shorter composition compresses them evenly.
+          var BEAT = 1.35;
+          var needed = 0.95 + targets.length * BEAT + 0.65 + 0.5;
+          var k = Math.min(1, duration / needed);
+          var T_ENTER = 0.55 * k;
+          var T_READ_END = 0.95 * k;
+          var beats = targets.map(function (p, i) {
+            var type = T_READ_END + i * BEAT * k;
+            var move = type + 0.35 * k;
+            return { type: type, move: move, land: move + 0.5 * k, click: move + 0.7 * k, to: p };
+          });
+          var T_DONE = T_READ_END + targets.length * BEAT * k;
+          var T_EXIT = Math.max(T_DONE + 0.4 * k, duration - 0.5 * k);
+
+          var first = targets[0];
+          var READ_A = { x: (0.5 * W + first.x) / 2 - 0.03 * W, y: (0.5 * H + first.y) / 2 };
+          var READ_B = { x: READ_A.x + 0.06 * W, y: READ_A.y + 0.01 * H };
+          var START = { x: 1.08 * W, y: 1.15 * H };
+          var END = { x: 1.1 * W, y: 1.2 * H };
+
+          function clamp01(u) {
+            return u < 0 ? 0 : u > 1 ? 1 : u;
+          }
+          var enter = gsap.parseEase("power3.out");
+          var reading = gsap.parseEase("sine.inOut");
+          var swap = gsap.parseEase("power2.inOut");
+          var fade = gsap.parseEase("power2.out");
+          var leave = gsap.parseEase("power2.in");
+          var pop = gsap.parseEase("back.out(2.4)");
+          function lerp(a, b, u) {
+            return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+          }
+          function bent(a, b, u) {
+            var p = lerp(a, b, u);
+            var lift = Math.sin(Math.PI * u) * 0.12;
+            return { x: p.x - (b.y - a.y) * lift, y: p.y + (b.x - a.x) * lift };
+          }
+
+          function positionAt(t) {
+            if (t <= T_ENTER) return lerp(START, READ_A, enter(clamp01(t / T_ENTER)));
+            if (t <= T_READ_END)
+              return lerp(READ_A, READ_B, reading(clamp01((t - T_ENTER) / (T_READ_END - T_ENTER))));
+            var from = READ_B;
+            for (var i = 0; i < beats.length; i++) {
+              var b = beats[i];
+              if (t <= b.move) return from;
+              if (t <= b.land) return bent(from, b.to, enter((t - b.move) / (b.land - b.move)));
+              from = b.to;
+            }
+            if (t <= T_EXIT) return from;
+            return lerp(from, END, leave(clamp01((t - T_EXIT) / (duration - T_EXIT))));
+          }
+
+          // 1 when the tag belongs left of the tip, judged at the pose the tip is heading to.
+          function leftAt(t) {
+            var at = Math.min(Math.max(t, T_ENTER), T_EXIT);
+            beats.forEach(function (b) {
+              if (at > b.move && at < b.land) at = b.land;
+            });
+            return positionAt(at).x > 0.6 * W ? 1 : 0;
+          }
+          // Averaging the side over the last 0.3 s turns each flip into a seek-safe slide.
+          function flipAt(t) {
+            var n = 0;
+            for (var i = 0; i < 30; i++) n += leftAt(t - i * 0.01 * k);
+            return swap(n / 30);
+          }
+
+          function statusAt(t) {
+            var index = 0;
+            var since = t;
+            beats.forEach(function (b, i) {
+              if (t >= b.type) {
+                index = i + 1;
+                since = t - b.type;
+              }
+            });
+            if (t >= T_DONE) {
+              index = beats.length + 1;
+              since = t - T_DONE;
+            }
+            var text = stepText(index);
+            var typeDur = Math.min(0.3, text.length * 0.022) * k;
+            var shown = Math.floor(clamp01(since / typeDur) * text.length);
+            return text.slice(0, Math.max(index === 0 ? 0 : 1, shown));
+          }
+
+          function press(t) {
+            var depth = 0;
+            beats.forEach(function (b) {
+              var d = t - b.click;
+              if (d >= 0 && d < 0.08 * k) depth = d / (0.08 * k);
+              else if (d >= 0.08 * k && d < 0.26 * k) depth = 1 - (d - 0.08 * k) / (0.18 * k);
+            });
+            return 1 - 0.1 * depth;
+          }
+
+          function renderRing(t) {
+            var opacity = 0;
+            beats.forEach(function (b) {
+              var u = (t - b.click) / (0.28 * k);
+              if (u < 0 || u >= 1) return;
+              var e = fade(u);
+              var r = ((0.6 + 1.8 * e) * W) / 100;
+              opacity = 1 - e;
+              ring.style.width = ring.style.height = (2 * r).toFixed(2) + "px";
+              ring.style.transform =
+                "translate(" + (b.to.x - r).toFixed(2) + "px," + (b.to.y - r).toFixed(2) + "px)";
+            });
+            ring.style.opacity = opacity.toFixed(3);
+          }
+
+          function render(t) {
+            var p = positionAt(t);
+            var gone = t >= duration;
+            actor.style.transform = "translate(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px)";
+            arrow.style.transform = "scale(" + press(t).toFixed(3) + ")";
+            renderRing(t);
+
+            statusEl.textContent = statusAt(t);
+            // Slide between below-right of the tip and left of it, kept inside the frame.
+            var flip = flipAt(t);
+            var w = tag.offsetWidth;
+            var h = tag.offsetHeight;
+            var m = 0.01 * W;
+            var x = p.x + (1 - flip) * 0.016 * W - flip * (0.005 * W + w);
+            var y = p.y + (0.021 - 0.013 * flip) * W;
+            x = Math.min(Math.max(x, m), W - m - w);
+            y = Math.min(Math.max(y, m), H - m - h);
+            var scale = 0.9 + 0.1 * enter(clamp01((t - 0.15 * k) / (0.35 * k)));
+            tag.style.transformOrigin = (flip * 100).toFixed(1) + "% 0";
+            tag.style.transform =
+              "translate(" +
+              x.toFixed(2) +
+              "px," +
+              y.toFixed(2) +
+              "px) scale(" +
+              scale.toFixed(3) +
+              ")";
+            var leaving = clamp01((t - T_EXIT) / (0.25 * k));
+            var shown = clamp01((t - 0.15 * k) / (0.2 * k)) * (1 - leaving);
+            tag.style.opacity = gone ? "0" : shown.toFixed(3);
+
+            var done = clamp01((t - T_DONE) / (0.3 * k));
+            check.style.opacity = done.toFixed(3);
+            check.style.transform = "scale(" + (0.5 + 0.5 * pop(done)).toFixed(3) + ")";
+            dot.style.opacity = (1 - done).toFixed(3);
+            // The live dot breathes on a 1.2 s period until the check replaces it.
+            dot.style.transform =
+              "scale(" + (0.875 + 0.125 * Math.cos((2 * Math.PI * t) / 1.2)).toFixed(3) + ")";
+            actor.style.opacity = gone ? "0" : "1";
+          }
+
+          var clock = { t: 0 };
+          var tl = gsap.timeline({ paused: true });
+          tl.to(
+            clock,
+            {
+              t: duration,
+              duration: duration,
+              ease: "none",
+              onUpdate: function () {
+                render(clock.t);
+              },
+            },
+            0,
+          );
+          render(0);
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines[compositionId] = tl;
+        })();
+      })();</script>
+    </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // First click (2.0s): Settings opens.
+      tl.to("#nav-sel", { y: 128, duration: 0.3, ease: "power3.out" }, 2.04);
+      tl.to("#projects", { opacity: 0, x: -12, duration: 0.18, ease: "power2.in" }, 2.04);
+      tl.to("#nav-projects", { color: "#5b6173", duration: 0.2 }, 2.04);
+      tl.to("#nav-settings", { color: "#151827", duration: 0.2 }, 2.04);
+      tl.fromTo(
+        "#settings",
+        { opacity: 0, x: 16 },
+        { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" },
+        2.16,
+      );
+
+      // Second click (3.35s): backups turn on.
+      tl.to("#backup-toggle", { backgroundColor: "#0a84ff", duration: 0.2 }, 3.39);
+      tl.to("#backup-knob", { x: 26, duration: 0.26, ease: "back.out(1.8)" }, 3.39);
+      tl.set("#backup-sub", { textContent: "On. Next backup tonight at 2:00." }, 3.46);
+
+      window.__timelines["agent-cursor-demo"] = tl;
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

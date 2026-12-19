@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-timed-action-plan",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "限期行动与挑战计划",
+      "summary": "用清楚期限组织动作，先总览日历，再按日期或阶段给任务。",
+      "useWhen": "日期推动递进；区别于按可用容量分配的一般周计划。",
+      "instructions": "目标、期限、阶段动作、所需材料与完成条件",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Timed Action Plan",
+      "summary": "Create an Instagram how-to carousel using the timed action plan structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the timed action plan format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-01-9b1bab132468.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-02-4237c3cab202.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-03-dc51ae08370f.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-04-d07bf4c0adce.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-05-858e05dbc862.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-06-aa846de190c9.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-07-719b10094fee.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-08-2c364175fef7.webp",
+    "https://static.popost.ai/templates/instagram-timed-action-plan/page-09-4392fd8c63ee.webp"
+  ],
+  "match": {
+    "goals": [
+      "限期行动与挑战计划",
+      "Timed Action Plan",
+      "挑战计划",
+      "限期行动",
+      "timed challenge",
+      "timed action plan",
+      "monthly creative challenge",
+      "daily prompt calendar"
+    ],
+    "imageCues": [
+      "摄影红色钩子封面后接七日总览，再按三阶段展示蓝色日期标记、红色大标题、具体动作与活字输出样例",
+      "结尾用红色结果清单总结交付物",
+      "保留计划性质，不能把示意输出说成真实活动成果"
+    ],
+    "exclusions": [
+      "日期安排速查表",
+      "Calendar Cheat Sheet",
+      "从入门到进阶路线",
+      "Learning Path",
+      "大目标拆成可核对指标",
+      "Goal-to-benchmarks Guide"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/617e05dafda04206219dea8fc93656ae8925c7b44f3ea8c30766ede8e3466846.webp"
+}

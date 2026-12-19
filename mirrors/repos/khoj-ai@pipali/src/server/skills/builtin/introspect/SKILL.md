@@ -12,7 +12,7 @@ You run as a desktop app. Pipali code is open-source at https://github.com/khoj-
 ## Query Live State
 Query your own API to answer questions about your current setup and manage state. Use `shell_command` with your bundled `bun` or `uv` runtimes or equivalent tools. Use `execution_mode: "direct"` if you hit sandbox restrictions.
 
-See `references/api.md` for API endpoints to manage mcp servers, automations/routines, skills, chats, user preferences, sandbox settings etc.
+`GET /api/openapi.json` lists every endpoint, generated from the running server, to manage mcp servers, automations/routines, skills, chats, memory, user preferences, sandbox settings etc. See `references/api.md` for how to use it and for behavior its schemas do not show, like routine schedules and changes the user must approve.
 
 ### Common Introspection Patterns
 The bun server is usually at: `http://127.0.0.1:6464`. If not, find your bun server url first.
@@ -57,7 +57,7 @@ Exact UI labels are in `src/client/i18n/locales/en.json`.
 - Main body has chat history as rows of user message, trajectory dropdown, your message
 - Message input is at the bottom with file attachment, llm model switcher
 - Each tool step streams in real-time via WebSocket as you work
-- Trajectory dropdown can be toggled between collapsed, outline and expanded views to vary thoughts, tool call, tool result details
+- Trajectory dropdown toggles between collapsed and outline views. Collapsed previews your latest step while you work; outline lists every step's title. Clicking a step in either expands it to show its tool result or full reasoning
 - User confirmations are automatically triggered for unsafe operations. They appear inline when conversation open and as toasts when on other pages
 
 ### Settings Page

@@ -2,7 +2,7 @@
 
 [English](page.md) · [所有 Artifact 类型](../artifact-types.zh-CN.md)
 
-**Page** 是一张自由的 HTML 页面：Agent 自己写的一份完整文档，存成 Artifact 文件夹里的 `index.html`，它要加载的文件放在旁边。打开后是一张可以直接使用、也可以评论的本地实时页面。适合其他类型都不合适的小型交互内容：小部件或小工具、计算器、小游戏、解释页，以及能记住大家操作的投票、清单或报名表。
+**Page** 是一张自由的 HTML 页面：Agent 自己写的一份完整文档，存成 Artifact 文件夹里的 `index.html`，它要加载的文件放在旁边。打开后是一张可以直接使用、也可以评论的本地实时页面。适合其他类型都不合适的小型交互内容：小部件或小工具、计算器、小游戏、解释页，以及能记住大家操作的投票、清单或报名表。也可以把你给出网址的网页翻译、复刻或留一份副本。
 
 > **什么时候不用 Page：** 演示文稿用 [Slides](slides.zh-CN.md)，需要反复打磨的 UI 设计或落地页用 [Design](design.zh-CN.md)，基于数据的看板用 [Data](data.zh-CN.md)，文档用 [Docs](docs.zh-CN.md)，电子表格用 [Sheets](sheets.zh-CN.md)，动画短片用 [Motion](motion.zh-CN.md)。
 
@@ -10,7 +10,8 @@
 
 - **整张页面由你决定**：没有模板、框架或构建步骤。初始标题来自页面的 `<title>`。从[作品库改名](../library.zh-CN.md#给作品改名)会保留 HTML 原文，直到页面的标题确实变了才重新取名。
 - **按声明开放运行时能力**：页面通过 `window.openArtifacts.use("db")`（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）取得小型共享数据库、文件上传、给访问者保存的文件、当前访问者、打开页面之间的实时消息、评论、你的某个模型来源（`sample`）和你的连接器里的工具（`mcp`）。只开放 Agent 声明过的能力，模型和连接器还要你亲自允许。
-- **实时更新**。`index.html` 或能力声明变化时，所有打开的视图都会保留滚动位置。正在输入的文本框只要有稳定的 `id`，即使标签页切到后台也能保留草稿和选区。如果新页面修改了默认值或主动填入了其他内容，则以新页面为准。敏感字段不保留草稿。数据库写入会立即出现在每个视图里。页面可以把自己的状态交给下一个视图（`window.openArtifacts.hot`），也可以直接接收改动，省去重新加载。
+- **实时更新**。`index.html` 或能力声明变化时，所有打开的视图都会保留滚动位置。正在输入的文本框只要有稳定的 `id`，即使标签页切到后台也能保留草稿和选区。如果新页面修改了默认值或主动填入了其他内容，则以新页面为准。敏感字段不保留草稿。Agent 做的表单会把你填过的每个字段放回去，但不包括密码、卡号和密钥。数据库写入会立即出现在每个视图里。页面可以把自己的状态交给下一个视图（`window.openArtifacts.hot`），也可以直接接收改动，省去重新加载。
+- **实时显示你的其他作品**：页面可以在自己的某个元素里显示你的另一件作品（看板、文档、幻灯片、另一张页面）或它的一部分，显示的是正在运行的原作品（`embed`），不是 Agent 照着重画的副本；也可以设成只读。在这台电脑上和站点上都能用，嵌入的是同一处的作品。
 - **可以链接到某个视图**：页面用 `#名字`（如 `#q3-costs`）区分视图时，切换视图会把这个名字写进 Shell 的地址，刷新或复制链接后打开的还是同一个视图。
 - **按用途搜得到**：资料库的搜索和 Agent 的 `Artifact list` 除了标题，也会匹配页面的 `<meta name="description">`。
 - **自带缩略图**：页面可以指定资料库和分享用的缩略图，深色模式可以另给一张（`<link rel="artifact-thumbnail" href="thumb.png">`）；你在编辑详情里选的图仍然优先。
@@ -26,6 +27,17 @@
 ```
 
 也可以直接用自然语言（"做个小工具""做个小游戏"）：不写类型词时，如果其他类型都不合适，Agent 的 quickstart 会推荐 `page`。
+
+### 翻译或复刻一张网页
+
+```text
+/open-artifacts page 把 https://example.com/blog/post 翻译成中文，动画也要
+/open-artifacts page 给 https://example.com/pricing 留一份离线也能看的副本
+```
+
+Agent 会把原网页搬过来，而不是照着截图重画：它在浏览器里打开网页，滚动到底让所有图片都加载出来，再把网页的图片、SVG、字体、样式表、视频和脚本下载到 Artifact 的文件夹里。动画随样式表一起过来；交互部件保留原网页的结构，数值和节奏取自原网页的脚本。只改你要求改的部分（翻译时就是文字），页面上会有一行注明原文并链接过去。做完后，Agent 会逐段对照原网页，告诉你哪些没能搬过来：图片里的文字、要靠原网站服务器才能运行的部分，或者超过 16 MB、Cloudflare 站点放不下的文件。副本里是别人的作品：它始终标明是副本，不会冒充原网站。
+
+Agent 自己没有浏览器时，由 Open Artifacts 来抓取：你电脑上的无头 Chrome 打开网页（不带你的任何 Cookie 或登录状态），滚动到底，逐屏截图，再把网页的文件下载到作品文件夹里（见[镜像一张网页](#镜像一张网页capture)）。需要登录才能看的网页，抓到的会是它的登录页。
 
 ### 把 claude.ai 上的网页搬过来
 
@@ -52,6 +64,7 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # 放
 - **类型 ID**：`page`（`type_url: "open-artifacts://type/page"`）
 - **存储方式**：文件夹本身。`<root>/index.html` 是页面，旁边的其他文件按相对地址提供。`<root>/db/` 是数据库（每个文档一个 JSON 文件），`<root>/_blobs/` 是上传的文件，`<root>/comments.json` 是评论。声明的能力保存在 Artifact 记录和 `<root>/.artifact.json` 里。
 - **运行方式**：由 `frame-host` 以页面模式提供，每个 Artifact 有自己的源（`<id>.frame.localhost`）。类型文件夹里没有 `index.html`，清单中写的是 `openArtifacts.style: "page"`。
+- **来自网页**：要翻译、复刻或保存副本的网址一律搬原物，不重画。Agent 先读 `artifact-type/reference/from-a-page.md`：抓取浏览器渲染后的页面和它加载的每个文件，把图片、SVG、字体、样式表和脚本放进文件夹，只改要求改的部分，注明来源，再和原网页对照（见[翻译或复刻一张网页](#翻译或复刻一张网页)）。Agent 自己没有浏览器时运行 `capture` 动作，由它在本机完成抓取和下载（见[镜像一张网页](#镜像一张网页capture)）。
 - **来自 claude.ai**：claude.ai 上公开分享的网页，用 `Artifact {action: "import", source: "https://claude.ai/artifact/<id>"}` 就能变成一个 page 作品，不声明任何能力。结果的 `notes` 说网页要用能力时，声明它用到的那些（`Artifact {action: "publish", url, capabilities: {…}}`）；有素材没搬过来时，`notes` 也会写明（见[把 claude.ai 上的网页搬过来](#把-claudeai-上的网页搬过来)）。
 
 ### 工作流与命令
@@ -62,12 +75,15 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # 放
 | 写页面 | 用文件工具写入 `root`，或 `Artifact {action: "publish", url, files: {"index.html": "…"}}` |
 | 修改能力声明 | `Artifact {action: "publish", url, capabilities: {…}}`（可以不带 files） |
 | 读写数据库 | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
-| 看一眼页面 | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?}}` |
+| 看一眼页面 | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, clicks?}}` |
+| 把一张网页镜像到文件夹 | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?}}` |
 | 回复评论 | `ArtifactComments` |
 
 Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 ### `capabilities` 参数
+
+修改能力声明后，已打开的本地页面会重新加载，即使页面文件没有变化。
 
 | 传入 | 含义 |
 | --- | --- |
@@ -77,7 +93,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 `capabilities` 只适用于 page 类型的 Artifact，其他类型会返回 `invalid_argument`。值为 `true` 或一个选项对象（`false` 表示不声明）。`publish` 的结果会在 `capabilities` 中回显声明，并在 `notes` 中指出在本机只会返回错误的能力（`tts`、`paste`，以及只写了 `true` 的 `mcp`）、本机没有配置的已声明连接器，或不存在的能力。
 
-本机提供的能力：`db`、`artifact`、`assets`、`downloads`、`comments`、`user`、`room`、`permissions`、`network`、`sample`、`mcp`。声明 `sample` 后，`await sample(prompt)` 请用户的某个模型来源写一段内容；用户要先在第一次调用弹出的对话框里允许这个页面，在此之前调用会以 `not_granted` 拒绝。`{"sample": {"images": true}}` 还允许调用带上图片，页面这一侧会先把图片缩小再发出。`permissions.state('sample')` 告诉页面能否不经询问直接调用，`permissions.request('sample')` 在调用前先询问，`permissions.manage()` 打开用户的 AI 模型面板；面板里同一分钟、同一错误码的拒绝合成一行，显示 ×N。写的时候仍能读文件的 Agent 应用命令行（Codex、Cursor）一次只能允许给一个页面，也从不默认选它。在站点上，`sample` 用的是看的人自己的 key：在同一个对话框里添加，存在他的浏览器里；设了 `OA_SAMPLE=off` 的站点返回 `tools_unavailable`（见[放到站点上](../hosting.zh-CN.md#调用模型的页面和编辑器)）。按工具逐个声明 `mcp` 后（`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`，Agent 应用借出的连接器写成 `host:<name>`），`mcp.callTool(server, tool, input)` 调用你配置的连接器里的工具；还有 `listTools`、`describeTool`、`watchTool`（定时轮询，从不询问）和 `invalidate`，只读工具的结果可以在当前视图里缓存。每个连接器在第一次调用时由你允许，只对这个作品有效；对话框会列出页面声明的工具。连接器没有标成只读的工具，每次调用都要你看过完整参数和它的大小后确认（只这一次、总是允许这个工具，或允许所有声明的工具）；参数超过 64 KB 的调用不弹对话框，直接以 `bad_request` 拒绝。一个作品同时只开一个确认框。焦点默认在“不允许”上，拒绝时调用以 `not_granted` 失败；点了“不允许”后的 30 秒内，同一个工具再调用会直接拒绝，不再询问。一个作品同时最多跑 4 个连接器调用，另有 16 个排队，每小时最多 3600 次；超出时以 `rate_limited` 拒绝。这时面板改名为 **AI 模型和连接器**：列出页面可以用的连接器和调用次数（从不记录参数或结果），并提供 **停止允许**。`permissions.state('mcp:<server>')` 不询问就能告诉页面结果。站点上不提供连接器，每次调用都以 `server_not_connected` 失败。声明 `network` 后，`await network.origins()` 返回宿主允许该类型访问的外部源，内置 page 类型返回空数组。数据库快照只读，同一监听器连续收到的快照会复用内容未变的文档对象。每个能力的用法见 `artifact-types/page/artifact-type/reference/capabilities.md`，旁边附有 TypeScript 声明。
+本机提供的能力：`db`、`artifact`、`assets`、`downloads`、`comments`、`user`、`room`、`permissions`、`network`、`sample`、`mcp`。声明 `sample` 后，`await sample(prompt)` 请用户的某个模型来源写一段内容；用户要先在第一次调用弹出的对话框里允许这个页面，在此之前调用会以 `not_granted` 拒绝。`{"sample": {"images": true}}` 还允许调用带上图片，页面这一侧会先把图片缩小再发出。`permissions.state('sample')` 告诉页面能否不经询问直接调用，`permissions.request('sample')` 在调用前先询问，`permissions.manage()` 打开用户的 AI 模型面板；面板里同一分钟、同一错误码的拒绝合成一行，显示 ×N。写的时候仍能读文件的 Agent 应用命令行（Codex、Cursor）一次只能允许给一个页面，也从不默认选它。在站点上，`sample` 用的是看的人自己的 key：在同一个对话框里添加，存在他的浏览器里；设了 `OA_SAMPLE=off` 的站点返回 `tools_unavailable`（见[放到站点上](../hosting.zh-CN.md#调用模型的页面和编辑器)）。按工具逐个声明 `mcp` 后（`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`，Agent 应用借出的连接器写成 `host:<name>`），`mcp.callTool(server, tool, input)` 调用你配置的连接器里的工具；还有 `listTools`、`describeTool`、`watchTool`（定时轮询，从不询问）和 `invalidate`，只读工具的结果可以在当前视图里缓存。每个连接器在第一次调用时由你允许，只对这个作品有效；对话框会列出页面声明的工具。连接器没有标成只读的工具，每次调用都要你看过完整参数和它的大小后确认（只这一次、总是允许这个工具，或允许所有声明的工具）；参数超过 64 KB 的调用不弹对话框，直接以 `bad_request` 拒绝。一个作品同时只开一个确认框。焦点默认在“不允许”上，拒绝时调用以 `not_granted` 失败；点了“不允许”后的 30 秒内，同一个工具再调用会直接拒绝，不再询问。一个作品同时最多跑 4 个连接器调用，另有 16 个排队，每小时最多 3600 次；超出时以 `rate_limited` 拒绝。这时面板改名为 **AI 模型和连接器**：列出页面可以用的连接器和调用次数（从不记录参数或结果），并提供 **停止允许**。`permissions.state('mcp:<server>')` 不询问就能告诉页面结果。站点上不提供连接器，每次调用都以 `server_not_connected` 失败。声明 `network` 后，`await network.origins()` 返回宿主允许该类型访问的外部源，内置 page 类型返回空数组。数据库快照只读，同一监听器连续收到的快照会复用内容未变的文档对象。`embed` 不用声明：`embed.render(element, {slug: 'art_…#part'})` 在页面的一个 `div` 或 `section` 里实时显示同一台电脑或同一个站点上的另一件作品或它的一部分（最多 12 个；`editable: false` 设为只读，被嵌页面的写入一律拒绝；`input` 把 JSON 传给专门做来被嵌入的页面，它用 `embed.input()` 读取，用 `embed.emit()` 回话）；嵌入跑不起来的地方显示元素自己的子节点。每个能力的用法见 `artifact-types/page/artifact-type/reference/capabilities.md`，旁边附有 TypeScript 声明。
 
 ### 在站点上
 
@@ -96,48 +112,92 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 - **网络**：由站点的 `OA_PAGE_NETWORK` 统一决定：`self`（默认）只能访问页面自己的源；`https` 还能访问任意 https 源，这时
   `network.origins()` 返回 `["https:"]`。`OA_PAGE_CDN_ORIGINS` 列出还可以加载脚本、样式表和字体的 CDN 源（默认不设）。
   在这台电脑上，内置 page 类型不按这套策略运行，所以从 CDN 加载的页面在本机能用，到站点上不一定能用。
-- **站点上没有的**：快照（图片）和其他类型一样，在这台电脑上从工作副本生成。
+- **站点上没有的**：快照（图片）和其他类型一样，在这台电脑上从工作副本生成。`capture` 只在这台电脑上运行：站点回答
+  `unsupported`，因为站点从不替 Agent 去抓取网页。
+- **站点上的嵌入**：页面可以显示同一站点的另一件作品，每个访问者只看得到自己有权打开的那些；其余的被拒绝（`not_found`），
+  元素显示它自己的文字。站点上的页面框不住站点本身，所以由 Shell 在页面上方、元素所在的位置画出被嵌入的作品：页面自己的
+  菜单、弹层和固定的页头盖不住它。元素至少 160 × 120 px；嵌入要露出这么大、并且在原地停留半秒后才接受点击；在它上面
+  滚动滚轮会滚动页面。页面上打开评论时，嵌入的作品会暂时隐藏。站点只在嵌入时才允许自己的应用框住作品（见[放到站点上](../hosting.zh-CN.md#嵌入其他作品的页面)）。
 
 ### Agent 须知
 
-1. 写成一份自包含的文档：CSS 和脚本内联，或放在旁边的文件里；CDN 可能加载不到。
-2. 写上 `<title>`，紧跟着写一个 `<meta name="description">`：两到四句平实的话，说明页面是什么、人在上面做什么、长什么样、还可能被叫作什么。每次修改页面都要让描述仍然属实，描述里不点任何人的名。
+1. 写成一份自包含的文档：CSS 和脚本内联，或放在旁边的文件里；CDN 可能加载不到。新写的代码用普通脚本或模块，不打包、不压缩；已有构建步骤的项目保留它，把构建结果写进文件夹。
+2. 写上 `<title>`（简短，英文标题只大写首字母，或者照用户自己写的名字），紧跟着写一个 `<meta name="description">`：两到四句平实的话，说明页面是什么、人在上面做什么、长什么样、还可能被叫作什么。每次修改页面都要让描述仍然属实，描述里不点任何人的名。
 3. 用 `await window.openArtifacts.use(name)` 获取每个能力，并处理返回 `null` 的情况。
 4. 需要长期保存或共享的状态放在 `db`，不要放在 `localStorage`。
 5. 不要自己写 `.artifact.json`、`db/`、`history/`、`comments.json` 或以 `.`、`_` 开头的文件。
 6. 页面里调用 `artifact.publish(html)` 时，只有在该视图加载后没有别人改过页面才会替换 `index.html`（否则返回 `conflict`）；之后所有视图都会重新加载。页面把自己的 `outerHTML` 发回来时，服务端注入 `<head>` 的运行时不会写进文件。
 7. 要做设计：页面没有任何默认样式。写页面前先读类型自带的 `artifact-type/reference/design.md`（从主题和真实内容出发，颜色和字体写成 token 并配一套深色值，用系统字体或放在页面旁的字体文件，360px 宽也能用，加载完就是完整的，加载中和空状态都要设计）；画图示前读 `diagrams.md`，画图表前读 `charts.md`。
 8. 交付前看一眼：`Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` 返回页面的一张 PNG 的路径（见下文）；再读一次页面存下的数据，`name: "info"` 可以列出它的文件和能力声明。只改一轮，不反复：画图表的页面把这一眼用在图表上，以计算为主的页面可以把计算当作纯函数跑一次。
-9. 对于游戏、长表单等需要保留状态的页面，用 `hot.snapshot(() => state)` 登记要交接的状态，用 `hot.ready(start)` 启动。恢复输入框草稿时不会触发 `input` 事件。如果保存按钮等控件依赖输入内容，请用这两个钩子恢复表单并更新控件状态。还可以用 `hot.accept(update => …)` 让页面原地接收改动（[`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)）。
+9. 对于游戏、长表单等需要保留状态的页面，用 `hot.snapshot(() => state)` 登记要交接的状态，用 `hot.ready(start)` 启动。恢复输入框草稿时不会触发 `input` 事件。如果保存按钮等控件依赖输入内容，请用这两个钩子恢复表单并更新控件状态。还可以用 `hot.accept(update => …)` 让页面原地接收改动（[`hot`](../../artifact-types/page/artifact-type/reference/capabilities.md)）。有字段要填的页面，在 `<body>` 末尾放 `SKILL.md` 给出的保留字段脚本（每个字段都要有 `id`；密码、卡号这类机密字段，以及一改就会保存或发送的字段，不放进它的选择器）。如果字段状态由页面脚本自己管理，就改用 `hot` 自己交接，两者不要同时用。
 10. 修改页面时，大家已经存下的东西必须还能读出来：保留 `db` 的数据形状、`localStorage` 的键和 id，或者把旧数据转换过来。超过约 100 KB 的数据放在页面旁边的 `.csv` 或 `.json` 文件里，用 `fetch` 读取。
 11. 只有值得链接的视图才用 `#名字` 路由；`#comment-…`、`#sidebar`、`#settings`、`#customize`、`#upgrade` 和 `#downloads` 归 Shell 使用。
 12. 用户要求时才加缩略图：在页面旁边放一张 PNG 或 JPEG（约 1200×630，不超过 1 MB），在 `index.html` 的前 8 KB 里用 `<link rel="artifact-thumbnail">` 指定，深色模式再加一个带 `media="(prefers-color-scheme: dark)"` 的。
 13. 评论用元素的 `id` 指明它在什么上面，没有 `id` 就用选择器（见[评论在哪里](#评论在哪里)）：给大家会讨论的部分加上 `id`，改页面时保留它。
+14. 要在页面里显示用户的某件作品，就嵌入它（`embed.render`，见 [`embed`](../../artifact-types/page/artifact-type/reference/capabilities.md)）：不要照着重画，也不要自己写 `iframe`。给元素写上嵌入跑不起来时用的文字或链接；类型作品要给元素设高度。
 
 ### 页面截图（`snapshot`）
 
-`Artifact {action: "call", url, name: "snapshot", args?}` 在本机用无头 Chrome 把页面画出来，返回 `{image, width, height, scheme, bytes, outline, problems, note}`；`image` 是 `<root>/_agent/snapshots/` 下一张 PNG 的路径（保留最近 20 张）。`outline` 列出这个视口里页面的主要部分（页眉、区块、标题、表格、表单、图片、按钮），每项带位置、大小、字体样式和文字；`problems` 列出人会看到的毛病：脚本错误、页面能横向滚动、文字被所在的框截掉。页面外壳没有回答时两项都不给。所有页面型类型的作品都有这个动作，包括你自己做的类型。
+`Artifact {action: "call", url, name: "snapshot", args?}` 在本机用无头 Chrome 把页面画出来，返回 `{image, images, width, height, scheme, bytes, outline, clickable, problems, note}`；`image` 是 `<root>/_agent/snapshots/` 下一张 PNG 的路径（保留最近 20 张），`images` 列出它，以及每次成功点击后多拍的一张。`outline` 列出这个视口里页面的主要部分（页眉、区块、标题、表格、表单、图片、按钮），每项带位置、大小、字体样式和文字。`clickable` 列出页面里能点的东西（标签页、按钮、复选框、选项、页内链接，以及其他显示成手形光标的元素），一行一个选择器，` — ` 后面是它上面的文字或状态。`problems` 列出人会看到的毛病：页面的文件没加载出来（图片、只在样式表里引用的字体、脚本，写明路径和状态码）、console 错误、脚本错误、页面能横向滚动、文字被所在的框截掉。运行时自己的请求不算在内；其他网站的文件因为本机连不上而失败时会注明，这时多半是本机离线，对看页面的人可能没问题。页面文字里看不见的字符（零宽字符、方向控制符、标签字符）都写成转义形式（`\u200b`）。页面外壳没有回答时不给 `outline`。所有页面型类型的作品都有这个动作，包括你自己做的类型。
 
 | 参数 | 取值 | 默认 |
 | --- | --- | --- |
 | `width` | 320 到 3840 | 1440 |
 | `height` | 240 到 2160 | 900 |
 | `scheme` | `light` 或 `dark`（页面的 `prefers-color-scheme`） | `light` |
+| `clicks` | 最多 10 个选择器，在页面里依次点击，每点一次多拍一张 PNG：`clickable` 里的一行（`role=tab[name="Pricing"]`，第二个匹配写 `role=button >> nth=1`），或 CSS 选择器 | 无 |
 
+- **像鼠标一样点。** 每个选择器找到的元素先滚到视口里，再在它的正中用真实的鼠标事件点击；最多等 2.5 秒让它出现、可用、不被遮挡，点完给页面 0.7 秒反应再拍。第一个点不了的点击会写进 `problems`，后面的不再点。点击带出来的毛病（点击处理函数里的脚本错误、点开的标签页里文字被截掉）写成 `after the clicks: …`。
 - **只读。** 截图是一个独立的访问者，看到的页面和你看到的一样：能读数据库、文件和评论，所有写入都会被拒绝。加载时就写数据的页面（访问计数、初始化数据），截图里显示的是写入被拒，而你自己打开时看到的是写入成功。
 - **别人看不到它。** 它不会出现在其他打开的视图的参与者里，不会让它们重新加载，不会唤醒智能体；截图文件不会被页面访问到，也不会进入归档、副本或同步到站点。
 - **不会一直等。** 页面画好后才拍；没有 `index.html` 的作品拍到的是空状态，8 秒内没启动的页面拍到的是“页面未启动”卡片。
 - **只在本机。** 需要 Chrome、Chromium 或 Edge（可用 `OPEN_ARTIFACTS_CHROME` 指定）；没有时返回 `unsupported`。发布到站点的页面用本机的工作副本来画；站点不生成图片。
 
+### 镜像一张网页（`capture`）
+
+`Artifact {action: "call", url, name: "capture", args: {source, width?, index?}}` 把 `source`（`http` 或 `https`
+地址）上的网页镜像到这个 page 作品的文件夹里，给自己没有浏览器的 Agent 用（`from-a-page.md`）。本机的无头 Chrome 以
+`width`（320 到 3840，默认 1440）× 900 打开网页，等网络安静下来，滚动到底让懒加载的图片加载出来，从顶部起逐屏截图，再运行
+`from-a-page.md` 里的收集脚本。然后下载网页展示的每个文件（`inPage` 列表），把样式表和渲染后的页面都指向这些本地副本。
+
+| 位置 | 内容 |
+| --- | --- |
+| `assets/css/`、`js/`、`fonts/`、`img/`、`media/`、`files/` | 网页的文件，按类型分放，用各自原来的文件名。每个样式表里的 `url(…)` 和 `@import` 都指向本地副本。 |
+| `_agent/capture/source.html` | 渲染后的页面：每个 `src`、`srcset`、`href`、`poster`、`data` 和 `url(…)` 都指向本地副本（路径相对于作品文件夹，和 `index.html` 里的一样），脚本被关掉（`type="text/plain"`，原来的类型留在 `data-captured-type`），去掉了 `<base>`、`<meta>` 里的 CSP、`integrity` 和会去原网站加载的预加载提示；指向其他网页的链接保留原网站的地址。 |
+| `_agent/capture/screens/01.png` 等 | 原网页从顶部起每屏一张（最多 12 张）。 |
+| `_agent/capture/capture.json` | 收集脚本给出的列表，以及写下的和没留下的每个文件。 |
+| `index.html` | 只有 `index: true` 时才写；否则从不动它。 |
+
+返回 `{url, title, lang, source, index?, written, left_out, screenshots, manifest, counts, notes?, limits, note}`：
+`written` 列出每个文件的路径、地址、类型和大小；`left_out` 列出没留下的文件和原因 `reason`：`css_only`（只有在本页上
+匹配不到任何元素的样式规则提到它）、`embedded_page`（iframe，保留原地址）、`private_address`、`too_large`、`total_limit`、`file_limit`、
+`http_error`、`not_a_file`（该是文件的地方回的是 HTML 或 JSON：错误页或登录页绝不会被当成图片留下）、`wrong_type`、
+`failed`、`timeout` 或 `not_saved`。返回里每个列表最多 100 项（多了会有 `truncated: true`），`capture.json` 里是全部。
+
+- **限制。** 单个文件 16 MB（Cloudflare 站点能放的上限），总共 100 MB、400 个文件，整个过程约一分钟。回 HTTP 错误的网页，
+  或者根本不是网页的地址，会被拒绝。
+- **不带走你的任何东西。** Chrome 用全新的配置启动；下载由这台电脑在浏览器之外完成，不带 Cookie，也不带登录信息。地址里
+  带用户名或密码的会被拒绝。互联网上的网页
+  如果指向这台电脑或本地网络上的文件（回环或私有地址，直接写的或经重定向到达的），一律不下载（`private_address`），和
+  Chrome 自己的做法一致；本机提供的网页可以。
+- **不覆盖你改过的东西。** `_agent/capture/` 每次抓取都会被替换，从不对外提供，也不进入归档、分享或同步。`assets/` 里
+  之前抓取写下、之后没人改过的文件会被重写；同名的其他文件保留不动，副本改用加了一段短哈希的名字。
+- **只在这台电脑上。** 需要 Chrome、Chromium 或 Edge（用 `OPEN_ARTIFACTS_CHROME` 指定别的；找不到时回答
+  `unsupported`）。站点回答 `unsupported`。
+
+之后 Agent 按 `from-a-page.md` 从 `source.html` 做出 `index.html`：重新打开要运行的脚本，用原网页的数值接好交互部件，
+只做要求的改动，加上注明来源的一行，再和截图对照。
+
 ### 设计指引
 
-类型在 `artifact-type/reference/` 里（和 `capabilities.md` 放在一起）带了三份简短的指引，智能体在页面需要时读取：
+类型在 `artifact-type/reference/` 里（和 `capabilities.md` 放在一起）带了四份简短的指引，智能体在页面需要时读取：
 
 | 文件 | 内容 |
 | --- | --- |
-| `design.md` | 这个请求需要多少设计（有鲜明风格的页面先拿方案对照常见套路检查一遍）、从主题出发、token 和明暗两套主题、不依赖远程字体的字体方案、一直到手机宽度的布局、首屏以及加载中、空、无法保存三种状态、供人操作的页面（要点击才能调用的接口、`mailto:` 和 `tel:` 链接、表单、横向滑动的轮播）、动效、文案和生成文字的腔调、生成页面常见的几种套路、库的版本、修改已有页面。 |
+| `design.md` | 这个请求需要多少设计（有鲜明风格的页面先拿方案对照常见套路检查一遍）、从主题出发、token 和明暗两套主题、不依赖远程字体的字体方案、一直到手机宽度的布局、首屏以及加载中、空、无法保存三种状态、供人操作的页面（要点击才能调用的接口、`mailto:` 和 `tel:` 链接、表单、横向滑动的轮播、周期性活动的日期）、动效、文案和生成文字的腔调、生成页面常见的几种套路、库的版本、修改已有页面。 |
 | `diagrams.md` | 什么时候值得画图、画什么（机制、方案之间的差别、带说明的箭头），以及怎样手写跟随主题的内联 SVG（Mermaid 和 DOT 源码不会被渲染）。 |
 | `charts.md` | 到底要不要用图表、每种目的对应的形式、统一且诚实的刻度、图形标记、按用途配色并在颜色之外再给一个信号、悬停与无障碍、不依赖远程库的画法。 |
+| `from-a-page.md` | 从已有网页做出的页面（翻译、复刻、副本）：按浏览器渲染后的样子抓取、列出它加载的每个文件、把图片、SVG、字体、样式表和脚本放进文件夹、用原网页自己的数值给框架应用的部件接上交互、只改要求改的部分、注明来源、和原网页对照。这类页面不用 `design.md`。 |
 
 这些都可以直接点名要求（“别那么模板化”“加一张流程图”“按天画出投票数”）。
 
@@ -157,6 +217,15 @@ Agent 读到的是评论里的几行：`Comment: #12`、`Where: Spring sale (fil
 `Target box: x 24, y 120, w 166, h 42, in page pixels`；`ArtifactComments` 的 `read` 随讨论给出 `target` 和 `space`。页面用
 `anchorFor(element)` 自己放的评论也一样；用页面自己的锚点（`customAnchors`）放的评论，记下的是它的图钉下面的元素。拖动图钉
 时位置随之更新。
+
+在评论模式下，按 **Tab** 选中正文或图片，按 **Enter** 在该处写评论，按 **Shift+Tab** 返回上一处。
+控件和输入框保留原有的键盘操作，页面设置过的焦点顺序也会保留。
+
+图钉按发言顺序显示参与者。四人及以上时显示前两位的头像和其余人数，例如 `+2`。讨论编号 `#12` 保持不变。
+空心圆表示评论正在排队，实心圆表示智能体已收到评论。智能体回复或讨论解决后，处理状态消失。
+
+用 `customAnchors` 自行定位图钉的页面，可以通过 ID 跟踪字符串锚点上的草稿，草稿正文留在输入框里。
+用 `open(id)` 可接着写。`posted` 在保存后通知页面对应的讨论 ID，`reveal` 可以让页面同时显示位置重叠的多个图钉。
 
 页面不提供标记工具（画笔、形状、文字）：评论按钮仍叫"评论"。页面运行在自己的框架里，画在它上面的标记会在页面滚动时跟不上，
 而且只有页面自己才能给它们拍照。

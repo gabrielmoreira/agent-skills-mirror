@@ -28,7 +28,9 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 写一个 `artifacts/.gitignore`（只有一行 `*`），这样作品不会出现在 `git status` 里。想让 Git 跟踪它们，删掉这个文件
 就行。文件夹原本就在，或者位置是你、项目或这次调用选的，就不写 `.gitignore`：那种情况下作品本来就是要给 Git 看的。
 
-在豆包工作里，会话的文件夹就是任务自己的文件夹 `~/DoubaoWork/chats/<日期>/<slug>`。MiniMax Code 给所有会话只启动一次插件的 MCP 服务器，在你的主目录里启动：它带着 `--no-workspace` 运行，不报自己的文件夹，每次调用都用 hook 登记的那个会话的文件夹。从插件或 skill 自己的文件夹（`OPEN_ARTIFACTS_PLUGIN_DIR`、`PLUGIN_ROOT`、`CLAUDE_PLUGIN_ROOT` 等变量指的文件夹）里运行的命令没有工作区：做出来的作品放到 `home`。
+在豆包工作里，会话的文件夹就是任务自己的文件夹 `~/DoubaoWork/chats/<日期>/<slug>`。MiniMax Code 的所有会话共用一个 MCP 服务器。它带着 `--no-workspace` 运行，不报自己的文件夹。hook 能唯一确定会话时就用它的文件夹。有多个匹配会话且工作区未知时，新作品默认放在 `~/OpenArtifacts/artifacts/<slug>`，评论等会话接手后再送达。
+
+从插件或 skill 自己的文件夹（由 `OPEN_ARTIFACTS_PLUGIN_DIR`、`PLUGIN_ROOT` 或应用的 `*_PLUGIN_ROOT` 指定）运行命令时，命令本身不提供工作区。找不到会话的工作区时，作品放到 `home`。
 
 你在主页上做的作品（没有会话）仍然放在 `~/OpenArtifacts/artifacts/<slug>`，和以前一样。
 
@@ -219,7 +221,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 
 | 分区 | 在这里做什么 |
 | --- | --- |
-| **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。 |
+| **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。在 Open Artifacts Desktop 里，站点的 **…** 菜单还有**打开站点**：提供实时分享的站点在 Desktop 标签页里打开，其他站点在浏览器里打开它的页面（见[在 Desktop 里管理站点](sharing.zh-CN.md#在-desktop-里管理站点)）。 |
 | **模型** | 你的模型来源：添加、编辑、测试、设为默认、删除；以及每个 Agent 应用的命令行用哪个模型、多大推理强度（见[下文](#模型允许和连接器)）。 |
 | **权限与限额** | **以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
 | **用量** | 每个作品今天、本月和累计的模型调用次数与 token；**导出 JSON** 或 **导出 CSV**。 |

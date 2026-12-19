@@ -68,7 +68,7 @@ WorkBuddy 的 `SessionStart` hook 输入里没有文件夹，所以 hook 从 `CO
 
 hook 按 Claude Code 的格式回答（`hookSpecificOutput.additionalContext`，`Stop` 上是 `decision: "block"`）：profile 的 hook 方言是 `claude-code`。
 
-hook 和 agent 自己运行的命令里有 `CODEBUDDY_SESSION_ID`，hook 会把会话和任务的文件夹一起登记。WorkBuddy 不给 MCP 服务器任何会话变量，所有任务又都跑在同一个应用进程里（MCP 服务器环境里的 `CODEBUDDY_PROJECT_DIR` 是 `~/WorkBuddy`，不是任务的文件夹），所以 daemon 把工具调用对应到最近登记的那个 WorkBuddy 会话。两个任务同时在干活时，作品可能记到另一个任务名下，评论也会送到那里。一次只让一个任务干活是可靠的。
+hook 和 agent 自己运行的命令里有 `CODEBUDDY_SESSION_ID`，hook 会把会话和任务的文件夹一起登记。WorkBuddy 不给 MCP 服务器任何会话变量，所有任务又都跑在同一个应用进程里（MCP 服务器环境里的 `CODEBUDDY_PROJECT_DIR` 是 `~/WorkBuddy`，不是任务的文件夹）。只有进程或近期的 hook 能唯一确定会话时，daemon 才会把工具调用归给它。多个会话都匹配时，请查看返回的 `root` 确认文件位置。新作品暂时没有归属，评论会等到有会话接手后再送达。
 
 ## 向模型提问的页面
 

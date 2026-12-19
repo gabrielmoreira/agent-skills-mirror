@@ -1,0 +1,727 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/marker-checklist-card, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Marker Checklist Card</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      body {
+        background: #101413;
+        font-family:
+          ui-sans-serif,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .hf-ui-demo-canvas {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            ellipse 70% 90% at 26% 30%,
+            rgba(60, 230, 172, 0.07) 0%,
+            rgba(60, 230, 172, 0) 60%
+          ),
+          linear-gradient(160deg, #1a201d 0%, #121614 55%, #0e1210 100%);
+      }
+      .spec-phone {
+        position: absolute;
+        left: 430px;
+        top: 158px;
+        width: 438px;
+        height: 764px;
+        border-radius: 64px;
+        background: #3a3d42;
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.22),
+          0 34px 80px rgba(0, 0, 0, 0.55);
+      }
+      .spec-screen {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        width: 410px;
+        height: 736px;
+        border-radius: 52px;
+        overflow: hidden;
+        background: #000;
+        container-type: size;
+      }
+      .spec-paper {
+        position: absolute;
+        left: 330px;
+        top: 90px;
+        width: 640px;
+        height: 900px;
+        container-type: size;
+        background: #ece1d5;
+        background-image: radial-gradient(
+          circle,
+          rgba(178, 150, 138, 0.18) 1.4px,
+          transparent 1.8px
+        );
+        background-size: 26px 26px;
+        border-radius: 10px;
+        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
+      }
+      .spec-cap {
+        position: absolute;
+        left: 1010px;
+        top: 300px;
+        width: 730px;
+      }
+      .spec-cap .name {
+        font:
+          600 46px/1.1 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #3ce6ac;
+        letter-spacing: -0.5px;
+      }
+      .spec-cap .rule {
+        width: 84px;
+        height: 3px;
+        background: #3ce6ac;
+        margin: 26px 0;
+      }
+      .spec-cap .desc {
+        font:
+          400 21px/1.6 ui-sans-serif,
+          -apple-system,
+          sans-serif;
+        color: #b9c2bd;
+        max-width: 620px;
+      }
+      .spec-cap .stats {
+        margin-top: 30px;
+        display: grid;
+        gap: 12px;
+      }
+      .spec-cap .stat {
+        font:
+          500 16px/1.5 ui-monospace,
+          "SF Mono",
+          Menlo,
+          monospace;
+        color: #78827d;
+      }
+      .spec-cap .stat b {
+        color: #e8ece9;
+        font-weight: 600;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      
+      
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        container-type: size;
+        isolation: isolate;
+        background: var(--bg, transparent);
+        pointer-events: none;
+      }
+      .mcc-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(74cqw, 52cqh);
+        aspect-ratio: 0.585;
+        transform: translate(-50%, -50%) rotate(-3.03deg);
+        background: #fcfcfc;
+        box-shadow: 0 1.2cqmin 3cqmin rgba(90, 60, 40, 0.16);
+        container-type: size;
+        will-change: opacity, transform;
+      }
+      .mcc-mk {
+        font-family: "Permanent Marker", cursive;
+        color: #602640;
+        position: absolute;
+        white-space: nowrap;
+        will-change: opacity;
+      }
+      #mcc-top {
+        left: 14cqw;
+        top: 4cqh;
+        font-size: 13cqw;
+        letter-spacing: 0.02em;
+      }
+      #mcc-ul {
+        position: absolute;
+        left: 40cqw;
+        top: 12.6cqh;
+        width: 49cqw;
+        height: 0.55cqh;
+        background: #602640;
+        border-radius: 1cqmin;
+        will-change: opacity;
+      }
+      #mcc-mid {
+        left: 43cqw;
+        top: 12.2cqh;
+        font-size: 12cqw;
+      }
+      #mcc-line2 {
+        left: 15cqw;
+        top: 21.5cqh;
+        font-size: 13cqw;
+      }
+      #mcc-line2 .c {
+        padding-left: 4.5cqw;
+      }
+      #mcc-line2 .r {
+        padding-left: 6cqw;
+      }
+      #mcc-ellipse {
+        position: absolute;
+        left: 10cqw;
+        top: 20.2cqh;
+        width: 34cqw;
+        height: 10.4cqh;
+        will-change: opacity;
+      }
+      #mcc-ellipse ellipse {
+        fill: none;
+        stroke: #602640;
+        stroke-width: 1.8cqmin;
+      }
+      .mcc-row {
+        position: absolute;
+        left: 9cqw;
+        width: 82cqw;
+        will-change: opacity;
+      }
+      .mcc-label {
+        font-family: "Courier Prime", monospace;
+        font-weight: 700;
+        font-size: 5.2cqw;
+        color: #602640;
+        position: absolute;
+        left: 0;
+        top: 1.4cqh;
+      }
+      .mcc-value {
+        font-family: "Permanent Marker", cursive;
+        font-size: 6cqw;
+        color: #602640;
+        position: absolute;
+        left: 38cqw;
+        top: 0;
+      }
+      .mcc-check {
+        position: absolute;
+        right: 2cqw;
+        top: 0.4cqh;
+        width: 6cqw;
+        height: 5.5cqw;
+      }
+      .mcc-check path {
+        fill: none;
+        stroke: #602640;
+        stroke-width: 1.6cqmin;
+        stroke-linecap: round;
+      }
+      .mcc-rule {
+        position: absolute;
+        left: 0;
+        top: 5.4cqh;
+        width: 82cqw;
+        height: 0.18cqh;
+        background: #602640;
+        opacity: 0.92;
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-caveat.css" />
+<link rel="stylesheet" href="../css/latin-ibm-plex-mono.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "Permanent Marker";
+  size-adjust: 146.3%;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-caveat/caveat-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Permanent Marker";
+  size-adjust: 146.3%;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../fonts/latin-caveat/caveat-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-ext-700-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-700-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-ext-400-italic.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-400-italic.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-ext-700-italic.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Courier Prime";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../fonts/latin-ibm-plex-mono/ibm-plex-mono-latin-700-italic.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A hand-lettered paper card: marker headline with an underline and a drawn ellipse around one word, then three checklist rows whose checks draw themselves on - typewriter labels, marker values. The paper-and-marker sibling of mk-specs-list's clean professional rows",
+ "class": "ui",
+ "tags": [
+  "motion-primitive",
+  "handwritten",
+  "checklist",
+  "paper",
+  "marker"
+ ],
+ "placeholders": "Permanent Marker drawn in Caveat, Courier Prime drawn in IBM Plex Mono",
+ "seconds": 4.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "top",
+   "type": "text",
+   "default": "THE POWER",
+   "maxLength": 200,
+   "what": "First marker line."
+  },
+  {
+   "name": "mid",
+   "type": "text",
+   "default": "OF",
+   "maxLength": 200,
+   "what": "Small connecting word under the underline."
+  },
+  {
+   "name": "circled",
+   "type": "text",
+   "default": "ONE",
+   "maxLength": 200,
+   "what": "The word the marker ellipse draws around."
+  },
+  {
+   "name": "rest",
+   "type": "text",
+   "default": "FILE",
+   "maxLength": 200,
+   "what": "The rest of the bottom line."
+  },
+  {
+   "name": "l1",
+   "type": "text",
+   "default": "WRITE",
+   "maxLength": 200,
+   "what": "Typewriter label of row 1."
+  },
+  {
+   "name": "v1",
+   "type": "text",
+   "default": "HTML",
+   "maxLength": 200,
+   "what": "Marker value of row 1."
+  },
+  {
+   "name": "l2",
+   "type": "text",
+   "default": "RENDER",
+   "maxLength": 200,
+   "what": "Typewriter label of row 2."
+  },
+  {
+   "name": "v2",
+   "type": "text",
+   "default": "IN 4K",
+   "maxLength": 200,
+   "what": "Marker value of row 2."
+  },
+  {
+   "name": "l3",
+   "type": "text",
+   "default": "SHIP",
+   "maxLength": 200,
+   "what": "Typewriter label of row 3."
+  },
+  {
+   "name": "v3",
+   "type": "text",
+   "default": "TODAY",
+   "maxLength": 200,
+   "what": "Marker value of row 3."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"top":"THE POWER","mid":"OF","circled":"ONE","rest":"FILE","l1":"WRITE","v1":"HTML","l2":"RENDER","v2":"IN 4K","l3":"SHIP","v3":"TODAY"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":1.3,"cue":"draw","gain":0.45},{"at":1.933,"cue":"draw","gain":0.45},{"at":2.5,"cue":"draw","gain":0.45},{"at":3.033,"cue":"draw","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      class="hf-ui-demo-canvas"
+      data-composition-id="marker-checklist-card-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4.5"
+    >
+      <section
+        class="clip"
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="1"
+        style="position: absolute; inset: 0"
+      >
+        <div class="spec-paper">
+          <div id="root" style="position: relative; width: 100%; height: 100%; overflow: hidden">
+            <div class="mcc-card" id="mcc-card">
+              <div
+                class="mcc-mk"
+                id="mcc-top"
+                data-layout-allow-overflow
+                data-layout-allow-overlap
+                data-layout-allow-occlusion
+              >
+                THE POWER
+              </div>
+              <div id="mcc-ul"></div>
+              <div
+                class="mcc-mk"
+                id="mcc-mid"
+                data-layout-allow-overflow
+                data-layout-allow-overlap
+                data-layout-allow-occlusion
+              >
+                OF
+              </div>
+              <svg id="mcc-ellipse" viewBox="0 0 100 32" preserveAspectRatio="none">
+                <ellipse cx="50" cy="16" rx="47" ry="13.5" pathLength="100" />
+              </svg>
+              <div
+                class="mcc-mk"
+                id="mcc-line2"
+                data-layout-allow-overflow
+                data-layout-allow-overlap
+                data-layout-allow-occlusion
+              >
+                <span class="c" id="mcc-circled">ONE</span><span class="r" id="mcc-rest">FILE</span>
+              </div>
+              <div class="mcc-row" style="top: 62cqh" id="mcc-row1">
+                <div class="mcc-label">WRITE</div>
+                <div class="mcc-value">HTML</div>
+                <svg class="mcc-check" viewBox="0 0 86 80">
+                  <path d="M6 46 L30 72 L80 8" pathLength="100" />
+                </svg>
+                <div class="mcc-rule"></div>
+              </div>
+              <div class="mcc-row" style="top: 72cqh" id="mcc-row2">
+                <div class="mcc-label">RENDER</div>
+                <div class="mcc-value">IN 4K</div>
+                <svg class="mcc-check" viewBox="0 0 86 80">
+                  <path d="M6 46 L30 72 L80 8" pathLength="100" />
+                </svg>
+                <div class="mcc-rule"></div>
+              </div>
+              <div class="mcc-row" style="top: 82cqh" id="mcc-row3">
+                <div class="mcc-label">SHIP</div>
+                <div class="mcc-value">TODAY</div>
+                <svg class="mcc-check" viewBox="0 0 86 80">
+                  <path d="M6 46 L30 72 L80 8" pathLength="100" />
+                </svg>
+                <div class="mcc-rule"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="spec-cap">
+          <div class="name">marker-checklist-card</div>
+          <div class="rule"></div>
+          <div class="desc">
+            A hand-lettered paper card: marker headline, a drawn ellipse around one word, and three
+            checklist rows whose checks draw themselves on.
+          </div>
+          <div class="stats">
+            <div class="stat"><b>0.55s</b> — the ellipse draws around the word</div>
+            <div class="stat"><b>3 rows</b> — label / value / self-drawing check</div>
+            <div class="stat">
+              <b>Open faces</b> — Permanent Marker (Apache-2.0) + Courier Prime (OFL 1.1)
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      (function () {
+        "use strict";
+        var compositionId = "marker-checklist-card-demo";
+        var vars =
+          window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables()
+            : {};
+        function text(v, fb, mx) {
+          if (typeof v !== "string") return fb;
+          var t = v.trim();
+          if (!t) return fb;
+          return t.length > mx ? t.slice(0, mx) : t;
+        }
+        document.getElementById("mcc-top").textContent = text(vars.top, "THE POWER", 12);
+        document.getElementById("mcc-mid").textContent = text(vars.mid, "OF", 6);
+        document.getElementById("mcc-circled").textContent = text(vars.circled, "ONE", 8);
+        document.getElementById("mcc-rest").textContent = text(vars.rest, "FILE", 10);
+        [
+          ["1", "WRITE", "HTML"],
+          ["2", "RENDER", "IN 4K"],
+          ["3", "SHIP", "TODAY"],
+        ].forEach(function (row) {
+          var el = document.getElementById("mcc-row" + row[0]);
+          el.querySelector(".mcc-label").textContent = text(vars["l" + row[0]], row[1], 9);
+          el.querySelector(".mcc-value").textContent = text(vars["v" + row[0]], row[2], 9);
+        });
+
+        var tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          "#mcc-card",
+          { autoAlpha: 0, y: "2cqh" },
+          { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+          0.2,
+        );
+        tl.fromTo(
+          "#mcc-top",
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.25, ease: "none" },
+          0.55,
+        );
+        tl.fromTo(
+          ["#mcc-ul", "#mcc-mid"],
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.25, ease: "none" },
+          0.8,
+        );
+        tl.fromTo(
+          "#mcc-line2",
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.25, ease: "none" },
+          1.05,
+        );
+        /* the marker draws the ellipse around the circled word */
+        tl.set("#mcc-ellipse", { autoAlpha: 1 }, 1.3);
+        tl.fromTo(
+          "#mcc-ellipse ellipse",
+          { strokeDasharray: 100, strokeDashoffset: 100 },
+          { strokeDashoffset: 0, duration: 0.55, ease: "power1.inOut" },
+          1.3,
+        );
+        gsap.set("#mcc-ellipse", { autoAlpha: 0 });
+        /* rows land, each check draws itself on */
+        [1, 2, 3].forEach(function (n, i) {
+          var at = 1.9 + i * 0.55;
+          tl.fromTo(
+            "#mcc-row" + n,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 0.25, ease: "none" },
+            at,
+          );
+          tl.fromTo(
+            "#mcc-row" + n + " .mcc-check path",
+            { strokeDasharray: 100, strokeDashoffset: 100 },
+            { strokeDashoffset: 0, duration: 0.35, ease: "power1.in" },
+            at + 0.25,
+          );
+        });
+        tl.set({}, {}, 4.5);
+        tl.seek(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines[compositionId] = tl;
+      })();
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

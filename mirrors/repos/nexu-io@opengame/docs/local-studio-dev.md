@@ -31,7 +31,8 @@ Open `http://127.0.0.1:5173/explore`:
 
 ### Testing Signed-In Flows
 - Guest views work immediately without credentials.
-- For signed-in views and write actions, sign in to the staging environment in your browser, then open `http://127.0.0.1:5173/__dev-auth` and paste either your `om_session` cookie value or a Bearer token (or save `APP_REMOTE_STUDIO_COOKIE` / `APP_REMOTE_STUDIO_TOKEN` in `.env.local`).
+- Start a full-page sign-in from the local Studio page. The browser signs in on the target environment and returns to the original local route in the same tab. Keep using the local URL and port printed by Vite to see your edits.
+- You can also open `/__dev-auth` on the local server and select **Sign in with Studio and return to the local preview**. Manual cookie or token overrides take precedence over browser sign-in. Clear them before using this flow.
 
 ## 3. Full-Stack Local Cloud Backend (Optional, Docker)
 

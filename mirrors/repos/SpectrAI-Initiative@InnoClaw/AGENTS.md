@@ -10,7 +10,7 @@ When those sources conflict, use them in this order:
 2. `package.json` scripts
 3. `docs/开发说明.md` for running and deploying
 
-There is no staging environment. The online VM is production. Do not run `./scripts/docker-up-online.sh`, edit the online env file, or try migrations against the online container until the change has been verified in the local container. Do not start the app with `npm run dev`, `npm run dev:no-auth`, `npm start`, or PM2.
+The online VM is production. Pre (`https://pre.innoscale.cn`, `scripts/docker-up-pre.sh`, SSM `innoscale-docker-pre`) is a separate CVM on the same stack that **shares** prod business DB (`innoscale`), billing DB (`innoscale_billing`), and the prod COS bucket; sandboxes stay on the pre AGS tool/Relay, isolated by `CONTROL_PLANE_ENV=pre` vs `prod`. Pre start runs migrations against those shared schemas—only ship backward-compatible migrations that already passed daily. See「预发环境」in `docs/开发说明.md`. Do not run `./scripts/docker-up-online.sh`, edit the online env file, or try migrations against the online container until the change has been verified in the local container and on pre. Do not start the product with PM2. The product stack (gateway + web + api) starts only through `scripts/docker-up-local.ps1` / `scripts/docker-up-local.sh`. Host `npm run dev` starts the Vite SPA and the Fastify API together for local work; it does not replace Docker, the gateway, or Keycloak.
 
 Node.js `24+` (`package.json` `engines`). Use `npm`. The database is MySQL 8 through Drizzle (`DATABASE_URL=mysql://...`); see `docs/database.md`.
 
@@ -18,12 +18,21 @@ Node.js `24+` (`package.json` `engines`). Use `npm`. The database is MySQL 8 thr
 
 - App runs only via Docker. Local entry: `scripts/docker-up-local.ps1` / `scripts/docker-up-local.sh`. Online entry: `scripts/docker-up-online.sh`.
 - Start scripts set `COMPOSE_PROJECT_NAME=innoscale` so image/container names stay on brand even if the host folder is still named something else.
-- App image builds from `DEPS_IMAGE` (`innoscale-deps`, skips `npm ci`) then `BASE_IMAGE` (`innoscale-base`) for builder/runner. Build deps with `scripts/docker-build-deps.ps1` / `.sh` (builds base if missing). Start scripts build base/deps when missing. Override with `DEPS_IMAGE` / `BASE_IMAGE` (or `INNOSCALE_*`).
-- **Cloud topology:** workstation/online CVM runs the `innoscale` app container plus an Nginx gateway (same-origin `/auth` → Keycloak). Business MySQL and Keycloak (plus Keycloak’s own MySQL) live on Tencent Cloud as separate daily / prod stacks. Architecture diagrams: `docs/开发说明.md`, `docs/用户与部署说明.md`.
+- One shared base image: `BASE_IMAGE` / `innoscale-base` (`Dockerfile.base`: Ubuntu + Node + build tools + api runtime apt deps `docker.io` / `libreoffice-impress` / `fonts-noto-cjk`). Canonical CCR ref: `ccr.ccs.tencentyun.com/innoscale/innoscale-base:24.04-node24.22.3` (private). Login: `scripts/docker-ccr-login.ps1` / `.sh` (`CCR_USERNAME`/`CCR_PASSWORD` or Desktop `CCR-Login.csv`). `docker-up-*` call `docker-ensure-base` (local → CCR pull → build). Publish with `docker-build-base --push` / `-Push` only when `Dockerfile.base` changes. `web` / `api` build from it (each runs its own `npm ci`). `BASE_IMAGE` is `localhost/innoscale-base:…` on Windows Docker Desktop and short `innoscale-base:…` on Linux (pre/online). There is no `innoscale-deps` / `DEPS_IMAGE` layer.
+- **Cloud topology:** workstation/online CVM runs `web` (SPA) + `api` (control plane) + an Nginx gateway (same-origin `/auth` → Keycloak) + an optional `opencode` sidecar. Product HTTP and `drizzle/` migrations run in `apps/api` at startup. Business MySQL and Keycloak (plus Keycloak’s own MySQL) live on Tencent Cloud as separate daily / prod stacks. **Architecture (layers, modules, request paths):** `docs/架构.md`. Runbook: `docs/开发说明.md`. Deploy/user topology: `docs/用户与部署说明.md`.
 - App env sets `DATABASE_URL` + `AUTH_OIDC_*` + `COS_*` (no `KC_DB_*`). Browser issuer is same-origin `/auth/realms/...`; token/jwks hit Keycloak upstream directly. Local → daily MySQL / daily Keycloak / COS 桶 `innoscale-agent-history-daily-*`. Online → prod MySQL / prod Keycloak / COS 桶 `innoscale-agent-history-prod-*`. Prod still may serve live data from database `innoclaw` until cutover to pre-created `innoscale`. Agent 会话正文在腾讯云 COS，按 `workspace.ownerUserId` 分前缀；桶名与 CAM 密钥经 SSM（`innoscale-docker-local` / `innoscale-docker-online`）物化，daily 与 prod 互不能写对方桶。MySQL 不存对话 blob。
-- `docker-up-local` / `docker-up-online` call `scripts/assert-mysql-url.py` (and check upstream OIDC discovery) before `compose up` with the gateway overlay. They do not start host MySQL or local Keycloak (`keycloak-local.*` is retired).
-- Sealed env files live in `config/secrets/`. Secrets are Tencent Cloud SSM references (`ssm:AUTH_SECRET`, …). SSM secret names: `innoscale-docker-local`, `innoscale-docker-online`. Publish/materialize with `scripts/ssm-env.ps1` / `scripts/ssm-env.sh`. Never commit `.env.docker.local` / `.env.docker.online` or plaintext cloud API keys.
-- CLI plugin path is `plugins/innoscale-cli` (bin `innoscale`). Auth cookies are `INNOSCALE_session*`.
+- `docker-up-local` / `docker-up-online` call `scripts/assert-mysql-url.py` (and check upstream OIDC discovery) before `compose up` with the gateway overlay. They do not start host MySQL or local Keycloak.
+- Sealed env files live in `config/secrets/`. Secrets are Tencent Cloud SSM references (`ssm:AUTH_SECRET`, …). SSM secret names: `innoscale-docker-local`, `innoscale-docker-online`, `innoscale-docker-pre`. Pre’s `DATABASE_URL` / `BILLING_DATABASE_URL` / `COS_*` must resolve to the same prod resources as online; `CONTROL_PLANE_ENV` is `pre` / `prod` / `daily`. Publish/materialize with `scripts/ssm-env.ps1` / `scripts/ssm-env.sh`. Never commit `.env.docker.local` / `.env.docker.online` / `.env.docker.pre` or plaintext cloud API keys.
+- Auth cookies are `INNOSCALE_session*`. The `plugins/` CLI and `bin.innoscale` are gone.
+
+## Frontend SPA (`apps/web`)
+
+- `apps/web` has its own `tsconfig`, ESLint and Vitest configs; the root `tsc` and Vitest skip `apps/`, and the root ESLint skips `apps/web` only (`apps/api` has no config of its own and is linted from the root). The root is not an npm workspace, so use `npm --prefix apps/web run <script>` (`dev`, `typecheck`, `lint`, `test`, `build`).
+- Production browser entry is the Compose service `web` (Vite SPA). All `/api` goes to `api`. `vite` is the specified dev mode for `apps/web`; `VITE_API_MOCK=1 npm --prefix apps/web run dev` serves a mock control plane from the dev server.
+- `apps/web/mock-app/` is a stand-in for the official OpenCode App build, used only by that mock mode. Business code must not import it, and it must not reach the production bundle; `apps/web/src/api/mock/` and `vite.mock.ts` are under the same rule.
+- Business code must not import `resource/opencode`. The official App is loaded through the manifest contract in `apps/web/src/features/agent-runtime/opencode/`. Agent interaction lives only inside `#opencode-slot`.
+- The session rail reads COS through the existing `/api/workspaces/:id/agent-sessions/**` routes. Do not add a second source of truth for sessions.
+- Open contracts with the control plane and the Runtime owner, plus what is not done yet: `apps/web/README.md`.
 
 ## Keycloak Daily And Prod
 
@@ -37,14 +46,16 @@ Do not delete users or copy identities across environments. Theme auto-redirect 
 
 Product code and the runbook:
 
-- `src/` application code
+- `src/` shared libraries imported by `apps/api` (and some shared types used by `apps/web` via path aliases where configured).
 - `scripts/` repository scripts
 - `drizzle/` database migrations
 - `docs/开发说明.md` local and online runbook
-- `public/` shipped static assets
+- `public/` shipped static assets (plus optional local-only `public/opencode-app/`, not committed)
 - `site/` homepage images
-- `Dockerfile` / `Dockerfile.base` app and reusable base images
-- `plugins/innoscale-cli/` local CLI plugin
+- `Dockerfile.base` shared Ubuntu+Node(+api apt) base; `apps/api/Dockerfile` and `apps/web/Dockerfile` are the Compose image builds.
+- `apps/api/` Fastify control plane: product `/api` and the agent runtime. Never imports `next`. Runs `drizzle/` migrations at startup.
+- `deploy/opencode/` OpenCode runtime image and config
+- `apps/web/` frontend SPA (Vite + React) that hosts the official OpenCode App; Compose service `web` is the browser page entry.
 
 Scratch. Do not import these into shipped code:
 
@@ -74,12 +85,20 @@ Before review:
 npm run lint
 npm test
 npx tsc --noEmit
-NEXT_TELEMETRY_DISABLED=1 npm run build
+npm run build
 ```
 
-`npm run build` runs `npm run verify:standalone`. The build fails if the standalone artifact is missing the compiled authentication proxy or contains runtime data, credentials, backups, repository source, tests, documentation, or local scratch. Keep new runtime paths outside the Docker build context. Change the verifier only when a shipped runtime asset is intentionally required.
+`npm run build` builds `apps/web` (Vite) and then `apps/api` (tsup). `npx tsc --noEmit` is the fast type check of the root shared tree under `src/`. `npm run build` is the production check for the SPA and the control plane.
 
-`npx tsc --noEmit` is the fast type check. `npm run build` is the production check.
+## Dialogue Acceptance
+
+Browser acceptance for agent dialogues lives in `accept/dialogue-lifecycle-selenium`. Drive the real product UI with Selenium: select the session in the rail and click Continue (「启动沙箱并继续对话」). A page-injected API script is not this acceptance.
+
+- Concurrency N means N dialogues running at the same time inside one browser window. One window, one tab, N rail sessions.
+- Reuse a browser window or session cookie that is already signed in. A restart reuses that login; it does not open another login window.
+- Run the loop and fix what breaks in the same pass. When the run goes quiet, inspect the page and the log before continuing. The runner itself treats a long stretch with no new progress as stuck, records that, releases the sandbox, and moves on.
+- The build you are looking at has to be the one you just changed. Watch the local stack by running acceptance against local. Watch pre only after that change is deployed to pre. An edit that stays in the local accept scripts runs against the target environment directly.
+- Prove resume: leave a running dialogue, open the other, then come back. The same session continues.
 
 ## Database
 
@@ -93,23 +112,36 @@ NEXT_TELEMETRY_DISABLED=1 npm run build
 
 ## API Routes
 
-- `src/app/api/**/route.ts` handles HTTP only: parsing, auth, validation, status codes, response shape.
+- Product HTTP lives in `apps/api` (Fastify plugins under `apps/api/src/product/` and related modules). Handlers do parsing, auth, validation, status codes, and response shape.
 - Put reusable logic in `src/lib/` or `src/core/`.
-- Return `4xx` for caller mistakes. Use `src/lib/api-errors.ts` for non-streaming JSON errors.
-- Cover behavior changes in the colocated `route.test.ts`.
+- Return `4xx` for caller mistakes. Prefer shared error helpers already used by the control plane.
+- Cover behavior changes in the colocated `*.test.ts`.
 
 ## Agent, Tools, And Deep Research
 
 - Keep prompts, provider wiring, tool registration, and orchestration out of UI components and route handlers.
-- Tool availability and privilege boundaries live in `src/lib/ai/tool-names.ts` and `src/lib/ai/tools/`.
+- Tool availability and privilege boundaries live in `src/lib/ai/tool-names.ts` and `src/lib/ai/tools/` where those modules still exist for shared policy; agent execution itself is OpenCode via the Gateway.
 - New tools default to least privilege. High-risk tools require an explicit opt-in, the same split as `ALL_TOOLS` and `K8S_TOOLS`.
 - A new tool, mode, provider, or role needs a stable name, allow and deny tests, and a `docs/开发说明.md` note only when an operator must configure it.
 - Validate workspace paths, tool inputs, and execution context through shared helpers. Do not add filesystem or exec access that skips workspace validation.
 - Prompt, doctrine, and role text live in code-backed prompt files or registries, not inline UI strings. Update parsers, status names, and UI copy together.
-- Streaming or resume changes must be reviewed across the API route, `src/lib/agent/agent-stream-manager.ts`, and any localStorage or session-key consumer.
-- Deep-research roles, doctrine, workflow policy, and UI assumptions stay aligned across `src/lib/deep-research/`, `src/app/api/deep-research/`, and `src/components/deep-research/`.
+- Streaming or resume changes must be reviewed across the control-plane Gateway, runtime routes, and any localStorage or session-key consumer.
+- Deep-research roles, doctrine, workflow policy, and UI assumptions stay aligned across `src/lib/deep-research/` and the control-plane product routes that expose them.
 - Remote execution and cluster operations stay auditable and behind an explicit config or approval gate.
 - Surface failures. Do not add a silent fallback when provider or orchestration branching changes.
+
+## Agent Runtime
+
+`AGENT_RUNTIME` must be `opencode` (or unset, which defaults to `opencode`). Any other value fails startup (`src/lib/agent-runtime.ts`). `POST /api/agent` answers **410**.
+
+- `opencode`: agent sessions run on OpenCode 2.4.3 through the control plane (`apps/api`).
+- `apps/api` reuses transport-free modules under `src/lib` (`auth/session-context.ts`, `auth/session-token.ts`, `auth/session-signature.ts`, `auth/workspace-access.ts`, `db`, `storage/agent-history.ts`).
+- Authenticate with `apps/api/src/auth.ts`, which checks the signature cookie too; never read the session cookie directly.
+- Runtime sessions live in MySQL (`agent_runtime_sessions`), keyed by the product session. Resolve session ids and directories from the authenticated mapping, never from the client.
+- Before `apps/web` mounts the official App it calls `GET /api/agent-runtime/config` and `GET|POST /api/workspaces/:workspaceId/agent-sessions/:sessionId/runtime`. `open` never starts anything; `continue` binds the product session and creates its first runtime session through `gateway/upstream.ts`. These routes refuse with 403, never 404 (the frontend reads a 404 as “no such interface yet”), and every error body carries a `code`. Their shapes are pinned by `apps/api/src/testing/fixtures/agent-runtime.json`, which the frontend's tests read too: change both sides together.
+- Never translate OpenCode events into UI messages. The control plane forwards the runtime's HTTP and SSE unchanged.
+- The browser reaches the runtime only through the Gateway (`/api/opencode/*`, `apps/api/src/gateway/`). Its route policy is a denylist in `gateway/policy.ts`, judged on the decoded and resolved path. When the runtime version changes, compare its route list against that file before upgrading.
+- Validate with `npm --prefix apps/api run typecheck && npm --prefix apps/api test` in addition to the root commands. When the Gateway, the runtime routes or the runtime version change, also run `scripts/opencode-smoke.sh`: it exercises them against a real OpenCode 2.1.4 (gate 4 is the evidence for gate I1; gate 5 compares the runtime routes' real answers with the shared fixture and sends the official App's first requests through the Gateway; `scripts/opencode-smoke.sh browser` runs the real `apps/web` pages against the control plane with a probe page in place of the official App, the runbook's gate 6). Runtime facts and local setup are in `docs/开发说明.md`, section「Agent 运行时：OpenCode」.
 
 ## Layout And Tests
 

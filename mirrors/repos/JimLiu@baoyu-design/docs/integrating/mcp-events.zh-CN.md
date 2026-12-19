@@ -340,7 +340,7 @@ export function verifyWebhook(secret, headers, body, toleranceSec = 300) {
 
 | 服务端 | 谁订阅 | 收到什么 |
 | --- | --- | --- |
-| daemon | 你的请求所指的会话：桥的 `X-Open-Artifacts-Session`（来自 profile 的会话变量或 `OPEN_ARTIFACTS_SESSION`），或 `_meta` 里的 `sessionId`，和工具调用一样；都没有就按调用所在的文件夹 | 发给这个会话的反馈，也就是它拥有的作品上的反馈 |
+| daemon | 和工具调用一样，依次按 `_meta` 中的会话 ID（`sessionId`、`threadId` 或 `conversationId`）、桥的 `X-Open-Artifacts-Session`、进程或近期会话的唯一匹配来判断。都无法确定就用调用所在的文件夹 | 发给这个会话的反馈，也就是它拥有的作品上的反馈 |
 | 站点 | 一个 MCP 连接：一个带 `comments` 权限的 OAuth 令牌 | 它的主人在这样的作品上收到的反馈：这个连接读过（`Artifact read`）、建过或改过（`publish`），或用 `ArtifactData` 写过文档的作品 |
 
 换一个会话，或同一个人的另一个连接，什么都收不到。站点上，没有任何连接碰过的作品上的反馈，留给 Link、点名这个作品的工具调用或

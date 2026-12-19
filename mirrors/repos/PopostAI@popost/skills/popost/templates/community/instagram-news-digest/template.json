@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-news-digest",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "本期值得知道的更新",
+      "summary": "用一期主题统领多条独立更新，每页一条消息，固定事实、影响和来源字段。",
+      "useWhen": "逐条卡片适合翻页阅读；与现有同页多栏新闻网格区分，风格差异不单独计数。",
+      "instructions": "本期范围、各条更新、图片、实际影响及出处",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "News Digest",
+      "summary": "Create an Instagram news carousel using the news digest structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the news digest format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-news-digest/page-01-f5720a57cb77.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-02-48072cba9294.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-03-70c64dd452f1.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-04-dc964ba94e5c.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-05-b45800ab4fb0.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-06-4b5c0dd9e1be.webp",
+    "https://static.popost.ai/templates/instagram-news-digest/page-07-14b17af4bf4c.webp"
+  ],
+  "match": {
+    "goals": [
+      "本期值得知道的更新",
+      "News Digest",
+      "资讯摘要",
+      "本期更新",
+      "news digest",
+      "newsletter feature digest",
+      "trend application cards"
+    ],
+    "imageCues": [
+      "酒红／奶油的轻松资讯拼贴，封面上半用实际事件相关独立物件与短标注，粉色细新闻带分隔下方轻衬线主题，不让剪贴遮住字",
+      "新闻带在内页重复，圆润彩色无衬线卡题与居中简短事件说明"
+    ],
+    "exclusions": [
+      "一件事的新闻图文",
+      "Single-event News"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/ba53237b75a139050572f75be6dc231eef2048ca06e542bfcc74a45a6a1dd61b.webp"
+}

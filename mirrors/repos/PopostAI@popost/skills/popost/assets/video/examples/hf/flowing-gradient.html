@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/flowing-gradient, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its WebGPU shader (FlowingGradient, written at run time by the shaders library, MIT) translated to WebGL2 (tools/video/hyperframes-shaders.json) and drawn from the scene's time; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      [data-composition-id="flowing-gradient"] canvas[data-shader] {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        background: #000;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Bands of orange and violet flow across the frame in a smooth gradient. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+ "class": "background",
+ "tags": [
+  "webgpu",
+  "webgpu-shader",
+  "background",
+  "gradient",
+  "color",
+  "flow"
+ ],
+ "seconds": 2,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // A page that draws on the HyperFrames seek event gets it for every frame; what it waits for resolves before the frame is taken.
+        window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: seconds, waitUntil: function () {} } }));
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      data-composition-id="flowing-gradient"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+     
+      data-no-timeline
+      style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000"
+    >
+      <canvas data-shader="FlowingGradient" width="1920" height="1080"></canvas>
+    </div>
+    <script type="application/json" id="popost-shader">{"vert":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nsmooth out vec2 _vs2fs_location0;\n\nvoid main() {\n    uint vertexIndex = uint(gl_VertexID);\n    fullScreenTriangle_Output _tmp_return = fullScreenTriangle_Output(vec4(vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0))[vertexIndex], 0.0, 1.0), vec2[3](vec2(0.0, 1.0), vec2(2.0, 1.0), vec2(0.0, -1.0))[vertexIndex]);\n    gl_Position = _tmp_return.pos;\n    _vs2fs_location0 = _tmp_return.uv;\n    return;\n}\n\n","frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nstruct padded {\n    float _opacity;\n    float _pad0_;\n    float _pad1_;\n    float _pad2_;\n};\nstruct struct_1_ {\n    vec4 colorA;\n    vec4 colorB;\n    vec4 colorC;\n    vec4 colorD;\n    float colorSpace;\n    float speed;\n    float distortion;\n    float seed;\n    float _opacity;\n    float _animTime;\n    vec3 convA;\n    vec3 convB;\n    vec3 convC;\n    vec3 convD;\n};\nstruct struct_2_ {\n    float time;\n    vec2 viewportSize;\n    vec2 logicalViewportSize;\n    float aspect;\n    vec2 pointer;\n    float pointerActive;\n};\nstruct combined {\n    padded n_root;\n    struct_1_ n_fx;\n    struct_2_ _sys;\n};\nstruct MixStep {\n    vec3 conv;\n    float alpha;\n};\nstruct final_Input {\n    vec2 uv;\n};\nlayout(std140) uniform combined_block_0Fragment { combined _group_0_binding_0_fs; };\n\nsmooth in vec2 _vs2fs_location0;\nout vec4 _fs2p_location0;\n\nfloat mxFade(float t) {\n    return (((t * t) * t) * ((t * ((t * 6.0) - 15.0)) + 10.0));\n}\n\nuint mxRotl32_(uint x, int k) {\n    return ((x \u003c\u003c uint(k)) | (x >> uint((32 - k))));\n}\n\nuint mxBjfinal(uint a0_, uint b0_, uint c0_) {\n    uint a = 0u;\n    uint b = 0u;\n    uint c = 0u;\n    a = a0_;\n    b = b0_;\n    c = c0_;\n    uint _e6 = c;\n    uint _e7 = b;\n    c = (_e6 ^ _e7);\n    uint _e9 = c;\n    uint _e10 = b;\n    uint _e12 = mxRotl32_(_e10, 14);\n    c = (_e9 - _e12);\n    uint _e14 = a;\n    uint _e15 = c;\n    a = (_e14 ^ _e15);\n    uint _e17 = a;\n    uint _e18 = c;\n    uint _e20 = mxRotl32_(_e18, 11);\n    a = (_e17 - _e20);\n    uint _e22 = b;\n    uint _e23 = a;\n    b = (_e22 ^ _e23);\n    uint _e25 = b;\n    uint _e26 = a;\n    uint _e28 = mxRotl32_(_e26, 25);\n    b = (_e25 - _e28);\n    uint _e30 = c;\n    uint _e31 = b;\n    c = (_e30 ^ _e31);\n    uint _e33 = c;\n    uint _e34 = b;\n    uint _e36 = mxRotl32_(_e34, 16);\n    c = (_e33 - _e36);\n    uint _e38 = a;\n    uint _e39 = c;\n    a = (_e38 ^ _e39);\n    uint _e41 = a;\n    uint _e42 = c;\n    uint _e44 = mxRotl32_(_e42, 4);\n    a = (_e41 - _e44);\n    uint _e46 = b;\n    uint _e47 = a;\n    b = (_e46 ^ _e47);\n    uint _e49 = b;\n    uint _e50 = a;\n    uint _e52 = mxRotl32_(_e50, 14);\n    b = (_e49 - _e52);\n    uint _e54 = c;\n    uint _e55 = b;\n    c = (_e54 ^ _e55);\n    uint _e57 = c;\n    uint _e58 = b;\n    uint _e60 = mxRotl32_(_e58, 24);\n    c = (_e57 - _e60);\n    uint _e62 = c;\n    return _e62;\n}\n\nuint mxHashInt2_(int x_1, int y, int z) {\n    uint a_2 = (3735928584u + uint(x_1));\n    uint b_2 = (3735928584u + uint(y));\n    uint c_1 = (3735928584u + uint(z));\n    uint _e10 = mxBjfinal(a_2, b_2, c_1);\n    return _e10;\n}\n\nfloat mxGradientFloat3_(uint hash, float x_2, float y_1, float z_1) {\n    bool local = false;\n    uint h = (hash & 15u);\n    float u = ((h \u003c 8u) ? x_2 : y_1);\n    if (!((h == 12u))) {\n        local = (h == 14u);\n    } else {\n        local = true;\n    }\n    bool _e17 = local;\n    float inner = (_e17 ? x_2 : z_1);\n    float v_1 = ((h \u003c 4u) ? y_1 : inner);\n    float uu = (((h & 1u) != 0u) ? -(u) : u);\n    float vv = (((h & 2u) != 0u) ? -(v_1) : v_1);\n    return (uu + vv);\n}\n\nfloat mxTrilerp(float v0_, float v1_, float v2_, float v3_, float v4_, float v5_, float v6_, float v7_, float s, float t_1, float r) {\n    float s1_ = (1.0 - s);\n    float t1_ = (1.0 - t_1);\n    float r1_ = (1.0 - r);\n    return ((r1_ * ((t1_ * ((v0_ * s1_) + (v1_ * s))) + (t_1 * ((v2_ * s1_) + (v3_ * s))))) + (r * ((t1_ * ((v4_ * s1_) + (v5_ * s))) + (t_1 * ((v6_ * s1_) + (v7_ * s))))));\n}\n\nfloat mxGradientScale3d(float v) {\n    return (0.982 * v);\n}\n\nfloat mxPerlinNoiseFloat3_(vec3 p) {\n    int X = int(floor(p.x));\n    int Y = int(floor(p.y));\n    int Z = int(floor(p.z));\n    float fx = (p.x - float(X));\n    float fy = (p.y - float(Y));\n    float fz = (p.z - float(Z));\n    float _e19 = mxFade(fx);\n    float _e20 = mxFade(fy);\n    float _e21 = mxFade(fz);\n    uint _e22 = mxHashInt2_(X, Y, Z);\n    float _e23 = mxGradientFloat3_(_e22, fx, fy, fz);\n    uint _e26 = mxHashInt2_((X + 1), Y, Z);\n    float _e29 = mxGradientFloat3_(_e26, (fx - 1.0), fy, fz);\n    uint _e32 = mxHashInt2_(X, (Y + 1), Z);\n    float _e35 = mxGradientFloat3_(_e32, fx, (fy - 1.0), fz);\n    uint _e40 = mxHashInt2_((X + 1), (Y + 1), Z);\n    float _e45 = mxGradientFloat3_(_e40, (fx - 1.0), (fy - 1.0), fz);\n    uint _e48 = mxHashInt2_(X, Y, (Z + 1));\n    float _e51 = mxGradientFloat3_(_e48, fx, fy, (fz - 1.0));\n    uint _e56 = mxHashInt2_((X + 1), Y, (Z + 1));\n    float _e61 = mxGradientFloat3_(_e56, (fx - 1.0), fy, (fz - 1.0));\n    uint _e66 = mxHashInt2_(X, (Y + 1), (Z + 1));\n    float _e71 = mxGradientFloat3_(_e66, fx, (fy - 1.0), (fz - 1.0));\n    uint _e78 = mxHashInt2_((X + 1), (Y + 1), (Z + 1));\n    float _e85 = mxGradientFloat3_(_e78, (fx - 1.0), (fy - 1.0), (fz - 1.0));\n    float _e86 = mxTrilerp(_e23, _e29, _e35, _e45, _e51, _e61, _e71, _e85, _e19, _e20, _e21);\n    float _e87 = mxGradientScale3d(_e86);\n    return _e87;\n}\n\nfloat mxNoiseFloat3_(vec3 p_1) {\n    float _e1 = mxPerlinNoiseFloat3_(p_1);\n    return _e1;\n}\n\nvec4 chainedWarpStep(vec2 pos, float scale, float z_2, vec2 offA, vec2 offB, float k_1, float strength) {\n    vec3 wp = vec3((pos.x * scale), (pos.y * scale), z_2);\n    float _e17 = mxNoiseFloat3_((wp + vec3(offA.x, offA.y, 0.0)));\n    float _e23 = mxNoiseFloat3_((wp + vec3(offB.x, offB.y, 0.0)));\n    return vec4((pos.x + ((_e17 * k_1) * strength)), (pos.y + ((_e23 * k_1) * strength)), _e17, _e23);\n}\n\nvec3 awMix(vec3 a_1, vec3 b_1, float wA, float wB, float sw) {\n    return (((a_1 * wA) + (b_1 * wB)) / vec3(sw));\n}\n\nMixStep mixInSpace(vec3 convA, float alphaA, vec3 convB, float alphaB, float t_2) {\n    float weightA = (alphaA * (1.0 - t_2));\n    float weightB = (alphaB * t_2);\n    float totalWeight = (weightA + weightB);\n    float safeWeight = max(totalWeight, 0.001);\n    vec3 _e12 = awMix(convA, convB, weightA, weightB, safeWeight);\n    return MixStep(_e12, totalWeight);\n}\n\nvec3 oklchToOklab(vec3 lch) {\n    float L = lch.x;\n    float C = lch.y;\n    float h_1 = lch.z;\n    return vec3(L, (C * cos(h_1)), (C * sin(h_1)));\n}\n\nvec3 oklabToRgb(vec3 lab) {\n    float L_1 = lab.x;\n    float a_3 = lab.y;\n    float b_3 = lab.z;\n    float l = ((L_1 + (a_3 * 0.39633778)) + (b_3 * 0.21580376));\n    float m = ((L_1 - (a_3 * 0.105561346)) - (b_3 * 0.06385417));\n    float s_1 = ((L_1 - (a_3 * 0.08948418)) - (b_3 * 1.2914855));\n    float l_1 = pow(l, 3.0);\n    float m_1 = pow(m, 3.0);\n    float s_2 = pow(s_1, 3.0);\n    return vec3((((l_1 * 4.0767417) - (m_1 * 3.3077116)) + (s_2 * 0.23096994)), (((l_1 * -1.268438) + (m_1 * 2.6097574)) - (s_2 * 0.34131938)), (((l_1 * -0.0041960864) - (m_1 * 0.7034186)) + (s_2 * 1.7076147)));\n}\n\nvec3 sRGBToP3_(vec3 srgb) {\n    float r_1 = (((srgb.x * 0.8224621) + (srgb.y * 0.177538)) + (srgb.z * 0.0));\n    float g = (((srgb.x * 0.0331941) + (srgb.y * 0.9668058)) + (srgb.z * 0.0));\n    float b_4 = (((srgb.x * 0.0170826) + (srgb.y * 0.0723974)) + (srgb.z * 0.9105199));\n    return vec3(r_1, g, b_4);\n}\n\nvec4 mixPreconvertedColors(vec3 convA_1, vec3 convB_1, float alphaA_1, float alphaB_1, float t_3) {\n    float weightA_1 = (alphaA_1 * (1.0 - t_3));\n    float weightB_1 = (alphaB_1 * t_3);\n    float totalWeight_1 = (weightA_1 + weightB_1);\n    float safeWeight_1 = max(totalWeight_1, 0.001);\n    vec3 _e12 = awMix(convA_1, convB_1, weightA_1, weightB_1, safeWeight_1);\n    vec3 _e13 = oklchToOklab(_e12);\n    vec3 _e14 = oklabToRgb(_e13);\n    vec3 _e15 = sRGBToP3_(_e14);\n    return vec4(_e15, totalWeight_1);\n}\n\nvec3 linearToSrgb(vec3 color) {\n    vec3 a_4 = ((pow(color, vec3(0.41666)) * 1.055) - vec3(0.055));\n    vec3 b_5 = (color * 12.92);\n    bvec3 factor = lessThanEqual(color, vec3(0.0031308));\n    return mix(a_4, b_5, factor);\n}\n\nvec3 tone_linear(vec3 color_1) {\n    return vec3(color_1.x, color_1.y, color_1.z);\n}\n\nvoid main() {\n    final_Input in_ = final_Input(_vs2fs_location0);\n    vec2 uv = vec2(0.0);\n    vec4 composed_19_ = vec4(0.0);\n    uv = in_.uv;\n    vec2 _e3 = uv;\n    vec2 flowCentred_9_ = (_e3 - vec2(0.5));\n    float _e11 = _group_0_binding_0_fs._sys.viewportSize.x;\n    float _e16 = _group_0_binding_0_fs._sys.viewportSize.y;\n    float aspect_10_ = (_e11 / max(_e16, 1e-6));\n    float _e23 = _group_0_binding_0_fs.n_fx._animTime;\n    float flowTime_12_ = (_e23 * 0.075);\n    float _e29 = _group_0_binding_0_fs.n_fx.seed;\n    float flowSeed_13_ = (_e29 * 0.17);\n    float flowStrength_14_ = _group_0_binding_0_fs.n_fx.distortion;\n    float _e49 = mxNoiseFloat3_(vec3(((flowCentred_9_.x * 0.8) + (flowTime_12_ * 0.4)), ((flowCentred_9_.y * 0.8) - (flowTime_12_ * 0.25)), flowSeed_13_));\n    float flowAngle_11_ = ((_e49 * 12.566371) * flowStrength_14_);\n    vec2 flowSpun_8_ = vec2(((vec2(flowCentred_9_.x, (flowCentred_9_.y / aspect_10_)).x * cos(flowAngle_11_)) - (vec2(flowCentred_9_.x, (flowCentred_9_.y / aspect_10_)).y * sin(flowAngle_11_))), ((vec2(flowCentred_9_.x, (flowCentred_9_.y / aspect_10_)).x * sin(flowAngle_11_)) + (vec2(flowCentred_9_.x, (flowCentred_9_.y / aspect_10_)).y * cos(flowAngle_11_))));\n    vec2 flowRot_7_ = vec2(flowSpun_8_.x, (flowSpun_8_.y * aspect_10_));\n    float flowShearX_6_ = (flowRot_7_.x + ((sin(((flowRot_7_.y * 5.0) + (flowTime_12_ * 2.0))) / 50.0) * flowStrength_14_));\n    vec4 _e123 = chainedWarpStep(vec2(flowShearX_6_, (flowRot_7_.y + ((sin(((flowShearX_6_ * 7.5) + (flowTime_12_ * 2.0))) / 25.0) * flowStrength_14_))), 2.0, ((flowTime_12_ * 0.5) + flowSeed_13_), vec2(5.2, 1.3), vec2(1.7, 9.2), 0.25, flowStrength_14_);\n    float flowHardness_4_ = pow(((_e123.z * 0.5) + 0.5), 1.5);\n    float flowEdge_3_ = mix(0.5, 0.008, flowHardness_4_);\n    float flowTz_16_ = ((flowTime_12_ * 0.3) + flowSeed_13_);\n    vec4 _e146 = chainedWarpStep(_e123.xy, 1.5, flowTz_16_, vec2(8.3, 2.8), vec2(3.1, 7.4), 0.2, flowStrength_14_);\n    float _e156 = mxNoiseFloat3_(vec3((_e146.x * 1.8), (_e146.y * 1.8), flowTz_16_));\n    float flowT1_2_ = smoothstep((flowEdge_3_ * -1.0), flowEdge_3_, _e156);\n    vec3 _e161 = _group_0_binding_0_fs.n_fx.convA;\n    float _e166 = _group_0_binding_0_fs.n_fx.colorA.w;\n    vec3 _e170 = _group_0_binding_0_fs.n_fx.convB;\n    float _e175 = _group_0_binding_0_fs.n_fx.colorB.w;\n    MixStep _e176 = mixInSpace(_e161, _e166, _e170, _e175, flowT1_2_);\n    vec3 _e180 = _group_0_binding_0_fs.n_fx.convC;\n    float _e185 = _group_0_binding_0_fs.n_fx.colorC.w;\n    vec3 _e189 = _group_0_binding_0_fs.n_fx.convD;\n    float _e194 = _group_0_binding_0_fs.n_fx.colorD.w;\n    MixStep _e195 = mixInSpace(_e180, _e185, _e189, _e194, flowT1_2_);\n    float flowT2_18_ = smoothstep((flowEdge_3_ * -1.0), flowEdge_3_, _e123.w);\n    vec4 _e204 = mixPreconvertedColors(_e176.conv, _e195.conv, _e176.alpha, _e195.alpha, flowT2_18_);\n    composed_19_ = vec4(clamp((_e204.xyz * (((((_e146.z * 0.5) + 0.5) * 0.12) + 0.94) * (1.0 + ((max((1.0 - abs(((flowT1_2_ * 2.0) - 1.0))), (1.0 - abs(((flowT2_18_ * 2.0) - 1.0)))) * flowHardness_4_) * 0.35)))), vec3(0.0), vec3(1.0)), _e204.w);\n    vec4 _e245 = composed_19_;\n    vec3 _e247 = tone_linear(_e245.xyz);\n    vec3 _e248 = linearToSrgb(_e247);\n    float _e250 = composed_19_.w;\n    float _e253 = composed_19_.w;\n    _fs2p_location0 = vec4((_e248 * _e250), _e253);\n    return;\n}\n\n","uniforms":[{"block":"combined_block_0Fragment","bytes":"AACAPwAAAAAAAAAAAAAAAGHrRjsAAAAAcbr1OwAAgD9RjhY+U2EMPICSSj8AAIA/AACAP0n9lz1qlhM+AACAPwAAgD9RjhY+r9IRPQAAgD8AAIA/AACAPwAAAD8AAAAAAACAP28Sg7wAAAAAAAAAAKcK8T162YA9sopdvwAAAACjRAE/k96NPl0Hlr8AAAAAAPYxPzEZgT5Pqow+AAAAACvmNz/9s2k+IGIpPwAAAAAAAAAAAAAAAAAA8EQAAIdEAADwRAAAh0Q5juM/AAAAAAAAIMEAACDBAAAAAAAAAAA=","lines":[[100,-0.0160000008,0.999999992],[176,0,1]],"viewport":[184,192]}],"textures":[]}</script>
+<script>
+  /* popost: the WebGPU shader of the original, translated to WebGL2 and drawn from the scene's time. */
+  (function () {
+    var data = JSON.parse(document.getElementById('popost-shader').textContent);
+    var canvas = document.querySelector('canvas[data-shader]');
+    var gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('This scene needs WebGL2.');
+    var program = function (frag) {
+      var p = gl.createProgram();
+      [[gl.VERTEX_SHADER, data.vert], [gl.FRAGMENT_SHADER, frag]].forEach(function (stage) {
+        var sh = gl.createShader(stage[0]);
+        gl.shaderSource(sh, stage[1]);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+        gl.attachShader(p, sh);
+      });
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader: ' + gl.getProgramInfoLog(p));
+      return p;
+    };
+    var binding = 0;
+    var blocks = function (p, list) {
+      return list.map(function (u) {
+        var raw = atob(u.bytes), index = gl.getUniformBlockIndex(p, u.block);
+        var size = Math.max(raw.length, gl.getActiveUniformBlockParameter(p, index, gl.UNIFORM_BLOCK_DATA_SIZE));
+        var bytes = new Uint8Array((size + 15) & ~15);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var b = { at: binding++, buffer: gl.createBuffer(), bytes: bytes, floats: new Float32Array(bytes.buffer), u: u };
+        gl.uniformBlockBinding(p, index, b.at);
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferData(gl.UNIFORM_BUFFER, bytes, gl.DYNAMIC_DRAW);
+        return b;
+      });
+    };
+    var bind = function (list) { list.forEach(function (b) { gl.bindBufferBase(gl.UNIFORM_BUFFER, b.at, b.buffer); }); };
+    var textures = data.textures.map(function (t) {
+      if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('This scene needs float textures (EXT_color_buffer_float).');
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, t.size[0], t.size[1]);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      var fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      var p = program(t.frag), own = blocks(p, t.uniforms);
+      gl.viewport(0, 0, t.size[0], t.size[1]);
+      gl.useProgram(p);
+      bind(own);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { sampler: t.sampler, texture: tex };
+    });
+    var main = program(data.frag), uniforms = blocks(main, data.uniforms);
+    // Drawn at the size it is shown: the composition's size scaled as the scene's canvas fits it (as the shim does).
+    var fit = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+    var params = document.getElementById('popost-params'), cover = params && (JSON.parse(params.textContent).values || {}).fit === 'cover';
+    var k = Math.min(1, (cover ? Math.max : Math.min)(Number(fit[1]) / canvas.width, Number(fit[2]) / canvas.height));
+    canvas.width = Math.max(1, Math.round(canvas.width * k));
+    canvas.height = Math.max(1, Math.round(canvas.height * k));
+    uniforms.forEach(function (b) { (b.u.viewport || []).forEach(function (o) { b.floats[o / 4] = canvas.width; b.floats[o / 4 + 1] = canvas.height; }); });
+    var draw = function (seconds) {
+      uniforms.forEach(function (b) {
+        (b.u.lines || []).forEach(function (l) { b.floats[l[0] / 4] = l[1] + l[2] * seconds; });
+        (b.u.sines || []).forEach(function (w) { b.floats[w[0] / 4] = w[1] + w[2] * Math.sin(w[3] * seconds + w[4]); });
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferSubData(gl.UNIFORM_BUFFER, 0, b.bytes);
+      });
+      gl.useProgram(main);
+      bind(uniforms);
+      textures.forEach(function (t, i) {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, t.texture);
+        gl.uniform1i(gl.getUniformLocation(main, t.sampler), i);
+      });
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    window.addEventListener('hf-seek', function (e) { draw(e.detail.time); });
+    draw(0);
+  })();
+</script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

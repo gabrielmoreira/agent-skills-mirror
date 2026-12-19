@@ -1,0 +1,1701 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/macos-tahoe-liquid-glass, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; fixed for the scene's clock by hand (tools/video/hyperframes-patches.mjs): the laptop model (not shipped) replaced by a drawn stand-in handed over by a loader of the same shape; HTML drawn into a canvas (the experimental drawElementImage) from a picture of the element taken when the page has loaded, where the browser has no such API; its deferred calls (setTimeout) run when the page has loaded, before the first frame; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; pictures replaced by slots and drawn stand-ins; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+<script>
+  /* popost: deferred calls (setTimeout) run in order when the page has loaded, before the first frame. */
+  (function () {
+    var queue = [], n = 0, done = false;
+    var flush = function () { for (var k = 0; queue.length && k < 100000; k++) { var c = queue.shift(); if (!c.cancelled) c.f.apply(null, c.args); } };
+    window.__popostLater = function (f, ms) { var c = { f: typeof f === 'function' ? f : function () {}, args: Array.prototype.slice.call(arguments, 2), id: ++n }; queue.push(c); if (done) flush(); return c.id; };
+    window.__popostCancel = function (id) { queue.forEach(function (c) { if (c.id === id) c.cancelled = true; }); };
+    window.addEventListener('load', function () { done = true; flush(); });
+  })();
+</script>
+<script>
+  /* popost: HTML drawn into a canvas from a picture of the element taken when the page has loaded. */
+  (function () {
+    var C2 = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+    if (!C2 || typeof C2.drawElementImage === 'function') return;
+    if (!('layoutSubtree' in HTMLCanvasElement.prototype)) Object.defineProperty(HTMLCanvasElement.prototype, 'layoutSubtree', { configurable: true, get: function () { return this.hasAttribute('layoutsubtree'); }, set: function (v) { if (v) this.setAttribute('layoutsubtree', ''); else this.removeAttribute('layoutsubtree'); } });
+    var shots = new Map();
+    var inline = function (from, to) {
+      var cs = getComputedStyle(from), out = '';
+      for (var i = 0; i < cs.length; i++) out += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
+      to.setAttribute('style', out);
+      for (var k = 0; k < from.children.length; k++) inline(from.children[k], to.children[k]);
+    };
+    var picture = function (el) {
+      var c = el.closest('canvas'), w = (c && c.width) || 1920, h = (c && c.height) || 1080;
+      var clone = el.cloneNode(true);
+      inline(el, clone);
+      clone.style.position = 'absolute'; clone.style.left = '0px'; clone.style.top = '0px'; clone.style.visibility = 'visible';
+      var xml = new XMLSerializer().serializeToString(clone);
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:' + w + 'px;height:' + h + 'px;overflow:hidden">' + xml + '</div></foreignObject></svg>';
+      var img = new Image(w, h);
+      img.alt = '';
+      img.style.cssText = 'position:absolute;left:-99999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      document.body.appendChild(img);
+      return img;
+    };
+    var shotOf = function (el) { if (!shots.has(el)) shots.set(el, picture(el)); return shots.get(el); };
+    var take = function () { document.querySelectorAll('canvas[layoutsubtree] > *').forEach(shotOf); };
+    window.addEventListener('DOMContentLoaded', take);
+    var when = function (img, draw) { if (img.complete && img.naturalWidth) draw(); else img.decode().then(draw, function () {}); };
+    C2.drawElementImage = function (el, x, y, w, h) {
+      var ctx = this, img = shotOf(el);
+      when(img, function () { ctx.drawImage(img, x || 0, y || 0, w || img.naturalWidth, h || img.naturalHeight); });
+    };
+    var GL = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+    if (GL) GL.texElementImage2D = function (target, level, ifmt, fmt, type, el) {
+      var gl = this, img = shotOf(el), tex = gl.getParameter(target === gl.TEXTURE_CUBE_MAP ? gl.TEXTURE_BINDING_CUBE_MAP : gl.TEXTURE_BINDING_2D);
+      when(img, function () { var was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(target, level, ifmt, fmt, type, img); gl.bindTexture(gl.TEXTURE_2D, was); });
+    };
+    HTMLCanvasElement.prototype.requestPaint = function () {
+      var c = this, imgs = Array.prototype.map.call(c.children, shotOf);
+      Promise.all(imgs.map(function (i) { return i.decode().catch(function () {}); })).then(function () { var e = new Event('paint'); if (typeof c.onpaint === 'function') c.onpaint(e); c.dispatchEvent(e); });
+    };
+  })();
+</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Devices Canvas — HTML-in-Canvas API Showcase</title>
+    <script src="../lib/gsap.min.js"></script>
+    <script src="../lib/three.min.js"></script>
+    <script>
+  /* popost: drawn stand-ins for the device models, handed over by a loader of the GLTFLoader's shape. */
+  (function () {
+    var rounded = function (w, h, r) {
+      var s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+      return s;
+    };
+    var slab = function (w, h, d, r, mat) {
+      var g = new THREE.ExtrudeGeometry(rounded(w, h, r), { depth: d, bevelEnabled: true, bevelThickness: d * 0.12, bevelSize: Math.min(w, h) * 0.012, bevelSegments: 4, curveSegments: 12 });
+      g.translate(0, 0, -d / 2);
+      return new THREE.Mesh(g, mat);
+    };
+    var plane = function (name, w, h, z, mat) { var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.name = name; m.position.z = z; return m; };
+    var metal = function (c) { return new THREE.MeshStandardMaterial({ color: c, metalness: 0.85, roughness: 0.32 }); };
+    var phone = function () {
+      var g = new THREE.Group(), w = 0.75, h = 1.55, d = 0.085;
+      g.add(slab(w, h, d, 0.11, metal(0x2b2d31)));
+      g.add(plane('front-glass', w * 0.94, h * 0.965, d / 2 + 0.006, new THREE.MeshStandardMaterial({ color: 0x05060a, roughness: 0.15 })));
+      var back = plane('rear-window', w * 0.94, h * 0.965, -d / 2 - 0.006, metal(0x3a3d44)); back.rotation.y = Math.PI; g.add(back);
+      var cam = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.02), metal(0x1d1f23)); cam.position.set(-w * 0.25, h * 0.36, -d / 2 - 0.016); g.add(cam);
+      return g;
+    };
+    var laptop = function () {
+      var g = new THREE.Group(), w = 3.0, depth = 2.05, t = 0.07;
+      var base = new THREE.Mesh(new THREE.BoxGeometry(w, t, depth), metal(0xb9bcc2)); base.position.y = t / 2; g.add(base);
+      var lid = new THREE.Group(); lid.position.set(0, t, -depth / 2); lid.rotation.x = -0.18; g.add(lid);
+      var shell = new THREE.Mesh(new THREE.BoxGeometry(w, depth * 0.98, 0.045), metal(0xb9bcc2)); shell.position.set(0, depth * 0.49, -0.025); lid.add(shell);
+      var bezel = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.98, depth * 0.95), new THREE.MeshStandardMaterial({ color: 0x0b0c0f, roughness: 0.4 })); bezel.name = 'display-bezel'; bezel.position.set(0, depth * 0.49, 0.0005); lid.add(bezel);
+      var screen = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, depth * 0.88), new THREE.MeshStandardMaterial({ color: 0x05060a })); screen.name = 'display'; screen.position.set(0, depth * 0.5, 0.002); lid.add(screen);
+      return g;
+    };
+    THREE.DRACOLoader = function () {};
+    THREE.DRACOLoader.prototype.setDecoderPath = function () { return this; };
+    THREE.DRACOLoader.prototype.setDecoderConfig = function () { return this; };
+    THREE.GLTFLoader = function () {};
+    THREE.GLTFLoader.prototype.setDRACOLoader = function () { return this; };
+    THREE.GLTFLoader.prototype.load = function (url, onLoad) { var scene = /macbook|laptop/i.test(url) ? laptop() : phone(); onLoad({ scene: scene, scenes: [scene], animations: [] }); };
+    THREE.GLTFLoader.prototype.loadAsync = function (url) { var self = this; return new Promise(function (resolve) { self.load(url, resolve); }); };
+  })();
+</script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #050508;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #050508;
+      }
+      .tahoe-desktop {
+        position: relative;
+        width: 1440px;
+        height: 900px;
+        overflow: hidden;
+        isolation: isolate;
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(7, 18, 34, 0.08),
+            rgba(7, 18, 34, 0.02) 44%,
+            rgba(7, 18, 34, 0.22)
+          ),
+          repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px);
+        background-size: cover;
+        background-position: center center;
+        color: #fff;
+      }
+      .tahoe-desktop::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.2), transparent 28%),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.1), transparent 32%, rgba(255, 255, 255, 0.08));
+      }
+      .tahoe-menu-bar {
+        position: relative;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 28px;
+        padding: 5px 14px;
+        background: rgba(20, 47, 83, 0.28);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        font-size: 10px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(30px) saturate(1.45);
+      }
+      .tahoe-stage {
+        position: relative;
+        z-index: 5;
+        height: 690px;
+      }
+      .tahoe-window {
+        position: absolute;
+        left: 106px;
+        top: 226px;
+        width: 610px;
+        height: 360px;
+        z-index: 5;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 18px;
+        background: rgba(246, 252, 255, 0.7);
+        color: rgba(18, 40, 66, 0.92);
+        backdrop-filter: blur(26px) saturate(1.3);
+        box-shadow:
+          0 22px 58px rgba(6, 38, 82, 0.22),
+          inset 0 1px 0 rgba(255, 255, 255, 0.62);
+      }
+      .tahoe-window-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 38px;
+        padding: 9px 14px;
+        background: rgba(255, 255, 255, 0.34);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      }
+      .tahoe-traffic-light {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+      .tahoe-finder-body {
+        position: relative;
+        display: flex;
+        height: 322px;
+      }
+      .tahoe-sidebar {
+        width: 158px;
+        padding: 12px;
+        border-right: 1px solid rgba(255, 255, 255, 0.26);
+        background: rgba(255, 255, 255, 0.2);
+        font-size: 10px;
+      }
+      .tahoe-sidebar-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: rgba(10, 35, 64, 0.78);
+      }
+      .tahoe-sidebar-row.active {
+        background: rgba(52, 147, 236, 0.26);
+        color: rgba(4, 50, 110, 0.98);
+        font-weight: 700;
+      }
+      .tahoe-sidebar-icon {
+        width: 16px;
+        height: 16px;
+        object-fit: cover;
+        border-radius: 5px;
+        flex: 0 0 auto;
+      }
+      .tahoe-file-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px 8px;
+        align-content: start;
+        padding: 18px 18px;
+      }
+      .tahoe-file {
+        padding: 8px;
+        text-align: center;
+      }
+      .tahoe-folder-icon,
+      .tahoe-document-icon {
+        position: relative;
+        width: 54px;
+        height: 42px;
+        margin: 0 auto 8px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #9fe1ff 0%, #258dff 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.5),
+          0 10px 20px rgba(0, 0, 0, 0.24);
+      }
+      .tahoe-folder-icon::before {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 6px;
+        width: 26px;
+        height: 12px;
+        border-radius: 7px 7px 2px 2px;
+        background: linear-gradient(180deg, #9ad8ff 0%, #3ca2ff 100%);
+      }
+      .tahoe-document-icon {
+        width: 40px;
+        height: 52px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ffffff 0%, #cfd8e6 100%);
+      }
+      .tahoe-document-icon::after {
+        content: "";
+        position: absolute;
+        top: 9px;
+        left: 9px;
+        width: 22px;
+        height: 3px;
+        border-radius: 2px;
+        background: #7b8796;
+        box-shadow:
+          0 9px 0 #9aa5b2,
+          0 18px 0 #b2bcc8;
+      }
+      .tahoe-file-label {
+        color: rgba(7, 31, 58, 0.94);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.15;
+        text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
+      }
+      .tahoe-widgets {
+        position: absolute;
+        left: 28px;
+        top: 44px;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: 92px 92px;
+        gap: 8px;
+      }
+      .tahoe-widget {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 18px;
+        background: rgba(247, 253, 255, 0.72);
+        color: rgba(14, 45, 76, 0.9);
+        backdrop-filter: blur(26px) saturate(1.45);
+        box-shadow:
+          0 18px 34px rgba(13, 61, 115, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      }
+      .tahoe-calendar-widget {
+        width: 92px;
+        height: 110px;
+        padding: 9px;
+      }
+      .tahoe-weather-widget {
+        width: 92px;
+        height: 110px;
+        padding: 9px;
+        background: linear-gradient(160deg, rgba(30, 119, 238, 0.72), rgba(255, 255, 255, 0.44));
+        color: #fff;
+      }
+      .tahoe-media-widget {
+        grid-column: 1 / span 2;
+        width: 192px;
+        height: 96px;
+        background:
+          linear-gradient(140deg, rgba(13, 16, 22, 0.12), rgba(255, 255, 255, 0.24)),
+          radial-gradient(circle at 18% 20%, #ffb88b, transparent 32%),
+          radial-gradient(circle at 76% 28%, #ed2f7a, transparent 34%),
+          linear-gradient(135deg, #451a03, #0f172a);
+      }
+      .tahoe-calendar-days {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 2px;
+        margin-top: 7px;
+        font-size: 5.5px;
+        font-weight: 800;
+        text-align: center;
+        color: rgba(20, 51, 83, 0.66);
+      }
+      .tahoe-glass-panel {
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 24px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.1)),
+          rgba(10, 14, 24, 0.78);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.32),
+          0 20px 54px rgba(0, 0, 0, 0.34);
+      }
+      .tahoe-notification {
+        position: absolute;
+        z-index: 7;
+        top: 58px;
+        right: 36px;
+        width: 374px;
+        display: flex;
+        gap: 12px;
+        min-height: 86px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 28px;
+        background:
+          linear-gradient(
+            140deg,
+            rgba(255, 255, 255, 0.62),
+            rgba(255, 255, 255, 0.26) 48%,
+            rgba(255, 255, 255, 0.42)
+          ),
+          rgba(233, 249, 255, 0.56);
+        color: #fff;
+        backdrop-filter: blur(30px) saturate(1.55);
+        box-shadow:
+          0 22px 46px rgba(4, 55, 112, 0.25),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72),
+          inset 0 -18px 38px rgba(255, 255, 255, 0.1);
+      }
+      .tahoe-notification::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        border-radius: inherit;
+        pointer-events: none;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 255, 255, 0.58),
+          transparent 34%,
+          rgba(255, 255, 255, 0.22)
+        );
+        mix-blend-mode: screen;
+        opacity: 0.5;
+      }
+      .tahoe-notification img {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex: 0 0 auto;
+      }
+      .tahoe-panel-title {
+        position: relative;
+        color: rgba(8, 30, 58, 0.98);
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.1;
+        text-shadow: 0 1px 6px rgba(255, 255, 255, 0.56);
+      }
+      .tahoe-panel-subtitle {
+        position: relative;
+        margin-top: 4px;
+        color: rgba(9, 36, 66, 0.86);
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-shadow: 0 1px 6px rgba(255, 255, 255, 0.48);
+      }
+      .tahoe-control-center {
+        padding: 14px;
+      }
+      .tahoe-toggle-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .tahoe-toggle {
+        min-height: 48px;
+        padding: 9px 10px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 12px;
+        font-weight: 760;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      .tahoe-toggle.active {
+        background: linear-gradient(135deg, rgba(0, 122, 255, 0.9), rgba(52, 211, 153, 0.68));
+      }
+      .tahoe-slider {
+        height: 12px;
+        margin-top: 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+        overflow: hidden;
+      }
+      .tahoe-slider::before {
+        content: "";
+        display: block;
+        width: 72%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #a7f3d0, #38bdf8, #c084fc);
+      }
+      .tahoe-media {
+        padding: 14px;
+      }
+      .tahoe-media-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .tahoe-album {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #ec4899, #f59e0b 48%, #38bdf8);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      }
+      .tahoe-dock {
+        position: absolute;
+        z-index: 6;
+        left: 50%;
+        bottom: 24px;
+        width: auto;
+        display: flex;
+        align-items: flex-end;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.52);
+        transform: translateX(-50%);
+        backdrop-filter: blur(28px) saturate(1.45);
+        box-shadow:
+          0 22px 44px rgba(6, 38, 82, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      }
+      .tahoe-dock-icon {
+        display: block;
+        width: 46px;
+        height: 46px;
+        object-fit: cover;
+        border-radius: 13px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "3D MacBook with a macOS Tahoe-style desktop, glass menu bar, Finder window, dock, and cinematic device camera move.",
+ "class": "ui",
+ "tags": [
+  "html-in-canvas",
+  "3d",
+  "macos",
+  "tahoe",
+  "gltf"
+ ],
+ "placeholders": "17 pictures as slots (picture-1 ...) with a drawn stand-in, 1 CSS picture as a gradient",
+ "seconds": 15,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // Its drawing tween comes before later tweens of the same state: seek next to the time, then to it.
+        Object.keys(window.__timelines || {}).forEach(function (k) { var t = window.__timelines[k]; if (t && t.seek) { t.seek(seconds + (seconds > 0.001 ? -0.0001 : 0.0001), false); t.seek(seconds, false); } });
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"swish","gain":0.4}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="macos-tahoe-liquid-glass"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="15"
+      data-root="true"
+    >
+      
+      <canvas
+        id="cap-phone"
+        layoutsubtree
+        aria-hidden="true"
+        width="390"
+        height="844"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 390px;
+          height: 844px;
+          z-index: -1;
+          pointer-events: none;
+        "
+      >
+        <div
+          id="phone-html"
+          style="
+            width: 390px;
+            height: 844px;
+            overflow: hidden;
+            font-family: Inter, system-ui, sans-serif;
+            color: #e2e8f0;
+          "
+        >
+          <div
+            id="phone-scroll"
+            style="background: linear-gradient(180deg, #0a0a12, #0f0f1a); transform: translateY(0)"
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 18px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+              "
+            >
+              <span
+                style="
+                  font-weight: 800;
+                  font-size: 14px;
+                  background: linear-gradient(135deg, #34d399, #3b82f6);
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                "
+                >HyperFrames</span
+              ><span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  padding: 5px 12px;
+                  border-radius: 6px;
+                  background: #10b981;
+                  color: #fff;
+                "
+                >Log in</span
+              >
+            </div>
+            <div
+              id="phone-title"
+              style="
+                font-size: 26px;
+                font-weight: 800;
+                letter-spacing: -0.5px;
+                padding: 18px 18px 6px;
+                line-height: 1.1;
+                opacity: 0;
+              "
+            >
+              Community Playground
+            </div>
+            <div style="font-size: 11px; color: rgba(255, 255, 255, 0.4); padding: 0 18px 14px">
+              Made with HyperFrames
+            </div>
+            <div style="display: flex; gap: 6px; padding: 0 18px 14px">
+              <span
+                style="
+                  font-size: 9px;
+                  font-weight: 600;
+                  padding: 4px 10px;
+                  border-radius: 16px;
+                  background: rgba(16, 185, 129, 0.15);
+                  color: #10b981;
+                  border: 1px solid rgba(16, 185, 129, 0.3);
+                "
+                >Examples</span
+              ><span
+                id="phone-count"
+                style="
+                  font-size: 9px;
+                  font-weight: 600;
+                  padding: 4px 10px;
+                  border-radius: 16px;
+                  border: 1px solid rgba(255, 255, 255, 0.1);
+                  color: rgba(255, 255, 255, 0.5);
+                "
+                >Catalog 0</span
+              >
+            </div>
+            <div id="phone-cards" style="display: grid; gap: 10px; padding: 0 18px 18px"></div>
+          </div>
+        </div>
+      </canvas>
+
+      <img
+        
+        alt=""
+        style="background: repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px); position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+      / src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-1">
+
+      <canvas
+        id="cap-laptop"
+        layoutsubtree
+        aria-hidden="true"
+        width="1440"
+        height="900"
+        style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 1440px;
+          height: 900px;
+          z-index: -1;
+          pointer-events: none;
+        "
+      >
+        <div
+          id="laptop-html"
+          style="
+            width: 1440px;
+            height: 900px;
+            overflow: hidden;
+            font-family: Inter, system-ui, sans-serif;
+            color: #e2e8f0;
+          "
+        >
+          <div id="laptop-scroll" class="tahoe-desktop" style="transform: translateY(0)">
+            <div id="laptop-title" style="display: none"></div>
+            <span id="laptop-count" style="display: none"></span>
+            <div id="laptop-cards" style="display: none"></div>
+            
+            <div class="tahoe-menu-bar">
+              <span style="font-weight: 800; font-size: 15px">&#63743;</span>
+              <span style="font-weight: 600">Finder</span>
+              <span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span
+              ><span>Help</span>
+              <div style="flex: 1"></div>
+              <span style="font-size: 10px">CC</span>
+              <span style="font-size: 10px">Search</span>
+              <span style="font-size: 10px">92%</span>
+              <span style="font-size: 10px">Wi-Fi</span>
+              <span style="font-size: 10px; font-variant-numeric: tabular-nums"
+                >Tue Apr 1 9:41 AM</span
+              >
+            </div>
+            <div class="tahoe-widgets">
+              <div class="tahoe-widget tahoe-calendar-widget">
+                <div style="font-size: 6px; font-weight: 900; color: rgba(249, 66, 58, 0.84)">
+                  APRIL
+                </div>
+                <div class="tahoe-calendar-days">
+                  <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span
+                  ><span>F</span><span>S</span> <span></span><span></span
+                  ><span style="color: #fff; background: #f0423a; border-radius: 99px">1</span
+                  ><span>2</span><span>3</span><span>4</span><span>5</span> <span>6</span
+                  ><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span
+                  ><span>12</span> <span>13</span><span>14</span><span>15</span><span>16</span
+                  ><span>17</span><span>18</span><span>19</span> <span>20</span><span>21</span
+                  ><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                </div>
+              </div>
+              <div class="tahoe-widget tahoe-weather-widget">
+                <div style="font-size: 7px; font-weight: 900">San Francisco</div>
+                <div style="font-size: 28px; font-weight: 800; line-height: 1; margin-top: 4px">
+                  53&deg;
+                </div>
+                <div style="font-size: 7px; font-weight: 800; opacity: 0.9; margin-top: 12px">
+                  Partly Cloudy
+                </div>
+                <div style="font-size: 6px; font-weight: 800; opacity: 0.82">H:58° L:50°</div>
+              </div>
+              <div class="tahoe-widget tahoe-media-widget"></div>
+            </div>
+            <div id="mac-toast" class="tahoe-notification">
+              <img  alt="" / style="background: repeating-linear-gradient(45deg, #9c4f2e 0 40px, #f2b880 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-2">
+              <div>
+                <div class="tahoe-panel-title">
+                  <span>Messages</span> <span style="font-size: 11px; opacity: 0.78">now</span>
+                </div>
+                <div class="tahoe-panel-subtitle">Liquid Glass preview is ready for review.</div>
+              </div>
+            </div>
+            <div class="tahoe-stage">
+              <div class="tahoe-window">
+                <div class="tahoe-window-titlebar">
+                  <span class="tahoe-traffic-light" style="background: #ff5f57"></span>
+                  <span class="tahoe-traffic-light" style="background: #febc2e"></span>
+                  <span class="tahoe-traffic-light" style="background: #28c840"></span>
+                  <span
+                    style="
+                      flex: 1;
+                      text-align: center;
+                      font-size: 13px;
+                      font-weight: 600;
+                      color: rgba(20, 46, 76, 0.72);
+                    "
+                    >HyperFrames</span
+                  >
+                </div>
+                <div id="macos-finder-body" class="tahoe-finder-body">
+                  <div class="tahoe-sidebar">
+                    <div class="tahoe-sidebar-row active">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #2f6b4f 0 40px, #a8d8b9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EC%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-3">
+                      Favorites
+                    </div>
+                    <div class="tahoe-sidebar-row">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #5b3f86 0 40px, #c9b6e4 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-4">
+                      Home
+                    </div>
+                    <div class="tahoe-sidebar-row">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #8a2f4f 0 40px, #f0a6bf 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EE%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-5">
+                      Desktop
+                    </div>
+                    <div class="tahoe-sidebar-row">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #6b6224 0 40px, #e6dc8c 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EF%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-6">
+                      Downloads
+                    </div>
+                    <div class="tahoe-sidebar-row">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-7">
+                      Pictures
+                    </div>
+                    <div class="tahoe-sidebar-row">
+                      <img class="tahoe-sidebar-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #9c4f2e 0 40px, #f2b880 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EH%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-8">
+                      Music
+                    </div>
+                  </div>
+                  <div class="tahoe-file-grid">
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">packages</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">registry</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">docs</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">skills</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-document-icon"></div>
+                      <div class="tahoe-file-label">AGENTS.md</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-document-icon"></div>
+                      <div class="tahoe-file-label">package.json</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">playground</div>
+                    </div>
+                    <div class="tahoe-file">
+                      <div class="tahoe-folder-icon"></div>
+                      <div class="tahoe-file-label">scripts</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tahoe-dock">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #2f6b4f 0 40px, #a8d8b9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EI%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-9">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #5b3f86 0 40px, #c9b6e4 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EJ%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-10">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #8a2f4f 0 40px, #f0a6bf 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EK%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-11">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #6b6224 0 40px, #e6dc8c 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EL%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-12">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-13">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #9c4f2e 0 40px, #f2b880 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-14">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #2f6b4f 0 40px, #a8d8b9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EO%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-15">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #5b3f86 0 40px, #c9b6e4 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EP%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-16">
+              <img class="tahoe-dock-icon"  alt="" / style="background: repeating-linear-gradient(45deg, #8a2f4f 0 40px, #f0a6bf 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EQ%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-17">
+            </div>
+          </div>
+        </div>
+      </canvas>
+
+      <canvas
+        id="theater"
+        width="1920"
+        height="1080"
+        style="position: absolute; top: 0; left: 0; width: 1920px; height: 1080px"
+      ></canvas>
+      <div
+        id="driver"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="0"
+        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+      ></div>
+    </div>
+    <script>
+      var W = 1920,
+        H = 1080,
+        PI = Math.PI;
+
+      // ── Renderer ───────────────────────────────────────────────────────
+      var renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("theater"),
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setSize(W, H, false);
+      renderer.setPixelRatio(1);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.setClearColor(0x050508, 1);
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050508);
+      var camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
+
+      // ── Environment Map ────────────────────────────────────────────────
+      var eC = document.createElement("canvas");
+      eC.width = 1024;
+      eC.height = 512;
+      var ec = eC.getContext("2d");
+      var eg = ec.createLinearGradient(0, 0, 1024, 512);
+      eg.addColorStop(0, "#020307");
+      eg.addColorStop(0.15, "#1a1a2e");
+      eg.addColorStop(0.3, "#ffffff");
+      eg.addColorStop(0.45, "#0a0a1e");
+      eg.addColorStop(0.6, "#ffffff");
+      eg.addColorStop(0.75, "#1e1e2e");
+      eg.addColorStop(1, "#020307");
+      ec.fillStyle = eg;
+      ec.fillRect(0, 0, 1024, 512);
+      ec.globalCompositeOperation = "screen";
+      for (var ei = 0; ei < 7; ei++) {
+        ec.fillStyle = "rgba(255,255,255," + (ei % 2 === 0 ? 0.15 : 0.08) + ")";
+        ec.fillRect((ei % 3) * 100, 60 + ei * 56, 700, 3 + (ei % 2) * 2);
+      }
+      var eT = new THREE.CanvasTexture(eC);
+      eT.mapping = THREE.EquirectangularReflectionMapping;
+      var pm = new THREE.PMREMGenerator(renderer);
+      scene.environment = pm.fromEquirectangular(eT).texture;
+      eT.dispose();
+      pm.dispose();
+
+      // ── Three.js shader backdrop ────────────────────────────────────────
+      var bgUniforms = { uTime: { value: 0 }, uAspect: { value: W / H } };
+      var bgPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(28, 16),
+        new THREE.ShaderMaterial({
+          uniforms: bgUniforms,
+          vertexShader:
+            "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+          fragmentShader:
+            "uniform float uTime;uniform float uAspect;varying vec2 v;float wave(vec2 p,float s,float t){return sin(p.x*s+p.y*s*.57+uTime*t);}void main(){vec2 p=v*2.0-1.0;p.x*=uAspect;float w=wave(p,3.0,.22)+.55*wave(p.yx+vec2(.7,-.2),5.1,.16)+.32*wave(p+vec2(-.4,.5),8.0,-.12);float a=smoothstep(-.75,1.05,w);vec3 navy=vec3(.015,.013,.055);vec3 cyan=vec3(.02,.42,.72);vec3 violet=vec3(.30,.08,.55);vec3 amber=vec3(.95,.42,.04);float ribbon=smoothstep(.22,.95,sin(p.x*2.2-p.y*3.1+uTime*.18));vec3 c=mix(navy,cyan,a);c=mix(c,violet,smoothstep(.16,1.1,wave(p+vec2(.8,.1),2.4,.1)));c+=amber*ribbon*.33;float glow=exp(-dot(p+vec2(.62,-.08),p+vec2(.62,-.08))*1.7);c+=vec3(.10,.45,.55)*glow;float vign=smoothstep(1.85,.25,length(p));gl_FragColor=vec4(c*vign,1.0);}",
+          depthTest: false,
+          depthWrite: false,
+        }),
+      );
+      bgPlane.position.z = -7.5;
+      scene.add(bgPlane);
+
+      var floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(30, 30),
+        new THREE.MeshStandardMaterial({ color: 0x081427, metalness: 0.9, roughness: 0.2 }),
+      );
+      floor.rotation.x = -PI / 2;
+      floor.position.y = -2.5;
+      scene.add(floor);
+
+      scene.add(new THREE.AmbientLight(0x222233, 0.5));
+      var kL = new THREE.DirectionalLight(0xffffff, 2.2);
+      kL.position.set(-3, 4, 5);
+      scene.add(kL);
+      var rL = new THREE.PointLight(0x6366f1, 3, 15);
+      rL.position.set(4, 2, 3);
+      scene.add(rL);
+      var wL = new THREE.PointLight(0xffc8a8, 1.5, 12);
+      wL.position.set(-3, -1, 4);
+      scene.add(wL);
+
+      // ── Live HTML → WebGL Texture  ─
+      var capPhoneCvs = document.getElementById("cap-phone");
+      var capPhoneCtx = capPhoneCvs.getContext("2d");
+      var phoneHtmlEl = document.getElementById("phone-html");
+
+      var capLapCvs = document.getElementById("cap-laptop");
+      var capLapCtx = capLapCvs.getContext("2d");
+      var lapHtmlEl = document.getElementById("laptop-html");
+
+      var apiOk = (function () {
+        var tc = document.createElement("canvas");
+        if (!("layoutSubtree" in tc)) return false;
+        tc.setAttribute("layoutsubtree", "");
+        var ctx = tc.getContext("2d");
+        return ctx && typeof ctx.drawElementImage === "function";
+      })();
+      var paintReady = false;
+
+      function waitForImages() {
+        var images = Array.prototype.slice.call(document.querySelectorAll("img"));
+        return Promise.all(
+          images.map(function (image) {
+            if (image.complete) return Promise.resolve();
+            return new Promise(function (resolveImage) {
+              image.onload = resolveImage;
+              image.onerror = resolveImage;
+            });
+          }),
+        );
+      }
+
+      function waitForPaint(canvas) {
+        return new Promise(function (resolvePaint) {
+          if (!canvas || typeof canvas.requestPaint !== "function") {
+            resolvePaint();
+            return;
+          }
+          var resolved = false;
+          function done() {
+            if (resolved) return;
+            resolved = true;
+            canvas.onpaint = null;
+            resolvePaint();
+          }
+          canvas.onpaint = done;
+          canvas.requestPaint();
+          window.__popostLater(done, 100);
+        });
+      }
+
+      // Generate card HTML for both screens
+      var cardData = [
+        {
+          bg: "linear-gradient(135deg,#1e3a5f,#2563eb)",
+          text: "100M+ AI team",
+          title: "Notion Showcase",
+          meta: "15s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#4a1942,#db2777)",
+          text: "Design System v4",
+          title: "Dribbble Showcase",
+          meta: "12s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#451a03,#f59e0b)",
+          text: "$1.9T Market Cap",
+          title: "Stripe Showcase",
+          meta: "10s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#064e3b,#10b981)",
+          text: "Ship faster with AI",
+          title: "Vercel Promo",
+          meta: "20s · 1080×1920",
+        },
+        {
+          bg: "linear-gradient(135deg,#1e3a5f,#3b82f6)",
+          text: "Privacy App",
+          title: "iPhone App Store",
+          meta: "8s · 1080×1920",
+        },
+        {
+          bg: "linear-gradient(135deg,#4a1942,#a855f7)",
+          text: "Audio Visualizer",
+          title: "Spotify Remix",
+          meta: "15s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#064e3b,#059669)",
+          text: "Code Animation",
+          title: "Terminal Demo",
+          meta: "12s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#451a03,#d97706)",
+          text: "Launch Video",
+          title: "Product Hunt",
+          meta: "30s · 1920×1080",
+        },
+        {
+          bg: "linear-gradient(135deg,#1e3a5f,#6366f1)",
+          text: "3D Devices",
+          title: "Device Mockups",
+          meta: "15s · 1920×1080",
+        },
+      ];
+      function makeCardHTML(cd, isMobile) {
+        var fs = isMobile ? 12 : 16;
+        return (
+          '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:' +
+          (isMobile ? 10 : 12) +
+          'px;overflow:hidden;opacity:0" class="anim-card">' +
+          '<div style="width:100%;aspect-ratio:16/9;background:' +
+          cd.bg +
+          ';display:flex;align-items:center;justify-content:center"><span style="font-size:' +
+          fs +
+          'px;font-weight:700;color:rgba(255,255,255,0.7)">' +
+          cd.text +
+          "</span></div>" +
+          '<div style="padding:' +
+          (isMobile ? "8px 10px" : "10px 14px") +
+          '"><div style="font-size:' +
+          (isMobile ? 11 : 13) +
+          'px;font-weight:600;margin-bottom:2px">' +
+          cd.title +
+          '</div><div style="font-size:' +
+          (isMobile ? 9 : 10) +
+          'px;color:rgba(255,255,255,0.3)">' +
+          cd.meta +
+          "</div></div></div>"
+        );
+      }
+      var phoneCardsEl = document.getElementById("phone-cards");
+      var laptopCardsEl = document.getElementById("laptop-cards");
+      for (var ci = 0; ci < cardData.length; ci++) {
+        if (ci < 6) phoneCardsEl.innerHTML += makeCardHTML(cardData[ci], true);
+        laptopCardsEl.innerHTML += makeCardHTML(cardData[ci], false);
+      }
+
+      var phoneTex = new THREE.CanvasTexture(capPhoneCvs);
+      phoneTex.minFilter = THREE.LinearFilter;
+      phoneTex.magFilter = THREE.LinearFilter;
+      phoneTex.generateMipmaps = false;
+      var lapTex = new THREE.CanvasTexture(capLapCvs);
+      lapTex.minFilter = THREE.LinearFilter;
+      lapTex.magFilter = THREE.LinearFilter;
+      lapTex.generateMipmaps = false;
+      var macToastIcon = document.querySelector("#mac-toast img");
+      var macDockIcons = Array.prototype.slice.call(document.querySelectorAll(".tahoe-dock-icon"));
+      var macSidebarIcons = Array.prototype.slice.call(
+        document.querySelectorAll(".tahoe-sidebar-icon"),
+      );
+
+      function roundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawRoundedImage(ctx, image, x, y, w, h, r) {
+        if (!image || !image.complete) return;
+        ctx.save();
+        roundedRect(ctx, x, y, w, h, r);
+        ctx.clip();
+        ctx.drawImage(image, x, y, w, h);
+        ctx.restore();
+      }
+
+      function drawGlassPanel(ctx, x, y, w, h, r) {
+        var g = ctx.createLinearGradient(x, y, x + w, y + h);
+        g.addColorStop(0, "rgba(255,255,255,0.82)");
+        g.addColorStop(0.46, "rgba(245,253,255,0.42)");
+        g.addColorStop(1, "rgba(211,237,255,0.3)");
+        ctx.save();
+        ctx.shadowColor = "rgba(7,47,96,0.2)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 12;
+        roundedRect(ctx, x, y, w, h, r);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = "rgba(255,255,255,0.72)";
+        ctx.stroke();
+        roundedRect(ctx, x + 2, y + 2, w - 4, h - 4, Math.max(0, r - 2));
+        ctx.strokeStyle = "rgba(255,255,255,0.24)";
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMenuBar(ctx) {
+        ctx.save();
+        var g = ctx.createLinearGradient(0, 0, 1440, 0);
+        g.addColorStop(0, "rgba(255,255,255,0.34)");
+        g.addColorStop(0.52, "rgba(255,255,255,0.18)");
+        g.addColorStop(1, "rgba(255,255,255,0.3)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1440, 28);
+        ctx.strokeStyle = "rgba(255,255,255,0.46)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, 28);
+        ctx.lineTo(1440, 28);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.96)";
+        ctx.font = "800 14px Inter, system-ui, sans-serif";
+        ctx.fillText("Finder", 50, 18);
+        ctx.font = "700 11px Inter, system-ui, sans-serif";
+        var items = ["File", "Edit", "View", "Go", "Window", "Help"];
+        for (var mi = 0; mi < items.length; mi++) ctx.fillText(items[mi], 108 + mi * 46, 18);
+        ctx.textAlign = "right";
+        ctx.fillText("92%   Wi-Fi   Tue Apr 1 9:41 AM", 1414, 18);
+        ctx.textAlign = "left";
+        ctx.restore();
+      }
+
+      function drawDesktopWidgets(ctx) {
+        ctx.save();
+        ctx.textBaseline = "top";
+        drawGlassPanel(ctx, 28, 48, 100, 112, 18);
+        ctx.fillStyle = "rgba(239,68,68,0.92)";
+        ctx.font = "900 8px Inter, system-ui, sans-serif";
+        ctx.fillText("APRIL", 44, 62);
+        ctx.fillStyle = "rgba(15,45,80,0.72)";
+        ctx.font = "800 7px Inter, system-ui, sans-serif";
+        var days = ["S", "M", "T", "W", "T", "F", "S"];
+        for (var di = 0; di < days.length; di++) ctx.fillText(days[di], 42 + di * 10, 82);
+        for (var da = 1; da <= 26; da++) {
+          var dx = 42 + ((da + 1) % 7) * 10;
+          var dy = 98 + Math.floor((da + 1) / 7) * 12;
+          if (da === 1) {
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(dx + 3, dy + 4, 6, 0, PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#fff";
+          } else {
+            ctx.fillStyle = "rgba(15,45,80,0.62)";
+          }
+          ctx.fillText(String(da), dx, dy);
+        }
+
+        drawGlassPanel(ctx, 138, 48, 112, 112, 18);
+        var wg = ctx.createLinearGradient(138, 48, 250, 160);
+        wg.addColorStop(0, "rgba(43,133,245,0.72)");
+        wg.addColorStop(0.64, "rgba(163,220,255,0.54)");
+        wg.addColorStop(1, "rgba(255,255,255,0.3)");
+        roundedRect(ctx, 138, 48, 112, 112, 18);
+        ctx.fillStyle = wg;
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.96)";
+        ctx.font = "900 9px Inter, system-ui, sans-serif";
+        ctx.fillText("San Francisco", 154, 64);
+        ctx.font = "900 31px Inter, system-ui, sans-serif";
+        ctx.fillText("53°", 154, 84);
+        ctx.font = "800 8px Inter, system-ui, sans-serif";
+        ctx.fillText("Partly Cloudy", 154, 130);
+        ctx.fillText("H:58° L:50°", 154, 142);
+
+        drawGlassPanel(ctx, 28, 170, 222, 92, 22);
+        var pg = ctx.createLinearGradient(44, 188, 130, 244);
+        pg.addColorStop(0, "#ffb27a");
+        pg.addColorStop(0.52, "#ce2b6f");
+        pg.addColorStop(1, "#1d4ed8");
+        roundedRect(ctx, 44, 188, 72, 56, 14);
+        ctx.fillStyle = pg;
+        ctx.fill();
+        ctx.fillStyle = "rgba(18,40,68,0.92)";
+        ctx.font = "900 14px Inter, system-ui, sans-serif";
+        ctx.fillText("Now Playing", 130, 193);
+        ctx.font = "800 10px Inter, system-ui, sans-serif";
+        ctx.fillStyle = "rgba(18,40,68,0.68)";
+        ctx.fillText("Glass preview mix", 130, 216);
+        ctx.restore();
+      }
+
+      function drawFinderWindow(ctx) {
+        var x = 112;
+        var y = 236;
+        var w = 620;
+        var h = 338;
+        drawGlassPanel(ctx, x, y, w, h, 18);
+        roundedRect(ctx, x, y, w, 42, 18);
+        ctx.fillStyle = "rgba(255,255,255,0.38)";
+        ctx.fill();
+        ctx.fillStyle = "#ff5f57";
+        ctx.beginPath();
+        ctx.arc(x + 26, y + 21, 6, 0, PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#febc2e";
+        ctx.beginPath();
+        ctx.arc(x + 46, y + 21, 6, 0, PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#28c840";
+        ctx.beginPath();
+        ctx.arc(x + 66, y + 21, 6, 0, PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(14,42,74,0.72)";
+        ctx.font = "800 13px Inter, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("HyperFrames", x + w / 2, y + 25);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "rgba(255,255,255,0.23)";
+        ctx.fillRect(x, y + 42, 164, h - 42);
+        var sidebar = ["Favorites", "Home", "Desktop", "Downloads", "Pictures", "Music"];
+        for (var si = 0; si < sidebar.length; si++) {
+          var sy = y + 70 + si * 34;
+          if (si === 0) {
+            roundedRect(ctx, x + 16, sy - 17, 132, 26, 8);
+            ctx.fillStyle = "rgba(43,139,235,0.24)";
+            ctx.fill();
+          }
+          drawRoundedImage(ctx, macSidebarIcons[si], x + 28, sy - 14, 18, 18, 5);
+          ctx.fillStyle = "rgba(18,45,76,0.78)";
+          ctx.font =
+            si === 0
+              ? "900 12px Inter, system-ui, sans-serif"
+              : "800 12px Inter, system-ui, sans-serif";
+          ctx.fillText(sidebar[si], x + 54, sy);
+        }
+
+        var files = [
+          "packages",
+          "registry",
+          "docs",
+          "skills",
+          "AGENTS.md",
+          "package.json",
+          "playground",
+          "scripts",
+        ];
+        for (var fi = 0; fi < files.length; fi++) {
+          var fx = x + 226 + (fi % 4) * 94;
+          var fy = y + 94 + Math.floor(fi / 4) * 112;
+          roundedRect(ctx, fx, fy, 54, 42, 10);
+          ctx.fillStyle =
+            fi === 4 || fi === 5 ? "rgba(255,255,255,0.82)" : "rgba(112,202,255,0.74)";
+          ctx.fill();
+          if (fi < 4 || fi > 5) {
+            roundedRect(ctx, fx + 4, fy - 8, 28, 13, 6);
+            ctx.fillStyle = "rgba(119,204,255,0.78)";
+            ctx.fill();
+          } else {
+            ctx.fillStyle = "rgba(104,122,142,0.46)";
+            ctx.fillRect(fx + 10, fy + 12, 34, 3);
+            ctx.fillRect(fx + 10, fy + 22, 26, 3);
+          }
+          ctx.fillStyle = "rgba(12,38,68,0.9)";
+          ctx.font = "900 11px Inter, system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(files[fi], fx + 27, fy + 62);
+          ctx.textAlign = "left";
+        }
+      }
+
+      function drawNotification(ctx, x, y) {
+        drawGlassPanel(ctx, x, y, 390, 96, 28);
+        drawRoundedImage(ctx, macToastIcon, x + 20, y + 22, 44, 44, 12);
+        ctx.fillStyle = "rgba(10,34,62,0.96)";
+        ctx.font = "900 18px Inter, system-ui, sans-serif";
+        ctx.fillText("Messages", x + 80, y + 26);
+        ctx.font = "800 12px Inter, system-ui, sans-serif";
+        ctx.fillStyle = "rgba(10,34,62,0.58)";
+        ctx.fillText("now", x + 176, y + 28);
+        ctx.font = "800 13px Inter, system-ui, sans-serif";
+        ctx.fillStyle = "rgba(10,34,62,0.78)";
+        ctx.fillText("Liquid Glass preview is ready for review.", x + 80, y + 54);
+      }
+
+      function drawDock(ctx) {
+        var icons = macDockIcons;
+        var size = 46;
+        var gap = 8;
+        var padX = 14;
+        var padY = 9;
+        var w = icons.length * size + (icons.length - 1) * gap + padX * 2;
+        var x = Math.round((1440 - w) / 2);
+        var y = 792;
+        drawGlassPanel(ctx, x, y, w, size + padY * 2, 23);
+        for (var ii = 0; ii < icons.length; ii++) {
+          var ix = x + padX + ii * (size + gap);
+          drawRoundedImage(ctx, icons[ii], ix, y + padY, size, size, 13);
+        }
+      }
+
+      function drawMacGlassOverlay(ctx) {
+        ctx.save();
+        drawMenuBar(ctx);
+        drawDesktopWidgets(ctx);
+        drawFinderWindow(ctx);
+        ctx.textBaseline = "top";
+        if (S.macToastOpacity > 0.01) {
+          ctx.save();
+          ctx.globalAlpha = S.macToastOpacity;
+          drawNotification(ctx, S.macToastX, S.macToastY);
+          ctx.restore();
+        }
+        drawDock(ctx);
+        ctx.restore();
+      }
+
+      function captureScreens() {
+        if (!apiOk || !paintReady) return;
+        try {
+          capPhoneCtx.clearRect(0, 0, 390, 844);
+          capPhoneCtx.drawElementImage(phoneHtmlEl, 0, 0, 390, 844);
+          capLapCtx.clearRect(0, 0, 1440, 900);
+          capLapCtx.drawElementImage(lapHtmlEl, 0, 0, 1440, 900);
+          drawMacGlassOverlay(capLapCtx);
+          phoneTex.needsUpdate = true;
+          lapTex.needsUpdate = true;
+        } catch (e) {}
+      }
+
+      // ── Turntable Group (both devices rotate together for 360° orbit) ──
+      var turntable = new THREE.Group();
+      scene.add(turntable);
+
+      // ── Model Groups ───────────────────────────────────────────────────
+      var phoneGrp = new THREE.Group();
+      turntable.add(phoneGrp);
+      var lapGrp = new THREE.Group();
+      turntable.add(lapGrp);
+      var ready = 0;
+
+      var draco = new THREE.DRACOLoader();
+      draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.6/");
+      var loader = new THREE.GLTFLoader();
+      loader.setDRACOLoader(draco);
+
+      // MacBook
+      // The replacement device models carry UVs authored for a tiling material
+      // (the laptop panel runs u -6.3..6.3), so mapping one screen image onto
+      // them clamps at the edges and smears the last row of pixels across the
+      // whole panel. Both screens are flat planes, so derive planar UVs from
+      // the mesh's own bounds instead of trusting what shipped.
+      function planarScreenUv(mesh) {
+        var g = mesh.geometry;
+        g.computeBoundingBox();
+        var bb = g.boundingBox;
+        var pos = g.attributes.position;
+        var w = bb.max.x - bb.min.x || 1;
+        var h = bb.max.y - bb.min.y || 1;
+        var uv = new Float32Array(pos.count * 2);
+        for (var i = 0; i < pos.count; i++) {
+          uv[i * 2] = (pos.getX(i) - bb.min.x) / w;
+          uv[i * 2 + 1] = (pos.getY(i) - bb.min.y) / h;
+        }
+        g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      }
+
+      loader.load("stand-in macbook", function (gltf) {
+        var m = gltf.scene;
+        var box = new THREE.Box3().setFromObject(m);
+        var sz = box.getSize(new THREE.Vector3());
+        var s = 4.5 / Math.max(sz.x, sz.z);
+        m.scale.setScalar(s);
+        box.setFromObject(m);
+        m.position.sub(box.getCenter(new THREE.Vector3()));
+
+        m.traverse(function (child) {
+          // `display` is the panel. `display-notch` is the bezel cut-out beside
+          // it and must keep its own material, so this cannot be a prefix test.
+          if (child.isMesh && child.name.replace(/\.\d+$/, "") === "display") {
+            planarScreenUv(child);
+            child.material = new THREE.MeshBasicMaterial({ map: lapTex });
+          }
+        });
+
+        lapGrp.add(m);
+        ready++;
+        if (ready === 1) onReady();
+      });
+
+      function onReady() {
+        waitForImages()
+          .then(function () {
+            return waitForPaint(capLapCvs);
+          })
+          .then(function () {
+            paintReady = true;
+            captureScreens();
+            render();
+          });
+      }
+
+      // ── Cubic Bezier Implementation ────────────────────────────────────
+      function cbz(p1x, p1y, p2x, p2y) {
+        var ax = 3 * p1x - 3 * p2x + 1,
+          bx = 3 * p2x - 6 * p1x,
+          cx = 3 * p1x;
+        var ay = 3 * p1y - 3 * p2y + 1,
+          by = 3 * p2y - 6 * p1y,
+          cy = 3 * p1y;
+        return function (t) {
+          var s = t;
+          for (var i = 0; i < 12; i++) {
+            var x = ((ax * s + bx) * s + cx) * s - t;
+            var dx = (3 * ax * s + 2 * bx) * s + cx;
+            if (Math.abs(dx) < 1e-10) break;
+            s -= x / dx;
+          }
+          s = Math.max(0, Math.min(1, s));
+          return ((ay * s + by) * s + cy) * s;
+        };
+      }
+
+      var enterEase = cbz(0.16, 1.0, 0.3, 1.0);
+      var spinEase = cbz(0.76, 0.0, 0.18, 1.0);
+      var driftEase = cbz(0.45, 0.0, 0.15, 1.0);
+      var snapEase = cbz(0.22, 1.15, 0.36, 1.0);
+      var breatheEase = cbz(0.37, 0.0, 0.63, 1.0);
+
+      // ── Animation State ────────────────────────────────────────────────
+      var S = {
+        phX: 0,
+        phY: 0.1,
+        phZ: 0.5,
+        phRX: 0,
+        phRY: PI,
+        phRZ: 0,
+        lpX: 10,
+        lpY: -0.2,
+        lpZ: -0.6,
+        lpRX: 0,
+        lpRY: 0,
+        lpRZ: 0,
+        cX: 0,
+        cY: 0.15,
+        cZ: 2.8,
+        clX: 0,
+        clY: 0.1,
+        clZ: 0,
+        drift: 0,
+        turn: 0,
+        cardReveal: 0,
+        titleFade: 0,
+        counter: 0,
+        macToastOpacity: 0,
+        macToastX: 1464,
+        macToastY: 62,
+        macPanel: 0,
+        p: 0,
+      };
+
+      function render() {
+        var d = S.drift;
+
+        // ── Animate live HTML content (captured to texture every frame) ──
+        // Title fade-in
+        document.getElementById("phone-title").style.opacity = S.titleFade;
+        document.getElementById("laptop-title").style.opacity = S.titleFade;
+        // Counter
+        var cnt = Math.round(S.counter);
+        document.getElementById("phone-count").textContent = "Catalog " + cnt;
+        document.getElementById("laptop-count").textContent = "Catalog " + cnt;
+        // Staggered card reveal
+        var allCards = document.querySelectorAll(".anim-card");
+        for (var ci2 = 0; ci2 < allCards.length; ci2++) {
+          var cardProgress = Math.max(0, Math.min(1, (S.cardReveal * allCards.length - ci2) * 1.5));
+          allCards[ci2].style.opacity = cardProgress;
+          allCards[ci2].style.transform = "translateY(" + (1 - cardProgress) * 15 + "px)";
+        }
+        var macToast = document.getElementById("mac-toast");
+        var macControl = document.getElementById("mac-control");
+        var macMedia = document.getElementById("mac-media");
+        if (macToast) {
+          macToast.style.opacity = S.macToastOpacity;
+          macToast.style.transform = "translateX(" + (S.macToastX - 1002) + "px)";
+          macToast.style.filter = "none";
+        }
+        if (macControl) {
+          macControl.style.opacity = 0.5 + S.macPanel * 0.5;
+          macControl.style.transform = "translateY(" + (1 - S.macPanel) * 18 + "px)";
+        }
+        if (macMedia) {
+          macMedia.style.opacity = 0.55 + S.macPanel * 0.45;
+          macMedia.style.transform = "translateY(" + (1 - S.macPanel) * 18 + "px)";
+        }
+        // Re-capture HTML to texture
+        captureScreens();
+
+        phoneGrp.position.set(
+          S.phX + Math.sin(d * 0.5) * 0.015,
+          S.phY + Math.sin(d * 0.7) * 0.008,
+          S.phZ + Math.cos(d * 0.4) * 0.008,
+        );
+        phoneGrp.rotation.set(S.phRX, S.phRY, S.phRZ);
+        lapGrp.position.set(
+          S.lpX - Math.sin(d * 0.4) * 0.012,
+          S.lpY + Math.sin(d * 0.6) * 0.006,
+          S.lpZ + Math.cos(d * 0.35) * 0.008,
+        );
+        lapGrp.rotation.set(S.lpRX, S.lpRY, S.lpRZ);
+        turntable.rotation.y = S.turn;
+        bgUniforms.uTime.value = d;
+        camera.position.set(S.cX, S.cY, S.cZ);
+        camera.lookAt(S.clX, S.clY, S.clZ);
+        renderer.render(scene, camera);
+      }
+
+      // ── GSAP Timeline — Product Review Edit ────────────────────────────
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["macos-tahoe-liquid-glass"] = tl;
+
+      tl.to(S, { p: 1, drift: 15, duration: 15, ease: "none", onUpdate: render }, 0);
+
+      // ── macOS Tahoe: MacBook hero — zoomed close, slow pull-back ──
+      // Move iPhone off screen immediately
+      tl.set(S, { phX: 10 }, 0);
+      // Start MacBook centered and close
+      tl.set(S, { lpX: 0, lpRY: 0 }, 0);
+      tl.set(S, { cX: 0, clX: 0, cZ: 4.5, cY: 0.4, clY: -0.1 }, 0);
+
+      // Slow zoom out
+      tl.to(S, { cZ: 7, cY: 0.6, duration: 12, ease: driftEase }, 0.5);
+
+      // Gentle breathing tilt
+      tl.to(S, { lpRY: 0.04, duration: 4, ease: breatheEase }, 1);
+      tl.to(S, { lpRY: -0.03, duration: 4, ease: breatheEase }, 5);
+      tl.to(S, { lpRY: 0.02, duration: 4, ease: breatheEase }, 9);
+
+      // ── Live HTML Animations (captured to 3D textures every frame) ──
+      // Title fade in
+      tl.to(S, { titleFade: 1, duration: 0.8, ease: breatheEase }, 0.3);
+      // Counter animates up
+      tl.to(S, { counter: 43, duration: 2, ease: driftEase }, 0.5);
+      // Cards stagger in (0→1 reveals all cards sequentially)
+      tl.to(S, { cardReveal: 1, duration: 3, ease: breatheEase }, 0.8);
+      tl.set(S, { macToastX: 1464, macToastY: 62, macToastOpacity: 0 }, 0);
+      tl.to(S, { macToastX: 988, macToastOpacity: 1, duration: 0.38, ease: "power3.out" }, 0.45);
+      tl.to(S, { macToastX: 1002, duration: 0.16, ease: "power2.out" }, 0.83);
+      tl.to(S, { macToastY: 72, duration: 0.18, ease: "power2.out" }, 4.25);
+      tl.to(S, { macToastY: 62, duration: 0.22, ease: "power2.out" }, 4.43);
+      tl.to(S, { macPanel: 1, duration: 1.1, ease: breatheEase }, 0.45);
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

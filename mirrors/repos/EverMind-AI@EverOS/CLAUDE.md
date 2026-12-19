@@ -22,7 +22,7 @@ entrypoints  →  service  →  memory  ←  infra
 cross-cutting, usable by every layer: core / component / config
 ```
 
-- `entrypoints/` — cli + api (incl. HTTP middleware) + tui (protocol translation only)
+- `entrypoints/` — cli + api (incl. HTTP middleware) (protocol translation only)
 - `service/` — `bootstrap.py` (the one assembler) + `MemoryService` / `KnowledgeService` / `OpsService` facades
 - `memory/` — domain (models + ports + extract + search + strategies + reflection + custom_instructions)
 - `infra/` — adapters implementing `memory.ports` (markdown + sqlite + lancedb + milvus) + the cascade and OME engines
@@ -52,13 +52,6 @@ pull requests back to `main` after the required checks pass.
 
 See [.claude/skills/new-branch/SKILL.md](.claude/skills/new-branch/SKILL.md)
 for the full branch workflow.
-
-## GitHub sync guard
-
-When refreshing this repository from an internal source archive, preserve
-GitHub-only contributor and automation files. Do not overwrite `CLAUDE.md`,
-`.claude/skills/*`, `CONTRIBUTING.md`, or `.github/*` workflow/template files
-without checking [docs/github-sync.md](docs/github-sync.md).
 
 ## Storage three-piece set
 

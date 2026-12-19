@@ -257,6 +257,8 @@ nothing). In the outline a picture is `<media blob='blob/<id>' …/>`, and in a 
 `![description](blob/<id>)`, which you can move with the text or write again elsewhere in the doc. Word, PDF and HTML
 exports carry them.
 
+`![title](<YouTube link>)` plays the video in the page (`reference/files.md`).
+
 ## Exporting
 
 `export` writes a copy to send or print. Several tabs are one file, each tab on its own page; `--tab` takes one.

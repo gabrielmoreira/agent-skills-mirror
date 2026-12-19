@@ -73,7 +73,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 10 | ✓ | [`adev/src/context/GEMINI.md`](adev/src/context/GEMINI.md) |
 | 11 | ✓ | [`adev/src/llms.txt`](adev/src/llms.txt) |
 | 12 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 13 | ✓ | [`packages/compiler-cli/preprocessor/AGENTS.md`](packages/compiler-cli/preprocessor/AGENTS.md) |
+| 13 | ✓ | [`packages/compiler/preprocessor/AGENTS.md`](packages/compiler/preprocessor/AGENTS.md) |
 | 14 | ✓ | [`skills/dev-skills/angular-developer/references/angular-animations.md`](skills/dev-skills/angular-developer/references/angular-animations.md) |
 | 15 | ✓ | [`skills/dev-skills/angular-developer/references/angular-aria.md`](skills/dev-skills/angular-developer/references/angular-aria.md) |
 | 16 | ✓ | [`skills/dev-skills/angular-developer/references/cli.md`](skills/dev-skills/angular-developer/references/cli.md) |

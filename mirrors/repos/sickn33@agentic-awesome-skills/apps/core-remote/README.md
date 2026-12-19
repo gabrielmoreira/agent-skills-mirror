@@ -2,13 +2,27 @@
 
 The dedicated AAS Core Free account hosts the public `aas-core` Worker. OpenAI calls its existing Streamable HTTP endpoint. Stable AAS catalog releases can refresh this server without changing the plugin ZIP.
 
-The release workflow uses the immutable published GitHub tag and verifies its catalog digest, file payloads, and published MCP tool definitions. It rejects incompatible tool changes, downgrades, and builds above the Workers Free size and asset limits. The deployment verifies live catalog identity and exercises all nine tools. If a known candidate fails the live checks, the deployment restores the previous Worker version. An unknown deployment result requires inspection.
+The release workflow uses the immutable published GitHub tag and verifies its catalog digest, file payloads, and published MCP tool definitions. It rejects incompatible tool changes, downgrades, and builds above the Workers Free size and asset limits. Deployment checks the live catalog and runtime identities, the nine legacy tools, the ten product tools, stateless discovery and reads, and direct access denial for an internal asset. If a known candidate fails the live checks, the deployment restores the previous Worker version. An unknown deployment result requires inspection.
 
 For the initial catch-up, run **AAS Core catalog deploy** from protected main with the published tag and `deploy: false`. Set `AAS_CORE_CLOUDFLARE_API_TOKEN` in GitHub Actions to a token with Workers Scripts write access restricted to the dedicated account. Run the same tag with `deploy: true` and verify the live result. Then set the repository variable `AAS_CORE_AUTO_DEPLOY` to `true` to enable production deploys for future stable releases. Turn it off to pause automated deploys.
 
 Use only the existing dedicated Workers Free account. The workflow uses a standard runner in the public repository and needs no paid service, billing credentials, or deployment access to other sites. Application throttles and the account's platform quota both apply. Rejected requests can still count against the platform allowance.
 
 The OpenAI domain verification response and the reviewed demo are intentionally public and remain available at their existing URLs.
+
+### Transport and storage
+
+The product endpoints `/mcp` and `/mcp/full` support [MCP 2026-07-28 over Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Send the protocol version and client capabilities in each request's `params._meta` together with the corresponding HTTP headers. The optional `server/discover` call and ordinary tools and resources run without a transport session, snapshot or cleanup alarm. Clients can cache discovery and lists for five minutes per endpoint. Use a private `selectionHandle` for operations that need a shared audit trail.
+
+Clients using `initialize` and `notifications/initialized` keep their existing sessions on all three endpoints. The nine-tool `/mcp/v1` endpoint only supports that handshake. Both transports share the same admission limits. Discovery, initialization and audited selection starts share the start limit.
+
+The build checks the release inventory before sharing one verified content record between `get_skill`, `resources/read` and `read_skill_file` for `SKILL.md`. Only the public demo and exact, unsupported OAuth discovery paths bypass the Worker. Keep all other asset paths behind the Worker so catalog reads obey endpoint policy. The runtime digest covers the built code, the private catalog data module, asset names, demo bytes and Wrangler configuration.
+
+Wrangler bundles `dist/catalog.bin` as a [data module](https://developers.cloudflare.com/workers/wrangler/bundling/). The first line holds the catalog identity, filter fields and byte lengths. The remaining bytes hold summaries, file inventories and operational cards in release order. The Worker decodes these records on demand without extra asset requests. Each endpoint uses its own set of readable IDs. A stack diff can skip reading the rows only when both digests resolve to the same catalog instance.
+
+Literal terms are grouped in sorted blocks of up to 48 keys. The Worker locates a block by its first key and parses it on first use. Both profiles share those base positions and apply their own Unicode supplements. The caches contain release data only.
+
+The hosted build indexes literal search tokens by catalog position after checking the original bundle fingerprints. Unicode supplements come from the metadata visible on each endpoint. The embedded catalog omits the per-skill token arrays to avoid duplicating the index. The published catalog and local search retain their original format. Topic search divides its postings into up to 2,048 static files within the asset budget. The Worker reads at most four shards at a time. Each shard starts with a format version and stores one JSON-encoded key and one JSON-encoded list per line, separated by a tab. The Worker verifies the full asset digest, then parses only the requested lists. Missing or corrupt shards fail the query. The hosted search uses one byte per catalog position per requested key to track matches and fields.
 
 ### Codex plugin update
 
@@ -24,7 +38,7 @@ For an audited selection, begin the first search with `startSelection: true`. Pa
 
 `get_skill` and `compare_skills` return an `operationalCard` with author-declared prerequisites, provenance and limitations alongside catalog-verified availability and file inventory. Unknown declarations are null. Successful `compose_stack` and `inspect_stack` return `usageGuidance` with the exact catalog digest, GitHub release tag, selected IDs, targets and aggregate declared prerequisites. Use it to validate the manifest and install the pinned skills for the chosen targets.
 
-Application throttles return HTTP 429 with `AAS_RATE_LIMITED`, `scope`, `retryable`, `retryAt`, `action` and `nextStep`. For `minute` and `init-minute`, retry after the next minute begins. For `ip-day` and `global-day`, wait for the next UTC day. Both use the `Retry-After` delay in seconds. A `session` response directs the client to open a new session immediately and omits `Retry-After`.
+Application throttles return HTTP 429 with `AAS_RATE_LIMITED`, `scope`, `retryable`, `retryAt`, `action` and `nextStep`. For `minute` and `init-minute`, retry after the next minute begins. For `ip-day`, `global-day` and `storage-day`, wait for the next UTC day. Both use the `Retry-After` delay in seconds. A `session` response directs the client to open a new session immediately and omits `Retry-After`. A temporary storage failure returns HTTP 503 with a retry delay. Do not retry in a tight loop.
 
 ### Reviewing availability before a release
 
@@ -53,3 +67,129 @@ ORDER BY day DESC, tool, outcome;
 ```
 
 The table spans 30 UTC days. Rows older than that are deleted on the next measured request. Filter to search calls to calculate the empty-result share. Count successful inspections and exports separately. Throttling counts are best-effort and can be lost on eviction before the next flush. Session restores are counted under `__session__` with outcome `recovered` and code `eviction`. Known deployment smoke sessions are excluded from completed tool and recovery metrics; rejections before session identification may include tests. Counters cover all public MCP endpoints and count operations. They cannot identify people, installs or the calling host. This uses the existing SQLite-backed Free binding with no log pipeline, external analytics, model calls or billing-plan change.
+
+### Free-tier write budget
+
+By default QuotaGuard updates one SQLite row per admitted request. The row contains the
+UTC day and minute counters for one hashed IP, including session and selection
+starts. On the first request after eviction or UTC rollover the guard sums
+the current day's rows to recover the global count. Pruning deletes old rows
+on the next active day. Tool metrics, alarms and session snapshots still
+consume separate writes. The 50,000-request application ceiling is not a
+guarantee of available platform capacity.
+
+For an aggregate check in the same Data Studio object, use:
+
+```sql
+SELECT date(day * 86400, 'unixepoch') AS utc_day,
+       count(*) AS ip_buckets, sum(hits) AS admissions
+FROM quota_windows GROUP BY day;
+```
+
+On the transition day this query covers only new admissions. The guard adds
+the previous version's unexpired counters from the quota table when enforcing
+limits. Prefer a UTC day boundary for planned rollback to an older Worker,
+which cannot see admissions recorded in quota_windows. Compare Cloudflare
+rows written by namespace against admissions and tool volume after rollout.
+SQLite total_changes() in local tests excludes platform and index overhead.
+
+Each CoreSession has its own private SQLite database. Ordinary new sessions
+use a single key through the [synchronous SQLite KV API](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#synchronous-kv-api).
+This avoids creating two application tables per handle. It uses the existing
+Durable Object binding. There is no Workers KV namespace. Older SQL sessions
+keep their layout. A large snapshot moves to chunked SQL in one transaction
+and stays there until deletion. Rollbacks to a build without the single-key
+reader can interrupt sessions created in the preceding 20 minutes.
+
+The first expiry alarm removes
+the trace and temporarily retains the expiry time. Deletion or final expiry
+uses [deleteAll](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#deleteall)
+to remove the database contents, metadata and pending alarm. Looking up an
+unknown handle does not create tables. Keep the compatibility date on or after
+2026-02-24 for atomic alarm removal.
+
+### Optional external admission and usage counters
+
+The Worker can use a separate Neon **Free Extended** project in Frankfurt for
+admissions and aggregate tool counts. The Worker endpoint, catalog, transport
+sessions, selection evidence and expiry alarms remain on Cloudflare. The
+database receives an HMAC of the IP hash and UTC day, operation flags,
+integer counters and a random, single-request ID generated by the Worker.
+A separate best-effort query sends only the day, a single-use receipt digest,
+tool name, outcome, status code and elapsed milliseconds. The same receipt
+cannot count twice. No IP tag, search query, tool arguments, session handle or
+result content travels in this update. Recovery and throttling metrics stay
+in the existing Cloudflare table. The first recovery per active minute is
+counted immediately. Further recoveries are coalesced until the next active
+minute and may be lost on guard eviction. The old quota rows expire at UTC midnight.
+Read the [privacy notice](https://aas-core.aas-core-remote.workers.dev/privacy)
+and verify the actual plan, compute ceiling, transfer and storage allowances
+before activation. Do not enable a paid project, automatic upgrade or a
+credit-dependent fallback. A 0.25 CU fixed compute running for 31 days uses
+at most 186 CU-hours. Measure network transfer separately.
+
+1. In a dedicated empty Free Extended database `neondb`, create a login named
+   `aas_admission` with no elevated roles, table access or schema creation
+   privileges. Run [quota.sql](quota.sql) once as the database owner. The
+   login needs only schema usage and execution of the two fixed functions.
+   Verify the grants and benchmark the intended workload in a separate
+   synthetic project. Keep the owner connection out of the Worker.
+2. Use the same stable tag and successful dry run as for a normal deployment.
+   For the first binding only, supply the Actions secret
+   `AAS_CORE_NEON_ADMISSION` as a JSON object with `connection` (the restricted
+   pooled Neon URL with TLS and channel binding required), `key` (32 fresh
+   random bytes encoded in lowercase hex) and `enableAt` (a UTC minute boundary
+   in Unix milliseconds). Pass the secret through a protected input stream.
+   Keep it out of shell arguments, files in the checkout, logs and artifacts.
+   Schedule the switch early in a fresh UTC day and at least 15 minutes after
+   deployment begins. Allow additional time for validation and monitoring.
+3. Dispatch the protected main workflow with `deploy` and `bind_admission`
+   enabled. The deploy step checks the restricted login with a non-mutating
+   query and stages the secret with the candidate version. A signed, short-lived
+   health check verifies the same connection from the Worker before activation.
+   Public health checks do not contact Neon. Check the `quotaEnabledAt` value
+   in `/health` against the intended schedule and verify both MCP
+   transports before and after the switch. Ordinary deploys leave the
+   existing secret and schedule intact. No binding is required for local mode.
+4. On the activation day only, a new daily tag can trigger a read-only
+   challenge. The old guard freezes at the cutover. Its daily and current
+   minute counts carry over from both SQLite layouts. After that day there
+   is no handover read. A transport failure can retry the same admission
+   up to three times within 9.6 seconds with its original ID. A daily receipt binds it to the tag and class
+   so that a committed operation cannot be counted twice. The retry never
+   repeats a tool or opens a second quota window.
+5. Before activation, a failed candidate can roll back to the previous
+   version. After activation use a known version with the **same ledger and
+   key**. A move back to local-only counters needs a coordinated UTC reset or
+   an explicit transfer of current usage. Do not reset counters mid-day.
+
+The external limiter keeps the per-IP limits of 2,000 admissions per day,
+80 per minute and five starts per minute. It allows up to 90,000 admissions
+per UTC day. A separate 90,000-unit estimate budgets one unit per legacy
+request and audit operation, plus four per new stored session or
+audit for alarms and cleanup. Prior admissions reserve eight units each on
+the switch day. A request needing no units can continue after that estimate
+is full. Track actual platform counters as well. Rejected traffic, recovery,
+large snapshots, midnight carryover and platform overhead can consume quota
+outside this estimate. The Worker request ceiling is independent of both.
+
+Read aggregate UTC days as the owner, without selecting per-address tags.
+
+```sql
+SELECT date '1970-01-01' + day AS utc_day, prior, admitted, modern,
+       handshakes, discoveries, tools, audit_calls, audit_starts, units
+FROM aas_quota_v2.daily ORDER BY day DESC;
+```
+
+These are admission counts, including smoke requests. They cannot identify
+a particular client, person, installation or traffic source.
+
+Completed tools exclude identified smoke checks. Add the previous local
+counts when inspecting a day that spans the switch. A missing observation
+does not cause a completed tool call to run again.
+
+```sql
+SELECT date '1970-01-01' + day AS utc_day, tool, outcome, code, calls,
+       round(elapsed_ms::numeric / calls, 1) AS mean_ms
+FROM aas_quota_v2.daily_tools ORDER BY day DESC, tool, outcome;
+```

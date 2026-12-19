@@ -1,0 +1,236 @@
+# Common Trading Data Contract — `evaluation_coverage`
+
+Schema version **1.0**, alongside [data provenance](data-provenance-contract.md).
+Source: issue #711. Shared implementation: `scripts/evaluation_coverage.py`;
+identical standalone copies ship in VCP Screener, Exposure Coach,
+Downtrend Duration Analyzer, Stockbee Momentum Burst Screener,
+Stockbee Exhaustion Hammer Screener, Market Breadth Analyzer,
+Uptrend Analyzer, CANSLIM Screener and Dividend Growth Pullback Screener.
+
+```json
+{
+  "evaluation_coverage": {
+    "schema_version": "1.0",
+    "universe_size": 3,
+    "evaluated": 1,
+    "not_evaluated": 2,
+    "not_evaluated_reasons": {"missing_data": 1, "plan_gated": 1},
+    "verdict": "partial"
+  }
+}
+```
+
+Counts are nonnegative integers, never booleans. `evaluated + not_evaluated`
+must equal `universe_size`. Each unevaluated member has exactly one terminal
+reason; positive reason counts sum to `not_evaluated`. Reasons are extensible.
+
+- `complete`: a nonempty universe with every member evaluated.
+- `partial`: some members evaluated and some not evaluated.
+- `not_evaluable`: no members evaluated, including an empty universe.
+
+An evaluated member reached a supported terminal screening decision. A valid
+filter rejection counts as evaluated; missing evidence never counts as a
+negative decision. Coverage describes the declared universe and configured
+screen, not provider accuracy, freshness, profitability or point-in-time validity.
+Keep `data_provenance` separate; this block does not replace it.
+
+## First producer: cross-sectional VCP screening
+
+VCP counts unique requested symbols. A complete quote rejected by the pre-filter
+is evaluated without fetching history. A member passing that filter needs 253
+usable stock and benchmark closes (252-session return plus initial close), and
+finite positive stock highs/lows and nonnegative volume. This also covers the
+200-session moving-average comparison with 22 earlier sessions. Missing or
+non-finite observations are not replaced by zero. Calculator logic is unchanged.
+
+Reasons in this slice: `missing_data`, `invalid_data`, `provider_error`,
+`plan_gated`, `insufficient_history`, `benchmark_unavailable`, `candidate_limit`
+and `analysis_failed`. An observed HTTP 402 survives a later failed legacy
+fallback as `plan_gated`; a successful fallback is not a coverage failure.
+Only reason codes enter the report, never response bodies or credentials.
+
+The default candidate cap can leave coverage partial even when all quotes were
+fetched. `--top` and output-mode filters do not change evaluation counts.
+Historical single-ticker scanning is outside this cross-sectional contract.
+
+JSON carries the block at the top level. Markdown and stdout display evaluated /
+total beside the result; incomplete zero-candidate reports say **undetermined**.
+Candidate lists in partial reports describe only evaluated members. Exit zero
+means reports were generated, not that evaluation was complete.
+
+## Second producer: downtrend duration analysis
+
+The universe is the screener rows kept after `--max-stocks`. A symbol is
+evaluated when its history has at least `2 × peak window + 1` usable bars. An
+empty or shorter history is `insufficient_history`: no bars is no evidence, not
+a negative result. Failures are `rate_limited` (HTTP 429 after its one retry),
+`plan_gated` (HTTP 402), `provider_error` (other HTTP statuses and transport
+errors) and `invalid_data` (malformed rows). A 429, 401, 402 or 403 stops the
+run at that symbol; the rest are `not_requested`. With nothing evaluated by
+then, the run exits 1 and writes no report (#821, #822). Duration statistics
+describe only evaluated symbols.
+
+## Third producer: momentum burst screening
+
+The universe is the unique requested symbols: the FMP universe rows, the
+explicit symbols, or every symbol the offline JSON names, in each supported
+shape. Offline, rows that are absent, null or an empty list are
+`missing_data`, rows that are not a list or hold no usable bar are
+`invalid_data`, and explicit symbols missing from the file are
+`missing_data`. List items that are not an object or carry no `symbol` or
+`ticker` name no symbol and are skipped. A symbol is evaluated when its bars reach a
+screening decision; a filter rejection counts. `stale_price_data`,
+`insufficient_history`, `invalid_price_date` (an unparsable bar date) and
+`no_completed_price_data` (no bar on or before the expected session) are not
+negative decisions, so they are not evaluated.
+An empty fetch is `rate_limited` (HTTP 429 or the client's daily-limit stop),
+`plan_gated` (HTTP 402), `provider_error` (other HTTP statuses and transport
+errors), `missing_data` (the provider answered without rows) or `invalid_data`
+(rows with no usable bar). Symbols after an exhausted `--max-api-calls` budget
+are `not_requested`. The fetch policy is unchanged. A run with nothing
+evaluated still writes both reports with `not_evaluable` coverage instead of
+exiting without one.
+
+## Fourth producer: exhaustion hammer screening
+
+The universe and fetch reasons follow the momentum burst producer, offline
+input included, and offline `--max-symbols` caps the file's symbols. `insufficient_history` is the screen's only
+hard reject that is not a negative decision. This screen has no session
+freshness gate, so there is no stale or no-completed-bar reason. A budget stop
+during the optional near-close quote fetch makes that symbol and the rest
+`not_requested`. A failed quote alone keeps the history bars, as before.
+
+## Fifth and sixth producers: native market breadth and uptrend analysis
+
+These reports combine several inputs rather than screen a cross-section, so the
+universe is the declared input set each report names.
+
+Market Breadth Analyzer declares every data row in the fetched detail CSV
+(`market_breadth_data.csv`). A row that parses is evaluated; a row skipped for a
+missing, malformed or non-finite value is `invalid_data`. `universe_size` counts
+the data rows in the CSV body. A transport error, an unparsable body or a
+missing required header still exits 1 without a report, because no declared
+universe was observed.
+
+Uptrend Analyzer declares the twelve worksheets of the primary timeseries:
+`all` plus the eleven sector worksheets. A worksheet is evaluated when its
+latest ratio is finite, or when the sector-summary CSV supplies a finite ratio
+for it (the same fallback its calculators use). A worksheet row that exists
+without a usable ratio is `invalid_data`; an absent worksheet is `missing_data`.
+
+Both reports keep the existing calculator scores and weight handling unchanged.
+A `partial` verdict means the composite includes documented neutral defaults for
+some inputs: market breadth keeps the six-component weight redistribution it
+already had, and uptrend still scores a missing component at its full weight.
+Markdown prints evaluated / total beside the composite and names the reasons; a
+missing member may change the conclusion. Consumers that read the block treat
+`partial` and `not_evaluable` as incomplete input.
+
+## Seventh producer: CANSLIM screening
+
+The universe is the unique requested symbols: the `--universe` list or the
+default S&P 500 list, cut to `--max-candidates`, before `--top`. A symbol is
+evaluated when its configured required components have usable evidence. Merely
+reaching the ranking is insufficient: historical scoring and ranking behavior
+is preserved, so displayed rows can retain fallback scores. Each row's
+`evaluation_unavailable` maps unavailable C/A/N/S/L/I/M components to reasons.
+
+A failed fetch immediately records `rate_limited` (HTTP 429 or daily-limit
+stop), `plan_gated` (HTTP 402), `provider_error` (other HTTP/transport failures),
+`missing_data` (no rows) or `invalid_data` (unusable payload). Calculator errors
+for missing/insufficient evidence use `missing_data`, without reusing a stale
+client error. Measured annual nonpositive EPS remains an evaluated rejection.
+Missing market history affects M for every symbol; L requires a usable relative
+benchmark path, named in `l_component.rs_scoring_path` (`weighted_relative` or
+`legacy_relative`). A benchmark shorter than every period window still gives a
+365-day benchmark return, but L is then scored on the absolute fallback and stays
+unavailable. Explicit `--disable-rs` excludes L from the required set.
+Successful supported Finviz ownership recovery counts as available I evidence;
+unavailable ownership does not. A symbol with several unavailable components
+contributes one reason, the first in C/A/N/S/L/I/M order. A missing profile or
+quote uses that failed fetch's reason instead. RS price-gap exclusions and
+analysis exceptions remain `invalid_data`.
+
+N needs measured current volume and a positive finite reference average. When a
+valid quote average is absent, it shares S's 90-bar history and averages 50 bars
+after excluding the newest bar. An unusable reference makes N unavailable, not a
+measured non-breakout. A failed history fetch retains its acquisition reason
+only when N depends on that history; bad current quote volume is missing data.
+A needs usable revenue in all four years and a positive starting revenue for
+its buyback check. Missing revenue leaves an EPS-only fallback score without a
+buyback penalty and makes A unavailable. Measured annual nonpositive EPS still
+terminates as an evaluated rejection. Ending-zero revenue is a measured -100%
+revenue CAGR; a zero starting denominator is unavailable, never a fabricated 0%.
+
+Two runs still exit 1 without a report: a failed ^GSPC quote (or unusable market
+price), and no ranked stock while some stock had RS price gaps (#796).
+Otherwise both reports are written. Markdown prints evaluated / total beside
+**Stocks Analyzed** and says incomplete results are undetermined, explicitly
+warning that ranked rows may retain fallback scores.
+
+## Eighth producer: dividend growth pullback screening
+
+The universe contains the FINVIZ pre-screen symbols or the FMP company-screener
+candidates after `--max-candidates`. Rows without a symbol name no member.
+A rejection based on a measured threshold counts as evaluated. A qualifying
+symbol needs both growth and key metrics to count as evaluated.
+
+- Growth uses the first four annual income statements in their original order.
+  A non-object in those four positions is `invalid_data`. An older row cannot
+  replace it, and that window cannot trigger a growth rejection. The first and
+  fourth rows need numeric `revenue` and `eps`. A reported nonpositive value
+  still counts as measured even when the screen cannot compute a CAGR.
+- Key metrics need finite `roe`, `netProfitMargin`, `peRatio` and `pbRatio` in the
+  latest row. The percentage conversions must also be finite. Missing or null
+  inputs count as `missing_data`, and unusable values count as `invalid_data`.
+
+Each other symbol gets the reason recorded where its analysis stopped. A failed
+fetch is `rate_limited` (the client's rate-limit stop), `provider_error` (HTTP
+or transport failure, or a symbol the endpoint breaker skipped), `plan_gated`
+(the plan-restriction wording the screener already recognizes, such as HTTP
+402), `invalid_data` (malformed JSON or an unusable response shape) or
+`missing_data` (no rows). A FINVIZ symbol without a usable quote takes its quote
+fetch's reason. A missing price is `missing_data` and a nonpositive or
+non-finite one is `invalid_data`; malformed dividend payments and unusable
+closes for RSI are `invalid_data`; fewer than 20 price rows or fewer than four
+income statements are `insufficient_history`; a financial-health check with no
+measured failure takes the balance-sheet fetch's reason, else `missing_data`.
+When the rate limit stops the run, the current symbol and every later one are
+`rate_limited`.
+
+Qualified rows keep their scores and ranking rules even when evidence is
+incomplete. The row's `evaluation_unavailable` maps `revenue_eps_growth` and
+`key_metrics` to the reasons for any gaps. If both are unavailable, the report
+shows both, and the summary counts the symbol once under the growth reason.
+
+JSON carries the coverage block at the top level. Markdown and the closing
+console summary show evaluated / total under the qualified count. An empty
+report with incomplete coverage says the result is **undetermined**. Existing
+plan-restricted exits without a report, `ZERO_RESULT_REASON` codes and exit
+codes are unchanged.
+
+## Consumers and replay
+
+Exposure Coach excludes declared `partial`, `not_evaluable` or malformed coverage
+as missing input. It does not copy the supplied score or regime label, count the
+input toward confidence, or use rejected raw sector/flow context for bias.
+Warnings go to stderr; normal missing-input diagnostics and haircuts apply.
+Legacy reports without this block remain supported, without a coverage guarantee.
+VCP is not added as a new Exposure Coach input.
+
+The existing replay artifact gate validates any present top-level block on
+canonical JSON/YAML at producer, consumer and publication boundaries. Malformed
+accounting fails before replacing published output; valid unavailable coverage
+reaches the native consumer and is excluded there. Market-regime replay accepts
+the optional field for progressive adoption. Regression fixtures exercise that
+handoff; the remaining screeners are follow-up slices of #711, not claimed
+implemented here.
+
+## Replay proof of downstream handling
+
+`scripts/tests/test_workflow_replay_market_regime.py` replays `market-regime-daily`
+with a breadth fixture carrying a `not_evaluable` `evaluation_coverage`. The
+replay harness validates the block and writes it into the handoff artifact;
+Exposure Coach then lists the input as missing, omits its score, keeps
+confidence `LOW` and never returns `NEW_ENTRY_ALLOWED`. A `complete` block keeps
+the score.

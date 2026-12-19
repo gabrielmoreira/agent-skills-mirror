@@ -1,0 +1,5 @@
+{
+ "frost-sequence-camera-orbit": "drawn by three.js r185's WebGPU renderer and node materials (TSL), which the Skill's three.js (r147) does not have, from a 1.6 MB bundle that carries its own three.js: four times the size limit of an example, and its scene code exists only in that bundle and its TypeScript sources",
+ "lower-third-bild": "draws one still picture for its whole length: its timeline only hides the lower third at its end, so nothing moves (a still lower third is made with the Skill's own text items)",
+ "texture-mask-text": "draws one still picture: its timeline is an empty stand-in, and what it shows is a grid of 66 texture pictures masked into text, which are not shipped (with drawn stand-ins nothing of it is left)"
+}

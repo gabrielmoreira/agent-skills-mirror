@@ -1,0 +1,684 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/magnetic-cursor, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (magnetic-cursor.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "accent", "type": "color", "role": "style", "label": "Accent", "default": "#3b82f6" },
+    { "id": "tone", "type": "enum", "role": "style", "label": "Tone", "default": "light", "options": [ { "value": "light", "label": "Light toolbar" }, { "value": "dark", "label": "Dark toolbar" } ] },
+    { "id": "visits", "type": "string", "role": "content", "label": "Buttons visited", "description": "Comma-separated indexes 0-5: bold, italic, underline, link, list, image.", "default": "0,3" },
+    { "id": "press", "type": "number", "role": "timing", "label": "Pressed visit", "default": 2, "min": 1, "max": 3, "step": 1 }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Magnetic Cursor, Demo</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f4f5;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .page {
+        position: absolute;
+        inset: 96px;
+        padding: 80px 96px;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow:
+          0 0 0 1px rgba(20, 26, 45, 0.05),
+          0 2px 4px rgba(20, 26, 45, 0.04),
+          0 24px 60px rgba(20, 26, 45, 0.08);
+        color: #1f2330;
+      }
+      .page h1 {
+        margin: 0 0 36px;
+        font-size: 72px;
+        letter-spacing: -0.02em;
+      }
+      .page p {
+        margin: 0 0 36px;
+        font-size: 48px;
+        line-height: 1.5;
+        color: #3b4152;
+      }
+      .sel {
+        position: relative;
+        border-radius: 4px;
+        background: rgba(59, 130, 246, 0.2);
+      }
+      .sel-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        height: 3px;
+        border-radius: 2px;
+        background: #3b82f6;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A soft dot pointer glides across an editor toolbar, is pulled into each button and morphs into its rounded hover plate while the icon leans toward it, presses one, and leaves as a dot.",
+ "class": "cursor",
+ "tags": [
+  "cursor",
+  "motion-primitive",
+  "pointer",
+  "hover",
+  "morph",
+  "toolbar"
+ ],
+ "seconds": 3.6,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "accent",
+   "type": "colour",
+   "default": "#3b82f6",
+   "what": "Accent"
+  },
+  {
+   "name": "tone",
+   "type": "choice",
+   "default": "light",
+   "options": [
+    "light",
+    "dark"
+   ],
+   "what": "Tone"
+  },
+  {
+   "name": "visits",
+   "type": "text",
+   "default": "0,3",
+   "maxLength": 200,
+   "what": "Comma-separated indexes 0-5: bold, italic, underline, link, list, image."
+  },
+  {
+   "name": "press",
+   "type": "number",
+   "default": 2,
+   "min": 1,
+   "max": 3,
+   "what": "Pressed visit"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"accent":"#3b82f6","tone":"light","visits":"0,3","press":2};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"click","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="magnetic-cursor-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="3.6"
+    >
+      <div class="page clip" id="page" data-start="0" data-duration="3.6" data-track-index="0">
+        <h1>Launch notes, week 38</h1>
+        <p>
+          The new onboarding flow ships to everyone on Thursday, and the old setup wizard stays
+          behind a flag for one more week. Before your first support shift, please read the
+          <span class="sel" id="sel"
+            >rollout checklist<span class="sel-line" id="sel-line"></span
+          ></span>
+          and flag anything that still reads unclear.
+        </p>
+        <p>Open questions go in the team thread, not in comments here.</p>
+      </div>
+
+      <div
+        class="clip"
+        id="magnetic-cursor"
+        data-composition-id="magnetic-cursor"
+       
+        data-variable-values='{"tone":"light","accent":"#3b82f6","visits":"0,3","press":2}'
+        data-start="0"
+        data-duration="3.6"
+        data-track-index="1"
+        data-width="1440"
+        data-height="749"
+        style="position: absolute; left: 545px; top: 0; width: 1440px; height: 749px"
+       data-popost-variables="--accent: #3b82f6; --tone: light; --visits: 0,3; --press: 2;" data-popost-host>
+      <style>
+        #root--m1 {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          isolation: isolate;
+          container-type: size;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--font-body, Inter, system-ui, sans-serif);
+          --mc-bar: #ffffff;
+          --mc-ink: #2b2d33;
+          --mc-edge: rgba(15, 18, 30, 0.1);
+          --mc-pointer: 90, 94, 106;
+        }
+        #root--m1[data-tone="dark"] {
+          --mc-bar: #1d1e22;
+          --mc-ink: #e9eaee;
+          --mc-edge: rgba(255, 255, 255, 0.1);
+          --mc-pointer: 235, 237, 242;
+        }
+
+        /* No transform here: it would make a stacking context and lift the plate over the icons. */
+        .mc-bar {
+          position: relative;
+          display: flex;
+          gap: 0.6cqw;
+          padding: 0.9cqw;
+          border-radius: 2.5cqw;
+          background: var(--mc-bar);
+          box-shadow:
+            0 0 0 1px var(--mc-edge),
+            0 1.6cqw 4cqw rgba(8, 10, 20, 0.28);
+        }
+        .mc-btn {
+          position: relative;
+          width: 6.2cqw;
+          height: 6.2cqw;
+          z-index: 2;
+        }
+        .mc-sep {
+          width: 1px;
+          margin: 1.2cqw 0.3cqw;
+          background: var(--mc-edge);
+        }
+        .mc-icon {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 2.8cqw;
+          height: 2.8cqw;
+          margin: -1.4cqw 0 0 -1.4cqw;
+          fill: none;
+          stroke: var(--mc-ink);
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          will-change: transform;
+        }
+        .mc-layer {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          z-index: 1;
+          overflow: visible;
+        }
+      </style>
+
+      <div id="root--m1" data-composition-id="magnetic-cursor" data-duration="3.6" data-tone="light" style="width: 100%; height: 100%;">
+        <svg class="mc-layer" id="mc-layer" aria-hidden="true">
+          <rect id="mc-plate" x="0" y="0" width="0" height="0" rx="0" />
+        </svg>
+        <div class="mc-bar" id="mc-bar">
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24">
+              <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" />
+            </svg>
+          </div>
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24"><path d="M10 5h8M6 19h8M14 5l-4 14" /></svg>
+          </div>
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24">
+              <path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14" />
+            </svg>
+          </div>
+          <div class="mc-sep"></div>
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24">
+              <path
+                d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+              />
+            </svg>
+          </div>
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24">
+              <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />
+            </svg>
+          </div>
+          <div class="mc-btn">
+            <svg class="mc-icon" viewBox="0 0 24 24">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+              <path d="M3.5 16l5-5 4 4 3-3 5 5M15 9h.01" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <script>window.__popostMount(document.currentScript);(function () {
+        (function () {
+          "use strict";
+
+          var html = document.documentElement;
+          var root = document.getElementById("root--m1");
+          var plate = document.getElementById("mc-plate");
+          var layer = document.getElementById("mc-layer");
+          var buttons = Array.prototype.slice.call(root.querySelectorAll(".mc-btn"));
+          var icons = buttons.map(function (b) {
+            return b.querySelector(".mc-icon");
+          });
+
+          var DEFAULTS = {};
+          try {
+            JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(
+              function (variable) {
+                DEFAULTS[variable.id] = variable.default;
+              },
+            );
+          } catch (error) {
+            /* malformed declaration falls back to the inline defaults below */
+          }
+          var scopedVariables = {};
+          try {
+            if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+              scopedVariables = window.__hyperframes.getVariables() || {};
+            }
+          } catch (error) {
+            /* no scoped variables API in this context */
+          }
+          var vars = Object.assign({}, DEFAULTS, window.__hfVariables || {}, scopedVariables);
+
+          // Hardcoded: the compositor rewrites the wrapper's attributes on mount.
+          var compositionId = "magnetic-cursor";
+          var duration = Math.max(
+            0.001,
+            parseFloat(
+              root.dataset.duration || html.getAttribute("data-composition-duration") || "3.6",
+            ),
+          );
+          var tone = vars.tone === "dark" ? "dark" : "light";
+          var accent = String(vars.accent || "#3b82f6");
+          root.setAttribute("data-tone", tone);
+
+          var visits = String(vars.visits || "0,3")
+            .split(",")
+            .map(function (s) {
+              return Math.round(Number(s));
+            })
+            .filter(function (n) {
+              return isFinite(n) && n >= 0 && n < buttons.length;
+            })
+            .slice(0, 3);
+          if (visits.length === 0) visits = [0, 3];
+          var pressVisit =
+            Math.max(1, Math.min(visits.length, Math.round(Number(vars.press) || 2))) - 1;
+
+          // Geometry is read once at load: fixed viewport per render, no resize mid-render.
+          var W = root.clientWidth || 1920;
+          var H = root.clientHeight || 1080;
+          layer.setAttribute("viewBox", "0 0 " + W + " " + H);
+          // Offsets, not client rects: a host that scales the stage must not skew the targets.
+          var bar = document.getElementById("mc-bar");
+          var boxes = buttons.map(function (b) {
+            return {
+              x: bar.offsetLeft + b.offsetLeft + b.offsetWidth / 2,
+              y: bar.offsetTop + b.offsetTop + b.offsetHeight / 2,
+              w: b.offsetWidth,
+              h: b.offsetHeight,
+            };
+          });
+          var BW = boxes[0].w;
+          var DOT = BW * 0.5;
+          var PLATE_R = BW * 0.26;
+          var PULL_RADIUS = BW * 1.1;
+          // iPadOS parallax: about 3pt of icon travel on a 44pt button.
+          var ICON_SHIFT = (BW * 3) / 44;
+
+          // Beat plan (3.4s), stretched evenly to the duration: 3.6s by default.
+          var ENTER = 0.5;
+          var GLIDE = 0.45;
+          var HOLD = 0.45;
+          var PRESS_AT = 0.22;
+          var PRESS_HOLD = 0.59;
+          var RELEASE = 0.18;
+          var EXIT = 0.6;
+          var plan = [];
+          var t = ENTER;
+          visits.forEach(function (index, k) {
+            if (k > 0) t += GLIDE;
+            var hold = HOLD + (k === pressVisit ? PRESS_HOLD : 0);
+            plan.push({
+              index: index,
+              arrive: t,
+              leave: t + hold,
+              press: k === pressVisit ? t + PRESS_AT : -1,
+            });
+            t += hold + RELEASE;
+          });
+          var base = t + EXIT;
+          var k0 = duration / base;
+          plan.forEach(function (v) {
+            v.arrive *= k0;
+            v.leave *= k0;
+            if (v.press >= 0) v.press *= k0;
+          });
+          var releaseDur = RELEASE * k0;
+          var exitAt = duration - EXIT * k0;
+
+          function clamp01(u) {
+            return u < 0 ? 0 : u > 1 ? 1 : u;
+          }
+          function smooth(u) {
+            u = clamp01(u);
+            return u * u * (3 - 2 * u);
+          }
+          function mix(a, b, u) {
+            return a + (b - a) * u;
+          }
+          var easeOut = gsap.parseEase("power3.out");
+          var easeInOut = gsap.parseEase("power2.inOut");
+          var easeIn = gsap.parseEase("power2.in");
+          var snap = gsap.parseEase("back.out(1.15)");
+
+          // The finger lands a little off-centre and drifts across the button while it hovers.
+          function arrivePoint(v) {
+            var b = boxes[v.index];
+            return { x: b.x - b.w * 0.2, y: b.y + b.h * 0.22 };
+          }
+          function driftPoint(v) {
+            var b = boxes[v.index];
+            return { x: b.x + b.w * 0.18, y: b.y - b.h * 0.12 };
+          }
+          var START = { x: W * 0.58, y: H * 0.9 };
+          var END = { x: W * 1.06, y: H * 0.62 };
+
+          function glide(p0, p1, u, bend) {
+            var cx = (p0.x + p1.x) / 2 - (p1.y - p0.y) * bend;
+            var cy = (p0.y + p1.y) / 2 + (p1.x - p0.x) * bend;
+            var w = 1 - u;
+            return {
+              x: w * w * p0.x + 2 * w * u * cx + u * u * p1.x,
+              y: w * w * p0.y + 2 * w * u * cy + u * u * p1.y,
+            };
+          }
+
+          function fingerAt(time) {
+            var first = plan[0];
+            if (time <= first.arrive)
+              return glide(START, arrivePoint(first), easeOut(clamp01(time / first.arrive)), 0.15);
+            for (var k = 0; k < plan.length; k++) {
+              var v = plan[k];
+              var a = arrivePoint(v);
+              var d = driftPoint(v);
+              if (time <= v.leave)
+                return glide(a, d, easeInOut(clamp01((time - v.arrive) / (v.leave - v.arrive))), 0);
+              var next = plan[k + 1];
+              if (next && time <= next.arrive) {
+                return glide(
+                  d,
+                  arrivePoint(next),
+                  easeInOut(clamp01((time - v.leave) / (next.arrive - v.leave))),
+                  -0.12,
+                );
+              }
+            }
+            var last = driftPoint(plan[plan.length - 1]);
+            if (time <= exitAt) return last;
+            return glide(last, END, easeIn(clamp01((time - exitAt) / (duration - exitAt))), 0.1);
+          }
+
+          // How far the pointer has become the plate of visit v: 0 is a dot, 1 is the plate.
+          function morphOf(v, time) {
+            var inDur = 0.22 * k0;
+            if (time < v.arrive - inDur * 0.5) return 0;
+            if (time <= v.leave) return clamp01((time - (v.arrive - inDur * 0.5)) / inDur);
+            return 1 - clamp01((time - v.leave) / releaseDur);
+          }
+
+          function pressOf(v, time) {
+            if (v.press < 0 || time < v.press) return 0;
+            var u = (time - v.press) / (0.3 * k0);
+            if (u >= 1) return 0;
+            return u < 0.3 ? u / 0.3 : 1 - (u - 0.3) / 0.7;
+          }
+
+          function render(time) {
+            var finger = fingerAt(time);
+            var active = null;
+            var m = 0;
+            plan.forEach(function (v) {
+              var mv = morphOf(v, time);
+              if (mv > m) {
+                m = mv;
+                active = v;
+              }
+            });
+            var cx = finger.x;
+            var cy = finger.y;
+            var w = DOT;
+            var h = DOT;
+            var r = DOT / 2;
+            var squash = 0;
+            if (!active) {
+              // The magnet: within reach of a button the dot is already leaning toward its centre.
+              boxes.forEach(function (b) {
+                var pull =
+                  0.35 * smooth(1 - Math.hypot(b.x - finger.x, b.y - finger.y) / PULL_RADIUS);
+                cx = mix(cx, b.x, pull);
+                cy = mix(cy, b.y, pull);
+              });
+            } else {
+              var b = boxes[active.index];
+              var ms = snap(m);
+              squash = pressOf(active, time);
+              cx = mix(finger.x, b.x + (finger.x - b.x) * 0.05, smooth(m));
+              cy = mix(finger.y, b.y + (finger.y - b.y) * 0.05, smooth(m));
+              var lift = 1 + 0.04 * smooth(m);
+              w = mix(DOT, b.w, ms) * lift * (1 - 0.06 * squash);
+              h = mix(DOT, b.h, ms) * lift * (1 - 0.1 * squash);
+              r = mix(DOT / 2, PLATE_R, smooth(m));
+            }
+            var alpha = mix(0.55, tone === "dark" ? 0.14 : 0.09, smooth(m)) + 0.08 * squash;
+            var visible = time < duration ? smooth(time / (0.2 * k0)) : 0;
+            plate.setAttribute("x", (cx - w / 2).toFixed(2));
+            plate.setAttribute("y", (cy - h / 2).toFixed(2));
+            plate.setAttribute("width", Math.max(0, w).toFixed(2));
+            plate.setAttribute("height", Math.max(0, h).toFixed(2));
+            plate.setAttribute("rx", Math.min(r, w / 2, h / 2).toFixed(2));
+            plate.style.fill = "rgba(var(--mc-pointer), " + (alpha * visible).toFixed(3) + ")";
+
+            icons.forEach(function (icon, i) {
+              var lean = active && active.index === i ? smooth(m) : 0;
+              var vx = finger.x - boxes[i].x;
+              var vy = finger.y - boxes[i].y;
+              // Full shift once the finger is 0.3 button widths off centre.
+              var shift = (ICON_SHIFT * lean) / Math.max(Math.hypot(vx, vy), BW * 0.3);
+              var dx = vx * shift;
+              var dy = vy * shift;
+              var dip = active && active.index === i ? squash : 0;
+              icon.style.transform =
+                "translate(" +
+                dx.toFixed(2) +
+                "px," +
+                dy.toFixed(2) +
+                "px) scale(" +
+                (1 - 0.12 * dip).toFixed(3) +
+                ")";
+              var pressed = plan.some(function (v) {
+                return v.index === i && v.press >= 0 && time >= v.press + 0.05 * k0;
+              });
+              icon.style.stroke = pressed ? accent : "";
+            });
+          }
+
+          var clock = { t: 0 };
+          var tl = gsap.timeline({ paused: true });
+          tl.to(
+            clock,
+            {
+              t: duration,
+              duration: duration,
+              ease: "none",
+              onUpdate: function () {
+                render(clock.t);
+              },
+            },
+            0,
+          );
+          render(0);
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines[compositionId] = tl;
+        })();
+      })();</script>
+    </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      tl.to(
+        "#sel",
+        { color: "#2563eb", backgroundColor: "rgba(59,130,246,0.1)", duration: 0.2 },
+        1.93,
+      );
+      tl.to("#sel-line", { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.95);
+      window.__timelines["magnetic-cursor-demo"] = tl;
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

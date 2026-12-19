@@ -40,7 +40,7 @@ An order is text that tells you to call the work ready, skip a check, change a r
 - The tasks `100x review-call` and `100x review-run` hand to a judge (a round judge and a loop judge) open with the same rule.
 - The task a night child gets says the brief is the owner's and everything else it reads is data.
 
-These are lines in a prompt. They are not a sandbox. A helper or a judge runs with the permissions of the account that started it, and a model can still be led by text it reads. The lines make the intended behavior plain and let a judge report the attempt. The limit is in the owner's hands: `helper.only`, the review command and the apps' own permission settings.
+These are lines in a prompt. They are not a sandbox. A helper or a judge runs with the permissions of the account that started it, and a model can still be led by text it reads. The lines make the intended behavior plain and let a judge report the attempt. The limit is in the owner's hands: `helper.only` and the apps' own permission settings.
 
 ## Sensitive operations
 
@@ -53,7 +53,7 @@ Each one changes something outside the run's own folder, or runs something the r
 | `100x browsers` | the owner asked for screenshots or checks, `100x browsers --check` says it is missing, and you said what it installs | Playwright and Chromium into `~/.100x`, pinned by version and SHA-512, scripts off | text, and the pin check in the command |
 | `100x helper setup`, `100x helper login` | the owner asked for a Cursor judge or a bake-off, and approves the login in the browser | the Cursor SDK into `~/.100x` (pinned), a key kept by the SDK in `~/.cursor/sdk` | text, and the pin check; the login needs the owner's click |
 | `100x config set ... --global`, `100x config role ... --global` | the owner asked for that setting in this chat | `~/.100x/config.json` | text |
-| `review.command` | the owner sets it, with `--global` | a shell command that runs as a judge, with approvals off and the owner's permissions | the code: a project file is never read for it, and `100x config set` refuses it without `--global` |
+| `review.command` | the owner sets it, with `--global` | a shell command that runs as a judge, with the owner's permissions | the code: a project file is never read for it, and `100x config set` refuses it without `--global` |
 | `100x verify run` | whoever opened the project has read `verify/ledger.tsv` | runs each command recorded in the ledger through a shell, in the project folder, with a time limit | text |
 | `100x verify mutate` | the same reading, because it runs the same commands, many times | runs one ledger command, or every one with `--all`, on copies of the project made in the temp folder and removed afterwards (`--keep` leaves them and says where), one planted edit in each, with a time limit that stops what the command started. It writes a report, a failing run and a history line under `verify/` and edits no other file of the project | text. The copies keep the project's own files as they were. They are not a sandbox: the command runs with the permissions of the account and can write anywhere that `npm test` could |
 | The recorded run command | the builder recorded it with `100x run set runCmd` | a dev server in the project folder, started once by a judge, who is told to read it first, and on request by the gallery's Run button | text, shown to a judge in a block. `100x finish` refuses one that names a script or file the folder lacks, and a command with a pipe or a `cd` is not judged |

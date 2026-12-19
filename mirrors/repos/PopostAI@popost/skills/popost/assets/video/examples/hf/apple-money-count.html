@@ -1,0 +1,453 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/apple-money-count, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its audio elements removed (sound belongs to the project; the scene's cues say where); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #fdfefe);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #fdfefe);
+        color: var(--fg, #111315);
+        font-family: var(
+          --font-display,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          Arial,
+          sans-serif
+        );
+      }
+
+      .green-flash {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: var(--accent, #30d158);
+        opacity: 0;
+      }
+
+      .stage-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-3, 120px) var(--space-3, 160px);
+      }
+
+      .amount-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1080px;
+        min-height: 260px;
+      }
+
+      .amount {
+        position: relative;
+        color: var(--fg, #111315);
+        font-size: 190px;
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: 0;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        white-space: nowrap;
+        text-shadow:
+          0 3px 0 var(--bg, rgba(255, 255, 255, 0.58)),
+          0 18px 36px var(--fg, rgba(17, 19, 21, 0.14)),
+          0 42px 92px var(--fg, rgba(17, 19, 21, 0.1));
+        will-change: transform, color, opacity, text-shadow;
+      }
+
+      .money-burst {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        pointer-events: none;
+      }
+
+      .money-icon {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        filter: drop-shadow(0 20px 24px var(--brand, rgba(7, 84, 31, 0.2)));
+        will-change: transform, opacity, filter;
+      }
+
+      .money-icon.bill {
+        width: 96px;
+        height: 52px;
+        border-radius: var(--radius, 10px);
+        background: var(--accent, #30d158);
+        box-shadow:
+          inset 0 0 0 3px var(--brand, rgba(7, 84, 31, 0.2)),
+          inset 0 -10px 18px var(--brand, rgba(7, 84, 31, 0.1)),
+          0 16px 26px var(--brand, rgba(7, 84, 31, 0.2)),
+          0 34px 64px var(--brand, rgba(7, 84, 31, 0.16));
+      }
+
+      .money-icon.bill::before {
+        position: absolute;
+        inset: var(--space-1, 9px) var(--space-2, 16px);
+        border: 2px solid var(--border, rgba(7, 84, 31, 0.28));
+        border-radius: 999px;
+        content: "";
+      }
+
+      .money-icon.coin {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 34% 30%,
+          var(--accent-2, #fff7a6) 0%,
+          var(--accent, #ffd54f) 40%,
+          var(--brand, #d9a514) 100%
+        );
+        box-shadow:
+          inset 0 0 0 4px var(--brand, rgba(111, 76, 0, 0.12)),
+          inset 0 -8px 14px var(--brand, rgba(111, 76, 0, 0.1)),
+          0 16px 30px var(--brand, rgba(111, 76, 0, 0.18)),
+          0 34px 58px var(--brand, rgba(111, 76, 0, 0.12));
+      }
+
+      .money-icon .mark {
+        position: relative;
+        z-index: 1;
+        color: var(--fg, #07541f);
+        font-size: 30px;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .money-icon.coin .mark {
+        color: var(--fg, #6f4c00);
+        font-size: 28px;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Apple-style finance counter that counts from $0 to $10,000, flashes green, and bursts money icons with sound.",
+ "class": "chart",
+ "tags": [
+  "showcase",
+  "finance",
+  "kinetic",
+  "youtube",
+  "sfx"
+ ],
+ "seconds": 4.76,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"tick","gain":0.3},{"at":3.167,"cue":"whoosh","gain":0.5},{"at":3.19,"cue":"pop","gain":0.65},{"at":4.267,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="apple-money-count"
+      data-root="true"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="greenFlash" class="green-flash"></div>
+      <div class="stage-content">
+        <div class="amount-wrap">
+          <div id="amount" class="amount">$0</div>
+        </div>
+      </div>
+      <div id="moneyBurst" class="money-burst" data-layout-allow-overflow></div>
+      </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+
+      const amount = document.querySelector("#amount");
+      const moneyBurst = document.querySelector("#moneyBurst");
+      const countState = { value: 0 };
+
+      function formatMoney(value) {
+        const bounded = Math.max(0, Math.min(10000, value));
+        const rounded = Math.round(bounded);
+        return "$" + rounded.toLocaleString("en-US");
+      }
+
+      function renderAmount(value) {
+        amount.textContent = formatMoney(value);
+      }
+
+      const moneyIcons = [];
+      const moneySpecs = [];
+
+      for (let i = 0; i < 62; i += 1) {
+        const icon = document.createElement("div");
+        const isCoin = i % 3 === 0;
+        icon.className = "money-icon " + (isCoin ? "coin" : "bill");
+        icon.innerHTML = '<span class="mark">$</span>';
+        moneyBurst.appendChild(icon);
+        moneyIcons.push(icon);
+
+        const angle = i * 2.399963229728653;
+        const ring = i % 5;
+        const radiusX = 260 + ring * 145 + (i % 7) * 12;
+        const radiusY = 160 + ring * 78 + (i % 6) * 12;
+        const offsetX = (i % 4) * 24 - 36;
+        const offsetY = (i % 5) * 18 - 36;
+        const x = Math.max(-865, Math.min(865, Math.cos(angle) * radiusX + offsetX));
+        const y = Math.max(-465, Math.min(465, Math.sin(angle * 1.13) * radiusY + offsetY));
+
+        moneySpecs.push({
+          x,
+          y,
+          delay: (i % 8) * 0.025,
+          duration: 0.74 + (i % 5) * 0.045,
+          fadeDelay: (i % 5) * 0.05,
+          rotation: ((i * 43) % 160) - 80,
+          scale: isCoin ? 0.72 + (i % 4) * 0.08 : 0.68 + (i % 5) * 0.07,
+        });
+      }
+
+      renderAmount(0);
+
+      const tl = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power3.out" },
+      });
+
+      gsap.set(moneyIcons, {
+        x: 0,
+        y: 0,
+        xPercent: -50,
+        yPercent: -50,
+        opacity: 0,
+        scale: 0.18,
+        transformOrigin: "50% 50%",
+      });
+
+      tl.from(
+        "#amount",
+        {
+          y: 26,
+          opacity: 0,
+          scale: 0.985,
+          duration: 0.45,
+          ease: "power2.out",
+        },
+        0,
+      );
+
+      tl.to(
+        countState,
+        {
+          value: 10000,
+          duration: 3.16,
+          ease: "none",
+          onUpdate: () => renderAmount(countState.value),
+          onComplete: () => renderAmount(10000),
+        },
+        0,
+      );
+
+      tl.to(
+        "#amount",
+        {
+          color: "var(--accent, #30d158)",
+          textShadow:
+            "0 3px 0 var(--bg, rgba(255,255,255,0.52)), 0 18px 40px var(--accent, rgba(48,209,88,0.3)), 0 46px 96px var(--brand, rgba(7,84,31,0.2))",
+          duration: 0.18,
+        },
+        3.16,
+      );
+      tl.to("#amount", { scale: 1.06, duration: 0.16, ease: "back.out(2.2)" }, 3.16);
+      tl.to("#amount", { scale: 1, duration: 0.23, ease: "power2.out" }, 3.33);
+
+      tl.to("#greenFlash", { opacity: 0.34, duration: 0.08, ease: "none" }, 3.16);
+      tl.to("#greenFlash", { opacity: 0.22, duration: 0.76, ease: "none" }, 3.24);
+      tl.to("#greenFlash", { opacity: 0, duration: 0.16, ease: "power2.out" }, 4);
+
+      moneyIcons.forEach((icon, i) => {
+        const spec = moneySpecs[i];
+        tl.to(
+          icon,
+          {
+            x: spec.x,
+            y: spec.y,
+            rotation: spec.rotation,
+            scale: spec.scale,
+            opacity: 1,
+            duration: spec.duration,
+            ease: "power4.out",
+          },
+          3.28 + spec.delay,
+        );
+        tl.to(
+          icon,
+          {
+            y: spec.y + (spec.y < 0 ? -58 : 58),
+            scale: spec.scale * 0.54,
+            opacity: 0,
+            duration: 0.38,
+            ease: "power2.in",
+          },
+          4.18 + spec.fadeDelay,
+        );
+      });
+
+      tl.to("#amount", { opacity: 0, scale: 0.985, duration: 0.28, ease: "power2.in" }, 4.36);
+
+      window.__timelines["apple-money-count"] = tl;
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

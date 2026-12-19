@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 15 file(s) materialized.
+Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `HKUDS/nanobot` — 26 default patterns, 1 followed patterns, 15 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 15 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,21 +59,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agent/design.md`](.agent/design.md) |
-| 2 | ✓ | [`.agent/review-guide.md`](.agent/review-guide.md) |
-| 3 | ✓ | [`.agent/security.md`](.agent/security.md) |
-| 4 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 5 | ✓ | [`nanobot/skills/clawhub/SKILL.md`](nanobot/skills/clawhub/SKILL.md) |
-| 6 | ✓ | [`nanobot/skills/github/SKILL.md`](nanobot/skills/github/SKILL.md) |
-| 7 | ✓ | [`nanobot/skills/image-generation/SKILL.md`](nanobot/skills/image-generation/SKILL.md) |
-| 8 | ✓ | [`nanobot/skills/memory/SKILL.md`](nanobot/skills/memory/SKILL.md) |
-| 9 | ✓ | [`nanobot/skills/nanobot-document/SKILL.md`](nanobot/skills/nanobot-document/SKILL.md) |
-| 10 | ✓ | [`nanobot/skills/skill-creator/SKILL.md`](nanobot/skills/skill-creator/SKILL.md) |
-| 11 | ✓ | [`nanobot/skills/summarize/SKILL.md`](nanobot/skills/summarize/SKILL.md) |
-| 12 | ✓ | [`nanobot/skills/tmux/SKILL.md`](nanobot/skills/tmux/SKILL.md) |
-| 13 | ✓ | [`nanobot/skills/weather/SKILL.md`](nanobot/skills/weather/SKILL.md) |
-| 14 | ✓ | [`nanobot/templates/AGENTS.md`](nanobot/templates/AGENTS.md) |
-| 15 | → | [`.agent/navigation.md`](.agent/navigation.md) |
+| 1 | ✓ | [`.agent/copywriting.md`](.agent/copywriting.md) |
+| 2 | ✓ | [`.agent/design.md`](.agent/design.md) |
+| 3 | ✓ | [`.agent/gotchas.md`](.agent/gotchas.md) |
+| 4 | ✓ | [`.agent/review-guide.md`](.agent/review-guide.md) |
+| 5 | ✓ | [`.agent/security.md`](.agent/security.md) |
+| 6 | ✓ | [`.agent/simplify.md`](.agent/simplify.md) |
+| 7 | ✓ | [`.agent/workflow.md`](.agent/workflow.md) |
+| 8 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 9 | ✓ | [`nanobot/skills/clawhub/SKILL.md`](nanobot/skills/clawhub/SKILL.md) |
+| 10 | ✓ | [`nanobot/skills/github/SKILL.md`](nanobot/skills/github/SKILL.md) |
+| 11 | ✓ | [`nanobot/skills/image-generation/SKILL.md`](nanobot/skills/image-generation/SKILL.md) |
+| 12 | ✓ | [`nanobot/skills/memory/SKILL.md`](nanobot/skills/memory/SKILL.md) |
+| 13 | ✓ | [`nanobot/skills/nanobot-document/SKILL.md`](nanobot/skills/nanobot-document/SKILL.md) |
+| 14 | ✓ | [`nanobot/skills/skill-creator/SKILL.md`](nanobot/skills/skill-creator/SKILL.md) |
+| 15 | ✓ | [`nanobot/skills/summarize/SKILL.md`](nanobot/skills/summarize/SKILL.md) |
+| 16 | ✓ | [`nanobot/skills/tmux/SKILL.md`](nanobot/skills/tmux/SKILL.md) |
+| 17 | ✓ | [`nanobot/skills/weather/SKILL.md`](nanobot/skills/weather/SKILL.md) |
+| 18 | ✓ | [`nanobot/templates/AGENTS.md`](nanobot/templates/AGENTS.md) |
+| 19 | → | [`.agent/navigation.md`](.agent/navigation.md) |
 
 ---
 

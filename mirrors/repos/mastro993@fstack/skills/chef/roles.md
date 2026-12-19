@@ -1,6 +1,17 @@
 # Subagent roles
 
-Read this before starting a subagent whose role a skill names: it gives the model and effort to start it with, and how to start it. When no skill names a role, pick the role whose work matches the subagent's.
+Read this before starting a subagent: it says when one is worth starting, the model and effort to start it with, and how to start it. When no skill names a role, pick the role whose work matches the subagent's.
+
+## When to start one
+
+A subagent re-reads everything it needs, and its report drops detail on the way back. Start one only for one of these reasons:
+
+- **Independence**: it checks work it didn't write, yours or another agent's, or carries out a plan apart from the reasoning that made it. An agent that shares that reasoning shares its blind spots.
+- **Parallel**: independent pieces of work run at the same time.
+- **Model**: the role resolves, as [Resolve](#resolve) says, to a model other than the one you run on, or to an effort above yours.
+- **Room**: long logs, wide searches, or big files whose summary is all you need stay out of your context.
+
+When none holds, do the work in your own session. A retry, or a fix whose builder is gone, keeps the reason its first agent started for.
 
 ## Roles
 
@@ -37,7 +48,7 @@ A call site that says "stepped up" for a case, or a task that meets the Step up 
 
 When a subagent falls short, retry one step at a time: first a fresh agent with a sharper brief, then one effort level up, then the role's step up. A step past `xhigh` goes to the role's step up instead; with no step up left, stop and report what fell short. Start every role at its resolved model and effort, however hard the task looks; the top tier is reached by escalating.
 
-A fix round, a retry, or any later round of the same work goes to a fresh agent with the original brief, every later instruction, and the previous agent's report and branch. Send it to the old agent instead only when that agent holds state that is costly to move, such as uncommitted changes or a running process.
+A fix round after a review goes back to the agent that built the work while the harness can still reach it, such as through Claude Code's `SendMessage` to the agent's ID: that agent holds the context the fix needs. A retry after a failed attempt, and a fix whose builder can no longer be reached, go to a fresh agent with the original brief, every later instruction, and the previous agent's report and branch. Send a retry to the old agent instead only when that agent holds state that is costly to move, such as uncommitted changes or a running process.
 
 ## Advisor
 

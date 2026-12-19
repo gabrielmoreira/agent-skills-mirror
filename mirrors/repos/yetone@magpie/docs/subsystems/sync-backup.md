@@ -142,7 +142,10 @@ network (`LAN`) and the addresses let in to it (`AllowIPs`), the private
 hosts magpie may download from (`FetchPrivate`), the Dock, gateway
 mode, keeping awake, lightweight windows, WSL lookups, account discovery, when
 allowances are read, recording gateway conversations, the Mac terminal a
-session resumes in (`SessionTerminal`), what the menu bar shows and a
+session resumes in (`SessionTerminal`), what the menu bar shows, which
+lines the routing groups' cards show (`NoSavings`, `NoSavingsCard`,
+`NoSavingsPanel`, `NoGroupSavings`, `NoGroupTokens` and `NoNameLinks`: a
+line hidden on one computer came back from another's copy) and a
 container's update webhook (`UpdateHook` and its token, which `Collect`
 leaves out of every bundle, its keys or not). Launch at
 login is the system's own setting (`internal/autostart`) and the listen
@@ -691,8 +694,10 @@ A backup file made by `magpie backup` or Settings → Sync → Export carries th
 usage history unless `--no-usage` (or the Export form's tick) leaves it out
 (JasonLeeForOnly on Discord: a server moved by backup and restore lost every
 call). [`WithUsage`](../../internal/backup/backup.go) puts in `Bundle.Usage`:
-usage.jsonl's whole lines, gzipped ([`LogBackup`](../../internal/usage/backup_log.go);
-a line still being written is left out), their count, and the gzipped quota
+the log's whole lines, its parts in `usage-archive/` and then usage.jsonl
+([the log on disk](gateway-sessions.md#the-log-on-disk)), gzipped
+([`LogBackup`](../../internal/usage/backup_log.go); a line still being
+written is left out, and a part that can't be read fails the backup), their count, and the gzipped quota
 history (`provider.QuotaHistoryData`). `Collect` never adds it, so a sync, a
 join and an automatic backup carry no usage: sync shares usage by day files
 (`usage.go`), and an automatic backup would hold the whole log every day.

@@ -19,7 +19,7 @@ instructions never belong in proposed comments or `review.body_prefix`.
 
 ## Inputs and setup
 
-For assessment assignments, read [review-readiness.md](./references/review-readiness.md).
+For assessments, apply the [materiality test](./references/review-readiness.md) before lowering a score for uncertainty.
 Assessment and cloud review are independent lanes: scores of 1/2, score 3,
 missing scores and pending volume never stop or delay cloud review.
 Reuse a valid current-head review; never repeat cloud review/builds solely for

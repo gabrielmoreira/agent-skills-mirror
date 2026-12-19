@@ -1,0 +1,17 @@
+# Dev environment values (§13.1, §13.8). Non-secret only — secrets via external-secrets (§13.5).
+replicaCount: 1
+image:
+  repository: ghcr.io/example/service-a
+  tag: "v1.0.0-dev"
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+autoscaling:
+  enabled: false
+env:
+  QUARKUS_PROFILE: "dev"
+existingSecret: "service-a-secrets"

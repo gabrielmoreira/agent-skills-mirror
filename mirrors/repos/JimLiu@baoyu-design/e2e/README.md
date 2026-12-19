@@ -57,7 +57,9 @@ lists the requests made there (`contentRequests`). The daemon's unit tests, `she
 `share-copy.test.mjs`, `share-restore.test.mjs` and `library-import-link.test.mjs` use it. Nothing calls the real service.
 A test can give it a discovery document to serve (`discovery`, as a site that says what it offers) and the
 `capabilities` its `/api/v1/me` sends (`setCapabilities` changes them later: a plan that changed); by default it has
-neither, as the share service today. It keeps where a snapshot's page redirects (`live_url`, set with a `PATCH` when a
+neither, as the share service today. With `accountLiveFeature` it sends their `live` only to a `/api/v1/me` whose
+`X-Open-Artifacts-Features` names `account-live`, as a site that names the account's Link address does for clients
+that read it; `requests` records each request's header (`features`). It keeps where a snapshot's page redirects (`live_url`, set with a `PATCH` when a
 snapshot is turned into a live artifact); `liveUrl: false` makes it a service from before that field (a `PATCH` with it
 is 400 `invalid_request`).
 
@@ -693,7 +695,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 - A real daemon, started in the test's own process from source in a temporary home, whose official site is a fake share service (`OPEN_ARTIFACTS_OFFICIAL_SITE_URL`; its discovery document offers read-only snapshots, with comments and edits to come), a second fake share service (Team Share), and a fake Link host (a live site).
 - `/#settings/sharing` is the first section; it lists this network (no switch, no menu) and the official site (the default, signed out), each with what it offers in words (`Read-only snapshots · Coming soon: comment, edit`), the official site's **Manage my shares** link, and below the list the default site, automatic sharing (off and disabled: the default site takes snapshots only) and sharing to the web.
-- **Add a site**: the fake's address, then its name, what it offers, its terms and privacy links and the upload sentence from its discovery document; a name of the person's own; the code to approve, the same one the fake holds; a change in the library while it waits (the list read again, the sign-in still under way); once the fake approves it the dialog closes and the site is listed third, signed in, and kept in `settings.json` (`sharing.sites.team.url`); "team was added." stays, with no error and no second wait on the finished sign-in.
+- **Add a site**: the fake's address, then its name, what it offers, its terms and privacy links and the upload sentence from its discovery document; the short name suggested from the site's own name (`team-share`), and the **Make this the default site** checkbox laid out beside its words (not as wide as the dialog); a name of the person's own; the code to approve, the same one the fake holds; a change in the library while it waits (the list read again, the sign-in still under way); once the fake approves it the dialog closes and the site is listed third, signed in, and kept in `settings.json` (`sharing.sites.team.url`); "team was added." stays, with no error and no second wait on the finished sign-in.
 - The official site's **Sign in** shows the code in its row and, approved at the fake, the account; **Sign out** and **Sign in** from the `…` menu do the same.
 - **Make default** in the menu, and the Default site select (the sites one can share to), move the Default mark and write `sharing.defaultSite`.
 - An artifact shared only on the official site (`shares.start`): the library's Sharing filter offers **On Open Artifacts** with its count; **Shared** lists that artifact only, and the list view's mark says `Shared on Open Artifacts`.
@@ -1032,6 +1034,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - The real Node host with `OA_SHARE_PEOPLE=email` and one imported doc; the owner signs in with the printed address. The Shell's boot says `cloud.people: ['email']`.
 - The Share panel's field says it takes email addresses only; `@example.com` is refused with no request but GETs sent; `bob@example.com` is added.
 - A library folder made through the Library API: `folder.share` answers `people: ['email']`; on the folder's page (`/f/<id>`) its Share dialog's field says the same, refuses `@example.com` with no request but GETs, and adds `cat@example.com`.
+- Added by address, then signed in: `pat@example.com` added as a commenter with the panel's field, its role menu and Add (the row says "Invited: has not signed in yet"); Pat, a verified user with a session written to the host's database (`PRAGMA busy_timeout`, as the host writes to it too), opens it as a commenter. The owner opens the artifact again, and the panel names "Pat Reviewer" with the address under it, one row; the row's menu set to Viewer changes that grant: still one row (`email:pat@example.com`, viewer, not pending) and Pat's role is viewer. Before the fix the change made a second grant to Pat's account and Pat kept commenting.
 - With `OA_E2E_SHOTS=<folder>`, a screenshot goes there.
 
 **Making a copy from a copy link** (`share-copy.test.mjs`; the last case in Chrome)
@@ -1233,6 +1236,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A daemon in the test's process creates a `page` declaring `db` and `network`: it shows its empty state until the agent writes `index.html` (`fixtures/page/`), then renders it, votes into `db/votes/` on disk, and the artifact takes the page's `<title>`.
 - Snapshots and their documents are frozen; `network.origins()` is `[]` for the built-in page; a module import of the database subscribes and writes.
 - `snapshot` draws a PNG at the size and scheme asked, by a read-only viewer: the page's write on load is refused, `db/` is unchanged and the open view does not reload. `_agent/` is not among the artifact's files.
+- `snapshot` of a second page, two tabs and a picture whose file is missing, with `clicks: ['role=tab[name="Yearly"]']`: `problems` names `images/missing-hero.png` with its 404, `clickable` lists the tab, and of the two `images` the first shows the first tab's panel and the second the panel the click chose.
 - `room` declared later: the open view reloads and says `connected()` true with itself as the one peer, without waiting for a change; a second view sees both, and the first view sees the second. (The shell opened its event stream before the page connected, and only the stream's hello carried this, so a view alone said `false` and `[]` for as long as it stayed open.)
 - With the declaration cleared (`{}`), the page reloads and `use('db')` is `null`.
 
@@ -1244,6 +1248,14 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - With Send to Agent ticked, the wake in the daemon's inbox has `Comment: #n (thread …)`, `Where: Spring sale (file index.html; heading "Spring sale" (hero))` and `Target box: … in page pixels`.
 - Seeded threads 7, 42 (by the agent), 128 (stacked with 7 on `#hero`), 1024 and a resolved 9: after a reload, pins 7, 42, 128 and 1024 show (none for the resolved one), their number badges wider for more digits, 7 and 128 apart; in light and dark.
 
+**The frame, for the person viewing a page** (`page-viewer.test.mjs`, a real daemon run from source on a temporary home, one `page` artifact the agent rewrites between the cases, Chrome only)
+
+- Translate is hidden for now: the bar offers nothing for a page in another language. Export > PDF lays the page out as on paper and puts it back after printing.
+- A file change reloads the page where the person was: the window's scroll and a scrolled box's, the focused draft and selection (never into a sensitive field), what they typed and pressed while it reloaded, a fragment with a bare `%`. Each version loads in a frame of its own and leaves no step in the tab's history.
+- A page hands its own state to the next view (`hot.snapshot`, `hot.ready`), or adopts a change of one file without reloading (`hot.accept`).
+- A sign-up form that ends with the field-keeping script, read as written from `artifact-types/page/SKILL.md`: a name and notes typed with the real keys, a size chosen, the checkbox clicked and a password typed, then a press on a button. After the agent rewrites the page, every field is back but the password, which stays empty. Without the script all of them were lost: only a focused draft came back.
+- A page's `#name` view follows into the Shell's address and back, and a link with it opens that view.
+
 **Kinds of page** (`page-kinds.test.mjs`, Chrome only)
 
 - A daemon in the test's process makes six pages the way an agent does (`Artifact` publish with the capabilities each declares, then the files from `fixtures/page-kinds/`), each opened in the Shell.
@@ -1253,6 +1265,23 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Feedback (`comments`): a thread the page places and sends reaches `ArtifactComments` `read` with its anchor and the agent's status, in `comments.json`; the agent's reply reaches the page as the agent's.
 - Self-edit (nothing declared): `artifact.publish` of a file beside the page writes it and keeps the view running; `ifMatch` with an old sha256 is refused as `conflict`. Then the page publishes itself (`outerHTML` with a new heading): it is not refused as stale after its own file writes, its answer is not an error, both open views reload with the new heading, and `index.html` is the page as written, without the runtime served in its `<head>`. (Before the fix, the view kept the version it loaded with, so its own file writes made its next publish a `conflict`; the reload that a page publish starts rejected that publish's own pending call; and the boot script and runtime tag were written into the file and ran twice on every later load.)
 - Capabilities: `mcp` declared as `true` (no servers named, so not served; see `page-mcp.test.mjs`), `tts` and `paste` give a namespace whose calls reject with their codes (`server_not_connected`, `capability_disabled`); `sample`, which is served (see `page-sample.test.mjs`), refuses a malformed call as `invalid_request` before it leaves the page, with no dialog; an unknown name and an undeclared `db` give `null`; `artifact` and `self` are the same; `user.me()` is the owner, with no email. In two views, a message on the `team` sub-room reaches only that sub-room, and one on the room itself only the room.
+
+**Mirroring a web page into a page** (`page-capture.test.mjs`, Chrome only)
+
+- A daemon in the test's process creates a page; a local site in the test has a picture, a `srcset`, a picture only a `style` attribute names, a lazy picture 4000 px down, a stylesheet with `@import`, `@font-face` (a real font, `packages/motion-core/fonts/DepartureMono-400.woff2`) and a `url()` in a rule nothing matches, a script that writes into the page, an inline SVG, an iframe and a `.png` that is an HTML error page.
+- `capture` refuses a `file:`, `ftp:` or malformed address, one with a user name and password, and a width under 320, and writes nothing.
+- `capture` with `index: true`: the files land in `assets/css/`, `fonts/`, `img/` and `js/`; the error page is left out as `not_a_file`, the unmatched rule's picture as `css_only`, the iframe as `embedded_page`. The stylesheets point at the copies relative to themselves; every `src`, `srcset`, `href` and `url()` of `_agent/capture/source.html` (and the same `index.html`) is a file in the folder, the inline SVG is there character for character, the script's text is in the page and the script is off, a link keeps the site's address. Screenshots are PNGs; `capture` is among the page's actions.
+- The copy, served from its folder alone, draws every picture (the lazy one too), its font and the `@import`ed stylesheet, and asks the site for nothing but the iframe and the error page left out.
+- A second capture without `index` leaves the `index.html` the person wrote, keeps a picture the person changed (the copy gets `photo-<hash>.png`), and writes its own unchanged files again under the same names.
+
+**A page that embeds other artifacts** (`page-embed.test.mjs`, Chrome only)
+
+- A daemon in the test's process makes two pages the way an agent does: "Q3 totals" (`db` and `user` declared; a tall page whose `#totals` view is short, a vote button, and `embed.onInput` that shows the input and emits it back) and "Q3 report", which calls `embed.render` on five elements, opened in the Shell.
+- The totals page whole, its `#totals` part (in the `{tool: 'render_artifact', input: {slug, input}}` form) and a view-only copy all go `live` (the view-only one, below the fold once the whole one has grown, loads lazily: the test scrolls to it): three totals pages run inside the report, one at `#totals`. The whole one's element grows past 1,000 px to follow the page's height and its own link is not shown; the part, which got input and does not call `fit(true)`, keeps 480 px plus the 44 px footer.
+- The part's input (`{"region":"EU"}`) reaches the embedded page, whose `emit` reaches the report's `onMessage`; `update` with another input does the same again, and the whole embeds got none.
+- The vote button saves in the editable embed and is refused in the view-only one (whose `user.canEdit()` is `false`): one vote is stored.
+- A real mouse click on **Open**, at the right of the whole embed's footer (inside the element's closed shadow root), opens the totals page's Shell in a new tab, without `open_artifacts_embed`.
+- The report itself and a missing id are `blocked` (`self`, `not_found`) and their elements show their own words. Inside an embed, `embedded` is `true` and `render` answers `blocked`; `remove()` takes an embed's page away and shows the element's words again. No problems in the page.
 
 **A page asks a model** (`page-sample.test.mjs`, Chrome only)
 
@@ -1401,6 +1430,21 @@ suite becomes a source and the first dialog has none.
 - A daemon linked to a Node host publishes a synthetic poll `page` (database, comments, who is viewing) and a second page. The owner's page runs on a page host of its own (`<id>--<opaque>`), with no page token in its address; its logo loads; a vote, a comment and a note reach the computer's folder, and a database file written there shows on the page.
 - With a `Host` header: the page host answers no API, a page host made up for the other artifact is refused, and the page cannot reach the shell's API.
 - Shared by link as viewer, then commenter, then editor: each role can do what it may and no more, on the same page host while it keeps access. Once the guest is removed, their page host is refused and the owner's still answers.
+
+**A page that embeds other artifacts on a site** (`host-page-embed.test.mjs`, Chrome only)
+
+- A Node host started from source (no daemon) with three artifacts imported: "Q3 totals" (a page declaring `db` and `user`: a tall page whose `#totals` view is short, a vote button, `embed.onInput` that shows the input and emits it back), `test-artifacts/sheets/sales`, and "Q3 report", a page that calls `embed.render` on six elements. The owner signs in with the printed link.
+- Headers: `/a/<totals>` is `frame-ancestors 'none'`, the same with `open_artifacts_embed=1` is `'self'` (still `X-Frame-Options: DENY`), and a missing artifact is never framed; the report's Shell has `'self'` in `frame-src`.
+- The totals page whole, its `#totals` part (with input), a view-only copy and the sheet all go `live`. Their Shells are overlays in the report's own Shell document (`/a/<id>?…open_artifacts_embed=1`, two with `open_artifacts_card=read`), not frames of the page; the sheet's editor shows. The whole one grows past 1,000 px, the part keeps about 480 px plus the footer.
+- Each overlay sits where its element is, and follows it after a real mouse wheel over the part scrolls the report.
+- The part's input reaches the embedded page, whose `emit` reaches the report's `onMessage`; `update` does it again. The vote saves in the editable embed and is refused in the view-only one.
+- **Open** in an overlay's footer opens the totals page's Shell in a new tab. The report itself and a missing id are `blocked` (`self`, `not_found`), and an embed cannot embed again; `remove()` takes the overlay away.
+- A guest who opens the report by its viewer share link sees every embed `blocked` (`not_found`), the elements' own words, and no overlay.
+
+**Cloudflare: a page artifact on the product Worker** (`cloudflare-page.test.mjs`, Chrome; `wrangler dev`)
+
+- A daemon linked to the Worker publishes the synthetic poll page; owner and a guest by share link use it on their own page hosts, as in `host-page.test.mjs`. Run it outside an agent session: inside one (`CLAUDECODE` or another app's marker set) the daemon refuses `remote add`, and the first case fails at once.
+- A report page and a totals page uploaded as zips: the report's Shell has `frame-src 'self'`, `/a/<totals>?open_artifacts_embed=1` is `frame-ancestors 'self'`. The editable and the view-only embed go live as overlays of the report's Shell, input and emit travel, the view-only one refuses a vote, a missing id is `not_found`, and the page reports no problems. A guest who joins by the report's viewer link sees the embeds `blocked` (`not_found`) and no overlay.
 
 **A content origin with a label suffix** (`host-content-suffix.test.mjs`, Chrome only)
 

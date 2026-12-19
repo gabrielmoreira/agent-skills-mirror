@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/agent-lightning` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,12 +61,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/release/agents/openai.yaml`](.agents/skills/release/agents/openai.yaml) |
 | 2 | ✓ | [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md) |
-| 3 | ✓ | [`skills/agent-lightning/.claude-plugin/plugin.json`](skills/agent-lightning/.claude-plugin/plugin.json) |
-| 4 | ✓ | [`skills/agent-lightning/SKILL.md`](skills/agent-lightning/SKILL.md) |
-| 5 | ✓ | [`skills/assets/agent-lightning-finale-cost.svg`](skills/assets/agent-lightning-finale-cost.svg) |
-| 6 | ✓ | [`skills/assets/agent-lightning-overall-cost.svg`](skills/assets/agent-lightning-overall-cost.svg) |
-| 7 | ✓ | [`skills/assets/agl-skill.pdf`](skills/assets/agl-skill.pdf) |
-| 8 | ✓ | [`skills/README.md`](skills/README.md) |
+| 3 | ✓ | [`skills/agent-opt/.claude-plugin/plugin.json`](skills/agent-opt/.claude-plugin/plugin.json) |
+| 4 | ✓ | [`skills/agent-opt/SKILL.md`](skills/agent-opt/SKILL.md) |
+| 5 | ✓ | [`skills/docs/agent-opt.md`](skills/docs/agent-opt.md) |
+| 6 | ✓ | [`skills/docs/assets/agent-lightning-finale-cost.svg`](skills/docs/assets/agent-lightning-finale-cost.svg) |
+| 7 | ✓ | [`skills/docs/assets/agent-lightning-overall-cost.svg`](skills/docs/assets/agent-lightning-overall-cost.svg) |
+| 8 | ✓ | [`skills/docs/assets/agl-skill.pdf`](skills/docs/assets/agl-skill.pdf) |
+| 9 | ✓ | [`skills/README.md`](skills/README.md) |
 
 ---
 

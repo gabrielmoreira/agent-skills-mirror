@@ -65,7 +65,7 @@ process runs on cannot be replaced, so an updater that replaces your app in plac
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.31.0' },
+  runtime: { dir: runtimeDir, version: '0.31.3' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```

@@ -1,0 +1,77 @@
+# Per-service values. Copy to values-<service>.yaml and override.
+# Secrets are NEVER committed here — they are injected by external-secrets (§13.5).
+
+replicaCount: 2
+
+image:
+  repository: ghcr.io/example/service-a   # override per service
+  tag: ""                                  # immutable tag (SHA+semver, §13.8); empty = chart appVersion
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+
+# Probes map to the §4.2 health endpoints: /hc (all checks) and /readiness (self only).
+probes:
+  liveness:
+    path: /hc
+    initialDelaySeconds: 15
+    periodSeconds: 20
+  readiness:
+    path: /readiness
+    initialDelaySeconds: 5
+    periodSeconds: 10
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 10001        # matches Dockerfile USER $APP_UID in the reference image
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault
+
+terminationGracePeriodSeconds: 60   # must exceed longest request + outbox relay poll (§13.2)
+
+env:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  # Non-secret config only. Secrets come from existingSecret (below).
+  Authentication__Authority: "https://identity.example.com/"
+  Authentication__Audience: "service-a"
+
+# Name of a K8s Secret (created by external-secrets/CSI, §13.5) holding e.g.
+# PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD, ISSUER_SIGNING_KEY, broker credentials.
+existingSecret: ""
+
+ingress:
+  enabled: false          # gateway (§13.3) usually owns routing; enable only for direct ingress
+  className: ""
+  hosts: []
+  tls: []
+
+networkPolicy:
+  enabled: true
+  # Default-deny + allow gateway namespace and own DB/broker/storage egress.
+  # Tighten podSelector/namespaceSelector per environment (§13.2).
+  ingressFromNamespaces: ["gateway"]
+  egressToPorts: [5432, 5672, 9092, 9000]  # postgres, rabbitmq, kafka, s3/minio

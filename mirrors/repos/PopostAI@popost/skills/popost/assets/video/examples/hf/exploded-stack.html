@@ -1,0 +1,761 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/exploded-stack, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); three.js modules replaced by the project's three.js (../lib/three.min.js, r147), set up as later releases are; three.js addons (geometries/RoundedBoxGeometry) put into the page from three.js r147 (MIT); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html
+  lang="en"
+  data-composition-variables='[
+    { "id": "title", "type": "string", "role": "content", "label": "Title", "default": "How a request moves", "maxLength": 32 },
+    { "id": "layer_1", "type": "string", "role": "content", "label": "Top layer", "default": "Interface", "maxLength": 22 },
+    { "id": "layer_2", "type": "string", "role": "content", "label": "Layer 2", "default": "API gateway", "maxLength": 22 },
+    { "id": "layer_3", "type": "string", "role": "content", "label": "Layer 3", "default": "Services", "maxLength": 22 },
+    { "id": "layer_4", "type": "string", "role": "content", "label": "Bottom layer", "default": "Data", "maxLength": 22 },
+    { "id": "accent", "type": "color", "role": "style", "label": "Accent", "default": "#0a84ff" },
+    { "id": "background", "type": "color", "role": "style", "label": "Backdrop", "default": "#f4f4f5" }
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Exploded Stack</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      
+      
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f4f4f5;
+      }
+      #es-root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--es-bg, #f4f4f5);
+        font-family: "ES Inter", system-ui, sans-serif;
+      }
+      #es-canvas,
+      #es-leaders {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      #es-title {
+        position: absolute;
+        left: 120px;
+        top: 110px;
+        font-size: 60px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #14161c;
+      }
+      .es-label {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 34px;
+        font-weight: 500;
+        color: #1b1e27;
+        white-space: nowrap;
+        opacity: 0;
+      }
+      .es-index {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      #es-leaders line {
+        stroke: rgba(27, 30, 39, 0.35);
+        stroke-width: 2;
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-inter.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "ES Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "ES Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "ES Inter";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "ES Inter";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<script src="../lib/three.min.js"></script>
+<script>
+  /* popost: three.js r147 set up as later releases are by default (sRGB output, colour management, physical lights). */
+  (function () {
+    if (!window.THREE || THREE.__popostCompat) return;
+    THREE.__popostCompat = true;
+    THREE.SRGBColorSpace = THREE.SRGBColorSpace || 'srgb';
+    THREE.LinearSRGBColorSpace = THREE.LinearSRGBColorSpace || 'srgb-linear';
+    THREE.NoColorSpace = THREE.NoColorSpace || '';
+    if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
+    var R = THREE.WebGLRenderer;
+    THREE.WebGLRenderer = function (p) { R.call(this, Object.assign({ preserveDrawingBuffer: true }, p || {})); this.outputEncoding = THREE.sRGBEncoding; this.physicallyCorrectLights = true; };
+    THREE.WebGLRenderer.prototype = R.prototype;
+    Object.defineProperty(R.prototype, 'outputColorSpace', { configurable: true, get: function () { return this.outputEncoding === THREE.sRGBEncoding ? 'srgb' : 'srgb-linear'; }, set: function (v) { this.outputEncoding = v === 'srgb' ? THREE.sRGBEncoding : THREE.LinearEncoding; } });
+    Object.defineProperty(THREE.Texture.prototype, 'colorSpace', { configurable: true, get: function () { return this.encoding === THREE.sRGBEncoding ? 'srgb' : ''; }, set: function (v) { this.encoding = v === 'srgb' ? THREE.sRGBEncoding : THREE.LinearEncoding; } });
+    R.prototype.compileAsync = R.prototype.compileAsync || function (scene, camera) { this.compile(scene, camera); return Promise.resolve(); };
+    /* the texture coordinates of later releases' shader chunks (vMapUv, ...), for code that onBeforeCompile adds */
+    THREE.ShaderChunk.common = ['Map', 'AlphaMap', 'NormalMap', 'BumpMap', 'RoughnessMap', 'MetalnessMap', 'EmissiveMap', 'SpecularMap', 'ClearcoatMap', 'ClearcoatNormalMap', 'ClearcoatRoughnessMap', 'SheenColorMap', 'SheenRoughnessMap', 'TransmissionMap', 'ThicknessMap', 'DisplacementMap'].map(function (k) { return '#define v' + k + 'Uv vUv\n'; }).join('') + '#define vAoMapUv vUv2\n#define vLightMapUv vUv2\n' + THREE.ShaderChunk.common;
+    /* scene.environmentIntensity (later releases) as every material's envMapIntensity */
+    var render = R.prototype.render;
+    R.prototype.render = function (scene, camera) {
+      if (scene && typeof scene.environmentIntensity === 'number') scene.traverse(function (o) { [].concat(o.material || []).forEach(function (m) { if ('envMapIntensity' in m) m.envMapIntensity = scene.environmentIntensity; }); });
+      return render.apply(this, arguments);
+    };
+    /* point and spot lights fall off with the square of the distance (decay 2), as later releases default to */
+    var P = THREE.PointLight, S = THREE.SpotLight;
+    THREE.PointLight = function (color, intensity, distance, decay) { return new P(color, intensity, distance, decay === undefined ? 2 : decay); };
+    THREE.PointLight.prototype = P.prototype;
+    THREE.SpotLight = function (color, intensity, distance, angle, penumbra, decay) { return new S(color, intensity, distance, angle, penumbra, decay === undefined ? 2 : decay); };
+    THREE.SpotLight.prototype = S.prototype;
+  })();
+</script>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Isometric layer plates explode apart with a label beside each layer, hold, then collapse back into one stack. Built for architecture and system diagrams.",
+ "class": "3d",
+ "tags": [
+  "3d-object",
+  "three-js",
+  "webgl",
+  "isometric",
+  "exploded-view",
+  "layers",
+  "diagram",
+  "architecture"
+ ],
+ "seconds": 5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      var de = document.documentElement, declared = [];
+      try { declared = JSON.parse(de.getAttribute('data-composition-variables') || '[]'); } catch (e) {}
+      declared.forEach(function (d) {
+        var n = cssName(d.id), given = Object.prototype.hasOwnProperty.call(values, d.id), v = given ? vars[d.id] : d.default;
+        if (!((typeof v === 'string' && v !== '') || typeof v === 'number')) return;
+        if (!given && (de.style.getPropertyValue(n) || getComputedStyle(de).getPropertyValue(n)).trim()) return;
+        de.style.setProperty(n, String(v));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.7,"cue":"impact","gain":0.85}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="es-root"
+      data-composition-id="exploded-stack"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas
+        id="es-canvas"
+        class="clip"
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+      ></canvas>
+      <svg id="es-leaders" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="es-title"></div>
+      <div id="es-labels"></div>
+    </div>
+
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var defaults = {};
+        try {
+          JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(function (v) {
+            defaults[v.id] = v.default;
+          });
+        } catch (error) {
+          /* malformed declaration: the scene module falls back to its own defaults */
+        }
+        var scoped =
+          (window.__hyperframes &&
+            window.__hyperframes.getVariables &&
+            window.__hyperframes.getVariables()) ||
+          {};
+        var vars = Object.assign({}, defaults, window.__hfVariables || {}, scoped);
+        var hex = function (v, fallback) {
+          return /^#[0-9a-f]{6}$/i.test(String(v)) ? String(v) : fallback;
+        };
+        var root = document.getElementById("es-root");
+        var duration = Math.max(0.001, parseFloat(root.dataset.duration) || 5);
+        root.style.setProperty("--es-bg", hex(vars.background, "#f4f4f5"));
+        document.getElementById("es-title").textContent = vars.title || "";
+
+        var names = [vars.layer_1, vars.layer_2, vars.layer_3, vars.layer_4].map(function (n, i) {
+          return String(n || ["Interface", "API gateway", "Services", "Data"][i]);
+        });
+        var labels = document.getElementById("es-labels");
+        var leaders = document.getElementById("es-leaders");
+        var svg = "http://www.w3.org/2000/svg";
+        names.forEach(function (name, i) {
+          var el = document.createElement("div");
+          el.className = "es-label";
+          el.innerHTML = '<span class="es-index">0' + (i + 1) + "</span><span></span>";
+          el.lastChild.textContent = name;
+          labels.appendChild(el);
+          var line = document.createElementNS(svg, "line");
+          var dot = document.createElementNS(svg, "circle");
+          dot.setAttribute("r", "6");
+          leaders.appendChild(line);
+          leaders.appendChild(dot);
+        });
+
+        var clock = { t: 0 };
+        var scene = {
+          vars: vars,
+          names: names,
+          duration: duration,
+          clock: clock,
+          hex: hex,
+          render: null,
+        };
+        window.__explodedStack = scene;
+        window.__hf = window.__hf || {};
+        window.__hf.buildReady = window.__hf.buildReady || {};
+        window.__hf.buildReady["exploded-stack"] = new Promise(function (resolve) {
+          scene.ready = resolve;
+        });
+
+        var tl = gsap.timeline({ paused: true });
+        tl.to(clock, {
+          t: duration,
+          duration: duration,
+          ease: "none",
+          onUpdate: function () {
+            if (scene.render) scene.render(clock.t);
+          },
+        });
+        window.__timelines = window.__timelines || {};
+        window.__timelines["exploded-stack"] = tl;
+      })();
+    </script>
+
+    <script>
+( function () {
+
+	const _tempNormal = new THREE.Vector3();
+	function getUv( faceDirVector, normal, uvAxis, projectionAxis, radius, sideLength ) {
+
+		const totArcLength = 2 * Math.PI * radius / 4;
+
+		// length of the planes between the arcs on each axis
+		const centerLength = Math.max( sideLength - 2 * radius, 0 );
+		const halfArc = Math.PI / 4;
+
+		// Get the vector projected onto the Y plane
+		_tempNormal.copy( normal );
+		_tempNormal[ projectionAxis ] = 0;
+		_tempNormal.normalize();
+
+		// total amount of UV space alloted to a single arc
+		const arcUvRatio = 0.5 * totArcLength / ( totArcLength + centerLength );
+
+		// the distance along one arc the point is at
+		const arcAngleRatio = 1.0 - _tempNormal.angleTo( faceDirVector ) / halfArc;
+		if ( Math.sign( _tempNormal[ uvAxis ] ) === 1 ) {
+
+			return arcAngleRatio * arcUvRatio;
+
+		} else {
+
+			// total amount of UV space alloted to the plane between the arcs
+			const lenUv = centerLength / ( totArcLength + centerLength );
+			return lenUv + arcUvRatio + arcUvRatio * ( 1.0 - arcAngleRatio );
+
+		}
+
+	}
+
+	class RoundedBoxGeometry extends THREE.BoxGeometry {
+
+		constructor( width = 1, height = 1, depth = 1, segments = 2, radius = 0.1 ) {
+
+			// ensure segments is odd so we have a plane connecting the rounded corners
+			segments = segments * 2 + 1;
+
+			// ensure radius isn't bigger than shortest side
+			radius = Math.min( width / 2, height / 2, depth / 2, radius );
+			super( 1, 1, 1, segments, segments, segments );
+
+			// if we just have one segment we're the same as a regular box
+			if ( segments === 1 ) return;
+			const geometry2 = this.toNonIndexed();
+			this.index = null;
+			this.attributes.position = geometry2.attributes.position;
+			this.attributes.normal = geometry2.attributes.normal;
+			this.attributes.uv = geometry2.attributes.uv;
+
+			//
+
+			const position = new THREE.Vector3();
+			const normal = new THREE.Vector3();
+			const box = new THREE.Vector3( width, height, depth ).divideScalar( 2 ).subScalar( radius );
+			const positions = this.attributes.position.array;
+			const normals = this.attributes.normal.array;
+			const uvs = this.attributes.uv.array;
+			const faceTris = positions.length / 6;
+			const faceDirVector = new THREE.Vector3();
+			const halfSegmentSize = 0.5 / segments;
+			for ( let i = 0, j = 0; i < positions.length; i += 3, j += 2 ) {
+
+				position.fromArray( positions, i );
+				normal.copy( position );
+				normal.x -= Math.sign( normal.x ) * halfSegmentSize;
+				normal.y -= Math.sign( normal.y ) * halfSegmentSize;
+				normal.z -= Math.sign( normal.z ) * halfSegmentSize;
+				normal.normalize();
+				positions[ i + 0 ] = box.x * Math.sign( position.x ) + normal.x * radius;
+				positions[ i + 1 ] = box.y * Math.sign( position.y ) + normal.y * radius;
+				positions[ i + 2 ] = box.z * Math.sign( position.z ) + normal.z * radius;
+				normals[ i + 0 ] = normal.x;
+				normals[ i + 1 ] = normal.y;
+				normals[ i + 2 ] = normal.z;
+				const side = Math.floor( i / faceTris );
+				switch ( side ) {
+
+					case 0:
+						// right
+
+						// generate UVs along Z then Y
+						faceDirVector.set( 1, 0, 0 );
+						uvs[ j + 0 ] = getUv( faceDirVector, normal, 'z', 'y', radius, depth );
+						uvs[ j + 1 ] = 1.0 - getUv( faceDirVector, normal, 'y', 'z', radius, height );
+						break;
+					case 1:
+						// left
+
+						// generate UVs along Z then Y
+						faceDirVector.set( - 1, 0, 0 );
+						uvs[ j + 0 ] = 1.0 - getUv( faceDirVector, normal, 'z', 'y', radius, depth );
+						uvs[ j + 1 ] = 1.0 - getUv( faceDirVector, normal, 'y', 'z', radius, height );
+						break;
+					case 2:
+						// top
+
+						// generate UVs along X then Z
+						faceDirVector.set( 0, 1, 0 );
+						uvs[ j + 0 ] = 1.0 - getUv( faceDirVector, normal, 'x', 'z', radius, width );
+						uvs[ j + 1 ] = getUv( faceDirVector, normal, 'z', 'x', radius, depth );
+						break;
+					case 3:
+						// bottom
+
+						// generate UVs along X then Z
+						faceDirVector.set( 0, - 1, 0 );
+						uvs[ j + 0 ] = 1.0 - getUv( faceDirVector, normal, 'x', 'z', radius, width );
+						uvs[ j + 1 ] = 1.0 - getUv( faceDirVector, normal, 'z', 'x', radius, depth );
+						break;
+					case 4:
+						// front
+
+						// generate UVs along X then Y
+						faceDirVector.set( 0, 0, 1 );
+						uvs[ j + 0 ] = 1.0 - getUv( faceDirVector, normal, 'x', 'y', radius, width );
+						uvs[ j + 1 ] = 1.0 - getUv( faceDirVector, normal, 'y', 'x', radius, height );
+						break;
+					case 5:
+						// back
+
+						// generate UVs along X then Y
+						faceDirVector.set( 0, 0, - 1 );
+						uvs[ j + 0 ] = getUv( faceDirVector, normal, 'x', 'y', radius, width );
+						uvs[ j + 1 ] = 1.0 - getUv( faceDirVector, normal, 'y', 'x', radius, height );
+						break;
+
+				}
+
+			}
+
+		}
+
+	}
+
+	THREE.RoundedBoxGeometry = RoundedBoxGeometry;
+
+} )();
+
+</script><script>
+(function () {
+
+var RoundedBoxGeometry = THREE.RoundedBoxGeometry;
+
+      const host = window.__explodedStack;
+      const V = host.vars;
+      const hex = host.hex;
+      const accent = new THREE.Color(hex(V.accent, "#0a84ff"));
+      const D = host.duration;
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: document.getElementById("es-canvas"),
+        antialias: true,
+        alpha: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(1);
+      renderer.setSize(1920, 1080, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      // True isometric: orthographic, 45 degrees around Y, arctan(1/sqrt 2) down.
+      const view = 5.9;
+      const camera = new THREE.OrthographicCamera(
+        (-view * 16) / 9,
+        (view * 16) / 9,
+        view,
+        -view,
+        0.1,
+        100,
+      );
+      camera.position.set(10, 10.7, 10);
+      camera.lookAt(0, 0.7, 0);
+      // Slide along the camera's right axis so the stack sits left and labels get the right.
+      camera.position.add(new THREE.Vector3(1.9, 0, -1.9));
+      camera.updateMatrixWorld();
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd6d9e4, 2.2));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+      sun.position.set(-4, 10, 6);
+      scene.add(sun);
+
+      const texture = (c) => {
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        return tex;
+      };
+      // White face with a hairline where the flat top meets the rounded edge.
+      function faceTexture() {
+        const c = document.createElement("canvas");
+        c.width = c.height = 512;
+        const g = c.getContext("2d");
+        g.fillStyle = "#ffffff";
+        g.fillRect(0, 0, 512, 512);
+        g.strokeStyle = "#d6d8dd";
+        g.lineWidth = 3;
+        g.strokeRect(1.5, 1.5, 509, 509);
+        return texture(c);
+      }
+      // White glyphs on transparent; the material colour tints them per frame.
+      function glyphTexture(i) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 512;
+        const g = c.getContext("2d");
+        g.strokeStyle = g.fillStyle = "#ffffff";
+        g.lineWidth = 6;
+        // Each layer gets its own motif, so the plates read as different systems.
+        if (i === 0) {
+          for (let k = 0; k < 3; k++) g.strokeRect(70 + k * 130, 150, 110, 212);
+        } else if (i === 1) {
+          for (let k = 0; k < 5; k++) {
+            g.beginPath();
+            g.moveTo(80, 110 + k * 72);
+            g.lineTo(432, 110 + k * 72);
+            g.stroke();
+          }
+        } else if (i === 2) {
+          for (let y = 0; y < 3; y++)
+            for (let x = 0; x < 3; x++) g.fillRect(96 + x * 120, 96 + y * 120, 80, 80);
+        } else {
+          for (let k = 0; k < 3; k++) {
+            g.beginPath();
+            g.ellipse(256, 150 + k * 100, 150, 40, 0, 0, Math.PI * 2);
+            g.stroke();
+          }
+        }
+        return texture(c);
+      }
+
+      const LAYERS = 4;
+      const THICK = 0.22;
+      const GAP = 1.55;
+      const edge = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+      const shadowCanvas = document.createElement("canvas");
+      shadowCanvas.width = shadowCanvas.height = 256;
+      const sg = shadowCanvas.getContext("2d");
+      const sgrad = sg.createRadialGradient(128, 128, 40, 128, 128, 128);
+      sgrad.addColorStop(0, "rgba(20,24,40,0.22)");
+      sgrad.addColorStop(1, "rgba(20,24,40,0)");
+      sg.fillStyle = sgrad;
+      sg.fillRect(0, 0, 256, 256);
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(7, 7),
+        new THREE.MeshBasicMaterial({
+          map: new THREE.CanvasTexture(shadowCanvas),
+          transparent: true,
+          depthWrite: false,
+        }),
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = -2.4;
+      scene.add(shadow);
+      const top = new THREE.MeshStandardMaterial({ map: faceTexture(), roughness: 0.7 });
+      const plates = [];
+      const glyphs = [];
+      for (let i = 0; i < LAYERS; i++) {
+        const plate = new THREE.Mesh(new RoundedBoxGeometry(4.2, THICK, 4.2, 4, 0.08), edge);
+        // 4.04 = the flat top inside the 0.08 rounded edge.
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(4.04, 4.04), top);
+        face.rotation.x = -Math.PI / 2;
+        face.position.y = THICK / 2 + 0.002;
+        const glyph = new THREE.MeshStandardMaterial({
+          map: glyphTexture(i),
+          roughness: 0.7,
+          transparent: true,
+          depthWrite: false,
+        });
+        const motif = new THREE.Mesh(new THREE.PlaneGeometry(4.04, 4.04), glyph);
+        motif.rotation.x = -Math.PI / 2;
+        motif.position.y = THICK / 2 + 0.004;
+        plate.add(face, motif);
+        scene.add(plate);
+        plates.push(plate);
+        glyphs.push(glyph);
+      }
+
+      // Beats in seconds at the 5 s default; another duration scales them.
+      const BASE = 5;
+      const OPEN_AT = 0.3,
+        OPEN_FOR = 0.9,
+        OPEN_STAGGER = 0.06;
+      const LAND_AT = 1.25,
+        LAND_EVERY = 0.7,
+        DRAW = 0.3,
+        FULL = 0.4,
+        SETTLE = 0.3;
+      const CLOSE_AT = LAND_AT + (LAYERS - 1) * LAND_EVERY + 0.7;
+      const CLOSE_FOR = 0.6,
+        CLOSE_STAGGER = 0.05,
+        LIFT = 0.08;
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const ease = (x) => {
+        const u = clamp01(x);
+        return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      };
+      const easeOut = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      // Ease-out with a soft first frame, so the separation reads from OPEN_AT on.
+      const easeOpen = (x) => easeOut(Math.pow(clamp01(x), 1.4));
+      // 0 at rest, 1 from the moment layer i's label lands until FULL later.
+      const focus = (T, i) => {
+        const land = LAND_AT + i * LAND_EVERY;
+        return easeOut((T - land + DRAW) / DRAW) * (1 - ease((T - land - FULL) / SETTLE));
+      };
+      const GLYPH_REST = new THREE.Color(0xc9ccd3);
+      const INK_REST = new THREE.Color(0x8b909a);
+      const ink = new THREE.Color();
+
+      const labelEls = [...document.querySelectorAll(".es-label")];
+      const indexEls = [...document.querySelectorAll(".es-index")];
+      const lines = [...document.querySelectorAll("#es-leaders line")];
+      const dots = [...document.querySelectorAll("#es-leaders circle")];
+      const anchor = new THREE.Vector3();
+      const toScreen = (v) => {
+        const p = v.clone().project(camera);
+        return [(p.x * 0.5 + 0.5) * 1920, (-p.y * 0.5 + 0.5) * 1080];
+      };
+
+      host.render = (t) => {
+        const T = (t / D) * BASE;
+        for (let i = 0; i < LAYERS; i++) {
+          // Bottom plate stays put; the top plate travels furthest and leaves first.
+          const order = LAYERS - 1 - i;
+          const open =
+            easeOpen((T - OPEN_AT - i * OPEN_STAGGER) / OPEN_FOR) -
+            ease((T - CLOSE_AT - 0.05 - order * CLOSE_STAGGER) / CLOSE_FOR);
+          const w = focus(T, i);
+          const y = order * (THICK + 0.02 + open * GAP) - 2.2 + LIFT * w;
+          plates[i].position.y = y;
+          glyphs[i].color.copy(GLYPH_REST).lerp(accent, w);
+          const inkHex = `#${ink.copy(INK_REST).lerp(accent, w).getHexString()}`;
+          indexEls[i].style.color = inkHex;
+          dots[i].style.fill = inkHex;
+
+          const shown =
+            easeOut((T - LAND_AT - i * LAND_EVERY + DRAW) / DRAW) *
+            (1 - clamp01((T - CLOSE_AT) / 0.2));
+          // The plate's right-hand corner, where a label has open space beside it.
+          anchor.set(2.1, y, -2.1);
+          const [ax, ay] = toScreen(anchor);
+          const lx = ax + 90;
+          labelEls[i].style.opacity = shown.toFixed(3);
+          // Whole pixels: a fractional offset rasterises text differently by frame order.
+          labelEls[i].style.transform =
+            `translate(${Math.round(lx + 24 + (1 - shown) * 16)}px, ${Math.round(ay - 22)}px)`;
+          lines[i].setAttribute("x1", ax.toFixed(1));
+          lines[i].setAttribute("y1", ay.toFixed(1));
+          lines[i].setAttribute("x2", (ax + 90 * shown).toFixed(1));
+          lines[i].setAttribute("y2", ay.toFixed(1));
+          lines[i].style.opacity = shown > 0 ? 1 : 0;
+          dots[i].setAttribute("cx", ax.toFixed(1));
+          dots[i].setAttribute("cy", ay.toFixed(1));
+          dots[i].style.opacity = shown.toFixed(3);
+        }
+        renderer.render(scene, camera);
+      };
+      host.render(host.clock.t);
+      host.ready();
+    
+})();
+</script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

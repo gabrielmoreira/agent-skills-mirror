@@ -127,9 +127,9 @@ message. The agent's last reply comes in the `Stop` input's `response_text`.
 
 The hooks have the session (`session_id`) and its folder (`cwd`), and register the session with it. The agent's own
 shell commands have `KIMI_CODE_SESSION_ID` (and `KIMI_CODE_WORKSPACE_ID`), so a command it runs is the session's.
-Kimi Work gives MCP servers no session variable, so the daemon matches a tool call to the Kimi Work session registered
-most recently. With two chats working at the same time, an artifact may be recorded as the other chat's, and its
-comments go there. One chat at a time is reliable.
+Kimi Work gives MCP servers no session variable.
+The daemon uses a process or recent hook only when it identifies one session. If several sessions match, check
+`root` for the folder. The new artifact has no owner, and comments wait until a session takes it over.
 
 ## Pages that ask a model
 

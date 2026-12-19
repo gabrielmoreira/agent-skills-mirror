@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Javis603/token-monitor` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `Javis603/token-monitor` — 26 default patterns, 4 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Javis603/token-monitor` — 26 default patterns, 0 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 4 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,10 @@ Mirror of `Javis603/token-monitor` — 26 default patterns, 0 followed patterns,
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/desktop-account-owners.md`
+- `docs/architecture/desktop.md`
+- `docs/API.md`
+- `docs/architecture.md`
 
 ## File Index
 
@@ -60,8 +63,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`docs/providers/claude.md`](docs/providers/claude.md) |
-| 3 | ✓ | [`docs/providers/gemini.md`](docs/providers/gemini.md) |
+| 2 | ✓ | [`docs/cli-npm.md`](docs/cli-npm.md) |
+| 3 | ✓ | [`docs/cli-release.md`](docs/cli-release.md) |
+| 4 | ✓ | [`docs/headless-agent.md`](docs/headless-agent.md) |
+| 5 | ✓ | [`docs/limits-history.md`](docs/limits-history.md) |
+| 6 | ✓ | [`docs/providers/claude.md`](docs/providers/claude.md) |
+| 7 | ✓ | [`docs/providers/gemini.md`](docs/providers/gemini.md) |
+| 8 | → | [`docs/API.md`](docs/API.md) |
+| 9 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 10 | → | [`docs/architecture/desktop.md`](docs/architecture/desktop.md) |
+| 11 | → | [`docs/desktop-account-owners.md`](docs/desktop-account-owners.md) |
 
 ---
 

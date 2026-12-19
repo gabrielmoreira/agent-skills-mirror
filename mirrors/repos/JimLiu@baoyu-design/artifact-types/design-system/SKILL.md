@@ -268,7 +268,8 @@ on, an anchor's JSON: `reference/requests.md`, Comments; the comment commands, s
 them, `Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. The Shell's Share panel
 manages access and its Export tab downloads the whole design system as a ZIP.
 
-The server keeps the system's versions in `<root>/history/` (leave it): who changed which file, and when. Asked to
+The server keeps the system's versions in `<root>/history/` (leave it): who changed which file, and when.
+`Artifact {action: "history", url}` lists them, here or on a site, and `read` with `at: <n>` gives a file as one left it. Asked to
 undo or go back, who changed something, to archive a system, to share it on the local network from the command line,
 or to keep it in git: `reference/cli.md`.
 

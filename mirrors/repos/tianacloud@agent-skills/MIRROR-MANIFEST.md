@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns, 44 file(s) materialized.
+Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns, 45 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tianacloud/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 44 |
+| Files         | 45 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -98,11 +98,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 37 | ✓ | [`skills/tiana-web/SKILL.md`](skills/tiana-web/SKILL.md) |
 | 38 | ✓ | [`skills/tiana/references/cloud-cli.md`](skills/tiana/references/cloud-cli.md) |
 | 39 | ✓ | [`skills/tiana/references/connector-updates.md`](skills/tiana/references/connector-updates.md) |
-| 40 | ✓ | [`skills/tiana/references/getting-started.md`](skills/tiana/references/getting-started.md) |
-| 41 | ✓ | [`skills/tiana/references/instances-and-tokens.md`](skills/tiana/references/instances-and-tokens.md) |
-| 42 | ✓ | [`skills/tiana/references/windows-git-helper.md`](skills/tiana/references/windows-git-helper.md) |
-| 43 | ✓ | [`skills/tiana/references/windows-install.md`](skills/tiana/references/windows-install.md) |
-| 44 | ✓ | [`skills/tiana/SKILL.md`](skills/tiana/SKILL.md) |
+| 40 | ✓ | [`skills/tiana/references/feedback.md`](skills/tiana/references/feedback.md) |
+| 41 | ✓ | [`skills/tiana/references/getting-started.md`](skills/tiana/references/getting-started.md) |
+| 42 | ✓ | [`skills/tiana/references/instances-and-tokens.md`](skills/tiana/references/instances-and-tokens.md) |
+| 43 | ✓ | [`skills/tiana/references/windows-git-helper.md`](skills/tiana/references/windows-git-helper.md) |
+| 44 | ✓ | [`skills/tiana/references/windows-install.md`](skills/tiana/references/windows-install.md) |
+| 45 | ✓ | [`skills/tiana/SKILL.md`](skills/tiana/SKILL.md) |
 
 ---
 

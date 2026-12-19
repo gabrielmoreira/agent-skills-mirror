@@ -1,0 +1,163 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pages that turn on the voice</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body { font-family: "Inter", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+  #stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
+  #book { position: absolute; transform-origin: 50% 50%; }
+  .page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); backface-visibility: hidden; }
+  /* A drawn stand-in under every page, seen until the page has a picture: its label and a few ruled lines. */
+  .paper { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 10%;
+           background: linear-gradient(var(--accent), var(--accent)) 0 0 / 22% 3% no-repeat, linear-gradient(#d7dbe3, #d7dbe3) 0 62% / 100% 2.4% no-repeat,
+                       linear-gradient(#d7dbe3, #d7dbe3) 0 72% / 92% 2.4% no-repeat, linear-gradient(#d7dbe3, #d7dbe3) 0 82% / 70% 2.4% no-repeat; }
+  .label { position: absolute; left: 0; right: 0; top: 14%; font-weight: 800; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .page img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000000; opacity: 0; }
+</style></head>
+<body>
+  <!-- A stack of pages; at each spoken line (or when its label is said) the top page turns away and shows the next.
+       Give the pages as pictures (pages=../assets/a.png|../assets/b.png, paths from the scene file) or let a fill set
+       their slots (page-1, page-2, ...); without pictures each page is drawn with its label. -->
+  <div id="stage"><div id="book"></div></div>
+  <script type="application/json" id="popost-params">
+  {
+   "about": "Pages that turn as the narration goes on: a stack of pictures or drawn pages (screenshots, slides, a catalogue, before and after) whose top page turns away like a book page, slides off the stack or is pushed aside at each spoken line of the shot, or when its label is said. Without a voice the pages turn at even steps.",
+   "class": "card",
+   "seconds": 4,
+   "tags": [ "page", "pages", "flip", "turn", "book", "slides", "gallery", "screenshots", "stack", "voice", "narration", "content" ],
+   "params": [
+    { "name": "pages", "type": "text", "maxLength": 1200, "default": "", "what": "the pictures of the pages, separated by |, as paths from the scene file (../assets/a.png); empty: drawn pages with the labels" },
+    { "name": "labels", "type": "text", "maxLength": 400, "default": "First page|Second page|Third page", "what": "the label of each page, separated by |: drawn on a page without a picture, and the words that turn to it with follow=words" },
+    { "name": "style", "type": "choice", "default": "book", "options": [ "book", "stack", "slide" ], "what": "how the top page goes: turned about its left edge, lifted off the stack, or pushed aside by the next" },
+    { "name": "fit", "type": "choice", "default": "cover", "options": [ "cover", "contain" ], "what": "how a picture fills its page: cover crops it, contain shows all of it" },
+    { "name": "width", "type": "number", "default": 0.8, "min": 0.1, "max": 1, "unit": "fraction of the canvas width", "what": "the width of the pages" },
+    { "name": "height", "type": "number", "default": 0.56, "min": 0.1, "max": 1, "unit": "fraction of the canvas height", "what": "the height of the pages" },
+    { "name": "y", "type": "number", "default": 0.43, "min": 0, "max": 1, "unit": "fraction of the canvas height", "what": "the middle of the pages (leave the caption band free)" },
+    { "name": "radius", "type": "number", "default": 0.03, "min": 0, "max": 0.3, "unit": "fraction of the smaller side", "what": "the corner radius of a page" },
+    { "name": "turn", "type": "number", "default": 0.6, "min": 0.15, "max": 3, "unit": "seconds", "what": "how long a page takes to go" },
+    { "name": "follow", "type": "choice", "default": "lines", "options": [ "lines", "words", "even" ], "what": "when each comes on: at the spoken lines of the shot (from firstLine on), when its text is said, or at even steps of stagger; without a voice (a sheet) always at even steps" },
+    { "name": "firstLine", "type": "number", "default": 2, "min": 1, "max": 30, "unit": "line of the shot", "what": "the line of the shot at which the second page comes (the first is there from the start)" },
+    { "name": "lead", "type": "number", "default": 0.25, "min": 0, "max": 1.5, "unit": "seconds", "what": "how long before its line or word a page starts to turn" },
+    { "name": "stagger", "type": "number", "default": 1.2, "min": 0.2, "max": 8, "unit": "seconds", "what": "the step between two at even steps, and after the last time the voice gives" },
+    { "name": "delay", "type": "number", "default": 0.1, "min": 0, "max": 20, "unit": "seconds", "what": "when the first page arrives; at even steps the second follows by stagger" },
+    { "name": "ground", "type": "colour", "default": "#121722", "what": "the background" },
+    { "name": "paper", "type": "colour", "default": "#ffffff", "what": "a page without a picture" },
+    { "name": "ink", "type": "colour", "default": "#1c2230", "what": "the labels" },
+    { "name": "accent", "type": "colour", "default": "#3a86ff", "what": "the mark on a drawn page" },
+    { "name": "shadow", "type": "number", "default": 0.35, "min": 0, "max": 1, "unit": "0 to 1", "what": "how dark the shadow under the pages and the shade of a turning page are" }
+   ],
+   "values": {}
+  }
+  </script>
+  <script>
+  (function () {
+    // The voice's times in this shot, which the engine puts in the address of the scene (as popost-times.js reads them):
+    // none in a sheet or a scene alone, and then everything comes on at even steps.
+    var times = (function () {
+      try { var h = String(location.hash), k = h.indexOf('popost-times='); return k < 0 ? null : JSON.parse(decodeURIComponent(h.slice(k + 13))); } catch (e) { return null; }
+    })();
+    var lines = times && times.lines || [], words = times && times.words || [];
+    var plain = function (s) { return String(s).toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ''); };
+    // Where the first spoken word that begins the text starts, not before after; undefined when it is not said.
+    var wordAt = function (text, after) {
+      var want = plain(text);
+      if (!want) return undefined;
+      for (var i = 0; i < words.length; i++) {
+        if (words[i].at < after - 0.001) continue;
+        var own = plain(words[i].text), joined = own;
+        for (var j = i + 1; j < words.length && joined.length < own.length + want.length; j++) joined += plain(words[j].text);
+        var found = joined.indexOf(want);
+        if (found >= 0 && found < Math.max(1, own.length)) return words[i].at;
+      }
+      return undefined;
+    };
+    var block = JSON.parse(document.getElementById('popost-params').textContent), P = {};
+    block.params.forEach(function (p) { P[p.name] = block.values && block.values[p.name] !== undefined ? block.values[p.name] : p.default; });
+    var size = /width:\s*(\d+)px;\s*height:\s*(\d+)px;/.exec(document.querySelector('style').textContent) || [0, 1280, 720];
+    var W = Number(size[1]), H = Number(size[2]);
+    var clamp01 = function (t) { return Math.min(1, Math.max(0, t)); };
+    var out3 = function (t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); };
+    var inOut = function (t) { t = clamp01(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; };
+    // When each of count things comes on: at the shot's lines from firstLine, when its text is said, or at even steps;
+    // what the voice does not give follows the one before by stagger. Never two at once.
+    var timesOf = function (texts, first, firstLine) {
+      var at = [], lead = Number(P.lead), stagger = Number(P.stagger);
+      texts.forEach(function (text, k) {
+        var t;
+        if (P.follow === 'words') { var w = wordAt(text, k ? at[k - 1] + lead : 0); if (w !== undefined) t = w - lead; }
+        if (t === undefined && P.follow !== 'even') { var l = lines[firstLine - 1 + k]; if (l) t = l.at - lead; }
+        if (t === undefined) t = k ? at[k - 1] + stagger : first;
+        at.push(Math.max(0, k ? Math.max(t, at[k - 1] + 0.12) : t));
+      });
+      return at;
+    };
+
+    var split = function (s) { return String(s).split('|').map(function (x) { return x.trim(); }); };
+    var pics = split(P.pages).filter(Boolean), labels = split(P.labels);
+    var count = Math.max(1, pics.length, labels.filter(Boolean).length);
+    var stage = document.getElementById('stage'), book = document.getElementById('book');
+    ['ground', 'paper', 'ink', 'accent'].forEach(function (c) { stage.style.setProperty('--' + c, P[c]); });
+    var bw = W * Number(P.width), bh = H * Number(P.height), unit = Math.min(W, H);
+    book.style.left = ((W - bw) / 2).toFixed(1) + 'px';
+    book.style.top = (H * Number(P.y) - bh / 2).toFixed(1) + 'px';
+    book.style.width = bw.toFixed(1) + 'px';
+    book.style.height = bh.toFixed(1) + 'px';
+    if (P.style === 'slide') book.style.overflow = 'hidden';
+    var radius = (Math.min(bw, bh) * Number(P.radius)).toFixed(1) + 'px';
+    if (P.style === 'slide') book.style.borderRadius = radius;
+    book.style.boxShadow = '0 ' + (unit * 0.02).toFixed(1) + 'px ' + (unit * 0.05).toFixed(1) + 'px rgba(0, 0, 0, ' + (Number(P.shadow) * 0.9).toFixed(3) + ')';
+    var pages = [];
+    for (var k = 0; k < count; k++) {
+      var page = document.createElement('div'), paper = document.createElement('div'), label = document.createElement('div'), img = document.createElement('img'), shade = document.createElement('div');
+      page.className = 'page';
+      page.style.zIndex = String(count - k);
+      page.style.borderRadius = radius;
+      page.style.transformOrigin = P.style === 'book' ? '0 50%' : '50% 50%';
+      paper.className = 'paper';
+      label.className = 'label';
+      label.setAttribute('data-slot', 'label-' + (k + 1));
+      label.textContent = labels[k] || '';
+      label.style.fontSize = (Math.min(bw, bh) * 0.085).toFixed(1) + 'px';
+      paper.appendChild(label);
+      img.alt = '';
+      img.setAttribute('data-slot', 'page-' + (k + 1));
+      img.setAttribute('src', pics[k] || 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==');
+      img.style.objectFit = P.fit;
+      shade.className = 'shade';
+      page.appendChild(paper);
+      page.appendChild(img);
+      page.appendChild(shade);
+      book.appendChild(page);
+      pages.push({ page: page, shade: shade });
+    }
+    // The first page arrives at delay; page k comes when the page above it starts to go.
+    var later = [];
+    for (var n = 1; n < count; n++) later.push(labels[n] || '');
+    var at = [Number(P.delay)].concat(timesOf(later, Number(P.delay) + Number(P.stagger), Number(P.firstLine)));
+    var turn = Number(P.turn), dark = Number(P.shadow);
+
+    // Every frame from its time alone: page k goes from at[k + 1] over turn seconds; the one under it comes up.
+    var render = function (seconds) {
+      var e = out3((seconds - at[0]) / 0.45);
+      book.style.opacity = e.toFixed(4);
+      book.style.transform = 'translateY(' + ((1 - e) * 3).toFixed(3) + 'vh) scale(' + (0.95 + 0.05 * e).toFixed(4) + ')';
+      pages.forEach(function (p, k) {
+        var leave = k + 1 < count ? inOut((seconds - at[k + 1]) / turn) : 0;
+        var come = k > 0 ? inOut((seconds - at[k]) / turn) : 1;
+        p.page.style.visibility = leave >= 1 ? 'hidden' : 'visible';
+        if (P.style === 'book') {
+          p.page.style.transform = 'perspective(' + (bw * 2.2).toFixed(0) + 'px) rotateY(' + (-92 * leave).toFixed(3) + 'deg)';
+          p.shade.style.opacity = (dark * (leave * 1.2 + (1 - come))).toFixed(4);
+        } else if (P.style === 'stack') {
+          p.page.style.transform = 'translateY(' + (-118 * leave).toFixed(3) + '%) rotate(' + (-6 * leave).toFixed(3) + 'deg) scale(' + (0.94 + 0.06 * come).toFixed(4) + ')';
+          p.shade.style.opacity = (dark * 0.8 * (1 - come)).toFixed(4);
+        } else {
+          p.page.style.transform = 'translateX(' + ((k > 0 ? 1 - come : 0) * 100 - leave * 100).toFixed(3) + '%)';
+          p.shade.style.opacity = '0';
+        }
+      });
+    };
+    window.__popostScene = { render: render, cues: at.slice(1).map(function (t) { return { at: Math.round(t * 1000) / 1000, cue: 'whoosh', gain: 0.4 }; }) };
+  })();
+  </script>
+</body></html>

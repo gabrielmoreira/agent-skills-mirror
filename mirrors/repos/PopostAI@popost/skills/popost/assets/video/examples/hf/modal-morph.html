@@ -1,0 +1,727 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/modal-morph, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (modal-morph.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "from_scale", "type": "number", "role": "style", "label": "From scale", "description": "Multiplies the authored card footprint, clamped 0.5 to 1.5.", "default": 1 },
+    { "id": "expand_at", "type": "number", "role": "timing", "label": "Expand at", "description": "Seconds after mount when the card grows into the panel.", "default": 1.2 },
+    { "id": "register", "type": "enum", "role": "timing", "label": "Register", "description": "Morph feel. Snappy is faster with a settle capped at 1.02 of the target rect.", "default": "calm", "options": [{ "value": "calm", "label": "Calm" }, { "value": "snappy", "label": "Snappy" }] },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Accent color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: the settled panel holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Modal Morph Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #eef0f3);
+      }
+
+      #root {
+        --bg: #eef0f3;
+        --fg: #14161b;
+        --muted: #5b6472;
+        --surface: #ffffff;
+        --border: #d3d8e0;
+        --brand: #3f3f46;
+        --accent: #3f3f46;
+        --accent-2: #3f3f46;
+        --radius: 18px;
+        --font-display: "Inter", system-ui, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 42%, #f7f8fa 0%, var(--bg, #eef0f3) 72%);
+      }
+
+      .mount-bleed {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A small card expands into a full panel, shared-element style: both layouts measured once at mount, the container morphs by transform only (never width/height tweens) while keyed children counter-scale and re-flow onto their own measured targets as pure functions of time.",
+ "class": "ui",
+ "tags": [
+  "motion-primitive",
+  "structure",
+  "flip",
+  "shared-element",
+  "modal",
+  "deterministic",
+  "experiment"
+ ],
+ "seconds": 4,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "from_scale",
+   "type": "number",
+   "default": 1,
+   "min": -100000,
+   "max": 100000,
+   "what": "Multiplies the authored card footprint, clamped 0.5 to 1.5."
+  },
+  {
+   "name": "expand_at",
+   "type": "number",
+   "default": 1.2,
+   "min": -100000,
+   "max": 100000,
+   "what": "Seconds after mount when the card grows into the panel."
+  },
+  {
+   "name": "register",
+   "type": "choice",
+   "default": "calm",
+   "options": [
+    "calm",
+    "snappy"
+   ],
+   "what": "Morph feel. Snappy is faster with a settle capped at 1.02 of the target rect."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Accent color: green rides --brand, blue rides --accent, violet rides --accent-2."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. Default none: the settled panel holds until the frame cuts."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"from_scale":0.8,"expand_at":0.9,"register":"snappy","accent":"blue","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="modal-morph-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4"
+      data-fps="30"
+    >
+      <div
+        id="modal-morph-mount"
+        class="mount-bleed clip"
+        data-composition-id="modal-morph"
+       
+        data-variable-values='{"register":"snappy","from_scale":0.8,"accent":"blue","expand_at":0.9}'
+        data-start="0"
+        data-duration="4"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       data-popost-variables="--from-scale: 0.8; --expand-at: 0.9; --register: snappy; --accent: blue; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="modal-morph" data-duration="4" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .mm-clip {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--bg, transparent);
+          }
+
+          .mm-stage {
+            position: absolute;
+            inset: 0;
+            will-change: transform, opacity;
+          }
+
+          /* Card layout: the small shared element, centered. */
+          .mm-cardbox {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+          }
+
+          .mm-card {
+            width: calc(36cqmin * var(--mm-from-scale, 1));
+            padding: var(--space-3, 3cqmin);
+            display: grid;
+            gap: var(--space-2, 2cqmin);
+            border: 0.18cqmin solid var(--border, #475569);
+            border-radius: var(--radius, 2.4cqmin);
+            background: var(--surface, #14171c);
+            box-shadow: 0 1.4cqmin 4.5cqmin color-mix(in srgb, var(--bg, #000000) 32%, transparent);
+          }
+
+          /* Panel layout: the destination surface. */
+          .mm-panel {
+            position: absolute;
+            left: 14cqw;
+            right: 14cqw;
+            top: 13cqh;
+            bottom: 13cqh;
+            padding: var(--space-3, 3cqmin);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: var(--space-3, 3cqmin);
+            border: 0.18cqmin solid var(--border, #475569);
+            border-radius: var(--radius, 2.4cqmin);
+            background: var(--surface, #14171c);
+            box-shadow: 0 2.2cqmin 7cqmin color-mix(in srgb, var(--bg, #000000) 36%, transparent);
+          }
+
+          .mm-panel-head {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2, 2cqmin);
+          }
+
+          .mm-dot {
+            width: 3.4cqmin;
+            height: 3.4cqmin;
+            flex: none;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 72%, transparent);
+          }
+
+          .mm-title {
+            height: 2.4cqmin;
+            width: 24cqmin;
+            border-radius: 1.2cqmin;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 30%, transparent);
+          }
+
+          .mm-meta {
+            height: 1.5cqmin;
+            width: 15cqmin;
+            border-radius: 0.75cqmin;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 14%, transparent);
+          }
+
+          .mm-card .mm-title {
+            width: 76%;
+          }
+
+          .mm-card .mm-meta {
+            width: 52%;
+          }
+
+          /* Panel-only furniture: fades in late in the morph. */
+          /* No will-change on morphing layers: cached composited rasters
+             from a scaled state leak pixel noise into out-of-order seeks. */
+          .mm-body {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--space-2, 2cqmin);
+            align-content: stretch;
+          }
+
+          .mm-tile {
+            border: 0.16cqmin solid var(--border, #475569);
+            border-radius: calc(var(--radius, 2.4cqmin) * 0.7);
+            background: color-mix(in srgb, var(--fg, #f8fafc) 5%, transparent);
+            display: grid;
+            align-content: end;
+            gap: 1.2cqmin;
+            padding: var(--space-2, 2cqmin);
+          }
+
+          .mm-tile-line {
+            height: 1.3cqmin;
+            border-radius: 0.65cqmin;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 16%, transparent);
+          }
+
+          .mm-tile-line.short {
+            width: 58%;
+          }
+
+          .mm-foot {
+            display: flex;
+            gap: var(--space-2, 2cqmin);
+          }
+
+          .mm-chip {
+            height: 3.4cqmin;
+            border-radius: 1.7cqmin;
+            padding: 0 2.4cqmin;
+            display: grid;
+            align-items: center;
+            border: 0.16cqmin solid var(--border, #475569);
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+            font-size: 1.5cqmin;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: var(--muted, #94a3b8);
+          }
+
+          .mm-chip.lead {
+            border-color: color-mix(in srgb, var(--mm-accent) 55%, transparent);
+            color: var(--mm-accent);
+          }
+        </style>
+
+        <div
+          id="modal-morph-clip"
+          class="mm-clip clip"
+          data-start="0"
+          data-duration="4"
+          data-track-index="0"
+        >
+          <div class="mm-stage">
+            <div class="mm-cardbox">
+              <div class="mm-card">
+                <div class="mm-slot-host">
+                  <div class="mm-dot" data-morph-key="dot"></div>
+                  <div class="mm-title" data-morph-key="title"></div>
+                  <div class="mm-meta" data-morph-key="meta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mm-panel">
+              <div class="mm-panel-head mm-slot-host">
+                <div class="mm-dot" data-morph-key="dot"></div>
+                <div class="mm-title" data-morph-key="title"></div>
+                <div class="mm-meta" data-morph-key="meta"></div>
+              </div>
+              <div class="mm-body">
+                <div class="mm-tile">
+                  <div class="mm-tile-line"></div>
+                  <div class="mm-tile-line short"></div>
+                </div>
+                <div class="mm-tile">
+                  <div class="mm-tile-line"></div>
+                  <div class="mm-tile-line short"></div>
+                </div>
+                <div class="mm-tile">
+                  <div class="mm-tile-line"></div>
+                  <div class="mm-tile-line short"></div>
+                </div>
+              </div>
+              <div class="mm-foot">
+                <div class="mm-chip lead">OPEN</div>
+                <div class="mm-chip">DETAILS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".mm-stage");
+            var card = root.querySelector(".mm-card");
+            var panel = root.querySelector(".mm-panel");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var fromScaleRaw = parseFloat(vars.from_scale);
+            var fromScale = isFinite(fromScaleRaw) ? Math.min(1.5, Math.max(0.5, fromScaleRaw)) : 1;
+            var expandRaw = parseFloat(vars.expand_at);
+            var expandVar = isFinite(expandRaw) ? Math.max(0.2, expandRaw) : 1.2;
+            var register = vars.register === "snappy" ? "snappy" : "calm";
+            var accentColors = {
+              green: "var(--brand, #52525b)",
+              blue: "var(--accent, #52525b)",
+              violet: "var(--accent-2, #52525b)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            root.style.setProperty("--mm-accent", accentColors[accent]);
+            root.style.setProperty("--mm-from-scale", String(fromScale));
+
+            // SLOT: same content cloned into BOTH layouts so measured
+            // pairs exist for every key. Keyless slot content is wrapped
+            // as one keyed block.
+            var hostDoc = root.ownerDocument;
+            var slotTemplate = null;
+            try {
+              slotTemplate = hostDoc.querySelector('template[data-slot="modal-morph-card"]');
+            } catch (error) {
+              slotTemplate = null;
+            }
+            if (slotTemplate) {
+              var hosts = root.querySelectorAll(".mm-slot-host");
+              for (var h = 0; h < hosts.length; h += 1) {
+                var content = hostDoc.importNode(slotTemplate.content, true);
+                var probe = hostDoc.createElement("div");
+                probe.appendChild(content);
+                if (!probe.querySelector("[data-morph-key]")) {
+                  probe.setAttribute("data-morph-key", "slot");
+                }
+                hosts[h].textContent = "";
+                hosts[h].appendChild(probe);
+              }
+            }
+
+            // ONE-TIME measurement of both real layouts (the FLIP "first"
+            // and "last"). Everything after this line is pure f(t).
+            var stageRect = stage.getBoundingClientRect();
+            function measure(el) {
+              var r = el.getBoundingClientRect();
+              return {
+                x: r.left - stageRect.left,
+                y: r.top - stageRect.top,
+                w: Math.max(1, r.width),
+                h: Math.max(1, r.height),
+              };
+            }
+            var cardRect = measure(card);
+            var panelRect = measure(panel);
+
+            function collectKids(container) {
+              var map = {};
+              var nodes = container.querySelectorAll("[data-morph-key]");
+              for (var i = 0; i < nodes.length; i += 1) {
+                map[nodes[i].getAttribute("data-morph-key")] = {
+                  el: nodes[i],
+                  rect: measure(nodes[i]),
+                };
+              }
+              return map;
+            }
+            var cardKids = collectKids(card);
+            var panelKids = collectKids(panel);
+
+            // Matched pairs: for each layer we keep, per child, its OWN
+            // layout rect (home) plus the counterpart rect (away).
+            function pairs(ownKids, otherKids) {
+              var list = [];
+              for (var key in ownKids) {
+                if (Object.prototype.hasOwnProperty.call(otherKids, key)) {
+                  list.push({
+                    el: ownKids[key].el,
+                    home: ownKids[key].rect,
+                    away: otherKids[key].rect,
+                  });
+                }
+              }
+              return list;
+            }
+            var panelPairs = pairs(panelKids, cardKids);
+            var cardPairs = pairs(cardKids, panelKids);
+            var fades = panel.querySelectorAll(".mm-body, .mm-foot");
+
+            // Fixed origins so the rect math is exact.
+            gsap.set([card, panel], { transformOrigin: "0 0" });
+            for (var pp = 0; pp < panelPairs.length; pp += 1) {
+              gsap.set(panelPairs[pp].el, { transformOrigin: "0 0" });
+            }
+            for (var cp = 0; cp < cardPairs.length; cp += 1) {
+              gsap.set(cardPairs[cp].el, { transformOrigin: "0 0" });
+            }
+
+            // Envelope: fixed IN/OUT, elastic HOLD, never time-scaled.
+            var MORPH_BASE = register === "snappy" ? 0.6 : 0.95;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4"));
+            var EXPAND_BASE = Math.min(expandVar, Math.max(0.2, duration - 0.6));
+            var IN_BASE = EXPAND_BASE + MORPH_BASE + 0.15;
+            var OUT_BASE = exit === "none" ? 0 : 0.45;
+            var totalBase = Math.max(0.001, IN_BASE + OUT_BASE);
+            var scale = duration < totalBase ? duration / totalBase : 1;
+            var EXPAND = EXPAND_BASE * scale;
+            var MORPH = MORPH_BASE * scale;
+            var IN = IN_BASE * scale;
+            var OUT = OUT_BASE * scale;
+            var HOLD = Math.max(0, duration - (IN + OUT));
+            var OUT_START = IN + HOLD;
+            var ENTER = 0.3 * scale;
+
+            function clamp01(v) {
+              return v < 0 ? 0 : v > 1 ? 1 : v;
+            }
+            // calm: cubic inOut, no overshoot.
+            function calmEase(u) {
+              return u < 0.5 ? 4 * u * u * u : 1 - 4 * (1 - u) * (1 - u) * (1 - u);
+            }
+            // snappy: back.out with c1 = 0.7; analytic max 1.0176, under
+            // the 1.02 cap (and interpolating the rect keeps the scale
+            // overshoot strictly below 2% of target).
+            function snappyEase(u) {
+              var c1 = 0.7;
+              var c3 = c1 + 1;
+              var v = u - 1;
+              return 1 + c3 * v * v * v + c1 * v * v;
+            }
+            var ease = register === "snappy" ? snappyEase : calmEase;
+
+            function lerp(a, b, p) {
+              return a + (b - a) * p;
+            }
+            function lerpRect(a, b, p) {
+              return {
+                x: lerp(a.x, b.x, p),
+                y: lerp(a.y, b.y, p),
+                w: lerp(a.w, b.w, p),
+                h: lerp(a.h, b.h, p),
+              };
+            }
+
+            // Apply one layer: container transformed onto rect R; each
+            // matched child counter-scaled and translated onto the lerp of
+            // its own two measured rects. Child x/y live in the scaled
+            // container space, hence the divisions.
+            function applyLayer(container, homeRect, kidPairs, R, p) {
+              var sx = R.w / homeRect.w;
+              var sy = R.h / homeRect.h;
+              gsap.set(container, {
+                x: R.x - homeRect.x,
+                y: R.y - homeRect.y,
+                scaleX: sx,
+                scaleY: sy,
+              });
+              for (var i = 0; i < kidPairs.length; i += 1) {
+                var pair = kidPairs[i];
+                var relHome = {
+                  x: pair.home.x - homeRect.x,
+                  y: pair.home.y - homeRect.y,
+                };
+                var want = lerpRect(pair.away, pair.home, container === panel ? p : 1 - p);
+                var baseX = R.x + relHome.x * sx;
+                var baseY = R.y + relHome.y * sy;
+                gsap.set(pair.el, {
+                  x: (want.x - baseX) / sx,
+                  y: (want.y - baseY) / sy,
+                  scaleX: want.w / (pair.home.w * sx),
+                  scaleY: want.h / (pair.home.h * sy),
+                });
+              }
+            }
+
+            // Pure per-update apply: every transform and opacity is a
+            // function of tl.time() alone. Writes are idempotent.
+            function applyTime(timeSeconds) {
+              var enter = clamp01(ENTER > 0 ? timeSeconds / ENTER : 1);
+              var u = clamp01(MORPH > 0 ? (timeSeconds - EXPAND) / MORPH : 1);
+              var p = ease(u);
+              var R = lerpRect(cardRect, panelRect, p);
+
+              applyLayer(panel, panelRect, panelPairs, R, p);
+              applyLayer(card, cardRect, cardPairs, R, p);
+
+              // Crossfade: card owns the pre-phase, hands off in the
+              // first 30% of the morph.
+              var hand = clamp01(u / 0.3);
+              gsap.set(card, { opacity: enter * (1 - hand) });
+              gsap.set(panel, { opacity: u <= 0 ? 0 : Math.max(0.001, hand) });
+
+              // Panel-only furniture: fades up over the back half.
+              var q = clamp01((u - 0.55) / 0.45);
+              var qe = 1 - (1 - q) * (1 - q);
+              for (var f = 0; f < fades.length; f += 1) {
+                gsap.set(fades[f], { opacity: qe, y: (1 - qe) * 12 });
+              }
+            }
+
+            gsap.set(stage, { opacity: 1, y: "0cqh" });
+
+            var tl = gsap.timeline({
+              paused: true,
+              onUpdate: function () {
+                applyTime(tl.time());
+              },
+            });
+
+            // Anchor tween: inert, spans [0, D] so onUpdate fires for
+            // every eventful seek and holds never clamp short.
+            tl.to({ p: 0 }, { p: 1, duration: duration, ease: "none" }, 0);
+
+            // OUT: optional departure; exit none holds until the cut.
+            if (exit === "up") {
+              tl.to(stage, { y: "-4cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            } else if (exit === "fade") {
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            }
+
+            tl.seek(0);
+            applyTime(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["modal-morph"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["modal-morph-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -102,6 +102,10 @@ For 0.28.0, use the same manual command to retry the macOS checks. The workflow 
 test fix is on main and changes only `test/dev-runner.test.ts`; it runs the full checks with that fix and restores the
 file from the tag before packaging and testing the signed app.
 
+For 0.31.1, use the manual command above on main. Both platforms typecheck with the missing
+`design-systems.default` response declaration from `55c7f809`. The workflow verifies the commit and restores
+`src/library.ts` from the tag before running the tests and packaging.
+
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
 signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notarize/staple the DMG, and test the signed
 packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;

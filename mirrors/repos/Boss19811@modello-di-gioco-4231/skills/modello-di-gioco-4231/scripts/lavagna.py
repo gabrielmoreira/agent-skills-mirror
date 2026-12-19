@@ -1,0 +1,744 @@
+#!/usr/bin/env python3
+"""Tactical board generator for the modello-di-gioco-4231 skill.
+
+Reads a JSON board description and writes a self-contained SVG file
+(opens in any browser, VS Code, Cursor, GitHub). Standard library only.
+
+Usage:
+    python3 lavagna.py board.json            -> writes board.svg and board.html
+    python3 lavagna.py board.json out.svg    -> writes out.svg and out.html
+
+board.svg is the static board. board.html is the interactive board: drag the
+players, play the example (ball path, runs and dribbles), save PNG or SVG.
+
+A JSON list of boards writes numbered files (out-1.svg, out-2.svg, ...).
+
+Every board is also checked (dots overlapping or outside the view, arrow
+numbers or labels covered, hidden arrowheads, runs that move nobody, dot
+counts against "expect"). Warnings go to stderr; fix them and run again.
+    --check    only run the checks, write no files
+    --strict   exit with code 2 if there are warnings (for CI)
+
+Coordinates are in metres on a 105 x 68 pitch, seen from above:
+x = 0 is our goal line (we attack left to right), y = 0 is the top touchline.
+"kind": "drill" (default) never says who is who: player labels (except S and
+N) are dropped and only passes and shots keep a number. "kind": "principle"
+keeps role codes. In both, runs and dribbles move the dot at their "from"
+point in the animation, in the step of the pass with the same number.
+The JSON format is described in references/lavagna-tattica.md.
+"""
+import json
+import math
+import sys
+from html import escape
+
+L, W = 105.0, 68.0          # pitch size in metres (changed per board by "pitch")
+VIEW = (0.0, 0.0, 0.0, 0.0)  # current view box in pixels, set by render()
+S = 10.0                    # pixels per metre
+PAD = 3.0                   # metres of grass around the pitch
+
+TEAM = {
+    "A":  {"fill": "#1f5fbf", "stroke": "#ffffff", "text": "#ffffff"},   # attacking side / us
+    "B":  {"fill": "#f2c200", "stroke": "#1b1b1b", "text": "#1b1b1b"},   # other side
+    "N":  {"fill": "#ff7a00", "stroke": "#ffffff", "text": "#ffffff"},   # neutral / jolly
+    "GK": {"fill": "#2e2e2e", "stroke": "#ffffff", "text": "#ffffff"},   # goalkeeper
+    "S":  {"fill": "#ffffff", "stroke": "#1b1b1b", "text": "#1b1b1b"},   # server / coach
+}
+ARROW = {
+    "pass":    {"color": "#ffffff", "dash": "",      "width": 2.2},
+    "run":     {"color": "#ffffff", "dash": "8 6",   "width": 2.2},
+    "dribble": {"color": "#ffffff", "dash": "2 5",   "width": 2.6},
+    "shot":    {"color": "#ff3b3b", "dash": "",      "width": 2.6},
+}
+
+
+def px(v):
+    return (v + PAD) * S
+
+
+def pitch_markings(view):
+    """Full-pitch markings; the viewBox later crops to the requested view."""
+    g = []
+    line = 'stroke="#ffffff" stroke-width="2" fill="none" opacity="0.9"'
+    g.append(f'<rect x="{px(0)}" y="{px(0)}" width="{L*S}" height="{W*S}" {line}/>')
+    g.append(f'<line x1="{px(L/2)}" y1="{px(0)}" x2="{px(L/2)}" y2="{px(W)}" {line}/>')
+    g.append(f'<circle cx="{px(L/2)}" cy="{px(W/2)}" r="{9.15*S}" {line}/>')
+    g.append(f'<circle cx="{px(L/2)}" cy="{px(W/2)}" r="3" fill="#ffffff"/>')
+    for side in (0, 1):
+        x0 = 0 if side == 0 else L
+        d = 1 if side == 0 else -1
+        # penalty area 16.5 x 40.32, goal area 5.5 x 18.32, spot 11 m
+        pa_x = x0 if side == 0 else L - 16.5
+        ga_x = x0 if side == 0 else L - 5.5
+        g.append(f'<rect x="{px(pa_x)}" y="{px(W/2-20.16)}" width="{16.5*S}" height="{40.32*S}" {line}/>')
+        g.append(f'<rect x="{px(ga_x)}" y="{px(W/2-9.16)}" width="{5.5*S}" height="{18.32*S}" {line}/>')
+        g.append(f'<circle cx="{px(x0+d*11)}" cy="{px(W/2)}" r="3" fill="#ffffff"/>')
+        # arc of the penalty area
+        ang = math.acos(5.5 / 9.15)
+        sx, sy = x0 + d * (11 + 9.15 * math.cos(ang)), W / 2 - 9.15 * math.sin(ang)
+        ex, ey = sx, W / 2 + 9.15 * math.sin(ang)
+        sweep = 1 if side == 0 else 0
+        g.append(f'<path d="M {px(sx)} {px(sy)} A {9.15*S} {9.15*S} 0 0 {sweep} {px(ex)} {px(ey)}" {line}/>')
+        # goal
+        gx = x0 - 2 if side == 0 else L
+        g.append(f'<rect x="{px(gx)}" y="{px(W/2-3.66)}" width="{2*S}" height="{7.32*S}" '
+                 f'fill="#ffffff" fill-opacity="0.25" stroke="#ffffff" stroke-width="2"/>')
+    return g
+
+
+def stripes():
+    g = []
+    n = 14
+    for i in range(n):
+        if i % 2 == 0:
+            g.append(f'<rect x="{px(i*L/n)}" y="{px(0)}" width="{L/n*S}" height="{W*S}" '
+                     f'fill="#ffffff" opacity="0.035"/>')
+    return g
+
+
+def arrow_defs():
+    out = ['<defs>']
+    for name, a in ARROW.items():
+        out.append(f'<marker id="head-{name}" viewBox="0 0 10 10" refX="8" refY="5" '
+                   f'markerWidth="5" markerHeight="5" orient="auto-start-reverse">'
+                   f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{a["color"]}"/></marker>')
+    out.append('</defs>')
+    return out
+
+
+def draw_area(a):
+    x0, y0, x1, y1 = a["rect"]
+    color = a.get("color", "#ffe14d")
+    style = a.get("style", "dashed")
+    dash = 'stroke-dasharray="10 7"' if style == "dashed" else ""
+    fill = a.get("fill", "#ffffff")
+    op = a.get("opacity", 0.06)
+    out = [f'<rect x="{px(min(x0,x1))}" y="{px(min(y0,y1))}" width="{abs(x1-x0)*S}" '
+           f'height="{abs(y1-y0)*S}" fill="{fill}" fill-opacity="{op}" stroke="{color}" '
+           f'stroke-width="2.5" {dash}/>']
+    if a.get("label"):
+        out.append(f'<text x="{px(min(x0,x1))+6}" y="{px(min(y0,y1))+18}" fill="{color}" '
+                   f'font-size="15" font-weight="600">{escape(a["label"])}</text>')
+    return out
+
+
+def draw_line(ln):
+    (x0, y0), (x1, y1) = ln["from"], ln["to"]
+    color = ln.get("color", "#ffe14d")
+    dash = 'stroke-dasharray="10 7"' if ln.get("style", "dashed") == "dashed" else ""
+    out = [f'<line x1="{px(x0)}" y1="{px(y0)}" x2="{px(x1)}" y2="{px(y1)}" stroke="{color}" '
+           f'stroke-width="2.5" {dash}/>']
+    if ln.get("label"):
+        # label next to the "from" end of the line, kept inside the board
+        tx, ty = px(x0) + 6, px(y0) + (18 if y1 >= y0 else -8)
+        anchor = "start"
+        right = VIEW[0] + VIEW[2] - 8
+        if tx + 8.5 * len(ln["label"]) > right:
+            tx, anchor = min(px(x0) - 6, right), "end"
+        out.append(f'<text x="{tx}" y="{ty}" text-anchor="{anchor}" fill="{color}" '
+                   f'font-size="14" font-weight="600">{escape(ln["label"])}</text>')
+    return out
+
+
+def draw_goal(gl):
+    x, y = gl["at"]
+    w = gl.get("width", 3.0)
+    vertical = gl.get("orientation", "vertical") == "vertical"
+    if gl.get("type", "mini") == "goal":
+        color, thick = "#ffffff", 0.9
+    else:
+        color, thick = gl.get("color", "#ff4fa3"), 0.7
+    if vertical:
+        return [f'<rect x="{px(x)-thick*S/2}" y="{px(y-w/2)}" width="{thick*S}" height="{w*S}" '
+                f'fill="{color}" stroke="#1b1b1b" stroke-width="1"/>']
+    return [f'<rect x="{px(x-w/2)}" y="{px(y)-thick*S/2}" width="{w*S}" height="{thick*S}" '
+            f'fill="{color}" stroke="#1b1b1b" stroke-width="1"/>']
+
+
+def draw_cone(c):
+    x, y = c
+    s = 0.9 * S
+    return [f'<path d="M {px(x)} {px(y)-s} L {px(x)+s*0.8} {px(y)+s*0.6} L {px(x)-s*0.8} {px(y)+s*0.6} z" '
+            f'fill="#ff8c1a" stroke="#1b1b1b" stroke-width="1"/>']
+
+
+def draw_player(p):
+    team = TEAM.get(p.get("team", "A"), TEAM["A"])
+    x, y = p["at"]
+    r = 1.45 * S
+    out = [f'<circle cx="{px(x)}" cy="{px(y)}" r="{r}" fill="{team["fill"]}" '
+           f'stroke="{team["stroke"]}" stroke-width="2"/>']
+    lab = p.get("label", "")
+    if lab:
+        size = 13 if len(lab) <= 2 else 10.5
+        out.append(f'<text x="{px(x)}" y="{px(y)+size*0.36}" text-anchor="middle" '
+                   f'fill="{team["text"]}" font-size="{size}" font-weight="700">{escape(lab)}</text>')
+    return out
+
+
+def draw_ball(b):
+    x, y = b
+    return [f'<circle cx="{px(x)+1.1*S}" cy="{px(y)-1.1*S}" r="{0.65*S}" fill="#ffffff" '
+            f'stroke="#1b1b1b" stroke-width="1.5"/>']
+
+
+def draw_arrow(a):
+    st = ARROW.get(a.get("type", "pass"), ARROW["pass"])
+    via = a.get("via", [])
+    if via and isinstance(via[0], (int, float)):
+        via = [via]  # a single point given as [x, y]
+    pts = [a["from"]] + list(via) + [a["to"]]
+    d = f'M {px(pts[0][0])} {px(pts[0][1])}'
+    if len(pts) == 3:
+        d += f' Q {px(pts[1][0])} {px(pts[1][1])} {px(pts[2][0])} {px(pts[2][1])}'
+    else:
+        for q in pts[1:]:
+            d += f' L {px(q[0])} {px(q[1])}'
+    dash = f'stroke-dasharray="{st["dash"]}"' if st["dash"] else ""
+    out = [f'<path d="{d}" fill="none" stroke="{st["color"]}" stroke-width="{st["width"]}" {dash} '
+           f'stroke-linecap="round" marker-end="url(#head-{a.get("type", "pass")})"/>']
+    if a.get("label"):
+        mx = sum(q[0] for q in pts) / len(pts)
+        my = sum(q[1] for q in pts) / len(pts)
+        out.append(f'<circle cx="{px(mx)}" cy="{px(my)}" r="9" fill="#1b1b1b"/>'
+                   f'<text x="{px(mx)}" y="{px(my)+4.5}" text-anchor="middle" fill="#ffffff" '
+                   f'font-size="12" font-weight="700">{escape(str(a["label"]))}</text>')
+    return out
+
+
+def view_box(spec):
+    v = spec.get("view", "full")
+    if isinstance(v, list):
+        x0, y0, x1, y1 = v
+    elif v == "half-right":
+        x0, y0, x1, y1 = L / 2 - 4, 0, L, W
+    elif v == "half-left":
+        x0, y0, x1, y1 = 0, 0, L / 2 + 4, W
+    else:
+        x0, y0, x1, y1 = 0, 0, L, W
+    x0, y0 = px(x0 - PAD), px(y0 - PAD)
+    x1, y1 = px(x1 + PAD), px(y1 + PAD)
+    return x0, y0, x1 - x0, y1 - y0
+
+
+def legend_items(spec):
+    items = []
+    teams = {p.get("team", "A") for p in spec.get("players", [])}
+    names = spec.get("legend", {})
+    default = {"A": "A", "B": "B", "N": "Neutral", "GK": "GK", "S": "Server"}
+    for k in ("A", "B", "N", "GK", "S"):
+        if k in teams:
+            items.append(("dot", TEAM[k]["fill"], names.get(k, default[k])))
+    kinds = {a.get("type", "pass") for a in spec.get("arrows", [])}
+    lab = {"pass": "Pass", "run": "Run", "dribble": "Dribble", "shot": "Shot"}
+    lab.update(names.get("arrows", {}))
+    for k in ("pass", "run", "dribble", "shot"):
+        if k in kinds:
+            items.append(("arrow", k, lab[k]))
+    if any(g.get("type", "mini") == "mini" for g in spec.get("goals", [])):
+        items.append(("goal", "#ff4fa3", names.get("mini", "Mini-goal")))
+    if spec.get("cones"):
+        items.append(("cone", "#ff8c1a", names.get("cone", "Cone")))
+    return items
+
+
+def legend_rows(items, w):
+    """Group legend items into rows that fit the board width."""
+    rows, cur, used = [], [], 0
+    for it in items:
+        size = 46 + 7.5 * len(it[2])
+        if cur and used + size > w - 32:
+            rows.append(cur)
+            cur, used = [], 0
+        cur.append(it)
+        used += size
+    if cur:
+        rows.append(cur)
+    return rows
+
+
+def legend(rows, x, y):
+    out = []
+    for r, row in enumerate(rows):
+        cx, cy = x, y + 24 * r
+        for kind, val, text in row:
+            if kind == "dot":
+                out.append(f'<circle cx="{cx+8}" cy="{cy}" r="8" fill="{val}" stroke="#ffffff" stroke-width="1.5"/>')
+            elif kind == "goal":
+                out.append(f'<rect x="{cx}" y="{cy-3}" width="18" height="6" fill="{val}" stroke="#1b1b1b"/>')
+            elif kind == "cone":
+                out.append(f'<path d="M {cx+8} {cy-8} L {cx+15} {cy+6} L {cx+1} {cy+6} z" fill="{val}" stroke="#1b1b1b"/>')
+            else:
+                st = ARROW[val]
+                dash = f'stroke-dasharray="{st["dash"]}"' if st["dash"] else ""
+                out.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+24}" y2="{cy}" stroke="{st["color"]}" '
+                           f'stroke-width="2.4" {dash} marker-end="url(#head-{val})"/>')
+            out.append(f'<text x="{cx+30}" y="{cy+5}" fill="#ffffff" font-size="14">{escape(text)}</text>')
+            cx += 46 + 7.5 * len(text)
+    return out
+
+
+def apply_kind(spec):
+    """A drill board never says who is who (author's rule: no role-by-role
+    tasks): player labels other than S and N are removed. Arrows stay: they
+    show one example of how the play develops, with unlabelled dots."""
+    if spec.get("kind", "drill") != "drill":
+        return spec
+    spec = dict(spec)
+    players = []
+    for p in spec.get("players", []):
+        p = dict(p)
+        if p.get("team", "A") not in ("S", "N"):
+            p.pop("label", None)
+        players.append(p)
+    spec["players"] = players
+    arrows = []
+    for a in spec.get("arrows", []):
+        a = dict(a)
+        if a.get("type", "pass") not in ("pass", "shot"):
+            a.pop("label", None)      # only the ball path is numbered
+        arrows.append(a)
+    spec["arrows"] = arrows
+    return spec
+
+
+def wrap(text, max_chars):
+    """Split text into lines of at most max_chars characters, on spaces."""
+    lines, cur = [], ""
+    for word in text.split():
+        if cur and len(cur) + 1 + len(word) > max_chars:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}" if cur else word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def render(spec):
+    global L, W, VIEW
+    L, W = (float(v) for v in spec.get("pitch", [105, 68]))
+    spec = apply_kind(spec)
+    vx, vy, vw, vh = view_box(spec)
+    VIEW = (vx, vy, vw, vh)
+    credit_lines = wrap(spec.get("credit", ""), int((vw - 32) / 6.0))
+    rows = legend_rows(legend_items(spec), vw)
+    head = 58
+    foot = 22 + 24 * max(1, len(rows)) + 16 * max(1, len(credit_lines))
+    total_h = vh + head + foot
+    body = []
+    body += arrow_defs()
+    body.append(f'<rect x="{vx}" y="{vy-head}" width="{vw}" height="{total_h}" fill="#123b24"/>')
+    body.append(f'<rect x="{px(-PAD)}" y="{px(-PAD)}" width="{(L+2*PAD)*S}" height="{(W+2*PAD)*S}" fill="#2f7d45"/>')
+    body += stripes()
+    body += pitch_markings(spec.get("view", "full"))
+    for a in spec.get("areas", []):
+        body += draw_area(a)
+    for ln in spec.get("lines", []):
+        body += draw_line(ln)
+    for c in spec.get("cones", []):
+        body += draw_cone(c)
+    for gl in spec.get("goals", []):
+        body += draw_goal(gl)
+    body.append('<g id="arrows">')
+    for a in spec.get("arrows", []):
+        body.append('<g class="arrow">')
+        body += draw_arrow(a)
+        body.append('</g>')
+    body.append('</g>')
+    for p in spec.get("players", []):
+        body.append('<g class="pl">')
+        body += draw_player(p)
+        body.append('</g>')
+    body.append('<g id="balls">')
+    for b in spec.get("balls", []):
+        body += draw_ball(b)
+    body.append('</g>')
+    # header
+    title = escape(spec.get("title", ""))
+    sub = escape(spec.get("subtitle", ""))
+    body.append(f'<text x="{vx+16}" y="{vy-head+26}" fill="#ffffff" font-size="20" font-weight="700">{title}</text>')
+    if sub:
+        body.append(f'<text x="{vx+16}" y="{vy-head+47}" fill="#cfe8d6" font-size="14">{sub}</text>')
+    # footer: legend + closing line
+    body += legend(rows, vx + 16, vy + vh + 20)
+    cy = vy + vh + 26 + 24 * max(1, len(rows))
+    for i, line in enumerate(credit_lines):
+        body.append(f'<text x="{vx+16}" y="{cy+16*i}" fill="#cfe8d6" font-size="11.5" '
+                    f'font-style="italic">{escape(line)}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy-head} {vw} {total_h}" '
+            f'width="{vw:.0f}" height="{total_h:.0f}" font-family="Helvetica, Arial, sans-serif">\n'
+            + "\n".join(body) + "\n</svg>\n")
+
+UI = {
+    "it": {"play": "▶ Guarda l'esempio", "reset": "↺ Posizioni iniziali", "arrows": "Frecce sì/no",
+           "png": "⬇ Salva PNG", "svg": "⬇ Salva SVG",
+           "hint": "Trascina i giocatori per spostarli. «Guarda l'esempio» anima palla e movimenti."},
+    "en": {"play": "▶ Play the example", "reset": "↺ Starting positions", "arrows": "Arrows on/off",
+           "png": "⬇ Save PNG", "svg": "⬇ Save SVG",
+           "hint": "Drag the players to move them. \u201cPlay the example\u201d animates the ball and the runs."},
+}
+
+
+def arrow_points(a):
+    via = a.get("via", [])
+    if via and isinstance(via[0], (int, float)):
+        via = [via]
+    return [a["from"]] + list(via) + [a["to"]]
+
+
+def build_steps(spec):
+    """Group the arrows into animation steps.
+
+    A pass or shot takes its "step", else its numeric label. A run or dribble
+    takes its "step", else the step of the first pass: it moves the player
+    that stands at its "from" point (nearest dot within 4 m), at the same time
+    as the ball of that step. A dribble moves the ball with the player."""
+    arrows = spec.get("arrows", [])
+    players = spec.get("players", [])
+
+    def num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return None
+    ball_steps = [num(a.get("step", a.get("label"))) for a in arrows
+                  if a.get("type", "pass") in ("pass", "shot")]
+    first = min([v for v in ball_steps if v is not None], default=1.0)
+    keyed = []
+    for i, a in enumerate(arrows):
+        kind = a.get("type", "pass")
+        if kind in ("pass", "shot"):
+            st = num(a.get("step", a.get("label")))
+            st = st if st is not None else 1000.0 + i
+        else:
+            st = num(a.get("step"))
+            st = st if st is not None else first
+        keyed.append((st, i, a))
+    keyed.sort(key=lambda t: (t[0], t[1]))
+    pos = [list(p["at"]) for p in players]
+    steps, cur, cur_key = [], [], None
+    for st, i, a in keyed:
+        if cur and st != cur_key:
+            steps.append(cur)
+            cur = []
+        cur_key = st
+        pts = arrow_points(a)
+        kind = a.get("type", "pass")
+        act = {"type": kind, "index": i, "pts": [[px(x), px(y)] for x, y in pts], "player": -1}
+        if kind in ("run", "dribble") and players:
+            fx, fy = pts[0]
+            j = min(range(len(players)), key=lambda k: (pos[k][0] - fx) ** 2 + (pos[k][1] - fy) ** 2)
+            if (pos[j][0] - fx) ** 2 + (pos[j][1] - fy) ** 2 <= 16:
+                act["player"] = j
+                act["origin"] = [px(players[j]["at"][0]), px(players[j]["at"][1])]
+                act["start"] = [px(pos[j][0]), px(pos[j][1])]
+                pos[j] = list(pts[-1])
+        cur.append(act)
+    if cur:
+        steps.append(cur)
+    return steps
+
+
+HTML_JS = r"""
+(function () {
+  var svg = document.querySelector('#board svg');
+  var DATA = JSON.parse(document.getElementById('board-data').textContent);
+  svg.style.touchAction = 'none';
+  function pt(e) {
+    var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  var players = Array.prototype.slice.call(svg.querySelectorAll('.pl'));
+  players.forEach(function (g) {
+    g.dx = 0; g.dy = 0; g.style.cursor = 'grab';
+    g.addEventListener('pointerdown', function (e) {
+      var p = pt(e); g.sx = p.x - g.dx; g.sy = p.y - g.dy; g.drag = true;
+      g.setPointerCapture(e.pointerId); g.style.cursor = 'grabbing'; e.preventDefault();
+    });
+    g.addEventListener('pointermove', function (e) {
+      if (!g.drag) return;
+      var p = pt(e); g.dx = p.x - g.sx; g.dy = p.y - g.sy;
+      g.setAttribute('transform', 'translate(' + g.dx + ',' + g.dy + ')');
+    });
+    function stop() { g.drag = false; g.style.cursor = 'grab'; }
+    g.addEventListener('pointerup', stop); g.addEventListener('pointercancel', stop);
+  });
+  var arrows = Array.prototype.slice.call(svg.querySelectorAll('#arrows .arrow'));
+  var balls = svg.querySelector('#balls');
+  var ns = 'http://www.w3.org/2000/svg';
+  var mball = document.createElementNS(ns, 'circle');
+  mball.setAttribute('r', '7'); mball.setAttribute('fill', '#ffffff');
+  mball.setAttribute('stroke', '#1b1b1b'); mball.setAttribute('stroke-width', '1.5');
+  mball.style.display = 'none'; svg.appendChild(mball);
+  function at(pts, t) {
+    if (pts.length === 3) {
+      var u = 1 - t;
+      return [u*u*pts[0][0] + 2*u*t*pts[1][0] + t*t*pts[2][0],
+              u*u*pts[0][1] + 2*u*t*pts[1][1] + t*t*pts[2][1]];
+    }
+    var n = pts.length - 1, k = Math.min(Math.floor(t * n), n - 1), f = t * n - k;
+    return [pts[k][0] + (pts[k+1][0] - pts[k][0]) * f, pts[k][1] + (pts[k+1][1] - pts[k][1]) * f];
+  }
+  var playing = false, timers = [];
+  function placePlayer(g, act, q) {
+    // move the dot so that its centre follows the run: start offset + path progress
+    var dx = act.start[0] - act.origin[0] + (q[0] - act.pts[0][0]);
+    var dy = act.start[1] - act.origin[1] + (q[1] - act.pts[0][1]);
+    g.setAttribute('transform', 'translate(' + dx + ',' + dy + ')');
+  }
+  function play() {
+    if (playing || !DATA.steps.length) return;
+    reset(); playing = true;
+    var hasBall = DATA.steps.some(function (st) { return st.some(function (a) { return a.type !== 'run'; }); });
+    if (hasBall) { balls.style.display = 'none'; }
+    arrows.forEach(function (a) { a.style.opacity = '0.15'; });
+    var i = 0, t0 = null, DUR = 1200, PAUSE = 300;
+    function frame(ts) {
+      var step = DATA.steps[i];
+      if (t0 === null) {
+        t0 = ts;
+        step.forEach(function (act) { if (arrows[act.index]) arrows[act.index].style.opacity = '1'; });
+      }
+      var t = Math.min((ts - t0) / DUR, 1);
+      step.forEach(function (act) {
+        var q = at(act.pts, t);
+        if (act.type === 'pass' || act.type === 'shot' || act.type === 'dribble') {
+          mball.style.display = '';
+          var off = act.type === 'dribble' ? 9 : 0;
+          mball.setAttribute('cx', q[0] + off); mball.setAttribute('cy', q[1] - off);
+        }
+        if (act.player >= 0 && players[act.player]) placePlayer(players[act.player], act, q);
+      });
+      if (t < 1) { requestAnimationFrame(frame); return; }
+      i += 1;
+      if (i < DATA.steps.length) {
+        t0 = null;
+        timers.push(setTimeout(function () { requestAnimationFrame(frame); }, PAUSE));
+        return;
+      }
+      timers.push(setTimeout(function () { playing = false; reset(); }, 1800));
+    }
+    requestAnimationFrame(frame);
+  }
+  function reset() {
+    if (playing) return;
+    timers.forEach(clearTimeout); timers = [];
+    players.forEach(function (g) { g.dx = 0; g.dy = 0; g.removeAttribute('transform'); });
+    mball.style.display = 'none'; balls.style.display = '';
+    arrows.forEach(function (a) { a.style.opacity = ''; });
+  }
+  var arrowsOn = true;
+  function toggleArrows() {
+    arrowsOn = !arrowsOn; svg.querySelector('#arrows').style.display = arrowsOn ? '' : 'none';
+  }
+  function source() {
+    var clone = svg.cloneNode(true);
+    clone.querySelectorAll('.pl').forEach(function (g) { g.removeAttribute('style'); });
+    return new XMLSerializer().serializeToString(clone);
+  }
+  function download(href, name) {
+    var a = document.createElement('a'); a.href = href; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function saveSvg() {
+    download('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source()), DATA.name + '.svg');
+  }
+  function savePng() {
+    var img = new Image(), w = svg.width.baseVal.value, h = svg.height.baseVal.value;
+    img.onload = function () {
+      var c = document.createElement('canvas'); c.width = w * 2; c.height = h * 2;
+      var ctx = c.getContext('2d'); ctx.scale(2, 2); ctx.drawImage(img, 0, 0, w, h);
+      download(c.toDataURL('image/png'), DATA.name + '.png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source());
+  }
+  document.getElementById('b-play').onclick = play;
+  document.getElementById('b-reset').onclick = reset;
+  document.getElementById('b-arrows').onclick = toggleArrows;
+  document.getElementById('b-png').onclick = savePng;
+  document.getElementById('b-svg').onclick = saveSvg;
+})();
+"""
+
+
+def render_html(spec, svg, name):
+    lang = spec.get("lang") or ("it" if spec.get("credit", "").startswith("Metodologia") else "en")
+    ui = UI.get(lang, UI["en"])
+    data = json.dumps({"steps": build_steps(apply_kind(spec)), "name": name}).replace("</", "<\\/")
+    svg_inline = svg.strip()
+    btn = ('<button id="b-play">{play}</button><button id="b-reset">{reset}</button>'
+           '<button id="b-arrows">{arrows}</button><button id="b-png">{png}</button>'
+           '<button id="b-svg">{svg}</button>').format(**{k: escape(v) for k, v in ui.items()})
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(spec.get("title", "Lavagna tattica"))}</title>
+<style>
+  body {{ margin: 0; background: #0d2a1a; color: #e8f3ec; font-family: Helvetica, Arial, sans-serif; }}
+  .bar {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; }}
+  button {{ background: #1f5fbf; color: #fff; border: 0; border-radius: 6px; padding: 8px 12px;
+           font-size: 14px; cursor: pointer; }}
+  button:hover {{ background: #2a72e0; }}
+  .hint {{ font-size: 13px; opacity: .8; padding: 0 12px 8px; }}
+  #board {{ padding: 0 12px 12px; }}
+  #board svg {{ width: 100%; max-width: 1200px; height: auto; display: block; user-select: none; }}
+</style>
+</head>
+<body>
+<div class="bar">{btn}</div>
+<div class="hint">{escape(ui["hint"])}</div>
+<div id="board">
+{svg_inline}
+</div>
+<script type="application/json" id="board-data">{data}</script>
+<script>{HTML_JS}</script>
+</body>
+</html>
+"""
+
+
+DOT_R = 1.45        # player radius in metres (as drawn)
+NUM_R = 0.9         # radius of an arrow's number badge in metres
+CHAR_M = 0.85       # approximate width of one label character in metres
+
+
+def view_metres(spec):
+    v = spec.get("view", "full")
+    if isinstance(v, list):
+        return tuple(float(c) for c in v)
+    if v == "half-right":
+        return (L / 2 - 4, 0.0, L, W)
+    if v == "half-left":
+        return (0.0, 0.0, L / 2 + 4, W)
+    return (0.0, 0.0, L, W)
+
+
+def check_board(spec):
+    """Geometric checks for agents that cannot look at the result.
+
+    Returns a list of warnings (strings). Works on the spec as drawn
+    (after apply_kind). Positions are the starting positions."""
+    warn = []
+    players = spec.get("players", [])
+    arrows = spec.get("arrows", [])
+    x0, y0, x1, y1 = view_metres(spec)
+    m = PAD - 0.5     # a dot may stand up to ~2.5 m outside the lines
+
+    def name(k):
+        p = players[k]
+        lab = f' "{p["label"]}"' if p.get("label") else ""
+        return f'player {k+1} ({p.get("team", "A")}{lab}) at {p["at"]}'
+
+    def d2(a, b):
+        return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+
+    # 1. inside the board
+    for k, p in enumerate(players):
+        x, y = p["at"]
+        if not (x0 - m <= x <= x1 + m and y0 - m <= y <= y1 + m):
+            warn.append(f"{name(k)} is outside the board view {list(view_metres(spec))}")
+    # 2. dots too close
+    for a in range(len(players)):
+        for b in range(a + 1, len(players)):
+            if d2(players[a]["at"], players[b]["at"]) < 3.0 ** 2:
+                warn.append(f"{name(a)} and {name(b)} are less than 3 m apart (dots overlap)")
+    # 3. arrow numbers covered, arrowheads hidden, runs without a dot
+    for i, a in enumerate(arrows):
+        pts = arrow_points(a)
+        if a.get("label") not in (None, ""):
+            mx = sum(q[0] for q in pts) / len(pts)
+            my = sum(q[1] for q in pts) / len(pts)
+            for k, p in enumerate(players):
+                if d2(p["at"], (mx, my)) < (DOT_R + NUM_R) ** 2:
+                    warn.append(f'number "{a["label"]}" of arrow {i+1} is covered by {name(k)}: '
+                                "move the dot or bend the arrow with via")
+        for k, p in enumerate(players):
+            if d2(p["at"], pts[-1]) < (DOT_R - 0.1) ** 2:
+                warn.append(f"arrow {i+1} ends under {name(k)}: end it about 1.5 m short so "
+                            "the arrowhead stays visible")
+    for st in build_steps(spec):
+        for act in st:
+            if act["type"] in ("run", "dribble") and act["player"] < 0:
+                a = arrows[act["index"]]
+                warn.append(f'{act["type"]} arrow {act["index"]+1} from {a["from"]} has no dot '
+                            "within 4 m of its start: it will not move anyone in the animation")
+    # 4. labels of areas and lines covered by dots
+    boxes = []
+    for a in spec.get("areas", []):
+        if a.get("label"):
+            ax, ay = min(a["rect"][0], a["rect"][2]), min(a["rect"][1], a["rect"][3])
+            boxes.append((f'area label "{a["label"]}"', ax + 0.6, ay + 0.3,
+                          ax + 0.6 + CHAR_M * len(a["label"]), ay + 2.1))
+    for ln in spec.get("lines", []):
+        if ln.get("label"):
+            (lx, ly), (_, ly1) = ln["from"], ln["to"]
+            w = CHAR_M * len(ln["label"])
+            top = ly + 0.3 if ly1 >= ly else ly - 2.3
+            if px(lx) + 6 + 8.5 * len(ln["label"]) > VIEW[0] + VIEW[2] - 8:
+                boxes.append((f'line label "{ln["label"]}"', lx - 0.6 - w, top, lx - 0.6, top + 1.8))
+            else:
+                boxes.append((f'line label "{ln["label"]}"', lx + 0.6, top, lx + 0.6 + w, top + 1.8))
+    for what, bx0, by0, bx1, by1 in boxes:
+        for k, p in enumerate(players):
+            x, y = p["at"]
+            nx, ny = min(max(x, bx0), bx1), min(max(y, by0), by1)
+            if (x - nx) ** 2 + (y - ny) ** 2 < DOT_R ** 2:
+                warn.append(f"{what} is covered by {name(k)}")
+    # 5. numbers of the card
+    exp = spec.get("expect")
+    if isinstance(exp, dict):
+        for team, n in exp.items():
+            got = sum(1 for p in players if p.get("team", "A") == team)
+            if got != n:
+                warn.append(f'team {team}: the card says {n}, the board has {got} dots')
+    return warn
+
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    if not args:
+        print(__doc__)
+        sys.exit(1)
+    src = args[0]
+    dst = args[1] if len(args) > 1 else src.rsplit(".", 1)[0] + ".svg"
+    try:
+        with open(src, encoding="utf-8") as f:
+            spec = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        sys.exit(f"lavagna.py: cannot read {src}: {e}")
+    boards = spec if isinstance(spec, list) else [spec]
+    total = 0
+    for i, b in enumerate(boards):
+        out = dst if len(boards) == 1 else dst.rsplit(".", 1)[0] + f"-{i+1}.svg"
+        try:
+            svg = render(b)                 # also sets pitch size and view
+            warnings = check_board(apply_kind(b))
+        except (KeyError, TypeError, ValueError, IndexError) as e:
+            sys.exit(f"lavagna.py: board {i+1} is not valid ({e!r}); "
+                     "see references/lavagna-tattica.md for the format")
+        for w in warnings:
+            print(f"WARNING board {i+1}: {w}", file=sys.stderr)
+        total += len(warnings)
+        if "--check" in flags:
+            continue
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(svg)
+        print(out)
+        html_out = out.rsplit(".", 1)[0] + ".html"
+        name = html_out.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        with open(html_out, "w", encoding="utf-8") as f:
+            f.write(render_html(b, svg, name))
+        print(html_out)
+    print(f"checks: {total} warning(s)" if total else "checks: OK, no warnings")
+    if total and "--strict" in flags:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

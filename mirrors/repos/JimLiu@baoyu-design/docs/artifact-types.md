@@ -19,7 +19,7 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 | `data` | [Data](types/data.md) | Live dashboards, KPI scorecards, embeddable interactive charts, recurring reports and scroll stories | Live doc store (`db/dash/meta.json`) | CSV, TSV, JSON, text, Excel (converted), live MCP connectors | PDF, HTML, JSON (+ `.zip` archive) | Yes |
 | `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive) | No |
 | `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
-| `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link | — (publishes to a Node or Cloudflare site) | No |
+| `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists; a web page translated, rebuilt or copied from its URL | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link; a web page mirrored from its URL on this computer (`capture`) | — (publishes to a Node or Cloudflare site) | No |
 
 On a Design page with many artboards, click a preview to load that artboard first.
 Turn on **Canvas FPS** in the zoom menu to check canvas redraws and the longest frame gap while panning or zooming.
@@ -27,6 +27,8 @@ Turn on **Canvas FPS** in the zoom menu to check canvas redraws and the longest 
 In Design, use the floating toolbar to format text and **Properties → Tweaks** to preview effects on a selected element. You can zoom and pan while a prototype runs. In a [multi-screen prototype](types/design.md#multi-screen-prototypes), edit screens separately and play the whole flow from Main. Design also supports area comments that follow the reviewed part of a layout and tell your agent which elements were inside.
 
 In Design, Whiteboard, Slides, Sheets and Docs, pinching over the toolbar zooms the content by default, even in comment mode. The tools stay the same size.
+Motion can also play a set of timed title cards or trace a route on a turning globe. When enabled, microphone cleanup works locally on new recordings.
+
 In Motion, pinch over the timeline or the versions grid to zoom that view. The title bar in these editors ignores pinches.
 
 In Motion, use the scene cards below the picture to find a shot: press or drag on them to move the playhead. Dragging also selects a stretch to comment on or loop. Open comments stand over them as pins. The editing tools sit below the timeline.
@@ -71,7 +73,7 @@ Both users and agents can use these rules to pick the right type quickly:
 - **Design vs. Whiteboard**: Choose **`design`** when visual craft, pixel-accurate UI layout, typography, clickable prototypes, or print/export fidelity matters; choose **`whiteboard`** for spatial brainstorming, stickies, flowcharts, architecture sketches, and freeform team collaboration.
 - **Data vs. Sheets**: Choose **`data`** for executive dashboards, custom d3 charts, narrative scroll stories, or live queries against MCP data connectors; choose **`sheets`** when people need a grid of cells, spreadsheet formulas, tables with filters, dropdowns, or an Excel (`.xlsx`) workbook.
 - **Motion vs. Slides**: Choose **`motion`** when time, motion choreography, music/voiceover, and exporting an MP4 or GIF is the point; choose **`slides`** when a human speaker drives the pacing slide by slide.
-- **Page last**: Choose **`page`** only when none of the above fits: a small interactive thing (a tool, a calculator, a mini game, an explainer page) the agent writes as one HTML page, with the runtime capabilities it declares.
+- **Page last**: Choose **`page`** only when none of the above fits: a small interactive thing (a tool, a calculator, a mini game, an explainer page) the agent writes as one HTML page, with the runtime capabilities it declares. A web page you give by URL to translate, rebuild or copy is a `page` too: the agent carries over its own pictures, SVGs, fonts, stylesheets and scripts rather than redrawing them.
 - **Design System first**: If you have brand guidelines, a product codebase, or recurring visual deliverables, build a **`design-system`** first—then **`design`**, **`slides`**, **`data`**, and **`motion`** can install and reuse its exact colors, typography, fonts, and components.
 
 > **For agents:** If the user does not specify a type word after `/open-artifacts`, call `Artifact {action: "quickstart", intent: "<what they asked for>"}`. The daemon recommends the best installed type and returns `related` artifacts (such as existing `design-system` folders) you can reuse.
@@ -94,6 +96,8 @@ Open Artifacts uses three storage styles, plus the free page—knowing which sty
 4. **A free page (`page`)**
    - The folder itself: `<root>/index.html` is the page, written whole by the agent, with files beside it. It has no editor of its own; it keeps data through the runtime capabilities it declares (`db/`, `_blobs/`, `comments.json`).
    - Agents write `index.html` with their file tools (or `Artifact {action: "publish", url, files}`) and declare capabilities with `publish`'s `capabilities` argument.
+   - Declare `comments` to let people place a comment by clicking or pressing Tab and Enter. A page that draws its
+     own content can place pins for [threads and drafts](types/page.md#where-a-comment-is).
    - Give text fields stable `id`s so a [live update](types/page.md#key-features) can keep the draft and selection in the focused field.
 
 All types share `<root>/_blobs/` (content-addressed uploads via `upload`), `<root>/comments.json`, and `<root>/history/`.
@@ -175,4 +179,4 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 - [Data](types/data.md) — Trace metrics, link to charts, ask about cells, follow collaborators and remix reports
 - [Docs](types/docs.md) — Living documents with a tab and heading outline, a floating formatting toolbar, tables with draggable rows and columns, smart chips, tracked suggestions, charts, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
 - [Motion](types/motion.md) — Animate controls with keyframes, edit and narrate scenes, group alternate cuts and export a scene or a whole film.
-- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools)
+- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools); on this computer it can also show another artifact, or one part of it, live in one of its elements

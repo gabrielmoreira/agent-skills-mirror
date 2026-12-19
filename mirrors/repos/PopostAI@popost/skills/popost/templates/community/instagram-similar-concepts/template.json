@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-similar-concepts",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "相似概念对照指南",
+      "summary": "将两个容易混淆的概念放在同样情境下逐项比较，让差别落到可观察表现。",
+      "useWhen": "比较维度固定；不把任何两种商品并排就算作本模板。",
+      "instructions": "两个概念、可靠定义、同一维度的例子或图像",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Similar Concepts Compared",
+      "summary": "Create an Instagram reference carousel using the similar concepts compared structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the similar concepts compared format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-01-8370c2532699.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-02-b86f0d24c912.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-03-610eae0404d8.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-04-625c35affb72.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-05-6025c127a185.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-06-93cc0a7e654f.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-07-3c6f1d19cbfc.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-08-7c74e14472e9.webp",
+    "https://static.popost.ai/templates/instagram-similar-concepts/page-09-be448362682c.webp"
+  ],
+  "match": {
+    "goals": [
+      "相似概念对照指南",
+      "Similar Concepts Compared",
+      "概念区别",
+      "相似概念",
+      "concept differences",
+      "lookalike concept comparison"
+    ],
+    "imageCues": [
+      "纯白底，封面手写主题与角色双态",
+      "内页上方一个短问题60–72px，中部同一原创角色两种与概念相符的动作／道具，下方粉／蓝色紧包概念标签48–56px，再接各自一句解释30–36px",
+      "三种比较维度必须真的改变角色状态"
+    ],
+    "exclusions": [
+      "同一行为换个情境看",
+      "Context Comparison Opinion"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/bd5e3e3b0fa7424743e802a6b33d69e473c1c26aeb3fb22430d883770a544372.webp"
+}

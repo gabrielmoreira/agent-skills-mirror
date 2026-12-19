@@ -1188,7 +1188,9 @@ was asked: `access`, `members`, `links`, `reset`, `guests`, and `via`) and `fold
 changed who may open something, after it was done: `kind`, `id`, `from`, `to`, `gains`, `loses`). A linked computer's
 folder writes `link.folders` and `link.folders.stop`, and `folder.delete` and `folder.move` with `via: 'link'`.
 
-Saving a default folder records `folder.default`. Filing a new artifact there records `folder.move` with
+Choosing a folder's design system records `folder.design_system` (`detail`: `folder`, `designSystem`, `null` when
+cleared); making a design system someone's or the site's default records `design_system.default` (`level`, `on`,
+`was`). Saving a default folder records `folder.default`. Filing a new artifact there records `folder.move` with
 `defaultFolder: true` and the source in `via`, including for a private folder. If filing changes access, the site
 calls the move guard with `via` set to `site`, `link` or `mcp`. A refusal leaves the new artifact at the top level.
 

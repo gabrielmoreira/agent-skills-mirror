@@ -1,0 +1,851 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/oversized-cursor, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (oversized-cursor.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "cursor_variant", "type": "enum", "role": "style", "label": "Cursor fill", "default": "light", "options": [ { "value": "light", "label": "Light (white body)" }, { "value": "dark", "label": "Dark (near-black body)" } ] },
+    { "id": "target_x", "type": "number", "role": "layout", "label": "Target X", "default": 55, "min": 15, "max": 85, "step": 1, "unit": "%" },
+    { "id": "target_y", "type": "number", "role": "layout", "label": "Target Y", "default": 55, "min": 15, "max": 85, "step": 1, "unit": "%" },
+    { "id": "click_label", "type": "string", "role": "content", "label": "Click label", "default": "Generate" },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional whole-stage departure. Default none: the ignited target stays until the frame cuts.", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" } ] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Oversized Cursor, Demo</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #111318;
+        font-family: Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .demo-frame {
+        position: absolute;
+        left: 280px;
+        top: 150px;
+        width: 1360px;
+        height: 780px;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.06),
+          0 2px 6px rgba(0, 0, 0, 0.3),
+          0 30px 80px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        color: #1c1c1e;
+      }
+      .app-titlebar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        height: 52px;
+        padding: 0 20px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        background: #f6f6f7;
+      }
+      .app-titlebar i {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #ff5f57;
+      }
+      .app-titlebar i:nth-child(2) {
+        background: #febc2e;
+      }
+      .app-titlebar i:nth-child(3) {
+        background: #28c840;
+      }
+      .app-titlebar span {
+        flex: 1;
+        margin-right: 57px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: #6e6e73;
+      }
+      .app-body {
+        display: flex;
+        height: 728px;
+      }
+      .app-side {
+        width: 300px;
+        padding: 22px 14px;
+        border-right: 1px solid rgba(0, 0, 0, 0.08);
+        background: #fafafa;
+      }
+      .app-side h4 {
+        margin: 0 10px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #8e8e93;
+      }
+      .app-post {
+        padding: 12px 12px;
+        border-radius: 9px;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      .app-post small {
+        display: block;
+        margin-top: 3px;
+        font-size: 14px;
+        font-weight: 400;
+        color: #8e8e93;
+      }
+      .app-post.is-open {
+        background: rgba(10, 132, 255, 0.1);
+      }
+      .app-main {
+        position: relative;
+        flex: 1;
+      }
+      .app-toolbar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 72px;
+        padding: 0 36px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        font-size: 16px;
+        color: #8e8e93;
+      }
+      .app-toolbar b {
+        margin-left: 8px;
+        font-weight: 500;
+        color: #1c1c1e;
+      }
+      /* Ends left of the Comments toggle, which the cursor mount draws. */
+      .app-actions {
+        position: absolute;
+        right: 220px;
+        top: 50%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transform: translateY(-50%);
+      }
+      .app-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 17px;
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        background: #f2f2f3;
+        color: #6e6e73;
+      }
+      .app-chip::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #aeaeb2;
+      }
+      .app-ghost {
+        height: 42px;
+        padding: 0 18px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 40px;
+        color: #1c1c1e;
+      }
+      .app-doc {
+        max-width: 680px;
+        margin: 52px 0 0 84px;
+      }
+      .app-doc h1 {
+        margin: 0;
+        font-size: 44px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+      .app-meta {
+        margin: 14px 0 30px;
+        font-size: 16px;
+        color: #8e8e93;
+      }
+      .app-doc p {
+        margin: 0 0 20px;
+        font-size: 20px;
+        line-height: 1.6;
+        color: #3a3a3c;
+      }
+      .app-doc mark {
+        border-radius: 3px;
+        background: rgba(255, 204, 0, 0);
+        color: inherit;
+      }
+      .app-comment {
+        position: absolute;
+        left: 785px;
+        top: 372px;
+        width: 236px;
+        padding: 14px 16px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.06),
+          0 8px 24px rgba(0, 0, 0, 0.08);
+        font-size: 16px;
+        line-height: 1.45;
+        color: #3a3a3c;
+        opacity: 0;
+      }
+      .app-comment b {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1c1c1e;
+      }
+      .app-comment b i {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #ff9f0a;
+        font-size: 11px;
+        font-style: normal;
+        line-height: 24px;
+        text-align: center;
+        color: #ffffff;
+      }
+      .app-comment small {
+        font-size: 14px;
+        font-weight: 400;
+        color: #8e8e93;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "The look-here pointer for a video: the macOS arrow at 3.5x its normal size lands its tip on one control, clicks it on, settles just below it so the result stays in view, then exits off-screen",
+ "class": "cursor",
+ "tags": [
+  "cursor",
+  "motion-primitive",
+  "actor",
+  "pointer",
+  "interaction"
+ ],
+ "seconds": 2.6,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "cursor_variant",
+   "type": "choice",
+   "default": "light",
+   "options": [
+    "light",
+    "dark"
+   ],
+   "what": "Cursor fill"
+  },
+  {
+   "name": "target_x",
+   "type": "number",
+   "default": 55,
+   "min": 15,
+   "max": 85,
+   "unit": "%",
+   "what": "Target X"
+  },
+  {
+   "name": "target_y",
+   "type": "number",
+   "default": 55,
+   "min": 15,
+   "max": 85,
+   "unit": "%",
+   "what": "Target Y"
+  },
+  {
+   "name": "click_label",
+   "type": "text",
+   "default": "Generate",
+   "maxLength": 200,
+   "what": "Click label"
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional whole-stage departure. Default none: the ignited target stays until the frame cuts."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"cursor_variant":"light","target_x":79,"target_y":22,"click_label":"Comments","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"whoosh","gain":0.5},{"at":1.02,"cue":"whoosh","gain":0.5},{"at":2.2,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="oversized-cursor-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="2.6"
+    >
+      <div
+        id="demo-frame"
+        class="demo-frame clip"
+        data-start="0"
+        data-duration="2.6"
+        data-track-index="0"
+      >
+        <div class="app-titlebar"><i></i><i></i><i></i><span>Field Notes</span></div>
+        <div class="app-body">
+          <aside class="app-side">
+            <h4>Posts</h4>
+            <div class="app-post is-open">
+              Offline mode, one year in<small>Draft · edited 2 min ago</small>
+            </div>
+            <div class="app-post">Why we rewrote sync<small>Published Aug 14</small></div>
+            <div class="app-post">Designing the new inbox<small>Published Jul 30</small></div>
+            <div class="app-post">What broke in the 4.2 release<small>Published Jul 2</small></div>
+            <div class="app-post">
+              Hiring our first support engineer<small>Published Jun 11</small>
+            </div>
+          </aside>
+          <main class="app-main">
+            <div class="app-toolbar">
+              Posts /<b>Offline mode, one year in</b>
+              <div class="app-actions">
+                <span class="app-chip">Draft</span>
+                <span class="app-ghost">Preview</span>
+              </div>
+            </div>
+            <article class="app-doc">
+              <h1>Offline mode, one year in</h1>
+              <div class="app-meta">Priya Raman · 6 min read</div>
+              <p>
+                A year ago we shipped offline mode to every workspace. Since then, 38% of edits have
+                happened on a plane, a train, or a flaky café connection.
+              </p>
+              <p>
+                Most of that traffic lands in the first ten minutes after a device reconnects, so
+                this post walks through how
+                <mark id="comment-mark">the sync queue drains</mark> without locking the editor.
+              </p>
+            </article>
+            <div class="app-comment" id="comment">
+              <b><i>SK</i>Sam Kim <small>2h</small></b>
+              Could this be a diagram? The drain order is the whole point.
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <div
+        class="clip"
+        id="oversized-cursor"
+        data-composition-id="oversized-cursor"
+       
+        data-variable-values='{"cursor_variant":"light","target_x":79,"target_y":22,"click_label":"Comments"}'
+        data-start="0"
+        data-duration="2.6"
+        data-track-index="1"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; width: 1920px; height: 1080px"
+       data-popost-variables="--cursor-variant: light; --target-x: 79; --target-y: 22; --click-label: Comments; --exit: none;" data-popost-host>
+      <style>
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+        }
+
+        /* Root is styled by #root--m1, never a class: the compositor scopes CSS to
+           [data-composition-id="oversized-cursor"] as a descendant selector, so a
+           rule keyed on the root's own class would never match the root itself.
+
+           Elastic and position-blind: fills whatever box the host slot gives it
+           (inset:0), owns its own stacking + container-query context, no
+           position:fixed anywhere in this file. */
+        #root--m1 {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          isolation: isolate;
+          container-type: size;
+          container-name: oc-stage;
+          font-family: var(--font-body, Inter, system-ui, sans-serif);
+        }
+
+        .oc-stage {
+          position: absolute;
+          inset: 0;
+          /* Transparent by design: this actor overlays whatever scene it is
+             dropped into. demo.html supplies its own backdrop around it. */
+        }
+
+        /* EDIT ZONE: target look. Safe to retheme via tokens; keep it a simple,
+           legible UI surface so the click reaction reads clearly. */
+        .oc-target {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          padding: var(--space-2, 0.6cqw) var(--space-3, 1cqw);
+          border-radius: var(--radius, 0.55cqw);
+          border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+          background: color-mix(
+            in srgb,
+            var(--surface, #f8fafc) calc((1 - var(--oc-ignite, 0)) * 100%),
+            var(--brand, #0a84ff) calc(var(--oc-ignite, 0) * 100%)
+          );
+          box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.08),
+            0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.08);
+          --oc-ignite: 0;
+          z-index: 10;
+        }
+
+        /* The check's slot is always laid out; idle, the row shifts left by half of it
+           so the label sits centred, and the check slides in without a layout change. */
+        .oc-target-row {
+          display: flex;
+          align-items: center;
+          gap: 0.45cqw;
+          transform: translateX(calc((var(--oc-ignite, 0) - 1) * 0.725cqw));
+        }
+
+        .oc-target-check {
+          width: 1cqw;
+          height: 1cqw;
+          min-width: 14px;
+          min-height: 14px;
+          flex: none;
+          fill: none;
+          stroke: var(--fg, #ffffff);
+          stroke-width: 2.4;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          opacity: clamp(0, var(--oc-ignite, 0), 1);
+          transform: scale(calc(0.5 + var(--oc-ignite, 0) * 0.5));
+        }
+
+        .oc-target-label {
+          font-size: clamp(12px, 1cqw, 20px);
+          font-weight: 600;
+          line-height: 1;
+          white-space: nowrap;
+          color: color-mix(
+            in srgb,
+            var(--fg, #0f172a) calc((1 - var(--oc-ignite, 0)) * 100%),
+            var(--fg, #ffffff) calc(var(--oc-ignite, 0) * 100%)
+          );
+        }
+
+        /* 224px at 1920 wide: the family's 64u arrow at 3.5x, shadow scaled with it. */
+        .oc-cursor {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 11.67cqw;
+          height: 11.67cqw;
+          pointer-events: none;
+          will-change: transform;
+          filter: drop-shadow(0 0.52cqw 0.73cqw rgba(0, 0, 0, 0.3));
+          z-index: 20;
+        }
+
+        .oc-cursor-svg {
+          display: block;
+          width: 100%;
+          height: 100%;
+          stroke-linejoin: round;
+          stroke-linecap: round;
+        }
+
+        /* EDIT ZONE: the two house-convention fill pairings. Pick per scene
+           contrast, keep it constant per film. */
+        .oc-cursor[data-variant="light"] .oc-cursor-svg {
+          fill: #ffffff;
+          stroke: #141414;
+          stroke-width: 1.4;
+        }
+        .oc-cursor[data-variant="dark"] .oc-cursor-svg {
+          fill: #1c1c1c;
+          stroke: #ffffff;
+          stroke-width: 1.4;
+        }
+      </style>
+
+      <div id="root--m1" data-composition-id="oversized-cursor" data-duration="2.6" style="width: 100%; height: 100%;">
+        <div class="oc-stage">
+          <div class="oc-target" id="oc-target">
+            <div class="oc-target-row">
+              <svg class="oc-target-check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="oc-target-label" id="oc-target-label"></span>
+            </div>
+          </div>
+          <div class="oc-cursor" id="oc-cursor" data-variant="light" aria-hidden="true">
+            <svg class="oc-cursor-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <script>window.__popostMount(document.currentScript);(function () {
+        (function () {
+          "use strict";
+
+          // NOTE: once mounted, document.documentElement is the HOST page's
+          // root element, not this file's own (the mount contract discards
+          // this file's head and html elements after the loader reads declared
+          // variables/duration once, before cloning). html.getAttribute(...)
+          // below therefore resolves to null under mount, and every read
+          // falls through to its inline default (55 / 55 / "Generate" /
+          // "light"), which match this file's own declared defaults above.
+          var html = document.documentElement;
+          var root = document.getElementById("root--m1");
+          var cursor = document.getElementById("oc-cursor");
+          var target = document.getElementById("oc-target");
+          var targetLabel = document.getElementById("oc-target-label");
+
+          // Declared defaults, then the render/preview engine's override object.
+          var DEFAULTS = {};
+          try {
+            JSON.parse(html.getAttribute("data-composition-variables") || "[]").forEach(
+              function (variable) {
+                DEFAULTS[variable.id] = variable.default;
+              },
+            );
+          } catch (error) {
+            /* malformed declaration falls back to hardcoded defaults below */
+          }
+          // Under mount, the runtime resolves this file's own declared
+          // variables merged with the host clip's per-instance
+          // data-variable-values through a scoped window.__hyperframes,
+          // shadowed in just for this file's script. window.__hfVariables
+          // stays in the merge too, as a raw fallback for the (non-mount)
+          // case where this file is driven by an older render/preview path.
+          var scopedVariables = {};
+          try {
+            if (window.__hyperframes && typeof window.__hyperframes.getVariables === "function") {
+              scopedVariables = window.__hyperframes.getVariables() || {};
+            }
+          } catch (error) {
+            /* no scoped variables API in this context, fall through */
+          }
+          var vars = Object.assign({}, DEFAULTS, window.__hfVariables || {}, scopedVariables);
+
+          function clampPercent(value, fallback) {
+            var n = Number(value);
+            if (!isFinite(n)) n = fallback;
+            return Math.max(0, Math.min(100, n));
+          }
+
+          // Hardcoded per the mount contract: deriving the id from the document
+          // returns null once the compositor rewrites the wrapper's attributes,
+          // which registers the timeline under "null" and breaks seek binding.
+          var compositionId = "oversized-cursor";
+          var duration = Math.max(
+            0.001,
+            parseFloat(
+              root.dataset.duration || html.getAttribute("data-composition-duration") || "2.6",
+            ),
+          );
+          var variant = vars.cursor_variant === "dark" ? "dark" : "light";
+          var targetX = clampPercent(vars.target_x, 55);
+          var targetY = clampPercent(vars.target_y, 55);
+          var clickLabel = String(vars.click_label || "Generate");
+          var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+          var stage = root.querySelector(".oc-stage");
+
+          cursor.setAttribute("data-variant", variant);
+          targetLabel.textContent = clickLabel;
+          target.style.left = targetX + "%";
+          target.style.top = targetY + "%";
+
+          // Motion runs on transforms only (x/y px), never left/top: layout
+          // props snap to integer device pixels under the seek-by-frame
+          // capture engine and stutter on slow/eased motion. Stage size is
+          // read once, synchronously, at load (deterministic: fixed viewport
+          // per render, no resize mid-render) to convert the percent-based
+          // target/off-screen positions (percent of the HOST box, not a fixed
+          // 1920 stage) into the px x/y GSAP needs.
+          var stageW = root.clientWidth || 1920;
+          var stageH = root.clientHeight || 1080;
+          function xAt(percent) {
+            return (percent / 100) * stageW;
+          }
+          function yAt(percent) {
+            return (percent / 100) * stageH;
+          }
+
+          // Tip-targeting: the family arrow's tip sits at (5/24, 3/24) of its box.
+          // Anchoring the box by that offset makes every x/y below place the TIP.
+          gsap.set(cursor, { xPercent: -20.83, yPercent: -12.5 });
+          gsap.set(target, { xPercent: -50, yPercent: -50, scale: 1 });
+
+          // entry and exit keep fixed durations; both shrink proportionally only
+          // when the composition is too short to fit them.
+          var IN_BASE = 1.02; // 0.5s glide + 0.2s aim + 0.1s press + 0.22s release
+          var OUT_BASE = 0.4;
+          var totalBase = IN_BASE + OUT_BASE;
+          var IN = IN_BASE;
+          var OUT = OUT_BASE;
+          if (duration < totalBase) {
+            var shrink = duration / totalBase;
+            IN = IN_BASE * shrink;
+            OUT = OUT_BASE * shrink;
+          }
+          var HOLD = Math.max(0, duration - (IN + OUT));
+          var OUT_AT = IN + HOLD;
+          var shrinkFactor = IN / IN_BASE;
+
+          var glideDur = 0.5 * shrinkFactor;
+          var clickInDur = 0.1 * shrinkFactor;
+          var clickOutDur = 0.22 * shrinkFactor;
+          // the click lands at a fixed offset into the entry, never in the stretchable hold.
+          var CLICK_AT = (0.5 + 0.2) * shrinkFactor;
+          var TIP_ORIGIN = "20.83% 12.5%";
+
+          var offX = xAt(48);
+          var offY = yAt(116); // resting pose IS off-screen, below the stage
+
+          var tl = gsap.timeline({ paused: true });
+
+          // ---- IN: off-screen entry, one continuous vector, aim, then the tap ----
+          tl.set(cursor, { scale: 1 });
+          tl.set(target, { "--oc-ignite": 0 });
+          tl.fromTo(
+            cursor,
+            { x: offX, y: offY },
+            { x: xAt(targetX), y: yAt(targetY), duration: glideDur, ease: "power3.out" },
+            0,
+          );
+          tl.to(
+            cursor,
+            { scale: 0.9, duration: clickInDur, ease: "power2.in", transformOrigin: TIP_ORIGIN },
+            CLICK_AT,
+          );
+          tl.to(
+            cursor,
+            { scale: 1, duration: clickOutDur, ease: "power2.out", transformOrigin: TIP_ORIGIN },
+            CLICK_AT + clickInDur,
+          );
+
+          // ---- the click switches the target on, same frame as the release ----
+          tl.to(target, { scale: 0.96, duration: clickInDur, ease: "power2.in" }, CLICK_AT);
+          tl.to(
+            target,
+            { scale: 1, duration: clickOutDur, ease: "power2.out" },
+            CLICK_AT + clickInDur,
+          );
+          tl.to(
+            target,
+            { "--oc-ignite": 1, duration: 0.3, ease: "power2.out" },
+            CLICK_AT + clickInDur,
+          );
+
+          // ---- HOLD (elastic): settle just below the target, still pointing at it ----
+          var driftDur = Math.min(0.4, HOLD);
+          if (driftDur > 0.05) {
+            var cq = stageW / 100;
+            tl.to(
+              cursor,
+              {
+                x: xAt(targetX) + 2.5 * cq,
+                y: yAt(targetY) + 2.1 * cq,
+                duration: driftDur,
+                ease: "power2.inOut",
+              },
+              IN,
+            );
+          }
+
+          // ---- OUT: leave the frame, physically, never a fade-in-place ----
+          tl.to(cursor, { y: yAt(120), duration: OUT, ease: "power2.in" }, OUT_AT);
+
+          // Optional whole-stage departure on top of the cursor's own exit;
+          // exit none leaves the ignited target until the frame cuts.
+          if (exit === "fade") {
+            tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_AT);
+          } else if (exit === "up") {
+            tl.to(stage, { opacity: 0, y: "-4cqh", duration: OUT, ease: "power2.in" }, OUT_AT);
+          }
+
+          tl.seek(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines[compositionId] = tl;
+        })();
+      })();</script>
+    </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      // 0.8s is when the component's click releases: the click moment plus the press.
+      tl.to("#comment-mark", { backgroundColor: "rgba(255, 204, 0, 0.35)", duration: 0.2 }, 0.8);
+      tl.fromTo(
+        "#comment",
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" },
+        0.8,
+      );
+      window.__timelines["oversized-cursor-demo"] = tl;
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -130,6 +130,23 @@ artifacts (`LinkHello.capabilities`). It has the shape of `SiteAccountCaps`:
 - `snapshot` and `live`: what this account has. A key that is there **replaces** the document's `snapshot` or `live`
   (in the shape above, without `protocol` and `api`); `null` means this account does not have it; a key that is left
   out leaves the document's. A value a client cannot read is the same as leaving it out.
+- `live` in `GET /api/v1/me` may also carry `protocol` and `api`, as the document's `live` does and checked by the same
+  rule (the site's own origin or a subdomain of its host, see Addresses). A site that offers live artifacts to some
+  accounts only keeps `live` out of its public document and says here where they are: while that account is signed in
+  for snapshots on a computer, the computer signs in to Link at that address and treats it as the site's. That sign-in is
+  Link's own, with its own approval, as for a document's `live.api`: the snapshot token is never sent there. It belongs
+  to the account: after the account signs out it is no longer used, and another account signing in on the same computer
+  does not get it. A document's own `live.api` wins over it. An address that fails the rule is ignored; the rest of
+  `capabilities` still counts. `accountLiveApi(capabilities, siteUrl)` in `@openartifactsai/protocol` is the check.
+- A client that reads that address says so: it sends `X-Open-Artifacts-Features: account-live` with `GET /api/v1/me`
+  (`CLIENT_FEATURES_HEADER` and `ACCOUNT_LIVE_FEATURE` in `@openartifactsai/protocol`). The value is a comma-separated
+  list of tokens; a server ignores the ones it does not know. A client that does not send it takes `live` from the
+  account's capabilities but looks for Link at the site's own address (or the document's), where nothing answers. So a
+  site that offers live artifacts to some accounts only, and keeps `live` out of its document, should put `live` (with
+  `protocol` and `api`) in an account's capabilities only when the request names `account-live`; to a request without
+  it, it answers as for an account without live artifacts, and that client offers snapshots only. The header says what
+  the client can read and nothing more: it authorizes nothing, and the site still decides from the signed-in account
+  who gets `live`.
 - `upgrade`: what the account would have after an upgrade, and the page to do it on. It names `live: true` (live
   sharing as a whole), `roles`, `access`, `people: true` (naming people), and `url`: an `https` address on the site's
   own origin. The panel marks those options "paid feature" and offers an Upgrade link, opened in the person's browser.

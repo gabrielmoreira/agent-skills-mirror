@@ -126,7 +126,7 @@ source's line ranges, its "Don't copy" what not to copy; header history (issue k
 - **Skip:** `things.md`, `base.md`, `harness.md`; Durable.
 
 ### A plugin in its own repository (outside Pi Roam's checkout, shared on npm)
-- **Docs:** `writing-plugins.md` (about 3k), then the row above for what the plugin does; core where it sends you.
+- **Docs:** `writing-plugins.md` (about 3.6k), then the row above for what the plugin does; core where it sends you.
 - **Recipes:** "I want the smallest plugin: a counter" (the starter `pi-roam plugin new` writes, renamed).
 - **Source:** `docs/recipes/rc-counter/`; `config/` (the tsconfig and Biome bases); `src/api/v1/testing-register.ts`
   (the tests' hook); `examples/hello` (the scaffold's output, `npm run examples:write`).
@@ -189,8 +189,9 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 | `sessions.md` | 12k | sessions and the transcript |
 | `page.md` | 14k | the web facet; Elanor and Max's specs ("The look") |
 | `apps.md` | 8.4k | apps, the frame, settings, switching apps |
+| `ui-extension-points.md` | 4.5k | every page-side token a plugin replaces, registry it adds to and hook it reads, by area, with recipes |
 | `recipes.md` | 44k | task-first checked code, by heading |
-| `writing-plugins.md` | 3.1k | a plugin in its own repository: make, check, test, configure, share |
+| `writing-plugins.md` | 3.6k | a plugin in its own repository: make, check, test, configure, share |
 | `target-api.md` | 209k | the decided design, by section; "(ERNDL-…, planned)" marks the unbuilt |
 | `things-decisions.md` | 97k | why the things layer is as it is, by item number |
 | `radius-sharing.md` | 6.7k | sharing a Pi through Radius: links at its Radius address, Radius accounts, the access report |
@@ -198,8 +199,8 @@ The task's path above, `process.md` "Review", the diff and its commit messages; 
 
 **Docs agents read.** A Pi's agents read the shipped docs through the docs plugin's tools as `pi:<topic>` (the list is
 `SHIPPED_DOCS` in `src/shipped-docs.ts`): `pi-roam.md`, `writing-plugins.md`, `plugins.md`, `recipes.md` (with `recipes/`), `names.md`,
-`testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, and by section `things.md`, `sessions.md`,
-`target-api.md`. They ship in Pi Roam's package and must stand alone: a link between them names another shipped doc
+`testing.md`, `data.md`, `harness.md`, `page.md`, `apps.md`, `ui-extension-points.md`, and by section `things.md`,
+`sessions.md`, `target-api.md`. They ship in Pi Roam's package and must stand alone: a link between them names another shipped doc
 (`[plugins.md](plugins.md)`, read as `pi:plugins`) or a recipe's file; a link to any other doc of this folder is its
 repository address (`https://github.com/earendil-works/pi/blob/main/apps/p4/docs/process.md`).
 `test/shipped-docs.test.ts` holds both on the packed files.

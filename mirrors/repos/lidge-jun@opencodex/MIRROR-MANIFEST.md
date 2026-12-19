@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 103 file(s) materialized.
+Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 106 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 10
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 103 |
+| Followed pats | 8 |
+| Files         | 106 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,9 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 5 followed patterns, 10
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `structure/INDEX.md`
+- `devlog/_plan/261219_rust_proxy/00_roadmap.md`
+- `native/BUILDING.md`
+- `devlog/_plan/261219_rust_proxy/10_e2e.md`
 - `AGENTS_INSTALL.md`
 - `CREDITS.md`
 - `MAINTAINERS.md`
@@ -163,9 +166,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 98 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
 | 99 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
 | 100 | → | [`CREDITS.md`](CREDITS.md) |
-| 101 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
-| 102 | → | [`SECURITY.md`](SECURITY.md) |
-| 103 | → | [`structure/INDEX.md`](structure/INDEX.md) |
+| 101 | → | [`devlog/_plan/261219_rust_proxy/00_roadmap.md`](devlog/_plan/261219_rust_proxy/00_roadmap.md) |
+| 102 | → | [`devlog/_plan/261219_rust_proxy/10_e2e.md`](devlog/_plan/261219_rust_proxy/10_e2e.md) |
+| 103 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 104 | → | [`native/BUILDING.md`](native/BUILDING.md) |
+| 105 | → | [`SECURITY.md`](SECURITY.md) |
+| 106 | → | [`structure/INDEX.md`](structure/INDEX.md) |
 
 ---
 

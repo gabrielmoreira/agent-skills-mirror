@@ -1,0 +1,988 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/scroll-camera-story, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (scroll-camera-story.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "sections", "type": "number", "role": "content", "label": "Sections", "description": "How many skeleton sections ride the pass. A sections slot overrides this with its own child count.", "default": 3, "min": 2, "max": 4, "step": 1 },
+    { "id": "travel", "type": "number", "role": "content", "label": "Travel", "description": "Total camera travel in cqh. The world is 100 + travel cqh tall.", "default": 220, "min": 100, "max": 400, "step": 10, "unit": "cqh" },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated seconds: arrival times for the sections after the first. Empty keeps the authored default rhythm.", "default": "" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Token the skeleton accents and foreground motes ride.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "style", "label": "Exit", "description": "Optional departure. None holds the final section.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>scroll-camera-story Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #f2f4f7);
+      }
+
+      #root {
+        --bg: #f2f4f7;
+        --fg: #12161d;
+        --muted: #5b6472;
+        --surface: #ffffff;
+        --border: #d4d9e2;
+        --brand: #0e9f5a;
+        --accent: #2f6bff;
+        --accent-2: #7a4ddb;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #f2f4f7);
+      }
+
+      .mount-stage {
+        position: absolute;
+        inset: 0;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A compressed forced-scroll cinematic pass: a tall scene of slotted sections travels past the camera top to bottom, depth layers parallax at different rates, each section rises as the camera reaches it, and the pass decelerates into a held final section.",
+ "class": "camera",
+ "tags": [
+  "camera",
+  "scroll",
+  "parallax",
+  "story",
+  "sections",
+  "slot",
+  "servo"
+ ],
+ "seconds": 4,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "sections",
+   "type": "number",
+   "default": 3,
+   "min": 2,
+   "max": 4,
+   "what": "How many skeleton sections ride the pass. A sections slot overrides this with its own child count."
+  },
+  {
+   "name": "travel",
+   "type": "number",
+   "default": 220,
+   "min": 100,
+   "max": 400,
+   "unit": "cqh",
+   "what": "Total camera travel in cqh. The world is 100 + travel cqh tall."
+  },
+  {
+   "name": "cues",
+   "type": "text",
+   "default": "",
+   "maxLength": 200,
+   "what": "Comma-separated seconds: arrival times for the sections after the first. Empty keeps the authored default rhythm."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Token the skeleton accents and foreground motes ride."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. None holds the final section."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"sections":4,"travel":300,"cues":"1.7,2.9,4.0","accent":"blue","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.1,"cue":"tick","gain":0.3},{"at":0.95,"cue":"tick","gain":0.3},{"at":2.033,"cue":"tick","gain":0.3},{"at":3.25,"cue":"tick","gain":0.3}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="scroll-camera-story-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="5.5"
+      data-fps="30"
+    >
+      <div
+        id="scroll-camera-story-mount"
+        class="mount-stage clip"
+        data-composition-id="scroll-camera-story"
+       
+        data-variable-values='{"sections":4,"travel":300,"cues":"1.7,2.9,4.0","accent":"blue"}'
+        data-start="0"
+        data-duration="5.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       data-popost-variables="--sections: 4; --travel: 300; --cues: 1.7,2.9,4.0; --accent: blue; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="scroll-camera-story" data-duration="5.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-body, ui-sans-serif, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .scs-clip {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--bg, transparent);
+          }
+
+          .scs-stage {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background:
+              radial-gradient(
+                ellipse 120% 70% at 50% 0%,
+                color-mix(in srgb, var(--scs-accent) 6%, transparent) 0%,
+                transparent 60%
+              ),
+              var(--bg, #0b0c0e);
+            will-change: transform, opacity;
+          }
+
+          /* ONE world wrapper: the camera translate lives here; depth layers
+             below carry derived parallax offsets from the same writer. */
+          .scs-world {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            will-change: transform;
+          }
+
+          .scs-layer {
+            position: absolute;
+            inset: 0;
+            will-change: transform;
+          }
+
+          /* far layer: large soft washes, slowest */
+          .scs-blob {
+            position: absolute;
+            width: 64cqmin;
+            height: 64cqmin;
+            border-radius: 50%;
+            background: radial-gradient(
+              circle,
+              color-mix(in srgb, var(--scs-accent) 11%, transparent) 0%,
+              color-mix(in srgb, var(--scs-accent) 5%, transparent) 45%,
+              transparent 70%
+            );
+          }
+
+          .scs-blob:nth-child(1) {
+            top: 2%;
+            left: -14cqmin;
+          }
+
+          .scs-blob:nth-child(2) {
+            top: 17%;
+            right: -18cqmin;
+            width: 78cqmin;
+            height: 78cqmin;
+            background: radial-gradient(
+              circle,
+              color-mix(in srgb, var(--fg, #f8fafc) 6%, transparent) 0%,
+              color-mix(in srgb, var(--fg, #f8fafc) 3%, transparent) 45%,
+              transparent 70%
+            );
+          }
+
+          .scs-blob:nth-child(3) {
+            top: 34%;
+            left: 6cqw;
+          }
+
+          .scs-blob:nth-child(4) {
+            top: 48%;
+            right: 2cqw;
+            width: 56cqmin;
+            height: 56cqmin;
+          }
+
+          /* mid layer: hairline geometry */
+          .scs-ring {
+            position: absolute;
+            width: 16cqmin;
+            height: 16cqmin;
+            border: 0.16cqmin solid color-mix(in srgb, var(--fg, #f8fafc) 12%, transparent);
+            border-radius: 50%;
+          }
+
+          .scs-rule {
+            position: absolute;
+            width: 12cqmin;
+            height: 0.16cqmin;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 14%, transparent);
+          }
+
+          .scs-plus {
+            position: absolute;
+            width: 3.4cqmin;
+            height: 3.4cqmin;
+          }
+
+          .scs-plus::before,
+          .scs-plus::after {
+            position: absolute;
+            content: "";
+            background: color-mix(in srgb, var(--fg, #f8fafc) 18%, transparent);
+          }
+
+          .scs-plus::before {
+            top: 0;
+            bottom: 0;
+            left: calc(50% - 0.08cqmin);
+            width: 0.16cqmin;
+          }
+
+          .scs-plus::after {
+            top: calc(50% - 0.08cqmin);
+            right: 0;
+            left: 0;
+            height: 0.16cqmin;
+          }
+
+          .scs-ring:nth-of-type(1) {
+            top: 6%;
+            right: 12cqw;
+          }
+
+          .scs-ring:nth-of-type(2) {
+            top: 30%;
+            left: 9cqw;
+            width: 10cqmin;
+            height: 10cqmin;
+          }
+
+          .scs-ring:nth-of-type(3) {
+            top: 52%;
+            right: 8cqw;
+            width: 22cqmin;
+            height: 22cqmin;
+            border-color: color-mix(in srgb, var(--fg, #f8fafc) 8%, transparent);
+          }
+
+          .scs-rule:nth-of-type(1) {
+            top: 14%;
+            left: 12cqw;
+            transform: rotate(90deg);
+          }
+
+          .scs-rule:nth-of-type(2) {
+            top: 40%;
+            right: 16cqw;
+          }
+
+          .scs-plus:nth-of-type(1) {
+            top: 22%;
+            right: 22cqw;
+          }
+
+          .scs-plus:nth-of-type(2) {
+            top: 47%;
+            left: 18cqw;
+          }
+
+          .scs-plus:nth-of-type(3) {
+            top: 9%;
+            left: 30cqw;
+          }
+
+          /* foreground layer: small accent motes, fastest */
+          .scs-mote {
+            position: absolute;
+            width: 1cqmin;
+            height: 1cqmin;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--scs-accent) 55%, transparent);
+          }
+
+          .scs-mote:nth-child(1) {
+            top: 7%;
+            left: 8cqw;
+          }
+
+          .scs-mote:nth-child(2) {
+            top: 21%;
+            right: 10cqw;
+            width: 0.7cqmin;
+            height: 0.7cqmin;
+          }
+
+          .scs-mote:nth-child(3) {
+            top: 43%;
+            left: 6cqw;
+            width: 1.3cqmin;
+            height: 1.3cqmin;
+            background: color-mix(in srgb, var(--scs-accent) 40%, transparent);
+          }
+
+          .scs-mote:nth-child(4) {
+            top: 66%;
+            right: 7cqw;
+          }
+
+          .scs-mote:nth-child(5) {
+            top: 88%;
+            left: 4cqw;
+            width: 0.8cqmin;
+            height: 0.8cqmin;
+          }
+
+          /* sections: a static positioner zone per section, a rising card in it */
+          .scs-section {
+            position: absolute;
+            right: 10cqw;
+            left: 10cqw;
+            display: grid;
+            place-items: center;
+            height: 84cqh;
+          }
+
+          .scs-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2, 2.2cqmin);
+            width: min(64cqw, 150cqh);
+            max-height: 76cqh;
+            padding: var(--space-3, 3.4cqmin);
+            overflow: hidden;
+            border: 0.16cqmin solid color-mix(in srgb, var(--border, #475569) 70%, transparent);
+            border-radius: var(--radius, 2cqmin);
+            background: color-mix(in srgb, var(--surface, #0b1016) 88%, var(--bg, #05070c));
+            box-shadow: 0 2.4cqh 7cqh color-mix(in srgb, var(--bg, #000000) 34%, transparent);
+            will-change: transform, opacity;
+          }
+
+          .scs-chiprow {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1, 1.6cqmin);
+          }
+
+          .scs-chip {
+            padding: 0.7cqmin 1.5cqmin;
+            border: 0.14cqmin solid color-mix(in srgb, var(--scs-accent) 45%, transparent);
+            border-radius: 999px;
+            color: color-mix(in srgb, var(--scs-accent) 80%, var(--fg, #f8fafc));
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            font-size: 2cqmin;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            line-height: 1;
+          }
+
+          .scs-chiprule {
+            flex: 1;
+            height: 0.14cqmin;
+            background: color-mix(in srgb, var(--border, #475569) 60%, transparent);
+          }
+
+          .scs-bar {
+            height: 1.4cqmin;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 12%, transparent);
+          }
+
+          .scs-bar.scs-heading {
+            width: 62%;
+            height: 3.4cqmin;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 24%, transparent);
+          }
+
+          .scs-bar.scs-sub {
+            width: 44%;
+          }
+
+          .scs-minis {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2cqmin;
+            margin-top: 0.6cqmin;
+          }
+
+          .scs-mini {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4cqmin;
+            padding: 2cqmin;
+            border: 0.14cqmin solid color-mix(in srgb, var(--border, #475569) 55%, transparent);
+            border-radius: calc(var(--radius, 2cqmin) * 0.7);
+            background: color-mix(in srgb, var(--bg, #05070c) 32%, transparent);
+          }
+
+          .scs-mini .scs-bar {
+            width: 62%;
+          }
+
+          .scs-mini-block {
+            height: 7cqmin;
+            border-radius: calc(var(--radius, 2cqmin) * 0.5);
+            background: color-mix(in srgb, var(--fg, #f8fafc) 7%, transparent);
+          }
+
+          .scs-mini:nth-child(2) .scs-mini-block {
+            background: color-mix(in srgb, var(--scs-accent) 18%, transparent);
+          }
+
+          .scs-rowline {
+            display: flex;
+            align-items: center;
+            gap: var(--space-1, 1.6cqmin);
+          }
+
+          .scs-dot {
+            flex: 0 0 auto;
+            width: 1.5cqmin;
+            height: 1.5cqmin;
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--fg, #f8fafc) 22%, transparent);
+          }
+
+          .scs-rowline:nth-of-type(2) .scs-dot {
+            background: color-mix(in srgb, var(--scs-accent) 70%, transparent);
+          }
+
+          .scs-rowline .scs-bar {
+            flex: 1;
+            max-width: 72%;
+          }
+
+          .scs-section[data-close] .scs-card {
+            align-items: center;
+            text-align: center;
+          }
+
+          .scs-section[data-close] .scs-bar.scs-heading {
+            width: 52%;
+          }
+
+          .scs-section[data-close] .scs-bar.scs-sub {
+            width: 34%;
+          }
+
+          .scs-pill {
+            margin-top: 1.2cqmin;
+            padding: 1.4cqmin 3.4cqmin;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--scs-accent) 82%, var(--surface, #0b1016));
+            color: var(--bg, #0b0c0e);
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            font-size: 2.1cqmin;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            line-height: 1;
+          }
+        </style>
+
+        <div
+          id="scroll-camera-story-clip"
+          class="scs-clip clip"
+          data-start="0"
+          data-duration="5.5"
+          data-track-index="0"
+        >
+          <div class="scs-stage" role="img" aria-label="Cinematic scroll pass over a tall scene">
+            <div class="scs-world">
+              <div class="scs-layer scs-far" aria-hidden="true">
+                <span class="scs-blob"></span>
+                <span class="scs-blob"></span>
+                <span class="scs-blob"></span>
+                <span class="scs-blob"></span>
+              </div>
+              <div class="scs-layer scs-mid" aria-hidden="true">
+                <span class="scs-ring"></span>
+                <span class="scs-ring"></span>
+                <span class="scs-ring"></span>
+                <span class="scs-rule"></span>
+                <span class="scs-rule"></span>
+                <span class="scs-plus"></span>
+                <span class="scs-plus"></span>
+                <span class="scs-plus"></span>
+              </div>
+              <div class="scs-layer scs-content">
+                <div class="scs-section" aria-hidden="true">
+                  <div class="scs-card">
+                    <div class="scs-chiprow">
+                      <span class="scs-chip">01</span>
+                      <span class="scs-chiprule"></span>
+                    </div>
+                    <span class="scs-bar scs-heading"></span>
+                    <span class="scs-bar" style="width: 74%"></span>
+                    <span class="scs-bar scs-sub"></span>
+                  </div>
+                </div>
+                <div class="scs-section" aria-hidden="true">
+                  <div class="scs-card">
+                    <div class="scs-chiprow">
+                      <span class="scs-chip">02</span>
+                      <span class="scs-chiprule"></span>
+                    </div>
+                    <span class="scs-bar scs-heading" style="width: 46%"></span>
+                    <div class="scs-minis">
+                      <div class="scs-mini">
+                        <span class="scs-bar"></span>
+                        <span class="scs-mini-block"></span>
+                      </div>
+                      <div class="scs-mini">
+                        <span class="scs-bar"></span>
+                        <span class="scs-mini-block"></span>
+                      </div>
+                      <div class="scs-mini">
+                        <span class="scs-bar"></span>
+                        <span class="scs-mini-block"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="scs-section" aria-hidden="true">
+                  <div class="scs-card">
+                    <div class="scs-chiprow">
+                      <span class="scs-chip">03</span>
+                      <span class="scs-chiprule"></span>
+                    </div>
+                    <span class="scs-bar scs-heading" style="width: 40%"></span>
+                    <div class="scs-rowline">
+                      <span class="scs-dot"></span>
+                      <span class="scs-bar"></span>
+                    </div>
+                    <div class="scs-rowline">
+                      <span class="scs-dot"></span>
+                      <span class="scs-bar" style="max-width: 58%"></span>
+                    </div>
+                    <div class="scs-rowline">
+                      <span class="scs-dot"></span>
+                      <span class="scs-bar" style="max-width: 66%"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="scs-section" data-close aria-hidden="true">
+                  <div class="scs-card">
+                    <div class="scs-chiprow" style="align-self: stretch">
+                      <span class="scs-chip">04</span>
+                      <span class="scs-chiprule"></span>
+                    </div>
+                    <span class="scs-bar scs-heading"></span>
+                    <span class="scs-bar scs-sub"></span>
+                    <span class="scs-pill">&gt;_</span>
+                  </div>
+                </div>
+              </div>
+              <div class="scs-layer scs-fore" aria-hidden="true">
+                <span class="scs-mote"></span>
+                <span class="scs-mote"></span>
+                <span class="scs-mote"></span>
+                <span class="scs-mote"></span>
+                <span class="scs-mote"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".scs-stage");
+            var world = root.querySelector(".scs-world");
+            var layerFar = root.querySelector(".scs-far");
+            var layerMid = root.querySelector(".scs-mid");
+            var layerFore = root.querySelector(".scs-fore");
+            var sectionElements = Array.prototype.slice.call(root.querySelectorAll(".scs-section"));
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            function num(value, fallback, min, max) {
+              var parsed = parseFloat(value);
+              if (!isFinite(parsed)) parsed = fallback;
+              return Math.min(max, Math.max(min, parsed));
+            }
+
+            var travel = num(vars.travel, 220, 100, 400);
+            var sectionsVar = Math.round(num(vars.sections, 3, 2, 4));
+            // Each enum choice routes to a DIFFERENT contract token so the
+            // variable stays meaningful under a theme.
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            var exitMode = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            root.style.setProperty("--scs-accent", accentColors[accent]);
+
+            // SLOT. Caller templates live at HOST DOCUMENT level (the mount
+            // wipes host-clip children, and templates never render). Each
+            // direct child of the slot template becomes one section's card
+            // content, in order.
+            var hostDoc = root.ownerDocument;
+            var slotChildren = [];
+            try {
+              var slotTemplate = hostDoc.querySelector(
+                'template[data-slot="scroll-camera-story-sections"]',
+              );
+              if (slotTemplate)
+                slotChildren = Array.prototype.slice.call(slotTemplate.content.children);
+            } catch (error) {
+              slotChildren = [];
+            }
+
+            var count = Math.min(4, Math.max(2, slotChildren.length || sectionsVar));
+            sectionElements.forEach(function (section, index) {
+              if (index >= count) {
+                section.remove();
+                return;
+              }
+              if (slotChildren[index]) {
+                var card = section.querySelector(".scs-card");
+                while (card.firstChild) card.removeChild(card.firstChild);
+                card.appendChild(hostDoc.importNode(slotChildren[index], true));
+              }
+            });
+            var sections = sectionElements.slice(0, count);
+            var cards = sections.map(function (section) {
+              return section.querySelector(".scs-card");
+            });
+
+            // World geometry, set ONCE at mount in cqh (static style, never
+            // tweened; the seek trap is cq units INSIDE tweens). Section i
+            // centers at camera progress i / (count - 1) along the travel.
+            world.style.height = (100 + travel).toFixed(2) + "cqh";
+            sections.forEach(function (section, index) {
+              var progress = index / (count - 1);
+              section.style.top = (50 + progress * travel - 42).toFixed(2) + "cqh";
+            });
+
+            /* ===== Camera (camera-servo law): one plain state object, one
+               writer. cam.t is the pass progress 0..1. The world translates
+               by percent of its OWN height (a pure number: travel out of
+               100 + travel), and each depth layer gets a derived parallax
+               offset so its net rate is RATE x the camera rate. No cq units
+               are ever tweened. ===== */
+            var F = (100 * travel) / (100 + travel); // percent of world height per full pass
+            var RATE_FAR = 0.35;
+            var RATE_MID = 0.65;
+            var RATE_FORE = 1.12;
+            var cam = { t: 0 };
+            var drift = { p: 0, dx: 0, dy: 0 };
+            function applyCamera() {
+              var y = -cam.t * F;
+              world.style.transform = "translate(" + drift.dx + "%, " + (y + drift.dy) + "%)";
+              layerFar.style.transform = "translateY(" + cam.t * F * (1 - RATE_FAR) + "%)";
+              layerMid.style.transform = "translateY(" + cam.t * F * (1 - RATE_MID) + "%)";
+              layerFore.style.transform = "translateY(" + cam.t * F * (1 - RATE_FORE) + "%)";
+            }
+            applyCamera();
+
+            // Envelope: fixed IN/OUT, elastic HOLD, never time-scaled.
+            var IN_BASE = 0.85;
+            var OUT_BASE = exitMode === "none" ? 0 : 0.5;
+            var PASS_MIN = 1.2;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "5.5"));
+            var totalBase = IN_BASE + PASS_MIN + OUT_BASE;
+            var scale = duration < totalBase ? duration / totalBase : 1;
+            var IN = IN_BASE * scale;
+            var OUT = OUT_BASE * scale;
+            var usable = duration - OUT;
+
+            // Arrival schedule: defaults decelerate into a held final
+            // section; the cues variable overrides arrivals for sections
+            // after the first.
+            var HOLD_MIN = Math.min(1.3, Math.max(0.45, usable * 0.24));
+            var lastDefault = Math.max(IN + 0.9 * scale, usable - HOLD_MIN);
+            var firstDefault = Math.min(lastDefault, IN + 1.15 * scale);
+            var arrivals = [];
+            var index;
+            for (index = 1; index < count; index += 1) {
+              arrivals.push(
+                count === 2
+                  ? lastDefault
+                  : firstDefault + ((index - 1) / (count - 2)) * (lastDefault - firstDefault),
+              );
+            }
+            var cueValues = String(vars.cues == null ? "" : vars.cues)
+              .split(",")
+              .map(function (part) {
+                return parseFloat(part);
+              })
+              .filter(function (value) {
+                return isFinite(value);
+              });
+            // Lenient by one: a list with an extra leading value is treated
+            // as including the mount section's arrival.
+            if (cueValues.length === count) cueValues = cueValues.slice(1);
+            if (cueValues.length >= count - 1) {
+              arrivals = cueValues.slice(0, count - 1);
+            }
+            var floor = IN + 0.35 * scale;
+            for (index = 0; index < arrivals.length; index += 1) {
+              var clamped = Math.min(usable - 0.3 * scale, Math.max(floor, arrivals[index]));
+              arrivals[index] = clamped;
+              floor = clamped + 0.4 * scale;
+            }
+            var lastArrival = arrivals.length > 0 ? arrivals[arrivals.length - 1] : IN;
+
+            var tl = gsap.timeline({ paused: true });
+
+            // IN: the stage fades up while the first section rises.
+            tl.fromTo(
+              stage,
+              { opacity: 0 },
+              { opacity: 1, duration: Math.min(0.6 * scale, IN), ease: "power2.out" },
+              0,
+            );
+
+            // Section rises: each card lands exactly on its arrival cue.
+            // yPercent only (percent of the card's own box), never cq units.
+            cards.forEach(function (card, cardIndex) {
+              var arrive = cardIndex === 0 ? IN : arrivals[cardIndex - 1];
+              var rise = Math.min(
+                0.75 * scale,
+                Math.max(0.25, arrive - (cardIndex === 0 ? 0.1 : 0)),
+              );
+              tl.fromTo(
+                card,
+                { opacity: 0, yPercent: 10 },
+                { opacity: 1, yPercent: 0, duration: rise, ease: "power3.out" },
+                arrive - rise,
+              );
+            });
+
+            // Camera pass: one non-overlapping segment per arrival, quiet
+            // register (L2). Each move ends exactly on its cue; the final
+            // move runs longer, so the pass decelerates into the hold. No
+            // segment starts before the previous ends (L1: no mid-motion
+            // redirect exists to snap velocity).
+            var previousEnd = IN * 0.7;
+            arrivals.forEach(function (arrive, arriveIndex) {
+              var isLast = arriveIndex === arrivals.length - 1;
+              var gap = arrive - previousEnd - 0.1 * scale;
+              var move = Math.max(0.3, Math.min(isLast ? 1.7 : 1.25, gap));
+              tl.to(
+                cam,
+                {
+                  t: (arriveIndex + 1) / (count - 1),
+                  duration: move,
+                  ease: "power2.inOut",
+                  onUpdate: applyCamera,
+                },
+                arrive - move,
+              );
+              previousEnd = arrive;
+            });
+
+            // Micro-drift: 2 and 3 INTEGER sine cycles ending at exactly
+            // zero when the final section lands, so the held final section
+            // is byte-still and every seek reproduces the same frame.
+            if (lastArrival >= 1.2) {
+              tl.to(
+                drift,
+                {
+                  p: Math.PI * 2 * 2,
+                  duration: lastArrival,
+                  ease: "none",
+                  onUpdate: function () {
+                    drift.dx = Math.sin(drift.p) * 0.06;
+                    drift.dy = Math.sin(drift.p * 1.5) * 0.08;
+                    applyCamera();
+                  },
+                },
+                0,
+              );
+            }
+
+            // OUT: only when exit != none; the default holds the last frame.
+            if (exitMode !== "none") {
+              var outStart = duration - OUT;
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, outStart);
+              if (exitMode === "up") {
+                tl.to(stage, { yPercent: -4, duration: OUT, ease: "power2.in" }, outStart);
+              }
+            }
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["scroll-camera-story"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scroll-camera-story-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

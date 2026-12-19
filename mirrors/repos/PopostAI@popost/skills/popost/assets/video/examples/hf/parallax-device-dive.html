@@ -1,0 +1,647 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/parallax-device-dive, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (parallax-device-dive.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Highlight color used throughout the app UI.", "default": "blue", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "app_title", "type": "string", "role": "content", "label": "App title", "description": "Title displayed in the app header.", "default": "Dashboard" }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Parallax Device Dive Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0c0e;
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 44%, #202033 0%, #0b0c0e 68%);
+      }
+
+      .mount-card {
+        position: absolute;
+        left: 12%;
+        top: 10%;
+        width: 76%;
+        height: 80%;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 28px;
+        background: #0b0c0e;
+        box-shadow: 0 48px 120px rgba(0, 0, 0, 0.52);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A canonical phone rises into view before the camera pushes through its screen and layered app UI expands to fill the frame.",
+ "class": "camera",
+ "tags": [
+  "motion-primitive",
+  "camera",
+  "device",
+  "phone",
+  "parallax",
+  "transition"
+ ],
+ "seconds": 4.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "blue",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Highlight color used throughout the app UI."
+  },
+  {
+   "name": "app_title",
+   "type": "text",
+   "default": "Dashboard",
+   "maxLength": 200,
+   "what": "Title displayed in the app header."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"accent":"violet","app_title":"Launch Control"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"tick","gain":0.3}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="parallax-device-dive-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4.5"
+      data-fps="30"
+    >
+      <div
+        id="parallax-device-dive-mount"
+        class="mount-card clip"
+        data-composition-id="parallax-device-dive"
+       
+        data-variable-values='{"accent":"violet","app_title":"Launch Control"}'
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="0"
+        data-width="1459"
+        data-height="864"
+       data-popost-variables="--accent: violet; --app-title: Launch Control;" data-popost-host>
+      <div id="root--m1" data-composition-id="parallax-device-dive" data-duration="4.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            background: #0b0c0e;
+            color: #f8fafc;
+            font-family: Inter, system-ui, sans-serif;
+          }
+
+          .pdd-clip,
+          .pdd-camera {
+            position: absolute;
+            inset: 0;
+          }
+
+          .pdd-clip {
+            overflow: hidden;
+            background:
+              radial-gradient(
+                circle at 50% 48%,
+                color-mix(in srgb, var(--pdd-accent) 17%, transparent),
+                transparent 34%
+              ),
+              #0b0c0e;
+          }
+
+          .pdd-camera {
+            display: grid;
+            place-items: center;
+            perspective: 125cqw;
+          }
+
+          .pdd-phone {
+            position: relative;
+            height: 82cqh;
+            aspect-ratio: 9 / 19.5;
+            padding: 0.72cqh;
+            border: 0.08cqw solid rgba(255, 255, 255, 0.28);
+            border-radius: 4.4cqh;
+            background: linear-gradient(145deg, #3c4049, #17191e 44%, #08090c);
+            box-shadow:
+              0 4.8cqh 10cqh rgba(0, 0, 0, 0.5),
+              0 1.4cqh 3cqh rgba(0, 0, 0, 0.4),
+              inset 0 0.12cqh 0 rgba(255, 255, 255, 0.3),
+              inset 0 0 0 0.08cqw rgba(0, 0, 0, 0.72);
+            transform-origin: 50% 50%;
+            will-change: transform, opacity;
+          }
+
+          .pdd-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 3.72cqh;
+            background: #f4f6fb;
+            box-shadow: inset 0 0 0 0.08cqw rgba(15, 23, 42, 0.28);
+            color: #111827;
+            isolation: isolate;
+          }
+
+          .pdd-app-glow {
+            position: absolute;
+            inset: 0;
+            background:
+              radial-gradient(
+                circle at 76% 8%,
+                color-mix(in srgb, var(--pdd-accent) 28%, transparent),
+                transparent 31%
+              ),
+              linear-gradient(180deg, #ffffff, #eef2f8);
+          }
+
+          .pdd-cutout {
+            position: absolute;
+            z-index: 10;
+            top: 1.2cqh;
+            left: 50%;
+            width: 7.2cqh;
+            height: 2.1cqh;
+            border-radius: 1.2cqh;
+            background: #050607;
+            transform: translateX(-50%);
+          }
+
+          .pdd-ui {
+            position: absolute;
+            inset: 0;
+            padding: 6.2cqh 2.1cqh 2.2cqh;
+            display: flex;
+            flex-direction: column;
+            gap: 1.55cqh;
+          }
+
+          .pdd-header,
+          .pdd-hero,
+          .pdd-stats {
+            position: relative;
+            z-index: 2;
+            transform-origin: 50% 50%;
+            will-change: transform;
+          }
+
+          .pdd-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+
+          .pdd-heading {
+            min-width: 0;
+          }
+
+          .pdd-kicker {
+            color: #788397;
+            font-size: 0.75cqw;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            line-height: 1;
+            text-transform: uppercase;
+          }
+
+          .pdd-title {
+            max-width: 13cqw;
+            overflow: hidden;
+            color: #111827;
+            font-size: 1.5cqw;
+            font-weight: 780;
+            letter-spacing: -0.04em;
+            line-height: 1.12;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .pdd-avatar {
+            flex: 0 0 auto;
+            width: 3.7cqh;
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--pdd-accent);
+            color: #ffffff;
+            font-size: 0.72cqw;
+            font-weight: 800;
+            box-shadow: 0 0.55cqh 1.4cqh color-mix(in srgb, var(--pdd-accent) 32%, transparent);
+          }
+
+          .pdd-hero {
+            min-height: 24cqh;
+            padding: 2.1cqh;
+            overflow: hidden;
+            border: 0.08cqw solid rgba(255, 255, 255, 0.12);
+            border-radius: 2.1cqh;
+            background: #101722;
+            box-shadow: 0 1.7cqh 3.8cqh rgba(15, 23, 42, 0.2);
+          }
+
+          .pdd-hero-label {
+            color: #a9b4c7;
+            font-size: 0.72cqw;
+            font-weight: 650;
+          }
+
+          .pdd-value {
+            margin-top: 0.45cqh;
+            color: #ffffff;
+            font-size: 2.15cqw;
+            font-weight: 790;
+            letter-spacing: -0.055em;
+            line-height: 1;
+          }
+
+          .pdd-value span {
+            color: var(--pdd-accent);
+            font-size: 0.76cqw;
+            letter-spacing: 0;
+          }
+
+          .pdd-chart {
+            position: absolute;
+            left: 2.1cqh;
+            right: 2.1cqh;
+            bottom: 2.2cqh;
+            height: 8.2cqh;
+            display: flex;
+            align-items: end;
+            gap: 0.55cqh;
+          }
+
+          .pdd-bar {
+            flex: 1 1 0;
+            min-width: 0;
+            border-radius: 0.55cqh 0.55cqh 0.18cqh 0.18cqh;
+            background: color-mix(in srgb, var(--pdd-accent) 38%, #263244);
+          }
+
+          .pdd-bar:nth-child(1) {
+            height: 38%;
+          }
+
+          .pdd-bar:nth-child(2) {
+            height: 54%;
+          }
+
+          .pdd-bar:nth-child(3) {
+            height: 46%;
+          }
+
+          .pdd-bar:nth-child(4) {
+            height: 72%;
+          }
+
+          .pdd-bar:nth-child(5) {
+            height: 64%;
+          }
+
+          .pdd-bar:nth-child(6) {
+            height: 92%;
+            background: var(--pdd-accent);
+            box-shadow: 0 0.55cqh 1.5cqh color-mix(in srgb, var(--pdd-accent) 30%, transparent);
+          }
+
+          .pdd-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15cqh;
+          }
+
+          .pdd-stat {
+            min-height: 11.5cqh;
+            padding: 1.55cqh;
+            border: 0.08cqw solid rgba(55, 65, 81, 0.08);
+            border-radius: 1.7cqh;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 1.1cqh 2.6cqh rgba(71, 85, 105, 0.12);
+          }
+
+          .pdd-stat-label {
+            color: #7b8799;
+            font-size: 0.65cqw;
+            font-weight: 650;
+          }
+
+          .pdd-stat-value {
+            margin-top: 1cqh;
+            color: #18202d;
+            font-size: 1.25cqw;
+            font-weight: 780;
+            letter-spacing: -0.035em;
+          }
+
+          .pdd-stat-value span {
+            color: var(--pdd-accent);
+          }
+        </style>
+
+        <div
+          id="parallax-device-dive-clip"
+          class="pdd-clip clip"
+          data-start="0"
+          data-duration="4.5"
+          data-track-index="0"
+        >
+          <div class="pdd-camera">
+            <div class="pdd-phone">
+              <div class="pdd-screen">
+                <div class="pdd-app-glow"></div>
+                <div class="pdd-ui">
+                  <div class="pdd-header">
+                    <div class="pdd-heading">
+                      <div class="pdd-kicker">Overview</div>
+                      <div class="pdd-title"></div>
+                    </div>
+                    <div class="pdd-avatar">HF</div>
+                  </div>
+
+                  <div class="pdd-hero">
+                    <div class="pdd-hero-label">Weekly activity</div>
+                    <div class="pdd-value">24.8k <span>+18%</span></div>
+                    <div class="pdd-chart" aria-hidden="true">
+                      <span class="pdd-bar"></span>
+                      <span class="pdd-bar"></span>
+                      <span class="pdd-bar"></span>
+                      <span class="pdd-bar"></span>
+                      <span class="pdd-bar"></span>
+                      <span class="pdd-bar"></span>
+                    </div>
+                  </div>
+
+                  <div class="pdd-stats">
+                    <div class="pdd-stat">
+                      <div class="pdd-stat-label">Conversion</div>
+                      <div class="pdd-stat-value"><span>8.4%</span></div>
+                    </div>
+                    <div class="pdd-stat">
+                      <div class="pdd-stat-label">Active users</div>
+                      <div class="pdd-stat-value">12,604</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pdd-cutout" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            var phone = root.querySelector(".pdd-phone");
+            var cutout = root.querySelector(".pdd-cutout");
+            var header = root.querySelector(".pdd-header");
+            var hero = root.querySelector(".pdd-hero");
+            var stats = root.querySelector(".pdd-stats");
+            var title = root.querySelector(".pdd-title");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var accent = vars.accent;
+            var accentColors = {
+              green: "var(--brand, #a1a1aa)",
+              blue: "var(--accent, #a1a1aa)",
+              violet: "var(--accent-2, #a1a1aa)",
+            };
+            var accentColor = accentColors[accent] || accentColors.blue;
+            var appTitle = vars.app_title == null ? "Dashboard" : String(vars.app_title);
+
+            root.style.setProperty("--pdd-accent", accentColor);
+            title.textContent = appTitle;
+
+            var IN_BASE = 1.05;
+            var OUT_BASE = 1.65;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var totalBase = IN_BASE + OUT_BASE;
+            var envelopeScale = duration < totalBase ? duration / totalBase : 1;
+            var IN = IN_BASE * envelopeScale;
+            var OUT = OUT_BASE * envelopeScale;
+            var HOLD = Math.max(0, duration - IN - OUT);
+            var HOLD_START = IN;
+            var OUT_START = IN + HOLD;
+            var RISE = IN * 0.78;
+            var SETTLE = IN - RISE;
+            var DIVE = OUT * 0.72;
+            var DEPTH_SETTLE = OUT - DIVE;
+
+            var tl = gsap.timeline({ paused: true });
+
+            tl.fromTo(
+              phone,
+              { opacity: 0, y: "18cqh", scale: 0.86 },
+              { opacity: 1, y: "-1cqh", scale: 1.02, duration: RISE, ease: "power3.out" },
+              0,
+            );
+            tl.to(phone, { y: 0, scale: 1, duration: SETTLE, ease: "power2.out" }, RISE);
+
+            if (HOLD > 0) {
+              tl.to(phone, { y: "-0.55cqh", duration: HOLD * 0.5, ease: "sine.inOut" }, HOLD_START);
+              tl.to(
+                phone,
+                { y: 0, duration: HOLD * 0.5, ease: "sine.inOut" },
+                HOLD_START + HOLD * 0.5,
+              );
+            }
+
+            tl.to(phone, { scale: 6.4, y: "2.4cqh", duration: OUT, ease: "power4.in" }, OUT_START);
+            tl.to(cutout, { opacity: 0, duration: DIVE * 0.45, ease: "power2.out" }, OUT_START);
+            tl.to(
+              header,
+              { y: "-1.2cqh", scale: 1.035, duration: DIVE, ease: "power4.in" },
+              OUT_START,
+            );
+            tl.to(
+              hero,
+              { y: "-2.1cqh", scale: 1.09, duration: DIVE, ease: "power4.in" },
+              OUT_START,
+            );
+            tl.to(
+              stats,
+              { y: "2.4cqh", scale: 1.16, duration: DIVE, ease: "power4.in" },
+              OUT_START,
+            );
+            tl.to(
+              [header, hero, stats],
+              { y: 0, scale: 1, duration: DEPTH_SETTLE, ease: "power4.out" },
+              OUT_START + DIVE,
+            );
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["parallax-device-dive"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["parallax-device-dive-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

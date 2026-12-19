@@ -6,7 +6,9 @@ description: >-
   keep a small shared database, store files people add, hand the viewer a file to save, know who is viewing and
   talk to other open views, through the runtime capabilities you declare with the capabilities argument of
   Artifact publish. Use for a small interactive thing no other type fits: a widget or tool, a calculator, a mini
-  game, an explainer page, a poll, checklist or sign-up sheet that remembers what people do on it. Not for a
+  game, an explainer page, a poll, checklist or sign-up sheet that remembers what people do on it. Use it too for a
+  web page the person gives by URL to translate, rebuild or keep a copy of, carried over with its own markup,
+  stylesheets, pictures, SVGs, fonts and scripts. Not for a
   slide deck, a design to iterate on, a dashboard from data, a document, a spreadsheet or a film: those have types
   of their own.
 ---
@@ -35,9 +37,11 @@ or folders.
 
 2. **Write `index.html`** (and any files beside it) into `root`, with your own file tools, or with
    `Artifact {"action": "publish", "url": "<url>", "files": {"index.html": "<!doctype html>…"}}`. Open views reload
-   when the file changes, and keep their place (see "When the files change").
+   when the file changes, and keep their place (see "When the files change"). Start writing soon: a plan of a few
+   lines (the idea, the list of parts) is enough, and text, data and code are worked out as you write them.
 
-3. **Give it a `<title>`, and a description after it.** Choose a short, specific title ("Team lunch poll").
+3. **Give it a `<title>`, and a description after it.** Choose a short, specific title in sentence case ("Team lunch
+   poll"), or the person's own name for the thing, as they wrote it.
    The library uses it until the person renames the artifact. Keep the same `<title>` when editing the body so
    their chosen name survives. Changing the title itself also updates the library name. Right after it
    put `<meta name="description" content="…">`: what the page is, what someone does on it, how it looks, and the
@@ -56,11 +60,16 @@ or folders.
    The answer's `image` is the path of a PNG. `width` (320 to 3840, default 1440), `height` (240 to 2160, default
    900) and `scheme` (`light`, the default, or `dark`) are all optional: one narrow picture and one in the other
    scheme catch most of what goes wrong (clipped text, a sideways scroll, a colour that vanishes). With the picture
-   come `outline`, the page's landmarks in that view (place, size, type style, words), and `problems`, what a person
-   would see is wrong: script errors, sideways scrolling, text cut off by its box. Fix every problem it lists. The snapshot only
-   reads: a page that writes when it loads shows that write refused in the picture, and nothing is stored. A page
-   that has not drawn within 8 seconds is pictured with its "did not start" card. It needs Chrome, Chromium or Edge
-   on this computer (`unsupported` otherwise: then ask the person to look).
+   come `outline`, the page's landmarks in that view (place, size, type style, words), `problems`, what a person
+   would see is wrong (a file of the page that did not load, console and script errors, sideways scrolling, text cut
+   off by its box), and `clickable`, what can be clicked, one selector a line. Fix every problem it lists; a file
+   from another site marked as not reached from this computer can be fine for the person. To see what a click shows
+   (another tab, a step of a form, a dialog, the next slide), ask again with `"clicks": ["role=tab[name=\"Pricing\"]"]`:
+   up to 10 selectors from `clickable` (or CSS selectors), clicked in turn, each adding a PNG to `images`; the first
+   that cannot be clicked is named in `problems` and ends the list. The snapshot only reads: a page that writes when
+   it loads shows that write refused in the picture, and nothing is stored. A page that has not drawn within 8 seconds
+   is pictured with its "did not start" card. It needs Chrome, Chromium or Edge on this computer (`unsupported`
+   otherwise: then ask the person to look).
 
    A page that stores things: read back once what it wrote (`ArtifactData` `list`).
    `Artifact {"action": "call", "url": "<url>", "name": "info"}` lists the files the page has and what it declares.
@@ -69,6 +78,27 @@ or folders.
    function, on a case you can check by hand. Then stop: no second picture, no scripts that poke at the page, no
    running again a check that passed. Tell the person in a line what you tried and what you could not; further
    polish is theirs to ask for.
+
+## From an existing web page
+
+When the person gives a URL (or a saved page) to translate, rebuild, keep a copy of or change in one part, the page
+is that page, carried over: read `artifact-type/reference/from-a-page.md` before you write anything. The short form:
+
+- Capture the page as a browser renders it (scrolled to the end, so lazy pictures load), and list every file it
+  loads. With no browser of your own,
+  `Artifact {"action": "call", "url": "<url>", "name": "capture", "args": {"source": "https://…"}}` does it in headless
+  Chrome on this computer: the page's files land in `assets/`, the rendered page pointed at them in
+  `_agent/capture/source.html` (`index.html` only with `"index": true`), with screenshots of the original and a list
+  of what was left out and why.
+- Download its pictures, SVG files, fonts, stylesheets, media and scripts into the folder and point the page at the
+  copies. Inline SVG, `@keyframes` and the original's classes come over character for character.
+- Never redraw what the original shows: no CSS drawing for a photo, no hand-made chart for its SVG, no new palette,
+  no widget simulated from a screenshot. An interactive part keeps the original's markup and takes its numbers and
+  timing from the original's scripts.
+- Change only what was asked (the words, for a translation, `alt` and SVG text included), name the source in one
+  line, and compare the result with the original, section by section, before you hand it over.
+
+`Design it` below does not apply to such a page: the original's design is the design.
 
 ## Design it
 
@@ -123,6 +153,11 @@ What each capability does here, and what does not work on this computer, is in
 
 - **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
   `sample` and `mcp`.
+- **Another artifact in the page:** embed it (`embed`, undeclared); never redraw it or write an `iframe`.
+- **Comments.** Every page can be commented on, with or without a declaration: in comment mode the viewer clicks a
+  target, or reaches page text with Tab and presses Enter. Keep ordinary page content accessible. Declare `comments`
+  only when the page itself calls the comments API: its own comment buttons, sending to the agent from the page, or
+  a canvas with its own coordinates (`customAnchors` in `artifact-type/reference/capabilities.md`).
 - **Sharing** can change while a page is open. Handle a refused `downloads.save` and check
   `comments.canSendToAgent()` before offering to send. When the comment is already saved, retry with its thread ID alone.
 - **`sample`** asks one of the person's model sources to write (`await sample(prompt, { onText, signal })`,
@@ -174,6 +209,21 @@ filled halfway, a chosen tab) is lost unless the page hands it over itself throu
   page calls `hot.restart()`, and `update.restart()`, or deciding nothing, reloads. `hot.restart({ required:
   "hard-reload" })` starts fresh with nothing handed over.
 - `hot` is missing outside an Open Artifacts view (a file opened by hand): write it with `?.`, as above.
+
+**Fields people fill in.** A reload puts back only the active text field. A page with fields to fill in (a form, a
+calculator, a sign-up) puts back the rest itself: when you build one, or make more than a small change (adding a field
+counts) to one that does not use `hot` yet, give each field an `id` and end the `<body>` with this, as it is:
+
+```html
+<script type="module">const h=self.openArtifacts?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+```
+
+Leave out of its selector (`input,textarea,select`) only the fields for secrets (passwords, card numbers, keys) and
+those that save or send as they change, since putting them back would do that again; with none left, add no script,
+or remove it. Do the same for fields you add or change later. Reset a form once it is sent. Where script holds the
+values, draws the fields or has other state to lose (framework state, steps, added rows, a game), keep that state
+yourself with `hot.snapshot` and `hot.ready` in place of this script, never beside it (`ready` takes one `start`), and
+without passwords, card numbers or keys.
 
 ## Views a link can open
 
@@ -233,6 +283,8 @@ must work without it. The board takes a change only right after the person click
 - One self-contained document. Inline your CSS and scripts, or put them in files beside it. Scripts and fonts from a
   CDN may not load: the page runs on its own origin, a site that hosts it loads them only from the CDNs its operator
   allows, and the person may be offline.
+- Write a new page's code as plain scripts or modules, neither bundled nor minified: whoever changes the page next
+  edits these files. A project that already has a build step keeps it: build it and write the result into the folder.
 - The page can replace itself: `(await window.openArtifacts.use('artifact')).publish(html)` writes a new `index.html`, as long
   as nobody changed the page since this view loaded it (otherwise it is refused with `conflict`). Every open view then
   reloads, this one too. `publish({"notes.txt": "…"})` writes other files and leaves the view running.
@@ -247,4 +299,4 @@ must work without it. The board takes a change only right after the person click
   publishes it to (`open-artifacts publish`, the Share panel): there each viewer gets the level their role gives, and
   `db` rules decide who writes what. A site that does not run pages refuses it with `unsupported`: say so.
 - Never make a page that impersonates a real person or organization, or one that collects passwords or payment
-  details.
+  details. A copy of someone else's page stays marked as a copy, with its source named.

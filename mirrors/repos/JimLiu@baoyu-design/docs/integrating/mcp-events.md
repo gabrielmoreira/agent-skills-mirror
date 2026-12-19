@@ -373,7 +373,7 @@ From a site (no `session`, no `artifact.root`):
 
 | Server | Who subscribes | Receives |
 | --- | --- | --- |
-| Daemon | the session your requests name: the bridge's `X-Open-Artifacts-Session` (from the profile's session variable or `OPEN_ARTIFACTS_SESSION`), or `sessionId` in `_meta`, as for tool calls; else the calling folder | the feedback sent to that session, that is on artifacts it owns |
+| Daemon | as for tool calls, a session named in `_meta` (`sessionId`, `threadId` or `conversationId`) or by the bridge's `X-Open-Artifacts-Session`, then a unique process or recent session match, otherwise the calling folder | the feedback sent to that session, that is on artifacts it owns |
 | Site | one MCP connection: one OAuth token, with the `comments` scope | its person's feedback on artifacts this connection read (`Artifact read`), made or changed (`publish`) or wrote documents of (`ArtifactData`) |
 
 A different session, or another connection of the same person, gets nothing. On a site, feedback on an artifact no

@@ -1,0 +1,671 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/grid-card-assemble, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (grid-card-assemble.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "items", "type": "string", "role": "content", "label": "Items", "description": "Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label.", "default": "Capture,Compose,Render,Publish" },
+    { "id": "layout", "type": "enum", "role": "layout", "label": "Layout", "description": "Grid wraps by columns; list stacks vertically.", "default": "grid", "options": [{ "value": "grid", "label": "Grid" }, { "value": "list", "label": "List" }] },
+    { "id": "columns", "type": "number", "role": "layout", "label": "Columns", "description": "Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N)).", "default": 0, "min": 0, "max": 4, "step": 1 },
+    { "id": "cues", "type": "string", "role": "timing", "label": "Cues", "description": "Comma-separated per-item entrance times in seconds. Blank entries use the default cascade.", "default": "" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Accent token family used by the card icons.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "How the assembled layout leaves the frame. Default none: the hold ends the film.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>grid-card-assemble Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #f4f6f9);
+      }
+
+      #root {
+        --bg: #f4f6f9;
+        --fg: #14161b;
+        --surface: #ffffff;
+        --border: #dfe4ec;
+        --brand: #1d4ed8;
+        --accent: #0284c7;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 50% 40%, #ffffff 0%, var(--bg, #f4f6f9) 70%);
+      }
+
+      .mount-stage {
+        width: 88%;
+        height: 78%;
+        left: 6%;
+        top: 11%;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "N capability cards (thin-line icon that draws on, mono label, optional muted body) stagger-assemble into a grid or vertical list with a fade plus short slide into slot, then hold perfectly still.",
+ "class": "ui",
+ "tags": [
+  "motion-primitive",
+  "layout",
+  "grid",
+  "list",
+  "stagger",
+  "assemble",
+  "feature-tour"
+ ],
+ "seconds": 2.7,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "items",
+   "type": "text",
+   "default": "Capture,Compose,Render,Publish",
+   "maxLength": 200,
+   "what": "Comma-separated cards (3 to 12). \"Label: body\" adds a one-line muted body under the label."
+  },
+  {
+   "name": "layout",
+   "type": "choice",
+   "default": "grid",
+   "options": [
+    "grid",
+    "list"
+   ],
+   "what": "Grid wraps by columns; list stacks vertically."
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 4,
+   "what": "Grid column count (grid layout only). 0 picks automatically: one row up to 3 items, then ceil(sqrt(N))."
+  },
+  {
+   "name": "cues",
+   "type": "text",
+   "default": "",
+   "maxLength": 200,
+   "what": "Comma-separated per-item entrance times in seconds. Blank entries use the default cascade."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Accent token family used by the card icons."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "How the assembled layout leaves the frame. Default none: the hold ends the film."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"items":"Permissions,Audit trail,Deploy,Search,Drafts,Citations","layout":"grid","columns":3,"cues":"","accent":"violet","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.15,"cue":"swish","gain":0.4}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="grid-card-assemble-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="4.5"
+      data-fps="30"
+    >
+      <div
+        id="grid-card-assemble-mount"
+        class="mount-stage clip"
+        data-composition-id="grid-card-assemble"
+       
+        data-variable-values='{"items":"Permissions,Audit trail,Deploy,Search,Drafts,Citations","layout":"grid","columns":3,"accent":"violet"}'
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="0"
+        data-width="1690"
+        data-height="842"
+       data-popost-variables="--items: Permissions,Audit trail,Deploy,Search,Drafts,Citations; --layout: grid; --columns: 3; --accent: violet; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="grid-card-assemble" data-duration="4.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            background: var(--bg, transparent);
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+            pointer-events: none;
+          }
+
+          .gca-clip {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+          }
+
+          .gca-stage {
+            display: grid;
+            width: var(--gca-stage-w, 88cqw);
+            grid-auto-rows: var(--gca-row-h, 34cqh);
+            gap: var(--space-2, 2.2cqmin);
+            will-change: transform, opacity;
+          }
+
+          .gca-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+            min-height: 0;
+            padding: var(--gca-pad, 4cqh);
+            overflow: hidden;
+            border: 1px solid var(--border, #38404e);
+            border-radius: var(--radius, 1.8cqmin);
+            /* Token surface with a subtle top light so the card reads as a
+               real plane against the stage (no color-mix: keeps the
+               contrast auditor honest). */
+            background:
+              linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.01) 60%),
+              var(--surface, #141a23);
+            will-change: transform, opacity;
+          }
+
+          .gca-icon {
+            flex: 0 0 auto;
+            width: var(--gca-icon, 7cqh);
+            height: var(--gca-icon, 7cqh);
+          }
+
+          .gca-icon path {
+            fill: none;
+            stroke: var(--gca-accent, var(--brand, #71f5a7));
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+          }
+
+          .gca-text {
+            min-width: 0;
+          }
+
+          .gca-label {
+            overflow: hidden;
+            color: var(--fg, #f8fafc);
+            font-size: var(--gca-font, 2.2cqh);
+            font-weight: 500;
+            line-height: 1.25;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            white-space: nowrap;
+          }
+
+          .gca-body {
+            margin-top: var(--gca-body-gap, 1.1cqh);
+            overflow: hidden;
+            color: var(--muted, #94a3b8);
+            font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+            font-size: var(--gca-body-font, 2.6cqh);
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+          }
+
+          /* List rows read horizontally: icon left, text block beside it. */
+          .gca-stage[data-layout="list"] .gca-card {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: var(--space-2, 2.2cqmin);
+          }
+
+          .gca-stage[data-layout="list"] .gca-body {
+            margin-top: var(--gca-body-gap, 0.6cqh);
+          }
+        </style>
+
+        <div
+          id="grid-card-assemble-clip"
+          class="gca-clip clip"
+          data-start="0"
+          data-duration="4.5"
+          data-track-index="0"
+        >
+          <div class="gca-stage" data-slot="items" role="list"></div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            // Literal id, never read off the DOM: the flattening step strips
+            // data-composition-id from the mounted root (see toggle-flip).
+            var compositionId = "grid-card-assemble";
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".gca-stage");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            var itemsValue =
+              vars.items == null || String(vars.items).trim() === ""
+                ? "Capture,Compose,Render,Publish"
+                : String(vars.items);
+            var rawItems = itemsValue
+              .split(",")
+              .map(function (token) {
+                return token.trim();
+              })
+              .filter(function (token) {
+                return token !== "";
+              })
+              .slice(0, 12);
+            if (rawItems.length === 0) rawItems = ["Capture", "Compose", "Render", "Publish"];
+
+            // "Label: body" entries carry a one-line muted body; plain
+            // entries are label-only cards.
+            var entries = rawItems.map(function (raw) {
+              var split = raw.indexOf(":");
+              if (split > 0) {
+                return {
+                  label: raw.slice(0, split).trim(),
+                  body: raw.slice(split + 1).trim(),
+                };
+              }
+              return { label: raw, body: "" };
+            });
+
+            var layout = vars.layout === "list" ? "list" : "grid";
+            var isList = layout === "list";
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            // Each enum choice routes to a DIFFERENT contract token so the
+            // variable stays meaningful under a theme.
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            root.style.setProperty("--gca-accent", accentColors[accent]);
+
+            // Six generic thin-line glyphs cycled by index (48-box paths).
+            var ICONS = [
+              ["M24 44s16-8 16-20V10L24 4 8 10v14c0 12 16 20 16 20z", "M17 23l5 5 10-10"],
+              ["M8 6v34h34", "M16 30l8-9 6 5 10-12"],
+              ["M36 20h-2.5A16 16 0 1 0 18 40h18a10 10 0 0 0 0-20z"],
+              ["M26 4L10 27h10l-3 17 17-24H23l3-16z"],
+              ["M24 6L4 16l20 10 20-10L24 6z", "M4 24l20 10 20-10", "M4 32l20 10 20-10"],
+              ["M14 4h14l8 8v32H14z", "M28 4v8h8", "M20 24h10", "M20 31h7"],
+            ];
+            var SVG_NS = "http://www.w3.org/2000/svg";
+
+            // Content override: a fork may author its own cards inside the
+            // [data-slot="items"] element; then the items variable only
+            // supplies labels for accessibility, not markup.
+            var cards = Array.prototype.slice.call(stage.children);
+            if (cards.length === 0) {
+              cards = entries.map(function (entry, index) {
+                var card = document.createElement("div");
+                card.className = "gca-card";
+                card.setAttribute("role", "listitem");
+
+                var icon = document.createElementNS(SVG_NS, "svg");
+                icon.setAttribute("class", "gca-icon");
+                icon.setAttribute("viewBox", "0 0 48 48");
+                icon.setAttribute("aria-hidden", "true");
+                ICONS[index % ICONS.length].forEach(function (d) {
+                  var path = document.createElementNS(SVG_NS, "path");
+                  path.setAttribute("d", d);
+                  icon.appendChild(path);
+                });
+                card.appendChild(icon);
+
+                var text = document.createElement("div");
+                text.className = "gca-text";
+                var label = document.createElement("div");
+                label.className = "gca-label";
+                label.textContent = entry.label;
+                text.appendChild(label);
+                if (entry.body !== "") {
+                  var body = document.createElement("div");
+                  body.className = "gca-body";
+                  body.textContent = entry.body;
+                  text.appendChild(body);
+                }
+                card.appendChild(text);
+                stage.appendChild(card);
+                return card;
+              });
+            }
+            var count = cards.length;
+            stage.setAttribute("data-layout", layout);
+            stage.setAttribute(
+              "aria-label",
+              entries
+                .map(function (entry) {
+                  return entry.label;
+                })
+                .join(", "),
+            );
+
+            // Layout geometry: columns wrap the grid; list is one column.
+            // 3 or fewer sit on one row; beyond that ceil(sqrt(N)) keeps the
+            // grid near-square (4 -> 2x2, 9 -> 3x3, 12 -> 4x3).
+            var autoColumns = count <= 3 ? count : Math.ceil(Math.sqrt(count));
+            var requested = Math.round(Number(vars.columns)) || 0;
+            var columns =
+              layout === "list"
+                ? 1
+                : Math.max(1, Math.min(4, requested > 0 ? requested : autoColumns));
+            var rows = Math.ceil(count / columns);
+            stage.style.gridTemplateColumns = "repeat(" + columns + ", minmax(0, 1fr))";
+
+            var hasBodies = entries.some(function (entry) {
+              return entry.body !== "";
+            });
+
+            // The assembled wall fills the mount with intent: ~76cqh of
+            // vertical budget split across rows (gap approximated at 3cqh).
+            // Label-only grids take shorter rows so cards stay proportioned.
+            var stageW = isList ? 64 : 88;
+            var rowCap = isList ? 15 : hasBodies ? 38 : 30;
+            var rowH = Math.max(6, Math.min(rowCap, (76 - 3 * (rows - 1)) / rows));
+            root.style.setProperty("--gca-stage-w", stageW + "cqw");
+            root.style.setProperty("--gca-row-h", rowH.toFixed(3) + "cqh");
+
+            // Card internals scale off the row height (set once at mount,
+            // never tweened: cq-unit custom-property tweens break seeks).
+            var pad = rowH * (isList ? 0.16 : 0.12);
+            var iconSize = isList ? rowH * 0.5 : Math.min(rowH * 0.3, 9.5);
+            root.style.setProperty("--gca-pad", pad.toFixed(3) + "cqh");
+            root.style.setProperty("--gca-icon", iconSize.toFixed(3) + "cqh");
+            root.style.setProperty(
+              "--gca-body-gap",
+              (rowH * (isList ? 0.03 : 0.035)).toFixed(3) + "cqh",
+            );
+
+            // Deterministic text fitting: wide-tracked mono label at ~0.75em
+            // per glyph, sans body at ~0.52em; each also bounded by row
+            // height so short mounts stay composed.
+            var maxChars = entries.reduce(function (max, entry) {
+              return Math.max(max, Array.from(entry.label).length);
+            }, 1);
+            var maxBody = entries.reduce(function (max, entry) {
+              return Math.max(max, Array.from(entry.body).length);
+            }, 0);
+            var cellW = stageW / columns;
+            var textW = isList ? cellW * 0.62 : cellW * 0.78;
+            var labelCqw = Math.min(2.6, textW / (maxChars * 0.75));
+            var labelCqh = rowH * (isList ? 0.23 : 0.09);
+            root.style.setProperty(
+              "--gca-font",
+              "min(" + labelCqw.toFixed(3) + "cqw, " + labelCqh.toFixed(3) + "cqh)",
+            );
+            if (maxBody > 0) {
+              var bodyCqw = Math.min(2.2, textW / (maxBody * 0.56));
+              var bodyCqh = rowH * (isList ? 0.19 : 0.095);
+              root.style.setProperty(
+                "--gca-body-font",
+                "min(" + bodyCqw.toFixed(3) + "cqw, " + bodyCqh.toFixed(3) + "cqh)",
+              );
+            }
+
+            // RETIME RANGE: fixed IN cascade, elastic still HOLD, optional OUT.
+            var BASE_START = 0.15;
+            var GAP = 0.1;
+            var TILE_BASE = 0.65;
+            var OUT_BASE = 0.45;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "4.5"));
+            var OUT = exit === "none" ? 0 : Math.min(OUT_BASE, duration * 0.25);
+            var avail = duration - OUT;
+            var TILE = Math.min(TILE_BASE, Math.max(0.2, avail - BASE_START));
+            var latestStart = Math.max(0, avail - TILE);
+            // Default cascade: the last card lands (settle included) around
+            // 60% of the authored duration, so the assembly occupies the
+            // shot instead of finishing in the first quarter and holding
+            // dead. Later cards land deeper, each icon drawing as its card
+            // arrives; the still hold begins after the final landing. Short
+            // mounts fall back to the compressed ~0.1s cascade, and nothing
+            // ever starts past latestStart (every card lands before OUT).
+            var firstStart = Math.min(BASE_START, latestStart);
+            var targetLastStart = Math.min(
+              latestStart,
+              Math.max(0.6 * duration - TILE, BASE_START + GAP * (count - 1)),
+            );
+            var gap = count > 1 ? Math.max(0, targetLastStart - firstStart) / (count - 1) : 0;
+
+            var cueList = String(vars.cues == null ? "" : vars.cues).split(",");
+            var starts = cards.map(function (card, index) {
+              var cue = Number((cueList[index] || "").trim());
+              var hasCue = (cueList[index] || "").trim() !== "" && Number.isFinite(cue);
+              var start = hasCue ? cue : firstStart + gap * index;
+              return Math.max(0, Math.min(start, latestStart));
+            });
+
+            var tl = gsap.timeline({ paused: true });
+
+            // IN: fade + short slide directly into the slot, long-tail settle,
+            // no overshoot. Explicit both-endpoints state so any seek is exact.
+            cards.forEach(function (card, index) {
+              gsap.set(card, { opacity: 0, y: "3cqh" });
+              tl.fromTo(
+                card,
+                { opacity: 0, y: "3cqh" },
+                { opacity: 1, y: "0cqh", duration: TILE, ease: "power3.out" },
+                starts[index],
+              );
+
+              // The icon outline draws on inside the card's settle window
+              // (dash-primed inline so a seek to 0 shows it undrawn).
+              // Attribute-driven (not style): CSS strokeDashoffset changes
+              // under-invalidate the path region in Chrome, leaving stale
+              // stroke fragments on reverse seeks; attributes repaint fully.
+              var paths = card.querySelectorAll(".gca-icon path");
+              var iconStart = TILE * 0.25;
+              var iconAvail = TILE * 0.7;
+              paths.forEach(function (path, j) {
+                var len = path.getTotalLength();
+                path.setAttribute("stroke-dasharray", String(len));
+                path.setAttribute("stroke-dashoffset", String(len));
+                tl.fromTo(
+                  path,
+                  { attr: { "stroke-dashoffset": len } },
+                  {
+                    attr: { "stroke-dashoffset": 0 },
+                    duration: iconAvail * 0.55,
+                    ease: "power2.out",
+                    immediateRender: false,
+                  },
+                  starts[index] + iconStart + (j / paths.length) * iconAvail * 0.45,
+                );
+              });
+            });
+
+            // HOLD: intentionally still. Nothing floats, nothing pushes in.
+
+            // OUT: whole assembled stage leaves together.
+            if (exit !== "none") {
+              var OUT_START = duration - OUT;
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+              if (exit === "up") {
+                tl.to(stage, { y: "-3cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+              }
+            }
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines[compositionId] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["grid-card-assemble-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -2,7 +2,8 @@
 
 Read this before you write a page or restyle one. It covers what the person did not specify. Their own words come
 first, then a design system or existing styles in their project (a tokens or theme file, a component library, notes
-for agents), then what is below.
+for agents), then what is below. A page carried over from an existing web page (a translation, a rebuild, a copy)
+keeps the original's design: read `from-a-page.md` instead.
 
 A page here is a whole document you write, so nothing sets a look for you: no kit, no template, no default theme.
 Whatever you leave undecided shows as a browser default.
@@ -31,10 +32,12 @@ page look made for its subject come from that subject's own world: its materials
 terms. A page for a climbing gym and one for a tax deadline should not share a palette and a typeface.
 
 - Use the real content: the person's own names, numbers, dates and wording. Never lorem ipsum, never "Item 1".
-- Where you must invent examples so the page has something to show, say on the page that they are examples.
+- Where you must invent examples so the page has something to show, say on the page that they are examples, in the
+  section where they first show.
 - Put in at least one detail only this subject has (its real scale, its real categories, its own way of writing a
   date or a score). It costs nothing and it is what makes a plain page feel specific.
 - Do not pad. A section with nothing to say is removed, not filled.
+- Everything the request names goes in, each part at the same depth and finish as the others.
 
 ## Write the tokens first
 
@@ -144,6 +147,8 @@ Then:
 - A `mailto:` or `tel:` link may open nothing for the viewer. Leave the link in, also write the address or number out
   as plain text, and never tell the person a message was sent.
 - A form has nowhere to post: handle `submit` in script with `preventDefault()`.
+- A recurring event's page (a weekly class, a monthly meeting) takes its dates from the usual schedule, lets saved
+  data move or cancel any one of them (date, time and time zone), and shows the first that is not over.
 - A carousel, gallery, slider or anything else that moves sideways is a native scroller: `overflow-x: auto` with
   `scroll-snap-type: x mandatory`, one snapping child per item, `min-width: 0` on each flex or grid child that holds
   it, and Previous and Next buttons plus the left and right arrow keys calling `scrollIntoView` or `scrollTo`.
@@ -158,8 +163,9 @@ fade-and-rise on every section is noise. Wrap all of it in `@media (prefers-redu
 
 Words on the page are part of the design. Write them from the reader's side: name things as they would, in plain
 verbs and sentence case, and say the specific thing instead of the clever one. Each label, hint and message does one
-job. The `<title>` is the page's name in the library and the top bar: a short, specific noun phrase ("Team lunch
-poll"), not a category ("Poll") and not a sentence explaining it.
+job. The `<title>` is the page's name in the library and the top bar: a short, specific noun phrase in sentence case
+("Team lunch poll"), not a category ("Poll") and not a sentence explaining it. When the person already has a name for
+the thing, use it as they wrote it.
 
 Leave out the tics of generated prose: asides set off with dashes, "it's not X, it's Y", a colon that builds up to a
 reveal, invented labels in quotation marks, filler such as "it's worth noting".
@@ -188,8 +194,7 @@ Otherwise treat each as a sign that a choice was skipped:
   place which element owns the space.
 - A library goes beside the page as a file and loads by relative URL; most pages need none. See `charts.md` before
   reaching for a charting library. One the page loads from a CDN anyway is pinned to an exact version
-  (`react@18.3.1`), never a range, a tag or a bare name, and to a release two weeks old or more (anything you already
-  knew of qualifies).
+  (`react@18.3.1`), never a range, a tag or a bare name, and to a release two weeks old or more.
 - No errors in the console. Wrap what can fail (`use()`, storage, parsing what a person typed) so one failure does
   not leave a blank page.
 - Decorative or generative graphics: canvas, or a few simple SVG shapes. Long hand-written path data is a sign the

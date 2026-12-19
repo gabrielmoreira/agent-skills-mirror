@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-copy-alternatives",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "表达替换句库",
+      "summary": "把一句普通表达与更适合某个目的的表达成组展示，并解释适用情境。",
+      "useWhen": "实际句子是交付物；区别于抽象写作原则和情绪翻译对照。",
+      "instructions": "表达目的、原句、替换句、受众与场景",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Copy Alternatives Reference",
+      "summary": "Create an Instagram reference carousel using the copy alternatives reference structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the copy alternatives reference format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-copy-alternatives/page-01-5ce9e9da0fd7.webp",
+    "https://static.popost.ai/templates/instagram-copy-alternatives/page-02-52a9dbae413d.webp",
+    "https://static.popost.ai/templates/instagram-copy-alternatives/page-03-9810c9472e06.webp",
+    "https://static.popost.ai/templates/instagram-copy-alternatives/page-04-218b58088a91.webp",
+    "https://static.popost.ai/templates/instagram-copy-alternatives/page-05-4bd7ae6d4ef7.webp"
+  ],
+  "match": {
+    "goals": [
+      "表达替换句库",
+      "Copy Alternatives Reference",
+      "文案替换",
+      "句子改写",
+      "copy alternatives",
+      "copy pattern cheatsheet",
+      "expression alternatives bank"
+    ],
+    "imageCues": [
+      "深黑绿封面居中窄列高对比衬线，数量引子、超大关键词、较小结尾形成三档字阶，下方配原创对话示意",
+      "内页为明确的文档工具栏＋连续编号的具体前后句，灰色划线旧句与黑色替换句紧密成对，不把九条内容拆成稀疏卡片"
+    ],
+    "exclusions": [
+      "说出口的话与真正含义",
+      "Said and Meant Opinion"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/87a0c2d218610d15c171442fa0146793f71eb2059c094e14b11674ba71eb680b.webp"
+}

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 22 file(s) materialized.
+Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 21 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 22 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 22 |
+| Followed pats | 4 |
+| Files         | 21 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,7 +53,6 @@ Mirror of `EverMind-AI/EverOS` — 26 default patterns, 5 followed patterns, 22 
 
 - `docs/architecture.md`
 - `docs/engineering.md`
-- `docs/github-sync.md`
 - `.claude/rules/init-py-and-reexport.md`
 - `benchmarks/README.md`
 
@@ -84,7 +83,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 19 | → | [`benchmarks/README.md`](benchmarks/README.md) |
 | 20 | → | [`docs/architecture.md`](docs/architecture.md) |
 | 21 | → | [`docs/engineering.md`](docs/engineering.md) |
-| 22 | → | [`docs/github-sync.md`](docs/github-sync.md) |
 
 ---
 

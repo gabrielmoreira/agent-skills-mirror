@@ -80,7 +80,7 @@ flowchart TB
         Router --> XLSX["formats.excel.table_parser.parse_xlsx"]
         Router --> MD["formats.markdown.parser.parse_md"]
         Router --> IMG["formats.image.parser.parse_image"]
-        PDF --> DF["pd.DataFrame (ALL_DF_COLS)"]
+        PDF --> DF["pd.DataFrame (PARSER_DF_COLUMNS)"]
         DOCX --> DF
         XLSX --> DF
         MD --> DF
@@ -104,7 +104,7 @@ flowchart TB
         Pipeline --> Explore["agent_explore"]
         Explore --> Cursor["AGENT_EXPLORE_HARNESS=cursor_sdk"]
         Explore --> Own["AGENT_EXPLORE_HARNESS=openai"]
-        Classic --> Channels["map_unit_discovery: path+content BM25 -> RRF"]
+        Classic --> Channels["map_unit_discovery: path+content BM25 -> RRF (OpenSearch; PostgreSQL when self-hosted)"]
         Channels --> Rank["rank_retrieval_candidates"]
         Cursor --> Tools["corpus.* tools + harness.run_episode"]
         Own --> Tools
@@ -260,7 +260,7 @@ DataFrame is an internal detail. Below is the complete schema.
     "AI_Security_Report.docx": {
       "chunks_count": 155,
       "types": { "image": 13, "table": 1, "text": 141 },
-      "top_keywords": ["model", "security", "ai", "operations", "artificial_intelligence"],
+      "top_entities": ["organization:openai", "person:sam altman", "location:san francisco"],
       "top_summary": "This document includes: Legal Notice, Foreword, 1. Overview, ...",
       "created_at": "2026-05-09T09:14:12.422208+00:00"
     }
@@ -271,9 +271,9 @@ DataFrame is an internal detail. Below is the complete schema.
 
 | Field | Description |
 |:---|:---|
-| `files.{name}.top_keywords` | TF-IDF top keywords across all chunks (used for cross-doc edge scoring) |
+| `files.{name}.top_entities` | Distinct typed entities across all chunks as `type:text` (used for cross-doc edge scoring) |
 | `files.{name}.top_summary` | Auto-generated outline of top-level headings (injected by `load_nav_top_summary()`) |
-| `edges[]` | Cross-document edges with `{source, target, weight, shared_keywords}` when keyword overlap ≥ 0.8 |
+| `edges[]` | Cross-document edges with `{source, target, weight, shared_entities}` when entity overlap ≥ 0.8 |
 
 ### `chunks.json` — Per-Document Chunk Records
 
@@ -292,8 +292,7 @@ chunk objects. Three chunk types exist:
     "length": 220,
     "summary": "",
     "page_nums": [],
-    "tokens": ["model", "technology", "market", "research", "report"],
-    "keywords": [],
+    "entities": [{ "text": "AI Security Report", "type": "organization" }],
     "connect_to": [
       {
         "target": "2e2beffc-90b2-5429-8ee7-3c49260a1204",
@@ -319,8 +318,6 @@ chunk objects. Three chunk types exist:
     "summary": "image-1\nThe image displays a tech theme...",
     "page_nums": [],
     "file_path": "images/image-1 ai_model.png",
-    "keywords": [],
-    "tokens": [],
     "connect_to": [
       { "target": "d88e4c47-3c48-5bdf-b849-693c00453021", "relation": "embedded_by" }
     ]
@@ -341,8 +338,10 @@ chunk objects. Three chunk types exist:
     "summary": "table-1\nThe table shows the architecture layers...",
     "page_nums": [],
     "file_path": "tables/table-1 ai_architecture.html",
-    "keywords": ["AI_Capabilities", "Security_Engine", "Intelligent_Collaboration"],
-    "tokens": []
+    "entities": [
+      { "text": "Architecture Layer", "type": "column" },
+      { "text": "AI Capabilities", "type": "column" }
+    ]
   }
 }
 ```
@@ -357,8 +356,7 @@ chunk objects. Three chunk types exist:
 | `path` | `str` | Hierarchical path: `{kb}/{file}/{section1}/{section2}/...` for text; `images/...` or `tables/...` for assets |
 | `metadata.length` | `int` | Character count of content |
 | `metadata.summary` | `str` | LLM summary (images/tables: `"image-N\n{description}"`) |
-| `metadata.entities` | `list[{text, type}]` | Typed entities extracted from content or asset VLM/LLM analysis |
-| `metadata.keywords` | `list[str]` | LLM-extracted keywords (semicolon-split from DataFrame) |
+| `metadata.entities` | `list[{text, type}]` | Typed entities extracted from content or asset VLM/LLM analysis; Excel tables without LLM entities use their column headers (`type: "column"`) |
 | `metadata.page_nums` | `list[int]` | Source page numbers (PDF only) |
 | `metadata.file_path` | `str` | Relative asset path for images/tables |
 | `metadata.connect_to` | `list[ConnectionValue]` | Cross-chunk relations (body↔image/table embeddings) |
@@ -432,10 +430,11 @@ The `HIERARCHY` field is a nested dict representing the full heading tree
 discovered by `structure.layout_parser.pred_titles()`. Each key is a heading title;
 its value is a dict of child headings (empty `{}` for leaf nodes).
 
-### Intermediate DataFrame (`ALL_DF_COLS`)
+### Intermediate DataFrame (`PARSER_DF_COLUMNS`)
 
-Parsers internally produce a `pd.DataFrame` with columns:
-`content, path, type, length, keywords, summary, know_id, tokens, connectto, addtime, page_nums`.
+Parsers internally produce a `pd.DataFrame` with the columns defined in
+`document_parser/support/parser_rows.py`:
+`content, path, type, length, summary, know_id, tokens, connectto, addtime, page_nums, entities, asset_title, extra_metadata`.
 This is converted to `ChunkPayload` objects via `dataframe_chunk_converter.dataframe_to_chunks()`
 before persisting to `chunks.json`. The DataFrame is a transient internal format;
 debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
@@ -486,7 +485,7 @@ debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
 | `term_search_text` | `Text` | Pre-tokenized for term/grep channel |
 | `source_chunk_path` | `Text` | Original parser path |
 | `file_path` | `Text` | Asset reference (`images/x.jpg`) |
-| `chunk_metadata` | `JSON` | Keywords, tokens, connect_to, etc. |
+| `chunk_metadata` | `JSON` | Summary, entities, connect_to, etc. |
 | `sort_order` | `Integer` | Display order |
 
 #### `graph_nodes`
@@ -496,7 +495,7 @@ debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
 | `node_id` | `String(128)` PK | `doc:{document_id}` |
 | `node_kind` | `String(32)` | `document` (only doc-level nodes) |
 | `owner_document_id` | FK → `documents` | Source document |
-| `properties` | `JSON` | `{source_file_name, top_keywords, chunks_count, types, top_summary}` |
+| `properties` | `JSON` | `{source_file_name, top_entities, chunks_count, types, top_summary}` |
 
 #### `graph_edges`
 
@@ -505,8 +504,8 @@ debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
 | `edge_id` | `String(160)` PK | `related:{doc_a}<->{doc_b}` (sorted pair) |
 | `edge_kind` | `String(32)` | `related` |
 | `source_node_id` / `target_node_id` | FK → `graph_nodes` | Connected docs |
-| `weight` | `Float` | Keyword overlap score (≥ 0.8 threshold) |
-| `properties` | `JSON` | `{shared_keywords, connection_count}` |
+| `weight` | `Float` | Typed-entity overlap score (≥ 0.8 threshold) |
+| `properties` | `JSON` | `{edge_basis, shared_entities, connection_count}` |
 | `is_directed` | `Boolean` | Always `False` for related edges |
 
 ### Publication Logic
@@ -520,13 +519,32 @@ debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
    - `content_search_text`: Tokenized content + summary
    - `path_search_text`: Tokenized file name + section path + summary
    - `term_search_text`: Raw content + path for substring grep
+   The scored index is built separately by `services/retrieval/lexical/`, in the
+   selected search backend (see [Search Backend](#search-backend)).
 4. **Graph**: `DocumentGraphService.publish_document_graph()` creates doc-level
-   `GraphNode` with TF-IDF keywords, then keyword-overlap `GraphEdge`s to peer
-   documents (min 3 shared keywords, score ≥ 0.8).
+   `GraphNode` with its typed entities, then entity-overlap `GraphEdge`s to peer
+   documents (min 2 shared entities, score ≥ 0.8).
 
 ---
 
 ## Stage ⑤: Retrieval Engine
+
+### Search Backend
+
+`KNOWHERE_LEXICAL_BACKEND` selects the service that holds the lexical index:
+
+- **OpenSearch** (`opensearch`) is the default here and what the hosted service
+  (staging and production) runs. Develop and test on it first.
+- **PostgreSQL** (`postgresql`) is the default of `knowhere-self-hosted`, where
+  OpenSearch is optional. It is supported, so do not break it. A feature that
+  needs OpenSearch must return a clear validation error on PostgreSQL, as
+  document replacement does.
+
+The `lexical_backend_control` row records a database's backend on first use.
+Changing the setting does not move an index: search and indexing fail until the
+two match. Never branch on the environment; only the value of the setting
+differs. See
+[ADR 0032](docs/adr/0032-use-opensearch-by-default-and-support-postgresql-for-self-hosting.md).
 
 ### Entry Point
 
@@ -535,7 +553,8 @@ debug CSVs (`preds_*.csv`) are saved alongside for troubleshooting.
 Core retrieval internals are grouped by ownership:
 
 - `execution/`: request shaping, route selection (classic / agent_explore / small_corpus), and public response projection.
-- `search/`: `map_unit_discovery` (persisted map-unit BM25 discovery; incomplete or incompatible indexes raise), scoring, section filters, candidate ranking.
+- `lexical/`: the OpenSearch index (publication, reads, cleanup, backups) and backend control.
+- `search/`: `map_unit_discovery` (map-unit BM25 discovery on the selected backend; incomplete or incompatible PostgreSQL indexes raise), scoring, section filters, candidate ranking.
 - `hydration/`: row/path/reference hydration, inline assets, and result assembly.
 - `agent_explore/` + `agent_tools/`: agent retrieval when `use_agentic` is on. Harness is `cursor_sdk` (Cursor) or `openai` (Knowhere's own).
 - `trace/`: `DecisionTraceStep` mapping and `TraceRecorder`.
@@ -548,14 +567,18 @@ Per-request `use_agentic`: `False` → classic top-K (map-unit BM25); `True` →
 
 #### Classic Mode (map-unit BM25)
 
-Primary path is `search.map_unit_discovery.map_unit_discovery`: Python BM25Okapi
-over the persisted `document_map_unit_tokens` index, path and content channels
-only, fused by RRF. An incomplete or incompatible map-unit index raises.
+Primary path is `search.map_unit_discovery.map_unit_discovery`. It scores the
+path and content channels only and fuses them by RRF:
+
+- **OpenSearch**: `lexical.discovery.discoverOpenSearch` searches the
+  namespace's OpenSearch index, one query per channel.
+- **PostgreSQL**: Python BM25Okapi over the persisted `document_map_unit_tokens`
+  index. An incomplete or incompatible map-unit index raises.
 
 ```mermaid
 flowchart LR
-    Q[Query] --> P["Path channel: BM25 over document_map_unit_tokens (channel=path)"]
-    Q --> C["Content channel: BM25 over document_map_unit_tokens (channel=content)"]
+    Q[Query] --> P["Path channel: BM25 on the search backend"]
+    Q --> C["Content channel: BM25 on the search backend"]
     P --> RRF["RRF Fusion (k=60)"]
     C --> RRF
     RRF --> Rank[rank_retrieval_candidates]
@@ -662,7 +685,7 @@ identifiers to find the nearest valid text.
 uv sync --all-packages
 cp apps/api/.env.example apps/api/.env
 cp apps/worker/.env.example apps/worker/.env
-./deploy/local-dev/start-dev.sh        # PostgreSQL, Redis, LocalStack
+./deploy/local-dev/start-dev.sh        # PostgreSQL, Redis, OpenSearch, LocalStack
 cd apps/api && uv run main.py          # API on :5005
 cd apps/worker && uv run worker.py     # Celery worker
 ```
@@ -694,4 +717,5 @@ make check         # Both lint + typecheck
 | OpenAPI docs | `http://localhost:5005/docs` |
 | PostgreSQL | `localhost:5432` |
 | Redis | `localhost:6379` |
+| OpenSearch | `http://127.0.0.1:9200` |
 | LocalStack (S3) | `http://localhost:4566` |

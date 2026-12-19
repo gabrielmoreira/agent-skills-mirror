@@ -40,6 +40,7 @@ With a repo template: keep its headings, order, and checkboxes, follow then dele
   - mermaid when parts relate (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`), with only the nodes the change touches;
   - a `diff` block for a before and after of an existing shape: the few lines that carry the change, or a sketched tree or rule;
   - a table for items that share attributes.
+- **Decisions**, right after What and before Merge danger: each call the work made that no message from the user settled, with its reason in a line, so a reviewer can question it before it merges. Take the calls from three sources only: the assumptions a brief listed that the user never answered, the `decide` entries of a logbook that chose something this diff holds (a discarded round, a restarted owner, or a pause stays out), and the decisions the implement skill's report names. The part appears only when the work made such calls; with none of these sources in hand, leave it out.
 - **Merge danger**, prose, after What:
   - **Reversible**: yes, or no when a revert leaves something behind (a migration, deleted data, a published API, sent emails), with the reason in a sentence.
   - **Blast radius**: one paragraph of about three sentences: size (contained, moderate, wide), what else now behaves differently, and what stays as it was where a reader would worry. `git grep` every changed function, type, route, env var, schema field, and config key until each one's callers and consumers are accounted for.

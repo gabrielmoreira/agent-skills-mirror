@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `dontbesilent2025/dbskill` — 26 default patterns, 0 followed patterns, 196 file(s) materialized.
+Mirror of `dontbesilent2025/dbskill` — 26 default patterns, 0 followed patterns, 201 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `dontbesilent2025/dbskill` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 196 |
+| Files         | 201 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -169,92 +169,97 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 108 | ✓ | [`skills/dbs-speak-human/agents/openai.yaml`](skills/dbs-speak-human/agents/openai.yaml) |
 | 109 | ✓ | [`skills/dbs-speak-human/references/checklist.md`](skills/dbs-speak-human/references/checklist.md) |
 | 110 | ✓ | [`skills/dbs-speak-human/SKILL.md`](skills/dbs-speak-human/SKILL.md) |
-| 111 | ✓ | [`skills/dbs-spread/agents/openai.yaml`](skills/dbs-spread/agents/openai.yaml) |
-| 112 | ✓ | [`skills/dbs-spread/SKILL.md`](skills/dbs-spread/SKILL.md) |
-| 113 | ✓ | [`skills/dbs-standard-answer/agents/openai.yaml`](skills/dbs-standard-answer/agents/openai.yaml) |
-| 114 | ✓ | [`skills/dbs-standard-answer/SKILL.md`](skills/dbs-standard-answer/SKILL.md) |
-| 115 | ✓ | [`skills/dbs-sync-to-dondon/agents/openai.yaml`](skills/dbs-sync-to-dondon/agents/openai.yaml) |
-| 116 | ✓ | [`skills/dbs-sync-to-dondon/scripts/dondon-ca.pem`](skills/dbs-sync-to-dondon/scripts/dondon-ca.pem) |
-| 117 | ✓ | [`skills/dbs-sync-to-dondon/scripts/sync_material.py`](skills/dbs-sync-to-dondon/scripts/sync_material.py) |
-| 118 | ✓ | [`skills/dbs-sync-to-dondon/SKILL.md`](skills/dbs-sync-to-dondon/SKILL.md) |
-| 119 | ✓ | [`skills/dbs-team-drive/agents/openai.yaml`](skills/dbs-team-drive/agents/openai.yaml) |
-| 120 | ✓ | [`skills/dbs-team-drive/references/source-cards.md`](skills/dbs-team-drive/references/source-cards.md) |
-| 121 | ✓ | [`skills/dbs-team-drive/scripts/drive.py`](skills/dbs-team-drive/scripts/drive.py) |
-| 122 | ✓ | [`skills/dbs-team-drive/scripts/feishu_pull.py`](skills/dbs-team-drive/scripts/feishu_pull.py) |
-| 123 | ✓ | [`skills/dbs-team-drive/scripts/test_team_drive.py`](skills/dbs-team-drive/scripts/test_team_drive.py) |
-| 124 | ✓ | [`skills/dbs-team-drive/scripts/todo.py`](skills/dbs-team-drive/scripts/todo.py) |
-| 125 | ✓ | [`skills/dbs-team-drive/SKILL.md`](skills/dbs-team-drive/SKILL.md) |
-| 126 | ✓ | [`skills/dbs-theory-grounding/agents/openai.yaml`](skills/dbs-theory-grounding/agents/openai.yaml) |
-| 127 | ✓ | [`skills/dbs-theory-grounding/SKILL.md`](skills/dbs-theory-grounding/SKILL.md) |
-| 128 | ✓ | [`skills/dbs-title-cover-intro/agents/openai.yaml`](skills/dbs-title-cover-intro/agents/openai.yaml) |
-| 129 | ✓ | [`skills/dbs-title-cover-intro/references/angle-development.md`](skills/dbs-title-cover-intro/references/angle-development.md) |
-| 130 | ✓ | [`skills/dbs-title-cover-intro/references/angle-discovery-fast.md`](skills/dbs-title-cover-intro/references/angle-discovery-fast.md) |
-| 131 | ✓ | [`skills/dbs-title-cover-intro/references/angle-theory-sources.md`](skills/dbs-title-cover-intro/references/angle-theory-sources.md) |
-| 132 | ✓ | [`skills/dbs-title-cover-intro/references/candidate-selection.md`](skills/dbs-title-cover-intro/references/candidate-selection.md) |
-| 133 | ✓ | [`skills/dbs-title-cover-intro/references/cover-title.md`](skills/dbs-title-cover-intro/references/cover-title.md) |
-| 134 | ✓ | [`skills/dbs-title-cover-intro/references/material-selection.md`](skills/dbs-title-cover-intro/references/material-selection.md) |
-| 135 | ✓ | [`skills/dbs-title-cover-intro/references/module-handoff.md`](skills/dbs-title-cover-intro/references/module-handoff.md) |
-| 136 | ✓ | [`skills/dbs-title-cover-intro/references/opening-continuity.md`](skills/dbs-title-cover-intro/references/opening-continuity.md) |
-| 137 | ✓ | [`skills/dbs-title-cover-intro/references/production-state.md`](skills/dbs-title-cover-intro/references/production-state.md) |
-| 138 | ✓ | [`skills/dbs-title-cover-intro/references/promise-check.md`](skills/dbs-title-cover-intro/references/promise-check.md) |
-| 139 | ✓ | [`skills/dbs-title-cover-intro/references/title-surfaces.md`](skills/dbs-title-cover-intro/references/title-surfaces.md) |
-| 140 | ✓ | [`skills/dbs-title-cover-intro/references/topic-ladder.md`](skills/dbs-title-cover-intro/references/topic-ladder.md) |
-| 141 | ✓ | [`skills/dbs-title-cover-intro/references/writing-rules.md`](skills/dbs-title-cover-intro/references/writing-rules.md) |
-| 142 | ✓ | [`skills/dbs-title-cover-intro/SKILL.md`](skills/dbs-title-cover-intro/SKILL.md) |
-| 143 | ✓ | [`skills/dbs-update/agents/openai.yaml`](skills/dbs-update/agents/openai.yaml) |
-| 144 | ✓ | [`skills/dbs-update/references/retired-skills.json`](skills/dbs-update/references/retired-skills.json) |
-| 145 | ✓ | [`skills/dbs-update/scripts/cleanup_retired_skills.py`](skills/dbs-update/scripts/cleanup_retired_skills.py) |
-| 146 | ✓ | [`skills/dbs-update/SKILL.md`](skills/dbs-update/SKILL.md) |
-| 147 | ✓ | [`skills/dbs-video-extract/agents/openai.yaml`](skills/dbs-video-extract/agents/openai.yaml) |
-| 148 | ✓ | [`skills/dbs-video-extract/references/api-setup.md`](skills/dbs-video-extract/references/api-setup.md) |
-| 149 | ✓ | [`skills/dbs-video-extract/references/douyin-cli.md`](skills/dbs-video-extract/references/douyin-cli.md) |
-| 150 | ✓ | [`skills/dbs-video-extract/references/qingdou-api.md`](skills/dbs-video-extract/references/qingdou-api.md) |
-| 151 | ✓ | [`skills/dbs-video-extract/references/tikhub-api.md`](skills/dbs-video-extract/references/tikhub-api.md) |
-| 152 | ✓ | [`skills/dbs-video-extract/scripts/configure_api_key.py`](skills/dbs-video-extract/scripts/configure_api_key.py) |
-| 153 | ✓ | [`skills/dbs-video-extract/scripts/douyin_cli.py`](skills/dbs-video-extract/scripts/douyin_cli.py) |
-| 154 | ✓ | [`skills/dbs-video-extract/scripts/extract_video_transcript.py`](skills/dbs-video-extract/scripts/extract_video_transcript.py) |
-| 155 | ✓ | [`skills/dbs-video-extract/scripts/extract_video.py`](skills/dbs-video-extract/scripts/extract_video.py) |
-| 156 | ✓ | [`skills/dbs-video-extract/scripts/tikhub_api.py`](skills/dbs-video-extract/scripts/tikhub_api.py) |
-| 157 | ✓ | [`skills/dbs-video-extract/SKILL.md`](skills/dbs-video-extract/SKILL.md) |
-| 158 | ✓ | [`skills/dbs-video-info-overlay/agents/openai.yaml`](skills/dbs-video-info-overlay/agents/openai.yaml) |
-| 159 | ✓ | [`skills/dbs-video-info-overlay/references/card-styles.md`](skills/dbs-video-info-overlay/references/card-styles.md) |
-| 160 | ✓ | [`skills/dbs-video-info-overlay/references/export-and-verify.md`](skills/dbs-video-info-overlay/references/export-and-verify.md) |
-| 161 | ✓ | [`skills/dbs-video-info-overlay/references/info-increment.md`](skills/dbs-video-info-overlay/references/info-increment.md) |
-| 162 | ✓ | [`skills/dbs-video-info-overlay/references/layout-safe-zone.md`](skills/dbs-video-info-overlay/references/layout-safe-zone.md) |
-| 163 | ✓ | [`skills/dbs-video-info-overlay/references/style-samples.jpg`](skills/dbs-video-info-overlay/references/style-samples.jpg) |
-| 164 | ✓ | [`skills/dbs-video-info-overlay/scripts/assemble_overlay.swift`](skills/dbs-video-info-overlay/scripts/assemble_overlay.swift) |
-| 165 | ✓ | [`skills/dbs-video-info-overlay/scripts/build_card.py`](skills/dbs-video-info-overlay/scripts/build_card.py) |
-| 166 | ✓ | [`skills/dbs-video-info-overlay/scripts/env.sh`](skills/dbs-video-info-overlay/scripts/env.sh) |
-| 167 | ✓ | [`skills/dbs-video-info-overlay/scripts/make_preview.sh`](skills/dbs-video-info-overlay/scripts/make_preview.sh) |
-| 168 | ✓ | [`skills/dbs-video-info-overlay/scripts/next_output_dir.py`](skills/dbs-video-info-overlay/scripts/next_output_dir.py) |
-| 169 | ✓ | [`skills/dbs-video-info-overlay/scripts/probe_video.sh`](skills/dbs-video-info-overlay/scripts/probe_video.sh) |
-| 170 | ✓ | [`skills/dbs-video-info-overlay/scripts/render_segments.py`](skills/dbs-video-info-overlay/scripts/render_segments.py) |
-| 171 | ✓ | [`skills/dbs-video-info-overlay/scripts/setup_tools.sh`](skills/dbs-video-info-overlay/scripts/setup_tools.sh) |
-| 172 | ✓ | [`skills/dbs-video-info-overlay/scripts/style_preview.py`](skills/dbs-video-info-overlay/scripts/style_preview.py) |
-| 173 | ✓ | [`skills/dbs-video-info-overlay/scripts/verify_alpha.swift`](skills/dbs-video-info-overlay/scripts/verify_alpha.swift) |
-| 174 | ✓ | [`skills/dbs-video-info-overlay/SKILL.md`](skills/dbs-video-info-overlay/SKILL.md) |
-| 175 | ✓ | [`skills/dbs-video-navigation/agents/openai.yaml`](skills/dbs-video-navigation/agents/openai.yaml) |
-| 176 | ✓ | [`skills/dbs-video-navigation/assets/blue.json`](skills/dbs-video-navigation/assets/blue.json) |
-| 177 | ✓ | [`skills/dbs-video-navigation/references/runtime.md`](skills/dbs-video-navigation/references/runtime.md) |
-| 178 | ✓ | [`skills/dbs-video-navigation/references/standards.md`](skills/dbs-video-navigation/references/standards.md) |
-| 179 | ✓ | [`skills/dbs-video-navigation/references/transcription.md`](skills/dbs-video-navigation/references/transcription.md) |
-| 180 | ✓ | [`skills/dbs-video-navigation/scripts/navigation.py`](skills/dbs-video-navigation/scripts/navigation.py) |
-| 181 | ✓ | [`skills/dbs-video-navigation/scripts/test_navigation.py`](skills/dbs-video-navigation/scripts/test_navigation.py) |
-| 182 | ✓ | [`skills/dbs-video-navigation/scripts/text.swift`](skills/dbs-video-navigation/scripts/text.swift) |
-| 183 | ✓ | [`skills/dbs-video-navigation/SKILL.md`](skills/dbs-video-navigation/SKILL.md) |
-| 184 | ✓ | [`skills/dbs-wechat-html/agents/openai.yaml`](skills/dbs-wechat-html/agents/openai.yaml) |
-| 185 | ✓ | [`skills/dbs-wechat-html/SKILL.md`](skills/dbs-wechat-html/SKILL.md) |
-| 186 | ✓ | [`skills/dbs-wechat-html/templates/styles.md`](skills/dbs-wechat-html/templates/styles.md) |
-| 187 | ✓ | [`skills/dbs/agents/openai.yaml`](skills/dbs/agents/openai.yaml) |
-| 188 | ✓ | [`skills/dbs/numbered-prompts/825/PROMPT.md`](skills/dbs/numbered-prompts/825/PROMPT.md) |
-| 189 | ✓ | [`skills/dbs/numbered-prompts/allocation.json`](skills/dbs/numbered-prompts/allocation.json) |
-| 190 | ✓ | [`skills/dbs/numbered-prompts/catalog.json`](skills/dbs/numbered-prompts/catalog.json) |
-| 191 | ✓ | [`skills/dbs/references/composition-contract.md`](skills/dbs/references/composition-contract.md) |
-| 192 | ✓ | [`skills/dbs/references/official-skill-names.txt`](skills/dbs/references/official-skill-names.txt) |
-| 193 | ✓ | [`skills/dbs/scripts/check-update.sh`](skills/dbs/scripts/check-update.sh) |
-| 194 | ✓ | [`skills/dbs/scripts/list-official-skills.py`](skills/dbs/scripts/list-official-skills.py) |
-| 195 | ✓ | [`skills/dbs/scripts/numbered-prompts.py`](skills/dbs/scripts/numbered-prompts.py) |
-| 196 | ✓ | [`skills/dbs/SKILL.md`](skills/dbs/SKILL.md) |
+| 111 | ✓ | [`skills/dbs-speed-up/agents/openai.yaml`](skills/dbs-speed-up/agents/openai.yaml) |
+| 112 | ✓ | [`skills/dbs-speed-up/scripts/install_statusline.py`](skills/dbs-speed-up/scripts/install_statusline.py) |
+| 113 | ✓ | [`skills/dbs-speed-up/scripts/progress.py`](skills/dbs-speed-up/scripts/progress.py) |
+| 114 | ✓ | [`skills/dbs-speed-up/scripts/statusline.py`](skills/dbs-speed-up/scripts/statusline.py) |
+| 115 | ✓ | [`skills/dbs-speed-up/SKILL.md`](skills/dbs-speed-up/SKILL.md) |
+| 116 | ✓ | [`skills/dbs-spread/agents/openai.yaml`](skills/dbs-spread/agents/openai.yaml) |
+| 117 | ✓ | [`skills/dbs-spread/SKILL.md`](skills/dbs-spread/SKILL.md) |
+| 118 | ✓ | [`skills/dbs-standard-answer/agents/openai.yaml`](skills/dbs-standard-answer/agents/openai.yaml) |
+| 119 | ✓ | [`skills/dbs-standard-answer/SKILL.md`](skills/dbs-standard-answer/SKILL.md) |
+| 120 | ✓ | [`skills/dbs-sync-to-dondon/agents/openai.yaml`](skills/dbs-sync-to-dondon/agents/openai.yaml) |
+| 121 | ✓ | [`skills/dbs-sync-to-dondon/scripts/dondon-ca.pem`](skills/dbs-sync-to-dondon/scripts/dondon-ca.pem) |
+| 122 | ✓ | [`skills/dbs-sync-to-dondon/scripts/sync_material.py`](skills/dbs-sync-to-dondon/scripts/sync_material.py) |
+| 123 | ✓ | [`skills/dbs-sync-to-dondon/SKILL.md`](skills/dbs-sync-to-dondon/SKILL.md) |
+| 124 | ✓ | [`skills/dbs-team-drive/agents/openai.yaml`](skills/dbs-team-drive/agents/openai.yaml) |
+| 125 | ✓ | [`skills/dbs-team-drive/references/source-cards.md`](skills/dbs-team-drive/references/source-cards.md) |
+| 126 | ✓ | [`skills/dbs-team-drive/scripts/drive.py`](skills/dbs-team-drive/scripts/drive.py) |
+| 127 | ✓ | [`skills/dbs-team-drive/scripts/feishu_pull.py`](skills/dbs-team-drive/scripts/feishu_pull.py) |
+| 128 | ✓ | [`skills/dbs-team-drive/scripts/test_team_drive.py`](skills/dbs-team-drive/scripts/test_team_drive.py) |
+| 129 | ✓ | [`skills/dbs-team-drive/scripts/todo.py`](skills/dbs-team-drive/scripts/todo.py) |
+| 130 | ✓ | [`skills/dbs-team-drive/SKILL.md`](skills/dbs-team-drive/SKILL.md) |
+| 131 | ✓ | [`skills/dbs-theory-grounding/agents/openai.yaml`](skills/dbs-theory-grounding/agents/openai.yaml) |
+| 132 | ✓ | [`skills/dbs-theory-grounding/SKILL.md`](skills/dbs-theory-grounding/SKILL.md) |
+| 133 | ✓ | [`skills/dbs-title-cover-intro/agents/openai.yaml`](skills/dbs-title-cover-intro/agents/openai.yaml) |
+| 134 | ✓ | [`skills/dbs-title-cover-intro/references/angle-development.md`](skills/dbs-title-cover-intro/references/angle-development.md) |
+| 135 | ✓ | [`skills/dbs-title-cover-intro/references/angle-discovery-fast.md`](skills/dbs-title-cover-intro/references/angle-discovery-fast.md) |
+| 136 | ✓ | [`skills/dbs-title-cover-intro/references/angle-theory-sources.md`](skills/dbs-title-cover-intro/references/angle-theory-sources.md) |
+| 137 | ✓ | [`skills/dbs-title-cover-intro/references/candidate-selection.md`](skills/dbs-title-cover-intro/references/candidate-selection.md) |
+| 138 | ✓ | [`skills/dbs-title-cover-intro/references/cover-title.md`](skills/dbs-title-cover-intro/references/cover-title.md) |
+| 139 | ✓ | [`skills/dbs-title-cover-intro/references/material-selection.md`](skills/dbs-title-cover-intro/references/material-selection.md) |
+| 140 | ✓ | [`skills/dbs-title-cover-intro/references/module-handoff.md`](skills/dbs-title-cover-intro/references/module-handoff.md) |
+| 141 | ✓ | [`skills/dbs-title-cover-intro/references/opening-continuity.md`](skills/dbs-title-cover-intro/references/opening-continuity.md) |
+| 142 | ✓ | [`skills/dbs-title-cover-intro/references/production-state.md`](skills/dbs-title-cover-intro/references/production-state.md) |
+| 143 | ✓ | [`skills/dbs-title-cover-intro/references/promise-check.md`](skills/dbs-title-cover-intro/references/promise-check.md) |
+| 144 | ✓ | [`skills/dbs-title-cover-intro/references/title-surfaces.md`](skills/dbs-title-cover-intro/references/title-surfaces.md) |
+| 145 | ✓ | [`skills/dbs-title-cover-intro/references/topic-ladder.md`](skills/dbs-title-cover-intro/references/topic-ladder.md) |
+| 146 | ✓ | [`skills/dbs-title-cover-intro/references/writing-rules.md`](skills/dbs-title-cover-intro/references/writing-rules.md) |
+| 147 | ✓ | [`skills/dbs-title-cover-intro/SKILL.md`](skills/dbs-title-cover-intro/SKILL.md) |
+| 148 | ✓ | [`skills/dbs-update/agents/openai.yaml`](skills/dbs-update/agents/openai.yaml) |
+| 149 | ✓ | [`skills/dbs-update/references/retired-skills.json`](skills/dbs-update/references/retired-skills.json) |
+| 150 | ✓ | [`skills/dbs-update/scripts/cleanup_retired_skills.py`](skills/dbs-update/scripts/cleanup_retired_skills.py) |
+| 151 | ✓ | [`skills/dbs-update/SKILL.md`](skills/dbs-update/SKILL.md) |
+| 152 | ✓ | [`skills/dbs-video-extract/agents/openai.yaml`](skills/dbs-video-extract/agents/openai.yaml) |
+| 153 | ✓ | [`skills/dbs-video-extract/references/api-setup.md`](skills/dbs-video-extract/references/api-setup.md) |
+| 154 | ✓ | [`skills/dbs-video-extract/references/douyin-cli.md`](skills/dbs-video-extract/references/douyin-cli.md) |
+| 155 | ✓ | [`skills/dbs-video-extract/references/qingdou-api.md`](skills/dbs-video-extract/references/qingdou-api.md) |
+| 156 | ✓ | [`skills/dbs-video-extract/references/tikhub-api.md`](skills/dbs-video-extract/references/tikhub-api.md) |
+| 157 | ✓ | [`skills/dbs-video-extract/scripts/configure_api_key.py`](skills/dbs-video-extract/scripts/configure_api_key.py) |
+| 158 | ✓ | [`skills/dbs-video-extract/scripts/douyin_cli.py`](skills/dbs-video-extract/scripts/douyin_cli.py) |
+| 159 | ✓ | [`skills/dbs-video-extract/scripts/extract_video_transcript.py`](skills/dbs-video-extract/scripts/extract_video_transcript.py) |
+| 160 | ✓ | [`skills/dbs-video-extract/scripts/extract_video.py`](skills/dbs-video-extract/scripts/extract_video.py) |
+| 161 | ✓ | [`skills/dbs-video-extract/scripts/tikhub_api.py`](skills/dbs-video-extract/scripts/tikhub_api.py) |
+| 162 | ✓ | [`skills/dbs-video-extract/SKILL.md`](skills/dbs-video-extract/SKILL.md) |
+| 163 | ✓ | [`skills/dbs-video-info-overlay/agents/openai.yaml`](skills/dbs-video-info-overlay/agents/openai.yaml) |
+| 164 | ✓ | [`skills/dbs-video-info-overlay/references/card-styles.md`](skills/dbs-video-info-overlay/references/card-styles.md) |
+| 165 | ✓ | [`skills/dbs-video-info-overlay/references/export-and-verify.md`](skills/dbs-video-info-overlay/references/export-and-verify.md) |
+| 166 | ✓ | [`skills/dbs-video-info-overlay/references/info-increment.md`](skills/dbs-video-info-overlay/references/info-increment.md) |
+| 167 | ✓ | [`skills/dbs-video-info-overlay/references/layout-safe-zone.md`](skills/dbs-video-info-overlay/references/layout-safe-zone.md) |
+| 168 | ✓ | [`skills/dbs-video-info-overlay/references/style-samples.jpg`](skills/dbs-video-info-overlay/references/style-samples.jpg) |
+| 169 | ✓ | [`skills/dbs-video-info-overlay/scripts/assemble_overlay.swift`](skills/dbs-video-info-overlay/scripts/assemble_overlay.swift) |
+| 170 | ✓ | [`skills/dbs-video-info-overlay/scripts/build_card.py`](skills/dbs-video-info-overlay/scripts/build_card.py) |
+| 171 | ✓ | [`skills/dbs-video-info-overlay/scripts/env.sh`](skills/dbs-video-info-overlay/scripts/env.sh) |
+| 172 | ✓ | [`skills/dbs-video-info-overlay/scripts/make_preview.sh`](skills/dbs-video-info-overlay/scripts/make_preview.sh) |
+| 173 | ✓ | [`skills/dbs-video-info-overlay/scripts/next_output_dir.py`](skills/dbs-video-info-overlay/scripts/next_output_dir.py) |
+| 174 | ✓ | [`skills/dbs-video-info-overlay/scripts/probe_video.sh`](skills/dbs-video-info-overlay/scripts/probe_video.sh) |
+| 175 | ✓ | [`skills/dbs-video-info-overlay/scripts/render_segments.py`](skills/dbs-video-info-overlay/scripts/render_segments.py) |
+| 176 | ✓ | [`skills/dbs-video-info-overlay/scripts/setup_tools.sh`](skills/dbs-video-info-overlay/scripts/setup_tools.sh) |
+| 177 | ✓ | [`skills/dbs-video-info-overlay/scripts/style_preview.py`](skills/dbs-video-info-overlay/scripts/style_preview.py) |
+| 178 | ✓ | [`skills/dbs-video-info-overlay/scripts/verify_alpha.swift`](skills/dbs-video-info-overlay/scripts/verify_alpha.swift) |
+| 179 | ✓ | [`skills/dbs-video-info-overlay/SKILL.md`](skills/dbs-video-info-overlay/SKILL.md) |
+| 180 | ✓ | [`skills/dbs-video-navigation/agents/openai.yaml`](skills/dbs-video-navigation/agents/openai.yaml) |
+| 181 | ✓ | [`skills/dbs-video-navigation/assets/blue.json`](skills/dbs-video-navigation/assets/blue.json) |
+| 182 | ✓ | [`skills/dbs-video-navigation/references/runtime.md`](skills/dbs-video-navigation/references/runtime.md) |
+| 183 | ✓ | [`skills/dbs-video-navigation/references/standards.md`](skills/dbs-video-navigation/references/standards.md) |
+| 184 | ✓ | [`skills/dbs-video-navigation/references/transcription.md`](skills/dbs-video-navigation/references/transcription.md) |
+| 185 | ✓ | [`skills/dbs-video-navigation/scripts/navigation.py`](skills/dbs-video-navigation/scripts/navigation.py) |
+| 186 | ✓ | [`skills/dbs-video-navigation/scripts/test_navigation.py`](skills/dbs-video-navigation/scripts/test_navigation.py) |
+| 187 | ✓ | [`skills/dbs-video-navigation/scripts/text.swift`](skills/dbs-video-navigation/scripts/text.swift) |
+| 188 | ✓ | [`skills/dbs-video-navigation/SKILL.md`](skills/dbs-video-navigation/SKILL.md) |
+| 189 | ✓ | [`skills/dbs-wechat-html/agents/openai.yaml`](skills/dbs-wechat-html/agents/openai.yaml) |
+| 190 | ✓ | [`skills/dbs-wechat-html/SKILL.md`](skills/dbs-wechat-html/SKILL.md) |
+| 191 | ✓ | [`skills/dbs-wechat-html/templates/styles.md`](skills/dbs-wechat-html/templates/styles.md) |
+| 192 | ✓ | [`skills/dbs/agents/openai.yaml`](skills/dbs/agents/openai.yaml) |
+| 193 | ✓ | [`skills/dbs/numbered-prompts/825/PROMPT.md`](skills/dbs/numbered-prompts/825/PROMPT.md) |
+| 194 | ✓ | [`skills/dbs/numbered-prompts/allocation.json`](skills/dbs/numbered-prompts/allocation.json) |
+| 195 | ✓ | [`skills/dbs/numbered-prompts/catalog.json`](skills/dbs/numbered-prompts/catalog.json) |
+| 196 | ✓ | [`skills/dbs/references/composition-contract.md`](skills/dbs/references/composition-contract.md) |
+| 197 | ✓ | [`skills/dbs/references/official-skill-names.txt`](skills/dbs/references/official-skill-names.txt) |
+| 198 | ✓ | [`skills/dbs/scripts/check-update.sh`](skills/dbs/scripts/check-update.sh) |
+| 199 | ✓ | [`skills/dbs/scripts/list-official-skills.py`](skills/dbs/scripts/list-official-skills.py) |
+| 200 | ✓ | [`skills/dbs/scripts/numbered-prompts.py`](skills/dbs/scripts/numbered-prompts.py) |
+| 201 | ✓ | [`skills/dbs/SKILL.md`](skills/dbs/SKILL.md) |
 
 ---
 

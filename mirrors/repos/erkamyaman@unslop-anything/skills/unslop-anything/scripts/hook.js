@@ -91,7 +91,7 @@ function sessionState(sessionId) {
 function run() {
   let payload;
   try {
-    payload = JSON.parse(fs.readFileSync(0, "utf8"));
+    payload = JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""));
   } catch {
     return finish();
   }

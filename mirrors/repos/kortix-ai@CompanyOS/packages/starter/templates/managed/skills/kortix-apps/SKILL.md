@@ -101,6 +101,8 @@ inside `$BUILD`, stage again with
 | flag `config_volume` off, or on before the project folder import ran | `<checkout>/apps/storefront` | the same folder |
 | project folder live (flag on, folder imported), mounted at `/drives/project` | `/drives/project/Apps/storefront` (Files: Project → Apps → storefront) | a copy in a stage folder outside the checkout, `~/.cache/kortix/build/storefront` |
 | project folder live, not mounted in this session | an error: the reason and the fix | the same error |
+| project folder read-only or not mounted for your agent, the App's folder shared with your agent at Can edit | the App folder's own read-write mount, for example `/drives/storefront` | a copy in the stage folder |
+| project folder not mounted for your agent, the App's folder not shared with it | an error that names the folders this session mounts | the same error |
 
 - **Edit in `$SRC`. Install and build in `$BUILD`.** Never run `npm install` or
   a build in the project folder: `node_modules` and build output would fill a
@@ -109,7 +111,10 @@ inside `$BUILD`, stage again with
   source without `node_modules`, replaces its copy on every run (build output
   too) and keeps the `node_modules` it installed before. Run it after each
   edit, before the build: never between a build and its deploy. It works when
-  the project folder is read-only; only the edit needs write access.
+  the project folder is read-only; only the edit needs write access. When the
+  project folder is read-only, `source` prints a read-only note. Ask a person
+  to share the App's folder with your agent at Can edit; `source` then prints
+  the folder's own read-write mount.
 - `stage` writes a `.kortix-stage` file in its folder and never empties a
   folder without one: `--to` a folder that is not empty and that `stage` did
   not make is refused, and so is a folder in a git work tree that does not

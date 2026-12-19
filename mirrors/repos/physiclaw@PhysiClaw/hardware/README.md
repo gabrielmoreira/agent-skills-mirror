@@ -48,25 +48,58 @@ Run `make hw-help` for all hardware targets or
 
 ### Assembly video and stills
 
-Install Blender 5.x, FFmpeg with `ffprobe` and `libx264`, and `rsvg-convert`
-from librsvg. The build generates each scene from the CAD models and Python
-code. Make changes in the sources so they survive the next build.
+Install Blender 5.x. The build checks `PATH` first, then the standard
+installation directories on macOS, Windows and Linux. To use a specific
+installation, set `BLENDER` to the full path of the executable
+(`blender.exe` on Windows).
 
-| Task | Command |
-| --- | --- |
-| List chapters and durations | `make hw-blender ARGS=--list` |
-| Generate all editable scenes | `make hw-blender` |
-| Generate the finished assembly scene | `make hw-blender ARGS=23` |
-| Render stills from the last frame of chapter 23 | `make hw-blender ARGS=--pictures` |
-| Render chapter 01, the opening demonstration | `make hw-video ARGS=01` |
-| Render all chapters and the complete video | `make hw-video` |
-| Join existing chapter videos without rendering | `make hw-video ARGS=--join` |
+For video, install FFmpeg with the `libx264` encoder and make sure
+`ffmpeg` and `ffprobe` are on `PATH`.
 
-All output goes to `hardware/output/blender/`. Open `scenes/chapter-23.blend`
-to inspect the finished machine. The `draft/` directory holds the stills,
-chapter videos and `PhysiClaw-assembly.mp4` at 540p with 6 samples. Add
-`--final` to render at 1080p with 64 samples in `final/`. Both video presets
-use 24 fps.
+Test the setup with `make video ARGS=24` or the equivalent command
+below. Chapter 24 renders the three-second end card without building the
+CAD model. The first video build also generates the full soundtrack.
+
+```sh
+uv run --locked --group cad python -m hardware blender --video 24
+```
+
+`make video` runs `make hw-video` at 540p. `make video-hd` selects 1080p.
+Both default to high quality at 24 fps.
+
+| Task | 540p | 1080p |
+| --- | --- | --- |
+| Render the full video | `make video` | `make video-hd` |
+| Render chapter 10 | `make video ARGS=10` | `make video-hd ARGS=10` |
+| Preview chapter 10 at low quality | `make video ARGS="10 --quality low"` | `make video-hd ARGS="10 --quality low"` |
+| Join existing clips | `make video ARGS=--join` | `make video-hd ARGS=--join` |
+| Render stills from chapter 23 | `make hw-blender ARGS=--pictures` | `make hw-blender ARGS="--pictures --resolution 1080p"` |
+
+At either resolution, `--quality high` uses up to 64 samples per pixel and
+adds motion blur to animation. `--quality low` uses 6 samples without motion
+blur. The end card uses 64 samples in both modes.
+
+The build saves clips and `PhysiClaw-assembly.mp4` in
+`hardware/output/blender/<resolution>/<quality>/` and stills in its
+`pictures/` subdirectory.
+
+**To resume, rerun the same command without `--force`.** Keep
+`hardware/output/blender/` and its `.cache/` folder intact. The build reuses
+completed chapters and frames when the scenes and render settings match.
+
+- `--force` rebuilds the selected scenes and renders every frame again.
+- `--join` uses all 24 clips at the selected resolution and quality. Render
+  any changed chapters first.
+- `VERBOSE=1` shows Blender logs. `NO_COLOR=1` disables terminal colors.
+
+Run `make hw-blender ARGS=--list` to see chapter numbers, titles and durations.
+Use `make hw-blender` to build all editable scenes in `scenes/`, or
+`make hw-blender ARGS=23` for the assembled machine. See the
+[Blender source guide](blender/README.md) to edit a chapter.
+
+The command-line renderer uses Apple Metal or NVIDIA OptiX when available
+and falls back to the CPU. It reports the selected device without changing
+Blender's saved preferences. Generated `.blend` files default to the CPU.
 
 ## Where to make changes
 
@@ -76,7 +109,7 @@ use 24 fps.
 | A dimension used by both CAD and documents | The specification beside the model. For example, [the MGN9H rail specification](parts/standard/mgn9h_spec.py) supplies mounting-hole positions for CAD and fastener counts for the guides. |
 | An assembly step or one of its illustrations | [Procedures](assembly/procedures/) define the assembly. [Annotations](assembly/annotation/) add figure highlights and callouts. The procedure filename identifies the step in exports, cache entries and figure references. |
 | The purchasing list, manual, sourcing guide or frame drawings | The [document source guide](documents/README.md) lists the files for each. |
-| Assembly video | [Chapters and timing](blender/chapters.py), [scene construction](blender/scene/), [animation](blender/animation/) and [music](blender/music.py) |
+| Assembly video | [Chapter files](blender/README.md#find-a-chapter), [studio lighting](blender/scene/studio.py) and [music](blender/music/) |
 | Batch STEP exports | [Part exporter](parts/export.py) |
 | Release packaging or verification | [Archive contents and validation](release_bundle.py) and [the release workflow](release.py) |
 

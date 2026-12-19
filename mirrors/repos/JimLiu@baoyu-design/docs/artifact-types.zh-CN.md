@@ -18,7 +18,7 @@ Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套
 | `data` | [Data 数据看板](types/data.zh-CN.md) | 实时看板、KPI 记分卡、可独立嵌入的交互图表、周期报告与滚动叙事 | 实时文档库（`db/dash/meta.json`） | CSV、TSV、JSON、文本、Excel（经 Agent 转换）、实时 MCP 连接器 | PDF、HTML、JSON（及 `.zip` 归档） | 支持 |
 | `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、纯文本、Word（`.docx`）、PDF、HTML（及 `.zip` 归档） | 否 |
 | `motion` | [Motion 短动画](types/motion.zh-CN.md) | 动画故事、录屏演示、发布短片、科普动画、片头片尾和 GIF | 实时文档库（`db/film/meta.json`） | 图片、字体、音频、视频、影片源码 ZIP，可选录屏和相机录制 | MP4、GIF，可选 MOV、独立 HTML 和含 SRT 字幕的源码 ZIP | 支持 |
-| `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接） | —（可发布到 Node 或 Cloudflare 站点） | 否 |
+| `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单；按网址翻译、复刻或保存副本的网页 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接）；在本机按网址镜像的网页（`capture`） | —（可发布到 Node 或 Cloudflare 站点） | 否 |
 
 Design 页面上的画板较多时，点击预览即可优先加载对应的画板。
 在缩放菜单里打开**画布帧率**（Canvas FPS），可查看平移或缩放时的画布帧率和最大帧间隔。
@@ -26,6 +26,8 @@ Design 页面上的画板较多时，点击预览即可优先加载对应的画�
 在 Design 里，可以用浮动工具栏设置文字格式，打开「属性 → 调整」预览选中元素的效果。原型运行时也能缩放和平移。制作[多屏原型](types/design.zh-CN.md#多屏原型)时，可以单独编辑每一屏，从 Main 播放完整流程。Design 还支持拖框评论。评论框随对应布局移动或缩放，Agent 可以读到留言时框内元素的摘要。
 
 在 Design、白板、幻灯片、表格和文档的工具栏上双指捏合，默认只缩放内容，工具栏大小不变。评论模式下的标注工具栏也一样。
+Motion 还可以按时切换一组标题卡，或在转动的地球上画出行程。开启麦克风降噪后，新录音会在本机处理。
+
 在 Motion 中，可以分别捏合缩放时间线和并排显示的版本网格。这些编辑器的顶部标题栏都不响应捏合。
 
 在 Motion 中，可以用画面下方的场景卡片找到镜头，在卡片上点一下或拖动就能移动播放头，拖过的一段还可以评论或循环播放，评论以图钉显示在卡片上方。编辑工具在时间轴下面。从顶栏打开「版本历史」即可预览旧版，恢复后会多出一个新版本。Page 内置的助手和下载工具也遵循所有者的分享设置。
@@ -44,7 +46,7 @@ Design 页面上的画板较多时，点击预览即可优先加载对应的画�
 - **Design 还是 Whiteboard？** 关注视觉质感、像素级 UI 排版、字体细节、可点击高保真原型或海报打印时选 **`design`**；需要空间化发散讨论、贴便利贴、画流程图/架构草图、多人自由协作时选 **`whiteboard`**。
 - **Data 还是 Sheets？** 需要管理层看板、定制 d3 可视化、滚动叙事报告，或直连 MCP 数据源自动刷新数据时选 **`data`**；需要单元格网格、电子表格公式、带筛选的数据表、下拉菜单或交付 Excel（`.xlsx`）时选 **`sheets`**。
 - **Motion 还是 Slides？** 核心是时间轴动效、节奏编排、配乐/旁白以及导出 MP4 或 GIF 时选 **`motion`**；需要演讲者手动翻页控制节奏时选 **`slides`**。
-- **最后才选 Page**：只有上面的类型都不合适时才选 **`page`**：Agent 写成一张 HTML 页面的小型交互内容（小工具、计算器、小游戏、解释页），按声明开放运行时能力。
+- **最后才选 Page**：只有上面的类型都不合适时才选 **`page`**：Agent 写成一张 HTML 页面的小型交互内容（小工具、计算器、小游戏、解释页），按声明开放运行时能力。给出网址要翻译、复刻或保存副本的网页也用 `page`：Agent 把原网页自己的图片、SVG、字体、样式表和脚本搬过来，而不是重画。
 - **先建 Design System**：如果已有品牌规范、前端组件库，或要持续产出多份同一品牌的视觉作品，建议先做一份 **`design-system`**，之后 **`design`**、**`slides`**、**`data`** 和 **`motion`** 都能一键安装并复用同一套配色、字体和组件。
 
 > **给 Agent 的提示：** 如果用户没有在 `/open-artifacts` 后指定类型 ID，调用 `Artifact {action: "quickstart", intent: "<用户意图>"}`，daemon 会推荐最匹配的已安装类型，并在 `related` 中列出可复用的现有作品（例如已有的 `design-system`）。
@@ -66,6 +68,7 @@ Open Artifacts 内部有三种存储模式，外加自由页面，了解它们�
 4. **自由页面（`page`）**
    - 就是文件夹本身：`<root>/index.html` 是 Agent 整张写好的页面，旁边放它要用的文件。它没有自己的编辑器，数据通过声明的运行时能力保存（`db/`、`_blobs/`、`comments.json`）。
    - Agent 用文件工具（或 `Artifact {action: "publish", url, files}`）写 `index.html`，用 `publish` 的 `capabilities` 参数声明能力。
+   - 声明 `comments` 后，用户可以点击页面或用 Tab 和 Enter 写评论。自行绘制内容的页面可以为[讨论和草稿](types/page.zh-CN.md#评论在哪里)定位图钉。
    - 给文本框设置稳定的 `id`，便于[实时更新](types/page.zh-CN.md#核心功能)时保留当前输入框里的草稿和选区。
 
 所有类型共用 `<root>/_blobs/`（通过 `upload` 写入的内容寻址附件）、`<root>/comments.json` 和 `<root>/history/`。
@@ -116,4 +119,4 @@ Open Artifacts 只凭确定的迹象判断「另一台设备」：运行它的�
 - [Data（数据看板）](types/data.zh-CN.md) — 追溯指标、按图表分享、选中单元格提问、跟随协作者和改编报告
 - [Docs（协作文档）](types/docs.zh-CN.md) — 多标签页活文档、按标签页和标题导航的大纲、浮动格式工具栏、可拖动行列的表格、智能芯片、修订建议、图表、SVG 和 Mermaid 图示、写作与审阅工具、Word/PDF 导入导出
 - [Motion（短动画）](types/motion.zh-CN.md) — 用关键帧调动效，剪场景、录旁白，分组管理不同剪辑，导出单个场景或整部影片。
-- [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息、模型、连接器工具）
+- [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息、模型、连接器工具）；在本机上还能在自己的某个元素里实时显示另一件作品或它的一部分

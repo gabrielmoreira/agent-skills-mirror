@@ -1,0 +1,80 @@
+{
+  "name": "popost",
+  "version": "4.6.30",
+  "description": "popost Skill and CLI: reproduce videos, create and reproduce image posts, edit canvas and Studio projects, and save social inspiration links in coding agents such as Codex and Claude Code.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "CLIPCAT AI LTD",
+  "homepage": "https://popost.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PopostAI/popost.git",
+    "directory": "skills/popost"
+  },
+  "keywords": [
+    "popost",
+    "skill",
+    "agent",
+    "codex",
+    "claude-code",
+    "social-media",
+    "xiaohongshu",
+    "carousel",
+    "video-replication",
+    "html"
+  ],
+  "type": "module",
+  "bin": {
+    "popost": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
+    "agents/",
+    "references/",
+    "templates/",
+    "assets/canvas/",
+    "assets/project-starter/",
+    "assets/mock/",
+    "assets/video/",
+    "assets/fonts/palette.json",
+    "assets/fonts/NOTICE.txt",
+    "assets/fonts/css/",
+    "assets/fonts/*/LICENSE",
+    "assets/*.json",
+    "assets/*.txt"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build:video && node build.mjs",
+    "build:deck": "node bundles/build-deck.mjs",
+    "check:deck": "node bundles/build-deck.mjs --check",
+    "build:video": "node bundles/build-video.mjs",
+    "check:video": "node bundles/build-video.mjs --check",
+    "typecheck": "tsc -p tsconfig.json && tsc -p bundles/tsconfig.json",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "gsap": "3.15.1",
+    "htmlparser2": "^12.0.0",
+    "playwright-core": "1.64.1",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "three": "0.147.0"
+  }
+}

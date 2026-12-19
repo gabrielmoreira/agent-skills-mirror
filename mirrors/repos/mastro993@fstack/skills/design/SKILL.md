@@ -11,7 +11,7 @@ Turn an approved spec or a technical design question into a **decision**: the **
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Start a subagent that runs this skill as the `create` role in [roles.md](../chef/roles.md), stepped up for a design that can't be undone, such as a stored data format, a public API, or a migration: every slice of the build inherits the shape.
+Resolve the `create` role as [roles.md](../chef/roles.md) says, stepped up for a design that can't be undone, such as a stored data format, a public API, or a migration: every slice of the build inherits the shape. When it resolves to a model other than yours or an effort above yours, hand this skill to a subagent on that model; otherwise run it in this session.
 
 ## Steps
 

@@ -1,0 +1,583 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/spain-map, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its fonts drawn by roles of the Skill's font library, linked from the project (../css/<role>.css); d3 and topojson-client (ISC License) put into the page in the parts its maps use (tools/video/hyperframes-vendor/d3-maps.min.js), with the map data it fetched: es-atlas 0.6.0 (MIT License, Copyright (c) 2016-2018 Martín González; data: Instituto Geográfico Nacional de España, CC BY 4.0); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Spain Map</title>
+    
+    
+    
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+/*! The parts of d3 and topojson that the HyperFrames registry's maps use, built by esbuild from d3-maps.entry.js (beside this file):
+ d3-geo 3.1.1 (Copyright 2010-2024 Mike Bostock), d3-array 3.2.4 (Copyright 2010-2023 Mike Bostock), internmap 2.0.3 (Copyright 2021
+ Mike Bostock), d3-selection 3.0.0 (Copyright 2010-2021 Mike Bostock), topojson-client 3.1.0 (Copyright 2012-2019 Michael Bostock).
+ ISC License: Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted,
+ provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE
+ AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO
+ EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION
+ WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
+(()=>{var Y=class{constructor(){this._partials=new Float64Array(32),this._n=0}add(n){let r=this._partials,e=0;for(let o=0;o<this._n&&o<32;o++){let i=r[o],f=n+i,u=Math.abs(n)<Math.abs(i)?n-(f-i):i-(f-n);u&&(r[e++]=u),n=f}return r[e]=n,this._n=e+1,this}valueOf(){let n=this._partials,r=this._n,e,o,i,f=0;if(r>0){for(f=n[--r];r>0&&(e=f,o=n[--r],f=e+o,i=o-(f-e),!i););r>0&&(i<0&&n[r-1]<0||i>0&&n[r-1]>0)&&(o=i*2,e=f+o,o==e-f&&(f=e))}return f}};function*bo(t){for(let n of t)yield*n}function It(t){return Array.from(bo(t))}function dt(t,n,r){t=+t,n=+n,r=(o=arguments.length)<2?(n=t,t=0,1):o<3?1:+r;for(var e=-1,o=Math.max(0,Math.ceil((n-t)/r))|0,i=new Array(o);++e<o;)i[e]=t+e*r;return i}var S=1e-6,_t=1e-12,N=Math.PI,B=N/2,zt=N/4,W=N*2,I=180/N,P=N/180,C=Math.abs,Ft=Math.atan,U=Math.atan2,M=Math.cos,Zt=Math.ceil,rr=Math.exp;var En=Math.hypot,bt=Math.log,Sn=Math.pow,_=Math.sin,ft=Math.sign||function(t){return t>0?1:t<0?-1:0},D=Math.sqrt,_n=Math.tan;function or(t){return t>1?0:t<-1?N:Math.acos(t)}function Z(t){return t>1?B:t<-1?-B:Math.asin(t)}function ee(t){return(t=_(t/2))*t}function G(){}function An(t,n){t&&ar.hasOwnProperty(t.type)&&ar[t.type](t,n)}var ir={Feature:function(t,n){An(t.geometry,n)},FeatureCollection:function(t,n){for(var r=t.features,e=-1,o=r.length;++e<o;)An(r[e].geometry,n)}},ar={Sphere:function(t,n){n.sphere()},Point:function(t,n){t=t.coordinates,n.point(t[0],t[1],t[2])},MultiPoint:function(t,n){for(var r=t.coordinates,e=-1,o=r.length;++e<o;)t=r[e],n.point(t[0],t[1],t[2])},LineString:function(t,n){re(t.coordinates,n,0)},MultiLineString:function(t,n){for(var r=t.coordinates,e=-1,o=r.length;++e<o;)re(r[e],n,0)},Polygon:function(t,n){fr(t.coordinates,n)},MultiPolygon:function(t,n){for(var r=t.coordinates,e=-1,o=r.length;++e<o;)fr(r[e],n)},GeometryCollection:function(t,n){for(var r=t.geometries,e=-1,o=r.length;++e<o;)An(r[e],n)}};function re(t,n,r){var e=-1,o=t.length-r,i;for(n.lineStart();++e<o;)i=t[e],n.point(i[0],i[1],i[2]);n.lineEnd()}function fr(t,n){var r=-1,e=t.length;for(n.polygonStart();++r<e;)re(t[r],n,1);n.polygonEnd()}function it(t,n){t&&ir.hasOwnProperty(t.type)?ir[t.type](t,n):An(t,n)}var Kt=new Y,ur=new Y,lr,sr,oe,ie,ae,st={point:G,lineStart:G,lineEnd:G,polygonStart:function(){Kt=new Y,st.lineStart=Ko,st.lineEnd=Jo},polygonEnd:function(){var t=+Kt;ur.add(t<0?W+t:t),this.lineStart=this.lineEnd=this.point=G},sphere:function(){ur.add(W)}};function Ko(){st.point=Qo}function Jo(){cr(lr,sr)}function Qo(t,n){st.point=cr,lr=t,sr=n,t*=P,n*=P,oe=t,ie=M(n=n/2+zt),ae=_(n)}function cr(t,n){t*=P,n*=P,n=n/2+zt;var r=t-oe,e=r>=0?1:-1,o=e*r,i=M(n),f=_(n),u=ae*f,p=ie*i+u*M(o),c=u*e*_(o);Kt.add(U(c,p)),oe=t,ie=i,ae=f}function At(t){return[U(t[1],t[0]),Z(t[2])]}function at(t){var n=t[0],r=t[1],e=M(r);return[e*M(n),e*_(n),_(r)]}function Jt(t,n){return t[0]*n[0]+t[1]*n[1]+t[2]*n[2]}function gt(t,n){return[t[1]*n[2]-t[2]*n[1],t[2]*n[0]-t[0]*n[2],t[0]*n[1]-t[1]*n[0]]}function Mn(t,n){t[0]+=n[0],t[1]+=n[1],t[2]+=n[2]}function Qt(t,n){return[t[0]*n,t[1]*n,t[2]*n]}function Mt(t){var n=D(t[0]*t[0]+t[1]*t[1]+t[2]*t[2]);t[0]/=n,t[1]/=n,t[2]/=n}var H,nt,O,rt,Pt,dr,gr,kt,jt,yt,xt,vt={point:fe,lineStart:pr,lineEnd:mr,polygonStart:function(){vt.point=xr,vt.lineStart=jo,vt.lineEnd=ti,jt=new Y,st.polygonStart()},polygonEnd:function(){st.polygonEnd(),vt.point=fe,vt.lineStart=pr,vt.lineEnd=mr,Kt<0?(H=-(O=180),nt=-(rt=90)):jt>S?rt=90:jt<-S&&(nt=-90),xt[0]=H,xt[1]=O},sphere:function(){H=-(O=180),nt=-(rt=90)}};function fe(t,n){yt.push(xt=[H=t,O=t]),n<nt&&(nt=n),n>rt&&(rt=n)}function vr(t,n){var r=at([t*P,n*P]);if(kt){var e=gt(kt,r),o=[e[1],-e[0],0],i=gt(o,e);Mt(i),i=At(i);var f=t-Pt,u=f>0?1:-1,p=i[0]*I*u,c,a=C(f)>180;a^(u*Pt<p&&p<u*t)?(c=i[1]*I,c>rt&&(rt=c)):(p=(p+360)%360-180,a^(u*Pt<p&&p<u*t)?(c=-i[1]*I,c<nt&&(nt=c)):(n<nt&&(nt=n),n>rt&&(rt=n))),a?t<Pt?et(H,t)>et(H,O)&&(O=t):et(t,O)>et(H,O)&&(H=t):O>=H?(t<H&&(H=t),t>O&&(O=t)):t>Pt?et(H,t)>et(H,O)&&(O=t):et(t,O)>et(H,O)&&(H=t)}else yt.push(xt=[H=t,O=t]);n<nt&&(nt=n),n>rt&&(rt=n),kt=r,Pt=t}function pr(){vt.point=vr}function mr(){xt[0]=H,xt[1]=O,vt.point=fe,kt=null}function xr(t,n){if(kt){var r=t-Pt;jt.add(C(r)>180?r+(r>0?360:-360):r)}else dr=t,gr=n;st.point(t,n),vr(t,n)}function jo(){st.lineStart()}function ti(){xr(dr,gr),st.lineEnd(),C(jt)>S&&(H=-(O=180)),xt[0]=H,xt[1]=O,kt=null}function et(t,n){return(n-=t)<0?n+360:n}function ni(t,n){return t[0]-n[0]}function hr(t,n){return t[0]<=t[1]?t[0]<=n&&n<=t[1]:n<t[0]||t[1]<n}function ue(t){var n,r,e,o,i,f,u;if(rt=O=-(H=nt=1/0),yt=[],it(t,vt),r=yt.length){for(yt.sort(ni),n=1,e=yt[0],i=[e];n<r;++n)o=yt[n],hr(e,o[0])||hr(e,o[1])?(et(e[0],o[1])>et(e[0],e[1])&&(e[1]=o[1]),et(o[0],e[1])>et(e[0],e[1])&&(e[0]=o[0])):i.push(e=o);for(f=-1/0,r=i.length-1,n=0,e=i[r];n<=r;e=o,++n)o=i[n],(u=et(e[1],o[0]))>f&&(f=u,H=o[0],O=e[1])}return yt=xt=null,H===1/0||nt===1/0?[[NaN,NaN],[NaN,NaN]]:[[H,nt],[O,rt]]}var tn,Pn,Rn,Cn,Nn,qn,Ln,In,le,se,ce,Er,Sr,K,J,Q,ut={sphere:G,point:pe,lineStart:yr,lineEnd:wr,polygonStart:function(){ut.lineStart=oi,ut.lineEnd=ii},polygonEnd:function(){ut.lineStart=yr,ut.lineEnd=wr}};function pe(t,n){t*=P,n*=P;var r=M(n);nn(r*M(t),r*_(t),_(n))}function nn(t,n,r){++tn,Rn+=(t-Rn)/tn,Cn+=(n-Cn)/tn,Nn+=(r-Nn)/tn}function yr(){ut.point=ei}function ei(t,n){t*=P,n*=P;var r=M(n);K=r*M(t),J=r*_(t),Q=_(n),ut.point=ri,nn(K,J,Q)}function ri(t,n){t*=P,n*=P;var r=M(n),e=r*M(t),o=r*_(t),i=_(n),f=U(D((f=J*i-Q*o)*f+(f=Q*e-K*i)*f+(f=K*o-J*e)*f),K*e+J*o+Q*i);Pn+=f,qn+=f*(K+(K=e)),Ln+=f*(J+(J=o)),In+=f*(Q+(Q=i)),nn(K,J,Q)}function wr(){ut.point=pe}function oi(){ut.point=ai}function ii(){_r(Er,Sr),ut.point=pe}function ai(t,n){Er=t,Sr=n,t*=P,n*=P,ut.point=_r;var r=M(n);K=r*M(t),J=r*_(t),Q=_(n),nn(K,J,Q)}function _r(t,n){t*=P,n*=P;var r=M(n),e=r*M(t),o=r*_(t),i=_(n),f=J*i-Q*o,u=Q*e-K*i,p=K*o-J*e,c=En(f,u,p),a=Z(c),l=c&&-a/c;le.add(l*f),se.add(l*u),ce.add(l*p),Pn+=a,qn+=a*(K+(K=e)),Ln+=a*(J+(J=o)),In+=a*(Q+(Q=i)),nn(K,J,Q)}function me(t){tn=Pn=Rn=Cn=Nn=qn=Ln=In=0,le=new Y,se=new Y,ce=new Y,it(t,ut);var n=+le,r=+se,e=+ce,o=En(n,r,e);return o<_t&&(n=qn,r=Ln,e=In,Pn<S&&(n=Rn,r=Cn,e=Nn),o=En(n,r,e),o<_t)?[NaN,NaN]:[U(r,n)*I,Z(e/o)*I]}function en(t,n){function r(e,o){return e=t(e,o),n(e[0],e[1])}return t.invert&&n.invert&&(r.invert=function(e,o){return e=n.invert(e,o),e&&t.invert(e[0],e[1])}),r}function he(t,n){return C(t)>N&&(t-=Math.round(t/W)*W),[t,n]}he.invert=he;function de(t,n,r){return(t%=W)?n||r?en(Mr(t),Pr(n,r)):Mr(t):n||r?Pr(n,r):he}function Ar(t){return function(n,r){return n+=t,C(n)>N&&(n-=Math.round(n/W)*W),[n,r]}}function Mr(t){var n=Ar(t);return n.invert=Ar(-t),n}function Pr(t,n){var r=M(t),e=_(t),o=M(n),i=_(n);function f(u,p){var c=M(p),a=M(u)*c,l=_(u)*c,s=_(p),m=s*r+a*e;return[U(l*o-m*i,a*r-s*e),Z(m*o+l*i)]}return f.invert=function(u,p){var c=M(p),a=M(u)*c,l=_(u)*c,s=_(p),m=s*o-l*i;return[U(l*o+s*i,a*r+m*e),Z(m*r-a*e)]},f}function Rr(t){t=de(t[0]*P,t[1]*P,t.length>2?t[2]*P:0);function n(r){return r=t(r[0]*P,r[1]*P),r[0]*=I,r[1]*=I,r}return n.invert=function(r){return r=t.invert(r[0]*P,r[1]*P),r[0]*=I,r[1]*=I,r},n}function Nr(t,n,r,e,o,i){if(r){var f=M(n),u=_(n),p=e*r;o==null?(o=n+e*W,i=n-p/2):(o=Cr(f,o),i=Cr(f,i),(e>0?o<i:o>i)&&(o+=e*W));for(var c,a=o;e>0?a>i:a<i;a-=p)c=At([f,-u*M(a),-u*_(a)]),t.point(c[0],c[1])}}function Cr(t,n){n=at(n),n[0]-=t,Mt(n);var r=or(-n[1]);return((-n[2]<0?-r:r)+W-S)%W}function zn(){var t=[],n;return{point:function(r,e,o){n.push([r,e,o])},lineStart:function(){t.push(n=[])},lineEnd:G,rejoin:function(){t.length>1&&t.push(t.pop().concat(t.shift()))},result:function(){var r=t;return t=[],n=null,r}}}function Tt(t,n){return C(t[0]-n[0])<S&&C(t[1]-n[1])<S}function Fn(t,n,r,e){this.x=t,this.z=n,this.o=r,this.e=e,this.v=!1,this.n=this.p=null}function kn(t,n,r,e,o){var i=[],f=[],u,p;if(t.forEach(function(h){if(!((y=h.length-1)<=0)){var y,v=h[0],w=h[y],E;if(Tt(v,w)){if(!v[2]&&!w[2]){for(o.lineStart(),u=0;u<y;++u)o.point((v=h[u])[0],v[1]);o.lineEnd();return}w[0]+=2*S}i.push(E=new Fn(v,h,null,!0)),f.push(E.o=new Fn(v,null,E,!1)),i.push(E=new Fn(w,h,null,!1)),f.push(E.o=new Fn(w,null,E,!0))}}),!!i.length){for(f.sort(n),qr(i),qr(f),u=0,p=f.length;u<p;++u)f[u].e=r=!r;for(var c=i[0],a,l;;){for(var s=c,m=!0;s.v;)if((s=s.n)===c)return;a=s.z,o.lineStart();do{if(s.v=s.o.v=!0,s.e){if(m)for(u=0,p=a.length;u<p;++u)o.point((l=a[u])[0],l[1]);else e(s.x,s.n.x,1,o);s=s.n}else{if(m)for(a=s.p.z,u=a.length-1;u>=0;--u)o.point((l=a[u])[0],l[1]);else e(s.x,s.p.x,-1,o);s=s.p}s=s.o,a=s.z,m=!m}while(!s.v);o.lineEnd()}}}function qr(t){if(n=t.length){for(var n,r=0,e=t[0],o;++r<n;)e.n=o=t[r],o.p=e,e=o;e.n=o=t[0],o.p=e}}function ge(t){return C(t[0])<=N?t[0]:ft(t[0])*((C(t[0])+N)%W-N)}function Lr(t,n){var r=ge(n),e=n[1],o=_(e),i=[_(r),-M(r),0],f=0,u=0,p=new Y;o===1?e=B+S:o===-1&&(e=-B-S);for(var c=0,a=t.length;c<a;++c)if(s=(l=t[c]).length)for(var l,s,m=l[s-1],h=ge(m),y=m[1]/2+zt,v=_(y),w=M(y),E=0;E<s;++E,h=g,v=R,w=z,m=d){var d=l[E],g=ge(d),A=d[1]/2+zt,R=_(A),z=M(A),F=g-h,k=F>=0?1:-1,X=k*F,q=X>N,j=v*R;if(p.add(U(j*k*_(X),w*z+j*M(X))),f+=q?F+k*W:F,q^h>=r^g>=r){var V=gt(at(m),at(d));Mt(V);var T=gt(i,V);Mt(T);var x=(q^F>=0?-1:1)*Z(T[2]);(e>x||e===x&&(V[0]||V[1]))&&(u+=q^F>=0?1:-1)}}return(f<-S||f<S&&p<-_t)^u&1}function Tn(t,n,r,e){return function(o){var i=n(o),f=zn(),u=n(f),p=!1,c,a,l,s={point:m,lineStart:y,lineEnd:v,polygonStart:function(){s.point=w,s.lineStart=E,s.lineEnd=d,a=[],c=[]},polygonEnd:function(){s.point=m,s.lineStart=y,s.lineEnd=v,a=It(a);var g=Lr(c,e);a.length?(p||(o.polygonStart(),p=!0),kn(a,ui,g,r,o)):g&&(p||(o.polygonStart(),p=!0),o.lineStart(),r(null,null,1,o),o.lineEnd()),p&&(o.polygonEnd(),p=!1),a=c=null},sphere:function(){o.polygonStart(),o.lineStart(),r(null,null,1,o),o.lineEnd(),o.polygonEnd()}};function m(g,A){t(g,A)&&o.point(g,A)}function h(g,A){i.point(g,A)}function y(){s.point=h,i.lineStart()}function v(){s.point=m,i.lineEnd()}function w(g,A){l.push([g,A]),u.point(g,A)}function E(){u.lineStart(),l=[]}function d(){w(l[0][0],l[0][1]),u.lineEnd();var g=u.clean(),A=f.result(),R,z=A.length,F,k,X;if(l.pop(),c.push(l),l=null,!!z){if(g&1){if(k=A[0],(F=k.length-1)>0){for(p||(o.polygonStart(),p=!0),o.lineStart(),R=0;R<F;++R)o.point((X=k[R])[0],X[1]);o.lineEnd()}return}z>1&&g&2&&A.push(A.pop().concat(A.shift())),a.push(A.filter(fi))}}return s}}function fi(t){return t.length>1}function ui(t,n){return((t=t.x)[0]<0?t[1]-B-S:B-t[1])-((n=n.x)[0]<0?n[1]-B-S:B-n[1])}var ve=Tn(function(){return!0},li,ci,[-N,-B]);function li(t){var n=NaN,r=NaN,e=NaN,o;return{lineStart:function(){t.lineStart(),o=1},point:function(i,f){var u=i>0?N:-N,p=C(i-n);C(p-N)<S?(t.point(n,r=(r+f)/2>0?B:-B),t.point(e,r),t.lineEnd(),t.lineStart(),t.point(u,r),t.point(i,r),o=0):e!==u&&p>=N&&(C(n-e)<S&&(n-=e*S),C(i-u)<S&&(i-=u*S),r=si(n,r,i,f),t.point(e,r),t.lineEnd(),t.lineStart(),t.point(u,r),o=0),t.point(n=i,r=f),e=u},lineEnd:function(){t.lineEnd(),n=r=NaN},clean:function(){return 2-o}}}function si(t,n,r,e){var o,i,f=_(t-r);return C(f)>S?Ft((_(n)*(i=M(e))*_(r)-_(e)*(o=M(n))*_(t))/(o*i*f)):(n+e)/2}function ci(t,n,r,e){var o;if(t==null)o=r*B,e.point(-N,o),e.point(0,o),e.point(N,o),e.point(N,0),e.point(N,-o),e.point(0,-o),e.point(-N,-o),e.point(-N,0),e.point(-N,o);else if(C(t[0]-n[0])>S){var i=t[0]<n[0]?N:-N;o=r*i/2,e.point(-i,o),e.point(0,o),e.point(i,o)}else e.point(n[0],n[1])}function Ir(t){var n=M(t),r=2*P,e=n>0,o=C(n)>S;function i(a,l,s,m){Nr(m,t,r,s,a,l)}function f(a,l){return M(a)*M(l)>n}function u(a){var l,s,m,h,y;return{lineStart:function(){h=m=!1,y=1},point:function(v,w){var E=[v,w],d,g=f(v,w),A=e?g?0:c(v,w):g?c(v+(v<0?N:-N),w):0;if(!l&&(h=m=g)&&a.lineStart(),g!==m&&(d=p(l,E),(!d||Tt(l,d)||Tt(E,d))&&(E[2]=1)),g!==m)y=0,g?(a.lineStart(),d=p(E,l),a.point(d[0],d[1])):(d=p(l,E),a.point(d[0],d[1],2),a.lineEnd()),l=d;else if(o&&l&&e^g){var R;!(A&s)&&(R=p(E,l,!0))&&(y=0,e?(a.lineStart(),a.point(R[0][0],R[0][1]),a.point(R[1][0],R[1][1]),a.lineEnd()):(a.point(R[1][0],R[1][1]),a.lineEnd(),a.lineStart(),a.point(R[0][0],R[0][1],3)))}g&&(!l||!Tt(l,E))&&a.point(E[0],E[1]),l=E,m=g,s=A},lineEnd:function(){m&&a.lineEnd(),l=null},clean:function(){return y|(h&&m)<<1}}}function p(a,l,s){var m=at(a),h=at(l),y=[1,0,0],v=gt(m,h),w=Jt(v,v),E=v[0],d=w-E*E;if(!d)return!s&&a;var g=n*w/d,A=-n*E/d,R=gt(y,v),z=Qt(y,g),F=Qt(v,A);Mn(z,F);var k=R,X=Jt(z,k),q=Jt(k,k),j=X*X-q*(Jt(z,z)-1);if(!(j<0)){var V=D(j),T=Qt(k,(-X-V)/q);if(Mn(T,z),T=At(T),!s)return T;var x=a[0],L=l[0],b=a[1],tt=l[1],ot;L<x&&(ot=x,x=L,L=ot);var Ut=L-x,mt=C(Ut-N)<S,St=mt||Ut<S;if(!mt&&tt<b&&(ot=b,b=tt,tt=ot),St?mt?b+tt>0^T[1]<(C(T[0]-x)<S?b:tt):b<=T[1]&&T[1]<=tt:Ut>N^(x<=T[0]&&T[0]<=L)){var ht=Qt(k,(-X+V)/q);return Mn(ht,z),[T,At(ht)]}}}function c(a,l){var s=e?t:N-t,m=0;return a<-s?m|=1:a>s&&(m|=2),l<-s?m|=4:l>s&&(m|=8),m}return Tn(f,u,i,e?[0,-t]:[-N,t-N])}function zr(t,n,r,e,o,i){var f=t[0],u=t[1],p=n[0],c=n[1],a=0,l=1,s=p-f,m=c-u,h;if(h=r-f,!(!s&&h>0)){if(h/=s,s<0){if(h<a)return;h<l&&(l=h)}else if(s>0){if(h>l)return;h>a&&(a=h)}if(h=o-f,!(!s&&h<0)){if(h/=s,s<0){if(h>l)return;h>a&&(a=h)}else if(s>0){if(h<a)return;h<l&&(l=h)}if(h=e-u,!(!m&&h>0)){if(h/=m,m<0){if(h<a)return;h<l&&(l=h)}else if(m>0){if(h>l)return;h>a&&(a=h)}if(h=i-u,!(!m&&h<0)){if(h/=m,m<0){if(h>l)return;h>a&&(a=h)}else if(m>0){if(h<a)return;h<l&&(l=h)}return a>0&&(t[0]=f+a*s,t[1]=u+a*m),l<1&&(n[0]=f+l*s,n[1]=u+l*m),!0}}}}}var rn=1e9,Bn=-rn;function on(t,n,r,e){function o(c,a){return t<=c&&c<=r&&n<=a&&a<=e}function i(c,a,l,s){var m=0,h=0;if(c==null||(m=f(c,l))!==(h=f(a,l))||p(c,a)<0^l>0)do s.point(m===0||m===3?t:r,m>1?e:n);while((m=(m+l+4)%4)!==h);else s.point(a[0],a[1])}function f(c,a){return C(c[0]-t)<S?a>0?0:3:C(c[0]-r)<S?a>0?2:1:C(c[1]-n)<S?a>0?1:0:a>0?3:2}function u(c,a){return p(c.x,a.x)}function p(c,a){var l=f(c,1),s=f(a,1);return l!==s?l-s:l===0?a[1]-c[1]:l===1?c[0]-a[0]:l===2?c[1]-a[1]:a[0]-c[0]}return function(c){var a=c,l=zn(),s,m,h,y,v,w,E,d,g,A,R,z={point:F,lineStart:j,lineEnd:V,polygonStart:X,polygonEnd:q};function F(x,L){o(x,L)&&a.point(x,L)}function k(){for(var x=0,L=0,b=m.length;L<b;++L)for(var tt=m[L],ot=1,Ut=tt.length,mt=tt[0],St,ht,wn=mt[0],Lt=mt[1];ot<Ut;++ot)St=wn,ht=Lt,mt=tt[ot],wn=mt[0],Lt=mt[1],ht<=e?Lt>e&&(wn-St)*(e-ht)>(Lt-ht)*(t-St)&&++x:Lt<=e&&(wn-St)*(e-ht)<(Lt-ht)*(t-St)&&--x;return x}function X(){a=l,s=[],m=[],R=!0}function q(){var x=k(),L=R&&x,b=(s=It(s)).length;(L||b)&&(c.polygonStart(),L&&(c.lineStart(),i(null,null,1,c),c.lineEnd()),b&&kn(s,u,x,i,c),c.polygonEnd()),a=c,s=m=h=null}function j(){z.point=T,m&&m.push(h=[]),A=!0,g=!1,E=d=NaN}function V(){s&&(T(y,v),w&&g&&l.rejoin(),s.push(l.result())),z.point=F,g&&a.lineEnd()}function T(x,L){var b=o(x,L);if(m&&h.push([x,L]),A)y=x,v=L,w=b,A=!1,b&&(a.lineStart(),a.point(x,L));else if(b&&g)a.point(x,L);else{var tt=[E=Math.max(Bn,Math.min(rn,E)),d=Math.max(Bn,Math.min(rn,d))],ot=[x=Math.max(Bn,Math.min(rn,x)),L=Math.max(Bn,Math.min(rn,L))];zr(tt,ot,t,n,r,e)?(g||(a.lineStart(),a.point(tt[0],tt[1])),a.point(ot[0],ot[1]),b||a.lineEnd(),R=!1):b&&(a.lineStart(),a.point(x,L),R=!1)}E=x,d=L,g=b}return z}}function Fr(t,n,r){var e=dt(t,n-S,r).concat(n);return function(o){return e.map(function(i){return[o,i]})}}function kr(t,n,r){var e=dt(t,n-S,r).concat(n);return function(o){return e.map(function(i){return[i,o]})}}function xe(){var t,n,r,e,o,i,f,u,p=10,c=p,a=90,l=360,s,m,h,y,v=2.5;function w(){return{type:"MultiLineString",coordinates:E()}}function E(){return dt(Zt(e/a)*a,r,a).map(h).concat(dt(Zt(u/l)*l,f,l).map(y)).concat(dt(Zt(n/p)*p,t,p).filter(function(d){return C(d%a)>S}).map(s)).concat(dt(Zt(i/c)*c,o,c).filter(function(d){return C(d%l)>S}).map(m))}return w.lines=function(){return E().map(function(d){return{type:"LineString",coordinates:d}})},w.outline=function(){return{type:"Polygon",coordinates:[h(e).concat(y(f).slice(1),h(r).reverse().slice(1),y(u).reverse().slice(1))]}},w.extent=function(d){return arguments.length?w.extentMajor(d).extentMinor(d):w.extentMinor()},w.extentMajor=function(d){return arguments.length?(e=+d[0][0],r=+d[1][0],u=+d[0][1],f=+d[1][1],e>r&&(d=e,e=r,r=d),u>f&&(d=u,u=f,f=d),w.precision(v)):[[e,u],[r,f]]},w.extentMinor=function(d){return arguments.length?(n=+d[0][0],t=+d[1][0],i=+d[0][1],o=+d[1][1],n>t&&(d=n,n=t,t=d),i>o&&(d=i,i=o,o=d),w.precision(v)):[[n,i],[t,o]]},w.step=function(d){return arguments.length?w.stepMajor(d).stepMinor(d):w.stepMinor()},w.stepMajor=function(d){return arguments.length?(a=+d[0],l=+d[1],w):[a,l]},w.stepMinor=function(d){return arguments.length?(p=+d[0],c=+d[1],w):[p,c]},w.precision=function(d){return arguments.length?(v=+d,s=Fr(i,o,90),m=kr(n,t,v),h=Fr(u,f,90),y=kr(e,r,v),w):v},w.extentMajor([[-180,-90+S],[180,90-S]]).extentMinor([[-180,-80-S],[180,80+S]])}function ye(){return xe()()}function we(t,n){var r=t[0]*P,e=t[1]*P,o=n[0]*P,i=n[1]*P,f=M(e),u=_(e),p=M(i),c=_(i),a=f*M(r),l=f*_(r),s=p*M(o),m=p*_(o),h=2*Z(D(ee(i-e)+f*p*ee(o-r))),y=_(h),v=h?function(w){var E=_(w*=h)/y,d=_(h-w)/y,g=d*a+E*s,A=d*l+E*m,R=d*u+E*c;return[U(A,g)*I,U(R,D(g*g+A*A))*I]}:function(){return[r*I,e*I]};return v.distance=h,v}var wt=t=>t;var Ee=new Y,Se=new Y,Tr,Br,_e,Ae,Et={point:G,lineStart:G,lineEnd:G,polygonStart:function(){Et.lineStart=pi,Et.lineEnd=hi},polygonEnd:function(){Et.lineStart=Et.lineEnd=Et.point=G,Ee.add(C(Se)),Se=new Y},result:function(){var t=Ee/2;return Ee=new Y,t}};function pi(){Et.point=mi}function mi(t,n){Et.point=Dr,Tr=_e=t,Br=Ae=n}function Dr(t,n){Se.add(Ae*t-_e*n),_e=t,Ae=n}function hi(){Dr(Tr,Br)}var Me=Et;var Bt=1/0,Dn=Bt,an=-Bt,Gn=an,di={point:gi,lineStart:G,lineEnd:G,polygonStart:G,polygonEnd:G,result:function(){var t=[[Bt,Dn],[an,Gn]];return an=Gn=-(Dn=Bt=1/0),t}};function gi(t,n){t<Bt&&(Bt=t),t>an&&(an=t),n<Dn&&(Dn=n),n>Gn&&(Gn=n)}var Dt=di;var Pe=0,Re=0,fn=0,$n=0,Xn=0,Gt=0,Ce=0,Ne=0,un=0,Xr,Yr,ct,pt,lt={point:Rt,lineStart:Gr,lineEnd:$r,polygonStart:function(){lt.lineStart=yi,lt.lineEnd=wi},polygonEnd:function(){lt.point=Rt,lt.lineStart=Gr,lt.lineEnd=$r},result:function(){var t=un?[Ce/un,Ne/un]:Gt?[$n/Gt,Xn/Gt]:fn?[Pe/fn,Re/fn]:[NaN,NaN];return Pe=Re=fn=$n=Xn=Gt=Ce=Ne=un=0,t}};function Rt(t,n){Pe+=t,Re+=n,++fn}function Gr(){lt.point=vi}function vi(t,n){lt.point=xi,Rt(ct=t,pt=n)}function xi(t,n){var r=t-ct,e=n-pt,o=D(r*r+e*e);$n+=o*(ct+t)/2,Xn+=o*(pt+n)/2,Gt+=o,Rt(ct=t,pt=n)}function $r(){lt.point=Rt}function yi(){lt.point=Ei}function wi(){Hr(Xr,Yr)}function Ei(t,n){lt.point=Hr,Rt(Xr=ct=t,Yr=pt=n)}function Hr(t,n){var r=t-ct,e=n-pt,o=D(r*r+e*e);$n+=o*(ct+t)/2,Xn+=o*(pt+n)/2,Gt+=o,o=pt*t-ct*n,Ce+=o*(ct+t),Ne+=o*(pt+n),un+=o*3,Rt(ct=t,pt=n)}var qe=lt;function Yn(t){this._context=t}Yn.prototype={_radius:4.5,pointRadius:function(t){return this._radius=t,this},polygonStart:function(){this._line=0},polygonEnd:function(){this._line=NaN},lineStart:function(){this._point=0},lineEnd:function(){this._line===0&&this._context.closePath(),this._point=NaN},point:function(t,n){switch(this._point){case 0:{this._context.moveTo(t,n),this._point=1;break}case 1:{this._context.lineTo(t,n);break}default:{this._context.moveTo(t+this._radius,n),this._context.arc(t,n,this._radius,0,W);break}}},result:G};var Ie=new Y,Le,Or,Vr,ln,sn,Hn={point:G,lineStart:function(){Hn.point=Si},lineEnd:function(){Le&&Wr(Or,Vr),Hn.point=G},polygonStart:function(){Le=!0},polygonEnd:function(){Le=null},result:function(){var t=+Ie;return Ie=new Y,t}};function Si(t,n){Hn.point=Wr,Or=ln=t,Vr=sn=n}function Wr(t,n){ln-=t,sn-=n,Ie.add(D(ln*ln+sn*sn)),ln=t,sn=n}var ze=Hn;var Ur,On,Zr,br,$t=class{constructor(n){this._append=n==null?Kr:_i(n),this._radius=4.5,this._=""}pointRadius(n){return this._radius=+n,this}polygonStart(){this._line=0}polygonEnd(){this._line=NaN}lineStart(){this._point=0}lineEnd(){this._line===0&&(this._+="Z"),this._point=NaN}point(n,r){switch(this._point){case 0:{this._append`M${n},${r}`,this._point=1;break}case 1:{this._append`L${n},${r}`;break}default:{if(this._append`M${n},${r}`,this._radius!==Zr||this._append!==On){let e=this._radius,o=this._;this._="",this._append`m0,${e}a${e},${e} 0 1,1 0,${-2*e}a${e},${e} 0 1,1 0,${2*e}z`,Zr=e,On=this._append,br=this._,this._=o}this._+=br;break}}}result(){let n=this._;return this._="",n.length?n:null}};function Kr(t){let n=1;this._+=t[0];for(let r=t.length;n<r;++n)this._+=arguments[n]+t[n]}function _i(t){let n=Math.floor(t);if(!(n>=0))throw new RangeError(`invalid digits: ${t}`);if(n>15)return Kr;if(n!==Ur){let r=10**n;Ur=n,On=function(o){let i=1;this._+=o[0];for(let f=o.length;i<f;++i)this._+=Math.round(arguments[i]*r)/r+o[i]}}return On}function Fe(t,n){let r=3,e=4.5,o,i;function f(u){return u&&(typeof e=="function"&&i.pointRadius(+e.apply(this,arguments)),it(u,o(i))),i.result()}return f.area=function(u){return it(u,o(Me)),Me.result()},f.measure=function(u){return it(u,o(ze)),ze.result()},f.bounds=function(u){return it(u,o(Dt)),Dt.result()},f.centroid=function(u){return it(u,o(qe)),qe.result()},f.projection=function(u){return arguments.length?(o=u==null?(t=null,wt):(t=u).stream,f):t},f.context=function(u){return arguments.length?(i=u==null?(n=null,new $t(r)):new Yn(n=u),typeof e!="function"&&i.pointRadius(e),f):n},f.pointRadius=function(u){return arguments.length?(e=typeof u=="function"?u:(i.pointRadius(+u),+u),f):e},f.digits=function(u){if(!arguments.length)return r;if(u==null)r=null;else{let p=Math.floor(u);if(!(p>=0))throw new RangeError(`invalid digits: ${u}`);r=p}return n===null&&(i=new $t(r)),f},f.projection(t).digits(r).context(n)}function Ct(t){return function(n){var r=new ke;for(var e in t)r[e]=t[e];return r.stream=n,r}}function ke(){}ke.prototype={constructor:ke,point:function(t,n){this.stream.point(t,n)},sphere:function(){this.stream.sphere()},lineStart:function(){this.stream.lineStart()},lineEnd:function(){this.stream.lineEnd()},polygonStart:function(){this.stream.polygonStart()},polygonEnd:function(){this.stream.polygonEnd()}};function Te(t,n,r){var e=t.clipExtent&&t.clipExtent();return t.scale(150).translate([0,0]),e!=null&&t.clipExtent(null),it(r,t.stream(Dt)),n(Dt.result()),e!=null&&t.clipExtent(e),t}function Nt(t,n,r){return Te(t,function(e){var o=n[1][0]-n[0][0],i=n[1][1]-n[0][1],f=Math.min(o/(e[1][0]-e[0][0]),i/(e[1][1]-e[0][1])),u=+n[0][0]+(o-f*(e[1][0]+e[0][0]))/2,p=+n[0][1]+(i-f*(e[1][1]+e[0][1]))/2;t.scale(150*f).translate([u,p])},r)}function Xt(t,n,r){return Nt(t,[[0,0],n],r)}function Yt(t,n,r){return Te(t,function(e){var o=+n,i=o/(e[1][0]-e[0][0]),f=(o-i*(e[1][0]+e[0][0]))/2,u=-i*e[0][1];t.scale(150*i).translate([f,u])},r)}function Ht(t,n,r){return Te(t,function(e){var o=+n,i=o/(e[1][1]-e[0][1]),f=-i*e[0][0],u=(o-i*(e[1][1]+e[0][1]))/2;t.scale(150*i).translate([f,u])},r)}var Jr=16,Ai=M(30*P);function Be(t,n){return+n?Pi(t,n):Mi(t)}function Mi(t){return Ct({point:function(n,r){n=t(n,r),this.stream.point(n[0],n[1])}})}function Pi(t,n){function r(e,o,i,f,u,p,c,a,l,s,m,h,y,v){var w=c-e,E=a-o,d=w*w+E*E;if(d>4*n&&y--){var g=f+s,A=u+m,R=p+h,z=D(g*g+A*A+R*R),F=Z(R/=z),k=C(C(R)-1)<S||C(i-l)<S?(i+l)/2:U(A,g),X=t(k,F),q=X[0],j=X[1],V=q-e,T=j-o,x=E*V-w*T;(x*x/d>n||C((w*V+E*T)/d-.5)>.3||f*s+u*m+p*h<Ai)&&(r(e,o,i,f,u,p,q,j,k,g/=z,A/=z,R,y,v),v.point(q,j),r(q,j,k,g,A,R,c,a,l,s,m,h,y,v))}}return function(e){var o,i,f,u,p,c,a,l,s,m,h,y,v={point:w,lineStart:E,lineEnd:g,polygonStart:function(){e.polygonStart(),v.lineStart=A},polygonEnd:function(){e.polygonEnd(),v.lineStart=E}};function w(F,k){F=t(F,k),e.point(F[0],F[1])}function E(){l=NaN,v.point=d,e.lineStart()}function d(F,k){var X=at([F,k]),q=t(F,k);r(l,s,a,m,h,y,l=q[0],s=q[1],a=F,m=X[0],h=X[1],y=X[2],Jr,e),e.point(l,s)}function g(){v.point=w,e.lineEnd()}function A(){E(),v.point=R,v.lineEnd=z}function R(F,k){d(o=F,k),i=l,f=s,u=m,p=h,c=y,v.point=d}function z(){r(l,s,a,m,h,y,i,f,o,u,p,c,Jr,e),v.lineEnd=g,g()}return v}}var Ri=Ct({point:function(t,n){this.stream.point(t*P,n*P)}});function Ci(t){return Ct({point:function(n,r){var e=t(n,r);return this.stream.point(e[0],e[1])}})}function Ni(t,n,r,e,o){function i(f,u){return f*=e,u*=o,[n+t*f,r-t*u]}return i.invert=function(f,u){return[(f-n)/t*e,(r-u)/t*o]},i}function Qr(t,n,r,e,o,i){if(!i)return Ni(t,n,r,e,o);var f=M(i),u=_(i),p=f*t,c=u*t,a=f/t,l=u/t,s=(u*r-f*n)/t,m=(u*n+f*r)/t;function h(y,v){return y*=e,v*=o,[p*y-c*v+n,r-c*y-p*v]}return h.invert=function(y,v){return[e*(a*y-l*v+s),o*(m-l*y-a*v)]},h}function qt(t){return De(function(){return t})()}function De(t){var n,r=150,e=480,o=250,i=0,f=0,u=0,p=0,c=0,a,l=0,s=1,m=1,h=null,y=ve,v=null,w,E,d,g=wt,A=.5,R,z,F,k,X;function q(x){return F(x[0]*P,x[1]*P)}function j(x){return x=F.invert(x[0],x[1]),x&&[x[0]*I,x[1]*I]}q.stream=function(x){return k&&X===x?k:k=Ri(Ci(a)(y(R(g(X=x)))))},q.preclip=function(x){return arguments.length?(y=x,h=void 0,T()):y},q.postclip=function(x){return arguments.length?(g=x,v=w=E=d=null,T()):g},q.clipAngle=function(x){return arguments.length?(y=+x?Ir(h=x*P):(h=null,ve),T()):h*I},q.clipExtent=function(x){return arguments.length?(g=x==null?(v=w=E=d=null,wt):on(v=+x[0][0],w=+x[0][1],E=+x[1][0],d=+x[1][1]),T()):v==null?null:[[v,w],[E,d]]},q.scale=function(x){return arguments.length?(r=+x,V()):r},q.translate=function(x){return arguments.length?(e=+x[0],o=+x[1],V()):[e,o]},q.center=function(x){return arguments.length?(i=x[0]%360*P,f=x[1]%360*P,V()):[i*I,f*I]},q.rotate=function(x){return arguments.length?(u=x[0]%360*P,p=x[1]%360*P,c=x.length>2?x[2]%360*P:0,V()):[u*I,p*I,c*I]},q.angle=function(x){return arguments.length?(l=x%360*P,V()):l*I},q.reflectX=function(x){return arguments.length?(s=x?-1:1,V()):s<0},q.reflectY=function(x){return arguments.length?(m=x?-1:1,V()):m<0},q.precision=function(x){return arguments.length?(R=Be(z,A=x*x),T()):D(A)},q.fitExtent=function(x,L){return Nt(q,x,L)},q.fitSize=function(x,L){return Xt(q,x,L)},q.fitWidth=function(x,L){return Yt(q,x,L)},q.fitHeight=function(x,L){return Ht(q,x,L)};function V(){var x=Qr(r,0,0,s,m,l).apply(null,n(i,f)),L=Qr(r,e-x[0],o-x[1],s,m,l);return a=de(u,p,c),z=en(n,L),F=en(a,z),R=Be(z,A),T()}function T(){return k=X=null,q}return function(){return n=t.apply(this,arguments),q.invert=n.invert&&j,V()}}function Vn(t){var n=0,r=N/3,e=De(t),o=e(n,r);return o.parallels=function(i){return arguments.length?e(n=i[0]*P,r=i[1]*P):[n*I,r*I]},o}function jr(t){var n=M(t);function r(e,o){return[e*n,_(o)/n]}return r.invert=function(e,o){return[e/n,Z(o*n)]},r}function qi(t,n){var r=_(t),e=(r+_(n))/2;if(C(e)<S)return jr(t);var o=1+r*(2*e-r),i=D(o)/e;function f(u,p){var c=D(o-2*e*_(p))/e;return[c*_(u*=e),i-c*M(u)]}return f.invert=function(u,p){var c=i-p,a=U(u,C(c))*ft(c);return c*e<0&&(a-=N*ft(u)*ft(c)),[a/e,Z((o-(u*u+c*c)*e*e)/(2*e))]},f}function cn(){return Vn(qi).scale(155.424).center([0,33.6442])}function to(){return cn().parallels([29.5,45.5]).scale(1070).translate([480,250]).rotate([96,0]).center([-.6,38.7])}function Li(t){var n=t.length;return{point:function(r,e){for(var o=-1;++o<n;)t[o].point(r,e)},sphere:function(){for(var r=-1;++r<n;)t[r].sphere()},lineStart:function(){for(var r=-1;++r<n;)t[r].lineStart()},lineEnd:function(){for(var r=-1;++r<n;)t[r].lineEnd()},polygonStart:function(){for(var r=-1;++r<n;)t[r].polygonStart()},polygonEnd:function(){for(var r=-1;++r<n;)t[r].polygonEnd()}}}function Ge(){var t,n,r=to(),e,o=cn().rotate([154,0]).center([-2,58.5]).parallels([55,65]),i,f=cn().rotate([157,0]).center([-3,19.9]).parallels([8,18]),u,p,c={point:function(s,m){p=[s,m]}};function a(s){var m=s[0],h=s[1];return p=null,e.point(m,h),p||(i.point(m,h),p)||(u.point(m,h),p)}a.invert=function(s){var m=r.scale(),h=r.translate(),y=(s[0]-h[0])/m,v=(s[1]-h[1])/m;return(v>=.12&&v<.234&&y>=-.425&&y<-.214?o:v>=.166&&v<.234&&y>=-.214&&y<-.115?f:r).invert(s)},a.stream=function(s){return t&&n===s?t:t=Li([r.stream(n=s),o.stream(s),f.stream(s)])},a.precision=function(s){return arguments.length?(r.precision(s),o.precision(s),f.precision(s),l()):r.precision()},a.scale=function(s){return arguments.length?(r.scale(s),o.scale(s*.35),f.scale(s),a.translate(r.translate())):r.scale()},a.translate=function(s){if(!arguments.length)return r.translate();var m=r.scale(),h=+s[0],y=+s[1];return e=r.translate(s).clipExtent([[h-.455*m,y-.238*m],[h+.455*m,y+.238*m]]).stream(c),i=o.translate([h-.307*m,y+.201*m]).clipExtent([[h-.425*m+S,y+.12*m+S],[h-.214*m-S,y+.234*m-S]]).stream(c),u=f.translate([h-.205*m,y+.212*m]).clipExtent([[h-.214*m+S,y+.166*m+S],[h-.115*m-S,y+.234*m-S]]).stream(c),l()},a.fitExtent=function(s,m){return Nt(a,s,m)},a.fitSize=function(s,m){return Xt(a,s,m)},a.fitWidth=function(s,m){return Yt(a,s,m)},a.fitHeight=function(s,m){return Ht(a,s,m)};function l(){return t=n=null,a}return a.scale(1070)}function Ot(t,n){return[t,bt(_n((B+n)/2))]}Ot.invert=function(t,n){return[t,2*Ft(rr(n))-B]};function $e(){return Ii(Ot).scale(961/W)}function Ii(t){var n=qt(t),r=n.center,e=n.scale,o=n.translate,i=n.clipExtent,f=null,u,p,c;n.scale=function(l){return arguments.length?(e(l),a()):e()},n.translate=function(l){return arguments.length?(o(l),a()):o()},n.center=function(l){return arguments.length?(r(l),a()):r()},n.clipExtent=function(l){return arguments.length?(l==null?f=u=p=c=null:(f=+l[0][0],u=+l[0][1],p=+l[1][0],c=+l[1][1]),a()):f==null?null:[[f,u],[p,c]]};function a(){var l=N*e(),s=n(Rr(n.rotate()).invert([0,0]));return i(f==null?[[s[0]-l,s[1]-l],[s[0]+l,s[1]+l]]:t===Ot?[[Math.max(s[0]-l,f),u],[Math.min(s[0]+l,p),c]]:[[f,Math.max(s[1]-l,u)],[p,Math.min(s[1]+l,c)]])}return a()}function Wn(t){return _n((B+t)/2)}function no(t,n){var r=M(t),e=t===n?_(t):bt(r/M(n))/bt(Wn(n)/Wn(t)),o=r*Sn(Wn(t),e)/e;if(!e)return Ot;function i(f,u){o>0?u<-B+S&&(u=-B+S):u>B-S&&(u=B-S);var p=o/Sn(Wn(u),e);return[p*_(e*f),o-p*M(e*f)]}return i.invert=function(f,u){var p=o-u,c=ft(e)*D(f*f+p*p),a=U(f,C(p))*ft(p);return p*e<0&&(a-=N*ft(f)*ft(p)),[a/e,2*Ft(Sn(o/c,1/e))-B]},i}function Xe(){return Vn(no).scale(109.5).parallels([30,30])}var pn=1.340264,mn=-.081106,hn=893e-6,dn=.003796,Un=D(3)/2,zi=12;function Ye(t,n){var r=Z(Un*_(n)),e=r*r,o=e*e*e;return[t*M(r)/(Un*(pn+3*mn*e+o*(7*hn+9*dn*e))),r*(pn+mn*e+o*(hn+dn*e))]}Ye.invert=function(t,n){for(var r=n,e=r*r,o=e*e*e,i=0,f,u,p;i<zi&&(u=r*(pn+mn*e+o*(hn+dn*e))-n,p=pn+3*mn*e+o*(7*hn+9*dn*e),r-=f=u/p,e=r*r,o=e*e*e,!(C(f)<_t));++i);return[Un*t*(pn+3*mn*e+o*(7*hn+9*dn*e))/M(r),Z(_(r)/Un)]};function He(){return qt(Ye).scale(177.158)}function Oe(){var t=1,n=0,r=0,e=1,o=1,i=0,f,u,p=null,c,a,l,s=1,m=1,h=Ct({point:function(g,A){var R=d([g,A]);this.stream.point(R[0],R[1])}}),y=wt,v,w;function E(){return s=t*e,m=t*o,v=w=null,d}function d(g){var A=g[0]*s,R=g[1]*m;if(i){var z=R*f-A*u;A=A*f+R*u,R=z}return[A+n,R+r]}return d.invert=function(g){var A=g[0]-n,R=g[1]-r;if(i){var z=R*f+A*u;A=A*f-R*u,R=z}return[A/s,R/m]},d.stream=function(g){return v&&w===g?v:v=h(y(w=g))},d.postclip=function(g){return arguments.length?(y=g,p=c=a=l=null,E()):y},d.clipExtent=function(g){return arguments.length?(y=g==null?(p=c=a=l=null,wt):on(p=+g[0][0],c=+g[0][1],a=+g[1][0],l=+g[1][1]),E()):p==null?null:[[p,c],[a,l]]},d.scale=function(g){return arguments.length?(t=+g,E()):t},d.translate=function(g){return arguments.length?(n=+g[0],r=+g[1],E()):[n,r]},d.angle=function(g){return arguments.length?(i=g%360*P,u=_(i),f=M(i),E()):i*I},d.reflectX=function(g){return arguments.length?(e=g?-1:1,E()):e<0},d.reflectY=function(g){return arguments.length?(o=g?-1:1,E()):o<0},d.fitExtent=function(g,A){return Nt(d,g,A)},d.fitSize=function(g,A){return Xt(d,g,A)},d.fitWidth=function(g,A){return Yt(d,g,A)},d.fitHeight=function(g,A){return Ht(d,g,A)},d}function Ve(t,n){var r=n*n,e=r*r;return[t*(.8707-.131979*r+e*(-.013791+e*(.003971*r-.001529*e))),n*(1.007226+r*(.015085+e*(-.044475+.028874*r-.005916*e)))]}Ve.invert=function(t,n){var r=n,e=25,o;do{var i=r*r,f=i*i;r-=o=(r*(1.007226+i*(.015085+f*(-.044475+.028874*i-.005916*f)))-n)/(1.007226+i*(.015085*3+f*(-.044475*7+.028874*9*i-.005916*11*f)))}while(C(o)>S&&--e>0);return[t/(.8707+(i=r*r)*(-.131979+i*(-.013791+i*i*i*(.003971-.001529*i)))),r]};function We(){return qt(Ve).scale(175.295)}var Zn="http://www.w3.org/1999/xhtml",Ue={svg:"http://www.w3.org/2000/svg",xhtml:Zn,xlink:"http://www.w3.org/1999/xlink",xml:"http://www.w3.org/XML/1998/namespace",xmlns:"http://www.w3.org/2000/xmlns/"};function bn(t){var n=t+="",r=n.indexOf(":");return r>=0&&(n=t.slice(0,r))!=="xmlns"&&(t=t.slice(r+1)),Ue.hasOwnProperty(n)?{space:Ue[n],local:t}:t}function Fi(t){return function(){var n=this.ownerDocument,r=this.namespaceURI;return r===Zn&&n.documentElement.namespaceURI===Zn?n.createElement(t):n.createElementNS(r,t)}}function ki(t){return function(){return this.ownerDocument.createElementNS(t.space,t.local)}}function Vt(t){var n=bn(t);return(n.local?ki:Fi)(n)}function Ti(){}function Kn(t){return t==null?Ti:function(){return this.querySelector(t)}}function eo(t){typeof t!="function"&&(t=Kn(t));for(var n=this._groups,r=n.length,e=new Array(r),o=0;o<r;++o)for(var i=n[o],f=i.length,u=e[o]=new Array(f),p,c,a=0;a<f;++a)(p=i[a])&&(c=t.call(p,p.__data__,a,i))&&("__data__"in p&&(c.__data__=p.__data__),u[a]=c);return new $(e,this._parents)}function gn(t){return t==null?[]:Array.isArray(t)?t:Array.from(t)}function Bi(){return[]}function ro(t){return t==null?Bi:function(){return this.querySelectorAll(t)}}function Di(t){return function(){return gn(t.apply(this,arguments))}}function oo(t){typeof t=="function"?t=Di(t):t=ro(t);for(var n=this._groups,r=n.length,e=[],o=[],i=0;i<r;++i)for(var f=n[i],u=f.length,p,c=0;c<u;++c)(p=f[c])&&(e.push(t.call(p,p.__data__,c,f)),o.push(p));return new $(e,o)}function io(t){return function(){return this.matches(t)}}function Jn(t){return function(n){return n.matches(t)}}var Gi=Array.prototype.find;function $i(t){return function(){return Gi.call(this.children,t)}}function Xi(){return this.firstElementChild}function ao(t){return this.select(t==null?Xi:$i(typeof t=="function"?t:Jn(t)))}var Yi=Array.prototype.filter;function Hi(){return Array.from(this.children)}function Oi(t){return function(){return Yi.call(this.children,t)}}function fo(t){return this.selectAll(t==null?Hi:Oi(typeof t=="function"?t:Jn(t)))}function uo(t){typeof t!="function"&&(t=io(t));for(var n=this._groups,r=n.length,e=new Array(r),o=0;o<r;++o)for(var i=n[o],f=i.length,u=e[o]=[],p,c=0;c<f;++c)(p=i[c])&&t.call(p,p.__data__,c,i)&&u.push(p);return new $(e,this._parents)}function Qn(t){return new Array(t.length)}function lo(){return new $(this._enter||this._groups.map(Qn),this._parents)}function vn(t,n){this.ownerDocument=t.ownerDocument,this.namespaceURI=t.namespaceURI,this._next=null,this._parent=t,this.__data__=n}vn.prototype={constructor:vn,appendChild:function(t){return this._parent.insertBefore(t,this._next)},insertBefore:function(t,n){return this._parent.insertBefore(t,n)},querySelector:function(t){return this._parent.querySelector(t)},querySelectorAll:function(t){return this._parent.querySelectorAll(t)}};function so(t){return function(){return t}}function Vi(t,n,r,e,o,i){for(var f=0,u,p=n.length,c=i.length;f<c;++f)(u=n[f])?(u.__data__=i[f],e[f]=u):r[f]=new vn(t,i[f]);for(;f<p;++f)(u=n[f])&&(o[f]=u)}function Wi(t,n,r,e,o,i,f){var u,p,c=new Map,a=n.length,l=i.length,s=new Array(a),m;for(u=0;u<a;++u)(p=n[u])&&(s[u]=m=f.call(p,p.__data__,u,n)+"",c.has(m)?o[u]=p:c.set(m,p));for(u=0;u<l;++u)m=f.call(t,i[u],u,i)+"",(p=c.get(m))?(e[u]=p,p.__data__=i[u],c.delete(m)):r[u]=new vn(t,i[u]);for(u=0;u<a;++u)(p=n[u])&&c.get(s[u])===p&&(o[u]=p)}function Ui(t){return t.__data__}function co(t,n){if(!arguments.length)return Array.from(this,Ui);var r=n?Wi:Vi,e=this._parents,o=this._groups;typeof t!="function"&&(t=so(t));for(var i=o.length,f=new Array(i),u=new Array(i),p=new Array(i),c=0;c<i;++c){var a=e[c],l=o[c],s=l.length,m=Zi(t.call(a,a&&a.__data__,c,e)),h=m.length,y=u[c]=new Array(h),v=f[c]=new Array(h),w=p[c]=new Array(s);r(a,l,y,v,w,m,n);for(var E=0,d=0,g,A;E<h;++E)if(g=y[E]){for(E>=d&&(d=E+1);!(A=v[d])&&++d<h;);g._next=A||null}}return f=new $(f,e),f._enter=u,f._exit=p,f}function Zi(t){return typeof t=="object"&&"length"in t?t:Array.from(t)}function po(){return new $(this._exit||this._groups.map(Qn),this._parents)}function mo(t,n,r){var e=this.enter(),o=this,i=this.exit();return typeof t=="function"?(e=t(e),e&&(e=e.selection())):e=e.append(t+""),n!=null&&(o=n(o),o&&(o=o.selection())),r==null?i.remove():r(i),e&&o?e.merge(o).order():o}function ho(t){for(var n=t.selection?t.selection():t,r=this._groups,e=n._groups,o=r.length,i=e.length,f=Math.min(o,i),u=new Array(o),p=0;p<f;++p)for(var c=r[p],a=e[p],l=c.length,s=u[p]=new Array(l),m,h=0;h<l;++h)(m=c[h]||a[h])&&(s[h]=m);for(;p<o;++p)u[p]=r[p];return new $(u,this._parents)}function go(){for(var t=this._groups,n=-1,r=t.length;++n<r;)for(var e=t[n],o=e.length-1,i=e[o],f;--o>=0;)(f=e[o])&&(i&&f.compareDocumentPosition(i)^4&&i.parentNode.insertBefore(f,i),i=f);return this}function vo(t){t||(t=bi);function n(l,s){return l&&s?t(l.__data__,s.__data__):!l-!s}for(var r=this._groups,e=r.length,o=new Array(e),i=0;i<e;++i){for(var f=r[i],u=f.length,p=o[i]=new Array(u),c,a=0;a<u;++a)(c=f[a])&&(p[a]=c);p.sort(n)}return new $(o,this._parents).order()}function bi(t,n){return t<n?-1:t>n?1:t>=n?0:NaN}function xo(){var t=arguments[0];return arguments[0]=this,t.apply(null,arguments),this}function yo(){return Array.from(this)}function wo(){for(var t=this._groups,n=0,r=t.length;n<r;++n)for(var e=t[n],o=0,i=e.length;o<i;++o){var f=e[o];if(f)return f}return null}function Eo(){let t=0;for(let n of this)++t;return t}function So(){return!this.node()}function _o(t){for(var n=this._groups,r=0,e=n.length;r<e;++r)for(var o=n[r],i=0,f=o.length,u;i<f;++i)(u=o[i])&&t.call(u,u.__data__,i,o);return this}function Ki(t){return function(){this.removeAttribute(t)}}function Ji(t){return function(){this.removeAttributeNS(t.space,t.local)}}function Qi(t,n){return function(){this.setAttribute(t,n)}}function ji(t,n){return function(){this.setAttributeNS(t.space,t.local,n)}}function ta(t,n){return function(){var r=n.apply(this,arguments);r==null?this.removeAttribute(t):this.setAttribute(t,r)}}function na(t,n){return function(){var r=n.apply(this,arguments);r==null?this.removeAttributeNS(t.space,t.local):this.setAttributeNS(t.space,t.local,r)}}function Ao(t,n){var r=bn(t);if(arguments.length<2){var e=this.node();return r.local?e.getAttributeNS(r.space,r.local):e.getAttribute(r)}return this.each((n==null?r.local?Ji:Ki:typeof n=="function"?r.local?na:ta:r.local?ji:Qi)(r,n))}function jn(t){return t.ownerDocument&&t.ownerDocument.defaultView||t.document&&t||t.defaultView}function ea(t){return function(){this.style.removeProperty(t)}}function ra(t,n,r){return function(){this.style.setProperty(t,n,r)}}function oa(t,n,r){return function(){var e=n.apply(this,arguments);e==null?this.style.removeProperty(t):this.style.setProperty(t,e,r)}}function Mo(t,n,r){return arguments.length>1?this.each((n==null?ea:typeof n=="function"?oa:ra)(t,n,r??"")):ia(this.node(),t)}function ia(t,n){return t.style.getPropertyValue(n)||jn(t).getComputedStyle(t,null).getPropertyValue(n)}function aa(t){return function(){delete this[t]}}function fa(t,n){return function(){this[t]=n}}function ua(t,n){return function(){var r=n.apply(this,arguments);r==null?delete this[t]:this[t]=r}}function Po(t,n){return arguments.length>1?this.each((n==null?aa:typeof n=="function"?ua:fa)(t,n)):this.node()[t]}function Ro(t){return t.trim().split(/^|\s+/)}function Ze(t){return t.classList||new Co(t)}function Co(t){this._node=t,this._names=Ro(t.getAttribute("class")||"")}Co.prototype={add:function(t){var n=this._names.indexOf(t);n<0&&(this._names.push(t),this._node.setAttribute("class",this._names.join(" ")))},remove:function(t){var n=this._names.indexOf(t);n>=0&&(this._names.splice(n,1),this._node.setAttribute("class",this._names.join(" ")))},contains:function(t){return this._names.indexOf(t)>=0}};function No(t,n){for(var r=Ze(t),e=-1,o=n.length;++e<o;)r.add(n[e])}function qo(t,n){for(var r=Ze(t),e=-1,o=n.length;++e<o;)r.remove(n[e])}function la(t){return function(){No(this,t)}}function sa(t){return function(){qo(this,t)}}function ca(t,n){return function(){(n.apply(this,arguments)?No:qo)(this,t)}}function Lo(t,n){var r=Ro(t+"");if(arguments.length<2){for(var e=Ze(this.node()),o=-1,i=r.length;++o<i;)if(!e.contains(r[o]))return!1;return!0}return this.each((typeof n=="function"?ca:n?la:sa)(r,n))}function pa(){this.textContent=""}function ma(t){return function(){this.textContent=t}}function ha(t){return function(){var n=t.apply(this,arguments);this.textContent=n??""}}function Io(t){return arguments.length?this.each(t==null?pa:(typeof t=="function"?ha:ma)(t)):this.node().textContent}function da(){this.innerHTML=""}function ga(t){return function(){this.innerHTML=t}}function va(t){return function(){var n=t.apply(this,arguments);this.innerHTML=n??""}}function zo(t){return arguments.length?this.each(t==null?da:(typeof t=="function"?va:ga)(t)):this.node().innerHTML}function xa(){this.nextSibling&&this.parentNode.appendChild(this)}function Fo(){return this.each(xa)}function ya(){this.previousSibling&&this.parentNode.insertBefore(this,this.parentNode.firstChild)}function ko(){return this.each(ya)}function To(t){var n=typeof t=="function"?t:Vt(t);return this.select(function(){return this.appendChild(n.apply(this,arguments))})}function wa(){return null}function Bo(t,n){var r=typeof t=="function"?t:Vt(t),e=n==null?wa:typeof n=="function"?n:Kn(n);return this.select(function(){return this.insertBefore(r.apply(this,arguments),e.apply(this,arguments)||null)})}function Ea(){var t=this.parentNode;t&&t.removeChild(this)}function Do(){return this.each(Ea)}function Sa(){var t=this.cloneNode(!1),n=this.parentNode;return n?n.insertBefore(t,this.nextSibling):t}function _a(){var t=this.cloneNode(!0),n=this.parentNode;return n?n.insertBefore(t,this.nextSibling):t}function Go(t){return this.select(t?_a:Sa)}function $o(t){return arguments.length?this.property("__data__",t):this.node().__data__}function Aa(t){return function(n){t.call(this,n,this.__data__)}}function Ma(t){return t.trim().split(/^|\s+/).map(function(n){var r="",e=n.indexOf(".");return e>=0&&(r=n.slice(e+1),n=n.slice(0,e)),{type:n,name:r}})}function Pa(t){return function(){var n=this.__on;if(n){for(var r=0,e=-1,o=n.length,i;r<o;++r)i=n[r],(!t.type||i.type===t.type)&&i.name===t.name?this.removeEventListener(i.type,i.listener,i.options):n[++e]=i;++e?n.length=e:delete this.__on}}}function Ra(t,n,r){return function(){var e=this.__on,o,i=Aa(n);if(e){for(var f=0,u=e.length;f<u;++f)if((o=e[f]).type===t.type&&o.name===t.name){this.removeEventListener(o.type,o.listener,o.options),this.addEventListener(o.type,o.listener=i,o.options=r),o.value=n;return}}this.addEventListener(t.type,i,r),o={type:t.type,name:t.name,value:n,listener:i,options:r},e?e.push(o):this.__on=[o]}}function Xo(t,n,r){var e=Ma(t+""),o,i=e.length,f;if(arguments.length<2){var u=this.node().__on;if(u){for(var p=0,c=u.length,a;p<c;++p)for(o=0,a=u[p];o<i;++o)if((f=e[o]).type===a.type&&f.name===a.name)return a.value}return}for(u=n?Ra:Pa,o=0;o<i;++o)this.each(u(e[o],n,r));return this}function Yo(t,n,r){var e=jn(t),o=e.CustomEvent;typeof o=="function"?o=new o(n,r):(o=e.document.createEvent("Event"),r?(o.initEvent(n,r.bubbles,r.cancelable),o.detail=r.detail):o.initEvent(n,!1,!1)),t.dispatchEvent(o)}function Ca(t,n){return function(){return Yo(this,t,n)}}function Na(t,n){return function(){return Yo(this,t,n.apply(this,arguments))}}function Ho(t,n){return this.each((typeof n=="function"?Na:Ca)(t,n))}function*Oo(){for(var t=this._groups,n=0,r=t.length;n<r;++n)for(var e=t[n],o=0,i=e.length,f;o<i;++o)(f=e[o])&&(yield f)}var xn=[null];function $(t,n){this._groups=t,this._parents=n}function qa(){return new $([[document.documentElement]],xn)}function La(){return this}$.prototype=qa.prototype={constructor:$,select:eo,selectAll:oo,selectChild:ao,selectChildren:fo,filter:uo,data:co,enter:lo,exit:po,join:mo,merge:ho,selection:La,order:go,sort:vo,call:xo,nodes:yo,node:wo,size:Eo,empty:So,each:_o,attr:Ao,style:Mo,property:Po,classed:Lo,text:Io,html:zo,raise:Fo,lower:ko,append:To,insert:Bo,remove:Do,clone:Go,datum:$o,on:Xo,dispatch:Ho,[Symbol.iterator]:Oo};function yn(t){return typeof t=="string"?new $([[document.querySelector(t)]],[document.documentElement]):new $([[t]],xn)}function be(t){return yn(Vt(t).call(document.documentElement))}function Ke(t){return typeof t=="string"?new $([document.querySelectorAll(t)],[document.documentElement]):new $([gn(t)],xn)}function Je(t){return t}function te(t){if(t==null)return Je;var n,r,e=t.scale[0],o=t.scale[1],i=t.translate[0],f=t.translate[1];return function(u,p){p||(n=r=0);var c=2,a=u.length,l=new Array(a);for(l[0]=(n+=u[0])*e+i,l[1]=(r+=u[1])*o+f;c<a;)l[c]=u[c],++c;return l}}function Vo(t,n){for(var r,e=t.length,o=e-n;o<--e;)r=t[o],t[o++]=t[e],t[e]=r}function Qe(t,n){return typeof n=="string"&&(n=t.objects[n]),n.type==="GeometryCollection"?{type:"FeatureCollection",features:n.geometries.map(function(r){return Wo(t,r)})}:Wo(t,n)}function Wo(t,n){var r=n.id,e=n.bbox,o=n.properties==null?{}:n.properties,i=Wt(t,n);return r==null&&e==null?{type:"Feature",properties:o,geometry:i}:e==null?{type:"Feature",id:r,properties:o,geometry:i}:{type:"Feature",id:r,bbox:e,properties:o,geometry:i}}function Wt(t,n){var r=te(t.transform),e=t.arcs;function o(a,l){l.length&&l.pop();for(var s=e[a<0?~a:a],m=0,h=s.length;m<h;++m)l.push(r(s[m],m));a<0&&Vo(l,h)}function i(a){return r(a)}function f(a){for(var l=[],s=0,m=a.length;s<m;++s)o(a[s],l);return l.length<2&&l.push(l[0]),l}function u(a){for(var l=f(a);l.length<4;)l.push(l[0]);return l}function p(a){return a.map(u)}function c(a){var l=a.type,s;switch(l){case"GeometryCollection":return{type:l,geometries:a.geometries.map(c)};case"Point":s=i(a.coordinates);break;case"MultiPoint":s=a.coordinates.map(i);break;case"LineString":s=f(a.arcs);break;case"MultiLineString":s=a.arcs.map(f);break;case"Polygon":s=p(a.arcs);break;case"MultiPolygon":s=a.arcs.map(p);break;default:return null}return{type:l,coordinates:s}}return c(n)}function ne(t,n){var r={},e={},o={},i=[],f=-1;n.forEach(function(c,a){var l=t.arcs[c<0?~c:c],s;l.length<3&&!l[1][0]&&!l[1][1]&&(s=n[++f],n[f]=c,n[a]=s)}),n.forEach(function(c){var a=u(c),l=a[0],s=a[1],m,h;if(m=o[l])if(delete o[m.end],m.push(c),m.end=s,h=e[s]){delete e[h.start];var y=h===m?m:m.concat(h);e[y.start=m.start]=o[y.end=h.end]=y}else e[m.start]=o[m.end]=m;else if(m=e[s])if(delete e[m.start],m.unshift(c),m.start=l,h=o[l]){delete o[h.end];var v=h===m?m:h.concat(m);e[v.start=h.start]=o[v.end=m.end]=v}else e[m.start]=o[m.end]=m;else m=[c],e[m.start=l]=o[m.end=s]=m});function u(c){var a=t.arcs[c<0?~c:c],l=a[0],s;return t.transform?(s=[0,0],a.forEach(function(m){s[0]+=m[0],s[1]+=m[1]})):s=a[a.length-1],c<0?[s,l]:[l,s]}function p(c,a){for(var l in c){var s=c[l];delete a[s.start],delete s.start,delete s.end,s.forEach(function(m){r[m<0?~m:m]=1}),i.push(s)}}return p(o,e),p(e,o),n.forEach(function(c){r[c<0?~c:c]||i.push([c])}),i}function je(t){return Wt(t,Uo.apply(this,arguments))}function Uo(t,n,r){var e,o,i;if(arguments.length>1)e=Ia(t,n,r);else for(o=0,e=new Array(i=t.arcs.length);o<i;++o)e[o]=o;return{type:"MultiLineString",arcs:ne(t,e)}}function Ia(t,n,r){var e=[],o=[],i;function f(l){var s=l<0?~l:l;(o[s]||(o[s]=[])).push({i:l,g:i})}function u(l){l.forEach(f)}function p(l){l.forEach(u)}function c(l){l.forEach(p)}function a(l){switch(i=l,l.type){case"GeometryCollection":l.geometries.forEach(a);break;case"LineString":u(l.arcs);break;case"MultiLineString":case"Polygon":p(l.arcs);break;case"MultiPolygon":c(l.arcs);break}}return a(n),o.forEach(r==null?function(l){e.push(l[0].i)}:function(l){r(l[0].g,l[l.length-1].g)&&e.push(l[0].i)}),e}function za(t){for(var n=-1,r=t.length,e,o=t[r-1],i=0;++n<r;)e=o,o=t[n],i+=e[0]*o[1]-e[1]*o[0];return Math.abs(i)}function tr(t){return Wt(t,Zo.apply(this,arguments))}function Zo(t,n){var r={},e=[],o=[];n.forEach(i);function i(p){switch(p.type){case"GeometryCollection":p.geometries.forEach(i);break;case"Polygon":f(p.arcs);break;case"MultiPolygon":p.arcs.forEach(f);break}}function f(p){p.forEach(function(c){c.forEach(function(a){(r[a=a<0?~a:a]||(r[a]=[])).push(p)})}),e.push(p)}function u(p){return za(Wt(t,{type:"Polygon",arcs:[p]}).coordinates[0])}return e.forEach(function(p){if(!p._){var c=[],a=[p];for(p._=1,o.push(c);p=a.pop();)c.push(p),p.forEach(function(l){l.forEach(function(s){r[s<0?~s:s].forEach(function(m){m._||(m._=1,a.push(m))})})})}}),e.forEach(function(p){delete p._}),{type:"MultiPolygon",arcs:o.map(function(p){var c=[],a;if(p.forEach(function(y){y.forEach(function(v){v.forEach(function(w){r[w<0?~w:w].length<2&&c.push(w)})})}),c=ne(t,c),(a=c.length)>1)for(var l=1,s=u(c[0]),m,h;l<a;++l)(m=u(c[l]))>s&&(h=c[0],c[0]=c[l],c[l]=h,s=m);return c}).filter(function(p){return p.length>0})}}function nr(t,n){for(var r=0,e=t.length;r<e;){var o=r+e>>>1;t[o]<n?r=o+1:e=o}return r}function er(t){var n={},r=t.map(function(){return[]});function e(y,v){y.forEach(function(w){w<0&&(w=~w);var E=n[w];E?E.push(v):n[w]=[v]})}function o(y,v){y.forEach(function(w){e(w,v)})}function i(y,v){y.type==="GeometryCollection"?y.geometries.forEach(function(w){i(w,v)}):y.type in f&&f[y.type](y.arcs,v)}var f={LineString:e,MultiLineString:o,Polygon:o,MultiPolygon:function(y,v){y.forEach(function(w){o(w,v)})}};t.forEach(i);for(var u in n)for(var p=n[u],c=p.length,a=0;a<c;++a)for(var l=a+1;l<c;++l){var s=p[a],m=p[l],h;(h=r[s])[u=nr(h,m)]!==m&&h.splice(u,0,m),(h=r[m])[u=nr(h,s)]!==s&&h.splice(u,0,s)}return r}var Ta=()=>{let t=[0,1],n=[0,1],r=e=>n[0]+(n[1]-n[0])*(Math.sqrt(e)-Math.sqrt(t[0]))/(Math.sqrt(t[1])-Math.sqrt(t[0]));return r.domain=e=>e?(t=e,r):t,r.range=e=>e?(n=e,r):n,r};window.d3={geoPath:Fe,geoAlbersUsa:Ge,geoNaturalEarth1:We,geoMercator:$e,geoGraticule10:ye,geoInterpolate:we,geoCentroid:me,geoBounds:ue,geoConicConformal:Xe,geoIdentity:Oe,geoEqualEarth:He,select:yn,selectAll:Ke,create:be,scaleSqrt:Ta};window.topojson={feature:Qe,mesh:je,merge:tr,neighbors:er};})();
+
+</script>
+<script>
+window.__popostAtlas = {"https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/autonomous_regions.json": {"type":"Topology","bbox":[-18.16118085,27.637723150000003,4.32778473,43.792379568],"transform":{"scale":[0.002249121470147015,0.001615627204520452],"translate":[-18.16118085,27.637723150000003]},"objects":{"autonomous_regions":{"type":"GeometryCollection","geometries":[{"type":"MultiPolygon","arcs":[[[0,1,2,3,4,5]]],"id":"01","properties":{"name":"Andalucía"}},{"type":"Polygon","arcs":[[6,7,8,9,10,11,12,13,14],[15],[16]],"id":"02","properties":{"name":"Aragón"}},{"type":"MultiPolygon","arcs":[[[17,18,19,20]]],"id":"03","properties":{"name":"Principado de Asturias"}},{"type":"MultiPolygon","arcs":[[[21]],[[22]],[[23]],[[24]],[[25]],[[26]],[[27]]],"id":"04","properties":{"name":"Illes Balears"}},{"type":"MultiPolygon","arcs":[[[-19,28,29,30],[31],[32]],[[33]]],"id":"06","properties":{"name":"Cantabria"}},{"type":"MultiPolygon","arcs":[[[34,-20,-31,35,36,-7,37,38,39,40,41],[42]],[[-33]],[[-32]],[[43]],[[44]],[[45]]],"id":"07","properties":{"name":"Castilla y León"}},{"type":"MultiPolygon","arcs":[[[46,-40,47,-38,-15,48,-13,49,50,-2]],[[51]]],"id":"08","properties":{"name":"Castilla-La Mancha"}},{"type":"MultiPolygon","arcs":[[[52,-11,53]],[[54]]],"id":"09","properties":{"name":"Cataluña/Catalunya"}},{"type":"MultiPolygon","arcs":[[[55,-50,-12,-53,56]],[[-14,-49]]],"id":"10","properties":{"name":"Comunitat Valenciana"}},{"type":"Polygon","arcs":[[57,-41,-47,-1]],"id":"11","properties":{"name":"Extremadura"}},{"type":"MultiPolygon","arcs":[[[-21,-35,58]],[[59]],[[60]],[[61]],[[62]]],"id":"12","properties":{"name":"Galicia"}},{"type":"MultiPolygon","arcs":[[[-48,-39],[-52]],[[-43]]],"id":"13","properties":{"name":"Comunidad de Madrid"}},{"type":"MultiPolygon","arcs":[[[-3,-51,-56,63]]],"id":"14","properties":{"name":"Región de Murcia"}},{"type":"MultiPolygon","arcs":[[[64,65,-9,66]],[[-17]],[[-16]]],"id":"15","properties":{"name":"Comunidad Foral de Navarra"}},{"type":"MultiPolygon","arcs":[[[-30,67,-65,68,-36],[-46],[-34]]],"id":"16","properties":{"name":"País Vasco/Euskadi"}},{"type":"Polygon","arcs":[[-69,-67,-8,-37],[-45],[-44]],"id":"17","properties":{"name":"La Rioja"}},{"type":"Polygon","arcs":[[69]],"id":"18","properties":{"name":"Ciudad Autónoma de Ceuta"}},{"type":"Polygon","arcs":[[70]],"id":"19","properties":{"name":"Ciudad Autónoma de Melilla"}},{"type":"Polygon","arcs":[[-5,71]],"id":"20","properties":{"name":"Gibraltar. Territorio no asociado a ninguna autonomía"}},{"type":"MultiPolygon","arcs":[[[72]],[[73]],[[74]],[[75]],[[76]],[[77]],[[78]],[[79]],[[80]],[[81]]],"id":"05","properties":{"name":"Canarias"}}]},"border":{"type":"GeometryCollection","geometries":[{"type":"MultiPolygon","arcs":[[[41,58,17,28,67,65,9,53,56,63,3,71,5,57]],[[21]],[[22]],[[23]],[[24]],[[25]],[[26]],[[27]],[[54]],[[59]],[[60]],[[61]],[[62]],[[69]],[[70]],[[72]],[[73]],[[74]],[[75]],[[76]],[[77]],[[78]],[[79]],[[80]],[[81]]],"properties":{}}]}},"arcs":[[[4993,6543],[13,-4],[20,-14],[15,-4],[13,3],[-2,-21],[-8,-15],[3,-5],[18,0],[0,-8],[10,-5],[8,6],[30,-5],[17,3],[19,-28],[-3,-16],[7,-4],[11,5],[23,-5],[1,-6],[12,0],[-4,9],[14,14],[-4,5],[17,2],[11,-6],[10,0],[5,-24],[12,-7],[11,-13],[23,-4],[8,-8],[17,-1],[7,-10],[27,25],[11,0],[28,10],[11,-4],[6,5],[18,-2],[9,23],[-1,9],[7,2],[5,11],[-9,12],[7,22],[14,6],[2,14],[17,12],[6,-3],[19,10],[12,-3],[12,10],[18,-10],[-8,-11],[5,-8],[-9,-10],[-12,-5],[4,-24],[17,-2],[27,33],[22,-4],[4,12],[7,-1],[10,12],[-1,20],[8,4],[-2,35],[-7,9],[-6,24],[-9,7],[7,24],[-11,12],[0,9],[7,20],[22,19],[15,-1],[3,14],[30,22],[2,14],[10,0],[-3,12],[8,13],[29,-3],[-1,10],[8,10],[17,9],[7,10],[12,7],[1,9],[11,-5],[0,10],[7,1],[-7,26],[6,-4],[23,2],[8,-5],[24,13]],[[5831,6865],[10,-2],[10,-11],[0,-8],[26,-8],[29,2],[5,-16],[2,-26],[21,-14],[13,1],[21,-12],[13,-3],[2,-11],[17,-5],[20,-14],[5,-17],[21,-4],[2,-8],[8,3],[2,-7],[10,-4],[11,-14],[16,-25],[15,-3],[44,-21],[15,-12],[8,3],[-3,27],[9,6],[14,-2],[30,-11],[38,0],[29,-8],[41,0],[16,6],[8,-2],[13,12],[0,12],[10,6],[19,1],[11,-6],[4,6],[14,-7],[23,-5],[12,-6],[15,7],[2,28],[18,-4],[6,-22],[10,-1],[15,-6],[21,6],[21,20],[1,22],[22,4],[8,-1],[12,-12],[45,-7],[22,-7],[29,25],[27,-39],[6,8],[-2,10],[15,16],[10,3],[15,-3],[7,-9],[13,12],[23,12],[1,5],[16,10],[3,8],[15,-13],[25,-9],[25,10],[9,0],[14,-14],[-5,-9],[4,-9],[-4,-16],[2,-13],[10,-7],[7,2],[22,-5],[-4,-16],[6,-14],[-2,-30],[2,-4],[17,-6],[3,-12],[-4,-9],[0,-12],[-4,-7],[3,-22],[-9,-9],[-13,-22],[-7,-4],[-2,-10],[-16,-17],[12,-9],[9,-1],[11,-9],[21,-7],[4,-6],[23,-6],[14,2]],[[7034,6430],[19,-14],[1,-10],[9,-17],[17,-20],[19,-11],[10,-13],[10,6],[12,1],[10,-14],[22,1],[14,-6],[11,7],[9,-8],[-9,-16],[-1,-14],[-5,-28],[5,-29],[-5,-5],[-2,-29],[15,-31],[10,-13],[1,-8],[35,-58],[13,-25],[17,-13],[-2,11],[33,-5],[32,-26],[16,-16]],[[7350,6027],[-9,-11],[-9,0],[-8,-11],[-8,-20],[-23,-27],[-7,-15],[-10,-6],[-12,-37],[-4,-31],[-5,-7],[-3,-25],[-12,-21],[0,-12],[-10,-17],[2,-24],[-8,-9],[-9,3],[-9,-9],[-6,-16],[-8,1],[-7,-10],[1,-27],[-10,-2],[-18,-21],[-1,-17],[-18,-8],[-9,-19],[-12,-1],[-18,-6],[-26,40],[-19,22],[-11,8],[-19,5],[-18,-9],[-11,-10],[-22,16],[-12,-8],[-26,-5],[-17,-26],[-9,-29],[-14,-17],[-22,-10],[-26,-2],[-17,12],[-10,4],[-11,-7],[-6,2],[-17,24],[-10,8],[-9,1],[-17,-8],[-20,5],[-22,-1],[-19,4],[-18,-3],[-21,2],[-3,-3],[-16,6],[-27,-10],[-15,0],[-11,-15],[-22,-8],[-2,-4],[-29,1],[-19,17],[-12,-6],[-12,6],[-9,12],[-27,2],[-6,-10],[-20,1],[-7,-3],[-9,7],[-5,-6],[-11,11],[-19,5],[-14,-3],[-6,-5],[-18,-1],[-17,-9],[-16,8],[-32,6],[-8,-2],[-12,-12],[-28,-6],[-33,-3],[-15,2],[-26,-1],[-25,6],[-17,-14],[-9,-22],[-12,-15],[-14,-28],[-13,-10],[-19,-3],[-10,-9],[-14,-32],[-16,-2],[-7,-8],[-22,-4],[-51,14],[-19,0],[-16,-5],[-33,-25],[-11,1],[-12,-7],[-10,0],[-11,-9],[-12,-4],[-9,-8],[-10,0],[-19,-25],[-12,-40],[-9,-6],[-13,-34],[-9,-11],[-8,-29],[-2,-17]],[[5701,5271],[-6,-1]],[[5695,5270],[-10,7],[-5,10],[-18,-2],[-7,-11],[1,-19],[8,3],[0,-8],[-9,1],[5,-7],[-5,-13],[7,-4],[-2,-7],[-15,-13],[-10,2],[-13,-10],[-26,-14],[-14,-3],[-19,26],[-20,9],[-8,-5],[-17,8],[-14,10],[-6,-6],[-13,16],[-11,19],[-11,14],[-18,17],[-13,1],[-19,-5],[-11,5],[-10,-3],[-20,39],[-4,13],[-11,17],[-13,2],[-18,45],[-16,15],[-8,29],[-22,47],[-9,13],[12,-4],[9,-19],[-3,-6],[5,-13],[12,-4],[6,12],[9,3],[9,14],[0,8],[-12,4],[-4,-12],[-10,-3],[-11,10],[9,3],[6,27],[-8,10],[-11,-3],[-6,15],[-10,9],[-17,4],[-7,-6],[-17,11],[0,9],[-21,45],[-1,11],[12,6],[24,22],[-3,7],[-12,7],[-21,58],[-7,12],[-21,29],[-34,30],[-59,43],[-34,21],[-17,6],[-4,6],[-16,7],[-18,17],[0,-8],[12,-11],[-29,15],[-27,18],[-22,7],[-4,-3],[-32,2],[-56,-4],[-14,-4],[-31,-16],[-16,8],[-5,33],[-6,7],[5,16],[-9,21],[-1,25],[3,7],[-1,20],[-10,10],[7,8],[-5,5],[0,16],[-5,11],[2,9],[-8,6],[-5,17],[-7,0],[-6,18],[7,3],[-4,7],[6,5],[5,16],[16,27],[3,32],[13,28],[-2,7],[12,6],[8,11],[26,23],[18,35],[-1,13],[12,16],[3,20],[-6,14],[7,9],[9,-3],[11,10],[12,-7],[24,8],[-4,15],[14,9],[14,-6],[1,-9],[9,-4],[9,7],[10,-1],[0,16],[5,3],[1,31],[6,1],[7,28],[-5,6],[7,16],[10,14]],[[7163,8362],[-13,14],[-29,9],[-2,21],[-6,40],[-5,3],[2,19],[6,11],[-3,12],[6,0],[13,15],[2,28],[6,13],[25,-8],[5,-4],[-3,-24],[14,-2],[4,5],[21,10],[7,-1],[-5,14],[-2,20],[-12,15],[1,23],[5,13],[-12,20],[1,15],[15,2],[16,-4],[11,21],[11,4],[6,14],[21,0],[4,21],[7,2],[5,16],[-15,7],[3,9],[-10,18],[-12,6],[4,10],[11,14],[-2,23],[-4,-1],[-3,16],[-8,13],[0,35]],[[7249,8869],[-4,7],[10,6],[-2,13]],[[7253,8895],[6,-8],[11,1],[8,-5],[11,4],[11,-17],[12,-7],[13,-3],[6,9],[8,-1],[18,-9],[8,-15],[17,-8],[15,-2],[10,9],[13,0],[9,-6],[14,-1],[8,13],[9,6],[7,24],[12,22],[16,15],[-3,18],[-18,1],[-7,21],[-14,12],[3,34],[-10,13],[-1,12],[7,15],[5,20],[-4,8],[21,30],[10,10],[-4,10],[-10,4],[8,18],[0,10],[12,16],[11,5],[8,15],[-1,8],[-8,10],[12,28],[18,-9],[10,5],[0,18],[20,13],[-10,5],[10,1],[2,23],[27,0],[10,-3],[14,4],[3,17],[-3,10],[5,5],[26,2],[9,5],[11,20],[11,0],[-1,10],[16,2],[8,14],[-6,10],[4,3],[-2,25],[4,0],[14,17],[-1,17],[16,12],[13,2],[11,-3]],[[7751,9459],[-2,-14],[15,-11],[9,3],[8,-13],[26,-19],[1,-17],[10,2],[6,-6],[-2,-11],[7,-2],[4,10],[6,-2],[2,12],[7,9],[30,-18],[15,8],[6,-6],[14,11],[8,13],[10,-2],[5,9],[16,-8],[17,-17],[26,-14],[9,8],[4,-18],[5,-2],[13,-20],[1,-8],[17,-2],[3,-14],[28,-6],[11,10],[10,-4],[19,13],[7,-4],[14,8],[11,1],[6,8],[13,-5],[10,-7],[14,-1],[5,-15],[11,-12],[13,9],[0,11],[16,12],[16,-15],[11,-6],[27,6],[16,-5],[6,6],[26,-4],[7,2],[24,-5]],[[8368,9317],[9,-15],[7,-5],[1,-18],[18,-10],[13,-1],[-5,-29],[-10,-15],[-6,-17],[6,-5],[-9,-11],[-10,0],[8,-17],[1,-15],[11,-13],[-4,-6],[9,-12],[-11,-12],[22,-9],[-14,-9],[1,-6],[10,-3],[-9,-13],[-4,-29],[-10,-19],[0,-9],[-7,-23],[7,-6],[-8,-7],[2,-28],[-7,-8],[-8,-32],[-6,-9],[5,-7],[-3,-8],[-15,-6],[-8,-20],[-6,6],[-13,-23],[18,-6],[-5,-24],[7,-8],[-12,-5],[0,-8],[-10,2],[-7,-21],[-14,1],[-12,-12],[-6,-22],[-31,-6],[-2,-15],[-5,5],[-7,-16],[-18,-20],[-1,-12],[14,-19],[-5,-6],[1,-14],[24,-4],[11,5],[4,-10],[-3,-13],[7,-14],[-13,-16],[-8,-16],[-26,-4],[2,-14],[5,-5],[-6,-24],[-10,-12],[17,-14],[7,-13],[-11,-14],[9,-8],[-2,-7],[9,-16],[-9,-32],[-11,3],[-8,-4],[-8,-38],[-14,-9],[-9,1],[-1,-13],[-16,4],[-6,-7],[4,-5],[-4,-20],[8,-1],[0,-14],[15,-17],[12,-9],[-9,-2],[10,-17],[1,-14],[-4,-18],[-6,-5],[-10,-27],[7,-7],[-2,-11],[13,-21],[-10,-13],[-10,-8],[-2,-12],[-8,0],[-10,-11],[-6,3],[-2,-14]],[[8151,8105],[-12,-9],[-13,6],[-19,-8],[-13,-15],[-7,3],[1,12],[-6,8],[-17,2],[-4,-5],[-15,3],[-28,16],[-9,13],[1,7],[-22,-2],[-13,-18],[-7,-22],[2,-17],[-7,0],[-29,-17],[-5,11],[-13,-2],[-11,-10],[5,-6],[-4,-17],[26,-13],[12,6],[-1,-32],[3,-11],[-5,-13],[11,-16],[1,-14],[-27,-10],[-5,-9],[6,-11],[11,-10],[8,-12],[3,-14],[-13,-5],[-23,-26],[-16,-13],[8,-12],[-1,-8],[-30,-18],[-8,3],[-11,-7],[-14,6],[-8,8],[-8,-38],[-5,-5],[1,-16],[-7,-15],[-9,-2],[-10,-16],[7,-20],[-4,3],[-11,-5],[-8,-10],[-17,-2],[-7,-5],[-19,0],[-3,-19],[-10,-12],[-19,-6],[-5,-20],[7,-25],[14,-16],[-13,-6],[-18,-15],[-9,3],[-10,10],[5,15],[-7,16],[4,14],[-6,15],[-6,-5],[-15,11],[-16,4],[-10,-4],[-14,4],[-22,-4],[-9,-7],[-7,5]],[[7567,7634],[-10,24]],[[7557,7658],[13,3],[23,13],[5,15],[-17,19],[-10,4],[-11,11],[-23,-3],[-12,2],[-6,6],[-1,12],[-14,18],[-6,17],[-6,3],[-5,-12],[1,-24],[-15,-10],[-5,5],[-12,-2],[-25,7]],[[7431,7742],[2,7],[2,25],[-16,-8],[-16,12],[-13,-8],[-14,14],[-9,14],[-7,4],[-23,24],[-3,8],[-10,9],[-5,-1],[-6,-19],[-7,15],[14,10],[-11,15],[-9,5],[-15,26],[-13,4],[2,10],[7,-1],[16,31],[25,15],[-4,34],[6,15],[-2,7],[8,9],[4,-6],[14,-1],[16,-11],[24,20],[-9,12],[12,27],[1,18],[-10,20],[-2,13],[10,13],[-2,34],[-11,8],[-23,32],[-2,11],[8,18],[-24,31],[-24,22],[-19,21],[-5,12],[-15,14],[-25,9],[-16,19],[-16,2],[-7,18],[-5,3],[-22,-10],[-18,-2],[-1,-3]],[[7585,9188],[-12,-22],[30,-8],[4,7],[-8,13],[-14,10]],[[7564,9163],[-15,-11],[-1,-14],[13,8],[3,17]],[[4948,9846],[1,7],[25,0],[11,10],[16,0],[17,-6],[2,3],[19,-1],[8,-7],[11,1],[8,8],[4,-5],[11,2],[4,-5],[7,5],[11,-4],[11,6],[14,1],[17,-10],[4,2],[25,-4],[23,1],[1,12],[18,-11],[15,4],[11,-5],[17,6],[12,1],[28,17],[17,-10],[7,3],[-1,-8],[9,2],[26,-9],[20,7],[20,12],[5,-3],[23,-1],[8,6],[-3,5],[15,8],[0,9],[12,-1],[13,11],[0,10],[7,0],[7,-11],[19,-5],[-3,-10],[16,-20],[9,-5],[15,-4],[3,-13],[21,-3],[13,10],[8,-6],[36,2],[10,-4],[12,4],[25,2],[12,-12],[38,0],[15,-10],[-1,-6],[19,-14],[5,-8],[38,6],[6,-4],[13,-1],[7,-6],[26,-5],[17,3],[17,-2],[23,-7],[6,-4],[13,2],[8,-6],[26,-4],[10,-7],[28,-5],[12,-5],[33,-2],[5,-4],[10,5],[14,-4]],[[6068,9752],[1,-7],[-10,-9],[-1,-15],[6,-3],[0,-36],[-7,-7],[-5,10],[-26,7],[-13,-14],[2,-4],[-32,-1],[-11,-6],[4,-16],[-7,-13],[1,-13],[-9,-3],[-11,5],[-20,-8],[-8,1]],[[5922,9620],[1,6],[-9,10],[-5,14],[-11,6],[-11,-7],[-10,-1],[-24,-25],[0,-9],[-11,8],[-8,1],[-9,-7],[-7,3],[0,-7],[-8,-14],[-4,-26],[-17,0],[-3,8],[-9,-8],[-9,-2],[-14,-10],[-22,3],[-6,-7],[-13,5],[-13,-1],[-1,7],[-18,-4],[-3,-24],[-26,4],[-14,-1],[-6,-20],[-5,4],[-15,-6],[-12,2],[-4,6],[-24,1],[-26,15],[-18,-9],[-3,-13],[-14,-22],[3,-8],[-20,-7],[-17,1],[-8,11],[-12,-1],[0,9],[-8,-2],[-12,12],[-10,4],[-6,15],[3,7],[-5,8],[-19,-7],[-29,14],[-5,-6],[-2,-22],[-18,-6],[-6,8],[-17,9],[-12,-1],[-6,-16],[1,-8],[-16,4],[-9,12],[-5,-5],[-15,3],[-1,7],[-12,9],[-7,-10],[-10,-2],[1,-13],[-8,-1],[2,-10],[-17,-10],[-14,6],[4,-16],[15,-2],[-3,-9],[4,-6],[-20,-3],[-6,-9],[-9,5],[-14,-10],[-17,4],[-12,-1],[-2,5],[-35,-2],[-14,-3],[-15,-21],[-8,0],[1,10],[-23,10]],[[5041,9456],[-8,8],[2,18],[-20,21],[-12,-1],[-14,14],[-3,13],[-8,-4],[1,-22],[-15,18],[6,13],[5,-7],[1,17],[8,11],[13,4],[3,-5],[9,11],[11,0],[2,6],[17,14],[3,12],[-8,14],[-16,13],[-5,-18],[-7,-1],[-16,-14],[-9,1],[-10,20],[7,14],[-3,9],[-13,2],[-4,10],[-4,-6],[-19,19],[-4,14],[3,21],[-17,2],[-6,14],[-7,2],[2,26],[-5,7],[-9,-6],[-8,5],[3,16],[-1,14],[13,0],[7,-4],[13,6],[3,13],[20,14],[0,19],[6,23]],[[8712,6893],[-7,7],[2,7],[5,-14]],[[8702,6965],[-3,-10],[1,-26],[-10,6],[-5,-7],[-5,18],[-8,7],[-17,-3],[-3,6],[-14,1],[-9,-13],[-15,25],[10,27],[-9,10],[8,7],[14,0],[19,3],[-10,16],[3,16],[9,12],[22,19],[6,-8],[5,10],[14,0],[4,9],[6,-7],[6,10],[19,1],[4,8],[12,4],[11,-15],[15,2],[8,-12],[-8,-2],[2,-14],[10,-9],[-15,-14],[-1,-16],[-13,2],[-9,-8],[-1,-21],[-9,1],[-2,-9],[-13,-12],[-16,2],[-1,-9],[-7,1],[-5,-8]],[[8692,6811],[-3,32],[3,0],[-4,16],[8,7],[9,-5],[8,23],[6,-17],[10,-8],[9,-18],[17,-11],[14,12],[9,-9],[-4,-16],[-21,1],[-22,18],[-15,1],[-6,-11],[-18,-15]],[[9100,7387],[1,6],[13,10],[-8,-13],[-6,-3]],[[9230,7372],[-4,-9],[-13,-1],[-10,-9],[0,-18],[-6,-19],[-10,2],[-20,27],[5,9],[-7,11],[-15,-8],[2,7],[-8,1],[-8,-10],[-9,21],[-9,6],[4,8],[-5,6],[5,12],[13,4],[16,14],[19,10],[16,20],[14,11],[11,-1],[13,10],[17,20],[6,10],[13,7],[2,10],[8,3],[6,9],[18,13],[3,-3],[12,8],[-1,7],[14,0],[22,14],[9,2],[14,13],[13,3],[7,10],[16,-7],[18,17],[15,-2],[-3,-6],[29,5],[12,14],[8,3],[7,-4],[15,6],[-5,-11],[-9,-3],[-13,-10],[-10,2],[-10,-13],[-8,4],[-5,-14],[5,-14],[9,-5],[10,7],[4,-3],[23,18],[4,-3],[-8,-11],[4,-9],[-7,-10],[-26,-5],[0,-18],[15,-22],[26,-16],[19,-8],[31,18],[5,16],[5,3],[14,-14],[11,-1],[13,-12],[11,0],[-2,-15],[10,0],[-8,-10],[-1,-31],[-7,0],[-2,-14],[-11,3],[-8,-12],[-3,-18],[7,-7],[-10,-1],[-5,-15],[-12,-6],[-20,-26],[-6,-19],[-3,-33],[-9,-9],[-2,-9],[-12,-18],[-5,4],[-11,-18],[-7,-5],[-11,2],[-12,-11],[-21,-27],[-10,-2],[-4,9],[-10,9],[-6,13],[-9,0],[3,13],[-12,14],[-15,3],[-10,-5],[-12,6],[-17,0],[-6,-6],[-11,7],[-7,-3],[-17,20],[-5,14],[4,12],[-12,24],[13,18],[-11,17],[-17,13],[-25,10],[-3,-14],[-12,1]],[[9385,7110],[-15,12],[5,7],[11,-4],[-1,9],[13,-3],[-8,-6],[0,-13],[-5,-2]],[[9923,7562],[-26,15],[-9,10],[-26,17],[-3,-2],[-25,12],[-27,-10],[-33,0],[1,18],[5,5],[-4,22],[-14,3],[-1,12],[8,6],[5,13],[14,3],[11,-2],[9,5],[5,-7],[5,5],[17,3],[4,-5],[24,3],[5,4],[7,-8],[17,10],[7,-15],[14,12],[-5,-16],[7,-3],[-1,21],[13,-5],[-3,-10],[10,-13],[3,8],[14,-23],[12,2],[5,-3],[-1,-20],[12,-12],[-3,-7],[4,-13],[9,-9],[2,-12],[-7,2],[6,-10],[0,-10],[-5,-16],[-11,-9],[-14,5],[-25,14],[-12,10]],[[6068,9752],[10,2],[8,-4],[13,5],[32,-3],[15,7],[4,-8],[22,-2],[21,7],[7,-2],[47,14],[13,12],[2,-5],[24,7],[11,-1],[18,10],[6,8],[31,7],[5,-3],[23,12],[12,-2],[6,-15],[-17,-7],[-3,-12],[6,-7],[-6,-11],[16,10],[-5,4],[10,11],[11,0],[-14,7],[19,0],[12,12],[11,0],[16,12],[15,1],[7,8],[8,-4],[13,2],[4,-10],[12,-1],[0,-9],[18,-7],[18,-2],[3,-11],[-16,-4],[-2,-21],[7,19],[12,-14],[23,3],[2,-4],[18,3],[22,-8],[9,0],[16,-6],[4,-11],[7,-2],[15,-13],[4,1]],[[6673,9727],[1,-21],[-3,-11],[-16,-2],[-7,-9],[-25,8],[-12,-4],[-1,7],[-13,-5],[-9,1],[2,-10],[-19,-5],[-8,-15],[-22,-6],[7,-19],[0,-16],[7,-29]],[[6555,9591],[-40,2],[-16,7],[-18,4],[-8,-3],[-4,12],[-17,7],[-12,-16],[-3,-11],[-9,-11],[-11,-9],[-12,-2],[-1,-9],[-14,-5],[-9,5],[-17,-1],[7,-13],[-8,-14],[-17,1],[-9,-16],[-16,-6],[-10,-14],[-10,-33],[7,-12],[21,-5],[1,7],[15,6],[1,15],[9,4],[17,-16],[-4,-8],[-6,2],[-7,-13],[-14,3],[3,-10],[-9,-18],[15,-5],[5,4],[-3,11],[5,9],[17,-13],[-4,-10],[8,-10],[-3,-23],[-18,-8],[-14,12],[-7,-12],[0,-11],[-9,4],[-7,-8],[-14,-2],[-10,7],[2,10],[-3,28],[-8,-7],[3,-8],[-13,-11],[-1,-14],[-16,-3],[-7,18],[-12,2],[-12,-3],[-15,17],[12,13],[6,-5],[8,17],[-10,9],[-22,-17],[-11,12],[-6,33],[-1,23],[-10,7],[-38,4],[-12,14],[-11,25],[-15,7],[-13,9],[-6,-14],[-20,6],[-17,-18],[-21,10],[-15,-11],[-20,6],[-14,-5],[-12,5],[4,13],[-14,5],[-1,12],[-29,17],[-8,15],[7,19],[-7,9],[4,5]],[[6216,9399],[0,0]],[[6257,9390],[-8,12],[-3,-7],[5,-14],[6,9]],[[6618,9672],[12,-3],[-1,-8],[-8,-8],[2,-17],[-9,-5],[-5,5],[1,23],[-4,9],[12,4]],[[4969,8872],[-3,9],[14,25],[-6,18],[-15,-2],[-10,7],[-1,7],[13,6],[5,9],[1,14],[18,9],[5,25],[17,8],[6,15],[14,8],[11,0],[19,-7],[-7,15],[5,8],[11,3],[1,9],[11,16],[3,38],[-15,4],[-3,8],[-21,4],[-10,13],[12,13],[-2,17],[6,9],[-13,16],[-5,-5],[-30,15],[-4,5],[-16,-1],[-6,-15],[-14,7],[-10,-4],[-11,6],[-9,-1],[6,15],[-5,5],[6,16],[11,12],[-8,9],[2,21],[13,8],[1,12],[-14,19],[14,17],[11,2],[3,-5],[12,23],[9,-9],[15,13],[5,10],[10,6],[1,10],[11,12],[-13,31],[13,3],[9,-6],[-6,22],[5,7]],[[6555,9591],[21,11],[10,2],[3,8],[13,3],[15,14],[11,3],[14,-17],[6,5],[10,-7],[8,6],[12,-8],[-9,-7],[0,-7],[-9,-14],[21,-14],[-10,-15],[7,-3],[-1,-25],[-12,1],[-3,-5],[15,-9],[24,-4],[6,5],[17,-16],[-3,-6],[13,-12],[9,-1],[6,-8],[-13,-11],[-3,-8],[-32,-6],[-7,7],[-9,-4],[-11,10],[3,9],[-16,6],[-20,3],[-11,-23],[-12,-6],[-3,-16],[21,-24],[12,4],[8,16],[8,-8],[10,3],[11,18],[9,-7],[-3,-11],[-21,-35],[13,-10],[-3,-15],[-5,-5],[14,2],[8,5],[16,-5],[7,3],[3,-16],[10,1],[5,-11],[8,-2],[4,-10],[10,4],[12,-1],[0,-5],[12,-4],[4,-9],[-1,-15],[17,-10]],[[6804,9285],[-11,-11],[-10,3],[-8,-3],[-5,8],[-16,4],[-4,-3],[-11,5],[-6,-7],[-10,5],[-19,0],[-1,-8],[7,-4],[4,-11],[-3,-9],[-17,-22],[-13,-7],[12,-8],[8,6],[8,-7],[-3,-17],[-7,-5],[9,-9],[12,-20],[-7,-12],[-1,-13],[5,-19],[-5,0],[-8,15],[2,11],[-10,1],[2,-8],[-4,-11],[9,-1],[10,-14],[-2,-5],[-19,-2],[0,-8],[6,-7],[-4,-8],[7,-25],[-4,-7],[5,-10],[-7,-9],[0,-12],[-11,-7],[6,-14],[11,-12],[2,-15],[9,-1],[14,-29],[32,-1],[12,3],[9,-32],[0,-9],[14,-9],[12,12],[26,12],[3,38],[7,9],[11,-4],[7,5],[12,-12],[0,-12],[-22,-33],[5,-15],[18,4],[14,-11],[6,5],[15,1],[21,-7],[6,11],[6,20],[17,14],[-4,9],[4,19],[13,-5],[12,6],[9,14],[22,3],[31,1],[16,-8],[0,-13],[6,-14],[14,9],[29,2],[20,-5],[0,-11],[-15,-8],[3,-12],[17,-16],[4,-12],[-8,-4],[4,-20],[7,-5],[17,-1],[11,-8],[4,8],[21,-22],[29,9],[4,8],[13,4],[9,9]],[[7163,8362],[0,-14],[-7,-18],[8,-11],[-4,-5],[-27,20],[-5,9],[-6,-9],[-11,-4],[-3,-8],[-26,9],[-14,-19],[-13,3],[-13,-9],[-14,18],[-21,-15],[-8,-3],[-5,9],[-17,4],[-6,24],[-12,1],[-4,18],[-8,9],[-1,-5],[-16,-9],[-9,6],[8,18],[-11,6],[-8,-3],[0,8],[12,4],[1,14],[-17,-6],[-8,15],[-10,-2],[-18,10],[-3,14],[-20,-1],[-6,-15],[-20,5],[-21,11],[-4,29],[-14,3],[-15,-8],[-1,-10],[-28,-8],[-5,3],[-20,-10],[-20,9],[-44,10],[-14,-10],[-7,-18],[-9,1],[-1,9],[-7,-11],[-15,3],[-5,-6],[-14,5],[-14,-4],[-3,-13],[2,-12],[-18,1],[-10,-20],[-15,-3],[-9,-10],[-9,2]],[[6501,8373],[-27,-6],[-15,-13],[-8,-17],[-12,-14],[-16,-7],[-11,-12],[-7,-16],[-11,-17],[-13,-8],[-31,-8],[-13,-12],[-6,-16],[-13,-22],[4,-3],[-2,-16],[-8,-18],[1,-7],[-8,-15],[0,-9],[-10,3],[-8,-5],[-22,8],[-12,-18],[0,-10],[-6,-3],[-11,-16],[-4,-14],[-12,-9],[2,-17],[-3,-14],[6,-4],[-24,-11],[-21,-1],[-4,15],[-8,-1],[0,-13],[4,-1],[-4,-25],[-16,-9],[2,-11],[-1,-51],[-8,-8],[4,-18],[-37,1],[-12,-13],[1,-23],[-10,-7],[3,-13],[-22,-2],[-10,18],[-9,-3],[8,-29],[-18,-21],[5,-15],[-3,-10],[-6,-1]],[[6039,7786],[-17,-11],[-10,-1],[-21,8],[0,24],[-6,5],[1,15],[-14,-7],[-6,3],[-8,-9],[-19,9],[-6,-12],[5,-13],[-15,-16],[-15,-6],[-23,-18],[3,-11],[-3,-10],[-15,-4],[-5,-5],[-16,-7],[-5,30],[-22,-5],[-15,-15],[-19,-22],[-25,-6],[-5,15],[-25,4],[-22,-3],[-9,5]],[[5702,7723],[-14,30],[2,9],[-3,23],[5,6],[7,24],[-24,-8],[-14,1],[-5,-12],[-12,-6],[-2,-10],[-26,-8],[-29,14],[-7,-1],[-6,20],[-11,1],[-3,13],[-16,13],[-20,2],[-12,-9],[-13,4],[-4,7],[9,9],[-6,24],[-9,0],[-14,-14],[-1,6],[-20,-12],[-4,-15],[-8,-8],[-7,0],[-30,15],[-7,10],[2,11],[-17,1],[-19,9],[5,3],[-1,10],[9,13],[-27,14],[4,13],[-13,-3],[-3,13],[-10,3],[-10,13],[-18,1],[-6,-9],[-18,-12],[-17,-2],[-14,-16],[-5,-14],[-19,0],[-9,-16],[-11,-1],[-32,-15],[-11,-12],[-2,-9],[4,-14],[-14,-13],[-38,-4],[-8,-13],[-12,16],[-17,-14],[-11,2],[-9,-4],[-16,4],[-12,13]],[[5023,7819],[0,16],[20,18],[13,6],[-2,13],[6,5],[-18,20],[-8,11],[-5,23],[17,33],[7,4],[-4,18],[2,6],[-20,10],[3,17],[8,11],[12,31],[-9,29],[2,5],[-9,16],[2,27],[4,7],[-3,30],[10,2],[-4,21],[-13,5],[-4,7],[0,13],[-5,17],[-7,6],[-15,24],[-6,2],[-4,17],[5,5],[23,-7],[15,1],[11,5],[25,42],[-8,12],[2,7],[26,24],[7,12],[0,9],[20,25],[8,-3],[19,6],[1,-7],[15,3],[2,7],[13,11],[8,-6],[9,7],[-5,5],[10,10],[8,-1],[15,30],[10,1],[8,7],[-8,6],[1,8],[11,6],[6,-9],[17,7],[-8,10],[17,18],[-5,9],[8,10],[2,8],[15,14],[-4,7],[10,5],[11,24],[10,9],[-9,15],[-12,5],[-8,16],[-21,18],[-24,9],[-8,-1],[-14,4],[-21,0],[-2,-9],[-14,-5],[-11,2],[-16,15],[3,11],[-6,22],[-6,3],[6,9],[4,22],[13,50],[-24,5],[11,30],[-1,8],[-17,15],[-5,-12],[-45,-10],[-23,7],[-8,25],[-19,5],[1,-14],[-5,-15],[-12,-2],[-10,4],[-6,-5],[-27,2],[-6,15],[-12,2]],[[6156,8053],[26,2],[1,6],[-13,12],[-14,-9],[0,-11]],[[6772,9268],[3,-7],[-7,-4],[4,11]],[[6747,9270],[0,0]],[[6801,9350],[5,2],[0,13],[8,17],[4,-7],[15,6],[27,0],[17,-10],[7,1],[20,-9],[13,3],[7,-12],[13,8],[-6,-24],[-16,-18],[6,-3],[7,-13],[14,0],[4,11],[7,-2],[3,-23],[-15,-6],[-15,9],[-23,-2],[-8,13],[-20,3],[-9,-8],[-22,3],[-7,20],[-18,6],[-2,7],[-12,6],[-4,9]],[[5831,6865],[25,7],[8,13],[5,18],[3,24],[5,16],[13,20],[21,0],[8,-4],[5,31],[-6,10],[-12,1],[-13,9],[-5,-4],[-7,12],[-13,51],[13,-1],[22,-14],[11,-2],[5,9],[7,0],[3,11],[-15,9],[-6,11],[7,17],[2,18],[10,9],[9,20],[16,-6],[14,3],[13,-4],[17,-11],[12,-3],[-7,13],[-20,15],[-2,21],[-8,7],[-13,40],[24,5],[-2,11],[19,48],[-10,17],[-10,-10],[-18,-12],[-6,-9],[-17,-2],[-29,-18],[-17,6],[-11,10],[-7,-1],[-26,26],[-22,34],[-11,0],[-18,20],[-10,17],[-25,26],[-2,5],[20,27],[4,33],[6,11],[-16,22],[7,6],[-4,24],[-17,-1],[-17,-19],[-4,-8],[-25,4],[-3,23],[4,24],[11,13],[-5,11],[-14,11],[-20,-2],[-16,-7],[5,25],[13,40],[2,19],[-6,28],[3,26],[14,9]],[[6039,7786],[2,-6],[17,-5],[8,10],[20,10],[11,1],[6,7],[0,9],[23,19],[2,16],[10,-4],[0,-24],[6,-18],[9,-9],[5,5],[7,-10],[11,11],[11,23],[19,-3],[0,12],[10,3],[6,-12],[10,-6],[-3,-9],[21,-5],[11,16],[12,-10],[13,-1],[-1,-8],[15,-17],[17,2],[1,-14],[9,9],[7,-8],[22,-2],[6,-12],[8,-4],[15,8],[13,-22],[11,-5],[12,10],[16,-9],[7,6],[5,-11],[22,-10],[-1,-17],[-6,-17],[-7,-2],[-6,-12],[-5,3],[-7,-12],[-9,2],[-12,-19],[-9,-6],[5,-11],[-10,4],[-13,-9],[0,-6],[-10,6],[-9,-13],[-4,6],[-16,-8],[0,-12],[18,-6],[12,-8],[13,15],[8,5],[7,13],[15,9],[6,-5],[9,8],[21,5],[-4,12],[20,9],[2,7],[26,3],[11,19],[15,-2],[10,2],[1,-6],[10,5],[14,-7],[7,9],[0,15],[22,3],[11,-16],[18,2],[9,-2],[18,8],[16,15],[2,-16],[19,-2],[13,5],[13,13],[3,10],[-11,18],[-8,4],[3,13],[8,-5],[-6,19],[3,14],[-8,37],[-7,10],[-18,-13],[-9,-18],[-10,8],[5,14],[2,27],[13,13],[4,10],[-5,10],[6,5],[-2,8],[6,10],[-5,5],[-6,17],[-19,1],[1,23],[-2,22],[-23,17],[-20,-3],[6,9],[-2,13],[-13,7],[-6,8],[4,9],[-7,9],[4,9],[-17,5],[-4,20],[-11,7],[-2,-14],[-9,8],[-1,-6],[-18,11],[14,20],[-6,6],[2,18],[-10,14],[-16,3],[12,23],[2,24],[12,7],[3,9],[-9,4],[10,30],[9,19],[-1,7],[11,8],[-20,26],[5,14],[0,11],[-9,-1],[-18,14],[-10,21],[-14,7],[1,10]],[[7431,7742],[-4,-7],[6,-10],[16,-11],[-6,-4],[17,-34],[3,-14],[18,0],[22,-5],[17,-8],[37,9]],[[7567,7634],[-5,-5],[-23,-9],[-2,-13],[6,-9],[-2,-33],[-5,-13],[-1,-19],[-16,-22],[-11,-21],[6,-25],[-8,-13],[-15,-4],[-25,12],[-22,-22],[-8,-16],[-11,-32],[-19,-8],[2,-38],[-6,-12],[0,-16],[-5,0],[8,-24],[10,3],[-1,-14],[5,5],[10,-7],[3,-22],[11,12],[16,-17],[9,1],[13,-14],[7,6],[17,-9],[3,3],[23,-11],[6,7],[6,-8],[12,0],[3,-5],[-6,-16],[0,-31],[-8,-31],[-15,-17],[-6,-24],[-7,-5],[0,-13],[-4,-6],[1,-18],[16,-13],[30,-43],[6,-16],[17,0],[41,5],[7,8],[18,-4],[1,-14],[7,-13],[8,-5],[-5,-23],[5,-19],[-4,-8],[1,-18],[-14,-5],[15,-42],[6,-6],[-21,-25],[-28,0]],[[7619,6820],[-8,3],[-32,31],[-2,16],[-29,11],[-29,-10],[-15,-20],[-26,-18],[-11,17],[-16,-9],[-20,-25],[2,-8],[-4,-34],[-15,-11],[-6,-20],[9,-32],[2,-44],[-2,-20],[-28,-21],[-7,-11],[-14,-9],[-34,0],[-11,16],[4,14],[-10,10],[-6,-5],[-12,8],[-12,-1],[1,-9],[-11,3],[5,-8],[-13,-3],[-6,-11],[-11,0],[-20,-19],[-39,-13],[-8,2],[-9,10],[-12,3],[-12,-14],[-3,-11],[-14,-17],[-27,-9],[-17,-13],[-8,-25],[-7,-8],[-9,-25],[-26,-24],[-6,-13],[-1,-14]],[[6573,8044],[0,0]],[[8304,7975],[-25,9],[-10,8],[-3,18],[-18,17],[-13,0],[-20,5],[-16,10],[-6,9],[1,8],[11,18],[-14,12],[-10,-3],[-6,19],[-12,-5],[-12,5]],[[8368,9317],[7,0],[3,11],[-4,6],[-10,29],[7,7],[-7,6],[9,12],[0,12],[-5,8],[8,11],[14,4],[12,-8],[20,-8],[9,3],[14,-8],[11,-1],[22,-18],[11,-5],[13,10],[10,-11],[10,2],[30,-5],[16,-7],[10,-13],[1,-14],[14,-12],[23,7],[5,5],[11,-8],[28,3],[8,3],[10,-3],[-3,-10],[18,-11],[-1,-11],[11,-8],[3,-19],[9,-18],[-6,-8],[8,-6],[-8,-9],[-6,-14],[12,5],[6,-3],[7,-18],[-22,-17],[10,-4],[1,-21],[4,-3],[28,-5],[16,2],[2,14],[11,-3],[8,11],[14,-3],[12,3],[2,16],[18,-2],[10,9],[2,-8],[15,-3],[18,2],[17,-8],[2,-6],[15,-5],[1,-5],[15,-3],[7,5],[17,-50],[20,-17],[4,6],[28,5],[1,6],[12,6],[5,18],[18,8],[17,-5],[17,7],[5,6],[19,-9],[3,3],[25,-16],[23,-7],[8,2],[1,-11],[9,-4],[13,-19],[7,2],[19,-6],[9,15],[11,0],[10,-7],[29,-3],[0,11],[-6,4],[-3,14],[8,0],[3,11],[6,0],[11,9],[17,3],[7,-9],[12,5],[3,7],[10,5],[5,13],[10,-3],[4,8],[5,-4],[16,-3],[13,16],[9,-10],[10,5],[11,-5],[12,5],[3,-11],[17,-19],[15,8],[18,-6],[5,-8],[-8,-13],[6,-3],[-5,-7],[3,-11],[10,-6],[5,-10],[3,7],[11,3],[10,-13],[5,6],[20,-8],[2,-6],[-15,-23],[5,-8],[-4,-9],[-22,-1],[-6,-11],[-10,9],[-6,-1],[-5,11],[-15,-10],[-11,-26],[1,-30],[4,-16],[24,-12],[14,-26],[-5,-19],[-1,-12],[8,-27],[8,-4],[1,-12],[-7,-5],[0,-15],[-6,-17],[-9,-2],[-2,-12],[-12,-4],[-8,-10],[-13,0],[-15,-16],[-2,-12],[-10,-13],[-28,-12],[-20,-27],[-21,-9],[-15,-1],[-15,-7],[-12,-10],[-11,-16],[-22,-11],[-76,-33],[-24,-14],[-11,-4],[-28,-23],[-12,-9],[-36,-13],[-14,-9],[-10,-14],[-9,-18],[-12,-13],[-5,-14],[-5,2],[-9,-32],[-6,-10],[-30,-14],[-23,-7],[-39,-2],[-29,-12],[-7,-5],[-17,1],[-12,-8],[-27,-5],[-24,-11],[-31,-6],[-27,-3],[-38,-13],[-28,-19],[-9,1],[-14,-5],[-22,1],[-16,-8],[-15,-14],[-1,9],[-10,-7],[-12,-24],[-19,12],[-21,-7],[-16,0],[-19,-13],[-9,-2],[-13,-13],[-10,-16],[-14,-10],[-46,-62],[-23,-23],[-2,-10],[-13,-7],[-5,-7],[13,-19],[15,-5],[9,6],[-22,13],[15,0],[24,-32],[9,-6],[6,4],[8,-4],[-3,-22],[-8,-10],[-40,-24],[-23,-34],[-13,-13],[-24,-8],[-10,6],[-4,10],[11,0],[0,5],[14,-8],[5,12],[21,-1],[17,29],[-8,2],[-17,-3],[-11,-6],[-28,-2],[-28,-34],[-10,-28]],[[8952,9190],[2,6],[9,-6],[-5,-6],[12,-17],[-13,-1],[-12,7],[7,17]],[[7736,6319],[-12,1],[-7,7],[-11,3],[-12,13],[-29,36],[-20,43],[-25,39],[-6,38],[14,21],[7,17],[9,35],[-1,21],[-8,19],[-17,11],[-25,5],[-2,13],[3,46],[21,20],[9,14],[-5,16],[10,31],[-6,39],[-4,13]],[[8304,7975],[-17,-35],[-5,-4],[-21,-36],[-8,-27],[-16,-21],[-6,-14],[-9,-13],[-23,-22],[-7,-22],[-13,-6],[-14,-11],[-9,-13],[-15,-37],[-1,-11],[-12,-13],[-15,-3],[-16,-13],[-7,-16],[-4,-20],[-10,-17],[-3,-21],[-13,-13],[-15,-21],[-5,0],[-19,-29],[-7,-16],[-20,-34],[-7,-23],[-6,-27],[-12,-10],[-10,-15],[-7,-25],[-14,-22],[-7,-22],[2,-25],[7,0],[-4,-11],[-5,9],[3,-21],[-6,3],[-1,-12],[5,-22],[14,-44],[31,-72],[-9,-12],[2,-19],[11,-36],[14,-30],[20,-37],[27,-34],[23,-24],[25,-10],[8,2],[19,-6],[13,-12],[10,-1],[23,-19],[-6,-10],[11,-16],[5,0],[5,-17],[-16,-2],[-22,-26],[-8,0],[-6,-8],[-7,-1],[-13,-21],[-9,2],[-9,-10],[-16,3],[-11,-9],[-12,-18],[-3,-9],[7,-5],[-21,-25],[-6,6],[-18,1],[-10,-12],[-8,0],[-19,-9],[-15,-4],[-16,-8],[-18,-16],[-14,-8],[-11,-19],[-4,-32],[3,-5],[-20,6],[-28,-23],[-4,-17],[0,-19],[5,-30],[-1,-10],[-12,-9],[-13,2],[-14,-3],[-6,-6],[-12,-27],[-5,-48],[-2,-43],[-19,-10],[-4,-18],[-5,-2],[-1,-16],[-10,-1],[-4,-8],[-5,-31]],[[4993,6543],[-2,7],[-9,-2],[-7,-9],[-4,6],[-13,-8],[-8,-10],[-13,2],[-13,-10],[-5,5],[-20,39],[0,13],[-6,10],[-9,6],[-11,25],[-30,39],[-9,21],[-12,9],[9,22],[-10,0],[2,24],[5,9],[0,10],[17,27],[3,15],[6,7],[-12,8],[2,40],[3,14],[26,16],[3,10],[15,9],[6,12],[10,10],[12,-1],[13,24],[7,3],[9,12],[-9,18],[12,11],[2,8],[15,24],[16,29],[-7,10],[4,9],[-10,21],[-21,17],[-11,2],[-23,-12],[-18,6],[2,26],[4,9],[-14,9],[-17,4],[-18,14],[-3,28],[8,15],[-18,16],[1,3],[-19,20],[0,17],[-5,10],[10,20],[-4,8],[7,16],[-12,11],[-10,3],[-3,6],[-14,2],[-4,7],[0,17],[-16,1],[-9,10],[-9,18],[-15,8],[-4,18],[-8,10],[-3,20],[35,-3],[25,-10],[11,3],[19,-6],[20,11],[16,5],[44,-9],[11,6],[32,-2],[18,7],[4,19],[8,16],[-3,8],[8,20],[-5,23],[8,9],[5,0],[10,9],[1,7],[13,13],[2,19],[-3,11],[9,13],[0,25],[6,9],[-4,28],[-5,12],[-11,4],[-1,13],[-9,15],[-27,5],[-9,15],[2,20],[-6,5],[8,25],[15,10],[7,-2],[5,12],[20,-2],[17,6],[2,4]],[[4969,8872],[-9,-13],[-32,1],[-4,13],[-24,11],[-8,-9],[-9,2],[-3,-6],[1,-23],[4,-8],[-10,-25],[-16,-8],[-11,0],[-26,-15],[-18,-1],[-3,8],[-12,-7],[-3,-10],[-14,-12],[1,15],[-10,9],[-2,12],[-14,-2],[-3,6],[-10,-6],[4,-7],[-7,-5],[-24,-8],[-18,1],[6,22],[7,9],[-30,0],[-23,16],[-13,-9],[-13,4],[-7,-7],[-29,-4],[1,-9],[-11,-5],[-3,-8],[-8,9],[3,18],[-1,23],[-9,0],[-6,-28],[-12,-6],[-10,3],[-8,-5],[-11,-24],[-12,0],[-8,-8],[-16,-5],[-16,0],[-16,6],[2,27],[-4,11],[-13,-4],[-8,25],[13,21],[6,5],[5,17],[10,4],[5,9],[20,8],[0,19],[-5,15],[-10,7],[-14,-2],[-14,-9],[-7,55],[-12,-13],[-9,4],[-6,-11],[-7,1],[-13,-12],[-9,-2],[-4,-11],[-17,3],[-5,-7],[-10,2],[-12,-4],[-5,6],[-36,-3],[0,-9],[-10,-6],[-21,2],[-16,-4],[-13,-13],[-1,-16],[-7,-7],[-17,-8],[-13,-9],[-5,-19],[-13,-11],[-15,-6],[-17,-20],[-7,-3],[-4,8],[3,10],[-5,11],[-1,38],[3,16],[-3,7],[1,22],[-5,10],[2,10],[-4,18],[9,-1],[8,7],[13,-6],[5,3],[0,16],[-12,4],[14,8],[1,16],[16,10],[7,16],[11,-2],[6,10],[6,-1],[4,11],[12,3],[4,9],[9,7],[8,-3],[7,8],[-4,7],[5,12],[0,11],[-7,3],[-8,-9],[4,-6],[-12,-10],[5,-8],[-17,-11],[-10,-1],[-3,7],[-21,-19],[-8,2],[-2,-9],[-12,7],[-4,-5],[-17,11],[2,22],[16,-18],[2,20],[-7,21],[15,-2],[4,-7],[17,11],[6,18],[15,15],[3,-2],[19,19],[-11,-3],[-4,11],[-10,-10],[-13,-5],[-13,-15],[-20,6],[-10,-10],[-12,17],[-7,3],[4,11],[-5,13],[-26,6],[4,9],[9,-2],[10,4],[4,11],[8,-1],[3,-16],[-7,-7],[2,-8],[16,6],[5,-4],[-5,19],[6,12],[2,17],[-7,-7],[1,14],[-4,7],[3,15],[9,0],[18,19],[-4,5],[16,21],[8,20],[-14,-21],[-7,4],[-10,-10],[-13,6],[4,8],[-13,14],[-4,-11],[-1,-21],[-3,-15],[-11,5],[5,11],[-12,5],[-16,-21],[7,-13],[-15,-1],[-3,-9],[-12,-2],[1,-17],[-14,-13],[-10,0],[5,21],[-7,12],[-7,4],[-12,-5],[4,18],[5,0],[3,12],[7,7],[4,12],[5,37],[7,2],[0,10],[8,8],[17,5],[5,16],[9,10],[10,4],[-3,13],[-1,-13],[-15,3],[-5,-13],[-11,6],[-2,-8],[-15,4],[2,9],[-24,-8],[8,-10],[-12,-8],[-3,-12],[-9,11],[-5,-2],[-10,23],[-7,6],[16,7],[4,8],[-3,12],[-7,1],[-9,19],[4,13],[6,6],[-15,4],[-6,20],[-9,1],[5,-18],[-12,0],[-4,15],[-7,0],[0,-9],[-11,-2],[-5,-27],[-5,9],[3,7],[-10,10],[6,20],[7,7],[5,23],[-8,4],[-6,22],[12,3],[5,12],[-3,14],[6,-4],[12,12],[8,0],[2,-8],[11,8],[5,14],[-5,13],[-6,-15],[-10,4],[-3,18],[6,-3],[8,8],[3,15],[3,-5],[7,6],[16,1],[15,-8],[10,2],[25,27],[5,-7],[5,7],[18,-1],[-6,20],[-11,3],[-6,6],[15,12],[9,-2],[14,3],[-2,17],[16,0],[7,-3],[5,12],[7,5],[3,-10],[8,-1],[2,-8],[14,-9],[26,-6],[31,10],[10,7],[12,2],[18,-6],[10,4],[14,19],[-9,4],[15,4],[6,-4],[13,16],[17,-4],[-1,9],[9,-12],[-8,-3],[9,-7],[0,-7],[16,3],[4,22],[-7,-1],[2,10],[20,5],[4,-12],[13,0],[7,-14],[0,-8],[19,-13],[-5,35],[6,15],[13,1],[1,6],[-10,4],[-8,-6],[-10,7],[-9,-6],[-9,11],[-17,5],[2,5],[26,8],[10,-7],[13,3],[13,11],[10,23],[-7,-1],[-11,-19],[-26,-4],[1,11],[-9,-16],[-14,-4],[-8,6],[-11,-8],[-1,7],[7,8],[3,13],[-4,3],[3,11],[9,0],[3,6],[-13,15],[4,6],[7,-8],[18,1],[20,16],[0,5],[10,7],[2,11],[10,-5],[11,12],[21,13],[18,-3],[-1,7],[-9,0],[0,14],[6,14],[10,5],[15,-5],[19,10],[6,13],[9,-2],[12,18],[6,-3],[9,7],[4,-7],[-4,-20],[8,-8],[-1,-6],[-11,8],[3,-31],[-15,0],[9,-5],[17,3],[-9,19],[17,1],[2,9],[19,11],[25,11],[3,8],[14,8],[-1,8],[12,-7],[-12,-13],[-4,-11],[7,-6],[4,11],[10,-2],[6,6],[3,-19],[10,-2],[-3,-11],[1,-17],[7,0],[9,11],[-4,10],[12,2],[1,11],[14,5],[5,-9],[9,3],[12,-3],[-5,-6],[4,-6],[27,-9],[2,-4],[21,-7],[0,-7],[11,-21],[4,1],[13,-21],[21,-12],[-7,-10],[8,-4],[3,11],[26,-5],[5,-4],[23,4],[12,-4],[11,2],[14,-8]],[[4068,9177],[-2,13],[8,-10],[-6,-3]],[[4100,9110],[-2,15],[8,6],[-6,-21]],[[4111,9021],[5,19],[2,-16],[-7,-3]],[[4130,9215],[-3,9],[4,10],[-8,7],[5,4],[8,-10],[-6,-20]],[[7736,6319],[4,-36],[-10,19],[-9,-6],[-2,-17],[-12,-17],[-10,-8],[-4,-15],[21,-34],[11,-7],[27,-10],[2,9],[-8,5],[3,10],[-5,23],[2,20],[-8,23],[6,-1],[0,-14],[7,-5],[-6,-23],[6,-25],[13,-23],[-15,-20],[-22,-4],[-18,-12],[-13,4],[-30,-17],[-23,3],[8,5],[-10,6],[0,13],[-6,0],[-10,-14],[-28,5],[-9,-9],[-6,0],[-8,-10],[9,-11],[-26,4],[-2,10],[-14,10],[-17,2],[-8,-12],[-30,4],[-18,-13],[-12,-11],[-4,-11],[-18,-6],[-8,-7],[-10,-21],[2,-15],[-6,-4],[-13,6],[-20,-17],[-12,-1],[-17,-17]],[[6999,9192],[-1,14],[13,4],[-3,16],[4,3],[-3,31],[-12,4],[-13,-23],[-4,12],[-13,0],[-4,18],[8,-3],[14,22],[16,10],[12,-3],[7,-9],[-4,-6],[16,0],[6,8],[19,5],[-2,14],[-7,-4],[-2,23],[-4,10],[7,7],[15,4],[3,7],[-6,20],[5,6],[1,11],[14,13],[-3,32],[2,22],[12,18],[9,-2],[4,-8],[11,5],[12,-2],[12,6],[3,14],[26,6],[4,11],[-6,19],[4,1],[9,26],[15,5],[2,6],[12,4],[20,23],[-8,10],[-1,17],[9,20],[12,0],[-2,12],[5,0],[4,-11],[4,8],[25,13],[0,19],[5,6],[24,5]],[[7306,9691],[15,11],[12,1],[19,-5],[-2,-13],[6,-17],[18,-5],[9,18],[-4,6],[13,4],[13,-1],[20,-13],[15,-3],[6,4],[13,-12],[3,-15],[-4,-22],[-7,-10],[0,-14],[-5,-17],[-25,-23],[-1,-6],[14,-22],[39,-11],[5,16],[-2,23],[12,13],[22,4],[-8,-9],[-9,-22],[27,-16],[8,8],[22,-14],[3,3],[13,-9],[1,-10],[12,10],[13,-13],[35,-7],[3,-8],[25,-15],[13,6],[23,-8],[23,0],[11,8],[16,2],[9,-13],[1,-16]],[[7253,8895],[-3,-4],[-14,16],[-7,1],[-3,18],[8,17],[23,26],[1,8],[7,8],[19,-10],[6,8],[11,-1],[9,-10],[18,11],[-9,14],[9,9],[-11,2],[-1,10],[-15,3],[-18,7],[-9,-1],[-23,23],[-1,-6],[-9,6],[4,10],[-2,9],[-10,0],[-11,23],[-7,-3],[-3,8],[-11,-1],[-4,12],[-18,10],[-14,-6],[-11,-10],[-8,2],[4,12],[-3,11],[-13,10],[5,10],[-16,3],[-15,-8],[-5,7],[-10,-3],[-12,7],[-2,10],[-15,2],[-10,14],[-1,-6],[-12,6],[-10,-10],[-13,13],[-10,-1],[-9,11]],[[6673,9727],[18,-1],[8,7],[21,-12],[6,2],[6,-13],[4,7],[-4,13],[-8,9],[14,7],[14,13],[10,4],[3,15],[29,1],[6,-3],[26,-1],[25,16],[7,-18],[18,-13],[15,2],[7,4],[12,-15],[18,-3],[7,3],[8,-11],[16,2],[10,-8],[12,-18],[11,0],[6,-7],[10,-1],[19,-11],[33,-6],[24,10],[23,-14],[12,4],[9,-3],[8,6],[46,15],[8,-4],[1,6],[11,7],[21,-1],[16,11],[4,9],[10,7],[25,8],[-2,-7],[8,-11],[-5,-7],[14,-6],[9,-8],[-2,-8],[6,-14]],[[6999,9192],[-13,5],[-13,-6],[-17,2],[3,18],[-13,-16],[4,-6],[-11,0],[-8,6],[-2,-6],[-11,-2],[4,7],[-6,7],[-19,-12],[-3,12],[-10,4],[0,9],[-12,-5],[6,16],[5,32],[-12,4],[-10,11],[-15,3],[-8,-27],[-15,-6],[-4,-9],[-7,16],[9,7],[0,14],[-10,-4],[0,13],[-7,6]],[[5682,5122],[7,3],[14,-15],[9,-3],[12,11],[3,-8],[-18,-4],[-10,-10],[-13,6],[-4,20]],[[6762,4755],[9,-16],[2,-12],[-10,-6],[-9,15],[8,19]],[[5701,5271],[-1,-23],[-3,-4],[-6,21],[4,5]],[[89,34],[-5,-13],[1,-14],[-7,-7],[-11,7],[-8,17],[-10,10],[-33,8],[-9,-1],[-7,8],[4,9],[0,18],[9,7],[12,-9],[18,-2],[11,5],[19,18],[5,10],[-3,9],[17,12],[16,4],[11,-10],[5,-12],[-19,-41],[-3,-11],[-11,-5],[-2,-17]],[[122,566],[-11,21],[-6,6],[0,12],[-6,15],[-11,18],[-8,37],[-9,15],[-2,15],[5,12],[7,5],[5,13],[21,20],[11,-9],[17,-6],[22,6],[13,-3],[9,-21],[0,-11],[15,-27],[-3,-14],[-6,-5],[-11,-22],[9,-35],[-3,-4],[-2,-27],[-12,-16],[-4,-16],[-9,-15],[-7,-22],[-11,1],[-8,19],[-2,31],[-3,7]],[[431,243],[-23,-6],[-12,3],[-1,6],[-21,16],[-2,12],[-11,11],[4,21],[-3,10],[13,34],[19,9],[7,0],[7,-11],[19,0],[11,-14],[26,-16],[6,-14],[2,-21],[-24,-25],[-6,-11],[-11,-4]],[[635,266],[-3,13],[-13,13],[-11,19],[-5,19],[-13,19],[-5,23],[3,10],[-10,20],[-9,10],[-10,22],[-7,2],[1,11],[21,7],[18,14],[9,-11],[24,-1],[33,10],[3,6],[10,-3],[22,-1],[21,15],[15,0],[8,4],[3,9],[9,1],[1,8],[20,22],[3,18],[20,18],[5,-1],[15,7],[1,12],[14,-5],[11,6],[22,-8],[14,4],[16,11],[10,-5],[6,-18],[-10,-19],[-5,1],[-29,-21],[-7,-2],[-8,-22],[-6,-1],[-23,-30],[-4,1],[-12,-12],[-6,-17],[4,-22],[-1,-8],[-10,-14],[-1,-12],[-17,-39],[2,-2],[-6,-26],[4,-3],[-17,-20],[-13,-23],[-22,-24],[-2,-11],[-6,4],[-16,-2],[-13,-6],[-9,-9],[-9,2],[-6,-6],[-13,8],[-1,22],[-12,5],[2,8]],[[1230,243],[12,-24],[-7,-15],[2,-13],[8,-6],[-10,-6],[-4,-26],[3,-17],[-12,-6],[-4,-23],[-8,-6],[-21,-5],[-34,-21],[-2,-12],[-14,-3],[-9,9],[-4,-3],[-14,8],[-6,-5],[-7,14],[-16,10],[-27,29],[-14,36],[-7,11],[2,24],[-2,16],[7,18],[-2,5],[14,4],[11,17],[12,5],[14,22],[-3,8],[8,30],[-6,9],[12,2],[8,-7],[12,9],[11,-15],[15,-3],[16,3],[6,4],[23,-11],[4,-7],[10,3],[7,9],[-5,11],[9,11],[8,-4],[-4,-28],[-7,11],[0,-13],[8,-17],[-4,-22],[2,-9],[9,-11]],[[1690,254],[-22,6],[-30,12],[-12,-3],[5,7],[-3,10],[31,1],[21,8],[30,19],[31,31],[10,13],[6,27],[-2,17],[5,26],[12,11],[6,16],[0,12],[5,23],[11,17],[11,12],[12,30],[3,16],[15,26],[-2,12],[13,40],[-4,11],[0,13],[19,12],[8,0],[14,10],[5,-4],[11,8],[10,-7],[0,-6],[10,-5],[6,-21],[-1,-12],[5,-51],[-3,-6],[1,-19],[-5,-6],[-2,-24],[-9,-6],[-2,-8],[5,-13],[-3,-13],[5,-9],[0,-19],[-5,-5],[-7,-30],[-7,-8],[-4,-17],[3,-5],[-13,-29],[-10,-9],[-18,0],[-9,-11],[-28,-5],[-36,-12],[-2,-4],[-19,-2],[-10,-6],[-12,-28],[-23,-27],[-11,-17],[-15,1]],[[1929,681],[-6,9],[10,8],[-4,-17]],[[2025,807],[-17,-14],[-13,2],[-16,-4],[-14,-10],[-5,-16],[-15,-22],[-3,10],[-16,5],[-21,-2],[-2,16],[23,28],[-2,37],[9,27],[27,28],[19,0],[21,21],[2,7],[12,-4],[12,11],[9,-1],[10,-10],[10,4],[7,11],[1,18],[11,29],[12,13],[22,-23],[-4,-29],[-8,-5],[-7,-19],[7,-15],[-10,-36],[3,-6],[-10,-20],[-4,1],[-25,-22],[-14,-3],[-11,-7]],[[2077,997],[-14,-18],[-10,0],[-1,8],[9,6],[1,15],[7,15],[11,-7],[5,-8],[-8,-11]],[[2062,1097],[8,4],[7,-8],[-8,-12],[-10,1],[3,15]]]}};
+d3.json = function (u) { return Promise.resolve(window.__popostAtlas[u]); };
+window.__popostFetch = function (u) { var d = window.__popostAtlas[u]; return d ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(d); } }) : Promise.reject(new Error("no data for " + u)); };
+</script>
+<style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background-color: #0f172a;
+      }
+    </style>
+  <link rel="stylesheet" href="../css/latin-inter.css" />
+<style id="popost-fonts">
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-normal.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-ext-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/latin-inter/inter-latin-wght-italic.woff2") format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Animated Spain choropleth by autonomous community with staggered reveals and gradient legend — D3 conic conformal projection",
+ "class": "chart",
+ "tags": [
+  "data",
+  "map",
+  "geography",
+  "spain",
+  "europe",
+  "choropleth"
+ ],
+ "seconds": 9.1,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.1,"cue":"swish","gain":0.45}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="spain-map"
+      data-composition-id="spain-map"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="12"
+    >
+      <div class="map-container">
+        <div class="header">
+          <h1 class="headline">PIB per c&aacute;pita por Comunidad Aut&oacute;noma</h1>
+          <p class="subtitle">Producto Interior Bruto per c&aacute;pita, estimaci&oacute;n 2024</p>
+        </div>
+
+        <svg class="map-svg" viewBox="0 0 1400 820" preserveAspectRatio="xMidYMid meet">
+          <g class="regions-group"></g>
+          <g class="labels-group"></g>
+        </svg>
+
+        <div class="legend">
+          <span class="legend-label legend-low">Bajo</span>
+          <div class="legend-bar"></div>
+          <span class="legend-label legend-high">Alto</span>
+        </div>
+
+        <div class="source">Fuente: Instituto Nacional de Estad&iacute;stica</div>
+      </div>
+
+      <style>
+        #spain-map {
+          width: 1920px;
+          height: 1080px;
+          background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+          font-family: "Inter", sans-serif;
+          color: #e2e8f0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          overflow: hidden;
+        }
+
+        #spain-map .map-container {
+          width: 1700px;
+          height: 950px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          position: relative;
+        }
+
+        #spain-map .header {
+          text-align: center;
+          margin-bottom: 20px;
+        }
+
+        #spain-map .headline {
+          font-size: 48px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          color: #f8fafc;
+          clip-path: inset(0 100% 0 0);
+        }
+
+        #spain-map .subtitle {
+          font-size: 20px;
+          font-weight: 300;
+          color: #94a3b8;
+          margin-top: 8px;
+          opacity: 0;
+        }
+
+        #spain-map .map-svg {
+          width: 1500px;
+          height: 750px;
+          overflow: visible;
+        }
+
+        #spain-map .region-path {
+          stroke: #1e293b;
+          stroke-width: 0.8;
+          opacity: 0;
+          cursor: default;
+        }
+
+        #spain-map .region-label {
+          font-size: 11px;
+          font-weight: 500;
+          fill: #f8fafc;
+          text-anchor: middle;
+          dominant-baseline: central;
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        #spain-map .legend {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-top: 16px;
+          opacity: 0;
+        }
+
+        #spain-map .legend-bar {
+          width: 300px;
+          height: 12px;
+          border-radius: 6px;
+          background: linear-gradient(90deg, #7f1d1d, #dc2626, #fbbf24);
+        }
+
+        #spain-map .legend-label {
+          font-size: 14px;
+          font-weight: 500;
+          color: #94a3b8;
+        }
+
+        #spain-map .source {
+          position: absolute;
+          bottom: 0;
+          right: 40px;
+          font-size: 12px;
+          color: #475569;
+          opacity: 0;
+        }
+      </style>
+
+      <script>
+        (function () {
+          var SPAIN_TOPO_URL =
+            "https://cdn.jsdelivr.net/npm/es-atlas@0.6.0/es/autonomous_regions.json";
+
+          var data = {
+            "01": { name: "Andalucía", abbr: "AND", gdp: 20200 },
+            "02": { name: "Aragón", abbr: "ARA", gdp: 30500 },
+            "03": { name: "Asturias", abbr: "AST", gdp: 24100 },
+            "04": { name: "Illes Balears", abbr: "BAL", gdp: 28900 },
+            "05": { name: "Canarias", abbr: "CAN", gdp: 21500 },
+            "06": { name: "Cantabria", abbr: "CNT", gdp: 25200 },
+            "07": { name: "Castilla y León", abbr: "CYL", gdp: 25800 },
+            "08": { name: "Castilla-La Mancha", abbr: "CLM", gdp: 21400 },
+            "09": { name: "Catalunya", abbr: "CAT", gdp: 33700 },
+            10: { name: "Comunitat Valenciana", abbr: "VAL", gdp: 23800 },
+            11: { name: "Extremadura", abbr: "EXT", gdp: 19200 },
+            12: { name: "Galicia", abbr: "GAL", gdp: 24500 },
+            13: { name: "Comunidad de Madrid", abbr: "MAD", gdp: 38100 },
+            14: { name: "Región de Murcia", abbr: "MUR", gdp: 22100 },
+            15: { name: "Navarra", abbr: "NAV", gdp: 35200 },
+            16: { name: "País Vasco", abbr: "PVA", gdp: 36800 },
+            17: { name: "La Rioja", abbr: "RIO", gdp: 29800 },
+            18: { name: "Ceuta", abbr: "CEU", gdp: 21000 },
+            19: { name: "Melilla", abbr: "MEL", gdp: 19500 },
+          };
+
+          var nameMap = {};
+          for (var key in data) {
+            nameMap[data[key].name.toLowerCase()] = key;
+          }
+
+          var minGdp = 19200;
+          var maxGdp = 38100;
+
+          function gdpToColor(gdp) {
+            var t = Math.min(Math.max((gdp - minGdp) / (maxGdp - minGdp), 0), 1);
+            if (t < 0.5) {
+              var s = t / 0.5;
+              return lerpColor([127, 29, 29], [220, 38, 38], s);
+            } else {
+              var s2 = (t - 0.5) / 0.5;
+              return lerpColor([220, 38, 38], [251, 191, 36], s2);
+            }
+          }
+
+          function lerpColor(a, b, t) {
+            var r = Math.round(a[0] + (b[0] - a[0]) * t);
+            var g = Math.round(a[1] + (b[1] - a[1]) * t);
+            var bl = Math.round(a[2] + (b[2] - a[2]) * t);
+            return "rgb(" + r + "," + g + "," + bl + ")";
+          }
+
+          function findData(feature) {
+            var id = String(feature.id).padStart(2, "0");
+            if (data[id]) return data[id];
+            var fname = (feature.properties && feature.properties.name) || "";
+            var fnameLower = fname.toLowerCase();
+            for (var k in data) {
+              var dname = data[k].name.toLowerCase();
+              if (fnameLower.indexOf(dname) >= 0 || dname.indexOf(fnameLower) >= 0) {
+                return data[k];
+              }
+            }
+            return null;
+          }
+
+          var svg = document.querySelector("#spain-map .map-svg");
+          var regionsGroup = svg.querySelector(".regions-group");
+          var labelsGroup = svg.querySelector(".labels-group");
+          var tl = gsap.timeline({ paused: true });
+
+          window.__popostFetch(SPAIN_TOPO_URL)
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (es) {
+              var featureCollection = topojson.feature(es, es.objects.autonomous_regions);
+              var features = featureCollection.features;
+
+              var projection = d3
+                .geoConicConformal()
+                .center([0, 39.5])
+                .rotate([3.5, 0])
+                .fitSize([1200, 750], featureCollection);
+              var path = d3.geoPath().projection(projection);
+
+              var sortedFeatures = features
+                .filter(function (f) {
+                  return findData(f) !== null;
+                })
+                .sort(function (a, b) {
+                  return findData(a).gdp - findData(b).gdp;
+                });
+
+              sortedFeatures.forEach(function (feature) {
+                var info = findData(feature);
+                if (!info) return;
+
+                var d = path(feature);
+                if (!d) return;
+
+                var el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                el.setAttribute("d", d);
+                el.setAttribute("class", "region-path");
+                el.setAttribute("data-region", info.abbr);
+                el.setAttribute("data-gdp", String(info.gdp));
+                el.style.fill = gdpToColor(info.gdp);
+                regionsGroup.appendChild(el);
+
+                var centroid = path.centroid(feature);
+                if (centroid[0] && centroid[1]) {
+                  var label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                  label.setAttribute("x", String(centroid[0]));
+                  label.setAttribute("y", String(centroid[1]));
+                  label.setAttribute("class", "region-label");
+                  label.textContent = info.abbr;
+                  labelsGroup.appendChild(label);
+                }
+              });
+
+              buildTimeline();
+            });
+
+          function buildTimeline() {
+            var regionPaths = regionsGroup.querySelectorAll(".region-path");
+            var regionLabels = labelsGroup.querySelectorAll(".region-label");
+
+            tl.to(
+              "#spain-map .headline",
+              {
+                clipPath: "inset(0 0% 0 0)",
+                duration: 1.0,
+                ease: "power2.inOut",
+              },
+              0,
+            );
+
+            tl.to(
+              "#spain-map .subtitle",
+              {
+                opacity: 1,
+                duration: 0.6,
+                ease: "power2.out",
+              },
+              0.4,
+            );
+
+            tl.to(
+              regionPaths,
+              {
+                opacity: 1,
+                scale: 1,
+                duration: 0.4,
+                stagger: {
+                  each: 0.08,
+                  from: "center",
+                },
+                ease: "back.out(1.4)",
+              },
+              1.0,
+            );
+
+            tl.to(
+              regionLabels,
+              {
+                opacity: 1,
+                duration: 0.3,
+                stagger: {
+                  each: 0.05,
+                  from: "center",
+                },
+                ease: "power2.out",
+              },
+              4.0,
+            );
+
+            tl.to(
+              "#spain-map .legend",
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: "power2.out",
+              },
+              5.5,
+            );
+
+            tl.to(
+              "#spain-map .source",
+              {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power2.out",
+              },
+              6.0,
+            );
+
+            var highlightRegions = ["MAD", "PVA", "NAV"];
+            highlightRegions.forEach(function (abbr, i) {
+              var el = regionsGroup.querySelector('[data-region="' + abbr + '"]');
+              if (!el) return;
+
+              tl.to(
+                el,
+                {
+                  filter: "brightness(1.5) drop-shadow(0 0 8px rgba(255,255,255,0.4))",
+                  stroke: "#f8fafc",
+                  strokeWidth: 2.5,
+                  duration: 0.5,
+                  ease: "power2.out",
+                },
+                6.5 + i * 0.8,
+              );
+
+              tl.to(
+                el,
+                {
+                  filter: "brightness(1) drop-shadow(0 0 0px rgba(255,255,255,0))",
+                  stroke: "#1e293b",
+                  strokeWidth: 0.8,
+                  duration: 0.5,
+                  ease: "power2.in",
+                },
+                7.0 + i * 0.8,
+              );
+            });
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines["spain-map"] = tl;
+          }
+        })();
+      </script>
+    </div>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

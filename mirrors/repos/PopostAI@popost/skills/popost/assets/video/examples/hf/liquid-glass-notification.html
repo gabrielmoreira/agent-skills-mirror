@@ -1,0 +1,1898 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/liquid-glass-notification, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its own scripts (liquid-glass.iife.js) put into the page; the WebGPU renderer of its liquid-glass library written again on WebGL2, with the same passes and shaders; the root composition given the size of its data-width and data-height, as the HyperFrames runtime gives it; HTML drawn into a canvas (the experimental drawElementImage) from a picture of the element taken when the page has loaded, where the browser has no such API; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; pictures replaced by slots and drawn stand-ins; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+<script>
+  /* popost: HTML drawn into a canvas from a picture of the element taken when the page has loaded. */
+  (function () {
+    var C2 = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+    if (!C2 || typeof C2.drawElementImage === 'function') return;
+    if (!('layoutSubtree' in HTMLCanvasElement.prototype)) Object.defineProperty(HTMLCanvasElement.prototype, 'layoutSubtree', { configurable: true, get: function () { return this.hasAttribute('layoutsubtree'); }, set: function (v) { if (v) this.setAttribute('layoutsubtree', ''); else this.removeAttribute('layoutsubtree'); } });
+    var shots = new Map();
+    var inline = function (from, to) {
+      var cs = getComputedStyle(from), out = '';
+      for (var i = 0; i < cs.length; i++) out += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
+      to.setAttribute('style', out);
+      for (var k = 0; k < from.children.length; k++) inline(from.children[k], to.children[k]);
+    };
+    var picture = function (el) {
+      var c = el.closest('canvas'), w = (c && c.width) || 1920, h = (c && c.height) || 1080;
+      var clone = el.cloneNode(true);
+      inline(el, clone);
+      clone.style.position = 'absolute'; clone.style.left = '0px'; clone.style.top = '0px'; clone.style.visibility = 'visible';
+      var xml = new XMLSerializer().serializeToString(clone);
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:' + w + 'px;height:' + h + 'px;overflow:hidden">' + xml + '</div></foreignObject></svg>';
+      var img = new Image(w, h);
+      img.alt = '';
+      img.style.cssText = 'position:absolute;left:-99999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      document.body.appendChild(img);
+      return img;
+    };
+    var shotOf = function (el) { if (!shots.has(el)) shots.set(el, picture(el)); return shots.get(el); };
+    var take = function () { document.querySelectorAll('canvas[layoutsubtree] > *').forEach(shotOf); };
+    window.addEventListener('DOMContentLoaded', take);
+    var when = function (img, draw) { if (img.complete && img.naturalWidth) draw(); else img.decode().then(draw, function () {}); };
+    C2.drawElementImage = function (el, x, y, w, h) {
+      var ctx = this, img = shotOf(el);
+      when(img, function () { ctx.drawImage(img, x || 0, y || 0, w || img.naturalWidth, h || img.naturalHeight); });
+    };
+    var GL = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+    if (GL) GL.texElementImage2D = function (target, level, ifmt, fmt, type, el) {
+      var gl = this, img = shotOf(el), tex = gl.getParameter(target === gl.TEXTURE_CUBE_MAP ? gl.TEXTURE_BINDING_CUBE_MAP : gl.TEXTURE_BINDING_2D);
+      when(img, function () { var was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(target, level, ifmt, fmt, type, img); gl.bindTexture(gl.TEXTURE_2D, was); });
+    };
+    HTMLCanvasElement.prototype.requestPaint = function () {
+      var c = this, imgs = Array.prototype.map.call(c.children, shotOf);
+      Promise.all(imgs.map(function (i) { return i.decode().catch(function () {}); })).then(function () { var e = new Event('paint'); if (typeof c.onpaint === 'function') c.onpaint(e); c.dispatchEvent(e); });
+    };
+  })();
+</script>
+<script>
+  /* popost: the liquid-glass WebGPU renderer, written again on WebGL2 (same passes, same shaders). */
+  (function () {
+    var HEAD = '#version 300 es\nprecision highp float;\n';
+    var QUAD_VS = HEAD + 'in vec2 pos;\nuniform float uFlip;\nout vec2 vUv;\nvoid main() { vUv = pos * 0.5 + 0.5; gl_Position = vec4(pos.x, pos.y * uFlip, 0.0, 1.0); }\n';
+    var BLIT_FS = HEAD + 'uniform vec4 uBlit;\nuniform sampler2D tex;\nin vec2 vUv;\nout vec4 outColor;\nvoid main() { outColor = texture(tex, vUv * uBlit.xy + uBlit.zw); }\n';
+    var BLUR_FS = HEAD + 'uniform vec2 dir;\nuniform sampler2D tex;\nin vec2 vUv;\nout vec4 outColor;\nvoid main() {\n'
+      + '  vec4 s = texture(tex, vUv) * 0.227027;\n'
+      + '  s += texture(tex, vUv + dir) * 0.194594; s += texture(tex, vUv - dir) * 0.194594;\n'
+      + '  s += texture(tex, vUv + dir * 2.0) * 0.121622; s += texture(tex, vUv - dir * 2.0) * 0.121622;\n'
+      + '  s += texture(tex, vUv + dir * 3.0) * 0.054054; s += texture(tex, vUv - dir * 3.0) * 0.054054;\n'
+      + '  s += texture(tex, vUv + dir * 4.0) * 0.016216; s += texture(tex, vUv - dir * 4.0) * 0.016216;\n'
+      + '  outColor = s;\n}\n';
+    var GLASS_COMMON = HEAD + 'uniform float U[28];\n#define CENTER vec2(U[0], U[1])\n#define SIZE vec2(U[2], U[3])\n#define RES vec2(U[4], U[5])\n';
+    var GLASS_VS = GLASS_COMMON + 'in vec2 pos;\nout vec2 localPx;\nout vec2 screenUV;\nvoid main() {\n'
+      + '  vec2 total = SIZE + vec2(U[7] * 2.0);\n  localPx = pos * total;\n  vec2 px = CENTER + pos * total;\n'
+      + '  screenUV = vec2(px.x / RES.x, 1.0 - px.y / RES.y);\n  vec2 ndc = (px / RES) * 2.0 - 1.0;\n  ndc.y = -ndc.y;\n'
+      + '  gl_Position = vec4(ndc, 0.0, 1.0);\n}\n';
+    var GLASS_FS = GLASS_COMMON + 'uniform sampler2D bgTex;\nuniform sampler2D blurTex;\nin vec2 localPx;\nin vec2 screenUV;\nout vec4 outColor;\n'
+      + 'float rrSDF(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + vec2(r); return min(max(q.x, q.y), 0.0) + length(max(q, vec2(0.0))) - r; }\n'
+      + 'float bevelHeight(float d, float zR) { if (d <= 0.0) return 0.0; if (d >= zR) return zR; return sqrt(d * (2.0 * zR - d)); }\n'
+      + 'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n'
+      + 'void main() {\n'
+      + '  vec2 half_ = SIZE * 0.5; float r = min(U[6], min(half_.x, half_.y)); float sdf = rrSDF(localPx, half_, r);\n'
+      + '  float mask = 1.0 - smoothstep(-1.5, 0.5, sdf); float maxD = min(half_.x, half_.y); float inside = -sdf;\n'
+      + '  float edge = smoothstep(maxD * 0.35, 0.0, inside); float zR = U[17]; float e = 2.0;\n'
+      + '  float dR = -rrSDF(localPx + vec2(e, 0.0), half_, r); float dL = -rrSDF(localPx - vec2(e, 0.0), half_, r);\n'
+      + '  float dU = -rrSDF(localPx + vec2(0.0, e), half_, r); float dD = -rrSDF(localPx - vec2(0.0, e), half_, r);\n'
+      + '  float hC = bevelHeight(inside, zR); float hR = bevelHeight(dR, zR); float hL = bevelHeight(dL, zR);\n'
+      + '  float hU = bevelHeight(dU, zR); float hD = bevelHeight(dD, zR);\n'
+      + '  vec2 hGrad = vec2(hR - hL, hU - hD) / (2.0 * e); vec3 N = normalize(vec3(-hGrad, 1.0));\n'
+      + '  float depth = smoothstep(0.0, zR, inside); vec2 pxToUV = vec2(1.0, -1.0) / RES; float refrPow = 1.0 - 1.0 / 1.5;\n'
+      + '  float thickNorm = (hC * 2.0) / max(zR * 2.0, 1.0); vec2 exitRefr = hGrad * refrPow; vec2 entryRefr = hGrad * refrPow;\n'
+      + '  vec2 refrPxBiconvex = (exitRefr + entryRefr + entryRefr * thickNorm * 0.5) * U[8] * 30.0;\n'
+      + '  refrPxBiconvex += (-localPx / max(half_, vec2(1.0))) * U[8] * 4.0 * depth;\n'
+      + '  vec2 refrPxDome = -localPx * U[8] * depth * 0.35; vec2 refr = (U[22] >= 0.5 ? refrPxDome : refrPxBiconvex) * pxToUV;\n'
+      + '  vec2 ns = localPx * 0.08; vec2 micro = (vec2(hash(ns), hash(ns + vec2(37.0))) - 0.5) * U[13] * 4.0 * (vec2(1.0) / RES);\n'
+      + '  float caS = U[9] * 18.0 * (edge * 0.7 + 0.3) * 2.0; vec2 caD = N.xy * caS * pxToUV; vec2 base = screenUV + refr + micro;\n'
+      + '  vec3 sharp = vec3(texture(bgTex, base + caD).r, texture(bgTex, base).g, texture(bgTex, base - caD).b);\n'
+      + '  vec3 blur = vec3(texture(blurTex, base + caD).r, texture(blurTex, base).g, texture(blurTex, base - caD).b);\n'
+      + '  vec3 col = mix(sharp, blur, 1.0 - edge * 0.15); col *= 1.0 + U[18];\n'
+      + '  float lum = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(lum), col, 1.0 + U[15]);\n'
+      + '  col = mix(col, col * vec3(0.92, 0.95, 1.05), U[16]); col *= 1.0 + 0.06 * depth;\n'
+      + '  float fres = pow(1.0 - abs(N.z), 4.0) * U[12]; vec3 V = vec3(0.0, 0.0, 1.0);\n'
+      + '  vec3 L1 = normalize(vec3(0.4, 0.7, 1.0)); float sp1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 90.0);\n'
+      + '  vec3 L2 = normalize(vec3(-0.3, -0.5, 1.0)); float sp2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 50.0) * 0.3;\n'
+      + '  vec3 L3 = normalize(vec3(0.1, 0.3, 1.0)); float spB = pow(max(dot(N, L3), 0.0), 6.0) * 0.1;\n'
+      + '  vec3 L4 = normalize(vec3(0.0, 0.9, 0.4)); float sp4 = pow(max(dot(N, normalize(L4 + V)), 0.0), 120.0) * 0.6;\n'
+      + '  float totalSpec = (sp1 + sp2 + spB + sp4) * U[11];\n'
+      + '  float innerStroke = smoothstep(-2.5, -1.5, sdf) * (1.0 - smoothstep(-1.0, 0.0, sdf));\n'
+      + '  float innerStrokeFinal = innerStroke * (0.4 + 0.6 * (0.5 + 0.5 * (-localPx.y / half_.y)));\n'
+      + '  float rim = edge * U[10] * 0.22; float innerGlow = smoothstep(5.0, 0.0, -sdf) * U[10] * 0.15;\n'
+      + '  float envRefl = (N.y * 0.5 + 0.5) * fres * 0.08;\n'
+      + '  vec3 fin = col + vec3(totalSpec) + vec3(rim + innerGlow) + vec3(innerStrokeFinal * U[10] * 0.55) + vec3(envRefl);\n'
+      + '  fin = mix(fin, vec3(1.0), fres * 0.2);\n'
+      + '  float sdfShadow = rrSDF(localPx - vec2(0.0, U[21]), half_, r); float shadowD = max(sdfShadow - 1.0, 0.0);\n'
+      + '  float spread = max(U[20], 1.0); float outerShadow = exp(-shadowD * shadowD * (1.0 / (spread * spread))) * 0.65;\n'
+      + '  float contactShadow = exp(-shadowD * 0.08 / max(spread * 0.04, 0.01)) * 0.35; float shadow = (outerShadow + contactShadow) * U[19];\n'
+      + '  bool isOutside = sdf > 0.0;\n'
+      + '  outColor = vec4(isOutside ? vec3(0.0) : fin, isOutside ? shadow : mask * U[14]);\n'
+      + '}\n';
+    var BLUR_ROUNDS = 6;
+    window.PopostGlassRenderer = function () {
+      this.canvas = document.createElement('canvas');
+      this.canvas.style.display = 'none';
+      document.body.appendChild(this.canvas);
+      this.width = 0; this.height = 0; this.targets = new Map(); this.active = null; this._initialized = false;
+    };
+    var P = window.PopostGlassRenderer.prototype;
+    Object.defineProperty(P, 'initialized', { get: function () { return this._initialized; } });
+    P.init = function () {
+      if (this._ready) return this._ready;
+      var gl = this.canvas.getContext('webgl2', { premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false, alpha: true });
+      if (!gl) return (this._ready = Promise.resolve(false));
+      this.gl = gl;
+      var program = function (vs, fs) {
+        var p = gl.createProgram();
+        [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(function (st) {
+          var sh = gl.createShader(st[0]); gl.shaderSource(sh, st[1]); gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('liquid glass: ' + gl.getShaderInfoLog(sh));
+          gl.attachShader(p, sh);
+        });
+        gl.bindAttribLocation(p, 0, 'pos');
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('liquid glass: ' + gl.getProgramInfoLog(p));
+        return p;
+      };
+      this.blit = program(QUAD_VS, BLIT_FS); this.blur = program(QUAD_VS, BLUR_FS); this.glass = program(GLASS_VS, GLASS_FS);
+      var buffer = function (data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); return b; };
+      this.quad = buffer([-1, -1, 1, -1, -1, 1, 1, 1]); this.panel = buffer([-0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5]);
+      this.bg = this._texture(1, 1);
+      this._initialized = true;
+      return (this._ready = Promise.resolve(true));
+    };
+    P._texture = function (w, h) {
+      var gl = this.gl, t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      return t;
+    };
+    P._target = function (w, h) {
+      var gl = this.gl, t = this._texture(w, h), fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { texture: t, fb: fb, w: w, h: h };
+    };
+    P.resize = function (w, h) { if (this.width !== w || this.height !== h) { this.width = w; this.height = h; this.active = null; } };
+    P._setActiveSize = function (w, h) {
+      if (w <= 0 || h <= 0) return false;
+      this.width = w; this.height = h;
+      if (this.canvas.width < w || this.canvas.height < h) { this.canvas.width = Math.max(this.canvas.width, w); this.canvas.height = Math.max(this.canvas.height, h); }
+      var key = w + 'x' + h, set = this.targets.get(key);
+      if (!set) { set = { bg: this._target(w, h), blurA: this._target(w, h), blurB: this._target(w, h) }; this.targets.set(key, set); }
+      this.active = set;
+      return true;
+    };
+    P._pass = function (prog, src, dst, w, h, set) {
+      var gl = this.gl;
+      gl.useProgram(prog);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
+      gl.viewport(0, 0, w, h);
+      gl.disable(gl.BLEND);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(gl.getUniformLocation(prog, 'uFlip'), -1);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1i(gl.getUniformLocation(prog, 'tex'), 0);
+      set(gl);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.quad); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    };
+    P.uploadAndBlur = function (image, x, y, w, h, amount) {
+      if (!this._initialized || !this._setActiveSize(w, h)) return;
+      var gl = this.gl, o = this.active, d = document.createElement('canvas');
+      d.width = w; d.height = h;
+      d.getContext('2d').drawImage(image, -x, -y);
+      gl.bindTexture(gl.TEXTURE_2D, this.bg);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      var self = this, blit = function (g) { g.uniform4f(g.getUniformLocation(self.blit, 'uBlit'), 1, 1, 0, 0); };
+      this._pass(this.blit, this.bg, o.bg, w, h, blit);
+      this._pass(this.blit, o.bg.texture, o.blurA, o.blurA.w, o.blurA.h, blit);
+      if (amount > 0) {
+        var g = amount * 2.5;
+        for (var i = 0; i < BLUR_ROUNDS; i++) {
+          this._pass(this.blur, o.blurA.texture, o.blurB, o.blurA.w, o.blurA.h, function (gg) { gg.uniform2f(gg.getUniformLocation(self.blur, 'dir'), g / o.blurA.w, 0); });
+          this._pass(this.blur, o.blurB.texture, o.blurA, o.blurA.w, o.blurA.h, function (gg) { gg.uniform2f(gg.getUniformLocation(self.blur, 'dir'), 0, g / o.blurA.h); });
+        }
+      }
+    };
+    P.renderGlassPanel = function (c, w, h, k) {
+      if (!this._initialized || !this.active) return;
+      var gl = this.gl, s = this.width, l = this.height, o = this.active;
+      var u = [s * 0.5, l * 0.5, w * k, h * k, s, l, c.cornerRadius * k, 20 * k, c.refraction, c.chromAberration, c.edgeHighlight, c.specular, c.fresnel, c.distortion, c.opacity, c.saturation, c.tintStrength, c.zRadius * k, c.brightness, c.shadowOpacity, c.shadowSpread * k, c.shadowOffsetY * k, c.bevelMode, 0, 0, 0, 0, 0];
+      gl.useProgram(this.glass);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, this.canvas.height - l, s, l);
+      gl.enable(gl.BLEND);
+      gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1fv(gl.getUniformLocation(this.glass, 'U'), new Float32Array(u));
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.bg.texture); gl.uniform1i(gl.getUniformLocation(this.glass, 'bgTex'), 0);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.blurA.texture); gl.uniform1i(gl.getUniformLocation(this.glass, 'blurTex'), 1);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.panel); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.disable(gl.BLEND);
+      gl.activeTexture(gl.TEXTURE0);
+    };
+    P.clear = function () {
+      if (!this._initialized) return;
+      var gl = this.gl;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    };
+    P.destroy = function () { this.canvas.remove(); };
+  })();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="../lib/gsap.min.js"></script>
+    <script src="../lib/three.min.js"></script>
+    <script>
+var LiquidGlass = (() => {
+  var E = Object.defineProperty;
+  var D = Object.getOwnPropertyDescriptor;
+  var z = Object.getOwnPropertyNames;
+  var N = Object.prototype.hasOwnProperty;
+  var O = (m, e) => {
+      for (var t in e) E(m, t, { get: e[t], enumerable: !0 });
+    },
+    H = (m, e, t, r) => {
+      if ((e && typeof e == "object") || typeof e == "function")
+        for (let n of z(e))
+          !N.call(m, n) &&
+            n !== t &&
+            E(m, n, { get: () => e[n], enumerable: !(r = D(e, n)) || r.enumerable });
+      return m;
+    };
+  var I = (m) => H(E({}, "__esModule", { value: !0 }), m);
+  var Y = {};
+  O(Y, {
+    CSS_PROPERTY_MAP: () => _,
+    DEFAULTS: () => w,
+    GlassRendererGPU: () => y,
+    LiquidGlassCanvas: () => R,
+  });
+  var w = {
+      blurAmount: 0,
+      refraction: 0.69,
+      chromAberration: 0.05,
+      edgeHighlight: 0.05,
+      specular: 0,
+      fresnel: 1,
+      distortion: 0,
+      cornerRadius: 65,
+      zRadius: 40,
+      opacity: 1,
+      saturation: 0,
+      tintStrength: 0,
+      brightness: 0,
+      shadowOpacity: 0.3,
+      shadowSpread: 10,
+      shadowOffsetY: 1,
+      bevelMode: 0,
+    },
+    _ = {
+      "--lg-blur": "blurAmount",
+      "--lg-refraction": "refraction",
+      "--lg-chrom-aberration": "chromAberration",
+      "--lg-edge-highlight": "edgeHighlight",
+      "--lg-specular": "specular",
+      "--lg-fresnel": "fresnel",
+      "--lg-distortion": "distortion",
+      "--lg-corner-radius": "cornerRadius",
+      "--lg-z-radius": "zRadius",
+      "--lg-opacity": "opacity",
+      "--lg-saturation": "saturation",
+      "--lg-tint": "tintStrength",
+      "--lg-brightness": "brightness",
+      "--lg-shadow-opacity": "shadowOpacity",
+      "--lg-shadow-spread": "shadowSpread",
+      "--lg-shadow-offset-y": "shadowOffsetY",
+      "--lg-bevel-mode": "bevelMode",
+    },
+    L = 6,
+    T = 20;
+  var q = `// Blit shader - copy texture with UV transform
+
+struct BlitUniforms {
+  scale: vec2f,
+  offset: vec2f,
+}
+
+@group(0) @binding(0) var<uniform> u: BlitUniforms;
+@group(0) @binding(1) var texSampler: sampler;
+@group(0) @binding(2) var tex: texture_2d<f32>;
+
+struct VertexOutput {
+  @builtin(position) position: vec4f,
+  @location(0) uv: vec2f,
+}
+
+@vertex
+fn vertexMain(@location(0) pos: vec2f) -> VertexOutput {
+  var out: VertexOutput;
+  out.uv = pos * 0.5 + 0.5;
+  out.position = vec4f(pos, 0.0, 1.0);
+  return out;
+}
+
+@fragment
+fn fragmentMain(in: VertexOutput) -> @location(0) vec4f {
+  return textureSample(tex, texSampler, in.uv * u.scale + u.offset);
+}
+`,
+    k = `// Blur shader - 9-tap Gaussian blur (single direction)
+
+struct BlurUniforms {
+  dir: vec2f,
+  _pad: vec2f,
+}
+
+@group(0) @binding(0) var<uniform> u: BlurUniforms;
+@group(0) @binding(1) var texSampler: sampler;
+@group(0) @binding(2) var tex: texture_2d<f32>;
+
+struct VertexOutput {
+  @builtin(position) position: vec4f,
+  @location(0) uv: vec2f,
+}
+
+@vertex
+fn vertexMain(@location(0) pos: vec2f) -> VertexOutput {
+  var out: VertexOutput;
+  out.uv = pos * 0.5 + 0.5;
+  out.position = vec4f(pos, 0.0, 1.0);
+  return out;
+}
+
+@fragment
+fn fragmentMain(in: VertexOutput) -> @location(0) vec4f {
+  var s = textureSample(tex, texSampler, in.uv) * 0.227027;
+  s += textureSample(tex, texSampler, in.uv + u.dir * 1.0) * 0.194594;
+  s += textureSample(tex, texSampler, in.uv - u.dir * 1.0) * 0.194594;
+  s += textureSample(tex, texSampler, in.uv + u.dir * 2.0) * 0.121622;
+  s += textureSample(tex, texSampler, in.uv - u.dir * 2.0) * 0.121622;
+  s += textureSample(tex, texSampler, in.uv + u.dir * 3.0) * 0.054054;
+  s += textureSample(tex, texSampler, in.uv - u.dir * 3.0) * 0.054054;
+  s += textureSample(tex, texSampler, in.uv + u.dir * 4.0) * 0.016216;
+  s += textureSample(tex, texSampler, in.uv - u.dir * 4.0) * 0.016216;
+  return s;
+}
+`,
+    W = `// Glass shader - the core liquid glass effect
+
+struct GlassUniforms {
+  center: vec2f,
+  size: vec2f,
+  res: vec2f,
+  radius: f32,
+  pad: f32,
+  refract: f32,
+  chroma: f32,
+  edgeHL: f32,
+  spec: f32,
+  fresnel: f32,
+  distort: f32,
+  alpha: f32,
+  sat: f32,
+  tint: f32,
+  zRadius: f32,
+  brightness: f32,
+  shadowAlpha: f32,
+  shadowSpread: f32,
+  shadowOffY: f32,
+  bevelMode: f32,
+  _pad: vec2f,
+}
+
+@group(0) @binding(0) var<uniform> u: GlassUniforms;
+@group(0) @binding(1) var texSampler: sampler;
+@group(0) @binding(2) var bgTex: texture_2d<f32>;
+@group(0) @binding(3) var blurTex: texture_2d<f32>;
+
+struct VertexOutput {
+  @builtin(position) position: vec4f,
+  @location(0) localPx: vec2f,
+  @location(1) screenUV: vec2f,
+}
+
+@vertex
+fn vertexMain(@location(0) pos: vec2f) -> VertexOutput {
+  var out: VertexOutput;
+  let total = u.size + vec2f(u.pad * 2.0);
+  out.localPx = pos * total;
+  let px = u.center + pos * total;
+  out.screenUV = vec2f(px.x / u.res.x, 1.0 - px.y / u.res.y);
+  var ndc = (px / u.res) * 2.0 - 1.0;
+  ndc.y = -ndc.y;
+  out.position = vec4f(ndc, 0.0, 1.0);
+  return out;
+}
+
+// Rounded-rect signed distance
+fn rrSDF(p: vec2f, b: vec2f, r: f32) -> f32 {
+  let q = abs(p) - b + vec2f(r);
+  return min(max(q.x, q.y), 0.0) + length(max(q, vec2f(0.0))) - r;
+}
+
+// Bevel height field
+fn bevelHeight(d: f32, zR: f32) -> f32 {
+  if (d <= 0.0) { return 0.0; }
+  if (d >= zR) { return zR; }
+  return sqrt(d * (2.0 * zR - d));
+}
+
+fn hash(p: vec2f) -> f32 {
+  return fract(sin(dot(p, vec2f(127.1, 311.7))) * 43758.5453);
+}
+
+@fragment
+fn fragmentMain(in: VertexOutput) -> @location(0) vec4f {
+  let half_ = u.size * 0.5;
+  let r = min(u.radius, min(half_.x, half_.y));
+  let sdf = rrSDF(in.localPx, half_, r);
+
+  // Anti-aliased mask
+  let mask = 1.0 - smoothstep(-1.5, 0.5, sdf);
+
+  let maxD = min(half_.x, half_.y);
+  let inside = -sdf;
+  let edge = smoothstep(maxD * 0.35, 0.0, inside);
+
+  // Surface normal via bevel height field
+  let zR = u.zRadius;
+  let e = 2.0;
+  let dC = inside;
+  let dR = -rrSDF(in.localPx + vec2f(e, 0.0), half_, r);
+  let dL = -rrSDF(in.localPx - vec2f(e, 0.0), half_, r);
+  let dU = -rrSDF(in.localPx + vec2f(0.0, e), half_, r);
+  let dD = -rrSDF(in.localPx - vec2f(0.0, e), half_, r);
+  let hC = bevelHeight(dC, zR);
+  let hR = bevelHeight(dR, zR);
+  let hL = bevelHeight(dL, zR);
+  let hU = bevelHeight(dU, zR);
+  let hD = bevelHeight(dD, zR);
+  let hGrad = vec2f(hR - hL, hU - hD) / (2.0 * e);
+  let N = normalize(vec3f(-hGrad, 1.0));
+
+  let depth = smoothstep(0.0, zR, inside);
+
+  // Refraction - compute both modes and select
+  let pxToUV = vec2f(1.0, -1.0) / u.res;
+  let ior = 1.5;
+  let refrPow = 1.0 - 1.0 / ior;
+  let thickness = hC * 2.0;
+  let thickNorm = thickness / max(zR * 2.0, 1.0);
+
+  // Biconvex mode
+  let exitRefr = hGrad * refrPow;
+  let entryRefr = hGrad * refrPow;
+  let throughRefr = entryRefr * thickNorm * 0.5;
+  var refrPxBiconvex = (exitRefr + entryRefr + throughRefr) * u.refract * 30.0;
+  let centerDir = -in.localPx / max(half_, vec2f(1.0));
+  refrPxBiconvex += centerDir * u.refract * 4.0 * depth;
+
+  // Dome mode
+  let refrPxDome = -in.localPx * u.refract * depth * 0.35;
+
+  // Select based on bevel mode
+  let refrPx = select(refrPxBiconvex, refrPxDome, u.bevelMode >= 0.5);
+  let refr = refrPx * pxToUV;
+
+  // Micro-distortion noise
+  let ns = in.localPx * 0.08;
+  let absPxToUV = vec2f(1.0) / u.res;
+  let micro = (vec2f(hash(ns), hash(ns + vec2f(37.0))) - 0.5) * u.distort * 4.0 * absPxToUV;
+
+  // Chromatic aberration
+  let caS = u.chroma * 18.0 * (edge * 0.7 + 0.3) * 2.0;
+  let caD = N.xy * caS * pxToUV;
+  let base = in.screenUV + refr + micro;
+
+  // Sample textures (must be in uniform control flow)
+  let sharpR = textureSample(bgTex, texSampler, base + caD).r;
+  let sharpG = textureSample(bgTex, texSampler, base).g;
+  let sharpB = textureSample(bgTex, texSampler, base - caD).b;
+  let sharp = vec3f(sharpR, sharpG, sharpB);
+
+  let blurR = textureSample(blurTex, texSampler, base + caD).r;
+  let blurG = textureSample(blurTex, texSampler, base).g;
+  let blurB = textureSample(blurTex, texSampler, base - caD).b;
+  let blur = vec3f(blurR, blurG, blurB);
+
+  // Edge-weighted blur mix
+  let edgeMix = 1.0 - edge * 0.15;
+  var col = mix(sharp, blur, edgeMix);
+
+  // Brightness
+  col *= 1.0 + u.brightness;
+
+  // Saturation
+  let lum = dot(col, vec3f(0.299, 0.587, 0.114));
+  col = mix(vec3f(lum), col, 1.0 + u.sat);
+
+  // Cool glass tint
+  col = mix(col, col * vec3f(0.92, 0.95, 1.05), u.tint);
+  col *= 1.0 + 0.06 * depth;
+
+  // Fresnel
+  let fres = pow(1.0 - abs(N.z), 4.0) * u.fresnel;
+
+  // Specular highlights (multi-light Blinn-Phong)
+  let V = vec3f(0.0, 0.0, 1.0);
+  let L1 = normalize(vec3f(0.4, 0.7, 1.0));
+  let H1 = normalize(L1 + V);
+  let sp1 = pow(max(dot(N, H1), 0.0), 90.0);
+  let L2 = normalize(vec3f(-0.3, -0.5, 1.0));
+  let H2 = normalize(L2 + V);
+  let sp2 = pow(max(dot(N, H2), 0.0), 50.0) * 0.3;
+  let L3 = normalize(vec3f(0.1, 0.3, 1.0));
+  let spB = pow(max(dot(N, L3), 0.0), 6.0) * 0.1;
+  let L4 = normalize(vec3f(0.0, 0.9, 0.4));
+  let H4 = normalize(L4 + V);
+  let sp4 = pow(max(dot(N, H4), 0.0), 120.0) * 0.6;
+  let totalSpec = (sp1 + sp2 + spB + sp4) * u.spec;
+
+  // Inner border / stroke highlight
+  let borderWidth = 1.5;
+  let innerStroke = smoothstep(-borderWidth - 1.0, -borderWidth, sdf)
+                  * (1.0 - smoothstep(-1.0, 0.0, sdf));
+  let topBias = 0.5 + 0.5 * (-in.localPx.y / half_.y);
+  let innerStrokeFinal = innerStroke * (0.4 + 0.6 * topBias);
+
+  // Edge highlight & inner glow
+  let rim = edge * u.edgeHL * 0.22;
+  let innerGlow = smoothstep(5.0, 0.0, -sdf) * u.edgeHL * 0.15;
+
+  // Environment-like reflection (fake)
+  let envRefl = (N.y * 0.5 + 0.5) * fres * 0.08;
+
+  // Composite glass effect
+  var fin = col;
+  fin += vec3f(totalSpec);
+  fin += vec3f(rim + innerGlow);
+  fin += vec3f(innerStrokeFinal * u.edgeHL * 0.55);
+  fin += vec3f(envRefl);
+  fin = mix(fin, vec3f(1.0), fres * 0.2);
+
+  // Shadow calculation (outside panel)
+  let sdfShadow = rrSDF(in.localPx - vec2f(0.0, u.shadowOffY), half_, r);
+  let shadowD = max(sdfShadow - 1.0, 0.0);
+  let spread = max(u.shadowSpread, 1.0);
+  let falloff = 1.0 / (spread * spread);
+  let outerShadow = exp(-shadowD * shadowD * falloff) * 0.65;
+  let contactShadow = exp(-shadowD * 0.08 / max(spread * 0.04, 0.01)) * 0.35;
+  let shadow = (outerShadow + contactShadow) * u.shadowAlpha;
+
+  // Select between shadow (outside) and glass (inside)
+  let isOutside = sdf > 0.0;
+  let finalColor = select(fin, vec3f(0.0), isOutside);
+  let finalAlpha = select(mask * u.alpha, shadow, isOutside);
+
+  return vec4f(finalColor, finalAlpha);
+}
+`,
+    y = class {
+      canvas;
+      device = null;
+      context = null;
+      format = "bgra8unorm";
+      blitPipeline = null;
+      blurPipeline = null;
+      glassPipeline = null;
+      quadBuffer = null;
+      panelBuffer = null;
+      blitUniformBuffer = null;
+      blurUniformBuffer = null;
+      glassUniformBuffer = null;
+      sampler = null;
+      targetCache = new Map();
+      activeTargets = null;
+      bgTexture = null;
+      bgTextureView = null;
+      width = 0;
+      height = 0;
+      _initPromise = null;
+      _initialized = !1;
+      constructor() {
+        ((this.canvas = document.createElement("canvas")),
+          (this.canvas.style.display = "none"),
+          document.body.appendChild(this.canvas));
+      }
+      async init() {
+        return this._initPromise
+          ? this._initPromise
+          : ((this._initPromise = this._doInit()), this._initPromise);
+      }
+      async _doInit() {
+        if (!navigator.gpu) return (console.warn("WebGPU not supported"), !1);
+        let e = await navigator.gpu.requestAdapter();
+        return e
+          ? ((this.device = await e.requestDevice()),
+            this.device
+              ? ((this.context = this.canvas.getContext("webgpu")),
+                this.context
+                  ? ((this.format = navigator.gpu.getPreferredCanvasFormat()),
+                    this.context.configure({
+                      device: this.device,
+                      format: this.format,
+                      alphaMode: "premultiplied",
+                    }),
+                    this._initPipelines(),
+                    this._initBuffers(),
+                    (this._initialized = !0),
+                    !0)
+                  : (console.warn("Failed to get WebGPU context"), !1))
+              : (console.warn("Failed to get WebGPU device"), !1))
+          : (console.warn("No WebGPU adapter found"), !1);
+      }
+      get initialized() {
+        return this._initialized;
+      }
+      _initPipelines() {
+        let e = this.device;
+        this.sampler = e.createSampler({
+          magFilter: "linear",
+          minFilter: "linear",
+          addressModeU: "clamp-to-edge",
+          addressModeV: "clamp-to-edge",
+        });
+        let t = e.createShaderModule({ code: q }),
+          r = e.createBindGroupLayout({
+            entries: [
+              {
+                binding: 0,
+                visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
+                buffer: { type: "uniform" },
+              },
+              { binding: 1, visibility: GPUShaderStage.FRAGMENT, sampler: { type: "filtering" } },
+              { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+            ],
+          });
+        this.blitPipeline = e.createRenderPipeline({
+          layout: e.createPipelineLayout({ bindGroupLayouts: [r] }),
+          vertex: {
+            module: t,
+            entryPoint: "vertexMain",
+            buffers: [
+              {
+                arrayStride: 8,
+                attributes: [{ shaderLocation: 0, offset: 0, format: "float32x2" }],
+              },
+            ],
+          },
+          fragment: { module: t, entryPoint: "fragmentMain", targets: [{ format: "rgba8unorm" }] },
+          primitive: { topology: "triangle-strip" },
+        });
+        let n = e.createShaderModule({ code: k }),
+          i = e.createBindGroupLayout({
+            entries: [
+              {
+                binding: 0,
+                visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
+                buffer: { type: "uniform" },
+              },
+              { binding: 1, visibility: GPUShaderStage.FRAGMENT, sampler: { type: "filtering" } },
+              { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+            ],
+          });
+        this.blurPipeline = e.createRenderPipeline({
+          layout: e.createPipelineLayout({ bindGroupLayouts: [i] }),
+          vertex: {
+            module: n,
+            entryPoint: "vertexMain",
+            buffers: [
+              {
+                arrayStride: 8,
+                attributes: [{ shaderLocation: 0, offset: 0, format: "float32x2" }],
+              },
+            ],
+          },
+          fragment: { module: n, entryPoint: "fragmentMain", targets: [{ format: "rgba8unorm" }] },
+          primitive: { topology: "triangle-strip" },
+        });
+        let s = e.createShaderModule({ code: W }),
+          l = e.createBindGroupLayout({
+            entries: [
+              {
+                binding: 0,
+                visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT,
+                buffer: { type: "uniform" },
+              },
+              { binding: 1, visibility: GPUShaderStage.FRAGMENT, sampler: { type: "filtering" } },
+              { binding: 2, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+              { binding: 3, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: "float" } },
+            ],
+          });
+        this.glassPipeline = e.createRenderPipeline({
+          layout: e.createPipelineLayout({ bindGroupLayouts: [l] }),
+          vertex: {
+            module: s,
+            entryPoint: "vertexMain",
+            buffers: [
+              {
+                arrayStride: 8,
+                attributes: [{ shaderLocation: 0, offset: 0, format: "float32x2" }],
+              },
+            ],
+          },
+          fragment: {
+            module: s,
+            entryPoint: "fragmentMain",
+            targets: [
+              {
+                format: this.format,
+                blend: {
+                  color: {
+                    srcFactor: "src-alpha",
+                    dstFactor: "one-minus-src-alpha",
+                    operation: "add",
+                  },
+                  alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha", operation: "add" },
+                },
+              },
+            ],
+          },
+          primitive: { topology: "triangle-strip" },
+        });
+      }
+      _initBuffers() {
+        let e = this.device;
+        ((this.quadBuffer = e.createBuffer({
+          size: 32,
+          usage: GPUBufferUsage.VERTEX,
+          mappedAtCreation: !0,
+        })),
+          new Float32Array(this.quadBuffer.getMappedRange()).set([-1, -1, 1, -1, -1, 1, 1, 1]),
+          this.quadBuffer.unmap(),
+          (this.panelBuffer = e.createBuffer({
+            size: 32,
+            usage: GPUBufferUsage.VERTEX,
+            mappedAtCreation: !0,
+          })),
+          new Float32Array(this.panelBuffer.getMappedRange()).set([
+            -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5,
+          ]),
+          this.panelBuffer.unmap(),
+          (this.blitUniformBuffer = e.createBuffer({
+            size: 16,
+            usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+          })),
+          (this.blurUniformBuffer = e.createBuffer({
+            size: 16,
+            usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+          })),
+          (this.glassUniformBuffer = e.createBuffer({
+            size: 112,
+            usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
+          })));
+      }
+      resize(e, t) {
+        if (!(this.width === e && this.height === t)) {
+          ((this.width = e), (this.height = t));
+          for (let r of this.targetCache.values()) this._freeTargetSet(r);
+          (this.targetCache.clear(), (this.activeTargets = null));
+        }
+      }
+      uploadAndBlur(e, t, r, n, i, s) {
+        if (!this._initialized || !this.device || !this._setActiveSize(n, i)) return;
+        let l = this.device,
+          a = this.width,
+          u = this.height,
+          o = this.activeTargets,
+          d = document.createElement("canvas");
+        ((d.width = a),
+          (d.height = u),
+          d.getContext("2d").drawImage(e, -t, -r),
+          (!this.bgTexture || this.bgTexture.width !== a || this.bgTexture.height !== u) &&
+            (this.bgTexture && this.bgTexture.destroy(),
+            (this.bgTexture = l.createTexture({
+              size: [a, u],
+              format: "rgba8unorm",
+              usage:
+                GPUTextureUsage.TEXTURE_BINDING |
+                GPUTextureUsage.COPY_DST |
+                GPUTextureUsage.RENDER_ATTACHMENT,
+            })),
+            (this.bgTextureView = this.bgTexture.createView())),
+          l.queue.copyExternalImageToTexture(
+            { source: d, flipY: !0 },
+            { texture: this.bgTexture },
+            [a, u],
+          ));
+        let f = l.createCommandEncoder();
+        this._blitPass(f, this.bgTextureView, o.bg.view, a, u, 1, 1, 0, 0);
+        let h = o.blurA.w,
+          b = o.blurA.h;
+        if ((this._blitPass(f, o.bg.view, o.blurA.view, h, b, 1, 1, 0, 0), s > 0)) {
+          let g = s * 2.5;
+          for (let p = 0; p < L; p++)
+            (this._blurPass(f, o.blurA.view, o.blurB.view, h, b, g / h, 0),
+              this._blurPass(f, o.blurB.view, o.blurA.view, h, b, 0, g / b));
+        }
+        l.queue.submit([f.finish()]);
+      }
+      _blitPass(e, t, r, n, i, s, l, a, u) {
+        let o = this.device;
+        o.queue.writeBuffer(this.blitUniformBuffer, 0, new Float32Array([s, l, a, u]));
+        let d = o.createBindGroup({
+            layout: this.blitPipeline.getBindGroupLayout(0),
+            entries: [
+              { binding: 0, resource: { buffer: this.blitUniformBuffer } },
+              { binding: 1, resource: this.sampler },
+              { binding: 2, resource: t },
+            ],
+          }),
+          c = e.beginRenderPass({
+            colorAttachments: [
+              {
+                view: r,
+                loadOp: "clear",
+                storeOp: "store",
+                clearValue: { r: 0, g: 0, b: 0, a: 0 },
+              },
+            ],
+          });
+        (c.setPipeline(this.blitPipeline),
+          c.setBindGroup(0, d),
+          c.setVertexBuffer(0, this.quadBuffer),
+          c.setViewport(0, 0, n, i, 0, 1),
+          c.draw(4),
+          c.end());
+      }
+      _blurPass(e, t, r, n, i, s, l) {
+        let a = this.device;
+        a.queue.writeBuffer(this.blurUniformBuffer, 0, new Float32Array([s, l, 0, 0]));
+        let u = a.createBindGroup({
+            layout: this.blurPipeline.getBindGroupLayout(0),
+            entries: [
+              { binding: 0, resource: { buffer: this.blurUniformBuffer } },
+              { binding: 1, resource: this.sampler },
+              { binding: 2, resource: t },
+            ],
+          }),
+          o = e.beginRenderPass({
+            colorAttachments: [
+              {
+                view: r,
+                loadOp: "clear",
+                storeOp: "store",
+                clearValue: { r: 0, g: 0, b: 0, a: 0 },
+              },
+            ],
+          });
+        (o.setPipeline(this.blurPipeline),
+          o.setBindGroup(0, u),
+          o.setVertexBuffer(0, this.quadBuffer),
+          o.setViewport(0, 0, n, i, 0, 1),
+          o.draw(4),
+          o.end());
+      }
+      renderGlassPanel(e, t, r, n) {
+        if (!this._initialized || !this.device || !this.context) return;
+        let i = this.device,
+          s = this.width,
+          l = this.height,
+          a = this.activeTargets,
+          u = new Float32Array([
+            s * 0.5,
+            l * 0.5,
+            t * n,
+            r * n,
+            s,
+            l,
+            e.cornerRadius * n,
+            T * n,
+            e.refraction,
+            e.chromAberration,
+            e.edgeHighlight,
+            e.specular,
+            e.fresnel,
+            e.distortion,
+            e.opacity,
+            e.saturation,
+            e.tintStrength,
+            e.zRadius * n,
+            e.brightness,
+            e.shadowOpacity,
+            e.shadowSpread * n,
+            e.shadowOffsetY * n,
+            e.bevelMode,
+            0,
+            0,
+            0,
+            0,
+            0,
+          ]);
+        i.queue.writeBuffer(this.glassUniformBuffer, 0, u);
+        let o = i.createBindGroup({
+            layout: this.glassPipeline.getBindGroupLayout(0),
+            entries: [
+              { binding: 0, resource: { buffer: this.glassUniformBuffer } },
+              { binding: 1, resource: this.sampler },
+              { binding: 2, resource: a.bg.view },
+              { binding: 3, resource: a.blurA.view },
+            ],
+          }),
+          d = i.createCommandEncoder(),
+          c = d.beginRenderPass({
+            colorAttachments: [
+              {
+                view: this.context.getCurrentTexture().createView(),
+                loadOp: "load",
+                storeOp: "store",
+              },
+            ],
+          });
+        (c.setPipeline(this.glassPipeline),
+          c.setBindGroup(0, o),
+          c.setVertexBuffer(0, this.panelBuffer),
+          c.setViewport(0, 0, s, l, 0, 1),
+          c.draw(4),
+          c.end(),
+          i.queue.submit([d.finish()]));
+      }
+      clear() {
+        if (!this._initialized || !this.device || !this.context) return;
+        let e = this.device.createCommandEncoder(),
+          t = e.beginRenderPass({
+            colorAttachments: [
+              {
+                view: this.context.getCurrentTexture().createView(),
+                loadOp: "clear",
+                storeOp: "store",
+                clearValue: { r: 0, g: 0, b: 0, a: 0 },
+              },
+            ],
+          });
+        (t.setViewport(0, 0, this.width, this.height, 0, 1),
+          t.end(),
+          this.device.queue.submit([e.finish()]));
+      }
+      destroy() {
+        for (let e of this.targetCache.values()) this._freeTargetSet(e);
+        (this.targetCache.clear(),
+          this.bgTexture && this.bgTexture.destroy(),
+          this.quadBuffer && this.quadBuffer.destroy(),
+          this.panelBuffer && this.panelBuffer.destroy(),
+          this.blitUniformBuffer && this.blitUniformBuffer.destroy(),
+          this.blurUniformBuffer && this.blurUniformBuffer.destroy(),
+          this.glassUniformBuffer && this.glassUniformBuffer.destroy(),
+          this.device?.destroy(),
+          this.canvas.remove());
+      }
+      _setActiveSize(e, t) {
+        if (e <= 0 || t <= 0) return !1;
+        ((this.width = e),
+          (this.height = t),
+          (this.canvas.width < e || this.canvas.height < t) &&
+            ((this.canvas.width = Math.max(this.canvas.width, e)),
+            (this.canvas.height = Math.max(this.canvas.height, t)),
+            this.context?.configure({
+              device: this.device,
+              format: this.format,
+              alphaMode: "premultiplied",
+            })));
+        let r = `${e}x${t}`,
+          n = this.targetCache.get(r);
+        return (
+          n ||
+            ((n = {
+              bg: this._makeTarget(e, t),
+              blurA: this._makeTarget(e, t),
+              blurB: this._makeTarget(e, t),
+            }),
+            this.targetCache.set(r, n)),
+          (this.activeTargets = n),
+          !0
+        );
+      }
+      _makeTarget(e, t) {
+        let r = this.device.createTexture({
+          size: [e, t],
+          format: "rgba8unorm",
+          usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT,
+        });
+        return { texture: r, view: r.createView(), w: e, h: t };
+      }
+      _freeTarget(e) {
+        e && e.texture.destroy();
+      }
+      _freeTargetSet(e) {
+        (this._freeTarget(e.bg), this._freeTarget(e.blurA), this._freeTarget(e.blurB));
+      }
+    };
+  var R = class {
+    canvas;
+    ctx;
+    renderer;
+    sceneCanvas;
+    sceneCtx;
+    drawElementImage;
+    _initPromise;
+    _initialized = !1;
+    constructor(e) {
+      ((this.canvas = e),
+        (this.ctx = e.getContext("2d")),
+        (this.renderer = new window.PopostGlassRenderer()),
+        (this.sceneCanvas = document.createElement("canvas")),
+        (this.sceneCtx = this.sceneCanvas.getContext("2d")));
+      let t = this.ctx;
+      ((this.drawElementImage = t.drawElementImage?.bind(t) ?? t.drawElement?.bind(t) ?? null),
+        (this._initPromise = this._initWebGPU()));
+    }
+    async _initWebGPU() {
+      try {
+        return (await this.renderer.init())
+          ? ((this._initialized = !0), console.log("LiquidGlass: WebGPU renderer initialized"), !0)
+          : (console.error("LiquidGlass: WebGPU not available"), !1);
+      } catch (e) {
+        return (console.error("LiquidGlass: WebGPU init failed", e), !1);
+      }
+    }
+    get isReady() {
+      return this._initialized;
+    }
+    async waitForInit() {
+      return this._initPromise;
+    }
+    render() {
+      let e = this.canvas.width,
+        t = this.canvas.height;
+      if (e === 0 || t === 0 || !this.drawElementImage || !this._initialized) return;
+      this.ctx.clearRect(0, 0, e, t);
+      let r = window.devicePixelRatio || 1,
+        n = this.canvas.getBoundingClientRect(),
+        i = Array.from(this.canvas.children),
+        s = Array.from(this.canvas.querySelectorAll(".liquid-glass")),
+        l = new Set(s);
+      i.length === 0 &&
+        !this.__lg_warn_empty &&
+        (console.warn("LiquidGlass: No children found inside the canvas to render."),
+        (this.__lg_warn_empty = !0));
+      for (let a of i)
+        if (!l.has(a)) {
+          let u = a,
+            o = this._getElementPosition(u, n);
+          if (o.w <= 0 || o.h <= 0) continue;
+          let d = o.x * r,
+            c = o.y * r;
+          try {
+            let f = this.drawElementImage(a, d, c);
+            f && (u.style.transform = f.toString());
+          } catch (f) {
+            a.__lg_error_logged ||
+              (console.warn(
+                `LiquidGlass: Failed to draw background element ${a.tagName}.${a.className}:`,
+                f.message || f,
+              ),
+              (a.__lg_error_logged = !0));
+          }
+        }
+      for (let a of s)
+        try {
+          this._renderGlassElement(a, n, r);
+        } catch (u) {
+          a.__lg_error_logged_glass ||
+            (console.error(
+              `LiquidGlass: Failed to render glass effect for ${a.tagName}.${a.className}:`,
+              u.message || u,
+            ),
+            (a.__lg_error_logged_glass = !0));
+        }
+    }
+    renderGlassElements() {
+      let e = this.canvas.width,
+        t = this.canvas.height;
+      if (e === 0 || t === 0 || !this.drawElementImage || !this._initialized) return;
+      let r = window.devicePixelRatio || 1,
+        n = this.canvas.getBoundingClientRect(),
+        i = this.canvas.querySelectorAll(".liquid-glass");
+      for (let s of i) this._renderGlassElement(s, n, r);
+    }
+    _parseCSSLength(e, t) {
+      return !e || e === "auto"
+        ? NaN
+        : ((e = e.trim()),
+          e.startsWith("calc(")
+            ? this._parseCalc(e, t)
+            : e.endsWith("%")
+              ? (parseFloat(e) / 100) * t
+              : parseFloat(e) || 0);
+    }
+    _parseCalc(e, t) {
+      let r = e.match(/calc\((.+)\)/);
+      if (!r) return 0;
+      let n = r[1].trim(),
+        i = n.match(/(.+)\s*\+\s*(.+)/),
+        s = n.match(/(.+)\s*-\s*(.+)/);
+      if (s) {
+        let l = this._parseCSSLength(s[1].trim(), t),
+          a = this._parseCSSLength(s[2].trim(), t);
+        return l - a;
+      }
+      if (i) {
+        let l = this._parseCSSLength(i[1].trim(), t),
+          a = this._parseCSSLength(i[2].trim(), t);
+        return l + a;
+      }
+      return this._parseCSSLength(n, t);
+    }
+    _parseTransform(e, t, r) {
+      let n = 0,
+        i = 0;
+      if (!e || e === "none") return { tx: n, ty: i };
+      let s = e.match(/translate\(\s*([^,)]+)(?:\s*,\s*([^)]+))?\s*\)/);
+      s &&
+        ((n = this._parseTranslateValue(s[1], t)),
+        (i = s[2] ? this._parseTranslateValue(s[2], r) : 0));
+      let l = e.match(/translateX\(\s*([^)]+)\s*\)/);
+      l && (n = this._parseTranslateValue(l[1], t));
+      let a = e.match(/translateY\(\s*([^)]+)\s*\)/);
+      a && (i = this._parseTranslateValue(a[1], r));
+      let u = e.match(/translate3d\(\s*([^,]+)\s*,\s*([^,]+)\s*,\s*[^)]+\s*\)/);
+      return (
+        u && ((n = this._parseTranslateValue(u[1], t)), (i = this._parseTranslateValue(u[2], r))),
+        { tx: n, ty: i }
+      );
+    }
+    _parseTranslateValue(e, t) {
+      return ((e = e.trim()), e.endsWith("%") ? (parseFloat(e) / 100) * t : parseFloat(e) || 0);
+    }
+    _getElementPosition(e, t) {
+      let r = getComputedStyle(e),
+        n = parseFloat(getComputedStyle(this.canvas).width) || this.canvas.width || 1536,
+        i = parseFloat(getComputedStyle(this.canvas).height) || this.canvas.height || 1024,
+        s = e.getBoundingClientRect(),
+        l = s.width || parseFloat(r.width) || 0,
+        a = s.height || parseFloat(r.height) || 0,
+        u = 0,
+        o = 0,
+        d = e.style,
+        c = d.left || r.left,
+        f = d.right || r.right,
+        h = d.top || r.top,
+        b = d.bottom || r.bottom,
+        g = this._parseCSSLength(c, n),
+        p = this._parseCSSLength(f, n),
+        v = this._parseCSSLength(h, i),
+        S = this._parseCSSLength(b, i),
+        P = parseFloat(r.marginLeft) || 0,
+        x = parseFloat(r.marginRight) || 0,
+        M = parseFloat(r.marginTop) || 0,
+        A = parseFloat(r.marginBottom) || 0,
+        G = !isNaN(g),
+        U = !isNaN(p);
+      G && U && g === 0 && p === 0
+        ? (u = (n - l) / 2)
+        : (G && U) || G
+          ? (u = g + P)
+          : U && (u = n - l - p - x);
+      let B = !isNaN(v),
+        C = !isNaN(S);
+      B && C && v === 0 && S === 0
+        ? (o = (i - a) / 2)
+        : (B && C) || B
+          ? (o = v + M)
+          : C && (o = i - a - S - A);
+      let { tx: V, ty: F } = this._parseTransform(r.transform, l, a);
+      return ((u += V), (o += F), { x: u, y: o, w: l, h: a });
+    }
+    _renderGlassElement(e, t, r) {
+      if (!this.drawElementImage) return;
+      let n = this._getConfigFromCSS(e),
+        i = this._getElementPosition(e, t),
+        s = i.x,
+        l = i.y,
+        a = i.w,
+        u = i.h,
+        o = s * r,
+        d = l * r,
+        c = a * r,
+        f = u * r,
+        h = T * r,
+        b = o - h,
+        g = d - h,
+        p = c + h * 2,
+        v = f + h * 2;
+      this._captureRegion(b, g, p, v);
+      let S = Math.round(p),
+        P = Math.round(v);
+      (this.renderer.clear(),
+        this.renderer.uploadAndBlur(this.sceneCanvas, 0, 0, S, P, n.blurAmount),
+        this.renderer.renderGlassPanel(n, a, u, r),
+        this.ctx.drawImage(this.renderer.canvas, 0, 0, p, v, b, g, p, v));
+      try {
+        let x = this._drawGlassElementContent(e, o, d);
+        x && (e.style.transform = x.toString());
+      } catch (x) {
+        e.__lg_error_logged ||
+          (console.warn(
+            `LiquidGlass: Failed to draw glass element ${e.tagName}.${e.className}:`,
+            x,
+          ),
+          (e.__lg_error_logged = !0));
+      }
+    }
+    _drawGlassElementContent(e, t, r) {
+      if (!this.drawElementImage) return;
+      let n = this._suppressGlassChrome(e);
+      try {
+        return this.drawElementImage(e, t, r);
+      } finally {
+        this._restoreInlineStyles(e, n);
+      }
+    }
+    _suppressGlassChrome(e) {
+      let t = new Map(),
+        r = [
+          "background",
+          "backgroundColor",
+          "backgroundImage",
+          "borderColor",
+          "boxShadow",
+          "filter",
+          "outlineColor",
+        ];
+      for (let n of r) t.set(n, e.style[n]);
+      return (
+        (e.style.background = "transparent"),
+        (e.style.backgroundColor = "transparent"),
+        (e.style.backgroundImage = "none"),
+        (e.style.borderColor = "transparent"),
+        (e.style.boxShadow = "none"),
+        (e.style.filter = "none"),
+        (e.style.outlineColor = "transparent"),
+        t
+      );
+    }
+    _restoreInlineStyles(e, t) {
+      for (let [r, n] of t) e.style[r] = n;
+    }
+    _captureRegion(e, t, r, n) {
+      let i = Math.round(r),
+        s = Math.round(n);
+      ((this.sceneCanvas.width !== i || this.sceneCanvas.height !== s) &&
+        ((this.sceneCanvas.width = i), (this.sceneCanvas.height = s)),
+        (this.sceneCtx.fillStyle = "#ffffff"),
+        this.sceneCtx.fillRect(0, 0, i, s),
+        this.sceneCtx.drawImage(this.canvas, e, t, r, n, 0, 0, i, s));
+    }
+    _getConfigFromCSS(e) {
+      let t = getComputedStyle(e),
+        r = { ...w };
+      for (let [n, i] of Object.entries(_)) {
+        let s = t.getPropertyValue(n).trim();
+        if (s) {
+          let l = parseFloat(s);
+          isNaN(l) || (r[i] = l);
+        }
+      }
+      return r;
+    }
+    destroy() {
+      this.renderer.destroy();
+    }
+  };
+  return I(Y);
+})();
+
+</script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        color: #fff;
+      }
+
+      #three-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: block;
+      }
+      #glass-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+      .text-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .glass-panel {
+        position: absolute;
+        width: 520px;
+        height: 118px;
+        background: rgba(255, 255, 255, 0.06);
+        --lg-blur: 0.22;
+        --lg-refraction: 0.6;
+        --lg-corner-radius: 36;
+        --lg-z-radius: 38;
+        --lg-specular: 0.2;
+        --lg-fresnel: 0.9;
+        --lg-edge-highlight: 0.1;
+        --lg-chrom-aberration: 0.05;
+        --lg-shadow-opacity: 0.35;
+        --lg-shadow-spread: 14;
+        --lg-shadow-offset-y: 4;
+        --lg-saturation: 0.25;
+      }
+      .glass-panel.p1 {
+        top: 60px;
+        left: 1340px;
+      }
+      .glass-panel.p2 {
+        top: 196px;
+        left: 1340px;
+      }
+
+      .notif-card {
+        position: absolute;
+        width: 520px;
+        height: 118px;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: #fff;
+      }
+      .notif-card.c1 {
+        top: 60px;
+        left: 1340px;
+      }
+      .notif-card.c2 {
+        top: 196px;
+        left: 1340px;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 800;
+        flex-shrink: 0;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          0 10px 24px rgba(0, 0, 0, 0.24);
+      }
+      .avatar-ja {
+        width: 128px;
+        border-radius: 20px;
+        background: rgba(2, 4, 10, 0.72);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 10px 24px rgba(0, 0, 0, 0.24);
+      }
+      .hyperframes-logo {
+        width: 102px;
+        height: auto;
+        display: block;
+      }
+      .avatar-kl {
+        background: linear-gradient(135deg, #ff7ab6, #8b5cf6);
+      }
+      .notif-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .notif-header {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+      .notif-name {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .notif-time {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .notif-text {
+        font-size: 17px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.32;
+      }
+      .notif-progress {
+        position: absolute;
+        right: 26px;
+        bottom: 15px;
+        left: 168px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .notif-progress-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #06e3fa, #4fdb5e);
+        box-shadow: 0 0 16px rgba(79, 219, 94, 0.55);
+      }
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #06e3fa;
+        box-shadow: 0 0 16px rgba(6, 227, 250, 0.65);
+      }
+      .notif-actions {
+        position: absolute;
+        right: 22px;
+        bottom: 13px;
+        display: flex;
+        gap: 8px;
+        opacity: 0;
+      }
+      .action-chip {
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 12px;
+        font-weight: 750;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+      .typing-dots {
+        display: inline-flex;
+        gap: 3px;
+        margin-left: 5px;
+        transform: translateY(-1px);
+      }
+      .typing-dots span {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.72);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Frosted glass notification cards floating over an aurora shader background",
+ "class": "ui",
+ "tags": [
+  "html-in-canvas",
+  "liquid-glass-html-in-canvas",
+  "webgpu"
+ ],
+ "placeholders": "1 picture as slots (picture-1 ...) with a drawn stand-in",
+ "seconds": 8,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // Its drawing tween comes before later tweens of the same state: seek next to the time, then to it.
+        Object.keys(window.__timelines || {}).forEach(function (k) { var t = window.__timelines[k]; if (t && t.seek) { t.seek(seconds + (seconds > 0.001 ? -0.0001 : 0.0001), false); t.seek(seconds, false); } });
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":6.72,"cue":"whoosh","gain":0.5},{"at":6.9,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="liquid-glass-notification"
+      data-start="0"
+      data-duration="8"
+      data-width="1920"
+      data-height="1080"
+     style="width: 1920px; height: 1080px;">
+      <canvas id="three-canvas"></canvas>
+
+      <canvas id="glass-canvas" layoutsubtree width="1920" height="1080">
+        <div class="glass-panel liquid-glass p1" id="gp1"></div>
+        <div class="glass-panel liquid-glass p2" id="gp2"></div>
+      </canvas>
+
+      <div class="text-overlay">
+        <div class="notif-card c1" id="txt1">
+          <div class="avatar avatar-ja">
+            <img
+              class="hyperframes-logo"
+              
+              alt="HyperFrames"
+            / style="background: repeating-linear-gradient(45deg, #3d5a80 0 40px, #98c1d9 40px 80px);" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221280%22%20height%3D%22720%22%20viewBox%3D%220%200%201280%20720%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%221280%22%20height%3D%22720%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22360%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2228%22%2F%3E%3Ctext%20x%3D%22640%22%20y%3D%22440%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E" data-slot="picture-1">
+          </div>
+          <div class="notif-body">
+            <div class="notif-header">
+              <span class="notif-name">Render complete</span>
+              <span class="status-dot" id="status-dot"></span>
+              <span class="notif-time" id="render-status">rendering</span>
+            </div>
+            <div class="notif-text" id="render-copy">
+              Liquid glass preview is encoding with GPU capture.
+            </div>
+            <div class="notif-progress">
+              <div class="notif-progress-fill" id="render-progress"></div>
+            </div>
+          </div>
+        </div>
+        <div class="notif-card c2" id="txt2">
+          <div class="avatar avatar-kl">M</div>
+          <div class="notif-body">
+            <div class="notif-header">
+              <span class="notif-name">Messages</span>
+              <span class="notif-time">now</span>
+            </div>
+            <div class="notif-text">
+              Miguel: can it feel alive but still native?
+              <span class="typing-dots" id="typing-dots"
+                ><span></span><span></span><span></span
+              ></span>
+            </div>
+            <div class="notif-actions" id="reply-actions">
+              <span class="action-chip">Reply</span>
+              <span class="action-chip">Mark Read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var threeCanvas = document.getElementById("three-canvas");
+        var threeRenderer = new THREE.WebGLRenderer({
+          canvas: threeCanvas,
+          antialias: false,
+          preserveDrawingBuffer: true,
+        });
+        threeRenderer.setSize(1920, 1080);
+        threeRenderer.setPixelRatio(1);
+        var threeScene = new THREE.Scene();
+        var threeCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+        var fs = [
+          "precision highp float;",
+          "varying vec2 vUv;",
+          "uniform float uTime;",
+          "vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}",
+          "vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}",
+          "vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}",
+          "vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}",
+          "float snoise(vec3 v){",
+          "  const vec2 C=vec2(1.0/6.0,1.0/3.0);const vec4 D=vec4(0.0,0.5,1.0,2.0);",
+          "  vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);",
+          "  vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.0-g;",
+          "  vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);",
+          "  vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;",
+          "  i=mod289(i);",
+          "  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));",
+          "  float n_=0.142857142857;vec3 ns=n_*D.wyz-D.xzx;",
+          "  vec4 j=p-49.0*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.0*x_);",
+          "  vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.0-abs(x)-abs(y);",
+          "  vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);",
+          "  vec4 s0=floor(b0)*2.0+1.0;vec4 s1=floor(b1)*2.0+1.0;",
+          "  vec4 sh=-step(h,vec4(0.0));",
+          "  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;",
+          "  vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);",
+          "  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));",
+          "  p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;",
+          "  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);m=m*m;",
+          "  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));",
+          "}",
+          "void main(){",
+          "  vec2 uv=vUv;float ar=1920.0/1080.0;vec2 p=vec2(uv.x*ar,uv.y);float t=uTime*0.06;",
+          "  float wx=snoise(vec3(p*1.4,t*0.5))*0.2;float wy=snoise(vec3(p*1.4+100.0,t*0.5))*0.2;",
+          "  vec2 wp=p+vec2(wx,wy);",
+          "  vec3 base=mix(vec3(0.10,0.02,0.22),vec3(0.04,0.10,0.25),smoothstep(0.0,1.0,uv.x*0.6+uv.y*0.4));",
+          "  float angle=0.65;float ridgeUv=dot(wp,vec2(cos(angle),sin(angle)));",
+          "  float ridge1=sin(ridgeUv*8.0+t*2.0+snoise(vec3(wp*0.8,t))*1.5);",
+          "  float ridge2=sin(ridgeUv*5.5-t*1.4+snoise(vec3(wp*1.2+50.0,t*0.7))*2.0);",
+          "  float ridge3=sin(ridgeUv*12.0+t*3.0+snoise(vec3(wp*0.6+80.0,t*0.4))*1.0);",
+          "  float crease1=pow(abs(ridge1),0.35)*sign(ridge1)*0.5+0.5;",
+          "  float crease2=pow(abs(ridge2),0.4)*sign(ridge2)*0.5+0.5;",
+          "  float crease3=pow(abs(ridge3),0.5)*sign(ridge3)*0.5+0.5;",
+          "  vec3 warm=mix(vec3(0.9,0.4,0.08),vec3(0.95,0.65,0.15),crease1);",
+          "  float warmZone=smoothstep(0.15,0.75,uv.x+uv.y*0.4+snoise(vec3(uv*2.0,t))*0.3);",
+          "  vec3 cool=mix(vec3(0.02,0.4,0.55),vec3(0.25,0.7,0.82),crease2);",
+          "  float coolZone=smoothstep(0.25,0.85,1.2-uv.x+uv.y*0.5+snoise(vec3(uv*2.0+40.0,t*0.8))*0.25);",
+          "  vec3 hot=mix(vec3(0.8,0.1,0.4),vec3(0.6,0.08,0.65),crease3);",
+          "  float hotZone=smoothstep(0.5,0.9,snoise(vec3(uv*2.5+20.0,t*0.6))*0.5+0.5);",
+          "  vec3 col=base;",
+          "  col=mix(col,warm,warmZone*0.75*smoothstep(0.3,0.7,crease1));",
+          "  col=mix(col,cool,coolZone*0.65*smoothstep(0.2,0.65,crease2));",
+          "  col=mix(col,hot,hotZone*0.5*smoothstep(0.35,0.8,crease3));",
+          "  float edgeGlow=pow(1.0-abs(ridge1),6.0)*0.4+pow(1.0-abs(ridge2),5.0)*0.25;",
+          "  col+=edgeGlow*mix(warm,cool,uv.x)*0.8;",
+          "  col*=1.0-pow(abs(ridge1),4.0)*0.15;",
+          "  float vig=1.0-smoothstep(0.5,1.5,length((uv-0.5)*vec2(1.3,1.0)));",
+          "  col*=0.65+vig*0.5;",
+          "  float luma=dot(col,vec3(0.299,0.587,0.114));col=mix(vec3(luma),col,1.5);",
+          "  col=clamp(col,0.0,1.0);col=pow(col,vec3(0.9));",
+          "  gl_FragColor=vec4(col,1.0);",
+          "}",
+        ].join("\n");
+
+        var uniforms = { uTime: { value: 0.0 } };
+        threeScene.add(
+          new THREE.Mesh(
+            new THREE.PlaneGeometry(2, 2),
+            new THREE.ShaderMaterial({
+              vertexShader:
+                "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position, 1.0); }",
+              fragmentShader: fs,
+              uniforms: uniforms,
+            }),
+          ),
+        );
+        threeRenderer.render(threeScene, threeCamera);
+
+        var glassCanvas = document.getElementById("glass-canvas");
+        var glassCtx = glassCanvas.getContext("2d");
+        var lg = new LiquidGlass.LiquidGlassCanvas(glassCanvas);
+
+        function renderFrame(time) {
+          uniforms.uTime.value = time;
+          threeRenderer.render(threeScene, threeCamera);
+          if (!lg.isReady) return;
+          glassCtx.clearRect(0, 0, 1920, 1080);
+          glassCtx.drawImage(threeCanvas, 0, 0, 1920, 1080);
+          lg.renderGlassElements();
+        }
+
+        var lgReady = false;
+        lg.waitForInit().then(function (ok) {
+          if (!ok) return;
+          lgReady = true;
+          glassCanvas.onpaint = function () {
+            renderFrame(0);
+          };
+          if (glassCanvas.requestPaint) glassCanvas.requestPaint();
+        });
+
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        tl.to(
+          {},
+          {
+            duration: 8,
+            ease: "none",
+            onUpdate: function () {
+              var t = tl.time();
+              uniforms.uTime.value = t;
+              threeRenderer.render(threeScene, threeCamera);
+              if (lgReady) {
+                glassCanvas.onpaint = function () {
+                  glassCtx.clearRect(0, 0, 1920, 1080);
+                  glassCtx.drawImage(threeCanvas, 0, 0, 1920, 1080);
+                  lg.renderGlassElements();
+                };
+                if (glassCanvas.requestPaint) glassCanvas.requestPaint();
+              }
+            },
+          },
+          0,
+        );
+
+        var renderStatus = document.getElementById("render-status");
+        var renderCopy = document.getElementById("render-copy");
+
+        gsap.set(["#gp1", "#gp2"], { left: "1980px", opacity: 0 });
+        gsap.set(["#txt1", "#txt2"], { x: 640, opacity: 0 });
+        gsap.set("#reply-actions", { y: 8, opacity: 0 });
+        gsap.set("#typing-dots span", { opacity: 0.35 });
+
+        tl.to("#gp1", { left: "1326px", opacity: 1, duration: 0.38, ease: "power3.out" }, 0.18);
+        tl.to("#txt1", { x: -14, opacity: 1, duration: 0.38, ease: "power3.out" }, 0.18);
+        tl.to("#gp1", { left: "1340px", duration: 0.16, ease: "power2.out" }, 0.56);
+        tl.to("#txt1", { x: 0, duration: 0.16, ease: "power2.out" }, 0.56);
+
+        tl.to("#gp2", { left: "1326px", opacity: 1, duration: 0.36, ease: "power3.out" }, 0.82);
+        tl.to("#txt2", { x: -14, opacity: 1, duration: 0.36, ease: "power3.out" }, 0.82);
+        tl.to("#gp2", { left: "1340px", duration: 0.16, ease: "power2.out" }, 1.18);
+        tl.to("#txt2", { x: 0, duration: 0.16, ease: "power2.out" }, 1.18);
+
+        tl.to("#render-progress", { width: "100%", duration: 3.4, ease: "none" }, 0.82);
+        tl.to(
+          "#status-dot",
+          { scale: 1.45, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 },
+          1.1,
+        );
+        tl.to(
+          "#typing-dots span",
+          {
+            opacity: 1,
+            y: -2,
+            duration: 0.22,
+            ease: "power2.out",
+            stagger: 0.08,
+            yoyo: true,
+            repeat: 5,
+          },
+          1.2,
+        );
+        tl.to("#gp2", { top: "+=10", duration: 0.18, ease: "power2.out" }, 2.55);
+        tl.to("#txt2", { y: "+=10", duration: 0.18, ease: "power2.out" }, 2.55);
+        tl.to("#gp2", { top: "-=10", duration: 0.22, ease: "power2.out" }, 2.73);
+        tl.to("#txt2", { y: "-=10", duration: 0.22, ease: "power2.out" }, 2.73);
+        tl.to("#reply-actions", { y: 0, opacity: 1, duration: 0.24, ease: "power2.out" }, 2.72);
+        tl.to(
+          "#status-dot",
+          {
+            backgroundColor: "#4ade80",
+            boxShadow: "0 0 18px rgba(74, 222, 128, 0.8)",
+            duration: 0.15,
+          },
+          4.25,
+        );
+        tl.call(
+          function () {
+            renderStatus.textContent = "complete";
+            renderCopy.textContent = "liquid-glass-notification.mp4 is ready.";
+          },
+          null,
+          4.25,
+        );
+        tl.to(
+          "#gp1",
+          { top: "-=8", duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+          4.25,
+        );
+        tl.to(
+          "#txt1",
+          { y: "-=8", duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1 },
+          4.25,
+        );
+
+        tl.to("#gp1", { left: "1980px", opacity: 0, duration: 0.42, ease: "power2.in" }, 6.72);
+        tl.to("#txt1", { x: 640, opacity: 0, duration: 0.42, ease: "power2.in" }, 6.72);
+        tl.to("#gp2", { left: "1980px", opacity: 0, duration: 0.42, ease: "power2.in" }, 6.9);
+        tl.to("#txt2", { x: 640, opacity: 0, duration: 0.42, ease: "power2.in" }, 6.9);
+
+        window.__timelines["liquid-glass-notification"] = tl;
+      })();
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

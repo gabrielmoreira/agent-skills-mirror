@@ -23,7 +23,7 @@ Core rules, operator cheat sheet, and canonical recipes.
 
 ## Operator Cheat Sheet
 
-**Readers:** `read_storage`, `list_storage`, `read_csv` (`header=False` requires `output=` without `columns=`), `read_json`, `read_parquet`, `read_lance`, `read_hf`, `read_pandas`, `read_values`, `read_records`, `read_database`, `read_dataset`, `dc.register_dataset` / `datachain dataset register` (zero-copy Parquet/Lance/CSV/Hive registration), `dc.describe`.
+**Readers:** `read_storage`, `list_storage`, `read_csv` (`header=False` requires `output=`), `read_json`, `read_parquet`, `read_lance`, `read_hf`, `read_pandas`, `read_values`, `read_records`, `read_database` (lazy for URL `SELECT` queries: pushes `.select()` column projection and safe `.filter()` predicates into source SQL; call `.persist()` to read once), `read_dataset`, `dc.register_dataset` / `datachain dataset register` (zero-copy Parquet/Lance/CSV/Hive registration), `dc.describe`.
 
 **Query & reshape (native):**
 - `filter`, `mutate`, `select`, `select_except`, `order_by`, `distinct`, `limit`, `group_by`, `subtract`, `diff`, `file_diff`, `fillna`
@@ -61,7 +61,7 @@ for f in dc.list_storage("s3://bucket/prefix/", versions=False):
     n, total_bytes = n + 1, total_bytes + f.size
 ```
 
-Reusable listing queried natively:
+Reusable listing queried natively (`read_storage([u1, u2])` / brace patterns list prefixes concurrently; call `persist()` right after `read_storage()` before applying several different filters to one directory — a filtered first read saves only the candidates its pushed URI glob / `file.*` conditions select, so a different filter may list again):
 
 ```python
 import datachain as dc

@@ -273,7 +273,8 @@ Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens 
 PNG, a GIF or MP4 while arrows flow, and the board file; Edit details is the owner's: leave the thumbnail as it is
 unless asked.
 
-Every change to the board is kept as a version. Asked to undo or go back, to archive a board, to share it on the
+Every change to the board is kept as a version: `Artifact {action: "history", url}` lists them, here or on a site, and
+`read` with `at: <n>` gives a file as one left it. Asked to undo or go back, to archive a board, to share it on the
 local network from the command line, or to keep it in git: `reference/cli.md`.
 
 ## The references

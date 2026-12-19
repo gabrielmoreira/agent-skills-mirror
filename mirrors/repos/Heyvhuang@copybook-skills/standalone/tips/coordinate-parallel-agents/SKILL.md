@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Coordinator skill for Claude Code and Codex
 
-A job too big for one session, or several parallel agents overwriting each other on one repo: a brief with boundaries per lane.
+When a job is too big for one session, you get one tested set of changes from workers in Raycast Agents or five other tools.
 
 ## Steps
 
@@ -67,11 +67,13 @@ Stop there and show me the briefs before any lane starts.
 
 Run your agent's commands in your terminal, and install one way per agent. The Claude Code command adds the Copybook marketplace when it is missing, then installs the Coordinator plugin. If you already added the marketplace, run `claude plugin marketplace update copybook` or `codex plugin marketplace upgrade copybook` first, and skip Codex's marketplace add line.
 
-The install adds two skills that turn one session into a coordinator for Claude and Codex workers, running by default in [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) when the coordinator runs inside one of them and in [Herdr](https://herdr.dev) otherwise. The coordinator never writes code itself. It splits the work into lanes (one brief per worker and a separate branch per writer), picks a model and effort for each, checks what comes back, follows the project's gate and release process, and brings you only the decisions that are yours. For batch releases it tests the ready PRs together and pushes each batch once.
+The install adds two skills. Start in [Raycast Agents](https://www.raycast.com/blog/introducing-raycast-agents), [Amp](https://ampcode.com), [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) to use that app’s workers. In a plain shell, the coordinator uses [Herdr](https://herdr.dev). It gives each writer a separate branch and a brief, checks the combined result and follows your project’s release rules.
 
-Sign in to the worker CLIs and set up Git and the GitHub CLI. If you use the [Herdr App](https://herdr.dev), start the coordinator in a terminal there. For Codex, use `codex --no-daemon` in Herdr Core so its commands run in that terminal. Expand a worker under it to read the conversation or send a correction. The coordinator asks each worker to report back to that terminal. The coordinator also checks the saved handover in case the worker finishes without sending a message.
+Raycast Agents support is new in version 1.6 of the skill. The plugin has its own version number, so your plugin manager will show a different one.
 
-A separate desktop chat or plain shell uses a named Herdr TUI session (`herdr` 0.9.5 or later). Orca, T3 Code and Paseo can run their own workers. A Gemini reader can give feedback if you approve the provider and cost.
+In Raycast Agents, you can steer a worker while it runs. A completion alert can go missing, so the coordinator asks each worker to report back and checks the saved handover too.
+
+Sign in to the worker tools you use and set up Git and the GitHub CLI. For the Herdr CLI (`herdr`), use version 0.9.5 or later. If you use the Herdr App, start the coordinator in a Herdr Core terminal. For Codex in Herdr Core, use `codex --no-daemon` to keep its commands in that terminal. A Gemini reader can give feedback only if you approve the provider and cost.
 
 To run the lanes in Herdr wherever the coordinator runs, add `Use Herdr for the lanes.` to the prompt.
 

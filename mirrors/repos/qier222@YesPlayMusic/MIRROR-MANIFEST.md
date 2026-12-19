@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `qier222/YesPlayMusic` — 26 default patterns, 5 followed patterns, 6 file(s) materialized.
+Mirror of `qier222/YesPlayMusic` — 26 default patterns, 6 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `qier222/YesPlayMusic` — 26 default patterns, 5 followed patterns, 6
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 6 |
+| Followed pats | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `qier222/YesPlayMusic` — 26 default patterns, 5 followed patterns, 6
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `AGENTS.zh-CN.md`
+- `mygo/README.md`
 - `docs/plugins.md`
 - `docs/releasing.md`
 - `docs/plugins.zh-CN.md`
@@ -69,6 +70,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | → | [`docs/plugins.zh-CN.md`](docs/plugins.zh-CN.md) |
 | 5 | → | [`docs/releasing.md`](docs/releasing.md) |
 | 6 | → | [`docs/releasing.zh-CN.md`](docs/releasing.zh-CN.md) |
+| 7 | → | [`mygo/README.md`](mygo/README.md) |
 
 ---
 

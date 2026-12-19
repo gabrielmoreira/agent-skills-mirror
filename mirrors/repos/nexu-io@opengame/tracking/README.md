@@ -594,6 +594,26 @@ backend/data directory. Deterministic coverage lives in
   clicks in areas `hub_header`, `hub_hero`, `hub_videos`, `hub_video_detail` and
   `hub_availability` carry `hub_id`, `hub_video_id` (catalogue id), `signed_in` and, for scene filters, a
   `filter_value` slug. Video titles, creators, post links and search text are never fields.
+- Seedance 2.6 in Video Community (cloud v2). Use the existing events below within a visit.
+  Views require at least 50% visibility for one continuous second in a foreground tab.
+  - Explore card: `element_viewed` with `area=home_model_rail`, `element=seedance_2_6`.
+    The corresponding `element_clicked` uses `element=open`, `option_value=seedance_2_6`.
+    Both include the 1-based rail position.
+  - Community: `element_viewed` with `area=hub_header`, `element=seedance_2_6` counts arrivals
+    from any route. Header clicks with `option_value=seedance_2_6` distinguish a manual switch
+    (`community_tab`) from opening the campaign site (`open_detail`). A preselected tab emits no switch.
+  - Use the existing gallery events with `template_id` from the Seedance 2.6 catalog for card views,
+    details, copies and `start_use`. On `start_use`, `option_value` is `card`, `detail` or
+    `campaign_link` (a recognized remix link applied in Studio). A plain link without a remix ID
+    does not prove campaign origin. Legacy clients use `remix_source` for clicks and submit results.
+  - Validated video submissions use `element_clicked` with `area=media_generator`, `element=generate`
+    and `option_value=seedance_2_6_<origin>`. The origin is the remix source above, `template`
+    for an older draft, or `direct` for a 2.6 model without a 2.6 template. An edited template adds
+    `_edited`. One action can start multiple requests. Count distinct `entry_id` for actions
+    (or filter to `position=1`) and distinct `trace_id` for requests. Automatic resubmits add no clicks.
+    Join the server's `generation_finished` by `trace_id` for `success`, `failure` or `cancelled`.
+    Use its actual `model_id` if the user switched models after applying a template. Requests without a
+    terminal event have unknown outcomes. Never include prompt text, input URLs or error messages.
 - The template gallery shared with the website (`web/template-gallery.ts`, shown in the
   connection dialog):
   copy click and the actual copy result, preview open, use, category change and

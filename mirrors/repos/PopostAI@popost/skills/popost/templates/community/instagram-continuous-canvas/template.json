@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 2,
+  "id": "instagram-continuous-canvas",
+  "platform": "instagram",
+  "categories": [],
+  "copy": {
+    "zh": {
+      "name": "马赛克作品墙展示",
+      "summary": "以密集重复的原创作品墙为背景，每页突出一个项目或一组细节，用完整短钩子串起系列。",
+      "useWhen": "适合把多个作品放进同一视觉世界逐页展示；每页主题独立完整，不把一句大标题切成跨页画布。",
+      "instructions": "有使用权限的作品图片、各项目名称与亮点、展示顺序、完整短钩子和品牌字色",
+      "output": "一组保留本模板风格、叙事与钩子的 Instagram 图文。"
+    },
+    "en": {
+      "name": "Mosaic Portfolio Showcase",
+      "summary": "Create an Instagram showcase carousel using the mosaic portfolio showcase structure. Preserve its visual hierarchy, sequence and opening payoff.",
+      "useWhen": "Use when your content needs the mosaic portfolio showcase format.",
+      "instructions": "Provide your topic, audience, usable source material and confirmed facts.",
+      "output": "An editable Instagram carousel with this template’s sequence and visual style."
+    }
+  },
+  "previews": [
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-01-b660b240af03.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-02-690587149719.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-03-364f09b7844a.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-04-2dc8cceeda61.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-05-52d24be147da.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-06-de597f6ef8e5.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-07-e3eefe1f285e.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-08-00259be8bd9d.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-09-d6345a5ffe32.webp",
+    "https://static.popost.ai/templates/instagram-continuous-canvas/page-10-cf1018b1f783.webp"
+  ],
+  "match": {
+    "goals": [
+      "马赛克作品墙展示",
+      "Mosaic Portfolio Showcase",
+      "作品墙逐页展示",
+      "马赛克作品集",
+      "突出不同作品",
+      "mosaic portfolio showcase",
+      "featured project wall",
+      "mosaic portfolio",
+      "featured project",
+      "repeated hook"
+    ],
+    "imageCues": [
+      "密集重复的原创作品马赛克墙为背景，每页突出一个项目／一组局部，以完整短感叹钩子贯穿每页",
+      "不是将大句切成跨页长画布",
+      "每页钩子必须独立完整可读"
+    ],
+    "exclusions": [
+      "选一种风格或组个搭配",
+      "Style Choice Quiz"
+    ]
+  },
+  "animatedCover": true,
+  "coverAnimation": "https://static.popost.ai/template-covers/c476d4055fc6e15df8fec1ef6e9fa57af6dfbe346258e01490920a78d3723d37.webp"
+}

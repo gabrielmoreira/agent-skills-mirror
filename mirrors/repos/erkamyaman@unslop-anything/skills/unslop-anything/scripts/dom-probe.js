@@ -14,7 +14,7 @@
     var doc = g.document;
     var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || doc.body;
     var min = o.minTarget || 24;
-    var words = (o.vocab || []).map(function (w) { return String(w).toLowerCase(); });
+    var words = (o.vocab || []).map(function (w) { return String(w).trim().toLowerCase(); }).filter(Boolean);
     var cs = function (e) { return g.getComputedStyle(e); };
     var box = function (e) { return e.getBoundingClientRect(); };
     var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };

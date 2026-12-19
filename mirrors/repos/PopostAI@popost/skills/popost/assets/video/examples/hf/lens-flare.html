@@ -1,0 +1,258 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/lens-flare, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; its WebGPU shader (LensFlare, written at run time by the shaders library, MIT) translated to WebGL2 (tools/video/hyperframes-shaders.json) and drawn from the scene's time; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      [data-composition-id="lens-flare"] canvas[data-shader] {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+        background: #000;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A camera lens flare: a bright star burst and a faint rainbow halo that slowly shimmer on black. A WebGPU shader from the Shaders library (shaders.com, MIT).",
+ "class": "background",
+ "tags": [
+  "webgpu",
+  "webgpu-shader",
+  "background",
+  "light",
+  "flare",
+  "glow"
+ ],
+ "seconds": 2,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // A page that draws on the HyperFrames seek event gets it for every frame; what it waits for resolves before the frame is taken.
+        window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: seconds, waitUntil: function () {} } }));
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      data-composition-id="lens-flare"
+      data-start="0"
+      data-duration="2"
+      data-width="1920"
+      data-height="1080"
+     
+      data-no-timeline
+      style="position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000"
+    >
+      <canvas data-shader="LensFlare" width="1920" height="1080"></canvas>
+    </div>
+    <script type="application/json" id="popost-shader">{"vert":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nsmooth out vec2 _vs2fs_location0;\n\nvoid main() {\n    uint vertexIndex = uint(gl_VertexID);\n    fullScreenTriangle_Output _tmp_return = fullScreenTriangle_Output(vec4(vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0))[vertexIndex], 0.0, 1.0), vec2[3](vec2(0.0, 1.0), vec2(2.0, 1.0), vec2(0.0, -1.0))[vertexIndex]);\n    gl_Position = _tmp_return.pos;\n    _vs2fs_location0 = _tmp_return.uv;\n    return;\n}\n\n","frag":"#version 300 es\n\nprecision highp float;\nprecision highp int;\n\nstruct fullScreenTriangle_Output {\n    vec4 pos;\n    vec2 uv;\n};\nstruct FlareFrame {\n    float aspect;\n    vec2 lightPos;\n    vec2 flareAxis;\n    float masterFade;\n    float lightDist;\n    float lightAngle;\n};\nstruct padded {\n    float _opacity;\n    float _pad0_;\n    float _pad1_;\n    float _pad2_;\n};\nstruct struct_1_ {\n    vec2 lightPosition;\n    float intensity;\n    float ghostIntensity;\n    float ghostSpread;\n    float ghostChroma;\n    float haloIntensity;\n    float haloRadius;\n    float haloChroma;\n    float haloSoftness;\n    float starburstIntensity;\n    float starburstPoints;\n    float streakIntensity;\n    float streakLength;\n    float glareIntensity;\n    float glareSize;\n    float edgeFade;\n    float speed;\n    float _opacity;\n    float _animTime;\n};\nstruct struct_2_ {\n    float time;\n    vec2 viewportSize;\n    vec2 logicalViewportSize;\n    float aspect;\n    vec2 pointer;\n    float pointerActive;\n};\nstruct combined {\n    padded n_root;\n    struct_1_ n_fx;\n    struct_2_ _sys;\n};\nstruct final_Input {\n    vec2 uv;\n};\nlayout(std140) uniform combined_block_0Fragment { combined _group_0_binding_0_fs; };\n\nsmooth in vec2 _vs2fs_location0;\nout vec4 _fs2p_location0;\n\nfloat geom_aspectOf(vec2 viewport) {\n    return (viewport.x / max(viewport.y, 1e-6));\n}\n\nFlareFrame flareFrame(vec2 uv_1, vec2 viewport_1, float t, vec2 lightPosRaw, float intensity, float edgeFade) {\n    float _e6 = geom_aspectOf(viewport_1);\n    vec2 lightPos_3 = vec2(lightPosRaw.x, (1.0 - lightPosRaw.y));\n    vec2 flareAxis_2 = vec2((0.5 - lightPos_3.x), (0.5 - lightPos_3.y));\n    float shimmer = ((((sin((t * 3.7)) * 0.04) + (sin((t * 7.3)) * 0.03)) + (sin((t * 13.1)) * 0.02)) + 0.97);\n    float edgeDist = max((abs((lightPos_3.x - 0.5)) * 2.0), (abs((lightPos_3.y - 0.5)) * 2.0));\n    float fadeStart = (1.0 - (edgeFade * 0.5));\n    float edgeFadeV = mix(1.0, (1.0 - smoothstep(fadeStart, 1.0, edgeDist)), edgeFade);\n    float masterFade_1 = ((intensity * edgeFadeV) * shimmer);\n    vec2 toLightAR = vec2(((uv_1.x - lightPos_3.x) * _e6), (uv_1.y - lightPos_3.y));\n    float lightDist_3 = length(toLightAR);\n    float lightAngle_1 = atan(toLightAR.y, toLightAR.x);\n    return FlareFrame(_e6, lightPos_3, flareAxis_2, masterFade_1, lightDist_3, lightAngle_1);\n}\n\nfloat tone_luma601Dot(vec3 rgb) {\n    return dot(rgb, vec3(0.299, 0.587, 0.114));\n}\n\nvec4 flareComposite(vec3 flareTotal, float masterFade) {\n    vec3 finalColor = (flareTotal * masterFade);\n    float _e3 = tone_luma601Dot(finalColor);\n    float flareAlpha = clamp((_e3 * 2.0), 0.0, 1.0);\n    return vec4(finalColor, flareAlpha);\n}\n\nvec3 lightfields_chromaticRingBand(float dist, float center, float spread, float width) {\n    float w = max(width, 0.0001);\n    float r = (1.0 - smoothstep(0.0, w, abs((dist - (center + spread)))));\n    float g = (1.0 - smoothstep(0.0, w, abs((dist - center))));\n    float b = (1.0 - smoothstep(0.0, w, abs((dist - (center - spread)))));\n    return vec3(r, g, b);\n}\n\nvec3 lensFlareGhost(vec2 uv_2, float aspect, vec2 lightPos, vec2 flareAxis, float t_1, float ghostSpread, float ghostChroma, float ghostInt, vec4 disc, vec4 tint) {\n    float offset = disc.x;\n    float sz = disc.y;\n    float bright = disc.z;\n    float hollow = disc.w;\n    float r_1 = tint.x;\n    float g_1 = tint.y;\n    float b_1 = tint.z;\n    float gPhase = tint.w;\n    vec2 ghostPos = (lightPos + (flareAxis * ((offset * ghostSpread) * 2.0)));\n    vec2 toGhost = vec2(((uv_2.x - ghostPos.x) * aspect), (uv_2.y - ghostPos.y));\n    float dist_2 = length(toGhost);\n    float discShape = (1.0 - smoothstep((sz * 0.12), sz, dist_2));\n    float innerFade = (1.0 - smoothstep((sz * 0.05), (sz * 0.45), dist_2));\n    float shape = (discShape * (1.0 - (innerFade * hollow)));\n    float gShimmer = (((sin(((t_1 * 4.3) + gPhase)) * 0.08) + (sin(((t_1 * 9.1) + (gPhase * 1.7))) * 0.05)) + 0.95);\n    float ringCenter = (sz * 0.78);\n    float chromaSpread = ((sz * ghostChroma) * 0.14);\n    float ringWidth = (sz * 0.1);\n    vec3 _e72 = lightfields_chromaticRingBand(dist_2, ringCenter, chromaSpread, ringWidth);\n    float rRing = _e72.x;\n    float gRing = _e72.y;\n    float bRing = _e72.z;\n    float brightness = ((bright * ghostInt) * gShimmer);\n    return vec3((((shape * r_1) + (rRing * ghostChroma)) * brightness), (((shape * g_1) + (gRing * ghostChroma)) * brightness), (((shape * b_1) + (bRing * ghostChroma)) * brightness));\n}\n\nvec3 flareHalo(vec2 uv_3, float aspect_1, vec2 lightPos_1, float t_2, float haloInt, float haloRad, float haloChroma, float haloSoft) {\n    vec2 antiLight = vec2((1.0 - lightPos_1.x), (1.0 - lightPos_1.y));\n    vec2 toAntiLight = vec2(((uv_3.x - antiLight.x) * aspect_1), (uv_3.y - antiLight.y));\n    float antiLightDist = length(toAntiLight);\n    float haloChromaSpread = ((haloRad * haloChroma) * 0.06);\n    float haloWidth = ((haloSoft * 0.12) + 0.005);\n    vec3 _e31 = lightfields_chromaticRingBand(antiLightDist, haloRad, haloChromaSpread, haloWidth);\n    float haloAngle = atan(toAntiLight.y, toAntiLight.x);\n    float haloAngVar = ((sin(((haloAngle * 3.0) + (t_2 * 0.5))) * 0.12) + 0.88);\n    return ((_e31 * haloInt) * haloAngVar);\n}\n\nfloat lightfields_angularCosineSpikes(float angle, float halfCount, float power) {\n    return pow(abs(cos((angle * halfCount))), power);\n}\n\nvec3 lensFlareSpectral(float t_3) {\n    return vec3(((cos((6.2831855 * t_3)) * 0.5) + 0.5), ((cos((6.2831855 * (t_3 - 0.333))) * 0.5) + 0.5), ((cos((6.2831855 * (t_3 - 0.666))) * 0.5) + 0.5));\n}\n\nvec3 flareStarburst(float lightAngle, vec2 flareAxis_1, float aspect_2, float t_4, float lightDist, float starburstPts, float starburstInt) {\n    float axisAng = atan(flareAxis_1.y, (flareAxis_1.x * aspect_2));\n    float rotation = ((axisAng * 0.5) + (t_4 * 0.06));\n    float spikeAngle = (lightAngle + rotation);\n    float _e20 = lightfields_angularCosineSpikes(spikeAngle, (starburstPts / 2.0), 3.5);\n    float _e26 = lightfields_angularCosineSpikes((spikeAngle + 0.25), (starburstPts / 2.0), 7.0);\n    float secondarySpikes = (_e26 * 0.4);\n    float radialFall = (1.0 / (1.0 + ((lightDist * lightDist) * 60.0)));\n    vec3 _e40 = lensFlareSpectral(((spikeAngle / 6.2831855) + 0.5));\n    vec3 starTint = mix(vec3(1.0, 0.97, 0.92), _e40, 0.12);\n    return (starTint * (((_e20 + secondarySpikes) * radialFall) * starburstInt));\n}\n\nvec3 flareStreak(vec2 uv_4, vec2 lightPos_2, float streakLen, float streakInt) {\n    float dy = abs((uv_4.y - lightPos_2.y));\n    float dx = abs((uv_4.x - lightPos_2.x));\n    float vertFall = exp(((-800.0 * dy) * dy));\n    float lenSq = (((streakLen * streakLen) * 0.25) + 0.001);\n    float rStreak = exp((((-1.0 * dx) * dx) / (lenSq * 0.7)));\n    float gStreak = exp((((-1.0 * dx) * dx) / lenSq));\n    float bStreak = exp((((-1.0 * dx) * dx) / (lenSq * 1.4)));\n    return (vec3(((vertFall * rStreak) * 0.5), ((vertFall * gStreak) * 0.65), ((vertFall * bStreak) * 0.9)) * streakInt);\n}\n\nfloat lightfields_radialGaussianFalloff(float dist_1, float sharpness) {\n    return exp(-(((dist_1 * dist_1) * sharpness)));\n}\n\nvec3 flareGlare(float lightDist_1, float glareSz, float glareInt) {\n    float glareSharpness = (1.0 / ((glareSz * glareSz) + 0.01));\n    float _e8 = lightfields_radialGaussianFalloff(lightDist_1, glareSharpness);\n    return (vec3(1.0, 0.98, 0.95) * (_e8 * glareInt));\n}\n\nvec3 flareCore(float lightDist_2, float intensity_1) {\n    float coreSoft = exp(((-500.0 * lightDist_2) * lightDist_2));\n    float coreSharp = (1.0 - smoothstep(0.0, 0.025, lightDist_2));\n    return (vec3(1.0, 0.98, 0.96) * ((coreSoft + (coreSharp * 1.5)) * intensity_1));\n}\n\nvec3 linearToSrgb(vec3 color) {\n    vec3 a = ((pow(color, vec3(0.41666)) * 1.055) - vec3(0.055));\n    vec3 b_2 = (color * 12.92);\n    bvec3 factor = lessThanEqual(color, vec3(0.0031308));\n    return mix(a, b_2, factor);\n}\n\nvec3 tone_linear(vec3 color_1) {\n    return vec3(color_1.x, color_1.y, color_1.z);\n}\n\nvoid main() {\n    final_Input in_ = final_Input(_vs2fs_location0);\n    vec2 uv = vec2(0.0);\n    vec4 composed_1_ = vec4(0.0);\n    uv = in_.uv;\n    vec2 _e3 = uv;\n    vec2 _e7 = _group_0_binding_0_fs._sys.viewportSize;\n    float _e11 = _group_0_binding_0_fs.n_fx._animTime;\n    vec2 _e15 = _group_0_binding_0_fs.n_fx.lightPosition;\n    float _e19 = _group_0_binding_0_fs.n_fx.intensity;\n    float _e23 = _group_0_binding_0_fs.n_fx.edgeFade;\n    FlareFrame _e24 = flareFrame(_e3, _e7, _e11, _e15, _e19, _e23);\n    vec2 _e25 = uv;\n    float _e32 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e36 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e40 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e44 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e55 = lensFlareGhost(_e25, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e32, _e36, _e40, _e44, vec4(0.15, 0.2, 0.3, 0.1), vec4(1.0, 0.95, 0.9, 0.0));\n    vec2 _e56 = uv;\n    float _e63 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e67 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e71 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e75 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e86 = lensFlareGhost(_e56, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e63, _e67, _e71, _e75, vec4(0.3, 0.12, 0.25, 0.65), vec4(1.0, 0.85, 0.55, 2.17));\n    vec2 _e88 = uv;\n    float _e95 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e99 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e103 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e107 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e118 = lensFlareGhost(_e88, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e95, _e99, _e103, _e107, vec4(0.5, 0.08, 0.35, 0.15), vec4(0.62, 0.82, 1.0, 4.34));\n    vec2 _e120 = uv;\n    float _e127 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e131 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e135 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e139 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e150 = lensFlareGhost(_e120, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e127, _e131, _e135, _e139, vec4(0.72, 0.14, 0.18, 0.75), vec4(0.75, 1.0, 0.7, 6.51));\n    vec2 _e152 = uv;\n    float _e159 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e163 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e167 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e171 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e182 = lensFlareGhost(_e152, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e159, _e163, _e167, _e171, vec4(0.95, 0.06, 0.3, 0.0), vec4(1.0, 0.6, 0.85, 8.68));\n    vec2 _e184 = uv;\n    float _e191 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e195 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e199 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e203 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e214 = lensFlareGhost(_e184, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e191, _e195, _e199, _e203, vec4(1.25, 0.1, 0.15, 0.8), vec4(0.55, 0.88, 1.0, 10.85));\n    vec2 _e216 = uv;\n    float _e223 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e227 = _group_0_binding_0_fs.n_fx.ghostSpread;\n    float _e231 = _group_0_binding_0_fs.n_fx.ghostChroma;\n    float _e235 = _group_0_binding_0_fs.n_fx.ghostIntensity;\n    vec3 _e246 = lensFlareGhost(_e216, _e24.aspect, _e24.lightPos, _e24.flareAxis, _e223, _e227, _e231, _e235, vec4(1.55, 0.07, 0.2, 0.25), vec4(1.0, 0.92, 0.6, 13.02));\n    vec2 _e248 = uv;\n    float _e254 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e258 = _group_0_binding_0_fs.n_fx.haloIntensity;\n    float _e262 = _group_0_binding_0_fs.n_fx.haloRadius;\n    float _e266 = _group_0_binding_0_fs.n_fx.haloChroma;\n    float _e270 = _group_0_binding_0_fs.n_fx.haloSoftness;\n    vec3 _e271 = flareHalo(_e248, _e24.aspect, _e24.lightPos, _e254, _e258, _e262, _e266, _e270);\n    float _e279 = _group_0_binding_0_fs.n_fx._animTime;\n    float _e284 = _group_0_binding_0_fs.n_fx.starburstPoints;\n    float _e288 = _group_0_binding_0_fs.n_fx.starburstIntensity;\n    vec3 _e289 = flareStarburst(_e24.lightAngle, _e24.flareAxis, _e24.aspect, _e279, _e24.lightDist, _e284, _e288);\n    vec2 _e291 = uv;\n    float _e296 = _group_0_binding_0_fs.n_fx.streakLength;\n    float _e300 = _group_0_binding_0_fs.n_fx.streakIntensity;\n    vec3 _e301 = flareStreak(_e291, _e24.lightPos, _e296, _e300);\n    float _e307 = _group_0_binding_0_fs.n_fx.glareSize;\n    float _e311 = _group_0_binding_0_fs.n_fx.glareIntensity;\n    vec3 _e312 = flareGlare(_e24.lightDist, _e307, _e311);\n    float _e318 = _group_0_binding_0_fs.n_fx.intensity;\n    vec3 _e319 = flareCore(_e24.lightDist, _e318);\n    vec4 _e322 = flareComposite((((((((((((_e55 + _e86) + _e118) + _e150) + _e182) + _e214) + _e246) + _e271) + _e289) + _e301) + _e312) + _e319), _e24.masterFade);\n    composed_1_ = _e322;\n    vec4 _e324 = composed_1_;\n    vec3 _e326 = tone_linear(_e324.xyz);\n    vec3 _e327 = linearToSrgb(_e326);\n    float _e329 = composed_1_.w;\n    float _e332 = composed_1_.w;\n    _fs2p_location0 = vec4((_e327 * _e329), _e332);\n    return;\n}\n\n","uniforms":[{"block":"combined_block_0Fragment","bytes":"AACAPwAAAAAAAAAAAAAAAJqZmT4zMzM/AAAAP83MzD4zMzM/mpmZPs3MzD6amRk/mpkZP83MTD+amZk+AADAQJqZGT4AAAA/zcxMPgAAAD/NzEw+AAAAPwAAgD9vEgO8AAAAAAAAAAAAAPBEAACHRAAA8EQAAIdEOY7jPwAAAAAAACDBAAAgwQAAAAAAAAAA","lines":[[92,-0.00800000038,0.499999996],[96,0,1]],"viewport":[104,112]}],"textures":[]}</script>
+<script>
+  /* popost: the WebGPU shader of the original, translated to WebGL2 and drawn from the scene's time. */
+  (function () {
+    var data = JSON.parse(document.getElementById('popost-shader').textContent);
+    var canvas = document.querySelector('canvas[data-shader]');
+    var gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('This scene needs WebGL2.');
+    var program = function (frag) {
+      var p = gl.createProgram();
+      [[gl.VERTEX_SHADER, data.vert], [gl.FRAGMENT_SHADER, frag]].forEach(function (stage) {
+        var sh = gl.createShader(stage[0]);
+        gl.shaderSource(sh, stage[1]);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+        gl.attachShader(p, sh);
+      });
+      gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader: ' + gl.getProgramInfoLog(p));
+      return p;
+    };
+    var binding = 0;
+    var blocks = function (p, list) {
+      return list.map(function (u) {
+        var raw = atob(u.bytes), index = gl.getUniformBlockIndex(p, u.block);
+        var size = Math.max(raw.length, gl.getActiveUniformBlockParameter(p, index, gl.UNIFORM_BLOCK_DATA_SIZE));
+        var bytes = new Uint8Array((size + 15) & ~15);
+        for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var b = { at: binding++, buffer: gl.createBuffer(), bytes: bytes, floats: new Float32Array(bytes.buffer), u: u };
+        gl.uniformBlockBinding(p, index, b.at);
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferData(gl.UNIFORM_BUFFER, bytes, gl.DYNAMIC_DRAW);
+        return b;
+      });
+    };
+    var bind = function (list) { list.forEach(function (b) { gl.bindBufferBase(gl.UNIFORM_BUFFER, b.at, b.buffer); }); };
+    var textures = data.textures.map(function (t) {
+      if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('This scene needs float textures (EXT_color_buffer_float).');
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, t.size[0], t.size[1]);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); });
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
+      var fb = gl.createFramebuffer();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+      var p = program(t.frag), own = blocks(p, t.uniforms);
+      gl.viewport(0, 0, t.size[0], t.size[1]);
+      gl.useProgram(p);
+      bind(own);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return { sampler: t.sampler, texture: tex };
+    });
+    var main = program(data.frag), uniforms = blocks(main, data.uniforms);
+    // Drawn at the size it is shown: the composition's size scaled as the scene's canvas fits it (as the shim does).
+    var fit = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+    var params = document.getElementById('popost-params'), cover = params && (JSON.parse(params.textContent).values || {}).fit === 'cover';
+    var k = Math.min(1, (cover ? Math.max : Math.min)(Number(fit[1]) / canvas.width, Number(fit[2]) / canvas.height));
+    canvas.width = Math.max(1, Math.round(canvas.width * k));
+    canvas.height = Math.max(1, Math.round(canvas.height * k));
+    uniforms.forEach(function (b) { (b.u.viewport || []).forEach(function (o) { b.floats[o / 4] = canvas.width; b.floats[o / 4 + 1] = canvas.height; }); });
+    var draw = function (seconds) {
+      uniforms.forEach(function (b) {
+        (b.u.lines || []).forEach(function (l) { b.floats[l[0] / 4] = l[1] + l[2] * seconds; });
+        (b.u.sines || []).forEach(function (w) { b.floats[w[0] / 4] = w[1] + w[2] * Math.sin(w[3] * seconds + w[4]); });
+        gl.bindBuffer(gl.UNIFORM_BUFFER, b.buffer);
+        gl.bufferSubData(gl.UNIFORM_BUFFER, 0, b.bytes);
+      });
+      gl.useProgram(main);
+      bind(uniforms);
+      textures.forEach(function (t, i) {
+        gl.activeTexture(gl.TEXTURE0 + i);
+        gl.bindTexture(gl.TEXTURE_2D, t.texture);
+        gl.uniform1i(gl.getUniformLocation(main, t.sampler), i);
+      });
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    window.addEventListener('hf-seek', function (e) { draw(e.detail.time); });
+    draw(0);
+  })();
+</script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

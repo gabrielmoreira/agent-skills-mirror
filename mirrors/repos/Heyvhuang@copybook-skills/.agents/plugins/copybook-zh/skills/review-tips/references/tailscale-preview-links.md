@@ -47,7 +47,7 @@ This check is Copybook's, not part of the tip, and runs on the user's machine on
 
 ## Background
 
-1. Install Tailscale on your computer and your phone, same account (free).
+1. Install Tailscale on your computer and your phone, same account (free). `tailscale serve` requires HTTPS certificates for your tailnet and asks you to turn them on if they’re off.
 2. Open your project in Claude Code or Codex.
 3. Ask it to run the project and send you a preview link.
 4. Add this and the link opens right on your phone. Save it to AGENTS.md or CLAUDE.md and it works every time.

@@ -2,17 +2,19 @@
 name: a-stock-data
 description: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度、全市场实时快照、同花顺K线含北交所)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额/ETF申赎清单)、新闻(财联社/东财/华尔街见闻/新闻联播)、财务三表/F10/估值历史/ST名单/停复牌、公告(巨潮)、打板(涨停池/连板/炸板率/监控池/异动)、ETF期权、舆情互动(互动易/上证e互动/热榜)、筹码分布、复权因子、申万行业变迁、宏观与利率(社融/PMI/中债收益率曲线/回购定盘利率/LPR/全球宏观日历/CPI·PPI·GDP·M2等统计局数据/人民币中间价/Shibor)、指数成分/权重/估值/官方日线/交易日历、期货与大宗商品(五家期货交易所日行情/商品与股指期权/持仓排名/期货日K含大商所/实时期货/A50/上海金)、事件驱动(业绩预告/机构调研/增减持/回购/股权质押/新股申购)、可转债、公募基金(净值/重仓股/排行)等真实数据。十六层·106端点(含12备胎)·37个来源·内嵌全部可运行代码，自包含零外部文件；优先用腾讯/交易所官方等不封IP源，东财接口已内置限流防封，主源被封可查「备用源速查」降级。仅在需要调用数据接口取数时使用：A股概念解释、投资观点讨论、策略问答等无需取数的话题不要加载本skill。
 origin: custom
-version: 3.11.1
+version: 3.11.2
 ---
 
 > 📦 项目主页：https://github.com/simonlin1212/a-stock-data — 更新、反馈、支持作者
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# A股全栈数据工具包 V3.11.1
+# A股全栈数据工具包 V3.11.2
 
 十六层数据架构，106 个能力端点（94 主端点 + 12 备胎）、37 个来源。V3.11 新增的 19 个入口于 2026-12-14 实测，V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
 
+> **V3.11.2（2026-12-18）：** 修 §1.6 `apply_adjust()` 遇到 `20220112` 这种 8 位日期会套上未来的复权因子；日期只认 `YYYY-MM-DD` 开头或 8 位 `YYYYMMDD`，其他写法报错并写明是 K 线还是因子、第几行。
+>
 > **V3.11.1（2026-12-14）：** 修 §1.2 `tencent_kline()` 后复权**最近一个交易日**的价格出错：腾讯旧接口会把缓存的历史和当天实时价拼在一起，
 > 宁德时代 12-14 后复权收盘应为 414.04、旧接口给 207.84，算收益率等于凭空跌一半。日 / 周 / 月线改走腾讯新接口，并多返回 `amount`（成交额）和 `turnover_rate_pct`（换手率）。
 >
@@ -1992,7 +1994,30 @@ def apply_adjust(bars, factors: list, kind: str = "qfq",
     输出保留 4 位小数，另记 adj_split/adj_dividend；基金 qfq 舍入后非正价抛错，长区间改用 hfq。
 
     因子表是「生效日 → 因子」的阶梯，每根 K 线取**不晚于它**的最近一个因子。
+    K 线和因子日期支持 YYYY-MM-DD 开头（后面可带时分）或 8 位 YYYYMMDD，统一按交易日比较；
+    其他写法、无效日期或缺 date 键时报 ValueError，写明是 K 线还是因子、第几行（按位置从 0 数）。
     """
+    import re
+    from datetime import date
+
+    def trading_day(value, where):
+        # 直接比较字符串会让 20220112 排在 2022-01-14 之后，错用未来因子。
+        # 只认两种写法，且只把 10 位日期交给 fromisoformat：Python 3.11 起它还收
+        # 20220112xx、2024W271 这类写法（3.9 不收），同一份数据换版本结果会不一样。
+        text = str(value).strip()
+        if re.fullmatch(r"[0-9]{8}", text):
+            text = f"{text[:4]}-{text[4:6]}-{text[6:]}"
+        elif re.match(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text):
+            text = text[:10]          # 后面带什么时分写法都照旧认
+        else:
+            text = None
+        if text is not None:
+            try:
+                return date.fromisoformat(text).isoformat()
+            except ValueError:
+                pass
+        raise ValueError(f"{where}的日期无效：{value!r}；只支持 YYYY-MM-DD 开头或 8 位 YYYYMMDD")
+
     if kind not in ("qfq", "hfq"):
         raise ValueError(f"kind 只能是 'qfq' 或 'hfq'，收到 {kind!r}")
     # 🔴 因子为空时绝不能「原样返回」—— 那会把不复权价当成复权价交出去，
@@ -2018,18 +2043,24 @@ def apply_adjust(bars, factors: list, kind: str = "qfq",
         if date_col is None:
             raise ValueError(f"DataFrame 需含 date 或 datetime 列，实际列={list(bars.columns)}")
         rows = bars.to_dict("records")
-        for r in rows:
-            r["date"] = str(r[date_col])[:10]
     else:
+        date_col = "date"
         rows = [dict(b) for b in bars]
-        for r in rows:
-            if "date" not in r:
-                raise ValueError(f"每根 K 线需含 'date' 键，实际键={sorted(r)}")
-            r["date"] = str(r["date"])[:10]
+    for n, r in enumerate(rows):
+        if date_col not in r:
+            raise ValueError(f"K 线第 {n} 行缺 'date' 键，实际键={sorted(r)}")
+        r["date"] = trading_day(r[date_col], f"K 线第 {n} 行")
 
-    fac = sorted(factors, key=lambda x: x["date"])
+    fac = []
+    for n, f in enumerate(factors):
+        if "date" not in f:
+            raise ValueError(f"复权因子第 {n} 条缺 'date' 键，实际键={sorted(f)}")
+        fac.append(dict(f, date=trading_day(f["date"], f"复权因子第 {n} 条")))
+    fac.sort(key=lambda f: f["date"])
+    order = sorted(range(len(rows)), key=lambda n: rows[n]["date"])
     out, i, cur = [], 0, None
-    for bar in sorted(rows, key=lambda b: b["date"]):
+    for n in order:
+        bar = rows[n]
         while i < len(fac) and fac[i]["date"] <= bar["date"]:
             cur = fac[i] if fund_mode else fac[i]["factor"]
             i += 1
@@ -2068,7 +2099,6 @@ def apply_adjust(bars, factors: list, kind: str = "qfq",
         if getattr(bars, "index", None) is not None and not isinstance(
             bars.index, pd.RangeIndex
         ):
-            order = sorted(range(len(bars)), key=lambda n: str(bars.iloc[n][date_col])[:10])
             res.index = bars.index[order]
             res.index.name = bars.index.name
         return res

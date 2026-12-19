@@ -1,0 +1,113 @@
+# Per-service CI/CD (§13.8). Copy to .github/workflows/ci-cd.yml in the service repo.
+# Pipeline: build → unit + Testcontainers integration + contract tests → publish →
+# image scan → push immutable tag → deploy (GitOps values bump or kubectl/helm upgrade)
+# → migration job → rollout gate. Promote environments by re-tagging the same image.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  IMAGE_NAME: ghcr.io/example/service-a   # override per service
+  DOTNET_VERSION: "10.0.x"                # keep aligned with TargetFramework (§8)
+
+jobs:
+  build-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test (unit + Testcontainers integration)
+        run: dotnet test --no-build -c Release --verbosity normal
+        # Integration tests spin up PostgreSQL (+ broker) via Testcontainers (§8) — Docker is available on ubuntu-latest.
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    name: Build and push image
+    needs: build-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute immutable tag (semver from csproj + SHA)
+        id: tag
+        run: |
+          VERSION=$(grep -oP '(?<=<Version>).*?(?=</Version>)' src/*Api.API/*.csproj | head -1)
+          SHA=$(echo ${{ github.sha }} | cut -c1-12)
+          echo "tag=v${VERSION}-${SHA}" >> $GITHUB_OUTPUT
+
+      - name: Build image
+        run: |
+          docker build \
+            --file src/*Api.API/Dockerfile \
+            --tag ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }} \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            --label "org.opencontainers.image.version=${{ steps.tag.outputs.tag }}" \
+            .
+
+      - name: Scan image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }}
+          format: table
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+
+      - name: Log in to registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Push image
+        run: docker push ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }}
+
+  deploy-dev:
+    name: Deploy to dev
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Deploy via Helm (GitOps alternative: bump values in infra repo and let Argo CD sync)
+        run: |
+          helm upgrade --install service-a ./infra/k8s/service-a \
+            --namespace services \
+            --set image.repository=${{ env.IMAGE_NAME }} \
+            --set image.tag=${{ needs.publish.outputs.image_tag }} \
+            --values ./infra/environments/dev.yaml
+          # Migration job (§13.4): run EF migrations as a K8s Job before/with rollout.
+          kubectl -n services run service-a-migrate --rm -i --restart=Never \
+            --image=${{ env.IMAGE_NAME }}:${{ needs.publish.outputs.image_tag }} \
+            -- dotnet ef database update --project src/*Api.Persistence --startup-project src/*Api.API
+          kubectl -n services rollout status deployment/service-a --timeout=300s

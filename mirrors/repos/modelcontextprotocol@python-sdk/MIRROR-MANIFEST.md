@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `modelcontextprotocol/python-sdk` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
+Mirror of `modelcontextprotocol/python-sdk` — 26 default patterns, 0 followed patterns, 31 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `modelcontextprotocol/python-sdk` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 5 |
+| Files         | 31 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,8 +62,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.claude/skills/test-quality/SKILL.md`](.claude/skills/test-quality/SKILL.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`docs/advanced/extensions.md`](docs/advanced/extensions.md) |
-| 5 | ✓ | [`docs/advanced/skills.md`](docs/advanced/skills.md) |
+| 4 | ✓ | [`docs_src/skills/skills/refunds/SKILL.md`](docs_src/skills/skills/refunds/SKILL.md) |
+| 5 | ✓ | [`docs_src/skills/staff-skills/discounts/SKILL.md`](docs_src/skills/staff-skills/discounts/SKILL.md) |
+| 6 | ✓ | [`docs/advanced/low-level-server.md`](docs/advanced/low-level-server.md) |
+| 7 | ✓ | [`docs/advanced/skills.md`](docs/advanced/skills.md) |
+| 8 | ✓ | [`i18n/de/pages/advanced/low-level-server.md`](i18n/de/pages/advanced/low-level-server.md) |
+| 9 | ✓ | [`i18n/de/pages/advanced/skills.md`](i18n/de/pages/advanced/skills.md) |
+| 10 | ✓ | [`i18n/es/pages/advanced/low-level-server.md`](i18n/es/pages/advanced/low-level-server.md) |
+| 11 | ✓ | [`i18n/es/pages/advanced/skills.md`](i18n/es/pages/advanced/skills.md) |
+| 12 | ✓ | [`i18n/fr/pages/advanced/low-level-server.md`](i18n/fr/pages/advanced/low-level-server.md) |
+| 13 | ✓ | [`i18n/fr/pages/advanced/skills.md`](i18n/fr/pages/advanced/skills.md) |
+| 14 | ✓ | [`i18n/hi/pages/advanced/low-level-server.md`](i18n/hi/pages/advanced/low-level-server.md) |
+| 15 | ✓ | [`i18n/hi/pages/advanced/skills.md`](i18n/hi/pages/advanced/skills.md) |
+| 16 | ✓ | [`i18n/ja/pages/advanced/low-level-server.md`](i18n/ja/pages/advanced/low-level-server.md) |
+| 17 | ✓ | [`i18n/ja/pages/advanced/skills.md`](i18n/ja/pages/advanced/skills.md) |
+| 18 | ✓ | [`i18n/ko/pages/advanced/low-level-server.md`](i18n/ko/pages/advanced/low-level-server.md) |
+| 19 | ✓ | [`i18n/ko/pages/advanced/skills.md`](i18n/ko/pages/advanced/skills.md) |
+| 20 | ✓ | [`i18n/pt/pages/advanced/low-level-server.md`](i18n/pt/pages/advanced/low-level-server.md) |
+| 21 | ✓ | [`i18n/pt/pages/advanced/skills.md`](i18n/pt/pages/advanced/skills.md) |
+| 22 | ✓ | [`i18n/ru/pages/advanced/low-level-server.md`](i18n/ru/pages/advanced/low-level-server.md) |
+| 23 | ✓ | [`i18n/ru/pages/advanced/skills.md`](i18n/ru/pages/advanced/skills.md) |
+| 24 | ✓ | [`i18n/tr/pages/advanced/low-level-server.md`](i18n/tr/pages/advanced/low-level-server.md) |
+| 25 | ✓ | [`i18n/tr/pages/advanced/skills.md`](i18n/tr/pages/advanced/skills.md) |
+| 26 | ✓ | [`i18n/uk/pages/advanced/low-level-server.md`](i18n/uk/pages/advanced/low-level-server.md) |
+| 27 | ✓ | [`i18n/uk/pages/advanced/skills.md`](i18n/uk/pages/advanced/skills.md) |
+| 28 | ✓ | [`i18n/zh-hant/pages/advanced/low-level-server.md`](i18n/zh-hant/pages/advanced/low-level-server.md) |
+| 29 | ✓ | [`i18n/zh-hant/pages/advanced/skills.md`](i18n/zh-hant/pages/advanced/skills.md) |
+| 30 | ✓ | [`i18n/zh/pages/advanced/low-level-server.md`](i18n/zh/pages/advanced/low-level-server.md) |
+| 31 | ✓ | [`i18n/zh/pages/advanced/skills.md`](i18n/zh/pages/advanced/skills.md) |
 
 ---
 

@@ -1,0 +1,424 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/tabs-slide-indicator, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Tabs Slide Indicator - Demo</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      #demo {
+        width: 1920px;
+        height: 1080px;
+        display: grid;
+        place-items: center;
+        background: #f7f7f8;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .demo-frame {
+        display: grid;
+        place-items: center;
+        min-width: 760px;
+        min-height: 480px;
+        padding: 56px;
+        /* ponytail: scale wrapper only — GSAP targets .indicator inside, not this element */
+        transform: scale(3.5);
+      }
+      .hf-transition-tabs-slide-indicator {
+        --hf-tab-x: 0px;
+        --hf-tab-offset: var(--hf-tab-x);
+        position: relative;
+        display: inline-grid;
+        grid-template-columns: repeat(3, 86px);
+        padding: 4px;
+        border: 1px solid #e4e4e7;
+        border-radius: 999px;
+        background: #f4f4f5;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .hf-transition-tabs-slide-indicator .indicator {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 86px;
+        height: 36px;
+        border-radius: 999px;
+        background: #18181b;
+        transform: translateX(var(--hf-tab-offset));
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      }
+      .hf-transition-tabs-slide-indicator button {
+        --hf-tab-highlight-start: clamp(
+          0px,
+          calc(var(--hf-tab-offset) - var(--hf-tab-index) * 86px),
+          86px
+        );
+        --hf-tab-highlight-end: clamp(
+          0px,
+          calc(var(--hf-tab-offset) + 86px - var(--hf-tab-index) * 86px),
+          86px
+        );
+        position: relative;
+        z-index: 1;
+        height: 36px;
+        border: 0;
+        background-color: transparent;
+        background-image: linear-gradient(
+          to right,
+          #6f6f78 0 var(--hf-tab-highlight-start),
+          #fff var(--hf-tab-highlight-start) var(--hf-tab-highlight-end),
+          #6f6f78 var(--hf-tab-highlight-end) 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 600;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A pill indicator transition that slides between active tabs",
+ "class": "transition",
+ "tags": [
+  "transition-primitive",
+  "transitions-dev-port",
+  "tabs",
+  "indicator"
+ ],
+ "seconds": 0.92,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "ink",
+   "options": [
+    "ink",
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Fill of the sliding pill. ink is literal; the rest ride the composition theme tokens."
+  },
+  {
+   "name": "width",
+   "type": "choice",
+   "default": "standard",
+   "options": [
+    "compact",
+    "standard",
+    "wide"
+   ],
+   "what": "Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab."
+  },
+  {
+   "name": "shape",
+   "type": "choice",
+   "default": "pill",
+   "options": [
+    "pill",
+    "rounded",
+    "square"
+   ],
+   "what": "Corner radius of the track and the pill."
+  },
+  {
+   "name": "labels",
+   "type": "text",
+   "default": "Plan,Debug,Ask",
+   "maxLength": 200,
+   "what": "The tab names, separated by commas. Two or more names rebuild the row."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"accent":"ink","width":"standard","shape":"pill","labels":"Plan,Debug,Ask"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0.5,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="demo"
+      data-composition-id="tabs-slide-indicator-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="5"
+    >
+      <div class="demo-frame">
+        <div
+          class="hf-transition-tabs-slide-indicator"
+          data-composition-variables='[
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Fill of the sliding pill. ink is literal; the rest ride the composition theme tokens.", "default": "ink", "options": [{ "value": "ink", "label": "Ink" }, { "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "width", "type": "enum", "role": "layout", "label": "Tab width", "description": "Width of one tab. The slide the timeline drives is scaled to match, so the pill still lands on the next tab.", "default": "standard", "options": [{ "value": "compact", "label": "Compact" }, { "value": "standard", "label": "Standard" }, { "value": "wide", "label": "Wide" }] },
+    { "id": "shape", "type": "enum", "role": "style", "label": "Shape", "description": "Corner radius of the track and the pill.", "default": "pill", "options": [{ "value": "pill", "label": "Pill" }, { "value": "rounded", "label": "Rounded" }, { "value": "square", "label": "Square" }] },
+    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "The tab names, separated by commas. Two or more names rebuild the row.", "default": "Plan,Debug,Ask" }
+  ]'
+        >
+          <span class="indicator"></span><button style="--hf-tab-index: 0">Plan</button
+          ><button style="--hf-tab-index: 1">Debug</button
+          ><button style="--hf-tab-index: 2">Ask</button>
+        </div>
+      </div>
+      <script>
+        (function () {
+          "use strict";
+
+          var vars =
+            window.__hyperframes && window.__hyperframes.getVariables
+              ? window.__hyperframes.getVariables()
+              : {};
+
+          // Unrecognised overrides return to their declared defaults.
+          // The pill is the one accent-carrying element here, so the three chromatic
+          // options ride the composition's own tokens and fall back to ink.
+          var accents = {
+            ink: "#18181b",
+            green: "var(--brand, #18181b)",
+            blue: "var(--accent, #18181b)",
+            violet: "var(--accent-2, #18181b)",
+          };
+          var widths = { compact: 72, standard: 86, wide: 104 };
+          var shapes = { pill: "999px", rounded: "12px", square: "4px" };
+
+          function pick(table, value, fallback) {
+            return Object.prototype.hasOwnProperty.call(table, value) ? value : fallback;
+          }
+
+          var accent = accents[pick(accents, vars.accent, "ink")];
+          var width = widths[pick(widths, vars.width, "standard")];
+          var radius = shapes[pick(shapes, vars.shape, "pill")];
+          var labels =
+            typeof vars.labels === "string"
+              ? vars.labels.split(",").map(function (part) {
+                  return part.trim();
+                })
+              : [];
+          labels = labels.filter(function (part) {
+            return part.length > 0;
+          });
+
+          var roots = document.querySelectorAll(".hf-transition-tabs-slide-indicator");
+          for (var i = 0; i < roots.length; i += 1) {
+            roots[i].style.setProperty("--hf-tab-fill", accent);
+            roots[i].style.setProperty("--hf-tab-width", width + "px");
+            // The timeline slides the pill by one standard tab, so scale that slide
+            // to whatever a tab is actually worth here.
+            roots[i].style.setProperty("--hf-tab-step", String(width / 86));
+            roots[i].style.setProperty("--hf-tab-radius", radius);
+            // A single tab has nowhere to slide to, so it is left as authored.
+            if (labels.length > 1) {
+              var old = roots[i].querySelectorAll("button");
+              for (var j = 0; j < old.length; j += 1) {
+                old[j].parentNode.removeChild(old[j]);
+              }
+              for (var k = 0; k < labels.length; k += 1) {
+                var button = document.createElement("button");
+                button.textContent = labels[k];
+                button.style.setProperty("--hf-tab-index", String(k));
+                roots[i].appendChild(button);
+              }
+              roots[i].style.setProperty("--hf-tab-count", String(labels.length));
+            }
+          }
+        })();
+      </script>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        const startTime = 0.5;
+        tl.fromTo(
+          ".hf-transition-tabs-slide-indicator",
+          { "--hf-tab-x": "0px" },
+          { "--hf-tab-x": "86px", duration: 0.42, ease: "power3.inOut" },
+          startTime,
+        );
+        window.__timelines = window.__timelines || {};
+        window.__timelines["tabs-slide-indicator-demo"] = tl;
+      </script>
+    </div>
+    <style>
+      .hf-transition-tabs-slide-indicator {
+        --hf-tab-x: 0px;
+        --hf-tab-offset: calc(var(--hf-tab-x) * var(--hf-tab-step, 1));
+        position: relative;
+        display: inline-grid;
+        grid-template-columns: repeat(var(--hf-tab-count, 3), var(--hf-tab-width, 86px));
+        padding: 4px;
+        border: 1px solid #e4e4e7;
+        border-radius: var(--hf-tab-radius, 999px);
+        background: #f4f4f5;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      .hf-transition-tabs-slide-indicator .indicator {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: var(--hf-tab-width, 86px);
+        height: 36px;
+        border-radius: var(--hf-tab-radius, 999px);
+        background: var(--hf-tab-fill, #18181b);
+        transform: translateX(var(--hf-tab-offset));
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      }
+      .hf-transition-tabs-slide-indicator button {
+        --hf-tab-highlight-start: clamp(
+          0px,
+          calc(var(--hf-tab-offset) - var(--hf-tab-index) * var(--hf-tab-width, 86px)),
+          var(--hf-tab-width, 86px)
+        );
+        --hf-tab-highlight-end: clamp(
+          0px,
+          calc(
+            var(--hf-tab-offset) + var(--hf-tab-width, 86px) - var(--hf-tab-index) *
+              var(--hf-tab-width, 86px)
+          ),
+          var(--hf-tab-width, 86px)
+        );
+        position: relative;
+        z-index: 1;
+        height: 36px;
+        border: 0;
+        background-color: transparent;
+        background-image: linear-gradient(
+          to right,
+          #6f6f78 0 var(--hf-tab-highlight-start),
+          #fff var(--hf-tab-highlight-start) var(--hf-tab-highlight-end),
+          #6f6f78 var(--hf-tab-highlight-end) 100%
+        );
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 850;
+      }
+    </style>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

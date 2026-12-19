@@ -25,14 +25,14 @@ Use the newest version of each family the app lists. Model ids as of now: Fable 
 
 1. The preset: `100x config preset <lite|medium|standard> --global` (or `--local`).
 2. The helpers: `100x config set subagents.atOnce <n> --global` and `100x config set variants.parallel <true|false> --global`. Pro and Max are the built-in defaults for parallel versions, so write them anyway: a plan chosen later must undo an earlier one.
-3. The jobs: `100x config role <review|fallback|quick|overnight> --model <id> --option effort=<level> --global`, with the option id the app's list shows. For the builder, `100x config role builder` records it and Stage 0 compares it with the thread. For "none", `--clear`, and the judge is never cleared. A command judge follows step 6 of `100x-setup`.
+3. The jobs: `100x config role <review|fallback|quick|overnight> --model <id> --option effort=<level> --global`, with the option id the app's list shows. For the builder, `100x config role builder` records it and Stage 0 compares it with the thread. For "none", `--clear`, and the judge is never cleared.
 
 Deploys are not part of a plan standard. Putting something online is the owner's call, so `deploy.preview` and `deploy.prod` stay as they are.
 
 ## Notes the owner should hear, in one line each
 
 - Pro. A judge on Opus uses a lot of the allowance. When a window runs out mid-run, call `100x-continue` after the reset.
-- Every row. The judge is another model than the builder, from the same vendor. A judge from another vendor is stronger and needs `review.command`, which has not been proven (see the README).
+- Every row. The judge is another model than the builder, from the same vendor. A judge from another vendor is stronger when the app's own subagent tool can name one.
 - Every row. Nobody has measured the tokens of any of these. They are starting points.
 
 ## OpenAI plans

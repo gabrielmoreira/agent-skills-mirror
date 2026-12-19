@@ -16,6 +16,8 @@ To try optional tools, set the `open-artifacts.video.flags` entry in the browser
 
 ## Key features
 
+- **Title cards and maps.** Ask for a deck of timed cards, or for a map that traces a journey. A deck can reuse its type and colors across a title, a quote, a statistic and an illustrated screen. A map can turn with the route. The coastline comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) at 1:110 million. Check close views against a local map.
+- **Sound on a cut.** A muted score stays silent in a selection as well as in the full film. Where recording and microphone cleanup are enabled, new takes get a local noise reduction pass. Existing uploads stay as they are. If cleanup fails, the recording keeps its sound.
 - **Deterministic time-driven scenes**: Each scene (`modules/scene-<id>.js`) renders cleanly from time `t`, ensuring smooth interactive scrubbing in the browser and frame-accurate video export.
 - **Rough cut → live finalize workflow**: Opens immediately after the rough cut (`stage: "rough"`), so you watch the storyboard play while the agent builds out scenes, drawings, music, and polish live. Once the film is whole, the agent looks at stills of every scene and mends what they show before handing it over. If the agent stops before every scene is drawn, **Continue** asks it to go on, naming the scenes left and, for any that failed to load, what went wrong, when, and at which line of which file.
 - **Painted sets and a plan you can edit**: Each scene paints its set in layers with one key light, depth and weather, and moves things by a shared plan (`W.plan`), so later changes to a camera move or a thing's timing are small data edits.

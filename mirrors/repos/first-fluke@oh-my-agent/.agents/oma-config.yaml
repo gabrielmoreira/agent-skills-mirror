@@ -265,20 +265,22 @@ agents:
 # start or configure: the first session brings the server up, later ones reuse
 # it, and one with no sessions left for 10 minutes is shut down again.
 #
-# If the shared server cannot be reached for any reason, the proxy falls back to
-# a session-local stdio serena — the worst case is the old behaviour, never a
-# session without code intelligence.
+# There is no stdio fallback. If the shared server dies mid-session, the proxy
+# starts a replacement and re-initialises the session by itself; if it cannot be
+# started at all, the code-search guard stops blocking native search until it is
+# back.
 #
 # `mode: stdio` opts out entirely, giving every session its own serena process.
 #
 # `auto_update` is opt-out (default true): `oma update` runs
-# `uv tool upgrade serena-agent --prerelease=allow` after vendor reconcile
+# `uv tool upgrade serena-agent` after vendor reconcile
 # unless set to false. Failures (uv missing, network) are warned-only — the
 # previously installed serena keeps working.
 #
 # serena:
 #   mode: stdio                     # opt out of the shared server
 #   auto_update: false              # skip serena-agent upgrade on `oma update`
+#   trust_all_projects: false       # keep trusted_project_path_patterns unmanaged
 #
 # Answer-size default lives in ~/.serena/serena_config.yml (not here):
 #   default_max_tool_answer_chars: 150000

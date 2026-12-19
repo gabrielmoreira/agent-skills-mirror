@@ -1,0 +1,4 @@
+interface:
+  display_name: "popost skill"
+  short_description: "视频同款复刻、图文创作与复刻、画布和 Studio 持续编辑，以及社媒灵感收藏。"
+  default_prompt: "用 $popost 复刻视频或图文，保留参考的风格、结构和钩子，我的内容是：XX；也可以创作图文或收藏灵感链接。"

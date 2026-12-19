@@ -1,0 +1,1198 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/carousel-orbit-1, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; picture variables (24) replaced by picture slots with a drawn stand-in; the root composition given the size of its data-width and data-height, as the HyperFrames runtime gives it; window.__timelines made before its scripts run, as the HyperFrames runtime does; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html
+  lang="en"
+  data-composition-variables='[{"id":"image1","type":"image","role":"content","label":"Card image 1","description":"Image on card 1 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image2","type":"image","role":"content","label":"Card image 2","description":"Image on card 2 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image3","type":"image","role":"content","label":"Card image 3","description":"Image on card 3 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image4","type":"image","role":"content","label":"Card image 4","description":"Image on card 4 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image5","type":"image","role":"content","label":"Card image 5","description":"Image on card 5 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image6","type":"image","role":"content","label":"Card image 6","description":"Image on card 6 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image7","type":"image","role":"content","label":"Card image 7","description":"Image on card 7 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image8","type":"image","role":"content","label":"Card image 8","description":"Image on card 8 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image9","type":"image","role":"content","label":"Card image 9","description":"Image on card 9 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image10","type":"image","role":"content","label":"Card image 10","description":"Image on card 10 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image11","type":"image","role":"content","label":"Card image 11","description":"Image on card 11 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image12","type":"image","role":"content","label":"Card image 12","description":"Image on card 12 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image13","type":"image","role":"content","label":"Card image 13","description":"Image on card 13 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image14","type":"image","role":"content","label":"Card image 14","description":"Image on card 14 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image15","type":"image","role":"content","label":"Card image 15","description":"Image on card 15 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image16","type":"image","role":"content","label":"Card image 16","description":"Image on card 16 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image17","type":"image","role":"content","label":"Card image 17","description":"Image on card 17 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image18","type":"image","role":"content","label":"Card image 18","description":"Image on card 18 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image19","type":"image","role":"content","label":"Card image 19","description":"Image on card 19 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image20","type":"image","role":"content","label":"Card image 20","description":"Image on card 20 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image21","type":"image","role":"content","label":"Card image 21","description":"Image on card 21 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image22","type":"image","role":"content","label":"Card image 22","description":"Image on card 22 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image23","type":"image","role":"content","label":"Card image 23","description":"Image on card 23 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"image24","type":"image","role":"content","label":"Card image 24","description":"Image on card 24 of 24. Any aspect; it is fitted into the card box.","portrays":["subject_image"],"default":""},{"id":"speed","type":"number","role":"style","label":"Speed","description":"Time scale of the carousel motion. 1 = the designed pace.","default":1,"min":0.25,"max":3,"step":0.05},{"id":"background","type":"color","role":"style","label":"Background","description":"Composition ground.","default":"#EDEDEF"}]'
+>
+  <head>
+<script>window.__timelines = window.__timelines || {};</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Image Carousel · Orbit 1</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #ededef;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--background, #ededef);
+      }
+      .scaler {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3840px;
+        height: 2160px;
+        transform-origin: 0 0;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+      }
+      .stage.is-3d {
+        transform-style: preserve-3d;
+      }
+      .card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: transform;
+        backface-visibility: visible;
+      }
+      .card-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--card-radius);
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        background: #fff;
+      }
+      .card-inner img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .textline {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Inter", system-ui, sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .textline.above.cards-over-right {
+        clip-path: inset(0 50% 0 0);
+      }
+      .textline.above.cards-over-left {
+        clip-path: inset(0 0 0 50%);
+      }
+      .textdrift {
+        display: flex;
+        align-items: center;
+        will-change: transform;
+      }
+      .word {
+        display: inline-block;
+        overflow: hidden;
+        padding: 0.06em 0;
+      }
+      .word + .word {
+        margin-left: 0.26em;
+      }
+      .word > span {
+        display: inline-block;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Image cards on a spinning 3D Fibonacci sphere, billboarded to the camera, sized by camera distance (Orbit style 1); 24 image slots.",
+ "class": "3d",
+ "tags": [
+  "carousel",
+  "gallery",
+  "images",
+  "showcase",
+  "orbit",
+  "3d"
+ ],
+ "placeholders": "24 picture variables as picture slots (image1, image2, image3 ...) with a drawn stand-in",
+ "seconds": 6,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "speed",
+   "type": "number",
+   "default": 1,
+   "min": 0.25,
+   "max": 3,
+   "what": "Time scale of the carousel motion. 1 = the designed pace."
+  },
+  {
+   "name": "background",
+   "type": "colour",
+   "default": "#EDEDEF",
+   "what": "Composition ground."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"image1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E","image2":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E","image3":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22500%22%20viewBox%3D%220%200%20640%20500%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22500%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22250%22%20r%3D%22146%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2219%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22306%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22167%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EC%3C%2Ftext%3E%3C%2Fsvg%3E","image4":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E","image5":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EE%3C%2Ftext%3E%3C%2Fsvg%3E","image6":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22495%22%20viewBox%3D%220%200%20640%20495%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22495%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22495%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22247.5%22%20r%3D%22144%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2219%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22302.5%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22165%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EF%3C%2Ftext%3E%3C%2Fsvg%3E","image7":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E","image8":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EH%3C%2Ftext%3E%3C%2Fsvg%3E","image9":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EI%3C%2Ftext%3E%3C%2Fsvg%3E","image10":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EJ%3C%2Ftext%3E%3C%2Fsvg%3E","image11":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EK%3C%2Ftext%3E%3C%2Fsvg%3E","image12":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EL%3C%2Ftext%3E%3C%2Fsvg%3E","image13":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E","image14":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E","image15":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EO%3C%2Ftext%3E%3C%2Fsvg%3E","image16":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EP%3C%2Ftext%3E%3C%2Fsvg%3E","image17":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EQ%3C%2Ftext%3E%3C%2Fsvg%3E","image18":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ER%3C%2Ftext%3E%3C%2Fsvg%3E","image19":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E","image20":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E","image21":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EU%3C%2Ftext%3E%3C%2Fsvg%3E","image22":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EV%3C%2Ftext%3E%3C%2Fsvg%3E","image23":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EW%3C%2Ftext%3E%3C%2Fsvg%3E","image24":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EX%3C%2Ftext%3E%3C%2Fsvg%3E","speed":1,"background":"#EDEDEF"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      var de = document.documentElement, declared = [];
+      try { declared = JSON.parse(de.getAttribute('data-composition-variables') || '[]'); } catch (e) {}
+      declared.forEach(function (d) {
+        var n = cssName(d.id), given = Object.prototype.hasOwnProperty.call(values, d.id), v = given ? vars[d.id] : d.default;
+        if (!((typeof v === 'string' && v !== '') || typeof v === 'number')) return;
+        if (!given && (de.style.getPropertyValue(n) || getComputedStyle(de).getPropertyValue(n)).trim()) return;
+        de.style.setProperty(n, String(v));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        var held = document.querySelectorAll('#popost-slots img[data-slot]');
+        for (var j = 0; j < held.length; j++) {
+          var first = vars[held[j].getAttribute('data-slot')], now = held[j].getAttribute('src');
+          if (!first || now === first) continue;
+          var shown = document.querySelectorAll('img');
+          for (var q = 0; q < shown.length; q++) if (shown[q] !== held[j] && shown[q].getAttribute('src') === first) shown[q].setAttribute('src', now);
+        }
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-slots" hidden><img data-slot="image1" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image2" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EB%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image3" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22500%22%20viewBox%3D%220%200%20640%20500%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22500%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22250%22%20r%3D%22146%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2219%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22306%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22167%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EC%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image4" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image5" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EE%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image6" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22495%22%20viewBox%3D%220%200%20640%20495%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22495%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22495%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22247.5%22%20r%3D%22144%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2219%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22302.5%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22165%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EF%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image7" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image8" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EH%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image9" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EI%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image10" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EJ%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image11" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EK%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image12" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EL%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image13" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image14" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EN%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image15" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EO%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image16" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EP%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image17" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EQ%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image18" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ER%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image19" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233d5a80%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2398c1d9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image20" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%239c4f2e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2b880%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3ET%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image21" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f6b4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a8d8b9%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EU%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image22" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3f86%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9b6e4%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EV%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image23" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238a2f4f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f0a6bf%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EW%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""><img data-slot="image24" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22640%22%20height%3D%22640%22%20viewBox%3D%220%200%20640%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236b6224%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6dc8c%22%2F%3E%3C%2FlinearGradient%3E%3Cpattern%20id%3D%22s%22%20width%3D%2296%22%20height%3D%2296%22%20patternUnits%3D%22userSpaceOnUse%22%20patternTransform%3D%22rotate%2845%29%22%3E%3Crect%20width%3D%2248%22%20height%3D%2296%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.14%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20width%3D%22640%22%20height%3D%22640%22%20fill%3D%22url%28%23s%29%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22187%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%2225%22%2F%3E%3Ctext%20x%3D%22320%22%20y%3D%22391%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22213%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EX%3C%2Ftext%3E%3C%2Fsvg%3E" alt=""></div>
+<div id="popost-stage">
+    <div
+      data-hf-id="hf-0m1b"
+      id="root"
+      data-composition-id="carousel-orbit-1"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="6"
+      data-fps="30"
+      data-layout-allow-overflow=""
+     style="width: 1920px; height: 1080px;">
+      <div id="carousel-orbit-1-partA" class="clip" data-start="0" data-duration="6">
+        <div data-hf-id="hf-elyu" id="carousel-orbit-1-scaler" class="scaler">
+          <div data-hf-id="hf-mi5e" id="carousel-orbit-1-stage" class="stage"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function (global) {
+        "use strict";
+
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t);
+
+        const aeLinear = (v, a, b, c, d) => (a === b ? c : lerp(c, d, clamp01((v - a) / (b - a))));
+
+        const aeEase = (v, a, b, c, d) => {
+          const t = clamp01((v - a) / (b - a));
+          const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          return lerp(c, d, e);
+        };
+        const wrap01 = (x) => {
+          let p = x % 1;
+          if (p < 0) p += 1;
+          return p;
+        };
+        const DEG = 180 / Math.PI;
+
+        function buildPath(vertices, closed, samplesPerSeg, center) {
+          samplesPerSeg = samplesPerSeg || 64;
+          const n = vertices.length;
+          const segCount = closed ? n : n - 1;
+          const pts = [];
+          for (let s = 0; s < segCount; s++) {
+            const a = vertices[s],
+              b = vertices[(s + 1) % n];
+            const p0 = a.p,
+              p1 = [a.p[0] + a.out[0], a.p[1] + a.out[1]];
+            const p2 = [b.p[0] + b.in[0], b.p[1] + b.in[1]],
+              p3 = b.p;
+            const last = s === segCount - 1 ? samplesPerSeg : samplesPerSeg - 1;
+            for (let k = 0; k <= last; k++) {
+              const t = k / samplesPerSeg,
+                mt = 1 - t;
+              const x =
+                mt * mt * mt * p0[0] +
+                3 * mt * mt * t * p1[0] +
+                3 * mt * t * t * p2[0] +
+                t * t * t * p3[0];
+              const y =
+                mt * mt * mt * p0[1] +
+                3 * mt * mt * t * p1[1] +
+                3 * mt * t * t * p2[1] +
+                t * t * t * p3[1];
+              pts.push([x, y]);
+            }
+          }
+          if (center) {
+            let x0 = Infinity,
+              x1 = -Infinity,
+              y0 = Infinity,
+              y1 = -Infinity;
+            for (const q of pts) {
+              x0 = Math.min(x0, q[0]);
+              x1 = Math.max(x1, q[0]);
+              y0 = Math.min(y0, q[1]);
+              y1 = Math.max(y1, q[1]);
+            }
+            const sx = center[0] - (x0 + x1) / 2,
+              sy = center[1] - (y0 + y1) / 2;
+            for (const q of pts) {
+              q[0] += sx;
+              q[1] += sy;
+            }
+          }
+          const cum = [0];
+          for (let i = 1; i < pts.length; i++) {
+            const dx = pts[i][0] - pts[i - 1][0],
+              dy = pts[i][1] - pts[i - 1][1];
+            cum.push(cum[i - 1] + Math.hypot(dx, dy));
+          }
+          const total = cum[cum.length - 1];
+          function locate(pct) {
+            const target = pct * total;
+            let lo = 0,
+              hi = cum.length - 1;
+            while (hi - lo > 1) {
+              const mid = (lo + hi) >> 1;
+              if (cum[mid] <= target) lo = mid;
+              else hi = mid;
+            }
+            const segLen = cum[hi] - cum[lo] || 1;
+            return { i: lo, j: hi, f: (target - cum[lo]) / segLen };
+          }
+          return {
+            closed,
+            length: total,
+            pointOnPath(pct) {
+              pct = closed ? wrap01(pct) : clamp01(pct);
+              const { i, j, f } = locate(pct);
+              return [lerp(pts[i][0], pts[j][0], f), lerp(pts[i][1], pts[j][1], f)];
+            },
+            tangentOnPath(pct) {
+              pct = closed ? wrap01(pct) : clamp01(pct);
+              const { i, j } = locate(pct);
+              const dx = pts[j][0] - pts[i][0],
+                dy = pts[j][1] - pts[i][1];
+              const l = Math.hypot(dx, dy) || 1;
+              return [dx / l, dy / l];
+            },
+          };
+        }
+
+        function pathRig(path, ctl, comp, n, u) {
+          const spc = ctl.spacing / 100;
+          const phase = ctl.phaseOffset / 100;
+          const manual = ctl.moveCarousel / 100;
+          const dAng = (ctl.depthAngle || 0) / DEG;
+          const rotAmt = (ctl.rotationFollow || 0) / 100;
+          const cx = comp.width / 2,
+            cy = comp.height / 2;
+          const maxDist = Math.hypot(cx, cy);
+          const out = new Array(n);
+          for (let idx = 0; idx < n; idx++) {
+            const off = (idx / n) * spc + phase;
+            const pct = wrap01(u + off + manual);
+            const pos = path.pointOnPath(pct);
+
+            const dx = pos[0] - cx,
+              dy = pos[1] - cy;
+            const projected = dx * Math.sin(dAng) + dy * Math.cos(dAng);
+            const norm = (projected / maxDist + 1) / 2;
+            const depthScale = aeLinear(norm, 0, 1, ctl.scaleMin, 100);
+            const mixed = aeLinear(ctl.scaleDepth / 100, 0, 1, 100, depthScale);
+            const scale = (mixed * (ctl.globalScale / 100)) / 100;
+
+            const tang = path.tangentOnPath(pct);
+            const rotZ = Math.atan2(tang[1], tang[0]) * DEG * rotAmt;
+
+            let x = pos[0],
+              y = pos[1],
+              z = 0;
+            if (ctl.parent) {
+              const rx = (ctl.xSlider || 0) / DEG,
+                ry = (ctl.ySlider || 0) / DEG;
+              const a = ctl.parent.anchor,
+                P = ctl.parent.position;
+
+              let l = [pos[0] - a[0], pos[1] - a[1], 0];
+              l = [
+                l[0] * Math.cos(ry) + l[2] * Math.sin(ry),
+                l[1],
+                -l[0] * Math.sin(ry) + l[2] * Math.cos(ry),
+              ];
+              l = [
+                l[0],
+                l[1] * Math.cos(rx) - l[2] * Math.sin(rx),
+                l[1] * Math.sin(rx) + l[2] * Math.cos(rx),
+              ];
+              x = P[0] + l[0];
+              y = P[1] + l[1];
+              z = (P[2] || 0) + l[2];
+            }
+
+            let rotY = 0,
+              rotX = 0;
+            if (ctl.parent) {
+              const camZ = -(comp.cameraDistance || comp.cameraZoom || 5669);
+              const vx = cx - x,
+                vy = cy - y,
+                vz = camZ - z;
+              rotY = Math.atan2(vx, -vz) * DEG;
+              rotX = -Math.atan2(vy, Math.hypot(vx, vz)) * DEG;
+            }
+            if (ctl.yAngle3d) {
+              const dist = Math.abs(x - cx);
+              let r = aeEase(dist, 0, comp.width * (700 / 1920), 0, ctl.yAngle3d);
+              if (ctl.mirrorY !== false && x < cx) r = -r;
+              rotY += r;
+            }
+            out[idx] = { x, y, z, scale, rotZ, rotY, rotX, pct, depth: norm };
+          }
+          return out;
+        }
+
+        function orbitRig(ctl, comp, n, u) {
+          const r = ctl.radius;
+          const rawCnt = Math.max(1, ctl.elementCount);
+          const cnt = Math.floor(rawCnt);
+          const off = ctl.offset;
+
+          const st = ctl.spinTurns || { x: 0, y: 1, z: 0 };
+          const rx = ((ctl.rotationX || 0) + u * 360 * (st.x || 0)) / DEG;
+          const ry = ((ctl.rotationY || 0) + u * 360 * (st.y || 0)) / DEG;
+          const rz = ((ctl.rotationZ || 0) + u * 360 * (st.z || 0)) / DEG;
+          const cx = comp.width / 2,
+            cy = comp.height / 2;
+          const camZ = -(comp.cameraDistance || comp.cameraZoom || 2000);
+          const cd = Math.abs(camZ);
+          const ga = Math.PI * (3 - Math.sqrt(5));
+          const getP = (index, c) => {
+            const i = (((index - 0.5 + off) % c) + c) % c;
+            const inc = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * (i / c))));
+            const azi = ga * i;
+            return [
+              Math.sin(inc) * Math.cos(azi) * r,
+              Math.cos(inc) * r,
+              Math.sin(inc) * Math.sin(azi) * r,
+            ];
+          };
+          const out = new Array(n);
+          for (let k = 0; k < n; k++) {
+            const index = k + 1;
+            const a = getP(index, cnt),
+              b = getP(index, cnt + 1),
+              f = rawCnt % 1;
+            let p = [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)];
+
+            p = [
+              p[0],
+              p[1] * Math.cos(rx) - p[2] * Math.sin(rx),
+              p[1] * Math.sin(rx) + p[2] * Math.cos(rx),
+            ];
+            p = [
+              p[0] * Math.cos(ry) + p[2] * Math.sin(ry),
+              p[1],
+              -p[0] * Math.sin(ry) + p[2] * Math.cos(ry),
+            ];
+            p = [
+              p[0] * Math.cos(rz) - p[1] * Math.sin(rz),
+              p[0] * Math.sin(rz) + p[1] * Math.cos(rz),
+              p[2],
+            ];
+            const jitter = 1 + (index % 2) * 0.01;
+            const x = cx + p[0] * jitter,
+              y = cy + p[1] * jitter,
+              z = p[2] * jitter;
+
+            const d = Math.hypot(x - cx, y - cy, z - camZ);
+            const t = clamp01(aeLinear(d, cd - r, cd + r, 0, 1));
+            const s = aeLinear(t, 0, 1, ctl.scaleMax, ctl.scaleMin);
+            const finalS = aeLinear(ctl.perspectiveBoost, 0, 100, 100, s);
+
+            const behindCam = z <= camZ * 0.92;
+
+            const vx = cx - x,
+              vy = cy - y,
+              vz = camZ - z;
+            const yaw = Math.atan2(vx, -vz) * DEG;
+            const pitch = -Math.atan2(vy, Math.hypot(vx, vz)) * DEG;
+            out[k] = {
+              x,
+              y,
+              z,
+              scale: finalS / 100,
+              rotZ: 0,
+              rotY: yaw,
+              rotX: pitch,
+              visible: index <= cnt && !behindCam,
+              depth: 1 - t,
+            };
+          }
+          return out;
+        }
+
+        function aeCurve(keys) {
+          const segs = [];
+          for (let i = 0; i < keys.length - 1; i++) {
+            const a = keys[i],
+              b = keys[i + 1],
+              T = b.time - a.time;
+            const linear = !a.easeOut || !b.easeIn || (a.flags && a.flags.startsWith("0101"));
+            let P1, P2;
+            if (linear) {
+              P1 = [a.time + T / 3, a.value + (b.value - a.value) / 3];
+              P2 = [a.time + (2 * T) / 3, a.value + (2 * (b.value - a.value)) / 3];
+            } else {
+              const lo = a.easeOut.influence * T,
+                li = b.easeIn.influence * T;
+              P1 = [a.time + lo, a.value + a.easeOut.speed * lo];
+              P2 = [b.time - li, b.value - b.easeIn.speed * li];
+            }
+            segs.push({
+              t0: a.time,
+              t1: b.time,
+              P0: [a.time, a.value],
+              P1,
+              P2,
+              P3: [b.time, b.value],
+            });
+          }
+          const bez = (p0, p1, p2, p3, s) => {
+            const m = 1 - s;
+            return m * m * m * p0 + 3 * m * m * s * p1 + 3 * m * s * s * p2 + s * s * s * p3;
+          };
+          return {
+            first: keys[0].value,
+            last: keys[keys.length - 1].value,
+            duration: keys[keys.length - 1].time - keys[0].time,
+            at(t) {
+              if (t <= segs[0].t0) return keys[0].value;
+              const sg = segs.find((g) => t <= g.t1) || segs[segs.length - 1];
+              if (t >= sg.t1) return sg.P3[1];
+
+              let s = (t - sg.t0) / (sg.t1 - sg.t0);
+              for (let k = 0; k < 8; k++) {
+                const x = bez(sg.P0[0], sg.P1[0], sg.P2[0], sg.P3[0], s) - t;
+                const m = 1 - s;
+                const dx =
+                  3 * m * m * (sg.P1[0] - sg.P0[0]) +
+                  6 * m * s * (sg.P2[0] - sg.P1[0]) +
+                  3 * s * s * (sg.P3[0] - sg.P2[0]);
+                if (Math.abs(dx) < 1e-9) break;
+                s -= x / dx;
+                s = s < 0 ? 0 : s > 1 ? 1 : s;
+              }
+              return bez(sg.P0[1], sg.P1[1], sg.P2[1], sg.P3[1], s);
+            },
+          };
+        }
+
+        function chainedDrive(keys, mode) {
+          const c = aeCurve(keys),
+            T = c.duration,
+            delta = c.last - c.first;
+          return {
+            cycle: T,
+            at(t) {
+              if (T <= 0) return c.first;
+              const k = Math.floor(t / T),
+                r = t - k * T;
+              if (mode === "pingpong")
+                return k % 2 === 0 ? c.at(keys[0].time + r) : c.at(keys[0].time + (T - r));
+              return c.at(keys[0].time + r) + k * delta;
+            },
+          };
+        }
+
+        function buildProgress(opts) {
+          const dur = opts.duration,
+            cruise = opts.cruise;
+          const sign = cruise < 0 ? -1 : 1;
+          const c = Math.abs(cruise);
+          const cap = opts.boostCap == null ? 0.5 : opts.boostCap;
+          const vIn = Math.max(
+            Math.min(c * (opts.arriveMul || 4), c + cap),
+            opts.arriveMin || 0.16,
+          );
+          const vOut = Math.max(Math.min(c * (opts.exitMul || 6), c + cap), opts.exitMin || 0.22);
+          const tA = opts.arrive || 1.6,
+            tX = opts.exit || 0.9;
+          const N = Math.max(600, Math.round(dur * 120));
+          const lut = new Float64Array(N + 1);
+          let acc = 0,
+            prevV = null;
+          for (let i = 0; i <= N; i++) {
+            const t = (i / N) * dur;
+            let v;
+            if (t < tA) {
+              const k = 1 - Math.pow(1 - t / tA, 4);
+              v = lerp(vIn, c, k);
+            } else if (t > dur - tX) {
+              const k = Math.pow((t - (dur - tX)) / tX, 3);
+              v = lerp(c, vOut, k);
+            } else v = c;
+            if (prevV !== null) acc += ((prevV + v) / 2) * (dur / N);
+            prevV = v;
+            lut[i] = acc * sign;
+          }
+          return {
+            duration: dur,
+            travel: lut[N],
+            at(t) {
+              const f = clamp01(t / dur) * N,
+                i = Math.floor(f),
+                g = f - i;
+              return i >= N ? lut[N] : lerp(lut[i], lut[i + 1], g);
+            },
+          };
+        }
+
+        global.CarouselRig = {
+          buildPath,
+          pathRig,
+          orbitRig,
+          buildProgress,
+          aeCurve,
+          chainedDrive,
+          aeLinear,
+          aeEase,
+        };
+      })(typeof window !== "undefined" ? window : globalThis);
+    </script>
+    <script>
+      const DATA = {
+        id: "carousel-orbit-1",
+        family: "orbit",
+        controls: {
+          radius: 863,
+          elementCount: 21,
+          offset: 60.1,
+          rotationX: 0,
+          rotationY: 813,
+          rotationZ: 26,
+          perspectiveBoost: 84.9,
+          scaleMin: -15.4,
+          scaleMax: 11,
+          spinDegPerSec: 175.38422992476941,
+          spinTurns: { x: 0, y: 1, z: 0 },
+        },
+        comp: {
+          width: 3840,
+          height: 2160,
+          outWidth: 1920,
+          outHeight: 1080,
+          cameraZoom: 5669.2913,
+          cameraDistance: 5669.2913,
+          duration: 6,
+          fps: 30,
+        },
+        n: 24,
+        cards: [
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 500 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 495 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          {
+            file: "",
+            width: 640,
+            height: 640,
+          },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+          { file: "", width: 640, height: 640 },
+        ],
+        path: null,
+        keys: {
+          "Rotation Y": [
+            {
+              time: 0,
+              value: 813,
+              flags: "02020000",
+              easeIn: { speed: 0, influence: 0.166667 },
+              easeOut: { speed: 840.336559, influence: 0.124734 },
+            },
+            {
+              time: 1.51667,
+              value: 1079,
+              flags: "02020000",
+              easeIn: { speed: 1984.087751, influence: 0.063927 },
+              easeOut: { speed: 0, influence: 0.166667 },
+            },
+          ],
+        },
+        motion: {
+          arrive: 1.6,
+          arriveMul: 4,
+          arriveMin: 0.16,
+          exit: 0.9,
+          exitMul: 6,
+          exitMin: 0.22,
+          entryStaggerTotal: 0.45,
+          entryDuration: 0.55,
+          entryLead: 0.25,
+          orbitSpinDegPerSec: 24,
+          orbitSpinScale: 1,
+          boostCap: 0.5,
+          speedScale: 1,
+        },
+        look: {
+          background: "#EDEDEF",
+          cardRadius: 0,
+          cardShadow: "none",
+          imageHeight: null,
+          centerPath: true,
+          endFade: 0.06,
+          fitBox: 1500,
+        },
+        text: null,
+        ending: null,
+        outro: null,
+        ring: null,
+        registry: {
+          imageVars: [
+            "image1",
+            "image2",
+            "image3",
+            "image4",
+            "image5",
+            "image6",
+            "image7",
+            "image8",
+            "image9",
+            "image10",
+            "image11",
+            "image12",
+            "image13",
+            "image14",
+            "image15",
+            "image16",
+            "image17",
+            "image18",
+            "image19",
+            "image20",
+            "image21",
+            "image22",
+            "image23",
+            "image24",
+          ],
+          textVars: null,
+          speedVar: "speed",
+        },
+        cutAt: null,
+      };
+      (async function () {
+        const R = window.CarouselRig;
+
+        const REG = DATA.registry || null;
+        const V =
+          REG && window.__hyperframes && window.__hyperframes.getVariables
+            ? window.__hyperframes.getVariables() || {}
+            : {};
+        const varUrl = (v) => (v && typeof v === "object" ? v.url || v.src || "" : v || "");
+        if (REG) {
+          const srcs = REG.imageVars.map(
+            (id, i) =>
+              varUrl(V[id]) || "assets/carousel-images/" + DATA.cards[i % DATA.cards.length].file,
+          );
+          DATA.cards = await Promise.all(
+            srcs.map(async (src, i) => {
+              const img = new Image();
+              img.src = src;
+              try {
+                await img.decode();
+              } catch (e) {}
+              return {
+                file: src,
+                abs: true,
+                width: img.naturalWidth || DATA.cards[i % DATA.cards.length].width,
+                height: img.naturalHeight || DATA.cards[i % DATA.cards.length].height,
+              };
+            }),
+          );
+          if (DATA.text && REG.textVars && REG.textVars.line1 && V[REG.textVars.line1])
+            DATA.text.words = String(V[REG.textVars.line1]).trim().split(/\s+/);
+          if (DATA.outro && REG.textVars && REG.textVars.line2 && V[REG.textVars.line2])
+            DATA.outro.words = String(V[REG.textVars.line2]).trim().split(/\s+/);
+          if (REG.speedVar && V[REG.speedVar] != null && isFinite(+V[REG.speedVar]))
+            DATA.motion.speedScale = +V[REG.speedVar];
+        }
+        const { family, controls: ctl, comp, n, cards, motion, look } = DATA;
+        const root = document.getElementById("root");
+        const stage = document.getElementById(DATA.id + "-stage");
+        root.style.setProperty("--card-radius", look.cardRadius + "px");
+        root.style.setProperty("--card-shadow", look.cardShadow);
+
+        document.getElementById(DATA.id + "-scaler").style.transform =
+          "scale(" + comp.outWidth / comp.width + ")";
+
+        const is3d = family === "orbit" || family === "vision";
+        if (is3d) {
+          stage.style.perspective = comp.cameraZoom + "px";
+          stage.style.perspectiveOrigin = "50% 50%";
+        }
+
+        const camShift = (comp.cameraDistance || comp.cameraZoom) - comp.cameraZoom;
+        const group = document.createElement("div");
+        group.className = "stage" + (is3d ? " is-3d" : "");
+        group.id = DATA.id + "-group";
+        const gx = [];
+        if (look.zoom && look.zoom !== 1) gx.push("scale(" + look.zoom + ")");
+        if (camShift) gx.push("translateZ(" + -camShift + "px)");
+        if (gx.length) group.style.transform = gx.join(" ");
+
+        const squeeze = document.createElement("div");
+        squeeze.className = "stage" + (is3d ? " is-3d" : "");
+        squeeze.id = DATA.id + "-squeeze";
+        group.appendChild(squeeze);
+
+        const TXT = DATA.text || null;
+        const textLayers = [];
+        if (TXT) {
+          for (const cls of ["below", "above"]) {
+            const line = document.createElement("div");
+            line.className = "textline " + cls + " cards-over-" + (TXT.cardsOverOn || "right");
+            line.id = DATA.id + "-text-" + cls;
+            line.style.fontSize = TXT.fontSize + "px";
+            line.style.color = TXT.color || "#111";
+            const drift = document.createElement("div");
+            drift.className = "textdrift";
+            drift.id = DATA.id + "-drift-" + cls;
+            TXT.words.forEach((w, k) => {
+              const box = document.createElement("span");
+              box.className = "word";
+              const inner = document.createElement("span");
+              inner.textContent = w;
+              inner.id = DATA.id + "-w" + k + "-" + cls;
+              box.appendChild(inner);
+              drift.appendChild(box);
+            });
+            line.appendChild(drift);
+            textLayers.push(line);
+          }
+          stage.appendChild(textLayers[0]);
+        }
+        stage.appendChild(group);
+        if (TXT) stage.appendChild(textLayers[1]);
+
+        const els = [],
+          inners = [];
+        for (let i = 0; i < n; i++) {
+          const c = cards[i];
+          let w = c.width,
+            h = c.height;
+          if (look.imageHeight) {
+            w = c.width * (look.imageHeight / c.height);
+            h = look.imageHeight;
+          } else if (look.fitBox) {
+            const k = look.fitBox / Math.max(c.width, c.height);
+            w = c.width * k;
+            h = c.height * k;
+          }
+          const el = document.createElement("div");
+          el.className = "card";
+          el.id = DATA.id + "-card-" + i;
+          el.style.width = w + "px";
+          el.style.height = h + "px";
+          el.style.marginLeft = -w / 2 + "px";
+          el.style.marginTop = -h / 2 + "px";
+          const inner = document.createElement("div");
+          inner.className = "card-inner";
+          inner.id = el.id + "-inner";
+          const img = document.createElement("img");
+          img.src = c.abs ? c.file : "assets/carousel-images/" + c.file;
+          img.alt = "";
+
+          if (!is3d) el.style.zIndex = String(n - i);
+          inner.appendChild(img);
+          el.appendChild(inner);
+          squeeze.appendChild(el);
+          els.push(el);
+          inners.push(inner);
+        }
+
+        const path = DATA.path
+          ? R.buildPath(
+              DATA.path.vertices,
+              DATA.path.closed,
+              64,
+              look.centerPath ? [comp.width / 2, comp.height / 2] : null,
+            )
+          : null;
+
+        const K = DATA.keys || {};
+        const drives = {};
+        for (const name in K) {
+          const cumulative =
+            /^(Move Carousel|Rotation [XYZ])$/.test(name) &&
+            Math.abs(K[name][K[name].length - 1].value - K[name][0].value) > 1e-6;
+          drives[name] = R.chainedDrive(K[name], cumulative ? "accumulate" : "pingpong");
+        }
+        const speedScale = motion.speedScale == null ? 1 : motion.speedScale;
+        const tt = (t) => t * speedScale;
+        const baseSpeed = (ctl.speed || 0) / 1000;
+
+        const fallbackCruise =
+          family === "orbit" ? (motion.orbitSpinDegPerSec || 24) / 360 : baseSpeed;
+        const prog = R.buildProgress(
+          Object.assign({ duration: comp.duration, cruise: fallbackCruise }, motion),
+        );
+        const hasMove = !!drives["Move Carousel"],
+          hasSpin = !!(drives["Rotation X"] || drives["Rotation Y"] || drives["Rotation Z"]);
+        function controlsAt(t) {
+          const c = Object.assign({}, ctl);
+          for (const name in drives) {
+            const v = drives[name].at(tt(t));
+            if (name === "Move Carousel") c.moveCarousel = v;
+            else if (name === "Depth Angle") c.depthAngle = v;
+            else if (name === "Rotation Follow") c.rotationFollow = v;
+            else if (name === "Rotation X") c.rotationX = v;
+            else if (name === "Rotation Y") c.rotationY = v;
+            else if (name === "Rotation Z") c.rotationZ = v;
+          }
+          if (family === "orbit") c.spinTurns = { x: 0, y: 0, z: 0 };
+          return c;
+        }
+        function uAt(t) {
+          if (family === "orbit") return hasSpin ? 0 : prog.at(t);
+          return hasMove ? baseSpeed * tt(t) : prog.at(t);
+        }
+        const endFade = path && !path.closed ? (look.endFade ?? 0.06) : 0;
+
+        const RING = DATA.ring || null;
+        const converge = RING && RING.entry === "converge";
+        const cvE = converge ? gsap.parseEase(RING.ease || "power3.out") : null;
+        let ringStartRef = 0;
+        function convergeFactor(i, t) {
+          const per = (RING.stagger || 0.5) / n,
+            s0 = ringStartRef + i * per,
+            d = RING.duration || 0.8;
+          const e = t <= s0 ? 0 : t >= s0 + d ? 1 : cvE((t - s0) / d);
+          return 1 + ((RING.from || 3) - 1) * (1 - e);
+        }
+        function render(t) {
+          const u = uAt(t),
+            c = controlsAt(t);
+          const poses =
+            family === "orbit" ? R.orbitRig(c, comp, n, u) : R.pathRig(path, c, comp, n, u);
+          const cx = comp.width / 2,
+            cy = comp.height / 2;
+          for (let i = 0; i < n; i++) {
+            const p = poses[i],
+              el = els[i];
+            if (converge) {
+              const f = convergeFactor(i, t);
+              p.x = cx + (p.x - cx) * f;
+              p.y = cy + (p.y - cy) * f;
+            }
+            let alpha = p.visible === false ? 0 : 1;
+            if (endFade) {
+              const e = Math.min(p.pct, 1 - p.pct) / endFade;
+              alpha *= e < 1 ? e : 1;
+            }
+            el.style.opacity = alpha;
+            el.style.transform =
+              "translate3d(" +
+              p.x.toFixed(2) +
+              "px," +
+              p.y.toFixed(2) +
+              "px," +
+              (-p.z).toFixed(2) +
+              "px)" +
+              (p.rotY ? " rotateY(" + p.rotY.toFixed(3) + "deg)" : "") +
+              (p.rotX ? " rotateX(" + p.rotX.toFixed(3) + "deg)" : "") +
+              (p.rotZ ? " rotateZ(" + p.rotZ.toFixed(3) + "deg)" : "") +
+              " scale(" +
+              p.scale.toFixed(5) +
+              ")";
+          }
+        }
+
+        const clock = { t: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(
+          clock,
+          { t: 0 },
+          {
+            t: comp.duration,
+            duration: comp.duration,
+            ease: "none",
+            onUpdate: () => render(clock.t),
+          },
+          0,
+        );
+
+        let ringStart = 0;
+        if (TXT) {
+          const wd = TXT.wordDuration,
+            ws = TXT.wordStagger;
+          TXT.words.forEach((w, k) => {
+            const targets = textLayers.map((L) => L.firstChild.children[k].firstChild);
+            tl.fromTo(
+              targets,
+              { xPercent: 110 },
+              { xPercent: 0, duration: wd, ease: "power3.out", immediateRender: true },
+              k * ws,
+            );
+          });
+          ringStart = (TXT.words.length - 1) * ws;
+
+          if (TXT.driftPx) {
+            const d0 = wd * (TXT.driftOverlapAt == null ? 0.61 : TXT.driftOverlapAt);
+            const px = TXT.driftPx * (comp.width / comp.outWidth);
+
+            const DE = TXT.driftEase || { power: 1, linear: 1 };
+            const k = DE.linear == null ? 0.35 : DE.linear,
+              pw = DE.power || 3;
+            const driftEase = (x) => (1 - k) * (1 - Math.pow(1 - x, pw)) + k * x;
+
+            const xFrom = TXT.driftEndsCentered ? px : 0,
+              xTo = TXT.driftEndsCentered ? 0 : -px;
+            tl.fromTo(
+              textLayers.map((L) => L.firstChild),
+              { x: xFrom },
+              {
+                x: xTo,
+                duration: (DATA.cutAt || comp.duration) - d0,
+                ease: driftEase,
+                immediateRender: true,
+              },
+              d0,
+            );
+          }
+        }
+        ringStartRef = ringStart;
+        const each = motion.entryStaggerTotal / n,
+          lead = TXT ? 0 : motion.entryLead || 0,
+          eDur = motion.entryDuration;
+        const E = gsap.parseEase("power3.out");
+        for (let i = 0; i < n; i++) {
+          if (converge) break;
+          const start = ringStart + i * each - lead;
+          if (start >= 0) {
+            tl.fromTo(
+              inners[i],
+              { autoAlpha: 0, scale: 0.72 },
+              { autoAlpha: 1, scale: 1, duration: eDur, ease: "power3.out", immediateRender: true },
+              start,
+            );
+            continue;
+          }
+          if (start + eDur <= 0) continue;
+
+          const p0 = -start / eDur,
+            e0 = E(p0);
+          const tail = (x) => (E(p0 + x * (1 - p0)) - e0) / (1 - e0);
+          tl.fromTo(
+            inners[i],
+            { autoAlpha: e0, scale: 0.72 + 0.28 * e0 },
+            { autoAlpha: 1, scale: 1, duration: eDur - -start, ease: tail, immediateRender: true },
+            0,
+          );
+        }
+
+        const END = DATA.ending || null;
+        const cutAt = DATA.cutAt || comp.duration;
+        if (END) {
+          const tA = END.textScaleAt,
+            tB = tA + (END.imagesDelay == null ? 0.2 : END.imagesDelay);
+          if (TXT && END.textScaleTo != null)
+            tl.fromTo(
+              textLayers,
+              { scale: 1 },
+              {
+                scale: END.textScaleTo,
+                duration: cutAt - tA,
+                ease: END.ease || "power2.in",
+                immediateRender: true,
+              },
+              tA,
+            );
+          if (END.imagesTo != null)
+            tl.fromTo(
+              squeeze,
+              { scale: 1 },
+              {
+                scale: END.imagesTo,
+                duration: cutAt - tB,
+                ease: END.ease || "power2.in",
+                immediateRender: true,
+              },
+              tB,
+            );
+        }
+
+        const OUT = DATA.outro || null;
+        if (OUT) {
+          const line = document.getElementById(DATA.id + "-outro-line");
+          const driftEl = document.getElementById(DATA.id + "-outro-drift");
+          line.style.fontSize = (OUT.fontSize || (TXT && TXT.fontSize) || 190) + "px";
+          line.style.color = OUT.color || (TXT && TXT.color) || "#111";
+          OUT.words.forEach((w) => {
+            const s = document.createElement("span");
+            s.className = "word";
+            s.textContent = w;
+            driftEl.appendChild(s);
+          });
+          const sd = OUT.scaleDuration || 0.8,
+            outEnd = comp.duration;
+          tl.fromTo(
+            line,
+            { scale: OUT.scaleFrom == null ? 1.4 : OUT.scaleFrom },
+            {
+              scale: OUT.scaleTo == null ? 1 : OUT.scaleTo,
+              duration: sd,
+              ease: OUT.ease || "power2.out",
+              immediateRender: true,
+            },
+            cutAt,
+          );
+          if (OUT.driftPx) {
+            const d0 = cutAt + sd * (OUT.driftOverlapAt == null ? 0.61 : OUT.driftOverlapAt);
+            const px = OUT.driftPx * (comp.width / comp.outWidth);
+            tl.fromTo(
+              driftEl,
+              { x: 0 },
+              { x: -px, duration: outEnd - d0, ease: "none", immediateRender: true },
+              d0,
+            );
+          }
+        }
+        render(0);
+        window.__timelines[DATA.id] = tl;
+      })();
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

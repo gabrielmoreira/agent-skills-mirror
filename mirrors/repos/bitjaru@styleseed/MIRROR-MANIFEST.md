@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 110 file(s) materialized.
+Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 112 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bitjaru/styleseed` — 26 default patterns, 0 followed patterns, 110 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 110 |
+| Files         | 112 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -161,14 +161,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 100 | ✓ | [`skills/styleseed/workflows/ss-verify/references/applied-checks.md`](skills/styleseed/workflows/ss-verify/references/applied-checks.md) |
 | 101 | ✓ | [`skills/styleseed/workflows/ss-verify/references/render-faults.md`](skills/styleseed/workflows/ss-verify/references/render-faults.md) |
 | 102 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/analyze-faults.mjs) |
-| 103 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs`](skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs) |
-| 104 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs) |
-| 105 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs) |
-| 106 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs) |
-| 107 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs) |
-| 108 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs`](skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs) |
-| 109 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs`](skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs) |
-| 110 | ✓ | [`skills/styleseed/workflows/ss-verify/WORKFLOW.md`](skills/styleseed/workflows/ss-verify/WORKFLOW.md) |
+| 103 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/analyze-sizes.mjs`](skills/styleseed/workflows/ss-verify/scripts/analyze-sizes.mjs) |
+| 104 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs`](skills/styleseed/workflows/ss-verify/scripts/drift-report.mjs) |
+| 105 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-appearance.mjs) |
+| 106 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs`](skills/styleseed/workflows/ss-verify/scripts/inspect-spacing.mjs) |
+| 107 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-faults.mjs) |
+| 108 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-sizes.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-sizes.mjs) |
+| 109 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs`](skills/styleseed/workflows/ss-verify/scripts/observe-transition.mjs) |
+| 110 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs`](skills/styleseed/workflows/ss-verify/scripts/system-inventory.mjs) |
+| 111 | ✓ | [`skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs`](skills/styleseed/workflows/ss-verify/scripts/transition-jumps.mjs) |
+| 112 | ✓ | [`skills/styleseed/workflows/ss-verify/WORKFLOW.md`](skills/styleseed/workflows/ss-verify/WORKFLOW.md) |
 
 ---
 

@@ -10,6 +10,8 @@ Load this reference when building packages/plugins/WASM, running tests, or prepa
 
 ## Build pipeline
 
+The build embeds Motion’s built-in card fonts and their license texts in `motion-tools.html`. After changing them, rebuild and run `npm run e2e -- --only motion` to check both an installed editor and offline stills.
+
 ```bash
 npm ci                         # Install workspace dependencies
 npm run build                  # Full build: cli, support, editors, types, shell, frame, dsh
@@ -288,6 +290,9 @@ For the manual 0.27.0 publish from main, Windows runs the full development check
 from `e49bfe2e8f`. For the manual 0.28.0 publish from main, macOS runs the full development checks with the pinned
 startup timeout fix in `apps/desktop/test/dev-runner.test.ts`. Both restore the tag files before packaging and testing
 the packaged app.
+For the manual 0.31.1 publish from main, both jobs use `55c7f809` only for Desktop typechecking. Its parent must
+be the tag commit and its only change must be in `apps/desktop/src/library.ts`. Both restore the original file before
+running `npm test` and packaging.
 Each build runs desktop `check` and `test:packaged` on its own system. The Windows job first sets the runner's screen
 to 1920x1080, since the app's 1280x820 window does not fit its 1024x768 one. The Windows job runs `package:release`
 there (`scripts/windows-distribution.ts`): the packaged x64 folder as a portable ZIP (Windows' own `tar.exe`) and a

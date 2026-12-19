@@ -69,7 +69,7 @@ node ~/.minimax/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifa
 
 新作品放在会话的文件夹里：`artifacts/<slug>`，归这个会话所有（`minimax:<会话 id>`）。MiniMax Code 在这个文件夹里运行 hook，并在 hook 的输入里写明它（`cwd`）；没有项目文件夹的会话，MiniMax Code 把它放在哪里，没有实测。在 Git 仓库里，daemon 建这个文件夹时会加上 `artifacts/.gitignore`，作品就不会出现在 `git status` 里（想让 git 跟踪，删掉这个文件即可）。
 
-MiniMax Code 给所有会话只启动一个 MCP 服务器，在你的主目录里启动，也不告诉它是哪个会话。所以服务器带着 `--no-workspace` 运行：它不报自己的文件夹，每次调用都归到 hook 登记的会话，作品放进那个会话的文件夹。不加这个参数的话，主目录会被当作工作目录，作品会落在 `~/artifacts` 里。
+MiniMax Code 在主目录里为所有会话启动一个 MCP 服务器。服务器用 `--no-workspace` 运行，避免把主目录当作项目。hook 能唯一确定会话时，Open Artifacts 用该会话的文件夹。无法确定工作区时，作品默认放在 `~/OpenArtifacts/artifacts/<slug>`。
 
 想放在你自己的 Open Artifacts 文件夹下（`~/OpenArtifacts/<项目>/<slug>`），在你自己的终端运行 `open-artifacts config set artifactsLocation home`。MiniMax Code 的 agent 往会话文件夹之外写文件前会不会先问你，没有实测。见[设置](../../docs/settings.zh-CN.md)。
 
@@ -93,7 +93,7 @@ MiniMax Code 给所有会话只启动一个 MCP 服务器，在你的主目录�
 
 hook 按 MiniMax Code 认得的 `claude-code` hook 方言回答：`SessionStart` 和 `UserPromptSubmit` 用 `hookSpecificOutput.additionalContext`；`Stop` 返回 `decision: "block"`，消息放在 `reason` 里，MiniMax Code 把它作为一条新消息发给 agent，这一轮就接着做（一轮最多续 8 次）。续出来的那一轮再跑 `Stop` 时（`stop_hook_active: true`），期间到达的消息也照样交出去；没有消息在等时，这一轮就结束。
 
-hook 拿得到会话（`session_id`）和它的文件夹，并把会话和文件夹一起登记。MiniMax Code 不给 MCP 服务器、也不给 agent 自己运行的 shell 命令任何会话变量，所以 daemon 把工具调用对应到最近登记的那个 MiniMax Code 会话。两个会话同时在干活时，作品可能记到另一个会话名下，评论也会送到那里。一次只让一个会话干活是可靠的。
+hook 拿得到会话（`session_id`）和它的文件夹，并把会话和文件夹一起登记。MiniMax Code 不给 MCP 服务器、也不给 agent 自己运行的 shell 命令任何会话变量。只有进程或近期的 hook 能唯一确定会话时，daemon 才会把工具调用归给它。多个会话都匹配时，请查看返回的 `root` 确认文件位置。新作品暂时没有归属，评论会等到有会话接手后再送达。
 
 ## 向模型提问的页面
 
@@ -103,7 +103,7 @@ hook 拿得到会话（`session_id`）和它的文件夹，并把会话和文件
 
 - **给应用设的变量。** MiniMax Code 只给 hook 一小串变量（`PATH`、`HOME`、`LANG`、`TERM`、`SHELL`、`USER`、临时文件夹、Windows 自己的几个，以及它的插件文件夹和项目文件夹），所以给 MiniMax Code 设的 `OPEN_ARTIFACTS_HOME` 和其他 `OPEN_ARTIFACTS_*` 变量能到 MCP 服务器，到不了 hook。设了 `OPEN_ARTIFACTS_HOME`，hook 和 MCP 服务器就会用两个不同的主目录：和 MiniMax Code 一起用时请保持默认的主目录，设置写在那里的 `settings.json` 或 `preset.json` 里。
 - **只该由你运行的命令。** 不知道有哪个变量能标出 MiniMax 的 agent 运行的命令（profile 没有 `sessionEnv` 或 `markers`），所以只该由你运行的命令（`open-artifacts agents …`、`config set`、`remote …`、`runtime update`）在它的 agent 运行时不会被拒绝。
-- **两个会话同时干活**时，作品归谁可能弄混（见[上文](#发送给-agent)）。
+- **多个会话同时工作**时，可能需要先接手作品才能收到评论（见[上文](#发送给-agent)）。
 - **第一个会话**：电脑上还没有运行时时，MCP 服务器下载好之前 hook 什么也不做，所以在下一个 hook 登记这个会话之前，它的工具调用不归任何会话、也没有文件夹，这时做的作品会放进你的 Open Artifacts 文件夹。
 
 ## 排查问题

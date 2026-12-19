@@ -1,0 +1,746 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/facet-morph, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (facet-morph.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "forms", "type": "string", "role": "content", "label": "Forms", "description": "Comma-separated silhouette sequence from blob, mark, badge.", "default": "blob,mark,badge" },
+    { "id": "hold_last", "type": "boolean", "role": "timing", "label": "Hold last", "description": "True settles dead still on the final silhouette; false keeps the mass slowly breathing through the hold.", "default": true },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Tint of the lit facets.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Outgoing transition. None holds the settled mass.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>facet-morph Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #eef0f3);
+      }
+
+      #root {
+        --bg: #eef0f3;
+        --fg: #14171c;
+        --muted: #626873;
+        --surface: #fbfcfd;
+        --border: #d3d8df;
+        --brand: #16a34a;
+        --accent: #0284c7;
+        --accent-2: #7c5cff;
+        --font-display: Inter, system-ui, sans-serif;
+        --font-body: Inter, system-ui, sans-serif;
+        --radius: 22px;
+        --space-1: 8px;
+        --space-2: 16px;
+        --space-3: 32px;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(128deg, #f4f5f7 0%, var(--bg, #eef0f3) 48%, #e2e5ea 100%);
+      }
+
+      .mount-stage {
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        container-type: size;
+        overflow: hidden;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "A faceted low-poly mass of 36 triangles continuously reshapes between three authored silhouettes (blob, mark, badge) with per-facet flat shading that recomputes as the vertices move. Light reads from the upper left; lit facets lift toward a pale accent-tinted tone while turned-away facets fall toward near-black. One calm continuous morph, then a settled hold.",
+ "class": "shape",
+ "tags": [
+  "motion-primitive",
+  "intro",
+  "morph",
+  "low-poly",
+  "svg",
+  "deterministic"
+ ],
+ "seconds": 5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "forms",
+   "type": "text",
+   "default": "blob,mark,badge",
+   "maxLength": 200,
+   "what": "Comma-separated silhouette sequence from blob, mark, badge."
+  },
+  {
+   "name": "hold_last",
+   "type": "choice",
+   "default": "true",
+   "options": [
+    "true",
+    "false"
+   ],
+   "what": "True settles dead still on the final silhouette; false keeps the mass slowly breathing through the hold."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Tint of the lit facets."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Outgoing transition. None holds the settled mass."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"forms":"badge,blob,mark","hold_last":false,"accent":"violet","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="facet-morph-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="5"
+      data-fps="30"
+    >
+      <div
+        id="facet-morph-mount"
+        class="mount-stage clip"
+        data-composition-id="facet-morph"
+       
+        data-variable-values='{"forms":"badge,blob,mark","hold_last":false,"accent":"violet"}'
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       data-popost-variables="--forms: badge,blob,mark; --hold-last: false; --accent: violet; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="facet-morph" data-duration="5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            container-type: size;
+            isolation: isolate;
+            overflow: hidden;
+            background: var(--bg, #0b0c0e);
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-body, Inter, system-ui, sans-serif);
+          }
+
+          .fm-clip {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+          }
+
+          /* A very soft stage vignette keeps the mass grounded on flat
+             token backgrounds without inventing a light band (that is
+             light-sweep-pass territory). */
+          .fm-clip::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+              ellipse at 42% 38%,
+              color-mix(in srgb, var(--fg, #f8fafc) 4%, transparent) 0%,
+              transparent 68%
+            );
+          }
+
+          .fm-stage {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            will-change: transform, opacity;
+          }
+
+          .fm-svg {
+            width: 74cqmin;
+            height: 74cqmin;
+            overflow: visible;
+          }
+
+          .fm-svg polygon {
+            stroke-width: 0.22;
+            stroke-linejoin: round;
+          }
+        </style>
+
+        <div
+          id="facet-morph-clip"
+          class="fm-clip clip"
+          data-start="0"
+          data-duration="5"
+          data-track-index="0"
+        >
+          <div class="fm-stage">
+            <svg
+              class="fm-svg"
+              viewBox="0 0 100 100"
+              role="img"
+              aria-label="Reshaping faceted mass"
+            >
+              <g class="fm-mesh"></g>
+            </svg>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var SVG_NS = "http://www.w3.org/2000/svg";
+            var root = document.getElementById("root--m1");
+            // Literal id: mount flattening strips data-composition-id from the
+            // live root before this timeline registers.
+            var compositionId = "facet-morph";
+            var stage = root.querySelector(".fm-stage");
+            var mesh = root.querySelector(".fm-mesh");
+
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            /* ---------------- variables ---------------- */
+
+            var accentTokens = {
+              green: "var(--brand, #22c55e)",
+              blue: "var(--accent, #38bdf8)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentTokens, vars.accent)
+              ? vars.accent
+              : "green";
+            // The bundler mirrors composition variables as scoped CSS custom
+            // props, so this unit's own accent variable can shadow the contract
+            // --accent token ("blue" is a valid CSS color). When the shadow is
+            // present, fall back to the literal contract value.
+            var shadowedAccent = getComputedStyle(root).getPropertyValue("--accent").trim();
+            if (
+              shadowedAccent === "green" ||
+              shadowedAccent === "blue" ||
+              shadowedAccent === "violet"
+            ) {
+              accentTokens.blue = "#38bdf8";
+            }
+
+            var holdLast = !(vars.hold_last === false || vars.hold_last === "false");
+            // INVARIANT: only none | fade | up reaches the timeline.
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+
+            /* ---------------- authored keyframe tables ----------------
+               Each silhouette is one row set: 18 outer radii, 18 outer
+               angular jitters (deg), 9 inner radii, 9 inner jitters (deg),
+               a center, and a whole-mass rotation (deg). Angles are fixed
+               spokes (outer every 20deg, inner every 40deg offset 20deg,
+               both starting at 12 o'clock), so any two rows interpolate
+               vertex-for-vertex. */
+
+            var FORMS = {
+              // Irregular craggy rock, the reference's opening mass.
+              blob: {
+                outerR: [34, 39, 31, 36, 41, 33, 29, 37, 40, 32, 35, 30, 38, 34, 28, 36, 39, 33],
+                outerJ: [3, -5, 6, -2, 4, -6, 2, 5, -4, 3, -3, 6, -5, 2, 4, -2, -6, 5],
+                innerR: [16, 19, 14, 20, 17, 13, 18, 15, 19],
+                innerJ: [8, -10, 12, -6, 9, -12, 7, 11, -8],
+                cx: 50,
+                cy: 51,
+                rot: 0,
+              },
+              // A peaked asymmetric shard, the reference's closing frames.
+              mark: {
+                outerR: [48, 40, 28, 22, 19, 17, 16, 17, 19, 21, 23, 22, 19, 17, 19, 25, 34, 44],
+                outerJ: [-2, 6, -8, 4, -3, 5, -6, 2, 4, -5, 3, -4, 6, -2, 5, -7, 3, -4],
+                innerR: [20, 13, 10, 8, 9, 8, 10, 11, 15],
+                innerJ: [-6, 9, -11, 7, -8, 10, -7, 6, -9],
+                cx: 50,
+                cy: 56,
+                rot: -7,
+              },
+              // A wide-shouldered shield settling toward a point.
+              badge: {
+                outerR: [36, 37, 35, 34, 33, 30, 27, 25, 24, 33, 24, 25, 27, 30, 33, 34, 35, 37],
+                outerJ: [0, 2, -2, 1, -1, 2, -2, 1, 3, 0, -3, -1, 2, -2, 1, -1, 2, -2],
+                innerR: [18, 17, 16, 13, 12, 12, 13, 16, 17],
+                innerJ: [4, -5, 6, -4, 5, -6, 4, -5, 6],
+                cx: 50,
+                cy: 49,
+                rot: 5,
+              },
+            };
+
+            var requested = String(vars.forms == null ? "" : vars.forms)
+              .split(",")
+              .map(function (name) {
+                return name.trim().toLowerCase();
+              })
+              .filter(function (name) {
+                return Object.prototype.hasOwnProperty.call(FORMS, name);
+              });
+            var formNames = requested.length > 0 ? requested : ["blob", "mark", "badge"];
+            var formRows = formNames.map(function (name) {
+              return FORMS[name];
+            });
+
+            /* ---------------- fixed-seed facet tables ----------------
+               Wobble phases and per-facet tilts come from one LCG baked at
+               mount. Same seed, same mesh, every mount. */
+
+            var OUTER = 18;
+            var INNER = 9;
+            var lcgState = 0x0f4c37ed;
+            function lcg() {
+              lcgState = (Math.imul(1664525, lcgState) + 1013904223) >>> 0;
+              return lcgState / 4294967296;
+            }
+            var outerPhase = [];
+            for (var i = 0; i < OUTER; i += 1) outerPhase.push(lcg());
+            var innerPhase = [];
+            for (var j = 0; j < INNER; j += 1) innerPhase.push(lcg());
+
+            /* Triangulation: for each inner vertex j, spokes a=2j, b=2j+1,
+               c=2j+2 close the outer ring band (27 triangles), then the
+               inner ring fans to the center (9 triangles). 36 facets. */
+            var facets = [];
+            for (var k = 0; k < INNER; k += 1) {
+              var a = 2 * k;
+              var b = 2 * k + 1;
+              var c = (2 * k + 2) % OUTER;
+              facets.push(["o", a, "o", b, "i", k]);
+              facets.push(["o", b, "o", c, "i", k]);
+              facets.push(["o", c, "i", k, "i", (k + 1) % INNER]);
+            }
+            for (var f = 0; f < INNER; f += 1) {
+              facets.push(["i", f, "i", (f + 1) % INNER, "c", 0]);
+            }
+            var facetTilt = facets.map(function () {
+              return (lcg() - 0.5) * 0.62;
+            });
+
+            var polygons = facets.map(function () {
+              var polygon = document.createElementNS(SVG_NS, "polygon");
+              mesh.appendChild(polygon);
+              return polygon;
+            });
+
+            /* ---------------- token color resolution ----------------
+               Resolve contract tokens to concrete rgb once at mount via a
+               probe element, then mix numerically. Facet fills are literal
+               rgb() attribute strings; no var() ever reaches a tween. */
+
+            var probe = document.createElement("span");
+            probe.style.display = "none";
+            root.appendChild(probe);
+            function resolveColor(cssColor, fallback) {
+              probe.style.color = fallback;
+              probe.style.color = cssColor;
+              var raw = getComputedStyle(probe).color;
+              var match = raw.match(/rgba?\(([^)]+)\)/);
+              if (!match) return [128, 128, 128];
+              var parts = match[1].split(/[,\s/]+/).map(Number);
+              return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
+            }
+            var fgRgb = resolveColor("var(--fg, #f8fafc)", "#f8fafc");
+            var surfaceRgb = resolveColor("var(--surface, #14171c)", "#14171c");
+            var accentRgb = resolveColor(accentTokens[accent], "#22c55e");
+            probe.remove();
+
+            function mix(colorA, colorB, amount) {
+              var w = Math.max(0, Math.min(1, amount));
+              return [
+                colorA[0] + (colorB[0] - colorA[0]) * w,
+                colorA[1] + (colorB[1] - colorA[1]) * w,
+                colorA[2] + (colorB[2] - colorA[2]) * w,
+              ];
+            }
+            function rgbString(color) {
+              return (
+                "rgb(" +
+                Math.round(color[0]) +
+                "," +
+                Math.round(color[1]) +
+                "," +
+                Math.round(color[2]) +
+                ")"
+              );
+            }
+
+            // Base mass tone contrasts the background on light and dark
+            // hosts alike (fg-heavy). Lit facets climb toward a pale
+            // accent-tinted white; shadow facets fall toward black.
+            var baseRgb = mix(fgRgb, surfaceRgb, 0.24);
+            var litTarget = mix([255, 255, 255], accentRgb, 0.2);
+            var darkTarget = [8, 9, 11];
+
+            /* ---------------- envelope ---------------- */
+
+            var ENTER_BASE = 0.55;
+            var LEG_BASE = 1.45;
+            var DWELL_BASE = 0.35;
+            var DECAY_BASE = 0.55;
+            var steps = Math.max(0, formRows.length - 1);
+            var MORPH_BASE = steps > 0 ? steps * LEG_BASE + (steps - 1) * DWELL_BASE : 0;
+            var IN_BASE = ENTER_BASE + MORPH_BASE + DECAY_BASE;
+            var OUT_BASE = exit === "none" ? 0 : 0.45;
+
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "5"));
+            var totalBase = IN_BASE + OUT_BASE;
+            var envScale = duration < totalBase ? duration / totalBase : 1;
+            var ENTER = ENTER_BASE * envScale;
+            var LEG = LEG_BASE * envScale;
+            var DWELL = DWELL_BASE * envScale;
+            var DECAY = DECAY_BASE * envScale;
+            var IN = IN_BASE * envScale;
+            var OUT = OUT_BASE * envScale;
+            var HOLD = Math.max(0, duration - (IN + OUT));
+            var OUT_START = IN + HOLD;
+            var MORPH_START = ENTER * 0.55;
+            var MORPH_END = MORPH_START + (MORPH_BASE > 0 ? MORPH_BASE * envScale : 0);
+            var DECAY_END = MORPH_END + DECAY;
+
+            /* ---------------- pure functions of time ---------------- */
+
+            function smooth(s) {
+              // sine in-out, the quiet register's ease.
+              return 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, s)));
+            }
+
+            // Form progress p(t): one leg per silhouette step with a dwell
+            // between legs, then (hold_last false) an endless slow breath
+            // between the last two silhouettes. Continuous everywhere.
+            function progressAt(t) {
+              if (steps === 0) return 0;
+              if (t <= MORPH_START) return 0;
+              var local = t - MORPH_START;
+              var span = LEG + DWELL;
+              for (var s = 0; s < steps; s += 1) {
+                var legStart = s * span;
+                if (local < legStart + LEG) {
+                  return s + smooth((local - legStart) / LEG);
+                }
+                if (local < legStart + span) return s + 1;
+              }
+              if (holdLast || steps < 1) return steps;
+              // Breathe between the final two forms: depth 0.45, 6s period,
+              // starting and ending each cycle exactly on the final form.
+              var breathe = t - MORPH_END;
+              return steps - 0.45 * (0.5 - 0.5 * Math.cos((2 * Math.PI * breathe) / 6));
+            }
+
+            // Wobble amplitude a(t): ramps in with the entrance, then decays
+            // to zero before the hold when hold_last is true.
+            function wobbleAmpAt(t) {
+              var ramp = smooth(t / Math.max(0.001, ENTER));
+              if (!holdLast) return ramp;
+              if (t <= MORPH_END) return ramp;
+              return ramp * (1 - smooth((t - MORPH_END) / Math.max(0.001, DECAY)));
+            }
+
+            var WOBBLE_R = 1.6; // radial wobble, viewBox units
+            var WOBBLE_HZ = 0.42;
+
+            function lerp(valueA, valueB, w) {
+              return valueA + (valueB - valueA) * w;
+            }
+
+            // Light arrives from the upper left.
+            var LIGHT_X = -0.62;
+            var LIGHT_Y = -0.78;
+
+            var outerPts = [];
+            for (var oi = 0; oi < OUTER; oi += 1) outerPts.push([0, 0]);
+            var innerPts = [];
+            for (var ii = 0; ii < INNER; ii += 1) innerPts.push([0, 0]);
+            var centerPt = [50, 50];
+
+            function render(t) {
+              var p = progressAt(t);
+              var kA = Math.max(0, Math.min(formRows.length - 1, Math.floor(p)));
+              var kB = Math.min(formRows.length - 1, kA + 1);
+              var w = Math.max(0, Math.min(1, p - kA));
+              var rowA = formRows[kA];
+              var rowB = formRows[kB];
+              var amp = wobbleAmpAt(t) * WOBBLE_R;
+              var cx = lerp(rowA.cx, rowB.cx, w);
+              var cy = lerp(rowA.cy, rowB.cy, w);
+              var rot = (lerp(rowA.rot, rowB.rot, w) * Math.PI) / 180;
+
+              for (var o = 0; o < OUTER; o += 1) {
+                var wobO = amp * Math.sin(2 * Math.PI * (WOBBLE_HZ * t + outerPhase[o]));
+                var radO = lerp(rowA.outerR[o], rowB.outerR[o], w) + wobO;
+                var angO =
+                  ((-90 + o * 20 + lerp(rowA.outerJ[o], rowB.outerJ[o], w)) * Math.PI) / 180 + rot;
+                outerPts[o][0] = cx + radO * Math.cos(angO);
+                outerPts[o][1] = cy + radO * Math.sin(angO);
+              }
+              for (var n = 0; n < INNER; n += 1) {
+                var wobI = amp * 0.7 * Math.sin(2 * Math.PI * (WOBBLE_HZ * t + innerPhase[n]));
+                var radI = lerp(rowA.innerR[n], rowB.innerR[n], w) + wobI;
+                var angI =
+                  ((-70 + n * 40 + lerp(rowA.innerJ[n], rowB.innerJ[n], w)) * Math.PI) / 180 + rot;
+                innerPts[n][0] = cx + radI * Math.cos(angI);
+                innerPts[n][1] = cy + radI * Math.sin(angI);
+              }
+              centerPt[0] = cx;
+              centerPt[1] = cy + amp * 0.4 * Math.sin(2 * Math.PI * (WOBBLE_HZ * t + 0.31));
+
+              for (var fi = 0; fi < facets.length; fi += 1) {
+                var facet = facets[fi];
+                var pts = "";
+                var sumX = 0;
+                var sumY = 0;
+                for (var v = 0; v < 3; v += 1) {
+                  var kind = facet[v * 2];
+                  var index = facet[v * 2 + 1];
+                  var pt =
+                    kind === "o" ? outerPts[index] : kind === "i" ? innerPts[index] : centerPt;
+                  pts += pt[0].toFixed(2) + "," + pt[1].toFixed(2) + (v < 2 ? " " : "");
+                  sumX += pt[0];
+                  sumY += pt[1];
+                }
+                var nx = sumX / 3 - cx;
+                var ny = sumY / 3 - cy;
+                var len = Math.hypot(nx, ny) || 1;
+                // Pseudo-normal: outward direction plus the facet's fixed
+                // tilt. Facets turned toward the upper-left light lift.
+                var shade = (nx / len) * LIGHT_X + (ny / len) * LIGHT_Y + facetTilt[fi];
+                shade = Math.max(-1, Math.min(1, shade));
+                var fill =
+                  shade >= 0
+                    ? mix(baseRgb, litTarget, shade * 0.85)
+                    : mix(baseRgb, darkTarget, -shade * 0.78);
+                var fillString = rgbString(fill);
+                var polygon = polygons[fi];
+                polygon.setAttribute("points", pts);
+                polygon.setAttribute("fill", fillString);
+                polygon.setAttribute("stroke", fillString);
+              }
+            }
+
+            /* ---------------- timeline ---------------- */
+
+            function fireSfx(id, t) {
+              root.dispatchEvent(
+                new CustomEvent("hf:sfx", { detail: { id: id, t: t }, bubbles: true }),
+              );
+            }
+
+            gsap.set(stage, { opacity: 0, scale: 0.94, y: 0 });
+            render(0);
+
+            var tl = gsap.timeline({ paused: true });
+
+            // ONE linear driver owns every vertex and every fill; render is a
+            // pure function of the driver's time.
+            var driver = { t: 0 };
+            tl.fromTo(
+              driver,
+              { t: 0 },
+              {
+                t: duration,
+                duration: duration,
+                ease: "none",
+                onUpdate: function () {
+                  render(driver.t);
+                },
+              },
+              0,
+            );
+
+            // IN: quiet entrance while the wobble ramps up.
+            tl.to(stage, { opacity: 1, duration: ENTER, ease: "power2.out" }, 0);
+            tl.to(stage, { scale: 1, duration: ENTER * 1.4, ease: "power2.out" }, 0);
+
+            tl.call(
+              function () {
+                fireSfx("facet-settle-soft", MORPH_END);
+              },
+              [],
+              MORPH_END,
+            );
+
+            // HOLD: still (hold_last true) or the slow breath, both inside
+            // the driver's pure function. No extra tweens.
+
+            // OUT: only when the exit variable asks for one.
+            if (exit !== "none") {
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+              if (exit === "up") {
+                tl.to(stage, { y: "-6cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+              }
+            }
+
+            tl.seek(0);
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines[compositionId] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["facet-morph-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

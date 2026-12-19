@@ -1103,6 +1103,7 @@ export default {
 （手动移动改变了谁能打开时，移动完成后写：`kind`、`id`、`from`、`to`、`gains`、`loses`）。已连接电脑的文件夹写 `link.folders` 和
 `link.folders.stop`，以及带 `via: 'link'` 的 `folder.delete` 和 `folder.move`。
 
+为文件夹选设计系统会记录 `folder.design_system`（`detail`：`folder`、`designSystem`，清掉时为 `null`）；把设计系统设为某人或站点的默认会记录 `design_system.default`（`level`、`on`、`was`）。
 保存默认文件夹会记录 `folder.default`。新作品归入默认文件夹后记录 `folder.move`，其中 `defaultFolder: true`，
 `via` 标明来源，私人目录也会记录。如果归档会改变访问范围，站点会询问移动守卫，`via` 为 `site`、`link` 或 `mcp`。
 守卫拒绝时，新作品留在顶层。

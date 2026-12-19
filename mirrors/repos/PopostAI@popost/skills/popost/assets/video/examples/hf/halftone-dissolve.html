@@ -1,0 +1,696 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/halftone-dissolve, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (halftone-dissolve.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "dot_size", "type": "enum", "role": "style", "label": "Dot size", "description": "Grid pitch for the halftone field.", "default": "medium", "options": [{ "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }] },
+    { "id": "direction", "type": "enum", "role": "timing", "label": "Direction", "description": "Threshold ordering: ltr sweeps left to right, center grows from the middle, noise scatters.", "default": "ltr", "options": [{ "value": "ltr", "label": "Left to right" }, { "value": "center", "label": "Center out" }, { "value": "noise", "label": "Noise" }] },
+    { "id": "dissolve_at", "type": "number", "role": "timing", "label": "Dissolve at", "description": "Seconds from mount start when the dissolve begins.", "default": 1.1, "min": 0.2, "max": 10, "step": 0.1, "unit": "s" },
+    { "id": "accent", "type": "enum", "role": "style", "label": "Accent", "description": "Ink dot color: green rides --brand, blue rides --accent, violet rides --accent-2.", "default": "green", "options": [{ "value": "green", "label": "Green" }, { "value": "blue", "label": "Blue" }, { "value": "violet", "label": "Violet" }] },
+    { "id": "exit", "type": "enum", "role": "timing", "label": "Exit", "description": "Optional departure. Default none: scene B holds until the frame cuts.", "default": "none", "options": [{ "value": "none", "label": "None" }, { "value": "fade", "label": "Fade" }, { "value": "up", "label": "Up" }] }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Halftone Dissolve Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #f5f6f8);
+      }
+
+      #root {
+        --bg: #f5f6f8;
+        --fg: #101318;
+        --muted: #5b6472;
+        --surface: #ffffff;
+        --border: #d7dce4;
+        --brand: #14a35e;
+        --accent: #2f6fed;
+        --accent-2: #7a5cd6;
+        --radius: 24px;
+        --font-display: "Inter", system-ui, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      .mount-stage {
+        position: absolute;
+        inset: 0;
+        container-type: size;
+        overflow: hidden;
+      }
+
+      .demo-scene {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        gap: 24px;
+        font-family: var(--font-display, system-ui, sans-serif);
+      }
+
+      .demo-scene .panel {
+        display: grid;
+        place-items: center;
+        gap: 18px;
+        width: 720px;
+        height: 420px;
+        border: 1px solid var(--border, #d7dce4);
+        border-radius: var(--radius, 24px);
+        background: var(--surface, #ffffff);
+        box-shadow: 0 30px 70px rgba(16, 19, 24, 0.08);
+      }
+
+      .demo-scene .word {
+        color: var(--fg, #101318);
+        font-size: 84px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .demo-scene .tag {
+        color: var(--muted, #5b6472);
+        font-family: var(--font-mono, monospace);
+        font-size: 26px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .demo-scene.b .panel {
+        border-color: color-mix(in srgb, var(--accent, #2f6fed) 40%, var(--border, #d7dce4));
+        background: color-mix(in srgb, var(--accent, #2f6fed) 6%, var(--surface, #ffffff));
+      }
+
+      .demo-scene.b .word {
+        color: var(--accent, #2f6fed);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Scene A dissolves into scene B through a growing halftone dot field: accent ink dots pop onto a fixed grid smallest-first, each opens into a window onto B, until the windows merge and B fully replaces A.",
+ "class": "transition",
+ "tags": [
+  "motion-primitive",
+  "transition",
+  "texture",
+  "halftone",
+  "dissolve"
+ ],
+ "seconds": 3.5,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "dot_size",
+   "type": "choice",
+   "default": "medium",
+   "options": [
+    "small",
+    "medium",
+    "large"
+   ],
+   "what": "Grid pitch for the halftone field."
+  },
+  {
+   "name": "direction",
+   "type": "choice",
+   "default": "ltr",
+   "options": [
+    "ltr",
+    "center",
+    "noise"
+   ],
+   "what": "Threshold ordering: ltr sweeps left to right, center grows from the middle, noise scatters."
+  },
+  {
+   "name": "dissolve_at",
+   "type": "number",
+   "default": 1.1,
+   "min": 0.2,
+   "max": 10,
+   "unit": "s",
+   "what": "Seconds from mount start when the dissolve begins."
+  },
+  {
+   "name": "accent",
+   "type": "choice",
+   "default": "green",
+   "options": [
+    "green",
+    "blue",
+    "violet"
+   ],
+   "what": "Ink dot color: green rides --brand, blue rides --accent, violet rides --accent-2."
+  },
+  {
+   "name": "exit",
+   "type": "choice",
+   "default": "none",
+   "options": [
+    "none",
+    "fade",
+    "up"
+   ],
+   "what": "Optional departure. Default none: scene B holds until the frame cuts."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"dot_size":"large","direction":"center","dissolve_at":1,"accent":"blue","exit":"none"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":1.033,"cue":"whoosh","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <template data-slot="halftone-dissolve-a">
+      <div class="demo-scene a">
+        <div class="panel">
+          <span class="tag">Scene A</span>
+          <span class="word">Before</span>
+        </div>
+      </div>
+    </template>
+    <template data-slot="halftone-dissolve-b">
+      <div class="demo-scene b">
+        <div class="panel">
+          <span class="tag">Scene B</span>
+          <span class="word">After</span>
+        </div>
+      </div>
+    </template>
+
+    <div
+      id="root"
+      data-composition-id="halftone-dissolve-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="3.5"
+      data-fps="30"
+    >
+      <div
+        id="halftone-dissolve-mount"
+        class="mount-stage clip"
+        data-composition-id="halftone-dissolve"
+       
+        data-variable-values='{"direction":"center","dot_size":"large","dissolve_at":1.0,"accent":"blue"}'
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="0"
+        data-width="1920"
+        data-height="1080"
+       data-popost-variables="--dot-size: large; --direction: center; --dissolve-at: 1; --accent: blue; --exit: none;" data-popost-host>
+      <div id="root--m1" data-composition-id="halftone-dissolve" data-duration="3.5" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-display, "Inter", system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .htd-clip {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: var(--bg, transparent);
+          }
+
+          .htd-stage {
+            position: absolute;
+            inset: 0;
+            will-change: transform, opacity;
+          }
+
+          .htd-scene {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+          }
+
+          .htd-scene > img,
+          .htd-scene > video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          .htd-scene-b {
+            will-change: clip-path;
+            /* B must be opaque: an open window that shows the ink canvas
+               (or A) through a transparent incoming scene breaks the
+               "B fully replaces A" contract for card-style slot content. */
+            background: var(--bg, transparent);
+          }
+
+          .htd-ink {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          .htd-tile {
+            display: grid;
+            place-items: center;
+            width: 46cqmin;
+            height: 46cqmin;
+            border: 0.18cqmin solid
+              color-mix(in srgb, var(--htd-tile-tint) 46%, var(--border, #475569));
+            border-radius: var(--radius, 3cqmin);
+            background: color-mix(in srgb, var(--surface, #14171c) 88%, var(--htd-tile-tint));
+            box-shadow: 0 3cqh 9cqh color-mix(in srgb, var(--bg, #000000) 35%, transparent);
+          }
+
+          .htd-tile-glyph {
+            color: var(--htd-tile-tint);
+            font-size: 22cqmin;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: 0.02em;
+          }
+        </style>
+
+        <div
+          id="halftone-dissolve-clip"
+          class="htd-clip clip"
+          data-start="0"
+          data-duration="3.5"
+          data-track-index="0"
+        >
+          <div class="htd-stage">
+            <div class="htd-scene htd-scene-a">
+              <div class="htd-tile" style="--htd-tile-tint: var(--muted, #94a3b8)">
+                <span class="htd-tile-glyph" aria-hidden="true">A</span>
+              </div>
+            </div>
+            <canvas class="htd-ink" aria-hidden="true"></canvas>
+            <div class="htd-scene htd-scene-b">
+              <div class="htd-tile" style="--htd-tile-tint: var(--htd-accent, #71f5a7)">
+                <span class="htd-tile-glyph" aria-hidden="true">B</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("root--m1");
+            var stage = root.querySelector(".htd-stage");
+            var sceneA = root.querySelector(".htd-scene-a");
+            var sceneB = root.querySelector(".htd-scene-b");
+            var canvas = root.querySelector(".htd-ink");
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            function num(value, fallback, min, max) {
+              var n = Number(value);
+              if (!isFinite(n)) n = fallback;
+              return Math.max(min, Math.min(max, n));
+            }
+
+            var dotSize =
+              vars.dot_size === "small" || vars.dot_size === "large" ? vars.dot_size : "medium";
+            var direction =
+              vars.direction === "center" || vars.direction === "noise" ? vars.direction : "ltr";
+            var exit = vars.exit === "fade" || vars.exit === "up" ? vars.exit : "none";
+            // Each enum choice routes to a DIFFERENT contract token so the
+            // variable stays meaningful under a theme.
+            var accentColors = {
+              green: "var(--brand, #71f5a7)",
+              blue: "var(--accent, #61a8ff)",
+              violet: "var(--accent-2, #c5a3ff)",
+            };
+            var accent = Object.prototype.hasOwnProperty.call(accentColors, vars.accent)
+              ? vars.accent
+              : "green";
+            // The bundler mirrors composition variables as scoped CSS custom
+            // props, so this unit's own accent variable shadows the contract
+            // --accent token inside the subtree ("blue" is a valid CSS color
+            // and would render pure blue). When the shadow is present, fall
+            // back to the literal contract value instead of var(--accent).
+            var computedAccent = getComputedStyle(root).getPropertyValue("--accent").trim();
+            if (
+              computedAccent === "green" ||
+              computedAccent === "blue" ||
+              computedAccent === "violet"
+            ) {
+              accentColors.blue = "#61a8ff";
+            }
+            root.style.setProperty("--htd-accent", accentColors[accent]);
+
+            // SLOTS. Caller templates live at HOST DOCUMENT level (the mount
+            // wipes host-clip children, and templates never render).
+            var hostDoc = root.ownerDocument;
+            function fillSlot(scene, slotName) {
+              var slotTemplate = null;
+              try {
+                slotTemplate = hostDoc.querySelector('template[data-slot="' + slotName + '"]');
+              } catch (error) {
+                slotTemplate = null;
+              }
+              if (slotTemplate) {
+                scene.querySelector(".htd-tile").remove();
+                scene.appendChild(hostDoc.importNode(slotTemplate.content, true));
+              }
+            }
+            fillSlot(sceneA, "halftone-dissolve-a");
+            fillSlot(sceneB, "halftone-dissolve-b");
+
+            // Envelope.
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var OUT = exit === "none" ? 0 : 0.45;
+            var DISSOLVE = Math.min(1.3, Math.max(0.4, duration - OUT - 0.6));
+            var maxAt = Math.max(0.2, duration - DISSOLVE - OUT - 0.05);
+            var dissolveAt = num(vars.dissolve_at, 1.1, 0.2, maxAt);
+            var OUT_START = duration - OUT;
+
+            // Raster and clip-path basis, fixed once at mount.
+            var dpr = Math.min(2, Math.max(1, Number(window.devicePixelRatio) || 1));
+            var box = root.getBoundingClientRect();
+            var cssW = Math.max(1, Math.round(box.width) || 640);
+            var cssH = Math.max(1, Math.round(box.height) || 360);
+            canvas.width = Math.round(cssW * dpr);
+            canvas.height = Math.round(cssH * dpr);
+            var ctx = canvas.getContext("2d");
+
+            var probe = hostDoc.createElement("span");
+            probe.style.color = accentColors[accent];
+            root.appendChild(probe);
+            var inkColor = getComputedStyle(probe).color || "#71f5a7";
+            probe.remove();
+
+            // The grid: fixed cells with alternate rows offset half a pitch
+            // (the classic halftone stagger). Thresholds order the growth;
+            // a seeded jitter keeps every front granular instead of ruled.
+            var pitches = { small: 1 / 44, medium: 1 / 30, large: 1 / 20 };
+            var cell = Math.max(8, cssW * pitches[dotSize]);
+            var cols = Math.ceil(cssW / cell) + 2;
+            var rows = Math.ceil(cssH / cell) + 1;
+            var R_MAX = cell * 0.78; // overlapping full coverage
+            var dots = (function () {
+              var state = 0x4a17f03d;
+              function next() {
+                state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+                return state / 4294967296;
+              }
+              var list = [];
+              var maxDist = Math.hypot(cssW / 2, cssH / 2);
+              for (var r = 0; r < rows; r += 1) {
+                for (var c = 0; c < cols; c += 1) {
+                  var x = (c + (r % 2 === 0 ? 0.25 : 0.75)) * cell;
+                  var y = (r + 0.5) * cell;
+                  var base;
+                  if (direction === "center") {
+                    base = Math.hypot(x - cssW / 2, y - cssH / 2) / maxDist;
+                  } else if (direction === "noise") {
+                    base = next();
+                  } else {
+                    base = x / cssW;
+                  }
+                  var jitter = direction === "noise" ? 0 : (next() - 0.5) * 0.22;
+                  var th = Math.max(0, Math.min(1, base + jitter));
+                  list.push({ x: x, y: y, th: th * 0.62 });
+                }
+              }
+              return list;
+            })();
+
+            function clamp01(v) {
+              return v < 0 ? 0 : v > 1 ? 1 : v;
+            }
+            function smooth(v) {
+              return v * v * (3 - 2 * v);
+            }
+
+            // Per-dot growth: the window opens over 38 percent of progress
+            // after its threshold; the ink dot leads it by a small offset so
+            // each site pops as accent ink before B fills it.
+            function windowRadius(dot, p) {
+              return R_MAX * smooth(clamp01((p - dot.th) / 0.38));
+            }
+            function inkRadius(dot, p) {
+              return R_MAX * smooth(clamp01((p + 0.07 - dot.th) / 0.38));
+            }
+
+            // One progress object feeds one painter. The painter redraws the
+            // ink canvas from scratch and rebuilds B's clip-path string, all
+            // a pure function of P.p. The last applied clip string is cached
+            // only to skip identical style writes, never to skip repaints of
+            // changed frames.
+            var P = { p: 0 };
+            var lastClip = null;
+            function applyClip(value) {
+              if (value !== lastClip) {
+                sceneB.style.clipPath = value;
+                lastClip = value;
+              }
+            }
+            function paint() {
+              var p = P.p;
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              if (p >= 1) {
+                applyClip("none");
+                return;
+              }
+              if (p <= 0) {
+                applyClip('path("M 0 0 Z")');
+                return;
+              }
+              ctx.fillStyle = inkColor;
+              var parts = [];
+              for (var i = 0; i < dots.length; i += 1) {
+                var dot = dots[i];
+                var ri = inkRadius(dot, p);
+                if (ri > 0.25) {
+                  ctx.beginPath();
+                  ctx.arc(dot.x * dpr, dot.y * dpr, ri * dpr, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+                var rw = windowRadius(dot, p);
+                if (rw > 0.25) {
+                  var x0 = (dot.x + rw).toFixed(2);
+                  var xr = rw.toFixed(2);
+                  var yy = dot.y.toFixed(2);
+                  parts.push(
+                    "M " +
+                      x0 +
+                      " " +
+                      yy +
+                      " A " +
+                      xr +
+                      " " +
+                      xr +
+                      " 0 1 0 " +
+                      (dot.x - rw).toFixed(2) +
+                      " " +
+                      yy +
+                      " A " +
+                      xr +
+                      " " +
+                      xr +
+                      " 0 1 0 " +
+                      x0 +
+                      " " +
+                      yy +
+                      " Z",
+                  );
+                }
+              }
+              applyClip(parts.length ? 'path("' + parts.join(" ") + '")' : 'path("M 0 0 Z")');
+            }
+
+            gsap.set(stage, { opacity: 1, y: "0cqh" });
+
+            var tl = gsap.timeline({
+              paused: true,
+              onUpdate: paint,
+            });
+
+            // Anchor tween: spans the full authored duration so onUpdate
+            // (canvas + clip rebuild) fires for every eventful seek in [0, D]
+            // and holds keep tl.time() honest.
+            tl.to({ t: 0 }, { t: 1, duration: duration, ease: "none" }, 0);
+
+            // The dissolve: one plain-object progress tween. power1.inOut
+            // keeps the front unhurried at both ends (smallest-first pops,
+            // unforced merge).
+            tl.fromTo(P, { p: 0 }, { p: 1, duration: DISSOLVE, ease: "power1.inOut" }, dissolveAt);
+
+            // HOLD: dead still on B (clip released, ink canvas clear).
+
+            // OUT: optional departure; exit none holds until the frame cuts.
+            if (exit === "up") {
+              tl.to(stage, { y: "-4cqh", duration: OUT, ease: "power2.in" }, OUT_START);
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            } else if (exit === "fade") {
+              tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+            }
+
+            tl.seek(0);
+            paint();
+            window.__timelines = window.__timelines || {};
+            window.__timelines["halftone-dissolve"] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["halftone-dissolve-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

@@ -40,6 +40,13 @@ The CLI resolves the Evidence file path against the working directory. MCP
 clients pass an absolute path. REA reads and validates the saved record, then
 projects the requested view. The request stays small even for a large graph.
 
+For the request argument, `inspect-analysis-view` tries inline JSON before
+opening a file. If the request file has a name that is valid JSON, prefix it
+with `./`. For example, `rea inspect-analysis-view 123` treats `123` as a
+number and rejects it because the request must be an object. Use
+`rea inspect-analysis-view ./123` to read the request from the file.
+To read a file named `-`, use `./-` to avoid selecting standard input.
+
 An argument that accepts inline JSON or a JSON file path also accepts `-`, which
 reads the request from standard input, so a generated request needs no
 temporary file:
@@ -94,6 +101,16 @@ measures CLI command dispatch and result delivery; it is not provider-only or
 analysis-only time. The flag is off by default, and the record omits stages
 that REA did not measure. Root version reporting does not dispatch a command
 and has no command timing record.
+
+Commands such as `analyze-javascript-application` can also write
+`rea_progress` records to stderr. Keep stderr separate from the result and
+read it one line at a time. To extract the timing object with `jq` while
+keeping the original diagnostics:
+
+```bash
+rea analyze-javascript-application /absolute/path/to/app --json --timings > result.json 2> diagnostics.log
+jq -R 'fromjson? | .rea_timings? // empty' diagnostics.log
+```
 
 ## JSON Lines record output
 
@@ -249,7 +266,10 @@ explicit destination; existing files are preserved. Later
 `inspect-analysis-view` calls can page the exact parent from the saved bundle
 without reopening the assembly. See
 [CLI summary and saved member rows](../guides/managed/managed-code-analysis.md#cli-summary-and-saved-member-rows)
-for the complete command sequence. Omitted or `--detail complete` retains the
+for the complete command sequence. With `detail` omitted, the CLI and MCP
+return complete Evidence inline when it fits the
+[agent result budget](../reference/limits-and-recovery.md#agent-result-budget),
+and the retained summary otherwise; `--detail complete` always returns the
 full inline response.
 
 `compare-managed-members` is a composite command. It runs
@@ -2004,9 +2024,18 @@ Use `--json` to stream the result without TOON staging or to save it for a
 JSON consumer. Valued output flags (`--format`, `--filter-output`,
 `--token-limit`, `--token-offset`) accept `--flag value` or `--flag=value`; a
 missing value fails with `MISSING_OUTPUT_VALUE` before the command runs.
-Malformed format values and token windows fail with `INVALID_OUTPUT_VALUE` in the
-selected structured format. Token limits and offsets must be nonnegative safe
-integers; zero selects an empty window. These checks run before command execution. `--json` is indented on a terminal and compact when piped or
+Malformed format values and invalid token bounds fail with `INVALID_OUTPUT_VALUE`
+before command execution. These errors use YAML or JSONL when selected and
+JSON otherwise.
+
+For TOON and Markdown, token limits and offsets must be nonnegative safe
+integers. `--token-offset 0` starts at the beginning and returns the whole
+document if you omit the limit. `--token-limit 0` selects no tokens and
+still prints a truncation marker for a nonempty document. JSON, JSONL, YAML,
+CSV and TSV reject token windows with `UNSUPPORTED_OUTPUT_COMBINATION`, even
+for a zero offset. Use `--filter-output` or command pagination instead.
+
+`--json` is indented on a terminal and compact when piped or
 redirected, which keeps large results smaller for agents and scripts; pipe
 through `jq .` for indented files. A formatting refusal exits nonzero even when
 the underlying operation succeeded.

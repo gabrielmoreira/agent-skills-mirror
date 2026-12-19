@@ -1,0 +1,66 @@
+# System-level local dev (§13.9): service-a + Postgres + broker + MinIO.
+services:
+  service-a:
+    build:
+      context: ./services/service-a
+      dockerfile: ref-api/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      PGHOST: postgres-a
+      PGPORT: "5432"
+      PGDATABASE: service_a
+      PGUSER: service_a
+      PGPASSWORD: service_a_dev_only
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres-a:
+        condition: service_healthy
+
+  postgres-a:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: service_a
+      POSTGRES_PASSWORD: service_a_dev_only
+      POSTGRES_DB: service_a
+    shm_size: 256mb
+    volumes:
+      - postgres-a-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U service_a -d service_a"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  broker:
+    image: rabbitmq:3-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: broker_dev_only
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - broker-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minio_dev_only
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+volumes:
+  postgres-a-data:
+  broker-data:
+  minio-data:

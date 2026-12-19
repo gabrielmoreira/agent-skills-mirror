@@ -9,7 +9,7 @@ Other fstack skills this file names live at `../../<name>/SKILL.md` from this fi
 This session runs the build and keeps its context for decisions; subagents write the code. Build from the commit that holds the docs, one slice at a time in the spec's order, each slice through these two steps:
 
 1. **Build** in a fresh subagent, as the `build` role in [roles.md](../../chef/roles.md). Its brief opens with the brief's goal, then gives the absolute path of the implement skill to follow, the spec as its spec file, the slice and its acceptance checks as the done-check, and the branch: the first slice creates it, the others build on it. It follows implement up to its commit and reports the commits, the checks against the baseline, and the done-check's output. A report with a failing check gets a fresh subagent with the same brief and that report.
-2. **Review** the slice's commits as implement's review step says, starting its `judge` subagent from this session. Each fix goes to a fresh `build` subagent, with the slice's brief and the findings.
+2. **Review** the slice's commits as implement's review step says, starting its `judge` subagent from this session. Each fix goes back to the slice's `build` subagent with the findings, as [roles.md](../../chef/roles.md#escalate)'s Escalate section says.
 
 Without subagents, follow the implement skill here for each slice.
 

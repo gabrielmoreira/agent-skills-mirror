@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Ontos-AI/knowhere` — 26 default patterns, 0 followed patterns, 1 file(s) materialized.
+Mirror of `Ontos-AI/knowhere` — 26 default patterns, 1 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Ontos-AI/knowhere` — 26 default patterns, 0 followed patterns, 1 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 1 |
+| Followed pats | 1 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `Ontos-AI/knowhere` — 26 default patterns, 0 followed patterns, 1 fi
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/adr/0032-use-opensearch-by-default-and-support-postgresql-for-self-hosting.md`
 
 ## File Index
 
@@ -60,6 +60,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`docs/adr/0024-keep-postgresql-lexical-index-for-migration-rollback-only.md`](docs/adr/0024-keep-postgresql-lexical-index-for-migration-rollback-only.md) |
+| 3 | → | [`docs/adr/0032-use-opensearch-by-default-and-support-postgresql-for-self-hosting.md`](docs/adr/0032-use-opensearch-by-default-and-support-postgresql-for-self-hosting.md) |
 
 ---
 

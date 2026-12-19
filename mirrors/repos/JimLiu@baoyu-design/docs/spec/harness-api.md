@@ -438,14 +438,16 @@ folder id is `fld_` and 10 to 40 lowercase letters and digits.
 | --- | --- | --- |
 | `GET /api/open-artifacts.folders` | | `{ folders, limits }`: every folder as a `FolderView`, and the limits `{ depth: 8, folders: 1000, children: 1000, name: 200 }` |
 | `POST /api/open-artifacts.folders.create` | `{ name, parentId?, description?, source?, follow?, artifacts? }` (`parentId` absent or `null`: the top level) | 201 `{ folder }` |
-| `POST /api/open-artifacts.folders.update` | `{ id, name?, pinned?, description?, home?, follow?, etag? }` | `{ folder }`; a name that is the same once checked changes nothing |
+| `POST /api/open-artifacts.folders.update` | `{ id, name?, pinned?, description?, home?, follow?, designSystem?, etag? }` | `{ folder }`; a name that is the same once checked changes nothing |
 | `POST /api/open-artifacts.folders.delete` | `{ id, etag?, contents? }` | `{ moved: { artifacts, folders } }`: how many moved up a level |
 | `POST /api/open-artifacts.folders.move` | `{ kind: "artifact" \| "folder", id, to, from?, confirm?, publish? }` (`to`: a folder id, or `null` for the top level) | `{ kind, id, folderId, folder? }`: where it is now, and a moved folder as it is now |
 | `GET /api/open-artifacts.folders.suggestions?id=` | | `{ id, suggestions }`: the artifacts of the folder's source in no folder, newest first, each `{ id, title, type, updatedAt, source }` |
 | `POST /api/open-artifacts.folders.suggestions.dismiss` | `{ id, artifacts }` | `{ id, suggestions }`: those passed over are not suggested again |
+| `GET /api/open-artifacts.design-systems.default` | | `{ you }`: the design system the person made their own default (an id, or `null`) |
+| `POST /api/open-artifacts.design-systems.default` | `{ id, level: "you", on }` | `{ you }`; `on: false` clears it only when it is that one. Refused (`403 not_granted`) to a caller that sends `X-Open-Artifacts-Agent`; anything but a design system is `design_system_invalid` |
 
 A `FolderView` is `{ id, name, parentId, path, createdAt, updatedAt, pinned, etag, shared, can, description?, home,
-source?, follow, suggested?, shares?, sharedBy?, ended? }`. `parentId` is `null` at the top level. `path` is the folders
+source?, follow, suggested?, shares?, sharedBy?, ended?, designSystem? }`. `parentId` is `null` at the top level. `path` is the folders
 it is in, from the top down, each `{ id, name }`. `etag` is a string that changes on every write of the folder; give it
 back as `etag` in `folders.update` and `folders.delete` to refuse a write made over a change you have not seen. `can`
 lists what can be done with it: `add_artifact`, `add_child`, `delete`, `delete_keeps`, `move` and `rename`, and `share`
@@ -453,6 +455,12 @@ when sharing is on and some site takes folders. On this computer:
 
 - `description` is plain text of at most 2,000 characters (`folder_description_invalid`); an empty one clears it.
 - `home` is an artifact directly in the folder, or `null` (`folder_home_invalid` for any other).
+- `designSystem` in `folders.update` is a design system (an id or URL) filed in the folder or a folder above it, or
+  `null` for none (`design_system_invalid` for any other). The view's `designSystem` is `{ id, title, from }`, the one
+  that applies to new designs and decks in the folder: its own, else the nearest folder above's (`from` is the folder
+  that chose it). One in the trash or moved out of that folder's chain is passed over. An artifact's view carries
+  `designDefault: { you: true }` when it is the person's own default (`design-systems.default`, kept in
+  `design-systems.json` in the Open Artifacts folder).
 - `source` is `{ kind: "project", project }` (a folder on disk) or `{ kind: "session", harness, session }`. Its
   artifacts in no folder are `suggested` (a count; `folders.suggestions` lists them). `folders.create` with a `source`
   and no `artifacts` files the source's artifacts that are in no folder yet; `artifacts` (ids or URLs) are filed in the

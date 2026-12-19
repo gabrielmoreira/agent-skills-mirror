@@ -1,0 +1,642 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/components/multiplayer-cursors, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; the composition it mounts (multiplayer-cursors.html) put into the page, sized and scoped as HyperFrames mounts it (its box given the size its composition declares and its variables as CSS custom properties, the ids it shares with the page renamed, its scripts in a scope of their own); GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+
+<html data-composition-variables='[
+    { "id": "cursorCount", "type": "number", "role": "content", "label": "Cursor count", "description": "Number of labeled collaborator cursors.", "default": 4, "min": 2, "max": 6, "step": 1 },
+    { "id": "labels", "type": "string", "role": "content", "label": "Labels", "description": "Comma-separated cursor names, in order.", "default": "Ana,Ken,Wen,Mia" }
+  ]' lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Multiplayer Cursors, Demo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg, #05070d);
+      }
+
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 46%,
+            color-mix(in srgb, var(--accent, #38bdf8) 12%, transparent),
+            transparent 34%
+          ),
+          linear-gradient(145deg, var(--bg, #0b1220), var(--bg, #05070d) 68%);
+      }
+
+      .mount-card {
+        --bg: #0b1120;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --surface: #e2e8f0;
+        --border: #475569;
+        --brand: #a3e635;
+        --accent: #38bdf8;
+        --font-display: Inter, system-ui, sans-serif;
+        --font-body: Inter, system-ui, sans-serif;
+        --font-mono: ui-monospace, monospace;
+        --radius: 999px;
+        --space-1: 0.7cqw;
+        --space-2: 1.25cqw;
+        --space-3: 2.4cqw;
+        --dur-beat: 0.55s;
+        --ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+        --ease-emphasis: cubic-bezier(0.19, 1, 0.22, 1);
+        position: absolute;
+        width: 54%;
+        height: 56%;
+        left: 23%;
+        top: 22%;
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, var(--border, #94a3b8) 28%, transparent);
+        border-radius: 36px;
+        background:
+          linear-gradient(
+            color-mix(in srgb, var(--border, #94a3b8) 5.5%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--border, #94a3b8) 5.5%, transparent) 1px,
+            transparent 1px
+          ),
+          radial-gradient(circle at 50% 50%, var(--bg, #162238), var(--bg, #0b1120) 64%);
+        background-size:
+          52px 52px,
+          52px 52px,
+          100% 100%;
+        box-shadow:
+          0 40px 100px color-mix(in srgb, var(--bg, #000000) 46%, transparent),
+          inset 0 1px 0 color-mix(in srgb, var(--fg, #ffffff) 5%, transparent);
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "Labeled collaborator cursors with token-derived colors and soft glows drift from spread positions into a shared center zone, proving live multiplayer presence.",
+ "class": "cursor",
+ "tags": [
+  "cursor",
+  "pointer",
+  "multiplayer",
+  "collaboration",
+  "presence",
+  "loop",
+  "prove"
+ ],
+ "seconds": 6,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  },
+  {
+   "name": "cursorCount",
+   "type": "number",
+   "default": 4,
+   "min": 2,
+   "max": 6,
+   "what": "Number of labeled collaborator cursors."
+  },
+  {
+   "name": "labels",
+   "type": "text",
+   "default": "Ana,Ken,Wen,Mia",
+   "maxLength": 200,
+   "what": "Comma-separated cursor names, in order."
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {"cursorCount":6,"labels":"Iris,Noah,Sam,Jo,Lee,Zed"};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":0,"cue":"click","gain":0.5}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="multiplayer-cursors-demo"
+      data-start="0"
+      data-width="1920"
+      data-height="1080"
+      data-duration="6"
+      data-fps="30"
+    >
+      <div
+        id="multiplayer-cursors-mount"
+        class="mount-card clip"
+        data-composition-id="multiplayer-cursors"
+       
+        data-variable-values='{"cursorCount":6,"labels":"Iris,Noah,Sam,Jo,Lee,Zed"}'
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        data-width="1037"
+        data-height="605"
+       data-popost-variables="--cursorcount: 6; --labels: Iris,Noah,Sam,Jo,Lee,Zed;" data-popost-host>
+      <div id="root--m1" data-composition-id="multiplayer-cursors" data-duration="6" data-fps="30" style="width: 100%; height: 100%;">
+        <style>
+          *,
+          *::before,
+          *::after {
+            box-sizing: border-box;
+          }
+
+          /* Root: elastic and position-blind. The host owns its box. Styled by
+             #root--m1 so composition scoping continues to match after mounting. */
+          #root--m1 {
+            position: absolute;
+            inset: 0;
+            container-type: size;
+            isolation: isolate;
+            overflow: hidden;
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-body, Inter, system-ui, sans-serif);
+          }
+
+          .mc-clip,
+          .mc-stage,
+          .mc-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+          }
+
+          .mc-stage {
+            transform-origin: center;
+          }
+
+          /* EDIT ZONE: the focus ring is only a neutral convergence landmark.
+             Keep it secondary to the cursors and derived from theme tokens. */
+          .mc-focus {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 15cqw;
+            aspect-ratio: 1;
+            border: 0.18cqw solid color-mix(in srgb, var(--border, #334155) 72%, transparent);
+            border-radius: var(--radius, 999cqw);
+            background: radial-gradient(
+              circle,
+              color-mix(in srgb, var(--surface, #1e293b) 78%, transparent) 0 28%,
+              color-mix(in srgb, var(--brand, #22c55e) 18%, transparent) 30% 48%,
+              transparent 70%
+            );
+            box-shadow:
+              0 0 8cqw color-mix(in srgb, var(--accent, #38bdf8) 16%, transparent),
+              inset 0 0 2.4cqw color-mix(in srgb, var(--brand, #22c55e) 16%, transparent);
+            transform: translate(-50%, -50%);
+            opacity: 0.78;
+          }
+
+          .mc-focus::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1.35cqw;
+            aspect-ratio: 1;
+            border-radius: var(--radius, 999cqw);
+            background: var(--brand, #22c55e);
+            box-shadow: 0 0 2.4cqw color-mix(in srgb, var(--brand, #22c55e) 55%, transparent);
+            transform: translate(-50%, -50%);
+          }
+
+          .mc-layer {
+            z-index: 2;
+          }
+
+          /* INVARIANT: each cursor is a sized block. GSAP owns only x, y,
+             rotation, scale, and opacity, so seeked spatial state is stable. */
+          .mc-cursor {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: block;
+            width: 20cqw;
+            height: 10cqh;
+            color: var(--mc-color, var(--brand, #22c55e));
+            transform-origin: 0 0;
+            will-change: transform, opacity;
+          }
+
+          .mc-cursor[data-tone="0"] {
+            --mc-color: var(--brand, #22c55e);
+          }
+
+          .mc-cursor[data-tone="1"] {
+            --mc-color: var(--accent, #38bdf8);
+          }
+
+          .mc-cursor[data-tone="2"] {
+            --mc-color: color-mix(
+              in oklch longer hue,
+              var(--brand, #22c55e) 72%,
+              var(--accent, #38bdf8)
+            );
+          }
+
+          .mc-cursor[data-tone="3"] {
+            --mc-color: color-mix(
+              in oklch longer hue,
+              var(--brand, #22c55e) 44%,
+              var(--accent, #38bdf8)
+            );
+          }
+
+          .mc-cursor[data-tone="4"] {
+            --mc-color: color-mix(in oklch, var(--brand, #22c55e) 38%, var(--accent, #38bdf8));
+          }
+
+          .mc-cursor[data-tone="5"] {
+            --mc-color: color-mix(in srgb, var(--accent, #38bdf8) 68%, var(--fg, #f8fafc));
+          }
+
+          .mc-glow {
+            position: absolute;
+            left: -6.5cqw;
+            top: -6.5cqw;
+            z-index: -1;
+            width: 16cqw;
+            aspect-ratio: 1;
+            border-radius: var(--radius, 999cqw);
+            background: radial-gradient(
+              circle,
+              color-mix(in srgb, var(--mc-color, var(--brand, #22c55e)) 44%, transparent),
+              transparent 72%
+            );
+            filter: blur(1.4cqw);
+            opacity: 0.58;
+          }
+
+          .mc-pointer {
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: block;
+            width: 4.8cqw;
+            height: 4.8cqw;
+            filter: drop-shadow(
+              0 0.45cqw 0.7cqw color-mix(in srgb, var(--bg, #0b1120) 58%, transparent)
+            );
+          }
+
+          .mc-pointer path {
+            fill: currentColor;
+            stroke: var(--fg, #f8fafc);
+            stroke-width: 1.35;
+            stroke-linejoin: round;
+          }
+
+          .mc-label {
+            position: absolute;
+            left: 3.45cqw;
+            top: 3.55cqw;
+            display: block;
+            max-width: 15cqw;
+            overflow: hidden;
+            padding: var(--space-1, 0.7cqw) var(--space-2, 1.25cqw);
+            border: 0.12cqw solid color-mix(in srgb, var(--fg, #f8fafc) 30%, transparent);
+            border-radius: var(--radius, 1.2cqw);
+            border-top-left-radius: 0.32cqw;
+            background: color-mix(
+              in srgb,
+              var(--mc-color, var(--brand, #22c55e)) 84%,
+              var(--surface, #1e293b)
+            );
+            color: var(--fg, #0b1120);
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            font-size: 2.15cqw;
+            font-weight: 720;
+            line-height: 1;
+            letter-spacing: 0.01em;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow:
+              0 0.65cqw 1.5cqw color-mix(in srgb, var(--bg, #0b1120) 32%, transparent),
+              inset 0 0.12cqw 0 color-mix(in srgb, var(--fg, #f8fafc) 22%, transparent);
+          }
+        </style>
+
+        <div
+          id="multiplayer-cursors-clip"
+          class="mc-clip clip"
+          data-start="0"
+          data-duration="6"
+          data-track-index="0"
+        >
+          <div class="mc-stage">
+            <div class="mc-focus" aria-hidden="true"></div>
+            <div class="mc-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <script src="../lib/gsap.min.js"></script>
+        <script>window.__popostMount(document.currentScript);(function () {
+          (function () {
+            "use strict";
+
+            var root = document.currentScript.closest("#root--m1") || document.getElementById("root--m1");
+            // Literal by contract: mount flattening strips data-composition-id
+            // from the mounted inner root before this registration is consumed.
+            var compositionId = "multiplayer-cursors";
+            var stage = root.querySelector(".mc-stage");
+            var layer = root.querySelector(".mc-layer");
+
+            // EDIT ZONE: variable defaults mirror the outer declaration.
+            // getVariables owns the declared-defaults-plus-host-overrides merge.
+            var vars =
+              window.__hyperframes && window.__hyperframes.getVariables
+                ? window.__hyperframes.getVariables()
+                : {};
+
+            // INVARIANT: count is always an integer in the declared 2 to 6 range.
+            var rawCount = Number(vars.cursorCount);
+            var cursorCount = Math.max(
+              2,
+              Math.min(6, Number.isFinite(rawCount) ? Math.round(rawCount) : 4),
+            );
+            var rawLabels = vars.labels == null ? "Ana,Ken,Wen,Mia" : String(vars.labels);
+            var parsedLabels = rawLabels.split(",").map(function (label) {
+              return label.trim();
+            });
+
+            // Authored percentages are the single source for every path. Each
+            // row is start, gather, drift, then the matching rotations.
+            var WAYPOINTS = [
+              { start: [10, 16], gather: [42, 40], drift: [46, 36], rotation: [-10, 2, 6] },
+              { start: [66, 12], gather: [52, 38], drift: [58, 42], rotation: [8, -3, 4] },
+              { start: [76, 38], gather: [57, 49], drift: [54, 55], rotation: [12, 3, -4] },
+              { start: [64, 76], gather: [53, 59], drift: [48, 57], rotation: [-8, 4, -3] },
+              { start: [20, 76], gather: [43, 60], drift: [38, 55], rotation: [9, -4, 5] },
+              { start: [7, 46], gather: [38, 50], drift: [42, 45], rotation: [-12, 3, -5] },
+            ];
+            var POINTER_SVG =
+              '<svg class="mc-pointer" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87c.48 0 .72-.58.38-.92L5.94 2.47a.5.5 0 0 0-.44.74Z" /></svg>';
+            var cursors = [];
+
+            for (var index = 0; index < cursorCount; index += 1) {
+              var cursor = document.createElement("div");
+              cursor.className = "mc-cursor";
+              cursor.dataset.tone = String(index);
+              cursor.innerHTML = '<span class="mc-glow"></span>' + POINTER_SVG;
+
+              var label = document.createElement("span");
+              label.className = "mc-label";
+              label.textContent = parsedLabels[index] || "Guest " + (index + 1);
+              cursor.appendChild(label);
+              layer.appendChild(cursor);
+              cursors.push({ element: cursor, path: WAYPOINTS[index] });
+            }
+
+            // RETIME RANGE: fixed envelope values and authored motion cadence.
+            // HOLD alone expands. Finite drift legs are floored, then stretched
+            // evenly to fill their remaining window without overshooting OUT.
+            var IN_BASE = 0.7;
+            var OUT_BASE = 0.5;
+            var STAGE_IN_BASE = 0.42;
+            var REVEAL_BASE = 0.26;
+            var REVEAL_STAGGER_BASE = 0.055;
+            var MOVE_STAGGER_BASE = 0.035;
+            var CONVERGE_BASE = 1.35;
+            var beat = parseFloat(getComputedStyle(root).getPropertyValue("--dur-beat")) || 0.55;
+            var DRIFT_LEG_BASE = Math.max(0.55, beat * 1.45);
+
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "6"));
+            var totalBase = IN_BASE + OUT_BASE;
+            var envelopeScale = duration < totalBase ? duration / totalBase : 1;
+            var IN = IN_BASE * envelopeScale;
+            var OUT = OUT_BASE * envelopeScale;
+            var STAGE_IN = STAGE_IN_BASE * envelopeScale;
+            var REVEAL = REVEAL_BASE * envelopeScale;
+            var REVEAL_STAGGER = REVEAL_STAGGER_BASE * envelopeScale;
+            var MOVE_STAGGER = MOVE_STAGGER_BASE * envelopeScale;
+            var HOLD = Math.max(0, duration - (IN + OUT));
+            var HOLD_START = IN;
+            var OUT_START = IN + HOLD;
+            var CONVERGE = Math.min(CONVERGE_BASE * envelopeScale, HOLD);
+            var DRIFT_START = HOLD_START + CONVERGE;
+            var DRIFT_WINDOW = Math.max(0, HOLD - CONVERGE);
+
+            gsap.set(stage, { opacity: 0, scale: 0.97 });
+            cursors.forEach(function (cursor) {
+              gsap.set(cursor.element, {
+                x: cursor.path.start[0] + "cqw",
+                y: cursor.path.start[1] + "cqh",
+                rotation: cursor.path.rotation[0],
+                opacity: 0,
+                scale: 0.92,
+              });
+            });
+
+            var tl = gsap.timeline({ paused: true });
+
+            // IN: emphatic layer settle and deterministic per-cursor reveal.
+            tl.to(stage, { opacity: 1, scale: 1, duration: STAGE_IN, ease: "power3.out" }, 0);
+            cursors.forEach(function (cursor, index) {
+              tl.to(
+                cursor.element,
+                { opacity: 1, scale: 1, duration: REVEAL, ease: "power2.out" },
+                index * REVEAL_STAGGER,
+              );
+            });
+
+            // HOLD: authored sine convergence, then a finite center-zone loop.
+            if (CONVERGE > 0) {
+              cursors.forEach(function (cursor, index) {
+                var moveDelay = Math.min(index * MOVE_STAGGER, CONVERGE * 0.35);
+                tl.to(
+                  cursor.element,
+                  {
+                    x: cursor.path.gather[0] + "cqw",
+                    y: cursor.path.gather[1] + "cqh",
+                    rotation: cursor.path.rotation[1],
+                    duration: Math.max(0.001, CONVERGE - moveDelay),
+                    ease: "sine.inOut",
+                  },
+                  HOLD_START + moveDelay,
+                );
+              });
+            }
+
+            if (DRIFT_WINDOW >= DRIFT_LEG_BASE) {
+              cursors.forEach(function (cursor, index) {
+                var driftDelay = Math.min(index * MOVE_STAGGER, DRIFT_WINDOW * 0.12);
+                var cursorWindow = Math.max(0, DRIFT_WINDOW - driftDelay);
+                var driftLegCount = Math.max(1, Math.floor(cursorWindow / DRIFT_LEG_BASE));
+                var driftLeg = cursorWindow / driftLegCount;
+                var driftRepeat = Math.max(0, driftLegCount - 1);
+                tl.fromTo(
+                  cursor.element,
+                  {
+                    x: cursor.path.gather[0] + "cqw",
+                    y: cursor.path.gather[1] + "cqh",
+                    rotation: cursor.path.rotation[1],
+                  },
+                  {
+                    x: cursor.path.drift[0] + "cqw",
+                    y: cursor.path.drift[1] + "cqh",
+                    rotation: cursor.path.rotation[2],
+                    duration: driftLeg,
+                    ease: "sine.inOut",
+                    immediateRender: false,
+                    yoyo: true,
+                    repeat: driftRepeat,
+                  },
+                  DRIFT_START + driftDelay,
+                );
+              });
+            }
+
+            // OUT: asymmetric accelerated fade, while HOLD motion resolves.
+            tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+
+            tl.seek(0);
+
+            window.__timelines = window.__timelines || {};
+            window.__timelines[compositionId] = tl;
+          })();
+        })();</script>
+      </div>
+    </div>
+    </div>
+
+    <script src="../lib/gsap.min.js"></script>
+    <script>
+      // Static host only. The mounted primitive owns all visible motion.
+      window.__timelines = window.__timelines || {};
+      window.__timelines["multiplayer-cursors-demo"] = gsap.timeline({ paused: true });
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>

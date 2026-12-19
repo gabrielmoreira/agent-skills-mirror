@@ -77,7 +77,9 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 会话 id 来自 profile 的 `sessionEnv`。如果你的应用在它打开的每个终端里都设置这个变量，连人自己运行的命令也有（比如 Orca 的 `ORCA_PANE_KEY`），它就不能当 `sessionEnv`，因为 `sessionEnv` 会把命令标记为 agent 的；改在命令行上指明：`mcp --harness my-agent --session-env MY_PANE_ID`。
 
-如果你的应用给所有会话只启动一个 MCP 服务器，而且是在一个不属于任何会话的文件夹里启动的（MiniMax Code 在主目录里启动它），就给桥加上 `--no-workspace`（或设 `OPEN_ARTIFACTS_NO_WORKSPACE=1`）：它不报工作区，每次调用都归到你的 hook 登记的会话（先按进程的祖先关系找，找不到就用你的 harness 最近见到的会话），作品放进那个会话的文件夹。要是把那个文件夹报成工作区，它对不上任何会话，作品也会落在那里。
+多个会话共用一个 MCP 服务器时，在每次调用的 `params._meta` 里用 `sessionId`、`threadId` 或 `conversationId` 传会话 ID，和 hook 登记的 ID 保持一致。知道工作区的绝对路径时，一并传入 `workspace`。如果进程在会话的工作目录之外启动，用 `--no-workspace` 或 `OPEN_ARTIFACTS_NO_WORKSPACE=1` 让桥省略进程自己的目录。
+
+没有 ID 时，daemon 先找只属于一个会话的进程，再找这个应用近期唯一匹配的会话。给了工作区就只在其中查找。共用的父进程和 hook 的先后顺序都不能区分会话。若仍有多个候选，新作品暂时没有归属，评论等会话接手后再送达。有工作区时照常按工作区选目录，没有时默认放在用户的 Open Artifacts 文件夹。受限的 daemon 要求提供工作区。如果请求与桥指定的工作区冲突，就会拒绝创建作品。
 
 带不了运行时、但能带 MCP 服务器和 hook 的插件，可以让两者都经过第 0 层的轻量启动器运行，MiniMax Code 的插件就是这样（`plugins/minimax`：skill 原样不动，`scripts/open-artifacts.mjs` 由 `packages/daemon/src/light-launcher.ts` 打包而成）。启动器遇到 `hook` 从不下载，因为应用只给 hook 几秒钟：电脑上没有运行时时，hook 什么也不做，由 MCP 服务器第一次启动时下载。
 

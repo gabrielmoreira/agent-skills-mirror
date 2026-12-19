@@ -119,5 +119,5 @@ folder with `${PLUGIN_ROOT}` expanded and `PLUGIN_ROOT` set. The hook commands w
 stdin (`hook_event_name`, `session_id`) and `DEVIN_PROJECT_DIR`. The session was registered with the project's
 folder, a whiteboard made through the tools landed in `<project>/artifacts/`, owned by `devin:<session>`, and
 messages that waited came back as added context and as `Stop`'s reason. Not checked: Windows (the shell Devin runs a
-hook command in there), and Devin Desktop running several sessions from one background process, where the daemon may
-tie the MCP server to the most recent session.
+hook command in there), and Devin Desktop running several sessions from one background process, where the daemon
+needs a conversation ID or a unique match to route comments.

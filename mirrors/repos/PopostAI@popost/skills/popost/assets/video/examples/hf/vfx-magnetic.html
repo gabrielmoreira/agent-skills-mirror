@@ -1,0 +1,660 @@
+<!doctype html>
+<!--
+  Adapted from HyperFrames (https://github.com/heygen-com/hyperframes), registry/blocks/vfx-magnetic, commit a8332860c396e9224d42b7ea2a9cc8f42918c961.
+  Copyright 2026 HeyGen, Inc. Licensed under the Apache License, Version 2.0; the licence text is in the popost
+  Skill's THIRD_PARTY_NOTICES. Changed for the popost Skill (tools/video/port-hyperframes.mjs): its comments removed; HTML drawn into a canvas (the experimental drawElementImage) from a picture of the element taken when the page has loaded, where the browser has no such API; its deferred calls (setTimeout) run when the page has loaded, before the first frame; GSAP loaded from the project (../lib/gsap.min.js) instead of a CDN; the 1920x1080 composition scaled into the scene's canvas (parameter "fit"); HyperFrames variables declared as parameters; its root-level clips laid out as HyperFrames lays them out; its clips shown and hidden from the scene's time; sound cues derived from its tweens.
+-->
+<html lang="en">
+  <head>
+<script>
+  /* popost: deferred calls (setTimeout) run in order when the page has loaded, before the first frame. */
+  (function () {
+    var queue = [], n = 0, done = false;
+    var flush = function () { for (var k = 0; queue.length && k < 100000; k++) { var c = queue.shift(); if (!c.cancelled) c.f.apply(null, c.args); } };
+    window.__popostLater = function (f, ms) { var c = { f: typeof f === 'function' ? f : function () {}, args: Array.prototype.slice.call(arguments, 2), id: ++n }; queue.push(c); if (done) flush(); return c.id; };
+    window.__popostCancel = function (id) { queue.forEach(function (c) { if (c.id === id) c.cancelled = true; }); };
+    window.addEventListener('load', function () { done = true; flush(); });
+  })();
+</script>
+<script>
+  /* popost: HTML drawn into a canvas from a picture of the element taken when the page has loaded. */
+  (function () {
+    var C2 = window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype;
+    if (!C2 || typeof C2.drawElementImage === 'function') return;
+    if (!('layoutSubtree' in HTMLCanvasElement.prototype)) Object.defineProperty(HTMLCanvasElement.prototype, 'layoutSubtree', { configurable: true, get: function () { return this.hasAttribute('layoutsubtree'); }, set: function (v) { if (v) this.setAttribute('layoutsubtree', ''); else this.removeAttribute('layoutsubtree'); } });
+    var shots = new Map();
+    var inline = function (from, to) {
+      var cs = getComputedStyle(from), out = '';
+      for (var i = 0; i < cs.length; i++) out += cs[i] + ':' + cs.getPropertyValue(cs[i]) + ';';
+      to.setAttribute('style', out);
+      for (var k = 0; k < from.children.length; k++) inline(from.children[k], to.children[k]);
+    };
+    var picture = function (el) {
+      var c = el.closest('canvas'), w = (c && c.width) || 1920, h = (c && c.height) || 1080;
+      var clone = el.cloneNode(true);
+      inline(el, clone);
+      clone.style.position = 'absolute'; clone.style.left = '0px'; clone.style.top = '0px'; clone.style.visibility = 'visible';
+      var xml = new XMLSerializer().serializeToString(clone);
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:' + w + 'px;height:' + h + 'px;overflow:hidden">' + xml + '</div></foreignObject></svg>';
+      var img = new Image(w, h);
+      img.alt = '';
+      img.style.cssText = 'position:absolute;left:-99999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      document.body.appendChild(img);
+      return img;
+    };
+    var shotOf = function (el) { if (!shots.has(el)) shots.set(el, picture(el)); return shots.get(el); };
+    var take = function () { document.querySelectorAll('canvas[layoutsubtree] > *').forEach(shotOf); };
+    window.addEventListener('DOMContentLoaded', take);
+    var when = function (img, draw) { if (img.complete && img.naturalWidth) draw(); else img.decode().then(draw, function () {}); };
+    C2.drawElementImage = function (el, x, y, w, h) {
+      var ctx = this, img = shotOf(el);
+      when(img, function () { ctx.drawImage(img, x || 0, y || 0, w || img.naturalWidth, h || img.naturalHeight); });
+    };
+    var GL = window.WebGL2RenderingContext && WebGL2RenderingContext.prototype;
+    if (GL) GL.texElementImage2D = function (target, level, ifmt, fmt, type, el) {
+      var gl = this, img = shotOf(el), tex = gl.getParameter(target === gl.TEXTURE_CUBE_MAP ? gl.TEXTURE_BINDING_CUBE_MAP : gl.TEXTURE_BINDING_2D);
+      when(img, function () { var was = gl.getParameter(gl.TEXTURE_BINDING_2D); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(target, level, ifmt, fmt, type, img); gl.bindTexture(gl.TEXTURE_2D, was); });
+    };
+    HTMLCanvasElement.prototype.requestPaint = function () {
+      var c = this, imgs = Array.prototype.map.call(c.children, shotOf);
+      Promise.all(imgs.map(function (i) { return i.decode().catch(function () {}); })).then(function () { var e = new Event('paint'); if (typeof c.onpaint === 'function') c.onpaint(e); c.dispatchEvent(e); });
+    };
+  })();
+</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Magnetic Cursor — HTML-in-Canvas</title>
+    <script src="../lib/gsap.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #0c0c0c;
+        overflow: hidden;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: #e8e8e8;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0c0c0c;
+      }
+      canvas {
+        display: block;
+      }
+
+      .page-content {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: #e8e8e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .page-inner {
+        max-width: 900px;
+        padding: 0 48px;
+      }
+      .heading {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        color: #f0f0f0;
+        margin-bottom: 32px;
+      }
+      .heading em {
+        font-style: normal;
+        color: #70c7ed;
+      }
+      .body-text {
+        font-size: 22px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 24px;
+      }
+      .body-text:last-of-type {
+        margin-bottom: 48px;
+      }
+      .hint {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.3);
+        font-family: ui-monospace, "SF Mono", monospace;
+        margin-bottom: 48px;
+        letter-spacing: 0.02em;
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: rgba(112, 199, 237, 0.12);
+      }
+      .card-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 8px;
+      }
+      .card-desc {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Subtitles */
+      .subtitle-bar {
+        position: absolute;
+        bottom: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        pointer-events: none;
+      }
+      .subtitle {
+        font-size: 28px;
+        font-weight: 500;
+        color: white;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 12px 32px;
+        border-radius: 8px;
+        backdrop-filter: blur(8px);
+        white-space: nowrap;
+        opacity: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      /* Cursor dot */
+      .cursor-dot {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(112, 199, 237, 0.8);
+        box-shadow:
+          0 0 20px rgba(112, 199, 237, 0.5),
+          0 0 40px rgba(112, 199, 237, 0.3);
+        z-index: 10;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+      }
+    </style>
+  <style id="popost-fit">
+  html, body { margin: 0 !important; width: 1280px; height: 720px; overflow: hidden !important; }
+  :where(html, body) { background: #000000; }
+  #popost-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+</style>
+<script type="application/json" id="popost-params">
+{
+ "about": "VFX composition block",
+ "class": "3d",
+ "tags": [
+  "html-in-canvas",
+  "webgl"
+ ],
+ "seconds": 15,
+ "params": [
+  {
+   "name": "fit",
+   "type": "choice",
+   "default": "contain",
+   "options": [
+    "contain",
+    "cover"
+   ],
+   "what": "how the 1920x1080 composition is fitted into the canvas: whole with bars, or filling it and cropped"
+  }
+ ],
+ "values": {}
+}
+</script>
+<script>
+  /* popost: the scene's parameters stand in for HyperFrames variables; random numbers are seeded; the composition is
+     scaled into the canvas; clips are shown and hidden from the scene's time. */
+  (function () {
+    var block = document.getElementById('popost-params');
+    var values = block ? (JSON.parse(block.textContent).values || {}) : {};
+    var vars = {};
+    Object.keys(values).forEach(function (k) { if (k !== 'fit') vars[k] = values[k] === 'true' ? true : values[k] === 'false' ? false : values[k]; });
+    window.__hyperframes = { getVariables: function () { return vars; } };
+    var seed = 20240229;
+    window.__popostRandom = function () { seed = (seed + 0x6d2b79f5) >>> 0; var t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    // HyperFrames variables as CSS custom properties (runtime/getVariables.ts, compositionLoader.ts). A mounted
+    // composition's host lists its variables (data-popost-variables, written by the port): before the composition's
+    // scripts run it gets those no rule gives it yet (an inherited value counts), and after them the rest; a value given
+    // by a parameter always wins.
+    var cssName = function (id) { return '--' + (String(id).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'node'); };
+    var givenId = function (n) { return Object.keys(values).filter(function (id) { return id !== 'fit' && cssName(id) === n; })[0]; };
+    var hostVars = function (h, early) {
+      (h.getAttribute('data-popost-variables') || '').split(';').forEach(function (d) {
+        var i = d.indexOf(':'), n = d.slice(0, i).trim(), k = givenId(n);
+        if (i < 0 || !n) return;
+        if (k !== undefined) h.style.setProperty(n, String(vars[k]));
+        else if (!(h.style.getPropertyValue(n) || (early ? getComputedStyle(h).getPropertyValue(n) : '')).trim()) h.style.setProperty(n, d.slice(i + 1).trim());
+      });
+    };
+    // Root-level clips laid out as HyperFrames lays them out (runtime/init.ts, applyCompositionSizing and applyClipLayout):
+    // its root composition (one marked data-root="true", else the first element with a data-composition-id, which is the
+    // page's <html> when that has one) gets its declared size, a position and overflow hidden; each child of it with a
+    // data-start is placed absolute unless it is absolute or fixed already, and given its declared size, or 100% where it
+    // measures 0. A composition box deeper in the page keeps the position its page gives it.
+    var layout = function () {
+      var hroot = document.querySelector('[data-composition-id][data-root="true"]') || document.querySelector('[data-composition-id]');
+      if (!hroot) return;
+      var px = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n + 'px' : null; };
+      var rw = px(hroot.getAttribute('data-width')), rh = px(hroot.getAttribute('data-height'));
+      if (rw) { hroot.style.width = rw; hroot.style.setProperty('--comp-width', rw); }
+      if (rh) { hroot.style.height = rh; hroot.style.setProperty('--comp-height', rh); }
+      if (!hroot.style.position) hroot.style.position = 'relative';
+      hroot.style.overflow = 'hidden';
+      Array.prototype.forEach.call(hroot.children, function (el) {
+        if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName) || !el.hasAttribute('data-start')) return;
+        var none = el.style.getPropertyValue('display') === 'none', priority = el.style.getPropertyPriority('display');
+        if (none) el.style.removeProperty('display');
+        var cs = getComputedStyle(el);
+        if (cs.position !== 'absolute' && cs.position !== 'fixed') el.style.position = 'absolute';
+        if (el.tagName !== 'AUDIO') {
+          var byFile = /^(IMG|VIDEO)$/.test(el.tagName), fw = px(el.getAttribute('data-width')), fh = px(el.getAttribute('data-height'));
+          if (fw) { if (!el.style.width && (cs.width === '0px' || cs.width === 'auto')) el.style.width = fw; } else if (!byFile && !el.style.width && cs.width === '0px') el.style.width = '100%';
+          if (fh) { if (!el.style.height && (cs.height === '0px' || cs.height === 'auto')) el.style.height = fh; } else if (!byFile && !el.style.height && cs.height === '0px') el.style.height = '100%';
+        }
+        if (none) el.style.setProperty('display', 'none', priority);
+      });
+    };
+    // HyperFrames loads a mounted composition after it has laid out the page, so its scripts see the host placed: each
+    // script of a mounted composition calls this first (the port puts the call there).
+    window.__popostMount = function (script) {
+      var h = script && script.closest ? script.closest('[data-popost-host]') : null;
+      if (!h || h.__popostMounted) return;
+      h.__popostMounted = true;
+      layout();
+      hostVars(h, true);
+    };
+    window.__popostFit = function () {
+      // The canvas, from the size this file declares: a scene of a later shot loads in a layer that is not displayed, where the page measures 0.
+      var size = /width: (\d+)px; height: (\d+)px;/.exec(document.getElementById('popost-fit').textContent);
+      var W = 1920, H = 1080, s = document.getElementById('popost-stage'), cw = Number(size[1]), ch = Number(size[2]);
+      var k = (values.fit === 'cover' ? Math.max : Math.min)(cw / W, ch / H);
+      s.style.transform = 'translate(' + (cw - W * k) / 2 + 'px,' + (ch - H * k) / 2 + 'px) scale(' + k + ')';
+      // The page's own declared variables on its root element (runtime/getVariables.ts, injectCompositionCssVariables):
+      // each default where no rule defines its property, a value given by a parameter always.
+      Array.prototype.forEach.call(document.querySelectorAll('[data-popost-host]'), function (h) { hostVars(h, false); });
+      layout();
+      // Timed elements as HyperFrames has them (runtime/clipTree.ts, clipWindow.ts): every element with a data-start but the
+      // root composition, from its start plus the starts of the compositions it sits in, for its data-duration (a
+      // composition without one: its timeline's length); one that runs to the end of the root keeps its last frame.
+      var root = s.querySelector('[data-composition-id]');
+      var clips = Array.prototype.slice.call(s.querySelectorAll('[data-start]')).filter(function (c) { return (root ? c !== root : c.parentNode !== s) && !/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName) && isFinite(parseFloat(c.getAttribute('data-start'))); });
+      var windows = clips.map(function (c) {
+        var a = parseFloat(c.getAttribute('data-start')), d = parseFloat(c.getAttribute('data-duration')), id = c.getAttribute('data-composition-id');
+        for (var p = c.parentElement; p && p !== s; p = p.parentElement) if (p !== root && p.hasAttribute('data-composition-id') && isFinite(parseFloat(p.getAttribute('data-start')))) a += parseFloat(p.getAttribute('data-start'));
+        var tl = !(d > 0) && id && window.__timelines && window.__timelines[id];
+        return [a, d > 0 ? d : tl && tl.duration ? tl.duration() : Infinity];
+      });
+      var rootLength = parseFloat(root && root.getAttribute('data-duration'));
+      // A mounted composition that starts later in its host runs on its own time.
+      [].forEach(function (m) {
+        var tl = window.__timelines && window.__timelines[m.id];
+        if (tl) window.__timelines[m.id] = { pause: function () { tl.pause(); }, seek: function (t) { tl.seek(Math.max(0, t - m.start)); }, duration: function () { return tl.duration() + m.start; } };
+      });
+      var scene = (window.__popostScene = window.__popostScene || {}), before = scene.render;
+      scene.render = function (seconds, fps) {
+        if (before) before(seconds, fps);
+        // Its drawing tween comes before later tweens of the same state: seek next to the time, then to it.
+        Object.keys(window.__timelines || {}).forEach(function (k) { var t = window.__timelines[k]; if (t && t.seek) { t.seek(seconds + (seconds > 0.001 ? -0.0001 : 0.0001), false); t.seek(seconds, false); } });
+        for (var i = 0; i < clips.length; i++) {
+          var a = windows[i][0], end = a + windows[i][1];
+          clips[i].style.visibility = seconds >= a - 1e-6 && (seconds < end - 1e-6 || end >= rootLength - 1e-6) ? 'visible' : 'hidden';
+        }
+      };
+    };
+  })();
+</script>
+<script type="application/json" id="popost-cues">[{"at":1.033,"cue":"swish","gain":0.4}]</script>
+</head>
+  <body>
+<div id="popost-stage">
+    <div
+      id="root"
+      data-composition-id="magnetic-cursor"
+      data-width="1920"
+      data-height="1080"
+      data-start="0"
+      data-duration="15"
+      data-root="true"
+    >
+      <canvas
+        id="gl-canvas"
+        layoutsubtree
+        width="1920"
+        height="1080"
+        style="position: absolute; top: 0; left: 0; width: 1920px; height: 1080px"
+      >
+        <div class="page-content" id="content" style="width: 1920px; height: 1080px">
+          <div class="page-inner">
+            <h1 class="heading">Pixels bend toward<br />your <em>cursor</em></h1>
+            <p class="body-text">
+              Move your mouse across this page. Every pixel is drawn through a WebGL shader that
+              warps space toward your cursor position, like a magnet pulling iron filings beneath a
+              thin rubber sheet.
+            </p>
+            <p class="body-text">
+              The distortion follows a Gaussian falloff — strong at close range, tapering smoothly
+              to nothing. The text remains readable even under deformation.
+            </p>
+            <p class="hint">HTML-in-Canvas API + WebGL2 shader distortion</p>
+            <div class="card-grid">
+              <div class="card">
+                <div class="card-icon">&#9889;</div>
+                <div class="card-title">Real-time</div>
+                <div class="card-desc">
+                  60fps distortion on live DOM content via texElementImage2D
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-icon">&#128268;</div>
+                <div class="card-title">Native API</div>
+                <div class="card-desc">
+                  No html2canvas. Browser's own rasterizer at full fidelity.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-icon">&#127912;</div>
+                <div class="card-title">GPU Shaders</div>
+                <div class="card-desc">
+                  Gaussian warp + chromatic aberration in one fragment shader pass.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </canvas>
+
+      
+      <div class="cursor-dot" id="cursor-dot"></div>
+
+      
+      <div class="subtitle-bar">
+        <div class="subtitle" id="sub1">
+          The HTML-in-Canvas API renders live DOM as a WebGL texture
+        </div>
+        <div class="subtitle" id="sub2">A magnetic shader warps every pixel toward the cursor</div>
+        <div class="subtitle" id="sub3">
+          Chromatic aberration splits RGB channels at the distortion site
+        </div>
+        <div class="subtitle" id="sub4">
+          Impossible without native drawElementImage — no polyfill exists
+        </div>
+      </div>
+
+      <div
+        id="driver"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="0"
+        style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none"
+      ></div>
+    </div>
+
+    <script>
+      var W = 1920,
+        H = 1080;
+      var canvas = document.getElementById("gl-canvas");
+      var content = document.getElementById("content");
+      var cursorDot = document.getElementById("cursor-dot");
+
+      function isSupported() {
+        var tc = document.createElement("canvas");
+        if (!("layoutSubtree" in tc)) return false;
+        tc.setAttribute("layoutsubtree", "");
+        var ctx = tc.getContext("2d");
+        return ctx && typeof ctx.drawElementImage === "function";
+      }
+
+      // ── WebGL2 Setup ─────────────────────────────────────────────────
+      var gl = canvas.getContext("webgl2", { alpha: false, preserveDrawingBuffer: true });
+
+      function compile(type, src) {
+        var s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+        return s;
+      }
+      function link(vsSrc, fsSrc) {
+        var p = gl.createProgram();
+        gl.attachShader(p, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(p);
+        return p;
+      }
+
+      var VS = [
+        "#version 300 es",
+        "in vec2 a_pos;",
+        "out vec2 v_uv;",
+        "void main() {",
+        "  v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);",
+        "  gl_Position = vec4(a_pos, 0.0, 1.0);",
+        "}",
+      ].join("\n");
+
+      var FS = [
+        "#version 300 es",
+        "precision highp float;",
+        "in vec2 v_uv;",
+        "out vec4 fragColor;",
+        "uniform sampler2D u_content;",
+        "uniform vec2 u_mouse;",
+        "uniform vec2 u_resolution;",
+        "uniform float u_repel;",
+        "uniform float u_strength;",
+        "",
+        "void main() {",
+        "  vec2 uv = v_uv;",
+        "  float aspect = u_resolution.x / u_resolution.y;",
+        "  vec2 delta = u_mouse - uv;",
+        "  vec2 aspectDelta = delta * vec2(aspect, 1.0);",
+        "  float dist = length(aspectDelta);",
+        "  float strength = exp(-dist * dist * 20.0) * 0.04 * u_strength;",
+        "  float direction = mix(1.0, -1.0, u_repel);",
+        "  vec2 displaced = uv + delta * strength * direction;",
+        "  displaced = clamp(displaced, vec2(0.0), vec2(1.0));",
+        "  float aberration = strength * 0.6;",
+        "  vec2 aberDir = normalize(delta + 0.0001) * aberration;",
+        "  float r = texture(u_content, displaced + aberDir * 0.3).r;",
+        "  float g = texture(u_content, displaced).g;",
+        "  float b = texture(u_content, displaced - aberDir * 0.3).b;",
+        "  fragColor = vec4(r, g, b, 1.0);",
+        "}",
+      ].join("\n");
+
+      var prog = link(VS, FS);
+
+      // Quad
+      var vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
+      var aPos = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      // Texture
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+      // Uniforms
+      gl.useProgram(prog);
+      var U = {};
+      ["u_content", "u_mouse", "u_resolution", "u_repel", "u_strength"].forEach(function (n) {
+        U[n] = gl.getUniformLocation(prog, n);
+      });
+
+      // ── Capture + Render ─────────────────────────────────────────────
+      var captured = false;
+
+      function captureContent() {
+        if (!isSupported()) return;
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, content);
+        captured = true;
+      }
+
+      // Also support drawElementImage fallback via 2D context capture
+      function captureVia2D() {
+        var tc = document.createElement("canvas");
+        tc.setAttribute("layoutsubtree", "");
+        tc.width = W;
+        tc.height = H;
+        // Can't use drawElementImage from a different canvas — skip fallback
+      }
+
+      function render(mouseX, mouseY, repel, strength) {
+        gl.viewport(0, 0, W, H);
+        gl.useProgram(prog);
+        gl.bindVertexArray(vao);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.uniform1i(U.u_content, 0);
+        gl.uniform2f(U.u_mouse, mouseX, mouseY);
+        gl.uniform2f(U.u_resolution, W, H);
+        gl.uniform1f(U.u_repel, repel);
+        gl.uniform1f(U.u_strength, strength);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      // ── Animation State ──────────────────────────────────────────────
+      var S = {
+        mouseX: 0.5,
+        mouseY: 0.5,
+        repel: 0,
+        strength: 0,
+        progress: 0,
+      };
+
+      // ── GSAP Timeline ────────────────────────────────────────────────
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      // Driver tween
+      tl.to(
+        S,
+        {
+          progress: 1,
+          duration: 15,
+          ease: "none",
+          onUpdate: function () {
+            // Update cursor dot position
+            cursorDot.style.left = S.mouseX * W + "px";
+            cursorDot.style.top = S.mouseY * H + "px";
+            render(S.mouseX, S.mouseY, S.repel, S.strength);
+          },
+        },
+        0,
+      );
+
+      // Cursor appears
+      tl.to(cursorDot, { opacity: 1, duration: 0.3 }, 0.5);
+      tl.to(S, { strength: 1, duration: 0.5, ease: "power2.out" }, 0.5);
+
+      // Cursor path: smooth figure-8 across the page
+      // Phase 1: sweep across heading
+      tl.to(S, { mouseX: 0.35, mouseY: 0.3, duration: 2, ease: "power1.inOut" }, 1);
+      tl.to(S, { mouseX: 0.6, mouseY: 0.35, duration: 2, ease: "power1.inOut" }, 3);
+
+      // Phase 2: circle around text
+      tl.to(S, { mouseX: 0.4, mouseY: 0.5, duration: 1.5, ease: "sine.inOut" }, 5);
+      tl.to(S, { mouseX: 0.55, mouseY: 0.55, duration: 1.5, ease: "sine.inOut" }, 6.5);
+
+      // Phase 3: repel pulse
+      tl.to(S, { repel: 1, duration: 0.2, ease: "power4.out" }, 8);
+      tl.to(S, { repel: 0, duration: 0.5, ease: "power2.out" }, 8.5);
+
+      // Phase 4: sweep across cards
+      tl.to(S, { mouseX: 0.3, mouseY: 0.75, duration: 2, ease: "power1.inOut" }, 9);
+      tl.to(S, { mouseX: 0.65, mouseY: 0.72, duration: 2, ease: "power1.inOut" }, 11);
+
+      // Phase 5: exit
+      tl.to(S, { mouseX: 0.8, mouseY: 0.2, duration: 1.5, ease: "power2.inOut" }, 13);
+      tl.to(S, { strength: 0, duration: 0.5 }, 14);
+      tl.to(cursorDot, { opacity: 0, duration: 0.3 }, 14.2);
+
+      // Subtitles
+      tl.to("#sub1", { opacity: 1, duration: 0.3 }, 1);
+      tl.to("#sub1", { opacity: 0, duration: 0.3 }, 3.5);
+      tl.to("#sub2", { opacity: 1, duration: 0.3 }, 4);
+      tl.to("#sub2", { opacity: 0, duration: 0.3 }, 6.5);
+      tl.to("#sub3", { opacity: 1, duration: 0.3 }, 7.5);
+      tl.to("#sub3", { opacity: 0, duration: 0.3 }, 9.5);
+      tl.to("#sub4", { opacity: 1, duration: 0.3 }, 10.5);
+      tl.to("#sub4", { opacity: 0, duration: 0.3 }, 13);
+
+      window.__timelines["magnetic-cursor"] = tl;
+
+      // Paint event for texture upload
+      canvas.onpaint = function () {
+        if (!captured) {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texElementImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, content);
+          captured = true;
+        }
+      };
+
+      window.__popostLater(function () {
+        if (isSupported()) {
+          canvas.requestPaint();
+        }
+        tl.seek(0);
+      }, 0);
+    </script>
+  </div>
+<script>window.__popostFit();</script>
+</body>
+</html>
