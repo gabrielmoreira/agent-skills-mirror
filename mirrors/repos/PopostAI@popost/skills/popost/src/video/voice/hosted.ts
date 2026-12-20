@@ -20,6 +20,8 @@ export interface HostedVoice {
   sampleUrl: string; defaultFor: 'male' | 'female' | null; cloneState: string;
   /** A voice the platform lists as free for a limited time says so with creditsPer1k 0; false below: what it lacks. */
   creditsPer1k?: number; wordTimes?: boolean; speedControl?: boolean;
+  /** The free voice the platform puts first for a default (the free twin of its default voice), while it is free. */
+  freeDefaultFor?: 'male' | 'female' | null;
 }
 const client = (rt: Runtime) => new PopostClient(rt, { timeoutSec: 180 });
 export const hasHostedVoice = (rt: Runtime): boolean => client(rt).hasKey();
@@ -28,15 +30,30 @@ export const hostedVoicePage = async (rt: Runtime, scope = 'all', page = 1) => {
   if (!isRecord(data) || !Array.isArray(data.items) || typeof data.total !== 'number') throw new Error('Invalid voice catalog response.');
   return { items: data.items as HostedVoice[], total: data.total };
 };
+/**
+ * The voice a selector names. `default-male` / `default-female`: the free voice the platform puts first for that
+ * default while there is one (for every account: a voice-over then costs nothing), else its default voice.
+ * `paid-male` / `paid-female`: the default voice itself, which times every word and has a speed setting. Else an id.
+ */
 export const selectHostedVoice = async (rt: Runtime, selector = 'default-male'): Promise<HostedVoice> => {
   const key = selector.replace(/^popost:/, '');
-  const gender = ['male', 'default-male'].includes(key) ? 'male' : ['female', 'default-female'].includes(key) ? 'female' : null;
+  const gender = ['male', 'default-male', 'paid-male'].includes(key) ? 'male' : ['female', 'default-female', 'paid-female'].includes(key) ? 'female' : null;
+  const paid = key.startsWith('paid-');
+  let fallback: HostedVoice | undefined;
   for (let page = 1; ; page += 1) {
     const result = await hostedVoicePage(rt, 'all', page);
-    const match = result.items.find((voice) => gender ? voice.defaultFor === gender : voice.id === key);
-    if (match) return match;
+    if (gender) {
+      const free = paid ? undefined : result.items.find((voice) => voice.freeDefaultFor === gender && voice.creditsPer1k === 0);
+      if (free) return free;
+      fallback ??= result.items.find((voice) => voice.defaultFor === gender);
+      if (fallback && paid) return fallback;
+    } else {
+      const match = result.items.find((voice) => voice.id === key);
+      if (match) return match;
+    }
     if (!result.items.length || page * 100 >= result.total) break;
   }
+  if (fallback) return fallback;
   throw new Error('The selected voice or configured default is unavailable. Run popost video voice list and choose an available voice.');
 };
 export const quoteHostedVoice = async (rt: Runtime, voiceId: string, text: string): Promise<number> => {

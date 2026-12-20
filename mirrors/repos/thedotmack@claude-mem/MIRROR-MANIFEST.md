@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `thedotmack/claude-mem` — 26 default patterns, 2 followed patterns, 63 file(s) materialized.
+Mirror of `thedotmack/claude-mem` — 26 default patterns, 2 followed patterns, 64 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `thedotmack/claude-mem` — 26 default patterns, 2 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 63 |
+| Files         | 64 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -82,47 +82,48 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`integrations/eve/template/.agents/skills/eve-chat-template-eve/SKILL.md`](integrations/eve/template/.agents/skills/eve-chat-template-eve/SKILL.md) |
 | 21 | ✓ | [`integrations/eve/template/AGENTS.md`](integrations/eve/template/AGENTS.md) |
 | 22 | ✓ | [`integrations/eve/template/CLAUDE.md`](integrations/eve/template/CLAUDE.md) |
-| 23 | ✓ | [`openclaw/SKILL.md`](openclaw/SKILL.md) |
-| 24 | ✓ | [`openclaw/skills/2026/SKILL.md`](openclaw/skills/2026/SKILL.md) |
-| 25 | ✓ | [`openclaw/skills/agent-cost-report/SKILL.md`](openclaw/skills/agent-cost-report/SKILL.md) |
-| 26 | ✓ | [`openclaw/skills/do/SKILL.md`](openclaw/skills/do/SKILL.md) |
-| 27 | ✓ | [`openclaw/skills/make-plan/SKILL.md`](openclaw/skills/make-plan/SKILL.md) |
-| 28 | ✓ | [`plugin/skills/2026/SKILL.md`](plugin/skills/2026/SKILL.md) |
-| 29 | ✓ | [`plugin/skills/agent-cost-report/SKILL.md`](plugin/skills/agent-cost-report/SKILL.md) |
-| 30 | ✓ | [`plugin/skills/babysit/SKILL.md`](plugin/skills/babysit/SKILL.md) |
-| 31 | ✓ | [`plugin/skills/backup-setup/SKILL.md`](plugin/skills/backup-setup/SKILL.md) |
-| 32 | ✓ | [`plugin/skills/build-and-release/SKILL.md`](plugin/skills/build-and-release/SKILL.md) |
-| 33 | ✓ | [`plugin/skills/build/SKILL.md`](plugin/skills/build/SKILL.md) |
-| 34 | ✓ | [`plugin/skills/ccs-align/SKILL.md`](plugin/skills/ccs-align/SKILL.md) |
-| 35 | ✓ | [`plugin/skills/childhood/SKILL.md`](plugin/skills/childhood/SKILL.md) |
-| 36 | ✓ | [`plugin/skills/cloud-sync/SKILL.md`](plugin/skills/cloud-sync/SKILL.md) |
-| 37 | ✓ | [`plugin/skills/codex-setup/SKILL.md`](plugin/skills/codex-setup/SKILL.md) |
-| 38 | ✓ | [`plugin/skills/design-is/SKILL.md`](plugin/skills/design-is/SKILL.md) |
-| 39 | ✓ | [`plugin/skills/do/SKILL.md`](plugin/skills/do/SKILL.md) |
-| 40 | ✓ | [`plugin/skills/gbrain/SKILL.md`](plugin/skills/gbrain/SKILL.md) |
-| 41 | ✓ | [`plugin/skills/handoff/SKILL.md`](plugin/skills/handoff/SKILL.md) |
-| 42 | ✓ | [`plugin/skills/how-it-works/SKILL.md`](plugin/skills/how-it-works/SKILL.md) |
-| 43 | ✓ | [`plugin/skills/knowledge-agent/SKILL.md`](plugin/skills/knowledge-agent/SKILL.md) |
-| 44 | ✓ | [`plugin/skills/learn-codebase/SKILL.md`](plugin/skills/learn-codebase/SKILL.md) |
-| 45 | ✓ | [`plugin/skills/make-plan/SKILL.md`](plugin/skills/make-plan/SKILL.md) |
-| 46 | ✓ | [`plugin/skills/mem-search/SKILL.md`](plugin/skills/mem-search/SKILL.md) |
-| 47 | ✓ | [`plugin/skills/mode-creator/SKILL.md`](plugin/skills/mode-creator/SKILL.md) |
-| 48 | ✓ | [`plugin/skills/oh-my-issues/SKILL.md`](plugin/skills/oh-my-issues/SKILL.md) |
-| 49 | ✓ | [`plugin/skills/owner-goals/SKILL.md`](plugin/skills/owner-goals/SKILL.md) |
-| 50 | ✓ | [`plugin/skills/pathfinder/SKILL.md`](plugin/skills/pathfinder/SKILL.md) |
-| 51 | ✓ | [`plugin/skills/release/SKILL.md`](plugin/skills/release/SKILL.md) |
-| 52 | ✓ | [`plugin/skills/request-progress/SKILL.md`](plugin/skills/request-progress/SKILL.md) |
-| 53 | ✓ | [`plugin/skills/screenpipe/SKILL.md`](plugin/skills/screenpipe/SKILL.md) |
-| 54 | ✓ | [`plugin/skills/set-mode/SKILL.md`](plugin/skills/set-mode/SKILL.md) |
-| 55 | ✓ | [`plugin/skills/smart-explore/SKILL.md`](plugin/skills/smart-explore/SKILL.md) |
-| 56 | ✓ | [`plugin/skills/standup/SKILL.md`](plugin/skills/standup/SKILL.md) |
-| 57 | ✓ | [`plugin/skills/timeline-report/SKILL.md`](plugin/skills/timeline-report/SKILL.md) |
-| 58 | ✓ | [`plugin/skills/version-bump/SKILL.md`](plugin/skills/version-bump/SKILL.md) |
-| 59 | ✓ | [`plugin/skills/weekly-digests/SKILL.md`](plugin/skills/weekly-digests/SKILL.md) |
-| 60 | ✓ | [`plugin/skills/what-the/SKILL.md`](plugin/skills/what-the/SKILL.md) |
-| 61 | ✓ | [`plugin/skills/wowerpoint/SKILL.md`](plugin/skills/wowerpoint/SKILL.md) |
-| 62 | → | [`docs/architecture/observer-lifecycle.md`](docs/architecture/observer-lifecycle.md) |
-| 63 | → | [`docs/architecture/state-machines.md`](docs/architecture/state-machines.md) |
+| 23 | ✓ | [`integrations/goose-plugin/skills/memory/SKILL.md`](integrations/goose-plugin/skills/memory/SKILL.md) |
+| 24 | ✓ | [`openclaw/SKILL.md`](openclaw/SKILL.md) |
+| 25 | ✓ | [`openclaw/skills/2026/SKILL.md`](openclaw/skills/2026/SKILL.md) |
+| 26 | ✓ | [`openclaw/skills/agent-cost-report/SKILL.md`](openclaw/skills/agent-cost-report/SKILL.md) |
+| 27 | ✓ | [`openclaw/skills/do/SKILL.md`](openclaw/skills/do/SKILL.md) |
+| 28 | ✓ | [`openclaw/skills/make-plan/SKILL.md`](openclaw/skills/make-plan/SKILL.md) |
+| 29 | ✓ | [`plugin/skills/2026/SKILL.md`](plugin/skills/2026/SKILL.md) |
+| 30 | ✓ | [`plugin/skills/agent-cost-report/SKILL.md`](plugin/skills/agent-cost-report/SKILL.md) |
+| 31 | ✓ | [`plugin/skills/babysit/SKILL.md`](plugin/skills/babysit/SKILL.md) |
+| 32 | ✓ | [`plugin/skills/backup-setup/SKILL.md`](plugin/skills/backup-setup/SKILL.md) |
+| 33 | ✓ | [`plugin/skills/build-and-release/SKILL.md`](plugin/skills/build-and-release/SKILL.md) |
+| 34 | ✓ | [`plugin/skills/build/SKILL.md`](plugin/skills/build/SKILL.md) |
+| 35 | ✓ | [`plugin/skills/ccs-align/SKILL.md`](plugin/skills/ccs-align/SKILL.md) |
+| 36 | ✓ | [`plugin/skills/childhood/SKILL.md`](plugin/skills/childhood/SKILL.md) |
+| 37 | ✓ | [`plugin/skills/cloud-sync/SKILL.md`](plugin/skills/cloud-sync/SKILL.md) |
+| 38 | ✓ | [`plugin/skills/codex-setup/SKILL.md`](plugin/skills/codex-setup/SKILL.md) |
+| 39 | ✓ | [`plugin/skills/design-is/SKILL.md`](plugin/skills/design-is/SKILL.md) |
+| 40 | ✓ | [`plugin/skills/do/SKILL.md`](plugin/skills/do/SKILL.md) |
+| 41 | ✓ | [`plugin/skills/gbrain/SKILL.md`](plugin/skills/gbrain/SKILL.md) |
+| 42 | ✓ | [`plugin/skills/handoff/SKILL.md`](plugin/skills/handoff/SKILL.md) |
+| 43 | ✓ | [`plugin/skills/how-it-works/SKILL.md`](plugin/skills/how-it-works/SKILL.md) |
+| 44 | ✓ | [`plugin/skills/knowledge-agent/SKILL.md`](plugin/skills/knowledge-agent/SKILL.md) |
+| 45 | ✓ | [`plugin/skills/learn-codebase/SKILL.md`](plugin/skills/learn-codebase/SKILL.md) |
+| 46 | ✓ | [`plugin/skills/make-plan/SKILL.md`](plugin/skills/make-plan/SKILL.md) |
+| 47 | ✓ | [`plugin/skills/mem-search/SKILL.md`](plugin/skills/mem-search/SKILL.md) |
+| 48 | ✓ | [`plugin/skills/mode-creator/SKILL.md`](plugin/skills/mode-creator/SKILL.md) |
+| 49 | ✓ | [`plugin/skills/oh-my-issues/SKILL.md`](plugin/skills/oh-my-issues/SKILL.md) |
+| 50 | ✓ | [`plugin/skills/owner-goals/SKILL.md`](plugin/skills/owner-goals/SKILL.md) |
+| 51 | ✓ | [`plugin/skills/pathfinder/SKILL.md`](plugin/skills/pathfinder/SKILL.md) |
+| 52 | ✓ | [`plugin/skills/release/SKILL.md`](plugin/skills/release/SKILL.md) |
+| 53 | ✓ | [`plugin/skills/request-progress/SKILL.md`](plugin/skills/request-progress/SKILL.md) |
+| 54 | ✓ | [`plugin/skills/screenpipe/SKILL.md`](plugin/skills/screenpipe/SKILL.md) |
+| 55 | ✓ | [`plugin/skills/set-mode/SKILL.md`](plugin/skills/set-mode/SKILL.md) |
+| 56 | ✓ | [`plugin/skills/smart-explore/SKILL.md`](plugin/skills/smart-explore/SKILL.md) |
+| 57 | ✓ | [`plugin/skills/standup/SKILL.md`](plugin/skills/standup/SKILL.md) |
+| 58 | ✓ | [`plugin/skills/timeline-report/SKILL.md`](plugin/skills/timeline-report/SKILL.md) |
+| 59 | ✓ | [`plugin/skills/version-bump/SKILL.md`](plugin/skills/version-bump/SKILL.md) |
+| 60 | ✓ | [`plugin/skills/weekly-digests/SKILL.md`](plugin/skills/weekly-digests/SKILL.md) |
+| 61 | ✓ | [`plugin/skills/what-the/SKILL.md`](plugin/skills/what-the/SKILL.md) |
+| 62 | ✓ | [`plugin/skills/wowerpoint/SKILL.md`](plugin/skills/wowerpoint/SKILL.md) |
+| 63 | → | [`docs/architecture/observer-lifecycle.md`](docs/architecture/observer-lifecycle.md) |
+| 64 | → | [`docs/architecture/state-machines.md`](docs/architecture/state-machines.md) |
 
 ---
 

@@ -110,6 +110,28 @@ describe('the request of a problem report', () => {
     const { data } = await cli(t.rt, 'feedback', '--message', 'x');
     expect(data.wouldSend).toMatchObject({ agent: { id: 'codex' }, request: 'make a poster of this' });
   });
+
+  it('stops before the message that asked for the report, and gives a Codex link and answer as the user typed them', () => {
+    const user = (text: string) => ({ type: 'response_item', payload: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } });
+    const call = (input: string) => ({ type: 'response_item', payload: { type: 'custom_tool_call', name: 'exec', input } });
+    const task = user('remake https\\://www\\.tiktok.com/@a/video/1\nwith a grandpa');
+    const reply = user(`<send_user_message_question_reply>\n${JSON.stringify([{ question: 'Which voice?', answer: 'the free one' }])}\n</send_user_message_question_reply>`);
+    const ask = user('report this session with popost feedback');
+    const dry = call("await run(`popost --profile codex feedback --dir p --message 'report this session'`)");
+    const yes = user('ok');
+    expect(extractRequest(jsonl([task, call('popost link quote; cat references/feedback.md'), reply, ask, dry, yes, call('popost feedback --confirm')]), 'codex-jsonl')).toBe(
+      'remake https://www.tiktok.com/@a/video/1\nwith a grandpa\n\n---\n\nWhich voice?\n> the free one',
+    );
+    // the only message of the session asked for the report: it is kept
+    expect(extractRequest(jsonl([ask, dry]), 'codex-jsonl')).toBe('report this session with popost feedback');
+    const claude = jsonl([
+      { type: 'user', message: { content: 'make a poster' } },
+      { type: 'user', message: { content: 'send this to the popost team' } },
+      { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Bash', input: { command: 'cd p && popost feedback --message "x"' } }] } },
+      { type: 'user', message: { content: 'yes' } },
+    ]);
+    expect(extractRequest(claude, 'claude-code-jsonl')).toBe('make a poster');
+  });
 });
 
 describe('the media of a problem report: dry run', () => {

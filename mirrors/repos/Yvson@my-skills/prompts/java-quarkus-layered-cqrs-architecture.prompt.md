@@ -30,7 +30,7 @@ Java 21+ / Quarkus 3.x (RESTEasy Reactive) · Arc CDI + CDI events (CQRS) · Bea
 {project}-persistence/    JPA adapter — depends ONLY on domain
 {project}-tests/          Unit/ + Integration/ (Testcontainers/DevServices)
 infra/                        terraform/ + k8s/ + environments/ (platform, §13 — no module refs)
-docker-compose.yml            system-level local dev (gateway + services + Postgres + broker + MinIO)
+docker-compose.yml            system-level local dev (gateway + services + Postgres + broker + S3Mock)
 ```
 
 Rules: Domain → nothing. Application → Domain only (no JPA/HTTP/Persistence).
@@ -263,7 +263,7 @@ When the project is many microservices (§10.6), apply the system blueprint:
   → Flyway migration job → rolling/canary rollout with metric gates → rollback
   by previous tag. Promote dev→staging→prod by re-tagging the same image.
 - **Local dev:** root `docker-compose.yml` runs the full system (services,
-  per-service Postgres, broker, MinIO); Testcontainers/DevServices mirror it in CI.
+  per-service Postgres, broker, S3Mock); Testcontainers/DevServices mirror it in CI.
 - **Resilience/security baseline:** timeouts + bounded jittered retries +
   circuit breakers on outbound calls; TLS everywhere; default-deny policies;
   image/dependency scanning; tested restore drills; PII encryption at rest.

@@ -96,6 +96,23 @@ clone a working tree or synchronize arbitrary files.
   `held`, which no reader reads, and comes back when what counted it goes
   (`TestReportedCallCountedOnceAcrossComputers`,
   `TestReportedCopiesKeptBeforeSettledOnce`).
+  A call another magpie passed on here (a Remote magpie provider) is the
+  agent's computer's: `usage.OwnDays` leaves this computer's row of it
+  (`Via` set) out of the days it puts, and once the passing computer's days
+  are kept here, the pages that list rows beside the other computers'
+  (`keepsRow`: Requests, the heatmap, the ledger) leave that row out too,
+  from that computer's first call kept here on, so each synced computer
+  counts the call once (`clearSet.passedOn` in
+  [`cleared.go`](../../internal/usage/cleared.go), rgb_cn on X,
+  `TestUsagePassedOnCountedOnce`). The passing magpie sends its stable computer id (`X-Magpie-Via-ID`,
+  stored in `usage.Extra.ViaID` without touching `rowSource`), which
+  matches the kept computer's id directly even when its display name was
+  set by hand or `Via` fell back to the caller's IP address (#10790).
+  `SharedDay.Host` also carries the sender's OS host name when it differs
+  from `Name`, so historical `Via` rows without `ViaID` still match
+  against `Name` or `Host` (whole or up to the first dot). The Overview,
+  this computer's alone, still counts the row, and so do a key's limit
+  and the allowances.
 - [`agents.go`](../../internal/davsync/agents.go) puts this computer's
   agents, with where each keeps its instructions, MCP servers, skills and
   subagents (`library.Mine`), at `usage/<id>.magpie-agents`, gzipped and

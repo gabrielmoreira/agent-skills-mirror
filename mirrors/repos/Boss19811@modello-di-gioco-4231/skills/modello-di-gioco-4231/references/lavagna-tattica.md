@@ -7,8 +7,11 @@ ball, arrows). The agent writes a small JSON description and runs the bundled sc
 - `.svg`: the static board. Opens in any browser, in VS Code and Cursor, and on GitHub.
 - `.html`: the interactive board, for the tablet or the dressing-room screen. The coach can drag
   the players, play the example (the ball moves along the passes and the dots make their runs),
-  hide the arrows, reset the positions and save
-  the board as PNG or SVG. No internet connection needed.
+  show it one step at a time to explain it, hide the arrows, reset the positions, print, and
+  save the board as PNG or SVG. No internet connection needed.
+
+For a session or a week, the script also writes `lavagne/index.html`: every board of the
+answer on one page, in order, ready to print and take to the pitch.
 
 ## When to draw
 
@@ -25,15 +28,20 @@ ball, arrows). The agent writes a small JSON description and runs the bundled sc
 1. Write one JSON file per board in a folder `lavagne/` of the user's workspace (create it),
    named `<nn>-<short-name>.json` (e.g. `lavagne/01-switch-it-in-two.json`). A JSON list of
    boards in one file is also accepted: it writes numbered SVG files.
-2. Run, from the workspace:
-   `python3 <skill-folder>/scripts/lavagna.py lavagne/01-switch-it-in-two.json`
-   (on Windows `py -3` or `python`). The `.svg` and `.html` are written next to the JSON.
+2. Run, from the workspace, once for all the boards of the answer:
+   `python3 <skill-folder>/scripts/lavagna.py "lavagne/*.json" --sheet="<session or week title>"`
+   (on Windows `py -3` or `python`; the quotes keep the pattern for the script, which expands
+   it itself). The `.svg` and `.html` of each board are written next to its JSON, and
+   `--sheet` adds `lavagne/index.html`. For a single drill, give its file and leave out `--sheet`.
 3. Under each card add one line with the paths:
    `**Board:** lavagne/01-switch-it-in-two.svg · lavagne/01-switch-it-in-two.html (interactive)`
-   (Italian: `**Lavagna:** ... (interattiva)`).
+   (Italian: `**Lavagna:** ... (interattiva)`). With a sheet, add one line before the closing
+   line: `**Printable boards:** lavagne/index.html` (Italian: `**Lavagne da stampare:**`).
 4. If Python is not available, keep the JSON files and give the user the command in one line.
 5. If the script prints an error or a `WARNING`, fix the JSON and run it again until it
    prints `checks: OK, no warnings` (see "Checks" below).
+6. When the user asks to change a board (move a player, add a run, change the space), edit its
+   JSON and run the script again. Never edit the SVG or HTML by hand.
 
 ## Coordinates
 
@@ -42,7 +50,7 @@ when the coach gives the size of his own pitch). `x = 0` is our goal line and **
 right**; `y = 0` is the top touchline, `y = 68` the bottom one. The centre spot is `[52.5, 34]`,
 their penalty spot `[94, 34]`, their goal `[105, 34]`. With a custom `pitch` [L, W]: centre
 spot `[L/2, W/2]`, their penalty spot `[L-11, W/2]`, their goal `[L, W/2]`. Points just outside the lines
-(up to 3 m) are still drawn: use them for a server on the touchline.
+(up to 2.5 m) are still drawn: use them for a server on the touchline.
 
 For a drill on a smaller space, place the space where it is on the real pitch (rule 5 of the
 method: match spaces) and draw it as an area.
@@ -112,7 +120,16 @@ prints a `WARNING` line (on stderr) for each problem:
 - an arrow's number, an area label or a line label covered by a dot;
 - an arrow that ends under a dot, so its head is hidden (end it about 1.5 m short);
 - a run or dribble with no dot within 4 m of its start (it would move nobody);
-- a number of dots per side that differs from `expect`.
+- a number of dots per side that differs from `expect`;
+- a title or subtitle too long for the width of the board.
+
+Tips that avoid most warnings: area and line labels sit at the top-left corner of the area or
+at the start of the line, so keep dots about 3 m away from there; the number of an arrow sits
+at its middle, so a very short pass puts it on a dot (make it longer or bend it with `via`);
+on half or custom views keep the subtitle short (about 55 characters on a half pitch).
+When a drill runs on two or more identical pitches, draw one of them, give `expect` the
+numbers of one pitch and write "× 2" in the area label. A run with `"step": 0` moves with the
+restart pass "0".
 
 Fix every warning and run again. `--check` runs only the checks; `--strict` exits with code 2
 when there are warnings. Then check what the script cannot see:

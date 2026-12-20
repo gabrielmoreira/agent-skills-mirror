@@ -45,7 +45,7 @@ own, so a screenshot that is behind it needs no warning. Read "the design" or "t
 they point at some other file, and don't call it some other tool's file or format unless they named or linked that one.
 When your reply mentions an artboard or a canvas page, give its link: the editor's `url` followed by `#artboard-<name>` (the
 artboard selected and in view), `#play-<name>` (running: an interactive artboard as a screen of Prototype view, any other
-on the canvas) or `#page-<id>` (a page id from the index).
+full window) or `#page-<id>` (a page id from the index).
 `<name>` is its path under `project/` without `.dc.html`, in lower case, each run of other characters one `-`
 (`screens/Sign In.dc.html` → `screens-sign-in`). A name that fits two artboards opens nothing.
 Asked to send it to an app like Canva, to bring it into Figma, for the whole design as files, about blank space at
@@ -71,7 +71,7 @@ the end of an exported page, or for a page at another screen width or a screensh
     (`reference/format.md`, A child DC on the canvas). An entry needs its file: write it.
     Click a preview to load it first. **Zoom → Canvas FPS** shows the redraw rate.
   - Optional `pages` `[{"id","name"}]` (≤40; ids `[A-Za-z0-9_-]{1,40}`) and `launch`: `{"view":"canvas"}`
-    (optionally `"page"`: a listed page id) or `{"view":"focused","file":"Main.dc.html"}`.
+    (optional `"page"`: a page id); one artboard: `{"view":"focused","file":"Main.dc.html"}`.
     Keep large artboards at their intended size. **Fit** supports zoom and pan during playback.
     Pinching over the toolbar zooms the canvas and keeps the tools the same size, even in comment mode.
   - `notes` `{"<id>":{"x":0,"y":-300,"text":"Flows","kind":"title1","maxW":1840}}`: `x` and `y` required, plus `text` for stickies and titles;

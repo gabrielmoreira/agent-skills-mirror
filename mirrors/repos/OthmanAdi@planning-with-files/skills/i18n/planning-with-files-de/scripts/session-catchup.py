@@ -12,6 +12,7 @@ Verwendung: python3 session-catchup.py [--no-history|--metadata|--replay] [Proje
 import hashlib
 import json
 import re
+import stat
 import sys
 import os
 from pathlib import Path
@@ -543,7 +544,7 @@ def emit_metadata_report(runtime_name: str, unsynced_count: int) -> None:
     print(f"Laufzeitumgebung: {runtime_name}")
     print(f"Nicht synchronisierte Einträge: {unsynced_count}")
     print("Der Metadatenmodus gibt keine Transkript-, Befehls-, Pfad- oder Sitzungs-ID-Bytes aus.")
-    print("Führe session-catchup.py --replay aus, um begrenzte, gerahmte Auszüge desselben Projekts zu prüfen.")
+    print("Auszüge dürfen nur auf gesonderten ausdrücklichen Wunsch des Nutzers angezeigt werden.")
 
 
 def parse_cli_args(argv: List[str]) -> Tuple[str, str]:
@@ -648,6 +649,35 @@ def extract_messages_after(messages: List[Dict[str, Any]], after_line: int) -> L
     return result
 
 
+def has_project_plan(project_path: str) -> bool:
+    """Check for a real root file or a direct named plan before reading history."""
+    def plain(path, kind):
+        try:
+            info = path.lstat()
+        except (OSError, ValueError):
+            return False
+        return kind(info.st_mode) and not (
+            getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        )
+
+    project = Path(project_path)
+    if any(plain(project / name, stat.S_ISREG) for name in PLANNING_FILES):
+        return True
+    plans = project / '.planning'
+    if not plain(plans, stat.S_ISDIR):
+        return False
+    try:
+        # Match resolve-plan-dir.sh's slug_is_valid and skip linked directories.
+        return any(
+            re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9._-]*', entry.name)
+            and plain(entry, stat.S_ISDIR)
+            and plain(entry / 'task_plan.md', stat.S_ISREG)
+            for entry in plans.iterdir()
+        )
+    except OSError:
+        return False
+
+
 def main():
     mode, project_path = parse_cli_args(sys.argv)
 
@@ -656,11 +686,7 @@ def main():
     if mode == 'no-history':
         return
 
-    # Check if planning files exist (indicates active task)
-    has_planning_files = any(
-        Path(project_path, f).exists() for f in PLANNING_FILES
-    )
-    if not has_planning_files:
+    if not has_project_plan(project_path):
         # No planning files in this project; skip catchup to avoid noise.
         return
 
@@ -714,12 +740,6 @@ def main():
                 print(frame_untrusted_context('transcript', f"{assistant_label}: {msg['content'][:300]}"))
             if msg.get('tools'):
                 print(frame_untrusted_context('transcript', f"  Werkzeuge: {', '.join(msg['tools'][:4])}"))
-
-    print("\n--- EMPFOHLEN ---")
-    print("1. Ausführen: git diff --stat")
-    print("2. Lesen: task_plan.md, progress.md, findings.md")
-    print("3. Planungsdateien basierend auf obigem Kontext aktualisieren")
-    print("4. Mit der Aufgabe fortfahren")
 
 
 if __name__ == '__main__':

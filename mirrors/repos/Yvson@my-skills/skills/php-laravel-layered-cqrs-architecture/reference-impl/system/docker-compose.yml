@@ -1,0 +1,65 @@
+# System-level local dev (§13.9): service-a + Postgres + broker + S3Mock.
+services:
+  service-a:
+    build:
+      context: ./services/service-a
+      dockerfile: Dockerfile
+    environment:
+      DB_CONNECTION: pgsql
+      PGHOST: postgres-a
+      PGPORT: "5432"
+      PGDATABASE: service_a
+      PGUSER: service_a
+      PGPASSWORD: service_a_dev_only
+    ports:
+      - "5001:8080"
+    depends_on:
+      postgres-a:
+        condition: service_healthy
+
+  postgres-a:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: service_a
+      POSTGRES_PASSWORD: service_a_dev_only
+      POSTGRES_DB: service_a
+    shm_size: 256mb
+    volumes:
+      - postgres-a-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U service_a -d service_a"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  broker:
+    image: rabbitmq:3-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: broker_dev_only
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - broker-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  s3mock:
+    image: adobe/s3mock:latest
+    environment:
+      # Adobe S3Mock: in-memory by default; initial buckets created on startup.
+      # No credentials needed locally (mock accepts any access key/secret).
+      initialBuckets: service-a-files
+    ports:
+      - "9090:9090"
+    volumes:
+      - s3mock-data:/data
+
+volumes:
+  postgres-a-data:
+  broker-data:
+  s3mock-data:

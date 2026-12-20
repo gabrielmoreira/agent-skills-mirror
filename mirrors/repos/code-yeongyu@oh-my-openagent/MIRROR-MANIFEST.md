@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed patterns, 376 file(s) materialized.
+Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 28 followed patterns, 377 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed pa
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 27 |
-| Files         | 376 |
+| Followed pats | 28 |
+| Files         | 377 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,6 +62,7 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 27 followed pa
 - `docs/model-capabilities-maintenance.md`
 - `docs/reference/omo-json.md`
 - `SECURITY.md`
+- `docs/reference/omo-home.md`
 - `docs/reference/omo-daemon.md`
 - `README.ru.md`
 - `README.md`
@@ -446,21 +447,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 359 | → | [`docs/reference/features.md`](docs/reference/features.md) |
 | 360 | → | [`docs/reference/lazycodex-npm-reservation.md`](docs/reference/lazycodex-npm-reservation.md) |
 | 361 | → | [`docs/reference/omo-daemon.md`](docs/reference/omo-daemon.md) |
-| 362 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
-| 363 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
-| 364 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
-| 365 | → | [`README.de.md`](README.de.md) |
-| 366 | → | [`README.es.md`](README.es.md) |
-| 367 | → | [`README.fr.md`](README.fr.md) |
-| 368 | → | [`README.it.md`](README.it.md) |
-| 369 | → | [`README.ja.md`](README.ja.md) |
-| 370 | → | [`README.ko.md`](README.ko.md) |
-| 371 | → | [`README.md`](README.md) |
-| 372 | → | [`README.pt-br.md`](README.pt-br.md) |
-| 373 | → | [`README.ru.md`](README.ru.md) |
-| 374 | → | [`README.zh-cn.md`](README.zh-cn.md) |
-| 375 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 376 | → | [`SECURITY.md`](SECURITY.md) |
+| 362 | → | [`docs/reference/omo-home.md`](docs/reference/omo-home.md) |
+| 363 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
+| 364 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
+| 365 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
+| 366 | → | [`README.de.md`](README.de.md) |
+| 367 | → | [`README.es.md`](README.es.md) |
+| 368 | → | [`README.fr.md`](README.fr.md) |
+| 369 | → | [`README.it.md`](README.it.md) |
+| 370 | → | [`README.ja.md`](README.ja.md) |
+| 371 | → | [`README.ko.md`](README.ko.md) |
+| 372 | → | [`README.md`](README.md) |
+| 373 | → | [`README.pt-br.md`](README.pt-br.md) |
+| 374 | → | [`README.ru.md`](README.ru.md) |
+| 375 | → | [`README.zh-cn.md`](README.zh-cn.md) |
+| 376 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 377 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

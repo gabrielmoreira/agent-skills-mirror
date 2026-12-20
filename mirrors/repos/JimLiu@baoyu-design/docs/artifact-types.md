@@ -11,7 +11,7 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 
 | Type ID | Guide | Best for | Storage & folder marker | Imports | Exports | Uses Design System |
 | --- | --- | --- | --- | --- | --- | --- |
-| `slides` | [Slides](types/slides.md) | Presentations, pitch decks, talks, review decks | Project files (`project/deck.json`) | Images, video, fonts; a slide deck shared on claude.ai, from its link | PDF, PPTX, HTML, PNG from **Download** | Yes |
+| `slides` | [Slides](types/slides.md) | Presentations, pitch decks, talks, review decks | Project files (`project/deck.json`) | PowerPoint (`.pptx`), PDF, images, video, audio, fonts; a slide deck shared on claude.ai, from its link | PDF, PPTX, HTML (with slide range), PNG from **Download** | Yes |
 | `design` | [Design](types/design.md) | UI screens, landing pages, app mockups, clickable prototypes, posters, print pieces | Project files (`project/canvas.json`) | Images, video, fonts, CSS/JS; a design canvas shared on claude.ai, from its link | PNG, JPEG, PDF, HTML (+ Figma capture, Entire project (.zip), split into numbered zips when large) | Yes |
 | `design-system` | [Design System](types/design-system.md) | Searchable brand books, theme tokens, typography, static and live component previews, grouped assets | Project files (`project/design-system.json`) | Codebases, design files, brand assets, supported public design-system links | Install in other types (`tokens.css`, `manifest.json`, `api/`) or download the folder as ZIP | — (is the source) |
 | `whiteboard` | [Whiteboard](types/whiteboard.md) | Brainstorms, retros, flowcharts, architecture diagrams, mind maps, workshops | Live doc store (`db/board/meta.json`) | Images, SVGs, embeds | PNG, animated GIF and MP4 video of flowing arrows (+ `.zip` archive) | No |
@@ -20,6 +20,8 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 | `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive) | No |
 | `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
 | `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists; a web page translated, rebuilt or copied from its URL | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link; a web page mirrored from its URL on this computer (`capture`) | — (publishes to a Node or Cloudflare site) | No |
+
+To start from a PowerPoint file or a PDF, drop it into an empty [Slides deck](types/slides.md). PowerPoint layouts can be reused. Each PDF page becomes an image. Choose **Import the rest** with the same file to finish a partially saved import. Editable PowerPoint can retain timed builds, and offline HTML plays styled transitions.
 
 On a Design page with many artboards, click a preview to load that artboard first.
 Turn on **Canvas FPS** in the zoom menu to check canvas redraws and the longest frame gap while panning or zooming.
@@ -171,12 +173,12 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 
 ## Detailed guides by type
 
-- [Slides](types/slides.md) — 16:9 / 4:3 decks, speaker notes, builds, presenter mode, following other viewers, polygon clips on panels and photos, PDF/PPTX export
+- [Slides](types/slides.md) — Flexible-ratio decks, native editable charts, structured diagrams, Animate & Layers tabs, rulers/guides, rich speaker notes, PowerPoint/PDF import, presenter mode, polygon clips, PDF/PPTX/HTML export
 - [Design](types/design.md) — Group live artboards, find and replace names and text across pages, preview videos, search prototype screens and export for screen or print.
 - [Design System](types/design-system.md) — Brand book, multi-theme tokens with contrast checks, live component previews, asset groups
 - [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload.
 - [Sheets](types/sheets.md) — Multi-sheet workbook with Rust/WASM formula engine, tables, charts, interactive panels, XLSX/CSV
 - [Data](types/data.md) — Trace metrics, link to charts, ask about cells, follow collaborators and remix reports
-- [Docs](types/docs.md) — Living documents with a tab and heading outline, a floating formatting toolbar, tables with draggable rows and columns, smart chips, tracked suggestions, charts, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
+- [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, tables with draggable rows and columns, smart chips, tracked suggestions, editable charts, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
 - [Motion](types/motion.md) — Animate controls with keyframes, edit and narrate scenes, group alternate cuts and export a scene or a whole film.
 - [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools); on this computer it can also show another artifact, or one part of it, live in one of its elements

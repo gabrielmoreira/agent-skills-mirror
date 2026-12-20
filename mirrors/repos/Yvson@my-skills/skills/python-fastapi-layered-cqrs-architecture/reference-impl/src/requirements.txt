@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.0
+pydantic-settings>=2.0
+PyJWT>=2.8
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2
+alembic>=1.13

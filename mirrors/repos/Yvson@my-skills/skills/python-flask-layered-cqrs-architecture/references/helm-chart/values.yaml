@@ -74,4 +74,4 @@ networkPolicy:
   # Default-deny + allow gateway namespace and own DB/broker/storage egress.
   # Tighten podSelector/namespaceSelector per environment (§13.2).
   ingressFromNamespaces: ["gateway"]
-  egressToPorts: [5432, 5672, 9092, 9000]  # postgres, rabbitmq, kafka, s3/minio
+  egressToPorts: [5432, 5672, 9092, 9090]  # postgres, rabbitmq, kafka, s3/s3mock

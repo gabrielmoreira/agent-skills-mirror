@@ -27,7 +27,7 @@ import { planMessages, planRules } from '../plan/prompt';
 import { pictureUrl } from '../scene/pictures';
 import { roughTokens } from '../describe/index';
 import { reflowMeasure, retarget, type RetargetPlan } from '../retarget/index';
-import { speakRetarget, spokenLinesOf, spokenPrice, VOICE_FILE, WORDS_FILE } from '../retarget/speak';
+import { speakRetarget, spokenCost, spokenLinesOf, VOICE_FILE, WORDS_FILE } from '../retarget/speak';
 import { clipFacts } from '../retarget/clips';
 import { writtenProject } from '../retarget/speech-lengths';
 import { transcriptionPrice } from '../speech/hosted';
@@ -52,7 +52,7 @@ import { FIT_TEMPO, fitTempoOf, looping } from './loop-shared';
 import { briefOf } from './make';
 import { materials } from './materials';
 import { briefTitle, captionTitle, command, userPath, VideoCommandError, type Commands } from './shared';
-import { templateCommands, VOICE_ASKED } from './template';
+import { NO_WORD_TIMES, templateCommands, VOICE_ASKED } from './template';
 import { speechIn } from './speech-kind';
 import { factsOfSpeech, kindRanges } from '../describe/speech-kind';
 import { soundProblems } from '../music/provenance';
@@ -224,6 +224,7 @@ const retargetCommand = command(
       { flag: '--keep-pauses', kind: 'flag', help: 'with --speak: preserve long silent reference holds between phrases' },
       FIT_TEMPO,
       { flag: '--language', help: 'what the voice speaks, such as zh, for the transcriber that times its words when the voice gives no word times' },
+      NO_WORD_TIMES,
       ...CREDIT_OPTIONS,
     ],
   },
@@ -267,12 +268,13 @@ const retargetCommand = command(
     }
     // The lines a popost.ai voice speaks are priced before anything is written: without --confirm the price is all there is.
     if (args.flag('speak') && speaksHosted(rt, given.voice)) await holdVoice(rt, outDir, args.req('out'), args.flag('confirm'), { ...(written.voice ? { voice: written.voice } : {}), lines: spokenLinesOf(given, dialogue) });
-    const wallet = args.flag('speak') ? await walletFor(rt, args, await spokenPrice(rt, given, dialogue)) : undefined;
+    const cost = args.flag('speak') ? await spokenCost(rt, given, dialogue, { noWordTimes: args.flag('no-word-times') }) : undefined;
+    const wallet = cost ? await walletFor(rt, args, cost.items) : undefined;
     await rt.fs.mkdir(outDir);
     if (askedVoice && speech && !factsOfSpeech(speech).kinds.includes('narration') && voiceWanted(given, { speak: args.flag('speak') }).length) await recordVoiceAsked(rt, outDir, askedVoice);
     const speaker = args.flag('speak') ? commandSpeaker(rt, wallet) : undefined;
     if (args.flag('speak') && !speaker) throw new VideoCommandError('--speak needs a speaker: ' + TTS_HINT + '.');
-    const transcriber = await commandTranscriber(rt, wallet);
+    const transcriber = cost?.hear === false ? undefined : await commandTranscriber(rt, wallet);
     const language = args.string('language');
     const spoken = speaker ? await speakRetarget(rt, { input: { ...reference, plan: given }, outDir, speaker, ...(transcriber ? { transcriber } : {}), ...(language ? { language } : {}), ...(args.flag('keep-length') ? { hold: true } : {}), ...(args.flag('keep-pauses') ? { keepPauses: true } : {}), ...(fitTempo ? { fitTempo } : {}) }) : undefined;
     const r = spoken ? spoken.result : first;
@@ -289,7 +291,7 @@ const retargetCommand = command(
       written: ['video.json', ...(spoken ? ['reference.measure.json', VOICE_FILE, WORDS_FILE, 'assets/voice/'] : [])],
       segments: r.project.segments.length, tracks: r.project.tracks.length,
       ...(spoken ? { spoken: { lines: spoken.lines.filter((l) => l.file).length, seconds: Number((spoken.lines.reduce((n, l) => n + l.frames, 0) / fps).toFixed(1)) } } : {}),
-      problems: r.problems, notes: [...(spoken ? [...spoken.notes, ...voiced.notes] : []), ...r.notes], chargedCredits: wallet?.spent ?? 0, next: 'popost video check ' + outDir,
+      problems: r.problems, notes: [...(spoken ? [...spoken.notes, ...voiced.notes, ...(cost?.note ? [cost.note] : [])] : []), ...r.notes], chargedCredits: wallet?.spent ?? 0, next: 'popost video check ' + outDir,
     });
   },
   (args) => args.string('out'),

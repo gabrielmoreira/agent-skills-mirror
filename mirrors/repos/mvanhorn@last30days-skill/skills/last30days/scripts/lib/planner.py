@@ -19,7 +19,7 @@ from . import (
 
 _HEBREW_RE = re.compile(r'[\u0590-\u05FF]')
 
-DISCOVERY_SOURCE_ORDER = ("reddit", "hackernews", "digg", "x")
+DISCOVERY_SOURCE_ORDER = ("reddit", "hackernews", "digg", "trendshift", "x")
 
 HOST_PLAN_BACKFILL_SOURCES = (
     "podcasts",
@@ -32,9 +32,15 @@ HOST_PLAN_BACKFILL_SOURCES = (
     "stocktwits",
     "linkedin",
     "dripstack",
+    "trendshift",
     "devto",
     "v2ex",
     "juejin",
+    "bilibili",
+    "douyin",
+    "weibo",
+    "zhihu",
+    "fxmacrodata",
     "telegram",
     "trustpilot",
 )
@@ -126,16 +132,6 @@ QUICK_SOURCE_PRIORITY = {
     "breaking_news": ["x", "xquik", "reddit", "hackernews", "youtube", "polymarket"],
     "prediction": ["polymarket", "x", "xquik", "hackernews", "reddit", "youtube"],
 }
-SOURCE_PRIORITY = {
-    "factual": ["hackernews", "reddit", "x", "youtube", "podcasts"],
-    "product": ["jobs", "youtube", "podcasts", "reddit", "x", "tiktok", "hackernews"],
-    "concept": ["hackernews", "reddit", "x", "youtube", "podcasts"],
-    "opinion": ["reddit", "x", "stocktwits", "dripstack", "youtube", "podcasts", "hackernews"],
-    "how_to": ["youtube", "podcasts", "reddit", "x", "hackernews"],
-    "comparison": ["reddit", "x", "hackernews", "youtube", "podcasts"],
-    "breaking_news": ["x", "stocktwits", "reddit", "hackernews", "youtube", "podcasts", "polymarket"],
-    "prediction": ["polymarket", "stocktwits", "dripstack", "x", "hackernews", "reddit", "youtube", "podcasts"],
-}
 SOURCE_LIMITS = {
     "quick": {
         "factual": 2,
@@ -164,12 +160,18 @@ SOURCE_CAPABILITIES = {
     "devto": {"discussion", "link", "reference"},
     "v2ex": {"discussion"},
     "juejin": {"discussion", "link", "reference"},
+    "bilibili": {"discussion", "video"},
+    "douyin": {"discussion", "video", "video_shortform", "social"},
+    "weibo": {"discussion", "social"},
+    "zhihu": {"discussion", "link", "reference"},
     "bluesky": {"discussion", "social"},
     "truthsocial": {"discussion", "social"},
     "linkedin": {"discussion", "social"},
     "polymarket": {"market"},
     "stocktwits": {"social", "market", "finance_social"},
     "dripstack": {"reference", "analysis", "link"},
+    "trendshift": {"reference", "analysis", "link"},
+    "fxmacrodata": {"reference", "market"},
     "digg": {"discussion", "social", "link"},
     "arxiv": {"reference", "analysis", "link"},
     "techmeme": {"discussion", "link", "reference"},
@@ -649,6 +651,7 @@ Rules:
 - preserve exact proper nouns and entity strings from the topic
 - NEVER include temporal phrases in search_query: no 'last 30 days', 'recent', month names, year numbers
 - NEVER include meta-research phrases: no 'news', 'updates', 'public appearances', 'latest developments'
+- NO SEARCH SMUGGLING: never put a guessed answer, price, number, sentiment, verdict, or winner into search_query or ranking_query unless the topic states it. Search the topic, not the conclusion you expect (e.g. 'seattle therapist hourly rates', not 'seattle therapists $250').
 - INTENT-MODIFIER HANDLING: when the topic contains one of {{use cases, use case, workflows, workflow, examples, tutorial, tutorials, review, reviews, comparison, applications, in practice, production, production use, how i use}}, STRIP that phrase from every search_query (keep its meaning in ranking_query). Emit 4-5 paraphrased subqueries that each express the intent differently (e.g., 'production', 'workflow OR pipeline', 'review OR experience', 'vs COMPETITOR', 'community discussion'). Broad retrieval, narrow ranking. This was the 2026-04-19 Hermes Agent Use Cases failure mode: the planner echoed "hermes agent use cases" as a literal search string and returned near-zero results because nobody posts that exact phrase.
 - DO NOT quote the user's full topic verbatim in search_query. Quote only multi-word proper nouns like "Hermes Agent", "Claude Code", "Nous Research". Bare keywords OR'd together retrieve more than exact-phrase searches.
 - search_query should match how content is TITLED on platforms

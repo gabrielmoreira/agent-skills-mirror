@@ -32,7 +32,11 @@ bun dev       # http://localhost:3000
 
 Use **iOS → Apple Vision Pro** for 3840 × 2160 spatial screenshots. Android fits the whole capture into the frame, including when the source came from a taller phone.
 
-Two ways:
+To add several screens, click **Import** beside **Add screen** or drop PNGs and JPEGs onto **Screens**. Each valid file adds a screen to the current device in file order. The first new screen opens and a notice identifies skipped files. This is unavailable for feature graphics.
+
+Click **×** during import to cancel the batch, or **Undo** once after import to remove all new screens. Both leave any uploaded files on disk.
+
+To set the screenshot on an existing screen, choose either method below.
 
 1. **Drop a file in the inspector** — drag-and-drop or click Pick. The file is sent to `/api/upload`, hashed, and written to `public/screenshots/uploaded/<hash>.png`. The slide stores the resulting `/screenshots/uploaded/...` path, so commit those files alongside `app-store-screenshots.json` and the screenshots survive a `git clone`.
 2. **Reference a static file** — put PNGs under `public/screenshots/{platform}/{device}/{locale}/` and reference them by path. Default sample slides expect:
@@ -157,6 +161,8 @@ Type a translation or use the copy button to keep the source wording, for exampl
 
 In the inspector's **Elements** card, click **Image**, then **Pick** (or drop) a PNG/JPG. Uploads go through `/api/upload` into `public/screenshots/uploaded/`, like screenshots. The first image sizes the overlay frame to its aspect ratio; after that you can drag, resize, rotate (canvas handle or slider), restack, choose **Fill frame** (crop) or **Whole image**, and fade one edge into the background. In Connected mode overlays can cross screen edges like other elements. Overlays are saved per screen as `imageElements`, and the exporter waits for them to paint just like device screenshots. The Play Store feature graphic has a fixed icon + name + tagline layout, so it doesn't take overlays or text elements.
 
+Drop a PNG or JPEG on a screen to place an image layer at the pointer. Use the screenshot picker to replace a device capture. Paste a PNG or JPEG from the clipboard with `⌘V` or `Ctrl+V` outside a text field to add a centered image layer. The image keeps its aspect ratio and leaves the device screenshot intact.
+
 **Duplicate** in the element's panel (or `⌘D` / `Ctrl+D` with the element selected) puts a copy beside it. `⌘C`, `⌘X` and `⌘V` copy, cut and paste the selected text or image element through the system clipboard, so it can go to another screen, device, tab or project; it is scaled to the canvas it lands on. With nothing selected `⌘D` still duplicates the screen, and inside a text field the shortcuts act on the text as usual.
 
 ### Style Lab
@@ -190,15 +196,19 @@ In the inspector, **Magnifier → Add** places a loupe over the device. Click or
 - **Find a screen** with the search button beside **Screens**, or press `⌘K` / `Ctrl+K` outside a text field. Search the open deck and other edited decks by device, layout, headline, label or text overlay in the current language. Type `3` for the third screen or `watch #3` for the third Apple Watch screen. Use the arrow keys and Enter to jump, or Escape to stay put. Each device remembers its last screen until you reload.
 - **Zoom** with the buttons at the bottom right, `Ctrl`/`⌘` + scroll, a trackpad pinch, or a two-finger pinch on a touch screen. The canvas zooms around the pointer, from a quarter of the fitted size up to 4×.
 - **Arrow keys** move the selected element by about one preview pixel, or ten with `Shift`. With nothing selected (`Esc` deselects), `↑`/`↓` or `j`/`k` change screen.
-- **Dragging** snaps an element's centre to the centre line of the screen it is over, and to the vertical middle of the canvas; a pink guide shows the line. Hold `Alt` to place it freely.
+- **Move text** by dragging a label, headline or text overlay. Click to edit in place. While editing, drag to select characters. Press `Esc` to finish editing before moving the layer again.
+- **Dragging** lines up the selection with the edges and centres of the screen and nearby layers. Pink guides show where it will land. On a connected canvas, the screen under the selection's centre supplies the guides. Hold `Alt` to place it freely.
+- **Shift-drag** locks movement to the first horizontal or vertical direction. Hold `Alt` too to skip snapping on that axis.
+- **Shift-resize** keeps the starting proportions. Release `Shift` while resizing to adjust width and height independently. Devices and round magnifiers always keep their proportions.
 - **Rotating** with the corner handle turns freely; hold `Shift` for 15° steps.
 - **On a phone or tablet**, tap an element to select it, then drag or resize it. A swipe that starts on an unselected element scrolls the deck instead of moving it. Tap canvas text to edit it.
+- **Align to screen** in the inspector moves the selection box to an edge or centers it on either axis. On a connected canvas it uses the screen under the center of the selection, just like drag guides. Each move takes one Undo.
 - **On a phone held upright**, the inspector is a sheet docked under the canvas, so the canvas stays in view while you edit. Drag the sheet's handle, tap it, or focus it and press `↑`/`↓` to move between put away, about 40 % of the screen, and nearly full height. A phone on its side keeps the scrolling page.
 - **On any touch screen**, sliders and the small reset, delete and **Copy ideas** buttons respond to a finger-sized area around them. They look and sit exactly as they do with a mouse.
 
 ### Undo and redo
 
-The toolbar arrows, `⌘Z` / `Ctrl+Z` and `⇧⌘Z` / `Ctrl+Shift+Z` (or `Ctrl+Y`) step through the last 50 edits of the session: copy, layouts, element moves, text sizes, backgrounds, fonts, themes, overlays and resets. Rapid changes (typing, dragging a slider) collapse into one step. Switching platform, device, orientation or locale isn't an edit, so it doesn't use up an undo step; undoing an edit takes you back to the deck it was made on. While a text field is focused the shortcuts undo that field's typing instead. History resets on reload.
+The toolbar arrows, `⌘Z` / `Ctrl+Z` and `⇧⌘Z` / `Ctrl+Shift+Z` (or `Ctrl+Y`) step through the last 50 edits of the session: copy, layouts, element moves, text sizes, backgrounds, fonts, themes, overlays and resets. Rapid changes (typing, dragging a slider) collapse into one step. Switching platform, device, orientation or locale leaves history intact. Undo and Redo take you to the screen you edited, even if you switched devices. Undoing an addition, duplication or import returns you to the previously selected screen. Redo selects the first screen added. Undoing a deletion selects the restored screen. While a text field is focused the shortcuts undo that field's typing instead. History resets on reload.
 
 ## Customizing
 

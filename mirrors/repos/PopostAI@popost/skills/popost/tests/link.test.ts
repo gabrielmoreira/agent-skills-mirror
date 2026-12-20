@@ -11,6 +11,8 @@ import { cli, err, everythingWritten, KEY, newScene, ok, ORIGIN, refused, tinyPn
 const TASK = '5f0c9a1e-3b7d-4c52-9a41-2d6e8f7b1c03';
 const OUT = '/work/inputs/link-5f0c9a1e';
 const LINK = 'https://www.xiaohongshu.com/explore/abc123';
+const XHS_SHORT = 'https://xhslink.com/o/ExampleCode';
+const XHS_WEB = `${LINK}?xsec_token=example+token=&xsec_source=app_share`;
 const CHARGE = 13; // an arbitrary fixture value, not a price
 
 const PNG = tinyPng([255, 0, 0], 4);
@@ -165,6 +167,27 @@ describe('inspiration add', () => {
 });
 
 describe('link parse', () => {
+  it('extracts the short URL from a Xiaohongshu mobile share message', async () => {
+    const t = await linkScene();
+    const share = '笔记标题 https\\://xhslink.com/o/ExampleCode，复制打开小红书';
+    const { code, data } = await t.run('parse', share);
+    expect(code).toBe(0);
+    expect(data.images).toHaveLength(2);
+    expect(t.stub.calls('POST', '/links/parse')[0]?.json).toEqual({
+      url: XHS_SHORT, maxCredits: CHARGE,
+    });
+  });
+
+  it('submits the web share URL with its original token and source', async () => {
+    const t = await linkScene();
+    const escaped = XHS_WEB.replace('&', '\\&');
+    const pasted = `[打开小红书笔记](${escaped})`;
+    const { code, data } = await t.run('parse', pasted);
+    expect(code).toBe(0);
+    expect(data.images).toHaveLength(2);
+    expect(t.stub.calls('POST', '/links/parse')[0]?.json).toEqual({ url: XHS_WEB, maxCredits: CHARGE });
+  });
+
   it('creates the task, polls until it succeeded, downloads the pictures in order and writes a bundle the Skill reads', async () => {
     const t = await linkScene({ polls: ['pending', 'running', 'succeeded'] });
     const { code, data } = await t.run('parse', LINK);
@@ -609,20 +632,24 @@ describe('link parse of a video post', () => {
   const DOUYIN = 'https://www.douyin.com/video/7580266174642965779';
   /** The first bytes of an MP4: a 24-byte `ftyp` box (brand isom), then some payload. */
   const MP4 = new Uint8Array([0, 0, 0, 24, ...Buffer.from('ftypisom'), 0, 0, 2, 0, ...Buffer.from('isomiso2'), ...new Array(32).fill(7)]);
-  const videoPost = () => postOf(['pic1.png'], { platform: 'douyin', sourceUrl: DOUYIN, kind: 'video', title: '秋冬穿搭' });
-  const videoScene = async (answer: Reply | null = ok({ url: signed('clip.mp4'), mimeType: 'video/mp4', bytes: MP4.length, expiresAt: '2026-11-10T01:00:00Z' })) => {
-    const t = await linkScene({ post: videoPost() });
+  const videoReply = ok({ url: signed('clip.mp4'), mimeType: 'video/mp4', bytes: MP4.length, expiresAt: '2026-11-10T01:00:00Z' });
+  const videoScene = async (answer: Reply | null = videoReply, platform = 'douyin', sourceUrl = DOUYIN) => {
+    const t = await linkScene({ post: postOf(['pic1.png'], { platform, sourceUrl, kind: 'video', title: '秋冬穿搭' }) });
     t.stub.files.set('clip.mp4', MP4);
     if (answer) t.stub.set('GET', '/inspirations/insp_1/video', () => answer);
     return t;
   };
   const videoCalls = (t: Scene) => t.stub.calls('GET', '/inspirations/insp_1/video');
 
-  it('downloads the original video beside the cover and lists it as the bundle video resource', async () => {
-    const t = await videoScene();
-    const { code, data } = await t.run('parse', DOUYIN);
+  it.each([
+    ['douyin', DOUYIN, DOUYIN],
+    ['xiaohongshu', XHS_SHORT, LINK],
+    ['xiaohongshu', XHS_WEB, XHS_WEB],
+  ])('downloads the original %s video for %s alongside its cover', async (platform, input, sourceUrl) => {
+    const t = await videoScene(videoReply, platform, sourceUrl);
+    const { code, data } = await t.run('parse', input);
     expect(code, JSON.stringify(data)).toBe(0);
-    expect(data).toMatchObject({ ok: true, images: [`${OUT}/01.png`], video: `${OUT}/video.mp4`, post: { platform: 'douyin', kind: 'video', imageCount: 1 } });
+    expect(data).toMatchObject({ ok: true, images: [`${OUT}/01.png`], video: `${OUT}/video.mp4`, post: { platform, kind: 'video', imageCount: 1 } });
     expect(data).not.toHaveProperty('videoMissing');
     expect(data.note).toContain(`--reference ${OUT}/video.mp4`);
     expect(videoCalls(t)).toHaveLength(1);

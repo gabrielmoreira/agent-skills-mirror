@@ -2,11 +2,13 @@
 portion into a summary and keep the later portion intact with fresh UUIDs."""
 
 import json
+import re
 import uuid
 import copy
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .fork import _inherit_account, resume_hint
 from .chain import (load_session, build_uuid_index, walk_active_chain, save_session,
                     estimate_tokens, is_compact_boundary)
 
@@ -139,6 +141,8 @@ def compact_before(session_path, before_pos, dry_run=False, no_backup=False,
         output_path = session_path.parent / f"{new_session_id}.jsonl"
     else:
         output_path = Path(output_path).expanduser()
+        if re.fullmatch(r"[a-f0-9-]{36}\.jsonl", output_path.name) and output_path.stem != new_session_id:
+            raise ValueError("Omit --output for a new session ID or use a non-session filename for export")
 
     # Base timestamp
     base_ts = datetime.now(timezone.utc).isoformat()
@@ -248,7 +252,9 @@ def compact_before(session_path, before_pos, dry_run=False, no_backup=False,
     print(f"Chain verified:      {'OK' if chain_ok else 'FAILED'}")
     print(f"Output path:         {stats['output_path']}")
     print(f"Session ID:          {stats['session_id']}")
-    print(f"\nResume with:  claude -r {new_session_id}")
+    if not dry_run:
+        _inherit_account(session_path, new_session_id)
+        print(f"\nResume with:  {resume_hint(new_session_id)}")
 
     if dry_run:
         print("\n[dry run] No changes written.")

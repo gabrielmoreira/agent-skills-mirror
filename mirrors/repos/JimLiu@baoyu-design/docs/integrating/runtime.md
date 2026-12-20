@@ -65,7 +65,7 @@ process runs on cannot be replaced, so an updater that replaces your app in plac
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.31.3' },
+  runtime: { dir: runtimeDir, version: '0.32.1' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -145,9 +145,9 @@ On `SIGTERM` the daemon stops its type servers through their own handlers, waits
 `daemon.lock`, and writes `daemon <version> stopped (SIGTERM)` to `<home>/logs/daemon.log`; it usually ends within
 milliseconds, and takes up to 6 s when a type server is slow to finish. Stop only a daemon your app forked: when
 another app's daemon already ran, `spawn` was never called and there is nothing to stop. On Windows `kill()` ends the
-process at once, as quitting does. Files left behind are replaced by the next daemon that starts, unless the process
-id written in `daemon.lock` now belongs to another running process: then that daemon refuses to start until the lock
-is removed. [`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) does this
+process at once, as quitting does. Files left behind are replaced by the next daemon that starts, also when the
+process id written in `daemon.lock` now belongs to another program: the lock counts as held only while that process
+listens where `daemon.json` says, or, with no `daemon.json` of its own yet, for a minute while it starts. [`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) does this
 (`stopDaemonUtilityProcess`; checked with Electron 42 on macOS, with and without the stop).
 
 **Type servers.** The daemon starts the built-in types' servers as child processes of its own executable. When the
@@ -187,8 +187,8 @@ Limits of threads mode:
 
 | Policy | What the daemon does |
 | --- | --- |
-| `prompt` (default) | checks the registry at most once a day and tells subscribed adapters (`runtime/update` event); downloads nothing until someone says yes |
-| `auto` | also downloads in the background |
+| `prompt` (default) | checks the registry once on first entry to the home page and at most once a day in the background, and tells subscribed adapters (`runtime/update` event); downloads nothing until someone says yes |
+| `auto` | also downloads in the background (starting right away when a check finds a newer version or when switched to `auto`) |
 | `bundled` | never checks; uses the runtimes on this computer |
 
 Which policy is in effect, first match wins:
@@ -197,7 +197,7 @@ Which policy is in effect, first match wins:
    (`$OPEN_ARTIFACTS_MACHINE_POLICY`, else `/Library/Application Support/Open Artifacts/policy.json`,
    `/etc/open-artifacts/policy.json`, `%ProgramData%\Open Artifacts\policy.json`; when that file is missing, the one
    placed before 0.23 under `Open Artifact` or `/etc/open-artifact/`) switches checks and updates off.
-2. **The person.** `settings.json` `runtime.update`, set with `open-artifacts runtime policy auto|prompt|bundled`
+2. **The person.** `settings.json` `runtime.update`, set from the home page version dialog / **Settings → About**, or with `open-artifacts runtime policy auto|prompt|bundled`
    (`default` removes it).
 3. **The adapters.** The most conservative `update` of the registered runtimes; an adapter that says `bundled` abstains
    unless every one says `bundled`.
@@ -234,7 +234,7 @@ Open Artifacts runtime this computer runs.`) when the daemon does not list the f
 - The tarball is refused unless its sha512 matches the registry's `dist.integrity`. The registry's provenance
   attestation is recorded and shown by `runtime status`, **not verified**.
 - A tarball may be 256 MiB, unpacked 1 GiB. Three shared runtimes are kept.
-- The daemon switches to the new runtime once it is idle (no open page, no tool call or long action running), or at the
+- The daemon switches to the new runtime once it is idle (no open page, no tool call or long action running), when the person clicks **Restart now** (`POST /api/open-artifacts.runtime.restart`, person-only), or at the
   next start. Updates are logged to `<home>/logs/daemon.log`.
 
 ## A launcher that downloads its runtime

@@ -38,4 +38,4 @@ If /model doesn't show it, run `codex update`. Start with `codex -c web_search=l
 
 ## Source
 
-From [Copybook](https://copybook.page/t/review-your-setup-with-openais-gpt-6-3-astra-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2131467351472365956) on 11 Dec 2026, 1.8K saves as of 12 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/review-your-setup-with-openais-gpt-6-3-astra-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2131467351472365956) on 11 Dec 2026, 1.8K saves as of 18 Dec 2026. For Codex.

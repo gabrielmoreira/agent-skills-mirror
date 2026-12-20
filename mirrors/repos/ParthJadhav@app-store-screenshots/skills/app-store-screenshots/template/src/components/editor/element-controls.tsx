@@ -1,11 +1,12 @@
 "use client";
 import * as React from "react";
+import type { ScreenAlignment } from "@/lib/placement";
 import { ImagePlus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { canvasSize } from "@/lib/devices";
-import { isCopyable, presentElements, topZ } from "@/lib/element-edits";
-import { elementZ, getElementTransform } from "@/lib/layouts";
+import { isCopyable, presentElements, restack, topZ } from "@/lib/element-edits";
+import { getElementTransform } from "@/lib/layouts";
 import { nid } from "@/lib/defaults";
 import { img } from "@/lib/image-cache";
 import {
@@ -39,6 +40,7 @@ export function ElementTransformControls({
   onChange,
   onUpdate,
   onSelectElement,
+  onAlignElement,
   onDuplicateElement,
 }: {
   slide: Slide;
@@ -50,6 +52,7 @@ export function ElementTransformControls({
   onChange: (patch: Partial<Slide>) => void;
   onUpdate: (update: (slide: Slide) => Partial<Slide>) => void;
   onSelectElement: (id: ElementId | null) => void;
+  onAlignElement: (id: ElementId, direction: ScreenAlignment) => void;
   onDuplicateElement: (id: ElementId) => void;
 }) {
   const present = presentElements(slide, device, orientation);
@@ -205,47 +208,6 @@ export function ElementTransformControls({
     onSelectElement(toImageElementId(id));
   }
 
-  function reorder(id: ElementId, dir: "front" | "back" | "up" | "down") {
-    const ranked = [...present].sort((a, b) => {
-      return elementZ(slide, a) - elementZ(slide, b);
-    });
-    const idx = ranked.indexOf(id);
-    if (idx === -1) return;
-    let target = idx;
-    if (dir === "front") target = ranked.length - 1;
-    else if (dir === "back") target = 0;
-    else if (dir === "up") target = Math.min(ranked.length - 1, idx + 1);
-    else if (dir === "down") target = Math.max(0, idx - 1);
-    if (target === idx) return;
-    ranked.splice(idx, 1);
-    ranked.splice(target, 0, id);
-    const nextTransforms = { ...transforms };
-    const nextTextElements = (slide.textElements || []).map((element) => ({
-      ...element,
-      transform: { ...element.transform },
-    }));
-    const nextImageElements = (slide.imageElements || []).map((element) => ({
-      ...element,
-      transform: { ...element.transform },
-    }));
-    ranked.forEach((eid, i) => {
-      const cur = getTransform(eid);
-      if (!cur) return;
-      if (isTextElementId(eid)) {
-        const textId = textElementKey(eid);
-        const textElement = nextTextElements.find((element) => element.id === textId);
-        if (textElement) textElement.transform = { ...textElement.transform, zIndex: i + 1 };
-      } else if (isImageElementId(eid)) {
-        const imageId = imageElementKey(eid);
-        const imageElement = nextImageElements.find((element) => element.id === imageId);
-        if (imageElement) imageElement.transform = { ...imageElement.transform, zIndex: i + 1 };
-      } else if (isBuiltInElementId(eid)) {
-        nextTransforms[eid] = { ...cur, zIndex: i + 1 };
-      }
-    });
-    onChange({ transforms: nextTransforms, textElements: nextTextElements, imageElements: nextImageElements });
-  }
-
   return (
     <div className="stack-3 rounded-md border bg-muted/30 p-3">
       <div className="stack-1">
@@ -277,8 +239,8 @@ export function ElementTransformControls({
         </div>
         <p className="text-xs text-muted-foreground">
           {activeId
-            ? "Fine-tune the selected element's rotation and stacking."
-            : "Click an element on the canvas to fine-tune its rotation and stacking."}
+            ? "Align, rotate or reorder the selected element."
+            : "Select an element on the canvas to align, rotate or reorder it."}
         </p>
       </div>
 
@@ -292,8 +254,12 @@ export function ElementTransformControls({
           locale={locale}
           canvas={{ cW, cH }}
           defaultTextColor={defaultTextColor}
+          onAlign={(direction) => onAlignElement(activeId, direction)}
           onRotate={(rotation) => patchElement(activeId, { rotation })}
-          onReorder={(dir) => reorder(activeId, dir)}
+          onReorder={(dir) => {
+            const patch = restack(slide, device, orientation, activeId, dir);
+            if (patch) onChange(patch);
+          }}
           onDuplicate={isCopyable(activeId) ? () => onDuplicateElement(activeId) : undefined}
           onTextChange={(value) => {
             if (activeTextElement) setTextElementValue(activeTextElement, value);

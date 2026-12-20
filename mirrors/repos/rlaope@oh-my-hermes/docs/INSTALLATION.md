@@ -2732,6 +2732,8 @@ omh quickstart --json
 
 Use `omh quickstart --language en` or `omh quickstart --language ko` to select
 English or Korean starter examples in the terminal. You can also set `OMH_LANG`.
+Both control OMH's terminal CLI output only, never chat reply language: in chat,
+reply language follows the active user or channel dynamically.
 The JSON card is not localized. `omh quickstart` exits 0 when it prints a card,
 even if setup needs attention. Run `omh doctor` for a diagnostic exit status:
 it exits 1 when a blocking check fails.
@@ -4387,8 +4389,11 @@ prints the move (`Bot profile <name>: registration migrated from <old> to
 <new>.`; `Hermes registration migrated ...` for the primary home). Only
 OMH-managed directories are retired; a directory you registered yourself
 stays where it is. A command that is not the installer-managed one (a
-checkout, a pip or uv tool install) registers its own `~/.omh/skills` and
-never retires the pointer, so it cannot move a machine backwards.
+checkout, a pip or uv tool install) keeps a registered managed skills
+directory that exists on disk, including a bot's own directory or the
+generation pointer, without adding another beside it. If none of the
+registered managed directories exist, it adds its usual path as before.
+It does not remove missing entries or existing duplicates.
 
 A generation's own pack, `<managed root>/generations/<id>/skills`, is never
 registered: only the `current/skills` pointer is. An entry naming one (an

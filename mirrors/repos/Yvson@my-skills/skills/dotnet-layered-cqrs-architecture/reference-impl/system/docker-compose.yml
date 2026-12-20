@@ -1,4 +1,4 @@
-# System-level local dev (§13.9): gateway (optional locally) + service-a + Postgres + broker + MinIO.
+# System-level local dev (§13.9): gateway (optional locally) + service-a + Postgres + broker + S3Mock.
 # Per-service compose files may exist for isolated work; this file is the source of truth
 # for "run the whole system". Testcontainers (§8) mirror this in CI without compose.
 services:
@@ -14,7 +14,7 @@ services:
       PGUSER: service_a
       PGPASSWORD: service_a_dev_only
       Broker__Endpoint: amqp://broker:5672
-      Storage__Endpoint: http://minio:9000
+      Storage__Endpoint: http://s3mock:9090
     ports:
       - "5001:8080"
     depends_on:
@@ -22,7 +22,7 @@ services:
         condition: service_healthy
       broker:
         condition: service_healthy
-      minio:
+      s3mock:
         condition: service_started
 
   postgres-a:
@@ -56,19 +56,18 @@ services:
       timeout: 3s
       retries: 10
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
+  s3mock:
+    image: adobe/s3mock:latest
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minio_dev_only
+      # Adobe S3Mock: in-memory by default; initial buckets created on startup.
+      # No credentials needed locally (mock accepts any access key/secret).
+      initialBuckets: service-a-files
     ports:
-      - "9000:9000"    # S3 API
-      - "9001:9001"    # console
+      - "9090:9090"    # S3 API
     volumes:
-      - minio-data:/data
+      - s3mock-data:/data
 
 volumes:
   postgres-a-data:
   broker-data:
-  minio-data:
+  s3mock-data:

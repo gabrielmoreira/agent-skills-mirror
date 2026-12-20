@@ -63,6 +63,64 @@ class TestForkBasics(unittest.TestCase):
             if sib != self.session_path:
                 sib.unlink()
 
+    def test_fork_drops_source_account_meters(self):
+        from lib.fork import fork_session
+        with self.session_path.open("a") as out:
+            for row in [dict(type="rate_limit_event"), dict(type="system", subtype="rate_limit_event")]:
+                print(json.dumps(row), file=out)
+        fork = fork_session(self.session_path)
+        self.assertNotIn("rate_limit_event", fork.read_text())
+
+    def test_compact_refuses_an_unrelated_session_filename(self):
+        from lib.compact import compact_before
+        output = self.session_path.with_name("22222222-2222-4222-8222-222222222222.jsonl")
+        with self.assertRaisesRegex(ValueError, "Omit --output"):
+            compact_before(self.session_path, 1, output_path=output)
+        self.assertFalse(output.exists())
+
+    def test_live_b_before_web_discovery(self):
+        import os
+        import subprocess
+        import tempfile
+        from unittest.mock import patch
+        from lib.fork import fork_session
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = [Path(directory).resolve() / key for key in ("a", "b")]
+            state = a / "sess"
+            state.mkdir(parents=True)
+            (b / "sessions").mkdir(parents=True)
+            (state / "settings.json").write_text(json.dumps({"claude_profile_b": str(b)}))
+            source = a / "projects" / "sample" / (self.info["session_id"] + ".jsonl")
+            source.parent.mkdir(parents=True)
+            source.write_bytes(self.session_path.read_bytes())
+            (b / "projects").symlink_to(a / "projects")
+            pid = os.getpid()
+            start = subprocess.check_output(["ps", "-o", "lstart=", "-p", str(pid)], text=True,
+                                            env={**os.environ, "LC_ALL": "C", "TZ": "UTC"}).strip()
+            (b / "sessions" / f"{pid}.json").write_text(json.dumps(
+                {"sessionId": source.stem, "pid": pid, "procStart": start}))
+            with patch.dict(os.environ, {"SESS_DIR": str(state), "SESS_CLAUDE_HOME": str(a)}):
+                fork = fork_session(source)
+            for key in (source.stem, fork.stem):
+                self.assertEqual((state / "claude-accounts" / key).read_text(), "b")
+
+    def test_two_successive_forks_keep_sess_account(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        from lib.fork import fork_session
+        with tempfile.TemporaryDirectory() as state, patch.dict(os.environ, {"SESS_DIR": state}):
+            owners = Path(state) / "claude-accounts"
+            owners.mkdir()
+            source = self.session_path.with_name(self.info["session_id"] + ".jsonl")
+            source.write_bytes(self.session_path.read_bytes())
+            (owners / source.stem).write_text("b")
+            fork = fork_session(source)
+            child = fork_session(fork)
+            self.assertEqual((owners / child.stem).read_text(), "b")
+            from lib.fork import resume_hint
+            self.assertIn("Claude B", resume_hint(child.stem))
+
     def test_fork_creates_new_file_with_new_session_id(self):
         from lib.fork import fork_session
         forked = fork_session(self.session_path)

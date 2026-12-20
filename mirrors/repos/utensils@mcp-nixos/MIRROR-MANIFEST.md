@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `utensils/mcp-nixos` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `utensils/mcp-nixos` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `utensils/mcp-nixos` — 26 default patterns, 0 followed patterns, 3 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 3 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,6 +62,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`mcp_nixos/skills/mcp-nixos/SKILL.md`](mcp_nixos/skills/mcp-nixos/SKILL.md) |
+| 5 | ✓ | [`mcp_nixos/skills/nix-version-pinning/SKILL.md`](mcp_nixos/skills/nix-version-pinning/SKILL.md) |
+| 6 | ✓ | [`mcp_nixos/skills/nixos-option-verification/SKILL.md`](mcp_nixos/skills/nixos-option-verification/SKILL.md) |
 
 ---
 

@@ -1,0 +1,26 @@
+// Prisma schema (SKILL.md §3 Persistence): Persistence-owned; domain stays annotation-free.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id         String    @id @db.Uuid
+  title      String    @db.VarChar(255)
+  slug       String    @db.VarChar(255)
+  summary    String    @db.Text
+  body       String    @db.Text
+  status     String    @db.VarChar(32)
+  authorId   String    @map("author_id") @db.Uuid
+  createdAt  DateTime  @map("created_at") @db.Timestamptz
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz
+
+  @@index([authorId, status], map: "ix_posts_author_status")
+  @@index([status], map: "ix_posts_status")
+  @@map("posts")
+}

@@ -5,6 +5,11 @@ import type { ElementId, ElementTransform } from "./types";
 
 export type Box = { x: number; y: number; width: number; height: number };
 
+/** Ignore click jitter in preview pixels, independent of zoom or export resolution. */
+export function movedEnough(dx: number, dy: number, scale: number) {
+  return Math.max(Math.abs(dx), Math.abs(dy)) * scale >= 2;
+}
+
 // Fraction of an element's width/height that must remain inside the canvas
 // when overflow is allowed. Keeps a graspable handle visible so the user can
 // always drag the element back onto the canvas.
@@ -51,7 +56,16 @@ export function snapRotation(degrees: number, step = ROTATION_SNAP_DEGREES): num
   return normalizeRotation(Math.round(degrees / step) * step);
 }
 
-export type CentreSnap = {
+export type DragAxis = "both" | "x" | "y";
+
+/** Once Shift picks a direction, keep it until the user releases Shift. */
+export function dragAxis(previous: DragAxis, shift: boolean, dx: number, dy: number): DragAxis {
+  if (!shift) return "both";
+  if (previous !== "both") return previous;
+  return Math.abs(dx) >= Math.abs(dy) ? "x" : "y";
+}
+
+export type GuideSnap = {
   box: Box;
   /** Canvas x of the vertical guide the box snapped to, if any. */
   guideX: number | null;
@@ -62,29 +76,84 @@ export type CentreSnap = {
 };
 
 /**
- * Pull a box whose centre is within `threshold` of the centre of the screen it
- * is over (horizontally) or of the canvas (vertically) onto that centre line.
- * A connected canvas is a row of `screenW`-wide screens, `boundsW` in total.
+ * Where an overlay may sit, as the canvas clamps it: one screen, or the whole
+ * strip on a connected canvas. `offsetX` is the left edge of the element's
+ * screen within those bounds (0 unless connected).
  */
-export function snapToCentre(box: Box, screenW: number, boundsW: number, boundsH: number, threshold: number): CentreSnap {
+export type PlacementBounds = { width: number; height: number; offsetX: number; allowOverflow: boolean };
+
+function screenLeft(box: Box, screenW: number, boundsW: number) {
   const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
   const screens = Math.max(1, Math.round(boundsW / screenW));
   const index = Math.max(0, Math.min(screens - 1, Math.floor(cx / screenW)));
-  const screenX = index * screenW;
-  const centreX = screenX + screenW / 2;
-  const centreY = boundsH / 2;
-  const snapX = Math.abs(cx - centreX) <= threshold;
-  const snapY = Math.abs(cy - centreY) <= threshold;
+  return index * screenW;
+}
+
+export type ScreenAlignment = "left" | "center" | "right" | "top" | "middle" | "bottom";
+
+/** Align the same selection box and screen used by drag guides. Keep the other axis intact. */
+export function alignedToScreen(
+  t: ElementTransform, alignment: ScreenAlignment, screenW: number, bounds: PlacementBounds,
+): ElementTransform {
+  const shown = clampRect({ ...t, x: t.x + bounds.offsetX }, bounds.width, bounds.height, bounds.allowOverflow);
+  const left = screenLeft(shown, screenW, bounds.width);
+  const target = { ...shown };
+  switch (alignment) {
+    case "left": target.x = left; break;
+    case "center": target.x = left + (screenW - shown.width) / 2; break;
+    case "right": target.x = left + screenW - shown.width; break;
+    case "top": target.y = 0; break;
+    case "middle": target.y = (bounds.height - shown.height) / 2; break;
+    case "bottom": target.y = bounds.height - shown.height; break;
+  }
+  const next = clampRect(target, bounds.width, bounds.height, bounds.allowOverflow);
+  if (next.x !== shown.x) return { ...t, x: next.x - bounds.offsetX };
+  if (next.y !== shown.y) return { ...t, y: next.y };
+  return t;
+}
+
+/** Use the screen under the selection centre, even across a connected strip. */
+export function snapToGuides(
+  box: Box, screenW: number, boundsW: number, boundsH: number, threshold: number,
+  axis: DragAxis = "both", peers: readonly Box[] = [], allowOverflow = false,
+): GuideSnap {
+  const screenX = screenLeft(box, screenW, boundsW);
+  const screen = { x: screenX, y: 0, width: screenW, height: boundsH };
+  const targets = [screen, ...peers.filter((p) => p.x < screenX + screenW && p.x + p.width > screenX)];
+
+  function align(key: "x" | "y") {
+    const start = box[key];
+    let position = start;
+    let guide: number | null = null;
+    if (axis !== "both" && axis !== key) return { position, guide };
+    const size = key === "x" ? "width" : "height";
+    let distance = Infinity;
+    function consider(line: number, offset: number) {
+      if (line < screen[key] || line > screen[key] + screen[size]) return;
+      const next = line - offset;
+      const delta = Math.abs(next - start);
+      // Screen wins ties. Skip alignments the bounds would undo on release.
+      if (delta > threshold || delta >= distance) return;
+      if (clampRect({ ...box, [key]: next }, boundsW, boundsH, allowOverflow)[key] !== next) return;
+      position = next;
+      guide = line;
+      distance = delta;
+    }
+    for (const target of targets) {
+      consider(target[key] + target[size] / 2, box[size] / 2);
+      for (const edge of [target[key], target[key] + target[size]]) {
+        consider(edge, 0);
+        consider(edge, box[size]);
+      }
+    }
+    return { position, guide };
+  }
+
+  const x = align("x");
+  const y = align("y");
   return {
-    box: {
-      ...box,
-      x: snapX ? centreX - box.width / 2 : box.x,
-      y: snapY ? centreY - box.height / 2 : box.y,
-    },
-    guideX: snapX ? centreX : null,
-    guideY: snapY ? centreY : null,
-    screenX,
+    box: { ...box, x: x.position, y: y.position },
+    guideX: x.guide, guideY: y.guide, screenX,
   };
 }
 
@@ -102,7 +171,7 @@ export function nudged(
   t: ElementTransform,
   dx: number,
   dy: number,
-  bounds: { width: number; height: number; offsetX: number; allowOverflow: boolean },
+  bounds: PlacementBounds,
 ): ElementTransform {
   const shown = clampRect({ ...t, x: t.x + bounds.offsetX }, bounds.width, bounds.height, bounds.allowOverflow);
   const next = clampRect({ ...shown, x: shown.x + dx, y: shown.y + dy }, bounds.width, bounds.height, bounds.allowOverflow);

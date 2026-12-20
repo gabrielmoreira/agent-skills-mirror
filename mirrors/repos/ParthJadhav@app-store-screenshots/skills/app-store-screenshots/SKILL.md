@@ -12,7 +12,7 @@ Scaffold a pre-built Next.js + ShadCN editor that lets the user design and expor
 - Connected live preview at the canvas's true resolution (scaled to fit)
 - Drag-to-reorder screens, inline text editing, layout switcher per screen
 - Cross-screen mockups: phone/device frames, captions, and layered elements can be moved across adjacent screens, then exported as clipped crops
-- Drop-target screenshot picker (file → saved to `public/screenshots/uploaded/<hash>.png`)
+- Drop PNGs or JPEGs on **Screens** to add one screen per file, or use the inspector picker to replace one capture. Uploads go to `public/screenshots/uploaded/`.
 - Auto-save to **`app-store-screenshots.json`** at the project root (git-trackable) + `localStorage` mirror
 - Easy iOS ↔ Mac ↔ Android platform switch — separate slide decks live side by side
 - One-click bulk PNG export at every Apple/Google-required resolution via `html-to-image`: the open device, just the selected screen, or every device in use in one zip
@@ -470,6 +470,7 @@ If the user provided headlines, edit `app-store-screenshots.json` to set:
 - `connectedCanvas` (`true` for new connected decks; migrated legacy decks should stay `false` until the user opts in)
 - Starter slides per device with the user's `label` + `headline` + screenshot paths
 - Optional `scene` for the whole project: `{ backdrop: "gradient"|"solid"|"aurora"|"spotlight"|"grid"|"dots"|"lines", span: boolean, decoration: "blobs"|"rings"|"sparkles"|"none", shadow: 0–100, glow: 0–100, tilt: -30–30, headlineWeight: 300–900, headlineCase: "as-typed"|"upper", captionAlign: "auto"|"left"|"center" }`. Omit it for the classic gradient + blobs look. Pick values that match the chosen style (e.g. `spotlight` + glow for dark pro styles, `lines` + left-aligned serif for editorial); the user can refine it in the editor's **Scene** popover or compare whole looks in **Style Lab**.
+- Built-in layers that still follow the layout may have a per-slide `layoutZ` map from `caption`, `device`, `deviceSecondary` or `callout` to a numeric stacking order. A saved transform's `zIndex` takes precedence.
 - Optional per-slide `callout: { focusX: 0–1, focusY: 0–1, zoom: 1.5–5, shape: "circle"|"rounded" }` to magnify one detail of the primary screenshot. It sits over the device's upper right unless `transforms.callout` places it.
 - Optional per-slide `typography: { labelScale, headlineScale, appNameScale }` (0.5–2, default 1) when one headline is much longer or shorter than the rest of the deck. `appNameScale` only applies to the feature graphic, where `headlineScale` sizes the tagline.
 
@@ -875,7 +876,7 @@ project/
     │   │   ├── slide-canvas.tsx        # Data-driven screen/deck renderer (all layouts)
     │   │   ├── slide-elements.tsx      # A screen's caption, devices, overlays and magnifier
     │   │   ├── feature-graphic.tsx     # Play Store feature graphic canvas
-    │   │   ├── movable.tsx             # Drag / resize / rotate wrapper: centre snapping, touch handles
+    │   │   ├── movable.tsx             # Drag / resize / rotate wrapper: alignment guides, touch handles
     │   │   ├── editable-text.tsx       # Inline canvas copy editing
     │   │   ├── canvas-guides.tsx       # Screen outlines and creative safe-area guides (never exported)
     │   │   └── device-frames.tsx       # Phone, IPad, AppleTV, AppleWatch, CarPlayScreen, MacWindow, Android
@@ -889,7 +890,7 @@ project/
         ├── types.ts                    # Slide / ProjectState / Theme types
         ├── storage.ts                  # useProject() — autosave, undo/redo history, live reload from disk
         ├── project-file.ts             # Server side: project file path, read and revision
-        ├── placement.ts                # Pure geometry: clamping, centre snapping, nudging, rotation steps
+        ├── placement.ts                # Pure geometry: clamping, alignment guides, nudging, rotation steps
         ├── sheet.ts                    # Pure geometry: the phone inspector sheet's stops and where a drag settles
         ├── element-edits.ts            # Duplicate, copy and paste of text and image elements
         ├── export-plan.ts              # What an export covers: decks, screens, sizes, file and bundle names

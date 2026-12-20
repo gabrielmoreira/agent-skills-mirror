@@ -188,9 +188,9 @@ one, and the first that has one wins:
 2. **You.** A design system's menu has **Make my default** (and then **Remove as my default**): any design system you
    can open.
 3. **The site** (a site only). A design system's **Share** panel, for a site admin, has **The site's default design
-   system**. Only a design system everyone on the site can open can be the default (anyone may view it): for another
-   one, duplicate it, share the copy with everyone on the site, and make the copy the default. Everyone sees in the
-   panel that it is the default.
+   system** on its **Settings** page (the gear in the panel's title row). Only a design system everyone on the site
+   can open can be the default (anyone may view it): for another one, duplicate it, share the copy with everyone on
+   the site, and make the copy the default. Everyone else sees in the panel that it is the default.
 
 An agent making a design or a deck asks the library for design systems and uses the one marked as the default without
 asking you. A default stops applying when its design system goes to the trash, is moved out of the folder that chose it
@@ -236,7 +236,7 @@ open-artifacts folder share <id> --stop --site <site>
 - **Leaving something out.** `--exclude` keeps an artifact or a subfolder in the folder here and out of the folder's
   share on that site, from the next send.
 - **An artifact's own Share panel** names the shared folders it is in ("In the folder …", which opens the folder here).
-  One with no page of its own can be given one (the switch **Its own link**, or `open-artifacts share <id> --own-link
+  One with no page of its own can be given one (the switch **Its own link** on its card's settings page, or `open-artifacts share <id> --own-link
   on`), and one with its own link can stop only that link and stay in the folders (**Keep it in its folders** when
   stopping, or `open-artifacts share <id> --stop --keep-in-folders`). Stopping its share altogether (**Stop
   everywhere**) leaves it out of the folders' shares on that site from then on. See [An artifact in a shared
@@ -256,13 +256,14 @@ site you share to that takes folders.
   automatically** (both ways), and how many of your shares on the site it uses. A computer not signed in to the site
   for that way signs in from there.
 - While it goes, the card shows the upload (**Uploading 1 of 3…**, then **Sending the folder…**). Shared, it has the
-  folder's address with **Copy folder address** (**Copy link** for a snapshot) and **Open**, when it was sent, whether it is **Up to date** or what is not sent
+  folder's address with **Copy link** and **Open**, when it was sent, whether it is **Up to date** or what is not sent
   yet with **Send now**, the switches, what did not go and why, what is **Not shared with the folder** (each with
   **Share with the folder**), and **Stop sharing**, which asks first. A share the site ended says so, and the card
   offers to share it again.
 - For a live folder, select a role when adding someone by email or change a member's role in the list.
-  Existing domain and group grants appear there too. **Copy viewer invitation** gives access to the whole folder.
-  Choose a higher role's invitation explicitly. **Update automatically** can send new artifacts filed by a
+  Existing domain and group grants appear there too. While anyone with the link may open the folder, **Copy link**
+  copies the viewer invitation, which gives access to the whole folder; otherwise it copies the folder's address. For
+  a higher role, use that role's **Copy invitation (Commenter)** or **Copy invitation (Editor)**. **Update automatically** can send new artifacts filed by a
   source set to `auto`. Choosing **Move only** still leaves the artifact waiting for you to send it.
   For live folders, `folder share <id> --status` gives the address separately from a confirmed viewer invitation.
   The role switches are independent. The initial `--role` selects the invitation to send. Both the text output
@@ -379,16 +380,15 @@ Share panel, for a folder:
    by email address only, the field says so and refuses a whole domain before anything is sent; on one that names
    nobody, there is no field. Someone added before whose kind the site no longer allows is greyed, says they no longer
    have access, and offers only Remove.
-2. **General access.** **Restricted** turns off direct invitations. People added here or with access through a parent folder can still open it. **Anyone with the link**: whoever opens one
-   of its links gets that link's role (see [Guests on a folder's link](#guests-on-a-folders-link)). There is no public
-   access for a folder.
-3. **Invite links.** With **Anyone with the link**, each role (**Can view**, **Can comment**, **Can edit**) has a link:
-   **Copy link**, and in its menu **Turn off link** / **Turn on link** and **Reset link**. Reset gives a new address;
-   the old one stops working and the people who joined with it lose access. A link gives at most what the site's
-   operator allows (`OA_LINK_MAX_ROLE`).
-
-**Copy folder address** is for people who already have access. **Copy viewer invitation** appears when
-you can pass on an active viewer link. That invitation grants access to the entire folder tree.
+2. **General access.** **Restricted** turns off direct invitations. People added here or with access through a parent folder can still open it. **Anyone with the link**: whoever opens
+   its link gets that link's role (see [Guests on a folder's link](#guests-on-a-folders-link)). The role picker at the
+   end of the row (**Can view ▾**; also **Can comment** and **Can edit**) chooses which role's link you copy. A link
+   gives at most what the site's operator allows (`OA_LINK_MAX_ROLE`). There is no public access for a folder.
+3. **Copy link.** Under general access, **Copy link** copies the picked role's invitation, which covers the whole
+   folder tree; with **Restricted** it copies the folder's address, for people who already have access. The line
+   beside it says who the link lets in. While the picked role's link is off, the button reads **Turn on link**. The
+   **⋯** beside it has **Copy folder address**, **Turn off link** and **Reset link**. Reset asks first and gives a new
+   address; the old one stops working and the people who joined with it lose access.
 
 Only the folder's owner (and the site's admins) changes this; anyone else who can open the folder sees who has access,
 and "Your role here: …". A signed-in person who opens a folder's link is taken to the folder's page (`/f/<id>`).

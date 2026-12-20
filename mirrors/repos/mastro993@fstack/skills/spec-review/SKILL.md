@@ -33,7 +33,7 @@ List the criteria paths: every file the doc links or cites, the repo's ADR folde
 
 ## 2. Review
 
-Spawn one reviewer, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Start the reviewer and verifier as the `judge` role in [roles.md](../chef/roles.md), from another model family than the one that wrote the doc, since a judge favours its own family. Brief it with exactly this, filled in:
+Spawn one reviewer as a [REVIEW](../chef/roles.md) agent, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Brief it with exactly this, filled in:
 
 ```text
 You are the reviewer of a spec review. Read and follow <skill-dir>/references/reviewer.md.
@@ -44,7 +44,7 @@ You are read-only: change no file outside the work dir, install nothing, use no 
 Write your candidates to <work_dir>/candidates[-<n>].json and reply with one line: how many.
 ```
 
-For a second opinion, spawn a second reviewer in the same message with the same brief, on a model from another family than the first, writing `candidates-2.json`.
+For a second opinion, spawn a second reviewer in the same message with the same brief, writing `candidates-2.json`.
 
 Without subagents, follow `references/reviewer.md` yourself, then `references/verifier.md` as step 3 says, writing the same files, and mark the reply as the Reply section says.
 

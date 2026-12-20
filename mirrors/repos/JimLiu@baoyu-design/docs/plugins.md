@@ -1354,7 +1354,9 @@ routes: [
 sit at the foot of the window. `href` is a path on the site or
 an `https:`/`http:` address (pages leave out `http:` addresses on other hosts); anything else stops the site.
 `ui.brand {name, logoUrl}` replaces Open Artifacts' name and logo; the first plugin that sets one wins. The name is the
-home page's title (and the browser tab's); the logo is shown beside the name in the Shell's top bar.
+home page's title (and the browser tab's), and follows the other pages' titles; it comes before `OA_SITE_NAME` there
+([What clients see of your site](hosting.md#what-clients-see-of-your-site)). The name and logo are shown in the Shell's
+top bar; `OA_SITE_NAME` alone puts nothing there.
 
 ### Helpers
 

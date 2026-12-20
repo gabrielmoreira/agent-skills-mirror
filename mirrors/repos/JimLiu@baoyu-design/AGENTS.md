@@ -50,7 +50,8 @@ Use major version tags for GitHub Actions across CI and release workflows.
 
 Check (`.github/workflows/ci.yml`) and Check (Windows) (`ci-windows.yml`) run `npm ci`, `npm run build` and
 `npm run check` on Node 24 for every pull request and push to `main`. Ubuntu also runs `node scripts/build-skill.mjs`
-and `node scripts/build-npm.mjs` to catch package and declaration errors before release. Run `npm run e2e` locally.
+and `node scripts/build-npm.mjs` to catch package and declaration errors before release. Windows reuses the build
+for selected Desktop release regressions. Desktop release still runs the full native suites. Run `npm run e2e` locally.
 Tests must pass on both platforms. See "Tests that also run on Windows" in `docs/references/build-test-release.md`.
 
 ## Issue attribution
@@ -90,6 +91,10 @@ skill to `open-artifacts-skills`, and attaches one `open-artifacts-<app>.zip` pe
 website's download on the previous Desktop. A release is done when both the Publish to npm and the Desktop release
 workflows have passed for `x.y.z`. The website (open-artifacts.ai) is maintained outside this repository and is deployed
 separately after a release.
+
+Desktop release pins one trusted commit. Development tests, the macOS launcher test and the two native packages
+run in separate checkouts in parallel. Publication requires all of them. Retry failed jobs in the same run to reuse
+verified candidates, especially if the publisher has already uploaded assets.
 
 Keep Copilot's Agent Plugins 1.0.0 paths in sync with `scripts/publish-plugin-repo.mjs` when changing its
 [package layout](plugins/copilot/README.md#what-it-adds).

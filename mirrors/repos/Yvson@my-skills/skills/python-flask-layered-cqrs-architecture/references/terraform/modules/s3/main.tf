@@ -1,5 +1,5 @@
 # S3 module (§13.4): bucket per service, versioning, encryption, lifecycle, least-privilege policy.
-# MinIO locally (§13.9) mirrors this shape (buckets + policies + lifecycle via mc admin).
+# Adobe S3Mock locally (§13.9) mirrors this shape (initial buckets via `initialBuckets`).
 
 variable "environment" { type = string }
 variable "service_name" { type = string }

@@ -33,7 +33,7 @@ Testcontainers (PostgreSQL) + Respawn for integration tests · Kubernetes + Helm
 {Project}.Api.Persistence/    EF Core adapter — depends ONLY on Domain
 {Project}.Api.Tests/          Unit/ + Integration/ (Testcontainers)
 infra/                        terraform/ + k8s/ + environments/ (platform, §13 — no .csproj refs)
-docker-compose.yml            system-level local dev (gateway + services + Postgres + broker + MinIO)
+docker-compose.yml            system-level local dev (gateway + services + Postgres + broker + S3Mock)
 ```
 
 Rules: Domain → nothing. Application → Domain only (no EF/HTTP/Persistence).
@@ -298,7 +298,7 @@ When the project is many microservices (§10.6), apply the system blueprint:
   job → rolling/canary rollout with metric gates → rollback by previous tag.
   Promote dev→staging→prod by re-tagging the same image.
 - **Local dev:** root `docker-compose.yml` runs the full system (services,
-  per-service Postgres, broker, MinIO); Testcontainers mirror it in CI.
+  per-service Postgres, broker, S3Mock); Testcontainers mirror it in CI.
 - **Resilience/security baseline:** timeouts + bounded jittered retries +
   circuit breakers on outbound calls; TLS everywhere; default-deny policies;
   image/dependency scanning; tested restore drills; PII encryption at rest.

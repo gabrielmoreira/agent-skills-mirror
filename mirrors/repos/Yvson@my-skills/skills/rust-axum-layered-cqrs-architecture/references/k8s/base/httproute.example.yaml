@@ -1,0 +1,27 @@
+# Per-service route example (§13.3). Copy per service, adjust host/path/backend.
+# Auth is pass-through here; authoritative JWT validation stays in the service (§3).
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: service-a
+  namespace: services
+spec:
+  parentRefs:
+    - name: system-gateway
+      namespace: gateway
+      sectionName: https
+  hostnames: ["api.example.com"]
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/service-a
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            replacePrefixMatch: /api/service-a   # strip prefix before hitting the service
+      backendRefs:
+        - name: service-a   # Helm release Service name (§13.2)
+          port: 8080
+      timeouts:
+        request: 30s        # bounded timeouts (§13.10)

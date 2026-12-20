@@ -59,4 +59,4 @@ At 7:30 you wake up to 3 scored, ranked ideas, each with pricing, a 14-day MVP p
 
 ## Source
 
-From [Copybook](https://copybook.page/t/find-startup-ideas-with-overnight-market-research): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124216279938519181) on 21 Nov 2026, 209 saves as of 28 Nov 2026.
+From [Copybook](https://copybook.page/t/find-startup-ideas-with-overnight-market-research): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124216279938519181) on 21 Nov 2026, 208 saves as of 19 Dec 2026.

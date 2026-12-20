@@ -11,7 +11,7 @@ Turn the **trail** of some work (its commits, its `wip:` resume note, its logboo
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Resolve the `prose` role as [roles.md](../chef/roles.md) says, stepped up for a long report (a parent issue, many branches, everything open): the work is reading and sorting, with no code to judge. When it resolves to a model other than yours or an effort above yours, hand this skill to a subagent on that model; otherwise run it in this session.
+This skill is [PROSE](../chef/roles.md) work: reading and sorting, with no code to judge. When the PROSE role resolves to a model other than yours or an effort above yours, hand this skill to a PROSE agent; otherwise run it in this session.
 
 ## Read-only
 

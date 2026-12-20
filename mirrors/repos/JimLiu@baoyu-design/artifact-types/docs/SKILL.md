@@ -58,7 +58,7 @@ anything else. `open-artifacts <command>` below is a command of it; under a host
 | `open-artifacts update <root> <call>` | Ops on one tab: `{"tab": "<tab>", "ops": [...]}`, optionally with `ifRev`, or `"suggest": true` to propose them (Suggesting). All or nothing. |
 | `open-artifacts batch <root> <call>` | Several members in one go, all or nothing: new tabs, their content, renames, dropdown lists (`reference/tabs.md`). |
 | `open-artifacts delete <root> '{"ref": {"object": "file", "id": "<tab>"}}'` | Removes a tab (a doc keeps at least one). |
-| `open-artifacts upload <root> <file>…` | Stores a picture for the doc; prints its `/_blob/<id>` url first. See Pictures. |
+| `open-artifacts upload <root> <file>…` | Stores an image or a video for the doc; prints its `/_blob/<id>` url first. See Pictures. |
 | `open-artifacts check <root>` | Reads `doc/doc.json` and every tab the way the page does; one line per finding, exit 1 on errors. |
 
 The other commands are in `reference/cli.md`.
@@ -142,7 +142,7 @@ refused (`chip_place`).
 | `type` | Where | Fields |
 |---|---|---|
 | `pending` | alone on its line | `intent`: what the section will hold. Shown as a placeholder until replaced; an export leaves it out and counts it in `notes`. |
-| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional `caption`, `align` (`left`, `center`, `right`) and `width` (`small`, `medium`, `large`, `full` for the text's width, or `1200` for the whole page's width, past the text on both sides). See `reference/charts.md`. |
+| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional `caption`, `align` (`left`, `center`, `right`) and `width` (`small`, `medium`, `large`, `full` or a pixel count, with `1200` spanning the page). Optional `height` measures the drawing in pixels, excluding its caption. Read `reference/charts.md` before updating data or changing a file-backed chart. |
 | `paragraph` | alone on its line | An empty paragraph whose id you want (`keys`). |
 | `date` | in text | `value`: `YYYY-MM-DD`. |
 | `mention` | in text | `user: "me"` (the person at this computer, for whom you act), or `ref: "file/<tab id>"`, a link to a tab (`file/$lid:<alias>` at birth). Read back, a chip a person put in carries the name it showed as `label`; a link chip always shows its tab's current name. |
@@ -250,13 +250,8 @@ comes across from each format, what stays behind, and the `notes` to pass on.
 
 ## Pictures
 
-A doc's pictures are the folder's uploads, in `<root>/_blobs/`. An imported file brings its own; to add one,
-`open-artifacts upload <root> <file>` prints `/_blob/<id>` first, and markdown in any source places it as
-`![description](blob/<id>)` (the id exactly as `upload` printed it: an id with no file is not refused, it just shows
-nothing). In the outline a picture is `<media blob='blob/<id>' …/>`, and in a markdown read
-`![description](blob/<id>)`, which you can move with the text or write again elsewhere in the doc. Word, PDF and HTML
-exports carry them.
-
+Use the ID from `upload` in `![description](blob/<id>)` for pictures, MP4 or WebM.
+Read `reference/files.md` for formats, sizing, cropping and exports.
 `![title](<YouTube link>)` plays the video in the page (`reference/files.md`).
 
 ## Exporting

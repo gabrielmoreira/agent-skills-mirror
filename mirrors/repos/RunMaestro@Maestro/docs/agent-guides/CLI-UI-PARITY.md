@@ -297,7 +297,7 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Feedback: Submit now (early exit)                                                                                         | `feedback submit` (the caller supplies whatever fields it has)                                                              |
 | Create Debug Package (support package)                                                                                    | `support-package -o <dir> [--no-logs ...]`                                                                                  |
 | Codex visualization frame: Open in browser                                                                                | `open-visualization <path> [--agent] [-o <file>] [--no-open] [--json]` (read: the written path)                             |
-| Start / End Performance Profiling                                                                                         | `profiling start`, `profiling status`, `profiling stop -o <zip>`                                                            |
+| Start / End Performance Profiling                                                                                         | `profiling start [--max 30s\|1m\|2m\|5m\|full] [--send-to <agent>]`, `profiling status`, `profiling stop -o <zip>`          |
 | LIVE panel: web interface on/off, Cloudflare tunnel on/off, URLs                                                          | `live on [--tunnel]`, `live off`, `live tunnel on\|off`; read: `live status`                                                |
 | LIVE panel: Remote Control "Use your own domain" (named Cloudflare tunnel)                                                | `live tunnel-config --hostname <h> --token-file <f>\|--name <n>`, `--clear`; read: `live tunnel-config`                     |
 | LIVE panel: Stable Link toggle and "New link" (fixed address through runmaestro.ai)                                       | `live stable-link on\|off\|rotate`; read: `live stable-link`                                                                |
@@ -361,7 +361,10 @@ a design constraint; they are simply not built yet.
 5. **Wizard and interactive pickers** (New Agent Wizard, Fuzzy File Search,
    Tab Switcher, Search: Messages). These are interactive by definition; the
    underlying data is reachable through `list`, `session show`, and
-   `director-notes history`.
+   `director-notes history`. This includes the New Agent Wizard conversation's
+   own controls (attaching files or images to a message, and picking the
+   planning model for the rest of the run, #2346): with no CLI surface that
+   drives the wizard at all, there is nothing for those to hang off.
 6. **Auto Run state in a CLI-built support package.** The desktop's Create
    Debug Package hands main a snapshot of the renderer's in-memory batch store
    (`captureAutoRunSnapshots()`). `support-package` and

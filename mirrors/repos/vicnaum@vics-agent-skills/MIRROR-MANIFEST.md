@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 127 file(s) materialized.
+Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 128 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 127 |
+| Files         | 128 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -105,87 +105,88 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 44 | ✓ | [`skills/sess/scripts/sess_state.py`](skills/sess/scripts/sess_state.py) |
 | 45 | ✓ | [`skills/sess/scripts/sess.py`](skills/sess/scripts/sess.py) |
 | 46 | ✓ | [`skills/sess/SKILL.md`](skills/sess/SKILL.md) |
-| 47 | ✓ | [`skills/session-stripper/references/surgery-report.md`](skills/session-stripper/references/surgery-report.md) |
-| 48 | ✓ | [`skills/session-stripper/scripts/lib/__init__.py`](skills/session-stripper/scripts/lib/__init__.py) |
-| 49 | ✓ | [`skills/session-stripper/scripts/lib/analyze.py`](skills/session-stripper/scripts/lib/analyze.py) |
-| 50 | ✓ | [`skills/session-stripper/scripts/lib/attachment_cost.py`](skills/session-stripper/scripts/lib/attachment_cost.py) |
-| 51 | ✓ | [`skills/session-stripper/scripts/lib/chain.py`](skills/session-stripper/scripts/lib/chain.py) |
-| 52 | ✓ | [`skills/session-stripper/scripts/lib/compact_range.py`](skills/session-stripper/scripts/lib/compact_range.py) |
-| 53 | ✓ | [`skills/session-stripper/scripts/lib/compact.py`](skills/session-stripper/scripts/lib/compact.py) |
-| 54 | ✓ | [`skills/session-stripper/scripts/lib/distill.py`](skills/session-stripper/scripts/lib/distill.py) |
-| 55 | ✓ | [`skills/session-stripper/scripts/lib/fork.py`](skills/session-stripper/scripts/lib/fork.py) |
-| 56 | ✓ | [`skills/session-stripper/scripts/lib/image_tokens.py`](skills/session-stripper/scripts/lib/image_tokens.py) |
-| 57 | ✓ | [`skills/session-stripper/scripts/lib/migrate_persisted.py`](skills/session-stripper/scripts/lib/migrate_persisted.py) |
-| 58 | ✓ | [`skills/session-stripper/scripts/lib/pending.py`](skills/session-stripper/scripts/lib/pending.py) |
-| 59 | ✓ | [`skills/session-stripper/scripts/lib/persist_layout.py`](skills/session-stripper/scripts/lib/persist_layout.py) |
-| 60 | ✓ | [`skills/session-stripper/scripts/lib/persist_message.py`](skills/session-stripper/scripts/lib/persist_message.py) |
-| 61 | ✓ | [`skills/session-stripper/scripts/lib/persist_range.py`](skills/session-stripper/scripts/lib/persist_range.py) |
-| 62 | ✓ | [`skills/session-stripper/scripts/lib/persist_text.py`](skills/session-stripper/scripts/lib/persist_text.py) |
-| 63 | ✓ | [`skills/session-stripper/scripts/lib/persist_tools.py`](skills/session-stripper/scripts/lib/persist_tools.py) |
-| 64 | ✓ | [`skills/session-stripper/scripts/lib/preserved_thinking.py`](skills/session-stripper/scripts/lib/preserved_thinking.py) |
-| 65 | ✓ | [`skills/session-stripper/scripts/lib/replace_images.py`](skills/session-stripper/scripts/lib/replace_images.py) |
-| 66 | ✓ | [`skills/session-stripper/scripts/lib/strip_attachments.py`](skills/session-stripper/scripts/lib/strip_attachments.py) |
-| 67 | ✓ | [`skills/session-stripper/scripts/lib/strip_thinking.py`](skills/session-stripper/scripts/lib/strip_thinking.py) |
-| 68 | ✓ | [`skills/session-stripper/scripts/lib/strip_tools.py`](skills/session-stripper/scripts/lib/strip_tools.py) |
-| 69 | ✓ | [`skills/session-stripper/scripts/stripper.py`](skills/session-stripper/scripts/stripper.py) |
-| 70 | ✓ | [`skills/session-stripper/SKILL.md`](skills/session-stripper/SKILL.md) |
-| 71 | ✓ | [`skills/session-stripper/tests/fixtures/README.md`](skills/session-stripper/tests/fixtures/README.md) |
-| 72 | ✓ | [`skills/session-stripper/tests/helpers.py`](skills/session-stripper/tests/helpers.py) |
-| 73 | ✓ | [`skills/session-stripper/tests/MANUAL_VERIFICATION.md`](skills/session-stripper/tests/MANUAL_VERIFICATION.md) |
-| 74 | ✓ | [`skills/session-stripper/tests/README.md`](skills/session-stripper/tests/README.md) |
-| 75 | ✓ | [`skills/session-stripper/tests/run.sh`](skills/session-stripper/tests/run.sh) |
-| 76 | ✓ | [`skills/session-stripper/tests/test_calibration.py`](skills/session-stripper/tests/test_calibration.py) |
-| 77 | ✓ | [`skills/session-stripper/tests/test_cc_2_1_310.py`](skills/session-stripper/tests/test_cc_2_1_310.py) |
-| 78 | ✓ | [`skills/session-stripper/tests/test_chain_anchor_live_append.py`](skills/session-stripper/tests/test_chain_anchor_live_append.py) |
-| 79 | ✓ | [`skills/session-stripper/tests/test_chain_anchor_side_effects.py`](skills/session-stripper/tests/test_chain_anchor_side_effects.py) |
-| 80 | ✓ | [`skills/session-stripper/tests/test_chain_integrity_after_persist.py`](skills/session-stripper/tests/test_chain_integrity_after_persist.py) |
-| 81 | ✓ | [`skills/session-stripper/tests/test_compact_range.py`](skills/session-stripper/tests/test_compact_range.py) |
-| 82 | ✓ | [`skills/session-stripper/tests/test_compact_relink.py`](skills/session-stripper/tests/test_compact_relink.py) |
-| 83 | ✓ | [`skills/session-stripper/tests/test_current.py`](skills/session-stripper/tests/test_current.py) |
-| 84 | ✓ | [`skills/session-stripper/tests/test_fork_first.py`](skills/session-stripper/tests/test_fork_first.py) |
-| 85 | ✓ | [`skills/session-stripper/tests/test_fork.py`](skills/session-stripper/tests/test_fork.py) |
-| 86 | ✓ | [`skills/session-stripper/tests/test_health_gate.py`](skills/session-stripper/tests/test_health_gate.py) |
-| 87 | ✓ | [`skills/session-stripper/tests/test_image_tokens.py`](skills/session-stripper/tests/test_image_tokens.py) |
-| 88 | ✓ | [`skills/session-stripper/tests/test_marker_contract.py`](skills/session-stripper/tests/test_marker_contract.py) |
-| 89 | ✓ | [`skills/session-stripper/tests/test_migrate_persisted.py`](skills/session-stripper/tests/test_migrate_persisted.py) |
-| 90 | ✓ | [`skills/session-stripper/tests/test_nested_images.py`](skills/session-stripper/tests/test_nested_images.py) |
-| 91 | ✓ | [`skills/session-stripper/tests/test_pending_apply.py`](skills/session-stripper/tests/test_pending_apply.py) |
-| 92 | ✓ | [`skills/session-stripper/tests/test_persist_dir_layout.py`](skills/session-stripper/tests/test_persist_dir_layout.py) |
-| 93 | ✓ | [`skills/session-stripper/tests/test_persist_message.py`](skills/session-stripper/tests/test_persist_message.py) |
-| 94 | ✓ | [`skills/session-stripper/tests/test_persist_range.py`](skills/session-stripper/tests/test_persist_range.py) |
-| 95 | ✓ | [`skills/session-stripper/tests/test_persist_text.py`](skills/session-stripper/tests/test_persist_text.py) |
-| 96 | ✓ | [`skills/session-stripper/tests/test_preserved_thinking.py`](skills/session-stripper/tests/test_preserved_thinking.py) |
-| 97 | ✓ | [`skills/session-stripper/tests/test_replace_images_marker.py`](skills/session-stripper/tests/test_replace_images_marker.py) |
-| 98 | ✓ | [`skills/session-stripper/tests/test_reset_usage.py`](skills/session-stripper/tests/test_reset_usage.py) |
-| 99 | ✓ | [`skills/session-stripper/tests/test_strip_attachments.py`](skills/session-stripper/tests/test_strip_attachments.py) |
-| 100 | ✓ | [`skills/session-stripper/tests/test_strip_thinking_offchain.py`](skills/session-stripper/tests/test_strip_thinking_offchain.py) |
-| 101 | ✓ | [`skills/session-stripper/tests/test_strip_tools_is_error.py`](skills/session-stripper/tests/test_strip_tools_is_error.py) |
-| 102 | ✓ | [`skills/session-stripper/tests/test_thinking_signature_sizing.py`](skills/session-stripper/tests/test_thinking_signature_sizing.py) |
-| 103 | ✓ | [`skills/session-stripper/tests/test_tool_use_result_sidecar.py`](skills/session-stripper/tests/test_tool_use_result_sidecar.py) |
-| 104 | ✓ | [`skills/slopcheck/references/rules-template.md`](skills/slopcheck/references/rules-template.md) |
-| 105 | ✓ | [`skills/slopcheck/research/structure/eval_pairs.py`](skills/slopcheck/research/structure/eval_pairs.py) |
-| 106 | ✓ | [`skills/slopcheck/research/structure/extract_pairs.py`](skills/slopcheck/research/structure/extract_pairs.py) |
-| 107 | ✓ | [`skills/slopcheck/research/structure/README.md`](skills/slopcheck/research/structure/README.md) |
-| 108 | ✓ | [`skills/slopcheck/research/structure/surprisal_pairs.py`](skills/slopcheck/research/structure/surprisal_pairs.py) |
-| 109 | ✓ | [`skills/slopcheck/scripts/slopcheck`](skills/slopcheck/scripts/slopcheck) |
-| 110 | ✓ | [`skills/slopcheck/scripts/slopmark`](skills/slopcheck/scripts/slopmark) |
-| 111 | ✓ | [`skills/slopcheck/scripts/structcheck`](skills/slopcheck/scripts/structcheck) |
-| 112 | ✓ | [`skills/slopcheck/SKILL.md`](skills/slopcheck/SKILL.md) |
-| 113 | ✓ | [`skills/slopcheck/tests/run.sh`](skills/slopcheck/tests/run.sh) |
-| 114 | ✓ | [`skills/slopcheck/tests/test_pre_send_notion.py`](skills/slopcheck/tests/test_pre_send_notion.py) |
-| 115 | ✓ | [`skills/slopcheck/tests/test_structcheck.py`](skills/slopcheck/tests/test_structcheck.py) |
-| 116 | ✓ | [`skills/tasx/references/format.md`](skills/tasx/references/format.md) |
-| 117 | ✓ | [`skills/tasx/scripts/board.html`](skills/tasx/scripts/board.html) |
-| 118 | ✓ | [`skills/tasx/scripts/tasx`](skills/tasx/scripts/tasx) |
-| 119 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
-| 120 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
-| 121 | ✓ | [`skills/thermalcam-heic/scripts/align.py`](skills/thermalcam-heic/scripts/align.py) |
-| 122 | ✓ | [`skills/thermalcam-heic/scripts/depth_overlay.py`](skills/thermalcam-heic/scripts/depth_overlay.py) |
-| 123 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
-| 124 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
-| 125 | ✓ | [`skills/thermalcam-heic/scripts/photo_to_thermal.py`](skills/thermalcam-heic/scripts/photo_to_thermal.py) |
-| 126 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
-| 127 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
+| 47 | ✓ | [`skills/sess/tests/test_sess_api.py`](skills/sess/tests/test_sess_api.py) |
+| 48 | ✓ | [`skills/session-stripper/references/surgery-report.md`](skills/session-stripper/references/surgery-report.md) |
+| 49 | ✓ | [`skills/session-stripper/scripts/lib/__init__.py`](skills/session-stripper/scripts/lib/__init__.py) |
+| 50 | ✓ | [`skills/session-stripper/scripts/lib/analyze.py`](skills/session-stripper/scripts/lib/analyze.py) |
+| 51 | ✓ | [`skills/session-stripper/scripts/lib/attachment_cost.py`](skills/session-stripper/scripts/lib/attachment_cost.py) |
+| 52 | ✓ | [`skills/session-stripper/scripts/lib/chain.py`](skills/session-stripper/scripts/lib/chain.py) |
+| 53 | ✓ | [`skills/session-stripper/scripts/lib/compact_range.py`](skills/session-stripper/scripts/lib/compact_range.py) |
+| 54 | ✓ | [`skills/session-stripper/scripts/lib/compact.py`](skills/session-stripper/scripts/lib/compact.py) |
+| 55 | ✓ | [`skills/session-stripper/scripts/lib/distill.py`](skills/session-stripper/scripts/lib/distill.py) |
+| 56 | ✓ | [`skills/session-stripper/scripts/lib/fork.py`](skills/session-stripper/scripts/lib/fork.py) |
+| 57 | ✓ | [`skills/session-stripper/scripts/lib/image_tokens.py`](skills/session-stripper/scripts/lib/image_tokens.py) |
+| 58 | ✓ | [`skills/session-stripper/scripts/lib/migrate_persisted.py`](skills/session-stripper/scripts/lib/migrate_persisted.py) |
+| 59 | ✓ | [`skills/session-stripper/scripts/lib/pending.py`](skills/session-stripper/scripts/lib/pending.py) |
+| 60 | ✓ | [`skills/session-stripper/scripts/lib/persist_layout.py`](skills/session-stripper/scripts/lib/persist_layout.py) |
+| 61 | ✓ | [`skills/session-stripper/scripts/lib/persist_message.py`](skills/session-stripper/scripts/lib/persist_message.py) |
+| 62 | ✓ | [`skills/session-stripper/scripts/lib/persist_range.py`](skills/session-stripper/scripts/lib/persist_range.py) |
+| 63 | ✓ | [`skills/session-stripper/scripts/lib/persist_text.py`](skills/session-stripper/scripts/lib/persist_text.py) |
+| 64 | ✓ | [`skills/session-stripper/scripts/lib/persist_tools.py`](skills/session-stripper/scripts/lib/persist_tools.py) |
+| 65 | ✓ | [`skills/session-stripper/scripts/lib/preserved_thinking.py`](skills/session-stripper/scripts/lib/preserved_thinking.py) |
+| 66 | ✓ | [`skills/session-stripper/scripts/lib/replace_images.py`](skills/session-stripper/scripts/lib/replace_images.py) |
+| 67 | ✓ | [`skills/session-stripper/scripts/lib/strip_attachments.py`](skills/session-stripper/scripts/lib/strip_attachments.py) |
+| 68 | ✓ | [`skills/session-stripper/scripts/lib/strip_thinking.py`](skills/session-stripper/scripts/lib/strip_thinking.py) |
+| 69 | ✓ | [`skills/session-stripper/scripts/lib/strip_tools.py`](skills/session-stripper/scripts/lib/strip_tools.py) |
+| 70 | ✓ | [`skills/session-stripper/scripts/stripper.py`](skills/session-stripper/scripts/stripper.py) |
+| 71 | ✓ | [`skills/session-stripper/SKILL.md`](skills/session-stripper/SKILL.md) |
+| 72 | ✓ | [`skills/session-stripper/tests/fixtures/README.md`](skills/session-stripper/tests/fixtures/README.md) |
+| 73 | ✓ | [`skills/session-stripper/tests/helpers.py`](skills/session-stripper/tests/helpers.py) |
+| 74 | ✓ | [`skills/session-stripper/tests/MANUAL_VERIFICATION.md`](skills/session-stripper/tests/MANUAL_VERIFICATION.md) |
+| 75 | ✓ | [`skills/session-stripper/tests/README.md`](skills/session-stripper/tests/README.md) |
+| 76 | ✓ | [`skills/session-stripper/tests/run.sh`](skills/session-stripper/tests/run.sh) |
+| 77 | ✓ | [`skills/session-stripper/tests/test_calibration.py`](skills/session-stripper/tests/test_calibration.py) |
+| 78 | ✓ | [`skills/session-stripper/tests/test_cc_2_1_310.py`](skills/session-stripper/tests/test_cc_2_1_310.py) |
+| 79 | ✓ | [`skills/session-stripper/tests/test_chain_anchor_live_append.py`](skills/session-stripper/tests/test_chain_anchor_live_append.py) |
+| 80 | ✓ | [`skills/session-stripper/tests/test_chain_anchor_side_effects.py`](skills/session-stripper/tests/test_chain_anchor_side_effects.py) |
+| 81 | ✓ | [`skills/session-stripper/tests/test_chain_integrity_after_persist.py`](skills/session-stripper/tests/test_chain_integrity_after_persist.py) |
+| 82 | ✓ | [`skills/session-stripper/tests/test_compact_range.py`](skills/session-stripper/tests/test_compact_range.py) |
+| 83 | ✓ | [`skills/session-stripper/tests/test_compact_relink.py`](skills/session-stripper/tests/test_compact_relink.py) |
+| 84 | ✓ | [`skills/session-stripper/tests/test_current.py`](skills/session-stripper/tests/test_current.py) |
+| 85 | ✓ | [`skills/session-stripper/tests/test_fork_first.py`](skills/session-stripper/tests/test_fork_first.py) |
+| 86 | ✓ | [`skills/session-stripper/tests/test_fork.py`](skills/session-stripper/tests/test_fork.py) |
+| 87 | ✓ | [`skills/session-stripper/tests/test_health_gate.py`](skills/session-stripper/tests/test_health_gate.py) |
+| 88 | ✓ | [`skills/session-stripper/tests/test_image_tokens.py`](skills/session-stripper/tests/test_image_tokens.py) |
+| 89 | ✓ | [`skills/session-stripper/tests/test_marker_contract.py`](skills/session-stripper/tests/test_marker_contract.py) |
+| 90 | ✓ | [`skills/session-stripper/tests/test_migrate_persisted.py`](skills/session-stripper/tests/test_migrate_persisted.py) |
+| 91 | ✓ | [`skills/session-stripper/tests/test_nested_images.py`](skills/session-stripper/tests/test_nested_images.py) |
+| 92 | ✓ | [`skills/session-stripper/tests/test_pending_apply.py`](skills/session-stripper/tests/test_pending_apply.py) |
+| 93 | ✓ | [`skills/session-stripper/tests/test_persist_dir_layout.py`](skills/session-stripper/tests/test_persist_dir_layout.py) |
+| 94 | ✓ | [`skills/session-stripper/tests/test_persist_message.py`](skills/session-stripper/tests/test_persist_message.py) |
+| 95 | ✓ | [`skills/session-stripper/tests/test_persist_range.py`](skills/session-stripper/tests/test_persist_range.py) |
+| 96 | ✓ | [`skills/session-stripper/tests/test_persist_text.py`](skills/session-stripper/tests/test_persist_text.py) |
+| 97 | ✓ | [`skills/session-stripper/tests/test_preserved_thinking.py`](skills/session-stripper/tests/test_preserved_thinking.py) |
+| 98 | ✓ | [`skills/session-stripper/tests/test_replace_images_marker.py`](skills/session-stripper/tests/test_replace_images_marker.py) |
+| 99 | ✓ | [`skills/session-stripper/tests/test_reset_usage.py`](skills/session-stripper/tests/test_reset_usage.py) |
+| 100 | ✓ | [`skills/session-stripper/tests/test_strip_attachments.py`](skills/session-stripper/tests/test_strip_attachments.py) |
+| 101 | ✓ | [`skills/session-stripper/tests/test_strip_thinking_offchain.py`](skills/session-stripper/tests/test_strip_thinking_offchain.py) |
+| 102 | ✓ | [`skills/session-stripper/tests/test_strip_tools_is_error.py`](skills/session-stripper/tests/test_strip_tools_is_error.py) |
+| 103 | ✓ | [`skills/session-stripper/tests/test_thinking_signature_sizing.py`](skills/session-stripper/tests/test_thinking_signature_sizing.py) |
+| 104 | ✓ | [`skills/session-stripper/tests/test_tool_use_result_sidecar.py`](skills/session-stripper/tests/test_tool_use_result_sidecar.py) |
+| 105 | ✓ | [`skills/slopcheck/references/rules-template.md`](skills/slopcheck/references/rules-template.md) |
+| 106 | ✓ | [`skills/slopcheck/research/structure/eval_pairs.py`](skills/slopcheck/research/structure/eval_pairs.py) |
+| 107 | ✓ | [`skills/slopcheck/research/structure/extract_pairs.py`](skills/slopcheck/research/structure/extract_pairs.py) |
+| 108 | ✓ | [`skills/slopcheck/research/structure/README.md`](skills/slopcheck/research/structure/README.md) |
+| 109 | ✓ | [`skills/slopcheck/research/structure/surprisal_pairs.py`](skills/slopcheck/research/structure/surprisal_pairs.py) |
+| 110 | ✓ | [`skills/slopcheck/scripts/slopcheck`](skills/slopcheck/scripts/slopcheck) |
+| 111 | ✓ | [`skills/slopcheck/scripts/slopmark`](skills/slopcheck/scripts/slopmark) |
+| 112 | ✓ | [`skills/slopcheck/scripts/structcheck`](skills/slopcheck/scripts/structcheck) |
+| 113 | ✓ | [`skills/slopcheck/SKILL.md`](skills/slopcheck/SKILL.md) |
+| 114 | ✓ | [`skills/slopcheck/tests/run.sh`](skills/slopcheck/tests/run.sh) |
+| 115 | ✓ | [`skills/slopcheck/tests/test_pre_send_notion.py`](skills/slopcheck/tests/test_pre_send_notion.py) |
+| 116 | ✓ | [`skills/slopcheck/tests/test_structcheck.py`](skills/slopcheck/tests/test_structcheck.py) |
+| 117 | ✓ | [`skills/tasx/references/format.md`](skills/tasx/references/format.md) |
+| 118 | ✓ | [`skills/tasx/scripts/board.html`](skills/tasx/scripts/board.html) |
+| 119 | ✓ | [`skills/tasx/scripts/tasx`](skills/tasx/scripts/tasx) |
+| 120 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
+| 121 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
+| 122 | ✓ | [`skills/thermalcam-heic/scripts/align.py`](skills/thermalcam-heic/scripts/align.py) |
+| 123 | ✓ | [`skills/thermalcam-heic/scripts/depth_overlay.py`](skills/thermalcam-heic/scripts/depth_overlay.py) |
+| 124 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
+| 125 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
+| 126 | ✓ | [`skills/thermalcam-heic/scripts/photo_to_thermal.py`](skills/thermalcam-heic/scripts/photo_to_thermal.py) |
+| 127 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
+| 128 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
 
 ---
 

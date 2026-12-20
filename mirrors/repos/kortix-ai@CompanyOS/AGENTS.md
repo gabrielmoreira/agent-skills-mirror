@@ -618,7 +618,52 @@ mocked internals when a real surface exists.
   communicate** standard at the top of this file — numbered/bulleted, no fluff.
   Include exactly what changed, what was verified (with the command + output),
   what remains unverified or risky, and what the user should test next. Do not
-  bury the actionable testing path in a paragraph.
+  bury the actionable testing path in a paragraph. Show the result and end
+  with the PR block ("Show the result in the chat" below).
+
+### Show the result in the chat
+
+When you change something visible (a page, a component, a share card, an
+email, CLI output), show it in your final message. The user checks the
+result in the chat or terminal they use, without opening GitHub.
+
+- **Reuse the PR evidence.** Show the same screenshots and demo video that
+  you attach to the PR (the **contributing** skill, step 4). Keep them in
+  the gitignored `output/pr/`. Do not make a second set.
+- **Look first.** Read every screenshot and the video frames yourself before
+  you show them. When one is wrong, fix the change and record it again.
+- **Show the files right before your final message**, with the display tool
+  of your harness:
+
+  | Harness | Image | Demo video |
+  |---|---|---|
+  | Kortix chat (web, desktop, mobile) | `show` with `type: 'image'` and the absolute path. Several files: one `show` call with `items`. | `show` with `type: 'video'` and the `.mp4` path. The video plays in the chat. |
+  | Claude Code | `Read` on the `.png`. Terminals that can show images draw it. | `Read` on the frames from step 4 (`output/pr/frame-*.png`). |
+  | Codex | `view_image` on the `.png`. | `view_image` on the frames. |
+  | A tool that draws no images | `open <file>` (macOS), once, with all the files. | The same. |
+
+- **Keep it small.** One image per state, or before and after side by side
+  (`ffmpeg -i before.png -i after.png -filter_complex hstack
+  output/pr/before-after.png`, both the same height). At most 4 images and
+  1 video per message.
+- **Cover what changed.** Phone and desktop when the layout changed. Light
+  and dark when colors changed. Each language when the copy changed.
+- **Name each file.** Write its absolute path and the GitHub attachment URL
+  of the same file (`https://github.com/user-attachments/assets/<uuid>`).
+- **Synthetic data only.** No secrets, emails or customer data in a picture.
+  The rule is the same as for the PR attachments.
+- **No visible change** (API, infra, a skill): show the real command and its
+  output in a fenced block. Do not make a picture.
+
+End the final message with the PR block. Read the values live, never from
+memory:
+
+1. The PR link: `https://github.com/kortix-ai/CompanyOS/pull/<N>`.
+2. The PR status from `gh pr view <N> --json
+   state,isDraft,mergeable,mergeCommit`: `open`, `open, draft`, `open,
+   conflicting`, `merged at <SHA>`, or `closed`.
+3. The dev status: "Live on dev at `<SHA>`" from the deploy comment, or
+   "not on dev yet" with the reason.
 
 ### The stack (already wired)
 

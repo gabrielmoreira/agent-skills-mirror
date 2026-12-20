@@ -198,6 +198,7 @@ A local API against real Platinum boxes and volumes, flag on against flag off.
 
 ## Related
 
+- `github-sync.md`: two-way GitHub sync of the config and `/Project` (AD99).
 - `../config-volume/`: the store this plan changes the access rules of, before its rollout (P8).
 - `../change-request-auto-merge/`: the automerge switch this plan replaces with access levels (A3.3).
 - `../per-agent-config-release/`: the per-agent release that A5 turns into the session's view.

@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 32 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 34 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 32 tips
+# Design · 34 tips
 
-Copybook's 32 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 34 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 137 tips.
+- If none fits, say so and suggest copybook, which looks through all 140 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -36,6 +36,7 @@ Copybook's 32 tips on design, most saved first. Each tip's text, where it goes a
 | [awesome-design-md and the shadcn skill](references/awesome-design-md-shadcn-skill.md) `awesome-design-md-shadcn-skill` | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
 | [Component stress test in every state](references/component-stress-test.md) `component-stress-test` | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
 | [6 ChatGPT photo prompts](references/6-chatgpt-photo-prompts.md) `6-chatgpt-photo-prompts` | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
+| [cinetic-studio motion film skill](references/cinetic-studio-motion-film-skill.md) `cinetic-studio-motion-film-skill` | No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source. |
 | [Every UI state mocked up with Claude Design](references/every-ui-state-with-design.md) `every-ui-state-with-design` | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | [Image options in one grid: an AGENTS.md rule](references/image-options-in-one-grid.md) `image-options-in-one-grid` | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | [/learn-taste: design corrections as rules](references/learn-taste-design-corrections.md) `learn-taste-design-corrections` | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
@@ -43,6 +44,7 @@ Copybook's 32 tips on design, most saved first. Each tip's text, where it goes a
 | [Pixel art rendering rules for CLAUDE.md](references/pixel-art-rendering-rules.md) `pixel-art-rendering-rules` | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
 | [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
 | [703 Opus 5.5 video prompts, one remade for you](references/703-video-prompts-one-remade.md) `703-video-prompts-one-remade` | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
+| [/ui-research skill for UI references](references/ui-research-skill.md) `ui-research-skill` | Agents answer UI questions from memory: 4 to 6 references checked, each finding labeled, one recommendation. |
 | [Hallmark: audit and redesign AI-looking pages](references/hallmark-audit-and-redesign.md) `hallmark-audit-and-redesign` | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
 | [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |

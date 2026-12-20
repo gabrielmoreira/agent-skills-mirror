@@ -4,15 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.2.1]
+
 ### Added
+
+- Replace the Windsurf tool adapter with Devin, using Devin Local's global `~/.config/devin/skills` and project `.devin/skills` directories.
 
 - Import Skills from Gitee and GitLab.com using repository, folder, or SKILL.md links. Links can include GitLab’s `ref_type=heads` parameter, Unicode directories, and branch names containing slashes. GitLab subgroup paths are preserved during installation, updates, and device sync. Thanks to [@nightfall-yl](https://github.com/nightfall-yl) for [#228](https://github.com/qufei1993/skills-hub/pull/228).
 
 ### Fixed
 
+- Skills Hub opens on macOS even if a process from a previous login is still running. If the current window stops responding, Skills Hub opens a new window and reuses it on subsequent launches.
 - Scheduled updates respect the auto-update switch. Running an update once leaves the schedule unchanged. The Updates page can remove a leftover task or restore a missing one.
 - Automatic updates show completed checks out of the total, including failed checks. The page distinguishes this progress from manual checks.
 - When an automatic update blocks an action, the notification shows the current Skill, progress, and a link to Updates.
+- Device sync failures show a stable diagnostic code and clearer private-key cleanup guidance in the status and history views.
 
 ## [1.2.0]
 

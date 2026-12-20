@@ -1,7 +1,7 @@
 # Vie Agentic Skill (VAS) - Instructions for AI Agents
 
 This is **Vie Agentic Skill (VAS)**, a local adaptation of the upstream catalog curated by **Huy Tran** (`huytran1120`).
-It serves as a comprehensive catalog of 3,045+ modular, agentic skills designed for **Google Antigravity, Claude Code, Cursor, Windsurf (Codeium), OpenAI Codex, Cline, and GitHub Copilot CLI**. OpenCode and Roo Code can use the shared `.agents/skills/` directory via `--target workspace`; their native discovery directories differ from Codex and Cline.
+It serves as a comprehensive catalog of 5,870 modular, agentic skills designed for **Google Antigravity, Claude Code, Cursor, Windsurf (Codeium), OpenAI Codex, Cline, and GitHub Copilot CLI**. OpenCode and Roo Code can use the shared `.agents/skills/` directory via `--target workspace`; their native discovery directories differ from Codex and Cline.
 
 The upstream snapshot is `8dd77cd14fea84ad3a9f51573461a227ae06082e` from
 https://github.com/huytran1120/vietnam-agentic-skills. Keep individual skill
@@ -44,7 +44,7 @@ All ongoing website development and deployment target Vercel.
 - Vercel's build runs the fast catalog/design-contract tests before building. Full browser checks run locally and in GitHub CI; the Git integration does not wait for GitHub CI automatically. Do not claim that a green deployment proves all UI checks passed.
 - Keep GitHub Pages frozen and retain the Vercel publication budget above. Do not restore Pages deployment or weaken the budget/tests to publish a failing change.
 - Keep Web Analytics centralized in the Vercel build (`VERCEL=1`), after asset versioning. Preserve the `beforeSend` URL redaction in `docs/analytics.js`, Vercel's dynamic intake routes and automatic pageviews; do not add duplicate snippets to individual articles or collect form values/custom installation paths.
-- Fast-track trending skills into static SEO pages: whenever importing a high-demand or viral skill repo, add its canonical slug to `FLAGSHIP_SKILL_IDS` and write a concise English entry in `SKILL_DEEP_GUIDES` in `scripts/build_pages.py` so it publishes immediately with a 7-agent zero-NPX install table and `SoftwareSourceCode` + `FAQPage` schema.
+- Fast-track trending skills into static SEO pages: whenever importing a high-demand or viral skill repo, add its canonical slug to `FLAGSHIP_SKILL_IDS` and write a concise English entry in `SKILL_DEEP_GUIDES` in `scripts/site_builder/flagship_skills.py` so it publishes immediately with a 7-agent zero-NPX install table and `SoftwareSourceCode` + `FAQPage` schema.
 
 ## Golden Rules for Agents
 
@@ -64,6 +64,14 @@ All ongoing website development and deployment target Vercel.
    ├── examples/         # Optional: Example inputs/outputs
    └── references/       # Optional: In-depth specifications and reference material
    ```
+
+## GitHub repo to bilingual blog
+
+When a user message consists solely of one GitHub repository URL or owner/repo
+in this project, use [.agents/skills/vas-blog-writer/SKILL.md](.agents/skills/vas-blog-writer/SKILL.md)
+to research, write, verify and commit a bilingual VAS article locally. Respect
+the active task if the link answers a question or supplies context for another
+request. Never infer permission to push, deploy or request indexing from a URL.
 
 ## Agent Runbook
 
@@ -87,5 +95,9 @@ All ongoing website development and deployment target Vercel.
   `./vas sync`
 
 ## Git & Contribution Rules
+
+- Keep new or changed image, audio and video files at or below 2 MB each. Compress originals to WebP/JPEG or host them separately with a pinned source and integrity digest.
+- Run `python3 scripts/check_publication.py --write` after adding guides or skills. Check all published media references and keep the complete SHA-256 install manifest.
+- Flagship definitions and guides live in `scripts/site_builder/flagship_skills.py`.
 
 - **Zero Bot Co-Authors**: Do NOT add `Co-Authored-By: Devin` or credit `devin-ai-integration[bot]` in any git commit messages. All commits must be attributed solely to the repository owner (`huytran1120`).

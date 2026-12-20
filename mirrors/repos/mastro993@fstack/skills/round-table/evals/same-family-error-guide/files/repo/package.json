@@ -1,0 +1,7 @@
+{
+  "name": "brewlog",
+  "version": "0.2.0",
+  "private": true,
+  "bin": { "brewlog": "src/cli.js" },
+  "scripts": { "test": "node --test" }
+}

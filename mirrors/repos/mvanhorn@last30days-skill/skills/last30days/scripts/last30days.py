@@ -18,6 +18,7 @@ import sqlite3
 import stat
 import sys
 import tempfile
+import threading
 import time
 import uuid
 from collections.abc import Callable, Iterator
@@ -353,6 +354,14 @@ def _ensure_output_directory(path: Path, *, private: bool) -> None:
         directory.chmod(0o700)
 
 
+def _saved_content(content: str, emit: str, mock: bool) -> str:
+    if mock and emit not in {"json", "html"}:
+        from lib.library import MOCK_REPORT_MARKER
+
+        return f"{MOCK_REPORT_MARKER}\n{content}"
+    return content
+
+
 def save_output(
     report: schema.Report,
     emit: str,
@@ -365,6 +374,7 @@ def save_output(
     register: str = "default",
     private: bool | None = None,
     render_fn: Callable[[Path], str] | None = None,
+    mock: bool = False,
 ) -> Path:
     from datetime import datetime
     if save_dir is None or str(save_dir) == "" or pipeline.is_blank_save_dir(save_dir):
@@ -408,14 +418,14 @@ def save_output(
         try:
             with os.fdopen(fd, "wb") as f:
                 content = render_fn(candidate) if render_fn is not None else static_content
-                f.write(content.encode("utf-8"))
+                f.write(_saved_content(content, emit, mock).encode("utf-8"))
         except BaseException:
             try:
                 candidate.unlink(missing_ok=True)
             except OSError:
                 pass
             raise
-        if candidate.suffix.lower() == ".md":
+        if not mock and candidate.suffix.lower() == ".md":
             try:
                 from lib import library_index
 
@@ -670,7 +680,13 @@ def _is_scoped_save_dir(save_dir: Path | str | None) -> bool:
 
 def _scoped_store_db(args: argparse.Namespace) -> Path | None:
     """Scoped runs write findings inside the save dir, matching scoped reads."""
-    return pipeline.scoped_store_db_path(getattr(args, "save_dir", None))
+    path = pipeline.scoped_store_db_path(getattr(args, "save_dir", None))
+    if getattr(args, "mock", False):
+        import store
+
+        path = path or store.DB_PATH
+        return path.with_name("mock-" + path.name)
+    return path
 
 
 def _research_store_enabled(args: argparse.Namespace, config: dict[str, object]) -> bool:
@@ -690,7 +706,7 @@ def _add_preflight_library_writes(
     if context_db is not None:
         write = {"kind": "library_index_on_save" if on_save else "library_index", "path": str(context_db)}
         (conditional if on_save else local).append(write)
-    if save_dir and not pipeline.is_blank_save_dir(save_dir) and args.emit != "html":
+    if not getattr(args, "mock", False) and save_dir and not pipeline.is_blank_save_dir(save_dir) and args.emit != "html":
         markdown_db = library_index.saved_report_index_path(Path(save_dir).expanduser().resolve())
         if markdown_db != context_db:
             conditional.append({"kind": "library_index_on_markdown_save", "path": str(markdown_db)})
@@ -723,7 +739,7 @@ def _add_preflight_research_writes(
     research_writes = preflight["conditional_writes" if mcp_preflight else "local_writes"]
     kind_suffix = "_on_save" if mcp_preflight else ""
     if env.CONFIG_DIR is not None:
-        for filename in ("last-run.json", "last-report.json"):
+        for filename in _cache_filenames(args.mock):
             research_writes.append({
                 "kind": "research_cache" + kind_suffix, "path": str(env.CONFIG_DIR / filename),
             })
@@ -731,12 +747,19 @@ def _add_preflight_research_writes(
             research_writes.append({
                 "kind": "corpus_cache" + kind_suffix, "path": str(env.CONFIG_DIR / corpus.CACHE_FILENAME),
             })
+        if not mcp_preflight:
+            from lib import quality_nudge
+            if quality_nudge.would_write_star_prompt_state(config, args=args, is_preflight=True):
+                preflight["conditional_writes"].append({
+                    "kind": "star_prompt_state",
+                    "path": str(env.CONFIG_DIR / quality_nudge.STAR_PROMPT_FILENAME),
+                })
     _add_preflight_library_writes(preflight, args, config)
     if not _research_store_enabled(args, config):
         return
     import store
 
-    store_args = argparse.Namespace(save_dir=args.preflight_report_on_save_dir) if mcp_preflight else args
+    store_args = argparse.Namespace(save_dir=args.preflight_report_on_save_dir, mock=args.mock) if mcp_preflight else args
     db_path = _scoped_store_db(store_args) or store.DB_PATH
     research_writes.append({"kind": "research_store" + kind_suffix, "path": str(db_path)})
 
@@ -910,6 +933,18 @@ def build_parser() -> argparse.ArgumentParser:
                         help="Print a safe human-readable permission preflight")
     parser.add_argument("--welcome", action="store_true",
                         help="Print the first-run welcome text (engine-owned; relay verbatim)")
+    parser.add_argument(
+        "--dismiss-star-prompt", action="store_true",
+        help="Permanently dismiss the one-time GitHub star offer and exit without research",
+    )
+    parser.add_argument(
+        "--star-repo", action="store_true",
+        help="Star mvanhorn/last30days-skill via authenticated gh after explicit user consent",
+    )
+    parser.add_argument(
+        "--expected-login", metavar="LOGIN",
+        help="With --star-repo, require active github.com gh login to match LOGIN before starring",
+    )
     parser.add_argument("--preflight-report-on-save-dir", help=argparse.SUPPRESS)
     parser.add_argument("--preflight-engine-cache-dir", help=argparse.SUPPRESS)
     parser.add_argument("--no-browser-cookies", action="store_true",
@@ -1859,10 +1894,15 @@ class _CachedReport(NamedTuple):
     x_envelope_sha256: str | None
 
 
-def _last_report_cache_path() -> Path | None:
+def _cache_filenames(mock: bool) -> tuple[str, str]:
+    prefix = "mock-" if mock else ""
+    return f"{prefix}last-run.json", f"{prefix}last-report.json"
+
+
+def _last_report_cache_path(mock: bool = False) -> Path | None:
     if env.CONFIG_DIR is None:
         return None
-    return env.CONFIG_DIR / "last-report.json"
+    return env.CONFIG_DIR / _cache_filenames(mock)[1]
 
 
 @contextmanager
@@ -1916,6 +1956,7 @@ def _write_last_run(
         if env.CONFIG_DIR is None:
             return False
         target = env.CONFIG_DIR
+        summary_name, report_name = _cache_filenames(bool((research_options or {}).get("mock")))
         cached_reports = entity_reports or [(report.topic, report)]
         has_private_corpus = any(
             cached_report.items_by_source.get("corpus")
@@ -1928,7 +1969,7 @@ def _write_last_run(
             "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "sources": counts,
             "total": sum(counts.values()),
-            "report_cache": str(target / "last-report.json"),
+            "report_cache": str(target / report_name),
             "comparison": bool(entity_reports),
         }
         run_id = uuid.uuid4().hex
@@ -1948,7 +1989,7 @@ def _write_last_run(
                 for label, cached_report in cached_reports
             ],
         }
-        report_cache_path = target / "last-report.json"
+        report_cache_path = target / report_name
         report_json = json.dumps(cache_payload, indent=2)
         run_json = json.dumps(payload, indent=2)
         with _report_cache_lock(report_cache_path):
@@ -1959,7 +2000,7 @@ def _write_last_run(
             ):
                 return False
             replace_private_text(report_cache_path, report_json)
-            replace_private_text(target / "last-run.json", run_json)
+            replace_private_text(target / summary_name, run_json)
         sys.stderr.write(f"[last30days] Follow-up cache ID: {run_id}\n")
         return True
     except Exception as exc:
@@ -1977,7 +2018,8 @@ def _load_last_report_cache(
     use_cached_envelopes: bool = False,
     run_id: str | None = None,
 ) -> _CachedReport | None:
-    cache_path = _last_report_cache_path()
+    mock = bool((research_options or {}).get("mock"))
+    cache_path = _last_report_cache_path(mock)
     if cache_path is None or not cache_path.exists():
         return None
     try:
@@ -1998,6 +2040,8 @@ def _load_last_report_cache(
             return None
         cached_options = payload.get("research_options") or {}
         if not isinstance(cached_options, dict):
+            return None
+        if cached_options.get("mock", False) is not mock:
             return None
         if any(cached_options.get(key) != value for key, value in (research_options or {}).items()):
             return None
@@ -2053,7 +2097,7 @@ def _cache_research_options(
     )
     options = {
         name: getattr(args, name, None) for name in names
-        if not supplied_only or name in getattr(args, "_explicit_options", ())
+        if not supplied_only or name == "mock" or name in getattr(args, "_explicit_options", ())
     }
     if "web_backend" in options:
         options["web_backend"] = env.web_backend(config or {}, options["web_backend"])
@@ -2179,6 +2223,7 @@ def _load_followup_report(
 ) -> _CachedReport | None:
     cached = _load_last_report_cache(
         args.followup_topic,
+        research_options={"mock": args.mock},
         ttl_seconds=_report_cache_ttl_seconds(config),
         use_cached_envelopes=True,
         run_id=args.followup_run,
@@ -2560,11 +2605,11 @@ def _emit_and_save_discovery_report(
         rendered = render.render_discovery(report)
 
     if args.output:
-        output_path = save_rendered_output(rendered, args.output)
+        output_path = save_rendered_output(_saved_content(rendered, args.emit, getattr(args, "mock", False)), args.output)
         sys.stderr.write(f"[last30days] Saved output to {output_path}\n")
     if args.save_dir and not pipeline.is_blank_save_dir(args.save_dir):
         save_path = _save_discovery_output(
-            rendered,
+            _saved_content(rendered, args.emit, getattr(args, "mock", False)),
             domain=domain or "trending",
             emit=args.emit,
             save_dir=args.save_dir,
@@ -3167,10 +3212,11 @@ def _render_save_and_print(
         and any(_report_has_private_corpus(entity) for _label, entity in entity_reports)
     )
     private_saved_format = has_private_corpus
+    mock_run = getattr(args, "mock", False)
     publish_companion_paths: list[Path] = []
     if args.output:
         output_path = save_rendered_output(
-            rendered,
+            _saved_content(rendered, args.emit, mock_run),
             args.output,
             private=private_saved_format,
         )
@@ -3216,6 +3262,7 @@ def _render_save_and_print(
             register=audience.name,
             private=private_saved_format,
             render_fn=_render_with_actual_path,
+            mock=mock_run,
         )
         if args.emit == "html":
             publish_companion_paths.append(save_path)
@@ -3229,6 +3276,7 @@ def _render_save_and_print(
                     synthesis_md=synthesis_md,
                     json_profile=args.json_profile,
                     private=_report_has_private_corpus(entity_report),
+                    mock=mock_run,
                 )
                 comparison_peer_paths.append(peer_path)
                 sys.stderr.write(f"[last30days] Saved output to {peer_path}\n")
@@ -3856,7 +3904,6 @@ def _resolve_person(
     """
     import copy
     import queue
-    import threading
 
     from lib import employer_site, person_linkedin
 
@@ -4774,6 +4821,9 @@ def main() -> int:
         action.dest for action in parser._actions
         if any(option in option_tokens for option in action.option_strings)
     }
+    star_cmd_rc = _handle_exclusive_star_command(args, extra_argv, option_argv)
+    if star_cmd_rc is not None:
+        return star_cmd_rc
     if args.no_research_persistence:
         if (
             not args.research_only or not args.topic or args.discover is not None
@@ -4805,6 +4855,107 @@ def _report_proxy_session() -> None:
             f"credits across {calls} paid call{'' if calls == 1 else 's'}\n"
         )
         sys.stderr.flush()
+
+
+def _handle_exclusive_star_command(
+    args: argparse.Namespace,
+    extra_argv: list[str],
+    option_argv: list[str],
+) -> int | None:
+    """Dispatch exclusive --dismiss-star-prompt / --star-repo commands before config/probes."""
+    if args.expected_login is not None and not args.star_repo:
+        sys.stderr.write("[last30days] --expected-login requires --star-repo.\n")
+        return 2
+    if not args.dismiss_star_prompt and not args.star_repo:
+        return None
+    if args.dismiss_star_prompt and args.star_repo:
+        sys.stderr.write(
+            "[last30days] pass --dismiss-star-prompt or --star-repo, not both.\n"
+        )
+        return 2
+
+    flag_name = "--dismiss-star-prompt" if args.dismiss_star_prompt else "--star-repo"
+    allowed_dests = (
+        {"dismiss_star_prompt"}
+        if args.dismiss_star_prompt
+        else {"star_repo", "expected_login"}
+    )
+    disallowed = sorted(args._explicit_options - allowed_dests)
+    if disallowed or bool(args.topic) or extra_argv or "--" in sys.argv[1:]:
+        sys.stderr.write(
+            f"[last30days] {flag_name} must be run alone without topics or other flags.\n"
+        )
+        return 2
+
+    # Reject repeated occurrences of the flag or --expected-login.
+    seen_counts: dict[str, int] = {}
+    for token in option_argv:
+        name = token.split("=", 1)[0]
+        if name in {"--dismiss-star-prompt", "--star-repo", "--expected-login"}:
+            seen_counts[name] = seen_counts.get(name, 0) + 1
+            if seen_counts[name] > 1:
+                sys.stderr.write(f"[last30days] {name} may only be specified once.\n")
+                return 2
+
+    from lib import quality_nudge
+
+    if args.dismiss_star_prompt:
+        ok, message = quality_nudge.dismiss_star_prompt()
+        stream = sys.stdout if ok else sys.stderr
+        stream.write(f"[last30days] {message}\n")
+        stream.flush()
+        return 0 if ok else 1
+
+    rc, message = quality_nudge.star_repo_via_gh(expected_login=args.expected_login)
+    stream = sys.stdout if rc == 0 else sys.stderr
+    stream.write(f"[last30days] {message}\n")
+    stream.flush()
+    return rc
+
+
+def _star_prompt_report_metrics(
+    report: schema.Report,
+    entity_reports: list[tuple[str, schema.Report]] | None,
+) -> tuple[int, int]:
+    reports = [item for _, item in entity_reports] if entity_reports else [report]
+    active_sources: set[str] = set()
+    total_items = 0
+    for current in reports:
+        for src, items in (current.items_by_source or {}).items():
+            if items:
+                active_sources.add(src)
+                total_items += len(items)
+    return len(active_sources), total_items
+
+
+def _emit_star_prompt_after_render(
+    args: argparse.Namespace,
+    config: dict[str, object],
+    *,
+    report: schema.Report,
+    entity_reports: list[tuple[str, schema.Report]] | None,
+    exit_code: int,
+    today: object = None,
+) -> None:
+    try:
+        from lib import quality_nudge
+        active_sources_count, total_items = _star_prompt_report_metrics(report, entity_reports)
+        star_offer = quality_nudge.evaluate_star_prompt(
+            args,
+            config,
+            exit_code=exit_code,
+            active_sources_count=active_sources_count,
+            total_items=total_items,
+            today=today,
+        )
+        if star_offer:
+            try:
+                sys.stderr.write(f"\n{star_offer}\n")
+                sys.stderr.flush()
+            except OSError:
+                pass
+    except Exception:
+        pass
 
 
 def _quality_research_results(report, diag, yt_fetch_stats):
@@ -5096,6 +5247,8 @@ def _main(
         and _will_tentatively_use_hosted_api(args, topic)
     )
     config = env.get_config(policy=config_policy)
+    if config.get("DATAFORTOK_API_KEY"):
+        config["_datafortok_stop"] = threading.Event()
     web_backend_origin = "--web-backend" if args.web_backend is not None else env.WEB_BACKEND_PIN_VAR
     try:
         args.web_backend = env.web_backend(config, args.web_backend)
@@ -5229,6 +5382,14 @@ def _main(
             local_only_run=hosted_bypassed,
         )
         _add_preflight_research_writes(preflight, args, config)
+        handoff_only = args.nominate_only or args.judgments is not None
+        if args.output and not handoff_only and not preflight["network"]["hosted_mode"]:
+            try:
+                destination = Path(args.output).expanduser().resolve()
+            except (OSError, RuntimeError, ValueError) as exc:
+                sys.stderr.write(f"[last30days] Cannot resolve --output: {exc}\n")
+                return 2
+            preflight["local_writes"].append({"kind": "output", "path": str(destination)})
         if args.emit == "json":
             print(json.dumps(preflight, indent=2, sort_keys=True))
         else:
@@ -5556,6 +5717,8 @@ def _main(
                 load_secret_stores=True,
             )
         )
+        if config.get("DATAFORTOK_API_KEY"):
+            config["_datafortok_stop"] = threading.Event()
         if web_backend_origin == "--web-backend":
             config['_web_backend_override'] = args.web_backend
             config['_web_backend_origin'] = web_backend_origin
@@ -5987,6 +6150,9 @@ def _main(
             )
 
         if args.auto_resolve and not external_plan:
+            if args.mock:
+                sys.stderr.write("[AutoResolve] --auto-resolve requires live search. Omit it for --mock.\n")
+                return 2
             from lib import resolve
             resolution = resolve.auto_resolve(auto_resolve_topic, config, date_range=requested_window)
             if resolution.get("subreddits") and not subreddits:
@@ -6234,7 +6400,10 @@ def _main(
             if comp_explicit:
                 discovered = comp_explicit
             else:
-                if not resolve_mod._has_backend(config) and not args.mock:
+                if args.mock:
+                    sys.stderr.write("[Competitors] For --mock, supply peers with --competitors-list or a vs-topic.\n")
+                    return 2
+                if not resolve_mod._has_backend(config):
                     sys.stderr.write(
                         "[Competitors] Cannot auto-discover peers without help.\n"
                         "\n"
@@ -6538,6 +6707,13 @@ def _main(
         if x_omission:
             sys.stderr.write(f"\n{x_omission}\n")
             sys.stderr.flush()
+    _emit_star_prompt_after_render(
+        args,
+        config,
+        report=report,
+        entity_reports=entity_reports,
+        exit_code=exit_code,
+    )
     return exit_code
 
 

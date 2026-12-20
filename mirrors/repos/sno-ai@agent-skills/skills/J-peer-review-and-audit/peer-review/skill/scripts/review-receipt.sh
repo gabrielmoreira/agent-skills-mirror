@@ -38,8 +38,13 @@ done
 case "$since" in
     today) since_date="$(date +%F)" ;;
     all)   since_date="0000-00-00" ;;
-    [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) since_date="$since" ;;
-    *)     echo "review-receipt: --since needs YYYY-MM-DD, today or all" >&2; exit 2 ;;
+    *)
+        if [[ "$since" != [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] ]] ||
+            ! python3 -c 'import sys; from datetime import datetime; datetime.strptime(sys.argv[1], "%Y-%m-%d")' "$since" 2>/dev/null; then
+            echo "review-receipt: --since needs YYYY-MM-DD, today or all" >&2
+            exit 2
+        fi
+        since_date="$since" ;;
 esac
 
 if [ ! -r "$STATS_FILE" ]; then

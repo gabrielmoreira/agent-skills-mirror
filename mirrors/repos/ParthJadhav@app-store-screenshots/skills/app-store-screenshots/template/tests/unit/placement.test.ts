@@ -1,5 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { canLeaveScreen, clampRect, normalizeRotation, nudgeStep, nudged, snapRotation, snapToCentre } from "../../src/lib/placement";
+import { alignedToScreen, canLeaveScreen, clampRect, dragAxis, movedEnough, normalizeRotation, nudgeStep, nudged, snapRotation, snapToGuides } from "../../src/lib/placement";
+
+it("measures drag and resize jitter at the displayed scale", () => {
+  for (const scale of [0.2, 0.5, 1, 2]) {
+    expect(movedEnough(1 / scale, -1 / scale, scale)).toBe(false);
+    expect(movedEnough(-2 / scale, 0, scale)).toBe(true);
+    expect(movedEnough(0, 2 / scale, scale)).toBe(true);
+  }
+});
+
+it("locks Shift drags to the first dominant axis and releases for free movement", () => {
+  expect(dragAxis("both", true, -12, 5)).toBe("x");
+  expect(dragAxis("both", true, 3, -7)).toBe("y");
+  expect(dragAxis("y", true, 50, -7)).toBe("y");
+  expect(dragAxis("x", false, 50, -7)).toBe("both");
+});
+
+it("does not snap or show a guide on the locked coordinate", () => {
+  const box = { x: 401, y: 452, width: 200, height: 100 };
+  expect(snapToGuides(box, 1000, 1000, 1000, 6, "x")).toMatchObject({
+    box: { x: 400, y: 452 }, guideX: 500, guideY: null,
+  });
+  expect(snapToGuides(box, 1000, 1000, 1000, 6, "y")).toMatchObject({
+    box: { x: 401, y: 450 }, guideX: null, guideY: 500,
+  });
+});
 
 describe("clampRect", () => {
   it("leaves a rect that already fits alone", () => {
@@ -36,12 +61,12 @@ describe("rotation", () => {
   });
 });
 
-describe("snapToCentre", () => {
+describe("snapToGuides", () => {
   const screenW = 1000;
   const boundsH = 2000;
 
   it("snaps a nearly centred box to its screen's centre line", () => {
-    const snap = snapToCentre({ x: 395, y: 100, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
+    const snap = snapToGuides({ x: 395, y: 100, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
     expect(snap.box.x).toBe(400);
     expect(snap.box.y).toBe(100);
     expect(snap.guideX).toBe(500);
@@ -49,7 +74,7 @@ describe("snapToCentre", () => {
   });
 
   it("uses the screen the box is over on a connected canvas", () => {
-    const snap = snapToCentre({ x: 1404, y: 846, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
+    const snap = snapToGuides({ x: 1404, y: 846, width: 200, height: 300 }, screenW, 3000, boundsH, 10);
     expect(snap.screenX).toBe(1000);
     expect(snap.guideX).toBe(1500);
     expect(snap.box.x).toBe(1400);
@@ -60,13 +85,46 @@ describe("snapToCentre", () => {
 
   it("leaves a box outside the threshold untouched", () => {
     const box = { x: 100, y: 100, width: 200, height: 300 };
-    expect(snapToCentre(box, screenW, 3000, boundsH, 10)).toMatchObject({ box, guideX: null, guideY: null });
+    expect(snapToGuides(box, screenW, 3000, boundsH, 10)).toMatchObject({ box, guideX: null, guideY: null });
+  });
+
+  it("chooses the nearest edge on each axis, including an adjacent edge at the threshold", () => {
+    const box = { x: 96, y: 214, width: 64, height: 40 };
+    const peers = [
+      { x: 90, y: 10, width: 100, height: 210 },
+      { x: 98, y: 0, width: 72, height: 80 },
+    ];
+    expect(snapToGuides(box, screenW, 1000, boundsH, 6, "both", peers)).toMatchObject({
+      box: { x: 98, y: 220 }, guideX: 98, guideY: 220,
+    });
+    expect(snapToGuides(box, screenW, 1000, boundsH, 5, "x", peers)).toMatchObject({
+      box: { x: 98, y: 214 }, guideX: 98, guideY: null,
+    });
+  });
+
+  it("aligns different-sized layers by centre and ignores layers on other screens", () => {
+    const box = { x: 1103, y: 204, width: 100, height: 60 };
+    const peer = { x: 1050, y: 170, width: 200, height: 120 };
+    const other = { ...peer, x: 50, y: 174 };
+    expect(snapToGuides(box, screenW, 3000, boundsH, 6, "both", [other, peer])).toMatchObject({
+      box: { x: 1100, y: 200 }, guideX: 1150, guideY: 230, screenX: 1000,
+    });
+  });
+
+  it("prefers the screen on ties, including seams, and keeps overflow reachable", () => {
+    const box = { x: 897, y: 3, width: 100, height: 60 };
+    const peer = { ...box, x: 894, y: 6 };
+    expect(snapToGuides(box, screenW, 3000, boundsH, 6, "both", [peer], true)).toMatchObject({
+      box: { x: 900, y: 0 }, guideX: 1000, guideY: 0,
+    });
+    const outside = { ...box, x: -99, y: 250 };
+    expect(snapToGuides(outside, screenW, 1000, boundsH, 6, "both", [], true).guideX).toBeNull();
   });
 
   it("never snaps to a screen that doesn't exist", () => {
     // Centre is left of the first screen and right of the last.
-    expect(snapToCentre({ x: -700, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(0);
-    expect(snapToCentre({ x: 3400, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(2000);
+    expect(snapToGuides({ x: -700, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(0);
+    expect(snapToGuides({ x: 3400, y: 0, width: 200, height: 10 }, screenW, 3000, boundsH, 10).screenX).toBe(2000);
   });
 });
 
@@ -104,5 +162,33 @@ describe("canLeaveScreen", () => {
     expect(canLeaveScreen("caption", false)).toBe(false);
     expect(canLeaveScreen("text:a", false)).toBe(false);
     expect(canLeaveScreen("image:a", true)).toBe(true);
+  });
+});
+
+describe("align selection to screen", () => {
+  const bounds = { width: 422, height: 514, offsetX: 0, allowOverflow: false };
+  const layer = { x: 43, y: 27, width: 161, height: 91, rotation: -16, zIndex: 8 };
+
+  it("moves only the requested axis and centers odd sizes exactly", () => {
+    for (const [direction, patch] of [
+      ["left", { x: 0 }], ["center", { x: 130.5 }], ["right", { x: 261 }],
+      ["top", { y: 0 }], ["middle", { y: 211.5 }], ["bottom", { y: 423 }],
+    ] as const) {
+      const result = alignedToScreen(layer, direction, 422, bounds);
+      expect(result).toEqual({ ...layer, ...patch });
+      expect(alignedToScreen(result, direction, 422, bounds)).toBe(result);
+    }
+  });
+
+  it("targets the screen under the middle of a straddling layer in either direction", () => {
+    const strip = { ...bounds, width: 1266, offsetX: 422, allowOverflow: true };
+    expect(alignedToScreen({ ...layer, x: -100 }, "center", 422, strip).x).toBe(-291.5);
+    expect(alignedToScreen({ ...layer, x: 360 }, "left", 422, strip).x).toBe(422);
+  });
+
+  it("leaves a clipped default alone when its displayed edge is already aligned", () => {
+    const clipped = { ...layer, x: -40 };
+    expect(alignedToScreen(clipped, "left", 422, bounds)).toBe(clipped);
+    expect(alignedToScreen(clipped, "top", 422, bounds)).toEqual({ ...clipped, y: 0 });
   });
 });

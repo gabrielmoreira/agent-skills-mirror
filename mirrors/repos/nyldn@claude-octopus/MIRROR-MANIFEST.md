@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nyldn/claude-octopus` — 26 default patterns, 6 followed patterns, 412 file(s) materialized.
+Mirror of `nyldn/claude-octopus` — 26 default patterns, 6 followed patterns, 417 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nyldn/claude-octopus` — 26 default patterns, 6 followed patterns, 4
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 6 |
-| Files         | 412 |
+| Files         | 417 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -388,94 +388,99 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 322 | ✓ | [`skills/blocks/fable5-prompting.md`](skills/blocks/fable5-prompting.md) |
 | 323 | ✓ | [`skills/blocks/frontier-model-routing.md`](skills/blocks/frontier-model-routing.md) |
 | 324 | ✓ | [`skills/blocks/provider-check.md`](skills/blocks/provider-check.md) |
-| 325 | ✓ | [`skills/flow-define/SKILL.md`](skills/flow-define/SKILL.md) |
-| 326 | ✓ | [`skills/flow-deliver/SKILL.md`](skills/flow-deliver/SKILL.md) |
-| 327 | ✓ | [`skills/flow-develop/SKILL.md`](skills/flow-develop/SKILL.md) |
-| 328 | ✓ | [`skills/flow-discover/agents/openai.yaml`](skills/flow-discover/agents/openai.yaml) |
-| 329 | ✓ | [`skills/flow-discover/references/complete.md`](skills/flow-discover/references/complete.md) |
-| 330 | ✓ | [`skills/flow-discover/references/dispatch.md`](skills/flow-discover/references/dispatch.md) |
-| 331 | ✓ | [`skills/flow-discover/references/guidance.md`](skills/flow-discover/references/guidance.md) |
-| 332 | ✓ | [`skills/flow-discover/references/prepare.md`](skills/flow-discover/references/prepare.md) |
-| 333 | ✓ | [`skills/flow-discover/references/security.md`](skills/flow-discover/references/security.md) |
-| 334 | ✓ | [`skills/flow-discover/references/synthesize.md`](skills/flow-discover/references/synthesize.md) |
-| 335 | ✓ | [`skills/flow-discover/SKILL.md`](skills/flow-discover/SKILL.md) |
-| 336 | ✓ | [`skills/flow-parallel/SKILL.md`](skills/flow-parallel/SKILL.md) |
-| 337 | ✓ | [`skills/flow-spec/SKILL.md`](skills/flow-spec/SKILL.md) |
-| 338 | ✓ | [`skills/octopus-architecture/SKILL.md`](skills/octopus-architecture/SKILL.md) |
-| 339 | ✓ | [`skills/octopus-quick/SKILL.md`](skills/octopus-quick/SKILL.md) |
-| 340 | ✓ | [`skills/octopus-research/SKILL.md`](skills/octopus-research/SKILL.md) |
-| 341 | ✓ | [`skills/octopus-security-audit/SKILL.md`](skills/octopus-security-audit/SKILL.md) |
-| 342 | ✓ | [`skills/octopus-starter-pack/council-verdicts/agents/openai.yaml`](skills/octopus-starter-pack/council-verdicts/agents/openai.yaml) |
-| 343 | ✓ | [`skills/octopus-starter-pack/council-verdicts/SKILL.md`](skills/octopus-starter-pack/council-verdicts/SKILL.md) |
-| 344 | ✓ | [`skills/octopus-starter-pack/debate-kickoff/agents/openai.yaml`](skills/octopus-starter-pack/debate-kickoff/agents/openai.yaml) |
-| 345 | ✓ | [`skills/octopus-starter-pack/debate-kickoff/SKILL.md`](skills/octopus-starter-pack/debate-kickoff/SKILL.md) |
-| 346 | ✓ | [`skills/octopus-starter-pack/model-cost-compare/agents/openai.yaml`](skills/octopus-starter-pack/model-cost-compare/agents/openai.yaml) |
-| 347 | ✓ | [`skills/octopus-starter-pack/model-cost-compare/SKILL.md`](skills/octopus-starter-pack/model-cost-compare/SKILL.md) |
-| 348 | ✓ | [`skills/octopus-starter-pack/provider-health/agents/openai.yaml`](skills/octopus-starter-pack/provider-health/agents/openai.yaml) |
-| 349 | ✓ | [`skills/octopus-starter-pack/provider-health/SKILL.md`](skills/octopus-starter-pack/provider-health/SKILL.md) |
-| 350 | ✓ | [`skills/octopus-ui-ux-design/SKILL.md`](skills/octopus-ui-ux-design/SKILL.md) |
-| 351 | ✓ | [`skills/skill-agent-topology/SKILL.md`](skills/skill-agent-topology/SKILL.md) |
-| 352 | ✓ | [`skills/skill-audit/SKILL.md`](skills/skill-audit/SKILL.md) |
-| 353 | ✓ | [`skills/skill-authoring/SKILL.md`](skills/skill-authoring/SKILL.md) |
-| 354 | ✓ | [`skills/skill-code-review/SKILL.md`](skills/skill-code-review/SKILL.md) |
-| 355 | ✓ | [`skills/skill-content-pipeline/SKILL.md`](skills/skill-content-pipeline/SKILL.md) |
-| 356 | ✓ | [`skills/skill-context-detection/SKILL.md`](skills/skill-context-detection/SKILL.md) |
-| 357 | ✓ | [`skills/skill-copilot-provider/SKILL.md`](skills/skill-copilot-provider/SKILL.md) |
-| 358 | ✓ | [`skills/skill-cost-projections/SKILL.md`](skills/skill-cost-projections/SKILL.md) |
-| 359 | ✓ | [`skills/skill-council/agents/openai.yaml`](skills/skill-council/agents/openai.yaml) |
-| 360 | ✓ | [`skills/skill-council/SKILL.md`](skills/skill-council/SKILL.md) |
-| 361 | ✓ | [`skills/skill-coverage-audit/SKILL.md`](skills/skill-coverage-audit/SKILL.md) |
-| 362 | ✓ | [`skills/skill-debate/SKILL.md`](skills/skill-debate/SKILL.md) |
-| 363 | ✓ | [`skills/skill-debug/SKILL.md`](skills/skill-debug/SKILL.md) |
-| 364 | ✓ | [`skills/skill-decision-support/SKILL.md`](skills/skill-decision-support/SKILL.md) |
-| 365 | ✓ | [`skills/skill-deck/SKILL.md`](skills/skill-deck/SKILL.md) |
-| 366 | ✓ | [`skills/skill-design-lineage/SKILL.md`](skills/skill-design-lineage/SKILL.md) |
-| 367 | ✓ | [`skills/skill-doc-delivery/SKILL.md`](skills/skill-doc-delivery/SKILL.md) |
-| 368 | ✓ | [`skills/skill-doc-sync/SKILL.md`](skills/skill-doc-sync/SKILL.md) |
-| 369 | ✓ | [`skills/skill-doctor/SKILL.md`](skills/skill-doctor/SKILL.md) |
-| 370 | ✓ | [`skills/skill-extract/SKILL.md`](skills/skill-extract/SKILL.md) |
-| 371 | ✓ | [`skills/skill-factory/SKILL.md`](skills/skill-factory/SKILL.md) |
-| 372 | ✓ | [`skills/skill-finish-branch/SKILL.md`](skills/skill-finish-branch/SKILL.md) |
-| 373 | ✓ | [`skills/skill-intake/SKILL.md`](skills/skill-intake/SKILL.md) |
-| 374 | ✓ | [`skills/skill-intent-contract/SKILL.md`](skills/skill-intent-contract/SKILL.md) |
-| 375 | ✓ | [`skills/skill-issues/SKILL.md`](skills/skill-issues/SKILL.md) |
-| 376 | ✓ | [`skills/skill-iterative-loop/SKILL.md`](skills/skill-iterative-loop/SKILL.md) |
-| 377 | ✓ | [`skills/skill-knowledge-work/SKILL.md`](skills/skill-knowledge-work/SKILL.md) |
-| 378 | ✓ | [`skills/skill-meta-prompt/SKILL.md`](skills/skill-meta-prompt/SKILL.md) |
-| 379 | ✓ | [`skills/skill-native-escalation-routing/SKILL.md`](skills/skill-native-escalation-routing/SKILL.md) |
-| 380 | ✓ | [`skills/skill-parallel-agents/SKILL.md`](skills/skill-parallel-agents/SKILL.md) |
-| 381 | ✓ | [`skills/skill-prd/SKILL.md`](skills/skill-prd/SKILL.md) |
-| 382 | ✓ | [`skills/skill-pressure-test/SKILL.md`](skills/skill-pressure-test/SKILL.md) |
-| 383 | ✓ | [`skills/skill-prototype/SKILL.md`](skills/skill-prototype/SKILL.md) |
-| 384 | ✓ | [`skills/skill-refine/agents/openai.yaml`](skills/skill-refine/agents/openai.yaml) |
-| 385 | ✓ | [`skills/skill-refine/references/phase-2.md`](skills/skill-refine/references/phase-2.md) |
-| 386 | ✓ | [`skills/skill-refine/references/phase-3.md`](skills/skill-refine/references/phase-3.md) |
-| 387 | ✓ | [`skills/skill-refine/references/phase-4.md`](skills/skill-refine/references/phase-4.md) |
-| 388 | ✓ | [`skills/skill-refine/references/phase-5.md`](skills/skill-refine/references/phase-5.md) |
-| 389 | ✓ | [`skills/skill-refine/SKILL.md`](skills/skill-refine/SKILL.md) |
-| 390 | ✓ | [`skills/skill-resume/SKILL.md`](skills/skill-resume/SKILL.md) |
-| 391 | ✓ | [`skills/skill-review-response/SKILL.md`](skills/skill-review-response/SKILL.md) |
-| 392 | ✓ | [`skills/skill-rollback/SKILL.md`](skills/skill-rollback/SKILL.md) |
-| 393 | ✓ | [`skills/skill-security-framing/SKILL.md`](skills/skill-security-framing/SKILL.md) |
-| 394 | ✓ | [`skills/skill-ship/SKILL.md`](skills/skill-ship/SKILL.md) |
-| 395 | ✓ | [`skills/skill-staged-review/SKILL.md`](skills/skill-staged-review/SKILL.md) |
-| 396 | ✓ | [`skills/skill-status/SKILL.md`](skills/skill-status/SKILL.md) |
-| 397 | ✓ | [`skills/skill-task-management/SKILL.md`](skills/skill-task-management/SKILL.md) |
-| 398 | ✓ | [`skills/skill-tdd/SKILL.md`](skills/skill-tdd/SKILL.md) |
-| 399 | ✓ | [`skills/skill-thought-partner/SKILL.md`](skills/skill-thought-partner/SKILL.md) |
-| 400 | ✓ | [`skills/skill-verification-gate/SKILL.md`](skills/skill-verification-gate/SKILL.md) |
-| 401 | ✓ | [`skills/skill-verify/SKILL.md`](skills/skill-verify/SKILL.md) |
-| 402 | ✓ | [`skills/skill-visual-feedback/SKILL.md`](skills/skill-visual-feedback/SKILL.md) |
-| 403 | ✓ | [`skills/skill-work-slicing/SKILL.md`](skills/skill-work-slicing/SKILL.md) |
-| 404 | ✓ | [`skills/skill-writing-plans/SKILL.md`](skills/skill-writing-plans/SKILL.md) |
-| 405 | ✓ | [`skills/sys-configure/SKILL.md`](skills/sys-configure/SKILL.md) |
-| 406 | ✓ | [`vendors/ui-ux-pro-max-skill/CLAUDE.md`](vendors/ui-ux-pro-max-skill/CLAUDE.md) |
-| 407 | → | [`adapters/gemini/OCTOPUS.md`](adapters/gemini/OCTOPUS.md) |
-| 408 | → | [`docs/CLAUDE-NATIVE-INTEGRATION.md`](docs/CLAUDE-NATIVE-INTEGRATION.md) |
-| 409 | → | [`docs/DELIVERY.md`](docs/DELIVERY.md) |
-| 410 | → | [`portable-skills/blocks/portable-host-adapter.md`](portable-skills/blocks/portable-host-adapter.md) |
-| 411 | → | [`portable-skills/INDEX.md`](portable-skills/INDEX.md) |
-| 412 | → | [`portable/OCTOPUS.md`](portable/OCTOPUS.md) |
+| 325 | ✓ | [`skills/flow-define/references/reference.md`](skills/flow-define/references/reference.md) |
+| 326 | ✓ | [`skills/flow-define/SKILL.md`](skills/flow-define/SKILL.md) |
+| 327 | ✓ | [`skills/flow-deliver/references/reference.md`](skills/flow-deliver/references/reference.md) |
+| 328 | ✓ | [`skills/flow-deliver/SKILL.md`](skills/flow-deliver/SKILL.md) |
+| 329 | ✓ | [`skills/flow-develop/references/reference.md`](skills/flow-develop/references/reference.md) |
+| 330 | ✓ | [`skills/flow-develop/SKILL.md`](skills/flow-develop/SKILL.md) |
+| 331 | ✓ | [`skills/flow-discover/agents/openai.yaml`](skills/flow-discover/agents/openai.yaml) |
+| 332 | ✓ | [`skills/flow-discover/references/complete.md`](skills/flow-discover/references/complete.md) |
+| 333 | ✓ | [`skills/flow-discover/references/dispatch.md`](skills/flow-discover/references/dispatch.md) |
+| 334 | ✓ | [`skills/flow-discover/references/guidance.md`](skills/flow-discover/references/guidance.md) |
+| 335 | ✓ | [`skills/flow-discover/references/prepare.md`](skills/flow-discover/references/prepare.md) |
+| 336 | ✓ | [`skills/flow-discover/references/security.md`](skills/flow-discover/references/security.md) |
+| 337 | ✓ | [`skills/flow-discover/references/synthesize.md`](skills/flow-discover/references/synthesize.md) |
+| 338 | ✓ | [`skills/flow-discover/SKILL.md`](skills/flow-discover/SKILL.md) |
+| 339 | ✓ | [`skills/flow-parallel/references/reference.md`](skills/flow-parallel/references/reference.md) |
+| 340 | ✓ | [`skills/flow-parallel/SKILL.md`](skills/flow-parallel/SKILL.md) |
+| 341 | ✓ | [`skills/flow-spec/SKILL.md`](skills/flow-spec/SKILL.md) |
+| 342 | ✓ | [`skills/octopus-architecture/SKILL.md`](skills/octopus-architecture/SKILL.md) |
+| 343 | ✓ | [`skills/octopus-quick/SKILL.md`](skills/octopus-quick/SKILL.md) |
+| 344 | ✓ | [`skills/octopus-research/SKILL.md`](skills/octopus-research/SKILL.md) |
+| 345 | ✓ | [`skills/octopus-security-audit/SKILL.md`](skills/octopus-security-audit/SKILL.md) |
+| 346 | ✓ | [`skills/octopus-starter-pack/council-verdicts/agents/openai.yaml`](skills/octopus-starter-pack/council-verdicts/agents/openai.yaml) |
+| 347 | ✓ | [`skills/octopus-starter-pack/council-verdicts/SKILL.md`](skills/octopus-starter-pack/council-verdicts/SKILL.md) |
+| 348 | ✓ | [`skills/octopus-starter-pack/debate-kickoff/agents/openai.yaml`](skills/octopus-starter-pack/debate-kickoff/agents/openai.yaml) |
+| 349 | ✓ | [`skills/octopus-starter-pack/debate-kickoff/SKILL.md`](skills/octopus-starter-pack/debate-kickoff/SKILL.md) |
+| 350 | ✓ | [`skills/octopus-starter-pack/model-cost-compare/agents/openai.yaml`](skills/octopus-starter-pack/model-cost-compare/agents/openai.yaml) |
+| 351 | ✓ | [`skills/octopus-starter-pack/model-cost-compare/SKILL.md`](skills/octopus-starter-pack/model-cost-compare/SKILL.md) |
+| 352 | ✓ | [`skills/octopus-starter-pack/provider-health/agents/openai.yaml`](skills/octopus-starter-pack/provider-health/agents/openai.yaml) |
+| 353 | ✓ | [`skills/octopus-starter-pack/provider-health/SKILL.md`](skills/octopus-starter-pack/provider-health/SKILL.md) |
+| 354 | ✓ | [`skills/octopus-ui-ux-design/SKILL.md`](skills/octopus-ui-ux-design/SKILL.md) |
+| 355 | ✓ | [`skills/skill-agent-topology/SKILL.md`](skills/skill-agent-topology/SKILL.md) |
+| 356 | ✓ | [`skills/skill-audit/SKILL.md`](skills/skill-audit/SKILL.md) |
+| 357 | ✓ | [`skills/skill-authoring/SKILL.md`](skills/skill-authoring/SKILL.md) |
+| 358 | ✓ | [`skills/skill-code-review/SKILL.md`](skills/skill-code-review/SKILL.md) |
+| 359 | ✓ | [`skills/skill-content-pipeline/SKILL.md`](skills/skill-content-pipeline/SKILL.md) |
+| 360 | ✓ | [`skills/skill-context-detection/SKILL.md`](skills/skill-context-detection/SKILL.md) |
+| 361 | ✓ | [`skills/skill-copilot-provider/SKILL.md`](skills/skill-copilot-provider/SKILL.md) |
+| 362 | ✓ | [`skills/skill-cost-projections/SKILL.md`](skills/skill-cost-projections/SKILL.md) |
+| 363 | ✓ | [`skills/skill-council/agents/openai.yaml`](skills/skill-council/agents/openai.yaml) |
+| 364 | ✓ | [`skills/skill-council/SKILL.md`](skills/skill-council/SKILL.md) |
+| 365 | ✓ | [`skills/skill-coverage-audit/SKILL.md`](skills/skill-coverage-audit/SKILL.md) |
+| 366 | ✓ | [`skills/skill-debate/references/reference.md`](skills/skill-debate/references/reference.md) |
+| 367 | ✓ | [`skills/skill-debate/SKILL.md`](skills/skill-debate/SKILL.md) |
+| 368 | ✓ | [`skills/skill-debug/SKILL.md`](skills/skill-debug/SKILL.md) |
+| 369 | ✓ | [`skills/skill-decision-support/SKILL.md`](skills/skill-decision-support/SKILL.md) |
+| 370 | ✓ | [`skills/skill-deck/SKILL.md`](skills/skill-deck/SKILL.md) |
+| 371 | ✓ | [`skills/skill-design-lineage/SKILL.md`](skills/skill-design-lineage/SKILL.md) |
+| 372 | ✓ | [`skills/skill-doc-delivery/SKILL.md`](skills/skill-doc-delivery/SKILL.md) |
+| 373 | ✓ | [`skills/skill-doc-sync/SKILL.md`](skills/skill-doc-sync/SKILL.md) |
+| 374 | ✓ | [`skills/skill-doctor/SKILL.md`](skills/skill-doctor/SKILL.md) |
+| 375 | ✓ | [`skills/skill-extract/SKILL.md`](skills/skill-extract/SKILL.md) |
+| 376 | ✓ | [`skills/skill-factory/SKILL.md`](skills/skill-factory/SKILL.md) |
+| 377 | ✓ | [`skills/skill-finish-branch/SKILL.md`](skills/skill-finish-branch/SKILL.md) |
+| 378 | ✓ | [`skills/skill-intake/SKILL.md`](skills/skill-intake/SKILL.md) |
+| 379 | ✓ | [`skills/skill-intent-contract/SKILL.md`](skills/skill-intent-contract/SKILL.md) |
+| 380 | ✓ | [`skills/skill-issues/SKILL.md`](skills/skill-issues/SKILL.md) |
+| 381 | ✓ | [`skills/skill-iterative-loop/SKILL.md`](skills/skill-iterative-loop/SKILL.md) |
+| 382 | ✓ | [`skills/skill-knowledge-work/SKILL.md`](skills/skill-knowledge-work/SKILL.md) |
+| 383 | ✓ | [`skills/skill-meta-prompt/SKILL.md`](skills/skill-meta-prompt/SKILL.md) |
+| 384 | ✓ | [`skills/skill-native-escalation-routing/SKILL.md`](skills/skill-native-escalation-routing/SKILL.md) |
+| 385 | ✓ | [`skills/skill-parallel-agents/SKILL.md`](skills/skill-parallel-agents/SKILL.md) |
+| 386 | ✓ | [`skills/skill-prd/SKILL.md`](skills/skill-prd/SKILL.md) |
+| 387 | ✓ | [`skills/skill-pressure-test/SKILL.md`](skills/skill-pressure-test/SKILL.md) |
+| 388 | ✓ | [`skills/skill-prototype/SKILL.md`](skills/skill-prototype/SKILL.md) |
+| 389 | ✓ | [`skills/skill-refine/agents/openai.yaml`](skills/skill-refine/agents/openai.yaml) |
+| 390 | ✓ | [`skills/skill-refine/references/phase-2.md`](skills/skill-refine/references/phase-2.md) |
+| 391 | ✓ | [`skills/skill-refine/references/phase-3.md`](skills/skill-refine/references/phase-3.md) |
+| 392 | ✓ | [`skills/skill-refine/references/phase-4.md`](skills/skill-refine/references/phase-4.md) |
+| 393 | ✓ | [`skills/skill-refine/references/phase-5.md`](skills/skill-refine/references/phase-5.md) |
+| 394 | ✓ | [`skills/skill-refine/SKILL.md`](skills/skill-refine/SKILL.md) |
+| 395 | ✓ | [`skills/skill-resume/SKILL.md`](skills/skill-resume/SKILL.md) |
+| 396 | ✓ | [`skills/skill-review-response/SKILL.md`](skills/skill-review-response/SKILL.md) |
+| 397 | ✓ | [`skills/skill-rollback/SKILL.md`](skills/skill-rollback/SKILL.md) |
+| 398 | ✓ | [`skills/skill-security-framing/SKILL.md`](skills/skill-security-framing/SKILL.md) |
+| 399 | ✓ | [`skills/skill-ship/SKILL.md`](skills/skill-ship/SKILL.md) |
+| 400 | ✓ | [`skills/skill-staged-review/SKILL.md`](skills/skill-staged-review/SKILL.md) |
+| 401 | ✓ | [`skills/skill-status/SKILL.md`](skills/skill-status/SKILL.md) |
+| 402 | ✓ | [`skills/skill-task-management/SKILL.md`](skills/skill-task-management/SKILL.md) |
+| 403 | ✓ | [`skills/skill-tdd/SKILL.md`](skills/skill-tdd/SKILL.md) |
+| 404 | ✓ | [`skills/skill-thought-partner/SKILL.md`](skills/skill-thought-partner/SKILL.md) |
+| 405 | ✓ | [`skills/skill-verification-gate/SKILL.md`](skills/skill-verification-gate/SKILL.md) |
+| 406 | ✓ | [`skills/skill-verify/SKILL.md`](skills/skill-verify/SKILL.md) |
+| 407 | ✓ | [`skills/skill-visual-feedback/SKILL.md`](skills/skill-visual-feedback/SKILL.md) |
+| 408 | ✓ | [`skills/skill-work-slicing/SKILL.md`](skills/skill-work-slicing/SKILL.md) |
+| 409 | ✓ | [`skills/skill-writing-plans/SKILL.md`](skills/skill-writing-plans/SKILL.md) |
+| 410 | ✓ | [`skills/sys-configure/SKILL.md`](skills/sys-configure/SKILL.md) |
+| 411 | ✓ | [`vendors/ui-ux-pro-max-skill/CLAUDE.md`](vendors/ui-ux-pro-max-skill/CLAUDE.md) |
+| 412 | → | [`adapters/gemini/OCTOPUS.md`](adapters/gemini/OCTOPUS.md) |
+| 413 | → | [`docs/CLAUDE-NATIVE-INTEGRATION.md`](docs/CLAUDE-NATIVE-INTEGRATION.md) |
+| 414 | → | [`docs/DELIVERY.md`](docs/DELIVERY.md) |
+| 415 | → | [`portable-skills/blocks/portable-host-adapter.md`](portable-skills/blocks/portable-host-adapter.md) |
+| 416 | → | [`portable-skills/INDEX.md`](portable-skills/INDEX.md) |
+| 417 | → | [`portable/OCTOPUS.md`](portable/OCTOPUS.md) |
 
 ---
 

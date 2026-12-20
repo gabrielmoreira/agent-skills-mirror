@@ -25,6 +25,7 @@ const GENRE_DIR = path.join(SKILL_ROOT, 'references', 'genre-styles');
 const STAGE_SECTIONS = {
   plan: [1, 2, 3],
   write: [4, 5],
+  character: [3],
 };
 
 function countNws(text) {
@@ -243,12 +244,12 @@ function main() {
   }
   if (opts.help || !STAGE_SECTIONS[opts.stage]) {
     const usage =
-      '用法: node slice-genre-pack.js --list [--json] 或 --stage plan|write (--genre <正式包名> | --project <短篇目录> | --file <路径>) [--no-examples] [--json]';
+      '用法: node slice-genre-pack.js --list [--json] 或 --stage plan|write|character (--genre <正式包名> | --project <短篇目录> | --file <路径>) [--no-examples] [--json]';
     if (opts.help) {
       console.log(usage);
       process.exit(0);
     }
-    console.error(`参数错误：需要 --stage plan 或 --stage write。\n${usage}`);
+    console.error(`参数错误：需要 --stage plan / write / character。\n${usage}`);
     process.exit(2);
   }
 
@@ -316,9 +317,11 @@ function main() {
   const label =
     opts.stage === 'plan'
       ? '1–3 节：故事线/常见剧情/人物设计'
-      : opts.noExamples
-        ? '4 节：正文技巧（已跳过案例片段）'
-        : '4–5 节：正文技巧/案例片段';
+      : opts.stage === 'character'
+        ? '3 节：人物设计'
+        : opts.noExamples
+          ? '4 节：正文技巧（已跳过案例片段）'
+          : '4–5 节：正文技巧/案例片段';
   const header = sliced.sliced
     ? `<!-- genre-pack: ${packName}.md (${label}; ${sliced.slice_nws}/${sliced.full_nws} NWS, -${sliced.saved_pct}%) -->`
     : `<!-- genre-pack: ${packName}.md (non-v5 fallback: full text) -->`;

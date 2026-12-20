@@ -10,7 +10,7 @@
 
 ## 保存到 popost.ai 灵感库
 
-用户提供社媒帖子链接，且只想存进账号的「我的灵感」时，用 `inspiration add`。支持哪些平台以 `popost link platforms` 的实时列表为准（免费、不需要账户）；向用户介绍或第一次收藏灵感时用这份列表，不要凭记忆列平台。它调用平台解析，成功后返回灵感 ID；无需下载图片或建立本地 PostBundle。先用 `inspiration quote` 读取实时价格和余额，再按用户已授权的费用上限提交。不要把当前价格写死在 Skill 中。
+用户提供社媒帖子链接，且只想存进账号的「我的灵感」时，用 `inspiration add`。支持哪些平台以 `popost link platforms` 的实时列表为准（免费、不需要账户）；向用户介绍或第一次收藏灵感时用这份列表，不要凭记忆列平台。它调用平台解析，成功后返回灵感 ID；无需下载图片或建立本地 PostBundle。先用 `inspiration quote` 读取实时价格和余额，再按用户已授权的费用上限提交。不要把当前价格写死在 Skill 中。 If the balance is short, follow the [Skill's link parsing balance rule](../SKILL.md#insufficient-balance-for-link-parsing).
 
 ```text
 inspiration quote [--config PRIVATE_CONFIG]
@@ -36,7 +36,7 @@ inspiration import --file bundle.json [--note "为什么收藏"] [--dry-run] [--
 
 ## 解析帖子链接（link parse）
 
-`popost link parse <URL>` 让 popost.ai 把支持平台（`popost link platforms` 列出的平台）的帖子链接解析成图片和文字，等到结果，把图片下载到本地，并写出 PostBundle；视频帖还会取回原视频文件（`video.mp4`，不另扣积分），用于分镜、字幕和声音分析（`popost link platforms` 列出 coverOnly 时，那些平台只有封面和帖子信息）。需要先连接账户（运行 `popost auth login`；开发者也可使用环境变量 `POPOST_API_KEY` 或 `popost auth set` 保存的 Key；凭据与地址同官方通道，见 [providers.md](providers.md)）；没有 Key 时仍走上面的 `ticket` 和本地参考。Before submission run `link quote` for the current tariff and show the stage ceiling. Obtain fee authorization, then pass `--confirm --max-credits N`. The server rechecks the actual deduction against N; saved/active results may cost less. `task.chargedCredits` is the current net actual charge, not an advance quote. If the pricing service is unavailable, do not guess a price or parse to find it; use local reference images.
+`popost link parse <URL>` 让 popost.ai 把支持平台（`popost link platforms` 列出的平台）的帖子链接解析成图片和文字，等到结果，把图片下载到本地，并写出 PostBundle；视频帖还会取回原视频文件（`video.mp4`，不另扣积分），用于分镜、字幕和声音分析（`popost link platforms` 列出 coverOnly 时，那些平台只有封面和帖子信息）。需要先连接账户（运行 `popost auth login`；开发者也可使用环境变量 `POPOST_API_KEY` 或 `popost auth set` 保存的 Key；凭据与地址同官方通道，见 [providers.md](providers.md)）；没有 Key 时仍走上面的 `ticket` 和本地参考。Before submission run `link quote` for the current tariff and show the stage ceiling. If the balance is short, follow the [Skill's link parsing balance rule](../SKILL.md#insufficient-balance-for-link-parsing). Obtain fee authorization, then pass `--confirm --max-credits N`. The server rechecks the actual deduction against N; saved/active results may cost less. `task.chargedCredits` is the current net actual charge, not an advance quote. If the pricing service is unavailable, do not guess a price or parse to find it; use local reference images.
 
 ```text
 link quote [--config PRIVATE_CONFIG]
@@ -45,6 +45,8 @@ link status <task id> [--out DIR] [--timeout 900] [--no-download] [--no-video] [
 ```
 
 Short share links that only redirect to their post are resolved on the user's machine first: Reddit `/r/<sub>/s/<code>`, X `t.co`, Weibo `t.cn`, Bilibili `b23.tv` (and its mirrors), LinkedIn `lnkd.in`, Lemon8 `v.lemon8-app.com`. After the fee is authorized the CLI follows their redirects (free; https only, hosts of that platform only, at most 5 hops, no cookies) and submits the post link, shown as `resolvedUrl` (also by `--dry-run`). If that fails the original link is submitted unchanged and the platform follows it; a `LINK_UNSUPPORTED` answer then means neither side could open it: ask the user to open the link in a browser and paste the full address. A `t.co` link that leads to another site is not a post link. Short links of other platforms (Douyin, TikTok, Xiaohongshu, Instagram, Kuaishou, WeChat) are submitted as they are.
+
+For Xiaohongshu, pass the mobile short link, the whole mobile share message as one quoted argument, or the full web share link. Keep the web link's `xsec_token` and `xsec_source` query parameters. Photo notes download the available pictures in order. For video notes, check the `video` or `videoMissing` field to see whether the original video was retrieved.
 
 1. Run `link quote` (free read-only platform tariff/balance query), show the parsing charge separately from image fees and obtain authorization. `--dry-run` only describes the request locally; it does not query a price. Then submit with `--confirm --max-credits N`.
 2. 成功输出 `{ok, task{id,status,created,chargedCredits}, bundle, images, post, next}`：图片按帖子顺序存为 `01.jpg`、`02.webp`…（类型取自文件头），和 `postbundle.json` 一起放在 `--out`（默认 `inputs/link-<任务 id 前 8 位>/`）。bundle 的 `resources[].path` 相对 bundle 文件，不保存图片的签名地址；`parseStatus=ready`，帖子没有图片时是 `missing_resources`（能 validate，不能 build）。`next` 是接着跑的 `validate`、`import`；复刻时再用 `attach-bundle` 登记为工程来源。

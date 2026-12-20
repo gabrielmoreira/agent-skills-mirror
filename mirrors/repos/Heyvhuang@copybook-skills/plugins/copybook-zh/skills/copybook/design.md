@@ -1,6 +1,6 @@
-# Design · 32 tips
+# Design · 34 tips
 
-Copybook's 32 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 34 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -25,6 +25,7 @@ Copybook's 32 tips on design. The order is by saves, not by fit: read the whole 
 | awesome-design-md-shadcn-skill | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
 | component-stress-test | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
 | 6-chatgpt-photo-prompts | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
+| cinetic-studio-motion-film-skill | No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source. |
 | every-ui-state-with-design | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | image-options-in-one-grid | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
@@ -32,6 +33,7 @@ Copybook's 32 tips on design. The order is by saves, not by fit: read the whole 
 | pixel-art-rendering-rules | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
 | unslop-prompt | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
 | 703-video-prompts-one-remade | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
+| ui-research-skill | Agents answer UI questions from memory: 4 to 6 references checked, each finding labeled, one recommendation. |
 | hallmark-audit-and-redesign | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
 | 12-named-motions | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | internet-archive-clips-and-music | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |

@@ -128,7 +128,8 @@ for t in 1 5 10 15; do ffmpeg -v error -y -ss $t -i output/pr/demo.mp4 -frames:v
 Blank frames mean the page had not rendered. An oversized pointer means the page's CSS
 broke the `--cursor` overlay: record that page without `--cursor`.
 
-Done when the frames show the change from start to result, with only synthetic data.
+Done when the frames show the change from start to result, with only synthetic data. Keep
+the frames and screenshots: the final message shows the same files (step 8).
 
 ### 5. Open the PR
 
@@ -217,7 +218,9 @@ gh pr view <pr> --json body --jq .body | grep -cE '\]\(\./output/'              
   never rolls the dev API. Follow the
   run to the "Live on dev" comment, then verify the change on dev.
 - Report the PR URL, the merge SHA, the local test commands and their results, the dev
-  verification, and anything still unverified.
+  verification, and anything still unverified. Show the screenshots and the demo video from
+  `output/pr/` in the final message, and end it with the PR link, the PR status and the dev
+  status (`AGENTS.md` → "Show the result in the chat").
 - Merging into `staging` or `prod`, and every release step, still needs the user's explicit
   approval (the **kortix-release** skill).
 

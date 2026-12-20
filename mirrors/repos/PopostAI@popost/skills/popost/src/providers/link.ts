@@ -27,7 +27,7 @@
 import { printJson, writeJson } from '../core/util';
 import { msg } from '../i18n';
 import type { Runtime } from '../runtime';
-import { validateBundle } from '../workflow/post-bundle';
+import { platformOfUrl, validateBundle } from '../workflow/post-bundle';
 import { DEFAULT_KEY_ENV, PopostClient } from './api';
 import { isRecord, type JsonRecord } from './base';
 import { loadConfig, providerConfig } from './cli-config';
@@ -96,9 +96,18 @@ const checkOptions = async (rt: Runtime, call: LinkOptions): Promise<void> => {
   if (call.out && (await rt.fs.stat(resolvePath(rt, call.out)))?.isFile) throw badArgs(msg('--out is a file; it must be a folder', '--out 是一个文件，需要目录'));
 };
 
+/** Xiaohongshu's mobile share action copies prose around the link. Keep the web share query as pasted. */
+const xiaohongshuUrl = (input: string): string | undefined => {
+  const text = input.replace(/(https?)\\:(?=\/\/)/gi, '$1:');
+  const url = /https?:\/\/[^\s<>"'`()[\]，。；：！？、（）【】《》「」『』“”‘’…]+/i.exec(text)?.[0]
+    ?.replace(/[.,;:!?)\]}'"]+$/, '')
+    .replace(/\\&/g, '&');
+  return url && platformOfUrl(url) === 'xiaohongshu' ? url : undefined;
+};
+
 /** The body of `POST /links/parse`; a link or note the platform would refuse is refused here, before anything is sent. */
 const parseBody = (call: ParseCall): JsonRecord => {
-  const url = call.url.trim();
+  const url = xiaohongshuUrl(call.url) ?? call.url.trim();
   let protocol = '';
   try {
     protocol = new URL(url).protocol;

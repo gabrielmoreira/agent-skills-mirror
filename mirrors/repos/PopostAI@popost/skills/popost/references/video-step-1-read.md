@@ -146,7 +146,9 @@ costs anything, so prepare it first; the user answers once, for the budget and f
 alone only when paid work must run before the list can exist, and then only for that work.
 
 - For non-AI footage only, voice-over when the kinds include `narration`: `popost video voice quote --voice default-male --text "<a
-  script as long as the reference's narration>"` (an estimate until the lines are written), and a little for pace
+  script as long as the reference's narration>"` (an estimate until the lines are written; `default-male` and
+  `default-female` are free while the catalog has a free voice: say so, and add `wordTimes.credits` of the quote when
+  it is above 0, the timing of the words), and a little for pace
   calibration (`plan --voice` speaks one sentence). No narration: no voice-over in the overview, and none is made,
   unless the user asks for one in their own words.
 - Generated clips and pictures: their price per second or per picture (`popost video generate --models`) times what

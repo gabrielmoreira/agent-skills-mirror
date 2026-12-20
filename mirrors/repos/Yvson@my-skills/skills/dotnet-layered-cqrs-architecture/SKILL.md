@@ -73,7 +73,7 @@ silently omit them: state which options are in play for the task at hand.
 ```
 {Project}/                              # solution root (working dir for dotnet/CI)
 ├── {Project}.sln
-├── docker-compose.yml                  # system-level local dev: gateway + services + Postgres + broker + MinIO (§13.9)
+├── docker-compose.yml                  # system-level local dev: gateway + services + Postgres + broker + S3Mock (§13.9)
 ├── infra/                              # 🛠️ Platform (see §13) — not referenced by any .csproj
 │   ├── terraform/                      #   cluster, DBs, broker, buckets, DNS, IAM (§13.7)
 │   ├── k8s/                            #   base manifests or Helm chart per service (§13.2)
@@ -1036,7 +1036,7 @@ Adoption checklist (in order; stop at the step your need actually requires):
 - Tests: xUnit 2.5.3, Moq, FluentAssertions, `Microsoft.AspNetCore.Mvc.Testing`, Testcontainers.PostgreSql 3.9, Respawn 6.2.
 - Delivery: multi-stage Dockerfile, docker-compose (app + `postgres:16-alpine`), GitHub Actions CI → auto-tag → GHCR image.
 - Optional (§10): MassTransit (RabbitMQ/Kafka/Service Bus) or RabbitMQ.Client/Confluent.Kafka · `Testcontainers.RabbitMq`/`Testcontainers.Kafka` · PostgreSQL event store (§10.5, no extra package).
-- Platform (§13): Kubernetes + Helm/Kustomize · ingress/Gateway API · S3-compatible object storage (AWS S3 / MinIO) · Terraform or Pulumi · OpenTelemetry + Prometheus/Grafana/Loki (or cloud equivalents) · GitHub Actions → GHCR/registry → GitOps (Argo CD/Flux) or pipeline deploy. Copy-ready manifests: `references/`; runnable proof: `reference-impl/` (see header note).
+- Platform (§13): Kubernetes + Helm/Kustomize · ingress/Gateway API · S3-compatible object storage (AWS S3 in prod; Adobe S3Mock locally) · Terraform or Pulumi · OpenTelemetry + Prometheus/Grafana/Loki (or cloud equivalents) · GitHub Actions → GHCR/registry → GitOps (Argo CD/Flux) or pipeline deploy. Copy-ready manifests: `references/`; runnable proof: `reference-impl/` (see header note).
 
 ## 12. Agent checklist (apply on every task in projects using this blueprint)
 
@@ -1172,11 +1172,11 @@ namespace, DLQs with alerting + replay tooling, retention sized to consumer lag,
 schema discipline via `SchemaVersion` (§10.3) — a schema registry (Apicurio/Confluent)
 is optional; the versioned contracts + consumer-driven contract tests (§8) are mandatory.
 
-**Object storage (S3-compatible):** AWS S3 in prod; MinIO locally (§13.9) and
-optionally in-cluster for dev. Rules:
+**Object storage (S3-compatible):** AWS S3 in prod; Adobe S3Mock locally
+(`adobe/s3mock`, §13.9) and optionally in-cluster for dev. Rules:
 - **Port + adapter:** Domain defines `IFileStorage` (put/get/delete/presign);
   Persistence/Infrastructure implements it over S3 (AWS SDK `AmazonS3` or
-  MinIO-compatible client). Application never references the SDK directly.
+  S3Mock-compatible client). Application never references the SDK directly.
 - **Bucket per service** (or strict prefix per service with bucket policies
   denying cross-service access); versioning + lifecycle rules (expire
   temp/orphan objects, transition cold data); server-side encryption at rest.
@@ -1227,7 +1227,7 @@ Everything in §13.2–§13.5 is provisioned by code, per environment:
   (least privilege: own DB, own bucket, own broker namespace), secret-manager entries.
 - **State:** remote backend with locking (S3+DynamoDB, GCS, or Terraform Cloud);
   state per environment; PR plans reviewed like code; `apply` only from CI on merge.
-- **Local parity:** `kind`/`k3d` + MinIO + in-cluster or compose Postgres/broker
+- **Local parity:** `kind`/`k3d` + S3Mock + in-cluster or compose Postgres/broker
   (§13.9) mirror prod shapes (same images, same manifests) — no "works on compose,
   breaks on K8s" drift. Pin provider/chart versions; upgrade deliberately.
 
@@ -1256,7 +1256,7 @@ recommended for services with heavy integration surfaces.
 `docker-compose.yml` at the system root (§13.1) runs: gateway (optional locally —
 direct service ports are fine), each service (built from its Dockerfile), one
 PostgreSQL per service (or one instance, separate databases), the broker
-(RabbitMQ/Kafka container), MinIO (S3-compatible, §13.4), and optionally the
+(RabbitMQ/Kafka container), S3Mock (S3-compatible mock, §13.4), and optionally the
 identity provider stub. Per-service compose files may exist for isolated work;
 the root compose is the source of truth for "run the whole system".
 Testcontainers (§8) remain the test-time equivalent — same images, no compose needed in CI.

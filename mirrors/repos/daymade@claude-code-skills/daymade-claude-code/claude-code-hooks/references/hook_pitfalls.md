@@ -4537,3 +4537,76 @@ action, and a nonblocking fault must not be reported as a healthy no-match.
      set, and verify through the surface that actually fires (drive the
      engine's module function directly, not only the script's `--selftest`);
      add a parity test row so the twins cannot drift silently again.
+
+## 96. Shell fast paths self-match stdin envelopes, SQLite claims race, and raw-substring Bash guards lose repository scope
+
+- **Failure:**
+  1. **Envelope self-match disables a `0-fork` fast path:** wide shell globs
+     run against the raw stdin JSON can match envelope fields instead of the
+     tool payload. `*.js*` matches a `"transcript_path"` ending in `.jsonl`,
+     and `*session*` matches `"session_id"`; when every envelope carries those
+     fields, the supposed fast path forks Python on every tool call and latency
+     grows from `~10ms` to `40-170ms`.
+  2. **Concurrent SQLite read-then-write races:** parallel tool or subagent
+     bursts without `PRAGMA busy_timeout`, WAL, and an atomic `BEGIN IMMEDIATE`
+     claim transaction raise `OperationalError: database is locked` or let two
+     workers both claim and inject the same periodic reminder.
+  3. **Raw-substring Bash guards lose scope:** matching bare filenames or tool
+     substrings anywhere in `command` false-positives on unrelated repositories
+     and comment/`echo` text, while cwd-only matching misses `cd <repo> && ...`.
+- **Fix:**
+  1. Match a projected tool payload, narrow globs past envelope keys and generic
+     transcript suffixes, or anchor on payload-specific markers. Calibrate with
+     a realistic envelope containing both `"transcript_path":"<transcript>.jsonl"`
+     and `"session_id":"<id>"`; assert that negative controls retain the `0-fork`
+     path and payload-positive controls still invoke the full parser.
+  2. Enable `PRAGMA busy_timeout = <milliseconds>` and `PRAGMA journal_mode =
+     WAL`, then claim reminder eligibility inside `BEGIN IMMEDIATE` with the
+     state update in the same transaction. Replay a parallel burst and assert
+     zero lock failures and exactly one injection.
+  3. Resolve repository/cwd scope first, including `cd <repo> && ...`, then gate
+     on actual executable command words rather than raw substrings. Include
+     unrelated-repo and comment/`echo` must-allow cases plus a `cd`-prefixed
+     must-block case in the same calibration set.
+
+## 97. AST `.get()` HTTP heuristics fall back to matching chained container lookups
+
+- **Failure:** In Python AST guards checking whether an expression performs an
+  HTTP `GET`, extracting a receiver name only from `ast.Name` / `ast.Attribute`
+  and falling back to `return has_http_import and not recv` treats every chained
+  container lookup — `(d.get('k') or {}).get(...)`, `d[k].get(...)`, or
+  `read_json(p).get(...)` — as an HTTP download in any script that merely imports
+  `urllib`, `requests`, or `httpx`. Combined with an unrelated archive-name
+  string literal elsewhere in the file, routine ops scripts are false-blocked.
+- **Fix:** When `fn.value` is an `ast.Call`, inspect its callee name/attribute
+  so genuine client-factory chains (`requests.Session().get(...)`,
+  `httpx.Client().get(...)`) stay caught; for all other non-client expressions
+  (`ast.BoolOp`, `ast.Subscript`, `ast.Dict`, unrelated calls), return `False`
+  instead of falling back to `has_http_import`. Verify bidirectionally with
+  both a chained HTTP factory must-block fixture and a chained dict `.get()`
+  plus `urllib.request` must-allow fixture.
+
+## 98. Path-only remote guards false-block healthy work on other hosts
+
+- **Failure:** a remote-operation guard scopes a protected path by its pathname
+  alone. The same path can exist on an unmanaged edge host and a managed
+  production host, so a production-only rule false-blocks healthy read-only
+  inspection everywhere else. Conversely, normalizing only one CLI spelling lets
+  the same managed mutation escape through another SSH/SCP/SFTP/Docker wrapper.
+  Host-only matching is not sufficient either: without the protected-path clause,
+  it over-matches unrelated paths on the managed host.
+- **Fix:**
+  1. Resolve the transport and normalize the target host independently from the
+     path. Apply the managed-production rule only when the normalized host is in
+     the declared managed set **and** the normalized path matches the protected
+     scope. Keep read-versus-write classification separate; an unknown host stays
+     unresolved instead of becoming managed merely because its path matches.
+  2. Cover every supported wrapper and path spelling. Calibrate with managed-host
+     protected-path mutations that must block, documented read-only operations on
+     that same managed path that must remain allowed, the same healthy read on an
+     unmanaged host with the identical path, and the managed mutation retried
+     through each alternate wrapper. Assert the expected case count and both
+     outcomes so an empty fixture set cannot pass.
+  3. Exercise the classifier directly and then through the real hook entrypoint.
+     A merged host-scoping fix or a passing helper test does not prove that the
+     installed guard consumed the same normalized host and path.

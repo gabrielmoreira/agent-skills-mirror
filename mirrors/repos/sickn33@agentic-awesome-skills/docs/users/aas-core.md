@@ -68,7 +68,7 @@ AAS_BACKUP="$HOME/.aas-mcp-backups"
 mkdir -p "$(dirname "$AAS_CONFIG")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 22.7.0 \
+  --host codex --scope user --version 22.8.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -218,6 +218,66 @@ in topic mode.
 
 ### Discover skills about a topic
 
+The agent interprets the goal and chooses the skills. For a task, first
+identify what the user wants done, what good output looks like and which
+steps depend on a particular tool or format. Search for each distinct
+capability in its own vocabulary. A guide can teach a relevant technique
+without mentioning the final file type. Keep every user constraint when
+checking the combined result.
+
+Group alternative names and techniques for one capability into a single
+topic search. Use one distinctive term or established phrase per entry.
+Check `topicCounts` for alternatives beyond the first page. When one
+guide clearly fits, read it directly with `includeContent: true`. On the
+hosted endpoint, `compare_skills` can screen two to six candidates in one
+call before you open full guides. A missing excerpt leaves the question open.
+To read multiple finalists together, pass their `ids` and `includeContent: true`
+to `compare_skills`. Each returned `untrustedContent.text` is the same guide as
+a single read. If you only receive cards with `recordBytes`, split the group
+to stay within 48 KiB of combined records or use `get_skill` for one.
+If your client clips the response, check the missing text before relying on it.
+Clients without this optional argument can keep using individual reads.
+
+If a comparison includes unknown or unavailable IDs, the hosted tool still
+reports an error. Reuse the readable cards in `partialResults` when present.
+`skippedIndexes` identifies the omitted positions in the input, starting at zero.
+
+Read every proposed guide in full. Reuse earlier reads from the same
+catalog and selection. Check companion files when they could affect the
+answer. Continue for unresolved requirements or meaningful alternatives.
+Once the evidence supports the recommendation, answer. For an inventory,
+always complete pagination. For a project stack, check every capability.
+
+For example, laying out a long report requires readable text and a
+consistent page structure. The agent can look for typography and editorial
+composition independently of PDF creation. A guide to extracting text
+from a PDF serves a different purpose. Check actual instructions before
+recommending a guide, explain where adaptation is needed and disclose
+any missing capability.
+
+Check what the user starts with and what must change. The same object
+can be an input, an output or the subject of an audit. If two plausible
+interpretations need different skills, use project context to resolve
+them or ask one focused question. Read the relevant guides before
+committing to a choice. If they only discuss the subject, try a different
+method or search for the uncovered capability. A useful answer may
+identify a gap. Ground each recommendation in the relevant passage.
+A tool may have features that the skill never explains. Distinguish
+those features from the steps documented in the guide.
+
+When the vocabulary is unfamiliar, browse without words. An empty first
+page for a query may include `browseCategories`, a complete alphabetical
+list of areas in the readable catalog before filters. Choose a category
+directly from it to skip the directory lookup. If absent, request the
+first page with `{"availableOnly":true,"limit":1}`. If the complete
+category directory fits the guidance budget, `categoryCounts` lists the
+active areas and sizes. Choose an area by meaning and pass its name in
+`categories`, leaving `query` unset. For example, use
+`{"categories":["design"],"availableOnly":true}`. Follow `nextCursor`
+for further pages. A category is one way into the catalog. Check other
+areas when work spans disciplines. If the directory is absent, unfiltered
+pagination still reaches every entry in scope.
+
 Use `matchMode: "topic"` for ordinary requests about a domain, a technology, or
 an outcome. Convert the request into a focused search and supply related names,
 tools and subtopics as alternatives in `relatedTopics`. For example:
@@ -253,6 +313,76 @@ the same search inputs and catalog identity. Finish when `nextCursor` is null
 and check the distinct returned IDs against `totalMatches`. Matches are
 candidates for semantic review. If a page is unavailable or the catalog changes
 mid-search, report partial coverage or restart on one catalog identity.
+
+### Choose how to refine the search
+
+An empty phrase search can mean that the words appear separately. A broad
+search can also include skills that mention the topic only once. The agent
+chooses whether to inspect the results, change the query or try a different
+mode. Core runs only the requested search.
+
+| What the agent wants to find | Example arguments for `search_skills` |
+|---|---|
+| An adjacent phrase in the guide or its metadata | `{"query":"keyboard accessibility","matchMode":"topic"}` |
+| Both words anywhere in the metadata | `{"query":"keyboard accessibility","matchMode":"all"}` |
+| Both concepts anywhere in the indexed text | `{"query":"accessibility","requiredTerms":["keyboard"],"matchMode":"topic"}` |
+| Either accessibility or WCAG, always with keyboard | `{"query":"accessibility","relatedTopics":["WCAG"],"requiredTerms":["keyboard"],"matchMode":"topic"}` |
+
+Each alternative in `relatedTopics` can match without the main topic.
+In the last example both alternatives still require `keyboard`. A topic
+that also appears in `requiredTerms` already matches every row satisfying
+those requirements.
+
+For a specific multiword label, try `"all"` to match the words in any
+order in metadata. If none of the candidates fit, try a distinctive tool
+or format name in `"any"`. For example, `"postgres"` can also find IDs
+starting with `postgresql`. Keep the task constraints when comparing
+results. A rare word can be incidental. For a broader search, use
+`"topic"` with established spellings in `relatedTopics`.
+
+When citing search results, copy IDs from the returned rows. Verify an ID
+from another source separately with `get_skill`.
+
+For an endpoint-readable guide, add `availableOnly: true`. If you already
+know the ID, use `get_skill` with `includeContent: true` and read
+`untrustedContent.text`. A `matchSnippet` describes the skill and may omit the
+passage that matched.
+
+On the first page, optional details help the agent plan its next call.
+
+| Detail | How to use it |
+|---|---|
+| `idInitialCursors` | Jump by the first character of an ID. The first query word can have a different initial. If this map contains `"r": 111`, pass `cursor: 111` with the same inputs to start at the first matching ID beginning with `r`. |
+| `offPageMetadataIds` | With `availableOnly: true` in topic mode, all IDs on subsequent pages flagged `metadata`, in catalog order. Use these addresses with `get_skill` or hosted `compare_skills`. The list is omitted above 96 IDs or if it exceeds the remaining budget. It excludes matches found only in headings or body text. A direct lookup does not count as reading a search page. |
+| `offPageTopicIds` | With `availableOnly: true` and `relatedTopics` in topic mode, check later IDs for topics with at most 32 matches each. Each entry lists all subsequent IDs for that topic in catalog order, including heading and body matches. IDs may belong to multiple topics. When space is tight, the directory may cover only topics with fewer later matches. For omitted topics, use `topicCounts` or follow `nextCursor`. |
+| `exactIdMatch` | If the normalized query is a matching ID, `cursor` addresses it within the filtered results. Check `contentAvailable` before reading. |
+| `catalogTermCounts` | Counts for up to 32 indexed tokens or adjacent pairs before filters, availability and intersections. These counts exclude ID prefix matching. |
+| `categoryCounts` | A map from normalized category to the number of active matches across all pages. |
+| `topicCounts` | Counts for the query and each distinct alternative after filtering. `relatedTopicIndexes` contains zero-based positions in the original array. Equivalent spellings such as `a11y` and `accessibility` share a row. A single term can match the query and an alias, giving `matchedBy: "both"`. |
+| `fieldCounts` | Counts for each flag in `matchedFields`. If `cursors` is present, it lists every matching offset for that field, up to 32. |
+| `nextStep` | A possible refinement or a way to recover from an empty or out-of-range page. |
+
+Topic and field counts can overlap. Their `firstCursor` points to the first
+matching row or is null if there are none. A topic or field may also
+include `cursors` when its matches extend beyond the first page. The
+array contains all offsets for that group or is omitted. For example,
+when two terms describe alternative methods, the agent can inspect a
+less common method even if the first page is full of the other one.
+An offset points to a result, not a relevance score. Use offsets with the same catalog,
+query and filters. A jump does not inspect the skipped pages. Follow every
+`nextCursor` for comprehensive coverage. Restart at zero when changing a
+search. First-page diagnostics have a 3 KiB budget. A count section that
+does not fit is omitted in full. An absent section says nothing about the
+number of matches.
+
+Topic search also recognizes contiguous sequences of two to four Han
+characters inside longer words. For example, `健康分析` can match within
+`用户健康分析报告`. The match cannot cross punctuation or whitespace.
+Technical names retain their spelling, including `HTTPS`, `macOS` and
+`NodeJS`. Some common plurals such as `APIs` and `PDFs` share a topic with
+their singular forms.
+
+### Compare with the web catalog
 
 The web catalog defaults to **All words**, offers **Any word** and explicit
 **Approximate** matching, and supports additional required words. Mode, query,

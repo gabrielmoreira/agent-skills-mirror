@@ -12,6 +12,7 @@ import { BrowserUnavailableError } from '../../render/browser';
 import type { Runtime } from '../../runtime';
 import { readUserJson } from '../../workflow/io';
 import type { MaterialRequest } from '../generate/index';
+import { accountBalance } from '../hosted-api';
 import { hasMusicTrack } from '../music/provenance';
 import { gather } from '../inputs/collect';
 import { currentInputs, INPUTS_DIR, INPUTS_FILE, pendingOf, readInputs, readVoicePlan, VOICE_PLAN_FILE, writeInputs, type PlannedVoice } from '../inputs/record';
@@ -23,6 +24,8 @@ import { spokenLinesOf } from '../retarget/speak';
 import type { RetargetPlan } from '../retarget/index';
 import { loadTemplate } from '../template/save';
 import { beatTimesOf } from '../template/speech-rules';
+import { selectHostedVoice } from '../voice/hosted';
+import { freeVoiceAdvice } from './credits';
 import { characterOf, givenAnchor } from './materials';
 import { command, userPath, VideoCommandError, type Commands } from './shared';
 
@@ -141,7 +144,11 @@ const voice = command(
     const plan = (await readVoicePlan(rt, dir).catch(() => undefined)) ?? { version: 1 as const, voices: [] };
     await rt.fs.mkdir(rt.path.join(dir, 'production'));
     await writeJson(rt, rt.path.join(dir, VOICE_PLAN_FILE), { version: 1, voices: [...plan.voices.filter((v) => v.speaker !== speaker), entry] });
-    printJson(rt, { ok: true, plan: rt.path.join(dir, VOICE_PLAN_FILE), voice: entry, next: 'popost video inputs show ' + args.req('project') + ' [--requests <list>]: the user is shown this voice with its lines and a sample before anything is spoken. Lines changed later go into the plan again.' });
+    // A voice outside the catalog, or a paid one on an account with nothing to pay it: the free catalog voices are named.
+    const paid = chosen.startsWith('popost:');
+    const outside = !paid && !chosen.startsWith('speaker:');
+    const advice = outside || (paid && (await accountBalance(rt).catch(() => undefined)) === 0 && !(await selectHostedVoice(rt, chosen).then((v) => v.creditsPer1k === 0, () => true))) ? await freeVoiceAdvice(rt) : '';
+    printJson(rt, { ok: true, plan: rt.path.join(dir, VOICE_PLAN_FILE), voice: entry, ...(advice ? { note: (outside ? 'This voice is not a catalog voice of the connected popost.ai account. ' : 'The account has no credits and this voice is paid. ') + advice } : {}), next: 'popost video inputs show ' + args.req('project') + ' [--requests <list>]: the user is shown this voice with its lines and a sample before anything is spoken. Lines changed later go into the plan again.' });
   },
   (args) => args.string('project'),
 );

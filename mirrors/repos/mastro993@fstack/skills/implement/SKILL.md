@@ -49,7 +49,7 @@ Done when every check matches or beats the baseline, `git status` shows none of 
 
 ## 4. Review
 
-Start a fresh subagent that didn't write the code, as the `judge` role in [roles.md](../chef/roles.md). Its brief opens with the agreed goal when there is one, then asks it to follow the code-review skill at `<skill-dir>/../code-review/SKILL.md`, with the real absolute path, on `<base>...HEAD` (three dots, so newer base commits merged in stay out of the review), with the spec file as its spec file when there is one, else the user's request quoted as the requirements. Give it refs and paths only; this conversation and your reasoning stay with you, so the reviewer doesn't share your blind spots. Without subagents, follow the code-review skill yourself and say in the reply that the review wasn't independent.
+Start a fresh [REVIEW](../chef/roles.md) agent that didn't write the code. Its brief opens with the agreed goal when there is one, then asks it to follow the code-review skill at `<skill-dir>/../code-review/SKILL.md`, with the real absolute path, on `<base>...HEAD` (three dots, so newer base commits merged in stay out of the review), with the spec file as its spec file when there is one, else the user's request quoted as the requirements. Give it refs and paths only; this conversation and your reasoning stay with you, so the reviewer doesn't share your blind spots. Without subagents, follow the code-review skill yourself and say in the reply that the review wasn't independent.
 
 Act on each finding:
 

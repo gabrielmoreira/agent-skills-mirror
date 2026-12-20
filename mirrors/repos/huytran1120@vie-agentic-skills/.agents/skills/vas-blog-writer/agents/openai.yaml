@@ -1,0 +1,6 @@
+interface:
+  display_name: "VAS Blog Writer"
+  short_description: "Viết blog VI/EN từ repo GitHub, kiểm thử và commit local"
+  default_prompt: "Dùng $vas-blog-writer với URL GitHub tôi gửi để viết bài song ngữ, kiểm thử và commit local."
+policy:
+  allow_implicit_invocation: true

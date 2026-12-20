@@ -1,5 +1,5 @@
 ---
-title: Java
+title: Port Java to Rust
 description: Port a package of public static methods to Rust through typed JNI and a generated binary wire, in wrapper classes with the original methods.
 ---
 

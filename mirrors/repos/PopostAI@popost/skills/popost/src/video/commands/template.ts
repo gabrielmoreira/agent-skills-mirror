@@ -14,7 +14,7 @@ import { budgetProblems, paceBudgets } from '../plan/ask';
 import { repairMessage } from '../plan/prompt';
 import { seeShots } from '../plan/see';
 import type { RetargetPlan } from '../retarget/index';
-import { spokenLinesOf, spokenPrice, VOICE_FILE, WORDS_FILE } from '../retarget/speak';
+import { spokenCost, spokenLinesOf, VOICE_FILE, WORDS_FILE } from '../retarget/speak';
 import { holdVoice } from '../inputs/record';
 import { speaksHosted } from '../voice/index';
 import { CREDIT_OPTIONS, walletFor } from './credits';
@@ -52,6 +52,8 @@ const TEMPLATE: PositionalSpec = { name: 'template-dir', help: 'a directory writ
 const FILL: OptionSpec = { flag: '--fill', required: true, metavar: 'FILE', help: 'the fill: {"shots": [...], "captions": [...]}, matched by position' };
 const ASSETS: OptionSpec = { flag: '--assets', metavar: 'DIR', help: 'where the fill\'s files are (its paths are relative to it)' };
 const PACE: OptionSpec = { flag: '--pace', kind: 'number', help: 'characters a second of the voice that will speak the lines: a line over its beat\'s budget is an error, as in plan' };
+/** With a voice that gives no word times and no transcriber on this machine: go without popost.ai's (priced) timing of the words. */
+export const NO_WORD_TIMES: OptionSpec = { flag: '--no-word-times', kind: 'flag', help: 'with --speak and a voice that gives no word times (a free catalog voice): do not have popost.ai time its words, which is priced; the captions are then spread over each line. Not needed when a transcriber on this machine hears the voice' };
 export const VOICE_ASKED: OptionSpec = { flag: '--voice-asked', metavar: 'WORDS', help: 'the user\'s own words that asked for a narration, when the reference has none: only then may the video have a voice-over. Kept in the project (voice-asked.json) once template fill has it, and named in the delivery notes' };
 
 const errorsIn = (problems: readonly Problem[]): Problem[] => problems.filter((p) => p.level === 'error');
@@ -252,6 +254,7 @@ const fill = command(
       VOICE_ASKED,
       { flag: '--length-seconds', kind: 'number', metavar: 'N', help: 'only when the user asked for a video of another length than the reference: that length in seconds, with --length-asked; kept in the project, and check, preflight and render hold the video to it instead of the reference\'s length' },
       { flag: '--length-asked', metavar: 'WORDS', help: 'the user\'s own words that asked for that length' },
+      NO_WORD_TIMES,
       ...CREDIT_OPTIONS,
     ],
   },
@@ -284,8 +287,9 @@ const fill = command(
     const dialogue = speak ? await dialogueOf(rt, pkg, plan, assetsDir ?? outDir, voiceAsked) : [];
     // A popost.ai voice speaks only the voice and the lines the user confirmed among the inputs (inputs/record.ts).
     if (speak && speaksHosted(rt, plan.voice)) await holdVoice(rt, outDir, args.req('out'), args.flag('confirm'), { ...(asWritten.voice ? { voice: asWritten.voice } : {}), lines: spokenLinesOf(plan, dialogue) });
-    const wallet = speak ? await walletFor(rt, args, await spokenPrice(rt, plan, dialogue)) : undefined;
-    const r = await fillPackage(rt, pkg, { fill: plan, outDir, speak, ...(args.flag('keep-length') ? { hold: true } : {}), ...(args.flag('keep-pauses') ? { keepPauses: true } : {}), ...(fitTempo ? { fitTempo } : {}), ...(assetsDir ? { assetsDir } : {}), ...(wallet ? { wallet } : {}), ...(voiceAsked ? { voiceAsked } : {}) });
+    const cost = speak ? await spokenCost(rt, plan, dialogue, { noWordTimes: args.flag('no-word-times') }) : undefined;
+    const wallet = cost ? await walletFor(rt, args, cost.items) : undefined;
+    const r = await fillPackage(rt, pkg, { fill: plan, outDir, speak, ...(args.flag('keep-length') ? { hold: true } : {}), ...(args.flag('keep-pauses') ? { keepPauses: true } : {}), ...(fitTempo ? { fitTempo } : {}), ...(assetsDir ? { assetsDir } : {}), ...(wallet ? { wallet } : {}), ...(cost?.hear === false ? { hear: false } : {}), ...(voiceAsked ? { voiceAsked } : {}) });
     if (!r.project) return refused(rt, 'The fill has ' + errorsIn(r.problems).length + ' error(s); nothing was written. Correct them and run it again.', r.problems);
     const wantsVoice = voiceWanted(plan, { speak }).length > 0;
     const askedFor = voiceAsked && wantsVoice && pkg.template.speech && !pkg.template.speech.kinds.includes('narration') ? voiceAsked : undefined;
@@ -308,7 +312,7 @@ const fill = command(
       ok: true, dir: outDir, project: rt.path.join(outDir, 'video.json'), written,
       segments: r.project.segments.length, tracks: r.project.tracks.length, frames: r.project.segments.reduce((n, s, k) => n + (s.frames ?? r.lengths?.[k] ?? 0), 0),
       ...(r.spoken ? { spoken: r.spoken } : {}), problems: [...r.problems, ...layerMoves],
-      notes: [...r.notes, ...(r.spoken ? voiced.notes : []), ...(askedFor ? ['The reference has no narration; the voice-over is there because the user asked for it ("' + askedFor + '"). Say so in the delivery notes.'] : [])],
+      notes: [...r.notes, ...(r.spoken ? voiced.notes : []), ...(r.spoken && cost?.note ? [cost.note] : []), ...(askedFor ? ['The reference has no narration; the voice-over is there because the user asked for it ("' + askedFor + '"). Say so in the delivery notes.'] : [])],
       chargedCredits: wallet?.spent ?? 0,
       ...(effects ? { effects: { ...effects, note: 'The sound effects placed before (popost video sfx place) were placed again on this fill.' } } : {}),
       // A project that never had effects placed gets none from a fill: the reference's effects ask for them.

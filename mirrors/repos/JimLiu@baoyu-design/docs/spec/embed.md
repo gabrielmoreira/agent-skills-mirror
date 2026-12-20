@@ -64,7 +64,8 @@ or holds (so an artifact kept in the person's Open Artifacts folder is still lis
 | `model_notice` | `artifact`, `source`, `scope` (`type` or `all`) | yes |
 
 `place` comes after `shell_ready`, whenever the place changes, and in answer to `goto`. A place is the type's own
-fragment: a slide (`#slide-…`), a doc heading, a sheet (`#page=…`), a whiteboard element (`#element=…`), or for a page
+fragment: a slide (`#slide-…`), a doc heading, a sheet (`#page=…`), a whiteboard element (`#element=…`), a design's
+page or playing screen (`#page=…`, `#play-…`), or for a page
 the `#name` of the view it shows (letters, digits and `._~-`; not `#comment-…` nor the Shell's own `#sidebar`,
 `#settings`, `#customize`, `#upgrade`, `#downloads`). `saved` comes after
 `host_hello` and whenever the page's save state or `leaveLosesWork` changes; `state` is `null` before the page reports
@@ -75,6 +76,14 @@ Data accepts `#<id>` with 1 to 128 ASCII letters, digits or characters from `._~
 and the `#comment-` prefix are reserved. `#view-inline` and `#view-pieces` select embedded views. For a dashboard
 opened at a card fragment in an outer iframe, the Shell adds `dashboard_view=part` to the editor URL. In a normal
 browser tab or an already open full editor, the fragment navigates within the dashboard.
+
+Design accepts `#page=<id>` and `#page-<id>` (a page of the canvas), `#artboard-<name>` and `#play-<name>` (an artboard,
+named as the editor's own links name it). It reports `#page=<id>` while the canvas shows and `#play-<name>` while a
+screen plays in Prototype view. Opened at `#artboard-<name>` or `#play-<name>` in an outer iframe, the Shell hides its
+bar and adds `design_view=part` to the editor URL: the editor shows that artboard alone, view-only. An interactive one
+plays and reports `#play-<name>`, following the screens its links reach; any other reports `#artboard-<name>`. There,
+`goto` to another artboard moves it, and a page or an artboard not on the canvas leaves it and sends the place again.
+In a normal browser tab or an already open full editor, the fragments navigate within the canvas.
 
 Motion accepts `#page-<id>`, `#version-<id>`, `#watch` and moments such as `#t2.5`. A page or version
 can include a moment or watch mode, as in `#version-vnight1-watch-t3`. A page link opens a cut from

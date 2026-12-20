@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 21 file(s) materialized.
+Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 21 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 21 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,27 +62,33 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/rules/architecture.md`](.claude/rules/architecture.md) |
-| 2 | ✓ | [`.claude/skills/add-memory-kind/SKILL.md`](.claude/skills/add-memory-kind/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/new-branch/SKILL.md`](.claude/skills/new-branch/SKILL.md) |
-| 5 | ✓ | [`.claude/skills/pr/SKILL.md`](.claude/skills/pr/SKILL.md) |
-| 6 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
-| 7 | ✓ | [`.claude/skills/verify-everos/SKILL.md`](.claude/skills/verify-everos/SKILL.md) |
-| 8 | ✓ | [`benchmarks/locomo.md`](benchmarks/locomo.md) |
-| 9 | ✓ | [`benchmarks/README.zh.md`](benchmarks/README.zh.md) |
-| 10 | ✓ | [`benchmarks/throughput.md`](benchmarks/throughput.md) |
-| 11 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 12 | ✓ | [`docs/api.md`](docs/api.md) |
-| 13 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
-| 14 | ✓ | [`docs/custom_instructions.md`](docs/custom_instructions.md) |
-| 15 | ✓ | [`docs/how-memory-works.md`](docs/how-memory-works.md) |
-| 16 | ✓ | [`docs/overview.md`](docs/overview.md) |
-| 17 | ✓ | [`docs/storage_layout.md`](docs/storage_layout.md) |
-| 18 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
-| 19 | → | [`benchmarks/README.md`](benchmarks/README.md) |
-| 20 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 21 | → | [`docs/engineering.md`](docs/engineering.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`.claude/rules/architecture.md`](.claude/rules/architecture.md) |
+| 3 | ✓ | [`.claude/skills/add-memory-kind/SKILL.md`](.claude/skills/add-memory-kind/SKILL.md) |
+| 4 | ✓ | [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md) |
+| 5 | ✓ | [`.claude/skills/new-branch/SKILL.md`](.claude/skills/new-branch/SKILL.md) |
+| 6 | ✓ | [`.claude/skills/pr/SKILL.md`](.claude/skills/pr/SKILL.md) |
+| 7 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
+| 8 | ✓ | [`.claude/skills/verify-everos/SKILL.md`](.claude/skills/verify-everos/SKILL.md) |
+| 9 | ✓ | [`benchmarks/locomo.md`](benchmarks/locomo.md) |
+| 10 | ✓ | [`benchmarks/README.zh.md`](benchmarks/README.zh.md) |
+| 11 | ✓ | [`benchmarks/throughput.md`](benchmarks/throughput.md) |
+| 12 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 13 | ✓ | [`docs/api.md`](docs/api.md) |
+| 14 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
+| 15 | ✓ | [`docs/custom_instructions.md`](docs/custom_instructions.md) |
+| 16 | ✓ | [`docs/how-memory-works.md`](docs/how-memory-works.md) |
+| 17 | ✓ | [`docs/overview.md`](docs/overview.md) |
+| 18 | ✓ | [`docs/storage_layout.md`](docs/storage_layout.md) |
+| 19 | ✓ | [`plugins/agent-plugin/skills/everos-memory/SKILL.md`](plugins/agent-plugin/skills/everos-memory/SKILL.md) |
+| 20 | ✓ | [`plugins/antigravity/skills/everos-memory/SKILL.md`](plugins/antigravity/skills/everos-memory/SKILL.md) |
+| 21 | ✓ | [`plugins/claude-code/skills/search/SKILL.md`](plugins/claude-code/skills/search/SKILL.md) |
+| 22 | ✓ | [`plugins/claude-code/skills/status/SKILL.md`](plugins/claude-code/skills/status/SKILL.md) |
+| 23 | ✓ | [`plugins/codex-directory/skills/everos-memory/SKILL.md`](plugins/codex-directory/skills/everos-memory/SKILL.md) |
+| 24 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
+| 25 | → | [`benchmarks/README.md`](benchmarks/README.md) |
+| 26 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 27 | → | [`docs/engineering.md`](docs/engineering.md) |
 
 ---
 

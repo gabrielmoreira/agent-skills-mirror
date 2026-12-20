@@ -49,6 +49,8 @@ Notes:
   the match, so it carries the same information (distances, angles, lanes).
 - **Everyone active**: players rotating out have a task on the pitch or at the side. In speed
   drills the wait is the recovery: give a light task (serving balls, counting, passive opponent).
+  In mini-goal drills the goalkeepers work with the goalkeeper coach or, without one, play as
+  neutral players or servers.
 - **Scanning rewarded** in situations with receptions between the lines.
 - **Readable bibs**: avoid red against green (about 1 man in 12 has colour-vision
   deficiency); prefer combinations like yellow and blue.
@@ -108,7 +110,7 @@ Count all players on the pitch, goalkeepers included.
 - **Do not explain who does what** and **do not say which of our players plays which opponent**:
   give numbers, space, rules, levers, questions, observations.
 - No vague words (see `linguaggio-comune.md`).
-- New drills only, built with this method; never present a drill as taken from the book.
+- Original drills only, built with this method; never present a drill as taken from the book.
 
 ## Quality checklist
 

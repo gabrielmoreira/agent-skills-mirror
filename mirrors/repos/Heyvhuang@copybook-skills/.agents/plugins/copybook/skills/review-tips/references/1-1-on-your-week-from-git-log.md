@@ -41,4 +41,4 @@ This weekend, have Fable 5.2 dig through your week of sessions and commits and r
 
 ## Source
 
-From [Copybook](https://copybook.page/t/run-a-1-1-on-your-week-from-git-log-and-sessions): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124125687283958118) on 21 Nov 2026, 192 saves as of 28 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/run-a-1-1-on-your-week-from-git-log-and-sessions): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124125687283958118) on 21 Nov 2026, 192 saves as of 19 Dec 2026. For Claude Code.

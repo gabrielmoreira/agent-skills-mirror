@@ -7,6 +7,7 @@ TRACE. Nothing reaches iTerm, tmux or a real CLI.
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -53,7 +54,8 @@ class SpawnCase(unittest.TestCase):
         self.work.mkdir()
         self.env = os.environ.copy()
         for key in ('CODEX_THREAD_ID', 'CLAUDE_CODE_SESSION_ID', 'OPENCODE_SESSION_ID',
-                    'TMUX', 'TMUX_PANE', 'ITERM_SESSION_ID', 'CODEX_HOME'):
+                    'TMUX', 'TMUX_PANE', 'ITERM_SESSION_ID', 'CODEX_HOME', 'SESS_DIR',
+                    'SESS_CLAUDE_HOME', 'CLAUDE_CONFIG_DIR'):
             self.env.pop(key, None)
         self.trace = self.home / 'trace'
         self.trace.touch()
@@ -79,6 +81,75 @@ class WorkerKickoffContract(unittest.TestCase):
                     'is done, unless the parent asked to keep outputs — then say where they are in your report.')
         self.assertIn(required, script)
         self.assertIn(required, skill)
+
+
+class AccountBSpawn(SpawnCase):
+    def setUp(self):
+        super().setUp()
+        self.a = self.home / ".claude"
+        self.b = self.home / "claude B"
+        (self.a / "sess").mkdir(parents=True)
+        (self.b / "jobs" / "testjob").mkdir(parents=True)
+        (self.a / "sess/hooks-settings-b.json").write_text(json.dumps({"statusLine": {"command": "status"}}))
+        (self.a / "sess/settings.json").write_text(json.dumps({"claude_profile_b": str(self.b.resolve())}))
+        (self.b / ".claude.json").write_text(json.dumps({"remoteControlAtStartup": False}))
+        (self.b / "jobs/testjob/state.json").write_text(json.dumps({"sessionId": PEER}))
+        self.env["CODEX_THREAD_ID"] = OLD
+
+    def test_mirrored_hooks_are_not_appended_to_inline_settings(self):
+        (self.b / "settings.json").write_text(json.dumps({"hooks": {
+            "Stop": [{"hooks": [{"command": "~/.claude/agent-chat/agent-chat hook Stop"}]}]}}))
+        result = self.shell("cc_b_command claude")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        inline = json.loads(shlex.split(result.stdout)[-1])
+        self.assertNotIn("Stop", inline["hooks"])
+        self.assertIn("SessionStart", inline["hooks"])
+        self.assertIn("statusLine", inline)
+        (self.a / "sess/hooks-settings-b.json").unlink()
+        self.assertNotEqual(self.shell("cc_b_command claude").returncode, 0)
+
+    def test_worker_launch_and_record_are_scoped_to_b(self):
+        (self.a / "projects").mkdir()
+        (self.b / "projects").symlink_to(self.a / "projects")
+        (self.a / "history.jsonl").touch()
+        (self.b / "history.jsonl").symlink_to(self.a / "history.jsonl")
+        result = self.shell(r'''
+bg_launch() { printf '%s\n' "$2" > "$TRACE"; echo testjob; }
+cmd_spawn scratch-peer --dir "$WORK" --worker --bg --account b --cmd "claude --model haiku"
+''')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        command = self.trace.read_text()
+        self.assertIn(f"CLAUDE_CONFIG_DIR={self.b.resolve()}", command)
+        self.assertIn("--model haiku", command)
+        self.assertIn("--settings", command)
+        self.assertNotIn("--remote-control", command)
+        self.assertEqual((self.a / "sess/claude-accounts" / PEER).read_text().strip(), "b")
+        record = json.loads((self.home / "chat" / "spawns" / f"{PEER}.json").read_text())
+        self.assertEqual((record["account"], record["role"], record["spawned_by"]["session_id"]), ("b", "worker", OLD))
+        self.assertFalse((self.home / ".claude.json").exists())
+        config = json.loads((self.b / ".claude.json").read_text())
+        self.assertIs(config["remoteControlAtStartup"], False)
+        self.assertTrue(config["projects"][self.phys()]["hasTrustDialogAccepted"])
+
+    def test_refuses_stale_a_provider_settings(self):
+        (self.b / "settings.json").write_text('{"env":{"ANTHROPIC_API_KEY":"old"}}')
+        result = self.shell('cc_b_ready')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Remove provider", result.stderr)
+        (self.b / "settings.json").write_text('{"env":{"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC":"1"}}')
+        self.assertEqual(self.shell("cc_b_ready").returncode, 0)
+
+    def test_rejects_remote_control_options_before_launch(self):
+        for command in ("claude --remote-control", "claude remote-control", "claude --resume fixture"):
+            with self.subTest(command=command):
+                self.env["CLAUDE_COMMAND"] = command
+                result = self.shell(r'''
+bg_launch() { echo 'UNEXPECTED Claude launch' >> "$TRACE"; return 1; }
+cmd_spawn scratch-peer --dir "$WORK" --worker --bg --account b --cmd "$CLAUDE_COMMAND"
+''')
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Remote Control off", result.stderr)
+        self.assertFalse((self.home / ".claude.json").exists())
 
 
 class TrustClaude(SpawnCase):

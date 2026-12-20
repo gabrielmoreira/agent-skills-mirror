@@ -45,9 +45,10 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 
 HOME = os.path.expanduser("~")
-CC = os.path.join(HOME, ".claude")
+CC = os.path.expanduser(os.environ.get("SESS_CLAUDE_HOME", "~/.claude"))
 BASE = os.environ.get("AGENT_CHAT_HOME") or os.path.join(CC, "agent-chat")
 LOG = os.path.join(BASE, "keepalive.log")
 KILL = os.path.join(BASE, "keepalive.off")
@@ -316,22 +317,54 @@ def session_record(path):
     return r
 
 
+def claude_roots(home=None):
+    a = Path(home or CC).absolute()
+    state = Path(os.environ.get("SESS_DIR") or a / "sess").expanduser()
+    settings = read_json(state / "settings.json", {})
+    extra = settings.get("claude_profile_b") if isinstance(settings, dict) else None
+    if isinstance(extra, str) and extra and not any(c in extra for c in "\0\r\n"):
+        b = Path(extra).expanduser()
+        if (b.is_absolute() and b == b.resolve() and b != a.resolve() and not b.is_relative_to(a.resolve())
+                and not a.resolve().is_relative_to(b) and not any((b / name).is_symlink() for name in
+                ("sessions", "jobs", "daemon", ".claude.json", ".config.json", "settings.json"))
+                and all(not (b / name).is_symlink() or (b / name).resolve() == (a / name).resolve()
+                        for name in ("projects", "history.jsonl"))):
+            return a, b
+    return (a,)
+
+
+def transcript_roots():
+    roots = claude_roots()
+    return roots[:1] if len(roots) == 2 and (roots[1] / "projects").is_symlink() else roots
+
+
 def live_sessions(claude_home=None):
-    for f in glob.glob(os.path.join(claude_home or CC, "sessions", "*.json")):
-        try:
-            r = session_record(f)
-        except Exception:  # one malformed record never stops discovery
-            r = None
-        if r:
-            yield r
+    for root in (Path(claude_home),) if claude_home else claude_roots():
+        for path in (root / "sessions").glob("*.json"):
+            try:
+                rec = session_record(str(path))
+            except Exception:  # one malformed record never stops discovery
+                rec = None
+            if rec:
+                yield rec
 
 
-def transcript_path(sid, cwd):
-    p = os.path.join(CC, "projects", re.sub(r"[^A-Za-z0-9]", "-", cwd or ""), sid + ".jsonl")
-    if os.path.exists(p):
-        return p
-    hits = glob.glob(os.path.join(CC, "projects", "*", sid + ".jsonl"))
-    return hits[0] if hits else None
+def transcript_path(sid, cwd, claude_home=None):
+    roots = (Path(claude_home),) if claude_home else transcript_roots()
+    matches = []
+    for root in roots:
+        projects = root / "projects"
+        exact = projects / re.sub(r"[^A-Za-z0-9]", "-", cwd or "") / (sid + ".jsonl")
+        if cwd and exact.exists() and exact.resolve().is_relative_to(projects.resolve()):
+            matches.append(exact)
+            continue
+        hits = [path for path in projects.glob(f"*/{sid}.jsonl")
+                if path.resolve().is_relative_to(projects.resolve())]
+        if hits:
+            matches.append(hits[0])
+    if len(matches) > 1:
+        raise ValueError(f"Multiple Claude profiles contain session {sid}")
+    return str(matches[0]) if matches else None
 
 
 def text_of(content):
@@ -629,7 +662,7 @@ def recent_dm(name, hours):
     return (best[0], (now - best[1]) / 3600) if best else None
 
 
-def inbound_ok(cwd, name):
+def inbound_ok(cwd, name, claude_home=None):
     """Same rule as agent-chat's cc_inbound_accepts: prompting modes deliver; bypass needs an explicit accept."""
     try:
         mode = open(os.path.join(BASE, "status", f"{name}.mode")).read().strip() if name else ""
@@ -638,7 +671,7 @@ def inbound_ok(cwd, name):
     if mode in ("default", "acceptEdits", "auto", "dontAsk"):
         return True
     for f in (os.path.join(cwd or "", ".claude", "settings.local.json"),
-              os.path.join(cwd or "", ".claude", "settings.json"), os.path.join(CC, "settings.json")):
+              os.path.join(cwd or "", ".claude", "settings.json"), os.path.join(claude_home or CC, "settings.json")):
         v = read_json(f, {}).get("crossSessionInbound") if os.path.exists(f) else None
         if v == "accept":
             return True
@@ -659,11 +692,20 @@ def send_message(sock_path, text):
         s.close()
 
 
+def account_cache_ready(sid, request):
+    state = Path(os.environ.get("SESS_DIR") or Path(CC) / "sess").expanduser()
+    if (state / "claude-transfers" / sid).exists():
+        return False
+    moves = read_json(state / "launched.json", {}).get(sid, {}).get("account_history", [])
+    return not moves or (request or 0) > moves[-1]["at"]
+
+
 def evaluate(r, holds, holders=1, full=False):
     """-> (action, line, text, facts, reason) for one live session record."""
     sid, cwd, status = r["sessionId"], r.get("cwd"), r.get("status", "?")
     label = session_label(sid, r.get("name"))
-    path = transcript_path(sid, cwd)
+    root = Path(r["_path"]).parent.parent if r.get("_path") else None
+    path = transcript_path(sid, cwd, root)
     if not path:
         return "skip", f"{label}: no transcript", None, None, "no transcript"
     hold = holds.get(sid)
@@ -690,6 +732,9 @@ def evaluate(r, holds, holders=1, full=False):
                             pending={"work"}, idle_h=0)
             return "skip", f"{label}: request sent {facts['age_min']:.0f}m ago -> SKIP ({why})", None, None, why
     facts = scan_transcript(path, r["_proc_start"])
+    if not account_cache_ready(sid, facts["req_sent"]):
+        reason = "waiting for a request on the new account"
+        return "skip", f"{label}: {reason}", None, None, reason
     name = agent_name(sid)
     pending, waiting = set(), []
     if hold:
@@ -713,7 +758,7 @@ def evaluate(r, holds, holders=1, full=False):
                          pending=pending, idle_h=facts["idle_h"], reply=facts["reply"], checked=facts["checked"],
                          hold=hold, fresh=facts["fresh"], exact=facts["exact"], in_flight=facts["in_flight"],
                          cmd_after=facts["cmd_after"], unacked=facts["unacked"], holders=holders)
-    if action != "skip" and not inbound_ok(cwd, name):
+    if action != "skip" and not inbound_ok(cwd, name, root):
         action, why = "skip", "inbox won't accept outside messages (crossSessionInbound)"
     sock = r.get("messagingSocketPath")
     if action != "skip" and not (sock and os.path.basename(sock) == f"{r['pid']}.sock" and os.path.exists(sock)):
@@ -863,6 +908,9 @@ def run_pass(dry, verbose):
             if (not last or last.get("sessionId") != sid or last.get("status") not in ("idle", "shell")
                     or sum(1 for x in live_sessions() if x["sessionId"] == sid) != 1):
                 record_skip(sid, label, "session changed during the re-check", facts2, recheck=True)
+                continue
+            if not account_cache_ready(sid, facts2["req_sent"]):
+                record_skip(sid, label, "account changed before sending", facts2, recheck=True)
                 continue
             # reserve first (under the pass lock): a failed state write can never lead to a second ping
             sent[sid] = facts2["req_sent"]

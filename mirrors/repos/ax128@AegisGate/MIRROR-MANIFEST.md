@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ax128/AegisGate` — 26 default patterns, 8 followed patterns, 9 file(s) materialized.
+Mirror of `ax128/AegisGate` — 26 default patterns, 10 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ax128/AegisGate` — 26 default patterns, 8 followed patterns, 9 file
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 9 |
+| Followed pats | 10 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,6 +59,8 @@ Mirror of `ax128/AegisGate` — 26 default patterns, 8 followed patterns, 9 file
 - `config/README.md`
 - `CHANGELOG.md`
 - `ROADMAP.md`
+- `docs/deployment-capabilities.md`
+- `docs/release-checklist.md`
 
 ## File Index
 
@@ -69,12 +71,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`SKILL.md`](SKILL.md) |
 | 2 | → | [`CHANGELOG.md`](CHANGELOG.md) |
 | 3 | → | [`config/README.md`](config/README.md) |
-| 4 | → | [`OTHER_TERMINAL_CLIENTS_USAGE.md`](OTHER_TERMINAL_CLIENTS_USAGE.md) |
-| 5 | → | [`README_zh.md`](README_zh.md) |
-| 6 | → | [`README.md`](README.md) |
-| 7 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 8 | → | [`UPSTREAM-QUICKSTART.md`](UPSTREAM-QUICKSTART.md) |
-| 9 | → | [`WEBUI-QUICKSTART.md`](WEBUI-QUICKSTART.md) |
+| 4 | → | [`docs/deployment-capabilities.md`](docs/deployment-capabilities.md) |
+| 5 | → | [`docs/release-checklist.md`](docs/release-checklist.md) |
+| 6 | → | [`OTHER_TERMINAL_CLIENTS_USAGE.md`](OTHER_TERMINAL_CLIENTS_USAGE.md) |
+| 7 | → | [`README_zh.md`](README_zh.md) |
+| 8 | → | [`README.md`](README.md) |
+| 9 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 10 | → | [`UPSTREAM-QUICKSTART.md`](UPSTREAM-QUICKSTART.md) |
+| 11 | → | [`WEBUI-QUICKSTART.md`](WEBUI-QUICKSTART.md) |
 
 ---
 

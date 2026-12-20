@@ -45,6 +45,21 @@ installed, ask the user to install it (`cargo install rust-anything`). When a st
 runtime is missing or out of date, run `rust-anything doctor`: it checks each one and prints the
 command that fixes it.
 
+## Which project, and is it worth it
+
+When the user has several projects and asks where Rust could help, look first, then measure:
+
+```sh
+rust-anything projects ~/work                                        # reads only, runs nothing
+rust-anything worth-it <repo> --json -- python3 bench.py > shop.json  # runs the project's code
+rust-anything projects ~/work --results shop.json
+```
+
+The `commands` that `projects` finds in a project are suggestions. Show the user the exact command
+and folder, and run it only after they agree. `recommended` means worth trying one port: the
+ceiling is the most that is possible, and a real port lands below it. Without a run the answer is
+`not-measured`: do not call such a project slow or a good candidate.
+
 ## Only the slow part: `go`
 
 When the user wants one slow command faster rather than a migration, `go` runs steps 0 to 5 for
@@ -82,7 +97,8 @@ rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby
 ```
 
 It runs a real workload under the runtime's own profiler and lists hot functions with their
-callers and advice. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
+callers and advice. Add the shares of two functions only when `nesting.status` in `--json` is
+`complete` and neither is in the other's `above`. Go profiles only through `go test`. C, Kotlin, PHP, C#, PowerShell and Swift
 are not supported: `profile` refuses them and names the profiler to use instead (`perf` for C).
 
 <!-- skillunit:start cli-profile-hotpath -->
@@ -115,7 +131,12 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 - Only for trusted JS/TS N-API ports, `rust-anything mutate <crate> --limit 8` builds and runs
   deliberate changes in private copies. The CLI also accepts `--variant <FILE>` for a replacement
   `src/port.rs`. Review survivors and inconclusive trials with a person before deciding what
-  to test next. A local assessment never approves rollout.
+  to test next. `--hunt` looks for an input that tells each survivor apart and prints the command
+  that records it. A local assessment never approves rollout.
+- When you change a port that already passes, for example to make it faster, keep the old file and
+  run `rust-anything equiv <crate> --reference <FILE>` (or `--base <ref>`; TS/JS N-API and PyO3
+  ports). It shows an input where the two differ. A match is with the old port only, so run `diff`
+  and `gate` again.
 <!-- skillunit:end cli-verification -->
 - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
@@ -141,6 +162,15 @@ rust-anything bridge <repo> <unit-id> --end-state <replace|bindings|scaffold>   
 rust-anything record <crate>                   # the original's behavior on edge-case inputs -> cases.jsonl
 rust-anything cases <crate>                    # what the recording holds: kinds per parameter, share that throws
 ```
+
+- Read `bridge`'s notes and tell the user which exports are not in the port: `kept` (functions and
+  classes that stay, with the reason), constants, and places it reports as unknown.
+- Read the lines `record` prints under "not reached by any recorded input" (TS/JS, Python): the port
+  is not compared there. If a caller can get there, add an input with `record --inputs`. If none can,
+  tell the user. An empty list does not mean the port is complete.
+- Use made-up values in `--inputs`, with addresses at `example.com`: recordings are committed. When
+  `record` or `app record` warns about personal data or a key, tell the user, replace the values and
+  record again.
 
 <!-- skillunit:start cli-record-options -->
 - Record test calls with `record <crate> --from-tests -- npx jest` (TS/JS), `-- pytest`
@@ -225,7 +255,7 @@ unit and the next agent keep it.
   ASCII classes (`[A-Za-z0-9_]`) where the original's `\w` is ASCII-only (JS without `u`, Java).
 - No `unsafe`. If truly needed: minimal, isolated, with a `// SAFETY:` comment.
 - Add Rust unit tests in `port.rs` for the cases you reason about. `cargo test` passing with no
-  tests proves nothing: the recorded cases are the proof.
+  tests says nothing: the recorded cases are what the port is compared with.
 - To silence a lint, use `#[expect(lint, reason = "...")]`, not `#[allow]`, so it is flagged once
   it no longer applies.
 
@@ -264,7 +294,7 @@ Close the batch when done in Go and Java (finalizers are only a fallback).
 - To drop a batch the port can no longer serve and keep the rest: `rust-anything refresh <crate>
   --no-batch fn` (or `fn:param`).
 
-## 3. Prove it
+## 3. Check it
 
 ```sh
 rust-anything build <crate>
@@ -319,8 +349,9 @@ changes, run `rust-anything map` (the `map` tool): every port marked changed nee
 
 When `diff` says the port is stalled (its `trend.stalled`: three changes to `port.rs` in a row
 gained no matching case), stop editing. Show the user the remaining mismatches and ask: they may
-know the rule you are missing, or decide to keep those functions in the original for now. Each
-failed `gate` check carries a `fix`: run that first.
+know the rule you are missing, or decide to keep those functions in the original for now. A
+failed `gate` check can carry a `fix`: run that first. It can also carry `owner_options`, which make
+the check easier to pass: stop, show them to the user and ask. Do not run one yourself.
 
 Numeric code (physics, statistics, graphics) rarely gives bit-identical floats once ported:
 operation order, fused multiply-add and the math library differ. When the user accepts that,
@@ -379,14 +410,21 @@ recorded cases all match. `--partial` conflicts with `--only` and `--force`. Pow
 refuses a subset because dot-sourcing rebinds every function in the file.
 <!-- skillunit:end cli-enable-flags -->
 
-`rust-anything disable <crate>` removes it byte for byte; `RUST_ANYTHING_UNIT_<NAME>=original`
-runs the original for one run. Ask the user before enabling: it edits their source files.
+`enable` refuses when the last `gate` of this port failed on its answers: fix the port, do not force
+it. `rust-anything disable <crate>` removes the block byte for byte, and refuses when somebody edited
+it: move their lines out of the block as the message says. `RUST_ANYTHING_UNIT_<NAME>=original` runs
+the original for one run. While a unit is on, edits to the original have no effect and a shadow has
+nothing to compare: `disable` first. Ask the user before enabling: it edits their source files.
 
 ## 5. Done means gate passes
 
 ```sh
 rust-anything gate <crate>
 ```
+
+After a pass, tell the user what the first line says was not shown. For an `error cases` warning,
+record an input that gets there; waiving it is the user's decision. For a `side effects` warning,
+check by hand that the port makes the same change, and say that the gate did not compare it.
 
 <!-- skillunit:start cli-contract -->
 Run `rust-anything contract <crate>` to validate the recording and print its SHA-256 digest.
@@ -409,11 +447,12 @@ recorded results into its code, has fewer tests or assertions than at its last p
 runs on an edited `cases.jsonl`: compute every result, and never weaken a test or the recording.
 
 **Never loosen a verdict to turn it green.** These flags make a pass weaker, and only the user
-decides to use them, after reading what they cover: `--accept-known-diffs`,
-`--accept-known-failures`, `--accept-missing-baseline`,
+decides to use them: `--accept-known-diffs`,
+`--accept-known-failures`, `--accept-missing-baseline`, `--accept-trust-changes`,
 `--accept-smaller-recording`, `--accept-dropped` and `record --allow-dropped`, `--float-tolerance`
 (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
-`enable --force`. Do not
+`enable --force`. Ask first, every time: name the flag, what it covers and what would go
+unnoticed, then wait for the answer. A yes covers that one flag on that one crate. Do not
 write a `[[size]]` decision, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
 `gate-settings.json`, delete `recorded-from.json`, `.rust-anything/tests.json` or a recorded case, or lower
 `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
@@ -433,10 +472,18 @@ means to close and the paths it will change, with the time (in `rust/MAP.md` for
 overlap. A claim informs, it never locks: renew it at each checkpoint, and treat one not renewed
 for two hours as lapsed.
 
+**Say what was tested, not more.** `gate` ends with its answer, and `gate --json` has the same in
+`say`. Pass it on as it is. Each line has its evidence level: `tested` means compared on those
+inputs, `measured` a timing on this machine, `unknown` a check that did not run or did not finish.
+Name every `unknown` line and everything after `rests on` in your report, also when the gate passes:
+a pass with new inputs `unknown` covers the recorded calls only. A test result is never `proven`,
+and no level is raised because several checks passed. If a check still fails, report that, with the
+cases that differ, instead of a way around it.
+
 Then report to the user, and **wait for their go-ahead before the next unit**:
 
 - what changed (files, functions, bridge, batches),
-- gate output, diff counts and bench numbers,
+- gate's `say`, its `unknown` lines, diff counts and bench numbers,
 - behavior differences or risks left (e.g. a napi `String` refuses lone surrogates), and what
   is left in the plan.
 

@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import tempfile
 import uuid as _uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,7 +42,7 @@ DEFAULT_SUFFIX = "Stripped"
 #   api-request*    — the journal of requests the original sent (a fork
 #                     starts its own; resume rebuilds from the chain anyway)
 SESSION_BOUND_TYPES = frozenset({
-    "bridge-session", "continued-in", "cost-state",
+    "bridge-session", "continued-in", "cost-state", "rate_limit_event",
     "api-request", "api-request-blob", "api-request-shape",
 })
 
@@ -119,6 +120,52 @@ def _resolve_title(base: str, project_dir: Path,
     return candidate
 
 
+def _inherit_account(src, child):
+    """Carry sess ownership before a fork becomes visible, including standalone strips."""
+    if not all(re.fullmatch(r"[a-f0-9-]{36}", key) for key in (src.stem, child)):
+        return
+    a = Path(os.environ.get("SESS_CLAUDE_HOME", "~/.claude")).expanduser()
+    state = Path(os.environ.get("SESS_DIR") or a / "sess").expanduser()
+    if not state.is_dir():
+        return
+    owners = state / "claude-accounts"
+    # Native B sessions can be parked or stripped before the web collector sees them.
+    # The sibling agent-chat module checks process start times, not just stale PID files.
+    live = set()
+    helper = Path(__file__).resolve().parents[3] / "agent-chat/scripts/keepalive.py"
+    if (state / "settings.json").is_file() and helper.is_file():
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("strip_keepalive", helper)
+        ka = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ka)
+        for label, root in zip("ab", ka.claude_roots()):
+            for path in (root / "sessions").glob("*.json"):
+                row = ka.read_json(path, {})
+                if isinstance(row, dict) and row.get("sessionId") == src.stem and ka.session_record(str(path)):
+                    live.add(label)
+        if len(live) > 1:
+            raise ValueError("Multiple live Claude profiles hold this session")
+    try:
+        account = next(iter(live)) if live else (owners / src.stem).read_text().strip()
+    except FileNotFoundError:
+        if src.resolve().is_relative_to((a / "projects").resolve()):
+            account = "a"
+        else:
+            if not (state / "settings.json").is_file():
+                return
+            extra = json.loads((state / "settings.json").read_text()).get("claude_profile_b")
+            if not extra or not src.resolve().is_relative_to((Path(extra).expanduser() / "projects").resolve()):
+                return
+            account = "b"
+    if account not in ("a", "b"):
+        raise ValueError("Invalid saved Claude account.")
+    owners.mkdir(exist_ok=True)
+    for key in (src.stem, child) if live else (child,):
+        with tempfile.NamedTemporaryFile(dir=owners, mode="w", delete=False) as out:
+            out.write(account)
+        os.replace(out.name, owners / key)
+
+
 def fork_session(session_path, *,
                  new_session_id: str | None = None,
                  custom_title: str | None = None,
@@ -166,7 +213,7 @@ def fork_session(session_path, *,
 
     forked: list[dict] = []
     for env in envelopes:
-        if env.get("type") in SESSION_BOUND_TYPES:
+        if env.get("type") in SESSION_BOUND_TYPES or env.get("subtype") == "rate_limit_event":
             continue
         # Pass through meta-only entries that aren't part of the conversation
         # chain unchanged in shape — but rewrite their sessionId so the entire
@@ -195,6 +242,7 @@ def fork_session(session_path, *,
         "sessionId": new_sid,
     })
 
+    _inherit_account(src, new_sid)
     _write_envelopes(dst, forked)
     return dst
 
@@ -280,6 +328,18 @@ def find_reusable_fork(source_path):
 
 # CLI-level convenience: a wrapper that validates the source, prints
 # user-facing details, and returns the new path.
+def resume_hint(sid, *, owner_sid=None):
+    home = Path(os.environ.get("SESS_CLAUDE_HOME", "~/.claude")).expanduser()
+    state = Path(os.environ.get("SESS_DIR") or home / "sess").expanduser()
+    if re.fullmatch(r"[a-f0-9-]{36}", sid):
+        try:
+            if (state / "claude-accounts" / (owner_sid or sid)).read_text().strip() == "b":
+                return f"open {sid} in sess on Claude B"
+        except FileNotFoundError:
+            pass
+    return f"claude -r {sid}"
+
+
 def cli_fork(session_path, *, custom_title: str | None = None,
              operation: str | None = None) -> Path:
     dst = fork_session(session_path, custom_title=custom_title,
@@ -287,6 +347,6 @@ def cli_fork(session_path, *, custom_title: str | None = None,
     print(f"Forked: {dst}")
     new_sid = dst.stem
     print(f"New sessionId: {new_sid}")
-    print(f"Resume original: claude -r {Path(session_path).expanduser().stem}")
-    print(f"Resume fork:     claude -r {new_sid}")
+    print(f"Resume original: {resume_hint(Path(session_path).expanduser().stem, owner_sid=new_sid)}")
+    print(f"Resume fork:     {resume_hint(new_sid)}")
     return dst

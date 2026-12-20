@@ -68,7 +68,8 @@ KEYCHAIN_KEYS = (
     "TRUTHSOCIAL_TOKEN", "BRAVE_API_KEY", "EXA_API_KEY", "SERPER_API_KEY",
     "OPENROUTER_API_KEY", "PERPLEXITY_API_KEY", "PARALLEL_API_KEY", "XQUIK_API_KEY",
     "XIAOHONGSHU_API_BASE", "GITHUB_TOKEN", "BRIGHTDATA_API_KEY",
-    "X_BEARER_TOKEN", "DEEPLINE_API_KEY", "TREG_API_KEY",
+    "X_BEARER_TOKEN", "DEEPLINE_API_KEY", "TREG_API_KEY", "DATAFORTOK_API_KEY",
+    "THREADS_ACCESS_TOKEN", "THREADS_APP_TOKEN",
 )
 
 DEFAULT_PASS_PATH_PREFIX = "last30days/"
@@ -744,6 +745,8 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('LAST30DAYS_LIBRARY_OWNER', None),
         ('LAST30DAYS_LIBRARY_CONTEXT', 'on'),
         ('LAST30DAYS_AUTO_CAPTURE', 'on'),
+        (NO_STAR_PROMPT_VAR, None),
+        ('DO_NOT_TRACK', None),
         ('LAST30DAYS_HOOK_DEBUG', None),
         ('LAST30DAYS_PUBLISH_PASSWORD', None),
         ('OPENAI_MODEL_PIN', None),
@@ -763,6 +766,8 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('BRAVE_API_KEY', None),
         ('EXA_API_KEY', None),
         ('SERPER_API_KEY', None),
+        # FXMacroData: USD works without it; other currencies need it.
+        ('FXMACRODATA_API_KEY', None),
         ('OPENROUTER_API_KEY', None),
         ('PERPLEXITY_API_KEY', None),
         ('LAST30DAYS_PERPLEXITY_MODE', 'agent'),
@@ -788,16 +793,27 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('TREG_API_KEY', None),
         ('TREG_DISCLOSURE', None),
         ('BRIGHTDATA_API_KEY', None),
+        ('DATAFORTOK_API_KEY', None),
         ('LAST30DAYS_AMAZON_DOMAIN', 'https://www.amazon.com'),
         ('LAST30DAYS_META_ADS_COUNTRY', 'US'),
         ('LAST30DAYS_NATIVE_SEARCH', None),
         ('LAST30DAYS_SEARXNG_URL', None),
+        ('LAST30DAYS_SEARXNG_FIRST', None),
         ('LAST30DAYS_SHORTFORM_FRESHNESS', None),
         ('LAST30DAYS_SHORTFORM_CREATOR_EXPANSION', None),
         ('LAST30DAYS_TIKTOK_PUBLIC_COMMENTS', None),
         ('LAST30DAYS_NEWS_RSS_SOURCES', None),
         ('LAST30DAYS_NEWS_RSS_DB', None),
         ('LAST30DAYS_TRUSTPILOT_NO_BROWSER', None),
+        # Keyless Threads browser search (lib/threads.py): "off" disables it;
+        # THREADS_PYTHON names an interpreter that has Playwright installed.
+        ('LAST30DAYS_THREADS_BROWSER', None),
+        ('LAST30DAYS_THREADS_PYTHON', None),
+        # Optional official Threads API (lib/threads.py): a user token
+        # adds keyword_search, an app token (TH|id|secret) adds trending topics.
+        ('THREADS_ACCESS_TOKEN', None),
+        ('THREADS_APP_TOKEN', None),
+        ('LAST30DAYS_THREADS_TRENDS_COUNTRY', None),
         ('FROM_BROWSER', None),
         ('BROWSER_CONSENT', None),
         (REDDIT_CONSENT_VAR, None),
@@ -812,6 +828,7 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
         ('SETUP_COMPLETE', None),
         ('INCLUDE_SOURCES', ''),
         ('EXCLUDE_SOURCES', ''),
+        ('TELEGRAM_SOURCES', ''),
         ('LAST30DAYS_DEFAULT_SEARCH', ''),
         ('LAST30DAYS_REGISTER', None),
         ('FUN_LEVEL', 'medium'),
@@ -940,6 +957,11 @@ def get_config(policy: ConfigLoadPolicy | None = None) -> dict[str, Any]:
                 config[key] = default
         else:
             config[key] = os.environ.get(key) or merged_env.get(key, default)
+
+    # Global star-prompt opt-out cannot be undone by a project .env file.
+    for opt_out_key in (NO_STAR_PROMPT_VAR, 'DO_NOT_TRACK'):
+        if _truthy(file_env.get(opt_out_key)) and not os.environ.get(opt_out_key):
+            config[opt_out_key] = file_env.get(opt_out_key)
 
     # Backward-compat: ScrapeCreators' own examples and tutorials use the
     # SCRAPE_CREATORS_API_KEY spelling (with underscore between SCRAPE and
@@ -1602,38 +1624,6 @@ _X_METHOD_LABELS = {
 }
 
 
-def get_x_source_with_method(config: dict[str, Any]) -> tuple[str | None, str]:
-    """Return (source, method) for X search, where method describes the auth origin.
-
-    Walks the policy's unpinned auto chain (``x_auto_chain``): on a default
-    host bird first (cookies beat XAI_API_KEY when both are present), then
-    xai, xurl, xquik; on an official-only host xapi, xai, xurl. Opt-in
-    backends (grok, and xapi off Grok Bot) are never auto-selected here.
-    """
-    has_bird_creds = bool(config.get("AUTH_TOKEN") and config.get("CT0"))
-    for backend in x_auto_chain(config):
-        if backend == "bird":
-            if not has_bird_creds:
-                continue
-        elif not _x_backend_available(backend, config, has_bird_creds):
-            continue
-        if backend == "bird":
-            return "bird", config.get("_AUTH_TOKEN_SOURCE", "env")
-        return backend, _X_METHOD_LABELS.get(backend, "none")
-    return None, "none"
-
-
-def config_exists(policy: ConfigLoadPolicy | None = None) -> bool:
-    """Check if any configuration source exists."""
-    policy = policy or ConfigLoadPolicy()
-    file_env = load_env_file(CONFIG_FILE) if CONFIG_FILE and CONFIG_FILE.exists() else {}
-    if _project_config_trusted(policy, file_env) and _find_project_env():
-        return True
-    if CONFIG_FILE:
-        return CONFIG_FILE.exists()
-    return False
-
-
 def get_reddit_source(config: dict[str, Any]) -> str | None:
     """Determine which Reddit backend to use.
 
@@ -1684,11 +1674,6 @@ def agent_host_signal(environ: Any = None) -> str:
     return ''
 
 
-def agent_hosted_run(environ: Any = None) -> bool:
-    """True when an agent runtime appears to be hosting this engine process."""
-    return bool(agent_host_signal(environ))
-
-
 def engine_plan_allowed(environ: Any = None) -> bool:
     """True when ``LAST30DAYS_ALLOW_ENGINE_PLAN`` opts back into engine planning."""
     source = os.environ if environ is None else environ
@@ -1720,6 +1705,26 @@ def report_checklist_disabled(environ: Any = None) -> bool:
     """True when ``LAST30DAYS_NO_REPORT_CHECKLIST`` asks for no checklist."""
     source = os.environ if environ is None else environ
     return _truthy(source.get(NO_REPORT_CHECKLIST_VAR))
+
+
+NO_STAR_PROMPT_VAR = 'LAST30DAYS_NO_STAR_PROMPT'
+
+
+def star_prompt_disabled(config: dict[str, Any] | None = None, environ: Any = None) -> bool:
+    """True when the one-time GitHub star prompt is disabled by env, config, or DO_NOT_TRACK."""
+    source = os.environ if environ is None else environ
+    if _truthy(source.get(NO_STAR_PROMPT_VAR)) or _truthy(source.get('DO_NOT_TRACK')):
+        return True
+    if config and (_truthy(config.get(NO_STAR_PROMPT_VAR)) or _truthy(config.get('DO_NOT_TRACK'))):
+        return True
+    return False
+
+
+def is_grok_bot_host(config: dict[str, Any] | None = None, environ: Any = None) -> bool:
+    """True when LAST30DAYS_HOST identifies a hosted Grok Bot surface."""
+    source = os.environ if environ is None else environ
+    host = (source.get(X_HOST_VAR) or (config or {}).get(X_HOST_VAR) or '').strip().lower()
+    return host == GROK_BOT_HOST
 
 
 X_API_OPT_IN_VAR = 'LAST30DAYS_X_API_OPT_IN'
@@ -1985,6 +1990,12 @@ def x_pending_browser_auth(config: dict[str, Any], local_only: bool = False) -> 
     if agentcookie.is_available(config) and x_extras_enabled(config):
         return True
     return False
+
+
+def youtube_ssh_host(config: dict[str, Any]) -> str | None:
+    from . import youtube_yt
+    with youtube_yt.ssh_host_scope(config.get("LAST30DAYS_YOUTUBE_SSH_HOST")):
+        return youtube_yt._ytdlp_ssh_host()
 
 
 def is_ytdlp_available() -> bool:
@@ -2280,14 +2291,9 @@ def is_setup_complete(config: dict[str, Any]) -> bool:
 
 
 def is_threads_available(config: dict[str, Any]) -> bool:
-    """Check if the Threads credential is available.
-
-    Returns True when SCRAPECREATORS_API_KEY is set. This is an availability
-    predicate only: whether Threads is actually *scheduled* is gated in the
-    pipeline's ``available_sources`` by an ``INCLUDE_SOURCES=threads`` opt-in
-    (the onboarding "Everything" tier), so a key alone no longer runs Threads.
-    """
-    return bool(config.get('SCRAPECREATORS_API_KEY'))
+    """Check configured providers separately from opt-in scheduling."""
+    from . import threads
+    return threads.is_available(config)
 
 
 def is_instagram_available(config: dict[str, Any]) -> bool:
@@ -2421,9 +2427,6 @@ def is_xiaohongshu_available(config: dict[str, Any]) -> bool:
             )
             sys.stderr.flush()
     return False
-
-
-is_apify_available = is_tiktok_available
 
 
 def get_x_source_status(config: dict[str, Any], probe: bool = False) -> dict[str, Any]:

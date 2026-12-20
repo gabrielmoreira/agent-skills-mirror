@@ -118,6 +118,7 @@ The app origin also answers `GET /.well-known/open-artifacts`, the site's discov
 is left out). It is public, sets no cookie, is readable from any origin, and is never answered on a content host.
 `link.hello` gives the same name as `site.name`, so a linked computer can show it before it reads the document. A
 plugin's `capabilities` hook adds what one account has, in `link.hello` (never a kind of people the site has off). See [Site discovery](../../docs/spec/site-discovery.md).
+`GET /favicon.ico` is answered the same way, ahead of plugins and sign-in: a redirect to `OA_SITE_ICON`, or 404 without it.
 
 DNS needs two records, both pointing at your server:
 
@@ -278,8 +279,8 @@ naming the variable and what is wrong with it.
 | `OA_SIGNING_KEYS` | required, except on localhost or a private network, where `<OA_DATA_DIR>/keys.json` is made | Comma-separated secrets of at least 32 characters each. The first one signs and encrypts; all of them verify. |
 | `OA_OWNER_KEY` | none: the host makes one and prints it once | The owner-key sign-in secret, at least 24 characters. When it is set, `owner-key` refuses to run; change the variable instead. |
 | `OA_OWNER_NAME` | `Owner` | The name the owner-key user starts with. |
-| `OA_SITE_NAME` | the app origin's host | What a client calls this site in its list of sites and on its Share panel (its [discovery document](../../docs/spec/site-discovery.md)); at most 80 characters, one line. |
-| `OA_SITE_ICON` | none | An `https` address of a picture for it, in the same document. |
+| `OA_SITE_NAME` | the app origin's host | What a client calls this site in its list of sites and on its Share panel (its [discovery document](../../docs/spec/site-discovery.md)); at most 80 characters, one line. The site's pages are titled with it too, after a plugin's brand name ([What clients see of your site](../../docs/hosting.md#what-clients-see-of-your-site)); unset, they keep their own titles. |
+| `OA_SITE_ICON` | none | An `https` address of a picture for it, in the same document, declared as the tab icon of every page of the app origin and where `/favicon.ico` redirects. |
 
 To make a signing key:
 

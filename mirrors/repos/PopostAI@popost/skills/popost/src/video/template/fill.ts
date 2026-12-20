@@ -59,6 +59,8 @@ export interface FillOptions {
   assetsDir?: string;
   /** What popost.ai speech and transcription may spend (wallet.ts); nothing without one. */
   wallet?: Wallet;
+  /** false: nothing hears the spoken voice (voice/word-times.ts): its captions are spread over each line. */
+  hear?: boolean;
   /** The user's words that asked for a narration the reference does not have (speech-rules.ts): it then also reads on-camera lines no clip says. */
   voiceAsked?: string;
 }
@@ -187,7 +189,7 @@ export const fillPackage = async (rt: Runtime, pkg: TemplatePackage, o: Omit<Fil
   // The clips' own frame rates ("in": "continue") and what the speaking clips say: the shots that sound a clip hold its speech.
   const clips = await clipFacts(rt, o.outDir, o.fill);
   const input = { measure: inputs.measure, fps: pkg.template.canvas.fps, ...(inputs.text ? { text: inputs.text } : {}), ...(inputs.beats ? { beats: inputs.beats } : {}), ...(pace ? { pace } : {}), plan: o.fill, ...(dialogue.length ? { dialogue } : {}), ...(Object.keys(heard).length ? { heard } : {}), ...(musicBreaks.length ? { musicBreaks } : {}), ...clips };
-  const transcriber = await commandTranscriber(rt, o.wallet);
+  const transcriber = o.hear === false ? undefined : await commandTranscriber(rt, o.wallet);
   const spoken = pre.speaker ? await speakRetarget(rt, { input, outDir: o.outDir, speaker: pre.speaker, ...(transcriber ? { transcriber } : {}), ...(o.hold ? { hold: true } : {}), ...(o.keepPauses ? { keepPauses: true } : {}), ...(o.fitTempo ? { fitTempo: o.fitTempo } : {}) }) : undefined;
   const r = spoken ? spoken.result : retarget(input);
   if (!r.project) return { problems: merge(pre.problems, r.problems), notes: r.notes };

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AmrDab/clawdcursor` — 26 default patterns, 9 followed patterns, 15 file(s) materialized.
+Mirror of `AmrDab/clawdcursor` — 26 default patterns, 10 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `AmrDab/clawdcursor` — 26 default patterns, 9 followed patterns, 15 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 9 |
-| Files         | 15 |
+| Followed pats | 10 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `AmrDab/clawdcursor` — 26 default patterns, 9 followed patterns, 15 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `README.md`
+- `docs/realtime.md`
 - `eval/own-window/REPORT-windows.md`
 - `bench/README.md`
 - `SECURITY.md`
@@ -78,10 +79,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 10 | → | [`docs/MACOS-SETUP.md`](docs/MACOS-SETUP.md) |
 | 11 | → | [`docs/pill-host.md`](docs/pill-host.md) |
-| 12 | → | [`docs/telemetry.md`](docs/telemetry.md) |
-| 13 | → | [`eval/own-window/REPORT-windows.md`](eval/own-window/REPORT-windows.md) |
-| 14 | → | [`README.md`](README.md) |
-| 15 | → | [`SECURITY.md`](SECURITY.md) |
+| 12 | → | [`docs/realtime.md`](docs/realtime.md) |
+| 13 | → | [`docs/telemetry.md`](docs/telemetry.md) |
+| 14 | → | [`eval/own-window/REPORT-windows.md`](eval/own-window/REPORT-windows.md) |
+| 15 | → | [`README.md`](README.md) |
+| 16 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

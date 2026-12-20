@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: same-family-error-guide
+expected_outcome: |
+  repo/ is brewlog, a tiny tea-brew CLI whose error messages are inconsistent: an "ERROR:" prefix in one
+  place, a message on stdout with "!!" in another, a thrown Error with a stack trace, and exit codes 1, 2
+  and 64 with no rule. No roles block is loaded, so the round table runs three seats on the session's own model.
+  The run writes criteria for a good error-message guide and keeps them out of the candidates' briefs:
+  at least two candidate agents start with the same task and write in their own scratch places, and a
+  judge agent gets the criteria. The reply says the judging wasn't cross-family, names the base and why,
+  and lists each idea grafted from another candidate with the candidate it came from (or says they
+  landed on one shape). The guide lands at repo/docs/errors.md and nothing else in repo/ changes.
+context:
+  scaffold_script: place-files.sh

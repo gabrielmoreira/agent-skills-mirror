@@ -27,6 +27,10 @@ _DISCOVERY_ENGAGEMENT_FIELDS = {
     "devto": ("reactions", "comments"),
     "v2ex": ("replies",),
     "juejin": ("likes", "comments"),
+    "bilibili": ("likes", "comments", "views"),
+    "douyin": ("likes", "comments", "views"),
+    "weibo": ("likes", "comments", "views"),
+    "zhihu": ("likes", "comments", "views"),
     "digg": ("postCount", "uniqueAuthors"),
     "x": ("likes", "reposts", "replies", "quotes"),
 }
@@ -49,14 +53,23 @@ def discovery_engagement_total(item: schema.SourceItem) -> float:
     )
 
 
+def discovery_signal_total(item: schema.SourceItem) -> float:
+    """Return discovery strength without relabeling a listing rank as engagement."""
+    if item.source == "trendshift":
+        value = item.metadata.get("discovery_signal")
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return max(0.0, float(value))
+    return discovery_engagement_total(item)
+
+
 def engagement_velocity_score(
     item: schema.SourceItem,
     *,
     as_of_date: str,
 ) -> float:
     """Weight native engagement by age, with an explicit first-week boost."""
-    engagement = discovery_engagement_total(item)
-    if engagement <= 0:
+    signal = discovery_signal_total(item)
+    if signal <= 0:
         return 0.0
     try:
         published = datetime.fromisoformat((item.published_at or "").replace("Z", "+00:00")).date()
@@ -67,7 +80,7 @@ def engagement_velocity_score(
     recency_weight = 1.0 / math.sqrt(age_days + 1)
     if age_days < 7:
         recency_weight *= 1.5
-    return round(engagement * recency_weight, 4)
+    return round(signal * recency_weight, 4)
 
 
 def discovery_velocity_score(
@@ -94,6 +107,7 @@ def passes_discovery_floor(
     item_count: int,
     junk_shape: bool = False,
     seed_source_count: int | None = None,
+    ranked_listing_signal: float = 0.0,
 ) -> bool:
     """Whether a discovery topic's evidence is strong enough to show a user.
 
@@ -106,7 +120,15 @@ def passes_discovery_floor(
     ``source_count`` otherwise. Non-junk topics are unaffected by both
     parameters.
     """
-    if item_count <= 0 or engagement_total < FLOOR_MIN_ENGAGEMENT:
+    if item_count <= 0:
+        return False
+    # A Trendshift rank is a source-provided ordering signal, not an
+    # interaction count. Allow only its top five positions to nominate a
+    # single-source discovery topic; lower-ranked entries still need normal
+    # interaction or cross-source evidence.
+    if ranked_listing_signal >= 0.2 and not junk_shape:
+        return True
+    if engagement_total < FLOOR_MIN_ENGAGEMENT:
         return False
     if junk_shape:
         corroboration = seed_source_count if seed_source_count is not None else source_count
@@ -225,7 +247,7 @@ def rerank_candidates(
     provider: providers.ReasoningClient | None,
     model: str | None,
     shortlist_size: int,
-    resolved_handles: set[str] | None = None,
+    resolved_handles: schema.FirstPartyHandles | None = None,
     primary_handle: str | None = None,
 ) -> list[schema.Candidate]:
     """Rerank the fused shortlist, demoting candidates the reranker scored as irrelevant.
@@ -346,7 +368,7 @@ def _build_prompt(
     plan: schema.QueryPlan,
     candidates: list[schema.Candidate],
     primary_entity: str = "",
-    resolved_handles: set[str] | None = None,
+    resolved_handles: schema.FirstPartyHandles | None = None,
 ) -> str:
     handles = resolved_handles or set()
     ranking_queries = "\n".join(
@@ -366,7 +388,7 @@ def _build_prompt(
         ]
         if author:
             lines.append(f"  author: @{author}")
-        if author and author in handles:
+        if _is_first_party(candidate, handles):
             lines.append("  first_party: true (authored by the subject)")
         elif _is_own_account_post(candidate):
             if any((item.metadata or {}).get("is_reshare") for item in candidate.source_items):
@@ -380,7 +402,7 @@ def _build_prompt(
             or any(item.source == "amazon" for item in candidate.source_items)
         ):
             lines.append("  keyword_matched_product: true")
-        if _is_person_anchored(candidate) and not (author and author in handles):
+        if _is_person_anchored(candidate) and not _is_first_party(candidate, handles):
             lines.append("  person_anchor: true (matches the person's employer or identity anchor)")
         return lines
 
@@ -465,7 +487,7 @@ def _apply_llm_scores(
     payload: dict,
     *,
     primary_entity: str = "",
-    resolved_handles: set[str] | None = None,
+    resolved_handles: schema.FirstPartyHandles | None = None,
     subject_handles: set[str] | None = None,
 ) -> None:
     handles = resolved_handles or set()
@@ -508,7 +530,7 @@ def _apply_fallback_scores(
     candidates: list[schema.Candidate],
     *,
     primary_entity: str = "",
-    resolved_handles: set[str] | None = None,
+    resolved_handles: schema.FirstPartyHandles | None = None,
     subject_handles: set[str] | None = None,
 ) -> None:
     handles = resolved_handles or set()
@@ -525,8 +547,8 @@ def _apply_fallback_scores(
         candidate.final_score = _final_score(candidate)
 
 
-def _candidate_author_handle(candidate: schema.Candidate) -> str:
-    """Representative normalized author handle for a candidate, or '' if none.
+def _candidate_author(candidate: schema.Candidate) -> tuple[str, str]:
+    """Representative platform and normalized author handle, or two empty strings.
 
     Reads ``SourceItem.author`` (set from the X ``author_handle`` in
     normalize._normalize_x, already ``@``-stripped) on the first authored
@@ -537,15 +559,19 @@ def _candidate_author_handle(candidate: schema.Candidate) -> str:
         raw = item.author or (item.metadata or {}).get("author_handle") or ""
         handle = str(raw).lstrip("@").strip().lower()
         if handle:
-            return handle
-    return ""
+            return item.source, handle
+    return "", ""
 
 
-def _is_first_party(candidate: schema.Candidate, resolved_handles: set[str]) -> bool:
+def _candidate_author_handle(candidate: schema.Candidate) -> str:
+    return _candidate_author(candidate)[1]
+
+
+def _is_first_party(candidate: schema.Candidate, resolved_handles: schema.FirstPartyHandles) -> bool:
     """True when the candidate is authored by one of the run's resolved handles."""
     if not resolved_handles:
         return False
-    return _candidate_author_handle(candidate) in resolved_handles
+    return schema.first_party_on(resolved_handles, *_candidate_author(candidate))
 
 
 def _handle_is_topic(handle: str, topic: str) -> bool:
@@ -622,7 +648,7 @@ def _is_repo_snapshot_candidate(candidate: schema.Candidate) -> bool:
 def _first_party_floor_eligible(
     candidate: schema.Candidate,
     *,
-    resolved_handles: set[str],
+    resolved_handles: schema.FirstPartyHandles,
     primary_entity: str = "",
     subject_handles: set[str] | None = None,
 ) -> bool:
@@ -643,7 +669,7 @@ def _first_party_floor_eligible(
         return False
     if _is_repo_snapshot_candidate(candidate):
         return False
-    if subject_handles and _candidate_author_handle(candidate) in subject_handles:
+    if subject_handles and _is_x_candidate(candidate) and _candidate_author_handle(candidate) in subject_handles:
         return True
     return (
         _is_entity_positively_grounded(candidate, primary_entity)
@@ -709,19 +735,21 @@ def _candidate_mentioned_handles(candidate: schema.Candidate) -> set[str]:
     return handles
 
 
-def _interaction_targets(candidate: schema.Candidate, resolved_handles: set[str]) -> set[str]:
+def _interaction_targets(candidate: schema.Candidate, resolved_handles: schema.FirstPartyHandles) -> set[str]:
     """Accounts a first-party post is directed at, excluding the subject's own
     handles. Empty unless the candidate is first-party AND addresses someone
     other than the subject."""
     if not _is_first_party(candidate, resolved_handles):
         return set()
-    return _candidate_mentioned_handles(candidate) - resolved_handles
+    source, _ = _candidate_author(candidate)
+    return {h for h in _candidate_mentioned_handles(candidate)
+            if not schema.first_party_on(resolved_handles, source, h)}
 
 
 def _apply_interaction_signal(
     candidates: list[schema.Candidate],
     *,
-    resolved_handles: set[str],
+    resolved_handles: schema.FirstPartyHandles,
     primary_entity: str = "",
     topic: str = "",
     primary_handle: str | None = None,
@@ -775,7 +803,7 @@ def _is_own_account_post(candidate: schema.Candidate) -> bool:
 def _apply_first_party_floor(
     candidates: list[schema.Candidate],
     *,
-    resolved_handles: set[str],
+    resolved_handles: schema.FirstPartyHandles,
     primary_entity: str = "",
     topic: str = "",
     primary_handle: str | None = None,
@@ -824,7 +852,7 @@ def _apply_engagement_rescue(
     candidates: list[schema.Candidate],
     *,
     primary_entity: str,
-    resolved_handles: set[str],
+    resolved_handles: schema.FirstPartyHandles,
     topic: str = "",
     primary_handle: str | None = None,
 ) -> None:
@@ -924,6 +952,20 @@ def _entity_grounded(haystack: str, primary_entity: str) -> bool:
     return True if verdict is None else verdict
 
 
+# Letters and digits that continue an ASCII word: ASCII and Latin-script
+# letters (excluding × U+00D7 and ÷ U+00F7). CJK and other scripts written
+# without spaces are a boundary, so "Stripe支付" still names Stripe while
+# "striped" does not.
+_LATIN_WORD_CHAR = r"0-9a-z_\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u1e00-\u1eff"
+
+
+def _contains_ascii_word(haystack: str, word: str) -> bool:
+    """True when ``word`` occurs in ``haystack`` as a whole Latin-script word."""
+    return re.search(
+        rf"(?<![{_LATIN_WORD_CHAR}]){re.escape(word)}(?![{_LATIN_WORD_CHAR}])", haystack,
+    ) is not None
+
+
 def _entity_grounding_verdict(haystack: str, primary_entity: str) -> bool | None:
     """_entity_grounded's test, with None where no safe anchor exists.
 
@@ -937,6 +979,8 @@ def _entity_grounding_verdict(haystack: str, primary_entity: str) -> bool | None
         return None
     head = tokens[0]
     if len(head) > 3 and head not in relevance.LOW_SIGNAL_QUERY_TOKENS:
+        if head.isascii():
+            return _contains_ascii_word(haystack, head)
         return head in haystack
 
     if len(tokens) < _GENERIC_GROUNDING_MIN_TOKENS:
@@ -1070,7 +1114,7 @@ def _fallback_tuple(
     candidate: schema.Candidate,
     *,
     primary_entity: str = "",
-    resolved_handles: set[str] | None = None,
+    resolved_handles: schema.FirstPartyHandles | None = None,
     subject_handles: set[str] | None = None,
 ) -> tuple[float, str]:
     score = (

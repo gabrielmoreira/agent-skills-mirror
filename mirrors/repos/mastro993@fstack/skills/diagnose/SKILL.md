@@ -11,7 +11,7 @@ Find the **cause** of a bug, failing check, crash, slowdown, or leak: the first 
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Resolve the `deep` role as [roles.md](../chef/roles.md) says: a wrong cause spreads to every fix built on it. When it resolves to a model other than yours or an effort above yours, hand this skill or a narrowing step to a subagent on that model; otherwise run it in this session.
+This skill is [DEEP](../chef/roles.md) work: a wrong cause spreads to every fix built on it. When the DEEP role resolves to a model other than yours or an effort above yours, hand this skill or a narrowing step to a DEEP agent; otherwise run it in this session.
 
 ## Read-only
 
@@ -35,7 +35,7 @@ Capture a CPU profile, heap snapshot, or trace from the process, reduce it to th
 
 ## Existing capture
 
-When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only subagent, started as the `scout` role in [roles.md](../chef/roles.md), that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
+When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only [MECHANICAL](../chef/roles.md) agent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
 
 ## Reply
 

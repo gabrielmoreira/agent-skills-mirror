@@ -663,7 +663,7 @@ case_receipt_bad_since() {
     local since rc out="$ROOT/receipt.out" err="$ROOT/receipt.err"
     local expected="review-receipt: --since needs YYYY-MM-DD, today or all"
     local ledger="$ROOT/ledger-receipt.jsonl"
-    for since in yesterday 7d 12/01/2026; do
+    for since in yesterday 7d 12/01/2026 2026-13-45 2026-02-30; do
         rc=0
         STATS_FILE="$ledger" bash "$RECEIPT" --since "$since" >"$out" 2>"$err" || rc=$?
         [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
@@ -673,7 +673,7 @@ case_receipt_bad_since() {
     STATS_FILE="$ROOT/missing.jsonl" bash "$RECEIPT" --since yesterday >"$out" 2>"$err" || rc=$?
     [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
     cmp -s "$err" - <<<"$expected" || return 1
-    for since in all today 2026-12-01; do
+    for since in all today 2026-12-01 2024-02-29; do
         STATS_FILE="$ledger" bash "$RECEIPT" --since "$since" >/dev/null || return 1
     done
 }
@@ -864,6 +864,25 @@ case_findings_record_bad_date() {
     grep -Fq '"first_seen": "2026-12-01"' "$ROOT/dated.jsonl" && [[ "$failed" -eq 0 ]]
 }
 check "record rejects invalid or missing dates without changing findings and stores a valid date" case_findings_record_bad_date
+
+case_findings_record_refused_creates_nothing() {
+    local refused="$ROOT/findings-refused" rep="$ROOT/record-clean.md" rc=0
+    local recorded="$ROOT/findings-recorded/findings.jsonl" listed="$ROOT/findings-listed/findings.jsonl"
+    FINDINGS_FILE="$refused/findings.jsonl" bash "$FINDINGS" record --date yesterday >/dev/null 2>&1 || rc=$?
+    [[ "$rc" -eq 2 ]] || return 1
+    if [[ -e "$refused" ]]; then
+        printf 'record --date yesterday created the findings directory\n' >&2
+        return 1
+    fi
+
+    printf 'Findings: none\n' > "$rep" || return 1
+    FINDINGS_FILE="$recorded" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    [[ -f "$recorded" ]] || return 1
+
+    FINDINGS_FILE="$listed" bash "$FINDINGS" list >/dev/null || return 1
+    [[ -f "$listed" ]]
+}
+check "refused record creates nothing; accepted record and list create the findings file" case_findings_record_refused_creates_nothing
 
 case_findings_bad_limit() {
     local store="$ROOT/findings.jsonl" out="$ROOT/limit.out" err="$ROOT/limit.err" limit rc failed=0

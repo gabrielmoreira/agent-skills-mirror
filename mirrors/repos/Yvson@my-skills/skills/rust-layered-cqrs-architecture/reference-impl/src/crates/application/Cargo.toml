@@ -1,0 +1,11 @@
+[package]
+name = "ref-application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ref-domain = { path = "../domain" }
+chrono.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true

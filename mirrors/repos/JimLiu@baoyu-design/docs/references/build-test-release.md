@@ -161,8 +161,10 @@ Check (`.github/workflows/ci.yml`) and Check (Windows) (`.github/workflows/ci-wi
 `node scripts/build-skill.mjs` and `node scripts/build-npm.mjs` to stage the packages locally. This exercises
 TypeScript declaration generation, which the workspace's `noEmit` type check skips. The Windows workflow has
 its own concurrency group so a slow run there never delays Check. A new push replaces its run in progress,
-and a run is stopped after 30 minutes. Its job checks out with LF line endings. Neither
-workflow runs the E2E suites, which need Chrome; run those yourself for the types a change touches. The Cloudflare
+and a run is stopped after 30 minutes. It checks out with LF line endings, then reuses the workspace build
+for the Desktop agent acceptance, downloads, HTTP teardown, menu, navigation, offline, settings, unsaved-tab
+recovery and release tests. These run serially in the same job. The full Desktop suites and packaged-app tests
+still run on release. Run the E2E suites for affected types locally with Chrome. The Cloudflare
 suites also need `cd deploy/cloudflare && npm ci`; without it they skip, and `npm run e2e` lists them after its totals
 with the reason.
 
@@ -189,8 +191,8 @@ The unit tests pass on Windows, and a new test has to as well. What usually brea
   another's child only when it started after it (an old browser or `winlogon.exe` may name a pid a test's daemon has
   now).
 - **The screen (desktop suite).** The app's window is 1280x820. On a smaller screen Windows makes it smaller, and a
-  narrow editor hides parts the tests look at (the Slides rail under 1024 px); the Desktop release's Windows job sets
-  the runner's screen to 1920x1080 (`Set-DisplayResolution`). The desktop suite is not part of Check (Windows).
+  narrow editor hides parts the tests look at (the Slides rail under 1024 px); Check (Windows) and both Windows release
+  jobs set the runner's screen to 1920x1080 (`Set-DisplayResolution`).
 - **The room in Node.** The room's SQLite file system uses POSIX paths, as in workerd. The product room host suite
   loads hosted code with POSIX path handling on every platform. The standalone room suite is skipped on Windows.
 
@@ -281,26 +283,32 @@ CommonJS sandbox preloads and browser JavaScript into `out/`. See the bilingual
 `apps/desktop/DEVELOPMENT.md` / `DEVELOPMENT.zh-CN.md` for the shared bridge and IPC contracts.
 
 Desktop `package.json` and its lockfile now share the runtime version. The separate `desktop-v<version>` tag triggers
-`.github/workflows/desktop-release.yml`: a macOS job on native arm64 `macos-15`, with a `macos-release` Environment
-restricted to `main` and desktop tags, and a Windows job on `windows-latest` that needs no secrets. Manual modes are
+`.github/workflows/desktop-release.yml`. Its Linux `plan` job validates the selected commit, ancestry, versions and
+changelog once and pins the commit for every checkout. For a package or publication, five native jobs can run at
+once. Three run development tests without signing credentials (macOS desktop, macOS launcher, Windows desktop).
+Two typecheck Desktop, build packages and test the packaged apps. Only the arm64 `macos-15` packaging job uses
+the `macos-release` Environment restricted to `main` and desktop tags. Windows uses `windows-latest` without secrets. Manual modes are
 `validate` (default, private-key signing probe and Apple access), `package` (signed/notarized macOS candidate and the
 Windows candidate only), and `publish` (existing tag required, checked against package/lock/runtime and
 `origin/main`). Only the credential step receives Apple secrets; it uses an ephemeral keychain cleaned with `always()`.
 For the manual 0.27.0 publish from main, Windows runs the full development checks with two corrected test files
 from `e49bfe2e8f`. For the manual 0.28.0 publish from main, macOS runs the full development checks with the pinned
-startup timeout fix in `apps/desktop/test/dev-runner.test.ts`. Both restore the tag files before packaging and testing
-the packaged app.
+startup timeout fix in `apps/desktop/test/dev-runner.test.ts`. Both fixes apply only in the respective test checkout.
 For the manual 0.31.1 publish from main, both jobs use `55c7f809` only for Desktop typechecking. Its parent must
 be the tag commit and its only change must be in `apps/desktop/src/library.ts`. Both restore the original file before
-running `npm test` and packaging.
-Each build runs desktop `check` and `test:packaged` on its own system. The Windows job first sets the runner's screen
-to 1920x1080, since the app's 1280x820 window does not fit its 1024x768 one. The Windows job runs `package:release`
+packaging. Development tests run on the original tag.
+
+Each system runs all parts of desktop `check` and `test:packaged`. Keep the launcher test separate on macOS because
+it changes source fixtures and rebuilds the runtime twice. Each machine runs Electron tests serially. Both Windows
+jobs set the screen to 1920x1080 so the app's 1280x820 window fits. The Windows build runs `package:release`
 there (`scripts/windows-distribution.ts`): the packaged x64 folder as a portable ZIP (Windows' own `tar.exe`) and a
 Squirrel.Windows installer (`electron-winstaller`), unsigned, with checksums and `release-win32-x64.json`. The
-publisher receives only the public files (macOS: ZIP, DMG, two checksums, release report, update feed; Windows:
+workflow stores the already compressed candidates with artifact compression level zero. The publisher waits for
+all three test jobs and both package jobs. It receives only the public files (macOS: ZIP, DMG, two checksums, release report, update feed; Windows:
 installer, ZIP, two checksums, report), validates the feed against the signed ZIP and the Windows report against the
-tag's commit, verifies hashes before and after upload and anonymous public download, refuses changed existing assets,
-and leaves GitHub Latest and npm releases alone. Both candidates are in the draft before it is made public, since a
+tag's commit and leaves GitHub Latest and npm releases alone. It compares existing files before uploading missing
+ones in a batch, downloads the full set for verification, then checks up to four anonymous downloads at a time.
+Each check reads fresh files and compares the SHA-256 of every asset. Both candidates are in the draft before it is made public, since a
 published release takes no new asset. Retry only the failed publisher to reuse its original candidates. Details and
 secret names: `apps/desktop/RELEASING.md` / `RELEASING.zh-CN.md`.
 

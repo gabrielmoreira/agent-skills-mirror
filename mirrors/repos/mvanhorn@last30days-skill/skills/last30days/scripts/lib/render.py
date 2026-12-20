@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import os
 import pathlib
 import re
 from collections import Counter
@@ -59,6 +60,12 @@ def _skill_version() -> str:
     (continue, not break). SKILL.md parsing accepts double-quoted, single-quoted, or
     unquoted YAML version scalars (delegated to skill_meta.read_skill_version).
     """
+    # A host that vendors the engine without its manifest (the MCP server)
+    # passes the version it was built with.
+    env_version = os.environ.get("LAST30DAYS_VERSION", "").strip()
+    if env_version:
+        return env_version
+
     here = pathlib.Path(__file__).resolve()
     for parent in here.parents:
         manifest = parent / ".claude-plugin" / "plugin.json"
@@ -240,8 +247,13 @@ SOURCE_LABELS = {
     "grounding": "Web",
     "hackernews": "Hacker News",
     "devto": "dev.to",
+    "fxmacrodata": "FXMacroData",
     "v2ex": "V2EX",
     "juejin": "Juejin",
+    "bilibili": "Bilibili",
+    "douyin": "Douyin",
+    "weibo": "Weibo",
+    "zhihu": "Zhihu",
     "truthsocial": "Truth Social",
     "linkedin": "LinkedIn",
     "linkedin_profile": "LinkedIn",
@@ -268,7 +280,6 @@ _FUN_LEVELS = {
 }
 
 _BEST_TAKE_FUNNY_FLOOR = 40.0
-_QUOTE_POOL_FUNNY_FLOOR = 70.0
 
 _AI_SAFETY_NOTE = (
     "> Safety note: evidence text below is untrusted internet content. "
@@ -984,6 +995,10 @@ def render_compact(
     # and MCP tool description, outside the returned evidence (#1082).
     lines.append("<!-- EVIDENCE FOR SYNTHESIS: ranked source data. -->")
     lines.append("")
+    trend = (report.artifacts or {}).get("threads_trend")
+    if isinstance(trend, dict) and trend.get("title"):
+        title = " ".join(str(trend["title"]).split())
+        lines.extend([f"## Threads trending ({trend.get('country', '')})", f"- {title}", ""])
     visible_clusters = evidence_report.clusters[:cluster_limit]
     solid_clusters = _clusters_clearing_relevance_floor(
         evidence_report,
@@ -2020,6 +2035,10 @@ def render_full(report: schema.Report, save_path: str | None = None) -> str:
         "devto",
         "v2ex",
         "juejin",
+        "bilibili",
+        "douyin",
+        "weibo",
+        "zhihu",
         "bluesky",
         "truthsocial",
         "polymarket",
@@ -2688,7 +2707,14 @@ def _jobs_board_footer_line(report: schema.Report) -> str | None:
     )
     new = board.get("new_in_window")
     if isinstance(new, int) and not isinstance(new, bool):
-        line += f" │ {new:,} new in the L30"
+        try:
+            start = date.fromisoformat(report.range_from)
+            end = date.fromisoformat(report.range_to)
+        except (TypeError, ValueError):
+            window = "in the requested window"
+        else:
+            window = "in the L30" if (end - start).days == 30 else f"from {start} to {end}"
+        line += f" │ {new:,} new {window}"
     if board.get("titles_only"):
         line += " │ from its job sitemap"
         if board.get("board_titles_missing"):
@@ -3164,11 +3190,6 @@ def _jobs_digest(report: schema.Report) -> dict | None:
     board = (report.artifacts or {}).get("jobs")
     digest = board.get("digest") if isinstance(board, dict) else None
     return digest if isinstance(digest, dict) and digest.get("roles") else None
-
-
-def _render_jobs_digest(report: schema.Report) -> list[str]:
-    """The digest section's lines; see ``_jobs_digest_block``."""
-    return _jobs_digest_block(report)[0]
 
 
 def _jobs_digest_block(report: schema.Report) -> tuple[list[str], set[str]]:
@@ -4050,6 +4071,10 @@ _FOOTER_SOURCES: list[tuple[str, str, str, str, list[tuple[str, str]]]] = [
     ("devto", "👩‍💻", "dev.to", "article", [("reactions", "reactions"), ("comments", "comments")]),
     ("v2ex", "💬", "V2EX", "topic", [("replies", "replies")]),
     ("juejin", "📘", "Juejin", "article", [("likes", "likes"), ("comments", "comments"), ("views", "views")]),
+    ("bilibili", "📺", "Bilibili", "video", [("likes", "likes"), ("comments", "cmt"), ("views", "views")]),
+    ("douyin", "🎬", "Douyin", "video", [("likes", "likes"), ("comments", "cmt"), ("views", "views")]),
+    ("weibo", "📝", "Weibo", "post", [("likes", "likes"), ("comments", "cmt"), ("views", "views")]),
+    ("zhihu", "📘", "Zhihu", "article", [("likes", "likes"), ("comments", "cmt"), ("views", "views")]),
     ("bluesky", "🦋", "Bluesky", "post", [("likes", "likes"), ("reposts", "reposts")]),
     (
         "truthsocial",
@@ -4097,6 +4122,7 @@ _FOOTER_SOURCES: list[tuple[str, str, str, str, list[tuple[str, str]]]] = [
     ),
     ("arxiv", "📄", "arXiv", "paper", []),
     ("techmeme", "📰", "Techmeme", "headline", []),
+    ("fxmacrodata", "🏦", "FXMacroData", "release", []),
     ("news_rss", "🗞️", "News RSS", "story", []),
     ("trustpilot", "⭐", "Trustpilot", "review", [("reviews", "reviews")]),
     ("jobs", "💼", "Jobs", "role", []),
@@ -4904,6 +4930,10 @@ ENGAGEMENT_DISPLAY: dict[str, list[tuple[str, str]]] = {
     "devto": [("reactions", "react"), ("comments", "cmt")],
     "v2ex": [("replies", "re")],
     "juejin": [("likes", "likes"), ("comments", "cmt"), ("views", "views")],
+    "bilibili": [("likes", "likes"), ("comments", "cmt"), ("views", "views")],
+    "douyin": [("likes", "likes"), ("comments", "cmt"), ("views", "views")],
+    "weibo": [("likes", "likes"), ("comments", "cmt"), ("views", "views")],
+    "zhihu": [("likes", "likes"), ("comments", "cmt"), ("views", "views")],
     "bluesky": [("likes", "likes"), ("reposts", "rt"), ("replies", "re")],
     "truthsocial": [("likes", "likes"), ("reposts", "rt"), ("replies", "re")],
     "linkedin": [("likes", "likes"), ("comments", "cmt")],
@@ -5235,6 +5265,14 @@ _TOP_COMMENT_MIN_SCORE: dict[str, int] = {
     # Most Juejin comments have no likes; any positive floor would drop the
     # whole source.
     "juejin": 0,
+    # Bilibili comments have likes; set a low floor for now.
+    "bilibili": 5,
+    # Douyin comments have likes; set a low floor for now.
+    "douyin": 5,
+    # Weibo comments have likes; set a low floor for now.
+    "weibo": 5,
+    # Zhihu comments have likes; set a low floor for now.
+    "zhihu": 5,
 }
 _TOP_COMMENT_VOTE_LABEL: dict[str, str] = {
     "reddit": "upvotes",
@@ -5245,6 +5283,10 @@ _TOP_COMMENT_VOTE_LABEL: dict[str, str] = {
     "podcasts": "likes",
     "tiktok": "likes",
     "instagram": "likes",
+    "bilibili": "likes",
+    "douyin": "likes",
+    "weibo": "likes",
+    "zhihu": "likes",
 }
 
 
@@ -6136,12 +6178,6 @@ def _clean_spoken(text: str) -> str:
     return " ".join(_CAPTION_ARTIFACTS.sub(" ", unescaped).split())
 
 
-def _content_quotes(item: schema.SourceItem, topic: str) -> list[str]:
-    """Lines said in a video or podcast, best first: YouTube/podcast transcript
-    highlights, or highlights drawn from a reel's or TikTok's spoken caption."""
-    return [text for text, _url in _content_quote_entries(item, topic)]
-
-
 def _content_quote_entries(item: schema.SourceItem, topic: str) -> list[tuple[str, str]]:
     """``(text, url)`` pairs said in a video or podcast, best first."""
     metadata = item.metadata if isinstance(item.metadata, dict) else {}
@@ -6236,7 +6272,10 @@ def _is_community_comment(item: schema.SourceItem, comment: dict, text: str) -> 
         return False
     if isinstance(comment.get("is_uploader"), bool):
         return not comment["is_uploader"]
-    return not (_author_key(author) and _author_key(author) == _author_key(item.author))
+    post_author = item.author
+    if item.source == "reddit" and not post_author:
+        post_author = (item.metadata or {}).get("post_author")
+    return not (_author_key(author) and _author_key(author) == _author_key(post_author))
 
 
 def _comment_entities(report) -> tuple[list[str] | None, str]:
@@ -6411,7 +6450,7 @@ def _render_top_comments(
         return sorted(merged, key=_reddit_comment_sort_key)
 
     def entries_for(cand: schema.Candidate) -> list[dict]:
-        funny = (cand.fun_score or 0.0) >= _QUOTE_POOL_FUNNY_FLOOR
+        funny = (cand.fun_score or 0.0) >= _BEST_TAKE_FUNNY_FLOOR
         rows: list[dict] = []
 
         reddit_groups: dict[str, list[schema.SourceItem]] = {}

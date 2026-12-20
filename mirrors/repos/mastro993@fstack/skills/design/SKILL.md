@@ -2,7 +2,7 @@
 name: design
 description: Decide how a change will be built, from an approved spec or a technical question, before any code is written.
 disable-model-invocation: true
-compatibility: Follows the how, domain-driven-design, spec-review, and measure skills from the same plugin, and offers the create-issues and implement skills for the build.
+compatibility: Follows the how, domain-driven-design, spec-review, measure, and round-table skills from the same plugin, and offers the create-issues and implement skills for the build.
 ---
 
 # Design
@@ -11,7 +11,7 @@ Turn an approved spec or a technical design question into a **decision**: the **
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-Resolve the `create` role as [roles.md](../chef/roles.md) says, stepped up for a design that can't be undone, such as a stored data format, a public API, or a migration: every slice of the build inherits the shape. When it resolves to a model other than yours or an effort above yours, hand this skill to a subagent on that model; otherwise run it in this session.
+This skill is [DEEP](../chef/roles.md) work: every slice of the build inherits the shape. When the DEEP role resolves to a model other than yours or an effort above yours, hand this skill to a DEEP agent; otherwise run it in this session.
 
 ## Steps
 
@@ -19,7 +19,7 @@ Resolve the `create` role as [roles.md](../chef/roles.md) says, stepped up for a
 
 2. **Data shape.** Before any logic, name the core types, the stored shape, and the one **owner** of each piece of state, putting the rules in a structure (a state machine, a typed model, a lookup table) over conditionals spread across files, as `../chef/references/data-shape-first.md` describes. Done when every piece of state the change reads or writes has a type, a place it is stored, and an owner.
 
-3. **Sketch and pick.** When a **precedent** in the code settles the question, or only one shape survives the constraints, that shape is the decision: cite what settles it at `file:line` and go to step 5, with no prototypes and no ADR. Otherwise sketch two or three shapes that differ in types, signatures, or module boundaries (a shape that differs only in names is the same shape), and compare each against every constraint. When the comparison turns on how the shapes behave when run, prototype first, as below. Pick the shape where each piece of state has one owner and each task has one way to do it, judged by `../chef/references/end-state.md` and `../chef/references/subtract-before-you-add.md`. Done when a table sets every shape against every constraint and the pick says why it won and why not each other shape.
+3. **Sketch and pick.** When a **precedent** in the code settles the question, or only one shape survives the constraints, that shape is the decision: cite what settles it at `file:line` and go to step 5, with no prototypes and no ADR. When the design can't be undone, such as a stored data format, a public API, or a migration, sketch and pick through `../round-table/SKILL.md`: the question, the trace, the constraints, the data shape, and the pick rule below are its brief, each seat sketches a shape, and its result and note give the pick and the table. Otherwise sketch two or three shapes that differ in types, signatures, or module boundaries (a shape that differs only in names is the same shape), and compare each against every constraint. When the comparison turns on how the shapes behave when run, prototype first, as below. Pick the shape by the **pick rule**: each piece of state has one owner and each task has one way to do it, judged by `../chef/references/end-state.md` and `../chef/references/subtract-before-you-add.md`. Done when a table sets every shape against every constraint and the pick says why it won and why not each other shape.
 
 4. **Boundaries.** When the pick adds a module, service, or context, draws or moves a boundary, or changes an aggregate (records that one rule must change together), follow the architecture part of `../domain-driven-design/SKILL.md` as its "Inside another workflow" section says, with this trace as its grounding; it writes the context map and its ADRs. Done when every module, context, or boundary the pick adds or touches has domain-driven-design's answer, or the pick touches none.
 

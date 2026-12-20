@@ -68,11 +68,12 @@ keep their previous behavior; an approved repair uses a separate project and doe
   separate` instead need the user's yes to their own price (`--agreed`). The
   `chargedCredits` each command prints is a quick check, not the count. Exit code 3 with `confirm` blocks the named
   operation without charging it; other items of a batch may already have been submitted or paid, so reconcile them.
-  Ask again only when its work/account/price is outside the agreement; otherwise continue within the remaining
-  allocation. Keep an Agent-side record of the authorization,
-  reservations and any covered repairs as [onboarding.md](onboarding.md#commission-budget-and-reuse) describes. `INSUFFICIENT_CREDITS`:
-  the balance is short; `popost account` shows it and where to add credits. Tell the user once that the video's
-  charges show as one line, "Task: <the title step 0 gave it>", with its items, on their popost.ai account page.
+  Ask again only when its work/account/price is outside the agreement. Continue when the price fits both the account
+  balance and the remaining allocation. Keep an Agent-side record of the authorization,
+  reservations and any covered repairs as [onboarding.md](onboarding.md#commission-budget-and-reuse) describes.
+  When a quote for new clips exceeds the account balance or submission returns `INSUFFICIENT_CREDITS`, follow
+  the [Skill's video balance rule](../SKILL.md#insufficient-balance-for-new-video-clips). Tell the user once that
+  the video's charges show as one line, "Task: <the title step 0 gave it>", with its items, on their popost.ai account page.
 - Model: clips on popost.ai are made with the platform's default model (`"default"` in `popost video generate
   --models`) unless the user names another. Leave `POPOST_VIDEO_MODEL` unset and choose no model by your own
   judgment (native speech, price, length or reference limits); name the model in the cost overview. When the default

@@ -35,4 +35,4 @@ If you're using Claude Code, paste this into your CLAUDE.md and your usage will 
 
 ## Source
 
-From [Copybook](https://copybook.page/t/keep-a-state-md-and-start-new-sessions-to-cut-usage): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124246472883601720) on 21 Nov 2026, 703 saves as of 28 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/keep-a-state-md-and-start-new-sessions-to-cut-usage): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124246472883601720) on 21 Nov 2026, 695 saves as of 19 Dec 2026. For Claude Code.

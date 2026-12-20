@@ -40,7 +40,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.31.3' },
+  runtime: { dir: runtimeDir, version: '0.32.1' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -101,7 +101,7 @@ app.on('before-quit', (event) => {
 });
 ```
 
-收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，除非 `daemon.lock` 里写的进程号现在属于另一个正在运行的进程：这时那个 daemon 会拒绝启动，直到锁文件被删除。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
+收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，`daemon.lock` 里写的进程号现在属于另一个程序时也一样：只有那个进程在 `daemon.json` 写的端口上监听，或者还没写出自己的 `daemon.json`、正在启动的一分钟之内，锁才算被占着。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
 
 **类型服务器。** daemon 以子进程方式、用它自己的可执行文件启动内置类型的服务器。daemon 运行在 Electron 进程里时，这个可执行文件是 Electron helper 或你的应用，不能当作 Node 启动，所以 daemon 改为在自己进程的 worker thread 里运行它们。它根据自己是怎样运行的来决定，不启动任何东西：
 
@@ -127,14 +127,14 @@ thread 模式的限制：
 
 | 策略 | daemon 的做法 |
 | --- | --- |
-| `prompt`（默认） | 每天最多检查一次注册表，并通知已订阅的适配器（`runtime/update` 事件）；在有人同意之前什么都不下载 |
-| `auto` | 还会在后台下载 |
+| `prompt`（默认） | 首次打开首页时检查一次，并在后台每天最多检查一次注册表，同时通知已订阅的适配器（`runtime/update` 事件）；在有人同意之前什么都不下载 |
+| `auto` | 还会在后台下载（检查发现新版本或切换到 `auto` 时立即开始） |
 | `bundled` | 从不检查；只用这台电脑上已有的运行时 |
 
 生效的策略按以下顺序，第一个匹配的为准：
 
 1. **机器。** `OPEN_ARTIFACTS_RUNTIME_UPDATE=off`，或一个内容为 `{"runtimeUpdate": "off"}` 的机器策略文件（`$OPEN_ARTIFACTS_MACHINE_POLICY`，否则 `/Library/Application Support/Open Artifacts/policy.json`、`/etc/open-artifacts/policy.json`、`%ProgramData%\Open Artifacts\policy.json`；这个文件不存在时，读 0.23 之前放在 `Open Artifact` 或 `/etc/open-artifact/` 下的那个），会关闭检查和更新。
-2. **人。** `settings.json` 的 `runtime.update`，用 `open-artifacts runtime policy auto|prompt|bundled` 设置（`default` 删除它）。
+2. **人。** `settings.json` 的 `runtime.update`，可在首页版本号弹窗 / **设置 → 关于**里切换，或用 `open-artifacts runtime policy auto|prompt|bundled` 设置（`default` 删除它）。
 3. **适配器。** 已登记运行时里最保守的 `update`；说 `bundled` 的适配器弃权，除非所有适配器都说 `bundled`。
 4. `prompt`。
 
@@ -159,7 +159,7 @@ const status = await oa.runtime.status();
 - 检查时不发送凭据、cookie，也不发送任何关于人或其作品的信息。它选择最新的、非预发布、未弃用、在锁定范围内、能在这个 Node 上运行、并且兼容最近见过的每个适配器的 Harness API 的版本。
 - 压缩包的 sha512 必须与注册表的 `dist.integrity` 一致，否则拒绝。注册表的来源证明（provenance attestation）会被记录并由 `runtime status` 显示，**但不做校验**。
 - 压缩包最大 256 MiB，解压后最大 1 GiB。保留三份共享运行时。
-- daemon 在空闲时（没有打开的页面，没有正在运行的工具调用或长操作）切换到新运行时，或在下次启动时切换。更新记录写到 `<home>/logs/daemon.log`。
+- daemon 在空闲时（没有打开的页面，没有正在运行的工具调用或长操作）、人点击**立即重启切换**（`POST /api/open-artifacts.runtime.restart`，仅限本人触发），或在下次启动时切换到新运行时。更新记录写到 `<home>/logs/daemon.log`。
 
 ## 会下载运行时的启动器
 

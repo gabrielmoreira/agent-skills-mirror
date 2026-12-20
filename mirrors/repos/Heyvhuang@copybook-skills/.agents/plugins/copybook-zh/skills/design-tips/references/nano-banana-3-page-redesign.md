@@ -30,4 +30,4 @@ Give Claude Code a Gemini API key on the paid tier and it can call it. If you're
 
 ## Source
 
-From [Copybook](https://copybook.page/t/redesign-a-page-with-nano-banana-3-in-claude-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2130377748552003651) on 8 Dec 2026, 2.6K saves as of 9 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/redesign-a-page-with-nano-banana-3-in-claude-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2130377748552003651) on 8 Dec 2026, 2.6K saves as of 15 Dec 2026. For Claude Code.

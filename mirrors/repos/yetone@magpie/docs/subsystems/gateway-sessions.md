@@ -28,6 +28,8 @@ asked for two minutes or the app's page has gone away (`letGoStats`,
 kept for the life of the process, and the start's warm-up builds it, so an
 idle app held it too: ~90 MB of a 140 MB idle heap over 250k calls in 17k
 gateway sessions (`TestForgetGatewaySessionsLetsGo`, `TestIdleStatsLetGo`).
+The warm-up builds it only while the Sessions or Usage built-in is on, the
+pages that show it (`warmSteps`, `pageShown`, `TestWarmUpOnlyForPagesShown`).
 
 WorkBuddy and CodeBuddy Code name their conversation in `X-Conversation-ID`.
 The gateway reads it as a native session header, after the existing native
@@ -347,7 +349,12 @@ their shared days and the agents' session-file rows too, and a later clear
 of the same model or of everything takes an earlier one's place. Usage ›
 Sessions is not cleared. Verification: `TestClearedUsageLeavesThePages`,
 `TestClearUsageKeepsOneMarkAModel`, `TestUsageClearRoute`,
-`usage-clear.test.cjs`.
+`usage-clear.test.cjs`. `Filter.keepsRow` (`clearSet.hides`) also leaves
+out this computer's row of a call a synced computer passed on here, which
+that computer's shared day counts; the Overview (`clears`) does not, and
+`clearedKey` carries those computers' names, host names, ids, and first
+kept calls (see [usage sharing](sync-backup.md),
+`TestUsagePassedOnCountedOnce`).
 
 A router model's calls are counted in the Models list by the model the
 router picked (shisheng00 on X: Fireworks Nexus's `auto` was one row
@@ -793,7 +800,7 @@ in the usage plugin's `page.js`: Count / Don't count, the same posts).
 An agent turned off in Settings before `kept` existed has no entry and
 is asked once (`TestSessionReadsUncheckedAgentAskedAgain`,
 `TestSessionReadsTurnedOffNotAskedAgain`).
-Settings › Privacy, *Agents' session history* (`renderSessionReads` in
+Settings › Privacy & Security, *Agents' session history* (`renderSessionReads` in
 the sessions plugin's `settings.js`), has *Agents found later* (`all`, sent with each listed agent
 at the value its row shows) and a row per agent.
 `magpie sessions read [on|off all|<agent>…]` shows and changes the same
@@ -833,7 +840,7 @@ answer turns it resets the sessions' caches and the stats
 (`forgetOwnSessions`), as `POST /api/settings/gateway-mode` does at once.
 `/api/sessions/reads` says `gateway: true` then: the Sessions page asks
 nothing, its empty state says the sessions shown are those of other
-computers' agents that use this gateway, and Settings › Privacy leaves
+computers' agents that use this gateway, and Settings › Privacy & Security leaves
 *Agents' session history* out. A session is listed only when its
 requests name one in a header (`sessionOf`: `X-Magpie-Session`, or the
 agent's own, `sessionHeaders`), under the agent its User-Agent names
@@ -2414,6 +2421,68 @@ however old, so a client's history can be backfilled.
 `TestUsageIngest*` and `TestIngestReported*` cover these, including
 concurrent posts beside the gateway's own writes, and a backfill of a full
 5000-record batch landing on the right 7d/30d/all days.
+
+### Calls CC Switch recorded
+
+A user who comes from CC Switch keeps its usage history on the Usage page
+(huige545 on X). [`ccswitch.go`](../../internal/usage/ccswitch.go) reads
+CC Switch's database, `~/.cc-switch/cc-switch.db` on every system
+(`provider.CCSwitchDB`), read-only (`sqlitedb.OpenReadOnly`), two minutes
+after the gateway starts and every 30 minutes (`KeepCCSwitchRead`). With
+no database nothing is read or written. It reads two tables, by the
+columns each has (an older CC Switch's have fewer):
+
+- `proxy_request_logs`: a call, per `request_id`, from CC Switch 3.9 on.
+  A call is read once it is an hour old, from where the last reading
+  ended less 6 hours (`cc-switch-usage.json` beside `usage.jsonl`), and
+  written as a reported call with rid `cc-switch:<request_id>`. Only
+  answered calls with tokens are read. Input is made fresh as CC Switch's
+  `fresh_input_sql` makes it (Codex, Gemini, Grok Build and Antigravity
+  count the cache in it).
+- `usage_daily_rollups`: from 3.12, a day's calls per app, provider and
+  model, summed once they are 30 days old. A day is written as its
+  `success_count` calls at its local noon, its tokens and cost split
+  across them; rid `cc-switch-day:<computer>:<key hash>:<n>`. A day that
+  grows later writes only what it grew by. A call of a day already summed
+  is left to the day.
+
+A call is counted once:
+
+- a rid in the log already is never written again, after a restart or
+  with `cc-switch-usage.json` lost;
+- CC Switch's session-file row of a call its proxy logged too is left
+  out, as its own `effective_usage_log_filter` leaves it out (Claude
+  Desktop's proxy rows with Claude Code's, ±600s);
+- a call magpie counts already is left out: a gateway call of this
+  computer's log, a call from an agent's session file magpie reads, or a
+  call of another computer's shared days, within ±10 minutes with the
+  same prompt (cache included) and output, then the same prompt alone,
+  each of magpie's taken once (`ccsUncounted`). Models aren't compared: CC
+  Switch may record the model it mapped to;
+- a summed day is written only while magpie counts no call of that
+  agent on that local day, CC Switch's one-by-one calls included.
+- a session file magpie reads only later (Sessions turned on after the
+  import) would list the call a second time, since a gateway record and a
+  session call pair by request id only and CC Switch's ids are its own.
+  Each reading, and every 5 minutes between (`HoldCCSwitchTwins`), looks
+  through the session calls from the first CC Switch call on and holds
+  back each one that matches a CC Switch call (the same match as above)
+  or falls on a summed day of its agent. The held calls are kept in
+  `cc-switch-usage.json` (`held`) and hidden where cleared calls are
+  (`clearSet.hides`: the requests, ledger, heatmap and merged Overview),
+  and left out of the days shared with other computers (`OwnDays`).
+  Turning the Sessions off again lets them go. Which copy stays depends
+  on the order: at import the session call's, read later CC Switch's.
+
+The calls are the agent the app is (`claude` Claude Code, `grokbuild`
+`grok`, `mcode` `minimax-code`, else the app's id), provider
+`cc-switch-usage` (named "CC Switch", `provider.KnownFace`), account the CC
+Switch provider's name (never its settings, which hold its keys), at CC
+Switch's cost when it had one, else magpie's prices. CC Switch's own sync
+leaves its usage tables out, so each computer writes its own, and the
+other computers count them through usage sync. Not read: a database CC
+Switch was told to keep elsewhere (its `app_config_dir_override`), and
+failed calls. `TestCCSwitch*`.
 
 ### Calls to magpie's own MCP tools
 

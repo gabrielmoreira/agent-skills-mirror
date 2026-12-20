@@ -129,6 +129,9 @@ Run `rust-anything app record <repo> -- <command that runs the original>`. It ru
 app's documented examples, `--inputs` and traps twice. Use `--no-traps` to skip the traps
 and `--normalize` for named noise. `--fresh <path>` copies a snapshot into a clean working
 directory before every CLI case or each HTTP server start. `--no-fresh` clears this setting.
+If it warns that an error names a path in the repository, record again with the `--fresh` values
+it prints: otherwise the port is compared with the original's crashes. If it only lists documented
+examples that failed, check whether they should fail. Files a server writes are compared only through `--db-dump`.
 Use `--sandbox` to isolate the original. On Linux, `--sandbox` cannot run with `--http` or
 `--effects` because the server and effect sinks need loopback.
 

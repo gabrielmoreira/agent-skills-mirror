@@ -14,19 +14,47 @@ The OpenAI domain verification response and the reviewed demo are intentionally 
 
 The product endpoints `/mcp` and `/mcp/full` support [MCP 2026-07-28 over Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). Send the protocol version and client capabilities in each request's `params._meta` together with the corresponding HTTP headers. The optional `server/discover` call and ordinary tools and resources run without a transport session, snapshot or cleanup alarm. Clients can cache discovery and lists for five minutes per endpoint. Use a private `selectionHandle` for operations that need a shared audit trail.
 
-Clients using `initialize` and `notifications/initialized` keep their existing sessions on all three endpoints. The nine-tool `/mcp/v1` endpoint only supports that handshake. Both transports share the same admission limits. Discovery, initialization and audited selection starts share the start limit.
+Clients using `initialize` and `notifications/initialized` keep their existing sessions on all three endpoints. The nine-tool `/mcp/v1` endpoint only supports that handshake. Both transports share the same admission limits. Session initialization and audited selection starts share a separate limit of five per IP per minute. Like `tools/list`, `server/discover` counts toward the ordinary minute and daily limits and leaves those five slots available.
 
-The build checks the release inventory before sharing one verified content record between `get_skill`, `resources/read` and `read_skill_file` for `SKILL.md`. Only the public demo and exact, unsupported OAuth discovery paths bypass the Worker. Keep all other asset paths behind the Worker so catalog reads obey endpoint policy. The runtime digest covers the built code, the private catalog data module, asset names, demo bytes and Wrangler configuration.
+The build checks the release inventory before sharing one verified content record between `get_skill`, `resources/read` and `read_skill_file` for `SKILL.md`. Only the public demo and exact, unsupported OAuth discovery paths bypass the Worker. Keep all other asset paths behind the Worker so catalog reads obey endpoint policy. The runtime digest covers the built code, both private data modules, asset names, demo bytes and Wrangler configuration.
 
 Wrangler bundles `dist/catalog.bin` as a [data module](https://developers.cloudflare.com/workers/wrangler/bundling/). The first line holds the catalog identity, filter fields and byte lengths. The remaining bytes hold summaries, file inventories and operational cards in release order. The Worker decodes these records on demand without extra asset requests. Each endpoint uses its own set of readable IDs. A stack diff can skip reading the rows only when both digests resolve to the same catalog instance.
 
 Literal terms are grouped in sorted blocks of up to 48 keys. The Worker locates a block by its first key and parses it on first use. Both profiles share those base positions and apply their own Unicode supplements. The caches contain release data only.
 
-The hosted build indexes literal search tokens by catalog position after checking the original bundle fingerprints. Unicode supplements come from the metadata visible on each endpoint. The embedded catalog omits the per-skill token arrays to avoid duplicating the index. The published catalog and local search retain their original format. Topic search divides its postings into up to 2,048 static files within the asset budget. The Worker reads at most four shards at a time. Each shard starts with a format version and stores one JSON-encoded key and one JSON-encoded list per line, separated by a tab. The Worker verifies the full asset digest, then parses only the requested lists. Missing or corrupt shards fail the query. The hosted search uses one byte per catalog position per requested key to track matches and fields.
+The hosted build indexes literal search tokens by catalog position after checking the original bundle fingerprints. Unicode supplements come from the metadata visible on each endpoint. The embedded catalog omits the per-skill token arrays to avoid duplicating the index. The published catalog and local search retain their original format.
 
-### Codex plugin update
+Topic search reads a private `dist/topics.bin` data module. The build groups exact UTF-8 keys into 8,192 pages. Each directory entry stores a four-byte end offset and the page's 32-byte SHA-256 digest. The Worker verifies the directory against the digest bundled in its code, then checks each requested page before binary search, including for absent keys. Missing or corrupt data produces `AAS_TOPIC_INDEX_UNAVAILABLE`. No topic subrequest, remote index or cache of user terms is needed.
+
+Page records use two bytes per posting, or four when any value in a page exceeds 65,535. For each topic the hosted search identifies candidates from the shortest posting list among its keys and the required terms. It keeps the union of those candidates and applies the same matching, access and pagination rules in release order. Wrangler's `keep_names` is disabled to avoid wrapping functions inside the search loop.
+
+Cloudflare's [Worker size limit](https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/) applies to 64 MiB **before compression**, including both modules. The build checks their combined size with the program. Verify the final `Total Upload` in the Wrangler dry run and review first-request CPU, startup time and memory as the catalog grows. The [Free request limit](https://developers.cloudflare.com/workers/platform/limits/) still applies to every Worker invocation.
+
+## Codex plugin update
 
 Codex uses the registered `/mcp` URL. Search indexes every ID in the tagged catalog. Entries outside the content-enabled set return a neutral listing. Use `availableOnly: true` to search the content-enabled set. Search rows include `availability` and the response reports `availableMatches`. Exact tool lookups of discovery-only IDs return `AAS_SKILL_UNAVAILABLE_ON_ENDPOINT`. Resources and stack composition also respect endpoint availability. Generic clients can use `/mcp/full` for the complete ten-tool service or `/mcp/v1` for the complete nine-tool service. A manually configured client using `/mcp` must change its URL to keep the complete catalog.
+
+For a task, the calling agent infers the goal and searches for the work involved. It can compare two to six IDs in its own order. The `operationalCard.scope` field in comparison and lookup responses contains untrusted excerpts from explicit usage and exclusion sections when present. Each excerpt carries its heading and a truncation flag. Missing declarations are null. The build extracts these alongside limitations from the same verified guide. Search never reads or scores these excerpts. The agent checks the full instructions, prerequisites and constraints before recommending a skill.
+
+For a metadata comparison, pass only `ids`. To read several finalists together,
+use `compare_skills` with `includeContent: true`. The hosted product endpoints
+return each verified guide as `untrustedContent.text` in the supplied order.
+The Worker fetches one static asset per readable ID, sequentially, and applies
+the same checks as individual reads. The selection trace records the individual
+lookups. A comparison uses one incoming tool call. For combined records above
+48 KiB the Worker returns all readable cards and their `recordBytes` without
+fetching assets. The agent can choose smaller groups or read a guide individually.
+A missing or unavailable ID preserves the error and returns the readable entries
+in `partialResults`. An integrity failure never returns partial content.
+
+On the first unfiltered topic page with `availableOnly: true`, product endpoints
+can also return a `wordIndex` for individual metadata tokens from the agent's
+query and alternatives. These addresses can fall outside phrase matches.
+They never affect result counts, ordering or pagination. The optional directory
+uses the existing in-memory index, skips requests above 32 distinct tokens,
+and includes only complete groups with at least one ID outside this page.
+The group limit starts at 24 readable IDs and decreases uniformly to fit 3 KiB.
+An omitted group says nothing about whether a skill exists.
 
 Each entry in `reviewed-bundles.json` binds catalog metadata, the main text and the complete file inventory. Before adding or updating a fingerprint, review all of those materials for suitability for teenage users and verify provenance and license notices. A new or changed bundle is excluded until reviewed. The catalog digest in stack manifests identifies the parent release for local validation. The health response separately gives the reviewed subset's digest and count.
 
@@ -34,9 +62,13 @@ The product tools accept existing arguments, add optional selection handles and 
 
 Releases with topic search support `matchMode: "topic"` and `relatedTopics` on each MCP endpoint. Topic search uses the same verified catalog as local MCP. The reviewed endpoint preserves its existing content access policy for discovery-only entries. Keep the search inputs and catalog identity fixed as you follow `nextCursor` to null for comprehensive requests.
 
+See [how to refine a search](../../docs/users/aas-core.md#choose-how-to-refine-the-search) for explicit mode changes, first-page counts and direct cursors. On an empty first page, optional `browseCategories` lists the readable catalog's categories before filters. This lets the agent browse directly without a second directory lookup. The agent decides what to inspect. Search performs no background retries or additional asset reads.
+
 For an audited selection, begin the first search with `startSelection: true`. Pass the returned private `selectionHandle` to subsequent searches, comparisons, composition, inspection and export. Treat it as a bearer credential. The response includes the UTC `expiresAt` timestamp. Transport sessions and audit sessions persist in Durable Object SQLite across eviction for 20 minutes from creation. A fresh transport session can resume an active audit. A selection error reports `AAS_SELECTION_EXPIRED` with `expiresAt` for TTL expiry or `AAS_SELECTION_NOT_FOUND` for an unknown, deleted or cross-endpoint handle. In either case, start a new selection and repeat the actual lookup and review operations.
 
 `get_skill` and `compare_skills` return an `operationalCard` with author-declared prerequisites, provenance and limitations alongside catalog-verified availability and file inventory. Unknown declarations are null. Successful `compose_stack` and `inspect_stack` return `usageGuidance` with the exact catalog digest, GitHub release tag, selected IDs, targets and aggregate declared prerequisites. Use it to validate the manifest and install the pinned skills for the chosen targets.
+
+When comparing guides, `operationalCard.provenance.declaredRisk` is the author’s label. It has no effect on search or selection. The `bundle` fields of the card distinguish the root guide (`guideBytes`) from the entire bundle (`totalBytes`). `hasScripts` and `hasReferences` check the `scripts/` and `references/` directories. `companionMarkdownCount` counts other `.md` files anywhere in the bundle, excluding the root `SKILL.md`. Use `list_skill_files` to see the actual paths.
 
 Application throttles return HTTP 429 with `AAS_RATE_LIMITED`, `scope`, `retryable`, `retryAt`, `action` and `nextStep`. For `minute` and `init-minute`, retry after the next minute begins. For `ip-day`, `global-day` and `storage-day`, wait for the next UTC day. Both use the `Retry-After` delay in seconds. A `session` response directs the client to open a new session immediately and omits `Retry-After`. A temporary storage failure returns HTTP 503 with a retry delay. Do not retry in a tight loop.
 
@@ -164,7 +196,7 @@ at most 186 CU-hours. Measure network transfer separately.
    an explicit transfer of current usage. Do not reset counters mid-day.
 
 The external limiter keeps the per-IP limits of 2,000 admissions per day,
-80 per minute and five starts per minute. It allows up to 90,000 admissions
+80 per minute and five stored session or selection starts per minute. It allows up to 90,000 admissions
 per UTC day. A separate 90,000-unit estimate budgets one unit per legacy
 request and audit operation, plus four per new stored session or
 audit for alarms and cleanup. Prior admissions reserve eight units each on
@@ -172,6 +204,18 @@ the switch day. A request needing no units can continue after that estimate
 is full. Track actual platform counters as well. Rejected traffic, recovery,
 large snapshots, midnight carryover and platform overhead can consume quota
 outside this estimate. The Worker request ceiling is independent of both.
+
+For an existing v2 ledger, deploying the Worker alone leaves the previous
+database limit in place. Compare the installed `admit` function, its owner,
+signature, search path and grants with the previous reviewed version.
+Test the update on synthetic traffic first. As the same owner, apply only
+the `aas_quota_v2.admit` definition from [quota.sql](quota.sql) with
+`CREATE OR REPLACE FUNCTION` in a short transaction with a lock timeout.
+Check the installed definition and grants before committing. Keep the
+tables, current counts, receipts and Worker binding intact. Existing starts
+age out at the next minute. To restore the previous policy, replace the same
+function from the previous reviewed revision. Keep both versions on the
+same ledger throughout.
 
 Read aggregate UTC days as the owner, without selecting per-address tags.
 

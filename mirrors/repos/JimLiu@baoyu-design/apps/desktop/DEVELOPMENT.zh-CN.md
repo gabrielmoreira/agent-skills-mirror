@@ -62,6 +62,13 @@ npm run check
 - `npm run package:release` 生成 Developer ID 签名、公证的 ZIP / DMG（Windows 上生成未签名的安装程序和免安装 ZIP）；`npm run test:release` 无需 Apple 凭据即可
   检查发布验证逻辑。见[签名与 GitHub Actions 发布](RELEASING.zh-CN.md)。
 
+Sheets 测试等网格就绪、公式栏无遮挡后，在编辑器框架内点击公式栏，确认焦点后才输入文字。
+在 Windows 隐藏窗口中，Sheets、智能体协作和未保存标签页测试只在等待编辑器绘制时模拟前台焦点，输入前恢复正常焦点。
+双标签页测试等待每个文档在前台显示预期文字，再保持选中第二个标签页，分别检查两页内容。
+未保存标签页测试会等 Shell 和可编辑的 Docs 段落都就绪。导航测试在关闭标签页时一并断开未完成的 HTTP 连接。
+每个离线场景在重开应用时沿用自己的配置目录，结束时停止守护进程并检查残留进程。
+Windows 命令若报 `ERR_NO_BUFFER_SPACE`，测试会在清理前记录各 TCP 状态的连接数。CDP 超时错误会保留调用处的堆栈。
+
 在 Windows 上可以构建和运行（`npm run desktop`，或者 `npm run build` 之后 `electron .`），`npm run typecheck` 和
 `npm test` 也都能通过。Windows 看不到别的进程的环境变量，结束一个进程时也不会带走它的子进程，所以在那里测试工具
 （`test/lib/env.ts`）用 PowerShell（`Win32_Process`，带命令行）列出进程，把命令行里写着测试配置目录的进程，加上这个配置

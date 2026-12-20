@@ -52,9 +52,9 @@ describe('client and model list', () => {
   it.each([
     [401, 'UNAUTHORIZED', undefined, ['no longer valid', 'POPOST_API_KEY']],
     [403, 'FORBIDDEN', undefined, ['not allowed']],
-    [402, 'INSUFFICIENT_CREDITS', { required: 24, balance: 5 }, ['Not enough credits', '24', '5', '/pricing', 'their own Agent']],
+    [402, 'INSUFFICIENT_CREDITS', { required: 24, balance: 5 }, ['Not enough credits', '24', '5', '/pricing', 'their own video model API key']],
     [402, 'INSUFFICIENT_CREDITS', { required: 24, balance: 5, pricingUrl: 'https://example.test/zh/pricing' }, ['https://example.test/zh/pricing ']],
-    [402, 'INSUFFICIENT_CREDITS', { reason: 'free_plan', pricingUrl: 'https://example.test/en/pricing' }, ['free plan', 'https://example.test/en/pricing ', 'their own Agent']],
+    [402, 'INSUFFICIENT_CREDITS', { reason: 'free_plan', pricingUrl: 'https://example.test/en/pricing' }, ['free plan', 'https://example.test/en/pricing ', 'their own video model API key']],
     [402, 'INSUFFICIENT_CREDITS', { reason: 'free_plan', limit: 5, pricingUrl: 'javascript:alert(1)' }, ['5 free link parses', 'https://']],
     [409, 'CREDIT_LIMIT_EXCEEDED', { required: 30, balance: 99, maxCredits: 24 }, ['limit', '30', '24']],
     [429, 'RATE_LIMITED', { retryAfterSeconds: 17 }, ['17 seconds']],

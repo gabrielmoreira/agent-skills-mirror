@@ -309,7 +309,7 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   the kit's `daemon.restart()`, `daemon.stop()` (no reconnecting until `daemon.start()`; `daemon.json` is read every
   1.5 s so a daemon another app started is shown, with Connect) and `daemon.start()`; the apps and editors come from
   the Library API's `harnesses` and `types.servers`, an editor's restart is `types.restart`. Runtime status and Update
-  are `harness.runtime.status()`/`update()`; Check, the "check for updates" setting (`runtime policy prompt|bundled`)
+  are `harness.runtime.status()`/`update()`; Check, the update policy setting (`runtime policy auto|prompt|bundled`)
   and `doctor` run the carried runtime's command line with the app's executable as Node. Every one runs in the main
   process; the page is sent display data picked field by field, never the token. The library's update offer is the
   shared `UpdatePanel` (`PageUpdates.restart` opens the service panel's restart question). Where the app updates itself,
@@ -440,14 +440,19 @@ notarizes and staples the DMG. `macos-ci-keychain.ts` isolates signing/notary se
 real private-key signing probe and explicit cleanup. On Windows, `package.ts` packages x64 and `--release` makes a
 portable ZIP and a Squirrel.Windows installer (`windows-distribution.ts`, unsigned); the app answers the installer's
 `--squirrel-*` starts (shortcuts made or removed, then quit) before anything else (`src/squirrel.ts`). Desktop and
-runtime versions agree. `desktop-release.yml` builds on native macOS arm64 and on Windows x64 and tests each package.
+runtime versions agree. `ci-windows.yml` checks selected Desktop release regressions on pull requests and main.
+In `desktop-release.yml`, `plan` checks the selected commit against `origin/main` and passes its SHA to each job.
+The macOS arm64 and Windows x64 development tests run in parallel with the native package builds and their
+packaged tests. The macOS launcher test rebuilds the runtime in a separate checkout. Only the
+macOS packaging job has access to the signing environment. Publication requires every test and both native builds.
 The 0.27.0 and 0.28.0 manual retries use pinned Windows and macOS test fixes during development checks only.
 The 0.31.1 retry uses the library response type from `55c7f809` for TypeScript checks on both platforms and restores the
-tag before running Desktop tests. The release build
+tag before packaging. The development tests have their own unmodified copy of that tag. The release build
 requires a clean checkout of the tag. Its publisher (`scripts/release.ts`) validates tag/source/signer and hashes and uploads only public
 ZIP/DMG/checksums/report/update feed (plus the 0.19.x apps' ZIP and feed) and the Windows installer/ZIP/checksums/report
 to an independent `desktop-v*` GitHub Release,
-preserving existing assets and npm's Latest release. `src/app-update.ts` owns desktop update state and scheduling;
+preserving existing assets and npm's Latest release. It checks existing bytes before a batch upload, verifies
+the complete draft, and verifies anonymous downloads in a fresh directory after publication. `src/app-update.ts` owns desktop update state and scheduling;
 `app-update-feed.ts` validates stable desktop releases and the static Squirrel JSON feed shared with the publisher.
 `app-update-electron.ts` uses Chromium networking for GitHub discovery; `app-update-download.ts` streams the ZIP with
 real byte progress, verifies size/SHA-256, and hands it through a capability-protected loopback server to Electron's
@@ -710,12 +715,16 @@ when its controller is released, another replaces it or the page reloads.
   library page on the site's API (below), or a site type's page. The
   page's settings view (`packages/library-page/src/settings/`) calls only the Library API routes in `SETTINGS_ROUTES`
   (`packages/library-page/src/library/settings-routes.ts`: `models.*`, `grants.*`, `usage.summary`, `runtime.status`,
-  `runtime.check`, `runtime.update`, `types` and `types.*`, each with its method), through the host's
-  `PageEnv.settings` (`SettingsApi.call(route, { query?, body? })`): the daemon's page fetches them same-origin
-  (`daemonSettings` in `packages/shell/src/home/library/page.ts`); the DSH plugin through its
-  `/api/open-artifacts.artifacts.settings` proxy (`plugins/dsh/src/server/routes.ts`, which refuses `runtime.update`:
-  the runtime is updated with the plugin); Desktop over IPC (`library:settings`, `apps/desktop/src/library.ts`, which
-  refuses `runtime.update` from the page too: the app updates the runtime it carries). A host forwards a name only
+  `runtime.check`, `runtime.update`, `runtime.policy`, `runtime.restart`, `types` and `types.*`, each with its method),
+  through the host's `PageEnv.settings` (`SettingsApi.call(route, { query?, body? })`): the daemon's page fetches them
+  same-origin (`daemonSettings` in `packages/shell/src/home/library/page.ts`, triggering one initial `runtime.check` on
+  first entry plus the 24-hour check cadence, and offering Check for updates, update mode `auto`/`prompt`/`bundled`, and
+  immediate **Restart now** via `runtime.restart` in both the version dialog and Settings → About); the DSH plugin
+  through its `/api/open-artifacts.artifacts.settings` proxy (`plugins/dsh/src/server/routes.ts`, which refuses
+  `runtime.update`, `runtime.policy` and `runtime.restart`: the runtime is updated with the plugin); Desktop over IPC
+  (`library:settings`, `apps/desktop/src/library.ts`, which refuses `runtime.update`, `runtime.policy` and
+  `runtime.restart` from the page too: the app manages the runtime it carries through `desktop:runtime-do`). A host
+  forwards a name only
   when `settingsRouteOf` knows it, with the table's method. On the daemon's page the address follows the view
   (`#settings/<section>`; `#models` opens Models), so the browser's Back button returns to the library. A site's page
   does the same; `siteSettingsHash` (`packages/shell/src/home/site-library.ts`) turns its older `#types` and `#trash`
@@ -850,7 +859,8 @@ when its controller is released, another replaces it or the page reloads.
   `components/SiteSettings.tsx`) and, when the site lets viewers use their own key, the shared Models, Access & limits
   and Usage sections on the browser-kept model routes (`SettingsApi.browserKeys`); someone not signed in gets no
   Settings and no folders. It keeps `/f/<id>` and the page in step (`folder-address.ts`), and `FolderShareDialog` draws the Share dialog with the
-  Share panel's own parts (`packages/shell/src/components/CloudShare.tsx`, which `SharePanel` uses too).
+  Share panel's own parts (`packages/shell/src/components/CloudShare.tsx`, which `SharePanel` uses too; what the one
+  Copy link copies, and which roles its picker lists, is `copyPlan` in `packages/shell/src/lib/share-link.ts`).
   Not built: public folders and folders in the site's MCP tools. The user guide is `docs/library.md`; `e2e/site-folders.test.mjs` drives
   it.
 - **Starting without an agent** (`libraryCall` in `packages/daemon/src/daemon.ts`): `artifacts.create` makes an
@@ -1263,6 +1273,14 @@ when its controller is released, another replaces it or the page reloads.
   `#version-short-watch-t4.5` via `goto_moment`. The film chooses the cut before seeking and reports its
   lasting version and watch mode with `film_place`. The Shell updates its own URL and the host's `place`.
   An empty fragment clears the host's saved place. `copy_moment_link` carries a requested fragment intact.
+  A design canvas keeps its own address on what is shown (`services/page-link.ts` in the editor): `#page=<id>`, or
+  `#play-<name>` while one artboard is shown on its own (the focused view, or Prototype view's screen), replaced at
+  each step; a page switch pushes a history entry. It reports both to the Shell as `design_page` (`page`, and `hash`
+  while an artboard is shown on its own), which the Shell writes to its own address (`designShownFragment`).
+  The Shell tells a host that place (`placeOf`) and turns a host's `goto`, or a change to its own address, into
+  `goto_design`, which the editor opens (`gotoAddress`) before writing its address again. Framed at an artboard
+  (`DESIGN_PART_FRAGMENT`), the Shell hides its bar and adds `design_view=part`: the editor shows that artboard alone
+  (`components/PartView.tsx`, `services/part-view.ts`), read-only, and reports it as `design_page`'s `hash`.
 - **Embeds in a page** (`use('embed')`, on this computer and on a site): the runtime (`frame/client/runtime.ts`) asks `embed.resolve`
   through the inner shell, which answers `snapshot`, `nested` (its own address has `open_artifacts_embed=1`) and
   `unsupported` (no outer Shell it speaks to) itself and hands the rest to the frame core: `FrameEnv.embeds` (on this
@@ -1302,6 +1320,7 @@ when its controller is released, another replaces it or the page reloads.
   `link.import` and library uploads take a page by its `.artifact.json` (`importArchive`'s `markerTypes`).
 
 - **Site discovery** (`packages/host/src/core/app/discovery.ts`): `GET /.well-known/open-artifacts` on the app origin of both hosts (answered in `createAppHandler`, ahead of the cookie guard, never on a content host), built with `buildSiteDiscovery` from `OA_APP_ORIGIN`, `OA_SITE_NAME`, `OA_SITE_ICON`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE` and `OA_SHARE_PEOPLE` (`live.people`); `link.hello` gives the same name as `site: {name}` (`siteNameOf`); the per-account `capabilities` of `link.hello` come from the plugins' `capabilities` hook (`accountCapsOf`, checked like a client reads it, fails open). Reference: `docs/spec/site-discovery.md`.
+- **Site identity on pages** (`packages/host/src/core/site-identity.ts`): the app origin's pages carry the site's name and icon. `pageSiteName` (a plugin's `ui.brand.name`, else `OA_SITE_NAME`, else none: not `siteNameOf`'s host fallback) titles the home page (`withTitle`, and `ShellCloud.siteName` in both boots for the scripts), follows the title of every `htmlPage` (`PageSite`, from `pageSite(ctx)`) and of a type's page, and names an untitled artifact's tab (`preboot.ts`, `TitleMenu.tsx`); the Shell's top bar reads `cloud.site.brand` only. `OA_SITE_ICON` goes into every `builtPage` (`withSiteIcon`, replacing the Shell's blank `data:,`; scripts untouched, CSP hashes computed after) and every `htmlPage`; `answerFavicon` redirects `GET`/`HEAD /favicon.ico` in `createAppHandler`, ahead of the plugins and the cookie guard, or answers 404 without an icon.
 - **Sharing from the linked computer** (`link.share`, `packages/host/src/core/link/routes.ts`): `GET ?id=` answers the
   `ShareView` the site's own Share panel reads, `POST` a `ShareRequest` changes it, for the token user's own artifacts
   only. Both run the panel's code in `core/app/share.ts` (`shareViewOf`, `changeShare`: the same checks, `OA_LINK_MAX_ROLE`

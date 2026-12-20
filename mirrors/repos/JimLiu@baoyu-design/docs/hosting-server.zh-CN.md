@@ -44,7 +44,7 @@
 | 站点管理员 | `OA_OWNERS` | 无（owner key 用户；为空时第一个账号也是） |
 | 分享链接最高给到什么角色 | `OA_LINK_MAX_ROLE` | `editor` |
 | 作品能不能设为公开 | `OA_PUBLIC_ACCESS` | `true` |
-| 客户端里显示的站点名称和图标 | `OA_SITE_NAME`、`OA_SITE_ICON` | 应用的主机名、无 |
+| 客户端和站点网页上显示的站点名称，以及图标（也是网页的标签页图标） | `OA_SITE_NAME`、`OA_SITE_ICON` | 应用的主机名（网页保留自己的标题）、无 |
 
 ## 步骤（Docker Compose 加 Caddy）
 

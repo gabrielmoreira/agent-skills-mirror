@@ -19,16 +19,17 @@ const pricingPageOf = (details: Record<string, unknown>): string =>
 
 /** English, for the commands that speak English only. */
 export const creditsHelpEn = (page: string = DEFAULT_PRICING_PAGE): string =>
-  `Plans and credits: ${page} . Give the user this address; buying is their choice. They can also go on without popost credits: with the image or video tools of their own Agent, or with another API service they set up`;
+  `Tell the user both ways to go on, in the same message, and let them choose. (1) Plans and credits: ${page} . Give the user this address; buying is their choice. (2) Without popost credits: they can connect a model service of their own with their own API key (for generated clips, their own video model API key; references/video-tools.md, "Bring a video provider"; references/own-services.md is the adapter contract), or use the image or video tools their Agent already has. A message that gives only the price and the purchase page is incomplete`;
 
 /**
- * Said with every refusal for lack of credits or of a plan: where to buy, and that the user may go on without buying.
- * The address is given once and the choice stays with the user.
+ * Said with every refusal for lack of credits or of a plan: where to buy, and that the user may go on without buying,
+ * with a model service and API key of their own or their Agent's own tools. Worded as what to tell the user: an Agent
+ * that read the second way as a remark passed on only the price and the address. The choice stays with the user.
  */
 export const creditsHelp = (page: string = DEFAULT_PRICING_PAGE): string =>
   msg(
     creditsHelpEn(page),
-    `套餐与积分购买页面：${page} 。请把这个地址发给用户，是否购买由用户决定；也可以不用 popost 积分，改用用户自己 Agent 的生图、生视频能力，或自行部署的其他 API 服务继续`,
+    `请在同一条消息里把两种继续方式都告诉用户，由用户选择。(1) 套餐与积分购买页面：${page} 。请把这个地址发给用户，是否购买由用户决定。(2) 不用 popost 积分：可以接入用户自己的模型服务和 API Key（生成视频片段就是用户自己的视频模型 API Key；接法见 references/video-tools.md 的「Bring a video provider」，适配器约定见 references/own-services.md），或改用用户 Agent 自带的生图、生视频能力。只给价格和购买页面的回复是不完整的`,
   );
 
 /** Python `"%d"` for whole numbers, `"%s"` otherwise; booleans and missing values print the fallback ("unknown"). */

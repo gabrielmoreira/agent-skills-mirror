@@ -9,7 +9,7 @@ project. No other blueprint was consulted.
 | Piece | Source in skill |
 |---|---|
 | `services/service-a/` (Domain/Application/Persistence/API/Tests) | §2–§9 + `reference-impl/src/` |
-| `docker-compose.yml` (service + Postgres + RabbitMQ + MinIO) | §13.9 |
+| `docker-compose.yml` (service + Postgres + RabbitMQ + S3Mock) | §13.9 |
 | `infra/environments/dev.yaml` (Helm values) | §13.1 + `references/helm-chart/` |
 | K8s manifests (Deployment/Service/HPA/PDB/NetworkPolicy) | `references/helm-chart/` (§13.2) |
 | Gateway + HTTPRoute + cert-manager | `references/k8s/base/` (§13.3) |
@@ -30,7 +30,7 @@ project. No other blueprint was consulted.
 ## Run it
 
 ```bash
-# Full local system (service + Postgres + broker + MinIO)
+# Full local system (service + Postgres + broker + S3Mock)
 docker compose up --build
 curl http://localhost:5001/hc
 curl http://localhost:5001/api/v1/posts/feed

@@ -68,7 +68,13 @@ gh workflow run desktop-release.yml --ref main -f mode=package
 ```
 
 All modes validate the tag input before checkout and require its commit to be on `origin/main` before executing
-repository code or accessing signing credentials. `package` builds and tests the runtime and desktop app, signs and notarizes the app and DMG, and uploads only the ZIP,
+repository code or accessing signing credentials. The `plan` job pins the commit for every checkout. In `package`
+and `publish`, both platforms run development tests in parallel with packaging. The macOS launcher test has its
+own runner because it rewrites the bundled runtime. Each runner tests one file at a time. Only the macOS package
+job imports signing credentials, after typechecking. A candidate can finish before the other tests, but publication
+requires all three test jobs and both package jobs to pass.
+
+`package` builds and tests the runtime and desktop app, signs and notarizes the app and DMG, and uploads only the ZIP,
 DMG, two `.sha256` files, `release.json` and `open-artifacts-updates-darwin-arm64.json`, plus the update files of
 Open Artifact 0.19.x apps (`Open-Artifact-<VERSION>-darwin-arm64.zip` and `desktop-updates-darwin-arm64.json`, see
 [below](#from-open-artifact-019x)), as the `open-artifacts-desktop-macos-arm64` Actions artifact (14 days). Beside
@@ -95,25 +101,26 @@ gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<
 
 For 0.27.0, use the manual command above to retry the Windows checks. The workflow verifies that `e49bfe2e8f`
 is on main and changes only `test/lib/editing.ts` and `test/settings.test.ts`. It runs the full Windows
-development checks with those fixes, then restores both files. Packaging requires a clean checkout and all packaged
+development tests with those fixes, then restores both files in the test checkout. Packaging requires a clean checkout and all packaged
 tests run from the original tag.
 
 For 0.28.0, use the same manual command to retry the macOS checks. The workflow verifies the pinned startup timeout
-test fix is on main and changes only `test/dev-runner.test.ts`; it runs the full checks with that fix and restores the
-file from the tag before packaging and testing the signed app.
+test fix is on main and changes only `test/dev-runner.test.ts`. Only the launcher test uses this fix. The package
+job uses the original tag throughout.
 
 For 0.31.1, use the manual command above on main. Both platforms typecheck with the missing
 `design-systems.default` response declaration from `55c7f809`. The workflow verifies the commit and restores
-`src/library.ts` from the tag before running the tests and packaging.
+`src/library.ts` from the tag before packaging. The development tests use a separate checkout of the tag.
 
 Both paths build from the tag, run desktop checks, notarize/staple the app before archiving, verify the extracted ZIP's
 signature, fingerprint, ticket and Gatekeeper assessment, separately sign/notarize/staple the DMG, and test the signed
 packaged app and artifact apps. URL-scheme registration remains the existing explicit `OA_DESKTOP_URL_SCHEME=1` packaging option;
 it declares `open-artifacts` and, for links written before the rename, `open-artifact`.
 
-The separate publisher receives no Apple secrets. It waits for both builds, checks the source, signer and file hashes
-of the macOS candidate and the source and hashes of the Windows one, creates a draft, uploads and downloads every
-asset of both for comparison, publishes, then checks anonymous public downloads. A published release takes no new
+The separate publisher receives no Apple secrets. It checks the source, signer and file hashes of the macOS candidate
+and the source and hashes of the Windows one. It checks any existing assets before uploading missing files in a batch.
+It downloads and verifies every draft asset before publishing, then checks anonymous downloads up to four at a time.
+Each phase uses a fresh directory and compares every file by SHA-256. A published release takes no new
 asset, so a failed Windows build stops the macOS release too: fix it and publish the tag again (or a new version).
 Desktop tags and releases are independent of npm's `v*` workflow and leave GitHub's existing Latest release unchanged.
 
@@ -124,10 +131,9 @@ the Windows source commit and hashes in `release-win32-x64.json`.
 
 ## Windows
 
-The Windows job (`build-windows`, on `windows-latest`, no secrets) sets the runner's screen to 1920x1080 (the app's
-1280x820 window does not fit its 1024x768 one, and the desktop tests need the window at its size), builds the runtime,
-runs the desktop `check`, then `npm run package:release` and `npm run test:packaged`. `scripts/package.ts` on Windows
-packages x64 with the app's
+Both Windows jobs run on `windows-latest` without secrets. Each sets the screen to 1920x1080 so the app's 1280x820
+window fits and builds the runtime independently. The development job runs `npm test`. The `build-windows` job runs
+`npm run typecheck`, `npm run package:release` and `npm run test:packaged`. `scripts/package.ts` packages x64 with the app's
 `.ico` (drawn by `scripts/placeholder-icon.ts`) and, with `--release`, `scripts/windows-distribution.ts` makes:
 
 | File | What it is |

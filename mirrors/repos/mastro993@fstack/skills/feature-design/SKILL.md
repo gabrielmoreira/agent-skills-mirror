@@ -30,7 +30,7 @@ The project and the world are the source of truth; what the user says about them
 - **Tracker**: look for issues that already ask for this, or decided against it.
 - **Outside**: research how established products solve the same problem, and what the libraries or platforms involved can and can't do. Trust what you find over what you remember.
 
-With subagents, run these in parallel, as the `scout` role in [roles.md](../chef/roles.md). Done when you hold, each with its source: the real problem, what the project already has toward it, and every point where the idea as stated conflicts with a recorded decision, the code, or the research.
+With subagents, run these in parallel, as [MECHANICAL](../chef/roles.md) agents. Done when you hold, each with its source: the real problem, what the project already has toward it, and every point where the idea as stated conflicts with a recorded decision, the code, or the research.
 
 ## 2. Challenge
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Round Table"
+  short_description: "Have several agents attempt one task, judge their results across model families, and combine the best"
+policy:
+  allow_implicit_invocation: false

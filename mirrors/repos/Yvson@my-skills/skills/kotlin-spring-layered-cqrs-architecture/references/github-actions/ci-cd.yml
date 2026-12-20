@@ -1,0 +1,100 @@
+# Per-service CI/CD (§13.8) — Kotlin/Spring Boot variant.
+# Copy to .github/workflows/ci-cd.yml in the service repo.
+# Pipeline: build/test (Testcontainers) → publish → image scan → push immutable tag →
+# deploy (Helm/GitOps) → migration job → rollout gate.
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  IMAGE_NAME: ghcr.io/example/service-a   # override per service
+
+jobs:
+  build-test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    env:
+      DOCKER_API_VERSION: "1.44"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Build and test (unit + Testcontainers integration)
+        run: ./gradlew test --no-daemon
+        # Integration tests spin up PostgreSQL (+ broker) via Testcontainers — Docker is available on ubuntu-latest.
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    name: Build and push image
+    needs: build-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute immutable tag (semver + SHA)
+        id: tag
+        run: |
+          VERSION=$(grep -oP '(?<=^version = ")[^"]+' build.gradle.kts | head -1)
+          SHA=$(echo ${{ github.sha }} | cut -c1-12)
+          echo "tag=v${VERSION}-${SHA}" >> $GITHUB_OUTPUT
+
+      - name: Build image
+        run: |
+          docker build \
+            --file Dockerfile \
+            --tag ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }} \
+            --label "org.opencontainers.image.revision=${{ github.sha }}" \
+            --label "org.opencontainers.image.version=${{ steps.tag.outputs.tag }}" \
+            .
+
+      - name: Scan image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }}
+          format: table
+          exit-code: "1"
+          severity: HIGH,CRITICAL
+
+      - name: Log in to registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+      - name: Push image
+        run: docker push ${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.tag }}
+
+  deploy-dev:
+    name: Deploy to dev
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - name: Deploy via Helm (GitOps alternative: bump values in infra repo and let Argo CD sync)
+        run: |
+          helm upgrade --install service-a ./infra/k8s/service-a \
+            --namespace services \
+            --set image.repository=${{ env.IMAGE_NAME }} \
+            --set image.tag=${{ needs.publish.outputs.image_tag }} \
+            --values ./infra/environments/dev.yaml
+          # Migration job (§13.4): run migrations before/with rollout.
+          kubectl -n services run service-a-migrate --rm -i --restart=Never --image=${{ env.IMAGE_NAME }}:${{ needs.publish.outputs.image_tag }} -- true
+          kubectl -n services rollout status deployment/service-a --timeout=300s

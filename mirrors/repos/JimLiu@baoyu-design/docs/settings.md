@@ -255,7 +255,7 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | **Access & limits** | **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
 | **Usage** | Each artifact's model calls and tokens today, this month and in all; **Export JSON** or **Export CSV**. |
 | **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types, and the types on the sites you connected ([Your own types](custom-types.md)). |
-| **About** | The version running, **Check for updates**, an update when one is offered, and the changelog. |
+| **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
 On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`
 opens Types, and the browser's Back button returns to the library. `#models`, the address from before, opens Models.

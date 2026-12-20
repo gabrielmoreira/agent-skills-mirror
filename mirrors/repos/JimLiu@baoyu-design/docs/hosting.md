@@ -65,8 +65,8 @@ The product and the code use different words for the same things. The guides use
   zero-byte folder entries and creates only the folders needed for files.
   Uploading inside a [library folder](library.md#folders-on-a-site) puts the artifact there if you can add to it.
   The site asks before a move changes access. Owners can also choose **Move to trash** from the artifact's title menu.
-- The home page is the [library page](library.md), titled with the site's name (its plugins' brand, else "Open
-  Artifacts"), with your account (or **Sign in**) beside Upload and the site's links at the foot of the window. Its
+- The home page is the [library page](library.md), titled with the site's name (its plugins' brand, else
+  `OA_SITE_NAME`, else "Open Artifacts"), with your account (or **Sign in**) beside Upload and the site's links at the foot of the window. Its
   **Artifacts** tab lists your artifacts and those shared with you as cards (or a list: **Grid view** / **List view**). The search button finds artifacts by title, and **Sort and
   filter** sorts them (last opened, which on a site is when it last changed; last edited; date created; name) and
   narrows them by type, date, sharing and **Pinned**; **Clear filters** brings them all back. Search and filters stay
@@ -454,7 +454,8 @@ separately from direct grants and hides details of folders the caller cannot see
 folder address grants no access. A role invitation applies to the item it names, including every descendant
 when the invitation is for a folder.
 
-In **Share**, the owner can let editors ask the agent and can turn off downloads and exports for viewers.
+In **Share**, on the **Settings** page behind the gear in the panel's title row, the owner can let editors ask the
+agent (**Editors can ask …**) and can turn off downloads and exports for viewers (**Viewers can download and export**).
 Open tabs pick up changes, including after reconnecting. Commenters can still export and comment. Only owners
 and editors can delete comments in the eight dedicated editors. On a Page, commenters can manage threads they
 started and remove their own messages. A viewer gets no access to Page discussions.
@@ -585,6 +586,17 @@ builds the answer from its settings, so there is nothing to write by hand:
 
 It says nothing about snapshots: a site you host offers live artifacts only. Your own sign-in
 (`OA_AUTH`, plugins) and who may sign up (`OA_SIGNUP`) decide who can use the site; they are not in the document.
+
+The same name and picture mark the site's own pages in the browser, so its tabs read as your site:
+
+- **The name** (a plugin's brand name comes first, then `OA_SITE_NAME`): the home page is titled with it, and the
+  sign-in, linking, sharing and error pages and a type's page follow their own title with it ("Sign in · Acme
+  Artifacts"). An artifact's page keeps the artifact's title; an untitled one shows the site's name. The Shell's top
+  bar shows a plugin's brand only. With neither set, every page keeps its own title.
+- **The picture** (`OA_SITE_ICON`): every page of the app origin declares it as the tab's icon, and `/favicon.ico`
+  redirects to it. Without it, pages declare none and `/favicon.ico` answers 404.
+
+Neither changes an artifact's own page on its content origin.
 
 The document is public and needs no sign-in. The app origin answers it, a content host never does. To see it:
 

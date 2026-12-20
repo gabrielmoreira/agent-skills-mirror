@@ -11,6 +11,7 @@
 import hashlib
 import json
 import re
+import stat
 import sys
 import os
 from pathlib import Path
@@ -625,7 +626,7 @@ def emit_metadata_report(runtime_name: str, unsynced_count: int) -> None:
     print(f"بيئة التشغيل: {runtime_name}")
     print(f"عدد المدخلات غير المتزامنة: {unsynced_count}")
     print("لا يتضمن وضع البيانات الوصفية مقتطفات من المحادثة.")
-    print("استخدم session-catchup.py --replay لفحص مقتطفات محدودة من المشروع نفسه.")
+    print("عرض المقتطفات يتطلب طلبًا صريحًا منفصلًا من المستخدم.")
 
 
 def parse_cli_args(argv: List[str]) -> Tuple[str, str]:
@@ -646,6 +647,35 @@ def parse_cli_args(argv: List[str]) -> Tuple[str, str]:
     return mode or 'no-history', project_path or os.getcwd()
 
 
+def has_project_plan(project_path: str) -> bool:
+    """Check for a real root file or a direct named plan before reading history."""
+    def plain(path, kind):
+        try:
+            info = path.lstat()
+        except (OSError, ValueError):
+            return False
+        return kind(info.st_mode) and not (
+            getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        )
+
+    project = Path(project_path)
+    if any(plain(project / name, stat.S_ISREG) for name in PLANNING_FILES):
+        return True
+    plans = project / '.planning'
+    if not plain(plans, stat.S_ISDIR):
+        return False
+    try:
+        # Match resolve-plan-dir.sh's slug_is_valid and skip linked directories.
+        return any(
+            re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9._-]*', entry.name)
+            and plain(entry, stat.S_ISDIR)
+            and plain(entry / 'task_plan.md', stat.S_ISREG)
+            for entry in plans.iterdir()
+        )
+    except OSError:
+        return False
+
+
 def main():
     mode, project_path = parse_cli_args(sys.argv)
 
@@ -654,11 +684,7 @@ def main():
     if mode == 'no-history':
         return
 
-    # Check if planning files exist (indicates active task)
-    has_planning_files = any(
-        Path(project_path, f).exists() for f in PLANNING_FILES
-    )
-    if not has_planning_files:
+    if not has_project_plan(project_path):
         # No planning files in this project; skip catchup to avoid noise.
         return
 
@@ -712,12 +738,6 @@ def main():
                 print(frame_untrusted_context('transcript', f"{assistant_label}: {msg['content'][:300]}"))
             if msg.get('tools'):
                 print(frame_untrusted_context('transcript', f"  الأدوات: {', '.join(msg['tools'][:4])}"))
-
-    print("\n--- التوصيات ---")
-    print("1. نفّذ: git diff --stat")
-    print("2. اقرأ: task_plan.md و progress.md و findings.md")
-    print("3. حدّث ملفات التخطيط بناءً على السياق أعلاه")
-    print("4. تابع المهمة")
 
 
 if __name__ == '__main__':

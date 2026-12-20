@@ -96,7 +96,12 @@ describe('cast visual medium and reference archetype', () => {
     const { rt } = await scene([elder, { ...elder, id: 'guest', shots: ['one'] }]);
     const prepared = await cli(rt, 'video', 'cast', 'prepare', '/work/project');
     expect(prepared.code).toBe(0);
-    expect(prepared.data).toMatchObject({ channel: 'host', jobs: [{ id: 'guide', visual: elder.visual }], direct: [{ id: 'guest', visual: elder.visual }] });
+    expect(prepared.data).toMatchObject({
+      channel: 'host',
+      jobs: [{ id: 'guide', visual: elder.visual, next: expect.stringContaining("the user's selected image service") }],
+      direct: [{ id: 'guest', visual: elder.visual }],
+    });
+    expect(prepared.stdout).toContain('If none is selected, recommend Popost hosted images.');
     expect(prepared.stdout).not.toContain('photographic character identity');
   });
   it('prepares a readable human portrait and retains the reference facial style independently of identity', async () => {

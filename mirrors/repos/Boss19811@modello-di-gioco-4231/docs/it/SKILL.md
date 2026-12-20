@@ -105,13 +105,17 @@ I 10 principi chiave, i segnali di pressione e il conteggio della preventiva son
 2. **Le 6 leve**: spazio, numero di giocatori, porte e porticine, regole del punto, tempo,
    ripresa del gioco.
 3. **Ogni esercitazione ha porte, porticine o una linea da superare.** Niente possessi o
-   torelli senza direzione, nemmeno come attivazione.
+   torelli senza direzione, nemmeno come attivazione. L'unica eccezione è il ripasso del piano
+   gara prima della partita (G-2 o G-1): disposizioni e riprese del gioco contro avversari
+   passivi, sempre verso una porta.
 4. **I quattro momenti in ogni esercitazione**: il gioco non si ferma quando si perde palla.
 5. **Spazi della partita**: l'esercitazione si svolge nella zona del campo in cui la
    situazione avviene in partita. Il campo si riduce solo togliendo giocatori.
 6. **Niente limite di tocchi.** La rapidità la impone l'avversario, non un vincolo.
 7. **Tutti attivi**: chi esce a rotazione ha un compito. Con i numeri dispari si aggiunge un
-   jolly o un giocatore che serve i palloni a rotazione: nessuno resta fermo.
+   jolly o un giocatore che serve i palloni a rotazione: nessuno resta fermo. Nelle
+   esercitazioni con le porticine i portieri lavorano con il preparatore o, se non c'è, fanno
+   da jolly o servono i palloni.
 8. **Domande nelle pause**: una o due, con il linguaggio comune («Cosa hai visto?»,
    «Cosa volevi fare?»).
 
@@ -131,8 +135,9 @@ Metodo completo, esempi di leve e modello di scheda: `references/progettazione-e
   punteggio» di una scheda.
 - «Cosa osservare» sono 3-4 domande brevi a risposta sì/no sui comportamenti, non istruzioni.
 - Spazi in metri e serie in minuti (es. «4 × 6′, 2′ di recupero»).
-- Si progettano **esercitazioni nuove** con il metodo, con nomi descrittivi propri. Non si
-  presentano come esercitazioni del libro.
+- Si progettano **esercitazioni originali** con il metodo, con nomi descrittivi propri. Non si
+  presentano come esercitazioni del libro. Nella settimana e da una settimana all'altra si
+  tengono le stesse esercitazioni e si cambia una leva: i giocatori devono conoscerle.
 - Le schede si scrivono in Markdown semplice (titolo e voci in grassetto), non in blocchi di codice.
 - Un'esercitazione singola usa i numeri che le servono; nella riga di ipotesi si dice come
   ruotano i giocatori in più.
@@ -169,8 +174,9 @@ Esempio compilato (un'esercitazione originale, scritta per mostrare il formato):
 
 ### Seduta
 
-1. Intestazione: categoria, giorno (lunedì G+1 … giovedì G+4, venerdì G-2, sabato G-1 con
-   partita la domenica), dominante, minuti in campo, principio del giorno.
+1. Intestazione: categoria, giorno (con partita la domenica: lunedì G+1, martedì G+2,
+   mercoledì G+3, giovedì G+4, venerdì G-2, sabato G-1), dominante, minuti in campo,
+   principio del giorno.
 2. Se si sono usati i valori predefiniti: una riga «Ipotesi: ...».
    Se l'utente ha chiesto la lavagna di una disposizione o di un principio, la breve
    spiegazione e la lavagna vengono subito dopo, prima dei blocchi.
@@ -183,9 +189,11 @@ Esempio compilato (un'esercitazione originale, scritta per mostrare il formato):
 
 1. Intestazione: categoria, sedute, giorno della partita, principio della settimana, momento del ciclo.
 2. Una tabella: giorno, dominante, contenuti, minuti (una doppia occupa due righe: mattina e pomeriggio).
-3. Una scheda per ogni situazione, blocco di tensione, partita a tema ed esercitazione di
-   velocità, quando la settimana li prevede (non si ripetono schede tra i giorni: si cambia una leva). Giochi brevi,
-   riscaldamento, palle inattive e piano gara in una riga ciascuno.
+   La lavagna di un principio, se c'è, va subito dopo la tabella con la sua breve spiegazione.
+3. Una scheda per ogni situazione (compresa la situazione semplice del martedì), blocco di
+   tensione, partita a tema ed esercitazione di velocità, quando la settimana li prevede (non
+   si ripetono schede tra i giorni: si cambia una leva). Giochi brevi, riscaldamento, palle
+   inattive e piano gara in una riga ciascuno.
 4. Regole brevi per il carico (chi ha giocato più di 60′, chi ha giocato poco).
 5. Una riga su cosa verificare alla partita successiva, poi la riga finale obbligatoria (sezione 8).
 
@@ -199,10 +207,12 @@ Il video in spogliatoio si indica a parte (es. «80′ + 10′ video»).
 
 Se l'agente può scrivere file, disegna **una lavagna per ogni scheda** (esercitazione,
 situazione, blocco di tensione, partita a tema, esercitazione di velocità) e una per un
-principio quando aiuta: scrive il JSON in `lavagne/`, lancia `scripts/lavagna.py` e aggiunge
-sotto la scheda la riga `**Lavagna:** lavagne/<nn>-<nome>.svg · .html`. Il `.svg` è la lavagna
-statica; l'`.html` è interattiva (giocatori trascinabili, esempio animato con palla e
-movimenti, salvataggio in PNG).
+principio quando aiuta: scrive il JSON in `lavagne/`, lancia `scripts/lavagna.py` una volta
+per tutte (con `--sheet` per una seduta o una settimana) e aggiunge sotto la scheda la riga
+`**Lavagna:** lavagne/<nn>-<nome>.svg · .html`. Il `.svg` è la lavagna statica; l'`.html` è
+interattiva (giocatori trascinabili, esempio animato o un passo alla volta, stampa,
+salvataggio in PNG); `lavagne/index.html` mette tutte le lavagne in una pagina da stampare.
+Per cambiare una lavagna si modifica il suo JSON e si rilancia lo script.
 La lavagna di un'esercitazione mostra la disposizione e **un esempio di sviluppo del gioco**:
 spazio, porte, giocatori come pallini senza sigle, 2-4 passaggi numerati e al massimo 3
 movimenti o conduzioni. Mostra cosa può succedere, mai chi è chi. I codici ruolo solo sulle
@@ -226,7 +236,8 @@ alla fine. La porta anche ogni lavagna, nel campo `credit`. Non si aggiunge alle
 ogni esercitazione ha solo i numeri, una direzione (porte, porticine o linea) e una leva per
 ciascun verso; niente compiti ruolo per ruolo e nessun «chi interpreta quale avversario»; i
 totali delle sedute sono la somma dei loro blocchi; ogni lavagna ha tanti pallini di ciascun
-colore quanti giocatori ha la sua scheda, e nessuna sigla sulle lavagne delle esercitazioni.
+colore quanti giocatori ha la sua scheda, nessuna sigla di ruolo sulle lavagne delle
+esercitazioni, e lo script ha scritto `checks: OK, no warnings`.
 
 ## 9. Limiti
 

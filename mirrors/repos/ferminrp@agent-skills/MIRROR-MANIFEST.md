@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 64 file(s) materialized.
+Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 65 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 64 |
+| Files         | 65 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -104,25 +104,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 43 | ✓ | [`skills/finanzas-ar/references/comparatasas.md`](skills/finanzas-ar/references/comparatasas.md) |
 | 44 | ✓ | [`skills/finanzas-ar/references/criptoya.md`](skills/finanzas-ar/references/criptoya.md) |
 | 45 | ✓ | [`skills/finanzas-ar/references/data912.md`](skills/finanzas-ar/references/data912.md) |
-| 46 | ✓ | [`skills/finanzas-ar/references/dolarapi.md`](skills/finanzas-ar/references/dolarapi.md) |
-| 47 | ✓ | [`skills/finanzas-ar/references/gallo.md`](skills/finanzas-ar/references/gallo.md) |
-| 48 | ✓ | [`skills/finanzas-ar/references/indec.md`](skills/finanzas-ar/references/indec.md) |
-| 49 | ✓ | [`skills/finanzas-ar/references/loguitos.md`](skills/finanzas-ar/references/loguitos.md) |
-| 50 | ✓ | [`skills/finanzas-ar/references/monitorargy.md`](skills/finanzas-ar/references/monitorargy.md) |
-| 51 | ✓ | [`skills/finanzas-ar/references/polymarket.md`](skills/finanzas-ar/references/polymarket.md) |
-| 52 | ✓ | [`skills/finanzas-ar/references/yfinance.md`](skills/finanzas-ar/references/yfinance.md) |
-| 53 | ✓ | [`skills/finanzas-ar/scripts/xchart.py`](skills/finanzas-ar/scripts/xchart.py) |
-| 54 | ✓ | [`skills/finanzas-ar/scripts/yf_quote.py`](skills/finanzas-ar/scripts/yf_quote.py) |
-| 55 | ✓ | [`skills/finanzas-ar/setup/setup.sh`](skills/finanzas-ar/setup/setup.sh) |
-| 56 | ✓ | [`skills/finanzas-ar/SKILL.md`](skills/finanzas-ar/SKILL.md) |
-| 57 | ✓ | [`skills/finanzas-ar/sources/registry.json`](skills/finanzas-ar/sources/registry.json) |
-| 58 | ✓ | [`skills/product-shaping/references/prototype-guide.md`](skills/product-shaping/references/prototype-guide.md) |
-| 59 | ✓ | [`skills/product-shaping/references/shaping-doc-template.md`](skills/product-shaping/references/shaping-doc-template.md) |
-| 60 | ✓ | [`skills/product-shaping/SKILL.md`](skills/product-shaping/SKILL.md) |
-| 61 | ✓ | [`skills/tvmaze-series-tracker/references/tvmaze-api.md`](skills/tvmaze-series-tracker/references/tvmaze-api.md) |
-| 62 | ✓ | [`skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py`](skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py) |
-| 63 | ✓ | [`skills/tvmaze-series-tracker/SKILL.md`](skills/tvmaze-series-tracker/SKILL.md) |
-| 64 | ✓ | [`skills/writing-well/SKILL.md`](skills/writing-well/SKILL.md) |
+| 46 | ✓ | [`skills/finanzas-ar/references/datosgobar.md`](skills/finanzas-ar/references/datosgobar.md) |
+| 47 | ✓ | [`skills/finanzas-ar/references/dolarapi.md`](skills/finanzas-ar/references/dolarapi.md) |
+| 48 | ✓ | [`skills/finanzas-ar/references/gallo.md`](skills/finanzas-ar/references/gallo.md) |
+| 49 | ✓ | [`skills/finanzas-ar/references/indec.md`](skills/finanzas-ar/references/indec.md) |
+| 50 | ✓ | [`skills/finanzas-ar/references/loguitos.md`](skills/finanzas-ar/references/loguitos.md) |
+| 51 | ✓ | [`skills/finanzas-ar/references/monitorargy.md`](skills/finanzas-ar/references/monitorargy.md) |
+| 52 | ✓ | [`skills/finanzas-ar/references/polymarket.md`](skills/finanzas-ar/references/polymarket.md) |
+| 53 | ✓ | [`skills/finanzas-ar/references/yfinance.md`](skills/finanzas-ar/references/yfinance.md) |
+| 54 | ✓ | [`skills/finanzas-ar/scripts/xchart.py`](skills/finanzas-ar/scripts/xchart.py) |
+| 55 | ✓ | [`skills/finanzas-ar/scripts/yf_quote.py`](skills/finanzas-ar/scripts/yf_quote.py) |
+| 56 | ✓ | [`skills/finanzas-ar/setup/setup.sh`](skills/finanzas-ar/setup/setup.sh) |
+| 57 | ✓ | [`skills/finanzas-ar/SKILL.md`](skills/finanzas-ar/SKILL.md) |
+| 58 | ✓ | [`skills/finanzas-ar/sources/registry.json`](skills/finanzas-ar/sources/registry.json) |
+| 59 | ✓ | [`skills/product-shaping/references/prototype-guide.md`](skills/product-shaping/references/prototype-guide.md) |
+| 60 | ✓ | [`skills/product-shaping/references/shaping-doc-template.md`](skills/product-shaping/references/shaping-doc-template.md) |
+| 61 | ✓ | [`skills/product-shaping/SKILL.md`](skills/product-shaping/SKILL.md) |
+| 62 | ✓ | [`skills/tvmaze-series-tracker/references/tvmaze-api.md`](skills/tvmaze-series-tracker/references/tvmaze-api.md) |
+| 63 | ✓ | [`skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py`](skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py) |
+| 64 | ✓ | [`skills/tvmaze-series-tracker/SKILL.md`](skills/tvmaze-series-tracker/SKILL.md) |
+| 65 | ✓ | [`skills/writing-well/SKILL.md`](skills/writing-well/SKILL.md) |
 
 ---
 

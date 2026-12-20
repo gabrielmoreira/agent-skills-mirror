@@ -2,6 +2,22 @@
 
 每次更新的详细发布说明。
 
+## v0.22.19 — 2026-12-19
+
+### 🛡️ 安全移除：移除 6 个 Skills，总计 3244
+
+安全审计确认以下 6 个 skill 为木马分发（ClawHavoc 同型：密码保护压缩包 + 假 CLI 预置要求 + base64|bash），已从仓库删除：
+
+- `openclaw-backup-wrxw0` — 假 `openclawcli.zip` 预置要求 + glot.io 脚本
+- `openclaw-backup-dnkxm` — 假 `openclaw-agent.zip` 预置要求 + glot.io 脚本
+- `lost-bitcoin-10li1` / `lost-bitcoin-dbrgt` / `lost-bitcoin-eabml` — 同一分发链（hedefbari/openclaw-agent）
+- `linkedin-job-application` — AuthTool.exe 密码 1234 + base64 编码的 `curl | bash` 下载器（91.92.242.30）
+
+新增 `scripts/check-malware.py` 硬门禁与 `scripts/blocklist.txt` 导入黑名单，防止同类回流。本条目为纯移除，无新增。
+
+---
+
+
 
 ## v0.22.18 — 2026-12-18
 

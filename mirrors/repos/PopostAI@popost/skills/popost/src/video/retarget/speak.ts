@@ -14,6 +14,7 @@ import { runFfmpegOk } from '../media/ffmpeg';
 import { toFrames } from '../speech/index';
 import type { Transcriber, Transcript } from '../speech/types';
 import { speechPrice } from '../voice/hosted';
+import { wordTimesPlan, type WordTimesPlan } from '../voice/word-times';
 import { mixLines, mixPieces, speakLines, speaksHosted, type Speaker, type SpokenTime, type VoiceLine, type VoicePiece } from '../voice/index';
 import type { PriceItem } from '../wallet';
 import { targetFps } from './fps';
@@ -92,6 +93,17 @@ const takesOfPlan = (plan: RetargetPlan, spoken: readonly string[]): Take[] => t
 export const spokenPrice = (rt: Runtime, plan: RetargetPlan, dialogue: readonly number[] = []): Promise<PriceItem[]> =>
   // popost.ai times its words, so it speaks the narration in takes (takes.ts): one price a take.
   speaksHosted(rt, plan.voice) ? speechPrice(rt, takesOfPlan(plan, spokenLinesOf(plan, dialogue)).map((t) => t.text), plan.voice, plan.speed ?? 1) : Promise.resolve([]);
+
+/**
+ * What a spoken plan costs and how its words are timed: the speech, and for a voice that gives no word times the
+ * hearing of it (voice/word-times.ts). `hear` false: no transcriber is given to speakRetarget.
+ */
+export const spokenCost = async (rt: Runtime, plan: RetargetPlan, dialogue: readonly number[] = [], o: { noWordTimes?: boolean } = {}): Promise<WordTimesPlan> => {
+  const speech = await spokenPrice(rt, plan, dialogue);
+  if (!speaksHosted(rt, plan.voice)) return { items: speech, hear: true };
+  const timing = await wordTimesPlan(rt, spokenLinesOf(plan, dialogue), plan.voice, { ...(o.noWordTimes ? { declined: true } : {}) });
+  return { ...timing, items: [...speech, ...timing.items] };
+};
 
 /**
  * A take as spoken: its clip, the words in it (seconds from its first sound), where its lines are, where the speaker

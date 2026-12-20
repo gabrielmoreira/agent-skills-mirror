@@ -8,6 +8,7 @@ import type { OptionSpec, ParsedArgs } from '../../args';
 import type { Runtime } from '../../runtime';
 import { creditsHelpEn } from '../../providers/api-errors';
 import { accountBalance, pricingPage } from '../hosted-api';
+import { hasHostedVoice, hostedVoicePage } from '../voice/hosted';
 import { PriceNotAgreed, Wallet, type PriceItem } from '../wallet';
 import { VideoCommandError } from './shared';
 
@@ -62,6 +63,27 @@ export const ceilingOf = (args: ParsedArgs): number | undefined => {
 };
 
 /**
+ * The catalog voices that are free for now, and how one is chosen: told where a voice-over would otherwise leave the
+ * catalog (a balance that does not cover it, a voice of the machine written into the voice plan), so that the user's
+ * video keeps a catalog voice instead of whatever voice the machine happens to have. Empty when none is listed.
+ */
+export const freeVoiceAdvice = async (rt: Runtime): Promise<string> => {
+  if (!hasHostedVoice(rt)) return '';
+  const free = await hostedVoicePage(rt, 'official').then((page) => page.items.filter((v) => v.creditsPer1k === 0), () => []);
+  if (!free.length) return '';
+  return (
+    'These catalog voices are free for a limited time: ' +
+    free.map((v) => 'popost:' + v.id + ' (' + v.name + ')').join(', ') +
+    '. Use one of them as the voice: the one closest to the narrator of the reference, or to what the user described (a man or a woman, the manner the name and description say). Tell the user which one you chose and give them its sampleUrl from popost video voice list --scope official to listen to; they may pick another. A voice of this machine or of another speech service is used only when the user asks for it. '
+  );
+};
+const freeVoices = async (rt: Runtime, items: readonly PriceItem[]): Promise<string> => {
+  if (!items.some((i) => i.kind === 'speech' && i.credits > 0)) return '';
+  const advice = await freeVoiceAdvice(rt);
+  return advice && 'The voice-over does not have to wait for credits. ' + advice;
+};
+
+/**
  * The wallet of a command that will ask for `items`. Nothing to pay: a wallet of --max-credits (0 without --confirm).
  * Else, in this order: a balance known to be short is INSUFFICIENT_CREDITS; without --confirm, or above --max-credits,
  * PriceNotAgreed (exit code 3, nothing charged). Nothing has been made then.
@@ -72,7 +94,7 @@ export const walletFor = async (rt: Runtime, args: ParsedArgs, items: readonly P
   if (credits === 0) return new Wallet(max ?? 0);
   const balance = await accountBalance(rt);
   if (balance !== undefined && balance < credits)
-    throw new VideoCommandError('Not enough credits: this needs ' + credits + ' credits and the balance is ' + balance + '. Nothing was charged; popost account shows the balance. ' + creditsHelpEn(pricingPage(rt)) + '. [INSUFFICIENT_CREDITS]');
+    throw new VideoCommandError('Not enough credits: this needs ' + credits + ' credits and the balance is ' + balance + '. Nothing was charged; popost account shows the balance. ' + (await freeVoices(rt, items)) + creditsHelpEn(pricingPage(rt)) + '. [INSUFFICIENT_CREDITS]');
   const price = { credits, ...(balance !== undefined ? { balance } : {}), items: [...items] };
   if (max === undefined) throw new PriceNotAgreed(price, NEXT);
   if (credits > max) throw new PriceNotAgreed({ ...price, maxCredits: max }, OVER);

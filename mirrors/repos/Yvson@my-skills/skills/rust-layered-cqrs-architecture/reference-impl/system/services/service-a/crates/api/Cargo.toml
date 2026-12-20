@@ -1,0 +1,29 @@
+[package]
+name = "ref-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ref-api"
+path = "src/main.rs"
+
+[dependencies]
+ref-domain = { path = "../domain" }
+ref-application = { path = "../application" }
+ref-persistence = { path = "../persistence" }
+axum.workspace = true
+tower.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+jsonwebtoken.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+tokio.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tower.workspace = true

@@ -36,7 +36,7 @@ Read this for image-post creation, replication and editing, after selecting the 
 
 ## Image services and scene Skills
 
-Apply the shared account/service/fee policy in [onboarding.md](onboarding.md). Image generation recommends the official channel unless the user has chosen a custom service or host tool. Select a supported model from private configuration or the live platform catalogue; do not hard-code a model name. See [providers.md](providers.md) for real image execution, quotes, receipts and recovery. For a selected image service use `settings --channel custom`; for an available Agent image tool use `--channel host`, actually invoke it and import its real output through `image complete`. Neither an arbitrary key nor an imported image proves remote capability.
+Follow the [Skill's image service selection and balance rule](../SKILL.md#image-service-selection-and-insufficient-balance). Choose a supported model from the user's configuration or the live Popost catalog. Use `settings --channel custom` for a user-selected image API and `--channel host` for a user-selected Agent tool. With `host`, invoke the actual tool and import its result through `image complete`. See [providers.md](providers.md) for quotes, receipts, and recovery.
 
 场景 skill 定义内容组织、版式、字体、配色和素材机制。读取后形成当前工程的设计约束；用户明确指定的场景不能静默替换。参考与场景可各司其职，确有冲突才询问。详见 [scene-templates.md](scene-templates.md)。
 

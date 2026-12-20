@@ -7,7 +7,6 @@ import random
 from typing import Optional
 
 from . import log
-from .render import _skill_version
 
 try:
     IS_TTY = bool(sys.stderr is not None and sys.stderr.isatty())
@@ -140,6 +139,10 @@ SOURCE_COMPLETION_ORDER = [
     "devto",
     "v2ex",
     "juejin",
+    "bilibili",
+    "douyin",
+    "weibo",
+    "zhihu",
     "bluesky",
     "truthsocial",
     "polymarket",
@@ -148,6 +151,7 @@ SOURCE_COMPLETION_ORDER = [
     "digg",
     "arxiv",
     "techmeme",
+    "fxmacrodata",
     "news_rss",
     "trustpilot",
     "amazon",
@@ -165,6 +169,10 @@ SOURCE_COMPLETION_META = {
     "devto": ("dev.to", "article", "articles", Colors.GREEN),
     "v2ex": ("V2EX", "topic", "topics", Colors.GREEN),
     "juejin": ("Juejin", "article", "articles", Colors.BLUE),
+    "bilibili": ("Bilibili", "video", "videos", Colors.RED),
+    "douyin": ("Douyin", "video", "videos", Colors.RED),
+    "weibo": ("Weibo", "post", "posts", Colors.RED),
+    "zhihu": ("Zhihu", "content", "contents", Colors.BLUE),
     "bluesky": ("Bluesky", "post", "posts", Colors.BLUE),
     "truthsocial": ("Truth Social", "post", "posts", Colors.CYAN),
     "polymarket": ("Polymarket", "market", "markets", Colors.GREEN),
@@ -173,6 +181,7 @@ SOURCE_COMPLETION_META = {
     "digg": ("Digg", "cluster", "clusters", Colors.YELLOW),
     "arxiv": ("arXiv", "paper", "papers", Colors.RED),
     "techmeme": ("Techmeme", "headline", "headlines", Colors.CYAN),
+    "fxmacrodata": ("FXMacroData", "release", "releases", Colors.GREEN),
     "news_rss": ("News RSS", "story", "stories", Colors.CYAN),
     "trustpilot": ("Trustpilot", "review", "reviews", Colors.GREEN),
     "amazon": ("Amazon", "product", "products", Colors.YELLOW),
@@ -531,134 +540,3 @@ class ProgressDisplay:
             _write_stderr(BIRD_AUTH_HELP)
         else:
             _write_stderr(BIRD_AUTH_HELP_PLAIN)
-
-
-def show_diagnostic_banner(diag: dict):
-    """Show pre-flight source status banner when sources are missing.
-
-    Args:
-        diag: Dict from pipeline.diagnose() with available_sources, x_backend,
-            bird status, provider availability, and native web backend info.
-    """
-    available_sources = set(diag.get("available_sources") or [])
-    has_reddit = "reddit" in available_sources
-    has_scrapecreators = diag.get("has_scrapecreators", False)
-    has_x = "x" in available_sources
-    has_youtube = "youtube" in available_sources
-    has_web = "grounding" in available_sources
-    has_xiaohongshu = "xiaohongshu" in available_sources
-    x_backend = diag.get("x_backend")
-    native_web_backend = diag.get("native_web_backend")
-
-    if has_reddit and has_x and has_youtube and has_web:
-        return
-
-    lines = []
-    utf8 = _stderr_supports_utf8()
-    ok_mark = "✅" if utf8 else "[ok]"
-    err_mark = "❌" if utf8 else "[x]"
-    warn_mark = "⚡" if utf8 else "[!]"
-    dash = "—" if utf8 else "-"
-    branch = "└─" if utf8 else "->"
-    top = "┌─────────────────────────────────────────────────────┐" if utf8 else "+-----------------------------------------------------+"
-    bot = "└─────────────────────────────────────────────────────┘" if utf8 else "+-----------------------------------------------------+"
-    bar = "│" if utf8 else "|"
-
-    if IS_TTY:
-        lines.append(f"{Colors.DIM}{top}{Colors.RESET}")
-        _header = f"/last30days v{_skill_version()} - Source Status"
-        lines.append(f"{Colors.DIM}{bar}{Colors.RESET} {Colors.BOLD}{_header}{Colors.RESET}{' ' * (52 - len(_header))}{Colors.DIM}{bar}{Colors.RESET}")
-        lines.append(f"{Colors.DIM}{bar}{Colors.RESET}                                                     {Colors.DIM}{bar}{Colors.RESET}")
-
-        if has_reddit and has_scrapecreators:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} Reddit{Colors.RESET}    {dash} full threads with comments          {Colors.DIM}{bar}{Colors.RESET}")
-        elif has_reddit:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} Reddit{Colors.RESET}    {dash} public threads (titles + scores)   {Colors.DIM}{bar}{Colors.RESET}")
-        else:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.RED}{err_mark} Reddit{Colors.RESET}    {dash} unavailable                         {Colors.DIM}{bar}{Colors.RESET}")
-
-        if has_x:
-            username = diag.get("bird_username", "")
-            label = f"Bird ({username})" if x_backend == "bird" and username else str(x_backend or "xai").upper()
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} X/Twitter{Colors.RESET} {dash} {label}                          {Colors.DIM}{bar}{Colors.RESET}")
-        else:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.RED}{err_mark} X/Twitter{Colors.RESET} {dash} No X auth or fallback key        {Colors.DIM}{bar}{Colors.RESET}")
-            if diag.get("bird_installed"):
-                lines.append(f"{Colors.DIM}{bar}{Colors.RESET}     {branch} Add AUTH_TOKEN/CT0 or XAI_API_KEY      {Colors.DIM}{bar}{Colors.RESET}")
-            else:
-                lines.append(f"{Colors.DIM}{bar}{Colors.RESET}     {branch} Needs Node.js 22+ (Bird is bundled)           {Colors.DIM}{bar}{Colors.RESET}")
-
-        if has_youtube:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} YouTube{Colors.RESET}   {dash} yt-dlp found                      {Colors.DIM}{bar}{Colors.RESET}")
-        else:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.RED}{err_mark} YouTube{Colors.RESET}   {dash} yt-dlp not installed                {Colors.DIM}{bar}{Colors.RESET}")
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}     {branch} Fix: brew install yt-dlp (free)                {Colors.DIM}{bar}{Colors.RESET}")
-
-        if has_xiaohongshu:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} Xiaohongshu{Colors.RESET} {dash} API connected + logged in         {Colors.DIM}{bar}{Colors.RESET}")
-
-        if has_web:
-            backend = native_web_backend or "native"
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.GREEN}{ok_mark} Web{Colors.RESET}       {dash} {backend} API                       {Colors.DIM}{bar}{Colors.RESET}")
-        else:
-            lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  {Colors.YELLOW}{warn_mark} Web{Colors.RESET}       {dash} Add BRAVE_API_KEY or SERPER_API_KEY {Colors.DIM}{bar}{Colors.RESET}")
-
-        lines.append(f"{Colors.DIM}{bar}{Colors.RESET}                                                     {Colors.DIM}{bar}{Colors.RESET}")
-        lines.append(f"{Colors.DIM}{bar}{Colors.RESET}  Config: {Colors.BOLD}~/.config/last30days/.env{Colors.RESET}                  {Colors.DIM}{bar}{Colors.RESET}")
-        lines.append(f"{Colors.DIM}{bot}{Colors.RESET}")
-    else:
-        lines.append(top)
-        _header_plain = f"/last30days v{_skill_version()} - Source Status"
-        lines.append(f"{bar} {_header_plain}{' ' * (52 - len(_header_plain))}{bar}")
-        lines.append(f"{bar}                                                     {bar}")
-
-        if has_reddit and has_scrapecreators:
-            lines.append(f"{bar}  {ok_mark} Reddit    {dash} full threads with comments          {bar}")
-        elif has_reddit:
-            lines.append(f"{bar}  {ok_mark} Reddit    {dash} public threads (titles + scores)   {bar}")
-        else:
-            lines.append(f"{bar}  {err_mark} Reddit    {dash} unavailable                         {bar}")
-
-        if has_x:
-            lines.append(f"{bar}  {ok_mark} X/Twitter {dash} available                            {bar}")
-        else:
-            lines.append(f"{bar}  {err_mark} X/Twitter {dash} No X auth or fallback key          {bar}")
-            if diag.get("bird_installed"):
-                lines.append(f"{bar}     {branch} Add AUTH_TOKEN/CT0 or XAI_API_KEY           {bar}")
-            else:
-                lines.append(f"{bar}     {branch} Needs Node.js 22+ (Bird is bundled)           {bar}")
-
-        if has_youtube:
-            lines.append(f"{bar}  {ok_mark} YouTube   {dash} yt-dlp found                        {bar}")
-        else:
-            lines.append(f"{bar}  {err_mark} YouTube   {dash} yt-dlp not installed                {bar}")
-            lines.append(f"{bar}     {branch} Fix: brew install yt-dlp (free)                {bar}")
-
-        if has_xiaohongshu:
-            lines.append(f"{bar}  {ok_mark} Xiaohongshu {dash} API connected + logged in         {bar}")
-
-        if has_web:
-            backend = native_web_backend or "native"
-            lines.append(f"{bar}  {ok_mark} Web       {dash} {backend} API available{' ' * max(0, 13 - len(backend))}{bar}")
-        else:
-            lines.append(f"{bar}  {warn_mark} Web       {dash} Add BRAVE_API_KEY or SERPER_API_KEY {bar}")
-
-        lines.append(f"{bar}                                                     {bar}")
-        lines.append(f"{bar}  Config: ~/.config/last30days/.env                  {bar}")
-        lines.append(bot)
-
-    _write_stderr("\n".join(lines) + "\n\n")
-
-
-def print_phase(phase: str, message: str):
-    """Print a phase message."""
-    colors = {
-        "reddit": Colors.YELLOW,
-        "x": Colors.CYAN,
-        "process": Colors.PURPLE,
-        "done": Colors.GREEN,
-        "error": Colors.RED,
-    }
-    color = colors.get(phase, Colors.RESET)
-    arrow = "▸" if _stderr_supports_utf8() else "->"
-    _write_stderr(f"{color}{arrow}{Colors.RESET} {message}\n")

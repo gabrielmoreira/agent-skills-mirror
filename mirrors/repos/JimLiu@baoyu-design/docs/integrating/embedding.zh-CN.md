@@ -153,6 +153,15 @@ Shell 发来的是人做的事。提示是人对 Agent 说的话，绝不是给�
 评论关闭。工具栏在指针进入或框内获得焦点时显示，有待保存的更改时保持可见。页面可用 `?lang=zh-Hans` 指定编辑器语言。
 详见[位置与命令](../spec/embed.zh-CN.md)。
 
+## 设计画布的位置与嵌入
+
+设计画布的位置有页面（`#page=<id>`）、画板（`#artboard-<name>`）和 Prototype 视图里运行的一屏（`#play-<name>`）。
+显示画布时 `onPlace` 给出 `#page=<id>`，运行某一屏时给出 `#play-<name>`；`goto` 接受其中任何一种。要嵌入单块画板，
+直接用带 `#artboard-<name>` 或 `#play-<name>` 的地址创建外层 iframe：画布只显示这一块画板，只读，没有 Shell 顶栏。
+可交互画板会运行，`onPlace` 跟着它的链接切到的那一屏（`#play-<name>`）；其他画板报 `#artboard-<name>`。在这里
+`goto` 到另一块画板就切过去；`goto` 到页面或画布上没有的画板则不动，并再告诉你一次当前位置。
+详见[位置与命令](../spec/embed.zh-CN.md)。
+
 ## 页面上下文
 
 人可能在页面上选中某些东西，然后在你的聊天里打字。以所有者会话的身份读取他选中的内容，和他的消息一起交给 Agent（功能 `view.context`）。来自 [`examples/harness-node/main.mjs`](../../examples/harness-node/main.mjs)：

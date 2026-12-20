@@ -7,6 +7,8 @@ Reads a JSON board description and writes a self-contained SVG file
 Usage:
     python3 lavagna.py board.json            -> writes board.svg and board.html
     python3 lavagna.py board.json out.svg    -> writes out.svg and out.html
+    python3 lavagna.py lavagne/*.json --sheet="Thursday session"
+        -> every board, plus lavagne/index.html: all boards on one printable page
 
 board.svg is the static board. board.html is the interactive board: drag the
 players, play the example (ball path, runs and dribbles), save PNG or SVG.
@@ -18,6 +20,7 @@ numbers or labels covered, hidden arrowheads, runs that move nobody, dot
 counts against "expect"). Warnings go to stderr; fix them and run again.
     --check    only run the checks, write no files
     --strict   exit with code 2 if there are warnings (for CI)
+    --sheet[="title"]  also write index.html with every board, in file order
 
 Coordinates are in metres on a 105 x 68 pitch, seen from above:
 x = 0 is our goal line (we attack left to right), y = 0 is the top touchline.
@@ -355,6 +358,9 @@ def render(spec):
     for b in spec.get("balls", []):
         body += draw_ball(b)
     body.append('</g>')
+    # opaque header and footer bands: on a small view the pitch would show through
+    body.append(f'<rect x="{vx}" y="{vy-head}" width="{vw}" height="{head}" fill="#123b24"/>')
+    body.append(f'<rect x="{vx}" y="{vy+vh}" width="{vw}" height="{foot}" fill="#123b24"/>')
     # header
     title = escape(spec.get("title", ""))
     sub = escape(spec.get("subtitle", ""))
@@ -368,16 +374,21 @@ def render(spec):
         body.append(f'<text x="{vx+16}" y="{cy+16*i}" fill="#cfe8d6" font-size="11.5" '
                     f'font-style="italic">{escape(line)}</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy-head} {vw} {total_h}" '
-            f'width="{vw:.0f}" height="{total_h:.0f}" font-family="Helvetica, Arial, sans-serif">\n'
+            f'width="{vw:.0f}" height="{total_h:.0f}" font-family="Helvetica, Arial, sans-serif" '
+            f'role="img">\n<title>{title}</title>\n<desc>{sub}</desc>\n'
             + "\n".join(body) + "\n</svg>\n")
 
 UI = {
-    "it": {"play": "▶ Guarda l'esempio", "reset": "↺ Posizioni iniziali", "arrows": "Frecce sì/no",
-           "png": "⬇ Salva PNG", "svg": "⬇ Salva SVG",
-           "hint": "Trascina i giocatori per spostarli. «Guarda l'esempio» anima palla e movimenti."},
-    "en": {"play": "▶ Play the example", "reset": "↺ Starting positions", "arrows": "Arrows on/off",
-           "png": "⬇ Save PNG", "svg": "⬇ Save SVG",
-           "hint": "Drag the players to move them. \u201cPlay the example\u201d animates the ball and the runs."},
+    "it": {"play": "▶ Guarda l'esempio", "step": "⏭ Un passo", "reset": "↺ Posizioni iniziali",
+           "arrows": "Frecce sì/no", "png": "⬇ Salva PNG", "svg": "⬇ Salva SVG", "print": "🖨 Stampa",
+           "hint": "Trascina i giocatori per spostarli. «Guarda l'esempio» anima palla e movimenti; "
+                   "«Un passo» mostra un passaggio alla volta, per spiegarlo alla squadra.",
+           "open": "Apri la lavagna interattiva", "sheet": "Lavagne"},
+    "en": {"play": "▶ Play the example", "step": "⏭ One step", "reset": "↺ Starting positions",
+           "arrows": "Arrows on/off", "png": "⬇ Save PNG", "svg": "⬇ Save SVG", "print": "🖨 Print",
+           "hint": "Drag the players to move them. \u201cPlay the example\u201d animates the ball and "
+                   "the runs; \u201cOne step\u201d shows one pass at a time, to explain it to the team.",
+           "open": "Open the interactive board", "sheet": "Boards"},
 }
 
 
@@ -481,26 +492,26 @@ HTML_JS = r"""
     var n = pts.length - 1, k = Math.min(Math.floor(t * n), n - 1), f = t * n - k;
     return [pts[k][0] + (pts[k+1][0] - pts[k][0]) * f, pts[k][1] + (pts[k+1][1] - pts[k][1]) * f];
   }
-  var playing = false, timers = [];
+  var busy = false, timers = [], next = 0;   // next = index of the next step to show
+  var DUR = 1200, PAUSE = 300;
   function placePlayer(g, act, q) {
     // move the dot so that its centre follows the run: start offset + path progress
     var dx = act.start[0] - act.origin[0] + (q[0] - act.pts[0][0]);
     var dy = act.start[1] - act.origin[1] + (q[1] - act.pts[0][1]);
     g.setAttribute('transform', 'translate(' + dx + ',' + dy + ')');
   }
-  function play() {
-    if (playing || !DATA.steps.length) return;
-    reset(); playing = true;
+  function prepare() {
+    reset(); next = 0;
     var hasBall = DATA.steps.some(function (st) { return st.some(function (a) { return a.type !== 'run'; }); });
     if (hasBall) { balls.style.display = 'none'; }
     arrows.forEach(function (a) { a.style.opacity = '0.15'; });
-    var i = 0, t0 = null, DUR = 1200, PAUSE = 300;
+  }
+  function runStep(i, done) {
+    var step = DATA.steps[i], t0 = null;
+    busy = true;
+    step.forEach(function (act) { if (arrows[act.index]) arrows[act.index].style.opacity = '1'; });
     function frame(ts) {
-      var step = DATA.steps[i];
-      if (t0 === null) {
-        t0 = ts;
-        step.forEach(function (act) { if (arrows[act.index]) arrows[act.index].style.opacity = '1'; });
-      }
+      if (t0 === null) t0 = ts;
       var t = Math.min((ts - t0) / DUR, 1);
       step.forEach(function (act) {
         var q = at(act.pts, t);
@@ -512,22 +523,38 @@ HTML_JS = r"""
         if (act.player >= 0 && players[act.player]) placePlayer(players[act.player], act, q);
       });
       if (t < 1) { requestAnimationFrame(frame); return; }
-      i += 1;
-      if (i < DATA.steps.length) {
-        t0 = null;
-        timers.push(setTimeout(function () { requestAnimationFrame(frame); }, PAUSE));
-        return;
-      }
-      timers.push(setTimeout(function () { playing = false; reset(); }, 1800));
+      busy = false; next = i + 1; if (done) done();
     }
     requestAnimationFrame(frame);
   }
+  function play() {
+    if (busy || !DATA.steps.length) return;
+    prepare();
+    function go(i) {
+      runStep(i, function () {
+        if (i + 1 < DATA.steps.length) {
+          timers.push(setTimeout(function () { go(i + 1); }, PAUSE));
+        } else {
+          busy = true;
+          timers.push(setTimeout(function () { busy = false; reset(); }, 1800));
+        }
+      });
+    }
+    go(0);
+  }
+  function stepOnce() {
+    // one step per click: the coach explains, then shows the next move
+    if (busy || !DATA.steps.length) return;
+    if (next === 0 || next >= DATA.steps.length) prepare();
+    runStep(next);
+  }
   function reset() {
-    if (playing) return;
+    if (busy) return;
     timers.forEach(clearTimeout); timers = [];
     players.forEach(function (g) { g.dx = 0; g.dy = 0; g.removeAttribute('transform'); });
     mball.style.display = 'none'; balls.style.display = '';
     arrows.forEach(function (a) { a.style.opacity = ''; });
+    next = 0;
   }
   var arrowsOn = true;
   function toggleArrows() {
@@ -555,6 +582,8 @@ HTML_JS = r"""
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source());
   }
   document.getElementById('b-play').onclick = play;
+  document.getElementById('b-step').onclick = stepOnce;
+  document.getElementById('b-print').onclick = function () { window.print(); };
   document.getElementById('b-reset').onclick = reset;
   document.getElementById('b-arrows').onclick = toggleArrows;
   document.getElementById('b-png').onclick = savePng;
@@ -568,9 +597,10 @@ def render_html(spec, svg, name):
     ui = UI.get(lang, UI["en"])
     data = json.dumps({"steps": build_steps(apply_kind(spec)), "name": name}).replace("</", "<\\/")
     svg_inline = svg.strip()
-    btn = ('<button id="b-play">{play}</button><button id="b-reset">{reset}</button>'
-           '<button id="b-arrows">{arrows}</button><button id="b-png">{png}</button>'
-           '<button id="b-svg">{svg}</button>').format(**{k: escape(v) for k, v in ui.items()})
+    btn = ('<button id="b-play">{play}</button><button id="b-step">{step}</button>'
+           '<button id="b-reset">{reset}</button><button id="b-arrows">{arrows}</button>'
+           '<button id="b-png">{png}</button><button id="b-svg">{svg}</button>'
+           '<button id="b-print">{print}</button>').format(**{k: escape(v) for k, v in ui.items()})
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -586,6 +616,7 @@ def render_html(spec, svg, name):
   .hint {{ font-size: 13px; opacity: .8; padding: 0 12px 8px; }}
   #board {{ padding: 0 12px 12px; }}
   #board svg {{ width: 100%; max-width: 1200px; height: auto; display: block; user-select: none; }}
+  @media print {{ .bar, .hint {{ display: none; }} body {{ background: #fff; }} #board {{ padding: 0; }} }}
 </style>
 </head>
 <body>
@@ -688,7 +719,15 @@ def check_board(spec):
             nx, ny = min(max(x, bx0), bx1), min(max(y, by0), by1)
             if (x - nx) ** 2 + (y - ny) ** 2 < DOT_R ** 2:
                 warn.append(f"{what} is covered by {name(k)}")
-    # 5. numbers of the card
+    # 5. title and subtitle must fit the board width
+    vw_px = (x1 - x0 + 2 * PAD) * S
+    if 11.0 * len(spec.get("title", "")) > vw_px - 32:
+        warn.append(f'title is too long for this board ({len(spec["title"])} characters, '
+                    f'about {int((vw_px - 32) / 11)} fit): shorten it')
+    if 7.3 * len(spec.get("subtitle", "")) > vw_px - 32:
+        warn.append(f'subtitle is too long for this board ({len(spec["subtitle"])} characters, '
+                    f'about {int((vw_px - 32) / 7.3)} fit): shorten it')
+    # 6. numbers of the card
     exp = spec.get("expect")
     if isinstance(exp, dict):
         for team, n in exp.items():
@@ -698,43 +737,104 @@ def check_board(spec):
     return warn
 
 
+def render_sheet(items, title):
+    """One printable page with every board of a session or week, in order."""
+    first = items[0][0] if items else {}
+    lang = first.get("lang") or ("it" if first.get("credit", "").startswith("Metodologia") else "en")
+    ui = UI.get(lang, UI["en"])
+    cards = []
+    for spec, svg, html_name in items:
+        cards.append(f'<section class="board">{svg.strip()}'
+                     f'<p><a href="{escape(html_name)}">{escape(ui["open"])}: '
+                     f'{escape(spec.get("title", ""))}</a></p></section>')
+    page_title = escape(title or ui["sheet"])
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{page_title}</title>
+<style>
+  body {{ margin: 0 auto; max-width: 1100px; padding: 12px; background: #0d2a1a; color: #e8f3ec;
+         font-family: Helvetica, Arial, sans-serif; }}
+  h1 {{ font-size: 22px; margin: 6px 0 14px; }}
+  .board {{ margin: 0 0 22px; }}
+  .board svg {{ width: 100%; height: auto; display: block; }}
+  a {{ color: #9fd0ff; }}
+  @media print {{
+    body {{ background: #fff; color: #000; max-width: none; padding: 0; }}
+    .board {{ break-inside: avoid; page-break-inside: avoid; margin: 0 0 8mm; }}
+    .board svg {{ max-height: 125mm; width: auto; max-width: 100%; margin: 0 auto; }}
+    .board p {{ display: none; }}
+  }}
+</style>
+</head>
+<body>
+<h1>{page_title}</h1>
+{chr(10).join(cards)}
+</body>
+</html>
+"""
+
+
 
 def main():
+    import glob
+    flags = {a.split("=", 1)[0]: (a.split("=", 1)[1] if "=" in a else True)
+             for a in sys.argv[1:] if a.startswith("--")}
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    if not args:
+    inputs, out_arg = [], None
+    for a in args:
+        if a.lower().endswith(".svg"):
+            out_arg = a
+        elif any(c in a for c in "*?["):
+            inputs += sorted(glob.glob(a))          # Windows shells do not expand globs
+        else:
+            inputs.append(a)
+    if not inputs:
         print(__doc__)
         sys.exit(1)
-    src = args[0]
-    dst = args[1] if len(args) > 1 else src.rsplit(".", 1)[0] + ".svg"
-    try:
-        with open(src, encoding="utf-8") as f:
-            spec = json.load(f)
-    except (OSError, json.JSONDecodeError) as e:
-        sys.exit(f"lavagna.py: cannot read {src}: {e}")
-    boards = spec if isinstance(spec, list) else [spec]
-    total = 0
-    for i, b in enumerate(boards):
-        out = dst if len(boards) == 1 else dst.rsplit(".", 1)[0] + f"-{i+1}.svg"
+    if out_arg and len(inputs) > 1:
+        sys.exit("lavagna.py: an output .svg name works with one input file only")
+    total, sheet_items = 0, []
+    for src in inputs:
         try:
-            svg = render(b)                 # also sets pitch size and view
-            warnings = check_board(apply_kind(b))
-        except (KeyError, TypeError, ValueError, IndexError) as e:
-            sys.exit(f"lavagna.py: board {i+1} is not valid ({e!r}); "
-                     "see references/lavagna-tattica.md for the format")
-        for w in warnings:
-            print(f"WARNING board {i+1}: {w}", file=sys.stderr)
-        total += len(warnings)
-        if "--check" in flags:
-            continue
-        with open(out, "w", encoding="utf-8") as f:
-            f.write(svg)
-        print(out)
-        html_out = out.rsplit(".", 1)[0] + ".html"
-        name = html_out.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
-        with open(html_out, "w", encoding="utf-8") as f:
-            f.write(render_html(b, svg, name))
-        print(html_out)
+            with open(src, encoding="utf-8") as f:
+                spec = json.load(f)
+        except (OSError, json.JSONDecodeError) as e:
+            sys.exit(f"lavagna.py: cannot read {src}: {e}")
+        dst = out_arg or src.rsplit(".", 1)[0] + ".svg"
+        boards = spec if isinstance(spec, list) else [spec]
+        for i, b in enumerate(boards):
+            out = dst if len(boards) == 1 else dst.rsplit(".", 1)[0] + f"-{i+1}.svg"
+            where = src if len(boards) == 1 else f"{src} board {i+1}"
+            try:
+                svg = render(b)                 # also sets pitch size and view
+                warnings = check_board(apply_kind(b))
+            except (KeyError, TypeError, ValueError, IndexError) as e:
+                sys.exit(f"lavagna.py: {where} is not valid ({e!r}); "
+                         "see references/lavagna-tattica.md for the format")
+            for w in warnings:
+                print(f"WARNING {where}: {w}", file=sys.stderr)
+            total += len(warnings)
+            if "--check" in flags:
+                continue
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(svg)
+            print(out)
+            html_out = out.rsplit(".", 1)[0] + ".html"
+            name = html_out.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
+            with open(html_out, "w", encoding="utf-8") as f:
+                f.write(render_html(b, svg, name))
+            print(html_out)
+            sheet_items.append((b, svg, name + ".html"))
+    if "--sheet" in flags and sheet_items:
+        folder = inputs[0].replace("\\", "/").rsplit("/", 1)[0] if "/" in inputs[0].replace("\\", "/") else "."
+        title = flags["--sheet"] if isinstance(flags["--sheet"], str) else ""
+        sheet_out = folder + "/index.html"
+        with open(sheet_out, "w", encoding="utf-8") as f:
+            f.write(render_sheet(sheet_items, title))
+        print(sheet_out)
     print(f"checks: {total} warning(s)" if total else "checks: OK, no warnings")
     if total and "--strict" in flags:
         sys.exit(2)

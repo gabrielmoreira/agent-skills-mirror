@@ -21,7 +21,7 @@ Ask with the question tool when the harness has one; otherwise ask in chat.
 
 Files: `OUT` holds what lasts, in `<project>/.ux-brainstorm/<YYYYMMDD>-<slug>/`, with `.ux-brainstorm/` added to the file `git rev-parse --git-path info/exclude` prints (this works in worktrees too); outside a git repo, `./.ux-brainstorm/<YYYYMMDD>-<slug>/`. `RUN` holds working files: the harness's scratchpad when it has one, otherwise `OUT`.
 
-Subagents don't load this skill. Brief each with this file's path and the part it runs (step 3 for research; [references/prototyping.md](references/prototyping.md) for builders and reviewers), plus `decisions.md`, `references.md`, and the base. Start researchers as the `scout` role in [roles.md](../chef/roles.md), builders as `build`, and reviewers as `judge`.
+Subagents don't load this skill. Brief each with this file's path and the part it runs (step 3 for research; [references/prototyping.md](references/prototyping.md) for builders and reviewers), plus `decisions.md`, `references.md`, and the base. Start researchers as [MECHANICAL](../chef/roles.md) agents, builders as [BUILD](../chef/roles.md) agents, and reviewers as [REVIEW](../chef/roles.md) agents.
 
 ## 1. Map what exists
 

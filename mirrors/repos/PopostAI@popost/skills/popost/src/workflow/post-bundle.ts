@@ -41,7 +41,7 @@ const utcNow = (rt: Runtime): string => `${rt.now().toISOString().slice(0, 19)}+
 export const PLATFORM_HOSTS: Readonly<Record<Platform, readonly string[]>> = {
   douyin: ['douyin.com', 'iesdouyin.com'],
   tiktok: ['tiktok.com'],
-  xiaohongshu: ['xiaohongshu.com', 'xhslink.com'],
+  xiaohongshu: ['xiaohongshu.com', 'rednote.com', 'xhslink.com', 'xhslink.cn'],
   instagram: ['instagram.com'],
   x: ['x.com', 'twitter.com', 't.co'],
   youtube: ['youtube.com', 'youtu.be', 'youtube-nocookie.com'],

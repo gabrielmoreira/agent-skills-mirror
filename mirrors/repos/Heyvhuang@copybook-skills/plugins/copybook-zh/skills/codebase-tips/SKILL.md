@@ -1,17 +1,17 @@
 ---
 name: codebase-tips
-description: "Codebase · 32 tips: repo index and map, coding principles, AGENTS.md, scope rules."
+description: "Codebase · 33 tips: repo index and map, coding principles, AGENTS.md, scope rules."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Codebase · 32 tips
+# Codebase · 33 tips
 
-Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 33 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 137 tips.
+- If none fits, say so and suggest copybook, which looks through all 140 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -36,6 +36,7 @@ Copybook's 32 tips on codebase, most saved first. Each tip's text, where it goes
 | [Claude Code permissions: deny, ask and allow commands](references/deny-ask-and-allow-permissions.md) `deny-ask-and-allow-permissions` | Claude deleted a config that 'looked unused': risky commands blocked, pushes ask first, routine ones run, deny always wins. |
 | [Ask before edge-case code: one AGENTS.md line](references/ask-before-edge-case-code.md) `ask-before-edge-case-code` | The agent codes for races that never happen: one line makes it state the risk and the odds, then wait for your OK. |
 | [Claude Code project instructions from your sessions](references/instructions-from-your-sessions.md) `instructions-from-your-sessions` | Background you re-explain every new session: pulled from your last 20 sessions and written up as project instructions. |
+| [Claude Code auto memory review against code](references/claude-code-memory-review.md) `claude-code-memory-review` | Claude Code feels dumber the longer you use it: stale or unverified memory notes quoted, smallest change suggested for each. |
 | [\~/.codex and \~/.claude sorted before cleanup](references/codex-and-claude-sorted.md) `codex-and-claude-sorted` | A cleanup that could delete your chats: items sorted Keep, History, Work, Clearable or Unknown, each command approved by you. |
 | [Mod ideas from your last 20 sessions](references/mod-ideas-from-20-sessions.md) `mod-ideas-from-20-sessions` | Requests you repeat, commands you stop or undo, how you check changes: ranked by how much each would help, your words quoted. |
 | [/teach: strategic programming on your project](references/teach-strategic-programming.md) `teach-strategic-programming` | Spend tokens learning what AI can't replace: 3 questions about your codebase, then MISSION.md, a curriculum and lessons on it. |

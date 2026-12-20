@@ -1,6 +1,6 @@
 # 图像通道与真实执行
 
-Installation, service selection and spending authorization follow [onboarding.md](onboarding.md) for image posts and image assets used in videos. Preserve an existing user-selected host/custom route; the video task does not change its image provider. This reference describes actual image execution, not video-model compatibility.
+Follow the [Skill's image service selection and balance rule](../SKILL.md#image-service-selection-and-insufficient-balance) for image posts and image assets used in videos. See [onboarding](onboarding.md) for installation and spending authorization.
 
 项目 settings 保存 channel=official|host|custom 和可选 model，不保存密钥。`image` 命令统一管理任务；每个正式素材有自己的 id，唯一整组构图任务 id 固定 composition、count=1。
 
@@ -25,7 +25,7 @@ official 通道由 popost CLI 自身直接调用 popost.ai 平台 OpenAPI（HTTP
 |---|---|
 | UNAUTHORIZED / FORBIDDEN | Resolve the invalid Key or missing permission privately; do not treat it as insufficient credits. Use the key page for the current origin; never request a Key in chat. |
 | INVALID_REQUEST | 参数不合法，逐条列出 issues；修正后重新报价 |
-| INSUFFICIENT_CREDITS | Show required/balance when known and give the user the pricing page the message names (`details.pricingUrl`, also `pricing` in `account`), once: buying is their choice, and they may go on with their own Agent's image or video tools or another API service they set up. `details.reason: "free_plan"` means the account that is short is a free one: it has a few link parses at no charge (`link quote` shows `freeParses`); whatever balance it holds is spent like any other. A quote the balance does not cover still exits 1 with its price in `billing` (`creditsPerImage`, `totalCredits`, `balance`); a batch quote lists each job's `credits` and the sum as `requiredCredits`. No quote id is recorded, so quote again after a top-up; retain local references and user-selected custom / host generation. No automatic billing fallback. |
+| INSUFFICIENT_CREDITS | For image generation, follow the [Skill's image balance rule](../SKILL.md#image-service-selection-and-insufficient-balance) at quote time or on a submission refusal. A single image quote reports the price and balance in `billing` (`creditsPerImage`, `totalCredits`, `balance`). A batch reports per-job `credits`, the balance, and the required total in `requiredCredits` when jobs were refused for insufficient balance, or `totalCredits` when all jobs were quoted individually. Check the batch balance even when some quote IDs are present. For link parsing, follow the [Skill's link parsing balance rule](../SKILL.md#insufficient-balance-for-link-parsing). For a clip, follow the [Skill's video balance rule](../SKILL.md#insufficient-balance-for-new-video-clips). For other operations, see [onboarding](onboarding.md#exceptions-and-delivery). `details.reason: "free_plan"` identifies a free account. Its free link parses appear in `link quote`, and its credit balance can still pay for eligible operations. |
 | CREDIT_LIMIT_EXCEEDED | 实际计价超过已确认上限，平台拒绝且未扣费：重新报价并确认 |
 | RATE_LIMITED | 限流：按 retryAfterSeconds 等待后再操作 |
 | CLI_VERSION_TOO_OLD | Skill 版本低于平台要求：请用户更新 popost Skill |

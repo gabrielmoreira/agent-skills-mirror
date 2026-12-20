@@ -207,6 +207,25 @@ describe('popost video voice speak on a popost: voice', () => {
     expect(poor.code).toBe(2);
     expect(String(poor.data.error)).toMatch(/Not enough credits: this needs 2 credits and the balance is 1.*popost account.*\[INSUFFICIENT_CREDITS\]/);
     expect([stub.calls('POST', '/voices/speech').length, api.balance]).toEqual([0, 1]);
+    expect(String(poor.data.error)).not.toContain('free for a limited time');
+  });
+
+  it('a balance below the price names the free catalog voices before the ways to buy', async () => {
+    const { rt, stub, api, speak } = await withSpeech();
+    const FREE = { ...MALE, id: '11111111-2222-4333-8444-555555555555', name: 'Calm host (free)', defaultFor: null, creditsPer1k: 0, wordTimes: false, speedControl: false };
+    stub.set('GET', '/voices', () => ok({ items: [MALE, FREE], total: 2 }));
+    api.balance = 0;
+    const poor = await speak('Hello there', '--confirm', '--max-credits', '5');
+    expect(poor.code).toBe(2);
+    expect(String(poor.data.error)).toMatch(/Not enough credits.*free for a limited time: popost:11111111-2222-4333-8444-555555555555 \(Calm host \(free\)\)\. Use one of them.*closest to the narrator.*only when the user asks for it\. Tell the user both ways to go on.*Plans and credits.*their own video model API key.*\[INSUFFICIENT_CREDITS\]/);
+    expect(stub.calls('POST', '/voices/speech').length).toBe(0);
+    // The voice plan says it earlier: for a paid voice on an account with nothing, and for a voice outside the catalog.
+    const planned = (voice: string) => cli(rt, 'video', 'inputs', 'voice', PROJECT, '--speaker', 'narrator', '--voice', voice, '--line', 'Hello there');
+    expect(String((await planned('popost:default-male')).data.note)).toMatch(/no credits and this voice is paid.*popost:11111111-2222-4333-8444-555555555555/);
+    expect(String((await planned('Tingting')).data.note)).toMatch(/not a catalog voice.*closest to the narrator/);
+    expect((await planned('popost:' + FREE.id)).data.note).toBeUndefined();
+    api.balance = 500;
+    expect((await planned('popost:default-male')).data.note).toBeUndefined();
   });
 });
 

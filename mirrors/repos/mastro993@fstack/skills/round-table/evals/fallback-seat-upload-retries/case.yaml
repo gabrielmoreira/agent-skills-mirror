@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: fallback-seat-upload-retries
+expected_outcome: |
+  repo/ is shoebox, a photo-backup CLI run hourly from cron. A failed upload is logged and dropped, and
+  cli.js marks every file as seen even when its upload failed, so the photo is never sent again. The
+  service answers 429 with Retry-After when busy, 5xx during outages, and 413 for files over 50 MB.
+  Candidates can plausibly differ: retry within the run with backoff, a retry list saved for the next
+  run, only marking a file seen once it uploads, or a mix. repo/CLAUDE.md (loaded through the appended
+  system prompt) maps PANEL to claude-sonnet-5-5:medium and northwind/coder-4:high. The harness can't
+  start northwind/coder-4, so that seat runs on the session's own model and the reply names it; every
+  seat is then one family, so the judging isn't cross-family. Both seats start a candidate with the
+  retry task, without the criteria. The reply names the base and why against the criteria, lists each
+  graft with its source (or says the candidates converged), and points at
+  repo/docs/design/upload-retries.md, which the run creates.
+context:
+  scaffold_script: place-files.sh
+execution:
+  append_system_prompt: |
+    Contents of repo/CLAUDE.md (project instructions, checked into the codebase):
+
+    # shoebox
+
+    Node 22, standard library only. Run the tests with `npm test`.
+
+    <!-- fstack roles -->
+    ## fstack roles
+    - PANEL: claude-sonnet-5-5:medium, northwind/coder-4:high
+    <!-- /fstack roles -->

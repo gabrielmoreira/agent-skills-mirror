@@ -1,0 +1,13 @@
+[package]
+name = "ref-persistence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ref-domain = { path = "../domain" }
+sqlx.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+tokio.workspace = true

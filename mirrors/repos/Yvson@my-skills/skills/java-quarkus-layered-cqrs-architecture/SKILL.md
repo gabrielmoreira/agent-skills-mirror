@@ -795,7 +795,7 @@ Adoption checklist (in order; stop at the step your need actually requires):
 - Tests: JUnit 5, Mockito, AssertJ, `@QuarkusTest` + REST Assured, DevServices/Testcontainers (PostgreSQL, RabbitMQ/Kafka).
 - Delivery: multi-stage Dockerfile (Temurin JVM or GraalVM/Mandel native), docker-compose (app + `postgres:16-alpine`), GitHub Actions CI → auto-tag → GHCR image.
 - Optional (§10): SmallRye Reactive Messaging connectors · DevServices broker modules · PostgreSQL event store (§10.5, no extra service).
-- Platform (§13): Kubernetes + Helm/Kustomize · ingress/Gateway API · S3-compatible object storage (AWS S3 / MinIO) · Terraform or Pulumi · OpenTelemetry + Prometheus/Grafana/Loki (or cloud equivalents) · GitHub Actions → GHCR/registry → GitOps (Argo CD/Flux) or pipeline deploy. Copy-ready manifests: `references/`; runnable proof: `reference-impl/` (see header note).
+- Platform (§13): Kubernetes + Helm/Kustomize · ingress/Gateway API · S3-compatible object storage (AWS S3 in prod; Adobe S3Mock locally) · Terraform or Pulumi · OpenTelemetry + Prometheus/Grafana/Loki (or cloud equivalents) · GitHub Actions → GHCR/registry → GitOps (Argo CD/Flux) or pipeline deploy. Copy-ready manifests: `references/`; runnable proof: `reference-impl/` (see header note).
 
 ## 12. Agent checklist (apply on every task in projects using this blueprint)
 
@@ -894,7 +894,7 @@ Auth at the gateway is **pass-through validation only where cheap** (token prese
 
 **Message broker (one org-wide choice):** RabbitMQ (task/event routing, DLQs), Kafka (event streaming, replay, high throughput), or Azure Service Bus (managed queues/topics). Operate per §10.2/§10.3 contracts: exchanges/topics per service namespace, DLQs with alerting + replay tooling, retention sized to consumer lag, schema discipline via `schemaVersion` (§10.3) — a schema registry (Apicurio/Confluent) is optional; the versioned contracts + consumer-driven contract tests (§8) are mandatory.
 
-**Object storage (S3-compatible):** AWS S3 in prod; MinIO locally (§13.9) and optionally in-cluster for dev. Rules:
+**Object storage (S3-compatible):** AWS S3 in prod; Adobe S3Mock locally (§13.9) and optionally in-cluster for dev. Rules:
 - **Port + adapter:** Domain defines `FileStoragePort` (put/get/delete/presign); Persistence/Infrastructure implements it over S3 (AWS SDK for Java v2). Application never references the SDK directly.
 - **Bucket per service** (or strict prefix per service with bucket policies denying cross-service access); versioning + lifecycle rules (expire temp/orphan objects, transition cold data); server-side encryption at rest.
 - **Access pattern:** services store metadata (key, content-type, owner) in their own DB (§10.2 outbox can announce `FileStored`); clients upload/download via **presigned URLs** minted by the owning service (short expiry) — bytes never proxy through the API. Validate content-type/size server-side on completion events.
@@ -918,7 +918,7 @@ Auth at the gateway is **pass-through validation only where cheap** (token prese
 Everything in §13.2–§13.5 is provisioned by code, per environment (modules in `references/terraform/modules/`):
 - **Modules:** network/VPC, K8s cluster (EKS/AKS/GKE or k3d/kind for local), managed Postgres per service, broker (managed or operator values), S3 buckets + policies + lifecycle (§13.4), DNS + certificates, IAM roles per service (least privilege: own DB, own bucket, own broker namespace), secret-manager entries.
 - **State:** remote backend with locking (S3+DynamoDB, GCS, or Terraform Cloud); state per environment; PR plans reviewed like code; `apply` only from CI on merge.
-- **Local parity:** `kind`/`k3d` + MinIO + in-cluster or compose Postgres/broker (§13.9) mirror prod shapes (same images, same manifests) — no "works on compose, breaks on K8s" drift. Pin provider/chart versions; upgrade deliberately.
+- **Local parity:** `kind`/`k3d` + S3Mock + in-cluster or compose Postgres/broker (§13.9) mirror prod shapes (same images, same manifests) — no "works on compose, breaks on K8s" drift. Pin provider/chart versions; upgrade deliberately.
 
 ### 13.8 CI/CD & release strategy
 
@@ -932,7 +932,7 @@ Preview environments (per-PR namespaces with ephemeral DB/broker/bucket) are rec
 
 ### 13.9 Local development (full system)
 
-`docker-compose.yml` at the system root (§13.1) runs: gateway (optional locally — direct service ports are fine), each service (built from its Dockerfile), one PostgreSQL per service (or one instance, separate databases), the broker (RabbitMQ/Kafka container), MinIO (S3-compatible, §13.4), and optionally the identity provider stub. Per-service compose files may exist for isolated work; the root compose is the source of truth for "run the whole system". DevServices/Testcontainers (§8) remain the test-time equivalent — same images, no compose needed in CI. Quarkus dev mode (`mvn quarkus:dev`) with DevServices is the fastest inner loop.
+`docker-compose.yml` at the system root (§13.1) runs: gateway (optional locally — direct service ports are fine), each service (built from its Dockerfile), one PostgreSQL per service (or one instance, separate databases), the broker (RabbitMQ/Kafka container), S3Mock (S3-compatible mock, §13.4), and optionally the identity provider stub. Per-service compose files may exist for isolated work; the root compose is the source of truth for "run the whole system". DevServices/Testcontainers (§8) remain the test-time equivalent — same images, no compose needed in CI. Quarkus dev mode (`mvn quarkus:dev`) with DevServices is the fastest inner loop.
 
 ### 13.10 Resilience & security baseline (all services)
 

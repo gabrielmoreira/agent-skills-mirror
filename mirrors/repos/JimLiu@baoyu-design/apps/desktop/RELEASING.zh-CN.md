@@ -64,7 +64,12 @@ gh workflow run desktop-release.yml --ref main -f mode=validate
 gh workflow run desktop-release.yml --ref main -f mode=package
 ```
 
-所有模式都先校验 tag 输入，检出后确认提交在 `origin/main` 上，再执行仓库代码、访问签名凭据。
+所有模式都由 `plan` 先校验 tag 输入，检出后确认提交在 `origin/main` 上，再执行仓库代码、访问签名凭据。
+所有任务都检出同一提交。`package` 和 `publish` 模式下，两个平台的开发版测试与打包并行。
+macOS 启动器测试会重写内置运行时，因此单独使用一台 runner。每台 runner 内的测试文件仍串行执行。
+只有 macOS 打包任务会在类型检查通过后导入签名凭据。候选包可能先生成，必须等三项测试任务和两个平台的
+打包任务都通过才能发布。
+
 `package` 构建并测试 runtime 与桌面应用，签名、公证 App 和 DMG，只上传 ZIP、DMG、两份 `.sha256` 与
 `release.json`、`open-artifacts-updates-darwin-arm64.json`，以及给 Open Artifact 0.19.x 用的更新文件
 （`Open-Artifact-<VERSION>-darwin-arm64.zip` 和 `desktop-updates-darwin-arm64.json`，见[下文](#从-open-artifact-019x-升级)）
@@ -89,22 +94,23 @@ gh workflow run desktop-release.yml --ref main -f mode=publish -f tag=desktop-v<
 
 重试 0.27.0 的 Windows 检查时，使用上面的手动命令。工作流会确认 `e49bfe2e8f` 已在 main 上，
 且只改动了 `test/lib/editing.ts` 和 `test/settings.test.ts`。Windows 使用这两处修复运行完整的
-开发版检查，随后还原文件。打包前必须确保工作区干净，打包版测试全部使用原标签中的文件。
+开发版测试，随后在测试目录中还原文件。打包前必须确保工作区干净，打包版测试全部使用原标签中的文件。
 
 重试 0.28.0 的 macOS 检查时，也使用上面的手动命令。工作流会确认固定的启动等待超时测试修复已在
-main 上，且只改动了 `test/dev-runner.test.ts`；完整检查使用该修复，打包和测试签名应用前还原原标签的文件。
+main 上，且只改动了 `test/dev-runner.test.ts`。只有启动器测试使用这项修复，打包任务始终使用原标签。
 
 补发 0.31.1 时，在 main 上使用上面的手动命令。两个平台的类型检查都用 `55c7f809` 补齐
-`design-systems.default` 的响应类型声明。工作流会校验该提交，并在运行测试和打包前从标签还原
-`src/library.ts`。
+`design-systems.default` 的响应类型声明。工作流会校验该提交，并在打包前从标签还原
+`src/library.ts`。开发版测试单独检出原标签。
 
 两种入口都从 tag 构建、执行桌面检查，先给 App 公证并 staple 再归档；解开 ZIP 复验签名、证书指纹、票据与
 Gatekeeper；单独给 DMG 签名、公证、staple；测试正式签名的桌面包和作品应用。
 URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启用；启用后声明 `open-artifacts`，
 以及给改名前写下的链接用的 `open-artifact`。
 
-独立 publisher 不接触 Apple Secrets。它等两个构建都完成，核对 macOS 候选包的源码、签名身份和文件摘要，以及
-Windows 候选包的源码和文件摘要，创建草稿、上传并下载对比两边的每个附件，公开发布后再次匿名下载校验。
+独立 publisher 不接触 Apple Secrets。它核对 macOS 候选包的源码、签名身份和文件摘要，以及 Windows 候选包的
+源码和文件摘要。它先检查已有附件，再批量上传缺少的文件，下载并验证全部草稿附件后才发布。发布后再匿名
+下载校验，最多同时下载四个文件。每个阶段都使用新目录，逐个比对 SHA-256。
 已公开的 Release 不能再加附件，所以 Windows 构建失败也会拦住 macOS 的发布：修好后重新发布这个 tag（或用新版本）。
 桌面 tag / Release 与 npm 的 `v*` 工作流独立，不改变 GitHub 既有 Latest。
 
@@ -115,9 +121,9 @@ Windows 候选包的源码和文件摘要，创建草稿、上传并下载对比
 
 ## Windows
 
-Windows job（`build-windows`，运行在 `windows-latest`，不需要任何 Secret）先把 runner 的屏幕设为 1920x1080（应用
-1280x820 的窗口放不进 runner 1024x768 的屏幕，而桌面测试需要窗口保持原尺寸），再构建 runtime、运行桌面 `check`，
-然后执行 `npm run package:release` 和 `npm run test:packaged`。`scripts/package.ts` 在 Windows 上打 x64 包，图标是
+两个 Windows 任务都运行在 `windows-latest` 上，无需任何 Secret。各自将屏幕设为 1920x1080，以便放下应用的
+1280x820 窗口，然后分别构建 runtime。开发版测试任务运行 `npm test`。`build-windows` 依次执行
+`npm run typecheck`、`npm run package:release` 和 `npm run test:packaged`。`scripts/package.ts` 在 Windows 上打 x64 包，图标是
 `scripts/placeholder-icon.ts` 画的 `.ico`；加 `--release` 时由 `scripts/windows-distribution.ts` 生成：
 
 | 文件 | 说明 |
