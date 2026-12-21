@@ -19,7 +19,7 @@
     var box = function (e) { return e.getBoundingClientRect(); };
     var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
     var all = function (sel) { return [].slice.call(root.querySelectorAll(sel)).filter(vis); };
-    var label = function (e) { return e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/)[0] : ""); };
+    var label = function (e) { var c = e.className && typeof e.className === "string" ? e.className.trim() : ""; return e.tagName.toLowerCase() + (c ? "." + c.split(/\s+/)[0] : ""); };
     var hiddenIn = function (n, stop) {
       for (var cur = n; cur && cur !== stop; cur = cur.parentElement) {
         var st = cs(cur);
@@ -36,7 +36,8 @@
       var tag = e.tagName, type = (e.getAttribute("type") || "").toLowerCase();
       // an input's typed value or a select's option text is not its name; only button-like inputs use value, image inputs use alt
       var own = tag === "SELECT" || tag === "TEXTAREA" ? "" : tag === "INPUT" ? (/^(button|submit|reset)$/.test(type) ? e.value : type === "image" ? e.getAttribute("alt") : "") : e.textContent;
-      var named = (e.getAttribute("aria-label") || referencedName || own || e.getAttribute("title") || (e.labels && e.labels[0] && e.labels[0].textContent) || "").trim();
+      var tr = function (v) { return (v || "").trim(); };
+      var named = tr(e.getAttribute("aria-label")) || referencedName || tr(own) || tr(e.getAttribute("title")) || (e.labels && e.labels[0] && tr(e.labels[0].textContent)) || "";
       if (named || !e.querySelectorAll) return named;
       return [].slice.call(e.querySelectorAll("img[alt]")).map(function (i) {
         return hiddenIn(i, e) ? "" : (i.getAttribute("alt") || "").trim();
@@ -53,10 +54,14 @@
     R.small = controls.filter(function (e) { var r = box(e); return (r.width < min || r.height < min) && !inText(e); })
       .map(function (e) { var r = box(e); return name(e).slice(0, 24) + " " + Math.round(r.width) + "x" + Math.round(r.height); });
     R.positiveTabindex = all("[tabindex]").filter(function (e) { return parseInt(e.getAttribute("tabindex"), 10) > 0; }).length;
-    R.imgNoAlt = all("img").filter(function (e) { return e.getAttribute("alt") === null; }).length;
+    // a decorative role, aria-hidden or another accessible name is as good as an alt, like the img-no-alt rule
+    R.imgNoAlt = all("img").filter(function (e) {
+      var role = (e.getAttribute("role") || "").trim().toLowerCase();
+      return e.getAttribute("alt") === null && role !== "presentation" && role !== "none" && e.getAttribute("aria-hidden") !== "true" && !(e.getAttribute("aria-label") || "").trim() && !(e.getAttribute("aria-labelledby") || "").trim();
+    }).length;
     R.h1 = all("h1").length;
     var seen = {};
-    controls.forEach(function (e) { if (/^(BUTTON|A)$/.test(e.tagName)) { var k = e.tagName + ":" + name(e); seen[k] = (seen[k] || 0) + 1; } });
+    controls.forEach(function (e) { if (/^(BUTTON|A)$/.test(e.tagName)) { var nm = name(e); if (nm) { var k = e.tagName + ":" + nm; seen[k] = (seen[k] || 0) + 1; } } });
     R.dupNames = Object.keys(seen).filter(function (k) { return seen[k] > 1; }).map(function (k) { return k + " x" + seen[k]; }).slice(0, 8);
     R.clickableNonControls = all("*").filter(function (e) {
       return !SEMANTIC.test(e.tagName) && !e.getAttribute("role") && cs(e).cursor === "pointer" && !e.closest("button,a,summary,label,[role=button]") &&
@@ -68,9 +73,10 @@
 
     // overflow: what pushes the page wider than the window
     var W = g.innerWidth;
-    R.pageOverflow = doc.documentElement.scrollWidth - W;
-    R.overflowOffenders = [].slice.call(doc.body.querySelectorAll("*")).filter(function (e) { var r = box(e); return r.width > 0 && r.right > W + 0.5; })
-      .slice(0, 8).map(function (e) { return label(e) + " right=" + Math.round(box(e).right) + " " + cs(e).position + (e.closest("[style*='overflow']") ? " in-scroller?" : ""); });
+    R.pageOverflow = doc.documentElement ? doc.documentElement.scrollWidth - W : 0;
+    var overflowRoot = doc.body || root;
+    R.overflowOffenders = overflowRoot ? [].slice.call(overflowRoot.querySelectorAll("*")).filter(function (e) { var r = box(e); return r.width > 0 && r.right > W + 0.5; })
+      .slice(0, 8).map(function (e) { return label(e) + " right=" + Math.round(box(e).right) + " " + cs(e).position + (e.closest("[style*='overflow']") ? " in-scroller?" : ""); }) : [];
 
     // meaning by color alone: aria-hidden groups of empty, equal boxes with different fills
     R.meaningAlone = all("[aria-hidden=true]").filter(function (e) {
@@ -89,10 +95,11 @@
 
     // text: sizes, contrast, project words, questions in the copy
     var P = function (s) {
+      var pct = function (v, scale) { v = v || ""; return v.slice(-1) === "%" ? parseFloat(v) * scale / 100 : parseFloat(v); };
       var m = s.match(/rgba?\(([^)]+)\)/), a;
-      if (m) { a = m[1].split(/[ ,/]+/).filter(Boolean).map(parseFloat); return [a[0], a[1], a[2], a.length > 3 ? a[3] : 1]; }
+      if (m) { a = m[1].split(/[ ,/]+/).filter(Boolean); return [pct(a[0], 255), pct(a[1], 255), pct(a[2], 255), a.length > 3 ? pct(a[3], 1) : 1]; }
       m = s.match(/color\(srgb ([^)]+)\)/);
-      if (m) { a = m[1].split(/[ /]+/).filter(Boolean).map(parseFloat); return [a[0] * 255, a[1] * 255, a[2] * 255, a.length > 3 ? a[3] : 1]; }
+      if (m) { a = m[1].split(/[ /]+/).filter(Boolean); return [pct(a[0], 1) * 255, pct(a[1], 1) * 255, pct(a[2], 1) * 255, a.length > 3 ? pct(a[3], 1) : 1]; }
       m = s.match(/oklch\(([^)]+)\)/i);
       if (m) {
         var tok = m[1].trim().split(/[ /]+/).filter(Boolean);
@@ -137,7 +144,7 @@
     };
     var lum = function (c) { var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
     var ratio = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-    var opacity = function (e) { var v = 1; for (; e; e = e.parentElement) v *= parseFloat(cs(e).opacity); return v; };
+    var opacity = function (e) { var v = 1; for (; e; e = e.parentElement) { var op = parseFloat(cs(e).opacity); if (!isNaN(op)) v *= op; } return v; };
 
     var fails = {}, sizes = {}, copy = [], questions = [], unchecked = 0, smallText = 0;
     var walker = doc.createTreeWalker(root, 4);
@@ -151,7 +158,7 @@
       if (!fg || !bg) { unchecked++; }
       else {
         fg[3] *= opacity(e);
-        var rt = ratio(over(fg, bg), bg), big = fs >= 24 || (fs >= 18.66 && parseInt(s.fontWeight, 10) >= 700);
+        var rt = ratio(over(fg, bg), bg), big = fs >= 24 || (fs >= 18.66 && (parseInt(s.fontWeight, 10) >= 700 || /^bold$/i.test(s.fontWeight || "")));
         if (rt < (big ? 3 : 4.5)) {
           var key = s.color + "|" + bg.map(Math.round).join(",") + "|" + fs;
           (fails[key] = fails[key] || { n: 0, ratio: +rt.toFixed(2), size: fs, color: s.color, bg: bg.map(Math.round).join(","), sample: t.slice(0, 34) }).n++;

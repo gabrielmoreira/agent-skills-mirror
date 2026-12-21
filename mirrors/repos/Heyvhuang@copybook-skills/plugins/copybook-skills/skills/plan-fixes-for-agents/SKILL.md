@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: plan-fixes-for-agents
 description: "Use when asked to audit a codebase and write plans, decide what to fix next, improve a repo without touching it, or make a backlog for Codex or a smaller model to run. Audits the repo read-only and writes ranked, self-contained fix plans with exact verification commands so another agent can land each change cold. Not for restructuring shallow layers across modules (improve-codebase-structure)."
 license: MIT (see LICENSE)

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Boss19811/modello-di-gioco-4231` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `Boss19811/modello-di-gioco-4231` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Boss19811/modello-di-gioco-4231` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,16 +60,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`docs/it/SKILL.md`](docs/it/SKILL.md) |
-| 2 | ✓ | [`skills/modello-di-gioco-4231/references/codici-ruolo.md`](skills/modello-di-gioco-4231/references/codici-ruolo.md) |
-| 3 | ✓ | [`skills/modello-di-gioco-4231/references/lavagna-tattica.md`](skills/modello-di-gioco-4231/references/lavagna-tattica.md) |
-| 4 | ✓ | [`skills/modello-di-gioco-4231/references/linguaggio-comune.md`](skills/modello-di-gioco-4231/references/linguaggio-comune.md) |
-| 5 | ✓ | [`skills/modello-di-gioco-4231/references/principi.md`](skills/modello-di-gioco-4231/references/principi.md) |
-| 6 | ✓ | [`skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md`](skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md) |
-| 7 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-dilettanti.md`](skills/modello-di-gioco-4231/references/settimana-dilettanti.md) |
-| 8 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-professionisti.md`](skills/modello-di-gioco-4231/references/settimana-professionisti.md) |
-| 9 | ✓ | [`skills/modello-di-gioco-4231/references/sistema-4231.md`](skills/modello-di-gioco-4231/references/sistema-4231.md) |
-| 10 | ✓ | [`skills/modello-di-gioco-4231/scripts/lavagna.py`](skills/modello-di-gioco-4231/scripts/lavagna.py) |
-| 11 | ✓ | [`skills/modello-di-gioco-4231/SKILL.md`](skills/modello-di-gioco-4231/SKILL.md) |
+| 2 | ✓ | [`skills/modello-di-gioco-4231/assets/squadra.md`](skills/modello-di-gioco-4231/assets/squadra.md) |
+| 3 | ✓ | [`skills/modello-di-gioco-4231/references/analisi-partita-e-avversario.md`](skills/modello-di-gioco-4231/references/analisi-partita-e-avversario.md) |
+| 4 | ✓ | [`skills/modello-di-gioco-4231/references/codici-ruolo.md`](skills/modello-di-gioco-4231/references/codici-ruolo.md) |
+| 5 | ✓ | [`skills/modello-di-gioco-4231/references/lavagna-tattica.md`](skills/modello-di-gioco-4231/references/lavagna-tattica.md) |
+| 6 | ✓ | [`skills/modello-di-gioco-4231/references/linguaggio-comune.md`](skills/modello-di-gioco-4231/references/linguaggio-comune.md) |
+| 7 | ✓ | [`skills/modello-di-gioco-4231/references/mappa-stagione.md`](skills/modello-di-gioco-4231/references/mappa-stagione.md) |
+| 8 | ✓ | [`skills/modello-di-gioco-4231/references/principi.md`](skills/modello-di-gioco-4231/references/principi.md) |
+| 9 | ✓ | [`skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md`](skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md) |
+| 10 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-dilettanti.md`](skills/modello-di-gioco-4231/references/settimana-dilettanti.md) |
+| 11 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-professionisti.md`](skills/modello-di-gioco-4231/references/settimana-professionisti.md) |
+| 12 | ✓ | [`skills/modello-di-gioco-4231/references/sistema-4231.md`](skills/modello-di-gioco-4231/references/sistema-4231.md) |
+| 13 | ✓ | [`skills/modello-di-gioco-4231/scripts/lavagna.py`](skills/modello-di-gioco-4231/scripts/lavagna.py) |
+| 14 | ✓ | [`skills/modello-di-gioco-4231/SKILL.md`](skills/modello-di-gioco-4231/SKILL.md) |
 
 ---
 

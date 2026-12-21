@@ -256,8 +256,11 @@ On a turn this terminal submitted, Hermes may finish after a DAG settlement
 without a file edit and therefore without calling `pre_verify`. The foreground
 TUI can ask the parent to take the next authorized step when the last tool
 result is a successful `omh_dag` settlement, optionally followed by status
-for the same run. Any observed `patch` or `write_file` call leaves the entire
-turn to Hermes' own verification gate, even if it preceded the settlement.
+for the same run. A landed or unresolved `patch` or `write_file` leaves the
+entire turn to Hermes' own verification gate, even if it preceded the
+settlement. A matching failed edit with no sign of a write no longer hides
+a later settlement. An incomplete call or an ambiguous result still holds
+the turn, as does a successful write followed by another edit that fails.
 The TUI reads the named run in this conversation and shows a
 three-second countdown that Esc cancels. After the default-model check it
 rechecks the same run, progress token and action. A changed or repeated step
@@ -270,6 +273,80 @@ a user stop or decision, a draft, a queue, a live child, a pause or an
 exhausted spend limit holds it. Another client's turn, a status-only read,
 a refused next wave and a missing structured tool result cannot start one.
 This applies only while this terminal is open.
+
+### Persistent mode
+
+In the main composer, type `/persistent start Fix the failing tests`. To
+supply the objective in the next message, enter `/persistent start` alone.
+The directly typed legacy `/ulw-loop <goal>` shares this foreground
+controller. It cannot queue a background task. By default only an
+explicit slash command can start the mode. Set
+`plugins.entries.omh.settings.persistent_mode` in this profile's
+`config.yaml` to `natural` to also accept direct requests such as “Fix the
+build and keep working until all tests pass”. Use `explicit` for the
+default or `off` to block starts, resumes and further automatic rounds.
+Status, pause and stop remain available. Aliases, suggestions and hidden
+paste-chip text cannot authorize a run. The terminal handles the command
+locally, including during a turn. It never asks the plugin to start a
+second goal.
+A standing Hermes goal, plan mode or a busy session prevents a new start.
+The command needs a stored session, its Hermes home and its OMH home.
+
+`/persistent status` shows the strategy, round and time limits, progress,
+review and the reason for any pause. The terminal shows the running state
+above the composer and counts down to a follow-up there. Esc cancels a
+wait. `/persistent pause` prevents another round, `/persistent resume` asks
+Hermes to check the last checkpoint and continue, and `/persistent stop`
+ends the mode and interrupts its own admitted, running turn. These controls
+do not cancel work delegated to other sessions.
+
+Only an admitted main turn this terminal submitted can advance the mode.
+The shared gateway may acknowledge an idle prompt as queued. The terminal
+waits for `message.start` carrying the same admission ID on the event
+envelope. A queue receipt without that ID, a different turn or mismatched
+tool and completion events cannot authorize a follow-up. The same check
+protects ordinary DAG recovery. A stop requested before a turn starts
+can interrupt only the matching admission.
+
+The foreground input loop passes completed tool results and the turn's
+final reply to the shared controller. It checks the session, queue, draft,
+decisions and live children again after the default-model check and sends
+at most one prompt through the ordinary gateway path. This replaces the
+two automatic recovery paths for that turn. External waits use the same
+cancellable countdown. A decision or disconnect pauses continuation.
+A reopened session requires explicit resume. The foreground loop ends
+when the terminal closes. If Hermes never admitted the first prompt, stop
+the unconfirmed run and enter the objective again.
+
+For independent work, type `/persistent background <objective>` in an idle
+stored session. This command always requires an explicit objective. It
+creates one Hermes Kanban goal on the current board, assigned to the
+session's profile in a separate scratch workspace. It sends only the
+objective and task instructions. Include the context the worker needs.
+Hermes deletes scratch files after completion. Specify where to save
+deliverables you want to keep.
+Repeated identical requests in that session use the same idempotency key.
+The profile's round and time limits apply across worker sessions. The
+shared OMH worker tracks the objective in a metadata-only checkpoint
+under `<Hermes profile>/omh-persistent/`. Hermes counts failures against
+`--max-retries 2`, allowing one retry after the initial attempt. The
+replacement checks the live claim, budget and any unresolved writes.
+A foreground spend limit or a disabled dispatcher prevents submission.
+
+Wait for a task ID and status before closing the window. A receipt confirms
+the card's state. Keep the Hermes gateway running so its Kanban dispatcher
+can run the worker. From any local session in the same profile, use
+`/persistent status <task-id> [board]` to check the strategy, budget,
+replans, DAGs, sessions and criteria to recheck. The receipt names the
+original board. Omitting it selects the current board. The lookup runs
+off the UI thread, reads one matching Kanban card and its checkpoint,
+and never starts or resumes work. It stays available with
+`persistent_mode: off`. Use `/kanban` for the full card. Foreground controls
+such as `/persistent stop` and changing the profile setting do not cancel
+an existing task. Manage that task in Hermes Kanban. OMH never starts a
+service, retries an uncertain submission or sends it to chat on failure.
+
+### Onboarding and image previews
 
 The onboarding prompt is also sent automatically.
 It goes only when `omh` was launched with `--onboard model-setup`. The accepted
@@ -450,6 +527,36 @@ whose image store is not the main screen's: it is written once the main screen
 is back, and the pager shows a kitty preview as its caption only.
 
 ## Agent views
+
+In the composer, `/agents <task>` or `Agents: <task>` selects Agents.
+`/dag <task>` or `DAG: <task>` selects DAG. Only the slash command's opening marker
+changes before submission. The colon forms travel as ordinary chat
+and the router recognizes them at the start of the request. The installed commands `/ulw-work` and
+`/dag-ulw` continue to work. The bare commands keep their earlier
+behavior. `/agents` points to the Hermes dashboard and `/dag` opens the
+graph. A task-bearing DAG marker uses the same violet gradient as
+`dag ulw`. A bare graph lookup and a mention in ordinary prose do not
+activate the new marker.
+
+A cyan preview marks an Agents request. Its three highlights move together.
+A leading `agents` followed by a direct work request also gets this preview.
+It stays ordinary chat. Use `Agents: <task>` to select the workflow without a
+slash. A mint highlight travels around the two composer rules for a
+Persistent objective. This includes the next goal after `/persistent start`
+and recognized plain-language requests on profiles with
+`persistent_mode: natural`. The preview never starts a turn, rewrites the
+message, changes profile settings or grants background execution.
+
+Ordinary mentions, help and status queries, masked input, paste chips and
+unaccepted suggestions do not get these previews. The highlights move only
+with motion enabled and sufficient truecolor contrast. On a monochrome
+terminal the heavier rules and bold marker still identify a request.
+Running independent worker titles use cyan and the live Persistent label
+uses mint where animation is available. DAG nodes keep their violet styling.
+
+The view follows the observed workers and dependencies. A group of
+independent workers remains a list. A dependency or nested delegation
+shows the tree. Neither view depends on the name the person typed.
 
 The subagent views (the agent view under the info line, always expanded while
 there are agents, as the owner asked on 2026-10-21; the list Down opens on its
@@ -718,11 +825,16 @@ before calling stock `hermes kanban create`. The preview estimates initial
 status; Hermes resolves its configured default owner at creation. OMH reports
 the returned status and owner, not whether a worker launched.
 
-Only Hermes' own stock `hermes kanban --board <slug> ...` CLI makes operator
-writes, invoked off the UI thread with `HERMES_KANBAN_HOME` pinned to the same
-root as the read, `DEVNULL` stdin, no shell, bounded timeout, and fenced worker
-environments refused:
+Only Hermes' stock Kanban CLI makes operator writes, invoked off the UI
+thread with `HERMES_KANBAN_HOME` pinned to the same root as the read, no
+shell, bounded timeout and fenced worker environments refused. Inline
+actions use `DEVNULL` stdin.
 
+- **Background goals** use `hermes -p <profile> kanban --board <slug>
+  create` with `--body-file -` and a 30-second timeout. The objective
+  (at most 4,000 characters) goes through stdin. The terminal checks the
+  session's profile against the selected home and never changes the
+  active profile or board. Only the originating session sees the receipt.
 - **Snapshot-checked writes (`src/tui/kanban_guards.py`,
   `src/tui/kanban_lifecycle.py`, `src/tui/kanban_ticket.py`,
   `src/tui/kanban_operations.py`)**: `GuardedHermesClient` snapshots the ticket
@@ -814,7 +926,9 @@ siblings; it does not create or edit prompts, nor archive conversation text.
 Cancel and no-op saves leave it untouched. Validation precedes either a chains
 or identities write, but the two files are not a transaction: a partial I/O
 failure reports which category edits were already saved. All remaining files
-it writes are metadata: the
+it writes are metadata: Persistent mode's revision, limits, counters and
+evidence identifiers under `<omh_home>/runtime/persistent/` (scoped by
+Hermes home and stored session, with no objective or tool text), the
 launcher's active-session file (the session id); when `omh` launched it, the
 file `omh` named in `OMH_TUI_SESSION_FILE`, in `omh`'s private 0700 launch
 directory (opened `O_NOFOLLOW`, mode 0600), holding the open session's id, the
@@ -830,7 +944,7 @@ bare `/model` lists them first, and without an OMH home nothing is kept); local
 `/sessions` read receipts in `<omh_home>/tui/session_seen.db` (`src/tui/session_seen_store.py`:
 scoped by OS user, Hermes root, profile, store identity, and conversation
 lineage, holding only opaque row/message IDs and `display_identity` hashes,
-never message text); the open dag-ulw run's record, only on
+never message text); the open DAG run's record, only on
 the person's pause, single-child stop or resume key on its tree ([Agent views](#agent-views): the pause and the
 children asked to stop, under the record's own lock, and with no OMH home or stored session nothing is read or
 written); and a fallback marker at the

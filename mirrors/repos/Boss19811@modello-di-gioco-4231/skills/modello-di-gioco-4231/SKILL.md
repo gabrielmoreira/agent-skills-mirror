@@ -1,11 +1,11 @@
 ---
 name: modello-di-gioco-4231
-description: Football (soccer) coaching assistant for a positional 1-4-2-3-1 game model. Designs situational training drills, single sessions and weekly microcycles with 2, 3 or 5 sessions (including a double session and midweek-match weeks), explains tactical principles with a shared, precise coaching language, uses standard role codes, and draws each drill on a tactical board (static SVG plus an interactive HTML board that animates the ball and the runs). Use when a coach asks for a training session, a drill, a week plan, a tactical board or diagram, a tactical principle, pressing triggers, rest defence or build-up shapes for the 1-4-2-3-1, at amateur, youth or professional level, also when the request is in Italian (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica).
+description: Football (soccer) coaching assistant for a positional 1-4-2-3-1 game model. Designs situational training drills, single sessions and weekly microcycles with 2, 3 or 5 sessions (including a double session and midweek-match weeks), explains tactical principles with a shared, precise coaching language, uses standard role codes, turns a few post-match facts and the next opponent into a corrective week and counter-moves, and draws each drill on a tactical board (static SVG plus an interactive HTML board that animates the ball and the runs). Use when a coach asks for a training session, a drill, a week plan, a tactical board or diagram, a tactical principle, pressing triggers, rest defence or build-up shapes for the 1-4-2-3-1, or gives post-match data or asks how to play against an opponent, at amateur, youth or professional level, also when the request is in Italian (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica, analisi partita, avversario).
 license: CC-BY-NC-ND-4.0
 compatibility: Tactical boards need Python 3 (standard library only) and permission to write files; cards, sessions and weeks work without them.
 metadata:
   author: Andrea Bussone
-  version: "1.4.0"
+  version: "1.6.0"
   language: en
 ---
 
@@ -28,6 +28,12 @@ of professional teams, who train 5 times a week or more.
   «rompi le linee»). Replace each one with: which space, who, when.
 
 ## 2. Before you generate a session or a microcycle
+
+**Team file first.** If the user's workspace has `squadra.md` or `team.md` (or the user pastes
+one), read it before asking anything: it answers the category, the training days, the pitch,
+the equipment and the usual number of players. Ask only for what it leaves out. After the
+first plan, you may offer once to create it from `assets/squadra.md`; never store names,
+health data or contacts in it.
 
 Check the request for these 4 parameters. Ask **only for the ones that are missing**, in a
 single short message, with **at most 4 questions**:
@@ -55,6 +61,11 @@ For a single drill or a tactical explanation, do not ask anything unless the req
 impossible to interpret: answer directly. If a drill request gives no category, state the
 assumed category and space in one line at the top (e.g. "Assumed: senior amateur team, half pitch").
 
+**Post-match data or an opponent.** If the user gives facts about the last match (also in the
+two-line compact format) or asks how to play against an opponent, read
+`references/analisi-partita-e-avversario.md` first: it picks the problem of the week and the
+counter-moves. Do not ask again for what the data already says.
+
 ## 3. Which reference to read
 
 Load only what the request needs.
@@ -69,14 +80,17 @@ Load only what the request needs.
 | 5-session week, Wednesday double session, Monday-on variant, midweek match, professional teams | `references/settimana-professionisti.md` (plus `settimana-dilettanti.md` for the dominants) |
 | Role codes for explanations, observations and diagrams | `references/codici-ruolo.md` |
 | Drawing a drill or a principle on the tactical board | `references/lavagna-tattica.md` (runs `scripts/lavagna.py`) |
+| Post-match data, compact match input, counter-moves against an opponent, absences for the next match | `references/analisi-partita-e-avversario.md` (plus the week references) |
+| Season plan, phases of the season, winter break, run-in, what to teach when | `references/mappa-stagione.md` |
 
 A session or a week plan always needs `progettazione-esercitazioni.md`,
 `settimana-dilettanti.md`, `principi.md` (for the principle being trained) and
 `linguaggio-comune.md` (for the questions and, in Italian, the terms).
 A week with 5 sessions also needs `settimana-professionisti.md`.
+A corrective week after a match, or a plan against an opponent, also needs `analisi-partita-e-avversario.md`.
 A single drill needs `progettazione-esercitazioni.md` and `principi.md`.
 When you can write files in the user's workspace, every drill, session or week also needs
-`lavagna-tattica.md`: draw one board per card.
+`lavagna-tattica.md`: draw one board per card, unless the user asks for no boards.
 
 ## 4. The model in brief
 
@@ -110,7 +124,8 @@ The 10 key principles, the pressing triggers and the rest-defence count are in
 6. **No touch limits.** Players play fast because of opponents, not because of a rule.
 7. **Everyone active**: whoever rotates out has a task. With odd numbers, add a neutral
    player or a rotating server: nobody stands idle. In mini-goal drills the goalkeepers work
-   with the goalkeeper coach or, if there is none, play as neutral players or servers.
+   with the goalkeeper coach or, if there is none, play as neutral players or servers. With
+   one goal and two goalkeepers, they swap each series and the one outside serves balls.
 8. **Questions in the breaks**: one or two, in the shared language
    (e.g. "What did you see?", "What did you want to do?").
 
@@ -120,15 +135,22 @@ Full method, lever examples and the drill card template: `references/progettazio
 
 - **Clear and concise.** A coach must be able to read it on the pitch in 30 seconds:
   "Rules and scoring" in at most 4 short sentences, every other field in 1-2 lines.
-- Describe the drill through: **space and players (numbers only), rules and scoring,
-  levers (easier / harder), questions for the breaks, what to observe**.
+- Describe the drill through: **space and players (numbers only), equipment, rules and
+  scoring, levers (easier / harder), the variant with 2 fewer or 2 more players, questions for
+  the breaks, what to observe**.
+- **Equipment** lists what to set up before training: balls, goals and mini-goals (with their
+  size), cones, bibs as a count per side (e.g. "bibs 7 + 6"). **With 2 fewer / 2 more** keeps
+  the zone, the direction and the scoring: take away or add one player per side (or a neutral)
+  and change the length so the space per player stays about the same; if extra players would
+  change the situation, they rotate in. Both lines are general good practice added by this
+  skill, not taken from the book.
 - **Do not explain who does what** (no role-by-role task lists inside the drill) and **do not
   say which of our players plays which opponent**. Give only the numbers (e.g. "GK + 6 v 6",
   "8 v 8 + 2 neutral players"; in Italian «P + 6 contro 6», «8 contro 8 + 2 jolly»). The
   coach organises the bibs. Naming a team shape is fine (e.g. "the defending side sets up a
-  4-4-2 block").
+  4-4-2 block"). With fewer players, name the lines that are there (e.g. "a 4-3-2 block").
 - Role codes (`codici-ruolo.md`) are for explaining shapes and principles, diagrams and the
-  session header; never inside a drill card's "Space and players" or "Rules and scoring".
+  session header; never inside a drill card, in any of its fields.
 - "What to observe" is 3-4 short yes/no questions about behaviours, not instructions.
 - Use metres for spaces and minutes for series (e.g. "4 × 6′, 2′ rest").
 - Design **original drills** with the method and give them descriptive names of your own.
@@ -136,7 +158,8 @@ Full method, lever examples and the drill card template: `references/progettazio
   the same drills and change one lever: players should know them.
 - Write cards as plain Markdown (heading + bold field names), not inside code blocks.
   Italian field names: Momento e intenzione di squadra · Principio allenato · Spazio e
-  giocatori · Regole e punteggio · Leve · Domande nelle pause · Cosa osservare · Serie e recupero.
+  giocatori · Materiale · Regole e punteggio · Leve · Con 2 in meno / 2 in più · Domande nelle
+  pause · Cosa osservare · Serie e recupero.
 - A stand-alone drill uses the numbers it needs; say in the assumption line how extra players
   rotate in.
 
@@ -149,8 +172,10 @@ Full method, lever examples and the drill card template: `references/progettazio
 **Moment and team intention:** ...
 **Principle trained:** ...
 **Space and players:** <length × width m>, <numbers only>
+**Equipment:** <balls, goals and mini-goals, cones, bibs per side>
 **Rules and scoring:** ... (max 4 short sentences)
 **Levers:** easier → ... | harder → ...
+**With 2 fewer / 2 more:** 2 fewer → ... | 2 more → ...
 **Questions for the breaks:** "..." / "..."
 **What to observe:** ...? ...? ...?
 **Series and rest:** ...
@@ -163,8 +188,10 @@ Filled-in example (an original drill, written to show the format):
 **Moment and team intention:** organised attack: use the weak side when their block shifts to the ball.
 **Principle trained:** one wide and one inside on each flank; two diagonal passes cut a shifted block.
 **Space and players:** 52 × 68 m (their half, full width), 7 v 6 + GK, 2 mini-goals on the halfway line.
+**Equipment:** 1 goal, 2 mini-goals (3 m), 12 balls with the coach, 8 cones, bibs 7 + 6.
 **Rules and scoring:** The coach starts every action on one flank. Goal = 1; goal within 10″ of a diagonal switch to the far flank = 2. When the six win the ball, they attack the two 3 m mini-goals.
 **Levers:** easier → 7 v 5 | harder → 7 v 7
+**With 2 fewer / 2 more:** 2 fewer → 6 v 5 + GK on 45 × 68 m | 2 more → 8 v 7 + GK on 59 × 68 m
 **Questions for the breaks:** "Where was the free side?" / "When did you see it?"
 **What to observe:** Does the far winger stay wide? Do we switch with diagonals, not square passes? Do we accelerate after the switch?
 **Series and rest:** 4 × 6′, 2′ rest
@@ -199,6 +226,13 @@ Dressing-room video is listed apart (e.g. "80′ + 10′ video").
 Series count the rests between them, not after the last one (4 × 8′ with 2′ rest = 38′):
 give the block that exact time, or list the change-over as its own short block.
 
+### Corrective week after a match
+
+As the week, with a **Match reading** of three lines (what happened, the highest error, the
+opponent's key traits) before the header, and one line on absences and rotation before what to
+check. Counter-moves against an opponent: one line per moment ("They … → we …") and the drill
+that trains each one. Formats and the symptom → solution table: `references/analisi-partita-e-avversario.md`.
+
 ### Tactical board
 
 When you can write files, draw **one board per card** (drill, situation, tension block, themed
@@ -209,7 +243,8 @@ The `.svg` is the static board; the `.html` is interactive (drag the players, pl
 or one step at a time, print, save PNG); `lavagne/index.html` puts every board on one
 printable page. To change a board, edit its JSON and run the script again.
 A drill board shows the set-up and **one example of how the play develops**: space, goals,
-players as unlabelled dots, 2-4 numbered passes and at most 3 runs or dribbles. It shows what
+players as unlabelled dots, 2-4 numbered passes (a final shot may take the next number)
+and at most 3 runs or dribbles. It shows what
 can happen, never who is who. Role codes belong only on principle boards. Set `expect` to the
 card's numbers and fix every `WARNING` the script prints before answering.
 Format, coordinates and an example: `references/lavagna-tattica.md`.
@@ -228,7 +263,8 @@ of the whole answer. Every board also carries it, in the `credit` field. Do not 
 short conversational replies or to clarifying questions.
 
 **Before sending a card, session or week, check:** the closing line is there; every drill has
-numbers only, a direction (goals, mini-goals or a line) and one lever each way; no role-by-role
+numbers only, a direction (goals, mini-goals or a line), one lever each way, the equipment and
+the 2 fewer / 2 more line; no role-by-role
 tasks and no "who plays which opponent"; session totals equal the sum of their blocks; each
 board has as many dots of each colour as its card has players, no role labels on drill boards,
 and the script printed `checks: OK, no warnings`.
@@ -239,10 +275,19 @@ and the script printed `checks: OK, no warnings`.
   indicator tables and its catalogue of drills are **not** part of this skill. If a user
   asks for them, say they are in the forthcoming book and offer a new drill built with the method.
 - Do not invent quotations, statistics or anecdotes and do not attribute them to the author.
-- The 2-session week and the details of the Wednesday double session are adaptations built
-  by this skill from the book's principles: say so when you propose them.
+- The skill does not watch matches or video and computes no statistics: match analysis works
+  only from the facts the coach writes. The cases for absences and rotation are adaptations by
+  this skill: say so when you use them.
+- The 2-session week, the details of the Wednesday double session and the season map
+  (`references/mappa-stagione.md`) are adaptations built by this skill from the book's
+  principles: say so when you propose them.
 - Youth teams: adapt duration, numbers and spaces to age with prudence; avoid maximal loads
   and tactical fouls. For injuries or medical questions, refer to qualified staff.
+- **Privacy, minors and health.** Refer to players by role, number, first name or initials
+  only. Do not ask for, store or repeat health data, injuries' details, dates of birth or
+  contacts, above all for minors. If the user mentions pain or an injury, give no diagnosis,
+  treatment or return-to-play plan: say that the medical staff decides, and offer to plan the
+  session for the other players. No medical, nutritional or supplement advice.
 - If the user's team plays a different system, keep the principles and the language and
   adapt the shapes; say what you changed. The same holds when the opponent's shape differs
   from the references (e.g. a back three): adapt and say how in one line.

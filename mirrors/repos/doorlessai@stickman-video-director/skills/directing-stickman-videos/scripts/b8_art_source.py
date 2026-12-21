@@ -20,6 +20,7 @@ SHEETS = {
     "a6cef0b0ce5a24b7a6802c4f4fa16c3152a080f923c00f96499fe08c62c1be3a": "athena",
     "b7239b01f0562d22fe821903ad5cf2c2f99dc02070b7a2b5a79b517ee4b1cfbe": "prometheus"
 }
+PANTHEON = '5aeadb64bdb0f2c112f6ffb0767c51e4682655ca2a77d39205adc8d4428f06c8'
 FAMILY = '0cde56fd778bc4fec4063352aeaae7ee8ad98a56d3985cb6659f7fa2d4470183'
 # Bundled direction boards may never be filed as generated pixels.
 LEGACY_BOARDS = {'12e73ef62653a9375d3405c99b5c6ea22f6b6320586ca21a1f6352e7c36bf2e5'}
@@ -45,7 +46,7 @@ BOARDS = {
     'd28bd7e6eec7d09120b4f2294c1c8c92985f5657b3a3436197a0bf59414a85d9',  # assets/b8/approved-midas-r3-v1/portrait-fullbody-board.jpg
     'f54e721711141d980dda20b72b9a67b322ac477369fecda363dabd4bf4829187',  # assets/b8/approved-midas-r3-v1/portrait-arm-direction-board.jpg
 }
-IMAGE_TOOLS = {'imagegen', 'openai', 'gemini', 'apimart', 'comfyui', 'other_image_model'}
+IMAGE_TOOLS = {'imagegen', 'image-generator', 'openai', 'gemini', 'apimart', 'comfyui', 'other_image_model'}
 
 
 def require(condition, message):
@@ -114,7 +115,10 @@ def check_asset(base, plan, aid, cast):
     require(source.get('asset_sha256') == asset.get('sha256'), 'art_source is stale for this asset')
     final = checked(base, asset)
     people = {c['id']: c for c in plan.get('characters', [])}
-    require(cast and set(cast) <= set(people), 'missing or unknown character identity')
+    prop = not cast and asset.get('kind') == 'prop' and not asset.get('character_id') and not asset.get('whole_pose')
+    require(prop or (cast and set(cast) <= set(people)), 'missing or unknown character identity')
+    if prop:
+        require(source.get('mode') == 'image_model', 'a prop needs an actual B8 prop result')
     refs = {}
     for cid in cast:
         refs[cid] = set()
@@ -140,8 +144,8 @@ def check_asset(base, plan, aid, cast):
         require(source.get('mode') == 'image_model', 'code, prompts and unsupported sources cannot supply B8 people')
         receipt = json.loads(checked(base, source.get('receipt')).read_text(encoding='utf-8'))
         require(isinstance(receipt, dict) and receipt.get('schema') == 'b-image-result-v1'
-                and receipt.get('style') == 'B8' and receipt.get('asset') == 'character',
-                'expected B8 character result, not a plan, plate or prompt')
+                and receipt.get('style') == 'B8' and receipt.get('asset') == ('prop' if prop else 'character'),
+                'expected B8 prop result' if prop else 'expected B8 character result, not a plan, plate or prompt')
         require(receipt.get('tool') in IMAGE_TOOLS and isinstance(receipt.get('result_id'), str)
                 and receipt['result_id'].strip(), 'missing image tool and result identifier')
         prompt = receipt.get('prompt')
@@ -158,12 +162,24 @@ def check_asset(base, plan, aid, cast):
             else:
                 # The portable runtime does not require the original installation.
                 # Match installed references against the actual local copies below.
-                require(item.get('scope') == 'skill' and digest in {FAMILY} | set(SHEETS)
+                require(item.get('scope') == 'skill' and digest in {FAMILY,PANTHEON} | set(SHEETS)
                         and str(item.get('path', '')).startswith('assets/b8/'),
                         'unrecognized installed character reference')
         attached = set(hashes)
-        family = {sha_file(contained(base, f)) for f in plan['drawing_family']['references']}
-        require(FAMILY in attached & family, 'missing approved shared character drawing')
+        family = {sha_file(contained(base, f)) for f in plan.get('drawing_family',{}).get('references',[])}
+        if not prop:
+            require(FAMILY in attached & family, 'missing approved shared character drawing')
+        else:
+            require(checked(base, receipt.get('prepared') or receipt.get('output')) == final,
+                    'wrong prepared prop')
+            if receipt.get('prepared'):
+                prep = receipt['prepared']
+                proof = json.loads(checked(base, {'path':prep['evidence'], 'sha256':prep['evidence_sha256']}).read_text())
+                require(proof.get('source_sha256') == receipt['output']['sha256'] and proof.get('sha256') == asset['sha256']
+                        and proof.get('issues') == [] and proof.get('operation') == 'cutout' and proof.get('asset') == 'prop'
+                        and source.get('crop') == [proof['left'],proof['top'],proof['left']+proof['w'],proof['top']+proof['h']],
+                        'stale B8 prop preparation')
+            family.update(h for item,h in zip(attachments,hashes) if item.get('scope')=='project')
         for cid, hashes in refs.items():
             if cid in SHEETS.values():
                 require(any(SHEETS.get(h) == cid for h in hashes & attached), 'attach the approved sheet for ' + cid)
@@ -182,12 +198,26 @@ def binding(base, plan, aid, receipt=None, sheet=None, crop=None):
     asset = plan['assets'][aid]
     source = {'mode': 'image_model' if receipt else 'approved_sheet', 'asset_sha256': asset['sha256'],
               'receipt' if receipt else 'sheet': record(base, receipt or sheet)}
+    if receipt:
+        result=json.loads(contained(base,receipt).read_text())
+        prep=result.get('prepared')
+        if prep:
+            require(checked(base,prep)==contained(base,asset['path']), 'prepared asset path mismatch')
+            proof=checked(base,{'path':prep['evidence'],'sha256':prep['evidence_sha256']})
+            meta=json.loads(proof.read_text())
+            require(meta.get('source_sha256')==result['output']['sha256'] and meta.get('sha256')==asset['sha256'] and meta.get('issues')==[], 'stale B8 preparation')
+            x,y=meta['left'],meta['top']
+            bounds=[x,y,x+meta['w'],y+meta['h']]
+            require(crop is None or crop==bounds,'crop differs from prepared result')
+            crop=bounds
     if crop is not None:
         source['crop'] = crop
     candidate = dict(plan, assets={**plan['assets'], aid: dict(asset, art_source=source)})
     scopes = [shot['characters'] for shot in plan['shots'] if shot.get('proposal_composition_asset') == aid]
     if asset.get('character_id') and (not scopes or asset.get('kind') == 'cel'):
         scopes.append([asset['character_id']])
+    if asset.get('kind') == 'prop' and not scopes and not asset.get('character_id'):
+        scopes.append([])
     require(scopes, 'link asset to a visible proposal cast or set its character_id first')
     for cast in scopes:
         check_asset(base, candidate, aid, cast)
@@ -246,6 +276,9 @@ def errors(plan, base, shots=None, *, production=False, require_board=False, boa
                 continue
             item = assets.get(aid) or {}
             cid = item.get('character_id')
+            if item.get('kind') == 'prop' and item.get('art_source') and not cid and aid in used and aid not in keys and aid != board:
+                inspect(sid,aid,[])
+                continue
             if not (cid or item.get('kind') == 'cel' or item.get('art_source')
                     or (cast and aid in keys)):
                 continue

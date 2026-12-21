@@ -664,7 +664,7 @@ through the hub, a poll, and a signed webhook POST from the hub's alarm). Not ru
 | A Link push | 32 MiB, one file up to 16 MiB | 100 MiB, one file up to 64 MiB |
 | Storage per artifact | 10 GB (Paid), 1 GB (Free) | the disk |
 | Catalog | D1: 10 GB (Paid), 500 MB (Free) | the disk |
-| A published type's package (`.oatype`) | 16 MiB | the package limits (64 MiB unpacked) |
+| A published type's package (`.zip`) | 16 MiB | the package limits (64 MiB unpacked) |
 
 ## Page artifacts
 
@@ -726,7 +726,7 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
   version is written whole under its own version and marked complete before the catalog row moves to it, and the old
   version's rows are deleted after that: a publish that fails half way leaves the previous version served, and the
   next try replaces what it left. D1 Time Travel restores them with the rest of the catalog.
-- **16 MiB per package** (the `.oatype` file). A larger one is refused with `too_large` (413), naming the limit and
+- **16 MiB per package** (the `.zip` file). A larger one is refused with `too_large` (413), naming the limit and
   that a Node site takes more, before the body is read whole. Inside it the limits are the Node site's: at most 2000
   files, 16 MiB per file, 64 MiB unpacked.
 - With [one domain for both](#one-domain-for-both), only admins see **Settings → Types**. It lists the built-in

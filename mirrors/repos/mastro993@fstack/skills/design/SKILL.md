@@ -11,8 +11,6 @@ Turn an approved spec or a technical design question into a **decision**: the **
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-This skill is [DEEP](../chef/roles.md) work: every slice of the build inherits the shape. When the DEEP role resolves to a model other than yours or an effort above yours, hand this skill to a DEEP agent; otherwise run it in this session.
-
 ## Steps
 
 1. **Trace** every system the change touches: reuse the map the caller hands over, else read `../how/SKILL.md` from this file and follow it. Collect the **constraints**, each with its source: the spec's decisions and acceptance checks, the ADRs, the glossary, the stack, and the existing architecture. Done when every touched system is on the map with `file:line` and every constraint names its source.

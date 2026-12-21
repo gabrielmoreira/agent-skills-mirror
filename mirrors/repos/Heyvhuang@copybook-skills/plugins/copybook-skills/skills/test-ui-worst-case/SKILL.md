@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: test-ui-worst-case
 description: "Use when the user asks to stress-test a component or screen, try the worst case, find edge cases in a list, card or table, or check it survives real data before launch. Renders it with the worst real data at phone and desktop width, measures what overflows, breaks or reads wrong, fixes the component (not the data) and measures again. Not for a full design or accessibility review (review-ui-code)."
 license: MIT (see LICENSE)

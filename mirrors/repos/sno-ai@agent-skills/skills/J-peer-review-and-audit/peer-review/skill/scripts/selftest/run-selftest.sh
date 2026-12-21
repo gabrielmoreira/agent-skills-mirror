@@ -685,13 +685,14 @@ case_backfill_bad_since() {
     local backfill="$HERE/../review-backfill.sh"
     local -x CODEX_SESSIONS_DIR="$ROOT/backfill-sessions" REVIEW_ARCHIVE_DIR="$ROOT/backfill-archive"
     mkdir -p "$CODEX_SESSIONS_DIR" || return 1
-    for since in yesterday 7d 12/01/2026 ""; do
+    for since in yesterday 7d 12/01/2026 2026-13-45 2026-02-30 ""; do
         rc=0
         bash "$backfill" --dry-run --since "$since" >"$out" 2>"$err" || rc=$?
         [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
         cmp -s "$err" - <<<"$expected" || return 1
     done
     bash "$backfill" --dry-run --since 2026-12-01 >/dev/null 2>&1 || return 1
+    bash "$backfill" --dry-run --since 2024-02-29 >/dev/null 2>&1 || return 1
     bash "$backfill" --dry-run >/dev/null 2>&1
 }
 check "backfill rejects invalid --since values and accepts a date or no --since" case_backfill_bad_since
@@ -895,6 +896,13 @@ case_findings_bad_limit() {
             failed=1
         fi
     done
+    rc=0
+    FINDINGS_FILE="$store" bash "$FINDINGS" list --limit "" >"$out" 2>"$err" || rc=$?
+    if [[ "$rc" -ne 2 || -s "$out" ]] ||
+        ! cmp -s - "$err" <<< 'review-findings list: --limit needs a whole number'; then
+        printf 'list --limit "": expected usage error (exit 2), got exit %s\n' "$rc" >&2
+        failed=1
+    fi
     FINDINGS_FILE="$store" bash "$FINDINGS" list --limit 1 >"$out" || return 1
     [[ "$(grep -Ec '^[[:xdigit:]]{12} ' "$out")" -eq 1 && "$failed" -eq 0 ]]
 }

@@ -233,7 +233,7 @@ elif cmd == "list":
     order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
     if sv and sv not in order:
         print(f"review-findings list: bad severity '{sv}'", file=sys.stderr); sys.exit(2)
-    raw_limit = opt("--limit") or "0"
+    raw_limit = opt("--limit", "0")
     if not raw_limit.isdecimal():
         print("review-findings list: --limit needs a whole number", file=sys.stderr); sys.exit(2)
     limit = int(raw_limit)

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 113 file(s) materialized.
+Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 111 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `simstudioai/sim` — 26 default patterns, 0 followed patterns, 113 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 113 |
+| Files         | 111 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -157,21 +157,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 96 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 97 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
 | 98 | ✓ | [`apps/docs/app/llms.txt/route.ts`](apps/docs/app/llms.txt/route.ts) |
-| 99 | ✓ | [`apps/docs/COPY_AUDIT.md`](apps/docs/COPY_AUDIT.md) |
-| 100 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
-| 101 | ✓ | [`apps/docs/INTEGRATIONS_AUDIT.md`](apps/docs/INTEGRATIONS_AUDIT.md) |
-| 102 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
-| 103 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
-| 104 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
-| 105 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
-| 106 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
-| 107 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
-| 108 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
-| 109 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
-| 110 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
-| 111 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 112 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
-| 113 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
+| 99 | ✓ | [`apps/docs/EDITORIAL_GUIDE.md`](apps/docs/EDITORIAL_GUIDE.md) |
+| 100 | ✓ | [`apps/sim/AGENTS.md`](apps/sim/AGENTS.md) |
+| 101 | ✓ | [`apps/sim/blocks/AGENTS.md`](apps/sim/blocks/AGENTS.md) |
+| 102 | ✓ | [`apps/sim/blocks/CLAUDE.md`](apps/sim/blocks/CLAUDE.md) |
+| 103 | ✓ | [`apps/sim/CLAUDE.md`](apps/sim/CLAUDE.md) |
+| 104 | ✓ | [`apps/sim/hooks/AGENTS.md`](apps/sim/hooks/AGENTS.md) |
+| 105 | ✓ | [`apps/sim/hooks/queries/AGENTS.md`](apps/sim/hooks/queries/AGENTS.md) |
+| 106 | ✓ | [`apps/sim/stores/AGENTS.md`](apps/sim/stores/AGENTS.md) |
+| 107 | ✓ | [`apps/sim/tools/AGENTS.md`](apps/sim/tools/AGENTS.md) |
+| 108 | ✓ | [`apps/sim/triggers/AGENTS.md`](apps/sim/triggers/AGENTS.md) |
+| 109 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 110 | ✓ | [`helm/sim/.claude/skills/sim-helm/SKILL.md`](helm/sim/.claude/skills/sim-helm/SKILL.md) |
+| 111 | ✓ | [`packages/emcn/src/AGENTS.md`](packages/emcn/src/AGENTS.md) |
 
 ---
 

@@ -2,12 +2,11 @@
 name: claude-switch-models-setup
 disable-model-invocation: true
 description: >-
-  Isolates profiles for multi-provider setup and switching models in separate
-  terminal windows (Kimi, MiniMax, DeepSeek, GLM, StepFun, Anthropic).
-  Use for provider switching, csk/csd/csg aliases,
-  CLAUDE_CONFIG_DIR, ~/.claude-profiles, profile drift (missing skills/hooks, symlinks,
-  settings), context-window setup ([1m], CLAUDE_CODE_MAX_CONTEXT_TOKENS), or reducing
-  startup context from preloaded MCP tool schemas.
+  Isolates profiles for provider/model switching in separate terminal windows
+  (Kimi, MiniMax, DeepSeek, GLM, StepFun, Anthropic). Use for csk/csd/csg aliases,
+  CLAUDE_CONFIG_DIR, ~/.claude-profiles, profile drift (skills/hooks, symlinks,
+  settings, global CLAUDE.md imports), context windows ([1m],
+  CLAUDE_CODE_MAX_CONTEXT_TOKENS), or reducing startup MCP schema context.
 ---
 
 # Claude Code Profiles and Local Skill Activation
@@ -114,6 +113,23 @@ that requires this boundary must refuse an unsupported script before running
 profile setup; intercepting a shell function named `claude` cannot cover `command
 claude` or an absolute native path. Ordinary `claude-profile` calls retain their
 existing behavior.
+
+### Desktop orchestrators and non-OAuth CLI wrappers
+
+When a third-party desktop IDE or multi-agent orchestrator (such as Orca) runs
+its structured native Chat mode against Claude, it typically requires official
+Anthropic OAuth sign-in and rejects custom API-key profiles. To wire a
+third-party or self-hosted profile without official login:
+
+1. Switch that agent's launch mode in the orchestrator settings from native Chat
+   to **CLI** mode.
+2. Point its command to a secret-free executable wrapper (e.g.,
+   `~/.local/bin/orca-<profile>`) that sources the host's own shell profile for
+   its per-profile auth token, sets `CLAUDE_CONFIG_DIR="$HOME/.claude-profiles/<profile>"`,
+   and `exec`s the resolved `claude` binary with `--settings "$HOME/.claude/settings/<profile>.json" "$@"`.
+3. On multi-host setups, install the secret-free wrapper on each host so every
+   machine reads its own local environment variables — never copy plaintext
+   tokens across machines.
 
 ## One-Click Setup Workflow
 
@@ -231,7 +247,7 @@ When the user says something like "set up Claude Code profiles" or "I want to us
 
 5. **Initialize profile directories**
    - Run `claude-profiles-init`
-   - This creates `~/.claude-profiles/<provider>/` with isolated `.claude.json` and symlinks
+   - This creates `~/.claude-profiles/<provider>/` with isolated `.claude.json` and shared-directory symlinks, and applies the [user-instruction contract](#how-it-works)
    - On maintainer machines, this also repairs local source symlinks before syncing plugin metadata
 
    **Statusline wiring:** `claude-profiles-init` auto-detects a statusline script from
@@ -248,7 +264,7 @@ When the user says something like "set up Claude Code profiles" or "I want to us
 
 7. **Verify isolation**
    - Run `claude-profiles-doctor`
-   - Confirm each profile directory has `.claude.json` and valid symlinks
+   - Confirm each managed profile has `.claude.json`, valid symlinks, and no `CLAUDE.md` import finding
 
 8. **Select local source Skills for Codex and Claude**
    - Skip this for normal students or users who do not edit the skill source repos
@@ -283,10 +299,10 @@ After setup, the user can run:
 ```bash
 claude-profiles-init          # Re-scan settings/*.json, create missing profiles;
                                # reports symlink drift (real dirs that should be symlinks).
-                               # Add --repair to archive drift and replace with symlinks.
+                               # Add --repair to archive shared-directory drift and replace with symlinks.
 claude-profile <name>         # Launch a specific profile
 claude-profiles-ls            # List profiles
-claude-profiles-doctor        # Check symlink health
+claude-profiles-doctor        # Check profile state, symlinks, and CLAUDE.md imports
 claude-profile-rm <name>      # Remove a profile's isolation directory
 python3 ~/.config/claude-switch-models-setup/claude-plugins-sync.py
                                # Repair per-profile plugin structure and enabledPlugins
@@ -425,7 +441,9 @@ was hand-created), so a shared content directory ended up as a real per-profile
 directory instead of a symlink. That profile's copy now silently diverges from the
 main `~/.claude/` copy — its skills/projects/hooks/agents are not the same as every
 other profile's. A real directory is not a broken link; the directory-type check in
-`claude-profiles-doctor` detects this drift.
+`claude-profiles-doctor` detects this drift. `CLAUDE.md` is a per-profile regular
+file, not a shared content directory, and is excluded from this repair; follow its
+specific doctor warning instead.
 
 Fix (reversible — data is archived, never deleted):
 
@@ -481,14 +499,7 @@ Then restart the affected Claude Code window.
 
 ### Claude Code warns that `~/.claude` instructions no longer load
 
-Claude Code 2.1.347 stopped loading the default profile's instructions implicitly when `CLAUDE_CONFIG_DIR` is set. Run:
-
-```bash
-claude-profiles-init
-claude-profiles-doctor
-```
-
-The init pass adds the global import without duplicating it or overwriting profile-local constraints; the shared-directory pass links `rules/` when the main profile has one. Restart the affected Claude Code window after the doctor passes. The import contract is defined under **How It Works** above.
+Follow [the profile instruction recovery procedure](references/troubleshooting.md#profile-warns-that-claude-instructions-no-longer-load). The import contract is defined under **How It Works** above.
 
 ### Local source edits do not show up in Claude Code or Codex
 

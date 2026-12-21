@@ -95,6 +95,24 @@ class CaptionRenderer:
         self.scale = self.profile['supersampling']
         self.font = ImageFont.truetype(str(self.base / self.profile['font_file']), self.profile['font_size'] * self.scale)
         self.cache = {}
+        self.fallbacks = {}
+        self.support = None
+
+    def face(self,text):
+        if text.isascii():return self.font
+        from PIL import ImageFont
+        import types
+        if self.support is None:
+            src=Path(__file__).with_name("b8_captions.py")
+            data=src.read_bytes()
+            require(hashlib.sha256(data).hexdigest()=='4998df778e6e2e6296e785b4480fc449de92c1dd6f84f6b637917bed848eb2c4','Untrusted caption coverage helper')
+            self.support=types.ModuleType("coverage_helper")
+            exec(compile(data,str(src),'exec'),self.support.__dict__)
+        original=self.base / self.profile['font_file']
+        name,idx,*_=self.support.caption_face(original,text)
+        if Path(name)==original.resolve():return self.font
+        self.fallbacks[text]={'sha256':hashlib.sha256(Path(name).read_bytes()).hexdigest(),'index':idx}
+        return ImageFont.truetype(name,self.profile['font_size']*self.scale,index=idx)
 
     def raster(self, text):
         from PIL import Image, ImageDraw
@@ -102,18 +120,19 @@ class CaptionRenderer:
                 'One semantic caption line required')
         if text in self.cache:
             return self.cache[text]
+        font=self.face(text)
         scale = self.scale
         layer = Image.new('RGBA', (self.width * scale, self.height * scale), (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
         pos = (self.width * scale / 2, self.profile['baseline'] * scale)
-        box = draw.textbbox(pos, text, font=self.font, anchor='ms', stroke_width=self.profile['stroke'] * scale)
+        box = draw.textbbox(pos, text, font=font, anchor='ms', stroke_width=self.profile['stroke'] * scale)
         side = self.profile['side'] * scale
         band = self.profile['band']
         require(box[0] >= side and box[2] <= self.width * scale - side,
                 'Caption exceeds fixed-size safe zone; choose a semantic break, never auto-shrink')
         require(box[1] >= band[0] * scale and box[3] <= band[1] * scale,
                 'Caption exceeds native baseline band; inspect the semantic line and glyphs')
-        draw.text(pos, text, font=self.font, anchor='ms', fill=self.profile['fill'],
+        draw.text(pos, text, font=font, anchor='ms', fill=self.profile['fill'],
                   stroke_width=self.profile['stroke'] * scale, stroke_fill=self.profile['stroke_fill'])
         layer = layer.resize((self.width, self.height), Image.Resampling.LANCZOS)
         # This is a measured raster box, including the Lanczos fringe, not a visual score.

@@ -408,7 +408,7 @@ For an adapter that cannot keep a WebSocket. Every route is `POST` with `Authori
 | `/api/open-artifacts.session.wait` | `session`, `workspace`, `timeoutMs?` (default 25 s, 1 s to 60 s) | `{ messages }`, `[]` after the timeout |
 | `/api/open-artifacts.session.status` | `session`, `workspace`, `status` | `{ ok }` |
 | `/api/open-artifacts.session.detach` | `session`, `workspace` | `{ ok }` |
-| `/api/open-artifacts.tools` | — | `{ tools }` |
+| `/api/open-artifacts.tools` | `workspace?` (query) | `{ tools, instructions }`: `instructions` is the always-on prompt with that workspace's installed types and templates |
 | `/api/open-artifacts.tools.call` | `name`, `arguments`, `caller?` | the tool's result |
 
 One `session.wait` at a time per session; a new one ends the old with `[]`. A polling adapter not seen for 20 seconds
@@ -490,7 +490,7 @@ change is an `audit:` line.
 | `POST folders.share.exclude` | `{ id, site, exclude?, include? }` | `FolderShareStatus`; what is left out goes with the next send |
 
 To a share service the folder goes as snapshots: each artifact not there yet is uploaded with `visibility: "folder"`
-(no page of its own), then the tree (`POST /folders` or `PUT /folders/<id>/items`; [share service](share-service.md#shared-folders)).
+(shared through the folder, at its own link too), then the tree (`POST /folders` or `PUT /folders/<id>/items`; [share service](share-service.md#shared-folders)).
 To a live site it goes as `link.folders` (a `LinkFolderPut` keyed by the folder's id), its artifacts not live there
 published first; `remove` names those an earlier send filed there that are in the folder no longer, and the site moves
 them to the top level of the person's library there. A site that takes neither is refused with `folders_unsupported` (400). The progress of a send comes on
@@ -508,7 +508,8 @@ A `folders.move` that makes the item join or leave a shared folder (`folderMoveS
 those it leaves, and `digest`) beside `code` and `message`, until the request carries the preview's `digest` as
 `confirm`; a `confirm` that is no longer the preview's is `move_preview_stale` with the preview as it is now. Such a
 move is refused from another origin. Confirmed, what leaves a share is taken off its site at once, and what joins one is
-sent now with `publish: true`, else it waits, not sent. A move from a caller that sends `X-Open-Artifacts-Agent` is not
+sent now with `publish: true` (as the library page's Move and share and the command line always send it), else it
+waits, not sent. A move from a caller that sends `X-Open-Artifacts-Agent` is not
 previewed and sends nothing. `folders.delete` of a folder that is shared, or holds one that is, is refused with 409
 `folder_shared`.
 

@@ -1,5 +1,7 @@
 # 新故事的字幕和模拟测试
 
+Follow [portable B workflows](b-portability.md) for current flags, glyphs, offline preparation and simulation review.
+
 ## 先区分任务
 
 用户明确要求“模拟新用户”“模拟常规选择”“按新安装流程批量测试”时，直接扮演测试用户。把下列指令用于本地测试。该范围内的 B4 试稿、B8 分镜和姿势审看按本页执行。普通制作、用户要求先看稿或逐步把关的任务继续遵守相应的真实确认流程。
@@ -29,11 +31,11 @@ node scripts/autopilot.mjs preview /absolute/b8-test --seconds 20
 
 ## 每种模式保留自己的字幕
 
-B1–B4 从 `init` 或 `simulate` 新建，保留 `captionProfile: "sample-v2"`。无此标记的历史工程保留原排版。下表优先于旧示例中的字号和字体。B1–B4 数值按宽 1280 的设计平面。按模式选择内容，禁止把一个样式套给十种模式。
+B1–B4 从 `init` 或 `simulate` 新建，保留 `captionProfile: "sample-v2"`。未标记的 B1 工程再次生成时也默认用样片手写字幕，保留已确认的单独设置和已有交付文件。B2–B4 的历史工程沿用原排版。下表优先于旧示例中的字号和字体。B1–B4 数值按宽 1280 的设计平面。按模式选择内容，禁止把一个样式套给十种模式。
 
 | 模式 | 新故事使用的方法 | 编码后重点看 |
 | --- | --- | --- |
-| B1 | 正文用手写字体槽，优先已选字体或本机 Chalkboard，备用 Comic Neue Bold、Caveat。灰色，横 32、竖 64 | 字幕稳定，区分大标题、图注与旁白 |
+| B1 | [圆润直立手写体](b1-minimal-handdrawn.md#narration-captions)，Chalkboard Regular，备用 Comic Neue Regular。中文优先使用本机可覆盖全文的 Hannotate 或 Hanzipen。灰色常规字重，横 34、竖 64 | 单行居中、静止无底框，独立于标题字体。按真实语音断句，动作跟着关键词，结果给观众留一拍 |
 | B2 | Poppins Bold，横 39、竖 72，深色字、象牙纸圆角标签 | 标签随句宽变化，字号稳定，竖屏不变细 |
 | B3 | Poppins ExtraBold，横 28、竖 64，白色大写，随电视光效合成后补清晰字芯 | 亮部不糊、不重影，镜头切换不改位置 |
 | B4 | Nunito，横 38、竖 60，深描边，短上移。片头独立 | 正文不继承海报字，竖屏中心约为高度的 84.5% |

@@ -1,6 +1,7 @@
 // Read actual media, never execute project-supplied code. Crops are evidence,
 // not an OCR, semantic, alignment or visual-quality verdict.
 import fs from 'node:fs';
+import {B1_CAPTION} from './b-style-portrait.mjs';
 import path from 'node:path';
 import {ROOT,FFMPEG,run,hashFile} from './autopilot-core.mjs';
 import {styleCheck,inspectVideo} from './b-style-check.mjs';
@@ -9,7 +10,7 @@ const need=(condition,message)=>{if(!condition)throw Error(message);};
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const file=f=>({file:fs.realpathSync(f),sha256:hashFile(f)});
 const presets={
- B1:['Handwriting, gray, stationary on paper','autopilot-render.mjs',3.95,3],
+ B1:['Rounded handwriting, Chalkboard Regular or Comic Neue Regular, local Hannotate or Hanzipen for Chinese when available, stationary on paper without a box','autopilot-render.mjs',3.95,3],
  B2:['Bold charcoal on a cream rounded card','autopilot-render.mjs',16.094,3],
  B3:['Uppercase white picture lettering with CRT finish','autopilot-render.mjs',3,2.6],
  B4:['Rounded warm body text with a short lift, separate from poster type','autopilot-render.mjs',3,2.59],
@@ -22,19 +23,24 @@ const presets={
 };
 export function captionProfile(style,ratio) {
  const portrait=ratio==='9:16', [treatment,source,wide,tall]=presets[style];
- const region=style==='B5'?[.57,0,1,.41]:style==='B10'?[0,0,1,.26]:
+ const region=style==='B5'?(portrait?[0,0,1,.41]:[.57,0,1,.41]):style==='B10'?[0,0,1,.26]:
     [0,portrait ? (style==='B6'?.61:.69) : .78,1,1];
- const files=[source,'b-caption-check.mjs'];
+ const files=[source,'b-caption-check.mjs','b-speech-timing.mjs'];
  if(['B1','B2','B3','B4'].includes(style))files.push('b-style-quality.mjs','b-style-portrait.mjs');
+ if(['B1','B2','B3','B4','B5'].includes(style)) files.push('b-caption-font.mjs','b4-font-coverage.mjs');
+ if(['B6','B7','B8','B10'].includes(style)) files.push('b8_captions.py');
  const renderer=files.map(name=>({name,sha256:hashFile(path.join(ROOT,'scripts',name))}));
  if(style==='B9')renderer.push({name:'pen-alphabet.json',sha256:hashFile(path.join(ROOT,'assets/b9/pen-alphabet.json'))});
- return {version:2,treatment,renderer,region,reference_second:portrait?tall:wide,
+ return {version:2,treatment,renderer,region,
+  ...(style==='B1'?{typography:{weight:B1_CAPTION.weight,color:B1_CAPTION.color,
+    design_width:1280,size:portrait?B1_CAPTION.tall:B1_CAPTION.wide,
+    center_y:portrait?'native phone safe area':720-B1_CAPTION.bottom,
+    canvas:'createB1CaptionPainter',reference_line:portrait?undefined:'Almost nobody watches.'}}:{}),
+  reference_second:portrait?tall:wide,
   lines:style==='B5'?3:style==='B10'?2:1,
   compare:'Check the reference against decoded cue crops. Review actual speech pauses, neighboring phrases, safe area, legibility and action overlap at playback size.'};
 }
-function tokens(s){
- return s.normalize('NFKC').toLowerCase().replace(/[’‘']/gu,'').match(/[\p{L}\p{M}\p{N}]+|[%+−=$€£¥]/gu)??[];
-}
+import {tokens,alignPhrases} from './b-speech-timing.mjs';
 function same(a,b){
  const x=tokens(a),y=tokens(b);
  if(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(a))return x.join('')===y.join('');
@@ -67,19 +73,12 @@ export function checkText(script,data,words,duration,limit){
    need(typeof (w.word??w.text)==='string' && Number.isFinite(w.start)&&Number.isFinite(w.end)&&w.start>=at && w.end>=w.start&&w.end<=duration+.01,'Check word timing order and scope');
    at=w.start;
   }
-  need(same(script,aligned.map(w=>w.word??w.text).join(' ')),'Word alignment belongs to another script');
-  let n=0;
+  const ranges=alignPhrases(cues,aligned);
   for(const [i,c] of cues.entries()){
-   const start=n;
-   if(start>0 && aligned[start])gaps[i]=aligned[start].start-aligned[start-1].end;
-   let joined='';
-   while(n<aligned.length && !same(c.text,joined)) {
-    const w=aligned[n++];joined+=' '+(w.word??w.text);
-    if(tokens(joined).join('').length>tokens(c.text).join('').length)break;
-   }
-   need(n>start && same(c.text,joined),'Cue '+(i+1)+' cuts through an aligned word');
-   spans.push({start:aligned[start].start,end:aligned[n-1].end});
-   if(Math.abs(c.start-aligned[start].start)>.18 || c.end<aligned[n-1].end-.12)
+   const {start,end}=ranges[i];
+   if(i)gaps[i]=start-ranges[i-1].end;
+   spans.push({start,end});
+   if(Math.abs(c.start-start)>.18 || c.end<end-.12)
     warnings.push([i+1,'Inspect cue against actual voice timing']);
   }
  }
@@ -125,6 +124,8 @@ export function checkCaptions({style,ratio,media,script,cues,words,output}){
  if(roots.length) {
    need(new Set(roots).size===1,'Do not mix simulation stories');
    const test=testState(roots[0]);
+   const canonical=path.join(roots[0],'test-script.txt');
+   if(fs.readFileSync(script,'utf8').trim()===fs.readFileSync(canonical,'utf8'))script=canonical;
    need(test.style===style && test.ratio===ratio && test.script_sha256===hashFile(script),'Use this simulation’s current test-script.txt and format');
  }
  if(plan.output_sha256)need(plan.output_sha256===digest,'Caption plan belongs to different media');

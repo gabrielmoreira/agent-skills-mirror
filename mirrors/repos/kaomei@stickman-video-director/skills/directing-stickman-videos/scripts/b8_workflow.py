@@ -64,13 +64,14 @@ def init(directory,ratio='16:9'):
     target.mkdir(parents=True)
     (target/'assets').mkdir();(target/'audio').mkdir()
     shutil.copytree(REFERENCE,target/'references/b8')
+    shutil.copy2(ROOT/'assets/b8/olympian-pantheon-v1/olympian-pantheon-board.jpg',target/'references/b8/olympian-pantheon-board.jpg')
     (target/'assets/fonts').mkdir()
     for filename in ('NotoSans.ttf','OFL-NotoSans.txt'): shutil.copy2(ROOT/'assets/fonts'/filename,target/'assets/fonts'/filename)
     w,h=(1280,720) if ratio=='16:9' else (720,1280)
     from b8_scene import midas_style
     d={'schema_version':1,'style':'B8','title':'','width':w,'height':h,'fps':60,'duration':0,
        'checkpoint':'checkpoint.json','drawing_family':{'baseline':'approved-midas-r3-v1','anchor':ANCHOR,
-       'references':['references/b8/character-style-board.jpg','references/b8/contact-sequence-board.jpg'] + (['references/b8/portrait-fullbody-board.jpg','references/b8/portrait-arm-direction-board.jpg','references/b8/portrait-opening-contact-board.jpg'] if ratio=='9:16' else [])},
+       'references':['references/b8/character-style-board.jpg','references/b8/contact-sequence-board.jpg','references/b8/olympian-pantheon-board.jpg'] + (['references/b8/portrait-fullbody-board.jpg','references/b8/portrait-arm-direction-board.jpg','references/b8/portrait-opening-contact-board.jpg'] if ratio=='9:16' else [])},
        'script':'','narration':None,'audio_master':None,'captions':[],'caption_style':midas_style(w,h),'story_rules':[], 'characters':[], 'assets':{}, 'shots':[]}
     write(target/'project.json',d)
     from b8_portable import install_runtime
@@ -112,6 +113,9 @@ def shot_digest(d,s,stage,base):
         record=copy.deepcopy(s)
         inputs=pose_assets([s])
     if s.get('proposal_composition_asset'): inputs.append(s['proposal_composition_asset'])
+    camera=record.get('camera')
+    if isinstance(camera,dict) and not set(camera)-{'start','end','stop_at'} and camera.get('start',[0,0,1])==[0,0,1] and camera.get('end',[0,0,1])==[0,0,1] and camera.get('stop_at',s['end']-s['start'])==s['end']-s['start']:
+        record.pop('camera')
     record['asset_inputs']={a:{**d['assets'][a],'actual_sha256':sha(local(base,d['assets'][a]['path'])) if local(base,d['assets'][a]['path']).is_file() else None} for a in sorted(set(inputs)) if a in d.get('assets',{})}
     return digest(record)
 

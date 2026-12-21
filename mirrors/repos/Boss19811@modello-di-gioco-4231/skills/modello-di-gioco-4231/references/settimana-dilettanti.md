@@ -65,7 +65,7 @@ fatigue has not gone yet. Before starting, every player rates how he feels on th
 | Video (dressing room) | 10′ | 3-4 clips on team intentions from the match: the player describes, the coach asks |
 | FIFA 11+ | 20-25′ | — |
 | Short games | ~20′ | 3 v 3 or 4 v 4 with goals, short series played for real, long rests (2′30″-3′) |
-| Simple situation | ~20′ | The highest error of the match becomes a situation of its moment, low opposition, one individual intention and its "how" (position, timing, direction, speed). Skip it if the session is only 75′: the error stays in the video and in the question "What did you want to do?" |
+| Simple situation | ~20′ | The highest error of the match becomes a situation of its moment, low opposition, one individual intention and its "how" (position, timing, direction, speed). Skip it if the session must stay under 75′: the error stays in the video and in the question "What did you want to do?" |
 | Tension block | ~15′ | Under 80 m² per player (GKs included), short intense efforts, long rests. Players who played > 60′ do only the first half, then cool-down and mobility |
 
 Do not: full-pitch games, new drills, high loads.
@@ -77,7 +77,7 @@ The only session where the whole team works for long on the principle of the wee
 |---|---|---|
 | FIFA 11+ | 20-25′ | — |
 | Situation of the week | ~40′ | One main situation, chosen from the cycle and the next opponent, many repetitions; 150-300 m² per player; long blocks with short rests (e.g. 4 × 8′) |
-| Themed match | ~20′ | The situation comes back in a match; one side can reproduce the next opponent's way of playing |
+| Themed match | ~20′ | The situation comes back in a match; one side can play with the next opponent's shape and way of pressing or building, written as that side's rules |
 
 Questions in the breaks on the team intention: "Which space did we want to use?",
 "Who had to close the centre?".

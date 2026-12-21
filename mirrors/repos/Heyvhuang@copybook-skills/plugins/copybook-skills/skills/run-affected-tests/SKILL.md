@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: run-affected-tests
 description: "Use when tests take too long and the user wants to run only the tests that matter, see which tests cover a change, check test impact, or skip the full suite. Selects and runs the smallest set of affected tests, states why each test belongs, and widens for blind spots the import graph misses. Not for proving a claim before saying done (verify-work-done)."
 license: CC-BY-4.0 (see LICENSE)

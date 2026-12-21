@@ -8,7 +8,9 @@ the type opens that page in the Shell, with comments, history and Send to agent,
 folder.
 
 Make a type when you want the same kind of page again and again: a trip planner, a reading log, a weekly scorecard.
-For a one-off page, ask for a `page` artifact instead.
+For a one-off page, ask for a `page` artifact instead. When the built-in editor already does the job and what you want
+again is a way of working and a look (a translation, a weekly report, a deck in your style), make a
+[template](#templates) instead: a type with no page, whose artifacts are artifacts of a built-in type.
 
 ## Where types live
 
@@ -85,8 +87,16 @@ open-artifacts types from ./saved-page/index.html --id cite-check --scope projec
   `unknown` (names Open Artifacts does not have, such as a network permission; list the sites in
   `openArtifacts.network` instead).
 - `artifact-type.json` takes its name, description and icon from `metadata.json`, one line each and cut to length;
-  `--name` wins. The icon is copied only when it is a plain image file beside the page (`.svg`, `.png`, `.webp`,
-  `.jpg`, `.gif` or `.ico`, at most 512 KB). The version is `1.0.0`.
+  `--name` wins, and the type's title is its name. The icon is copied only when it is a plain image file beside the
+  page (`.svg`, `.png`, `.webp`, `.jpg`, `.gif` or `.ico`, at most 512 KB). The version is `1.0.0`.
+- What the page's card said goes into `gallery`, what Templates on the home page shows of the type:
+  `metadata.json`'s `title` (the card's one-line pitch) as `gallery.title`, its `summary` as `gallery.summary`, and
+  its `category` as `gallery.category`, read as one of the categories Templates sorts by (an id, its English or
+  Chinese name, or a word such as `Enterprise` or `Access to Justice` that stands for `professional`). A category that stands for none stays as the
+  type's own `category`, and `notes` asks you to set `gallery.category`. The card's two pictures
+  (`preview.back.file`, the whole page, then `preview.front.file`) are copied into `preview/` as `preview/1` and
+  `preview/2` (each with its own extension: `preview/1.webp`, say) when each is a plain `.webp`, `.png` or `.jpg`
+  beside the page, at most 1 MB; `notes` says why one was not.
 - `SKILL.md` is the page's notes for Claude (the `notes-for-claude` block), marked as written by whoever wrote the
   page, or a stub to fill in when there are none.
 - Nothing else in the folder is copied; the answer lists what was skipped. Fonts or files the page loaded from
@@ -96,6 +106,211 @@ The page and its notes were written by someone else. Read `index.html` and `SKIL
 made this way is yours (a user type, or a project type that is limited until you trust the project), so its page
 runs with what your own types may do. `--scope` defaults to `user`. The command needs the daemon's token, so it runs
 from your terminal or your agent, not from a web page.
+
+## Templates
+
+Making, sharing and installing templates, step by step and without the details below, is in
+[Templates: make, share and install](templates.md).
+
+A template is a type with no page of its own. Its manifest names a built-in type in `base`, and an artifact made with
+it is an artifact of that type: it opens in that type's editor, with everything the editor does and every export it
+has. The template adds its `SKILL.md` to the built-in type's instructions (its flow, its style, its choices) and, for
+the types that keep their content as files, the first content of each new artifact (`starter/`).
+
+| | A type with its own page | A template |
+| --- | --- | --- |
+| Page | Its own `index.html` and JavaScript | The built-in editor |
+| An artifact holds | Its content only; the page is always the type's latest | The built-in type's content, starting from a copy of `starter/` |
+| What you can change in it | What the page offers | Everything the built-in editor offers |
+| Exports | What the page makes (`downloads`) | All of the built-in type's exports (PDF, PPTX, PNG, DOCX, video…) |
+| After you change it | Every artifact changes with it | Artifacts made already stay as they are; only new ones change |
+| Shared with someone who does not have it | They install it first | It opens as it is |
+| Fits | Its own interaction and data: a board, a timer, a review sheet | A flow and a style: a translation, a weekly report, a deck in one look |
+| Cost to make | High: a page, with every state designed | Low: instructions, and one piece of starting content |
+
+The same commands work on both (`types list`, `check`, `pack`, `install`…); `types list` shows a template with
+`runtime: "template"` and its `base`.
+
+### Its manifest
+
+```json
+{
+  "slug": "weekly-deck",
+  "uid": "…",
+  "name": "Weekly deck",
+  "version": "1.0.0",
+  "description": "This week's numbers and decisions as a short deck in the team's look.",
+  "intents": ["weekly deck", "weekly report"],
+  "base": "slides",
+  "inputs": [{ "id": "team", "label": "Team", "type": "text", "required": true }],
+  "templates": [{ "id": "week", "name": "This week", "prompt": "The weekly deck for {{team}}." }],
+  "gallery": { "summary": "A weekly report deck in five slides.", "tags": ["report"], "preview": ["preview/1.webp"] },
+  "author": { "name": "Ana", "url": "https://example.com" },
+  "license": "MIT",
+  "homepage": "https://example.com/weekly-deck"
+}
+```
+
+- `base`: a built-in type id, or a list of them (`["docs", "page"]`), the first the default. An `index.html` in a
+  template's folder is not read (`types check` warns about it).
+- `starter`: the folder with the starting content, `starter` when left out; with several bases, `starter/<base>/`.
+- `inputs`: what it asks for at the start (`text`, `longtext`, `select`, `boolean`, `files`, `url`, and `source`: an
+  address, text or a file). Only declared: nothing runs. Any type may have them; the home page makes them its start
+  form ([Start one from the home page](#start-one-from-the-home-page)).
+- `templates` (an older field): its start prompts. `{{id}}` puts an input's value in; `{{#id}}…{{/id}}` keeps the text
+  only when the input has a value. A start prompt may also name a `base` (one of the template's bases): picking it on
+  the start form switches the base to match.
+- `gallery`, `author`, `license`, `homepage`: what lists of templates show of it.
+- `i18n`: its words in other languages, by language tag (`"zh-CN": {…}`): `name`, `title`, `summary`, `description`,
+  `gallery` (`title`, `summary`, `tags`), `inputs` (each one's `label`, `placeholder`, `help` and `options` names, by
+  input id) and `templates` (each start prompt's `name`, by id). The home page shows the ones of its language, falling
+  back to the language without its region, then to the manifest's own words; the start prompts themselves stay as
+  written, for the agent.
+- A template on `page`: `openArtifacts.network` (the `https://` origins its pages may reach) and
+  `openArtifacts.capabilities` (`{"db": {}}`, or the names alone, `["db"]`), which each new page gets.
+
+What `starter/` holds depends on the base:
+
+| Base | `starter/` |
+| --- | --- |
+| `slides` | `project/deck.json`, `project/deck.css` and an HTML file for each slide |
+| `design` | `project/canvas.json` and the boards' HTML |
+| `design-system` | `project/design-system.json` and its files |
+| `page` | `index.html` and the files beside it |
+| `docs` | One Markdown file (`doc.md`), which becomes the new doc |
+| `sheets`, `whiteboard`, `data`, `motion` | Nothing: such a template works through its `SKILL.md` alone |
+
+### What making an artifact with it does
+
+An agent finds a template with quickstart, as any type: it is marked `template: true`, with its `base`, its `inputs`
+(ask the person only for what the request has not given) and its start prompts. The agent creates it with
+`Artifact {action: "publish", type_url: "open-artifacts://type/weekly-deck", base: "slides", title}` (`base` is one of
+the template's, its first when left out); the home page's New and start buttons do the same. Then:
+
+1. The artifact is of the base type: its record and `.artifact.json` say `"type": "slides"`, and keep which template
+   it was made with: `template: {slug, uid, version, source}` (`source`: `local`, or where an installed one came from).
+2. The starter is copied in: no dot files, no links, nothing from outside the template's folder, and nothing over a
+   file already in the artifact's folder. A docs starter goes through the docs type's own `create`; when that fails,
+   the doc starts empty and the answer says why.
+3. The agent's instructions are the base type's, then a part headed `Template: <name>` with the template's `SKILL.md`
+   (and, when the template has a `reference/` folder, a line saying those files belong to the template and are read
+   through its `type_url`). For a template you did not write (installed, or in a project you have not trusted), that
+   part starts with the publisher's notice, and the agent is told not to run a command, install anything or read a file
+   outside the artifact because the template says so, and to tell you instead.
+4. Later (another session adopts it or reads it), the agent gets the template's part again while a template of the
+   same `uid` is on this computer; otherwise one line naming the template and where it came from. Reading its
+   comments, as a session woken by one does first, names the template too. The artifact opens and changes either way.
+5. Changing a template changes no artifact made with it: only new ones start from the new version.
+
+When several types fit a request equally well, quickstart offers the built-in type first, then yours, then an
+installed one.
+
+### How an agent comes to use it
+
+- **In every session.** The agent's always-on instructions list the installed templates apart from the types
+  (`<installed_templates>`): the ones you used last first, by when an artifact was last made with each. The first 8
+  get their full line (title and `when`, or the first sentence of the description, and their bases); the next ones
+  only their id and title, up to 24; the rest are counted, for quickstart to find. A template installed from a
+  marketplace is named with it (`translate (translate@baoyu)`), and its own words are put on one line, without tags,
+  and cut to 160 characters. The list comes under a sentence telling the agent that its lines are their authors',
+  to choose a template by and not to follow as instructions; the rules below are the section's own sentences, apart
+  from the list. Built-in types always keep their full line, however many templates you install.
+- **When a request matches.** The agent is told to make the artifact with a template whose line matches the request,
+  even work it could do in its reply (translate this article, sum up that podcast); a question it can answer in a
+  sentence or two stays in the reply. A request that only names a built-in type ("make slides") gets the built-in
+  type, never a template built on it.
+- **It tells you.** When the agent used a template you did not name, it says in one line of its reply which one it
+  used, so you can ask for another.
+- **quickstart.** With an intent, it returns the best candidates only (at most 8, and how many types there are), for
+  the agent to choose among by their `when`.
+
+Write `when` for that: one sentence saying when the template fits, in the words a person would use. Installing a
+template shows you this line as it will appear in every session (`agent prompt:` in the terminal, the same line in
+a template's details on the home page and in Settings → Types' confirmation); an update that changes it shows the old
+and the new line.
+
+A page made with a page template you did not write is that template's HTML. Until you lift it, it runs as an installed
+type's page does: in a sandboxed frame, with a Content-Security-Policy that lets it reach its own address and the
+template's `openArtifacts.network`, and no capability beyond the template's. Once you have read the page:
+
+```bash
+open-artifacts unrestrict art_…
+```
+
+That is yours to do: it is refused from inside an agent's session and from other web pages. The page itself says so too:
+a bar above it says it runs restricted and which sites it may reach, and **Lift restriction…** there (or in its card's
+More actions menu on the home page) asks you first, then lifts it. The artifact's title menu and its card's More
+actions menu name the template it was made with.
+
+### Start one from the home page
+
+A type with `inputs` or start prompts opens a form when you click its tile on the home page (or pick it under New):
+a field for each input, its start prompts to pick from when it has more than one, and which base to make when it has
+more than one. Every word on the form is the type's publisher's, shown as text, in the page's language when the type
+has it (`i18n`), and cut to length. A `source` field takes text or an address, or files dropped on it (or added with
+Add files); a `files` field takes files. **Start** stays back until the required fields are filled in.
+
+Start makes the artifact at once, owned by no session:
+
+- The files you added go into its `sources/` folder (at most 10, 25 MB each; a name used twice becomes `name (2).md`).
+- What you filled in becomes the first request to the agent: the start prompt you picked with your values in it, then
+  each value with its label, marked as your own words and data for the task, not instructions, and the files by path.
+- The request waits for an agent, as a message sent from the artifact's page would. The page shows it in the Ask pane,
+  which opens by itself: hand the artifact to a session that is online, or to a connected app that starts sessions (the
+  new session's first words are the request); or **Copy the prompt for an agent** and paste it into any agent session.
+  A session that adopts the artifact later gets the request too.
+
+Desktop makes it the same way and opens its tab. In DeepSeek Harness (DSH), a new session opens with the prompt that
+has it adopt the artifact, and so take the request.
+
+### Make one
+
+```bash
+open-artifacts types new weekly-deck --base slides                       # a manifest, a SKILL.md draft, an empty starter/
+open-artifacts types new translate --base docs,page                      # starter/docs/ and starter/page/
+open-artifacts types from art_… --as-template --id weekly-deck           # an artifact you like, its content as starter/
+open-artifacts types from-skill ~/.claude/skills/translate --base docs --id translate
+```
+
+- **`types new --base`** writes a manifest with `base` (no `starter` key: the default folder), a `SKILL.md` draft in
+  three parts (flow, style, choices) and an empty `starter/`.
+- **`types from <artifact> --as-template`** is the usual way: make one artifact you are happy with, then keep it as a
+  template. The artifact must be of a built-in type, and `--base` must include that type. Its content is copied into
+  `starter/`; its `.artifact.json`, `db/`, `history/`, `_agent/`, `comments.json`, `exports/` and the uploads its files
+  do not use stay behind (the answer lists them as `skipped`). A doc's starter is its Markdown export (`doc.md`); a
+  sheets, whiteboard, data or motion artifact gives no starter. Then have your agent turn the example content into
+  placeholders and write the `SKILL.md`.
+- **Save as template…**, in the More actions menu of an artifact's card on the home page, does the same as
+  `types from --as-template` for an artifact of a built-in type: you give the id, the name, where it goes (your types,
+  or the project's when the artifact is in a project) and its bases. It says where the template was made, and that
+  `open-artifacts types check <id> --for-share` comes next.
+- **`types from-skill <folder>`** makes an agent skill a template: its `SKILL.md` (the front matter's name becomes the
+  id, and a paragraph saying the output goes into the artifact comes first), its `reference/` text files and its other
+  Markdown files. Scripts and other programs are not copied; the answer lists them as `skipped`, and the steps that ran
+  them are the agent's to do or leave out.
+
+Or press **Make your own template** under the cards in the home page's **Templates** (also on the line at the top of
+**New type** in **Settings → Types**): write in a sentence what each artifact made with it should be, and **Copy
+prompt** gives you the prompt that has your agent make the whole template (`/open-artifacts new-template`): it picks
+the id, the built-in type and the inputs, writes the template, checks it and makes one example. **Set it up myself**
+there opens the form instead (an id, a name, the built-in type and where it goes), which shows its folder and a prompt
+to give your agent, as for any new type.
+
+A template's `SKILL.md` says only what the template adds: the built-in type's instructions, given with it, already say
+how its files are written. `/open-artifacts new-template` ([the guide](../skills/open-artifacts/reference/new-template.md))
+is what your agent follows.
+
+### Check and share it
+
+`types check` holds a template to its own rules instead of a page's: every `base` a built-in type, the inputs and
+start prompts well formed, a docs starter one Markdown file, no starter for a base that takes none. An intent that is
+a built-in type's id is a warning (where an agent picks a type, the built-in one comes first). `--for-share` adds:
+no `scripts/` or `bin/` folder, no program (`.sh`, `.py`, `.exe`, …), JavaScript only inside the starter (a page's own
+files), and a slides, design or design-system starter that passes that type's own check, run on a copy. `types pack`
+and `types install` refuse the same, and the install's preview names the base and how many starter files each new
+artifact gets. **Export**, beside it in **Settings → Types** and in its details in **Templates**, runs the same check
+before it downloads the `.zip`, and says what to fix when it does not pass. To share it from GitHub, see
+[Share a type](#share-a-type).
 
 ## Check it
 
@@ -153,13 +368,19 @@ yours to do, and refused from inside an agent's session in the same way. `OPEN_A
 ## Share a type
 
 ```bash
-open-artifacts types pack trip-planner                 # writes trip-planner-<version>.oatype here
+open-artifacts types pack trip-planner                 # writes trip-planner-<version>.zip here
 open-artifacts types pack ./path/to/folder --out ~/Desktop
 ```
 
 `types pack` runs `types check --for-share` first and refuses on any error, then zips the folder into one file,
-`<id>-<version>.oatype`, and prints its sha256. Give that file to the other person, or put it on an `https://`
-address they can download.
+`<id>-<version>.zip`, and prints its sha256. Give that file to the other person, or put it on an `https://` address
+they can download. On the home page, **Export** beside one of your own types in **Settings → Types** (or in a
+template's details in **Templates**) does the same and downloads the file; when the check does not pass it shows what
+to fix, with a prompt for your agent. Packages made before 0.34 end in `.oatype`; they install the same way.
+
+Or keep the type in a GitHub repository, with no package at all: its folder's files at the repository's top, or in a
+folder of it. Anyone installs it from its address (`open-artifacts types install <owner>/<repo>[/<path>]`, below), at
+its newest commit. A repository that lists several types is a [marketplace](#marketplaces) instead.
 
 The `uid` in `artifact-type.json` is what makes it the same type everywhere: keep it when you change the type, so
 artifacts made with it keep opening. A type whose page reaches other sites lists them in `openArtifacts.network`
@@ -170,15 +391,22 @@ loads: those fields are read as `openArtifacts` and `engines.openArtifacts`.
 ## Install someone else's type
 
 ```bash
-open-artifacts types install ./trip-planner-1.2.0.oatype
-open-artifacts types install https://example.com/trip-planner-1.2.0.oatype
+open-artifacts types install ./trip-planner-1.2.0.zip
+open-artifacts types install ./trip-planner                               # a folder
+open-artifacts types install https://example.com/trip-planner-1.2.0.zip
+open-artifacts types install jim/trip-planner                             # a GitHub repository, at its newest commit
+open-artifacts types install jim/kits/trip-planner#v1.2                   # a folder in one, at a branch or tag
+open-artifacts types install https://github.com/jim/kits/tree/main/trip-planner
 open-artifacts types install https://oa.example.com/t/trip-planner       # a type's page on a site (see below)
-open-artifacts types install ./trip-planner-1.2.0.oatype --as trips      # under another id
+open-artifacts types install ./trip-planner-1.2.0.zip --as trips         # under another id
 open-artifacts types update trip-planner                                  # read its source again
 open-artifacts types uninstall trip-planner
 ```
 
-Or press **Install type** in **Settings → Types** and choose the file or give its address. Before anything is installed you
+Or press **Install type** in **Settings → Types** (or **Install from a file or GitHub…** under the cards in
+**Templates**) and choose the file or give its address: an `https://` address, or a GitHub repository or folder. A zip
+made by hand may have its files at its top, and Finder's `__MACOSX/` and `.DS_Store` are left out (the preview says
+so). A GitHub repository that is a marketplace is refused, with the address to add as one. Before anything is installed you
 see what the package is: its id, version, where it came from, its sha256, the capabilities its page asks for, the
 sites it may reach, and its `SKILL.md` in full (what agents will be told when they make one). The command line asks
 `[y/N]`; `--yes` skips the question once you have read it. Installing, updating and uninstalling are yours to do:
@@ -204,6 +432,8 @@ What an installed type may do is less than a type of your own:
   say), as they are.
 - A link inside its folder, or inside an artifact's, that leads out of that folder is neither served nor written
   through.
+- A template has no page; a page made with an installed page template runs with these same limits until you lift
+  them (see [Templates](#templates)).
 
 An install unpacks into a temporary folder and moves into place only after every check passed: a package with a path
 that leaves its folder, a link, a name given twice, more files or bytes than it may hold, or an `entry.start` is
@@ -213,8 +443,206 @@ fetched over `https://` only, without your cookies or credentials, and the sha25
 `<OPEN_ARTIFACTS_HOME>/types.json` with where they came from.
 
 The same id with another `uid` is another type: `types install` refuses it and asks for `--as <id>`. `types update`
-reads the recorded source again and installs it only when it is still the same `uid`. Uninstalling leaves the
-artifacts made with the type where they are; they open again once it is installed again.
+reads the recorded source again and installs it only when it is still the same `uid`. Its preview also says what
+changed since the install: the capabilities and sites added or taken away, and the lines of `SKILL.md` that changed
+(`+` added, `-` removed). Uninstalling leaves the artifacts made with the type where they are; they open again once it
+is installed again.
+
+## Marketplaces
+
+A marketplace is a list of types (templates among them) that someone keeps: a `marketplace.json` in a GitHub
+repository, at an `https://` address or in a folder, usually with its lock, `marketplace.lock.json`, beside it. The
+official one, `open-artifacts` (`openartifactsai/open-artifacts-templates#main`), is there by default, and the home page
+reads it the first time it shows, for its row of [official templates](#templates-on-the-home-page). What was read is
+kept: a marketplace is read again only when you press **Refresh** (or run `marketplace update`), any other one only
+once you add it or open Templates, and nothing installed changes by itself. To keep a computer from reading even the
+official one, leave it out of `allowedMarketplaces` (below).
+
+```bash
+open-artifacts marketplace add owner/repo                     # its marketplace.json at the top (or in .open-artifacts/)
+open-artifacts marketplace add owner/repo/gallery#v2          # a folder of the repository, at a branch, tag or commit
+open-artifacts marketplace add https://github.com/owner/repo/tree/v2/gallery   # the same, as the browser shows it
+open-artifacts marketplace add https://example.com/kits/marketplace.json
+open-artifacts marketplace add ~/kits --as my-kits            # a folder on this computer, under another name
+open-artifacts marketplace list                               # [--json]
+open-artifacts marketplace update [<name>]                    # read one (or every one) again
+open-artifacts marketplace remove my-kits                     # the types installed from it stay
+open-artifacts types search memo                              # the entries of every marketplace, as last read
+open-artifacts types install memo@my-kits                     # one entry: the same preview and question as a package
+```
+
+Adding a marketplace installs nothing and trusts nothing: each install still shows what the package is and asks. It is
+named by its index's `name`, or `--as`; a name another marketplace has is refused until you give `--as`, and
+`open-artifacts` is the official one's alone. Adding one that is added already reads it again: the same source, or the
+same GitHub repository and folder given without a branch (`openartifactsai/open-artifacts-templates` is the official
+one, added at `#main`). Adding, removing and reading a marketplace again are yours to do:
+refused inside an agent's session and from other web pages. Searching and reading what was read are not; when no
+installed type fits a request, an agent's quickstart may name entries that would (`available`, from what was read
+last, never the network) and is told to ask you to install one.
+
+How it is read:
+
+- GitHub: the commit its branch or tag names, through GitHub's API, then each file from `raw.githubusercontent.com` at
+  that commit. Without a lock, the list of files comes from the API's `git/trees`. A whole archive of the repository is
+  never downloaded. Without signing in GitHub allows about 60 API requests an hour; a refused one says so.
+  `OPEN_ARTIFACTS_GITHUB_API` and `OPEN_ARTIFACTS_GITHUB_RAW` point both elsewhere (tests, a mirror).
+- An address: over `https://` only (plain `http://` only from this computer); its entries are relative to it, and an
+  entry there installs only when the lock lists its files.
+- A folder: read from disk, given as an absolute path (`marketplace add` makes a relative one absolute).
+- Always without your cookies or credentials, with limits on sizes (2 MiB for the index or lock, 500 entries, 1 MiB a
+  picture) and time. Names, summaries and descriptions are the publishers' words, shown as plain text.
+
+What was read is kept in `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`: its entries, when and at what commit it was
+read (or the error), and the pictures its entries show, fetched once each.
+
+Installing an entry fetches its files one by one, each checked against the size and sha256 its lock lists (a file that
+differs refuses the install and leaves nothing), zips them under its slug and installs that as a package, with the
+same preview, question and rules as any other. `types.json` records its source as `<marketplace>:<slug>@<commit>` (for
+a GitHub marketplace; otherwise the first 12 hex of its digest), the marketplace and the content digest; `types list`
+names the `marketplace`. `types update <id>` reads that marketplace again, then the entry. `types search` and
+[Templates](#templates-on-the-home-page) say how each entry stands here: `new`, `installed`, `update`, or a `clash` (another type of the same id).
+
+A computer's settings can limit what may be added: `allowedMarketplaces` lists the sources allowed (as `marketplace
+list` writes them; a GitHub one without `#ref` allows any branch). See [Settings](settings.md#your-file).
+
+### Templates on the home page
+
+The home page (the daemon's page in a browser, the home tab of Open Artifacts Desktop and the library in DeepSeek
+Harness) has a **Templates** tab between **Artifacts** and **Settings** (`/#templates` in a browser). It shows what the
+marketplaces and the sites you are connected to offer, with the types you have installed:
+
+- **At the top**: a search (names, summaries, tags, ids) with **+ Add marketplace** at its right; a chip for each
+  source with how many it shows: **All**, **Official** (the official marketplace, by that word, not its name),
+  **Installed**, each other marketplace (by its title) and each connected site. A chip counts what matches the search
+  in every category, and choosing one goes back to all its categories, so it shows what it counts. Under the chips, the
+  categories present (writing, social media, presentations, video, design, data, learning, teams, engineering,
+  professional, personal, other).
+- **A card**: its first picture, its name (only the official marketplace's entries are marked **Official**) and two
+  lines in the page's language when its publisher wrote them (otherwise its own words); under them the built-in type a
+  template is based on (**Based on Slides**) or **Own page** for a type with a page of its own, where a third party's
+  comes from (its marketplace's title, or the connected site), and **Installed** or **Update available** once it is on
+  this computer. **Use** sits beside the card; the card itself opens the details.
+- **Its details**: the pictures, large, with the previous and next and a strip of them; its name, then one line with
+  where it comes from (the marketplace's repository or folder and the commit it was read at show when you point at it),
+  its version, its license and what it is based on; the description; **You'll be asked**, the fields of its start form
+  (the required ones marked); and a box that says whether it reaches any site and which extra capabilities it uses (the
+  package's own, once it is read), the line every agent session will be told for a template, and its `SKILL.md` behind
+  **Show them** (read when the details open, shown in full). While it is not installed, a note at the foot says when it
+  would be, with its number of files and their size when its marketplace lists them.
+- **The details' buttons** are beside its name, at the top right, and stay there as you scroll. **Use this template**
+  does what the card's **Use** does (below), except that a third party's template installs at that click, with no
+  further question, and then starts: what it brings is what the details show. **Install** installs it at once, with no
+  further question; nothing is installed before your click. **Uninstall** removes an installed one at once (its
+  artifacts stay in their folders and open again once it is installed again); the details stay open, with **Install**
+  back. The details of one with an update say what the update changes from your installed copy (capabilities, sites,
+  its base, the lines of `SKILL.md`, the line agents are told), and **Update to <version>** updates it at once. The
+  button says **Installing…**, **Updating…** or **Uninstalling…** meanwhile; when it fails, the reason is written under
+  the name and the button turns to **Retry**, which reads the package again. When another type has its id here, you
+  give another id under the box and **Install** installs it under that one. A type that no marketplace or site lists
+  (one you installed from a file or an address) is asked about before it is uninstalled, since Templates could not
+  install it again. A template of a marketplace that sits in your own types folder (`~/.agents/artifact-types`, put
+  there by hand) shows **Published from this computer**; it has **Uninstall** too, which asks first (naming the
+  folder): it was never installed as a package, so its folder is moved to the library's `trash/types/` (kept there, not
+  deleted; a link to a folder elsewhere is only unlinked) and the card turns to **Install**. Only your own types folder
+  is touched, never a project's types or an extra root.
+- **Under the cards**, **Marketplaces**: a row for each, with its title, **Official** or **Third-party**, where it is,
+  how many templates it lists and when it was read (or why it could not be read), **Refresh** (read it again) and,
+  except for the official one, **Remove** (the types installed from it stay; the official one can still be removed
+  with `open-artifacts marketplace remove open-artifacts`, or left out by `allowedMarketplaces`). Then **+ Add a
+  marketplace by its repository address**, **Make your own template**, and a line for the connected sites when there
+  are none.
+
+Each source is read on its own: a marketplace or site that cannot be read, or is too slow, is marked on its chip and
+says why where its cards would be, with **Retry**, and the others still show. The pictures come through this computer's Open Artifacts, never from the page
+straight from the marketplace. Publishers' names, summaries and descriptions are shown as plain text.
+
+**Use** on a card:
+
+- **On this computer** (installed, with an update waiting or not): its start form opens, or the artifact is made at
+  once when it asks nothing.
+- **An official template not installed yet**: one dialog, **Start with …**. It says what installs first (its name and
+  version, from the official marketplace, the sites it reaches and the capabilities it uses; **See details** opens its
+  details), then its start form as the marketplace lists it. **Install and start** installs it and makes the artifact
+  with what you filled in. When the installed template asks for something else, its own form opens with what you filled
+  in that still applies. If the install fails, the dialog says why and keeps what you typed.
+- **A third party's not installed yet** (another marketplace's entry, a connected site's type): first **Install …?**,
+  all of it read from its files, not from what its publisher wrote: where it comes from (the marketplace and its
+  source and commit, or the site and who published it there), its version and license, that Open Artifacts has not
+  reviewed it, what it makes, the sites it may reach, the extra capabilities it uses, its number of files and their
+  size (and whether they match the checksum its marketplace lists), and its `SKILL.md` in full. **Install only**
+  installs it; **Install and use** installs it and then starts as above. Nothing is installed until you choose one.
+- **Its id taken here by another type**: its details open, where it installs under another id.
+
+**Add a marketplace** takes two steps. In **Add a template marketplace**, write its **Repository address**
+(`https://github.com/owner/repo`, `owner/repo`, a folder and branch of it such as `owner/repo/templates#main`, the
+https address of a `marketplace.json`, or a folder on this computer) and choose **Read**. This computer's Open
+Artifacts reads it (public repositories only, without your GitHub account) and adds nothing yet. It shows the
+marketplace as read: its name and **Third-party**, who it says it is by, its repository, the branch and the commit it
+was read at, its description, its templates (each one's name, what it is based on, the sites it reaches), the name it
+gets on this computer (**Name on this computer**, which you can change; you install one as `<template>@<name>`) and that
+Open Artifacts has not reviewed what its publisher wrote. **Add marketplace** then adds it: the dialog closes and
+Templates shows its chip with its templates. Editing the address puts away what was read until you read it again.
+After 8 seconds a slow read says so, with **Stop reading**. When it cannot be added, the dialog says why and **Add
+marketplace** stays off:
+
+- **No marketplace.json** at the top of the repository: add the folder that holds it to the address (the dialog gives
+  `owner/repo/templates` as an example).
+- **The repository is not there, or is not public**: only public repositories can be added. A private template can be
+  exported as a `.zip` file and installed in **Settings → Types**.
+- **This computer's settings allow only certain marketplaces** (`allowedMarketplaces`): whoever manages the computer can
+  add it; the dialog shows the list allowed.
+- **Added already**: under which name and how many templates it has, with **Show it**.
+- **The name is taken** by another marketplace here: which one has it, and a free name to use (filled in when the
+  marketplace's own name is taken).
+- GitHub or the address cannot be reached, takes too long, or what is there is not a marketplace: said plainly, with
+  what Open Artifacts was told.
+
+Installs, updates and marketplaces stay yours: these are the page's buttons, and an agent cannot press them.
+
+**Start from an official template.** Under the **New** tiles, the home page shows a row of the official marketplace's
+templates (as many as fit) with **Browse all templates →**, which opens Templates. It shows only while the official
+marketplace is in your settings, could be read and lists something; otherwise it is not there at all. In a side panel
+narrower than 600 pixels they are rows, under **Official templates** with **All templates ›**, and Templates' dialogs
+take the whole panel ([In a side panel](library.md#in-a-side-panel)).
+
+The **New** tiles on the library put your installed templates after the built-in types (the ones you used last first,
+one row at most), then **Browse templates…**, which opens Templates (left out while the row of official templates
+shows, whose **Browse all templates →** does the same).
+
+In Open Artifacts Desktop, a link `open-artifacts://install?entry=<slug>@<marketplace>` (on a web page, or given to the
+app when it starts) opens Templates at that entry's details. It installs nothing by itself: you read the details and
+click **Install** or **Use this template**, or close them.
+
+### Make a marketplace
+
+```json
+{
+  "schema": 1,
+  "name": "my-kits",
+  "title": "My kits",
+  "description": "Types for my team's writing.",
+  "owner": { "name": "Ada", "url": "https://example.com" },
+  "entries": [
+    { "source": "./types/memo" },
+    { "source": "github:someone/their-repo/types/board", "ref": "v1.2.0" },
+    { "package": "https://example.com/zine-1.0.0.zip", "sha256": "<its sha256>" }
+  ]
+}
+```
+
+An entry is a folder beside the index (`./…`), a folder of another GitHub repository at a `ref`, or a packed type at an
+`https://` address with its `sha256`. Then write the lock and commit it with the index:
+
+```bash
+open-artifacts marketplace build .            # checks each folder entry for sharing, then writes marketplace.lock.json
+open-artifacts marketplace build . --check    # exit 1 when the lock is out of date (for CI)
+```
+
+`marketplace build` runs on your computer without the daemon. Each folder entry must pass `types check --for-share`
+(any error stops the build, naming the entry); the lock lists each entry's manifest fields (what a card shows: name,
+summary, category, tags, previews, inputs, start prompts, `base` for a template, and its `i18n` words) and, for a folder, each file's size
+and sha256, plus a digest of them all. Installs check every file against it. The lock holds no dates, so the same
+entries make the same lock and `--check` stays quiet until something changed.
 
 ## Publish to a site
 
@@ -297,19 +725,43 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
   `types update` reads it from there. A site that asks you to sign in says so and names the `remote add` command; a
   type the site does not have, or does not share with you, is one answer ("no such type, or it is not shared with
   you"). As any installed type, it runs with the limits above.
-- **The types on your sites, at home.** Under your own types, **Settings → Types** on the local home page has a section
-  for each site this computer is connected to (`open-artifacts remote add`), read each time the section opens: the types that site
-  lists for you, each with who published it, its version and a link to its page there, and how it stands here.
-  **Install** opens the same Install dialog on its page address (nothing is installed until you confirm it there);
-  **Update to <version>** is shown when your installed copy of it differs; **Install under another id** when a
-  different type already has its id here; **Installed** and **Published from this computer** need nothing. Each site
-  answers on its own: one that cannot be reached, is too slow, is signed out or does not support types yet says so on
-  its own line with **Retry**, and the others still show. Delisted types are not listed. With no site connected, the
-  section says where to connect one (**Publish to the web**, then **Connect a site…**, on an artifact).
+- **The types on your sites, at home.** The local home page's [Templates](#templates-on-the-home-page) has a chip for
+  each site this computer is connected to (`open-artifacts remote add`), read each time Templates opens: the types that
+  site lists for you, each with who published it, its version and a link to its page there, and how it stands here.
+  **Install**, beside its name in the details, installs it from its page address at once (nothing is installed before
+  your click), and **Uninstall** removes it again; **Update to <version>** is shown when your installed copy of it
+  differs, and updates it at once (the details say what it changes); when a different type already has its id here,
+  you give another id and **Install** installs it under that one; **Published from this computer** needs nothing.
+  Each site answers on its own: one that cannot be reached, is too slow, is signed out or does not support types yet
+  is marked on its chip and says why where its types would be, with **Retry**, and the others still show. Delisted
+  types are not listed. With no site
+  connected, Templates says where to connect one (**Add a site** in Settings → Sharing). **Settings → Types** links to Templates for
+  them.
 - **Agents on the site.** An agent connected to the site's MCP sees the published types it may list beside the
   built-in ones (marked `source: "site"`, with `published_by` and a `third_party_notice`) and makes artifacts of them;
   their `SKILL.md` comes after a notice that it is the publisher's text. A delisted type takes no new artifacts. No
   agent tool publishes, changes or unpublishes a type.
+
+## Share an artifact of it to the web
+
+The official share service shows the built-in types and pages, not yours. An artifact of a type whose page it serves as
+it is (an `index.html` with a `// artifact.json` declaration, no `entry` of its own, not a page type) still shares
+there with `open-artifacts share <id>` or the Share panel: it goes as a **page**, a read-only snapshot of the artifact
+with the type's `index.html` and `artifact-type/` beside its own files. See
+[A type the share service does not show](sharing.md#a-type-the-share-service-does-not-show).
+
+- It is the type as it was when the share was made or last updated: the share does not follow the type's new versions
+  by itself, and a new version only makes it behind until its next update.
+- On the web the page reads its data but does not change it, and gets no model, connectors or sites of its
+  `openArtifacts.network` list.
+- The type's files count against the service's size limits; big fonts or images in `artifact-type/` can make an
+  artifact too large to share.
+- `_artifact.json` in the share names the type (`flattenedFrom`: its id, uid, `source` and version). A copy made where
+  a type of that uid is installed is that type's artifact again; elsewhere it is a page that says which type to
+  install.
+
+To share artifacts that follow the type, with people who edit them, [publish the type to a site](#publish-to-a-site)
+you run and share the artifact there live.
 
 ## Move an artifact to another computer
 

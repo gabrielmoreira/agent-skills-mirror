@@ -2,18 +2,18 @@
 from pathlib import Path
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from b8_captions import assert_font_coverage
+from b8_captions import caption_face
 
 FONT = Path(__file__).resolve().parents[1]/'assets/fonts/Poppins-Bold.ttf'
 PALETTE = {'base':'#fafafa','warm':'#ffcb60','cool':'#75d8ff','green':'#79e88b'}
 
 @lru_cache(maxsize=64)
-def _card(w,h,rows):
+def _card(w,h,rows,face):
     if not 1 <= len(rows) <= 2:
         raise ValueError("Use one or two semantic lines")
     design = w/1080 if h>w else h/1080*.93
     pad, leading = round(24*design), round(100*design)
-    body, accent = [ImageFont.truetype(str(FONT),max(1,round(s*design))) for s in (78,86)]
+    body, accent = [ImageFont.truetype(face[0],max(1,round(s*design)),index=face[1]) for s in (78,86)]
     lines=[]
     for row in rows:
         if not ''.join(s for s,_ in row).strip():
@@ -23,7 +23,6 @@ def _card(w,h,rows):
         for text,kind in row:
             if kind not in PALETTE or '\n' in text:
                 raise ValueError("Use semantic rows and base, warm or cool spans")
-            assert_font_coverage(FONT,text)
             font = body if kind=='base' else accent
             runs.append((round(x),text,font,PALETTE[kind]))
             x+=font.getlength(text)
@@ -47,7 +46,7 @@ def draw_caption(image,t,start,end,rows):
     if not start<=t<end:
         return
     w,h=image.size
-    card=_card(w,h,tuple(tuple((s,k) for s,k in line) for line in rows))
+    card=_card(w,h,tuple(tuple((s,k) for s,k in line) for line in rows),caption_face(FONT,''.join(s for line in rows for s,k in line)))
     age=(t-start)/min(.24,end-start)
     scale=1 if age>=1 else 1.055-.155*(1-age/.4)**2 if age<.4 else 1+.055*((1-age)/.6)**2
     size=tuple(round(n*scale) for n in card.size)

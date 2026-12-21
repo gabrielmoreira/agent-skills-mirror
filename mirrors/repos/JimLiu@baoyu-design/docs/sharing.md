@@ -76,8 +76,8 @@ Open Artifacts icon for the official site. Other sites can supply their own icon
    the site. Under it, one line of how it keeps up: for a snapshot when it was updated, with **Update now**; for live,
    how the sync stands.
 5. **The card's settings.** An open site card has a gear in its row. It opens the card's settings in the panel, with
-   Back (or Escape): for a snapshot **Update automatically** and **Allow copies** (and **Its own link** in shared
-   folders), who is signed in there (for each way, when they differ) with **Manage all shares** and Sign out, and
+   Back (or Escape): for a snapshot **Update automatically** and **Allow copies**, who is signed in there (for each
+   way, when they differ) with **Manage all shares** and Sign out, and
    **Stop sharing** (it asks first, then goes back to the card). This network's card has no gear: its **Stop sharing**
    stays at its foot.
 
@@ -237,11 +237,11 @@ become one site.
 
 ```bash
 open-artifacts share <id|url> --site <site> [--sync snapshot|live] [--access link|restricted|public]
-                    [--role viewer|commenter|editor] [--no-copy] [--with-type] [--data] [--yes]
+                    [--role viewer|commenter|editor] [--no-copy] [--template on|off] [--with-type] [--data] [--yes]
 open-artifacts share <id|url> --update [--site <site>]     # a new revision now (snapshot), or sync now (live)
 open-artifacts share <id|url> --status [--site <site>]     # every site this artifact is, or can be, shared on (or that one)
 open-artifacts share <id|url> --refresh [--site <site>]    # read it again from the site
-open-artifacts share <id|url> --site <site> --auto on|off | --copy | --no-copy   # a snapshot's settings
+open-artifacts share <id|url> --site <site> --auto on|off | --copy | --no-copy | --template on|off   # a snapshot's settings
 open-artifacts share <id|url> --stop [--site <site>]
 open-artifacts share list --site <site> [--json]           # what this computer shared on that site
 ```
@@ -258,11 +258,12 @@ is `link` on a snapshot and this network, and the site's own default on a live s
 | `--access`, `--role` | The general access and the role you want the invitation to grant, within the site's limits. |
 | `--no-copy` / `--copy` | Snapshot: whether viewers may copy it. On a snapshot already shared there, only this changes. |
 | `--auto on` / `--auto off` | Snapshot: [automatic updates](#share). On a snapshot already shared there, only this changes. |
+| `--template on` / `--template off` | Snapshot of an artifact made with a template: whether the share names it ([below](#the-template-an-artifact-was-made-with)). On a snapshot already shared there, only this changes, from its next update. |
 | `--with-type` | Live: send the artifact's type with it when the site does not have it (a type that is not built in). |
 | `--data` | Live, a dashboard with live queries: its data goes too, to everyone who can open it. Your word only. |
 
 `--site local` shares on this network, with no question. `--update`, `--stop`, `--status` and `--refresh` take none of
-`--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--auto`, `--with-type` and `--data`. `share <id> --status` lists the
+`--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--auto`, `--template`, `--with-type` and `--data`. `share <id> --status` lists the
 artifact on each site that is on, in the fixed order, with the way, the link, the access and the state (`shared`,
 `working` or `failed` with why), and the sites where it is not shared with what it could be (or why it cannot); with
 `--site` it lists that site only. A `--stop` ends the share there: a snapshot's link stops working at once, and a live
@@ -326,7 +327,7 @@ The commands from before sites still work and do what they did. Each has a newer
 | `open-artifacts account login` / `logout` / `status` | `site login official` / `site logout official` / `site status official` |
 | `open-artifacts share <id>` (no `--site`) | `share <id> --site <site> --sync snapshot`. The older form always makes a snapshot, at the default site when that takes snapshots, else the official site. |
 | `open-artifacts share <id> --update` / `--stop` / `--status` / `--refresh` | The same with `--site <site>` |
-| `open-artifacts share <id> --auto on\|off`, `--copy` / `--no-copy` | The same with `--site <site>` |
+| `open-artifacts share <id> --auto on\|off`, `--copy` / `--no-copy`, `--template on\|off` | The same with `--site <site>` |
 | `share list [--all]` | No newer spelling yet: use the older form. |
 | `open-artifacts remote add <name> <url>` | `site add <url> --name <name>` |
 | `open-artifacts remote list` / `status` / `remove <name>` | `site list` / `site status` / `site remove <site>` |
@@ -415,11 +416,14 @@ The first time, the command says what will be sent and what is left out, then as
 
 - **Sent:** the artifact's files as an export carries them. Its uploads (the files in `_blobs/`: images, videos, data
   files) go at the web address the page asks for them by, `_blob/<id>`, with their media type; every other file goes at
-  its own path.
+  its own path. When there is something to say about where it came from (it [goes as a page](#a-type-the-share-service-does-not-show),
+  or it [names its template](#the-template-an-artifact-was-made-with)), `_artifact.json` goes too.
 - **Left out:** the version history, the comments, the agent's channel (`_agent/`), every dot file (`.artifact.json`,
   `.gitignore`, …), and names the web cannot serve (a reserved folder such as `_share/`, two files that would have one
   address). The command counts and names them.
-- The size, against the service's limits; a type the service does not take is refused before anything is sent. A
+- The size, against the service's limits; a type the service does not take is refused before anything is sent, unless
+  it is a type with a page of its own and the service shows pages: then it goes as one
+  ([below](#a-type-the-share-service-does-not-show)). A
   release newer than every viewer the service has is shown with its newest viewer, so a new release shares at once.
 
 `--yes` answers for you (the only way to share where there is no terminal to ask at). The upload shows its progress,
@@ -429,6 +433,7 @@ and the command ends with the link.
 | --- | --- |
 | `--no-copy` / `--copy` | Whether viewers may copy it into their own Open Artifacts ([Make a copy](#making-a-copy-of-a-shared-artifact) on its page). |
 | `--auto on` / `--auto off` | Update the share by itself 30 seconds after you stop changing the artifact or its title, at most once a minute. Off by default. |
+| `--template on` / `--template off` | For an artifact made with a template: whether the share names it ([below](#the-template-an-artifact-was-made-with)). On by default; on a share already made, from its next update. |
 | `--update` | Send a new revision now. Only files that changed are uploaded; the service keeps the rest. |
 | `--status` | Show the link, when it was last updated, and its settings. For a share the service took down, it asks the service again and says why, and whether it was restored: one restored live is shared again at its link. |
 | `--refresh` | Read the share again from the service. |
@@ -448,6 +453,36 @@ service says there were too many updates (`rate_limited`), the next try waits at
 this shows in `--status` and the Share panel, with when the next try is, only when it happens several times in a row
 (a manual Update now shows it at once). When the daemon starts again, a share whose files or title changed while it
 was off is updated.
+
+### A type the share service does not show
+
+The official share service shows the built-in types and pages. An artifact of a type of yours, or one you installed,
+whose page frame-host runs (its `index.html` declares `// artifact.json`: see [Types you make](custom-types.md)) goes
+there as a **page**: a snapshot of the artifact together with its type's page.
+
+- The type's `index.html` and its `artifact-type/` folder go with the artifact's own files, and win over the artifact's
+  own files at those paths. Its data (`db/`) and uploads go as always.
+- The size limits count the type's files too. When one of them is over a limit (a large font, say), the refusal says it
+  is the type's.
+- It is the type as it is now. A newer version of the type installed here makes the share behind; its next update sends
+  the type's page as it is then. A share keeps going as a page; if the type is gone from this computer, it cannot be
+  updated (`type_missing`) until the type is back, and Stop sharing still works.
+- On the web the page gets what a shared page gets: its data read-only, its own files, and who is viewing. What else its
+  type asks for (a model, connectors, the sites listed in `openArtifacts.network`) does not work there.
+- `_artifact.json` says where it came from: `type` `page`, the capabilities the type's page declares, and `flattenedFrom`
+  with the type's id, uid, where it was installed from (`source`, `local` for a folder of yours) and version, and the
+  sites it may reach (`network`). A copy reads it ([below](#making-a-copy-of-a-shared-artifact)).
+
+The confirmation (the command's question and the Share panel) says so before the first share. A site you run yourself
+is different: a live share there sends the type itself ([`--with-type`](#share-to-a-site)), and the artifact follows it.
+
+### The template an artifact was made with
+
+An artifact made with a template names it in the share by default: `_artifact.json` carries `template` (its `slug`,
+`uid`, `version` and `source`), for the share's page to show and for a copy to keep. To leave it out, untick **Name the
+template it was made with** in the confirmation, or run `share <id> --yes --template off`. On a share already made, the
+**Name its template** switch on the card's settings page (the gear in its row) or `share <id> --template on|off` changes
+it from its next update. An artifact made with no template has no switch.
 
 ### When the share service takes a share down
 
@@ -472,38 +507,39 @@ or from another computer) always gets a new link.
 An artifact in a snapshot folder shared to that service is left out of the folder's share there once it is found taken
 down (the folder's card lists it as **Not shared with the folder**). Taken back after a restore with its files, it is
 in those folders again, and they are sent with it at once, at the same share. A send of such a folder first asks the
-service about what it left out this way, so a share restored meanwhile goes with the folder: one with no page of its
-own would end at the service if the folder were sent without it.
+service about what it left out this way, so a share restored meanwhile goes with the folder: one shared through the
+folder would end at the service if the folder were sent without it.
 
 ### An artifact in a shared folder
 
-An artifact that is in a library folder shared to a site is shared there with the folder. Its Share panel and
-`share <id> --status --site <site>` name the folders. Uploaded with its folder, it has **no page of its own**: its
-address is the one inside the first shared folder, and its own link answers 404. The library (deleting it warns that
-this address keeps working) and an agent's `delete` answer give that address too; `share list` prints
-`(in shared folders only)` in place of a link.
+An artifact that is in a library folder shared to a site is shared there with the folder: everything in a shared
+folder can be seen. Its Share panel and `share <id> --status --site <site>` name the folders. Uploaded with its folder,
+it is shared **through the folder**, and it has its own link all the same, which the panel's **Copy link**, the
+library (deleting it warns that this link keeps working), an agent's `delete` answer and `share list` give. Taken out
+of its last shared folder there, it stops being shared; one you shared on its own before stays shared.
 
 On that site's card in the Share panel:
 
 - A line under its Copy link says **In the folder "…"** (and **and N more** when more than one shared folder there
   takes it). On the home page in a browser it opens that folder in the library; in an app with its own way between artifacts
   it is words only.
-- A snapshot has the switch **Its own link** on the card's settings page (its gear): on, it has a link of its own
-  besides its place in its folders; off, it is reached only through its folders. A live artifact has no such switch.
-- **Stop sharing**, on the same page, asks first. With a link of its own it offers **Stop everywhere** (its link stops and it leaves its
-  folders' shares there) or **Keep it in its folders** (only its own link stops, and the page stays open). One reached only through its folders,
-  and a live one, offer **Stop everywhere** only, and say that it leaves its folders there too.
+- **Stop sharing**, on the card's settings page (its gear), asks first. It has one choice, **Stop everywhere**, and
+  says that it leaves its folders there too: its link stops, and those folders' shares leave it out from then on.
 
 Putting it in a folder, or taking it out, is the library's **Move to**: the Share panel has no folder picker.
 
 ```bash
-open-artifacts share <id> --own-link on [--site <site>]        # give it a link of its own as well
-open-artifacts share <id> --own-link off [--site <site>]       # back to: only inside its folders
-open-artifacts share <id> --stop --keep-in-folders [--site <site>]   # stop its own link, stay in the folders
-open-artifacts share <id> --stop [--site <site>]               # stop it altogether: the folders leave it out from then on
+open-artifacts share <id> --stop [--site <site>]               # stop it everywhere: the folders leave it out from then on
 ```
 
 Updating it, its automatic updates and copying work as for any share.
+
+The share service shows its preview picture (on its folder's page, for one): this computer's thumbnail of it. One
+shared before it had a current thumbnail (it was never opened here, or changed since) gets its preview once it has
+one: when its thumbnail is taken here (opening it does that) or chosen in **Edit details**, when its folder is sent,
+or when its share is read again from the service. The picture goes to the revision people see, with no new revision,
+and only while that revision is what the artifact is here; a share service that takes a preview only with a new
+revision gets it with the next update.
 
 ## Making a copy of a shared artifact
 
@@ -539,6 +575,16 @@ open-artifacts import https://openartifacts.net/a/<id> --folder ./deck    # the 
   against the share's list, and any failure (a file that does not match, a link that stopped answering, a copy over
   the size limits) writes nothing.
 - A type of this computer must open it: the copy of a type you do not have is refused (`type_missing`).
+- A share that [went as a page made with its type's page](#a-type-the-share-service-does-not-show) is that type's
+  artifact again where a type with the uid it names is here: the type's `index.html` and `artifact-type/` are left out,
+  and it follows the type from then on. Otherwise the copy is a page that keeps the type's page as it was shared, its
+  marker's `flattenedFrom` names the type, and the copy's notes say which type it was and, when it was installed from an
+  address, the command to install it; install it and import the link again to have the type's artifact. A type that is
+  here but turned off counts as not here: the copy is such a page, and its notes say to turn the type on
+  (`open-artifacts types enable <id>`, or **Settings → Types**) and import the link again. Such a page keeps the
+  capabilities a copied page may have (its data, comments, who is viewing, …), not a model, connectors or other sites.
+- `_artifact.json` is read, not kept as a file. The template it names stays with the copy, in its marker (`template`)
+  and in the library, as it does for a duplicate: the copy says which template it was made with.
 - It is refused when the owner turned copies off (`copy_not_allowed`), sharing stopped (`not_found`) or the share
   service took the share down (`removed`).
 - Making a copy needs no account and no sign-in. Only the requests themselves go to the service: no token, no cookie.

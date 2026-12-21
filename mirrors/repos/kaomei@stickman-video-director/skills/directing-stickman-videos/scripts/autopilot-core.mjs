@@ -1,3 +1,4 @@
+import {resolveCaptionFont} from './b-caption-font.mjs';
 import {testState} from './b-simulation.mjs';
 import {hashFile} from './file-sha256.mjs';
 import {checkWordCues} from './b-word-cues.mjs';
@@ -63,7 +64,7 @@ export function defaultHandFont(root = ROOT) {
 export function fontPaths(project) {
   return {
     hand: project.font ? mediaPath(project.base, project.font) : process.env.AUTOPILOT_FONT ? mediaPath(project.base, process.env.AUTOPILOT_FONT) : defaultHandFont(ROOT),
-    caption: project.captionFont ? mediaPath(project.base, project.captionFont) : defaultBStyleCaptionFont(project, {root: ROOT, mediaPath}),
+    caption: project.captionFont ? mediaPath(project.base, project.captionFont) : !project.languageFallback ? defaultBStyleCaptionFont(project,{root:ROOT,mediaPath}) : resolveCaptionFont(defaultBStyleCaptionFont(project, {root: ROOT, mediaPath}), (project.captions||[]).map(c=>c.text).join(' '),project.style),
     ...(project.style === 'B4' ? {hook: path.join(ROOT, 'assets/fonts/Nunito.ttf'), cinematic: path.join(ROOT, 'assets/fonts/Anton.ttf')} : {}),
   };
 }
@@ -247,7 +248,7 @@ export function loadProject(file, {seconds} = {}) {
   if (p.style === 'B4' && portraitHook(project) && hashFile(fontPaths(project).cinematic) !== B4_PORTRAIT.font_sha256) throw new Error('B4 portrait: bundled poster font changed; restore Anton instead of silently substituting it');
   if (['B1', 'B2', 'B3'].includes(p.style)) for (const f of referenceInputs(p.style, project)) assets.add(f);
   const inputs = [...assets].sort().map(f => ({path: f, sha256: hashFile(f)}));
-  const engine = ['autopilot-core.mjs','b-simulation.mjs','b-art-result.mjs',...(['B1','B2'].includes(p.style)?['b-word-cues.mjs']:[]), 'autopilot-render.mjs', 'b3-graphics.mjs', 'b-style-quality.mjs', 'b-style-motion-geometry.mjs', 'b-style-portrait.mjs', 'b-style-portrait-paint.mjs', 'b4-runtime.mjs', ...(['B1', 'B2', 'B3'].includes(p.style) ? ['b-style-reference-review.mjs', 'canonical-json.mjs', 'b4-font-coverage.mjs'] : []), ...(p.style === 'B3' ? ['b3-semantic-motion.mjs'] : []), ...(p.style === 'B4' ? ['b4-style-lock.mjs', 'b4-opening-audio-check.mjs', 'b4-opening.mjs', 'b4-opening-visual-check.mjs', 'b4-typography-review.mjs', 'b4-picture-review.mjs', 'b4-font-coverage.mjs', 'b4-asset-origin.mjs'] : [])].map(f => hashFile(path.join(ROOT, 'scripts', f)));
+  const engine = ['b-caption-font.mjs','autopilot-core.mjs','b-simulation.mjs','b-art-result.mjs',...(['B1','B2'].includes(p.style)?['b-word-cues.mjs']:[]), 'autopilot-render.mjs', 'b3-graphics.mjs', 'b-style-quality.mjs', 'b-style-motion-geometry.mjs', 'b-style-portrait.mjs', 'b-style-portrait-paint.mjs', 'b4-runtime.mjs', ...(['B1', 'B2', 'B3'].includes(p.style) ? ['b-style-reference-review.mjs', 'canonical-json.mjs', 'b4-font-coverage.mjs'] : []), ...(p.style === 'B3' ? ['b3-semantic-motion.mjs'] : []), ...(p.style === 'B4' ? ['b4-style-lock.mjs', 'b4-opening-audio-check.mjs', 'b4-opening.mjs', 'b4-opening-visual-check.mjs', 'b4-typography-review.mjs', 'b4-picture-review.mjs', 'b4-font-coverage.mjs', 'b4-asset-origin.mjs'] : [])].map(f => hashFile(path.join(ROOT, 'scripts', f)));
   return {...project, inputs, fingerprint: sha(JSON.stringify({project: timeline, rangeEnd, inputs, engine}))};
 }
 export function outputDir(p) {

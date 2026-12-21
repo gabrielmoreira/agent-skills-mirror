@@ -6,7 +6,7 @@ identical standalone copies ship in VCP Screener, Exposure Coach,
 Downtrend Duration Analyzer, Stockbee Momentum Burst Screener,
 Stockbee Exhaustion Hammer Screener, Market Breadth Analyzer,
 Uptrend Analyzer, CANSLIM Screener, Dividend Growth Pullback Screener,
-Earnings Trade Analyzer and PEAD Screener.
+Earnings Trade Analyzer, PEAD Screener, Value Dividend Screener and Pair Trade Screener.
 
 ```json
 {
@@ -152,6 +152,13 @@ contributes one reason, the first in C/A/N/S/L/I/M order. A missing profile or
 quote uses that failed fetch's reason instead. RS price-gap exclusions and
 analysis exceptions remain `invalid_data`.
 
+For I, a returned 13F summary needs a nonnegative whole-number holder count.
+An absent or null count is `missing_data`. A malformed count is `invalid_data`
+even when the names page is empty. The ranking uses a 0-point placeholder.
+The report retains ownership and lists confirmed names in `i_component.top_holder_names`.
+A measured zero with an empty holder page is valid. Without an FMP summary,
+supported Finviz-only recovery retains its ownership score and reports a null count.
+
 N needs measured current volume and a positive finite reference average. When a
 valid quote average is absent, it shares S's 90-bar history and averages 50 bars
 after excluding the newest bar. An unusable reference makes N unavailable, not a
@@ -176,6 +183,20 @@ candidates after `--max-candidates`. Rows without a symbol name no member.
 A rejection based on a measured threshold counts as evaluated. A qualifying
 symbol needs both growth and key metrics to count as evaluated.
 
+- Dividend growth needs a finite three-year CAGR over four consecutive completed
+  calendar years of regular cash. Malformed payments are `invalid_data`, an empty
+  eligible history is `missing_data`, and fewer than four eligible years (or no
+  four consecutive years) are `insufficient_history`; none of these is a measured
+  rejection. A finite CAGR below `--min-div-growth` is a measured rejection.
+  Four consecutive eligible years whose CAGR is not finite (overflow) are
+  `invalid_data`.
+- Exit-code consequence: a zero-result run that includes a `missing_data` or
+  `insufficient_history` dividend symbol exits 1 with `incomplete_evaluation`
+  instead of exit 0. This is not a provider failure; the screener cannot tell a
+  non-payer from a missing response. FMP-only mode has no dividend pre-filter,
+  so non-payers are common there and such runs usually report partial coverage;
+  `--use-finviz` pre-filters on yield and dividend growth. With
+  `--min-div-growth 0`, a 0.0% CAGR passes the dividend gate.
 - Growth uses the first four annual income statements in their original order.
   A non-object in those four positions is `invalid_data`. An older row cannot
   replace it, and that window cannot trigger a growth rejection. The first and
@@ -193,8 +214,9 @@ or transport failure, or a symbol the endpoint breaker skipped), `plan_gated`
 `missing_data` (no rows). A FINVIZ symbol without a usable quote takes its quote
 fetch's reason. A missing price is `missing_data` and a nonpositive or
 non-finite one is `invalid_data`; malformed dividend payments and unusable
-closes for RSI are `invalid_data`; fewer than 20 price rows or fewer than four
-income statements are `insufficient_history`; a financial-health check with no
+closes for RSI are `invalid_data`; fewer than 20 price rows, fewer than four
+dividend years or fewer than four income statements are `insufficient_history`;
+a financial-health check with no
 measured failure takes the balance-sheet fetch's reason, else `missing_data`.
 When the rate limit stops the run, the current symbol and every later one are
 `rate_limited`.
@@ -243,9 +265,131 @@ evaluated / total and label empty results with incomplete coverage as
 remain unchanged, including when no usable gap can be evaluated within a
 truncated budget.
 
-The remaining #923 producers are pending separate batches. Value Dividend,
+## Eleventh producer: value dividend screening
+
+FMP-only screening declares the unique named non-ETF/non-fund symbols in the
+observed company-screener response, before yield/valuation gates and the
+candidate cap. FINVIZ mode declares every requested unique pre-screen symbol
+before quote enrichment; earlier FINVIZ rejections are outside that universe.
+Unnamed rows name no member. A failed or empty universe has zero observed
+members and `not_evaluable` coverage; no symbol is invented to represent a
+failed universe request.
+FINVIZ quote enrichment must identify the requested symbol. A missing or
+mismatched quote symbol leaves that requested member `invalid_data`. Compare
+symbols after trimming whitespace and uppercasing. Reject the row before
+profile, ratio or financial requests so it cannot occupy a ranked slot.
+Duplicate rows do not create additional members. A supported terminal decision
+is retained instead of being overwritten by later duplicate failures or cap
+omissions.
+
+A measured yield or P/E/P/B rejection counts as evaluated without requiring
+irrelevant downstream scoring data. Other supported terminal rejections need
+usable observations for the actual rejecting criterion: finite computed
+dividend CAGR, yield, revenue/EPS trend or dividend volatility. Empty dividend
+history, unavailable cadence, missing EPS/revenue and short income history are
+not measured negative decisions. A qualifying/ranked symbol needs usable
+required growth, RSI, valuation, dividend stability, sustainability,
+financial-health and quality evidence. Rows and fallback scores remain
+unchanged when that evidence is incomplete; ranking alone does not establish
+evaluation.
+
+Both screening modes require finite observed P/E and P/B for complete
+coverage. A successful FINVIZ pre-screen does not establish the ratios FMP
+reports. Missing valuation evidence therefore marks a retained row unavailable
+without removing it or changing its score. REIT classification uses an explicit
+boolean `isReit` or usable `industry` already present on the candidate; a
+Real Estate sector alone does not establish that branch. Missing classification
+is `missing_data`, an unusable type is `invalid_data`, and a failed redundant
+profile lookup does not invalidate classification already supported by the
+candidate. The coverage change does not copy new profile flags into the row or
+change the existing branch selection.
+
+A REIT's sustainability bonus uses the supported cash-flow `netIncome` plus
+`depreciationAndAmortization` FFO calculation and observed `dividendsPaid` with
+a usable finite payout. FCF inputs (`operatingCashFlow` and
+`capitalExpenditure`) are informational there; non-REIT income-statement
+`netIncome` is not required by that branch. Separate components still require
+the fields they consume, including income-statement `netIncome` for quality.
+A measured failed condition can
+establish a zero binary bonus; missing inputs cannot. Independent additive
+quality-score components each require their own usable evidence.
+Observed zero `dividendsPaid` is the calculator's `NO_DIVIDEND` outcome: no
+sustainability bonus is awarded without requiring unused FFO/FCF inputs.
+
+Each fetch's failure reason is captured before another request clears the
+client state. A later successful fetch of the same required component can
+resolve its failure; an unrelated success cannot. Missing inputs count as
+`missing_data`, malformed or non-finite inputs as `invalid_data`, and required
+but short history as `insufficient_history`. Acquisition failures retain
+`rate_limited`, `plan_gated` or `provider_error`, including endpoint-breaker
+skips. Eligible symbols omitted by `--max-candidates` count as
+`candidate_limit`. A rate stop gives the current member `rate_limited` and
+unstarted members `not_requested`; it does not overwrite a prior terminal
+decision or a candidate-limit outcome. Every symbol contributes at most one
+terminal reason. Only reason codes enter reports, never provider diagnostics.
+
+JSON reports carry the block at the top level; row
+`evaluation_unavailable` maps unavailable required components to reasons. A
+symbol with several gaps counts once in the coverage summary, using the first
+unavailable component in this fixed order: `valuation`, `rsi`,
+`dividend_growth`, `dividend_yield`, `revenue_growth`, `eps_growth`, `dividend_stability`,
+`reit_classification`, `sustainability`, `financial_health`, `quality`. The
+console prints evaluated / total, verdict and reason counts beside the result count.
+`--top` and the RSI output preference do not change evaluation counts.
+
+Legacy zero-result/plan/credential exits still write no report and retain their
+`ZERO_RESULT_REASON` and exit behavior. The screener records coverage in run
+statistics and the console on screening return/error paths instead. Incomplete
+zero results say **undetermined**. An empty dividend history (`missing_data`),
+fewer than four consecutive eligible dividend years (`insufficient_history`)
+or a non-finite CAGR is not a measured decision, so an FMP-only run whose
+candidates never reach a measured dividend CAGR (or another terminal
+threshold) ends with incomplete coverage and `ZERO_RESULT_REASON=incomplete_evaluation`
+(exit 1) instead of `all_candidates_rejected` (exit 0). A finite CAGR below 4%
+remains a measured rejection. Exit zero now requires every expected symbol to
+have a terminal decision and is still not proof of complete coverage for
+omitted symbols. Nonempty JSON contains the block; no empty JSON artifact or
+native Markdown writer is added by this slice.
+
+Markdown is produced through the skill instructions and existing report
+template. It shows supplied evaluated / total and verdict beside **Total
+Results**, lists unavailable reasons and identifies ranked rows retaining
+fallback scores. If the coverage block is absent in legacy input, it says
+**not reported / unknown** rather than deriving counts or a verdict from rows,
+scores or an exit code. Coverage and provenance remain separate; neither this
+block nor a displayed row certifies provider accuracy or future performance.
+
+## Twelfth producer: pair screening
+
+`pair-trade-screener/scripts/find_pairs.py` counts unordered pairs among
+distinct symbols in the custom list or the active, named sector rows returned
+by the screener, before the history filter. For N symbols the denominator is
+N × (N − 1) / 2. The first occurrence determines leg order. The separate
+`analyze_spread.py` command analyzes one named spread without producing a screen.
+
+A pair is evaluated if finite correlation rejects it at the configured threshold,
+or the hedge fit and ADF test produce a valid decision. Half-life and z-score
+are optional diagnostics after that decision. Inadequate overlap (under 100
+aligned finite observations), undefined statistics or a failed test count as
+`analysis_failed`. A leg with fewer than 250 fetched rows is
+`insufficient_history`. No series after the provider fallback chain is
+`provider_error`, or `rate_limited` when the daily limit stops the batch.
+Subsequent skipped symbols are `not_requested`. For two unavailable legs,
+only the first in request order assigns the pair's reason.
+
+JSON carries the block at the top level. The existing `metadata.total_pairs`
+counts returned rows. The CLI summary and Markdown report instructions show
+evaluated / total and the verdict alongside the match count. Incomplete empty
+screens are **undetermined** and exit 1. Nonempty partial results remain usable
+for the evaluated subset. Fewer than two usable histories produces a JSON
+coverage line on stdout and exits 1 without writing a file. A failed sector
+lookup exits before a symbol universe is known, with a reason on stderr.
+
+## Pending producers
+
+The remaining #923 producers are pending separate batches.
 US Undervalued Growth and Kanchi Dividend SOP need accounting across their
-multi-stage filters. Parabolic Short, Pair Trade, Theme Detector and Stockbee
+multi-stage filters. Parabolic Short, Theme Detector and Stockbee
 20% Study need definitions for their distinct screening units and modes.
 Their reports do not yet provide this guarantee.
 

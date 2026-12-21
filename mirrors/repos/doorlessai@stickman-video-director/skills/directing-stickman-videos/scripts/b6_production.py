@@ -8,9 +8,9 @@ from contextlib import contextmanager
 sys.dont_write_bytecode=True
 # Validation may parse local package data, but must never execute an edited helper.
 TRUSTED_PUPPET_RUNTIME_SHA256='a0a1232a30ed9f840dd3cff522b7aa2549c6f47218ba1ff2f64d56b69ab2b660'
-TRUSTED_CAPTION_RUNTIME_SHA256='5fc03a3f38dce9f55609f2059077125ecc30b7f5fa1d31580f9e007fcf23200b'
+TRUSTED_CAPTION_RUNTIME_SHA256='b487cc100cba540deeba3862bb5b41362f6bc467d1398c2bf093c00fbe3ab2e4'
 TRUSTED_ASSET_ROLES_SHA256='34355da32469e49ceb1ebdbbb1c443d025b4ae4e76aa8394789075f9ef18f1f2'
-TRUSTED_MOTION_REVIEW_SHA256='2f5134a0e7bd62ae8718d2e5d3c723cbd50d7948dd98f1984f594cb94f3a893f'
+TRUSTED_MOTION_REVIEW_SHA256='7a6add9ec5bf0af63cf3f1b5a95ebac81b300bc8314ba0357f6db50c3c42b224'
 TRUSTED_ACTIONS_SHA256='4efcf86cb4f677f1369ca62bb5c87021262c8d92493428f4c91171280760db27'
 TRUSTED_ITERATION_SHA256='c419ca71f8fe66a5a3c870ecb5df4b8c67c8da734feba4f5d41c7be4457e5910'
 TRUSTED_PREFLIGHT_SHA256='561c976f7e8be8ab446e37cbbfcf2fa8d99e9c2d24219291a4f036000fe67e2d'
@@ -258,7 +258,7 @@ def art_inputs(base, project, current):
         data=read(local(base,receipt))
         require(data.get('schema')=='b-image-result-v1' and data.get('style')=='B6' and data.get('asset')==entry['role'],
                 'B6 image result role mismatch')
-        require(data.get('tool') in ('imagegen','openai','gemini','apimart','comfyui','other_image_model')
+        require(data.get('tool') in ('imagegen','image-generator','openai','gemini','apimart','comfyui','other_image_model')
                 and str(data.get('result_id') or '').strip(),'B6 missing tool or result ID')
         expected=B6_ART_ANCHORS[entry['role']]
         hashes=data.get('reference_sha256')
@@ -687,6 +687,7 @@ def run(a):
         result.update(status='draft_only_not_formal_quality_evidence',creative_status='not_assessed_draft',review_required='Native preview plus unchanged 35-item motion/AV review required; draft cannot be approved')
     result['caption_sidecars']=[str((out/name).relative_to(base)) for name in ['captions.srt','captions.vtt']]
     result['draft_caption_observations' if draft else 'caption_contract']=captions.contract(c.plan['caption'],base/'caption_renderer.py',base/c.plan['caption']['font_file'],sha(base/p['captions']),list(caption_observations.values()))
+    if not draft and caption_raster.fallbacks:result["caption_contract"]["language_faces"]=caption_raster.fallbacks
     if encoder:result.update(video=str((out/'preview.mp4').relative_to(base)),video_sha256=sha(out/'preview.mp4'))
     save(out/'report.json',result);save(out/'resource-audit.json',{'project_reads':sorted(project_reads),'external_media_reads':sorted(outside)})
     return result

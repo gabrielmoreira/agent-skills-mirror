@@ -23,10 +23,14 @@ switcher for the default site among the sites the daemon knows.
   development or test run, so two homes run side by side). A second start in the same home hands its arguments to the
   app running (`--open <id>` and `open-artifacts://` links open there; the window comes to the front, only logged in
   test mode) and exits 0.
-- `open-artifacts://artifact/<id>` is the only link the app takes (`src/links.ts`, the id checked as every id is;
-  `open-artifact://artifact/<id>`, written before the rename, is taken the same way): from a start's arguments, from
-  macOS's `open-url` (which may come before `ready`; it is queued) and from a second start's arguments. Any other form
-  is refused and logged, and nothing opens. The app never registers itself for the
+- The app takes two links (`src/links.ts`), from a start's arguments, from macOS's `open-url` (which may come before
+  `ready`; it is queued) and from a second start's arguments. Any other form is refused and logged, and nothing opens.
+  - `open-artifacts://artifact/<id>` opens the artifact (the id checked as every id is; `open-artifact://artifact/<id>`,
+    written before the rename, is taken the same way).
+  - `open-artifacts://install?entry=<slug>@<marketplace>` (the entry checked as `parseEntryKey` checks it; no other
+    parameter, and only the new scheme) brings the Library tab to the front at the page's Templates, on that entry's
+    details (the `gallery` page command, after the page has loaded). Nothing is installed until the person clicks
+    Install there. The app never registers itself for the
   scheme: a development or test run calls no `setAsDefaultProtocolClient` and no `lsregister`, and a package declares
   it in its `Info.plist` only when packaged with `OA_DESKTOP_URL_SCHEME=1` (see Packaging).
 
@@ -38,9 +42,10 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   it shows, and a motion film's `⌘\` folds and unfolds it with the film's side panel): room for the macOS traffic
   lights, fold, back and forward over the tabs the person went to and the library folders opened on the Library tab;
   New (the new dialog), Search (the library tab with its search field focused), Library (from another tab: the
-  library as it was left; on the Library tab at a folder: its top level); Pinned (foldable: the pinned library folders
+  library as it was left; on the Library tab at a folder: its top level), Templates (the Library tab with the page's
+  Templates view open; the row is the current one while it is), Pinned (foldable: the pinned library folders
   first, by name, with a folder icon, then the pinned artifacts) and Recent (the 8 most recently changed artifacts
-  that are not pinned), each artifact with its type's colored icon; pointing at a row shows its title and, on a
+  that are not pinned), each artifact with its type's colored icon; at the bottom, Agent plugins above Settings. Pointing at a row shows its title and, on a
   second line, the project it was made for (a folder's row: the folders it is in). A pinned folder's row opens the
   library at that folder, from any tab; it is not a place to drop on. It follows the library's events: a folder
   unpinned or deleted leaves, a renamed one follows.
@@ -93,8 +98,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   file moves) and Pin to sidebar / Unpin from sidebar (`pinToSidebar`); a card can be dragged onto a folder. The
   folder on screen is part of the Library tab's place in back and forward; a new window starts at the top level.
   Folders have no link here (no `folderLink`: no address of this app opens one for anyone else). A folder is shared
-  from its page as on the daemon's (its description, home page, source, the sharing dialog, the strips, Move and share
-  / Move only): `folders.create`, `folders.update` and `folders.move` carry the new fields, checked by the main
+  from its page as on the daemon's (its description, home page, source, the sharing dialog, the strips, Move and share):
+  `folders.create`, `folders.update` and `folders.move` carry the new fields, checked by the main
   process, and the page's other folder routes go by name over `library:folders.call` (only the routes of
   `FOLDER_ROUTES`, each with its method). A refusal keeps its code and the move's `preview`. The daemon sends a send's
   progress (`folders/progress`) to its Library event stream only, so while connected the main process reads
@@ -166,6 +171,10 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   read by `src/changelog.ts` over `desktop.changelog(upcoming)`); a runtime newer than that copy, and an offered one,
   are asked for at the repository's release tag (jsDelivr, then GitHub). `OPEN_ARTIFACTS_RELEASE_NOTES=off` asks the
   web for none, and a URL with `{version}` in it asks there instead.
+- **Templates** (the page's tab between Artifacts and Settings, and the new tiles' Browse templates…): the library
+  page's Templates view, in the Library tab in place of the library, as Settings is; the sidebar's Templates row opens it
+  and is the current row while it is on screen (Settings is not); the sidebar's Library row, a
+  search, New folder and Import from link go back to the library.
 - **Settings** (the sidebar's Settings at the bottom, Settings… `⌘,`, and the page's Settings tab under its title): the
   library page's settings view, in the Library tab in place of the library (the tab comes to the front first). The
   page's Artifacts tab and the sidebar's Library row go back to the library; the sections are listed on the left, or as a row of pills when the
@@ -263,10 +272,10 @@ The Sheets editor's own View menu choice of a look (kept in that page's storage)
 
 ## Agent plugins
 
-**Agent plugins**, a row of the sidebar under Library, is a page of its own: the Open Artifacts plugin in each agent app
+**Agent plugins**, a row at the bottom of the sidebar above Settings, is a page of its own: the Open Artifacts plugin in each agent app
 on this computer, and the skill for any other agent. The row opens it on the home tab, in place of the library and the
 settings view, at the library's width, with its own title and the service chip (it is not a section of Settings). The
-row is the one in front while the page is on screen; Library, Settings, a pinned folder, Search, an artifact's tab and
+row is the one in front while the page is on screen; Library, Templates, Settings, a pinned folder, Search, an artifact's tab and
 back or forward leave it. The app menu's **Agent Plugins…** opens it too (with the sidebar collapsed, it and the notice
 below are the ways in). The row has a dot while an app's plugin or a copy of the skill can be updated. Everything the
 page shows and does is the carried command line's `open-artifacts agents … --json` (`src/agent-apps.ts`, run like
@@ -591,7 +600,8 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   may ask of the Library API (the folders' calls checked field by field and the daemon's codes passed on, the settings
   view's routes too, each with its method, and the app's words agreeing with the view's; Move files to… named apart
   from the page's Move to),
-  the links the app takes (`open-artifacts://artifact/<id>`, and `open-artifact://` of before the rename) and the
+  the links the app takes (`open-artifacts://artifact/<id>`, and `open-artifact://` of before the rename;
+  `open-artifacts://install?entry=<slug>@<marketplace>`, and the forms refused) and the
   arguments that ask to open, what a package adds to its `Info.plist` (nothing, or the URL type with both schemes with
   `OA_DESKTOP_URL_SCHEME=1`), that no source registers the
   scheme, and the sites' navigation rules against a fake daemon; no Electron.

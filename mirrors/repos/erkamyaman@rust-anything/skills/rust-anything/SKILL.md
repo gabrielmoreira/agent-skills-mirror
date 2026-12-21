@@ -41,7 +41,7 @@ For a move error, try `rust-anything explain rust E0382`. Add `--domain web` for
 Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything mcp`): `projects`, `worth_it`, `go`,
 `profile`, `analyze`, `bridge`, `refresh`, `record`, `explore`, `build`, `diff`, `bench`, `shadow`, `gate`,
 `next`, `coverage`, `confidence`, `mutate`,
-`enable`, `disable`, `report`, `rules`, `fuzz`, `map`, `log`, `cases`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
+`enable`, `disable`, `report`, `rules`, `fuzz`, `drift`, `map`, `log`, `cases`, `package`, `selftest` (checks that `diff` and `gate` refuse planted wrong ports; not part of a port), for a whole app `app_record`, `app_replay`, `app_front_door`, `app_wire`, `app_lift`, `app_drift`, for the obligation registry `obligations`, `obligations_check` and
 `obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
 none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
 [whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`. The `accept_*` arguments of
@@ -138,7 +138,7 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 - Present `start_here` in runtime order. Read `next[].plan` for dependencies, state, and reasons to defer.
 <!-- skillunit:start cli-verification -->
 - Run `rust-anything next <crate> --json` to get one suggested step. Inspect `argv` first and
-  stop for human review if `review_required` is true. At a repository root, `next` suggests `analyze`.
+  stop for human review if `review_required` is true. At a repository root, `next` names the most urgent unfinished port. With `settles: true`, run `argv` and ask again. With `argv: null`, stop and ask the user.
 - Use `rust-anything coverage <crate> --interval sampleCurve:0:0:1` to inspect a numeric
   domain. Replace `sampleCurve`, the zero-based argument index and the bounds with your own.
   Run `rust-anything confidence <crate> --json` to separate current evidence from stale results.
@@ -154,7 +154,8 @@ rust-anything analyze <repo> --json            # you: schema rust-anything/analy
 <!-- skillunit:end cli-verification -->
 - Call out `keep` units (UI, editor code: they stay in the source language), `blocked` units and
   their reason, and dependencies with fit `none` or `unknown`. Do not hand-roll a missing crate
-  silently: flag it.
+  silently: flag it. Read the note of a `good` row too: fit is a judgement, not a test, so record
+  inputs where the library and the crate could differ.
 - Before bridging any unit, ask the user its **end state**, which `bridge --end-state` records:
   - `replace`: the Rust replaces the original, which is deleted after cut-over.
   - `bindings`: callers keep importing the unit through the bindings for good, so the binding
@@ -356,8 +357,17 @@ needs the user's yes first, then one line per case in `<crate>/known-diffs.jsonl
 `{"fn", "args", "actual", "reason"}`, with `fn`, `args` and `actual` copied from `diff --json`. That case then passes only with exactly that result,
 and `gate` fails once it no longer differs, so remove the line then. For a Python port that keeps
 `int` as `i64`, `{"fn", "when": "int-beyond-i64", "reason"}` covers every mismatch of that function
-whose original result is an int beyond `i64`, so `gate`'s held-out draws do not keep failing on it.
-If `gate` says the recording is stale, the original changed: record again before porting further. After pulling upstream
+whose original result is an int beyond `i64`, or whose int argument the port refuses with an
+`OverflowError`, so `record`'s wide inputs and `gate`'s held-out draws do not keep failing on it.
+If `gate` says "the original changed since it was recorded", do not change the port to make it pass.
+Run `rust-anything drift <crate>`: it lists each input with its old and new answer and says which one
+the port gives. Show the user the list and ask whether the port should follow. If yes, record
+again with the same inputs (`record --again <crate>` repeats the saved flags and `--inputs` file; if
+`fuzz --keep` added cases, run `record` with those flags and a file that holds them too, or they are
+lost), `diff`, port the difference, `gate`. If not,
+the package, runtime or file that changed has to go back.
+`unstable` means the original varies by itself: record with `--pin-clock`, or find the cause.
+If `gate` says the recording is stale, the original's files changed: record again before porting further. After pulling upstream
 changes, run `rust-anything map` (the `map` tool): every port marked changed needs `record`, then
 `diff`, and the new mismatches are what changed upstream.
 
@@ -417,7 +427,7 @@ refuses them and names what to do instead once `diff` passes (require or compile
 wrapper in place of the original; for PowerShell, `enable`).
 
 <!-- skillunit:start cli-enable-flags -->
-For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a gated unit on
+For TS/JS, Python and PowerShell, `rust-anything enable <crate>` switches a unit on
 in place. One marked block rebinds the original functions to Rust for every caller.
 For TS/JS and Python, `--only <fn>` selects exports and `--partial` selects functions whose
 recorded cases all match. `--partial` conflicts with `--only` and `--force`. PowerShell

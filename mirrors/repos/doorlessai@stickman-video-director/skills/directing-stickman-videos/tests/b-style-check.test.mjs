@@ -16,6 +16,12 @@ test('installed anchors for all ten styles, each orientation, scoped evidence on
   assert.ok(r.references.length>=2);
   assert.equal(r.references.some(ref=>ref.scope==='native'),!(i===5 && ratio==='9:16'));
   assert.equal(r.delivery_ready,false);
+  if (i===1) {
+    assert.match(r.checks.narration.delivery,/Ryan V4/);
+    assert.ok(r.checks.narration.picture && r.checks.narration.review);
+    assert.equal(r.checks.captions.typography.size,ratio==='9:16'?64:34);
+    assert.equal(r.checks.captions.typography.canvas,'createB1CaptionPainter');
+  }
  }
  assert.throws(()=>styleCheck({style:'B11',ratio:'16:9'}));
  assert.throws(()=>styleCheck({style:'B2',ratio:'1:1'}));
@@ -28,7 +34,7 @@ test('B2 eyes stay separate, B3 has a solid blank head, landscape presets follow
  assert.ok(red(104,38)<80 && red(116,38)<80 && red(110,38)>220);
  drawB3Silhouette(c,{head:[110,42],neck:[110,95],hip:[110,145],arms:[],legs:[]});
  assert.ok(red(104,38)>225 && red(110,38)>225);
- assert.deepEqual(CAPTION_PRESETS,{B1:28,B2:27,B3:34});
+ assert.deepEqual(CAPTION_PRESETS,{B1:34,B2:27,B3:34});
  assert.equal(bStyleCaptionLayout({style:'B2',width:1280,height:720}).box_height,48);
 });
 test('B4 accessibility cue includes poster narration exactly once, no body mutation or overlap',()=>{

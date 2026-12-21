@@ -37,7 +37,7 @@ Map what the project already says before naming anything:
 - **Docs**: `GLOSSARY.md`, `docs/context-map.md`, every ADR (they are short, and the one you skip is the one you will contradict), the README, and the pages under `docs/` that touch the work.
 - **Code**: how modules are grouped (by domain concept, or by technical type such as `models/` and `services/`); the names types, functions, and events use, against the glossary; where business rules live; external models that cross in (vendor SDK types, standard formats, other services' payloads); tables shared between modules; and transactions that change several records at once.
 
-When code exists, judge it against [references/review.md](references/review.md) and note each finding with its `file:line`. With subagents, map docs and code in parallel, as [MECHANICAL](../chef/roles.md) agents.
+When code exists, judge it against [references/review.md](references/review.md) and note each finding with its `file:line`. With subagents, map docs and code in parallel, as MECHANICAL agents.
 
 Done when you hold, each with its source: the existing terms and every place the code disagrees with them, the existing boundaries or "none", every external model and where it enters, where the rules live, and the review findings.
 

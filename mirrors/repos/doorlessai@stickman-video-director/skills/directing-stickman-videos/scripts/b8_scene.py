@@ -91,6 +91,9 @@ def _check_mask(base, style, text):
             raise ValueError("invalid or overly wide caption mask")
         return item["top"], im.convert("RGBA")
 
+def _language_face(plan):
+    return _caption_support.caption_face(_georgia(), "".join(c["text"] for c in plan["captions"]))
+
 def freeze_midas(plan, base):
     """Freeze only rendered text, never distribute the system font."""
     style = plan.get("caption_style",{})
@@ -101,13 +104,16 @@ def freeze_midas(plan, base):
         for text in texts:
             _check_mask(base,style,text)
         return False
-    source = _georgia()
+    location,index,*_=_language_face(plan)
+    source=Path(location)
     active = {k:v for k,v in style.items() if k!="masks"}
+    if source!=_georgia():
+        active.update(language_fallback=True,font_index=index)
     active["source_sha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
     errors = _caption_errors(dict(plan,caption_style=active),base)
     if errors:
         raise ValueError("\n".join(errors))
-    font = ImageFont.truetype(str(source),active["size"])
+    font = ImageFont.truetype(str(source),active["size"],index=index)
     masks = {}
     for text in texts:
         key = _key(active,text)
@@ -160,7 +166,9 @@ def paint_caption(canvas,plan,base,text,font=None):
 def _caption_font(plan, base):
     style = plan["caption_style"]
     if style.get("preset") == "midas-v2":
-        return None if style.get("masks") else ImageFont.truetype(str(_georgia()),style["size"])
+        if style.get("masks"):return None
+        location,index,*_=_language_face(plan)
+        return ImageFont.truetype(location, style["size"],index=index)
     location = _file(base, style.get("font"))
     if hashlib.sha256(location.read_bytes()).hexdigest() != style.get("font_sha256"):
         raise ValueError("caption font SHA-256 mismatch")
@@ -231,7 +239,7 @@ def _caption_errors(plan, base):
                 errors.append(f"{label}: {exc}")
         if font:
             try:
-                _caption_support.assert_font_coverage(_georgia() if midas else _file(base, style.get("font")), text, font_index=style.get("font_index", 0))
+                if not midas: _caption_support.assert_font_coverage(_file(base, style.get("font")), text, font_index=style.get("font_index", 0))
             except (ValueError, OSError) as exc:
                 errors.append(f"{label}: {exc}")
             if _finite(max_width) and isinstance(stroke, int) and not isinstance(stroke, bool) and 0 <= stroke <= 10 and _finite(y):

@@ -1,6 +1,6 @@
 ---
 name: agent-message-protocol-and-discovery
-description: Transport-neutral addressing (with >=8-hex prefix expansion), Claude UDS, Codex live/queued, Antigravity discovery/inbox/hook, DSH durable inbox, one-command reply, kqueue wait, unified inbox, message envelopes, and receiver-side verification.
+description: Transport-neutral addressing (with >=8-hex prefix expansion), Claude UDS, Codex live/queued, Antigravity discovery/inbox/hook, DSH durable inbox, Orca orchestration transport, one-command reply, kqueue wait, unified inbox, message envelopes, and receiver-side verification.
 ---
 
 # 协议与发现
@@ -21,13 +21,14 @@ description: Transport-neutral addressing (with >=8-hex prefix expansion), Claud
 | `antigravity:<uuid>` | 精确匹配 Antigravity（`agy`）顶层会话 UUID；`list`/`whoami`/回执统一使用该规范形式 |
 | `agy:<uuid>` | `antigravity:<uuid>` 的 CLI 输入别名，入口即归一为 `antigravity:<uuid>` |
 | `dsh:<id>` | 保留大小写的完整端点 ID，无别名或短前缀。首字符为 ASCII 字母或数字，其余字符可用 ASCII 字母、数字、`.`、`_`、`-`，总长 2–128 字符，禁用 `..` |
+| `orca:bot:<Name>[/<chat-id>]`、`orca:session:<id>`、`orca:dispatch:<id>`、`orca:run:<id>`、`orca:term:<handle>` | Orca 编排目标（Bot、指定聊天室、Worker Dispatch、Run 或 Terminal），经 `scripts/orca_transport.py` 调用 `orca orchestration send` 投递与 `orca orchestration inbox` 读回 |
 | `<provider>:<8+位hex前缀>` | Claude（`claude-session:`/`claude:`）、Codex（`codex:`）与 Antigravity（`antigravity:`/`agy:`）均支持 8 位以上唯一十六进制 UUID 前缀，入口自动展开为完整规范地址；命中多个候选时 fail-closed 报错（exit 3）并列出候选完整地址，不猜测 |
 
 旧命令里未带前缀的 target 继续解释为 Claude，避免恢复版破坏既有调用。
 
 使用 `list` 返回的 `address` 原值作为脚本投递键，不从中提取名称；用独立的 `name` 字段展示名称。清单优先返回能精确选中该行的 `claude-session:` 键；UUID 缺失、为空、无效或有歧义时，退回可唯一解析的 `claude-pid:` 键。两者都无法唯一选中该行时，清单报 discovery 错误（exit 3），不输出部分清单。新键只匹配声明的身份字段，原会话消失或退出后不会转而匹配别人的名称。
 
-将新键原样传给脚本的 send、verify、replies、coord prepare 或 `--reply-to`；不要交给官方原生发送工具。在 Claude、Codex 或 Antigravity 宿主内省略 `--from` 时，`send`/`broadcast`/`reply` 自动解析当前宿主身份（若环境变量同时暴露多个宿主身份则 fail-closed 报错并要求显式 `--from`，绝不盲猜）；非 Claude/Codex/Antigravity 宿主或本地脚本没有宿主会话身份，省略 `--from` 时默认走 `local-script`（发送单向 `--kind notice` 时应在正文标明发送方身份；传自定义前缀如 `host:<id>` 给 `--from` 会落入 Claude 注册表解析并以 `EXIT_TARGET` 失败）。脚本向 Claude 包装回信时仍先归一化为原生 `uds:` 地址，无法归一化则附上脚本回信提示。保留旧 `claude:<exact-name>`／PID／UUID／`uds:` 输入的原解析语义；裸字符串以 `claude-session:` 或 `claude-pid:` 开头时属于新键，名称恰为这种形状时改用 `claude:<exact-name>` 明确寻址，非法新键拒绝后不退回名称匹配。重新发现目标，不把旧名称地址当作稳定身份。PID 不能跨进程退出或复用保存为永久身份；同一 UUID 的多进程存活集合改变时，也不保证绑定同一进程。类型键保持到解析确认；旧 canonical 拼写只用于 Board 持久化或相等比较，不先降级再交给 legacy resolver。当前 actor 结清记录、claim 或 release 时可直接按宿主身份比较已有记录，不因 registry 消失改认别人；prepare 无法解析当前 actor 时明确失败，不产生错误 sender 的记录。已有任务记录不迁移。
+将新键原样传给脚本的 send、verify、replies、coord prepare 或 `--reply-to`；不要交给官方原生发送工具。在 Claude、Codex、Antigravity 或 DSH 宿主内省略 `--from` 时，`send`/`broadcast`/`reply` 自动解析当前宿主身份（若环境变量同时暴露多个宿主身份则 fail-closed 报错并要求显式 `--from`，绝不盲猜）；非上述宿主或本地脚本没有宿主会话身份，省略 `--from` 时默认走 `local-script`（发送单向 `--kind notice` 时应在正文标明发送方身份；传自定义前缀如 `host:<id>` 给 `--from` 会落入 Claude 注册表解析并以 `EXIT_TARGET` 失败）。脚本向 Claude 包装回信时仍先归一化为原生 `uds:` 地址，无法归一化则附上脚本回信提示。保留旧 `claude:<exact-name>`／PID／UUID／`uds:` 输入的原解析语义；裸字符串以 `claude-session:` 或 `claude-pid:` 开头时属于新键，名称恰为这种形状时改用 `claude:<exact-name>` 明确寻址，非法新键拒绝后不退回名称匹配。重新发现目标，不把旧名称地址当作稳定身份。PID 不能跨进程退出或复用保存为永久身份；同一 UUID 的多进程存活集合改变时，也不保证绑定同一进程。类型键保持到解析确认；旧 canonical 拼写只用于 Board 持久化或相等比较，不先降级再交给 legacy resolver。当前 actor 结清记录、claim 或 release 时可直接按宿主身份比较已有记录，不因 registry 消失改认别人；prepare 无法解析当前 actor 时明确失败，不产生错误 sender 的记录。已有任务记录不迁移。
 
 ### 脚本与原生路由的地址空间
 
@@ -43,6 +44,7 @@ description: Transport-neutral addressing (with >=8-hex prefix expansion), Claud
 | `codex:<thread-id>` / `codex:<exact-name>` | **不认**（官方 Claude 工具到不了 Codex） | 认 |
 | `antigravity:<uuid>` / `agy:<uuid>` | **不认**（官方 Claude 工具到不了 Antigravity） | 认（归一为 `antigravity:<uuid>`） |
 | `dsh:<id>` | 走脚本回信 | 认（按完整端点 ID 寻址） |
+| `orca:bot:<Name>[/<chat-id>]` / `orca:dispatch:<id>` / `orca:run:<id>` / `orca:session:<id>` / `orca:term:<handle>` | **不认** | 认（走 `orca orchestration send` 与 `orca orchestration inbox`） |
 
 **回信**：先按上表核对目标通道是否支持信封的 `from`。发往 Claude 的包装与归一化见本文件 §2；
 Codex 目标按 §3 发送。不要把任一种地址当成所有宿主原生工具都能解析的形式。
@@ -76,6 +78,8 @@ Claude Code 当前在 `<claude-config>/sessions/<pid>.json` 登记顶层 session
 `messagingSocketPath` 缺失表示接收进程没有 inbox；脚本不能在另一个已经运行的 Claude 进程里补建它。socket 字段存在但 pid 已死或 socket 文件消失时也不可投递。
 
 socket 接受字节不等于 inbound delivered。当前 receiver policy、permission-mode 与 hold/refuse 行为按 `references/official-feature.md` 判断；协议层不得伪造 permission 字段绕过。
+
+**Native send guard 被拦时的诊断顺序（2026-12-20 四次拦截实测）**：guard 的 catch-all 文本（"Native send blocked"）会吞掉多种根因——同一文本下实测三种：prepared 信封字节不匹配（Write 吃尾部换行，digest 对不上）、claim 行残留他人 `tool_use_id`（真实事件 id-less 被判 "prepared id already used"）、target 不在 session registry（`resolve_claude` 抛 `PeerError`）。被拦时先查 `~/.local/state/peer-message/coordination.sqlite3` 的 `messages` 与 `native_sends` 两表（列名是 `envelope_digest`，不是 `digest`；`messages` 看 state：reserved/accepted/not_sent，`native_sends` 看 claim 三字段），再归因。结构性根因：`native_guard.check()` 里 `resolve_claude(target)` 在 `claim_native` **之前**执行，target 已退场时 `PeerError: no Claude session matches` 在 claim 之前抛出、无 claim 写入、落入 catch-all——#2108（f47b61b45，plugin 2.1.5）修了 claim 层的 None 拒绝，未动 resolve/claim 顺序。**探针重放 `installed_check` 必须走隔离副本**：真实 DB 会被写入 claim 行（污染后续真实事件）；`default_root` 返回目录、Board 拼 `coordination.sqlite3`，隔离副本指向临时目录即可。
 
 当前 key 文件规则：
 
@@ -250,6 +254,15 @@ DSH 的 `inbox_present` 仅表明收件文件存在。带 `--cwd` 时略过无�
 `wait --inbox` 和 `wait --message-id` 从首个文件创建前就监视目录，按现有 kqueue 或有界轮询机制返回。
 收件目录、信箱和游标拒绝符号链接；发现异常文件或不完整记录时保留原件并检查错误回执。
 
+## 3.7 Orca 编排通道
+
+`scripts/orca_transport.py` 将 Orca CLI 的编排能力直接接入 `peer.py`，使 Claude Code、Codex、Antigravity CLI、DSH 与其他 Orca 会话都能通过同一套 `list` / `send` / `verify` / `inbox` / `replies` 与 Orca Bot、Supervised Worker、Run、Terminal（及 `--orca-on` / `--orca-on-client` 配对远端）通信：
+
+- **可执行文件解析**：依次读取 `--orca-bin` → `$ORCA_CLI_COMMAND` → `PATH` 中的 `orca`（Linux 上只认 `orca-ide`，避开 GNOME 读屏器 `/usr/bin/orca`）→ macOS `/Applications/Orca.app/Contents/Resources/bin/orca`。传 `--orca-bin none` 或 `ORCA_CLI_COMMAND=none` 可显式禁用；`list --provider orca` 在 Orca 不可用时 fail-closed（exit 4），`list --provider all` 则静默跳过 Orca 不影响其他宿主。
+- **发现（`list --provider orca` / `all`）**：通过 `orca bot list --json` 与 `orca bot chats --bot <Name> --json` 枚举每个 Bot（`orca:bot:<Name>`）及其未关闭的活跃聊天室（`orca:bot:<Name>/<chat-id>`）。注意 Orca 为每个 Bot 分配隔离的 `--app-data-dir`，因此普通 `list --provider antigravity` 看不到它们——查跨宿主写者时务必同时覆盖 `orca`。
+- **发送（`send orca:...`）**：正文一律通过 `--body-file -`（UTF-8 stdin）传入 `orca orchestration send`，避免 shell 引号转义风险。`--kind notice|state` 默认映射 `--type status`，`--kind request` 映射 `--type question`，也可用 `--orca-type status|question|handoff|...` 与 `--orca-priority normal|high|urgent` 显式覆盖（对 `orca:bot:` 目标强制校验仅允许 `status|question|handoff`）。回执同时返回 `peer.py` 的 `message_id` 与 Orca 的 `orca_message_id`（`msg_...`）。明确的前置错误（`invalid_argument` / `runtime_unavailable` / `bot_not_found`）记 `outcome=not_sent`，超时或畸形响应记 `outcome=unknown`（绝不盲目重试）。
+- **送达读回与收件箱（`verify` / `inbox` / `replies`）**：查询 `orca orchestration inbox --full --json`（单句柄目标自动带 `--terminal <handle>` 缩小收件箱范围，避免被其他活跃 Run 的消息挤出窗口），同时支持按 `orca_message_id`（`msg_...`）或正文内嵌 `peer.py` UUID 匹配；按 `read == 1` / `delivered_at` 区分 `verified_read`、`verified_delivered` 与 `verified_queued`。Orca 收件箱的已读状态由 Orca 自身维护，`peer.py inbox --ack` 对 `orca:` 目标显式 fail-closed（请改用 `orca orchestration check --ack`）。给 Bot 发 `--type status` 属于单向通知；需要对方回复时发 `--type question` / `handoff`，对方用 `orca orchestration reply --id <msg_id>` 回复后，无论原发送方是 `orca:` 还是 `claude-session:` / `codex:` / `antigravity:` / `dsh:`，都可直接用 `peer.py replies <original-sender> --message-id <peer-uuid-or-orca-msg-id>` 关联读回（自动排除原消息自身并按 `thread_id` 合并 Orca 回复）。
+
 ## 4. 独立送达读回与 receipt
 
 同一个 message ID 贯穿发送帧与 wrapper。验证顺序：
@@ -366,12 +379,13 @@ queue 与 history 不是原子快照；内容在两次读取之间迁移时可�
 - `transport_status=accepted`：底层 transport 接受了消息；同时读取 `provenance_boundary`。
 - `delivery_status=not_checked`：调用者没有请求等待验证；transport 已接受，但脚本没有检查接收侧 evidence。
 - `delivery_status=accepted_durable_inbox`：DSH 发送已将完整信封写入目标的持久收件箱。
-- `delivery_status=verified_enqueued` / `verified_queued` / `verified_in_thread_history` / `verified_in_transcript`：接收侧 evidence 已命中（分别为 Claude enqueue、Codex/Antigravity/DSH 持久队列、Codex thread history、Antigravity transcript）。
-- `delivery_status=accepted_unverified`：transport 接受，但等待窗口内没有读回接收侧 evidence；它不是失败，也不是“对方已收到”。
+- `delivery_status=accepted_orca_orchestration`：Orca `orchestration send` 已接收消息并返回 `orca_message_id`（未请求 `--wait` 时的默认送达态）。
+- `delivery_status=verified_enqueued` / `verified_queued` / `verified_in_thread_history` / `verified_in_transcript` / `verified_delivered` / `verified_read`：接收侧 evidence 已命中（分别为 Claude enqueue、Codex/Antigravity/DSH/Orca 队列、Codex thread history、Antigravity transcript、Orca `delivered_at`、Orca `read=1`）。
+- `delivery_status=accepted_unverified`：transport 接受，但等待窗口内没有读回接收侧 evidence（或发信后的读回检查出错，见 `verify_error`）；它不是发送失败，也不是“对方已收到”，绝不因此判为 `not_sent` 重发。
 
 退出码由脚本绑定：0 表示请求完成——请求了验证时已命中，未请求时只表示 transport 接受且没有检查 evidence；2 表示参数错误、broadcast 确认错误或超过无契约目标数上限；3 表示目标不存在、歧义、Claude 无 inbox，或 **Codex thread 已归档**（归档 thread 永远不再消费 queue，send 默认拒绝；verify/replies/inspect-inbound 读路径不受影响）；4 表示 transport、证据读取或证据一致性失败；5 表示 broadcast 部分失败；10 表示 transport 接受但等待窗口内未验证，或只读查询没有适用 evidence store；11 表示只读查询成功读取了适用 store 但没有匹配记录。`replies` 与 `inspect-inbound` 的 0、10、11 判据分别按上面各自的状态表读取。
 
-Claude、Codex 和 Antigravity 的发送 receipt 带 `resolved` 对象（目标字符串实际解析出的地址/name/id/cwd/status）——最后一英里的寻址可观测性：认错的目录在它回答之前先在 resolved 里可见。非 JSON 输出与 `send --json` 时另打印一行到 stderr；`broadcast --json` 不打 stderr，resolved 随每条 receipt 在聚合 JSON 内携带。DSH 回执报告精确目标和 `inbox_path`。
+Claude、Codex 和 Antigravity 的发送 receipt 带 `resolved` 对象（目标字符串实际解析出的地址/name/id/cwd/status）——最后一英里的寻址可观测性：认错的目录在它回答之前先在 resolved 里可见。非 JSON 输出与 `send --json` 时另打印一行到 stderr；`broadcast --json` 不打 stderr，resolved 随每条 receipt 在聚合 JSON 内携带。DSH 回执报告精确目标和 `inbox_path`；Orca 回执报告规范 `target`、`orca_message_id`、`orca_type` 与 `orca_priority`。
 
 同时读取 `route` 与适用时的 `queue_reason`，辨别实时投递、未加载目标排队和显式排队。
 这些字段在普通文本与 JSON 回执中均可见；route 不证明接收方已读。
@@ -379,13 +393,13 @@ Claude、Codex 和 Antigravity 的发送 receipt 带 `resolved` 对象（目标�
 ### 统一收件箱、一键回复与零轮询等待
 
 1. **统一收件箱（`peer.py inbox`）**：
-   - `python3 "$PEER_SKILL_ROOT/scripts/peer.py" inbox [target] [--all] [--ack] [--json]` 统一聚合当前（或显式指定）Claude、Codex、Antigravity 与 DSH（见 §3.6）会话的入站消息，并与本地 `coord` 中针对该目标的未关闭入站记录合并（补齐 `ack_required`、`expires_in`、`next_command`）。
-   - Claude 读取 transcript 中 `queue-operation: enqueue` 的 `<cross-session-message>`；Codex 读取只读 `queued_items` 与 `thread_items`（`userMessage` 与 `peer_message/delivery` `functionCallOutput`）；Antigravity 读取 `<state-dir>/antigravity-inbox/<uuid>.jsonl`。
-   - 默认只读返回未读项（`--all` 显示全部）。传 `--ack` 时，Antigravity 原子推进 `<state-dir>/antigravity-inbox/<uuid>.cursor`（并在 `<state-dir>/inbox-cursors/` 记录直投 `coord` 项游标），Claude 与 Codex 在 `<state-dir>/inbox-cursors/<provider>-<id>.json` 中经 `flock` 原子记录已读游标，**绝不修改 Claude transcript 或 Codex SQLite**。
+   - `python3 "$PEER_SKILL_ROOT/scripts/peer.py" inbox [target] [--all] [--ack] [--json]` 统一聚合当前（或显式指定）Claude、Codex、Antigravity、DSH（见 §3.6）与 Orca（见 §3.7）会话的入站消息，并与本地 `coord` 中针对该目标的未关闭入站记录合并（补齐 `ack_required`、`expires_in`、`next_command`）。
+   - Claude 读取 transcript 中 `queue-operation: enqueue` 的 `<cross-session-message>`；Codex 读取只读 `queued_items` 与 `thread_items`（`userMessage` 与 `peer_message/delivery` `functionCallOutput`）；Antigravity 读取 `<state-dir>/antigravity-inbox/<uuid>.jsonl`；Orca 通过 `orca orchestration inbox --full --json` 读取（单句柄自动加 `--terminal`）。
+   - 默认只读返回未读项（`--all` 显示全部）。传 `--ack` 时，Antigravity 原子推进 `<state-dir>/antigravity-inbox/<uuid>.cursor`（并在 `<state-dir>/inbox-cursors/` 记录直投 `coord` 项游标），Claude 与 Codex 在 `<state-dir>/inbox-cursors/<provider>-<id>.json` 中经 `flock` 原子记录已读游标，**绝不修改 Claude transcript 或 Codex SQLite**；对 `orca:` 目标显式 fail-closed（请改用 `orca orchestration check --ack`）。
 
 2. **一键回复（`peer.py reply`）**：
-   - `python3 "$PEER_SKILL_ROOT/scripts/peer.py" reply <message-id> [message_file|-|--message TEXT] [--wait-reply <N>] [--json]` 接受完整 message ID 或唯一的 `>=8` 位 hex 前缀（冲突时 fail-closed 退出 3）。
-   - 自动从本地协调库（未命中时回退检查当前 Claude/Codex/Antigravity 收件箱）查回原消息并填充目标（原 `sender`）、`--kind reply`、`--in-reply-to`、原 `topic` 与 `thread_id`（保存在 companion 表 `message_threads`），并支持 `message_file` 传 `-` 从 stdin 读入多行正文。
+   - `python3 "$PEER_SKILL_ROOT/scripts/peer.py" reply <message-id> [message_file|-|--message TEXT] [--wait-reply <N>] [--json]` 接受完整 message ID（含 Orca `msg_...`）或唯一的 `>=8` 位 hex 前缀（冲突时 fail-closed 退出 3）。
+   - 自动从本地协调库（未命中时回退检查当前 Claude/Codex/Antigravity/DSH/Orca 收件箱）查回原消息并填充目标（原 `sender`）、`--kind reply`、`--in-reply-to`、原 `topic` 与 `thread_id`（保存在 companion 表 `message_threads`；回复 `orca:` 目标时自动透传 `--thread-id` 以便唤醒等待中的对方），并支持 `message_file` 传 `-` 从 stdin 读入多行正文。
    - 若原 `sender` 不可回复（如 `local-script` 或 Antigravity 子代理，后者处理见 [local-coordination.md](local-coordination.md#收件回信和关闭)）则明确失败，不猜测收件人；投递返回 `transport_status=accepted` 时自动结清原入站协调记录，减少未关闭行堆积。
 
 3. **OS 级零轮询等待（`peer.py wait` 与 `--wait-reply`）**：

@@ -2,12 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-> **The TypeScript OpenPencil has been retired.** `apps/web`, `apps/desktop`, `apps/cli`, and the `pen-*` packages (pen-types/core/engine/renderer/figma/mcp/ai-skills/sdk/react/acp) are gone. The product is now implemented in **Rust** (`crates/`) with a thin **wasm-backed web SDK** (`packages/op-web-sdk*`). Historical `// ported from pen-*` comments in the Rust sources name the retired TS as their origin — that code no longer exists in-tree; consult git history (last TS tag `v0.7.5`) if you need it.
+> **The TypeScript OpenPencil has been retired.** `apps/web`, `apps/desktop`, `apps/cli`, and the `pen-*` packages (pen-types/core/engine/renderer/figma/mcp/ai-skills/sdk/react/acp) are gone. The product is now implemented in **Rust** (`crates/`) with a thin **wasm-backed web SDK** (`packages/op-studio-web-sdk*`). Historical `// ported from pen-*` comments in the Rust sources name the retired TS as their origin — that code no longer exists in-tree; consult git history (last TS tag `v0.7.5`) if you need it.
 
 Detailed module docs load automatically in subdirectories:
 
 - **`crates/CLAUDE.md`** — Rust shell: crate layout, editor core, widgets, hosts (native/web/desktop), MCP, AI, orchestrator, codegen. **The canonical architecture doc.**
-- **`packages/CLAUDE.md`** — Remaining packages (op-web-sdk web viewer SDK family).
+- **`packages/CLAUDE.md`** — Remaining packages (op-studio-web-sdk web viewer SDK family).
 
 ## Commands
 
@@ -47,9 +47,9 @@ crates/
    op-auth-bridge / op-smoke / …
 
 packages/
-├── op-web-sdk/           Read-only `.op` web viewer SDK (wraps the op-host-web wasm bundle)
-├── op-web-sdk-react/     React 19 adapter for op-web-sdk
-├── op-web-sdk-vue/       Vue 3 adapter for op-web-sdk
+├── op-studio-web-sdk/           Read-only `.op` web viewer SDK (wraps the op-host-web wasm bundle)
+├── op-studio-web-sdk-react/     React 19 adapter for op-studio-web-sdk
+├── op-studio-web-sdk-vue/       Vue 3 adapter for op-studio-web-sdk
 ├── op-vscode/            VS Code extension (`openpencil-vscode`)
 ├── op-chrome-extension/  Chrome MV3 web-capture extension (Rust/wasm core)
 ├── op-dsh/               DeepSeek Harness plugin (`@zseven-w/dsh-openpencil`, standalone pnpm)

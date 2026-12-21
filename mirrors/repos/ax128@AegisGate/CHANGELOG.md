@@ -9,9 +9,76 @@ The release workflow validates the tag against `pyproject.toml` and `aegisgate._
 
 ## [Unreleased]
 
+### Documentation（操作文档与现行实现对齐）
+
+- README、SKILL、UPSTREAM-QUICKSTART 改为默认 Compose 独立启动；外部上游只通过对应 overlay 启用。
+- `config/.env.example` 与 `config/README.md` 对齐进程环境优先、26 项启动固定配置、`luhn` 门闩和 V2 规则单一真源。
+- 控制台说明补上概览、配置历史/回滚、统计窗口和审计工作台；契约文档改为记录已落地的阶段 0–4 接口，并保留冻结的兼容例外。
+
+### Changed（前端拆分）
+
+- 将控制台脚本按边界拆成 `config.js`、`overview.js`、`observability.js`、`rules.js`、`resources.js`，公共 `fetchJson` / CSRF / ETag 仍留在 `app.js`。
+- 只读角色仅完成评估，见 `WEBUI-ROLE-EVALUATION.md`，未实现 RBAC。
+- 上游统计窗口和回滚字段摘要已分别落到 `observability.js` 与 `overview.js`。
+
+### Added（审计工作台）
+
+- 审计列表和导出支持精确 `request_id` 与事件前缀筛选；新增 facets 与 request timeline，并在工作台展示。timeline 同时匹配业务 `request_id` 与控制面 `control_request_id`。
+- 筛选状态写入 URL 时不包含全文关键词等敏感值，刷新后可还原。危险样本支持 cursor 与 `request_id` 关联，原文查看和导出需要确认。时间输入按 UTC 提交。继续加载样本时保留已确认内容和分页按钮状态。
+
+### Added（配置历史与安全回滚）
+
+- 配置历史只保存字段名、类型、来源、状态和随机版本号；回滚快照加密保存，密钥放在配置卷的 `.ui_keys/`，不与历史/审计文件同目录。
+- `GET /__ui__/api/config/history` 与 `POST /__ui__/api/config/rollback` 复用阶段 0 的锁、ETag、reload 和 degraded 语义。回滚会重做来源冲突和候选校验，启动项返回 `pending_restart`。未引入 journal 崩溃恢复。
+- 控制台提供配置历史列表和回滚确认。确认框展示字段摘要，不回显敏感值。
+- 回滚响应始终带 `transaction_id`；`AEGIS_CONFIG_DIR` 下的历史、快照和密钥目录同样忽略入库。
+
+### Changed（配置字段体验）
+
+- 配置页显示来源、生效值、待生效值和单位格式；高风险开关和保存前 diff 需要确认。保存后展示逐字段生效结果。保存预览不回显敏感值或掩码 URL。
+
+### Added（低基数统计）
+
+- `stats.json` 增加 schema version 2 和封闭枚举聚合；旧五项 totals 保持兼容。
+- 新增 `/__ui__/api/observability/summary|timeseries|facets`，窗口和 bucket 使用固定枚举。P95 仅为 bucket 估算。Token 路径标签仍为 `token_v1` / `token_v2`。
+- closed 统计按小时落桶后再按窗口聚合；无效 Token 早退也会记入 closed 统计。控制台统计页展示 24 小时摘要。
+- closed disposition 使用请求完成点的 allow/sanitize/block/pass/review，而不只按 HTTP 状态码归类。流式响应会等到响应体结束后再记账。disposition 写在共享 ASGI scope state 上，避免 BaseHTTPMiddleware 子任务里的 contextvar 传不回中间件。
+- timeseries 改为按 closed hourly 聚合；Token 早退路径补齐 closed 统计；v2 / Forward 写入真实 disposition。控制台可切换 15m/1h/24h/7d 窗口并展示 facets 与时序点数。
+
+### Added（运行态概览）
+
+- `/ready` 与 `GET /__ui__/api/overview` 共用同一套 readiness 快照。overview 只返回安全摘要、配置/规则 generation 和固定数量告警，不回显 Token、DSN 或异常原文。进程尚未 ready 时，`/ready` 仍只返回 `status=starting` 与进程身份，保持原探测契约。
+- 控制台概览页读取 `/__ui__/api/overview`，展示就绪状态、配置/规则代数和固定数量告警。
+
+### Added（WebUI 阶段 0 smoke）
+
+- 增加阶段 0 控制台 smoke：登录、CSRF、配置保存、ETag 冲突、`source_conflict`、掩码字段保持、显式清除、配置目录提示、需重启提示和退出登录。CI 无浏览器，因此用与控制台相同的 HTTP 会话加前端钩子断言作为替代。
+
+### Fixed（WebUI 敏感展示与控制面审计）
+
+- 配置 JSON 对 URL/DSN 去掉 userinfo 并掩码 query value；掩码展示值不会回写 `.env`。
+- Token 更新/删除新增请求体接口，路径保持在 `/__ui__/api/tokens`；旧 raw-token 路径仅作兼容层，日志与访问日志脱敏原始 path。
+- Token、Compose、清空统计及既有控制面写操作写入版本化审计事件。观测标签仍为 `token_v1` / `token_v2`。
+- 控制面审计和审计查询对 Token 兼容路径脱敏；URL 字段支持显式清除，空值仍表示保持。查询层把旧事件名映射到 `ui.<resource>.<operation>`。
+- 规则写入审计保持 `ui.rule.update`，同时记录 `operation=add|update|delete` 和对应旧事件名。
+- Forward、密钥、探测和重启等控制面事件补齐 `event_schema_version`、`control_request_id` 与 session fingerprint。
+
+### Changed（WebUI 配置来源与保存事务）
+
+- 启动和热更新统一为进程环境变量 > `.env` > 默认值；`.env` 路径改由 `config_dir()` 解析。
+- 控制台配置保存改为锁内 ETag 校验、严格 Boolean 解析、按变更字段提交；进程环境覆盖字段返回 `source_conflict` 且不写盘。
+- `reload_settings()` 返回结构化结果；热更新失败会恢复原文件字节和权限，无法证明恢复时返回 `degraded`。
+- 配置读取响应返回当前 `config_dir` / `env_path`；配置保存失败也会写入控制面审计，并带 `control_request_id` 与 `session_fingerprint`。
+- 配置事务增加跨进程文件锁；`reload_settings()` 无结构化结果时按失败处理；下次保存会清理残留事务备份。
+
+### Added（WebUI 阶段 0 契约冻结）
+
+- 新增 `WEBUI-API-CONTRACT.md`，冻结配置来源优先级、保存真值表、Token 兼容层、控制面事件命名、敏感字段矩阵和 `token_v1` / `token_v2` 观测标签。本变更不改运行时行为。
+- 按当前 HEAD 校准 `PROJECT_OPTIMIZATION_PLAN.md` 旧问题状态表，作为后续 WebUI PR 的阻断交付物。
+
 ### Added（全面优化交付，2026-12-19）
 
-- PR-1 至 PR-4 已分别完成 V2 资源边界、敏感日志/审计、存储与 Compose 能力矩阵、启动时固定配置契约；PR-5 至 PR-8 在未合并的独立分支上继续补齐锁文件/发布闭环、规则单一真源、流式状态机 spike、架构边界守护和单进程可见性。
+- PR-1 至 PR-8 已完成 V2 资源边界、敏感日志/审计、存储与 Compose 能力矩阵、启动时固定配置契约、锁文件/发布闭环、规则单一真源、流式状态机 spike、架构边界守护和单进程可见性。
 - 默认部署契约是独立 SQLite + 单进程；Redis/PostgreSQL、外部 Docker 上游和 observability 都必须显式启用对应能力。详见 `docs/deployment-capabilities.md`。
 - 每个 PR 保留专项回归、回滚说明和独立分支；本次优化不自动合并任何 PR。
 

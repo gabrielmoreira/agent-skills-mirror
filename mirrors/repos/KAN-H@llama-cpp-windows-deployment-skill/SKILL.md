@@ -7,7 +7,7 @@ user-invocable: true
 
 # llama.cpp Windows 多模型部署与优化集成技能
 
-> **版本**: v3.17.5 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b13267（实测 v1.1.1-dev / build 13220–13267） | **更新**: 2026-12-17 完整双语界面（服务端文案经 `lib/msg.js` + `server-en.json` 455 条翻译，`x-llamacpp-lang` 请求语言作用域，切换即时刷新）；发布加固（推理冒烟 URL 校验、下载流错误处理、`--accept-new` 二阶确认、IPv6 主机方括号、非 ASCII 部署路径、参数新鲜度内容哈希）；DSH 0.3.0-rc.3 干净 VM 验收 + npm 三包 0.1.1 发布；README 功能全景刷新（亮点/近期更新/已知边界/界面动图，中英同步）。前序：DSH 插件套件 + 独立 Web UI（向导从零安装/源码构建、载荷部署、参数速调、作业、指标与对比、内置技能注册）；冷启动可用性 + 参数写入并发安全（双哈希 `--param-restore`）；engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载
+> **版本**: v3.17.7 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b13267（实测 v1.1.1-dev / build 13220–13267） | **更新**: 2026-12-20 速调中心补齐 **17 个可调项**（Qwen4 engram 三参数 + 5 个普通整数 + 2 个视觉 token + 2 个主机提交预算；`tunable_hint()` 统一提示、`options` 字段、unset 归属、Qwen4 告警与审计）；2026-12-17 完整双语界面（服务端文案经 `lib/msg.js` + `server-en.json` 455 条翻译，`x-llamacpp-lang` 请求语言作用域，切换即时刷新）；发布加固（推理冒烟 URL 校验、下载流错误处理、`--accept-new` 二阶确认、IPv6 主机方括号、非 ASCII 部署路径、参数新鲜度内容哈希）；DSH 0.3.0-rc.3 干净 VM 验收 + npm 三包 0.1.1 发布；README 功能全景刷新（亮点/近期更新/已知边界/界面动图，中英同步）。前序：DSH 插件套件 + 独立 Web UI（向导从零安装/源码构建、载荷部署、参数速调、作业、指标与对比、内置技能注册）；冷启动可用性 + 参数写入并发安全（双哈希 `--param-restore`）；engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载
 >
 > 📚 **references 导航**：先看 [`./references/INDEX.md`](./references/INDEX.md) —— 目录结构、每份文档的用途，以及**权威代码路径表**（历史文档中的旧路径一律以该表为准）。
 
@@ -669,6 +669,15 @@ if "%AGENT_TOOLS%"=="all" ( set "TOOLS_ARG=--tools all" ) else ( set "TOOLS_ARG=
 - ⚠️ **`load-mode` 不在这张名单里**（2026-12-05 更正）：它是**模型级键**，正确位置是 ini 的 `[*]` 默认值，
   再由个别模型段覆盖（Qwen4 覆盖成 `mmap`）。**绝对不要写进 Router 的 CLI** —— CLI 会压过所有段，
   那样 per-model 的 `mmap` 就废了（10.73 GiB engram 会进私有提交）。
+- **速调中心从 2026-12-20 起含全部 17 个可调项**：原 5 项（ctx-size/n-cpu-moe/cache-type-k/v/batch-size）+
+  新增 12 项；其中 `load-mode` / `lazy-mode`（枚举，选项由启动器下发 `options`）与
+  `override-tensor`（`张量正则=设备`）是 Qwen4 engram 三件套；其余为整数项：
+  `ubatch-size`、`parallel`、`spec-draft-n-max`、`spec-draft-n-ubatch`、`reasoning-budget`、
+  `image-max-tokens`、`image-min-tokens`、`cache-ram`、`ctx-checkpoints`。
+  17 项都已进 `TUNABLE_INI_KEYS`（生成器所有），unset 后旧 ini 行会被清掉；
+  `--params-preview --json` 的每个可调项带 `limits`（数值型）或 `options`（choice）——非数值类型的 `limits` 为 null。
+  `cache-ram` / `ctx-checkpoints` 是**主机提交预算**（不占显存），换算与实测见 §5.8；
+  `ubatch-size` / `parallel` / 草稿参数 / 视觉 token 的口径见 §5.3–§5.7 与视觉 token 段。
 - **改 bat 要按字节来**：[`scripts/router_knobs.py`](./scripts/router_knobs.py) 的做法是标准答案 ——
   ASCII 严格解码、保留原 EOL（CRLF 不被改成 LF）、只改一行且保留行尾 ` ^`、写后断言该 flag 恰好出现 1 次、
   值未变就不写盘、同一秒多次备份自动加后缀、并同步 bat 注释里的 `[router-knobs] k=v` 标记。

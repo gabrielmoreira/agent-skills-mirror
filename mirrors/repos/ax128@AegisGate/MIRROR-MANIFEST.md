@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ax128/AegisGate` — 26 default patterns, 10 followed patterns, 11 file(s) materialized.
+Mirror of `ax128/AegisGate` — 26 default patterns, 13 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ax128/AegisGate` — 26 default patterns, 10 followed patterns, 11 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 11 |
+| Followed pats | 13 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -58,7 +58,10 @@ Mirror of `ax128/AegisGate` — 26 default patterns, 10 followed patterns, 11 fi
 - `OTHER_TERMINAL_CLIENTS_USAGE.md`
 - `config/README.md`
 - `CHANGELOG.md`
+- `WEBUI-API-CONTRACT.md`
+- `WEBUI-ROLE-EVALUATION.md`
 - `ROADMAP.md`
+- `SECURITY.md`
 - `docs/deployment-capabilities.md`
 - `docs/release-checklist.md`
 
@@ -77,8 +80,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | → | [`README_zh.md`](README_zh.md) |
 | 8 | → | [`README.md`](README.md) |
 | 9 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 10 | → | [`UPSTREAM-QUICKSTART.md`](UPSTREAM-QUICKSTART.md) |
-| 11 | → | [`WEBUI-QUICKSTART.md`](WEBUI-QUICKSTART.md) |
+| 10 | → | [`SECURITY.md`](SECURITY.md) |
+| 11 | → | [`UPSTREAM-QUICKSTART.md`](UPSTREAM-QUICKSTART.md) |
+| 12 | → | [`WEBUI-API-CONTRACT.md`](WEBUI-API-CONTRACT.md) |
+| 13 | → | [`WEBUI-QUICKSTART.md`](WEBUI-QUICKSTART.md) |
+| 14 | → | [`WEBUI-ROLE-EVALUATION.md`](WEBUI-ROLE-EVALUATION.md) |
 
 ---
 

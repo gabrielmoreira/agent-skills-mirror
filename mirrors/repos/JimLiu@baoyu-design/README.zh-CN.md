@@ -59,6 +59,10 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 每个类型文件夹都是一个独立的 skill：`SKILL.md` 告诉 Agent 怎么写，`reference/` 说明文件格式，`artifact-type.json`
 向宿主描述这个类型，`scripts/`（构建产物）里是命令行工具和编辑器。
 
+**模板**建在这些类型之上：一种可以反复用的做法，专门做某一类作品（按你的风格翻译、每周的周报、你的版式的幻灯片）。
+用一句话描述，Agent 就能把它做出来；可以导出成 `.zip` 或放进 GitHub 仓库分享，装别人的模板也一样。见
+[模板：制作、分享与安装](docs/templates.zh-CN.md)。
+
 ## 快速开始
 
 ### 1. 作为 Agent 应用的插件（推荐）
@@ -68,7 +72,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 如果已经有 Open Artifacts，也可以让它来装：装的是它自带的插件，不用下载，离线也能装。用 Open Artifacts Desktop
 （侧边栏的 **Agent 插件**）或命令行（`npm install -g @openartifactsai/cli`），它会找到你电脑上的 agent 应用，显示每个应用里的插件版本，并为 Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、
-Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca 和 WorkBuddy 安装、更新或移除插件：
+Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca、WorkBuddy 和 Gemini 应用（它的连接器运行的那个文件夹；连接器要你在 Gemini 里加一次）安装、更新或移除插件：
 
 ```bash
 open-artifacts agents list
@@ -100,6 +104,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [MiniMax Code](plugins/minimax/README.zh-CN.md)（MiniMax 的桌面 agent 应用） | 运行 `npx -y @openartifactsai/cli@latest agents install minimax`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 MiniMax Code 里开一个新会话。它没有自己的仓库：手动安装时，把 `open-artifacts-minimax.zip` 里的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。电脑上没有运行时时，第一次使用会下载它。 |
 | [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
 | [网页版 ChatGPT](plugins/chatgpt/README.md) | 用 `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` 运行连接器，再通过 HTTPS 接入。 |
+| [Gemini 应用](plugins/gemini/README.zh-CN.md)（macOS） | 在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**（或运行 `npx -y @openartifactsai/cli@latest agents install gemini`），再到 Gemini 的 **Customize → Connectors → + Custom → Local MCP** 里，把 **查看步骤** 给出的 `/bin/sh …/mcp.sh` 那一行填进 **Command**，并勾选 **Allow full file access**；之后由 Desktop 保持更新。不安装的话，**Command** 改填 `/usr/bin/env PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin npx -y @openartifactsai/cli@latest mcp --harness gemini`（适用于 Homebrew 或 nodejs.org 装的 Node；用 nvm 等的话，指南里有打印对应命令的方法）。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifacts`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifacts`（没装 dsh 的话用 `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`，需要 pnpm）。 |
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
 | [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
@@ -109,7 +114,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
 `devin plugins update`，克隆出的文件夹用 `git pull`）：每次发版都会更新这些仓库。如果是用 `open-artifacts agents install`
 装的，更新 Open Artifacts 之后运行 `open-artifacts agents update --all` 即可。原来从 ZIP 或源码仓库安装的，
-指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。
+指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。Gemini 应用运行 `open-artifacts agents update gemini`（Gemini 里的命令不用改），再退出并重新打开 Gemini。
 
 从 Open Artifact（0.22 及以前，插件名是 `open-artifact`）升级过来：换装之前，旧插件照常能用，它的运行时也照常自动更新。
 换装就是运行 `open-artifacts agents migrate <应用>`，或者卸载旧插件，再按上表安装 `open-artifacts`；细节见 [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin)，
@@ -255,7 +260,7 @@ Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装
 | `plugins/` | 为各个 Agent 应用打包的 skill，带 hooks 和 MCP 配置（[README](plugins/README.md)）。 |
 | **平台** | |
 | `packages/daemon` | `open-artifacts` daemon：类型注册、artifact 库、Agent 工具、MCP、唤醒路由、Harness API。 |
-| `packages/shell` | daemon 的页面：包住每个 artifact 的 Shell 框架、`/` 上的作品库页面（`packages/library-page`，带设置页），以及站点的首页。 |
+| `packages/shell` | daemon 的页面：包住每个 artifact 的 Shell 框架、`/` 上的作品库页面（`packages/library-page`，带模板库和设置页），以及站点的首页。 |
 | `packages/protocol` | daemon、harness 适配器、类型服务、Shell 和页面之间共享的类型化协议。 |
 | `packages/harness-kit` | Agent 应用用来连接 daemon、显示页面和接收唤醒的 SDK（[README](packages/harness-kit/README.md)）。 |
 | `packages/runtime` | `window.openartifacts`，页面使用的能力 API（文件、上传、用户、Agent、在线状态、下载）。 |

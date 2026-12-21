@@ -92,9 +92,9 @@ Before calling a sample complete, verify:
 
 ## Voice and tempo
 
-Resolve voice by explicit user choice → style default → common fallback. **B7 has no fixed narrator yet**; Brian was accepted for this story, not mandated for every B7 story. Use the selected native voice without extra performance/style descriptions by default. Reuse approved complete recordings by fingerprint; do not regenerate them to solve a picture issue.
+Resolve voice by explicit user choice → style default → common fallback. **B7 has no fixed narrator yet**. Brian is the sample voice and a starting point under [B voice recommendations](b-voice-recommendations.md). Use the selected native voice without extra performance/style descriptions by default. Reuse approved complete recordings by fingerprint; do not regenerate them to solve a picture issue.
 
-Use multiple voices only for actual story roles, not to arbitrarily split one narrator. When new casting is needed, follow the common requirement to **Google-search** suitable voices for the genre/role and relevant popular timbres, verify provider/voice availability and audition actual output. Search recommendations are not proof of a voice's suitability or permission for paid generation. Keep B4's fixed Brian/secondary-role tuning scoped to B4.
+Use multiple voices only for actual story roles, not to arbitrarily split one narrator. When new casting is needed, follow the common requirement to **Google-search** suitable voices within the selected catalog for the genre/role and relevant popular timbres, verify provider/voice availability and audition actual output. Search recommendations are not proof of a voice's suitability or permission for paid generation. Keep B4's fixed Brian/secondary-role tuning scoped to B4.
 
 Build the timeline from actual speech and pauses. The accepted example used an explicitly requested **1.1× whole-film speed-up**: pitch-preserving audio plus synchronized picture, captions, SFX and music timings. Treat its brisk feel as a benchmark, not an automatic rate applied to every new recording. Any retime needs project authorization, synchronized affected layers and a new timing/legibility check; do not add unsupported CLI `voice.speed`.
 

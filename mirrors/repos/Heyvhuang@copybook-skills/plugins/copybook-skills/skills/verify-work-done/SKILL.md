@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: verify-work-done
 description: "Use when about to say work is done, fixed or passing, or before a commit, PR or hand-off. Runs the check behind each claim on the current code, reads the output, and reports only what it shows, with unrun checks named as unrun. Not for tracking down why something fails (find-root-cause)."
 license: MIT (see LICENSE)

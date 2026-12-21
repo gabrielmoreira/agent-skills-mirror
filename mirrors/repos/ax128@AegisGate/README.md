@@ -17,7 +17,7 @@ AegisGate is a self-hosted, pipeline-based security proxy designed to protect LL
 - **Anthropic ↔ OpenAI Protocol Conversion** — Token-based `compat` mode converts Anthropic `/v1/messages` requests to OpenAI `/v1/responses` on the fly, enabling Claude Code / Anthropic SDK to talk to OpenAI-compatible upstreams (GPT-5.4, etc.) without code changes
 - **MCP & Agent SKILL Support** — Integrates with Cursor, Claude Code, Codex, Windsurf and other AI coding agents via Model Context Protocol
 - **Token-Based Routing** — Route requests to multiple upstream providers through a single gateway with per-token upstream mapping and whitelist controls
-- **Web Management Console** — Built-in admin UI for configuration, token management, security rules CRUD, key rotation, and real-time request statistics
+- **Web Management Console** — Built-in admin UI for runtime overview, configuration, config history and rollback, token management, security rules CRUD, key rotation, request statistics, and audit search
 - **Flexible Deployment** — Docker Compose one-click deploy, supports SQLite/Redis/PostgreSQL backends, Caddy TLS termination
 
 ### Use Cases
@@ -44,7 +44,7 @@ AegisGate is a self-hosted, pipeline-based security proxy designed to protect LL
 
 > Comparison compiled from each project's public documentation, last checked 2026-08. Those projects move independently of this one — verify against their current docs before relying on a row.
 
-> **Quick start:** create `cliproxyapi_default` and `sub2api-deploy_sub2api-network` first, then run `docker compose up -d --build` — gateway runs on port 18080, admin UI login at `http://localhost:18080/__ui__/login`
+> **Quick start:** the stock `docker-compose.yml` is standalone — run `docker compose up -d --build` on a clean host. The gateway listens on port 18080; admin UI login is `http://localhost:18080/__ui__/login`. For CLIProxyAPI / Sub2API / AIClient-2-API, create only that provider's network and apply the matching `docker-compose.integrations.<provider>.yml` overlay.
 
 ### Architecture
 
@@ -776,7 +776,7 @@ fields alongside them are.
 
 Key environment variables (set in `config/.env`):
 
-Keys that `docker-compose.yml` sets under `environment:` stay commented in [`config/.env.example`](config/.env.example), so copying the example does not assign them and a console save does not replace the Compose values. They are `AEGIS_HOST`, `AEGIS_PORT`, `AEGIS_ENV`, `AEGIS_ENFORCE_LOOPBACK_ONLY`, `AEGIS_ENABLE_LOCAL_PORT_ROUTING`, `AEGIS_LOCAL_PORT_ROUTING_HOST`, `AEGIS_SQLITE_DB_PATH`, and `AEGIS_AUDIT_LOG_PATH`. Uncomment one only for a deploy that does not get that key from Compose. The table lists the code default used when the key is unset. `AEGIS_ENFORCE_LOOPBACK_ONLY` is pinned at startup; the others above are applied on hot reload when present in `config/.env`.
+Keys that `docker-compose.yml` sets under `environment:` stay commented in [`config/.env.example`](config/.env.example), so copying the example does not assign them. A key that is present in the process environment, including a Compose-interpolated empty string, wins over `config/.env` at both startup and hot reload. The console treats those fields as read-only and rejects a patch that still submits them with `source_conflict`. Uncomment an example line only for a deploy that does not get that key from Compose. The table lists the code default used when the key is unset. `AEGIS_ENFORCE_LOOPBACK_ONLY` is pinned at startup.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -903,13 +903,16 @@ The semantic service should return a JSON object:
 | Document | Language | Contents |
 |----------|----------|----------|
 | [README_zh.md](README_zh.md) | ZH | Chinese reference. Deeper than this file on Docker deployment, the local launcher and token administration |
-| [WEBUI-QUICKSTART.md](WEBUI-QUICKSTART.md) | ZH | Admin console: login, CSRF/ETag API contract, config center, rules workbench, request-redaction panel, audit explorer, which settings need a restart |
+| [WEBUI-QUICKSTART.md](WEBUI-QUICKSTART.md) | ZH | Admin console: login, CSRF/ETag API contract, overview, config center, config history, rules workbench, request-redaction panel, audit workbench, which settings need a restart |
+| [WEBUI-API-CONTRACT.md](WEBUI-API-CONTRACT.md) | ZH | Console API contract: config source precedence, save transaction, Token compatibility, audit events, sensitive-field matrix |
+| [WEBUI-ROLE-EVALUATION.md](WEBUI-ROLE-EVALUATION.md) | ZH | Read-only role evaluation; full RBAC is not implemented |
 | [UPSTREAM-QUICKSTART.md](UPSTREAM-QUICKSTART.md) | ZH | Connecting CLIProxyAPI / Sub2API / AIClient-2-API, port routing vs Docker service mapping |
 | [OTHER_TERMINAL_CLIENTS_USAGE.md](OTHER_TERMINAL_CLIENTS_USAGE.md) | EN | Codex CLI, Cherry Studio, VS Code, Cursor, WSL2 |
 | [SKILL.md](SKILL.md) | EN + ZH | Agent-executable install and integration runbook |
 | [config/README.md](config/README.md) | ZH | Mounted config directory, hot-reload limits, `model_map.json`, `gw_tokens.json` |
 | [CHANGELOG.md](CHANGELOG.md) | ZH | Release history and breaking changes |
 | [ROADMAP.md](ROADMAP.md) | ZH | Architectural work not yet done, and known trade-offs |
+| [SECURITY.md](SECURITY.md) | EN + ZH | Supported versions and private vulnerability reporting |
 | [docs/deployment-capabilities.md](docs/deployment-capabilities.md) | EN | Deployment capability matrix, release traceability, and security configuration checklist |
 | [docs/release-checklist.md](docs/release-checklist.md) | EN | Tag, artifact, image, rollback, and release verification checklist |
 

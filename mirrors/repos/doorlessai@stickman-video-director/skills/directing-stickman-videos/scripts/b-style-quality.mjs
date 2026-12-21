@@ -4,7 +4,7 @@ import path from 'node:path';
 import {walkLayers} from './b3-graphics.mjs';
 import {isSceneScaleMotion} from './b-style-motion-geometry.mjs';
 import {requireB4Glyphs} from './b4-font-coverage.mjs';
-import {planBStylePortrait, bStyleCaptionLayout, isBStylePortrait} from './b-style-portrait.mjs';
+import {planBStylePortrait, bStyleCaptionLayout} from './b-style-portrait.mjs';
 import {planB3Semantics} from './b3-semantic-motion.mjs';
 
 import {LANDSCAPE_CAPTIONS} from './b-style-portrait.mjs';
@@ -17,9 +17,7 @@ function* layerTree(layers, ancestors = []) {
     if (layer.type === 'group') yield* layerTree(layer.children, [...ancestors, layer]);
   }
 }
-// The accepted B1 portrait uses the same handwritten family for scene labels
-// and captions. Caveat is a licensed portable candidate, not an assertion that
-// future output matches the approved sample's supplied Chalkboard/Hand font.
+// Headings and narration have separate roles. A scene font must not restyle the subtitles.
 export function defaultHandFont(root) {
   if (process.env.AUTOPILOT_NO_SYSTEM_CHALKBOARD !== '1') {
     for (const candidate of ['/System/Library/Fonts/Supplemental/Chalkboard.ttc', '/System/Library/Fonts/Supplemental/ChalkboardSE.ttc']) {
@@ -30,24 +28,61 @@ export function defaultHandFont(root) {
   if (fs.existsSync(comicNeue)) return comicNeue;
   return path.join(root, 'assets/fonts/Caveat.ttf');
 }
-export function defaultBStyleCaptionFont(p, {root, mediaPath}) {
+// macOS installs optional handwriting faces in versioned system font assets.
+// Resolve them locally. Only select a face that can draw the complete caption scope.
+let hanFonts;
+function macHandwriting(text) {
+  if (process.platform !== 'darwin' || !/\p{Script=Han}/u.test(text)) return;
+  if (!hanFonts) {
+    const list = dir => {
+      try { return fs.readdirSync(dir).sort(); }
+      catch (e) { if (['ENOENT','EACCES','EPERM'].includes(e.code)) return []; throw e; }
+    };
+    const assets = '/System/Library/AssetsV2';
+    const dirs = ['/System/Library/Fonts/Supplemental', '/Library/Fonts'];
+    for (const group of list(assets).filter(f => /^com_apple_MobileAsset_Font\d+$/.test(f))) {
+      const root = path.join(assets, group);
+      for (const asset of list(root).filter(f => f.endsWith('.asset')))
+        dirs.push(path.join(root, asset, 'AssetData'));
+    }
+    hanFonts = ['Hannotate.ttc','Hanzipen.ttc'].flatMap(name => dirs.map(dir => path.join(dir,name))).filter(f => fs.existsSync(f));
+  }
+  for (const file of hanFonts) {
+    try { requireB4Glyphs(file, text, 'caption', 'B1'); return file; }
+    catch (e) { if (!e.message.includes('lacks glyphs') && !['ENOENT','EACCES','EPERM'].includes(e.code)) throw e; }
+  }
+}
+export function defaultBStyleCaptionFont(p, {root}) {
+  if (p.style === 'B1') {
+    if (!p.captionFont && !(p.languageFallback && process.env.B_CAPTION_FONT)) {
+      const han = macHandwriting((p.captions || []).map(c => c.text).join(' '));
+      if (han) return han;
+    }
+    const face = defaultHandFont(root);
+    if (path.extname(face) === '.ttc') return face;
+    const regular = path.join(root, 'assets/fonts/ComicNeue-Regular.ttf');
+    return fs.existsSync(regular) ? regular : face;
+  }
   if (p.captionProfile === 'sample-v2') {
     if (p.style === 'B3') return path.join(root,'assets/fonts/Poppins-ExtraBold.ttf');
     if (p.style === 'B2') return path.join(root,'assets/fonts/Poppins-Bold.ttf');
     if (p.style === 'B4') return path.join(root,'assets/fonts/Nunito.ttf');
   }
-  if (p.style === 'B1' && (isBStylePortrait(p) || p.captionProfile === 'sample-v2'))
-    return p.font ? mediaPath(p.base, p.font) : process.env.AUTOPILOT_FONT ? mediaPath(p.base, process.env.AUTOPILOT_FONT) : defaultHandFont(root);
   return path.join(root, 'assets/fonts/NotoSans.ttf');
 }
 export function prepareBStyleQuality(p, {root, hashFile, mediaPath}) {
   if (!(p.style in CAPTION_PRESETS)) return [];
   planBStylePortrait(p);
   const b3=planB3Semantics(p);
+  checkCaptionPreset(p, {root, hashFile, mediaPath});
+  return checkMotion(p, b3);
+}
+export function checkCaptionPreset(p, {root, hashFile, mediaPath}) {
   const presetSize = bStyleCaptionLayout({...p, captionSize: undefined}).font_size;
   const override = p.caption_override;
   const defaultFont = defaultBStyleCaptionFont(p, {root, mediaPath});
-  const defaultTreatment = p.captionProfile === 'sample-v2' ? path.basename(defaultFont) : p.style === 'B1' && isBStylePortrait(p) ? 'selected handwritten portrait font' : 'bundled Noto Sans';
+  const defaultTreatment = p.style === 'B1' ? 'rounded handwriting (' + path.basename(defaultFont) + ')' :
+    p.captionProfile === 'sample-v2' ? path.basename(defaultFont) : 'bundled Noto Sans';
   const captionFontHash = p.captionFont ? hashFile(mediaPath(p.base, p.captionFont)) : null;
   const b1AllowedChalkFonts = p.style === 'B1'
     ? [defaultHandFont(root), path.join(root, 'assets/fonts/ComicNeue-Regular.ttf'), path.join(root, 'assets/fonts/ComicNeue-Bold.ttf')].filter(f => fs.existsSync(f)).map(hashFile)
@@ -64,6 +99,8 @@ export function prepareBStyleQuality(p, {root, hashFile, mediaPath}) {
     catch (error) { if (!error.message.includes('selected font lacks glyphs')) throw error; needsCoverage = true; }
     if (!needsCoverage) throw Error(`${p.style} caption preset invalidated: language_fallback requires actual missing glyphs in the current caption scope; restyling needs actual user_approval`);
   }
+}
+function checkMotion(p, b3) {
   let intervals = []; const ids = new Set();
   for (const shot of p.shots) for (const {layer, ancestors} of layerTree(shot.layers)) {
     if (layer.id) { if (ids.has(layer.id)) throw Error('Motion diagnostics require unique layer ids across the project'); ids.add(layer.id); }

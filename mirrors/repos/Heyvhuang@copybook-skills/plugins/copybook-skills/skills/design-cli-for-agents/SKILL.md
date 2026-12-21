@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: design-cli-for-agents
 description: >-
   Use when building or reviewing a command-line tool that agents or scripts need to run. Gives commands discoverable help, predictable input and output, and safe retries. Not for wiring a pre-commit workflow (add-pre-commit-checks).

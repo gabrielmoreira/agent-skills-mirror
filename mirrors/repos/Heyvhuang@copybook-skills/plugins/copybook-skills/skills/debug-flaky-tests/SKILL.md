@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: debug-flaky-tests
 description: >-
   Use when a test fails intermittently, passes on retry, or fails only in CI. Measures the failure rate, isolates one cause at a time, and runs the same test repeatedly after the fix. Not for a test that fails every time (find-root-cause).

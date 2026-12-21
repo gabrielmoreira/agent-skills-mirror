@@ -16,7 +16,7 @@ The run ends in one **outcome**:
 
 1. **Index.** Read `features/README.md` and list the files beside it. Fix missing, extra, duplicate, and dead entries. Done when the index and the files match one to one.
 
-2. **Read** the source behind each feature, one read-only reader per feature file. With subagents, spawn every reader in one message, as [MECHANICAL](../../chef/roles.md) agents, each briefed with exactly this:
+2. **Read** the source behind each feature, one read-only reader per feature file. With subagents, spawn every reader in one message, as MECHANICAL agents, each briefed with exactly this:
 
    ```text
    Explain how this user-facing feature works, from the source of the repository at <repo path>. Feature file: <path>. Read only: drive nothing and edit nothing.

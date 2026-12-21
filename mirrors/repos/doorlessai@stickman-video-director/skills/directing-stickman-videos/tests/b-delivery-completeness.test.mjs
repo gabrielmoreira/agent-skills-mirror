@@ -778,3 +778,23 @@ test('B10 time-passage evidence must cover full scope and each event at original
     r => {Object.assign(r.time_passage_review.segments[0].evidence[0], fileEvidence(source));}
   ]) assert.throws(() => checkCompleteness(complete('B10', (_kind, native) => {declareTimePassage(native.review); mutate(native.review);})), /B10.*time-passage/);
 });
+
+test('B3 phone simulation links only a local preview and rejects relabeling or stale text',()=>{
+  const r=complete('B3',undefined,{ratio:'9:16',candidate:portrait});
+  r.delivery_classification='local_preview';
+  changeIndex(r,index=>{
+    index.test_only=true;
+    const row=index.reports[0];
+    const acceptance=JSON.parse(fs.readFileSync(row.acceptance.file));
+    save(row.acceptance.file,{test_only:true,scope:'local_preview',production_authorized:false,script:fileEvidence(script),
+       preview_sha256:r.output.sha256,reference_acceptance:acceptance});
+    row.acceptance=fileEvidence(row.acceptance.file);row.acceptance_key='reference_acceptance';
+  });
+  assert.equal(checkCompleteness(r).release_ready,false);
+  assert.throws(()=>checkCompleteness({...r,delivery_classification:'final_delivery'}),/Test-only/);
+  changeIndex(r,index=>{
+    const row=index.reports[0],d=JSON.parse(fs.readFileSync(row.acceptance.file));
+    d.script.sha256='0'.repeat(64);save(row.acceptance.file,d);row.acceptance=fileEvidence(row.acceptance.file);
+  });
+  assert.throws(()=>checkCompleteness(r),/simulation script/);
+});

@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: write-codex-goal
 description: "Use when the user wants a prompt to paste into Codex so it keeps working on its own: an overnight or unattended run, a /goal prompt, using leftover Codex quota before it resets, or a long cleanup, audit or refactor Codex should finish without them. Checks the installed Codex for goals and its flags, writes one /goal prompt under 4,000 characters that names each skill as $name with the path of its SKILL.md and ends on a finish a command can check, and gives a start command that keeps a read-only job read-only. Not for doing the cleanup, audit or refactor in this session."
 license: CC-BY-4.0 (see LICENSE)

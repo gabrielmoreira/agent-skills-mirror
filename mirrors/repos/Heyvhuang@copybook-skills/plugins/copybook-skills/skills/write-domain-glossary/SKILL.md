@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: write-domain-glossary
 description: "Use when writing a glossary, sorting out inconsistent naming or terminology, building a domain model or ubiquitous language, asking what to call a concept, or deciding on a naming ADR. Writes GLOSSARY.md with one term per concept, the aliases to stop using, and every file where two concepts share one word. Not for pinning down a plan (grill-my-plan)."
 license: MIT (see LICENSE)

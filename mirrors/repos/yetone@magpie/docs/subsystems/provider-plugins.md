@@ -51,6 +51,8 @@ Quota aggregation in [`quotas.go`](../../internal/provider/quotas.go) suppresses
 
 `pluginsState` (`internal/gui/plugins.go`) marks provider-only plugins (`pluginIdleOf`) with `idle` (`reason`: `"unsigned"` or `"unused"`, `days`, optional `lastUsed`) when none of their providers have received a non-rejected gateway call (`usage.ProviderLastUsed`, cached per log snapshot version, and walked on from the log's full blocks walked before, so the page's 15 s poll after a new call walks only the last block) in the last 30 days (`pluginIdleAfter`) and, when never called, the plugin was installed (`Entry.AddedAt`, else `plugin.InstalledAt`) at least 30 days ago. Non-provider plugins (middleware, gateway, agent, page, panel, action, privacy, MCP tools), errored plugins, and plugins whose providers are unknown are never flagged, and none is while the usage log is there but can't be read whole (`ProviderLastUsed`'s false): an unread log is unknown, never "no calls" (`TestProviderLastUsedUnreadLogIsUnknown`). In the checklist, a built-in moved onto a plugin says what switching it off or removing it does, in the row's own words (its accounts are kept). `POST /api/plugins/batch-off` and `POST /api/plugins/batch-remove` accept `{specs}` to disable or remove selected plugins in one action; the Plugins › Installed tab (`pmIdle` in `plugininstalled.js`, gandli on X) shows a banner with a per-plugin checklist confirmation above the list.
 
+The Installed list holds the plugins switched on, and those switched off fold below them under *Turned off* and how many, as the Providers page's do (swang20201 on X; `pmOffHead` in `plugininstalled.js`): folded at first, kept open or folded in this browser (`magpie.offPluginsOpen`), and opened or folded in place, so nothing above the head moves. A plugin switched on or off moves between the two at once. When every plugin shown is off (all of them, or a kind picked whose plugins all are), they are the list itself, with no fold over nothing. The head's word has a key of its own, `plugins: Turned off`, since Providers' *Turned off* says providers in Chinese (已关闭的供应商). `plugin-off-fold.test.cjs`.
+
 ## Usage a plugin collects late
 
 A plugin that learns a step's usage only after the step has ended reports it with a later step, in `usage.magpie_deferred` (`prompt_tokens`, `completion_tokens`, `cached_tokens`, `cache_write_tokens` on Chat; `input_tokens`, `output_tokens`, `cache_read_input_tokens`, `cache_creation_input_tokens`, and `cache_creation` with `ephemeral_5m_input_tokens` / `ephemeral_1h_input_tokens` when 1-hour cache writes occurred, on Anthropic) beside that step's own usage fields. The Cursor plugin does this when a tool step's usage event shows seconds after the step ([#1053](https://github.com/yetone/magpie/issues/1053)) or when one Run spans several model calls, and `agy-cli` does it when one reply spans two native generations.
@@ -245,6 +247,8 @@ Gemini's model-in-URL route doesn't carry it. A provider in another API than the
 ## Codex subagent tasks on a plugin model
 
 A provider plugin can set `multiAgentVersion: "v1"` on a model in its config or its `provider.models` result. Use it when the provider needs Codex to send subagent tasks as plain text (#10456). [The host](../../internal/plugin/host.js) accepts the exact string `"v1"` on the final model entry. Missing or unrecognized values leave the choice to magpie. Accounts sharing a model ID use the first definition in the provider's list.
+
+A provider whose upstream seals a Codex V2 lead's subagent tasks as the ChatGPT backend does, and opens them again (an OpenAI Responses API behind a ChatGPT sign-in), says so in its config hook with `config.provider[id].seals = true` (#10456). A sealed task then goes back to it as to a relay of that backend: `provider.CodexMaySeal` counts it (`PluginSeals`), so `sealedReader` lets the subagent's request through to the provider that answered its lead, `canSeal` names it as one that could have sealed it, and Codex's catalog says V2 for its models where "Codex subagents on any model" would say V1 (`CodexSeals`). As for a relay, it is judged per provider, not per account: a plugin declares it only when any of its accounts opens what another sealed. It needs a Responses API, and it is independent of `passthrough`. A plugin that doesn't say so is turned away before it is asked, as before. Tests: `TestSealedTaskGoesBackToAPluginThatSeals`, `TestSealedTaskRefusedByAPluginThatDoesNotSeal`, `TestPluginSealsCapability`.
 
 [`pluginCatalog`](../../internal/provider/plugins.go) carries the choice on that model through both the [agent's file](../../internal/agent/route.go) and the [gateway catalog](../../internal/provider/codex_models.go). [`codexcat`](../../internal/codexcat/codexcat.go) writes `multi_agent_version: "v1"` ahead of automatic V2 selection. Routing groups make their own choice. Codex uses the catalog when starting a thread and its explicit `features.multi_agent_v2 = true` takes precedence. The gateway still checks the destination of every sealed task. See [`TestCodexPluginAgentsV1`](../../internal/agent/codex_plugin_agents_test.go).
 
@@ -484,6 +488,10 @@ phone (`showSource` in [`plugins.js`](../../internal/gui/assets/plugins.js),
 which hands it to the week's pick in
 [`pluginweek.js`](../../internal/gui/assets/pluginweek.js);
 `plugin-own-words.test.cjs`, #10175).
+
+## A tagged plugin in a folder
+
+A repository whose plugin isn't at its root (an extension beside a larger project) names the folder in a root `magpie-plugin.json`, `{"path": "extensions/magpie"}` (`PluginFile`, `pluginDir` in [`github.go`](../../internal/plugin/github.go); [magpie-community/plugins#2727](https://github.com/magpie-community/plugins/issues/2727): dora-dotcom, vshulcz, yufeng201). `readTagged` reads it before anything else: a 404 reads the root as before, any other failed read is unknown, and a file that doesn't parse or names a path outside the repository (a leading `/`, `..`, a character outside `[A-Za-z0-9._@+-/]`, over 200 bytes) makes the repository no plugin, known. The path may name the folder's `package.json`, and `.` is the root. The folder's `package.json` and entry file are then read in place of the root's, the card's link goes to `<repo>/tree/<branch>/<folder>` and `Tagged.Dir` says the folder. A folder plugin is kept only when npm has it from that repository, since Bun installs a whole repository from GitHub, never a folder of it. The community repo's `tagged.mjs` reads the same file (`dirOf` in `scripts/tagged-kind.mjs`) and keeps the folder's README before the root's. Tests: `TestTaggedPluginInAFolder`, `TestPluginDir`; in the plugins repo `tagged-kind.test.mjs` and `tagged-search.test.mjs`.
 
 ## A GitHub listing's licence
 
@@ -812,3 +820,31 @@ recent stderr (`stderrTail`, waited on for at most 200 ms after exit so a
 grandchild holding stderr cannot stall reaping) and includes it in `quitErr`.
 Tests: `TestHostSurvivesPluginUnhandledRejectionAndUncaughtException`,
 `TestHostQuitIncludesStderrTail`.
+
+## Native Responses compaction
+
+A provider config may declare `compaction: true` when its Responses API accepts
+`compaction_trigger` and returns sealed `compaction` items. This capability is
+independent of `passthrough` and does not enable the user setting. The provider
+editor exposes its existing Advanced > Compaction checkbox; `NativeCompaction`
+controls whether Codex's trigger reaches the plugin or magpie writes a summary.
+The existing compaction watcher records the final streamed item even when
+`response.completed.output` is empty, and subsequent requests stay with its writer.
+Plugins remain ineligible for the separate `/responses/compact` endpoint.
+`TestPluginNativeCompactionRoundTrip`, `TestPluginCompactionOffSummarises` and
+`TestPluginCompactionCapability` exercise this contract.
+
+The declaration belongs in the plugin's existing `config` hook as
+`config.provider[id].compaction = true`; it adds no manifest or `settings.yaml`
+field. Users can also use the existing CLI:
+
+```sh
+magpie provider set <id> compaction=native
+magpie provider set <id> compaction=magpie
+```
+
+Both the GUI and CLI use `nativeCompaction` in `providers.json`. If the upstream
+rejects `compaction_trigger`, the existing native-compaction error handling applies:
+magpie does not silently replace it with a local summary. Turning the setting off
+does not discard an existing sealed item or remove its writer binding.
+`TestPluginNativeCompactionRefusalGoesBack` covers the plugin refusal path.

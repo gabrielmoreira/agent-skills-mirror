@@ -234,6 +234,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `devin` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 | `doubao` | L1 | cli | inbox（`wakesIdle: false`） | — | — | `MCP_VM_CONVERSATION_ID` |
 | `dsh` | L3 | harness-api | live、inbox | — | — | — |
+| `gemini` | L1 | mcp | inbox（`wakesIdle: false`） | — | — | —（一个会话：`app`） |
 | `grok` | L2 | mcp | inbox（`wakesIdle: false`） | `grok` | — | `GROK_SESSION_ID` |
 | `hermes` | L3 | harness-api | live、inbox | — | — | `HERMES_SESSION_KEY` |
 | `kimi` | L2 | mcp | inbox（`wakesIdle: false`） | `kimi` | — | `KIMI_CODE_SESSION_ID` |
@@ -245,7 +246,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `workbuddy` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 
-除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp`、`opencode` 和 `hermes` 外，每个随附的 profile 都写了
+除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp`、`opencode`、`hermes` 和 `gemini` 外，每个随附的 profile 都写了
 `"policy": { "artifacts": "workspace" }`。
 
 `doubao`（豆包工作，它的个人插件只能带 skill）是 `entry: "cli"`：它的 Agent 运行 skill 里的启动器
@@ -256,6 +257,14 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 任务说「看评论」；也不在后台跑 `wait`。
 
 `kimi`（Kimi Work）没有 `open`：`Artifact {action: "open"}` 把页面链接交给 Kimi Work 的 agent，agent 可以在 Kimi Work 的内置浏览器里打开它。它的 `sessionEnv` 是 `KIMI_CODE_SESSION_ID`，设在 agent 自己运行的 shell 命令里。Kimi Work 不给 MCP 服务器会话变量，所以会话经 hook 传给 daemon（`session_id`，对话的文件夹在 `cwd` 里），daemon 只在近期有且仅有一个匹配会话时用它来识别调用者（见 [Kimi Work 插件](../../plugins/kimi/README.zh-CN.md#发送给-agent)）。
+
+`gemini`（macOS 上的 Gemini 应用，作为本地 MCP 服务器接入：`open-artifacts mcp --harness gemini`；见
+[Gemini 接入说明](../../plugins/gemini/README.zh-CN.md)）没有 `sessionEnv`、hook，也没有文件工具。Gemini 在临时文件夹里启动服务器，
+桥不把那里当工作区，所以这个 profile 不设 `policy.artifacts`：新作品放进 Open Artifacts 文件夹。`L1`、没有 `sessionEnv`
+也没有 `hookDialect` 的 profile，它的桥既没有工作区、自己也报不出会话时（也没带 `--no-workspace` 或 `--session-env`），
+会报会话 `app`。于是 Gemini 的所有对话是同一个会话 `gemini:app`：一个对话做的作品在别的对话里也算 `mine`，从页面发来的评论
+等着这个会话。没有办法开启 Gemini 的新一轮，所以它的 `rules` 让 agent 用 `Artifact {action: "publish", url, files}`
+写文件，每次给出 `view_url` 的回复末尾都请用户回来说「看评论」，也不跑 `ArtifactComments wait`。
 
 `minimax`（MiniMax Code）没有 `sessionEnv` 和 `markers`：MiniMax Code 既不给 MCP 服务器、也不给 agent 运行的 shell 命令任何会话变量。它给所有会话只启动一次插件的 MCP 服务器，在主目录里启动，所以服务器的命令运行的是 `open-artifacts mcp --harness minimax --no-workspace`：桥不报工作区，hook 登记每个会话（`session_id`，会话的文件夹在 `cwd` 里），能确定会话就用它的文件夹，否则新作品暂时没有归属，默认放进用户的 Open Artifacts 文件夹（见 [MiniMax Code 插件](../../plugins/minimax/README.zh-CN.md#发送给-agent)）。
 

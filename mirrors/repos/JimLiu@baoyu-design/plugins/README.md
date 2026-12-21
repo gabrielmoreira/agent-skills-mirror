@@ -32,6 +32,7 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 | [`opencode/`](opencode/README.md) | OpenCode 2 (the `opencode` command line, OpenCode Desktop's included) | native tools, skill, system prompt section, `/open-artifacts`, a new session started from an artifact's page with the model you pick, pages in OpenCode Desktop's side browser (its part for Desktop's windows) | right away: the owner's words as a user message (a new turn when the session is idle, steered into the running turn otherwise), anyone else's and system messages as a synthetic message labelled "Open Artifacts" that the model reads, which wakes an idle session too (a full adapter, L3) |
 | [`hermes/`](hermes/README.md) | Hermes Agent (CLI and gateway) | native tools, skill | in the gateway, right away: the owner's words as a new turn of the session that owns the artifact; anyone else's wait for its next turn, where the model reads them as data (a full adapter over `open-artifacts harness --stdio`, L3) |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
+| [`gemini/`](gemini/README.md) | The Gemini app (macOS), as a local MCP server | MCP tools, through a launcher that runs the computer's runtime (`mcp.sh`, the command its connector runs) | when the person tells Gemini to check them ("check the comments") in any of its chats, or in the result of its next call: no hooks, and nothing can start a Gemini turn |
 | [`../skills/open-artifacts/`](../skills/open-artifacts/SKILL.md) | any other agent that reads skills (`npx skills add openartifactsai/open-artifacts-skills -g`) | the command line | in the result of any call, or by `wait` |
 
 On a site, the **Share** setting lets editors send comments to the owner's agent. A Page keeps a saved comment
@@ -64,14 +65,22 @@ the same way as **Send to agent**. Docs follow-ups submitted with that box check
 For an empty artifact handed to a local session, the Ask history shows the person’s brief. The agent gets the brief
 followed by the instructions for taking over the artifact.
 
-`/open-artifacts new-type` asks the agent to make a type of its own rather than an artifact, with the skill's
-`reference/new-type.md` and the `open-artifacts types new | check | from | list | pack` commands
-([Making your own artifact types](../docs/custom-types.md)); `types from` takes a page artifact or a page saved from
-claude.ai (a folder or `.html`). `types enable`, `types disable`, `types trust`,
-`types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish` and
-`publish --with-type` are the person's: like `cloud`, `remote` and `site`, they refuse to run inside an agent's session
+`/open-artifacts new-template` (or asking for an Open Artifacts template in plain words) asks the agent to make a
+template from the person's sentence, with the skill's `reference/new-template.md` ([Templates: make, share and
+install](../docs/templates.md)): a type with no page, whose artifacts are of a built-in type, from `types new <id>
+--base <type>`, `types from <artifact> --as-template --id <id>` or `types from-skill <folder> --base <type> --id <id>`,
+checked with `types check <id> --for-share`. `/open-artifacts new-type` asks for a type with a page of its own, with
+`reference/new-type.md` and the `open-artifacts types new | check | from | list | pack` commands ([Making your own
+artifact types](../docs/custom-types.md)); `types from` takes a page artifact or a page saved from claude.ai (a folder
+or `.html`). `types pack` writes `<id>-<version>.zip`; `types install` takes a `.zip` (or a `.oatype` from before
+0.34), a folder, an `https://` address, a GitHub repository or folder (`<owner>/<repo>[/<path>][#<ref>]`, or its
+`github.com` address, read at its newest commit) or a site's type page. `types enable`, `types disable`, `types trust`,
+`types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish`,
+`publish --with-type`, `marketplace add | update | remove` and `unrestrict` (lifting the limits of a page made with someone else's template) are the person's: like `cloud`, `remote` and `site`, they refuse to run inside an agent's session
 (`types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
-https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one). An agent
+https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one;
+`marketplace add` adds a list of types someone keeps, whose entries `types search` finds and `types install
+<slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)). An agent
 on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one. `open-artifacts import <zip>` brings an artifact's archive in from
 another computer. It can also open a Motion **Code** ZIP as an editable film, keeping the time ranges of
 shared excerpts without granting access to the original folders. When acting on Motion comments, check the active cut
@@ -186,7 +195,12 @@ it lists its plugins, so after `agents update kimi` it offers **Update**. By han
 updates: Kimi Work does not check a plugin installed from GitHub for them. `open-artifacts agents install minimax`
 copies the plugin into MiniMax Code's plugins folder, `~/.minimax/plugins/open-artifacts`, and by hand you copy the
 `minimax/` folder of `open-artifacts-minimax.zip` there ([its guide](minimax/README.md#install)); MiniMax Code imports
-a plugin from GitHub as a copy of one commit and never updates it.
+a plugin from GitHub as a copy of one commit and never updates it. The Gemini app has no plugins at all: `open-artifacts
+agents install gemini` puts a light plugin in the Open Artifacts home (`gemini/open-artifacts/`), and you add its
+`/bin/sh …/mcp.sh` line to Gemini as a local MCP server once ([its guide](gemini/README.md#set-it-up)). An update
+replaces that folder and the line stays the same. The engine reads Gemini's store of MCP servers to say whether Gemini
+runs it, with which line and with which access, and never writes there. Without installing it, Gemini can run an
+`npx` line instead, which starts the latest release each time.
 
 Keep to one way per computer. If the plugin was installed from a repository, the ZIP or a checkout and you then use
 **Install** or **Update** in Desktop or `agents install | update`, Open Artifacts says the plugin came from elsewhere
@@ -203,7 +217,7 @@ terminal:
 open-artifacts agents list                  # each app found, its plugin's state and version, and what can be done
 open-artifacts agents install claude-code   # install: also codex, copilot, grok, cursor, antigravity, hermes,
                                             # devin, pi, omp, opencode, dsh, orca, workbuddy, doubao,
-                                            # kimi, minimax
+                                            # kimi, minimax, gemini
 open-artifacts agents update --all          # update every app whose plugin is older than this one
 open-artifacts agents install orca --approve <fingerprint>   # Orca asks once what the plugin may do
 open-artifacts agents guide zcode           # the steps to do it by hand (for ZCode, the only way)
@@ -602,6 +616,7 @@ A call that names no folder leaves the choice to the daemon. With nothing set, i
 | Antigravity, ZCode, Devin, Grok Build, WorkBuddy, Kimi Work, MiniMax Code, DeepSeek Harness, the `orca` MCP server | `<workspace>/artifacts/<slug>` | not measured |
 | Doubao Work | `<task folder>/artifacts/<slug>`, the task folder being `~/DoubaoWork/chats/<date>/<slug>` | not measured |
 | ChatGPT on the web | `<workspace>/artifacts/<slug>` | keep the workspace: the connector knows its artifacts by that path |
+| The Gemini app (`mcp --harness gemini`) | `~/OpenArtifacts/artifacts/<slug>`: Gemini starts the server in the temporary folder, which is no project | nothing to set |
 | OpenCode | `~/OpenArtifacts/<project>/<slug>` | nothing to set: OpenCode 2 lets its agent write outside the project without asking; if your own `permissions` ask for `external_directory`, add `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }` |
 | Pi, OMP, Hermes Agent, the skill's command line, an app without a profile | `~/OpenArtifacts/<project>/<slug>` | nothing to set |
 
@@ -665,6 +680,14 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   a shared process cannot tell conversations apart. If several recent sessions match, new artifacts stay unowned and
   comments wait for handover in the Ask pane or a write by an identified session. Check the returned `root` for the
   folder. Without a known workspace the default is the person's Open Artifacts folder.
+- **A folder nobody works in.** Some apps start a local MCP server outside any project: the Gemini app in
+  `/private/tmp`, and Cursor started the Claude Code plugin's server in `/`. The bridge takes none of these for a
+  workspace: the root of a drive (`/`, `C:\`), the temporary folder (`/tmp`, `/var/tmp`, the OS temp folder) and
+  Windows' own folder (`C:\Windows`, `System32`, `SysWOW64`). A project inside one still counts. Without a workspace,
+  the session the hooks registered decides the folder, or new artifacts go to the person's Open Artifacts folder. When the app's profile also gives no way to tell its chats
+  apart (`L1`, no `sessionEnv`, no hooks: `gemini`, `chatgpt`, and an unnamed `--harness`), all its chats are one
+  session, `<harness>:app`. Its artifacts are `mine` in every chat, and what is sent from their pages waits for that
+  session, so any chat reads it.
 - **`--events`** (or `OPEN_ARTIFACTS_EVENTS=1`, Beta): the bridge also speaks MCP revision `2026-07-28` and its Events
   extension, so a client that uses them gets comments and page requests as `artifact.feedback` events
   (`events/poll`, `events/stream`) instead of in tool results. Off by default: without it the bridge answers
@@ -689,6 +712,7 @@ call to the caller's workspace: folders, file paths in arguments and listings; s
 | Codex 0.169.0-alpha.11.1 (in ChatGPT.app) | `codex plugin marketplace add dist/plugins` and `codex plugin add open-artifacts@open-artifacts`; runs with `codex exec --approve-for-me`. The MCP server loads, the skill is read from the plugin, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the thread. Codex starts the MCP server in the plugin's folder and names only the thread (`_meta.threadId`) on each call, so the daemon takes the thread's folder from its hook, or, before the hooks are trusted, from the thread's rollout file (`~/.codex/sessions/…/rollout-…-<thread>.jsonl`). A page comment sent to the agent waited for the thread; `codex exec resume <thread>` read it, renamed the note and replied, resolving the thread. In the ChatGPT desktop app, a comment sent from a deck while its thread was idle was queued with `codex queue` and ran at once: Codex changed the title and replied. The hooks were not run here (they need trust in `/hooks`). |
 | Cursor CLI 2026.11.13 (`cursor-agent`) | Installed by copying `dist/plugins/cursor` to `~/.cursor/plugins/local/open-artifacts`; runs with `cursor-agent -p --force` (without it every tool call is refused). The MCP server loads as `plugin-open-artifacts-open-artifacts`, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the chat: `sessionStart` registered it. `cursor-agent -p` runs `sessionStart` (not on `--resume`), `beforeMCPExecution`, `postToolUse` and `sessionEnd`, never `stop`, and gives the MCP server no session variable (its folder is the workspace). With a page request waiting, a resumed chat asked only to run `ls` got it from `postToolUse` as added context and renamed the note. In the Cursor app (3.30.8), a deck was made and opened in its built-in browser; a comment sent to the agent while the chat was idle waited (Cursor has no way to start a turn in an idle chat from outside) and was handed over by the hooks on the person's next message: Cursor added the subtitle, but its auto-review (Smart Mode) blocked the reply as an outside write, and the model did not ask for approval, so the thread stayed waiting. The tools now carry `openWorldHint: false`, and their words say the threads are the person's own, kept in the artifact's folder. |
 | ChatGPT | The connector was driven over MCP (initialize, tools, the card resource, publish with files, read, ShowArtifact, comments in the next result, a wrong path, a foreign Origin); the card was rendered with a stand-in `window.openai`. Not tried in ChatGPT itself. |
+| Gemini 1.159.4 (macOS app) | Connected as a local MCP server (2026-12-20) with **Allow full file access**; without it the sandboxed server could not load its own files. It started in `/private/tmp`, and in Task mode Gemini made a page artifact by writing `index.html` through `Artifact {action: "publish", url, files}`; the page worked. That run used a 0.32.1 runtime and no `--harness`; the `gemini` profile and the shared chat-app session came after it, and were replayed against the source as Gemini starts the server (in `/private/tmp`, the GUI's `PATH`, two chats as two processes): the artifact went to the Open Artifacts folder, owned by `gemini:app`, the second chat listed it as its own, and a request sent from the page came back in that chat's first call. The npx command the guide gives was replayed the same way: `initialize` answered, while a plain `npx …` failed with `env: node: No such file or directory`. So did the folder `agents install gemini` puts in place: its `mcp.sh` ran the launcher with Homebrew's Node.js and with a Desktop build's executable as Node, and `agents list` read this Mac's Gemini store. Not yet run in the app. |
 | ZCode 3.19.1 | Installed and updated through a local-folder marketplace (a built `dist/plugins/zcode`; the release ZIP's `zcode/` folder is the same layout). The first-use `sessions.write` grant dialog appears once. Sessions show present with their running/idle status, and a message sent to an idle session is delivered the moment it is sent. The queued paths (session start, the person's next message, the end of a turn) were verified before the wake delivery was reworked, and not re-run after. Not individually checked: several comments sent at once, delivery of what waited through a reconnect, and session removal (the app has no close-session control). On Windows the daemon ends with the app, so pages cannot send while ZCode is closed. |
 | WorkBuddy AI 5.12.3 (macOS, bundled CLI 2.181.0) | Installed from a marketplace (the published repository's layout, or a local folder); the command line inside the app (`plugin marketplace add`, `plugin install`, `plugin update`) works run with `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and `CODEBUDDY_CONFIG_DIR=~/.workbuddy-ai`, and a plugin change applies to new tasks. With the skill at the plugin's root WorkBuddy loads one skill, and its slash menu lists only `open-artifacts`; asked for an artifact, the agent went through the daemon, and the artifact landed in the task folder's `artifacts/` (task folders are `~/WorkBuddy AI/<timestamp>/`), owned by `workbuddy:<session id>`. The three hooks run (`SessionStart` at every turn's start, the task's runtime being made again after WorkBuddy reclaims it 30 s after a turn) and register the session with the task folder from `CODEBUDDY_PROJECT_DIR`. The MCP tools load as deferred tools (`mcp__open-artifacts__Artifact`, …; the CLI alone names them `mcp__plugin_open_artifacts_open_artifacts__…`); the MCP server stops 30 s after each turn and starts with the next, the daemon keeps running. A page request reached the task with the next message, was marked done and its reply recorded; nothing reaches an idle task (the desktop app takes no plugin server for a channel). The agent showed the page in WorkBuddy's preview panel from the link. Limitation: every task runs in one app process and the MCP server's environment has no session id, so a new artifact stays unowned when several tasks match. Comments wait for handover. The mainland-China build and Windows were not checked. |
 | Kimi Work 3.2.31 (macOS) | Not run in the app yet. Its code was read for the manifest (`kimi.plugin.json`, the only manifest it reads), the root skill, the MCP server's folder and Node.js, the hooks' folder, input and answers, and the session variables of the agent's shell commands. The built plugin passes the checks of Kimi Work's own plugin-builder skill (`validate_plugin.py`), with one warning: a plugin with hooks should be shown to the person before it is registered. The command line inside the app registered the built plugin in a scratch share folder (`"ok": true`, not installed, with the skill, the MCP server and the three hook events). Still to check in the app, signed in: installing it in Plugins → Personal, a chat that uses it (the tools, where the artifact lands), the three hooks, opening `view_url` in its built-in browser, and an update. Windows was not looked at. |

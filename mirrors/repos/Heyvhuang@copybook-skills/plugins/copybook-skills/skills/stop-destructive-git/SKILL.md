@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: stop-destructive-git
 description: "Use when asked to block git push, stop force-pushing, add a git safety hook or guardrails, protect a branch, or stop an agent resetting work. Installs a Claude Code PreToolUse hook that parses Bash commands into real tokens and blocks destructive git actions, verified with piped JSON tests. Not for keeping parallel work apart in separate branches (start-git-worktree)."
 license: MIT (see LICENSE)

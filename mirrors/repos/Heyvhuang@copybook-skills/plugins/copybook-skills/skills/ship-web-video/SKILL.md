@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: ship-web-video
 description: "Use when a finished film or UI loop has to go on a website, landing page, docs page or README: encoding it for the web, a poster, autoplay or play-on-click, a reserved box, reduced motion, a file-size budget, or checking it does not slow the page or shift the layout. Gives MP4 and WebM files with no audio track and the index first, posters, the markup, and the probes and page checks that prove each rule. Not for making or changing the film itself (build-hyperframes-video)."
 license: Apache-2.0 (see LICENSE and CHANGES.md)

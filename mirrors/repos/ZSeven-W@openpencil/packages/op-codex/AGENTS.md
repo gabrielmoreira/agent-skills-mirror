@@ -2,7 +2,7 @@
 
 This package (`packages/op-codex`) owns the Codex plugin packaging (`@zseven-w/codex-openpencil`
 plus six platform-selective `@zseven-w/codex-openpencil-*` npm runtime packages), local MCP
-bridge, CLI entrypoint (`codex-openpencil`), and design workflows inside the `ZSeven-W/openpencil`
+bridge, CLI entrypoint (`codex-openpencil`), and design workflows inside the `ZSeven-W/op-studio`
 monorepo (alongside `packages/op-dsh`). The Rust editor and MCP tool implementations belong
 to the root `crates/` workspace.
 

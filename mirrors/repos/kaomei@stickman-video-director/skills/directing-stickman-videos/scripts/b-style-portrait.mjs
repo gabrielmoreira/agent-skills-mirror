@@ -1,7 +1,9 @@
 // B1–B3 native portrait layout. Pure planning data; never visual acceptance.
 const STYLES = ['B1', 'B2', 'B3'];
-export const LANDSCAPE_CAPTIONS = Object.freeze({B1: 28, B2: 27, B3: 34});
-export const PORTRAIT_CAPTIONS = Object.freeze({B1: 64, B2: 72, B3: 64});
+// Ryan V4, fitted on the original 1280-wide paper. Both project formats share this treatment.
+export const B1_CAPTION = Object.freeze({wide: 34, tall: 64, bottom: 67, color: '#595F5A', weight: 400});
+export const LANDSCAPE_CAPTIONS = Object.freeze({B1: B1_CAPTION.wide, B2: 27, B3: 34});
+export const PORTRAIT_CAPTIONS = Object.freeze({B1: B1_CAPTION.tall, B2: 72, B3: 64});
 export const PORTRAIT_PRESET = 'b123-native-portrait-v1';
 const DEFAULT_SAFE = Object.freeze({left: .06, right: .12, top: .08, bottom: .18});
 const fail = message => { throw Error('B1–B3 portrait: ' + message); };
@@ -33,6 +35,7 @@ function layout(p) {
   const top = y - size * .5 - 18;
   return {height, safe, caption: {font_size: size, x: safe.x + safe.w / 2, y, max_width: safe.w - paddingX * 2, band_top: top - 48, padding_x: paddingX, box_height: size + 36}};
 }
+export const bStylePortraitSafeArea = p => isBStylePortrait(p) ? layout(p).safe : null;
 export function bStyleCaptionLayout(p) {
   if (isBStylePortrait(p)) return layout(p).caption;
   const height = 1280 * p.height / p.width;
@@ -46,11 +49,11 @@ export function bStyleCaptionLayout(p) {
     const y = height - Math.max(68,box/2+16);
     return {font_size:size, x:640, y, max_width:1120, band_top:y-box/2-12, padding_x:22, box_height:box};
   }
-  const sizes = p.captionProfile==='sample-v2' ? {B1:32, B3:28} : LANDSCAPE_CAPTIONS;
+  const sizes = p.captionProfile==='sample-v2' ? {...LANDSCAPE_CAPTIONS, B3:28} : LANDSCAPE_CAPTIONS;
   const size = p.captionSize ?? sizes[p.style] ?? 34;
   const pill = p.style === 'B2';
   const box = pill ? Math.round(size * 1.78) : 66;
-  const y = p.style==='B3' && p.captionProfile==='sample-v2' ? height-80 : height - (pill ? Math.max(54, box / 2 + 16) : 60);
+  const y = p.style === 'B1' ? height - B1_CAPTION.bottom : p.style==='B3' && p.captionProfile==='sample-v2' ? height-80 : height - (pill ? Math.max(54, box / 2 + 16) : 60);
   return {font_size: size, x: 640, y, max_width: 1120, band_top: Math.min(height - 110, y - box / 2 - 12), padding_x: 22, box_height: box};
 }
 export function planBStylePortrait(p) {

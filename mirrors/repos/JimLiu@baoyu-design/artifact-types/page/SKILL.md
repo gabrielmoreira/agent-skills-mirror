@@ -51,59 +51,52 @@ or folders.
    does not show itself, and never anyone's saved data. Whenever you change `index.html`, add it if it is missing
    and fix what your change made untrue.
 
-4. **Look at it once, then hand it over.** When you can look at images, take a picture of the page as it draws:
+4. **Look at it before handing over.** When you can look at images, take a picture of the page as it draws:
 
    ```json
    Artifact {"action": "call", "url": "<url>", "name": "snapshot", "args": {"width": 400, "height": 900, "scheme": "dark"}}
    ```
 
-   The answer's `image` is the path of a PNG. `width` (320 to 3840, default 1440), `height` (240 to 2160, default
-   900) and `scheme` (`light`, the default, or `dark`) are all optional: one narrow picture and one in the other
-   scheme catch most of what goes wrong (clipped text, a sideways scroll, a colour that vanishes). With the picture
-   come `outline`, the page's landmarks in that view (place, size, type style, words), `problems`, what a person
-   would see is wrong (a file of the page that did not load, console and script errors, sideways scrolling, text cut
-   off by its box), and `clickable`, what can be clicked, one selector a line. Fix every problem it lists; a file
-   from another site marked as not reached from this computer can be fine for the person. To see what a click shows
-   (another tab, a step of a form, a dialog, the next slide), ask again with `"clicks": ["role=tab[name=\"Pricing\"]"]`:
-   up to 10 selectors from `clickable` (or CSS selectors), clicked in turn, each adding a PNG to `images`; the first
-   that cannot be clicked is named in `problems` and ends the list. The snapshot only reads: a page that writes when
-   it loads shows that write refused in the picture, and nothing is stored. A page that has not drawn within 8 seconds
-   is pictured with its "did not start" card. It needs Chrome, Chromium or Edge on this computer (`unsupported`
-   otherwise: then ask the person to look).
+   The answer's `image` is a PNG path; `width` (320–3840, default 1440), `height` (240–2160, default 900) and `scheme`
+   (`light` or `dark`) are optional. With it come `outline`, `problems` (missing files, console/script errors,
+   sideways scrolling, clipped text, plus carry-over warnings when `_agent/capture/capture.json` exists), and
+   `clickable` (one selector a line). Fix every problem it lists; a remote file unreachable from this computer can be
+   fine for the person. Extra checks when needed: `scroll` (pixels or CSS selector), `screens` (`true` or 1–12 for a
+   long page), `compare_capture: true` (matches capture viewport and offsets, returning `pairs`), `hovers` / `clicks`
+   (up to 10 total selectors, each adding a PNG to `images`; first failure ends the list), `wait_ms` (settle time),
+   and `after_ms` (second PNG plus `motion.changed` to verify animations move). Snapshot only reads (loads that write
+   show the refusal) and needs Chrome, Chromium or Edge (`unsupported` otherwise).
 
-   A page that stores things: read back once what it wrote (`ArtifactData` `list`).
-   `Artifact {"action": "call", "url": "<url>", "name": "info"}` lists the files the page has and what it declares.
-   Fix what is visibly broken, in one pass, not a loop. A page that charts real numbers: spend the look on the
-   chart. A page whose point is a calculation (dates, money, scores) may also run that calculation once, as a pure
-   function, on a case you can check by hand. Then stop: no second picture, no scripts that poke at the page, no
-   running again a check that passed. Tell the person in a line what you tried and what you could not; further
-   polish is theirs to ask for.
+   A page that stores things: read back once (`ArtifactData` `list`); `info` lists files and capabilities. For a **new**
+   page, fix what is visibly broken in one pass (focus on the chart for a chart page; run one pure check for a
+   calculator), then stop — no loop, no second picture. A page **carried over from an existing web page** follows the
+   section-by-section comparison in `reference/from-a-page.md` instead. Tell the person in a line what you checked and
+   what you could not.
 
 ## From an existing web page
 
-When the person gives a URL (or a saved page) to translate, rebuild, keep a copy of or change in one part, the page
-is that page, carried over: read `artifact-type/reference/from-a-page.md` before you write anything. The short form:
+When the person gives a URL (or saved page) to translate, rebuild, copy or edit in part, carry it over — read
+`reference/from-a-page.md` before writing anything. Short form:
 
-- Capture the page as a browser renders it (scrolled to the end, so lazy pictures load), and list every file it
-  loads. With no browser of your own,
-  `Artifact {"action": "call", "url": "<url>", "name": "capture", "args": {"source": "https://…"}}` does it in headless
-  Chrome on this computer: the page's files land in `assets/`, the rendered page pointed at them in
-  `_agent/capture/source.html` (`index.html` only with `"index": true`), with screenshots of the original and a list
-  of what was left out and why.
-- Download its pictures, SVG files, fonts, stylesheets, media and scripts into the folder and point the page at the
-  copies. Inline SVG, `@keyframes` and the original's classes come over character for character.
-- Never redraw what the original shows: no CSS drawing for a photo, no hand-made chart for its SVG, no new palette,
-  no widget simulated from a screenshot. An interactive part keeps the original's markup and takes its numbers and
-  timing from the original's scripts.
-- Change only what was asked (the words, for a translation, `alt` and SVG text included), name the source in one
-  line, and compare the result with the original, section by section, before you hand it over.
+- Capture the rendered page (scrolled to load lazy pictures) and its asset list. Without a browser of your own, call
+  `Artifact {"action": "call", "url": "<url>", "name": "capture", "args": {"source": "https://…"}}`: files land in
+  `assets/`, rewritten HTML in `_agent/capture/source.html` (`index.html` with `"index": true`), screenshots in
+  `_agent/capture/screens/`, and script/motion clues in `_agent/capture/capture.json`. If headless Chrome gets HTTP 403
+  or a sign-in wall, save the rendered HTML (and collector JSON) from your own browser and pass `html_file` (plus
+  `collected_file`) to `capture` to mirror assets offline.
+- Build `index.html` directly from `_agent/capture/source.html` and `assets/css/` — never write a new stylesheet or
+  redraw photos, SVGs, charts, palettes or widgets from scratch. Check `scripts.app` and `motion` (`keyframes`,
+  `hoverSelectors`, `figures`) in `capture.json`, and take widget logic/timing from the original scripts.
+- Change only what was asked (`alt` and SVG text too for a translation), name the source in one line, and verify with
+  `snapshot` (`compare_capture: true` or `screens`, plus `hovers`, `clicks`, and `after_ms` for animations) before
+  handing over.
 
 `Design it` below does not apply to such a page: the original's design is the design.
 
 ## Design it
 
 Nothing styles a page for you: what you leave undecided shows as a browser default. Before you write `index.html`,
-read `artifact-type/reference/design.md`. The short form:
+read `reference/design.md`. The short form:
 
 - The person's words first, then a design system or styles already in their project, then your own choices.
 - Start from the subject, with its real content. Never placeholder text; examples are marked as examples.
@@ -114,8 +107,8 @@ read `artifact-type/reference/design.md`. The short form:
   cannot-save states.
 - Quiet by default: one bold idea at most, and only where the request calls for it.
 
-Before a flow, an architecture or a comparison drawn in the page, read `artifact-type/reference/diagrams.md`.
-Before a chart or a number tile, read `artifact-type/reference/charts.md`.
+Before a flow, an architecture or a comparison drawn in the page, read `reference/diagrams.md`.
+Before a chart or a number tile, read `reference/charts.md`.
 
 ## Declare capabilities, then use them
 
@@ -149,7 +142,7 @@ In the page, ask for each one with `use`, and handle `null` (not declared, or no
 ```
 
 What each capability does here, and what does not work on this computer, is in
-`artifact-type/reference/capabilities.md`. Read it before you use one. In short:
+`reference/capabilities.md`. Read it before you use one. In short:
 
 - **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
   `sample` and `mcp`.
@@ -157,7 +150,7 @@ What each capability does here, and what does not work on this computer, is in
 - **Comments.** Every page can be commented on, with or without a declaration: in comment mode the viewer clicks a
   target, or reaches page text with Tab and presses Enter. Keep ordinary page content accessible. Declare `comments`
   only when the page itself calls the comments API: its own comment buttons, sending to the agent from the page, or
-  a canvas with its own coordinates (`customAnchors` in `artifact-type/reference/capabilities.md`).
+  a canvas with its own coordinates (`customAnchors` in `reference/capabilities.md`).
 - **Sharing** can change while a page is open. Handle a refused `downloads.save` and check
   `comments.canSendToAgent()` before offering to send. When the comment is already saved, retry with its thread ID alone.
 - **`sample`** asks one of the person's model sources to write (`await sample(prompt, { onText, signal })`,

@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: check-live-deploy
 description: "Use when asked if a merge is live, if the deploy worked, or to check production after shipping and merging. Verifies that the canonical public URL serves the merged commit past any cache and that the change itself works live, reporting live, not live or unknown with evidence. Not for checking code before a merge (verify-work-done)."
 license: MIT (see LICENSE)

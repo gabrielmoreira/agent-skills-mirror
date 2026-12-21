@@ -629,7 +629,9 @@ result in the chat or terminal they use, without opening GitHub.
 
 - **Reuse the PR evidence.** Show the same screenshots and demo video that
   you attach to the PR (the **contributing** skill, step 4). Keep them in
-  the gitignored `output/pr/`. Do not make a second set.
+  the gitignored `output/pr/`. Do not make a second set. After every push
+  that changes what users see, record them again and replace them in the PR
+  body, so the PR and the chat always show the PR head.
 - **Look first.** Read every screenshot and the video frames yourself before
   you show them. When one is wrong, fix the change and record it again.
 - **Show the files right before your final message**, with the display tool

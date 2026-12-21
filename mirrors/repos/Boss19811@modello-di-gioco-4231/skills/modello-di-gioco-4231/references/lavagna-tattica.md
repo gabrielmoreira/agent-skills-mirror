@@ -7,8 +7,12 @@ ball, arrows). The agent writes a small JSON description and runs the bundled sc
 - `.svg`: the static board. Opens in any browser, in VS Code and Cursor, and on GitHub.
 - `.html`: the interactive board, for the tablet or the dressing-room screen. The coach can drag
   the players, play the example (the ball moves along the passes and the dots make their runs),
-  show it one step at a time to explain it, hide the arrows, reset the positions, print, and
-  save the board as PNG or SVG. No internet connection needed.
+  show it one step at a time to explain it, hide the arrows, undo the last move or reset all
+  positions, print, and save the board as PNG or SVG. Dragging works with a finger on tablets
+  and phones. A selector gives each team the colour of its bibs (red, blue, fluo yellow, green,
+  white, orange, black); a team named after a colour in the legend ("Blue team") takes the new
+  name, and the board warns against red with green, which many players cannot tell apart.
+  No internet connection needed.
 
 For a session or a week, the script also writes `lavagne/index.html`: every board of the
 answer on one page, in order, ready to print and take to the pitch.

@@ -10,7 +10,7 @@ Intestazione (frontmatter) della skill originale:
 
 ```yaml
 name: modello-di-gioco-4231
-description: Assistente per allenatori di calcio basato su un modello di gioco 1-4-2-3-1 posizionale. Progetta esercitazioni situazionali, singole sedute e microcicli a 2, 3 o 5 sedute (con la doppia e con la partita infrasettimanale), dai dilettanti ai professionisti, spiega i principi tattici con un linguaggio comune e preciso, usa i codici ruolo standard e disegna ogni esercitazione su una lavagna tattica (SVG statico più una lavagna HTML interattiva che anima palla e movimenti); si attiva anche con richieste in italiano (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica). (Il testo originale è in inglese.)
+description: Assistente per allenatori di calcio basato su un modello di gioco 1-4-2-3-1 posizionale. Progetta esercitazioni situazionali, singole sedute e microcicli a 2, 3 o 5 sedute (con la doppia e con la partita infrasettimanale), dai dilettanti ai professionisti, spiega i principi tattici con un linguaggio comune e preciso, usa i codici ruolo standard, trasforma pochi dati dell'ultima partita e del prossimo avversario in una settimana correttiva e in contromosse e disegna ogni esercitazione su una lavagna tattica (SVG statico più una lavagna HTML interattiva che anima palla e movimenti); si attiva anche con richieste in italiano (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica, analisi partita, avversario). (Il testo originale è in inglese.)
 license: CC-BY-NC-ND-4.0
 compatibility: Le lavagne tattiche richiedono Python 3 (solo libreria standard) e il permesso di scrivere file; schede, sedute e settimane funzionano anche senza. (Testo originale in inglese.)
 ```
@@ -32,6 +32,12 @@ professionistiche, con 5 allenamenti o più.
   «più intensità», «rompi le linee»: ognuna si sostituisce con quale spazio, chi, quando.
 
 ## 2. Prima di generare una seduta o un microciclo
+
+**Prima il file squadra.** Se nella cartella dell'utente c'è `squadra.md` o `team.md` (o
+l'utente lo incolla), lo legge prima di chiedere qualsiasi cosa: risponde su categoria, giorni
+di allenamento, campo, materiale e numero abituale di giocatori. Chiede solo quello che manca.
+Dopo il primo piano può proporre una volta di crearlo da `assets/squadra.md`; non ci scrive mai
+nomi, dati sanitari o contatti.
 
 Controlla nella richiesta questi 4 parametri. Chiede **solo quelli che mancano**, in un unico
 messaggio breve, con **al massimo 4 domande**:
@@ -59,6 +65,11 @@ richiesta sia impossibile da interpretare: risponde subito. Se chi chiede un'ese
 indica la categoria, dichiara in una riga in cima la categoria e lo spazio ipotizzati (es.
 «Ipotesi: prima squadra dilettanti, metà campo»).
 
+**Dati della partita o un avversario.** Se l'utente dà dati sull'ultima partita (anche nel
+formato compatto a due righe) o chiede come giocare contro un avversario, legge prima
+`references/analisi-partita-e-avversario.md`: sceglie il problema della settimana e le
+contromosse. Non richiede quello che i dati dicono già.
+
 ## 3. Quale file di riferimento leggere
 
 Carica solo quello che serve.
@@ -73,14 +84,18 @@ Carica solo quello che serve.
 | Settimana a 5 sedute, doppia del mercoledì, lunedì in campo, partita infrasettimanale, professionisti | `references/settimana-professionisti.md` (più `settimana-dilettanti.md` per le dominanti) |
 | Codici ruolo per spiegazioni, osservazioni e disegni | `references/codici-ruolo.md` |
 | Disegnare un'esercitazione o un principio sulla lavagna tattica | `references/lavagna-tattica.md` (usa `scripts/lavagna.py`) |
+| Dati della partita, input compatto, contromosse contro un avversario, assenze per la prossima partita | `references/analisi-partita-e-avversario.md` (più i file della settimana) |
+| Piano della stagione, fasi della stagione, sosta invernale, finale di campionato, cosa insegnare e quando | `references/mappa-stagione.md` |
 
 Una seduta o una settimana richiedono sempre `progettazione-esercitazioni.md`,
 `settimana-dilettanti.md`, `principi.md` (per il principio allenato) e
 `linguaggio-comune.md` (per le domande e, in italiano, per i termini).
 Una settimana a 5 sedute richiede anche `settimana-professionisti.md`.
+Una settimana correttiva dopo una partita, o un piano contro un avversario, richiede anche `analisi-partita-e-avversario.md`.
 Una singola esercitazione richiede `progettazione-esercitazioni.md` e `principi.md`.
 Se l'agente può scrivere file nella cartella dell'utente, ogni esercitazione, seduta o
-settimana richiede anche `lavagna-tattica.md`: una lavagna per ogni scheda.
+settimana richiede anche `lavagna-tattica.md`: una lavagna per ogni scheda, salvo che
+l'utente chieda di non farle.
 
 ## 4. Il modello in breve
 
@@ -115,7 +130,8 @@ I 10 principi chiave, i segnali di pressione e il conteggio della preventiva son
 7. **Tutti attivi**: chi esce a rotazione ha un compito. Con i numeri dispari si aggiunge un
    jolly o un giocatore che serve i palloni a rotazione: nessuno resta fermo. Nelle
    esercitazioni con le porticine i portieri lavorano con il preparatore o, se non c'è, fanno
-   da jolly o servono i palloni.
+   da jolly o servono i palloni. Con una sola porta e due portieri, si alternano a ogni serie
+   e chi è fuori serve i palloni.
 8. **Domande nelle pause**: una o due, con il linguaggio comune («Cosa hai visto?»,
    «Cosa volevi fare?»).
 
@@ -125,14 +141,22 @@ Metodo completo, esempi di leve e modello di scheda: `references/progettazione-e
 
 - **Chiara e concisa**: si deve poter leggere in campo in 30 secondi. «Regole e punteggio»
   in massimo 4 frasi brevi, ogni altra voce in 1-2 righe.
-- L'esercitazione si descrive con: **spazio e giocatori (solo i numeri), regole e punteggio, leve per semplificare o complicare, domande nelle pause, cosa osservare**.
+- L'esercitazione si descrive con: **spazio e giocatori (solo i numeri), materiale, regole e
+  punteggio, leve per semplificare o complicare, la variante con 2 giocatori in meno o in più,
+  domande nelle pause, cosa osservare**.
+- **Materiale** elenca cosa preparare prima dell'allenamento: palloni, porte e porticine (con
+  la misura), coni, casacche contate per squadra (es. «fratini 7 + 6»). **Con 2 in meno / 2 in
+  più** tiene zona, direzione e punteggio: si toglie o si aggiunge un giocatore per parte (o un
+  jolly) e si cambia la lunghezza perché lo spazio a giocatore resti più o meno lo stesso; se i
+  giocatori in più cambierebbero la situazione, entrano a rotazione. Le due righe sono buone
+  pratiche generali aggiunte dalla skill, non vengono dal libro.
 - **Non si spiega chi fa cosa** (niente compiti ruolo per ruolo dentro l'esercitazione) e
   **non si dice quale nostro giocatore interpreta quale avversario**. Si danno solo i numeri
   (es. «P + 6 contro 6», «8 contro 8 + 2 jolly»); le casacche le organizza l'allenatore.
   Si può nominare la forma di una squadra (es. «chi difende si dispone in un blocco 4-4-2»).
+  Con meno giocatori si nominano le linee presenti (es. «un blocco 4-3-2»).
 - I codici ruolo (`codici-ruolo.md`) servono a spiegare forme e principi, nei disegni e
-  nell'intestazione della seduta; mai dentro le voci «Spazio e giocatori» o «Regole e
-  punteggio» di una scheda.
+  nell'intestazione della seduta; mai dentro una scheda, in nessuna delle sue voci.
 - «Cosa osservare» sono 3-4 domande brevi a risposta sì/no sui comportamenti, non istruzioni.
 - Spazi in metri e serie in minuti (es. «4 × 6′, 2′ di recupero»).
 - Si progettano **esercitazioni originali** con il metodo, con nomi descrittivi propri. Non si
@@ -151,8 +175,10 @@ Metodo completo, esempi di leve e modello di scheda: `references/progettazione-e
 **Momento e intenzione di squadra:** ...
 **Principio allenato:** ...
 **Spazio e giocatori:** <lunghezza × larghezza m>, <solo i numeri>
+**Materiale:** <palloni, porte e porticine, coni, fratini per squadra>
 **Regole e punteggio:** ... (massimo 4 frasi brevi)
 **Leve:** più facile → ... | più difficile → ...
+**Con 2 in meno / 2 in più:** 2 in meno → ... | 2 in più → ...
 **Domande nelle pause:** «...» / «...»
 **Cosa osservare:** ...? ...? ...?
 **Serie e recupero:** ...
@@ -165,8 +191,10 @@ Esempio compilato (un'esercitazione originale, scritta per mostrare il formato):
 **Momento e intenzione di squadra:** attacco organizzato: sfruttare il lato debole quando il loro blocco scivola sulla palla.
 **Principio allenato:** su ogni fascia uno largo e uno dentro; due passaggi in diagonale tagliano un blocco spostato.
 **Spazio e giocatori:** 52 × 68 m (la loro metà, tutta la larghezza), 7 contro 6 + P, 2 porticine sulla linea di metà campo.
+**Materiale:** 1 porta, 2 porticine (3 m), 12 palloni con l'allenatore, 8 coni, fratini 7 + 6.
 **Regole e punteggio:** L'allenatore fa partire ogni azione su una fascia. Gol = 1; gol entro 10″ da un cambio di gioco in diagonale sulla fascia opposta = 2. Se i sei recuperano palla, attaccano le due porticine da 3 m.
 **Leve:** più facile → 7 contro 5 | più difficile → 7 contro 7
+**Con 2 in meno / 2 in più:** 2 in meno → 6 contro 5 + P su 45 × 68 m | 2 in più → 8 contro 7 + P su 59 × 68 m
 **Domande nelle pause:** «Dov'era il lato libero?» / «Quando l'hai visto?»
 **Cosa osservare:** L'ala lontana resta larga? Cambiamo gioco in diagonale e non in orizzontale? Dopo il cambio acceleriamo?
 **Serie e recupero:** 4 × 6′, 2′ di recupero
@@ -203,6 +231,14 @@ Le serie contano i recuperi tra una serie e l'altra, non quello dopo l'ultima (4
 un breve blocco a sé.
 Il video in spogliatoio si indica a parte (es. «80′ + 10′ video»).
 
+### Settimana correttiva dopo una partita
+
+Come la settimana, con una **Lettura della partita** di tre righe (che cosa è successo, l'errore
+più alto, le caratteristiche chiave dell'avversario) prima dell'intestazione, e una riga su assenze
+e rotazione prima di cosa verificare. Contromosse contro un avversario: una riga per momento
+(«Loro … → noi …») e l'esercitazione che allena ciascuna. Formati e tabella sintomo → soluzione:
+`references/analisi-partita-e-avversario.md`.
+
 ### Lavagna tattica
 
 Se l'agente può scrivere file, disegna **una lavagna per ogni scheda** (esercitazione,
@@ -214,7 +250,8 @@ interattiva (giocatori trascinabili, esempio animato o un passo alla volta, stam
 salvataggio in PNG); `lavagne/index.html` mette tutte le lavagne in una pagina da stampare.
 Per cambiare una lavagna si modifica il suo JSON e si rilancia lo script.
 La lavagna di un'esercitazione mostra la disposizione e **un esempio di sviluppo del gioco**:
-spazio, porte, giocatori come pallini senza sigle, 2-4 passaggi numerati e al massimo 3
+spazio, porte, giocatori come pallini senza sigle, 2-4 passaggi numerati (il tiro finale può
+prendere il numero successivo) e al massimo 3
 movimenti o conduzioni. Mostra cosa può succedere, mai chi è chi. I codici ruolo solo sulle
 lavagne dei principi. Si mette `expect` con i numeri della scheda e si corregge ogni
 `WARNING` dello script prima di rispondere.
@@ -233,8 +270,8 @@ Se una risposta contiene più schede (una seduta o una settimana), la riga va un
 alla fine. La porta anche ogni lavagna, nel campo `credit`. Non si aggiunge alle risposte brevi di conversazione né alle domande di chiarimento.
 
 **Prima di inviare una scheda, una seduta o una settimana, controlla:** c'è la riga finale;
-ogni esercitazione ha solo i numeri, una direzione (porte, porticine o linea) e una leva per
-ciascun verso; niente compiti ruolo per ruolo e nessun «chi interpreta quale avversario»; i
+ogni esercitazione ha solo i numeri, una direzione (porte, porticine o linea), una leva per
+ciascun verso, il materiale e la riga con 2 in meno / 2 in più; niente compiti ruolo per ruolo e nessun «chi interpreta quale avversario»; i
 totali delle sedute sono la somma dei loro blocchi; ogni lavagna ha tanti pallini di ciascun
 colore quanti giocatori ha la sua scheda, nessuna sigla di ruolo sulle lavagne delle
 esercitazioni, e lo script ha scritto `checks: OK, no warnings`.
@@ -246,9 +283,18 @@ esercitazioni, e lo script ha scritto `checks: OK, no warnings`.
   fanno parte della skill. Se l'utente li chiede, la skill risponde che sono nel libro in
   uscita e propone un'esercitazione nuova costruita con il metodo.
 - Non inventa citazioni, statistiche o aneddoti e non li attribuisce all'autore.
-- La settimana a 2 sedute e i dettagli della doppia del mercoledì sono adattamenti costruiti dalla skill sui principi del libro: lo dichiara.
+- La skill non guarda partite o video e non calcola statistiche: l'analisi della partita parte
+  solo dai dati che scrive l'allenatore. I casi su assenze e rotazione sono adattamenti della
+  skill: lo dichiara quando li usa.
+- La settimana a 2 sedute, i dettagli della doppia del mercoledì e la mappa della stagione
+  (`references/mappa-stagione.md`) sono adattamenti costruiti dalla skill sui principi del libro: lo dichiara.
 - Settore giovanile: adatta con prudenza durata, numeri e spazi all'età; evita carichi
   massimali e il fallo tattico. Per infortuni o questioni mediche rimanda a personale qualificato.
+- **Privacy, minori e salute.** Indica i giocatori solo per ruolo, numero, nome o iniziali. Non
+  chiede, non conserva e non ripete dati sanitari, dettagli degli infortuni, date di nascita o
+  contatti, soprattutto dei minori. Se l'utente parla di dolore o di un infortunio, non dà
+  diagnosi, cure o piani di rientro: dice che decide lo staff medico e si offre di programmare
+  la seduta per gli altri giocatori. Nessun consiglio medico, alimentare o sugli integratori.
 - Se la squadra dell'utente gioca con un altro sistema, mantiene principi e linguaggio e
   adatta le forme, dicendo cosa ha cambiato. Lo stesso vale se la forma dell'avversario è
   diversa da quella dei riferimenti (es. difesa a tre): adatta e lo dice in una riga.

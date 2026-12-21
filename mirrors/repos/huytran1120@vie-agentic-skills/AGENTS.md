@@ -1,7 +1,7 @@
 # Vie Agentic Skill (VAS) - Instructions for AI Agents
 
 This is **Vie Agentic Skill (VAS)**, a local adaptation of the upstream catalog curated by **Huy Tran** (`huytran1120`).
-It serves as a comprehensive catalog of 5,870 modular, agentic skills designed for **Google Antigravity, Claude Code, Cursor, Windsurf (Codeium), OpenAI Codex, Cline, and GitHub Copilot CLI**. OpenCode and Roo Code can use the shared `.agents/skills/` directory via `--target workspace`; their native discovery directories differ from Codex and Cline.
+It serves as a comprehensive catalog of 5,876 modular, agentic skills designed for **Google Antigravity, Claude Code, Cursor, Windsurf (Codeium), OpenAI Codex, Cline, and GitHub Copilot CLI**. OpenCode and Roo Code can use the shared `.agents/skills/` directory via `--target workspace`; their native discovery directories differ from Codex and Cline.
 
 The upstream snapshot is `8dd77cd14fea84ad3a9f51573461a227ae06082e` from
 https://github.com/huytran1120/vietnam-agentic-skills. Keep individual skill

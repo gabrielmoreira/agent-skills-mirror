@@ -492,6 +492,7 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 | MiniMax Code | `preset.json`。插件没有设置项；给 MiniMax Code 设的变量能到它的 MCP 服务器，到不了它的 hook，而 daemon 可能先由 hook 启动 | `preset.json`、命令行或分享面板 | 读了 MiniMax Code 的代码；没有运行 |
 | DeepSeek Harness | 它运行时的环境，或者 `preset.json` | 同 Claude Code | 读了插件代码；没有运行 |
 | 网页版 ChatGPT | `open-artifacts chatgpt` 的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
+| Gemini 应用 | **只能用 `preset.json`**。它的连接器只填一条命令，没有地方设变量；从 Dock 打开的应用也读不到你 shell 里的变量 | `preset.json`、CLI 或分享面板 | 看了应用的连接器表单；没有运行 |
 | 任何带 skill 的 Agent | Agent 运行 `open-artifacts` 时的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
 
 从 Dock 或开始菜单打开的应用看不到你 shell 配置文件里的变量：用 `preset.json`。拿不准时，`preset.json` 对所有应用都有效。

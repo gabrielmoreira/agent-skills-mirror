@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -12,7 +12,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **agent-tooling** | 3 skills | `./vas install --category agent-tooling --target codex` |
 | **ai** | 1 skills | `./vas install --category ai --target codex` |
 | **ai-agents** | 24 skills | `./vas install --category ai-agents --target codex` |
-| **ai-ml** | 372 skills | `./vas install --category ai-ml --target codex` |
+| **ai-ml** | 375 skills | `./vas install --category ai-ml --target codex` |
 | **ai-research** | 3 skills | `./vas install --category ai-research --target codex` |
 | **ai-testing** | 1 skills | `./vas install --category ai-testing --target codex` |
 | **analysis** | 3 skills | `./vas install --category analysis --target codex` |
@@ -64,7 +64,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **finance** | 38 skills | `./vas install --category finance --target codex` |
 | **framework** | 13 skills | `./vas install --category framework --target codex` |
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
-| **frontend** | 54 skills | `./vas install --category frontend --target codex` |
+| **frontend** | 55 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
 | **game-development** | 748 skills | `./vas install --category game-development --target codex` |
 | **general** | 130 skills | `./vas install --category general --target codex` |
@@ -103,7 +103,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **research** | 30 skills | `./vas install --category research --target codex` |
 | **reverse-engineering** | 1 skills | `./vas install --category reverse-engineering --target codex` |
 | **science** | 53 skills | `./vas install --category science --target codex` |
-| **security** | 308 skills | `./vas install --category security --target codex` |
+| **security** | 309 skills | `./vas install --category security --target codex` |
 | **seo** | 34 skills | `./vas install --category seo --target codex` |
 | **shopping** | 5 skills | `./vas install --category shopping --target codex` |
 | **skill-authoring** | 3 skills | `./vas install --category skill-authoring --target codex` |
@@ -119,7 +119,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **voice-agents** | 10 skills | `./vas install --category voice-agents --target codex` |
 | **web** | 3 skills | `./vas install --category web --target codex` |
 | **web-development** | 70 skills | `./vas install --category web-development --target codex` |
-| **workflow** | 525 skills | `./vas install --category workflow --target codex` |
+| **workflow** | 526 skills | `./vas install --category workflow --target codex` |
 | **workflow-automation** | 2 skills | `./vas install --category workflow-automation --target codex` |
 | **workflow-bundle** | 9 skills | `./vas install --category workflow-bundle --target codex` |
 | **writing** | 5 skills | `./vas install --category writing --target codex` |
@@ -313,7 +313,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `pydantic-ai` | `safe` | Build production-ready AI agents with PydanticAI — type-safe tool use, struct... |
 | `superpowers-lab` | `safe` | Evaluate experimental Claude workflow skills in an isolated lab with reproduc... |
 
-### AI-ML (372 skills)
+### AI-ML (375 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -605,8 +605,11 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `gas-cv-wildlife` | `unknown` | Use for /gas-cv-wildlife. Use when classifying species or counting animals in... |
 | `gemini-agents-api` | `safe` | Manages custom Agent resources on Gemini Enterprise Agent Platform. Use when ... |
 | `gemini-api` | `safe` | Use when the user asks about using Gemini in an enterprise environment or exp... |
+| `gemini-api-cli` | `unknown` | Call the Gemini API from the shell with gemini-api. Use for media generation ... |
 | `gemini-api-dev` | `critical` | Use this skill when building applications with Gemini API hosted models, incl... |
+| `gemini-embeddings-rag` | `unknown` | Use this skill when building retrieval-augmented generation (RAG) with the Ge... |
 | `gemini-live-api` | `safe` | Generates a Gemini LiveAPI client service class in the user's chosen programm... |
+| `genie-4-live-world` | `unknown` | Use this skill when building real-time interactive world generation and simul... |
 | `geoffrey-hinton` | `safe` | Agente que simula Geoffrey Hinton — Godfather of Deep Learning, Prêmio Turing... |
 | `gke-ai-troubleshooting-tpu-mxla-hang` | `safe` | Diagnose GKE Cloud TPU multi-slice training hangs (Megascale `HANG_DETECTED` ... |
 | `gke-ai-troubleshooting-tpu-performance-degradation` | `safe` | Diagnose GKE Cloud TPU training throughput drops and step-time regressions (1... |
@@ -3152,7 +3155,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `ui-ux-pro-max` | `critical` | UI/UX design intelligence for web, mobile, and desktop. This skill should be ... |
 | `web-performance-optimization` | `critical` | Optimize website and web application performance including loading speed, Cor... |
 
-### FRONTEND (54 skills)
+### FRONTEND (55 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3173,6 +3176,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `frontend-optimistic-mutations` | `critical` | A portable, framework-agnostic discipline for the write path of any React or ... |
 | `frontend-skill` | `unknown` | Use when the task asks for a visually strong landing page, website, app, prot... |
 | `full-output-enforcement` | `safe` | Use when a task requires exhaustive unabridged output, complete files, or str... |
+| `gemini-frontend-design` | `safe` | Design and build polished websites and web apps tailored to the brief. Use wh... |
 | `gpt-taste` | `safe` | Use when generating elite GSAP-heavy frontend pages with strict AIDA structur... |
 | `high-end-visual-design` | `safe` | Use when designing expensive agency-grade interfaces with premium fonts, spat... |
 | `industrial-brutalist-ui` | `safe` | Use when creating raw industrial or tactical telemetry UIs with rigid grids, ... |
@@ -5397,7 +5401,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `uv` | `unknown` | Checks whether the uv Python package manager is installed and installs it if ... |
 | `workflow-skill-creator` | `unknown` | Distills a completed user workflow or interaction into a reusable agent skill... |
 
-### SECURITY (308 skills)
+### SECURITY (309 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -5666,6 +5670,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `shodan-reconnaissance` | `offensive` | Provide systematic methodologies for leveraging Shodan as a reconnaissance to... |
 | `sign-in-with-google-web` | `safe` | Implement, configure, and secure Sign In With Google (SiwG) using Google Iden... |
 | `skill-audit` | `safe` | Pre-install review framework for AI agent skills: inspect complete content, p... |
+| `skill-inspector` | `unknown` | Review AI agent skills before installation using NVIDIA SkillSpector and sour... |
 | `skill-security-audit` | `safe` | Audit an Agent Skill, MCP server, connector, or desktop extension before inst... |
 | `smtp-penetration-testing` | `offensive` | Conduct comprehensive security assessments of SMTP (Simple Mail Transfer Prot... |
 | `soc2-compliance` | `safe` | Implement SOC 2 Trust Services Criteria. Configure security, availability, |
@@ -6032,7 +6037,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `web-artifacts-builder` | `critical` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifac... |
 | `webdriverio-skill` | `critical` | Generates WebdriverIO (WDIO) automation tests in JavaScript or TypeScript. Su... |
 
-### WORKFLOW (525 skills)
+### WORKFLOW (526 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -6358,6 +6363,7 @@ Tổng hợp **5,870** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `notion-research-documentation` | `unknown` | Research across Notion and synthesize into structured documentation; use when... |
 | `notion-spec-to-implementation` | `unknown` | Turn Notion specs into implementation plans, tasks, and progress tracking; us... |
 | `nowait` | `unknown` | Implements the NOWAIT technique for efficient reasoning in R1-style LLMs. Use... |
+| `nuwa-skill` | `unknown` | 女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→... |
 | `observability-langsmith` | `unknown` | LLM observability platform for tracing, evaluation, and monitoring. Use when ... |
 | `observability-phoenix` | `unknown` | Open-source AI observability platform for LLM tracing, evaluation, and monito... |
 | `offer-comparison-analyzer` | `unknown` | Compare multiple job offers side-by-side with total compensation analysis. Us... |

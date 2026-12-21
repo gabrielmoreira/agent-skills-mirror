@@ -71,7 +71,7 @@ Done when the target passed the gate or you stopped.
 | `small` | **general**: one finder with the files of every listed pass but spec; plus **spec**, when listed |
 | `large` | one finder per listed pass; when `groups=` is above 1, one bugs and one security finder per group file |
 
-The spec pass always runs apart from the standards pass, so a clean change that isn't what was asked for still shows. Spawn the finders in one message, so they run in parallel, as [REVIEW](../chef/roles.md) agents with read-only tools where the harness lets you choose, and brief each with exactly this, filled in:
+The spec pass always runs apart from the standards pass, so a clean change that isn't what was asked for still shows. Spawn the finders in one message, so they run in parallel, as REVIEW agents with read-only tools where the harness lets you choose, and brief each with exactly this, filled in:
 
 ```text
 You are the <pass> finder of a code review. Read and follow <skill-dir>/references/<file(s)>.

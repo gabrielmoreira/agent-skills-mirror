@@ -106,10 +106,11 @@ runs, unless a runtime at least that new is already on the computer.
 | Manifest | `plugin.json` | the name `open-artifacts`, and `extensions["com.doubao"]`: the name, description (Chinese and English) and icon Doubao Work shows |
 | Icon | `com.doubao/assets/plugin-icon.png` | 512×512 |
 | Skill `open-artifacts` | `skills/open-artifacts/SKILL.md` | how to pick the type, create, fill, check and show an artifact, rendered for Doubao (the command line only), with the front matter Doubao Work takes (`name`, a `description` of at most 300 characters, `metadata`) |
+| | `skills/open-artifacts/reference/new-template.md` | the guide to making a template from a sentence |
 | | `skills/open-artifacts/reference/new-type.md` | the guide to making an artifact type of your own |
 | Launcher | `skills/open-artifacts/scripts/open-artifacts.mjs` | about 90 KB, Node's built-ins only: finds or downloads the runtime and runs it |
 
-Plus `LICENSE` and `NOTICE`: seven files, a ZIP of about 75 KB. There are no hooks, no MCP server and no runtime in it.
+Plus `LICENSE` and `NOTICE`: eight files, a ZIP of about 80 KB. There are no hooks, no MCP server and no runtime in it.
 Doubao Work refuses hooks in a personal plugin, drops a CLI connector (`com.doubao/cli.json`), takes only remote HTTPS
 MCP servers, and limits a plugin to 16 MB, which the runtime does not fit in.
 

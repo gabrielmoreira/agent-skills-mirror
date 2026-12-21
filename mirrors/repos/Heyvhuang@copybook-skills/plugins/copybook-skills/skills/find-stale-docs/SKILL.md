@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: find-stale-docs
 description: "Use when docs may be out of date, a README looks stale, docs drifted after a refactor, or you want to verify setup instructions still work. Audits doc claims against the codebase and lists each stale line with concrete proof and a one-line fix. Not for changing code to match old docs or migrating APIs (migrate-off-deprecated-api)."
 license: MIT (see LICENSE)

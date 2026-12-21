@@ -113,3 +113,9 @@ export async function checkB4OpeningFile(p, file, painters, {contactSheet} = {})
   if (contactSheet) fs.writeFileSync(contactSheet, sheet.toBuffer('image/png'));
   return {...report, status: 'diagnostic_pass', output_sha256: hashFile(file), samples, ...(contactSheet ? {contact_sheet: contactSheet} : {})};
 }
+
+import {pathToFileURL} from 'node:url';
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  console.error('Library only. No checks ran. Run node scripts/autopilot.mjs validate PROJECT/project.json --seconds 20 for the actual opening and font checks.');
+  if(!process.argv.includes('--help'))process.exitCode=2;
+}

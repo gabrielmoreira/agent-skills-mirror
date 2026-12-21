@@ -1,4 +1,4 @@
-import { buildLlmsTxt, type LlmsTxtLink } from '@/lib/llms-txt';
+import { buildLlmsTxt, changelogLink, type LlmsTxtLink } from '@/lib/llms-txt';
 import { markdownResponse } from '@/lib/markdown-response';
 import { blogPostLinks } from '@/lib/marketing-blog-index';
 import { absoluteSiteUrl, ISOLATED } from '@/lib/site';
@@ -12,6 +12,8 @@ export async function GET() {
     name: page.data.title,
     description: page.data.description || undefined,
   }));
+
+  if (!ISOLATED) docs.push(changelogLink);
 
   return markdownResponse(
     buildLlmsTxt({ docs, blogPosts: ISOLATED ? [] : await blogPostLinks(revalidate) }),

@@ -48,6 +48,12 @@ status="$(run run --since banana --stats "$root/stats.jsonl" --findings "$root/f
 status="$(run run --since '' --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
 [[ "$status" == 2 && ! -s "$root/out" ]] && grep -Fxq 'catch-report: cannot read --since  (use 7d, 12h, 30m or a date)' "$root/err" ||
   fail "an empty --since exits 2 with no stdout and the unreadable date message (got $status)"
+status="$(run run --since ' ' --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 2 && ! -s "$root/out" ]] && grep -Fxq 'catch-report: cannot read --since   (use 7d, 12h, 30m or a date)' "$root/err" ||
+  fail "a whitespace-only --since exits 2 with no stdout and the unreadable date message (got $status)"
+status="$(run run --since $'\t' --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 2 && ! -s "$root/out" ]] && grep -q '^catch-report: cannot read --since' "$root/err" ||
+  fail "a tab-only --since exits 2 with no stdout and the unreadable date message (got $status)"
 ok 'usage: no arguments and --help exit 0, wrong input exits 2'
 
 for option in --since --stats --findings --limit --agent --claude-dir --codex-dir --cursor-dir --gemini-dir; do

@@ -73,7 +73,7 @@ function sessionState(sessionId) {
   const statePath = path.join(dir, crypto.createHash("sha256").update(sessionId).digest("hex").slice(0, 32) + ".json");
   let files = {};
   try {
-    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8"));
+    const parsed = JSON.parse(fs.readFileSync(statePath, "utf8").replace(/^\uFEFF/, ""));
     if (parsed && typeof parsed.files === "object" && !Array.isArray(parsed.files)) files = parsed.files;
   } catch {}
   return {

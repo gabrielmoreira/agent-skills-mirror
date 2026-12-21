@@ -8,6 +8,37 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.33.0] - 2026-12-20
+
+Templates and marketplaces come to the home page, Desktop, and the CLI, alongside sharing custom-type artifacts as self-contained pages, Page capture upgrades, shared folder fixes, and Gemini app support.
+
+### Added
+
+- Templates: types with `base` act as templates on top of built-in types, with starters, start forms, localized cards and buttons, `types from` (including saved pages), `types check`/`pack`, and Uninstall for user-folder templates (`~/.agents/artifact-types`), which moves plain folders to `<home>/trash/types/`.
+- Marketplaces: `open-artifacts marketplace` (`add`, `list`, `update`, `remove`, `build`), `types search`, and `types install <slug>@<marketplace>` read marketplaces from GitHub, URLs, or local folders, verify entries against locks, report update diffs, and ship official gallery templates (`translate`, `xiaohongshu-book-cards`, `podcast-digest`, `tech-talk-deck`).
+- Home page and Desktop: Templates view with source chips, counts, one-click Install/Update/Uninstall, Use and start forms, two-step marketplace addition, a narrow layout below 600px for agent app side panels, Desktop sidebar rows (Templates, and Agent plugins above Settings), and install-link confirmations.
+- Flattened sharing: artifacts of custom types with their own page can be shared as self-contained pages (carrying `index.html`, `artifact-type/`, and `_artifact.json`), and copying them back restores the original type when installed here. Shares also gain a template switch (`--template on|off`).
+- Gemini app: new `gemini` harness profile, MCP-only chat-app handling (drive roots and temp folders are not treated as workspaces, and apps without `sessionEnv` or `hookDialect` share the `app` session), and `open-artifacts agents install gemini` (plus Desktop's Agent plugins entry) installing a light plugin whose `mcp.sh` finds Node.js 22.18+ or Desktop's executable.
+- Page: `screens_dir` handoff, even long-page screenshots, unified references, upgraded snapshot checks, and pasted comment screenshots.
+
+### Changed
+
+- Prompts and discovery: `AGENT_PROMPT_VERSION` 8 writes via `Artifact publish {url, files}` when file tools are unavailable; `quickstart` lists templates separately and returns only candidates; platform template rules stay separate from author lines.
+- Library and sharing: installed template tiles show their own icon (via `oa-thumbnail://type/<id>` in Desktop); moving into a shared folder is labeled "Move and share"; shared folders send missing previews for live revisions, open every item at its own link, and stop everywhere on Stop.
+- Marketplaces: browser repository URLs are accepted as-is, entries report file counts and sizes and can be previewed before adding, and adding, removing, or updating marketplaces is refused inside agent sessions.
+- Frame host and templates: page mode serves, lists, and writes an artifact's own `artifact-type/` folder; pages from third-party templates run restricted until lifted; start-form requests hand off via the unowned inbox.
+
+### Fixed
+
+- Design: forms keep their style when one of their controls is named `style`.
+- Page: hardened CSS `url()` capture and fixed hover/click horizontal scroll.
+- Library and Desktop: carried template `uid` on artifacts, fixed "1 entries" wording, passed which target was missing on marketplace `not_found`, and reused cached file hashes only once timestamps settle.
+- Stabilized the server SDK snapshot motion test and updated route, Hermes, and E2E assertions.
+
+### Integrators
+
+- Added the shipped `gemini` harness profile (`packages/daemon/harnesses/gemini.json`: L1, `mcp`, `inbox`, `open` browser). Also raised `AGENT_PROMPT_VERSION` to 8 and updated MCP bridge handling so L1 profiles without `sessionEnv` or `hookDialect` started in non-project folders (drive root, temp folder, Windows folder) use the shared `app` session instead of creating a temp workspace.
+
 ## [0.32.1] - 2026-12-19
 
 Docs gains themes, media cropping, writing and spelling tools, grouped menus and drag handles for charts, diagrams and tables of contents, plus a simpler Share panel with one Copy link and settings behind a gear.
@@ -1618,6 +1649,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.33.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.32.1...v0.33.0
 [0.32.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.32.0...v0.32.1
 [0.32.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.31.4...v0.32.0
 [0.31.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.31.3...v0.31.4

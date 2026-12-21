@@ -22,7 +22,7 @@ function policies() {
 }
 const digest=text=>crypto.createHash('sha256').update(text).digest('hex');
 const need=(v,why)=>{if(!v)throw Error('Art result: '+why);};
-const tools=new Set(['imagegen','openai','gemini','apimart','comfyui','other_image_model']);
+const tools=new Set(['imagegen','image-generator','openai','gemini','apimart','comfyui','other_image_model']);
 const seen=new Map();
 const auditedLayers=new Set();
 // Recheck the actual pair, including older issue-free receipts. Cache only
@@ -58,7 +58,17 @@ function check(data,base,{style,asset,image,cast,recording=false,forLayer=false}
   const profile=profiles[style];
   need(profile?.asset_prompts && Object.hasOwn(profile.asset_prompts,asset),'unsupported role for '+style);
   need(data?.schema==='b-image-result-v1' && data.style===style && data.asset===asset,'expected matching style and asset result');
-  need(tools.has(data.tool) && typeof data.result_id==='string' && data.result_id.trim(),'missing actual image model tool or job/artifact ID');
+  if(data.model!==undefined)need(typeof data.model==='string' && data.model.trim() && !data.model.startsWith('--'),'missing actual model name');
+  if(data.external_use!==undefined){
+    const u=data.external_use;
+    need(u && typeof u==='object' && Object.keys(u).every(k=>['authorization_ref','uploaded_reference_count','cost_usd'].includes(k))
+      && typeof u.authorization_ref==='string' && u.authorization_ref.trim() && data.model &&
+      u.uploaded_reference_count===data.reference_sha256?.length && Number.isInteger(u.uploaded_reference_count) &&
+      (u.cost_usd===null || (Number.isFinite(u.cost_usd) && u.cost_usd>=0)),
+      'Check the actual model, independent upload and billing authorization reference, reference count and cost. No keys.');
+  }
+  need(tools.has(data.tool),'missing actual image model tool or unsupported name. Use image-generator, imagegen or other_image_model for another real provider');
+  need(typeof data.result_id==='string' && data.result_id.trim(),'missing actual job/artifact ID');
   // Only a saved, pre-upgrade B6/B8 result may use the former exact instruction.
   const prior=!recording && ['B6','B8'].includes(style) && asset==='character' && typeof data.prompt==='string' &&
     digest(data.prompt.split('\n\n')[0])===profile.previous_character_prompt_sha256;
@@ -87,10 +97,16 @@ function check(data,base,{style,asset,image,cast,recording=false,forLayer=false}
       Array.isArray(info.issues) && info.issues.length===0,'unmatched or flagged preparation');
     need(style==='B4' ? info.operation==='lock' && info.changedOutside===0 && info.changedInside>0
       && /^[0-9a-f]{64}$/.test(info.before_sha256) && data.reference_sha256.includes(info.before_sha256) :
-      ['B1','B6'].includes(style) && (asset==='character'||style==='B1'&&asset==='prop') &&
+      ['B1','B6','B8'].includes(style) && (asset==='character'||['B1','B8'].includes(style)&&asset==='prop') &&
       info.operation==='cutout','unexpected preparation');
     need(!referenceHashes.has(p.sha256)&&!data.reference_sha256.includes(p.sha256),'reference used as prepared output');
     decode(ready,p.sha256);
+    if(style==='B8'){
+      const box=[info.left,info.top,info.left+info.w,info.top+info.h];
+      need(box.every(Number.isInteger),'missing B8 preparation crop');
+      const ck=spawnSync('python3',['-E','-B','-c','import sys; sys.path[:1]=[sys.argv[1]]; import json; from pathlib import Path; from b8_art_source import compare_pixels; compare_pixels(Path(sys.argv[2]),Path(sys.argv[3]),json.loads(sys.argv[4]))',path.join(root,'scripts'),output,ready,JSON.stringify(box)],{encoding:'utf8',timeout:30000});
+      need(ck.status===0,'B8 prepared pixels or crop changed. '+(ck.stderr||'').slice(-200));
+    }
     if(asset==='character'&&(style==='B1'||(style==='B6'&&(recording||forLayer))))
       checkInkLayer(style,output,ready,style+':'+data.output.sha256+':'+p.sha256);
     inputs.push(ready,proof);
@@ -162,7 +178,7 @@ export function verifyArt({project,receipt,...args}) {
   return result;
 }
 
-export function recordArt({project,brief,receipt,tool,resultId,cast=[],image,prepared,style,asset}) {
+export function recordArt({project,brief,receipt,tool,resultId,model,externalUse,cast=[],image,prepared,style,asset}) {
   const base=fs.realpathSync(project);
   const file=local(base,receipt,true);
   need(/\.json$/i.test(file),'use a new receipt.json');
@@ -178,6 +194,8 @@ export function recordArt({project,brief,receipt,tool,resultId,cast=[],image,pre
   const data={schema:'b-image-result-v1',style,asset,tool,result_id:resultId,character_ids:cast,
     prompt:b.prompt,prompt_sha256:b.direction.prompt_sha256,reference_sha256:b.direction.reference_sha256,
     references:refs,output:{path:relative(base,output),sha256:hashFile(output)}};
+  if(model!==undefined)data.model=model;
+  if(externalUse!==undefined)data.external_use=read(externalUse);
   if(prepared!==undefined){
     const ready=local(base,relative(base,fs.realpathSync(prepared)));
     const proof=local(base,relative(base,ready+'.prep.json'));

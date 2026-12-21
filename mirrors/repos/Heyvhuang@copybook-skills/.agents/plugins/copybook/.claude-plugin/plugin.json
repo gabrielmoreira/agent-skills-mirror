@@ -1,6 +1,6 @@
 {
   "name": "copybook",
-  "version": "1.0.92",
+  "version": "1.0.93",
   "description": "Prompts, rules and skills for coding agents, as one plugin for Claude Code and Codex.",
   "author": {
     "name": "Copybook",
@@ -23,13 +23,6 @@
   "privacyPolicyUrl": "https://copybook.page/privacy",
   "termsOfServiceUrl": "https://copybook.page/terms",
   "skills": [
-    "./skills/copybook",
-    "./skills/codebase-tips",
-    "./skills/review-tips",
-    "./skills/design-tips",
-    "./skills/long-run-tips",
-    "./skills/model-tips",
-    "./skills/launch-tips",
-    "./skills/writing-tips"
+    "./skills/copybook"
   ]
 }

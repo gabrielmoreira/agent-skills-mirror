@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: check-current-docs
 description: "Use when asked to use the latest docs, check if an API is still current, check which version the project is on, follow modern HTML or CSS best practices, or avoid outdated patterns; also when adding or changing code that calls a library pinned in the project, such as validation with a schema library. Reads the project lockfile and manifest, checks the official docs or browser guidance for the exact pinned versions, implements the current pattern without deprecated calls, and cites each choice with its URL, version, and date read. Not for moving existing code off an old API (migrate-off-deprecated-api)."
 license: Apache-2.0 (see LICENSE and LICENSE-source-driven-development)

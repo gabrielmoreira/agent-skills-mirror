@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `magnitudedev/magnitude` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `magnitudedev/magnitude` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `magnitudedev/magnitude` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,7 +68,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`inference/engine/kernels/AGENTS.md`](inference/engine/kernels/AGENTS.md) |
 | 8 | ✓ | [`inference/engine/kernels/CLAUDE.md`](inference/engine/kernels/CLAUDE.md) |
 | 9 | ✓ | [`packages/client-common/AGENTS.md`](packages/client-common/AGENTS.md) |
-| 10 | ✓ | [`packages/providers/AGENTS.md`](packages/providers/AGENTS.md) |
 
 ---
 

@@ -408,6 +408,26 @@ developer context and ask what a tired or first-time user will misunderstand
 first. Check trigger ownership, return-to-default, recovery, runtime truth,
 internal language, manual burden, and which regression guard catches the miss.
 
+### Inline previews on a shared canvas
+
+When the task is to compare and operate source pages in place, match the visible
+cards to the requested source set. In the delivered canvas, keep two cards
+visible and exercise ordinary wheel and click input on the live previews.
+
+1. Record both previews' actual scroll positions and the canvas transform.
+   Wheel over the first preview. Verify content below the initial viewport
+   becomes readable and that its neighbor and canvas transform stay put.
+2. Use a source-page control in the second preview, then wheel over it. Verify
+   the control result and the second scroll position. Check that the first
+   preview stays where you left it and both cards remain visible on the canvas.
+3. Wheel over confirmed blank canvas and check the promised pan or zoom. If the
+   feature has a toggle, exercise the original mode as a control. When promised,
+   check annotation and focus or zoom in place as well.
+
+Record the actual input target and observed state. For scaled iframe previews,
+locate the rendered hit point before sending input. Opening a single-page
+reader or a separate comparison layout does not exercise the shared canvas.
+
 ### Refactor Preservation
 
 Apply this recipe only to affected UI refactors, category splits, or navigation
@@ -444,6 +464,16 @@ capabilities or decide data preservation. A copy-only edit does not require it.
    healthy near-boundary control. Inspect the same affected journey on the real
    current page at Level A/B; source, build, and handler assertions alone cannot
    close the rendered finding. Leave unavailable page or write evidence explicit.
+
+For an iteration on an approved dashboard, open the fixed entry at the
+audience's normal zoom and intended viewport. When deep links exist, open one
+in a fresh context. Compare the default visible charts and controls with the
+approved baseline. A chart reachable only under a new disclosure fails when the
+approved view showed it by default. If source-backed covers are present, follow
+one to its source and verify its identity and framing. For linked views, switch
+a representative time or scope selection through the ordinary controls and
+verify that the selected period, affected charts, and the opened record agree. A build, a screenshot, or a chart count
+alone cannot establish this combination.
 
 For a message reader, use one archived reply whose source contains an attachment
 or a forwarded bundle. Follow the reply to its source, open the nested item,

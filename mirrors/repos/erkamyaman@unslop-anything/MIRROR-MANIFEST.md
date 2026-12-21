@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 37 file(s) materialized.
+Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 37 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,29 +73,61 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`docs/examples/opus-5.5/zones/run2/report.md`](docs/examples/opus-5.5/zones/run2/report.md) |
 | 13 | ✓ | [`docs/examples/opus-5.5/zones/run3/report.md`](docs/examples/opus-5.5/zones/run3/report.md) |
 | 14 | ✓ | [`docs/examples/quizhub/report.md`](docs/examples/quizhub/report.md) |
-| 15 | ✓ | [`skills/unslop-anything/agents/openai.yaml`](skills/unslop-anything/agents/openai.yaml) |
-| 16 | ✓ | [`skills/unslop-anything/reference/android.md`](skills/unslop-anything/reference/android.md) |
-| 17 | ✓ | [`skills/unslop-anything/reference/chart.md`](skills/unslop-anything/reference/chart.md) |
-| 18 | ✓ | [`skills/unslop-anything/reference/ios.md`](skills/unslop-anything/reference/ios.md) |
-| 19 | ✓ | [`skills/unslop-anything/reference/performance.md`](skills/unslop-anything/reference/performance.md) |
-| 20 | ✓ | [`skills/unslop-anything/reference/profiles.md`](skills/unslop-anything/reference/profiles.md) |
-| 21 | ✓ | [`skills/unslop-anything/reference/report.md`](skills/unslop-anything/reference/report.md) |
-| 22 | ✓ | [`skills/unslop-anything/reference/rtl.md`](skills/unslop-anything/reference/rtl.md) |
-| 23 | ✓ | [`skills/unslop-anything/reference/stacks.md`](skills/unslop-anything/reference/stacks.md) |
-| 24 | ✓ | [`skills/unslop-anything/reference/styles.md`](skills/unslop-anything/reference/styles.md) |
-| 25 | ✓ | [`skills/unslop-anything/reference/styles/editorial.md`](skills/unslop-anything/reference/styles/editorial.md) |
-| 26 | ✓ | [`skills/unslop-anything/reference/styles/ios-native.md`](skills/unslop-anything/reference/styles/ios-native.md) |
-| 27 | ✓ | [`skills/unslop-anything/reference/styles/material-you.md`](skills/unslop-anything/reference/styles/material-you.md) |
-| 28 | ✓ | [`skills/unslop-anything/reference/styles/monochrome.md`](skills/unslop-anything/reference/styles/monochrome.md) |
-| 29 | ✓ | [`skills/unslop-anything/reference/tells.md`](skills/unslop-anything/reference/tells.md) |
-| 30 | ✓ | [`skills/unslop-anything/reference/treatment.md`](skills/unslop-anything/reference/treatment.md) |
-| 31 | ✓ | [`skills/unslop-anything/reference/web.md`](skills/unslop-anything/reference/web.md) |
-| 32 | ✓ | [`skills/unslop-anything/scripts/detect.js`](skills/unslop-anything/scripts/detect.js) |
-| 33 | ✓ | [`skills/unslop-anything/scripts/dom-probe.js`](skills/unslop-anything/scripts/dom-probe.js) |
-| 34 | ✓ | [`skills/unslop-anything/scripts/hook.js`](skills/unslop-anything/scripts/hook.js) |
-| 35 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
-| 36 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
-| 37 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
+| 15 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/android.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/android.md) |
+| 16 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/chart.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/chart.md) |
+| 17 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/ios.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/ios.md) |
+| 18 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/performance.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/performance.md) |
+| 19 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/report.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/report.md) |
+| 20 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/rtl.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/rtl.md) |
+| 21 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/stacks.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/stacks.md) |
+| 22 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/styles.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/styles.md) |
+| 23 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/tells.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/tells.md) |
+| 24 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/treatment.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/treatment.md) |
+| 25 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/web.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/reference/web.md) |
+| 26 | ✓ | [`rust/app-cases/install-dir.out/skills-out/unslop-anything/SKILL.md`](rust/app-cases/install-dir.out/skills-out/unslop-anything/SKILL.md) |
+| 27 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/android.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/android.md) |
+| 28 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/chart.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/chart.md) |
+| 29 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/ios.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/ios.md) |
+| 30 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/performance.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/performance.md) |
+| 31 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/report.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/report.md) |
+| 32 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/rtl.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/rtl.md) |
+| 33 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/stacks.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/stacks.md) |
+| 34 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/styles.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/styles.md) |
+| 35 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/tells.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/tells.md) |
+| 36 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/treatment.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/treatment.md) |
+| 37 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/web.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/reference/web.md) |
+| 38 | ✓ | [`rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/SKILL.md`](rust/app-cases/install-project-gemini.out/.gemini/skills/unslop-anything/SKILL.md) |
+| 39 | ✓ | [`rust/app-cases/install-skill-folder.in/sk/SKILL.md`](rust/app-cases/install-skill-folder.in/sk/SKILL.md) |
+| 40 | ✓ | [`rust/app-cases/trap-051-dir.in/sk/SKILL.md`](rust/app-cases/trap-051-dir.in/sk/SKILL.md) |
+| 41 | ✓ | [`rust/app-cases/trap-103-dir.in/sk/SKILL.md`](rust/app-cases/trap-103-dir.in/sk/SKILL.md) |
+| 42 | ✓ | [`rust/app-cases/trap-153-dir.in/sk/SKILL.md`](rust/app-cases/trap-153-dir.in/sk/SKILL.md) |
+| 43 | ✓ | [`rust/app-cases/trap-191-dir.in/sk/SKILL.md`](rust/app-cases/trap-191-dir.in/sk/SKILL.md) |
+| 44 | ✓ | [`rust/app-cases/trap-224-dir.in/sk/SKILL.md`](rust/app-cases/trap-224-dir.in/sk/SKILL.md) |
+| 45 | ✓ | [`rust/app-cases/trap-255-dir.in/sk/SKILL.md`](rust/app-cases/trap-255-dir.in/sk/SKILL.md) |
+| 46 | ✓ | [`rust/app-cases/trap-282-dir.in/sk/SKILL.md`](rust/app-cases/trap-282-dir.in/sk/SKILL.md) |
+| 47 | ✓ | [`skills/unslop-anything/agents/openai.yaml`](skills/unslop-anything/agents/openai.yaml) |
+| 48 | ✓ | [`skills/unslop-anything/reference/android.md`](skills/unslop-anything/reference/android.md) |
+| 49 | ✓ | [`skills/unslop-anything/reference/chart.md`](skills/unslop-anything/reference/chart.md) |
+| 50 | ✓ | [`skills/unslop-anything/reference/ios.md`](skills/unslop-anything/reference/ios.md) |
+| 51 | ✓ | [`skills/unslop-anything/reference/performance.md`](skills/unslop-anything/reference/performance.md) |
+| 52 | ✓ | [`skills/unslop-anything/reference/profiles.md`](skills/unslop-anything/reference/profiles.md) |
+| 53 | ✓ | [`skills/unslop-anything/reference/report.md`](skills/unslop-anything/reference/report.md) |
+| 54 | ✓ | [`skills/unslop-anything/reference/rtl.md`](skills/unslop-anything/reference/rtl.md) |
+| 55 | ✓ | [`skills/unslop-anything/reference/stacks.md`](skills/unslop-anything/reference/stacks.md) |
+| 56 | ✓ | [`skills/unslop-anything/reference/styles.md`](skills/unslop-anything/reference/styles.md) |
+| 57 | ✓ | [`skills/unslop-anything/reference/styles/editorial.md`](skills/unslop-anything/reference/styles/editorial.md) |
+| 58 | ✓ | [`skills/unslop-anything/reference/styles/ios-native.md`](skills/unslop-anything/reference/styles/ios-native.md) |
+| 59 | ✓ | [`skills/unslop-anything/reference/styles/material-you.md`](skills/unslop-anything/reference/styles/material-you.md) |
+| 60 | ✓ | [`skills/unslop-anything/reference/styles/monochrome.md`](skills/unslop-anything/reference/styles/monochrome.md) |
+| 61 | ✓ | [`skills/unslop-anything/reference/tells.md`](skills/unslop-anything/reference/tells.md) |
+| 62 | ✓ | [`skills/unslop-anything/reference/treatment.md`](skills/unslop-anything/reference/treatment.md) |
+| 63 | ✓ | [`skills/unslop-anything/reference/web.md`](skills/unslop-anything/reference/web.md) |
+| 64 | ✓ | [`skills/unslop-anything/scripts/detect.js`](skills/unslop-anything/scripts/detect.js) |
+| 65 | ✓ | [`skills/unslop-anything/scripts/dom-probe.js`](skills/unslop-anything/scripts/dom-probe.js) |
+| 66 | ✓ | [`skills/unslop-anything/scripts/hook.js`](skills/unslop-anything/scripts/hook.js) |
+| 67 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
+| 68 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
+| 69 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
 
 ---
 

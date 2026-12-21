@@ -134,7 +134,7 @@ predictable temporary name is never written through.
 
 ### Type packages
 
-A type package (`.oatype`, `types install`) and an artifact archive (`open-artifacts import`) may come from anyone:
+A type package (`.zip`, `types install`) and an artifact archive (`open-artifacts import`) may come from anyone:
 
 - **Unpacking.** The zip is read whole before anything is written: one top folder, plain files only (no symbolic link,
   device or FIFO by its Unix mode), no absolute path, `..`, backslash, NUL or control character, no two names that

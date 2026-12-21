@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pingdotgg/t3code` — 26 default patterns, 24 followed patterns, 130 file(s) materialized.
+Mirror of `pingdotgg/t3code` — 26 default patterns, 25 followed patterns, 131 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `pingdotgg/t3code` — 26 default patterns, 24 followed patterns, 130 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 24 |
-| Files         | 130 |
+| Followed pats | 25 |
+| Files         | 131 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `pingdotgg/t3code` — 26 default patterns, 24 followed patterns, 130 
 
 - `TRADEMARK.md`
 - `docs/internals/00_glossary.md`
+- `docs/internals/18_client-parity.md`
 - `docs/internals/14_i18n.md`
 - `docs/operations/00_development.md`
 - `docs/internals/15_testing.md`
@@ -207,11 +208,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 123 | → | [`docs/internals/15_testing.md`](docs/internals/15_testing.md) |
 | 124 | → | [`docs/internals/16_performance-regressions.md`](docs/internals/16_performance-regressions.md) |
 | 125 | → | [`docs/internals/17_scripts.md`](docs/internals/17_scripts.md) |
-| 126 | → | [`docs/operations/00_development.md`](docs/operations/00_development.md) |
-| 127 | → | [`docs/user/managed-policy.md`](docs/user/managed-policy.md) |
-| 128 | → | [`evals/README.md`](evals/README.md) |
-| 129 | → | [`SECURITY.md`](SECURITY.md) |
-| 130 | → | [`TRADEMARK.md`](TRADEMARK.md) |
+| 126 | → | [`docs/internals/18_client-parity.md`](docs/internals/18_client-parity.md) |
+| 127 | → | [`docs/operations/00_development.md`](docs/operations/00_development.md) |
+| 128 | → | [`docs/user/managed-policy.md`](docs/user/managed-policy.md) |
+| 129 | → | [`evals/README.md`](evals/README.md) |
+| 130 | → | [`SECURITY.md`](SECURITY.md) |
+| 131 | → | [`TRADEMARK.md`](TRADEMARK.md) |
 
 ---
 

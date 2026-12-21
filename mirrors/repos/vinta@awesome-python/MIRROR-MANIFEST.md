@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 10 file(s) materialized.
+Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 1
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 10 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,16 +62,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/audit-the-list/SKILL.md`](.claude/skills/audit-the-list/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/preview-verdicts/SKILL.md`](.claude/skills/preview-verdicts/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/review-prs/SKILL.md`](.claude/skills/review-prs/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/scan-github-stars/SKILL.md`](.claude/skills/scan-github-stars/SKILL.md) |
-| 5 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 6 | ✓ | [`website/templates/llms.txt`](website/templates/llms.txt) |
-| 7 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 8 | → | [`DESIGN.md`](DESIGN.md) |
-| 9 | → | [`README.md`](README.md) |
-| 10 | → | [`SPONSORSHIP.md`](SPONSORSHIP.md) |
+| 1 | ✓ | [`.agents/skills/audit-the-list/references/rename-checks.md`](.agents/skills/audit-the-list/references/rename-checks.md) |
+| 2 | ✓ | [`.agents/skills/audit-the-list/scripts/audit_priority.py`](.agents/skills/audit-the-list/scripts/audit_priority.py) |
+| 3 | ✓ | [`.agents/skills/audit-the-list/SKILL.md`](.agents/skills/audit-the-list/SKILL.md) |
+| 4 | ✓ | [`.agents/skills/preview-verdicts/assets/template.html`](.agents/skills/preview-verdicts/assets/template.html) |
+| 5 | ✓ | [`.agents/skills/preview-verdicts/SKILL.md`](.agents/skills/preview-verdicts/SKILL.md) |
+| 6 | ✓ | [`.agents/skills/review-prs/SKILL.md`](.agents/skills/review-prs/SKILL.md) |
+| 7 | ✓ | [`.agents/skills/scan-github-stars/scripts/scan_github_stars.py`](.agents/skills/scan-github-stars/scripts/scan_github_stars.py) |
+| 8 | ✓ | [`.agents/skills/scan-github-stars/SKILL.md`](.agents/skills/scan-github-stars/SKILL.md) |
+| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 10 | ✓ | [`website/templates/llms.txt`](website/templates/llms.txt) |
+| 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 12 | → | [`DESIGN.md`](DESIGN.md) |
+| 13 | → | [`README.md`](README.md) |
+| 14 | → | [`SPONSORSHIP.md`](SPONSORSHIP.md) |
 
 ---
 

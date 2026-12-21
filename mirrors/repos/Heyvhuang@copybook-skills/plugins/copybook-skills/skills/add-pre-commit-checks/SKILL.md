@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: add-pre-commit-checks
 description: "Use when asked to add pre-commit hooks, set up Husky or lint-staged, stop bad commits, or run Prettier and type checks on commit. Sets up a pre-commit hook that formats staged files, type-checks with the project config, and runs related tests, proven by blocked and fast commits. Not for picking a test set for a change (run-affected-tests)."
 license: MIT (see LICENSE)

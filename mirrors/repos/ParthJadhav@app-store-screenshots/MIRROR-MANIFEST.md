@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followed patterns, 178 file(s) materialized.
+Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followed patterns, 179 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 178 |
+| Files         | 179 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -159,84 +159,85 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 98 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/toolbar.tsx`](skills/app-store-screenshots/template/src/components/editor/toolbar.tsx) |
 | 99 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/translation-review.tsx`](skills/app-store-screenshots/template/src/components/editor/translation-review.tsx) |
 | 100 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/typography-controls.tsx`](skills/app-store-screenshots/template/src/components/editor/typography-controls.tsx) |
-| 101 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`](skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx) |
-| 102 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/zoomed.tsx`](skills/app-store-screenshots/template/src/components/editor/zoomed.tsx) |
-| 103 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/bottom-sheet.tsx`](skills/app-store-screenshots/template/src/components/ui/bottom-sheet.tsx) |
-| 104 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/button.tsx`](skills/app-store-screenshots/template/src/components/ui/button.tsx) |
-| 105 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/card.tsx`](skills/app-store-screenshots/template/src/components/ui/card.tsx) |
-| 106 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/dialog.tsx`](skills/app-store-screenshots/template/src/components/ui/dialog.tsx) |
-| 107 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/dropdown-menu.tsx`](skills/app-store-screenshots/template/src/components/ui/dropdown-menu.tsx) |
-| 108 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/input.tsx`](skills/app-store-screenshots/template/src/components/ui/input.tsx) |
-| 109 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/label.tsx`](skills/app-store-screenshots/template/src/components/ui/label.tsx) |
-| 110 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/popover.tsx`](skills/app-store-screenshots/template/src/components/ui/popover.tsx) |
-| 111 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/select.tsx`](skills/app-store-screenshots/template/src/components/ui/select.tsx) |
-| 112 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/tabs.tsx`](skills/app-store-screenshots/template/src/components/ui/tabs.tsx) |
-| 113 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/textarea.tsx`](skills/app-store-screenshots/template/src/components/ui/textarea.tsx) |
-| 114 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/tooltip.tsx`](skills/app-store-screenshots/template/src/components/ui/tooltip.tsx) |
-| 115 | ✓ | [`skills/app-store-screenshots/template/src/lib/appearance.ts`](skills/app-store-screenshots/template/src/lib/appearance.ts) |
-| 116 | ✓ | [`skills/app-store-screenshots/template/src/lib/asset-files.ts`](skills/app-store-screenshots/template/src/lib/asset-files.ts) |
-| 117 | ✓ | [`skills/app-store-screenshots/template/src/lib/clean-hex-color.ts`](skills/app-store-screenshots/template/src/lib/clean-hex-color.ts) |
-| 118 | ✓ | [`skills/app-store-screenshots/template/src/lib/constants.ts`](skills/app-store-screenshots/template/src/lib/constants.ts) |
-| 119 | ✓ | [`skills/app-store-screenshots/template/src/lib/contrast.ts`](skills/app-store-screenshots/template/src/lib/contrast.ts) |
-| 120 | ✓ | [`skills/app-store-screenshots/template/src/lib/copy-ideas.ts`](skills/app-store-screenshots/template/src/lib/copy-ideas.ts) |
-| 121 | ✓ | [`skills/app-store-screenshots/template/src/lib/deck.ts`](skills/app-store-screenshots/template/src/lib/deck.ts) |
-| 122 | ✓ | [`skills/app-store-screenshots/template/src/lib/defaults.ts`](skills/app-store-screenshots/template/src/lib/defaults.ts) |
-| 123 | ✓ | [`skills/app-store-screenshots/template/src/lib/devices.ts`](skills/app-store-screenshots/template/src/lib/devices.ts) |
-| 124 | ✓ | [`skills/app-store-screenshots/template/src/lib/element-edits.ts`](skills/app-store-screenshots/template/src/lib/element-edits.ts) |
-| 125 | ✓ | [`skills/app-store-screenshots/template/src/lib/elements.ts`](skills/app-store-screenshots/template/src/lib/elements.ts) |
-| 126 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-assets.ts`](skills/app-store-screenshots/template/src/lib/export-assets.ts) |
-| 127 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-plan.ts`](skills/app-store-screenshots/template/src/lib/export-plan.ts) |
-| 128 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-render.ts`](skills/app-store-screenshots/template/src/lib/export-render.ts) |
-| 129 | ✓ | [`skills/app-store-screenshots/template/src/lib/frame-assets.ts`](skills/app-store-screenshots/template/src/lib/frame-assets.ts) |
-| 130 | ✓ | [`skills/app-store-screenshots/template/src/lib/image-cache.ts`](skills/app-store-screenshots/template/src/lib/image-cache.ts) |
-| 131 | ✓ | [`skills/app-store-screenshots/template/src/lib/layouts.ts`](skills/app-store-screenshots/template/src/lib/layouts.ts) |
-| 132 | ✓ | [`skills/app-store-screenshots/template/src/lib/locale.ts`](skills/app-store-screenshots/template/src/lib/locale.ts) |
-| 133 | ✓ | [`skills/app-store-screenshots/template/src/lib/measure-frame.ts`](skills/app-store-screenshots/template/src/lib/measure-frame.ts) |
-| 134 | ✓ | [`skills/app-store-screenshots/template/src/lib/placement.ts`](skills/app-store-screenshots/template/src/lib/placement.ts) |
-| 135 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-encode.ts`](skills/app-store-screenshots/template/src/lib/png-encode.ts) |
-| 136 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-rgb.ts`](skills/app-store-screenshots/template/src/lib/png-rgb.ts) |
-| 137 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-worker.ts`](skills/app-store-screenshots/template/src/lib/png-worker.ts) |
-| 138 | ✓ | [`skills/app-store-screenshots/template/src/lib/project-file.ts`](skills/app-store-screenshots/template/src/lib/project-file.ts) |
-| 139 | ✓ | [`skills/app-store-screenshots/template/src/lib/project-schema.ts`](skills/app-store-screenshots/template/src/lib/project-schema.ts) |
-| 140 | ✓ | [`skills/app-store-screenshots/template/src/lib/request-body.ts`](skills/app-store-screenshots/template/src/lib/request-body.ts) |
-| 141 | ✓ | [`skills/app-store-screenshots/template/src/lib/request-guard.ts`](skills/app-store-screenshots/template/src/lib/request-guard.ts) |
-| 142 | ✓ | [`skills/app-store-screenshots/template/src/lib/scene.ts`](skills/app-store-screenshots/template/src/lib/scene.ts) |
-| 143 | ✓ | [`skills/app-store-screenshots/template/src/lib/sheet.ts`](skills/app-store-screenshots/template/src/lib/sheet.ts) |
-| 144 | ✓ | [`skills/app-store-screenshots/template/src/lib/storage.ts`](skills/app-store-screenshots/template/src/lib/storage.ts) |
-| 145 | ✓ | [`skills/app-store-screenshots/template/src/lib/style-lab.ts`](skills/app-store-screenshots/template/src/lib/style-lab.ts) |
-| 146 | ✓ | [`skills/app-store-screenshots/template/src/lib/translations.ts`](skills/app-store-screenshots/template/src/lib/translations.ts) |
-| 147 | ✓ | [`skills/app-store-screenshots/template/src/lib/types.ts`](skills/app-store-screenshots/template/src/lib/types.ts) |
-| 148 | ✓ | [`skills/app-store-screenshots/template/src/lib/typography.ts`](skills/app-store-screenshots/template/src/lib/typography.ts) |
-| 149 | ✓ | [`skills/app-store-screenshots/template/src/lib/uploaded-assets.ts`](skills/app-store-screenshots/template/src/lib/uploaded-assets.ts) |
-| 150 | ✓ | [`skills/app-store-screenshots/template/src/lib/use-appearance.ts`](skills/app-store-screenshots/template/src/lib/use-appearance.ts) |
-| 151 | ✓ | [`skills/app-store-screenshots/template/src/lib/use-media-query.ts`](skills/app-store-screenshots/template/src/lib/use-media-query.ts) |
-| 152 | ✓ | [`skills/app-store-screenshots/template/src/lib/utils.ts`](skills/app-store-screenshots/template/src/lib/utils.ts) |
-| 153 | ✓ | [`skills/app-store-screenshots/template/tests/editor.e2e.ts`](skills/app-store-screenshots/template/tests/editor.e2e.ts) |
-| 154 | ✓ | [`skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs) |
-| 155 | ✓ | [`skills/app-store-screenshots/template/tests/harness/bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/bug-bash.cjs) |
-| 156 | ✓ | [`skills/app-store-screenshots/template/tests/harness/cross-browser.cjs`](skills/app-store-screenshots/template/tests/harness/cross-browser.cjs) |
-| 157 | ✓ | [`skills/app-store-screenshots/template/tests/harness/migration-fixture.cjs`](skills/app-store-screenshots/template/tests/harness/migration-fixture.cjs) |
-| 158 | ✓ | [`skills/app-store-screenshots/template/tests/harness/run.cjs`](skills/app-store-screenshots/template/tests/harness/run.cjs) |
-| 159 | ✓ | [`skills/app-store-screenshots/template/tests/harness/ui-bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/ui-bug-bash.cjs) |
-| 160 | ✓ | [`skills/app-store-screenshots/template/tests/harness/with-server.cjs`](skills/app-store-screenshots/template/tests/harness/with-server.cjs) |
-| 161 | ✓ | [`skills/app-store-screenshots/template/tests/regression.e2e.ts`](skills/app-store-screenshots/template/tests/regression.e2e.ts) |
-| 162 | ✓ | [`skills/app-store-screenshots/template/tests/scene-style-lab.e2e.ts`](skills/app-store-screenshots/template/tests/scene-style-lab.e2e.ts) |
-| 163 | ✓ | [`skills/app-store-screenshots/template/tests/targets.e2e.ts`](skills/app-store-screenshots/template/tests/targets.e2e.ts) |
-| 164 | ✓ | [`skills/app-store-screenshots/template/tests/unit/appearance.test.ts`](skills/app-store-screenshots/template/tests/unit/appearance.test.ts) |
-| 165 | ✓ | [`skills/app-store-screenshots/template/tests/unit/deck.test.ts`](skills/app-store-screenshots/template/tests/unit/deck.test.ts) |
-| 166 | ✓ | [`skills/app-store-screenshots/template/tests/unit/devices.test.ts`](skills/app-store-screenshots/template/tests/unit/devices.test.ts) |
-| 167 | ✓ | [`skills/app-store-screenshots/template/tests/unit/element-edits.test.ts`](skills/app-store-screenshots/template/tests/unit/element-edits.test.ts) |
-| 168 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-assets.test.ts`](skills/app-store-screenshots/template/tests/unit/export-assets.test.ts) |
-| 169 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-plan.test.ts`](skills/app-store-screenshots/template/tests/unit/export-plan.test.ts) |
-| 170 | ✓ | [`skills/app-store-screenshots/template/tests/unit/locale.test.ts`](skills/app-store-screenshots/template/tests/unit/locale.test.ts) |
-| 171 | ✓ | [`skills/app-store-screenshots/template/tests/unit/placement.test.ts`](skills/app-store-screenshots/template/tests/unit/placement.test.ts) |
-| 172 | ✓ | [`skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts`](skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts) |
-| 173 | ✓ | [`skills/app-store-screenshots/template/tests/unit/project-schema.test.ts`](skills/app-store-screenshots/template/tests/unit/project-schema.test.ts) |
-| 174 | ✓ | [`skills/app-store-screenshots/template/tests/unit/sheet.test.ts`](skills/app-store-screenshots/template/tests/unit/sheet.test.ts) |
-| 175 | ✓ | [`skills/app-store-screenshots/template/tests/unit/translations.test.ts`](skills/app-store-screenshots/template/tests/unit/translations.test.ts) |
-| 176 | ✓ | [`skills/app-store-screenshots/template/tests/unit/utils.test.ts`](skills/app-store-screenshots/template/tests/unit/utils.test.ts) |
-| 177 | ✓ | [`skills/app-store-screenshots/template/tsconfig.json`](skills/app-store-screenshots/template/tsconfig.json) |
-| 178 | ✓ | [`skills/app-store-screenshots/template/vitest.config.mts`](skills/app-store-screenshots/template/vitest.config.mts) |
+| 101 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/use-canvas-pan.ts`](skills/app-store-screenshots/template/src/components/editor/use-canvas-pan.ts) |
+| 102 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx`](skills/app-store-screenshots/template/src/components/editor/use-deck-export.tsx) |
+| 103 | ✓ | [`skills/app-store-screenshots/template/src/components/editor/zoomed.tsx`](skills/app-store-screenshots/template/src/components/editor/zoomed.tsx) |
+| 104 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/bottom-sheet.tsx`](skills/app-store-screenshots/template/src/components/ui/bottom-sheet.tsx) |
+| 105 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/button.tsx`](skills/app-store-screenshots/template/src/components/ui/button.tsx) |
+| 106 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/card.tsx`](skills/app-store-screenshots/template/src/components/ui/card.tsx) |
+| 107 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/dialog.tsx`](skills/app-store-screenshots/template/src/components/ui/dialog.tsx) |
+| 108 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/dropdown-menu.tsx`](skills/app-store-screenshots/template/src/components/ui/dropdown-menu.tsx) |
+| 109 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/input.tsx`](skills/app-store-screenshots/template/src/components/ui/input.tsx) |
+| 110 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/label.tsx`](skills/app-store-screenshots/template/src/components/ui/label.tsx) |
+| 111 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/popover.tsx`](skills/app-store-screenshots/template/src/components/ui/popover.tsx) |
+| 112 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/select.tsx`](skills/app-store-screenshots/template/src/components/ui/select.tsx) |
+| 113 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/tabs.tsx`](skills/app-store-screenshots/template/src/components/ui/tabs.tsx) |
+| 114 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/textarea.tsx`](skills/app-store-screenshots/template/src/components/ui/textarea.tsx) |
+| 115 | ✓ | [`skills/app-store-screenshots/template/src/components/ui/tooltip.tsx`](skills/app-store-screenshots/template/src/components/ui/tooltip.tsx) |
+| 116 | ✓ | [`skills/app-store-screenshots/template/src/lib/appearance.ts`](skills/app-store-screenshots/template/src/lib/appearance.ts) |
+| 117 | ✓ | [`skills/app-store-screenshots/template/src/lib/asset-files.ts`](skills/app-store-screenshots/template/src/lib/asset-files.ts) |
+| 118 | ✓ | [`skills/app-store-screenshots/template/src/lib/clean-hex-color.ts`](skills/app-store-screenshots/template/src/lib/clean-hex-color.ts) |
+| 119 | ✓ | [`skills/app-store-screenshots/template/src/lib/constants.ts`](skills/app-store-screenshots/template/src/lib/constants.ts) |
+| 120 | ✓ | [`skills/app-store-screenshots/template/src/lib/contrast.ts`](skills/app-store-screenshots/template/src/lib/contrast.ts) |
+| 121 | ✓ | [`skills/app-store-screenshots/template/src/lib/copy-ideas.ts`](skills/app-store-screenshots/template/src/lib/copy-ideas.ts) |
+| 122 | ✓ | [`skills/app-store-screenshots/template/src/lib/deck.ts`](skills/app-store-screenshots/template/src/lib/deck.ts) |
+| 123 | ✓ | [`skills/app-store-screenshots/template/src/lib/defaults.ts`](skills/app-store-screenshots/template/src/lib/defaults.ts) |
+| 124 | ✓ | [`skills/app-store-screenshots/template/src/lib/devices.ts`](skills/app-store-screenshots/template/src/lib/devices.ts) |
+| 125 | ✓ | [`skills/app-store-screenshots/template/src/lib/element-edits.ts`](skills/app-store-screenshots/template/src/lib/element-edits.ts) |
+| 126 | ✓ | [`skills/app-store-screenshots/template/src/lib/elements.ts`](skills/app-store-screenshots/template/src/lib/elements.ts) |
+| 127 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-assets.ts`](skills/app-store-screenshots/template/src/lib/export-assets.ts) |
+| 128 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-plan.ts`](skills/app-store-screenshots/template/src/lib/export-plan.ts) |
+| 129 | ✓ | [`skills/app-store-screenshots/template/src/lib/export-render.ts`](skills/app-store-screenshots/template/src/lib/export-render.ts) |
+| 130 | ✓ | [`skills/app-store-screenshots/template/src/lib/frame-assets.ts`](skills/app-store-screenshots/template/src/lib/frame-assets.ts) |
+| 131 | ✓ | [`skills/app-store-screenshots/template/src/lib/image-cache.ts`](skills/app-store-screenshots/template/src/lib/image-cache.ts) |
+| 132 | ✓ | [`skills/app-store-screenshots/template/src/lib/layouts.ts`](skills/app-store-screenshots/template/src/lib/layouts.ts) |
+| 133 | ✓ | [`skills/app-store-screenshots/template/src/lib/locale.ts`](skills/app-store-screenshots/template/src/lib/locale.ts) |
+| 134 | ✓ | [`skills/app-store-screenshots/template/src/lib/measure-frame.ts`](skills/app-store-screenshots/template/src/lib/measure-frame.ts) |
+| 135 | ✓ | [`skills/app-store-screenshots/template/src/lib/placement.ts`](skills/app-store-screenshots/template/src/lib/placement.ts) |
+| 136 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-encode.ts`](skills/app-store-screenshots/template/src/lib/png-encode.ts) |
+| 137 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-rgb.ts`](skills/app-store-screenshots/template/src/lib/png-rgb.ts) |
+| 138 | ✓ | [`skills/app-store-screenshots/template/src/lib/png-worker.ts`](skills/app-store-screenshots/template/src/lib/png-worker.ts) |
+| 139 | ✓ | [`skills/app-store-screenshots/template/src/lib/project-file.ts`](skills/app-store-screenshots/template/src/lib/project-file.ts) |
+| 140 | ✓ | [`skills/app-store-screenshots/template/src/lib/project-schema.ts`](skills/app-store-screenshots/template/src/lib/project-schema.ts) |
+| 141 | ✓ | [`skills/app-store-screenshots/template/src/lib/request-body.ts`](skills/app-store-screenshots/template/src/lib/request-body.ts) |
+| 142 | ✓ | [`skills/app-store-screenshots/template/src/lib/request-guard.ts`](skills/app-store-screenshots/template/src/lib/request-guard.ts) |
+| 143 | ✓ | [`skills/app-store-screenshots/template/src/lib/scene.ts`](skills/app-store-screenshots/template/src/lib/scene.ts) |
+| 144 | ✓ | [`skills/app-store-screenshots/template/src/lib/sheet.ts`](skills/app-store-screenshots/template/src/lib/sheet.ts) |
+| 145 | ✓ | [`skills/app-store-screenshots/template/src/lib/storage.ts`](skills/app-store-screenshots/template/src/lib/storage.ts) |
+| 146 | ✓ | [`skills/app-store-screenshots/template/src/lib/style-lab.ts`](skills/app-store-screenshots/template/src/lib/style-lab.ts) |
+| 147 | ✓ | [`skills/app-store-screenshots/template/src/lib/translations.ts`](skills/app-store-screenshots/template/src/lib/translations.ts) |
+| 148 | ✓ | [`skills/app-store-screenshots/template/src/lib/types.ts`](skills/app-store-screenshots/template/src/lib/types.ts) |
+| 149 | ✓ | [`skills/app-store-screenshots/template/src/lib/typography.ts`](skills/app-store-screenshots/template/src/lib/typography.ts) |
+| 150 | ✓ | [`skills/app-store-screenshots/template/src/lib/uploaded-assets.ts`](skills/app-store-screenshots/template/src/lib/uploaded-assets.ts) |
+| 151 | ✓ | [`skills/app-store-screenshots/template/src/lib/use-appearance.ts`](skills/app-store-screenshots/template/src/lib/use-appearance.ts) |
+| 152 | ✓ | [`skills/app-store-screenshots/template/src/lib/use-media-query.ts`](skills/app-store-screenshots/template/src/lib/use-media-query.ts) |
+| 153 | ✓ | [`skills/app-store-screenshots/template/src/lib/utils.ts`](skills/app-store-screenshots/template/src/lib/utils.ts) |
+| 154 | ✓ | [`skills/app-store-screenshots/template/tests/editor.e2e.ts`](skills/app-store-screenshots/template/tests/editor.e2e.ts) |
+| 155 | ✓ | [`skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/api-bug-bash.cjs) |
+| 156 | ✓ | [`skills/app-store-screenshots/template/tests/harness/bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/bug-bash.cjs) |
+| 157 | ✓ | [`skills/app-store-screenshots/template/tests/harness/cross-browser.cjs`](skills/app-store-screenshots/template/tests/harness/cross-browser.cjs) |
+| 158 | ✓ | [`skills/app-store-screenshots/template/tests/harness/migration-fixture.cjs`](skills/app-store-screenshots/template/tests/harness/migration-fixture.cjs) |
+| 159 | ✓ | [`skills/app-store-screenshots/template/tests/harness/run.cjs`](skills/app-store-screenshots/template/tests/harness/run.cjs) |
+| 160 | ✓ | [`skills/app-store-screenshots/template/tests/harness/ui-bug-bash.cjs`](skills/app-store-screenshots/template/tests/harness/ui-bug-bash.cjs) |
+| 161 | ✓ | [`skills/app-store-screenshots/template/tests/harness/with-server.cjs`](skills/app-store-screenshots/template/tests/harness/with-server.cjs) |
+| 162 | ✓ | [`skills/app-store-screenshots/template/tests/regression.e2e.ts`](skills/app-store-screenshots/template/tests/regression.e2e.ts) |
+| 163 | ✓ | [`skills/app-store-screenshots/template/tests/scene-style-lab.e2e.ts`](skills/app-store-screenshots/template/tests/scene-style-lab.e2e.ts) |
+| 164 | ✓ | [`skills/app-store-screenshots/template/tests/targets.e2e.ts`](skills/app-store-screenshots/template/tests/targets.e2e.ts) |
+| 165 | ✓ | [`skills/app-store-screenshots/template/tests/unit/appearance.test.ts`](skills/app-store-screenshots/template/tests/unit/appearance.test.ts) |
+| 166 | ✓ | [`skills/app-store-screenshots/template/tests/unit/deck.test.ts`](skills/app-store-screenshots/template/tests/unit/deck.test.ts) |
+| 167 | ✓ | [`skills/app-store-screenshots/template/tests/unit/devices.test.ts`](skills/app-store-screenshots/template/tests/unit/devices.test.ts) |
+| 168 | ✓ | [`skills/app-store-screenshots/template/tests/unit/element-edits.test.ts`](skills/app-store-screenshots/template/tests/unit/element-edits.test.ts) |
+| 169 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-assets.test.ts`](skills/app-store-screenshots/template/tests/unit/export-assets.test.ts) |
+| 170 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-plan.test.ts`](skills/app-store-screenshots/template/tests/unit/export-plan.test.ts) |
+| 171 | ✓ | [`skills/app-store-screenshots/template/tests/unit/locale.test.ts`](skills/app-store-screenshots/template/tests/unit/locale.test.ts) |
+| 172 | ✓ | [`skills/app-store-screenshots/template/tests/unit/placement.test.ts`](skills/app-store-screenshots/template/tests/unit/placement.test.ts) |
+| 173 | ✓ | [`skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts`](skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts) |
+| 174 | ✓ | [`skills/app-store-screenshots/template/tests/unit/project-schema.test.ts`](skills/app-store-screenshots/template/tests/unit/project-schema.test.ts) |
+| 175 | ✓ | [`skills/app-store-screenshots/template/tests/unit/sheet.test.ts`](skills/app-store-screenshots/template/tests/unit/sheet.test.ts) |
+| 176 | ✓ | [`skills/app-store-screenshots/template/tests/unit/translations.test.ts`](skills/app-store-screenshots/template/tests/unit/translations.test.ts) |
+| 177 | ✓ | [`skills/app-store-screenshots/template/tests/unit/utils.test.ts`](skills/app-store-screenshots/template/tests/unit/utils.test.ts) |
+| 178 | ✓ | [`skills/app-store-screenshots/template/tsconfig.json`](skills/app-store-screenshots/template/tsconfig.json) |
+| 179 | ✓ | [`skills/app-store-screenshots/template/vitest.config.mts`](skills/app-store-screenshots/template/vitest.config.mts) |
 
 ---
 

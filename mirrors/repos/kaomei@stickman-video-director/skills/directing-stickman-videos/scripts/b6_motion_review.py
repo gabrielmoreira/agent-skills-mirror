@@ -12,7 +12,7 @@ import importlib.util
 import math
 import subprocess
 
-TRUSTED_CAPTION_RUNTIME_SHA256 = '5fc03a3f38dce9f55609f2059077125ecc30b7f5fa1d31580f9e007fcf23200b'
+TRUSTED_CAPTION_RUNTIME_SHA256 = 'b487cc100cba540deeba3862bb5b41362f6bc467d1398c2bf093c00fbe3ab2e4'
 
 CHECKS = (
     'space_depth', 'camera_purpose', 'body_action', 'expression_gaze',
@@ -249,6 +249,10 @@ def caption_binding(context, report, preview):
     start, end = math.ceil(preview['start'] * 30), math.ceil(preview['end'] * 30)
     expected = [cue for cue in context.cues
                 if max(start, math.ceil(cue['start'] * 30)) < min(end, math.ceil(cue['end'] * 30))]
+    if any(not cue['text'].isascii() for cue in expected):
+        check=captions.CaptionRenderer(context.base,context.ratio,context.plan['width'],context.plan['height'],profile)
+        for cue in expected:check.face(cue['text'])
+        require(contract.get('language_faces',{})==check.fallbacks,'B6 language font changed since rendering')
     observed = contract.get('observed_cues', [])
     require([{k: v for k, v in row.items() if k != 'raster_bounds'} for row in observed] == expected,
             'Actual rendered caption cue inventory differs from the reviewed timeline')

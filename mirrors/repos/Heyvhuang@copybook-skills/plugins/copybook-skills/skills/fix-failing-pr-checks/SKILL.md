@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: fix-failing-pr-checks
 description: >-
   Use when a pull request has failing or pending checks and you need to get them passing. Finds the failure, fixes its cause, and checks the full set again after each push. Not for choosing which tests to run locally (run-affected-tests).

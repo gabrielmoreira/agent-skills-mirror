@@ -282,6 +282,7 @@ mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refuse
 | `devin` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 | `doubao` | L1 | cli | inbox (`wakesIdle: false`) | — | — | `MCP_VM_CONVERSATION_ID` |
 | `dsh` | L3 | harness-api | live, inbox | — | — | — |
+| `gemini` | L1 | mcp | inbox (`wakesIdle: false`) | — | — | — (one session, `app`) |
 | `grok` | L2 | mcp | inbox (`wakesIdle: false`) | `grok` | — | `GROK_SESSION_ID` |
 | `hermes` | L3 | harness-api | live, inbox | — | — | `HERMES_SESSION_KEY` |
 | `kimi` | L2 | mcp | inbox (`wakesIdle: false`) | `kimi` | — | `KIMI_CODE_SESSION_ID` |
@@ -293,8 +294,8 @@ mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refuse
 | `workbuddy` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 
-Every shipped profile but `chatgpt`, `dsh`, `kimi` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp`, `opencode` and
-`hermes` says `"policy": { "artifacts": "workspace" }`.
+Every shipped profile but `chatgpt`, `dsh`, `kimi` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp`, `opencode`,
+`hermes` and `gemini` says `"policy": { "artifacts": "workspace" }`.
 
 `doubao` (Doubao Work, whose personal plugins carry only skills) has `entry: "cli"`: its agent runs the skill's
 launcher, `node "<skill>/scripts/open-artifacts.mjs" …`, which runs the runtime with `OPEN_ARTIFACTS_HARNESS=doubao`.
@@ -310,6 +311,16 @@ open in Kimi Work's built-in browser. Its `sessionEnv`, `KIMI_CODE_SESSION_ID`, 
 commands. Kimi Work gives MCP servers no session variable, so the session reaches the daemon through the hooks
 (`session_id`, with the chat's folder as `cwd`), and the daemon uses a recent session only when
 just one matches ([the Kimi Work plugin](../../plugins/kimi/README.md#send-to-agent)).
+
+`gemini` (the Gemini app for macOS, added as a local MCP server: `open-artifacts mcp --harness gemini`; see
+[the Gemini guide](../../plugins/gemini/README.md)) has no `sessionEnv`, hooks or file tools. The app starts the server
+in the temporary folder, which the bridge takes for no workspace, so the profile sets no `policy.artifacts`: new
+artifacts go to the Open Artifacts folder. A bridge of an `L1` profile with no `sessionEnv` and no `hookDialect` that
+has no workspace and no session of its own (and no `--no-workspace` or `--session-env`) sends the session `app`. All
+of Gemini's chats are then one session, `gemini:app`: what one chat made is `mine` in the others, and comments sent from
+a page wait for that session. Nothing can start a Gemini turn, so its `rules` have the agent write files with
+`Artifact {action: "publish", url, files}`, end every reply that gives a `view_url` by asking the person to come back
+and say "check the comments", and start no `ArtifactComments wait`.
 
 `minimax` (MiniMax Code) has no `sessionEnv` or `markers`: MiniMax Code gives neither its MCP server nor its agent's
 shell commands a session variable. It starts the plugin's MCP server once for all its sessions, in the home folder, so

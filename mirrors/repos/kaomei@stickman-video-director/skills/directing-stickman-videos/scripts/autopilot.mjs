@@ -8,6 +8,7 @@ import {B4_HOOK, B4_PORTRAIT} from './b4-opening.mjs';
 import {installedWorkflow, workflowHint, checkB4InstalledSamples} from './b-style-workflow.mjs';
 import {canonicalJson} from './canonical-json.mjs';
 
+import {writeRuntime} from './b-simulation.mjs';
 const [command, ...args] = process.argv.slice(2);
 const option = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
 async function main() {
@@ -22,13 +23,15 @@ async function main() {
       script:option('--script'),cues:option('--cues'),words:option('--words'),output:option('--output')}),null,2));
     return;
   }
-  if (args[0] && ['approve','render','deliver','preview','validate','proposal','keyposes','test-review'].includes(command)) {
+  if (args[0] && ['review-preview','approve','render','deliver','preview','validate','proposal','keyposes','test-review'].includes(command)) {
     const {testRoot,testState}=await import('./b-simulation.mjs');
     const dir=testRoot(args[0]);
+    if(command==='review-preview' && !dir) throw Error('review-preview requires an existing B1–B4 simulation');
     if(dir) {
       if (['approve','render','deliver'].includes(command)) throw Error('Simulation supports local previews only. No real approval, full render or delivery');
       const file=path.join(dir,'project.json');
       const p=fs.existsSync(file)?json(file):null;
+      if(command==='review-preview' && !['B1','B2','B3','B4'].includes(p?.style))throw Error('Use native checks for this mode');
       testState(dir,p && ['B1','B2','B3','B4','B8'].includes(p.style)?p:null);
     }
   }
@@ -40,7 +43,7 @@ async function main() {
     if (fs.existsSync(candidate)) { const file=fs.statSync(candidate).isDirectory()?path.join(candidate,'project.json'):candidate; if(fs.existsSync(file)) b8Project=json(file).style==='B8'; }
   }
   if ((option('--style')==='B8' && b8Commands.includes(command)) || b8Project) {
-    const {runB8}=await import('./b8-workflow.mjs');process.exitCode=runB8(command,args);return;
+    const {runB8}=await import('./b8-workflow.mjs');process.exitCode=runB8(command,args);if(command==='init'&&!process.exitCode)writeRuntime(args[0]);return;
   }
   if (command === 'verify-delivery') {
     const {verifyDelivery}=await import('./b-delivery-check.mjs');
@@ -55,7 +58,9 @@ async function main() {
     const cast=args.flatMap((v,i)=>v==='--character'?[args[i+1]]:[]);
     const opts={project:option('--project'),brief:option('--brief'),receipt:option('--receipt'),
       image:option('--image'),prepared:args.includes('--prepared')?option('--prepared'):undefined,tool:option('--tool'),resultId:option('--result-id'),
-      style:option('--style'),asset:option('--asset'),cast};
+      model:option('--model'),externalUse:option('--external-use'),style:option('--style'),asset:option('--asset'),cast};
+    for(const [flag,value] of [['--model',opts.model],['--external-use',opts.externalUse]])
+      if(args.includes(flag)&&(command!=='record-art'||!value||value.startsWith('--')))throw Error('Use record-art '+flag+' VALUE');
     if(command==='verify-art')opts.forLayer=args.includes('--for-layer');
     if(args.includes('--prepared') && (!opts.prepared || opts.prepared.startsWith('--') || command!=='record-art'))throw Error('Use record-art --prepared READY.png');
     for (const k of ['project','receipt','image','style','asset',...(command==='record-art'?['brief','tool','resultId']:[])])
@@ -65,7 +70,7 @@ async function main() {
     const {artBrief}=await import('./b-art-direction.mjs');
     const prompt=option('--prompt-file') ? fs.readFileSync(option('--prompt-file'),'utf8') : option('--prompt');
     const references=args.flatMap((flag,i)=>flag==='--reference'?[args[i+1]]:[]);
-    console.log(JSON.stringify(artBrief({style:option('--style'),asset:option('--asset'),prompt,references,suggest:true}),null,2));
+    console.log(JSON.stringify(artBrief({style:option('--style'),asset:option('--asset'),prompt,references,suggest:true,maxRefs:option('--max-refs')}),null,2));
   } else if (command === 'style-check') {
     const {styleCheck} = await import('./b-style-check.mjs');
     for (const flag of ['--style', '--ratio', '--media', '--output', '--beats']) {
@@ -85,7 +90,13 @@ async function main() {
       try { checks.b4_approved_effect_samples = checkB4InstalledSamples(); } catch { checks.b4_approved_effect_samples = false; }
     }
     if (option('--style') === 'B6') {
-      const r = spawnSync(option('--python', process.env.B6_PYTHON || 'python3'), ['-c', 'import sys,numpy,PIL,cv2; assert sys.version_info >= (3,9); print("ok")'], {encoding: 'utf8'});
+      const r = spawnSync(option('--python', process.env.B6_PYTHON || 'python3'), ['-c', `import sys,numpy,PIL,cv2
+assert sys.version_info >= (3,9)
+sys.path.insert(0,sys.argv[1])
+from b6_production import authored_process_scope
+with authored_process_scope("production")():
+ import b6_b8_youtube_stage_engine
+print("ok")`,path.join(ROOT,'scripts')], {encoding: 'utf8'});
       checks.b6_python_paint_dependencies = r.status === 0;
       const {checkPublicCaptionFont} = await import('./b6-fonts.mjs');
       try { checks.b6_public_caption_font = checkPublicCaptionFont(ROOT).ok; } catch { checks.b6_public_caption_font = false; }
@@ -98,26 +109,26 @@ async function main() {
   else if (command === 'init') {
     if (!args[0]) throw new Error('Project directory required');
     const style = option('--style', 'B1');
-    if (style === 'B6') { const {initB6} = await import('./b6-dynamic-meme.mjs'); const result = initB6(args[0], option('--ratio'), option('--example')); console.log(JSON.stringify({...result, next_workflow: workflowHint(style, option('--ratio'))})); return; }
+    if (style === 'B6') { const {initB6} = await import('./b6-dynamic-meme.mjs'); const result = initB6(args[0], option('--ratio'), option('--example')); if(!option('--example'))writeRuntime(args[0]); console.log(JSON.stringify({...result, next_workflow: workflowHint(style, option('--ratio'))})); return; }
     if (style === 'B5') {
       if (args.includes('--ratio')) throw new Error('B5 init has no ratio conversion; author native scene/config.json and scene code, then use workflow --style B5 --ratio 16:9 or 9:16');
       const {initB5} = await import('./character-explainer.mjs');
-      console.log(JSON.stringify({...initB5(args[0]), next_workflow: workflowHint(style)})); return;
+      const result=initB5(args[0]);writeRuntime(args[0]);console.log(JSON.stringify({...result, next_workflow: workflowHint(style)})); return;
     }
     if (!STYLES.includes(style)) throw new Error('Choose style B1, B2, B3, B4, B5 or B6');
     const ratio = option('--ratio', '16:9');
     if (!['16:9', '9:16'].includes(ratio)) throw new Error('B1–B4 init requires --ratio 16:9 or 9:16; use separate projects for both native formats');
     const dir = path.resolve(args[0]); if (fs.existsSync(dir)) throw new Error('Project directory already exists; will not overwrite');
     if (dir.startsWith(ROOT + path.sep)) throw new Error('Create projects outside the installed Skill');
-    fs.mkdirSync(dir, {recursive: true});
-    save(path.join(dir, 'project.json'), {version: 1, style, captionProfile: 'sample-v2', width: ratio === '9:16' ? 720 : 1280, height: ratio === '9:16' ? 1280 : 720, fps: 30, voice: {path: 'narration.wav', lead: 0, tail: 0, ...(style === 'B4' ? BRIAN : {})}, captions: [], shots: [], sfx: [], ...(['B1', 'B2', 'B3'].includes(style) ? {reference_review: {author_id: '', capability: {mode: 'sample_target', environment: '', limitations: []}}} : {}), ...(style === 'B3' ? {television: {enabled: true, intensity: 0.37}} : {}), ...(style === 'B4' ? {ambience: [], dialogue: [], audio_cuts: [], picture_motion: {author_id: '', shots: []}, opening: {version: 1, preset: ratio === '9:16' ? B4_PORTRAIT.id : B4_HOOK.id, shadow: '', setup: '', payoff: '', picture: {before: '', after: '', meaning: '', region: {}}}} : {})});
+    fs.mkdirSync(dir, {recursive: true}); writeRuntime(dir);
+    save(path.join(dir, 'project.json'), {version: 1, style, captionProfile: 'sample-v2', languageFallback: true, width: ratio === '9:16' ? 720 : 1280, height: ratio === '9:16' ? 1280 : 720, fps: 30, voice: {path: 'narration.wav', lead: 0, tail: 0, ...(style === 'B4' ? BRIAN : {})}, captions: [], shots: [], sfx: [], ...(['B1', 'B2', 'B3'].includes(style) ? {reference_review: {author_id: '', capability: {mode: 'sample_target', environment: '', limitations: []}}} : {}), ...(style === 'B3' ? {television: {enabled: true, intensity: 0.37}} : {}), ...(style === 'B4' ? {ambience: [], dialogue: [], audio_cuts: [], picture_motion: {author_id: '', shots: []}, opening: {version: 1, preset: ratio === '9:16' ? B4_PORTRAIT.id : B4_HOOK.id, shadow: '', setup: '', payoff: '', picture: {before: '', after: '', meaning: '', region: {}}}} : {})});
     console.log(JSON.stringify({project: path.join(dir, 'project.json'), word_cue_guide:['B1','B2'].includes(style)?path.join(ROOT,'references/b-style-check.md'):undefined, stage: 'scaffold; add approved narration, aligned captions and authored native scenes before rendering', next_workflow: workflowHint(style, ratio)}));
   } else if (command === 'captions') {
     if (!args[0] || !args[1]) throw new Error('Aligned word input and output file required');
     if (fs.existsSync(args[1])) throw new Error('Caption output exists; will not overwrite');
     save(args[1], groupWords(json(args[0]), Number(option('--lead', 0))));
     console.log(JSON.stringify({output: path.resolve(args[1])}));
-  } else if (['validate', 'preview', 'approve', 'render', 'accept-text', 'accept-picture', 'accept-visual', 'review-pack', 'check-review', 'draft', 'preflight', 'plan-iteration'].includes(command)) {
+  } else if (['validate', 'preview', 'review-preview', 'approve', 'render', 'accept-text', 'accept-picture', 'accept-visual', 'review-pack', 'check-review', 'draft', 'preflight', 'plan-iteration'].includes(command)) {
     const possibleProject = args[0] && path.resolve(args[0]);
     const possibleB6 = possibleProject && (fs.statSync(possibleProject).isDirectory() ? path.join(possibleProject, 'project.json') : possibleProject);
     if (possibleB6 && json(possibleB6).style === 'B6') { const {runB6} = await import('./b6-dynamic-meme.mjs'); console.log(JSON.stringify(await runB6(command, args), null, 2)); return; }
@@ -128,7 +139,7 @@ async function main() {
     const seconds = scoped ? Number(option('--seconds', 20)) : undefined;
     if (scoped && (!Number.isFinite(seconds) || seconds <= 0 || seconds > 60)) throw new Error('Preview length must be greater than 0 and at most 60 seconds');
     let p;
-    if (command !== 'approve') p = loadProject(args[0], scoped ? {seconds} : {});
+    if (!['approve','review-preview'].includes(command)) p = loadProject(args[0], scoped ? {seconds} : {});
     if (command === 'validate') {
       const {painter} = await import('./autopilot-render.mjs'); const draw = await painter(p, {boundedAssets: true});
       for (const cue of p.captions) {
@@ -177,7 +188,7 @@ async function main() {
       console.log(JSON.stringify({picture_acceptance: acceptedPath, ...acceptance})); return;
     }
     let report, reviewed, textAcceptance, textReviewFile, pictureAcceptance, pictureReviewFile, referenceAcceptance, visualReviewFile;
-    if (command === 'approve' || command === 'render') {
+    if (['review-preview','approve','render'].includes(command)) {
       if (command === 'render' && (!fs.existsSync(approvalPath) || !fs.existsSync(reportPath))) throw new Error('Full production requires user-approved preview');
       if (!fs.existsSync(reportPath)) throw new Error('Render and review a preview first');
       report = json(reportPath);
@@ -187,7 +198,7 @@ async function main() {
       outputDir(reviewed);
       if (report.fingerprint !== reviewed.fingerprint || report.output !== path.join(out, 'preview.mp4') || !fs.existsSync(report.output) || hashFile(report.output) !== report.output_sha256) throw new Error(error);
       if (['B1', 'B2', 'B3'].includes(reviewed.style)) {
-        visualReviewFile = command === 'approve' ? option('--visual-review') : json(approvalPath).visual_review_file;
+        visualReviewFile = command !== 'render' ? option('--visual-review') : json(approvalPath).visual_review_file;
         if (!visualReviewFile) throw new Error('B1/B2/B3 preview requires independent sample-effect review: approve --visual-review REVIEW_JSON');
         visualReviewFile = fs.realpathSync(path.resolve(visualReviewFile));
         if (command === 'render') {
@@ -207,17 +218,36 @@ async function main() {
         const {painter} = await import('./autopilot-render.mjs');
         // Recheck the actual MP4; an edited report must not waive the gate.
         await (await import('./b4-opening-visual-check.mjs')).checkB4OpeningFile(reviewed, report.output, {draw: await painter(reviewed, {boundedAssets: true}), picture: await painter(reviewed, {pictureOnly: true, boundedAssets: true})});
-        textReviewFile = command === 'approve' ? option('--text-review') : json(approvalPath).text_review_file;
+        textReviewFile = command !== 'render' ? option('--text-review') : json(approvalPath).text_review_file;
         if (!textReviewFile) throw new Error('B4 preview requires independent typography review: approve --text-review REVIEW_JSON');
         textReviewFile = fs.realpathSync(path.resolve(textReviewFile));
         if (command === 'render' && hashFile(textReviewFile) !== json(approvalPath).text_review_sha256) throw new Error('Typography review changed; review and approve current preview again');
         textAcceptance = await (await import('./b4-typography-review.mjs')).verifyB4TypographyReview(reviewed, {file: report.output, draw: await painter(reviewed, {boundedAssets: true}), evidenceDir: path.join(out, 'preview-typography'), reviewFile: textReviewFile, projectFingerprint: reviewed.fingerprint, ffmpeg: FFMPEG, ffprobe: FFPROBE});
-        pictureReviewFile = command === 'approve' ? option('--picture-review') : json(approvalPath).picture_review_file;
+        pictureReviewFile = command !== 'render' ? option('--picture-review') : json(approvalPath).picture_review_file;
         if (!pictureReviewFile) throw new Error('B4 preview requires independent picture animation review: approve --picture-review REVIEW_JSON');
         pictureReviewFile = fs.realpathSync(path.resolve(pictureReviewFile));
         if (command === 'render' && hashFile(pictureReviewFile) !== json(approvalPath).picture_review_sha256) throw new Error('Picture animation review changed; review and approve current preview again');
         pictureAcceptance = await (await import('./b4-picture-review.mjs')).verifyB4PictureReview(reviewed, {file: report.output, draw: await painter(reviewed, {boundedAssets: true}), picture: await painter(reviewed, {pictureOnly: true, boundedAssets: true}), evidenceDir: path.join(out, 'preview-picture'), reviewFile: pictureReviewFile, projectFingerprint: reviewed.fingerprint, ffmpeg: FFMPEG, ffprobe: FFPROBE});
       }
+    }
+    if(command==='review-preview'){
+      const bound=file=>({file,sha256:hashFile(file)});
+      const ratio=reviewed.height>reviewed.width?'9:16':'16:9';
+      const acceptancePath=path.join(out,'test-preview-receipt.json');
+      const indexPath=path.join(out,'test-preview-index.json');
+      const body={test_only:true,scope:'local_preview',production_authorized:false,
+        script:bound(path.join(base,'test-script.txt')),preview_fingerprint:reviewed.fingerprint,
+        preview_sha256:report.output_sha256,reference_acceptance:referenceAcceptance,
+        typography_acceptance:textAcceptance,picture_acceptance:pictureAcceptance};
+      save(acceptancePath,body);
+      const link=(kind,file)=>({kind,review:bound(file),acceptance:bound(acceptancePath),
+        acceptance_key:kind+'_acceptance',evidence:bound(path.join(out,'preview-'+kind,'evidence.json'))});
+      save(indexPath,{schema:'b-style-acceptance-index/1',verdict:'pass',test_only:true,
+        style:reviewed.style,ratio,output_sha256:report.output_sha256,
+        reports:referenceAcceptance?[link('reference',visualReviewFile)]:[link('typography',textReviewFile),link('picture',pictureReviewFile)]});
+      console.log(JSON.stringify({test_only:true,scope:'local_preview',style_specific_acceptance:{evidence:bound(indexPath)},
+        next:'Link the index to the local_preview completeness report after actual sound and picture review. No user approval.'}));
+      return;
     }
     if (command === 'approve') {
       const note = option('--note', ''); if (!note.trim()) throw new Error('A note recording genuine user approval is required');

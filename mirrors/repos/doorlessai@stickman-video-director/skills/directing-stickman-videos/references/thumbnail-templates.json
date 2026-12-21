@@ -1,0 +1,558 @@
+[
+  {
+    "id": "T01",
+    "name": "Scale clash",
+    "zh": "悬殊对决",
+    "example_style": "A1",
+    "fit": "inner conflict, an overwhelming rival or an intimidating task",
+    "slots": [
+      "small subject",
+      "overwhelming counterpart"
+    ],
+    "layout": "Stack a compact challenge in the open left third. On the right, place one small upright figure face to face with its towering counterpart on the same ground line. Keep the gap between them visible.",
+    "copy": "Set two real forces against each other. Use a short versus phrase or a direct challenge.",
+    "check": "The large shape can be a visual metaphor. Preserve the true power relationship.",
+    "hint_zh": "小主角直面巨大的对手，留出两者之间的空隙。",
+    "slots_zh": [
+      "小主角",
+      "压倒性的对手"
+    ],
+    "art": "Stark white space, crisp flat black stick silhouettes, a fine ground shadow and at most one small red accent.",
+    "lettering": "Heavy compressed black sans serif, tightly stacked, with one small red connector or key mark.",
+    "lettering_zh": "黑白超粗窄体字",
+    "example_headline": "YOU VS YOU",
+    "headline_zh": "你和另一个你",
+    "style_name": "Classic Black & White",
+    "style_zh": "经典黑白风",
+    "wordless_layout": "Face a small figure toward its towering counterpart on one ground line. Keep the silhouettes distinct and the gap clear.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [small subject] and [overwhelming counterpart]. Stack a compact challenge in the open left third. On the right, place one small upright figure face to face with its towering counterpart on the same ground line. Keep the gap between them visible. The large shape can be a visual metaphor. Preserve the true power relationship."
+  },
+  {
+    "id": "T02",
+    "name": "Side by side",
+    "zh": "同题对照",
+    "example_style": "A2",
+    "fit": "a comparison between two methods, states or outcomes",
+    "slots": [
+      "one shared task",
+      "contrasting approaches"
+    ],
+    "layout": "Reserve the top strip for a comparison. Repeat the same subject at equal scale across a single divider. Crowd one side with competing demands and focus the other on one clear outcome.",
+    "copy": "Contrast two comparable ideas with one precise sign or two parallel labels.",
+    "check": "Use comparable situations. Avoid implying a time sequence or an unproven improvement.",
+    "hint_zh": "同一件事，两种做法。人物等大，只改一个关键变量。",
+    "slots_zh": [
+      "共同任务",
+      "两种做法"
+    ],
+    "art": "Clean pop illustration with simple expressive black outlines, flat fills, airy whites, cyan highlights and one warm focal accent.",
+    "lettering": "Tall black geometric display capitals with a bright cyan operator or divider.",
+    "lettering_zh": "现代无衬线标题字",
+    "example_headline": "BUSY ≠ DONE",
+    "headline_zh": "忙碌 ≠ 完成",
+    "style_name": "Modern Pop",
+    "style_zh": "现代潮酷风",
+    "wordless_layout": "Repeat the same subject on two sides of one divider. Contrast competing demands with a single visible result.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [one shared task] and [contrasting approaches]. Reserve the top strip for a comparison. Repeat the same subject at equal scale across a single divider. Crowd one side with competing demands and focus the other on one clear outcome. Use comparable situations. Avoid implying a time sequence or an unproven improvement."
+  },
+  {
+    "id": "T03",
+    "name": "The obstacle",
+    "zh": "第一道难关",
+    "example_style": "A3",
+    "fit": "a first attempt, initiation or seemingly impossible job",
+    "slots": [
+      "novice",
+      "physical barrier"
+    ],
+    "layout": "Build a legible dead end. Place a novice looking up along the base of one dominant barrier. Let the path clearly stop there. Set the hook into the empty area behind the novice.",
+    "copy": "Name the difficult first task or milestone in a tight phrase. Withhold the solution.",
+    "check": "Use an obstacle from the story. No unrelated rival.",
+    "hint_zh": "在必经之路放一道障碍，让人想知道主角怎么过去。",
+    "slots_zh": [
+      "新手和任务",
+      "挡路的障碍"
+    ],
+    "art": "Rough ink silhouettes, ochre rock textures, ember light and deep charcoal shadows with hand-painted irregular edges.",
+    "lettering": "Dry-brushed chunky ivory forms on the darkest plane. Retain solid counters through the texture.",
+    "lettering_zh": "岩壁干刷字",
+    "example_headline": "THE FIRST JOB",
+    "headline_zh": "第一份工作",
+    "style_name": "Prehistoric Cave",
+    "style_zh": "史前洞穴风",
+    "wordless_layout": "A small novice looks up from a path that dead-ends against a single overwhelming barrier.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [novice] and [physical barrier]. Build a legible dead end. Place a novice looking up along the base of one dominant barrier. Let the path clearly stop there. Set the hook into the empty area behind the novice. Use an obstacle from the story. No unrelated rival."
+  },
+  {
+    "id": "T04",
+    "name": "Just one more",
+    "zh": "再来一次",
+    "example_style": "A4",
+    "fit": "a personal habit or an emotionally recognisable routine",
+    "slots": [
+      "specific familiar moment",
+      "revealing habit"
+    ],
+    "layout": "Frame a tired face close to the object driving the habit. Let it light the face. Give one small background clue to the moment and leave space above it for a short question.",
+    "copy": "Turn the temptation to continue into a short question. Do not invent elapsed time.",
+    "check": "Do not invent a clock time or frequency.",
+    "hint_zh": "让一件小物照亮人物，用一个具体时刻唤起共鸣。",
+    "slots_zh": [
+      "真实时刻",
+      "习惯或心情"
+    ],
+    "art": "Cozy painted night, rounded simple faces, soft blue shadows and a small warm practical light. Keep the expression intimate.",
+    "lettering": "Rounded cream hand lettering with a warm yellow emphasis word and a deep soft shadow.",
+    "lettering_zh": "柔软的手写圆体字",
+    "example_headline": "ONE MORE?",
+    "headline_zh": "再刷一个？",
+    "style_name": "Cozy Storytelling",
+    "style_zh": "治愈故事风",
+    "wordless_layout": "Frame the quiet close-up. Illuminate the face with the object driving the habit. Keep one clear clue.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [specific familiar moment] and [revealing habit]. Frame a tired face close to the object driving the habit. Let it light the face. Give one small background clue to the moment and leave space above it for a short question. Do not invent a clock time or frequency."
+  },
+  {
+    "id": "T05",
+    "name": "Unlikely pairing",
+    "zh": "反差搭档",
+    "example_style": "A5",
+    "fit": "an unexpected duty, mismatch of status or historical irony",
+    "slots": [
+      "familiar role",
+      "unexpected responsibility"
+    ],
+    "layout": "Place an expressive figure in a recognizable role on one side. Let an incongruous but real prop sweep from the hand toward the viewer. Reserve the space above the prop for a bold question.",
+    "copy": "Put a familiar role and its unexpected responsibility in one incredulous question.",
+    "check": "The humour must come from the real pairing. Avoid importing props from the example.",
+    "hint_zh": "让熟悉的角色拿着意料之外的道具，反差本身就是故事。",
+    "slots_zh": [
+      "熟悉的身份",
+      "意外的任务"
+    ],
+    "art": "Bold dark cartoon contours, cel shading, expressive white stick faces and rich period colors consistent with the actual setting.",
+    "lettering": "Bold irregular cream poster lettering with black ink outlines. Give one key word a vermilion fill and a light inner stroke.",
+    "lettering_zh": "米白手绘海报字，黑色粗描边，朱红强调关键词。",
+    "example_headline": "SAMURAI PAY TAXES?!",
+    "headline_zh": "武士也要交税？！",
+    "style_name": "Historical Cartoon",
+    "style_zh": "历史卡通风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [familiar role] and [unexpected responsibility]. Place an expressive figure in a recognizable role on one side. Let an incongruous but real prop sweep from the hand toward the viewer. Reserve the space above the prop for a bold question. The humour must come from the real pairing. Avoid importing props from the example.",
+    "wordless_layout": "Show a recognizable role reacting to an unexpected duty. Lead the eye along the relevant prop toward the viewer."
+  },
+  {
+    "id": "T06",
+    "name": "Surprising number",
+    "zh": "反常数字",
+    "example_style": "A6",
+    "fit": "an unexpected cost, measurement or limit",
+    "slots": [
+      "concrete thing",
+      "verified surprising value"
+    ],
+    "layout": "Fill one side with a large, legible value physically attached to the subject by a tag, dial or display. Put the reaction or familiar context opposite it.",
+    "copy": "Center one verified value and unit in a short hook. For unknown amounts use a truthful qualitative contrast.",
+    "check": "If no number is supplied, use a qualitative label from the story or recommend a different template.",
+    "hint_zh": "把一个有依据的反常数字放到实物上，人物负责反应。",
+    "slots_zh": [
+      "标价的实物",
+      "已核实的数字与单位"
+    ],
+    "art": "Cinematic amber noir, a deep silhouette in a limited warm palette, hard rim light, subtle grain and a specular focal highlight.",
+    "lettering": "Solid slanted vintage display letters integrated into a sign or lit surface. Exaggerate the key term.",
+    "lettering_zh": "复古车行招牌字",
+    "example_headline": "ONLY $1?",
+    "headline_zh": "只要一美元？",
+    "style_name": "Amber Noir",
+    "style_zh": "暖金暗影风",
+    "wordless_layout": "Show a striking but true contrast of physical quantities with familiar objects for scale. Put the reaction opposite.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [concrete thing] and [verified surprising value]. Fill one side with a large, legible value physically attached to the subject by a tag, dial or display. Put the reaction or familiar context opposite it. If no number is supplied, use a qualitative label from the story or recommend a different template."
+  },
+  {
+    "id": "T07",
+    "name": "One second before",
+    "zh": "失手前一秒",
+    "example_style": "A7",
+    "fit": "a visual gag or a consequence the viewer can predict",
+    "slots": [
+      "trigger",
+      "imminent consequence"
+    ],
+    "layout": "Freeze the instant just before impact. Use one curved motion path from trigger to airborne object to unprotected target. Show where things will land, without showing the result.",
+    "copy": "Make one short exclamation echo the imminent mishap, without revealing the result.",
+    "check": "Avoid multiple copies of a moving body or an already completed impact.",
+    "hint_zh": "把原因、运动轨迹和落点留在同一画面，停在后果发生前。",
+    "slots_zh": [
+      "失手的原因",
+      "即将发生的后果"
+    ],
+    "art": "Vintage rubber-hose cartoon, elastic ink arcs, expressive faces, sepia wash, parchment grain and a painted backdrop.",
+    "lettering": "Puffy, slightly bouncing vintage title letters with a strong dark outline and offset shadow.",
+    "lettering_zh": "复古动画片名字",
+    "example_headline": "OH NO!",
+    "headline_zh": "糟了！",
+    "style_name": "Rubber Hose Animation",
+    "style_zh": "橡皮管动画风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [trigger] and [imminent consequence]. Freeze the instant just before impact. Use one curved motion path from trigger to airborne object to unprotected target. Show where things will land, without showing the result. Avoid multiple copies of a moving body or an already completed impact."
+  },
+  {
+    "id": "T08",
+    "name": "Impossible destination",
+    "zh": "遥望目的地",
+    "example_style": "A8",
+    "fit": "a journey, search or difficult delivery",
+    "slots": [
+      "traveller with clue",
+      "destination"
+    ],
+    "layout": "Lead from a close foreground traveller and story clue along a diagonal gaze to a distant landmark. Show the journey between. Reserve light open space above for a gently arcing two-line title. Frame it with tiny atmospheric marks only where natural.",
+    "copy": "Turn the unlikely destination into a playful short question. Emphasize the question word in the open space.",
+    "check": "The destination must matter to the journey. Preserve the distance.",
+    "hint_zh": "把线索留在近处，让视线通向远方。把两行片名融进天空，留足呼吸空间。",
+    "slots_zh": [
+      "人物与线索",
+      "远处的目标"
+    ],
+    "art": "Luminous hand-painted summer animation, soft cloud whites, saturated sea blues and greens, airy depth, gentle cel outlines and simple stick faces.",
+    "lettering": "Gentle hand-painted movie-title serif, rounded flared terminals and flowing swashes in deep ocean teal on light sky. Use mixed case when natural. Avoid harsh sports brushes and red underlines.",
+    "lettering_zh": "手绘动画电影标题字",
+    "example_headline": "Deliver it Where?!",
+    "headline_zh": "送到哪儿？！",
+    "style_name": "Studio Ghibli",
+    "style_zh": "吉卜力画风",
+    "wordless_layout": "Use a traveller and a clue in the foreground, gazing toward a distant landmark across an open expanse.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [traveller with clue] and [destination]. Lead from a close foreground traveller and story clue along a diagonal gaze to a distant landmark. Show the journey between. Reserve light open space above for a gently arcing two-line title. Frame it with tiny atmospheric marks only where natural. The destination must matter to the journey. Preserve the distance."
+  },
+  {
+    "id": "T09",
+    "name": "Pick a path",
+    "zh": "二选一",
+    "example_style": "A9",
+    "fit": "a meaningful choice between two alternatives",
+    "slots": [
+      "choice A",
+      "choice B"
+    ],
+    "layout": "From behind a small central figure, frame two unmistakable routes at equal size. Use opposing color temperatures or textures and leave the choice unresolved. Keep space across the top.",
+    "copy": "Name the constraint that makes the choice difficult. Claim one way out only when the story establishes it.",
+    "check": "Both options should exist in the story. Do not assign one the winning color by default.",
+    "hint_zh": "让观众站在主角身后，面对两条都能走的路。",
+    "slots_zh": [
+      "选项一",
+      "选项二"
+    ],
+    "art": "Chunky voxel geometry, square facets and block-built forms in a colorful atmospheric world with restrained glow.",
+    "lettering": "Extruded block-built lettering with contrasting edge pixels, readable front faces and short shadows.",
+    "lettering_zh": "立体方块字",
+    "example_headline": "ONE WAY OUT",
+    "headline_zh": "只有一条出路",
+    "style_name": "Voxel Sandbox",
+    "style_zh": "方块沙盒风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [choice A] and [choice B]. From behind a small central figure, frame two unmistakable routes at equal size. Use opposing color temperatures or textures and leave the choice unresolved. Keep space across the top. Both options should exist in the story. Do not assign one the winning color by default."
+  },
+  {
+    "id": "T10",
+    "name": "Hidden layer",
+    "zh": "揭开一角",
+    "example_style": "A10",
+    "fit": "an inside story, hidden identity or a surprising discovery",
+    "slots": [
+      "ordinary surface",
+      "secret within"
+    ],
+    "layout": "Show one small figure pulling a single diagonal edge across the scene, peeling back an ordinary surface to expose part of a vivid second world. Leave an uncluttered field below the edge.",
+    "copy": "Connect the reveal to a short action phrase. Name one intriguing clue without disclosing the outcome.",
+    "check": "Reveal only a clue. Paper texture belongs to the paper example, not to the layout.",
+    "hint_zh": "小人物拉开一道斜边，从熟悉的表面下露出另一重世界，标题放在斜边下方。",
+    "slots_zh": [
+      "日常表象",
+      "藏在里面的秘密"
+    ],
+    "art": "Tactile handmade cut paper, visible fibers, layered silhouettes, torn overlaps and short directional cast shadows.",
+    "lettering": "Cut-paper lettering made from stacked contrasting sheets with a small raised edge and paper shadow.",
+    "lettering_zh": "分层剪纸字",
+    "example_headline": "OPEN FOR SPRING",
+    "headline_zh": "撕开春天",
+    "style_name": "Paper Stop Motion",
+    "style_zh": "纸艺定格风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [ordinary surface] and [secret within]. Show one small figure pulling a single diagonal edge across the scene, peeling back an ordinary surface to expose part of a vivid second world. Leave an uncluttered field below the edge. Reveal only a clue. Paper texture belongs to the paper example, not to the layout."
+  },
+  {
+    "id": "T11",
+    "name": "Without the obvious",
+    "zh": "拿掉必需品",
+    "example_style": "B1",
+    "fit": "a workaround or achieving something without the usual tool",
+    "slots": [
+      "expected prerequisite",
+      "character or outcome"
+    ],
+    "layout": "Isolate the expected object under one unmistakable cancellation mark. Keep it separate from a confident character or visible result. Reserve a clean area above the symbol.",
+    "copy": "Name the missing prerequisite and ask what to do next.",
+    "check": "Do not cross out safety equipment or claim the tool is optional unless the story supports it.",
+    "hint_zh": "给常见前提打个叉，留下“没有它也能做到吗”的疑问。",
+    "slots_zh": [
+      "被拿掉的前提",
+      "人物或结果"
+    ],
+    "art": "Near-white paper, economical uneven black pen lines, a simple round stick face and one precise marker accent.",
+    "lettering": "Bold hand-lettered black marker and a single red follow-up or underline, open counters, no digital bevel.",
+    "lettering_zh": "白板马克笔字",
+    "example_headline": "NO CAMERA. NOW WHAT?",
+    "headline_zh": "没有相机，怎么办？",
+    "style_name": "Minimal Line Art",
+    "style_zh": "极简线稿风",
+    "wordless_layout": "Place a single diagonal strike over the missing prerequisite, away from a clearly visible consequence.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [expected prerequisite] and [character or outcome]. Isolate the expected object under one unmistakable cancellation mark. Keep it separate from a confident character or visible result. Reserve a clean area above the symbol. Do not cross out safety equipment or claim the tool is optional unless the story supports it."
+  },
+  {
+    "id": "T12",
+    "name": "Time sequence",
+    "zh": "三段变化",
+    "example_style": "B2",
+    "fit": "a gradual process, experiment or transformation",
+    "slots": [
+      "the same subject",
+      "three actual stages"
+    ],
+    "layout": "Repeat one subject three times on a shared baseline. Hold scale and viewpoint. Show a different silhouette at each stage, large enough to tell them apart without the time labels. Crop the repeated surroundings first.",
+    "copy": "Use one concise time or growth hook. Give a duration only if verified. Let the stages carry the progression.",
+    "check": "No invented time-to-result claims. Unlike a comparison, show a chronological progression.",
+    "hint_zh": "同一对象、同一视角，遮住时间标签也能分清三个阶段。",
+    "slots_zh": [
+      "观察对象",
+      "三个真实阶段"
+    ],
+    "art": "Fine colored-pencil contours, warm watercolor washes, delicate paper texture and friendly hand-drawn figures.",
+    "lettering": "Playful rounded painted lettering, dark outlines, a single warm orange focal word or verified numeral.",
+    "lettering_zh": "彩绘圆体字",
+    "example_headline": "JUST 7 DAYS!",
+    "headline_zh": "只用七天！",
+    "style_name": "Colorful Hand-Drawn",
+    "style_zh": "彩色手绘风",
+    "wordless_layout": "Show three recognizable stages at the same scale and angle, from left to right. Keep each silhouette distinct.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [the same subject] and [three actual stages]. Repeat one subject three times on a shared baseline. Hold scale and viewpoint. Show a different silhouette at each stage, large enough to tell them apart without the time labels. Crop the repeated surroundings first. No invented time-to-result claims. Unlike a comparison, show a chronological progression."
+  },
+  {
+    "id": "T13",
+    "name": "The blind spot",
+    "zh": "视觉盲区",
+    "example_style": "B3",
+    "fit": "an overlooked exception or a mechanism with a surprising limit",
+    "slots": [
+      "system and boundary",
+      "overlooked exception"
+    ],
+    "layout": "Show a clear source and one continuous field of coverage. Let a visible obstacle interrupt it. Put a contrasting subject in the resulting blind spot, with a single curved pointer leading to the exception. Leave the left side clear for the hook.",
+    "copy": "Ask a short question about the apparent safety or overlooked exception. Let the eye find the answer.",
+    "check": "A diagram must be internally consistent. Make the gap visible even without an arrow.",
+    "hint_zh": "让遮挡物截断可见区域，把主角藏在形成的盲区里。用一根弧形箭头引向盲点。",
+    "slots_zh": [
+      "规则与边界",
+      "被忽略的例外"
+    ],
+    "art": "Retro CRT phosphor glow on deep black, sparse screen graphics, thin scan lines and one bright signal color. Keep silhouettes crisp.",
+    "lettering": "Bold condensed slanted arcade display type with crisp edges, a short dark shadow and two tight lines in white and the signal color.",
+    "lettering_zh": "复古街机粗斜体，白字与信号色上下紧排。",
+    "example_headline": "SAFE HERE?",
+    "headline_zh": "这里安全吗？",
+    "style_name": "Retro TV",
+    "style_zh": "复古电视风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [system and boundary] and [overlooked exception]. Show a clear source and one continuous field of coverage. Let a visible obstacle interrupt it. Put a contrasting subject in the resulting blind spot, with a single curved pointer leading to the exception. Leave the left side clear for the hook. A diagram must be internally consistent. Make the gap visible even without an arrow.",
+    "wordless_layout": "A visible obstacle interrupts one field of coverage. Put the subject entirely in the blind spot formed by that obstacle."
+  },
+  {
+    "id": "T14",
+    "name": "Through my eyes",
+    "zh": "第一视角",
+    "example_style": "B4",
+    "fit": "an encounter where the audience should feel personally involved",
+    "slots": [
+      "viewing position",
+      "unexpected visitor"
+    ],
+    "layout": "Frame the scene from the viewer’s own position through a physical opening. Let a single silhouette lean into the lens. Retain a narrow strip of recognizable surroundings.",
+    "copy": "Give a short urgent warning or unsettling question grounded in the scene. Avoid invented peril.",
+    "check": "Use an opening that belongs to the scene. Keep the identity hidden only if the story does.",
+    "hint_zh": "让观众透过门镜或缝隙，直面突然出现的访客。",
+    "slots_zh": [
+      "观看的位置",
+      "眼前的意外"
+    ],
+    "art": "Graphic survival suspense, heavy ink shadows, cinematic near-black values, narrow rim light and a selective bright warning color.",
+    "lettering": "Tall condensed thriller display text in distressed ivory and one signal color. Preserve clear letter interiors.",
+    "lettering_zh": "惊悚电影窄体字",
+    "example_headline": "DON'T OPEN!",
+    "headline_zh": "别开门！",
+    "style_name": "Survival Thriller",
+    "style_zh": "求生短剧风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [viewing position] and [unexpected visitor]. Frame the scene from the viewer’s own position through a physical opening. Let a single silhouette lean into the lens. Retain a narrow strip of recognizable surroundings. Use an opening that belongs to the scene. Keep the identity hidden only if the story does."
+  },
+  {
+    "id": "T15",
+    "name": "The correction",
+    "zh": "当场纠错",
+    "example_style": "B5",
+    "fit": "a visible mistake and its corrected result on the same subject",
+    "slots": [
+      "visible mistake",
+      "corrected result"
+    ],
+    "layout": "Split one subject into two aligned halves at the same scale. Match the eye line or a key feature across the seam. Show the visible mistake on the left and the corrected result on the right. Pair a cross and check mark with contrasting backgrounds. Keep the headline above the subject, clear of both eyes.",
+    "copy": "Use a compact action phrase that names the exact mistake to avoid.",
+    "check": "Compare one feature only. The correction should read without the symbols. Keep the actual cast and never import the example host.",
+    "hint_zh": "同一主体等大对齐，左错右对，用叉和勾辅助辨认。标题在顶部，避开眼睛。",
+    "slots_zh": [
+      "可见的问题",
+      "修正后的效果"
+    ],
+    "art": "Expressive cartoon presenter art with firm black outlines, flat high-contrast colors, radiating comic shapes and selective halftone dots. Keep the approved presenter identity.",
+    "lettering": "Bold slanted comic capitals in one top line, with a dark keyline, a pale sticker rim and a yellow emphasis phrase.",
+    "lettering_zh": "粗斜漫画字，重点词撞色，深色描边。",
+    "example_headline": "STOP FACE DRIFT",
+    "headline_zh": "别再变脸了",
+    "style_name": "Avatar Explainer",
+    "style_zh": "角色解说风",
+    "wordless_layout": "Match the same subject across two halves and show a single visible correction.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [visible mistake] and [corrected result]. Split one subject into two aligned halves at the same scale. Match the eye line or a key feature across the seam. Show the visible mistake on the left and the corrected result on the right. Pair a cross and check mark with contrasting backgrounds. Keep the headline above the subject, clear of both eyes. Compare one feature only. The correction should read without the symbols. Keep the actual cast and never import the example host."
+  },
+  {
+    "id": "T16",
+    "name": "Zoom in",
+    "zh": "放大线索",
+    "example_style": "B6",
+    "fit": "a clue too small to notice at first glance",
+    "slots": [
+      "object in context",
+      "specific detail"
+    ],
+    "layout": "Keep the original object visible beside a close reaction. Enlarge one matching detail through a physical magnifying glass, with a brass rim, a slim glass highlight and a diagonal wood handle. Point the gaze toward the lens. Use the selected medium for all materials. Leave the lower left open for a question. No red circle, arrow or callout bubble.",
+    "copy": "Ask a tight question about the clue or who left it. Withhold the answer.",
+    "check": "Zooming in cannot introduce evidence absent from the story.",
+    "hint_zh": "保留原物，用黄铜边、木柄、有反光的放大镜看清同一处细节，避开普通红圈标注。",
+    "slots_zh": [
+      "原物",
+      "值得放大的细节"
+    ],
+    "art": "Exaggerated round reaction face where appropriate, brown-black contours, warm painterly depth and clean graphic shapes with convincing highlights.",
+    "lettering": "Bold slanted detective-comic lettering with ivory fills, dark contour and one vivid yellow emphasis word.",
+    "lettering_zh": "侦探漫画描边字",
+    "example_headline": "WHO LEFT IT?",
+    "headline_zh": "谁留下的？",
+    "style_name": "Meme Story Animation",
+    "style_zh": "动感 Meme 风",
+    "wordless_layout": "Magnify one matching feature of a visible object through a brass-rimmed physical magnifying glass. Keep a glass highlight and a diagonal wooden handle. Direct the observer's eyes at the clue.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [object in context] and [specific detail]. Keep the original object visible beside a close reaction. Enlarge one matching detail through a physical magnifying glass, with a brass rim, a slim glass highlight and a diagonal wood handle. Point the gaze toward the lens. Use the selected medium for all materials. Leave the lower left open for a question. No red circle, arrow or callout bubble. Zooming in cannot introduce evidence absent from the story."
+  },
+  {
+    "id": "T17",
+    "name": "Last chance",
+    "zh": "最后一次机会",
+    "example_style": "B7",
+    "fit": "a high-stakes attempt with a limited resource",
+    "slots": [
+      "remaining resource",
+      "next challenge"
+    ],
+    "layout": "Stage a small protagonist mid-attempt between a visible edge and a goal. Show the scarce resource clearly, away from the action. Leave the upper strip open for the challenge.",
+    "copy": "Name the stakes in one brief challenge. Never invent a remaining life count.",
+    "check": "Only use game UI, lives or a countdown when justified. A final matchstick works as well as a heart.",
+    "hint_zh": "用一眼可数的剩余资源制造紧张感。主角在半途，起点和目标都看得清。",
+    "slots_zh": [
+      "剩余资源",
+      "眼前的难关"
+    ],
+    "art": "True pixel-art silhouettes, limited jewel-toned ramps, hard integer-grid edges and selective clusters of warm light. No soft gradients.",
+    "lettering": "Chunky grid-aligned arcade letters with a crisp contrast border and one-pixel-style depth.",
+    "lettering_zh": "街机像素字",
+    "example_headline": "LAST CHANCE!",
+    "headline_zh": "最后一次机会！",
+    "style_name": "Pixel Theater",
+    "style_zh": "像素剧场风",
+    "wordless_layout": "Place the small protagonist at a real threshold. Show the remaining resource through the physical object.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [remaining resource] and [next challenge]. Stage a small protagonist mid-attempt between a visible edge and a goal. Show the scarce resource clearly, away from the action. Leave the upper strip open for the challenge. Only use game UI, lives or a countdown when justified. A final matchstick works as well as a heart."
+  },
+  {
+    "id": "T18",
+    "name": "At first contact",
+    "zh": "触碰瞬变",
+    "example_style": "B8",
+    "fit": "a surprising transformation or direct cause and effect",
+    "slots": [
+      "trigger",
+      "changing object"
+    ],
+    "layout": "Frame two large forms meeting at one bright contact point. Let a boundary between states spread from that touch. Direct the gaze there and keep the setting subdued. Place the question above the changing object.",
+    "copy": "Frame what the transformation costs or promises as a short unresolved question.",
+    "check": "Show the correct direction of change. Do not fabricate a causal relationship.",
+    "hint_zh": "突出碰触的瞬间，把最强的明暗或色彩反差留给正在变化的部分。",
+    "slots_zh": [
+      "触发动作",
+      "正在变化的物体"
+    ],
+    "art": "Mythic painted animation with simplified expressive stick faces, graphic outlines, warm golden light and restrained layered depth.",
+    "lettering": "Classical carved serif lettering in ivory and burnished gold with deep edge shadow and a restrained highlight.",
+    "lettering_zh": "古典金色衬线字",
+    "example_headline": "GIFT OR CURSE?",
+    "headline_zh": "礼物还是诅咒？",
+    "style_name": "Greek Mythology",
+    "style_zh": "希腊神话风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [trigger] and [changing object]. Frame two large forms meeting at one bright contact point. Let a boundary between states spread from that touch. Direct the gaze there and keep the setting subdued. Place the question above the changing object. Show the correct direction of change. Do not fabricate a causal relationship.",
+    "wordless_layout": "Meet at one bright contact point. Let the change spread from there, with both states visible."
+  },
+  {
+    "id": "T19",
+    "name": "Time slipped away",
+    "zh": "时间反差",
+    "example_style": "B9",
+    "fit": "an intended short activity that lasts longer than expected",
+    "slots": [
+      "intended duration",
+      "visible clue to time passing"
+    ],
+    "layout": "Place the absorbed subject and activity on one side, next to a conspicuous clue to elapsed time. On the other side make the intended duration or short plan oversized. Let the environment contradict that plan.",
+    "copy": "Ask a short question about the original plan. Use a number only if the story supports it.",
+    "check": "The activity, clue and stated duration must all come from the story.",
+    "hint_zh": "一边用大字突出原计划，另一边用人物正在做的事和环境变化暗示实际耗时。数字只用故事有依据的。",
+    "slots_zh": [
+      "原计划用时",
+      "时间流逝的线索"
+    ],
+    "art": "Nearly white board, hand-drawn black pen contours with varied pressure, a clear expressive face and very few background marks.",
+    "lettering": "Oversized black marker lettering. Make the key number or word dominant, with a smaller phrase underneath and a hand-drawn underline.",
+    "lettering_zh": "粗黑马克笔，数字或关键词放大，短句在下，手画下划线。",
+    "example_headline": "5 MINUTES?",
+    "headline_zh": "五分钟？",
+    "style_name": "Whiteboard Animation",
+    "style_zh": "白板图解风",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [intended duration] and [visible clue to time passing]. Place the absorbed subject and activity on one side, next to a conspicuous clue to elapsed time. On the other side make the intended duration or short plan oversized. Let the environment contradict that plan. The activity, clue and stated duration must all come from the story.",
+    "wordless_layout": "Show a surprised person, their activity and a clear clue to how much time has passed."
+  },
+  {
+    "id": "T20",
+    "name": "Two moments, one empty seat",
+    "zh": "等到天黑",
+    "example_style": "B10",
+    "fit": "one unchanged absence made visible across two moments",
+    "slots": [
+      "who or what is missing",
+      "two moments in the wait"
+    ],
+    "layout": "Repeat the same shot in two adjacent halves. Match the waiting character, empty place and objects. Show time passing through a changed posture. For a day-to-night wait use bright daylight on the left and dark night on the right. Otherwise use the actual time and light cues in the story. Leave room above both moments.",
+    "copy": "For two established times, use one short label above each half. Otherwise use one truthful question about waiting. Never invent a clock time.",
+    "check": "Keep the empty place on the same side of each scene. Never imply a tragedy the story does not establish.",
+    "hint_zh": "同一机位、同一空位，用人物姿势和光线讲等待。故事跨昼夜时，左边日光，右边暗夜。",
+    "slots_zh": [
+      "缺席的人或物",
+      "等待中的两个时刻"
+    ],
+    "art": "Quiet everyday illustration with simplified pale silhouettes, restrained planes of light and shadow, one warm light source and generous negative space.",
+    "lettering": "Bold rounded storybook serif, dark on the light side and warm ivory on the dark side.",
+    "lettering_zh": "圆润粗衬线体，亮处深色字、暗处暖白字。",
+    "example_headline": "5 PM / 11 PM",
+    "headline_zh": "下午五点 / 晚上十一点",
+    "style_name": "Slice of Life",
+    "style_zh": "生活哲思风",
+    "wordless_layout": "Repeat the same empty place at two moments with clear lighting and posture changes.",
+    "prompt": "Compose one full-bleed 16:9 YouTube thumbnail about [who or what is missing] and [two moments in the wait]. Repeat the same shot in two adjacent halves. Match the waiting character, empty place and objects. Show time passing through a changed posture. For a day-to-night wait use bright daylight on the left and dark night on the right. Otherwise use the actual time and light cues in the story. Leave room above both moments. Keep the empty place on the same side of each scene. Never imply a tragedy the story does not establish."
+  }
+]

@@ -66,6 +66,10 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 Each type folder is a self-contained skill: `SKILL.md` tells the agent how to write it, `reference/` documents the
 file format, `artifact-type.json` describes it to hosts, and `scripts/` (built) holds the CLI and editors.
 
+**Templates** build on these types: a reusable way to make one kind of artifact (a translation in your style, a weekly
+report, a deck in your look). Describe one in a sentence and your agent makes it; share it as a `.zip` or from a GitHub
+repository, and install others' the same way. See [Templates: make, share and install](docs/templates.md).
+
 ## Quick start
 
 ### 1. As a plugin in your agent app (recommended)
@@ -81,7 +85,7 @@ works offline). With Open Artifacts Desktop (**Agent plugins** in the sidebar) o
 (`npm install -g @openartifactsai/cli`), it finds your agent apps, shows the plugin version in each, and installs,
 updates or removes the plugin for Claude Code, Codex, GitHub Copilot CLI, Grok Build, Cursor, Antigravity, Hermes,
 Devin, Pi, OMP, OpenCode, MiniMax Code and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS
-Orca and WorkBuddy:
+Orca, WorkBuddy and the Gemini app (the folder its connector runs; you add the connector in Gemini once):
 
 ```bash
 open-artifacts agents list
@@ -117,6 +121,7 @@ own repository with the app's own commands. Keep to one way per computer;
 | [MiniMax Code](plugins/minimax/README.md) (MiniMax's desktop agent app) | Run `npx -y @openartifactsai/cli@latest agents install minimax` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then start a new session in MiniMax Code. It has no repository of its own: by hand, copy the `minimax/` folder of `open-artifacts-minimax.zip` to `~/.minimax/plugins/open-artifacts`. The first use downloads the runtime when the computer has none. |
 | [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the connector with `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` and connect it over HTTPS. |
+| [Gemini app](plugins/gemini/README.md) (macOS) | Click **Install** in Open Artifacts Desktop's **Agent plugins** (or run `npx -y @openartifactsai/cli@latest agents install gemini`), then in Gemini's **Customize → Connectors → + Custom → Local MCP** paste the `/bin/sh …/mcp.sh` line its **Steps** give as **Command** and tick **Allow full file access**; Desktop keeps it up to date. Without installing it, use `/usr/bin/env PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin npx -y @openartifactsai/cli@latest mcp --harness gemini` as **Command** instead (Node from Homebrew or nodejs.org; the guide prints the line for nvm and others). |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | In Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifacts` for the web profile (without dsh installed, `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`; pnpm is needed). |
 | [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifacts`, then start a new Pi session. |
 | [OMP](plugins/omp/README.md) | Run `omp plugin install npm:omp-open-artifacts`, then start a new OMP session. |
@@ -131,7 +136,8 @@ how to switch to the repository, or how to replace the extracted folder with the
 `open-artifacts agents update doubao` (or the install command again), or upload the new release's
 `open-artifacts-doubao.zip`. For Kimi Work, run `open-artifacts agents update kimi` after updating Open Artifacts,
 then click **Update** on **Open Artifacts** in Kimi Work's **Plugins**, the **Personal** tab. For MiniMax Code, run
-`open-artifacts agents update minimax` after updating Open Artifacts, then start a new session.
+`open-artifacts agents update minimax` after updating Open Artifacts, then start a new session. For the Gemini app,
+run `open-artifacts agents update gemini` (Gemini's command stays the same), then quit and reopen Gemini.
 
 Coming from Open Artifact (0.22 and earlier), whose plugins were named `open-artifact`: the old plugin keeps
 working, and its runtime keeps updating, until you switch. To switch, run `open-artifacts agents migrate <app>`, or
@@ -302,7 +308,7 @@ See [desktop release setup](apps/desktop/RELEASING.md).
 | `plugins/` | The skill packaged per agent app, with hooks and MCP config ([README](plugins/README.md)). |
 | **Platform** | |
 | `packages/daemon` | The `open-artifacts` daemon: type registry, artifact library, agent tools, MCP, wake routing, the Harness API. |
-| `packages/shell` | The daemon's pages: the Shell frame around every artifact, the library page at `/` (`packages/library-page`, with its Settings view), and a site's home page. |
+| `packages/shell` | The daemon's pages: the Shell frame around every artifact, the library page at `/` (`packages/library-page`, with its Templates and Settings views), and a site's home page. |
 | `packages/protocol` | Typed contracts shared by the daemon, harness adapters, type servers, the Shell and pages. |
 | `packages/harness-kit` | The SDK an agent app uses to connect to the daemon, show pages and receive wakes ([README](packages/harness-kit/README.md)). |
 | `packages/runtime` | `window.openartifacts`, the capability API pages use (files, uploads, user, agent, presence, downloads). |

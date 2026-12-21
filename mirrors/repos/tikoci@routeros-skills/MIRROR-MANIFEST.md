@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tikoci/routeros-skills` — 26 default patterns, 7 followed patterns, 31 file(s) materialized.
+Mirror of `tikoci/routeros-skills` — 26 default patterns, 7 followed patterns, 32 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tikoci/routeros-skills` — 26 default patterns, 7 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 7 |
-| Files         | 31 |
+| Files         | 32 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -75,27 +75,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`routeros-fundamentals/SKILL.md`](routeros-fundamentals/SKILL.md) |
 | 9 | ✓ | [`routeros-hotspot/SKILL.md`](routeros-hotspot/SKILL.md) |
 | 10 | ✓ | [`routeros-legacy-wireless/SKILL.md`](routeros-legacy-wireless/SKILL.md) |
-| 11 | ✓ | [`routeros-mac-telnet/SKILL.md`](routeros-mac-telnet/SKILL.md) |
-| 12 | ✓ | [`routeros-mndp/SKILL.md`](routeros-mndp/SKILL.md) |
-| 13 | ✓ | [`routeros-netinstall/SKILL.md`](routeros-netinstall/SKILL.md) |
-| 14 | ✓ | [`routeros-proprietary-protocols/SKILL.md`](routeros-proprietary-protocols/SKILL.md) |
-| 15 | ✓ | [`routeros-qemu-chr/SKILL.md`](routeros-qemu-chr/SKILL.md) |
-| 16 | ✓ | [`routeros-scripting/SKILL.md`](routeros-scripting/SKILL.md) |
-| 17 | ✓ | [`routeros-sniffer/SKILL.md`](routeros-sniffer/SKILL.md) |
-| 18 | ✓ | [`routeros-syntax-inspection/SKILL.md`](routeros-syntax-inspection/SKILL.md) |
-| 19 | ✓ | [`routeros-tikoci-centrs/SKILL.md`](routeros-tikoci-centrs/SKILL.md) |
-| 20 | ✓ | [`routeros-tikoci-house/SKILL.md`](routeros-tikoci-house/SKILL.md) |
-| 21 | ✓ | [`routeros-tikoci-quickchr-cli/SKILL.md`](routeros-tikoci-quickchr-cli/SKILL.md) |
-| 22 | ✓ | [`routeros-tikoci-quickchr/SKILL.md`](routeros-tikoci-quickchr/SKILL.md) |
-| 23 | ✓ | [`routeros-webfig/SKILL.md`](routeros-webfig/SKILL.md) |
-| 24 | ✓ | [`routeros-zerotier/SKILL.md`](routeros-zerotier/SKILL.md) |
-| 25 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 26 | → | [`BACKLOG.md`](BACKLOG.md) |
-| 27 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 28 | → | [`README.md`](README.md) |
-| 29 | → | [`routeros-zerotier/references/grounding.md`](routeros-zerotier/references/grounding.md) |
-| 30 | → | [`SECURITY.md`](SECURITY.md) |
-| 31 | → | [`SETUP.md`](SETUP.md) |
+| 11 | ✓ | [`routeros-linux-tools/SKILL.md`](routeros-linux-tools/SKILL.md) |
+| 12 | ✓ | [`routeros-mac-telnet/SKILL.md`](routeros-mac-telnet/SKILL.md) |
+| 13 | ✓ | [`routeros-mndp/SKILL.md`](routeros-mndp/SKILL.md) |
+| 14 | ✓ | [`routeros-netinstall/SKILL.md`](routeros-netinstall/SKILL.md) |
+| 15 | ✓ | [`routeros-proprietary-protocols/SKILL.md`](routeros-proprietary-protocols/SKILL.md) |
+| 16 | ✓ | [`routeros-qemu-chr/SKILL.md`](routeros-qemu-chr/SKILL.md) |
+| 17 | ✓ | [`routeros-scripting/SKILL.md`](routeros-scripting/SKILL.md) |
+| 18 | ✓ | [`routeros-sniffer/SKILL.md`](routeros-sniffer/SKILL.md) |
+| 19 | ✓ | [`routeros-syntax-inspection/SKILL.md`](routeros-syntax-inspection/SKILL.md) |
+| 20 | ✓ | [`routeros-tikoci-centrs/SKILL.md`](routeros-tikoci-centrs/SKILL.md) |
+| 21 | ✓ | [`routeros-tikoci-house/SKILL.md`](routeros-tikoci-house/SKILL.md) |
+| 22 | ✓ | [`routeros-tikoci-quickchr-cli/SKILL.md`](routeros-tikoci-quickchr-cli/SKILL.md) |
+| 23 | ✓ | [`routeros-tikoci-quickchr/SKILL.md`](routeros-tikoci-quickchr/SKILL.md) |
+| 24 | ✓ | [`routeros-webfig/SKILL.md`](routeros-webfig/SKILL.md) |
+| 25 | ✓ | [`routeros-zerotier/SKILL.md`](routeros-zerotier/SKILL.md) |
+| 26 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 27 | → | [`BACKLOG.md`](BACKLOG.md) |
+| 28 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 29 | → | [`README.md`](README.md) |
+| 30 | → | [`routeros-zerotier/references/grounding.md`](routeros-zerotier/references/grounding.md) |
+| 31 | → | [`SECURITY.md`](SECURITY.md) |
+| 32 | → | [`SETUP.md`](SETUP.md) |
 
 ---
 

@@ -24,3 +24,10 @@ Mở [issue báo lỗi](https://github.com/huytran1120/vie-agentic-skills/issues
 Nếu không thể dùng biểu mẫu GitHub hoặc cần trao đổi riêng, gửi tới [huycongtranvn@gmail.com](mailto:huycongtranvn@gmail.com). Maintainer sẽ đánh giá ảnh hưởng và ưu tiên các rào cản ngăn tác vụ chính. Thời gian xử lý tùy mức độ phức tạp và khả năng của người duy trì.
 
 Người đóng góp có thể xem [CONTRIBUTING.md](CONTRIBUTING.md) để chạy kiểm tra giao diện và gửi bản sửa.
+
+## Studio
+
+Use the project list to open a saved project. Each field has a visible label,
+and save or import feedback is announced via the status region. On narrow
+screens the projects, editor and handoff appear in one column. Copy controls
+select the read-only content when clipboard access is unavailable.

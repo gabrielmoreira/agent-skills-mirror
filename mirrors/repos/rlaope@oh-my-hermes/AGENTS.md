@@ -14,18 +14,30 @@ output. `CONTEXT.md` is the glossary. Detail lives in
 Read `docs/DIRECTION.md` before changing architecture, workflow behavior,
 wrapper contracts, generated skill guidance, or coding delegation semantics.
 
-OMH is a Hermes-native wrapper orchestration layer. Hermes owns chat intake,
-clarification, source-backed research, planning, and status narration. Main
-coding work goes to the selected coding owner through explicit prepared
-handoffs and observed evidence.
+OMH is a Hermes-native operating and orchestration layer whose primary product
+surface and core value are **OMH Native TUI** (bare `omh` over Hermes' own
+gateway), DAG execution with `/dag <task>` (legacy `/dag-ulw`), model chains,
+specialist skills, local-model middleware, reviewed project memory, and
+evidence-gated verification. Hermes owns chat intake, clarification,
+source-backed research, planning, model/tool execution, and status narration;
+when work is delegated out, coding handoffs go to the selected coding owner
+through explicit prepared handoffs and observed evidence.
 
-Codex, Claude Code, and Hermes runtime/handoff paths are all first-class
-product surfaces. Feature design, contracts, docs, setup, memory recall, and
-status/reporting consider all three unless a change is explicitly scoped to
-one executor. Name the selected owner (`codex`, `claude-code`, `hermes`, a
-runtime profile, or a generic executor); use Codex-specific wording only for
-Codex-only lifecycle features. Where support differs, document the difference
-as a capability boundary.
+Do not pitch embedded third-party CLI terminals (such as Claude Code or Codex
+running inside `omher`'s `TERMINALS` sidebar) as the main value proposition of
+OMH or `omher`. `TERMINALS` is an optional built-in terminal pane where a user
+can open their own shell or any CLI they happen to use — never the headline
+product pitch. Likewise, demos, launch videos, and promo media must showcase
+real `omh` TUI runs (or real live Hermes / `/dag-ulw` sessions on real work),
+never static/mock `site/app-preview/` fixture data framed as a product demo.
+
+In the control plane and handoff contracts, Codex, Claude Code, and Hermes
+runtime/handoff paths remain supported executor targets. Feature design,
+contracts, docs, setup, memory recall, and status/reporting consider all three
+unless a change is explicitly scoped to one executor. Name the selected owner
+(`codex`, `claude-code`, `hermes`, a runtime profile, or a generic executor);
+use Codex-specific wording only for Codex-only lifecycle features. Where
+support differs, document the difference as a capability boundary.
 
 Do not turn OMH into a hidden Hermes runtime patch, transport bot, network
 service, LLM router, or secret coding executor. Every sanctioned exception is
@@ -34,12 +46,12 @@ Implementation Boundaries.
 
 ## Command Audience
 
-Natural-language Hermes chat is the normal product surface. Most people should
-only need `omh setup`, `omh update`, and `omh doctor`; removal and repair
-commands are exceptional maintenance paths, not the day-to-day OMH workflow.
-Every other command group is a control plane for Hermes Agent, wrappers,
-coding agents, automations, and maintainers; public docs label its audience
-(`docs/DIRECTION.md`, Command Audience).
+Bare `omh` (the OMH Native TUI) and natural-language Hermes chat are the normal
+product surface. Most people should only need `omh`, `omh setup`, `omh update`,
+and `omh doctor`; removal and repair commands are exceptional maintenance
+paths, not the day-to-day OMH workflow. Every other command group is a control
+plane for Hermes Agent, wrappers, coding agents, automations, and maintainers;
+public docs label its audience (`docs/DIRECTION.md`, Command Audience).
 
 ## Delivery Grain
 
@@ -166,6 +178,14 @@ and evidence obvious to a reviewer reading the PR without the chat history.
     PR from it, and push fixes to and comment on a PR it opened, never merge,
     force-push, push to the default branch, or touch a PR it did not open.
     `omh` runs no forge command; INVARIANT 3 is unchanged.
+  - **Persistent Mode**. Explicit, authorized Discord, Slack or Telegram
+    requests may manage one sender-bound Hermes Kanban goal. Slack requires
+    a matching original message timestamp or slash trigger ID, workspace,
+    user, channel and thread. Only Discord and Telegram support native DM
+    subscriptions for these goals. Local background requests use the same worker
+    through the TUI and OMHER. Profile-local checkpoints join attempts,
+    enforce shared budgets and bind successor DAGs to confirmed failures.
+    Hermes owns execution. See `docs/IMPLEMENTATION-BOUNDARIES.md`.
   - **Desktop pane run events** (`src/plugin_bundle/omh/desktop_events.py`):
     after an `omh_dag` call that wrote a run's record, one in-process call
     into Hermes' own `broadcast_plugin_event`, identifiers only; no
@@ -207,6 +227,14 @@ and evidence obvious to a reviewer reading the PR without the chat history.
 - Never hand-edit a generated file or marked region: edit its producer,
   regenerate, and commit producer and output together (the map is in
   `CLAUDE.md`, Generated Artifacts Map; every gate is byte-exact).
+- **Do not edit `README.md` or localized `README.*.md` without explicit owner
+  approval.** Feature, workflow, and refactor PRs must leave root `README.md`
+  and `README.*.md` hero copy, taglines, feature bullets, and layout untouched
+  unless the user explicitly asks to change them (the sole exception is
+  regenerating the marked ULW inventory region via
+  `uv run python -m omh.cli docs ulw-inventory` when a skill surface changes).
+  If a change seems to warrant a README update, propose the exact wording in
+  chat or the PR body and wait for approval first.
 
 ## Coding Style
 

@@ -80,7 +80,7 @@ Captions are **gray handwritten, one static semantic line at a time**: no panel,
 
 ## Voice, music, effects and clean ending
 
-Brian is the approved sample/source-project voice. Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
+Brian is the approved sample/source-project voice. For new casting follow [B voice recommendations](b-voice-recommendations.md). Preserve accepted audio for that story and ratio adaptations. For a new story, honor explicit language/voice choices before the style's Brian reference/default; use authorized audio suited to that language. Never copy old-story speech into a new script or automatically regenerate an approved recording.
 
 Plan restrained short taps, meaningful state cues and soft contact sounds under the voice, with natural breathing when required by the story. Avoid scratchy pencil beds, long scrolling friction and cloth rustle; do not score every pen stroke. Keep useful action feedback and intentional quiet. Preserve approved reference audio and its separate rights records; the new-film default below does not alter existing sample permissions.
 

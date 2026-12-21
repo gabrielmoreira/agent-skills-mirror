@@ -355,8 +355,13 @@ import json
 def _letters():
     return json.loads((Path(__file__).resolve().parents[1]/'assets/b9/pen-alphabet.json').read_text())
 
-def draw_b9_caption(d: ImageDraw.ImageDraw, text: str, center_x: float = 640., y: float = 638., cap_h: float = 26., ss: int = 2, *, stroke_width=None):
-    alphabet = _letters()
+def draw_b9_caption(d: ImageDraw.ImageDraw, text: str, center_x: float = 640., y: float = 638., cap_h: float = 26., ss: int = 2, *, stroke_width=None, glyphs=None):
+    alphabet = dict(_letters())
+    if glyphs:
+        for ch,(paths,advance) in glyphs.items():
+            if len(ch)!=1 or not paths or not 0 < advance <= 3 or not all(len(line)>=2 and all(math.isfinite(x) and math.isfinite(y) and abs(x)<=3 and abs(y)<=3 for x,y in line) for line in paths):
+                raise ValueError("Invalid B9 pen glyph "+repr(ch))
+            if ch not in alphabet:alphabet[ch]=paths,advance
     text = text.translate(str.maketrans("‘’“”–—", """''""--"""))
     paths, cursor = [], 0.
     for i,ch in enumerate(text):
@@ -380,7 +385,7 @@ def draw_b9_caption(d: ImageDraw.ImageDraw, text: str, center_x: float = 640., y
         d.line([((dx+x)*ss,(y+v)*ss) for x,v in stroke],fill=CAP_GRAY,width=width,joint="curve")
 
 
-def paint_b9_caption(image, text):
+def paint_b9_caption(image, text, *, glyphs=None):
     """Apply static, antialiased V29/V30 handwriting after drawing the board."""
     portrait = image.height>image.width
     scale = image.width/(1080 if portrait else 1280)
@@ -393,7 +398,7 @@ def paint_b9_caption(image, text):
     band = Image.new("RGBA", (size[0]*ss,size[1]*ss))
     # V30 logical strokes are enlarged in the final export. Match the
     # measured ink coverage of the encoded samples after antialiasing.
-    draw_b9_caption(ImageDraw.Draw(band),text,image.width/2,margin,h,ss,
+    draw_b9_caption(ImageDraw.Draw(band),text,image.width/2,margin,h,ss,glyphs=glyphs,
                     stroke_width=(3.25 if portrait else 1.75)*scale)
     band = band.resize(size,Image.Resampling.LANCZOS)
     if image.mode=="RGBA":

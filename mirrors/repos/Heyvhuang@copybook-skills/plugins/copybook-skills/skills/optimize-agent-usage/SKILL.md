@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: optimize-agent-usage
 description: "Use when Claude Code or Codex runs out of usage before the day or week is over, when asked to make a plan's limit or quota last longer, cut token use, or move work to cheaper models without the work getting worse. Checks which model names and settings the installed version accepts and which settings win, puts routine work on a cheaper main model with the strongest one kept for plans and named high-stakes reviews, sends lookup subagents to the fastest model, keeps every test and review rule, and validates the config it writes. Not for building new specialist agents from scratch."
 license: CC-BY-4.0 (see LICENSE)

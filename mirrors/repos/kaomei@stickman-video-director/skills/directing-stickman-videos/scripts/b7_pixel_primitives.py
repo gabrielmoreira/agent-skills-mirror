@@ -1,6 +1,7 @@
 """B7 sample-derived drawing primitives, not a story renderer.
 
-Python 3.9+ and Pillow 9.1+. No project-local imports, fonts, network or generation.
+Python 3.9+ and Pillow 9.1+. Built-in Latin needs no other files.
+Optional localized glyphs use b8_captions.py and a local font.
 Coordinates are logical pixels; pose geometry stays floating-point until drawing.
 Adapted from the user's approved white-C actor and bitmap type implementations.
 """
@@ -87,6 +88,28 @@ def _text(value, glyphs):
             raise ValueError(f"Invalid rectangular bitmap for {char!r}")
     return value
 
+
+def localized_glyphs(text, font=None, pixels=18):
+    """Prepare once for an entire script, preserving the grid, contrast and shadow."""
+    from b8_captions import caption_face, assert_font_coverage
+    from pathlib import Path
+    from PIL import Image, ImageDraw, ImageFont
+    chars="".join(dict.fromkeys("".join(text.upper().splitlines())))
+    if all(ch in GLYPHS for ch in chars):return GLYPHS
+    if font is None:
+        path,index,*_=caption_face(Path(__file__).resolve().parents[1]/"assets/fonts/NotoSans.ttf",chars)
+    else:
+        path,index=str(font),0
+        assert_font_coverage(path,chars)
+    face=ImageFont.truetype(path,pixels,index=index)
+    out={}
+    for ch in chars:
+        im=Image.new("L",(max(pixels,round(face.getlength(ch))),pixels+4))
+        ImageDraw.Draw(im).text((im.width/2,im.height/2),ch,anchor="mm",font=face,fill=255)
+        rows=["".join("1" if im.getpixel((x,y))>=92 else "0" for x in range(im.width)) for y in range(im.height)]
+        if not ch.isspace() and not any("1" in row for row in rows):raise ValueError("Empty bitmap for "+ch)
+        out[ch]=rows
+    return out
 
 def text_size(value, scale=1, glyphs=None):
     glyphs = GLYPHS if glyphs is None else glyphs

@@ -169,12 +169,14 @@ def draw_player(p):
     team = TEAM.get(p.get("team", "A"), TEAM["A"])
     x, y = p["at"]
     r = 1.45 * S
-    out = [f'<circle cx="{px(x)}" cy="{px(y)}" r="{r}" fill="{team["fill"]}" '
+    # an invisible, larger circle makes the dot easy to grab with a finger
+    out = [f'<circle class="hit" cx="{px(x)}" cy="{px(y)}" r="{2.6 * S}" fill="#000" fill-opacity="0"/>',
+           f'<circle class="dot" cx="{px(x)}" cy="{px(y)}" r="{r}" fill="{team["fill"]}" '
            f'stroke="{team["stroke"]}" stroke-width="2"/>']
     lab = p.get("label", "")
     if lab:
         size = 13 if len(lab) <= 2 else 10.5
-        out.append(f'<text x="{px(x)}" y="{px(y)+size*0.36}" text-anchor="middle" '
+        out.append(f'<text class="lab" x="{px(x)}" y="{px(y)+size*0.36}" text-anchor="middle" '
                    f'fill="{team["text"]}" font-size="{size}" font-weight="700">{escape(lab)}</text>')
     return out
 
@@ -231,7 +233,7 @@ def legend_items(spec):
     default = {"A": "A", "B": "B", "N": "Neutral", "GK": "GK", "S": "Server"}
     for k in ("A", "B", "N", "GK", "S"):
         if k in teams:
-            items.append(("dot", TEAM[k]["fill"], names.get(k, default[k])))
+            items.append(("dot", (TEAM[k]["fill"], k), names.get(k, default[k])))
     kinds = {a.get("type", "pass") for a in spec.get("arrows", [])}
     lab = {"pass": "Pass", "run": "Run", "dribble": "Dribble", "shot": "Shot"}
     lab.update(names.get("arrows", {}))
@@ -245,11 +247,20 @@ def legend_items(spec):
     return items
 
 
+def item_len(it):
+    """Characters to reserve for a legend item: a team named after a colour may be renamed
+    by the bib selector of the interactive board, so it gets room for the longest name."""
+    text = it[2]
+    if it[0] == "dot" and any(text.lower().startswith(n.lower()) for n in TEAM_NAMES):
+        return len(text) + 5
+    return len(text)
+
+
 def legend_rows(items, w):
     """Group legend items into rows that fit the board width."""
     rows, cur, used = [], [], 0
     for it in items:
-        size = 46 + 7.5 * len(it[2])
+        size = 46 + 7.5 * item_len(it)
         if cur and used + size > w - 32:
             rows.append(cur)
             cur, used = [], 0
@@ -264,9 +275,11 @@ def legend(rows, x, y):
     out = []
     for r, row in enumerate(rows):
         cx, cy = x, y + 24 * r
-        for kind, val, text in row:
+        for it in row:
+            kind, val, text = it
             if kind == "dot":
-                out.append(f'<circle cx="{cx+8}" cy="{cy}" r="8" fill="{val}" stroke="#ffffff" stroke-width="1.5"/>')
+                out.append(f'<circle class="key" data-team="{val[1]}" cx="{cx+8}" cy="{cy}" r="8" '
+                           f'fill="{val[0]}" stroke="#ffffff" stroke-width="1.5"/>')
             elif kind == "goal":
                 out.append(f'<rect x="{cx}" y="{cy-3}" width="18" height="6" fill="{val}" stroke="#1b1b1b"/>')
             elif kind == "cone":
@@ -276,8 +289,9 @@ def legend(rows, x, y):
                 dash = f'stroke-dasharray="{st["dash"]}"' if st["dash"] else ""
                 out.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+24}" y2="{cy}" stroke="{st["color"]}" '
                            f'stroke-width="2.4" {dash} marker-end="url(#head-{val})"/>')
-            out.append(f'<text x="{cx+30}" y="{cy+5}" fill="#ffffff" font-size="14">{escape(text)}</text>')
-            cx += 46 + 7.5 * len(text)
+            team = f' class="keytxt" data-team="{val[1]}"' if kind == "dot" else ""
+            out.append(f'<text{team} x="{cx+30}" y="{cy+5}" fill="#ffffff" font-size="14">{escape(text)}</text>')
+            cx += 46 + 7.5 * item_len(it)
     return out
 
 
@@ -351,7 +365,7 @@ def render(spec):
         body.append('</g>')
     body.append('</g>')
     for p in spec.get("players", []):
-        body.append('<g class="pl">')
+        body.append(f'<g class="pl" data-team="{escape(p.get("team", "A"))}">')
         body += draw_player(p)
         body.append('</g>')
     body.append('<g id="balls">')
@@ -378,13 +392,38 @@ def render(spec):
             f'role="img">\n<title>{title}</title>\n<desc>{sub}</desc>\n'
             + "\n".join(body) + "\n</svg>\n")
 
+BIBS = {   # fill, outline, label colour
+    "red": ("#d62828", "#ffffff", "#ffffff"), "blue": ("#1f5fbf", "#ffffff", "#ffffff"),
+    "yellow": ("#e4ff1a", "#1b1b1b", "#1b1b1b"), "green": ("#1e9e3a", "#ffffff", "#ffffff"),
+    "white": ("#ffffff", "#1b1b1b", "#1b1b1b"), "orange": ("#ff7a00", "#ffffff", "#ffffff"),
+    "black": ("#1b1b1b", "#ffffff", "#ffffff"),
+}
+
 UI = {
     "it": {"play": "▶ Guarda l'esempio", "step": "⏭ Un passo", "reset": "↺ Posizioni iniziali",
+           "undo": "↶ Annulla", "bibs": "Fratini", "orig": "colore della lavagna",
+           "colours": {"red": "Rosso", "blue": "Blu", "yellow": "Giallo fluo", "green": "Verde",
+                       "white": "Bianco", "orange": "Arancio", "black": "Nero"},
+           "teams": {"red": "Squadra rossa", "blue": "Squadra blu", "yellow": "Squadra gialla",
+                     "green": "Squadra verde", "white": "Squadra bianca", "orange": "Squadra arancio",
+                     "black": "Squadra nera"},
+           "cbwarn": "Rosso contro verde: circa 1 uomo su 12 non distingue bene questi colori. "
+                     "Meglio giallo e blu.",
+           "samewarn": "Due squadre con lo stesso colore.",
            "arrows": "Frecce sì/no", "png": "⬇ Salva PNG", "svg": "⬇ Salva SVG", "print": "🖨 Stampa",
            "hint": "Trascina i giocatori per spostarli. «Guarda l'esempio» anima palla e movimenti; "
                    "«Un passo» mostra un passaggio alla volta, per spiegarlo alla squadra.",
            "open": "Apri la lavagna interattiva", "sheet": "Lavagne"},
     "en": {"play": "▶ Play the example", "step": "⏭ One step", "reset": "↺ Starting positions",
+           "undo": "↶ Undo", "bibs": "Bibs", "orig": "board colour",
+           "colours": {"red": "Red", "blue": "Blue", "yellow": "Fluo yellow", "green": "Green",
+                       "white": "White", "orange": "Orange", "black": "Black"},
+           "teams": {"red": "Red team", "blue": "Blue team", "yellow": "Yellow team",
+                     "green": "Green team", "white": "White team", "orange": "Orange team",
+                     "black": "Black team"},
+           "cbwarn": "Red against green: about 1 man in 12 cannot tell these colours apart well. "
+                     "Yellow and blue are safer.",
+           "samewarn": "Two teams have the same colour.",
            "arrows": "Arrows on/off", "png": "⬇ Save PNG", "svg": "⬇ Save SVG", "print": "🖨 Print",
            "hint": "Drag the players to move them. \u201cPlay the example\u201d animates the ball and "
                    "the runs; \u201cOne step\u201d shows one pass at a time, to explain it to the team.",
@@ -462,19 +501,102 @@ HTML_JS = r"""
     return p.matrixTransform(svg.getScreenCTM().inverse());
   }
   var players = Array.prototype.slice.call(svg.querySelectorAll('.pl'));
+  var history = [];                       // manual moves, for "Undo"
+  function setPos(g, dx, dy) {
+    g.dx = dx; g.dy = dy;
+    if (dx || dy) g.setAttribute('transform', 'translate(' + dx + ',' + dy + ')');
+    else g.removeAttribute('transform');
+  }
+  function grab(g, x, y) {
+    var p = pt({ clientX: x, clientY: y });
+    g.sx = p.x - g.dx; g.sy = p.y - g.dy; g.ox = g.dx; g.oy = g.dy; g.drag = true;
+    g.style.cursor = 'grabbing';
+  }
+  function move(g, x, y) {
+    if (!g.drag) return;
+    var p = pt({ clientX: x, clientY: y });
+    setPos(g, p.x - g.sx, p.y - g.sy);
+  }
+  function drop(g) {
+    if (!g.drag) return;
+    g.drag = false; g.style.cursor = 'grab';
+    if (g.dx !== g.ox || g.dy !== g.oy) history.push({ g: g, dx: g.ox, dy: g.oy });
+  }
   players.forEach(function (g) {
     g.dx = 0; g.dy = 0; g.style.cursor = 'grab';
-    g.addEventListener('pointerdown', function (e) {
-      var p = pt(e); g.sx = p.x - g.dx; g.sy = p.y - g.dy; g.drag = true;
-      g.setPointerCapture(e.pointerId); g.style.cursor = 'grabbing'; e.preventDefault();
+    if (window.PointerEvent) {
+      // Pointer Events cover finger, mouse and pen on current tablets and phones
+      g.addEventListener('pointerdown', function (e) {
+        if (busy) return;
+        grab(g, e.clientX, e.clientY); g.setPointerCapture(e.pointerId); e.preventDefault();
+      });
+      g.addEventListener('pointermove', function (e) { move(g, e.clientX, e.clientY); });
+      g.addEventListener('pointerup', function () { drop(g); });
+      g.addEventListener('pointercancel', function () { drop(g); });
+      // stop the page from scrolling or zooming while a finger drags a player
+      g.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+    } else {
+      // older browsers without Pointer Events: touch events, then mouse
+      g.addEventListener('touchstart', function (e) {
+        if (busy) return;
+        var t = e.touches[0]; grab(g, t.clientX, t.clientY); e.preventDefault();
+      }, { passive: false });
+      g.addEventListener('touchmove', function (e) {
+        var t = e.touches[0]; move(g, t.clientX, t.clientY); e.preventDefault();
+      }, { passive: false });
+      g.addEventListener('touchend', function () { drop(g); });
+      g.addEventListener('touchcancel', function () { drop(g); });
+      g.addEventListener('mousedown', function (e) {
+        if (busy) return;
+        grab(g, e.clientX, e.clientY); e.preventDefault();
+        function mm(ev) { move(g, ev.clientX, ev.clientY); }
+        function mu() { drop(g); document.removeEventListener('mousemove', mm);
+                        document.removeEventListener('mouseup', mu); }
+        document.addEventListener('mousemove', mm); document.addEventListener('mouseup', mu);
+      });
+    }
+  });
+  function undo() {
+    if (busy) return;
+    var h = history.pop();
+    if (h) setPos(h.g, h.dx, h.dy);
+  }
+  // bib colours
+  var BIBS = DATA.bibs;
+  function paint(team, key) {
+    var c = BIBS[key];
+    svg.querySelectorAll('.pl[data-team="' + team + '"]').forEach(function (g) {
+      var d = g.querySelector('.dot'), l = g.querySelector('.lab');
+      if (c) { d.setAttribute('fill', c[0]); d.setAttribute('stroke', c[1]); if (l) l.setAttribute('fill', c[2]); }
+      else { d.setAttribute('fill', d.dataset.f); d.setAttribute('stroke', d.dataset.s); if (l) l.setAttribute('fill', l.dataset.f); }
     });
-    g.addEventListener('pointermove', function (e) {
-      if (!g.drag) return;
-      var p = pt(e); g.dx = p.x - g.sx; g.dy = p.y - g.sy;
-      g.setAttribute('transform', 'translate(' + g.dx + ',' + g.dy + ')');
+    svg.querySelectorAll('.key[data-team="' + team + '"]').forEach(function (k) {
+      k.setAttribute('fill', c ? c[0] : k.dataset.f);
     });
-    function stop() { g.drag = false; g.style.cursor = 'grab'; }
-    g.addEventListener('pointerup', stop); g.addEventListener('pointercancel', stop);
+    // a team named after a colour ("Squadra blu", "Blue team") takes the name of its new bibs
+    document.querySelectorAll('.keytxt[data-team="' + team + '"], .selname[data-team="' + team + '"]')
+      .forEach(function (t) {
+        if (t.dataset.t === undefined) t.dataset.t = t.textContent;
+        var orig = t.dataset.t, low = orig.toLowerCase(), txt = orig;
+        if (c) DATA.known.forEach(function (n) {
+          if (txt === orig && low.indexOf(n.toLowerCase()) === 0) txt = DATA.teams[key] + orig.slice(n.length);
+        });
+        t.textContent = txt;
+      });
+  }
+  svg.querySelectorAll('.dot,.key,.lab').forEach(function (n) {
+    n.dataset.f = n.getAttribute('fill'); n.dataset.s = n.getAttribute('stroke') || '';
+  });
+  var sels = Array.prototype.slice.call(document.querySelectorAll('select[data-team]'));
+  function checkColours() {
+    var v = sels.map(function (s) { return s.value; });
+    var warn = v.indexOf('red') >= 0 && v.indexOf('green') >= 0;
+    var same = v.some(function (x, i) { return x && v.indexOf(x) !== i; });
+    document.getElementById('cb-warn').style.display = warn ? '' : 'none';
+    document.getElementById('same-warn').style.display = same ? '' : 'none';
+  }
+  sels.forEach(function (s) {
+    s.addEventListener('change', function () { paint(s.dataset.team, s.value); checkColours(); });
   });
   var arrows = Array.prototype.slice.call(svg.querySelectorAll('#arrows .arrow'));
   var balls = svg.querySelector('#balls');
@@ -551,7 +673,8 @@ HTML_JS = r"""
   function reset() {
     if (busy) return;
     timers.forEach(clearTimeout); timers = [];
-    players.forEach(function (g) { g.dx = 0; g.dy = 0; g.removeAttribute('transform'); });
+    players.forEach(function (g) { setPos(g, 0, 0); });
+    history = [];
     mball.style.display = 'none'; balls.style.display = '';
     arrows.forEach(function (a) { a.style.opacity = ''; });
     next = 0;
@@ -582,6 +705,7 @@ HTML_JS = r"""
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source());
   }
   document.getElementById('b-play').onclick = play;
+  document.getElementById('b-undo').onclick = undo;
   document.getElementById('b-step').onclick = stepOnce;
   document.getElementById('b-print').onclick = function () { window.print(); };
   document.getElementById('b-reset').onclick = reset;
@@ -591,16 +715,36 @@ HTML_JS = r"""
 })();
 """
 
+TEAM_NAMES = [n for lang in UI.values() for n in lang["teams"].values()]
+
 
 def render_html(spec, svg, name):
     lang = spec.get("lang") or ("it" if spec.get("credit", "").startswith("Metodologia") else "en")
     ui = UI.get(lang, UI["en"])
-    data = json.dumps({"steps": build_steps(apply_kind(spec)), "name": name}).replace("</", "<\\/")
+    data = json.dumps({"steps": build_steps(apply_kind(spec)), "name": name,
+                       "bibs": BIBS, "teams": ui["teams"],
+                       "known": TEAM_NAMES}).replace("</", "<\\/")
+    names = spec.get("legend", {})
+    teams = [t for t in ("A", "B", "N") if any(p.get("team", "A") == t for p in spec.get("players", []))]
+    selects = []
+    for t in teams:
+        label = str(names.get(t, t))
+        label = label if len(label) <= 22 else label[:21] + "…"
+        opts = f'<option value="">{escape(ui["orig"])}</option>' + "".join(
+            f'<option value="{k}">{escape(v)}</option>' for k, v in ui["colours"].items())
+        selects.append(f'<label><span class="selname" data-team="{t}">{escape(label)}</span> '
+                       f'<select data-team="{t}">{opts}</select></label>')
+    bibs_bar = (f'<div class="bar bibs"><span>{escape(ui["bibs"])}:</span>{"".join(selects)}'
+                f'<span id="cb-warn" style="display:none">{escape(ui["cbwarn"])}</span>'
+                f'<span id="same-warn" style="display:none">{escape(ui["samewarn"])}</span></div>'
+                if selects else "")
     svg_inline = svg.strip()
     btn = ('<button id="b-play">{play}</button><button id="b-step">{step}</button>'
+           '<button id="b-undo">{undo}</button>'
            '<button id="b-reset">{reset}</button><button id="b-arrows">{arrows}</button>'
            '<button id="b-png">{png}</button><button id="b-svg">{svg}</button>'
-           '<button id="b-print">{print}</button>').format(**{k: escape(v) for k, v in ui.items()})
+           '<button id="b-print">{print}</button>').format(
+               **{k: escape(v) for k, v in ui.items() if isinstance(v, str)})
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -614,13 +758,18 @@ def render_html(spec, svg, name):
            font-size: 14px; cursor: pointer; }}
   button:hover {{ background: #2a72e0; }}
   .hint {{ font-size: 13px; opacity: .8; padding: 0 12px 8px; }}
+  .bibs {{ padding-top: 0; font-size: 14px; }}
+  .bibs select {{ font-size: 14px; padding: 5px; border-radius: 6px; margin-left: 4px; }}
+  #cb-warn, #same-warn {{ color: #ffd166; font-size: 13px; }}
   #board {{ padding: 0 12px 12px; }}
   #board svg {{ width: 100%; max-width: 1200px; height: auto; display: block; user-select: none; }}
-  @media print {{ .bar, .hint {{ display: none; }} body {{ background: #fff; }} #board {{ padding: 0; }} }}
+  #board .pl {{ touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }}
+  @media print {{ .bar, .hint, .bibs {{ display: none; }} body {{ background: #fff; }} #board {{ padding: 0; }} }}
 </style>
 </head>
 <body>
 <div class="bar">{btn}</div>
+{bibs_bar}
 <div class="hint">{escape(ui["hint"])}</div>
 <div id="board">
 {svg_inline}

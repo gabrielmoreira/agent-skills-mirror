@@ -11,8 +11,6 @@ Find the **cause** of a bug, failing check, crash, slowdown, or leak: the first 
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-This skill is [DEEP](../chef/roles.md) work: a wrong cause spreads to every fix built on it. When the DEEP role resolves to a model other than yours or an effort above yours, hand this skill or a narrowing step to a DEEP agent; otherwise run it in this session.
-
 ## Read-only
 
 Record `git status` before the first probe; the user's tree ends the same. Probes, triggers, and added logging live in a scratch folder (`mktemp -d`) or a throwaway worktree, and nothing gets committed. To drive the running app, take the project's verification skill (`.agents/skills/verify-*/`, found as step 2 of `../verify/SKILL.md` says) for its Launch, Doctor, and Drive, inside its fake world; without one, build a fake world as `../verify/SKILL.md` describes. Reproducing is not verifying: the pass or fail verdict on a fix stays with the verify skill. Production, real users' data, and the user's accounts stay untouched, unless the user explicitly hands over a live process to inspect.
@@ -35,7 +33,7 @@ Capture a CPU profile, heap snapshot, or trace from the process, reduce it to th
 
 ## Existing capture
 
-When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only [MECHANICAL](../chef/roles.md) agent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
+When the user hands over a profile, trace, heap dump, or log they already captured, load it into SQLite, one row per sample or frame, and answer with queries. A large capture can go to a read-only MECHANICAL agent that returns only the query results. Without both a before and an after capture, the result is the **strongest hypothesis**, never a confirmed cause.
 
 ## Reply
 

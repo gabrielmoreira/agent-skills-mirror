@@ -34,7 +34,7 @@ Map what the project already has before judging any of it:
 - **Spec files**: `DESIGN.md` anywhere in the repo, every theme token file, light and dark values, and design docs under `docs/`.
 - **Conventions**: the test runner and where tests live, lint rules, the docs folder, and any decision records the design system must respect.
 
-With subagents, map in parallel, as [MECHANICAL](../chef/roles.md) agents. Done when you hold, each with its path: the stack and UI libraries, the existing module or "none", every spec file, and the test setup.
+With subagents, map in parallel, as MECHANICAL agents. Done when you hold, each with its path: the stack and UI libraries, the existing module or "none", every spec file, and the test setup.
 
 ## 2. Critique what exists
 

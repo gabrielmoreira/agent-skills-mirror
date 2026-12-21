@@ -5,7 +5,8 @@
 import acting from './b-acting.cjs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import {resolveCaptionFont,fontId} from './b-caption-font.mjs';
+import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
 import { clamp, lerp } from './b-code-motion-kit.mjs';
 
 const INK = '#1E1C1A';
@@ -46,18 +47,36 @@ export function computeSpeechLevels(audioPath, duration, fps = 30, leadSeconds =
   return levels;
 }
 
-// Builds clean skin-matched mid & open mouth head variants from one closed-mouth Mei head sprite (0.0px drift).
-export function buildB5MouthVariants(presClosed) {
+// Builds clean skin-matched mid & open mouth head variants from one preloaded closed-mouth head sprite (0.0px drift).
+// Load before entering the synchronous frame loop. Never assume the example face geometry.
+export async function loadB5Host({closed,mid,open,mouth,masked=false}={}) {
+  if (!closed || !!mid!==!!open || (masked && (mouth||open))) throw Error('Provide closed + mouth, three aligned poses, or closed + masked');
+  const poses=await Promise.all((mid?[closed,mid,open]:[closed]).map(uri=>loadImage(uri)));
+  const {width:w,height:h}=poses[0];
+  for(const im of poses){
+    if(!w||!h||im.width!==w||im.height!==h)throw Error('B5 head poses need identical canvases');
+    const c=createCanvas(w,h).getContext('2d');c.drawImage(im,0,0);
+    const pixels=c.getImageData(0,0,w,h).data;
+    if(!pixels.some((v,i)=>i%4===3&&v>100)||!pixels.some((v,i)=>i%4===3&&v<10))
+      throw Error('Use a visible transparent cutout, never an empty head or opaque rectangle');
+  }
+  if(masked||mid)return {closed:poses[0],mid:poses[1]||poses[0],open:poses[2]||poses[0]};
+  if(!mouth||![mouth.x,mouth.y,mouth.width].every(Number.isFinite))throw Error('Measure mouth center x,y and width relative to the actual head canvas, or provide aligned poses');
+  return buildB5MouthVariants(poses[0],mouth);
+}
+export function buildB5MouthVariants(presClosed,anchor) {
   const w = presClosed.width;
   const h = presClosed.height;
+  const mx=w*(anchor?.x??.505),my=h*(anchor?.y??.749), k=(anchor?.width??.12)/.12;
+  if(![mx,my,k].every(Number.isFinite)||k<=0||mx<w*.095*k||mx>=w*(1-.095*k)||my<h*.06*k||my>=h*(1-.06*k))throw Error('B5 mouth outside head canvas');
   const make = (mode) => {
     const c = createCanvas(w, h);
     const ctx = c.getContext('2d');
     ctx.drawImage(presClosed, 0, 0);
-    const px = ctx.getImageData(Math.round(w * 0.505), Math.round(h * 0.705), 1, 1).data;
+    const px = ctx.getImageData(Math.round(mx), Math.round(my-h*.044*k), 1, 1).data;
     const skinColor = px[3] > 200 ? `rgb(${px[0]}, ${px[1]}, ${px[2]})` : '#F7DAC5';
-    const mx = w * 0.505;
-    const my = h * 0.749;
+    if(anchor&&px[3]<=200)throw Error('B5 mouth anchor samples transparency. Supply aligned poses');
+    ctx.translate(mx,my);ctx.scale(k,k);ctx.translate(-mx,-my);
 
     ctx.fillStyle = skinColor;
     ctx.beginPath();
@@ -115,9 +134,10 @@ export function drawB5PaperBackground(ctx, paperTex = null, width = 1920, height
 
 // Official B5 2-line semantic word-flash caption cards aligned to exact words.json timestamps.
 // captionGroups: [{ lines: [[wordIdx, ...], [wordIdx, ...]], key: keywordWordIdx }, ...]
-let b5CaptionFace;
+const b5Faces=new Set();
 export function drawOfficialB5Captions(ctx, t, words, captionGroups, duration, width = 1920) {
-  const s = width / 1920;
+  const portrait=ctx.canvas && ctx.canvas.height>width;
+  const s = width / (portrait?1080:1920);
   const gi = captionGroups.findIndex((g, i) => {
     const gStart = words[g.lines[0][0]]?.start ?? 0;
     const nextIdx = captionGroups[i + 1]?.lines?.[0]?.[0];
@@ -127,24 +147,31 @@ export function drawOfficialB5Captions(ctx, t, words, captionGroups, duration, w
   if (gi < 0) return;
   const grp = captionGroups[gi];
   const cardStart = words[grp.lines[0][0]]?.start ?? 0;
-  b5CaptionFace ||= GlobalFonts.registerFromPath(fileURLToPath(new URL('../assets/b5/example/assets/fonts/Instrument-Sans-1.ttf',import.meta.url)),'B5Instrument');
-  if(!b5CaptionFace)throw Error('B5 Instrument Sans is missing');
+  const phrase=words.map(x=>x.word).join('');
+  const font=resolveCaptionFont(fileURLToPath(new URL('../assets/b5/example/assets/fonts/Instrument-Sans-1.ttf',import.meta.url)),phrase,'B5');
+  const family='B5Instrument'+fontId(font).slice(0,12);
+  if(!b5Faces.has(family)){
+    if(!GlobalFonts.registerFromPath(font,family))throw Error('B5 caption font registration failed');
+    b5Faces.add(family);
+  }
   const fontSize = Math.round(62 * s);
   const lineH = 80 * s;
-  const baseY = (grp.lines.length===3?205:230)*s;
-  const left = 1212 * s;
+  const baseY = (portrait?275:grp.lines.length===3?205:230)*s;
+  const left = (portrait?74:1212)*s;
 
   ctx.save();
   ctx.letterSpacing = (-1.8*s)+'px';
   ctx.textAlign = 'left';
-  ctx.font = `700 ${fontSize}px "B5Instrument"`;
+  ctx.font = `700 ${fontSize}px "${family}"`;
   ctx.textBaseline = 'middle';
 
   grp.lines.forEach((lineIndices, li) => {
     const cy = baseY + li * lineH;
     const widths = lineIndices.map(wi => ctx.measureText(words[wi]?.word || '').width);
-    const spaceW = 14 * s;
-    const totalW = widths.reduce((a, b) => a + b, 0) + Math.max(0, widths.length - 1) * spaceW;
+    const spaceW = lineIndices.some(i=>/[\p{Script=Han}\p{Script=Kana}\p{Script=Hira}]/u.test(words[i]?.word))?0:14*s;
+    // Preserve connected CJK writing. Give only the highlighted word a gutter.
+    const gapAfter = pos => spaceW || (lineIndices[pos]===grp.key || lineIndices[pos+1]===grp.key ? 13*s : 0);
+    const totalW = widths.reduce((a, b) => a + b, 0) + widths.slice(1).reduce((a,_,pos)=>a+gapAfter(pos),0);
     if (left+totalW+10*s > width-64*s) {
       ctx.restore();
       throw Error('B5 caption exceeds card. Regroup at a spoken phrase boundary');
@@ -155,7 +182,7 @@ export function drawOfficialB5Captions(ctx, t, words, captionGroups, duration, w
       const wObj = words[wi];
       if (!wObj) throw Error('B5 missing word in caption card');
       const wW = widths[pos];
-      if(t < wObj.start) { cx+=wW+spaceW; return; }
+      if(t < wObj.start) { cx+=wW+gapAfter(pos); return; }
       const u = clamp((t - wObj.start) / 0.2);
       const isKey = wi === grp.key;
       const yOff = (1 - easeOutCubic(clamp((t - cardStart) / 0.12))) * 6 * s + (1 - easeOutCubic(u)) * 4 * s;
@@ -165,14 +192,17 @@ export function drawOfficialB5Captions(ctx, t, words, captionGroups, duration, w
         ctx.globalAlpha = clamp(u * 1.4);
         ctx.fillStyle = HIGHLIGHT_RED;
         ctx.beginPath();
-        ctx.roundRect(cx - 10 * s, cy + yOff - 32 * s, wW + 20 * s, 64 * s, 4 * s);
+        const m=ctx.measureText(wObj.word);
+        const above=spaceW ? 32*s : Math.max(32*s,m.actualBoundingBoxAscent+6*s);
+        const below=spaceW ? 32*s : Math.max(32*s,m.actualBoundingBoxDescent+6*s);
+        ctx.roundRect(cx - 10 * s, cy + yOff - above, wW + 20 * s, above+below, 4 * s);
         ctx.fill();
         ctx.restore();
       }
 
       ctx.fillStyle = isKey && u > 0.35 ? '#FFFFFF' : mixHex(MUTED_WORD, INK, easeOutCubic(u));
       ctx.fillText(wObj.word, cx, cy + yOff);
-      cx += wW + spaceW;
+      cx += wW + gapAfter(pos);
     });
   });
 

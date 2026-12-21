@@ -51,7 +51,7 @@ version, revision and platform) before launch.
    visibly displayed embedded host UI are separate verification steps.
 
 For a new install, follow
-[INSTALL.md](https://github.com/ZSeven-W/openpencil/blob/main/packages/op-codex/INSTALL.md).
+[INSTALL.md](https://github.com/ZSeven-W/op-studio/blob/main/packages/op-codex/INSTALL.md).
 Installing `@zseven-w/codex-openpencil` globally via npm (without `--omit=optional`)
 and running `codex-openpencil setup` verifies an isolated native edit/save/reopen
 before installing the plugin, registers the current Node executable privately, and
@@ -76,7 +76,7 @@ Never mistake a successful install for a verified live canvas.
    The plugin's launcher uses the Node.js 22+ executable registered by setup, then
    known local Node locations if needed; it never starts a managed runtime to solve
    discovery.
-3. For a missing editor, use the official [OpenPencil installation instructions](https://github.com/ZSeven-W/openpencil).
+3. For a missing editor, use the official [OpenPencil installation instructions](https://github.com/ZSeven-W/op-studio).
    When launch is within the user's request, run `op start`, then enable MCP
    in the editor's Agent Settings. An old `op` binary may not discover the current
    Rust editor; trust the bridge doctor and editor state over that binary's status.

@@ -93,7 +93,7 @@ Done when the plan validates.
 ## 4. Hand off the fixes (pipeline)
 
 1. Post the reject and clarify replies: `scripts/post_replies.sh resolution-plan.json`. It holds accepted items back until their fix is published and never posts on needs-human items.
-2. Hand the plan to a fresh [BUILD](../chef/roles.md) agent with this brief, naming the fixing skill the user named, with its SKILL.md's absolute path, in place of the implement skill; without subagents, follow the implement skill yourself under the brief's rules, working from the plan alone:
+2. Hand the plan to a fresh BUILD agent with this brief, naming the fixing skill the user named, with its SKILL.md's absolute path, in place of the implement skill; without subagents, follow the implement skill yourself under the brief's rules, working from the plan alone:
    > Follow the implement skill at <skill-dir>/../implement/SKILL.md to fix the items in <absolute path>/resolution-plan.json that have verdict accept and an order, lowest order first; items sharing an order share one fix commit, which its red test commit may precede. These rules win over the skill's. Each item's fix_brief says what must change and how to check it, and it is the whole spec: change nothing else. Skip the skill's review step: each fix is checked against its brief after you report, and the PR's reviewers check it too. Commit only the files you changed (never resolution-plan.json or resolution-report.md), and push to <branch> on top of its history: others share the branch. Leave the other items, the review threads, and the merge alone. Report each item id with the commit SHA that fixed it, or why it can't be done.
 3. The fixer doesn't judge. A brief it can't meet comes back to you, and you decide that item again.
 

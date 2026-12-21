@@ -110,6 +110,12 @@ If one MCP server serves several conversations, send the conversation ID in each
 absolute path. When the process starts outside the working folders, use `--no-workspace` or
 `OPEN_ARTIFACTS_NO_WORKSPACE=1` to omit the process's own folder.
 
+A process started in a folder nobody works in needs neither: the bridge never takes the root of a drive, the temporary
+folder or Windows' own folder for a workspace (a project inside one still counts). Desktop chat apps start their MCP
+servers there, as the Gemini app does in `/private/tmp`. If such a bridge has no session id either, and your profile
+is `L1` with no `sessionEnv` and no `hookDialect`, it sends the session `app`. All the app's chats are then one session,
+so what one chat made is `mine` in the next, and comments wait for that session. The `gemini` profile works this way.
+
 Without an ID, the daemon checks for a process unique to one session, then for a single recent session of your
 app in the supplied workspace, if any. A shared parent and the order of hooks cannot identify a conversation.
 If several sessions match, a new artifact has no owner and comments wait for handover. A known workspace still

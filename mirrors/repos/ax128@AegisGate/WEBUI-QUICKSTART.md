@@ -84,6 +84,9 @@ docker compose exec aegisgate cat config/aegis_gateway.key
 - 登录接口：`POST /__ui__/api/login`
 - 登录请求体：`{"password":"<gateway_key>"}`；成功后只会下发 UI session cookie
 - 登录后应调用 `GET /__ui__/api/bootstrap`，从返回的 `ui.csrf_token` 读取当前会话的 CSRF token
+- 运行态概览：`GET /__ui__/api/overview`，与 `/ready` 共用同一套检查快照，只返回安全摘要
+- 低基数统计：`GET /__ui__/api/observability/summary|timeseries|facets?window=15m|1h|24h|7d`
+- 配置历史：`GET /__ui__/api/config/history`；回滚：`POST /__ui__/api/config/rollback`，必须带具体 `If-Match`
 - 对 `__ui__/api/*` 的非只读请求（除 `POST /__ui__/api/login` 外的 `POST`/`PUT`/`PATCH`/`DELETE` 等），都必须携带请求头 `x-aegis-ui-csrf: <token>`
 - 只读接口（`GET` / `HEAD` / `OPTIONS`）不需要这个 Header
 
@@ -113,6 +116,7 @@ curl -X POST http://127.0.0.1:18080/__ui__/api/rules/pii_patterns \
 | 端点 | `If-Match` | 不带该头时 |
 | --- | --- | --- |
 | `/__ui__/api/config`、`/__ui__/api/rules/*`、`/__ui__/api/rules_action_map`、`/__ui__/api/compose/*`、`/__ui__/api/redact_values` | **有则校验、无则放行** | 行为与加该头之前完全一致，既有脚本无需改动 |
+| `POST /__ui__/api/config/validate`、`POST /__ui__/api/config/apply`、`POST /__ui__/api/config/rollback` | **强制**，必须是具体的 ETag 值 | 直接拒绝 |
 | `PATCH /__ui__/api/request_redaction/settings` | **强制**，必须是具体的 ETag 值 | 直接拒绝 |
 
 这条端点强制要求是有意为之：它是新增端点，不存在早于该头的客户端；而它的每个操作都在重写调用方当时正看着的那份列表（relaxed 集成员、自定义规则物化、清理失效引用），"没带头就按当前内容写"在这里等同于盲写。
@@ -143,7 +147,8 @@ curl -X POST http://127.0.0.1:18080/__ui__/api/config \
 ## 4. UI 能力
 
 - **首次上手引导**：概览页给出「登录 → 注册上游 Token → 复制 Base URL」三步清单，未完成的那一步直接带动作按钮；已有 Token 或已配置 `AEGIS_UPSTREAM_BASE_URL` 时自动折叠
-- 查看服务状态、监听地址、安全级别、默认上游
+- 查看服务状态、监听地址、安全级别、默认上游；概览页读取 `GET /__ui__/api/overview`，展示就绪状态、配置/规则代数和固定数量告警
+- **配置历史**：只显示字段名、来源和状态；回滚前确认字段摘要，不回显敏感值。回滚复用配置事务的锁、ETag 和 `pending_restart` / `degraded` 语义
 - 编辑运行参数，共 113 项，按 8 个分区呈现：基础设置、存储与保留、限额与超时、安全策略、访问控制、协议转换与路由、v2 代理、控制台
   - 侧栏顶部有**全局搜索**，一次过滤全部 8 个分区，无命中的分区连同导航项一起折叠；快捷键 `/` 聚焦当前可见分区的搜索框
   - 每个分区带搜索框；字段按用途分组，并标注对应的环境变量名与默认值
@@ -159,12 +164,16 @@ curl -X POST http://127.0.0.1:18080/__ui__/api/config \
   - 编辑框内置**正则试验场**：粘一段文本，实时高亮这条正则命中的位置
   - 动作映射（block / review / sanitize / pass）
 - 请求统计仪表盘：总请求、脱敏替换、危险内容替换、拦截、穿透五个维度，按小时/按天查看
+  - 可切换 `15m` / `1h` / `24h` / `7d` 窗口，并展示 closed 摘要、disposition facets 与时序点数
+  - P95 仅为 bucket 估算；旧五项 totals 保持兼容
 - **审计日志检索**：查询网关逐请求写下的结构化审计记录
-  - 筛选：时间区间、路由、处置（allow / block / sanitize / review / pass）、最低风险分、安全标签、全文关键词
+  - 筛选：时间区间、路由、处置（allow / block / sanitize / review / pass）、最低风险分、安全标签、事件前缀、精确 `request_id`、全文关键词
+  - 时间按 UTC 解释和提交；筛选状态写入 URL 时不含全文关键词
   - 概览卡片：样本数、拦截数、风险分分布、最活跃路由、最常见安全标签
+  - 页面展示事件 facets；填写 `request_id` 后可查看 timeline，同时匹配业务 `request_id` 与控制面 `control_request_id`
   - 点击任意行展开完整 JSON；支持按当前筛选导出 JSONL / CSV
   - 反向分块读取并设有单次扫描字节上限，日志涨到几百 MB 也不会拖垮网关
-  - 同页可浏览危险响应样本（按日期切分，默认只含 sha256 与长度，不含原文）
+  - 同页可浏览危险响应样本（按日期切分，默认只含 sha256 与长度，不含原文）；支持 cursor 分页和 `request_id` 关联，查看或导出原文需要确认
 - Token 管理：注册/编辑/删除/重命名
   - 列表直接给出**客户端 Base URL**（`<origin>/v1/__gw__/t/<token>`）并支持一键复制
   - 上游地址即时校验：缺 `http(s)://`、缺主机名、带查询参数或 `#` 片段会当场拦下，填成 `/chat/completions` 这类具体端点会提示改回 base URL
@@ -179,7 +188,7 @@ curl -X POST http://127.0.0.1:18080/__ui__/api/config \
 
 ### 4.1 哪些配置改完需要重启
 
-保存配置会写入 `config/.env` 并触发热更新，但安全关键项在启动时固定（`hot_reload._IMMUTABLE_FIELDS`），热更新不会生效。这类字段在配置页上带 **需重启** 徽章，保存后页面会给出提示条和「重启网关」按钮，不再报告一次并未发生的热重载。
+保存配置会写入运行时配置目录中的 `.env`（`AEGIS_CONFIG_DIR`，否则 `<cwd>/config/.env`）并触发热更新。配置页会显示当前解析到的配置目录和 `.env` 路径。有效值优先级与启动相同：进程环境变量 > `.env` > 默认值。被进程环境覆盖的字段在配置页只读；若请求仍提交这些字段，返回 `409 source_conflict` 且不写盘。控制台只提交本次变更字段。安全关键项在启动时固定（`hot_reload._IMMUTABLE_FIELDS`），热更新不会生效。这类字段在配置页上带 **需重启** 徽章，保存后页面会给出提示条和「重启网关」按钮，不再报告一次并未发生的热重载。
 
 配置页上可编辑、需要重启才生效的字段（即 `_IMMUTABLE_FIELDS` 的 26 项减去不在配置页开放的 `gateway_key`，共 25 项）：
 
@@ -203,6 +212,8 @@ curl -X POST http://127.0.0.1:18080/__ui__/api/config \
 改完这些项，请用本页的「重启网关」按钮，或执行 `docker compose restart aegisgate` / `python aegisgate-local.py restart`。**注意**：设了 `AEGIS_TRUSTED_PROXY_IPS` 之后，仅把 `AEGIS_XFF_STRICT_INTERNAL=false` **回滚不了** client IP 与限流键的变化；配置侧回退是清空该变量并重启。完整的不可热更新清单见 [config/README.md](config/README.md) 的「热更新说明」。
 
 ### 4.2 上游连通性测试
+
+Token 更新和删除走 `PATCH/DELETE /__ui__/api/tokens`，请求体携带目标 Token，避免把 Token 放进 URL。旧的 `PATCH/DELETE /__ui__/api/tokens/{token}` 仅作兼容层，审计和日志会把该路径写成 `/__ui__/api/tokens/{token_compat}`。
 
 Token 表单里的「测试连通性」按钮对应 `POST /__ui__/api/tokens/probe`，由**网关**向你填的上游发一次请求，把结果直接显示在表单里。上游返回 `401` / `403` 会被标为正常——说明地址通了，只是要带上客户端自己的 API key。
 

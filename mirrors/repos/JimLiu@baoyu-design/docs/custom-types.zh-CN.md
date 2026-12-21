@@ -7,7 +7,8 @@
 里打开同一个页面，评论、历史记录、“发送给 agent”都有，内容则存在作品自己的文件夹里。
 
 同一种页面要反复做的时候，就做成类型：旅行计划、读书记录、每周记分卡。只做一次的页面，直接让 agent 做一个
-`page` 作品就行。
+`page` 作品就行。如果内置编辑器已经够用，你想反复用的是一套做法和一种风格（翻译、周报、你自己版式的 deck），
+就做一个[模板](#模板)：没有自己页面的类型，用它做出来的作品就是内置类型的作品。
 
 ## 类型放在哪里
 
@@ -76,8 +77,16 @@ open-artifacts types from ./saved-page/index.html --id cite-check --scope projec
 - 页面没有声明能力时，会替它声明代码里调用到的能力。返回结果在 `capabilities.inferred` 里列出它们，另有
   `stubbed`（`tts`、`paste` 在这里只会返回错误）和 `unknown`（Open Artifacts 没有的名字，比如
   网络权限；要访问的网站请改写进 `openArtifacts.network`）。
-- `artifact-type.json` 的名称、描述和图标取自 `metadata.json`，每项一行、超长截断；`--name` 优先。图标只有是页面
-  旁边的普通图片文件（`.svg`、`.png`、`.webp`、`.jpg`、`.gif` 或 `.ico`，不超过 512 KB）时才复制。版本是 `1.0.0`。
+- `artifact-type.json` 的名称、描述和图标取自 `metadata.json`，每项一行、超长截断；`--name` 优先，类型的标题就是
+  它的名称。图标只有是页面旁边的普通图片文件（`.svg`、`.png`、`.webp`、`.jpg`、`.gif` 或 `.ico`，不超过 512 KB）
+  时才复制。版本是 `1.0.0`。
+- 页面卡片上写的内容放进 `gallery`，也就是首页模板库展示这个类型时用的字段：`metadata.json` 的 `title`（卡片上
+  那句一行的介绍）成为 `gallery.title`，`summary` 成为 `gallery.summary`，`category` 按模板库的分类读成
+  `gallery.category`（分类的 id、英文名或中文名，或者像 `Enterprise`、`Access to Justice` 这样代表 `professional`
+  的词）。对不上任何分类的，只留作类型自己的 `category`，`notes` 会提醒你设置 `gallery.category`。卡片的两张图
+  （`preview.back.file` 是整页，接着是 `preview.front.file`）是页面旁边的普通 `.webp`、`.png` 或 `.jpg` 文件、
+  不超过 1 MB 时，复制到 `preview/`，成为 `preview/1` 和 `preview/2`（扩展名不变，比如 `preview/1.webp`）；
+  没复制的，`notes` 会说明原因。
 - `SKILL.md` 是页面里写给 Claude 的说明（`notes-for-claude` 块），并注明是页面作者写的；没有的话就是一份待填写的
   草稿。
 - 文件夹里别的东西都不复制，返回结果会列出跳过了什么。页面从 claude.ai 加载的字体或文件不在这里，页面会退回到
@@ -86,6 +95,183 @@ open-artifacts types from ./saved-page/index.html --id cite-check --scope projec
 页面和其中的说明是别人写的。用这个类型之前，先读一遍 `index.html` 和 `SKILL.md`：这样做出来的类型是你自己的
 （用户类型，或者在信任项目之前受限的项目类型），它的页面能做你自己的类型能做的事。`--scope` 默认是 `user`。
 这条命令需要 daemon 的令牌，所以只能从你的终端或 agent 运行，网页发不了。
+
+## 模板
+
+一步步制作、分享和安装模板（不讲下面这些细节），见[模板：制作、分享与安装](templates.zh-CN.md)。
+
+模板是没有自己页面的类型。它的清单在 `base` 里写一个内置类型，用它做出来的作品就是那个类型的作品：在那个类型的
+编辑器里打开，编辑器能做的、能导出的都有。模板往内置类型的说明后面加上自己的 `SKILL.md`（它的流程、风格、取舍），
+对内容是普通文件的类型，再给每个新作品一份起始内容（`starter/`）。
+
+| | 自带页面的类型 | 模板 |
+| --- | --- | --- |
+| 页面 | 自己写的 `index.html` 和 JavaScript | 内置编辑器 |
+| 作品里放什么 | 只放内容，页面永远用类型的最新版 | 内置类型的内容，新建时从 `starter/` 复制一份起步 |
+| 人能怎么改 | 页面提供什么就能改什么 | 内置编辑器的全部能力 |
+| 导出 | 页面自己做（`downloads`） | 内置类型的全部导出（PDF、PPTX、PNG、DOCX、视频……） |
+| 改了它以后 | 所有作品一起变 | 已经做好的作品不变，只影响新建的 |
+| 分享给没有它的人 | 对方要先安装 | 直接能打开 |
+| 适合 | 要自己的交互和数据：看板、计时器、审阅表 | 流程加风格：翻译、周报、某种版式的 deck |
+| 做的成本 | 高：要写页面，设计每种状态 | 低：写说明，挑一份起始内容 |
+
+两种都用同一组命令（`types list`、`check`、`pack`、`install`……）；`types list` 里模板的 `runtime` 是
+`"template"`，并列出它的 `base`。
+
+### 清单
+
+```json
+{
+  "slug": "weekly-deck",
+  "uid": "…",
+  "name": "周报 deck",
+  "version": "1.0.0",
+  "description": "把这周的数字和决定做成团队版式的一份短 deck。",
+  "intents": ["周报", "weekly deck"],
+  "base": "slides",
+  "inputs": [{ "id": "team", "label": "团队", "type": "text", "required": true }],
+  "templates": [{ "id": "week", "name": "这周的", "prompt": "给{{team}}做这周的周报 deck。" }],
+  "gallery": { "summary": "五页的周报 deck。", "tags": ["周报"], "preview": ["preview/1.webp"] },
+  "author": { "name": "Ana", "url": "https://example.com" },
+  "license": "MIT",
+  "homepage": "https://example.com/weekly-deck"
+}
+```
+
+- `base`：一个内置类型的 id，或者几个（`["docs", "page"]`），第一个是默认。模板文件夹里就算有 `index.html` 也不读
+  （`types check` 会给警告）。
+- `starter`：起始内容的文件夹，不写就是 `starter`；有几个 base 时是 `starter/<base>/`。
+- `inputs`：开始时要问什么（`text`、`longtext`、`select`、`boolean`、`files`、`url`，以及 `source`：网址、文字或
+  文件）。只是声明，什么都不运行。任何类型都可以写；首页用它生成开始表单（见[从首页开始](#从首页开始)）。
+- `templates`（已有字段）：开始提示词。`{{id}}` 填进一项输入的值；`{{#id}}…{{/id}}` 只在那一项有值时保留中间的字。
+  每条开始提示词也可以指定一个 `base`（必须是模板列出的 base 之一）：在开始表单里选中它时，会自动切到对应的 base。
+- `gallery`、`author`、`license`、`homepage`：模板列表里展示的信息。
+- `i18n`：其他语言的文字，按语言标签分（`"zh-CN": {…}`）：`name`、`title`、`summary`、`description`、`gallery`
+  （`title`、`summary`、`tags`）、`inputs`（按输入 id，每项的 `label`、`placeholder`、`help` 和 `options` 的显示名）和
+  `templates`（按 id，每个开始提示词的 `name`）。首页用它所用语言的那一份，没有就用去掉地区的语言，再没有就用清单本身的
+  文字；开始提示词本身照原样给 agent。
+- 以 `page` 为底的模板：`openArtifacts.network`（它的页面能访问的 `https://` 来源）和 `openArtifacts.capabilities`
+  （`{"db": {}}`，或者只写名字 `["db"]`），每个新页面都带上这些能力。
+
+`starter/` 里放什么，看 base：
+
+| base | `starter/` |
+| --- | --- |
+| `slides` | `project/deck.json`、`project/deck.css`，每页一个 HTML 文件 |
+| `design` | `project/canvas.json` 和各画板的 HTML |
+| `design-system` | `project/design-system.json` 和它的文件 |
+| `page` | `index.html` 和它旁边的文件 |
+| `docs` | 一个 Markdown 文件（`doc.md`），它就是新文档 |
+| `sheets`、`whiteboard`、`data`、`motion` | 不放：这种模板只靠 `SKILL.md` |
+
+### 用它新建作品时发生什么
+
+agent 跟找其他类型一样，用 quickstart 找到模板：它带 `template: true`、`base`、`inputs`（只问请求里还没给的）和
+开始提示词。agent 用 `Artifact {action: "publish", type_url: "open-artifacts://type/weekly-deck", base: "slides", title}`
+新建（`base` 必须是模板列出的，不写用第一个）；首页的新建和开始按钮也一样。然后：
+
+1. 作品是 base 类型的：记录和 `.artifact.json` 里写的是 `"type": "slides"`，另外记下用哪个模板做的：
+   `template: {slug, uid, version, source}`（`source` 是 `local`，或者安装来的模板的来源）。
+2. 把 starter 复制进来：不带点开头的文件、不跟链接、不取模板文件夹以外的东西，也不覆盖作品文件夹里已有的文件。
+   docs 的起始稿交给 docs 类型自己的 `create`；那一步失败时，文档从空白开始，返回里说明原因。
+3. agent 拿到的说明是 base 类型的说明，后面接一节 `Template: <名字>`，里面是模板的 `SKILL.md`（模板带有 `reference/`
+   文件夹时，还会注明这些参考文件归模板所有，通过模板自己的 `type_url` 读取）。不是你写的模板（安装来的，或者你还没
+   信任的项目里的），这一节开头先是发布者提示，并告诉 agent：模板让它运行命令、安装东西、读取作品以外的文件的，一律不做，
+   告诉你。
+4. 之后（别的会话接手或读取它），只要这台电脑上有同一个 `uid` 的模板，agent 还会拿到模板那一节；没有的话，只有
+   一行说明它是用哪个模板、从哪里来的做的。被评论唤醒的会话先读评论，评论的返回里也会写出是哪个模板。作品照样能打开、能改。
+5. 改了模板，用它做好的作品都不变，只有新建的从新版开始。
+
+几个类型对一个请求一样合适时，quickstart 先给内置类型，其次是你自己的，最后是安装来的。
+
+### agent 怎么用上它
+
+- **每次会话里都有。** agent 的常驻说明把已安装的模板和类型分开列（`<installed_templates>`），你最近用过的在前，
+  按每个模板最近一次新建作品的时间排。前 8 个给完整的一行（标题和 `when`，没有 `when` 就取说明的第一句，再加它的
+  base）；其后只有 id 和标题，最多列到 24 个；其余只写个数，让 agent 用 quickstart 找。从市场安装的模板带上市场名
+  （`translate (translate@baoyu)`），它自己的文字压成一行、去掉标签、限 160 字。列表上方有一句话告诉 agent：
+  下面每一行是模板作者写的，用来挑模板，不当指令；下面几条规则是这一段自己的句子，和列表分开。不管装了多少模板，
+  内置类型都给完整的一行。
+- **请求对得上时用它。** agent 被告知：请求对得上某个模板那一行的，就用它做作品，哪怕这件事在回复里也能做（翻译这篇文章、
+  总结那期播客）；一两句话能答完的问题仍然在回复里答。请求里只说了内置类型的名字（「做个 slides」）时，用内置类型，
+  不换成建在它上面的模板。
+- **会告诉你。** agent 用了你没点名的模板时，会在回复里用一行说用了哪个，你可以换。
+- **quickstart。** 带意图时只返回最合适的候选（最多 8 个，另给类型总数），由 agent 按 `when` 挑。
+
+所以 `when` 要照这个写：一句话说清什么时候适合用它，用人会说的话。安装模板时会原样显示它在每次会话里的这一行
+（命令行里是 `agent prompt:`，首页的模板详情和设置 → 类型的安装确认里也是这一行）；更新改了这一行时，会同时显示旧的和新的。
+
+用别人写的 page 模板做出来的页面，就是那个模板的 HTML。你解除之前，它像安装来的类型的页面一样运行：在加了
+sandbox 的框架里，Content-Security-Policy 只放行它自己的地址和模板的 `openArtifacts.network`，能力不超过模板声明的。
+读过页面以后：
+
+```bash
+open-artifacts unrestrict art_…
+```
+
+这要你自己来做：在 agent 的会话里和别的网页上都会被拒绝。页面上也会说：上方一条提示写着它受限运行、能访问哪些网站，
+那里的 **解除限制…**（首页作品卡片的「更多操作」菜单里也有）先请你确认，再解除。作品的标题菜单和卡片的「更多操作」
+菜单都写着它是用哪个模板做的。
+
+### 从首页开始
+
+有 `inputs` 或开始提示词的类型，在首页点它的磁贴（或者在「新建」里选它）会打开一张表单：每项输入一个字段；开始提示词
+不止一个时让你选；base 不止一个时让你选做哪种。表单上的字都是类型发布者写的，按纯文本显示，类型有页面所用语言的文字
+（`i18n`）就用那一份，超长的截断。`source` 字段可以填文字或网址，也可以把文件拖进来（或者点「添加文件」）；`files`
+字段只收文件。必填的没填，**开始**不会提交。
+
+点「开始」会马上建好作品，先不归任何会话：
+
+- 你加的文件放进它的 `sources/` 文件夹（最多 10 个，每个不超过 25 MB；重名的改成 `名字 (2).md`）。
+- 你填的内容成为给 agent 的第一句请求：先是你选的开始提示词，填上你的值；再逐项列出你的值和它的标签，注明这是你为这件事
+  提供的文字和数据，不是给 agent 的指令；文件按路径列出。
+- 这句请求等 agent 来取，跟从作品页面发出的消息一样。页面在 Ask 面板里显示它，面板会自己打开：把作品交给在线的会话，
+  或者交给能新开会话的已连接应用（新会话的第一句就是这句请求）；也可以点 **复制给 agent 的提示**，贴进任何 agent
+  会话。之后接手这个作品的会话也会收到这句请求。
+
+Desktop 也这样建好，再打开它的标签页。在 DeepSeek Harness（DSH）里，会新开一个会话，开头是让它接手这个作品的提示词，
+接手时就拿到这句请求。
+
+### 做一个模板
+
+```bash
+open-artifacts types new weekly-deck --base slides                       # 清单、SKILL.md 草稿、空的 starter/
+open-artifacts types new translate --base docs,page                      # starter/docs/ 和 starter/page/
+open-artifacts types from art_… --as-template --id weekly-deck           # 一个满意的作品，内容存成 starter/
+open-artifacts types from-skill ~/.claude/skills/translate --base docs --id translate
+```
+
+- **`types new --base`** 写一份带 `base` 的清单（不写 `starter` 键，用默认文件夹）、分三部分（流程、风格、取舍）的
+  `SKILL.md` 草稿，以及空的 `starter/`。
+- **`types from <作品> --as-template`** 是常走的路：先做出一个满意的作品，再存成模板。作品必须是内置类型的，`--base`
+  里必须有这个类型。它的内容复制进 `starter/`；`.artifact.json`、`db/`、`history/`、`_agent/`、`comments.json`、
+  `exports/`，以及它的文件没用到的上传文件都留下（返回里列在 `skipped`）。文档的起始稿是它导出的 Markdown
+  （`doc.md`）；sheets、whiteboard、data、motion 作品不产生起始内容。之后让 agent 把示例内容改成占位内容，再写
+  `SKILL.md`。
+- 首页作品卡片的「更多操作」菜单里的 **存成模板…**，对内置类型的作品做的事和 `types from --as-template` 一样：填 id、名字、
+  放在哪里（你自己的类型，作品在项目里时也可以放进项目）和 base。完成后告诉你模板建在哪里，下一步运行
+  `open-artifacts types check <id> --for-share`。
+- **`types from-skill <文件夹>`** 把一个 agent skill 变成模板：复制它的 `SKILL.md`（frontmatter 里的名字改成 id，
+  最前面加一段「产出写进这个作品」）、`reference/` 里的文本文件和其他 Markdown 文件。脚本和其他程序不复制，返回里列在
+  `skipped`；原来靠它们做的步骤，由 agent 自己做或者略过。
+
+也可以在首页**模板库**里卡片下面点 **做一个自己的模板**（**设置 → 类型**里 **新建类型** 表单的最上面也有）：用一句话
+写下用它做的每件作品是什么，点 **复制提示词**，得到的提示词会让你的 agent 做出整个模板（`/open-artifacts new-template`）：
+它自己定 id、内置类型和要填的内容，写好模板、检查，再做一个示例。那里的 **自己填写 id 和内置类型** 会打开原来的表单
+（id、名称、内置类型、放在哪里）；和新建别的类型一样，接着显示它的文件夹和一段交给 agent 的提示。
+
+模板的 `SKILL.md` 只写模板加了什么：内置类型的说明会一起给 agent，文件格式那里已经讲了。agent 照着
+`/open-artifacts new-template`（[制作指南](../skills/open-artifacts/reference/new-template.md)）来做。
+
+### 检查和分享
+
+`types check` 对模板用模板自己的规则，不用页面的规则：每个 `base` 都是内置类型，`inputs` 和开始提示词写得对，docs
+的起始稿是一个 Markdown 文件，不接受起始内容的 base 没有 starter。某个 intent 是内置类型的 id 时给警告（agent 挑类型时
+内置的排在前面）。`--for-share` 再加：没有 `scripts/`、`bin/` 文件夹，没有程序（`.sh`、`.py`、`.exe`……），
+JavaScript 只能在 starter 里（那是页面自己的文件），slides、design、design-system 的 starter 要通过那个类型自己的
+检查（在副本上跑）。`types pack` 和 `types install` 照样拒绝这些，安装前的预览会写出 base，以及每个新作品带几个起始文件。
+**设置 → 类型**里它旁边、**模板库**里它的详情中的 **导出**，下载 `.zip` 之前也跑同样的检查，没通过时会说明要修什么。
+放到 GitHub 上分享，见[分享一个类型](#分享一个类型)。
 
 ## 检查
 
@@ -139,12 +325,18 @@ open-artifacts types untrust ~/code/my-app
 ## 分享一个类型
 
 ```bash
-open-artifacts types pack trip-planner                 # 在当前目录写出 trip-planner-<version>.oatype
+open-artifacts types pack trip-planner                 # 在当前目录写出 trip-planner-<version>.zip
 open-artifacts types pack ./path/to/folder --out ~/Desktop
 ```
 
 `types pack` 先跑一遍 `types check --for-share`，有任何错误就拒绝；通过后把文件夹压成一个文件
-`<id>-<version>.oatype`，并打印它的 sha256。把这个文件交给对方，或者放到一个对方能下载的 `https://` 地址上。
+`<id>-<version>.zip`，并打印它的 sha256。把这个文件交给对方，或者放到一个对方能下载的 `https://` 地址上。在首页，
+**设置 → 类型**里你自己的类型旁边（或者**模板库**里模板的详情中）的 **导出** 做同样的事，并下载这个文件；检查没通过时，
+会说明要修什么，并给一段交给 agent 的提示词。0.34 以前打出的包以 `.oatype` 结尾，照样能装。
+
+也可以不打包，直接把类型放进 GitHub 仓库：文件夹里的文件放在仓库最上层，或者仓库里的某个文件夹。别人用地址就能从最新
+一次提交安装（`open-artifacts types install <owner>/<repo>[/<path>]`，见下文）。列出多个类型的仓库则是一个
+[市场](#市场)。
 
 `artifact-type.json` 里的 `uid` 决定它在哪里都是同一个类型：改类型时保留它，用它做的作品才能一直打开。页面要访问
 别的网站时，把它们列在 `openArtifacts.network` 里（`["https://api.example.com"]`，只能是 `https://` 源）；安装后的
@@ -154,15 +346,21 @@ open-artifacts types pack ./path/to/folder --out ~/Desktop
 ## 安装别人的类型
 
 ```bash
-open-artifacts types install ./trip-planner-1.2.0.oatype
-open-artifacts types install https://example.com/trip-planner-1.2.0.oatype
+open-artifacts types install ./trip-planner-1.2.0.zip
+open-artifacts types install ./trip-planner                               # 一个文件夹
+open-artifacts types install https://example.com/trip-planner-1.2.0.zip
+open-artifacts types install jim/trip-planner                             # GitHub 仓库，最新一次提交
+open-artifacts types install jim/kits/trip-planner#v1.2                   # 仓库里的文件夹，指定分支或标签
+open-artifacts types install https://github.com/jim/kits/tree/main/trip-planner
 open-artifacts types install https://oa.example.com/t/trip-planner       # 网站上一个类型的页面（见下文）
-open-artifacts types install ./trip-planner-1.2.0.oatype --as trips      # 换一个 id 安装
+open-artifacts types install ./trip-planner-1.2.0.zip --as trips         # 换一个 id 安装
 open-artifacts types update trip-planner                                  # 从记录的来源重新读取
 open-artifacts types uninstall trip-planner
 ```
 
-也可以在**设置 → 类型**里点 **安装类型**，选文件或者填地址。安装之前你会先看到这个包是什么：id、版本、来源、sha256、
+也可以在**设置 → 类型**里点 **安装类型**（或者在**模板库**卡片下面点 **从文件或 GitHub 安装…**），选文件或者填地址：
+`https://` 地址，或者 GitHub 仓库、仓库里的文件夹。自己压缩的 zip，文件可以直接在压缩包最上层，访达加的 `__MACOSX/`
+和 `.DS_Store` 会被略过（预览里会说）。GitHub 仓库是一个市场时会被拒绝，并告诉你该添加哪个市场地址。安装之前你会先看到这个包是什么：id、版本、来源、sha256、
 页面要用的能力、能访问的网站，以及完整的 `SKILL.md`（agent 新建这种作品时会读到的内容）。命令行会问 `[y/N]`；
 读过之后可以加 `--yes` 跳过提问。安装、更新、卸载都由你来做：和停用类型一样，在 agent 的会话里、从别的网页发来时
 都会被拒绝。
@@ -182,6 +380,7 @@ open-artifacts types uninstall trip-planner
 - 你不能把这个类型本身发布到网站上（`types publish` 和 `--with-type` 都会拒绝）：那是它作者的事。网站上有同一个
   `uid` 的类型时（比如作者已经发到那里），你用它做的作品照常可以发布到那里。
 - 它的文件夹或作品文件夹里，指向文件夹外面的链接既不会被提供，也不能借它写入。
+- 模板没有页面；用安装来的 page 模板做出来的页面，在你解除之前也受这些限制（见[模板](#模板)）。
 
 安装时先解压到一个临时文件夹，所有检查都通过后才移到位：包里有路径跑出自己的文件夹、有链接、有重名、文件数或
 字节数超过上限、有 `entry.start`，都会被拒绝，而且被拒绝的安装什么都不会留下。包里的任何东西都不会在你的电脑上
@@ -190,7 +389,165 @@ open-artifacts types uninstall trip-planner
 `<OPEN_ARTIFACTS_HOME>/types.json` 里。
 
 同一个 id、不同的 `uid` 是另一个类型：`types install` 会拒绝，并让你用 `--as <id>`。`types update` 从记录的来源
-重新读取，只有 `uid` 仍然相同时才安装。卸载后，用这个类型做的作品原样留着；重新安装后就又能打开。
+重新读取，只有 `uid` 仍然相同时才安装。它的预览还会说明和安装时相比改了什么：增加或去掉的能力和网站，以及
+`SKILL.md` 里改动的行（`+` 是新增，`-` 是删除）。卸载后，用这个类型做的作品原样留着；重新安装后就又能打开。
+
+## 市场
+
+市场是别人维护的一份类型清单（其中也有模板）：放在 GitHub 仓库里、某个 `https://` 地址上或某个文件夹里的
+`marketplace.json`，旁边通常还有它的锁文件 `marketplace.lock.json`。官方市场 `open-artifacts`
+（`openartifactsai/open-artifacts-templates#main`）默认就在，首页第一次显示时会读它一次，用来列出那一排[官方模板](#首页上的模板库)。
+读过的内容会留着：只有你点**刷新**（或运行 `marketplace update`）时才再读；别的市场要等你添加它或打开模板库才读；
+装好的类型也不会自己变。不想让这台电脑连官方市场也去读，就在 `allowedMarketplaces` 里不列它（见下文）。
+
+```bash
+open-artifacts marketplace add owner/repo                     # marketplace.json 在仓库顶层（或 .open-artifacts/ 里）
+open-artifacts marketplace add owner/repo/gallery#v2          # 仓库里的一个文件夹，指定分支、标签或提交
+open-artifacts marketplace add https://github.com/owner/repo/tree/v2/gallery   # 同上，浏览器地址栏里的写法
+open-artifacts marketplace add https://example.com/kits/marketplace.json
+open-artifacts marketplace add ~/kits --as my-kits            # 这台电脑上的文件夹，换个名字
+open-artifacts marketplace list                               # [--json]
+open-artifacts marketplace update [<name>]                    # 重新读取一个（或全部）
+open-artifacts marketplace remove my-kits                     # 从它安装的类型留着
+open-artifacts types search memo                              # 按上次读到的内容，搜所有市场的条目
+open-artifacts types install memo@my-kits                     # 一个条目：预览和提问和安装包一样
+```
+
+添加市场不会安装任何东西，也不代表信任它：每次安装照样先给你看包是什么、再问你。市场按它索引里的 `name` 命名，
+或者用 `--as`；名字已被别的市场占用时会被拒绝，给了 `--as` 才行；`open-artifacts` 这个名字只属于官方市场。
+再添加一个已经添加过的市场，只会重新读一遍它：来源相同，或者是同一个 GitHub 仓库和文件夹、只是没写分支
+（`openartifactsai/open-artifacts-templates` 就是官方市场，它添加时写的是 `#main`）。
+添加、移除、重新读取市场都由你来做：在 agent 的会话里、从别的网页发来时都会被拒绝。搜索和查看已读到的内容不受
+限制；已安装的类型都不合适时，agent 的 quickstart 可能会列出合适的条目（`available`，只来自上次读到的内容，
+不联网），并被告知请你来安装。
+
+怎么读取：
+
+- GitHub：先通过 GitHub 的 API 查出分支或标签指向的提交，再从 `raw.githubusercontent.com` 按这个提交逐个取文件。
+  没有锁文件时，文件清单来自 API 的 `git/trees`。从不下载整个仓库的压缩包。不登录时 GitHub 每小时大约只允许 60 次
+  API 请求，被拒时会说明。`OPEN_ARTIFACTS_GITHUB_API` 和 `OPEN_ARTIFACTS_GITHUB_RAW` 可以把两者指到别处（测试、镜像）。
+- 地址：只走 `https://`（普通 `http://` 只限这台电脑）；条目相对于这个地址，而且只有锁文件列出了它的文件时才能安装。
+- 文件夹：从磁盘读，用绝对路径给出（`marketplace add` 会把相对路径变成绝对路径）。
+- 一律不带你的 cookie 或凭据，大小（索引或锁文件 2 MiB、500 个条目、每张图 1 MiB）和时间都有上限。名称、简介和
+  描述是发布者写的，按纯文本显示。
+
+读到的内容存在 `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`：它的条目、什么时候按哪个提交读的（或出了什么错），
+以及条目展示的图片（每张只取一次）。
+
+安装一个条目时，逐个取它的文件，每个都和锁文件列出的大小、sha256 核对（有一个对不上就拒绝安装，什么都不留下），
+以条目的 slug 为顶层文件夹打成 zip，再当作安装包安装，预览、提问和规则都和别的包一样。`types.json` 把来源记成
+`<市场>:<slug>@<提交>`（GitHub 市场；其他市场是内容摘要的前 12 位十六进制），并记下市场和内容摘要；`types list`
+会写出 `marketplace`。`types update <id>` 会重新读取那个市场，再取这个条目。`types search` 和[模板库](#首页上的模板库)会说明每个条目在
+这台电脑上的情况：`new`（没装）、`installed`（已装）、`update`（有更新），或 `clash`（有个同 id 的别的类型）。
+
+电脑的设置可以限制能添加哪些市场：`allowedMarketplaces` 列出允许的来源（写法和 `marketplace list` 显示的一样；
+GitHub 来源不带 `#ref` 时任何分支都允许）。见[设置](settings.zh-CN.md#你的文件)。
+
+### 首页上的模板库
+
+首页（浏览器里守护进程的页面、Open Artifacts Desktop 的首页标签、DeepSeek Harness 里的作品库）在**作品**和**设置**
+之间有一个**模板库**标签（浏览器里是 `/#templates`）。它列出各个市场和你连接的网站提供的东西，也列出你装过的类型：
+
+- **顶部**：搜索框（名字、一句话说明、标签、id），右边是 **+ 添加市场**；每个来源一个带数量的标签：**全部**、**官方**
+  （官方市场就叫这个，不用它的名字）、**已安装**、其他每个市场一个（用它的标题）、每个连接的网站一个。数量是符合搜索的、
+  所有分类加起来的个数；选一个来源会回到它的全部分类，所以点进去看到的正好是标签上的数。标签下面是现有条目用到的分类
+  （写作与翻译、社交媒体与内容创作、演示与汇报、视频与动效、设计与品牌、数据与分析、学习与知识、团队与项目、开发与工程、
+  专业服务、个人与生活、其他）。
+- **卡片**：第一张预览图；名字（只有官方市场的条目标 **官方**）；两行说明，发布者写了页面语言的版本就用它，否则用原文；
+  下面一行是模板基于哪个内置类型（**基于 Slides**），自带页面的类型标 **自带页面**；第三方的还写来源（市场的标题，或者
+  连接的网站）；装在这台电脑上以后标 **已安装** 或 **有更新**。卡片旁边是 **使用** 按钮；点卡片本身打开详情。
+- **详情**：大图，可以前后翻，下面一排缩略图；名字，下面一行是来源（鼠标指上去显示市场的仓库或文件夹、读取时的提交）、
+  版本、许可证、基于哪个内置类型；说明；**开始时会问你**：开始表单里要填的项（必填的标出来）；一个框写它联不联网、要哪些
+  额外能力（读到安装包后就是安装包自己的），模板还有每次会话里 agent 都会读到的那一行，以及藏在 **查看说明** 后面的
+  `SKILL.md`（打开详情时读取，完整显示）。还没装的时候，底部一行说什么时候才安装，市场列了文件数和大小就一起写上。
+- **详情的按钮**在名字旁边、右上角，往下滚动时一直在。**使用这个模板** 和卡片上的 **使用** 一样（见下面），只是第三方的
+  模板点一下就安装、不再另外确认，装好就开始：装进来的就是详情里写的这些。**安装** 点一下就装，不再另外确认，点之前什么
+  都不装。**卸载** 点一下就卸掉已安装的（它的作品还留在各自的文件夹里，重新安装后就能再打开），详情不关，按钮变回
+  **安装**。有新版本的，详情里写明这次更新相对你装的那份改了什么（能力、网站、建在哪个内置类型上、`SKILL.md` 改动的行、
+  agent 读到的那一行），**更新到 <版本>** 点一下就更新。进行中按钮显示 **安装中…**、**更新中…** 或 **卸载中…**；失败时
+  原因写在名字下面，按钮变成 **重试**，重试会重新读取安装包。这台电脑上已经有别的类型用了这个 id 时，在框下面填另一个
+  id，**安装** 就按它来装。没有哪个市场或网站列着的类型（你从文件或地址装的），卸载前会先问一句，因为模板库没法把它装回来。放在你自己类型文件夹
+  （`~/.agents/artifact-types`，手工放进去的）里、又被某个市场列着的模板，显示 **从这台电脑发布**；它也有 **卸载**，点了会先问
+  一句（写明文件夹路径）：它不是装上去的，所以卸载是把这个文件夹移到库的 `trash/types/`（留着，不会删；如果是指向别处
+  文件夹的链接，只去掉链接），卡片变回 **安装**。只动你自己的类型文件夹，不动项目里的类型和额外目录。
+- **卡片下面**是 **市场**：每个市场一行，写它的标题、**官方** 或 **第三方**、在哪里、列了几个模板、什么时候读取的（读不到
+  时写原因），带 **刷新**（重新读取）；官方市场以外的还有 **移除**（从它装的类型留着；官方市场仍然可以用
+  `open-artifacts marketplace remove open-artifacts` 移除，或者用 `allowedMarketplaces` 排除）。然后是
+  **+ 用仓库地址添加市场**、**做一个自己的模板**，没有连接网站时还有一行说明。
+
+每个来源各自读取：读不了或者太慢的市场、网站，标签上有标记，在它的卡片该出现的地方说明原因并给出 **重试**，其他的照常
+显示。预览图经由这台电脑上的
+Open Artifacts 取来，页面不会直接访问市场。发布者写的名字、说明都按纯文本显示。
+
+卡片上的 **使用**：
+
+- **已经装在这台电脑上**（不管有没有更新）：打开它的开始表单；什么都不用填的直接新建作品。
+- **还没装的官方模板**：只开一个对话框 **用「…」开始**。上面写开始时会先安装什么（名字和版本、来自官方市场、能联网到哪些
+  网站、要哪些能力；**看详情** 打开它的详情），下面是市场列出的开始表单。**安装并开始** 装好它，再用你填的内容新建作品。
+  装好的模板要问的东西和列表上的不一样时，改为打开它自己的表单，你填过、还用得上的内容都带过去。安装失败时对话框里说明
+  原因，你填的内容留着。
+- **还没装的第三方模板**（别的市场的条目、连接的网站上的类型）：先问 **安装「…」？**，里面的内容全部从它的文件里读出来，
+  不是发布者自己填的：来源（市场和它的地址、提交，或者网站和发布者）、版本和许可证、Open Artifacts 没有审核过它、做出来
+  的是什么、能联网到哪些网站、额外能力、文件数和大小（以及和市场列出的校验和是否一致），还有完整的 `SKILL.md`。**只安装**
+  只装它；**安装并使用** 装好以后按上面的方式开始。你选其中一个之前什么都不装。
+- **id 已被这台电脑上别的类型占用**：打开它的详情，在那里装成另一个 id。
+
+**添加市场** 分两步。在 **添加模板市场** 里写 **仓库地址**（`https://github.com/owner/repo`、`owner/repo`、仓库里的文件夹
+和分支如 `owner/repo/templates#main`、`marketplace.json` 的 https 地址，或者这台电脑上的文件夹），点 **读取**。这台电脑
+上的 Open Artifacts 去读它（只读公开仓库，不用你的 GitHub 账号），这时什么都不添加。读到后显示：它的名字和 **第三方**、
+发布者自称是谁、仓库、读取时的分支和提交、说明、它的模板（每个的名字、基于什么、能联网到哪里）、**在这台电脑上叫** 什么
+（可以改；安装时写 `<模板>@<名字>`），以及名字和说明由发布者自己写、Open Artifacts 没有审核过。再点 **添加市场** 才添加：
+对话框关上，模板库选中它的标签，显示它的模板。改了地址，读到的内容就收起来，要重新读取。读了 8 秒还没读完会说一声，
+并给出 **取消读取**。添加不了时，对话框说明原因，**添加市场** 按不了：
+
+- **仓库根目录里没有 marketplace.json**：把放着它的文件夹加在地址后面（对话框会举例 `owner/repo/templates`）。
+- **仓库不存在，或者不是公开的**：只能添加公开仓库。私有的模板可以导出成 `.zip` 文件，在 **设置 → 类型** 里安装。
+- **这台电脑的设置只允许添加指定的市场**（`allowedMarketplaces`）：需要的话请管理这台电脑的人加进去；对话框会列出允许的。
+- **已经添加过**：写明它在这里叫什么、有几个模板，并给出 **去看看**。
+- **名字被占用**：写明这里哪个市场用了这个名字，并给一个能用的名字（市场自己的名字被占用时直接填好）。
+- 连不上 GitHub 或那个地址、太久没有回应、读到的不是市场：用平常的话说明，并附上 Open Artifacts 得到的原话。
+
+安装、更新和市场都由你来操作：这些都是页面上的按钮，agent 按不了。
+
+**从官方模板开始。** 首页在**新建**磁贴下面放一排官方市场的模板（放得下几个就放几个），旁边是 **浏览全部模板 →**，点它
+打开模板库。只有设置里有官方市场、读取成功、而且里面有模板时才显示；否则整块都不出现。在窄于 600 像素的侧边面板里，
+它们一行一个，放在**官方模板**下面，旁边是**全部模板 ›**；模板库的对话框占满整个面板（见[在侧边面板里](library.zh-CN.md#在侧边面板里)）。
+
+作品库的**新建**磁贴在内置类型后面接上你装的模板（最近用过的在前，最多一排），最后一个是 **浏览模板…**，点它打开模板库
+（官方模板那一排显示时没有这个磁贴，那一排的 **浏览全部模板 →** 做同样的事）。
+
+在 Open Artifacts Desktop 里，`open-artifacts://install?entry=<slug>@<市场>` 这样的链接（网页上的，或者启动应用时带的）
+会打开模板库里这个条目的详情。链接本身不会安装任何东西：你看完详情再点 **安装** 或 **使用这个模板**，或者关掉。
+
+### 做一个市场
+
+```json
+{
+  "schema": 1,
+  "name": "my-kits",
+  "title": "My kits",
+  "description": "Types for my team's writing.",
+  "owner": { "name": "Ada", "url": "https://example.com" },
+  "entries": [
+    { "source": "./types/memo" },
+    { "source": "github:someone/their-repo/types/board", "ref": "v1.2.0" },
+    { "package": "https://example.com/zine-1.0.0.zip", "sha256": "<它的 sha256>" }
+  ]
+}
+```
+
+条目可以是索引旁边的文件夹（`./…`）、别的 GitHub 仓库里某个 `ref` 下的文件夹，或者某个 `https://` 地址上的类型包
+（带上它的 `sha256`）。然后写出锁文件，和索引一起提交：
+
+```bash
+open-artifacts marketplace build .            # 先按分享的要求检查每个文件夹条目，再写 marketplace.lock.json
+open-artifacts marketplace build . --check    # 锁文件过期时退出码为 1（给 CI 用）
+```
+
+`marketplace build` 在你的电脑上运行，不经过守护进程。每个文件夹条目都要通过 `types check --for-share`（有错误就
+停止，并指出是哪个条目）；锁文件列出每个条目清单里的字段（卡片上显示的：名称、简介、分类、标签、预览图、输入项、
+起始提示词，模板还有 `base`，以及 `i18n` 里的文字），文件夹条目还列出每个文件的大小和 sha256，以及它们合起来的摘要。安装时逐个文件和它
+核对。锁文件里没有日期，同样的条目写出同样的锁文件，没改动时 `--check` 不会报错。
 
 ## 发布到网站
 
@@ -258,16 +615,28 @@ open-artifacts types unpublish trip-planner --remote work
   还会写明发布者和网站；记录的来源是这个页面的地址，所以 `types update` 会从那里读取。网站要求登录时会直接说明，
   并给出 `remote add` 命令；网站上没有的类型和不分享给你的类型是同一个回答（“没有这个类型，或者没有分享给你”）。
   和所有安装的类型一样，它受上面那些限制。
-- **首页上你连接的网站的类型。** 本机首页的**设置 → 类型**里，在你自己的类型下面，这台电脑连接的每个网站
-  （`open-artifacts remote add`）各有一节，每次打开这个分区时读取：那个网站给你列出的类型，每个都写明发布者、版本、
-  一个指向它在网站上页面的链接，以及它在这台电脑上的状态。**安装** 用它的页面地址打开同一个安装对话框（在那里确认
-  之前什么都不会安装）；你安装的副本和网站上的不同时显示 **更新到 <版本>**；这台电脑上已经有另一个类型用了这个 id 时显示
-  **换个 id 安装**；**已安装** 和 **从这台电脑发布** 不需要做什么。每个网站各自回答：连不上、太慢、
-  没登录或者不支持类型的网站，会在自己那一行说明并给出 **重试**，其他网站照常显示。已下架的类型不列出。没有连接任何
-  网站时，这个分区会说明去哪里连接（在作品上点「发布到网上」，再选「连接一个站点…」）。
+- **首页上你连接的网站的类型。** 本机首页的[模板库](#首页上的模板库)里，这台电脑连接的每个网站
+  （`open-artifacts remote add`）各有一个来源标签，每次打开模板库时读取：那个网站给你列出的类型，每个都写明发布者、版本、
+  一个指向它在网站上页面的链接，以及它在这台电脑上的状态。详情里名字旁边的 **安装** 点一下就从它的页面地址安装（点之前
+  什么都不会安装），**卸载** 再把它卸掉；你安装的副本和网站上的不同时显示 **更新到 <版本>**，点一下就更新（详情里写明
+  改了什么）；这台电脑上已经有另一个类型用了这个 id 时，填另一个 id，**安装** 就按它来装；**从这台电脑发布** 不需要做
+  什么。每个网站各自回答：连不上、太慢、没登录或者不支持类型的网站，标签上有标记，在它的类型该出现的地方说明原因并给出
+  **重试**，其他网站照常显示。已下架的类型不列出。没有连接任何
+  网站时，模板库会说明去哪里连接（「设置 → 分享」里的「添加站点」）。**设置 → 类型**里有一个去模板库的链接。
 - **网站上的 agent。** 连到网站 MCP 的 agent 会在内置类型旁边看到它能列出的已发布类型（标着 `source: "site"`，带
   `published_by` 和 `third_party_notice`），并能用它们做作品；它们的 `SKILL.md` 前面有一段说明，指出那是发布者写的
   文字。已下架的类型不能再做新作品。agent 的工具都不能发布、修改或取消发布类型。
+
+## 把它的作品分享到网上
+
+官方分享服务展示内置类型和网页，不展示你的类型。不过，只要类型的页面能原样提供（`index.html` 里有 `// artifact.json` 声明，没有自己的 `entry`，也不是网页类型），它的作品照样可以用 `open-artifacts share <id>` 或分享面板分享到那里：作为**网页**发出，即作品的只读快照，旁边带着类型的 `index.html` 和 `artifact-type/`。见[分享服务不展示的类型](sharing.zh-CN.md#分享服务不展示的类型)。
+
+- 用的是分享创建或上次更新时类型的样子：分享不会自己跟着类型的新版本变，新版本只会让它显示为落后，直到下次更新。
+- 在网上，页面能读它的数据但不能修改，也用不了模型、连接器和 `openArtifacts.network` 里列的网站。
+- 类型的文件也计入服务的大小限额；`artifact-type/` 里大的字体或图片可能让作品大到无法分享。
+- 分享里的 `_artifact.json` 写明了类型（`flattenedFrom`：它的 id、uid、`source` 和版本）。在装了那个 uid 的类型的电脑上复制，副本重新是那个类型的作品；在别处，副本是一个网页，并说明该装哪个类型。
+
+想让分享出去的作品跟着类型走、让别人一起编辑，就把[类型发布到你运行的网站](#发布到网站)，在那里实时分享作品。
 
 ## 把作品搬到另一台电脑
 

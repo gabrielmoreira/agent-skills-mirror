@@ -79,6 +79,8 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 多个会话共用一个 MCP 服务器时，在每次调用的 `params._meta` 里用 `sessionId`、`threadId` 或 `conversationId` 传会话 ID，和 hook 登记的 ID 保持一致。知道工作区的绝对路径时，一并传入 `workspace`。如果进程在会话的工作目录之外启动，用 `--no-workspace` 或 `OPEN_ARTIFACTS_NO_WORKSPACE=1` 让桥省略进程自己的目录。
 
+进程在没人在里面干活的文件夹里启动时，这两样都不用：桥从不把磁盘根目录、临时文件夹或 Windows 自己的文件夹当工作区（放在这些文件夹里面的项目照样算）。桌面聊天应用就在这些地方启动 MCP 服务器，比如 Gemini 应用在 `/private/tmp`。这样的桥如果也报不出会话 ID，而你的 profile 是 `L1`、没有 `sessionEnv` 也没有 `hookDialect`，它就报会话 `app`。于是这个应用的所有对话是同一个会话：一个对话做的作品在下一个对话里也算 `mine`，评论等着这个会话。`gemini` profile 就是这样。
+
 没有 ID 时，daemon 先找只属于一个会话的进程，再找这个应用近期唯一匹配的会话。给了工作区就只在其中查找。共用的父进程和 hook 的先后顺序都不能区分会话。若仍有多个候选，新作品暂时没有归属，评论等会话接手后再送达。有工作区时照常按工作区选目录，没有时默认放在用户的 Open Artifacts 文件夹。受限的 daemon 要求提供工作区。如果请求与桥指定的工作区冲突，就会拒绝创建作品。
 
 带不了运行时、但能带 MCP 服务器和 hook 的插件，可以让两者都经过第 0 层的轻量启动器运行，MiniMax Code 的插件就是这样（`plugins/minimax`：skill 原样不动，`scripts/open-artifacts.mjs` 由 `packages/daemon/src/light-launcher.ts` 打包而成）。启动器遇到 `hook` 从不下载，因为应用只给 hook 几秒钟：电脑上没有运行时时，hook 什么也不做，由 MCP 服务器第一次启动时下载。

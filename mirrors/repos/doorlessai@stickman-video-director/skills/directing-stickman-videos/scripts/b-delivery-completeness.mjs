@@ -316,6 +316,7 @@ function checkSceneStorytellingReview(review, report, info) {
 function checkStyleAcceptance(report, info) {
   const index = read(boundFile(report.style_specific_acceptance.evidence, 'style-specific acceptance evidence'));
   const label = 'style-specific acceptance';
+  if(index.test_only)requireThat(report.delivery_classification==='local_preview','Test-only acceptance index');
   requireThat(index.schema === 'b-style-acceptance-index/1' && index.verdict === 'pass', `${label}: checked native-report index required`);
   requireThat(index.style === report.style && index.ratio === report.ratio && index.output_sha256 === report.output.sha256, `${label}: inner index scope is stale`);
   const required = {B1: ['reference'], B2: ['reference'], B3: ['reference'], B4: ['picture', 'typography'], B5: ['visual'], B6: ['motion'], B7: ['pixel'], B8: ['greek'], B9: ['live-sketch'], B10: ['scene-storytelling']}[report.style];
@@ -360,6 +361,11 @@ function checkStyleAcceptance(report, info) {
       continue;
     }
     let acceptance = load('acceptance');
+    if(acceptance.test_only) {
+      requireThat(index.test_only && report.delivery_classification==='local_preview' && acceptance.scope==='local_preview' &&
+        acceptance.preview_sha256===report.output.sha256 && acceptance.production_authorized===false,'Test-only preview receipt');
+      boundFile(acceptance.script,'current simulation script');
+    }
     if (entry.acceptance_key !== undefined) {
       const key = {reference: 'reference_acceptance', picture: 'picture_acceptance', typography: 'typography_acceptance'}[entry.kind];
       requireThat(entry.acceptance_key === key && acceptance[key], `${label}: unsupported embedded preview receipt`);

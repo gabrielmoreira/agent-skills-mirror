@@ -4,7 +4,7 @@ description: 使用 Tiana Git 管理 Git 实例和原生仓库，关联项目远
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.47"
+  version: "1.0.48"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-git
 ---
@@ -34,6 +34,8 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 2. 阅读 `tiana` 技能的“CLI 命令与恢复”指引，复用已核实的 Git 实例；需要查找时 `tiana git list/show`，缺少才 `tiana git create NAME --wait`。等待就绪后保存完整实例 ID 和实际 Endpoint。
 3. 根据返回 Endpoint 使用 `tiana://HOST[:PORT]/repo.git`。原生 Git 自动调用 helper，账号凭据由 CLI 管理；不把 Token 放入 remote URL。
 4. 克隆、fetch、commit、branch 和 push 使用原生 Git。Git refs 与 SQLite 数据库分支是不同对象。保持已有 remote、跟踪设置及用户工作区；新远程名称冲突时先核对目标。
+
+用户要反馈 Git 连接失败时，保留报错 remote 的 Endpoint 和请求 ID，按 `tiana` 技能的“问题反馈”指引在原环境诊断。
 
 ## 同步应用源码
 

@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const common = ['b-story-transfer.md', 'autopilot.md', 'autopilot-production-qa.md', 'autopilot-sound-system.md', 'b-delivery-completeness.md'];
 const definitions = {
-  B1: {production: ['b1-minimal-handdrawn.md', 'b1-production-qa.md', 'autopilot-runtime.md'], acceptance: ['b1-b2-b3-reference-acceptance.md'], samples: ['assets/b1/approved-2026-10-23.mp4'], author: 'Author story-specific drawing, varied readable acting, contact, sequential semantic builds and handwritten hierarchy; the pose demo is not the production target.'},
+  B1: {production: ['b1-minimal-handdrawn.md', 'b1-production-qa.md', 'autopilot-runtime.md'], acceptance: ['b1-b2-b3-reference-acceptance.md'], samples: ['assets/b1/approved-2026-10-23.mp4'], author: 'Listen to Ryan V4 first. Draw story-specific poses with varied expressions, clear contact and a readable handwritten hierarchy. Explain one concrete change at a time in conversational phrases with natural pauses. Reveal the action and result on their spoken words. Use rounded handwritten captions in both ratios and compare the encoded mix and lettering to the sample.'},
   B2: {production: ['b2-colorful-handdrawn.md', 'autopilot-runtime.md'], acceptance: ['b1-b2-b3-reference-acceptance.md'], samples: ['assets/b2/public-showcases/b2-colorful-sleep.mp4', 'assets/b2/public-showcases/b2-colorful-phone-weather.mp4'], author: 'Author warm paper, irregular fine ink, muted colored settings, contextual reactions and meaningful prop/state progression; keep B2 caption labels and do not import B1 acting or B3 finish.'},
   B3: {production: ['b3-television.md', 'b3-semantic-motion.md', 'autopilot-runtime.md'], acceptance: ['b1-b2-b3-reference-acceptance.md'], samples: ['assets/b3/public-showcases/b3-tv-night-signal.mp4', 'assets/b3/public-showcases/b3-tv-dog.mp4'], author: 'Author rounded artwork and cue-linked purposeful events/graphics with before/process/after; inspect clean contact first, then television finish. Noise and global movement cannot supply semantic motion.'},
   B4: {production: ['b4-survival-storytelling.md', 'b4-asset-origin.md', 'b4-picture-animation.md', 'b4-audio-direction.md', 'b4-opening-direction.md', 'autopilot-runtime.md'], acceptance: ['b4-repeatability-check.md', 'b4-typography-acceptance.md', 'b4-picture-animation.md'], samples: ['assets/b4/public-showcases/b4-dispatch.mp4', 'assets/b4/public-showcases/b4-death-clock.mp4'], author: 'Read the complete white-glove style lock and five drawing anchors. Create new story artwork, opening, local picture-state changes, text motion, native-rate Brian audio unless overridden, sound and production ledger. Every principal picture state/shot stays within the existing three-second gate.'},
@@ -152,7 +152,15 @@ export function installedWorkflow({style, ratio = '16:9', project} = {}) {
     result.limitations=['Simulation decisions apply only to this local preview. Keep the original sample and actual visual/audio checks.'];
     if(style==='B4')result.production.authoring=test.next;
     result.commands=commands.filter(c=>['doctor','drawing-lock','opening','validate-preview','preview','preview-audio','validate','frames','encode-candidate','review-pack','check-preview-review'].includes(c.id));
+    direction.delivery.captions=direction.delivery.captions.map(a=>a==='<CURRENT_TEXT_FILE>'?at('test-script.txt'):a);
     result.commands.push(step('test-caption-check',direction.delivery.captions,'Check actual preview and inspect the decoded crops.'));
+    if(['B1','B2','B3','B4'].includes(style)){
+      result.commands.push(step('test-compare',direction.delivery.compare,'Inspect actual preview against the chosen reference.'));
+      result.commands.push(step('review-preview',cmd('review-preview',...(
+        style==='B4'?['--text-review',review('typography.json'),'--picture-review',review('picture.json')]:
+        ['--visual-review',review('reference.json')])),reviewCondition));
+      result.commands.push(...completenessCommands,step('test-verify',direction.delivery.verify.map(x=>x==='<CURRENT_PROJECT_DIR>'?projectDir:x==='final_delivery' || x.includes('local_preview')?'local_preview':x),'Use a local_preview report and its test-only index. Never authorize production.'));
+    }
     result.templates.items=templates.filter(t=>t.phase==='preview');
     result.delivery=['Local test only. Record issues and real observations. No production, billing, publication or user approvals.'];
   }

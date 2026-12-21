@@ -180,7 +180,8 @@ gh pr view <pr> --json body --jq .body | grep -cE '\]\(\./output/'              
 
 - Keep the PR mergeable: `gh pr view <pr> --json mergeable` must not say `CONFLICTING`.
   Merge `origin/dev` into the branch and push.
-- When the behaviour in the video changes, record the video again and repeat step 6.
+- When the behaviour in the video or a screenshot changes, record it again and repeat step 6.
+  Replace the old file in the body; do not append. The body always shows the PR head.
 - Edit the body after an upload from the live copy (**create-pr** → "Update an existing
   PR").
 - Merge `origin/dev` into the branch daily. Git's rename detection carries `dev`'s edits

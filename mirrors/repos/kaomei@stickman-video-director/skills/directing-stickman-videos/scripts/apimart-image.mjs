@@ -139,7 +139,7 @@ function printHelp() {
     '  - gpt-image-2, gpt-image-2-ext, gpt-image-2-official: explicit choices for GPT Image 2',
     '  - nano-banana-3 (gemini-nano-banana-3): recommended alternative, explicit choice only. No automatic failover.',
     '  - nano-banana-2 and nano-banana-2.1: legacy explicit choices. Verify current pricing before use.',
-    '  - --cutout --b-style B1|B6 --asset character: protect faces and check inner spaces. Use prop for B1 objects.',
+    '  - --cutout --b-style B1|B6 --asset character: protect faces and check inner spaces. B8 also accepts character/prop. Use prop for B1 objects.',
     '  - --clean-holes is conservative. It never deletes all white pixels. Inspect the composited result.',
     '  - Keep the .source file and .prep.json. Review-only files are not production assets.',
     '',
@@ -230,8 +230,8 @@ async function runCli(args) {
     throw new Error(`Model ${resolvedModel.requestedModel} supports at most ${resolvedModel.maxRefs} --reference images`);
   }
 
-  if(cutout&&direction&&!(direction.asset==='character'||direction.style==='B1'&&direction.asset==='prop'))
-    throw Error('Use cutout for an isolated character or B1 prop only');
+  if(cutout&&direction&&!(direction.asset==='character'||['B1','B8'].includes(direction.style)&&direction.asset==='prop'))
+    throw Error('Use cutout for an isolated character or isolated B1/B8 prop only');
   if(lockSpec&&direction&&(direction.style!=='B4'||direction.asset!=='scene'))throw Error('Lock requires a B4 scene');
   if(lockSpec&&direction?.style==='B4'){
     const baseHash=crypto.createHash('sha256').update(fs.readFileSync(lockSpec.beforePath)).digest('hex');

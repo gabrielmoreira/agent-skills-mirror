@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: trim-rules-for-model
 description: "Use when a new model came out and you want to clean up CLAUDE.md, AGENTS.md, rules or skills for it, or when the agent over-reads, over-checks, stops early or ignores your formatting after a model switch. Names the target model, reads its vendor's current prompting guide, removes each rule the new model no longer needs with the guide's line quoted, fixes rules the code contradicts, keeps every project rule, and reports the safety and permission changes for you to decide. Not for checking rules against your code alone (review-agent-rules)."
 license: Apache-2.0 (see LICENSE and LICENSE-ablate-ai-layer)

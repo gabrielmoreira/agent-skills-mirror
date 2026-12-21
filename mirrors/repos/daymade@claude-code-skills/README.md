@@ -282,7 +282,7 @@ claude plugin install github-repo-rescue@daymade-skills
 # Teams communication
 claude plugin install teams-channel-post-writer@daymade-skills
 
-# Local Claude/Codex/Antigravity agent messaging (replaces peer-message)
+# Local cross-agent messaging & coordination (replaces peer-message)
 claude plugin install agent-message@daymade-skills
 
 # Ghostty terminal session snapshot/restore
@@ -363,8 +363,8 @@ claude plugin install llm-eval-harness@daymade-skills
 # Static template memes + video/GIF motion-tracked overlays
 claude plugin install meme-creator@daymade-skills
 
-# Crop a region out of an image, edit it, and paste it back with an invisible seam
-claude plugin install image-region-crop-paste@daymade-skills
+# Deterministic, pixel-verified image editing (convert/EXIF/redact/annotate/seamless region paste-back)
+claude plugin install image-editor@daymade-skills
 ```
 
 Standalone plugins can be installed independently; suite members install together with their suite.
@@ -560,7 +560,7 @@ Creates educational Teams channel posts for internal knowledge sharing.
 
 ---
 
-### **agent-message** - Local Claude/Codex/Antigravity Agent Communication
+### **agent-message** - Local Cross-Agent Communication & Coordination
 
 Replaces `peer-message` (retained as a thin compatibility alias/forwarder shim). Follow the [local coordination workflow](agent-message/references/local-coordination.md)
 for task/resource declarations, soft TTL leases, native preflight installation, recovery and receiver checks.
@@ -569,13 +569,13 @@ The former cross-machine paired-network preview has been retired; for cross-mach
 
 > **Install**: `claude plugin install agent-message@daymade-skills`
 
-Follow the [routing contract](agent-message/SKILL.md) for native communication and transport gaps.
+Follow the [routing contract](agent-message/SKILL.md) for supported targets (Claude Code, Codex, Antigravity, DSH, Orca), native communication, and transport gaps.
 
 **When to use:**
-- Sending a dependency, pause, handoff, or completion notice to an independently identified Claude Code, Codex, or Antigravity (`agy`) target outside the current native tools' scope
-- One-command replies (`reply <id>`), OS-level zero-polling waiting (`wait`), and unified 3-provider inbox (`inbox`)
+- Sending a dependency, pause, handoff, or completion notice to an independently identified local agent target outside the current native tools' scope
+- One-command replies (`reply <id>`), OS-level zero-polling waiting (`wait`), and unified cross-host inbox (`inbox`)
 - Finding replies to a specific coordination message without manually inspecting local message stores
-- Reaching a Claude/Codex/Antigravity inbox from a script or another product when native tools do not cover it; a third-party provider alone is not a reason to use the fallback
+- Reaching an uncovered local inbox or Orca orchestration target from a script or another product when native tools do not cover it; a third-party provider alone is not a reason to use the fallback
 - Unblocking messages held for per-message manual approval on an unattended endpoint (`crossSessionInbound`)
 - An inbound peer message asserting facts about your session or shared state, or asking you to pause/release — verify the premise against its own authority before acting
 - Another session's uncommitted edits, lock, or branch is in your way on a shared checkout — verify it is live, then ask the owner before waiting or working around it
@@ -3729,35 +3729,35 @@ Caption recognizable static meme formats by reusing the canonical blank original
 
 ---
 
-### **image-region-crop-paste** - Region Crop, Edit, and Paste-Back
+### **image-editor** - Deterministic, Pixel-Verified Image Editing
 
-Crop a designated region out of an image (photo, scan, document), edit it, and paste it back at the recorded geometry (e.g. 158x32+632+890) so the seam is invisible — 严丝合缝, no halo ring (一圈水印). Distilled from three real crop-and-paste-back conversations: reproducing a recorded crop pixel-exactly, aligning a crop to a reference, and pasting an edited region back into a passport scan.
+Programmatic, pixel-verified image editing across two tiers: everyday verified operations (`img_ops.py`: inspect EXIF/GPS, format conversion with verified EXIF stripping and HEIC fallback, resize, rotate/flip, auto-trim/pad, irreversible privacy redaction, callout annotations, and comparison sheets) plus a precision region crop-align-tone-clean-paste-back pipeline (`WxH+X+Y` geometry, zero halo/seam).
 
 **When to use:**
-- Cropping a region out of an image and later pasting an edited version back at the same geometry
-- Reproducing recorded crop parameters and proving it (re-crop vs. original, max diff 0)
-- Aligning a crop to a reference (scale/rotation drift) via ECC affine registration with an NCC gate
-- Removing ink, stamps, or watermarks from a region without leaving a halo ring
-- Diagnosing halo/seam artifacts after a paste-back
+- Converting formats (PNG/JPG/WEBP/HEIC), auto-orienting, and stripping EXIF/GPS metadata with verified readback
+- Resizing, rotating/flipping, auto-trimming uniform borders, or adding padding
+- Irreversibly redacting sensitive screenshot/document regions (solid/blur/pixelate) with exterior byte-identity and interior destruction checks
+- Adding labeled callout boxes, arrows, translucent highlights, or building before/after comparison sheets
+- Cropping a region at recorded `WxH+X+Y` geometry, aligning via ECC, matching ink/UI tone (light or dark polarity) without halo rings, cleaning smear, and pasting back (`exact`, `feather`, or `poisson`)
 
 **Key features:**
-- Geometry contract: `WxH+X+Y` records with reproducible re-crop verification (max diff 0)
-- `align_crop.py`: ECC affine registration to a reference, NCC ≥ 0.99 gate
-- `region_edit.py`: three-generation color model, continuous ink-subtraction default (τ-based, dilated mask — no halo)
-- `paste_back.py`: region-exterior byte-identity assertion + border-ring seam-continuity check
-- Shared `_imgio.py` with CJK-safe imread/imwrite (np.fromfile/tofile)
-- 21 synthetic tests covering healthy and adversarial inputs, run via `uv run --with`
+- `img_ops.py`: unified CLI (`info`, `convert`, `resize`, `rotate`, `trim`, `redact`, `annotate`, `compare`) that never overwrites `--src` in place
+- Geometry contract: `WxH+X+Y` JSON records with reproducible re-crop verification (`max diff = 0`)
+- `align_crop.py` + `text_region.py`: adaptive or fixed-count group projection + ECC affine registration (`NCC >= 0.99` gate)
+- `region_edit.py` + `region_clean.py`: continuous foreground-subtraction tone matching (dark & light polarity, zero halo) + adaptive paper-field smear cleaning
+- `paste_back.py`: `exact`, `feather`, and `poisson` compositing with exterior byte-identity + border-ring continuity checks
+- Shared extension-aware, CJK-safe `_imgio.py` and 73 synthetic tests run locally via `uv run --with`
 
 **Example usage:**
 ```text
-"Crop the birth-date region from this passport scan at 158x32+632+890 and save it"
-"把这张图里改好的区域拼回去，几何参数还是 158x32+632+890，接缝要看不出来"
-"这个 crop 和 reference 对不上，帮我对齐到同一位置"
+"Strip EXIF/GPS metadata from photo.heic and convert it to clean.jpg"
+"Redact 220x32+80+140 in screenshot.png with solid fill and verify exterior pixels did not change"
+"Crop 160x40+200+300 from scan.png, match tone to ref.png without halo, and paste back seamlessly"
 ```
 
-📚 **Documentation**: See [image-region-crop-paste/SKILL.md](./image-region-crop-paste/SKILL.md) for the geometry contract and mode routing, plus `references/methods.md` for the ECC recipe, the 3-generation color model, and verification recipes.
+📚 **Documentation**: See [image-editor/SKILL.md](./image-editor/SKILL.md) for the routing quick map and invariants, plus `references/methods.md` for ECC registration, tone/smear math, blend modes, and verification recipes.
 
-**Requirements**: `uv` + pillow/numpy/opencv-python-headless, resolved via `uv run --with`; ImageMagick CLI optional for quick crops.
+**Requirements**: `uv` + pillow/numpy/opencv-python-headless, resolved via `uv run --with`; macOS `sips` fallback for HEIC; ImageMagick CLI optional.
 
 ---
 
@@ -4119,8 +4119,8 @@ Use **stepfun-asr** for transcribing up to 30-minute Chinese / English audio in 
 ### For Meme & GIF Creation
 Use **meme-creator** to caption recognizable static meme templates, or put logos, avatars, or stickers onto moving objects in a video clip with frame-accurate tracking and export MP4 plus a size-budgeted GIF. Combine with **youtube-downloader** (or yt-dlp directly) when the source footage is still online.
 
-### For Image Region Editing
-Use **image-region-crop-paste** to crop a designated region out of a photo, scan, or document, edit it (ink removal, tone matching, retouching), and paste it back at the recorded geometry with an invisible seam — verified by exterior byte-identity and border-ring continuity checks. Combine with **capture-screen** when the source is a live screenshot, or **photo-to-scanned-pdf** when the output feeds a scanned-PDF pipeline.
+### For Image Editing & Region Compositing
+Use **image-editor** for deterministic, pixel-verified image operations — format conversion, EXIF/GPS stripping, resizing, rotation, border trimming, irreversible redaction, callout annotations, comparison sheets, and seamless `WxH+X+Y` region crop-align-tone-clean-paste-back workflows. Combine with **capture-screen** when the source is a live screenshot, or **photo-to-scanned-pdf** when the output feeds a scanned-PDF pipeline.
 
 ## 📚 Documentation
 
@@ -4189,7 +4189,7 @@ Each skill includes:
 - **stepfun-asr**: See `stepfun-asr/SKILL.md` for the SSE-endpoint workflow and the four ASR-side traps (wrong endpoint, Plan-vs-Normal key, repetition hallucination, SSE `error` event). `stepfun-asr/references/api_reference.md` documents the exact JSON request body and SSE event contract for raw HTTP integration
 - **llm-eval-harness**: See `llm-eval-harness/references/evaluation_disciplines.md` for the reasoning behind each discipline (env-var keys, thinking-aware throughput, proxy isolation, probabilistic protocol verdicts) and `llm-eval-harness/references/quality_blind_judge.md` for the independent blind-judge quality method
 - **meme-creator**: See `meme-creator/SKILL.md` for the pipeline and `meme-creator/references/tracking-playbook.md` for the CSRT failure taxonomy and manual-keyframe fallback
-- **image-region-crop-paste**: See `image-region-crop-paste/SKILL.md` for the geometry contract and mode routing, and `image-region-crop-paste/references/methods.md` for the ECC registration recipe, the 3-generation color model, and paste-back verification recipes
+- **image-editor**: See `image-editor/SKILL.md` for everyday verified operations (`img_ops.py`) and the precision region pipeline, and `image-editor/references/methods.md` for ECC registration, tone/smear models, blend modes, and verification recipes
 
 ## 🛠 Requirements
 
@@ -4228,7 +4228,7 @@ Each skill includes:
 - **StepFun API key**: Follow the account and endpoint requirements in the selected speech Skill; obtain credentials from [the StepFun platform](https://platform.stepfun.com/)
 - **uv + an endpoint API key** (for llm-eval-harness): `openai` and `aiohttp` are auto-installed via `uv run --with`; the key is passed by env-var name only
 - **FFmpeg + uv** (for meme-creator video/GIF): `brew install ffmpeg`; bundled scripts resolve their own Python deps via `uv run`; `yt-dlp` only when the source is a URL
-- **uv** (for image-region-crop-paste): pillow, numpy, and opencv-python-headless are auto-resolved via `uv run --with`; ImageMagick CLI optional for quick crops
+- **uv** (for image-editor): pillow, numpy, and opencv-python-headless are auto-resolved via `uv run --with`; macOS `sips` fallback for HEIC; ImageMagick CLI optional
 
 ## ❓ FAQ
 

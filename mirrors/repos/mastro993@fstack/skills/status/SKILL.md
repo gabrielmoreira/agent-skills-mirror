@@ -11,8 +11,6 @@ Turn the **trail** of some work (its commits, its `wip:` resume note, its logboo
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
-This skill is [PROSE](../chef/roles.md) work: reading and sorting, with no code to judge. When the PROSE role resolves to a model other than yours or an effort above yours, hand this skill to a PROSE agent; otherwise run it in this session.
-
 ## Read-only
 
 Record `git status` before the first read; the tree ends the same. It reads the trail as it is, with these commands (script paths relative to this file):

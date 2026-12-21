@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: build-throwaway-prototype
 description: "Use when asked to prototype, spike, try an idea out quickly, sanity-check a state model or logic, or mock up what a UI should look like. Builds a throwaway prototype that answers one named design question from one command or one HTML file while leaving production code untouched. Not for building a finished production page (design-web-page)."
 license: MIT (see LICENSE)

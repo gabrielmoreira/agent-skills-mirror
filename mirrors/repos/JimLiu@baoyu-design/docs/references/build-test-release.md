@@ -54,6 +54,14 @@ segments, no Windows device names, no two that differ only in case); `.minimax-p
 `plugin.json`; the MCP file's schema, with `./` arguments inside the plugin; hooks of known events, `type: "command"`,
 an integer timeout of 1 to 10 seconds and no `args`, `shell`, `if` or `async`; each skill's `name` and `description`.
 
+`plugins/gemini` (the Gemini app on macOS, which has no plugins: a person adds one command line as a local MCP server)
+is in `LIGHT_SKILL` too, with no `harness`, laid out as MiniMax Code's: the skill's `SKILL.md` and `reference/`, and
+`scripts/open-artifacts.mjs` bundled from `plugins/gemini/src/launcher.ts`. Beside them, `mcp.sh` (kept executable) is
+the line Gemini runs, `/bin/sh <folder>/mcp.sh`: it finds Node.js 22.18+ (PATH, Homebrew, Volta, nvm, fnm), else Open
+Artifacts Desktop's executable with `ELECTRON_RUN_AS_NODE=1`, and runs the launcher with `mcp --harness gemini`.
+`LEFT_OUT` keeps its `src/` and READMEs out. `agents install gemini` copies its `vendor/agent-plugins/gemini/` into
+`<home>/gemini/open-artifacts/`. It has no repository: the release attaches `open-artifacts-gemini.zip` like the others.
+
 ### Partial builds
 
 - `node scripts/build.mjs --only <part>` where `<part>` is one of:
@@ -66,7 +74,7 @@ an integer timeout of 1 to 10 seconds and no `args`, `shell`, `if` or `async`; e
   - `dsh` — builds `plugins/dsh/` (`lib/`, the vendored daemon in `vendor/`, and the launcher `scripts/open-artifacts.mjs` that makes the folder a runtime folder); `lib/client.js` bundles the library page from `packages/library-page`, with React left to DSH's loader
   - `opencode` — bundles `plugins/opencode/dist/gui-experimental.cjs` (`plugins/opencode/scripts/build-gui.mjs`), the OpenCode plugin's part for OpenCode Desktop's windows (its `./gui-experimental` export): `src/gui.ts` as one CommonJS file, with the modules Desktop gives a plugin (`@opencode/*`, `effect`, Solid, `electron`, `node:*`) left out. Not committed; `build-npm.mjs` requires it
   - `sea` — the single executable `dist/sea/open-artifacts-<platform>-<arch>` for this platform (`scripts/build-sea.mjs`; `--node <file>` or `OPEN_ARTIFACTS_SEA_NODE` picks the Node to embed, an official build of Node 25.5+). Never part of the full build; needs `npm run build` and `node scripts/build-skill.mjs` first.
-- `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `hermes`, `workbuddy`, `kimi`, `minimax`, `doubao`, `chatgpt`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`. `doubao` carries its light skill and also writes `dist/plugins/open-artifacts-doubao.zip`.
+- `node scripts/build-plugins.mjs --only <app>` — builds one plugin (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `hermes`, `workbuddy`, `kimi`, `minimax`, `doubao`, `chatgpt`, `gemini`, `orca`). Pass `--no-skill` to reuse an already-built skill. `orca` carries no skill: its worker is bundled to `dist/main.mjs`. `doubao` carries its light skill and also writes `dist/plugins/open-artifacts-doubao.zip`.
 - `node scripts/build-wasm.mjs` — compiles Rust crates under `crates/` and updates committed output under `packages/wasm-*/generated/`.
 
 After a full build, `sh deploy/docker/stage.sh <empty-directory>` prepares the host files the Dockerfile copies into
@@ -164,7 +172,12 @@ its own concurrency group so a slow run there never delays Check. A new push rep
 and a run is stopped after 30 minutes. It checks out with LF line endings, then reuses the workspace build
 for the Desktop agent acceptance, downloads, HTTP teardown, menu, navigation, offline, settings, unsaved-tab
 recovery and release tests. These run serially in the same job. The full Desktop suites and packaged-app tests
-still run on release. Run the E2E suites for affected types locally with Chrome. The Cloudflare
+still run on release. The official marketplace's templates live in their own repository,
+[openartifactsai/open-artifacts-templates](https://github.com/openartifactsai/open-artifacts-templates) (`OFFICIAL_MARKETPLACE`),
+whose Check workflow builds this repository's `main` every day and on its own pushes and runs `types check
+--for-share` on each template, its examples' built-in checks and `marketplace build . --check`: a change here that
+breaks a template fails there. Run the E2E suites for
+affected types locally with Chrome. The Cloudflare
 suites also need `cd deploy/cloudflare && npm ci`; without it they skip, and `npm run e2e` lists them after its totals
 with the reason.
 
@@ -329,7 +342,7 @@ at a file that exists in this repository.
 ## Releasing
 
 `node scripts/build-npm.mjs` stages publishable packages into `dist/npm/`: the `@openartifactsai/*` libraries, `@openartifactsai/cli`, `dsh-open-artifacts`, `pi-open-artifacts` (copied from `plugins/pi` as it is: Pi loads its TypeScript directly), `omp-open-artifacts` (copied from `plugins/omp` as it is: OMP loads its TypeScript too, and scans its `skills/` folder as an extension package) and `opencode-open-artifacts` (copied from `plugins/opencode` as it is: OpenCode 2 runs its TypeScript under the Bun of its own executable; its `dist/gui-experimental.cjs`, the part for OpenCode Desktop's windows, comes from `npm run build`, and staging stops without it). The last three must have the release's version (the build stops otherwise), and each of their dependencies is pinned to it. `opencode-open-artifacts` came after the rename: it has no bridge under an old name and nothing to deprecate. `@openartifactsai/library-page` is private and not staged: the DSH plugin bundles it into its `lib/client.js` and Open Artifacts Desktop into its window page; publish it when a host outside this repository needs it.
-`@openartifactsai/cli` is the skill folder: its `files` are `scripts/`, `vendor/`, `reference/` (the skill's guides, such as `new-type.md`) and `SKILL.md`.
+`@openartifactsai/cli` is the skill folder: its `files` are `scripts/`, `vendor/`, `reference/` (the skill's guides, `new-template.md` and `new-type.md`) and `SKILL.md`.
 Every runtime folder built here (the skill folder, so `@openartifactsai/cli` and every plugin; the DSH plugin folder; the
 single executable's runtime; Desktop's runtime) also answers to the names it had before the rename, for the harness-kit
 and daemon of 0.22 that still run inside plugins installed then: `scripts/open-artifact.mjs` (tracked in the skill) and
@@ -343,7 +356,7 @@ README that says where it moved. A 0.22 runtime installs `@open-artifact/cli` as
 `@openartifactsai/cli`. `--out <dir>` stages either set somewhere else (the tests use it).
 The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which fixes `./x.ts` imports in the emitted JavaScript only); the script then rewrites relative `.ts`/`.tsx`/`.mts`/`.cts` specifiers in every staged `.d.ts` (compiled or authored) to `.js`/`.js`/`.mjs`/`.cjs` (`scripts/declaration-specifiers.mjs`, tested by `scripts/declaration-specifiers.test.mjs`) and fails the build if one is left.
 
-1. **Bump versions in lockstep**: every `@openartifactsai/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/opencode`, `plugins/hermes/plugin.yaml` (the plugin reads its version there; its test checks it against the release), every plugin manifest (`plugins/orca/orca-plugin.json`, `plugins/doubao/plugin.json`, `plugins/kimi/kimi.plugin.json` and `plugins/minimax/.minimax-plugin/plugin.json` included; `packages/daemon/test/kimi-plugin.test.ts` and `minimax-plugin.test.ts` check Kimi Work's and MiniMax Code's against the daemon's version), marketplace manifests, and Open Artifacts Desktop (`apps/desktop/package.json` and `apps/desktop/package-lock.json`) share one version. The Doubao Work and MiniMax Code launchers download exactly the version of `packages/daemon/package.json`.
+1. **Bump versions in lockstep**: every `@openartifactsai/*` package, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/opencode`, `plugins/hermes/plugin.yaml` (the plugin reads its version there; its test checks it against the release), every plugin manifest (`plugins/orca/orca-plugin.json`, `plugins/doubao/plugin.json`, `plugins/kimi/kimi.plugin.json`, `plugins/minimax/.minimax-plugin/plugin.json` and `plugins/gemini/plugin.json` included; `packages/daemon/test/kimi-plugin.test.ts`, `minimax-plugin.test.ts` and `gemini-plugin.test.ts` check Kimi Work's, MiniMax Code's and the Gemini app's against the daemon's version), marketplace manifests, and Open Artifacts Desktop (`apps/desktop/package.json` and `apps/desktop/package-lock.json`) share one version. The Doubao Work, MiniMax Code and Gemini launchers download exactly the version of `packages/daemon/package.json`.
 2. **Gather commits**: run `node scripts/changelog.mjs` (lists commits since last `v*` tag; pass `<from> <to>` for a custom range).
 3. **Update `CHANGELOG.md`**: add `## [x.y.z] - YYYY-MM-DD` at the top with a one-line summary and user-facing `### Added`, `### Changed`, `### Fixed` (and `### Removed` when applicable) sections. Merge related commits; omit release bookkeeping and purely internal refactors. Add the compare link at the bottom:
    `[x.y.z]: https://github.com/openartifactsai/open-artifacts/compare/v<prev>...vx.y.z`

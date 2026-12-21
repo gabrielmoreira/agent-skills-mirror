@@ -1,0 +1,182 @@
+# Templates: make, share and install
+
+[中文](templates.zh-CN.md)
+
+A template is a reusable way to make one kind of artifact: a translation in your house style, a weekly report, a
+deck in your company's look, a digest of a podcast. It builds on one of the built-in types (docs, slides, design,
+whiteboard, page, data, sheets, motion, design-system), so everything made with it opens in that type's editor, with
+every edit, comment and export the editor has. What the template adds is how the work is done: the steps your agent
+follows, the style it keeps, what it asks you for at the start, and sometimes the first content of each new artifact.
+
+You do not need to write one by hand. Say in a sentence what each artifact should be, and your agent makes the whole
+template, checks it and makes one example. Then share it as a `.zip` file or from a GitHub repository, as you would an
+agent skill.
+
+This page is for people. Agents follow [the guide to making a template](../skills/open-artifacts/reference/new-template.md),
+which comes with the Open Artifacts skill. For a type with a page of its own (its own interaction or data, not a
+built-in editor), see [Making your own artifact types](custom-types.md).
+
+## Make one in a sentence
+
+**On the home page.** Open **Templates**, press **Make your own template** under the cards, and write what each artifact
+made with it should be. The dialog turns your sentence into a prompt: press **Copy prompt** and paste it to your agent
+(Claude Code, Codex, Cursor or any other app where you installed Open Artifacts). **Settings → Types → New type** offers
+the same, on the line at the top of its form.
+
+**In your agent.** Just ask:
+
+```text
+Make me an Open Artifacts template that turns a podcast transcript into a two-part digest:
+the highlights first, then the transcript by chapter, in a light voice.
+```
+
+or type `/open-artifacts new-template` and your sentence. Either way your agent finds the guide in the skill.
+
+What your agent does, without asking you about any of it:
+
+1. Picks the id (`podcast-digest`), the name, and the built-in type it builds on (a written digest is a doc).
+2. Decides what the template asks for at the start (here, the transcript or its link) and how a request reads.
+3. Writes the template's instructions: the steps, the style and what to do when the material does not fit.
+4. Adds starting content when every result shares a skeleton (the same sections, the same slide layouts).
+5. Checks it with `open-artifacts types check <id> --for-share`, makes one example artifact with it, and fixes the
+   template when the example is not what you asked for.
+6. Tells you its name, where it is, how to use it and how to share it, with a link to the example.
+
+### Writing the sentence
+
+Say what each result is, what it is made from, and what makes it yours. The more concrete, the closer the first try.
+
+| Say | For example |
+| --- | --- |
+| What each result is | "a five-slide weekly review", "a one-page brief", "three social cards" |
+| What it is made from | "from my meeting notes", "from a link to an article", "from a CSV of sales" |
+| What makes it yours | "in our brand colours", "short sentences, no jargon", "always ends with next steps" |
+
+A few that work well:
+
+- "Translate an English article into Chinese in my style: keep the terms in a glossary, explain cultural references in
+  short notes, and keep the original's headings."
+- "A weekly status deck from my notes: title, three wins, three risks, next week; our dark theme."
+- "A one-page product brief for engineers from a feature request: problem, users, scope, open questions."
+- "A quiz page from any article: ten multiple-choice questions, a score at the end, and the answers explained."
+
+When you have an example you like (a file, a link, an artifact), give it to your agent with the sentence.
+
+## Start from something you have
+
+- **An artifact you like.** On the home page, open the **More actions** menu on its card and choose **Save as
+  template…**: its content becomes the template's starting content. Then ask your agent to finish it ("Finish my
+  template weekly-deck: turn the example text into placeholders and write its instructions").
+- **An agent skill.** Ask your agent to turn it into a template ("Turn my skill in ~/.claude/skills/translate into an
+  Open Artifacts template"). Its instructions and reference files come along; scripts do not, and the agent rewrites
+  the steps that ran them.
+- **The form.** In the Make a template dialog, **Set it up myself** opens the form: an id, a name, the built-in type
+  and where it is kept. It makes the folder and gives you a prompt for your agent to fill it in.
+
+## Use it
+
+- Ask any agent in your own words: the template says when it fits, and agents pick it.
+- Type `/open-artifacts <id> <what to make>`.
+- On the home page, click its tile among the **New** tiles or in **Templates** (under **This computer**). Its start form
+  asks what it needs; **Start** makes the artifact, and what you filled in becomes the first request to the agent that
+  builds it ([Start from a template](library.md#start-from-a-template)).
+
+An artifact made with a template is an artifact of its built-in type: it opens and exports the same way on any
+computer, even one without the template. When you change the template later, artifacts made already stay as they are;
+new ones start from the new version.
+
+## Share it
+
+### As a `.zip` file
+
+Press **Export** beside the template in **Settings → Types**, or in its details in **Templates**. You get
+`<id>-<version>.zip` in your downloads folder: send it like any file. On the command line, `open-artifacts types pack
+<id>` writes the same file.
+
+Export checks the template first. When it is not ready to share (a script in its folder, a missing field, a starter
+that does not open), it says what it lacks and gives you a prompt that has your agent fix it; export again afterwards.
+
+### From a GitHub repository
+
+Put the template's folder in a GitHub repository: its files at the top of the repository, or in a folder of it.
+Anyone installs it with its address:
+
+```bash
+open-artifacts types install jim/podcast-digest                      # the files at the repository's top
+open-artifacts types install jim/templates/podcast-digest           # a folder in the repository
+open-artifacts types install jim/templates/podcast-digest#v1.2      # at a branch or tag
+open-artifacts types install https://github.com/jim/templates/tree/main/podcast-digest
+```
+
+or by pasting the address into **Install type**. It is read at the newest commit; `open-artifacts types update <id>`
+reads it again. The repository must be public; for a private one, share the `.zip`.
+
+### In a marketplace
+
+A marketplace is a repository that lists several templates. People add it once and install its templates from the
+home page's **Templates**. See [Make a marketplace](custom-types.md#make-a-marketplace).
+
+### On your site
+
+When you run an Open Artifacts site, publish the template there: [Publish to a site](custom-types.md#publish-to-a-site).
+
+## Install one
+
+On the home page, press **Install type** in **Settings → Types**, or **Install from a file or GitHub…** under the cards in
+**Templates**. Choose the `.zip` file, or give its address: an `https://` address, a GitHub repository (`owner/repo`), a
+folder in one (`owner/repo/path`), or a folder's `github.com` address. On the command line:
+
+```bash
+open-artifacts types install ./podcast-digest-1.0.0.zip
+open-artifacts types install ./podcast-digest                         # a folder
+open-artifacts types install jim/templates/podcast-digest             # from GitHub
+open-artifacts types install ./podcast-digest-1.0.0.zip --as digest   # under another id
+```
+
+Before anything is installed you see what it is: its name, version, where it comes from, what it may use, and its
+instructions in full (what agents will be told). A `.oatype` file from before 0.34 installs the same way. A zip you made
+yourself in Finder or Explorer works too: the files may be at its top, and `__MACOSX/` and `.DS_Store` are left out.
+When the repository is a marketplace, you are told to add it as one instead.
+
+A template someone else made can do less than one of your own: see
+[Install someone else's type](custom-types.md#install-someone-elses-type).
+
+## What a template holds
+
+```text
+podcast-digest/
+  artifact-type.json   its name, the built-in type it builds on, what it asks for, its start prompts, its card
+  SKILL.md             the steps, the style and the choices agents follow
+  starter/             optional: the first content of each new artifact
+  reference/           optional: longer guides its SKILL.md names (a glossary, a style guide)
+  icon.svg, preview/   optional: the icon and the pictures its card shows
+```
+
+Which built-in type it builds on follows from what each result is:
+
+| Each result is | Built-in type |
+| --- | --- |
+| A written piece: an article, a translation, a report, notes | docs |
+| A deck | slides |
+| Visuals laid out exactly: social cards, a poster, app screens | design |
+| A diagram, a flow, a brainstorm | whiteboard |
+| An interactive page: a tool, a quiz, a mini game | page |
+| A dashboard from data | data |
+| A workbook with formulas | sheets |
+| An animated video | motion |
+| A brand book | design-system |
+
+The fields, the starting content for each built-in type and the checks are in
+[Templates](custom-types.md#templates) of Making your own artifact types.
+
+## Before you share it widely
+
+Your agent adds these when you say the template is for other people:
+
+- It passes `open-artifacts types check <id> --for-share`, and an example made with it looks right.
+- A clear name, a one-sentence description, and few questions at the start.
+- A licence and an author, and a homepage if there is one.
+- An icon, and one to six screenshots of real artifacts made with it.
+- Its card's words in the other languages your users read.
+- Example content that is yours, in the public domain, or made up and labelled so.
+- The same `uid` in every version, and a higher `version` each time you share a change.

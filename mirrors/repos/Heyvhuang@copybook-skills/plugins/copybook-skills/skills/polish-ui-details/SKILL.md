@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: polish-ui-details
 description: "Use when asked to polish the UI, make it feel better, make buttons feel nicer, fix small details or micro-interactions, or run a final pass on a component that feels cheap. Finds and applies targeted last-10% fixes for hit areas, tabular digits, named interruptible transitions, first-load motion, reduced motion, balanced headings, and image outlines without changing project tokens or desktop layout. Not for a ranked code review that changes nothing (review-ui-code)."
 license: MIT (see LICENSE)

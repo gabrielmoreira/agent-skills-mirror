@@ -37,3 +37,9 @@ export function requireB4Glyphs(file, text, label, style = 'B4') {
   const missing = [...new Set([...text].filter(c => !/\s/u.test(c) && !maps.some(has => has(c.codePointAt(0)))))];
   if (missing.length) throw new Error(`${style} ${label}: selected font lacks glyphs ${missing.slice(0, 8).join(' ')}; choose an explicit story-matched font with full language coverage`);
 }
+
+import {pathToFileURL} from 'node:url';
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  console.error('Library only. No checks ran. Run node scripts/autopilot.mjs validate PROJECT/project.json --seconds 20 for the actual opening and font checks.');
+  if(!process.argv.includes('--help'))process.exitCode=2;
+}

@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: polish-video-motion
 description: "Use when a rendered film or animation feels off, stiff, floaty, rushed, cheap or generated, or when asked to polish its motion, easing, timing, cursor, holds or transitions. Runs three measured rounds (weight and easing, cursor and clicks, holds and hand-offs) on stills, contact sheets and frame strips, with a REVIEW.md that lists each change as was → now with its second. Not for writing the film from scratch (build-hyperframes-video)."
 license: Apache-2.0 (see LICENSE and CHANGES.md)

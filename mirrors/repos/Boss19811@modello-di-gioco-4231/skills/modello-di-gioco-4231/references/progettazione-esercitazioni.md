@@ -98,8 +98,10 @@ Count all players on the pitch, goalkeepers included.
 | Moment and team intention | E.g. organised attack: use the space behind their front line |
 | Principle trained | One principle of the model |
 | Space and players | Length × width in metres, zone of the pitch; numbers only (e.g. GK + 7 v 6 + GK) |
+| Equipment | Balls, goals and mini-goals with size, cones, bibs per side (e.g. 12 balls, 2 mini-goals 3 m, bibs 7 + 6) |
 | Rules and scoring | Start, how to score for each side, what happens on a turnover |
 | Levers | Easier → one lever; harder → one lever |
+| With 2 fewer / 2 more | Same zone, direction and scoring: one player fewer or more per side (or a neutral), length changed to keep the space per player; or the extra players rotate in |
 | Questions for the breaks | One or two |
 | What to observe | 3-4 yes/no questions |
 | Series and rest | E.g. 4 × 8′, 2′ rest (Thursday, G+4) |
@@ -123,4 +125,5 @@ Before delivering a drill, check:
 - [ ] One lever for easier and one for harder?
 - [ ] One or two questions, in the shared language?
 - [ ] Nobody standing idle?
+- [ ] Equipment listed, and a variant for 2 fewer and 2 more players?
 - [ ] No role-by-role instructions and no assignment of who plays the opponent?

@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: optimize-react
 description: "Use when a React or Next.js page opens slowly, re-renders too much, ships too much JavaScript, or lags on a click or while scrolling. Measures one route, fixes the main cause and reports the before and after medians. Not for clicking through a flow to check that it works (test-in-browser)."
 license: MIT (see LICENSE)

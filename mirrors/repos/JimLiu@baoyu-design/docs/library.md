@@ -6,7 +6,10 @@ The library page is where your artifacts are listed: Open Artifacts' home page (
 address `http://127.0.0.1:<port>/`), the home tab of Open Artifacts Desktop, the library in DeepSeek Harness, and the
 home page of a [site you run](hosting.md) are the same page. This guide covers **folders**, the
 way to sort a long list of artifacts into places, on your computer and [on a site](#folders-on-a-site), where a folder
-can also be shared with other people. For the page's **Settings** tab see [Settings](settings.md#settings-on-the-home-page).
+can also be shared with other people. For the page's **Settings** tab see [Settings](settings.md#settings-on-the-home-page);
+for its **Templates** tab and the templates among the **New** tiles, see [Templates on the home
+page](custom-types.md#templates-on-the-home-page). In a narrow side panel the page lays itself out differently: see [In a
+side panel](#in-a-side-panel).
 
 In a browser, the library, Settings and the toolbar around each artifact follow the browser language.
 Portuguese (`pt`, including `pt-BR` and `pt-PT`) uses Brazilian Portuguese, Chinese (`zh`) uses Simplified Chinese,
@@ -35,6 +38,56 @@ The folder on disk, the address and the links you shared stay the same. A locked
 
 For a [page](types/page.md), the library keeps the name you choose without editing the HTML. A later change to
 the page's `<title>` can name it again. Editing the body alone keeps your name.
+
+## Start from a template
+
+A template (or any type that asks for something at its start) opens a short form when you click its tile or pick it
+under **New**: what it asks for, its ready-made requests to pick from, and files you drop on it. **Start** makes the
+artifact at once, with your files in its `sources/` folder, and what you filled in becomes the first request to the
+agent that builds it: hand it to an agent from the artifact's page, or copy the prompt there. See
+[Start one from the home page](custom-types.md#start-one-from-the-home-page).
+
+Under the **New** tiles, **Start from an official template** shows a row of the official marketplace's templates, with
+**Browse all templates →**. **Use** on one that is not installed yet opens a single dialog that says what installs
+first and asks its form; **Install and start** installs it and makes the artifact. A template from another marketplace
+or a connected site shows first what it would install, read from its files, before you install it. The row shows only
+while the official marketplace can be read; see [Templates on the home page](custom-types.md#templates-on-the-home-page).
+
+An artifact's card says, in **More actions**, which template it was made with. A page made with someone else's
+template runs restricted until you lift it there (**Lift restriction…**, which asks first). **Save as template…** keeps
+an artifact of a built-in type as a template of your own ([Make one](custom-types.md#make-one)).
+
+To make a template from nothing, press **Make your own template** under the cards in **Templates**: say in a sentence
+what each artifact made with it should be, and **Copy prompt** gives you the prompt for your agent, which makes the
+whole template. **Export**, in your own template's details or beside it in **Settings → Types**, downloads it as a
+`.zip` to share; **Install from a file or GitHub…** installs one someone shared, from its `.zip` or its GitHub
+repository. See [Templates: make, share and install](templates.md).
+
+## In a side panel
+
+When the page is narrower than 600 pixels, as in an agent app's side panel, it lays itself out for the panel. It goes
+by its own width, so it changes back as soon as it is wider again.
+
+- **The bar:** **Open Artifacts**, search and settings. There are no tabs. Desktop has no search button there (its
+  sidebar has the search), and a site's home page keeps its own buttons.
+- **Make something new:** four built-in types as chips (the ones you make most, in their usual order; Docs, Slides,
+  Sheets and Design to begin with), and **More…**, which opens the whole **New** menu: every type and your installed
+  templates, and the rest of that menu where the page has it (a folder, Import from link).
+- **Official templates**, with **All templates ›**: the official marketplace's templates as rows, each with its
+  picture, its name, Official, one line and **Use**. They show when the wide page's row would: only while the official
+  marketplace can be read and lists something. When they do not show, **Browse templates…** sits with the chips (on a
+  page with Templates).
+- **Recent**, with **All artifacts ›**: the five artifacts changed last, each with its type and when. A row opens the
+  artifact as its card does.
+- **All artifacts ›** opens the whole library, with its folders, filters, layout and New, under a bar with **‹** (back).
+  Search in the bar opens it with the search box ready; back puts the search away. A folder's page has its path as on
+  the wide page, whose first step goes back to the library. Templates and Settings open under the same kind of bar.
+- **Templates' dialogs and the start form take the whole panel:** a template's details, **Use**'s install-and-start, a
+  third party's **Install …?**, **Add marketplace** and a type's start form. At the top **‹** and the name (with
+  Official for the official marketplace's); then the template's picture, its line and what it is based on ("Based on
+  Docs, installed." or "not installed yet."), the fields; at the foot the note and the main button. **‹** cancels.
+  A template's details keep their buttons at the foot: **Use this template** across it, then **Install**, **Update**
+  or **Uninstall**, with the reason one failed above them.
 
 ## Make a folder
 
@@ -131,7 +184,8 @@ Past a limit the page says so and creates or moves nothing.
   artifact itself; in DeepSeek Harness the agent makes it, and the prompt it gets names the folder.
 - In Desktop, **Move to…** on an artifact's card or a sidebar row's menu moves the artifact's files on disk, so it is now
   **Move files to…**; the library's **Move to** is the one that files it in a folder.
-- **A site's home page** is the same page on the site's own folders, with [sharing](#folders-on-a-site).
+- **A site's home page** is the same page on the site's own folders, with [sharing](#folders-on-a-site). It has no
+  Templates tab: marketplaces are read and installed from on your own computer.
 - When the folders cannot be loaded, the page lists every artifact without folders and says so.
 - If `folders.json` is damaged and cannot be read, the library shows no folders. The next change sets it aside as
   `folders.json.broken-<time>` (so you can recover it by hand) and starts a new one. No artifact is lost: they show at the
@@ -203,10 +257,12 @@ default; a site has all three.
 A folder of your computer's library can be shared to a site as **one link**, with everything inside it: its artifacts
 and its subfolders, at any depth. It is shared the way a site takes folders:
 
-- **To a share service, as snapshots.** Each artifact not on the service yet is uploaded with **no page of its own**:
-  it opens only inside the folder's link (`<share page>/f/<id>`). An artifact you had shared on its own already is used
-  as it is and keeps its own link. Then the folder's tree goes: its name, description, home page and subfolders. Anyone
-  with the folder's link can open each artifact in it.
+- **To a share service, as snapshots.** Each artifact not on the service yet is uploaded as shared **through the
+  folder**: it opens inside the folder's link (`<share page>/f/<id>`) and at its own link too. An artifact you had shared
+  on its own already is used as it is. Then the folder's tree goes: its name, description, home page and subfolders.
+  Everything in a shared folder can be seen: anyone with the folder's link can open each artifact in it. An artifact
+  that went up before it had a thumbnail gets its preview picture once it has one (see [An artifact in a shared
+  folder](sharing.md#an-artifact-in-a-shared-folder)).
 - **To a live site.** The folder becomes one of your folders on the site (see [A folder from your
   computer](#a-folder-from-your-computer)): its artifacts not live there yet are published first, and who may open it is
   the site's sharing, set there or from here.
@@ -235,17 +291,15 @@ open-artifacts folder share <id> --stop --site <site>
   is in both links, and stopping one share leaves the other.
 - **Leaving something out.** `--exclude` keeps an artifact or a subfolder in the folder here and out of the folder's
   share on that site, from the next send.
-- **An artifact's own Share panel** names the shared folders it is in ("In the folder …", which opens the folder here).
-  One with no page of its own can be given one (the switch **Its own link** on its card's settings page, or `open-artifacts share <id> --own-link
-  on`), and one with its own link can stop only that link and stay in the folders (**Keep it in its folders** when
-  stopping, or `open-artifacts share <id> --stop --keep-in-folders`). Stopping its share altogether (**Stop
-  everywhere**) leaves it out of the folders' shares on that site from then on. See [An artifact in a shared
-  folder](sharing.md#an-artifact-in-a-shared-folder).
+- **An artifact's own Share panel** names the shared folders it is in ("In the folder …", which opens the folder here),
+  and its **Copy link** copies its own link. Stopping its share (**Stop everywhere**, or `open-artifacts share <id>
+  --stop`) stops it everywhere on that site: the folders' shares there leave it out from then on. See [An artifact in a
+  shared folder](sharing.md#an-artifact-in-a-shared-folder).
 - **Taken down by the share service**, an artifact is left out of the folder's snapshot share there; restored with its
   files, it is in the folder again and goes with it. See [When the share service takes a share
   down](sharing.md#when-the-share-service-takes-a-share-down).
-- **Stopping** a snapshot folder takes its link down; its artifacts with no page of their own end with it, those with
-  a link of their own stay. On a live site the folder becomes yours alone again and stays in your library there.
+- **Stopping** a snapshot folder takes its link down; its artifacts shared only through it end with it, those you
+  shared on their own stay. On a live site the folder becomes yours alone again and stays in your library there.
 
 On the library page, **Share** on a folder's page (or **Sharing…** in its menu) opens the folder's sharing: one card per
 site you share to that takes folders.
@@ -264,7 +318,7 @@ site you share to that takes folders.
   Existing domain and group grants appear there too. While anyone with the link may open the folder, **Copy link**
   copies the viewer invitation, which gives access to the whole folder; otherwise it copies the folder's address. For
   a higher role, use that role's **Copy invitation (Commenter)** or **Copy invitation (Editor)**. **Update automatically** can send new artifacts filed by a
-  source set to `auto`. Choosing **Move only** still leaves the artifact waiting for you to send it.
+  source set to `auto`. What an agent moves in still waits for you to send it.
   For live folders, `folder share <id> --status` gives the address separately from a confirmed viewer invitation.
   The role switches are independent. The initial `--role` selects the invitation to send. Both the text output
   and `--json` omit the other roles' invitation URLs.
@@ -283,12 +337,13 @@ folder there. On the command line:
 
 ```bash
 open-artifacts folder move <artifact|folder> <folder>|top            # asks at the terminal
-open-artifacts folder move <artifact|folder> <folder> --yes           # moved; what joins waits, not sent
-open-artifacts folder move <artifact|folder> <folder> --yes --publish # moved and sent now
+open-artifacts folder move <artifact|folder> <folder> --yes           # moved, and what joins is sent now
 ```
 
-- What leaves a shared folder is taken off its site at once (an artifact with no page of its own ends there).
-- What joins one waits, not sent, unless you say `--publish`; it goes with the next send.
+- What leaves a shared folder is taken off its site at once (an artifact shared only through it ends there; one you
+  shared on its own stays shared).
+- What joins one is sent with the move: everything in a shared folder is shared. (`--publish`, which used to ask for
+  that, is still accepted.)
 - A move that joins or leaves no shared folder just happens. A move asked from an agent's session is never asked and
   never sent: it only moves, and what joins waits for you.
 - An artifact in the **trash** leaves every shared copy. Restoring it adds it back. If a folder is already sending when
@@ -296,8 +351,7 @@ open-artifacts folder move <artifact|folder> <folder> --yes --publish # moved an
 - A folder that is shared, or holds a shared folder, cannot be deleted (`folder_shared`): stop its share first
   (`open-artifacts folder share <id> --stop --site <site>`).
 
-On the library page the question is a dialog: **Move and share** moves and sends now, **Move only** moves and leaves
-what joins to wait, and **Cancel** moves nothing. **Delete** of a shared folder says it is shared and opens its
+On the library page the question is a dialog: **Move and share** moves and sends now, and **Cancel** moves nothing. **Delete** of a shared folder says it is shared and opens its
 sharing instead.
 
 ## The command line

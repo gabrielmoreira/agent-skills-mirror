@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: optimize-hot-path
 description: "Use when the user says this is slow, asks to speed up a function, optimize a hot path, profile and optimize, rewrite the slow part, make a script faster, or port it to Rust. Profiles the real workload, records real calls, and delivers one faster function backed by exact replay checks and median timings across repeated runs. Not for page-level React performance (optimize-react)."
 license: MIT (see LICENSE and LICENSE-MIT and LICENSE.txt)

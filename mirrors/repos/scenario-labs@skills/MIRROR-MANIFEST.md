@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `scenario-labs/skills` — 26 default patterns, 8 followed patterns, 2011 file(s) materialized.
+Mirror of `scenario-labs/skills` — 26 default patterns, 9 followed patterns, 2012 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `scenario-labs/skills` — 26 default patterns, 8 followed patterns, 2
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 2011 |
+| Followed pats | 9 |
+| Files         | 2012 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,6 +56,7 @@ Mirror of `scenario-labs/skills` — 26 default patterns, 8 followed patterns, 2
 - `docs/agent-commands.md`
 - `docs/skills-manifest.md`
 - `docs/listing-and-install.md`
+- `docs/validation-evidence.md`
 - `docs/ci-and-releases.md`
 - `REVIEW.md`
 - `docs/application-test.md`
@@ -2076,7 +2077,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2008 | → | [`docs/expert-tools.md`](docs/expert-tools.md) |
 | 2009 | → | [`docs/listing-and-install.md`](docs/listing-and-install.md) |
 | 2010 | → | [`docs/skills-manifest.md`](docs/skills-manifest.md) |
-| 2011 | → | [`REVIEW.md`](REVIEW.md) |
+| 2011 | → | [`docs/validation-evidence.md`](docs/validation-evidence.md) |
+| 2012 | → | [`REVIEW.md`](REVIEW.md) |
 
 ---
 

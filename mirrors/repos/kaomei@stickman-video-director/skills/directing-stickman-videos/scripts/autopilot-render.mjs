@@ -1,3 +1,4 @@
+import {fontId} from './b-caption-font.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
@@ -7,7 +8,7 @@ import {ROOT, FFMPEG, FFPROBE, sha, hashFile, save, probe, run, mediaPath, fontP
 import {walkLayers, drawB3Shape, televisionFinish, keyState} from './b3-graphics.mjs';
 export {keyState} from './b3-graphics.mjs';
 import {appendAudioTracks} from './b4-runtime.mjs';
-import {checkBStyleMotionPaint} from './b-style-quality.mjs';
+import {checkBStyleMotionPaint, checkCaptionPreset} from './b-style-quality.mjs';
 import {checkOpeningFile} from './b4-opening-audio-check.mjs';
 import {checkB4OpeningPaint, checkB4OpeningFile} from './b4-opening-visual-check.mjs';
 import {B4_HOOK, B4_PORTRAIT, portraitHook, hookFamily, hookWeight, hookRows} from './b4-opening.mjs';
@@ -15,8 +16,49 @@ import {requireB4Glyphs} from './b4-font-coverage.mjs';
 import {checkB4TypographyPaintAsync, buildB4TypographyEvidence} from './b4-typography-review.mjs';
 import {checkB4PicturePaintAsync, buildB4PictureEvidence} from './b4-picture-review.mjs';
 import {buildBStyleReferenceEvidence} from './b-style-reference-review.mjs';
-import {bStyleCaptionLayout, planBStylePortrait} from './b-style-portrait.mjs';
+import {B1_CAPTION, bStyleCaptionLayout, bStylePortraitSafeArea, planBStylePortrait} from './b-style-portrait.mjs';
 import {checkBStylePortraitPaint} from './b-style-portrait-paint.mjs';
+
+// Project-local Canvas renderers and the standard timeline use the same B1 lettering.
+// Draw after camera motion in 1280-wide design coordinates. Reserve the paper band.
+export function createB1CaptionPainter(p) {
+  if (p.style !== 'B1') throw Error('B1 caption painter requires a B1 project');
+  checkCaptionPreset(p, {root: ROOT, hashFile, mediaPath});
+  const layout = bStyleCaptionLayout(p);
+  const safe = bStylePortraitSafeArea(p);
+  const file = fontPaths(p).caption;
+  const family = 'RyanCaption' + hashFile(file).slice(0, 16);
+  if (!GlobalFonts.registerFromPath(file, family)) throw Error('B1 caption font registration failed');
+  const checked = new Set();
+  function check(text) {
+    if (checked.has(text)) return;
+    requireB4Glyphs(file, text, 'caption', 'B1');
+    checked.add(text);
+  }
+  for (const cue of p.captions || []) check(cue.text);
+  return function drawB1Caption(ctx, text) {
+    if (!text) return;
+    check(text);
+    const {x, y, font_size, max_width} = layout;
+    ctx.save();
+    try {
+      ctx.font = `${B1_CAPTION.weight} ${font_size}px ${family}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const m = ctx.measureText(text);
+      if (/[\r\n\u2028\u2029]/.test(text) || m.width > max_width)
+        throw Error('B captions allow at most one line. Split the timed cue at a semantic boundary');
+      if (safe && (x - m.actualBoundingBoxLeft - 4 < safe.x || x + m.actualBoundingBoxRight + 4 > safe.x + safe.w ||
+          y - m.actualBoundingBoxAscent - 4 < safe.y || y + m.actualBoundingBoxDescent + 4 > safe.y + safe.h))
+        throw Error('B1 portrait: actual caption glyph bounds leave the phone safe area');
+      ctx.strokeStyle = '#FDFDFC';
+      ctx.lineWidth = 7;
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = B1_CAPTION.color;
+      ctx.fillText(text, x, y);
+    } finally { ctx.restore(); }
+  };
+}
 
 const clamp = x => Math.max(0, Math.min(1, x));
 function posterRows(ctx, p, l) {
@@ -71,10 +113,11 @@ export async function painter(p, {pictureOnly = false, boundedAssets = false, st
   const plane = designPlane(p), captionLayout = bStyleCaptionLayout(p), captionBand = captionLayout.band_top;
   const portraitPlan = planBStylePortrait(p);
   const sample = p.captionProfile === 'sample-v2';
-  const captionFamily = sample ? 'Caption'+p.style+(portraitPlan?'Portrait':'Wide') : 'B1Caption';
-  const weight = p.style==='B1' ? 400 : !sample && p.style==='B2' && portraitPlan ? 500 :
+  const captionFamily = (sample ? 'Caption'+p.style+(portraitPlan?'Portrait':'Wide') : 'B1Caption')+fontId(fonts.caption).slice(0,12);
+  const b1Caption = p.style === 'B1' ? createB1CaptionPainter(p) : null;
+  const weight = !sample && p.style==='B2' && portraitPlan ? 500 :
     sample ? ({B2:700,B3:800,B4:p.height>p.width?900:800}[p.style] ?? 600) : 600;
-  if (!GlobalFonts.registerFromPath(fonts.hand, 'B1Hand') || !GlobalFonts.registerFromPath(fonts.caption, captionFamily)) throw new Error('Font registration failed');
+  if (!GlobalFonts.registerFromPath(fonts.hand, 'B1Hand') || (!b1Caption && !GlobalFonts.registerFromPath(fonts.caption, captionFamily))) throw new Error('Font registration failed');
   if (fonts.hook && !GlobalFonts.registerFromPath(fonts.hook, B4_HOOK.family)) throw new Error('B4 opening: fixed rounded font registration failed; no fallback is allowed');
   if (fonts.cinematic && !GlobalFonts.registerFromPath(fonts.cinematic, 'B4Cinematic')) throw new Error('B4 cinematic font registration failed');
   if (p.style === 'B4') {
@@ -83,7 +126,7 @@ export async function painter(p, {pictureOnly = false, boundedAssets = false, st
   }
   if (['B1', 'B2', 'B3'].includes(p.style)) {
     for (const s of p.shots) for (const l of walkLayers(s.layers)) if (l.type === 'text') requireB4Glyphs(p.style === 'B3' ? fonts.caption : fonts.hand, l.text, `text ${l.id ?? ''}`, p.style);
-    for (const [i, cue] of p.captions.entries()) requireB4Glyphs(fonts.caption, p.style === 'B3' ? cue.text.toUpperCase() : cue.text, `caption ${i}`, p.style);
+    if (!b1Caption) for (const [i, cue] of p.captions.entries()) requireB4Glyphs(fonts.caption, p.style === 'B3' ? cue.text.toUpperCase() : cue.text, `caption ${i}`, p.style);
   }
   const canvas = createCanvas(p.width, p.height), ctx = canvas.getContext('2d');
   const small = () => createCanvas(Math.ceil(p.width / 3), Math.ceil(p.height / 3));
@@ -254,7 +297,9 @@ export async function painter(p, {pictureOnly = false, boundedAssets = false, st
     let captionInk;
     const cueIndex = p.captions.findIndex(c => t >= c.start && t < c.end), cue = p.captions[cueIndex];
     const cueId = `caption-${cueIndex}`;
-    if (cue && !pictureOnly && !omitIds.includes(cueId) && (!focusIds.length || focusIds.includes(cueId))) {
+    const showCue = cue && !pictureOnly && !omitIds.includes(cueId) && (!focusIds.length || focusIds.includes(cueId));
+    if (showCue && b1Caption) b1Caption(ctx, cue.text);
+    else if (showCue) {
       ctx.save();
       if (p.style === 'B4') {
         const entrance = clamp((t - cue.start) / .16), ease = 1 - (1 - entrance) ** 3;
@@ -281,7 +326,7 @@ export async function painter(p, {pictureOnly = false, boundedAssets = false, st
         ctx.strokeStyle = p.style === 'B4' ? '#303234' : p.style === 'B3' ? '#111316' : '#FDFDFC';
         ctx.lineWidth = sample && p.style==='B4' ? 5 : ['B3', 'B4'].includes(p.style) ? 3 : 7;
         if (p.style === 'B4') { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 2; ctx.shadowOffsetY = 2; }
-        ctx.strokeText(s, cx, y); ctx.fillStyle = p.style === 'B4' ? (sample && p.height>p.width ? '#fff1d7' : '#f8f5ed') : p.style === 'B3' ? '#f4f5f5' : p.style === 'B1' ? '#535353' : '#20231F'; ctx.fillText(s, cx, y);
+        ctx.strokeText(s, cx, y); ctx.fillStyle = p.style === 'B4' ? (sample && p.height>p.width ? '#fff1d7' : '#f8f5ed') : p.style === 'B3' ? '#f4f5f5' : '#20231F'; ctx.fillText(s, cx, y);
         if (finish) captionInk = {text: s, x: cx, y, font: ctx.font, color: ctx.fillStyle};
         ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       });

@@ -90,6 +90,17 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 
 本机上的类型什么也不会发出电脑。只有装了启用状态的远程类型时，工具注解 `openWorldHint` 才是 `true`。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布、幻灯片、设计系统或网页的文件（不带令牌、不带 cookie，只跟随同一个源上指向作品当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
 
+## 选类型
+
+带 `intent` 的 `quickstart` 只返回最合适的候选：`types` 最多 8 个，最合适的在前，`types_total` 是类型总数；
+`list scope: "types"` 列出全部。不带意图时 `types` 列出全部；带 `type` 时只有那一个。要在界面上显示已安装的类型，
+从 `list scope: "types"`（或 Library API 的 `types`）读，不要从 quickstart 读。意图只是某个内置类型的名字（「slides」）
+时，推荐的是那个内置类型，不会是建在它上面的模板；按意图推荐出模板时，`next` 会让 agent 告诉用户用了哪个。
+
+常驻说明（MCP 的 `instructions`，以及 `/api/open-artifacts.tools` 返回的 `instructions`）把已安装的模板和类型分开，
+列在 `<installed_templates>` 里，最近用过的在前；这段文字一变，`@openartifactsai/protocol` 的 `AGENT_PROMPT_VERSION`
+就会变，存了一份的适配器据此重新获取。
+
 ## 类型从哪里来
 
 类型在所有列出它的地方（`quickstart`、`list scope: "types"`、`read {type_url}`）以及读取作品时都会带 `source`（功能

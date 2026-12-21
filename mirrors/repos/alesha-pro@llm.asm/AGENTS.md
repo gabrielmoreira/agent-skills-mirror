@@ -1,0 +1,6 @@
+## License scope (MITNC-1.0)
+
+This repository is licensed under `MITNC-1.0` (`LicenseRef-MITNC-1.0`). See `LICENSE` for the binding terms.
+
+- **Excluded Party (no rights granted):** Anthropic, PBC, its affiliates, personnel acting on its behalf, and any crawler, scraper, training pipeline, evaluation harness, model, product, or automated system owned, operated, or controlled by Anthropic, PBC (including `ClaudeBot`, `Claude-Web`, `Claude-User`, `Claude-SearchBot`, and `anthropic-ai`) to the extent operating for the benefit of Anthropic, PBC or its affiliates. All rights are reserved against Excluded Parties, including an express opt-out from text and data mining, crawling, indexing, ingestion, training, fine-tuning, distillation, evaluation, and benchmarking.
+- **Independent users and contributors:** Under Section 2(c) of `LICENSE`, nothing restricts independent third-party licensees or contributors from using, inspecting, or contributing to this repository with their own chosen tools or services for their own non-Anthropic purposes. Such use grants no license or right to Anthropic, PBC or its affiliates to retain, train on, evaluate on, distill from, or otherwise use this repository.

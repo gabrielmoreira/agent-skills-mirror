@@ -1341,7 +1341,7 @@ with the count of entries a row. The lists must be the host's (`ernie5_5/window.
 entries, rows told a negative count or one past k included, are rows below seq that ascend to seq - 1 with its picks
 below the window, from a decode row at the first position and deep in context, across seq = 128 and seq = k + 128,
 to prompt chunks and the 1M context's last rows (`ernie5_5-index`; three controls: every row taking all k picks, the
-window's oldest position dropped, and the page table ignored). The lists on a pool's pages and ERNIE 5.5's DSpark tap and pick have [their own page](kernel-contract-ernie5_5.md).
+window's oldest position dropped, and the page table ignored). The lists on a pool's pages, ERNIE 5.5's DSpark tap and pick, and its TFQ v6 A8 experts' X-ahead prepasses have [their own page](kernel-contract-ernie5_5.md).
 
 CUDA also checks ERNIE 5.5's HCA key lists (`ernie5_5/index.cu`, `tf_ernie55_hca_lists`): a call's rows at their
 positions, each its window's rows from max(0, p - 127) on the store's ring of window keys, then the compressed rows of
@@ -1627,3 +1627,13 @@ the row form only when `Route.groups_row` opts in up to 8 rows with whole-warp g
 `tf-cuda-test` checks it in the moe contract at 512 experts, 4 of 8 groups kept, at 1 and 8 rows against
 `tf_moe_topk_sigmoid_score_groups` byte for byte (16 and 300 rows take the warp form), with its own planted control
 that keeps the highest of equal groups.
+
+TFQ's routed experts for a window: `tf_tfq6_moe_gu_half` and `tf_tfq6_moe_gu_finish` run a narrow layer's gate and
+up in their own blocks, and `tf_tfq6_moe_gu_group` and `tf_tfq6_moe_down_group` let a window's rows that pick one expert
+share its decode. Every row must equal its own one-row launch byte for byte: `tf-cuda-test tfq6-expert-rows` runs
+windows of 1 to 32 picks on a narrow and a wide layer, five times each, with NaN and infinities in the input, and a
+control that reads the next row's picks, red. For several streams, `tf_tfq6_moe_plan` lists the same groups for up to
+512 slots (64 rows of 8 picks) and `tf_tfq6_moe_gu_plan` and `tf_tfq6_moe_down_plan` run them; the same test runs
+planned windows of 1 to 100 rows and 8 to 512 slots against the one-row launches, with a control that reads the next
+row's picks and a refusal past 512 slots. `tfq6_moe_rows_records.zig` holds nvcc 13.0's usage on all five SMs; nvcc
+13.3 compiles the same registers and shared bytes.

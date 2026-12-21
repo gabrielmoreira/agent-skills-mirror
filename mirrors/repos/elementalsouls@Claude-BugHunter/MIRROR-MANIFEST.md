@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed patterns, 112 file(s) materialized.
+Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed patterns, 113 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `elementalsouls/Claude-BugHunter` — 26 default patterns, 0 followed 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 112 |
+| Files         | 113 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,92 +85,93 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | ✓ | [`skills/hunt-clickjacking/SKILL.md`](skills/hunt-clickjacking/SKILL.md) |
 | 25 | ✓ | [`skills/hunt-cloud-misconfig/SKILL.md`](skills/hunt-cloud-misconfig/SKILL.md) |
 | 26 | ✓ | [`skills/hunt-cors/SKILL.md`](skills/hunt-cors/SKILL.md) |
-| 27 | ✓ | [`skills/hunt-csrf/SKILL.md`](skills/hunt-csrf/SKILL.md) |
-| 28 | ✓ | [`skills/hunt-deserialization/SKILL.md`](skills/hunt-deserialization/SKILL.md) |
-| 29 | ✓ | [`skills/hunt-dispatch/SKILL.md`](skills/hunt-dispatch/SKILL.md) |
-| 30 | ✓ | [`skills/hunt-dom/SKILL.md`](skills/hunt-dom/SKILL.md) |
-| 31 | ✓ | [`skills/hunt-exceptional-conditions/SKILL.md`](skills/hunt-exceptional-conditions/SKILL.md) |
-| 32 | ✓ | [`skills/hunt-file-upload/SKILL.md`](skills/hunt-file-upload/SKILL.md) |
-| 33 | ✓ | [`skills/hunt-fintech-graphql/SKILL.md`](skills/hunt-fintech-graphql/SKILL.md) |
-| 34 | ✓ | [`skills/hunt-forgot-password/SKILL.md`](skills/hunt-forgot-password/SKILL.md) |
-| 35 | ✓ | [`skills/hunt-graphql/SKILL.md`](skills/hunt-graphql/SKILL.md) |
-| 36 | ✓ | [`skills/hunt-grpc/SKILL.md`](skills/hunt-grpc/SKILL.md) |
-| 37 | ✓ | [`skills/hunt-host-header/SKILL.md`](skills/hunt-host-header/SKILL.md) |
-| 38 | ✓ | [`skills/hunt-html-injection/SKILL.md`](skills/hunt-html-injection/SKILL.md) |
-| 39 | ✓ | [`skills/hunt-http-smuggling/SKILL.md`](skills/hunt-http-smuggling/SKILL.md) |
-| 40 | ✓ | [`skills/hunt-idor/SKILL.md`](skills/hunt-idor/SKILL.md) |
-| 41 | ✓ | [`skills/hunt-jwt-crypto/SKILL.md`](skills/hunt-jwt-crypto/SKILL.md) |
-| 42 | ✓ | [`skills/hunt-k8s/SKILL.md`](skills/hunt-k8s/SKILL.md) |
-| 43 | ✓ | [`skills/hunt-laravel/SKILL.md`](skills/hunt-laravel/SKILL.md) |
-| 44 | ✓ | [`skills/hunt-ldap/SKILL.md`](skills/hunt-ldap/SKILL.md) |
-| 45 | ✓ | [`skills/hunt-lfi/SKILL.md`](skills/hunt-lfi/SKILL.md) |
-| 46 | ✓ | [`skills/hunt-llm-ai/SKILL.md`](skills/hunt-llm-ai/SKILL.md) |
-| 47 | ✓ | [`skills/hunt-mfa-bypass/SKILL.md`](skills/hunt-mfa-bypass/SKILL.md) |
-| 48 | ✓ | [`skills/hunt-misc/SKILL.md`](skills/hunt-misc/SKILL.md) |
-| 49 | ✓ | [`skills/hunt-nextjs/SKILL.md`](skills/hunt-nextjs/SKILL.md) |
-| 50 | ✓ | [`skills/hunt-nodejs/SKILL.md`](skills/hunt-nodejs/SKILL.md) |
-| 51 | ✓ | [`skills/hunt-nosqli/SKILL.md`](skills/hunt-nosqli/SKILL.md) |
-| 52 | ✓ | [`skills/hunt-ntlm-info/SKILL.md`](skills/hunt-ntlm-info/SKILL.md) |
-| 53 | ✓ | [`skills/hunt-oauth/SKILL.md`](skills/hunt-oauth/SKILL.md) |
-| 54 | ✓ | [`skills/hunt-open-redirect/SKILL.md`](skills/hunt-open-redirect/SKILL.md) |
-| 55 | ✓ | [`skills/hunt-race-condition/SKILL.md`](skills/hunt-race-condition/SKILL.md) |
-| 56 | ✓ | [`skills/hunt-rag-vector/SKILL.md`](skills/hunt-rag-vector/SKILL.md) |
-| 57 | ✓ | [`skills/hunt-rce/SKILL.md`](skills/hunt-rce/SKILL.md) |
-| 58 | ✓ | [`skills/hunt-saml/SKILL.md`](skills/hunt-saml/SKILL.md) |
-| 59 | ✓ | [`skills/hunt-session/SKILL.md`](skills/hunt-session/SKILL.md) |
-| 60 | ✓ | [`skills/hunt-shadow-api/SKILL.md`](skills/hunt-shadow-api/SKILL.md) |
-| 61 | ✓ | [`skills/hunt-sharepoint/SKILL.md`](skills/hunt-sharepoint/SKILL.md) |
-| 62 | ✓ | [`skills/hunt-source-leak/SKILL.md`](skills/hunt-source-leak/SKILL.md) |
-| 63 | ✓ | [`skills/hunt-spa-api/SKILL.md`](skills/hunt-spa-api/SKILL.md) |
-| 64 | ✓ | [`skills/hunt-springboot/SKILL.md`](skills/hunt-springboot/SKILL.md) |
-| 65 | ✓ | [`skills/hunt-sqli/SKILL.md`](skills/hunt-sqli/SKILL.md) |
-| 66 | ✓ | [`skills/hunt-ssrf/SKILL.md`](skills/hunt-ssrf/SKILL.md) |
-| 67 | ✓ | [`skills/hunt-ssti/SKILL.md`](skills/hunt-ssti/SKILL.md) |
-| 68 | ✓ | [`skills/hunt-subdomain/SKILL.md`](skills/hunt-subdomain/SKILL.md) |
-| 69 | ✓ | [`skills/hunt-tls-network/SKILL.md`](skills/hunt-tls-network/SKILL.md) |
-| 70 | ✓ | [`skills/hunt-websocket/SKILL.md`](skills/hunt-websocket/SKILL.md) |
-| 71 | ✓ | [`skills/hunt-xss/SKILL.md`](skills/hunt-xss/SKILL.md) |
-| 72 | ✓ | [`skills/hunt-xxe/SKILL.md`](skills/hunt-xxe/SKILL.md) |
-| 73 | ✓ | [`skills/ios-redteam-pipeline/SKILL.md`](skills/ios-redteam-pipeline/SKILL.md) |
-| 74 | ✓ | [`skills/m365-entra-attack/SKILL.md`](skills/m365-entra-attack/SKILL.md) |
-| 75 | ✓ | [`skills/meme-coin-audit/SKILL.md`](skills/meme-coin-audit/SKILL.md) |
-| 76 | ✓ | [`skills/mid-engagement-ir-detection/SKILL.md`](skills/mid-engagement-ir-detection/SKILL.md) |
-| 77 | ✓ | [`skills/offensive-osint/README.md`](skills/offensive-osint/README.md) |
-| 78 | ✓ | [`skills/offensive-osint/references/breach-and-credentials.md`](skills/offensive-osint/references/breach-and-credentials.md) |
-| 79 | ✓ | [`skills/offensive-osint/references/dork-corpus.md`](skills/offensive-osint/references/dork-corpus.md) |
-| 80 | ✓ | [`skills/offensive-osint/references/helpers-and-automation.md`](skills/offensive-osint/references/helpers-and-automation.md) |
-| 81 | ✓ | [`skills/offensive-osint/references/identity-fabric.md`](skills/offensive-osint/references/identity-fabric.md) |
-| 82 | ✓ | [`skills/offensive-osint/references/people-osint.md`](skills/offensive-osint/references/people-osint.md) |
-| 83 | ✓ | [`skills/offensive-osint/references/probes-and-wordlists.md`](skills/offensive-osint/references/probes-and-wordlists.md) |
-| 84 | ✓ | [`skills/offensive-osint/references/recon-stack.md`](skills/offensive-osint/references/recon-stack.md) |
-| 85 | ✓ | [`skills/offensive-osint/references/recon-techniques.md`](skills/offensive-osint/references/recon-techniques.md) |
-| 86 | ✓ | [`skills/offensive-osint/references/saas-public-surfaces.md`](skills/offensive-osint/references/saas-public-surfaces.md) |
-| 87 | ✓ | [`skills/offensive-osint/references/secret-patterns.md`](skills/offensive-osint/references/secret-patterns.md) |
-| 88 | ✓ | [`skills/offensive-osint/references/secret-validators.md`](skills/offensive-osint/references/secret-validators.md) |
-| 89 | ✓ | [`skills/offensive-osint/references/sector-notes.md`](skills/offensive-osint/references/sector-notes.md) |
-| 90 | ✓ | [`skills/offensive-osint/references/severity-matrix.md`](skills/offensive-osint/references/severity-matrix.md) |
-| 91 | ✓ | [`skills/offensive-osint/references/specialized-osint.md`](skills/offensive-osint/references/specialized-osint.md) |
-| 92 | ✓ | [`skills/offensive-osint/references/tooling-install.md`](skills/offensive-osint/references/tooling-install.md) |
-| 93 | ✓ | [`skills/offensive-osint/scripts/assets/archivo-black.woff2`](skills/offensive-osint/scripts/assets/archivo-black.woff2) |
-| 94 | ✓ | [`skills/offensive-osint/scripts/assets/FONT-LICENSE.txt`](skills/offensive-osint/scripts/assets/FONT-LICENSE.txt) |
-| 95 | ✓ | [`skills/offensive-osint/scripts/dashboard.py`](skills/offensive-osint/scripts/dashboard.py) |
-| 96 | ✓ | [`skills/offensive-osint/scripts/h1_reference.py`](skills/offensive-osint/scripts/h1_reference.py) |
-| 97 | ✓ | [`skills/offensive-osint/scripts/secret_scan.py`](skills/offensive-osint/scripts/secret_scan.py) |
-| 98 | ✓ | [`skills/offensive-osint/SKILL.md`](skills/offensive-osint/SKILL.md) |
-| 99 | ✓ | [`skills/okta-attack/SKILL.md`](skills/okta-attack/SKILL.md) |
-| 100 | ✓ | [`skills/osint-methodology/README.md`](skills/osint-methodology/README.md) |
-| 101 | ✓ | [`skills/osint-methodology/SKILL.md`](skills/osint-methodology/SKILL.md) |
-| 102 | ✓ | [`skills/recon-scope-triage/SKILL.md`](skills/recon-scope-triage/SKILL.md) |
-| 103 | ✓ | [`skills/redteam-mindset/SKILL.md`](skills/redteam-mindset/SKILL.md) |
-| 104 | ✓ | [`skills/redteam-report-template/SKILL.md`](skills/redteam-report-template/SKILL.md) |
-| 105 | ✓ | [`skills/regression-hunting/SKILL.md`](skills/regression-hunting/SKILL.md) |
-| 106 | ✓ | [`skills/report-writing/SKILL.md`](skills/report-writing/SKILL.md) |
-| 107 | ✓ | [`skills/security-arsenal/SKILL.md`](skills/security-arsenal/SKILL.md) |
-| 108 | ✓ | [`skills/supply-chain-attack-recon/SKILL.md`](skills/supply-chain-attack-recon/SKILL.md) |
-| 109 | ✓ | [`skills/triage-validation/SKILL.md`](skills/triage-validation/SKILL.md) |
-| 110 | ✓ | [`skills/vmware-vcenter-attack/SKILL.md`](skills/vmware-vcenter-attack/SKILL.md) |
-| 111 | ✓ | [`skills/web2-recon/SKILL.md`](skills/web2-recon/SKILL.md) |
-| 112 | ✓ | [`skills/web3-audit/SKILL.md`](skills/web3-audit/SKILL.md) |
+| 27 | ✓ | [`skills/hunt-crypto/SKILL.md`](skills/hunt-crypto/SKILL.md) |
+| 28 | ✓ | [`skills/hunt-csrf/SKILL.md`](skills/hunt-csrf/SKILL.md) |
+| 29 | ✓ | [`skills/hunt-deserialization/SKILL.md`](skills/hunt-deserialization/SKILL.md) |
+| 30 | ✓ | [`skills/hunt-dispatch/SKILL.md`](skills/hunt-dispatch/SKILL.md) |
+| 31 | ✓ | [`skills/hunt-dom/SKILL.md`](skills/hunt-dom/SKILL.md) |
+| 32 | ✓ | [`skills/hunt-exceptional-conditions/SKILL.md`](skills/hunt-exceptional-conditions/SKILL.md) |
+| 33 | ✓ | [`skills/hunt-file-upload/SKILL.md`](skills/hunt-file-upload/SKILL.md) |
+| 34 | ✓ | [`skills/hunt-fintech-graphql/SKILL.md`](skills/hunt-fintech-graphql/SKILL.md) |
+| 35 | ✓ | [`skills/hunt-forgot-password/SKILL.md`](skills/hunt-forgot-password/SKILL.md) |
+| 36 | ✓ | [`skills/hunt-graphql/SKILL.md`](skills/hunt-graphql/SKILL.md) |
+| 37 | ✓ | [`skills/hunt-grpc/SKILL.md`](skills/hunt-grpc/SKILL.md) |
+| 38 | ✓ | [`skills/hunt-host-header/SKILL.md`](skills/hunt-host-header/SKILL.md) |
+| 39 | ✓ | [`skills/hunt-html-injection/SKILL.md`](skills/hunt-html-injection/SKILL.md) |
+| 40 | ✓ | [`skills/hunt-http-smuggling/SKILL.md`](skills/hunt-http-smuggling/SKILL.md) |
+| 41 | ✓ | [`skills/hunt-idor/SKILL.md`](skills/hunt-idor/SKILL.md) |
+| 42 | ✓ | [`skills/hunt-jwt-crypto/SKILL.md`](skills/hunt-jwt-crypto/SKILL.md) |
+| 43 | ✓ | [`skills/hunt-k8s/SKILL.md`](skills/hunt-k8s/SKILL.md) |
+| 44 | ✓ | [`skills/hunt-laravel/SKILL.md`](skills/hunt-laravel/SKILL.md) |
+| 45 | ✓ | [`skills/hunt-ldap/SKILL.md`](skills/hunt-ldap/SKILL.md) |
+| 46 | ✓ | [`skills/hunt-lfi/SKILL.md`](skills/hunt-lfi/SKILL.md) |
+| 47 | ✓ | [`skills/hunt-llm-ai/SKILL.md`](skills/hunt-llm-ai/SKILL.md) |
+| 48 | ✓ | [`skills/hunt-mfa-bypass/SKILL.md`](skills/hunt-mfa-bypass/SKILL.md) |
+| 49 | ✓ | [`skills/hunt-misc/SKILL.md`](skills/hunt-misc/SKILL.md) |
+| 50 | ✓ | [`skills/hunt-nextjs/SKILL.md`](skills/hunt-nextjs/SKILL.md) |
+| 51 | ✓ | [`skills/hunt-nodejs/SKILL.md`](skills/hunt-nodejs/SKILL.md) |
+| 52 | ✓ | [`skills/hunt-nosqli/SKILL.md`](skills/hunt-nosqli/SKILL.md) |
+| 53 | ✓ | [`skills/hunt-ntlm-info/SKILL.md`](skills/hunt-ntlm-info/SKILL.md) |
+| 54 | ✓ | [`skills/hunt-oauth/SKILL.md`](skills/hunt-oauth/SKILL.md) |
+| 55 | ✓ | [`skills/hunt-open-redirect/SKILL.md`](skills/hunt-open-redirect/SKILL.md) |
+| 56 | ✓ | [`skills/hunt-race-condition/SKILL.md`](skills/hunt-race-condition/SKILL.md) |
+| 57 | ✓ | [`skills/hunt-rag-vector/SKILL.md`](skills/hunt-rag-vector/SKILL.md) |
+| 58 | ✓ | [`skills/hunt-rce/SKILL.md`](skills/hunt-rce/SKILL.md) |
+| 59 | ✓ | [`skills/hunt-saml/SKILL.md`](skills/hunt-saml/SKILL.md) |
+| 60 | ✓ | [`skills/hunt-session/SKILL.md`](skills/hunt-session/SKILL.md) |
+| 61 | ✓ | [`skills/hunt-shadow-api/SKILL.md`](skills/hunt-shadow-api/SKILL.md) |
+| 62 | ✓ | [`skills/hunt-sharepoint/SKILL.md`](skills/hunt-sharepoint/SKILL.md) |
+| 63 | ✓ | [`skills/hunt-source-leak/SKILL.md`](skills/hunt-source-leak/SKILL.md) |
+| 64 | ✓ | [`skills/hunt-spa-api/SKILL.md`](skills/hunt-spa-api/SKILL.md) |
+| 65 | ✓ | [`skills/hunt-springboot/SKILL.md`](skills/hunt-springboot/SKILL.md) |
+| 66 | ✓ | [`skills/hunt-sqli/SKILL.md`](skills/hunt-sqli/SKILL.md) |
+| 67 | ✓ | [`skills/hunt-ssrf/SKILL.md`](skills/hunt-ssrf/SKILL.md) |
+| 68 | ✓ | [`skills/hunt-ssti/SKILL.md`](skills/hunt-ssti/SKILL.md) |
+| 69 | ✓ | [`skills/hunt-subdomain/SKILL.md`](skills/hunt-subdomain/SKILL.md) |
+| 70 | ✓ | [`skills/hunt-tls-network/SKILL.md`](skills/hunt-tls-network/SKILL.md) |
+| 71 | ✓ | [`skills/hunt-websocket/SKILL.md`](skills/hunt-websocket/SKILL.md) |
+| 72 | ✓ | [`skills/hunt-xss/SKILL.md`](skills/hunt-xss/SKILL.md) |
+| 73 | ✓ | [`skills/hunt-xxe/SKILL.md`](skills/hunt-xxe/SKILL.md) |
+| 74 | ✓ | [`skills/ios-redteam-pipeline/SKILL.md`](skills/ios-redteam-pipeline/SKILL.md) |
+| 75 | ✓ | [`skills/m365-entra-attack/SKILL.md`](skills/m365-entra-attack/SKILL.md) |
+| 76 | ✓ | [`skills/meme-coin-audit/SKILL.md`](skills/meme-coin-audit/SKILL.md) |
+| 77 | ✓ | [`skills/mid-engagement-ir-detection/SKILL.md`](skills/mid-engagement-ir-detection/SKILL.md) |
+| 78 | ✓ | [`skills/offensive-osint/README.md`](skills/offensive-osint/README.md) |
+| 79 | ✓ | [`skills/offensive-osint/references/breach-and-credentials.md`](skills/offensive-osint/references/breach-and-credentials.md) |
+| 80 | ✓ | [`skills/offensive-osint/references/dork-corpus.md`](skills/offensive-osint/references/dork-corpus.md) |
+| 81 | ✓ | [`skills/offensive-osint/references/helpers-and-automation.md`](skills/offensive-osint/references/helpers-and-automation.md) |
+| 82 | ✓ | [`skills/offensive-osint/references/identity-fabric.md`](skills/offensive-osint/references/identity-fabric.md) |
+| 83 | ✓ | [`skills/offensive-osint/references/people-osint.md`](skills/offensive-osint/references/people-osint.md) |
+| 84 | ✓ | [`skills/offensive-osint/references/probes-and-wordlists.md`](skills/offensive-osint/references/probes-and-wordlists.md) |
+| 85 | ✓ | [`skills/offensive-osint/references/recon-stack.md`](skills/offensive-osint/references/recon-stack.md) |
+| 86 | ✓ | [`skills/offensive-osint/references/recon-techniques.md`](skills/offensive-osint/references/recon-techniques.md) |
+| 87 | ✓ | [`skills/offensive-osint/references/saas-public-surfaces.md`](skills/offensive-osint/references/saas-public-surfaces.md) |
+| 88 | ✓ | [`skills/offensive-osint/references/secret-patterns.md`](skills/offensive-osint/references/secret-patterns.md) |
+| 89 | ✓ | [`skills/offensive-osint/references/secret-validators.md`](skills/offensive-osint/references/secret-validators.md) |
+| 90 | ✓ | [`skills/offensive-osint/references/sector-notes.md`](skills/offensive-osint/references/sector-notes.md) |
+| 91 | ✓ | [`skills/offensive-osint/references/severity-matrix.md`](skills/offensive-osint/references/severity-matrix.md) |
+| 92 | ✓ | [`skills/offensive-osint/references/specialized-osint.md`](skills/offensive-osint/references/specialized-osint.md) |
+| 93 | ✓ | [`skills/offensive-osint/references/tooling-install.md`](skills/offensive-osint/references/tooling-install.md) |
+| 94 | ✓ | [`skills/offensive-osint/scripts/assets/archivo-black.woff2`](skills/offensive-osint/scripts/assets/archivo-black.woff2) |
+| 95 | ✓ | [`skills/offensive-osint/scripts/assets/FONT-LICENSE.txt`](skills/offensive-osint/scripts/assets/FONT-LICENSE.txt) |
+| 96 | ✓ | [`skills/offensive-osint/scripts/dashboard.py`](skills/offensive-osint/scripts/dashboard.py) |
+| 97 | ✓ | [`skills/offensive-osint/scripts/h1_reference.py`](skills/offensive-osint/scripts/h1_reference.py) |
+| 98 | ✓ | [`skills/offensive-osint/scripts/secret_scan.py`](skills/offensive-osint/scripts/secret_scan.py) |
+| 99 | ✓ | [`skills/offensive-osint/SKILL.md`](skills/offensive-osint/SKILL.md) |
+| 100 | ✓ | [`skills/okta-attack/SKILL.md`](skills/okta-attack/SKILL.md) |
+| 101 | ✓ | [`skills/osint-methodology/README.md`](skills/osint-methodology/README.md) |
+| 102 | ✓ | [`skills/osint-methodology/SKILL.md`](skills/osint-methodology/SKILL.md) |
+| 103 | ✓ | [`skills/recon-scope-triage/SKILL.md`](skills/recon-scope-triage/SKILL.md) |
+| 104 | ✓ | [`skills/redteam-mindset/SKILL.md`](skills/redteam-mindset/SKILL.md) |
+| 105 | ✓ | [`skills/redteam-report-template/SKILL.md`](skills/redteam-report-template/SKILL.md) |
+| 106 | ✓ | [`skills/regression-hunting/SKILL.md`](skills/regression-hunting/SKILL.md) |
+| 107 | ✓ | [`skills/report-writing/SKILL.md`](skills/report-writing/SKILL.md) |
+| 108 | ✓ | [`skills/security-arsenal/SKILL.md`](skills/security-arsenal/SKILL.md) |
+| 109 | ✓ | [`skills/supply-chain-attack-recon/SKILL.md`](skills/supply-chain-attack-recon/SKILL.md) |
+| 110 | ✓ | [`skills/triage-validation/SKILL.md`](skills/triage-validation/SKILL.md) |
+| 111 | ✓ | [`skills/vmware-vcenter-attack/SKILL.md`](skills/vmware-vcenter-attack/SKILL.md) |
+| 112 | ✓ | [`skills/web2-recon/SKILL.md`](skills/web2-recon/SKILL.md) |
+| 113 | ✓ | [`skills/web3-audit/SKILL.md`](skills/web3-audit/SKILL.md) |
 
 ---
 

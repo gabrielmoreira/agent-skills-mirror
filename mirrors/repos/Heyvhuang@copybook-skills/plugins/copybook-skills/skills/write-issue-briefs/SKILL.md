@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: write-issue-briefs
 description: "Use when asked to triage, go through the issues, clean up the backlog, check which issues are ready, write tickets for the agent, or review new PRs from outside. Sorts open issues and outside PRs into duplicate, needs info, or ready, reproduces bugs on the current code, and turns each ready item into a brief an agent can build from. Not for turning a conversation into a spec (write-spec-and-tickets)."
 license: MIT (see LICENSE)

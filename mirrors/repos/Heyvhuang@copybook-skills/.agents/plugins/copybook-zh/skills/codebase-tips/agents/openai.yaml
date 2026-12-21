@@ -1,5 +1,0 @@
-interface:
-  display_name: "Codebase tips"
-  short_description: "Codebase · 33 tips: repo index and map, coding principles, AGENTS.md, scope rules."
-policy:
-  allow_implicit_invocation: false

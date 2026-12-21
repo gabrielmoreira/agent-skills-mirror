@@ -6,7 +6,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {ROOT, FFMPEG, run, save, loadProject, groupWords, hashFile, probe, designPlane, fontPaths, defaultHandFont} from '../scripts/autopilot-core.mjs';
-import {keyState, render, painter} from '../scripts/autopilot-render.mjs';
+import {keyState, render, painter, createB1CaptionPainter} from '../scripts/autopilot-render.mjs';
 import {writeSyntheticReferenceReview} from './helpers/reference-review.mjs';
 
 const cli = path.join(ROOT, 'scripts/autopilot.mjs');
@@ -76,29 +76,69 @@ test('portrait uses a taller design plane without stretching local shapes', asyn
   for (let y = 0; y < 180; y++) for (let x = 0; x < 160; x++) if (pixels[(y * 360 + x) * 4] < 100) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   assert.ok(x1 > x0); assert.ok(Math.abs((x1 - x0) - (y1 - y0)) <= 1, 'A square must stay square in portrait');
 });
-test('B1 portrait reuses the selected handwritten font while landscape and B2/B3 keep their caption families', async t => {
+test('B1 captions stay handwritten across ratios and scene font changes while B2/B3 keep their own families', async t => {
   const f=fixture(t),noto=path.join(ROOT,'assets/fonts/NotoSans.ttf'),caveat=path.join(ROOT,'assets/fonts/Caveat.ttf'),hand=defaultHandFont(ROOT);
   const portrait={...f.project,width:360,height:640,base:f.dir};
-  assert.equal(fontPaths(portrait).caption,fontPaths(portrait).hand);
-  if(!process.env.AUTOPILOT_FONT)assert.equal(fontPaths(portrait).caption,hand);
+  const regular=path.join(ROOT,'assets/fonts/ComicNeue-Regular.ttf');
+  const expected=hand.endsWith('.ttc') ? hand : regular;
+  assert.equal(fontPaths(portrait).caption,expected);
   const prevNoSys=process.env.AUTOPILOT_NO_SYSTEM_CHALKBOARD;
   process.env.AUTOPILOT_NO_SYSTEM_CHALKBOARD='1';
-  try{assert.equal(defaultHandFont(ROOT),path.join(ROOT,'assets/fonts/ComicNeue-Bold.ttf'));}
+  try{
+    assert.equal(defaultHandFont(ROOT),path.join(ROOT,'assets/fonts/ComicNeue-Bold.ttf'));
+    assert.equal(fontPaths(portrait).caption,regular);
+    assert.equal(fontPaths({...portrait,width:640,height:360,captionProfile:'sample-v2'}).caption,regular);
+  }
   finally{if(prevNoSys===undefined)delete process.env.AUTOPILOT_NO_SYSTEM_CHALKBOARD;else process.env.AUTOPILOT_NO_SYSTEM_CHALKBOARD=prevNoSys;}
-  portrait.font=noto;assert.equal(fontPaths(portrait).caption,noto,'A supplied handwritten/scene font carries through to B1 portrait captions');
+  portrait.font=noto;assert.equal(fontPaths(portrait).caption,expected,'A heading font cannot replace B1 captions');
   portrait.captionFont=caveat;assert.equal(fontPaths(portrait).caption,caveat,'Explicit captionFont retains precedence');
   delete portrait.captionFont;
   for(const style of ['B2','B3'])assert.equal(fontPaths({...portrait,style,font:caveat}).caption,noto);
-  assert.equal(fontPaths({...portrait,width:640,height:360,font:caveat}).caption,noto,'B1 landscape preset remains unchanged');
+  assert.equal(fontPaths({...portrait,width:640,height:360,font:caveat}).caption,expected,'B1 wide follows the same sample as portrait');
   Object.assign(f.project,{width:360,height:640,font:caveat});
   f.project.shots[0].layers=[{id:'native-line',type:'line',points:[[0,0],[100,0]],x:300,y:500}];
   f.project.shots[0].portrait={intent:'Keep the synthetic short line visible in the native portrait stage.',regions:[{id:'native-line-region',role:'information',layer_ids:['native-line'],region:{x:280,y:480,w:140,h:50},intent:'Keep the entire synthetic line above the portrait caption band.'}]};
   save(f.file,f.project);const p=loadProject(f.file,{seconds:.4});
   for(const extension of ['json','mp4','jpg'])assert.ok(p.inputs.some(i=>i.path===path.join(ROOT,'assets/b1/portrait-approved-2026-11-13.'+extension)),'Native approved portrait assets enter the render fingerprint');
-  assert.equal(fontPaths(p).caption,caveat);assert.doesNotThrow(()=>fontPaths(p));
-  f.project.captionFont=noto;save(f.file,f.project);assert.throws(()=>loadProject(f.file,{seconds:.4}),/selected handwritten portrait font/);
+  assert.equal(fontPaths(p).caption,expected);assert.doesNotThrow(()=>fontPaths(p));
+  f.project.captionFont=noto;save(f.file,f.project);assert.throws(()=>loadProject(f.file,{seconds:.4}),/rounded handwriting/);
   f.project.caption_override={reason:'Synthetic explicit typography override regression; not an aesthetic claim.',user_approval:'Synthetic protocol approval only, not actual user acceptance.'};save(f.file,f.project);
   assert.equal(fontPaths(loadProject(f.file,{seconds:.4})).caption,noto);
+});
+test('B1 shared and custom renderers reproduce the Ryan line with and without a profile',async t=>{
+  const {createCanvas,GlobalFonts}=await import('@napi-rs/canvas');
+  const {bStyleCaptionLayout}=await import('../scripts/b-style-portrait.mjs');
+  const f=fixture(t),text='Almost nobody watches.';
+  const p={...f.project,base:f.dir,width:1280,height:720,grid:false,rangeEnd:.85,duration:.85};
+  p.captions[0].text=text;
+  const face=fontPaths(p).caption;
+  const han={...p,captions:[{text:'点一下预览，画面就和声音对齐了。'}]};
+  const hanFace=fontPaths(han).caption;
+  if (hanFace!==face) {
+    assert.match(path.basename(hanFace),/^Han(notate|zipen)[.]ttc$/);
+    assert.doesNotThrow(()=>createB1CaptionPainter(han));
+  }
+  assert.ok(GlobalFonts.registerFromPath(face,'ReferenceHand'));
+  const canvas=createCanvas(1280,720),ctx=canvas.getContext('2d');
+  ctx.fillStyle='#FDFDFC';ctx.fillRect(0,0,1280,720);
+  ctx.font='400 34px ReferenceHand';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.strokeStyle='#FDFDFC';ctx.lineWidth=7;ctx.strokeText(text,640,653);
+  ctx.fillStyle='#595F5A';ctx.fillText(text,640,653);
+  const band=c=>Buffer.from(c.getContext('2d').getImageData(0,610,1280,110).data);
+  const expected=band(canvas);
+  for(const captionProfile of [undefined,'sample-v2']){
+    const project={...p,captionProfile};
+    const layout=bStyleCaptionLayout(project);
+    assert.deepEqual([layout.font_size,layout.x,layout.y],[34,640,653]);
+    const frame=await painter(project);
+    assert.ok(expected.equals(band(frame(.2))));
+    assert.ok(!expected.equals(band(frame(.2,{omitIds:['caption-0']}))));
+    const paint=createB1CaptionPainter(project);
+    ctx.fillStyle='#FDFDFC';ctx.fillRect(0,0,1280,720);paint(ctx,text);
+    assert.ok(expected.equals(band(canvas)));
+    assert.throws(()=>paint(ctx,text.repeat(9)),/semantic boundary/);
+    assert.throws(()=>createB1CaptionPainter({...project,captionFont:path.join(ROOT,'assets/fonts/NotoSans.ttf')}),/caption preset/);
+  }
 });
 test('validation rejects speech stretching, external paths and timeline gaps', t => {
   const f = fixture(t); assert.ok(loadProject(f.file).voiceDuration > 0.8);
@@ -131,6 +171,10 @@ test('B1/B2/B3 reject uncovered caption and scene glyphs before an OS font fallb
   f.project.shots.forEach(s => s.layers = [{type:'text',text:'LOCAL SCENE',x:80,y:110}]);
   for (const style of ['B1','B2','B3']) {
     f.project.style = style;
+    // Pin the Latin face here so this test exercises a genuinely unsupported script
+    // even on hosts with an installed Chinese handwriting face.
+    if (style === 'B1') f.project.captionFont = fontPaths(f.project).caption;
+    else delete f.project.captionFont;
     f.project.captions[0].text = '不要出警'; save(f.file,f.project);
     await assert.rejects(painter(loadProject(f.file)), new RegExp(`${style} caption.*lacks glyphs`));
     f.project.captions[0].text = 'A readable phrase.';

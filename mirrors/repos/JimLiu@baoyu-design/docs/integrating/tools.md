@@ -114,6 +114,19 @@ call before it runs; the hosted MCP of a site does not offer it (`unsupported`).
 the call. A path on this computer is never sent to a remote type: such a call is refused with `unsupported`.
 [Remote types](remote-types.md) has the details.
 
+## Choosing a type
+
+`quickstart` with an `intent` returns the best candidates only: `types` holds at most 8, the best matches first, and
+`types_total` how many types there are; `list scope: "types"` lists every one. Without an intent, `types` lists them
+all; with `type`, that one. A UI that shows the installed types reads them from `list scope: "types"` (or the Library
+API's `types`), not from quickstart. An intent that only names a built-in type ("slides") recommends that type, never
+a template built on it; when the recommendation is a template picked by intent, `next` asks the agent to tell the
+person which one it used.
+
+The always-on prompt (the MCP `instructions`, and `instructions` in `/api/open-artifacts.tools`) lists the installed
+templates apart from the types, in `<installed_templates>`, the ones used last first; `AGENT_PROMPT_VERSION` in
+`@openartifactsai/protocol` changes whenever that text does, so an adapter that keeps a copy knows to fetch it again.
+
 ## Where a type comes from
 
 Types say `source` wherever they are listed (`quickstart`, `list scope: "types"`, `read {type_url}`) and when an

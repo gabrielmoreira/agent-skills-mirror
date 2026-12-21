@@ -33,7 +33,7 @@ List the criteria paths: every file the doc links or cites, the repo's ADR folde
 
 ## 2. Review
 
-Spawn one reviewer as a [REVIEW](../chef/roles.md) agent, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Brief it with exactly this, filled in:
+Spawn one reviewer as a REVIEW agent, with read-only tools where the harness lets you choose, plus a shell when the doc is a claim, so it can re-run the claim's checks. Brief it with exactly this, filled in:
 
 ```text
 You are the reviewer of a spec review. Read and follow <skill-dir>/references/reviewer.md.

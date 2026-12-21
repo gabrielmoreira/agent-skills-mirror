@@ -554,6 +554,7 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 | MiniMax Code | `preset.json`. The plugin has no settings, and a variable set for MiniMax Code reaches its MCP server but not its hooks, which may start the daemon first | `preset.json`, the CLI or the Share panel | Read from MiniMax Code's code; not run |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
 | ChatGPT on the web | The environment of `open-artifacts chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
+| The Gemini app | **`preset.json` only.** Its connector takes a command and no variables, and an app opened from the Dock sees none from your shell | `preset.json`, the CLI or the Share panel | Read from the app's connector form; not run |
 | Any agent with the skill | The environment the agent runs `open-artifacts` in, or `preset.json` | As Claude Code | Read from the code; not run |
 
 An app opened from the Dock or the Start menu does not see variables from your shell profile: use `preset.json`.

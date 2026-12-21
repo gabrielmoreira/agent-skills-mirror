@@ -63,10 +63,11 @@ Open Artifacts 不替你移除它：在「插件 · 技能」的「插件」里�
 | 清单 | `plugin.json` | 名字 `open-artifacts`，以及 `extensions["com.doubao"]`：豆包工作显示的名字、说明（中英文）和图标 |
 | 图标 | `com.doubao/assets/plugin-icon.png` | 512×512 |
 | Skill `open-artifacts` | `skills/open-artifacts/SKILL.md` | 怎么选类型、新建、写内容、检查和展示作品，按豆包渲染（只用命令行），front matter 按豆包工作的要求写（`name`、不超过 300 字的 `description`、`metadata`） |
+| | `skills/open-artifacts/reference/new-template.md` | 用一句话做模板的指南 |
 | | `skills/open-artifacts/reference/new-type.md` | 自己做作品类型的指南 |
 | 启动器 | `skills/open-artifacts/scripts/open-artifacts.mjs` | 约 90 KB，只用 Node 内置模块：找到或下载运行时，再运行它 |
 
-另外还有 `LICENSE` 和 `NOTICE`：一共七个文件，ZIP 约 75 KB。里面没有 hooks、没有 MCP 服务器，也不带运行时。豆包工作的个人插件不收 hooks，会丢掉 CLI 连接器（`com.doubao/cli.json`），MCP 只收远程 HTTPS 服务器，插件也不能超过 16 MB，运行时放不进去。
+另外还有 `LICENSE` 和 `NOTICE`：一共八个文件，ZIP 约 80 KB。里面没有 hooks、没有 MCP 服务器，也不带运行时。豆包工作的个人插件不收 hooks，会丢掉 CLI 连接器（`com.doubao/cli.json`），MCP 只收远程 HTTPS 服务器，插件也不能超过 16 MB，运行时放不进去。
 
 ## 怎么运行
 

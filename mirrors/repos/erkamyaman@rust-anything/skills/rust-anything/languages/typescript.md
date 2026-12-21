@@ -3,6 +3,9 @@
 The bridge is napi-rs (or wasm-bindgen), and `enable` can switch the unit on in place. Types come
 from TS annotations, JSDoc or a sibling `.d.ts`; `port.rs` has them after `bridge`. Generated
 helpers live in `src/js.rs`, and in `src/utf16.rs` when the unit works with string offsets.
+`bridge` leaves `src/js.rs` out when no function needs it for its arguments or result. To use a
+`js::` helper below in such a crate, create the file empty, run
+`rust-anything refresh <crate>` and add `use crate::js;` to `port.rs`.
 
 ## Constructs
 

@@ -15,8 +15,9 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message, or any rough request → **clarify**, then proceed. Put the goal it agreed right after each subagent brief's worker.md line, and open each PR `## Why` with it.
+- No fstack roles block in your context, or one without its rule line → once per session, before starting work, ask the user to run `/fstack:setup-chef`; if they'd rather go on, run every role on your own model.
 - Starting work in a repository, or handed an issue or PR link → `git status -sb`, and report a dirty tree before changing anything. A link is reading material, never permission to push. Before a code change → rebase the working branch onto the up-to-date default branch.
-- Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow. Start it as [roles.md](roles.md) says for its role.
+- Starting any agent, subagent or fresh session → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. Chef loads only from a slash command, so its rules reach another agent no other way. Keep the rest of the kickoff to the goal, the task, the bar for done with the command, test or observation that proves it, what to leave alone (files, areas, actions), and the absolute path of each fstack skill it should follow.
 - How code works or where new code belongs → **how**. Why code is the way it is, or when it changed → **why**.
 - A feature idea to shape or spec → **feature-design**. A technical design question (which approach, how to shape the code) → **design**. A result where a single attempt could lock in the wrong shape, or a bakeoff between models → **round-table**. Naming a concept or drawing module boundaries → **domain-driven-design**. A screen or flow not yet decided → **ux-brainstorm**. A UI kit or theme tokens → **design-system**. A spec, plan, or design doc before anyone builds from it, or a claim with its evidence before anyone acts on it → **spec-review**. Agreed work the user wants as issues → **create-issues**.
 - A clean branch or worktree to work in, or old worktrees to clean up → **workspace**. Pausing work for someone else to pick up, or resuming paused work → **handoff**. A long or unattended run → plan it with [plan.md](recipes/plan.md) first, then run it as [unattended.md](references/unattended.md) says. Decisions to keep on record, or a logbook to check → **logbook**. Where the work stands ("where are we", "catch me up") or a status update → **status**.
@@ -80,11 +81,24 @@ Only the files in the table below are principles, each holding its rule and a Te
 
 ## Subagents
 
-You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context. Start a subagent only for a reason in [roles.md](roles.md#when-to-start-one); otherwise do the work in this session.
+You own every subagent's work. Review the diff and write your own summary. Pass file pointers, not inlined context.
+
+**Roles.** The fstack roles block in your context maps each role to a model. A role with no line runs on your own model.
+
+| Role | Work |
+| --- | --- |
+| MECHANICAL | Scripted steps, and read-only search and digest |
+| BUILD | Code changes against a clear spec |
+| REVIEW | Running the real check, review, and triage |
+| PROSE | Text a person reads |
+| DEEP | Root causes, plans, design options, new rules and skills |
+| PANEL | The seats of a round table |
+
+When a task or recipe step matches a role whose line names a model other than yours or a higher effort, start a subagent on that model and effort to do it, following the skill the step names. Also start one for a review of work you wrote, for parallel work, or for output that would flood your context. Otherwise do the work yourself. Work that talks with the user (clarify, feature-design's interview, any question to the user) stays in your own session.
 
 **The brief's bar is the whole bar.** The worker meets it and stops; any further gate, check, or review round is yours to call. With no bar in the brief, the change is no worse than its base and passes its own tests.
 
-**Reviews go to a fresh subagent.** A reviewer that knows the author's reasoning shares its blind spots. Send a fix round or a retry as [roles.md](roles.md#escalate)'s Escalate section says. Without subagents, do the work yourself and say the review wasn't independent.
+**Reviews go to a fresh subagent.** A reviewer that knows the author's reasoning shares its blind spots. Without subagents, do the work yourself and say the review wasn't independent.
 
 ## Writing the reply
 

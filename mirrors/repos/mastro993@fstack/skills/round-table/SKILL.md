@@ -7,7 +7,7 @@ compatibility: Needs subagents, and works best with models from more than one fa
 
 # Round table
 
-Several **candidates** attempt the same task at once, one per [PANEL](../chef/roles.md) seat. **Judges** score them blind, across model families where the seats allow, against **criteria** the candidates never see. You pick the strongest candidate as the **base** and **graft** onto it the best ideas of the rest, so the **result** reads as one design. The round table ends at the result and its note: checking the result belongs to whoever called the round table. When another skill calls this one, its brief is the task, its constraints seed the criteria, and its rules win for the reply.
+Several **candidates** attempt the same task at once, one per PANEL seat. **Judges** score them blind, across model families where the seats allow, against **criteria** the candidates never see. You pick the strongest candidate as the **base** and **graft** onto it the best ideas of the rest, so the **result** reads as one design. The round table ends at the result and its note: checking the result belongs to whoever called the round table. When another skill calls this one, its brief is the task, its constraints seed the criteria, and its rules win for the reply.
 
 Other fstack skills this one names live at `../<name>/SKILL.md` from this file; load them from there.
 
@@ -18,7 +18,7 @@ Without subagents, say the round table needs them and stop.
 1. **Frame.**
    - Name what each candidate produces, such as a doc or a branch, and where the result goes: the location the task names, else the base's place.
    - Write 3 to 6 criteria for success on this task, each one a judge can mark pass, partial, or fail from a candidate's work with evidence. Save them as `criteria.md` in a round-table folder made with `mktemp -d`; only you and the judges read it.
-   - Read the seats from the PANEL line as roles.md says, including a PANEL with no line and a seat whose model the harness can't start. A seat's family is the family of the model it actually runs on.
+   - Read the seats from the PANEL line of the fstack roles block in your context, a comma-separated list of models, one seat each. With no line, run three seats on your own model. A seat whose model the harness can't start runs on your own model. A seat's family is the vendor of the model it actually runs on, read from the model name (Haiku, Sonnet, Opus, and Fable are all Claude, even through a router), or from the provider when the name leaves the maker out.
    - Give each candidate its own place to work: a worktree made as the Parallel agents section of the workspace skill says when the result is code, else its own folder made with `mktemp -d`.
 
    Done when `criteria.md` holds 3 to 6 criteria, and every seat has a model, a family, and a place to work.

@@ -4,8 +4,8 @@ Use this normalized JSON schema for `build_review_queue.py`.
 
 ## Required Top-Level Fields
 
-- `as_of`: ISO date string.
-- `holdings`: array of ticker records.
+- `as_of`: supply a verified ISO calendar date (`YYYY-MM-DD`). Without it the CLI uses the current UTC date, which does not establish input freshness.
+- `holdings`: array of ticker records. The script accepts an empty list and defaults a missing list to empty. Verify the intended universe before interpreting a zero count.
 
 ## Optional Top-Level Fields
 
@@ -60,6 +60,8 @@ Use this normalized JSON schema for `build_review_queue.py`.
 }
 ```
 
+Use oldest-to-newest history. When current payout inputs are present, supply only prior periods in `cashflow.coverage_ratio_history`.
+
 ## Minimal Viable Input
 
 If upstream data is partial, include at least:
@@ -68,4 +70,27 @@ If upstream data is partial, include at least:
 - `dividend.latest_regular`
 - `dividend.prior_regular`
 
-The rule engine will still run and skip unavailable triggers.
+Use finite numbers and JSON booleans. Explicitly set `dividend.is_missing` to true for a missing feed. Missing or non-finite trigger inputs produce a `NOT_EVALUATED` finding and an `INSUFFICIENT_DATA` holding status instead of a silent `OK`. T6 depends on the four boolean flags in `dividend.flags` (or directly on `dividend`).
+
+## Sign Convention
+
+- `cashflow.dividends_paid` and `capital_returns.dividends_paid` are distribution
+  magnitudes: a positive number means cash paid to shareholders. A negative
+  value (the raw cash-flow-statement outflow sign) is accepted and normalized
+  to its magnitude; the finding evidence records
+  `dividends_paid_sign_normalized: true`.
+- `cashflow.fcf`, `ffo`, `nii` and `capital_returns.fcf` are as reported (a
+  non-positive denominator with positive distributions triggers T2 `REVIEW`).
+- Non-finite numbers (NaN, Infinity) are treated as missing inputs, never as
+  valid observations.
+
+## Required Inputs by Trigger
+
+| Trigger | Required inputs |
+|---|---|
+| T1 | `dividend.latest_regular`, `dividend.prior_regular` (or `dividend.is_missing: true`) |
+| T2 | `cashflow.<denominator>` (`fcf` stock/ETF, `ffo` REIT, `nii` BDC) and `cashflow.dividends_paid` |
+| T3 | `balance_sheet.net_debt_history` (3+ finite values) and `balance_sheet.interest_coverage_history` (1+ finite value) |
+| T4 | nonblank filing text in `filings.recent_text`, `filings.latest_8k_text` or `filings.headlines` (non-string or blank list items are ignored) |
+| T5 | `operations.revenue_cagr_5y`, nonblank string `operations.margin_trend` and `operations.guidance_trend` (null is missing), `operations.dividend_growth_stalled` |
+| T6 | `dividend.flags` with boolean `cut_flag`, `variable_policy_flag`, `freeze_flag`, `special_dividend_flag` |

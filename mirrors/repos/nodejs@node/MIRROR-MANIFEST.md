@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 285 file(s) materialized.
+Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 283 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 285 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 285 |
+| Files         | 283 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -335,28 +335,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 261 | ✓ | [`test/wpt/README.md`](test/wpt/README.md) |
 | 262 | ✓ | [`tools/dep_updaters/README.md`](tools/dep_updaters/README.md) |
 | 263 | ✓ | [`tools/doc/README.md`](tools/doc/README.md) |
-| 264 | ✓ | [`tools/gyp/CODE_OF_CONDUCT.md`](tools/gyp/CODE_OF_CONDUCT.md) |
-| 265 | ✓ | [`tools/gyp/docs/README.md`](tools/gyp/docs/README.md) |
-| 266 | ✓ | [`tools/gyp/README.md`](tools/gyp/README.md) |
-| 267 | ✓ | [`tools/icu/README.md`](tools/icu/README.md) |
-| 268 | ✓ | [`tools/inspector_protocol/README.md`](tools/inspector_protocol/README.md) |
-| 269 | ✓ | [`tools/pgo/README.md`](tools/pgo/README.md) |
-| 270 | ✓ | [`tools/sbom/README.md`](tools/sbom/README.md) |
-| 271 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
-| 272 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 273 | → | [`BUILDING.md`](BUILDING.md) |
-| 274 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 275 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
-| 276 | → | [`doc/api/intl.md`](doc/api/intl.md) |
-| 277 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
-| 278 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
-| 279 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
-| 280 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
-| 281 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
-| 282 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 283 | → | [`onboarding.md`](onboarding.md) |
-| 284 | → | [`README.md`](README.md) |
-| 285 | → | [`SECURITY.md`](SECURITY.md) |
+| 264 | ✓ | [`tools/gyp/README.md`](tools/gyp/README.md) |
+| 265 | ✓ | [`tools/icu/README.md`](tools/icu/README.md) |
+| 266 | ✓ | [`tools/inspector_protocol/README.md`](tools/inspector_protocol/README.md) |
+| 267 | ✓ | [`tools/pgo/README.md`](tools/pgo/README.md) |
+| 268 | ✓ | [`tools/sbom/README.md`](tools/sbom/README.md) |
+| 269 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
+| 270 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 271 | → | [`BUILDING.md`](BUILDING.md) |
+| 272 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 273 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
+| 274 | → | [`doc/api/intl.md`](doc/api/intl.md) |
+| 275 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
+| 276 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
+| 277 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
+| 278 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
+| 279 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
+| 280 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
+| 281 | → | [`onboarding.md`](onboarding.md) |
+| 282 | → | [`README.md`](README.md) |
+| 283 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

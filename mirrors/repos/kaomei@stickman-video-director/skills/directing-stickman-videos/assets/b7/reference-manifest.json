@@ -42,7 +42,7 @@
   },
   "implementation": {
     "path": "../../scripts/b7_pixel_primitives.py",
-    "sha256": "b437df64ef49cb8ffd70bd0d05b4fe951df6bdb60d18727f739d9ff18fe6011f",
+    "sha256": "6676c8d9247fffe974453044355ab07a430e970c1920ba966a9998beff3a33fd",
     "tests": "../../tests/b7_pixel_primitives_test.py",
     "requirements": [
       "Python >=3.9",
@@ -51,6 +51,7 @@
     "provenance": "Extracted from the accepted film's pixel_tools, character_core and preview_v4 actor code; original historical B5 names refer to the work now numbered B7.",
     "capabilities": [
       "Exact Latin bitmap alphabet and shadow",
+      "Optional localized glyph builder with b8_captions.py and a locally available covering face",
       "Integer nearest-neighbor scaling",
       "Single-line caption fit checks and explicit custom glyphs",
       "White-C pose geometry, fixed-length IK and named prop/contact anchors"

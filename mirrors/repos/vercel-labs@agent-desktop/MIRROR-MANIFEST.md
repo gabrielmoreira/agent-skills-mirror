@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
+Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vercel-labs/agent-desktop` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 19 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,22 +62,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/skills/architecture-diagram/references/style.md`](.agents/skills/architecture-diagram/references/style.md) |
 | 2 | ✓ | [`.agents/skills/architecture-diagram/references/template.html`](.agents/skills/architecture-diagram/references/template.html) |
 | 3 | ✓ | [`.agents/skills/architecture-diagram/SKILL.md`](.agents/skills/architecture-diagram/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/technical-writer/references/content-patterns.md`](.agents/skills/technical-writer/references/content-patterns.md) |
-| 5 | ✓ | [`.agents/skills/technical-writer/references/editorial-standards.md`](.agents/skills/technical-writer/references/editorial-standards.md) |
-| 6 | ✓ | [`.agents/skills/technical-writer/references/technical-verification.md`](.agents/skills/technical-writer/references/technical-verification.md) |
-| 7 | ✓ | [`.agents/skills/technical-writer/SKILL.md`](.agents/skills/technical-writer/SKILL.md) |
-| 8 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 9 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 10 | ✓ | [`apps/docs/app/[lang]/desktop/llms.txt/route.ts`](apps/docs/app/[lang]/desktop/llms.txt/route.ts) |
-| 11 | ✓ | [`skills/agent-desktop-ffi/references/build-and-link.md`](skills/agent-desktop-ffi/references/build-and-link.md) |
-| 12 | ✓ | [`skills/agent-desktop-ffi/references/error-handling.md`](skills/agent-desktop-ffi/references/error-handling.md) |
-| 13 | ✓ | [`skills/agent-desktop-ffi/references/ownership.md`](skills/agent-desktop-ffi/references/ownership.md) |
-| 14 | ✓ | [`skills/agent-desktop-ffi/references/threading.md`](skills/agent-desktop-ffi/references/threading.md) |
-| 15 | ✓ | [`skills/agent-desktop-ffi/SKILL.md`](skills/agent-desktop-ffi/SKILL.md) |
-| 16 | ✓ | [`skills/agent-desktop-linux/SKILL.md`](skills/agent-desktop-linux/SKILL.md) |
-| 17 | ✓ | [`skills/agent-desktop-macos/SKILL.md`](skills/agent-desktop-macos/SKILL.md) |
-| 18 | ✓ | [`skills/agent-desktop-windows/SKILL.md`](skills/agent-desktop-windows/SKILL.md) |
-| 19 | ✓ | [`skills/agent-desktop/SKILL.md`](skills/agent-desktop/SKILL.md) |
+| 4 | ✓ | [`.agents/skills/technical-writer/SKILL.md`](.agents/skills/technical-writer/SKILL.md) |
+| 5 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 6 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 7 | ✓ | [`apps/docs/app/[lang]/desktop/llms.txt/route.ts`](apps/docs/app/[lang]/desktop/llms.txt/route.ts) |
+| 8 | ✓ | [`skills/agent-desktop-ffi/references/build-and-link.md`](skills/agent-desktop-ffi/references/build-and-link.md) |
+| 9 | ✓ | [`skills/agent-desktop-ffi/references/error-handling.md`](skills/agent-desktop-ffi/references/error-handling.md) |
+| 10 | ✓ | [`skills/agent-desktop-ffi/references/ownership.md`](skills/agent-desktop-ffi/references/ownership.md) |
+| 11 | ✓ | [`skills/agent-desktop-ffi/references/threading.md`](skills/agent-desktop-ffi/references/threading.md) |
+| 12 | ✓ | [`skills/agent-desktop-ffi/SKILL.md`](skills/agent-desktop-ffi/SKILL.md) |
+| 13 | ✓ | [`skills/agent-desktop-linux/SKILL.md`](skills/agent-desktop-linux/SKILL.md) |
+| 14 | ✓ | [`skills/agent-desktop-macos/SKILL.md`](skills/agent-desktop-macos/SKILL.md) |
+| 15 | ✓ | [`skills/agent-desktop-windows/SKILL.md`](skills/agent-desktop-windows/SKILL.md) |
+| 16 | ✓ | [`skills/agent-desktop/SKILL.md`](skills/agent-desktop/SKILL.md) |
 
 ---
 

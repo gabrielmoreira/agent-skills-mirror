@@ -42,6 +42,7 @@ import math
 import os
 import sys
 import time
+from collections import Counter
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
@@ -49,9 +50,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from _report_provenance import capture, documented
+from evaluation_coverage import SCHEMA_VERSION, validate_evaluation_coverage
 from pair_fmp_client import FMPClient
 from scipy import stats
-from statsmodels_support import MissingDependencyError, require_statsmodels
+from statsmodels_support import (
+    MissingDependencyError,
+    require_engle_granger,
+    require_statsmodels,
+)
 
 # =============================================================================
 # FMP API Functions
@@ -209,12 +215,13 @@ class PriceBatch(dict):
     """symbol -> price series, plus the symbols whose history fetch failed at the provider.
 
     A symbol with too little history is not a provider failure: it was fetched and then
-    rejected by the 250-day rule, so it is absent from both.
+    omitted by the 250-day rule. Neither outcome supports a pair decision.
     """
 
     def __init__(self):
         super().__init__()
         self.provider_failures = []
+        self.unavailable = {}
 
 
 def fetch_price_data_batch(symbols, api_key, lookback_days=730):
@@ -230,6 +237,7 @@ def fetch_price_data_batch(symbols, api_key, lookback_days=730):
             # Quota is spent: fail the rest immediately, with no HTTP and no sleep.
             failed_symbols.extend(symbols[i - 1 :])
             price_data.provider_failures.extend(symbols[i - 1 :])
+            price_data.unavailable.update(dict.fromkeys(symbols[i - 1 :], "not_requested"))
             print("\n  → Daily API limit reached; skipping remaining symbols")
             break
 
@@ -244,6 +252,11 @@ def fetch_price_data_batch(symbols, api_key, lookback_days=730):
             failed_symbols.append(symbol)
             if prices is None:  # decide from the result: client error flags get overwritten
                 price_data.provider_failures.append(symbol)
+                price_data.unavailable[symbol] = (
+                    "rate_limited" if client.rate_limit_reached else "provider_error"
+                )
+            else:
+                price_data.unavailable[symbol] = "insufficient_history"
             print(" ✗ (insufficient data)")
 
         # Rate limiting
@@ -272,7 +285,7 @@ def _align_finite_prices(prices_a, prices_b, min_observations=2):
             axis=1,
             join="inner",
         )
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, pd.errors.InvalidIndexError) as exc:
         raise ValueError("price series could not be aligned") from exc
 
     aligned = aligned.apply(pd.to_numeric, errors="coerce")
@@ -308,17 +321,18 @@ def calculate_beta(prices_a, prices_b):
 
 
 def test_cointegration(prices_a, prices_b, beta):
-    """Test for cointegration using Augmented Dickey-Fuller test"""
-    _, adfuller = require_statsmodels()
+    """Test for cointegration using the Engle-Granger two-step test.
 
-    # ADF test
+    The spread is the residual of a regression fitted on the same data, so the
+    statistic is compared with Engle-Granger critical values (MacKinnon, two
+    variables with a constant) rather than the plain ADF unit-root values.
+    """
+    engle_granger = require_engle_granger()
+
     try:
         aligned_a, aligned_b = _align_finite_prices(prices_a, prices_b)
         spread = aligned_a - (beta * aligned_b)
-        result = adfuller(spread, maxlag=1, regression="c")
-        adf_statistic = result[0]
-        p_value = result[1]
-        critical_values = result[4]
+        adf_statistic, p_value, critical_values = engle_granger(spread)
 
         return {
             "adf_statistic": adf_statistic,
@@ -380,24 +394,33 @@ def calculate_current_zscore(spread, window=90):
 
 
 def analyze_pair(symbol_a, symbol_b, prices_a, prices_b, min_correlation=0.70):
-    """Analyze a single pair for cointegration"""
-
-    # Step 1: Calculate correlation
-    correlation = calculate_correlation(prices_a, prices_b)
-    if correlation is None or correlation < min_correlation:
-        return None
-
-    # Step 2: Calculate beta (hedge ratio)
+    """Return a pair result or None for a rejected or unavailable comparison."""
     try:
-        beta_result = calculate_beta(prices_a, prices_b)
-    except ValueError:
+        return _evaluate_pair(symbol_a, symbol_b, prices_a, prices_b, min_correlation)
+    except (TypeError, ValueError):
         return None
-    beta = beta_result["beta"]
 
-    # Step 3: Test for cointegration
-    coint_result = test_cointegration(prices_a, prices_b, beta)
-    if coint_result is None:
+
+def _evaluate_pair(symbol_a, symbol_b, prices_a, prices_b, min_correlation):
+    """Only a measured correlation below the threshold is an early rejection."""
+    correlation = calculate_correlation(prices_a, prices_b)
+    if correlation is None or not math.isfinite(correlation):
+        raise ValueError("pair correlation unavailable")
+    if correlation < min_correlation:
         return None
+
+    beta = calculate_beta(prices_a, prices_b)["beta"]
+    if not math.isfinite(beta):
+        raise ValueError("pair hedge ratio unavailable")
+
+    coint_result = test_cointegration(prices_a, prices_b, beta)
+    if (
+        coint_result is None
+        or not 0 <= coint_result["p_value"] <= 1
+        or not math.isfinite(coint_result["adf_statistic"])
+        or not math.isfinite(coint_result["critical_value_5pct"])
+    ):
+        raise ValueError("pair cointegration test unavailable")
 
     # Step 4: Calculate half-life (if cointegrated)
     half_life = None
@@ -440,17 +463,22 @@ def analyze_pair(symbol_a, symbol_b, prices_a, prices_b, min_correlation=0.70):
     }
 
 
-def screen_all_pairs(price_data, min_correlation=0.70):
-    """Screen all possible pairs from price data"""
+def screen_all_pairs(price_data, min_correlation=0.70, failures=None, counts=None):
+    """Screen all possible pairs from price data.
+
+    ``counts`` (optional dict) receives ``pairs_tested``: the number of pairs that
+    reached the cointegration test after the correlation filter.
+    """
     print("\n[3/5] Calculating correlations and testing pairs...")
 
     symbols = list(price_data.keys())
-    total_pairs = len(list(combinations(symbols, 2)))
+    total_pairs = math.comb(len(symbols), 2)
 
-    print(f"  → Total possible pairs: {total_pairs}")
+    print(f"  → Total possible pairs: {total_pairs} with usable histories")
     print(f"  → Minimum correlation: {min_correlation}")
 
     pairs_analyzed = 0
+    pairs_tested = 0
     cointegrated_pairs = []
 
     # Analyze all combinations
@@ -461,16 +489,23 @@ def screen_all_pairs(price_data, min_correlation=0.70):
             print(f"  [{pairs_analyzed}/{total_pairs}] pairs analyzed...", end="\r", flush=True)
 
         try:
-            result = analyze_pair(
+            result = _evaluate_pair(
                 symbol_a, symbol_b, price_data[symbol_a], price_data[symbol_b], min_correlation
             )
-        except (TypeError, ValueError):
-            result = None
+        except (TypeError, ValueError, ArithmeticError):
+            if failures is not None:
+                failures["analysis_failed"] += 1
+            continue
 
+        if result:
+            pairs_tested += 1
         if result and result["is_cointegrated"]:
             cointegrated_pairs.append(result)
 
-    print(f"\n  → Found {len(cointegrated_pairs)} cointegrated pairs")
+    if counts is not None:
+        counts["pairs_tested"] = pairs_tested
+    if failures is None:
+        print(f"\n  → Found {len(cointegrated_pairs)} cointegrated pairs")
 
     return cointegrated_pairs
 
@@ -503,11 +538,48 @@ def rank_pairs(pairs):
 # =============================================================================
 
 
-def save_results(pairs, output_file, price_basis=None):
+def pair_coverage(symbols, price_data, failures):
+    """Aggregate the requested universe without materializing O(n²) pair keys.
+
+    Remove each unavailable symbol in request order. Its pairs with all remaining
+    members have not yet been counted, even when both legs are unavailable.
+    """
+    remaining = len(symbols)
+    size = math.comb(remaining, 2)
+    reasons = failures.copy()
+    unavailable = getattr(price_data, "unavailable", {})
+    provider_failures = set(getattr(price_data, "provider_failures", ()))
+    for symbol in symbols:
+        if symbol not in price_data:
+            remaining -= 1
+            if remaining:
+                fallback = (
+                    "provider_error" if symbol in provider_failures else "insufficient_history"
+                )
+                reasons[unavailable.get(symbol, fallback)] += remaining
+
+    missing = sum(reasons.values())
+    evaluated = size - missing
+    block = {
+        "schema_version": SCHEMA_VERSION,
+        "universe_size": size,
+        "evaluated": evaluated,
+        "not_evaluated": missing,
+        "not_evaluated_reasons": dict(sorted(reasons.items())),
+        "verdict": "not_evaluable" if evaluated == 0 else ("partial" if missing else "complete"),
+    }
+    errors = validate_evaluation_coverage(block)
+    if errors:
+        raise ValueError(", ".join(errors))
+    return block
+
+
+def save_results(pairs, output_file, price_basis=None, coverage=None, pairs_tested=None):
     """Save results to JSON file.
 
     ``price_basis`` (symbol -> "dividend_adjusted" | "adj_close" | "close") is
-    recorded under ``metadata.price_basis`` when given.
+    recorded under ``metadata.price_basis`` when given. ``pairs_tested`` records
+    how many pairs reached the cointegration test (multiple-testing context).
     """
     print(f"\n[5/5] Saving results to {output_file}...")
 
@@ -517,9 +589,14 @@ def save_results(pairs, output_file, price_basis=None):
             "total_pairs": len(pairs),
             "cointegrated_pairs": sum(1 for p in pairs if p["is_cointegrated"]),
             "active_signals": sum(1 for p in pairs if p["signal"] != "NONE"),
+            "cointegration_test": "engle_granger",
         },
         "pairs": pairs,
     }
+    if pairs_tested is not None:
+        output_data["metadata"]["pairs_tested"] = pairs_tested
+    if coverage is not None:
+        output_data["evaluation_coverage"] = coverage
     if price_basis is not None:
         output_data["metadata"]["price_basis"] = dict(price_basis)
 
@@ -532,11 +609,12 @@ def save_results(pairs, output_file, price_basis=None):
         raise RuntimeError(f"could not write output file {output_path}: {exc}") from exc
 
     print(f"  → Saved {len(pairs)} pairs to {output_file}")
-    print(f"  → Cointegrated pairs: {output_data['metadata']['cointegrated_pairs']}")
-    print(f"  → Active signals: {output_data['metadata']['active_signals']}")
+    if coverage is None:
+        print(f"  → Cointegrated pairs: {output_data['metadata']['cointegrated_pairs']}")
+        print(f"  → Active signals: {output_data['metadata']['active_signals']}")
 
 
-def print_summary(pairs):
+def print_summary(pairs, coverage=None, pairs_tested=None):
     """Print summary to console"""
     print("\n" + "=" * 70)
     print("PAIR TRADING SCREEN SUMMARY")
@@ -545,8 +623,29 @@ def print_summary(pairs):
     cointegrated = [p for p in pairs if p["is_cointegrated"]]
     with_signals = [p for p in cointegrated if p["signal"] != "NONE"]
 
-    print(f"\nTotal pairs analyzed: {len(pairs)}")
-    print(f"Cointegrated pairs: {len(cointegrated)}")
+    if coverage is None:
+        print(f"\nTotal pairs analyzed: {len(pairs)}")
+        print(f"Cointegrated pairs: {len(cointegrated)}")
+    else:
+        evaluated = coverage["evaluated"]
+        total = coverage["universe_size"]
+        verdict = coverage["verdict"]
+        qualifier = " (undetermined)" if not cointegrated and verdict != "complete" else ""
+        print(
+            f"\nCointegrated pairs: {len(cointegrated)}{qualifier} "
+            f"— evaluated {evaluated} / {total} pairs ({verdict})"
+        )
+        reasons = coverage["not_evaluated_reasons"]
+        if reasons:
+            print("Not evaluated: " + ", ".join(f"{k}={v}" for k, v in reasons.items()))
+    if pairs_tested is not None:
+        print(f"Pairs tested: {pairs_tested}")
+        if pairs_tested > 1:
+            print(
+                f"Multiple-testing note: {pairs_tested} pairs were tested at the 5% "
+                f"Engle-Granger level; about {0.05 * pairs_tested:.1f} false positives are "
+                "expected by chance. Confirm candidates out of sample."
+            )
     print(f"Pairs with trade signals: {len(with_signals)}")
 
     if with_signals:
@@ -582,24 +681,11 @@ def explain_too_few_series(price_data):
     return "insufficient_price_history"
 
 
-def explain_empty_pairs(price_data):
-    """Reason code for a run that analyzed its price series but found no cointegrated pair.
-
-    Decided from what was actually evaluated: a symbol whose history fetch failed never
-    reached the pair tests, so any such failure makes the run incomplete, not quiet.
-    """
-    if getattr(price_data, "provider_failures", None):
+def explain_empty_pairs(coverage):
+    """Only complete coverage supports a quiet result."""
+    if coverage["verdict"] != "complete":
         return "incomplete_evaluation"
     return "no_cointegrated_pairs"
-
-
-def _finish_empty_run(ranked_pairs, price_data):
-    """Emit the reason line for a run without pairs and exit when its code is nonzero."""
-    if ranked_pairs:
-        return
-    code = _emit_zero_result(explain_empty_pairs(price_data))
-    if code:
-        sys.exit(code)
 
 
 @capture
@@ -688,36 +774,45 @@ Examples:
     # Get list of stocks to analyze
     if args.sector:
         stocks = fetch_sector_stocks(args.sector, api_key, args.min_market_cap)
-        symbols = [s["symbol"] for s in stocks]
+        symbols = [s["symbol"].strip().upper() for s in stocks]
     else:
         symbols = custom_symbols
 
-    # Fetch price data
+    # Count each unordered pair once, preserving the original leg order.
+    symbols = list(dict.fromkeys(symbols))
     price_data = fetch_price_data_batch(symbols, api_key, args.lookback_days)
 
+    failures = Counter()
     if len(price_data) < 2:
+        # Preserve the no-file error path while exposing the same coverage block.
+        coverage = pair_coverage(symbols, price_data, failures)
+        print_summary([], coverage)
+        print(json.dumps({"evaluation_coverage": coverage}))
         print("\nERROR: Need at least 2 stocks with valid data", file=sys.stderr)
         sys.exit(_emit_zero_result(explain_too_few_series(price_data)))
 
-    # Screen all pairs
-    pairs = screen_all_pairs(price_data, args.min_correlation)
+    pair_counts = {"pairs_tested": 0}
+    pairs = screen_all_pairs(price_data, args.min_correlation, failures, pair_counts)
+    coverage = pair_coverage(symbols, price_data, failures)
+    ranked_pairs = rank_pairs(pairs) if pairs else []
+    pairs_tested = pair_counts["pairs_tested"]
+    save_results(
+        ranked_pairs,
+        args.output,
+        summarize_price_basis(price_data),
+        coverage,
+        pairs_tested=pairs_tested,
+    )
+    print_summary(ranked_pairs, coverage, pairs_tested=pairs_tested)
 
-    if not pairs:
+    if not ranked_pairs:
+        code = _emit_zero_result(explain_empty_pairs(coverage))
+        if code:
+            sys.exit(code)
         print("\nNo cointegrated pairs found. Try:")
         print("  - Lowering --min-correlation threshold")
         print("  - Expanding stock universe (--sector or --symbols)")
         print("  - Increasing --lookback-days")
-        ranked_pairs = []
-    else:
-        # Rank pairs
-        ranked_pairs = rank_pairs(pairs)
-
-    # Save results
-    save_results(ranked_pairs, args.output, summarize_price_basis(price_data))
-
-    # Print summary
-    print_summary(ranked_pairs)
-    _finish_empty_run(ranked_pairs, price_data)
 
 
 def cli():

@@ -4,6 +4,11 @@
 
 Open Artifacts ships with **9 built-in artifact types**. Each type combines a plain on-disk storage format, a dedicated interactive web editor, comment anchoring, version history, export pipelines, and a self-contained skill (`artifact-types/<type>/SKILL.md`) that teaches any AI agent how to author and revise it. The exception is `page`: a free HTML page the agent writes whole, with no editor or exports of its own.
 
+A [template](templates.md) builds on one of these types: a weekly report, a deck in your company's look, a digest of a
+podcast. What it makes opens in that type's editor, with all its edits and exports; the template adds the steps your
+agent follows, the style it keeps and sometimes the first content. You can make one from a sentence, and share it as a
+`.zip` file or from a GitHub repository.
+
 [Renaming an artifact](library.md#rename-an-artifact) updates the name saved by its editor. For a `page`, a library
 rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 
@@ -108,7 +113,9 @@ A comment or reply written in the page holds up to 4,096 bytes of UTF-8 (`COMMEN
 comment boxes use; about 1,300 Chinese characters). Typing and pasting stop at 4,096 characters; a longer comment in
 bytes is not sent: the page says “That comment is too long.” and keeps the draft. Docs comments count characters
 instead, with a counter under the box (4,000), and are refused the same way when they are over 4,096 bytes. Docs’ Ask
-Agent posts a comment, so it takes what a comment takes, `@Agent ` included.
+Agent posts a comment, so it takes what a comment takes, `@Agent ` included. You can also paste an image from your
+clipboard directly into a comment or reply box (including on `page` artifacts) as a reference screenshot: it is saved
+under `_comments/` alongside the thread and passed to the agent when you send the comment.
 
 An editor’s own Ask field (Slides, Design, Design System, Whiteboard, Sheets, Data) takes what the Shell’s Ask takes:
 8,000 bytes of UTF-8 after trimming (about 2,600 Chinese characters). A longer request is not sent: the page says
@@ -169,6 +176,11 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 ## Cross-type workflows
 
 - **Design System → Design / Slides / Data / Motion**: Create a brand kit once (`design-system`), then tell your agent *"use our Acme design system"* when making a UI mockup, pitch deck, dashboard, or launch animation. The agent installs the system's tokens, fonts, and (for Design) live component bundles so the editor's color/type pickers reflect your brand.
+- **Templates**: Turn a way of working into a template on top of any type above. Say in a sentence what each artifact
+  should be (`/open-artifacts new-template`, or **Make your own template** in the home page's **Templates**), and your
+  agent writes the template, checks it and makes one example. Share it with **Export** (a `.zip` file) or from a GitHub
+  repository; others install it with **Install type** or `open-artifacts types install <file | folder | owner/repo[/path]>`.
+  See [Templates: make, share and install](templates.md).
 - **Your own types**: Because each type is a self-contained folder with `artifact-type.json`, you can make your own: `open-artifacts types new <id>` (or **New type** in the home page's **Settings → Types**) writes one that works as is, `open-artifacts types from <page artifact | saved page>` turns a page (or one saved from claude.ai) into one, and `open-artifacts types check` says what is wrong. A project's types are limited (like an installed type's) until you trust the project; you can turn any type off. `open-artifacts types publish <id>` puts a type of your own on a Node site, so artifacts of it publish there. See [Making your own artifact types](custom-types.md). Agents discover everything available via `Artifact {action: "list", scope: "types"}`.
 
 ## Detailed guides by type

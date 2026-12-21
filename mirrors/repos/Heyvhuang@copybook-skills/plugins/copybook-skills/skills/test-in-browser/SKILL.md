@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: test-in-browser
 description: "Use when asked to open the app in a browser and check that a flow works, click through a signup or checkout, reproduce a bug that shows in the browser, or capture the steps in screenshots. Asserts each step with Playwright and reports what passed, what failed and what was not checked. Not for a slow React page (optimize-react)."
 license: Apache-2.0 (see LICENSE.txt and NOTICE)

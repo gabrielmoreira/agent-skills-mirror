@@ -64,7 +64,7 @@ export function scenery(v) {
 }
 export function styleCheck({style, ratio, media, output, beats}) {
   const performance=acting(style);
-  if(beats!=null && !(performance&&media&&output))throw Error('--beats requires a performance style, --media and --output');
+  if(beats!=null && !(performance&&media&&output))throw Error('--beats requires a performance style, --media and --output. B1/2/3/5/6/9/10 only. For B4/7/8 omit --beats and follow delivery.compare.');
   const profiles = JSON.parse(fs.readFileSync(path.join(ROOT, 'references/b-style-profiles.json'), 'utf8'));
   if (!Object.hasOwn(profiles,style) || !['16:9','9:16'].includes(ratio))
     throw Error('Choose B1–B10 and an explicit 16:9 or 9:16 ratio');
@@ -109,14 +109,20 @@ export function styleCheck({style, ratio, media, output, beats}) {
   const projectArgs=['B6','B8','B9'].includes(style)?['--project','<CURRENT_PROJECT_DIR>']:[];
   const target=media?fs.realpathSync(media):'<ENCODED_MP4>';
   report.caption_guide=fs.realpathSync(path.join(ROOT,'references/b-caption-simulation.md'));
+  if (!media) report.voice_guide=fs.realpathSync(path.join(ROOT,'references/b-voice-recommendations.md'));
   report.delivery={
     captions:[...cli,'caption-check',...flags,'--media',target,'--script','<CURRENT_TEXT_FILE>','--cues','<CAPTION_PLAN_JSON>','--output','<NEW_CAPTION_DIR>'],
     compare:[...cli,'style-check',...flags,'--media',target,'--output','<NEW_DIRECTORY>'],
     verify:[...cli,'verify-delivery',...flags,'--media',target,'--scope','<local_preview|final_delivery>',
       '--report','<COMPLETED_COMPLETENESS_JSON>','--comparison',output?path.resolve(output,'review.json'):'<COMPARISON_DIR>/review.json',...projectArgs],
     note:style==='B5'?'Ordinary preview: one actual review with sound and short note. Use verify with records only for strict QA or final.':'Retain pending status until actual review and linked records pass.'};
+  report.delivery.supports_beats=!!performance;
+  if(!performance)report.delivery.motion='Omit --beats. '+({B4:'Use opening, typography and picture review.',B7:'Inspect the pixel phase and final hold.',B8:'Review proposal, keyposes and playback separately.'}[style]);
   if(performance)report.delivery.motion='Use --beats with comma-separated event times in seconds on delivery.compare. Check the ordered approach, contact and recovery against the actual playback.';
   if(checks.asset_prompts) report.prepare_art=[...cli,'art-brief','--style',style,'--asset','<'+Object.keys(checks.asset_prompts).join('|')+'>','--prompt-file','<SHOT_DIRECTION>'];
+  report.compatibility=path.join(ROOT,'references/b-portability.md');
+  if(style==='B9')report.early_checks='Run scripts/b9-preflight.cjs on the story, stroke times, actual drag samples, projected anchors and cached music with source. Tiptoes is not bundled.';
+  if(style==='B8')report.cutout='B8 isolated character/prop: --cutout, record original --image plus --prepared. bind-art reads the exact crop. Use --max-refs 3 for a limited host.';
   report.artwork_source_guide=fs.realpathSync(path.join(ROOT,'references/b-art-results.md'));
   if(checks.asset_prompts) {
     const role='<'+Object.keys(checks.asset_prompts).join('|')+'>';

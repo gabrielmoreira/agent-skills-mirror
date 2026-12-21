@@ -144,3 +144,12 @@ test('keyframe-time excursions between quarter-second samples cannot evade the b
   actor(p).keys = [{t: 0, x: 300}, {t: .13, x: -500}, {t: .14, x: 300}, {t: 3, x: 300}];
   await assert.rejects(check(p), /(?:no observable ink|frame edge|outside)/);
 });
+
+test('B3 permits a faint keyed edge only when the actual layer later becomes visible',async()=>{
+ const p=fixture(),head=actor(p).children[0];
+ head.fill='#383a3d';
+ head.keys=[{t:0,alpha:.021},{t:.6,alpha:1},{t:2.4,alpha:1},{t:3,alpha:.021}];
+ await check(p);
+ head.keys=[{t:0,alpha:.03},{t:3,alpha:.03}];
+ await assert.rejects(check(p),/no observable ink/);
+});

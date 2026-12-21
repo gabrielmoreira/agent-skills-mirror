@@ -178,7 +178,14 @@ test('B1 isolates missing grip contact and preserves an ambiguous solid white ca
     const r=await cutoutOuterBackground(input,file,{style:'B1',evidence:true});
     assert.ok(r.issues.includes(issue),id+JSON.stringify(r.issues));
     assert.equal(r.file,file+'.review.png');assert.ok(!fs.existsSync(file));
-    if(id==='card')assert.deepEqual((await pixels(r))(202,209),[255,255,255,255]);
+    if(id==='card'){
+      assert.deepEqual((await pixels(r))(202,209),[255,255,255,255]);
+      const prep=JSON.parse(fs.readFileSync(r.file+'.prep.json'));
+      assert.ok(fs.existsSync(path.join(dir,prep.arm_details[0].detail)));
+      assert.deepEqual(prep.arm_details[0].rect,prep.arm_candidates[0]);
+      await assert.rejects(cutoutOuterBackground(input,file,{style:'B1',armReview:{
+        source_sha256:'unrelated',kind:'arm_gap',rect:prep.arm_candidates[0],note:'stale'}}),/source-bound/);
+    }
   }
 });
 
@@ -212,4 +219,22 @@ test('B1 rejects stale masks with valid fingerprints even after another pair pas
     assert.throws(()=>verifyArt(layer),issue);
     assert.throws(()=>recordArt({...args,receipt:'retry.json'}),issue);
   }
+});
+
+test('B1 preserves the face and shoes but keys a tall closed hip triangle on white paper',async t=>{
+  const c=createCanvas(400,540),g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,400,540);g.strokeStyle='#121212';g.lineWidth=4;
+  for(const [x,y,w,h] of [[195,85,63,63],[140,490,23,8],[256,490,23,8]]){
+    g.beginPath();g.ellipse(x,y,w,h,0,0,2*Math.PI);g.stroke();
+  }
+  g.beginPath();g.moveTo(195,148);g.lineTo(195,320);g.lineTo(140,482);
+  g.moveTo(195,320);g.lineTo(256,482);
+  g.moveTo(195,164);g.lineTo(278,232);g.lineTo(195,306);g.stroke();
+  const input=c.toBuffer('image/png'),file=path.join(folder(t),'hip.png');
+  const r=await cutoutOuterBackground(input,file,{style:'B1',evidence:true});
+  assert.deepEqual(r.issues,[]);const at=await pixels(r);
+  assert.equal(at(220,223)[3],0);
+  assert.equal(at(195,85)[3],255);
+  assert.equal(at(140,490)[3],255);
+  assert.ok(r.alpha_checks.some(x=>x.role==='arm_gap'&&!x.opaque));
 });

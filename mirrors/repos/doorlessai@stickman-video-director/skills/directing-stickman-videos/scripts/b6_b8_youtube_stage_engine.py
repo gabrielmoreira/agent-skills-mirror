@@ -21,7 +21,7 @@ import zlib
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from scipy import ndimage
+
 
 R = Image.Resampling
 B6_INK = (43, 29, 25)
@@ -118,6 +118,7 @@ class StageCamera25D:
 
     def render_bg(self, stage_rgba: Image.Image, base_fit: float = 0.84) -> Image.Image:
         sw, sh = stage_rgba.size
+        self._rendered_bg = (sw, sh, base_fit)
         x0, y0, vw, vh = self._bg_window(sw, sh, base_fit)
         return stage_rgba.transform(
             (self.out_w, self.out_h),
@@ -126,8 +127,19 @@ class StageCamera25D:
             R.BICUBIC,
         )
 
-    def project_bg_px(self, px_2k: float, py_2k: float, sw: int = 2752, sh: int = 1536, base_fit: float = 0.84) -> tuple[float, float, float]:
+    def project_bg_px(self, px_2k: float, py_2k: float, sw=None, sh=None, base_fit=None) -> tuple[float, float, float]:
         """Project a landmark pixel painted inside a 2K background with 0.0px parallax slip."""
+        last = getattr(self, "_rendered_bg", None)
+        if (sw is None) != (sh is None):
+            raise ValueError("Pass both source dimensions or render_bg first")
+        if sw is None:
+            if last is None and self.out_h > self.out_w:
+                raise ValueError("Portrait: render_bg first or pass *plate.size")
+            sw, sh = last[:2] if last else (2752, 1536)
+        if base_fit is None:
+            base_fit = last[2] if last and last[:2] == (sw, sh) else .84
+        if min(sw, sh, base_fit) <= 0:
+            raise ValueError("Expected positive plate dimensions and fit")
         x0, y0, vw, vh = self._bg_window(sw, sh, base_fit)
         return (px_2k - x0) * (self.out_w / vw), (py_2k - y0) * (self.out_h / vh), (sw * base_fit) / vw
 
@@ -148,7 +160,11 @@ def sanitize_cutout_sprite(
         # Never close open strokes or re-fill a keyed elbow, handle or clothing gap.
         ys = np.where(alpha)[0]
         top, height = ys.min(), ys.max() - ys.min() + 1
-        holes = ndimage.binary_fill_holes(alpha) & ~alpha
+        # 4-connected exterior flood, including disjoint open gaps on each edge.
+        # Avoid importing SciPy inside the authored-scene audit scope on ARM.
+        flood = np.pad(alpha.astype(np.uint8), 1)
+        cv2.floodFill(flood, None, (0, 0), 2, flags=4)
+        holes = flood[1:-1, 1:-1] == 0
         count, labels, stats, _ = cv2.connectedComponentsWithStats(holes.astype(np.uint8), connectivity=4)
         heads = []
         for k in range(1, count):

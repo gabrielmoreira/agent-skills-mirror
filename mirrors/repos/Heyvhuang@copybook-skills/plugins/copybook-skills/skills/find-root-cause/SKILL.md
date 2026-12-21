@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: find-root-cause
 description: "Use when something is broken: a bug, a failing test, a build error, \"it doesn't work\", or a fix that didn't hold. Reproduces the failure, traces it to the line where it starts, proves one cause with one change, fixes every copy, and stops with a report after two failed fixes. Not for checking finished work before saying done (verify-work-done)."
 license: MIT (see LICENSE)

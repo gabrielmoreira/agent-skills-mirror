@@ -28,6 +28,12 @@ function expectedAt(entry, localTime, span) {
   const state = keyState(entry.layer, localTime);
   return !(['line', 'arrow', 'underline'].includes(state.type) && (state.progress ?? 1) <= .001);
 }
+// Allow only a moving edge of a keyed fade, never constant low opacity.
+function fadeEdge(entry,t,dt) {
+  const alpha=at=>[...entry.ancestors,entry.layer].reduce((a,l)=>a*Math.max(0,Math.min(1,keyState(l,at).alpha??1)),1);
+  const a=alpha(t);
+  return a<=.08 && (Math.abs(alpha(t-dt)-a)>EPS || Math.abs(alpha(t+dt)-a)>EPS);
+}
 function sampleTimes(shot, end, fps, indexed) {
   const span = end - shot.start, inset = Math.min(1 / fps / 4, span / 4);
   const times = new Set([shot.start + inset, end - inset]);
@@ -95,6 +101,10 @@ export async function checkBStylePortraitPaint(p, draw) {
         member.eligible_samples++;
         const isolated = difference(pixels(draw, time, {focusIds: [member.id]}, size), baseline, p.width, p.height);
         const at = `shot ${shotPlan.id} layer ${member.id} at ${time.toFixed(3)}s`;
+        if (!isolated.count && p.style==='B3' && fadeEdge(member.entry,localTime,1/p.fps)) {
+          (member.faint_transition_samples??=[]).push(time);
+          continue; // A visible stable sample is still required for this member.
+        }
         if (!isolated.count) fail(`${at} has no observable ink; check off-frame placement, opacity and actual asset content`);
         const b = isolated.bounds;
         // An output-clipped canvas cannot reveal how far artwork extends beyond

@@ -4,7 +4,7 @@ description: 查询 Tiana SQLite 表结构、执行 SQL、选择数据库分支�
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.47"
+  version: "1.0.48"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-sqlite
 ---
@@ -41,6 +41,8 @@ CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理
 CLI 从保存的账号登录态取得连接凭据。缺少或过期时按 `tiana` 的分步登录流程处理，再复用原数据库。不要读取凭据文件、要求用户粘贴 Token 或重新建库解决认证错误。
 
 写入中断、输出缺失或结果未知时，用单独的只读查询确认；不自动重放，不能确认时说明不确定性。
+
+用户要反馈 `CONNECT_TLS` 等连接失败时，保留目标分支的实际 Endpoint 和请求 ID，按 `tiana` 技能的“问题反馈”指引在原环境诊断。
 
 ## 应用连接
 

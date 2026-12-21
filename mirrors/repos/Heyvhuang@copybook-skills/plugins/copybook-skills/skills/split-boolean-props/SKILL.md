@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: split-boolean-props
 description: "Use when a React component has too many boolean props, its API is a mess, or a request asks to refactor props, use compound components, or add another mode. Reshapes boolean flags into explicit variants or composed parts, adds the new case without another boolean, and verifies every existing call site renders the same. Not for restructuring modules across a codebase (improve-codebase-structure)."
 license: CC-BY-4.0 (see LICENSE)

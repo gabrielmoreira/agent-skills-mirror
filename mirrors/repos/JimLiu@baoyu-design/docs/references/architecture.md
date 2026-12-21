@@ -5,7 +5,7 @@ Load this reference when working across packages, daemon/Shell communication, MC
 ## High-level data flow
 
 ```text
-Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DSH, Pi, OMP, OpenCode, ChatGPT, or CLI; Orca's plugin for the agents in its terminals)
+Agent app (Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DSH, Pi, OMP, OpenCode, ChatGPT, the Gemini app, or CLI; Orca's plugin for the agents in its terminals)
    │  MCP tools (Artifact, ArtifactData, ArtifactComments, ShowArtifact) or CLI
    ▼
 packages/daemon (local open-artifacts daemon, one per machine)
@@ -30,12 +30,12 @@ across modules must be accessible to the declaration emitter, even inside a libr
 
 | Package | Responsibility |
 | --- | --- |
-| `packages/protocol` | Shared TypeScript types, tool schemas (`Artifact`, `ArtifactData`, `ArtifactComments`), error codes, and Shell/page/daemon contracts; `claude-link.ts` reads the links an artifact is copied from (`parseClaudeArtifactLink`, and `importLinkKind`: a share's copy link or a claude.ai link), for the daemon and the home page alike. |
+| `packages/protocol` | Shared TypeScript types, tool schemas (`Artifact`, `ArtifactData`, `ArtifactComments`), error codes, and Shell/page/daemon contracts; `claude-link.ts` reads the links an artifact is copied from (`parseClaudeArtifactLink`, and `importLinkKind`: a share's copy link or a claude.ai link), for the daemon and the home page alike; `file-hashes.ts` (`keptHashHolds`) is the one rule for a file's hash kept by size and modification time, which every such cache follows (the share listing, the Link sync's etags, the host's etags, the frame file store, the type server's store): it is used again only when the bytes were read at least `FILE_TIME_SETTLED_MS` (3 s) after that time, so two saves of the same size within one tick of the file system's clock are not mistaken for one. |
 | `packages/daemon` | Local daemon: type registry, artifact library, tool handlers (`src/tools.ts`), MCP server (`src/mcp.ts`), MCP Apps (`src/mcp-app.ts`), Harness API, wake/nudge routing, remote link client, and the `open-artifacts agents` engine (`src/agent-apps/`, see below). |
 | `packages/shell` | Global frame around every artifact (title bar, Share/Export panels, comments/history triggers, "Send to agent"), the library page the daemon serves at `/` (`src/home/library/`), and the older home bundle (`src/home/`), which only sites serve now. |
 | `packages/runtime` | `window.openartifacts` capability API exposed to editor pages (files, uploads, user session, agent channel, presence, downloads, history). |
 | `packages/type-server` | Local per-type HTTP/WebSocket server and `cli.mjs` entrypoint copied into `artifact-types/<type>/scripts/`. |
-| `packages/server-sdk` | Shared server primitives and frame-host support used by `type-server` and hosts; `./zip` (`src/zip.ts`) is the one zip reader and writer (archives, type packages, imports: `checkZip`, `unpackZip`, `zipBytes`, `archiveEntries`), which the daemon uses too; `./chrome` (`src/chrome.ts`) reaches and ends a headless Chrome (the snapshot camera, doc PDFs, Motion stills); `src/capture.ts` is the page type's `capture` (frame-host's, for a page type only: `frame/capture-action.ts`), which mirrors a web page into the folder in headless Chrome (`withChromePage` in `src/snapshot.ts`) and runs `from-a-page.md`'s collector (`src/capture-scripts.ts`, a test keeps the two identical); a hosted site's core answers `unsupported`. |
+| `packages/server-sdk` | Shared server primitives and frame-host support used by `type-server` and hosts; `./zip` (`src/zip.ts`) is the one zip reader and writer (archives, type packages, imports: `checkZip`, `unpackZip`, `zipBytes`, `archiveEntries`), which the daemon uses too; `./chrome` (`src/chrome.ts`) reaches and ends a headless Chrome (the snapshot camera, doc PDFs, Motion stills); `src/capture.ts` is the page type's `capture` (frame-host's, for a page type only: `frame/capture-action.ts`), which mirrors a web page into the folder in headless Chrome (`withChromePage` in `src/snapshot.ts`) or offline from saved browser HTML (`captureSavedPage` with `html_file` + optional `collected_file`), runs `from-a-page.md`'s collector (`src/capture-scripts.ts`, a test keeps the two identical), classifies captured scripts (`app` vs `third_party`), and records `motion` clues and screenshot scroll offsets; `src/snapshot-look.ts` and `frame/snapshot-action.ts` power page snapshots (`scroll`, `screens`, `compare_capture`, `hovers`, `clicks`, `wait_ms`, `after_ms`, plus carry-over checks against `_agent/capture/capture.json`); a hosted site's core answers `unsupported`. |
 | `packages/live-store` | Real-time JSON document sync store shared by `whiteboard`, `data`, and `motion`. |
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
 | `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
@@ -134,7 +134,7 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   --json` (`open -g`, at most 15 s; its failure is tolerated and the install then says `app_not_running`); approval by
   fingerprint) install from
   npm or the repository, pinned to the carried version (`AgentDriver.installs` is the source that counts as theirs). These
-  also offer `guide` after their actions (`byHand`). `copy` apps (Cursor, Antigravity, MiniMax Code) get the plugin folder copied into
+  also offer `guide` after their actions (`byHand`). `copy` apps (Cursor, Antigravity, MiniMax Code, Gemini) get the plugin folder copied into
   their own plugin folder with `.open-artifacts-install.json`. MiniMax Code (`drivers/minimax.ts`, found by
   `MiniMax Code.app` or its data folder) loads every folder of `<data>/plugins/`, dot folders too, and one plugin of a
   name, so its driver passes `aside` (`CopyTarget.aside`): the new folder is built, and the old one set aside, in
@@ -143,7 +143,15 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   in Electron's `userData`) followed by `/.minimax`, else `~/.minimax`. Its notes: `minimax-name-taken` for another
   folder there whose first manifest MiniMax Code reads (`plugin.json`, `.minimax-plugin/plugin.json`,
   `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`) names `open-artifacts`, and `minimax-link-skipped` when
-  ours is a link, which MiniMax Code never loads; its next step `minimax-new-session`. ZCode is the `guide` app, given steps only (it has no
+  ours is a link, which MiniMax Code never loads; its next step `minimax-new-session`. The Gemini app
+  (`drivers/gemini.ts`, found by `Gemini.app` or, on macOS only, its `Application Support/com.google.GeminiMacOS`
+  folder) is a `copy` app with `byHand` whose plugin folder is the engine's own, `<home>/gemini/open-artifacts/`: Gemini
+  has no plugins, only MCP servers a person adds by hand, one command line each, so it is given `/bin/sh <that
+  folder>/mcp.sh` (`guide`), which finds Node.js 22.18+ or Open Artifacts Desktop's executable (`ELECTRON_RUN_AS_NODE`)
+  and runs the light launcher. Detection also reads Gemini's Core Data store
+  (`Data/custom-local-mcp-servers.store`, table `ZPERSISTENTCUSTOMLOCALMCPSERVER`) read-only with `node:sqlite`, never
+  writing it: `gemini-not-added`, `gemini-other-command` or `gemini-runs` (another line, with ours), `gemini-npx`,
+  `gemini-no-harness`, `gemini-file-access`; next steps `gemini-restart` and `gemini-remove-connector`. ZCode is the `guide` app, given steps only (it has no
   command line for plugins), detected and never reported. Doubao Work (`drivers/doubao.ts`, macOS only,
   `detection-other-system` elsewhere) is a `cli` app whose command line is not the app's own: `AgentDriver.tool` (`dbx`,
   Doubao's developer command line) is looked for only once the app is found, as `dbx` (`OPEN_ARTIFACTS_DBX_BIN`; one
@@ -493,6 +501,22 @@ when its controller is released, another replaces it or the page reloads.
     `read {type_url, path: "reference/<file>"}` one of the reference files those instructions name, on the daemon
     and on the hosted MCP alike; only the type's `reference/` folder is read that way (see
     [artifact-types.md](artifact-types.md), "What goes in `SKILL.md`").
+    `quickstart` with an intent scores the enabled types only to gather candidates: `types` is the best
+    `QUICKSTART_CANDIDATES` (8) and `types_total` counts them all (`list scope: "types"` has every one); without an
+    intent it lists them all. An intent that is a built-in type's id or one of its `intents`, word for word (alone or
+    with stop words), ranks that type first (`namesBuiltin`); when the pick is a template, `next` asks the agent to
+    say which one it used (`chosenTemplateNote`; `packages/daemon/src/template-discovery.ts`).
+  - **The always-on prompt** (MCP `instructions`, `/api/open-artifacts.tools`' `instructions`): `agentPrompt` in
+    `packages/protocol/src/prompt.ts`, given the workspace's enabled, runnable types by `Tools.instructions`
+    (`promptTypes`). `<installed_types>` lists the types with a page of their own; built-in ones always in full, the
+    others cut to id and title past `MAX_FULL_TYPES` (12). `<installed_templates>` starts with the rules for using
+    them, as plain sentences (a matching request goes to the template; unless the person named it, say which one was
+    chosen; a bare built-in name gets the built-in type), then the sentence that the list's lines are their authors',
+    right above the list, whose lines alone start with `- `, and after it the count of those not listed. The list is ordered by the newest artifact made with each (`lastUsedByType`, from the records, as the home
+    page's `lastUsed`), `MAX_FULL_TEMPLATES` (8) full lines (`templateLine`; an installed one's author text cut to
+    `MAX_INSTALLED_TEMPLATE_TEXT`, 160), then id and title up to `MAX_LISTED_TEMPLATES` (24), the rest counted.
+    `AGENT_PROMPT_VERSION` changes with the text. The install preview carries the template's line as
+    `promptLine`, and an update that changes it `changes.promptLine` (`previewPromptLine`).
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
   - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
   - Only MCP clients declaring the `io.modelcontextprotocol/ui` extension get `ShowArtifact`.
@@ -522,7 +546,7 @@ when its controller is released, another replaces it or the page reloads.
     dashboard scripts. The browser link opens the full editor for comments and changes, or the library when `url`
     is absent.
   - The default `ShowArtifact` view (`packages/daemon/src/mcp-app.ts`) embeds the live page. Its `_meta["com.google.antigravity/ui"].entrypoints` registers `aux_pane` and `global` (left sidebar) entrypoints titled **Open Artifacts**; calling `ShowArtifact` with `{}` (no `url`) returns the daemon's library page (`http://127.0.0.1:<port>/_open-artifacts/home/library/`, `LIBRARY_PATH`, the same page `/` serves), which the view frames full-bleed. That page (`packages/shell/src/home/library/`) is `@openartifactsai/library-page` over the daemon's same-origin Library API (including `runtime.changelog`, backed by `packages/daemon/src/changelog.ts` and `vendor/CHANGELOG.md`, for the version badge beside the title and the changelog), speaking the home page's host protocol: it says `home_hello`, the view answers `host_hello` (`caps.artifacts`, its theme) to the frame's origin, and a card or a type tile (which makes an untitled artifact through `artifacts.create`, blank when the type's editor starts blank) sends `open_artifact`; the view takes it only from the library's origin and a valid id and frames that artifact's Shell with no bar of its own. It answers the Shell's `shell_hello` with `host_hello` (`caps.home`, `caps.browser`, its theme; sent again when the host's theme changes) and hides its bar at once, so the Shell's bar starts with a home button, whose `close` (from the Shell's origin) takes the view back to the library, and the Shell's title menu has Open in browser: the view takes `open_browser` only for an `/a/<id>` address on the sender's origin, opens it with `ui/open-link`, and when the host refuses or does not answer, its notice shows that address to copy. The Shell going to another artifact within the frame while the view has a library is answered the same way. When the Shell does not say `shell_ready` within 4 s (`HELLO_MS`: it took no host, as when another app's adapter declared its host origins) or the page did not show, the view's bar comes back, with its **Library** button. The page can also go elsewhere by itself (the Shell's Switch artifact or All artifacts, and its close button when it has no host, set `location.href`), so the view follows what its frame says without loading it again: a `shell_hello` from the daemon's origin for another artifact (`art_…` id) puts that artifact in the bar, Open in browser and Send comments, and a `home_hello` while an artifact shows takes the view back to its library (for a card in the conversation, which had none, the home page it reached becomes its library). A card in the conversation (`ShowArtifact {url}`) does not answer the Shell and keeps its bar (title, Full screen, Open in browser, Send comments). The view keeps the address its frame is at, not the iframe's `src`, so reopening an artifact after such a move loads it. Its view frames the Shell or library page from the daemon's loopback origin (`_meta.ui.csp.frameDomains`) and declares `_meta["openai/ui"].permissions.loopbackNetwork` (`localNetwork` for a private-network origin), so a host that keeps apps on a public origin may let the frame past Chromium's Local Network Access. If the host's CSP refuses the frame (`securitypolicyviolation`), the view immediately offers Open in browser and the address to copy. It takes the Shell's `shell_hello` (or the library's `home_hello`) as the sign the page showed; when none comes in time, the notice adds Retry. When `ui/open-link` fails or gets no answer, the notice points to the address.
-- **CLI parity**: `skills/open-artifacts/scripts/open-artifacts.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifacts --version` / `-v` prints the runtime's version. The caller's workspace is `--workspace`, else the current folder unless that is inside a plugin's or a skill's own folder (`OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT` and the app-specific `*_PLUGIN_ROOT` variables listed by `ownWorkspace` in `src/bin/open-artifacts.ts`): then there is none, and what is made goes to the home location. The MCP bridge and the hooks go by the same rule. With `--no-workspace` or `OPEN_ARTIFACTS_NO_WORKSPACE=1` the bridge omits `X-Open-Artifacts-Workspace`. MiniMax Code uses this when all sessions share one process in the home folder.
+- **CLI parity**: `skills/open-artifacts/scripts/open-artifacts.mjs` invokes the exact same daemon tool handlers over local HTTP (`artifact`, `data`, `comments`, `open`, `wait`, `mcp`, `hook`). `open-artifacts --version` / `-v` prints the runtime's version. The caller's workspace is `--workspace`, else the current folder unless that is inside a plugin's or a skill's own folder (`OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT` and the app-specific `*_PLUGIN_ROOT` variables listed by `ownWorkspace` in `src/bin/open-artifacts.ts`), or a folder nobody works in (`isNoProjectFolder` in `src/paths.ts`: a drive's root, the temporary folder, Windows' own folder, where desktop chat apps such as the Gemini app start MCP servers): then there is none, and what is made goes to the home location. The MCP bridge and the hooks go by the same rule. A bridge with neither a workspace nor a session, for a profile that is `L1` with no `sessionEnv` and no `hookDialect` (`gemini`, `chatgpt`, an unnamed harness), sends the session `app`, so all of that app's chats are one session (`appSession`). With `--no-workspace` or `OPEN_ARTIFACTS_NO_WORKSPACE=1` the bridge omits `X-Open-Artifacts-Workspace`. MiniMax Code uses this when all sessions share one process in the home folder.
 - **MCP callers** (`mcp.ts`). Each message can supply `_meta.sessionId`, `threadId` or `conversationId` and
   `workspace`. A conversation's registered folder takes precedence over the bridge's working directory, except when
   the daemon confines it to the workspace supplied by the bridge. A conflicting workspace then prevents creation. Without an ID, `bridgeSession` handles both MCP
@@ -613,7 +637,9 @@ when its controller is released, another replaces it or the page reloads.
   `move`, and the frame core keeps what `readCommentPlace` accepts as `location.target` and `location.space` (no
   `at.file` outside page mode; a move without a place drops the old one). Every field is optional both ways: an older
   page sends none and its comments are stored as before, an older inner shell ignores it. Pages offer no mark tools
-  (no `comments.annotate` in the chrome report).
+  (no `comments.annotate` in the chrome report), though comment and reply composers accept a clipboard-pasted reference
+  image (stored through the same `_comments/<message id>/marked.png` + `thumb.webp` annotation picture pipeline with
+  `marks: []`).
 - **Agent apps as model sources** (`packages/daemon/src/models/harness-sources.ts`): `HarnessSources` lists each app
   once (`harness:<name>`), by the best way it has now: `adapter` (a hub connection that declared `caps.sample`; its
   rounds go through `HarnessHub.sampleRound`, `sample.create` with `SAMPLE_ROUND_TIMEOUT_MS`, `sample.cancel` on
@@ -715,7 +741,8 @@ when its controller is released, another replaces it or the page reloads.
   library page on the site's API (below), or a site type's page. The
   page's settings view (`packages/library-page/src/settings/`) calls only the Library API routes in `SETTINGS_ROUTES`
   (`packages/library-page/src/library/settings-routes.ts`: `models.*`, `grants.*`, `usage.summary`, `runtime.status`,
-  `runtime.check`, `runtime.update`, `runtime.policy`, `runtime.restart`, `types` and `types.*`, each with its method),
+  `runtime.check`, `runtime.update`, `runtime.policy`, `runtime.restart`, `types` and `types.*`, and Templates'
+  `marketplaces` and `marketplaces.*`, each with its method),
   through the host's `PageEnv.settings` (`SettingsApi.call(route, { query?, body? })`): the daemon's page fetches them
   same-origin (`daemonSettings` in `packages/shell/src/home/library/page.ts`, triggering one initial `runtime.check` on
   first entry plus the 24-hour check cadence, and offering Check for updates, update mode `auto`/`prompt`/`bundled`, and
@@ -757,8 +784,9 @@ when its controller is released, another replaces it or the page reloads.
   rule-derived fields (`shared`, `sharedBy`, `home` through `folderHomeOf`), and `FolderShares.extendView` (wired as
   `FolderStore.extend`) the share state (`shares` with `behind`, `behindBy`, `unsent`, `suggested`, `can` `share`). A
   share covers the folder's tree minus `excluded` (`folderShareContent`). To a share service (`snapshot.folders`) it
-  uploads each artifact not there as a share with `visibility: 'folder'` (through `WebShareHub`, so the artifact's
-  `share` is that share) and sends the tree with `WebShareClient.createFolder | patchFolder | putFolderItems |
+  uploads each artifact not there as a share with `visibility: 'folder'` (shared through the folder, with its own page
+  like any live share; through `WebShareHub`, so the artifact's `share` is that share), asks `WebShareHub.previewSoon`
+  for those it uses as they are (a missing preview goes to their live revision), and sends the tree with `WebShareClient.createFolder | patchFolder | putFolderItems |
   deleteFolder`, forgetting the shares the service answers `revoked`; to a live site (`hello.features.folders`, the
   `share` scope) it publishes the artifacts not live there (`LinkHub.publish`) and sends `LinkFolderPut` through
   `LinkHub.foldersClient` (`putFolder`, `stopFolder`, `folderShareView`, `changeFolderShare`). Each send records
@@ -766,12 +794,14 @@ when its controller is released, another replaces it or the page reloads.
   go through the same origin check as `shares.*` and refuse writes to `X-Open-Artifacts-Agent`, each an `audit:` line;
   progress is `folders/progress` on the Library event stream. `folders.move` previews (`movePreview`, a sha256
   `digest`) a person's move that joins or leaves a share (`folderMoveShares`), answering 409 `move_preview_required`
-  with the preview; confirmed, `moved` pushes the lost shares at once and, with `publish`, the gained ones. A person's
+  with the preview; confirmed, `moved` pushes the lost shares at once and, with `publish` (the library page's Move and
+  share and the command line always send it), the gained ones. A person's
   change to a folder with `auto` on schedules a send after `OPEN_ARTIFACTS_SHARE_AUTO_MS` (30 s); an agent's is never
   sent. The store's removal pushes every share holding the artifact (`trashed`), `artifacts.restore` pushes it back
   (`restored`); `Tools.created` lets a `follow: 'auto'` folder file a new artifact. `Shares` asks it for
-  `ShareTarget.folders` and the address inside a folder (`memberOf`, `foldersOf`), and an artifact's stop leaves it out
-  of the folders (`excludeEverywhere`, `WebShareHub.shareEnded`). A share found taken down is left out of the snapshot
+  `ShareTarget.folders` (`foldersOf`); a snapshot's link is its own (`Shares.snapshotLink`) whatever its `visibility`,
+  and an artifact's stop leaves it out of the folders (`excludeEverywhere`, `WebShareHub.shareEnded`): there is no
+  keeping it in them (`shares.stop` refuses `keepInFolders`, `shares.settings` refuses `visibility`). A share found taken down is left out of the snapshot
   folders at its endpoint (`leaveOut` answers them, kept on the ending); taken back, `shareBack` puts it in again and
   pushes those folders, and each snapshot send first asks about what it left out so (`recheckLeftOut`), so a send never
   drops, and the service never revokes, a share restored meanwhile. `Artifact list` rows carry `library_folder`
@@ -874,7 +904,9 @@ when its controller is released, another replaces it or the page reloads.
   (`withBrief` in `packages/shell/src/shell/model.ts`), as `artifacts.create`'s `prompt` does. The type server's `open` writes its type's starting files when the marker is missing
   (`TYPES[type].scaffold` in `packages/type-server/src/server.ts`): `startBlank` opens the page (`openPage`) for that
   and refuses with `unsupported` when the artifact is still empty after it. `artifacts.create { blank: true }` uses it
-  (a refused one leaves no record, and no folder that holds only its marker), and so does `artifacts.blank { id }`, the
+  (a refused one leaves no record, and no folder that holds only its marker; with a template, the artifact of its base
+  made with it starts from the template's starter, and is started by its base only when the template has none for
+  it; `blank` with `start` is refused before anything is made), and so does `artifacts.blank { id }`, the
   Shell's **Start blank** on an empty artifact (its owner stays as it was). `artifacts.open`, `artifacts.preview` and
   `Artifact open` open the page without looking at `empty`, so they write the starting files too. `BUILTIN_START`
   (`packages/protocol/src/library.ts`) is the one list of which built-ins a home page's New starts blank
@@ -1202,6 +1234,41 @@ when its controller is released, another replaces it or the page reloads.
   `types.from` takes `{artifact}` (a page artifact) or, with the token only, `{path}` (an absolute path to a page saved
   from claude.ai, `typeFromSaved`: `stripFrameRuntime`, `withInferredCapabilities` from `capabilitiesUsed`,
   `metadata.json` read as untrusted one-line text, `SKILL.md` from the `notes-for-claude` block via `pageNotes`).
+- **Templates** (types with `base`, `docs/references/artifact-types.md#templates-types-with-base`): `types new <id>
+  --base <type>[,<type>]` (`types.new` with `base`, `newTemplate`), `types from <artifact> --as-template` (`types.from`
+  with `asTemplate: true`, `templateFromArtifact`; a doc's starter is exported as Markdown through the docs type) and
+  `types from-skill <folder> --base <type>` (`types.from` with `skill`, an absolute path, token only,
+  `templateFromSkill`), all in `packages/daemon/src/template-authoring.ts`. `Artifact publish` with a template's
+  `type_url` (and `base`) makes an artifact of the base type with `template` in its record and marker
+  (`packages/daemon/src/templates.ts`). `open-artifacts unrestrict <id>` (`artifacts.unrestrict`; the CLI refuses it in
+  an agent's session, `personOnly` `artifact-unrestrict`, and the route refuses another `Origin` and
+  `X-Open-Artifacts-Agent`) clears `ArtifactRecord.restricted`, logs an `audit:` line, reopens the page and broadcasts
+  `artifacts/changed`; frame-host reads the restriction from the Type API (`TypeApiArtifact.restricted`) at each mount.
+  The Shell says so above the page (`RestrictedNotice.tsx`, with **Lift restriction…** behind a `ConfirmDialog` for the
+  local owner role) and so does the library card's More actions menu (`ArtifactTemplate.tsx` in library-page, which
+  also names the template and offers **Save as template…**: `types.from` with `asTemplate`, only for an artifact of a
+  built-in type; `types.from` and `artifacts.unrestrict` are in `SETTINGS_ROUTES`, so Desktop and DSH forward them).
+- **A type's start form** (`start-form.ts`, `components/StartDialog.tsx` and `library/start.ts` in library-page;
+  `start-request.ts` in the daemon; `start-files.ts` in protocol): a tile of a type with `inputs` or start prompts
+  (`needsStartForm`) opens the form through the store's `begin`; its words come from `startFormView` (`i18nFor`,
+  `localizedInputs`, `localizedStartPrompts`, each cut to `TEMPLATE_LIMITS`), and Start calls the host's
+  `create(type, into, start)` with a `StartRequest` (`base`, `prompt`, `values`, `files`). A `source` or `files`
+  input's value carries the files' `sources/<name>` paths, named as the daemon names them (`startFileNames`). Each host
+  sends `artifacts.create` with `start: {prompt?, values, files?: names}` (`startedCreateBody`), then each file's bytes
+  to `artifacts.source?id&name` (`startFileUploads`, `application/octet-stream`): the daemon's page itself
+  (`createStarted` in `shell/src/home/library/page.ts`), Desktop's main process (`library:create` with `start`, checked
+  by `startArg`, then `saveStartFiles`) and the DSH plugin (its `create` and `source` routes, then a new session with the
+  answer's `prompt`). A host that says no failure itself returns a promise from `create`; the page says its failure.
+  `startRequestFor` checks the start before anything is made and renders `startRequestText` (the files as `- Files:`);
+  `artifacts.create` puts it in the `unowned` inbox (`stageStartRequest`: a wake whose request id starts with
+  `START_REQUEST_PREFIX`, `start_`, its text with URLs as written) and answers `prompt: startedTakeOverPrompt` (adopt,
+  no title, so the page's copy stays the one `artifacts.ask` knows) and `files`. `artifacts.source` is the person's
+  only (`originRefusal`, the agent header), at most `START_FILE_LIMITS` (10 files, 25 MB each), and `saveStartFile`
+  writes inside the artifact's folder only. While the request waits, `bootOf` gives `startRequest` and that prompt;
+  the Shell shows the request (`StartRequest.tsx`: the empty state, and a card on top of the Ask pane, which opens by
+  itself for it, `askOpensByItself`) with Copy. `artifacts.start` puts the waiting request first in the new session's
+  text and takes it out of the inbox (the ledger: `taken`, or `drafted` with no session id); an adopt gets it through
+  `handOff` as any waiting message.
 
 - **Restarts**: `open-artifacts daemon restart` (refused in an agent's session, `personOnly` `daemon-restart`) and the
   kit's `restartDaemon` / `Harness.daemon.restart()` stop a daemon that answers its health check (`replaceDaemon`),
@@ -1223,9 +1290,22 @@ when its controller is released, another replaces it or the page reloads.
   `audit:` line.
 
 - **Type packages** (`packages/protocol/src/type-package.ts` for the rules, `packages/daemon/src/type-packages.ts`,
-  `packages/daemon/src/artifact-import.ts`): `types pack` (in the CLI process: `types check --for-share`, then
-  `zipBytes`), `types install | update | uninstall` and `import` (through the daemon's routes `types.preview`,
-  `types.install`, `types.update`, `types.uninstall`, `artifacts.import`, so each is an `audit:` line). A preview reads
+  `packages/daemon/src/artifact-import.ts`): a package is `<id>-<version>.zip` (`packageFileName`; `.oatype` before
+  0.34, still read). `types pack` (in the CLI process: `types check --for-share`, then `zipBytes`) and the home page's
+  Export (`types.pack {id, scope?, project?, as?}`: one of the person's own types, user or project scope, refused for a
+  built-in or installed one with `unsupported`; `check_failed` 422 with the check in `current` when `--for-share`
+  fails; the zip as `application/zip` with `Content-Disposition`, or as JSON `{name, sha256, bytes, files, data}` with
+  `as: "json"`, which the page's hosts pass; an `audit:` line). A local install reads a zip leniently
+  (`checkTypePackage(…, {lenient: true})`: files at its top read as if in one folder, `ZipRules.flatTop`; Finder's
+  `__MACOSX/`, dotfiles, `Thumbs.db` left out, `ZipRules.skip`, named in a warning); a site's upload stays strict. A
+  folder installs as the zip `folderPackageBytes` makes of it. `types.preview {url}` with a GitHub source
+  (`parseGithubTypeSource`: `owner/repo[/path][#ref]`, `github:…`, a repository's `github.com` page, `/tree/`, or a
+  `/blob/…/artifact-type.json`) reads that folder at its newest commit (`githubTypePackage` in `marketplaces.ts`, the
+  marketplaces' GitHub reader: dot files left out, links refused), records `github:owner/repo[/path][#ref]` as its
+  source and the commit in the preview, and `types update` reads it there again; a repository holding
+  `marketplace.json` but no `artifact-type.json` is refused with `is_marketplace` and the source to add.
+  `types install | update | uninstall` and `import` go through the daemon's routes `types.preview`,
+  `types.install`, `types.update`, `types.uninstall` (with `scope: 'user'`: a type of the user types folder moved to the trash), `artifacts.import`, so each is an `audit:` line). A preview reads
   and checks the whole package (`checkZip`, `packageEntryProblems`, `manifestPackageProblems`, the declaration with
   `readStaticDeclaration`) and stages the bytes by sha256 in `<home>/types-staging`; install takes `{sha256}` and
   unpacks exactly those bytes into a dot folder of `<home>/types/` (`OPEN_ARTIFACTS_INSTALLED_TYPES`), checks the
@@ -1249,10 +1329,98 @@ when its controller is released, another replaces it or the page reloads.
   `LINK_GUARD`, a host without links passes `PLAIN_GUARD`). Artifacts record `typeUid` (and `typeSource`) in the record and `.artifact.json`;
   `typeMismatch` refuses open and writes, and `readArtifactArchive` finds an import's type by that uid. A static type's
   `artifact.archive` is zipped by the daemon (`archiveEntries`); frame-host answers `/__open-artifacts/archive` itself.
+  Every preview carries `digest` (sha256 of `digestListing` of its files, `type-changes.ts`), recorded in `types.json`,
+  and, when the id is installed already, `changes` (`typeChanges` against the installed folder: capabilities and
+  `openArtifacts.network` added/removed, SKILL.md's changed lines by an LCS diff, at most 300, `base` when it moved),
+  which `previewText` shows.
+
+- **Marketplaces** (`packages/protocol/src/marketplace.ts` for the shapes, `packages/daemon/src/marketplaces.ts`,
+  `marketplace-build.ts`, `cli-marketplace.ts`): `settings.marketplaces` (the official `open-artifacts` by default: `OFFICIAL_MARKETPLACE`, the repository
+  openartifactsai/open-artifacts-templates)
+  and `allowedMarketplaces` (`marketplaceAllowed`: exact `marketplaceSourceText`, or a GitHub one without `#ref`). A
+  `Place` reads a source: `githubPlace` (`GET {api}/repos/<o>/<r>/commits/<ref>` with `Accept:
+  application/vnd.github.sha`, files from `{raw}/<o>/<r>/<commit>/<path>`, `git/trees/<commit>?recursive=1` only when
+  there is no lock; `OPEN_ARTIFACTS_GITHUB_API` / `_RAW`), `urlPlace` (no listing) and `directoryPlace` (realpath
+  inside, no links). `fetchLimited` is https (or loopback http), `credentials: 'omit'`, manual same-scheme redirects,
+  `MARKETPLACE_LIMITS` sizes and `MARKETPLACE_FETCH_MS`. `fetchMarketplace` reads `marketplace.json` (else
+  `.open-artifacts/marketplace.json`) and the lock beside it; entries come from the lock, else each manifest is read;
+  text is `plain()`. What was read goes to `<home>/marketplaces/<name>/read.json` (+ `state.json`, `images/`); the
+  routes `marketplaces`, `.entries`, `.search`, `.image` read it (`originRefusal`; agents may), `.add`, `.remove`,
+  `.update` are refused with `X-Open-Artifacts-Agent` (`PersonAct` `marketplace-*` in the CLI) and log `audit:`
+  lines. `marketplaces.add {source, as?, preview: true}` (`Marketplaces.preview`) runs the add's checks (`toAdd`:
+  the source's form, `allowedMarketplaces`), `fetchMarketplace` and `entriesOf`, and answers `MarketplaceAddPreview`
+  (`name`; `marketplace`, a `MarketplaceView` of this read; `entries` as `GalleryEntry` with `preview: []`, `icon:
+  null`; `added`, the name a source of the same `marketplaceSourceText` has; `nameTaken {by, suggestion}`, from
+  `nameHolder` (another source's name, or the official name for any other source) and `freeName` (the protocol's
+  `freeMarketplaceName`, which the page uses too: `<name>-<owner>` for GitHub, else `<name>-2`…); `notes`) without writing settings, `read.json`, `state.json` or pictures, and without an
+  `audit:` line; it is refused with `X-Open-Artifacts-Agent` like an add. A `not_found` from reading a source carries
+  `reason` (`MarketplaceErrorReason`, set by `missing()`): `no_index` (no `marketplace.json` at the folder, repository
+  path or address; GitHub's 409 for an empty repository) or `no_source` (GitHub's 404 for the repository, 422 for its
+  ref; a folder that is not there). `marketplacesCall` adds it to the error body (`marketplaceReason`); the page's
+  `RouteError.reason` keeps it (`libraryCall`, DSH's `DaemonError` and settings route; Desktop's bridge must pass it
+  on too) and `gallery/logic.ts`'s `addFailureOf` turns code and reason into the add dialog's case. The other cases
+  are the codes: `unreachable`, `timeout`, `invalid`, `not_granted`, `invalid_argument`. `GalleryEntry.files`
+  (`entryFiles`) is `{count, bytes}` from the lock's `files`, else from `CachedEntry.listed`, what a read without a
+  lock saw (plain files of GitHub's `git/trees`, of `directoryPlace`, or of a package entry), else null (a lock entry
+  without `files`, `urlPlace`, a `read.json` from before `listed`). `GalleryEntry.standing` is `siteTypeStanding`
+  with the digest in place of the sha256. `types.preview {entry:
+  "<slug>@<market>"}` goes through `Marketplaces.entryPackage` (`packEntry`: the lock's files, each size + sha256
+  checked, then the digest, zipped under the slug with fixed modes and dates; a `package` entry fetched and its sha256
+  checked; any mismatch is a `checksum_mismatch`), `readTypePackage`, a uid check, then `stagePackage(..., {
+  marketplace })`, so `types.install` records `marketplace {name, slug, at}` and `source` `<market>:<slug>@<at>`; the
+  preview's `marketplace.verified` is true when those checks had something to check (a lock's digest or files, a
+  package's sha256) and false for a folder read without a lock. `types.update` of such a type re-reads that
+  marketplace first. `marketplaces.image` serves only an entry's declared previews and icon (type by extension and
+  magic bytes, sha256 against the lock, `nosniff`, a sandbox CSP; `as=json` a data URL). quickstart's `available`
+  (`ToolsOptions.available`) scores cached entries with quickstart's own `score`, never the network. `marketplace
+  build` runs in the CLI process (`checkType --for-share` per folder entry, deterministic JSON, `--check` exits 1).
+  The library page's Templates view (`packages/library-page/src/gallery/`, the `gallery` prop of `ArtifactsPage`: the
+  daemon's page, Desktop and DSH, not a site's home page) reads `marketplaces`, then `marketplaces.entries` once per
+  marketplace on its own (a failure marks that marketplace's chip and stays where its cards would be, with Retry; one
+  still reading after 8 s says it is slow, until the daemon's own time limit answers), and
+  `types.sites` for the connected sites' chips (`sourceChips`: each source's count for the search, every category);
+  `gallery/logic.ts` caps and flattens every publisher string (no HTML)
+  and picks the page language's words with `i18nFor`. `galleryEntryOf` keeps an entry's `inputs` and `templates` as
+  the protocol reads a manifest's (`inputsOf`, `startPromptsOf`, `TEMPLATE_LIMITS`), their `i18n` words
+  (`templateI18nOf`) and `files` (`filesOf`: a count of at least one, never 0); a `GalleryCard` carries `inputs`,
+  `templates` and `files` (a local type's own inputs, none for a site's type); `entryTile` makes an entry the tile
+  `startFormView` reads, for the form before an install. `addPreviewOf` reads the add preview (its entries only of
+  the name it gives, without pictures); `gallery/AddMarketplace.tsx` (parts in `gallery/add-market.ts`) shows it, or
+  the failure, for the address read, checks the name as it is typed (`nameProblemOf`) and then adds `{source, as}`
+  (a `conflict` shown as a taken name); the official marketplace's row has no Remove. Details
+  (`gallery/GalleryDetail.tsx`) read `types.preview {entry|url}` when they open (under the installed id for an update,
+  so the preview carries `changes`), for the SKILL.md, the prompt line and the package's own capabilities and sites.
+  Their buttons sit beside the card's name (sticky as the details scroll; on a narrow page in the panel's footer):
+  Use this template (the card's Use, below), Install, Update and Uninstall. Install and Update install at a click the
+  package the details were read from, staged by that `types.preview` (`types.install {sha256}`, under `as` for a
+  clash; an update of a type installed from the same source, `types.update {id, sha256}`), and Uninstall calls
+  `types.uninstall {id}` at a click (`removalOf`: an installed type, or a marketplace card that is `published-here` of
+  the `user` scope, whose Uninstall calls `types.uninstall {id, scope: 'user'}` and `removeOwnType`: the folder of the
+  person's own types folder goes to `<home>/trash/types/`, a link is only unlinked, and nothing outside that root is
+  touched; one no source lists, and that one, are asked about first).
+  The details of an update show what it changes from the installed copy (`Changes` of `settings/TypeDialogs.tsx`).
+  The button says it is at work, and a failure is written under the name with Retry, which reads the package again.
+  Pictures come from
+  `marketplaces.image`: an `<img>` address when the host gives `SettingsApi.imageUrl` (the daemon's same-origin page),
+  else its `as=json` data URL. The store's `gallery` (`openGallery`/`closeGallery`) is the view's state; the daemon's
+  page keeps it in `#templates[/<card>]` (`#gallery` read as an old form), and Desktop's
+  `open-artifacts://install?entry=<slug>@<market>` opens a card's details, where Install waits for the person's click
+  (`galleryInstall` records that a link asked). The
+  new tiles add installed templates by the last `PageArtifact.template` use (`tileRow`), then Browse templates…
+  (left out while the home page's row of official templates shows: `gallery/HomeTemplates.tsx` reads the official
+  marketplace's `marketplaces.entries` and hides itself when it is missing, failed or empty). A card's Use
+  (`startTemplate`, `templateFlow`) starts an installed one (`begin`), installs an official one and starts it in one
+  dialog (`types.preview {entry}`, `types.install {sha256}`, then `startInstalled`), or shows a third party's
+  confirmation read from `types.preview` first (`gallery/TemplateUse.tsx`, whose Install only and Install and use act
+  at that click). The details' Use this template does the same, except for a third party's: there what it brings is on
+  screen already, so it installs at the click, as Install does, then `startInstalled`. `startInstalled` carries what
+  was filled in before the install to the installed type's form (`carryStartForm`) and makes the artifact at once
+  only when both forms ask the same (`sameStartForm`, which compares the base each start prompt picks too).
 
 - **Page artifacts**: `Artifact publish` takes `capabilities` for a `page` artifact only (omitted keeps, `{}` clears,
   an object is the whole set), kept in the record (`ArtifactRecord.capabilities`) and `.artifact.json`; frame-host in
-  page mode grants exactly those (plus `artifact` and `permissions`). The frame runtime defines `window.claude` as a
+  page mode grants exactly those (plus `artifact` and `permissions`), and serves the page's own `index.html` and
+  `artifact-type/` (a page flattened from a type carries that type's there). The frame runtime defines `window.claude` as a
   read-only alias of `window.openArtifacts` unless the page already has one. `LinkHub` publishes a page only to a site
   whose `hello` says `features.pages` (`PAGE_NO_SITE` otherwise; custom static and page-style types stay
   `CUSTOM_NO_SITE`; a custom frame type, `isSiteKindType`, goes to a site whose catalog has it: see Site types). The declaration does not travel with files (`.artifact.json` is not `linkSynced`): after a
@@ -1418,9 +1586,10 @@ when its controller is released, another replaces it or the page reloads.
   `published-here` (a non-installed local with that uid), `installed` (an install with that uid and the listed
   sha256), `update` (an install with that uid, other bytes), `clash` (a different uid holds the id), else `new`. Agents
   may read it as they may `types.preview` (`typesRefusal`: origin and cross-site checks); the answer always carries
-  `THIRD_PARTY_NOTICE`. The library page's Settings → Types (`packages/library-page/src/settings/SiteTypes.tsx`, its
-  logic in `settings/logic/connected-site-types.ts`) reads it when the section mounts and installs through its install
-  dialog (`settings/TypeDialogs.tsx`: `types.preview {url}`, then `types.install`).
+  `THIRD_PARTY_NOTICE`. The library page's Templates (`packages/library-page/src/gallery/`, a chip per site) reads it
+  when the view opens and installs through the same confirmation (`settings/TypeDialogs.tsx`: `types.preview {url}`,
+  then `types.install`); Settings → Types links there (`SiteTypes.tsx`, its logic in
+  `settings/logic/connected-site-types.ts`, lists them only where the host has no Templates).
   The Cloudflare host keeps the catalog too (`packages/host-cloudflare/src/site-types.ts`): `SiteTypeServices` over D1
   (`type_packages`, `type_package_chunks`: 768 KiB chunks, 16 MiB a package, a version served only once `complete`),
   made on first use; an artifact's object copies its type's served files into its own SQLite (`catalogFrameTypes`,
@@ -1578,8 +1747,9 @@ them (`Artifact import` only reads a share, below), and a request with `X-Open-A
 | Module (`packages/daemon/src/`) | Responsibility |
 | --- | --- |
 | `web-share-client.ts` | The service's HTTP API (`/api/v1`): meta, device approval, `/me`, shares, contents, uploads, commit. Never follows a redirect; turns `{error}` bodies into `OpenArtifactsError` with the extras in `current`. |
-| `web-share-files.ts` | What of a folder is shared (the export's files minus history, comments, `_agent/` and dot files; uploads at `_blob/<id>`), the names left out, sha256s cached by size and mtime, the listing digest. |
-| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
+| `web-share-files.ts` | What of a folder is shared (the export's files minus history, comments, `_agent/` and dot files; uploads at `_blob/<id>`), the names left out, sha256s cached by size and mtime (once that mtime is settled: `keptHashHolds`), the listing digest. |
+| `web-share-flatten.ts` | What a revision carries beyond the folder's own files. `snapshotPlan`: an artifact of a type whose page frame-host runs as it is (`isSiteKindType`, the type it was made with) sent to a service whose `meta.types` have `page` but not that type goes as a `page` (`flattensFor`); `snapshotListing` then adds the type's `index.html` and `artifact-type/` (no dot file, no link; sha256s cached apart, by type folder) over the artifact's own files at those paths. `_artifact.json` (`WEB_SHARE_ORIGIN_PATH`, an in-memory `SharedFile.data`) is the marker without its id, sent only when there is something to say: `flattenedFrom` with the declared capabilities, and the record's `template` unless the share leaves it out. A copy reads it (`copyPlan`, `copyTypeFinder`): that type's artifact again where a type of that uid is here, else a page with the safe capabilities and notes; `keptOrigin` puts `flattenedFrom` and `template` back after the folder is added. |
+| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix); a live revision's missing preview (`ArtifactWebShare.preview`, the service's `content.preview`): `previewSoon(id)` (1.5 s later, coalesced, one at a time; called after the library's `artifacts.thumbnail` and `artifacts.thumbnail.pick`, a folder send for the shares it reuses, and a `refresh` that reads `content.preview: false`) runs `sendPreview`, which PUTs the current picture to the live content only while the share is not behind, once per revision per run, asking the service first for a share kept without `preview`; a refusal (an older service's `conflict`) is logged once. A share goes on the way it started (`ArtifactWebShare.flattened`: as a page, through `typeOf`, `type_missing` once the type is gone); `facts` says so (`flattened`) and names the `template`, which `settings` turns off and on from the next update (`ArtifactWebShare.template: false`). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
 
 The record keeps `share` (`ArtifactWebShare`, with the listing digest of the last revision sent, so a restart tells
 what changed while the daemon was off); `ArtifactView.webShare` shows it (the Share button and the library page mark
@@ -1587,7 +1757,7 @@ it). `ShellBoot.webShare` says the daemon offers sharing. With sharing off (`sha
 list, status and the account still answer; share, update, facts, sign-in and settings are refused. Deleting a shared
 artifact keeps its share (the record goes to the trash and can come back): the delete answer carries
 `webShare {url, manage}` (the agent's, `web_share`). Tests use the fake service in `e2e/lib/fake-share-server.mjs` on
-`127.0.0.1` (`packages/daemon/test/web-share*.test.ts`, `e2e/shell-web-share.test.mjs`).
+`127.0.0.1` (`packages/daemon/test/web-share*.test.ts`, `e2e/shell-web-share.test.mjs`, `e2e/share-flatten.test.mjs`).
 
 ### Sites and an artifact's shares on them
 
@@ -1682,8 +1852,13 @@ folder, a new id; `type_missing` when no type of this computer opens it), then a
 <copy link> (a copy of <share page>)` line. Two ways in: `Artifact {action: "import", source}` (`tools.ts`
 `importShared`; the session owns the copy and it opens in the session's app) and `artifacts.import` with JSON
 `{url, folder?}` (`open-artifacts import <copy link>`). Limits (`SHARE_COPY_LIMITS`, within the import's): 65,534 files,
-256 MiB a file, 1,472 MiB in all. Tests: `packages/daemon/test/share-copy.test.ts` (a copy-link service of its own on `127.0.0.1`) and
-`e2e/share-copy.test.mjs` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`).
+256 MiB a file, 1,472 MiB in all. A revision's `_artifact.json` is read (at most 64 KiB, `readWebShareOrigin`) and
+never written: `copyPlan` (`web-share-flatten.ts`) makes a page flattened from a type that type's artifact again where
+`copyTypeFinder` finds a type of its uid here (its page's files left out), else a page with `flattenedFrom` and the
+capabilities a copied page may have, the copy's `notes` saying which type and how to install it; a `template` goes into
+the marker. Tests: `packages/daemon/test/share-copy.test.ts` (a copy-link service of its own on `127.0.0.1`),
+`e2e/share-copy.test.mjs` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`) and
+`e2e/share-flatten.test.mjs` (a frame type's artifact shared as a page and copied back both ways).
 
 **A copy of a design canvas, a slide deck, a design system or a page shared on claude.ai**
 (`packages/daemon/src/claude-artifact.ts`). Claude's design canvases keep the files of the `design` type

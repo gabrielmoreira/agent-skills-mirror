@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patterns, 74 file(s) materialized.
+Mirror of `777genius/agent-teams-ai` — 26 default patterns, 18 followed patterns, 75 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patter
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 17 |
-| Files         | 74 |
+| Followed pats | 18 |
+| Files         | 75 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -57,6 +57,7 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 17 followed patter
 - `docs/FEATURE_ARCHITECTURE_STANDARD.md`
 - `docs/team-management/team-provisioning-target-architecture.md`
 - `docs/team-management/debugging-agent-teams.md`
+- `tools/agent-debug/README.md`
 - `docs/GIT_DELIVERY_POLICY.md`
 - `docs/development/ui-form-conventions.md`
 - `docs/research/desktop-comparison-2026-11-06.md`
@@ -149,6 +150,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 72 | → | [`README.md`](README.md) |
 | 73 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
 | 74 | → | [`src/features/README.md`](src/features/README.md) |
+| 75 | → | [`tools/agent-debug/README.md`](tools/agent-debug/README.md) |
 
 ---
 

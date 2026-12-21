@@ -4,6 +4,10 @@
 
 Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套清晰的本地文件格式、一个专属交互式网页编辑器、锚定评论、版本历史、导出能力，以及一份独立的 skill（`artifact-types/<type>/SKILL.md`），让任何 AI Agent 都能按规范创建和修改它。唯一的例外是 `page`：Agent 整张写好的自由 HTML 页面，没有自己的编辑器和导出。
 
+[模板](templates.zh-CN.md)建在这些类型之上，比如一份周报、一套公司风格的演示文稿、一篇播客导读。用它做出来的作品在
+那个类型的编辑器里打开，编辑和导出一样不少；模板加上的是 Agent 要走的步骤、要守的风格，有时还有起步内容。一句话
+就能做一个，可以导出成 `.zip` 文件分享，也可以放进 GitHub 仓库。
+
 [给作品改名](library.zh-CN.md#给作品改名)会同时更新编辑器保存的标题。`page` 的 HTML 保持原样，以后修改网页的 `<title>` 可以再次改名。
 
 ## 9 种内置类型一览
@@ -75,7 +79,7 @@ Open Artifacts 内部有三种存储模式，外加自由页面，了解它们�
 
 所有类型共用 `<root>/_blobs/`（通过 `upload` 写入的内容寻址附件）、`<root>/comments.json` 和 `<root>/history/`。
 
-在页面里写的评论或回复，按 UTF-8 最多 4,096 个字节（`COMMENT_TEXT_BYTES`，和 claude.ai 的评论框一样；中文约 1,300 字）。输入和粘贴到 4,096 个字符就停；按字节算超长的评论不会发出，页面提示 “That comment is too long.”，草稿保留。文档（docs）的评论按字符计，框下有计数（4,000），超过 4,096 个字节时同样不发。Docs 的 Ask Agent 发的是一条评论，所以限长和评论一样，`@Agent ` 也算在内。
+在页面里写的评论或回复，按 UTF-8 最多 4,096 个字节（`COMMENT_TEXT_BYTES`，和 claude.ai 的评论框一样；中文约 1,300 字）。输入和粘贴到 4,096 个字符就停；按字节算超长的评论不会发出，页面提示 “That comment is too long.”，草稿保留。文档（docs）的评论按字符计，框下有计数（4,000），超过 4,096 个字节时同样不发。Docs 的 Ask Agent 发的是一条评论，所以限长和评论一样，`@Agent ` 也算在内。也可以直接在评论框或回复框里从剪贴板粘贴一张参考图片或截图（包括 `page` 作品）：图片会随讨论保存在 `_comments/` 下，并在发给 Agent 时一并附带。
 
 编辑器自己的 Ask 输入框（Slides、Design、Design System、Whiteboard、Sheets、Data）和 Shell 的 Ask 一样：去掉首尾空白后按 UTF-8 最多 8,000 个字节（中文约 2,600 字）。超长的请求不会发出，页面提示 “That’s too long to send.”，草稿保留；发送失败时草稿也保留。用户的字不会被截断，编辑器附在后面的内容（选区、当前页）也不会。白板的光标聊天是短气泡，到 500 个字符就停。
 
@@ -109,6 +113,10 @@ Open Artifacts 只凭确定的迹象判断「另一台设备」：运行它的�
 ## 跨类型协同工作流
 
 - **Design System → Design / Slides / Data / Motion**：一次建好品牌设计系统（`design-system`），之后做界面设计、演示文稿、数据看板或宣传动画时，只要告诉 Agent“用我们的 XX 设计系统”，Agent 就会自动安装它的 tokens、字体和（针对 Design 的）实时组件包，编辑器里的配色与字体选择器也会同步展示品牌规范。
+- **模板**：把一种做法变成模板，建在上面任何一个类型之上。用一句话说清每份作品要做成什么（`/open-artifacts new-template`，
+  或首页**模板库**里的**做一个自己的模板**），Agent 会写好模板、检查它，并做一个示例。分享时点**导出**（一个 `.zip` 文件），
+  或放进 GitHub 仓库；别人用**安装类型**或 `open-artifacts types install <文件 | 文件夹 | owner/repo[/路径]>` 安装。
+  详见[模板：制作、分享与安装](templates.zh-CN.md)。
 - **自己做的类型**：因为每个类型都是包含 `artifact-type.json` 的独立文件夹，你也可以自己做：`open-artifacts types new <id>`（或首页**设置 → 类型**里的 **新建类型**）生成一个拿来就能用的类型，`open-artifacts types from <page 作品 | 保存下来的页面>` 把页面（或从 claude.ai 保存下来的页面）变成类型，`open-artifacts types check` 指出哪里有问题。项目里的类型在信任项目之前是受限的（和安装的类型一样）；任何类型都可以停用。`open-artifacts types publish <id>` 把自己做的类型放到 Node 网站上，这样它的作品也能发布到那里。详见 [自己做作品类型](custom-types.zh-CN.md)。Agent 可通过 `Artifact {action: "list", scope: "types"}` 动态发现全部可用类型。
 
 ## 各类型详细指南

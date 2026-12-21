@@ -21,6 +21,7 @@ Which one applies, when nothing is set:
 | --- | --- | --- |
 | Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
 | ChatGPT on the web (`open-artifacts chatgpt`) | `workspace` | The connector tells its artifacts apart by their path. |
+| The Gemini app (`mcp --harness gemini`) | `home` | It starts its MCP server in the temporary folder, so there is no project; new artifacts go to `~/OpenArtifacts/artifacts/<slug>`. |
 | Pi, OMP, Hermes Agent, the `open-artifacts` command line, any app without a profile | `home` | Nothing stops the write. |
 | OpenCode | `home` | Its profile sets no default, and OpenCode 2's default policy lets its agent write outside the project without asking. If your own `permissions` ask for `external_directory`, add `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }` after them ([OpenCode](../plugins/opencode/README.md#where-artifacts-go)). |
 | An app that starts the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` | `workspace`, always | A confined daemon keeps every folder in the workspace; no setting or call changes that. |
@@ -36,7 +37,10 @@ the daemon uses its folder. When several sessions match and no workspace is know
 `~/OpenArtifacts/artifacts/<slug>` and comments wait until a session takes over.
 
 A command run from a plugin's or skill's own folder (given by `OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT` or
-an app's `*_PLUGIN_ROOT`) supplies no workspace of its own. If no session supplies one, artifacts go to `home`.
+an app's `*_PLUGIN_ROOT`) supplies no workspace of its own. Neither does one run in a folder nobody works in: the root
+of a drive (`/`, `C:\`), the temporary folder (`/tmp`, `/private/tmp`, the OS temp folder) or Windows' own folder,
+where desktop chat apps such as the Gemini app start their MCP servers. A project inside one still counts. If no
+session supplies one, artifacts go to `home`.
 
 Artifacts you make on the home page (no session) go to `~/OpenArtifacts/artifacts/<slug>`, as before.
 
@@ -135,6 +139,13 @@ for such an agent and it is idle, the daemon types one fixed line into its termi
 | --- | --- | --- |
 | `orca.wakeIdleAgents` | `auto` | `auto`: where the agent's Orca is a server (`orca serve`, seen from a paired desktop) or this computer has no screen. `on`: everywhere. `off`: never. |
 | `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | The line typed for agents whose Open Artifacts hooks hand them the messages. One line of printable text, at most 200 characters, not starting with `-`. |
+
+The marketplaces Templates (on the home page) and `types search` list types from ([Marketplaces](custom-types.md#marketplaces)):
+
+| Key | Default | Means |
+| --- | --- | --- |
+| `marketplaces` | the official one, `open-artifacts` | The marketplaces added, by name: `{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}` (a `source` is `github`, `url` with its `url`, or `directory` with an absolute `path`). Written by `open-artifacts marketplace add` and `remove` (and Templates' **Add marketplace** and **Remove**); written once, it holds all of them, the official one too, which `marketplace remove` can remove (Templates has no **Remove** for it). What each was read as is kept in `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`, not here. |
+| `allowedMarketplaces` | unset | When set, a list of the only sources that may be added or read, as `marketplace list` writes them (`owner/repo/path#ref`, an address, a folder); a GitHub one without `#ref` allows any branch or tag of it. For a computer someone manages: one added before that is not on the list stays listed, with an error, and is not read. `[]` allows none. |
 
 The home folder also holds `agent-plugins/`, which is not a setting: the plugin folders `open-artifacts agents install`
 assembles for the agent apps (laid out as a marketplace, the apps' own commands install from it; for Hermes and Devin,
@@ -240,10 +251,13 @@ the new path and keeps your original link.
 
 The home page (`open-artifacts open`, or the daemon's address, `http://127.0.0.1:<port>/`) is the library page, the
 same one as Open Artifacts Desktop's home tab, the Open Artifacts page in DeepSeek Harness's sidebar and Antigravity's
-Open Artifacts view. Under its title are two tabs: **Artifacts** (the library, with search, filters, the layout and New
-at the end of the row) and **Settings**. The Settings tab shows the settings in the same place, under the same title and
-tabs; the sections are listed on the left (a row of pills when the page is narrow, as in a side panel). The Artifacts
-tab, or the browser's Back, returns to the library.
+Open Artifacts view. Under its title are three tabs: **Artifacts** (the library, with search, filters, the layout and New
+at the end of the row), **Templates** (what the marketplaces and your connected sites offer, to install and start from:
+see [Templates on the home page](custom-types.md#templates-on-the-home-page)) and **Settings**. The Settings tab shows
+the settings in the same place, under the same title and tabs; the sections are listed on the left (a row of pills when
+the page is narrow, as in a side panel). The Artifacts tab, or the browser's Back, returns to the library. Below 600
+pixels the page has no tabs: the settings button in its bar opens Settings under a bar whose **‹** comes back ([In a
+side panel](library.md#in-a-side-panel)).
 
 In the browser, Settings follows the [library's language](library.md). If your browser is set to Portuguese,
 open **Configurações** and choose a section such as **Compartilhamento** (Sharing) or **Acesso e limites** (Access & limits).
@@ -254,7 +268,7 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). |
 | **Access & limits** | **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
 | **Usage** | Each artifact's model calls and tokens today, this month and in all; **Export JSON** or **Export CSV**. |
-| **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types, and the types on the sites you connected ([Your own types](custom-types.md)). |
+| **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
 | **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
 On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`
@@ -269,7 +283,7 @@ Desktop updates itself (macOS on Apple silicon), one update covers the app and t
 DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
 from there on its own.
 
-**Agent plugins** is not a section of Settings but a page of its own, opened from its row in the sidebar (under Library,
+**Agent plugins** is not a section of Settings but a page of its own, opened from its row in the sidebar (at the bottom, above Settings,
 with a dot while something there can be updated) or **Agent Plugins…** (in the app menu on macOS, the **File** menu on
 Windows). It lists the agent apps found
 on this computer with the version of the Open Artifacts plugin in each, and installs, updates or removes it with one
@@ -285,7 +299,10 @@ in Kimi Work's Personal plugins with the command line inside the app; the row's 
 Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
 **Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin
 folder into its plugins folder, or remove it, as for Cursor; the row's note says when another folder there holds Open
-Artifacts too, which MiniMax Code would not load beside it. Orca installs its plugin itself, so when it is not
+Artifacts too, which MiniMax Code would not load beside it. The Gemini app's **Install** and **Update** put a light
+plugin in the Open Artifacts home (`gemini/open-artifacts/`), whose `mcp.sh` runs the newest runtime on the computer;
+**Steps** give the `/bin/sh …/mcp.sh` line to add in Gemini once, and the row's notes say, from Gemini's own store, when
+Gemini does not run it yet, runs another command, misses `--harness gemini` or lacks full file access. Orca installs its plugin itself, so when it is not
 running, **Install**, **Update** and **Uninstall** open it in the background first. When Orca asks you
 to approve what the plugin may do, the page asks with what it may do and **Approve** goes on. Under **Skill for other agents** it
 lists every global skills folder (installed or not) and every project with a copy of the skill, each with its version

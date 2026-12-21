@@ -1,5 +1,0 @@
-interface:
-  display_name: "Review tips"
-  short_description: "Review · 22 tips: PR, code, and plan reviews, bug scoring, skill audits and backtests."
-policy:
-  allow_implicit_invocation: false

@@ -100,7 +100,16 @@ function besideLimb(p,kind,w,box) {
 
 // B1 uses paper for BOTH opaque material and negative space. Derive support
 // from other parts of this pose, never from the prop name or canvas coordinates.
-function b1Regions(parts,box,kind,w,d) {
+function b1Regions(parts,box,kind,w,d,reviewed) {
+  const candidates=[];
+  function uncertain(part){
+    const rect=[part.x0,part.y0,part.width,part.height];
+    candidates.push(rect);
+    if(reviewed && reviewed.rect.join(',')===rect.join(',') && part.match>.9 && part.fill<.73 &&
+       part.fill>.17 && part.height>part.width && !grip && besideLimb(part,kind,w,box)){
+       add(part,'arm_gap',false);
+    }else flag('B1_ARM_GAP_CHECK');
+  }
   const H=box.height,regions=[],issues=[];
   const head=parts.filter(p=>p.y0-box.top<H*.20&&p.cy<.42&&p.width/p.height>.7&&p.width/p.height<1.38&&
     p.height>H*.13&&p.fill>.48&&p.area>.018).sort((a,b)=>b.area-a.area)[0];
@@ -217,18 +226,28 @@ function b1Regions(parts,box,kind,w,d) {
       if(spans&&touches){
         if(p.fill>.18&&p.fill<.74&&narrows(p)&&besideLimb(p,kind,w,box)&&(p.match>.9||p.clear>.98)){
           add(p,'arm_gap',false);
-        }else flag('B1_ARM_GAP_CHECK');
+        }else uncertain(p);
         continue;
+      }
+    }
+    // A tall two-sided hip gap: maximum width at elbow, both ends narrow.
+    if(chest&&!grip&&p.height>p.width*1.2&&p.fill>.32&&p.fill<.62&&p.match>.94&&
+       p.clear<.03&&besideLimb(p,kind,w,box)){
+      const bands=[0,0,0,0,0];
+      for(const i of p.pixels)bands[Math.floor((Math.floor(i/w)-p.y0)*5/p.height)]++;
+      if(Math.max(bands[0],bands[4])<.51*bands[2]&&Math.min(bands[1],bands[3])>.38*bands[2]){
+        add(p,'arm_gap',false);continue;
       }
     }
     if(chest&&p.clear>.98&&p.fill<.5&&besideLimb(p,kind,w,box))add(p,'arm_gap',false);
     else if(gaps.includes(p)&&p.match>.90&&p.clear<.03&&p.fill<.5)add(p,'arm_gap',false);
     else if(chest&&p.match>.88&&p.clear<.12&&p.fill<.79&&besideLimb(p,kind,w,box))
-      flag('B1_ARM_GAP_CHECK');
+      uncertain(p);
     else if(p.clear>.12&&p.height>H*.09&&p.height>7*p.width&&p.fill>.64&&p.cy>.40)
       flag('B1_TOOL_ALPHA_CHECK');
   }
-  return {regions,issues};
+  if(reviewed&&!regions.some(({part:p,role})=>role==='arm_gap'&&[p.x0,p.y0,p.width,p.height].join(',')===reviewed.rect.join(',')))throw Error('Review did not match an eligible vertical arm gap');
+  return {regions,issues,candidates};
 }
 
 // Verify the actual cropped pixels, including regions already correct on input.
@@ -449,21 +468,28 @@ function cropBox(box,w,h){
   return {left,top,width,height};
 }
 
+function reviewedGap(bytes,review){
+  if(!review)return;
+  if(review.source_sha256!==hash(bytes)||!Array.isArray(review.rect)||review.rect.length!==4||
+    !review.rect.every(Number.isInteger)||review.kind!=='arm_gap'||!review.note?.trim())throw Error('Invalid source-bound arm-gap review');
+  return review;
+}
 async function checkB1Alpha(input,prepared){
+  const review=fs.existsSync(prepared+'.prep.json')?JSON.parse(fs.readFileSync(prepared+'.prep.json')).arm_review:null;
   const {data,info:{width:w,height:h}}=await sharp(input).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   const {kind,box,parts}=paperComponents(data,w,h,true),crop=cropBox(box,w,h);
   const ready=await sharp(prepared).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
   if(ready.info.width!==crop.width||ready.info.height!==crop.height)throw Error('B1_CROP_CHECK');
-  const {issues}=auditB1(b1Regions(parts,box,kind,w,data),ready.data,crop,w);
+  const {issues}=auditB1(b1Regions(parts,box,kind,w,data,reviewedGap(fs.readFileSync(input),review)),ready.data,crop,w);
   if(issues.length)throw Error(issues.join(', '));
 }
 
-function preparePixels(d,w,h,style,asset,cleanHoles){
+function preparePixels(d,w,h,style,asset,cleanHoles,reviewed){
   const mode=asset==='character'&&['B1','B6'].includes(style)?style:(!style&&cleanHoles?'B6':null);
   const whitePaper=mode==='B1'&&[0,w-1,(h-1)*w,w*h-1].every(i=>d[i*4+3]===255&&Math.min(d[i*4],d[i*4+1],d[i*4+2])>238);
   const whiteB6=style==='B6'&&mode==='B6'&&b6Paper(d,w,h);
   const {kind,box,parts}=paperComponents(d,w,h,mode==='B1',whiteB6);
-  const plan=mode==='B1'?b1Regions(parts,box,kind,w,d):null;
+  const plan=mode==='B1'?b1Regions(parts,box,kind,w,d,reviewed):null;
   const review=plan?prepareB1(plan,d,kind):mode?inspectB6(parts,box,kind,w,d):{holes:[],matte:[],issues:[]};
   if(style==='B1'&&asset==='prop'&&pairedMarks(d,w,h,box))review.issues.push('B1_DETACHED_MARKS_CHECK');
   if(whitePaper)unmatteB1Edges(d,kind,w,h);
@@ -497,21 +523,36 @@ async function checkB6Edges(input,prepared){
   if(mismatch)throw Error('B6_EDGE_CHECK: '+mismatch+' edge or paper pixels differ');
 }
 
-export async function cutoutOuterBackground(input,outPath,{cleanHoles=false,style,asset='character',evidence=false}={}) {
+export async function cutoutOuterBackground(input,outPath,{cleanHoles=false,style,asset='character',evidence=false,armReview}={}) {
   const {data:d,info:{width:w,height:h}}=await sharp(input).toColourspace('srgb').ensureAlpha().raw().toBuffer({resolveWithObject:true});
-  const {review,plan,crop:{left,top,width,height}}=preparePixels(d,w,h,style,asset,cleanHoles);
+  const {review,plan,crop:{left,top,width,height}}=preparePixels(d,w,h,style,asset,cleanHoles,armReview&&reviewedGap(input,armReview));
   const png=await sharp(d,{raw:{width:w,height:h,channels:4}}).extract({left,top,width,height}).png().toBuffer();
   if(plan){
     const pixels=await sharp(png).ensureAlpha().raw().toBuffer();
     const {issues,checks}=auditB1(plan,pixels,{left,top,width,height},w);
     review.issues=issues;
     review.alpha_checks=checks;
+    if(plan.candidates?.length)review.arm_candidates=plan.candidates;
+    if(armReview)review.arm_review=armReview;
+    if(issues.includes('B1_ARM_GAP_CHECK'))review.next='Review original XYWH arm_candidates. Keep opaque cards. For a confirmed vertical gap only, retry from original with --arm-review FILE.json and a new output.';
   }
   const dims={w:width,h:height,left,top,...review,visual_acceptance:'pending'};
   const file=review.issues.length?outPath+'.review.png':outPath;
   if(evidence&&fs.existsSync(file+'.prep.json'))throw Error('Preparation already exists');
   fs.mkdirSync(path.dirname(path.resolve(file)),{recursive:true});
   fs.writeFileSync(file,png,{flag:'wx'});
+  if(evidence&&review.issues.includes('B1_ARM_GAP_CHECK')&&review.arm_candidates?.length){
+    dims.arm_details=[];
+    for(const [i,rect] of review.arm_candidates.entries()){
+      const [x,y,rw,rh]=rect,pad=Math.max(10,Math.ceil(Math.max(rw,rh)*.22));
+      const left=Math.max(0,x-pad),top=Math.max(0,y-pad);
+      const region={left,top,width:Math.min(w,x+rw+pad)-left,height:Math.min(h,y+rh+pad)-top};
+      const detail=path.basename(file)+'.arm-'+(i+1)+'.png';
+      const data=await sharp(input).extract(region).resize(512,512,{fit:'inside'}).png().toBuffer();
+      fs.writeFileSync(path.join(path.dirname(file),detail),data,{flag:'wx'});
+      dims.arm_details.push({rect,detail,sha256:hash(data),reason:'Inspect the enclosed paper for a white object or a real opening before any retry.'});
+    }
+  }
   if(evidence)savePreparation(file,input,png,{...dims,style,asset,operation:'cutout'});
   return {...dims,file};
 }
@@ -521,18 +562,18 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   const get=k=>{const i=args.indexOf(k);return i>=0?args[i+1]:undefined;};
   const style=get('--b-style'),asset=get('--asset')||'character',output=get('--output');
   if(args.includes('--help')){
-    console.log('node scripts/b-cutout.mjs --b-style B1|B6 --asset character|prop --input RAW --output NEW.png');
+    console.log('node scripts/b-cutout.mjs --b-style B1|B6|B8 --asset character|prop --input RAW --output NEW.png');
     console.log('node scripts/b-cutout.mjs --check-b1-alpha --input RAW --prepared CUTOUT.png');
     console.log('node scripts/b-cutout.mjs --check-b6-edges --input RAW --prepared CUTOUT.png');
   }else if((args.includes('--check-b1-alpha')||args.includes('--check-b6-edges'))&&get('--input')&&get('--prepared')){
     const check=args.includes('--check-b6-edges')?checkB6Edges:checkB1Alpha;
     try{await check(get('--input'),get('--prepared'));}
     catch(error){console.error(error.message);process.exitCode=2;}
-  }else if(!get('--input')||!/\.png$/i.test(output)||!['B1','B6'].includes(style)||
-      !(asset==='character'||style==='B1'&&asset==='prop')||fs.existsSync(output)||fs.existsSync(output+'.review.png')){
-    throw Error('Supply B1 character/prop or B6 character, an input and a fresh PNG path. See --help.');
+  }else if(!get('--input')||!/\.png$/i.test(output)||!['B1','B6','B8'].includes(style)||
+      !(asset==='character'||['B1','B8'].includes(style)&&asset==='prop')||fs.existsSync(output)||fs.existsSync(output+'.review.png')){
+    throw Error('Supply B1/B8 character/prop or B6 character, an input and a fresh PNG path. See --help.');
   }else{
-    const r=await cutoutOuterBackground(fs.readFileSync(get('--input')),output,{style,asset,evidence:true});
+    const r=await cutoutOuterBackground(fs.readFileSync(get('--input')),output,{style,asset,evidence:true,armReview:get('--arm-review')?JSON.parse(fs.readFileSync(get('--arm-review'))):undefined});
     console.log(JSON.stringify(r));
     if(r.issues.length)process.exitCode=2;
   }

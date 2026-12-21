@@ -265,7 +265,8 @@ win:
   and swapped with a 6 slide and fade over 250 ms; offline keeps the
   name, since home's list says why. No logo, filter menu
   (grouping is in Appearance) or "Sessions" title. Compose is a FAB at the
-  bottom right of both homes (`ComposeFab`); home has no text input. One account is open at a
+  bottom right of both homes (`ComposeFab`, a plus, as the tablet foot's
+  pill is), and nowhere else: no chat or channel bar has one (Steve); home has no text input. One account is open at a
   time: a Happy account or an agent connection (`openAgentId`); each has
   its own back stack. **Connect** (the account menu's one add row, "+ Add" as iOS's, with
   nothing of Happy Cloud's beside it (Steve), and
@@ -801,9 +802,9 @@ tools/translations/  generates string resources from shared JSON catalogs
 
 ## Localization
 
-Shared UI text comes from the ten JSON catalogs in
+Shared UI text comes from the thirteen JSON catalogs in
 `packages/happy-i18n/translations`, generated into
-`res/values/strings.xml` and `res/values-{ru,pl,es,it,pt,ca,ja,b+zh+Hans,b+zh+Hant}/strings.xml`.
+`res/values/strings.xml` and `res/values-{ru,pl,es,it,pt,ca,ja,b+zh+Hans,b+zh+Hant,de,ko,fr}/strings.xml`.
 After the JSON catalogs change, regenerate and commit the output:
 
 ```
@@ -812,6 +813,62 @@ node tools/translations/generate.mjs
 
 `TranslationResourcesTest` fails until you do.
 
+**Every build checks the translations** (app/build.gradle.kts):
+
+- `generate.mjs` refuses catalogs where a language misses or adds a key, a
+  plural uses another language's rule (`plural-ru`, `plural-pl`,
+  `plural-fr`, else `plural`) or misses one of its CLDR categories, or a template's
+  placeholders differ from English's. It lists every problem and writes
+  nothing.
+- `checkTranslations` runs before `preBuild`. It fails on `Text("…")` or
+  `contentDescription = "…"` with words in the literal (string templates
+  don't count), hand-written plurals (`if (n == 1) "file" else "files"`,
+  `== 1) stringResource(…)`, `else "s"`), and `Locale.US`/`ENGLISH`/`UK` in
+  ui/. It also fails on languages that disagree between
+  `res/xml/locales_config.xml` and the values-* folders, and on strings.xml
+  generated from older catalogs. A line that must keep English (a brand,
+  code, sample input, text for a model or a machine) ends with
+  `// i18n-ignore: <reason>`.
+- `assemble<Variant>` and `bundle<Variant>` depend on `lint<Variant>`. That
+  lint checks only MissingTranslation, ExtraTranslation, MissingQuantity,
+  ImpliedQuantity, PluralsCandidate, StringFormatMatches, StringFormatInvalid,
+  StringFormatCount, SetTextI18n and HardcodedText, as errors;
+  `-Phappy.lint=all` runs every check. It is up to date when nothing changed,
+  else it takes a few minutes (4 on happy-arm under load). For a quick local
+  loop `-x lintDebug` skips it; never for a build anyone else gets. A count
+  followed by a noun is a `<plurals>`. Where a number isn't a count
+  ("between 1 and 5"), reword the string so no word follows the number;
+  for a shared catalog key, add it to `notPlurals` in generate.mjs.
+- `androidResources.localeFilters` keeps only the thirteen languages, so
+  dependencies' other translations don't ship.
+
+**The app's language** is Android's per-app language
+(`model/settings/LanguageController.kt`): System, the device's locales
+resolved to one of the thirteen (`Languages.resolve`), unless the person picks
+one in Settings > Language, which applies at once. On Android 13+ it is the
+platform's `LocaleManager` setting, the same one as App info > Language
+(fed by `locales_config.xml`). Before 13 it is kept in prefs. The activity
+reads it again on create. It belongs to the device, not the account: a
+sign-out keeps it, and an agent connection's Settings has the Language row
+too (after Appearance and Server; iOS shows it on a Happy CLI account's
+page alone). The device's own locales come from
+`LocaleManager.systemLocales` on 13+, since the platform puts the per-app
+language into `Resources.getSystem()` as well. The account's `preferredLanguage` is still written for
+other clients, but it is never read back. `LanguageController.locale` (the
+language with the device's region where the device speaks it) drives
+`LocalizedContent` and is the process's default locale. Format dates,
+numbers, currency and lists for people in it: `DateFormat.getBestDateTimePattern`,
+`ofLocalizedTime`, `NumberFormat`, `CompactDecimalFormat`, `MeasureFormat`,
+`Resources.list`/`listResource` (text/Translations.kt). Keep `Locale.ROOT`
+for machine formats and comparisons.
+
+**Wording for people is gender-neutral in every language**, for the person
+using the app and for anyone else (teammates, invitees, `%1$s`): no
+participles, past tenses, adjectives or pronouns that agree with a person's
+gender. Rephrase with a noun, an impersonal or passive form, the name
+instead of a pronoun, or (Russian) the polite plural. Never use slash or
+parenthesis forms.
+
 A string happy-app's catalogs don't have (iOS's words, Android's own) first
 reuses a catalog key whose English and meaning match exactly
 (`session_new_chat`, `common_back`, `settings_account_status`…). Otherwise it
@@ -819,8 +876,8 @@ goes in `res/values/strings_<area>.xml` (`strings_settings.xml`,
 `strings_conversation.xml`, `strings_android.xml`…) **and** in every
 language, `values-<locale>/strings_<area>.xml` under the same name, with the
 same placeholders and each plural with that language's categories (one/few/
-many/other in Russian and Polish, one/many/other in the Romance languages,
-other alone in Japanese and Chinese). `AndroidStringsTranslatedTest` fails
+many/other in Russian and Polish, one/many/other in the Romance languages and
+French, one/other in German, other alone in Japanese, Chinese and Korean). `AndroidStringsTranslatedTest` fails
 while one is missing, stale or mismatched. Brand and product names and
 literal examples (`Happy`, `Happy Cloud`, `Chief of Staff`, `deploy-api`) are
 `translatable="false"`.
@@ -840,12 +897,30 @@ alerts are a `Problem`, an agent turn's failure a `FailureReason`
 a start refusal carries `StartRefusal.text`, and spawn, worktree, bot name
 and changes errors are `Words` (`text/Words.kt`): `Words.Ours` for our
 sentence, `Words.Said` for what the server, daemon or git said, shown as it
-came. Raw agent, daemon and server messages are never translated, but our
-wrapper around them is. What stays a Kotlin literal: tool titles
-(`chat/tools`), slash-command descriptions (`autocomplete`), reducer events,
-the developer-only voice diagnostics, and brand and product names ("Claude
-Code", "OpenAI Codex", "Happy Engineering"). When happy-app moves one of these
-into its catalogs, switch to the key.
+came, and `Words.Counted` for a plural. An exception the screen shows
+carries its words as `Worded` (`RpcException`, `SendException`,
+`SignedOutException`); screens say it with `Words.of(e, fallback)` or
+`Resources.errorText(e)`. Where the app wrote an English fallback only
+because the daemon or server said nothing (`Unknown error`, `Failed to
+delete session`), leave the message null or empty so the screen's own
+localized fallback says it. Raw agent, daemon and server messages are never
+translated, but our wrapper around them is.
+
+Everything a person sees is translated (Steve), tool titles (`chat/tools`,
+`strings_tools.xml`), slash-command descriptions (`autocomplete`,
+`strings_commands.xml`), effort levels and model descriptions included.
+What stays an English Kotlin literal: brand and product names ("Claude
+Code", "OpenAI Codex", "Happy Engineering"), what echoes code
+(`grep(pattern: …)`, `Bash(cmd)`), raw agent, daemon and server messages,
+text the agent or the voice model reads (a message's "Attached file:", the
+call's tool results and context), reducer events, logs, HTTP status
+phrases, the developer-only voice diagnostics and the connection report
+copied for support. A count is never followed by an English noun chosen
+with `== 1`; it is a `<plurals>`. The build's guard fails on `Text("…")`
+and `contentDescription = "…"` with letters and on hand-written plurals;
+a line that must keep one (a brand, code, sample input, words for a model)
+ends with `// i18n-ignore: <reason>`. When happy-app moves a string into
+its catalogs, switch to the key.
 
 How a catalog entry becomes a resource:
 
@@ -1397,13 +1472,30 @@ ANDROID_SERIAL=<device> ./gradlew :benchmark:connectedBenchmarkBenchAndroidTest 
 - Release and preview bundles request native debug symbols at `FULL`; inspect
   their `BUNDLE-METADATA` before upload and follow the release skill's "Debug symbols" rules.
 - There is no Android CI: run `assembleDebug assembleRelease
-  testDebugUnitTest :crypto:test` locally. Without signing secrets or a voice
+  testDebugUnitTest :crypto:test` locally, in one invocation (`:app:bundleRelease`
+  too for a store build: it shares R8 with `assembleRelease`). Without signing secrets or a voice
   agent, set `HAPPY_RELEASE_WITHOUT_CALL_AGENT=1`.
 
 The JDK toolchain (21) is provisioned by the foojay resolver if the machine
 only has a JRE. In the agent sandbox Gradle needs network and local sockets:
 run it with full access and keep caches in the workspace, e.g.
 `GRADLE_USER_HOME=$PWD/../../.context/gradle-home ./gradlew …`.
+
+Builds and unit tests also run on x86_64 Linux (core; not happy-arm, which
+Robolectric doesn't run on). It needs JDK 21, an SDK with platform 37 and
+build-tools 36, the NDK from `libs.versions.toml`, and rustup's three Android
+targets with `cargo-ndk` for the calls core. Device checks stay on a phone or
+the Macs. `tools/warm/build.sh` resets a clone of `main` under
+`~/.cache/happy-android` to `origin/main` and runs the release flow's builds
+and tests in one Gradle invocation on a warm `GRADLE_USER_HOME` there
+(`gradle-home`, with the machine's own `gradle.properties`); its header says
+how to schedule it. Build any other checkout with
+`GRADLE_USER_HOME=$HOME/.cache/happy-android/gradle-home` to share its
+dependencies and build cache. `buildCallsCore` goes through the build cache,
+so a checkout of a commit already built skips the Rust. Unit tests run in
+`happy.testForks` JVMs (default a quarter of the cores, at most four; a build
+box sets more). `HAPPY_GRADLE_CACHE_URL` adds a shared HTTP build cache
+(`settings.gradle.kts`), written to only with `HAPPY_GRADLE_CACHE_PUSH=1`.
 
 Crypto vectors (`crypto/src/test/resources/happy-ts-vectors.json`) and send
 vectors (`app/src/test/resources/happy-ts-send-vectors.json`) are preserved
@@ -3386,6 +3478,26 @@ home's project folders read the wire's `avatar`: `kind: "image"` is
 anything else the placeholder (happy-ios still looks for a `url` the wire
 doesn't carry).
 
+Tasks, Happy Spaces and channels may wear an icon of their own (happy-cluster
+API.md "Pictures of tasks, Spaces and channels", health's
+`capabilities.entityAvatars`, `AgentSession.entityAvatarsAvailable`): the
+wire's `avatar`, `{kind: "image", thumbhash, source}` or null, read from
+`/v0/tasks|spaces|messaging/channels/:id/avatar` through `AgentPicture` over
+its ThumbHash (`EntityIcon`). A task's replaces its owner's face on home and
+in Activity; a Space's its layers tile in Artifacts' Spaces and on its opened
+row; a channel's its # or lock on home. Without one they look as before.
+Change icon… and Remove icon (`strings_entity_icons.xml`, desktop's words in
+every language; the system photo picker's square JPEG) sit in a task's held
+row (`TaskIconActions`, not a draft's), a Space's ⋮ for its managers
+(`SpaceMenu`) and a channel's held row for its admins and the server's owners
+(`ChannelMenu`); an artifact's ⋮ says Change icon… and Remove icon too. Nothing
+changes before the server answers: a task's `{task, membership}` and a
+channel's `{channel}` go to their stores at once, a Space's list is read
+again (`spaces.changed` says nothing more), and `task.updated`'s
+`changes.avatar` merges as any other change. A refusal says the server's
+reason (an alert naming the task or Space; home's messaging notice for a
+channel).
+
 ### Gen UI
 
 A `gen_ui` artifact is drawn natively from its version's
@@ -4044,8 +4156,8 @@ repeats it equal to `artifactId` (desktop's stores do the same). The title
 is the catalog's (`ArtifactCatalogFeed`). The bar holds the viewers
 (`ViewerTarget.artifact`) and `ArtifactMenu`: the editor's own items
 (Deleted Todos, History), Rename (`PATCH /v0/artifacts/:id` `{title}`, a
-new minor version), Choose/Change picture and Remove picture where health
-says `capabilities.artifactImages` (`PUT`/`DELETE .../image`, the profile
+new minor version), Change icon… and Remove icon where health says
+`capabilities.artifactImages` or `entityAvatars` (`PUT`/`DELETE .../image`, the profile
 picker's square JPEG as base64), Copy link to artifact, and Delete. Every
 change names the version read (`If-Match`), once more over a `409`'s
 `currentVersion`, and the answer goes to the catalog at once
@@ -4152,29 +4264,72 @@ Steve's New Tab (the same on desktop and iOS): every "New thread" entry is
 (`ConversationRoute` with no agent) with two groups of cards under its block
 (`ui/conversation/NewTab.kt`, `NewTabRoutes.kt`): Start's Thread, Channel and
 DM, one picked and remembered on this phone (`NewTabStartSetting`, Thread
-when none), and under them one fixed-height slot: Go to's Spaces, Plugins
-and Automations under Thread, a channel's finder under Channel ("+ New
-channel", Recent, "Create #name"), a person's, bot's or DM's under DM ("+ New
+when none), and under them one slot: Go to's six cards under Thread, in
+two rows of three (Spaces, Plugins, Automations; Widgets, Artifacts on its
+own tab, Activity, the `AgentFeedRoute`; each dimmed where the connection
+has no such place), a channel's finder under Channel ("+ New
+channel", Recent, "Create #name"), a person's or a DM with people under DM, people only, no bots or agents ("+ New
 group DM", Recent). Channel and DM add the In: / To: row over the composer,
 whose room is kept with Thread too: switching moves nothing and nothing
 animates but the cards' pictures: the app's own state animations, untinted
 (`NewTabAnimation`: robot, mirror ball, open hands, magic wand, sparkles,
-owl, as on desktop and iOS), through `SceneAnimation` in a fixed 32 box,
+owl, tickets, cloud, llama, as on desktop and iOS), through `SceneAnimation` in a fixed 32 box,
 once as the page shows and again on a tap, a still with animations off.
-Each card is a fixed 112 high: picture, name, two lines of what it is. Wherever the page leads, it is replaced (popUpTo
-inclusive). A channel's or DM's words go to `ChannelRoute(send)`, which
+Each card is at least 112 high: picture, name, two lines of what it is. Wherever the page leads, it is replaced (popUpTo
+inclusive). The page opens with the keyboard down (Steve): nothing asks the
+composer for focus as new work starts, here or in a Happy CLI empty chat.
+An empty draft task left unsent stays in Recent as "New Tab"; opened again,
+from its row or reused by the next compose, it is the New Tab with its cards
+(`ConversationRoutes`: `route.agentId == null || draft`), never a bare chat.
+While the composer is open (focused, or holding words or pictures; its
+`onOpenChange`), Go to's cards step back (`NewTabGoToFade`): drawn only, their
+room kept so nothing else moves, they fade while shrinking to 0.96 from their
+top and sinking 8, on one critically damped spring (`GO_TO_STIFFNESS`, about
+0.25 s) that a change midway turns from where it is; hidden they take no
+touch and aren't read out. With animations off, a 150 ms fade. A channel's or DM's words go to `ChannelRoute(send)`, which
 sends them once as its own composer would; pictures wait in its composer.
-A bot's go in its own conversation.
 
-The cards only ever use the room between the header's foot (Back and the
-Shared/Private pill) and the composer's top, never under the header
-(`NewTabRoom`, which reads the keyboard's lift as it places, so it follows
-the keyboard without animating). The whole block when it fits, else Start
-and the slot alone just above the composer, else Start alone, else nothing;
-everything comes back as the keyboard closes. A finder being typed in keeps
-its field and a shorter list, Start giving way first. The In: / To: row
-hides too when it would reach the header. `NewTabLayoutTest` and
-`NewTabShortScreenTest` check no card intersects the header.
+The cards rest between the header's foot and the In: / To: row; scrolled,
+they pass under the header, which is clear on the New Tab (only Back and
+the pill draw, `GlassBarLayout(clear)`), up to the top of the screen, so no
+room is lost to it. The foot is measured, not assumed: the header's column
+(Back, the Shared/Private pill and what is pinned under them) reports its
+bottom in the window (`onGloballyPositioned`); `NewTabRoom` runs from the
+top of the screen and the scroll's first room is that foot. It
+reads the keyboard's lift as it places and draws, so the room follows the
+keyboard frame by frame. Start and the slot are one plain `verticalScroll`
+Column, scrolled as one piece: no pinning, no inner scroll, no edge fades;
+a finder's rows are part of it. They stand where Start and Go to's two rows
+would (measured from an unshown copy, so it grows with the font) whichever is
+picked, so switching moves nothing: while that fits it is centred, or rests
+12 over the In: row, and nothing scrolls; short of room Start rests at the
+header's foot (or that place) and the Column scrolls, under the header too.
+Under Thread it then runs on over the In: row's empty room, which is the
+room's own foot (`NewTabRoom` is laid out down to the composer and keeps
+`NewTabSpec.target` clear there itself), so a phone on its side with the
+keyboard up still shows a strip of Start to drag; the empty row never takes
+a touch. A drag scrolls the cards first; only what is left of one down past
+the top hides the keyboard (`NewTabHidesKeyboard`), not `imeNestedScroll`,
+which takes a downward drag before the scroll and swallows it where it
+can't move the keyboard. Back sits on a raised round with a light shadow
+over the clear header (`ConversationBar(floating)`). A longer finder scrolls on past the same foot. A new pick starts at
+the top, at once. The block over the cards (new work's picture and note, or
+the home cards) fades over the last `NewTabSpec.fade` (60) of the keyboard's
+travel before it would reach the header. The In: / To: row keeps its room and fades
+before it would reach the header. Cards are at least 112 and grow with the
+font, all three alike (a description may take a third line).
+`NewTabLayoutTest` and `NewTabShortScreenTest` check nothing shown intersects
+the header, with the pill and home cards at font 1.3 too, that switching moves
+nothing, and that short screens scroll Start and the slot as one instead of
+hiding. With home cards (`HomeCardsRoom`) the room still starts at the
+header's foot. `NewTabFixturesActivity` takes `--ez newTab.private true` (the pill) and
+`--ez newTab.cards true` (home cards).
+
+A draft task with no title of its own is called "New Tab" wherever it is
+listed or titled (home's rows, the agent page, search, the bar), italic in
+the secondary colour, a placeholder never stored as its title
+(`ui/connection/DraftTitle.kt`); its real title then shows upright in the
+same line, which italic leaves the same height, so nothing moves.
 
 ### Hide subtasks
 
@@ -4287,6 +4442,47 @@ above. With it, home and the phone's drawer draw the server's layout.
   `sidebar.latency`. It logs the server's layout after each write under the
   tag `sidebar-fixture`. Words are `strings_sidebar_layout.xml`, and the
   tests are `SidebarLayoutTest`.
+
+### Handbook, Memory and Files
+
+Three team pages, each a place on home and the drawer, a sidebar item
+(`nav:handbook`, `nav:memory`, `nav:files`; the keys aren't gated) and a
+"Go to" card on New Tab, as Widgets and Artifacts are. `AgentFeedRow`
+`Handbook`, `Memory` and `Files` are `homePage` rows (`teamPage`), opened
+through `HomeRowOpeners.onOpenTeamPage` / `LocalTeamPageOpener` and
+`agentPlaceRoute`; on a tablet each is its own `MainPanelKey`.
+
+- **When shown.** Handbook: health's `capabilities.handbook`
+  (`AgentSession.handbookAvailable`, kept). Memory has no health flag (it is
+  the `memory` feature plugin): it shows where the handbook does and the
+  feature isn't known off; a `403 feature_not_installed` from its routes
+  notes it off (`features.note`). Files: `capabilities.vaults`.
+- **Data.** `handbook/Handbook.kt` reads `GET /v0/handbook` and
+  `/v0/handbook/{id}` (a page with no applied text reads `?seq=draftSeq`
+  and says it is a draft); `memory/Memory.kt` reads `GET /v0/memory/graph`
+  and `/v0/memory/entities/{id}`. `ui/knowledge/KnowledgeSource.kt`'s
+  `rememberLive` shows the kept copy first, reads on HELLO and on its event
+  (`handbook.*`, `memory.changed`), and keeps what it shows through a
+  network failure; 403/404/501 is "not available". Labels are the server's:
+  `crm/billing_contact` is "Billing contact" (`Memory.labelOf`, a
+  predicate's hint label first).
+- **Handbook** (`ui/handbook/`): search, then loose pages, each top-level
+  category (its subfolders' pages in it), the reader's private folder last,
+  each an `ItemGroup`. Badges are pills; unapplied changes are faces then
+  an orange dot. Read-only.
+- **Memory** (`ui/memory/`): Graph and Table. `MemoryLayout` is a
+  deterministic force layout (classes held apart, turned to run down a
+  phone); classes take home's tile tones by their rank in the graph
+  (`MemoryColors.learn`), so the largest seven never share one. Names are
+  placed selection first, then classes, and never cross. The table has one
+  column per field, links as chips. An entity's page is its Gen UI card
+  (only HTTPS opens), its links and its history.
+- **Files** (`ui/vaults/FilesScreen.kt`): every vault Surface the reader
+  sees; a row opens the vault viewer (`openSurface`).
+- **Fixtures.** `KnowledgeFixturesActivity` (debug):
+  `--es knowledge.open handbook|page|draft|memory|table|entity|files`,
+  `--ez knowledge.offline true`, `--ez knowledge.memoryOff true`.
+  Tests: `HandbookTest`, `MemoryTest`, `KnowledgeScreensTest`.
 
 ### Sharing Spaces and automata
 
@@ -4593,7 +4789,7 @@ way.
   bar both pages call, on the same glass (`GlassBarLayout`). The title is
   "# name" (a DM: its people's names) and it and the status line are one
   button that opens the details (people, topic, settings); the one action, a
-  people glyph where the agent chat has compose, opens them too. The status
+  people glyph at the bar's end, opens them too. The status
   line is the channel's topic, else its member count; a group DM's member
   count; a DM with one person their role, else "Direct message". No faces in
   the bar, no divider.
@@ -4806,6 +5002,15 @@ way.
   hold on its messages. An own agent's reply is unread and heard by its
   owner. Every new field is optional on the wire. `fixture.scene` in debug
   `ChannelAgentsFixturesActivity` shows it all.
+- **@channel** (health's `capabilities.channelMentions`): in a channel, never
+  a DM, and not while editing, `@` offers `@channel` ("Notify everyone in
+  this channel") after Happy (`Suggestion.Channel`). Picking it writes the
+  plain `@channel `; a send carries `mentionsChannel: true` only when it was
+  picked and the words still hold it (`channelMentionsEveryone`); the server
+  never reads the text, and an edit keeps the flag. A message's
+  `mentionsChannel` mentions every member but its author
+  (`ChannelMessage.mentioning`, for the local mention count and sound), and
+  `@channel` is a chip, the reader's own where it mentions them.
 - `MessagingLayoutTest` pins all of this, the bar against the agent chat's
   included; `MessagingShots` (with `HAPPY_SHOTS_DIR`) writes the pages and
   an agent chat to hold them against.

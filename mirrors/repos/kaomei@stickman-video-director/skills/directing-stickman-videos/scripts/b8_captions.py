@@ -215,3 +215,22 @@ def assert_font_coverage(font_path, text, *, font_index=0):
     missing = font_missing_glyphs(font_path, text, font_index=font_index)
     if missing:
         raise ValueError("caption font missing glyphs: " + ", ".join(map(_describe, missing)))
+
+
+# Explicit language fallback only when a required character is missing.
+def caption_face(primary,text):
+    import os
+    override=os.getenv("B_CAPTION_FONT")
+    choices=[override] if override else ["/System/Library/Fonts/STHeiti Medium.ttc","C:/Windows/Fonts/msyh.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc","/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc","/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"]
+    for f in [primary]+choices:
+        path=Path(f).resolve()
+        if f!=primary and not path.is_file(): continue
+        s=path.stat()
+        index=int(os.environ.get("B_CAPTION_INDEX","0")) if override and f==override else 0
+        face=(str(path),index,s.st_mtime_ns,s.st_ctime_ns,s.st_size,s.st_ino)
+        if not _face_missing(face,''.join(dict.fromkeys(text))): return face
+    raise ValueError("caption font missing glyphs: "+", ".join(map(_describe,font_missing_glyphs(primary,text)))+". Set B_CAPTION_FONT and optional B_CAPTION_INDEX")
+
+@lru_cache(maxsize=256)
+def _face_missing(face,text):
+    return font_missing_glyphs(face[0],text,font_index=face[1])

@@ -4,6 +4,100 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Lift Qwen4 Metal DFlash-2 request/cache/lattice and MTP fanout planner caps from 8 to 64 streams while preserving 4-reader microbatch exactness (#10982).
+
+- Raise checkpoint config.json read limit consistently to 64 MiB across all family, CLI, and Day-0 loaders (#11004).
+
+- Harden Muse Glimmer media clamping/grid bounds, add Qwen3 CUDA/HIP attention_bias (with Metal refusal), and stabilize extreme-gap rerank scoring (#11016).
+
+- cuda: drama3_fp8 on fp8_experts' loop, Drama 3's arithmetic kept as policies (RFC #6939 step 2) (#10988). Thanks to @jschmied.
+
+- perf(nemochonk): double-buffer the DSA decode KV row, one threadgroup barrier per key (#10849). Thanks to @joshuaswarren.
+
+- Support pruned GLM MoE expert counts/EXL3 routed picks and harden DeepSeek-V4.1 historical tool namespaces and tool-result image ordering (#11008).
+
+- Add pure-Zig authenticated AEAD TCP disaggregated Prefill->Decode handover (MKVH v1/v2) with fail-closed compatibility and lifecycle controls (#10992).
+
+- DeepSeek-V4.1 Metal: load release-format FP8/MXFP4 DSpark drafters beside EXL3 targets (#10983).
+
+- Promote shared DFlash tiled and tap_ring implementations into families/dflash and close the glm to qwen27 cross-family edge (#10909).
+
+- Muse Glimmer Metal: fuse EXL3 norm/SwiGLU/QK-RoPE seams, zero-copy unaligned embed, and wire seq_128x64 prefill (#10709).
+
+- tools: require matching token counts for trace equality (#10878). Thanks to @garvrao80.
+
+- Type streamed XML tool-call parameters according to offered tool schemas on /v1/chat/completions and /v1/messages (Carries #10895, Fixes #10966) (#10976).
+
+- tests: skip the TFQ3 grouped CUDA host oracle on hosts without binary128, so zig build test compiles on a Mac (#10954). Thanks to @karthikodes.
+
+- perf(core/exl3_nax_int8): add opt-in Metal 4 NAX INT8 EXL3 prefill kernels (#10803). Thanks to @mrv777.
+
+- qwen4(metal): add opt-in fused MoE router and pipelined LM head kernels (#10055)
+
+- feat(web): add CUDA SM compatibility status and RTX A6000 preset to hardware estimator (#10915). Thanks to @drakestapleton.
+
+- dsv41(metal): take the exact split-K walk by default for one-row EXL3 decode (#10917). Thanks to @spavlenko.
+
+- qwen4(mtp): add end-to-end host regression tests for sampled keyed-draw drafts and fused-argmax gating (`test-qwen4-mtp-sampled-host`) (#9696)
+
+- contract: the Metal limits check skips Inkling 2 EXL3 tensor-unit pipelines on GPUs without tensor units, as the loaders do (#10921). Thanks to @jishnuvenugopal.
+
+- nemochonk: support Flash-422B DFlash2 drafters (GQA<=16, wide_residual_readout taps, Flash verify costs) (#10924)
+
+- muse_glimmer(metal): add universal EXL3 support (mul1/mcg, padded lm_head, DFlash-2, vision) (#10707). Thanks to @mrv777.
+
+- perf(nemochonk_cuda): bit-exact Blackwell sm_121 cp.async + swizzled ldmatrix MMA, LBF11, GDP, and DSA (#10918)
+
+- nemochonk: Tekken v15 native MODEL_SETTINGS json_schema, canonical AVAILABLE_TOOLS, and turn merging (#10920)
+
+- Add grouped-window and 512-slot multi-stream planned CUDA TFQ MoE expert kernels preserving exact one-row bytes (#10573, carries #8990, #8993, thanks @ajensenwaud)
+
+- Raise GitHub Actions `zig-windows` job timeout from 90 to 150 minutes so cold-cache Windows host and `native-cpu` builds finish and populate cache (#10904).
+
+- flashnext(cuda): verify FP8 switch parity contract (Refs #6884) (#9968)
+
+- Pull & HTTP hardening: fix duplicate-SHA256 LFS races, refused tool-stream flush, `.incomplete`/`206` validation, Hub URL escaping, and `Connection`/`CONNECT` guards (#10464)
+
+- Rename backend-neutral native/cuda_prompt_pages.zig to prompt_pages.zig (lxman) (#10832)
+
+- jobs: keep restored tool output off a surrogate pair (#9688).
+
+- web: name what a quality, tool or fixed-text run asked in its HTML report (#9637).
+
+- fix(tools): validate qr_collect server origins, payloads, follow batches, and Unix sockets (#9640).
+
+- Fix Windows first-pass flakes in sleep_wake_wiring_test and multi-GiB sparse test fixtures (#10848)
+
+- Share Metal LFM state, snapshot, qualification, and sampling helpers across lfm2_moe and lfm3 (lxman) (#10842)
+
+- Fix timing flake in server glm_warm_cuts_test by polling warm-turn cache completion (#10841)
+
+- Share validated sensenova_loop/mHC spec parser and remove qwen27 double-parse (lxman) (#10838)
+
+- Add Tekken v15 HF ByteLevel grammar metadata, parallel 15-node Tree-MTP transitions, Mistral auto tool grammar/scanner fixes, and stall test barrier (#10805)
+
+- Load GPTQ group-128 int4 routed experts and LM head in Flash Next CUDA MoE and readout passes (BadAd84) (#10829)
+
+- Optimize core EXL3 Metal 4 NAX decode/verify (0-ULP) and add opt-in seq_128x64 prefill (mrv777) (#10836)
+
+- Share kept_disk range copy, validation, and rows.Options helpers across disk adapters (lxman) (#10834)
+
+- Add independent HF/PyTorch Day-0 parity harness with 6 Metal+CUDA dense/MoE receipts and fix day0_add_norm reduction invariance (#10808)
+
+- server: normalize developer role across Chat, Responses and Messages routes and wire per-mode sampling defaults (#10580)
+
+- Share compileMetallib, mlxFlags, and attachNativeEngines in metal_targets.zig (lxman) (#10828)
+
+- Drive Metal open dispatch and refusal gates from declarative metal_families table (lxman) (#10825)
+
+- Dedupe tier_residency prefetch experts via O(1) inline bitset instead of O(n^2) prefix rescan (joshuaswarren) (#10819)
+
+- Wire GPU full sampler (`tf_sample_full_f32`), GPU FP32 grammar mask, and `root_copies` into NemoChonk Metal decode and tree verify (Carries #10729) (#10772)
+
+- Wire opt-in --auto-serve-tuner (off|shadow|canary) into live LaneHost with single-knob prefill_chunk canary and automatic rollback (#10810)
+
+- Recover bare Mistral offered_tool[ARGS]{...} calls when [TOOL_CALLS] is omitted in long agent sessions (#10806) (#10809)
+
 - Add fresh-vs-shared cache_salt follow-up benchmark tool and tests (Droptops) (#10820)
 
 - Read NemoChonk Metal private-expert weights through reusable staging buffers to avoid double memory usage during load (CodingEmil) (#10807)
@@ -52,6 +146,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - Fix changed-image prefix-cache checks in `tools/image_cache_turns.py` to prime image A before checking image B (Carries #10743) (#10753)
 
 - Update the NemoChonk Nano recipe with native Metal serving instructions (Carries #10744) (#10752)
+
+- Raise GitHub Actions `zig` no-gpu job timeout from 120 to 150 minutes so cold-cache PR runs finish past the worst observed ~128-minute suite (#10900).
 
 ## 1.4.7
 

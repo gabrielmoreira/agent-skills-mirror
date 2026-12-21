@@ -2,7 +2,7 @@
 name: how
 description: Explain how part of a codebase works, or where new code should live.
 disable-model-invocation: true
-compatibility: Hands "why is it like this" questions to the why skill. Explores in a read-only subagent when the harness has one and the answer spans more than a few files or needs another model or more effort, else explores itself.
+compatibility: Hands "why is it like this" questions to the why skill. Explores in a read-only subagent when the harness has one and the answer spans more than a few files, else explores itself.
 ---
 
 # How
@@ -13,7 +13,7 @@ Answer from the code as it is today with a **map**: a short explanation that giv
 
 1. **Scope.** Restate the area or question in one sentence. When it reads more than one way, state the reading you picked and go on; the user can redirect. A question that asks why (the reason, motivation, or history behind the code) belongs to the why skill: read `../why/SKILL.md` from this file, follow it, and reply with its answer alone. Run the steps below as well only when the user also asks how something works or where something belongs. Done when the reading is written down and any why question is handed to why.
 
-2. **Explore.** The map is [PROSE](../chef/roles.md) work, since a person reads it. When the answer spans more than a few files, or the PROSE role resolves to a model other than yours or an effort above yours, start one read-only PROSE agent to explore and write the map in one pass. Otherwise, or without subagents, explore yourself with the same brief and write the same map. Fill the placeholders with paths and the user's words; the subagent reads the files itself. Brief it with exactly this:
+2. **Explore.** When the answer spans more than a few files, start one read-only PROSE agent to explore and write the map in one pass. Otherwise, or without subagents, explore yourself with the same brief and write the same map. Fill the placeholders with paths and the user's words; the subagent reads the files itself. Brief it with exactly this:
 
    ```text
    You are explaining part of a codebase. Read only; leave every file as it is.
@@ -26,7 +26,7 @@ Answer from the code as it is today with a **map**: a short explanation that giv
    Point each claim at file:line. Reply with a short summary in that shape, and nothing else.
    ```
 
-   A large input the user hands over (a long file, a log, a transcript) goes to its own [MECHANICAL](../chef/roles.md) agent, and only its summary comes back to you. Done when the map has every section, or the recommendation and its tradeoffs table, with `file:line` pointers.
+   A large input the user hands over (a long file, a log, a transcript) goes to its own MECHANICAL agent, and only its summary comes back to you. Done when the map has every section, or the recommendation and its tradeoffs table, with `file:line` pointers.
 
 3. **Present** the map. A subagent's map goes in as written, edited lightly: clearer wording, and context from the conversation it lacked. Open any pointer that looks wrong and correct it. Done when the reply carries the map, followed by why's answer when the question had a why half.
 

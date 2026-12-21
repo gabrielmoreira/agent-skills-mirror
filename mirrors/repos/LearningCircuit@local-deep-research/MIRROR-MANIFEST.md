@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
+Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 3 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 1 follo
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 5 |
+| Followed pats | 3 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,8 @@ Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 1 follo
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/developing/experiments.md`
+- `tests/performance/README.md`
+- `docs/performance/scifact.md`
 
 ## File Index
 
@@ -64,6 +66,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 4 | ✓ | [`GEMINI.md`](GEMINI.md) |
 | 5 | → | [`docs/developing/experiments.md`](docs/developing/experiments.md) |
+| 6 | → | [`docs/performance/scifact.md`](docs/performance/scifact.md) |
+| 7 | → | [`tests/performance/README.md`](tests/performance/README.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rohitg00/awesome-claude-code-toolkit` — 26 default patterns, 0 followed patterns, 176 file(s) materialized.
+Mirror of `rohitg00/awesome-claude-code-toolkit` — 26 default patterns, 0 followed patterns, 178 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rohitg00/awesome-claude-code-toolkit` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 176 |
+| Files         | 178 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -219,22 +219,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 158 | ✓ | [`skills/mcp-development/SKILL.md`](skills/mcp-development/SKILL.md) |
 | 159 | ✓ | [`skills/microservices-design/SKILL.md`](skills/microservices-design/SKILL.md) |
 | 160 | ✓ | [`skills/mobile-development/SKILL.md`](skills/mobile-development/SKILL.md) |
-| 161 | ✓ | [`skills/monitoring-observability/SKILL.md`](skills/monitoring-observability/SKILL.md) |
-| 162 | ✓ | [`skills/nextjs-mastery/SKILL.md`](skills/nextjs-mastery/SKILL.md) |
-| 163 | ✓ | [`skills/performance-optimization/SKILL.md`](skills/performance-optimization/SKILL.md) |
-| 164 | ✓ | [`skills/postgres-optimization/SKILL.md`](skills/postgres-optimization/SKILL.md) |
-| 165 | ✓ | [`skills/prompt-engineering/SKILL.md`](skills/prompt-engineering/SKILL.md) |
-| 166 | ✓ | [`skills/python-best-practices/SKILL.md`](skills/python-best-practices/SKILL.md) |
-| 167 | ✓ | [`skills/react-patterns/SKILL.md`](skills/react-patterns/SKILL.md) |
-| 168 | ✓ | [`skills/redis-patterns/SKILL.md`](skills/redis-patterns/SKILL.md) |
-| 169 | ✓ | [`skills/rust-systems/SKILL.md`](skills/rust-systems/SKILL.md) |
-| 170 | ✓ | [`skills/security-hardening/SKILL.md`](skills/security-hardening/SKILL.md) |
-| 171 | ✓ | [`skills/springboot-patterns/SKILL.md`](skills/springboot-patterns/SKILL.md) |
-| 172 | ✓ | [`skills/styleseed/SKILL.md`](skills/styleseed/SKILL.md) |
-| 173 | ✓ | [`skills/tdd-mastery/SKILL.md`](skills/tdd-mastery/SKILL.md) |
-| 174 | ✓ | [`skills/testing-strategies/SKILL.md`](skills/testing-strategies/SKILL.md) |
-| 175 | ✓ | [`skills/typescript-advanced/SKILL.md`](skills/typescript-advanced/SKILL.md) |
-| 176 | ✓ | [`skills/websocket-realtime/SKILL.md`](skills/websocket-realtime/SKILL.md) |
+| 161 | ✓ | [`skills/mocktrap/SKILL.md`](skills/mocktrap/SKILL.md) |
+| 162 | ✓ | [`skills/monitoring-observability/SKILL.md`](skills/monitoring-observability/SKILL.md) |
+| 163 | ✓ | [`skills/nextjs-mastery/SKILL.md`](skills/nextjs-mastery/SKILL.md) |
+| 164 | ✓ | [`skills/onboard-repo/SKILL.md`](skills/onboard-repo/SKILL.md) |
+| 165 | ✓ | [`skills/performance-optimization/SKILL.md`](skills/performance-optimization/SKILL.md) |
+| 166 | ✓ | [`skills/postgres-optimization/SKILL.md`](skills/postgres-optimization/SKILL.md) |
+| 167 | ✓ | [`skills/prompt-engineering/SKILL.md`](skills/prompt-engineering/SKILL.md) |
+| 168 | ✓ | [`skills/python-best-practices/SKILL.md`](skills/python-best-practices/SKILL.md) |
+| 169 | ✓ | [`skills/react-patterns/SKILL.md`](skills/react-patterns/SKILL.md) |
+| 170 | ✓ | [`skills/redis-patterns/SKILL.md`](skills/redis-patterns/SKILL.md) |
+| 171 | ✓ | [`skills/rust-systems/SKILL.md`](skills/rust-systems/SKILL.md) |
+| 172 | ✓ | [`skills/security-hardening/SKILL.md`](skills/security-hardening/SKILL.md) |
+| 173 | ✓ | [`skills/springboot-patterns/SKILL.md`](skills/springboot-patterns/SKILL.md) |
+| 174 | ✓ | [`skills/styleseed/SKILL.md`](skills/styleseed/SKILL.md) |
+| 175 | ✓ | [`skills/tdd-mastery/SKILL.md`](skills/tdd-mastery/SKILL.md) |
+| 176 | ✓ | [`skills/testing-strategies/SKILL.md`](skills/testing-strategies/SKILL.md) |
+| 177 | ✓ | [`skills/typescript-advanced/SKILL.md`](skills/typescript-advanced/SKILL.md) |
+| 178 | ✓ | [`skills/websocket-realtime/SKILL.md`](skills/websocket-realtime/SKILL.md) |
 
 ---
 

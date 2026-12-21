@@ -1,5 +1,7 @@
 # B 模式的生图结果与人物核对
 
+Follow [portable B workflows](b-portability.md) for current flags, glyphs, offline preparation and simulation review.
+
 从安装目录运行 `node scripts/autopilot.mjs style-check --style B8 --ratio 16:9`。先按返回的 `checks.source_policy` 选择素材做法，再读该模式的制作流程。另一种画风的成功经验不能覆盖当前人物规则。
 
 - B1 保留原手绘路线。B2 生成人物以外的空场景，再按原规则用代码加圆白头人物。B4 保留故事插画、白手套与前后状态约束。B5 复杂主持人用模型或已认可的现成图。B6 使用匹配的彩绘分件与原有绑定。模型新画的图都要记录结果。

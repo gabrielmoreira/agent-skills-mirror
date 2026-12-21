@@ -1,4 +1,5 @@
 ---
+user-invocable: false
 name: write-video-brief
 description: "Use when asked to plan a launch film, product video, promo, explainer or demo before it is built, to write its script, storyboard or shot list, or to copy the structure of a video that already worked. Gives the one message, three storylines to pick from, a beat sheet with seconds against a proven reference, every on-screen line with its hold time, and a SPEC.md the build and the review both check against. Not for building or rendering the film (build-hyperframes-video)."
 license: Apache-2.0 (see LICENSE and CHANGES.md)

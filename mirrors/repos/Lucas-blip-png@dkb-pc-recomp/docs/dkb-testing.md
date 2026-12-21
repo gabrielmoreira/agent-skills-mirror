@@ -531,6 +531,20 @@ the committed `recomp/patches-dkb458752.txt` (it prints every loose, sibling and
 review), and run `python tools/port_patches.py --self-check` (the 1.0.0 table mapped onto itself must have no
 deltas).
 
+## Achievements (Recomp Achievements)
+
+The game reports achievement events to RecompLauncher through Recomp Achievements (`runtime/achievements.c`, the
+library in `runtime/third_party/rl_achievements`). The list itself is the dkb-pc-recomp set on recomplauncher.com.
+Started without RecompLauncher, every call returns at once. So far the events come from the save the game commits:
+`layer_01_dive` to `layer_16_dive` when the player reaches the layer after the one cleared (an activated checkpoint
+of that layer), and `finale_a` and `finale_b` when the story ends (`IsClear`). A slot's progress the session finds
+already in the save goes out as earned earlier.
+
+- `RL_ACH_TEST=1` turns on the library's Test Mode without the launcher; each event is also a line
+  `achievements: <event>` in `logs/dkb.log`.
+- `DKB_ACH_NEW=<profile>/save/<user> dkb.exe --romfs <romfs> --probe-achievements` prints each slot's layers and the
+  events a commit to that save would send; `DKB_ACH_OLD=<another save/user folder>` is the save it replaces.
+
 ## Mods
 
 Mods are folders in `mods` next to `dkb.exe` (`DKB_ROMFS_MODS` names another folder, `0` turns mods off); F1 > Mods

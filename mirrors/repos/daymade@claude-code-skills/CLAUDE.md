@@ -408,6 +408,8 @@ For a layout jump or lost selection during a view switch, use the
 [pending-response transition check](frontend-visual-qa/references/browser-driving-and-observation-traps.md#check-layout-and-selection-during-a-pending-response).
 For continuous zoom and level-of-detail changes on the same map, use its
 [continuous-map recipe](frontend-visual-qa/references/journey-and-page-contracts.md#continuous-zoomable-maps).
+For comparing and operating source pages directly on a shared canvas, use its
+[inline preview checks](frontend-visual-qa/references/journey-and-page-contracts.md#inline-previews-on-a-shared-canvas).
 For same-page map scope switches, use its
 [scope-switch journey](frontend-visual-qa/references/journey-and-page-contracts.md#same-page-scope-switches).
 For collection readiness, exact report reading or retained drafts and return state, use its
@@ -762,6 +764,11 @@ a blocked read-only discovery command, use its
 and [discovery boundaries](daymade-claude-code/prior-work-retrieval/SKILL.md#boundaries).
 For a stale required-source receipt, check the
 [active retrieval and continuation procedure](daymade-claude-code/prior-work-retrieval/SKILL.md#maintainer-verification).
+A real user's explicit cancellation of an active requirement, including a
+standalone 「跳过流程」, is handled by that companion hook as prompt-scoped
+opt-out state. It creates no state without an active requirement and never
+releases other safety gates; exact phrasing and machine-envelope boundaries stay
+in the Skill.
 
 ### Local Conversation History Boundary
 
@@ -846,7 +853,9 @@ For a native payload limit or a rejected preparation, use its
 Keep native-guard installation, recovery and actual-host acceptance in that workflow;
 do not duplicate its parameters here. Reply lookup, transport and discovery
 details belong in [the transport and receiver-evidence SOP](agent-message/references/protocol-and-discovery.md).
-Enter that SOP when diagnosing delayed Codex coordination or comparing live and queued receipts.
+Enter that SOP when diagnosing delayed Codex coordination, comparing live and queued receipts,
+or messaging Orca bots/chats/workers/runs/terminals (including isolated Orca Bot sessions) via
+its [Orca orchestration transport section](agent-message/references/protocol-and-discovery.md#37-orca-编排通道).
 Before a diagnostic pause, marker-only reply or no-tools request to a running session, enter
 [diagnostic coordination](agent-message/references/coordination-and-learning-loop.md#诊断消息与执行隔离).
 Before asking about mutable ownership or a publication window, use the
@@ -976,6 +985,12 @@ Reviewed historical unknown/interrupted receipt reconciliation enters the
 
 For provider-pin changes or headless Claude permission/result failures, follow
 [headless profile verification](daymade-claude-code/claude-switch-models-setup/references/headless-verification.md).
+
+For `CLAUDE_CONFIG_DIR` profile instruction loading or the `~/.claude`
+instruction warning, use the
+[profile instruction contract](daymade-claude-code/claude-switch-models-setup/SKILL.md#how-it-works)
+and [recovery procedure](daymade-claude-code/claude-switch-models-setup/references/troubleshooting.md#profile-warns-that-claude-instructions-no-longer-load).
+Keep import recognition and repair behavior in `claude-profiles.sh` and its focused tests.
 
 For affected executable entries before release and after source synchronization,
 follow [source location and activation](daymade-skill/skill-creator/references/source-location-and-activation.md).
@@ -1111,9 +1126,8 @@ For repository copies across GitHub accounts, use its
 [multi-account copy and sync procedure](github-ops/references/multi_account_repository_sync.md).
 For reauthentication during an authorized operation, use its
 [named-write authentication procedure](github-ops/SKILL.md#8-authenticate-only-for-the-named-write).
-For upstream contributions and desktop E2E acceptance, enter
-[github-contributor](github-contributor/SKILL.md) and its
-[quality/E2E workflow](github-contributor/references/phase3_quality_gates_and_e2e.md).
+For upstream contributions, including desktop E2E acceptance and visual PR demos,
+enter [github-contributor](github-contributor/SKILL.md).
 For an explicitly requested independent evaluation of your own contribution,
 follow the contributor entry's route to [github-review-pr](github-review-pr/SKILL.md).
 For behavioral changes and review-led repairs, the review Skill's
