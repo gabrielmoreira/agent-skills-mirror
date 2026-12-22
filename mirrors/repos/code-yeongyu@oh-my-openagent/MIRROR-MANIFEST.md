@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 28 followed patterns, 377 file(s) materialized.
+Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 28 followed patterns, 378 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 28 followed pa
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 28 |
-| Files         | 377 |
+| Files         | 378 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -428,41 +428,42 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 340 | ✓ | [`packages/utils/AGENTS.md`](packages/utils/AGENTS.md) |
 | 341 | ✓ | [`packages/web/AGENTS.md`](packages/web/AGENTS.md) |
 | 342 | ✓ | [`script/AGENTS.md`](script/AGENTS.md) |
-| 343 | ✓ | [`script/qa/computer/conformance/fixtures/README.md`](script/qa/computer/conformance/fixtures/README.md) |
-| 344 | ✓ | [`script/qa/computer/linux/README.md`](script/qa/computer/linux/README.md) |
-| 345 | ✓ | [`script/qa/computer/pool/README.md`](script/qa/computer/pool/README.md) |
-| 346 | ✓ | [`script/qa/computer/sentinel/README.md`](script/qa/computer/sentinel/README.md) |
-| 347 | ✓ | [`script/qa/dependency-audit/README.md`](script/qa/dependency-audit/README.md) |
-| 348 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
-| 349 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 350 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 351 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 352 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 353 | → | [`docs/guide/computer-use.md`](docs/guide/computer-use.md) |
-| 354 | → | [`docs/guide/migrating-from-opencode.md`](docs/guide/migrating-from-opencode.md) |
-| 355 | → | [`docs/guide/team-mode.md`](docs/guide/team-mode.md) |
-| 356 | → | [`docs/manifesto.md`](docs/manifesto.md) |
-| 357 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
-| 358 | → | [`docs/reference/configuration.md`](docs/reference/configuration.md) |
-| 359 | → | [`docs/reference/features.md`](docs/reference/features.md) |
-| 360 | → | [`docs/reference/lazycodex-npm-reservation.md`](docs/reference/lazycodex-npm-reservation.md) |
-| 361 | → | [`docs/reference/omo-daemon.md`](docs/reference/omo-daemon.md) |
-| 362 | → | [`docs/reference/omo-home.md`](docs/reference/omo-home.md) |
-| 363 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
-| 364 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
-| 365 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
-| 366 | → | [`README.de.md`](README.de.md) |
-| 367 | → | [`README.es.md`](README.es.md) |
-| 368 | → | [`README.fr.md`](README.fr.md) |
-| 369 | → | [`README.it.md`](README.it.md) |
-| 370 | → | [`README.ja.md`](README.ja.md) |
-| 371 | → | [`README.ko.md`](README.ko.md) |
-| 372 | → | [`README.md`](README.md) |
-| 373 | → | [`README.pt-br.md`](README.pt-br.md) |
-| 374 | → | [`README.ru.md`](README.ru.md) |
-| 375 | → | [`README.zh-cn.md`](README.zh-cn.md) |
-| 376 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 377 | → | [`SECURITY.md`](SECURITY.md) |
+| 343 | ✓ | [`script/qa/computer/bench/README.md`](script/qa/computer/bench/README.md) |
+| 344 | ✓ | [`script/qa/computer/conformance/fixtures/README.md`](script/qa/computer/conformance/fixtures/README.md) |
+| 345 | ✓ | [`script/qa/computer/linux/README.md`](script/qa/computer/linux/README.md) |
+| 346 | ✓ | [`script/qa/computer/pool/README.md`](script/qa/computer/pool/README.md) |
+| 347 | ✓ | [`script/qa/computer/sentinel/README.md`](script/qa/computer/sentinel/README.md) |
+| 348 | ✓ | [`script/qa/dependency-audit/README.md`](script/qa/dependency-audit/README.md) |
+| 349 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
+| 350 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 351 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 352 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 353 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 354 | → | [`docs/guide/computer-use.md`](docs/guide/computer-use.md) |
+| 355 | → | [`docs/guide/migrating-from-opencode.md`](docs/guide/migrating-from-opencode.md) |
+| 356 | → | [`docs/guide/team-mode.md`](docs/guide/team-mode.md) |
+| 357 | → | [`docs/manifesto.md`](docs/manifesto.md) |
+| 358 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
+| 359 | → | [`docs/reference/configuration.md`](docs/reference/configuration.md) |
+| 360 | → | [`docs/reference/features.md`](docs/reference/features.md) |
+| 361 | → | [`docs/reference/lazycodex-npm-reservation.md`](docs/reference/lazycodex-npm-reservation.md) |
+| 362 | → | [`docs/reference/omo-daemon.md`](docs/reference/omo-daemon.md) |
+| 363 | → | [`docs/reference/omo-home.md`](docs/reference/omo-home.md) |
+| 364 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
+| 365 | → | [`docs/reference/prompt-async-gate-rfc.md`](docs/reference/prompt-async-gate-rfc.md) |
+| 366 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
+| 367 | → | [`README.de.md`](README.de.md) |
+| 368 | → | [`README.es.md`](README.es.md) |
+| 369 | → | [`README.fr.md`](README.fr.md) |
+| 370 | → | [`README.it.md`](README.it.md) |
+| 371 | → | [`README.ja.md`](README.ja.md) |
+| 372 | → | [`README.ko.md`](README.ko.md) |
+| 373 | → | [`README.md`](README.md) |
+| 374 | → | [`README.pt-br.md`](README.pt-br.md) |
+| 375 | → | [`README.ru.md`](README.ru.md) |
+| 376 | → | [`README.zh-cn.md`](README.zh-cn.md) |
+| 377 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 378 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

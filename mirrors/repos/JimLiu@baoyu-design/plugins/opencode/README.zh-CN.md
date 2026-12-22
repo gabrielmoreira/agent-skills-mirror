@@ -6,7 +6,17 @@
 
 这是一个 OpenCode 插件（`opencode-open-artifacts`）。它基于 `@openartifactsai/harness-kit`，是 Harness API 上的完整适配器（L3），并自带 Open Artifacts 运行时（`@openartifactsai/cli`）。
 
-需要 OpenCode 2（已用 2.5.1 测试，包括 OpenCode Desktop 自带的命令行）。不支持 OpenCode 1：它的插件用的是另一套 API，也没有 `opencode plugin` 命令。
+需要 OpenCode 2。已在 2.5.1 和 2.6.6 验证原生工具可用。OpenCode 1 使用另一套插件 API。
+
+## OpenCode Desktop
+
+在 macOS、Windows 或 Linux 的 **Desktop 2.6.4 及以上版本**中，启用内置浏览器，并按提示为插件授权。插件通过 `server-rpc` 向本地 OpenCode 服务获取页面地址，通过 `embeds` 在聊天旁打开页面。插件文件变动后，Desktop 可能会再次请求授权。
+
+在本地会话里，agent 首次写入后，作品会在侧边浏览器里打开。要查看所有作品，在命令面板或侧边栏的 **+** 菜单中选择 **Open Artifacts 作品库**。
+
+使用 Desktop 2.6.0–2.6.3 时，请升级 Desktop 以使用这些窗口功能。若要在 **Desktop 2.5.1** 上保留这些功能，请把全局 `opencode.json` 或 `opencode.jsonc` 中已有的插件条目改为 `opencode-open-artifacts@0.33.1`（对象形式的条目只改 `package`）。固定版本期间请跳过 `agents update opencode`，以免替换该条目。
+
+如果作品没有在聊天旁打开，可以请 agent 发出作品的 `view_url`（HTTP 链接）。启用内置浏览器后，在会话中右键点击链接，选择 **Open in OpenCode's browser**。要打开作品库，在浏览器里访问同一地址，只保留协议、主机和端口，例如 `http://127.0.0.1:4800/`。端口以你的链接为准。
 
 ## 安装
 
@@ -24,7 +34,7 @@ opencode plugin add opencode-open-artifacts@<版本>
 { "plugins": ["/path/to/open-artifact/plugins/opencode"] }
 ```
 
-OpenCode 用它可执行文件里自带的 Bun 直接运行插件的 TypeScript。OpenCode Desktop 只为写在这个全局 `opencode.json` 里的插件运行它给窗口的那部分（`dist/gui-experimental.cjs`，由 `npm run build` 构建）；`opencode plugin add` 和 `agents install` 都写在这里，写在项目的配置里则不行。
+OpenCode 用自带的 Bun 直接运行服务端插件的 TypeScript。Desktop 通过同一个包的 `./gui-experimental` 导出加载窗口插件。
 
 ## 在 OpenCode Desktop 中启用预览卡片（可选）
 
@@ -39,7 +49,9 @@ OpenCode 用它可执行文件里自带的 Bun 直接运行插件的 TypeScript�
 }
 ```
 
-新开一个会话，让 OpenCode 预览一份幻灯片。在 OpenCode 2.5.1 中，插件会注册名为 `open_artifacts` 的本地 MCP 服务。打开 MCP Apps 后，模型除了三个原生工具，还能调用 `open_artifacts_ShowArtifact`。卡片通过 `ArtifactPreview` 加载幻灯片和已保存的 Data 表格图表。你可以在聊天里翻页、切换指标，要编辑或评论时在侧边浏览器里打开完整页面。
+新开一个会话，让 OpenCode 预览一份幻灯片。插件会注册名为 `open_artifacts` 的本地 MCP 服务。打开 MCP Apps 后，模型除了三个原生工具，还能调用 `open_artifacts_ShowArtifact`。卡片通过 `ArtifactPreview` 加载幻灯片和已保存的 Data 表格图表。你可以在聊天里翻页、切换指标，要编辑或评论时打开完整页面。
+
+如果在 2.6.6 里看到服务已连接却显示 `tools=0`，先检查项目实际生效的设置。在 macOS 或 Linux 的项目目录里运行 `opencode api experimental.flag.get --param directory="$PWD"`。若 `data.mcp_apps` 为 `false`，请检查项目配置里的 `experimental`。即使它只设了其他选项，也会整块覆盖全局设置。在项目已有的 `experimental` 里加上 `"mcp_apps": true`，检查 `OPENCODE_FLAGS` 是否含有 `-mcp_apps`，然后新开一个会话。预览服务可以独立于窗口插件运行。
 
 已有同名的 `open_artifacts` MCP 服务时，插件会保留原配置。移除 `options.preview` 即可停止注册这个额外的服务。要在升级时保留插件设置，可只改 `package` 里的版本号。如果使用 `agents update opencode` 或修复安装，请在插件条目被替换后重新添加选项。
 
@@ -54,10 +66,10 @@ OpenCode 用它可执行文件里自带的 Bun 直接运行插件的 TypeScript�
 | 命令 `/open-artifacts <类型> <要做什么>` | 把你的要求连同这个 skill 一起发出，模型拿到它的说明。 |
 | 会话状态 | 会话工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙；会话改名后页面上也是新标题，会话归档或删除后就 detach。OpenCode 自己的 `write`、`edit` 和 `patch` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 | 向模型提问的页面（`sample`） | 你允许页面使用 OpenCode 后，它的调用由 OpenCode 的 `generate.text` 回答，不进任何会话：用 OpenCode 的默认模型；页面要"你在用的模型"时，用做出这个作品的会话所用的模型；页面要的思考强度，在该模型有同名 variant 时作为它的 variant。OpenCode 在这里只收一条消息，所以页面的说明和各轮对话合成一条，每段标明角色；页面的工具也在这段文字里描述。只有文字：不收图片，回答一次整段到达。OpenCode 在这里不收输出上限，也不返回 token 用量。停止调用就停止这次请求。 |
-| OpenCode Desktop 里的页面 | `Artifact {action: "open"}`，以及 agent 第一次写入后自动打开的页面，显示在该会话标签页的侧边浏览器里，这个标签页会切到前面。会话消息里指向 Open Artifacts 页面的链接也在那里打开；**Open Artifacts 作品库**（在命令面板和侧边栏的 **+** 菜单里）在那里打开作品库页面，Open Artifacts 没在运行时先启动它；在首页、没有会话时，作品库在电脑的浏览器里打开。这是本包给 Desktop 窗口的那部分（`./gui-experimental`）。 |
+| OpenCode Desktop 2.6.4 及以上版本里的页面 | agent 首次写入或调用 `Artifact {action: "open"}` 后，Desktop 会切到对应的本地会话标签页，在侧边浏览器里显示作品。聊天中指向本机 Open Artifacts 页面的链接也在那里打开。**Open Artifacts 作品库** 会按需启动 Open Artifacts。在首页、没有会话时，作品库在系统浏览器里打开。 |
 | 从页面开新会话 | 作品页面上的 "New session in OpenCode" 在存放该作品的项目里开一个会话，用你选的模型：OpenCode 里能调用工具的聊天模型，模型的 variant 作为思考强度，起初选中 OpenCode 的默认模型。 |
 
-页面在哪里打开：在 OpenCode Desktop 里，在会话的侧边浏览器里。其他情况在电脑的浏览器里打开，agent 也会把 `view_url` 给你：OpenCode 的命令行和终端界面没有页面视图；没有哪个 Desktop 窗口显示着这个会话的标签页（最多等 8 秒），或者那个窗口的浏览器被关掉了；以及 Desktop 连接的其他服务器（不是它自己的）上的会话，它们的侧边浏览器会到那台服务器所在的电脑上找页面。
+agent 也会把作品的 `view_url` 给你。命令行和终端界面使用系统浏览器。窗口插件不可用或未获授权、窗口太窄、侧边浏览器已关闭或会话在其他服务器上时，Desktop 也会用系统浏览器打开作品。如果最近有窗口连接，插件最多等 8 秒，让显示该会话标签页的窗口应答。
 
 ## 作品放在哪里
 
@@ -81,10 +93,10 @@ daemon 里 OpenCode 的 profile 是 `packages/daemon/harnesses/opencode.json`（
 
 ## 构建和测试
 
-OpenCode 直接加载 `src/index.ts`。给 OpenCode Desktop 窗口的那部分 `src/gui.ts` 由 `scripts/build-gui.mjs` 打包成一个 CommonJS 文件 `dist/gui-experimental.cjs`（即 `./gui-experimental` 导出），Desktop 提供给插件的模块不打进去；`dist/` 不提交，npm 包里带着它。两部分通过插件的 RPC（`src/gui-rpc.ts`）通信。插件用到的 OpenCode 插件 API 在 `src/opencode.ts`（服务器部分）和 `src/opencode-gui.d.ts`（窗口部分）里声明，所以这个包不依赖 OpenCode 的任何副本。没有这个打包文件时 OpenCode 照样加载插件，页面在电脑的浏览器里打开。
+OpenCode 直接加载 `src/index.ts`。Desktop 读取 `gui/plugin.toml`（即 `./gui-experimental` 导出，契约版本 1.22），运行 `gui/init.js`，从 `gui/locales/{en,zh}.json` 加载翻译。npm 包原样分发这些文件。服务端 API 类型在 `src/opencode.ts` 里，服务端和窗口插件共用的 RPC 定义在 `src/gui-rpc.ts` 里。
 
 ```bash
-npm run build -- --only opencode              # dist/gui-experimental.cjs（属于 npm run build）
+npm run build -- --only opencode              # 校验 Desktop 插件文件（属于 npm run build）
 node --test plugins/opencode/test/*.test.ts   # 用假的 OpenCode、假的 Desktop 窗口和 kit 的假 daemon 测试（属于 npm test）
 npm run e2e -- --only opencode --no-browser   # 在真的 OpenCode 2 里测试（装了才跑；不运行 OpenCode Desktop 本身）
 ```

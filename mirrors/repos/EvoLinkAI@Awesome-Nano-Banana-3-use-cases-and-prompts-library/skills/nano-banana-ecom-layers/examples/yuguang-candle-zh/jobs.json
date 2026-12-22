@@ -1,0 +1,251 @@
+[
+ {
+  "id": "A-hero",
+  "stage": 1,
+  "out": "src/A-hero.png",
+  "refs": [],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Premium editorial still-life product photograph for a luxury home fragrance brand, vertical 3:4. A single scented candle in a heavy smoked-grey hand-blown glass tumbler (about 9 cm tall, 8 cm wide, thick rounded base), cream-white wax with a smooth surface, one cotton wick with a small calm lit flame. A small minimal off-white paper label on the glass printed with tiny dark letters: 'YUGUANG' on the first line and 'CEDAR · NO.01' on the second line. The candle stands on a low rectangular block of dark warm-grey honed travertine stone with visible natural pores. Behind it on the left, a loosely folded piece of oatmeal linen. In front on the right, a small sprig of dried cedar and a slim brushed-brass candle snuffer lying flat on the stone. Background: a deep warm charcoal plaster wall with a soft tonal gradient. Lighting: one warm low key light from the upper left, long soft shadows falling to the right, gentle candle glow on the stone. Calm, quiet, expensive mood; muted palette of charcoal, stone, oatmeal and brass. Composition: the candle sits in the lower-middle of the frame, the upper 45 percent of the frame is empty wall for a headline. Shot on medium format, 80 mm lens, f/8, product tack sharp. No other text, no logo besides the label, no watermark."
+ },
+ {
+  "id": "L0-bg",
+  "stage": 2,
+  "out": "layers/L0-background.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Use the supplied image as the sole reference. This is one layer of a three-layer reconstruction of that photograph. Keep the original full 3:4 portrait artboard, scale, and framing. Preserve the requested pixels' appearance, silhouettes, relative positions, exact orientation, colors, edges, and lighting. No recentering, cropping, margin changes, zoom, restyling, or new details. Output the opaque background layer only. Keep the exact charcoal plaster wall, the dark travertine stone block with its pores and edges, and the folded oatmeal linen. Remove the glass candle completely (glass, wax, wick, flame, label), its glow and its cast shadow, and remove the dried cedar sprig and the brass snuffer and their shadows. Fill only the areas these elements covered with matching travertine surface, linen and wall, continuing the existing light falloff. Cover the entire canvas edge to edge. No text, no objects added."
+ },
+ {
+  "id": "L1-candle",
+  "stage": 2,
+  "out": "layers/L1-candle.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "transparent",
+  "prompt": "Use the supplied image as the sole reference. This is one layer of a three-layer reconstruction of that photograph. Keep the original full 3:4 portrait artboard, scale, and framing. Preserve the requested pixels' appearance, silhouettes, relative positions, exact orientation, colors, edges, and lighting. No recentering, cropping, margin changes, zoom, restyling, or new details. All other regions must be transparent. Isolate only the candle: the smoked-grey glass tumbler, the cream wax, the wick, the lit flame and the paper label with its exact printed text. Keep the glass edges, reflections and thickness exactly. Exclude the stone, the linen, the wall, the cedar sprig, the snuffer and every cast shadow. Set all space beyond the candle silhouette to zero alpha; no checkerboard."
+ },
+ {
+  "id": "L2-props",
+  "stage": 2,
+  "out": "layers/L2-props.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "transparent",
+  "prompt": "Use the supplied image as the sole reference. This is one layer of a three-layer reconstruction of that photograph. Keep the original full 3:4 portrait artboard, scale, and framing. Preserve the requested pixels' appearance, silhouettes, relative positions, exact orientation, colors, edges, and lighting. No recentering, cropping, margin changes, zoom, restyling, or new details. All other regions must be transparent. Isolate only the small dried cedar sprig and the brushed-brass candle snuffer lying on the stone, together on this one layer. Exclude the candle, the stone, the linen, the wall and all cast shadows. Set all space beyond these two objects to zero alpha; no checkerboard."
+ },
+ {
+  "id": "BG2-snow",
+  "stage": 2,
+  "out": "bg/BG2-snow-window.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Match the reference photograph exactly in color grading, warm low key light from the upper left, soft long shadows to the right, camera height and lens, muted palette of charcoal, stone, oatmeal and brass. Empty interior scene with no candle and no products: a deep window sill made of the same dark honed travertine as the reference, inside a dim warm room at night. Through the large window behind, out-of-focus snowy pine trees and gently falling snow in cold deep blue, a few distant warm window lights as soft bokeh. Warm interior key light from the upper left on the sill. The clear empty stone surface in the lower middle of the frame is where a product will be placed later. Upper 45 percent of the frame is calm and uncluttered for a headline. Vertical 3:4, photographic, no text, no people."
+ },
+ {
+  "id": "BG3-linen",
+  "stage": 2,
+  "out": "bg/BG3-linen-morning.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Match the camera height, lens and composition of the reference photograph but make it a light, airy daytime version. Empty scene with no candle and no products: a low block of pale warm limestone in front of a softly draped pale oatmeal linen backdrop, soft winter morning window light from the upper left casting a faint, blurred shadow of bare branches across the linen. Muted palette of ivory, sand and soft grey with a hint of brass warmth. The clear empty stone surface in the lower middle of the frame is where a product will be placed later. Upper 45 percent of the frame is calm and uncluttered for a headline. Vertical 3:4, photographic, no text, no people."
+ },
+ {
+  "id": "F-notes",
+  "stage": 2,
+  "out": "scene/F-scent-notes.png",
+  "refs": [
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Match the reference photograph exactly in color grading, warm low key light from the upper left, soft long shadows to the right, camera height and lens, muted palette of charcoal, stone, oatmeal and brass. Still life of fragrance ingredients on the same dark honed travertine surface, seen from a slightly higher angle: on the left a split piece of raw cedar wood with fresh pale grain, in the middle a small heap of loose silver-needle white tea leaves, on the right a few warm translucent amber resin pieces. Arranged in a loose diagonal line from lower left to middle right, generous empty dark wall in the upper half. Vertical 3:4, photographic, no text, no candle, no people."
+ },
+ {
+  "id": "C1-lid",
+  "stage": 3,
+  "out": "layers/C1-candle-lid.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "transparent",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. Show the same candle unlit, with a matching slim matte brushed-brass lid resting on top of the glass. Straight front view at the same camera height and angle as the product reference. Product only on a fully transparent background, zero alpha around the silhouette, no cast shadow, no checkerboard, no other objects."
+ },
+ {
+  "id": "C2-trio",
+  "stage": 3,
+  "out": "layers/C2-trio.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "4:3",
+  "quality": "2K",
+  "background": "transparent",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. Show three candles from the same product line standing side by side in a slight arc, all unlit, all with identical vessel shape and identical label layout: left in smoked-grey glass with label 'YUGUANG' / 'CEDAR · NO.01', center in frosted milk-white glass with label 'YUGUANG' / 'WHITE TEA · NO.02', right in warm transparent amber glass with label 'YUGUANG' / 'AMBER · NO.03'. Front view, same camera height. Products only on a fully transparent background, zero alpha around the silhouettes, no cast shadow, no checkerboard."
+ },
+ {
+  "id": "H-giftbox",
+  "stage": 3,
+  "out": "scene/H-giftbox.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. A luxury gift box on the same dark travertine surface, seen from a three-quarter high angle: a rigid deep charcoal box with its lid set aside, a small debossed brass-foil word 'YUGUANG' centered on the lid, inside an oatmeal moulded paper insert holding three unlit candles of the line (smoked-grey, frosted milk-white and amber glass, each with the same small label), a folded cream card with no writing, a thin oatmeal cotton ribbon loosely draped. Generous empty dark wall in the upper part. Vertical 3:4, photographic, no other text."
+ },
+ {
+  "id": "G-macro",
+  "stage": 3,
+  "out": "scene/G-flame-macro.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. Extreme close-up macro of the same candle burning: a calm teardrop flame, the cotton wick, a clear even melt pool of cream wax reaching the glass wall, the thick smoked glass rim softly out of focus in the foreground, deep charcoal background with warm glow. Very shallow depth of field, flame and wax surface tack sharp. Vertical 3:4, no text visible."
+ },
+ {
+  "id": "E1-bath",
+  "stage": 3,
+  "out": "scene/E1-bath.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. The same lit candle placed on the wide edge of a dark travertine bathtub in a calm evening bathroom, soft steam rising from the water in the background, a folded oatmeal linen towel and a small brass dish beside it, warm dim light, no people. The candle sits in the lower third, upper part calm and uncluttered for a headline. Vertical 3:4, photographic, no other text."
+ },
+ {
+  "id": "E2-bedside",
+  "stage": 3,
+  "out": "scene/E2-bedside.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. The same lit candle on a dark walnut bedside table next to an open hardcover book lying face down and a pair of thin brass reading glasses, the corner of a bed with oatmeal linen bedding softly out of focus, dim bedroom at night lit only by the candle and a faint warm light from the upper left, no people. The candle sits in the lower third, upper part calm and uncluttered for a headline. Vertical 3:4, photographic, no other text."
+ },
+ {
+  "id": "E3-dinner",
+  "stage": 3,
+  "out": "scene/E3-dinner.png",
+  "refs": [
+   "layers/L1-candle.png",
+   "src/A-hero.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first reference image is the exact product: keep the same smoked-grey hand-blown glass tumbler, proportions, thick rounded base, cream wax and the same small off-white label with 'YUGUANG' and 'CEDAR · NO.01'. The second reference sets the photographic style: warm low key light from the upper left, soft long shadows, muted palette of charcoal, travertine stone, oatmeal linen and brushed brass, medium-format editorial still life. The same lit candle on a winter dinner table set for two: oatmeal linen tablecloth, handmade stoneware plates, two stemmed wine glasses with a little red wine, a small sprig of pine, out-of-focus warm string-light bokeh far in the background, evening, no people. The candle is in the lower-middle foreground and sharp, upper part calm for a headline. Vertical 3:4, photographic, no other text."
+ },
+ {
+  "id": "P-BG2",
+  "stage": 4,
+  "out": "comp/BG2-candle.png",
+  "refs": [
+   "bg/BG2-snow-window.png",
+   "layers/L1-candle.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first image is the background scene. Keep every pixel of it unchanged except where the product and its shadow go: same framing, same 3:4 canvas, same stone, window/linen and light. The second image is the product on a transparent background. Place this exact candle, unchanged (same smoked glass, same label text 'YUGUANG' / 'CEDAR · NO.01', same lit flame, same proportions), standing upright on the travertine window sill, horizontally centered in the frame, with its base about 70 percent down from the top of the frame, about 30 percent of the frame width wide. Make it sit firmly on the stone: a tight dark contact shadow under the base, a soft cast shadow falling to the right consistent with the warm key light from the upper left, a faint warm reflection of the flame glow on the stone and on the window frame. No other changes, no text added."
+ },
+ {
+  "id": "P-BG3",
+  "stage": 4,
+  "out": "comp/BG3-candle.png",
+  "refs": [
+   "bg/BG3-linen-morning.png",
+   "layers/L1-candle.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first image is the background scene. Keep every pixel of it unchanged except where the product and its shadow go: same framing, same 3:4 canvas, same stone, window/linen and light. The second image is the product on a transparent background. Place this exact candle, unchanged (same smoked glass, same label text 'YUGUANG' / 'CEDAR · NO.01', same lit flame, same proportions), standing upright on the pale limestone block, horizontally centered in the frame, with its base about 70 percent down from the top of the frame, about 30 percent of the frame width wide. Relight it to match this soft daylight scene from the upper left, and make it sit firmly on the stone: a tight contact shadow under the base and a soft cast shadow falling to the right. Keep the flame lit but subtle in daylight. No other changes, no text added."
+ },
+ {
+  "id": "P-trio",
+  "stage": 4,
+  "out": "comp/BG3-trio.png",
+  "refs": [
+   "bg/BG3-linen-morning.png",
+   "layers/C2-trio.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first image is the background scene. Keep every pixel of it unchanged except where the product and its shadow go: same framing, same 3:4 canvas, same stone, window/linen and light. The second image shows three candles of one product line on a transparent background. Place these exact three candles, unchanged (same glass colors, same labels and text, same proportions, same order: smoked grey, frosted white, amber), standing upright side by side on the pale limestone block, centered horizontally, bases about 74 percent down from the top of the frame, the group about 72 percent of the frame width wide. Match the soft daylight from the upper left, with tight contact shadows and soft cast shadows to the right, light passing through the amber glass. No other changes, no text added."
+ },
+ {
+  "id": "A-lid",
+  "stage": 4,
+  "out": "src/A-hero-lid.png",
+  "refs": [
+   "src/A-hero.png",
+   "layers/C1-candle-lid.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "The first image is a finished product photograph. Keep it exactly the same: same framing, same 3:4 canvas, same wall, linen, travertine stone, cedar sprig, brass snuffer, same light and every shadow. Change only the candle: it is now unlit (no flame, no flame glow) and has the matching slim matte brushed-brass lid from the second reference image resting on top of the glass. Keep the candle's glass, label text 'YUGUANG' / 'CEDAR · NO.01', size and position exactly as in the first image, and keep its contact shadow and cast shadow on the stone. No other changes, no text added."
+ },
+ {
+  "id": "W-main",
+  "stage": 5,
+  "out": "src/W-white-main.png",
+  "refs": [
+   "src/A-hero-lid.png"
+  ],
+  "size": "1:1",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "E-commerce main product image. The exact candle from the reference photo (same smoked-grey glass tumbler, same cream wax, same label 'YUGUANG' / 'CEDAR · NO.01', same matte brushed-brass lid on top), alone, standing on a pure white seamless studio background, centered, filling about 62 percent of the frame height, straight front view at the same camera height. Soft large studio light from the upper left, a natural soft contact shadow under the base and a faint shadow falling to the right on the white floor. Clean, premium, no props, no text besides the label."
+ },
+ {
+  "id": "S-spec",
+  "stage": 5,
+  "out": "scene/S-spec.png",
+  "refs": [
+   "src/A-hero-lid.png"
+  ],
+  "size": "3:4",
+  "quality": "2K",
+  "background": "opaque",
+  "prompt": "Match the reference photograph's style exactly: deep warm charcoal plaster wall, dark honed travertine, warm low key light from the upper left, soft long shadows, muted charcoal, stone and brass palette. The same candle with its brushed-brass lid (same glass, label 'YUGUANG' / 'CEDAR · NO.01') stands small on the far right edge of a long low travertine ledge in the upper-right part of the frame, about 18 percent of the frame width. The whole left side and the lower two thirds of the frame are calm, dark, empty wall and shadow for a specification table. Vertical 3:4, photographic, no other objects, no text."
+ }
+]

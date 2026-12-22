@@ -173,7 +173,11 @@ the original is out of sight (an ignored `reference/` folder, an executable with
 its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
 `entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
 flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
-`commands` and `flags` in the same file, read from the original's source.
+`commands` and `flags` in the same file, read from the original's source. The obligations cover
+the code `analyze` plans: the published code by default, so a private package of scripts is not
+listed. For a port of part of the repository, put the `analyze` options in the same file
+(`package = ["tool"]`, `include = ["src/**"]`, `exclude = ["scripts/"]`) so `obligations`,
+`--check`, `waive`, `attest`, `app record` and `app lift` all read the same scope.
 
 ## 4. Build the front door
 

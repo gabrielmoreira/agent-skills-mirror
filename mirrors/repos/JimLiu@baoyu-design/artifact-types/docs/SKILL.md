@@ -59,7 +59,7 @@ anything else. `open-artifacts <command>` below is a command of it; under a host
 | `open-artifacts batch <root> <call>` | Several members in one go, all or nothing: new tabs, their content, renames, dropdown lists (`reference/tabs.md`). |
 | `open-artifacts delete <root> '{"ref": {"object": "file", "id": "<tab>"}}'` | Removes a tab (a doc keeps at least one). |
 | `open-artifacts upload <root> <file>…` | Stores an image or a video for the doc; prints its `/_blob/<id>` url first. See Pictures. |
-| `open-artifacts check <root>` | Reads `doc/doc.json` and every tab the way the page does; one line per finding, exit 1 on errors. |
+| `open-artifacts check <root>` | Reads `doc/doc.json` and every tab the way the page does (also warns on empty or orphaned footnotes); one line per finding, exit 1 on errors. |
 
 The other commands are in `reference/cli.md`.
 
@@ -115,20 +115,16 @@ When a visual helps the reader decide, describe it in the pending block's `inten
 `reference/chart-definition.md` for comparisons, trends and data tables, or `reference/diagram.md` for an
 SVG diagram with labels people can edit. A fenced `mermaid` block also works for a flow or sequence.
 Use a numbered list for a fixed sequence of steps and a table when readers need to look up individual values.
-Tables can extend beyond the text. In the editor, drag the handles to move rows and columns or resize the table.
-See `reference/writing.md` under Tables for column widths and the controls on the page.
-
-The floating toolbar offers **Text color**, **Fill color** and **Link options → Copy link to selection**.
-By default, pinching over the text or the bottom toolbar scales the document from 50% to 200%.
+Tables' widths and controls, and the page's colour and zoom tools: `reference/writing.md` (Tables; Type and
+paragraph styles).
 For the **Selection** tools in **More → Review**, writing with a model or catching up on discussions, read
 `reference/model.md`. The agent can still write and suggest edits through the calls below without a model on the page.
 
-A long tab that a reader will jump around in can take a table of contents: an empty fenced `toc` block, usually
-right after the title, which the page and every export draw from the tab's headings. Never write the list of
-headings yourself (`reference/writing.md`, A table of contents). Detail most readers can skip, when someone asks
-for parts that fold, goes in toggles: `<details><summary>Title</summary>`, the body, `</details>` (`reference/writing.md`,
-Toggles). A source or an aside that would break the sentence goes in a footnote: `[^1]` after the words and a line
-`[^1]: The note.`, which the page numbers (`reference/writing.md`, Footnotes).
+A long tab a reader will jump around in can take a table of contents: an empty fenced `toc` block, usually right
+after the title, drawn from the tab's headings by the page and every export (never write the list yourself). Detail
+most readers can skip, when someone asks for parts that fold: toggles, `<details><summary>Title</summary>`, the body,
+`</details>`. A source or an aside that would break the sentence: a footnote, `[^1]` after the words and a line
+`[^1]: The note.`, which the page numbers. Each in full: `reference/writing.md`.
 
 `batch` in the birth runs its members too: new tabs, and dropdown lists a chip can name (`reference/tabs.md`, In
 the birth).
@@ -142,7 +138,7 @@ refused (`chip_place`).
 | `type` | Where | Fields |
 |---|---|---|
 | `pending` | alone on its line | `intent`: what the section will hold. Shown as a placeholder until replaced; an export leaves it out and counts it in `notes`. |
-| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional `caption`, `align` (`left`, `center`, `right`) and `width` (`small`, `medium`, `large`, `full` or a pixel count, with `1200` spanning the page). Optional `height` measures the drawing in pixels, excluding its caption. Read `reference/charts.md` before updating data or changing a file-backed chart. |
+| `embed` | alone on its line | `ref` is `node/<id>` or `node/$lid:<alias>` for a chart or diagram, with an optional inline-editable `caption`, `align` (`left`, `center`, `right`) and `width` (`small`, `medium`, `large`, `full` or a pixel count, with `1200` spanning the page). Optional `height` measures the drawing in pixels, excluding its caption. Read `reference/charts.md` before updating data or changing a file-backed chart. |
 | `paragraph` | alone on its line | An empty paragraph whose id you want (`keys`). |
 | `date` | in text | `value`: `YYYY-MM-DD`. |
 | `mention` | in text | `user: "me"` (the person at this computer, for whom you act), or `ref: "file/<tab id>"`, a link to a tab (`file/$lid:<alias>` at birth). Read back, a chip a person put in carries the name it showed as `label`; a link chip always shows its tab's current name. |
@@ -250,9 +246,21 @@ comes across from each format, what stays behind, and the `notes` to pass on.
 
 ## Pictures
 
-Use the ID from `upload` in `![description](blob/<id>)` for pictures, MP4 or WebM.
-Read `reference/files.md` for formats, sizing, cropping and exports.
-`![title](<YouTube link>)` plays the video in the page (`reference/files.md`).
+Use the ID from `upload` in `![description](blob/<id>)` for pictures, MP4 or WebM. A captioned figure in one op:
+`<figure>` around an image (or an embed chip) and its `<figcaption>…</figcaption>`.
+`![title](<YouTube link>)` plays the video in the page. Formats, sizing, cropping, exports: `reference/files.md`.
+
+## Generated media
+
+From the status above, use:
+
+- **image** for a header picture or an illustration (`reference/files.md`, Making a picture).
+- **video** for a short clip (`reference/files.md`, Making a clip).
+- **transcript** for a meeting or interview recording they give you, to write the doc from.
+
+Only where the doc needs them; each call spends the person's account: `draft` first, one batch, no remaking. The usual
+rules on real people, trademarks and copyright hold; every picture gets alt text. Never promise a kind the status
+doesn't list.
 
 ## Exporting
 

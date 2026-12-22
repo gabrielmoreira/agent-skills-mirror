@@ -21,7 +21,8 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 - `open-artifacts harness list [--json]` shows the profile in effect for each harness and where it comes from.
 - `open-artifacts harness remove <name>` removes the file in `<home>/harnesses/`; the shipped profile is in effect again.
   A shipped profile is never removed.
-- `harness add` and `harness remove` are the person's decisions: run inside an agent's session they are refused.
+- In an agent session, `harness add` and `harness remove` require `agentAccess: "full"`. Only a person sets
+  [agent permissions](../settings.md#agent-permissions). A harness profile or a project cannot grant them.
 
 ## Fields
 
@@ -47,6 +48,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `sessionWorkspace` | `"codex-rollout"` | **no** | how to find a session's folder when nothing said it |
 | `sessionInfo` | `"antigravity"` \| `"codex"` \| `"claude-code"` | **no** | how to read what the person knows a session by: its title in its app, its model and reasoning effort, from that app's own records on this computer. The Shell's bar, its Ask pane and a page's comment threads show them while the session works on the artifact, to the owner on this computer only |
 | `caps` | `AdapterCaps` | yes | how far the harness goes in each dimension ([Harness API](harness-api.md#adaptercaps)) |
+| `agentMedia` | `("speech" \| "transcript" \| "image" \| "music" \| "sfx" \| "video")[]` | yes | the media kinds the app's agent makes with tools of its own, built into the app ([below](#agentmedia)); text only, no permission |
 | `policy` | `{ offer?, reuse?, artifacts?, roles?, confirm? }` | yes | rules that are data ([below](#policy)) |
 | `rules` | string, at most 4000 characters | yes | rules that are text: delivered first in MCP `initialize` instructions, `skill.get`, `quickstart`, `publish` and `adopt`, where they win over the instructions that follow; they change no permission |
 | `commands` | string[] | yes | the harness's command names, e.g. `["artifact"]` |
@@ -142,6 +144,19 @@ Carbon and Hydrogen at their thinking levels, for example), in its order, asked 
 (`GetAvailableModels`, its `agentModelSorts`); when that does not answer, Antigravity's own tiers, Flash Lite, Flash and
 Pro. The conversation id the command prints becomes the owner; the conversation's hooks then register it with the daemon as any
 conversation's do. Checked by hand against Antigravity 2.37.0 on macOS; not on Windows or Linux.
+
+### `agentMedia`
+
+The kinds the app's agent makes itself, with tools the app has built in (included with the app, not an API billed per
+call): `["image"]` for an agent that draws pictures. It changes only what the agent is told: the status section of a
+type's instructions (and the `media` answer's `first` and `app`) puts the agent's own tool first for those kinds, and
+the person's source after it for what that tool cannot do, unless the person wants a kind always from their source
+(`models.json` `media.prefer`). The agent stores what its tool made with `upload` and `provenance: {kind, app: true}`,
+recorded as made by the app. It is not `caps.media`, which is an adapter that makes media for the daemon's `media`
+calls ([media from your app](../integrating/media-adapter.md)). Nothing probes the agent's tools: a profile says this
+only where the app's own documents say its agent has them.
+
+Shipped profiles that say `["image"]`: Codex, Antigravity, Doubao Work, MiniMax Code, Grok Build. <!-- agent-media-apps -->
 
 ### `generate`
 

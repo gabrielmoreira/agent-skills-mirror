@@ -64,7 +64,9 @@ working folder was not measured; when it does not, the agent sends the files thr
 [Settings](../../docs/settings.md).
 
 If several conversations share the MCP server, Open Artifacts uses the conversation ID or a unique match from the
-hooks. When it cannot tell the conversations apart, the new artifact stays unowned. Check `root` in the publish
+hooks (ignoring finished conversations whose `Stop` hook has run, as well as subagent conversations such as the
+`browser` or `image-generator` subagents). Only when multiple root conversations are running concurrently and cannot
+be told apart does a new artifact stay unowned. Check `root` in the publish
 result. Without a known workspace the default is your Open Artifacts folder. Comments wait until a conversation
 takes over. In the Ask pane, pick the intended conversation under **Recent sessions** if available. If the
 conversation can identify itself to Open Artifacts, you can also paste the take-over prompt there.
@@ -77,6 +79,15 @@ Taking over keeps the files where they are.
   - `ShowArtifact` declares Antigravity MCP App entrypoints (`global` and `aux_pane`), so **Open Artifacts** appears in Antigravity's left sidebar (full page) and side pane `+` menu. Launched directly, it shows the same library page as the DSH plugin, Open Artifacts Desktop and the daemon's own address (`http://127.0.0.1:<port>/`): the running runtime's version beside the title (clicking it opens the changelog; a small dot marks notes not opened yet), **Make something new** type tiles, artifact cards with thumbnails, search, filters, a New button (+) listing the types as the tiles do, the runtime update offer, under the title an Artifacts tab (the library) and a Settings tab (Models, Access & limits, Usage, Types, About; see [Settings](../../docs/settings.md#settings-on-the-home-page)). In the side pane, narrower than 600 pixels, the page lays itself out for it: a bar with search and settings, New chips with **More…**, the official templates as rows with **Use**, **Recent** and **All artifacts ›**, and its dialogs over the whole pane ([In a side panel](../../docs/library.md#in-a-side-panel)). A card opens the artifact in the same view, with no top bar of the view's own: the artifact's bar starts with a home icon back to the library, and its title menu has **Open in browser**; a type tile makes an untitled artifact of that type and opens it (an editor that starts blank opens ready to edit, any other type opens on its hand-over prompt);
 - `skills/open-artifacts/`: the skill, carrying the daemon;
 - `hooks.json`: `SessionStart`, `PreInvocation` and `Stop`.
+
+## Pictures
+
+Antigravity makes pictures with an image tool of its own, included with the app (its profile's
+[`agentMedia`](../../docs/spec/profile.md#agentmedia)). So an artifact's instructions tell its agent to use that first,
+at no extra cost to you, and store the file with `upload` (`provenance: {kind: "image", app: true}`); an image source
+set up in Settings → Models makes what the app's tool cannot (reference pictures, a transparent background), or every
+picture when you choose **Always this source** there
+([Media](../../docs/settings.md#media-sound-pictures-and-video)).
 
 ## Opening artifacts
 

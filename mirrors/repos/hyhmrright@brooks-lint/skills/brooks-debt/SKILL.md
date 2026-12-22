@@ -18,21 +18,25 @@ metadata:
 
 ## Setup
 
-Read in order:
+Batch the checklist and guide below with root `.brooks-lint.yaml` and numbered
+sources. Apply config first. Reuse reads and expand only for missing evidence.
+From this skill directory use the equivalent of
+`cat ../_shared/reading-plan.md debt-guide.md ../_shared/finding-identity.md`.
 
-1. `../_shared/common.md` — Iron Law, Project Config, Report Template, Health Score
-2. `../_shared/source-coverage.md` — book coverage, exceptions, tradeoffs
-3. `../_shared/decay-risks.md` — symptom definitions and source attributions
-4. `debt-guide.md` (this directory) — the debt classification framework
+For ties or ranges optionally call `debtEstimate({pain, spread, setup, saved, upkeep})`
+from `../_shared/checks.mjs` in Node. Supply each factor as 1–3 or [low, high].
+Use measured integer units for setup and per-repeat gross savings and upkeep.
+Omit unknowns. Read priority as inclusive bounds and breakEven as whole repeats.
+Null means unknown. Do not order overlapping ranges by payback.
 
 ## Process
 
 **Scope:** if the user did not describe the codebase or point to specific areas, apply
 Auto Scope Detection (`../_shared/common.md`) first.
 
-1. Scan for all six decay risks (Step 1 of the guide); list every finding before scoring
+1. Scan for all six decay risks (Step 1 of the guide); trace change burdens and merge duplicate causes before scoring
 2. Apply the Pain × Spread priority formula and classify debt intent (Steps 2–3 of the guide)
-3. Group findings by decay risk (Step 4 of the guide)
+3. Group by risk and order repayments by prerequisites and evidence (Step 4 of the guide)
 4. Output using the Report Template from common.md, plus the Debt Summary Table
 
 **Mode line in report:** `Tech Debt Assessment`

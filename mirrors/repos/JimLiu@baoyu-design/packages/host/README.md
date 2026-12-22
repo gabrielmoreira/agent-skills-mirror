@@ -5,6 +5,8 @@ you control: an EC2 or Lightsail instance, any VPS, or a machine at home. People
 with them, edit and comment together, and share by email, group, domain or link. Agents work with the same artifacts
 through the remote MCP endpoint, or through a computer's local daemon that is linked to the host.
 
+For your own second device, the local daemon can [serve your library over HTTPS](../../docs/settings.md#open-your-library-over-https) without running a host. A host adds separate accounts, site permissions and availability when your computer is off.
+
 **What the host is:**
 
 - one process;
@@ -143,6 +145,13 @@ Agents can list the types available to them by calling `Artifact {action: "list"
 A page that declares `sample` asks a model with
 the viewer's own key, which their browser keeps and calls the endpoint with (`OA_SAMPLE`, `OA_SAMPLE_ENDPOINTS`; see
 `docs/hosting.md`, "Pages and editors that ask a model").
+
+A page that declares `media` makes speech, transcripts, pictures, music and sound effects for the owner and editors of
+the artifact, with the viewer's own key (the browser calls the provider, never this server) or with a host plugin's
+`media`, the site's own source, which comes first for its kinds (`OA_MEDIA`, `OA_MEDIA_ENDPOINTS`; see
+`docs/hosting.md`, "Pages and editors that make media", and `docs/plugins.md`). What is made is stored as the
+artifact's uploads. Video is not made on a site (a clip takes minutes, and a closed tab would lose one already paid
+for): a call is refused `unsupported`, saying to make it on a computer, where a Link-published artifact syncs it here.
 
 ## On a home or office network
 
@@ -323,8 +332,10 @@ made with it is still needed.
 | `OA_PAGE_NETWORK` | `self` | What a `page` artifact may fetch: `self` (its own origin only) or `https` (any https origin too). |
 | `OA_PAGE_CDN_ORIGINS` | none | https origins, comma-separated, a `page` artifact may load scripts, stylesheets and fonts from (a CDN), without being able to fetch from them. |
 | `OA_TYPES_PUBLISH` | `admins` | Who may publish a type to the site: `admins`, `members` or `off`. Always `off` with `OA_CONTENT_SAME_SITE=true`. Published types live in `<OA_DATA_DIR>/types/<uid>/<version>/`; their pages fetch only what their manifest's `openArtifacts.network` lists. |
-| `OA_SAMPLE` | `viewer-key` | Whether a page's `sample` and an editor's model features work on the site: `viewer-key` (each viewer adds their own key, kept in their browser; the browser calls the endpoint, never this server) or `off` (no Models section in the home page's Settings, no dialog; a page's call rejects `tools_unavailable`). The start-up line `models:` says which. |
+| `OA_SAMPLE` | `viewer-key` | Controls a page's `sample` calls and the editor features that use them. With `viewer-key`, each viewer keeps their key in the browser and calls the endpoint directly. With `off`, calls return `tools_unavailable` without a prompt. Media sources and their consent prompts work independently. The start-up line `models:` shows the setting. |
 | `OA_SAMPLE_ENDPOINTS` | any https | Comma-separated origins a viewer may use as a model endpoint (`https://api.openai.com,https://gateway.example.com`); the app origin's `connect-src` allows exactly these. Unset: any https endpoint (`connect-src https:`). |
+| `OA_MEDIA` | `viewer-key` | Whether a page's `media` and an editor's media features may use a viewer's own key on the site: `viewer-key` (each viewer adds their own key in Settings → Models, kept in their browser; the browser calls the provider, never this server) or `off` (no media rows in Settings; a page has no `media`, except the kinds a host plugin's `media` makes). Only the owner and editors of an artifact make media for it. The start-up line `media:` says which, and names the plugin's kinds. |
+| `OA_MEDIA_ENDPOINTS` | any https | Comma-separated origins a viewer's media source may be at; the app origin's `connect-src` allows these (with `OA_SAMPLE_ENDPOINTS`'s). Unset: any https origin. |
 
 ### Remote MCP
 
@@ -595,7 +606,8 @@ After `publish`:
 - The local folder becomes a working copy of the hosted artifact, and the host becomes the authority for it.
 - Your local edits are pushed to the host, and changes made on the host come back down to the folder.
 - If your change and the host's change collide, the host's version wins. Your version is kept under
-  `_agent/conflicts/` in the folder.
+  `_agent/conflicts/` in the folder. The daemon rechecks the local file after downloading the host's version
+  and discards replies from a sync that stopped while the request was in flight.
 - The `doc/` and `sheet/` folders become a read-only mirror of the host.
 - If a local file cannot be replaced, the daemon backs off for that artifact. The next attempt checks both the
   working copy and the latest host manifest. See [how to check sync status](../../docs/connecting-agents.md#check-that-a-change-on-your-computer-reached-the-site).
@@ -613,15 +625,12 @@ leaves delivery to Link or remote MCP.
 default; with one remote, that one is always the default). `open-artifacts remote auto on` publishes every artifact
 created from then on to the default remote by itself, in the background.
 
-Publishing, unpublishing, connecting or removing a site, the default site, automatic publishing and a dashboard's
-data are the person's decisions:
+The local CLI checks [agent permissions](../../docs/settings.md#agent-permissions) for commands from agent sessions.
+The host continues to enforce account permissions, scopes and plugin policies.
 
-- Run inside an agent's session (the command sees a variable the agent app sets, such as `CLAUDECODE`,
-  `CLAUDE_CODE_SESSION_ID`, `CODEX_THREAD_ID` or `ANTIGRAVITY_CONVERSATION_ID`), `publish`, `unpublish` and
-  `remote add` / `remove` / `default` / `auto` are refused, with a sentence telling the agent to ask the person. A
-  person's own terminal has none of these variables. The person can let agents publish and unpublish on one site with
-  `"remotes": {"<name>": {"agentMayPublish": true}}` in `<OPEN_ARTIFACTS_HOME>/settings.json`; the other decisions
-  have no override.
+- In protected mode, an individual site can allow live publishing and withdrawal with `agentMayPublish`.
+  Sharing access delegates artifact and folder shares. Full access also delegates CLI administration and explicit
+  publication of live rows with `share --data`.
 - `publish` of a dashboard with live data asks at a terminal whether its rows go to the site too; with no terminal
   (or in an agent's session) the dashboard is published without its rows, and the command says how to add them.
 - The daemon writes every publish, unpublish, data confirmation, site change and automatic-publishing change to
@@ -733,6 +742,9 @@ Some local-app features have no meaning on a shared server, so the host leaves t
 
 Data stays in `OA_DATA_DIR`, the `/data` volume in Docker, across upgrades. The catalog's schema migrates by itself
 when the new version starts. Back up first.
+
+On [Cloudflare](../../docs/hosting-cloudflare.md), requests can check the D1 schema concurrently on first use.
+The Worker caches only a completed check, so another request can proceed if the first one stops.
 
 A host set up before 0.23 without `OA_DATA_DIR` keeps its data in `~/.open-artifact-host`, the old name. It goes on
 using that folder while there is no `~/.open-artifacts-host`; nothing is moved. To use the new name, stop the host and

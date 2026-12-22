@@ -2,6 +2,8 @@
 
 [English](connecting-agents.md)
 
+要在私有网络里的另一台设备上打开原来的作品库，可以用[内置 HTTPS 入口](settings.zh-CN.md#通过-https-打开自己的作品库)。无需部署站点，Agent 仍通过本机回环接口连接。
+
 **做完以后**，你电脑上的 Open Artifacts 连上了一个站点，你发布的作品有了一个网址，电脑关机也能打开；如果你愿意，新建的
 作品还会自动发布。没法在本地运行 Open Artifacts 的 Agent，可以通过远程 MCP 使用站点。
 
@@ -12,8 +14,8 @@
 >
 > - 这些要问，不要猜：连哪个站点、给它起什么名字；新建的作品要不要自动发布；仪表盘的数据能不能放到站点上（查询结果会
 >   被所有能打开它的人看到）。
-> - 只有人能做：在站点上批准这台电脑；打开“自动发布新建的作品”；选择默认站点；发布仪表盘的数据；批准远程 MCP 客户端。
->   工具故意不让 Agent 做这些。
+> - 在站点上批准这台电脑或远程 MCP 客户端需要本人操作。本机 Agent 需要[完整访问](settings.zh-CN.md#agent-权限)和用户明确要求，
+>   才能开启自动发布、选择默认站点或通过 `share --data` 发送仪表盘的实时数据。
 > - 不要打印密钥：Link 令牌（`oa_rt_…`）和 OAuth 令牌。令牌放在权限 600 的 `preset.json` 里；告诉人路径。
 > - 每一步确认后再做下一步。同一步失败两次就停下来报告。
 
@@ -221,7 +223,7 @@ Published to work: https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
 
 这台电脑已经有的作品，用它的 id 发布：`open-artifacts publish art_0mwrnigw79b6e26beae1fac85` 回答
 `Published to work: https://artifacts.example.com/a/art_0mwrnigw79b6e26beae1fac85`。`--remote <name>` 指定默认站点以外的
-站点。在分享面板里：**发布到网上 > 发布**。除非人为那个站点允许过（见下文），Agent 不能自己发布。
+站点。在分享面板里：**发布到网上 > 发布**。Agent 发布作品需要单独的站点授权，或[允许分享或完整访问](settings.zh-CN.md#agent-权限)。
 
 **检查：** `open-artifacts remote status` 列出了它：
 
@@ -266,6 +268,7 @@ work (https://artifacts.example.com): signed in as Owner, connected
 - 如果同步中途失败，daemon 会记住哪些文件已经传到站点。等它重试其他文件时，你可以继续编辑已经传好的文件。
   从站点下载到电脑的改动，Agent 下次读取作品时仍能在 `changed_files` 里看到。
 - 两边改了同一处时，以站点的版本为准，你的版本保存在文件夹的 `_agent/conflicts/` 里。
+  文件下载期间你保存的本地修改也会保留。Agent 会收到通知，知道哪些文件有冲突。
 - 在你电脑上打开这个作品（本地端口上的 `/a/<id>`），站点连得上时会跳到网址；连不上时，本地页面显示工作副本，改动先等着。
 - Agent 的截图和导出仍然在你的电脑上、用工作副本完成。
 - 分享在站点上设置：打开网址，在那里点**分享**。
@@ -279,11 +282,10 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 **预期：** `Unpublished open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e; it opens at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e again.`
 站点上那份进了站点的回收站，网址失效。文件夹保留，带着站点上的最新改动。之后还可以再发布。
 
-### 在 Agent 的会话里，这些命令会被拒绝
+### Agent 会话里的命令
 
-有 shell 的 Agent 也能运行这个命令行，所以命令行会查找 Agent 应用给 Agent 的命令设置的变量，只要设了其中一个，就拒绝
-`publish`、`unpublish`、`remote add`、`remote remove`、`remote default` 和 `remote auto`（以及它们的新写法：`site add | login | logout | remove | default | enable | disable`，和带 `--site` 的 `share`）。完整列表
-（`packages/daemon/src/agent-session.ts`）：
+命令行通过 Agent 应用设置的变量识别会话。默认的保护模式下由用户自己分享和管理。在 [Agent 权限](settings.zh-CN.md#agent-权限)
+中选择 `sharing` 可以委托分享和发布实时作品，`full` 还允许使用管理命令。变量列表来自 `packages/daemon/src/agent-session.ts`。
 
 | 变量 | 由谁设置 |
 | --- | --- |
@@ -303,22 +305,24 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 `remote status`、`remote list`、`daemon …` 和 Agent 自己的工具不受影响。在这里只设了 `CLAUDE_CODE_SESSION_ID` 时运行过：
 
 ```
-open-artifacts: Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
+open-artifacts: This requires Full access in Settings → Access & limits → Agent permissions.
+Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
 Ask the person to switch it in an artifact’s Share panel, or to run `open-artifacts remote auto on` in their own terminal.
 ```
 
 设了 `CODEX_THREAD_ID` 时：
 
 ```
-open-artifacts: Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
+open-artifacts: This requires Allow sharing or Full access in Settings → Access & limits → Agent permissions.
+Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
 Ask the person to unpublish it from the artifact’s Share panel, or to run `open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e` in their own terminal.
 ```
 
-命令以状态 1 结束。**Agent 接下来该做的：**把第二行原样转告给人（用分享面板，或者在他们自己的终端里运行那条命令），然后
+命令以状态 1 结束。Agent 应把最后一行转告用户，方便他们打开分享面板或在自己的终端里运行那条命令，然后
 等着。不要取消那个变量、不要改 `settings.json`、也不要直接调用 daemon 的接口来绕过它。人说做好了之后，用
 `open-artifacts remote status` 检查（在 Agent 会话里可以运行）。
 
-`agentMayPublish`（见下文）只对那一个站点放行 `publish` 和 `unpublish`（以及对实时分享的 `share <id> --site <site>` 和它的 `--stop`）；其他几个没有办法放行。这是护栏，不是锁：Agent 以
+`agentMayPublish`（见下文）只对那一个站点放行 `publish` 和 `unpublish`（以及对实时分享的 `share <id> --site <site>` 和它的 `--stop`）；修改邀请或转换分享方式需要允许分享或完整访问。这是护栏，不是锁：Agent 以
 这个人自己的系统用户运行。每次发布、取消发布、数据确认和站点变更，daemon 都会连同是谁要求的一起记进日志
 （`asked by the open-artifacts command line, route …`）。
 
@@ -330,8 +334,8 @@ connectors to everyone the dashboard is shared with. Publish the data too? [y/N]
 Its live data was not published: the page there shows no figures until the person publishes the data, from the dashboard's Share panel ("Publish its data") or with `open-artifacts publish art_…` in their own terminal, which asks.
 ```
 
-在 Agent 会话里（`agentMayPublish` 放行了发布时），这行末尾还有 “An agent session never publishes a dashboard's data.”
-仪表盘这几行读自 `packages/daemon/src/agent-session.ts`，没有运行（写这篇指南时没有发布带实时连接器的仪表盘）。
+Agent 使用 `publish` 时不会附带尚未确认的实时数据。拥有完整访问权限且用户明确要求发布数据时，可以用
+`open-artifacts share <id> --site <site> --sync live --data --yes`。
 
 ### 给已发布的作品改名
 
@@ -358,8 +362,8 @@ Its live data was not published: the page there shows no figures until the perso
   **预期：** `New artifacts are now published to work by themselves (artifacts made before are left as they are).`
   `remote auto off` 回答 `New artifacts are published only when you publish them.`
 
-  分享面板里有同样的开关 **自动发布新建的作品**，连了不止一个站点时还有 **默认站点** 选择框。没有哪个 Agent 工具能改
-  这两项。这个开关在设置里是 `sharing.autoShare`（`auto` 或 `manual`）；旧的 `cloud.publish` 仍然会被读取，`config set sharing.autoShare auto` 和 `remote auto on` 做的是同一件事。
+  分享面板里有同样的开关 **自动发布新建的作品**，连了不止一个站点时还有 **默认站点** 选择框。具备完整访问权限的 Agent 可以通过本机命令行更改这两项。
+  这个开关在设置里是 `sharing.autoShare`（`auto` 或 `manual`）；旧的 `cloud.publish` 仍然会被读取，`config set sharing.autoShare auto` 和 `remote auto on` 做的是同一件事。
 
 - **允许 Agent 发布。** 默认情况下，`Artifact {action: "share", url, cloud: "<site>"}` 会被拒绝，提示
   “Only the person publishes an artifact to the cloud”。人可以在 `<OPEN_ARTIFACTS_HOME>/settings.json` 里为某一个站点允许：
@@ -532,7 +536,9 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 `mcp add --transport http`），见应用自己的文档。
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
-（`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。浏览器里的客户端
+（`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。
+`Artifact {action: "call", name: "media"}` 会以 `unsupported` 拒绝：媒体在电脑上或某个人的浏览器里生成
+（[用模型或连接器的页面](#用模型或连接器的页面)）。浏览器里的客户端
 必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。通过 `OA_FRAME_ANCESTORS` 允许[门户嵌入作品](hosting.zh-CN.md#在门户中嵌入作品)
 不会授予 MCP 访问权。OAuth 授权和电脑批准仍在框架外完成。
 
@@ -619,6 +625,12 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
   [调用模型的页面和编辑器](hosting.zh-CN.md#调用模型的页面和编辑器)。
 - 站点**不提供 `mcp`**：每次调用都以 `server_not_connected` 拒绝。和 Data 仪表盘不同，页面的连接器结果不会在你的电脑上
   取好再放到站点上。
+- **`media`** 只为作品的所有者和编辑者生成，用的是**他们自己的 key**（在首页的**设置 → 模型**里添加，存在他们的浏览器里），
+  或者站点的自有来源（主机插件）生成的那几种。其他人调用时以 `not_granted` 拒绝。生成的文件存为作品的上传文件，和有人在
+  站点上传的文件一样。站点运营者可以关闭看的人自己的媒体 key（`OA_MEDIA=off`），它和 `OA_SAMPLE` 分开设置。见
+  [生成媒体的页面和编辑器](hosting.zh-CN.md#生成媒体的页面和编辑器)。
+- **你的 Agent 在你的电脑上生成媒体。** 用 Link 发布的作品，`Artifact {action: "call", name: "media"}` 在你的电脑上用你的
+  来源运行；文件和生成记录随下一次同步到达站点。通过站点的远程 MCP 调用会以 `unsupported` 拒绝，并附上这个办法。
 
 ## 限制
 

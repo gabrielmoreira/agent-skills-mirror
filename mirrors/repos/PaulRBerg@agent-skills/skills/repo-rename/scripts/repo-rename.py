@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -45,8 +46,74 @@ class Replacement:
     occurrences: int
 
 
-def claude_project_name(root: Path) -> str:
-    return re.sub(r"[^A-Za-z0-9]", "-", str(root))
+def claude_project_name(project: Path) -> str:
+    # Claude Code sanitizes and hashes JavaScript strings one UTF-16 code unit at a time.
+    data = str(project).encode("utf-16-le", "surrogatepass")
+    units = [unit for (unit,) in struct.iter_unpack("<H", data)]
+    name = re.sub(r"[^A-Za-z0-9]", "-", "".join(map(chr, units)))
+    if len(name) <= 200:
+        return name
+
+    value = 0
+    for unit in units:
+        value = (31 * value + unit) & 0xFFFFFFFF
+    if value >= 2**31:
+        value = 2**32 - value  # Absolute value of the signed 32-bit hash.
+    suffix = ""
+    while value:
+        value, digit = divmod(value, 36)
+        suffix = "0123456789abcdefghijklmnopqrstuvwxyz"[digit] + suffix
+    return f"{name[:200]}-{suffix or '0'}"
+
+
+def pinned_claude_project() -> str | None:
+    name = os.environ.get("CLAUDE_CODE_PROJECT_DIR_NAME", "")
+    if not os.environ.get("CLAUDE_CONFIG_DIR") or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+        return None
+    if re.fullmatch(r"CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]", name.upper()):
+        return None
+    return name
+
+
+def claude_transcript_owner(path: Path, root: Path, cwd_matches: dict[str, bool]) -> str:
+    """Only top-level cwd fields establish ownership. Treat conflicting evidence as foreign."""
+    owner = "unknown"
+    try:
+        with path.open("rb") as stream:
+            remaining = 4 * 1024 * 1024
+            for _ in range(100):
+                line = stream.readline(remaining)
+                if not line:
+                    break
+                remaining -= len(line)
+                try:
+                    record = json.loads(line)
+                except ValueError, RecursionError:
+                    continue
+                cwd = record.get("cwd") if isinstance(record, dict) else None
+                if not isinstance(cwd, str) or not cwd:
+                    continue
+                if cwd not in cwd_matches:
+                    directory = Path(cwd)
+                    cwd_matches[cwd] = directory.is_relative_to(root) and directory.resolve().is_relative_to(root)
+                if not cwd_matches[cwd]:
+                    return "foreign"
+                owner = "matching"
+    except OSError, ValueError:
+        return "unknown"
+    return owner
+
+
+def claude_store_owners(project: Path, root: Path, *, pinned: bool) -> set[str]:
+    owners = set()
+    cwd_matches = {}
+    for path in project.glob("*.jsonl"):
+        if path.is_symlink() or not path.is_file():
+            continue
+        owners.add(claude_transcript_owner(path, root, cwd_matches))
+        if "matching" in owners and (pinned or "foreign" in owners):
+            break
+    return owners
 
 
 def run(*args: str, cwd: Path | None = None) -> str:
@@ -142,7 +209,9 @@ def continuity_paths() -> tuple[Path, Path]:
     )
 
 
-def codex_resume_cwds(sessions: Path, old_root: Path, new_root: Path) -> dict[str, list[str]]:
+def codex_resume_cwds(
+    sessions: Path, old_root: Path, new_root: Path, *, renamed_from: Path | None = None
+) -> dict[str, list[str]]:
     """Map metadata thread IDs to relocated workspace paths using only active rollout headers."""
     candidates: dict[str, set[str]] = {}
     for path in readable_files(sessions):
@@ -161,7 +230,10 @@ def codex_resume_cwds(sessions: Path, old_root: Path, new_root: Path) -> dict[st
             thread_id, cwd = payload.get("id"), payload.get("cwd")
             if not isinstance(thread_id, str) or not isinstance(cwd, str) or "\0" in cwd:
                 continue
-            relative = Path(os.path.normpath(cwd)).relative_to(old_root)
+            workspace = Path(os.path.normpath(cwd))
+            # A preceding rename leaves the original workspace in read-only rollout headers.
+            root = renamed_from if renamed_from is not None and workspace.is_relative_to(renamed_from) else old_root
+            relative = workspace.relative_to(root)
             candidates.setdefault(str(UUID(thread_id)), set()).add(str(new_root / relative))
         except OSError, EOFError, ValueError, RecursionError, zstd.ZstdError:
             continue
@@ -235,7 +307,13 @@ def collect_replacements(
     return sorted(replacements, key=lambda item: str(item.path))
 
 
-def preflight(new_name: str, destination: str | None = None, *, include_local_state: bool = False) -> dict[str, object]:
+def preflight(
+    new_name: str,
+    destination: str | None = None,
+    *,
+    include_local_state: bool = False,
+    renamed_from: Path | None = None,
+) -> dict[str, object]:
     source = Path(new_name).expanduser().resolve() if destination is not None else None
     if destination is None and (not new_name or new_name.startswith(".") or "/" in new_name):
         raise RenameError(f"invalid repo name: {new_name!r}")
@@ -243,6 +321,10 @@ def preflight(new_name: str, destination: str | None = None, *, include_local_st
     old_root = Path(run("git", "rev-parse", "--show-toplevel", cwd=source)).resolve()
     if source is not None and source != old_root:
         raise RenameError(f"source must be the repository root: {old_root}")
+    if renamed_from is not None and (
+        source is None or renamed_from.parent != old_root.parent or renamed_from.exists() or renamed_from.is_symlink()
+    ):
+        raise RenameError("--renamed-from requires a move and the absolute path of a vacated sibling directory")
     status = run("git", "status", "--short", cwd=old_root)
     if status:
         raise RenameError(f"working tree is not clean:\n{status}")
@@ -293,15 +375,27 @@ def preflight(new_name: str, destination: str | None = None, *, include_local_st
             new_remote = f"git@github.com:{owner}/{new_name}.git"
 
     if destination is not None:
-        token = f"move:{old_root}->{new_root}"
+        prior = f"{renamed_from}->" if renamed_from is not None else ""
+        token = f"move:{prior}{old_root}->{new_root}"
     claude_projects, codex_home = continuity_paths()
-    old_claude = claude_projects / claude_project_name(old_root)
-    new_claude = claude_projects / claude_project_name(new_root)
-    if old_claude.exists() and new_claude.exists():
+    pinned = pinned_claude_project()
+    old_claude = claude_projects / (pinned or claude_project_name(old_root))
+    new_claude = claude_projects / (pinned or claude_project_name(new_root))
+    owners = set()
+    if (
+        not claude_projects.is_symlink()
+        and not old_claude.is_symlink()
+        and not codex_home.is_relative_to(old_claude)
+        and not is_codex_history(old_claude, codex_home)
+    ):
+        owners = claude_store_owners(old_claude, old_root, pinned=bool(pinned))
+    claude_active = "matching" in owners or (not pinned and owners == {"unknown"})
+    shared_claude = not pinned and "matching" in owners and "foreign" in owners
+    move_claude = claude_active and not shared_claude and old_claude != new_claude
+    if move_claude and (new_claude.exists() or new_claude.is_symlink()):
         raise RenameError(f"target Claude project directory exists: {new_claude}")
 
-    claude_active = old_claude.is_dir() and next(old_claude.iterdir(), None) is not None
-    codex_resume = codex_resume_cwds(codex_home / "sessions", old_root, new_root)
+    codex_resume = codex_resume_cwds(codex_home / "sessions", old_root, new_root, renamed_from=renamed_from)
     replacements = collect_replacements(
         old_root,
         new_root,
@@ -326,7 +420,8 @@ def preflight(new_name: str, destination: str | None = None, *, include_local_st
         "new_remote": new_remote,
         "old_claude": old_claude,
         "new_claude": new_claude,
-        "move_claude": claude_active,
+        "move_claude": move_claude,
+        "shared_claude_directory": shared_claude,
         "codex_resume": codex_resume,
         "replacements": replacements,
         "confirm": token,
@@ -356,6 +451,7 @@ def preview(plan: dict[str, object]) -> dict[str, object]:
         "new_remote": plan["new_remote"],
         "rename_github": plan["rename_github"],
         "confirmation_token": plan["confirm"],
+        "shared_claude_directory": plan["shared_claude_directory"],
         "include_local_state": plan["include_local_state"],
         "codex_resume": plan["codex_resume"],
         "mutations": [
@@ -502,6 +598,7 @@ def apply(plan: dict[str, object]) -> dict[str, object]:
         "root": str(new_root),
         "remote": plan["new_remote"],
         "files_updated": len(replacements),
+        "shared_claude_directory": plan["shared_claude_directory"],
         "codex_resume": plan["codex_resume"],
     }
 
@@ -515,13 +612,21 @@ def main() -> int:
     mode.add_argument("--apply", action="store_true")
     parser.add_argument("--confirm")
     parser.add_argument(
+        "--renamed-from", type=Path, help="also match Codex rollouts from the immediately preceding rename's old_root"
+    )
+    parser.add_argument(
         "--include-local-state",
         action="store_true",
         help="include explicitly authorized notes, dependencies, caches, and generated files",
     )
     args = parser.parse_args()
     try:
-        plan = preflight(args.new_name, args.destination, include_local_state=args.include_local_state)
+        plan = preflight(
+            args.new_name,
+            args.destination,
+            include_local_state=args.include_local_state,
+            renamed_from=args.renamed_from,
+        )
         if args.apply and args.confirm != plan["confirm"]:
             raise RenameError(f"--apply requires --confirm {plan['confirm']!r}")
         result = apply(plan) if args.apply else preview(plan)

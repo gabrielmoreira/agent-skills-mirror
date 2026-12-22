@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
+Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `gosom/google-maps-scraper` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 20 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,9 +76,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`skills/google-maps-scraper/scripts/run-state.mjs`](skills/google-maps-scraper/scripts/run-state.mjs) |
 | 16 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.mjs) |
 | 17 | ✓ | [`skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs`](skills/google-maps-scraper/scripts/select-proxy-sponsors.test.mjs) |
-| 18 | ✓ | [`skills/google-maps-scraper/scripts/status-local.mjs`](skills/google-maps-scraper/scripts/status-local.mjs) |
-| 19 | ✓ | [`skills/google-maps-scraper/scripts/status-local.test.mjs`](skills/google-maps-scraper/scripts/status-local.test.mjs) |
-| 20 | ✓ | [`skills/google-maps-scraper/SKILL.md`](skills/google-maps-scraper/SKILL.md) |
+| 18 | ✓ | [`skills/google-maps-scraper/scripts/select-search-sponsor.mjs`](skills/google-maps-scraper/scripts/select-search-sponsor.mjs) |
+| 19 | ✓ | [`skills/google-maps-scraper/scripts/select-search-sponsor.test.mjs`](skills/google-maps-scraper/scripts/select-search-sponsor.test.mjs) |
+| 20 | ✓ | [`skills/google-maps-scraper/scripts/status-local.mjs`](skills/google-maps-scraper/scripts/status-local.mjs) |
+| 21 | ✓ | [`skills/google-maps-scraper/scripts/status-local.test.mjs`](skills/google-maps-scraper/scripts/status-local.test.mjs) |
+| 22 | ✓ | [`skills/google-maps-scraper/SKILL.md`](skills/google-maps-scraper/SKILL.md) |
 
 ---
 

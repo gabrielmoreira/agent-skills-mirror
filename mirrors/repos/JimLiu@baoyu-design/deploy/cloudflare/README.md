@@ -169,6 +169,8 @@ The other settings have the names and meanings of the Node host's (`packages/hos
 | `OA_TYPES_PUBLISH` | Who may publish a type to the site: `admins` (default), `members` or `off`, as on Node; always `off` with `OA_CONTENT_SAME_SITE`. Another value is a configuration error naming it. See [Published types](#published-types). |
 | `OA_SAMPLE` | `viewer-key` (default): a page's `sample` and an editor's model features use each viewer's own key, kept in their browser, which calls the endpoint itself; `off`: not offered (a page's call rejects `tools_unavailable`). Another value is a configuration error naming it. See `docs/hosting.md`, "Pages and editors that ask a model". |
 | `OA_SAMPLE_ENDPOINTS` | Comma-separated https origins a viewer may use as a model endpoint; the app origin's `connect-src` allows exactly these. Unset: any https endpoint. |
+| `OA_MEDIA` | `viewer-key` (default): a page's `media` and an editor's media features may use each viewer's own key, kept in their browser, which calls the provider itself; `off`: not offered (only the kinds a plugin's `media` makes, if any). Only the owner and editors of an artifact make media for it. Another value is a configuration error naming it. See `docs/hosting.md`, "Pages and editors that make media". |
+| `OA_MEDIA_ENDPOINTS` | Comma-separated https origins a viewer's media source may be at; the app origin's `connect-src` allows these (with `OA_SAMPLE_ENDPOINTS`'s). Unset: any https origin. |
 | `OA_OWNER_KEY` | Required while the owner-key sign-in is on (the default). A Worker cannot print a key it made up. |
 | `OA_DEBUG_STATS` | Local only: `1` adds `x-open-artifacts-d1: queries=…;read=…;written=…` to every answer and answers `/__open-artifacts/stats`. Honoured only while `OA_APP_ORIGIN` is a localhost origin. |
 
@@ -372,8 +374,8 @@ The site keeps the types people publish (`open-artifacts types publish`) and run
 ## Upgrades and migrations
 
 - Pull the new version, `npm run build` at the root and here, then `wrangler deploy` **(not run)**. The catalog's
-  schema migrates on the first request after the deploy; each artifact object creates the tables it lacks when it is
-  next used.
+  schema migrates on first use after the deploy. Requests that arrive together check D1 independently. Each isolate
+  remembers the successful check for that binding. Each artifact object creates any missing tables on next use.
 - The Durable Object classes are declared with the `migrations` array in `wrangler.jsonc`. A class that is renamed
   or deleted needs a new migration entry with a new tag (`renamed_classes`, `deleted_classes`); a `deleted_classes`
   migration deletes every object of that class with its storage. Migrations are atomic and cannot be gradually
@@ -473,17 +475,35 @@ last updated Oct 30, 2026; read 2026-11-22). Prices are USD and change; check th
 - **D1:** 25 billion rows read and 50 million rows written a month included, then $0.001 a million read and $1.00 a
   million written; 5 GB stored included, then $0.75 per GB-month.
 
-What the site does per request, measured under `wrangler dev` with `OA_DEBUG_STATS=1` (`npm run e2e -- --only
-cloudflare-link`; D1 statements and rows):
+What the site does per request, in D1 statements and rows (`OA_DEBUG_STATS=1`). `npm run e2e -- --only cloudflare-link`
+counts them under `wrangler dev`. Its last run came before a signed-in request read its session, person and groups in
+one query: the home page then took 3 queries and 4 rows, the list 10 queries and 17 rows (1 artifact) or 64 (25). The
+same requests on local D1 behind the Worker's test fixture (`packages/host-cloudflare/test/site-app-fixture.ts` with
+wrangler's platform proxy) gave those query counts before that change and 2 queries and 2 rows fewer after it. The table
+has those counts; the list's rows read are the suite's less 2, an estimate until the suite runs again:
 
 | Request | D1 queries | Rows read |
 | --- | --- | --- |
-| The home page (`/`), signed in, 25 artifacts | 3 | 4 |
-| The artifact list (`artifacts`), 1 artifact | 10 | 17 |
-| The artifact list, 25 artifacts | 10 | 64 |
+| The home page (`/`), signed in, 25 artifacts | 1 | 2 |
+| The artifact list (`artifacts`), 1 artifact | 8 | 15 (estimate) |
+| The artifact list, 25 artifacts | 8 | 62 (estimate) |
 
 Before this version the list cost 7 queries for 1 artifact and 92 for 11 (a role lookup per artifact). It now costs
 the same number of queries however long it is; the rows read grow with the list, and those are what D1 bills.
+
+Each query is a network call to D1, so a person far from the database waits for that distance once per query that has to
+wait for another. A signed-in request learns who asks in one query (the session, the person and their groups); then a
+route makes what it reads at the same time where it can. Counted with the D1 fake's delay
+(`packages/host-cloudflare/test/round-trips.test.ts`), for a person signed in with a session cookie, on artifacts of a
+built-in type (a published type's were not counted): the home page waits for 1 round trip, the artifact and folder lists
+for 3, opening an artifact for 3, its details (`GET /api/open-artifacts.artifact`) for 3. When its access was not looked up in the last 2 seconds, opening an artifact that is in
+no folder waits for 5 for its owner or a person it is shared with, and 6 for a person who reached it through a share
+link they opened (the link is read once their opened links are known to include it). In a folder it waits for the
+same: the folder's chain, the shares on it that name the person and its links they opened are one query, read while
+the artifact's own shares and links are.
+
+A Link API or `/mcp` request learns who asks in one query too: the access token, its person, their groups and the OAuth
+grant it came from. Marking the token used is one more, a write made only now and then.
 
 In one artifact's object, importing the sample whiteboard and then pushing files of 1, 8 and 16 MiB through the Link
 took 2443 SQLite statements, 2305 rows read and 528 rows written (107 of them file chunks), and no D1 query.

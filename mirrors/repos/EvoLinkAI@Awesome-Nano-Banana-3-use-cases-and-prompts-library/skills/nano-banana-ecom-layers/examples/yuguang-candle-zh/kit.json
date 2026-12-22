@@ -1,0 +1,68 @@
+{
+  "name": "yuguang-candle-zh",
+  "note": "隅光 YUGUANG is a made-up brand. Specs, prices and the holiday offer are sample values.",
+  "brand": { "local": "隅光", "latin": "YUGUANG" },
+  "currency": "¥",
+  "theme": {
+    "ink": "#EEE7DB", "ink2": "rgba(238,231,219,.72)", "accent": "#BE9B63", "dark": "#1F1B17",
+    "fonts": { "serif": "Noto Serif SC", "sans": "Noto Sans SC", "latin": "Cormorant Garamond" }
+  },
+  "images": {
+    "hero": "src/A-hero.png",
+    "hero_lid": "src/A-hero-lid.png",
+    "white": "src/W-white-main.png",
+    "snow": "comp/BG2-candle.png",
+    "linen": "comp/BG3-candle.png",
+    "trio": "comp/BG3-trio.png",
+    "notes": "scene/F-scent-notes.png",
+    "macro": "scene/G-flame-macro.png",
+    "bath": "scene/E1-bath.png",
+    "bedside": "scene/E2-bedside.png",
+    "dinner": "scene/E3-dinner.png",
+    "giftbox": "scene/H-giftbox.png",
+    "spec": "scene/S-spec.png"
+  },
+  "pages": [
+    { "type": "hero", "slug": "hero", "image": "hero", "eyebrow": ["Winter Night · No.01", "雪松冬夜香氛蜡烛"],
+      "title": "冬夜，<br>留一盏光", "sub": "白茶 · 雪松 · 琥珀　220 g", "size": 118, "prices": [["", "368"]], "cta": "立即购买" },
+    { "type": "feature", "slug": "notes", "image": "notes", "eyebrow": ["Notes", "香调"], "title": "先是白茶，<br>最后留下琥珀", "size": 96,
+      "notes": [["Top", "白茶", "刚点燃时<br>清淡，有一点茶汤的甜"], ["Heart", "雪松", "烧开以后<br>干燥的木头味"], ["Base", "琥珀", "吹灭以后<br>留在房间里的暖"]] },
+    { "type": "feature", "slug": "burn", "image": "macro", "pos": "bottom", "eyebrow": ["Slow Burn", "燃烧"], "title": "约 45 小时，<br>慢慢烧", "sub": "植物蜡配方，熔池能平整地铺到杯沿" },
+    { "type": "feature", "slug": "vessel", "image": "hero_lid", "eyebrow": ["Vessel", "器皿"], "title": "烧完，<br>杯子还能留下", "sub": "手吹烟灰玻璃，配黄铜盖<br>洗净后可以当笔筒、收纳杯" },
+    { "type": "compare", "slug": "lid", "images": ["hero", "hero_lid"], "eyebrow": ["Lid", "黄铜盖"], "title": "盖上，<br>香气留在杯里",
+      "labels": [["Lit", "点燃时"], ["Closed", "熄灭后盖上"]] },
+    { "type": "feature", "slug": "bath", "image": "bath", "eyebrow": ["Bath", "场景"], "title": "泡澡的<br>二十分钟", "sub": "关掉顶灯，只留它" },
+    { "type": "feature", "slug": "bedside", "image": "bedside", "eyebrow": ["Bedside", "场景"], "title": "睡前，<br>读几页", "sub": "比台灯暗一点，刚好" },
+    { "type": "feature", "slug": "dinner", "image": "dinner", "eyebrow": ["Dinner", "场景"], "title": "两个人的<br>冬夜晚餐", "sub": "放在桌子中间，不抢菜的味道" },
+    { "type": "feature", "slug": "series", "image": "trio", "light": true, "eyebrow": ["The Series", "系列"], "title": "三种冬夜",
+      "items": [["No.01", "雪松"], ["No.02", "白茶"], ["No.03", "琥珀"]] },
+    { "type": "spec", "slug": "spec", "image": "spec", "eyebrow": ["Details", "规格"], "title": "规格", "table_top": 880,
+      "rows": [["品名", "隅光 · 雪松冬夜香氛蜡烛"], ["净含量", "220 g"], ["蜡", "植物蜡（大豆蜡、椰子蜡）"], ["灯芯", "棉芯"], ["燃烧时长", "约 45 小时"],
+               ["器皿", "手吹玻璃，配黄铜盖"], ["尺寸", "直径 8 cm，高 9 cm"], ["香调", "白茶 · 雪松 · 琥珀"], ["使用", "第一次点燃 2 小时以上，让熔池铺满杯面；每次不超过 4 小时，灯芯修到 5 mm"]],
+      "note": "以上规格、价格为示例值，上架前替换为实际数据" },
+    { "type": "feature", "slug": "giftbox", "image": "giftbox", "eyebrow": ["Gift Box", "礼盒"], "title": "送礼，<br>不用再包一次",
+      "sub": "三支装礼盒，附空白卡片和棉质缎带<br>下单备注，我们替你手写", "prices": [["三支礼盒", "988"]], "cta": "查看礼盒", "cta_solid": false },
+    { "type": "cta", "slug": "close", "image": "snow", "center": true, "eyebrow": ["For This Winter", "隅光"], "title": "今冬，送一盏光", "size": 112,
+      "prices": [["单支", "368"], ["三支礼盒", "988"]], "cta": "立即购买", "note": "12 月 20 日前下单，圣诞前送达" }
+  ],
+  "ads": {
+    "price": "368",
+    "cta": "立即购买",
+    "promo": { "price": "318", "was": "368", "label": "双旦价", "badge": ["双旦", "立减 50"] },
+    "headlines": {
+      "H1": ["冬夜，<br>留一盏光", "Winter Night · No.01"],
+      "H2": ["一盏光，<br>烧 45 小时", "Slow Burn · 45h"],
+      "H3": ["今年的礼物，<br>送一盏光", "A Gift for Winter"]
+    },
+    "backgrounds": {
+      "BG1": { "image": "hero", "focus": { "1x1": "50% 72%", "9x16": "50% 50%" } },
+      "BG2": { "image": "snow", "focus": { "1x1": "50% 70%", "9x16": "50% 50%" } },
+      "BG3": { "image": "linen", "light": true, "focus": { "1x1": "50% 66%", "9x16": "50% 50%" } }
+    },
+    "variants": [
+      ["3x4", "BG1", "H1", "P0"], ["3x4", "BG1", "H2", "P0"], ["3x4", "BG1", "H3", "P0"], ["3x4", "BG2", "H1", "P0"], ["3x4", "BG3", "H1", "P0"],
+      ["3x4", "BG1", "H1", "P1"], ["1x1", "BG1", "H1", "P0"], ["9x16", "BG2", "H3", "P0"], ["9x16", "BG3", "H2", "P1"]
+    ],
+    "white": "white"
+  }
+}

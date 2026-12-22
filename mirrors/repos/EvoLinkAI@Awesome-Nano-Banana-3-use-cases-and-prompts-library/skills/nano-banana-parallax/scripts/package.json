@@ -1,0 +1,15 @@
+{
+  "name": "nano-banana-parallax-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "4K multi-plane RGBA asset pipeline (EvoLink API) and Playwright QA runner for 2.5D scroll storytelling sites. Modified from google-gemini/demolab nano-banana-parallax.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0",
+    "sharp": "^0.35.6"
+  }
+}

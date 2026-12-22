@@ -134,7 +134,7 @@ for (const style of STYLES) for (const ratio of RATIOS) {
     const dir = temporary(t);
     fs.writeFileSync(path.join(dir, 'keep.txt'), 'unchanged user file');
     const before = tree(dir);
-    const workflow = success(cli(dir, 'workflow', '--style', style, '--ratio', ratio));
+    const workflow = success(cli(dir, 'workflow', '--style', style, '--ratio', ratio, ...(style==='B6'?['--engine','legacy']:[])));
     assert.equal(workflow.schema, 'b-style-installed-workflow/1');
     assert.equal(workflow.read_only, true);
     assert.equal(workflow.status, 'guide_only');
@@ -259,7 +259,7 @@ test('B5 init defaults to a neutral portable story stage with an unverified prod
 
 test('B6 init preserves separate native plans for both formats and leaves authoring/review pending', t => {
   const dir = temporary(t), projectDir = path.join(dir, 'new-B6');
-  const initialized = success(cli(dir, 'init', projectDir, '--style', 'B6', '--ratio', 'both'));
+  const initialized = success(cli(dir, 'init', projectDir, '--style', 'B6', '--ratio', 'both', '--engine', 'legacy'));
   const project = read(initialized.project);
   assert.equal(project.renderer, 'b6-production-v1');
   assert.equal(project.purpose, 'production');

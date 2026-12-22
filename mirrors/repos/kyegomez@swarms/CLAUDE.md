@@ -1096,20 +1096,34 @@ Full specification: the [WARP Git Message Skill](https://swarms.world/prompt/32d
 
 ## Contributing: Disclose AI authorship (required)
 
-Every commit, PR and issue that an AI agent wrote, in whole or in part, must say so. The disclosure must be accurate: name the agent and the model that actually did the work. Never leave it out, and never name a different agent or model.
+Every commit, PR and issue that an AI agent wrote, in whole or in part, must say so. The disclosure must be accurate: name the agent and the **exact model version** that actually did the work (for example, `Claude Opus 5.5`, `GPT-5.4`, or `Gemini 2.5 Pro` — not just a family name like `Claude`, `GPT`, or `Gemini`). Never leave it out, and never name a different agent or model. **All PRs must specify the exact model version used, or they will be rejected and closed.**
 
-- **Commits:** end the message with a co-author trailer naming the model.
+- **Commits:** end the message with a co-author trailer naming the exact model version.
   ```
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
   ```
   Other agents use the trailer they add by default, for example `Co-authored-by: Cursor <cursoragent@cursor.com>`.
-- **PRs and issues:** end the body with a line naming the agent and the model.
+- **PRs and issues:** end the body with a line naming the agent and the **exact model version**. PRs missing the exact model version will be rejected and closed.
   ```
   🤖 Generated with [Claude Code](https://claude.com/claude-code) (Claude Opus 5.5)
   ```
 - **No private links:** never add `Claude-Session:` trailers or `claude.ai/code/session_...` URLs.
 
 These markers are also what labels a PR or issue `ai-generated`, so never strip them.
+
+---
+
+## Contributing: Latest frontier models only (required)
+
+Only PRs made with the latest generation of frontier models are accepted. A PR made with an older generation, or with a smaller or mid-tier model, will be closed without review.
+
+- **Use the provider's newest frontier generation.** For Anthropic that is currently Claude Opus 5.5 or Claude Fable 5.2. For any other provider, use its newest flagship generation, not an earlier one.
+- **Older generations are not accepted**, for example Claude Opus 5, Claude Fable 5.1 or any Claude 4 model.
+- **Smaller tiers are not accepted**, even from the latest generation: Claude Sonnet and Claude Haiku, and other providers' mini, flash or lite models.
+- **Every commit counts.** If any commit in a PR was made by a model that is not accepted, the whole PR is treated as made by it, even when later commits use a latest model.
+- **Name the model.** A PR that does not state its exact model version, as the section above requires, is treated as made by an older model and closed.
+
+Closed PRs get a comment saying why. Redo the change with a latest frontier model and open a new PR.
 
 ---
 

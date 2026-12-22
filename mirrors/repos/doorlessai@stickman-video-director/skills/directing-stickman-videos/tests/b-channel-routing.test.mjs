@@ -23,7 +23,7 @@ test('Each public attribution and film moment belongs to this mode',()=>{
 });
 test('A character-only guide cannot substitute for a painted room or court',()=>{
  for (const style of ['B6','B8']) {
-  const r=styleCheck({style,ratio:'16:9'});
+  const r=styleCheck({style,ratio:'16:9',engine:style==='B6'?'legacy':undefined});
   const p={style,asset:'plate',prompt:'A new location for this story.'};
   const art=artBrief({...p,suggest:true});
   assert.deepEqual(art.references,r.artwork.filter(a=>a.role==='environment study').map(a=>a.file));

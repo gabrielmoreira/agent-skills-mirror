@@ -172,6 +172,7 @@ The integration tip is **known-good** when its checks match or beat the baseline
 
      ```text
      Read <chef>/worker.md before anything else.
+     Models: <the app's role entries from ~/.fstack/models.toml>
      Goal: <goal>. Your task: <issue link, or plan file path and task ID>, this issue alone.
      Follow <chef>/recipes/implement-issues.md, its opening and its One issue section, with <integration branch> as the base branch, on branch <branch> in <worktree path>. Leave other issues' branches alone.
      Skills you follow: <chef>/../implement/SKILL.md and <chef>/../logbook/SKILL.md, plus <chef>/../handoff/SKILL.md when you resume a branch.
@@ -197,6 +198,7 @@ The integration tip is **known-good** when its checks match or beat the baseline
 
    ```text
    Read <chef>/worker.md before anything else.
+   Models: <the app's role entries from ~/.fstack/models.toml>
    Goal: <goal>. Merge <branch> (<issue link>) into <integration branch> in <path>, resolving any conflict by following <chef>/../resolve-merge-conflicts/SKILL.md.
    Bar: <the baseline's checks> match or beat <baseline> on the merged tip; when they fall short, leave <integration branch> at its previous tip and report ISSUES. Leave every other branch alone.
    ```

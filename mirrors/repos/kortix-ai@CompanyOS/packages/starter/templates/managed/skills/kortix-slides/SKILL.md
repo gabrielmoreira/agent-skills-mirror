@@ -1,8 +1,6 @@
 ---
 name: kortix-slides
 description: "Build or edit a slide deck: slides, a deck, a presentation, a pitch deck, a keynote, a talk, a board or investor deck, a .pptx or PowerPoint file, or 'turn this into slides'. Writes one editable HTML deck (kortix-deck v1) in any style the user names or the brand they give, checks and renders it, exports a PDF and an editable PowerPoint (.pptx) file, and publishes it to the Library as a slides artifact that people edit, present and download."
-metadata:
-  kortix-feature-flag: artifact_feature_flag
 ---
 
 <skill name="kortix-slides">

@@ -63,6 +63,7 @@
 | [运行时与更新](integrating/runtime.zh-CN.md) | 随应用附带运行时、哪一份会启动、更新策略。 |
 | [非 JavaScript 应用](integrating/non-node.zh-CN.md) | stdio 桥，附 Python 示例。 |
 | [替页面调用模型](integrating/sampling.zh-CN.md) | 让你的应用成为页面的模型来源：`sample.create`，用你自己的模型一次答一轮。 |
+| [编写媒体来源程序](integrating/media.zh-CN.md) | 自己写程序为作品生成语音、转写、图片、配乐、音效或视频：通过标准输入输出回答 `describe` 和 `run`；或者用一份对应方式绑定 MCP 连接器里的一个工具。 |
 | [把你的应用的连接器借给页面](integrating/connectors.zh-CN.md) | 页面以 `host:<名字>` 调用你的应用的 MCP 服务器：`mcp.listTools` 和 `mcp.callTool`（特性 `mcp.proxy`）。 |
 | [安全](integrating/security.zh-CN.md)、[测试](integrating/testing.zh-CN.md)、[已知限制](integrating/limits.zh-CN.md) | 信任边界、假 daemon 与 `doctor`、目前还不能用的部分。 |
 | [Harness API](spec/harness-api.zh-CN.md)、[Embed](spec/embed.zh-CN.md)、[Profile](spec/profile.zh-CN.md) 参考 | 每个方法、消息和字段。 |

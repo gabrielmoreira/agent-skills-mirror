@@ -20,7 +20,7 @@ while (( $# )); do
     --latest) LATEST=true; shift ;;
     --with-model) WITH_MODEL=true; shift ;;
     -h|--help) usage 0 ;;
-    *) usage ;;
+    *) printf 'rotate-agent-answer-provider: unknown option %s\n' "$1" >&2; usage ;;
   esac
 done
 [[ "$AGENT" =~ ^(hermes|openclaw)$ ]] || usage

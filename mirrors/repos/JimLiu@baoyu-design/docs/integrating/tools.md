@@ -86,7 +86,7 @@ cannot set it: the daemon removes one a type server sends.
 | `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`, `import` (a new artifact, copied from a copy link or a claude.ai link); every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
 | `ui` | changes what the person sees | `Artifact` `open` |
 | `remove` | removes an artifact or takes it from another session | `Artifact` `delete`, `adopt` |
-| `person` | only reports what a person does | `Artifact` `share` |
+| `person` | reports status and can change sharing when delegated | `Artifact` `share` |
 
 Use the kinds for your own approval prompts instead of a list of action names. Put the kinds you always confirm in the
 profile's `policy.confirm`; the skill then tells the agent that the person approves those.
@@ -105,8 +105,10 @@ another computer.
 | `ArtifactData` | every action |
 | `ArtifactComments` | every action but `wait` |
 
-For a type on this computer nothing leaves it. The tool annotation `openWorldHint` is `true` only while an enabled remote
-type is installed. `Artifact` `import` reads from the web but sends nothing of this computer's: it asks the share
+With [sharing or full access](../settings.md#agent-permissions), `Artifact` advertises `lan` and `role` on `share`.
+`lan: true` opens an invitation (`viewer` by default, also `commenter` or `editor`). `lan: false` stops LAN sharing.
+`cloud` can publish to a connected site, including in protected mode with a site grant. These writes require `modify`.
+The `openWorldHint` annotation reflects enabled remote types and, for `Artifact`, delegated sharing. `Artifact` `import` reads from the web but sends nothing of this computer's: it asks the share
 service its copy link names for that share's files (no token, no cookie, no redirect followed), or, for a claude.ai
 link, claude.ai and that artifact's content origin for a design canvas's, slide deck's, design system's or page's files (no token, no cookie, no redirect
 followed but the one to the artifact's current version on that same origin), and the person can see the link in the
@@ -116,12 +118,32 @@ the call. A path on this computer is never sent to a remote type: such a call is
 
 ## Choosing a type
 
-`quickstart` with an `intent` returns the best candidates only: `types` holds at most 8, the best matches first, and
-`types_total` how many types there are; `list scope: "types"` lists every one. Without an intent, `types` lists them
-all; with `type`, that one. A UI that shows the installed types reads them from `list scope: "types"` (or the Library
-API's `types`), not from quickstart. An intent that only names a built-in type ("slides") recommends that type, never
-a template built on it; when the recommendation is a template picked by intent, `next` asks the agent to tell the
-person which one it used.
+`quickstart` picks a type in code only when the `intent` names it exactly: the whole intent is a type's id, its title
+or one of its `intents` (case, full-width forms and punctuation aside, the same in every language). The answer is then
+`match: "exact"` with `recommended`, `create` and, for your app, `steps`. An intent that names a built-in type
+("slides") gets that type, never a template that lists the same intent; the templates built on it come beside it as
+`catalog.templates`. When the type answered is a template, `next` asks the agent to tell the person which one it used.
+
+Any other intent is not searched. The answer is `recommended: null`, `match: "none"`, no `create`, and a `catalog`
+for the model to choose from: `{templates: string[], types: string[]}`, one line per type (`- <id>: <title>. <when>.
+Makes <base> artifacts.`), what the person added first (the ones used last first), then the built-in types. The
+model takes the line that fits and calls `quickstart` again with that id as `type` (and the same `intent`), which
+answers `recommended`, `create` and `steps` for that one type. Without an intent the answer is the same catalog.
+`types_total` counts all eligible types. The catalog has an 8,000-column budget. For types the person added, the
+title and usage text together get up to 160 columns (a Chinese character counts as two). Older entries get shorter
+lines. If any are omitted, `note` gives their count and points to `list scope: "types"`. This also applies to the
+templates beside a built-in match. In that case `replaces` leaves the full list available.
+
+When several types share the highest priority, they come first in their catalog group. `next` lists their ids for
+two or three tied matches and gives just the count for a larger tie. The daemon only offers `available` when no
+installed type matches exactly. An explicit marketplace entry or slug outranks matches on titles or intents.
+
+Two things for an integrator follow from this:
+
+- The answer no longer has `types` (an array of objects) or `alternatives`. A UI that shows the installed types reads
+  them from `list scope: "types"` (or the Library API's `types`), not from quickstart.
+- A host without a model (a script, a test) gets a `create` call only for an intent that names a type, or with
+  `type`: ask with `{action: "quickstart", type: "<id>"}`, or an intent such as `"slides"` or `"document"`.
 
 The always-on prompt (the MCP `instructions`, and `instructions` in `/api/open-artifacts.tools`) lists the installed
 templates apart from the types, in `<installed_templates>`, the ones used last first; `AGENT_PROMPT_VERSION` in
@@ -157,7 +179,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 | Field | Refuses |
 | --- | --- |
 | `create` | `Artifact` `publish` with `type_url`; `adopt` of a folder; `import` |
-| `modify` | `Artifact` `publish` with `url`; `call` of an action whose effect is `write`; `adopt` of an artifact without an owner or of its own; every `ArtifactData` action of kind `write` (`set`, `update`, `delete`, `str_replace`, `batch`) |
+| `modify` | `Artifact` `publish` with `url`; `call` of an action whose effect is `write` or a `media` call with `kind` (including transcription); `adopt` of an artifact without an owner or of its own; every `ArtifactData` action of kind `write` (`set`, `update`, `delete`, `str_replace`, `batch`) |
 | `remove` | `Artifact` `delete`; `adopt` of another session's artifact |
 | `reply` | `ArtifactComments` `reply`, `resolve`, `reopen` |
 

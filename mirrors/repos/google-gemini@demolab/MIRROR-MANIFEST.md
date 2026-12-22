@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `google-gemini/demolab` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,6 +68,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/nano-banana-parallax/scripts/package.json`](skills/nano-banana-parallax/scripts/package.json) |
 | 8 | ✓ | [`skills/nano-banana-parallax/scripts/qa_capture.mjs`](skills/nano-banana-parallax/scripts/qa_capture.mjs) |
 | 9 | ✓ | [`skills/nano-banana-parallax/SKILL.md`](skills/nano-banana-parallax/SKILL.md) |
+| 10 | ✓ | [`skills/research-visuals/references/nano-banana-3.md`](skills/research-visuals/references/nano-banana-3.md) |
+| 11 | ✓ | [`skills/research-visuals/scripts/nb3.py`](skills/research-visuals/scripts/nb3.py) |
+| 12 | ✓ | [`skills/research-visuals/SKILL.md`](skills/research-visuals/SKILL.md) |
 
 ---
 

@@ -159,6 +159,9 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Whether a modal takes the window over:** `DESTINATION_MODALS` + `DESTINATION_SHORTCUT_IDS` + `registerExternalDestination()` in `src/renderer/stores/modalStore.ts`.
 - **Toggling the unread filters:** `toggleAllUnreadFilters()` / `toggleTabUnreadFilter()` in `src/renderer/services/unreadFilters.ts`, with `areUnreadFiltersActive()` beside them.
 - **Scheduled Tasks (clock-driven Cue subs):** types and pure helpers in `src/shared/cue/scheduled-tasks.ts`, filesystem work in `src/main/cue/cue-scheduled-tasks.ts`.
+- **When a Cue schedule fires next or last fired:** `calculateNextScheduledTime()`, `calculatePreviousScheduledTime()` in `src/shared/cue/schedule-math.ts`.
+- **Cue fleet view (runs per hour, upcoming fires, chains, needs attention):** `buildCueFleetHours()`, `projectCueFleetUpcoming()` in `src/shared/cue/fleet-summary.ts`, `buildCueFleetChains()` in `src/shared/cue/fleet-chains.ts`, `deriveCueAttention()` in `src/shared/cue/fleet-attention.ts`, assembled by `getCueFleetSummary()` in `src/main/cue/cue-fleet-summary.ts`.
+- **Which agents a Cue fan-out runs on:** `resolveFanOutTargets()`, `fanOutTargetIds()` in `src/shared/cue/fan-out-targets.ts` (the dispatcher, the fleet view and the Pipeline List badges all resolve through it).
 - **Editing one Cue subscription in place:** `patchSubscriptionInYaml()`, `setSubscriptionTurnSettings()`, `findSubscriptionsByName()` in `src/main/cue/cue-subscription-edit.ts`.
 - **Coordinating a cue.yaml read-modify-write (any writer):** `guardedCueYamlWriteSync()` (every checked write goes through it; an unchecked `cue:writeYaml` save uses `lockedCueYamlWriteSync()`, the same lock without the check), `updateCueYaml()`, `withCueYamlLock()`, `CueYamlConflictError` in `src/main/cue/cue-yaml-write.ts`
 - **Whether two subscriptions are the same visual trigger:** `triggerGroupKey(sub)` in `src/shared/cue/trigger-group-key.ts`.
@@ -203,6 +206,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Audio/video playback:** media NEVER becomes a file preview tab; `handleOpenFileTab()` in `src/renderer/hooks/tabs/internal/useFilePreviewTabHandlers.ts` diverts it to `useMediaPlaybackStore.openMedia()` / `enqueueMedia()`, and the one player is `FloatingMediaPlayer` under `MediaPlaybackHost`.
 - **Opening a clicked link:** `openUrl(url, { ctrlKey })` in `src/renderer/utils/openUrl.ts`, over `parseUrlRoutingHint()` / `isWebUrl()` / `stripUrlRoutingHint()` in `src/shared/urlRoutingHint.ts`
 - **A `file://` URL to a path and back (incl. Windows drives):** `fileUrlToPath(href)`, `windowsDrivePathToFileUrl(path)` in `src/renderer/utils/openFileUrl.ts`.
+- **A raw local path as a browser-tab `file://` URL / what open-browser accepts:** `localPathToFileUrl()`, `parseOpenBrowserTabUrl()` in `src/shared/browserTabUrl.ts`.
 - **Run a shell command from the chat:** `dispatchShellCommand()` (records it in recall history, then runs it) / `runShellCommand()` / `cancelShellCommand()` / `resolveCommandCwd()` in `src/renderer/services/shellCommand.ts`.
 - **Command mode for a caller outside the composer (`dispatch --shell`, `shell read` / `stop`):** `runRemoteChatShellCommand()` in `src/renderer/services/remoteShellCommand.ts`, wire shape in `src/shared/chatShellCommands.ts`.
 - **The last N lines of terminal or command output:** `tailLines(content, tail?)`, `MAX_TERMINAL_READ_LINES` in `src/shared/stringUtils.ts`.
@@ -378,6 +382,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Sizing a virtualized row the user's font decides:** `virtualizer.measureElement` + `data-index` and NO inline `height`; see `HistoryPanel` and `FileSearchModal`.
 - **An agent's model list, and refreshing it:** `discoverAgentModels()` in `src/main/agents/model-discovery.ts`, `refreshModels()` on `useAgentModelEffortOptions()`.
 - **Whether an absolute path exists, from render code:** `checkPathExists()` in `src/renderer/utils/fileLinks/pathExistence.ts`, `usePathExistence(sshRemoteId?)` in `src/renderer/hooks/utils/usePathExistence.ts` (async-filled cache; `remarkFileLinks` links a spaced absolute path only once it exists)
+- **Resolving a `[[wiki link]]` (incl. `#heading`, `#^block`, same-note `[[#Heading]]`):** `resolveWikiLink()`, `parseWikiReference()`, `stripLinkFragment()` in `src/renderer/utils/fileLinks/wikiReference.ts`.
 - **Finding the file a markdown embed points at:** `resolveEmbedCandidates()`, `findFirstExistingPath()`, `parseEmbedAltSize()` in `src/renderer/utils/fileLinks/embedResolution.ts`.
 - **A path the user typed on the CLI:** `resolveCliPath(input)` in `src/cli/utils/parse.ts`
 - **Filing GitHub feedback (check gh, search, +1, submit):** `submitFeedbackConversation()`, `searchFeedbackIssues()` in `src/main/feedback/index.ts`

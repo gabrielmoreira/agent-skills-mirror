@@ -12,6 +12,10 @@ agent, or a web app with a local helper, in JavaScript or not. After reading it 
 You can stop at any level below and have something that works. Each level says what to write, what the person sees,
 and how to check it.
 
+Local agent apps share the library's [agent permissions](settings.md#agent-permissions). Keep the session identity on
+delegated calls and refresh cached prompts and tool schemas on reconnect. The optional [HTTPS library](settings.md#open-your-library-over-https)
+serves owner browsers. Adapters still use the loopback connection.
+
 ## The parts
 
 ```text
@@ -28,7 +32,8 @@ and how to check it.
   or `$OPEN_ARTIFACTS_HOME`). It owns the artifact library, the three agent tools, the type servers and the inbox of
   messages for agent sessions. Every agent app on the computer shares it.
 - **The Shell** is the daemon's page at `http://127.0.0.1:<port>/a/<id>`. It frames the artifact's editor and draws
-  the title bar, comments, share and export. It talks to whoever embeds it.
+  the title bar, comments, share and export. It talks to whoever embeds it. The title can appear while the
+  editor is still [waiting for capabilities](spec/embed.md#artifact-page--shell-initial-view-and-saving).
 - **Your adapter** is the code you write. It connects to the daemon as your harness (a name such as `my-agent`), tells
   it which sessions exist, gives your agent the tools, takes wakes, and shows pages.
 - **The kit** (`@openartifactsai/harness-kit`, Node 22.18+ or Electron's Node) does the connection for a JavaScript
@@ -433,6 +438,27 @@ const oa = await createHarness({
 
 [Connectors](integrating/connectors.md) covers the order of checks, refusals, cancelling and testing.
 
+## Optional: make media for artifacts with your app's models
+
+Artifacts can ask for speech, transcripts, pictures, music, sound effects and video. Pass `media` to `createHarness`, one entry per kind you make,
+and your app becomes a source the person can choose in Settings → Models. It also answers the artifacts its own
+sessions made, before the person's source for the kind (unless the person wants that kind always from their source).
+The daemon keeps the choice of source, the limits, the files and the usage; your
+`run(request, { inputs, outDir, onProgress, signal })` makes what one call asks for.
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  media: { image: { caps: { aspects: ['1:1', '16:9'] }, run: async (request, { outDir }) => myModel.draw(request, outDir) } },
+});
+```
+
+[Media from your app](integrating/media-adapter.md) covers the order a source is chosen in, the files (by path on
+this computer, by one-time addresses elsewhere), refusing, and testing it. When your agent makes a kind with a tool of
+its own instead (an image tool built into your app), say so in your profile, `agentMedia: ["image"]`
+([profile](spec/profile.md#agentmedia)): the instructions then tell it to use that tool first.
+
 ## Commands and the skill
 
 The person types a command to ask for an artifact. The default is `/open-artifacts <type> <what to make>`; your app may use
@@ -529,6 +555,9 @@ and the Shell still take the older names, and send them to a peer that speaks on
 | Types whose pages live on another computer | [integrating/remote-types.md](integrating/remote-types.md) |
 | Which runtime runs, updates, pins | [integrating/runtime.md](integrating/runtime.md) |
 | Answering pages' model calls with your app's model | [integrating/sampling.md](integrating/sampling.md) |
+| A program of your own that makes speech, transcripts, pictures, music, sound effects or video for artifacts (a media source) | [integrating/media.md](integrating/media.md) |
+| One tool of an MCP server as a media source, with a mapping | [integrating/media.md#a-tool-of-a-connector](integrating/media.md#a-tool-of-a-connector) |
+| Making speech, transcripts, pictures, music, sound effects or video for artifacts with your app's own models | [integrating/media-adapter.md](integrating/media-adapter.md) |
 | Lending your app's MCP servers to pages | [integrating/connectors.md](integrating/connectors.md) |
 | Adapters not written in JavaScript | [integrating/non-node.md](integrating/non-node.md) |
 | Trust boundaries in one place | [integrating/security.md](integrating/security.md) |

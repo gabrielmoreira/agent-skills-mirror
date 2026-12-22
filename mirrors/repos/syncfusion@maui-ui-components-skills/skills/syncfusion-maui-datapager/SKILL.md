@@ -3,7 +3,7 @@ name: syncfusion-maui-datapager
 description: Implement and customize Syncfusion .NET MAUI DataPager (SfDataPager) for paginating large datasets into manageable pages. Use when working with MAUI paging, SfDataPager, normal or on-demand paging, numeric buttons, navigation buttons, page navigation, PageChanging or PageChanged events, or styling the pager.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI DataPager

@@ -4,7 +4,8 @@ An Electron app that shows the local library's artifacts, with no agent attached
 and the library page (the home tab), and one sandboxed `WebContentsView` per artifact tab showing its Shell, with a
 switcher for the default site among the sites the daemon knows.
 
-- It carries its own Open Artifacts runtime (`resources/runtime`, a copy of the built `skills/open-artifacts`) and starts
+- It carries its own Open Artifacts runtime (`resources/runtime`, a copy of the built `skills/open-artifacts`, with the
+  media providers in `resources/runtime/media-providers/` so a media source of any kind needs no download) and starts
   the daemon with its own executable as Node (`ELECTRON_RUN_AS_NODE=1`), detached, so no Node.js has to be installed
   and the daemon keeps running after the app quits.
 - It connects with `createHarness({ harness: 'open-artifacts-desktop' })` from `@openartifactsai/harness-kit`: no
@@ -44,8 +45,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   New (the new dialog), Search (the library tab with its search field focused), Library (from another tab: the
   library as it was left; on the Library tab at a folder: its top level), Templates (the Library tab with the page's
   Templates view open; the row is the current one while it is), Pinned (foldable: the pinned library folders
-  first, by name, with a folder icon, then the pinned artifacts) and Recent (the 8 most recently changed artifacts
-  that are not pinned), each artifact with its type's colored icon; at the bottom, Agent plugins above Settings. Pointing at a row shows its title and, on a
+  first, by name, with a folder icon, then the pinned artifacts) and Recent (every artifact not pinned, the most
+  recently changed first, up to `RECENT_MAX`, 500; the lists scroll under the rows above them), each artifact with its type's colored icon; at the bottom, Agent plugins above Settings. Pointing at a row shows its title and, on a
   second line, the project it was made for (a folder's row: the folders it is in). A pinned folder's row opens the
   library at that folder, from any tab; it is not a place to drop on. It follows the library's events: a folder
   unpinned or deleted leaves, a renamed one follows.
@@ -84,7 +85,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   Library (the library's delete: the record goes, with Undo; no file is touched).
 - **Home**: the shared `ArtifactsPage` of `@openartifactsai/library-page`, with the page's own search button hidden
   (the sidebar has Search), its New button in the heading (a menu of the types, New folder and Import from link; what
-  it makes goes where the library is, a folder's page or the top level) and its type tiles in two groups: types that start blank and open in their editor
+  it makes goes where the library is, a folder's page or the top level), the Templates shelf under the tiles, the
+  filter and layout buttons on the Your artifacts heading, and its type tiles in two groups: types that start blank and open in their editor
   (`BUILTIN_START.blank`), and types an agent builds (`BUILTIN_START.agent`, made empty, the Shell shows the hand-over
   prompt). Thumbnails are taken by the main process in a hidden offscreen window of their own partition and shown
   through the `oa-thumbnail:` scheme; they are taken only while the window is on screen (or with `--thumbnails` in
@@ -171,7 +173,7 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   read by `src/changelog.ts` over `desktop.changelog(upcoming)`); a runtime newer than that copy, and an offered one,
   are asked for at the repository's release tag (jsDelivr, then GitHub). `OPEN_ARTIFACTS_RELEASE_NOTES=off` asks the
   web for none, and a URL with `{version}` in it asks there instead.
-- **Templates** (the page's tab between Artifacts and Settings, and the new tiles' Browse templates…): the library
+- **Templates** (the page's tab between Artifacts and Settings, and the home page's Templates shelf): the library
   page's Templates view, in the Library tab in place of the library, as Settings is; the sidebar's Templates row opens it
   and is the current row while it is on screen (Settings is not); the sidebar's Library row, a
   search, New folder and Import from link go back to the library.
@@ -305,9 +307,12 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   it has no Uninstall (its Steps… say how to remove it in the app). MiniMax Code's Install, Update and Uninstall copy
   the plugin folder into its plugins folder, or remove it, as for Cursor; its row's note says when another folder there
   holds Open Artifacts too (`minimax-name-taken`) or when its folder is a link MiniMax Code never loads
-  (`minimax-link-skipped`), and the next step is a new MiniMax Code session. When Orca
-  asks to approve what the plugin may do, the page asks you with what it may do and the fingerprint, and Approve runs
-  it again with `--approve`; an app that must be signed in or running first says so under its row. The apps not found are folded under "Not detected",
+  (`minimax-link-skipped`), and the next step is a new MiniMax Code session.
+  For Gemini on macOS, Install copies the launcher and registers a local MCP connector after **Allow Full Access**
+  (file and network access). Repair fixes a copy left without a connector. Uninstall removes the exact launcher
+  registration and folder. Quit and reopen Gemini after a change to refresh **Customize → Connectors → Custom apps**.
+  When Orca requests approval, the page shows you the permissions and fingerprint. Approve runs the command again
+  with `--approve`. An app that must be signed in or running first says so under its row. The apps not found are folded under "Not detected",
   each with a link to its setup page. Re-detect reads the list again; so does opening the page, the window coming
   back to the front (at most every 30 seconds, once the page was opened) and every action.
 - **Skill for other agents**: a list of places, each with its state and buttons. **Global folders**: every known
@@ -336,11 +341,11 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   holds each app it updates (their buttons are off meanwhile; the other apps and the skill's actions still run). A
   failure does not stop the rest, the list is read again at the end, and the result shows each folder or app. A copy the
   service runs from, or a plugin that replaces an install from elsewhere, comes back asking: asked once for all of
-  them, then those run again; an app that asks for the person's approval (Orca) is left to its own row, as the
+  them, then those run again; an app that asks for the person’s approval (Orca or Gemini) is left to its own row, as the
   fingerprint is its own. Closing the app stops the queue.
 - **Questions**: Uninstall, Migrate, Remove old version and uninstalling a copy of the skill are asked first, as is replacing an
   install that came from elsewhere (`--replace`) and changing the plugin the service runs from (`--restart-daemon`);
-  an action that comes back `needs_replace` or `daemon_in_use` is asked about and run again. The main process decides
+  an action that comes back `needs_replace`, `daemon_in_use` or `needs_approval` is asked about and run again. The main process decides
   them from the list and answers the page with a question and a ticket; only that ticket's yes runs it.
 - **What the page sends** (`window.desktop.agents`: `get(refresh)`, `do(request)`, `onChange`): an app by id, an action
   from that app's actions, a skills folder by id, an installed copy by its place in the list shown (with the list's
@@ -623,7 +628,8 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   for it; Folder first), back and forward, folding the sidebar,
   search, that the page never sees the token or reaches the daemon itself, and that artifacts two agent sessions made
   (kept in the Open Artifacts folder) say their project under the title and in the sidebar row's tooltip, with the
-  filter menu's Project submenu narrowing the library to one project or two.
+  filter menu's Project submenu narrowing the library to one project or two; and that Recent lists every artifact not
+  pinned (27 here, past the 8 it used to stop at) with the sidebar scrolling to the last.
 - `folders.test.ts`: library folders in the running app: the daemon's folders on the home page and a folder's page,
   its own New filing what it makes in that folder, a pinned folder in the sidebar (Pin to sidebar, opening the library
   there from an artifact's tab, following a rename, leaving when unpinned or deleted), back and forward over the
@@ -666,7 +672,8 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   while it runs, the result under Cursor's row, put away with ×) and Uninstall (asked first) on Cursor, the old name's
   folder moved with Migrate (the dot meanwhile), DeepSeek Harness's Steps, Hermes's Prepare the Folder, Pi and OpenCode
   installed with one click and Orca's approval asked and given (fake command lines from `e2e/lib/fake-agent-bin.mjs`; Orca on
-  macOS only), the skill's
+  macOS only), Gemini on macOS (a temporary Core Data store, no files or connector before approval, three tools
+  registered after **Allow Full Access**, both the connector and launcher gone after Uninstall), the skill's
   global folders listed not installed (the MCP entry says to install one), Install in `~/.agents/skills`, the MCP entry
   in each format and Copy, an older copy in `~/.claude/skills` (the dot) updated, a whole copy into two projects at once
   (`desktop.test.pickNext` twice: the folder dialog picks every path given) each linked from `.claude/skills`, one

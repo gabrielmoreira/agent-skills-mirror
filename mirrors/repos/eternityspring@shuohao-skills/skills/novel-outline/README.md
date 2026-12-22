@@ -30,7 +30,7 @@
 | 一次性场景有规避方案 | — |
 | 爽点间隔无真空区 | ≤ 3 集 |
 | 第 1 集有钩子 | — |
-| 大爆点不压最后一集 | — |
+| 至少一个大爆点，多集项目的首个大爆点早于最后一集 | 单集项目不检查跨集时序 |
 | 每集三栏齐全（钩子/悬念必填） | — |
 | 三人以上同框有拆解方案 | — |
 | 生成难点进预警清单（雨戏/肢体接触/人群/手部特写） | 关键词扫描 |
@@ -105,7 +105,7 @@ node scripts/novel-outline.mjs assets outline.json              # 资产清单 J
 SKILL.md                 给 agent 读的工作流
 scripts/
   novel-outline.mjs      chunk / validate / checkup / render / assets
-  selftest.mjs           249 项断言，不调模型
+  selftest.mjs           293 项断言，不调模型
 references/
   schema.md              outline.json 结构 + 硬规则
   volume-pass.md         分卷摘要怎么写
@@ -124,6 +124,6 @@ assets/
 node scripts/selftest.mjs
 ```
 
-249 项断言，覆盖分卷 / 校验 / 质量门逐项击穿 / 资产汇总 / 渲染（中英两套界面）/ 导出。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
+293 项断言，覆盖分卷 / 校验 / 质量门逐项击穿 / 资产汇总 / 渲染（中英两套界面）/ 导出。不调模型、不花额度、1 秒跑完。改完脚本先跑这个。
 
 **只在 macOS + Node 24 上实测过。** 代码没有平台相关调用，Linux 和更低版本 Node 理论上没问题，但**没验过**。

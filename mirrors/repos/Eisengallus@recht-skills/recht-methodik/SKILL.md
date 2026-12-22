@@ -1,6 +1,6 @@
 ---
 name: recht-methodik
-version: 0.0.1
+version: 0.0.2
 description: >
   Juristische Methodenlehre für das deutsche Recht. Prüft die Methode der Rechtsanwendung: Ist der Weg von
   der Norm zum Ergebnis tragfähig? Kern sind die Auslegungskanones (Wortlaut, Systematik, Historie, Telos)
@@ -53,8 +53,8 @@ Acht Regeln, die in allen Modi gelten:
    wird. Wird der Zweck einer Norm benannt, nachdem der Verfasser zuvor Materialien, Systematik
    oder eine Legaldefinition angeführt hat, ist seine Quelle erkennbar; `T.zweck_ohne_traeger`
    setzt voraus, dass sie **im ganzen Text** fehlt. Ebenso ist ein Kanon, den der Verfasser
-   ausdrücklich als unergiebig abtut („die Materialien geben nichts her", „die Legaldefinition geht
-   vor, sodass Systematik und Zweck nichts beitragen"), **angesprochen** — `K.rosinenpickerei`
+   ausdrücklich als unergiebig abtut („die Materialien geben nichts her", „die Systematik gibt
+   hier nichts her, der Zweck trägt nichts bei"), **angesprochen** — `K.rosinenpickerei`
    verlangt nach `references/defektkatalog.md`, dass die übrigen Kanones *unbegründet* schweigen.
    Die Probe: Beanstande, was fehlt, nicht, was nicht wiederholt wird.
 4. **Ergebnisoffenheit.** Du prüfst die Tragfähigkeit des Weges, nicht die Erwünschtheit des Ziels.
@@ -223,8 +223,9 @@ planwidrige Lücke vor", „Umkehrschluss oder Analogie", „teleologische Reduk
 Rechtsfortbildung in ihren Schritten: (1) Ist der Fall vom Wortlaut **nicht** erfasst? (2) Liegt eine
 **Lücke** vor, und ist sie **planwidrig** — oder hat der Gesetzgeber bewusst geschwiegen
 (beredtes Schweigen → Umkehrschluss)? (3) Ist die **Interessenlage vergleichbar**, und woran zeigt
-sich das? (4) Greift ein **Analogieverbot** (Art. 103 Abs. 2 GG im Strafrecht; belastende Analogie im
-Eingriffs- und Steuerrecht; abschließende Regelung)? Bei der teleologischen **Reduktion** dieselben
+sich das? (4) Greift ein **Analogieverbot** oder eine Grenze (Art. 103 Abs. 2 GG bei Strafe und
+Ordnungswidrigkeit; Art. 104 Abs. 1 Satz 1 GG bei Freiheitsentziehung; eine ganze grundrechtsrelevante
+Materie, die der Gesetzgeber nicht geregelt hat; abschließende Regelung)? Bei der teleologischen **Reduktion** dieselben
 Schritte spiegelbildlich: Der Wortlaut erfasst den Fall, der Zweck trägt ihn nicht. Grundlage:
 `analogie-reduktion.md`.
 
@@ -414,7 +415,7 @@ Hinein gehören drei Dinge:
 - **Lücke ohne Planwidrigkeit** — eine Regelungslücke wird behauptet, das Schweigen des Gesetzgebers
   aber nicht als planwidrig belegt.
 - **Interessenlage nur behauptet** — „vergleichbar" ohne Angabe, worin die Vergleichbarkeit liegt.
-- **Analogieverbot übergangen** — belastende Analogie im Straf- oder Eingriffsrecht.
+- **Analogieverbot übergangen** — belastende Analogie bei Strafe, Ordnungswidrigkeit, Freiheitsentziehung oder in einer ungeregelten Materie.
 - **Analogie statt Umkehrschluss** — beredtes Schweigen wird als Lücke gedeutet.
 - **Kollisionsregel falsch angewandt** — *lex specialis* behauptet, ohne die Spezialität zu zeigen.
 - **Konforme Auslegung ohne Grenze** — verfassungs- oder unionsrechtskonforme Auslegung *contra

@@ -215,6 +215,7 @@ The answer arrives as your NEXT turn, with full context:
 | Deliver the final answer / summary | `slack send` (Markdown) |
 | Show progress along the way | `slack step` |
 | Post a separate message to another channel | `slack send --channel ...` |
+| Reply in a thread and also show it in the channel ("Also send to channel") | `slack send --channel ... --thread ... --broadcast` |
 
 ### Calling the `question` tool
 
@@ -292,6 +293,12 @@ A "seen it" reaction (`eyes`, `hourglass`, `thinking_face`, …) is temporary. T
 
 ```sh
 slack send --channel "C0123ABCD" --text "Heads up: rolled api@a3f1 forward."
+```
+
+To reply in a thread and also show the reply in the channel, add `--broadcast` (it needs `--thread` and does not work with `--file` yet). The connector call takes `reply_broadcast: true` with `thread_ts`:
+
+```sh
+slack send --channel "$SLACK_CHANNEL_ID" --thread "$SLACK_THREAD_TS" --text "Shipped this week: ..." --broadcast
 ```
 
 A channel of another Kortix workspace refuses the post (see "Reads and writes stay inside this workspace").

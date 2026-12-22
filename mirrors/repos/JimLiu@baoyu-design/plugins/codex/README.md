@@ -93,6 +93,15 @@ On Windows, all three hooks use `commandWindows`. Node reads `PLUGIN_ROOT` direc
 same command works in PowerShell and `cmd.exe`, even when the plugin path contains spaces. Codex sets this variable
 for you.
 
+## Pictures
+
+Codex makes pictures with an image tool of its own, included with the app (its profile's
+[`agentMedia`](../../docs/spec/profile.md#agentmedia)). So an artifact's instructions tell its agent to use that first,
+at no extra cost to you, and store the file with `upload` (`provenance: {kind: "image", app: true}`); an image source
+set up in Settings → Models makes what the app's tool cannot (reference pictures, a transparent background), or every
+picture when you choose **Always this source** there
+([Media](../../docs/settings.md#media-sound-pictures-and-video)).
+
 ## Pages that ask a model
 
 A page can ask a model for text (`use("sample")`). The Codex CLI can answer it with your own Codex plan: the page's
@@ -110,6 +119,17 @@ until you allow the page, and the Shell's AI models panel shows each artifact's 
   and by which way.
 
 This entry was checked against one captured run of `codex`.
+
+## Agent permissions and other devices
+
+The Open Artifacts daemon supplies the current local permissions in the plugin instructions. Choose **Settings →
+Access & limits → Agent permissions** in your library. **Protected** is the default. **Allow sharing** lets Codex
+handle artifact links and publication on request. **Full access** adds administrative CLI operations, including
+installing executable code. These [permissions](../../docs/settings.md#agent-permissions) apply to all connected
+agent apps and are independent of Codex's own sandbox. Start a new thread if older instructions are still shown.
+
+To reach this library in your own browser on a private network, [enable HTTPS](../../docs/settings.md#open-your-library-over-https)
+in the daemon. The plugin keeps using the local connection.
 
 ## Publish to a server
 

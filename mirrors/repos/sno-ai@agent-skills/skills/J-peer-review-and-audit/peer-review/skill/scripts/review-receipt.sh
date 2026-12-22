@@ -75,9 +75,9 @@ for line in open(path, encoding="utf-8", errors="replace"):
 starts, ends, refused = {}, {}, []
 for r in rows:
     ev = r.get("event")
-    if ev == "start":
+    if ev == "start" and "run" in r:
         starts[r["run"]] = r
-    elif ev == "end":
+    elif ev == "end" and "run" in r:
         ends[r["run"]] = r
     elif ev == "refused":
         refused.append(r)

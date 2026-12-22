@@ -138,7 +138,7 @@ open-artifacts share list --site <site> [--json]           # 这台电脑分享�
 | `--auto on` / `--auto off` | 快照：[自动更新](#分享)。快照已分享在那里时，只改这一项。 |
 | `--template on` / `--template off` | 用模板做的作品的快照：分享里是否注明这个模板（[见下](#作品用的模板)）。快照已分享在那里时，只改这一项，从下次更新起生效。 |
 | `--with-type` | 实时：站点没有这个类型时，把作品的类型一起发过去（非内置类型）。 |
-| `--data` | 实时，带实时查询的数据看板：它的数据也一起发出，所有能打开它的人都能看到。只能由你本人决定。 |
+| `--data` | 实时，带实时查询的数据看板：它的数据也一起发出，所有能打开它的人都能看到。Agent 需要完整访问权限和你明确要求发送这些数据。 |
 
 `--site local` 分享到本网络，不会提问。`--update`、`--stop`、`--status` 和 `--refresh` 不能和 `--sync`、`--access`、`--role`、`--no-copy`、`--copy`、`--auto`、`--template`、`--with-type`、`--data` 一起用。`share <id> --status` 按固定顺序列出作品在每个已开启站点上的情况：方式、链接、访问级别和状态（`shared`、`working`，或带原因的 `failed`），没有分享的站点会写出可以怎么分享（或为什么不能）；加 `--site` 时只列那个站点。`--stop` 会结束那里的分享：快照的链接立刻失效，实时分享则变回只在本机。
 
@@ -339,7 +339,7 @@ open-artifacts import https://openartifacts.net/a/<id> --folder ./deck    # 分�
 | `sharing.autoShare` | `manual` | `auto`：之后创建的每个作品都自动分享到默认站点（[见上](#自动分享)）。`manual`：只分享你分享的东西。 |
 | `sharing.sites.<name>.url` | | 只支持快照的站点的地址，或自身地址与 Link 端点不同的 Link 站点的地址。（通过 Link 连接的站点，Link 地址在 `remotes.json` 里；`official` 没有这一项。） |
 | `sharing.sites.<name>.enabled` | `true` | `false` 关闭这个站点（[见上](#关闭站点)）。 |
-| `sharing.sites.<name>.agentMayPublish` | `false` | `true` 允许 agent 发布到这个站点：它的 `Artifact {action: "share", url, cloud: "<name>"}`，以及[只有你能分享](#只有你能分享)里的命令。默认关闭：只有你能分享。用 `open-artifacts site <name> --agent-may-publish on\|off` 设置。 |
+| `sharing.sites.<name>.agentMayPublish` | `false` | 在保护模式下，允许 Agent 向该站点发布实时作品或撤回。用 `open-artifacts site <name> --agent-may-publish on\|off` 设置。见 [Agent 权限](#agent-权限)。 |
 | `sharing.sites.<name>.addedAt` | | 你添加它的时间（ISO），用于站点的固定排序。 |
 
 ```bash
@@ -369,15 +369,28 @@ open-artifacts config unset sharing.defaultSite
 
 删除会把作品移到回收站并保留它的文件夹，所以还能恢复；它的链接仍然有效。删除确认、撤销条和 agent 收到的答复都会说明这一点。要撤下链接，先停止分享，或者之后到分享服务的网站上停止（管理所有分享）。恢复作品后，它的分享会接着生效。
 
-## 只有你能分享
+## Agent 权限
 
-分享到网上就是公开这个作品，所以只能由你决定。在 agent 的会话里，这些会被拒绝：`account login`、`site add`、`site login`、`site logout`、`site remove`、`site default`、`site enable`、`site disable`、`site <name> --agent-may-publish`、`share`（分享、更新、停止、换成另一种方式或改设置，带不带 `--site` 都一样），以及对 `sharing` 各键的 `config set`。这些可以用：`site list`、`site status`、`share <id> --status`、`share <id> --refresh` 和 `share list`。唯一的例外是：对你设了 `agentMayPublish` 的站点，发布实时分享时，仅对那个站点，agent 的 `share <id> --site <site>` 和 `--stop` 可以通过；作品的类型（`--with-type`）和数据看板的数据（`--data`）永远不行。agent 的工具没有其他分享的办法。daemon 对来自 agent 和其他网页的同样请求（`sites.*`、`shares.*` 路由）也会拒绝，并把每次分享、更新、停止、设置修改、登录、退出和站点变更作为一行 `audit:` 写进日志，注明是谁发起的。
+在作品库的[设置 → 权限与限额 → Agent 权限](settings.zh-CN.md#agent-权限)中选择。
+
+- **保护模式**允许 Agent 查看状态、打开分享面板。只想委托一个站点时，运行 `open-artifacts site work --agent-may-publish on`。
+  这会允许对该站点使用 `publish`、`unpublish`、带 `cloud: "work"` 的 `Artifact share`，以及单纯发布和撤回实时作品的
+  `share --site work` 和 `--stop`。创建邀请、转换分享方式、附带类型和实时数据需要另外授权。用 `off` 取消站点授权。
+- **允许分享**还可以委托 Agent 创建局域网邀请，分享、更新、发布作品和文件夹，或停止分享。请核对受众、角色和站点。
+  删除作品后，已有链接仍然有效。
+- **完整访问**还允许管理站点，并在明确指定时发送实时数据（`--data`）或类型（`--with-type`）。只有你能更改 Agent 授权。
+  daemon 会在审计日志里记录操作发起者。
+
+在自己的另一台设备上打开整个作品库，请用 [HTTPS 远程访问](settings.zh-CN.md#通过-https-打开自己的作品库)。
 
 ## 给 agent
 
-- 你不能把作品分享到网上，也不要尝试（没有工具能做；CLI 在你的会话里会拒绝）。新写法也一样：`open-artifacts site add | login | remove | default | enable | disable`、`open-artifacts share <id> --site <site>`，以及修改 `sharing` 设置，都由用户本人来做。旧的 `publish`、`unpublish`、`remote` 和 `account login` 也是。
-- 用户想要网页链接时，告诉他们在作品页面上用**分享 → 任何拿到链接的人**，或者在自己的终端里运行 `open-artifacts share <id>`（还没登录的话先运行 `open-artifacts site login official`；`account login` 是旧写法）。
+- 用 `open-artifacts config get agentAccess` 检查当前权限。未知时按保护模式处理，仅执行对话中明确要求的操作。
+  遇到拒绝时，用 `Artifact {action: "open", url, panel: "share"}` 为用户打开分享面板。
+- 有允许分享或完整访问权限时，用 `open-artifacts share <id> --site <site>` 或 `folder share`。局域网邀请使用
+  `Artifact {action: "share", url, lan: true, role: "viewer"}`。只把用户要求的链接交给他们。
+  `lan: false` 停止这份作品的局域网分享。
 - 分享返回 `scope_missing`，表示这台电脑需要重新连接站点：由用户运行 `open-artifacts site login <site>`。返回 `upgrade_required`，表示用户在那里的方案不包含这项功能：告诉用户，并给出错误里带的地址（`current.url`）；不要换别的办法。
-- 删除已分享的作品不会撤下它的链接：删除的答复会说明（`web_share`）。告诉用户；只有他们能停止它。
+- 删除已分享的作品不会撤下它的链接：删除的答复会说明（`web_share`）。告诉用户，如需停用须另行操作。
 - 你可以读取状态：`open-artifacts share <id> --status --json`（作品在每个站点上的分享情况）、`open-artifacts site list --json`（站点以及各自提供什么）、`open-artifacts share list --site <site> --json`。
 - 用户给你的复制链接（`https://…/a/<id>/copy`，或分享页面的链接 `https://…/a/<id>`）是别人分享的作品：`Artifact {action: "import", source: "<链接>"}` 会在本机做一份副本并为用户打开。制作副本不会分享任何东西。

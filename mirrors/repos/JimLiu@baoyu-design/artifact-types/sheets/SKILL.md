@@ -206,6 +206,15 @@ When the person wants rows from another service that stay fetchable, such as a l
 a connected table (`reference/connected-tables.md`): a sheet that keeps its call, whose rows you fetch again when
 the owner presses Refresh. For rows written once, write them with `update`.
 
+## Generated transcripts
+
+Of what the status at the top of these instructions lists, a Sheet uses **transcript** only, when a recording they
+give you is where the data comes from (calls to log, interviews to code): transcribe it first (with your app's own tool
+where the status puts it first, else `Artifact {action: "call", url, name: "media", args: {kind: "transcript", audio:
+"<absolute path>"}}`, 25 MB at most), then write the rows you draw from it with `update` and say where they came from.
+No generated pictures or voice. Each spends the person's quota or account: once per recording. Never promise a kind the
+status doesn't list; asked for one, say it is set up in Settings → Models.
+
 ## Sharing
 
 The person can open the Sheet to people on the same Wi-Fi or LAN, one link per role: editors change cells,

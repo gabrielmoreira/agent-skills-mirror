@@ -101,7 +101,12 @@ test('B4 original PNG decodes, composites locally and refuses broken or empty re
 });
 test('Style routing provides offline preparation and role-specific directions',()=>{
   for(const style of ['B1','B4','B6']){
-    const {checks,art_preparation}=styleCheck({style,ratio:'16:9'});
+    if(style==='B6'){
+      const studio=styleCheck({style,ratio:'16:9'});
+      assert.equal(studio.checks.engine,'b6-studio-62');
+      assert.equal(studio.art_preparation,undefined);
+    }
+    const {checks,art_preparation}=styleCheck({style,ratio:'16:9',engine:style==='B6'?'legacy':undefined});
     assert.ok(fs.existsSync(art_preparation.offline[1]));
     for(const [asset,guard] of Object.entries(checks.asset_guards)){
       const config={style,asset,suggest:true,references:style==='B4'?[path.join(ROOT,'assets/b4/reference-01-motor-room.png')]:[]};

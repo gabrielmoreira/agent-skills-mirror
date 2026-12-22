@@ -1,4 +1,6 @@
-# B6 · 动感 Meme 风 / Dynamic Meme Animation
+# B6 · 动感 Meme 风 / Legacy painted world
+
+仅供旧工程和主动选择 --engine legacy 时使用。新片从 [B6 Studio 62](b6-studio.md) 开始。
 
 开工先读[动作检查 B6](b-action-review.md)。先排空间转场。远景定位、随前景掠过进入第二空间、反打或局部特写，结果镜用熟悉的地标接回。每个空间都要有独立构图，同一背景的裁放只算一个机位。
 

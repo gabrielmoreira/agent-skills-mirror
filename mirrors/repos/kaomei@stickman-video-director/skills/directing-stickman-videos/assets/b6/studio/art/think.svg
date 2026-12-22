@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="1024" height="1024" preserveAspectRatio="none"><defs>
+<radialGradient id="chalk" cx=".51" cy=".37" r=".63">
+ <stop stop-color="#fffdf9"/><stop offset=".74" stop-color="#fffdfb"/><stop offset=".91" stop-color="#eaeafa"/><stop offset="1" stop-color="#d0cfe3"/>
+</radialGradient>
+<linearGradient id="vest"><stop stop-color="#9c4936"/><stop offset=".23" stop-color="#c8704b"/><stop offset=".77" stop-color="#d08252"/><stop offset="1" stop-color="#92442e"/></linearGradient>
+<linearGradient id="shirt"><stop stop-color="#669f9b"/><stop offset=".21" stop-color="#89c4ba"/><stop offset="1" stop-color="#529699"/></linearGradient>
+<linearGradient id="curls" x1="0" x2=".65" y1="0" y2="1"><stop stop-color="#945832"/><stop offset=".48" stop-color="#704433"/><stop offset="1" stop-color="#4d332d"/></linearGradient>
+<linearGradient id="ribbon"><stop stop-color="#ffec99"/><stop offset="1" stop-color="#e5a549"/></linearGradient>
+
+<linearGradient id="bay" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f0964b"/><stop offset=".47" stop-color="#bd6138"/><stop offset="1" stop-color="#8a382a"/></linearGradient>
+<linearGradient id="nose" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffe3b6"/><stop offset="1" stop-color="#f2ae7d"/></linearGradient>
+<linearGradient id="leather"><stop stop-color="#80302a"/><stop offset=".5" stop-color="#cb4b28"/><stop offset="1" stop-color="#79241d"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#0e525d"/><stop offset=".5" stop-color="#19969a"/><stop offset="1" stop-color="#123440"/></linearGradient></defs><g stroke="#201822" fill="#201822" stroke-linejoin="round" stroke-linecap="round" stroke-width="8">
+<g transform="translate(291 249) scale(.883 .935) translate(-296 -250)">
+<ellipse cx="226" cy="250" rx="42" ry="47" fill="white" stroke="#201822" stroke-width="7"/><ellipse cx="213" cy="233" rx="14" ry="16" fill="#201822" stroke="#201822" stroke-width="0"/><path d="M184 193.5 q32 -30.5 80 -19 q-50 4.5 -80 19" stroke="#201822" fill="#201822" stroke-width="6"/><ellipse cx="366" cy="250" rx="42" ry="47" fill="white" stroke="#201822" stroke-width="7"/><ellipse cx="353" cy="233" rx="14" ry="16" fill="#201822" stroke="#201822" stroke-width="0"/><path d="M324 174.5 q32 -11.5 80 19 q-50 -14.5 -80 -19" stroke="#201822" fill="#201822" stroke-width="6"/><path d="M286 350 Q303 327 323 347" stroke="#201822" fill="none" stroke-width="10"/></g></g></svg>

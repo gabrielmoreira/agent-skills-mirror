@@ -7,7 +7,7 @@ address `http://127.0.0.1:<port>/`), the home tab of Open Artifacts Desktop, the
 home page of a [site you run](hosting.md) are the same page. This guide covers **folders**, the
 way to sort a long list of artifacts into places, on your computer and [on a site](#folders-on-a-site), where a folder
 can also be shared with other people. For the page's **Settings** tab see [Settings](settings.md#settings-on-the-home-page);
-for its **Templates** tab and the templates among the **New** tiles, see [Templates on the home
+for its **Templates** tab and the **Templates** shelf under the **New** tiles, see [Templates on the home
 page](custom-types.md#templates-on-the-home-page). In a narrow side panel the page lays itself out differently: see [In a
 side panel](#in-a-side-panel).
 
@@ -39,18 +39,41 @@ The folder on disk, the address and the links you shared stay the same. A locked
 For a [page](types/page.md), the library keeps the name you choose without editing the HTML. A later change to
 the page's `<title>` can name it again. Editing the body alone keeps your name.
 
+## The home page
+
+From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts**.
+
+- **The tiles** are the built-in types (Open Artifacts Desktop groups them by how they start). Installing templates
+  does not add tiles.
+- **Templates** sits on a tinted band of its own: first the templates on this computer (the ones you installed and
+  your own, the ones you used last first, each marked **Installed**, or **Update available**), then the official
+  marketplace's templates you have not installed (marked **Official**). Each card has its picture, its name, one line
+  and **Use**; the card itself opens its details in Templates. Beside the title it says how many are installed and how
+  many official ones there are besides. The shelf is one row: when there are more than fit, **‹** and **›** beside
+  **Browse all templates →** move it a row's width (a trackpad scrolls it too), and it ends with **Browse all
+  templates**. With nothing to show, the tiles end with **Browse templates…** instead.
+- **Your artifacts**, with how many there are (or how many a filter or a search leaves, "3 of 23"), has the library's
+  search, **Sort and filter** and the list or grid switch at its right; **New** stays at the top. A folder's page has
+  them in its own heading.
+
 ## Start from a template
 
-A template (or any type that asks for something at its start) opens a short form when you click its tile or pick it
-under **New**: what it asks for, its ready-made requests to pick from, and files you drop on it. **Start** makes the
+A template (or any type that asks for something at its start) opens a short form when you press **Use** on its card
+in **Templates**, or pick it under **New**: what it asks for, its ready-made requests to pick from, and files you drop on it. **Start** makes the
 artifact at once, with your files in its `sources/` folder, and what you filled in becomes the first request to the
 agent that builds it: hand it to an agent from the artifact's page, or copy the prompt there. See
 [Start one from the home page](custom-types.md#start-one-from-the-home-page).
 
-Under the **New** tiles, **Start from an official template** shows a row of the official marketplace's templates, with
-**Browse all templates →**. **Use** on one that is not installed yet opens a single dialog that says what installs
-first and asks its form; **Install and start** installs it and makes the artifact. A template from another marketplace
-or a connected site shows first what it would install, read from its files, before you install it. The row shows only
+To skip the form, use **Ask your agent** in the start form or the template's details. Leave **Output language** on
+**Auto** to use your usual language, or pick a language for the artifact and the reply. This browser remembers the
+choice for copied template prompts only. Press **Copy** and paste the prompt into your chat. You can add your request
+at the end before or after copying. The template's address (`open-artifacts://type/<id>@<marketplace>` for a
+marketplace template) tells the agent exactly which one to use. See [Use it](templates.md#use-it).
+
+**Use** on an official template that is not installed yet opens a single dialog that says what installs first and asks
+its form; **Install and start** installs it and makes the artifact, and **Install and copy**, in its prompt box,
+installs it and copies the box instead. A template from another marketplace or a connected
+site shows first what it would install, read from its files, before you install it. The official templates show only
 while the official marketplace can be read; see [Templates on the home page](custom-types.md#templates-on-the-home-page).
 
 An artifact's card says, in **More actions**, which template it was made with. A page made with someone else's
@@ -73,10 +96,9 @@ by its own width, so it changes back as soon as it is wider again.
 - **Make something new:** four built-in types as chips (the ones you make most, in their usual order; Docs, Slides,
   Sheets and Design to begin with), and **More…**, which opens the whole **New** menu: every type and your installed
   templates, and the rest of that menu where the page has it (a folder, Import from link).
-- **Official templates**, with **All templates ›**: the official marketplace's templates as rows, each with its
-  picture, its name, Official, one line and **Use**. They show when the wide page's row would: only while the official
-  marketplace can be read and lists something. When they do not show, **Browse templates…** sits with the chips (on a
-  page with Templates).
+- **Templates**, with **All templates ›**: the first four on the wide page's shelf as rows (your installed templates
+  first, then the official ones), each with its picture, its name, Official for the official marketplace's, one line
+  and **Use**. With none to show, **Browse templates…** sits with the chips (on a page with Templates).
 - **Recent**, with **All artifacts ›**: the five artifacts changed last, each with its type and when. A row opens the
   artifact as its card does.
 - **All artifacts ›** opens the whole library, with its folders, filters, layout and New, under a bar with **‹** (back).
@@ -159,6 +181,8 @@ does not accept the drop.
 
 ## Search and filters
 
+On short screens, **Sort and filter** opens its choices higher up when needed. Scroll inside a long project list to reach the remaining projects.
+
 Searching or filtering shows **everything in reach as one flat list**, not folder by folder: the whole library from the
 top level, or the folder you are in and everything inside it from a folder's page. Folders whose name matches come
 first, in a **Folders** section, each saying which folder it is in; the artifacts follow, each saying its folder too (when it is not at the top level or in the folder you are in). The search box on a folder's
@@ -204,7 +228,7 @@ A folder of your computer's library can carry more than a name. Each of these is
   folder yet.
 - **Follow**: what the source's new artifacts do. `suggest` (the default) suggests them, `auto` files each new one in
   the folder by itself (the first folder that follows its source, when it is in no folder yet), `off` does neither.
-  `auto` is yours to set: an agent cannot.
+  An agent needs [full access](settings.md#agent-permissions) to set `auto`.
 
 ```bash
 open-artifacts folder create "Q3 review" --description "Numbers and the deck" --project .   # this project's artifacts
@@ -267,8 +291,8 @@ and its subfolders, at any depth. It is shared the way a site takes folders:
   computer](#a-folder-from-your-computer)): its artifacts not live there yet are published first, and who may open it is
   the site's sharing, set there or from here.
 
-A site that does not take folders says so (`folders_unsupported`) and nothing is sent. Sharing, updating and stopping a
-folder are yours: an agent's session cannot.
+A site that does not take folders says so (`folders_unsupported`) and nothing is sent. You can ask an agent with
+[Allow sharing or Full access](settings.md#agent-permissions) to share a folder, update it or stop sharing it.
 
 ```bash
 open-artifacts folder share <id> --site <site>             # says what goes, then asks; --yes skips the question
@@ -543,7 +567,7 @@ named or whose page you made it from with `Artifact {action: "publish", type_url
 not where the files go (that is `folder`), and a folder that does not exist is refused before anything is made or
 moved. On a site the same calls work, with the limits above. Arranging (making, moving, renaming, describing folders) goes through
 `open-artifacts folder …` or the daemon's Library API (`folders`, `folders.create`, `folders.update`, `folders.delete`,
-`folders.move`, `folders.suggestions`, and `folderId` of `artifacts.create`). Inside an agent's session, sharing a
-folder, stopping it, leaving things out of its share and `follow auto` are refused, a move is never asked and never
-sent, and what the agent files in a shared folder waits for you. See [How agents use Open Artifacts](agent-guide.md)
+`folders.move`, `folders.suggestions`, and `folderId` of `artifacts.create`). An agent needs sharing or full access to change a
+folder share, including what it leaves out. `follow auto` requires full access. Moving an artifact into a shared
+folder still leaves it waiting for the next explicit update. See [How agents use Open Artifacts](agent-guide.md)
 and the [Harness API](spec/harness-api.md#library-folders).

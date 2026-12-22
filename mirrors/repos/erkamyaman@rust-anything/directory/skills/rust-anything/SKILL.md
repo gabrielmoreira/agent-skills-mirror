@@ -432,6 +432,11 @@ nothing to compare: `disable` first. Ask the user before enabling: it edits thei
 rust-anything gate <crate>
 ```
 
+A whole app ported by hand into a crate at `rust/` (no `rust-anything.json`, recorded cases in
+`rust/app-cases`) is gated with `rust-anything gate <repo> --build "<command>"`: the Rust checks,
+every recorded case replayed against that build, and `obligations --check` when the repository
+keeps obligations.
+
 After a pass, tell the user what the first line says was not shown. For an `error cases` warning,
 record an input that gets there; waiving it is the user's decision. For a `side effects` warning,
 check by hand that the port makes the same change, and say that the gate did not compare it.

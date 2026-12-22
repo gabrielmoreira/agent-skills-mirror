@@ -384,6 +384,11 @@ clawo msg read <id> [--json]
 clawo msg deliver [--idle <seconds>]              # deliver to terminal agents until idle (started by clawo msg itself)
 ```
 
+A recipient `<peer>.<member>` is a member of a linked peer ([`clawo peer`](#clawo-peer)). `send` reports it
+`handed to` once the peer took the message, `waits for` while the peer cannot be reached, and
+`not delivered to <peer>.<member>: <reason>` when the peer refused it. `send` with `--re` naming a message the
+recipient sent is an answer (kind `reply`), as `clawo msg reply` is.
+
 A recipient is a member's name, or a tmux target (`session`, `session:window`, `%pane`) whose pane
 runs an agent, which then joins under the name it would join under itself. When no clawo process
 delivers to terminal agents (no `clawo serve` or MCP server running), `clawo msg send` delivers what
@@ -391,9 +396,46 @@ it can itself and leaves a detached `clawo msg deliver` for the rest. A Codex in
 sandbox cannot run `clawo msg` (the sandbox forbids listing processes); it still receives messages.
 
 A script that no agent runs (a monitor, a cron or launchd job) sends with `--as <its name>` (letters,
-digits, `.`, `_`, `-`; not a member's name). Its message reaches its recipients like an agent's,
-shown as `[from <name> (script) · pNNNNN]`, and takes no answer. Run by an agent, `--as` is ignored:
+digits, `.`, `_`, `-`; not a member's name, and not under a peer's prefix). Its message reaches its
+recipients like an agent's, shown as `[from <name> (script) · pNNNNN]`, and takes no answer; so a script
+cannot message a peer's agent. Run by an agent, `--as` is ignored:
 an agent is always the member it is known as. A process clawo started for an engine cannot use it.
+
+## `clawo peer`
+
+Links this clawo with another person's, so agents on both standing forums message each other
+([inbox.md](inbox.md#peers-agents-of-other-people)).
+
+```bash
+clawo peer invite <name> [--publish a,b|'*'] [--wake|--no-wake] [--rate N] [--max-bytes N] [--expires 30d|never]
+                   [--url <door url>] [--port N] [--as <name>] [--json]
+                                                  # a token for the peer (shown once), and the command it runs
+clawo peer add <name> <url> (--token-file <f> | --token-env <VAR> | --token -)
+                                                  # reach a peer; its card is read first, and lists what it publishes
+clawo peer list [--json]                          # each peer: what it may reach here, where it is reached, whether it answers now
+clawo peer show <name> [--json]                   # one peer, never its tokens
+clawo peer publish <name> <a,b|'*'|''>            # the members it may reach
+clawo peer revoke <name>                          # its token stops working, and its open exchanges end, at once
+clawo peer remove <name>                          # both links and the stored token gone
+clawo peer log <name> [--limit N] [--json]        # messages to and from its agents
+```
+
+`invite` prints this clawo's door URL and a token, once, and the `clawo peer add` command the peer runs,
+naming this clawo by `--as` (this host's name by default). The URL is `--url`, else this machine's Tailscale
+address with `--port` (18796 by default); with no Tailscale and no `--url`, `invite` stops and asks for
+`--url`. Defaults: nobody published, wake allowed, 30 messages an hour, 16384 bytes, no expiry. Inviting
+again replaces the token and keeps what the new invite does not set (published members, wake, rate, size,
+expiry); `--rate` and `--max-bytes` take whole numbers above 0. `add` takes the token from a file, from a
+variable (`--token-env`, read on every send by the process that delivers, so set it in that process's
+environment too), or from stdin (`--token -`); never as an argument. A URL must be HTTPS, or plain HTTP to
+this machine, a private network or a Tailscale address; plain HTTP on a LAN is not encrypted. `list` asks
+each peer this clawo reaches for its card and shows whether it answers.
+
+The peer reaches this clawo only while `clawo serve` listens on an address it can reach: restart the running
+`clawo serve` with `--host 0.0.0.0` (the whole token-protected API is then reachable on the network), or with
+`--host <Tailscale IP>` and `CLAWO_API_URL=http://<Tailscale IP>:18796` for local commands. For HTTPS, put a TLS
+proxy in front that passes `Authorization` through and asks for no login, and invite with `--url https://…`.
+A server with `OPENCLAW_SERVER_TOKEN=disabled` serves this machine only, so no peer can reach it.
 
 ## `clawo hooks`
 
@@ -468,6 +510,9 @@ clawo swarm board <name> [--since p00012] [--json]
 # A Claude coordinator, workers on Codex and Antigravity, $20 for all of it:
 clawo swarm "Split the CLI into subcommands, with tests" --claude --engines codex,agy --budget 20
 ```
+
+`run` is the default command, so `clawo swarm "<task>"` is `clawo swarm run "<task>"`. A single word with no `run`
+before it (`clawo swarm list`) is refused as an unknown command; a one-word task needs `clawo swarm run <word>`.
 
 The coordinator runs unattended (`swarm.unattended`): when every member is idle with nothing to read it is told
 once, and a swarm it then leaves as it is ends `stalled`. The command prints each post as it lands and returns when
@@ -741,7 +786,7 @@ it ran with; `engines.<its engine>`; `defaults`; the server's built-in defaults.
 defaults. The file's top-level `modes` key — per verb, the `route` `auto` takes and the `engines` of clawo's route
 ([sessions.md](./sessions.md#defaults)) — is written in the file itself; `clawo config set` takes `defaults.*` and
 `engines.*` keys. A general `defaults.model` goes
-only to an engine that runs that model. A workflow fixes each node's engine when the run starts, so a run keeps
+only to an engine that runs that model (a GPT model stays off `claude`). A workflow fixes each node's engine when the run starts, so a run keeps
 its engines when the default changes (see [workflow.md](./workflow.md)).
 
 ## `clawo engines`

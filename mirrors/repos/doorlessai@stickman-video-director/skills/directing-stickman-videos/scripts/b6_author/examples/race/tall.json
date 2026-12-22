@@ -1,0 +1,86 @@
+[
+ {
+  "start": 0.285,
+  "text": "Eddie bet",
+  "end": 1,
+  "y": 0.785
+ },
+ {
+  "start": 1,
+  "end": 1.97,
+  "text": "his fastest car",
+  "y": 0.843
+ },
+ {
+  "text": "could beat a snail.",
+  "start": 1.97,
+  "end": 3.234,
+  "y": 0.785
+ },
+ {
+  "text": "Three, two, one, go!",
+  "start": 3.234,
+  "end": 6.014,
+  "y": 0.845
+ },
+ {
+  "start": 6.35,
+  "text": "The car flew",
+  "end": 7.23,
+  "y": 0.785
+ },
+ {
+  "start": 7.23,
+  "end": 8.267,
+  "text": "down the street.",
+  "y": 0.785
+ },
+ {
+  "text": "The snail barely moved.",
+  "start": 8.88,
+  "end": 10.636,
+  "y": 0.785
+ },
+ {
+  "start": 10.68,
+  "text": "Then the light",
+  "end": 11.351,
+  "y": 0.785
+ },
+ {
+  "start": 11.351,
+  "end": 12.47,
+  "text": "turned red.",
+  "y": 0.785
+ },
+ {
+  "text": "Eddie hit the brakes.",
+  "start": 12.47,
+  "end": 13.828,
+  "y": 0.785
+ },
+ {
+  "start": 14.157,
+  "text": "But look",
+  "end": 14.82,
+  "y": 0.785
+ },
+ {
+  "start": 14.82,
+  "end": 15.824,
+  "text": "at the little guy.",
+  "y": 0.785
+ },
+ {
+  "text": "He took the crosswalk.",
+  "start": 15.824,
+  "end": 17.436,
+  "y": 0.785
+ },
+ {
+  "text": "And won.",
+  "start": 17.842,
+  "end": 18.806,
+  "y": 0.785
+ }
+]

@@ -44,7 +44,7 @@ new version. On a Page, the owner's sharing settings also apply to the page's bu
 
 ### Making one without an agent
 
-The home page's type tiles, under **Make something new**, offer every type you can make (Open Artifacts Desktop's
+The home page's type tiles, under **Make something new**, offer every built-in type (Open Artifacts Desktop's
 home tab groups the built-in ones by how they start). A tile makes an untitled artifact of its type and opens it.
 Docs, Sheets, Whiteboard, Slides and Design System start right away: the artifact gets its type's starting files and
 opens in its editor, so you can write it yourself; on a Design System's welcome page, **Start by hand** goes to its
@@ -67,7 +67,8 @@ which moves the artifact there (useful when the session that had it is gone). Wi
 in an agent app and paste the prompt under the picker into it (**Copy**): what you wrote goes before it. With nothing
 written and nothing in the title, the agent asks you what it should be first.
 An empty artifact of a type that starts right away also shows **Start blank** in the Shell, which keeps the
-artifact's owner. Types made on this computer have tiles too, and open empty for an agent like Design. Whatever you
+artifact's owner. Types made on this computer (templates) are on the home page's **Templates** shelf, under the tiles,
+and open empty for an agent like Design. Whatever you
 make on the home page belongs to no agent session until one takes it over.
 
 ## Which type should I choose?
@@ -83,7 +84,7 @@ Both users and agents can use these rules to pick the right type quickly:
 - **Page last**: Choose **`page`** only when none of the above fits: a small interactive thing (a tool, a calculator, a mini game, an explainer page) the agent writes as one HTML page, with the runtime capabilities it declares. A web page you give by URL to translate, rebuild or copy is a `page` too: the agent carries over its own pictures, SVGs, fonts, stylesheets and scripts rather than redrawing them.
 - **Design System first**: If you have brand guidelines, a product codebase, or recurring visual deliverables, build a **`design-system`** first—then **`design`**, **`slides`**, **`data`**, and **`motion`** can install and reuse its exact colors, typography, fonts, and components.
 
-> **For agents:** If the user does not specify a type word after `/open-artifacts`, call `Artifact {action: "quickstart", intent: "<what they asked for>"}`. The daemon recommends the best installed type and returns `related` artifacts (such as existing `design-system` folders) you can reuse.
+> **For agents:** If the user does not specify a type word after `/open-artifacts`, call `Artifact {action: "quickstart", intent: "<what they asked for>"}`. When the request names a type exactly, the daemon answers that type, with `related` artifacts (such as existing `design-system` folders) you can reuse. Otherwise it answers a `catalog` with one line per installed template and type: choose the line that fits and call quickstart again with its id as `type`.
 
 ## How artifact types store data (for agents & developers)
 
@@ -150,6 +151,26 @@ A guest's editor does not ask, and neither does one on a site set to `OA_SAMPLE=
 a site the editor uses the viewer's own key, added in the same dialog and kept in their browser
 ([Hosting](hosting.md#pages-and-editors-that-ask-a-model)).
 
+### Sound, pictures and video from your sources
+
+Every type on this computer can use speech, transcripts, pictures, music, sound effects and video clips made by the
+sources you set up in **Settings → Models** (or with `open-artifacts media`). Whenever an agent gets a type's instructions (it creates an
+artifact, takes one over, or reads the type), they start with a short section on what it can generate now, one line
+per kind, and the answer carries the same as a `media` field. No type has to declare anything for it, and a type that
+runs on another computer gets none: media is made on this computer only. The agent calls the artifact's `media` action, and the
+files are kept as the artifact's uploads. A tool its own app has built in comes first (your source for what that tool
+cannot do, unless you want a kind always from your source); with neither, it uses another tool of its own, or does
+without: words on screen in a film, a drawn picture or none in the others ([Media](settings.md#media-sound-pictures-and-video)).
+
+Each built-in type's instructions say what it uses each kind for: Motion records voice-over and transcribes
+recordings; Slides, Docs, Design and Whiteboard make a picture where the content needs one; and any type can turn a
+recording or a video into text first, then into its content. Music, sound effects and video clips come the same way:
+Motion lays music under a film as its bed, puts a sound effect on a cue the score has no sound for and places a
+generated shot like footage; Page plays them; Slides and Docs show a short clip where a slide or the text needs one. A
+video takes minutes and is answered as a task. A type's `"media"` in `artifact-type.json` (Motion's is
+`["speech", "transcript", "image", "music", "sfx", "video"]`) decides nothing about what it may use: it puts those kinds first in the section, and
+**Settings → Models** lists the type under each of them.
+
 ### Where an export is saved
 
 On a live site, turning off viewer exports removes **Export** from Share and the editor's export controls for
@@ -191,6 +212,6 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 - [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload.
 - [Sheets](types/sheets.md) — Multi-sheet workbook with Rust/WASM formula engine, tables, charts, interactive panels, XLSX/CSV
 - [Data](types/data.md) — Trace metrics, link to charts, ask about cells, follow collaborators and remix reports
-- [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, tables with draggable rows and columns, smart chips, tracked suggestions, editable charts, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
+- [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, tables with draggable rows and columns, smart chips, tracked suggestions, editable charts and captions, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
 - [Motion](types/motion.md) — Animate controls with keyframes, edit and narrate scenes, group alternate cuts and export a scene or a whole film.
-- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools); on this computer it can also show another artifact, or one part of it, live in one of its elements
+- [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools). It can update data without reloading the page. On this computer it can also show another artifact, or one part of it, live in one of its elements

@@ -72,7 +72,7 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 | `write` | 写作品自己的目录或存储 | `Artifact` 的 `publish`、`call`、`import`（从复制链接或 claude.ai 链接复制出的新作品）；`ArtifactData` 的其余操作，包括 `delete`（它删除一个文档）；`ArtifactComments` 的 `reply`、`resolve`、`reopen` |
 | `ui` | 改变人看到的内容 | `Artifact` 的 `open` |
 | `remove` | 删除作品，或从别的会话手里拿走作品 | `Artifact` 的 `delete`、`adopt` |
-| `person` | 只是报告人做的事 | `Artifact` 的 `share` |
+| `person` | 报告状态，授权后可更改分享 | `Artifact` 的 `share` |
 
 用类别来设计你自己的审批提示，别用操作名列表。把总是要确认的类别写进 profile 的 `policy.confirm`；skill 会告诉 Agent 这些操作由人批准。
 
@@ -88,14 +88,35 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 | `ArtifactData` | 全部操作 |
 | `ArtifactComments` | 除 `wait` 外的全部操作 |
 
-本机上的类型什么也不会发出电脑。只有装了启用状态的远程类型时，工具注解 `openWorldHint` 才是 `true`。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布、幻灯片、设计系统或网页的文件（不带令牌、不带 cookie，只跟随同一个源上指向作品当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
+获得[允许分享或完整访问](../settings.zh-CN.md#agent-权限)后，`Artifact` 的 `share` 会列出 `lan` 和 `role`。
+`lan: true` 生成邀请（默认为 `viewer`，还可选 `commenter` 或 `editor`）。`lan: false` 停止局域网分享。
+`cloud` 可发布到已连接的站点，保护模式下单独授权的站点也可以。这些写操作需要 `modify`。
+`openWorldHint` 反映启用的远程类型，`Artifact` 还会考虑分享授权。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布、幻灯片、设计系统或网页的文件（不带令牌、不带 cookie，只跟随同一个源上指向作品当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
 
 ## 选类型
 
-带 `intent` 的 `quickstart` 只返回最合适的候选：`types` 最多 8 个，最合适的在前，`types_total` 是类型总数；
-`list scope: "types"` 列出全部。不带意图时 `types` 列出全部；带 `type` 时只有那一个。要在界面上显示已安装的类型，
-从 `list scope: "types"`（或 Library API 的 `types`）读，不要从 quickstart 读。意图只是某个内置类型的名字（「slides」）
-时，推荐的是那个内置类型，不会是建在它上面的模板；按意图推荐出模板时，`next` 会让 agent 告诉用户用了哪个。
+只有 `intent` 精确点名时，`quickstart` 才用代码选类型：整个意图就是某个类型的 id、标题或它 `intents` 里的一条
+（不分大小写、全角半角和标点，哪种语言都一样）。这时返回 `match: "exact"`，带 `recommended`、`create`，以及给你的
+应用的 `steps`。意图点到内置类型（「slides」）时给的是那个内置类型，不会是列了同一条意图的模板；建在它上面的模板
+放在旁边的 `catalog.templates` 里。返回的类型是模板时，`next` 会让 agent 告诉用户用了哪个。
+
+其余意图不做搜索。返回 `recommended: null`、`match: "none"`，没有 `create`，另给一份 `catalog` 让模型挑：
+`{templates: string[], types: string[]}`，每个类型一行（`- <id>: <标题>. <when>. Makes <base> artifacts.`），
+用户加的在前（最近用过的在前），然后是内置类型。模型选中对得上的那一行，再用它的 id 作为 `type`（带上同一个
+`intent`）调一次 `quickstart`，拿到这一个类型的 `recommended`、`create` 和 `steps`。不带意图时返回的也是这份目录。
+`types_total` 统计所有可选类型。目录总预算为 8,000 列。用户添加的类型，其标题和用途说明合计最多 160 列（一个汉字
+算两列）。较久没用的条目会缩短。放不下时，`note` 会说明省略的数量，并提示用 `list scope: "types"` 查看完整列表。
+精确命中内置类型时附带的模板目录也遵守这条规则。此时如果有省略，`replaces` 会保留查询完整列表的途径。
+
+最高优先级有多个匹配时，并列项排在所在分组的开头。并列项有两个或三个时，`next` 列出它们的 id，更多时只给数量。
+只有在没有已安装类型精确匹配时，daemon 才会给出 `available`。明确指定的市场条目或 slug 优先于标题或意图匹配。
+
+对接入方来说有两点变化：
+
+- 返回里不再有 `types`（对象数组）和 `alternatives`。要在界面上显示已安装的类型，从 `list scope: "types"`
+  （或 Library API 的 `types`）读，不要从 quickstart 读。
+- 没有模型的宿主（脚本、测试）只有在意图点名了类型或带 `type` 时才拿得到 `create`：用
+  `{action: "quickstart", type: "<id>"}`，或者 `"slides"`、`"document"` 这样的意图。
 
 常驻说明（MCP 的 `instructions`，以及 `/api/open-artifacts.tools` 返回的 `instructions`）把已安装的模板和类型分开，
 列在 `<installed_templates>` 里，最近用过的在前；这段文字一变，`@openartifactsai/protocol` 的 `AGENT_PROMPT_VERSION`
@@ -127,7 +148,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 | 字段 | 拒绝的操作 |
 | --- | --- |
 | `create` | 带 `type_url` 的 `Artifact` `publish`；对一个目录的 `adopt`；`import` |
-| `modify` | 带 `url` 的 `Artifact` `publish`；效果为 `write` 的 `call`；对无主作品或自己作品的 `adopt`；`ArtifactData` 里类别为 `write` 的每个动作（`set`、`update`、`delete`、`str_replace`、`batch`） |
+| `modify` | 带 `url` 的 `Artifact` `publish`；效果为 `write` 的 `call` 或带 `kind` 的 `media` 调用（包括转写）；对无主作品或自己作品的 `adopt`；`ArtifactData` 里类别为 `write` 的每个动作（`set`、`update`、`delete`、`str_replace`、`batch`） |
 | `remove` | `Artifact` `delete`；对别的会话作品的 `adopt` |
 | `reply` | `ArtifactComments` 的 `reply`、`resolve`、`reopen` |
 

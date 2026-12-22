@@ -20,6 +20,9 @@ When you ask your AI agent for a slide deck, a UI design, a design system, a whi
 The folder goes in the project (`./artifacts/`) or under your own Open Artifacts folder (`~/OpenArtifacts/<project>/`),
 by the agent app and your choice: see [Settings, and where artifacts are kept](settings.md).
 
+For your own devices, [enable HTTPS access](settings.md#open-your-library-over-https) in the local daemon.
+[Agent permissions](settings.md#agent-permissions) let you delegate sharing or CLI administration independently.
+
 ## Why Open Artifacts? Key advantages
 
 | Advantage | What it means in practice |

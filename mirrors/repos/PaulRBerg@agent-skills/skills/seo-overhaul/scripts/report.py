@@ -20,10 +20,13 @@ from urllib.parse import urlsplit
 
 CHECKS = {
     "seo": {"crawl", "indexability", "canonical", "metadata", "links"},
-    "aeo": {"access", "html", "answers", "structure", "attribution"},
+    "geo": {"access", "html", "answers", "structure", "attribution"},
 }
 STATUSES = ("pass", "fail", "unverified", "na")
-FILES = ("seo-aeo.pdf", "developer.md")
+
+
+def is_romanian(language: str) -> bool:
+    return language.partition("-")[0].lower() == "ro"
 
 
 def require_text(obj: dict, fields: str) -> None:
@@ -48,8 +51,11 @@ def validate_urls(urls: list) -> None:
 
 
 def validate_and_score(data: dict) -> dict:
+    """Normalize the legacy AEO key in place, validate the audit, and calculate both grades."""
     require_text(data, "url date language brand title intro summary method")
     date.fromisoformat(data["date"])
+    if "display_date" in data:
+        require_text(data, "display_date")
     if not re.fullmatch(r"[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*", data["language"]):
         raise ValueError("Expected a language tag such as ro or en-US")
     if not isinstance(data.get("limitations"), str):
@@ -77,6 +83,11 @@ def validate_and_score(data: dict) -> dict:
             raise ValueError("Expected a single-line finding ID")
         validate_urls(items(finding, "urls"))
 
+    if "aeo" in data:
+        if "geo" in data:
+            raise ValueError("Expected one GEO section, not both geo and aeo")
+        data["geo"] = data.pop("aeo")
+
     scores = {}
     for group, expected in CHECKS.items():
         section = data.get(group)
@@ -90,11 +101,12 @@ def validate_and_score(data: dict) -> dict:
             raise ValueError(f"Expected each {group} check once: {', '.join(sorted(expected))}")
         passed = sum(c["status"] == "pass" for c in checks)
         verified = passed + sum(c["status"] == "fail" for c in checks)
-        scores[group] = {
-            "passed": passed,
-            "verified": verified,
-            "percent": round(100 * passed / verified) if verified else None,
-        }
+        grade = None
+        if verified:
+            grade = f"{round(10 * passed / verified, 1):g}/10"
+            if is_romanian(data["language"]):
+                grade = grade.replace(".", ",")
+        scores[group] = {"passed": passed, "verified": verified, "grade": grade}
     return scores
 
 
@@ -137,7 +149,7 @@ def developer_markdown(data: dict, scores: dict) -> str:
     lines = [
         f"# {prose(data['brand'])} — {labels['developer']}",
         "",
-        f"{literal(data['url'])} · {data['date']}",
+        f"{literal(data['url'])} · {prose(data.get('display_date', data['date']))}",
         "",
     ]
     if author := data["author"]:
@@ -158,11 +170,10 @@ def developer_markdown(data: dict, scores: dict) -> str:
     if data["limitations"].strip():
         lines.extend(["", f"## {labels['limitations']}", "", prose(data["limitations"])])
     for group, score in scores.items():
-        percent = score["percent"]
         result = (
             labels["unavailable"]
-            if percent is None
-            else f"{percent}% · {score['passed']}/{score['verified']} {labels['passed']}"
+            if score["grade"] is None
+            else f"{score['grade']} · {score['passed']}/{score['verified']} {labels['passed']}"
         )
         lines.extend(
             [
@@ -195,9 +206,41 @@ def developer_markdown(data: dict, scores: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def report_names(data: dict) -> tuple[str, str, str]:
+    host = urlsplit(data["url"]).hostname or ""
+    # Keep path separators out of filenames and leave room for the suffix on long domains.
+    site = re.sub(r"[^a-z0-9.-]+", "-", host.encode("idna").decode("ascii").lower()).strip(".-")[:200]
+    if not site:
+        raise ValueError("Expected a site hostname for the report filenames")
+    audit_date = date.fromisoformat(data["date"])
+    stem = f"{site}-Audit-SEO-GEO-{audit_date}"
+    audience = "Tehnic" if is_romanian(data["language"]) else "Developer"
+    return f"seo-geo-{site}-{audit_date}-", f"{stem}.pdf", f"{stem}-{audience}.md"
+
+
+def report_files(directory: Path) -> tuple[Path, Path]:
+    pdfs = [
+        file
+        for file in directory.iterdir()
+        if file.name == "seo-aeo.pdf"
+        or re.fullmatch(r"[a-z0-9.-]+-Audit-SEO-(?:GEO|AEO)-\d{4}-\d{2}-\d{2}\.pdf", file.name)
+    ]
+    if len(pdfs) != 1:
+        raise ValueError("Expected exactly one audit PDF in the report directory")
+    pdf = pdfs[0]
+    if pdf.name == "seo-aeo.pdf":
+        return pdf, directory / "developer.md"
+    candidates = [directory / f"{pdf.stem}-{suffix}.md" for suffix in ("Tehnic", "Developer")]
+    matches = [file for file in candidates if file.exists()]
+    if len(matches) != 1:
+        raise ValueError("Expected exactly one technical report matching the audit PDF")
+    return pdf, matches[0]
+
+
 def build(audit: Path, logo: Path | None) -> Path:
     data = json.loads(audit.read_text(encoding="utf-8"))
     scores = validate_and_score(data)
+    directory_prefix, pdf_name, markdown_name = report_names(data)
     if not logo and not data["limitations"].strip():
         raise ValueError("Document the missing logo in limitations or pass --logo")
     png = logo_png(logo) if logo else None
@@ -208,17 +251,19 @@ def build(audit: Path, logo: Path | None) -> Path:
     root = Path(tempfile.gettempdir()).resolve()
     if any((folder / ".git").exists() for folder in (root, *root.parents)):
         raise ValueError("Set TMPDIR to a temporary directory outside a Git checkout")
-    directory = Path(tempfile.mkdtemp(prefix="seo-aeo-", dir=root))
+    directory = Path(tempfile.mkdtemp(prefix=directory_prefix, dir=root))
     try:
-        (directory / FILES[0]).write_bytes(pdf)
-        (directory / FILES[1]).write_text(markdown, encoding="utf-8")
+        (directory / pdf_name).write_bytes(pdf)
+        (directory / markdown_name).write_text(markdown, encoding="utf-8")
     except OSError:
         shutil.rmtree(directory)
         raise
     return directory
 
 
-def copy_paths(paths: str) -> None:
+def copy_text(text: str) -> None:
+    if not text.strip():
+        raise ValueError("Expected a nonempty message")
     pairs = [
         (["pbcopy"], ["pbpaste"]),
         (["wl-copy"], ["wl-paste", "--no-newline"]),
@@ -226,7 +271,7 @@ def copy_paths(paths: str) -> None:
     ]
     for write, read in pairs:
         if shutil.which(write[0]) and shutil.which(read[0]):
-            payload = paths.encode()
+            payload = text.encode()
             subprocess.run(
                 write, input=payload, check=True, timeout=5, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
             )
@@ -243,8 +288,13 @@ def main() -> int:
     create = commands.add_parser("build")
     create.add_argument("audit", type=Path)
     create.add_argument("--logo", type=Path)
-    commands.add_parser("copy").add_argument("directory", type=Path)
-    commands.add_parser("deliver", help="Copy paths and open the PDF on macOS").add_argument("directory", type=Path)
+    for name, description in (
+        ("copy", "Copy the owner message or report paths"),
+        ("deliver", "Copy the owner message or report paths and open the PDF on macOS"),
+    ):
+        delivery = commands.add_parser(name, help=description)
+        delivery.add_argument("directory", type=Path)
+        delivery.add_argument("--message", help="Copy this message instead of the report paths")
     args = parser.parse_args()
     try:
         if args.command == "build":
@@ -255,7 +305,7 @@ def main() -> int:
             directory = build(args.audit, args.logo)
         else:
             directory = args.directory.resolve()
-        files = [directory / name for name in FILES]
+        files = report_files(directory)
         for file in files:
             if file.is_symlink() or not file.is_file() or not file.stat().st_size:
                 raise ValueError(f"Expected a nonempty regular file: {file}")
@@ -267,9 +317,13 @@ def main() -> int:
     if args.command == "build":
         return 0
 
+    text = paths
+    if args.message is not None:
+        text = args.message
+        print(text, flush=True)
     failed = False
     try:
-        copy_paths(paths)
+        copy_text(text)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         print(f"copy failed: {error}", file=sys.stderr)
         failed = True

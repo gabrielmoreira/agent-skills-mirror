@@ -24,7 +24,9 @@
 - **场景转场**：每个场景可以淡入、推入、擦入或圆形展开进场（`scenes.json` 里的 `"enter"`），在页面上也能改。
 - **快剪集锦与宣传卡**：要一支快剪集锦（sizzle reel），Agent 会用一套共用的绘制工具（`kit.motifs`：段落、手绘标记、段与段之间的衔接、Logo）剪成一段段快节奏的小节；要一支宣传片（hype video），其中一张卡可以是一张印刷海报（`FX.poster`），镜头再钻进海报里。Agent 用静帧检查集锦时，还会读每一刻画面怎么用：字没来得及读完就消失、被挡住或跑出画面，产品界面在边缘被切掉，都会提醒。
 - **把录屏重建成可编辑的图层**：让 Agent 重建一段录屏，它会先量一遍（`open-artifacts measure`，需要 ffmpeg）：按多大尺寸搭、指针走过的路径、每处变化的时间、滚动拼成的一张长图，以及每屏的方框和每行字的字号、粗细和颜色。搭出来的影片照录屏的动作播放，每个字都能改；`open-artifacts measure-compare` 再拿它的全尺寸静帧和录屏逐行、逐框对照。
-- **代码合成配乐与带字幕旁白**：通过 `modules/score.js` 合成背景音乐与音效，通过 `modules/narration.js` 与音频素材加入带同步字幕的旁白，也可以直接播放视频片段自己的原声（采访、演讲），逐句配字幕，不用手动剪音频。
+- **代码合成配乐与带字幕旁白**：通过 `modules/score.js` 合成背景音乐与音效，通过 `modules/narration.js` 与音频素材加入带同步字幕的旁白，也可以直接播放视频片段自己的原声（采访、演讲），逐句配字幕，不用手动剪音频。`modules/narration.js` 里没有写 `audio` 的一行只出字幕、不出声：适合静音观看的影片，或者先出画面、以后再配音。
+- **用你自己的来源配音和转写**：Agent 所在应用自带配音工具时先用它录旁白，否则用你设置的语音来源（你也可以让它总用你的来源），用你的转写来源转写录音（首页的**设置 → 模型**，见[媒体](../settings.zh-CN.md#媒体声音图片和视频)）。每段音频都经过测量、存进影片，来源给得出时还带每个词的时间。一部影片的旁白全用其中一个来录，不会一半一半。既没有语音来源、Agent 自己也没有配音工具时，它改为把字打在画面上，做成标题或只有字幕、没有声音的旁白。
+- **用你自己的来源生成配乐、音效和画面**：在**设置 → 模型**里设置了配乐、音效或视频来源时，Agent 可以给影片配一段录制的背景音乐、生成的配乐里没有的音效（雨声、人群、关门声），或者哪个场景都画不出来的镜头（风景、天气）。配乐和音效会变成影片的声音文件，由配乐代码播放，所以出现在音效那一行，你可以移动、调小或关掉；生成的镜头和你自己的视频素材一样是一段片段。视频要几分钟、比图片贵，所以 Agent 只在影片确实需要时才生成。
 - **手调动效。** 在 **Tweaks** 里调整单个场景或整部影片。除了内置调节项，每个场景还可以有自己的滑杆、开关和选项。加上关键帧，参数就能随播放时间变化。
 - **让画里的角色动起来。** 场景工具可以安排人物和动物的姿势、设置镜头、串联动作，加上拖动播放头时也能对准时刻的特效。可以请 Agent 画可编辑的角色，或做一版动作更舒缓的影片。
 - **在时间轴上剪辑。** 放大后可以裁剪、拆分、重排或隐藏场景。下方各行显示标题、字幕、转场、叠加素材、配乐和音效。评论可以指向一行上的某个时刻。
@@ -73,7 +75,7 @@
 - **视频留在本机。** 在 **Add video** 里选 **Keep on this computer**。原件搬家或改名后，打开 **Local videos → Find files**，编辑器按文件内容重新匹配。浏览器支持 **Find folder** 时，每部影片最多记住三个目录，向下查找三层子目录。如果原件暂时缺失，编辑器会在五秒后用现有权限再查一次。可以断开文件或重新授权。浏览器无法记住权限时，下次打开再选一次文件。
 - **选择要分享的片段。** 原件留在本机。允许为实际用到的片段生成小副本后，其他人才能播放。发链接前先查看进度和已分享的片段，也可以停止分享这些副本。导出独立网页或源码 ZIP 时，每段本地视频都需要已有副本。要用原画质导出视频，请先连好原件。
 - **核对素材来源。** Media 中的 **Context** 列出影片参考的文件、链接、设计系统或其他作品。打开某项的菜单，可以请 Agent 多用一些，或停止使用这项材料。
-- **Properties**：场景菜单 → **Properties** 打开这个场景的面板，焦点落在 **Length** 上；面板的各节可以折叠，隐藏的场景也是一节。窗口窄时，面板从底部升起，成为一张可以拖动把手调高低的面板，并且停在手机屏幕键盘的上方。⌘\ / Ctrl+\ 收起面板、再按打开；在影片旁边有自己侧栏的应用里（Open Artifacts Desktop），这一下也把那个侧栏收起，再按一次放回它收起的东西。
+- **Properties**：场景菜单 → **Properties** 打开这个场景的面板，焦点落在 **Length** 上；面板的各节可以折叠，隐藏的场景也是一节。窗口窄时，面板从底部升起，成为一张可以拖动把手调高低的面板，并且停在手机屏幕键盘的上方。⌘\ / Ctrl+\ 收起面板、再按打开；在影片旁边有自己侧栏的应用里（Open Artifacts Desktop），这一下也把那个侧栏收起，再按一次放回它收起的东西。如果在**属性**面板加载期间打开**导出**，焦点会留在导出对话框里。按 Esc 可关闭它。
 - **不再显示的改动**：Agent 改过一个场景之后，你手动做的颜色、大小等 Appearance 改动如果在那里已经落不到任何东西上，会有提示告诉你，方便重新做一遍。手动设的颜色在换调色板时跟着调色板走。
 - **录音片段和其他声音**：录下的片段说话时，铺在它周围的视频声音会压低；同一时刻后录的片段优先，同一次录音里前后相接的片段当作一段播放。
 - **时间轴显示行时添加**：时间轴显示叠放内容的行时，你添加的视频或照片会放在播放头处单独的一行；一次添加多个，就从播放头开始一个接一个排下去（全是照片、又会超出片尾时，整体往前挪，让最后一张和影片同时结束）。这时录下的内容也这样放：屏幕一行，摄像头的圆形画面另一行；为它输入的文字会按录音里听到的说话来对时间。行上只有一种纯色的视频画成带描边的平条。
@@ -82,6 +84,7 @@
 - **在画面上**：选中的图层（文字除外）在场景定稿后，上方显示它最多三种颜色的色块，点开就是取色器；**Appearance** 标题后面写着这个图层是什么。拖动录制的人像圆圈时会吸附到画面边缘、中线和画面上的其他东西（按住 ⌘ / Ctrl 不吸附）；它的 **Resize the face** 手柄在朝向画面中心的那个角，向远离近边的方向放大。
 - **试配色**：影片暂停时，把指针停在 **Theme** 下的某个配色上，画面上就叠出播放头这一帧换成这套配色的样子，指针移开就消失（画了人物或动物的影片不试）。
 - **What's said**：视频场景的文字在 Properties 里有单独的 **What's said** 一节，改了会作为字幕铺满这段视频。版本格在静帧出来之前用各自的配色铺底；文字颜色显示成一个用该颜色写的 "A"，一个图层上颜色不一时显示成对半分的色块。
+- **按说的话配字幕，单独重录一句旁白。** 在 Settings → Models 里设置了能给出时间的转写来源后，录音片段的字幕里有 **Caption from the recording**，视频场景的 **What's said** 里有 **Caption from the sound**：页面直接转写，并按听到的时间铺上字幕。agent 工作时这两个按钮先不能按，因为那时做出的字幕存不下来；按下之后 agent 才开始工作的，转写结果会先留着，等 agent 忙完自动写进去（按钮上会显示在等），只有离开页面才会丢。只给文字、不给时间的来源不显示这两个按钮（**Caption my recorded voice** 仍交给 agent）。在 **Voiceover** 里，改过字的那一句有 **Record this line**：如果它是你的语音来源录的，而且现在选的仍是这个来源，页面用同一个声音、语气和语言重录并放回原处（撤销可换回旧片段）；如果现在换了别的语音来源，或者它是 agent 所在的应用用自带工具录的，这处改动交给 agent，整部影片保持一个声音。每种调用第一次都会先问你。
 - **Read as text**：**More → Read as text** 按场景列出开始时间、名字和描述（描述写于场景被裁短之前的会注明）、铺在上面的视频和图片画的是什么、画面上的文字、说了什么、听到什么。**Save text** 把同样的内容存成 `.txt` 文件，开头是影片标题和时长。
 - **整理不同剪辑。** 打开 **Pages**，新建、重命名页面或拖动排序。对某个版本点 **Move to page** 可以换组。用 **Copy link to page** 让别人直接打开这一组。删除一页会连同页里的版本一起删除，确认前先核对。还可以从版本条复制版本、请 Agent 再做几版或加一种画幅。
 - **按时间点/画面位置留评论**：暂停在任意帧，在时间点或具体元素上钉一条评论（如“这里入场放慢半秒，主标题字号再大一点”），点击 **Send to agent**。未解决的评论会以图钉显示在场景卡片上方，对准它所在的时间点或时间段；挤在一起的图钉收进 **+N** 按钮。点图钉会跳到那一刻并打开评论。
@@ -134,7 +137,10 @@ open-artifacts import ~/Downloads/launch.zip --folder ./launch   # 放进你指�
 | 创建 | `Artifact {action: "publish", type_url: "open-artifacts://type/motion", title, open: "after_first_write"}` | `open-artifacts open <root> --type motion --title "<标题>" --json` |
 | 读取文档库 | `ArtifactData {action: "list" \| "get", url, ...}` | `open-artifacts read-db <root> [path] [--text]` |
 | 写入 / 批处理 | `ArtifactData {action: "batch" \| "set" \| "update" \| "str_replace", url, ...}` | `open-artifacts write-db <root> '<writes>'`（支持 `{"$file":"..."}`） |
-| 上传媒体/配音 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}` | `open-artifacts upload <root> <file>... [--name N]` |
+| 上传媒体/配音 | `Artifact {action: "call", url, name: "upload", args: {file: "<绝对路径>"}}`（音频会返回秒数 `dur`） | `open-artifacts upload <root> <file>... [--name N]`（在文件名后打印秒数，如 `12.34s`） |
+| 录旁白 | `Artifact {action: "call", url, name: "media", args: {kind: "speech", lines: [{text, say?}], voice?, timestamps: "prefer"}}`：一行一段音频，存为上传，带 `dur`，来源给得出时带 `words` | —（由 daemon 提供） |
+| 转写录音 | `Artifact {action: "call", url, name: "media", args: {kind: "transcript", audio: "/_blob/<id>", granularity: "word"}}` | —（由 daemon 提供） |
+| 生成配乐、音效或画面 | 同一个调用，`{kind: "music", prompt, seconds?, instrumental?}`、`{kind: "sfx", prompt, seconds?, loop?}` 或 `{kind: "video", prompt, seconds?, aspect?, firstFrame?}`（视频按任务回答）：配乐和音效存成 `assets/<name>.sound.mp4`，用 `S.fx('@<name>', t)` 播放；视频片段按素材放进场景 | —（由 daemon 提供） |
 | 校验 | `Artifact {action: "call", url, name: "check"}` | `open-artifacts check <root>` |
 | 截帧查看 | `Artifact {action: "call", url, name: "snapshot"}`（页面当前画面） | `open-artifacts stills <root> --at <t1,t2,...> [--scale n]` |
 | 量录屏以便重建 | 类型自带的 CLI（需要 shell） | `open-artifacts measure <video> <folder> [--from s] [--to s]` |
@@ -150,5 +156,6 @@ open-artifacts import ~/Downloads/launch.zip --folder ./launch   # 放进你指�
 4. **安全与真实性**：单个场景不少于 1 秒，画面闪烁/切换不超过每秒 3 次，禁止虚假倒计时或外部 URL；完成后务必运行 `check`，再用 `stills`（或 `snapshot`）把整片看一遍并修好发现的问题。
 5. **旧影片**：`scenes.json` 里没有 `"prompt": "2"` 的影片，第一次改之前先运行一次 `upgrade`。
 6. **检查目标版本。** 用 `stills --version <id>` 结合目标画幅检查。需要在所有者的浏览器中渲染时，按[导出指南](../../artifact-types/motion/reference/exports.md#rendering-from-an-owner-page)设定范围和字节上限，核对任务状态。
+7. **旁白用应用自带的配音工具或用户的语音来源。** 写旁白之前先看说明开头写的能生成什么（或问 `media`）。那里把你的应用自带的工具排在前面时，就用它录，再 `upload` 音频（`provenance: {kind: "speech", app: true}`）；否则有来源就用 `media` 录；没有来源而你有别的配音工具，就用它，再 `upload` 音频；一部影片的每一句都用同一种方式；两样都没有，就把字打在画面上，并告诉用户去哪里设置来源。这个类型自己不带录音工具，你也从不索要密钥。
 
 完整 `kit` API、粗剪/定稿/看片指南、绘制布景、配乐合成、旁白、多版本、多画幅与科普影片规范见 [artifact-types/motion/SKILL.md](../../artifact-types/motion/SKILL.md) 及 `artifact-types/motion/reference/`。

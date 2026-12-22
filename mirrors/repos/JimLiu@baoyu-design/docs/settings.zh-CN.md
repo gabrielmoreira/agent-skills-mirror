@@ -90,7 +90,7 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | Pi | 不用设置。 | 1.6.1 |
 
 以上是在 macOS 上、用各应用的无界面模式测的。没有测：Antigravity、Grok Build、ZCode、Devin、WorkBuddy、豆包工作、Kimi Work、MiniMax Code、DeepSeek Harness、OMP、OpenCode、各应用交互界面里的
-确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。Open Artifacts 不会替你改别的应用的权限设置。
+确认弹窗、Cursor 编辑器、Claude 桌面应用、Windows 和 Linux。这些文件夹权限由你自己设置。
 
 作品的文件夹在 agent 的工作文件夹之外时，新建的结果里会说明。写不进去的 agent 仍然可以填内容：
 `Artifact {action: "publish", url, files: {...}}` 让 daemon 代写这些文件。
@@ -189,14 +189,39 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），以及 `orca.wakeIdleAgents` 和 `orca.wakeLine`。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），以及 `orca.wakeIdleAgents` 和 `orca.wakeLine`。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
   `harness`（应用的默认值）或 `default`。`project.ignored` 列出项目文件里没被采用的键。
 - `set` 和 `unset` 经过 daemon，所以改动立刻生效。手动改了文件之后，重启它：`open-artifacts daemon restart`。
-- **只有你能改设置。**在 agent 的会话里，`config set` 和 `config unset` 会被拒绝，和信任项目、发布一样；`list` 和
-  `get` 在哪都能用。`--project` 在文件里什么都不剩时会把文件删掉。
+- Agent 可以用 `list` 和 `get`。更改设置需要**完整访问**。删除最后一项项目设置时，空文件会一起删掉。
+
+## Agent 权限
+
+在本机作品库打开**设置 → 权限与限额 → Agent 权限**，选好权限，核对允许的操作，再点**保存权限**。
+保存之前 Agent 仍是原来的级别，点**取消**可以把选项改回去。
+这项选择对**使用这个作品库的所有 Agent 应用**生效，包括已打开的会话。选**保护模式**时，页面还会列出你单独允许
+Agent 发布的站点（[按站点授权](sharing.zh-CN.md#agent-权限)）。也可以在自己的终端里设置。
+
+```bash
+open-artifacts config get agentAccess
+open-artifacts config set agentAccess sharing
+open-artifacts config set agentAccess protected
+```
+
+| `agentAccess` | 你明确要求时，Agent 可以做什么 |
+| --- | --- |
+| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。 |
+| `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，或停止分享。拿到链接的人可能获得访问权限。 |
+| `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
+
+只有你能更改上述授权、管理远程登录。项目配置不能授予这些权限。原有的 Agent 应用沙箱、站点权限、模型和连接器授权仍然有效。
+无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)和[媒体来源](#媒体声音图片和视频)，也只有你能批准或拒绝页面使用这些来源的请求。
+这些限制依赖应用标识自己的会话，无法隔离本来就能以你的系统身份读写文件的程序。
+
+`config unset agentAccess` 恢复保护模式，立即限制后续操作。已有链接、站点单独授权、自动更新和已发布的内容会保留，需要单独关闭。
+如果插件缓存了旧指引，重新连接插件或新建对话即可刷新。
 
 ## 0.23 之前的名字
 
@@ -212,7 +237,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 | 环境变量 `OPEN_ARTIFACT_*`（`OPEN_ARTIFACT_HOME`、`OPEN_ARTIFACT_PORT` 等） | `OPEN_ARTIFACTS_*` | 新名字没设时，旧名字当新名字用。Open Artifacts 启动的程序（daemon、类型服务、运行时的命令行）两套名字都拿到。 |
 | 机器策略文件 `/Library/Application Support/Open Artifact/policy.json`、`/etc/open-artifact/policy.json`、`%ProgramData%\Open Artifact\policy.json` | `Open Artifacts`、`open-artifacts` | 新文件不在时读它（[运行时与更新](integrating/runtime.zh-CN.md)）。 |
 | 自托管站点的数据 `~/.open-artifact-host` | `~/.open-artifacts-host` | 没设 `OA_DATA_DIR`、只有旧目录时用它（[自托管](hosting.zh-CN.md)）。 |
-| Motion 配音用的包 `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | 原地使用；新装的放到新目录。 |
+| Motion 配音用的包 `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/media/speech-sdk` | 不再读取。[媒体来源](#媒体声音图片和视频)的 Speech SDK provider 第一次用时把包装进新目录；`~/.cache/open-artifacts/tts` 里有它要的那个版本时，原地使用。 |
 
 在 macOS 和 Linux 上，如果你把旧主目录设成了符号链接，迁移会在新位置创建一个指向同一作品库的链接，并保留原来的链接。
 
@@ -232,9 +257,9 @@ open-artifacts config unset artifactsLocation [--local | --project]
 | 分区 | 在这里做什么 |
 | --- | --- |
 | **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。在 Open Artifacts Desktop 里，站点的 **…** 菜单还有**打开站点**：提供实时分享的站点在 Desktop 标签页里打开，其他站点在浏览器里打开它的页面（见[在 Desktop 里管理站点](sharing.zh-CN.md#在-desktop-里管理站点)）。 |
-| **模型** | 你的模型来源：添加、编辑、测试、设为默认、删除；以及每个 Agent 应用的命令行用哪个模型、多大推理强度（见[下文](#模型允许和连接器)）。 |
-| **权限与限额** | **以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
-| **用量** | 每个作品今天、本月和累计的模型调用次数与 token；**导出 JSON** 或 **导出 CSV**。 |
+| **模型** | 你的模型来源：添加、编辑、测试、设为默认、删除；以及每个 Agent 应用的命令行用哪个模型、多大推理强度（见[下文](#模型允许和连接器)）。在**媒体**一组里设置由谁为作品生成语音、转写、图片、配乐、音效和视频（见[媒体](#媒体声音图片和视频)）。 |
+| **权限与限额** | 本机作品库的 [Agent 权限](#agent-权限)和[远程访问](#通过-https-打开自己的作品库)；**页面调用模型**里的**以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
+| **用量** | 每个作品今天、本月和累计的文本模型调用次数、token 和媒体用量。按**次数**排序时计入文本和媒体调用。**导出 JSON** 和 **导出 CSV** 会分开记录这两类用量。 |
 | **类型** | 类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型（见[自己做类型](custom-types.zh-CN.md)）。你连接的网站上的类型在**模板库**里，这一节有去那里的链接。 |
 | **关于** | 正在运行的版本、**检查更新**、更新方式（**自动更新**、**有更新时提醒**或**关闭**）、有新版本时的更新或**立即重启切换**按钮，以及更新日志。点击首页标题旁边的 `v…` 版本号也会在更新日志顶部打开同样的检查与更新选项。 |
 
@@ -253,7 +278,16 @@ open-artifacts config unset artifactsLocation [--local | --project]
 （与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。豆包工作的插件在找得到豆包的开发者命令行（`dbx`）时用它上传：
 第一次会在那一行显示验证码和 **打开登录页**，在那里同意授权后再点一次 **安装**（或 **升级**）。它的 **查看步骤**（那一行的按钮是 **安装** 或 **升级** 时，或者插件已是最新、那一行和别的应用一样没有按钮时，在那一行的 **⋯** 菜单里）里有 **下载 ZIP 包**，
 把插件 ZIP 存到「下载」文件夹，文件名是 `open-artifacts-doubao-<版本>.zip`，并显示出来；还有 **复制提示词**，按这个应用的语言给出一段话，
-贴进「本地电脑」任务，让豆包的 agent 自己安装。手动安装时直接上传 ZIP，无需解压。首次使用时如果缺少兼容的运行时，启动器会自动下载。Kimi Work 的 **安装** 和 **升级** 用应用里自带的命令行把插件登记到 Kimi Work 的个人插件；之后那一行的提示会说明要在 Kimi Work 里点什么（「插件」→「个人」：安装，或者「更新」），直到 Kimi Work 用上这个版本；没有 **卸载**，要在 Kimi Work 里移除。MiniMax Code 的 **安装**、**升级** 和 **卸载** 和 Cursor 一样，把插件文件夹复制进它的插件文件夹，或者删掉；那里另有文件夹也装着 Open Artifacts 时，那一行的提示会说明，因为 MiniMax Code 不会同时加载两份。Gemini 应用的 **安装** 和 **升级** 会在 Open Artifacts 的主文件夹里放一个轻量插件（`gemini/open-artifacts/`），它的 `mcp.sh` 运行这台电脑上最新的运行时；**查看步骤** 给出要在 Gemini 里加一次的 `/bin/sh …/mcp.sh` 那一行，那一行的提示会根据 Gemini 自己的存储说明：Gemini 还没运行它、运行的是别的命令、少了 `--harness gemini`，或者没有全盘访问权限。Orca 的插件由 Orca 自己装，所以它没开时，**安装**、**升级**和**卸载**会先在后台把它打开。Orca 请你批准插件可以做的事时，页面会列出
+贴进「本地电脑」任务，让豆包的 agent 自己安装。手动安装时直接上传 ZIP，无需解压。首次使用时如果缺少兼容的运行时，启动器会自动下载。Kimi Work 的 **安装** 和 **升级** 用应用里自带的命令行把插件登记到 Kimi Work 的个人插件；之后那一行的提示会说明要在 Kimi Work 里点什么（「插件」→「个人」：安装，或者「更新」），直到 Kimi Work 用上这个版本；没有 **卸载**，要在 Kimi Work 里移除。MiniMax Code 的 **安装**、**升级** 和 **卸载** 和 Cursor 一样，把插件文件夹复制进它的插件文件夹，或者删掉；那里另有文件夹也装着 Open Artifacts 时，那一行的提示会说明，因为 MiniMax Code 不会同时加载两份。
+
+使用 [Gemini 应用](../plugins/gemini/README.zh-CN.md)时，请先打开一次 Gemini。
+点 **安装** 会把启动器放在 Open Artifacts 主文件夹的 `gemini/open-artifacts/` 下，
+待你核对文件和网络访问权限并点 **允许完全访问** 后，添加本地 MCP 连接器。Desktop 会同时检查这两项。
+旧版只装了启动器却没有连接器时，点 **修复**。**升级** 保留原命令。
+**⋯ → 卸载** 会移除启动器以及命令与它完全匹配的连接器，保留使用其他命令的连接器。
+改动后退出并重新打开 Gemini，在 **Customize → Connectors → Custom apps** 里查看结果。
+
+Orca 的插件由 Orca 自己装，所以它没开时，**安装**、**升级**和**卸载**会先在后台把它打开。Orca 请你批准插件可以做的事时，页面会列出
 这些事来问你，点**批准**才继续。**给其他 Agent 的 Skill** 下面列出每个全局
 Skill 文件夹（装没装都列）和每个装了 Skill 的项目，各自显示版本，可以安装、升级或卸载；**添加项目…** 一次给多个项目各装一份完整的 Skill
 （默认装在 `.agents/skills`，再从 `.claude/skills` 以及你勾选或添加的其他文件夹放一个指向它的链接），**全部升级** 把所有
@@ -284,9 +318,9 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 
 | 文件（在 `~/.agents/open-artifacts/` 里，或 `$OPEN_ARTIFACTS_HOME`） | 存的是 | 在哪里改 |
 | --- | --- | --- |
-| `models.json`（`$OPEN_ARTIFACTS_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，以及你为每个 Agent 应用的命令行选的模型和推理强度（`harness`）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
+| `models.json`（`$OPEN_ARTIFACTS_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，你为每个 Agent 应用的命令行选的模型和推理强度（`harness`），以及你的媒体来源（`media`，见[下文](#媒体声音图片和视频)）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
 | `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；以及每个作品的连接器许可。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**面板；**设置 → 权限与限额** |
-| `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录（在**设置 → 用量**里查看） |
+| `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。媒体调用那一行记的是它的 `kind` 和 `units`，不是 token。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录（在**设置 → 用量**里查看） |
 | `connectors.json`（`$OPEN_ARTIFACTS_CONNECTORS` 可指定别的路径） | 你的连接器：页面和 Data 看板可以调用的 MCP 服务器。 | 手动编辑（[Data](types/data.zh-CN.md)） |
 | `connector-usage.json` | 每个作品对每个连接器、每个工具的调用：次数、失败次数、最后一次调用。从不记参数和结果。 | 不用改：只是记录 |
 
@@ -337,6 +371,250 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 不保存**，密钥就只留在这个标签页的内存里。你的许可和用量也存在浏览器里，退出登录会先忘掉这个账户的密钥。只有在这个站点上你自己拥有的作品里，才能按类型或对所有作品允许。站点的运营者可以
 关掉这项功能，或限定可用的接口（[自托管](hosting.zh-CN.md)）。站点上的页面用不了连接器。
 
+### 媒体：声音、图片和视频
+
+有些作品要用到 Open Artifacts 自己做不出来的媒体：Motion 影片的配音、一段录音的转写、幻灯片、文档、设计稿或白板上的图片。
+agent 用作品的 `media` 动作来要，每一种由谁来做由你决定：这就是**媒体来源**。来源生成的文件作为上传存进作品；来源和它的
+密钥都不进作品。
+
+| 种类 | 生成什么 | 最常用它的内置类型 |
+| --- | --- | --- |
+| 语音合成（`speech`） | 每行文字一段音频；来源给得出时，带每个词的时间 | Motion |
+| 语音转写（`transcript`） | 一段录音的文字，分成带时间的片段 | Motion；任何类型都可以用它把一段录音或视频变成作品内容 |
+| 图片生成（`image`） | 按提示词生成图片，或者按给的参考图改一张图 | Slides、Docs、Design、Whiteboard |
+| 配乐（`music`） | 按提示词生成一段音乐，长度可以指定，要求时只有乐器、不带人声 | Motion（铺在影片下面）、Page |
+| 音效（`sfx`） | 按提示词生成一段短声音（关门、雨声、人群），来源支持时可以无缝循环 | Motion（放在节点上）、Page |
+| 视频生成（`video`） | 按提示词生成一段短视频，来源支持时从你给的图片开始 | Motion（素材）、Slides、Docs、Page |
+
+视频要几分钟，也比别的贵：agent 的调用马上按任务回答，结果稍后送到；一次运行最长 30 分钟（其他种类 10 分钟；连接器里的工具每次调用
+另外最多等 10 分钟，借来的服务器 2 分钟，见下）；除非你另设限额，
+每个作品每小时最多 4 次视频调用、10 次配乐调用（其他种类 30 次）。
+
+这台电脑上的任何作品都可以要任何一种。agent 每次拿到一个类型的说明时（新建作品、接手作品、读一个类型），说明开头都有一小节，
+写明现在哪几种有来源、各能做什么，agent 在动笔之前就知道。agent 所在应用自带的工具排在前面（比如 Codex 自己就能生成图片，
+不另外花你的钱），它做不到的（参考图、选定的声音、词时间）由你的来源来做；你也可以让某一种总是用自己的来源（下面的**优先用**）。
+两样都没有时，agent 有别的工具就用，没有就不用它（影片把字打在画面上；其他类型自己画，或者不放图）。在另一台电脑上运行的类型没有这些：媒体只在这台电脑上生成。
+
+来源有这几种：
+
+- **providers 包里的一个 provider**：`openai`（语音、转写和图片，来自 OpenAI，或者在你给的地址上提供同样 API 的服务）、
+  `elevenlabs`（带词时间的语音、转写、配乐和音效）、`gemini`（图片、Lyria 配乐和 Gemini Omni Flash 视频）、`ark`（火山方舟的
+  Seedance 视频），或者 `speech-sdk`（经 Speech SDK 库接更多厂商的语音）。OpenAI 不做配乐、音效和视频：它的视频接口已经下线。
+  Open Artifacts Desktop 自带这个包；命令行安装的 Open Artifacts 在第一次运行 provider 来源时从 npm registry 下载它，
+  `open-artifacts media install` 现在就下载（见[包从哪里来](integrating/media.zh-CN.md#内置来源providers-包)）。
+- **你自己的程序**：本机上的模型、你们公司的服务，任何能按媒体命令协议作答的程序（见[编写媒体来源程序](integrating/media.zh-CN.md)）。
+- **智能体应用**：它的适配器用应用自己的模型和额度生成媒体（`harness:<name>`，见[用你应用自己的模型生成媒体](integrating/media-adapter.zh-CN.md)）。
+  应用连着时，它出现在它能做的那几种的来源列表里；没连上时显示为灰色并写明原因。它不用添加也不用删除，随应用而来。
+- **连接器里的工具**：`connectors.json` 里某个 MCP 服务器的一个工具，或者智能体应用借出的服务器（`host:<名字>`）的一个工具，比如
+  ElevenLabs 的 `text_to_speech`、`text_to_sound_effects`、`compose_music`，MiniMax 的 `text_to_image`、`generate_video`。一份对应方式
+  写明请求里的哪个值放进工具的哪个参数、文件从哪里拿回来；一些官方服务器的工具自带现成的对应方式，你也可以自己写（见
+  [连接器里的工具](integrating/media.zh-CN.md#连接器里的工具)）。绑定它就是你的同意：Open Artifacts 为生成媒体调用这个工具，而且只调用它
+  （以及对应方式里列声音用的、或问长任务进度用的那个工具：MiniMax 的视频交了任务后用 `query_video_generation` 问到做好为止，不超过
+  视频的 30 分钟时限），不逐次询问；页面调用时仍然先问你，和其他来源一样。工具一次只做一段时，要几段音效或配乐就调几次，其中一段
+  失败不影响别的。即使 HTTP 服务器在处理期间不发送任何数据，每次调用也可以等到 10 分钟。智能体应用借出的服务器最多等 2 分钟。
+  用借出的服务器一次生成配乐或视频时，设置页、`media add` 和 doctor 会提醒你。超时后，错误信息会写明触及哪个上限，以及服务可能已经计费。
+  密钥由连接器自己保管。连接器不存在、被关掉，或者借出它的应用没连上时，这个来源显示为灰色并写明原因，调用也会这样回答。
+
+一次调用由谁来做，按这个顺序：给这个作品选的来源（作品页面的 AI 模型面板）、创建这个作品的会话所在的智能体应用（前提是它能做
+这一种；用的是应用自己的模型和额度，不另外花你的钱）、这里给这一种选的来源。某一种的**优先用**选了**总用这里的来源**时，这里的
+来源排在应用前面。除非你选了别的应用，否则不会花它的额度。你选的应用没连上时，调用失败并说明原因，
+不会换别的来源顶替。
+
+在首页的**设置 → 模型**里，**媒体**一组每种一行：**语音合成**、**语音转写**、**图片生成**、**配乐**、**音效**和**视频生成**。每一行显示现在由哪个来源来做，
+并注明「会把内容发给 …」或「在这台电脑上运行」，没有来源时显示**未设置**；来源的密钥来自一个没设的环境变量时有警告；还有
+「用到它的类型：…」，也就是 `artifact-type.json` 里写了这一种的类型。在一行里你可以：
+
+- 在列表里选这一种用哪个来源，或者选**无**；
+- 选**优先用**什么：**Agent 应用自带的工具**（默认：应用自带这一种的工具时先用它，它做不到的再用这个来源）或者**总用这里的来源**
+  （这一种全都由这里来做，不用 agent 自带的工具，也不用它所在应用的适配器）。只有你能改：agent 会话里会被拒绝；
+- **测试**：真的调用一次，很短，服务可能会收一点费。语音来源读一句话，页面播放出来；图片来源画一张简单的草图，页面显示出来；
+  转写来源转写一秒静音，页面显示它听到了什么；配乐来源生成几秒钢琴，音效来源生成一声轻响，都会播放出来。视频来源只问它能做什么：
+  测试一段视频要几分钟还要花钱，所以第一次真正的调用就是它的测试。什么都不保存，也不计入用量；
+- **添加**来源，分两步。第一步选**服务商**还是**我自己的程序**，以及它能做什么。第二步填名字、密钥（**用环境变量**，只保存
+  `${NAME}`；或者**粘贴 key**；你自己的程序可以不要密钥）、可不填的**服务地址**（代理或兼容的服务）、每一种的模型，语音还要
+  选声音（**读取声音列表**会列出账户里的声音），以及要不要马上让它成为各种类的来源。保存之前，能做几种的来源每一种都有一个
+  测试按钮（**测试语音合成**、**测试图片生成**）。更换模型或声音会清除对应种类的测试结果。每种媒体的第一个来源会成为默认来源。
+  这台电脑上还没有服务商组件时，点击**下载服务商组件**即可安装。
+- **连接器里的工具**是添加第一步的第三个选项：选连接器（`connectors.json` 里的，或者应用此刻借出的）和它的一个工具；有现成对应方式的
+  工具直接用它，种类也跟着它（列出时带上它做的种类，比如 **ElevenLabs (MCP) · 音效**；要再问另一个工具的会说明）；没有的就写你自己的
+  对应方式（JSON）。工具不需要参数时，在相应种类下填 `"args": {}`。向导会取消勾选对应方式不支持的种类。重新选择现成的对应方式会清除自定义参数。
+  密钥和服务地址由连接器保管。第二步只需设置名称和传给工具的模型、声音。对应方式指定了列出声音的工具时，可以点击**读取声音列表**。
+  列出工具时会启动这些连接器。
+- 采用建议：某一种还没有来源、而某个通常放 provider 密钥的环境变量已经设了（`OPENAI_API_KEY`、`ELEVENLABS_API_KEY`、
+  `GEMINI_API_KEY` 等）时，这一行会问要不要用那个服务商。点**使用**之前，这个密钥不会被使用。
+
+要用豆包 Seedream 生成图片，选 `openai` 兼容接口，只勾选**图片生成**，**服务地址**填
+`https://ark.cn-beijing.volces.com/api/v3`，模型填火山方舟提供的模型 ID，例如 `doubao-seedream-5-0-flash-260915`。
+Seedream 5.0 Flash、5.0 Pro 和 5.5 在这里支持 16:9 横图和 9:16 竖图。素材来源记录会保留模型 ID 和请求的宽高比。
+
+下面的**媒体来源**一组列出你存的所有来源，每个都有**编辑**和**删除**（智能体应用不在这里列出）。删掉一个来源后，它负责的那几种就没有来源了，直到你另选。
+站点上这两组都是你这个浏览器里的，**删除**换成**忘掉**：见[站点上的媒体](#站点上的媒体)。
+
+#### 页面或编辑器生成的媒体
+
+声明了 `media` 的页面、请求了它的编辑器，可以在你使用时自己生成语音、转写、图片、配乐、音效和视频（agent 的调用从来不问）。每一种第一次调用时，
+Open Artifacts 窗口里会弹出对话框：写明哪个作品、哪一种、由哪个来源生成，以及这个来源会不会把收到的内容发到这台电脑以外。
+**允许这个页面**只放行这种媒体和当前来源。**不允许**会阻止这个页面的所有媒体请求，直到你在 **AI 模型**面板允许它再问。
+只问作品的主人，访客的视图没有媒体。站点上见[站点上的媒体](#站点上的媒体)。
+
+点作品标题打开菜单，选 **AI 模型**，或者点顶栏的 **AI** 标记。只用过媒体的作品会显示 **AI · 媒体** 和今天的媒体调用次数。
+文本模型的调用和 token 单独统计。**语音、转写、图片、配乐、音效和视频**一节按种类显示调用次数、字符数、秒数和图片张数。
+音频时长最多显示两位小数。窄屏上显示累计用量。每一种媒体还可以单独查看和设置以下两项。
+
+- 只对这个作品生效的来源（包括 agent 的调用）：**默认（<来源>）**，或者你的某个来源，其中也有智能体应用（`harness:<名字>`）；
+  现在用不了的来源是灰的。换了来源，页面下次调用这一种时会再问；
+- 页面能不能用：「页面可以使用（<来源>）」「页面会先问你」或「不允许」，旁边有**收回**，收回后页面会再问。
+
+你允许过什么记在 `grants.json` 的这个作品下（`media.allow`，按种类，带着当时允许的来源；以及 `media.denied`）；每个文件是怎么
+生成的（种类、来源、模型、谁要的、请求里可重做的部分，从不含密钥）随作品保存，在 `_blobs/media-provenance.json` 里。它还记下是谁做的：你的某个来源，还是 agent 所在的应用用自带工具做的。
+编辑器里的 **Regenerate image…** 和 **Record this line** 据此决定：你的来源做的直接用它重做，agent 的应用做的交回给 agent。
+
+命令行里也一样：
+
+```text
+open-artifacts media [list] [--json]                  who makes speech, transcripts, pictures, music, sound effects and video
+open-artifacts media add <name> --provider <p> [--kinds speech,transcript,image] [--key-env NAME | --key-stdin]
+                     [--base-url URL] [--model M] [--voice V] [--label L] [--default]   a source of the providers package
+open-artifacts media add <name> --kinds <kinds> [--key-env NAME | --key-stdin] [--label L] [--default] -- <program> [args…]
+                                                      a source that runs your own program
+open-artifacts media add <name> --server <connector> --tool <tool> [--kinds <kinds>] [--preset P | --map-file F] [--label L] [--default]
+                                                      a source that calls one tool of a connector (or host:<name>)
+open-artifacts media tools [<connector>] [--json]     the connectors' tools a source can bind, and the shipped mappings
+open-artifacts media use <kind> <name>|harness:<app>|none   the source of a kind (speech, transcript, image, music, sfx, video)
+open-artifacts media prefer <kind> app|source         the agent app's own tool first (the default), or always your source
+open-artifacts media remove <name> | limit <kind> <n> | install
+open-artifacts media test <name> [--kind <kind>] [--text <words>] [--out <file>]   one short real call
+```
+
+```bash
+open-artifacts media add sounds --provider elevenlabs --kinds music,sfx --key-env ELEVENLABS_API_KEY
+open-artifacts media add clips --provider gemini --kinds video --key-env GEMINI_API_KEY
+open-artifacts media limit video 2                    # 每个作品每小时 2 次视频调用
+open-artifacts media add eleven --provider elevenlabs --key-env ELEVENLABS_API_KEY   # 语音和转写
+open-artifacts media add pictures --provider openai --kinds image --key-env OPENAI_API_KEY
+open-artifacts media add openai-voice --provider openai --kinds speech --key-env OPENAI_API_KEY
+open-artifacts media use speech openai-voice          # 以后用 OpenAI 的声音，不用 ElevenLabs 的
+open-artifacts media test eleven --kind speech --out ~/test.mp3
+open-artifacts media limit image 10                   # 每个作品每小时 10 次图片调用
+open-artifacts media prefer image source              # 图片都用你的来源，不用 agent 应用自带的工具
+open-artifacts media tools                            # 列出连接器和它们的工具
+open-artifacts media add eleven-mcp --server elevenlabs --tool text_to_speech   # 按工具名自动用现成的对应方式
+```
+
+- 密钥从不写在命令行上。`--key-env NAME` 存成 `${NAME}`，daemon 在来源运行时读这个变量，所以要在 daemon 启动的地方设好它。
+  `--key-stdin` 从标准输入读密钥，存进 `models.json`。
+- 不给 `--kinds` 时，provider 来源做这个 provider 能做的所有种类（要这台电脑上有 providers 包才知道是哪些）。`--model`
+  设这个来源每一种的模型，`--voice` 设语音的声音，`--default` 让它马上成为它那几种的来源。
+- `media add --server … --tool …` 有同名工具的现成对应方式时就用它（有几个时用 `--preset` 选），或者用 `--map-file` 给你自己的；
+  不给 `--kinds` 时，种类就是对应方式能做的那些。它不收密钥。`media tools` 列出现成的对应方式、它们的工具和种类（以及长任务要问的
+  那个工具），`open-artifacts doctor` 也会写出那个工具。
+- `media test` 打印成没成功、模型、秒数和文字；`--out` 把那段音频或那张图写到文件里。
+- `media list`（或 `media --json`）显示的和设置页一样：每一种由谁来做、各个来源、建议，以及 providers 包在哪。其余的都由你来做：
+  在 agent 会话里会被拒绝，daemon 对应的接口也会拒绝，不管 [Agent 权限](#agent-权限)是哪一档。
+
+`models.json` 里是这样：
+
+```json
+{
+  "media": {
+    "sources": {
+      "eleven": { "provider": "elevenlabs", "kinds": ["speech", "transcript"], "apiKey": "${ELEVENLABS_API_KEY}", "speech": { "voice": "<voice id>" } },
+      "pictures": { "provider": "openai", "kinds": ["image"], "apiKey": "${OPENAI_API_KEY}", "image": { "model": "gpt-image-2.6-sunburst", "models": { "draft": "gpt-image-2.6-flare" } } },
+      "mine": { "command": ["node", "/path/to/my-source.mjs"], "kinds": ["speech"], "timeoutMs": 120000 },
+      "minimax-pictures": { "tool": { "server": "minimax", "name": "text_to_image" }, "preset": "minimax-image", "kinds": ["image"] }
+    },
+    "default": { "speech": "eleven", "transcript": "eleven", "image": "pictures" },
+    "limits": { "image": 10 },
+    "prefer": { "image": "source" }
+  }
+}
+```
+
+| 键 | 含义 |
+| --- | --- |
+| `sources.<名字>` | 一个来源，名字用字母、数字、`.`、`-` 和 `_`（最多 64 个）。用量记录里写的就是这个名字。 |
+| `provider` 或 `command` | 二选一（或者下面的 `tool`）：providers 包里的一个 provider，或者你的程序和它的参数（一个列表，从不经过 shell；`~`，以及以 `~/` 开头的程序或参数，指你的主目录）。 |
+| `kinds` | 它做的种类。 |
+| `tool` | 代替 `provider` 或 `command`：`{server, name}`，连接器（`connectors.json` 里的名字，或 `host:<名字>`）和工具。配 `preset`（现成对应方式的名字）、`map`（你自己的，按种类写）或者两个都有（你的盖在现成的上面）。没有 `apiKey` 和 `baseUrl`：连接器有它自己的。 |
+| `apiKey` | 密钥，或者 `${ENV_VAR}`。来源从环境变量 `OPEN_ARTIFACTS_MEDIA_KEY` 拿到它，从不放在它的命令行上。 |
+| `baseUrl` | 厂商服务的另一个地址（代理、兼容的服务）。 |
+| `label` | 列表里显示的名字。不写时，服务商来源显示服务商的名称，你自己的程序显示来源名。 |
+| `timeoutMs` | 一次运行最长多久：1,000 到 1,800,000 毫秒；不写就是 10 分钟（视频 30 分钟）。任何一种都不会超过它自己的时限。连接器里的工具：每次调用另外最多等 10 分钟，`host:` 服务器 2 分钟。 |
+| `speech`、`transcript`、`image`、`music`、`sfx`、`video` | 这一种的设置：`model`；`models: {draft?, standard?, high?}`（图片请求的 `quality` 从中挑一个，`standard` 没设时用 `model`）；`voice`（语音）；以及来源要读的其他东西。 |
+| `options` | 来源要读的其他东西。 |
+| `default.<种类>` | 每一种的来源。没有的那一种就是没有来源，agent 不用它。 |
+| `prefer.<种类>` | `source`：这一种全都用你的来源，排在 agent 应用自带的工具和它的适配器前面。不写（`app`）：先用 agent 应用自带的工具。 |
+| `limits.<种类>` | 每个作品每小时的调用次数：不写是 `30`（配乐 `10`，视频 `4`），`0` 表示不限。同一个作品同一种最多 2 个同时在跑、4 个在等；再多的以 `rate_limited` 拒绝。 |
+
+这个文件的规矩和模型来源一样：权限 `0600`，密钥可以写成 `${ENV_VAR}`，没有哪个接口会返回密钥（列表里只显示最后四个字符，
+或者变量名和它现在有没有设）。编辑时没给密钥、`options` 或 `timeoutMs`，就保留原来的；但来源的 provider、地址或命令改了，已存的密钥就不保留，要重新给。
+
+每次媒体调用在 `usage/models.jsonl` 里记一行，带它的 `kind` 和 `units`：`chars`（读了多少字符）、`seconds`（生成了多少秒
+音频或视频，或听了多少秒音频）、`images`（生成了几张图），视频还有 `pixels`（每段的宽乘高，加起来）。从不记文字、音频、提示词和
+密钥。它们单独合计（**设置 → 用量**里每个作品的模型调用下面；用量汇总里的 `media`：每一种今天、本月和累计的调用次数、字符数、
+秒数、图片张数和像素数），从不算进模型调用里。测试不计入。
+
+CSV 保留原来的文本模型列，再为列表里用过的每种媒体追加今天、本月和累计用量列，例如 `today_media_speech_chars`、
+`month_media_music_seconds` 和 `total_media_image_images`。作品没用过的种类填 0。整个作品库都没有媒体调用时，列保持不变。
+
+agent 怎么用来源、没有来源时怎么办，见 [Agent 使用指南](agent-guide.zh-CN.md#声音图片和视频media)。
+
+#### 站点上的媒体
+
+在站点上（自托管的 Open Artifacts），页面或编辑器的媒体为作品的所有者和编辑者生成，在他们自己的浏览器里。其他人调用会被拒绝。
+站点首页的**设置 → 模型**里，**媒体**一组每种一行；在那里**添加**时填服务商、它的地址和密钥。密钥存在你的浏览器里，只属于
+这个站点和这个账户，和站点上的模型密钥一样：可以**只在这个标签页用**、可以**忘掉**，退出登录会先忘掉它。由你的浏览器直接调用
+服务商，站点看不到密钥。网页用不了的会标为不可用，并写明原因：Speech SDK、OpenAI 自己的语音模型（回答 `/audio/speech`
+的地址可以用）、你自己的程序、连接器里的工具。配乐和音效在站点上也能生成，用 ElevenLabs（两种都有）或 Gemini（配乐）；
+每段都是作品的上传文件，秒数从文件本身读出。视频在站点上不生成：一段要几分钟，其间关掉标签页会丢掉已经付过钱的片段，站点
+也不会让一个任务跑那么久。它那一行写明这一点，没有**添加**，调用会被拒绝（`unsupported`）：请作品的 agent 在电脑上生成，
+用 Link 发布的作品同步时会把它带到站点上。站点有自有来源（主机插件）时，它生成的那几种在对应的行里写着它的名字：这几种不用你的密钥、
+先用它，并受站点的每小时限额约束。授权对话框、限额和用量和这台电脑上一样，按浏览器和账户分别记（**设置 → 用量**）：没设时，
+每种每小时的上限是配乐 10 次、视频 4 次、其他 30 次。站点的
+运营者可以关掉你自己的密钥，或限定可用的地址（[自托管](hosting.zh-CN.md#生成媒体的页面和编辑器)）。
+
+## 通过 HTTPS 打开自己的作品库
+
+想在私有网络里的另一台设备上继续工作，可以直接启用内置的 HTTPS 入口。原来的 daemon 仍然读写原文件，无需部署站点或上传作品。
+**登录后的浏览器可以管理整个作品库**，包括删除作品、更改 Agent 权限、安装类型和启动 Agent 会话。给别人看作品请用[分享面板](sharing.zh-CN.md)。
+编辑器使用作品库所在电脑上的模型和媒体来源，授权提示和限额也和在那台电脑上操作时一样。
+
+1. 选择**专用**的 IP 或域名。同一个地址上其他端口的 HTTPS 服务也会收到登录 Cookie。
+   准备另一台设备信任、覆盖该域名或 IP 的证书，把 PEM 格式的证书链和私钥保存在运行 Open Artifacts 的电脑上。
+   不想另外跑服务，可以用这两种办法拿到证书：
+   - [mkcert](https://github.com/FiloSottile/mkcert)：`mkcert 192.168.1.20` 会生成 `192.168.1.20.pem` 和
+     `192.168.1.20-key.pem`。其他设备要先信任一次 mkcert 的根证书（`mkcert -CAROOT` 显示它在哪里）。
+   - 在 [Tailscale](https://tailscale.com/kb/1153/enabling-https) 网络里，`tailscale cert <机器名>.<tailnet>.ts.net`
+     生成所有浏览器都信任的证书。用这个名字作 `--name`，用这台机器的 Tailscale IP 作 `--host`。
+2. 在这台电脑上用自己的终端运行下面的命令，换成你的地址和路径。证书覆盖 IP 时可以省略 `--name`，直接用 IP 打开。
+   监听所有网卡（`--host 0.0.0.0` 或 `--host ::`）时必须提供 `--name`。用防火墙把访问范围限制在受信任的设备内。
+
+```bash
+open-artifacts access enable --host 192.168.1.20 --name library.example.com --cert /path/fullchain.pem --key /path/key.pem --port 4840 --last-port 4899
+```
+
+3. 在另一台设备的浏览器里打开命令显示的 HTTPS 地址，输入登录码。登录码是四个一组的 12 个字符（比如 `7K2M-Q9XD-4HTR`，
+   不区分大小写，空格也可以），5 分钟内有效，只能使用一次，输错 5 次就作废；重新获取也会让前一个未使用的码失效。
+   每次登录最长保持 12 小时。请勿把登录码发给 Agent 或放进网址里。
+
+```bash
+open-artifacts access status    # 查看地址和当前使用的端口
+open-artifacts access code      # 获取新登录码
+open-artifacts access disable   # 断开所有远程浏览器并关闭入口
+```
+
+**设置 → 权限与限额 → 远程访问**会显示是否开启、可复制的地址和获取登录码的命令；保存的入口没能恢复时，也会写明原因。
+在远程设备上点那里的**退出登录**即可结束这个浏览器的登录，其他设备仍然保持连接。
+
+作品库的默认端口是 4840。默认可用后续 1024 个端口（最大 65535）按需打开编辑器。
+每个类型的编辑器和每个隔离的网页都使用独立来源，分配时会跳过已占用的端口，重启后保留分配记录。
+两台设备之间要能通过原端口号访问指定范围。自定义服务需支持按名称访问（`localNames`）。只想转发一个端口可以用下面的 SSH 方式。
+
+远程访问默认关闭。开启后 daemon 会保持运行，将地址、端口范围和证书路径保存在 Open Artifacts 主目录下的 `owner-access.json`，
+在 `owner-ports.json` 中保存来源分配。重启 daemon 后自动恢复监听，所有登录码和浏览器会话都会失效。
+如果证书或端口不可用，可以用 `access status` 查看原因，本机仍可正常使用。要换地址、端口范围或证书，先关闭再重新启用。
+原有回环端口、CLI、MCP 和 Harness 接口仍只供本机使用。所有 `access` 命令均支持 `--json`。
+
 ## 从另一台电脑打开：只要一个端口
 
 Open Artifacts 跑在你不在跟前的电脑上（没有屏幕的服务器，用 SSH 或 Tailscale 这样的私有网络连过去）时，你在自己电脑的
@@ -347,9 +625,10 @@ Open Artifacts 跑在你不在跟前的电脑上（没有屏幕的服务器，�
 ssh -N -L 4800:127.0.0.1:4800 you@server      # 在你的电脑上运行，然后打开 http://127.0.0.1:4800/
 ```
 
-你这边换一个端口也一样（`-L 4801:127.0.0.1:4800`，然后打开 `http://127.0.0.1:4801/`）：页面跟着浏览器用的端口走。地址
-必须是 `127.0.0.1` 或 `localhost`；别的名字 daemon 一律拒绝，比如服务器在私有网络里的地址。自己的网页界面里显示页面的
-agent 应用（DeepSeek Harness 的 `dsh web`）给页面的是 daemon 自己的地址：这时两边要用同一个端口号，应用自己的端口另外转发。
+你这边换一个端口也一样（`-L 4801:127.0.0.1:4800`，然后打开 `http://127.0.0.1:4801/`）：页面跟着浏览器用的端口走。通过 SSH 转发时，
+请在浏览器里使用 `127.0.0.1` 或 `localhost`。需要用私有网络地址直连时，请用 [HTTPS](#通过-https-打开自己的作品库)。
+有些 Agent 应用（如 DeepSeek Harness 的 `dsh web`）在自己的网页里嵌入 daemon 的页面，使用 daemon 的原地址。
+这时两边要用同一个端口号，应用自己的端口另外转发。
 
 每个类型的编辑器、每个页面仍各用自己的源：`<类型>.type.localhost` 和 `<作品 id>.frame.localhost`。浏览器把这些名字送到
 回环地址，所以它们也走这条转发，daemon 再交给类型的服务器。一个页面存在浏览器里的东西，别的页面读不到。
@@ -372,7 +651,7 @@ agent 应用（DeepSeek Harness 的 `dsh web`）给页面的是 daemon 自己的
 open-artifacts doctor --harness claude-code      # 在项目里运行；--workspace <dir> 指定另一个文件夹
 ```
 
-它的检查里有四项和这一页有关：
+它的检查里有五项和这一页有关：
 
 | 检查 | 说明 |
 | --- | --- |
@@ -380,6 +659,7 @@ open-artifacts doctor --harness claude-code      # 在项目里运行；--worksp
 | `artifacts-location` | 这个应用在这个文件夹里的会话把新作品放在哪，是谁选的。位置是你的 Open Artifacts 文件夹、而这个应用只让 agent 写工作文件夹时（Claude Code、Codex、Copilot CLI、Cursor），给出警告和要加的设置。对 Claude Code 和 Codex，doctor 会读应用自己的设置（`~/.claude/settings.json` 和项目里的 `.claude/settings*.json`；`~/.codex/config.toml`），里面已经放行这个文件夹就报 ok；命令行上给的 `--add-dir` 它看不到。 |
 | `project-settings` | 项目的设置文件和它设了什么；有没被采用的键，或者文件不是 JSON 对象时给出警告；还有你对这个项目自己的设置。 |
 | `settings-projects` | 你的设置里 `projects` 的条目，文件夹已经不在了，或者不是用绝对路径命名的，给出警告。 |
+| `media` | 语音、转写、图片、配乐、音效和视频各由谁来做，以及 providers 包在哪。某个来源的密钥来自一个这里没设的环境变量，或者绑定的连接器在 `connectors.json` 里没有或被关掉时，给出警告。它只读 `models.json` 和 `connectors.json`：不运行任何来源或连接器，什么都不发出去。 |
 
 它的 `home` 检查会说 0.23 之前的主目录是不是已经挪过来；旧目录还在用（两个目录都在，或者挪不动）时给出警告和
 处理办法。
@@ -393,6 +673,8 @@ doctor 只读取：它不改你的设置，也不改别的应用的设置。
   `location: "home"`。给了确切路径：`folder`。工作区受限的应用会拒绝 `location: "home"`（`not_granted`）。
 - 新建结果里的 `root` 就是写文件的地方。它在你的工作文件夹之外时，结果的 `notes` 会说明：告诉人文件夹在哪；如果
   你的应用不让你往那里写，用 `Artifact {action: "publish", url, files}` 发送文件。
-- 不要自己运行 `open-artifacts config set`，也不要为了改作品位置去编辑任何一份设置文件。把命令告诉人。
+- 只有在具有完整访问权限且用户明确要求时才运行 `config set`。授权和登录码由用户管理。不要直接改文件绕过拒绝。
 - 不要编辑 `models.json`、`grants.json` 或 `connectors.json`，也不要替人允许页面使用模型或连接器。你写的页面用到模型
   或连接器时，要能处理 `not_granted` 这个结果：告诉人去哪里允许（对话框，或页面的 **AI 模型**面板）。
+- 不要设置、修改或测试媒体来源，也不要索要或传递密钥：在你的会话里，`open-artifacts media`（`list` 除外）会被拒绝。某一种
+  没有来源时，告诉人去哪里设置（首页的**设置 → 模型**，或 `open-artifacts media add`）。

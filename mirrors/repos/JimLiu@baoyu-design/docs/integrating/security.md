@@ -7,19 +7,20 @@ web page or another person speak for the owner.
 
 ## What runs where
 
-Everything runs as the person, on their computer. The daemon listens on loopback only. Your adapter, your agent, the
+Everything runs as the person, on their computer. The daemon defaults to loopback. Your adapter, your agent, the
 command line and the daemon all have the person's rights. Nothing here defends against code that already runs as the
 person; it defends against **web pages** and **other people's words**.
 
 | Boundary | Guarded by |
 | --- | --- |
-| a web page calling the daemon | the token in `<home>/daemon.json` (mode `600`; `doctor` fails when others can read it) and loopback only |
-| an artifact's page reading another's | each static artifact on its own origin (`<id>.frame.localhost`), never the daemon's |
+| an app calling the daemon | the token in `<home>/daemon.json` (mode `600`) and a loopback connection. `doctor` checks whether anyone else can read the token file |
+| a browser on another device | optional [owner access](../settings.md#open-your-library-over-https) with HTTPS, a single-use code and a browser session. This listener serves only the browser interface |
+| an artifact's page reading another's | a separate origin for each static artifact (`<id>.frame.localhost` locally, a distinct port over HTTPS) |
 | a page in your app speaking for it | declared origins, view tickets ([embedding](embedding.md)); a ticket your app asks for itself (`view.open`) is issued only for this daemon's own artifacts |
 | a collaborator's comment acting as the owner | `source.from` ([wake](wake.md#who-sent-it-sourcefrom)) |
-| data leaving the computer | remote types only, listed and gated ([remote types](remote-types.md)); the page of an installed type, or of a project not trusted yet, reaches only its own origin and the `https://` origins it declares |
+| network access by a type | [remote types](remote-types.md) are listed and gated. The page of an installed type, or of a project not trusted yet, reaches only its own origin and the `https://` origins it declares |
 | a type package from someone else | checked whole before a byte is written, never run in Node, served by frame-host or as files ([below](#type-packages)) |
-| an agent changing what the person should decide | person-only commands, session permissions |
+| an agent changing what the person should decide | [agent permissions](../settings.md#agent-permissions), person-only controls and session permissions |
 | a page artifact on a site reaching more than its files | its page runs on a page host of the viewer's own (`<id>--<opaque>`), which serves that page's files only; every write and capability call goes through the inner shell's API, which takes a page token and refuses the page host ([below](#page-artifacts-on-a-site)) |
 
 ### Page artifacts on a site
@@ -85,9 +86,10 @@ no.
 5. **Never host the Shell on `file://`.** Its origin is `null` and cannot be declared.
 6. **Confirm by kind.** Use the tools' action kinds for approval prompts (`remove` and `person` at least), not a list of
    names that goes stale.
-7. **Leave person-only commands to the person.** `publish`, `unpublish`, `remote add|remove|default|auto`, `harness
-   add|remove`, `runtime update|pin|policy` and `types install|update|uninstall` are refused inside an agent session. Do not work around it by running them
-   from your adapter on the agent's behalf.
+7. Respect the person's [agent permissions](../settings.md#agent-permissions). Default to protected.
+   Sharing access permits artifact and folder sharing. CLI administration requires full access. Always retain the
+   session identity. An adapter must never retry a refused operation as the owner. Only the owner changes grants
+   and manages [HTTPS access](../settings.md#open-your-library-over-https).
 
 ## What the daemon does for you
 
@@ -193,7 +195,7 @@ A type package (`.zip`, `types install`) and an artifact archive (`open-artifact
   through the same archive import checks.
 - **Who may ask.** `types.preview`, `types.sites`, `types.install`, `types.update`, `types.uninstall` and
   `artifacts.import` are refused from any page origin (an artifact's, a type server's, another site's) and for a
-  cross-site request, with the token or without; install, update and uninstall are refused inside an agent session too.
+  cross-site request, with the token or without; install, update and uninstall require full access in an agent session.
   An agent may make a copy from a copy link or a claude.ai link (`Artifact import`, which needs `create`): it reads
   a share, or a canvas, deck, design system or page shared publicly on claude.ai, and shares nothing, and the daemon log has an `audit:` line naming
   the link and who asked.

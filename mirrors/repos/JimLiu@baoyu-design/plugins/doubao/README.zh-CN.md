@@ -69,6 +69,13 @@ Open Artifacts 不替你移除它：在「插件 · 技能」的「插件」里�
 
 另外还有 `LICENSE` 和 `NOTICE`：一共八个文件，ZIP 约 80 KB。里面没有 hooks、没有 MCP 服务器，也不带运行时。豆包工作的个人插件不收 hooks，会丢掉 CLI 连接器（`com.doubao/cli.json`），MCP 只收远程 HTTPS 服务器，插件也不能超过 16 MB，运行时放不进去。
 
+## 图片
+
+豆包工作自带生成图片的工具，随应用提供（它的档案里的 [`agentMedia`](../../docs/spec/profile.zh-CN.md#agentmedia)）。所以作品的
+说明会让它的 agent 先用这个工具，不另外花你的钱，再用 `upload` 把文件存进来（`provenance: {kind: "image", app: true}`）；
+在设置 → 模型里设置的图片来源做应用的工具做不到的（参考图、透明背景），或者你在那里选了**总用这里的来源**时，所有图片都由它来做
+（见[媒体](../../docs/settings.zh-CN.md#媒体声音图片和视频)）。
+
 ## 怎么运行
 
 agent 用 skill 文件夹的完整路径运行启动器，路径要加引号，因为豆包工作把 skill 放在 `Application Support` 下面：

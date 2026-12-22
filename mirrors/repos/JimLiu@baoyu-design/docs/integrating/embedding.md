@@ -218,7 +218,10 @@ plays; `goto` takes any of them. To embed one artboard, create the outer iframe 
 `#play-<name>` already on its URL: the canvas shows that artboard alone, view-only, without the Shell bar. An
 interactive artboard plays and `onPlace` follows the screens its links reach (`#play-<name>`); any other reports
 `#artboard-<name>`. There, `goto` to another artboard moves it; a page, or an artboard that is not on the canvas,
-leaves it where it is and you hear that place again. See [places and commands](../spec/embed.md).
+leaves it where it is and you hear that place again. `#preview-<name>` is the same view, also when the Shell is not
+framed (a link opened on a phone), and stays one: `onPlace` reports `#preview-<name>` for each screen it reaches. `goto`
+with `#preview-<name>` on a canvas that is not one plays that artboard, as `#play-<name>` does. See
+[places and commands](../spec/embed.md).
 
 ## Page context
 
@@ -340,6 +343,7 @@ The Electron example (`examples/harness-electron/src/pane.mjs`) follows each ite
 ([limits](limits.md)).
 
 - [ ] Load only `embedOrigins()` and follow `embed/origins`. Never all of loopback.
+- [ ] Test a slow connection. Check that the editor displays the artifact itself. The Shell can show the title before the editor receives its [capabilities](../spec/embed.md#artifact-page--shell-initial-view-and-saving).
 - [ ] With an allowlist of your own, let a remote origin in only after the person agreed (`allowRemote`, under `ask`), for that view, or never (`deny`). `allow` only if your pane is already a general browser.
 - [ ] No Node, no preload of yours, sandbox on, context isolation on, a storage partition of the pages' own.
 - [ ] Allow `blob:` and `about:srcdoc` subframes; check a subframe again at each server redirect, not only where it starts; grant no permission but clipboard writes, and only to allowed origins.

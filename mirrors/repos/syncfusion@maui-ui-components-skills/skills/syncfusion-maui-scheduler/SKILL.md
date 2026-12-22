@@ -3,7 +3,7 @@ name: syncfusion-maui-scheduler
 description: Implements Syncfusion .NET MAUI Scheduler (SfScheduler). Use when creating scheduling applications, calendar views, appointment management, event planning, or resource scheduling in .NET MAUI. Covers scheduler views, appointment management, recurring events, timeline views, hierarchical resources, ICS import/export, quick info template, floating action button, adaptive UI, agenda layout mode, and month agenda view.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing Scheduler

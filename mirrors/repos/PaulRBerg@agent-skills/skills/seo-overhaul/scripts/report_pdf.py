@@ -57,17 +57,17 @@ footer strong { color: #14283e; }
 
 def _score(name: str, data: dict, score: dict) -> str:
     labels = data["labels"]
-    percent = score["percent"]
-    if percent is None:
-        value = ""
+    value = score["grade"] or ""
+    if not score["verified"]:
+        width = 0
         caption = escape(labels["unavailable"])
     else:
-        value = f"{percent:d}%"
+        width = round(100 * score["passed"] / score["verified"])
         caption = f'<span dir="ltr">{score["passed"]:d}/{score["verified"]:d}</span> {escape(labels["passed"])}'
     return f"""
       <section class="score">
         <div class="heading">{name.upper()}<span class="value" dir="ltr">{value}</span></div>
-        <div class="track"><div style="width: {percent or 0:d}%"></div></div>
+        <div class="track"><div style="width: {width}%"></div></div>
         <div class="count">{caption}</div>
         <p>{escape(data[name]["description"])}</p>
       </section>"""
@@ -104,10 +104,11 @@ def render_pdf(data: dict, scores: dict, logo: bytes | None) -> bytes:
     <html lang="{escape(data["language"])}" dir="{direction}">
     <head><title>{brand} · {title}</title><style>{_STYLE}</style></head>
     <body class="{"short" if len(data["priorities"]) < 3 else ""}">
-      <header>{identity}<div class="site" dir="ltr"><div>{escape(data["url"])}</div>{escape(data["date"])}</div></header>
+      <header>{identity}<div class="site" dir="ltr"><div>{escape(data["url"])}</div>
+        <span dir="{direction}">{escape(data.get("display_date", data["date"]))}</span></div></header>
       <h1>{title}</h1>
       <p class="intro">{escape(data["intro"])}</p>
-      <div class="scores">{_score("seo", data, scores["seo"])}{_score("aeo", data, scores["aeo"])}</div>
+      <div class="scores">{_score("seo", data, scores["seo"])}{_score("geo", data, scores["geo"])}</div>
       <p class="summary">{escape(data["summary"])}</p>
       {priorities}
       <footer>{notes}</footer>

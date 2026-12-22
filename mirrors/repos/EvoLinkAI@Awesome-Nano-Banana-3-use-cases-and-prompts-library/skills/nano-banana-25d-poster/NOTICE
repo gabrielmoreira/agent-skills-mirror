@@ -1,0 +1,11 @@
+nano-banana-25d-poster
+
+scripts/render_parallax.py is adapted from maobao-ai/banana3-25d-parallax
+(https://github.com/maobao-ai/banana3-25d-parallax) and scripts/build_poster.py from
+maobao-ai/banana3-3d-poster (https://github.com/maobao-ai/banana3-3d-poster), both
+MIT License, Copyright (c) 2026 maobao-ai (@maobao_ai); see LICENSE.
+
+Changes: image generation goes through the EvoLink API (scripts/nb3_generate.py) instead of
+Antigravity's built-in image-generator; layer QA, attached-element merging, packaging and
+true-aspect keyframes are new (scripts/layers_qa.py, scripts/init_task.py); the poster
+builder accepts extra_css; workflow docs rewritten.

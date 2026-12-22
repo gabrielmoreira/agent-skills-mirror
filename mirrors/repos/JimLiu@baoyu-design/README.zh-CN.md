@@ -72,7 +72,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 如果已经有 Open Artifacts，也可以让它来装：装的是它自带的插件，不用下载，离线也能装。用 Open Artifacts Desktop
 （侧边栏的 **Agent 插件**）或命令行（`npm install -g @openartifactsai/cli`），它会找到你电脑上的 agent 应用，显示每个应用里的插件版本，并为 Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、
-Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca、WorkBuddy 和 Gemini 应用（它的连接器运行的那个文件夹；连接器要你在 Gemini 里加一次）安装、更新或移除插件：
+Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca、WorkBuddy 和 Gemini 应用（本地 MCP 连接器）安装、更新或移除插件：
 
 ```bash
 open-artifacts agents list
@@ -104,11 +104,11 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [MiniMax Code](plugins/minimax/README.zh-CN.md)（MiniMax 的桌面 agent 应用） | 运行 `npx -y @openartifactsai/cli@latest agents install minimax`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 MiniMax Code 里开一个新会话。它没有自己的仓库：手动安装时，把 `open-artifacts-minimax.zip` 里的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。电脑上没有运行时时，第一次使用会下载它。 |
 | [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
 | [网页版 ChatGPT](plugins/chatgpt/README.md) | 用 `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` 运行连接器，再通过 HTTPS 接入。 |
-| [Gemini 应用](plugins/gemini/README.zh-CN.md)（macOS） | 在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**（或运行 `npx -y @openartifactsai/cli@latest agents install gemini`），再到 Gemini 的 **Customize → Connectors → + Custom → Local MCP** 里，把 **查看步骤** 给出的 `/bin/sh …/mcp.sh` 那一行填进 **Command**，并勾选 **Allow full file access**；之后由 Desktop 保持更新。不安装的话，**Command** 改填 `/usr/bin/env PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin npx -y @openartifactsai/cli@latest mcp --harness gemini`（适用于 Homebrew 或 nodejs.org 装的 Node；用 nvm 等的话，指南里有打印对应命令的方法）。 |
+| [Gemini 应用](plugins/gemini/README.zh-CN.md)（macOS） | 先打开一次 Gemini。在 Desktop 的 **Agent 插件** 里找到 Gemini，点 **安装**。如果旧版只复制了启动器，点 **修复**。核对文件和网络访问权限，点 **允许完全访问** 后，退出并重新打开 Gemini，在 **Customize → Connectors → Custom apps** 下查找 **Open Artifacts**。用命令行安装时，运行 `npx -y @openartifactsai/cli@latest agents install gemini`，按提示授权。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | 在插件页面选择「添加插件」，输入 npm 包名 `dsh-open-artifacts`。CLI 的 web profile 可用 `dsh plugin --profile web add dsh-open-artifacts`（没装 dsh 的话用 `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`，需要 pnpm）。 |
 | [Pi](plugins/pi/README.zh-CN.md) | 运行 `pi install npm:pi-open-artifacts`，再开一个新的 Pi 会话。 |
 | [OMP](plugins/omp/README.zh-CN.md) | 运行 `omp plugin install npm:omp-open-artifacts`，再开一个新的 OMP 会话。 |
-| [OpenCode](plugins/opencode/README.zh-CN.md)（OpenCode 2） | 运行 `opencode plugin add opencode-open-artifacts`，再开一个新会话。 |
+| [OpenCode](plugins/opencode/README.zh-CN.md)（OpenCode 2） | 运行 `opencode plugin add opencode-open-artifacts`，再开一个新会话。[Desktop 2.6.4 及以上版本](plugins/opencode/README.zh-CN.md#opencode-desktop)授权插件后，可在会话的侧边浏览器里打开作品。 |
 | [Hermes Agent](plugins/hermes/README.zh-CN.md) | 把 `https://github.com/openartifactsai/open-artifacts-hermes` 克隆为 `~/.hermes/plugins/open-artifacts`，运行 `hermes plugins enable open-artifacts`，再用 `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true` 允许它发起新一轮。多个 profile 共用一个网关时，[为每个 profile 分别关联账号](plugins/hermes/README.zh-CN.md#多个-profile-共用一个网关)。 |
 
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
@@ -172,6 +172,14 @@ node artifact-types/design/scripts/cli.mjs wait ./my-design                 # �
 
 其他命令：`check`、`generate`、`upload`、`context`、`comments`、`history`、`share`、`status`、`stop` 等。不带参数运行
 CLI 可以看到完整列表。
+
+## 远程访问和 Agent 授权
+
+Open Artifacts 默认只允许本机访问。要在另一台设备上编辑同一份文件，可以指定监听地址和证书，
+[开启内置 HTTPS 入口](docs/settings.zh-CN.md#通过-https-打开自己的作品库)，无需额外部署服务。
+
+在**设置 → 权限与限额 → Agent 权限**中，为接入本机作品库的所有 Agent 选择**保护模式**（默认）、**允许分享**或**完整访问**。
+[查看各级权限](docs/settings.zh-CN.md#agent-权限)。
 
 ## 部署到自己的服务器
 

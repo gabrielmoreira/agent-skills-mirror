@@ -104,8 +104,7 @@ write:
 | Pi | Nothing to set. | 1.6.1 |
 
 These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness, OMP, OpenCode, the
-apps' interactive prompts, the Cursor editor, the Claude desktop app, Windows and Linux. Open Artifacts never changes
-another app's permission settings for you.
+apps' interactive prompts, the Cursor editor, the Claude desktop app, Windows and Linux. Open Artifacts leaves these folder permissions to you.
 
 When an artifact's folder is outside the agent's working folder, the create result says so. An agent that cannot
 write there can still fill the artifact: `Artifact {action: "publish", url, files: {...}}` has the daemon write the
@@ -213,7 +212,7 @@ open-artifacts config set artifactsDir docs/artifacts --project   # in this proj
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `sharing.enabled`,
+- **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `agentAccess`, `sharing.enabled`,
   `sharing.defaultSite`, `sharing.autoShare`, the older `share.endpoint` and `share.enabled` (written as the
   `sharing` keys that replaced them), `orca.wakeIdleAgents` and `orca.wakeLine`. `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
@@ -225,8 +224,38 @@ open-artifacts config unset artifactsLocation [--local | --project]
   that are not used.
 - `set` and `unset` go through the daemon, so it uses the change at once. After editing a file by hand, restart it:
   `open-artifacts daemon restart`.
-- **Only you change settings.** Inside an agent's session `config set` and `config unset` are refused, as trusting a
-  project or publishing is; `list` and `get` work anywhere. `--project` removes the file when nothing is left in it.
+- Agents can use `list` and `get`. Changing settings requires **Full access**. Removing the last project setting
+  deletes the empty file.
+
+## Agent permissions
+
+In your local library, open **Settings → Access & limits → Agent permissions**. Pick a level, check what it allows,
+then choose **Save permissions**. Until you save, agents keep the level they had, and **Cancel** puts the menu back.
+It applies to **all agent apps using this library**, including existing sessions. Under **Protected** the page also
+names the sites you still let agents publish to one by one ([per-site permission](sharing.md#agent-permissions)).
+You can also use your own terminal.
+
+```bash
+open-artifacts config get agentAccess
+open-artifacts config set agentAccess sharing
+open-artifacts config set agentAccess protected
+```
+
+| `agentAccess` | What you delegate on request |
+| --- | --- |
+| `protected` (default) | Agents check sharing status and open the Share panel for you. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). |
+| `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites and stop sharing. A link may give its holder access. |
+| `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing executable code and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
+
+Only you can change these grants or manage HTTPS sign-ins. Project settings cannot grant access. This choice leaves
+your agent app's sandbox, site permissions and the prompts for model and connector access in place. At every level,
+`full` included, only you can set up, change or test [model sources](#models-permissions-and-connectors) and
+[media sources](#media-sound-pictures-and-video), and approve or deny a page's requests to use them.
+Open Artifacts relies on apps identifying their sessions. Use operating system permissions to restrict access to files and processes.
+
+`config unset agentAccess` restores `protected`. This stops new delegated actions. Existing links, per-site grants,
+automatic updates and published content keep working until you turn them off separately. A plugin may have cached its
+instructions. Reconnect it or start a new conversation to refresh them.
 
 ## Names from before 0.23
 
@@ -242,7 +271,7 @@ an install, an older app or plugin and your own files carry on as they were. New
 | Variables `OPEN_ARTIFACT_*` (`OPEN_ARTIFACT_HOME`, `OPEN_ARTIFACT_PORT`, …) | `OPEN_ARTIFACTS_*` | Each counts under the new name when that one is not set. The programs Open Artifacts starts (the daemon, type servers, the runtime's command line) get both names. |
 | The machine policy file `/Library/Application Support/Open Artifact/policy.json`, `/etc/open-artifact/policy.json`, `%ProgramData%\Open Artifact\policy.json` | `Open Artifacts`, `open-artifacts` | Read when the new file is not there ([Runtime and updates](integrating/runtime.md)). |
 | A self-hosted site's data `~/.open-artifact-host` | `~/.open-artifacts-host` | Used while `OA_DATA_DIR` is not set and only the old folder is there ([Self-hosting](hosting.md)). |
-| The Motion voice-over package in `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/tts` | Used where it is; a new install goes into the new folder. |
+| The Motion voice-over package in `~/.cache/open-artifact/tts` | `~/.cache/open-artifacts/media/speech-sdk` | No longer read. The Speech SDK [media provider](#media-sound-pictures-and-video) installs the package into the new folder on first use, and uses a copy of the version it needs in `~/.cache/open-artifacts/tts` where it is. |
 
 On macOS and Linux, if you set up the old home as a symbolic link, migration creates a link to the same library at
 the new path and keeps your original link.
@@ -265,9 +294,9 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | Section | What you do there |
 | --- | --- |
 | **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). In Open Artifacts Desktop a site's **…** menu also has **Open site**: a site with live sharing opens in a Desktop tab, another opens its page in your browser ([Sites in Desktop](sharing.md#sites-in-desktop)). |
-| **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). |
-| **Access & limits** | **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
-| **Usage** | Each artifact's model calls and tokens today, this month and in all; **Export JSON** or **Export CSV**. |
+| **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). Under **Media**, who makes speech, transcripts, pictures, music, sound effects and video for artifacts ([Media](#media-sound-pictures-and-video)). |
+| **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
+| **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
 | **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
 | **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
@@ -299,11 +328,17 @@ in Kimi Work's Personal plugins with the command line inside the app; the row's 
 Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
 **Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin
 folder into its plugins folder, or remove it, as for Cursor; the row's note says when another folder there holds Open
-Artifacts too, which MiniMax Code would not load beside it. The Gemini app's **Install** and **Update** put a light
-plugin in the Open Artifacts home (`gemini/open-artifacts/`), whose `mcp.sh` runs the newest runtime on the computer;
-**Steps** give the `/bin/sh …/mcp.sh` line to add in Gemini once, and the row's notes say, from Gemini's own store, when
-Gemini does not run it yet, runs another command, misses `--harness gemini` or lacks full file access. Orca installs its plugin itself, so when it is not
-running, **Install**, **Update** and **Uninstall** open it in the background first. When Orca asks you
+Artifacts too, which MiniMax Code would not load beside it.
+
+For the [Gemini app](../plugins/gemini/README.md), open Gemini once before installing. **Install** adds the
+launcher under `gemini/open-artifacts/` in the Open Artifacts home and registers the local MCP connector after
+you choose **Allow Full Access** for file and network access. Desktop checks both parts. If a previous install left the launcher
+without a connector, click **Repair**. **Update** keeps the same command. **⋯ → Uninstall** removes the launcher
+and the connector that uses its exact command, leaving other commands alone. Quit and reopen Gemini after a change
+and check **Customize → Connectors → Custom apps**.
+
+Orca installs its plugin itself. If it’s closed, **Install**, **Update** and **Uninstall** open it in the
+background first. When Orca asks you
 to approve what the plugin may do, the page asks with what it may do and **Approve** goes on. Under **Skill for other agents** it
 lists every global skills folder (installed or not) and every project with a copy of the skill, each with its version
 and Install, Update or Uninstall; **Add Projects…** puts a whole copy into several projects at once (in `.agents/skills`
@@ -340,9 +375,9 @@ in an artifact's folder, so an export or a copy carries none of it.
 
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds | Changed in |
 | --- | --- | --- |
-| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, and the model and effort you chose for each agent app's command line (`harness`). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
+| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, the model and effort you chose for each agent app's command line (`harness`), and your media sources (`media`, [below](#media-sound-pictures-and-video)). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
 | `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; and each artifact's connector permissions. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** panel; **Settings → Access & limits** |
-| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
+| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. A media call's line has its `kind` and `units` instead of tokens. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
 | `connectors.json` (`$OPEN_ARTIFACTS_CONNECTORS` names another path) | Your connectors: the MCP servers pages and Data dashboards may call. | By hand ([Data](types/data.md)) |
 | `connector-usage.json` | Each artifact's calls per connector and tool: counts, failures, the last call. Never arguments or results. | Nothing: a record |
 
@@ -405,6 +440,312 @@ Your permissions and usage are kept in the browser too, and signing out forgets 
 a page for its type or every artifact is offered only on artifacts you own on that site. The site's
 operator can turn this off or limit the endpoints ([hosting](hosting.md)). Connectors are not available to pages on a site.
 
+### Media: sound, pictures and video
+
+Some artifacts need media that Open Artifacts does not make itself: a voice-over for a Motion film, a transcript of a
+recording, a picture for a deck, a doc, a design or a board. An agent asks for it with the artifact's `media` action,
+and you choose who makes each kind: a **media source**. The files it makes are kept in the artifact as uploads; the
+source and its key stay out of it.
+
+| Kind | Makes | Built-in types that use it most |
+| --- | --- | --- |
+| Speech (`speech`) | One audio clip per line of text, with each word's times when the source gives them | Motion |
+| Transcription (`transcript`) | The text of a recording, in timed segments | Motion; any type, to turn a recording or a video into its content |
+| Image generation (`image`) | Pictures from a prompt, or a change to a picture given as a reference | Slides, Docs, Design, Whiteboard |
+| Music (`music`) | A piece of music from a prompt, of a length you ask for, instrumental when asked | Motion (a bed under the film), Page |
+| Sound effects (`sfx`) | A short sound from a prompt (a door, rain, a crowd), a seamless loop where the source makes one | Motion (on a cue), Page |
+| Video generation (`video`) | A short clip from a prompt, starting on a picture you give where the source can | Motion (footage), Slides, Docs, Page |
+
+A video takes minutes and costs more than the rest: the agent's call answers at once as a task and its result comes
+later, a run may take up to 30 minutes (10 for the other kinds; a tool of a connector is also waited for at most 10
+minutes a call, 2 for one an agent app lends, below), and each artifact makes at most 4 video calls an hour
+and 10 of music unless you set another limit (30 for the other kinds).
+
+Any artifact on this computer can ask for any kind. Whenever an agent gets a type's instructions (it creates an
+artifact, takes one over, or reads a type), they start with a short section that says which kinds a source makes now,
+and what each can do, so the agent knows before it writes. A tool the agent's app has built in comes first (Codex makes
+pictures itself, for example, at no extra cost to you), and your source does what that tool cannot (reference
+pictures, a chosen voice, word timings), unless you want a kind always from your source (**First**, below). With
+neither, the agent uses another tool of its own if it has one, or does without (a film shows its words on screen; the
+other types draw the picture or go without it). A type that runs on another
+computer gets none of this: media is made on this computer only.
+
+A source is one of these:
+
+- **A provider** of the providers package: `openai` (speech, transcripts and pictures, from OpenAI or a server with
+  the same API at the address you give), `elevenlabs` (speech with word times, transcripts, music and sound effects),
+  `gemini` (pictures, music with Lyria, and video with Gemini Omni Flash), `ark` (video with Seedance, from Volcengine
+  Ark) or `speech-sdk` (speech from many more vendors through the Speech SDK library). OpenAI makes no music, sound
+  effects or video: its video API is shut down. Open Artifacts Desktop carries the
+  package; a command-line install downloads it from the npm registry the first time a provider source runs, and
+  `open-artifacts media install` downloads it now ([where it comes from](integrating/media.md#the-built-in-source-the-providers-package)).
+- **Your own program**: a model on this computer, your company's service, anything that answers the media command
+  protocol ([Writing a media command source](integrating/media.md)).
+- **An agent app** whose adapter makes media with the app's own models and quota (`harness:<name>`,
+  [media from your app](integrating/media-adapter.md)). It is listed among the sources of the kinds it makes while it
+  is connected, and greyed out, with the reason, when it is not. You do not add or remove it: it comes with the app.
+- **A tool of a connector**: one tool of an MCP server in your `connectors.json`, or one an agent app lends
+  (`host:<name>`), such as ElevenLabs' `text_to_speech`, `text_to_sound_effects` or `compose_music`, or MiniMax's
+  `text_to_image` or `generate_video`. A mapping says which of the request's values go in which of the tool's
+  arguments and where its files come back; one ships for some official servers' tools, and you may write your own
+  ([A tool of a connector](integrating/media.md#a-tool-of-a-connector)). Binding it is your consent: Open Artifacts
+  calls that tool, and only that one (and the tools its mapping names for voices, or to ask how a long job is going:
+  MiniMax's video is asked after with `query_video_generation` until it is ready, within the 30 minutes a video may
+  take), for media, without asking each time; a page still asks you first, as for any source. Several sound effects
+  or pieces of music from a tool that makes one at a time are several calls, one clip failing without the others.
+  Each call can take up to 10 minutes, even if the HTTP server sends nothing while it works. A server an agent app
+  lends has a 2-minute limit. Settings, `media add` and the doctor say so when a lent server would make music or a
+  video in one call, and a call that runs out says which limit ended it and that the service may have charged for
+  it anyway. The connector keeps its own key. When the connector is missing or turned off, or no app that lends it is connected, the
+  source is greyed out with the reason and a call says it.
+
+Who makes a call, in this order: the source chosen for that artifact (its page's AI models panel), the agent app whose
+session made the artifact when that app makes the kind (its own models and quota, at no extra cost to you), then the
+source of the kind here. A kind whose **First** is **Always this source** has the source here before the app. Another
+app's quota is never used unless you choose that app. An app you chose that is not connected fails the call with the
+reason; no other source steps in.
+
+In **Settings → Models** on the home page, the **Media** group has a row for each kind: **Speech**,
+**Transcription**, **Image generation**, **Music**, **Sound effects** and **Video generation**. Each row shows the source that makes that kind now, with "Sends what it is
+given to …" or "Runs on this computer", or **Not set up**; a warning when the source takes its key from a variable that
+is not set; and "Used by …", the types whose `artifact-type.json` names the kind. In a row you:
+
+- choose the source of the kind in its list, or **None**;
+- choose what comes **First**: **The agent app's own tool** (the default: an app with a tool of its own for the kind
+  uses it, and this source for what it cannot do) or **Always this source** (every file of the kind from here, the
+  agent's own tool and its app's adapter set aside). Only you change it: an agent's session is refused;
+- **Test** it: one short real call, which the service may charge for. A speech source says a sentence and the page
+  plays it, an image source draws a simple draft picture and the page shows it, a transcription source transcribes a
+  second of silence and the page shows what it heard, a music source makes a few seconds of piano and a sound-effect
+  source a soft click, both played. A video source is asked only what it can do: a test clip would take minutes and
+  cost money, so the first real call is its test. Nothing is kept and no usage is counted;
+- **Add** a source, in two steps. First **A provider** or **My own program**, and what it makes. Then its name, its key
+  (**Use the environment variable**, which keeps only `${NAME}`, or **Paste a key**; your own program may have none),
+  an optional **Address** for a proxy or a compatible server, the model for each kind and, for speech, the voice
+  (**Load voices** lists the account's), and whether to make it the source of each kind now. Before saving, a source
+  that makes several kinds has a Test for each (**Test speech**, **Test images**). Changing a model or voice
+  clears that kind's preview. The first source of a kind becomes its default. If this computer lacks the providers
+  package, select **Download providers** to install it.
+- **A tool of a connector**, the third choice of the first step: pick the connector (`connectors.json`'s, or one an
+  app lends now) and one of its tools; a tool with a shipped mapping takes it, and the kinds it makes (each mapping is
+  listed with them, such as **ElevenLabs (MCP) · Sound effects**, and one that waits on a second tool says so); another
+  takes a mapping of your own, typed as JSON. For a tool without parameters, use `"args": {}` for that kind.
+  The wizard keeps only the checked kinds the mapping supports.
+  Switching back to a shipped mapping clears the custom arguments. The connector keeps the key and address.
+  In the second step, choose a name and the model and voice to pass to the tool. Use **Load voices** when the
+  mapping specifies a tool for listing voices. Listing the tools starts the connectors.
+- take a suggestion: when a kind has no source and a variable that usually holds a provider's key is set
+  (`OPENAI_API_KEY`, `ELEVENLABS_API_KEY`, `GEMINI_API_KEY`, …), the row asks whether to use that provider. The key is
+  not used until you click **Use it**.
+
+For Doubao Seedream pictures, choose `openai` for the compatible API, select only **Image generation**, set **Address** to
+`https://ark.cn-beijing.volces.com/api/v3` and enter the model ID from Ark, for example `doubao-seedream-5-0-flash-260915`.
+Seedream 5.0 Flash, 5.0 Pro and 5.5 support 16:9 and 9:16 here. The file's details keep the model ID and the requested aspect ratio.
+
+Below, **Media sources** lists every source you saved, with **Edit** and **Remove** (an agent app is not listed there). Removing one leaves the kinds it
+made with no source until you choose another. On a site both groups are your browser's, with **Forget** in place of
+**Remove**: see [Media on a site](#media-on-a-site).
+
+#### Media a page or an editor makes
+
+A page that declares `media`, and an editor that asks for it, can make speech, transcripts, pictures, music, sound
+effects and video itself, while
+you use it (an agent's calls never ask). The first call of each kind opens a dialog in the Open Artifacts window: it
+names the artifact, the kind, the source that will make it, and whether that source sends what it is given off this
+computer. **Allow this page** permits that kind with that source. **Don’t allow** blocks all media requests from the
+page until you let it ask again in **AI models**.
+Only the artifact's owner is asked, and a guest's view has no media. On a site, see
+[Media on a site](#media-on-a-site).
+
+Open **AI models** from the artifact title menu or the **AI** mark. An artifact that has only used media shows
+**AI · Media** with today's media call count in the bar. Text model usage and tokens are counted separately.
+The **Speech, transcripts, pictures, music, sound and video** section shows each kind's calls, characters, seconds
+and pictures. Audio durations show up to two decimal places. Narrow screens show all-time totals.
+The panel also has two controls for each kind.
+
+- the source for this artifact only (the agent's calls included): **Default (<source>)**, or one of your sources, an
+  agent app (`harness:<name>`) among them; one that cannot answer now is greyed out. Picking another source asks the
+  page again on its next call of that kind;
+- whether the page may use it: "The page may use it (<source>)", "The page asks first", or "Not allowed", with **Take
+  back**, after which the page asks again.
+
+What you allowed is kept in `grants.json` under the artifact (`media.allow`, by kind, with the source it was allowed
+for, and `media.denied`); how each file was made (its kind, source, model, who asked and the request's replayable parts,
+never a key) is kept with the artifact, in `_blobs/media-provenance.json`. It also says who made it: one of your
+sources, or the agent's app with a tool of its own. An editor's **Regenerate image…** or **Record this line** uses
+that: your source makes it again directly, and what the agent's app made goes back to the agent.
+
+The same from the command line:
+
+```text
+open-artifacts media [list] [--json]                  who makes speech, transcripts, pictures, music, sound effects and video
+open-artifacts media add <name> --provider <p> [--kinds speech,transcript,image] [--key-env NAME | --key-stdin]
+                     [--base-url URL] [--model M] [--voice V] [--label L] [--default]   a source of the providers package
+open-artifacts media add <name> --kinds <kinds> [--key-env NAME | --key-stdin] [--label L] [--default] -- <program> [args…]
+                                                      a source that runs your own program
+open-artifacts media add <name> --server <connector> --tool <tool> [--kinds <kinds>] [--preset P | --map-file F] [--label L] [--default]
+                                                      a source that calls one tool of a connector (or host:<name>)
+open-artifacts media tools [<connector>] [--json]     the connectors' tools a source can bind, and the shipped mappings
+open-artifacts media use <kind> <name>|harness:<app>|none   the source of a kind (speech, transcript, image, music, sfx, video)
+open-artifacts media prefer <kind> app|source         the agent app's own tool first (the default), or always your source
+open-artifacts media remove <name> | limit <kind> <n> | install
+open-artifacts media test <name> [--kind <kind>] [--text <words>] [--out <file>]   one short real call
+```
+
+```bash
+open-artifacts media add sounds --provider elevenlabs --kinds music,sfx --key-env ELEVENLABS_API_KEY
+open-artifacts media add clips --provider gemini --kinds video --key-env GEMINI_API_KEY
+open-artifacts media limit video 2                    # 2 video calls per artifact per hour
+open-artifacts media add eleven --provider elevenlabs --key-env ELEVENLABS_API_KEY   # speech and transcripts
+open-artifacts media add pictures --provider openai --kinds image --key-env OPENAI_API_KEY
+open-artifacts media add openai-voice --provider openai --kinds speech --key-env OPENAI_API_KEY
+open-artifacts media use speech openai-voice          # OpenAI's voices from now on, not ElevenLabs'
+open-artifacts media test eleven --kind speech --out ~/test.mp3
+open-artifacts media limit image 10                   # 10 image calls per artifact per hour
+open-artifacts media prefer image source              # every picture from your source, not the agent app's own tool
+open-artifacts media tools                            # the connectors and their tools
+open-artifacts media add eleven-mcp --server elevenlabs --tool text_to_speech   # the shipped mapping, picked by the tool's name
+```
+
+- A key is never on the command line. `--key-env NAME` keeps `${NAME}`, and the daemon reads the variable when the
+  source runs, so set it where the daemon starts. `--key-stdin` reads the key from standard input and keeps it in
+  `models.json`.
+- Without `--kinds`, a provider's source makes every kind the provider makes (the providers package has to be on this
+  computer to say which). `--model` sets the model of each kind the source makes, `--voice` the speech voice, and
+  `--default` makes it the source of its kinds now.
+- `media add --server … --tool …` takes the shipped mapping for a tool of that name when there is one (`--preset`
+  chooses among several), or yours with `--map-file`; without `--kinds`, the kinds the mapping makes. It takes no key.
+  `media tools` lists the shipped mappings with their tools and kinds (and the tool one asks until a job is done), and
+  `open-artifacts doctor` names that tool too.
+- `media test` prints whether it worked, the model, the seconds and the text; `--out` writes the clip or the picture
+  to a file.
+- `media list` (or `media --json`) shows what Settings shows: who makes each kind, the sources, suggestions, and where
+  the providers package is. Everything else is yours: inside an agent's session it is refused, and so are the daemon's
+  routes for it, whatever the [agent permissions](#agent-permissions).
+
+In `models.json`:
+
+```json
+{
+  "media": {
+    "sources": {
+      "eleven": { "provider": "elevenlabs", "kinds": ["speech", "transcript"], "apiKey": "${ELEVENLABS_API_KEY}", "speech": { "voice": "<voice id>" } },
+      "pictures": { "provider": "openai", "kinds": ["image"], "apiKey": "${OPENAI_API_KEY}", "image": { "model": "gpt-image-2.6-sunburst", "models": { "draft": "gpt-image-2.6-flare" } } },
+      "mine": { "command": ["node", "/path/to/my-source.mjs"], "kinds": ["speech"], "timeoutMs": 120000 },
+      "minimax-pictures": { "tool": { "server": "minimax", "name": "text_to_image" }, "preset": "minimax-image", "kinds": ["image"] }
+    },
+    "default": { "speech": "eleven", "transcript": "eleven", "image": "pictures" },
+    "limits": { "image": 10 },
+    "prefer": { "image": "source" }
+  }
+}
+```
+
+| Key | Means |
+| --- | --- |
+| `sources.<name>` | A source, by a name of letters, digits, `.`, `-` and `_` (up to 64). Usage records say this name. |
+| `provider` or `command` | One of the two (or `tool`, below): a provider of the package, or your program and its arguments (a list, never run through a shell; `~`, or a program or argument that starts with `~/`, is your home folder). |
+| `kinds` | The kinds it makes. |
+| `tool` | Instead of `provider` or `command`: `{server, name}`, the connector (its name in `connectors.json`, or `host:<name>`) and the tool. With `preset` (a shipped mapping's name), `map` (your own, by kind) or both (yours laid over the shipped one). No `apiKey` or `baseUrl`: the connector has its own. |
+| `apiKey` | The key, or `${ENV_VAR}`. The source gets it in the variable `OPEN_ARTIFACTS_MEDIA_KEY`, never on its command line. |
+| `baseUrl` | Another address for the vendor's service (a proxy, a compatible server). |
+| `label` | What lists show. Left out: the provider's name, or the source's own name for a program of yours. |
+| `timeoutMs` | How long one run may take: 1,000 to 1,800,000 ms; left out, 10 minutes (30 for a video). No kind runs longer than its own limit. A tool of a connector: each of its calls is also waited for at most 10 minutes, 2 for a `host:` server. |
+| `speech`, `transcript`, `image`, `music`, `sfx`, `video` | That kind's settings: `model`; `models: {draft?, standard?, high?}` (an image request's `quality` picks one, and `standard` falls back to `model`); `voice` (speech); anything else the source reads. |
+| `options` | Anything else the source reads. |
+| `default.<kind>` | The source of each kind. A kind without one has no source, and the agent does without. |
+| `prefer.<kind>` | `source`: every file of the kind from your source, before the agent app's own tool and its adapter. Left out (`app`): the agent app's own tool first. |
+| `limits.<kind>` | Calls per artifact per hour: when left out, `30` (music `10`, video `4`), `0` for no hourly cap. At most 2 calls of one artifact and kind run at once and 4 wait; one more is refused `rate_limited`. |
+
+The file's rules are the same as for model sources: mode `0600`, a key may be written `${ENV_VAR}`, and no route
+answers a key (lists show its last four characters, or the variable's name and whether it is set). An edit that
+leaves out the key, `options` or `timeoutMs` keeps them, but a source whose provider, address or command changes keeps
+no saved key: give it again.
+
+Each media call is one line in `usage/models.jsonl`, with its `kind` and its `units`: `chars` (characters said),
+`seconds` (of audio or video made, or audio heard), `images` (pictures made) and, for video, `pixels` (each clip's
+width times its height, summed). Never the text, the audio, the prompt or the key. They count in totals of their own
+(**Settings → Usage**, under each artifact's model calls; the usage summary's `media`: calls, characters, seconds,
+pictures and pixels per kind, today, this month and in all), never in the model calls'. A test is
+not counted.
+
+The CSV keeps the text model columns first. For each media kind used by any listed artifact it adds columns
+for today, this month and all time, such as `today_media_speech_chars`, `month_media_music_seconds` and
+`total_media_image_images`. Each row has zeros for unused kinds. Libraries with no media calls keep the original columns.
+
+How an agent uses a source, and what it does without one, is in the
+[agent guide](agent-guide.md#sound-pictures-and-video-media).
+
+#### Media on a site
+
+On a site (a self-hosted Open Artifacts), a page's or an editor's media is made for the artifact's owner and its
+editors, in their own browser. Anyone else's call is refused. In **Settings → Models** on the site's home page, the
+**Media** group has a row per kind; **Add** there takes a provider, its address and a key. The key is kept in your
+browser for that site and account, as a model key is there: **This tab only**, **Forget**, and signing out forgets it
+first. Your browser calls the provider itself, so the site never sees the key. What a web page cannot use is shown as
+not available, with why: the Speech SDK, OpenAI's own speech models (an address that answers `/audio/speech` works),
+your own program and a connector's tool. Music and sound effects are made there too, from ElevenLabs (both) or Gemini
+(music); each clip is the artifact's upload, its seconds read from the file itself. Video is not made on a site: a clip
+takes minutes, a browser tab closed meanwhile would lose a clip already paid for, and the site keeps no task running
+that long. Its row says so, with nothing to add, and a call is refused (`unsupported`): have the artifact's agent make
+the clip on a computer, and an artifact published with Link brings it to the site when it syncs. When the site has a
+source of its own (a host plugin), the row of each kind it makes names it:
+it makes those kinds without your key, comes first for them, and the site's hourly limits apply. The dialog, the
+limits and the usage are as on this computer, kept per browser and account (**Settings → Usage**): each kind's hourly
+limit is 10 for music, 4 for video and 30 for the others unless you set one. The site's
+operator can turn your keys off or limit the addresses ([hosting](hosting.md#pages-and-editors-that-make-media)).
+
+## Open your library over HTTPS
+
+To work on your own artifacts from another device on a private network, enable the built-in HTTPS listener. The same
+daemon serves your original files. No site deployment or upload is needed. For someone else, use the
+[Share panel](sharing.md). **A signed-in browser can control the entire library**, including deleting artifacts,
+changing agent permissions, installing types and starting agent sessions.
+Editors use the library computer's model and media sources, with the same consent prompts and limits as on that computer.
+
+1. Choose a **dedicated** IP or DNS name. Other HTTPS services at that name, even on different ports, would receive
+   the same sign-in cookie. Use a certificate trusted by the other device that covers the name or IP you will open.
+   Keep the PEM certificate chain and private key on the computer running Open Artifacts. Two ways to get one without
+   running anything else:
+   - [mkcert](https://github.com/FiloSottile/mkcert): `mkcert 192.168.1.20` writes `192.168.1.20.pem` and
+     `192.168.1.20-key.pem`. Each other device must trust mkcert's root certificate once (`mkcert -CAROOT` shows
+     where it is).
+   - On a [Tailscale](https://tailscale.com/kb/1153/enabling-https) network, `tailscale cert <machine>.<tailnet>.ts.net`
+     writes a certificate every browser trusts. Use that name as `--name` and the machine's Tailscale IP as `--host`.
+2. On that computer, run the following in your own terminal. Replace the address and paths. For an IP certificate
+   omit `--name` and open the IP. If you bind all interfaces (`--host 0.0.0.0` or `--host ::`), supply `--name`.
+   Limit access to trusted devices with your firewall.
+
+```bash
+open-artifacts access enable --host 192.168.1.20 --name library.example.com --cert /path/fullchain.pem --key /path/key.pem --port 4840 --last-port 4899
+```
+
+3. Open the printed HTTPS address in the other browser and enter the code privately. The code (twelve characters in
+   groups of four, such as `7K2M-Q9XD-4HTR`; case and spaces do not matter) grants one sign-in for five minutes.
+   Five wrong tries cancel it, and requesting another invalidates the unused one. Each browser stays signed in for up
+   to 12 hours. Never send the code to an agent or paste it into a URL.
+
+```bash
+open-artifacts access status    # address and ports currently in use
+open-artifacts access code      # issue a new code
+open-artifacts access disable   # disconnect every browser and forget the listener
+```
+
+**Settings → Access & limits → Remote access** shows whether it is on, the address to copy and the command for a
+code, or, when the saved listener could not start again, why. On a remote device, choose **Sign out** there to end
+that browser's session and leave your other devices connected.
+
+The default library port is 4840. By default the next 1024 ports (up to 65535) are available for editors. Each
+editor type and each isolated page gets its own origin. Ports open on demand, skip occupied ports and keep their
+assignments across restarts. Allow the configured range on the same ports between your devices. A custom server
+needs named addresses (`localNames`). For a single forwarded port, use [SSH](#from-another-computer-through-one-port).
+
+Access starts off. Enabling it keeps the daemon awake and saves the address, ports and certificate paths in
+`owner-access.json` under the Open Artifacts home. `owner-ports.json` keeps origin assignments. Restarting the daemon
+restores the listener and invalidates all codes and sessions. If the certificate or port is unavailable, check
+`access status`. Local use still works. To change the address, range or credentials, disable and enable it again.
+The existing loopback port, CLI, MCP and Harness interfaces stay local. Each `access` command also accepts `--json`.
+
 ## From another computer, through one port
 
 When Open Artifacts runs on a computer you do not sit at (a server without a screen, reached over SSH or a private
@@ -417,8 +758,8 @@ ssh -N -L 4800:127.0.0.1:4800 you@server      # on your computer, then open http
 ```
 
 Another port on your side works the same (`-L 4801:127.0.0.1:4800`, then `http://127.0.0.1:4801/`): the pages follow
-the port your browser used. The address must be `127.0.0.1` or `localhost`; the daemon refuses any other name, such as
-the server's address on your private network. An agent app whose own web interface shows the pages (DeepSeek
+the port your browser used. On the forwarded port use `127.0.0.1` or `localhost`. For direct access
+to a private address, use [HTTPS](#open-your-library-over-https). An agent app whose own web interface shows the pages (DeepSeek
 Harness's `dsh web`) gives them the daemon's own address: there, forward the same port number on both sides, besides
 the app's own port.
 
@@ -446,7 +787,7 @@ the daemon passes them to the type's server. What one page keeps in your browser
 open-artifacts doctor --harness claude-code      # in the project; --workspace <dir> names another folder
 ```
 
-Among its checks, four are about this page:
+Among its checks, five are about this page:
 
 | Check | Says |
 | --- | --- |
@@ -454,6 +795,7 @@ Among its checks, four are about this page:
 | `artifacts-location` | Where a session of that app in this folder keeps new artifacts, and who chose it. When that is your Open Artifacts folder and the app keeps its agent to the working folder (Claude Code, Codex, Copilot CLI, Cursor), a warning with the setting to add. For Claude Code and Codex doctor reads the app's own settings (`~/.claude/settings.json` and the project's `.claude/settings*.json`; `~/.codex/config.toml`) and says ok when they already allow the folder; it cannot see a `--add-dir` given on the command line. |
 | `project-settings` | The project's settings file and what it sets; a warning naming the keys that are not used, or a file that is not a JSON object; and your own entry for the project. |
 | `settings-projects` | A warning for entries of `projects` in your settings whose folder is gone, or that are not named by an absolute path. |
+| `media` | Who makes speech, transcripts, pictures, music, sound effects and video, and where the providers package is. A warning when a source takes its key from a variable that is not set here, or binds a tool of a connector that `connectors.json` lacks or turns off. It reads `models.json` and `connectors.json` only: no source or connector runs, nothing is sent. |
 
 Its `home` check says when the home from before 0.23 was moved, and warns when it is still in use (both folders are
 there, or it could not be moved), with what to do.
@@ -469,8 +811,11 @@ doctor only reads: it changes neither your settings nor another app's.
 - The create result's `root` is where the files go. When it is outside your working folder the result's `notes` say
   so: tell the person where the folder is, and if your app does not let you write there, send the files with
   `Artifact {action: "publish", url, files}`.
-- Never run `open-artifacts config set` yourself, and do not edit either settings file to change where artifacts go.
-  Tell the person the command.
+- Use `config set` only with full access and an explicit request. Leave permission changes and sign-in codes to
+  the person. Do not edit the settings files to bypass a refusal.
 - Never edit `models.json`, `grants.json` or `connectors.json`, and never allow a page's model or connector use for
   the person. A page you write that uses a model or a connector must work when the answer is `not_granted`: tell the
   person where to allow it (the dialog, or the page's **AI models** panel).
+- Never set up, change or test a media source, and never ask for or pass a key: `open-artifacts media` (but `list`)
+  refuses inside your session. When a kind has no source, tell the person where to set one up (**Settings → Models**
+  on the home page, or `open-artifacts media add`).

@@ -33,17 +33,24 @@ export function workflowHint(style, ratio) {
   return {guide: existing('references/b-style-installed-workflow.md'), commands: ratios.map(r => [process.execPath, path.join(ROOT, 'scripts/autopilot.mjs'), 'workflow', '--style', style, '--ratio', r]), note: 'Read the selected production/acceptance references and author the new story before rendering. This is not an effect or approval result.'};
 }
 
-export function installedWorkflow({style, ratio = '16:9', project} = {}) {
+import {studioWorkflow} from './b6-studio-profile.mjs';
+export function installedWorkflow({style, ratio = '16:9', project, engine} = {}) {
   if (!Object.hasOwn(definitions, style)) throw Error('workflow requires --style B1, B2, B3, B4, B5 or B6');
   requireRatio(ratio);
   if (style === 'B4') checkB4InstalledSamples();
   let projectDir = '<NEW_PROJECT_DIR>';
+  if(style==='B6'&&!project&&engine!=='legacy')return studioWorkflow(styleCheck({style,ratio}),projectDir,null,false);
   if (project) {
     const resolved = path.resolve(project);
     const file = fs.statSync(resolved).isDirectory() ? path.join(resolved, 'project.json') : resolved;
     const actual = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (actual.style !== style) throw Error('Selected workflow does not match project.style');
     if (['B1', 'B2', 'B3', 'B4'].includes(style) && (actual.width > actual.height ? '16:9' : '9:16') !== ratio) throw Error('Selected workflow ratio does not match native project dimensions');
+    if(style==='B6'&&actual.renderer==='b6-studio-62'){
+      if(actual.ratio!==ratio)throw Error('Use the native Studio project ratio');
+      const dir=path.dirname(file);
+      return studioWorkflow(styleCheck({style,ratio}),dir,testState(dir,actual.test_only?actual:null),true);
+    }
     if (style === 'B6' && !actual.formats?.[ratio]) throw Error('B6 project has no separately authored plan for this ratio');
     if (style === 'B5') {
       const config = JSON.parse(fs.readFileSync(path.join(path.dirname(file), 'scene/config.json'), 'utf8'));
@@ -117,7 +124,8 @@ export function installedWorkflow({style, ratio = '16:9', project} = {}) {
   const samplePaths = [...def.samples];
   if (ratio === '9:16' && ['B1', 'B2', 'B3'].includes(style)) samplePaths.push(`assets/${style.toLowerCase()}/portrait-approved-2026-11-13.mp4`);
   if (ratio === '9:16' && style === 'B4') samplePaths.push('assets/b4/portrait-opening-approved.mp4');
-  const direction=styleCheck({style,ratio});
+  const direction=styleCheck({style,ratio,engine:'legacy'});
+  if(style==='B6')for(const c of commands)if(['doctor','init'].includes(c.id))c.argv.push('--engine','legacy');
   if(style!=='B5') {
     const cmd=direction.delivery.verify.map(value=>value==='<CURRENT_PROJECT_DIR>'?projectDir:value);
     commands.push(step('verify-delivery',cmd,'After actual review. Bind the comparison and the checked record to the intended encode and its scope.'));
@@ -125,7 +133,7 @@ export function installedWorkflow({style, ratio = '16:9', project} = {}) {
   const result = {
     direction,
     schema: 'b-style-installed-workflow/1', read_only: true, style, ratio,
-    style_check: {guide: existing('references/b-style-check.md'), before: ['node', 'scripts/autopilot.mjs', 'style-check', '--style', style, '--ratio', ratio], after: 'Append --media FILE --output NEW_DIR to compare the encode with the style references.'},
+    style_check: {guide: existing('references/b-style-check.md'), before: ['node', 'scripts/autopilot.mjs', 'style-check', '--style', style, '--ratio', ratio,...(style==='B6'?['--engine','legacy']:[])], after: 'Append --media FILE --output NEW_DIR to compare the encode with the style references.'},
     status: 'guide_only', quality_verified: false, guide: existing('references/b-style-installed-workflow.md'),
     production: {documents: docs([...common, ...def.production, ...(ratio === '9:16' && ['B1', 'B2', 'B3'].includes(style) ? ['b1-b2-b3-native-portrait.md'] : [])]), authoring: def.author},
     acceptance: {documents: docs(def.acceptance), rule: 'Compare actual encoded playback with the selected approved references. Technical checks, independent creative review and genuine user acceptance remain separate. Repair observed failures within existing authorization; a missing tool/review stays disclosed and pending, never a fabricated pass.'},

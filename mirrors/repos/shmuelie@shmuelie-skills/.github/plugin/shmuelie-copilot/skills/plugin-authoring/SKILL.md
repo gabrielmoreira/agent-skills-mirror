@@ -123,11 +123,22 @@ Rules:
   public skills.
 - Prompt templates use `.prompt.md` and include a frontmatter description.
 
-## In-repository discovery
+## In-repository discovery (optional)
 
-Copilot CLI discovers skills under `.github/skills/`. In a multi-plugin
-repository, make `.github/skills/` a directory containing one symlink per skill
-that points to its owning plugin.
+Copilot CLI automatically discovers workspace-local skills under `.github/skills/`.
+In a multi-plugin marketplace repository, this directory is **optional**:
+
+- **With symlinks:** create `.github/skills/<skill>` symlinks pointing to each
+  skill's owning plugin when contributors want automatic in-repo skill loading
+  without installing the marketplace, and validate symlink targets in CI.
+- **Windows tradeoff:** on Windows clones without Developer Mode enabled or
+  `git config core.symlinks true`, Git symlinks check out as plain-text pointer
+  files rather than working directory links.
+- **Symlink-free alternative:** omit `.github/skills/` and test or consume local
+  changes with `copilot plugin marketplace add .` and
+  `copilot plugin marketplace browse <marketplace>` (or
+  `copilot plugin install .:.github/plugin/<plugin>`), which works identically
+  across Windows, macOS, and Linux without symlink prerequisites.
 
 ## Versioning
 
@@ -160,6 +171,29 @@ distinct from skills and have non-obvious loading rules:
 
 A hook plugin that "does nothing" is almost always a **loading** problem (installed
 directly instead of via Agency / workspace hooks), not a bug in the hook script.
+
+## Copilot CLI Extensions (`1.0.128+`, `joinSession()`)
+
+Copilot CLI `1.0.128+` supports JavaScript **extensions** loaded from
+`~/.copilot/extensions/<name>/extension.mjs` for local interactive sessions —
+replacing fragile `--ui-server` scraping and external daemon dependencies for
+companion tools (notifications, status indicators, local telemetry):
+
+- **Automatic session attachment**: call `joinSession()` to attach to the
+  active interactive session without launching a separate runtime or requiring
+  `--ui-server` flags.
+- **Live UI state & structured progress events**:
+  - Call `session.rpc.ui.snapshot()` when a live snapshot of current UI state
+    is needed.
+  - Subscribe to `assistant.idle` and structured tool/subagent/compaction
+    events using fields such as `toolCallId`, `toolName`, `toolTitle`,
+    `agentDisplayName`, `agentName`, and `compactionAttemptId`.
+- **Safe passive observation**: `joinSession()` defaults its permission handler
+  to `no-result`, so passive companion extensions observe events without
+  stealing permission prompts or interfering with the interactive TUI.
+- **Privacy hygiene**: never read, log, or forward raw tool arguments in a
+  companion extension, and scrub session titles, tool names, and intent text
+  whenever message previews are disabled by the user.
 
 ## Validation checklist
 

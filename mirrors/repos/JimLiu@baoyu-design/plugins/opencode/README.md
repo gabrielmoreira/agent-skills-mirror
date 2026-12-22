@@ -10,8 +10,25 @@ folders of files that open in one local page where you view, edit and comment, m
 This is an OpenCode plugin (`opencode-open-artifacts`). It is a full adapter (L3) over the Harness API, built on
 `@openartifactsai/harness-kit`, and it carries the Open Artifacts runtime (`@openartifactsai/cli`).
 
-It needs OpenCode 2 (tested with 2.5.1, the command line of OpenCode Desktop included). OpenCode 1 is not supported:
-its plugins are written against another API, and it has no `opencode plugin` command.
+The plugin needs OpenCode 2. The native tools work with both 2.5.1 and 2.6.6. OpenCode 1 uses a different plugin API.
+
+## OpenCode Desktop
+
+On **Desktop 2.6.4 or later** for macOS, Windows or Linux, enable the built-in browser and approve the plugin
+when prompted. It uses `server-rpc` to ask the local OpenCode server for page addresses and `embeds` to open
+pages beside the chat. Desktop may ask again when the plugin files change.
+
+In a local session, the first write opens the artifact in the side browser. To see all your artifacts, choose
+**Open Artifacts library** in the command palette or the side panel's **+** menu.
+
+On Desktop 2.6.0–2.6.3, upgrade Desktop for these window features. To keep them on **Desktop 2.5.1**, set the
+existing plugin entry in your global `opencode.json` or `opencode.jsonc` to `opencode-open-artifacts@0.33.1`
+(or change just `package` for an object entry). Skip `agents update opencode` while pinned, as it replaces the entry.
+
+If the page does not open beside the chat, ask the agent for its `view_url` (an HTTP link). With the built-in browser
+enabled, right-click that link in the session and choose **Open in OpenCode's browser**. To reach the library,
+open the same address in a browser with just the scheme, host and port, such as `http://127.0.0.1:4800/`.
+Use the port from your link.
 
 ## Install
 
@@ -37,9 +54,8 @@ runtime the plugin starts), put the folder's absolute path in `plugins` in OpenC
 { "plugins": ["/path/to/open-artifact/plugins/opencode"] }
 ```
 
-OpenCode runs the plugin's TypeScript as it is, under the Bun built into its own executable. OpenCode Desktop runs the
-plugin's part for its windows (`dist/gui-experimental.cjs`, which `npm run build` builds) only for a plugin listed in
-this global `opencode.json`, where `opencode plugin add` and `agents install` put it, not in a project's.
+OpenCode runs the server plugin's TypeScript under its built-in Bun. Desktop loads the window plugin
+from the same package through its `./gui-experimental` export.
 
 ## Optional preview cards in OpenCode Desktop
 
@@ -57,10 +73,16 @@ other plugins and settings.
 }
 ```
 
-Start a new chat and ask OpenCode to preview a deck. On OpenCode 2.5.1, the plugin registers a local MCP server
+Start a new chat and ask OpenCode to preview a deck. The plugin registers a local MCP server
 named `open_artifacts`. With MCP Apps enabled, the model gets `open_artifacts_ShowArtifact` alongside the three native
 tools. The card uses `ArtifactPreview` to load slides and charts from saved Data tables. You can turn pages and
-switch metrics in chat. Open the full page in the side browser to edit and comment.
+switch metrics in chat. Open the full page to edit and comment.
+
+If the server connects with `tools=0` on 2.6.6, check the project's effective setting. In a macOS or Linux shell,
+run `opencode api experimental.flag.get --param directory="$PWD"` from the project directory. If `data.mcp_apps`
+is false, check for a project-level `experimental` block. It replaces the global block even if it sets only
+unrelated options. Add `"mcp_apps": true` to that block, check for a `-mcp_apps` override in `OPENCODE_FLAGS`,
+then start a new chat. The preview server works independently of the Desktop window plugin.
 
 The plugin leaves an existing `open_artifacts` MCP server alone. Remove `options.preview` to stop registering the
 extra server. To keep plugin options on upgrade, edit only the version in `package`. If you use
@@ -77,14 +99,13 @@ extra server. To keep plugin options on upgrade, edit only the version in `packa
 | Command `/open-artifacts <type> <what to make>` | Sends your request with the skill attached, so the model has its instructions. |
 | Session state | `running` while the session works and `idle` when it has settled, so pages say whether the agent is busy; a renamed session's new title shows there too, and an archived or deleted session is detached. Files OpenCode's own `write`, `edit` and `patch` tools change are reported (`agent.wrote`), so an open page follows at once. |
 | Pages that ask a model (`sample`) | When you let a page use OpenCode, its calls are answered through OpenCode's `generate.text`, outside any session: on OpenCode's default model, or on the model of the session that made the artifact when the page asks for "the model you use"; an effort the page asks for becomes that model's variant when it has one. OpenCode takes one message there, so the page's instructions and turns go as one, each under its role; its tools are described in that text. Text only: no images, and the answer arrives in one piece. OpenCode takes no output cap there and returns no token counts. Stopping the call stops the request. |
-| Pages in OpenCode Desktop | `Artifact {action: "open"}`, and the page that opens by itself after the agent's first write, show in the side browser of the session's tab, which comes forward. Links to Open Artifacts pages in the session's messages open there too, and **Open Artifacts library** (in the command palette and the side panel's **+** menu) opens the library page there, starting Open Artifacts when it is not running; on Home, with no session, the library opens in the computer's browser. This is the package's part for Desktop's windows (`./gui-experimental`). |
+| Pages in OpenCode Desktop 2.6.4+ | The first write and `Artifact {action: "open"}` bring the local session's tab forward and show the page in its side browser. Links to local Open Artifacts pages in chat open there too. **Open Artifacts library** starts Open Artifacts if needed. On Home, with no session, the library opens in your default browser. |
 | New session from a page | "New session in OpenCode" on an artifact's page starts one in the project that holds the artifact, on the model you pick: OpenCode's chat models that call tools, with their variants as efforts and OpenCode's default model picked to start with. |
 
-Where a page opens: in OpenCode Desktop, in the session's side browser. Otherwise it opens in the computer's browser,
-and the agent gives you its `view_url` too: from OpenCode's command line and terminal UI, which have no page view; when
-no Desktop window shows the session's tab (after waiting up to 8 seconds for one), or its window's browser is turned
-off; and for sessions of a server Desktop connects to other than its own, whose side browser would look for the page
-on that server's computer.
+The agent also gives you the page's `view_url`. The command line and terminal UI use your default browser.
+Desktop falls back to that browser when the window plugin is unavailable or lacks approval, the window is too
+narrow, the side browser is off, or the session is on another server. If a window has checked in recently, the
+plugin waits up to eight seconds for the window with the session's tab to respond.
 
 ## Where artifacts go
 
@@ -125,15 +146,13 @@ Set `OPENCODE_OPEN_ARTIFACTS_DEBUG=1` to have the plugin write what it does to O
 
 ## Build and test
 
-OpenCode loads `src/index.ts` as it is. The part for OpenCode Desktop's windows, `src/gui.ts`, is bundled into one
-CommonJS file, `dist/gui-experimental.cjs` (the `./gui-experimental` export), by `scripts/build-gui.mjs`, with the
-modules Desktop gives a plugin left out; `dist/` is not committed, and the npm package carries it. The two parts talk
-through the plugin's RPC (`src/gui-rpc.ts`). The parts of OpenCode's plugin API the plugin uses are declared in
-`src/opencode.ts` (the server) and `src/opencode-gui.d.ts` (the windows), so the package depends on no copy of
-OpenCode. Without the bundle OpenCode still loads the plugin, and pages open in the computer's browser.
+OpenCode loads `src/index.ts` directly. Desktop reads `gui/plugin.toml` (the `./gui-experimental` export,
+contract 1.22), runs `gui/init.js` and loads translations from `gui/locales/{en,zh}.json`. The npm package
+ships these files as written. The server API types are in `src/opencode.ts` and the RPC shared with the window
+plugin is defined in `src/gui-rpc.ts`.
 
 ```bash
-npm run build -- --only opencode              # dist/gui-experimental.cjs (part of npm run build)
+npm run build -- --only opencode              # validate the Desktop plugin files (part of npm run build)
 node --test plugins/opencode/test/*.test.ts   # against a fake OpenCode, a fake Desktop window and the kit's fake daemon (part of npm test)
 npm run e2e -- --only opencode --no-browser   # in the real OpenCode 2, when one is installed (not OpenCode Desktop itself)
 ```

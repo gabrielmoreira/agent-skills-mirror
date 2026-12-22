@@ -442,6 +442,17 @@ discovery finds no project-root marker, Git checkout, or project-local `.codex`
 directory. Starting a task there does not preapprove project configuration added
 later. Existing trust decisions and permission checks for projects are unchanged.
 
+Clients with `experimentalApi` can set `disableImplicitProjectTrust: true` on
+`thread/start`. If the effective permissions would implicitly grant project
+trust, the server rejects the request before granting trust or creating the
+thread. Omitting the field or setting it to `false` preserves normal behavior.
+
+For example, a client preparing a thread while the user types can wait until
+submission to retry a rejected start without the flag. Verify server support
+first because older servers can ignore this field. An accepted start uses the
+usual permissions, instructions and hooks for the requested `sessionStartSource`.
+An unused thread can still run `SessionEnd` hooks.
+
 ## Isolated dynamic tools (experimental)
 
 For a fresh reviewer, send `thread/start` with `isolatedDynamicTools: true`,
@@ -968,6 +979,10 @@ PAT sessions continue to return no bearer token from `getAuthStatus`.
 
 The experimental `account/voiceSettings/read` method returns the selected ChatGPT voice and the available voice IDs, display names, descriptions, accents, and preview URLs. Pass an optional `spokenLanguage` to request localized previews. Pass an ID as `{ "voice": "juniper" }` to `account/voiceSettings/write` to save it. Both methods use the connected app-server's ChatGPT account, including when the client connects to a remote host.
 
+## Local realtime calls
+
+For an accepted Live offer, send `thread/realtime/start` with version `v3` and transport `{ "type": "existingCall", "callId": "live_…", "useVoiceBackendObserver": true }`. The server chooses the observer endpoint and authenticates the connection. Omitting the flag or setting it to false keeps the ordinary observer. Only embedded Core and stdio connections can request this observer.
+
 # Selected workspace routing
 
 `account/securitySetup/read` returns an optional backend-owned security reminder for the saved ChatGPT login. A returned notice includes its account and user IDs; clients must discard it after an account change and validate its copy and action URL before rendering. Ineligible, unavailable, and timed-out reads return `notice: null`. Older app-servers may not support this optional read.
@@ -1070,6 +1085,13 @@ terminal even when the shared daemon is headless.
   The initiating connection receives `account/gatewayOAuth/changed` with that
   login ID when the attempt succeeds or fails. Login requires the connection
   to accept these notifications.
+- `account/logout` also clears the selected provider's local Gateway OAuth session.
+  It clears saved credentials and the current app-server's cached session.
+  Other running processes may continue using cached credentials until they
+  reload, refresh, or restart.
+  Logout leaves provider configuration and external credential exporters alone.
+  It does not cancel streams already in progress or revoke the grant at the
+  identity provider.
 - `account/gatewayOAuth/cancel` cancels the calling connection's login and returns
   `{}` after the active login releases its slot, so the client can immediately
   start another login. Closing that connection also cancels its login and releases

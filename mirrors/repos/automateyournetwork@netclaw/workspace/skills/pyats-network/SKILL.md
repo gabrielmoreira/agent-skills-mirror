@@ -19,9 +19,13 @@ See `docs/DYNAMIC-TESTBEDS.md`; all existing device/change-control requirements 
 
 Installer note: native registration and the documented MCP_CALL invocation share the installed component launcher. Check `readiness.json` before first use; failed discovery is not device state. Existing write approvals still apply.
 
+## Limited reads
+
+If collection limits are active, stay within the selected inventory and authorization. Never invent a scope, grant or higher budget. A parser fallback is cleaned evidence from the same read. Check `parsed`, `partial`, `error` and `budget` before relying on it. Use `structuredContent` when it contains the object or decode the text once. Never reissue a command to change formats. A timeout can leave a connection quarantined. When `pyats_disconnect_all` is available, call it at the end of the dedicated request and report any `unconfirmed` leases. Private change workflows require a separate authorized uncached runtime. See `docs/PYATS-HTTP-MIGRATION.md`.
+
 ## Managed dynamic tools
 
-The managed server has 35 tools: 34 pinned upstream tools and
+The managed server has 35 tools by default: 34 pinned upstream tools and
 `netclaw_testbed_compose`. New upstream names are `pyats_testbed_sources`,
 `pyats_testbed_source_inventories`, `pyats_testbed_build`, `pyats_testbed_validate`,
 `pyats_testbed_activate`, `pyats_testbed_list`, `pyats_testbed_get`, and
@@ -85,6 +89,12 @@ PYATS_TESTBED_PATH=$PYATS_TESTBED_PATH python3 $MCP_CALL "${PYATS_PYTHON:-python
 - No pipes (`|`), redirects (`>`), or shell characters
 - Cannot include: copy, delete, erase, reload, write, configure keywords
 - Do NOT use for `show running-config` or `show logging` — use the dedicated tools
+
+For a targeted IOS XE IPv4 lookup on the managed static, host-key-pinned testbed, request
+`output_mode: "route_evidence"` with `retries: 1` and e.g. `show ip route vrf BLUE 192.0.2.10`.
+Check `status`, `parsed`, `evidence.quality` and each path's `sources`. Use only explicit complete or
+recovered fields from this invocation. Report missing or conflicting data without retrying the command,
+expanding the collection or claiming successful forwarding. See `docs/REACHABILITY.md`.
 
 **Commands with Genie parsers (structured JSON output) on IOS-XE:**
 

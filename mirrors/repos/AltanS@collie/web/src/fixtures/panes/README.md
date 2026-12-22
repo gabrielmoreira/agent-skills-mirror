@@ -405,6 +405,37 @@ rails, and pi's error rows stand between it and the live box. Nothing personal w
 | `pi--v150-zentui-model-selector--w120.txt`, `-model-selector--w80.txt` | pi's `/model` selector, drawn in the editor's place with no rail | modal unreadable, never free |
 | `pi--v150-zentui-native-footer-idle--w120.txt`, `-native-footer-draft--w120.txt` | The rail box over pi's native footer | free, and draft `hello from the probe`; a plain read gives the same |
 
+## pi 1.10.0 under pi-open-tui's framed editor (issue 957, captured 2026-12-21, tmux)
+
+**Live**, from a lab run: pi 1.10.0 (`@earendil-works/pi-coding-agent`) with `pi-open-tui` 0.4.10
+(`OldSuns/pi-open-tui`) loaded in an isolated private tmux server (`tmux -L`) with a scratch `HOME`,
+a scratch `PI_CODING_AGENT_DIR`, a scratch git folder `~/proj`, and a placeholder OpenRouter key
+(zero model turns). Read with `capture-pane -e -p`: LF line ends, no trailing newline. `pi-open-tui`
+wraps pi's editor in a full rounded box (`╭─...─╮`, `│ <content> │`, `╰─...─╯`). With
+`inlineFooter: true`, the top and bottom borders carry the footer segments and zero rows (or only
+extension status rows) sit below `╰...╯`. With `inlineFooter: false`, the borders are bare (except
+for `[Copy]` when `copyButtons: true` and a draft is non-empty, or scroll/working marks) and
+`pi-open-tui`'s two-row footer sits below `╰...╯`. Nothing personal was on screen.
+
+| Fixture | State | Reads as |
+| --- | --- | --- |
+| `pi--v1100-opentui-inline-idle--w120.txt`, `-idle--w80.txt` | Empty `inlineFooter: true` box, welcome header above, zero rows below | free (idle, modal none, empty); plain read gives the same |
+| `pi--v1100-opentui-inline-ascii-idle--w120.txt` | Same with `icons.mode: "ascii"` | free |
+| `pi--v1100-opentui-inline-extstatus-idle--w120.txt` | Empty `inlineFooter: true` box with one extension status row (` LSP Inactive \| 12 mem`) below | free |
+| `pi--v1100-opentui-inline-draft--w120.txt`, `-draft--w80.txt` | `hello from the probe` typed (`[Copy]` in bottom border) | draft `hello from the probe` |
+| `pi--v1100-opentui-inline-multiline-draft--w120.txt` | Two lines typed with Ctrl+J | draft `hello from the probe second line of the draft` |
+| `pi--v1100-opentui-inline-wrapped-draft--w120.txt` | Long single line soft-wrapped inside the frame | draft, the two rows joined |
+| `pi--v1100-opentui-inline-rail-draft--w120.txt` | `a │` typed inside the framed box | draft `a │` (the box's right rail stripped, the typed `│` kept) |
+| `pi--v1100-opentui-inline-slash-model--w120.txt` | `/model` typed, pi's command list below `╰...╯` | draft `/model`, modal none, list pointed at `/model` |
+| `pi--v1100-opentui-inline-model-selector--w120.txt` | pi's `/model` selector replacing the editor | modal unreadable, never free |
+| `pi--v1100-opentui-inline-settings--w120.txt` | pi's `/settings` dialog replacing the editor | modal unreadable, never free |
+| `pi--v1100-opentui-settings-overlay--w120.txt` | `/open-tui` settings overlay drawn above the still-visible framed editor | modal unreadable, composer unknown (`overlayRows`), never free |
+| `pi--v1100-opentui-footer-idle--w120.txt`, `-idle--w80.txt` | Empty `inlineFooter: false` bare rounded box over open-tui's two-row footer | free |
+| `pi--v1100-opentui-footer-draft--w120.txt` | `hello from the probe` typed with `copyButtons: false` (bare bottom border) | draft `hello from the probe` |
+| `pi--v1100-opentui-footer-copy-draft--w120.txt` | `hello from the probe` typed with `copyButtons: true` (`[Copy]` in bottom border) | draft `hello from the probe` |
+| `pi--v1100-opentui-footer-multiline-draft--w120.txt` | Two lines typed with Ctrl+J over the two-row footer | draft `hello from the probe second line of the draft` |
+| `pi--v1100-opentui-footer-slash-model--w120.txt` | `/model` typed, pi's command list and two-row footer below `╰...╯` | draft `/model`, modal none, list pointed at `/model` |
+
 ## pi's permission gate on pi 0.87.1 (captured 2026-10-17, Herdr 0.9.4)
 
 Stock pi 0.87.1 with the example pi ships, `examples/extensions/permission-gate.ts` (`pi -e <path>`), in
@@ -4575,3 +4606,42 @@ When `CLAUDE_CONFIG_DIR` is set (as with Collie Accounts), Claude Code 2.1.350 d
 |---|---|---|
 | `claude--v2-1-350-config-dir-idle--w120.txt` | `idle` | Empty box over the two-row `⚠` `CLAUDE_CONFIG_DIR` warning and `⏸ manual mode on · ? for shortcuts`: reads idle, free |
 | `claude--v2-1-350-config-dir-slash-model--w120.txt` | `draft` | Box holding `/model` over the two-row `⚠` warning and the eight-row slash list pointed at `❯ /model`: reads own command list via `commandList.header`, `modal: "none"` |
+
+## omp 19.7.0 `/switch` compact model picker (issue 936, captured 2026-12-21, scratch tmux)
+
+Recorded from `@oh-my-pi/pi-coding-agent@19.7.0` in an isolated scratch tmux server
+(`tmux -L collie-omp1970-lab -f /dev/null`, 160×40, 120×40 and 80×40) with a scratch `HOME`, dummy
+provider keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, zero model turns) and
+`setupVersion: 3`, `startup.checkUpdate: false`, under both `symbolPreset: unicode` and
+`symbolPreset: nerd`. Each screen is `tmux capture-pane -p -e`. No user, host, path outside the
+scratch `.cache/collie-lab/omp-1970-lab/project` folder, or real key appears in any file.
+
+omp 19.7.0 draws `/switch` with `<display name>  <provider>` rows (`browser.setPickerNames(true)`),
+appends ` · thinking <Level>` or ` · no thinking` to the status row for the pointed model, and adds
+`⇥ provider · ←/→ thinking` to the session footer (125 cells total), so 120-column panes clip only the
+trailing ` · Alt+P task model` toggle to `Alt+P …` while 80-column panes clip `⎋ close` off the screen.
+Pinned by `web/src/lib/harness/omp/switch-v19.test.ts`, `switch.test.ts`, `modal.test.ts`, `omp.test.ts`
+and `walk-pairs.ts`.
+
+| Fixture | State | What it shows |
+| --- | --- | --- |
+| `omp--v19-7-0-switch--w160.txt` | `dialog` | Unicode 160×40, full footer, pointer on current `Claude Opus 4.6  Anthropic ●`, `· thinking High`, recents rule and 5 models: lifts |
+| `omp--v19-7-0-switch-moved--w160.txt` | `dialog` | Same picker after one `Down` skipping the rule onto `Claude Haiku 5.5  Anthropic`: walk pair |
+| `omp--v19-7-0-switch--w120.txt` | `dialog` | Unicode 120×40, footer ends `⎋ close · Alt+P …` (`⎋ close` intact): lifts |
+| `omp--v19-7-0-switch-moved--w120.txt` | `dialog` | Same 120×40 picker after one `Down`: walk pair |
+| `omp--v19-7-0-switch-search-short--w160.txt` | `dialog` | Search `opus-4-6`, 3 models, no scrollbar, blank padding rows, `Clear search`, current `Claude Opus 4.6  Anthropic ●` vs offered `Claude Opus 4.6  OpenRouter`: lifts |
+| `omp--v19-7-0-switch-search-short-moved--w160.txt` | `dialog` | Same short search after one `Down` onto `Claude Opus 4.6  OpenRouter`: walk pair |
+| `omp--v19-7-0-switch-thinking-off--w160.txt` | `dialog` | Search `gpt-`, pointer on `GPT-4o (2024-08-06)  OpenAI`, status row `· no thinking`: lifts |
+| `omp--v19-7-0-switch-thinking-on--w160.txt` | `dialog` | Same picker after one `Down` onto `GPT-6.3 Astra  OpenAI`, status row flips to `· thinking High`: walk pair proving `coreSignature` and `question` blank the thinking suffix |
+| `omp--v19-7-0-switch-overcontext--w160.txt` | `dialog` | Search `gpt-4`, pointer on `GPT-4  OpenAI ⦸ context>8.2k`, warning `⦸ context 12k exceeds 8.2k limit · compacts before the next turn`: lifts, over-context row excluded and counted |
+| `omp--v19-7-0-switch-overcontext-moved--w160.txt` | `dialog` | Same picker after one `Down` onto `GPT-4.1  OpenAI`: walk pair |
+| `omp--v19-7-0-nerd-switch--w160.txt` | `dialog` | Nerd preset 160×40, full footer with U+F0311 Enter, U+F0312 Tab, U+F12B7 Esc: lifts |
+| `omp--v19-7-0-nerd-switch-moved--w160.txt` | `dialog` | Same nerd 160×40 picker after one `Down`: walk pair |
+| `omp--v19-7-0-nerd-switch--w120.txt` | `dialog` | Nerd preset 120×40, footer ends `󱊷 close · Alt+P …`: lifts |
+| `omp--v19-7-0-nerd-switch-moved--w120.txt` | `dialog` | Same nerd 120×40 picker after one `Down`: walk pair |
+| `omp--v19-7-0-nerd-switch-search--w160.txt` | `dialog` | Nerd preset search `sonnet`, duplicate display names (`Claude Sonnet 4.5  Anthropic`) and `(batch)` suffix, `Clear search`: lifts |
+| `omp--v19-7-0-nerd-switch-overcontext--w160.txt` | `dialog` | Nerd preset search `gpt-4`, captures the nerd over-context glyph U+F05E (` context>8.2k` and warning): lifts |
+| `omp--v19-7-0-switch-clipped--w80.txt` | `dialog` | Unicode 80×40, footer clips at `type to s…` with `⎋ close` gone: declined by both `switch.ts` and `modal.ts` |
+| `omp--v19-7-0-switch-quick-roles--w160.txt` | `dialog` | `@` quick-roles state (`Quick role switch …`): declined by `switch.ts`, Escape card via `modal.ts` |
+| `omp--v19-7-0-switch-task--w160.txt` | `dialog` | `Alt+P` task-model state (`Switch Task Model`): declined by `switch.ts`, Escape card via `modal.ts` |
+| `omp--v19-7-0-switch-nomatch--w160.txt` | `dialog` | Search `zzzznomatch` (`No matching models`): declined by `switch.ts`, Escape card via `modal.ts` |

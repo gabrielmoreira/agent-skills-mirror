@@ -758,6 +758,18 @@ The rule does NOT catch:
 
 Rule: [`no-doclog-bypass.mjs`](rules/no-doclog-bypass.mjs). Fixture: [`no-doclog-bypass.fixture.tsx`](__fixtures__/no-doclog-bypass.fixture.tsx). Test: [`no-doclog-bypass.uncached.test.mjs`](tests/no-doclog-bypass.uncached.test.mjs).
 
+### `no-atomic-temp-prefix`
+
+A check like `entry.startsWith('SKILL.md.tmp.')` also matches a user's `SKILL.md.tmp.backup` and the backup's own temporary file. Before cleanup, use `isAtomicTempOf(entry, target)` from `@inkeep/openknowledge-core/server` with the target basename. It matches that basename followed by [`.tmp.` and a lowercase UUID](../../packages/core/src/util/atomic-temp-name.ts) at the end of the filename. See the [canonical STOP rule](../../AGENTS.md#stop-rules).
+
+The rule reports `startsWith` calls whose first argument ends at a target-specific `.tmp.` marker. It follows string literals, templates, concatenation, named imports of `ATOMIC_TEMP_INFIX` and local `const` aliases in their lexical scope. It leaves bare `.tmp.` prefixes, complete temporary names and the exact suffix-position check alone.
+
+**Limits.** It does not follow mutable bindings, arbitrary function results or cross-file data flow. It cannot establish ownership, age or whether a write is active. Cleanup policy and resource ID validation are separate concerns.
+
+**Scope** ([`scope.mjs`](scope.mjs)). Included: `packages/*/src/**/*.ts`, `packages/*/src/**/*.tsx`, `packages/*/src/**/*.mts`, `packages/*/src/**/*.cts`, `packages/*/src/**/*.js`, `packages/*/src/**/*.jsx`, `packages/*/src/**/*.mjs`, `packages/*/src/**/*.cjs` and `lint-plugins/ok-rules/__fixtures__/no-atomic-temp-prefix.fixture.tsx`. Excludes [test-only sources](../../test-support/test-only-source-file.mjs), `tests`, `__tests__`, `test-support` and `__fixtures__` directories in packages, stories, declarations and the generated app route tree.
+
+[Rule](rules/no-atomic-temp-prefix.ts) · [Fixture](__fixtures__/no-atomic-temp-prefix.fixture.tsx) · [Test](tests/no-atomic-temp-prefix.uncached.test.ts)
+
 ### `no-unchecked-executable-bit-write`
 
 A stored file's or a document's executable bit makes a file runnable on every machine its bound folders sync to, so only the sync client of a bound folder may set or clear it: the request must carry a current folder sync identity (the `daemon-folder-sync` class of the server's folder sync admission) on a bearer token, with no session cookie, whose OAuth client is one of the deployment's Desktop OAuth clients. No cloud surface can: not the app, an agent, exec, an API token or the CLI, whose OAuth client is outside that set. The sync client sends a document's bit on a `document_mode` folder sync operation and a stored file's as `executable` on its `asset_create` or `asset_update` operation. The writers that take a requested bit require a `BoundFolderIdentity`, a branded type authorized through [`boundFolderEvidence`](../../packages/server/src/folder-sync/admission.ts), so passing `true` to the document registry's `setExecutable`, a folder sync publication (`FolderSyncUploadPublication.executable`) or the catalog's document_mode step (`ExecCatalogRequest.executableDocs`) does not compile. The rule reports three things a type cannot:

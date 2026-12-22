@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="1024" height="1024" preserveAspectRatio="none"><defs>
+<radialGradient id="chalk" cx=".51" cy=".37" r=".63">
+ <stop stop-color="#fffdf9"/><stop offset=".74" stop-color="#fffdfb"/><stop offset=".91" stop-color="#f4eff6"/><stop offset="1" stop-color="#dfd7e6"/>
+</radialGradient>
+<linearGradient id="vest"><stop stop-color="#9c4936"/><stop offset=".23" stop-color="#c8704b"/><stop offset=".77" stop-color="#d08252"/><stop offset="1" stop-color="#92442e"/></linearGradient>
+<linearGradient id="shirt"><stop stop-color="#669f9b"/><stop offset=".21" stop-color="#89c4ba"/><stop offset="1" stop-color="#529699"/></linearGradient>
+<linearGradient id="curls" x1="0" x2=".65" y1="0" y2="1"><stop stop-color="#945832"/><stop offset=".48" stop-color="#704433"/><stop offset="1" stop-color="#4d332d"/></linearGradient>
+<linearGradient id="ribbon"><stop stop-color="#ffec99"/><stop offset="1" stop-color="#e5a549"/></linearGradient>
+
+<linearGradient id="bay" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f0964b"/><stop offset=".47" stop-color="#bd6138"/><stop offset="1" stop-color="#8a382a"/></linearGradient>
+<linearGradient id="nose" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffe3b6"/><stop offset="1" stop-color="#f2ae7d"/></linearGradient>
+<linearGradient id="leather"><stop stop-color="#80302a"/><stop offset=".5" stop-color="#cb4b28"/><stop offset="1" stop-color="#79241d"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#0e525d"/><stop offset=".5" stop-color="#19969a"/><stop offset="1" stop-color="#123440"/></linearGradient></defs><g stroke="#30202a" fill="#30202a" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"><path d="M69 169 Q81 83 175 97 Q262 112 443 427 Q152 316 69 169Z" stroke="#30202a" fill="#f67a21" stroke-width="10"/><path d="M98 132Q12 118 26 56Q76 66 116 106Q91 9 147 15L155 105Q209 48 244 69Q210 127 127 140Z" stroke="#30202a" fill="#6cb742" stroke-width="9"/><path d="M120 237L167 196M215 277L255 249M309 344L323 321" stroke="#ae3819" fill="none" stroke-width="9"/></g></svg>

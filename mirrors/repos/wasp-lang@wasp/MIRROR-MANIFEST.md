@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `wasp-lang/wasp` — 26 default patterns, 0 followed patterns, 30 file(s) materialized.
+Mirror of `wasp-lang/wasp` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `wasp-lang/wasp` — 26 default patterns, 0 followed patterns, 30 file
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 30 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,29 +66,32 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`examples/ask-the-documents/CLAUDE.md`](examples/ask-the-documents/CLAUDE.md) |
 | 6 | ✓ | [`examples/kitchen-sink/AGENTS.md`](examples/kitchen-sink/AGENTS.md) |
 | 7 | ✓ | [`examples/kitchen-sink/CLAUDE.md`](examples/kitchen-sink/CLAUDE.md) |
-| 8 | ✓ | [`examples/tutorials/TodoApp/AGENTS.md`](examples/tutorials/TodoApp/AGENTS.md) |
-| 9 | ✓ | [`examples/tutorials/TodoApp/CLAUDE.md`](examples/tutorials/TodoApp/CLAUDE.md) |
-| 10 | ✓ | [`examples/tutorials/TodoAppTs/AGENTS.md`](examples/tutorials/TodoAppTs/AGENTS.md) |
-| 11 | ✓ | [`examples/tutorials/TodoAppTs/CLAUDE.md`](examples/tutorials/TodoAppTs/CLAUDE.md) |
-| 12 | ✓ | [`examples/waspello/AGENTS.md`](examples/waspello/AGENTS.md) |
-| 13 | ✓ | [`examples/waspello/CLAUDE.md`](examples/waspello/CLAUDE.md) |
-| 14 | ✓ | [`examples/waspleau/AGENTS.md`](examples/waspleau/AGENTS.md) |
-| 15 | ✓ | [`examples/waspleau/CLAUDE.md`](examples/waspleau/CLAUDE.md) |
-| 16 | ✓ | [`examples/websockets-realtime-voting/AGENTS.md`](examples/websockets-realtime-voting/AGENTS.md) |
-| 17 | ✓ | [`examples/websockets-realtime-voting/CLAUDE.md`](examples/websockets-realtime-voting/CLAUDE.md) |
-| 18 | ✓ | [`waspc/data/Cli/starters/skeleton/AGENTS.md`](waspc/data/Cli/starters/skeleton/AGENTS.md) |
-| 19 | ✓ | [`waspc/data/Cli/starters/skeleton/CLAUDE.md`](waspc/data/Cli/starters/skeleton/CLAUDE.md) |
-| 20 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/kitchen-sink-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/kitchen-sink-golden/wasp-app/AGENTS.md) |
-| 21 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-build-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-build-golden/wasp-app/AGENTS.md) |
-| 22 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-compile-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-compile-golden/wasp-app/AGENTS.md) |
-| 23 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-migrate-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-migrate-golden/wasp-app/AGENTS.md) |
-| 24 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-new-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-new-golden/wasp-app/AGENTS.md) |
-| 25 | ✓ | [`web/.claude/skills/crossposting/SKILL.md`](web/.claude/skills/crossposting/SKILL.md) |
-| 26 | ✓ | [`web/.claude/skills/geo-fundamentals/SKILL.md`](web/.claude/skills/geo-fundamentals/SKILL.md) |
-| 27 | ✓ | [`web/.claude/skills/notion-to-blog/SKILL.md`](web/.claude/skills/notion-to-blog/SKILL.md) |
-| 28 | ✓ | [`web/.claude/skills/social-content/SKILL.md`](web/.claude/skills/social-content/SKILL.md) |
-| 29 | ✓ | [`web/blog/CLAUDE.md`](web/blog/CLAUDE.md) |
-| 30 | ✓ | [`web/markdown-snapshots/llms.txt`](web/markdown-snapshots/llms.txt) |
+| 8 | ✓ | [`examples/linkly-mcp/AGENTS.md`](examples/linkly-mcp/AGENTS.md) |
+| 9 | ✓ | [`examples/linkly-mcp/CLAUDE.md`](examples/linkly-mcp/CLAUDE.md) |
+| 10 | ✓ | [`examples/tutorials/TodoApp/AGENTS.md`](examples/tutorials/TodoApp/AGENTS.md) |
+| 11 | ✓ | [`examples/tutorials/TodoApp/CLAUDE.md`](examples/tutorials/TodoApp/CLAUDE.md) |
+| 12 | ✓ | [`examples/tutorials/TodoAppTs/AGENTS.md`](examples/tutorials/TodoAppTs/AGENTS.md) |
+| 13 | ✓ | [`examples/tutorials/TodoAppTs/CLAUDE.md`](examples/tutorials/TodoAppTs/CLAUDE.md) |
+| 14 | ✓ | [`examples/waspello/AGENTS.md`](examples/waspello/AGENTS.md) |
+| 15 | ✓ | [`examples/waspello/CLAUDE.md`](examples/waspello/CLAUDE.md) |
+| 16 | ✓ | [`examples/waspleau/AGENTS.md`](examples/waspleau/AGENTS.md) |
+| 17 | ✓ | [`examples/waspleau/CLAUDE.md`](examples/waspleau/CLAUDE.md) |
+| 18 | ✓ | [`examples/websockets-realtime-voting/AGENTS.md`](examples/websockets-realtime-voting/AGENTS.md) |
+| 19 | ✓ | [`examples/websockets-realtime-voting/CLAUDE.md`](examples/websockets-realtime-voting/CLAUDE.md) |
+| 20 | ✓ | [`waspc/data/Cli/starters/skeleton/AGENTS.md`](waspc/data/Cli/starters/skeleton/AGENTS.md) |
+| 21 | ✓ | [`waspc/data/Cli/starters/skeleton/CLAUDE.md`](waspc/data/Cli/starters/skeleton/CLAUDE.md) |
+| 22 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/kitchen-sink-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/kitchen-sink-golden/wasp-app/AGENTS.md) |
+| 23 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-build-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-build-golden/wasp-app/AGENTS.md) |
+| 24 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-compile-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-compile-golden/wasp-app/AGENTS.md) |
+| 25 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-mcp-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-mcp-golden/wasp-app/AGENTS.md) |
+| 26 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-migrate-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-migrate-golden/wasp-app/AGENTS.md) |
+| 27 | ✓ | [`waspc/e2e-tests/test-outputs/snapshots/wasp-new-golden/wasp-app/AGENTS.md`](waspc/e2e-tests/test-outputs/snapshots/wasp-new-golden/wasp-app/AGENTS.md) |
+| 28 | ✓ | [`web/.claude/skills/crossposting/SKILL.md`](web/.claude/skills/crossposting/SKILL.md) |
+| 29 | ✓ | [`web/.claude/skills/geo-fundamentals/SKILL.md`](web/.claude/skills/geo-fundamentals/SKILL.md) |
+| 30 | ✓ | [`web/.claude/skills/notion-to-blog/SKILL.md`](web/.claude/skills/notion-to-blog/SKILL.md) |
+| 31 | ✓ | [`web/.claude/skills/social-content/SKILL.md`](web/.claude/skills/social-content/SKILL.md) |
+| 32 | ✓ | [`web/blog/CLAUDE.md`](web/blog/CLAUDE.md) |
+| 33 | ✓ | [`web/markdown-snapshots/llms.txt`](web/markdown-snapshots/llms.txt) |
 
 ---
 

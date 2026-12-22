@@ -44,7 +44,15 @@ test('All 20 mode and aspect entries describe drawing, code and repair without a
     assert.ok(fs.existsSync(check.artwork_source_guide));
     assert.equal(check.visual_acceptance,'not_reviewed');
     assert.equal(check.delivery_ready,false);
-    if([3,7,9,10].includes(i)){
+    if(style==='B6'){
+      assert.equal(check.checks.engine,'b6-studio-62');
+      assert.equal(check.record_art,undefined);
+      assert.equal(check.verify_art,undefined);
+      const legacy=styleCheck({style,ratio,engine:'legacy'});
+      assert.ok(legacy.record_art.includes('record-art') && legacy.verify_art.includes('verify-art'));
+      assert.equal(legacy.visual_acceptance,'not_reviewed');
+      assert.equal(legacy.delivery_ready,false);
+    }else if([3,7,9,10].includes(i)){
       assert.equal(check.record_art,undefined);
       assert.throws(()=>artBrief({style,asset:'character',prompt:'test'}),/native workflow/);
     }else assert.ok(check.record_art.includes('record-art') && check.verify_art.includes('verify-art'));

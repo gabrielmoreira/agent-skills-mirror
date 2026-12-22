@@ -97,5 +97,6 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # 放
 2. 改令牌前先看 `tokens.css`、`api/tokens.md` 和 README。同步修正示例中失效的数值和相关描述，重新导入时也一样。保留其他正文和自动生成的说明块，运行 `check` 和 `generate` 后核对两份派生文件中的新值。若 `check` 提示某份文件为手写版本，保留原件并告知用户。
 3. `tokens.json` 中避免使用 `var()`、`calc()`、`color-mix()` 或命名色（如 `red`、`transparent`），否则会被解析器丢弃；务必运行 `check` 检查是否有令牌被丢弃。
 4. 从代码库或设计工具导入前，先阅读 `artifact-types/design-system/reference/from-code.md` 或 `from-design-tool.md`。
+5. **生成媒体。** 说明开头写着现在能生成什么。生成的图片只用作品牌插画或摄影风格的样张，调用时带 `upload: {group: "<分组>"}`，让它进那个素材分组；品牌的 Logo、图标和真实产品都是它自己的文件：从不生成一张来代替。转写把对方给的录音变成可读的素材。
 
 完整格式、封面与组件打包规范见 [artifact-types/design-system/SKILL.md](../../artifact-types/design-system/SKILL.md) 及 `artifact-types/design-system/reference/`。

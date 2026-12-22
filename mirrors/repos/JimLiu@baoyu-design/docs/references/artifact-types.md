@@ -24,7 +24,7 @@ Shared folder conventions across all types:
 
 | File / Dir | Tracked in git? | Purpose |
 | --- | --- | --- |
-| `artifact-type.json` | Yes | Machine-readable manifest read by the daemon and hosts: `slug`, `name`, `title`, `description`, `intents`, `when`, `detect`, `titleFrom`, `entry`, `openArtifacts` (`style`, `store`, `comments`, `exports`, `uses`, `openEarly`). |
+| `artifact-type.json` | Yes | Machine-readable manifest read by the daemon and hosts: `slug`, `name`, `title`, `description`, `intents`, `when`, `detect`, `titleFrom`, `entry`, `openArtifacts` (`style`, `store`, `comments`, `exports`, `uses`, `openEarly`), `media` (the kinds of generated media the type uses most, such as `["image"]`: only their order in the instructions' section on what can be generated, and Settings → Models' list of types per kind; every local type can use every kind; type and template checks warn `media_invalid` on a non-list, an unknown kind or a duplicate). |
 | `SKILL.md` | Yes | Authoritative instructions returned to agents when creating/editing an artifact of this type. Only what every artifact of the type needs: see "What goes in `SKILL.md`" below. |
 | `reference/` | Yes | Progressive-loading format/craft/workflow docs referenced by `SKILL.md`, one file per kind of work. |
 | `scripts/` | No (gitignored) | Built output copied from `dist/server/` by `npm run build` (`cli.mjs`, `support.js`, `editors/`, `sheets.wasm`, etc.) so the type folder can run standalone. |
@@ -41,7 +41,9 @@ artifact, whatever the artifact uses. Keep it to what every artifact of the type
   trust; what a first build needs (the essential format, the craft guidance, the steps); a short host-side paragraph
   each for comments, sharing and history; and a closing **The references** table (`| Read | Before |`) with one row
   per reference file. An agent cannot follow a pointer it does not know applies, so a rule that must hold *before*
-  the reference is read stays here, in a sentence.
+  the reference is read stays here, in a sentence. When the type uses generated media, a short section on what it
+  uses each kind for: the daemon already puts what can be generated now before the body (for a local type, after
+  the host's note), so `SKILL.md` never lists sources or capabilities.
 - **In `reference/`**: the type's own command line (`reference/cli.md`: the standalone path, plus history, archive,
   local sharing and git); work on an artifact that already exists when it is long (revising, requests sent from the
   page, the view context); and each capability only some artifacts use (a rare element, an import, a special
@@ -119,8 +121,8 @@ not read, and `openPage` refuses a template (`type_not_runnable`), since its art
 - **A page from an untrusted page template** gets `ArtifactRecord.restricted` (`templateRestriction`: the template's
   `openArtifacts.network` and capability names) and the template's `openArtifacts.capabilities` as its own. frame-host
   asks the Type API (`TypeApiArtifact.restricted`) at each mount and runs it with `installedTypeCsp`, the restricted
-  sandbox and `FrameEnv.capabilityLimit`; `artifacts.unrestrict` (CLI `open-artifacts unrestrict`, person only, refused
-  with `X-Open-Artifacts-Agent` or another origin) clears it and reopens the page.
+  sandbox and `FrameEnv.capabilityLimit`. `artifacts.unrestrict` (CLI `open-artifacts unrestrict`) clears it and reopens
+  the page. The owner or an agent with full access can do this. A request from another web origin is refused.
 - **Authoring** (`packages/daemon/src/template-authoring.ts`): `newTemplate` (`types new --base`), `templateFromArtifact`
   (`types from --as-template`; a doc's starter is its Markdown export, `docMarkdown` in the daemon) and
   `templateFromSkill` (`types from-skill`; the route takes the folder only with the daemon's token).
@@ -130,8 +132,8 @@ not read, and `openPage` refuses a template (`type_not_runnable`), since its art
   a temporary copy of the starter (`template_starter_check`; `template_starter_unchecked` when it cannot run). The
   page rules (`index.html`, the declaration, `entry`) are skipped. `checkTypePackage` (`packages/server-sdk`) refuses the
   same file rules on install; `readTypePackage`'s preview carries `template: {base, starter}`.
-- quickstart's `typeSummary` adds `base`, `template: true`, `inputs` and `start_prompts`; a tie ranks built-in, then
-  user/project/extra, then installed (`scopeRank`). Unit tests: `packages/daemon/test/templates.test.ts`,
+- quickstart's `typeSummary` adds `base`, `template: true`, `inputs` and `start_prompts`; an intent that names several takes the built-in
+  one, then user/project/extra, then installed (`exactMatch` in `packages/protocol/src/quickstart.ts`). Unit tests: `packages/daemon/test/templates.test.ts`,
   `packages/server-sdk/test/frame-page-restricted.test.ts`; e2e: `e2e/templates.test.mjs`.
 
 ## Cross-type composition (`uses`)

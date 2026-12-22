@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/cat-agent-skills` — 26 default patterns, 0 followed patterns, 329 file(s) materialized.
+Mirror of `microsoft/cat-agent-skills` — 26 default patterns, 0 followed patterns, 330 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/cat-agent-skills` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 329 |
+| Files         | 330 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -379,15 +379,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 318 | ✓ | [`submissions/what-to-use-when/SKILL.md`](submissions/what-to-use-when/SKILL.md) |
 | 319 | ✓ | [`submissions/whiteboard-to-infographic/SKILL.md`](submissions/whiteboard-to-infographic/SKILL.md) |
 | 320 | ✓ | [`submissions/wikipedia-human-style-writing/SKILL.md`](submissions/wikipedia-human-style-writing/SKILL.md) |
-| 321 | ✓ | [`submissions/work-brief/SKILL.md`](submissions/work-brief/SKILL.md) |
-| 322 | ✓ | [`submissions/work-iq-signalboard/SKILL.md`](submissions/work-iq-signalboard/SKILL.md) |
-| 323 | ✓ | [`submissions/work-iq-sphere/SKILL.md`](submissions/work-iq-sphere/SKILL.md) |
-| 324 | ✓ | [`submissions/work-order-assist/knowledge-retrieve/SKILL.md`](submissions/work-order-assist/knowledge-retrieve/SKILL.md) |
-| 325 | ✓ | [`submissions/work-order-assist/parts-readiness/SKILL.md`](submissions/work-order-assist/parts-readiness/SKILL.md) |
-| 326 | ✓ | [`submissions/work-order-assist/similar-work-rank/SKILL.md`](submissions/work-order-assist/similar-work-rank/SKILL.md) |
-| 327 | ✓ | [`submissions/work-order-assist/wo-intake/SKILL.md`](submissions/work-order-assist/wo-intake/SKILL.md) |
-| 328 | ✓ | [`submissions/work-order-assist/work-order-writeup/SKILL.md`](submissions/work-order-assist/work-order-writeup/SKILL.md) |
-| 329 | ✓ | [`submissions/workshop-pack-builder/SKILL.md`](submissions/workshop-pack-builder/SKILL.md) |
+| 321 | ✓ | [`submissions/wild-fonts-showcase/SKILL.md`](submissions/wild-fonts-showcase/SKILL.md) |
+| 322 | ✓ | [`submissions/work-brief/SKILL.md`](submissions/work-brief/SKILL.md) |
+| 323 | ✓ | [`submissions/work-iq-signalboard/SKILL.md`](submissions/work-iq-signalboard/SKILL.md) |
+| 324 | ✓ | [`submissions/work-iq-sphere/SKILL.md`](submissions/work-iq-sphere/SKILL.md) |
+| 325 | ✓ | [`submissions/work-order-assist/knowledge-retrieve/SKILL.md`](submissions/work-order-assist/knowledge-retrieve/SKILL.md) |
+| 326 | ✓ | [`submissions/work-order-assist/parts-readiness/SKILL.md`](submissions/work-order-assist/parts-readiness/SKILL.md) |
+| 327 | ✓ | [`submissions/work-order-assist/similar-work-rank/SKILL.md`](submissions/work-order-assist/similar-work-rank/SKILL.md) |
+| 328 | ✓ | [`submissions/work-order-assist/wo-intake/SKILL.md`](submissions/work-order-assist/wo-intake/SKILL.md) |
+| 329 | ✓ | [`submissions/work-order-assist/work-order-writeup/SKILL.md`](submissions/work-order-assist/work-order-writeup/SKILL.md) |
+| 330 | ✓ | [`submissions/workshop-pack-builder/SKILL.md`](submissions/workshop-pack-builder/SKILL.md) |
 
 ---
 

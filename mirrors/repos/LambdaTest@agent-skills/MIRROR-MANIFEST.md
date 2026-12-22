@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 92 file(s) materialized.
+Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 94 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 92 |
+| Files         | 94 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -130,27 +130,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 69 | ✓ | [`protractor-skill/SKILL.md`](protractor-skill/SKILL.md) |
 | 70 | ✓ | [`puppeteer-skill/SKILL.md`](puppeteer-skill/SKILL.md) |
 | 71 | ✓ | [`pytest-skill/SKILL.md`](pytest-skill/SKILL.md) |
-| 72 | ✓ | [`reqnroll-skill/SKILL.md`](reqnroll-skill/SKILL.md) |
-| 73 | ✓ | [`robot-framework-skill/SKILL.md`](robot-framework-skill/SKILL.md) |
-| 74 | ✓ | [`rook-skill/SKILL.md`](rook-skill/SKILL.md) |
-| 75 | ✓ | [`rspec-skill/SKILL.md`](rspec-skill/SKILL.md) |
-| 76 | ✓ | [`saucelabs-migration-skill/SKILL.md`](saucelabs-migration-skill/SKILL.md) |
-| 77 | ✓ | [`selenide-skill/SKILL.md`](selenide-skill/SKILL.md) |
-| 78 | ✓ | [`selenium-patterns-skill/SKILL.md`](selenium-patterns-skill/SKILL.md) |
-| 79 | ✓ | [`selenium-skill/SKILL.md`](selenium-skill/SKILL.md) |
-| 80 | ✓ | [`selfhosted-grid-migration-skill/SKILL.md`](selfhosted-grid-migration-skill/SKILL.md) |
-| 81 | ✓ | [`serenity-bdd-skill/SKILL.md`](serenity-bdd-skill/SKILL.md) |
-| 82 | ✓ | [`smartui-skill/SKILL.md`](smartui-skill/SKILL.md) |
-| 83 | ✓ | [`specflow-skill/SKILL.md`](specflow-skill/SKILL.md) |
-| 84 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
-| 85 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
-| 86 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
-| 87 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
-| 88 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
-| 89 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
-| 90 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
-| 91 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
-| 92 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
+| 72 | ✓ | [`real-device-skill/SKILL.md`](real-device-skill/SKILL.md) |
+| 73 | ✓ | [`reqnroll-skill/SKILL.md`](reqnroll-skill/SKILL.md) |
+| 74 | ✓ | [`robot-framework-skill/SKILL.md`](robot-framework-skill/SKILL.md) |
+| 75 | ✓ | [`rook-skill/SKILL.md`](rook-skill/SKILL.md) |
+| 76 | ✓ | [`rspec-skill/SKILL.md`](rspec-skill/SKILL.md) |
+| 77 | ✓ | [`saucelabs-migration-skill/SKILL.md`](saucelabs-migration-skill/SKILL.md) |
+| 78 | ✓ | [`selenide-skill/SKILL.md`](selenide-skill/SKILL.md) |
+| 79 | ✓ | [`selenium-patterns-skill/SKILL.md`](selenium-patterns-skill/SKILL.md) |
+| 80 | ✓ | [`selenium-skill/SKILL.md`](selenium-skill/SKILL.md) |
+| 81 | ✓ | [`selfhosted-grid-migration-skill/SKILL.md`](selfhosted-grid-migration-skill/SKILL.md) |
+| 82 | ✓ | [`serenity-bdd-skill/SKILL.md`](serenity-bdd-skill/SKILL.md) |
+| 83 | ✓ | [`smartui-skill/SKILL.md`](smartui-skill/SKILL.md) |
+| 84 | ✓ | [`specflow-skill/SKILL.md`](specflow-skill/SKILL.md) |
+| 85 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
+| 86 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
+| 87 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
+| 88 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
+| 89 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
+| 90 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
+| 91 | ✓ | [`web-automation-skill/SKILL.md`](web-automation-skill/SKILL.md) |
+| 92 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
+| 93 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
+| 94 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
 
 ---
 

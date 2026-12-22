@@ -40,7 +40,7 @@ B1–B4 从 `init` 或 `simulate` 新建，保留 `captionProfile: "sample-v2"`�
 | B3 | Poppins ExtraBold，横 28、竖 64，白色大写，随电视光效合成后补清晰字芯 | 亮部不糊、不重影，镜头切换不改位置 |
 | B4 | Nunito，横 38、竖 60，深描边，短上移。片头独立 | 正文不继承海报字，竖屏中心约为高度的 84.5% |
 | B5 | 以原生模板和 `drawOfficialB5Captions` 为准。工具自动注册 Instrument Sans，左对齐，按语音逐词出现，红底强调 | 右侧文字不压主持人，未来词不抢先，最多三行。竖屏无同画幅原片时须单独审看 |
-| B6 | `b6_caption.CaptionRenderer`，沿用 V44 布局及后续认可的 `font_variant="archivo-black"`（历史原片为 Arial Black），使用 Archivo Black、白字深描边、固定基线、硬切 | 横屏需按本故事的动作区填写独立布局依据。不可照搬竖屏坐标 |
+| B6 | [Studio 62](b6-studio.md) 用 Archivo Black、白字深描边、单行硬切，按词时和意群安排。旧工程继续使用 b6_caption.CaptionRenderer | 横屏独立检查脸、手、脚和道具，勿照搬竖屏坐标 |
 | B7 | `b7_pixel_primitives.draw_caption` 在原生像素网格写字，整数倍最近邻放大 | 像素边缘、投影、下方留白 |
 | B8 | `b8_scene.paint_caption` 的 `midas-v2` 使用 Georgia Regular、暖白、深描边和底部渐暗。1280×720 字号 34，基线 662。720×1280 字号 36，基线约 86% | 分镜阶段按文字和样式冻结每句透明字图并校验指纹。修改文字或样式后重建。复用字图无需分发系统字体 |
 | B9 | 在画板完成后调用 `b9_sketch_kit.paint_b9_caption(image, text)`，使用 V29/V30 单线手写字库，大小写保留，灰色无底框 | 字幕不参与落笔、框选、复制和拖动。按编码后的线条浓度复查 |

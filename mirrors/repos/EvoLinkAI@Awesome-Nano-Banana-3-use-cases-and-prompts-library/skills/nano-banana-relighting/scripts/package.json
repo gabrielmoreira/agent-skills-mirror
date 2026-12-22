@@ -1,0 +1,11 @@
+{
+  "name": "nano-banana-relighting-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser QA and demo-video capture for the single-file relighting viewer.",
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}

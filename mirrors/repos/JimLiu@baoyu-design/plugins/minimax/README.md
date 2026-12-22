@@ -85,6 +85,15 @@ the rules MiniMax Code loads a plugin by (`miniMaxPluginProblems` in `packages/d
 limits, plain ASCII paths, the manifest's fields, the MCP file, the hooks and the skill), for `dist/plugins/minimax/`
 and for the copy the skill carries in `vendor/agent-plugins/minimax/`, which `agents install` copies.
 
+## Pictures
+
+MiniMax Code makes pictures with an image tool of its own, included with the app (its profile's
+[`agentMedia`](../../docs/spec/profile.md#agentmedia)). So an artifact's instructions tell its agent to use that first,
+at no extra cost to you, and store the file with `upload` (`provenance: {kind: "image", app: true}`); an image source
+set up in Settings → Models makes what the app's tool cannot (reference pictures, a transparent background), or every
+picture when you choose **Always this source** there
+([Media](../../docs/settings.md#media-sound-pictures-and-video)).
+
 ## The runtime
 
 The MCP server and the hooks run the launcher, which:
@@ -175,9 +184,9 @@ model unless MiniMax Code's MCP client declares sampling; such a page offers the
   `OPEN_ARTIFACTS_HOME` and the other `OPEN_ARTIFACTS_*` variables set for MiniMax Code reach the MCP server but not
   the hooks. With `OPEN_ARTIFACTS_HOME` set, the hooks and the MCP server would use two different homes: keep the
   default home with MiniMax Code, and put settings in `settings.json` or `preset.json` there.
-- **Commands that are yours.** No variable is known that marks MiniMax's agent's commands (the profile has no
-  `sessionEnv` or `markers`), so the commands that are yours alone (`open-artifacts agents …`, `config set`,
-  `remote …`, `runtime update`) are not refused when its agent runs them.
+- **Agent permissions.** MiniMax does not expose a known session marker (`sessionEnv` or `markers`). The CLI cannot
+  identify MiniMax agent commands and therefore cannot enforce [agent permissions](../../docs/settings.md#agent-permissions)
+  on them. Use MiniMax's own command approvals for sensitive operations.
 - **Concurrent sessions** may need a handover for comments ([above](#send-to-agent)).
 - **The first session** on a computer without a runtime: the hooks do nothing until the MCP server has downloaded one,
   so until the next hook registers the session its tool calls are tied to no session and no folder, and an artifact

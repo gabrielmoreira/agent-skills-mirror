@@ -27,11 +27,11 @@ Go from zero to a running local model wired into your coding agent in two steps.
 brew install ashhart/tensorfold/tensorfold
 ```
 
-**macOS & Linux (`curl` verified v1.4.7 release archive + `PATH` setup):**
+**macOS & Linux (`curl` verified v1.4.8 release archive + `PATH` setup):**
 
 ```sh
 sh -c 'set -e
-V=1.4.7
+V=1.4.8
 OS=$(uname -s | tr A-Z a-z); ARCH=$(uname -m); case "$OS:$ARCH" in darwin:arm64) P=macos-arm64;; linux:aarch64|linux:arm64) P=linux-aarch64;; linux:x86_64) P=linux-x86_64;; *) echo "Unsupported platform" >&2; exit 1;; esac; U="https://github.com/ashhart/TensorFold/releases/download/v$V/tensorfold-$V-$P.tar.gz"; curl -fLO "$U" && curl -fLO "$U.sha256" && (sha256sum -c "tensorfold-$V-$P.tar.gz.sha256" || shasum -a 256 -c "tensorfold-$V-$P.tar.gz.sha256") && tar -xzf "tensorfold-$V-$P.tar.gz" && mkdir -p "$HOME/.local/bin" && ln -sf "$PWD/tensorfold-$V-$P/bin/tensorfold-native" "$HOME/.local/bin/tensorfold"'
 export PATH="$HOME/.local/bin:$PATH"
 ```
@@ -93,7 +93,7 @@ for curl requests, persistent serving details, and build-from-source options.
 - [Windows](docs/WINDOWS.md), [TensorFold Web](docs/web.md) and [the Mac app](app/README.md).
 - [API](docs/api.md), [Cortheon mode](docs/cortheon.md) and [known issues](docs/known-issues.md).
 - [Claude Code](docs/claude-code.md): point it at a local server, name its model, and keep its prompt prefix cacheable.
-- [Evaluating TensorFold](docs/evaluating.md) and [community benchmarks](docs/community-benchmarks.md).
+- [Evaluating TensorFold](docs/evaluating.md), [reproducible benchmarks (`tensorfold bench`)](docs/benchmarks/README.md), and [community benchmarks](docs/community-benchmarks.md).
 - [Usable memory profiles](docs/memory-profiling.md): how to record applied budgets, context, cache state and process peaks.
 - [Contributing](CONTRIBUTING.md): ATC and agents, builds, tests and the exactness and performance gates.
 - [Changes](CHANGELOG.md), [1.0.0 release notes](docs/release-notes-1.0.0.md) and [the Zig engine preview](docs/zig-preview.md).

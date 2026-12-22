@@ -240,6 +240,16 @@ A selection can span `row`, `column` through `toRow`, `toColumn` inclusive. Coun
 for the header row. Keep edits within those cells. When `part` is true the selection covers only some text at `at`.
 Use the words the person quoted or ask which span they meant. A clicked point can carry its own label and value.
 
+## Generated transcripts
+
+Of what the status at the top of these instructions lists, a dashboard uses **transcript** only, when a recording
+they give you is where the data comes from (calls to tally, interviews to code): transcribe it first (with your app's
+own tool where the status puts it first, else `Artifact {action: "call", url, name: "media", args: {kind: "transcript",
+audio: "<absolute path>"}}`, 25 MB at most), then attach the rows you draw from it as a file (An attached file, above)
+and say where they came from. No generated pictures or voice: the figures carry it. Each spends the person's quota or
+account: once per recording. Never promise a kind the status doesn't list; asked for one, say it is set up in Settings →
+Models.
+
 ## Sharing, exports, history
 
 Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for them, `Artifact

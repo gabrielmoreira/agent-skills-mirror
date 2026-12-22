@@ -1,6 +1,6 @@
 ---
 name: recht-zitat
-version: 0.0.2
+version: 0.0.3
 description: Prüft, ob die Nachweise eines juristischen Textes überprüfbar angegeben sind — Gericht, Datum, Aktenzeichen, Randnummer, Norm, Kennzeichnung des Zitats; deutsches Recht, EuGH, EGMR und Unionsrecht. Prüft die Angabe, nie ob der Nachweis existiert oder trägt.
 ---
 

@@ -70,7 +70,7 @@ const store = createPageStore({ api, host, t });
 | `cardActions` | none | The host's own items in each card's More menu, after Share: `{ id, label, icon?, run(artifact) }` (a desktop app's Show in Finder and Move To…). |
 | `pinToSidebar` | `false` | With `PageApi.folders`: a folder's pin is a place in the host's sidebar, so its menu says **Pin to sidebar** / **Unpin from sidebar** instead of **Pin** / **Unpin**. |
 | `settingsSections` | `DEFAULT_SETTINGS_SECTIONS` | The settings view's sections, in order: a shared one by id (`sharing`, `models`, `access`, `usage`, `types`, `about`), or a host's own, `{ id, label, icon?, description?, render() }`, drawn with the `Settings*` blocks. |
-| `gallery` | `false` | With `PageEnv.settings` reaching this computer's daemon (its marketplaces): the **Templates** tab between Artifacts and Settings (see [Templates](#templates)), and the new tiles' templates row and **Browse templates…**, and the home page's row of official templates (**Start from an official template**). The daemon's page, Desktop and DSH turn it on; a site's home page does not. |
+| `gallery` | `false` | With `PageEnv.settings` reaching this computer's daemon (its marketplaces): the **Templates** tab between Artifacts and Settings (see [Templates](#templates)), and and the home page's **Templates** shelf under the new tiles (installed templates, then the official ones not installed); the new tiles are then the built-in types only, ending with **Browse templates…** only while the shelf has nothing. The daemon's page, Desktop and DSH turn it on; a site's home page does not. |
 
 The store's `focusSearch()` (in `PageActions`) asks the page to show its search box and put the keyboard in it; each
 call counts up `searchFocus` in `PageState`, so the page focuses it again even when the box is already showing.
@@ -252,6 +252,11 @@ yet; its Install only and Install and use act at that click, and Install and use
 clash opens its details. `templatesChanged()` counts the installs these dialogs make, so the cards read how they stand
 again.
 
+The start form, install dialog and template details share **Ask your agent** (`components/PromptBox.tsx`).
+The editable prompt names the template by its address and asks for the person's preferred language. A language
+chosen here is kept in this browser for future copies. **Auto** clears the choice. The prompt and the start
+form are independent, so copying sends no field values or files. See [Use it](../../docs/templates.md#use-it).
+
 The start form (`components/StartDialog.tsx`: `useStartForm` and `StartFields`, which the install-and-start dialog
 draws too) opens on its first start prompt; a start prompt that names one of a template's bases (`base` in its
 `templates`) picks that base when it is chosen (`selectStartPrompt` in `start-form.ts`), and the form opens on the
@@ -260,11 +265,15 @@ first prompt's base.
 On a narrow page ([below](#a-narrow-page)) the details take the whole page, and their buttons go to its footer
 (`.oa-pfoot`): Use this template across it, then Install, Update or Uninstall, a failure's words above them.
 
-With the gallery, the home page shows **Start from an official template** under the new tiles
-(`gallery/HomeTemplates.tsx`): it reads `marketplaces`, then the official one's `marketplaces.entries` (no
-`refresh`; the daemon reads it from GitHub the first time), and draws one row of its cards (`officialCards`,
-`rowColumns`) with **Browse all templates →**; it is left out when the official marketplace is not there, its read
-failed or it lists nothing, and while it shows the new tiles have no Browse templates… tile.
+With the gallery, the new tiles are the built-in types and the home page shows a **Templates** shelf under them
+(`gallery/HomeTemplates.tsx`): the installed templates, by their last use (`PageArtifact.template`), then the official
+marketplace's templates not installed, read from `marketplaces` and the official one's `marketplaces.entries` (no
+`refresh`; the daemon reads it from GitHub the first time). `templateShelf` in `gallery/logic.ts` makes the list (an
+installed template that is an official entry is one card); `cardAt` lets a `local:<id>` key open its details. The
+shelf is one row that scrolls sideways, `rowColumns` cards wide, with ‹ › paging a row at a time, a count in its
+heading, **Browse all templates →**, and an end card to Templates. With no template at all it is left out, and the new
+tiles end with **Browse templates…**. Under it, the library's search, filter and layout buttons sit on the **Your
+artifacts** heading (with a count) instead of the page's heading; on a folder's page they stay in the page's heading.
 
 Everything a publisher wrote is drawn as text, cut to a length, never as HTML. Pictures come only through the daemon:
 `SettingsApi.imageUrl(route)`, when the host gives it, makes a `marketplaces.image?…` route an `<img>` address (the
@@ -349,7 +358,7 @@ page reads.
 The page watches its own width (a `ResizeObserver` on its root), so a host needs no flag: below 600 pixels it lays
 itself out for a side panel, and back again when it is wider. The bar (`.oa-nbar`) has the title and the host's
 `headingTools`, search (with `searchButton`), and settings (with `PageEnv.settings`); under it New as chips with
-More… (the New menu), the official templates as rows (with `gallery`), and Recent. All artifacts ›, Templates and
+More… (the New menu), Templates as rows, the first four of the shelf (with `gallery`), and Recent. All artifacts ›, Templates and
 Settings open under a bar with back. `Dialog`'s `panel` makes a dialog fill `.oa-page` (it is drawn in place, so it
 covers the page's box, a host's slot included); the template dialogs and the start form set it on a narrow page and
 draw a bar with back and the name (`.oa-pbar`) and a footer (`.oa-pfoot`). The rules are `NARROW_CSS`, part of `PAGE_CSS`. Which

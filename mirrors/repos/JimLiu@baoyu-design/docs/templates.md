@@ -77,7 +77,27 @@ When you have an example you like (a file, a link, an artifact), give it to your
 
 - Ask any agent in your own words: the template says when it fits, and agents pick it.
 - Type `/open-artifacts <id> <what to make>`.
-- On the home page, click its tile among the **New** tiles or in **Templates** (under **This computer**). Its start form
+- To skip the form, open **Use** or the template's details and find **Ask your agent**. Press **Copy** and paste the
+  prompt into your chat. You can add your request at the end of the prompt before or after copying.
+
+  **Output language** defaults to **Auto**. The prompt asks the agent to use your preferred language for the whole
+  artifact and its reply. If it doesn't know your preference, it goes by your own words in the conversation or
+  request. If it's still unsure, it asks. For example, if you usually chat in Chinese, you can paste just a link to
+  an English podcast and get a Chinese digest, even with the app in English.
+
+  To get Simplified Chinese even in a new chat, choose **简体中文** in the box. The prompt names the language and this
+  browser remembers your choice for future template prompts. The interface and the start form keep their own settings.
+  For a one-time change or a language outside the list, name the language in your request.
+
+  The prompt includes the template's address, so the agent uses exactly that template and asks for any missing
+  inputs. A template from a marketplace is named by its entry (`<id>@<marketplace>`), which
+  finds it whatever id it was installed under. The same prompt works on another computer: where the template is not
+  installed, the agent says so and gives a link that opens it on that computer's home page, where its owner installs it
+  with one click. You can also explicitly ask an agent with [full access](settings.md#agent-permissions) to install it.
+  An official template not installed here has **Install and copy** in the prompt box of its Use
+  dialog.
+- On the home page, press **Use** on its card in **Templates**, under the **New** tiles (or find it in the Templates tab,
+  under **This computer**). Its start form
   asks what it needs; **Start** makes the artifact, and what you filled in becomes the first request to the agent that
   builds it ([Start from a template](library.md#start-from-a-template)).
 
@@ -114,7 +134,8 @@ reads it again. The repository must be public; for a private one, share the `.zi
 ### In a marketplace
 
 A marketplace is a repository that lists several templates. People add it once and install its templates from the
-home page's **Templates**. See [Make a marketplace](custom-types.md#make-a-marketplace).
+home page's **Templates**. See [Make a marketplace](custom-types.md#make-a-marketplace). A template you add later shows
+up for them once they press **Refresh** there; only the official marketplace is also read again by itself.
 
 ### On your site
 

@@ -52,7 +52,7 @@ Mirror of `badlogic/pi-mono` — 26 default patterns, 5 followed patterns, 30 fi
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `apps/p2/docs/plugin-practices.md`
-- `apps/p4/docs/README.md`
+- `apps/roam/docs/README.md`
 - `.pi/skills/p2-ui.md`
 - `.pi/skills/interactive-testing.md`
 - `.pi/skills/release.md`
@@ -65,9 +65,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`apps/p2/plugins/agent-plugins/skills/writing-p2-plugins/SKILL.md`](apps/p2/plugins/agent-plugins/skills/writing-p2-plugins/SKILL.md) |
-| 3 | ✓ | [`apps/p4/docs/developing.md`](apps/p4/docs/developing.md) |
-| 4 | ✓ | [`apps/p4/docs/plugins.md`](apps/p4/docs/plugins.md) |
-| 5 | ✓ | [`apps/p4/docs/process.md`](apps/p4/docs/process.md) |
+| 3 | ✓ | [`apps/roam/docs/developing.md`](apps/roam/docs/developing.md) |
+| 4 | ✓ | [`apps/roam/docs/plugins.md`](apps/roam/docs/plugins.md) |
+| 5 | ✓ | [`apps/roam/docs/process.md`](apps/roam/docs/process.md) |
 | 6 | ✓ | [`packages/coding-agent/docs/packages.md`](packages/coding-agent/docs/packages.md) |
 | 7 | ✓ | [`packages/coding-agent/docs/settings.md`](packages/coding-agent/docs/settings.md) |
 | 8 | ✓ | [`packages/coding-agent/docs/skills.md`](packages/coding-agent/docs/skills.md) |
@@ -92,7 +92,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 27 | → | [`.pi/skills/p2-ui.md`](.pi/skills/p2-ui.md) |
 | 28 | → | [`.pi/skills/release.md`](.pi/skills/release.md) |
 | 29 | → | [`apps/p2/docs/plugin-practices.md`](apps/p2/docs/plugin-practices.md) |
-| 30 | → | [`apps/p4/docs/README.md`](apps/p4/docs/README.md) |
+| 30 | → | [`apps/roam/docs/README.md`](apps/roam/docs/README.md) |
 
 ---
 

@@ -87,7 +87,7 @@ Simple wrapper script that:
 
 #### `nvm cache clear|dir`
 - Cache management for downloaded binaries and source code
-- Clears or shows cache directory path
+- Clears or shows cache directory path (`$NVM_CACHE_DIR`, or `$NVM_DIR/.cache` by default)
 
 #### `nvm debug`
 - Diagnostic information for troubleshooting
@@ -248,6 +248,7 @@ npm run markdown-link-check  # Validates markdown links (requires markdown-link-
 - Define and use a `die()` function for test failures
 - Register cleanup with `trap cleanup 0`, so it also runs when `die` exits; don't call `exit` in it, so the test keeps its exit status
 - Mock external dependencies; don't depend on the host's node, network, or `~/.nvm`
+- A test that can use the cache (including through `nvm install` or `nvm uninstall`) sets and exports `NVM_CACHE_DIR` to its own temporary directory, and removes it on exit
 - Shared platform-command mocks (`uname`, `pkg_info`, and similar) live in `test/mocks/`; a mock only one test uses can be a function or an executable stub in that test's temporary directory
 - Captured remote data in `test/fast/Unit tests/mocks/` is only updated by `update_test_mocks.sh`; add new captures to that script
 
@@ -415,7 +416,7 @@ shellcheck -s ksh nvm.sh     # Ksh compatibility
 - Use `nvm debug` command for environment information
 - Enable verbose output with `set -x` during development
 - Test with `NVM_DEBUG=1` environment variable
-- Check `$NVM_DIR/.cache` for cached data issues
+- Check the directory printed by `nvm cache dir` for cached data issues
 
 ## Common Gotchas
 

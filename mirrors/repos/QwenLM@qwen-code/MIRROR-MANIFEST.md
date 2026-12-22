@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 188 file(s) materialized.
+Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 187 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 188 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 11 |
-| Files         | 188 |
+| Files         | 187 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -242,21 +242,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 171 | ✓ | [`packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md`](packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md) |
 | 172 | ✓ | [`packages/vscode-ide-companion/README.md`](packages/vscode-ide-companion/README.md) |
 | 173 | ✓ | [`packages/web-shell/README.md`](packages/web-shell/README.md) |
-| 174 | ✓ | [`packages/zed-extension/README.md`](packages/zed-extension/README.md) |
-| 175 | ✓ | [`scripts/ci/ephemeral-runner/README.md`](scripts/ci/ephemeral-runner/README.md) |
-| 176 | ✓ | [`scripts/sandbox-runtime/README.md`](scripts/sandbox-runtime/README.md) |
-| 177 | ✓ | [`scripts/tui-parity/README.md`](scripts/tui-parity/README.md) |
-| 178 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 179 | → | [`docs/design/README.md`](docs/design/README.md) |
-| 180 | → | [`docs/developers/development/integration-tests.md`](docs/developers/development/integration-tests.md) |
-| 181 | → | [`docs/evaluation.md`](docs/evaluation.md) |
-| 182 | → | [`docs/users/qwen-serve-mobile.md`](docs/users/qwen-serve-mobile.md) |
-| 183 | → | [`docs/users/qwen-serve.md`](docs/users/qwen-serve.md) |
-| 184 | → | [`docs/users/support/tos-privacy.md`](docs/users/support/tos-privacy.md) |
-| 185 | → | [`packages/sdk-java/qwencode/README.md`](packages/sdk-java/qwencode/README.md) |
-| 186 | → | [`packages/sdk-python/README.md`](packages/sdk-python/README.md) |
-| 187 | → | [`packages/sdk-typescript/README.md`](packages/sdk-typescript/README.md) |
-| 188 | → | [`README.md`](README.md) |
+| 174 | ✓ | [`scripts/ci/ephemeral-runner/README.md`](scripts/ci/ephemeral-runner/README.md) |
+| 175 | ✓ | [`scripts/sandbox-runtime/README.md`](scripts/sandbox-runtime/README.md) |
+| 176 | ✓ | [`scripts/tui-parity/README.md`](scripts/tui-parity/README.md) |
+| 177 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 178 | → | [`docs/design/README.md`](docs/design/README.md) |
+| 179 | → | [`docs/developers/development/integration-tests.md`](docs/developers/development/integration-tests.md) |
+| 180 | → | [`docs/evaluation.md`](docs/evaluation.md) |
+| 181 | → | [`docs/users/qwen-serve-mobile.md`](docs/users/qwen-serve-mobile.md) |
+| 182 | → | [`docs/users/qwen-serve.md`](docs/users/qwen-serve.md) |
+| 183 | → | [`docs/users/support/tos-privacy.md`](docs/users/support/tos-privacy.md) |
+| 184 | → | [`packages/sdk-java/qwencode/README.md`](packages/sdk-java/qwencode/README.md) |
+| 185 | → | [`packages/sdk-python/README.md`](packages/sdk-python/README.md) |
+| 186 | → | [`packages/sdk-typescript/README.md`](packages/sdk-typescript/README.md) |
+| 187 | → | [`README.md`](README.md) |
 
 ---
 

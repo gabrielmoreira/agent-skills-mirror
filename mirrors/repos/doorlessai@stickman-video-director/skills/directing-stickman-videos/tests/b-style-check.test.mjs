@@ -14,7 +14,7 @@ test('installed anchors for all ten styles, each orientation, scoped evidence on
  for(let i=1;i<=10;++i) for(const ratio of ['16:9','9:16']) {
   const r=styleCheck({style:'B'+i,ratio});
   assert.ok(r.references.length>=2);
-  assert.equal(r.references.some(ref=>ref.scope==='native'),!(i===5 && ratio==='9:16'));
+  assert.equal(r.references.some(ref=>ref.scope==='native'),!((i===5 && ratio==='9:16')||(i===6 && ratio==='16:9')));
   assert.equal(r.delivery_ready,false);
   if (i===1) {
     assert.match(r.checks.narration.delivery,/Ryan V4/);

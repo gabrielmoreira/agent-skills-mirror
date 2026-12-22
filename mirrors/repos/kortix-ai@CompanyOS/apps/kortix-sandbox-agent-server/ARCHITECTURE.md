@@ -18,10 +18,10 @@ this page says.
 A layer is a set of folders, not a folder. The shared layer is `src/lib/` plus
 `src/types/`; `eslint.config.mjs` names that set `{sharedLayer}`.
 
-Why the harness is a layer of its own: it composes the services. It imports 9
+Why the harness is a layer of its own: it composes the services. It imports 10
 of them (`config-provider`, `runtime-assets`,
 `sandbox-env`, `event-bus`, `llm-proxy`, `egress-shim`, `resources`, `skills`,
-`tools`), and no service imports it. It sits above the services for the same
+`tools`, `workspace-view`), and no service imports it. It sits above the services for the same
 reason the services sit above the shared layer. It is also where two services
 meet: the boot provides the workspace first and hands its path to the config
 provider, so neither service imports the other.
@@ -47,6 +47,7 @@ provider, so neither service imports the other.
 | `src/services/static-web/` | services | The static file server on port 3211. |
 | `src/services/tools/` | services | The hosted tools: the Kortix tools (`kortix/`: `web_search`, `image_search`, `scrape_webpage`, `memory`, `show`) and the project's kortix.yaml `tools`, one module each, run the same way by every harness. The My Kortix platform tools (`platform/`: `kortix_agents`, `kortix_sessions`, `kortix_schedules`, `kortix_connectors`, `kortix_people`, `kortix_access`, `kortix_usage`, `kortix_change_requests`) are typed fronts for the in-sandbox `kortix` CLI. They share `platform/platform.ts`, are not ejectable, and load only when the compiled config names them in `kortix_tools`. Every Kortix tool loads unless the compiled set lists `kortix_tools` (then only those), and each agent's `tools` grant hides tools. |
 | `src/services/event-bus/` | services | The daemon event sequencer. |
+| `src/services/workspace-view/` | services | The workspace view: `/opt/kortix/workspace`, one read-only overlay laid out like the workspace repository, of the running config release and the session's Files folders (`/Project`, with `memory/` and `apps/` under their repository names, and each folder shared at write bound in read-write). `plan.ts` decides the layers and binds from the release, the API's folder list (`/drives/.kortix-mounts.json`) and `/proc/self/mountinfo`; `mount.ts` mounts it through `sudo -n`; `index.ts` follows both inputs every 2 s, mounts the view again when pi admits a prompt (the overlay keeps old lookups of `/Project`: a file made after a lookup, or made executable later), and writes the note pi appends to the system prompt. The runtime never loads config from it. |
 | `src/services/resources/` | services | Box resource telemetry (memory, cgroup, load, disk, RSS). |
 | `src/lib/config/` | shared | Host env parsing (`loadHostConfig`), manifest reads, the runtime state directory, the managed-skills directory. |
 | `src/lib/log/` | shared | The daemon logger and log tailing. |

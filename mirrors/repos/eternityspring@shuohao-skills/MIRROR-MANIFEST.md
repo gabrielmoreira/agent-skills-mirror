@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `eternityspring/shuohao-skills` — 26 default patterns, 0 followed patterns, 91 file(s) materialized.
+Mirror of `eternityspring/shuohao-skills` — 26 default patterns, 0 followed patterns, 92 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `eternityspring/shuohao-skills` — 26 default patterns, 0 followed pa
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 91 |
+| Files         | 92 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -138,18 +138,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 77 | ✓ | [`skills/novel-storyboard/README.md`](skills/novel-storyboard/README.md) |
 | 78 | ✓ | [`skills/novel-storyboard/references/frame.md`](skills/novel-storyboard/references/frame.md) |
 | 79 | ✓ | [`skills/novel-storyboard/references/h3-prompt.md`](skills/novel-storyboard/references/h3-prompt.md) |
-| 80 | ✓ | [`skills/novel-storyboard/references/report-style.md`](skills/novel-storyboard/references/report-style.md) |
-| 81 | ✓ | [`skills/novel-storyboard/references/schema.md`](skills/novel-storyboard/references/schema.md) |
-| 82 | ✓ | [`skills/novel-storyboard/references/seedance-prompt.md`](skills/novel-storyboard/references/seedance-prompt.md) |
-| 83 | ✓ | [`skills/novel-storyboard/references/shot-writing.md`](skills/novel-storyboard/references/shot-writing.md) |
-| 84 | ✓ | [`skills/novel-storyboard/references/storyboard-pass.md`](skills/novel-storyboard/references/storyboard-pass.md) |
-| 85 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/hands-tell.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/hands-tell.md) |
-| 86 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/insert-beat.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/insert-beat.md) |
-| 87 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/ots-shot-reverse.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/ots-shot-reverse.md) |
-| 88 | ✓ | [`skills/novel-storyboard/references/test-fixtures/upstream/README.md`](skills/novel-storyboard/references/test-fixtures/upstream/README.md) |
-| 89 | ✓ | [`skills/novel-storyboard/scripts/novel-storyboard.mjs`](skills/novel-storyboard/scripts/novel-storyboard.mjs) |
-| 90 | ✓ | [`skills/novel-storyboard/scripts/selftest.mjs`](skills/novel-storyboard/scripts/selftest.mjs) |
-| 91 | ✓ | [`skills/novel-storyboard/SKILL.md`](skills/novel-storyboard/SKILL.md) |
+| 80 | ✓ | [`skills/novel-storyboard/references/h3-ref2va-prompt.md`](skills/novel-storyboard/references/h3-ref2va-prompt.md) |
+| 81 | ✓ | [`skills/novel-storyboard/references/report-style.md`](skills/novel-storyboard/references/report-style.md) |
+| 82 | ✓ | [`skills/novel-storyboard/references/schema.md`](skills/novel-storyboard/references/schema.md) |
+| 83 | ✓ | [`skills/novel-storyboard/references/seedance-prompt.md`](skills/novel-storyboard/references/seedance-prompt.md) |
+| 84 | ✓ | [`skills/novel-storyboard/references/shot-writing.md`](skills/novel-storyboard/references/shot-writing.md) |
+| 85 | ✓ | [`skills/novel-storyboard/references/storyboard-pass.md`](skills/novel-storyboard/references/storyboard-pass.md) |
+| 86 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/hands-tell.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/hands-tell.md) |
+| 87 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/insert-beat.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/insert-beat.md) |
+| 88 | ✓ | [`skills/novel-storyboard/references/test-fixtures/shot-recipes/ots-shot-reverse.md`](skills/novel-storyboard/references/test-fixtures/shot-recipes/ots-shot-reverse.md) |
+| 89 | ✓ | [`skills/novel-storyboard/references/test-fixtures/upstream/README.md`](skills/novel-storyboard/references/test-fixtures/upstream/README.md) |
+| 90 | ✓ | [`skills/novel-storyboard/scripts/novel-storyboard.mjs`](skills/novel-storyboard/scripts/novel-storyboard.mjs) |
+| 91 | ✓ | [`skills/novel-storyboard/scripts/selftest.mjs`](skills/novel-storyboard/scripts/selftest.mjs) |
+| 92 | ✓ | [`skills/novel-storyboard/SKILL.md`](skills/novel-storyboard/SKILL.md) |
 
 ---
 

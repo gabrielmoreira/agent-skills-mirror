@@ -1,5 +1,5 @@
 interface:
   display_name: "Setup Chef"
-  short_description: "Choose a model for each subagent role and save them to AGENTS.md or CLAUDE.md"
+  short_description: "Choose a model for each subagent role and save the mapping per app in ~/.fstack/models.toml"
 policy:
   allow_implicit_invocation: false

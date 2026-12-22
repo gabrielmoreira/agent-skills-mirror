@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tangency-labs/solidcraft` — 26 default patterns, 23 followed patterns, 271 file(s) materialized.
+Mirror of `tangency-labs/solidcraft` — 26 default patterns, 23 followed patterns, 273 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tangency-labs/solidcraft` — 26 default patterns, 23 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 23 |
-| Files         | 271 |
+| Files         | 273 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -326,32 +326,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 243 | ✓ | [`vendor/egui/tests/test_viewports/README.md`](vendor/egui/tests/test_viewports/README.md) |
 | 244 | ✓ | [`vendor/egui/web_demo/README.md`](vendor/egui/web_demo/README.md) |
 | 245 | ✓ | [`vendor/egui/xtask/README.md`](vendor/egui/xtask/README.md) |
-| 246 | ✓ | [`vendor/occt-capi/README.md`](vendor/occt-capi/README.md) |
-| 247 | ✓ | [`vendor/README.md`](vendor/README.md) |
-| 248 | ✓ | [`xtask/mesh-decisions/README.md`](xtask/mesh-decisions/README.md) |
-| 249 | → | [`ATTRIBUTION.md`](ATTRIBUTION.md) |
-| 250 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 251 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
-| 252 | → | [`docs/action-matrix.md`](docs/action-matrix.md) |
-| 253 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 254 | → | [`docs/book/src/dev/testing.md`](docs/book/src/dev/testing.md) |
-| 255 | → | [`docs/building.md`](docs/building.md) |
-| 256 | → | [`docs/compatibility.md`](docs/compatibility.md) |
-| 257 | → | [`docs/downloads.md`](docs/downloads.md) |
-| 258 | → | [`docs/features.md`](docs/features.md) |
-| 259 | → | [`docs/kernel-ladder.md`](docs/kernel-ladder.md) |
-| 260 | → | [`docs/layers.md`](docs/layers.md) |
-| 261 | → | [`docs/mcp.md`](docs/mcp.md) |
-| 262 | → | [`docs/mutation-testing.md`](docs/mutation-testing.md) |
-| 263 | → | [`docs/nix.md`](docs/nix.md) |
-| 264 | → | [`docs/oracle.md`](docs/oracle.md) |
-| 265 | → | [`docs/plugin-runtime.md`](docs/plugin-runtime.md) |
-| 266 | → | [`docs/releasing.md`](docs/releasing.md) |
-| 267 | → | [`docs/roadmap-detail.md`](docs/roadmap-detail.md) |
-| 268 | → | [`README.md`](README.md) |
-| 269 | → | [`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md) |
-| 270 | → | [`solidcore/docs/layers.md`](solidcore/docs/layers.md) |
-| 271 | → | [`tests/kernel-cases/README.md`](tests/kernel-cases/README.md) |
+| 246 | ✓ | [`vendor/gerber_parser/README.md`](vendor/gerber_parser/README.md) |
+| 247 | ✓ | [`vendor/gerber-types/README.md`](vendor/gerber-types/README.md) |
+| 248 | ✓ | [`vendor/occt-capi/README.md`](vendor/occt-capi/README.md) |
+| 249 | ✓ | [`vendor/README.md`](vendor/README.md) |
+| 250 | ✓ | [`xtask/mesh-decisions/README.md`](xtask/mesh-decisions/README.md) |
+| 251 | → | [`ATTRIBUTION.md`](ATTRIBUTION.md) |
+| 252 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 253 | → | [`DISCLAIMER.md`](DISCLAIMER.md) |
+| 254 | → | [`docs/action-matrix.md`](docs/action-matrix.md) |
+| 255 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 256 | → | [`docs/book/src/dev/testing.md`](docs/book/src/dev/testing.md) |
+| 257 | → | [`docs/building.md`](docs/building.md) |
+| 258 | → | [`docs/compatibility.md`](docs/compatibility.md) |
+| 259 | → | [`docs/downloads.md`](docs/downloads.md) |
+| 260 | → | [`docs/features.md`](docs/features.md) |
+| 261 | → | [`docs/kernel-ladder.md`](docs/kernel-ladder.md) |
+| 262 | → | [`docs/layers.md`](docs/layers.md) |
+| 263 | → | [`docs/mcp.md`](docs/mcp.md) |
+| 264 | → | [`docs/mutation-testing.md`](docs/mutation-testing.md) |
+| 265 | → | [`docs/nix.md`](docs/nix.md) |
+| 266 | → | [`docs/oracle.md`](docs/oracle.md) |
+| 267 | → | [`docs/plugin-runtime.md`](docs/plugin-runtime.md) |
+| 268 | → | [`docs/releasing.md`](docs/releasing.md) |
+| 269 | → | [`docs/roadmap-detail.md`](docs/roadmap-detail.md) |
+| 270 | → | [`README.md`](README.md) |
+| 271 | → | [`solidcore/docs/definitions-and-certificates.md`](solidcore/docs/definitions-and-certificates.md) |
+| 272 | → | [`solidcore/docs/layers.md`](solidcore/docs/layers.md) |
+| 273 | → | [`tests/kernel-cases/README.md`](tests/kernel-cases/README.md) |
 
 ---
 

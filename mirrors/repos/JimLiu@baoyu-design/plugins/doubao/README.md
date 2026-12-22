@@ -114,6 +114,15 @@ Plus `LICENSE` and `NOTICE`: eight files, a ZIP of about 80 KB. There are no hoo
 Doubao Work refuses hooks in a personal plugin, drops a CLI connector (`com.doubao/cli.json`), takes only remote HTTPS
 MCP servers, and limits a plugin to 16 MB, which the runtime does not fit in.
 
+## Pictures
+
+Doubao Work makes pictures with an image tool of its own, included with the app (its profile's
+[`agentMedia`](../../docs/spec/profile.md#agentmedia)). So an artifact's instructions tell its agent to use that first,
+at no extra cost to you, and store the file with `upload` (`provenance: {kind: "image", app: true}`); an image source
+set up in Settings → Models makes what the app's tool cannot (reference pictures, a transparent background), or every
+picture when you choose **Always this source** there
+([Media](../../docs/settings.md#media-sound-pictures-and-video)).
+
 ## How it runs
 
 The agent runs the launcher with the skill folder's full path, quoted, since Doubao Work keeps skills under
@@ -139,7 +148,7 @@ The launcher:
    its exit code on. Doubao Work's own credentials (variables whose names start with `DOUBAO_` and contain `TOKEN`,
    `KEY` or `SECRET`) are taken out of the runtime's environment; their values are never read.
 
-`open-artifacts runtime update` is refused inside an agent's session. The launcher downloads only the version the
+`open-artifacts runtime update` requires [full access](../../docs/settings.md#agent-permissions) in an agent session. The launcher downloads only the version the
 plugin was built with, which you chose when you installed the plugin; it never changes the pin. It downloads nothing
 when the computer turns runtime downloads off (`OPEN_ARTIFACTS_RUNTIME_UPDATE=off`, or `"runtimeUpdate": "off"` in the
 machine policy file), and when your pin keeps out the plugin's version and every newer one. The command then stops and
@@ -196,7 +205,7 @@ The plugin has no setting for it. Put the site in `~/.agents/open-artifacts/pres
 
 `packages/daemon/harnesses/doubao.json`: level L1, `entry: "cli"` (the agent reaches the daemon through the command
 line), `sessionEnv: "MCP_VM_CONVERSATION_ID"`, `markers: ["DOUBAO_OFFICE_AGENT_NAME"]` (set in every command Doubao's
-agent runs, so the commands that are yours alone, such as `runtime update`, are refused there), `wake: ["inbox"]` with
+agent runs, so the CLI checks the current permission level), `wake: ["inbox"]` with
 `wakesIdle: false`, `open: "browser"`, `caps.tools: "cli"` and `policy.artifacts: "workspace"`. Its `rules` tell the
 agent that nothing sent from a page can start a turn: whenever it gives a `view_url`, it tells you to come back to the
 task and say 「看评论」 after sending, then reads what was sent with `comments '{"action":"read",…}'`; it starts no

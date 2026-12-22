@@ -4,7 +4,7 @@ description: Implements Syncfusion® .NET MAUI ListView (SfListView). Use when d
 
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI ListView

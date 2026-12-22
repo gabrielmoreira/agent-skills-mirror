@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `rstackjs/agent-skills` — 26 default patterns, 0 followed patterns, 98 file(s) materialized.
+Mirror of `rstackjs/agent-skills` — 26 default patterns, 0 followed patterns, 99 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `rstackjs/agent-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 98 |
+| Files         | 99 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -155,8 +155,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 94 | ✓ | [`skills/rstest-debugging/references/performance-measurement.md`](skills/rstest-debugging/references/performance-measurement.md) |
 | 95 | ✓ | [`skills/rstest-debugging/references/runtime-output-memory.md`](skills/rstest-debugging/references/runtime-output-memory.md) |
 | 96 | ✓ | [`skills/rstest-debugging/references/trace-large-test-assets.md`](skills/rstest-debugging/references/trace-large-test-assets.md) |
-| 97 | ✓ | [`skills/rstest-debugging/SKILL.md`](skills/rstest-debugging/SKILL.md) |
-| 98 | ✓ | [`skills/storybook-rsbuild/SKILL.md`](skills/storybook-rsbuild/SKILL.md) |
+| 97 | ✓ | [`skills/rstest-debugging/scripts/summarize-memory.mjs`](skills/rstest-debugging/scripts/summarize-memory.mjs) |
+| 98 | ✓ | [`skills/rstest-debugging/SKILL.md`](skills/rstest-debugging/SKILL.md) |
+| 99 | ✓ | [`skills/storybook-rsbuild/SKILL.md`](skills/storybook-rsbuild/SKILL.md) |
 
 ---
 

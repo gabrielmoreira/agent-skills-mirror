@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="1024" height="1024" preserveAspectRatio="none"><defs>
+<radialGradient id="chalk" cx=".51" cy=".37" r=".63">
+ <stop stop-color="#fffdf9"/><stop offset=".74" stop-color="#fffdfb"/><stop offset=".91" stop-color="#f4eff6"/><stop offset="1" stop-color="#dfd7e6"/>
+</radialGradient>
+<linearGradient id="vest"><stop stop-color="#9c4936"/><stop offset=".23" stop-color="#c8704b"/><stop offset=".77" stop-color="#d08252"/><stop offset="1" stop-color="#92442e"/></linearGradient>
+<linearGradient id="shirt"><stop stop-color="#669f9b"/><stop offset=".21" stop-color="#89c4ba"/><stop offset="1" stop-color="#529699"/></linearGradient>
+<linearGradient id="curls" x1="0" x2=".65" y1="0" y2="1"><stop stop-color="#945832"/><stop offset=".48" stop-color="#704433"/><stop offset="1" stop-color="#4d332d"/></linearGradient>
+<linearGradient id="ribbon"><stop stop-color="#ffec99"/><stop offset="1" stop-color="#e5a549"/></linearGradient>
+
+<linearGradient id="bay" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#f0964b"/><stop offset=".47" stop-color="#bd6138"/><stop offset="1" stop-color="#8a382a"/></linearGradient>
+<linearGradient id="nose" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#ffe3b6"/><stop offset="1" stop-color="#f2ae7d"/></linearGradient>
+<linearGradient id="leather"><stop stop-color="#80302a"/><stop offset=".5" stop-color="#cb4b28"/><stop offset="1" stop-color="#79241d"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#0e525d"/><stop offset=".5" stop-color="#19969a"/><stop offset="1" stop-color="#123440"/></linearGradient></defs><g stroke="#30202a" fill="#30202a" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"><path d="M245 24Q57 252 97 376C127 493 385 520 407 344Q427 249 245 24Z" stroke="#30202a" fill="#8cdefb" stroke-width="26"/><path d="M166 346Q151 311 185 264" stroke="white" fill="none" stroke-width="33"/></g></svg>

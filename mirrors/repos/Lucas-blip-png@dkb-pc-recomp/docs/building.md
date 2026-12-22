@@ -140,6 +140,17 @@ files (`*_win.c`); `runtime/platform/linux.c` implements `platform.h`. Status: t
 plays at 60 fps on RADV (RX 7800 XT) and NVIDIA (RTX 3060); 1.4.3 builds, probes and plays on RADV (RX 6600, and the
 Vega 7 of a Ryzen 5 4600G at about 34 fps). Long play sessions and the Steam Deck itself are not verified yet.
 
+AArch64 Linux builds the same way (`setup.sh` fetches the linux-arm64 .NET SDK and uv when they are missing; Arch Linux
+ARM has no `dotnet-sdk` package). The CPU code is the macOS port's (`fp_arm.h`, the AArch64 paths of `simd.h`), and
+`linux.c` carries the AArch64 fiber switch, the fault handler reading the ESR record of the signal frame, and
+`plat_intr_return` loading the interrupted registers through `rt_sigreturn` (`kernel.c` `kern_ap_stub` is shared with
+macOS). Host pages larger than the guest's 4 KiB (16 KiB on Apple silicon) get the most permissive protection of their
+guest pages, as on macOS; the write watch reports and resets whole host pages, and sealed pages (`DKB_WB_LAZY`) are off
+there. Verified on an M4 Max (Arch Linux ARM, aurora kernel 7.3, Honeykrisp/Mesa, Vulkan 1.4): 3.2.0 built from a `.nup`
+and played for about 10 minutes, mostly at about 60 fps, with 7028 asynchronous preemptions and a clean exit. The
+AppImage built on that machine (`tools/make_release_linux.py`, docs/installer.md "Linux release") installed 3.2.0 from
+the same `.nup` with its own toolchain in about 6 minutes; that game passed `--selftest` and played.
+
 Requirements:
 
 - Linux 6.7 or later: the write watch uses userfaultfd write protection with `PAGEMAP_SCAN`. SteamOS 3.8 qualifies.

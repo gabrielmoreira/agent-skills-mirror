@@ -84,6 +84,14 @@ export function simulate(target,{style,ratio,script,request}) {
   if(!fs.existsSync(path.join(dir,'skill-runtime.cjs')))writeRuntime(dir);
   fs.writeFileSync(path.join(dir,'test-script.txt'),text,{flag:'wx'});
   fs.writeFileSync(path.join(dir,'simulation.json'),JSON.stringify(record,null,2)+'\n',{flag:'wx'});
+  if(style==='B6'){
+    const file=path.join(dir,'project.json'),p=read(file);
+    if(p.renderer==='b6-studio-62'){
+      Object.assign(p,{test_only:true,script:text,story:'test-script.txt'});
+      fs.writeFileSync(file,JSON.stringify(p,null,2)+'\n');
+      testState(dir,p);
+    }
+  }
   if(['B1','B2','B3','B4','B8'].includes(style)){
     const f=path.join(dir,'project.json'),p=read(f);
     Object.assign(p,{test_only:true,script:text});

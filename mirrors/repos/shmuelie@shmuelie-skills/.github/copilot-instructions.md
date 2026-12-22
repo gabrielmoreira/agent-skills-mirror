@@ -12,10 +12,7 @@ When asked to scan for new learnings or update skills, follow this process:
 
 ### Step 1: Query Copilot CLI session stores
 
-Use the `sql` tool with `database: "session_store"` to search for sessions since the last sweep:
-- `search_index` for technical patterns, conventions, and bug fixes
-- `checkpoints` for detailed technical knowledge
-- `sessions` and `turns` for conversation content
+Use the `session_store_sql` tool to search cross-session history since the last sweep (time-bound queries on `sessions`, `checkpoints`, `turns`, `session_files`, and `session_refs`; use `source: "local"` with SQLite syntax and `search_index` when targeting only this machine's local store). Treat underlying database schemas as runtime-owned rather than a fixed contract.
 
 Also check WSL session stores — copy `$HOME/.copilot/session-store.db` from each WSL distro to a temp file via `wsl`, then query with Python/sqlite3.
 
@@ -110,21 +107,30 @@ Following Keep a Changelog format:
 - Add a catalog-level entry to the **repository** `CHANGELOG.md` under
   `[Unreleased]` (not a new version section — that happens only at release time).
 
-### Step 9: Update README.md if needed
+### Step 9: Update README.md and DocFX site docs if needed
 
-Update if:
-- A new skill or plugin was added (update the Skills table, focused plugin table,
-  owning plugin README, and Project Structure)
-- Source repos changed
+Update when a new skill or focused plugin was added, removed, or moved:
+- Owning plugin `README.md` (`.github/plugin/<plugin>/README.md`)
+- Root `README.md` (focused plugins table)
+- DocFX documentation site (`docs/index.md` counts/table, `docs/plugins/index.md`, `docs/plugins/toc.yml`, and `docs/plugins/<plugin>.md`)
 
-### Step 10: Commit and push
+### Step 10: Validate, commit, and push
 
-With a descriptive message.
+Run repository validation before committing:
+
+```powershell
+pwsh -NoProfile -File ./scripts/Test-Marketplace.ps1
+dotnet tool restore
+dotnet docfx docs/docfx.json --warningsAsErrors
+```
+
+Confirm no private URLs, credentials, or organization-only tooling entered public files, then commit with a descriptive message and open a pull request.
 
 ## Conventions
 
 - Skills are markdown files at `.github/plugin/<plugin>/skills/<name>/SKILL.md`
 - Every skill directory also has its own `CHANGELOG.md`
+- Prompt templates (`*.prompt.md`) must include YAML frontmatter with a `description`
 - Every skill has exactly one focused owning plugin
 - The root aggregate plugin references focused skill directories; it owns no skills directly
 - Each plugin manifest version must match its marketplace entry; focused plugin versions are independent
@@ -133,3 +139,4 @@ With a descriptive message.
 - Follow Keep a Changelog for every CHANGELOG.md (per-skill and repository)
 - Skill descriptions should be specific and actionable, not vague
 - Include code examples, gotchas, and bug patterns — not just general advice
+- Keep credentials, private endpoints, and organization-only tooling out of all public skills and docs

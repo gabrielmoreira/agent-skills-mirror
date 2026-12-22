@@ -9,6 +9,7 @@ Import from the subpaths below, not from the underlying packages (`@medusajs/uti
 | Subpath | What you get |
 | --- | --- |
 | `@medusajs/framework/utils` | `defineConfig`, `Modules`, `ContainerRegistrationKeys`, `model`, `MedusaService`, `Module`, `ModuleProvider`, `defineLink`, `MedusaError`, `QueryContext` (re-export of `@medusajs/utils`) |
+| `@medusajs/framework/utils/distributed-dispatcher` | Internal: the lease-based worker building blocks the workflow engine and the Postgres event bus share (re-export of `@medusajs/utils/distributed-dispatcher`) |
 | `@medusajs/framework/types` | All TS types: `MedusaContainer`, `I<Name>ModuleService`, `HttpTypes`, `ConfigModule` (re-export of `@medusajs/types`) |
 | `@medusajs/framework/workflows-sdk` | `createWorkflow`, `createStep`, `StepResponse`, `WorkflowResponse`, `transform`, `when` |
 | `@medusajs/framework/http` | `MedusaRequest`, `AuthenticatedMedusaRequest`, `MedusaResponse`, `defineMiddlewares`, `authenticate`, `validateAndTransformBody`, `validateAndTransformQuery`, `AuditRouteConfig` |
@@ -94,7 +95,7 @@ yarn test src/http/__tests__/validate-query.spec.ts
 
 - `defineConfig` (in `@medusajs/utils`) always injects the default core modules; user `modules` are appended and keyed by module name, so an entry with the same key (e.g. `resolve: "@medusajs/medusa/cache-redis"`) replaces the default rather than duplicating it. Defaults cannot be removed, only swapped or `disable`d.
 - Module keys must match `/^[a-zA-Z_][0-9a-zA-Z_]*$/` (`validateModuleName`); `my-module` fails at boot.
-- In production, a missing `http.jwtSecret` / `http.cookieSecret` throws (`ConfigManager.rejectErrors`); in development it only warns and falls back to `"supersecret"`. Setting `jwtPublicKey` without an `algorithm` in `jwtOptions`/`jwtVerifyOptions` is also rejected.
+- In production, a missing `http.jwtSecret` / `http.cookieSecret` throws (`ConfigManager.rejectErrors`); in development it only warns and falls back to `"supersecret"`. Setting `jwtPublicKey` without an `algorithm` in `jwtOptions`/`jwtVerifyOptions` is also rejected. A `jwtPublicKey` that `crypto.createPublicKey()` can't parse (e.g. a PEM with literal `\n`) throws in every environment, and bearer tokens are always verified against it as a public `KeyObject`, so it is never used as an HMAC secret.
 - Build validators with `z` from `@medusajs/framework/zod`: the HTTP validators are typed against and run with the Zod v4 copy in `@medusajs/deps/zod`, not whatever zod version a project installs.
 - `@medusajs/framework/caching` is listed in `exports` but has no `src/caching` source and no build output; do not import it.
 - The HTTP layer runs on Express 5. Write wildcard matchers as `/admin/products/{*splat}`. For backwards compatibility, `ApiLoader` still converts a bare `*` (`/admin/products/*`) with `toExpressPath`. Other Express 4 string syntax (`(a|b)`, `?`, `+`) throws at boot; use a `RegExp` matcher instead.

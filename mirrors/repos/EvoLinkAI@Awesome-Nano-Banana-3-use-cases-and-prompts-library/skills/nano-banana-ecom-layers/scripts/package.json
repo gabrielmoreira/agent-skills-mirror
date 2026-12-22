@@ -1,0 +1,9 @@
+{
+  "name": "nano-banana-ecom-layers-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Render the HTML pages built by build_set.py to PNG (detail pages, ad variants, overview).",
+  "engines": { "node": ">=20.0.0" },
+  "dependencies": { "playwright": "^1.52.0" }
+}

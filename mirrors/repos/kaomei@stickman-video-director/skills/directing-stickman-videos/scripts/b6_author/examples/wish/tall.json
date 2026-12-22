@@ -1,0 +1,80 @@
+[
+ {
+  "start": 0.15500000000000003,
+  "text": "Ivy found",
+  "end": 0.82,
+  "y": 0.785
+ },
+ {
+  "start": 0.82,
+  "end": 1.89,
+  "text": "the last dandelion",
+  "y": 0.785
+ },
+ {
+  "text": "in the whole meadow.",
+  "start": 1.89,
+  "end": 3.4,
+  "y": 0.785
+ },
+ {
+  "text": "One flower, one wish.",
+  "start": 3.4,
+  "end": 5.441,
+  "y": 0.848
+ },
+ {
+  "text": "She closed her eyes",
+  "start": 5.965,
+  "end": 6.94,
+  "y": 0.848
+ },
+ {
+  "text": "and blew.",
+  "start": 6.94,
+  "end": 8.027,
+  "y": 0.848
+ },
+ {
+  "start": 9.393,
+  "text": "The wind carried",
+  "end": 10.24,
+  "y": 0.785
+ },
+ {
+  "start": 10.24,
+  "end": 10.911,
+  "text": "every seed",
+  "y": 0.785
+ },
+ {
+  "text": "over the hill.",
+  "start": 10.911,
+  "end": 11.978,
+  "y": 0.785
+ },
+ {
+  "text": "What did she wish for?",
+  "start": 13.09,
+  "end": 14.617,
+  "y": 0.785
+ },
+ {
+  "text": "Well, by next spring,",
+  "start": 15.07,
+  "end": 17.077,
+  "y": 0.848
+ },
+ {
+  "start": 17.36,
+  "text": "she had a thousand",
+  "end": 18.32,
+  "y": 0.785
+ },
+ {
+  "start": 18.32,
+  "end": 19.481,
+  "text": "more wishes.",
+  "y": 0.785
+ }
+]

@@ -49,6 +49,12 @@ for script in "$WATCH" "$PREFLIGHT" "$SKILL/scripts/rotate-agent-switch" "$SKILL
   if "$script" --bad-option >/dev/null 2>&1; then rc=0; else rc=$?; fi
   check "$name rejects an unknown option with exit 2" "1" "$((rc == 2))"
 done
+for script in "$SKILL/scripts/rotate-agent-switch" "$SKILL/scripts/rotate-agent-answer-provider"; do
+  name="${script##*/}"
+  if out=$("$script" --bad-option 2>"$TMP/unknown-option.err"); then rc=0; else rc=$?; fi
+  check "$name unknown option leaves stdout empty" "1" "$(test -z "$out" && printf 1 || printf 0)"
+  check "$name names the unknown option first" "$name: unknown option --bad-option"$'\n' "$(head -n1 "$TMP/unknown-option.err")"$'\n'
+done
 for option in --from --state --threshold-pct --quota-cmd; do
   if "$WATCH" "$option" >/dev/null 2>"$TMP/usage.err"; then rc=0; else rc=$?; fi
   check "watch $option without a value" '2 usage: rotate-agent-watch' "$rc $(head -n1 "$TMP/usage.err")"

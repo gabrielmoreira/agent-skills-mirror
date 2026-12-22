@@ -10,6 +10,9 @@
 
 下面每一层停下来都是一个能用的状态。每一层都写明要写什么、人看到什么、怎么检查。
 
+本机各个应用共用作品库的 [Agent 权限](settings.zh-CN.md#agent-权限)。受托操作仍要保留会话身份，重新连接时刷新缓存的提示和工具定义。
+[可选的 HTTPS 入口](settings.zh-CN.md#通过-https-打开自己的作品库)供用户自己的浏览器使用，适配器仍走本机回环连接。
+
 ## 组成部分
 
 ```text
@@ -23,7 +26,7 @@
 ```
 
 - **daemon**（`open-artifacts daemon`）每台电脑、每个 Open Artifacts 主目录（`~/.agents/open-artifacts`，或 `$OPEN_ARTIFACTS_HOME`）只跑一个。作品库、三个 Agent 工具、类型服务器、给各个 Agent 会话的收件箱都归它管。电脑上所有 Agent 应用共用它。
-- **Shell** 是 daemon 的页面，地址是 `http://127.0.0.1:<port>/a/<id>`。它把作品的编辑器放进框架，画出标题栏、评论、分享和导出，并和嵌入它的一方通信。
+- **Shell** 是 daemon 的页面，地址是 `http://127.0.0.1:<port>/a/<id>`。它把作品的编辑器放进框架，画出标题栏、评论、分享和导出，并和嵌入它的一方通信。标题出现时，编辑器可能还在[等待能力授权](spec/embed.zh-CN.md#作品页面--shell初始视图与保存)。
 - **你的适配器**（adapter）是你写的代码。它以你的 harness 身份（一个名字，比如 `my-agent`）连到 daemon，告诉 daemon 有哪些会话，把工具交给你的 Agent，接收唤醒，显示页面。
 - **kit**（`@openartifactsai/harness-kit`，Node 22.18+ 或 Electron 自带的 Node）替 JavaScript 适配器处理连接：找到或启动 daemon、断线重连（用户在你的应用里停掉 daemon 之后不重连：[重启和停止](integrating/runtime.zh-CN.md#命令)）、重新挂上会话，并封装每个调用。用其他语言写的程序改为运行 `open-artifacts harness --stdio`（[非 JavaScript 应用](integrating/non-node.zh-CN.md)）。
 
@@ -320,6 +323,24 @@ const oa = await createHarness({
 
 [把你的应用的连接器借给页面](integrating/connectors.zh-CN.md)讲了检查的顺序、拒绝、取消和测试。
 
+## 可选：用你应用的模型为作品生成媒体
+
+作品可以请求语音、文字稿、图片、配乐、音效和视频。给 `createHarness` 传 `media`，你能做哪类就写哪一项，你的应用就成了用户能在设置 → 模型里选的来源。
+它也回答它自己的会话做的作品，排在用户给这一类选的来源前面（除非用户让这一类总是用自己的来源）。来源选择、次数上限、文件和用量都由守护进程负责；你的
+`run(request, { inputs, outDir, onProgress, signal })` 只做出一次调用要的东西。
+
+```js
+const oa = await createHarness({
+  harness: 'my-agent',
+  wake,
+  media: { image: { caps: { aspects: ['1:1', '16:9'] }, run: async (request, { outDir }) => myModel.draw(request, outDir) } },
+});
+```
+
+[用你应用自己的模型生成媒体](integrating/media-adapter.zh-CN.md)讲了来源的选择顺序、文件（同一台电脑上用路径，否则用一次性地址）、
+拒绝和测试。如果你的 agent 是用自己的工具做某一类（应用里自带的生图工具），就在档案里写明 `agentMedia: ["image"]`
+（见[档案](spec/profile.zh-CN.md#agentmedia)）：说明里就会让它先用这个工具。
+
 ## 命令与 skill
 
 人通过输入命令来要一个作品。默认是 `/open-artifacts <type> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
@@ -386,6 +407,9 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 页面在另一台电脑上的类型 | [integrating/remote-types.zh-CN.md](integrating/remote-types.zh-CN.md) |
 | 哪个运行时会启动、更新、锁定版本 | [integrating/runtime.zh-CN.md](integrating/runtime.zh-CN.md) |
 | 用你应用的模型替页面调用模型 | [integrating/sampling.zh-CN.md](integrating/sampling.zh-CN.md) |
+| 自己写程序为作品生成语音、转写、图片、配乐、音效或视频（媒体来源） | [integrating/media.zh-CN.md](integrating/media.zh-CN.md) |
+| 用一份对应方式把 MCP 服务器的一个工具当作媒体来源 | [integrating/media.zh-CN.md#连接器里的工具](integrating/media.zh-CN.md#连接器里的工具) |
+| 用你应用自己的模型为作品生成语音、转写、图片、配乐、音效或视频 | [integrating/media-adapter.zh-CN.md](integrating/media-adapter.zh-CN.md) |
 | 把你应用的 MCP 服务器借给页面 | [integrating/connectors.zh-CN.md](integrating/connectors.zh-CN.md) |
 | 不用 JavaScript 写的适配器 | [integrating/non-node.zh-CN.md](integrating/non-node.zh-CN.md) |
 | 信任边界汇总 | [integrating/security.zh-CN.md](integrating/security.zh-CN.md) |

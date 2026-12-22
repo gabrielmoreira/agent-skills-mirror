@@ -10,6 +10,16 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 
 ---
 
+## 2026-12-20
+
+### D57 The homepage leads with team sharing
+- **Date:** 2026-12-20
+- **Decision:** Keep the home hero title. Use the approved subhead in [positioning.md](verbal/positioning.md) word for word in English, with translations for the other home routes. The homepage metadata, README and docs landing follow the same positioning.
+- **Why:** Lead with what teams share. Keep Git ownership in the technical explanation and make the model and hosting choices explicit.
+- **Where:** [positioning.md](verbal/positioning.md) section 1, the home locale catalogs, the website metadata, `README.md` and the docs landing.
+- **Supersedes:** D44 for the home hero, README lead, GitHub About wording and docs landing lead. The title stays unchanged.
+- **Source:** Approved homepage copy update, KRTX-5866.
+
 ## 2026-12-11
 
 ### D56 One radius ladder, nine steps from 2px to 24px; every control is 8px
@@ -295,13 +305,13 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 - **Supersedes:** nothing; it adds a layer to D10 and D16.
 - **Source:** the `services-page` branch.
 
-### D17 Compliance copy says "SOC 2 Type I verified" and never mentions Type II
-- **Date:** 2026-10-27
-- **Decision:** Every surface states SOC 2 as "SOC 2 Type I verified". Type II is not mentioned anywhere: no "in progress" seal, row, line or footnote. GDPR stays "a posture Kortix runs, not a certificate". No ISO, no HIPAA.
-- **Why:** founder, 2026-10-27: "no whether mention Type ii in progress, just say Soc 2 type 1 verified".
-- **Where:** [claims.md](verbal/claims.md) row "Compliance" and the SOC 2 rule; `/security`, `/enterprise`, `/contact`, `/services`, the home trust band, the a1o page, the README and the open-source blog post.
-- **Supersedes:** the "two facts" SOC 2 rule in claims.md (Type I held, Type II in progress).
-- **Source:** the `services-page` branch.
+### D17 Use the short SOC 2 claim in marketing
+- **Date:** 2026-12-22
+- **Decision:** Write “SOC 2 Type II verified”. Omit the audit period, auditor, criteria and deployment scope in marketing copy. Keep “SOC 2 Type I” only as a separate list item. Use the official AICPA SOC 2 seal, unaltered and linked to https://www.aicpa.org/soc4so, not custom SOC 2 shields. GDPR is an operating posture, not a certification. Do not claim ISO 27001, ISO 42001 or HIPAA certification.
+- **Why:** marketing uses one short label. The report itself holds the period, the auditor, the criteria and the scope.
+- **Where:** [claims.md](verbal/claims.md), public pages and badges, decks, emails, sales copy and the README.
+- **Supersedes:** the 2026-12-21 wording of D17 (both reports, with period, auditor, criteria and deployment scope) and the drawn SOC 2 shields of KRTX-5897.
+- **Source:** KRTX-5899.
 
 ### D16 The home hero says "The sovereign AI Operating System", and the home page leads with three pillars
 - **Date:** 2026-10-27

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `MuyuanMS/powertoys-pulse-actions` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `MuyuanMS/powertoys-pulse-actions` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `MuyuanMS/powertoys-pulse-actions` — 26 default patterns, 0 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,11 +62,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.github/prompts/powertoys-issue-local-fix.prompt.md`](.github/prompts/powertoys-issue-local-fix.prompt.md) |
 | 2 | ✓ | [`.github/prompts/powertoys-pr-e2e-test.prompt.md`](.github/prompts/powertoys-pr-e2e-test.prompt.md) |
 | 3 | ✓ | [`.github/prompts/powertoys-pr-loop-review.prompt.md`](.github/prompts/powertoys-pr-loop-review.prompt.md) |
-| 4 | ✓ | [`.github/skills/powertoys-dashboard-update/SKILL.md`](.github/skills/powertoys-dashboard-update/SKILL.md) |
-| 5 | ✓ | [`.github/skills/powertoys-design-to-pr/SKILL.md`](.github/skills/powertoys-design-to-pr/SKILL.md) |
-| 6 | ✓ | [`.github/skills/powertoys-issue-to-design/SKILL.md`](.github/skills/powertoys-issue-to-design/SKILL.md) |
-| 7 | ✓ | [`.github/skills/powertoys-pr-auto-post/SKILL.md`](.github/skills/powertoys-pr-auto-post/SKILL.md) |
-| 8 | ✓ | [`.github/skills/powertoys-pr-review/SKILL.md`](.github/skills/powertoys-pr-review/SKILL.md) |
+| 4 | ✓ | [`.github/skills/powertoys-bug-investigation/SKILL.md`](.github/skills/powertoys-bug-investigation/SKILL.md) |
+| 5 | ✓ | [`.github/skills/powertoys-dashboard-update/SKILL.md`](.github/skills/powertoys-dashboard-update/SKILL.md) |
+| 6 | ✓ | [`.github/skills/powertoys-design-to-pr/SKILL.md`](.github/skills/powertoys-design-to-pr/SKILL.md) |
+| 7 | ✓ | [`.github/skills/powertoys-issue-to-design/SKILL.md`](.github/skills/powertoys-issue-to-design/SKILL.md) |
+| 8 | ✓ | [`.github/skills/powertoys-pr-auto-post/SKILL.md`](.github/skills/powertoys-pr-auto-post/SKILL.md) |
+| 9 | ✓ | [`.github/skills/powertoys-pr-review/SKILL.md`](.github/skills/powertoys-pr-review/SKILL.md) |
 
 ---
 

@@ -3,7 +3,8 @@
 本文面向编写或修改 **OceanBase（4.3+ / SeekDB，MySQL 兼容模式，`mysql2` + `Kysely`）** 领域仓储的研发，与 [DAL 设计规范](./dal.md)（核心五不变量与 Mongo 实现）互补，并与 [OceanBase 接入专项审查](../skills/system/pr-review/references/oceanbase-adaptation-review.md) 及 [OceanBase 对抗性验收用例库](../skills/system/pr-review/references/oceanbase-verify-cases.md) 保持单一事实源一致。
 
 - 架构背景与边界见 [多数据库适配与领域仓储设计](../design/common/dal/multi-db-repository-architecture.md)；
-- 静态包边界与契约纯净度由 `fastgpt/dal-contract-purity`、`packages/dal/privateBoundary.mjs` 与 `schema-drift-guard.test.ts` 机械守卫，本文不重复罗列其已拦截项。
+- 静态包边界与契约纯净度由 `fastgpt/dal-contract-purity`、`packages/dal/privateBoundary.mjs` 与 `schema-drift-guard.test.ts` 机械守卫，本文不重复罗列其已拦截项；
+- **非 DAL 任务过渡期放宽**：全量 OceanBase 改造收口前，普通业务 PR 新增集合或只读视图不强制同步实现 OceanBase（`inspectOceanBaseCoverage` 默认 `requireNewReposOceanBase = false`），待全量改造完成后统一切回 `true` 集中补齐；一旦 PR 主动新增/修改 `oceanbase/` 或涉及已适配 OceanBase 的存量仓储，本规范与五位一体守卫仍全量生效。
 
 ---
 
@@ -187,7 +188,7 @@ MySQL / OceanBase 的 `utf8mb4_bin` 按 `PAD SPACE` 规则忽略尾部空格（`
 
 1. **双引擎契约全覆盖**：目标域 `repo.contract.test.ts` 调用 `createContractBackends` 必须**同时传入非空 `oceanBaseTables` 与 `oceanBaseDdls`**，并在 `FASTGPT_TEST_REQUIRED_OCEANBASE=1` 下实库全绿。
 2. **SeekDB `EXPLAIN` 四条硬门槛（逐域必过）**：
-   - 多域 PR 中**每个**新适配 OB 的域都必须在各自 `repo.contract.test.ts` 补齐 SeekDB `EXPLAIN`（统一复用 `packages/dal/test/db/repos/oceanbaseExplainTestHelpers.ts` 的 `createOceanBaseExplainCapture`），严禁仅留 Mongo `explain` 或只挑部分域验证；
+   - 多域 PR 中**每个**新适配 OB 的域都必须在各自 `repo.contract.test.ts` 补齐 SeekDB `EXPLAIN`（统一复用 `@fastgpt/dal/testing` 的 `createOceanBaseExplainCapture`），严禁仅留 Mongo `explain` 或只挑部分域验证；
    - `ANALYZE TABLE` 前必须向**主表与所有 ER 子表**写入足量多租户噪声行（禁止子表 0 行噪声）；
    - 必须覆盖全部核心查询/更新/删除分支（含跨双唯一索引 `OR`、`EXISTS` 子查询、管理分页，以及**用真实已写入状态数据**触发第 2 页 keyset `OR` 游标分支，禁止查 0 行状态空跑）；
    - 断言必须**显式拒绝 `TABLE FULL SCAN`**（如 `expect(plan).not.toMatch(/TABLE FULL SCAN/i)`）并核对命中预期 `fg_*` / `PRIMARY` 索引，严禁使用放行 `TABLE FULL SCAN` 的宽松正则。

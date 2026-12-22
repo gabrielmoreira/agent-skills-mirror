@@ -68,16 +68,18 @@ text, fenced selection included.
 
 ## OpenCode
 
-The OpenCode plugin is a level-3 integration for OpenCode 2 only (tested with 2.5.1): OpenCode 1's plugins are written
-against another API, and it has no `opencode plugin` command. Pages open in OpenCode Desktop's side browser, through
-the plugin's part for Desktop's windows (`./gui-experimental`, an experimental API of OpenCode's): the plugin answers
-`host.open` with what the window that has the session's tab answers, waiting up to 8 seconds, and Desktop runs that part
-only for a plugin in the global `opencode.json`. OpenCode's command line and terminal UI have no page view, so there a
-page opens in the computer's browser, as it does when no Desktop window shows the session. The side browser reaches the
-daemon through Desktop's own server, so a session of another server Desktop connects to gets the computer's browser too.
-This part was tested against OpenCode's API and with fakes of Desktop's window, not in OpenCode Desktop itself.
-`open-artifacts agents` looks for OpenCode Desktop's own command line on macOS only;
-elsewhere it runs the `opencode` on the PATH.
+The OpenCode plugin is a level-3 integration for OpenCode 2. OpenCode 1 uses a different API and has no
+`opencode plugin` command. `open-artifacts agents` looks for OpenCode Desktop's own command line on macOS
+and uses `opencode` on `PATH` elsewhere.
+
+The [side browser](../../plugins/opencode/README.md#opencode-desktop) requires a local session in Desktop
+2.6.4+ on macOS, Windows or Linux and approval for `server-rpc` and `embeds`. To keep the window features on
+Desktop 2.5.1, pin `opencode-open-artifacts@0.33.1`. On 2.6.0–2.6.3, upgrade Desktop.
+
+The command line and terminal UI use the system browser. So does Desktop when the window plugin is unavailable,
+the browser is disabled, the window is too narrow or the session is on another server. If a window has checked in
+recently, the plugin waits up to eight seconds for the window with the session's tab to answer `host.open`.
+The integration tests use a real OpenCode server and simulate the Desktop window.
 
 A page that asks a model is answered through OpenCode's `generate.text` ([sampling](sampling.md)), which takes one user
 message and answers text, outside any session. So the plugin writes the round's system text and turns into that one

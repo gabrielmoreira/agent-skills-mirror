@@ -1,0 +1,18 @@
+nano-banana-parallax
+Copyright 2026 Google LLC (original nano-banana-parallax skill)
+
+This product is a modified version of the nano-banana-parallax skill from
+https://github.com/google-gemini/demolab (commit 482f4ef), licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Changes made by EvoLink (2026-12):
+- scripts/layer_pipeline.mjs: the `generate` subcommand calls the EvoLink image
+  API (EVOLINK_API_KEY) instead of @google/genai (GEMINI_API_KEY); reference
+  images are uploaded to EvoLink file storage; each call is logged to
+  evolink-tasks.jsonl. Other subcommands are unchanged.
+- scripts/package.json: removed the @google/genai dependency.
+- SKILL.md: rewrote the API key section (EvoLink API key or EvoLink MCP),
+  updated the description, added this notice.
+- .env.example: added, documents the EvoLink requirement.
+
+This is not an official Google product.

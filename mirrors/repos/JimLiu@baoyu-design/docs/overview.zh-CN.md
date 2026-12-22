@@ -20,6 +20,9 @@
 这个文件夹放在项目里（`./artifacts/`），还是放在你自己的 Open Artifacts 文件夹下（`~/OpenArtifacts/<项目>/`），取决于
 你用的 agent 应用和你的选择，见[设置，以及作品存在哪里](settings.zh-CN.md)。
 
+要在自己的其他设备上打开作品库，可[启用 daemon 内置的 HTTPS 入口](settings.zh-CN.md#通过-https-打开自己的作品库)。
+你可以单独设置 [Agent 权限](settings.zh-CN.md#agent-权限)，委托分享或命令行管理操作。
+
 ## 为什么选择 Open Artifacts？核心优势
 
 | 核心优势 | 实际价值 |

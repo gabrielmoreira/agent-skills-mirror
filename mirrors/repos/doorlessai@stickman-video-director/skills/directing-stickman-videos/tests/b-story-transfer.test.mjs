@@ -52,7 +52,7 @@ test('short phrase review leaves adjacent speech, cue contents and timing unchan
   assert.equal(check()[0].suggestion,null);
 });
 test('B6 production guide checks real cast and camera before native preview',()=>{
-  const steps=installedWorkflow({style:'B6',ratio:'9:16'}).commands;
+  const steps=installedWorkflow({style:'B6',ratio:'9:16',engine:'legacy'}).commands;
   const order=steps.map(x=>x.id);
   const probe=order.indexOf('camera-probe');
   assert.ok(order.indexOf('cast-preflight')>=0&&order.indexOf('cast-preflight')<probe&&probe<order.indexOf('preview'));

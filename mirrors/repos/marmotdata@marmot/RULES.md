@@ -112,6 +112,7 @@ Applies to UI strings in `web/marmot/messages/en.json`, user docs in `web/docs` 
 | R-DOC-9 | A code block names its language, follows a sentence ending in a colon, has no `$` prompt and no output mixed in; secrets come from the environment (`${PG_PASSWORD}`) and placeholders are `<lower-kebab-case>` | Readers and agents copy code exactly as written | `make verify-prose` (`scripts/check-docs.sh`, prompts), review |
 | R-DOC-10 | A new page is added to `web/docs/sidebars.ts`; a page that moves or is removed keeps its old URL working with a `slug` or a redirect | The sidebar is written by hand, and file paths are URLs people link to | review |
 | R-DOC-11 | Docs name only what the product offers today, state a limitation where a reader would otherwise get stuck along with what to do instead, and carry no marketing | Anything else misleads, and what is not written down does not exist for an agent | review |
+| R-DOC-12 | A plugin README holds only what the plugin's metadata cannot: a short intro saying what it catalogues and what lineage it draws, supported versions, required permissions and vendor-side setup, non-obvious naming or cross-plugin links, and limits a user would otherwise hit; config fields, asset types and fields, tools, triggers, sign-in methods and preview are documented in the metadata itself, so every config field, asset field, tool, parameter and trigger has a description that stands alone | The registry and the console render the metadata, so a README that repeats it drifts out of step and buries the setup steps readers need | `make verify-prose` (`scripts/check-docs.sh`: no Tools, Triggers, Configuration or preview sections and no field, tool, asset or MRN tables in plugin READMEs), review |
 
 ## Tests
 
@@ -148,7 +149,7 @@ A decision changes only by a reviewed change to this table.
 | D-2 | Skills live in `.agents/skills`; `.claude/skills` is a relative symlink to it |
 | D-3 | Rules are traced by grepping their id; there are no per-test trace tags and no mutation gate |
 | D-4 | The E2E suite (`test/e2e`) runs by hand and on release tags, never as a PR check |
-| D-5 | Every plugin is its own Go module, built with `GOWORK=off`; core plugin versions and digests are pinned in `internal/plugin/install/core_plugins.json` by a separate `plugin: pin` commit once the release workflow has published the tags, and a plugin change reaches users only after that pin |
+| D-5 | Every plugin is its own Go module, built with `GOWORK=off`; core plugin versions, digests and gallery summaries are pinned in `internal/plugin/install/core_plugins.json` with `tools/plugin-pin`, in a separate `plugin: pin` commit once the release workflow has published the tags, and a plugin change reaches users only after that pin |
 | D-6 | Request bodies are capped before handlers run: `server.max_request_body_bytes` (10 MiB) and `server.max_ingest_body_bytes` (256 MiB, run batches), answered with 413; slow bodies time out with 408. A route needing more gets an entry in `bodyLimits` in `internal/cmd/run.go` |
 | D-7 | The session signing key is stored encrypted with `server.encryption_key`; a changed or lost key stops startup, and replicas upgrade together to the first release that encrypts it |
 | D-8 | WebSocket connections authenticate like the REST API, recheck the credential while connected and compare `Origin` exactly |

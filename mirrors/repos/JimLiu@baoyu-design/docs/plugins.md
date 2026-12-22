@@ -2,6 +2,8 @@
 
 [中文](plugins.zh-CN.md)
 
+These policies apply to the hosted site. [Local agent permissions](settings.md#agent-permissions) do not override them. The local HTTPS library runs in the daemon and does not load site plugins.
+
 A **plugin** adds to a site what only your organisation knows: how people sign in, who may open what, what must be
 refused, and which other systems to tell when something happens. It is one JavaScript file (or an npm package) that
 the site loads when it starts. The same plugin runs on the Node site and on Cloudflare.
@@ -39,6 +41,7 @@ this page. The second half is for people who **write** one.
 | A web address of its own (a webhook, a small page) | `routes` | `http-authz.mjs` (`/plugins/http-authz/invalidate`) |
 | Say what an account has in a linked computer's Share panel (live sharing only on a paid plan, an upgrade page) | `capabilities`, with `guard` to enforce it | `plan-limits.mjs` |
 | Hand requests for the owner's agent to your own runner | `wake.deliver` | none yet |
+| Make speech, transcripts, pictures, music or sound effects for the site's pages and editors, at the site's cost | `media` | `media-service.mjs` |
 | Get notified when comments enter the owner's outbox | `on.agent.comments_queued` | [Events](#events) |
 
 What a plugin cannot do yet is listed under [What a plugin cannot do](#what-a-plugin-cannot-do).
@@ -1053,6 +1056,7 @@ Every hook is `(input, ctx) => answer`, may be `async`, and is optional.
 | `wake.deliver` | `{artifact, owner, payload, from}`, requests sent from the Ask pane or an artifact page | `{delivered: true}`, or nothing (it goes to the outbox) | open |
 | `routes` | a list of `{method, path, public?, handler({request, principal, params}, ctx)}` | a `Response` | error answer |
 | `ui` | (an object) `{links: [{label, href, where: 'account-menu' \| 'home'}], brand: {name?, logoUrl?}}` | | |
+| `media` | (an object) `{label, kinds, create({artifact, from, request, inputs}, ctx), perHour?, timeoutSeconds?}` and what it can do per kind ([below](#the-sites-own-media-source-media)) | `create`: `{files: [{mime, bytes}], model?, voice?, revisedPrompt?}` | the call fails (`server_failed`) |
 
 An identity is `{subject, email?, emailVerified?, name?, avatar?, groups?}`. A principal is `{kind: 'user', id,
 name, email?, groups?, siteRole}`, `{kind: 'guest', id, name, artifact, folder?}`, `{kind: 'agent', label, user}` or
@@ -1133,6 +1137,57 @@ and `share.change` for who may be given access), so the refusal is the site's, w
 `examples/host-plugins/plan-limits.mjs` does both in one short file. Its `freeArtifacts` setting also caps how many
 artifacts an account not on the plan keeps, with `guard` on `artifact.create` and `artifact.import` and
 `ctx.host.usage` to count (on a site that has it: `ctx.host.supports('ctx.host.usage')`).
+
+### The site's own media source (`media`)
+
+A plugin can be the site's own source of media ([Hosting](hosting.md#pages-and-editors-that-make-media)). The kinds it
+lists are made by it for the owner and the editors of an artifact, without a viewer's key, at the site's cost. For
+those kinds it comes first. The rest use the viewer's own key where the site allows one (`OA_MEDIA`).
+The plugin and the media permission dialog still work when the site turns off text model calls (`OA_SAMPLE=off`).
+
+```js
+media: {
+  label: 'Our media service',            // what Settings, the consent dialog and each file's record call it
+  kinds: ['speech', 'image'],            // of speech, transcript, image, music, sfx (a site never makes video)
+  speech: { formats: ['mp3'] },          // what it can do, per kind, as a media source describes itself
+  image: { references: false, maxCount: 1 },
+  perHour: { speech: 60, image: 20 },    // calls per artifact and hour, per kind (one number: every kind; 0: no limit)
+  timeoutSeconds: 120,                   // default 120, at most 600
+  async create({ artifact, from, request, inputs }, ctx) {
+    // request: the call as a computer's command source gets it ({kind, lines or prompt, voice, format, …})
+    // inputs: the files it names, [{name, mime, bytes}] (a recording to transcribe, reference pictures)
+    const bytes = await makeIt(request, ctx.signal);
+    return { files: [{ mime: 'audio/mpeg', bytes }], model: 'house-voice-1' };
+  },
+},
+```
+
+- The site uses the first plugin of the list that has `media`, and logs it when more than one has.
+- `create` is called only for the owner or an editor of the artifact, signed in in a browser (an agent's token is
+  refused), for a kind the plugin lists and a request its description allows. A request beyond it (a wav, pictures
+  from references) goes to the viewer's own key, or is refused when there is none. `from` is `{name, role, userId?}`.
+  The plugin is never handed a viewer's key or anything a viewer typed into Settings.
+- The site counts each artifact's calls per kind in the last hour, made and failed, against `perHour`. A kind it does
+  not name keeps the default: 10 for music, 4 for video, 30 for the others. A number given (one for every kind, or one
+  per kind) is used as written, and 0 is no limit. Past it the call
+  is refused with `rate_limited` (429) and audited `media.site.refused`. Each call is audited `media.site.made` (time,
+  files, bytes, model) or `media.site.failed` (why).
+- The answer is what a computer's command source answers: up to 64 files, each `{mime, bytes: Uint8Array}`. Music and
+  sound effects are one audio file a clip, each with its number `n` (1 for the first), and `failed: [{n, code,
+  message}]` names a clip it could not make. The browser stores each file as the artifact's upload (a clip's seconds
+  read from the file itself) and records the plugin's `label` as its source, with `model`. An error
+  thrown fails the call, and the page sees `<label>: <message>` with the plugin's secret settings blanked out. A
+  timeout or an answer of another shape fails with a fixed sentence.
+- `ctx.signal` is aborted when the person cancels: pass it to `ctx.fetch`. A call's body is at most 36 MiB (a 25 MB
+  recording as base64).
+- Video is never made on a site: a clip takes minutes, a browser tab closed meanwhile would lose a clip already paid
+  for, and the site keeps no task running that long. A plugin that lists `video` gets a warning at start-up, and a
+  video call is refused (`unsupported`, audited `media.site.refused`) before `create` is called, with the fix: have the
+  artifact's agent make the clip on a computer.
+
+`examples/host-plugins/media-service.mjs` posts each call to your own service with a bearer token, and makes short
+sound effects itself (a chime, as a WAV: no service needed). In tests,
+`h.makeMedia({artifact, from, request})` calls `create` as the site would.
 
 ### Events
 
@@ -1396,7 +1451,7 @@ test('the service makes Ann an editor', async () => {
 `createPluginHarness(plugin, {config, env, now, fetch, timeoutMs, cacheSeconds, appOrigin, hostVersion, features})`
 throws `PluginRefusedError` (with `problems`) when the site would refuse to start. The harness has `authenticate`,
 `signInStart`, `signInFinish`, `identity`, `signOutUrl`, `role`, `artifactsFor`, `guard`, `emit`, `deliverWake` and
-`request(method, path, {principal, body, headers})`; the records `logs`, `audits`, `fetches`, `failures`,
+`request(method, path, {principal, body, headers})`, `makeMedia({artifact, from, request, inputs?})`; the records `logs`, `audits`, `fetches`, `failures`,
 `invalidated`, `warnings`; an in-memory `kv` (`kv.dump()`); and `addUser`, `addArtifact`, `userPrincipal`,
 `advance(ms)`. See `examples/host-plugins/company-jwt.test.mjs` for a complete file, and
 `packages/host-plugin/test/examples.test.ts` for the other examples' tests.
@@ -1450,7 +1505,7 @@ In API version 1, a plugin cannot:
 
 | File | What it is |
 | --- | --- |
-| `examples/host-plugins/` | The eight example plugins, `company-jwt.test.mjs` and `hosted-login.test.mjs`. |
+| `examples/host-plugins/` | The nine example plugins, `company-jwt.test.mjs` and `hosted-login.test.mjs`. |
 | `packages/host-plugin/README.md` | The plugin API in short, for plugin authors. |
 | `packages/host-plugin/src/index.ts` | The types, with a comment on every field. |
 | `deploy/cloudflare/plugins.mjs` | The plugins built into the Worker. |

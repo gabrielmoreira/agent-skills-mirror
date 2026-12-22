@@ -88,6 +88,22 @@ workflow **filename** (`release.yml`, not its full path), package scope, and the
 `nuget` environment used by the template. Configure `NUGET_USER` with the
 NuGet profile name, not an email address.
 
+- **Multi-package glob patterns**: when a repository ships multiple packages
+  sharing a prefix, set **Glob Pattern** to `<Prefix>.*` (for example,
+  `Contoso.MyLib.*`) and leave the individual Packages list unselected. `*`
+  matches multi-segment IDs while keeping unrelated packages out of scope.
+- **Least-privilege scopes**: select **Push new packages and package versions**
+  and leave **Unlist** unchecked unless unlisting is explicitly part of the
+  workflow.
+- **Private-repository 7-day activation window**: for a private repository, a
+  newly created NuGet.org Trusted Publishing policy remains temporarily active
+  for **7 days** until the first publish locks in repository and owner IDs (the
+  window can be restarted on nuget.org if it expires before first publish).
+- **Gated initial rollout**: guard the live NuGet push step behind an explicit
+  repository variable (e.g., `if: vars.ENABLE_NUGET_PUBLISH == 'true'`) so
+  packaging, policy validation, and symbol checks run in CI and test releases
+  before live publication is switched on.
+
 `NuGet/login` exchanges GitHub OIDC for a short-lived API key after validation,
 just before the publication phase. Do not acquire it before lengthy builds.
 Only the publish job has `id-token: write` and `contents: write`; normal

@@ -1,6 +1,6 @@
 # Example host plugins
 
-Eight plugins for an Open Artifacts host (Node or Cloudflare), each one file. The guide that walks through them, with
+Nine plugins for an Open Artifacts host (Node or Cloudflare), each one file. The guide that walks through them, with
 real output, is [docs/plugins.md](../../docs/plugins.md). A plugin is listed in the operator's plugin list
 (`OA_PLUGINS`, or `plugins.json` in the data directory on Node):
 
@@ -14,7 +14,7 @@ Copy any of them anywhere (the data directory too). `header-auth`, `http-authz`,
 `@openartifactsai/host-plugin`, which is not on npm and need not be installed: the host hands every plugin its own copy
 (on Node when the plugin loads, on Cloudflare when the Worker is built).
 
-Tests: `company-jwt.test.mjs` and `hosted-login.test.mjs` here (`node --test examples/host-plugins/company-jwt.test.mjs`); the other six in
+Tests: `company-jwt.test.mjs` and `hosted-login.test.mjs` here (`node --test examples/host-plugins/company-jwt.test.mjs`); the other seven in
 `packages/host-plugin/test/examples.test.ts`. Both use the test kit (`@openartifactsai/host-plugin/testing`). Five of them
 also run together in a real Node host in `packages/host/test/plugins-node.test.ts`.
 
@@ -118,3 +118,15 @@ a page on your site that you serve), and `guard` refuses the publish (`link.publ
 script that ignores the panel is stopped too. `freeArtifacts` (default 0, no limit) caps the artifacts such an account
 keeps outside the trash: `guard` refuses `artifact.create` and `artifact.import` beyond it, counted with
 `ctx.host.usage`. Only verified addresses count. Imports nothing.
+
+## media-service.mjs
+
+The site's own speech, pictures and sound effects (`media`), made at the site's cost. A page or an editor asking for a
+kind it makes (`speech`, `image` and `sfx`) gets it from the plugin instead of the viewer's own key: for speech and
+pictures the plugin posts the call to `url` with `token` as a bearer token and answers the files the service sends
+back; a sound effect it makes itself, a short chime as a WAV (one a take, up to two, 0.2 to 3 seconds), with no
+service at all, as a start for a kind of your own. The site stores
+them as the artifact's uploads, counts each artifact's calls against `perHour`, and keeps an audit line per call
+(`media.site.made`, `media.site.failed`, `media.site.refused`). Viewers' keys are never given to it. A kind it does not
+make, or a request beyond what it declares (a wav, a picture from references), goes to the viewer's own key, where the
+site allows one (`OA_MEDIA`). Imports nothing.

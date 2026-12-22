@@ -48,9 +48,9 @@ artboard selected and in view), `#play-<name>` (running: an interactive artboard
 full window) or `#page-<id>` (a page id from the index).
 `<name>` is its path under `project/` without `.dc.html`, in lower case, each run of other characters one `-`
 (`screens/Sign In.dc.html` → `screens-sign-in`). A name that fits two artboards opens nothing.
-Asked to send it to an app like Canva, to bring it into Figma, for the whole design as files, about blank space at
-the end of an exported page, or for a page at another screen width or a screenshot of it: the person does each from
-**Share → Export** in the shell. Read `reference/make-from-this.md` (What the person exports) before you answer.
+Asked for it in another app (Canva, Figma), as files, at another screen width or as a screenshot, or about blank
+space at the end of an exported page: the person does each from **Share → Export** in the shell; read
+`reference/make-from-this.md` (What the person exports) before you answer.
 
 ## The canvas's files: exact shapes
 
@@ -62,24 +62,19 @@ the end of an exported page, or for a page at another screen width or a screensh
     `title`, `page` (none = the first), `expand` (`"fill"`: a PAGE), `print` (`"flow"`: PDF paginates), `paper`
     (`"letter"`|`"a4"`), `is_interactive` (`true`: working controls; it gets a Play button), `frameless`
     (editor-set, keep it: a piece, see `reference/canvas.md`), `guides` (`reference/format.md`), `radius` (corner px).
-  - The person can search names, notes and artboard text across pages. A replacement in a name changes `title`,
-    even if the old name came from a filename. Keep the paths in `boards`, `order` and links unchanged.
-    When asked to change copy, check the visible text and any text field that supplies it (`reference/format.md`).
+  - Renaming an artboard (the person's find and replace too) changes its `title`, never its path in `boards`,
+    `order` or links. Changing copy: check the visible text and any text field that supplies it (`reference/format.md`).
   - `order` = the same paths, back to front (later ones paint on top; the focused view steps through them in this order); name the first artboard `Main.dc.html`
     (the entry).
   - EVERY `.dc.html` outside `project/ds/` shows, listed or not, `<dc-import>`ed ones too: list each
     (`reference/format.md`, A child DC on the canvas). An entry needs its file: write it.
-    Click a preview to load it first. **Zoom → Canvas FPS** shows the redraw rate.
   - Optional `pages` `[{"id","name"}]` (≤40; ids `[A-Za-z0-9_-]{1,40}`) and `launch`: `{"view":"canvas"}`
     (optional `"page"`: a page id); one artboard: `{"view":"focused","file":"Main.dc.html"}`.
-    Keep large artboards at their intended size. **Fit** supports zoom and pan during playback.
-    Pinching over the toolbar zooms the canvas and keeps the tools the same size, even in comment mode.
+    Keep large artboards at their intended size (**Fit**, pinching, loading: `reference/canvas.md`).
   - `notes` `{"<id>":{"x":0,"y":-300,"text":"Flows","kind":"title1","maxW":1840}}`: `x` and `y` required, plus `text` for stickies and titles;
-    plan for 200 notes in the editor and less than 1 MiB for the index. Use page-style ids. `kind` `title1` = a title for
-    SEVERAL artboards, never for one (a frame's name strip shows its `title` or filename): one bold 72 px line; set `maxW` (its row's width; `maxH` if tight):
-    longer text shrinks. ≥223 px above its row, off name strips, nothing over it. No `kind` = a sticky: set `w`; up
-    to 4/3 `w` tall (keep that clear), taller in empty canvas, then scrolls. A note of `kind`
-    rect|oval|pen|line|arrow|image is the person's; leave it. Sizes, colors and the rest: `reference/canvas.md`.
+    plan for 200 notes in the editor and less than 1 MiB for the index. Use page-style ids. `kind` `title1` = a
+    title over SEVERAL artboards, never one; no `kind` = a sticky. A note of `kind` rect|oval|pen|line|arrow|image
+    is the person's; leave it. Before you write a note, read `reference/canvas.md`, Notes (placing, sizes, colors).
   - Group screens with `kind: "section"` in `notes`. Give it `name`, `w` and `h`, omitting `text`.
     Preserve `cover`, the thumbnail artboard path. See `reference/sections.md` before a Figma import.
   - `designSystems`, and the files under `project/ds/<folder>/`: only step 4's install writes them.
@@ -213,12 +208,11 @@ Rules that bite (each fails silently):
 ## Designing well (full: `reference/craft.md`)
 
 - No filler, invented stats or lorem ipsum; missing facts become [YOUR PRICE] placeholders. Never a stock-photo URL.
-- Draw the picture, or let type carry the design. A picture slot (`reference/format.md`, A picture slot) is for
-  where a real photo or logo has to go: one the person asked for, or their own people, places or products. Leave one
-  there. They can drop the picture onto the slot or select the slot and paste an image.
-- Keep rationale and options in your reply. Use `data-props` for artboard-wide tweaks. For one element,
-  people open **Tweaks** in the properties panel. The editor can request a new tweak
-  (`reference/revising.md`, Element tweaks). Never build controls into the design itself.
+- Draw the picture, generate one (below), or let type carry the design. A real photo or logo that has to go there
+  (one they asked for, or their own people, places or products) gets a picture slot (`reference/format.md`, A
+  picture slot): they drop or paste it in.
+- Keep rationale and options in your reply. Use `data-props` for artboard-wide tweaks; one element's are in its
+  **Tweaks** (`reference/revising.md`, Element tweaks). Never build controls into the design itself.
 - Records, figures or a comparison in rows and columns: `reference/tables.md` before you write the table.
 - No design system? Make one: type from the subject; if neutral, Inter for text and Space Grotesk for headings in
   Latin script; a ground, 0–2 accents of like chroma/lightness. Cream grounds, serif display and terracotta accents
@@ -234,10 +228,19 @@ Rules that bite (each fails silently):
 - Running on a Gemini model (in Antigravity or elsewhere)? BEFORE you design (a new canvas, or a change to the
   look), read `reference/craft.md`, With a Gemini model. Not a Gemini model: nothing to do or say.
 
+## Generated pictures and transcripts
+
+From what the status at the top of these instructions lists: **image** for real pictures in place of grey
+placeholders (a hero, avatars, a made-up product's shots) and a poster's key visual (`reference/craft.md`, Making a
+picture); **transcript** for a recording they give you (a briefing, interviews), transcribed first so you work
+from its text. Only where the design needs them. They spend the person's quota or account: `draft` first, one batch, no
+remaking over and over. The usual rules on real people, trademarks and copyright hold; every picture gets alt text.
+Never promise a kind the status doesn't list; asked for one, say it is set up in Settings → Models.
+
 ## Revising a canvas
 
-Read the current files just before editing. The editor saves to the same files, including positions and sizes.
-Take coordinates from the latest index, even for a one-line edit. Change only what's asked.
+The editor saves to the same files, positions and sizes included: read them just before editing, take coordinates
+from the latest index even for a one-line edit, and change only what's asked.
 
 Before you change a canvas that exists, or handle a request or a comment sent from its page, read
 `reference/revising.md`. These hold before you have read it. A request that names a page stays on that page, and one

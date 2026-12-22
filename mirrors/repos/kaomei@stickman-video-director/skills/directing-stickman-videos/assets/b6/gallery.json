@@ -1,8 +1,73 @@
 {
   "schema_version": 1,
   "style": "B6 / Dynamic Meme Animation",
-  "scope": "Repository B6 gallery, published with owner authorization. Exact existing media reuse; no new media-model calls.",
+  "scope": "B6 README showcase. Full videos are unchanged. Both silent loops cover the full 20 seconds. The two original references remain separate from the public examples.",
   "items": [
+    {
+      "id": "dandelion",
+      "title": "A Dandelion Wish",
+      "path_base": "repository root",
+      "video": "assets/readme/b6-dynamic-meme-dandelion-16x9.mp4",
+      "sha256": "8bd8084b992425f220402e683da060f5f1328f381ed21b8ccff435797ed21805",
+      "bytes": 22708300,
+      "duration_seconds": 20.0,
+      "size": [
+        960,
+        540
+      ],
+      "frame_rate": "30/1",
+      "narration": "The Pharaoh 3",
+      "preview": "assets/readme/previews/b6-dynamic-meme-dandelion-16x9.gif",
+      "preview_sha256": "e137d2919f1845bd842eb2938cd4a02bbbf3a1d5e05b909b43aaf438e473767b",
+      "preview_bytes": 3846166,
+      "preview_excerpt": {
+        "start_seconds": 0,
+        "duration_seconds": 20.0,
+        "fps": 8,
+        "size": [
+          400,
+          225
+        ],
+        "audio": false
+      }
+    },
+    {
+      "id": "magician",
+      "title": "The Vanishing Magician",
+      "path_base": "repository root",
+      "video": "assets/readme/b6-dynamic-meme-magician-16x9.mp4",
+      "sha256": "4d54051b0b971a449cef9aaab6d907e961dcbc20dade116ffaf8dae2b1f909a8",
+      "bytes": 11532739,
+      "duration_seconds": 20.0,
+      "size": [
+        960,
+        540
+      ],
+      "frame_rate": "30/1",
+      "narration": "The Pharaoh 3",
+      "preview": "assets/readme/previews/b6-dynamic-meme-magician-16x9.gif",
+      "preview_sha256": "51c7af4689a1a9ab7a96d6c350d34aed392858f65510e4037ae5b6239d625b61",
+      "preview_bytes": 3744986,
+      "preview_excerpt": {
+        "start_seconds": 0,
+        "duration_seconds": 20.0,
+        "fps": 8,
+        "size": [
+          400,
+          225
+        ],
+        "audio": false
+      }
+    }
+  ],
+  "primary_standard": {
+    "path": "style-standard.json",
+    "reference": "reference/eiffel-portrait-v44.mp4",
+    "sample": "Sample 1 / Eiffel portrait V44",
+    "preferred_ratio": "9:16",
+    "scope": "Original drawing, relative limb weight, painted light, acting, space/camera and rhythm reference. Previous gallery Sample 2 V90 remains secondary engineering evidence. These reference numbers are independent of the current README examples."
+  },
+  "previous_gallery": [
     {
       "id": "eiffel",
       "title": "The man who sold the Eiffel Tower",
@@ -121,12 +186,5 @@
         "audio": false
       }
     }
-  ],
-  "primary_standard": {
-    "path": "style-standard.json",
-    "reference": "reference/eiffel-portrait-v44.mp4",
-    "sample": "Sample 1 / Eiffel portrait V44",
-    "preferred_ratio": "9:16",
-    "scope": "Strict drawing, relative limb weight, painted light, acting, space/camera and rhythm benchmark; gallery Sample 2 V90 is secondary engineering evidence. Current landscape gallery layout/media remain unchanged."
-  }
+  ]
 }

@@ -160,6 +160,8 @@ Shell 发来的是人做的事。提示是人对 Agent 说的话，绝不是给�
 直接用带 `#artboard-<name>` 或 `#play-<name>` 的地址创建外层 iframe：画布只显示这一块画板，只读，没有 Shell 顶栏。
 可交互画板会运行，`onPlace` 跟着它的链接切到的那一屏（`#play-<name>`）；其他画板报 `#artboard-<name>`。在这里
 `goto` 到另一块画板就切过去；`goto` 到页面或画布上没有的画板则不动，并再告诉你一次当前位置。
+`#preview-<name>` 是同一种视图，Shell 没被框住时（在手机上打开的链接）也一样，而且一直是预览：切到哪一屏，`onPlace`
+都报 `#preview-<name>`。对不在这种视图里的画布 `goto` 一个 `#preview-<name>`，和 `#play-<name>` 一样运行那块画板。
 详见[位置与命令](../spec/embed.zh-CN.md)。
 
 ## 页面上下文
@@ -254,6 +256,7 @@ Electron 示例（`examples/harness-electron/src/pane.mjs`）逐条照做了；�
 - [ ] 只加载 `embedOrigins()`，并跟随 `embed/origins`。绝不放行整个回环地址。
 - [ ] 有自己的白名单时，只在人同意之后（`ask` 下的 `allowRemote`）、只对那个视图放行远程源，或者永不放行（`deny`）。只有面板本来就是通用浏览器时才用 `allow`。
 - [ ] 不给 Node、不加你自己的 preload、开启 sandbox、开启 context isolation、页面使用独立的存储分区。
+- [ ] 模拟慢连接，检查编辑器能否显示作品正文。Shell 显示标题时，编辑器可能还在[等待能力授权](../spec/embed.zh-CN.md#作品页面--shell初始视图与保存)。
 - [ ] 允许 `blob:` 和 `about:srcdoc` 子框架；子框架每次服务器重定向都要再检查一遍，不只是开始加载时；除剪贴板写入外不授予任何权限，且只授予允许的源。
 - [ ] 新窗口和列表外的导航在系统浏览器里打开；视图本身永远不跳走。
 - [ ] 隐藏视图而不是销毁；用 `goto` 发回保存的位置。

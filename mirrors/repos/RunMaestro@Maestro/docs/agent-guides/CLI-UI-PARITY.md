@@ -305,6 +305,8 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Cue Pipeline List: Suspend / Resume (row), Suspend all / Resume all (By agent, By group sections)                         | `cue suspend\|resume [pipeline...] [--agent] [--group] [--dry-run]`; read: `cue pipelines [--agent] [--group]`              |
 | Cue dashboard: activity log                                                                                               | `cue activity [-a <agent>] [-n <limit>]`                                                                                    |
 | Cue dashboard: engine status and lease-blocked notice                                                                     | `cue status [--json]` (also shown in `cue list` text output)                                                                |
+| Cue dashboard: stat strip, When it runs (and an hour's runs), What triggers what, Needs attention                         | `cue fleet [--hour <HH\|ISO>] [--heartbeats] [--json]`                                                                      |
+| Cue Pipeline List, By agent header: Run Now (whole agent), queue depth, ownership warning                                 | `cue trigger <sub>`, one per trigger group; read: `cue fleet --json` (attention), `cue status`                              |
 | Auto Run panel: progress                                                                                                  | `auto-run-status -a <agent>`                                                                                                |
 | Auto Run: save as a playbook (documents must sit in the Auto Run folder)                                                  | `auto-run --save-as <name> <docs...>` (read back with `playbook <id> --dry-run`)                                            |
 | Auto Run panel: Change folder                                                                                             | `auto-run-folder <path> -a <agent>`                                                                                         |
@@ -498,8 +500,7 @@ still missing. Grouped, highest value first:
   (`tab new --resume`), read a stored transcript (`session read`).
 - **Tabs of every kind:** `tab close/rename/move` resolve AI tabs only; no
   listing of file/terminal/browser tabs; bulk close (others/left/right);
-  terminal close, restart, startup command; `read-browser` page text;
-  `open-browser` refuses `file://`.
+  terminal close, restart, startup command; `read-browser` page text.
 - **Tiled tab groups:** rename, break apart, and close group (chip menu and
   palette) have no CLI verbs. `session list` does not expose `tabGroups`, so
   `resolveTabOwner` cannot resolve a group id; the family should land together

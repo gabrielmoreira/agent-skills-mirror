@@ -3,7 +3,7 @@ name: syncfusion-maui-gantt
 description: Implement and customize Syncfusion .NET MAUI Gantt (SfGantt) for project planning with a task grid and a timeline of taskbars. Use when working with MAUI Gantt charts, SfGantt, GanttTaskFields, task dependencies, timeline tiers, working weeks and holidays, taskbar editing, row drag and drop, or Gantt events.
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Implementing .NET MAUI Gantt

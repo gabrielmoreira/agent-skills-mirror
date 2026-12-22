@@ -217,7 +217,9 @@ python scripts/check-skills
 
 The check command runs frontmatter validation, syntax checks, all Python and
 Node tests, and `npm run typecheck` for the session viewer. The Node packages
-are development-only; installed skills do not need `npm install`. The separate
+are development-only. Use npm 11.19.1 or newer for dependency updates so the
+seven-day release age applies when npm resolves new versions. Installed skills
+do not need `npm install`. The separate
 macOS CI job uses the `xcode-27` Apple Silicon runner and installs a pinned Codex CLI to exercise native sandbox access
 controls without a reviewer account or provider request.
 
@@ -280,7 +282,9 @@ UTF-8 internally and is relayed through the caller’s text streams.
 
 For a quick frontmatter-only check, run `scripts/validate-skills`. It checks
 every `skills/*/SKILL.md` for YAML frontmatter plus required `name` and
-`description` strings. Frontmatter must be a mapping enclosed by standalone
+`description` strings. Save skills as UTF-8 with or without a leading byte order mark. The validator
+reports invalid encoding by path and continues checking the remaining skills.
+Frontmatter must be a mapping enclosed by standalone
 `---` lines; trailing spaces or tabs are allowed on the closing line.
 
 Session exports can contain sensitive conversation data. Treat `session-viewer`

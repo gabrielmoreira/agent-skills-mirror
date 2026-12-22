@@ -1,6 +1,6 @@
 ---
 name: recht-beweis
-version: 0.0.1
+version: 0.0.2
 description: >
   Beweisführung im deutschen Recht auf ihre Tragfähigkeit prüfen. Erste Frage ist die
   Verfahrensordnung: Beibringungs- oder Untersuchungsgrundsatz — davon hängt ab, welche Figur

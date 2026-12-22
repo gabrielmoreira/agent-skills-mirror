@@ -65,5 +65,6 @@ Or start with no agent: on the home page, click the **Sheets** tile under **Make
 2. Always read current cells before calling `writeCells` (writes cannot be undone and replace every cell in the block) and always pass the latest `base` revision (`0` on a brand-new empty folder). On a revision refusal, call `readSheets` and re-read before retrying.
 3. Put the most important columns first (typical narrow panes show ~6 columns), place summary/input blocks above tables with an empty row between, and freeze rows down through the table header.
 4. For dashboards with interactive assumptions (sliders/buttons), build an interactive panel on its own tab driving formula cells on a data tab.
+5. **Generated media.** Your instructions start with what you can generate now. A transcript can turn a recording or a video the person gives you into text for the sheet; charts come from the cells.
 
 For complete edit ops, formula functions, charts, and interactive panel specs, read [artifact-types/sheets/SKILL.md](../../artifact-types/sheets/SKILL.md) and `artifact-types/sheets/reference/`.

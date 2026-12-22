@@ -10,9 +10,9 @@
 - [README.md](README.md): Overview, quickstart, npm/CLI/MCP usage, and full 12-model / 9-lab benchmarks
 - [AGENTS.md](AGENTS.md): Step-by-step integration guide for AI agents (MCP, CLI, constrained decoding, feedback loop)
 - [grammar/sculta_pipe.gbnf](grammar/sculta_pipe.gbnf): Formal GBNF grammar for zero-syntax-error constrained decoding (llama.cpp, vLLM, XGrammar)
-- [crates/sculta-core](crates/sculta-core): Pure-Rust double-precision polyhedral mesh kernel, BVH booleans, bevel, shell, subsurf, gear, loft, thread, sweep, text3d, spatial queries, pure-Rust PNG/SVG renderer, GLB/analytic B-Rep STEP/3MF/STL/OBJ exporters
+- [crates/sculta-core](crates/sculta-core): Pure-Rust double-precision polyhedral mesh kernel, BVH booleans, bevel, shell, subsurf, gear, loft, thread, sweep, text3d, spatial queries, pure-Rust PNG/SVG renderer, and universal 20-format converter (GLB/glTF, analytic B-Rep STEP, 3MF, STL, OBJ, PLY, OFF, OpenUSD USDA/USDZ, Collada DAE, AMF, X3D, VRML WRL, FBX, MagicaVoxel VOX, 2D↔3D DXF/SVG, Blend bridge)
 - [crates/sculta-lang](crates/sculta-lang): `Sculta-Pipe` declarative modeling language evaluator
-- [crates/sculta-cli](crates/sculta-cli): `sculta` CLI (`eval`, `render`, `draw`, `spec`)
+- [crates/sculta-cli](crates/sculta-cli): `sculta` CLI (`eval`, `lint`, `inspect`, `convert`, `render`, `draw`, `spec`)
 - [crates/sculta-mcp](crates/sculta-mcp): `sculta-mcp` stdio JSON-RPC 2.0 MCP server (4 tools, 721 o200k tokens)
 - [crates/sculta-server](crates/sculta-server): Zero-dependency multi-threaded HTTP/1.1 headless microservice (`/health`, `/spec`, `/v1/eval`, `/v1/process`) + `Dockerfile`
 - [crates/sculta-wasm](crates/sculta-wasm): Zero-dependency WebAssembly core (`wasm/sculta.wasm`, powers `sculta` on npm)
@@ -35,6 +35,10 @@ cargo build --release
 
 # Evaluate a Sculta-Pipe script, verify watertightness, export .glb/.step/.3mf/.stl/.obj/.blend, render 4-view .png, draw .svg blueprint (add --scene for multi-part assemblies)
 ./target/release/sculta eval --strict --out part.glb --render preview.png --draw blueprint.svg script.sculta
+
+# Convert 3D/2D files or .sculta scripts across 20 formats (units, axes, --extrude, --section, --voxel-res, --ascii)
+./target/release/sculta convert in.fbx -o out.glb,out.usdz,out.step,preview.png
+./target/release/sculta-cad convert part.step -o part.glb,part.3mf,cut.dxf --section 0
 
 # Run stdio MCP server (4 tools: eval, inspect, tx, export)
 ./target/release/sculta-mcp

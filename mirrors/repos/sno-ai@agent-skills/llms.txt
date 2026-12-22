@@ -23,7 +23,7 @@ Review and takeover select from `claude-code`, `codex`, `agy`, `grok`, `hermes`,
 ## Install
 
 - Install skills with `npx skills add sno-ai/agent-skills` or choose one with `npx skills add sno-ai/agent-skills --skill <name>`.
-- All skills: tell an agent "install sno.ai from GitHub", or run `curl -fsSL https://sno.ai/install | sh`, then `sno setup`
+- All skills: tell an agent "install sno.ai from GitHub: https://sno.ai/install/skills", or run `curl -fsSL https://sno.ai/install/skills | sh`, then `sno setup`
 - Claude Code plugin: `claude plugin marketplace add sno-ai/agent-skills`, then `claude plugin install sno-agent-skills@sno-ai`
 - Codex plugin: `codex plugin marketplace add sno-ai/agent-skills`, then `codex plugin add sno-agent-skills@sno-ai`
 - Only the skills that run without Sno Station: the `sno-agent-skills-standalone@sno-ai` plugin

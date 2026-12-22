@@ -14,8 +14,9 @@ Each is `/api/open-artifacts.<name>` on the daemon (`WEB_SHARE_ROUTES`). They ar
 
 - **Who may call:** the command line (the daemon token) and the daemon's own Shell and home page. A request from any
   other origin, an artifact's page included, is refused `403`.
-- **Agents:** `webshare.signin`, `.start`, `.update`, `.stop` and `.settings` are refused (`403 not_granted`) when the
-  request carries `X-Open-Artifacts-Agent` (a command run inside an agent's session). No MCP tool reaches any of them.
+- Requests with `X-Open-Artifacts-Agent` need `agentAccess` set to `sharing` or `full` for `webshare.start`,
+  `.update`, `.stop` and `.settings`. Account changes, including signing in and out, require `full`. Refused
+  requests return `403 not_granted`. MCP does not call these routes.
 - **Turned off:** with sharing to the web turned off (`sharing.enabled` false, or the older `share.enabled` while that is
   unset), every route but `.account`, `.status`, `.signout`, `.signin.wait` and
   `.signin.cancel` answers `403 share_disabled`.

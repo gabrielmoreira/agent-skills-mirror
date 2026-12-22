@@ -29,10 +29,9 @@ A CLI action such as `check` or `context` becomes `Artifact {action: "call", url
 or the same with the corresponding name. For `upload` add `args: {file: "<absolute path>"}`.
 For `upgrade --dry-run` use `args: {dry_run:true}`, for `asking --done` use `args: {done:true}`.
 
-Show the page after the first playable batch in step 3. If `publish` returned `open: "after_first_write"`
-it opens automatically. Otherwise open `view_url` in a built-in browser when available. Without one,
-use `ShowArtifact {url}` if the app displays it inline, or `Artifact {action: "open", url}` once
-if there is no visible preview. Supply the link when the person needs to open it themselves.
+Show the page after the first playable batch in step 3: with `open: "after_first_write"` from `publish` it opens
+by itself; else open `view_url` in a built-in browser, else `ShowArtifact {url}` if the app shows it inline, else
+`Artifact {action: "open", url}` once. Give the link when the person needs to open it themselves.
 
 **Standalone** read `reference/cli.md` first and use the `open-artifacts` commands there.
 
@@ -92,6 +91,17 @@ delivery. A working player is only the beginning.
 For an original cast use the illustrated figures in `reference/people.md` and `reference/animals.md`.
 Avoid lifelike faces, hands, skin and bodies in generated drawings. Keep people in supplied photos and
 video as they were recorded.
+
+## Generated media
+
+From what the status above lists: **image** for photographic plates, textures and objects drawing can't carry
+(`reference/film-api.md` §1, A generated picture), never a stand-in for their real things and no lifelike people
+(above); **speech** for narration (`reference/voice.md`); **transcript** for captions and to time pictures to
+sentences (`reference/footage.md` §1); **music** for a bed, **sfx** for a cue the score lacks (`reference/sound.md`,
+Generated sound), **video** for footage no scene can draw (`footage.md`, Generated footage). Their recordings are
+transcribed first. Only where needed: it spends the person's quota, so `draft` until the look is settled, one batch,
+no remaking. Usual rules on real people, trademarks, copyright; alt text on every picture. Never promise a kind the
+status doesn't list; asked for one, say it is set up in Settings → Models.
 
 ## The store
 
@@ -214,8 +224,8 @@ words, not of the store, its documents or this guide.
 
 Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for them, `Artifact
 {action: "share", url}` tells you how it is shared. Never turn it on yourself. From the page's Export dialog (`panel:
-"export"`) the person saves an MP4 or GIF. Optional formats include MOV with alpha, standalone HTML and source ZIP. See `reference/exports.md`.
-Use `open-artifacts import <file.zip>` for a compatible source ZIP. See that guide for the limits of import.
+"export"`) the person saves an MP4 or GIF, or MOV with alpha, standalone HTML or a source ZIP, which
+`open-artifacts import <file.zip>` takes back in (`reference/exports.md`, with the limits of import).
 
 **Version history** lets people preview and restore earlier saves where supported. Leave undo to them.
 `Artifact {action: "history", url}` lists the versions, here or on a site, and `read` with `at: <n>` gives a file as one left it.

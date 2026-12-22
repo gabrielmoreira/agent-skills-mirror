@@ -65,7 +65,7 @@ process runs on cannot be replaced, so an updater that replaces your app in plac
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.33.0' },
+  runtime: { dir: runtimeDir, version: '0.34.0' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -250,7 +250,7 @@ the sha512 check, the tarball reader, a staging folder renamed into `<home>/runt
 configuration's registry first and `registry.npmjs.org` when that one lacks the version; `$OPEN_ARTIFACTS_REGISTRY` or
 `runtime.registry` names the only one.
 
-That download is allowed inside an agent's session, unlike `runtime update`: it is the runtime the person chose by
+That download is allowed in protected mode. It is the runtime the person chose by
 installing the plugin, fetched late. It never changes the pin or the policy. It does not happen when the machine
 switches updates off, or when the pin keeps out the plugin's version and every newer one; the command then says how to
 install a runtime by hand. `node "<skill>/scripts/open-artifacts.mjs" runtime-path` prints the choice as JSON without
@@ -270,8 +270,7 @@ server's first start, which has 10 minutes in MiniMax Code) has downloaded the r
 | `open-artifacts runtime policy [auto\|prompt\|bundled\|default] [--json]` | prints or sets the person's policy |
 | `open-artifacts daemon restart` | stops the running daemon, waits for its process to exit, and starts another (a start when none runs) |
 
-`update`, `pin`, `policy` and `daemon restart` are the person's decisions: run inside an agent's session they are
-refused.
+`update`, `pin`, changing `policy` and `daemon restart` require [full access](../settings.md#agent-permissions) in an agent session.
 
 From your app, `harness.daemon.restart()` does the same for the person (a "Restart" button) and connects to the new
 daemon; the kit's `restartDaemon(options)` is the call without a connection. Only a daemon that answers its health

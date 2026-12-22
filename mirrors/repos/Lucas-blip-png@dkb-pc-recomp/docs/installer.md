@@ -429,9 +429,13 @@ python -m installer --base FILE --update FILE --keys FILE --lang CODE --dest DIR
   the merged RomFS (15.9 GiB) before it deletes them. The check computes the exact figure.
 - Window (`python -m installer.gui`, `installer/gui.py` draws, `installer/guilogic.py` decides): form, step list with
   progress, space line, collapsible log, Cancel (Ctrl+Break to the CLI's process group, then it waits for the exit),
-  finish screen with Open folder. English, Russian, Chinese or Italian, chosen from the Windows display language (its
-  primary language id, so both Chinese ids select the Simplified catalog), switchable in the window; every sentence is
-  an id in `installer/text/<en|ru|zh|it>.json`. A folder with `totk-install.json` needs only the folder.
+  finish screen with Open folder. Every language the game ships (`guilogic.py UI_LANGUAGES`: English, Russian,
+  Simplified and Traditional Chinese, Italian, Japanese, French, German, Spanish, Dutch, Korean, Polish, Thai and
+  Brazilian Portuguese), chosen from the Windows display language (its primary language id; Chinese of Taiwan, Hong
+  Kong and Macao selects Traditional), switchable from the list in the window's header; CJK and Thai use their
+  script's Windows UI font. Every sentence is an id in `installer/text/<lang>.json`; `DKB-Launcher.exe` takes its own
+  messages from the same files (`tools/make_release.py launcher_header`). A folder with `totk-install.json` needs only
+  the folder.
   `--selftest [--shots DIR]` builds every screen in each language and closes itself.
   The look follows the in-game menu (bark browns, banana yellow, cream text, red and green accents) as a ttk theme on
   clam with a drawn banana-bunch header; no game art or fonts. Text colours keep at least 4.5:1 on their background.
@@ -524,6 +528,13 @@ and sysroot, no hactool, `runtime/libdkbrt.a` built from `generated/dkb100`, and
 library instead of compiling `runtime/` from source. It needs a lifted game (or `--stub`, which builds the library
 against `tools/ci/stub/dkb100`) and .NET 10 at pack time. The release workflow (`.github/workflows/dkb-release.yml`)
 builds it with `--stub` and publishes only the AppImage (`--tarball` still packs the folder as a `.tar.gz`, but the release no longer uploads it); the AppImage entry is `python/bin/python3 -m installer.gui` and `--check` and `--prove` apply as above.
+
+On an AArch64 machine the same script builds `DKB-Setup-aarch64.AppImage` (the release workflow on GitHub's
+`ubuntu-24.04-arm` runners): LLVM, Python, ninja, appimagetool and the AppImage runtime are their arm64 builds, and the
+sysroot is Debian 11 arm64 instead of the sniper SDK, which Valve publishes for x86-64 only. Debian 11 has the same
+glibc 2.31 and GCC 10; its packages come from pinned archive.debian.org indexes, SDL3 (which it lacks) is built from
+source into it, and a link-time `libvulkan.so` stands in for its 1.2.162 loader (the player's own loader runs the game).
+The game it builds runs on 4 KiB and 16 KiB page kernels (Asahi Linux).
 
 ```
 AppRun                starts python/bin/python3 -m installer.gui (no bytecode written into the read-only mount)

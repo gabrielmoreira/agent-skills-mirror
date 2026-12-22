@@ -94,7 +94,7 @@ The rules OpenKnowledge code cites as `precedent #<name>`, or as `precedent #<na
 ## Project locality for LLM-functional resources
 
 - `project-local-llm-resources`: Project locality for LLM-functional + reproducibility-sensitive resources. Sub-rules: `functional-dependency`, `clone-test`.
-- `reduced-motion-on-overlays`: Every overlay primitive carries the reduced-motion opt-in on its own popup, the kit's only divergence from shadcn's upstream motion, and new or touched controls use the Base UI kit.
+- `reduced-motion-on-overlays`: Every overlay primitive carries the reduced-motion opt-in on its own popup, the kit's only divergence from shadcn's upstream motion, and controls use the Base UI kit.
 
 ## Category-aware overlay placement — generic dialogs center, command/search palettes top-anchor
 
@@ -134,7 +134,7 @@ The rules OpenKnowledge code cites as `precedent #<name>`, or as `precedent #<na
 
 ## Project scope moves as one unit
 
-- `project-scope-as-one-unit`: On the shell (Cloud web and every desktop window) a brain switch happens in place, so per-brain client state moves with the brain as one unit: React state lives under the brain boundary, module state clears itself from a registered reset, and server data is keyed by its scope.
+- `project-scope-as-one-unit`: On the shell (Cloud web and every desktop window) a brain switch happens in place, so per-brain client state moves with the brain as one unit: React state lives under the brain boundary (except the desktop window's agent panel, which keeps each place's chats mounted above it, pinned to their place), module state clears itself from a registered reset (a store keyed by chat registers one too, which drops only the chats no window holds), and server data is keyed by its scope.
 
 ## Settings forms, writes and project actions
 

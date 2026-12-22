@@ -40,20 +40,22 @@ tract up in the CDFI Fund's NMTC Low-Income Community (LIC) eligibility table.
 - Anything requiring the *official* CDFI Fund allocation decision — this is a
   screening/eligibility lookup, not an allocation award or legal determination.
 - Historic Tax Credit, LIHTC, or Opportunity Zone *investment* structuring
-  (OZ *flag* is reported by the mapper, but OZ deal mechanics are `oz-tracker`).
+  (the mapper reports a 2018-round OZ *flag*. OZ deal mechanics are outside this
+  plugin. `oz-tracker` models QOF benefits, but with known errors: do not relay its
+  figures as a tax result).
 - NMTC transaction / credit / capital-stack modeling beyond the screener's
   first-pass estimate — that depth lives in `nmtc-calc`.
 
 ## Install
 
 ```
-pip install "nmtc-mapper>=0.6.1" nmtc-screener
+pip install "nmtc-mapper>=0.6.2" "nmtc-screener>=0.1.1"
 ```
 
-Verified 2026-09-14 (PyPI) against **`nmtc-mapper>=0.6.1`** (resolved 0.6.1,
-published 2026-09-14) and **nmtc-screener 0.1.0** (`nmtc-calc 0.2.1` is pulled
-in as a dependency). Quote the floor, not the resolved point version — the point
-version moves on every release and this line does not. The `>=0.6.1` floor is
+Verified 2026-12-21 (PyPI) against **`nmtc-mapper>=0.6.2`** (resolved 0.6.2,
+published 2026-12-21) and **`nmtc-screener>=0.1.1`** (resolved 0.1.1; it requires
+`nmtc-calc>=0.3.0`). Quote the floor, not the resolved point version — the point
+version moves on every release and this line does not. The `>=0.6.2` floor is
 not cosmetic — 0.4.0 is where `nmtc_eligible` became tri-state (see below), 0.4.1
 binds the geocoder vintage to the eligibility table's 2020 tract basis (see Data
 dependencies & fragility), **0.4.2 is the release that stopped reporting 168
@@ -62,8 +64,9 @@ stopped returning a confident `False` for every unconfirmed Opportunity Zone and
 for every field of a tract it never read**, **0.6.0 is the release whose
 `eligibility_status` vocabulary this skill describes** — it added a fifth value,
 `not-covered-territory`, and exported the vocabulary as a constant (see the
-fifth reason below) — and **0.6.1 is the release that can still download the
-CDFI Fund eligibility table at all** (see the sixth reason below). A reader on
+fifth reason below) — and **0.6.2 is the release that can still download the
+CDFI Fund eligibility table, and that withdrew false Opportunity Zone 2.0 text**
+(see the sixth and seventh reasons below). A reader on
 0.3.x following this skill's third-state guidance would never see `None`,
 because 0.3.x collapses "could not determine"
 into `False`; a reader on 0.5.0 following this skill's five-way guidance would
@@ -105,22 +108,24 @@ subset of the 1,422 and all 104 are column C YES in both files. The argument
 above therefore stands on both files; what moves is `is_high_migration_rural`'s
 True count, nothing else.
 
-*Provenance, stated precisely because this round turns on it: 1,318, the 104,
-85.7%–134.4%, and 0-of-85,395 are **derived from `nmtc-mapper` 0.6.1's pinned
-constants and source comments** (read 2026-09-14), **not** re-measured against a
-live table — this session has no route to `cdfifund.gov`. 1,422 and the 168 are
-the **July-2026 file's** figures, measured on 0.5.0 in an earlier session.*
+*Provenance: 1,318 and the 168 were **measured on 0.6.2 against the live table**
+on 2026-12-21. The 104, 85.7%–134.4%, and 0-of-85,395 compare two editions of the
+file; they are **derived from `nmtc-mapper` 0.6.1's pinned constants and source
+comments** (read 2026-09-14), not re-measured. 1,422 is the **July-2026 file's**
+figure, measured on 0.5.0 in an earlier session.*
 
-**A pre-0.4.2 install does not answer at all — and since 2026-09-03 it fails one
-step earlier than this skill used to say.** The Fund moved the C/N boundary in
+**A 0.4.0–0.4.1 install does not answer at all — and since 2026-09-03 it fails one
+step earlier than this skill used to say.** (0.3.3 and older are worse: on a fresh
+install they answer from sample data. See the sixth reason.) The Fund moved the C/N boundary in
 **July 2026**, folding the high-migration-rural route into column C and renaming
 that column's header. 0.4.1 pins column C's exact *pre*-July-2026 header string,
 so against the **July-2026** workbook — while that file was still being served at
 the URL 0.4.1 pins — its positional header validation raised
 `EligibilitySchemaError` at column index 2 and loaded nothing. That is no longer
-the error a reader will see. On **2026-09-03** the Fund retired that URL, and the
-retired route answers **403**; 0.4.1 still pins the dead literal, so on a **cold
-start today** it fails at *download* — `EligibilityDownloadError` naming the 403 —
+the error a reader will see. On **2026-09-03** the Fund retired that URL (it
+answered **403** then and answers **404** as of 2026-12-21); 0.4.1 still pins the
+dead literal, so on a **cold start today** it fails at *download* —
+`EligibilityDownloadError` naming the HTTP status —
 and never reaches the header guard at all. The schema path survives in exactly one
 case: a machine with a **warm** `~/.nmtcmapper/cache/` holding the July-2026
 workbook, where the loader returns the cached file without downloading and the
@@ -128,14 +133,15 @@ header check then raises `EligibilitySchemaError`. The 168-tract divergence was
 real against the pre-July-2026 edition; after it the same defect presents as a
 hard load failure — download if cold, schema if warm. Either way 0.4.2 is the
 release that reads `C or N` and is therefore correct on both sides of the boundary
-move, and `>=0.6.1` is the floor that can load anything at all.
+move, and `>=0.6.2` is the floor that can load anything at all.
 
-*Provenance: **derived, not executed.** The download-before-parse control flow,
+*Provenance: the cold start was **executed** on 2026-12-21 (0.4.1 from PyPI, empty
+`HOME`: `EligibilityDownloadError`, 404). The warm-cache path is **derived, not
+executed**: the download-before-parse control flow,
 the retired URL literal and column index 2's two header strings were read from the
 `nmtc-mapper` **0.4.1 and 0.6.1 sdists** on **2026-09-14**
 (`nmtcmapper/data/loader.py`, `nmtcmapper/data/schema.py`,
-`nmtcmapper/exceptions.py`). No 0.4.1 install was run and no request was made to
-`cdfifund.gov` — this session has no route to it.*
+`nmtcmapper/exceptions.py`).*
 
 **The fourth reason is the same defect one field over, and it is why the floor
 moved to `>=0.5.0`.** Through 0.4.3 `is_opportunity_zone` was a plain `bool`, so
@@ -163,11 +169,11 @@ jurisdictions are outside the loaded table's universe by scope (see the
 vintage-scope rule). 0.6.0 separates the two with a fifth value,
 **`not-covered-territory`**, and exports the whole vocabulary as
 **`nmtcmapper.ELIGIBILITY_STATUS_VALUES`** so a caller can bind to it instead of
-retyping it. Executed this session on 0.6.0 installed from PyPI:
+retyping it. Executed 2026-12-21 on 0.6.2 installed from PyPI:
 
 ```
 >>> nmtcmapper.__version__
-'0.6.0'
+'0.6.2'
 >>> nmtcmapper.ELIGIBILITY_STATUS_VALUES
 ('verified-eligible', 'verified-ineligible', 'not-found', 'not-covered-territory', 'geocode-failed')
 ```
@@ -178,14 +184,34 @@ be installed is the same defect as this skill's own pre-0.6.0 list was — one
 enumeration copied into prose and left behind by the package — which is why the
 floor moved with the vocabulary rather than after it.
 
-**The sixth reason is why the floor is `>=0.6.1`, and it has nothing to do with
-vocabulary: `>=0.6.0` is a floor that admits an install which cannot load its
-data.** On 2026-09-03 the CDFI Fund retired the workbook URL that every release
-through 0.6.0 pins, and that URL now answers **403**; 0.6.1 retargets the loader
-to the replacement. A reader who resolves `>=0.6.0` to 0.6.0 gets
-`EligibilityDownloadError` on the first cold call and no answer to any question
-in this skill. Whoever raises this floor next: it is a data-availability floor,
-not version hygiene — see the dated note under Data dependencies & fragility.
+**The sixth reason is data availability: no release below 0.6.2 can download the
+eligibility table on a fresh install, and the oldest ones answer anyway.** Every
+release through 0.6.1 pins a cdfifund.gov URL that now answers **404**. Executed
+2026-12-21, all 17 releases, each installed from PyPI with an empty `HOME`:
+
+| release | URL it pins | on a fresh install |
+|---|---|---|
+| 0.1.0–0.3.0 | a 2024-08 `.xlsx` | prints "Download failed", loads **12 built-in sample tracts**, and answers from them |
+| 0.3.1–0.3.3 | the August-2025 `.xlsb`, retired 2026-09-03 | the same |
+| 0.3.4–0.6.0 | the August-2025 `.xlsb` | raises `EligibilityDownloadError` (*"not found (404)"*) |
+| 0.6.1 | the September-2026 `.xlsx` by the `?file=` route, since dropped | raises `EligibilityDownloadError` |
+| 0.6.2 | the same file by the path route | loads 85,395 tracts |
+
+**Releases before 0.3.4 therefore return false negatives.** All eight report
+`36005023702` as `❌ NO` / `INELIGIBLE`; it is eligible, Severe Distress. Nothing in
+the result says it came from sample data. **If a user has a "not eligible" answer
+from 0.3.3 or older, do not rely on it: re-run it on 0.6.2.**
+
+**The seventh reason is false text: 0.6.0 and 0.6.1 print Opportunity Zone 2.0
+lines that are wrong.** For tracts on Treasury's March 2026 list, `summary()` said
+the designations had not been made. That has been false since Treasury announced the
+designations on 2026-11-05. For tracts off that list it printed a flat NO, although
+Notice 2026-67 §2.02(4)-(5) later recognized 130 of them as eligible for
+nomination. A warm cache lets those releases keep running and keep printing it.
+0.6.2 withdraws the text; its status keys, field names and return values are
+unchanged. The current labels are `OZ 2.0 March list:` and
+`Rural status (OZ 2.0 list):`. If an OZ 2.0 line carries any other label, the
+install is stale: do not relay the line; upgrade.
 
 Import names (dist name ≠ import name):
 
@@ -224,7 +250,7 @@ verified-eligible  |  verified-ineligible  |  not-found  |  not-covered-territor
 ```
 
 `not-found`, `not-covered-territory` and `geocode-failed` are the **three**
-indeterminate cases — executed this session on 0.6.0, `nmtc_eligible is None`
+indeterminate cases — executed 2026-12-21 on 0.6.2, `nmtc_eligible is None`
 on exactly those three and on no other. `summary()` prints indeterminate results
 with an inline qualifier on the eligibility line itself — `❓ UNKNOWN — …
 (indeterminate, NOT ineligible)` for the first and last, `🚫 NOT COVERED — …`
@@ -275,8 +301,8 @@ ever read for. **Six fields are `Optional[bool]` in 0.5.0:**
 
 **The rule that ties them together: when `eligibility_status` is `not-found`,
 `not-covered-territory` or `geocode-failed`, every tract-derived field is
-`None`, because nothing was read.** Re-derived by execution on 0.6.0 this
-session, across `EligibilityResult` and `enrich_dataframe` on all five statuses:
+`None`, because nothing was read.** Re-derived by execution on 0.6.2
+(2026-12-21), across `EligibilityResult` and `enrich_dataframe` on all five statuses:
 the four supporting booleans are `None` on exactly those three statuses and
 non-`None` on the two verified ones. For a tract that *was* found, a `False` on
 the four supporting booleans is unchanged and fully supportable — it is the
@@ -316,7 +342,7 @@ The hard failure rule above governs a tool that *errors*. This rule governs a
 lookup that *succeeds and returns UNKNOWN* (`nmtc_eligible is None`,
 `distress_level == "unknown"`, `eligibility_status` in `{not-found,
 not-covered-territory, geocode-failed}` — three values, re-derived by execution
-on 0.6.0 this session, not from a docstring). An unknown verdict is a **result,
+on 0.6.2, not from a docstring). An unknown verdict is a **result,
 not an error** — and it must be reported as its own answer:
 
 - Report it as **"NMTC eligibility could not be determined for this tract"**,
@@ -529,16 +555,11 @@ the package *does* return.
 Distress alone — it is **any one of four**: Deep Distress, NMTC Native Areas,
 **High Migration Rural Counties**, and U.S. Island Areas. A `deep_distress=False`
 says nothing about the other three. **High-migration-rural-and-not-deep is a
-large set that a `deep_distress=False` hides**: on the **July-2026 file** it was
-**1,185 tracts**, and `is_high_migration_rural` is a field this package returns
-— so here too a negative on the flag the label names is not a negative on the
-commitment. *The September-2026 figure has not been counted, and none is
-asserted here: that file narrows the high-migration-rural column to 1,318, but
-how many of the 104 dropped tracts were deep-distress is pinned nowhere in
-`nmtc-mapper` 0.6.1, so the current value lies somewhere in **1,081–1,185** and
-cannot be narrowed without the workbook. The deep column itself is byte-identical
-between the two files (77,334 / 8,061), which fixes the deep set but not this
-intersection.*
+large set that a `deep_distress=False` hides**: **1,096 tracts** on the Fund's
+September-2026 file (counted on 0.6.2, 2026-12-21; it was 1,185 on the July-2026
+file, whose high-migration-rural column was broader) — and
+`is_high_migration_rural` is a field this package returns, so here too a negative
+on the flag the label names is not a negative on the commitment.
 
 **The two commitments nest, and the Fund says so as a rule** — *"A QLICI that
 meets this commitment will also automatically meet the commitment made in
@@ -572,13 +593,10 @@ result.summary()          # prints a formatted block; returns None
 print(result.eligibility_status)   # -> 'verified-eligible'
 ```
 
-Actual output this session (nmtc-mapper **0.6.0** from PyPI, live Census
-geocoder; the CDFI Fund workbook was the Aug-2025b edition read from a
-pre-existing `~/.nmtcmapper/cache/`, because **the URL 0.6.0 pins no longer
-serves it** — see the dated note under Data dependencies & fragility — 85,395
-tracts, 8,764 OZ tracts and 85,529 OZ 2.0 tracts loaded). Every line that this
-block showed on 0.5.0 re-executed **unchanged**; **the two trailing lines are
-the ones 0.6.0 added**, and that is the release:
+Actual output, 2026-12-21 (nmtc-mapper **0.6.2** from PyPI in a fresh virtual
+environment with an empty `HOME`: live Census geocoder, live downloads; 85,395
+tracts, 8,764 2018-round OZ tracts and 85,529 OZ 2.0 rows loaded). Against the
+0.6.0 recording only the two trailing OZ 2.0 lines changed:
 
 ```
 NMTC Eligibility Result
@@ -596,23 +614,18 @@ NMTC Eligibility Result
   Opportunity Zone: ❓ NOT CONFIRMED — not on the 2018 designation list, which is
                     2010-tract-based (indeterminate, NOT "not an Opportunity Zone")
   High Migration:   No
-  OZ 2.0 Eligible:  ✅ YES — eligible to be NOMINATED as a 2027 QOZ (not designated;
-                    no tract is designated yet)
-  Rural-Area QOZ:   ❌ NO — eligible, but not comprised entirely of a rural area
+  OZ 2.0 March list: ✅ YES — on Treasury's March 2026 eligible-tract list. This field
+                     does not report 2027-2036 designation; see Notice 2026-67
+  Rural status (OZ 2.0 list): ❌ NO — on the March 2026 list, but that file determined it
+                              is not comprised entirely of a rural area. This field does
+                              not report 2027-2036 designation; see Notice 2026-67
 ```
 
 `eligibility_status` is `verified-eligible`. Tract `36005023702` verified
 **present** in the live 2016–2020 table this session.
 
-**The two `OZ 2.0` lines are new in 0.6.0 and this skill does not yet document
-them.** They come from Treasury's Opportunity Zone 2.0 nomination-eligibility
-file (a second table on a second scheme, held separately from the eligibility
-table) and are carried on the result as `is_oz2_nomination_eligible`,
-`is_rural_area_qoz_eligible`, `oz2_nomination_status` and `oz2_inputs_missing`.
-Quote the two lines as the package printed them and do not interpret them
-beyond that until a later revision of this skill carries their methodology
-(`nmtcmapper/methodology/oz2_nomination_eligibility.md` in the installed
-package).
+The last two lines are governed by the **OZ 2.0 rule** below. Read it before
+relaying them.
 
 **The `Description:` line is the package's own string, reproduced verbatim — read
 it through the commitment-basis rule.** `DISTRESS_LEVELS["severe"]` reads
@@ -633,7 +646,7 @@ plain `bool` and a `False` could not distinguish not-designated from a 2010/2020
 vintage miss. The package now carries the qualifier itself: executed this
 session on 0.5.0, `36005023702` returns `is_opportunity_zone is None` and
 `opportunity_zone_status == 'not-confirmed'`. **Report it as "not confirmed as
-an Opportunity Zone"** — which is what the line says. Still never write "not an
+a 2018-round Opportunity Zone"** — which is what the line says. Still never write "not an
 Opportunity Zone": the underlying ambiguity has not gone away, it has been made
 visible. The qualifier is printed **inline on the same line**, so quoting the
 line alone carries it; do not strip the second line when copying.
@@ -669,34 +682,28 @@ package constant into prose.
 **`is_high_migration_rural` is the field that exposes a stale install.** It is
 one of the three routes to LIC status (§45D(e)(5)), and pre-0.4.2 the package
 surfaced it while excluding it from the verdict — see the install note. On a
-pre-0.4.2 install one of three things happens, and **all three mean the
+0.4.0–0.4.1 install one of three things happens, and **all three mean the
 eligibility verdict is wrong or absent**: on a **cold start** it never gets a file
-at all — the URL it pins was retired on 2026-09-03 and answers **403**, so it
+at all — the URL it pins was retired on 2026-09-03 and answers **404**, so it
 raises `EligibilityDownloadError` before any header is read; from a **warm cache**
 holding the **July-2026** workbook it reaches the header guard and raises
 `EligibilitySchemaError` at column index 2, returning nothing; from a cached
 **pre**-July-2026 workbook it returns `is_high_migration_rural=True` alongside
-`nmtc_eligible=False` — a result contradicting itself. The remedy for all three is
-the same: **upgrade to the `>=0.6.1` floor.** Check it with tract
-**`01013953500`**, the first of the 168 — on **0.6.1**, against the Fund's
-September-2026 file, it returns `nmtc_eligible=True`,
+`nmtc_eligible=False` — a result contradicting itself. (On a cold
+start 0.3.4 raises the same download error, but it has no header check; 0.3.3 and
+older answer from 12 sample tracts. See the sixth reason.) The remedy is
+the same in every case: **upgrade to the `>=0.6.2` floor.** Check it with tract
+**`01013953500`**, the first of the 168. Executed 2026-12-21 on **0.6.2** against
+the Fund's September-2026 file, it returns `nmtc_eligible=True`,
 `is_high_migration_rural=True`, `distress_level='lic'`,
-`eligibility_status='verified-eligible'`. **That expectation is derived from
-0.6.1's pinned constants and test fixtures, not re-executed** — this session has
-no route to `cdfifund.gov`, so treat it as a prediction the package should
-satisfy rather than a recording. It is derivable because 0.6.1's own fixture
-records the tract as Butler County AL, non-metro, poverty 15.0%, MFI 0.8377:
-that fails both the ≥20%-poverty and ≤80%-AMI prongs, which is what puts it in
-the (80%, 85%] §45D(e)(5) band, and at 83.77% it sits at MFI ≤ 85% — inside the
-1,318 the September file keeps, not the 104 it dropped, every one of which is at
-MFI ≥ 85.7%. If the four values do not come back, that is a finding worth
-reporting, not a stale note.
-The pre-0.4.2 load failure is **derived, not
-executed**: read from the `nmtc-mapper` 0.4.1 sdist on 2026-09-14,
-`download_eligibility_file()` raises `EligibilityDownloadError` on the retired
-URL's 403 and returns before `_validate_xlsb_header()` can run, so a cold start
-today fails at the download. The `EligibilitySchemaError` naming column index 2's
-renamed header is what 0.4.1 did against the **July-2026** workbook while it was
+`eligibility_status='verified-eligible'`, with poverty 15.0% and AMI ratio 83.8%:
+it fails both the ≥20%-poverty and ≤80%-AMI prongs and qualifies only through
+§45D(e)(5). If those four values do not come back, that is a finding worth
+reporting.
+The cold-start failure was executed on 0.3.4, 0.4.0 and 0.4.1 on 2026-12-21. The
+warm-cache failure is **derived, not executed**, from the 0.4.1 sdist read on
+2026-09-14: the `EligibilitySchemaError` naming column index
+2's renamed header is what 0.4.1 did against the **July-2026** workbook while it was
 served, and what it still does from a warm cache holding that file.
 
 **`is_nmtc_native_area` was REMOVED in 0.5.0 — and Native Area status cannot be
@@ -742,6 +749,70 @@ for the criterion, and say plainly that the mapper does not carry it.
 Note `.summary` is a **method** — call `result.summary()`. `result.summary`
 alone returns the bound method object, not the text.
 
+## The OZ 2.0 rule (non-negotiable)
+
+`summary()` prints up to three Opportunity Zone facts about two different rounds.
+**None of them says whether a tract is a 2027 QOZ**, and nothing else in this
+package does either.
+
+| line | what it reports |
+|---|---|
+| `Opportunity Zone:` | the **2018 round**: membership in the December 2018 designation list. Those zones run through **2028-12-31** (Puerto Rico: **2027-12-31**; Notice 2026-40, section 2). |
+| `OZ 2.0 March list:` | whether the tract is on **Treasury's March 2026 list of tracts eligible for nomination**. Not designation. |
+| `Rural status (OZ 2.0 list):` | what that same March 2026 file determined about rural status, for tracts on the list only. A ✅ does not make the tract a rural QOZ. |
+
+**The designations exist, and they are somewhere else.** Treasury announced them
+on 2026-11-05. The complete list is the Appendix to **IRS Notice 2026-67**
+(`irs.gov/pub/irs-drop/n-26-67.pdf`): 6,576 tracts, in effect 2027-01-01 through
+2036-12-31. Treasury also publishes them as a spreadsheet, linked as "2027 QOZ Designations" on
+`home.treasury.gov/policy-issues/tax-policy/data-transparency/qualified-opportunity-zones`.
+nmtc-mapper loads neither.
+
+When you relay an OZ 2.0 line, or the user asks about 2027 zones, say three things:
+
+1. **What the line reports:** "Tract 36005023702 is on Treasury's March 2026 list
+   of tracts eligible for nomination."
+2. **What it does not report:** "That is not designation, and this tool does not
+   check designation."
+3. **Where the answer is:** "The 2027 designations are published. Check the tract
+   against the Notice 2026-67 Appendix or Treasury's designations file."
+
+Say all three even when the printed line is silent: the `NOT LISTED`,
+`NOT DETERMINED — tract absent …`, `UNKNOWN` and Connecticut `REFUSED` lines do
+not all carry the package's own designation caveat.
+
+**Never state that a tract is, is not, probably is, or probably is not a 2027 QOZ
+on the strength of this package**, whichever line it printed. If the user has
+checked the designation list, the finding is theirs: attribute it to that list.
+
+Per `oz2_nomination_status` (the key names claim more than the values mean, so
+report the meaning and do not quote the key as a finding):
+
+| `oz2_nomination_status` | report it as |
+|---|---|
+| `eligible-for-nomination` | "on Treasury's March 2026 eligible-tract list" |
+| `ineligible-on-treasury-inputs` | "not on Treasury's March 2026 list" — not "ineligible": Notice 2026-67 §2.02(4)-(5) later added 130 off-list tracts |
+| `ineligible-no-inputs-published` | the same, plus "that file had no poverty or income figure for this tract" |
+| `refused-connecticut-scheme` | "not answerable from this tract ID": Treasury keys Connecticut on planning regions (`09110`–`09190`), and this package's NMTC table on the legacy counties (`09001`–`09015`). The Notice 2026-67 Appendix uses the planning-region IDs too, so the user must look up that ID (below); searching for the legacy ID finds nothing |
+| `not-determined` | "that tract ID has no row in Treasury's March 2026 file" |
+| `no-tract` | "unknown — no census tract was resolved" |
+
+**Getting a Connecticut planning-region tract ID.** Two routes:
+
+- **From an address:** the Census Geocoder (`geocoding.geo.census.gov/geocoder/`,
+  "Find Geographies") with benchmark `Public_AR_Current` and vintage
+  `Current_Current`. Do not reuse this package's geocode: it asks for the 2020
+  vintage, which returns the legacy ID. 550 Main St, Hartford is `09003502100` on
+  the 2020 vintage and `09110502100` on the current one (executed 2026-12-21).
+- **From a legacy tract ID:** only the county part changes. Keep the last six digits
+  and look for them under `09110`–`09190`; Census's `rel2022` file
+  `acs22_cousub22_blkgrp20_st09.txt` gives the planning region for each 2020 block
+  group. Checked 2026-12-21: all 61 Connecticut tracts in the Notice 2026-67
+  Appendix have exactly one match by those six digits in this package's table, and
+  Census's file puts each match in the planning region the Appendix lists. Confirm
+  the region before reporting: `990000` and `990100` (water) repeat across counties,
+  and `09009343101` spans two regions.
+
 ## Worked example — verified-ineligible tract + the NaN honesty rule (executed)
 
 A tract that is **present in the table with an explicit NO flag** — distinct
@@ -765,7 +836,7 @@ print(r.nmtc_eligible, r.distress_level, r.poverty_rate, r.ami_ratio)
 print(r.eligibility_status, "| tract_found:", r.tract_found)
 ```
 
-Actual output this session (0.6.0):
+Actual output, 2026-12-21 (0.6.2):
 
 ```
 False ineligible nan nan
@@ -776,7 +847,7 @@ verified-ineligible | tract_found: True
 income or poverty estimate for this tract (see the FAQ Q2 reasons above) —
 render them "not available," never invent a number. **As of 0.5.0 `summary()`
 does this for you**, and says which kind of missing it is; `r.summary()` on this
-tract prints (executed this session on 0.6.0, whole block):
+tract prints (executed 2026-12-21 on 0.6.2, whole block):
 
 ```
 NMTC Eligibility Result
@@ -794,10 +865,13 @@ NMTC Eligibility Result
   Opportunity Zone: ❓ NOT CONFIRMED — not on the 2018 designation list, which is
                     2010-tract-based (indeterminate, NOT "not an Opportunity Zone")
   High Migration:   No
-  OZ 2.0 Eligible:  ❌ NO — not an eligible LIC on the 2020-2024 ACS / 2020 DECIA
-                    inputs Treasury used
-  Rural-Area QOZ:   ❓ NOT DETERMINED — Treasury determines rural status only for
-                    ELIGIBLE tracts, and this tract is not one
+  OZ 2.0 March list: ➖ NOT LISTED — not on Treasury's March 2026 eligible-tract list.
+                     Notice 2026-67 §2.02(4)-(5) later added 130 tracts, so
+                     this is not a final eligibility determination
+  Rural status (OZ 2.0 list): ❓ NOT DETERMINED — Treasury's March 2026 file determines
+                              rural status only for tracts on its eligible list, and this
+                              tract is not on it. This field does not report 2027-2036
+                              designation; see Notice 2026-67
 ```
 
 Through 0.4.3 those two lines rendered as `nan%` for all 1,583 poverty / 2,358
@@ -825,7 +899,7 @@ print(r.nmtc_eligible, r.distress_level, r.eligibility_status, r.tract_found)
 r.summary()
 ```
 
-Actual output this session (0.6.0):
+Actual output, 2026-12-21 (0.6.2):
 
 ```
 None unknown not-found False
@@ -847,8 +921,8 @@ NMTC Eligibility Result
   Opportunity Zone: ❓ NOT CONFIRMED — not on the 2018 designation list, which is
                     2010-tract-based (indeterminate, NOT "not an Opportunity Zone")
   High Migration:   ❓ UNKNOWN — tract not read
-  OZ 2.0 Eligible:  ❓ NOT DETERMINED — tract absent from Treasury's 85,529-row universe
-  Rural-Area QOZ:   ❓ NOT DETERMINED — tract absent from Treasury's universe
+  OZ 2.0 March list: ❓ NOT DETERMINED — tract absent from Treasury's 85,529-row universe
+  Rural status (OZ 2.0 list): ❓ NOT DETERMINED — tract absent from Treasury's universe
 ```
 
 **This block is why the floor moved to `>=0.5.0`.** On 0.4.3 the same call
@@ -879,7 +953,7 @@ files and to CIMS for geocoding; do the same rather than reporting "not
 eligible."
 
 The same third state reaches you from `check_address` when an address does not
-geocode. Executed this session on 0.6.0 against the live Census geocoder with a
+geocode. Executed 2026-12-21 on 0.6.2 against the live Census geocoder with a
 deliberately unresolvable address:
 
 ```python
@@ -907,8 +981,8 @@ NMTC Eligibility Result
   Non-Metro:        ❓ UNKNOWN — tract not read
   Opportunity Zone: ❓ UNKNOWN — no census tract resolved
   High Migration:   ❓ UNKNOWN — tract not read
-  OZ 2.0 Eligible:  ❓ UNKNOWN — no census tract resolved
-  Rural-Area QOZ:   ❓ UNKNOWN — no census tract resolved
+  OZ 2.0 March list: ❓ UNKNOWN — no census tract resolved
+  Rural status (OZ 2.0 list): ❓ UNKNOWN — no census tract resolved
 ```
 
 On this branch `opportunity_zone_status == 'no-tract'` (0.5.0) — through 0.4.3
@@ -930,7 +1004,7 @@ print(r.nmtc_eligible, r.distress_level, r.eligibility_status, r.tract_found)
 r.summary()
 ```
 
-Actual output this session (0.6.0):
+Actual output, 2026-12-21 (0.6.2):
 
 ```
 None unknown not-covered-territory False
@@ -956,10 +1030,11 @@ NMTC Eligibility Result
   Opportunity Zone: ❓ NOT CONFIRMED — not on the 2018 designation list, which is
                     2010-tract-based (indeterminate, NOT "not an Opportunity Zone")
   High Migration:   ❓ UNKNOWN — tract not read
-  OZ 2.0 Eligible:  ✅ YES — eligible to be NOMINATED as a 2027 QOZ (not designated;
-                    no tract is designated yet)
-  Rural-Area QOZ:   ✅ YES — Treasury determined this eligible tract is comprised
-                    entirely of a rural area
+  OZ 2.0 March list: ✅ YES — on Treasury's March 2026 eligible-tract list. This field
+                     does not report 2027-2036 designation; see Notice 2026-67
+  Rural status (OZ 2.0 list): ✅ YES — Treasury's March 2026 file determined this listed
+                              tract is comprised entirely of a rural area. This field does
+                              not report 2027-2036 designation; see Notice 2026-67
 ```
 
 Report this as: *"nmtc-mapper does not cover Guam — tract 66010950100 is
@@ -969,24 +1044,24 @@ in CIMS."* Not "could not be found," not "unknown," and never "ineligible."
 The `Description` line is the verbatim value of `NOT_COVERED_DESCRIPTION` in
 `nmtcmapper/eligibility/checker.py`, selected by `distress_description` on
 `eligibility_status` rather than on `distress_level` — which stays `"unknown"`,
-because a coverage boundary is not a distress finding. Note the last two lines:
-Treasury's OZ 2.0 universe (85,529 rows) *does* include the 133 Island Area
-tracts, so the same GEOID this table cannot see is answered on the OZ 2.0 side
-— two tables, two universes, and the skill does not yet document the second.
+because a coverage boundary is not a distress finding. The last two lines are
+answered because Treasury's March 2026 file (85,529 rows) *does* include the 133
+Island Area tracts: two tables, two universes. They still report that list and not
+designation (OZ 2.0 rule).
 
-## Input shape — a GEOID is the 11-digit, zero-padded string (0.6.0 does not normalize)
+## Input shape — a GEOID is the 11-digit, zero-padded string (0.6.2 does not normalize)
 
 `check_tract` and the `tract_col` path of `enrich` take the tract GEOID as the
 **11-character, zero-padded string** `SSCCCTTTTTT` — `"06037101110"`, not
 `"6037101110"` and not the int `6037101110`. The package applies **no
-normalization** (0.6.0's own Known-limitations entry says so and defers
-`zfill` to 0.7.0), and both of its internal tables are keyed on the padded form.
+normalization** (0.6.0's Known-limitations entry says so and defers
+`zfill` to 0.7.0; 0.6.2 behaves the same), and both of its internal tables are keyed on the padded form.
 So the leading-zero-stripped shape — **which is the shape Excel, CSV readers and
 `int` columns emit for every state whose FIPS begins with 0** (AL 01, AK 02,
 AZ 04, AR 05, CA 06, CO 08, CT 09) — misses the table and comes back
 `not-found`. It fails safe (`nmtc_eligible is None`, never a fabricated
 `False`), but it is a wrong "unknown" for a tract the table actually has.
-Executed this session on 0.6.0 against the live table:
+Executed 2026-12-21 on 0.6.2 against the live table:
 
 ```
 "06037101110" -> verified-ineligible   nmtc_eligible=False  tract_found=True
@@ -1025,7 +1100,7 @@ r = ns.run_screening(
 print(r.qualification_likelihood, r.qualification_score)
 ```
 
-Actual output this session (nmtc-screener 0.1.0):
+Actual output, 2026-12-21 (nmtc-screener 0.1.1, nmtc-calc 0.3.0):
 
 ```
 HIGH 95
@@ -1049,6 +1124,40 @@ underwriting.
 location, total_project_cost, project_type, annual_revenue, lic_status)`. The
 `ScreeningResult` also carries `estimated_allocation`, `transaction_result`,
 `credit_result`, `subsidy_result`, and a `plain_english_summary`.
+
+### Refused figures: report the refusal, never a number
+
+The screener has no input for B-loan forgiveness or for the borrower's alternative
+interest rate, so nmtc-calc refuses the figures that depend on them. Continuing
+the example above:
+
+```python
+s = r.subsidy_result
+for f in ("net_subsidy", "net_subsidy_pct", "interest_savings_to_unwind"):
+    print(f, getattr(s, f), "|", s.refused[f])
+```
+
+Actual output, 2026-12-21:
+
+```
+net_subsidy None | REFUSED: b_loan_forgiveness_rate not supplied (it has no default)
+net_subsidy_pct None | REFUSED: b_loan_forgiveness_rate not supplied (it has no default)
+interest_savings_to_unwind None | REFUSED: qalicb_alternative_borrowing_rate not supplied
+```
+
+- **Report a refused figure as "not computed", with the reason from
+  `subsidy_result.refused`.** For example: *"Net subsidy: not computed —
+  b_loan_forgiveness_rate not supplied (it has no default)."*
+- **`None` here is never 0.** Do not write `$0`, `0%` or "no subsidy", and do not
+  leave the line out.
+- **Never compute the figure yourself**, for example as investor equity less the
+  CDE fee. That assumes the B loan is forgiven, and forgiveness is a negotiated
+  exit term. nmtc-screener 0.1.0 made that assumption; 0.1.1 withdrew it.
+- **`blended_qlici_coupon` is a coupon** — the principal-weighted average of the A-
+  and B-loan rates. It leaves out every fee, so it does not tell the borrower what
+  the financing costs.
+- A user who has a negotiated forgiveness rate or an alternative borrowing rate can
+  supply it to `nmtc-calc` directly. `run_screening` accepts neither.
 
 **`lic_status` is the user's assertion, not a lookup.** If the user has not
 confirmed LIC status, either run `nmtcmapper` first and pass the real answer, or
@@ -1079,16 +1188,24 @@ is only as honest as this input.
   of *tracts* is not the 85% or the 20% commitment, which are shares of a CDE's
   QLICI **dollars**. If you are about to divide, re-read the commitment-basis
   rule — that is the substitution it exists to stop.
-- **OZ status is asymmetric, and as of 0.5.0 the package says so itself — read
+- **OZ 2.0 lines follow the OZ 2.0 rule**: list membership, never designation, and
+  point the user to the published designations.
+- **2018-round OZ status is asymmetric, and as of 0.5.0 the package says so itself — read
   `opportunity_zone_status`, not the boolean.** NMTC eligibility and OZ status
   are independent, so report OZ separately either way. The property is a
   three-way string and each value has exactly one honest rendering:
 
   | `opportunity_zone_status` | `is_opportunity_zone` | report it as |
   |---|---|---|
-  | `designated` | `True` | **"a designated Opportunity Zone"** — may be stated as fact |
-  | `not-confirmed` | `None` | **"not confirmed as an Opportunity Zone"** — never "not an Opportunity Zone" |
+  | `designated` | `True` | **"a designated Opportunity Zone (2018 round, through 2028-12-31; Puerto Rico 2027-12-31)"** — may be stated as fact |
+  | `not-confirmed` | `None` | **"not confirmed as a 2018-round Opportunity Zone"** — never "not an Opportunity Zone" |
   | `no-tract` | `None` | **"unknown — no census tract was resolved"** (the address did not geocode) |
+
+  This property covers the 2018 round only. From 2027-01-01 until the 2018 round ends
+  (2028-12-31; Puerto Rico 2027-12-31) a tract can be in the 2018 round, the 2027
+  round, both or neither; after that, only the 2027 round is in effect. So no value of
+  it is a complete OZ answer after 2026-12-31, and `designated` is not a current zone
+  for an investment dated after the 2018 round ends.
 
   **`is_opportunity_zone` is `Optional[bool]` and a `False` is never
   returnable** — so the caveat is now carried by the type and by `summary()`'s
@@ -1150,37 +1267,33 @@ is only as honest as this input.
   demos only, `NMTCMapper.from_sample()` exists and stamps `data_source ==
   "sample"`; its 12 synthetic tracts are NEVER valid for a real answer.)
 
-  **It moved on 2026-09-03, and `nmtc-mapper` 0.6.1 is the release that follows
-  it (verified 2026-09-14).** The URL every release **through 0.6.0** pins —
-  `…/system/files?file=2025-08/NMTC_2016-2020_Severe_Deep_Distress_August-2025b.xlsb`
-  — began returning **403** (a Drupal access-denied page; the host itself is
-  200) when the Fund replaced that workbook with
-  `…/system/files?file=2026-09/NMTC_LIC_Eligibility_Dataset_9_3_2026.xlsx`. On a
-  fresh 0.6.0 install with an empty `HOME`, `NMTCMapper()` raises
-  `EligibilityDownloadError` (*"access blocked (403 Forbidden)"*) and answers
-  nothing — 0.4.3, 0.5.0 and 0.6.0 all pin the same dead literal, so **no
-  release before 0.6.1 can cold-load the eligibility table at all.**
+  **It has moved twice since September 2026, and 0.6.2 is the release that follows
+  it.** On 2026-09-03 the Fund replaced the workbook that 0.3.1 through 0.6.0
+  pin (`…/system/files?file=2025-08/NMTC_2016-2020_Severe_Deep_Distress_August-2025b.xlsb`)
+  with `NMTC_LIC_Eligibility_Dataset_9_3_2026.xlsx`; 0.6.1 followed. By December
+  2026 the `?file=` route 0.6.1 uses had stopped working too. The file is now
+  served from the path route, `…/system/files/2026-09/NMTC_LIC_Eligibility_Dataset_9_3_2026.xlsx`,
+  which 0.6.2 uses (executed 2026-12-21: a cold 0.6.2 install downloads and loads
+  it; cold 0.6.0 and 0.6.1 installs raise `EligibilityDownloadError`).
 
-  **The durable lesson is the status code: a relocated CDFI Fund file answers
-  403, not 404.** A moved file does not announce itself as missing — it looks
-  like a blocked client, which invites the wrong diagnosis (user agent, proxy,
-  WAF) and hides a dead pin. A warm `~/.nmtcmapper/cache/` hides it further, on
-  every machine that already has one. Expect the Fund to do this again.
+  **Do not diagnose from the status code.** The September move answered **403** at
+  first, which looks like a blocked client and hides a dead URL; the same URL
+  answers **404** today. On either code for a cdfifund.gov workbook, suspect a moved
+  file first. A warm `~/.nmtcmapper/cache/` hides the break on every machine that
+  already has one. Expect the Fund to do this again.
 
-  **The remedy is `pip install -U nmtc-mapper`, not a hand-pointed URL.** 0.6.1
-  (PyPI, 2026-09-14) retargets the loader to the replacement and chooses its
-  parser by sniffing the ZIP member list rather than trusting the URL's
-  extension, so the `.xlsb` → `.xlsx` flip needs no further release. If a user
-  reports `EligibilityDownloadError` naming a 403, tell them to upgrade; that is
-  why this skill's floor is `>=0.6.1`. Still report the error verbatim, per the
-  hard failure rule, and never guess eligibility around it. (This session read
-  the retarget from 0.6.1's own `CDFI_FUND_LIC_URL_2020` and
-  `ELIGIBILITY_CACHE_FILENAME`; it has no route to `cdfifund.gov` and did not
-  re-run the download. Note also that 0.6.1 does a plain cold download on
-  upgrade rather than reusing the `.xlsb` cache — the cache filename changed.)
-- **Tract vintage in force (verified this session):** the cached table is
-  `NMTC_LIC_Eligibility_2016_2020.xlsb`, **85,395 census tracts**, sourced from
-  the CDFI Fund's Aug-2025b Severe/Deep Distress release. As of 0.5.0 the
+  **The remedy is `pip install -U nmtc-mapper`, not a hand-pointed URL.** That is one
+  of the two reasons this skill's floor is `>=0.6.2`. Still report the error
+  verbatim, per the hard failure rule, and never guess eligibility around it.
+
+  **0.6.2 warns when the workbook's bytes are not the ones it verified.** It emits a
+  `UserWarning` naming the expected and actual SHA-256 and the file path, then
+  continues. If you see it, tell the user the table differs from the verified file,
+  and suggest deleting the cached copy and re-running: if the warning goes away the
+  local copy had been altered, and if it stays the Fund has re-published.
+- **Tract vintage in force (verified 2026-12-21 on 0.6.2):** the cached table is
+  `NMTC_LIC_Eligibility_2016_2020.xlsx`, **85,395 census tracts**, sourced from
+  the CDFI Fund's `NMTC_LIC_Eligibility_Dataset_9_3_2026.xlsx`. As of 0.5.0 the
   loaded frame is indexed on `tract_id` and carries **exactly nine** normalized
   columns — `nmtc_eligible`, `distress_level`, `poverty_rate`, `ami_ratio`,
   `unemployment_rate`, `is_non_metro`, `is_high_migration_rural`,
@@ -1285,6 +1398,10 @@ its demographics are null.
 **Screener `lic_status` misuse**: passing `"yes"` without confirming LIC status
 produces a falsely high score. Confirm first; pass `"unknown"` when the mapper
 returned the third state.
+
+**Screener raises `NmtcCalcContractError`**: the installed `nmtc-calc` is older than
+0.3.0 (executed 2026-12-21 against 0.2.x). Report it and run
+`pip install -U "nmtc-screener>=0.1.1"`; do not fill in the missing figures.
 
 ## Caveats
 

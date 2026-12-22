@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relight</title>
+<style>
+:root{--bg:#0c0d0f;--panel:#131518;--line:#23262b;--text:#e8e6e1;--dim:#8d9097;--acc:#f2b24c;--acc2:#7fd1ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"PingFang SC","Hiragino Sans","Noto Sans CJK SC",sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:1fr 320px;height:100%}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;padding:18px;min-width:0}
+#cv{display:block;max-width:100%;max-height:100%;aspect-ratio:var(--ar);width:100%;height:auto;border-radius:6px;box-shadow:0 20px 60px #000a;cursor:default;touch-action:none}
+#stage.tall #cv{width:auto;height:100%}
+#tip{position:absolute;pointer-events:none;padding:4px 8px;border-radius:4px;background:#000c;border:1px solid #fff2;font-size:12px;opacity:0;transition:opacity .12s;white-space:nowrap}
+#fps{position:absolute;left:26px;top:26px;font:11px ui-monospace,Menlo,monospace;color:#fffa;background:#0008;padding:2px 6px;border-radius:3px}
+#viewTag{position:absolute;right:26px;top:26px;font-size:11px;color:#fffc;background:#0008;padding:2px 8px;border-radius:3px;display:none}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px 14px 30px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:15px;margin:0;font-weight:650;letter-spacing:.2px}
+.sub{color:var(--dim);font-size:11px;margin-top:2px}
+.lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:2px 7px;border-radius:4px;cursor:pointer;font-size:11px}
+.lang button.on{color:var(--text);border-color:#555}
+section{border-top:1px solid var(--line);padding:12px 0 6px}
+section h2{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--dim);margin:0 0 9px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.row{display:grid;grid-template-columns:14px 1fr 34px;align-items:center;gap:8px;padding:5px 0}
+.row .dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 8px currentColor;cursor:pointer;border:none;padding:0}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.row.off .nm{color:var(--dim)} .row.off .dot{box-shadow:none;opacity:.35}
+.row input[type=range]{grid-column:2/4}
+.sw{position:relative;width:34px;height:18px;border-radius:9px;background:#333;border:none;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#bbb;transition:left .15s}
+.sw.on{background:var(--acc)} .sw.on::after{left:18px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--acc);height:16px;margin:0}
+.ctl{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;padding:4px 0}
+.ctl label{color:#c9c7c2}
+.ctl .v{font:11px ui-monospace,Menlo,monospace;color:var(--dim);text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.btns button,.chip{background:#1b1e22;border:1px solid var(--line);color:var(--text);padding:5px 9px;border-radius:5px;cursor:pointer;font-size:12px}
+.btns button:hover,.chip:hover{border-color:#555}
+.btns button.on{border-color:var(--acc);color:var(--acc)}
+.cols{display:flex;gap:6px;align-items:center;margin:6px 0}
+.cols button{width:20px;height:20px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.cols button.on{border-color:#fff}
+.cols input[type=color]{width:24px;height:22px;border:none;background:none;padding:0;cursor:pointer}
+.pop{position:fixed;z-index:9;background:#1b1e22;border:1px solid #444;border-radius:6px;padding:8px;display:none;gap:6px;box-shadow:0 10px 30px #000a}
+.pop button{width:20px;height:20px;border-radius:50%;border:1px solid #0006;cursor:pointer;padding:0}
+.hint{color:var(--dim);font-size:11px;margin-top:6px}
+.kbd{font:10px ui-monospace,Menlo,monospace;border:1px solid #444;border-radius:3px;padding:0 4px;color:#bbb}
+footer{color:#666;font-size:10.5px;margin-top:14px;line-height:1.5}
+#play{width:100%;margin-top:8px;padding:8px;background:var(--acc);color:#1a1205;border:none;border-radius:6px;font-weight:650;cursor:pointer}
+#play.on{background:#444;color:#fff}
+#err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#f88;padding:30px;text-align:center}
+@media (max-width:820px){#app{grid-template-columns:1fr;grid-template-rows:56vh 1fr}aside{border-left:none;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="tip"></div>
+    <div id="fps">-- fps</div>
+    <div id="viewTag"></div>
+    <div id="err"></div>
+  </div>
+  <aside>
+    <header>
+      <div><h1 id="title">Relight</h1><div class="sub" data-i="subtitle"></div></div>
+      <div class="lang"><button data-l="zh">中</button><button data-l="en">EN</button><button data-l="ja">日</button></div>
+    </header>
+    <section>
+      <h2><span data-i="lights"></span><span class="kbd">1–9</span></h2>
+      <div id="lightRows"></div>
+      <div class="btns">
+        <button data-act="allOn" data-i="allOn"></button>
+        <button data-act="allOff" data-i="allOff"></button>
+        <button data-act="seqOff" data-i="seqOff"></button>
+        <button data-act="seqOn" data-i="seqOn"></button>
+      </div>
+      <div class="hint" data-i="clickHint"></div>
+    </section>
+    <section>
+      <h2><span data-i="orb"></span><button class="sw" id="orbSw" aria-label="orb"></button></h2>
+      <div class="cols" id="orbCols"></div>
+      <div class="ctl"><label data-i="orbPower"></label><input type="range" id="orbPower" min="0" max="3" step="0.01"><span class="v"></span></div>
+      <div class="ctl"><label data-i="orbDist"></label><input type="range" id="orbDist" min="0.05" max="0.7" step="0.01"><span class="v"></span></div>
+      <div class="btns"><button id="orbFollow" data-i="orbFollow"></button><button id="orbWander" data-i="orbWander"></button></div>
+      <div class="hint" data-i="orbHint"></div>
+    </section>
+    <section>
+      <h2 data-i="atmos"></h2>
+      <div class="ctl"><label data-i="ambient"></label><input type="range" id="ambient" min="0" max="1.3" step="0.01"><span class="v"></span></div>
+      <div class="ctl" id="rainRow"><label data-i="rain"></label><input type="range" id="rain" min="0" max="1" step="0.01"><span class="v"></span></div>
+      <div class="ctl"><label data-i="fog" id="fogLabel"></label><input type="range" id="fog" min="0" max="1" step="0.01"><span class="v"></span></div>
+      <div class="ctl"><label data-i="exposure"></label><input type="range" id="exposure" min="0.4" max="2" step="0.01"><span class="v"></span></div>
+      <div class="ctl"><label data-i="parallax"></label><input type="range" id="parallax" min="0" max="1" step="0.01"><span class="v"></span></div>
+    </section>
+    <section>
+      <h2 data-i="presets"></h2>
+      <div class="btns" id="presets"></div>
+    </section>
+    <section>
+      <h2 data-i="view"></h2>
+      <div class="btns" id="views"></div>
+      <button id="play" data-i="play"></button>
+    </section>
+    <footer data-i="footer"></footer>
+  </aside>
+</div>
+<div class="pop" id="pop"></div>
+<script>
+"use strict";
+const SCENE = /*__SCENE__*/null;
+const ASSETS = /*__ASSETS__*/null;
+
+// ---------------- i18n ----------------
+const T = {
+ zh:{subtitle:"一张图 · Nano Banana 3 拆出的光层",lights:"灯光",allOn:"全开",allOff:"全关",seqOff:"逐盏熄灭",seqOn:"由远及近点亮",
+  clickHint:"直接点画面里的灯也能开关；圆点换颜色",orb:"光球",orbPower:"亮度",orbDist:"离墙距离",orbFollow:"跟随鼠标",orbWander:"自动漫游",
+  orbHint:"按住画面拖动光球，滚轮调远近",atmos:"环境",ambient:"环境光",rain:"雨",fog:"雾",haze:"烟雾",exposure:"曝光",parallax:"视差",presets:"预设",
+  view:"视图",play:"▶ 播放演示",stop:"■ 停止演示",footer:"所有光照都来自 Nano Banana 3（经 EvoLink）生成的光层与材质图，在浏览器里实时合成。",
+  v_final:"成片",v_dark:"暗底",v_albedo:"固有色",v_normal:"法线",v_depth:"深度",v_rough:"粗糙度",v_layers:"光层",
+  p_photo:"原图",p_late:"深夜",p_storm:"暴雨",p_mist:"雾夜",p_neon:"霓虹",p_blackout:"停电手电"},
+ en:{subtitle:"One image · light layers split by Nano Banana 3",lights:"Lights",allOn:"All on",allOff:"All off",seqOff:"Off one by one",seqOn:"On, far to near",
+  clickHint:"Click a light in the picture to toggle it; click a dot to recolour",orb:"Light orb",orbPower:"Power",orbDist:"Off the wall",orbFollow:"Follow cursor",orbWander:"Wander",
+  orbHint:"Drag in the picture to move the orb, scroll to push it nearer or farther",atmos:"Atmosphere",ambient:"Ambient",rain:"Rain",fog:"Fog",haze:"Haze",exposure:"Exposure",parallax:"Parallax",presets:"Presets",
+  view:"View",play:"▶ Play demo",stop:"■ Stop demo",footer:"Every light comes from layers and material maps generated by Nano Banana 3 (via EvoLink), composited live in the browser.",
+  v_final:"Final",v_dark:"Dark plate",v_albedo:"Albedo",v_normal:"Normals",v_depth:"Depth",v_rough:"Roughness",v_layers:"Light layers",
+  p_photo:"Photo",p_late:"Late night",p_storm:"Downpour",p_mist:"Misty",p_neon:"Neon",p_blackout:"Blackout torch"},
+ ja:{subtitle:"1枚の画像 · Nano Banana 3 で分けた光レイヤー",lights:"ライト",allOn:"全部つける",allOff:"全部消す",seqOff:"ひとつずつ消す",seqOn:"遠くから点ける",
+  clickHint:"画面の灯りをクリックでもオン／オフ。丸で色を変更",orb:"光の玉",orbPower:"明るさ",orbDist:"壁からの距離",orbFollow:"カーソル追従",orbWander:"自動で漂う",
+  orbHint:"画面をドラッグで光の玉を移動、スクロールで距離",atmos:"空気感",ambient:"環境光",rain:"雨",fog:"霧",haze:"スモーク",exposure:"露出",parallax:"視差",presets:"プリセット",
+  view:"表示",play:"▶ デモ再生",stop:"■ デモ停止",footer:"すべての光は Nano Banana 3（EvoLink 経由）が生成した光レイヤーとマテリアルマップを、ブラウザでリアルタイム合成しています。",
+  v_final:"完成",v_dark:"暗いベース",v_albedo:"アルベド",v_normal:"法線",v_depth:"深度",v_rough:"粗さ",v_layers:"光レイヤー",
+  p_photo:"元の写真",p_late:"深夜",p_storm:"大雨",p_mist:"霧の夜",p_neon:"ネオン",p_blackout:"停電ライト"}
+};
+let lang = (new URLSearchParams(location.search).get("lang")) || ((navigator.language||"zh").slice(0,2) in T ? (navigator.language||"zh").slice(0,2) : "en");
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+const nm = l => (l.name && (l.name[lang] || l.name.en)) || l.id;
+
+// ---------------- state ----------------
+const N = SCENE.lights.length;
+const W = SCENE.size[0], H = SCENE.size[1];
+const S = {
+  w: new Float32Array(N).fill(1),        // displayed intensity (animated)
+  target: new Float32Array(N).fill(1),   // switch target 0/1
+  level: new Float32Array(N).fill(1),    // slider multiplier
+  tint: SCENE.lights.map(() => [1,1,1]),
+  ambient: 1, rain: 0, fog: 0, exposure: 1, parallax: 0.35,
+  orb: {on:false, u:0.5, v:0.6, z:0, standoff:0.25, power:1.2, col:[1,0.78,0.5], follow:false, wander:false},
+  view: 0, mouse:[0.5,0.5], par:[0,0]
+};
+const trans = SCENE.lights.map(() => ({t0:-1, from:1, to:1, kind:"fade"}));
+// fluorescent (white/blue-ish emitters) flicker on; warm sodium lamps warm up slowly
+SCENE.lights.forEach((l,i) => {
+  const c = l.colour; const warm = c[0] > c[2]*1.6;
+  l.kind = warm && /street|lamp|sodium|街|路/.test(l.id + JSON.stringify(l.name)) ? "warm" : (c[2] > c[0]*0.85 ? "flicker" : "fade");
+});
+
+// ---------------- GL ----------------
+const cv = document.getElementById("cv");
+document.documentElement.style.setProperty("--ar", W + "/" + H);
+const gl = cv.getContext("webgl2", {antialias:false, preserveDrawingBuffer:true, premultipliedAlpha:false});
+if (!gl) { const e = document.getElementById("err"); e.style.display="flex"; e.textContent="WebGL2 is required."; throw new Error("no webgl2"); }
+
+const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p*0.5+0.5; uv.y = 1.0-uv.y; gl_Position = vec4(p,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DArray;
+in vec2 uv; out vec4 o;
+uniform sampler2D tDark, tAlb, tNrm, tDR; uniform sampler2DArray tL;
+uniform int nL; uniform float wL[16]; uniform vec3 tintL[16]; uniform float scaleL[16];
+uniform float ambient, rain, fog, exposure, time, aspect, tanY, zNear, zFar;
+uniform vec2 par; uniform vec2 res; uniform float zoom;
+uniform int orbOn; uniform vec3 orbP; uniform vec3 orbC; uniform vec2 orbUV; uniform vec2 orbQ; uniform float orbR;
+uniform int view; uniform vec2 flipN;
+vec3 s2l(vec3 c){ return mix(c/12.92, pow((c+0.055)/1.055, vec3(2.4)), step(0.04045, c)); }
+vec3 l2s(vec3 c){ c = max(c, 0.0); return mix(c*12.92, 1.055*pow(c, vec3(1.0/2.4))-0.055, step(0.0031308, c)); }
+float h11(float n){ return fract(sin(n*127.1)*43758.5453); }
+float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1)))*45758.5453); }
+float zOf(float d){ return zNear*pow(zFar/zNear, 1.0-d); }
+vec3 posOf(vec2 q, float z){ vec2 ndc = vec2(q.x*2.0-1.0, 1.0-q.y*2.0); return vec3(ndc.x*tanY*aspect*z, ndc.y*tanY*z, -z); }
+vec3 lightAt(vec2 q, float lod){
+  vec3 s = vec3(0.0);
+  for (int i=0;i<16;i++){ if(i>=nL) break; if(wL[i] <= 0.001) continue;
+    vec3 v = textureLod(tL, vec3(q, float(i)), lod).rgb; s += v*v*scaleL[i]*wL[i]*tintL[i]; }
+  return s;
+}
+void main(){
+  float d0 = texture(tDR, uv).r;
+  vec2 q = (uv-0.5)/zoom + 0.5 + par*(d0-0.45)*0.022;
+  vec3 dark = s2l(texture(tDark, q).rgb);
+  vec3 alb = s2l(texture(tAlb, q).rgb);
+  vec3 n = texture(tNrm, q).rgb*2.0-1.0; n.xy *= flipN; n = normalize(n);
+  vec2 dr = texture(tDR, q).rg; float d = dr.r, rough = dr.g;
+  if (view==2){ o = vec4(l2s(alb),1.0); return; }
+  if (view==3){ o = vec4(n*0.5+0.5,1.0); return; }
+  if (view==4){ o = vec4(vec3(d),1.0); return; }
+  if (view==5){ o = vec4(vec3(rough),1.0); return; }
+  if (view==6){ vec3 s = vec3(0.0); for(int i=0;i<16;i++){ if(i>=nL) break; vec3 v = texture(tL, vec3(q,float(i))).rgb; float h = float(i)*0.6180339;
+      vec3 fc = 0.55+0.45*cos(6.2831*(h+vec3(0.0,0.33,0.67))); s += fc*dot(v*v, vec3(0.33))*1.6; } o = vec4(l2s(s*0.8 + dark*0.08),1.0); return; }
+  vec3 col = dark*ambient;
+  if (view==0) col += lightAt(q, 0.0);
+  float z = zOf(d); vec3 P = posOf(q, z); vec3 V = normalize(-P);
+  float wet = (1.0-rough)*smoothstep(0.35,0.8,n.y);
+  // light orb: diffuse + specular + soft screen-space shadow against the depth map
+  if (orbOn==1 && view==0){
+    vec3 Lv = orbP-P; float dist = length(Lv); vec3 L = Lv/dist;
+    float ndl = max((dot(n,L)+0.25)/1.25, 0.0);
+    float sh = 1.0;
+    for (int k=1;k<=22;k++){
+      float f = float(k)/23.0; vec3 X = mix(P, orbP, f);
+      vec2 sq = vec2((X.x/(-X.z*tanY*aspect))*0.5+0.5, 0.5-(X.y/(-X.z*tanY))*0.5);
+      if (sq.x<0.0||sq.x>1.0||sq.y<0.0||sq.y>1.0) continue;
+      float zs = zOf(texture(tDR, sq).r);
+      float diff = -X.z - zs;                 // >0: the surface is in front of the ray point
+      sh -= smoothstep(0.15, 0.9, diff) * (1.0 - smoothstep(4.0, 10.0, diff)) * 0.16;
+    }
+    sh = clamp(sh, 0.0, 1.0);
+    float att = 4.0/(1.0 + dist*dist*0.8);
+    vec3 Hh = normalize(L+V); float shin = mix(500.0, 6.0, rough);
+    float spec = pow(max(dot(n,Hh),0.0), shin)*(shin+8.0)/40.0*(1.0-rough)*0.9;
+    vec3 orbL = orbC*orbR*att*sh*(alb*ndl*0.85 + spec*vec3(1.0));
+    col += orbL/(1.0 + max(max(orbL.r, orbL.g), orbL.b)*0.6);
+    // streaky reflection of the orb on wet ground, below the orb on screen
+    vec2 dv = (q-orbQ)*vec2(aspect,1.0);
+    float dy = max(dv.y, 0.0);
+    float below = smoothstep(0.0, 0.03, dv.y);
+    float streak = exp(-dv.x*dv.x/(0.0006+dy*0.004))*exp(-dy*2.2)*below;
+    col += orbC*orbR*streak*wet*0.35;
+  }
+  // rain: streaks lit by nearby lamps, ripples that sparkle the wet ground
+  if (rain>0.001 && view==0){
+    vec3 glow = lightAt(q, 5.5)*2.0 + dark*ambient*0.6;
+    if (orbOn==1){ vec2 dv=(uv-orbUV)*vec2(aspect,1.0); glow += orbC*orbR*0.5*exp(-dot(dv,dv)*18.0); }
+    float r = 0.0;
+    for (int k=0;k<3;k++){
+      float fk = float(k); float sc = 90.0+fk*70.0; float sp = 1.6+fk*0.55;
+      vec2 g = vec2(uv.x*sc + uv.y*sc*0.12, uv.y*sc*0.08 - time*sp*sc*0.08);
+      vec2 id = floor(g); vec2 f = fract(g);
+      float rnd = h21(id+fk*7.0);
+      float on = step(1.0-rain*(0.55-fk*0.12), rnd);
+      float x = abs(f.x-0.5-(rnd-0.5)*0.6);
+      float len = smoothstep(0.0,0.25,f.y)*smoothstep(1.0,0.55,f.y);
+      r += on*smoothstep(0.06,0.0,x)*len*(0.55-fk*0.12);
+    }
+    col += glow*r*rain*1.3;
+    col *= 1.0 - rain*0.12;
+    // ripples on wet ground
+    vec2 rp = q*vec2(aspect,1.0)*38.0; vec2 ri = floor(rp); vec2 rf = fract(rp)-0.5;
+    float ph = fract(time*0.9 + h21(ri)); float rr = length(rf);
+    float ring = smoothstep(0.05,0.0,abs(rr-ph*0.45))*(1.0-ph)*step(0.45, h21(ri+3.1));
+    col += lightAt(q, 1.5)*ring*wet*rain*2.5;
+  }
+  // fog: depth haze lit by the lamps, plus a halo round every lit lamp
+  if (fog>0.001 && view==0){
+    float fz = 1.0-exp(-fog*fog*z*0.06);
+    vec3 halo = lightAt(q, 6.5)*3.2 + lightAt(q, 4.5)*1.4;
+    if (orbOn==1){ vec2 dv=(uv-orbUV)*vec2(aspect,1.0); halo += orbC*orbR*0.8*exp(-dot(dv,dv)*30.0); }
+    vec3 fogC = vec3(0.045,0.05,0.06)*ambient + halo;
+    col = mix(col, fogC, fz*0.85) + halo*fog*0.35;
+  }
+  // the orb itself
+  if (orbOn==1 && view==0){
+    vec2 dv = (uv-orbUV)*vec2(aspect,1.0); float rr = length(dv);
+    col += orbC*orbR*(smoothstep(0.012,0.004,rr)*3.0 + exp(-rr*rr*900.0)*0.9 + exp(-rr*rr*90.0)*0.12);
+  }
+  col *= exposure;
+  // soft shoulder above 0.92 so overbright light does not clip hard
+  vec3 c = col; vec3 hi = 0.92 + 0.08*(1.0-exp(-(c-0.92)/0.08)); c = mix(c, hi, step(0.92, c));
+  o = vec4(l2s(c), 1.0);
+}`;
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+const ap = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+const U = {}; ["tDark","tAlb","tNrm","tDR","tL","nL","wL","tintL","scaleL","ambient","rain","fog","exposure","time","aspect","tanY","zNear","zFar",
+  "par","res","zoom","orbOn","orbP","orbC","orbUV","orbQ","orbR","view","flipN"].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+function tex2D(unit, img, mip){
+  const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (mip) gl.generateMipmap(gl.TEXTURE_2D);
+  return tx;
+}
+// depth/roughness pixels are also needed on the CPU (orb placement, hit tests)
+let drData = null;
+async function init(){
+  const [dark, alb, nrm, dr] = await Promise.all([ASSETS.dark, ASSETS.albedo, ASSETS.normal, ASSETS.depthRough].map(loadImg));
+  const ls = await Promise.all(SCENE.lights.map(l => loadImg(ASSETS.lights[l.id])));
+  tex2D(0, dark); tex2D(1, alb); tex2D(2, nrm); tex2D(3, dr);
+  const c2 = document.createElement("canvas"); c2.width = 480; c2.height = Math.round(480*H/W);
+  const x2 = c2.getContext("2d"); x2.drawImage(dr, 0, 0, c2.width, c2.height); drData = {w:c2.width, h:c2.height, d:x2.getImageData(0,0,c2.width,c2.height).data};
+  const ta = gl.createTexture(); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D_ARRAY, ta);
+  gl.texImage3D(gl.TEXTURE_2D_ARRAY, 0, gl.RGBA8, W, H, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  ls.forEach((im, i) => gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, W, H, 1, gl.RGBA, gl.UNSIGNED_BYTE, im));
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+  gl.uniform1i(U.tDark,0); gl.uniform1i(U.tAlb,1); gl.uniform1i(U.tNrm,2); gl.uniform1i(U.tDR,3); gl.uniform1i(U.tL,4);
+  gl.uniform1i(U.nL, N); gl.uniform1fv(U.scaleL, new Float32Array(16).map((_,i) => i<N ? SCENE.lights[i].scale : 0));
+  const cam = SCENE.camera || {}; gl.uniform1f(U.zNear, cam.near||1.5); gl.uniform1f(U.zFar, cam.far||60);
+  gl.uniform1f(U.tanY, Math.tan((cam.fov||55)*Math.PI/360)); gl.uniform1f(U.aspect, W/H);
+  const fl = SCENE.normalFlip || [1,1]; gl.uniform2f(U.flipN, fl[0], fl[1]);
+  resize(); buildUI(); window.relight.ready = true; requestAnimationFrame(loop);
+}
+function depthAt(u, v){ if (!drData) return 0.5; const x = Math.min(drData.w-1, Math.max(0, Math.round(u*(drData.w-1)))), y = Math.min(drData.h-1, Math.max(0, Math.round(v*(drData.h-1))));
+  return drData.d[(y*drData.w+x)*4]/255; }
+const cam = () => Object.assign({near:1.5, far:60, fov:55}, SCENE.camera || {});
+const zOf = d => { const c = cam(); return c.near*Math.pow(c.far/c.near, 1-d); };
+function resize(){
+  const r = cv.getBoundingClientRect(); const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const fixed = window.relight && window.relight.fixedRes;
+  cv.width = fixed ? W : Math.min(W, Math.round(r.width*dpr)); cv.height = fixed ? H : Math.round(cv.width*H/W);
+  gl.viewport(0, 0, cv.width, cv.height);
+  const st = document.getElementById("stage"); const sr = st.getBoundingClientRect();
+  st.classList.toggle("tall", (sr.width-36)/(sr.height-36) > W/H);
+}
+addEventListener("resize", resize);
+
+// ---------------- light switching ----------------
+function setLight(i, on, now){
+  const tr = trans[i]; tr.t0 = now ?? clock(); tr.from = S.w[i]/Math.max(S.level[i],1e-3); tr.to = on ? 1 : 0; tr.kind = on ? SCENE.lights[i].kind : "off";
+  S.target[i] = on ? 1 : 0; syncRows();
+}
+function switchCurve(tr, now){
+  if (tr.t0 < 0) return tr.to;
+  const e = now - tr.t0;
+  if (tr.kind === "off") return tr.from*Math.max(0, 1 - e/0.18);
+  if (tr.kind === "flicker"){ if (e > 0.75) return 1; const k = Math.floor(e*28);
+    const pat = [1,0,0,1,1,0,1,0,0,0,1,1,1,0,1,1,1,1,1,1,1]; return (pat[k % pat.length] ? (0.55+0.45*Math.min(1, e/0.75)) : 0.05); }
+  if (tr.kind === "warm") return Math.min(1, tr.from + (1-tr.from)*Math.pow(Math.min(1, e/1.6), 1.6));
+  return Math.min(1, tr.from + (1-tr.from)*Math.min(1, e/0.35));
+}
+let timers = [];
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function sequence(on){
+  clearTimers();
+  const idx = [...SCENE.lights.keys()].sort((a,b) => SCENE.lights[a].depth - SCENE.lights[b].depth); // far (dark) first
+  const order = on ? idx : idx.slice().reverse();
+  order.forEach((i, k) => timers.push(setTimeout(() => setLight(i, on), 120 + k*650)));
+}
+
+// ---------------- orb ----------------
+function orbWorld(){
+  const o = S.orb; const zm = 1 + 0.03*Math.min(1, S.parallax*2); const qu = (o.u-0.5)/zm+0.5, qv = (o.v-0.5)/zm+0.5;
+  const d = depthAt(qu, qv); const zs = zOf(d);
+  const zt = Math.min(zs*(1-o.standoff), 30); o.z = o.z ? o.z + (zt-o.z)*0.2 : zt;
+  const c = cam(), tanY = Math.tan(c.fov*Math.PI/360), asp = W/H;
+  o.qu = qu; o.qv = qv; return [(qu*2-1)*tanY*asp*o.z, (1-qv*2)*tanY*o.z, -o.z];
+}
+
+// ---------------- UI ----------------
+const $ = s => document.querySelector(s);
+const hex = c => "#" + c.map(v => Math.round(Math.min(1, v)*255).toString(16).padStart(2,"0")).join("");
+const PALETTE = [[1,0.62,0.28],[1,0.85,0.62],[1,1,1],[0.62,0.82,1],[1,0.35,0.7],[0.35,1,0.85],[0.6,0.45,1],[0.5,1,0.4]];
+function lightCol(i){ const c = SCENE.lights[i].colour, tt = S.tint[i]; const m = [c[0]*tt[0], c[1]*tt[1], c[2]*tt[2]]; const mx = Math.max(...m, 1e-3); return m.map(v => v/mx); }
+function buildUI(){
+  document.title = (SCENE.title[lang] || SCENE.title.en || "Relight") + " · Relight";
+  $("#title").textContent = SCENE.title[lang] || SCENE.title.en || "Relight";
+  if (SCENE.outdoor === false) document.getElementById("fogLabel").dataset.i = "haze";
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t(el.dataset.i));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  const rows = $("#lightRows"); rows.innerHTML = "";
+  SCENE.lights.forEach((l, i) => {
+    const r = document.createElement("div"); r.className = "row"; r.dataset.i = i;
+    r.innerHTML = `<button class="dot" title="colour"></button><span class="nm"></span><button class="sw"></button><input type="range" min="0" max="2" step="0.01">`;
+    r.querySelector(".nm").textContent = (i+1) + "  " + nm(l);
+    r.querySelector(".nm").onclick = r.querySelector(".sw").onclick = () => setLight(i, !S.target[i]);
+    const rg = r.querySelector("input"); rg.value = S.level[i]; rg.oninput = () => { S.level[i] = +rg.value; if (S.level[i] > 0 && !S.target[i]) setLight(i, true); };
+    r.querySelector(".dot").onclick = ev => openPop(ev, i);
+    rows.appendChild(r);
+  });
+  syncRows();
+  const oc = $("#orbCols"); oc.innerHTML = "";
+  PALETTE.forEach(c => { const b = document.createElement("button"); b.style.background = hex(c); b.onclick = () => { S.orb.col = c.slice(); if (!S.orb.on) setOrb(true); syncOrb(); }; oc.appendChild(b); });
+  const ci = document.createElement("input"); ci.type = "color"; ci.oninput = () => { const v = ci.value; S.orb.col = [1,3,5].map(k => parseInt(v.substr(k,2),16)/255); syncOrb(); }; oc.appendChild(ci);
+  bindRange("#orbPower", () => S.orb.power, v => S.orb.power = v);
+  bindRange("#orbDist", () => S.orb.standoff, v => S.orb.standoff = v);
+  ["ambient","rain","fog","exposure","parallax"].forEach(k => bindRange("#"+k, () => S[k], v => S[k] = v));
+  $("#orbSw").onclick = () => setOrb(!S.orb.on);
+  $("#orbFollow").onclick = () => { S.orb.follow = !S.orb.follow; if (S.orb.follow){ S.orb.wander = false; setOrb(true);} syncOrb(); };
+  $("#orbWander").onclick = () => { S.orb.wander = !S.orb.wander; if (S.orb.wander){ S.orb.follow = false; setOrb(true);} syncOrb(); };
+  document.querySelectorAll("[data-act]").forEach(b => b.onclick = () => {
+    const a = b.dataset.act; clearTimers();
+    if (a === "allOn") SCENE.lights.forEach((_, i) => setLight(i, true));
+    if (a === "allOff") SCENE.lights.forEach((_, i) => setLight(i, false));
+    if (a === "seqOff") sequence(false);
+    if (a === "seqOn") sequence(true);
+  });
+  const outdoor = SCENE.outdoor !== false;
+  $("#rainRow").style.display = outdoor ? "" : "none";
+  const pr = $("#presets"); pr.innerHTML = "";
+  Object.keys(PRESETS).filter(k => outdoor || k !== "storm").forEach(k => { const b = document.createElement("button"); b.dataset.k = k; b.textContent = t("p_"+k); b.onclick = () => applyPreset(k); pr.appendChild(b); });
+  const vw = $("#views"); vw.innerHTML = "";
+  ["final","dark","albedo","normal","depth","rough","layers"].forEach((k, i) => { const b = document.createElement("button"); b.dataset.k = k; b.textContent = t("v_"+k);
+    b.onclick = () => { S.view = i; syncViews(); }; vw.appendChild(b); });
+  syncViews(); syncOrb();
+  $("#play").textContent = t(demo.on ? "stop" : "play");
+  $("#play").onclick = () => demo.on ? stopDemo() : startDemo();
+}
+function bindRange(sel, get, set){ const el = $(sel), v = el.nextElementSibling; el.value = get();
+  const show = () => v.textContent = (+el.value).toFixed(2); show(); el.oninput = () => { set(+el.value); show(); }; el._sync = () => { el.value = get(); show(); }; }
+function syncRanges(){ ["#orbPower","#orbDist","#ambient","#rain","#fog","#exposure","#parallax"].forEach(s => $(s)._sync && $(s)._sync()); }
+function syncRows(){ document.querySelectorAll("#lightRows .row").forEach(r => { const i = +r.dataset.i; r.classList.toggle("off", !S.target[i]);
+  r.querySelector(".sw").classList.toggle("on", !!S.target[i]); const c = hex(lightCol(i)); const d = r.querySelector(".dot"); d.style.background = c; d.style.color = c;
+  r.querySelector("input").value = S.level[i]; }); }
+function syncOrb(){ $("#orbSw").classList.toggle("on", S.orb.on); $("#orbFollow").classList.toggle("on", S.orb.follow); $("#orbWander").classList.toggle("on", S.orb.wander);
+  document.querySelectorAll("#orbCols button").forEach((b, k) => b.classList.toggle("on", PALETTE[k] && PALETTE[k].join() === S.orb.col.join())); }
+function syncViews(){ document.querySelectorAll("#views button").forEach((b, i) => b.classList.toggle("on", i === S.view));
+  const vt = $("#viewTag"); vt.style.display = S.view ? "block" : "none"; vt.textContent = t(["v_final","v_dark","v_albedo","v_normal","v_depth","v_rough","v_layers"][S.view]); }
+function setOrb(on){ S.orb.on = on; if (on && !S.orb.z) orbWorld(); syncOrb(); }
+function openPop(ev, i){
+  const p = $("#pop"); p.innerHTML = ""; p.style.display = "flex";
+  const orig = document.createElement("button"); orig.style.background = hex(SCENE.lights[i].colour.map(v => v/Math.max(...SCENE.lights[i].colour))); orig.title = "original";
+  orig.onclick = () => { S.tint[i] = [1,1,1]; syncRows(); p.style.display = "none"; }; p.appendChild(orig);
+  PALETTE.forEach(c => { const b = document.createElement("button"); b.style.background = hex(c); b.onclick = () => { tintTo(i, c); p.style.display = "none"; }; p.appendChild(b); });
+  const r = ev.target.getBoundingClientRect(); p.style.left = Math.max(8, r.left - 260) + "px"; p.style.top = (r.bottom + 6) + "px";
+  setTimeout(() => addEventListener("pointerdown", function h(e){ if (!p.contains(e.target)){ p.style.display = "none"; removeEventListener("pointerdown", h); } }), 0);
+}
+// recolour a light while keeping its brightness: tint = target / original, normalised by luminance
+function tintTo(i, c){ const o = SCENE.lights[i].colour; const lum = v => 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];
+  const raw = [c[0]/Math.max(o[0],0.05), c[1]/Math.max(o[1],0.05), c[2]/Math.max(o[2],0.05)]; const k = lum(o)/Math.max(lum([o[0]*raw[0],o[1]*raw[1],o[2]*raw[2]]),1e-3);
+  S.tint[i] = raw.map(v => Math.min(v*k, 6)); syncRows(); }
+
+const PRESETS = {
+  photo:   () => ({lights:1, ambient:1, rain:0, fog:0, exposure:1, orb:false, tints:"reset"}),
+  late:    () => ({lights:[1,0,0,1,0,1], ambient:0.45, rain:0.25, fog:0.1, exposure:1.15, orb:false}),
+  storm:   () => ({lights:1, ambient:0.75, rain:1, fog:0.3, exposure:1.05, orb:false}),
+  mist:    () => ({lights:1, ambient:0.7, rain:0.1, fog:0.75, exposure:1.05, orb:false}),
+  neon:    () => ({lights:1, ambient:0.55, rain:0.35, fog:0.25, exposure:1.15, orb:true, orbCol:[1,0.35,0.7], tints:"neon"}),
+  blackout:() => ({lights:0, ambient:0.22, rain:0.3, fog:0.15, exposure:1.25, orb:true, orbCol:[1,0.92,0.8], follow:true}),
+};
+function applyPreset(k){
+  clearTimers(); const p = PRESETS[k]();
+  SCENE.lights.forEach((_, i) => { const on = Array.isArray(p.lights) ? !!p.lights[i % p.lights.length] : !!p.lights; if (!!S.target[i] !== on) setLight(i, on); });
+  S.ambient = p.ambient; S.rain = SCENE.outdoor === false ? 0 : p.rain; S.fog = p.fog; S.exposure = p.exposure;
+  if (p.tints === "reset") S.tint = SCENE.lights.map(() => [1,1,1]);
+  if (p.tints === "neon") SCENE.lights.forEach((_, i) => tintTo(i, [[1,0.35,0.7],[0.35,1,0.85],[0.6,0.45,1],[0.62,0.82,1]][i % 4]));
+  S.orb.on = !!p.orb; if (p.orbCol) S.orb.col = p.orbCol; S.orb.follow = !!p.follow; S.orb.wander = !!p.orb && !p.follow;
+  syncRanges(); syncRows(); syncOrb();
+}
+
+// ---------------- pointer ----------------
+const tip = $("#tip");
+function uvOf(e){ const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]; }
+function hitLight(u, v){
+  let best = -1, bd = 1e9;
+  SCENE.lights.forEach((l, i) => { const b = l.bbox, pad = 0.012; const inside = u > b[0]-pad && u < b[2]+pad && v > b[1]-pad && v < b[3]+pad;
+    const dd = Math.hypot((u-l.x)*W/H, v-l.y); if ((inside || dd < 0.035) && dd < bd){ bd = dd; best = i; } });
+  return best;
+}
+let dragging = false, downAt = null;
+cv.addEventListener("pointermove", e => {
+  const [u, v] = uvOf(e); S.mouse = [u, v];
+  if (dragging || S.orb.follow){ S.orb.u = u; S.orb.v = v; }
+  const h = hitLight(u, v);
+  if (h >= 0 && !dragging){ tip.style.opacity = 1; tip.textContent = nm(SCENE.lights[h]) + (S.target[h] ? " ●" : " ○");
+    const r = cv.getBoundingClientRect(), sr = $("#stage").getBoundingClientRect(); tip.style.left = (e.clientX - sr.left + 12) + "px"; tip.style.top = (e.clientY - sr.top + 12) + "px"; cv.style.cursor = "pointer"; }
+  else { tip.style.opacity = 0; cv.style.cursor = S.orb.on ? "crosshair" : "default"; }
+});
+cv.addEventListener("pointerleave", () => { tip.style.opacity = 0; S.mouse = [0.5, 0.5]; });
+cv.addEventListener("pointerdown", e => { downAt = uvOf(e); const h = hitLight(...downAt); if (h < 0){ dragging = true; S.orb.wander = false; setOrb(true); S.orb.u = downAt[0]; S.orb.v = downAt[1]; cv.setPointerCapture(e.pointerId); } });
+cv.addEventListener("pointerup", e => { const up = uvOf(e); if (!dragging && downAt){ const h = hitLight(...up); if (h >= 0 && Math.hypot(up[0]-downAt[0], up[1]-downAt[1]) < 0.01) setLight(h, !S.target[h]); } dragging = false; downAt = null; syncOrb(); });
+cv.addEventListener("wheel", e => { if (!S.orb.on) return; e.preventDefault(); S.orb.standoff = Math.min(0.7, Math.max(0.05, S.orb.standoff + e.deltaY*0.0006)); syncRanges(); }, {passive:false});
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase(); const n = parseInt(k, 10);
+  if (n >= 1 && n <= N) setLight(n-1, !S.target[n-1]);
+  if (k === "o") setOrb(!S.orb.on);
+  if (k === "r" && SCENE.outdoor !== false){ S.rain = S.rain > 0.05 ? 0 : 0.8; syncRanges(); }
+  if (k === "f"){ S.fog = S.fog > 0.05 ? 0 : 0.6; syncRanges(); }
+  if (k === " "){ e.preventDefault(); demo.on ? stopDemo() : startDemo(); }
+});
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.l; buildUI(); });
+
+// ---------------- demo timeline (deterministic: also drives video capture) ----------------
+const demo = {on:false, t0:0};
+const DEMO_LEN = 40;
+function demoState(tt){
+  // 0-2 hold photo | 2-9 off one by one (near first) | 9-15 back on, farthest first | 15-26 orb wanders, recolours
+  // 26-32 rain builds | 32-37 fog rolls in | 37-40 back to the photo
+  const idx = [...SCENE.lights.keys()].sort((a,b) => SCENE.lights[a].depth - SCENE.lights[b].depth);
+  const farFirst = idx, nearFirst = idx.slice().reverse();
+  const st = {on: new Array(N).fill(1), ambient:1, rain:0, fog:0, exposure:1, orb:null};
+  const offStep = 7/N, onStep = 6/N;
+  nearFirst.forEach((i, k) => { if (tt >= 2 + k*offStep && tt < 9 + farFirst.indexOf(i)*onStep) st.on[i] = 0; });
+  if (tt >= 9) farFirst.forEach((i, k) => { if (tt < 9 + k*onStep) st.on[i] = 0; });
+  if (tt >= 15 && tt < 26){
+    const e = tt-15; const amb = 1 - 0.55*Math.min(1, e/1.5)*Math.min(1, (26-tt)/1.5); st.ambient = amb; st.exposure = 1 + 0.15*(1-amb);
+    const k = Math.min(1, e/1.2)*Math.min(1, (26-tt)/1.0);
+    const cols = [[1,0.85,0.62],[1,0.35,0.7],[0.35,1,0.85],[0.62,0.82,1]]; const ci = Math.min(3, Math.floor(e/2.75));
+    const a = e*0.55; st.orb = {u:0.5+0.32*Math.sin(a)+0.05*Math.sin(a*2.3), v:0.62+0.16*Math.sin(a*1.31+1.0), col:cols[ci], power:1.5*k};
+    if (e > 1.5 && e < 9.5) st.on = st.on.map(() => 0);
+  }
+  const outdoor = SCENE.outdoor !== false;
+  if (tt >= 26 && outdoor){ st.rain = Math.min(1, (tt-26)/4) * (tt > 37 ? Math.max(0, 1-(tt-37)/2.5) : 1); }
+  if (!outdoor && tt >= 26){ st.fog = Math.min(0.6, (tt-26)/6*0.6) * (tt > 37 ? Math.max(0, 1-(tt-37)/2.5) : 1); st.ambient = 1 - 0.25*st.fog; }
+  if (tt >= 32 && outdoor){ st.fog = Math.min(0.75, (tt-32)/4*0.75) * (tt > 37 ? Math.max(0, 1-(tt-37)/2.5) : 1); st.ambient = 1 - 0.2*st.fog; }
+  return st;
+}
+function applyDemo(tt, now){
+  const st = demoState(tt);
+  st.on.forEach((v, i) => { if (!!S.target[i] !== !!v) setLight(i, !!v, now); });
+  S.ambient = st.ambient; S.rain = st.rain; S.fog = st.fog; S.exposure = st.exposure;
+  if (st.orb){ S.orb.on = st.orb.power > 0.01; S.orb.u = st.orb.u; S.orb.v = st.orb.v; S.orb.col = st.orb.col; S.orb.power = st.orb.power; S.orb.standoff = 0.3; }
+  else S.orb.on = false;
+}
+function startDemo(){ clearTimers(); S.tint = SCENE.lights.map(() => [1,1,1]); S.orb.follow = S.orb.wander = false; demo.on = true; demo.t0 = clock(); $("#play").textContent = t("stop"); $("#play").classList.add("on"); }
+function stopDemo(){ demo.on = false; $("#play").textContent = t("play"); $("#play").classList.remove("on"); syncRanges(); syncRows(); syncOrb(); }
+
+// ---------------- frame ----------------
+let virtualTime = null;
+const clock = () => virtualTime ?? performance.now()/1000;
+let lastF = performance.now(), frames = 0;
+function render(now){
+  if (demo.on){ const tt = now - demo.t0; if (tt > DEMO_LEN){ stopDemo(); applyPreset("photo"); } else { applyDemo(tt, now); if (Math.floor(tt*4) !== Math.floor((tt-0.05)*4)){ syncRows(); syncRanges(); } } }
+  for (let i = 0; i < N; i++) S.w[i] = switchCurve(trans[i], now) * S.level[i];
+  if (S.orb.wander && !demo.on){ const a = now*0.5; S.orb.u = 0.5+0.32*Math.sin(a)+0.05*Math.sin(a*2.3); S.orb.v = 0.62+0.16*Math.sin(a*1.31+1.0); }
+  // parallax follows the mouse, eased
+  const tx = (S.mouse[0]-0.5)*S.parallax*2, ty = (S.mouse[1]-0.5)*S.parallax*2;
+  S.par[0] += (tx - S.par[0])*0.06; S.par[1] += (ty - S.par[1])*0.06;
+  const wl = new Float32Array(16), tl = new Float32Array(48);
+  for (let i = 0; i < N; i++){ wl[i] = S.w[i]; tl.set(S.tint[i], i*3); }
+  gl.uniform1fv(U.wL, wl); gl.uniform3fv(U.tintL, tl);
+  gl.uniform1f(U.ambient, S.view === 1 ? 1 : S.ambient); gl.uniform1f(U.rain, S.rain); gl.uniform1f(U.fog, S.fog); gl.uniform1f(U.exposure, S.exposure);
+  const zoom = 1 + 0.03*Math.min(1, S.parallax*2); gl.uniform1f(U.zoom, zoom);
+  gl.uniform1f(U.time, now); gl.uniform2f(U.par, S.par[0], S.par[1]); gl.uniform1i(U.view, S.view);
+  gl.uniform1i(U.orbOn, S.orb.on ? 1 : 0);
+  if (S.orb.on){ const p = orbWorld(); gl.uniform3f(U.orbP, p[0], p[1], p[2]); gl.uniform3fv(U.orbC, S.orb.col); gl.uniform1f(U.orbR, S.orb.power);
+    gl.uniform2f(U.orbUV, S.orb.u, S.orb.v); gl.uniform2f(U.orbQ, S.orb.qu, S.orb.qv); }
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+function loop(){
+  const now = clock(); render(now);
+  frames++; const pn = performance.now(); if (pn - lastF > 500){ $("#fps").textContent = Math.round(frames*1000/(pn-lastF)) + " fps"; frames = 0; lastF = pn; }
+  requestAnimationFrame(loop);
+}
+
+// ---------------- scripting API (QA + video capture) ----------------
+window.relight = {
+  ready:false, fixedRes:false, scene:SCENE, state:S,
+  setLight:(id, on) => { const i = typeof id === "number" ? id : SCENE.lights.findIndex(l => l.id === id); trans[i] = {t0:-1, from:on?1:0, to:on?1:0, kind:"fade"}; S.target[i] = on?1:0; syncRows(); },
+  set:(o) => { Object.assign(S, o); syncRanges(); },
+  orb:(o) => { Object.assign(S.orb, o); S.orb.z = 0; syncOrb(); },
+  tint:(id, c) => { const i = SCENE.lights.findIndex(l => l.id === id); if (c) tintTo(i, c); else S.tint[i] = [1,1,1]; },
+  preset:applyPreset, view:(i) => { S.view = i; syncViews(); },
+  // freeze time and render one frame at full texture resolution; returns a PNG data URL
+  frame:(tt, demoTime) => { relight.fixedRes = true; resize(); virtualTime = tt; if (demoTime !== undefined){ demo.on = true; demo.t0 = tt - demoTime; }
+    for (let k = 0; k < (S.orb.on ? 8 : 1); k++) orbWorld(); render(tt); return cv.toDataURL("image/png"); },
+  demoLength:DEMO_LEN,
+};
+init().catch(e => { const el = document.getElementById("err"); el.style.display = "flex"; el.textContent = "Load failed: " + e.message; console.error(e); });
+</script>
+</body>
+</html>

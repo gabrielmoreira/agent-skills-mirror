@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 100 file(s) materialized.
+Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 101 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `a2ui-project/a2ui` — 26 default patterns, 2 followed patterns, 100 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 100 |
+| Files         | 101 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -150,16 +150,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 88 | ✓ | [`swift/CODING_STANDARDS.md`](swift/CODING_STANDARDS.md) |
 | 89 | ✓ | [`tools/composer/AGENTS.md`](tools/composer/AGENTS.md) |
 | 90 | ✓ | [`typescript/agents/a2ui_agent/CHANGELOG.md`](typescript/agents/a2ui_agent/CHANGELOG.md) |
-| 91 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
-| 92 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
-| 93 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
-| 94 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
-| 95 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
-| 96 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
-| 97 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
-| 98 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
-| 99 | → | [`blueprints/README.md`](blueprints/README.md) |
-| 100 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
+| 91 | ✓ | [`typescript/catalogs/foundation/CHANGELOG.md`](typescript/catalogs/foundation/CHANGELOG.md) |
+| 92 | ✓ | [`typescript/catalogs/mcp/CHANGELOG.md`](typescript/catalogs/mcp/CHANGELOG.md) |
+| 93 | ✓ | [`typescript/catalogs/vegachart/CHANGELOG.md`](typescript/catalogs/vegachart/CHANGELOG.md) |
+| 94 | ✓ | [`typescript/core/web_core/CHANGELOG.md`](typescript/core/web_core/CHANGELOG.md) |
+| 95 | ✓ | [`typescript/renderers/angular/CHANGELOG.md`](typescript/renderers/angular/CHANGELOG.md) |
+| 96 | ✓ | [`typescript/renderers/lit/CHANGELOG.md`](typescript/renderers/lit/CHANGELOG.md) |
+| 97 | ✓ | [`typescript/renderers/markdown-it/CHANGELOG.md`](typescript/renderers/markdown-it/CHANGELOG.md) |
+| 98 | ✓ | [`typescript/renderers/react/CHANGELOG.md`](typescript/renderers/react/CHANGELOG.md) |
+| 99 | ✓ | [`typescript/utilities/sandbox/CHANGELOG.md`](typescript/utilities/sandbox/CHANGELOG.md) |
+| 100 | → | [`blueprints/README.md`](blueprints/README.md) |
+| 101 | → | [`docs/proposals/spec_driven_development.md`](docs/proposals/spec_driven_development.md) |
 
 ---
 

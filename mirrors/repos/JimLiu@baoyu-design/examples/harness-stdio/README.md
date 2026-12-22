@@ -28,8 +28,8 @@ It prints `connected`, `attached`, `tools`, `open` (the page `publish` asked it 
 **Ask** on that page and send a request: the host prints `wake turn request from owner on "Hello from Python"` and,
 with `--once`, exits.
 
-Options: `--harness` (default `example-stdio`), `--session` (default `py-1`), `--workspace`, `--type` (default: what
-`quickstart` recommends for a note), `--cli` (or `OPEN_ARTIFACTS_CLI`) and `--once`.
+Options: `--harness` (default `example-stdio`), `--session` (default `py-1`), `--workspace`, `--type` (default: the one
+`quickstart` answers for the intent `document`), `--cli` (or `OPEN_ARTIFACTS_CLI`) and `--once`.
 
 ## The protocol in five lines
 

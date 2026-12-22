@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns, 61 file(s) materialized.
+Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns, 63 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 61 |
+| Files         | 63 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -114,12 +114,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 53 | ✓ | [`.agents/skills/ui-api-decoupling/references/implementation-map.md`](.agents/skills/ui-api-decoupling/references/implementation-map.md) |
 | 54 | ✓ | [`.agents/skills/ui-api-decoupling/references/runtime-parity.md`](.agents/skills/ui-api-decoupling/references/runtime-parity.md) |
 | 55 | ✓ | [`.agents/skills/ui-api-decoupling/SKILL.md`](.agents/skills/ui-api-decoupling/SKILL.md) |
-| 56 | ✓ | [`.agents/skills/update-changelog/SKILL.md`](.agents/skills/update-changelog/SKILL.md) |
-| 57 | ✓ | [`.agents/skills/writing-for-agents/references/audit-checklist.md`](.agents/skills/writing-for-agents/references/audit-checklist.md) |
-| 58 | ✓ | [`.agents/skills/writing-for-agents/SKILL.md`](.agents/skills/writing-for-agents/SKILL.md) |
-| 59 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 60 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 61 | ✓ | [`packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md`](packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md) |
+| 56 | ✓ | [`.agents/skills/update-changelog/references/examples.mjs`](.agents/skills/update-changelog/references/examples.mjs) |
+| 57 | ✓ | [`.agents/skills/update-changelog/references/preview.tsx`](.agents/skills/update-changelog/references/preview.tsx) |
+| 58 | ✓ | [`.agents/skills/update-changelog/SKILL.md`](.agents/skills/update-changelog/SKILL.md) |
+| 59 | ✓ | [`.agents/skills/writing-for-agents/references/audit-checklist.md`](.agents/skills/writing-for-agents/references/audit-checklist.md) |
+| 60 | ✓ | [`.agents/skills/writing-for-agents/SKILL.md`](.agents/skills/writing-for-agents/SKILL.md) |
+| 61 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 62 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 63 | ✓ | [`packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md`](packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md) |
 
 ---
 

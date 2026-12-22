@@ -53,7 +53,7 @@ Today's UX must keep working on the new core in every workspace.
 
 Now:
 
-1. Done on branch `agent-v2` (2026-12-15): rename `kortix_bot` to `kortix_v2_ux`; a test proves the off state equals today's product. `kortix_bot` is withdrawn into `kortix_v2_ux` (a stored `kortix_bot` carries over; PATCH with it writes `kortix_v2_ux`; it is still sent for released clients and boxes). The legacy `channels` flag is hidden from Settings and goes with Spaces. Tests: `apps/api/src/__tests__/unit-feature-flags.test.ts` ("kortix_v2_ux: one switch for the v2 UX").
+1. Done on branch `agent-v2` (2026-12-15): rename `kortix_bot` to `kortix_v2_ux`; a test proves the off state equals today's product. `kortix_bot` is withdrawn into `kortix_v2_ux` (a stored `kortix_bot` carries over; PATCH with it writes `kortix_v2_ux`; it is still sent for released clients and boxes). The legacy `channels` flag is hidden from Settings and goes with Spaces. Tests: `apps/api/src/__tests__/unit-feature-flags.test.ts` ("kortix_v2_ux: one switch for the v2 UX"). Since KRTX-5877 the desktop icon rail is part of it too: `sidebar_rail` is withdrawn into `kortix_v2_ux`, the sidebar reads `kortix_v2_ux` for the rail, and a stored `sidebar_rail` changes nothing (a project that had only the rail on has no rail until it turns v2 UX on).
 2. Bot → Agent in every UI string. Wire names (`/bots`, `useBots`) stay until the next SDK major.
 3. Sidebar: Review, Agents (primary only, avatars), Channels. No Sessions or Activity list.
 4. One Agent modal (Agent, Reach, Work, In Kortix, Advanced); `/admin/agents/:name` redirects into it.

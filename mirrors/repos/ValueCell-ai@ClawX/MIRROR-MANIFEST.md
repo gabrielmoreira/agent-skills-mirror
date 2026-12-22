@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ValueCell-ai/ClawX` — 26 default patterns, 15 followed patterns, 34 file(s) materialized.
+Mirror of `ValueCell-ai/ClawX` — 26 default patterns, 16 followed patterns, 35 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ValueCell-ai/ClawX` — 26 default patterns, 15 followed patterns, 34
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 15 |
-| Files         | 34 |
+| Followed pats | 16 |
+| Files         | 35 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,9 +56,10 @@ Mirror of `ValueCell-ai/ClawX` — 26 default patterns, 15 followed patterns, 34
 - `harness/specs/rules/windows-signing-release-policy.md`
 - `README.md`
 - `docs/en-US/features.md`
+- `harness/reference/windows-gateway-startup.md`
 - `harness/reference/openclaw-2026-10-10-upgrade.md`
 - `harness/reference/windows-sqlite-upgrade-validation-20261109.md`
-- `harness/reference/enterprise-windows-upgrade-validation-20261109.md`
+- `harness/reference/extension-windows-upgrade-validation-20261109.md`
 - `harness/reference/cron-inference-upgrade.md`
 - `harness/reference/gateway-undefined-launch-env-20261111.md`
 - `harness/reference/computer-use-cli-validation.md`
@@ -99,14 +100,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | → | [`harness/reference/computer-use-cli-validation.md`](harness/reference/computer-use-cli-validation.md) |
 | 25 | → | [`harness/reference/computer-use-skill.md`](harness/reference/computer-use-skill.md) |
 | 26 | → | [`harness/reference/cron-inference-upgrade.md`](harness/reference/cron-inference-upgrade.md) |
-| 27 | → | [`harness/reference/enterprise-windows-upgrade-validation-20261109.md`](harness/reference/enterprise-windows-upgrade-validation-20261109.md) |
+| 27 | → | [`harness/reference/extension-windows-upgrade-validation-20261109.md`](harness/reference/extension-windows-upgrade-validation-20261109.md) |
 | 28 | → | [`harness/reference/gateway-undefined-launch-env-20261111.md`](harness/reference/gateway-undefined-launch-env-20261111.md) |
 | 29 | → | [`harness/reference/openclaw-2026-10-10-upgrade.md`](harness/reference/openclaw-2026-10-10-upgrade.md) |
-| 30 | → | [`harness/reference/windows-production-signing.md`](harness/reference/windows-production-signing.md) |
-| 31 | → | [`harness/reference/windows-sqlite-upgrade-validation-20261109.md`](harness/reference/windows-sqlite-upgrade-validation-20261109.md) |
-| 32 | → | [`harness/specs/rules/windows-signing-release-policy.md`](harness/specs/rules/windows-signing-release-policy.md) |
-| 33 | → | [`harness/specs/scenarios/windows-code-signing.md`](harness/specs/scenarios/windows-code-signing.md) |
-| 34 | → | [`README.md`](README.md) |
+| 30 | → | [`harness/reference/windows-gateway-startup.md`](harness/reference/windows-gateway-startup.md) |
+| 31 | → | [`harness/reference/windows-production-signing.md`](harness/reference/windows-production-signing.md) |
+| 32 | → | [`harness/reference/windows-sqlite-upgrade-validation-20261109.md`](harness/reference/windows-sqlite-upgrade-validation-20261109.md) |
+| 33 | → | [`harness/specs/rules/windows-signing-release-policy.md`](harness/specs/rules/windows-signing-release-policy.md) |
+| 34 | → | [`harness/specs/scenarios/windows-code-signing.md`](harness/specs/scenarios/windows-code-signing.md) |
+| 35 | → | [`README.md`](README.md) |
 
 ---
 

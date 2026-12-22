@@ -645,6 +645,19 @@ case_receipt() {
 }
 check "receipt lists killed and failed runs under 'not actually covered'" case_receipt
 
+case_receipt_runless_line() {
+    local ledger="$ROOT/ledger-receipt-runless.jsonl" out="$ROOT/receipt-runless.out" err="$ROOT/receipt-runless.err" rc=0
+    printf '%s\n' \
+        '{"event":"start","run":"complete-run","ts":"2026-12-21T00:00:00Z","round":1,"cap":1,"targets":[]}' \
+        '{"event":"end","run":"complete-run","ts":"2026-12-21T00:00:01Z","outcome":"success"}' \
+        '{"event":"start","ts":"2026-12-21T00:00:02Z","round":1,"cap":1,"targets":[]}' > "$ledger"
+    STATS_FILE="$ledger" bash "$RECEIPT" --since all >"$out" 2>"$err" || rc=$?
+    [[ "$rc" -eq 0 ]] || return 1
+    head -n 1 "$out" | grep -q '1 run(s)' || return 1
+    ! grep -q 'Traceback' "$err"
+}
+check "receipt skips start lines without a run field" case_receipt_runless_line
+
 # ---- 12. --check turns the receipt into a gate; a clean ledger passes -------
 case_receipt_check() {
     local rc=0
@@ -714,7 +727,7 @@ check "review-receipt.sh prints clean help with -h and --help" case_help \
 check "review-backfill.sh prints clean help with -h and --help" case_help \
     review-backfill.sh 'review-backfill.sh [--since <YYYY-MM-DD>] [--dry-run]'
 check "review-findings.sh prints clean help with -h and --help" case_help \
-    review-findings.sh 'review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>]'
+    review-findings.sh 'review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--date <YYYY-MM-DD>]'
 check "run-adversarial-review.sh prints clean help with -h and --help" case_help \
     run-adversarial-review.sh 'run-adversarial-review.sh <file1> [<file2> ...]'
 
@@ -849,7 +862,7 @@ case_findings_record_bad_date() {
     [[ -s "$store" ]] || return 1
     cp -- "$store" "$store.before" || return 1
 
-    for date in yesterday 12/01/2026 "" missing; do
+    for date in yesterday 12/01/2026 2026-13-45 2026-02-30 1900-02-29 "" missing; do
         args=(--date)
         [[ "$date" == missing ]] || args+=("$date")
         rc=0
@@ -862,7 +875,9 @@ case_findings_record_bad_date() {
         fi
     done
     FINDINGS_FILE="$ROOT/dated.jsonl" bash "$FINDINGS" record "$rep" --date 2026-12-01 >/dev/null 2>&1 || return 1
-    grep -Fq '"first_seen": "2026-12-01"' "$ROOT/dated.jsonl" && [[ "$failed" -eq 0 ]]
+    grep -Fq '"first_seen": "2026-12-01"' "$ROOT/dated.jsonl" || return 1
+    FINDINGS_FILE="$ROOT/dated-leap.jsonl" bash "$FINDINGS" record "$rep" --date 2024-02-29 >/dev/null 2>&1 || return 1
+    grep -Fq '"first_seen": "2024-02-29"' "$ROOT/dated-leap.jsonl" && [[ "$failed" -eq 0 ]]
 }
 check "record rejects invalid or missing dates without changing findings and stores a valid date" case_findings_record_bad_date
 

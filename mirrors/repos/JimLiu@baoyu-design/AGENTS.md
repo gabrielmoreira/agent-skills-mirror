@@ -12,7 +12,7 @@ plain folders on disk.
 | --- | --- |
 | `artifact-types/<type>/` | Self-contained type skills (`SKILL.md`, `reference/`, `artifact-type.json`, built `scripts/`). |
 | `skills/open-artifacts/` | Unified `/open-artifacts <type>` skill + vendored daemon. |
-| `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
+| `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`, `media-providers`: the only place vendor media calls live: speech, transcripts, pictures, music, sound effects, video), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
 | `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `workbuddy`, `kimi`, `dsh`, `pi`, `omp`, `opencode`, `hermes`, `chatgpt`, `minimax`, a light plugin whose launcher runs the computer's runtime, and `doubao`, a light skill uploaded as a ZIP) and the Orca app plugin (`orca`). |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. |
@@ -27,9 +27,9 @@ plain folders on disk.
 After changing Motion fonts or the stage, rebuild before checking both the player and the offline stills page. The `motion/night-trains` fixture exercises both.
 
 ```bash
-npm run build                  # Build CLI, support.js, all 8 editors, Shell, frame-host, DSH plugin, OpenCode GUI part
+npm run build                  # Build CLI, support.js, all 8 editors, Shell, frame-host, DSH plugin, media providers and validate OpenCode GUI files
 npm run desktop                # Fresh local Desktop + Vite React/CSS hot updates; runtime edits restart only the daemon, main/preload wait for `r` (--shared-home: your real library)
-npm run build -- --only cli    # Partial build: cli|support|editors|types|shell|frame|dsh|opencode (sea: single executable, only when asked)
+npm run build -- --only cli    # Partial build: cli|support|editors|types|shell|frame|dsh|opencode|media (sea: single executable, only when asked)
 node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ (the skill also carries vendor/agent-plugins/)
 npm run typecheck              # TypeScript check across the workspace
 npm test                       # Unit tests (node --test)
@@ -48,11 +48,19 @@ Node.js **22.18+** is required.
 
 Use major version tags for GitHub Actions across CI and release workflows.
 
+Render Doubao Work's packaged skill with temporary OS and Open Artifacts home directories so its catalog lists only built-in types.
+
 Check (`.github/workflows/ci.yml`) and Check (Windows) (`ci-windows.yml`) run `npm ci`, `npm run build` and
 `npm run check` on Node 24 for every pull request and push to `main`. Ubuntu also runs `node scripts/build-skill.mjs`
 and `node scripts/build-npm.mjs` to catch package and declaration errors before release. Windows reuses the build
 for selected Desktop release regressions. Desktop release still runs the full native suites. Run `npm run e2e` locally.
 Tests must pass on both platforms. See "Tests that also run on Windows" in `docs/references/build-test-release.md`.
+
+## Git workflow
+
+- Commit changes proactively as you complete milestones rather than leaving finished work uncommitted.
+- Once a task is complete and verified, proactively merge the changes into `main`.
+- When merging into `main`, squash all commits for the task into a single commit on `main` (e.g. `git merge --squash <branch>` and commit), keeping any `Co-authored-by` trailers.
 
 ## Issue attribution
 

@@ -2,6 +2,8 @@
 
 [中文](connecting-agents.zh-CN.md)
 
+For a second browser on your private network, [open the original library over HTTPS](settings.md#open-your-library-over-https). This works without a site and keeps the local agent connection on loopback.
+
 **At the end** your computer's Open Artifacts is connected to a site, artifacts you publish have a web address that
 works when your computer is off, and (if you want) every new artifact is published by itself. Agents that cannot run
 Open Artifacts locally can use the site over remote MCP.
@@ -13,8 +15,9 @@ someone set up for you), and Open Artifacts installed in your agent app (see the
 >
 > - Ask, never guess: which site and what to name it; whether new artifacts should be published by themselves; whether
 >   a dashboard's data may go to the site (its query results become visible to everyone who can open it).
-> - Only the person can: approve this computer on the site, turn on publishing by itself, choose the default site,
->   publish a dashboard's data, approve a remote MCP client. The tools refuse these to agents on purpose.
+> - The person approves this computer and remote MCP clients on the site. A local agent needs
+>   [Full access](settings.md#agent-permissions) and an explicit request to turn on automatic publishing, choose
+>   the default site or send a dashboard's live data with `share --data`.
 > - Never print a secret: Link tokens (`oa_rt_…`) and OAuth tokens. A token goes in `preset.json` with mode 600; say
 >   the path.
 > - Check each step before the next. After two failures of the same step, stop and report.
@@ -251,8 +254,8 @@ that names the `adopt` call with a `type_url`.
 
 An artifact this computer already has is published by its id: `open-artifacts publish art_0mwrnigw79b6e26beae1fac85`
 answers `Published to work: https://artifacts.example.com/a/art_0mwrnigw79b6e26beae1fac85`. `--remote <name>` picks a
-site other than the default. In the Share panel: **Publish to the web > Publish**. An agent cannot publish by itself
-unless the person allowed it for that site (below).
+site other than the default. In the Share panel: **Publish to the web > Publish**. An agent needs a grant for that site or
+[sharing or full access](settings.md#agent-permissions).
 
 **Check:** `open-artifacts remote status` lists it:
 
@@ -301,6 +304,7 @@ for the live share. Check `open-artifacts remote status` for `in sync`.
   files while it retries the others. The agent still sees changes that reached your computer in `changed_files`
   on its next read.
 - If both change the same thing, the site's version wins and yours is kept in `_agent/conflicts/` in the folder.
+  This includes edits you save while the file is downloading. The agent gets a message naming the affected files.
 - Opening the artifact on your computer (`/a/<id>` on the local port) sends you to the web address while the site can
   be reached; when it cannot, the local page shows the working copy and changes wait.
 - Snapshots and exports by the agent still run on your computer, from the working copy.
@@ -316,12 +320,12 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 The site's copy goes to the site's trash and its web address stops working. The folder stays, with the latest changes
 from the site. Publishing again works.
 
-### From an agent's session these commands are refused
+### Commands in an agent session
 
-An agent with a shell could run this command line too, so the CLI looks for the variables agent apps set in their
-agents' commands and refuses `publish`, `unpublish`, `remote add`, `remote remove`, `remote default` and `remote auto`
-(and their newer spellings: `site add | login | logout | remove | default | enable | disable`, and `share` with
-`--site`) when one is set. The full list (`packages/daemon/src/agent-session.ts`):
+The CLI recognizes agent sessions by variables set by the agent app. The default `protected` mode leaves sharing
+and administration to the person. In [Agent permissions](settings.md#agent-permissions), `sharing` delegates
+sharing and live publishing, and `full` also delegates CLI administration. The CLI checks the variables listed in
+`packages/daemon/src/agent-session.ts`.
 
 | Variable | Set by |
 | --- | --- |
@@ -342,24 +346,26 @@ agents' commands and refuses `publish`, `unpublish`, `remote add`, `remote remov
 `CLAUDE_CODE_SESSION_ID` set:
 
 ```
-open-artifacts: Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
+open-artifacts: This requires Full access in Settings → Access & limits → Agent permissions.
+Turning automatic publishing on or off is the person's decision, and this command runs inside an agent session (claude-code: CLAUDE_CODE_SESSION_ID is set), so it was not done.
 Ask the person to switch it in an artifact’s Share panel, or to run `open-artifacts remote auto on` in their own terminal.
 ```
 
 and with `CODEX_THREAD_ID`:
 
 ```
-open-artifacts: Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
+open-artifacts: This requires Allow sharing or Full access in Settings → Access & limits → Agent permissions.
+Taking an artifact off its site is the person's decision, and this command runs inside an agent session (codex: CODEX_THREAD_ID is set), so it was not done.
 Ask the person to unpublish it from the artifact’s Share panel, or to run `open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e` in their own terminal.
 ```
 
-The command ends with status 1. **What the agent does then:** pass the second line on to the person as it is (the
-Share panel, or the exact command for their own terminal), and wait. Do not unset the variable, edit `settings.json`
+The command exits with status 1. Give the person the last line of the message so they can use the Share panel or
+run the exact command in their terminal. Wait for them to finish. Do not unset the variable, edit `settings.json`
 or call the daemon's routes to get round it. Once the person says it is done, check with `open-artifacts remote status`
 (allowed in an agent session).
 
 `agentMayPublish` (below) lets `publish` and `unpublish` (and `share <id> --site <site>` and its `--stop` for a live
-share) through for that one site; nothing lets the others through.
+share) through for that one site in protected mode. Changes to invitations and conversions require sharing access.
 This is a guard rail, not a lock: the agent runs as the person's own user. The daemon logs every publish, unpublish,
 data confirmation and site change with who asked (`asked by the open-artifacts command line, route …`).
 
@@ -372,9 +378,8 @@ the page and leaves the rows out, saying:
 Its live data was not published: the page there shows no figures until the person publishes the data, from the dashboard's Share panel ("Publish its data") or with `open-artifacts publish art_…` in their own terminal, which asks.
 ```
 
-Inside an agent session (when `agentMayPublish` let the publish through) the line ends "An agent session never
-publishes a dashboard's data." The dashboard lines are read from `packages/daemon/src/agent-session.ts`, not run (no
-dashboard with a live connector was published while writing this guide).
+The `publish` command leaves unconfirmed rows out of agent requests. With full access and an explicit request for
+those rows, the agent can use `open-artifacts share <id> --site <site> --sync live --data --yes`.
 
 ### Rename a published artifact
 
@@ -409,7 +414,7 @@ open the artifact on the site to rename it there.
   `remote auto off` answers `New artifacts are published only when you publish them.`
 
   The Share panel has the same switch, **Publish new artifacts automatically**, and with more than one site a
-  **Default site** picker. No agent tool can change either. The switch is `sharing.autoShare` (`auto` or `manual`) in
+  **Default site** picker. An agent can change these through the local CLI with full access. The switch is `sharing.autoShare` (`auto` or `manual`) in
   your settings; the older `cloud.publish` is still read, and `config set sharing.autoShare auto` does the same as
   `remote auto on`.
 
@@ -600,7 +605,9 @@ example a "custom connector" or `mcp add --transport http`), see the app's docum
 
 What it can and cannot do: there is no picture made on the site. `Artifact {action: "call", name: "snapshot"}` answers
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
-Exports and PDFs need a person's browser or a connected computer. A browser-based client must call from the app origin
+Exports and PDFs need a person's browser or a connected computer. `Artifact {action: "call", name: "media"}` is
+refused (`unsupported`): media is made on a computer or in a person's browser
+([Pages that use a model or connectors](#pages-that-use-a-model-or-connectors)). A browser-based client must call from the app origin
 or an origin listed in `OA_MCP_ORIGINS`. Allowing a [portal to frame artifacts](hosting.md#embedding-an-artifact-in-a-portal)
 with `OA_FRAME_ANCESTORS` grants no access to MCP. OAuth consent and computer approval still open outside the frame.
 
@@ -706,6 +713,14 @@ A page published to a site keeps its declaration, but what it reaches there diff
   [Pages and editors that ask a model](hosting.md#pages-and-editors-that-ask-a-model).
 - **`mcp`** is not served on a site: every call rejects `server_not_connected`. Unlike a Data dashboard, a page's
   connector answers are not taken on your computer and put on the site.
+- **`media`** is made for the artifact's owner and editors only, with **their own key** (added in the home page's
+  Settings → Models and kept in their browser) or with the site's own source, a host plugin, for the kinds it makes.
+  Anyone else's call rejects `not_granted`. What is made is stored as the artifact's uploads, as a person's upload
+  there is. The site's operator may turn viewers' media keys off (`OA_MEDIA=off`) independently of `OA_SAMPLE`. See
+  [Pages and editors that make media](hosting.md#pages-and-editors-that-make-media).
+- **Your agent makes media on your computer.** `Artifact {action: "call", name: "media"}` on an artifact you
+  published with Link runs there, with your sources; the files and their provenance reach the site with the next sync.
+  Through the site's remote MCP the call is refused (`unsupported`), with that fix.
 
 ## Limits
 

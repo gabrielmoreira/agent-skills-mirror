@@ -101,5 +101,6 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 2. Before editing tokens, inspect `tokens.css`, `api/tokens.md` and the README. Correct outdated examples and descriptions in the same edit, including on re-import. Keep other prose and the usage block intact. Run `check` and `generate`, then verify the new values in both generated files. If `check` flags a hand-written file at either path, keep it and tell the user.
 3. In `tokens.json`, avoid CSS functions (`var()`, `calc()`, `color-mix()`) and named colors (`red`, `transparent`), which are dropped by the parser; run `check` to catch any dropped tokens.
 4. When building from code or a design tool, read `artifact-types/design-system/reference/from-code.md` or `from-design-tool.md` first.
+5. **Generated media.** Your instructions start with what you can generate now. A generated picture is a sample of the brand's illustration or photography style, made with `upload: {group: "<Group>"}` so it lands in that asset group; the brand's logos, icons and real products are its own files: never generate one in their place. A transcript turns a recording the person gives you into a source to read.
 
 For complete schema, cover, and bundling rules, read [artifact-types/design-system/SKILL.md](../../artifact-types/design-system/SKILL.md) and `artifact-types/design-system/reference/`.

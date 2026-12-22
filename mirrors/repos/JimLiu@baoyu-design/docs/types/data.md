@@ -86,5 +86,6 @@
 5. Put `data-embeddable` and a stable unique `id` on a wrapper with the title, plot and legend. Leave cards in the DOM on hidden tabs. Connect tab buttons to panels with `aria-controls`.
 6. Respect the selected range. Visible rows and columns start at 1, the header is row 0, and `toRow` and `toColumn` include the final cell. `part` indicates a text span. The optional `filters` on `show` temporarily affect the owner's live page. An empty object restores defaults.
 7. Where a certified query catalog is available, check that its definition fits. Identify independently computed figures. For `kind: "call"` use the tool's quoting in query text and restrict values with `source.rules`.
+8. **Generated media.** Your instructions start with what you can generate now. Charts come from the data, never from a picture source; a transcript can turn a recording or a video the person gives you into text to work from.
 
 For dataset schemas, filters, looks, design systems, and remix formats, read [artifact-types/data/SKILL.md](../../artifact-types/data/SKILL.md) and `artifact-types/data/reference/`.

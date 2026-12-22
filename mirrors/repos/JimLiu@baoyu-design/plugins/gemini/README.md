@@ -9,31 +9,34 @@ artifacts, and writes their files through the `Artifact` tool. (Antigravity is a
 
 ## Set it up
 
-There are two ways. With [Open Artifacts Desktop](../../README.md), or the command line installed, let Open Artifacts
-install it, and it keeps it up to date. Otherwise give Gemini an `npx` command, which needs nothing else installed
-besides Node.js 22.18 or later.
+[Open Artifacts Desktop](../../README.md) and the command line can install, update and remove the connector.
+To add it yourself in Gemini, follow [With npx](#with-npx). That method requires Node.js 22.18 or later.
 
 ### With Open Artifacts Desktop or the command line
 
-1. In Open Artifacts Desktop, open **Agent plugins** and click **Install** on **Gemini**. Or run:
+1. Open Gemini at least once so it creates its local connector store.
+2. In Desktop, open **Agent plugins** and click **Install** on the **Gemini** row. If an earlier install copied the
+   launcher but the connector is missing, click **Repair**. The local MCP server needs access to load its files and
+   write artifacts. Review the request and click **Allow Full Access** only if you trust Open Artifacts to read, write
+   and execute files across this Mac and access the network.
+3. Quit and reopen Gemini. In **Customize → Connectors → Custom apps**, look for **Open Artifacts**.
 
-   ```bash
-   open-artifacts agents install gemini
-   ```
+From a terminal, run `open-artifacts agents install gemini` (or `open-artifacts agents repair gemini` for an
+incomplete install). When the command stops with `needs_approval`, review the requested access. To approve it,
+repeat the same command with `--approve` followed by the fingerprint it printed. Then reopen Gemini as in step 3.
 
-   This puts a small folder in the Open Artifacts home (`~/.agents/open-artifacts/gemini/open-artifacts/`). Its `mcp.sh`
-   runs the newest Open Artifacts runtime on this computer, with Node.js 22.18 or later when there is one, else with
-   Open Artifacts Desktop's own executable, so a computer with only Desktop needs no Node.js.
-2. Add it in Gemini as [step 2 below](#2-add-it-in-gemini) describes. For **Command**, copy the line under the page's
-   **Steps** button (or the one `open-artifacts agents guide gemini` prints). For a person named alex it is:
+Open Artifacts puts the launcher in `gemini/open-artifacts/` under the Open Artifacts home and registers
+`/bin/sh …/mcp.sh` in Gemini. The script runs the newest Open Artifacts runtime on this Mac using Node.js 22.18
+or later, or Desktop’s own executable if Node.js is unavailable. Desktop checks the launcher, the connector’s
+command and permissions, and its three registered tools.
 
-   ```text
-   /bin/sh /Users/alex/.agents/open-artifacts/gemini/open-artifacts/mcp.sh
-   ```
+If installation fails, check the message on the Gemini row. The codes below also appear in the CLI’s `--json` output.
 
-The page then shows whether Gemini runs it, with which command, and whether it has full file access. **Update**, or
-**Update all**, replaces the folder; the command in Gemini stays the same. The page never changes Gemini's own
-settings: adding the connector, and removing it, is done in Gemini.
+- **Missing store** (`gemini_store_missing`). Open **Customize → Connectors** in Gemini and try again.
+- **Unavailable store** (`gemini_store_unavailable`). Quit Gemini and retry. Open Artifacts won’t replace an
+  unreadable or incompatible store.
+- **Spaces in the path** (`gemini_path_spaces`). Gemini splits the command at spaces. If the Open Artifacts home
+  path contains whitespace, you can use the manual npx setup below without moving your library.
 
 ### With npx
 
@@ -70,7 +73,7 @@ to stop it. The first start downloads the package, so it needs a network connect
    | --- | --- |
    | Name | `Open Artifacts` |
    | Description | Any text, for example `Make slide decks, docs, dashboards, whiteboards and pages as live local artifacts` |
-   | Command | The whole line from step 1, or the `mcp.sh` line above |
+   | Command | The whole line from step 1 |
    | Allow full file access | Ticked |
 
    **Allow full file access** is needed. Without it, Gemini runs the server in its sandbox, where it cannot read or
@@ -127,13 +130,18 @@ one session, so any chat finds the artifact (`Artifact {action: "list"}`) and re
 also come back in the result of Gemini's next Open Artifacts call. The `gemini` profile's rules tell Gemini to remind
 you of this whenever it gives you a page.
 
-## Upgrade
+## Update or uninstall
 
-Installed with Open Artifacts: Open Artifacts Desktop's **Update** (or `open-artifacts agents update gemini`) replaces
-the folder, and the launcher in it always runs the newest runtime on this computer, so updating Desktop is enough.
-Then quit and reopen Gemini. With the npx line, `@latest` makes npx look up the newest release each time Gemini starts the server, so quitting and
-reopening Gemini is enough. If you installed it yourself, run `npm install -g @openartifactsai/cli@latest` (or
-`open-artifacts agents update antigravity` for the Antigravity copy), then quit and reopen Gemini.
+- **Desktop or the command line.** **Update** (`open-artifacts agents update gemini`) replaces the launcher
+  folder and keeps the connector’s command and existing full file access. To remove both the connector and
+  its folder, choose **⋯ → Uninstall** on the Gemini row and confirm, or run `open-artifacts agents uninstall gemini`.
+  Open Artifacts only removes the connector that runs this exact launcher command. Connectors using `npx` or another
+  path stay in place.
+- **Manual setup.** With `@latest`, npx checks for the newest release when Gemini starts the server. For a global
+  install, run `npm install -g @openartifactsai/cli@latest`. For the Antigravity copy, run
+  `open-artifacts agents update antigravity`. Remove a manual connector in Gemini’s **Customize → Connectors**.
+
+Quit and reopen Gemini after a change. Your artifacts stay in your library.
 
 ## What was checked
 
@@ -144,9 +152,15 @@ access the server did not start. The `gemini` profile and the shared chat-app se
 replayed against the source the way Gemini starts the server (in `/private/tmp`, with the GUI's `PATH`, no session
 variable, two chats as two processes): the rules arrive in `initialize`, the artifact goes to the Open Artifacts
 folder owned by `gemini:app`, the second chat lists it as its own, and a request sent from the page arrives in the
-result of the second chat's first call. That has not yet been run in the app itself. The npx line was replayed the same
-way, split on spaces with no shell: `initialize` answered in 0.5 s with the package in npm's cache and 1.5 s with an
-empty cache, while a plain `npx …` failed with `env: node: No such file or directory`. It has not been run in the app
-either. The folder `open-artifacts agents install gemini` puts in place was replayed the same way: its `mcp.sh` ran the
-launcher with Homebrew's Node.js, and with an Open Artifacts Desktop build's executable as Node (Electron 45), and
-both answered `initialize`. `agents list` read this Mac's Gemini store and named the command its connector runs.
+result of the second chat's first call.
+
+We tested the npx line in the same environment, split on spaces with no shell. The `initialize` call took 0.5 s with
+the package in npm’s cache and 1.5 s with an empty cache. A plain `npx …` failed with `env: node: No such file or directory`.
+The npx line has yet to be tested in the app. We also tested the installed `mcp.sh` with Homebrew’s Node.js and with
+a Desktop build’s executable as Node (Electron 45). Both answered `initialize`.
+
+We also tested Desktop’s **Uninstall** and **Install** with Gemini 1.159.4 on macOS. After each change we quit
+and reopened Gemini and searched for `open` in **Customize → Connectors**. Uninstall removed the entry.
+After approval and installation, **Open Artifacts** appeared under **Custom apps**. Its details listed
+`Artifact`, `ArtifactData` and `ArtifactComments`, each set to **Always ask**. The registered command answered
+`initialize` and `tools/list` with runtime 0.33.1.

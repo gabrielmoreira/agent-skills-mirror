@@ -18,12 +18,19 @@ metadata:
 
 ## Setup
 
-Read in order:
+For onboarding read only `onboarding-guide.md`. For diagnosis, defer Step 7
+unless requesting or proposing a refactoring step.
 
-1. `../_shared/common.md` — Iron Law, Project Config, Report Template, Health Score
-2. `../_shared/source-coverage.md` — book coverage, exceptions, tradeoffs
-3. `../_shared/decay-risks.md` — symptom definitions and source attributions
-4. `architecture-guide.md` (this directory) — the audit framework
+Batch the checklist and guide below with root `.brooks-lint.yaml` and numbered
+sources. Apply config first. Reuse reads and expand only for missing evidence.
+From this skill directory use the equivalent of
+`sed -n '1,103p;239,$p' architecture-guide.md` and `cat ../_shared/reading-plan.md` (include the full guide for Step 7).
+
+For a disputed dependency A → B, optionally call `cycleThrough(edges, A, B)`
+from `../_shared/checks.mjs` in Node. Supply directed module name pairs
+from one active configuration and phase. Cite each edge in the returned
+cycle. A null result excludes a return path only in that graph. Establish
+the blocked change separately. Never combine incompatible build variants.
 
 ## Process
 

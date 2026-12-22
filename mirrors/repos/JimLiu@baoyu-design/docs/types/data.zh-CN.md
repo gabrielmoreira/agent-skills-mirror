@@ -86,5 +86,6 @@
 5. 给包含标题、图例和图形的外层元素加上 `data-embeddable` 和唯一稳定的 `id`。标签页可隐藏，卡片要保留在 DOM 中。用 `aria-controls` 关联标签按钮和面板。
 6. 只改选中范围。行列从 1 开始，表头是第 0 行，`toRow` 和 `toColumn` 包含末格。`part` 表示只选了一段文字。`show` 可带 `filters`，用于临时展示所有者的实时页面，空对象恢复默认筛选。
 7. 有认证查询目录时先确认指标口径是否一致。没有合适结果时说明哪些数字是独立计算的。`kind: "call"` 的文本参数由查询自己加引号，`source.rules` 限制可选值。
+8. **生成媒体。** 说明开头写着现在能生成什么。图表来自数据，从不用图片来源生成；用户给的录音或视频可以先转写成文字，再拿来用。
 
 完整数据集规范、筛选规则、风格预设与 Remix 指南见 [artifact-types/data/SKILL.md](../../artifact-types/data/SKILL.md) 及 `artifact-types/data/reference/`。

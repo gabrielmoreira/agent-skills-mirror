@@ -1,6 +1,6 @@
 ---
 name: sculta
-description: Create, modify, inspect, render, and export watertight 3D polyhedral models in milliseconds using Sculta (a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D modeling engine). Use whenever a task involves 3D mesh/CAD generation, mechanical parts, gears, enclosures, brackets, threads, lofts, pipes, booleans, .glb/analytic B-Rep .step/.3mf/.stl/.obj/.blend export, 4-view .png studio previews, or dimensioned .svg engineering blueprints.
+description: Create, modify, inspect, convert, render, and export watertight 3D polyhedral models in milliseconds using Sculta (a ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D modeling engine). Use whenever a task involves 3D mesh/CAD generation, mechanical parts, gears, enclosures, brackets, threads, lofts, pipes, booleans, universal 20-format 3D/2D↔3D conversion (.glb/.gltf/.obj/.stl/.3mf/.ply/.off/.usda/.usdz/.dae/.amf/.x3d/.wrl/.fbx/.vox/.dxf/.svg/.step/.png/.blend), 4-view .png studio previews, or dimensioned .svg engineering blueprints.
 ---
 
 # Sculta — Headless 3D Modeling Skill
@@ -27,9 +27,9 @@ Connect `sculta-mcp` (native binary) or `npx -y -p sculta-3d sculta-mcp` (zero-i
 ```
 Exposed tools (4 tools, 900 `o200k` tokens total, Native = WASM parity; optional `--log <path>` JSONL session journal):
 - `eval` — Run transactional `Sculta-Pipe` code (`strict: true` auto-rolls back any non-manifold result) and return a delta-first spatial diff (`WT`, `NM`, `g`, `vol`, `bbox`, `size`, tags; collapses unchanged healthy parts on >2-part edits and reports `sync:` staleness when prior renders/exports are outdated). Pass `out: ["preview.png", "scene.glb"]` (plus `scene`, `size`, `view`) to build, render, and export in **1 turn**.
-- `inspect` — Read scene invariants without mutating state, drill into one part (`part: "name"`), run deterministic craftsmanship lint + pairwise contact graph (`lint: true`), or load domain specs (`topic: "deform"|"curves"|"uv"|"remesh"|"scene"`).
+- `inspect` — Read scene invariants without mutating state, drill into one part (`part: "name"`), run deterministic craftsmanship lint + pairwise contact graph (`lint: true`), or load domain specs (`topic: "deform"|"curves"|"uv"|"remesh"|"scene"|"stdlib"`).
 - `tx` — Instant copy-on-write state control: `checkpoint`, `rollback`, `undo`, `reset`.
-- `export` — Export to `.glb`, `.step`, `.3mf`, `.stl`, `.obj`, `.svg`, `.png` (~2.8 ms studio render), or `.blend` (via local Blender bridge); supports `paths: [...]` batching, `scene: true` multi-part export/render, and `view: "quad|front|back|right|left|top|iso"`.
+- `export` — Export to `.glb`, `.step`, `.3mf`, `.stl`, `.obj`, `.svg`, `.png` (~2.8 ms studio render), or `.blend` (via local Blender bridge); supports `paths: [...]` batching, `scene: true` multi-part export/render, `view: "quad|front|back|right|left|top|iso"`, and diagnostic `mode: "shaded|section|wire|scale"`.
 
 ### Option B — CLI (single-shot Unix pipes)
 Use either the compiled native binary (`sculta`) or the cross-platform npm CLI (`npx -y sculta-3d`):
@@ -37,7 +37,9 @@ Use either the compiled native binary (`sculta`) or the cross-platform npm CLI (
 sculta spec                                       # Print ~485-token core language reference
 sculta spec --topic deform                        # Load advanced topic: deform | curves | uv | remesh | scene
 sculta spec --gbnf                                # Print GBNF grammar for constrained decoding
-sculta lint --json script.sculta                   # Deterministic Layer A lint + contact graph
+sculta lint --json script.sculta                  # Deterministic Layer A lint + contact graph
+sculta convert in.fbx -o out.glb,out.usdz,out.step # Universal 20-format converter (units, Y/Z-up, --extrude, --section, --voxel-res, --ascii)
+sculta-cad convert part.step -o part.glb,cut.dxf --section 0 # STEP AP214 → any format or 2D cut path
 
 # Multi-part export/render: ALWAYS pass --scene to include ALL named parts!
 # (Omitting --scene exports ONLY the last-modified part.)
@@ -92,7 +94,8 @@ Minimize round-trips and output tokens by treating `Sculta-Pipe` as a parametric
 | `torus(R, r, segs=32, rings=)` | Major radius `R` and tube radius `r` must satisfy `0 < r < R`. Use `segs` around the ring and `rings` around the tube (default `max(segs/2, 12)`). Try `segs=6, rings=4` for a low-poly ring. |
 | `pipe(ro, ri, h)` | Hollow cylindrical tube (`segs=32`, 3..128) |
 | `gear(teeth, module=1.0, h=1.0, pressure_angle=20, bore=0)` | Involute spur gear (tooth 0 on `+X`, center distance `m*(z1+z2)/2`, gear 2 rotated `180/z2` degrees for even `z2` or zero for odd `z2`). Rotate `cyl(bore, h)` with the 32-sided bore for a flush fit, or allow clearance. |
-| `extrude2d([(x,y), ...], z0, z1, holes=)` | Extrude closed 2D polygon with optional inner holes |
+| `extrude2d(profile_or_region, z0, z1, holes=)` | Extrude closed 2D polygon or multi-loop 2D boolean region (pipeable: `rect2d(60, 40) \| fillet2d(6) \| cut2d(slot2d(20, 8)) \| extrude2d(0, 5)`) |
+| `rect2d`, `circle2d`, `ellipse2d`, `slot2d`, `regpoly2d` | 2D CCW sketch primitives (`at=(x,y)`, `r=`, `segs=`); compose with `fillet2d(r)`, `chamfer2d(d)`, `offset2d(d, join="miter"\|"round")`, `union2d(b)`, `cut2d(b)`, `intersect2d(b)` |
 | `revolve([(r,z), ...], segs=32)` | Lathe profile around Z. Open profiles close to `r=0`. For a ring, repeat the first point at the end. `segs` 3..128, so `segs=5` is five-sided. |
 | `loft([(z, [(x,y), ...]), ...], segs=24)` | Multi-section smooth loft (`segs` 8..128; warns if clamped) |
 | `thread(r0, r1, pitch, turns)` | Watertight helical screw thread |
@@ -103,7 +106,8 @@ Minimize round-trips and output tokens by treating `Sculta-Pipe` as a parametric
 | `load("path.glb\|obj\|stl")` | Import existing `.glb`, `.obj`, or `.stl` mesh (or uploaded asset key in `sculta-server`) |
 
 ### Operations & Selectors
-- **Booleans:** `add(b, at=)`, `cut(b, at=)`, `intersect(b)` — `at=[...]` runs fast batch CSG.
+- **Booleans & Smooth SDF Blending:** `add(b, at=)`, `cut(b, at=)`, `intersect(b)` (`at=[...]` runs fast batch CSG); `smooth_add(b, r)` (`sadd`), `smooth_cut(b, r)` (`scut`), `smooth_intersect(b, r)` (`sintersect`) for C¹ smooth-filleted booleans (`WT=ok NM=0 B=0`).
+- **Mesh Healing:** `repair(weld_tol=0.0, fill_holes=true, fix_winding=true)` — topology-preserving weld, T-junction split, non-manifold prune, winding fix, and hole capping (also `sculta convert --repair`).
 - **Features:**
   - `bevel(edges, w, segs=1)` — semantic selectors: `vertical`, `top_rim`, `bottom_rim`, `outer_rim`, `sharp`, `all` (never guess integer edge indices).
   - `shell(t, open_top=true)` — hollow solid with wall thickness `t`.
@@ -121,14 +125,16 @@ Minimize round-trips and output tokens by treating `Sculta-Pipe` as a parametric
     - Colors are display **sRGB** (`0..1`) and automatically converted to linear RGB in glTF `.glb` export (matching Sculta's PNG preview).
     - Use `alpha=0.25` (or `opacity=0.25` / 4-tuple `color=(1,1,1,0.25)`) for translucent steam/smoke/tinted glass (`alphaMode: "BLEND"` in `.glb`), `transmission=0.85, ior=1.33` for refractive water/glass (`KHR_materials_transmission`), and `emissive=(1.0, 0.78, 0.45), emissive_strength=2.0` for glowing lamps/shoji/screens.
   - `del("name")` — remove a named part from the scene.
-  - `section(part, z)` — returns 2D cross-section loop count & area at plane `Z`.
-  - `clearance(a, b)` — returns exact minimum 3D distance between parts `a` and `b`.
+  - `section(part, z)` / `section_loops(part, z)` / `section_area(part, z)` — 2D cross-section queries at plane `Z`.
+  - `clearance(a, b)`, `swing_clear(moving, obstacle, origin=, axis=, deg=, steps=24, tol=0)`, `slide_clear(moving, obstacle, dir=, dist=, steps=24, tol=0)`, `grounded(part, z=0, tol=1e-4)`, `connected([part], tol=1e-4)`, `volume(part)`, `size_x/y/z(part)` — spatial & kinematic queries.
+  - `assert <expr> [, "msg"]` — declarative spatial & kinematic contract (`== != < <= > >=`); rolls back with exact delta diagnostics and CLI exit code `3` on failure.
 - **Advanced Topics (load via `sculta spec --topic <name>` or MCP `inspect({ topic })`):**
-  - `deform`: `solidify(t, offset=-1.0, open_top=false)`, `deform("bend"|"twist"|"taper"|"curve"|"lattice", ...)`
-  - `curves`: `bezier([...])`, `nurbs([...])`, `sweep(profile2d, path3d, scale_end=, twist=)`
+  - `deform`: `solidify(t, offset=-1.0, open_top=false)`, `deform("bend"|"twist"|"taper"|"curve"|"lattice", ...)`, `smooth_add`/`smooth_cut`/`smooth_intersect`
+  - `curves`: `rect2d`/`circle2d`/`ellipse2d`/`slot2d`/`regpoly2d`, `fillet2d`/`chamfer2d`/`offset2d`, `union2d`/`cut2d`/`intersect2d`, `bezier([...])`, `nurbs([...])`, `sweep(profile2d, path3d, scale_end=, twist=)`
   - `uv` covers `smooth(angle=35)`, `flat()`, `unwrap()`, `tangents()`, `vcolor(color=(0.2,0.5,0.8))` (GLB `COLOR_0`) and `decimate(ratio=)`.
-  - `remesh`: `remesh(voxel_size=)`, `bisect(normal=, offset=)`
-  - `scene` covers parent nodes (`part | group("roof/panels")`), `pivot("base")` and copies sharing one mesh (`inst(_tile, at=[(0,0,0),(2,0,0)], group="roof/panels")`). Export all copies with `--scene` / `scene: true` across `.glb`, `.blend`, `.obj`, `.3mf`, `.stl`, `.step`, `.png`, `.svg`
+  - `remesh`: `repair()`, `remesh(voxel_size=)`, `bisect(normal=, offset=)`
+  - `scene` covers `assert` contracts, parent nodes (`part | group("roof/panels")`), `pivot("base")` and copies sharing one mesh (`inst(_tile, at=[(0,0,0),(2,0,0)], group="roof/panels")`). Export all copies with `--scene` / `scene: true` across `.glb`, `.blend`, `.obj`, `.3mf`, `.stl`, `.step`, `.png`, `.svg`
+  - `stdlib` (aliases `lib`, `hardware`, `macros`): copy-paste verified mechanical `def` macros (`cbore_hole`, `heatset_boss`, `snap_hook`, `gusset`, `pip_hinge_leaf`, `living_hinge_cuts`, `d_shaft`, `oring_groove`) at 0 base-schema tokens.
 
 ---
 

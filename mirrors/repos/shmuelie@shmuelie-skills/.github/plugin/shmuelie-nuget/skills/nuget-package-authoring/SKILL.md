@@ -26,6 +26,11 @@ where symbols are intended. SDK-provided Source Link support requires correct
 Git remote/source metadata; verify source URLs and commit information. A PDB's
 existence alone does not prove source retrieval works.
 
+- **`.NET` tools (`PackAsTool=true`) cannot ship `.snupkg` to NuGet.org**:
+  NuGet.org rejects symbol packages for `DotnetTool` packages. Explicitly set
+  `<IncludeSymbols>false</IncludeSymbols>` on tool projects and exclude tool
+  packages from sibling `.snupkg` checks in `package-policy.json`.
+
 Inspect the `.nuspec`, `lib/<tfm>/` and any `ref/`, `runtimes/`, `build/`, or
 `analyzers/` assets that the package actually needs. Do not include test binaries,
 secrets, checkout paths, unrelated output, or a platform-specific runtime by
@@ -78,6 +83,22 @@ library under test.
 
 Inspect symbols and Source Link separately; never claim a successful pack proves
 NuGet.org symbol ingestion. Use `nuget-release` only when publication is requested.
+
+### Native AOT Consumer Smoke Tests & Test-Suite Tooling Notes
+- **Real `PublishAot=true` consumer smoke test**: `<IsAotCompatible>true</IsAotCompatible>`
+  analyzers alone do not catch every trim/AOT failure across package boundaries.
+  For AOT-compatible libraries, publish a minimal consumer project referencing
+  the just-packed `.nupkg` with `-p:PublishAot=true -p:TreatWarningsAsErrors=true`
+  on both Windows and Linux and execute the compiled native binary in CI.
+- **Offline JSON Schema validation in conformance test suites**: `JsonSchema.Net`
+  9.x moved from MIT to `OSMFEULA` (`requireLicenseAcceptance=true`). When
+  validating Draft 7 / Draft 2020-12 schemas offline in permissively licensed
+  .NET test suites, prefer Apache-2.0 **`Corvus.Text.Json.Validator`** (native
+  modern .NET TFM, built-in `duration`/`uri`/`date-time` formats,
+  `allowFileSystemAndHttpResolution: false`, `alwaysAssertFormat: true`).
+- **xUnit v3 + `Microsoft.Testing.Platform`**: when upgrading to `xunit.v3` 4.x
+  and `Microsoft.NET.Test.Sdk` 18.x, opt into `Microsoft.Testing.Platform` in
+  `global.json` and pass `--solution` / `--project` to `dotnet test`.
 
 `examples/Test-PackageInspection.ps1` takes the built canonical archives and
 checks controlled corruptions (missing metadata/docs/symbols, source mismatch,

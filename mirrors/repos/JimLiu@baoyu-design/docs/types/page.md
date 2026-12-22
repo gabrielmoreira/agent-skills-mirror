@@ -17,6 +17,8 @@
 - **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in Edit details still wins.
 - **Comments**: with `comments` declared, threads are kept beside the page and answered by the agent.
 - **On a site too**: a page published to a site (self-hosted Node, or Cloudflare) runs there for everyone it is shared with, each person on a page host of their own; the database, comments and uploads sync both ways with this computer.
+- **Pictures and sound from your own sources**: the agent can make the page's pictures, or a spoken clip it plays, with the sources you set up in **Settings → Models** ([Media](../settings.md#media-sound-pictures-and-video)). The files sit in the page's folder, under `media/`.
+- **Music, sound effects and video clips from your own sources**: with those sources set up, the agent can make a tune, a sound or a short clip the page plays, and the page itself can ask for one while you use it (`use("media")`: `music`, `sfx`, `video`), the first time of each kind with your permission. A video clip takes minutes and costs more than a picture.
 
 ## How to use (for users)
 
@@ -26,7 +28,7 @@
 /open-artifacts page a small memory game with emoji cards
 ```
 
-Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent's quickstart picks `page` when nothing else fits.
+Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent chooses `page` from quickstart's catalog when nothing else fits.
 
 ### Translate or rebuild a web page
 
@@ -91,6 +93,8 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 | Read or write its database | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
 | Look at it | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, scroll?, screens?, compare_capture?, hovers?, clicks?, wait_ms?, after_ms?}}` |
 | Mirror a web page into the folder | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?, html_file?, collected_file?, screens_dir?}}` |
+| Generate a picture or a spoken clip | `Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect?}}` or `{kind: "speech", lines: [{text}]}`. A page has no uploads, so the files land in its folder under `media/`, and each `ref` (`media/image-1.png`, `media/line-001.mp3`) is the relative URL for `<img src>` or `<audio src>` |
+| Generate music, a sound effect or a video clip | The same call with `{kind: "music", prompt, seconds?}`, `{kind: "sfx", prompt, seconds?, loop?}` or `{kind: "video", prompt, seconds?, aspect?}` (video answers as a task); each `ref` goes in `<audio src>` or `<video src>` |
 | Answer comments | `ArtifactComments` |
 
 There is no standalone type CLI: a page needs the daemon to be served.
@@ -132,6 +136,13 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   `https`, any https origin too, and `network.origins()` then answers `["https:"]`. `OA_PAGE_CDN_ORIGINS` lists CDN
   origins scripts, stylesheets and fonts may also load from (unset by default). On this computer the built-in page
   type runs without this policy, so a page that loads from a CDN works here and may not on a site.
+- **Media on a site**: a page's `media` makes speech, transcripts, pictures, music and sound effects for the owner and
+  editors only, with their own key kept in their browser or with the site's own source (a host plugin). Never video:
+  a clip takes minutes, so `limits().video` says why and a call rejects `unsupported` (the agent makes the clip on the
+  computer, and it syncs). Anyone else's call rejects
+  `not_granted`; a site set to `OA_MEDIA=off` with no such source has no `media` (`use("media")` is `null`). What is
+  made is stored as the page's uploads (`/_blob/…`) and syncs back with `_blobs/`
+  ([Hosting](../hosting.md#pages-and-editors-that-make-media)). An agent makes media on this computer.
 - **Not on a site**: snapshots (pictures) are made on this computer from the working copy, as for other types.
   `capture` runs on this computer only: a site answers `unsupported`, because it never fetches a page for an agent.
 - **Embeds on a site**: a page shows another artifact of the same site, and each viewer sees only the ones they may
@@ -152,12 +163,13 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 6. `artifact.publish(html)` from the page replaces `index.html` only if nobody else changed it since that view loaded (else `conflict`); every view reloads. A page that sends its own `outerHTML` gets back the file it was written as: the runtime served in its `<head>` is not saved.
 7. Design it: nothing styles a page for you. Read the type's `reference/design.md` before writing the page (start from the subject and its real content, colour and type as tokens with a dark set, system fonts or font files beside the page, works from 360px wide, complete when loaded, designed loading and empty states), `diagrams.md` before a drawn figure and `charts.md` before a chart.
 8. Look at it before handing over: `Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` returns the path of a PNG of the page (see below); also one read of what the page stored, and `name: "info"` for its files and declaration. For a small new page, fix what is broken in one pass (for a chart page the look goes to the chart, and a calculator-like page may also run its calculation once as a pure function); for a page carried over from an existing URL, follow the section-by-section comparison in `reference/from-a-page.md` (`compare_capture`, `hovers`, `clicks`, `after_ms`).
-9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`. Restoring a draft does not fire an `input` event. Use these hooks to restore form state and update controls such as the Save button. Use `hot.accept(update => …)` to take a change in place ([`hot`](../../artifact-types/page/reference/capabilities.md)). A page with fields to fill in ends its `<body>` with the field-keeping script `SKILL.md` gives (an `id` on each field; fields for secrets and fields that save or send as they change left out of its selector). A page whose script holds that state keeps it with `hot` instead, never with both.
+9. When a reload would lose something (a game under way, a long form), the page registers `hot.snapshot(() => state)` and starts through `hot.ready(start)`. Restoring a draft does not fire an `input` event. Use these hooks to restore form state and update controls such as the Save button. Use `hot.accept(update => …)` to take a change in place ([`hot`](../../artifact-types/page/reference/capabilities.md)). For example, when `update.changed` contains only `scores.json`, call `update.adopt()` and fetch the new scores without resetting the view. A page with fields to fill in ends its `<body>` with the field-keeping script `SKILL.md` gives (an `id` on each field; fields for secrets and fields that save or send as they change left out of its selector). A page whose script holds that state keeps it with `hot` instead, never with both.
 10. When changing a page, what people saved must still load: keep `db` shapes, `localStorage` keys and ids, or convert them. Data over about 100 KB goes beside the page as `.csv` or `.json` and is fetched.
 11. Route on `#name` only for views worth linking to; `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` belong to the Shell.
 12. A thumbnail only when you ask for one: a PNG or JPEG next to the page, roughly 1200×630 and no bigger than 1 MB, named by `<link rel="artifact-thumbnail">` within the first 8 KB of the page's `index.html`, plus one with `media="(prefers-color-scheme: dark)"`.
 13. A comment names the element it is on by its `id`, else by a selector ([Where a comment is](#where-a-comment-is)): give the parts people will talk about an `id`, and keep it when you change the page.
 14. To show one of the person's artifacts in the page, embed it (`embed.render`, [`embed`](../../artifact-types/page/reference/capabilities.md)): never redraw it and never write an `iframe` for it. Give the element words or a link of its own for where embeds do not run, and a height for an artifact made from a type.
+15. **Generated media.** Your instructions start with what you can generate now. Use a picture or a clip only where the page needs one, and refer to it by its `ref`, a relative URL. Each call spends the person's account.
 
 ### A picture of the page (`snapshot`)
 

@@ -64,6 +64,7 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [Runtime and updates](integrating/runtime.md) | Shipping the runtime with your app, which copy starts, update policy. |
 | [Apps not written in JavaScript](integrating/non-node.md) | The stdio bridge, with a Python sketch. |
 | [Answering pages' model calls](integrating/sampling.md) | Your app as a model source for pages: `sample.create`, one round at a time on your own model. |
+| [Writing a media command source](integrating/media.md) | A program of your own that makes speech, transcripts, pictures, music, sound effects or video for artifacts: `describe` and `run` over standard input and output; or one tool of an MCP connector, with a mapping. |
 | [Lending your app's connectors to pages](integrating/connectors.md) | Pages calling your app's MCP servers as `host:<name>`: `mcp.listTools` and `mcp.callTool` (feature `mcp.proxy`). |
 | [Security](integrating/security.md), [Testing](integrating/testing.md), [Known limits](integrating/limits.md) | Trust boundaries, the fake daemon and `doctor`, what does not work yet. |
 | [Harness API](spec/harness-api.md), [Embed](spec/embed.md), [Profile](spec/profile.md) references | Every method, message and field. |

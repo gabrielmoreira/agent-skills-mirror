@@ -18,6 +18,22 @@ T1 "pong", T2 one bash tool call, T3 "ping". It records:
 | `delivery: log deliver/proxy total` and the stage rows | `[provision-timeline] deliver|proxy` lines in the API log (`BENCH_API_LOG`) |
 | `delivery: created→forwarded (DB)` | `kortix.session_lifecycle_commands` `created_at` → `result.forwarded_at` (`BENCH_DB_URL`) |
 | `POST→busy`, `POST→idle` | `session.status` frames on `/events` |
+| `create→first assistant text (T1)` | continuous client clock from create POST start to the first non-empty assistant text observation for that prompt, including stream attachment |
+| `POST→first assistant text` | prompt POST start to that same text observation |
+
+The API flow writes these text clocks as `createToFirstTextMs` and
+`firstTextMs` on each turn. The canary adds `canary_cold_first_text_ms` and
+`canary_first_text_ms` for T1. A text part must belong to an assistant reply
+whose `parentID` matches the submitted prompt. Reasoning and tool deltas do
+not count. An untyped delta keeps its client receive time only after a typed
+text snapshot identifies it; a non-empty typed snapshot can be the first
+observation itself. Missing, incomplete or failed T1 observations are `null`.
+A matching assistant message's `info.error` (including a native abort without
+`session.error`) excludes its text clocks from canary fields and table rows;
+raw receive clocks and historical outcomes remain unchanged.
+Older JSONL files and the web flow have no new text clocks. The historical
+`canary_cold_ttft_ms` remains `readyMs + firstTokenMs`, which excludes the
+ready-to-send gap and can stop on reasoning. It is not a continuous answer clock.
 
 It writes one JSON line per session (real ids: keep it in the gitignored
 `output/`) and prints a p50/p90 table. `report <file.jsonl>…` prints the table

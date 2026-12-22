@@ -20,7 +20,7 @@ while (( $# )); do
       esac
       shift 2 ;;
     -h|--help) usage 0 ;;
-    *) usage ;;
+    *) printf 'rotate-agent-switch: unknown option %s\n' "$1" >&2; usage ;;
   esac
 done
 case "$AGENT" in

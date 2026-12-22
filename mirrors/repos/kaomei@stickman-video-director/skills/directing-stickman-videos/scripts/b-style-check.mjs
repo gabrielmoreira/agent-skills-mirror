@@ -62,17 +62,20 @@ export function scenery(v) {
   }
   return {persistent_surround_fraction: +(steady/total).toFixed(3), low_change_pairs: stillPairs, samples: data.length/n};
 }
-export function styleCheck({style, ratio, media, output, beats}) {
-  const performance=acting(style);
+import {studioProfile,b6Mode} from './b6-studio-profile.mjs';
+export function styleCheck({style, ratio, media, output, beats, engine}) {
+  const studio=style==='B6' && (engine??b6Mode.getStore())!=='legacy';
+  const profile=studio?studioProfile(ratio):null;
+  const performance=profile?.performance??acting(style);
   if(beats!=null && !(performance&&media&&output))throw Error('--beats requires a performance style, --media and --output. B1/2/3/5/6/9/10 only. For B4/7/8 omit --beats and follow delivery.compare.');
   const profiles = JSON.parse(fs.readFileSync(path.join(ROOT, 'references/b-style-profiles.json'), 'utf8'));
   if (!Object.hasOwn(profiles,style) || !['16:9','9:16'].includes(ratio))
     throw Error('Choose B1–B10 and an explicit 16:9 or 9:16 ratio');
   if (output && !media) throw Error('Use --output only with --media');
-  const {references, artwork = [], guides, ...checks} = profiles[style];
+  const {references, artwork = [], guides, ...checks} = profile??profiles[style];
   if (!['characters','code','check'].every(k=>checks.source_policy?.[k]?.trim()))
     throw Error('Missing source policy for '+style);
-  checks.captions=captionProfile(style,ratio);
+  checks.captions??=captionProfile(style,ratio);
   if(performance)checks.performance=performance;
   const anchors = artwork.map(verifyReference);
   if (checks.style_lock) verifyReference(checks.style_lock);
@@ -97,15 +100,15 @@ export function styleCheck({style, ratio, media, output, beats}) {
   if (style === 'B3') {
     report.next = 'Inspect the original if privately available, both public films for light and the native sample for layout. Compare decoded frames at 100% and play the movie at phone size with sound.';
   }
-  if(performance||style==='B4')report.documents.push(path.join(ROOT,'references/b-story-transfer.md'));
+  if(!studio&&(performance||style==='B4'))report.documents.push(path.join(ROOT,'references/b-story-transfer.md'));
   if(style==='B4')report.next='Keep the poster separate. Check the cut into the first narrative illustration and the first body cue. '+report.next;
   if(performance){
-    report.documents.push(path.join(ROOT,'references/b-action-review.md'));
+    if(!studio)report.documents.push(path.join(ROOT,'references/b-action-review.md'));
     report.next=performance.direction+' '+report.next;
   }
   report.inputs_sha256=comparisonInputs(report);
   const cli=[process.execPath,path.join(ROOT,'scripts/autopilot.mjs')];
-  const flags=['--style',style,'--ratio',ratio];
+  const flags=['--style',style,'--ratio',ratio,...(style==='B6'&&!studio?['--engine','legacy']:[])];
   const projectArgs=['B6','B8','B9'].includes(style)?['--project','<CURRENT_PROJECT_DIR>']:[];
   const target=media?fs.realpathSync(media):'<ENCODED_MP4>';
   report.caption_guide=fs.realpathSync(path.join(ROOT,'references/b-caption-simulation.md'));

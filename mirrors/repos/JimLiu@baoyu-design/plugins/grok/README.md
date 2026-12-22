@@ -88,6 +88,15 @@ skill holds shows as `open-artifacts:<name>`). Each of them makes and changes it
 either way in works; `/open-artifacts <type> …` stays the one to type. A plugin's manifest cannot narrow this: a path
 to the one `SKILL.md` loads no skill at all.
 
+## Pictures
+
+Grok Build makes pictures with an image tool of its own, included with the app (its profile's
+[`agentMedia`](../../docs/spec/profile.md#agentmedia)). So an artifact's instructions tell its agent to use that first,
+at no extra cost to you, and store the file with `upload` (`provenance: {kind: "image", app: true}`); an image source
+set up in Settings → Models makes what the app's tool cannot (reference pictures, a transparent background), or every
+picture when you choose **Always this source** there
+([Media](../../docs/settings.md#media-sound-pictures-and-video)).
+
 ## Opening artifacts
 
 Grok Build has no page view of its own, so an artifact opens in your computer's browser

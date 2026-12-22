@@ -1,6 +1,6 @@
 ---
 name: recht-grammatik
-version: 0.0.1
+version: 0.0.2
 description: >
   Die sprachliche Form deutscher Rechtstexte prüfen — Verträge, AGB, Gesetze, Satzungen,
   Schriftsätze, Bescheide. Gesucht werden Stellen, deren Wortlaut zwei rechtlich verschieden

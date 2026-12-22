@@ -2,7 +2,7 @@
 
 ## Phạm vi hỗ trợ
 
-VAS tiếp nhận báo cáo về phiên bản hiện tại trên nhánh `main`: CLI `vas.py`, quá trình cài/gỡ skill, parser và dữ liệu catalog, bản dựng GitHub Pages, manifest tải tệp và nội dung skill được phân phối trong kho. Chưa có cam kết cập nhật bảo mật cho snapshot hoặc bản sao cũ; hãy cập nhật sau khi bản sửa được công bố.
+VAS tiếp nhận báo cáo về phiên bản hiện tại trên nhánh `main`: CLI `vas.py`, quá trình cài/gỡ skill, parser và dữ liệu catalog, bản dựng website Vercel, manifest tải tệp và nội dung skill được phân phối trong kho. Chưa có cam kết cập nhật bảo mật cho snapshot hoặc bản sao cũ; hãy cập nhật sau khi bản sửa được công bố.
 
 Các báo cáo phù hợp gồm ghi/xóa ngoài thư mục đích, đi theo symlink không an toàn, tải hoặc thực thi nội dung không mong muốn, XSS, lộ bí mật và nội dung skill có khả năng dẫn agent tới thao tác nguy hiểm ngoài tác vụ được giao.
 

@@ -368,16 +368,11 @@ curl -s https://open-artifacts.<your-subdomain>.workers.dev/__open-artifacts/hea
 `art-….example.com`、本地改动大约 4 秒后出现在打开的页面上、分享链接、访客加入，以及从页面的 Ask 面板发出的请求到达
 电脑。
 
-**发布由人来做。** Agent 不能替人完成这一步。在 Agent 的会话里（Claude Code、Codex、Antigravity，或任何设置了会话变量的
-Agent 应用）运行 `open-artifacts publish` 和 `remote add` 会停下，比如：
+**Agent 权限。** 默认的保护模式下，你可以[按站点授权](connecting-agents.zh-CN.md#默认站点和自动发布)（`agentMayPublish`）。
+也可以选择[允许分享或完整访问](settings.zh-CN.md#agent-权限)，让 Agent 按你的要求发布到已连接的站点。
+用 `remote add` 添加站点需要完整访问权限。你仍需在浏览器中批准这台电脑。
 
-```
-open-artifacts: Publishing an artifact to a site is the person's decision, and this command runs inside an agent session (claude-code: CLAUDECODE is set), so it was not done.
-Ask the person to publish it from the artifact’s Share panel, or to run `open-artifacts publish art_0mwrnigw79b6e26beae1fac85 --remote work` in their own terminal.
-```
-
-（在这里运行过）。这个人可以允许 Agent 发布到某一个站点（`agentMayPublish`，见
-[connecting-agents.zh-CN.md](connecting-agents.zh-CN.md#默认站点和自动发布)）。另外，没有终端时（脚本、CI、管道）运行
+没有终端时（脚本、CI、管道）运行
 `publish`，仪表盘上去时**不带数据行**，因为它要问的那个问题需要有人回答：
 
 ```
@@ -539,7 +534,9 @@ Google 登录的第一步（读取 Google 的 discovery 文档）；GitHub 换 t
   GB-s，每月约 33.5 万，而 Workers Paid 给整个账号包含的是 40 万。数量更多也不会再增加：一个站点只有一个中枢。所以站点更新
   之后，**每一台**连接着的电脑都要更新 Open Artifacts，开着的标签页要刷新；只要还有一台旧版电脑，中枢就不会休眠。这是在
   `wrangler dev` 下看到的，没有用账单核对过。
-- **D1：** 按读写的行数计费。本地计数：首页 3 次查询，作品列表 10 次查询，和列表长短无关。
+- **D1：** 按读写的行数计费。本地计数：首页 1 次查询，作品列表 8 次查询，和列表长短无关。每次查询都是到数据库的一次往返；
+  多数请求把能同时做的查询一起发出，所以打开一个作品要等 3 次往返（最近 2 秒内没查过它的权限时是 5 次，通过分享链接进来的人
+  这时是 6 次；作品在文件夹里时，除所有者外都是 6 次）。这些是用会话 cookie 登录的人打开内置类型作品时数的。
 
 ## 打开的页面和权限变化
 
@@ -629,6 +626,10 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
 - **`OA_SAMPLE`** 和 **`OA_SAMPLE_ENDPOINTS`**（`vars` 里的项）：页面的 `sample` 和编辑器里用模型的功能用看的人自己的 key，
   和 Node 一样（`viewer-key`，默认，或 `off`；endpoint 列表只能是 https 源）。见
   [调用模型的页面和编辑器](hosting.zh-CN.md#调用模型的页面和编辑器)。其他值会让站点报配置错误，并写出这个变量名。
+- **`OA_MEDIA`** 和 **`OA_MEDIA_ENDPOINTS`**（`vars` 里的项）：页面的 `media` 和编辑器里生成媒体的功能用看的人自己的 key，
+  和 Node 一样（`viewer-key`，默认，或 `off`；列表只能是 https 源）。打包在 `plugins.mjs` 里、带 `media` 的插件是站点的自有
+  来源，和 Node 一样。见[生成媒体的页面和编辑器](hosting.zh-CN.md#生成媒体的页面和编辑器)。其他值会让站点报配置错误，并写出
+  这个变量名。
 - **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面。`link.hello` 不带 `features.pages`，发布页面会以
   `unsupported` 被拒绝，页面主机会像不认识的名字一样得到 421。
 - **不支持页面的快照地址**：站点会拒绝（403），和 Node 站点一样。请改为分享页面。
@@ -672,7 +673,7 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
   里只有 `type`、`id`、`title`、`release: null`、`typeUid` 和 `typeSource`（`<应用源>/t/<id>`），和 Node 站点写的标记一样。
 - **SKILL.md 保存在哪里。** 在 `type_skills` 表里（`uid`、`version`、`skill`），和包的表一样在第一次用到时建立：清单的 `skill`
   指定的文件（否则是 `SKILL.md`），最多 256 KiB，和把这个版本标记为完整的写入在同一批里，并随版本的行一起删除。类型的页面和
-  MCP 新建作品只读这一行，从不读包。这张表出现之前保存的版本，第一次查看（或 MCP 新建）时从包里读一次，然后保存下来。
+  MCP 新建作品只读这一行。对于建表前保存的版本，查不到这一行的请求会各自从包里读取。只要有一个请求保存了文本，后来的请求就直接读这一行。
 - **下载要花多少。** 包的路由（`GET /api/open-artifacts.types.package?id=`，也就是没有这个站点远端的电脑上
   `types install https://<站点>/t/<id>` 取的地址，以及未登录的人对 `link` 类型可以取的地址）以流的方式发出包：`HEAD` 只用头信息
   那一行回答（大小，不读任何块）；`GET` 在发送响应体的同时每次 D1 查询读 4 块（3 MiB），边发边算哈希，最后一块要等 sha256 和
@@ -728,7 +729,10 @@ git pull && npm ci && npm run build && cd deploy/cloudflare && npm ci && npm run
 ./node_modules/.bin/wrangler deploy -c wrangler.local.jsonc
 ```
 
-目录库在部署后的第一个请求时迁移。部署会重启每个对象，所以打开的页面会重连一次，和每次部署一样。只改了代码的部署可以用 `wrangler rollback` 撤回。升级和回滚都没有运行过，在这里和 2026-11-22 的部署上都没有。
+部署后首次使用 D1 目录库时，Worker 会检查是否需要迁移。并发请求各自检查，每项迁移和对应的版本记录在同一事务中提交。
+每个隔离实例只记住哪些数据库绑定已检查成功。即使某个请求中断，后续请求也无需等待它的数据库操作。
+
+部署会重启每个对象，所以打开的页面会重连一次，和每次部署一样。只改了代码的部署可以用 `wrangler rollback` 撤回。升级和回滚都没有运行过，在这里和 2026-11-22 的部署上都没有。
 
 ## 导出和备份
 

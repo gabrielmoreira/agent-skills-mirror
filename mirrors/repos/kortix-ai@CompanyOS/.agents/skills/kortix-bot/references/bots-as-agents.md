@@ -44,7 +44,7 @@ The agent slug is the Bot's id. A non-primary agent (a helper such as a viewer) 
 
 | Concept | Lives in | Notes |
 |---|---|---|
-| Identity: name, description, color, mark | `kortix.yaml` `title`, `description`, `color`; `AgentMark` pixel tile from the slug | No uploaded avatars: an agent is a pixel mark everywhere. |
+| Identity: name, description, color, avatar | `kortix.yaml` `title`, `description`, `color`, `avatar`; `BotMarkTile` (`PixelBotAvatar`) with deterministic slug fallback | No uploaded avatars: every Bot renders a procedural Sculptured Pixel Bot (40 shapes, 2D/3D finishes, live eyes/working/icons). My Kortix keeps `KortixLogo`. |
 | Instructions | the agent's own prompt (`prompt` / `prompt_file`) | No second prompt. The chat behavior is a short platform note added after it. |
 | Model, skills, tools, apps, secrets, subagents | the agent block, unchanged | The Bot modal edits these through the existing agent config routes. |
 | Who may use it | agent IAM object grants (Share dialog) | Replaces `visibility` + `bot_members`. |
@@ -142,7 +142,7 @@ where no equivalent exists. iMessage keeps working only where v0 data exists, an
 
 ## 8. Web UI (`packages/ui/src/workspace/bots/`, flag `kortix_v2_ux`)
 
-1. **Sidebar** (one layout whatever `sidebar_rail` / `agent_rail` say): **Bots** header (+ New, grid = All bots,
+1. **Sidebar** (one layout whatever the icon rail / `agent_rail` say): **Bots** header (+ New, grid = All bots,
    ⋯ = templates) → Bot rows (pixel mark, name, last message, unread dot or needs-you count) → **Needs you N**
    grouped by kind, then "Resolved today N" folded → **Sessions** grouped by Bot, one-line rows plus a status line.
 2. **All bots** page: Personal N / Team's bots N tabs, search, View templates, Create Bot; one card per Bot with its
@@ -168,7 +168,7 @@ where no equivalent exists. iMessage keeps working only where v0 data exists, an
 
 - Flag `kortix_v2_ux` per workspace. Off: no Bots surface, no `agent_chats` rows written, agents unchanged.
 - Turning it off keeps every row. The DM sessions stay readable as normal sessions.
-- Check every surface with the flag on and off, and with `sidebar_rail` and `agent_rail` each on and off.
+- Check every surface with the flag on and off, on desktop (with the icon rail) and on a phone, and with `agent_rail` on and off. `sidebar_rail` is withdrawn into the flag: a stored value changes nothing.
 
 ## 11. Verification
 

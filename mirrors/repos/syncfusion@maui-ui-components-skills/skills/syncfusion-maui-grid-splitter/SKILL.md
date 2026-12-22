@@ -4,7 +4,7 @@ description: Implements the Syncfusion® .NET MAUI Grid Splitter (SfGridSplitter
 
 metadata:
   author: "Syncfusion Inc"
-  version: "34.1.29"
+  version: "36.1.28"
 ---
 
 # Syncfusion .NET MAUI Grid Splitter

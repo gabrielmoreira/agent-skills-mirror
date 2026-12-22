@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # review-findings.sh — the durable home for what reviews actually found.
 #
-#   review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>]
+#   review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--date <YYYY-MM-DD>]
 #   review-findings.sh list [--status <s>] [--file <substr>] [--severity <s>] [--limit <n>]
 #   review-findings.sh set <id-prefix> <accepted|rejected|superseded|undecided> [note]
 #   review-findings.sh prior <file> [<file>...]
@@ -163,8 +163,14 @@ if cmd == "record":
     for i, name in enumerate(args):
         if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
             print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
-        if name == "--date" and (i + 1 == len(args) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', args[i + 1])):
-            print("review-findings record: --date needs YYYY-MM-DD", file=sys.stderr); sys.exit(2)
+        if name == "--date":
+            try:
+                value = args[i + 1]
+                if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+                    raise ValueError
+                datetime.date.fromisoformat(value)
+            except (IndexError, ValueError):
+                print("review-findings record: --date needs YYYY-MM-DD", file=sys.stderr); sys.exit(2)
     reports = [a for i, a in enumerate(args) if i not in flagged and not a.startswith("--")]
     if not reports:
         print("review-findings record: needs at least one report file", file=sys.stderr); sys.exit(2)

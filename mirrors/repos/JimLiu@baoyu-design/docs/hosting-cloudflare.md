@@ -395,17 +395,12 @@ set a computer up without a browser approval, use the admin API below. Seen on 2
 approval, `publish`, the page with its frame from `art-….example.com`, local edits appearing on the open page about 4 s
 later, share links, a guest joining, and a request from the page's Ask pane reaching the computer.
 
-**Publishing is the person's.** An agent cannot do this step for them. Run from an agent's session (Claude Code,
-Codex, Antigravity, or any agent app whose session variables are set), `open-artifacts publish` and `remote add`
-stop with, for example:
+**Agent permissions.** In the default protected mode an agent needs a site grant (`agentMayPublish`)
+to publish to a particular site. You can also grant [Allow sharing or Full access](settings.md#agent-permissions)
+for connected sites. Adding a site with `remote add` requires full access. You still approve the computer in your browser.
+See [connecting agents](connecting-agents.md#the-default-site-and-publishing-by-itself).
 
-```
-open-artifacts: Publishing an artifact to a site is the person's decision, and this command runs inside an agent session (claude-code: CLAUDECODE is set), so it was not done.
-Ask the person to publish it from the artifact’s Share panel, or to run `open-artifacts publish art_0mwrnigw79b6e26beae1fac85 --remote work` in their own terminal.
-```
-
-(run here). The person can let agents publish to one site (`agentMayPublish`, see
-[connecting-agents.md](connecting-agents.md#the-default-site-and-publishing-by-itself)). And `publish` run without a
+Running `publish` without a
 terminal (a script, CI, a pipe) puts a dashboard up **without its rows**, because the question it asks needs someone
 to answer it:
 
@@ -582,8 +577,11 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
   includes for the whole account. More of them do not add to it: a site has one hub. So after an update of the site,
   update Open Artifacts on **every** connected computer and reload the tabs left open; one old computer is enough to
   keep the hub awake. Seen under `wrangler dev`, not measured on a bill.
-- **D1:** rows read and written. Local counts: the home page 3 queries, the artifact list 10 queries whatever its
-  length.
+- **D1:** rows read and written. Local counts: the home page 1 query, the artifact list 8 queries whatever its
+  length. Each query is a round trip to the database; most requests make theirs together, so opening an artifact
+  waits for 3 round trips (when its access was not looked up in the last 2 seconds: 5, or 6 for a person who reached
+  it through a share link; in a folder, 6 for anyone but its owner). Counted for a person signed in with a session
+  cookie, on a built-in type.
 
 ## Open pages and access changes
 
@@ -691,6 +689,11 @@ Object, next to its files and database.
   the viewer's own key, as on Node (`viewer-key`, the default, or `off`; the endpoint list is https origins only). See
   [Pages and editors that ask a model](hosting.md#pages-and-editors-that-ask-a-model). Another value stops the site
   with a configuration error naming it.
+- **`OA_MEDIA`** and **`OA_MEDIA_ENDPOINTS`** (`vars` entries): a page's `media` and an editor's media features use the
+  viewer's own key, as on Node (`viewer-key`, the default, or `off`; the list is https origins only). A plugin's
+  `media` bundled in `plugins.mjs` is the site's own source, as on Node. See
+  [Pages and editors that make media](hosting.md#pages-and-editors-that-make-media). Another value stops the site with
+  a configuration error naming it.
 - **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. `link.hello` does not say
   `features.pages`, publishing a page is refused with `unsupported`, and a page host gets the 421 of a stray name.
 - **A snapshot address of a page is not supported**: the site refuses it (403), as the Node site does. Share the page
@@ -744,8 +747,8 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
 - **Where its SKILL.md is kept.** In the `type_skills` table (`uid`, `version`, `skill`), made on first use like the
   package tables: the file the manifest's `skill` names (else `SKILL.md`), at most 256 KiB, written in the same batch
   that marks the version complete, and deleted with the version's rows. The type page and an MCP create read that one
-  row, never the package. For a version stored before the table existed, the first view (or MCP create) reads it from
-  the package once and keeps it.
+  row. For versions stored before the table existed, each request that finds the row missing reads the package
+  independently. Once a request saves the text, later requests read the saved row.
 - **What a download costs.** The package route (`GET /api/open-artifacts.types.package?id=`, also what
   `types install https://<site>/t/<id>` fetches from a computer with no remote of the site, and what someone signed
   out may fetch for a `link` type) streams the package: `HEAD` answers from the head row (the size, with no chunk read);
@@ -816,7 +819,11 @@ git pull && npm ci && npm run build && cd deploy/cloudflare && npm ci && npm run
 ./node_modules/.bin/wrangler deploy -c wrangler.local.jsonc
 ```
 
-The catalog migrates on the first request after the deploy. A deploy restarts every object, so open pages reconnect
+The Worker checks the D1 catalog on first use after a deploy. Concurrent requests can each run the check.
+Each migration and its version record commit together. The Worker remembers success per database binding in
+each isolate, so an interrupted request cannot leave later requests waiting on its database work.
+
+A deploy restarts every object, so open pages reconnect
 once, as they do on any deploy. A code-only change can be undone with
 `wrangler rollback`. Neither an upgrade nor a rollback was run, here or on the 2026-11-22 deployment.
 

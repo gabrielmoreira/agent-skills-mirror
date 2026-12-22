@@ -17,6 +17,8 @@
 - **自带缩略图**：页面可以指定资料库和分享用的缩略图，深色模式可以另给一张（`<link rel="artifact-thumbnail" href="thumb.png">`）；你在编辑详情里选的图仍然优先。
 - **评论**：声明了 `comments` 后，评论线程保存在页面旁边，由 Agent 回复。
 - **也能放到站点上**：发布到站点（自建 Node 站点或 Cloudflare）的页面，对分享到的每个人都能运行，每人各有一个自己的页面主机；数据库、评论和上传的文件与这台电脑双向同步。
+- **用你自己的来源生成图片和声音**：Agent 可以用你在**设置 → 模型**里设置的来源生成页面的图片，或者页面要播放的一段语音（见[媒体](../settings.zh-CN.md#媒体声音图片和视频)）。文件放在页面文件夹的 `media/` 下。
+- **用你自己的来源生成配乐、音效和视频片段**：设置了这些来源时，Agent 可以生成页面要播放的一段曲子、一个音效或一段短视频；页面自己在你使用时也可以要（`use("media")` 的 `music`、`sfx`、`video`），每种第一次会先问你。一段视频要几分钟，比图片贵。
 
 ## 使用方法（用户）
 
@@ -26,7 +28,7 @@
 /open-artifacts page 一个用 emoji 卡片的翻牌记忆小游戏
 ```
 
-也可以直接用自然语言（"做个小工具""做个小游戏"）：不写类型词时，如果其他类型都不合适，Agent 的 quickstart 会推荐 `page`。
+也可以直接用自然语言（"做个小工具""做个小游戏"）：不写类型词时，如果其他类型都不合适，Agent 会从 quickstart 的目录里选 `page`。
 
 ### 翻译或复刻一张网页
 
@@ -77,6 +79,8 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # 放
 | 读写数据库 | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
 | 看一眼页面 | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, scroll?, screens?, compare_capture?, hovers?, clicks?, wait_ms?, after_ms?}}` |
 | 把一张网页镜像到文件夹 | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?, html_file?, collected_file?, screens_dir?}}` |
+| 生成图片或一段语音 | `Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect?}}` 或 `{kind: "speech", lines: [{text}]}`。页面没有上传，文件落在它的文件夹的 `media/` 下，每个 `ref`（`media/image-1.png`、`media/line-001.mp3`）就是 `<img src>` 或 `<audio src>` 用的相对 URL |
+| 生成配乐、音效或视频片段 | 同一个调用，`{kind: "music", prompt, seconds?}`、`{kind: "sfx", prompt, seconds?, loop?}` 或 `{kind: "video", prompt, seconds?, aspect?}`（视频按任务回答）；每个 `ref` 用在 `<audio src>` 或 `<video src>` 里 |
 | 回复评论 | `ArtifactComments` |
 
 Page 没有独立的类型 CLI：页面需要守护进程来提供。
@@ -112,6 +116,11 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 - **网络**：由站点的 `OA_PAGE_NETWORK` 统一决定：`self`（默认）只能访问页面自己的源；`https` 还能访问任意 https 源，这时
   `network.origins()` 返回 `["https:"]`。`OA_PAGE_CDN_ORIGINS` 列出还可以加载脚本、样式表和字体的 CDN 源（默认不设）。
   在这台电脑上，内置 page 类型不按这套策略运行，所以从 CDN 加载的页面在本机能用，到站点上不一定能用。
+- **站点上的媒体**：页面的 `media` 只为所有者和编辑者生成语音、转录稿、图片、配乐和音效，用他们存在自己浏览器里的 key，或站点的自有
+  来源（主机插件）。从不生成视频：一段要几分钟，所以 `limits().video` 写明原因，调用以 `unsupported` 拒绝（由 agent 在电脑上
+  生成，再同步过去）。其他人调用时以 `not_granted` 拒绝；站点设为 `OA_MEDIA=off` 又没有自有来源时没有 `media`
+  （`use("media")` 是 `null`）。生成的文件存为页面的上传文件（`/_blob/…`），随 `_blobs/` 同步回来
+  （见[自托管](../hosting.zh-CN.md#生成媒体的页面和编辑器)）。Agent 在这台电脑上生成媒体。
 - **站点上没有的**：快照（图片）和其他类型一样，在这台电脑上从工作副本生成。`capture` 只在这台电脑上运行：站点回答
   `unsupported`，因为站点从不替 Agent 去抓取网页。
 - **站点上的嵌入**：页面可以显示同一站点的另一件作品，每个访问者只看得到自己有权打开的那些；其余的被拒绝（`not_found`），
@@ -129,12 +138,13 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 6. 页面里调用 `artifact.publish(html)` 时，只有在该视图加载后没有别人改过页面才会替换 `index.html`（否则返回 `conflict`）；之后所有视图都会重新加载。页面把自己的 `outerHTML` 发回来时，服务端注入 `<head>` 的运行时不会写进文件。
 7. 要做设计：页面没有任何默认样式。写页面前先读类型自带的 `reference/design.md`（从主题和真实内容出发，颜色和字体写成 token 并配一套深色值，用系统字体或放在页面旁的字体文件，360px 宽也能用，加载完就是完整的，加载中和空状态都要设计）；画图示前读 `diagrams.md`，画图表前读 `charts.md`。
 8. 交付前先看页面：`Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` 返回页面的一张 PNG 的路径（见下文）；再读一次页面存下的数据，`name: "info"` 可以列出它的文件和能力声明。新建的小页面只改一轮、不反复（画图表的页面把这一眼用在图表上，以计算为主的页面可以把计算当作纯函数跑一次）；从已有网页搬过来的页面按 `reference/from-a-page.md` 逐屏对照（`compare_capture`、`hovers`、`clicks`、`after_ms`）。
-9. 对于游戏、长表单等需要保留状态的页面，用 `hot.snapshot(() => state)` 登记要交接的状态，用 `hot.ready(start)` 启动。恢复输入框草稿时不会触发 `input` 事件。如果保存按钮等控件依赖输入内容，请用这两个钩子恢复表单并更新控件状态。还可以用 `hot.accept(update => …)` 让页面原地接收改动（[`hot`](../../artifact-types/page/reference/capabilities.md)）。有字段要填的页面，在 `<body>` 末尾放 `SKILL.md` 给出的保留字段脚本（每个字段都要有 `id`；密码、卡号这类机密字段，以及一改就会保存或发送的字段，不放进它的选择器）。如果字段状态由页面脚本自己管理，就改用 `hot` 自己交接，两者不要同时用。
+9. 对于游戏、长表单等需要保留状态的页面，用 `hot.snapshot(() => state)` 登记要交接的状态，用 `hot.ready(start)` 启动。恢复输入框草稿时不会触发 `input` 事件。如果保存按钮等控件依赖输入内容，请用这两个钩子恢复表单并更新控件状态。还可以用 `hot.accept(update => …)` 让页面原地接收改动（[`hot`](../../artifact-types/page/reference/capabilities.md)）。例如，`update.changed` 里只有 `scores.json` 时，可以先调用 `update.adopt()`，再读取新比分，保留当前视图。有字段要填的页面，在 `<body>` 末尾放 `SKILL.md` 给出的保留字段脚本（每个字段都要有 `id`；密码、卡号这类机密字段，以及一改就会保存或发送的字段，不放进它的选择器）。如果字段状态由页面脚本自己管理，就改用 `hot` 自己交接，两者不要同时用。
 10. 修改页面时，大家已经存下的东西必须还能读出来：保留 `db` 的数据形状、`localStorage` 的键和 id，或者把旧数据转换过来。超过约 100 KB 的数据放在页面旁边的 `.csv` 或 `.json` 文件里，用 `fetch` 读取。
 11. 只有值得链接的视图才用 `#名字` 路由；`#comment-…`、`#sidebar`、`#settings`、`#customize`、`#upgrade` 和 `#downloads` 归 Shell 使用。
 12. 用户要求时才加缩略图：在页面旁边放一张 PNG 或 JPEG（约 1200×630，不超过 1 MB），在 `index.html` 的前 8 KB 里用 `<link rel="artifact-thumbnail">` 指定，深色模式再加一个带 `media="(prefers-color-scheme: dark)"` 的。
 13. 评论用元素的 `id` 指明它在什么上面，没有 `id` 就用选择器（见[评论在哪里](#评论在哪里)）：给大家会讨论的部分加上 `id`，改页面时保留它。
 14. 要在页面里显示用户的某件作品，就嵌入它（`embed.render`，见 [`embed`](../../artifact-types/page/reference/capabilities.md)）：不要照着重画，也不要自己写 `iframe`。给元素写上嵌入跑不起来时用的文字或链接；类型作品要给元素设高度。
+15. **生成媒体。** 说明开头写着现在能生成什么。只在页面需要时用图片或语音，用它的 `ref`（相对 URL）引用。每次调用花的都是用户的账户。
 
 ### 页面截图（`snapshot`）
 

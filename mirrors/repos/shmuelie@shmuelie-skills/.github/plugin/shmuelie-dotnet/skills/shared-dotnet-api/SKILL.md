@@ -32,7 +32,7 @@ and policy. Never have the CLI call PowerShell or a cmdlet shell out to the CLI.
    recoverable per-item validation/conflict to non-terminating errors; escalate
    unusable storage/configuration to terminating errors. Users can promote a
    non-terminating error via `-ErrorAction Stop`. Consult
-   [powershell-scripting](../../../shmuelie-devenv/skills/powershell-scripting/SKILL.md)
+   [powershell-scripting](../../../shmuelie-powershell/skills/powershell-scripting/SKILL.md)
    for `ShouldProcess`/confirmation conventions rather than inventing a dry-run
    flag. Long-running binary cmdlets should cancel a per-invocation token in
    `StopProcessing`; don't treat `CancellationToken.None` as a general solution.

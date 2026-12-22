@@ -1,0 +1,347 @@
+/*
+ * ZenStory Workbench Design Tokens (aligned with app.zenstory.ai)
+ * Shared by oh-story & drama-skills local dashboards.
+ * Theme: follows system; :root[data-theme="light" | "dark"] overrides explicitly.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Brand Identity (ZenStory official palette) ── */
+  --zs-brand-navy: #081431;
+  --zs-brand-cream: #F7EDD8;
+  --zs-brand-cyan: #22D3EE;
+
+  /* ── Surfaces (Light: whisper-pale neutral canvas + pure white paper/cards) ── */
+  --zs-bg: hsl(220 18% 98%);            /* #f9fafb  page canvas */
+  --zs-rail: hsl(220 20% 97.5%);        /* #f7f8fa  topbar & sidebar rail */
+  --zs-surface: hsl(0 0% 100%);         /* #ffffff  cards, modals, popovers */
+  --zs-paper: hsl(0 0% 100%);           /* #ffffff  manuscript & reading sheet */
+  --zs-surface-2: hsl(220 16% 95%);     /* #eff1f5  hover, subtle fills, segmented track */
+  --zs-surface-3: hsl(220 14% 91%);     /* #e4e7ed  pressed, progress track */
+
+  /* ── Hairline Borders & Separators ── */
+  --zs-line: hsl(220 14% 90%);          /* #e1e4ea  card & control border */
+  --zs-sep: hsl(220 14% 93%);           /* #eaedf1  panel & header hairline separator */
+  --zs-line-strong: hsl(220 14% 78%);   /* #bfc5d1  hover border / table rule */
+
+  /* ── Ink Hierarchy (WCAG AA+) ── */
+  --zs-ink-900: hsl(225 18% 16%);       /* #222630  primary ink */
+  --zs-ink-700: hsl(225 18% 30%);       /* #3f465a  secondary body & labels */
+  --zs-ink-500: hsl(220 9% 42%);        /* #626875  muted metadata (AA >= 5.3:1 on white) */
+  --zs-ink-400: hsl(220 8% 52%);        /* #7b818e  placeholders, icons, subtle suffixes */
+  --zs-ink-300: hsl(220 10% 68%);       /* #a5abb6  line numbers, disabled marks */
+  --zs-on-ink: hsl(0 0% 100%);          /* #ffffff  text on dark solid surfaces */
+
+  /* ── Primary & Accent (ZenStory Literary Ink-Blue) ── */
+  --zs-primary: hsl(220 70% 50%);       /* #2664d9  single solid primary action */
+  --zs-primary-hover: hsl(220 70% 42%); /* #2054b6  primary hover */
+  --zs-on-primary: hsl(0 0% 100%);      /* #ffffff  white on primary */
+  --zs-accent: hsl(217 91% 43%);        /* #0a56d0  active indicator, focus, progress fill */
+  --zs-accent-ink: hsl(217 91% 43%);    /* #0a56d0  AA readable accent text on pale tint */
+  --zs-accent-wash: hsl(217 91% 43% / 0.10);      /* nav/tree selected row (10-12%) */
+  --zs-accent-wash-chip: hsl(217 91% 43% / 0.14); /* filter chip / mark highlight */
+  --zs-focus: hsl(220 70% 50%);
+  --zs-focus-halo: hsl(220 70% 50% / 0.12);
+  --zs-selection: hsl(220 65% 90%);
+
+  /* ── Signal (Restrained editorial marker: warm amber-ochre / ink-blue, no harsh neon) ── */
+  --zs-signal: hsl(30 85% 42%);         /* #c66810  shot IDs / target marker */
+  --zs-signal-ink: hsl(30 90% 30%);     /* #924a08  AA readable amber text */
+  --zs-signal-wash: hsl(38 85% 50% / 0.10);
+
+  /* ── Semantic Status (Exact ZenStory AA text tokens) ── */
+  --zs-ok: hsl(142 71% 45%);            /* #22c55e  dot / icon */
+  --zs-ok-text: hsl(142 72% 27%);       /* #137333  badge text on light tint */
+  --zs-ok-wash: hsl(142 71% 45% / 0.12);
+
+  --zs-warn: hsl(38 85% 50%);           /* #eb9e14  icon / left bar */
+  --zs-warn-text: hsl(30 90% 30%);      /* #924a08  AA warning text */
+  --zs-warn-wash: hsl(43 96% 56% / 0.14);
+
+  --zs-danger: hsl(0 72% 42%);          /* #b81e1e  destructive / blocker */
+  --zs-danger-solid: hsl(0 72% 42%);
+  --zs-danger-hover: hsl(0 72% 36%);
+  --zs-danger-text: hsl(0 72% 42%);
+  --zs-danger-wash: hsl(0 91% 71% / 0.14);
+  --zs-on-danger: hsl(0 0% 100%);
+
+  --zs-voice: hsl(220 65% 38%);         /* dialogue VO accent */
+  --zs-voice-wash: hsl(220 65% 50% / 0.12);
+
+  /* ── Ordinal Ramp (Drama-Skills Rhythm Strip: harmonious slate-ink-blue ladder) ── */
+  --zs-ramp-1: hsl(218 32% 76%);
+  --zs-ramp-2: hsl(218 38% 64%);
+  --zs-ramp-3: hsl(219 46% 52%);
+  --zs-ramp-4: hsl(220 56% 42%);
+  --zs-ramp-5: hsl(222 58% 32%);
+  --zs-ramp-6: hsl(225 56% 22%);
+  --zs-ramp-ink-1: hsl(225 18% 16%);
+  --zs-ramp-ink-2: hsl(225 18% 16%);
+  --zs-ramp-ink-3: #ffffff;
+  --zs-ramp-ink-4: #ffffff;
+  --zs-ramp-ink-5: #ffffff;
+  --zs-ramp-ink-6: #ffffff;
+
+  /* ── Media & On-Screen Overlays (stay dark in both themes) ── */
+  --zs-panel: hsl(225 16% 12%);
+  --zs-panel-ink: hsl(220 15% 93%);
+  --zs-panel-edge: rgba(255, 255, 255, 0.22);
+  --zs-media: #0c0e12;
+  --zs-media-scrim: rgba(12, 14, 18, 0.68);
+  --zs-media-ink: #ffffff;
+  --zs-scrim: rgba(15, 23, 42, 0.42);
+
+  /* ── Typography (ZenStory Workbench Stack) ── */
+  --zs-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --zs-display: "Crimson Pro", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --zs-serif: "Source Serif 4", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --zs-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, Monaco, monospace;
+
+  --zs-text-10: 11px;
+  --zs-text-11: 11.5px;
+  --zs-text-12: 12px;
+  --zs-text-13: 13px;
+  --zs-text-14: 14px;
+  --zs-text-15: 15px;
+  --zs-text-16: 16px;
+  --zs-text-17: 17px;
+  --zs-text-20: 20px;
+  --zs-text-22: 22px;
+  --zs-text-24: 24px;
+  --zs-text-28: 28px;
+  --zs-text-34: 32px;
+
+  --zs-weight-regular: 400;
+  --zs-weight-medium: 500;
+  --zs-weight-semibold: 600;
+  --zs-weight-bold: 600;
+  --zs-weight-heavy: 700;
+
+  /* ── Spacing (4px base grid) ── */
+  --zs-space-0: 2px;
+  --zs-space-1: 4px;
+  --zs-space-1h: 6px;
+  --zs-space-2: 8px;
+  --zs-space-2h: 10px;
+  --zs-space-3: 12px;
+  --zs-space-3h: 14px;
+  --zs-space-4: 16px;
+  --zs-space-4h: 18px;
+  --zs-space-5: 20px;
+  --zs-space-6: 24px;
+  --zs-space-7: 28px;
+  --zs-space-8: 32px;
+  --zs-space-10: 40px;
+  --zs-space-12: 48px;
+  --zs-space-16: 64px;
+
+  /* ── Radius Ladder (aligned with ZenStory tailwind/tokens) ── */
+  --zs-radius-xs: 4px;    /* badges, tags, kbd */
+  --zs-radius-sm: 6px;    /* compact buttons, tree items */
+  --zs-radius-ctl: 8px;   /* toolbar buttons, inputs, pills */
+  --zs-radius-md: 12px;   /* cards, panels, dialogs buttons */
+  --zs-radius-lg: 16px;   /* modals, major containers */
+  --zs-radius-pill: 9999px;
+
+  /* ── Restrained Elevation ── */
+  --zs-shadow-xs: 0 1px 2px hsl(225 18% 16% / 0.04), 0 0 0 1px hsl(220 14% 90% / 0.45);
+  --zs-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.05);
+  --zs-shadow: 0 4px 6px -1px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.06);
+  --zs-shadow-lg: 0 20px 25px -5px hsl(0 0% 0% / 0.14), 0 8px 10px -6px hsl(0 0% 0% / 0.08);
+  --zs-shadow-inset: 0 1px 2px hsl(0 0% 0% / 0.08);
+
+  /* ── Focus & Motion (aligned with ZenStory animations.css) ── */
+  --zs-focus-width: 2px;
+  --zs-focus-offset: 2px;
+  --zs-focus-ring: 0 0 0 2px var(--zs-surface), 0 0 0 4px var(--zs-focus);
+  --zs-duration-instant: 100ms;
+  --zs-duration-fast: 160ms;
+  --zs-duration: 240ms;
+  --zs-duration-slow: 1200ms;
+  --zs-ease: cubic-bezier(0.2, 0, 0, 1);
+  --zs-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Chrome & Reading Measure ── */
+  --zs-topbar-height: 48px;
+  --zs-tabbar-height: 44px;
+  --zs-measure: 720px;
+}
+
+/* Dark theme (applied via media query when unforced, or explicit [data-theme="dark"]) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --zs-bg: hsl(225 14% 9%);             /* #14161b */
+    --zs-rail: hsl(225 16% 7.2%);         /* #101217 */
+    --zs-paper: hsl(225 13% 10.6%);       /* #171a20 */
+    --zs-surface: hsl(225 12% 12.2%);     /* #1b1e25 */
+    --zs-surface-2: hsl(225 10% 17%);     /* #272a30 */
+    --zs-surface-3: hsl(225 10% 22%);     /* #32363e */
+
+    --zs-line: hsl(220 10% 23%);          /* #353941 */
+    --zs-sep: hsl(220 10% 19%);           /* #2c2f36 */
+    --zs-line-strong: hsl(0 0% 100% / 0.14);
+
+    --zs-ink-900: hsl(220 15% 93%);       /* #eaecef */
+    --zs-ink-700: hsl(220 10% 80%);       /* #c7cbd1 */
+    --zs-ink-500: hsl(220 8% 68%);        /* #a6abb3 */
+    --zs-ink-400: hsl(220 8% 52%);        /* #7c828d */
+    --zs-ink-300: hsl(220 8% 38%);        /* #595e68 */
+    --zs-on-ink: hsl(225 14% 9%);
+
+    --zs-primary: hsl(220 65% 50%);       /* #2d68d2 */
+    --zs-primary-hover: hsl(220 65% 42%);
+    --zs-on-primary: hsl(0 0% 100%);
+    --zs-accent: hsl(217 91% 76%);        /* #8bbdff  AA readable on dark */
+    --zs-accent-ink: hsl(217 91% 76%);
+    --zs-accent-wash: hsl(217 91% 76% / 0.14);
+    --zs-accent-wash-chip: hsl(217 91% 76% / 0.18);
+    --zs-focus: hsl(217 91% 76%);
+    --zs-focus-halo: hsl(217 91% 76% / 0.16);
+    --zs-selection: hsl(220 50% 38%);
+
+    --zs-signal: hsl(38 85% 58%);
+    --zs-signal-ink: hsl(38 92% 66%);
+    --zs-signal-wash: hsl(38 85% 55% / 0.12);
+
+    --zs-ok: hsl(142 69% 58%);
+    --zs-ok-text: hsl(142 69% 58%);
+    --zs-ok-wash: hsl(142 71% 45% / 0.15);
+
+    --zs-warn: hsl(43 96% 56%);
+    --zs-warn-text: hsl(43 96% 56%);
+    --zs-warn-wash: hsl(43 96% 56% / 0.14);
+
+    --zs-danger: hsl(0 91% 71%);
+    --zs-danger-solid: hsl(0 72% 42%);
+    --zs-danger-hover: hsl(0 72% 36%);
+    --zs-danger-text: hsl(0 91% 71%);
+    --zs-danger-wash: hsl(0 91% 71% / 0.15);
+    --zs-on-danger: hsl(0 0% 100%);
+
+    --zs-voice: hsl(217 85% 75%);
+    --zs-voice-wash: hsl(220 65% 50% / 0.18);
+
+    --zs-ramp-1: hsl(220 28% 30%);
+    --zs-ramp-2: hsl(219 38% 39%);
+    --zs-ramp-3: hsl(218 46% 48%);
+    --zs-ramp-4: hsl(217 58% 60%);
+    --zs-ramp-5: hsl(216 70% 72%);
+    --zs-ramp-6: hsl(215 80% 84%);
+    --zs-ramp-ink-1: #ffffff;
+    --zs-ramp-ink-2: #ffffff;
+    --zs-ramp-ink-3: #ffffff;
+    --zs-ramp-ink-4: hsl(225 14% 9%);
+    --zs-ramp-ink-5: hsl(225 14% 9%);
+    --zs-ramp-ink-6: hsl(225 14% 9%);
+
+    --zs-panel: hsl(225 16% 6%);
+    --zs-shadow-xs: 0 0 0 1px hsl(0 0% 100% / 0.06);
+    --zs-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.32);
+    --zs-shadow: 0 4px 12px hsl(0 0% 0% / 0.35);
+    --zs-shadow-lg: 0 20px 36px hsl(0 0% 0% / 0.55);
+    --zs-shadow-inset: 0 1px 2px hsl(0 0% 0% / 0.45);
+    --zs-scrim: rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --zs-bg: hsl(225 14% 9%);             /* #14161b */
+  --zs-rail: hsl(225 16% 7.2%);         /* #101217 */
+  --zs-paper: hsl(225 13% 10.6%);       /* #171a20 */
+  --zs-surface: hsl(225 12% 12.2%);     /* #1b1e25 */
+  --zs-surface-2: hsl(225 10% 17%);     /* #272a30 */
+  --zs-surface-3: hsl(225 10% 22%);     /* #32363e */
+
+  --zs-line: hsl(220 10% 23%);          /* #353941 */
+  --zs-sep: hsl(220 10% 19%);           /* #2c2f36 */
+  --zs-line-strong: hsl(0 0% 100% / 0.14);
+
+  --zs-ink-900: hsl(220 15% 93%);       /* #eaecef */
+  --zs-ink-700: hsl(220 10% 80%);       /* #c7cbd1 */
+  --zs-ink-500: hsl(220 8% 68%);        /* #a6abb3 */
+  --zs-ink-400: hsl(220 8% 52%);        /* #7c828d */
+  --zs-ink-300: hsl(220 8% 38%);        /* #595e68 */
+  --zs-on-ink: hsl(225 14% 9%);
+
+  --zs-primary: hsl(220 65% 50%);       /* #2d68d2 */
+  --zs-primary-hover: hsl(220 65% 42%);
+  --zs-on-primary: hsl(0 0% 100%);
+  --zs-accent: hsl(217 91% 76%);        /* #8bbdff  AA readable on dark */
+  --zs-accent-ink: hsl(217 91% 76%);
+  --zs-accent-wash: hsl(217 91% 76% / 0.14);
+  --zs-accent-wash-chip: hsl(217 91% 76% / 0.18);
+  --zs-focus: hsl(217 91% 76%);
+  --zs-focus-halo: hsl(217 91% 76% / 0.16);
+  --zs-selection: hsl(220 50% 38%);
+
+  --zs-signal: hsl(38 85% 58%);
+  --zs-signal-ink: hsl(38 92% 66%);
+  --zs-signal-wash: hsl(38 85% 55% / 0.12);
+
+  --zs-ok: hsl(142 69% 58%);
+  --zs-ok-text: hsl(142 69% 58%);
+  --zs-ok-wash: hsl(142 71% 45% / 0.15);
+
+  --zs-warn: hsl(43 96% 56%);
+  --zs-warn-text: hsl(43 96% 56%);
+  --zs-warn-wash: hsl(43 96% 56% / 0.14);
+
+  --zs-danger: hsl(0 91% 71%);
+  --zs-danger-solid: hsl(0 72% 42%);
+  --zs-danger-hover: hsl(0 72% 36%);
+  --zs-danger-text: hsl(0 91% 71%);
+  --zs-danger-wash: hsl(0 91% 71% / 0.15);
+  --zs-on-danger: hsl(0 0% 100%);
+
+  --zs-voice: hsl(217 85% 75%);
+  --zs-voice-wash: hsl(220 65% 50% / 0.18);
+
+  --zs-ramp-1: hsl(220 28% 30%);
+  --zs-ramp-2: hsl(219 38% 39%);
+  --zs-ramp-3: hsl(218 46% 48%);
+  --zs-ramp-4: hsl(217 58% 60%);
+  --zs-ramp-5: hsl(216 70% 72%);
+  --zs-ramp-6: hsl(215 80% 84%);
+  --zs-ramp-ink-1: #ffffff;
+  --zs-ramp-ink-2: #ffffff;
+  --zs-ramp-ink-3: #ffffff;
+  --zs-ramp-ink-4: hsl(225 14% 9%);
+  --zs-ramp-ink-5: hsl(225 14% 9%);
+  --zs-ramp-ink-6: hsl(225 14% 9%);
+
+  --zs-panel: hsl(225 16% 6%);
+  --zs-shadow-xs: 0 0 0 1px hsl(0 0% 100% / 0.06);
+  --zs-shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.32);
+  --zs-shadow: 0 4px 12px hsl(0 0% 0% / 0.35);
+  --zs-shadow-lg: 0 20px 36px hsl(0 0% 0% / 0.55);
+  --zs-shadow-inset: 0 1px 2px hsl(0 0% 0% / 0.45);
+  --zs-scrim: rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --zs-duration-instant: 0.01ms;
+    --zs-duration-fast: 0.01ms;
+    --zs-duration: 0.01ms;
+    --zs-duration-slow: 0.01ms;
+  }
+}
+
+/* ZenStory official brand mark (frameless, follows theme ink + cyan spark) */
+.zs-logo-mark {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--zs-ink-900);
+}
+
+.zs-logo-mark .zs-logo-star {
+  fill: var(--zs-brand-cyan);
+}

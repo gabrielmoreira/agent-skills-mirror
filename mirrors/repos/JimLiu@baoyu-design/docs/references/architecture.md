@@ -40,6 +40,7 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
 | `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
 | `packages/model-gateway` | The model gateway behind the page capability `sample` and the editor runtime's `sample`: the key-source providers (`models.json`), the command-line sources (`cliSources()`, a profile's `generate`), the round loop with page tools (sent as tools, or described in text), the framing around the page's prompt, the limits and the answer cache. The daemon runs it; on a site the Shell runs its browser-safe pieces with the viewer's key. Private; `./testing` holds fake providers. |
+| `packages/media-providers` | `@openartifactsai/media-providers`: the media gateway's built-in command source (`src/bin.ts`, built to `dist/media-providers/media.mjs`; `npm run build -- --only media`): `describe`, `run` and `providers` (its catalog) for the vendors it knows (`openai`, `elevenlabs`, `gemini`, and `speech-sdk`, which installs the Speech SDK library with npm on first use). The only vendor code of media: the daemon runs it as it runs any command source; its browser build (`src/browser.ts`, `browser-build.mjs`, no Node modules) is what a site's Shell calls vendors with. Desktop carries it in its runtime; a command-line install downloads it from the npm registry on first use (`packages/daemon/src/media/package.ts`). |
 
 ### Artifact type packages
 
@@ -76,8 +77,20 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | `packages/host` | Node.js self-hosted site server (`packages/host/README.md`). Remote MCP reads built-in type guides from `artifact-types/<type>/reference/`, included in the Docker image by `deploy/docker/stage.sh`. |
 | `packages/host-cloudflare` | Cloudflare Workers + D1 + Durable Objects site (`deploy/cloudflare/README.md`). The site Worker is bundled from `src/worker.ts`, or from the file `OA_WORKER_ENTRY` names at build time ([What the build does](../../deploy/cloudflare/README.md#what-the-build-does)). |
 | `packages/host-plugin` | Plugin contract for custom auth, permissions, policy rules, webhooks, and invite emails (`packages/host-plugin/README.md`). |
-| `plugins/` | `scripts/package-plugins.sh` packages each prebuilt folder with its matching marketplace catalog in a separate release ZIP. Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), the full adapters on `harness-kit` published to npm (`dsh/`, `pi/`, `omp/`, `opencode/`: `*-open-artifacts`; `opencode/` also has a part for OpenCode Desktop's windows, `src/gui.ts`, bundled by `npm run build` into `dist/gui-experimental.cjs`, its `./gui-experimental` export: the server part, `caps.open` with no embed, turns the daemon's `host.open` into the plugin's RPC event `open` (`src/open.ts`, sent only while a window said hello through the RPC's `state` in the last 3 minutes), the window with the session's tab shows `view_url` in the session's side browser (Desktop's Browser contract) and answers `opened`, and no answer in 8 s is not opened, so the profile's `open: "browser"` applies), `doubao/`, a light-skill plugin for Doubao Work (a SKILL.md and a launcher, `src/launch.ts`, that runs the runtime of the computer and downloads the plugin's version the first time; no hooks, MCP or runtime; built as `open-artifacts-doubao.zip`), `minimax/`, a light plugin for MiniMax Code (MiniMax's own manifest, `.minimax-plugin/plugin.json`, an MCP server and three hooks that all run the same kind of launcher, `src/launch.ts` on the shared `packages/daemon/src/light-launcher.ts`, and the skill as it is; no runtime), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
+| `plugins/` | `scripts/package-plugins.sh` packages each prebuilt folder with its matching marketplace catalog in a separate release ZIP. Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), the full adapters on `harness-kit` published to npm (`dsh/`, `pi/`, `omp/`, `opencode/`: `*-open-artifacts`), `doubao/`, a light-skill plugin for Doubao Work (a SKILL.md and a launcher, `src/launch.ts`, that runs the runtime of the computer and downloads the plugin's version the first time; no hooks, MCP or runtime; built as `open-artifacts-doubao.zip`), `minimax/`, a light plugin for MiniMax Code (MiniMax's own manifest, `.minimax-plugin/plugin.json`, an MCP server and three hooks that all run the same kind of launcher, `src/launch.ts` on the shared `packages/daemon/src/light-launcher.ts`, and the skill as it is; no runtime), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
 | `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. See `examples/README.md`. |
+
+#### OpenCode Desktop
+
+OpenCode 2 runs the server plugin in `plugins/opencode/src/`. Desktop 2.6.4+ loads its `./gui-experimental`
+export, `gui/plugin.toml` (contract 1.22). The window script `gui/init.js` uses `server-rpc` for calls to the
+plugin and `embeds` for the local session's side browser on macOS, Windows and Linux.
+
+The server advertises `caps.open` without an embed. A window calls `state` at startup and every minute.
+If a window has checked in within three minutes, `src/open.ts` turns the daemon's `host.open` into an `open`
+event. Only the window with the local session's tab should respond. It focuses the tab, checks whether the
+browser can open the page and replies with `opened`. The profile's `open: "browser"` applies if no window has
+checked in recently, the window reports failure or no answer arrives within eight seconds.
 
 #### The `agents` command
 
@@ -100,7 +113,7 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   step's own check turns what the app said into the engine's error (`sign_in_first`, `app_signed_out`, `app_not_running`,
   `needs_approval` with the fingerprint, which `--approve` passes back: `ActionOptions.approve`; `doubao_sign_in`,
   `doubao_refused`; `kimi_refused`, `kimi_installed_elsewhere`). A step's `RunOptions.redact` takes a secret out of its command and output before they are shown
-  or kept. Every changing subcommand is the person's: it is refused inside an agent session (`PersonAct` `agent-plugin`,
+  or kept. Changing subcommands in agent sessions require full access (`PersonAct` `agent-plugin`,
   `agent-skill`; `prepare` and `--approve` included); `list`, `guide` and `skill list` are allowed. The one exception
   (`agentMayChangePlugin` in `agent-session.ts`, the `PluginAct` the command passes to `personOnlyRefusal`): a session
   of harness `doubao` may run a plain `agents install doubao` or `agents update doubao` (no `--replace`,
@@ -134,8 +147,11 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   --json` (`open -g`, at most 15 s; its failure is tolerated and the install then says `app_not_running`); approval by
   fingerprint) install from
   npm or the repository, pinned to the carried version (`AgentDriver.installs` is the source that counts as theirs). These
-  also offer `guide` after their actions (`byHand`). `copy` apps (Cursor, Antigravity, MiniMax Code, Gemini) get the plugin folder copied into
-  their own plugin folder with `.open-artifacts-install.json`. MiniMax Code (`drivers/minimax.ts`, found by
+  also offer `guide` after their actions (`byHand`). For `copy` apps (Cursor, Antigravity, MiniMax Code, Gemini),
+  the engine puts the plugin folder and `.open-artifacts-install.json` at the driver's target. An optional
+  `CopyTarget.prepareRegistration` checks for approval before copying files and returns a function to add or
+  remove the registration after the folder swap. A failed registration restores the previous folder.
+  MiniMax Code (`drivers/minimax.ts`, found by
   `MiniMax Code.app` or its data folder) loads every folder of `<data>/plugins/`, dot folders too, and one plugin of a
   name, so its driver passes `aside` (`CopyTarget.aside`): the new folder is built, and the old one set aside, in
   `<data>` beside `plugins/`. `<data>` is `$MINIMAX_DATA_DIR`, else `$MAVIS_DATA_DIR`, else `config.localRuntimeDataParentDir`
@@ -143,15 +159,20 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   in Electron's `userData`) followed by `/.minimax`, else `~/.minimax`. Its notes: `minimax-name-taken` for another
   folder there whose first manifest MiniMax Code reads (`plugin.json`, `.minimax-plugin/plugin.json`,
   `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`) names `open-artifacts`, and `minimax-link-skipped` when
-  ours is a link, which MiniMax Code never loads; its next step `minimax-new-session`. The Gemini app
-  (`drivers/gemini.ts`, found by `Gemini.app` or, on macOS only, its `Application Support/com.google.GeminiMacOS`
-  folder) is a `copy` app with `byHand` whose plugin folder is the engine's own, `<home>/gemini/open-artifacts/`: Gemini
-  has no plugins, only MCP servers a person adds by hand, one command line each, so it is given `/bin/sh <that
-  folder>/mcp.sh` (`guide`), which finds Node.js 22.18+ or Open Artifacts Desktop's executable (`ELECTRON_RUN_AS_NODE`)
-  and runs the light launcher. Detection also reads Gemini's Core Data store
-  (`Data/custom-local-mcp-servers.store`, table `ZPERSISTENTCUSTOMLOCALMCPSERVER`) read-only with `node:sqlite`, never
-  writing it: `gemini-not-added`, `gemini-other-command` or `gemini-runs` (another line, with ours), `gemini-npx`,
-  `gemini-no-harness`, `gemini-file-access`; next steps `gemini-restart` and `gemini-remove-connector`. ZCode is the `guide` app, given steps only (it has no
+  ours is a link, which MiniMax Code never loads; its next step `minimax-new-session`.
+  The Gemini app (`drivers/gemini.ts`) is a macOS `copy` app with `byHand`, found by `Gemini.app` or
+  `~/Library/Application Support/com.google.GeminiMacOS`. Its local MCP connector runs
+  `/bin/sh <home>/gemini/open-artifacts/mcp.sh`, which finds Node.js 22.18+ or Open Artifacts Desktop’s executable
+  (`ELECTRON_RUN_AS_NODE`) and runs the light launcher. Detection reads Gemini’s existing Core Data store
+  (`Data/custom-local-mcp-servers.store`, table `ZPERSISTENTCUSTOMLOCALMCPSERVER`) with `node:sqlite` in read-only
+  mode. Detection checks the launcher files, the exact command, file and network access, and cached tools with
+  input schemas. Missing parts make the install `broken`. Granting access requires explicit approval
+  (`needs_approval`, `--approve`) tied to the command, version and requested permissions.
+  `drivers/gemini-store.ts` uses macOS Core Data through JavaScript for Automation. It checks model compatibility
+  before saving a transaction, including the server's tool definitions and Core Data history. The driver never
+  creates or migrates a store. Uninstall removes the launcher folder and only non-bundled records whose command
+  exactly matches the launcher. Quit and reopen Gemini to see the change in **Customize → Connectors → Custom apps**.
+  ZCode is the `guide` app, given steps only (it has no
   command line for plugins), detected and never reported. Doubao Work (`drivers/doubao.ts`, macOS only,
   `detection-other-system` elsewhere) is a `cli` app whose command line is not the app's own: `AgentDriver.tool` (`dbx`,
   Doubao's developer command line) is looked for only once the app is found, as `dbx` (`OPEN_ARTIFACTS_DBX_BIN`; one
@@ -200,7 +221,7 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   `open-artifacts-doubao.zip`, written by `writeDoubaoZip` from the carried wrapper. It is offered while the app is
   found, the plugin is not installed and what was prepared is missing, older or broken; for a ZIP app whatever the
   plugin's state (`AgentAppStatus.prepared` says where it is and its state). A link to a folder elsewhere (`dev`) is
-  never changed, and no app's permission settings are.
+  never changed. Gemini’s local connector gets full file access only with the person’s approval.
 - **Plugin files**: the engine installs the plugin the runtime carries, with no download. The skill (and so the npm package
   `@openartifactsai/cli`, Desktop's runtime and every plugin's copy of the skill) carries `vendor/agent-plugins/<name>/`
   (each plugin's own files without the skill) and `vendor/agent-plugins/marketplace/`, written by `scripts/plugin-wrappers.mjs`,
@@ -209,9 +230,10 @@ plugins** page (its sidebar's row, the app menu's Agent Plugins…) is a UI over
   `skillAt`, which `files.ts` assembles and reads the runtime version by; the launcher takes a skill folder holding
   plugin files, `kimi.plugin.json` among them, for the plugin): WorkBuddy loads every `SKILL.md` under a plugin's
   `skills/`, the type skills in `vendor/artifact-types/` too, and at the root only `SKILL.md`; Kimi Work takes the root
-  `SKILL.md` as a plugin's only skill when its manifest names no `skills`. A `LIGHT_SKILL` plugin (`doubao`, `minimax`) is whole there: Doubao
-  Work's carries its own light skill instead of the skill, and MiniMax Code's the skill's `SKILL.md` and `reference/`
-  with the launcher as its `scripts/open-artifacts.mjs`. `minimax-package.ts` (`miniMaxPluginProblems`) holds the
+  `SKILL.md` as a plugin's only skill when its manifest names no `skills`. A `LIGHT_SKILL` plugin (`doubao`, `minimax`, `gemini`) is whole there: Doubao
+  Work's carries its own light skill. `renderLightSkill` isolates both the OS home and the app home so the list includes
+  only built-in types, even if the builder has installed private types. MiniMax Code and Gemini carry the skill’s `SKILL.md`
+  and `reference/` with the launcher as `scripts/open-artifacts.mjs`. `minimax-package.ts` (`miniMaxPluginProblems`) holds the
   rules MiniMax Code loads a plugin by, which `build-plugins.mjs` and `build-skill.mjs` check both copies against.
 - **Programs** (`programs.ts`, `context.ts`): a command line is found through `OPEN_ARTIFACTS_<PROGRAM>_BIN`, this process's
   PATH, the login shell's PATH, the usual places and the app's own bundle (only there for Orca, WorkBuddy and Kimi
@@ -271,8 +293,9 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   (a guarded profile also gives its daemon `OPEN_ARTIFACTS_HOME_WORKSPACE=<home>-workspace`, `profile.workspace`, so
   its artifacts never land in the person's `~/OpenArtifacts`);
   the launcher owns its profile through a lock and cleans up Vite and its development daemon on exit.
-- **Runtime**: it carries the built `skills/open-artifacts` as `resources/runtime` (`apps/desktop/scripts/build-runtime.ts`)
-  and registers it with the kit (`runtime: { dir, version, update: 'prompt' }`); the kit starts the daemon with the
+- **Runtime**: it carries the built `skills/open-artifacts` as `resources/runtime` (`apps/desktop/scripts/build-runtime.ts`),
+  with the media providers in `resources/runtime/media-providers/` (from `dist/media-providers/`, found by the daemon
+  beside its vendor folder), and registers it with the kit (`runtime: { dir, version, update: 'prompt' }`); the kit starts the daemon with the
   app's executable and `ELECTRON_RUN_AS_NODE=1`, detached, so no Node.js is installed and the daemon outlives the app.
   Under Electron the daemon runs type servers as processes (`nodeChildren` mode `process`, reason `electron`).
 - **Connection**: `createHarness({ harness: 'open-artifacts-desktop', embed: { mode: 'view', remote: 'deny' } })`, no
@@ -479,6 +502,30 @@ The public website (open-artifacts.ai) is maintained outside this repository and
 release. Its documentation pages are rendered from `docs/` (EN and zh-CN), so a relative link in a doc has to point
 at a file that exists in this repository.
 
+## Owner access and delegation
+
+- `packages/daemon/src/owner-access.ts` runs optional HTTPS listeners inside the local daemon. `open-artifacts
+  access enable|status|code|disable` uses the local token-protected `owner.access` command. Only status is available
+  to agent sessions. `owner-access.json` stores the explicit bind IP, browser name, port range and PEM paths.
+  It restores on startup independently of loopback. Workspace-only daemons do not enable it.
+- Sessions and the latest one-use code live in memory. Code lifetime is five minutes, session lifetime twelve hours.
+  Disabling access destroys every connection. The host-only cookie spans ports, so use a dedicated name. The
+  listener checks Host, Origin and fetch metadata, limits the main port to browser routes and removes credentials
+  before forwarding. The CLI, MCP, Type API and Harness API stay on loopback.
+- Editors and frame content use separate HTTPS ports, assigned on demand. `owner-ports.json` reserves origins across
+  restarts. The daemon dispatches authenticated editor requests by internal name with port `0`, through the same
+  control-path filter as local named requests. The type server receives `ownerOrigins` on open. Its Shell allowlist
+  is separate from local requests. The frame host gets the outer Shell, inner shell and content origins for that
+  artifact. Browser tests live in `e2e/owner-access.test.mjs`.
+- The global `agentAccess` setting defaults to `protected`. `agentMay` in `agent-session.ts` applies to the CLI and
+  daemon. `sharing` delegates artifact and folder shares. `full` also delegates CLI administration. Neither grants
+  control of delegation, HTTPS access or browser-only consents. `access.status` reads the agent permission and
+  browser connection state. `access.agent.set` changes only the agent permission. A same-origin POST to
+  `/_open-artifacts/sign-out` revokes one browser session and closes its streams. The CLI has `config get|set|unset agentAccess`.
+- The prompt, portable skill, Harness skill, quickstart and tool definitions describe these grants. A delegated
+  `Artifact share` with `lan` checks `modify`, requests one link (viewer by default) or stops sharing, and records the
+  caller. Keep the agent header on delegated CLI requests. Cached text never replaces the check on the operation.
+
 ## Agent tools & wake loop
 
 The shared comment controller in `editor-kit` records a posted thread even if its card has closed. It tracks
@@ -499,13 +546,37 @@ when its controller is released, another replaces it or the page reloads.
     [Sharing to the web](#sharing-to-the-web-webshare)). The hosted MCP (`packages/host`) answers it `unsupported`.
     `read {type_url}` returns a type's instructions (its `SKILL.md` body: the part every artifact needs), and
     `read {type_url, path: "reference/<file>"}` one of the reference files those instructions name, on the daemon
-    and on the hosted MCP alike; only the type's `reference/` folder is read that way (see
+    and on the hosted MCP alike; only the type's `reference/` folder is read that way (for a template on the daemon,
+    a file absent from the template's `reference/` falls back to its base type's `reference/` folder; see
     [artifact-types.md](artifact-types.md), "What goes in `SKILL.md`").
-    `quickstart` with an intent scores the enabled types only to gather candidates: `types` is the best
-    `QUICKSTART_CANDIDATES` (8) and `types_total` counts them all (`list scope: "types"` has every one); without an
-    intent it lists them all. An intent that is a built-in type's id or one of its `intents`, word for word (alone or
-    with stop words), ranks that type first (`namesBuiltin`); when the pick is a template, `next` asks the agent to
-    say which one it used (`chosenTemplateNote`; `packages/daemon/src/template-discovery.ts`).
+    `quickstart` decides one thing in code, the same on the daemon and the hosted MCP
+    (`packages/protocol/src/quickstart.ts`): whether the intent names a type exactly (`exactMatch`: its id, marketplace
+    entry, title or one of its `intents`, after `normalizeIntent` folds case, width and punctuation; no scoring, no
+    word splitting, the same rule in every language). A named type answers `match: "exact"` with `recommended` and
+    `create`: a built-in type before the person's own before an installed one, an id before a title or intent, and
+    several of the same standing are no pick; a built-in pick carries the templates built on it as
+    `catalog.templates`. Any other intent (and no intent) answers `recommended: null` and `catalog` (`quickstartCatalog`):
+    one line per enabled, runnable type (`catalogLine` in `prompt.ts`, the prompt's line cut by `textWidth`, where a
+    Han character counts two), `templates` (everything not built in, used last first) then `types`, within
+    `CATALOG_BUDGET` (8,000 columns: short lines for all first, full lines while the budget lasts, the rest counted
+    in `note`); `types_total` counts them all. The model chooses a line and calls `quickstart {type}`, which the
+    hosted MCP takes too. When the type answered is a template, `next` asks the agent to say which one it used
+    (`chosenTemplateNote`; `packages/daemon/src/template-discovery.ts`, whose `quickstartCandidates` maps the
+    registry's types to what the shared module reads).
+    Only the highest-priority ties (`exactMatch.best`) move to the front of their group. For more than three,
+    `next` gives their count so omitted ids stay out of the response. A built-in pick also reports omitted templates
+    in `note` and leaves `list scope: "types"` out of `replaces` when the list is incomplete. The daemon uses a lazy
+    `installedLookup()` per request to share a single read of `types.json` across matching and type details. The
+    prompt and type lists use the same pattern. A subsequent request sees changes to the index.
+    A `type_url` may name a template by its marketplace entry, `open-artifacts://type/<slug>@<marketplace>`
+    (`TYPE_ENTRY_REF` in `refs.ts`). The home page's `library-page/src/components/PromptBox.tsx` uses
+    `library-page/src/gallery/template-prompt.ts` to include this address and the output language in the copied prompt.
+    A language selection is stored in `localStorage` under `open-artifacts.template-prompt.language` for copied prompts
+    only. **Auto** clears the key and asks the agent to use the person's preferred language.
+    `Tools.typeNamed` finds the type installed from that entry (`types.json`'s `marketplace`) whatever its id, else the
+    one with the uid the marketplace lists (`Marketplaces.lookup`, the cache only), in `publish`, `quickstart {type}`,
+    `read {type_url}`, `adopt` and `list {type}`. None: `missingType` answers `type_missing` with `current.entry`,
+    `install_url` (`homeUrl` + `#templates/<entry>`, the template's details) and, when listed, `available`.
   - **The always-on prompt** (MCP `instructions`, `/api/open-artifacts.tools`' `instructions`): `agentPrompt` in
     `packages/protocol/src/prompt.ts`, given the workspace's enabled, runnable types by `Tools.instructions`
     (`promptTypes`). `<installed_types>` lists the types with a page of their own; built-in ones always in full, the
@@ -552,7 +623,12 @@ when its controller is released, another replaces it or the page reloads.
   the daemon confines it to the workspace supplied by the bridge. A conflicting workspace then prevents creation. Without an ID, `bridgeSession` handles both MCP
   and `session.resolve`. `HarnessHub` marks an ancestor shared by different sessions of one app as ambiguous until
   restart. A nearer private process can still match. Otherwise only one recent session of the app can match, filtered
-  by workspace when supplied (two hours by default, `OPEN_ARTIFACTS_RECENT_SESSION_MS`). With several matches, the
+  by workspace when supplied (two hours by default, `OPEN_ARTIFACTS_RECENT_SESSION_MS`); when multiple sessions were
+  seen in that window, `recentMatch` prefers the sole session still running a turn (neither ended by a `Stop` hook,
+  whose `stoppedAt` is persisted in `sessions.json`, nor aged past `HOOK_TURN_MAX_MS`). Antigravity subagent hooks
+  (`metadata.parentConversationId` on `GetConversation`, cached per conversation id) are ignored so `browser` and
+  other subagents do not taint shared parent PIDs, pollute `sessions.json` / `recentSessions`, collide with their
+  parent's active turn, or drain workspace inboxes. With several active matches (or several idle ones), the
   daemon keeps a known working folder but leaves new artifacts unowned so the next hook cannot take their feedback
   from the workspace inbox. Without a workspace, normal home placement and workspace confinement still apply.
 - **Plugin launchers**. A harness reached only through the command line (`entry: "cli"`, Doubao Work) runs it through its skill's launcher, `plugins/doubao/src/launch.ts`, which sets `OPEN_ARTIFACTS_HARNESS` and `OPEN_ARTIFACTS_PLUGIN_DIR` (the skill folder) and takes `DOUBAO_*` credential variables out of the runtime's environment. MiniMax Code's plugin runs its MCP server and its hooks through the same kind of launcher (`plugins/minimax/src/launch.ts`, `OPEN_ARTIFACTS_PLUGIN_DIR` the plugin's folder, `MCODE_PROVIDER_API_KEY` and `MINIMAX_`/`MAVIS_`/`MCODE_` credential variables taken out). Both are settings over `packages/daemon/src/light-launcher.ts` (`launch`, `LightPlugin`), which picks the runtime, downloads the plugin's version when there is none, and never downloads for a `hook`: with no runtime, a hook exits 0 at once.
@@ -673,6 +749,181 @@ when its controller is released, another replaces it or the page reloads.
   in the consent dialog (the selected source; its `models.set` is sent before the page is allowed, "Don't allow" sends
   none) and in the AI models panel (the source in use; each change is sent at once). A command line's process group is ended when
   the round ends too, so a helper it left running does not outlive it.
+- **Media: sound, pictures and video** (the contract in `packages/protocol/src/media.ts`, measuring in
+  `media-measure.ts`, the gateway in `packages/daemon/src/media/`, the vendors in `packages/media-providers/`): every
+  local artifact has a `media` action the daemon answers (`Tools.mediaOp` in `tools.ts`; not in any type's action list). Without `kind` it answers
+  `MediaService.offers` (each kind's default source and its `describe`, or null and `MEDIA_SETUP`). A call with `kind`
+  requires `modify` even for transcription, which leaves the artifact's files and ownership unchanged. Every answer that
+  hands out a local type's instructions (`publish` creating one, `adopt`, `read {type_url}`) carries the same as
+  `media` and starts its `instructions` with `mediaStatusText` (`media/status.ts`): after the host's note, the call
+  shapes of the kinds set up (`howLine`; "Once one exists:" on a type read), a sentence on the agent's own built-in
+  tools for the kinds marked `either` (`ownLine`), then one line per kind from the offers. The call to
+  `offers(…, {waitMs: 3000, install: false, agent})` runs one `describe` per source in parallel with a shared deadline.
+  A slow source's capabilities are omitted that time. Nothing is downloaded and no key, address or vendor option is
+  shown. `agent` is
+  `ownMediaApp(caller)` (`tools.ts`): the caller's profile's `agentMedia` (`agentMediaOf` in `harness-profiles.ts`;
+  shipped, adapter-reported or the person's), which only words the lines: `offers.first[kind]` is `app` (the agent's
+  own tool first, the source named as its fallback), `source` (`media.prefer.<kind>: "source"` and a source there:
+  "always <source>") or `either` (the general sentence), and `offers.app` names the app. No session or an unknown app
+  reads as `either`; nothing probes the agent's tools and nothing is counted for them. The
+  manifest's `media` (`TypeInfo.media`) only orders those lines and names the type under each kind
+  in Settings → Models; a remote type gets no section and no `media`. With `kind`,
+  `MediaService.call` checks the request (`mediaRequestProblem`), takes `media.default.<kind>`, describes the source
+  (kept 10 minutes, cleared on any write of `media`), refuses what it requires and the source lacks
+  (`mediaUnsupported`, `unsupported`) and drops what it only prefers. It validates input files before using an hourly
+  slot, checks them again after a queue wait, and uses a `SampleLimiter` per kind
+  (`MEDIA_MAX_RUNNING` 2, `MEDIA_MAX_WAITING` 4, the hour counted from the usage log by kind), and runs the source
+  (`media/command.ts`, on `models/cli/process.ts`'s `runCli`: no shell, a new empty folder as working folder and
+  `outDir`, `MEDIA_CHILD_ENV` plus `NO_COLOR` and the key in `OPEN_ARTIFACTS_MEDIA_KEY`, its own process group ended
+  whole on cancel or `timeoutMs`, streaming UTF-8 decoding, the key scrubbed from both output streams). A `provider` source runs
+  the providers package (`media/package.ts`: `OPEN_ARTIFACTS_MEDIA_PROVIDERS`, beside the runtime, this checkout, or
+  the cache `~/.cache/open-artifacts/media/<version>/`, downloaded from the npm registry with its sha512 checked); a
+  `command` source runs the person's program. The daemon resolves links before reading files inside the run folder.
+  `media-measure.ts` supplies the providers, daemon and site with file signatures and extensions. The daemon reads
+  the format (`mediaContentType`), measures the file (`mediaMetadata`) and corrects a mismatched extension in a
+  temporary copy. It stores each file through the type's `upload` action, the call's `upload` object added to its
+  arguments (a design system's `group`); a type without one, or a file its upload refused, goes in the folder's `media/`
+  and a refusal is said in the answer's `note`.
+  A call longer than `MEDIA_ANSWER_WAIT_MS` (20 s) answers `{task, pending: true}` and ends as a task of the type
+  (`taskEnded`). The `onSuccess` callback records ownership for generated files and supplies the same notes on both
+  immediate and background results. Music, sound effects and video (`media-kinds.ts` in protocol: their requests, results, caps,
+  checks, `MEDIA_KIND_DEFAULT_LIMITS` and `mediaRunLimitOf`; `media/clips.ts` and `media/status-clips.ts` in the
+  daemon) go the same way: a video (`MEDIA_BACKGROUND_KINDS`) always answers as a task once accepted or after 3 s and runs up to
+  `MEDIA_VIDEO_RUN_TIMEOUT_MS` (30 min; the broker's media wait and the page's per-progress wait follow it), and is
+  measured by `videoInfo` (`media-measure.ts`: the `moov` box, no decoder). Their default hourly limits are lower
+  (music 10, video 4); the Settings test of a video source only describes it. One record per call goes into the usage log shared with `sample` (`usage/models.jsonl`), with `kind`
+  and `units` (`chars`, `seconds`, `images`, `pixels` for a video's frames), never the text, audio, prompt or key; model-gateway's `UsageBook` keeps
+  them out of the model totals and sums them in `ArtifactUsageSummary.media`. When a media call ends, the daemon
+  sends `media/used` with just the artifact ID to Library streams. Its Shell refreshes the summary and any open
+  usage panel. For an artifact that has only used media, the AI mark shows today's media calls across kinds.
+  The person's routes
+  (`MEDIA_LIBRARY_ROUTES`: `media.list`, `.set`, `.remove`, `.test`, `.describe`, `.install`; config in
+  `media/config.ts`, the `media` part of `models.json`) refuse every write, the test and the description from another
+  origin and inside an agent's session, and write an `audit:` line; `open-artifacts media` (`cli-media.ts`) calls
+  them, refused but for `list` inside an agent's session (`PersonAct` `media-sources`). An agent app's adapter can be a source too
+  (`caps.media`, feature `media.create`, `harness:<name>`): `MediaService.choose` takes the artifact's own choice
+  (`grants.json` `artifacts[id].media.sources`), then the owning session's app when its adapter makes the kind, then
+  `media.default.<kind>` (which may be `harness:<name>`), never another app; `media.prefer.<kind>: "source"`
+  (`mediaPrefersOf`; written by `media.set {prefer}` and `open-artifacts media prefer`, the person's only) swaps the
+  last two. Agent, page and editor calls all go through `choose`; `#runAdapter` sends `media.create` through
+  `HarnessHub.mediaCreate` (progress `media.progress`, cancel `media.cancel`) with the run folder as `put.dir` and the
+  inputs' paths, plus one-time addresses for an adapter elsewhere (`media/links.ts`, `/__media/<token>/<name>`: `GET` an
+  input, `PUT` a file, closed with the call), and reads its files from that folder as a command's. `media.list` lists
+  such apps (connected, or seen and gone, greyed with `reason`); the stdio bridge forwards the three methods for a host
+  that declares `media`. `upload` answers an audio
+  file's `dur` and a picture's `w`, `h` (type-server, `mediaMetadata`). The doctor's `media` check reads the files
+  only. No vendor code is in the runtime, the daemon, model-gateway or the types; Artifact's `openWorldHint` is set
+  when a set-up source is remote (`toolDefinitions` `media`). In a `command`, `~` and a leading `~/` in any word are the home
+  folder (`homeWord`); nothing else in it is expanded. A program's source with no `label` is listed by its name.
+  `media.set` keeps a source's `options` and `timeoutMs` when an edit leaves them out. The manifest's `media` is
+  checked by `types check` (`template-check.ts`: `media_invalid`, a warning). The MCP instructions'
+  `<making_artifacts>` (`packages/protocol/src/prompt.ts`) has one line on generated media, and the unified skill's "Fill it" step one sentence.
+  A page type (frame-host) without `upload` keeps the files as its own uploads through the hidden frame action
+  `open-artifacts.media.store` (`FRAME_MEDIA_STORE_ACTION`). Every stored file gets a provenance record
+  (`MediaProvenance`: kind, source label, name, model, the request's replayable parts, `by`, `at`, `maker` (`source`:
+  a source of the person's, through the daemon; `app`: an agent app's own tool) and with `app` the caller's harness
+  name, both set by the daemon and never taken from the agent; records written before them read back `by: "agent"` →
+  `app`, else `source`; never a key, and
+  key-looking strings removed by `provenanceText`) in `<root>/_blobs/media-provenance.json` (`media/provenance.ts`, at
+  most 2,000 records); `Artifact call upload` with `provenance` (checked by `mediaProvenanceOf`, stripped before the
+  type sees the args) records one `by: "agent"`, `maker: "app"`; its `app: true` (a tool the app has built in) lets
+  `source` be left out, the app's title then used (`uploadWithProvenance`).
+- **A tool of a connector as a media source**: `media.sources.<name>.tool: {server, name}` (instead of `provider` or
+  `command`) with `preset` and/or `map` (`packages/protocol/src/media-tools.ts`: `MEDIA_TOOL_PRESETS`, the mapping's
+  checks `mediaToolMapProblem`/`mediaToolEntryProblem`, `mediaToolResolve`, the argument templates `mediaToolArgs`,
+  the result locators `mediaToolAt`/`mediaToolPick`). A tool without parameters takes an explicit `args: {}`.
+  The daemon's side is `media/tool-source.ts`
+  (`describeToolSource`, `runToolSource`, `toolSourceProblem`, `toolSourceDoctor`), over a `MediaToolHost` that
+  `daemon.ts` builds from `PageMcpService`'s `boundProblem`, `boundTools`, `boundCall` and `boundServers`: the same
+  `ConnectorsHost` and `host:<name>` adapters, without a page's declaration, grant or per-call confirmation (binding
+  is the person's consent), counted in `connector-usage.json` for the artifact (`mcp/used`) but not for a test or a
+  voices list. `MediaService.#runTool` calls only the bound tool (one call per speech line) and its mapping's voices
+  tool, in a run folder of its own; files come from result blocks, from `{outDir}` (`result.paths` realpath-checked
+  inside it) or from `https` addresses (`media/tool-fetch.ts`, `fetchToolFile`: no credentials, a pinned lookup that
+  refuses any non-public address, `isPublicAddress`, at most 3 redirects re-checked, 64 MB, 60 s), then `#finish` as
+  for a command. A connector missing, off or not lent makes `media.list`, the offers and `media` answer
+  `available: false` with the reason (`#withToolState`). For `host:` sources, Settings uses the connected apps'
+  last known general listings. An active request rechecks the tool and any polling tool against the one-minute
+  listing cache, even while the source description and voices are cached for ten minutes.
+  The person-only route `media.tools` (`MediaToolsRequest`,
+  `toolList`) lists the connectors, their tools and the presets for Settings' **A tool of a connector**
+  (`library-page/src/settings/MediaToolPicker.tsx`, `logic/media-tool-sources.ts`) and `open-artifacts media tools`;
+  `media add --server --tool` writes a binding. The tool's arguments and answers never reach the log or the usage
+  record. Music, sound effects and video map like any kind (presets `elevenlabs-sfx`, `elevenlabs-music`,
+  `minimax-video`): `capsOf` promises `instrumental`, `loop`, a video's `firstFrame`, `references` and `silent` only
+  when the mapping's `caps` say so and its `args` use the value, brings `{seconds}` into `caps.seconds` (`{ms}` too),
+  and a video's first frame goes as `{firstFrame}`, apart from `{references}`; a site never runs a tool source.
+  `clipCalls` makes music and sound effects in as many calls as `perCall` needs (`{count}`, `{n}`), each clip read by
+  `result.n`/`result.failed` or in order, a failed one in `failed`. A mapping's `wait` (`MediaToolWait`, checked by
+  `mediaToolMapProblem`; `mediaToolTaskOf`, `mediaToolPending`) is a long job: `media/tool-wait.ts` (`waitForJob`) asks
+  only the named tool, every `every` s (5 at least), until the run's deadline (the kind's limit, a video's 30 min),
+  stopping on the call's signal or `MediaService.close()` (the daemon's `close`); `describeToolSource` refuses a
+  server that does not list it. Each call is given the least of what is left of the run and its server's limit
+  (`MEDIA_TOOL_CALL_MAX_MS`, the connector client's 10 minutes; `MEDIA_TOOL_LENT_CALL_MAX_MS`, a lent server's 2,
+  which the app keeps and `runToolSource` enforces with its own timer). For requests longer than `fetch`'s five-minute
+  idle timeout, `HttpMcpClient` starts the POST with Node's HTTP client. The MCP deadline and abort signal cover
+  both headers and events without replaying a quiet request. A timeout warns that the service may have charged.
+  `toolSourceLentLimit` (`mediaToolLentSlowKinds`: music or video made in one call of a `host:` server) is the
+  warning `media add`, the doctor and the add-a-source steps give.
+- **Making it again from the editors**: `packages/runtime/src/media.ts` has `remakeRoute(provenance, offers, canAsk)`
+  (`maker: "source"` and that kind available → `source`, else `agent` when the agent can be asked, else no button),
+  `transcriptTimed(offers)` and `createMediaLookup(media)` (cached offers and provenance). Slides
+  (`services/regenerate.ts`, the stage menu's **Regenerate image…**) and Docs (`images/regenerate.ts`, **More →
+  Regenerate image…**) call `media.image` with the stored request (prompt editable) and swap the picture in one undo
+  step, or send the request to the agent (Docs: a comment on the picture). Motion: `captions/transcribe.ts` captions a
+  take or a video scene's sound from `media.transcript` segments (only when the source gives timings);
+  `voiceover/rerecord.ts` records one changed narration line again with the stored voice, rewriting the asset document
+  and that line's `text`/`dur` (`narrationLineWrite`), or asks the agent.
+- **Media from pages and editors**: a page declaring `media` gets `use("media")` (`client/runtime.ts`, `__frame_cap`
+  `media`: `call`, `cancel`, `limits`, `provenance`) for the owner only (`grantsFor`); the inner shell posts the call
+  to `/api/frame/media` (`FRAME_MEDIA_ROUTES`), an NDJSON stream of `ack`, `progress`, `ask` and one `end`
+  (`frame/media-relay.ts`), which frame-host (`FrameHostCore.mediaStream`, `FrameEnv.media`) sends to the daemon's
+  Type API `type.media` (`.limits`, `.provenance` are plain JSON). An editor's `media` capability (`MediaCapability`,
+  `packages/runtime/src/media.ts`, over a `MediaTransport`) goes to the type server's `_api/media*`
+  (`packages/type-server/src/media.ts`, owner only, `stores.media` in the session) and on to the same routes; in a
+  Shell the broker carries it (`BROKERED_METHODS.media`). `MediaConsent` (`media/consent.ts`) asks the first call of
+  each kind with a `grant/ask` event (`cap: "media"`, `choices: []`, `media: {kind, source, label, remote}`), which
+  the Shell's `GrantDialog` answers through `grants.answer`; allowed, `grants.json` keeps
+  `artifacts[id].media.allow[kind] = {source, at}` (asked again when the source changes), refused,
+  `artifacts[id].media.denied`, and calls answer `not_granted`. An older Shell ignores an ask whose `cap` is not
+  `sample`. The AI models panel reads `media.list` and writes the artifact's source per kind, or forgets the
+  permission, with the person-only route `media.artifact` (`MediaArtifactRequest`, `GrantStore.setMedia`).
+- **Media on a site** (`OA_MEDIA=viewer-key`, the default, `OA_MEDIA_ENDPOINTS`: `parseMedia` and `mediaSummary` in
+  `packages/host/src/core/config.ts`, the Cloudflare config the same; a host plugin's `media`, `media.create` in
+  `packages/host-plugin/src/contract.ts`): `siteMediaConfig` (`core/app/site-media.ts`) gives the boot's
+  `cloud.media` (`SiteMediaConfig`, `packages/protocol/src/media-site.ts`: `viewerKey`, `endpoints?`, `site?` the
+  plugin's description) on the Shell and the home page; `siteMakesMedia` decides frame-host's `mediaBy: 'shell'` and the
+  type server's `hosting.media`. The Shell's `browserMedia()` (`packages/shell/src/lib/browser-media.ts`, a lazy chunk
+  behind `lib/media-backend.ts`) loads independently of the text gateway. Both use `lib/browser-storage.ts` for
+  versioned storage and merging usage across tabs. Media registers its own consent handler with `models-backend.ts`
+  even when `OA_SAMPLE=off`. It keeps the viewer's media sources in `localStorage` with the model sources
+  (`oa.models.v1:` + account, a tab-only key in memory; usage in `oa.usage.v1:`), asks with
+  `lib/browser-media-consent.ts`, and runs the media providers' browser build (`packages/media-providers/src/browser.ts`,
+  bundled by `browser-build.mjs` with its `node:*` imports pointed at `src/browser/`, emitted by the Shell's Vite build
+  as `assets/media-providers-<hash>.js` and imported at first use from `__OA_MEDIA_PROVIDERS__`). A provider's `browser(config, kind)` says what a page
+  cannot do (OpenAI's realtime speech, the Speech SDK); a command source, a `${ENV}` key and the reserved name `site`
+  are refused. Per kind, the site's source comes first when it makes the kind and supports the request
+  (`POST /api/open-artifacts.media.site`, `SITE_MEDIA_ROUTE`, owner and editors in a browser, agent tokens refused,
+  `perHour` counted from the audit log, `media.site.made|failed|refused`; `GET` answers the hour), then the artifact's
+  own choice, then the kind's default. A page: frame-host grants a declared `media` to every viewer
+  (`mediaBy: 'shell'`, `mediaEdits` in the session); the inner shell loads `media-shell.js`
+  (`frame/client/media-shell.ts`), refuses a non-editor `not_granted` (`SITE_MEDIA_EDITORS_ONLY`), and posts
+  `media_call` (`call`, `cancel`, `limits`, `stored`; protocol `shell.ts`) to the outer Shell, which answers
+  `media_ev` (`SiteMediaEvent`: `wait`, `progress`, `made`, `error`, `result`) from `shell/site-media.ts`. The made bytes come back to the inner
+  shell, which stores each file (`FRAME_SITE_MEDIA_ROUTES`: `/api/frame/media/store` as an upload, `/keep` the
+  provenance in `_blobs/media-provenance.json` with `by` and `maker` set by the server, `/provenance`), shaped by
+  `siteMediaResult`; a call keeps the document it was asked in, so the frame's `load` after the page started ends only
+  the calls of documents before it (`dropBefore`). An editor's `media` goes through the cloud broker (`cloudProvider`
+  with `editorMedia`) and the type server's `hosting.media` routes (`packages/type-server/src/site-media.ts`:
+  `_api/media/input`, `/keep`, `/provenance`, uploads through `_api/assets`). The app origin's `connect-src` adds
+  `mediaConnectSrc`. `OA_MEDIA=off` without a plugin: no `cloud.media`, no `mediaBy`, and a page's `media` is not
+  served. The site's remote MCP refuses `Artifact call media` (`unsupported`); a Link-published artifact's agent
+  calls it on the computer, and the files and their provenance sync up. Music and sound effects are shaped as clips
+  (`music-<n>`/`sound-<n>`, measured with `audioSeconds`, counted in `{seconds}`); video never runs on a site
+  (`SITE_MEDIA_VIDEO_REASON`/`SITE_MEDIA_VIDEO_FIX`, `siteMediaKindProblem`/`siteMediaKindFix`): the browser build's
+  `browserProblem`, `BrowserMedia` (a `notOnSite` kind state the Settings row shows) and the site route all refuse it
+  `unsupported`, and the plugin contract warns when `kinds` lists it. Hourly limits default to the protocol's
+  `MEDIA_KIND_DEFAULT_LIMITS` (music 10, video 4, others 30), for a viewer's sources and a plugin's `perHour` alike.
 - **Pages and connectors** (`packages/daemon/src/page-mcp.ts`, `PageMcpService`): one `ConnectorsHost`
   (`packages/server-sdk/src/connectors/`) for the computer, over `<home>/connectors.json`. Type servers reach it through
   the Type API (`mcp.tools`, `mcp.call`; `DaemonConnectors` in `connectors/daemon-connectors.ts` forwards `_api/mcp/*`,
@@ -828,6 +1079,17 @@ when its controller is released, another replaces it or the page reloads.
   a site and the top level on this computer; `list {scope: "folders"}` adds `design_system {url, title, from}`.
   The audit actions are `folder.design_system` and `design_system.default`. `e2e/site-design-defaults.test.mjs` and
   `e2e/library-design-defaults.test.mjs` drive it.
+- **Automatic sync of an installed design system** (`packages/type-server/src/auto-sync.ts`, the `system-copy` route's
+  `auto-on` and `auto-off`): off by default, set per artifact and installed system. The setting is in the artifact's
+  `_agent/design-systems.json` (who turned it on, the system it is for, the SHA-256 of each file as the last sync left
+  it), where pages, a site's agents, a linked computer and an import cannot write: it syncs with that person's access.
+  It runs when a page's event stream opens, and while one is open once the system has not changed for ten seconds
+  (`systemSettleMs`): a host calls `TypeServer.systemChanged(id)`, on this computer the systems are looked at. A pause
+  (`edited`, `files`, `access`, `site`) is worked out each time, never kept. On a site `TypeServerHosting.personOf` and
+  `systemSourceFor` name the person and look their access up, to both the artifact and the system, at every sync; the
+  Node host calls `systemChanged` on every `artifact-touched`, and on Cloudflare a room says which systems it follows
+  (the hub's `POST /systems/follow`) and the hub calls it (`system-changed`) when one is touched. An artifact published
+  from this computer is synced by its site alone.
 - **Library folders on a site** (migration 14; `packages/host/src/core/catalog/folders.ts`, `authz/folders.ts`,
   `app/folders.ts`, `app/folder-share.ts`): the same route names and shapes, answered per signed-in person (`folderAsker`).
   `folders` holds each person's tree (one owner a tree: a folder an editor makes in someone else's is the tree owner's,
@@ -1042,7 +1304,9 @@ when its controller is released, another replaces it or the page reloads.
   shipped profile or the person's own (`NEVER_FROM_ADAPTER`; `addUserProfile` checks it). `GET harnesses` adds
   `starters` (`profileStarters`: `{ id: "profile:<harness>", harness, title, models }`, `PROFILE_STARTER_PREFIX`; left
   out when empty) for each profiled harness (`profiledHarnesses`) whose `start` can run now: its program is found
-  (`nudgeProgram`) and its environment can be made (`commandEnv`: with an `envFile`, a live file, so the app runs). A
+  (`nudgeProgram`) and its environment can be made (`commandEnv` / `commandEnvs`: with an `envFile`, live files ordered
+  newest `mtimeMs` first via `liveEnvFiles`, ignoring `EPERM` recycled system PIDs and falling through to the next live
+  file when an older/recycled hub fails to connect). A
   harness with a connected, non-polling adapter that says `caps.sessions.start` is skipped: the adapter is asked. The
   Shell's `handOverChoices` merges `starters` into the same list of apps (one entry per app, and an app offered this
   way is not also named as one to paste the prompt into). `harnesses.models?adapter=profile:<harness>` answers the
@@ -1168,7 +1432,7 @@ when its controller is released, another replaces it or the page reloads.
   it writes a `.gitignore` (`*`) there. A `root` outside the caller's workspace adds a note to the create result (the
   agent may send files with `publish`'s `files`). `open-artifacts config [list] | get | set | unset [--project | --local]`
   reads locally (`configList`) and writes through the Library route `config.set` (`configSet`: the person's file, the
-  project's file, or the person's `projects` entry), which refuses another origin and an agent's session (`personOnly`
+  project's file, or the person's `projects` entry), which refuses another origin and requires full access in an agent session (`personOnly`
   `config-set`) and is logged as an `audit:` line. `OPEN_ARTIFACTS_HOME_WORKSPACE` names `homeWorkspace` when the file
   does not (the tests use it: `scripts/test-env.mjs`, `packages/daemon/test/helpers.ts`, `e2e/run.mjs`).
   `doctor-location.ts` reports the location in effect and its source for a harness and a folder, warns when it is
@@ -1226,8 +1490,7 @@ when its controller is released, another replaces it or the page reloads.
   Library routes `types.new`, `types.check`, `types.from`, `types.enable`, `types.disable`, `types.trust`
   (`packages/daemon/src/type-authoring.ts`). The routes refuse any `Origin` but the daemon's own (`http://<one of its
   hosts>`), even with the token, and a cross-site `Sec-Fetch-Site`; `types.enable`, `types.disable` and `types.trust`
-  also refuse a call that says it comes from an agent's session (`X-Open-Artifacts-Agent`), and the CLI refuses them
-  there (`personOnly`, `type-enable`/`type-disable`/`type-trust`/`type-untrust`). Each change is logged as an
+  require full access for an agent session (`X-Open-Artifacts-Agent`). The CLI checks this too (`personOnly`, `type-enable`/`type-disable`/`type-trust`/`type-untrust`). Each change is logged as an
   `audit:` line, reloads the settings and broadcasts `types/changed`. The `types` route's `projects` lists the types of
   known project folders (session workspaces, trusted projects, the home workspace, projects a type was made in) for
   the library page's Settings → Types (`packages/library-page/src/settings/TypesSection.tsx`). `type.icon` is a Library read: `api()` sends every other `type.*` name to the Type API.
@@ -1240,9 +1503,11 @@ when its controller is released, another replaces it or the page reloads.
   `types from-skill <folder> --base <type>` (`types.from` with `skill`, an absolute path, token only,
   `templateFromSkill`), all in `packages/daemon/src/template-authoring.ts`. `Artifact publish` with a template's
   `type_url` (and `base`) makes an artifact of the base type with `template` in its record and marker
-  (`packages/daemon/src/templates.ts`). `open-artifacts unrestrict <id>` (`artifacts.unrestrict`; the CLI refuses it in
-  an agent's session, `personOnly` `artifact-unrestrict`, and the route refuses another `Origin` and
-  `X-Open-Artifacts-Agent`) clears `ArtifactRecord.restricted`, logs an `audit:` line, reopens the page and broadcasts
+  (`packages/daemon/src/templates.ts`). In the instructions for the agent, `templateSection` explains how to interpret
+  “Match my language” using the person's preferences and conversation, including when the prompt contains only a link
+  after the generated text. Edits preserve the existing language unless the person requests a change.
+  `open-artifacts unrestrict <id>` (`artifacts.unrestrict`, restricted to the owner
+  or full access in an agent session, `personOnly` `artifact-unrestrict`) clears `ArtifactRecord.restricted`, logs an `audit:` line, reopens the page and broadcasts
   `artifacts/changed`; frame-host reads the restriction from the Type API (`TypeApiArtifact.restricted`) at each mount.
   The Shell says so above the page (`RestrictedNotice.tsx`, with **Lift restriction…** behind a `ConfirmDialog` for the
   local owner role) and so does the library card's More actions menu (`ArtifactTemplate.tsx` in library-page, which
@@ -1270,7 +1535,7 @@ when its controller is released, another replaces it or the page reloads.
   text and takes it out of the inbox (the ledger: `taken`, or `drafted` with no session id); an adopt gets it through
   `handOff` as any waiting message.
 
-- **Restarts**: `open-artifacts daemon restart` (refused in an agent's session, `personOnly` `daemon-restart`) and the
+- **Restarts**: `open-artifacts daemon restart` (requires full access in an agent's session, `personOnly` `daemon-restart`) and the
   kit's `restartDaemon` / `Harness.daemon.restart()` stop a daemon that answers its health check (`replaceDaemon`),
   wait for its process and start another (`ensureDaemon`); `HarnessClient.across` holds the kit's reconnects meanwhile.
   `Harness.daemon.stop()` (the kit's `stopDaemon`, also under `restartDaemon`) stops it the same way and then
@@ -1372,7 +1637,9 @@ when its controller is released, another replaces it or the page reloads.
   package's sha256) and false for a folder read without a lock. `types.update` of such a type re-reads that
   marketplace first. `marketplaces.image` serves only an entry's declared previews and icon (type by extension and
   magic bytes, sha256 against the lock, `nosniff`, a sandbox CSP; `as=json` a data URL). quickstart's `available`
-  (`ToolsOptions.available`) scores cached entries with quickstart's own `score`, never the network. `marketplace
+  (`ToolsOptions.available`) reads the cache only when no installed type matches, including ties. Its three slots
+  go to exact matches on entry keys and slugs before titles and intents. Within a rank the original spelling wins,
+  followed by the official marketplace and then entry key order. `marketplace
   build` runs in the CLI process (`checkType --for-share` per folder entry, deterministic JSON, `--check` exits 1).
   The library page's Templates view (`packages/library-page/src/gallery/`, the `gallery` prop of `ArtifactsPage`: the
   daemon's page, Desktop and DSH, not a site's home page) reads `marketplaces`, then `marketplaces.entries` once per
@@ -1405,10 +1672,15 @@ when its controller is released, another replaces it or the page reloads.
   else its `as=json` data URL. The store's `gallery` (`openGallery`/`closeGallery`) is the view's state; the daemon's
   page keeps it in `#templates[/<card>]` (`#gallery` read as an old form), and Desktop's
   `open-artifacts://install?entry=<slug>@<market>` opens a card's details, where Install waits for the person's click
-  (`galleryInstall` records that a link asked). The
-  new tiles add installed templates by the last `PageArtifact.template` use (`tileRow`), then Browse templates…
-  (left out while the home page's row of official templates shows: `gallery/HomeTemplates.tsx` reads the official
-  marketplace's `marketplaces.entries` and hides itself when it is missing, failed or empty). A card's Use
+  (`galleryInstall` records that a link asked). With
+  Templates (`gallery`), the new tiles are the built-in types only; under them, the home page's Templates shelf
+  (`gallery/HomeTemplates.tsx`) lists the installed templates by the last `PageArtifact.template` use, then the official
+  marketplace's `marketplaces.entries` not installed (`templateShelf` in `gallery/logic.ts`; an installed one that is an
+  official entry is one card, keyed by its card, else `local:<id>`, which `cardAt` resolves). The shelf is one row that
+  scrolls sideways, as many columns as fit at 240 px (`rowColumns`), with ‹ › paging a row's width and an end card to
+  Templates; narrow, it is the first four as rows. With no template at all the shelf is left out and the tiles end with
+  Browse templates…. The library's search, filter and layout sit on the Your artifacts heading under the shelf on the
+  home page (`homeSection`), in the page heading elsewhere; a menu that grows past the window moves up (`Menu`). A card's Use
   (`startTemplate`, `templateFlow`) starts an installed one (`begin`), installs an official one and starts it in one
   dialog (`types.preview {entry}`, `types.install {sha256}`, then `startInstalled`), or shows a third party's
   confirmation read from `types.preview` first (`gallery/TemplateUse.tsx`, whose Install only and Install and use act
@@ -1448,7 +1720,11 @@ when its controller is released, another replaces it or the page reloads.
   The Shell tells a host that place (`placeOf`) and turns a host's `goto`, or a change to its own address, into
   `goto_design`, which the editor opens (`gotoAddress`) before writing its address again. Framed at an artboard
   (`DESIGN_PART_FRAGMENT`), the Shell hides its bar and adds `design_view=part`: the editor shows that artboard alone
-  (`components/PartView.tsx`, `services/part-view.ts`), read-only, and reports it as `design_page`'s `hash`.
+  (`components/PartView.tsx`, `services/part-view.ts`), read-only, and reports it as `design_page`'s `hash`. A preview
+  (`DESIGN_PREVIEW_FRAGMENT`, `#preview-<name>`) asks for the same view at any level (`inlineView`, `pageAddress`,
+  `barHeight`), and the part view keeps reporting `#preview-<name>` wherever its links go. The Share panel's cards
+  whose links carry the place (`LinkCopy`'s `places`) give a viewer's QR code and **Copy preview link** the preview of
+  the screen shown on its own (`previewPlace` in `place.ts`); Copy link keeps the place as it is.
 - **Embeds in a page** (`use('embed')`, on this computer and on a site): the runtime (`frame/client/runtime.ts`) asks `embed.resolve`
   through the inner shell, which answers `snapshot`, `nested` (its own address has `open_artifacts_embed=1`) and
   `unsupported` (no outer Shell it speaks to) itself and hands the rest to the frame core: `FrameEnv.embeds` (on this
@@ -1609,6 +1885,9 @@ when its controller is released, another replaces it or the page reloads.
   connection) and takes everything about where it runs from a `FrameEnv` (`env.ts`): the viewer of each request, the
   shell and page origins, admission, the type's files, the client files, the change watcher (null: every write goes
   through the core, a host's own writes come in by `noteChanges`), restricted or not, and the stores' `PathGuard`.
+  For `hot.accept`, `FrameCore` compares the last announced file manifest with the next one. This keeps late watcher
+  events from reporting an unchanged `index.html` and includes external edits that arrive during a publish. A call to
+  `artifact.sync()` reads the current version and file list together without advancing the announced version.
   A restricted page whose origin is one the inner shell uses is refused at mount (`same_origin`). `local.ts` is
   frame-host's environment (`localFrameEnv`: loopback admission, the owner as every viewer, the type folder,
   `CLIENT_DIR`, `fs.watch`) and its Node HTTP adapter (`FrameSite`, `mountFrameSite`); `core.ts` imports no Node-only
@@ -1741,7 +2020,7 @@ key for the address). The person decides it: the command line (`open-artifacts a
 `packages/daemon/src/cli-share.ts`) and the Shell's Share panel ("Anyone with the link",
 `packages/shell/src/lib/web-share.ts` for its states and sentences, `SharePanel.tsx` for the section) drive the daemon's
 `webshare.*` routes; no MCP tool reaches
-them (`Artifact import` only reads a share, below), and a request with `X-Open-Artifacts-Agent` or from another origin is refused. Contract and shapes:
+them (`Artifact import` only reads a share, below). Cross-origin requests are refused. Agent writes require delegation. Contract and shapes:
 `packages/protocol/src/share.ts` and [docs/spec/share-service.md](../spec/share-service.md).
 
 | Module (`packages/daemon/src/`) | Responsibility |
@@ -1792,8 +2071,9 @@ on a site (`ShareTarget`, `SharesView`) and the two route families. The discover
 
 Two route families, after `/api/open-artifacts.`, served by `Daemon.sitesCall` and `Daemon.sharesCall` and gated like
 `webshare.*`: from the command line (the daemon token) or this daemon's own Shell and home page, never from an artifact's
-page or another origin, and every route that changes something is refused to a caller that says it runs inside an agent's
-session (`X-Open-Artifacts-Agent`). Each change is an `audit:` line in `daemon.log`; no answer carries a token.
+page or another origin. For `X-Open-Artifacts-Agent` requests, the daemon checks the current grant for the operation.
+Sharing access covers individual shares. Site administration and publishing live query rows require full access.
+Each change leaves an `audit:` line in `daemon.log`. No answer carries a token.
 
 | Routes | |
 | --- | --- |
@@ -1817,9 +2097,10 @@ which it writes as the new keys. Install presets add `OPEN_ARTIFACTS_DEFAULT_SIT
 (`preset.ts`). `LinkHub` keeps `remote add | list | status | remove | default | auto` and `publish | unpublish` working on
 the same data: its default and automatic-publishing writes go to `sharing.defaultSite` and `sharing.autoShare`.
 
-The person's commands are refused inside an agent's session by `agent-session.ts`, which also tells the person's own
-`agentMayPublish` for a site: with it set, a live share to that site and its `--stop` go through for the agent (never
-`--with-type` or `--data`). Tests: `packages/daemon/test/sites.test.ts` against the fake services in `e2e/lib/`.
+In protected mode `agentMayPublish` delegates only live publishing and withdrawal on the named site. The same
+exception applies to `shares.start` and `shares.stop` for a plain live artifact. Conversions, invitations, types and
+live data are outside the site grant. See [Owner access and delegation](#owner-access-and-delegation) and
+`packages/daemon/test/two-way-site.test.ts`.
 
 **A site with both ways on two origins.** The official site takes snapshots on its own origin and live artifacts where
 its discovery's `live.api` says (`SiteRegistry.liveOriginOf`, `SiteView.liveUrl`); it is one site, and

@@ -72,7 +72,8 @@ package derives from the user's input. NEVER fabricate, estimate, or "fill in"
 a financial figure, impact metric, or risk factor.** If the user has not
 provided a field, leave it unset (`None`) — do not guess. A credit memo with
 invented numbers is worse than no memo: it presents fabricated data under a
-structured format that implies it was underwritten.
+structured format that implies it was underwritten. One derived figure needs a
+caveat every time: see the net-subsidy rule below.
 
 This rule extends to:
 
@@ -111,6 +112,33 @@ For `approve_conditions`, `conditions` must be enumerated — the package render
 them as "Subject to the following conditions:" — never a vague "subject to
 standard conditions." An `approve_conditions` memo with an empty `conditions`
 list is a defect; ask the user for the conditions.
+
+## The net-subsidy rule (non-negotiable, every memo with `nmtc_terms`)
+
+The memo's NMTC Structure table always prints a line called **"Estimated Net
+Subsidy"**. The label claims more than the figure is: investor equity less the CDE
+fee, **computed by credit-memo 0.2.2 on the assumption that the B loan is forgiven
+at unwind.** It is not the deal's subsidy. Forgiveness is a negotiated exit term,
+the package has no input for it, and the memo does not disclose the assumption.
+nmtc-calc 0.3.0 withdrew the same assumption: there, B-loan forgiveness is an input
+with no default, and without it net subsidy is refused.
+
+1. **Never quote the figure as the deal's net subsidy or benefit** in your reply:
+   not "the deal delivers $X", not "an estimated $X net subsidy", not in a list of
+   key terms.
+2. **Always put this sentence in `deal_summary`**, so that the memo carries it:
+
+   > Note: the "Estimated Net Subsidy" line in the NMTC Structure table is investor equity less the CDE fee, which assumes the B loan is forgiven at unwind; it is not a calculation of the deal's subsidy.
+
+   If the user gave you no summary, the note is the whole `deal_summary`. It is a
+   preparer's note, not the user's statement, so keep it as its own paragraph after
+   their words.
+3. **Say the same in your reply** whenever you present or summarize the memo.
+
+If the user asks what the net subsidy is, say it is not computed here: it depends on
+the negotiated B-loan forgiveness, which `nmtc-calc` >=0.3.0 takes as an input. The
+package renders the line, so do not delete or relabel it in the output; the note is
+how the memo gets the caveat without hand-editing.
 
 ## Core API
 
@@ -208,8 +236,10 @@ NMTCTerms(
 ```
 
 Derived properties the memo renders: `total_nmtcs` (= allocation × 0.39),
-`investor_equity` (= total_nmtcs × credit_price), `net_subsidy`
-(= investor_equity − allocation × cde_fee_rate). The three required rate fields
+`investor_equity` (= total_nmtcs × credit_price), and `net_subsidy`
+(= investor_equity − allocation × cde_fee_rate), which is **not the deal's
+subsidy**: credit-memo 0.2.2 computes it on the assumption that the B loan is
+forgiven at unwind. Follow the net-subsidy rule above. The three required rate fields
 are accepted and then discarded — you must still supply the user's real values,
 never placeholders, because a later release will render them.
 
@@ -263,7 +293,7 @@ ImpactData(
     businesses_supported: int = 0,
     is_low_income_area: bool | None = None,     # tri-state
     is_nmtc_eligible: bool | None = None,       # tri-state
-    is_opportunity_zone: bool | None = None,    # tri-state
+    is_opportunity_zone: bool | None = None,    # tri-state — see the OZ rule below
     is_minority_borrower: bool | None = None,   # tri-state
     is_women_borrower: bool | None = None,      # tri-state
     census_tract: str | None = None,
@@ -286,6 +316,29 @@ Area"), `None` is omitted. `None` means "not determined," not "no." If the user
 has run `nmtc-eligibility`, carry its result through faithfully — including a
 `None` from an unresolved address. If eligibility has not been checked, leave
 `is_nmtc_eligible=None`; do not assume.
+
+**The OZ rule: `is_opportunity_zone` stays `None` unless a condition below is
+met.** The memo renders `True` as "✅ Opportunity Zone" and `False` as "❌ Not an
+Opportunity Zone", with no indication of which round. There are two: the 2018 round
+(through 2028-12-31; Puerto Rico 2027-12-31) and the 2027 round (2027-01-01 through
+2036-12-31, listed in IRS Notice 2026-67). From 2027-01-01 until the 2018 round ends
+(2028-12-31; Puerto Rico 2027-12-31) a tract can be in either, both or neither. After
+that, only the 2027 round is in effect.
+
+| set | only when |
+|---|---|
+| `True` | the user or a source names the round, **and that round is in effect on the investment date** (dates above). Say which round, and who or what said so, in `impact_narrative` |
+| `False` | the user has confirmed the tract is on **neither** list: not the 2018 list **and** not the 2027–2036 designations |
+| `None` | every other case, including "I don't think it's an OZ" a tract checked against one list only, an investment date you do not know, and a round that has ended or not begun by that date (say so in `impact_narrative`) |
+
+`nmtc-eligibility` reports the 2018 round only and never returns `False`. Its
+`designated` supports `True` with "2018 round" in the narrative, but only for an
+investment dated on or before that round's end; a 2018 zone after that date does not
+get ✅ from the 2018 list. Its
+`not-confirmed` is `None`. Its OZ 2.0 lines report Treasury's March 2026
+eligible-tract list, which is not designation: a tract on it does not get `True`,
+and a tract off it does not get `False`. After 2026-12-31 its answer is not a
+complete OZ answer.
 
 ### RiskFactor
 
@@ -319,7 +372,8 @@ DealProfile(
     conditions: list[str] = [],           # rendered for approve_conditions
     fund_name: str | None = None,         # None renders "Fund: N/A"
     ic_date: str | None = None,           # None renders "IC Date: TBD"
-    deal_summary: str | None = None,      # free prose under Executive Summary
+    deal_summary: str | None = None,      # free prose under Executive Summary;
+                                          # NMTC: must carry the net-subsidy note
 )
 ```
 
@@ -345,7 +399,8 @@ memo.section_count()             # always 7 — the renderer's fixed section tup
    name / type / sector / city / state, deal type, amount, the recommendation,
    who prepared it, and the date. Ask for `jobs_created` and `jobs_retained`
    explicitly. For NMTC deals also collect allocation, credit price, CDE fee
-   rate, and the three rates the package requires.
+   rate, and the three rates the package requires. For any deal where Opportunity
+   Zone status is raised, collect the investment date.
 
 2. **Construct the data classes** from user-supplied values, mapping units
    carefully: "4.5% interest" → `interest_rate=0.045`; "75% LTV" → `ltv=75.0`;
@@ -355,7 +410,9 @@ memo.section_count()             # always 7 — the renderer's fixed section tup
 3. **Generate the memo.** `CreditMemo(deal).to_markdown()` is always
    available; `.save_docx()` needs the `[docx]` extra.
 
-4. **Present the result.** Show the Markdown to the user. Offer Word export.
+4. **Present the result.** Show the Markdown to the user. Offer Word export. For an
+   NMTC deal, check that the memo contains the net-subsidy note, and repeat the
+   caveat in your reply.
 
 5. **Iterate.** If the user wants changes, update the data classes and
    regenerate — do not hand-edit the Markdown output.
@@ -493,17 +550,43 @@ nmtc = NMTCTerms(
     investor_name="Big Bank CDC",
 )
 
-deal = DealProfile(..., loan_terms=terms, nmtc_terms=nmtc, ...)
+deal = DealProfile(
+    ..., loan_terms=terms, nmtc_terms=nmtc, ...,
+    deal_summary="$10.0M NMTC allocation from Dayton CDE to finance a grocery "
+        "store in Dayton, OH.\n\n"
+        # required on every NMTC memo — see the net-subsidy rule
+        'Note: the "Estimated Net Subsidy" line in the NMTC Structure table is '
+        "investor equity less the CDE fee, which assumes the B loan is forgiven at "
+        "unwind; it is not a calculation of the deal's subsidy.",
+)
 ```
 
 0.2.2 renders an **NMTC Structure** table — QEI `$10.00MM`, Total NMTCs (39%)
 `$3.90MM`, Credit Price `$0.73/$1`, Investor Equity `$2.85MM`, CDE Fee `5.0%`,
-Estimated Net Subsidy `$2.35MM`, CDE, Tax Credit Investor — followed by the
-package's own disclosure line: *"This table does not show every NMTC input the
+a line labelled "Estimated Net Subsidy" `$2.35MM` (investor equity less the CDE fee,
+assuming the B loan is forgiven; not the deal's subsidy), CDE, Tax Credit
+Investor — followed by the package's own disclosure line: *"This table does not show every NMTC input the
 package accepts: the leverage loan rate, the QLICI A rate, the QLICI B rate and
 the compliance period are accepted by NMTCTerms and appear nowhere in this
 memo, in either format. Add them by hand if the Committee needs them."* Relay
 that line to the user; do not delete it.
+
+The Executive Summary renders the note below the Deal Summary table: *"Note: the
+"Estimated Net Subsidy" line in the NMTC Structure table is investor equity less the
+CDE fee, which assumes the B loan is forgiven at unwind; it is not a calculation of
+the deal's subsidy."*
+
+Narrate the memo like this:
+
+> The draft memo is below: a $10.00MM allocation from Dayton CDE, with $2.85MM of
+> investor equity at $0.73 per $1 of credit and a 5.0% CDE fee. One line needs care:
+> the table's "Estimated Net Subsidy" is only investor equity less the CDE fee. It
+> assumes the B loan is forgiven at unwind, so it is not the deal's subsidy, and I
+> put a note saying so in the Executive Summary. The leverage loan rate, both QLICI
+> rates and the compliance period do not appear in the memo; add them by hand if the
+> Committee needs them.
+
+Not like this: *"The deal delivers an estimated $2.35MM net subsidy."*
 
 ## Known limitations (0.2.2)
 
@@ -515,6 +598,9 @@ around them by hand-editing the output; tell the user.
   required constructor arguments. The memo says so beneath the NMTC table.
   For an NMTC deal the QLICI rates and the 7-year compliance period are core
   terms — the user must add them to the memo by hand. Top item for 0.3.0.
+- **"Estimated Net Subsidy" assumes the B loan is forgiven at unwind** and the memo
+  does not say so. The skill's `deal_summary` note supplies the disclosure (the
+  net-subsidy rule); the package line itself is unchanged in 0.2.2.
 - **The QLICI interest rate is rendered as a standard "Interest Rate"** in the
   Deal Summary / Proposed Terms tables, with no NMTC-specific labeling.
 - **The "Benchmark" column** in Key Credit Metrics (`>= 1.25x` DSCR,
@@ -544,6 +630,8 @@ around them by hand-editing the output; tell the user.
   regenerate.
 - **Relay the package's own disclosure lines** (NMTC table footnote, "No risk
   factors were provided …") verbatim rather than removing them.
+- **Every NMTC memo carries the net-subsidy note in `deal_summary`, and every reply
+  about one repeats it.** Never present that line as the deal's subsidy or benefit.
 - **If the user provides partial information**, generate with what you have
   and say which sections are thin. Do not pad.
 - **For Word export**, `save_docx()` raises `ImportError` without
@@ -570,7 +658,8 @@ around them by hand-editing the output; tell the user.
   the user's inputs; it does not analyze creditworthiness or make lending
   recommendations. The only figures it computes are Total Jobs, Cost per Job,
   the revenue-trend sentence, and the three NMTC derived amounts — all from
-  user inputs.
+  user inputs. The third of those, "Estimated Net Subsidy", also rests on an
+  assumption the user did not make: that the B loan is forgiven at unwind.
 - All financial data, impact projections, and risk assessments in the memo are
   **the user's assertions**, structured by the package.
 - The recommendation is **the user's stated recommendation**, not an
@@ -581,4 +670,4 @@ around them by hand-editing the output; tell the user.
 
 **Last verified:** 2026-09-21 against `credit-memo 0.2.2` from PyPI (installed
 with `[docx]`; both worked examples executed; output quoted above is what the
-package rendered).
+package rendered). NMTC example re-run with its `deal_summary` note 2026-12-21.

@@ -260,7 +260,7 @@ is `link` on a snapshot and this network, and the site's own default on a live s
 | `--auto on` / `--auto off` | Snapshot: [automatic updates](#share). On a snapshot already shared there, only this changes. |
 | `--template on` / `--template off` | Snapshot of an artifact made with a template: whether the share names it ([below](#the-template-an-artifact-was-made-with)). On a snapshot already shared there, only this changes, from its next update. |
 | `--with-type` | Live: send the artifact's type with it when the site does not have it (a type that is not built in). |
-| `--data` | Live, a dashboard with live queries: its data goes too, to everyone who can open it. Your word only. |
+| `--data` | Live, a dashboard with live queries: its data goes too, to everyone who can open it. An agent needs full access and an explicit request to include the rows. |
 
 `--site local` shares on this network, with no question. `--update`, `--stop`, `--status` and `--refresh` take none of
 `--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--auto`, `--template`, `--with-type` and `--data`. `share <id> --status` lists the
@@ -610,7 +610,7 @@ sharing on.
 | `sharing.autoShare` | `manual` | `auto`: every artifact created from then on is shared to the default site by itself ([above](#automatic-sharing)). `manual`: only what you share. |
 | `sharing.sites.<name>.url` | | The address of a site that only takes snapshots, or of a Link site whose own address differs from its Link endpoint. (A site connected through the Link has its Link address in `remotes.json`; `official` has none.) |
 | `sharing.sites.<name>.enabled` | `true` | `false` turns the site off ([above](#turning-a-site-off)). |
-| `sharing.sites.<name>.agentMayPublish` | `false` | `true` lets an agent publish to this site: its `Artifact {action: "share", url, cloud: "<name>"}` and the commands in [Only you share](#only-you-share). Off by default: only you share. Set with `open-artifacts site <name> --agent-may-publish on\|off`. |
+| `sharing.sites.<name>.agentMayPublish` | `false` | In protected mode let an agent publish and withdraw live artifacts on this site with `open-artifacts site <name> --agent-may-publish on\|off`. See [Agent permissions](#agent-permissions). |
 | `sharing.sites.<name>.addedAt` | | When you added it (ISO), for the fixed order of the sites. |
 
 ```bash
@@ -651,29 +651,29 @@ Deleting moves the artifact to the trash and keeps its folder, so it can be rest
 delete confirmation, the undo bar and the agent's answer say so. To take the link down, stop sharing first, or stop it
 later at the share service's site (Manage all shares). Restoring the artifact picks its share up again.
 
-## Only you share
+## Agent permissions
 
-Sharing to the web publishes the artifact, so only you decide it. Inside an agent's session these are refused:
-`account login`, `site add`, `site login`, `site logout`, `site remove`, `site default`, `site enable`, `site disable`,
-`site <name> --agent-may-publish`, `share` (to share, update, stop, turn into the other way or change a setting, with or
-without `--site`), and `config set` of the `sharing` keys.
-These work: `site list`, `site status`, `share <id> --status`, `share <id> --refresh` and `share list`. The one exception is publishing a live share to a site you set `agentMayPublish` for: for
-that site only, `share <id> --site <site>` and `--stop` go through for the agent; its type (`--with-type`) and a
-dashboard's data (`--data`) never do. The agent tools have no other way to share. The daemon refuses the same routes
-(`sites.*`, `shares.*`) from an agent and from another web page, and writes each share, update, stop, settings change,
-sign-in, sign-out and change of a site to its log as an `audit:` line, with who asked.
+Choose [Settings → Access & limits → Agent permissions](settings.md#agent-permissions) for this library.
+
+- **Protected** lets agents read status and open the Share panel. For just one site, run
+  `open-artifacts site work --agent-may-publish on`. It allows live `publish`, `unpublish`, `Artifact share` with
+  `cloud: "work"` and plain live `share --site work` and `--stop`. Invitations, conversions, types and live rows
+  need separate permissions. Use `off` to revoke the site grant.
+- **Allow sharing** delegates network invitations and sharing, updating, publishing and stopping artifacts and
+  folders. Check the recipient, role and site. Deleting an artifact leaves its link active.
+- **Full access** additionally delegates administration, including managing sites and explicitly sending live rows
+  (`--data`) or a type (`--with-type`). Only you can change agent permissions. The daemon records who asked in its
+  audit log.
+
+To open your whole library on another device you control, use [owner access over HTTPS](settings.md#open-your-library-over-https).
 
 ## For agents
 
-- You cannot share an artifact to the web, and must not try (no tool does it; the CLI refuses in your session). This holds
-  for the newer spellings too: `open-artifacts site add | login | remove | default | enable | disable`,
-  `open-artifacts share <id> --site <site>`, and changing the `sharing` settings are the person's. So are the older
-  `publish`, `unpublish`, `remote` and `account login`.
-- When the person wants a web link, tell them to use **Share → Anyone with the link** on the artifact's page, or to run
-  `open-artifacts share <id>` in their own terminal (`open-artifacts site login official` first if they have not signed
-  in; `account login` is the older spelling).
-- Deleting a shared artifact does not take its link down: the delete answer says so (`web_share`). Tell the person; only
-  they can stop it.
+- Check `open-artifacts config get agentAccess`. Treat an unknown level as protected. Act only on explicit
+  instructions in the conversation. On refusal, open `Artifact {action: "open", url, panel: "share"}` for the person.
+- With sharing or full access use `open-artifacts share <id> --site <site>` or `folder share`. For a LAN invitation use
+  `Artifact {action: "share", url, lan: true, role: "viewer"}`. Give the person only the requested link. Use
+  `lan: false` to stop network sharing for that artifact. A `web_share` on deletion means the link still works.
 - A share answer of `scope_missing` means this computer has to be connected to the site again: the person runs
   `open-artifacts site login <site>`. An answer of `upgrade_required` means the person's plan there does not have it:
   tell them and give them the address it carries (`current.url`); do not try another way.

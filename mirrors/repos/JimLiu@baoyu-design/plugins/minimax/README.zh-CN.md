@@ -49,6 +49,13 @@ MiniMax Code 从插件文件夹运行 MCP 服务器；hook 则从它按插件内
 
 另外还有 `LICENSE`、`NOTICE` 和这两份 README：一共 11 个文件，约 200 KB。插件违反 MiniMax Code 加载插件的任何一条规则时，构建会失败（`packages/daemon/src/minimax-package.ts` 里的 `miniMaxPluginProblems`：数量和大小的上限、只用 ASCII 的路径、清单的字段、MCP 文件、hook 和 skill）；`dist/plugins/minimax/` 和 skill 带在 `vendor/agent-plugins/minimax/` 里的那份（`agents install` 复制的就是它）都要检查。
 
+## 图片
+
+MiniMax Code 自带生成图片的工具，随应用提供（它的档案里的 [`agentMedia`](../../docs/spec/profile.zh-CN.md#agentmedia)）。所以作品的
+说明会让它的 agent 先用这个工具，不另外花你的钱，再用 `upload` 把文件存进来（`provenance: {kind: "image", app: true}`）；
+在设置 → 模型里设置的图片来源做应用的工具做不到的（参考图、透明背景），或者你在那里选了**总用这里的来源**时，所有图片都由它来做
+（见[媒体](../../docs/settings.zh-CN.md#媒体声音图片和视频)）。
+
 ## 运行时
 
 MCP 服务器和 hook 都运行启动器，它：

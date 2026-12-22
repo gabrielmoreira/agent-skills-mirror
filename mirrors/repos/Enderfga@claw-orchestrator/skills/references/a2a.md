@@ -225,27 +225,57 @@ client talks to any of them, and every message either way is a post on the forum
 id. A door is served only for a forum on the server's allowlist (`EmbeddedServer` option
 `messaging.a2aForums`, default `['agents']`; `[]` opens none); any other answers 404.
 
-| A2A               | The forum                                                                                                                                       |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| skill             | A member on the forum now (a clawo session of any process, an agent in a terminal), by its member name. Remote members are not skills.          |
-| context           | A remote member `a2a-<contextId>` (kind `remote`), talking to the member its first message's `skill` names.                                     |
-| message           | A post from that remote member to the member.                                                                                                   |
-| task              | The wait for the member's answer: a reply whose `re` names the post or a follow-up of it. It completes with the answer as its `reply` artifact. |
-| message to a task | A follow-up post to the member, `re` the post in flight and any question it answers; a task in `INPUT_REQUIRED` goes back to `WORKING`.         |
-| `CancelTask`      | Stops the wait. The post stays on the forum, and an answer that comes later waits for the context's next task.                                  |
+| A2A               | The forum                                                                                                                                                                                                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| skill             | A member on the forum now (a clawo session of any process, an agent in a terminal), by its member name. Remote members are not skills.                                                                                                                                                                                                             |
+| context           | A remote member `a2a-<contextId>` (kind `remote`), talking to the member its first message's `skill` names.                                                                                                                                                                                                                                        |
+| message           | A post from that remote member to the member.                                                                                                                                                                                                                                                                                                      |
+| task              | The wait for the member's answer: a reply whose `re` names the post or a follow-up of it. It completes with the answer as its `reply` artifact.                                                                                                                                                                                                    |
+| message to a task | A follow-up post to the member, `re` the post in flight and any question it answers; a task in `INPUT_REQUIRED` goes back to `WORKING`.                                                                                                                                                                                                            |
+| `CancelTask`      | Stops the wait. The post stays on the forum, and an answer that comes later waits for the context's next task. Its metadata may name, under clawo's extension, the member's questions the client did not take (`{"refused": {"ids": [...], "code": "rate"}}`): those of this task are recorded as not handed over, and their writer gets a notice. |
 
-While a task is open, other posts to its remote member come into it as status updates: a message from the
+While a task is open, other posts to its remote member come into it as status updates (behind a peer's door, only
+those that belong to the task — its `re`, or written in the turn that carried its message; the rest go to the peer
+as new messages): a message from the
 member the context talks to is a question for the client, and puts the task in `INPUT_REQUIRED` (a blocking
 `SendMessage` answers there, and a stream ends there); anything else is a `WORKING` status carrying the text,
 prefixed with its sender. Each status message's `metadata` names the post under the session extension's URI:
-`{ "post": { "id", "from", "kind", "re" } }`. Posts that come while no task is open wait on the forum for the
-next one.
+`{ "post": { "id", "from", "kind", "re" } }`. A question's status holds every question not answered yet: its
+text is theirs joined, and its metadata lists them (`"questions": [{ "id", "text" }]`), so questions asked
+together reach the client as one status. Each question's status message also stays in the task's `history`, so
+a client that reads the task later misses none. Posts that come while no task is open wait on the forum for
+the next one.
 
-The public card lists one placeholder skill, `members`; the members are in the extended card. The session
-extension takes `skill` (a context's first message, required) and `timeout` (how long a task waits for its
-answer, in milliseconds; 30 minutes by default) only. Messages are text: images are refused with
+The public card lists one placeholder skill, `members`, tagged `placeholder`; the members are in the
+extended card. The session
+extension takes `skill` (a context's first message, required), `from` and `timeout` (how long a task waits
+for its answer, in milliseconds; 30 minutes by default) only. Messages are text: images are refused with
 `ContentTypeNotSupportedError`. clawo's `a2a` engine reaches a member with
 `{"url": "https://<host>/a2a/forums/agents", "tokenEnv": "…", "skill": "<member>"}`.
+
+The session extension also takes `from`: the sending agent as the client's own forum names it (at most 128
+characters). A peer's door names its remote member by it.
+
+#### Peer tokens
+
+A peer token (`clawo-peer-…`, made by `clawo peer invite`; see [inbox.md](inbox.md#peers-agents-of-other-people))
+authenticates the forum door's paths only — its card and its JSON-RPC endpoint — as a `Bearer` header; not
+as a query parameter or cookie, and on no other route. Behind it is the peer's own door:
+
+- its extended card lists only the members published to the peer;
+- a context's skill must be one of them; one that is not published answers the same error as one that does
+  not exist, and neither lists the members;
+- its remote member is `<peer>.<from>` (or `<peer>.a2a-<contextId>` without `from`), the prefix taken from
+  the token; each post carries `data.peer`, and `data.noWake` for a link invited with `--no-wake`;
+- each message is held to the link's rate and size, refused with `InvalidParams` naming the limit, a
+  message to an open task included;
+- a task waits at most 30 minutes for the member's answer, whatever its `timeout` asks;
+- its tasks and contexts are its own: the owner's and other peers' are not found, and neither are those of
+  an earlier peer removed and invited again under the same name.
+
+A revoked or expired token, like any other unknown one, is answered `401` with nothing said about why. A task
+open when its link is revoked, expires, or stops publishing its member fails within two seconds (`this link
+was closed`), and nothing more is passed into it.
 
 ## The `a2a` engine
 

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101217" media="(prefers-color-scheme: dark)">
+    <title>OH STORY</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23081431'/%3E%3Cg fill='%23F7EDD8'%3E%3Cpath d='M4.5 8.4c4.6-.9 8.5.4 11.8 4.2-4.4-.3-8.2 1.2-11.7 4.4l-.1-8.6Z'/%3E%3Cpath d='M16.3 12.6c3.7-1.8 7.6-2.5 11.2-2.5v13.8c-3.7-.7-7.8.2-11.7 3.2 1.6-5.8 1.7-10.6.5-14.5Z'/%3E%3Cpath d='M16.3 12.6c-3.5 2.7-6.5 6.2-8.2 11.3 2.7-2.2 5.5-3.3 8.5-3.2 1.8.1 3.4.7 4.9 1.8-1.5-3.7-3.1-7-5.2-9.9Z'/%3E%3C/g%3E%3Cpath d='M24.5 2.7c.7 2.7 1.8 3.8 4.5 4.5-2.7.7-3.8 1.8-4.5 4.5-.7-2.7-1.8-3.8-4.5-4.5 2.7-.7 3.8-1.8 4.5-4.5Z' fill='%2322D3EE'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/tokens.css">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#editorPanel">跳到文稿台</a>
+
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="brand-lockup" aria-label="OH STORY">
+          <svg class="zs-logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
+            <g fill="currentColor">
+              <path d="M4.5 8.4c4.6-.9 8.5.4 11.8 4.2-4.4-.3-8.2 1.2-11.7 4.4l-.1-8.6Z"/>
+              <path d="M16.3 12.6c3.7-1.8 7.6-2.5 11.2-2.5v13.8c-3.7-.7-7.8.2-11.7 3.2 1.6-5.8 1.7-10.6.5-14.5Z"/>
+              <path d="M16.3 12.6c-3.5 2.7-6.5 6.2-8.2 11.3 2.7-2.2 5.5-3.3 8.5-3.2 1.8.1 3.4.7 4.9 1.8-1.5-3.7-3.1-7-5.2-9.9Z"/>
+            </g>
+            <path class="zs-logo-star" d="M24.5 2.7c.7 2.7 1.8 3.8 4.5 4.5-2.7.7-3.8 1.8-4.5 4.5-.7-2.7-1.8-3.8-4.5-4.5 2.7-.7 3.8-1.8 4.5-4.5Z"/>
+          </svg>
+          <span class="brand-copy">
+            <strong>OH STORY</strong>
+          </span>
+        </div>
+
+        <div id="workspaceIdentity" class="workspace-identity">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 6.5h6l2 2h9v10h-17z"></path>
+          </svg>
+          <strong id="workspaceName">载入中…</strong>
+        </div>
+
+        <div class="masthead-actions">
+          <span id="syncHint" class="sync-hint" role="status" aria-live="polite" aria-atomic="true">
+            <span class="sync-hint-dot" aria-hidden="true"></span>
+            <span id="syncHintLabel">已同步</span>
+          </span>
+          <div id="connectionStatus" class="connection-status" data-state="online" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span></span>
+          </div>
+          <button id="refreshButton" class="icon-button" type="button" title="刷新工作区" aria-label="刷新工作区">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6v5h-5"></path>
+              <path d="M18.2 15.7A7 7 0 1 1 19 9.3L20 11"></path>
+            </svg>
+          </button>
+          <button id="themeButton" class="icon-button theme-button" type="button" title="切换明暗" aria-label="切换明暗">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="desk">
+        <aside id="archivePanel" class="archive-panel" aria-labelledby="archiveTitle">
+          <h1 id="archiveTitle" class="sr-only">工作区文件</h1>
+
+          <div class="archive-tabs" role="tablist" aria-label="工作区内容">
+            <button id="librariesTab" type="button" role="tab" aria-selected="false" aria-controls="treePanel" data-view="libraries">
+              <span>拆文库</span>
+              <b id="librariesBadge">0</b>
+            </button>
+            <button id="projectsTab" type="button" role="tab" aria-selected="true" aria-controls="treePanel" data-view="projects">
+              <span>写作项目</span>
+              <b id="projectsBadge">0</b>
+            </button>
+          </div>
+
+          <label class="search-field" for="treeSearch">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <span class="sr-only">搜索文件名</span>
+            <input id="treeSearch" type="search" autocomplete="off" placeholder="搜索…">
+            <kbd>⌘K</kbd>
+          </label>
+
+          <div id="treePanel" class="tree-panel" role="tabpanel" aria-labelledby="projectsTab">
+            <div id="treeLoading" class="tree-message">
+              <span class="loading-mark" aria-hidden="true"></span>
+              <p>载入中…</p>
+            </div>
+            <div id="fileTree" class="file-tree" aria-label="文件树"></div>
+          </div>
+        </aside>
+        <div id="paneDivider" class="pane-divider" role="separator" tabindex="0"
+          aria-label="调整目录宽度" aria-orientation="vertical" aria-controls="archivePanel"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="30"
+          title="拖动调整目录宽度，也可使用左右方向键"></div>
+
+        <section id="editorPanel" class="editor-panel" aria-labelledby="editorTitle">
+          <div id="editorEmpty" class="editor-empty">
+            <div class="empty-stage">
+              <h2>选择文稿开始写作</h2>
+              <div id="emptyQuickOpen" class="empty-quick-open" hidden></div>
+              <div class="empty-shortcuts">
+                <span><kbd>⌘K</kbd> 搜索</span>
+                <span class="empty-shortcuts-sep" aria-hidden="true">·</span>
+                <span><kbd>⌘S</kbd> 保存</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="editorWorkspace" class="editor-workspace" hidden>
+            <header class="editor-toolbar">
+              <button id="mobileBackButton" class="mobile-back-button" type="button" aria-label="返回文件列表">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 5-7 7 7 7"></path>
+                </svg>
+                <span>文件</span>
+              </button>
+              <div class="document-identity">
+                <nav id="breadcrumbs" class="breadcrumbs" aria-label="文件路径"></nav>
+                <div class="document-title-row">
+                  <h2 id="editorTitle">未命名文稿</h2>
+                </div>
+              </div>
+
+              <div class="editor-actions">
+                <button
+                  id="deleteButton"
+                  class="icon-button document-delete-button"
+                  type="button"
+                  title="删除当前文件"
+                  aria-label="删除当前文件"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4.5 7h15M9 7V4.5h6V7M7 7l.8 13h8.4L17 7M10 10.5v6M14 10.5v6"></path>
+                  </svg>
+                </button>
+                <button
+                  id="lineNumbersButton"
+                  class="icon-button line-numbers-button"
+                  type="button"
+                  title="切换行号显示"
+                  aria-label="切换行号显示"
+                  aria-pressed="true"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 6h2M4 12h2M4 18h2M9 6h11M9 12h11M9 18h11"></path>
+                  </svg>
+                </button>
+                <div class="mode-switch" role="group" aria-label="文稿模式">
+                  <button type="button" data-mode="edit" aria-pressed="true" title="编辑 (⌘E)">编辑</button>
+                  <button type="button" data-mode="preview" aria-pressed="false" title="预览 (⌘E)">预览</button>
+                </div>
+              </div>
+            </header>
+
+            <div id="externalUpdateBanner" class="external-update-banner" role="status" aria-live="polite" hidden>
+              <span class="external-update-dot" aria-hidden="true"></span>
+              <span id="externalUpdateMessage" class="external-update-message">磁盘文件已更新</span>
+              <div class="external-update-actions">
+                <button id="loadExternalButton" type="button" class="secondary-button banner-button">载入新版</button>
+                <button id="dismissExternalButton" type="button" class="ghost-button banner-button">忽略</button>
+              </div>
+            </div>
+
+            <div id="editorBody" class="editor-body">
+              <label class="sr-only" for="editorInput">文件内容</label>
+              <div id="editorContainer" class="editor-container">
+                <div id="lineNumbersGutter" class="line-numbers-gutter" aria-hidden="true"></div>
+                <textarea id="editorInput" spellcheck="true"></textarea>
+              </div>
+              <article id="previewPane" class="preview-pane" aria-label="Markdown 预览" hidden></article>
+            </div>
+
+            <footer class="editor-footer">
+              <div class="document-status">
+                <span id="cursorPosition">1 行 1 列</span>
+                <span id="documentMeta" class="document-meta"></span>
+              </div>
+              <div class="save-controls">
+                <nav id="chapterNav" class="chapter-nav" aria-label="章节导航">
+                  <a id="prevChapter" class="chapter-nav-link" hidden></a>
+                  <a id="pairChapter" class="chapter-nav-link" hidden></a>
+                  <a id="nextChapter" class="chapter-nav-link next-chapter" hidden></a>
+                </nav>
+                <span id="dirtyStatus" class="save-state" data-state="saved">
+                  <span aria-hidden="true"></span>
+                  <span>已保存</span>
+                </span>
+                <button id="saveButton" class="save-button" type="button" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 4h12l2 2v14H5z"></path>
+                    <path d="M8 4v6h8V4M8 20v-6h8v6"></path>
+                  </svg>
+                  <span>保存</span>
+                  <kbd>⌘S</kbd>
+                </button>
+              </div>
+            </footer>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog id="conflictDialog" class="conflict-dialog" aria-labelledby="conflictTitle">
+      <div class="conflict-dialog-body">
+        <div class="conflict-dialog-header">
+          <h2 id="conflictTitle">磁盘上的文稿比当前版本更新</h2>
+          <button
+            id="closeConflictButton"
+            type="button"
+            class="icon-button dialog-close-button"
+            title="关闭并返回编辑"
+            aria-label="关闭并返回编辑"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <p id="conflictDescription">文件已在外部更新，你的草稿已保留。</p>
+        <div class="dialog-actions">
+          <button id="copyConflictButton" type="button" class="ghost-button">复制我的修改</button>
+          <div class="dialog-actions-end">
+            <button id="reloadConflictButton" type="button" class="secondary-button">载入磁盘版本</button>
+            <button id="forceSaveConflictButton" type="button" class="danger-button">以我的修改覆盖保存</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

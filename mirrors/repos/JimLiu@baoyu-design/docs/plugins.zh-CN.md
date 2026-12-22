@@ -2,6 +2,8 @@
 
 [English](plugins.md)
 
+本页的插件适用于托管站点。[本机 Agent 权限](settings.zh-CN.md#agent-权限)无法覆盖站点策略。个人作品库的 HTTPS 入口由 daemon 提供，不加载站点插件。
+
 **插件**把只有你的组织才知道的东西加到站点上：大家怎么登录、谁能打开什么、哪些操作必须拒绝、出了什么事要通知哪些系统。
 它是一个 JavaScript 文件（或一个 npm 包），站点启动时加载。同一个插件在 Node 站点和 Cloudflare 上都能跑。
 
@@ -34,6 +36,7 @@
 | 插件自己的网址（接收 Webhook、一个小页面） | `routes` | `http-authz.mjs`（`/plugins/http-authz/invalidate`） |
 | 在已连接电脑的分享面板里说明这个账号有什么（只有付费套餐才有实时分享、给出升级页面） | `capabilities`，再用 `guard` 来强制执行 | `plan-limits.mjs` |
 | 把发给所有者 Agent 的请求交给你自己的执行器 | `wake.deliver` | 暂无 |
+| 为站点上的页面和编辑器生成语音、转录稿、图片、配乐或音效，费用由站点承担 | `media` | `media-service.mjs` |
 | 评论进入所有者的发件箱时收到通知 | `on.agent.comments_queued` | [事件](#事件) |
 
 插件目前做不到的事见[插件做不到的事](#插件做不到的事)。
@@ -998,6 +1001,7 @@ export default {
 | `wake.deliver` | `{artifact, owner, payload, from}`，从 Ask 面板或作品页面发给所有者 Agent 的请求 | `{delivered: true}`，或什么都不返回（进入发件箱） | 开放 |
 | `routes` | 一组 `{method, path, public?, handler({request, principal, params}, ctx)}` | 一个 `Response` | 错误答复 |
 | `ui` | （一个对象）`{links: [{label, href, where: 'account-menu' \| 'home'}], brand: {name?, logoUrl?}}` | | |
+| `media` | （一个对象）`{label, kinds, create({artifact, from, request, inputs}, ctx), perHour?, timeoutSeconds?}`，以及每种能做什么（[见下](#站点自有的媒体来源media)） | `create`：`{files: [{mime, bytes}], model?, voice?, revisedPrompt?}` | 这次调用失败（`server_failed`） |
 
 身份是 `{subject, email?, emailVerified?, name?, avatar?, groups?}`。principal 是 `{kind: 'user', id, name, email?,
 groups?, siteRole}`、`{kind: 'guest', id, name, artifact, folder?}`、`{kind: 'agent', label, user}` 或 `{kind: 'anonymous'}`；
@@ -1053,6 +1057,49 @@ capabilities({ principal }, ctx) {
 主机会像客户端那样检查这个答复，丢掉客户端会拒绝的部分：地址在别的源上的 `upgrade`、没有访问级别或角色的 `live`、其他任何键。有多个插件时，后面的插件答复里的每个键替换前面插件的。这个钩子出错时放行：出错、超时或答复形状不对，都只记日志并忽略。`principal` 是这个账号（更多信息用 `ctx.host.users`）；没有意见的插件什么都不返回。
 
 **`capabilities` 只是告诉面板。**它不阻止任何事：没有实时分享套餐的人，照样能运行发布的命令，忽略面板的电脑也能。同样的规则要在 `guard` 里再执行一遍（`link.publish`，以及管谁能被授予访问的 `share.change`），这样拒绝来自站点，用户能看到一句话。`examples/host-plugins/plan-limits.mjs` 在一个很短的文件里同时做了这两件事。它的 `freeArtifacts` 设置还限制不在套餐里的账号最多保留多少个作品：在 `artifact.create` 和 `artifact.import` 上用 `guard`，用 `ctx.host.usage` 来数（站点有这个功能时：`ctx.host.supports('ctx.host.usage')`）。
+
+### 站点自有的媒体来源（`media`）
+
+插件可以做站点自有的媒体来源（[自托管](hosting.zh-CN.md#生成媒体的页面和编辑器)）。它列出的那几种由它为作品的所有者和编辑者
+生成，不用看的人的 key，费用由站点承担。这几种先用它。站点允许时（`OA_MEDIA`），其余的用看的人自己的 key。
+即使站点关闭文字模型调用（`OA_SAMPLE=off`），媒体插件和授权对话框仍能正常工作。
+
+```js
+media: {
+  label: 'Our media service',            // 设置、授权对话框和每个文件的生成记录里显示的名字
+  kinds: ['speech', 'image'],            // speech、transcript、image、music、sfx 中的几种（站点从不生成视频）
+  speech: { formats: ['mp3'] },          // 每种能做什么，写法和媒体来源描述自己的一样
+  image: { references: false, maxCount: 1 },
+  perHour: { speech: 60, image: 20 },    // 每个作品每小时每种的调用次数（写一个数：每种都是它；0：不限）
+  timeoutSeconds: 120,                   // 默认 120，最多 600
+  async create({ artifact, from, request, inputs }, ctx) {
+    // request：和电脑上的命令来源收到的一样（{kind, lines 或 prompt, voice, format, …}）
+    // inputs：请求里点名的文件，[{name, mime, bytes}]（要转写的录音、参考图）
+    const bytes = await makeIt(request, ctx.signal);
+    return { files: [{ mime: 'audio/mpeg', bytes }], model: 'house-voice-1' };
+  },
+},
+```
+
+- 站点用列表里第一个带 `media` 的插件；不止一个时会记日志。
+- 只有作品的所有者或编辑者在浏览器里登录后调用（Agent 的令牌会被拒绝），种类是插件列出的、请求在它的描述范围内时，站点才调用
+  `create`。超出范围的请求（wav、用参考图生成图片）交给看的人自己的 key，没有就拒绝。`from` 是 `{name, role, userId?}`。
+  插件拿不到看的人的 key，也拿不到看的人在设置里填过的任何东西。
+- 站点按作品、按种类统计最近一小时的调用（成功和失败都算），和 `perHour` 比较。没写到的种类用默认值：配乐 10、视频 4、其他 30。
+  写了的数（一个数管所有种类，或者每种一个）照写的用，0 是不限。超过就以 `rate_limited`（429）拒绝，并记审计
+  `media.site.refused`。每次调用都记审计：`media.site.made`（耗时、文件数、字节数、模型）或 `media.site.failed`（原因）。
+- 答复和电脑上命令来源的答复一样：最多 64 个文件，每个是 `{mime, bytes: Uint8Array}`。配乐和音效每段一个音频文件，各带编号
+  `n`（第一段是 1）；`failed: [{n, code, message}]` 列出没做成的段。浏览器把每个文件存为作品的上传文件（一段的秒数从文件本身
+  读出），把插件的 `label` 记为来源，连同 `model`。抛出错误时这次调用失败，页面看到 `<label>: <消息>`，插件的密钥设置会被抹掉。超时或
+  答复形状不对时，用固定的一句话失败。
+- 用户取消时 `ctx.signal` 会中止：把它传给 `ctx.fetch`。一次调用的请求体最多 36 MiB（一段 25 MB 的录音转成 base64）。
+- 站点从不生成视频：一段要几分钟，其间关掉标签页会丢掉已经付过钱的片段，站点也不会让一个任务跑那么久。列了 `video` 的插件
+  启动时会有警告；视频调用在调用 `create` 之前就以 `unsupported` 拒绝（审计 `media.site.refused`），并附上办法：请作品的 agent
+  在电脑上生成。
+
+`examples/host-plugins/media-service.mjs` 把每次调用用 bearer 令牌发给你自己的服务，短音效则自己生成（一声 WAV 的提示音，不用
+任何服务）。测试里，`h.makeMedia({artifact, from, request})`
+像站点那样调用 `create`。
 
 ### 事件
 
@@ -1293,7 +1340,8 @@ test('the service makes Ann an editor', async () => {
 
 `createPluginHarness(plugin, {config, env, now, fetch, timeoutMs, cacheSeconds, appOrigin, hostVersion, features})` 在站点
 会拒绝启动时抛出 `PluginRefusedError`（带 `problems`）。它提供 `authenticate`、`signInStart`、`signInFinish`、`identity`、
-`signOutUrl`、`role`、`artifactsFor`、`guard`、`emit`、`deliverWake` 和 `request(method, path, {principal, body, headers})`；
+`signOutUrl`、`role`、`artifactsFor`、`guard`、`emit`、`deliverWake`、`request(method, path, {principal, body, headers})` 和
+`makeMedia({artifact, from, request, inputs?})`；
 记录 `logs`、`audits`、`fetches`、`failures`、`invalidated`、`warnings`；一个内存里的 `kv`（`kv.dump()`）；以及 `addUser`、
 `addArtifact`、`userPrincipal`、`advance(ms)`。完整的测试文件见 `examples/host-plugins/company-jwt.test.mjs`，其他例子的测试
 见 `packages/host-plugin/test/examples.test.ts`。
@@ -1340,7 +1388,7 @@ test('the service makes Ann an editor', async () => {
 
 | 文件 | 是什么 |
 | --- | --- |
-| `examples/host-plugins/` | 八个示例插件，以及 `company-jwt.test.mjs` 和 `hosted-login.test.mjs`。 |
+| `examples/host-plugins/` | 九个示例插件，以及 `company-jwt.test.mjs` 和 `hosted-login.test.mjs`。 |
 | `packages/host-plugin/README.md` | 插件 API 简介，写给插件作者（英文）。 |
 | `packages/host-plugin/src/index.ts` | 类型定义，每个字段都有注释。 |
 | `deploy/cloudflare/plugins.mjs` | 打包进 Worker 的插件。 |

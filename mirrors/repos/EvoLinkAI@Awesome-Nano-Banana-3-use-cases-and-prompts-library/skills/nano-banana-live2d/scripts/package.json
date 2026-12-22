@@ -1,0 +1,12 @@
+{
+  "name": "nano-banana-live2d-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One image or one idea -> Nano Banana 3 (EvoLink API) RGBA part layers -> single-file Live2D-style WebGL HTML.",
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "playwright": "^1.52.0",
+    "sharp": "^0.35.6"
+  }
+}

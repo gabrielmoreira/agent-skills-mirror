@@ -20,7 +20,7 @@ Interactive checks aid diagnosis without replacing failing regressions. Prefer l
 
 Confirm the target URL, rendered content, console errors and framework overlays, then exercise the action through visible state or persisted behavior.
 
-Delegate state coverage, coverage ledgers, text/locale fit, icon alignment and separate functional, rendered-quality and runtime verdicts to `ui-regression` when installed. Without it, still check control text fit across real translations after fonts load, empty/typed/cleared inputs, contrast and asset sharpness, search results and empty states.
+Delegate state coverage, coverage ledgers, text/locale fit, icon alignment and separate functional, rendered-quality and runtime verdicts to `ui-regression` when installed. Without it, still check control text fit across real translations after fonts load, empty/typed/cleared inputs, contrast and asset sharpness, search results, empty and failure states, long names on hover and focus, pane dividers by drag and arrow keys, and scroll bars at rest. Headless Chromium hides scroll bars unless launched without `--hide-scrollbars`.
 
 **Capture matrix.** Capture desktop and `390 px` PNGs across supported themes, close-ups of changed compact controls, `320 px` PNGs when toolbars, headings or tabs change, and `360 px` cards when OG images change. Assert `scrollWidth <= clientWidth` at `390 px` and `320 px` and reach the final control via real wheel or touch scroll. Inspect every capture after media decodes, compare references at matching state and viewport, and mark uninspected visuals unverified.
 
@@ -29,9 +29,10 @@ For landing pages and docs, inspect the production build as visitors receive it 
 1. Header keyboard Tab order, plus focus visibility, Escape dismissal and focus return on any sign-in overlay.
 2. Primary action destination URL or downloaded filename and type.
 3. Artwork bounds vs containers, mobile `scrollWidth <= clientWidth` on `documentElement` and inner bars (headings, `[role="tablist"]`, `<code>` bars, nav), single-line tabs, and active mobile tab scrolled into view.
-4. Static still frame under `prefers-reduced-motion: reduce`.
-5. `audit-design-md.mjs` (`DESIGN.md` present), plus `seo-audit` (`check_head.mjs`, `check_llms_txt.mjs`) and `schema` (`validate_schema.mjs`) on landing, docs or OG changes.
-6. Docs screenshots and quoted UI labels matching the current UI.
+4. Interactive tabbed preview stability: click through every tab and assert `0 px` vertical shift on the tablist and sibling column across `raf1`, `50 ms`, and `300 ms`. Inspect computed `fontFamily` / `fontSize` distribution and theme-toggle icon state in both light and dark themes.
+5. Static still frame under `prefers-reduced-motion: reduce`.
+6. `audit-design-md.mjs` (`DESIGN.md` present), plus `seo-audit` (`check_head.mjs`, `check_llms_txt.mjs`) and `schema` (`validate_schema.mjs`) on landing, docs or OG changes.
+7. Docs screenshots and quoted UI labels matching the current UI.
 
 When text shifts across locales or screens, trace source value, translation, Unicode normalization, JS casing, CSS transforms, inherited `lang`, text direction and font fallback. Fix the owning transform or layout rule instead of stripping accents or forcing one language.
 

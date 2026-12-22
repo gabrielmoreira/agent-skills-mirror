@@ -85,7 +85,7 @@ works offline). With Open Artifacts Desktop (**Agent plugins** in the sidebar) o
 (`npm install -g @openartifactsai/cli`), it finds your agent apps, shows the plugin version in each, and installs,
 updates or removes the plugin for Claude Code, Codex, GitHub Copilot CLI, Grok Build, Cursor, Antigravity, Hermes,
 Devin, Pi, OMP, OpenCode, MiniMax Code and DeepSeek Harness (its app on macOS, or npm's `dsh` on PATH), and on macOS
-Orca, WorkBuddy and the Gemini app (the folder its connector runs; you add the connector in Gemini once):
+Orca, WorkBuddy and the Gemini app (a local MCP connector):
 
 ```bash
 open-artifacts agents list
@@ -121,11 +121,11 @@ own repository with the app's own commands. Keep to one way per computer;
 | [MiniMax Code](plugins/minimax/README.md) (MiniMax's desktop agent app) | Run `npx -y @openartifactsai/cli@latest agents install minimax` (or **Install** in Open Artifacts Desktop's **Agent plugins**), then start a new session in MiniMax Code. It has no repository of its own: by hand, copy the `minimax/` folder of `open-artifacts-minimax.zip` to `~/.minimax/plugins/open-artifacts`. The first use downloads the runtime when the computer has none. |
 | [Orca](plugins/orca/README.md) (1.4.276+) | Alongside your agents' own plugins: run `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`, then run it again with the `--approve <fingerprint>` it prints to approve the access it lists. |
 | [ChatGPT on the web](plugins/chatgpt/README.md) | Run the connector with `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` and connect it over HTTPS. |
-| [Gemini app](plugins/gemini/README.md) (macOS) | Click **Install** in Open Artifacts Desktop's **Agent plugins** (or run `npx -y @openartifactsai/cli@latest agents install gemini`), then in Gemini's **Customize → Connectors → + Custom → Local MCP** paste the `/bin/sh …/mcp.sh` line its **Steps** give as **Command** and tick **Allow full file access**; Desktop keeps it up to date. Without installing it, use `/usr/bin/env PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin npx -y @openartifactsai/cli@latest mcp --harness gemini` as **Command** instead (Node from Homebrew or nodejs.org; the guide prints the line for nvm and others). |
+| [Gemini app](plugins/gemini/README.md) (macOS) | Open Gemini at least once. In Desktop’s **Agent plugins**, click **Install** for Gemini, or **Repair** if an earlier install copied only the launcher. Review file and network access and click **Allow Full Access**, then quit and reopen Gemini. Look for **Open Artifacts** under **Customize → Connectors → Custom apps**. For the command line, run `npx -y @openartifactsai/cli@latest agents install gemini` and follow the approval prompt. |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | In Plugins, choose **Add plugin** and enter `dsh-open-artifacts` as the npm package. In the CLI, run `dsh plugin --profile web add dsh-open-artifacts` for the web profile (without dsh installed, `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`; pnpm is needed). |
 | [Pi](plugins/pi/README.md) | Run `pi install npm:pi-open-artifacts`, then start a new Pi session. |
 | [OMP](plugins/omp/README.md) | Run `omp plugin install npm:omp-open-artifacts`, then start a new OMP session. |
-| [OpenCode](plugins/opencode/README.md) (OpenCode 2) | Run `opencode plugin add opencode-open-artifacts`, then start a new session. |
+| [OpenCode](plugins/opencode/README.md) (OpenCode 2) | Run `opencode plugin add opencode-open-artifacts`, then start a new session. On [Desktop 2.6.4+](plugins/opencode/README.md#opencode-desktop), approve the plugin to open artifacts in the session's side browser. |
 | [Hermes Agent](plugins/hermes/README.md) | Clone `https://github.com/openartifactsai/open-artifacts-hermes` as `~/.hermes/plugins/open-artifacts`, run `hermes plugins enable open-artifacts`, and allow it to start turns with `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. For a shared gateway, [link each profile to its own account](plugins/hermes/README.md#multiple-profiles-in-one-gateway). |
 
 To upgrade, run your app's update command from the linked guide (`claude plugin update`, `codex plugin marketplace
@@ -206,6 +206,14 @@ node artifact-types/design/scripts/cli.mjs wait ./my-design                 # bl
 
 Other commands: `check`, `generate`, `upload`, `context`, `comments`, `history`, `share`, `status`, `stop`, … Run the
 CLI with no arguments for the full list.
+
+## Access your library and delegate sharing
+
+Open Artifacts starts on this computer only. To edit the same files from a second device, [enable the daemon's
+HTTPS listener](docs/settings.md#open-your-library-over-https) with your address and certificate. No separate service is needed.
+
+In **Settings → Access & limits → Agent permissions**, choose **Protected** (default), **Allow sharing** or
+**Full access** for all local agent apps. [Compare permissions](docs/settings.md#agent-permissions).
 
 ## Deploy to your own server
 

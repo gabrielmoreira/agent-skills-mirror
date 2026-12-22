@@ -163,6 +163,15 @@ When a session cannot be resumed:
 
 ## Passive observation of a running UI-server session
 
+> **Prefer CLI extensions on Copilot CLI `1.0.128+`:** for local interactive
+> sessions on Copilot CLI `1.0.128+`, use a Copilot CLI extension
+> (`~/.copilot/extensions/<name>/extension.mjs` with `joinSession()`,
+> `session.rpc.ui.snapshot()`, and `assistant.idle` — see `plugin-authoring`).
+> `joinSession()` defaults its permission handler to `no-result`, avoiding
+> `--ui-server` flags and SDK-resume ownership hazards. Keep the UI-server
+> workflow below only for older CLI builds or verified out-of-process
+> UI-server observers.
+
 This is **not** the inactive-session repair workflow above. In disposable tests
 of Copilot CLI **1.0.88 and 1.0.89-1**, `session.eventLog.tail/read` observed an
 existing session without `session.resume`. These observations do not establish

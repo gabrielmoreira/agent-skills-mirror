@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 128 file(s) materialized.
+Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patterns, 129 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vicnaum/vics-agent-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 128 |
+| Files         | 129 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -158,35 +158,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 97 | ✓ | [`skills/session-stripper/tests/test_preserved_thinking.py`](skills/session-stripper/tests/test_preserved_thinking.py) |
 | 98 | ✓ | [`skills/session-stripper/tests/test_replace_images_marker.py`](skills/session-stripper/tests/test_replace_images_marker.py) |
 | 99 | ✓ | [`skills/session-stripper/tests/test_reset_usage.py`](skills/session-stripper/tests/test_reset_usage.py) |
-| 100 | ✓ | [`skills/session-stripper/tests/test_strip_attachments.py`](skills/session-stripper/tests/test_strip_attachments.py) |
-| 101 | ✓ | [`skills/session-stripper/tests/test_strip_thinking_offchain.py`](skills/session-stripper/tests/test_strip_thinking_offchain.py) |
-| 102 | ✓ | [`skills/session-stripper/tests/test_strip_tools_is_error.py`](skills/session-stripper/tests/test_strip_tools_is_error.py) |
-| 103 | ✓ | [`skills/session-stripper/tests/test_thinking_signature_sizing.py`](skills/session-stripper/tests/test_thinking_signature_sizing.py) |
-| 104 | ✓ | [`skills/session-stripper/tests/test_tool_use_result_sidecar.py`](skills/session-stripper/tests/test_tool_use_result_sidecar.py) |
-| 105 | ✓ | [`skills/slopcheck/references/rules-template.md`](skills/slopcheck/references/rules-template.md) |
-| 106 | ✓ | [`skills/slopcheck/research/structure/eval_pairs.py`](skills/slopcheck/research/structure/eval_pairs.py) |
-| 107 | ✓ | [`skills/slopcheck/research/structure/extract_pairs.py`](skills/slopcheck/research/structure/extract_pairs.py) |
-| 108 | ✓ | [`skills/slopcheck/research/structure/README.md`](skills/slopcheck/research/structure/README.md) |
-| 109 | ✓ | [`skills/slopcheck/research/structure/surprisal_pairs.py`](skills/slopcheck/research/structure/surprisal_pairs.py) |
-| 110 | ✓ | [`skills/slopcheck/scripts/slopcheck`](skills/slopcheck/scripts/slopcheck) |
-| 111 | ✓ | [`skills/slopcheck/scripts/slopmark`](skills/slopcheck/scripts/slopmark) |
-| 112 | ✓ | [`skills/slopcheck/scripts/structcheck`](skills/slopcheck/scripts/structcheck) |
-| 113 | ✓ | [`skills/slopcheck/SKILL.md`](skills/slopcheck/SKILL.md) |
-| 114 | ✓ | [`skills/slopcheck/tests/run.sh`](skills/slopcheck/tests/run.sh) |
-| 115 | ✓ | [`skills/slopcheck/tests/test_pre_send_notion.py`](skills/slopcheck/tests/test_pre_send_notion.py) |
-| 116 | ✓ | [`skills/slopcheck/tests/test_structcheck.py`](skills/slopcheck/tests/test_structcheck.py) |
-| 117 | ✓ | [`skills/tasx/references/format.md`](skills/tasx/references/format.md) |
-| 118 | ✓ | [`skills/tasx/scripts/board.html`](skills/tasx/scripts/board.html) |
-| 119 | ✓ | [`skills/tasx/scripts/tasx`](skills/tasx/scripts/tasx) |
-| 120 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
-| 121 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
-| 122 | ✓ | [`skills/thermalcam-heic/scripts/align.py`](skills/thermalcam-heic/scripts/align.py) |
-| 123 | ✓ | [`skills/thermalcam-heic/scripts/depth_overlay.py`](skills/thermalcam-heic/scripts/depth_overlay.py) |
-| 124 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
-| 125 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
-| 126 | ✓ | [`skills/thermalcam-heic/scripts/photo_to_thermal.py`](skills/thermalcam-heic/scripts/photo_to_thermal.py) |
-| 127 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
-| 128 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
+| 100 | ✓ | [`skills/session-stripper/tests/test_slim_preview.py`](skills/session-stripper/tests/test_slim_preview.py) |
+| 101 | ✓ | [`skills/session-stripper/tests/test_strip_attachments.py`](skills/session-stripper/tests/test_strip_attachments.py) |
+| 102 | ✓ | [`skills/session-stripper/tests/test_strip_thinking_offchain.py`](skills/session-stripper/tests/test_strip_thinking_offchain.py) |
+| 103 | ✓ | [`skills/session-stripper/tests/test_strip_tools_is_error.py`](skills/session-stripper/tests/test_strip_tools_is_error.py) |
+| 104 | ✓ | [`skills/session-stripper/tests/test_thinking_signature_sizing.py`](skills/session-stripper/tests/test_thinking_signature_sizing.py) |
+| 105 | ✓ | [`skills/session-stripper/tests/test_tool_use_result_sidecar.py`](skills/session-stripper/tests/test_tool_use_result_sidecar.py) |
+| 106 | ✓ | [`skills/slopcheck/references/rules-template.md`](skills/slopcheck/references/rules-template.md) |
+| 107 | ✓ | [`skills/slopcheck/research/structure/eval_pairs.py`](skills/slopcheck/research/structure/eval_pairs.py) |
+| 108 | ✓ | [`skills/slopcheck/research/structure/extract_pairs.py`](skills/slopcheck/research/structure/extract_pairs.py) |
+| 109 | ✓ | [`skills/slopcheck/research/structure/README.md`](skills/slopcheck/research/structure/README.md) |
+| 110 | ✓ | [`skills/slopcheck/research/structure/surprisal_pairs.py`](skills/slopcheck/research/structure/surprisal_pairs.py) |
+| 111 | ✓ | [`skills/slopcheck/scripts/slopcheck`](skills/slopcheck/scripts/slopcheck) |
+| 112 | ✓ | [`skills/slopcheck/scripts/slopmark`](skills/slopcheck/scripts/slopmark) |
+| 113 | ✓ | [`skills/slopcheck/scripts/structcheck`](skills/slopcheck/scripts/structcheck) |
+| 114 | ✓ | [`skills/slopcheck/SKILL.md`](skills/slopcheck/SKILL.md) |
+| 115 | ✓ | [`skills/slopcheck/tests/run.sh`](skills/slopcheck/tests/run.sh) |
+| 116 | ✓ | [`skills/slopcheck/tests/test_pre_send_notion.py`](skills/slopcheck/tests/test_pre_send_notion.py) |
+| 117 | ✓ | [`skills/slopcheck/tests/test_structcheck.py`](skills/slopcheck/tests/test_structcheck.py) |
+| 118 | ✓ | [`skills/tasx/references/format.md`](skills/tasx/references/format.md) |
+| 119 | ✓ | [`skills/tasx/scripts/board.html`](skills/tasx/scripts/board.html) |
+| 120 | ✓ | [`skills/tasx/scripts/tasx`](skills/tasx/scripts/tasx) |
+| 121 | ✓ | [`skills/tasx/SKILL.md`](skills/tasx/SKILL.md) |
+| 122 | ✓ | [`skills/thermalcam-heic/references/radiometric-heic.md`](skills/thermalcam-heic/references/radiometric-heic.md) |
+| 123 | ✓ | [`skills/thermalcam-heic/scripts/align.py`](skills/thermalcam-heic/scripts/align.py) |
+| 124 | ✓ | [`skills/thermalcam-heic/scripts/depth_overlay.py`](skills/thermalcam-heic/scripts/depth_overlay.py) |
+| 125 | ✓ | [`skills/thermalcam-heic/scripts/extract_image.swift`](skills/thermalcam-heic/scripts/extract_image.swift) |
+| 126 | ✓ | [`skills/thermalcam-heic/scripts/overlay.py`](skills/thermalcam-heic/scripts/overlay.py) |
+| 127 | ✓ | [`skills/thermalcam-heic/scripts/photo_to_thermal.py`](skills/thermalcam-heic/scripts/photo_to_thermal.py) |
+| 128 | ✓ | [`skills/thermalcam-heic/scripts/thermalcam_read.py`](skills/thermalcam-heic/scripts/thermalcam_read.py) |
+| 129 | ✓ | [`skills/thermalcam-heic/SKILL.md`](skills/thermalcam-heic/SKILL.md) |
 
 ---
 

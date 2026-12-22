@@ -36,7 +36,7 @@ openknowledge-cloud --brain <scope/name> exec '<shell command>'
 
 ## Folders
 
-- To put a folder of notes on this computer into a new Cloud brain, run `openknowledge-cloud brains create_from_folder --op.folder <folder>`. A folder with files is refused with `upload-consent-required`, its file count and size, and `uploadTo`, who will be able to open the files, and nothing is created: tell the user the folder, the count, the size and who will be able to open them, ask, and only after a yes run it again with `--op.uploadConsent`.
+- To put a folder of notes on this computer into a new Cloud brain, run `openknowledge-cloud brains create_from_folder --op.folder <folder>`. A folder with files is refused with `upload-consent-required`, its file count and size, and `uploadTo`, who will be able to open the files, and nothing is created: tell the user the folder, the count, the size and who will be able to open them, ask, and only after a yes run it again with `--op.uploadConsent`. When the question includes `approvalId`, include `--op.approvalId <id>` too. If `error.data.approvalExpired` is true, omit both flags and ask again.
 - To sync a folder with an existing Cloud brain, run `openknowledge-cloud --brain <scope/name> brains bind_folder --op.folder <folder>`. Only one of the two may hold files, so keep a new Cloud brain empty until its first folder sync. A folder with files needs the same consent.
 - `openknowledge-cloud brains sync_folder --op.folder <folder>` runs one sync pass. While the app is closed and its icon is off, sync stops about two minutes after each call; `next` says what keeps it running.
 

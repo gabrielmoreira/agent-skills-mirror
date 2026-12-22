@@ -41,9 +41,8 @@ or folders.
    lines (the idea, the list of parts) is enough, and text, data and code are worked out as you write them.
 
 3. **Give it a `<title>`, and a description after it.** Choose a short, specific title in sentence case ("Team lunch
-   poll"), or the person's own name for the thing, as they wrote it.
-   The library uses it until the person renames the artifact. Keep the same `<title>` when editing the body so
-   their chosen name survives. Changing the title itself also updates the library name. Right after it
+   poll"), or the person's own name for the thing, as they wrote it. The library shows it until the person renames
+   the artifact: keep it when you edit the body (changing it renames the artifact). Right after it
    put `<meta name="description" content="…">`: what the page is, what someone does on it, how it looks, and the
    other names people would search for (its genre, a familiar thing it is like), in two to four plain sentences of
    at most 600 characters. The library's search and `Artifact` `list`'s `query` match it, so a page is found by
@@ -88,8 +87,7 @@ When the person gives a URL (or saved page) to translate, rebuild, copy or edit 
   redraw photos, SVGs, charts, palettes or widgets from scratch. Check `scripts.app` and `motion` (`keyframes`,
   `hoverSelectors`, `figures`) in `capture.json`, and take widget logic/timing from the original scripts.
 - Change only what was asked (`alt` and SVG text too for a translation), name the source in one line, and verify with
-  `snapshot` (`compare_capture: true` or `screens`, plus `hovers`, `clicks`, and `after_ms` for animations) before
-  handing over.
+  `snapshot` as that reference says before handing over.
 
 `Design it` below does not apply to such a page: the original's design is the design.
 
@@ -109,6 +107,17 @@ read `reference/design.md`. The short form:
 
 Before a flow, an architecture or a comparison drawn in the page, read `reference/diagrams.md`.
 Before a chart or a number tile, read `reference/charts.md`.
+
+## Generated media
+
+From what the status above lists: **image**, **speech**, **music**, **sfx** and **video** for files the page needs
+(a picture, a spoken line, a tune, a sound, a clip: `reference/capabilities.md`, `media`); **transcript** for a
+recording they give you, transcribed first and used as material.
+`Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect, quality: "draft"}}` (or `kind:
+"speech", lines: [{text}]`) keeps each file as one of the page's uploads; its `ref` (`/_blob/<id>`) is the URL to
+load. Only where the page needs them. They spend the person's quota or account: `draft` first, one batch, no remaking
+over and over. The usual rules on real people, trademarks and copyright hold; every picture gets alt text. Never promise
+a kind the status doesn't list; asked for one, say it is set up in Settings → Models.
 
 ## Declare capabilities, then use them
 
@@ -145,10 +154,10 @@ What each capability does here, and what does not work on this computer, is in
 `reference/capabilities.md`. Read it before you use one. In short:
 
 - **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
-  `sample` and `mcp`.
+  `sample`, `mcp` and `media` (asks first; may be `null`).
 - **Another artifact in the page:** embed it (`embed`, undeclared); never redraw it or write an `iframe`.
-- **Comments.** Every page can be commented on, with or without a declaration: in comment mode the viewer clicks a
-  target, or reaches page text with Tab and presses Enter. Keep ordinary page content accessible. Declare `comments`
+- **Comments.** Every page can be commented on without a declaration (the viewer clicks a target, or tabs to text
+  and presses Enter): keep page content accessible. Declare `comments`
   only when the page itself calls the comments API: its own comment buttons, sending to the agent from the page, or
   a canvas with its own coordinates (`customAnchors` in `reference/capabilities.md`).
 - **Sharing** can change while a page is open. Handle a refused `downloads.save` and check
@@ -158,8 +167,8 @@ What each capability does here, and what does not work on this computer, is in
   page first, in a dialog the first call opens; until then, or after "Not this page", calls reject `not_granted`, so the
   page must say a model is needed and still work without one. `permissions.state('sample')` tells without asking,
   `permissions.request('sample')` asks ahead of a call, `permissions.manage()` opens the person's AI models panel.
-  On a site it uses each viewer's own key, so a viewer with none is asked to add one, and a site may turn it off
-  (`tools_unavailable`): handle `not_granted` and an unavailable model as normal outcomes.
+  On a site it uses each viewer's own key and may be off (`tools_unavailable`): treat `not_granted` and no model as
+  normal outcomes.
 - **`mcp`** calls tools of the person's connectors, declared tool by tool:
   `{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}` (`host:<name>` for one an agent app
   lends; `"mcp": true` alone declares nothing, and every call answers `server_not_connected`). `mcp.callTool(server,
@@ -197,10 +206,9 @@ filled halfway, a chosen tab) is lost unless the page hands it over itself throu
   given to the next view as `hot.data`. `ready(start)` runs `start(hot.data)` once; when `start` returns a promise,
   the view is shown when it settles (at most 5 seconds later). `hot.from` says how the handover went (`handoff`: `ok`, `empty`,
   `snapshot_timeout`, `oversize`, …), `hot.gen` counts the reloads, `hot.signal` aborts as the view is replaced.
-- A page that can take a change without reloading registers `hot.accept((update) => …)`: `update.changed` lists the
-  files, `update.adopt()` keeps this view (its relative URLs now load the new files), `update.defer()` waits until the
-  page calls `hot.restart()`, and `update.restart()`, or deciding nothing, reloads. `hot.restart({ required:
-  "hard-reload" })` starts fresh with nothing handed over.
+- In `hot.accept(update => …)`, `update.changed` lists paths added, edited or deleted (`null` if unknown).
+  Use `update.adopt()` to keep the view and fetch new files by relative URL, or `update.defer()` to wait for
+  `hot.restart()`. `update.restart()` or no decision reloads. `hot.restart({ required: "hard-reload" })` skips handover.
 - `hot` is missing outside an Open Artifacts view (a file opened by hand): write it with `?.`, as above.
 
 **Fields people fill in.** A reload puts back only the active text field. A page with fields to fill in (a form, a
@@ -263,7 +271,7 @@ must work without it. The board takes a change only right after the person click
   picture of the page, until the person picks their own. Keep one the page already names.
 - `<root>/db/`: the page's database (`db`), one JSON file per document. Read and write it with `ArtifactData`, or
   from the page; do not edit it by hand while the page is open.
-- `<root>/_blobs/`: files people upload through `assets`.
+- `<root>/_blobs/`: uploads, including what `media` made (how, in `_blobs/media-provenance.json`).
 - `<root>/comments.json`: comment threads (`comments`); answer them with `ArtifactComments`. A comment someone
   clicks onto an element says what it is on (`target`): its `id`, else a selector that finds it, its kind, its words
   and its box in page pixels (`space`: the page's width then, `at.file`). Give the elements people will talk about

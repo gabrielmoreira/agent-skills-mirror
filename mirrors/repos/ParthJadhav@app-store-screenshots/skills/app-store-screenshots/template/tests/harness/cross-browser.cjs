@@ -10,6 +10,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { afterSave } = require('./project-save.cjs');
 const JSZip = require('jszip');
 
 const baseURL = (process.argv[2] || 'http://127.0.0.1:4313').replace(/\/$/, '');
@@ -98,7 +99,9 @@ async function countColours(page, base64) {
   for (const engine of engines) {
     let browser;
     try {
-      browser = await playwright[engine].launch({ headless: true });
+      browser = engine === 'chrome'
+        ? await playwright.chromium.launch({ channel: 'chrome', headless: true })
+        : await playwright[engine].launch({ headless: true });
     } catch (error) {
       const missing = /Executable doesn't exist/.test(error.message);
       if (missing && !required) {
@@ -141,10 +144,14 @@ async function countColours(page, base64) {
       await assert.doesNotReject(page.waitForFunction(() => document.querySelector('main').innerText.includes('From the inspector')));
       const canvasText = page.getByRole('textbox', { name: 'Headline, screen 2', exact: true });
       await canvasText.click();
+      assert.ok(await canvasText.evaluate((el) => el === document.activeElement), 'click must focus the second headline');
       // Replace the text: where a click lands the caret, and what End does, differ by platform.
       await page.keyboard.press('ControlOrMeta+A');
-      await page.keyboard.type('Second typed');
-      await page.waitForTimeout(1200);
+      // A save for the inspector alone can finish while the canvas edit is still debouncing.
+      await afterSave(page, p => p.slidesByDevice.iphone[1].headline.en === 'Second typed', async () => {
+        await page.keyboard.type('Second typed');
+        assert.equal(await canvasText.innerText(), 'Second typed', 'canvas edit must be visible before saving');
+      });
       const [one, two] = latest().slidesByDevice.iphone;
       assert.equal(one.headline.en, 'From the inspector');
       assert.equal(two.headline.en, 'Second typed');

@@ -76,6 +76,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `mcp.proxy` | sends a page's call of `host:<name>` to an adapter whose caps declare `mcp`: calls `mcp.listTools` and `mcp.callTool`, and sends `mcp.cancel` |
 | `session.start` | calls `session.start` on an adapter whose caps declare `sessions.start`, when the person picks its app for an artifact no session owns |
 | `session.models` | calls `session.models` on an adapter whose caps declare `sessions.models` too, and `session.start` then carries the `model` and `effort` the person picked from its answer |
+| `media.create` | calls `media.create` on an adapter whose caps declare `media` (speech, transcripts, pictures, music, sound effects and video for artifacts), takes its `media.progress` notifications, sends `media.cancel`, and serves the call's one-time file addresses |
 
 `session.*`, `tools.list`, `tools.call`, `agent.wrote`, `artifact.open`, `inbox.take`, `inbox.wait` and `subscribe` are
 the base protocol and need no feature.
@@ -106,6 +107,7 @@ Result: `{ protocol, daemon, connection, features }`.
 | `library` | `'home' \| 'cards' \| 'own'` | where the person finds artifacts; informational only (see below) |
 | `sample` | `{ tiers?, images?, tools?, stream?, inherit? }` | you answer `sample.create`: a page's model round on your app's own model ([below](#samplecreate)) |
 | `mcp` | boolean | you answer `mcp.listTools` and `mcp.callTool`: you lend your app's MCP servers to pages as `host:<name>` ([below](#mcpcalltool)) |
+| `media` | `{ speech?, transcript?, image?, music?, sfx?, video?, remote? }` | you answer `media.create` for those kinds with your app's own models; each says what it can do ([below](#mediacreate)) |
 | `sessions` | `{ start?: boolean, models?: boolean }` | `start`: you take `session.start`: your app can start a new session whose first turn gets a message ([below](#sessionstart)). `models`: you also answer `session.models`: the models such a session can run on, for the person to pick one ([below](#sessionmodels)); it says nothing without `start` |
 
 `library` changes nothing the daemon or the Shell does: the daemon checks the value, records it, writes it in its log
@@ -157,6 +159,7 @@ ticketed `embed_url`; any other gets `embed_url` without a ticket. The daemon sh
 
 `session` and `workspace` name a session of the calling harness. A session with no id is keyed by its workspace.
 `may` is `{ create?, modify?, remove?, reply? }` ([tools](../integrating/tools.md#session-permissions)).
+A session with `modify: false` can list media sources. It cannot call `media` with a `kind`, including `transcript`.
 
 ## Daemon → adapter
 
@@ -170,11 +173,12 @@ ticketed `embed_url`; any other gets `embed_url` without a ticket. The daemon sh
 | `mcp.callTool` | `id`, `server`, `tool`, `arguments`, `artifactId` | `{ content, structuredContent?, isError? }`; feature `mcp.proxy`, [below](#mcpcalltool) |
 | `session.start` | `text`, `artifact` (`{ id, url, title, type, root }`), `model?`, `effort?` | `{ started, session?, workspace? }`; feature `session.start`, [below](#sessionstart) |
 | `session.models` | none (`{}`) | `{ models: [{ id, label, group?, efforts?, defaultEffort? }], default? }`; feature `session.models`, [below](#sessionmodels) |
+| `media.create` | `id`, `kind`, `request`, `options`, `artifactId`, `artifact`, `session?`, `workspace?`, `inputs`, `put` | `{ files?, model?, voice?, failed?, text?, language?, segments?, revisedPrompt? }`; feature `media.create`, [below](#mediacreate) |
 
 Over stdio the bridge forwards `wake.deliver` only when your caps have `wake`, and `host.open` and `shell.event` only
 when they have `open`. Without them you get no such call;
 the daemon does not send it, and one that came anyway is answered `method_not_found` by the bridge. It forwards
-`sample.create` and `sample.cancel` only when your caps have `sample`, and passes your `sample.delta` on. It forwards `mcp.listTools`, `mcp.callTool` and `mcp.cancel` only when your caps have `mcp`, and `session.start` only when they have `sessions.start` (`session.models` only when they have `sessions.models` as well).
+`sample.create` and `sample.cancel` only when your caps have `sample`, and passes your `sample.delta` on. It forwards `mcp.listTools`, `mcp.callTool` and `mcp.cancel` only when your caps have `mcp`, and `session.start` only when they have `sessions.start` (`session.models` only when they have `sessions.models` as well). It forwards `media.create` and `media.cancel` only when your caps have `media` with at least one kind, and passes your `media.progress` on.
 
 The daemon waits 30 seconds for an answer (`sample.create`: longer, `session.models`: 10 seconds, below). No answer, an error, `failed` or `held` keeps a
 wake in the inbox ([wake](../integrating/wake.md)); only `held` skips the profile's nudge.
@@ -256,6 +260,11 @@ goes.
 | `arguments` | the page's input, an object |
 | `artifactId` | the artifact whose page calls |
 
+A media source that binds one of your tools ([media sources](../integrating/media.md#a-tool-of-a-connector)) calls it
+the same way: the person's binding in Settings → Models is their consent, so no page declares it and no call is
+confirmed. `artifactId` is then the artifact the media is for (any of the six kinds), and empty for a test or a voices
+list asked from Settings.
+
 The result is the tool's: `content` (an array), `structuredContent?`, `isError?`. A tool that ran and failed is a
 result with `isError: true`; the page hears `tool_error` with it. The daemon waits `HARNESS_MCP_CALL_TIMEOUT_MS`
 (120 000 ms), and sends the notification `mcp.cancel` `{ id }` when the page stops waiting or the time passes: stop
@@ -271,6 +280,52 @@ To refuse, answer a JSON-RPC error whose `data.code` is one of:
 | `timeout` | `upstream_error`, retryable |
 
 Any other error is `upstream_error`. An adapter without `caps.mcp` answers `method_not_found`.
+
+### `media.create`
+
+One call for speech, a transcript, pictures, music, sound effects or a video clip, sent only to a WebSocket adapter whose `hello` caps declare `media`
+with that kind, and only when it is the call's source: the source the person chose for the artifact, else the app
+whose session owns the artifact, else their source for the kind (that source before the app when the person wants the
+kind always from it, `media.prefer`). Another app's artifact is never sent to you unless
+the person chose your app for it. The daemon keeps the limits, measures and stores the files, and writes the usage
+record. A walk-through is in [media from your app](../integrating/media-adapter.md); the types are
+`AdapterMediaCaps`, `HarnessMediaCreateParams` and `HarnessMediaProgress` in `packages/protocol/src/media.ts`.
+
+| `caps.media` field | |
+| --- | --- |
+| `speech` | `{ voices?, defaultVoice?, timestamps?, formats?, instructions?, models? }` |
+| `transcript` | `{ words?, segments?, languages?, models? }` (`segments: false`: text only, no timings) |
+| `image` | `{ references?, transparent?, aspects?, maxCount?, models? }` |
+| `music` | `{ instrumental?, seconds?: { min, max }, maxCount?, models? }` |
+| `sfx` | `{ loop?, seconds?: { min, max }, maxCount?, models? }` |
+| `video` | `{ aspects?, resolutions?, seconds?: { min, max }, firstFrame?, references?, maxReferences?, audio?, silent?, models? }` |
+| `remote` | `false`: you keep what you are given on this computer (default `true`) |
+
+| Param | |
+| --- | --- |
+| `id` | the call's id; `media.progress` and `media.cancel` name it |
+| `kind`, `request` | `speech`, `transcript`, `image`, `music`, `sfx` or `video`, and the request with files named by input name (`audio`, `reference-1`, …, `first-frame`) |
+| `options` | the request's options for your app (`options["harness:<name>"]` or `options["<name>"]`) |
+| `artifactId`, `artifact` | the artifact and its title |
+| `session`, `workspace` | the session that owns the artifact, only when it is one of yours |
+| `inputs` | `[{ name, mime, bytes, path?, url? }]`: read `path` on the daemon's computer, else `GET` `url` |
+| `put` | `{ dir?, url? }`: write your files into `dir` on the daemon's computer, else `PUT` each to `<url>/<name>` |
+
+The answer is a media command's `result` (`MediaCommandResult`): `files` (`path` absolute in `put.dir`, relative to
+it, or the name you put), `model`, and per kind `voice`, `failed`, `text`, `language`, `segments`, `revisedPrompt`. A
+`PUT` name is a plain file name (`^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$`), at most 64 MB, at most 104 per call. The
+addresses stop answering when the call ends.
+
+| Notification | Direction | Params | |
+| --- | --- | --- | --- |
+| `media.progress` | adapter → daemon | `{ id, done, total?, note? }` | how far the call is |
+| `media.cancel` | daemon → adapter | `{ id }` | stop the call, and send no answer |
+
+The daemon waits `MEDIA_RUN_TIMEOUT_MS` (600 000 ms; for a video `MEDIA_VIDEO_RUN_TIMEOUT_MS`, 1 800 000 ms), then
+sends `media.cancel`. A video takes minutes: send `media.progress` now and then. To refuse, answer a JSON-RPC error
+whose `data.code` is one of `MEDIA_REFUSAL_CODES`: `rate_limited`, `unavailable`, `not_granted`, `session_expired`,
+`unsupported`, `invalid_request`. Any other error is a failed call (`upstream_error` to the caller). An adapter without
+`caps.media` answers `method_not_found`.
 
 ### `session.start`
 
@@ -336,7 +391,7 @@ default, and `session.start` carries no `model`.
 
 ## Events
 
-Besides `event`, the notifications are `sample.delta` and `sample.cancel` ([above](#samplecreate)), and `mcp.cancel` ([above](#mcpcalltool)). The notification
+Besides `event`, the notifications are `sample.delta` and `sample.cancel` ([above](#samplecreate)), `mcp.cancel` ([above](#mcpcalltool)), and `media.progress` and `media.cancel` ([above](#mediacreate)). The notification
 `event` carries one of these, while you are subscribed:
 
 | `type` | Fields | When |
@@ -466,8 +521,8 @@ when sharing is on and some site takes folders. On this computer:
   and no `artifacts` files the source's artifacts that are in no folder yet; `artifacts` (ids or URLs) are filed in the
   new folder, and one that is not there makes nothing (`not_found`).
 - `follow` is `suggest` (the default), `auto` (a new artifact of the source, made through the `Artifact` tool and in no
-  folder, is filed in the oldest folder that follows its source with `auto`, an `audit:` line) or `off`. `auto` is
-  refused (`not_granted`) to a caller that sends `X-Open-Artifacts-Agent`.
+  folder, is filed in the oldest folder that follows its source with `auto`, an `audit:` line) or `off`. `auto` requires
+  `agentAccess: "full"` for a caller that sends `X-Open-Artifacts-Agent`.
 - `shared` is true when a share of the folder, or of a folder above it, takes it. `shares` (by site) are the folder's
   own shares: `{ id, url, endpoint, sync, auto, allow_copy, updated_at, members, folders?, excluded?, behind?, behindBy?,
   unsent? }`. `sharedBy` lists the nearest share above it on each site, `{ site, id, name }`. `ended` (by site) says a
@@ -477,8 +532,7 @@ when sharing is on and some site takes folders. On this computer:
 
 These routes share a folder of this computer's library to a site, with everything in it (`packages/daemon/src/folder-shares.ts`).
 They are gated as `shares.*`: from the command line or the daemon's own pages only (another origin is `403 not_granted`),
-and every one but the two `GET`s is refused (`403 not_granted`) to a caller that sends `X-Open-Artifacts-Agent`. Each
-change is an `audit:` line.
+and writes from `X-Open-Artifacts-Agent` callers require [sharing or full access](../settings.md#agent-permissions). The daemon logs who asked for each change.
 
 | Route | Body | Answers |
 | --- | --- | --- |

@@ -29,7 +29,7 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifacts sidebar page, comment cards, `/open-artifacts`, a new session started from an artifact's page with the model and reasoning effort you pick | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifacts` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifacts` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
-| [`opencode/`](opencode/README.md) | OpenCode 2 (the `opencode` command line, OpenCode Desktop's included) | native tools, skill, system prompt section, `/open-artifacts`, a new session started from an artifact's page with the model you pick, pages in OpenCode Desktop's side browser (its part for Desktop's windows) | right away: the owner's words as a user message (a new turn when the session is idle, steered into the running turn otherwise), anyone else's and system messages as a synthetic message labelled "Open Artifacts" that the model reads, which wakes an idle session too (a full adapter, L3) |
+| [`opencode/`](opencode/README.md) | OpenCode 2 (the `opencode` command line, OpenCode Desktop's included) | native tools, skill, system prompt section, `/open-artifacts`, a new session started from an artifact's page with the model you pick, pages in the [session's side browser](opencode/README.md#opencode-desktop) on Desktop 2.6.4+ | right away: the owner's words as a user message (a new turn when the session is idle, steered into the running turn otherwise), anyone else's and system messages as a synthetic message labelled "Open Artifacts" that the model reads, which wakes an idle session too (a full adapter, L3) |
 | [`hermes/`](hermes/README.md) | Hermes Agent (CLI and gateway) | native tools, skill | in the gateway, right away: the owner's words as a new turn of the session that owns the artifact; anyone else's wait for its next turn, where the model reads them as data (a full adapter over `open-artifacts harness --stdio`, L3) |
 | [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
 | [`gemini/`](gemini/README.md) | The Gemini app (macOS), as a local MCP server | MCP tools, through a launcher that runs the computer's runtime (`mcp.sh`, the command its connector runs) | when the person tells Gemini to check them ("check the comments") in any of its chats, or in the result of its next call: no hooks, and nothing can start a Gemini turn |
@@ -76,12 +76,20 @@ or `.html`). `types pack` writes `<id>-<version>.zip`; `types install` takes a `
 0.34), a folder, an `https://` address, a GitHub repository or folder (`<owner>/<repo>[/<path>][#<ref>]`, or its
 `github.com` address, read at its newest commit) or a site's type page. `types enable`, `types disable`, `types trust`,
 `types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish`,
-`publish --with-type`, `marketplace add | update | remove` and `unrestrict` (lifting the limits of a page made with someone else's template) are the person's: like `cloud`, `remote` and `site`, they refuse to run inside an agent's session
+`publish --with-type`, `marketplace add | update | remove` and `unrestrict` (lifting the limits of a page made with someone else's template) require full access in an agent session
 (`types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
 https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one;
 `marketplace add` adds a list of types someone keeps, whose entries `types search` finds and `types install
-<slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)). An agent
-on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one. `open-artifacts import <zip>` brings an artifact's archive in from
+<slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)).
+
+On the home page, a marketplace template's start form and details show **Ask your agent**. The copied prompt names
+the template by its address `open-artifacts://type/<slug>@<marketplace>`. The agent creates with that exact `type_url`.
+For a missing template it gets `type_missing` with `current.install_url`, the home page link where the person installs
+it. The prompt also specifies the **Output language** for the artifact and reply. With **Auto**, the agent follows the
+person's known preferences or conversation and asks if unsure. See [Using a template](../docs/templates.md#use-it).
+
+An agent on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one.
+`open-artifacts import <zip>` brings an artifact's archive in from
 another computer. It can also open a Motion **Code** ZIP as an editable film, keeping the time ranges of
 shared excerpts without granting access to the original folders. When acting on Motion comments, check the active cut
 and the row named in the timeline. `open-artifacts import <copy link>` (or `Artifact {action: "import", source: "<copy link>"}`,
@@ -90,18 +98,24 @@ an action of kind `write` that needs `create`) makes a local copy of an artifact
 claude.ai from its link (`https://claude.ai/artifact/<id>`), as a design, slides, design-system or page artifact (a
 Claude doc, sheet, whiteboard or dashboard is refused, with how to bring it over instead); a site's MCP does not make
 copies.
-Sharing an artifact to a site (`open-artifacts account login`, `open-artifacts site add | login | remove | default | enable | disable`,
-`open-artifacts share`, with or without `--site`; [Sharing an artifact to the web](../docs/sharing.md)) is the person's
-too: no tool does it, and these commands refuse inside an agent's session (`site list`, `site status`, `share <id> --status`,
-`--refresh` and `share list` still answer). An ordinary live address requires prior access unless the artifact is public.
-Status can include a viewer invitation. Keep it private. The person shares from the Share panel's "Anyone
-with the link" section or from their own terminal. Deleting a shared artifact keeps its link live, and the agent's
-delete answer says so (`web_share`). `site <name> --agent-may-publish on|off` is the person's as well. A share that answers `scope_missing` needs the person to run `open-artifacts site
-login <site>`; one that answers `upgrade_required` carries the site's address, which the agent gives the person. So is
-sharing a library folder (`open-artifacts folder share`, but `--status`) and letting a folder file its source's new
-artifacts by itself (`folder follow <id> auto`); `folder list | show | create | rename | describe | home | move |
-delete` are an agent's when the person asks, and what it files in a shared folder waits for the person
-([the library page and its folders](../docs/library.md)). The `Artifact` tool lists folders (`list` with `scope:
+The local library's [Agent permissions](../docs/settings.md#agent-permissions) apply across apps. In protected mode
+agents can check status and open Share. A site you authorize individually also allows live publishing and withdrawal.
+In sharing mode agents can manage network invitations (`Artifact {action: "share", url, lan: true, role: "viewer"}` or
+`lan: false` to stop), artifact and folder shares and updates. Full access adds CLI administration, site management,
+`folder follow <id> auto`, executable installs and explicitly sending live rows. Only the person changes delegation
+or issues [HTTPS owner sign-in codes](../docs/settings.md#open-your-library-over-https).
+
+The daemon supplies the current mode in its instructions. A portable skill checks `open-artifacts config get agentAccess`.
+A session with cached instructions or schemas may need to reconnect. Keep invitations private. Deleting an artifact leaves
+its shared link live (`web_share`). For `scope_missing` reconnect the site and have the person approve sign-in. For
+`upgrade_required` give them the address in the error.
+
+When `Artifact {action: "quickstart", intent}` returns a catalog without a create call, pick a line and call again
+with its id as `type`. Tied exact matches appear first in their group. If `note` counts omitted types, including
+templates beside a built-in match, `Artifact {action: "list", scope: "types"}` shows the full list. Marketplace
+suggestions appear only when no installed type matches exactly, with an explicitly named entry first.
+
+The `Artifact` tool lists folders (`list` with `scope:
 "folders"`) and files one artifact (`move {url, library_folder, from?}`) on this computer and on a site; on a site a
 move that changes who can open the artifact is refused and left to the person's **Move to**.
 On a site's MCP, creating without `library_folder` uses the [default folder](../docs/library.md#folders-on-a-site)
@@ -141,13 +155,34 @@ A page can also call tools of MCP servers (`use("mcp")`): the connectors set up 
 [Lending your app's connectors to pages](../docs/integrating/connectors.md)). None of the plugins here lends its
 servers.
 
-Pages open where the person already is: in the app itself when its adapter can show them (DeepSeek Harness; OpenCode
-Desktop, in the session's side browser, through the plugin's part for its windows), else
+Every agent, whichever app it runs in, also gets the `media` action on each artifact of this computer
+(`Artifact {action: "call", url, name: "media"}`): speech, transcripts, pictures, music, sound effects and video made by the
+sources the person set up in Settings → Models (or with `open-artifacts media`), with their keys never in the agent's hands.
+A read-only session can list sources without `kind`. All calls with `kind` require `modify`, including transcription.
+A tool the agent's app has built in comes first (the apps whose agents make pictures themselves say so in their profiles,
+[`agentMedia`](../docs/spec/profile.md#agentmedia)), and the person's source does what that tool cannot, unless the
+person wants a kind always from their source. A source can also be one tool of a connector the person binds, for any
+kind (a long job such as a video asked after with the one tool its mapping names), a server an app lends
+(`host:<name>`) among them, used only while that app is connected
+([A tool of a connector](../docs/integrating/media.md#a-tool-of-a-connector)). A file the agent made with a tool of its own goes in with `upload`,
+whose optional `provenance` (`{kind, app: true, request?}` for the app's built-in tool, `{kind, source, model?,
+request?}` for another) keeps how it was made with the artifact, never a key, and marks it made by the agent's app
+(`maker: "app"`), so an editor's Regenerate or Record this line sends that file back to the agent instead of to the
+person's source. Each local type's instructions start with what the agent can generate now, one line per kind. No
+plugin adds or changes anything for it. Setting a source up, changing or testing it, and which comes first, is the
+person's: `open-artifacts media` (but `list`) refuses inside an agent's session
+([Media](../docs/settings.md#media-sound-pictures-and-video), [the agent's
+order](../docs/agent-guide.md#sound-pictures-and-video-media)). A site's remote MCP has no `media` (it answers `unsupported`): an
+agent makes media for a published artifact on the computer it was published from
+([Hosting](../docs/hosting.md#pages-and-editors-that-make-media)).
+
+Pages open in the app itself when its adapter can show them. DeepSeek Harness can do this, as can OpenCode
+Desktop 2.6.4+ with plugin approval and the side browser enabled for a local session. Other agents open `view_url`
 in the agent app's built-in browser (Codex, Cursor, Claude, Antigravity, VS Code, Kimi Work through its `InAppBrowser`
-tool; WorkBuddy's preview panel), which the agent opens with the page's `view_url`. The daemon opens the computer's browser only when the agent asks it to (`Artifact {action: "open"}`), which
-it does when it has no browser of its own, or when the app's adapter did not show a page its profile sends to the
-browser (`open: "browser"`: OpenCode's command line and terminal UI, or no OpenCode Desktop window with the session's
-tab). When the person has turned on "Open agents' artifacts in this app" in Open
+tool) or in WorkBuddy's preview panel. The daemon opens the computer's browser when
+the agent asks it to (`Artifact {action: "open"}`) and has no browser of its own, or when the app's adapter
+cannot show a page its profile sends to the browser (`open: "browser"`). This covers OpenCode sessions in the
+command line, terminal UI or an unsupported window. When the person has turned on "Open agents' artifacts in this app" in Open
 Artifact Desktop (off by default), that browser step goes to the app instead (`opened_in: "desktop"`). Where the
 daemon cannot open a browser (no screen, as on a Remote Orca Server) and Orca's command line is there, the page becomes
 a tab in the Orca workspace that holds the agent's folder, on the Orca desktop paired with it (`opened_in: "orca"`).
@@ -184,7 +219,7 @@ someone who already has Open Artifacts Desktop or the command line. The plugin i
   When upgrading from the combined ZIP, follow the app's guide to register the new folder or keep the existing
   registered path. Doubao Work and MiniMax Code need a network connection on first use if no compatible runtime is installed.
 
-Doubao Work, Kimi Work and MiniMax Code are the exceptions: their plugins have no repository. `open-artifacts agents install doubao`
+Doubao Work, Kimi Work, MiniMax Code and the Gemini app have no separate plugin repositories. `open-artifacts agents install doubao`
 uploads Doubao Work's as a personal plugin with Doubao's developer command line (`dbx`), or a prompt pasted into a
 Doubao task has Doubao's agent run that command; by hand, you upload `open-artifacts-doubao.zip`, which each GitHub
 release has and `open-artifacts agents prepare doubao` writes ([its guide](doubao/README.md#install)).
@@ -195,12 +230,10 @@ it lists its plugins, so after `agents update kimi` it offers **Update**. By han
 updates: Kimi Work does not check a plugin installed from GitHub for them. `open-artifacts agents install minimax`
 copies the plugin into MiniMax Code's plugins folder, `~/.minimax/plugins/open-artifacts`, and by hand you copy the
 `minimax/` folder of `open-artifacts-minimax.zip` there ([its guide](minimax/README.md#install)); MiniMax Code imports
-a plugin from GitHub as a copy of one commit and never updates it. The Gemini app has no plugins at all: `open-artifacts
-agents install gemini` puts a light plugin in the Open Artifacts home (`gemini/open-artifacts/`), and you add its
-`/bin/sh …/mcp.sh` line to Gemini as a local MCP server once ([its guide](gemini/README.md#set-it-up)). An update
-replaces that folder and the line stays the same. The engine reads Gemini's store of MCP servers to say whether Gemini
-runs it, with which line and with which access, and never writes there. Without installing it, Gemini can run an
-`npx` line instead, which starts the latest release each time.
+a plugin from GitHub as a copy of one commit and never updates it.
+
+The [Gemini app](gemini/README.md#set-it-up) uses a local MCP connector. Desktop and `open-artifacts agents install gemini`
+register it after you approve file and network access for the server. You can also add the `npx` command in Gemini yourself.
 
 Keep to one way per computer. If the plugin was installed from a repository, the ZIP or a checkout and you then use
 **Install** or **Update** in Desktop or `agents install | update`, Open Artifacts says the plugin came from elsewhere
@@ -210,8 +243,8 @@ and replaces it only after you agree: Desktop asks, and the command line needs `
 
 Open Artifacts can put its plugin into the agent apps it finds on the computer, show which version each has, and
 update or remove it. In Open Artifacts Desktop that is **Agent plugins** in the sidebar, where each app runs on its
-own (one installing does not hold up the others) and Orca's approval is a question with the fingerprint; in a
-terminal:
+own. Desktop asks for approval when Orca requests permissions or when Gemini’s local MCP server needs file and
+network access. You can also run these commands in a terminal.
 
 ```bash
 open-artifacts agents list                  # each app found, its plugin's state and version, and what can be done
@@ -219,6 +252,7 @@ open-artifacts agents install claude-code   # install: also codex, copilot, grok
                                             # devin, pi, omp, opencode, dsh, orca, workbuddy, doubao,
                                             # kimi, minimax, gemini
 open-artifacts agents update --all          # update every app whose plugin is older than this one
+open-artifacts agents install gemini         # review the requested file access and follow the approval prompt
 open-artifacts agents install orca --approve <fingerprint>   # Orca asks once what the plugin may do
 open-artifacts agents guide zcode           # the steps to do it by hand (for ZCode, the only way)
 open-artifacts agents prepare zcode         # the plugin folder those steps use (Hermes, Devin, ZCode, WorkBuddy, Doubao Work and Kimi Work)
@@ -242,6 +276,7 @@ and you run `update`.
 | OMP | `omp plugin install omp-open-artifacts@<this version>` (from npm) | A new session |
 | OpenCode (version 2) | `opencode plugin add opencode-open-artifacts@<this version>` (OpenCode fetches it from npm; pinned, so OpenCode's own `plugin update` leaves it). `plugin add` of another version adds a second entry beside the first, so an update or a repair first takes every entry of the package out of OpenCode's `plugins` (`opencode plugin remove <spec>`), then adds the pinned one; `uninstall` removes every entry. The command line is OpenCode Desktop's own on macOS (the newest `~/Library/Application Support/ai.opencode.desktop/cli/<version>-<arch>/opencode-cli`), else `opencode` on PATH. An `opencode` of version 1, which has no `plugin` command, is offered nothing, with a note that OpenCode 2 is needed (`opencode-needs-v2`) | A new session: a running OpenCode reads its changed configuration by itself within a moment (`opencode reload` if it does not) |
 | DeepSeek Harness | `dsh plugin --profile <profile> add dsh-open-artifacts@<this version>` (from npm). The app's own command line first (`DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`, macOS, or a `dsh` on PATH linked to it): the `desktop` profile, the app open or not. Else npm's `dsh` on PATH, any system: the `web` profile, `pnpm` needed on PATH, never the `desktop` profile (`dsh_desktop_profile`) | If the app (or `dsh web`) is running, start it again |
+| [Gemini app](gemini/README.md) (macOS) | Open Gemini once to create its connector store. Open Artifacts copies the launcher to `<home>/gemini/open-artifacts/` and registers `/bin/sh <that folder>/mcp.sh` as a local MCP connector. An update keeps the same command. Uninstall removes that exact registration and its folder, leaving other commands alone. | Review the file and network permissions and click **Allow Full Access**. Quit and reopen Gemini, then check **Customize → Connectors → Custom apps**. |
 | Orca (macOS) | The app's own command line, `Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<this version>`. Only the running Orca does it: when `orca status --json` says it is not running, `orca open --json` opens it first, in the background; one that cannot be opened is `app_not_running`. The first install stops with `needs_approval`, which names what the plugin may do and a fingerprint: run it again with `--approve <fingerprint>` (Desktop asks you). An update that asks for nothing new keeps the approval | Nothing |
 | ZCode | Only the steps by hand: `agents guide zcode`, and `agents prepare zcode` assembles the folder they add as a marketplace in `<home>/agent-plugins/zcode/`. ZCode has no command line for plugins, and where it keeps them is not known | Install it in ZCode's plugin store |
 | Doubao Work (macOS) | Uploaded as a personal plugin with Doubao's developer command line, `dbx` (`@doubao-dev/cli`): a `dbx` on PATH, else `npx -y @doubao-dev/cli@1` with Node.js 22.13.0+ (`OPEN_ARTIFACTS_DBX_BIN` names another). Signed out, it stops with `doubao_sign_in`, a link to `https://open.doubao.com/…` and a code: approve there, then run it again within 10 minutes. It finds your personal plugin named Open Artifacts (`dbx list`), pulls it and checks that it is this plugin, uploads the one carried here over it (`dbx upload`, in a temporary folder) and checks `dbx status`. `install` and `update` are the same, and there is no `uninstall`. `agents guide doubao` also gives a prompt to paste into a Doubao task, whose agent runs the install; and the steps by hand, with the ZIP `agents prepare doubao` writes, `<home>/agent-plugins/doubao/open-artifacts-doubao.zip` | A new 「本地电脑」 task: Doubao Work loads the plugin when a task starts. Then ask for Open Artifacts by name (「用 Open Artifacts 做……」) or pick it under 「技能」: a plain request goes to Doubao's own skills. To remove it: 「插件 · 技能」, 「插件」, 「管理」 |
@@ -277,6 +312,11 @@ cache (`~/.cache/opencode/npm/opencode-open-artifacts@<spec>/<n>/node_modules/op
 folder is `dev`. Orca is set up only on macOS, through the command line inside its `.app`; DeepSeek Harness through the
 one inside its `.app` (macOS), else npm's `dsh` on PATH (its `web` profile, on any system).
 
+For Gemini, `agents list` checks both the launcher folder and the matching connector in Gemini’s local store.
+If an older installation copied the folder without adding the connector, the result is `broken`. Choose **Repair**
+or run `open-artifacts agents repair gemini` and review the approval request. If Gemini’s store is missing, unreadable
+or incompatible, Open Artifacts won’t create a replacement. Use the [manual steps](gemini/README.md#with-npx) if needed.
+
 While DeepSeek Harness prepares to install a desktop update, the [DSH plugin](dsh/README.md#desktop-updates)
 pauses automatic opening and live library updates. Both resume if you cancel or installation fails.
 
@@ -301,12 +341,12 @@ States in the list:
 | `outdated` | Older than the one carried here | `update`, `uninstall`, `repair` |
 | `newer` | Newer than this Open Artifacts: update Open Artifacts first | `uninstall` |
 | `legacy` | Only the plugin under the name before 0.23 (`open-artifact`) | `migrate`, `remove-legacy` |
-| `broken` | Registered, but its folder or manifest is gone or unreadable, or its marketplace is not registered | `repair`, `uninstall` |
+| `broken` | Missing or unreadable files, an unregistered marketplace or an incomplete Gemini connector | `repair`, `uninstall` |
 | `dev` | A link to a folder elsewhere (a checkout's `dist/plugins`, a `link:` install): never changed here, update it where it points | none |
 
 `remove-legacy` is also offered in every state but `legacy` and `dev` while the old name is installed beside the new
 one. Nothing is offered for an app that is not found, whose command line is not found, or whose folder holds a plugin
-that is not Open Artifacts. Hermes, Devin, Pi, OMP, OpenCode, DeepSeek Harness, Orca, WorkBuddy and Kimi Work also offer `guide` (Desktop: **Steps**)
+that is not Open Artifacts. Hermes, Devin, Pi, OMP, OpenCode, DeepSeek Harness, Orca, WorkBuddy, Kimi Work and Gemini also offer `guide` (Desktop: **Steps**)
 after these, even when nothing else can be done (their command line not found), and their guide starts with the
 command that does it for you when there is one (for OpenCode 1, the guide is only the note that OpenCode 2 is needed). ZCode offers only `guide`. Doubao Work offers `install` (absent),
 `update` (outdated) or `install` first (broken) when `dbx` is found, then `guide`; it has no `uninstall`, `repair` or
@@ -322,9 +362,8 @@ state (Desktop: **Download the ZIP** in its **Steps**).
 Things to know:
 
 - Changing commands (`install`, `update`, `uninstall`, `migrate`, `repair`, `remove-legacy`, `prepare`,
-  `update --all`, and `skill install | update | remove`) are yours to run: they are refused inside an agent's
-  session. The one exception: inside a Doubao Work session (harness `doubao`), its agent may run `agents install
-  doubao` and `agents update doubao`, with no flags, so the prompt can work; every other one stays refused there.
+  `update --all`, and `skill install | update | remove`) require full access in an agent session. An exception applies inside a Doubao Work session (harness `doubao`), its agent may run `agents install
+  doubao` and `agents update doubao`, with no flags, so the prompt can work even in protected mode.
   `list`, `guide` and `skill list` only read.
 - `--replace`: the plugin there came from somewhere else (a plugin repository's marketplace, a checkout, an unpacked ZIP, a copy by hand); without it the
   command stops with `needs_replace` and changes nothing.
@@ -332,8 +371,9 @@ Things to know:
   command stops with `daemon_in_use`. With it the daemon is stopped, the change made and the daemon started again;
   connected apps reconnect. `update --all` takes `--restart-daemon` but not `--replace` or `--approve`: it never
   replaces a plugin that came from elsewhere, and it skips ZCode (and Doubao Work while `dbx` is not found).
-- `--approve <fingerprint>`: what you approve for an app that asks (Orca); the first install stops with
-  `needs_approval`, which says what the plugin may do and the fingerprint, and changes nothing.
+- When Orca requests plugin permissions or the Gemini connector needs file and network access, the command stops with
+  `needs_approval`. Review the requested access. To grant it, run the command again with `--approve <fingerprint>`
+  using the fingerprint it printed.
 - An app that has to be signed in (`sign_in_first`, Devin; `app_signed_out`, WorkBuddy; `doubao_sign_in`, Doubao
   Work, with the link and code to approve) or running (`app_not_running`, an Orca that could not be opened: a closed
   one is opened in the background first) stops the command before anything changes; do that and run it again. When Doubao refuses an upload, `doubao_refused` says what it printed.
@@ -341,10 +381,12 @@ Things to know:
   Personal plugins): the command stops with `kimi_installed_elsewhere` before Kimi Work's command line runs; uninstall that one in Kimi
   Work (**Plugins**, the **Installed** tab) and run it again. Any other refusal is `kimi_refused`, with what Kimi Work
   said.
-- Each app's own files are changed only through its command line (Doubao Work's plugin only through `dbx`); only Cursor's, Antigravity's and MiniMax Code's plugin folders,
-  Hermes's link in `~/.hermes/plugins` (and the skill its runtime renders in `~/.hermes/skills`), and our own folder
-  inside a skills folder are written directly. Open Artifacts never changes another app's permission settings (Hermes's
-  `llm.model_override` stays yours to grant). `<home>/agent-plugins/installs.json` records only what this command
+- The engine uses each app’s command line where available (`dbx` for Doubao Work). It writes the plugin folders for
+  Cursor, Antigravity and MiniMax Code, the link in `~/.hermes/plugins` and the skill in `~/.hermes/skills` directly.
+  In other skills folders it writes only its own folder. For Gemini it registers the approved local MCP connector
+  through Core Data.
+  These permissions are specific to that server. Hermes’s `llm.model_override` stays yours to grant.
+  `<home>/agent-plugins/installs.json` records only what this command
   installed or prepared. A link to a folder elsewhere is never changed.
 - `--json` prints the same as data, which is what Desktop shows. `open-artifacts doctor --harness <name>` has an
   `harness-plugin` check that says the same for one app and names the command that fixes it.
@@ -485,11 +527,10 @@ install `omp-open-artifacts` from npm directly (`omp plugin install npm:omp-open
 OpenCode 2 runs its TypeScript as it is, under the Bun built into its own executable, and fetches it from npm itself
 (`opencode plugin add opencode-open-artifacts@<version>`), so it has no catalog in `dist/plugins` either. It carries no
 skill folder: it renders the skill for OpenCode into `~/.agents/open-artifacts/skills/opencode/` and offers it to
-OpenCode as `open-artifacts`. Its one built file is the part for OpenCode Desktop's windows, `dist/gui-experimental.cjs`
-(the `./gui-experimental` export), which `npm run build` (`--only opencode`) bundles from `src/gui.ts`; staging fails
-without it. Desktop runs that part for a plugin in the global `opencode.json`, where `opencode plugin add` puts it: the
-pages the agent opens show in the session's side browser. OpenCode's command line and terminal UI keep opening the
-computer's browser.
+OpenCode as `open-artifacts`. Desktop 2.6.4+ reads `gui/plugin.toml` (the `./gui-experimental` export, contract
+1.22) and runs `gui/init.js`. The package includes these files and `gui/locales/{en,zh}.json` as written.
+`npm run build -- --only opencode` validates the window plugin files. The three native tools and optional MCP
+preview server run independently of the window plugin.
 
 `orca/` is an Orca app plugin, not an agent plugin: `build-plugins.mjs` bundles its worker (`src/main.mjs`, with
 `harness-kit`) into `dist/main.mjs`, copies the manifest, the panel (`panel/index.tsx`, which Orca compiles when it loads)
@@ -712,7 +753,7 @@ call to the caller's workspace: folders, file paths in arguments and listings; s
 | Codex 0.169.0-alpha.11.1 (in ChatGPT.app) | `codex plugin marketplace add dist/plugins` and `codex plugin add open-artifacts@open-artifacts`; runs with `codex exec --approve-for-me`. The MCP server loads, the skill is read from the plugin, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the thread. Codex starts the MCP server in the plugin's folder and names only the thread (`_meta.threadId`) on each call, so the daemon takes the thread's folder from its hook, or, before the hooks are trusted, from the thread's rollout file (`~/.codex/sessions/…/rollout-…-<thread>.jsonl`). A page comment sent to the agent waited for the thread; `codex exec resume <thread>` read it, renamed the note and replied, resolving the thread. In the ChatGPT desktop app, a comment sent from a deck while its thread was idle was queued with `codex queue` and ran at once: Codex changed the title and replied. The hooks were not run here (they need trust in `/hooks`). |
 | Cursor CLI 2026.11.13 (`cursor-agent`) | Installed by copying `dist/plugins/cursor` to `~/.cursor/plugins/local/open-artifacts`; runs with `cursor-agent -p --force` (without it every tool call is refused). The MCP server loads as `plugin-open-artifacts-open-artifacts`, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the chat: `sessionStart` registered it. `cursor-agent -p` runs `sessionStart` (not on `--resume`), `beforeMCPExecution`, `postToolUse` and `sessionEnd`, never `stop`, and gives the MCP server no session variable (its folder is the workspace). With a page request waiting, a resumed chat asked only to run `ls` got it from `postToolUse` as added context and renamed the note. In the Cursor app (3.30.8), a deck was made and opened in its built-in browser; a comment sent to the agent while the chat was idle waited (Cursor has no way to start a turn in an idle chat from outside) and was handed over by the hooks on the person's next message: Cursor added the subtitle, but its auto-review (Smart Mode) blocked the reply as an outside write, and the model did not ask for approval, so the thread stayed waiting. The tools now carry `openWorldHint: false`, and their words say the threads are the person's own, kept in the artifact's folder. |
 | ChatGPT | The connector was driven over MCP (initialize, tools, the card resource, publish with files, read, ShowArtifact, comments in the next result, a wrong path, a foreign Origin); the card was rendered with a stand-in `window.openai`. Not tried in ChatGPT itself. |
-| Gemini 1.159.4 (macOS app) | Connected as a local MCP server (2026-12-20) with **Allow full file access**; without it the sandboxed server could not load its own files. It started in `/private/tmp`, and in Task mode Gemini made a page artifact by writing `index.html` through `Artifact {action: "publish", url, files}`; the page worked. That run used a 0.32.1 runtime and no `--harness`; the `gemini` profile and the shared chat-app session came after it, and were replayed against the source as Gemini starts the server (in `/private/tmp`, the GUI's `PATH`, two chats as two processes): the artifact went to the Open Artifacts folder, owned by `gemini:app`, the second chat listed it as its own, and a request sent from the page came back in that chat's first call. The npx command the guide gives was replayed the same way: `initialize` answered, while a plain `npx …` failed with `env: node: No such file or directory`. So did the folder `agents install gemini` puts in place: its `mcp.sh` ran the launcher with Homebrew's Node.js and with a Desktop build's executable as Node, and `agents list` read this Mac's Gemini store. Not yet run in the app. |
+| Gemini 1.159.4 (macOS app) | Connected as a local MCP server (2026-12-20) with **Allow full file access**; without it the sandboxed server could not load its own files. It started in `/private/tmp`, and in Task mode Gemini made a page artifact by writing `index.html` through `Artifact {action: "publish", url, files}`; the page worked. That run used a 0.32.1 runtime and no `--harness`; the `gemini` profile and the shared chat-app session came after it, and were replayed against the source as Gemini starts the server (in `/private/tmp`, the GUI's `PATH`, two chats as two processes): the artifact went to the Open Artifacts folder, owned by `gemini:app`, the second chat listed it as its own, and a request sent from the page came back in that chat's first call. The npx command the guide gives was replayed the same way: `initialize` answered, while a plain `npx …` failed with `env: node: No such file or directory`. So did the folder `agents install gemini` puts in place: its `mcp.sh` ran the launcher with Homebrew's Node.js and with a Desktop build's executable as Node, and `agents list` read this Mac's Gemini store. After uninstalling and reinstalling through Desktop, we restarted Gemini after each action and verified that **Open Artifacts** disappeared and returned under **Custom apps**, with all three tools set to **Always ask**. |
 | ZCode 3.19.1 | Installed and updated through a local-folder marketplace (a built `dist/plugins/zcode`; the release ZIP's `zcode/` folder is the same layout). The first-use `sessions.write` grant dialog appears once. Sessions show present with their running/idle status, and a message sent to an idle session is delivered the moment it is sent. The queued paths (session start, the person's next message, the end of a turn) were verified before the wake delivery was reworked, and not re-run after. Not individually checked: several comments sent at once, delivery of what waited through a reconnect, and session removal (the app has no close-session control). On Windows the daemon ends with the app, so pages cannot send while ZCode is closed. |
 | WorkBuddy AI 5.12.3 (macOS, bundled CLI 2.181.0) | Installed from a marketplace (the published repository's layout, or a local folder); the command line inside the app (`plugin marketplace add`, `plugin install`, `plugin update`) works run with `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and `CODEBUDDY_CONFIG_DIR=~/.workbuddy-ai`, and a plugin change applies to new tasks. With the skill at the plugin's root WorkBuddy loads one skill, and its slash menu lists only `open-artifacts`; asked for an artifact, the agent went through the daemon, and the artifact landed in the task folder's `artifacts/` (task folders are `~/WorkBuddy AI/<timestamp>/`), owned by `workbuddy:<session id>`. The three hooks run (`SessionStart` at every turn's start, the task's runtime being made again after WorkBuddy reclaims it 30 s after a turn) and register the session with the task folder from `CODEBUDDY_PROJECT_DIR`. The MCP tools load as deferred tools (`mcp__open-artifacts__Artifact`, …; the CLI alone names them `mcp__plugin_open_artifacts_open_artifacts__…`); the MCP server stops 30 s after each turn and starts with the next, the daemon keeps running. A page request reached the task with the next message, was marked done and its reply recorded; nothing reaches an idle task (the desktop app takes no plugin server for a channel). The agent showed the page in WorkBuddy's preview panel from the link. Limitation: every task runs in one app process and the MCP server's environment has no session id, so a new artifact stays unowned when several tasks match. Comments wait for handover. The mainland-China build and Windows were not checked. |
 | Kimi Work 3.2.31 (macOS) | Not run in the app yet. Its code was read for the manifest (`kimi.plugin.json`, the only manifest it reads), the root skill, the MCP server's folder and Node.js, the hooks' folder, input and answers, and the session variables of the agent's shell commands. The built plugin passes the checks of Kimi Work's own plugin-builder skill (`validate_plugin.py`), with one warning: a plugin with hooks should be shown to the person before it is registered. The command line inside the app registered the built plugin in a scratch share folder (`"ok": true`, not installed, with the skill, the MCP server and the three hook events). Still to check in the app, signed in: installing it in Plugins → Personal, a chat that uses it (the tools, where the artifact lands), the three hooks, opening `view_url` in its built-in browser, and an update. Windows was not looked at. |

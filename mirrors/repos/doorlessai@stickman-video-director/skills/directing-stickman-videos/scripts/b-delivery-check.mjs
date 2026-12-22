@@ -19,6 +19,7 @@ const inside=(dir,name)=>{
 const matches=(file,digest,label)=>need(typeof file==='string' && fs.existsSync(file) &&
   hashFile(file)===digest,'Missing or changed '+label);
 
+import {verifyStudio} from './b6-studio.mjs';
 export function checkProject(style,ratio,project) {
   need(project,'Provide --project for the actual '+style+' production');
   const input=fs.realpathSync(project);
@@ -26,6 +27,10 @@ export function checkProject(style,ratio,project) {
   const file=inside(dir,'project.json'),p=read(file);
   need(p.style===style,'Project style mismatch');
   if(style==='B6') {
+    if(p.renderer==='b6-studio-62'){
+      need(p.ratio===ratio&&p.duration>0,'Wrong B6 Studio layout');
+      return {dir,file,p};
+    }
     need(p.renderer==='b6-production-v1' && p.stage==='authored' && p.purpose==='production' &&
       p.duration>0 && p.voice?.path && p.formats?.[ratio],'B6 needs an authored production project, timed voice and selected layout');
     matches(inside(dir,p.voice.path),p.voice.sha256,'B6 voice');
@@ -44,6 +49,10 @@ function nativeProject(style,project,report) {
   const {dir,file,p}=project;
   if(style==='B6') {
     const render=read(row.render_report.file);
+    if(p.renderer==='b6-studio-62'){
+      need(render.engine===p.renderer && (report.delivery_classification!=='final_delivery'||render.kind==='render'),'B6 final requires an approved Studio render');
+      verifyStudio(dir,p,render.kind,report.output.sha256);
+    }
     for(const f of ['project.json',p.scene,p.story,p.captions,p.voice.path,p.formats[report.ratio]])
       need(render.inputs?.[f],'B6 render lacks current inputs: '+f);
     for(const [name,digest] of Object.entries(render.inputs)) matches(inside(dir,name),digest,'B6 input '+name);
@@ -102,13 +111,14 @@ export function verifyDelivery({style,ratio,media,scope,report,comparison,projec
   need(['local_preview','final_delivery'].includes(scope),'Use explicit --scope local_preview or final_delivery');
   need(media,'Select current --media');
   if(scope==='final_delivery')need(![media,project,report,comparison].some(testRoot),'Simulation files are local previews only');
-  const current=styleCheck({style,ratio});
+  const b6=style==='B6'?checkProject(style,ratio,project):null;
+  const current=styleCheck({style,ratio,engine:b6&&b6.p.renderer!=='b6-studio-62'?'legacy':undefined});
   const file=fs.realpathSync(media),digest=hashFile(file);
   const candidate=inspectVideo(file);
   const [w,h]=ratio.split(':').map(Number);
   need(Math.abs(candidate.width*h-candidate.height*w)<=Math.max(w,h),'Encoded aspect ratio mismatch');
   need(!current.references.some(r=>r.sha256===digest),'Reference cannot be a new candidate');
-  const native=['B6','B8'].includes(style)?checkProject(style,ratio,project):null;
+  const native=b6??(style==='B8'?checkProject(style,ratio,project):null);
   const dir=project?fs.realpathSync(project):path.dirname(file);
   if(style==='B9') {
     need(project && fs.statSync(dir).isDirectory(),'Provide --project pointing to the B9 sound-plan directory');

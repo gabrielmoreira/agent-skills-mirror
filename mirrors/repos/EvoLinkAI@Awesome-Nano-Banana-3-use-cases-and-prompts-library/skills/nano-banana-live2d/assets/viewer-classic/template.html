@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<style>
+  :root {
+    --ink: #1d2030; --ink-2: #5a5f76; --glass: rgba(255,255,255,.72); --line: rgba(29,32,48,.1);
+    --accent: #3c5bd6; --on-accent: #fff; --radius: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--ink); }
+  body { background: radial-gradient(120% 90% at 50% 20%, #fdfcff 0%, #e9ecf6 55%, #d9deee 100%); }
+  body[data-bg="dark"] { background: radial-gradient(120% 90% at 50% 20%, #2b3046 0%, #161925 70%); --ink: #eef0f8; --ink-2: #a9aec6; --glass: rgba(30,34,50,.72); --line: rgba(255,255,255,.12); --accent: #8ea4ff; --on-accent: #10131e; }
+  body[data-bg="green"] { background: #00b140; }
+  body[data-bg="clear"] { background: repeating-conic-gradient(#e7e7ee 0% 25%, #fff 0% 50%) 50% / 32px 32px; }
+  #stage { position: fixed; inset: 0; touch-action: none; opacity: 0; transition: opacity .5s; }
+  body.ready #stage { opacity: 1; }
+  .glass { background: var(--glass); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); border: 1px solid var(--line); border-radius: var(--radius); }
+  #card { position: fixed; top: 16px; left: 16px; max-width: min(340px, 46vw); padding: 14px 16px; }
+  #char-name { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .01em; }
+  #char-intro { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  #langs { position: fixed; top: 16px; right: 16px; display: flex; padding: 3px; }
+  .seg button, .tool, #exprs button { font: inherit; color: var(--ink); background: transparent; border: 0; cursor: pointer; border-radius: 9px; }
+  .seg button { padding: 7px 11px; font-size: 13px; white-space: nowrap; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  #modes { position: fixed; left: 16px; bottom: 16px; display: flex; padding: 3px; }
+  #exprs { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; max-width: calc(100vw - 32px); overflow-x: auto; }
+  #exprs button { padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  #exprs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  #tools { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 4px; }
+  .tool { width: 40px; height: 40px; display: grid; place-items: center; }
+  .tool svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tool[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .tool:hover, .seg button:hover, #exprs button:hover { outline: 1px solid var(--line); }
+  #bgmenu { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
+  #bgmenu button { width: 40px; height: 26px; border-radius: 7px; border: 1px solid var(--line); cursor: pointer; }
+  #bgmenu button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+  #panel { position: fixed; right: 72px; top: 50%; transform: translate(12px, -50%); width: 250px; padding: 12px 14px; opacity: 0; pointer-events: none; transition: .2s; max-height: 80vh; overflow: auto; }
+  #panel.open { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+  #panel h2 { margin: 0 0 8px; font-size: 13px; font-weight: 650; }
+  .srow { display: grid; grid-template-columns: 88px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); padding: 3px 0; }
+  .srow input { width: 100%; accent-color: var(--accent); }
+  #hint { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); font-size: 12px; color: var(--ink-2); padding: 7px 12px; white-space: nowrap; }
+  #credit { position: fixed; right: 16px; bottom: 20px; font-size: 11px; color: var(--ink-2); max-width: 260px; text-align: right; line-height: 1.4; }
+  #fps { position: fixed; left: 16px; top: 50%; font-size: 11px; color: var(--ink-2); display: none; }
+  body.debug #fps { display: block; }
+  #labels .lbl { position: fixed; left: 0; top: 0; font-size: 12px; padding: 3px 8px; border-radius: 6px; background: var(--glass); border: 1px solid var(--line); white-space: nowrap; pointer-events: none; }
+  #fallback { position: fixed; inset: 0; display: grid; place-items: center; font-size: 15px; }
+  [hidden] { display: none !important; }
+  body[data-bg="green"] .glass, body[data-bg="green"] #credit { opacity: .0; pointer-events: none; }
+  body[data-bg="green"] #tools { opacity: .12; pointer-events: auto; transition: opacity .2s; }
+  body[data-bg="green"] #tools:hover { opacity: 1; }
+  @media (max-width: 860px) {
+    #hint, #credit { display: none; }
+    #card { max-width: 60vw; padding: 10px 12px; } #char-name { font-size: 16px; } #char-intro { display: none; }
+    #modes { bottom: 64px; } #exprs { bottom: 12px; }
+    #tools { top: auto; bottom: 120px; transform: none; }
+    #panel { right: 12px; left: 12px; width: auto; top: auto; bottom: 120px; transform: none; max-height: 45vh; }
+    #panel.open { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #stage, #panel { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="__TITLE__"></canvas>
+<div id="labels" hidden></div>
+
+<section id="card" class="glass"><h1 id="char-name"></h1><p id="char-intro"></p></section>
+<div id="hint" class="glass" data-i18n="hint"></div>
+<nav id="langs" class="glass seg" aria-label="Language">
+  <button data-lang="zh">中文</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+</nav>
+
+<nav id="modes" class="glass seg">
+  <button data-mode="follow" data-i18n="mode_follow"></button>
+  <button data-mode="idle" data-i18n="mode_idle"></button>
+  <button data-mode="talk" data-i18n="mode_talk"></button>
+  <button data-mode="manual" data-i18n="mode_manual"></button>
+</nav>
+
+<nav id="exprs" class="glass">
+  <button data-expr="normal" data-i18n="expr_normal"></button>
+  <button data-expr="smile" data-i18n="expr_smile"></button>
+  <button data-expr="wink" data-i18n="expr_wink"></button>
+  <button data-expr="surprised" data-i18n="expr_surprised"></button>
+  <button data-expr="sleepy" data-i18n="expr_sleepy"></button>
+  <button data-expr="angry" data-i18n="expr_angry"></button>
+  <button data-expr="shy" data-i18n="expr_shy"></button>
+</nav>
+
+<aside id="tools" class="glass">
+  <button class="tool" id="btn-layers" data-i18n-title="t_layers" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".5"/></svg></button>
+  <button class="tool" id="btn-wire" data-i18n-title="t_wire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16M4 4l16 16"/></svg></button>
+  <button class="tool" id="btn-reset" data-i18n-title="t_reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+  <div id="bgmenu">
+    <button data-bg="studio" data-i18n-title="bg_studio" style="background:#e9ecf6"></button>
+    <button data-bg="dark" data-i18n-title="bg_dark" style="background:#1d2133"></button>
+    <button data-bg="green" data-i18n-title="bg_green" style="background:#00b140"></button>
+    <button data-bg="clear" data-i18n-title="bg_clear" style="background:repeating-conic-gradient(#ccc 0% 25%,#fff 0% 50%) 50%/10px 10px"></button>
+  </div>
+</aside>
+
+<section id="panel" class="glass"><h2 data-i18n="params"></h2><div id="sliders"></div></section>
+<div id="credit" data-i18n="credit"></div>
+<div id="fps"></div>
+<div id="fallback" hidden data-i18n="nogl"></div>
+
+<script>/*__I18N__*/</script>
+<script>window.__MODEL__ = /*__MODEL__*/null; if (/[?&]debug/.test(location.search)) document.body.classList.add('debug');</script>
+<script>/*__RUNTIME__*/</script>
+</body>
+</html>

@@ -7,8 +7,8 @@ bands with the newest band first so it stays scannable. Expand any band to see
 everyone.
 
 For the live list, see the
-[GitHub contributors page](https://github.com/codewhale-hq/CodeWhale/graphs/contributors),
-[`AUTHOR_MAP`](https://github.com/codewhale-hq/CodeWhale/blob/main/.github/AUTHOR_MAP),
+[GitHub contributors page](https://github.com/codewhale-hq/Codewhale/graphs/contributors),
+[`AUTHOR_MAP`](https://github.com/codewhale-hq/Codewhale/blob/main/.github/AUTHOR_MAP),
 and [CHANGELOG.md](../CHANGELOG.md).
 
 <!-- contributor-wall:start -->
@@ -39,20 +39,29 @@ visible credit in commits, the changelog or release notes, and this contributor 
 ## Contributors by time
 
 <details open>
-<summary><strong>Unreleased</strong></summary>
-
-- **[azharpratama](https://github.com/azharpratama)** — made their first contribution by wrapping railed transcript activity rows on narrow terminals ([#7820](https://github.com/codewhale-hq/Codewhale/pull/7820), refs [#7813](https://github.com/codewhale-hq/Codewhale/issues/7813)).
-- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept blocking Responses API requests within their deadline when a provider sends only keep-alive comments ([#7824](https://github.com/codewhale-hq/Codewhale/pull/7824)) and limited the wait for a stalled error message when a provider refuses a streaming request ([#7863](https://github.com/codewhale-hq/Codewhale/pull/7863), refs [#6184](https://github.com/codewhale-hq/Codewhale/issues/6184)).
-- **[SparkofSpike](https://github.com/SparkofSpike)** — separated the session save and checkpoint worker from the terminal UI while retaining its existing module path ([#7871](https://github.com/codewhale-hq/Codewhale/pull/7871)).
-- **[NieZhuZhu](https://github.com/NieZhuZhu)** — added optional ATIF v2 exports ([#7872](https://github.com/codewhale-hq/Codewhale/pull/7872)), preserved hook event sequences after restart ([#7873](https://github.com/codewhale-hq/Codewhale/pull/7873)), enabled IPv6 release downloads in the npm installer ([#7874](https://github.com/codewhale-hq/Codewhale/pull/7874)) and recovered waiting Weixin answers after approval notices ([#7875](https://github.com/codewhale-hq/Codewhale/pull/7875)).
-
-</details>
-
-<details open>
 <summary><strong>v0.10.6 — Session recovery, Fleet and provider fixes</strong></summary>
 
 **Contributions**
 
+- **[Zechariah-0703](https://github.com/Zechariah-0703)** — reported and fixed two approval issues in settings imports and delegated file edits.
+- **[azharpratama](https://github.com/azharpratama)** — made their first contribution by wrapping railed transcript activity rows on narrow terminals ([#7820](https://github.com/codewhale-hq/Codewhale/pull/7820), refs [#7813](https://github.com/codewhale-hq/Codewhale/issues/7813)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept blocking Responses API requests within their deadline when a provider sends only keep-alive comments ([#7824](https://github.com/codewhale-hq/Codewhale/pull/7824)) and limited the wait for a stalled error message when a provider refuses a streaming request ([#7863](https://github.com/codewhale-hq/Codewhale/pull/7863), refs [#6184](https://github.com/codewhale-hq/Codewhale/issues/6184)).
+- **[SparkofSpike](https://github.com/SparkofSpike)** — separated the session save and checkpoint worker from the terminal UI while retaining its existing module path ([#7871](https://github.com/codewhale-hq/Codewhale/pull/7871)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — added optional ATIF v2 exports ([#7872](https://github.com/codewhale-hq/Codewhale/pull/7872)), preserved hook event sequences after restart ([#7873](https://github.com/codewhale-hq/Codewhale/pull/7873)), enabled IPv6 release downloads in the npm installer ([#7874](https://github.com/codewhale-hq/Codewhale/pull/7874)) and recovered waiting Weixin answers after approval notices ([#7875](https://github.com/codewhale-hq/Codewhale/pull/7875)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — preserved Telegram answers when a progress update fails ([#7879](https://github.com/codewhale-hq/Codewhale/pull/7879)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — protected the WeCom progress cursor from late events after a thread switch ([#7880](https://github.com/codewhale-hq/Codewhale/pull/7880)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — protected installed skills during renamed updates ([#7881](https://github.com/codewhale-hq/Codewhale/pull/7881)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — resent DingTalk replies whose link expired just before sending ([#7883](https://github.com/codewhale-hq/Codewhale/pull/7883)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — let an expired memory checkpoint key be saved again ([#7884](https://github.com/codewhale-hq/Codewhale/pull/7884)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept the saved plugin marketplace list within its 1 MiB read limit ([#7885](https://github.com/codewhale-hq/Codewhale/pull/7885)).
+- **[lisniuse](https://github.com/lisniuse)** — made their first contribution by reporting and fixing a session save that failed on cost rounding ([#7887](https://github.com/codewhale-hq/Codewhale/pull/7887), refs [#7886](https://github.com/codewhale-hq/Codewhale/issues/7886)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept workspaces with non-Unicode folder names from sharing snapshots and locks ([#7888](https://github.com/codewhale-hq/Codewhale/pull/7888)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — stopped a late Feishu interrupt from bringing back a finished turn ([#7889](https://github.com/codewhale-hq/Codewhale/pull/7889)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — stopped the Runtime SDK from downloading oversized error responses in full ([#7890](https://github.com/codewhale-hq/Codewhale/pull/7890)).
+- **[kwy404](https://github.com/kwy404)** — made their first contribution by reading quoted skill and agent metadata as YAML ([#7868](https://github.com/codewhale-hq/Codewhale/pull/7868)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept WeCom replies and approval requests coming when the start message fails ([#7891](https://github.com/codewhale-hq/Codewhale/pull/7891)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — kept nested code blocks out of Markdown memory imports ([#7892](https://github.com/codewhale-hq/Codewhale/pull/7892)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — stopped a late Telegram interrupt from bringing back a finished turn ([#7894](https://github.com/codewhale-hq/Codewhale/pull/7894)).
 - **[LmeSzinc](https://github.com/LmeSzinc)** — compared 0.10.4 and 0.10.5 on the same machine to show that one request was answered several times, and pointed to the status line behind it ([#7812](https://github.com/codewhale-hq/Codewhale/issues/7812)).
 - **[7jrxt42BxFZo4iAnN4CX](https://github.com/7jrxt42BxFZo4iAnN4CX)** — reported clipped tool errors in the terminal ([#7813](https://github.com/codewhale-hq/Codewhale/issues/7813)) and the cache cost of pruning context ([#7810](https://github.com/codewhale-hq/Codewhale/issues/7810)).
 - **[BaoBaoGitHub](https://github.com/BaoBaoGitHub)** — first contribution: added Cysuo as a bundled provider with offline discovery tests ([#7761](https://github.com/codewhale-hq/Codewhale/pull/7761)).
@@ -129,9 +138,9 @@ For 0.10.5, [@laozidabo](https://github.com/laozidabo) contributed fixes in #765
 **Contributions**
 
 - **[knowhycodata](https://github.com/knowhycodata)** — added the LLMTR gateway descriptor and provider documentation ([#7450](https://github.com/codewhale-hq/Codewhale/pull/7450)).
-- **[NieZhuZhu](https://github.com/NieZhuZhu)** — hardened shell-command policy expansion: classified local read-only deferred tools as safe for Auto-Review ([#7431](https://github.com/codewhale-hq/CodeWhale/pull/7431)), scanned bounded AWK and sed programs for embedded shell commands ([#7430](https://github.com/codewhale-hq/CodeWhale/pull/7430)), kept each command's stdin source under group redirection and `numactl --strict` ([#7429](https://github.com/codewhale-hq/CodeWhale/pull/7429)), failed closed on dynamically resolved flag and verb names ([#7427](https://github.com/codewhale-hq/CodeWhale/pull/7427)), modeled additional tmux execution verbs within a shared work budget ([#7428](https://github.com/codewhale-hq/CodeWhale/pull/7428)), modeled the `oc`, `vagrant`, `op`, `opam` and `helm` launchers ([#7425](https://github.com/codewhale-hq/CodeWhale/pull/7425)), and propagated the dynamic flag-word bit through `nix` and launcher flags ([#7424](https://github.com/codewhale-hq/CodeWhale/pull/7424)).
-- **[BX166](https://github.com/BX166)** — clarified the AICraft provider setup for mainland China and international users ([#7421](https://github.com/codewhale-hq/CodeWhale/pull/7421)).
-- **[donglovejava](https://github.com/donglovejava)** — covered large raw and bracketed terminal paste, individual chunk flushes, and the Enter-key append path, fixed fallback tool-call IDs in streaming chat completions, and preserved usage records when compacting diagnostic receipts ([#7422](https://github.com/codewhale-hq/CodeWhale/pull/7422), [#7423](https://github.com/codewhale-hq/CodeWhale/pull/7423), [#7444](https://github.com/codewhale-hq/CodeWhale/pull/7444), [#7449](https://github.com/codewhale-hq/CodeWhale/pull/7449)).
+- **[NieZhuZhu](https://github.com/NieZhuZhu)** — hardened shell-command policy expansion: classified local read-only deferred tools as safe for Auto-Review ([#7431](https://github.com/codewhale-hq/Codewhale/pull/7431)), scanned bounded AWK and sed programs for embedded shell commands ([#7430](https://github.com/codewhale-hq/Codewhale/pull/7430)), kept each command's stdin source under group redirection and `numactl --strict` ([#7429](https://github.com/codewhale-hq/Codewhale/pull/7429)), failed closed on dynamically resolved flag and verb names ([#7427](https://github.com/codewhale-hq/Codewhale/pull/7427)), modeled additional tmux execution verbs within a shared work budget ([#7428](https://github.com/codewhale-hq/Codewhale/pull/7428)), modeled the `oc`, `vagrant`, `op`, `opam` and `helm` launchers ([#7425](https://github.com/codewhale-hq/Codewhale/pull/7425)), and propagated the dynamic flag-word bit through `nix` and launcher flags ([#7424](https://github.com/codewhale-hq/Codewhale/pull/7424)).
+- **[BX166](https://github.com/BX166)** — clarified the AICraft provider setup for mainland China and international users ([#7421](https://github.com/codewhale-hq/Codewhale/pull/7421)).
+- **[donglovejava](https://github.com/donglovejava)** — covered large raw and bracketed terminal paste, individual chunk flushes, and the Enter-key append path, fixed fallback tool-call IDs in streaming chat completions, and preserved usage records when compacting diagnostic receipts ([#7422](https://github.com/codewhale-hq/Codewhale/pull/7422), [#7423](https://github.com/codewhale-hq/Codewhale/pull/7423), [#7444](https://github.com/codewhale-hq/Codewhale/pull/7444), [#7449](https://github.com/codewhale-hq/Codewhale/pull/7449)).
 - **[gabsferreira](https://github.com/gabsferreira)** added Google organic search results through the SearchApi provider ([#7410](https://github.com/codewhale-hq/Codewhale/pull/7410)).
 - **[zhuowp](https://github.com/zhuowp)** (git author `z27014`) — added bounded HTTP rate-limit recovery and corrected retry deadlines, quota guidance and recovery receipts ([#7220](https://github.com/codewhale-hq/Codewhale/pull/7220)).
 - **[printf033](https://github.com/printf033)** — enabled exclusive rename on Android so Fleet publication does not fall back to SELinux-denied hard links (`fbe9f24ee`).
@@ -163,7 +172,7 @@ For 0.10.5, [@laozidabo](https://github.com/laozidabo) contributed fixes in #765
 - **[SamhandsomeLee](https://github.com/SamhandsomeLee)** — drove Responses request, URL and stream behavior from one checked dialect profile table ([#7261](https://github.com/codewhale-hq/Codewhale/pull/7261)).
 - **[Gyuke](https://github.com/Gyuke)** — kept the exact named custom route in the web client's new-thread provider picker, so models load and threads are created on the route chosen ([#7352](https://github.com/codewhale-hq/Codewhale/pull/7352)).
 - **[vshulcz](https://github.com/vshulcz)** — documented a hybrid Claude bundle that installs declaratively with `/plugin install` and keeps its lifecycle hooks in `config.toml` ([#7346](https://github.com/codewhale-hq/Codewhale/pull/7346)).
-- **[deosiree](https://github.com/deosiree)** — bounded the terminal's wait for the session snapshot at turn end, so a newly started turn no longer freezes the UI, and exposed request transmission in terminal provider errors ([#7360](https://github.com/codewhale-hq/Codewhale/pull/7360), [#7448](https://github.com/codewhale-hq/CodeWhale/pull/7448)).
+- **[deosiree](https://github.com/deosiree)** — bounded the terminal's wait for the session snapshot at turn end, so a newly started turn no longer freezes the UI, and exposed request transmission in terminal provider errors ([#7360](https://github.com/codewhale-hq/Codewhale/pull/7360), [#7448](https://github.com/codewhale-hq/Codewhale/pull/7448)).
 - **[ruanchaves](https://github.com/ruanchaves)** — kept MCP tools whose optional parameters carry a Pydantic `default: null` in Moonshot (Kimi) requests instead of dropping them ([#7364](https://github.com/codewhale-hq/Codewhale/pull/7364)).
 - **[swf1996120](https://github.com/swf1996120)** — found the mismatch between the per-pass PR review prompt and the caller inspection tools ([issue 7435](https://github.com/codewhale-hq/Codewhale/issues/7435)).
 - **[b84330808](https://github.com/b84330808)** — reported that secret redaction runs on every model request and is slow on ordinary text, with a benchmark that led to the faster redaction pre-scan ([#7347](https://github.com/codewhale-hq/Codewhale/issues/7347)).
