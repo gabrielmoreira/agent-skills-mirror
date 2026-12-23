@@ -5,8 +5,8 @@ Which job is worth many agents: repo-wide checks, migrations or fix loops, plann
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in your project.
-3. You get: Opus 5.5 picks the job most worth a dynamic workflow and plans it on one directory, then waits.
+2. Send it to Opus in Claude Code, in your project.
+3. You get: Opus picks the job most worth a dynamic workflow and plans it on one directory, then waits.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -37,11 +37,11 @@ Show me in writing which one you picked, how many phases it has and how many age
 
 ## Background
 
-Anthropic published the full official docs for dynamic workflows in Managed Agents. They planted 70 bugs in a 116K-line codebase. Across three runs, a single agent found 14, 15 and 27. A Managed Agents workflow ran three times and found 66 every time. You can have Opus 5.5 follow the docs to go through your project, pick the job most worth splitting across many agents, and run it as a dynamic workflow in Claude Code.
+Anthropic published the full official docs for dynamic workflows in Managed Agents. They planted 70 bugs in a 116K-line codebase. Across three runs, a single agent found 14, 15 and 27. A Managed Agents workflow ran three times and found 66 every time. You can have Opus follow the docs to go through your project, pick the job most worth splitting across many agents, and run it as a dynamic workflow in Claude Code.
 
 In a dynamic workflow, Claude writes the plan first, hands the work to many agents in phases, then combines the results. Managed Agents bills at API rates. Claude Code has dynamic workflows too, on every paid plan, and they count toward your plan's usage (on Pro, turn them on in /config first). A single run can send out up to 1,000 agents, and every one of them uses your limits, so start with one directory. /workflows shows how many tokens each agent has used, and you can stop the run at any time.
 
-Send this prompt to Opus 5.5.
+Send this prompt to Opus.
 
 ## Source
 

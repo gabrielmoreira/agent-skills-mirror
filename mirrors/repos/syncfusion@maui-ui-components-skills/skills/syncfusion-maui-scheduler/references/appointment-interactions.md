@@ -769,6 +769,23 @@ this.Scheduler.FloatingActionButtonTemplate = new DataTemplate(() =>
 - The floating action button renders on every platform (Android, iOS, Windows, MacCatalyst) and in every view (Day, Week, WorkWeek, Month, Agenda, TimelineDay, TimelineWeek, TimelineWorkWeek, TimelineMonth, and the Month agenda inline layout).
 - The button is not shown when the host control is a `SfSmartScheduler` instance (the SmartScheduler already has its own AI command surface).
 
+### Editor Validation and Window Size
+
+```xaml
+<scheduler:SfScheduler AppointmentEditorMode="Add, Edit"
+                       AppointmentEditorWidth="400"
+                       AppointmentEditorHeight="500">
+    <scheduler:SfScheduler.EditorValidation>
+        <scheduler:SchedulerAppointmentEditorValidation EndTimeBeforeStartTimeErrorMessage="End must be after start" />
+    </scheduler:SfScheduler.EditorValidation>
+</scheduler:SfScheduler>
+```
+
+- `EditorValidation` (`SchedulerAppointmentEditorValidation`, default `null`) sets `Subject`, `Location` and `Description` (`SchedulerFieldValidationRule`) and `EndTimeBeforeStartTimeErrorMessage` (`string`). Setting `null` turns validation off.
+- `AppointmentEditorMode` (flags `None`, `Add`, `Edit`; default `None`).
+- `AppointmentEditorTemplate` (`DataTemplate`, default `null`).
+- `AppointmentEditorWidth` and `AppointmentEditorHeight` (`double`, default `-1`).
+
 ## Cell Selection
 
 ### Selection Appearance

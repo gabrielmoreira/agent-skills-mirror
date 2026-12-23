@@ -5,7 +5,7 @@ What you said you'd do later and forgot: past sessions searched, items ranked, e
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in the Claude Code desktop app.
+2. Send it to Opus in the Claude Code desktop app.
 3. You get: A ranked list of unfinished work from your sessions, each one a card you can start.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -38,13 +38,13 @@ Leave a short note in docs/later.md: items started, items crossed off as done, a
 
 ## Background
 
-Anthropic just shipped a big update to the Claude Code desktop app and updated its full getting-started guide. You can ask Opus 5.5 to use it to go through your past sessions, find everything you said you'd "get to later" and then forgot, and start the ones you pick as new sessions.
+Anthropic just shipped a big update to the Claude Code desktop app and updated its full getting-started guide. You can ask Opus to use it to go through your past sessions, find everything you said you'd "get to later" and then forgot, and start the ones you pick as new sessions.
 
 While it works, it now points out what's still left undone, like cart images with no set size or a checkout form missing labels. Each one becomes a card: click Start to fix it in a separate session, or Start all to open them all at once.
 
 Hand it a few things at once and it opens a nested session for each, and each one reports back to the main session when it's done. The sidebar groups sessions into Needs input, Working and Completed. To ask something on the side, type `/btw` and the main session keeps going.
 
-Send this to Opus 5.5 and it'll dig up every loose end you left behind.
+Send this to Opus and it'll dig up every loose end you left behind.
 
 ## Source
 

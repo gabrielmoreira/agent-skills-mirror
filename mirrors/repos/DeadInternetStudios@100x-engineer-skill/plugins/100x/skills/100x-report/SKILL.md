@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 75 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.9"
+  version: "0.1.10"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -32,7 +32,7 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - For each run, the ranking's lines: rank, title, what it is, then the moment. A run marked `look` keeps its `look` line and its `why` lines.
    - For the top run, the try-first steps and the run command.
    - Every run no judge looked at, named, with its reason. Every run that needs work, with the single change most likely to fix it. Every failing must-not-break check.
-   - After the ranking, the `In progress.` block lists each run that began and has not finished: title, working or idle, its stage, the asks closed, the judge's rounds, and the line that picks it up. Repeat it as written. A run marked idle may have stopped. Say so, and offer `100x-continue` from its folder, or its `100x registry remove` line to drop it from the report. "N older runs never finished" is a count of runs outside the window, and `--all` lists them. A report with no finished run and a run in progress is not empty, so do not say nothing happened.
+   - After the ranking, the `In progress.` block lists each run that began and has not finished: title, working or idle, its stage, the asks closed, the judge's rounds, and the line that picks it up. Repeat it as written. A run that says it stopped for a fresh session is waiting on the owner to open one: say so, and do not call it idle or still being built. A run marked idle may have stopped. Say so, and offer `100x-continue` from its folder, or its `100x registry remove` line to drop it from the report. "N older runs never finished" is a count of runs outside the window, and `--all` lists them. A report with no finished run and a run in progress is not empty, so do not say nothing happened.
    - Close with the page path. Its buttons copy each run command. When the server runs, say the page with Run and Stop is open in the browser. Then give the one line that continues the top run: say its folder, and that the owner calls `100x-continue` from there.
 
 ## Reading the entries

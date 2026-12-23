@@ -150,7 +150,10 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
 - **Dependencies** are those of the nearest `package.json` at or above the plugin's facet files inside its repository:
   the repository's in A to D (one install for all its plugins), a workspace's own in E (`lint` its own, `format` the
   top's; installed once at the workspace top). A plugin with no `package.json` above it has none. The Plugins tab says
-  "needs install" for every plugin using a `package.json` that changed; one install of it serves them all.
+  "needs install" for every plugin using a `package.json` that changed; one install of it serves them all. Pi Roam
+  never runs npm in your folder: run `npm install` there, then Apply, which takes that install as done once npm's
+  `package-lock.json` lists the same dependencies (none there: at once) and rebuilds them (a restart only for a
+  `chord.external` package installed at another version than the Pi loaded: Node keeps the one it loaded).
 - **A plugin repository's `package.json`** lists `@earendil-works/pi-roam` as a peer and a dev dependency (types and tests;
   the running Pi's instance is the one the plugin gets), never in `dependencies`; nor React, React DOM, Elanor or
   the other host packages (target §2, "Host packages"). Its `name` plays no role in Pi Roam. Its `tsconfig.json` extends
@@ -614,14 +617,6 @@ releases what it opened, once.
 Stored data starts at version 1 with Pi Roam's first release. From then on every change to it (a table, a `json`
 column, a document, a kind's ticks or input) bumps its version, with a migration and a test that opens the old store;
 nothing is edited in place. How: [data.md](data.md).
-
-A contract's version (Chord: every change, additive ones too, bumps it) matters only where a holder can carry an older
-copy. The base's contracts (`/v1`, `/v1/server`, `/v1/worker`, `/v1/web`: host packages, `src/app.ts` `KINDS`) are
-never copied into a plugin: the server, its workers, its pages and every plugin take them from the one install, so they
-change together at an update or a restart, and a change to them keeps its version (Mario, 2026-12-21: `ChildRow`'s
-`kinds`). Its one break is at build time: a plugin's code or tests building such a value by hand miss the new field. A
-built-in plugin's contract (`/v1/<plugin>`) and a published plugin's are bundled as copies into the plugins importing
-them: a change bumps the version, with `evolve` and `accepts` for the holders still at the old one.
 
 ## 7. The shared rules
 

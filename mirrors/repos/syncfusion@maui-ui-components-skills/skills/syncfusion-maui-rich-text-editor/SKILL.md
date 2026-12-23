@@ -1,6 +1,6 @@
 ---
 name: syncfusion-maui-rich-text-editor
-description: Implements Syncfusion .NET MAUI Rich Text Editor (SfRichTextEditor) for WYSIWYG text editing with formatting, images, tables, hyperlinks, and code blocks. Use when building rich text editors, document editors, email composers, blog post editors, or messaging apps with formatting. Covers text styling, toolbar formatting, toolbar grouping with IsGrouped overlay menus, text transformation (UPPERCASE/lowercase), block-schema binding (TValue="Schema"), images, tables, hyperlinks, code blocks, HTML output, and the public GetText() method for plain-text extraction.
+description: Implements Syncfusion .NET MAUI Rich Text Editor (SfRichTextEditor) for WYSIWYG text editing with formatting, images, tables, hyperlinks, and code blocks. Use when building rich text editors, document editors, email composers, blog post editors, or messaging apps with formatting. Covers text styling, toolbar formatting, toolbar grouping with IsGrouped overlay menus, text transformation (UPPERCASE/lowercase), block-schema binding (TValue="Schema"), images and image customization, tables, hyperlinks, code blocks, inline code, task lists, blockquotes, horizontal lines, clear format, line height, list types, collapsible sections, mentions, paste cleanup, color customization, AI Assistant, Word/PDF/Markdown import and export, HTML output, and the public GetText() method for plain-text extraction.
 metadata:
   author: "Syncfusion Inc"
   version: "36.1.28"
@@ -29,6 +29,14 @@ Use this skill when you need to:
 - **Manage user interactions** through events (text changes, hyperlink clicks, format changes)
 - **Read plain text** from the editor programmatically using the `Task<string> GetText()` method for character/word counts, search indexing, copy-to-clipboard, text-to-speech, SMS export, translation, and spell check
 - **Apply advanced features** like auto-sizing or Liquid Glass Effect for modern UI
+- **Add AI-assisted authoring** (generate, rewrite, summarize, change tone, translate) with the built-in AI Assistant and your own AI provider
+- **Organize long documents** with collapsible headings and paragraphs
+- **Customize images** with a quick toolbar for alt text, captions, alignment, wrapping, resizing, replacing, and deleting
+- **Import and export documents** as Word (DOCX), PDF, and Markdown
+- **Clean pasted content** with configurable paste cleanup
+- **Tag users or entities** with mentions that use configurable trigger characters and suggestion lists
+- **Format blocks and inline text** with task lists, blockquotes, horizontal lines, inline code, clear format, line height, and the list style picker
+- **Brand editor elements** (blockquote border, horizontal line, inline code, task list checkbox) through color customization
 
 ## Component Overview
 
@@ -43,6 +51,10 @@ Use this skill when you need to:
 - **HTML Output** - Returns valid HTML markup for storage or transmission
 - **AutoSize** - Dynamic height adjustment based on content
 - **Liquid Glass Effect** - Modern Cupertino-style visual effects (iOS/macOS)
+- **AI Assistant** - In-editor AI actions and free-form prompts backed by your own AI provider
+- **Import and Export** - Word (DOCX), PDF, and Markdown through toolbar items, events, and streams
+- **Rich Blocks** - Task lists, blockquotes, horizontal lines, collapsible sections, and mentions
+- **Content Cleanup** - Paste cleanup and clear format
 
 ## Public API Contract
 
@@ -162,6 +174,109 @@ Use this skill when you need to:
 - Combining code blocks with other formatting tools using Separator items
 - Use cases for technical documentation, blogging, and developer-centric tools
 - Best practices for toolbar placement and HTML content round-tripping
+
+### Image Customization
+📄 **Read:** [references/image-customization.md](references/image-customization.md)
+- Image quick toolbar (alt text, caption, alignment, display, wrap, resize, replace, delete)
+- RichTextEditorImageSettings (ShowQuickToolbar, ImageQuickToolbarItems, resize bounds, AlwaysPreserveAspectRatio)
+- Programmatic image API (SetImageAlignment, SetImageWrap, SetImageDimension, SetImageCaption, ReplaceImage, DeleteImage, GetSelectedImage)
+- ImageChanged event and RichTextEditorImageInfo
+- Accessibility guidance for alt text and captions
+- Word and PDF export considerations for images
+
+### Inline Code
+📄 **Read:** [references/inline-code.md](references/inline-code.md)
+- InlineCode toolbar item and ToggleInlineCode() method
+- Rendering, InlineCodeTextColor styling, and Markdown interoperability
+- Inline code vs code blocks and the CodeMark schema mark
+
+### Task List
+📄 **Read:** [references/task-list.md](references/task-list.md)
+- TaskList toolbar item and ToggleTaskList() method
+- Check state behavior and TaskListFillColor
+- TaskListNode and TaskItemNode in the block schema
+- Markdown, Word, PDF, and paste considerations
+
+### Blockquote
+📄 **Read:** [references/blockquote.md](references/blockquote.md)
+- BlockQuote toolbar item and ToggleBlockQuote() method
+- BlockQuoteBorderColor styling and accessibility guidance
+- BlockQuoteNode in the block schema
+
+### Horizontal Line
+📄 **Read:** [references/horizontal-line.md](references/horizontal-line.md)
+- HorizontalLine toolbar item and InsertHorizontalLine() method
+- HorizontalLineColor styling
+- HorizontalLineNode and export considerations
+
+### Clear Format
+📄 **Read:** [references/clear-format.md](references/clear-format.md)
+- ClearFormat toolbar item and ClearFormatting() method
+- Selection handling and workflow with paste cleanup
+- Limitations for block-level formatting
+
+### Line Height
+📄 **Read:** [references/line-height.md](references/line-height.md)
+- LineHeight toolbar item, LineHeightItems, and the LineHeight output property (LineHeightInfo)
+- ApplyLineHeight(string?) for programmatic spacing
+- Line height attributes in the block schema and rendering considerations
+
+### List Style Picker
+📄 **Read:** [references/list-style-picker.md](references/list-style-picker.md)
+- Bullet styles (disc, circle, square) and numbered styles (decimal, alpha, roman, greek)
+- Platform behavior (dropdown on desktop, overlay picker on mobile)
+- OrderedListAttrs.ListStyle in the block schema
+
+### Collapsible Sections
+📄 **Read:** [references/collapsible-sections.md](references/collapsible-sections.md)
+- CollapsibleBlock toolbar item with paragraph and heading triggers
+- ToggleCollapsibleParagraphAsync, ToggleCollapsibleHeadingAsync, ToggleCollapsibleStateAsync
+- CollapsibleNode, CollapsibleHeaderNode, and CollapsibleBodyNode in the block schema
+
+### Mentions
+📄 **Read:** [references/mentions.md](references/mentions.md)
+- MentionItems, DisplayMemberPath, MentionTriggerCharacter, and MentionItemTemplate
+- Filtering, large lists, and ObservableCollection refresh
+- Custom entities and MentionNode in the block schema
+
+### Paste Cleanup
+📄 **Read:** [references/paste-cleanup.md](references/paste-cleanup.md)
+- RichTextEditorPasteCleanupSettings (PlainText, KeepFormat, DeniedTags, AllowedStyles)
+- Cleanup pipeline, preserved and removed content
+- Pasting from Word and websites
+
+### Color Customization
+📄 **Read:** [references/color-customization.md](references/color-customization.md)
+- BlockQuoteBorderColor, HorizontalLineColor, InlineCodeTextColor, TaskListFillColor
+- Theme integration with AppThemeBinding and dark mode
+- Accessibility contrast recommendations
+
+### AI Assistant
+📄 **Read:** [references/ai-assistant.md](references/ai-assistant.md)
+- AICommands and AIQuery toolbar items
+- RichTextEditorAIAssistantSettings (AssistItems, RequestCommand, ItemRetryCommand, StopRespondingCommand)
+- Predefined actions, suggestions, and prompt customization in your request handler
+- ReplaceSelectionAsync and InsertAtCursorAsync for applying AI output
+
+### Word Import and Export
+📄 **Read:** [references/word-import-export.md](references/word-import-export.md)
+- ImportWord and ExportWord toolbar items
+- RichTextEditorWordSettings (ImportServiceUrl, ExportServiceUrl, ExportStylesheet, RequestTimeout)
+- ImportFromWordAsync, ExportToWordAsync, and WordImporting/WordImported/WordExporting/WordExported events
+- Stream handling for exported documents
+
+### PDF Export
+📄 **Read:** [references/pdf-export.md](references/pdf-export.md)
+- ExportPdf toolbar item and ExportToPdf() method
+- RichTextEditorExportPdfSettings.ServiceUrl
+- PdfExporting and PdfExported events with stream handling
+
+### Markdown Import and Export
+📄 **Read:** [references/markdown-import-export.md](references/markdown-import-export.md)
+- ImportMarkdown and ExportMarkdown toolbar items
+- InsertMarkdownAsync and InsertMarkdownAtAsync
+- MarkdownImporting, MarkdownImported, MarkdownExporting, MarkdownExported events
+- Task list and inline code interoperability
 
 ### Events and Interactions
 📄 **Read:** [references/events-and-interactions.md](references/events-and-interactions.md)

@@ -35,6 +35,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `entry` | `harness-api` \| `mcp` \| `mod` \| `cli` | yes | how the harness reaches the daemon: its adapter over the Harness API, an MCP server, a mod of the app, or the command line its agent runs (`cli`: a skill whose launcher runs `open-artifacts`, for an app whose plugins can carry only skills) |
 | `plugin` | string | yes | the package of the harness plugin |
 | `mcp` | `{ command, args }` | **no** | how to start the MCP bridge |
+| `cli` | string, one line of at most 300 characters | **no** | the command line the harness's agent runs, when it is not this computer's launcher ([below](#cli)) |
 | `sessionEnv` | string | yes | the environment variable that holds the session id in a tool's process |
 | `skillsDir` | path | **no** | where the harness looks for skills |
 | `wake` | `("live" \| "inbox")[]` | yes | wake routes, in order |
@@ -56,7 +57,21 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `source` | `shipped` \| `adapter` \| `user` | no | where the profile came from |
 
 The fields an adapter may not set are the ones that would make the daemon run a command (`mcp`, `nudge`, `start`, `generate`), write
-somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`). They come only from a shipped file or the person's own.
+somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`), and the one the agent runs as a command (`cli`). They come only from a shipped file or the person's own.
+
+### `cli`
+
+The skill rendered for a harness (`skill install --harness <name>`, `skill.get`) and the steps `quickstart` gives name the
+command line to run: `node <skill>/scripts/open-artifacts.mjs`, a file of this computer. Where the agent works somewhere
+else, `cli` is the command line to give instead. `${version}` in it is this runtime's version:
+
+```json
+"cli": "npx -y @openartifactsai/cli@${version} --harness my-agent --session-env MY_CHAT_ID"
+```
+
+`--harness <name>` and `--session-env <VAR>` before the command name the app and the variable that holds its session, for
+the whole command. They are for an app whose agent's shell has no variable of its own to tell it by. A command that names
+its app this way is that app's agent's: what only the person may do is refused, as where one of the app's `markers` is set.
 
 ### `policy`
 
@@ -265,7 +280,7 @@ field, wrap? } }, session?: [<input field names>], workspace?: [<input field nam
 ## `harness add`
 
 `open-artifacts harness add <profile.json>` checks the file before writing it: `name` must be a harness name, `rules` at
-most 4000 characters, `nudge` `{ command, args }`, `start` as [above](#start), `generate` as [above](#generate), `markers` environment variable names, `hookDialect` a known name or a
+most 4000 characters, `nudge` `{ command, args }`, `start` as [above](#start), `generate` as [above](#generate), `markers` environment variable names, `cli` one line of at most 300 characters with no backtick, `hookDialect` a known name or a
 mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refused with a sentence saying its shape.
 
 ```json
@@ -299,6 +314,7 @@ mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refuse
 | `dsh` | L3 | harness-api | live, inbox | — | — | — |
 | `gemini` | L1 | mcp | inbox (`wakesIdle: false`) | — | — | — (one session, `app`) |
 | `grok` | L2 | mcp | inbox (`wakesIdle: false`) | `grok` | — | `GROK_SESSION_ID` |
+| `grok-bot` | L1 | cli | inbox (`wakesIdle: false`) | — | — | — (`--session-env CURSOR_CONVERSATION_ID`) |
 | `hermes` | L3 | harness-api | live, inbox | — | — | `HERMES_SESSION_KEY` |
 | `kimi` | L2 | mcp | inbox (`wakesIdle: false`) | `kimi` | — | `KIMI_CODE_SESSION_ID` |
 | `minimax` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — (`--no-workspace`) |
@@ -310,7 +326,7 @@ mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refuse
 | `zcode` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 
 Every shipped profile but `chatgpt`, `dsh`, `kimi` and `workbuddy` says `"open": "browser"`. Every shipped profile but `pi`, `omp`, `opencode`,
-`hermes` and `gemini` says `"policy": { "artifacts": "workspace" }`.
+`hermes`, `gemini` and `grok-bot` says `"policy": { "artifacts": "workspace" }`.
 
 `doubao` (Doubao Work, whose personal plugins carry only skills) has `entry: "cli"`: its agent runs the skill's
 launcher, `node "<skill>/scripts/open-artifacts.mjs" …`, which runs the runtime with `OPEN_ARTIFACTS_HARNESS=doubao`.
@@ -320,6 +336,12 @@ artifact belongs to the task that made it and its comments go back to that task.
 so no command of theirs carries it. Nothing can start a turn there, so its `rules` have the agent say, whenever it gives
 a `view_url`, that the person comes back to the task and says 「看评论」 after sending from the page, and start no
 background `wait`.
+
+`grok-bot` (Grok Bot, whose Bots work on a cloud computer) has `entry: "cli"` and the [`cli`](#cli) its Bots run on the
+person's computer, with npx. It has no `sessionEnv`: Cursor sets `CURSOR_CONVERSATION_ID` too, so the command line names
+the variable. Its `markers` is `SAND_LOCAL_EXEC_GENERATION`, which Grok Bot's app sets in the shells it starts there (read
+from the app, not from a run). Those shells start in the home folder, which is no project, so the profile sets no
+`policy.artifacts` ([the Grok Bot plugin](../../plugins/grok-bot/README.md)).
 
 `kimi` (Kimi Work) has no `open`: `Artifact {action: "open"}` gives Kimi Work's agent the page's link, which it can
 open in Kimi Work's built-in browser. Its `sessionEnv`, `KIMI_CODE_SESSION_ID`, is set in the agent's own shell

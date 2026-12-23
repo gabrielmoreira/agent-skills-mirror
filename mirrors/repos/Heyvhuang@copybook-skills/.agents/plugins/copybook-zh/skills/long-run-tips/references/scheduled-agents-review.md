@@ -5,7 +5,7 @@
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code on the machine that runs your scheduled tasks.
+2. Send it to Opus in Claude Code on the machine that runs your scheduled tasks.
 3. You get: A list of issues in your scheduled tasks, each with the line, the risk and the smallest change.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -39,11 +39,11 @@ Leave a short note in the project's brief, or in docs/scheduled-agents.md if the
 
 ## Background
 
-Anthropic just published an official full guide to scheduled agents. It calls out a common mistake: telling the agent to read "the last 24 hours." You can ask Opus 5.5 to use it to review the scheduled tasks you have running.
+Anthropic just published an official full guide to scheduled agents. It calls out a common mistake: telling the agent to read "the last 24 hours." You can ask Opus to use it to review the scheduled tasks you have running.
 
 If a run starts late, it misses a stretch. If it starts early, it repeats items. The guide has the agent keep a bookmark for each source, and the next run picks up from it. If your prompts say "since yesterday" or "the last 7 days," change those too.
 
-Send this prompt to Opus 5.5.
+Send this prompt to Opus.
 
 ## Source
 

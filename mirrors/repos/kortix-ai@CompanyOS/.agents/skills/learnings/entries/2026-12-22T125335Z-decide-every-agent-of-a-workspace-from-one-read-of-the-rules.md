@@ -1,0 +1,13 @@
+---
+recorded: 2026-12-22T12:53:35Z
+incident_date: 2026-12-22
+---
+# Decide every agent of a workspace from one read of the rules, and compare a read's statement count on the dev copy before a flag turns on in prod
+
+**Rule:** A read that asks something of every agent of a workspace (what each agent reads on its own, decision AD83) reads the agent rules once for all of them: `agentOperationsRunAhead` over `loadPlatformConnectorRulesForAgents`, never `agentOperationRunsAhead` in a loop. The count of statements of a read route must not grow with the number of agents, skills or change requests. Before a feature flag turns on for a large workspace in prod, read `Server-Timing` `db;desc="n=…"` of its hot read routes (the change-request list and detail, the review summary, `/v1/drives`, session start) on its dev copy with the flag on, and compare it with the same routes with the flag off. A count that grew several times is a stop: fix it before the prod flip.
+
+**Trigger surface:** Adding a per-agent, per-skill or per-row call inside a read route; changing `config-releases/view.ts` `agentsOwnReads`, `drives/agent-drives.ts`, `iam/agent-rules-ahead.ts` or `connectors/project-policies.ts`; planning the switch of a workspace to `config_volume` or `path_access`; a client that polls a read for every row it shows.
+
+**Incident:** 2026-12-22, prod, about an hour after an internal workspace with a few dozen agents turned on `config_volume` (view mode). Each read of a change request, the change-request list and the review summary asked the rule engine once per agent, twice per request, and each ask read the `kortix` connector, its rules and the agent's access row. One change-request read went from about 12 statements to about 140. One desktop client had polled the workspace's change requests about 90 times a minute all day, harmless before the switch. Within the hour the reads filled the database pool. Every request on prod then waited up to the 25 s deadline, and over a thousand answered 503 in about five minutes. A new session's first prompt waited minutes, because the box's config and initial-turn calls timed out. The dev dry-run copy of the workspace showed the same counts before the flip, but nobody read them. This is the second pool brownout from one polled read in a week (the 2026-12-15 entry). Fix: branch `view-read-cost`.
+
+**Enforcement:** `apps/api/src/__tests__/integration-view-agent-reads-statement-budget.test.ts`: the four reads spend equal statements with 9 agents and with 39, and the batched rule read equals the single read for each shape of access row. The pre-flip comparison on the dev copy is a manual step for now: none yet: a script that prints the `db n=` of the hot read routes for two workspaces side by side.

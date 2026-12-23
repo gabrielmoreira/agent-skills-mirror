@@ -25,4 +25,4 @@ When a JSON report is requested, use the bundled [report schema](report-schema.j
 node "<skill-directory>/validate-findings.cjs" "<report-directory>/findings.json"
 ```
 
-The findings schema is adapted for source review. A confirmed record uses source evidence, expected behavior, and remediation. To check an existing Cloudflare coverage ledger supplied with a review, run `node "<skill-directory>/validate-coverage-ledger.cjs" "<ledger-file>"`.
+The findings schema is adapted for source review. A confirmed record uses source evidence, expected behavior, and remediation. To check a Cloudflare coverage ledger supplied with a review, run `node "<skill-directory>/validate-coverage-ledger.cjs" --skill "<trusted-upstream-reference-directory>" "<ledger-file>"`. The ledger's block names are checked against Markdown headings in that reference directory; this repository does not include those upstream reference documents.

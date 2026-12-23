@@ -5,7 +5,7 @@ A feature you like and can't see how it's built: taken down layer by layer, each
 ## Steps
 
 1. Copy the install command, then the prompt.
-2. Run the command in a terminal, pick your agent, restart it, then send the prompt to Opus 5.5.
+2. Run the command in a terminal, pick your agent, restart it, then send the prompt to Opus.
 3. You get: Your agent works out how a feature is built, with evidence, and plans your own version.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -43,7 +43,7 @@ The apps on your computer are finished products. Think of a baked cake: you can 
 - "How does this old game work out that ring of bullets?"
 - "Our company's 10-year-old internal tool lost its source code years ago. What is it actually doing?"
 
-Take apart your own software and open-source code as much as you like. For anyone else's, check the terms first, since many forbid reverse engineering. Don't bring it cracking or license-bypass jobs; the model will most likely refuse anyway. Run the install command in your terminal, pick your agent when it asks, and restart it. Then send the prompt to Opus 5.5.
+Take apart your own software and open-source code as much as you like. For anyone else's, check the terms first, since many forbid reverse engineering. Don't bring it cracking or license-bypass jobs; the model will most likely refuse anyway. Run the install command in your terminal, pick your agent when it asks, and restart it. Then send the prompt to Opus.
 
 ## Source
 

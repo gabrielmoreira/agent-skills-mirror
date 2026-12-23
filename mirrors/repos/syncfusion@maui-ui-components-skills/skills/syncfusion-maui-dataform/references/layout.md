@@ -6,6 +6,7 @@
 - [Grid Layout](#grid-layout)
 - [Label Configuration](#label-configuration)
 - [Editor Width and Height](#editor-width-and-height)
+- [Auto Height](#auto-height)
 - [Row and Column Spanning](#row-and-column-spanning)
 - [Field Ordering](#field-ordering)
 - [Editor Visibility](#editor-visibility)
@@ -335,6 +336,19 @@ dataForm.GenerateDataFormItem += (sender, e) =>
 - Multi-line text: 100-150 pixels
 - Compact forms: 36-40 pixels
 - Accessibility (large touch targets): 60+ pixels
+
+## Auto Height
+
+Set `EnableAutoHeight` (`bool`, default `false`) on `SfDataForm` to let the DataForm measure its editors and adjust its own height so every field is fully visible. This helps when editors contain dynamic content, multi-line text, validation messages, or custom editor templates whose size changes at runtime. When `false`, the DataForm uses its configured height and may need scrolling.
+
+```xaml
+<dataForm:SfDataForm x:Name="dataForm" EnableAutoHeight="True" />
+```
+
+```csharp
+SfDataForm dataForm = new SfDataForm { EnableAutoHeight = true };
+this.Content = dataForm;
+```
 
 ## Row and Column Spanning
 

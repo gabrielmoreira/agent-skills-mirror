@@ -231,10 +231,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -361,9 +358,9 @@ Markdown-файлы, определяющие поведение slash-кома�
 
 Каталог `hooks/` вендора содержит **только файлы, которые что-либо выполняет или читает из этого каталога во время runtime**. Сама цепочка обработчиков (обнаружение ключевых слов, постоянный режим, внедрение навыков и т. д.) работает внутри процесса бинарного файла `oma` через `oma hook run`; файлы обработчиков `.ts` собираются в CLI во время сборки и НЕ материализуются в каталогах вендоров.
 
-**`oma-hook.sh`**: создаваемый wrapper-скрипт, записываемый `oma link`/`oma install`/`oma update`. Через этот файл проходит каждое событие хука вендора. Порядок разрешения во время runtime: `$OMA_BIN` (явное переопределение) → `command -v oma` (PATH) → известные каталоги установки, например `$HOME/.bun/bin` и `$HOME/.local/share/mise/shims` (агенты, запущенные из GUI, получают минимальный PATH) → `exit 0` (fail-open, агент никогда не блокируется). В скрипт не записываются сведения, специфичные для машины, поэтому файл побитово одинаков для каждого разработчика и безопасен для коммита. Он передаёт `"$@"` без изменений, поэтому аргументы `--vendor`, `--event` и `--matcher` доходят до `oma hook run` неизменными. Включает пролог self-dedup, подавляющий двойное срабатывание, когда одно событие зарегистрировано и проектной, и глобальной установкой.
+**`oma-hook.sh`**: создаваемый wrapper-скрипт, записываемый `oma link`/`oma install`/`oma update`. Через этот файл проходит каждое событие хука вендора. Порядок разрешения во время runtime: `$OMA_BIN` (явное переопределение) → `command -v oma` (PATH) → известные каталоги установки, например `$HOME/.bun/bin` и `$HOME/.local/share/mise/shims` (агенты, запущенные из GUI, получают минимальный PATH) → `exit 0` (fail-open, агент никогда не блокируется). В скрипт не записываются сведения, специфичные для машины, поэтому файл побитово одинаков для каждого разработчика и безопасен для коммита. Он передаёт `"$@"` без изменений, поэтому аргументы `--vendor`, `--event` и `--matcher` доходят до `oma hook run` неизменными.
 
-**`hud.ts`**: рисует индикатор `[OMA]` в статусной строке с названием модели, использованием контекста (цвета: зелёный/жёлтый/красный) и состоянием активного рабочего процесса. Регистрируется непосредственно под `statusLine` (не проходит через `oma hook run`), чтобы сохранить задержку отрисовки быстрого пути. Материализуется только для вендоров, чья версия регистрирует `statusLine` или событие только для HUD (например, claude, antigravity и qwen). Определяет диалект вендора по собственному установленному пути, поэтому копия для вендора необходима для работы.
+**`hud.ts`**: рисует индикатор `[OMA]` в статусной строке с названием модели, использованием контекста (цвета: зелёный/жёлтый/красный) и состоянием активного рабочего процесса. Регистрируется непосредственно под `statusLine` (не проходит через `oma hook run`), чтобы сохранить задержку отрисовки быстрого пути.
 
 **`filter-test-output.sh`**: shell-фильтр, удаляющий шумный вывод test runner. Встроенный обработчик test-filter переписывает обнаруженные команды тестов Bash так, чтобы они проходили через `<hookDir>/oma/filter-test-output.sh`; поэтому этот файл материализуется для каждого вендора, чья версия регистрирует `test-filter.ts` (кроме cursor).
 
@@ -373,7 +370,7 @@ Markdown-файлы, определяющие поведение slash-кома�
 
 **`keyword-detector.ts`**: чистый обработчик (`run(input, ctx): HandlerResult | null`) для обнаружения ключевых слов. Логика:
 1. Очищает ввод (удаляет блоки кода, строки в кавычках и вставленные блоки системного эха)
-2. Сопоставляет очищенный ввод с триггерами `keywords` (литералы) и `patterns` (regex)
+2. Сопоставляет очищенный ввод с триггерами `keywords`
 3. Проверяет информационные паттерны в окне из 60 символов вокруг каждого совпадения
 4. Применяет защиту от повторного усиления (подавляет срабатывание, если тот же рабочий процесс запустился 2 и более раз за 60 секунд)
 5. Возвращает результат `context`, внедряющий `[OMA WORKFLOW: ...]` или `[OMA PERSISTENT MODE: ...]`
@@ -382,60 +379,18 @@ Markdown-файлы, определяющие поведение slash-кома�
 
 **`scm-guard.ts`**: чистый обработчик (`run()`) события `PreToolUse` (инструменты Bash/shell), который запрещает `git add` для файлов, похожих на содержащие секреты. Применяет `forbidden_patterns` за вычетом `allowed_exceptions` из `.agents/skills/oma-scm/config/commit-config.yaml` (при отсутствии конфигурации используются встроенные значения по умолчанию). В цепочке для claude, codex, cursor, grok, kimi, kiro и qwen запускается перед `test-filter`, а в bridge opencode (`tool.execute.before` выбрасывает исключение для блокировки) и bridge pi (`tool_call` возвращает `{ block: true, reason }`); команда с префиксом `OMA_SCM_ALLOW_SECRETS=1` обходит защиту после явного одобрения пользователя. Широкая индексация (`git add -A` / `git add .`) намеренно не блокируется: это правило зависит от согласия пользователя, которое хук не может наблюдать.
 
-**`code-intelligence-guard.ts`**: чистый обработчик (`run()`) события `PreToolUse`, механически обеспечивающий правило «Code Search». Пока `providers.code_intelligence` разрешается в `serena` (или `gortex`), а `providers.code_intelligence_guard` не равен `off`, он запрещает нативные инструменты поиска (`Grep`, `Glob` в Claude Code) и shell-команды, начинающиеся с утилиты рекурсивного поиска по коду (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); причина отказа называет инструмент провайдера, который следует использовать вместо них (для Serena это `serena_repl`). Нерекурсивный `grep` (фильтры в конвейерах, отдельные файлы), `find` без предиката по имени и операции чтения никогда не затрагиваются. Регистрируется сразу после `scm-guard` для claude, codex, cursor, grok, kimi, kiro и qwen; установщик объединяет matchers цепочки, поэтому запись `PreToolUse` для Claude становится `Bash|Grep|Glob`. Shell-команда, содержащая `OMA_CI_ALLOW_NATIVE=1`, по-прежнему обходит защиту, но лишь как служебный обходной путь для оператора при поиске по ресурсам вне проекта или игнорируемым путям, которые защита не распознала. Причина отказа не называет этот префикс, и он не является запасным вариантом для исходного кода проекта.
+**`code-intelligence-guard.ts`**: чистый обработчик (`run()`) события `PreToolUse`, механически обеспечивающий правило «Code Search». Пока `providers.code_intelligence` разрешается в `serena` (или `gortex`), а `providers.code_intelligence_guard` не равен `off`, он запрещает нативные инструменты поиска (`Grep`, `Glob` в Claude Code) и shell-команды, начинающиеся с утилиты рекурсивного поиска по коду (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); причина отказа называет инструмент провайдера, который следует использовать вместо них (для Serena это `serena_repl`). Нерекурсивный `grep` (фильтры в конвейерах, отдельные файлы), `find` без предиката по имени и операции чтения никогда не затрагиваются. Регистрируется сразу после `scm-guard` для claude, codex, cursor, grok, kimi, kiro и qwen; установщик объединяет matchers цепочки, поэтому запись `PreToolUse` для Claude становится `Bash|Grep|Glob`.
 
 **`triggers.json`**: сопоставление ключевых слов с рабочими процессами, статически встроенное в бинарный файл `oma` во время сборки (источник: `.agents/hooks/core/triggers.json`). Определяет:
-- `workflows`: соответствие имени процесса объекту `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` — буквальные фразы, а `patterns` — необработанные строки regex (компилируемые с флагами `iu`). `explicit` (только для постоянных рабочих процессов) перечисляет ключевые слова, считающиеся явным вызовом: только они включают постоянный режим; любое другое совпадение внедряется как подсказка.
+- `workflows`: соответствие имени процесса объекту `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` — имена, которые запускают рабочий процесс.
 - `informationalPatterns`: фразы, указывающие на вопрос (исключаются из автоматического обнаружения)
-- `excludedWorkflows`: рабочие процессы, требующие явного вызова `/command`
 
-Разделы языков в `keywords`, `patterns` и `informationalPatterns` следуют такому соглашению:
+Разделы языков в `keywords` и `informationalPatterns` следуют такому соглашению:
 - `*`: универсальный/английский.
 - `en`: функционально эквивалентен `*`.
 - `ko`/`ja`/`zh`/и т. д.: языкоспецифичные формулировки.
 
 Все разделы загружаются всегда; настройка `language` в `.agents/oma-config.yaml` управляет только языком ответов. Границы слов зависят от самого ключевого слова: ASCII-ключевые слова совпадают только как целые слова, а ключевые слова с не-ASCII текстом совпадают как подстроки.
-
-#### Материализация для вендоров: до → после {#per-vendor-materialization-before--after}
-
-Старые установки копировали **весь** набор `.agents/hooks/core/` (около 20 файлов) в каталог хуков каждого вендора, хотя встроенная диспетчеризация делала большинство из них неиспользуемыми файлами:
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-Теперь установщик выводит белый список из JSON-версии вендора (`requiredVariantScripts` в `cli/platform/hooks-composer.ts`) и материализует только то, что этот вендор выполняет или читает. `oma-hook.sh` остаётся в корне каталога хуков, а остальные скрипты попадают в его подкаталог `oma/`:
-
-<!-- oma-docs:ignore-start -->
-
-| Вендор | Материализуемые файлы | Причина |
-|---|---|---|
-| claude, qwen | `oma-hook.sh`, `oma/hud.ts`, `oma/filter-test-output.sh` | statusLine + test-filter |
-| codex, grok, kiro | `oma-hook.sh`, `oma/filter-test-output.sh` | test-filter, без statusLine |
-| cursor | `oma-hook.sh` | без statusLine и test-filter |
-| commandcode | `oma-hook.sh` | только Stop — у Command Code нет события prompt, а PreToolUse не может переписать ввод ([справочник хуков](https://commandcode.ai/docs/hooks/reference)) |
-| antigravity | нет (в проекте) — `hud.ts` + основные хуки копируются в `~/.gemini/antigravity-cli/hooks/` | agy читает настройки только из HOME, а workspace-хуки из `.agents/hooks.json` запускают обработчики прямо из `.agents/hooks/core/`; проектный `.gemini/antigravity-cli/` никогда не загружается (флаг версии `homeOnly`) |
-| pi | полный набор `.agents/hooks/core/` в `.pi/extensions/oma/` | bridge pi запускает обработчики как подпроцессы, а не через хуки настроек |
-
-<!-- oma-docs:ignore-end -->
-
-Перед копированием каталог назначения очищается, поэтому повторный запуск `oma install`/`oma update`/`oma link` в старой установке автоматически удаляет устаревшие файлы полного копирования.
 
 #### Отладка цепочки обработчиков изолированно {#debugging-a-handler-chain-in-isolation}
 

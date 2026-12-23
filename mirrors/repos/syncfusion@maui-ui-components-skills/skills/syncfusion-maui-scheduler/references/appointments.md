@@ -521,6 +521,33 @@ public class AppointmentTemplateSelector : DataTemplateSelector
 }
 ```
 
+## Event Buffer
+
+```xaml
+<scheduler:SfScheduler View="Week" EnableBuffer="True">
+    <scheduler:SfScheduler.BufferTemplate>
+        <DataTemplate>
+            <!-- Binding context is SchedulerBufferInfo -->
+        </DataTemplate>
+    </scheduler:SfScheduler.BufferTemplate>
+</scheduler:SfScheduler>
+```
+
+- `EnableBuffer` (`bool`, default `false`).
+- `BufferTemplate` (`DataTemplate`, default `null`). The binding context is `SchedulerBufferInfo`.
+- Buffers do not change `StartTime` or `EndTime`.
+- Per-appointment buffer minutes: `SchedulerAppointment.BufferBefore` and `BufferAfter` (`int`, minutes).
+
+## Appointment Event Styles
+
+```xaml
+<scheduler:SfScheduler AppointmentStyle="Tonal" />
+```
+
+- `AppointmentStyle` (`SchedulerAppointmentStyle`, default `Default`). Values: `Default`, `Filled`, `Tonal`, `Bordered`, `Outlined`, `Traced`, `Indented`, `Dashed`, `Rounded`.
+- Applies to timed appointments in Day, Week, WorkWeek, Month and the timeline views. All-day appointments always render as `Default`, as do Agenda and Month-agenda.
+- A non-default style overrides `AppointmentBorderStyle` and `SchedulerAppointment.Stroke`.
+
 ## Appointment Selection
 
 Customize the selection background:

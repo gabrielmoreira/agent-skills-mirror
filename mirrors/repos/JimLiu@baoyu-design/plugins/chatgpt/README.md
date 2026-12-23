@@ -36,10 +36,11 @@ above, `chatgpt/skills/open-artifacts/scripts/open-artifacts.mjs`, from the new 
 
 ## What it adds to the daemon's tools
 
-- **`ShowArtifact {url}`** shows the artifact as a card in the conversation, with **Open** (the page) and **Send
-  comments to ChatGPT**, which posts a message asking ChatGPT to read and handle the comments. ChatGPT cannot be woken
-  from outside a conversation, so this button is how "Send to agent" reaches it; comments also arrive in the result of
-  ChatGPT's next Open Artifacts call.
+- **`ShowArtifact {url}`** shows the artifact as a card in the conversation: pictures of its pages, taken by the Chrome,
+  Chromium or Edge on the computer running the connector (`ArtifactPreview`, which only the card calls), a chart of a
+  dashboard's saved tables, **Open in browser** (the page) and **Send comments**, which posts a message asking ChatGPT to
+  read and handle the comments. ChatGPT cannot be woken from outside a conversation, so this button is how "Send to agent"
+  reaches it; comments also arrive in the result of ChatGPT's next Open Artifacts call.
 - A note in the instructions: ChatGPT has no file tools on your computer, so it writes and reads the artifact's files
   through `Artifact` (`publish` with `files`, `read` with `path`).
 

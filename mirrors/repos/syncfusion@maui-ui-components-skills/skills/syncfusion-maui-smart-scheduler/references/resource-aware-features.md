@@ -20,12 +20,12 @@ The SfSmartScheduler goes beyond simple appointment creation by understanding re
 
 **Key resource-aware capabilities:**
 - Book resources while respecting their availability
-- Detect overlapping appointments (conflicts)
-- Suggest alternative resources when primary choice is unavailable
-- Recommend adjacent time slots when conflicts exist
-- Find free time across multiple resources
+- Detect booked slots and overlapping appointments (see [Conflict Detection](#conflict-detection))
+- Ask you to choose a resource when the name is missing or does not match
+- Ask for another time when an edit overlaps another appointment
+- Find free time (12:00 AM to 11:59 PM, up to 5 ranges)
 - Summarize appointments for quick overview
-- Respect current view context and resource filters
+- Interpret dates relative to the current date
 
 ---
 
@@ -47,7 +47,7 @@ Creates appointment regardless of whether room is available
 ```
 - Checks if Conference Room A is available at 2pm
 - If available: Books it
-- If not: Suggests alternatives or different times
+- If the exact slot is already booked: Asks for another time
 
 ### Configuring Resources
 
@@ -84,13 +84,13 @@ var resources = new ObservableCollection<SchedulerResource>
     }
 };
 
-// Add resources to scheduler (via scheduler property, not smartScheduler directly)
-// Access underlying scheduler if needed
+// SfSmartScheduler derives from SfScheduler, so set resources on it directly
+smartScheduler.ResourceView.Resources = resources;
 ```
 
 ### Booking with Natural Language
 
-Once resources are configured, users can reference them naturally:
+Once resources are configured, users can reference them naturally. Add, Remove, and Replace need a resource name that matches a configured `SchedulerResource` name (case-insensitive). If the name is missing or does not match, the assistant asks the user to choose a resource. It does not assign one automatically.
 
 ```
 "Book conference room A for team sync tomorrow at 10am"
@@ -107,7 +107,7 @@ Once resources are configured, users can reference them naturally:
 The AI:
 1. Identifies resource name ("conference room A", "Zoom")
 2. Checks availability at requested time
-3. Books if available, suggests alternatives if not
+3. Books if the slot is free, or asks for another time if the exact slot is already booked
 
 ---
 
@@ -148,7 +148,9 @@ When a user requests a resource, the SfSmartScheduler:
 **AI process:**
 1. Checks Conference Room A tomorrow at 2pm
 2. Finds existing appointment occupying that slot
-3. Detects conflict
+3. Detects that the exact slot (same start, end, and resource) is already booked
+
+The response below is example LLM text. The alternative suggestions are not guaranteed.
 
 **Response:**
 ```
@@ -159,20 +161,18 @@ Suggestions:
 Would you like to book one of these instead?"
 ```
 
-### Working Hours Validation
+### Working Hours
 
-The scheduler can validate requests against configured working hours:
+There is no working-hours validation. The assistant does not reject times outside working hours. It only asks for a future time when the requested time is in the past.
 
 **User request:**
 ```
 "Schedule meeting at 9pm tonight"
 ```
 
-**AI response (if outside working hours):**
+**AI response (example):**
 ```
-"9pm is outside standard working hours (9am-6pm).
-Would you like to schedule during business hours?
-Next available: Tomorrow at 9am"
+"Meeting booked for 9pm tonight."
 ```
 
 ---
@@ -181,19 +181,23 @@ Next available: Tomorrow at 9am"
 
 ### What is Conflict Detection?
 
-Conflict detection identifies overlapping appointments—when multiple appointments are scheduled for the same resource or person at the same time.
+Conflict detection depends on the action. No setting enables or disables it.
+
+- **Add:** Only an existing appointment with exactly the same start and end on the same resource counts as "slot already booked". Partial overlaps are booked.
+- **Replace (single edit):** Overlapping appointments on the same resource are detected. The assistant asks for another time.
+- **Moving several appointments:** Conflicting items are skipped.
 
 ### Automatic Conflict Detection
 
-When creating appointments, the AI automatically checks for conflicts:
+When creating appointments, the AI checks for an exactly matching booked slot. The suggestions in the responses below are LLM-generated and not guaranteed.
 
 **Scenario: User has existing appointment**
 
-Existing: "Team Meeting" on Friday at 3pm
+Existing: "Team Meeting" on Friday from 3pm to 4pm (no resources configured)
 
 **User request:**
 ```
-"Schedule client call Friday at 3pm"
+"Schedule client call Friday at 3pm" (end defaults to 4pm, so the slot matches exactly)
 ```
 
 **AI detection:**
@@ -214,21 +218,21 @@ Existing: "Marketing Review" in Conference Room A Friday 2-3pm
 
 **User request:**
 ```
-"Book conference room A for Friday at 2:30pm"
+"Book conference room A for Friday from 2pm to 3pm"
 ```
 
 **AI detection:**
 ```
 "⚠️ Conference Room A is booked from 2-3pm for 'Marketing Review'.
 Suggestions:
-- Conference Room B is available at 2:30pm
+- Conference Room B is available at 2pm
 - Conference Room A is available at 3pm, 4pm
 Would you like to choose an alternative?"
 ```
 
 ### Manual Conflict Detection
 
-Users can explicitly request conflict checking:
+Users can explicitly request conflict checking. The reply is LLM-generated text:
 
 ```
 "Check for conflicts tomorrow"
@@ -262,7 +266,7 @@ Would you like me to suggest resolutions?"
 
 ### When Suggestions are Provided
 
-The AI suggests alternatives when:
+The control has no scripted alternative suggestions. Alternative rooms, adjacent slots, and capacity hints are LLM-generated text and are not guaranteed. The LLM may suggest alternatives when:
 - Requested resource is unavailable
 - Requested time slot has conflicts
 - User explicitly asks for options
@@ -321,7 +325,7 @@ Which works best for your team?"
 
 ### Adjacent Time Slots
 
-When exact time isn't available, AI suggests nearby slots:
+The LLM may suggest nearby slots. This is not guaranteed:
 
 **Request:**
 ```
@@ -343,7 +347,7 @@ Would any of these work?"
 
 ### Finding Free Time
 
-Users can ask the AI to find available time slots without specifying exact times.
+Users can ask the AI to find available time slots without specifying exact times. The control computes free time from 12:00 AM to 11:59 PM, not working hours. It lists up to 5 ranges. If there are none, it says "No free time in that range."
 
 **Basic free time query:**
 ```
@@ -353,13 +357,16 @@ Users can ask the AI to find available time slots without specifying exact times
 **AI response:**
 ```
 "Available time slots tomorrow:
-- 9:00am - 10:30am (1.5 hours)
-- 11:00am - 12:00pm (1 hour)
-- 2:00pm - 4:00pm (2 hours)
-- 4:30pm - 5:00pm (30 minutes)"
+- 12:00am - 9:00am
+- 10:30am - 11:00am
+- 12:00pm - 2:00pm
+- 4:00pm - 4:30pm
+- 5:00pm - 11:59pm"
 ```
 
 ### With Duration Requirement
+
+Duration filtering, per-resource availability, and multi-resource answers in the examples below are LLM-generated and not guaranteed.
 
 ```
 "Find free time for 1-hour meeting this week"
@@ -476,7 +483,7 @@ Recommendation: Schedule meetings on Wednesday"
 ```
 
 ```
-"Show all recurring meetings"
+"Show all meetings this week"
 ```
 
 ```
@@ -489,49 +496,49 @@ Recommendation: Schedule meetings on Wednesday"
 
 ### How View Context Works
 
-The SfSmartScheduler uses the currently displayed view to provide context for natural language commands.
+The SfSmartScheduler does not use the current view or `DisplayDate` to interpret dates. It interprets dates relative to the current date.
 
-**Day View (March 25, 2026):**
+**Time only (today is March 25, 2026):**
 
-User sees March 25th in day view.
+The displayed view does not matter.
 
 ```
 "Schedule meeting at 2pm"
 ```
 
-Interprets as: March 25, 2026 at 2pm (the displayed day)
+Interprets as: March 25, 2026 at 2pm (today)
 
-**Week View (Week of March 23-29):**
+**Weekday only:**
 
-User sees week view.
+The displayed week does not matter.
 
 ```
 "Add appointment on Wednesday"
 ```
 
-Interprets as: Wednesday, March 27, 2026 (Wednesday of displayed week)
+Interprets as: the coming Wednesday, relative to today
 
-**Month View (March 2026):**
+**Day of month only:**
 
-User sees March 2026 month view.
+The displayed month does not matter.
 
 ```
 "Create event on the 15th"
 ```
 
-Interprets as: March 15, 2026 (the 15th of displayed month)
+Interprets as: the 15th, relative to the current date
 
 ### Resource View Context
 
-If a resource is filtered/selected:
+When resources are configured and the request names no resource:
 
-**User filters to "Conference Room A"**
+**Resources: Conference Room A, Conference Room B**
 
 ```
 "Schedule meeting tomorrow at 10am"
 ```
 
-Automatically assigns Conference Room A to the appointment.
+The assistant asks you to choose a resource. It does not assign one automatically from the current filter.
 
 ---
 
@@ -612,13 +619,13 @@ new SchedulerResource
 }
 ```
 
-This allows AI to suggest appropriate rooms based on meeting size:
+The control does not read capacity. Capacity-based room suggestions are not supported. Any such suggestion is LLM-generated text and is not guaranteed:
 
 ```
 "Book room for 15-person meeting"
 ```
 
-AI can prioritize rooms with adequate capacity.
+Do not rely on the AI to match rooms to capacity.
 
 ### Test Conflict Scenarios
 
@@ -628,26 +635,18 @@ Before deploying, test common conflict situations:
 - Back-to-back meetings with no buffer
 - Resource unavailability during booking attempt
 
-### Customize AI Prompts for Domain
+### Pre-fill the Input Text
 
-Tailor AI behavior to your specific resource management needs:
+`Prompt` only pre-fills the assist view input box (default `""`). It is not a system prompt. The system prompt is fixed in the control.
 
 **Healthcare:**
 ```csharp
-smartScheduler.AssistViewSettings.Prompt = @"
-Prioritize doctor availability.
-Respect room equipment requirements (X-ray, ultrasound).
-Suggest earliest available slots for urgent cases.
-";
+smartScheduler.AssistViewSettings.Prompt = "Book Conference Room A tomorrow at 10 AM";
 ```
 
 **Corporate:**
 ```csharp
-smartScheduler.AssistViewSettings.Prompt = @"
-Consider room capacity for meeting size.
-Prefer video conferencing for remote participants.
-Suggest conference rooms with necessary AV equipment.
-";
+smartScheduler.AssistViewSettings.Prompt = "Book Conference Room A tomorrow at 10 AM";
 ```
 
 ### Provide Suggested Prompts
@@ -655,17 +654,19 @@ Suggest conference rooms with necessary AV equipment.
 Help users discover resource-aware features:
 
 ```csharp
-smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
 {
     "Find free conference rooms tomorrow",
     "Check for conflicts this week",
-    "Book room for 10-person meeting",
+    "Book Conference Room A tomorrow at 2pm",
     "When is projector available?",
     "Summarize today's appointments"
 };
 ```
 
 ### Handle Edge Cases
+
+The replies below are example LLM text and are not guaranteed. On Add, only an exact slot match (same start, end, and resource) is rejected. Partial overlaps are booked.
 
 **No resources available:**
 ```
@@ -710,8 +711,8 @@ Helps identify:
 
 **Solutions:**
 - Use exact resource name as configured
-- Check spelling and capitalization
-- Add common aliases in AI prompt configuration
+- Check spelling (matching is case-insensitive)
+- Name resources the way users will type them
 - Use "in" or "at" keywords: "in conference room A"
 
 ### Conflicts Not Detected
@@ -721,7 +722,7 @@ Helps identify:
 **Solutions:**
 - Verify appointments have resources assigned
 - Check that appointments are in the scheduler's data source
-- Ensure conflict detection is not disabled in configuration
+- Remember that on Add only an exact match (same start, end, and resource) is rejected; partial overlaps are booked. No setting turns this on or off
 - Test with simple scenarios first
 
 ### Wrong Availability Reported
@@ -731,7 +732,7 @@ Helps identify:
 **Solutions:**
 - Verify data source is current (not cached)
 - Check time zone settings match user's location
-- Ensure recurring appointments are properly calculated
+- Remember that free time is computed from 12:00 AM to 11:59 PM
 - Refresh scheduler view before querying availability
 
 ### Suggestions Not Helpful
@@ -739,10 +740,10 @@ Helps identify:
 **Issue:** AI suggests inappropriate alternatives
 
 **Solutions:**
-- Customize AI prompt to understand resource priorities
+- Treat alternative suggestions as LLM text; they are not guaranteed
 - Provide more context in the request: "Find large conference room"
-- Configure resource metadata (capacity, features, location)
-- Train AI with domain-specific terminology
+- Use clear resource names; the control does not read capacity, features, or location
+- Use resource names that are easy to type
 
 ---
 

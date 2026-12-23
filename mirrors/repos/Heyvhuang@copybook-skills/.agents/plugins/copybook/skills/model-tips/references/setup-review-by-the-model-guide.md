@@ -39,7 +39,7 @@ Show me the recommendations first. Don't change anything yet.
 
 Anthropic just published its full guide to choosing between Fable 5.2, Opus 5.5, Sonnet and Haiku. You can ask Fable 5.2 to use it to review your Claude Code setup.
 
-Claude Code's built-in Explore subagent used to always run on Haiku. Now it runs on your main model. If that's Opus 5.5, or you just switched to Fable 5.2, Explore is burning big-model quota for nothing every time it reads files or searches code. So define your own subagent named Explore and set model: haiku.
+Claude Code's built-in Explore subagent used to always run on Haiku. Now it runs on your main model. If that's Opus, or you just switched to Fable 5.2, Explore is burning big-model quota for nothing every time it reads files or searches code. So define your own subagent named Explore and set model: haiku.
 
 Send this prompt to Fable 5.2.
 

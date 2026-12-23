@@ -11,7 +11,7 @@ A vibe-coded site about to go live: design, mobile, states and launch details fi
 ## Steps
 
 1. Copy the prompt; when you need it, copy the line below too and add it at the end.
-2. Send it to Opus 5.5 in Claude Code, in your site's project.
+2. Send it to Opus in Claude Code, in your site's project.
 3. You get: 5 subagents check the 20 things, then the main session fixes everything in one pass.
 
 Follow the steps above within the task the user requested.
@@ -71,7 +71,7 @@ Send one subagent per group to check it without editing anything. Then fix every
 
 ## Background
 
-Before you ship a vibe-coded site, have Opus 5.5 send out 5 subagents to check these 20 things, then fix them all in one pass.
+Before you ship a vibe-coded site, have Opus send out 5 subagents to check these 20 things, then fix them all in one pass.
 
 For effort, follow Anthropic's cost guide: medium is for well-scoped daily work. The default medium is enough for these 20 fixes; raise it for the harder ones. Thariq tested it: turning effort up mostly buys more verification and edge-case testing.
 

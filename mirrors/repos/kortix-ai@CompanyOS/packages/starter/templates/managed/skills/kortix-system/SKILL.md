@@ -60,7 +60,8 @@ Explicit download formats and other file outputs use `kortix-drives`; do not sub
 1. `kortix config pull <dir>`: a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
 2. `kortix config push <dir> -m "<imperative summary>"`, then do what it prints. `Saved version vc_…`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
    Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Config/agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Tell the user the reason in one line, and who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
-   Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it. `kortix config restore <version>` only when the user asks.
+   Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it.
+3. Undo, only when the user asks or a version you saved broke something: find it with `kortix config log`, then `kortix config revert <version> -m "<why>"`. It undoes that one version as a new version; later versions stay. Exit 1 names files changed since: edit them with pull and push instead. `kortix config restore <version> [<path>...]` puts paths back to an older version and also drops every later change there. Exit 3: held, as in step 2.
 </config>
 <change-requests>
 ## Land work through a change request

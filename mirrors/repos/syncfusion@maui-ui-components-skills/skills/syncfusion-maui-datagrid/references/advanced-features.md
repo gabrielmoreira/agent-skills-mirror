@@ -1,5 +1,7 @@
 # Advanced Features
 
+> Full details now live in: [master-details.md](master-details.md), [context-menu.md](context-menu.md), [merged-cells.md](merged-cells.md), [serialization.md](serialization.md), [empty-view.md](empty-view.md), [conditional-styling.md](conditional-styling.md).
+
 ## Table of Contents
 - [Master-Details View](#master-details-view)
   - [Key Features](#key-features)

@@ -174,6 +174,42 @@ SfComboBox comboBox = new SfComboBox
 - Cursor position support is available for editable mode only
 - Two-way binding is not supported in the Android platform
 
+## Keyboard Type
+
+The `Keyboard` property customizes the keyboard type shown when the ComboBox is in editable mode. This is a bindable property (defined on `DropDownListBase`) used to display an appropriate virtual keyboard for the expected input, such as numeric, email, or telephone. The default value is `Keyboard.Default`.
+
+**Common Keyboard Values:**
+- `Keyboard.Default` — the standard keyboard (default)
+- `Keyboard.Text` — standard text entry keyboard
+- `Keyboard.Numeric` — numeric keyboard for number entry
+- `Keyboard.Email` — email keyboard with `@` and `.` keys
+- `Keyboard.Telephone` — telephone keypad
+- `Keyboard.Url` — URL entry keyboard with `/` and `.` keys
+- `Keyboard.Chat`, `Keyboard.Password`, `Keyboard.NumericPassword`, `Keyboard.Plain` — other specialized keyboards
+
+**XAML:**
+```xaml
+<editors:SfComboBox IsEditable="True"
+                    Placeholder="Enter an employee ID"
+                    Keyboard="Text"
+                    DisplayMemberPath="Name"
+                    TextMemberPath="ID"
+                    ItemsSource="{Binding Employees}" />
+```
+
+**C#:**
+```csharp
+var comboBox = new SfComboBox
+{
+    IsEditable = true,
+    Placeholder = "Enter an employee ID",
+    Keyboard = Keyboard.Text,
+    DisplayMemberPath = "Name",
+    TextMemberPath = "ID",
+    ItemsSource = viewModel.Employees
+};
+```
+
 ## Keyboard Return Type
 
 The `ReturnType` property specifies the return button (e.g., Next, Done, Go) of the keyboard. It helps manage the flow between multiple input fields by defining what happens when the action button is pressed.

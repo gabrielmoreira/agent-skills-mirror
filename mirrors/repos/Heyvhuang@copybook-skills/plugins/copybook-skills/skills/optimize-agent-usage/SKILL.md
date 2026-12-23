@@ -66,9 +66,9 @@ Say plainly when something from step 1 defeats the change, and don't work around
 
 - Managed settings, a launch flag or `ANTHROPIC_MODEL` set the model: the file edit won't take effect. Tell the user where it comes from.
 - `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` puts every subagent on one model, the named reviewer included. Without `_FORCE`, an agent's own `model` line wins.
-- `advisorModel` is already set (our tip suggested it): say that each advisor call sends the whole conversation to the advisor again with no cache, so it adds usage. Remove it only with a yes.
+- `advisorModel` is already set (our tip suggested it): say that while the advisor is on, each call sends the whole conversation to it again with no cache, so it adds usage. Say too that Claude Code turns the advisor off on 5 January 2027 for Claude subscriptions, and that from then it stays off unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` is `1`. Remove the setting only with a yes.
 
-Don't add the advisor to save usage. In Copybook's two runs (coding tasks of 3 to 7 turns, December 2026), Sonnet with an Opus advisor cost 1.4 and 1.7 times as much as Opus alone at list price. Offer it only as a quality option, and say it costs more.
+Don't add the advisor, to save usage or for quality. In Copybook's two runs (coding tasks of 3 to 7 turns, December 2026), Sonnet with an Opus advisor cost 1.4 and 1.7 times as much as Opus alone at list price. It is also deprecated: its docs list the dates it turns off and recommend one strong model with `/model` instead. Someone who already uses it and wants to keep it can, with the variable above.
 
 Don't use these as the saving either:
 

@@ -232,10 +232,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -361,9 +358,9 @@ Claude Code のフックと権限を登録します。各イベントフック�
 
 ベンダーの `hooks/` ディレクトリには、ランタイムで実行または読み取りされるファイルだけが入ります。キーワード検出、永続モード、スキル注入などのハンドラーチェーンは、`oma` バイナリ内で `oma hook run` を介してインプロセスで実行されます。ハンドラーの `.ts` ファイルは CLI にバンドルされ、ベンダーのディレクトリには配置されません。
 
-**`oma-hook.sh`** は `oma link`、`oma install`、`oma update` が生成するラッパースクリプトです。すべてのベンダーフックイベントはこのファイルを通ります。ランタイムでの解決順は `$OMA_BIN`（明示的な上書き）、`command -v oma`（PATH）、`$HOME/.bun/bin` や `$HOME/.local/share/mise/shims` などの既知のインストール先（GUI から起動したエージェントは PATH が限定されるため）、`exit 0`（失敗してもエージェントを止めない）です。マシン固有の内容は書き込まれないため、ファイルは開発者ごとに同じで安全にコミットできます。`"$@"` をそのまま渡すので、`--vendor`、`--event`、`--matcher` は `oma hook run` に届きます。プロジェクトとグローバルのインストールが同じイベントを登録した場合に二重実行を抑える自己重複排除の前置きも含みます。
+**`oma-hook.sh`** は `oma link`、`oma install`、`oma update` が生成するラッパースクリプトです。すべてのベンダーフックイベントはこのファイルを通ります。ランタイムでの解決順は `$OMA_BIN`（明示的な上書き）、`command -v oma`（PATH）、`$HOME/.bun/bin` や `$HOME/.local/share/mise/shims` などの既知のインストール先（GUI から起動したエージェントは PATH が限定されるため）、`exit 0`（失敗してもエージェントを止めない）です。マシン固有の内容は書き込まれないため、ファイルは開発者ごとに同じで安全にコミットできます。`"$@"` をそのまま渡すので、`--vendor`、`--event`、`--matcher` は `oma hook run` に届きます。
 
-**`hud.ts`** はステータスバーの `[OMA]` インジケーターを描画し、モデル名、コンテキスト使用率（緑／黄／赤）、アクティブなワークフロー状態を表示します。ホットパスの表示遅延を保つため、`oma hook run` ではなく `statusLine` に直接登録します。`statusLine` または HUD 専用イベントを登録する variant（例: claude、antigravity、qwen）だけに配置されます。自身のインストール先からベンダーの形式を推定するため、ベンダーごとのコピーにも意味があります。
+**`hud.ts`** はステータスバーの `[OMA]` インジケーターを描画し、モデル名、コンテキスト使用率（緑／黄／赤）、アクティブなワークフロー状態を表示します。ホットパスの表示遅延を保つため、`oma hook run` ではなく `statusLine` に直接登録します。
 
 **`filter-test-output.sh`** はテストランナーのノイズを削るシェルフィルターです。インプロセスの test-filter ハンドラーが、検出した Bash のテストコマンドを `<hookDir>/oma/filter-test-output.sh` にパイプするよう書き換えます。そのため、`test-filter.ts` を登録する variant（cursor 以外）に配置されます。
 
@@ -373,7 +370,7 @@ Claude Code のフックと権限を登録します。各イベントフック�
 
 **`keyword-detector.ts`** はキーワード検出用の純粋なハンドラー（`run(input, ctx): HandlerResult | null`）です。
 1. 入力をサニタイズします（コードブロック、引用文字列、貼り付けたシステムエコーブロックを除去）。
-2. クリアした入力をトリガーの `keywords`（リテラル）と `patterns`（正規表現）に照合します。
+2. クリアした入力をトリガーの `keywords` に照合します。
 3. 各マッチの周囲60文字のウィンドウで情報パターンを確認します。
 4. 強化ガードを適用します（同じワークフローが60秒以内に2回以上トリガーされた場合は抑制）。
 5. `[OMA WORKFLOW: ...]` または `[OMA PERSISTENT MODE: ...]` をコンテキストへ注入する `context` 結果を返します。
@@ -382,60 +379,18 @@ Claude Code のフックと権限を登録します。各イベントフック�
 
 **`scm-guard.ts`** は Bash／シェルツールの `PreToolUse` で動く純粋なハンドラーです。秘密らしいファイルの `git add` を拒否します。`.agents/skills/oma-scm/config/commit-config.yaml` の `forbidden_patterns` から `allowed_exceptions` を除いた規則を適用し、設定がない場合は埋め込みのデフォルトを使います。claude、codex、cursor、grok、kimi、kiro、qwen のチェーンでは `test-filter` より前に動き、opencode ブリッジ（`tool.execute.before` から例外を投げてブロック）と pi ブリッジ（`tool_call` が `{ block: true, reason }` を返す）でも動きます。`OMA_SCM_ALLOW_SECRETS=1` を前置したコマンドは、ユーザーが明示的に承認した後にガードを迂回できます。広いステージング（`git add -A` / `git add .`）は、フックがユーザーの同意を観測できないため意図的にブロックしません。
 
-**`code-intelligence-guard.ts`** は `PreToolUse` で動く純粋なハンドラー（`run()`）で、「Code Search」ルールを機械的に強制します。`providers.code_intelligence` が `serena`（または `gortex`）に解決され、かつ `providers.code_intelligence_guard` が `off` でない間は、ネイティブの検索ツール（Claude Code では `Grep`、`Glob`）と、先頭のバイナリが再帰的なコード検索（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`）であるシェルコマンドを拒否します。拒否の理由には、代わりに使うプロバイダーのツール（Serena の場合は `serena_repl`）が示されます。再帰的でない `grep`（パイプのフィルター、単一ファイル）、名前の条件がない `find`、読み取りには干渉しません。claude、codex、cursor、grok、kimi、kiro、qwen では `scm-guard` の直後に登録されます。インストーラーはチェーンのマッチャーの和集合を取るため、Claude の `PreToolUse` エントリは `Bash|Grep|Glob` になります。`OMA_CI_ALLOW_NATIVE=1` を含むシェルコマンドは引き続きガードを迂回しますが、それはあくまで、プロジェクト外のリソースや、ガードが認識しなかった無視対象のパスを検索するための運用者向けのエスケープハッチです。拒否の理由にこの前置きは示されず、プロジェクトのソースに対するフォールバックでもありません。
+**`code-intelligence-guard.ts`** は `PreToolUse` で動く純粋なハンドラー（`run()`）で、「Code Search」ルールを機械的に強制します。`providers.code_intelligence` が `serena`（または `gortex`）に解決され、かつ `providers.code_intelligence_guard` が `off` でない間は、ネイティブの検索ツール（Claude Code では `Grep`、`Glob`）と、先頭のバイナリが再帰的なコード検索（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`）であるシェルコマンドを拒否します。拒否の理由には、代わりに使うプロバイダーのツール（Serena の場合は `serena_repl`）が示されます。再帰的でない `grep`（パイプのフィルター、単一ファイル）、名前の条件がない `find`、読み取りには干渉しません。claude、codex、cursor、grok、kimi、kiro、qwen では `scm-guard` の直後に登録されます。インストーラーはチェーンのマッチャーの和集合を取るため、Claude の `PreToolUse` エントリは `Bash|Grep|Glob` になります。
 
 **`triggers.json`** は、ビルド時に `oma` バイナリへ静的にインライン化されるキーワードとワークフローの対応表です（ソースは `.agents/hooks/core/triggers.json`）。次を定義します。
-- `workflows`: ワークフロー名から `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }` へのマップ。`keywords` はリテラル句、`patterns` は正規表現文字列です（`iu` フラグでコンパイル）。`explicit`（永続ワークフローのみ）は、明示的な呼び出しとみなすキーワードの一覧です。永続モードを有効にするのはこれらだけで、それ以外の一致は提案として注入されます。
+- `workflows`: ワークフロー名から `{ persistent: boolean, keywords: { language: [...] } }` へのマップ。`keywords` は、ワークフローを開始する名前の一覧です。
 - `informationalPatterns`: 質問を示す句（自動検出から除外）
-- `excludedWorkflows`: 明示的な `/command` 呼び出しが必要なワークフロー
 
-`keywords`、`patterns`、`informationalPatterns` の言語セクションは次の規約です。
+`keywords` と `informationalPatterns` の言語セクションは次の規約です。
 - `*`: Universal/English。
 - `en`: 機能的には `*` と同じです。
 - `ko`、`ja`、`zh` など: 言語固有の言い回しです。
 
 すべてのセクションは常に読み込まれます。`.agents/oma-config.yaml` の `language` 設定が制御するのは応答言語だけです。単語境界はキーワード自体で決まります。ASCII のキーワードは単語全体に一致し、非 ASCII のテキストを含むキーワードは部分文字列として一致します。
-
-#### ベンダーごとの materialization: before → after
-
-以前のインストールでは、インプロセスのディスパッチにより大半が不要なコピーになっていたにもかかわらず、`.agents/hooks/core/` 全体（約20ファイル）を各ベンダーのフックディレクトリにコピーしていました。
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-現在は、インストーラーがベンダー variant の JSON（`cli/platform/hooks-composer.ts` の `requiredVariantScripts`）から許可リストを作り、そのベンダーが実行または読み取るファイルだけを配置します。`oma-hook.sh` はフックディレクトリの直下に置き、その他のスクリプトは `oma/` サブディレクトリに置きます。
-
-<!-- oma-docs:ignore-start -->
-
-| ベンダー | 配置されるファイル | 理由 |
-|---|---|---|
-| claude, qwen | `oma-hook.sh`、`oma/hud.ts`、`oma/filter-test-output.sh` | statusLine + test-filter |
-| codex, grok, kiro | `oma-hook.sh`、`oma/filter-test-output.sh` | test-filter、statusLine なし |
-| cursor | `oma-hook.sh` | statusLine なし、test-filter なし |
-| commandcode | `oma-hook.sh` | Stop のみ。Command Code にはプロンプトイベントがなく、PreToolUse で入力を書き換えられません（[hooks リファレンス](https://commandcode.ai/docs/hooks/reference)）。 |
-| antigravity | なし（プロジェクト）。`hud.ts` とコアフックは `~/.gemini/antigravity-cli/hooks/` にコピー | agy は HOME の設定と `.agents/hooks.json` のワークスペースフックだけを読みます。ワークスペースフックは `.agents/hooks/core/` からハンドラーを直接実行します。プロジェクトの `.gemini/antigravity-cli/` は読み込まれません（`homeOnly` variant フラグ）。 |
-| pi | `.agents/hooks/core/` 一式を `.pi/extensions/oma/` に配置 | pi ブリッジが設定フックではなくハンドラーをサブプロセスとして起動するため |
-
-<!-- oma-docs:ignore-end -->
-
-移行先のディレクトリはコピー前に消去されます。そのため、古いインストールで `oma install`、`oma update`、`oma link` を再実行すると、以前の全コピーに含まれていた不要なファイルも自動的に削除されます。
 
 #### 隔離したハンドラーチェーンのデバッグ
 

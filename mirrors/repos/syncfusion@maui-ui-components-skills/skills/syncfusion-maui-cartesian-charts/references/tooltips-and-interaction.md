@@ -182,7 +182,38 @@ chart.Series.Add(series2);
 </chart:SfCartesianChart>
 ```
 
+### TrackballCreated and TrackballPointInfo
+
+`SfCartesianChart.TrackballCreated` fires when the trackball moves to a new data point. `args.TrackballPointInfos` contains one `TrackballPointInfo` per intersected series point.
+
+| Property | Type | Purpose |
+|---|---|---|
+| `DataItem` | `object` | Data item for the intersected point |
+| `IsVisible` | `bool` | Shows or hides the trackball label for this point. The marker stays visible. |
+| `Label` | `string` | Text of the trackball label |
+| `LabelStyle` | `ChartLabelStyle` | Style of the trackball label |
+| `MarkerSettings` | `ChartMarkerSettings` | Appearance of the trackball marker |
+| `Series` | `CartesianSeries` | Series that owns the intersected point |
+
+```csharp
+chart.TrackballCreated += (sender, args) =>
+{
+    foreach (var pointInfo in args.TrackballPointInfos)
+    {
+        if (pointInfo.DataItem is SalesData data && data.Amount <= 0)
+        {
+            pointInfo.IsVisible = false;
+            continue;
+        }
+
+        pointInfo.Label = "Custom label";
+    }
+};
+```
+
 ### Trackball Label Template
+
+The binding context of `TrackballLabelTemplate` is `TrackballPointInfo`, so `DataItem` exposes the underlying model properties.
 
 ```xaml
 <chart:ChartTrackballBehavior>

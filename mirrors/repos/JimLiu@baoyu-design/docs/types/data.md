@@ -25,7 +25,7 @@
 
 - **Chart links** open a card even on another tab. Readers with access can return to the same place.
 - **Follow a collaborator** to see their tab and scroll position. While the agent works, you can also follow the paragraph or chart it changes.
-- **Editor language** supports English and 34 additional languages. For example, add `?lang=fr-FR` before a link's fragment for French. The dashboard text, data and scripts stay as written.
+- **Editor language** follows the browser's language, or the one chosen in [Settings → Language](../settings.md#settings-on-the-home-page): English and 34 additional languages. To choose another, add it to the address, for example `?lang=fr-FR` before a link's fragment for French. The dashboard text, data and scripts stay as written.
 
 ## How to use (for users)
 

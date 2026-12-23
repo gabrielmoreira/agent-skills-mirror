@@ -16,6 +16,7 @@
 - [Dropdown Placement](#dropdown-placement)
 - [Token Customization](#token-customization)
 - [Text Alignment](#text-alignment)
+- [Wrap Selected Text](#wrap-selected-text)
 - [Additional Settings](#additional-settings)
 - [Events](#events)
 
@@ -649,6 +650,29 @@ SfComboBox comboBox = new SfComboBox
 ```
 
 **Note:** Dynamic changes to `HorizontalTextAlignment` may not function as expected on Android.
+
+## Wrap Selected Text
+
+Set `IsTextWrappingEnabled` (`bool`, default `false`) to display the selected text across multiple lines when `SelectionMode` is `Single`. When the text exceeds the available width, it wraps and the ComboBox height grows automatically to show the full value. The property has no effect in `Multiple` selection mode.
+
+**XAML:**
+```xaml
+<editors:SfComboBox ItemsSource="{Binding CountryList}"
+                    Placeholder="Enter Country Name"
+                    IsTextWrappingEnabled="True"
+                    SelectionMode="Single" />
+```
+
+**C#:**
+```csharp
+SfComboBox comboBox = new SfComboBox
+{
+    ItemsSource = viewModel.CountryList,
+    Placeholder = "Enter Country Name",
+    IsTextWrappingEnabled = true,
+    SelectionMode = ComboBoxSelectionMode.Single
+};
+```
 
 ## Additional Settings
 

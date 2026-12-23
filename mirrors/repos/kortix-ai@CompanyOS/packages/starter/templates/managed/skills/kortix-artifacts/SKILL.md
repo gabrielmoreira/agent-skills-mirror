@@ -46,6 +46,8 @@ Two steps, like Claude's Artifacts: write the file, then publish it.
    For HTML or a diagram, read `references/design.md` (and `references/diagrams.md`) first.
 2. Write it with verified content (units, dates, the user's terms; unknowns labeled).
    The title is the doc's `# heading` or the page's `<title>`: name it there.
+   Publish a page as its folder (`index.html` with its styles, scripts and images), or as one
+   self-contained `.html`. Never hand over a bare `.html` file: it opens without its styles.
 3. Publish it, then reply with the app link and one short sentence. Do not paste
    the deliverable into chat.
 4. To change it, edit the same file and run the same `publish` again: it saves

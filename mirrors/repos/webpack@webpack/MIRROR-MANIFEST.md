@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `webpack/webpack` — 26 default patterns, 9 followed patterns, 13 file(s) materialized.
+Mirror of `webpack/webpack` — 26 default patterns, 9 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webpack/webpack` — 26 default patterns, 9 followed patterns, 13 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 13 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,18 +68,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`docs/syntax.md`](docs/syntax.md) |
-| 3 | ✓ | [`docs/worker-pool.md`](docs/worker-pool.md) |
-| 4 | ✓ | [`tooling/COMPARISON_OUTPUT.md`](tooling/COMPARISON_OUTPUT.md) |
-| 5 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 6 | → | [`docs/caching.md`](docs/caching.md) |
-| 7 | → | [`docs/options.md`](docs/options.md) |
-| 8 | → | [`docs/performance.md`](docs/performance.md) |
-| 9 | → | [`docs/prettier-fixtures.md`](docs/prettier-fixtures.md) |
-| 10 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
-| 11 | → | [`docs/runtime.md`](docs/runtime.md) |
-| 12 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
-| 13 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
+| 2 | ✓ | [`docs/incremental.md`](docs/incremental.md) |
+| 3 | ✓ | [`docs/syntax.md`](docs/syntax.md) |
+| 4 | ✓ | [`docs/worker-pool.md`](docs/worker-pool.md) |
+| 5 | ✓ | [`tooling/COMPARISON_OUTPUT.md`](tooling/COMPARISON_OUTPUT.md) |
+| 6 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 7 | → | [`docs/caching.md`](docs/caching.md) |
+| 8 | → | [`docs/options.md`](docs/options.md) |
+| 9 | → | [`docs/performance.md`](docs/performance.md) |
+| 10 | → | [`docs/prettier-fixtures.md`](docs/prettier-fixtures.md) |
+| 11 | → | [`docs/pull-requests.md`](docs/pull-requests.md) |
+| 12 | → | [`docs/runtime.md`](docs/runtime.md) |
+| 13 | → | [`TESTING_DOCS.md`](TESTING_DOCS.md) |
+| 14 | → | [`tooling/COMPARE_TOOLS.md`](tooling/COMPARE_TOOLS.md) |
 
 ---
 

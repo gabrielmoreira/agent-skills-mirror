@@ -8,6 +8,75 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.34.2] - 2026-12-22
+
+Anonymous statistics you can turn off, install counts for official templates, one prompt behind a template's start form, documents and canvases that reopen where you left off, and cards in chat that do more.
+
+### Added
+
+- Templates: each official template shows how often it was installed, on the home page and in Templates. Installing one adds to its count; the dialog and the command line say so first, and only its name and version are sent.
+- Anonymous statistics: at most once a day your computer sends a few counts under names from fixed lists, with no identifier. It starts a day after a notice is shown, and **Settings → Statistics**, `open-artifacts statistics off` or `DO_NOT_TRACK=1` turns all of it off. Every request sent can be read word for word; [docs/statistics.md](docs/statistics.md) says exactly what is sent.
+- Templates: the start form shows the prompt as you fill it in, and **Copy prompt** and **Start** use that exact text. It has a language choice (Auto or one of ten), keeps the less common inputs under **More options**, and is also in the install dialog, as **Install and copy** and **Install and start**.
+- Docs, Page, Design and Whiteboard open where you left off: the tab and the words you were reading, the scroll position, or the page. A link to a place still wins.
+- Sites: a shared link has **Show QR code** for a phone, and the site’s card on your computer has **Copy preview link**.
+- Sites: a design preview added to a phone’s home screen opens as an app of its own, filling the screen.
+
+### Changed
+
+- Cards in chat: you can turn through the pages of every type, not only slides; **Open in browser** opens at the same place; **Send comments** says what happened, or that there are no comments yet; and where an app keeps the live page out, the card shows a picture of it.
+- ChatGPT connector: on a site, the card shows the artifact itself, read-only.
+- Templates: a long pasted text goes into the prompt after the list of inputs, so the list stays readable.
+
+### Fixed
+
+- ChatGPT app: **Open in browser** on a card opens the artifact.
+- Sites: signing in comes back to the page, slide or screen the link opens.
+- Design: a phone screen opened in a preview on a phone of its size reaches the corners.
+- Page: reloading a page with a header that stays put no longer goes back to the top.
+
+### Integrators
+
+- Anonymous statistics are new, with a `statistics` setting. Start your daemon with `OPEN_ARTIFACTS_STATISTICS=off` to keep them off for your users; do not change their setting for them, and call `statistics.notice` only if your interface showed them the notice. A site never counts or sends anything. See [the runtime guide](docs/integrating/runtime.md#anonymous-statistics).
+- MCP Apps: `ArtifactPreview` takes `since`, `comments` and `open` and answers with a `stamp`; the default view uses it where the host keeps the page out; `ShowArtifact` offers the `global` and `thread` entrypoints. [The tools reference](docs/integrating/tools.md) lists what the cards use of your app.
+- `artifacts.create` takes a start form’s whole prompt as `start.request` and uses it word for word; it answers `start_prompts` for any type that has them. A wake request may carry `note`, what the daemon adds for the agent beside the person’s words.
+- `protocol`: `mcp-card.ts` and `statistics.ts` are new exports.
+
+## [0.34.1] - 2026-12-22
+
+A plugin for Grok Bot, a language setting with Chinese in more editors, design system copies that keep themselves up to date, and fixes to the Ask pane, Templates and Docker builds.
+
+### Added
+
+- Grok Bot: a plugin that has a Bot run Open Artifacts on your own computer. It is one skill, given to the Bot as a ZIP (`open-artifacts-grok-bot.zip` in the release). Desktop’s **Agent plugins** page has Install or Update for it, which opens Grok Bot with the message to send; `open-artifacts agents guide grok-bot` gives the same message.
+- Language: **Settings → Language** (or `open-artifacts config set language`) picks the interface language over the browser’s: English, 简体中文 or Português (Brasil).
+- Chinese: the Docs and Sheets editors speak Simplified Chinese, and the design system editor Simplified and Traditional Chinese.
+- Sheets: filters and conditional formatting rules can be typed in Chinese.
+- Docs: a table can be copied as Markdown or as a PNG from its menu.
+- Design systems: **Automatically sync updates** in a canvas’s or deck’s Theme tab keeps its copy up to date with the system. It is off by default, for owners and editors who can open the system, and it pauses and says why instead of copying over changes made in the copy.
+- Templates: a Refresh button beside the search reads every source at once.
+
+### Changed
+
+- Motion: a narration line with no recording shows as a caption for its own seconds, so a film can be written and timed before it has a voice.
+- Templates: opening them reads the official marketplace again when its list is more than a day old.
+- Cloudflare: Link API and `/mcp` requests and an artifact’s details take fewer D1 round trips.
+
+### Fixed
+
+- Ask pane: a request typed in an editor’s own Ask field (the bar under the slides, the design’s composer, the board’s Ask panel) now shows there with its reply.
+- Editors: Slides, Design, Design system, Data and Whiteboard open in the browser’s language, as the toolbar around them does.
+- Docs and Sheets: Chinese input and keyboard fixes. The slash menu opens after Chinese or Japanese text and with `／`, and F6 reaches the bar of the selected cells in Docs.
+- Design systems: a Sync from the Theme tab is in the version history under whoever pressed it, and reaches the library, linked computers and a site’s plugins.
+- Home page: the Page type is named, with one line saying what it makes.
+- Docker: the image builds again.
+- E2E: a suite run with `node --test` no longer writes into your real `~/OpenArtifacts` or looks for your agent apps.
+
+### Integrators
+
+- New harness profile `grok-bot`. Profiles have a new optional `cli` field, the command line the agent runs, written before every command in its skill and `quickstart`. It is read only from a profile file on disk, never from an adapter.
+- The command line takes `--harness` and `--session-env` before the command name, naming the app and its session for the whole command.
+- `protocol`: `isAskRequest` is new. `userText` is now set for requests typed in an editor’s Ask field too, not only those from the Ask pane, and the wake message names the request id to reply to for them.
+
 ## [0.34.0] - 2026-12-21
 
 Artifacts can now be given speech, transcripts, pictures, music, sound effects and video; you can choose how much your agents may do, and open your library from your other devices over HTTPS.
@@ -1720,6 +1789,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.34.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.1...v0.34.2
+[0.34.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.33.1...v0.34.0
 [0.33.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.33.0...v0.33.1
 [0.33.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.32.1...v0.33.0

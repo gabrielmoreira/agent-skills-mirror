@@ -54,8 +54,10 @@ add this entry to `claude_desktop_config.json`, keeping any other servers. You c
 }
 ```
 
-Restart Claude Desktop and ask it to show a deck with `ShowArtifact`. In chat you can turn slides, switch chart
-metrics for saved Data tables and refresh the read-only preview. Choose **Open in browser** to edit or comment.
+Restart Claude Desktop and ask it to show a deck with `ShowArtifact`. In chat you can turn slides, artboards, whiteboard
+pages, tabs and scenes and switch chart metrics for saved Data tables. The read-only preview follows changes to the
+artifact while it is on screen. Choose **Open in browser** to edit or comment, then **Send comments** on the card to ask
+Claude to read them.
 Cowork can share the same server. The MCP handshake selects the preview there, but we have only checked the
 card interactions in Claude Desktop chat.
 

@@ -2,6 +2,8 @@
 
 ## Table of Contents
 - [Header Content Configuration](#header-content-configuration)
+- [Header Padding](#header-padding)
+- [Custom Header View (HeaderContent)](#custom-header-view-headercontent)
 - [Icon and Image Support](#icon-and-image-support)
 - [Font and Text Styling](#font-and-text-styling)
 - [Badge and Notification Support](#badge-and-notification-support)
@@ -58,6 +60,80 @@ Control spacing inside tab headers:
 ```csharp
 tabView.TabHeaderPadding = new Thickness(20, 10, 20, 10);
 ```
+
+### Custom Header View (HeaderContent)
+
+Define a fully custom view for the tab header using the `HeaderContent` property of `SfTabItem`. When the built-in header (text, icon, and their layout) is not sufficient, any .NET MAUI view — such as an image, button, or label — can be added inside the header content to completely override the default header.
+
+**XAML:**
+```xaml
+<tabView:SfTabView>
+    <tabView:SfTabItem>
+        <tabView:SfTabItem.HeaderContent>
+            <Grid ColumnSpacing="5"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Source="call.png" HeightRequest="20" WidthRequest="20" />
+                <Label Grid.Column="1"
+                       Text="Call"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+            </Grid>
+        </tabView:SfTabItem.HeaderContent>
+        <tabView:SfTabItem.Content>
+            <ListView>
+                <!-- Add your items here -->
+            </ListView>
+        </tabView:SfTabItem.Content>
+    </tabView:SfTabItem>
+</tabView:SfTabView>
+```
+
+**C#:**
+```csharp
+var callHeader = new Grid
+{
+    ColumnSpacing = 5,
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center,
+    ColumnDefinitions =
+    {
+        new ColumnDefinition { Width = GridLength.Auto },
+        new ColumnDefinition { Width = GridLength.Star }
+    }
+};
+
+var callImage = new Image { Source = "call.png", HeightRequest = 20, WidthRequest = 20 };
+Grid.SetColumn(callImage, 0);
+
+var callLabel = new Label
+{
+    Text = "Call",
+    HorizontalTextAlignment = TextAlignment.Center,
+    VerticalTextAlignment = TextAlignment.Center
+};
+Grid.SetColumn(callLabel, 1);
+
+callHeader.Children.Add(callImage);
+callHeader.Children.Add(callLabel);
+
+var tabItems = new TabItemCollection
+{
+    new SfTabItem
+    {
+        HeaderContent = callHeader,
+        Content = new ListView()
+    }
+};
+
+var tabView = new SfTabView { Items = tabItems };
+```
+
+**⚠️ Tip:** Ensure consistent sizing and alignment to achieve a visually balanced layout across all tabs when using `HeaderContent`.
 
 ## Icon and Image Support
 

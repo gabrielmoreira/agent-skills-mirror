@@ -39,10 +39,11 @@ scope/exclusions, user-visible defaults, compatibility, state transitions,
 failure/recovery behavior, limits, dependencies, rollout, and validation.
 Do not force every issue through irrelevant architecture questions.
 
-Use `ask_user` for decisions, one decision per question. Present concrete
-alternatives and a reasoned recommendation, including tradeoffs. Let answers
-inform the next question. Do not ask the user to choose a fact you can inspect.
-Do not convert an unanswered question into an assumed requirement.
+Use the harness's interactive question tool (for example `ask_user`) when
+available, or ask one focused decision question at a time in chat. Present
+concrete alternatives and a reasoned recommendation, including tradeoffs. Let
+answers inform the next question. Do not ask the user to choose a fact you can
+inspect. Do not convert an unanswered question into an assumed requirement.
 
 ## Design is not approval
 

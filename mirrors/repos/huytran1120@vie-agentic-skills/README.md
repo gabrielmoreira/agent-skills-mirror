@@ -34,7 +34,7 @@ Khi làm việc cùng nhiều AI coding agent như Google Antigravity, Claude Co
 | **Kho kỹ năng chuẩn `SKILL.md`** | **5.876 skill** trên **119 danh mục** | [`skills/`](skills/) · [CATALOG.md](CATALOG.md) |
 | **Website tìm kiếm & Copy Prompt** | Tìm tiếng Việt không dấu, hỗ trợ VI/EN, sáng/tối | [vie-agentic-skills.vercel.app](https://vie-agentic-skills.vercel.app/?lang=vi) |
 | **Trang chuyên đề & Flagship Skill** | **16 trang `/hub/`** song ngữ · **100 trang `/skill/`** | [Hub chuyên đề](https://vie-agentic-skills.vercel.app/hub/) |
-| **Blog hướng dẫn thực chiến** | **132 bài viết song ngữ** (`/blog/` & `/en/blog/`) | [Blog VAS](https://vie-agentic-skills.vercel.app/blog/) |
+| **Blog hướng dẫn thực chiến** | **133 bài viết song ngữ** (`/blog/` & `/en/blog/`) | [Blog VAS](https://vie-agentic-skills.vercel.app/blog/) |
 | **Nguồn cấp & Chuẩn AI** | RSS 2.0 (`/feed.xml`, `/en/feed.xml`) · `/llms.txt` | [feed.xml](https://vie-agentic-skills.vercel.app/feed.xml) · [llms.txt](https://vie-agentic-skills.vercel.app/llms.txt) |
 | **Tác giả & Duy trì** | **Huy Tran** (`@huytran1120`) | [Bài giới thiệu chi tiết](https://vie-agentic-skills.vercel.app/blog/gioi-thieu-du-an-vas-va-tac-gia-huy-tran/) |
 
@@ -241,7 +241,7 @@ VAS lưu trạng thái cài đặt trong `.vas-manifest.json` và không ghi đ�
 | [`skills/`](skills/) | Runbook `SKILL.md`, script, tài nguyên và giấy phép từng skill. |
 | [`vas.py`](vas.py) · [`vas`](vas) | CLI tìm kiếm, xem, cài đặt, đồng bộ và gỡ skill (Python stdlib). |
 | [`data/`](data/) | Metadata nguồn, bản ghi nhập và đối chiếu giấy phép. |
-| [`docs/`](docs/) | Website tĩnh, 16 trang chuyên đề `/hub/` và 132 bài blog song ngữ. |
+| [`docs/`](docs/) | Website tĩnh, 16 trang chuyên đề `/hub/` và 133 bài blog song ngữ. |
 | [`scripts/`](scripts/) · [`tests/`](tests/) | Build website Vercel, kiểm tra ngân sách, CLI và kiểm thử giao diện Chrome. |
 
 Chạy lệnh từ thư mục gốc của repo. Sau khi thêm/sửa skill hoặc metadata, đồng bộ lại chỉ mục bằng `python3 vas.py sync`. Để xem trước website cục bộ (bao gồm cả liên kết runbook), khởi chạy máy chủ tĩnh và mở [http://127.0.0.1:8765/docs/](http://127.0.0.1:8765/docs/):

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **claude-switch-models-setup** (`daymade-claude-code` v5.3.78 → v5.3.79). Update `assets/templates/kimi.json` to keep main/Opus on `k3.1-pro[1m]` while routing subagent/Sonnet/Haiku to `k3.2-flash[1m]`, and add `assets/templates/kimi-flash.json` for an all-Flash (`k3.2-flash[1m]`) profile.
+- **tunnel-doctor** (`tunnel-doctor` v1.18.34 → v1.18.35). Document scripted direct bypass for domestic/private hosts under active fake-IP TUN without toggling VPN (dynamic active physical `en*` interface + domestic DNS `dig @223.5.5.5` + `curl --noproxy '*' --proxy '' --interface <phys-if> --resolve`) and auto-block auth discipline against endpoints that lock source IPs on repeated guesses (e.g., Synology DSM `code 407`).
+- **asr-transcribe-to-text** (`daymade-audio` v1.65.47 → v1.65.48). Document two local Qwen speaker-pipeline failure shapes (45-min silent stall; `dispatch artifacts must be regular files` rejection with unidentified root cause) and the verified same-day fallback: inline `mlx_whisper` with `whisper-large-v3-turbo`.
+- **skill-creator** (`daymade-skill` v1.85.5 → v1.85.6). Add judgment-table iteration (fallback → ask once → write back) to the preference-store contract: decision tables in per-skill `preferences.json` iterate from user feedback instead of frozen bundle prose, with built-in criteria as the fail-closed fallback.
 - **lark-cli-router** (`lark-cli-router` v1.0.20 → v1.0.21). Document Base native-formula/link preference over polling, `lark-cli base` CLI constraints (`--i-have-read-guide`, `--limit 200`, `number` plain style, in-place `record_id` updates), and free per-customer isolated Bases vs. paid row-level advanced permissions.
 - **data-analysis-discipline** (`data-analysis-discipline` v1.0.1 → v1.0.2). Reconcile independent source coverage and record identities before describing a synchronized view as complete.
 - **frontend-visual-qa** (`frontend-visual-qa` v1.24.4 → v1.24.5). Verify the approved default view, existing deep links, real covers, and linked scope changes on the consuming dashboard.

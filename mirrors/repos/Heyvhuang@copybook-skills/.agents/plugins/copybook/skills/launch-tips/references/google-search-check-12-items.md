@@ -5,7 +5,7 @@ You can't find your AI-built site by Googling its name: crawling, every page and
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in your site's project.
+2. Send it to Opus in Claude Code, in your site's project.
 3. You get: All fixed in one pass, every main page before and after, and what to confirm in Search Console.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

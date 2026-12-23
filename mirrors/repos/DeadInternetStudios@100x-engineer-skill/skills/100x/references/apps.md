@@ -9,6 +9,7 @@
 - [Waiting for a judge or a child](#waiting-for-a-judge-or-a-child)
 - [When the app asks again after the run is closed](#when-the-app-asks-again-after-the-run-is-closed)
 - [Where the models come from](#where-the-models-come-from)
+- [Reading a thread's context use](#reading-a-threads-context-use)
 - [Choosing a judge on your own](#choosing-a-judge-on-your-own)
 
 ## Calling a skill and where it is installed
@@ -67,6 +68,17 @@ Answer them as `finish.md` says under "After the run is closed": one line each, 
 - opencode. `opencode models` lists the ids as `provider/model`, and `opencode run -m` takes one with an optional `#variant`. An OpenCode Go subscription is the provider `opencode-go`, added once with `/connect`, so its ids read `opencode-go/kimi-k3.1-pro`.
 - Antigravity CLI. `agy models` lists the ids with the reasoning level as a suffix, `gemini-4-hydrogen-high` and so on. Pass the suffix-less family id and set the level with `--effort`; a suffixed id and `--effort` in one run are refused. `agy usage` shows the account's weekly allowance, and a run that has none left exits 3 with "Individual quota reached".
 - Any other app. Use its own model menu or list command. With neither, ask the owner for the names.
+
+## Reading a thread's context use
+
+A handoff can be triggered by a token number only if the thread can see one. Most apps do not give their model a usable count, so use `context.handoffAfter` (a count of boundaries) or an owner request (`100x handoff request`) instead. What is known, from the vendor pages named below and the app's own documentation, on 2026-12-21:
+
+- **Claude Code.** The owner sees usage with `/context`. A status line the owner configures can pass the thread `context_window.used_percentage`, a percentage rather than a token count. Through the Claude API, Claude Haiku 4.5 and Claude Sonnet 4.5 receive a `Token usage: X/Y` line after each tool call (Anthropic's "Context awareness" in [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)). That X is a real used count, so pass it to `100x handoff check X`. Sonnet 4.5 is retired on Anthropic-operated platforms. No other Claude model receives the line, and a percentage is not a token count: do not turn one into tokens by assuming a window; check with no number.
+- **Codex.** The owner sees remaining context capacity with `/status`, and `/statusline` can put model, context and limits in the footer. The model itself sees no count.
+- **Cursor.** Its own docs do not state a context count the thread can read. Treat it as unknown.
+- **Every other app in [docs/harnesses.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/harnesses.md).** Unknown. No source checked here says what its interface shows the thread.
+
+"Unknown" is not "no". An owner who has a real absolute count for their app passes it to `100x handoff check <used>`; the CLI validates it. Without one, run `100x handoff check` with no argument. These rows record what the apps' documentation states, not what a model was measured reading in a live session.
 
 ## Choosing a judge on your own
 

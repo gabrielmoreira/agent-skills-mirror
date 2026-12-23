@@ -7,109 +7,42 @@
 
 ## Export to Excel
 
-Add `Syncfusion.Maui.DataGridExport` package.
-
-### Basic Excel Export
+Install `Syncfusion.Maui.DataGridExport`. Full coverage (SaveService setup, options, styles, events, DetailsView, merged cells, multi-row view) is in [export-to-excel.md](export-to-excel.md).
 
 ```csharp
 using Syncfusion.Maui.DataGrid.Exporting;
 
 DataGridExcelExportingController excelExport = new DataGridExcelExportingController();
 DataGridExcelExportingOption option = new DataGridExcelExportingOption();
-var excelEngine = excelExport.ExportToExcel(this.datagrid, option);            
+var excelEngine = excelExport.ExportToExcel(this.datagrid, option);
 var workbook = excelEngine.Excel.Workbooks[0];
 MemoryStream stream = new MemoryStream();
 workbook.SaveAs(stream);
 workbook.Close();
 excelEngine.Dispose();
-string OutputFilename = "ExportFeature.xlsx";
 SaveService saveService = new();
-saveService.SaveAndView(OutputFilename, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", stream);
-```
-
-### Export Options
-
-```csharp
-var option = new DataGridExcelExportingOption
-{
-    CanAllowOutlining = true,
-    CanApplyGridStyle = true,
-    CanExportColumnWidth = true,
-    CanExportGroupSummary = true,
-    CanExportGroups = true,
-    CanExportHeader = true,
-    CanExportStackedHeaders = true,
-    CanExportTableSummary = true,
-    CanExportUnboundRows = true,
-    DefaultColumnWidth = 120,
-    DefaultRowHeight = 50,
-    ExportMode = ExportMode.Text,
-    StartColumnIndex = 3,
-    StartRowIndex = 2
-};
-
-var excelEngine = excelExport.ExportToExcel(this.datagrid, option);          
-```
-
-### Row Exporting
-
-```csharp
-
-DataGridExcelExportingController excelExport = new DataGridExcelExportingController();
-excelExport.RowExporting += ExcelExport_RowExporting;
-private void ExcelExport_RowExporting(object sender, DataGridRowExcelExportingEventArgs e)
-{
-    if (!(e.Record.Data is OrderInfo))
-        return;
-
-    if (e.RowType == ExportRowType.Record)
-    {
-        e.Range.CellStyle.ColorIndex = Syncfusion.XlsIO.ExcelKnownColors.Aqua;
-    }
-}
+saveService.SaveAndView("ExportFeature.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", stream);
 ```
 
 ## Export to PDF
 
-Add `Syncfusion.Maui.DataGridExport` package.
-
-### Basic PDF Export
+Same package. Full coverage (styles, borders, header/footer, orientation, events, DetailsView) is in [export-to-pdf.md](export-to-pdf.md).
 
 ```csharp
 using Syncfusion.Maui.DataGrid.Exporting;
 using Syncfusion.Pdf;
 
-    MemoryStream stream = new MemoryStream();
-    DataGridPdfExportingController pdfExport = new DataGridPdfExportingController();
-    DataGridPdfExportingOption option = new DataGridPdfExportingOption();
-    var pdfDoc = new PdfDocument();
-    pdfDoc = pdfExport.ExportToPdf(this.dataGrid, option);
-    pdfDoc.Save(stream);
-    pdfDoc.Close(true);
-    SaveService saveService = new();
-    saveService.SaveAndView("ExportFeature.pdf", "application/pdf", stream);
+MemoryStream stream = new MemoryStream();
+DataGridPdfExportingController pdfExport = new DataGridPdfExportingController();
+DataGridPdfExportingOption option = new DataGridPdfExportingOption();
+var pdfDoc = pdfExport.ExportToPdf(this.dataGrid, option);
+pdfDoc.Save(stream);
+pdfDoc.Close(true);
+SaveService saveService = new();
+saveService.SaveAndView("ExportFeature.pdf", "application/pdf", stream);
 ```
 
-### PDF Export Options
-
-```csharp
-var option = new DataGridPdfExportingOption
-{
-    CanExportColumnWidth = true,
-    CanExportRowHeight = true,
-    CanExportAllPages = true,
-    CanExportTableSummary = true,
-    CanExportGroupSummary = true,
-    CanFitAllColumnsInOnePage = false,
-    StartPageIndex = 1,
-    CanRepeatHeaders = true,
-    CanExportGroups = true,
-    CanExportHeader = false,
-    CanExportStackedHeaders = true,
-    CanExportUnboundRows = true,
-    CanApplyGridStyle = true
-};
-```
+> **Note:** `DataGridTemplateColumn` cannot be exported to PDF or Excel.
 
 ## Clipboard Operations
 
@@ -118,8 +51,6 @@ var option = new DataGridPdfExportingOption
 ```csharp
 // Copy selected rows
 dataGrid.CopyOption = DataGridCopyOption.CopyData | DataGridCopyOption.IncludeHeaders;
-
-// Copy specific selection
 ```
 
 ### Copy Options
@@ -202,5 +133,6 @@ void dataGrid_PasteCellContent(object sender, DataGridCopyPasteCellEventArgs e)
 
 ## Next Steps
 
+- Read [export-to-excel.md](export-to-excel.md) and [export-to-pdf.md](export-to-pdf.md) for full export options
 - Read [advanced-features.md](advanced-features.md) for more features
 - Read [performance-events.md](performance-events.md) for optimization

@@ -1022,7 +1022,8 @@ groups?, siteRole}`、`{kind: 'guest', id, name, artifact, folder?}`、`{kind: '
   `start` 和 `finish` 会拿到它的语言 `language`（`en` 或 `zh-CN`；站点没有 `ctx.host.supports('auth.signIn.language')` 时没有这一项），
   所以用这个语言写你的那句话（如果你们的登录页两种语言都有，也可以把它传过去）。`finish` 抛出的其他错误只显示站点
   通用的“无法连接登录服务”那句话；错误写进日志，秘密设置会被抹掉。
-- `finish` 给出的 `returnTo` 优先；没有时，回到 `start` 收到的 `returnTo`（`state: true` 时）或首页。
+- `finish` 给出的 `returnTo` 优先；没有时，回到 `start` 收到的 `returnTo`（`state: true` 时）或首页。`start` 收到的是站点上的一个路径，末尾可能带
+  `#…`，也就是对方打开的作品里的那一处：放进你自己的地址时要编码，交回来时要完整。
 - `OA_AUTH=[]` 且你的按钮是唯一的登录方式时，站点的登录页直接跳到 `start`（[hosting.zh-CN.md](hosting.zh-CN.md#角色和分享)）；
   `/auth/sign-in?choose=1` 仍然显示登录页。
 

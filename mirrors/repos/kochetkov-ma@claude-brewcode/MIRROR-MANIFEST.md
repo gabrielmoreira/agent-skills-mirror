@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 16 followed patterns, 113 file(s) materialized.
+Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 29 followed patterns, 104 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 16 followed pa
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 16 |
-| Files         | 113 |
+| Followed pats | 29 |
+| Files         | 104 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,22 +51,35 @@ Mirror of `kochetkov-ma/claude-brewcode` — 26 default patterns, 16 followed pa
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `.codex/rules/avoid.md`
-- `.codex/rules/best-practice.md`
-- `.codex/rules/docs-workflow.md`
+- `.claude/rules/lessons.md`
+- `.claude/rules/authoring.md`
+- `.claude/rules/docs.md`
+- `.claude/rules/astro-avoid.md`
 - `.claude/rules/brewpage-skill-distribution.md`
-- `.codex/rules/semble-first.md`
-- `.codex/rules/docker-best-practice.md`
+- `.claude/rules/convention.md`
+- `.claude/rules/semble-first.md`
+- `.claude/rules/tasks.md`
 - `README.md`
-- `APPROACHES.md`
 - `UPDATE.md`
+- `RELEASE-NOTES.md`
 - `brewmod-placeholders/README.md`
 - `brewmod-plan-effort/README.md`
 - `brewmod-reminders/README.md`
 - `brewcode/README.md`
-- `brewdoc/README.md`
 - `brewtools/README.md`
-- `RELEASE-NOTES.md`
+- `brewdoc/README.md`
+- `APPROACHES.md`
+- `brewmod-placeholders/placeholders/end.md`
+- `brewmod-placeholders/placeholders/m.md`
+- `brewmod-placeholders/placeholders/m.plan.md`
+- `brewtools/agents/deploy-admin.md`
+- `brewcode/skills/teams-setup/references/agent-template.md`
+- `brewcode/skills/convention-setup/references/worker.md`
+- `brewtools/skills/task-board-setup/templates/TRACKER.md`
+- `brewmod-placeholders/placeholders/r.md`
+- `brewcode/skills/superreview-setup/references/validator.md`
+- `brewcode/references/prompt-contract.md`
+- `brewcode/agents/skill-creator.md`
 
 ## File Index
 
@@ -75,118 +88,109 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.claude/scripts/live-placeholders/README.md`](.claude/scripts/live-placeholders/README.md) |
-| 2 | ✓ | [`.claude/scripts/live-update-flow/README.md`](.claude/scripts/live-update-flow/README.md) |
-| 3 | ✓ | [`.codex/plugins/brewcode/skills/convention-setup/README.md`](.codex/plugins/brewcode/skills/convention-setup/README.md) |
-| 4 | ✓ | [`.codex/plugins/brewcode/skills/convention-setup/SKILL.md`](.codex/plugins/brewcode/skills/convention-setup/SKILL.md) |
-| 5 | ✓ | [`.codex/plugins/brewcode/skills/superreview-setup/README.md`](.codex/plugins/brewcode/skills/superreview-setup/README.md) |
-| 6 | ✓ | [`.codex/plugins/brewcode/skills/superreview-setup/SKILL.md`](.codex/plugins/brewcode/skills/superreview-setup/SKILL.md) |
-| 7 | ✓ | [`.codex/plugins/brewcode/skills/teams-setup/README.md`](.codex/plugins/brewcode/skills/teams-setup/README.md) |
-| 8 | ✓ | [`.codex/plugins/brewcode/skills/teams-setup/SKILL.md`](.codex/plugins/brewcode/skills/teams-setup/SKILL.md) |
-| 9 | ✓ | [`.codex/plugins/brewtools/skills/task-board-setup/README.md`](.codex/plugins/brewtools/skills/task-board-setup/README.md) |
-| 10 | ✓ | [`.codex/plugins/brewtools/skills/task-board-setup/SKILL.md`](.codex/plugins/brewtools/skills/task-board-setup/SKILL.md) |
-| 11 | ✓ | [`.codex/plugins/brewtools/skills/text-human/README.md`](.codex/plugins/brewtools/skills/text-human/README.md) |
-| 12 | ✓ | [`.codex/plugins/brewtools/skills/text-human/SKILL.md`](.codex/plugins/brewtools/skills/text-human/SKILL.md) |
-| 13 | ✓ | [`.codex/plugins/brewtools/skills/text-optimize/README.md`](.codex/plugins/brewtools/skills/text-optimize/README.md) |
-| 14 | ✓ | [`.codex/plugins/brewtools/skills/text-optimize/SKILL.md`](.codex/plugins/brewtools/skills/text-optimize/SKILL.md) |
-| 15 | ✓ | [`.codex/skills/brewcode-review/SKILL.md`](.codex/skills/brewcode-review/SKILL.md) |
-| 16 | ✓ | [`.codex/skills/claude-plugin-guide/SKILL.md`](.codex/skills/claude-plugin-guide/SKILL.md) |
-| 17 | ✓ | [`.codex/skills/docs/SKILL.md`](.codex/skills/docs/SKILL.md) |
-| 18 | ✓ | [`.codex/skills/memory-sync/SKILL.md`](.codex/skills/memory-sync/SKILL.md) |
-| 19 | ✓ | [`.codex/skills/superreview/SKILL.md`](.codex/skills/superreview/SKILL.md) |
-| 20 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 21 | ✓ | [`assets/brewmods/src/README.md`](assets/brewmods/src/README.md) |
-| 22 | ✓ | [`assets/demos/src/README.md`](assets/demos/src/README.md) |
-| 23 | ✓ | [`brewcode/.codex/skills/convention-setup/README.md`](brewcode/.codex/skills/convention-setup/README.md) |
-| 24 | ✓ | [`brewcode/.codex/skills/convention-setup/SKILL.md`](brewcode/.codex/skills/convention-setup/SKILL.md) |
-| 25 | ✓ | [`brewcode/.codex/skills/superreview-setup/README.md`](brewcode/.codex/skills/superreview-setup/README.md) |
-| 26 | ✓ | [`brewcode/.codex/skills/superreview-setup/SKILL.md`](brewcode/.codex/skills/superreview-setup/SKILL.md) |
-| 27 | ✓ | [`brewcode/.codex/skills/teams-setup/README.md`](brewcode/.codex/skills/teams-setup/README.md) |
-| 28 | ✓ | [`brewcode/.codex/skills/teams-setup/SKILL.md`](brewcode/.codex/skills/teams-setup/SKILL.md) |
-| 29 | ✓ | [`brewcode/skills/convention-setup/README.md`](brewcode/skills/convention-setup/README.md) |
-| 30 | ✓ | [`brewcode/skills/convention-setup/SKILL.md`](brewcode/skills/convention-setup/SKILL.md) |
-| 31 | ✓ | [`brewcode/skills/e2e/README.md`](brewcode/skills/e2e/README.md) |
-| 32 | ✓ | [`brewcode/skills/e2e/SKILL.md`](brewcode/skills/e2e/SKILL.md) |
-| 33 | ✓ | [`brewcode/skills/semble-setup/README.md`](brewcode/skills/semble-setup/README.md) |
-| 34 | ✓ | [`brewcode/skills/semble-setup/SKILL.md`](brewcode/skills/semble-setup/SKILL.md) |
-| 35 | ✓ | [`brewcode/skills/semble-setup/tests/fixtures/README.md`](brewcode/skills/semble-setup/tests/fixtures/README.md) |
-| 36 | ✓ | [`brewcode/skills/setup-status/README.md`](brewcode/skills/setup-status/README.md) |
-| 37 | ✓ | [`brewcode/skills/setup-status/SKILL.md`](brewcode/skills/setup-status/SKILL.md) |
-| 38 | ✓ | [`brewcode/skills/superreview-setup/README.md`](brewcode/skills/superreview-setup/README.md) |
-| 39 | ✓ | [`brewcode/skills/superreview-setup/SKILL.md`](brewcode/skills/superreview-setup/SKILL.md) |
-| 40 | ✓ | [`brewcode/skills/teams-setup/README.md`](brewcode/skills/teams-setup/README.md) |
-| 41 | ✓ | [`brewcode/skills/teams-setup/SKILL.md`](brewcode/skills/teams-setup/SKILL.md) |
-| 42 | ✓ | [`brewdoc/skills/docsync-setup/README.md`](brewdoc/skills/docsync-setup/README.md) |
-| 43 | ✓ | [`brewdoc/skills/docsync-setup/SKILL.md`](brewdoc/skills/docsync-setup/SKILL.md) |
-| 44 | ✓ | [`brewdoc/skills/memory-sync-setup/README.md`](brewdoc/skills/memory-sync-setup/README.md) |
-| 45 | ✓ | [`brewdoc/skills/memory-sync-setup/SKILL.md`](brewdoc/skills/memory-sync-setup/SKILL.md) |
-| 46 | ✓ | [`brewdoc/skills/publish/README.md`](brewdoc/skills/publish/README.md) |
-| 47 | ✓ | [`brewdoc/skills/publish/references/custom-domain.md`](brewdoc/skills/publish/references/custom-domain.md) |
-| 48 | ✓ | [`brewdoc/skills/publish/references/ownership.md`](brewdoc/skills/publish/references/ownership.md) |
-| 49 | ✓ | [`brewdoc/skills/publish/references/publishing.md`](brewdoc/skills/publish/references/publishing.md) |
-| 50 | ✓ | [`brewdoc/skills/publish/SKILL.md`](brewdoc/skills/publish/SKILL.md) |
-| 51 | ✓ | [`brewmod-placeholders/codex/README.md`](brewmod-placeholders/codex/README.md) |
-| 52 | ✓ | [`brewtools/.codex/skills/task-board-setup/README.md`](brewtools/.codex/skills/task-board-setup/README.md) |
-| 53 | ✓ | [`brewtools/.codex/skills/task-board-setup/SKILL.md`](brewtools/.codex/skills/task-board-setup/SKILL.md) |
-| 54 | ✓ | [`brewtools/.codex/skills/text-human/README.md`](brewtools/.codex/skills/text-human/README.md) |
-| 55 | ✓ | [`brewtools/.codex/skills/text-human/SKILL.md`](brewtools/.codex/skills/text-human/SKILL.md) |
-| 56 | ✓ | [`brewtools/.codex/skills/text-optimize/README.md`](brewtools/.codex/skills/text-optimize/README.md) |
-| 57 | ✓ | [`brewtools/.codex/skills/text-optimize/SKILL.md`](brewtools/.codex/skills/text-optimize/SKILL.md) |
-| 58 | ✓ | [`brewtools/skills/agent-deadline-setup/README.md`](brewtools/skills/agent-deadline-setup/README.md) |
-| 59 | ✓ | [`brewtools/skills/agent-deadline-setup/SKILL.md`](brewtools/skills/agent-deadline-setup/SKILL.md) |
-| 60 | ✓ | [`brewtools/skills/agent-router-setup/README.md`](brewtools/skills/agent-router-setup/README.md) |
-| 61 | ✓ | [`brewtools/skills/agent-router-setup/SKILL.md`](brewtools/skills/agent-router-setup/SKILL.md) |
-| 62 | ✓ | [`brewtools/skills/plugin-update/README.md`](brewtools/skills/plugin-update/README.md) |
-| 63 | ✓ | [`brewtools/skills/plugin-update/SKILL.md`](brewtools/skills/plugin-update/SKILL.md) |
-| 64 | ✓ | [`brewtools/skills/task-board-setup/README.md`](brewtools/skills/task-board-setup/README.md) |
-| 65 | ✓ | [`brewtools/skills/task-board-setup/SKILL.md`](brewtools/skills/task-board-setup/SKILL.md) |
-| 66 | ✓ | [`brewtools/skills/text-human/README.md`](brewtools/skills/text-human/README.md) |
-| 67 | ✓ | [`brewtools/skills/text-human/SKILL.md`](brewtools/skills/text-human/SKILL.md) |
-| 68 | ✓ | [`brewtools/skills/text-optimize/README.md`](brewtools/skills/text-optimize/README.md) |
-| 69 | ✓ | [`brewtools/skills/text-optimize/SKILL.md`](brewtools/skills/text-optimize/SKILL.md) |
-| 70 | ✓ | [`mcp/brewpage/README.md`](mcp/brewpage/README.md) |
-| 71 | ✓ | [`openclaw/brewpage-publish/README.md`](openclaw/brewpage-publish/README.md) |
-| 72 | ✓ | [`openclaw/brewpage-publish/references/custom-domain.md`](openclaw/brewpage-publish/references/custom-domain.md) |
-| 73 | ✓ | [`openclaw/brewpage-publish/references/ownership.md`](openclaw/brewpage-publish/references/ownership.md) |
-| 74 | ✓ | [`openclaw/brewpage-publish/references/publishing.md`](openclaw/brewpage-publish/references/publishing.md) |
-| 75 | ✓ | [`openclaw/brewpage-publish/SKILL.md`](openclaw/brewpage-publish/SKILL.md) |
-| 76 | ✓ | [`skills/brewpage-publish-safe/LICENSE`](skills/brewpage-publish-safe/LICENSE) |
-| 77 | ✓ | [`skills/brewpage-publish-safe/README.md`](skills/brewpage-publish-safe/README.md) |
-| 78 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-lib.sh`](skills/brewpage-publish-safe/scripts/brewpage-lib.sh) |
-| 79 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-run.sh`](skills/brewpage-publish-safe/scripts/brewpage-run.sh) |
-| 80 | ✓ | [`skills/brewpage-publish-safe/scripts/history.py`](skills/brewpage-publish-safe/scripts/history.py) |
-| 81 | ✓ | [`skills/brewpage-publish-safe/scripts/inputs.py`](skills/brewpage-publish-safe/scripts/inputs.py) |
-| 82 | ✓ | [`skills/brewpage-publish-safe/scripts/publish.mjs`](skills/brewpage-publish-safe/scripts/publish.mjs) |
-| 83 | ✓ | [`skills/brewpage-publish-safe/SKILL.md`](skills/brewpage-publish-safe/SKILL.md) |
-| 84 | ✓ | [`skills/brewpage-publish-safe/VERSION`](skills/brewpage-publish-safe/VERSION) |
-| 85 | ✓ | [`skills/brewpage-publish/LICENSE`](skills/brewpage-publish/LICENSE) |
-| 86 | ✓ | [`skills/brewpage-publish/README.md`](skills/brewpage-publish/README.md) |
-| 87 | ✓ | [`skills/brewpage-publish/references/custom-domain.md`](skills/brewpage-publish/references/custom-domain.md) |
-| 88 | ✓ | [`skills/brewpage-publish/references/ownership.md`](skills/brewpage-publish/references/ownership.md) |
-| 89 | ✓ | [`skills/brewpage-publish/references/page-data.md`](skills/brewpage-publish/references/page-data.md) |
-| 90 | ✓ | [`skills/brewpage-publish/references/publishing.md`](skills/brewpage-publish/references/publishing.md) |
-| 91 | ✓ | [`skills/brewpage-publish/scripts/brewpage-lib.sh`](skills/brewpage-publish/scripts/brewpage-lib.sh) |
-| 92 | ✓ | [`skills/brewpage-publish/scripts/brewpage-run.sh`](skills/brewpage-publish/scripts/brewpage-run.sh) |
-| 93 | ✓ | [`skills/brewpage-publish/scripts/history.py`](skills/brewpage-publish/scripts/history.py) |
-| 94 | ✓ | [`skills/brewpage-publish/scripts/publish.mjs`](skills/brewpage-publish/scripts/publish.mjs) |
-| 95 | ✓ | [`skills/brewpage-publish/SKILL.md`](skills/brewpage-publish/SKILL.md) |
-| 96 | ✓ | [`web/docs/public/llms.txt`](web/docs/public/llms.txt) |
-| 97 | ✓ | [`web/docs/README.md`](web/docs/README.md) |
-| 98 | → | [`.claude/rules/brewpage-skill-distribution.md`](.claude/rules/brewpage-skill-distribution.md) |
-| 99 | → | [`.codex/rules/avoid.md`](.codex/rules/avoid.md) |
-| 100 | → | [`.codex/rules/best-practice.md`](.codex/rules/best-practice.md) |
-| 101 | → | [`.codex/rules/docker-best-practice.md`](.codex/rules/docker-best-practice.md) |
-| 102 | → | [`.codex/rules/docs-workflow.md`](.codex/rules/docs-workflow.md) |
-| 103 | → | [`.codex/rules/semble-first.md`](.codex/rules/semble-first.md) |
-| 104 | → | [`APPROACHES.md`](APPROACHES.md) |
-| 105 | → | [`brewcode/README.md`](brewcode/README.md) |
-| 106 | → | [`brewdoc/README.md`](brewdoc/README.md) |
-| 107 | → | [`brewmod-placeholders/README.md`](brewmod-placeholders/README.md) |
-| 108 | → | [`brewmod-plan-effort/README.md`](brewmod-plan-effort/README.md) |
-| 109 | → | [`brewmod-reminders/README.md`](brewmod-reminders/README.md) |
-| 110 | → | [`brewtools/README.md`](brewtools/README.md) |
-| 111 | → | [`README.md`](README.md) |
-| 112 | → | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) |
-| 113 | → | [`UPDATE.md`](UPDATE.md) |
+| 2 | ✓ | [`.claude/skills/memory-sync/SKILL.md`](.claude/skills/memory-sync/SKILL.md) |
+| 3 | ✓ | [`.claude/skills/superreview/SKILL.md`](.claude/skills/superreview/SKILL.md) |
+| 4 | ✓ | [`.claude/skills/task-board/SKILL.md`](.claude/skills/task-board/SKILL.md) |
+| 5 | ✓ | [`.claude/skills/task-spec/SKILL.md`](.claude/skills/task-spec/SKILL.md) |
+| 6 | ✓ | [`.codex/skills/docs/SKILL.md`](.codex/skills/docs/SKILL.md) |
+| 7 | ✓ | [`.codex/skills/memory-sync/SKILL.md`](.codex/skills/memory-sync/SKILL.md) |
+| 8 | ✓ | [`.codex/skills/superreview/SKILL.md`](.codex/skills/superreview/SKILL.md) |
+| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 10 | ✓ | [`assets/brewmods/src/README.md`](assets/brewmods/src/README.md) |
+| 11 | ✓ | [`assets/demos/src/README.md`](assets/demos/src/README.md) |
+| 12 | ✓ | [`brewcode/skills/convention-setup/README.md`](brewcode/skills/convention-setup/README.md) |
+| 13 | ✓ | [`brewcode/skills/convention-setup/SKILL.md`](brewcode/skills/convention-setup/SKILL.md) |
+| 14 | ✓ | [`brewcode/skills/e2e/README.md`](brewcode/skills/e2e/README.md) |
+| 15 | ✓ | [`brewcode/skills/e2e/SKILL.md`](brewcode/skills/e2e/SKILL.md) |
+| 16 | ✓ | [`brewcode/skills/semble-setup/README.md`](brewcode/skills/semble-setup/README.md) |
+| 17 | ✓ | [`brewcode/skills/semble-setup/SKILL.md`](brewcode/skills/semble-setup/SKILL.md) |
+| 18 | ✓ | [`brewcode/skills/semble-setup/tests/fixtures/old-6.16.1/CLAUDE.md`](brewcode/skills/semble-setup/tests/fixtures/old-6.16.1/CLAUDE.md) |
+| 19 | ✓ | [`brewcode/skills/setup-status/README.md`](brewcode/skills/setup-status/README.md) |
+| 20 | ✓ | [`brewcode/skills/setup-status/SKILL.md`](brewcode/skills/setup-status/SKILL.md) |
+| 21 | ✓ | [`brewcode/skills/superreview-setup/README.md`](brewcode/skills/superreview-setup/README.md) |
+| 22 | ✓ | [`brewcode/skills/superreview-setup/SKILL.md`](brewcode/skills/superreview-setup/SKILL.md) |
+| 23 | ✓ | [`brewcode/skills/teams-setup/README.md`](brewcode/skills/teams-setup/README.md) |
+| 24 | ✓ | [`brewcode/skills/teams-setup/SKILL.md`](brewcode/skills/teams-setup/SKILL.md) |
+| 25 | ✓ | [`brewdoc/skills/memory-sync-setup/README.md`](brewdoc/skills/memory-sync-setup/README.md) |
+| 26 | ✓ | [`brewdoc/skills/memory-sync-setup/SKILL.md`](brewdoc/skills/memory-sync-setup/SKILL.md) |
+| 27 | ✓ | [`brewdoc/skills/publish/README.md`](brewdoc/skills/publish/README.md) |
+| 28 | ✓ | [`brewdoc/skills/publish/references/custom-domain.md`](brewdoc/skills/publish/references/custom-domain.md) |
+| 29 | ✓ | [`brewdoc/skills/publish/references/ownership.md`](brewdoc/skills/publish/references/ownership.md) |
+| 30 | ✓ | [`brewdoc/skills/publish/references/publishing.md`](brewdoc/skills/publish/references/publishing.md) |
+| 31 | ✓ | [`brewdoc/skills/publish/references/reconcile.md`](brewdoc/skills/publish/references/reconcile.md) |
+| 32 | ✓ | [`brewdoc/skills/publish/SKILL.md`](brewdoc/skills/publish/SKILL.md) |
+| 33 | ✓ | [`brewmod-placeholders/codex/README.md`](brewmod-placeholders/codex/README.md) |
+| 34 | ✓ | [`brewtools/.codex/skills/text-human/SKILL.md`](brewtools/.codex/skills/text-human/SKILL.md) |
+| 35 | ✓ | [`brewtools/.codex/skills/text-optimize/SKILL.md`](brewtools/.codex/skills/text-optimize/SKILL.md) |
+| 36 | ✓ | [`brewtools/skills/agent-deadline-setup/README.md`](brewtools/skills/agent-deadline-setup/README.md) |
+| 37 | ✓ | [`brewtools/skills/agent-deadline-setup/SKILL.md`](brewtools/skills/agent-deadline-setup/SKILL.md) |
+| 38 | ✓ | [`brewtools/skills/plugin-update/README.md`](brewtools/skills/plugin-update/README.md) |
+| 39 | ✓ | [`brewtools/skills/plugin-update/SKILL.md`](brewtools/skills/plugin-update/SKILL.md) |
+| 40 | ✓ | [`brewtools/skills/task-board-setup/README.md`](brewtools/skills/task-board-setup/README.md) |
+| 41 | ✓ | [`brewtools/skills/task-board-setup/SKILL.md`](brewtools/skills/task-board-setup/SKILL.md) |
+| 42 | ✓ | [`brewtools/skills/text-human/README.md`](brewtools/skills/text-human/README.md) |
+| 43 | ✓ | [`brewtools/skills/text-human/SKILL.md`](brewtools/skills/text-human/SKILL.md) |
+| 44 | ✓ | [`brewtools/skills/text-optimize/README.md`](brewtools/skills/text-optimize/README.md) |
+| 45 | ✓ | [`brewtools/skills/text-optimize/SKILL.md`](brewtools/skills/text-optimize/SKILL.md) |
+| 46 | ✓ | [`mcp/brewpage/README.md`](mcp/brewpage/README.md) |
+| 47 | ✓ | [`openclaw/brewpage-publish/README.md`](openclaw/brewpage-publish/README.md) |
+| 48 | ✓ | [`openclaw/brewpage-publish/references/custom-domain.md`](openclaw/brewpage-publish/references/custom-domain.md) |
+| 49 | ✓ | [`openclaw/brewpage-publish/references/ownership.md`](openclaw/brewpage-publish/references/ownership.md) |
+| 50 | ✓ | [`openclaw/brewpage-publish/references/publishing.md`](openclaw/brewpage-publish/references/publishing.md) |
+| 51 | ✓ | [`openclaw/brewpage-publish/references/reconcile.md`](openclaw/brewpage-publish/references/reconcile.md) |
+| 52 | ✓ | [`openclaw/brewpage-publish/SKILL.md`](openclaw/brewpage-publish/SKILL.md) |
+| 53 | ✓ | [`skills/brewpage-publish-safe/LICENSE`](skills/brewpage-publish-safe/LICENSE) |
+| 54 | ✓ | [`skills/brewpage-publish-safe/README.md`](skills/brewpage-publish-safe/README.md) |
+| 55 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-lib.sh`](skills/brewpage-publish-safe/scripts/brewpage-lib.sh) |
+| 56 | ✓ | [`skills/brewpage-publish-safe/scripts/brewpage-run.sh`](skills/brewpage-publish-safe/scripts/brewpage-run.sh) |
+| 57 | ✓ | [`skills/brewpage-publish-safe/scripts/history.py`](skills/brewpage-publish-safe/scripts/history.py) |
+| 58 | ✓ | [`skills/brewpage-publish-safe/scripts/inputs.py`](skills/brewpage-publish-safe/scripts/inputs.py) |
+| 59 | ✓ | [`skills/brewpage-publish-safe/scripts/publish.mjs`](skills/brewpage-publish-safe/scripts/publish.mjs) |
+| 60 | ✓ | [`skills/brewpage-publish-safe/SKILL.md`](skills/brewpage-publish-safe/SKILL.md) |
+| 61 | ✓ | [`skills/brewpage-publish-safe/VERSION`](skills/brewpage-publish-safe/VERSION) |
+| 62 | ✓ | [`skills/brewpage-publish/LICENSE`](skills/brewpage-publish/LICENSE) |
+| 63 | ✓ | [`skills/brewpage-publish/README.md`](skills/brewpage-publish/README.md) |
+| 64 | ✓ | [`skills/brewpage-publish/references/custom-domain.md`](skills/brewpage-publish/references/custom-domain.md) |
+| 65 | ✓ | [`skills/brewpage-publish/references/ownership.md`](skills/brewpage-publish/references/ownership.md) |
+| 66 | ✓ | [`skills/brewpage-publish/references/page-data.md`](skills/brewpage-publish/references/page-data.md) |
+| 67 | ✓ | [`skills/brewpage-publish/references/publishing.md`](skills/brewpage-publish/references/publishing.md) |
+| 68 | ✓ | [`skills/brewpage-publish/references/reconcile.md`](skills/brewpage-publish/references/reconcile.md) |
+| 69 | ✓ | [`skills/brewpage-publish/scripts/brewpage-lib.sh`](skills/brewpage-publish/scripts/brewpage-lib.sh) |
+| 70 | ✓ | [`skills/brewpage-publish/scripts/brewpage-run.sh`](skills/brewpage-publish/scripts/brewpage-run.sh) |
+| 71 | ✓ | [`skills/brewpage-publish/scripts/history.py`](skills/brewpage-publish/scripts/history.py) |
+| 72 | ✓ | [`skills/brewpage-publish/scripts/publish.mjs`](skills/brewpage-publish/scripts/publish.mjs) |
+| 73 | ✓ | [`skills/brewpage-publish/SKILL.md`](skills/brewpage-publish/SKILL.md) |
+| 74 | ✓ | [`web/docs/public/llms.txt`](web/docs/public/llms.txt) |
+| 75 | ✓ | [`web/docs/README.md`](web/docs/README.md) |
+| 76 | → | [`.claude/rules/astro-avoid.md`](.claude/rules/astro-avoid.md) |
+| 77 | → | [`.claude/rules/authoring.md`](.claude/rules/authoring.md) |
+| 78 | → | [`.claude/rules/brewpage-skill-distribution.md`](.claude/rules/brewpage-skill-distribution.md) |
+| 79 | → | [`.claude/rules/convention.md`](.claude/rules/convention.md) |
+| 80 | → | [`.claude/rules/docs.md`](.claude/rules/docs.md) |
+| 81 | → | [`.claude/rules/lessons.md`](.claude/rules/lessons.md) |
+| 82 | → | [`.claude/rules/semble-first.md`](.claude/rules/semble-first.md) |
+| 83 | → | [`.claude/rules/tasks.md`](.claude/rules/tasks.md) |
+| 84 | → | [`APPROACHES.md`](APPROACHES.md) |
+| 85 | → | [`brewcode/agents/skill-creator.md`](brewcode/agents/skill-creator.md) |
+| 86 | → | [`brewcode/README.md`](brewcode/README.md) |
+| 87 | → | [`brewcode/references/prompt-contract.md`](brewcode/references/prompt-contract.md) |
+| 88 | → | [`brewcode/skills/convention-setup/references/worker.md`](brewcode/skills/convention-setup/references/worker.md) |
+| 89 | → | [`brewcode/skills/superreview-setup/references/validator.md`](brewcode/skills/superreview-setup/references/validator.md) |
+| 90 | → | [`brewcode/skills/teams-setup/references/agent-template.md`](brewcode/skills/teams-setup/references/agent-template.md) |
+| 91 | → | [`brewdoc/README.md`](brewdoc/README.md) |
+| 92 | → | [`brewmod-placeholders/placeholders/end.md`](brewmod-placeholders/placeholders/end.md) |
+| 93 | → | [`brewmod-placeholders/placeholders/m.md`](brewmod-placeholders/placeholders/m.md) |
+| 94 | → | [`brewmod-placeholders/placeholders/m.plan.md`](brewmod-placeholders/placeholders/m.plan.md) |
+| 95 | → | [`brewmod-placeholders/placeholders/r.md`](brewmod-placeholders/placeholders/r.md) |
+| 96 | → | [`brewmod-placeholders/README.md`](brewmod-placeholders/README.md) |
+| 97 | → | [`brewmod-plan-effort/README.md`](brewmod-plan-effort/README.md) |
+| 98 | → | [`brewmod-reminders/README.md`](brewmod-reminders/README.md) |
+| 99 | → | [`brewtools/agents/deploy-admin.md`](brewtools/agents/deploy-admin.md) |
+| 100 | → | [`brewtools/README.md`](brewtools/README.md) |
+| 101 | → | [`brewtools/skills/task-board-setup/templates/TRACKER.md`](brewtools/skills/task-board-setup/templates/TRACKER.md) |
+| 102 | → | [`README.md`](README.md) |
+| 103 | → | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) |
+| 104 | → | [`UPDATE.md`](UPDATE.md) |
 
 ---
 

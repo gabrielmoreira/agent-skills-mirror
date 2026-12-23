@@ -13,7 +13,7 @@
 
 ## ShowScrollToBottomButton
 
-The button is hidden by default. Set `ShowScrollToBottomButton` to `true` to enable it. The button appears when the user scrolls away from the bottom and disappears once they are at the latest message.
+The button is shown by default (the default changed from `false` to `true`). Set `ShowScrollToBottomButton` to `false` to hide it. The button appears when the user scrolls away from the bottom and disappears once they are at the latest message.
 
 ```xaml
 <syncfusion:SfAIAssistView x:Name="sfAIAssistView"

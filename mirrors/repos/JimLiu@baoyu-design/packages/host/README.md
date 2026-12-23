@@ -399,6 +399,13 @@ provider, or one plugin's `auth.signIn`), `GET /auth/sign-in?return_to=…` answ
 refused sign-in does not go round again: the callback answers the sign-in page with the reason and a "Try again with …"
 button. The owner key and Cloudflare Access are never redirected to.
 
+**Back to the place.** An address can name a place in an artifact after its `#` (`/a/<id>#page=2`), which a browser
+never sends. The sign-in page, an invitation's name form and the "not shared with you" page add it to `return_to` in
+the browser (`src/core/auth/return-place.ts`), and so does the Shell's **Sign in**, so every sign-in from there comes
+back to it. The one that does not: a site that goes straight to its provider from an artifact's address or, with
+`OA_GUESTS=false`, from a link. No page of the site's is shown on that way, so the place is lost when the provider's
+login page asks for something (it is kept when that page only redirects). Opening the address again goes to the place.
+
 **A plugin's sign-in is used once.** With `auth.signIn.state: true` the host seals a random state in the flow cookie
 (10 minutes) and calls `finish` only for a callback that brings it back from the same browser. The first such callback
 records the state in the catalog (a row of `plugin_kv` under the host's own `host:once`, deleted by the upkeep once

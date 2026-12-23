@@ -5,7 +5,7 @@
 - [Creating a New MAUI Project](#creating-a-new-maui-project)
   - [Visual Studio](#visual-studio)
   - [Visual Studio Code](#visual-studio-code)
-  - [JetBrains Rider](#jetbrains-rider)
+  - [JetBrains Rider](#run-the-application)
 - [Installing the NuGet Package](#installing-the-nuget-package)
 - [Registering the Handler](#registering-the-handler)
 - [Configuring AI Services](#configuring-ai-services)
@@ -43,7 +43,7 @@ You'll need access to at least one AI service:
    - Click **Next**
 
 4. **Framework Selection:**
-   - Select **.NET 9.0** or later
+   - Select **.NET 10** or **.NET 11** (the package does not target .NET 9)
    - Click **Create**
 
 Visual Studio will create the project and restore NuGet packages automatically.
@@ -78,7 +78,7 @@ Visual Studio will create the project and restore NuGet packages automatically.
 1. **Open Solution Explorer**
 2. **Right-click on the project** (not solution)
 3. **Select "Manage NuGet Packages"**
-4. **Search for:** `Syncfusion.Maui.SmartComponents`
+4. **Search for:** `Syncfusion.Maui.SmartScheduler` (the control package; `Syncfusion.Maui.SmartComponents` is pulled in as a dependency)
 5. **Install:**
    - Select the package from search results
    - Click **Install**
@@ -90,7 +90,7 @@ Visual Studio will create the project and restore NuGet packages automatically.
 Open the integrated terminal (`Ctrl+``) and run:
 
 ```bash
-dotnet add package Syncfusion.Maui.SmartComponents
+dotnet add package Syncfusion.Maui.SmartScheduler
 ```
 
 Restore packages:
@@ -102,7 +102,7 @@ dotnet restore
 
 Alternatively, use Package Manager Console:
 ```powershell
-Install-Package Syncfusion.Maui.SmartComponents
+Install-Package Syncfusion.Maui.SmartScheduler
 ```
 
 ### Verify Installation
@@ -111,7 +111,7 @@ Check your `.csproj` file to confirm the package reference:
 
 ```xaml
 <ItemGroup>
-  <PackageReference Include="Syncfusion.Maui.SmartComponents" Version="*" />
+  <PackageReference Include="Syncfusion.Maui.SmartScheduler" Version="*" />
 </ItemGroup>
 ```
 
@@ -155,7 +155,7 @@ namespace SmartSchedulerApp
             builder.ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("Segoe-mdl2.ttf", "SegoeMDL2");
+
             });
 
             return builder.Build();
@@ -171,6 +171,8 @@ namespace SmartSchedulerApp
 ## Configuring AI Services
 
 The SfSmartScheduler requires an AI service to understand natural language. Configure one of the following services.
+
+The control needs an `IChatInferenceService` (from `Syncfusion.Maui.SmartComponents`) registered in the MAUI service container. Call `builder.ConfigureSyncfusionAIServices()` after `AddChatClient()` to provide it. If no `IChatInferenceService` is registered, the control shows an alert and does not process the request.
 
 ### Azure OpenAI
 
@@ -218,13 +220,13 @@ namespace SmartSchedulerApp
             builder.ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("Segoe-mdl2.ttf", "SegoeMDL2");
+
             });
 
             // Azure OpenAI Configuration
-            string apiKey = "YOUR-AZURE-API-KEY";
-            Uri endpoint = new Uri("https://your-resource.openai.azure.com/");
-            string deploymentName = "gpt-4";
+            string apiKey = Environment.GetEnvironmentVariable("AZURE_OPENAI_KEY");
+            Uri endpoint = new Uri(Environment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT"));
+            string deploymentName = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT");
 
             AzureOpenAIClient azureClient = new AzureOpenAIClient(
                 endpoint, 
@@ -256,10 +258,11 @@ string deployment = Environment.GetEnvironmentVariable("AZURE_OPENAI_DEPLOYMENT"
 
 For using OpenAI's API directly.
 
-#### Step 1: Install OpenAI Package
+#### Step 1: Install OpenAI Packages
 
 ```bash
-dotnet add package Azure.AI.OpenAI
+dotnet add package OpenAI
+dotnet add package Microsoft.Extensions.AI.OpenAI
 ```
 
 #### Step 2: Configure Service
@@ -270,7 +273,7 @@ using Microsoft.Extensions.AI;
 using Syncfusion.Maui.SmartComponents.Hosting;
 
 // OpenAI Configuration
-string apiKey = "YOUR-OPENAI-API-KEY";
+string apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
 
 OpenAIClient openAIClient = new OpenAIClient(apiKey);
 IChatClient chatClient = openAIClient
@@ -342,7 +345,7 @@ Open `MainPage.xaml` and add the namespace declaration:
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartComponents;assembly=Syncfusion.Maui.SmartComponents"
+             xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartScheduler;assembly=Syncfusion.Maui.SmartScheduler"
              x:Class="SmartSchedulerApp.MainPage">
     
     <!-- Content goes here -->
@@ -355,7 +358,7 @@ Open `MainPage.xaml` and add the namespace declaration:
 ```xaml
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartComponents;assembly=Syncfusion.Maui.SmartComponents"
+             xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartScheduler;assembly=Syncfusion.Maui.SmartScheduler"
              x:Class="SmartSchedulerApp.MainPage">
 
     <Grid>
@@ -372,13 +375,13 @@ Open `MainPage.xaml` and add the namespace declaration:
 Open `MainPage.xaml.cs` and add:
 
 ```csharp
-using Syncfusion.Maui.SmartComponents;
+using Syncfusion.Maui.SmartScheduler;
 ```
 
 #### Step 2: Initialize Control
 
 ```csharp
-using Syncfusion.Maui.SmartComponents;
+using Syncfusion.Maui.SmartScheduler;
 
 namespace SmartSchedulerApp
 {
@@ -439,14 +442,16 @@ Once your app is running, you can create your first appointment using natural la
 "Book client call on Friday from 2pm to 3:30pm"
 ```
 
-**Recurring appointment:**
+**Recurring appointments:** The assistant does not create or edit recurring appointments.
+
+**Another basic appointment:**
 ```
-"Create weekly team sync every Monday at 10am"
+"Create team sync next Monday at 10am"
 ```
 
-**With location/resource:**
+**With a resource (only when resources are configured; the name must match a `SchedulerResource` name; no location is set):**
 ```
-"Schedule meeting in conference room A tomorrow at 2pm"
+"Schedule meeting for Conference Room A tomorrow at 2pm"
 ```
 
 ### Verify Appointment Creation
@@ -454,7 +459,7 @@ Once your app is running, you can create your first appointment using natural la
 After submitting your natural language request:
 1. The appointment appears on the scheduler
 2. You'll see confirmation in the assist view
-3. The appointment respects your current view context (day, week, month)
+3. Dates are interpreted relative to the current date, not the displayed view
 
 ---
 
@@ -499,7 +504,7 @@ builder
 - Test model: `ollama run llama3.1 "test"`
 
 **General checks:**
-- Ensure `ConfigureSyncfusionAIServices()` is called after `AddChatClient()`
+- Ensure `ConfigureSyncfusionAIServices()` is called after `AddChatClient()`, so an `IChatInferenceService` is registered
 - Verify no firewall blocking AI service connections
 - Check application logs for AI service errors
 
@@ -509,7 +514,7 @@ builder
 
 **Solutions:**
 - Check XML namespace declaration is correct
-- Verify assembly name: `assembly=Syncfusion.Maui.SmartComponents`
+- Verify assembly name: `assembly=Syncfusion.Maui.SmartScheduler`
 - Ensure NuGet package is properly installed
 - Check parent container has adequate height/width
 - Try setting explicit height: `<smartScheduler:SfSmartScheduler HeightRequest="600" />`

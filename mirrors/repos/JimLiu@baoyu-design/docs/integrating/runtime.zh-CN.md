@@ -40,7 +40,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.34.0' },
+  runtime: { dir: runtimeDir, version: '0.34.2' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -160,6 +160,16 @@ const status = await oa.runtime.status();
 - 压缩包的 sha512 必须与注册表的 `dist.integrity` 一致，否则拒绝。注册表的来源证明（provenance attestation）会被记录并由 `runtime status` 显示，**但不做校验**。
 - 压缩包最大 256 MiB，解压后最大 1 GiB。保留三份共享运行时。
 - daemon 在空闲时（没有打开的页面，没有正在运行的工具调用或长操作）、人点击**立即重启切换**（`POST /api/open-artifacts.runtime.restart`，仅限本人触发），或在下次启动时切换到新运行时。更新记录写到 `<home>/logs/daemon.log`。
+
+## 匿名统计
+
+daemon 会统计官方模板的安装次数，并每天统计一次几个使用计数；开始之前会先告诉用户，用户可以随时关掉。具体内容见
+[匿名统计](../statistics.zh-CN.md)。如果想为你的用户关掉它，启动 daemon 时在环境里设置 `OPEN_ARTIFACTS_STATISTICS=off`
+（kit 和 stdio 桥会把你的环境传过去）。这样就不计数、不发送、也不读取，不显示提示，设置 → 匿名统计里会写明是环境变量关掉的。
+
+daemon 沿用它启动时的环境，而且由电脑上的所有应用共用。所以这只管得到你的应用启动的 daemon，或者它自己的 daemon
+（`OPEN_ARTIFACTS_HOME`）；其他应用启动的那个，由用户自己的选择决定。不要替用户改 `statistics` 设置；除非你的界面真的给用户
+看过这条提示，否则不要调用 `statistics.notice`。[站点](../hosting.zh-CN.md)从不计数，也不发送。
 
 ## 会下载运行时的启动器
 

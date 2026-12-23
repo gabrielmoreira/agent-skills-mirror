@@ -75,8 +75,9 @@ other plugins and settings.
 
 Start a new chat and ask OpenCode to preview a deck. The plugin registers a local MCP server
 named `open_artifacts`. With MCP Apps enabled, the model gets `open_artifacts_ShowArtifact` alongside the three native
-tools. The card uses `ArtifactPreview` to load slides and charts from saved Data tables. You can turn pages and
-switch metrics in chat. Open the full page to edit and comment.
+tools. The card uses `ArtifactPreview` to load pictures of the artifact's pages and charts from saved Data tables. You can
+turn pages and switch metrics in chat. Open the full page to edit and comment. OpenCode takes no messages from a card, so
+**Send comments** shows the message for you to copy into the chat.
 
 If the server connects with `tools=0` on 2.6.6, check the project's effective setting. In a macOS or Linux shell,
 run `opencode api experimental.flag.get --param directory="$PWD"` from the project directory. If `data.mcp_apps`

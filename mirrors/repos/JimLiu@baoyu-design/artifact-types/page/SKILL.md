@@ -150,11 +150,11 @@ In the page, ask for each one with `use`, and handle `null` (not declared, or no
 </script>
 ```
 
-What each capability does here, and what does not work on this computer, is in
-`reference/capabilities.md`. Read it before you use one. In short:
+`reference/capabilities.md` says what each does here and what does not work: read it before using one. In short:
 
 - **Work here:** `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`,
-  `sample`, `mcp` and `media` (asks first; may be `null`).
+  `sample`, `mcp` and `media` (asks first; may be `null`). Also `camera`, `microphone` and other devices, used through
+  the browser's own calls.
 - **Another artifact in the page:** embed it (`embed`, undeclared); never redraw it or write an `iframe`.
 - **Comments.** Every page can be commented on without a declaration (the viewer clicks a target, or tabs to text
   and presses Enter): keep page content accessible. Declare `comments`
@@ -178,8 +178,7 @@ What each capability does here, and what does not work on this computer, is in
   `not_granted`, `server_not_found`, `needs_reauth` and `rate_limited` as outcomes the page shows. The confirmation
   shows the whole arguments, so arguments over 64 KB reject `bad_request` (send less). `permissions.state('mcp:github')`
   tells without asking. On a site every call answers `server_not_connected`.
-- **Declared, but only answer with an error here:** `tts` and `paste` (`capability_disabled`). Write the page so it
-  still works without them.
+- **Only answer with an error here:** `tts` and `paste` (`capability_disabled`): the page must work without them.
 - **Anything else** is unknown here: `use()` gives `null`.
 
 ## When the files change
@@ -227,6 +226,8 @@ yourself with `hot.snapshot` and `hot.ready` in place of this script, never besi
 without passwords, card numbers or keys.
 
 ## Views a link can open
+
+A page reopens where the person had scrolled to; to show them a part, link to it with its `#id`.
 
 A plain `#name` on the page's address is the page's own: the Shell's address follows `location.hash`, and opening
 the artifact with `#name` gives the page that hash. Route on it only when the page has several views worth

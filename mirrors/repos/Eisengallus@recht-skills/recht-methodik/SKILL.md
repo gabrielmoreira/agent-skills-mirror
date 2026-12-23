@@ -1,6 +1,6 @@
 ---
 name: recht-methodik
-version: 0.0.2
+version: 0.0.3
 description: >
   Juristische Methodenlehre für das deutsche Recht. Prüft die Methode der Rechtsanwendung: Ist der Weg von
   der Norm zum Ergebnis tragfähig? Kern sind die Auslegungskanones (Wortlaut, Systematik, Historie, Telos)
@@ -223,8 +223,8 @@ planwidrige Lücke vor", „Umkehrschluss oder Analogie", „teleologische Reduk
 Rechtsfortbildung in ihren Schritten: (1) Ist der Fall vom Wortlaut **nicht** erfasst? (2) Liegt eine
 **Lücke** vor, und ist sie **planwidrig** — oder hat der Gesetzgeber bewusst geschwiegen
 (beredtes Schweigen → Umkehrschluss)? (3) Ist die **Interessenlage vergleichbar**, und woran zeigt
-sich das? (4) Greift ein **Analogieverbot** oder eine Grenze (Art. 103 Abs. 2 GG bei Strafe und
-Ordnungswidrigkeit; Art. 104 Abs. 1 Satz 1 GG bei Freiheitsentziehung; eine ganze grundrechtsrelevante
+sich das? (4) Greift ein **Analogieverbot** oder eine Grenze (Art. 103 Abs. 2 GG bei Strafe,
+Ordnungswidrigkeit und grundsätzlich auch bei Disziplinarstrafen; Art. 104 Abs. 1 Satz 1 GG bei Freiheitsentziehung; eine ganze grundrechtsrelevante
 Materie, die der Gesetzgeber nicht geregelt hat; abschließende Regelung)? Bei der teleologischen **Reduktion** dieselben
 Schritte spiegelbildlich: Der Wortlaut erfasst den Fall, der Zweck trägt ihn nicht. Grundlage:
 `analogie-reduktion.md`.
@@ -415,7 +415,7 @@ Hinein gehören drei Dinge:
 - **Lücke ohne Planwidrigkeit** — eine Regelungslücke wird behauptet, das Schweigen des Gesetzgebers
   aber nicht als planwidrig belegt.
 - **Interessenlage nur behauptet** — „vergleichbar" ohne Angabe, worin die Vergleichbarkeit liegt.
-- **Analogieverbot übergangen** — belastende Analogie bei Strafe, Ordnungswidrigkeit, Freiheitsentziehung oder in einer ungeregelten Materie.
+- **Analogieverbot übergangen** — belastende Analogie bei Strafe, Ordnungswidrigkeit, grundsätzlich auch bei Disziplinarstrafen, Freiheitsentziehung oder in einer ungeregelten Materie.
 - **Analogie statt Umkehrschluss** — beredtes Schweigen wird als Lücke gedeutet.
 - **Kollisionsregel falsch angewandt** — *lex specialis* behauptet, ohne die Spezialität zu zeigen.
 - **Konforme Auslegung ohne Grenze** — verfassungs- oder unionsrechtskonforme Auslegung *contra

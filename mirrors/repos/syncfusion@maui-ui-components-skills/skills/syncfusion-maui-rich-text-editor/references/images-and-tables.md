@@ -745,6 +745,9 @@ private async void OnImageRequested(object sender, RichTextEditorImageRequestedE
 
 ## Next Steps
 
+- Edit inserted images with [image customization](image-customization.md) (alt text, captions, alignment, wrapping, resize)
+- Export images in documents with [Word import and export](word-import-export.md) and [PDF export](pdf-export.md)
+
 - Implement [hyperlinks](hyperlinks.md) to complement media with interactive links
 - Handle [events](events-and-interactions.md) for tracking when images/tables are added
 - Explore [content management](content-management.md) for saving/loading HTML with embedded media

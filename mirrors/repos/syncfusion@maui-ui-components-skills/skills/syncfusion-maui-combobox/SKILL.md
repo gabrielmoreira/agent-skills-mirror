@@ -48,6 +48,7 @@ Use this skill when the user needs to:
 ### Editing Modes
 📄 **Read:** [references/editing-modes.md](references/editing-modes.md)
 - IsEditable property for editable/non-editable modes
+- Keyboard type customization using the Keyboard property (editable mode)
 - IsClearButtonVisible for clear button control
 - Text property for getting/setting input text
 - CursorPosition management

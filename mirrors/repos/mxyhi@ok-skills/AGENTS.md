@@ -6,6 +6,7 @@ DO NOT send optional commentary
 - 从第一性原理出发,遵循 KISS，优先选择简单、可维护的方案。
 - 事实优先：先检查当前源码、配置、日志和运行状态，再引用历史结论。
 - 以可验证的性能目标指导优化，避免无测量的过度设计。
+- ui展示要做减法,突出重点,排版美观简洁,删除无用/冗余展示/描述,尽量使用图标展示.
 - 所有用户可见回复、方案和任务清单使用中文。
 
 ## 工作流程
@@ -52,13 +53,10 @@ DO NOT send optional commentary
 - 网络异常时可先执行 `source ~/proxy.sh`。
 - 可使用 `gh`、`opensrc` 和 `kimi-bridge`(操作浏览器)。
 
-<!-- CODEGRAPH_START -->
-## CodeGraph
+## Context Mode
 
-In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
-
-- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source. If it's listed but deferred, load it by name via tool search.
-- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
-
-If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
-<!-- CODEGRAPH_END -->
+- HTTP 查询（含 `curl`、`wget`）优先用 `ctx_execute`，即使已用 `jq` 过滤。
+- 大文件、日志、历史会话和大量 JSON 用 `ctx_execute` 本地筛选；必读文档分段读全。
+- 大范围探索和批量只读查询用 `ctx_batch`；实时核验用 `ctx_execute`，只认本次结果。
+- 重查静态资料先用 `ctx_search`，索引缺失或过期再用 `ctx_index`。敏感数据不入索引。
+- 小范围查询或 Context Mode 不可用时，用 `rg`、`sed`、`jq` 限制输出。

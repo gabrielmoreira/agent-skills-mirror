@@ -164,6 +164,63 @@ The `CenterHoleSize` property returns the diameter of the center hole in pixels,
 </chart:DoughnutSeries>
 ```
 
+### Cap Style
+
+The `CapStyle` property of `DoughnutSeries` sets the shape of the start and end of each segment. The default is `BothFlat`.
+
+| Value | Effect |
+|---|---|
+| `BothFlat` | Flat start and end |
+| `BothCurve` | Curved start and end |
+| `StartCurve` | Curved start only |
+| `EndCurve` | Curved end only |
+
+Increase `InnerRadius` (for example `0.8`) to get smoother curves. A higher `InnerRadius` makes the ring thinner, so the curve looks more natural.
+
+**XAML:**
+```xaml
+<chart:DoughnutSeries ItemsSource="{Binding Data}"
+                      XBindingPath="Product"
+                      YBindingPath="SalesRate"
+                      CapStyle="BothCurve"
+                      InnerRadius="0.8"/>
+```
+
+**C#:**
+```csharp
+DoughnutSeries series = new DoughnutSeries
+{
+    ItemsSource = viewModel.Data,
+    XBindingPath = "Product",
+    YBindingPath = "SalesRate",
+    CapStyle = CapStyle.BothCurve,
+    InnerRadius = 0.8
+};
+```
+
+### Segment Spacing
+
+The `GapRatio` property of `DoughnutSeries` sets the gap between segments. The default is `0` (no gap). The range is 0 to 1, where 1 is 100% spacing.
+
+**XAML:**
+```xaml
+<chart:DoughnutSeries ItemsSource="{Binding Data}"
+                      XBindingPath="Product"
+                      YBindingPath="SalesRate"
+                      GapRatio="0.2"/>
+```
+
+**C#:**
+```csharp
+DoughnutSeries series = new DoughnutSeries
+{
+    ItemsSource = viewModel.Data,
+    XBindingPath = "Product",
+    YBindingPath = "SalesRate",
+    GapRatio = 0.2
+};
+```
+
 ### When to Use Doughnut Charts
 
 - When you need to display summary information in the center

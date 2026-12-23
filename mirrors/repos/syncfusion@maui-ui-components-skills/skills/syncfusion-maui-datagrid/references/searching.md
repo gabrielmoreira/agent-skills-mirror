@@ -27,8 +27,8 @@ dataGrid.SearchController.ClearSearch();
 // Case-sensitive search
 dataGrid.SearchController.AllowCaseSensitive = true;
 
-// Search in specific columns
-dataGrid.SearchController.SearchType = SearchType.StartsWith;
+// Pattern matching: StartsWith, Contains, EndsWith
+dataGrid.SearchController.SearchType = DataGridSearchType.StartsWith;
 ```
 
 ### Search Highlighting
@@ -142,6 +142,93 @@ clearButton.Clicked += (s, e) =>
     searchEntry.Text = string.Empty;
 };
 ```
+
+
+## Built-in Search UI Options
+
+Set these on a `DataGridSearchToolbarView` implicit style (as in the style above):
+
+- `ShowMoreOptions` - settings icon (filtering, pattern matching, case sensitivity); set `False` to hide.
+- `ShowNavigationButtons` - next/previous icons; set `False` to hide.
+- `ShowClearButton` - clear icon; set `False` to hide.
+
+### Style the Search Toolbar and Search Bar
+
+`DataGridStyle` properties:
+
+- Toolbar: `SearchToolbarViewStroke`, `SearchToolbarViewStrokeThickness`, `SearchToolbarViewBackground`.
+- Search bar: `SearchbarBackground`, `SearchbarTextColor`, `SearchbarTextFontSize`, `SearchbarTextFontFamily`, `SearchbarTextFontAttributes`.
+
+```xaml
+<syncfusion:SfDataGrid AllowSearching="True" ItemsSource="{Binding Orders}">
+    <syncfusion:SfDataGrid.DefaultStyle>
+        <syncfusion:DataGridStyle SearchToolbarViewBackground="Yellow"
+                                  SearchToolbarViewStroke="Brown"
+                                  SearchToolbarViewStrokeThickness="2"
+                                  SearchbarTextColor="Blue"
+                                  SearchbarBackground="Yellow"
+                                  SearchbarTextFontAttributes="Bold"
+                                  SearchbarTextFontSize="18"
+                                  SearchbarTextFontFamily="Roboto"/>
+    </syncfusion:SfDataGrid.DefaultStyle>
+</syncfusion:SfDataGrid>
+```
+
+```csharp
+dataGrid.DefaultStyle = new DataGridStyle
+{
+    SearchToolbarViewBackground = Colors.Yellow,
+    SearchToolbarViewStroke = Colors.Brown,
+    SearchToolbarViewStrokeThickness = 2,
+    SearchbarTextColor = Colors.Blue,
+    SearchbarBackground = Colors.Yellow,
+    SearchbarTextFontAttributes = FontAttributes.Bold,
+    SearchbarTextFontSize = 18,
+    SearchbarTextFontFamily = "Roboto"
+};
+```
+
+## Programmatic Search Options
+
+```csharp
+// Show only matching rows
+dataGrid.SearchController.AllowFiltering = true;
+dataGrid.SearchController.Search(entry.Text);
+
+// Pattern: StartsWith, Contains, EndsWith (DataGridSearchType)
+dataGrid.SearchController.SearchType = DataGridSearchType.StartsWith;
+```
+
+## Custom Search Controller
+
+`SfDataGrid` processes search in `DataGridSearchController`. Derive from it and assign it to `SfDataGrid.SearchController`.
+
+```csharp
+dataGrid.SearchController = new CustomDataGridSearchController(dataGrid);
+
+public class CustomDataGridSearchController : DataGridSearchController
+{
+    public CustomDataGridSearchController(SfDataGrid dataGrid) : base(dataGrid) { }
+
+    // Search only the Customer column
+    protected override bool SearchCell(DataColumnBase column, object record, bool ApplySearchHighlightBrush)
+    {
+        if (column.DataGridColumn?.MappingName == "Customer")
+            return base.SearchCell(column, record, ApplySearchHighlightBrush);
+        return false;
+    }
+}
+```
+
+### Get Search Records
+
+```csharp
+var records = dataGrid.SearchController.GetSearchRecords();
+```
+
+## Gotchas
+
+- The pattern enum is `DataGridSearchType` (the earlier `SearchType.StartsWith` example was corrected).
 
 ## Next Steps
 

@@ -84,7 +84,8 @@ Use this skill when you need to:
 - Opacity settings for transparency
 - GapRatio for segment spacing (radial bar)
 - MaximumValue for radial bar range
-- CapStyle customization (flat, curved ends)
+- CapStyle customization (flat, curved ends) for doughnut and radial bar
+- GapRatio segment spacing for doughnut and radial bar
 - Track customization for radial bar (TrackFill, TrackStroke)
 - Custom brushes and gradient fills
 

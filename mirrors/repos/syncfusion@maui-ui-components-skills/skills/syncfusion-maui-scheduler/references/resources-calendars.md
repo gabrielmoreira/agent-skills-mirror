@@ -445,6 +445,21 @@ scheduler.ResourceView.MinimumRowHeight = 100;
 - Default calculation: Viewport height > 400 → height = viewport / min(resource count, 4)
 - If MinimumRowHeight < default, default is used
 
+### Adaptive Row Height
+
+- `SchedulerResourceView.AutoRowHeight` (`bool`, default `true`) sizes resource rows from their appointments. `MinimumRowHeight` sets the minimum.
+- `SchedulerMonthView.AutoRowHeight` (`bool`, default `false`) grows month rows from appointment lanes. It applies to Standard Month with Text display mode and does not use `MinimumRowHeight` or `MaximumRowHeight`.
+
+### Sticky Resource Rows
+
+```csharp
+resourceView.StickyResourceIds = new ObservableCollection<object> { "Room A" };
+resourceView.StickyResourceHeight = 40;
+```
+
+- `StickyResourceIds` (`ObservableCollection<object>`, default `null`) lists the resource ids that stay pinned in timeline views.
+- `StickyResourceHeight` (`double`, default `-1`).
+
 ## Resource Appearance Customization
 
 ### Text Style

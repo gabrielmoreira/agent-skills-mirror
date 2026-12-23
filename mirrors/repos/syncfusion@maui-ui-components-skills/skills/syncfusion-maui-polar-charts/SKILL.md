@@ -18,7 +18,7 @@ Use this skill when the user needs to:
 - **Compare multiple data series radially** - Display 2-3+ series simultaneously in polar format
 - **Display cyclic or directional data** - Compass directions, seasonal patterns, performance metrics across categories
 - **Switch between polar and radar styles** - Circle grid lines (polar) vs polygon grid lines (radar/spider)
-- **Implement line or area series** - PolarLineSeries or PolarAreaSeries
+- **Implement line, area, column or stacked column series** - PolarLineSeries, PolarAreaSeries, PolarColumnSeries or PolarStackingColumnSeries
 - **Customize polar chart appearance** - Axes, markers, data labels, legends, tooltips, colors
 - **Configure polar angles** - Adjust start angle for different orientations (0°, 90°, 180°, 270°)
 - **Export polar charts** - Save charts as images for reports or documentation
@@ -26,7 +26,7 @@ Use this skill when the user needs to:
 ## Component Overview
 
 **Key Features:**
-- **Series Types**: Polar line and polar area series with multiple series support
+- **Series Types**: Polar line, polar area, polar column and polar stacked column series with multiple series support
 - **Grid Line Types**: Circle (polar chart) or Polygon (radar/spider chart)
 - **Axis Types**: Category, Numeric, and DateTime axes
 - **Customization**: Data labels, markers, legends, tooltips, colors, liquid glass effects
@@ -51,7 +51,9 @@ When the user needs to:
 📄 **Read:** [references/series-types.md](references/series-types.md)
 
 When the user needs to:
-- Choose between polar line and polar area series
+- Choose between polar line, area, column and stacked column series
+- Configure Spacing, Width and CornerRadius on PolarColumnSeries
+- Group PolarStackingColumnSeries with GroupingLabel
 - Understand differences between PolarLineSeries and PolarAreaSeries
 - Switch grid line types (Circle vs Polygon) for polar vs radar appearance
 - Configure closed vs open series (IsClosed property)

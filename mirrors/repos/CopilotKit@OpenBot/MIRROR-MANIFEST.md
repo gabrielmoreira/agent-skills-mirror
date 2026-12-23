@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `CopilotKit/OpenBot` — 26 default patterns, 20 followed patterns, 126 file(s) materialized.
+Mirror of `CopilotKit/OpenBot` — 26 default patterns, 20 followed patterns, 134 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `CopilotKit/OpenBot` — 26 default patterns, 20 followed patterns, 12
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 20 |
-| Files         | 126 |
+| Files         | 134 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -153,57 +153,65 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 73 | ✓ | [`.claude/skills/remove-animations/SKILL.md`](.claude/skills/remove-animations/SKILL.md) |
 | 74 | ✓ | [`.claude/skills/review-animations/SKILL.md`](.claude/skills/review-animations/SKILL.md) |
 | 75 | ✓ | [`.claude/skills/review-animations/STANDARDS.md`](.claude/skills/review-animations/STANDARDS.md) |
-| 76 | ✓ | [`.claude/skills/write-swift/SKILL.md`](.claude/skills/write-swift/SKILL.md) |
-| 77 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 78 | ✓ | [`api/accepted-breaking-changes.md`](api/accepted-breaking-changes.md) |
-| 79 | ✓ | [`api/accepted-live-breaking-changes.md`](api/accepted-live-breaking-changes.md) |
-| 80 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 81 | ✓ | [`desktop/src-tauri/icons/README.md`](desktop/src-tauri/icons/README.md) |
-| 82 | ✓ | [`desktop/TELEMETRY.md`](desktop/TELEMETRY.md) |
-| 83 | ✓ | [`desktop/workbench/README.md`](desktop/workbench/README.md) |
-| 84 | ✓ | [`docs/agent-frameworks.md`](docs/agent-frameworks.md) |
-| 85 | ✓ | [`docs/api-versioning.md`](docs/api-versioning.md) |
-| 86 | ✓ | [`docs/approvals.md`](docs/approvals.md) |
-| 87 | ✓ | [`docs/desktop-install.md`](docs/desktop-install.md) |
-| 88 | ✓ | [`docs/desktop-updates.md`](docs/desktop-updates.md) |
-| 89 | ✓ | [`docs/installer-runbook.md`](docs/installer-runbook.md) |
-| 90 | ✓ | [`docs/kubernetes-upgrades.md`](docs/kubernetes-upgrades.md) |
-| 91 | ✓ | [`docs/local-updates.md`](docs/local-updates.md) |
-| 92 | ✓ | [`docs/proactivity.md`](docs/proactivity.md) |
-| 93 | ✓ | [`docs/upstream-upgrades.md`](docs/upstream-upgrades.md) |
-| 94 | ✓ | [`docs/using-openbot.md`](docs/using-openbot.md) |
-| 95 | ✓ | [`docs/windows-signing.md`](docs/windows-signing.md) |
-| 96 | ✓ | [`examples/business-intelligence/README.md`](examples/business-intelligence/README.md) |
-| 97 | ✓ | [`examples/fintech/agents/README.md`](examples/fintech/agents/README.md) |
-| 98 | ✓ | [`examples/fintech/catalog/README.md`](examples/fintech/catalog/README.md) |
-| 99 | ✓ | [`examples/personal/agents/README.md`](examples/personal/agents/README.md) |
-| 100 | ✓ | [`examples/pydantic-ai-bot/README.md`](examples/pydantic-ai-bot/README.md) |
-| 101 | ✓ | [`extension/README.md`](extension/README.md) |
-| 102 | ✓ | [`mobile/AGENTS.md`](mobile/AGENTS.md) |
-| 103 | ✓ | [`mobile/CLAUDE.md`](mobile/CLAUDE.md) |
-| 104 | ✓ | [`mobile/README.md`](mobile/README.md) |
-| 105 | ✓ | [`shared/marks/README.md`](shared/marks/README.md) |
-| 106 | ✓ | [`tokens/README.md`](tokens/README.md) |
-| 107 | → | [`api/README.md`](api/README.md) |
-| 108 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 109 | → | [`docs/api-and-migrations.md`](docs/api-and-migrations.md) |
-| 110 | → | [`docs/app-guidelines.md`](docs/app-guidelines.md) |
-| 111 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 112 | → | [`docs/automatic-learning.md`](docs/automatic-learning.md) |
-| 113 | → | [`docs/configuration.md`](docs/configuration.md) |
-| 114 | → | [`docs/coworkers.md`](docs/coworkers.md) |
-| 115 | → | [`docs/deployment.md`](docs/deployment.md) |
-| 116 | → | [`docs/design-system.md`](docs/design-system.md) |
-| 117 | → | [`docs/development.md`](docs/development.md) |
-| 118 | → | [`docs/how-openbot-works.md`](docs/how-openbot-works.md) |
-| 119 | → | [`docs/managed-upgrades.md`](docs/managed-upgrades.md) |
-| 120 | → | [`docs/personal-edition.md`](docs/personal-edition.md) |
-| 121 | → | [`docs/README.md`](docs/README.md) |
-| 122 | → | [`docs/releasing.md`](docs/releasing.md) |
-| 123 | → | [`docs/routines.md`](docs/routines.md) |
-| 124 | → | [`docs/TELEMETRY.md`](docs/TELEMETRY.md) |
-| 125 | → | [`docs/web-research.md`](docs/web-research.md) |
-| 126 | → | [`README.md`](README.md) |
+| 76 | ✓ | [`.claude/skills/state-machine/SKILL.md`](.claude/skills/state-machine/SKILL.md) |
+| 77 | ✓ | [`.claude/skills/state-machine/switcher.md`](.claude/skills/state-machine/switcher.md) |
+| 78 | ✓ | [`.claude/skills/viewport-audit/browsers.md`](.claude/skills/viewport-audit/browsers.md) |
+| 79 | ✓ | [`.claude/skills/viewport-audit/checks.md`](.claude/skills/viewport-audit/checks.md) |
+| 80 | ✓ | [`.claude/skills/viewport-audit/no-browser.md`](.claude/skills/viewport-audit/no-browser.md) |
+| 81 | ✓ | [`.claude/skills/viewport-audit/regression-test.md`](.claude/skills/viewport-audit/regression-test.md) |
+| 82 | ✓ | [`.claude/skills/viewport-audit/reporting.md`](.claude/skills/viewport-audit/reporting.md) |
+| 83 | ✓ | [`.claude/skills/viewport-audit/SKILL.md`](.claude/skills/viewport-audit/SKILL.md) |
+| 84 | ✓ | [`.claude/skills/write-swift/SKILL.md`](.claude/skills/write-swift/SKILL.md) |
+| 85 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 86 | ✓ | [`api/accepted-breaking-changes.md`](api/accepted-breaking-changes.md) |
+| 87 | ✓ | [`api/accepted-live-breaking-changes.md`](api/accepted-live-breaking-changes.md) |
+| 88 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 89 | ✓ | [`desktop/src-tauri/icons/README.md`](desktop/src-tauri/icons/README.md) |
+| 90 | ✓ | [`desktop/TELEMETRY.md`](desktop/TELEMETRY.md) |
+| 91 | ✓ | [`desktop/workbench/README.md`](desktop/workbench/README.md) |
+| 92 | ✓ | [`docs/agent-frameworks.md`](docs/agent-frameworks.md) |
+| 93 | ✓ | [`docs/api-versioning.md`](docs/api-versioning.md) |
+| 94 | ✓ | [`docs/approvals.md`](docs/approvals.md) |
+| 95 | ✓ | [`docs/desktop-install.md`](docs/desktop-install.md) |
+| 96 | ✓ | [`docs/desktop-updates.md`](docs/desktop-updates.md) |
+| 97 | ✓ | [`docs/installer-runbook.md`](docs/installer-runbook.md) |
+| 98 | ✓ | [`docs/kubernetes-upgrades.md`](docs/kubernetes-upgrades.md) |
+| 99 | ✓ | [`docs/local-updates.md`](docs/local-updates.md) |
+| 100 | ✓ | [`docs/proactivity.md`](docs/proactivity.md) |
+| 101 | ✓ | [`docs/upstream-upgrades.md`](docs/upstream-upgrades.md) |
+| 102 | ✓ | [`docs/using-openbot.md`](docs/using-openbot.md) |
+| 103 | ✓ | [`docs/windows-signing.md`](docs/windows-signing.md) |
+| 104 | ✓ | [`examples/business-intelligence/README.md`](examples/business-intelligence/README.md) |
+| 105 | ✓ | [`examples/fintech/agents/README.md`](examples/fintech/agents/README.md) |
+| 106 | ✓ | [`examples/fintech/catalog/README.md`](examples/fintech/catalog/README.md) |
+| 107 | ✓ | [`examples/personal/agents/README.md`](examples/personal/agents/README.md) |
+| 108 | ✓ | [`examples/pydantic-ai-bot/README.md`](examples/pydantic-ai-bot/README.md) |
+| 109 | ✓ | [`extension/README.md`](extension/README.md) |
+| 110 | ✓ | [`mobile/AGENTS.md`](mobile/AGENTS.md) |
+| 111 | ✓ | [`mobile/CLAUDE.md`](mobile/CLAUDE.md) |
+| 112 | ✓ | [`mobile/README.md`](mobile/README.md) |
+| 113 | ✓ | [`shared/marks/README.md`](shared/marks/README.md) |
+| 114 | ✓ | [`tokens/README.md`](tokens/README.md) |
+| 115 | → | [`api/README.md`](api/README.md) |
+| 116 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 117 | → | [`docs/api-and-migrations.md`](docs/api-and-migrations.md) |
+| 118 | → | [`docs/app-guidelines.md`](docs/app-guidelines.md) |
+| 119 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 120 | → | [`docs/automatic-learning.md`](docs/automatic-learning.md) |
+| 121 | → | [`docs/configuration.md`](docs/configuration.md) |
+| 122 | → | [`docs/coworkers.md`](docs/coworkers.md) |
+| 123 | → | [`docs/deployment.md`](docs/deployment.md) |
+| 124 | → | [`docs/design-system.md`](docs/design-system.md) |
+| 125 | → | [`docs/development.md`](docs/development.md) |
+| 126 | → | [`docs/how-openbot-works.md`](docs/how-openbot-works.md) |
+| 127 | → | [`docs/managed-upgrades.md`](docs/managed-upgrades.md) |
+| 128 | → | [`docs/personal-edition.md`](docs/personal-edition.md) |
+| 129 | → | [`docs/README.md`](docs/README.md) |
+| 130 | → | [`docs/releasing.md`](docs/releasing.md) |
+| 131 | → | [`docs/routines.md`](docs/routines.md) |
+| 132 | → | [`docs/TELEMETRY.md`](docs/TELEMETRY.md) |
+| 133 | → | [`docs/web-research.md`](docs/web-research.md) |
+| 134 | → | [`README.md`](README.md) |
 
 ---
 

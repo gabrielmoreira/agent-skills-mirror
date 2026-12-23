@@ -5,7 +5,7 @@ Users from Google search: 3 free tools people already search for, your pick buil
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in your product's project.
+2. Send it to Opus in Claude Code, in your product's project.
 3. You get: Three free tool ideas; the one you pick becomes its own SEO page, with one button to your product.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -32,7 +32,7 @@ Highly recommend building a small free tool for your product to bring in users f
 
 Say you make a fitness app. Build a free protein calculator. Someone searches "how much protein do vegetarians need a day" and lands on it. Once they get their number, your app's download button is right below.
 
-Send this prompt to Opus 5.5 in Claude Code.
+Send this prompt to Opus in Claude Code.
 
 ## Source
 

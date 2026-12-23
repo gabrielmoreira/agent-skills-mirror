@@ -1,17 +1,17 @@
 ---
 name: review-tips
-description: "Review · 22 tips: PR, code, and plan reviews, bug scoring, skill audits and backtests."
+description: "Review · 23 tips: PR, code, and plan reviews, bug scoring, skill audits and backtests."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Review · 22 tips
+# Review · 23 tips
 
-Copybook's 22 tips on review, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 23 tips on review, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 140 tips.
+- If none fits, say so and suggest copybook, which looks through all 142 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -21,6 +21,7 @@ Copybook's 22 tips on review, most saved first. Each tip's text, where it goes a
 | [Blast radius, red team and 3 more prompts](references/blast-radius-and-4-more-prompts.md) `blast-radius-and-4-more-prompts` | 'Fix this bug' hands you defaults: what your diff touches, an end-to-end goal, a red-teamed plan, a user walk, a thinking budget. |
 | [iOS simulator UI bug check with iPhone Duo](references/ios-simulator-ui-bug-check.md) `ios-simulator-ui-bug-check` | UI bugs in your iOS app: main screens tapped through, Duo poses checked if its simulator exists, smallest changes suggested. |
 | [Perf review: the 5 slowest spots](references/perf-review-the-5-slowest-spots.md) `perf-review-the-5-slowest-spots` | Ask for faster code and you probably get a cache: timings from a profile, one matching fix each, its lines and expected speedup. |
+| [Agent rules cleanup by Anthropic's guide](references/agent-rules-cleanup.md) `agent-rules-cleanup` | Rules that once helped can hold the model back: outdated, redundant and conflicting ones found, 3 leaner versions to compare. |
 | [One question before it answers](references/one-question-before-it-answers.md) `one-question-before-it-answers` | Ten questions at once get ignored: assumptions, missing info, the usual mistake, then the one question that changes its approach. |
 | [Skill backtest against past Codex sessions](references/skill-backtest-on-codex-sessions.md) `skill-backtest-on-codex-sessions` | A skill written from memory drifts from how you work: compared with your past sessions, a dry-run diff, a recurring review. |
 | [Code and direction review prompts](references/code-and-direction-review.md) `code-and-direction-review` | Code too complicated, or busy a long time with no clear direction: one finds what needn't exist, one rechecks the direction. |

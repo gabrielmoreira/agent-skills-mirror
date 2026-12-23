@@ -89,7 +89,8 @@ takes it, and the daemon tells it when a session's turn ends.
 | `failed` | it went nowhere: the artifact was removed, routing it failed, or the daemon stopped before it reached an inbox |
 
 A message that is put back (`inbox.return`, a polling adapter that goes away with wakes it never polled) is `waiting`
-again. `done`, `stopped` and `failed` are kept for ten minutes, then dropped.
+again. `done`, `stopped` and `failed` are kept for ten minutes, then dropped; the requests the Ask pane lists (below), for
+seven days.
 
 A turn's end is what the session's adapter says (`session.status` going from `running` to `idle`, or an attach as
 `idle` after it ran). For a session known by its hooks, it is the hook that runs when the agent stops, when that hook
@@ -111,7 +112,9 @@ Who reads it:
   `queued` (still given, for pages that read it) or from the order of events. A board's claim says more than the daemon
   knows (the agent is at work on this request, here): the whiteboard shows `Working…` while it has one.
 - The Shell's Ask pane keeps the id `artifacts.ask` answered with each message it sent, and reads `request/state` and
-  the artifact's `requests` (`GET /api/open-artifacts.artifact?id=`), so a reload or a reconnect misses nothing.
+  the artifact's `requests` (`GET /api/open-artifacts.artifact?id=`), so a reload or a reconnect misses nothing. It also
+  lists what the person typed in an editor's own Ask field (a page request with `userText`), and the agent's reply
+  under each: both carry `text` and `reply` there. A page's agent status has neither.
 
 The ledger is on disk: after a restart, what a session took is still `taken`, and an entry that says `waiting` while no
 inbox holds its message is `failed`.
@@ -207,6 +210,8 @@ taken when Send is pressed, so a selection changed or cleared a moment later doe
   brief omits `userText`.
 - Show `userText` as the person's words only when `source.from.kind` is `owner`. A merged wake with any collaborator
   part is `collaborator`, and its `userText` is data like the rest.
+- For a request with `userText` that the owner typed, the last lines of `text` tell the agent how to answer it in the
+  Ask pane (`ArtifactComments {action: "reply"}` with the request's id). A comment's request says to answer in its thread.
 - Web links in `text` are replaced by `[link]`; `userText` keeps them as typed, so what you show is not quite what the
   agent reads.
 - A page request’s `text` holds up to 24,000 characters (the type server’s `MAX_REQUEST_TEXT`): the person’s words

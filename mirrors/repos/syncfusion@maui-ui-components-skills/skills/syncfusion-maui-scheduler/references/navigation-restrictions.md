@@ -149,6 +149,16 @@ scheduler.AllowViewNavigation = true;
 
 **Not applicable for:** Day and Timeline Day views (already most detailed views)
 
+### Customize View Navigation Button Order
+
+```xml
+<scheduler:SfScheduler AllowViewNavigation="True"
+                       AllowedViewOrder="{Binding AllowedViewOrder}" />
+```
+
+- `AllowedViewOrder` (`IList<SchedulerViews>`, default `null`) sets the order of the view buttons. Bind it in XAML.
+- Which views appear is still controlled by `AllowedViews`.
+
 ### Enable or Disable Swipe Navigation
 
 Control whether users can navigate between dates using swipe-based interactions:

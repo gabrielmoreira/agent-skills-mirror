@@ -5,7 +5,7 @@ AGENTS.md past 200 lines gets followed less: 3 slimmer versions, each more aggre
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 with the Claude Code memory docs and the Codex AGENTS.md docs.
+2. Send it to Opus with the Claude Code memory docs and the Codex AGENTS.md docs.
 3. You get: Three restructure plans side by side with line counts and KiB before and after, then a PR.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -44,7 +44,7 @@ What the official docs add:
 - In Claude Code, every installed skill's name and description takes up context on every turn. Run /skill-doctor to see what each one costs and how often it gets used.
 - In Claude Code, run /doctor prompt-audit (v2.1.283 or later). It finds instructions written for older models, references to files that don't exist, and files that contradict each other, and changes nothing until you say yes.
 
-Send this prompt to Opus 5.5 with the two docs: [Claude Code memory](https://code.claude.com/docs/en/memory) and [Codex AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+Send this prompt to Opus with the two docs: [Claude Code memory](https://code.claude.com/docs/en/memory) and [Codex AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
 
 ## Source
 

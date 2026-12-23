@@ -26,7 +26,7 @@ When updating an existing flow, leave its extensions unchanged.
 
 ## Community vs Pro boundaries
 
-Community definitions come from imports. Editing a definition in the designer, through an agent or with `push` requires Pro; the `flows/manage` permission decides who may. Reserve this high-risk permission for system administrators because imported code can access business data with system privileges. In either edition, imports only create candidates that an administrator enables with **Use this version**, and developers can assign people on an unfrozen version.
+Community definitions come from imports. Editing a definition in the designer, through an agent or with `push` requires Pro; the `flows/manage` permission decides who may. Reserve this high-risk permission for system administrators because imported code can access business data with system privileges. In either edition, imports only create candidates that an administrator puts into use with **Use this version**, and developers can assign people on a version that has no submissions yet.
 
 When a check reports `FEATURE_UNAVAILABLE`, inspect the file, line and JSON Pointer in the problem. An empty pointer identifies the whole file. Check the spelling and the installed plugins. Offline `check`, `build` and `verify` load extensions registered in the application’s `cli/plugins.ts`. Online checks use the running application's registered extensions. Install and register the provider on the target application or remove the unsupported option entirely, including disabled switches.
 
@@ -44,7 +44,7 @@ People start and handle approvals at `/approvals`, which has its own sidebar in 
 ## Local CLI workflow
 
 1. Default preinstalls `@nocobase/app-plugin-approvals` without enabling it. Install it if missing. Run `pnpm nocobase plugin register approvals`. Confirm server, client and CLI registration in their respective `plugins.ts` files.
-2. Declare the Community section with `defineApprovalsConfig()` in `server/config/index.ts` as shown in [delivery](references/delivery.md). For Pro follow `nocobase-app-plugin-approvals-pro` instead. Run `pnpm nocobase config check`.
+2. The same command declares the Community section in `server/config/approvals.ts` and `server/config/index.ts`; run it again when an application registered the plugin without the section. For Pro follow `nocobase-app-plugin-approvals-pro` instead. Run `pnpm nocobase config check`.
 3. Inspect roles with `pnpm nocobase approvals options --json`. Create `approvals/<key>/`. Run `pnpm nocobase approvals check approvals/<key> --offline --json` and `pnpm nocobase approvals test approvals/<key> --json`. Resolve errors and explain warnings.
 4. With startup imports enabled, start or restart `pnpm dev`. Inspect import diagnostics. Run `pnpm nocobase approvals versions list <key> --json`. Match the delivery, read its `no`, revision and current flag, and check `result.meta.enabled` separately. For personnel changes follow [the repository workflow](references/repository.md).
 5. Report the key, candidate number, route, people, checks and outstanding work. Ask a human manager to review the candidate in System settings → Approvals, select **Use this version** if needed and enable submissions in the designer. Leave the switch untouched.

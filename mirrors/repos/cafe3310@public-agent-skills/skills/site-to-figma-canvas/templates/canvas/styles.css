@@ -1,0 +1,838 @@
+/* DeepMind Infinite Canvas Sitemap Studio
+ * Design constraints:
+ * - Zero border-radius (strictly sharp architectural / paper edges everywhere)
+ * - Paper & Figma multi-layer elevation shadows instead of rounded borders
+ * - Clean low-noise UI: annotations live inside [i] hover/click popovers
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+:root {
+  --canvas-bg: #EBECEF;
+  --grid-dot: #C7CDD8;
+  --ink: #0F172A;
+  --muted: #475569;
+  --subtle: #64748B;
+  --hairline: rgba(15, 23, 42, 0.12);
+  --surface: #FFFFFF;
+  --hud-bg: rgba(255, 255, 255, 0.94);
+  --accent: #2563EB;
+  --accent-research: #7C3AED;
+  --accent-science: #059669;
+  --accent-about: #EA580C;
+  --accent-blog: #DB2777;
+  --accent-cross: #D97706;
+
+  /* Crisp paper / Figma elevation tiers */
+  --elev-section: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+  --elev-paper: 0 1px 2px rgba(15, 23, 42, 0.09), 0 8px 24px rgba(15, 23, 42, 0.08), 0 22px 48px rgba(15, 23, 42, 0.05);
+  --elev-overflow: 0 2px 4px rgba(15, 23, 42, 0.12), 0 12px 30px rgba(15, 23, 42, 0.12), 0 28px 56px rgba(15, 23, 42, 0.08);
+  --elev-popover: 0 2px 6px rgba(15, 23, 42, 0.14), 0 16px 40px rgba(15, 23, 42, 0.16);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--canvas-bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Inter", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Compact top HUD (single row, < 42px height, zero clutter) */
+.hud-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: var(--hud-bg);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  z-index: 900;
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding-right: 10px;
+  border-right: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+
+.hud-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  height: 26px;
+  padding: 0 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.hud-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink);
+}
+
+.hud-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.hud-btn-bordered {
+  border-color: var(--hairline);
+  background: #FFFFFF;
+}
+
+.hud-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline);
+  margin: 0 2px;
+}
+
+.hud-zoom-readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 46px;
+  text-align: center;
+}
+
+/* Infinite canvas viewport */
+#viewport {
+  position: fixed;
+  top: 40px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  cursor: grab;
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+#viewport.panning {
+  cursor: grabbing;
+}
+
+#viewport.edit-mode {
+  cursor: default;
+}
+
+#world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Connectors SVG overlay inside world */
+#connectors-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 60;
+}
+
+/* Board Title Strip (inside world, ultra-clean sharp paper elevation) */
+.world-header {
+  position: absolute;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: var(--elev-paper);
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  z-index: 15;
+}
+
+.world-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.world-header .meta-line {
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.legend-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.leg-swatch {
+  width: 26px;
+  height: 0;
+  border-top-width: 2.5px;
+}
+
+/* Figma Section (sharp architectural plane, no rounded corners) */
+.canvas-section {
+  position: absolute;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: var(--elev-section);
+  z-index: 5;
+}
+
+.canvas-section-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.sec-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  padding: 3px 8px;
+}
+
+.sec-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sec-count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Page Frame (full vertical scroll sheet with crisp paper elevation) */
+.page-node {
+  position: absolute;
+  z-index: 20;
+  user-select: none;
+}
+
+.page-node.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 80;
+}
+
+.page-label-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.page-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subtle);
+}
+
+.page-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.page-path-micro {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--subtle);
+  margin-left: auto;
+}
+
+/* Crisp sharp-edged [i] info button */
+.info-btn {
+  appearance: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1E293B;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.28);
+  padding: 3px 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.info-btn:hover,
+.info-btn[aria-expanded="true"] {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+/* The vertical paper sheet itself */
+.page-sheet {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: var(--elev-paper);
+  overflow: visible; /* Allow horizontal carousels to spill out cleanly! */
+}
+
+.page-node.is-hub .page-sheet {
+  border-top: 3px solid var(--hub-color, var(--accent));
+}
+
+.page-crop-box {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.page-crop-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Horizontal Overflow Carousel Strip (protruding sharply from right edge of parent page!) */
+.overflow-strip {
+  position: absolute;
+  left: 100%;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-left: 2px solid var(--overflow-accent, #2563EB);
+  box-shadow: var(--elev-overflow);
+  z-index: 45;
+  overflow: visible;
+}
+
+.overflow-strip.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  z-index: 90;
+}
+
+.overflow-crop-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.overflow-crop-box img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.overflow-flag {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.overflow-flag .info-btn {
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: none;
+}
+
+/* Standalone Pin / External Destination Card (sharp paper elevation) */
+.pin-card {
+  position: absolute;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-left: 3px solid #475569;
+  box-shadow: var(--elev-paper);
+  padding: 12px 14px;
+  z-index: 30;
+}
+
+.pin-card.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pin-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pin-card-host {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* Connector junction [i] markers */
+.edge-info-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Shared Top-Layer [i] Annotation Popover (native popover API + sharp paper elevation) */
+#info-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1px solid rgba(15, 23, 42, 0.24);
+  border-top: 3px solid var(--ink);
+  box-shadow: var(--elev-popover);
+  padding: 14px 16px;
+  z-index: 1200;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #info-popover {
+    transition: opacity 0.14s ease;
+  }
+}
+
+.pop-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pop-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.pop-close {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 1px 5px;
+}
+
+.pop-close:hover {
+  border-color: var(--hairline);
+  color: var(--ink);
+}
+
+.pop-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+  word-break: break-all;
+  display: block;
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+
+.pop-url:hover {
+  text-decoration: underline;
+}
+
+.pop-body {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+  white-space: pre-line;
+}
+
+.pop-meta {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pop-links {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.2);
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pop-link-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.pop-link-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 4px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.pop-link-tag.tag-int {
+  background: #FDF2F8;
+  border-color: #FBCFE8;
+  color: #9D174D;
+}
+
+.pop-link-tag.tag-ext {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+}
+
+.pop-link-a {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #1D4ED8;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.pop-link-a:hover {
+  text-decoration: underline;
+}
+
+/* Sharp Unlocalized Boundary Callout Bubble (per-page bottom tag + global summary bubble) */
+.unloc-bubble {
+  position: relative;
+  margin-top: 10px;
+  background: #FAF8F5;
+  border: 1px dashed rgba(180, 83, 9, 0.55);
+  border-left: 3px solid #D97706;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 6px 14px rgba(15, 23, 42, 0.06);
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: #78350F;
+}
+
+/* Crisp sharp 45-degree pointer notch connecting bubble up to the page sheet */
+.unloc-bubble::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 16px;
+  width: 8px;
+  height: 8px;
+  background: #FAF8F5;
+  border-top: 1px dashed rgba(180, 83, 9, 0.55);
+  border-left: 1px dashed rgba(180, 83, 9, 0.55);
+  transform: rotate(45deg);
+}
+
+.unloc-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unloc-global-card {
+  position: absolute;
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFFDF9,
+    #FFFDF9 10px,
+    #FBF7EE 10px,
+    #FBF7EE 20px
+  );
+  border: 1.5px dashed #D97706;
+  border-left: 4px solid #B45309;
+  box-shadow: var(--elev-overflow);
+  padding: 14px 16px;
+  z-index: 35;
+}
+
+.unloc-global-card.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.unloc-global-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.unloc-global-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #78350F;
+}
+
+.unloc-global-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #92400E;
+  line-height: 1.45;
+}
+
+.unloc-global-note {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #57534E;
+}
+
+.pop-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #1E293B;
+  padding: 2px 6px;
+}
+
+/* Non-Linear Edit Inspector Drawer (hidden unless Edit Mode is toggled ON) */
+.inspector {
+  position: fixed;
+  top: 40px;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  background: #FFFFFF;
+  border-left: 1px solid rgba(15, 23, 42, 0.16);
+  box-shadow: -4px 0 24px rgba(15, 23, 42, 0.08);
+  z-index: 880;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 14px 16px;
+  gap: 14px;
+}
+
+body.edit-mode-on .inspector {
+  display: flex;
+}
+
+.insp-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.insp-empty {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.insp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.insp-section h4 {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--subtle);
+  text-transform: uppercase;
+}
+
+.insp-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.insp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.insp-field label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.insp-field input,
+.insp-field textarea,
+.insp-field select {
+  width: 100%;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--ink);
+  font-size: 12px;
+  padding: 5px 7px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.insp-field textarea {
+  font-family: inherit;
+  min-height: 76px;
+  resize: vertical;
+}
+
+.insp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.insp-btn {
+  appearance: none;
+  border: 1px solid #0F172A;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.insp-btn.secondary {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #CBD5E1;
+}
+
+/* Static full-canvas export mode (?export=1) */
+body.export-mode {
+  overflow: visible !important;
+  width: auto;
+  height: auto;
+}
+
+body.export-mode .hud-bar,
+body.export-mode .inspector {
+  display: none !important;
+}
+
+body.export-mode #viewport {
+  position: relative;
+  top: 0;
+  overflow: visible;
+  cursor: default;
+}
+
+body.export-mode #world {
+  position: relative;
+  transform-origin: 0 0;
+}

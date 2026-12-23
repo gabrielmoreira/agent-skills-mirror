@@ -1,0 +1,54 @@
+---
+date: 2026-12-21 21:30
+user_instruction: "对开源仓库的文本文档、backlog 与代码注释做精简和文风整理（不改动知识库正文），参考消除生造词（Gemini 4 用）与去机器味方向，去掉非必要举例、减少列表堆砌并改写生造压缩词"
+style: "消除生造词（Gemini 4 用）"
+---
+
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,12 +1,6 @@
+-面向写作风格拆解、保真改写合成、多轮对比微调、配方积累与三维风味轮可视化的复合型 Agent 技能工程。
+-
+-项目把文本处理拆分为「原意基底」（事与物、理与序、情与态、意与效）和分布在五个波长层面（`skeleton`、`macro`、`meso`、`micro`、`pragmatic`）的风格分量，支持以纯 Markdown 技能与本地术语库的形式直接挂载到 Coding Agent 使用。
+-
+-## 复合技能结构
+-
+-技能主体位于 `skills/writing-fft/`，采用纯 Markdown、分层术语知识库与配方目录构成的自包含结构：
++本项目把文章处理分成两层。一层是文章原本要传达的内容，包括事实、逻辑、立场和表达目的；另一层是分布在五个层面上的写作风格，从篇章结构、句式节奏一直到用词和整体语气。主体以纯 Markdown 技能和本地术语库的方式组织，可以直接挂载到 Coding Agent 中使用。
++
++## 技能组成
++
++技能主体放在 `skills/writing-fft/`，由顶层路由、七个按需加载的子技能、三份方法论参考、术语知识库和配方目录组成。
+
+diff --git a/specs/01-domain-model-and-schemas.md b/specs/01-domain-model-and-schemas.md
+--- a/specs/01-domain-model-and-schemas.md
++++ b/specs/01-domain-model-and-schemas.md
+@@ -1,8 +1,4 @@
+-## 严禁触碰的反模式禁忌
+-- ❌ 在 `analyze` 或 `synth` 缺乏确定性脚本时凭空捏造精确统计数值（如编造「句长标准差 4.2」「变异系数 0.15」） → ✅ 只引用原文逐字证据句与肉眼可核验的句式、标点、节奏对比。
+-- ❌ 在 `recipes/` 中保存未脱敏的工作文档真实公司名、人名或敏感业务数据 → ✅ 沉淀 `diff` 锚点前必须先将专有实体替换为通用占位或省略结构。
++在没有运行确定性统计脚本时，禁止编造精确统计数值，只基于原文逐字句段做结构判断。
++所有进入 `recipes/` 的修改样本必须先脱敏，把真实公司名、人名、项目代号与敏感数据替换为通用占位内容，不得仅保存术语名称列表。
+
+diff --git a/pipelines/common.py b/pipelines/common.py
+--- a/pipelines/common.py
++++ b/pipelines/common.py
+@@ -1,6 +1,6 @@
+-"""writing-fft 离线预设知识库抓取、缓存、门禁检测与 Markdown 落盘公共模块。"""
+-"""触发访问门禁、反爬挑战或付费墙时抛出的停机异常。"""
+-"""单域名串行限速、本地缓存优先、门禁即停抓取器。"""
+-# 兼容极少数原站正文直接在 <p> 内写了 Markdown 标题（如 ...）
++"""writing-fft 离线预设知识库抓取、缓存与 Markdown 写入模块。"""
++"""遇到访问限制、反爬挑战或付费墙时抛出的异常。"""
++"""单域名串行限速抓取器，优先复用本地缓存，遇访问限制时停止。"""
++# 兼容正文直接在 <p> 内含 Markdown 标题的情况
+
+diff --git a/viewer/src/components/FlavorWheel3D.tsx b/viewer/src/components/FlavorWheel3D.tsx
+--- a/viewer/src/components/FlavorWheel3D.tsx
++++ b/viewer/src/components/FlavorWheel3D.tsx
+@@ -1,4 +1,4 @@
+-// 3. 按切面组织已排好角度的词条，并将 viz 配方中的专科库/自定义词条动态挂接到对应切面
+-// 预生成负向 (-1) 专用的红底斜纹图案，让负向在颜色与填充纹理上都一目了然
++// 按波长切面排布词条，并将推送配方中的其余词条加入对应切面
++// 预生成负向 (-1) 专用的红底斜纹图案

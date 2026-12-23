@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `unclecatvn/agent-skills` — 26 default patterns, 0 followed patterns, 99 file(s) materialized.
+Mirror of `unclecatvn/agent-skills` — 26 default patterns, 0 followed patterns, 121 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `unclecatvn/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 99 |
+| Files         | 121 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -153,11 +153,33 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 92 | ✓ | [`skills/odoo-19.0/references/odoo-19-translation-guide.md`](skills/odoo-19.0/references/odoo-19-translation-guide.md) |
 | 93 | ✓ | [`skills/odoo-19.0/references/odoo-19-view-guide.md`](skills/odoo-19.0/references/odoo-19-view-guide.md) |
 | 94 | ✓ | [`skills/odoo-19.0/SKILL.md`](skills/odoo-19.0/SKILL.md) |
-| 95 | ✓ | [`skills/odoo-commit/SKILL.md`](skills/odoo-commit/SKILL.md) |
-| 96 | ✓ | [`skills/odoo-workflow/references/definition-of-done.md`](skills/odoo-workflow/references/definition-of-done.md) |
-| 97 | ✓ | [`skills/odoo-workflow/scripts/odoo_trace.py`](skills/odoo-workflow/scripts/odoo_trace.py) |
-| 98 | ✓ | [`skills/odoo-workflow/SKILL.md`](skills/odoo-workflow/SKILL.md) |
-| 99 | ✓ | [`skills/odoo-workflow/templates/CLAUDE.md`](skills/odoo-workflow/templates/CLAUDE.md) |
+| 95 | ✓ | [`skills/odoo-20.0/AGENTS.md`](skills/odoo-20.0/AGENTS.md) |
+| 96 | ✓ | [`skills/odoo-20.0/CLAUDE.md`](skills/odoo-20.0/CLAUDE.md) |
+| 97 | ✓ | [`skills/odoo-20.0/references/api-highlights.md`](skills/odoo-20.0/references/api-highlights.md) |
+| 98 | ✓ | [`skills/odoo-20.0/references/odoo-20-actions-guide.md`](skills/odoo-20.0/references/odoo-20-actions-guide.md) |
+| 99 | ✓ | [`skills/odoo-20.0/references/odoo-20-controller-guide.md`](skills/odoo-20.0/references/odoo-20-controller-guide.md) |
+| 100 | ✓ | [`skills/odoo-20.0/references/odoo-20-data-guide.md`](skills/odoo-20.0/references/odoo-20-data-guide.md) |
+| 101 | ✓ | [`skills/odoo-20.0/references/odoo-20-decorator-guide.md`](skills/odoo-20.0/references/odoo-20-decorator-guide.md) |
+| 102 | ✓ | [`skills/odoo-20.0/references/odoo-20-development-guide.md`](skills/odoo-20.0/references/odoo-20-development-guide.md) |
+| 103 | ✓ | [`skills/odoo-20.0/references/odoo-20-field-guide.md`](skills/odoo-20.0/references/odoo-20-field-guide.md) |
+| 104 | ✓ | [`skills/odoo-20.0/references/odoo-20-manifest-guide.md`](skills/odoo-20.0/references/odoo-20-manifest-guide.md) |
+| 105 | ✓ | [`skills/odoo-20.0/references/odoo-20-migration-guide.md`](skills/odoo-20.0/references/odoo-20-migration-guide.md) |
+| 106 | ✓ | [`skills/odoo-20.0/references/odoo-20-mixins-guide.md`](skills/odoo-20.0/references/odoo-20-mixins-guide.md) |
+| 107 | ✓ | [`skills/odoo-20.0/references/odoo-20-model-guide.md`](skills/odoo-20.0/references/odoo-20-model-guide.md) |
+| 108 | ✓ | [`skills/odoo-20.0/references/odoo-20-owl-guide.md`](skills/odoo-20.0/references/odoo-20-owl-guide.md) |
+| 109 | ✓ | [`skills/odoo-20.0/references/odoo-20-performance-guide.md`](skills/odoo-20.0/references/odoo-20-performance-guide.md) |
+| 110 | ✓ | [`skills/odoo-20.0/references/odoo-20-reports-guide.md`](skills/odoo-20.0/references/odoo-20-reports-guide.md) |
+| 111 | ✓ | [`skills/odoo-20.0/references/odoo-20-security-guide.md`](skills/odoo-20.0/references/odoo-20-security-guide.md) |
+| 112 | ✓ | [`skills/odoo-20.0/references/odoo-20-testing-guide.md`](skills/odoo-20.0/references/odoo-20-testing-guide.md) |
+| 113 | ✓ | [`skills/odoo-20.0/references/odoo-20-transaction-guide.md`](skills/odoo-20.0/references/odoo-20-transaction-guide.md) |
+| 114 | ✓ | [`skills/odoo-20.0/references/odoo-20-translation-guide.md`](skills/odoo-20.0/references/odoo-20-translation-guide.md) |
+| 115 | ✓ | [`skills/odoo-20.0/references/odoo-20-view-guide.md`](skills/odoo-20.0/references/odoo-20-view-guide.md) |
+| 116 | ✓ | [`skills/odoo-20.0/SKILL.md`](skills/odoo-20.0/SKILL.md) |
+| 117 | ✓ | [`skills/odoo-commit/SKILL.md`](skills/odoo-commit/SKILL.md) |
+| 118 | ✓ | [`skills/odoo-workflow/references/definition-of-done.md`](skills/odoo-workflow/references/definition-of-done.md) |
+| 119 | ✓ | [`skills/odoo-workflow/scripts/odoo_trace.py`](skills/odoo-workflow/scripts/odoo_trace.py) |
+| 120 | ✓ | [`skills/odoo-workflow/SKILL.md`](skills/odoo-workflow/SKILL.md) |
+| 121 | ✓ | [`skills/odoo-workflow/templates/CLAUDE.md`](skills/odoo-workflow/templates/CLAUDE.md) |
 
 ---
 

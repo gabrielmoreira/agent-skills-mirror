@@ -11,7 +11,7 @@ Copybook's 17 tips on models and cost, most saved first. Each tip's text, where 
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 140 tips.
+- If none fits, say so and suggest copybook, which looks through all 142 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -24,7 +24,7 @@ Copybook's 17 tips on models and cost, most saved first. Each tip's text, where 
 | [Setup review by OpenAI's GPT-6.3 Astra guide](references/gpt-6-3-astra-setup-review.md) `gpt-6-3-astra-setup-review` | Prompts, rules and API calls not updated for GPT-6.3 Astra: broad style rules and Pro or Ultrafast configs flagged, a diff each. |
 | [hillclimb: a cheaper Claude API feature](references/hillclimb-a-cheaper-feature.md) `hillclimb-a-cheaper-feature` | Your costliest Claude API feature: a test set first, then cheaper models and lower effort step by step while accuracy holds. |
 | [Fable 5.2 agent tree with Opus 5.5 and Haiku](references/fable-5-2-agent-tree.md) `fable-5-2-agent-tree` | Picking a model and effort per role: Haiku 5.5 finds files and runs tests, Opus 5.5 edits code, Fable on high only if stuck. |
-| [/advisor: Sonnet 5.5 works, Opus on call](references/advisor-opus-on-call.md) `advisor-opus-on-call` | \$20 plan on Opus 5.5 by default: Haiku reads code, looks up docs; Opus advises before plans, on repeat errors, before 'done'. |
+| [/advisor: Sonnet 5.5 works, Opus on call](references/advisor-opus-on-call.md) `advisor-opus-on-call` | \$20 plan on Opus by default: Haiku reads, Sonnet works, Opus advises, until Claude Code turns /advisor off on 5 January 2027. |
 | [CLAUDE.md old-rules review for Fable 5.2](references/old-rules-review-for-fable-5-2.md) `old-rules-review-for-fable-5-2` | Old-model rules work against Fable 5.2: delegation, think-less, style and 'never' lines quoted, fixes listed; 10 of 10 runs vs 0. |
 | [3 habits burning your Claude Code usage](references/3-habits-burning-your-usage.md) `3-habits-burning-your-usage` | Keep hitting the usage limit: 7 days of session logs scanned, the 3 costliest habits and their share, rules to plug them. |
 | [Fable main, Opus subagents: 3 settings](references/fable-main-opus-subagents.md) `fable-main-opus-subagents` | Fable quota going fast: 3 settings send reading and lookups to half-price Opus subagents; Fable keeps the judgment. |

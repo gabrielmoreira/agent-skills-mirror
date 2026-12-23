@@ -5,7 +5,7 @@ Advice with no research behind it: 25-40 competitors indexed, recurring complain
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5, with what you want to build in the blank.
+2. Send it to Opus, with what you want to build in the blank.
 3. You get: Two files in market/, then the strongest case for your chosen direction and where it will die.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

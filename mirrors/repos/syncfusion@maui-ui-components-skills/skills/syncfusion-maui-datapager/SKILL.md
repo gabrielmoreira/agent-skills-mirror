@@ -1,6 +1,6 @@
 ---
 name: syncfusion-maui-datapager
-description: Implement and customize Syncfusion .NET MAUI DataPager (SfDataPager) for paginating large datasets into manageable pages. Use when working with MAUI paging, SfDataPager, normal or on-demand paging, numeric buttons, navigation buttons, page navigation, PageChanging or PageChanged events, or styling the pager.
+description: Implement and customize Syncfusion .NET MAUI DataPager (SfDataPager) for paginating large datasets into manageable pages. Use when working with MAUI paging, SfDataPager, normal or on-demand paging, numeric buttons, navigation buttons, page navigation, PageChanging or PageChanged events, page navigation commands, button templates, or styling the pager.
 metadata:
   author: "Syncfusion Inc"
   version: "36.1.28"
@@ -20,6 +20,8 @@ Use this skill when you need to:
 - Control button shape, size, font size, or orientation
 - Style the pager with custom colors or button templates
 - Handle page navigation events (PageChanging, PageChanged)
+- Respond to page navigation from a ViewModel with commands (NavigateToFirstPageCommand, NavigateToPageCommand, etc.)
+- Replace navigation and numeric button content with templates (NumericButtonTemplate, FirstPageButtonTemplate, etc.)
 - Navigate pages programmatically (MoveToFirstPage, MoveToPage, etc.)
 - Enable auto-ellipsis for large page ranges
 - Optimize memory for very large datasets with ResetCache
@@ -38,6 +40,8 @@ Use this skill when you need to:
 - Auto-ellipsis support for large page ranges
 - Comprehensive style and template customization via `DataPagerStyle`
 - PageChanging and PageChanged events
+- Page navigation commands for MVVM (NavigateToFirstPageCommand, NavigateToPreviousPageCommand, NavigateToNextPageCommand, NavigateToLastPageCommand, NavigateToPageCommand)
+- Templates for navigation buttons and numeric buttons (including DataTemplateSelector for numeric buttons)
 - Memory optimization with ResetCache for on-demand paging
 
 **Data Flow:**
@@ -75,10 +79,13 @@ Use this skill when you need to:
 - ButtonShape (Rectangle, Circle)
 - NumericButtonsGenerateMode (Auto, explicit via NumericButtonCount)
 - ButtonSize and ButtonFontSize
+- ButtonSpacing
 - DisplayMode (None, First, Last, Previous, Next, Numeric, and combinations)
 - AutoEllipsisMode (None, Before, After, Both)
 - AutoEllipsisText customization
 - Orientation (Horizontal, Vertical)
+- Navigation button templates (FirstPageButtonTemplate, PreviousPageButtonTemplate, NextPageButtonTemplate, LastPageButtonTemplate)
+- Numeric button template (NumericButtonTemplate, BindingContextHelper.PageNumber, DataTemplateSelector)
 
 ### Appearance & Styling
 📄 **Read:** [references/appearance.md](references/appearance.md)
@@ -94,6 +101,8 @@ Use this skill when you need to:
 - PageChanged event (PageChangedEventArgs: OldPageIndex, NewPageIndex)
 - When to use each event (before vs after navigation)
 - Event handler signatures and wiring (XAML and C#)
+- Page navigation commands (NavigateToFirstPageCommand, NavigateToPreviousPageCommand, NavigateToNextPageCommand, NavigateToLastPageCommand, NavigateToPageCommand, NavigateToPageCommandParameter)
+- When commands run and do not run, command parameters, MVVM ViewModel example
 
 ## Quick Start
 
@@ -196,6 +205,28 @@ dataPager.MoveToPage(5);
 dataPager.MoveToPage(5, 300, true);
 ```
 
+### React to navigation from a ViewModel
+
+```csharp
+dataPager.NavigateToNextPageCommand = viewModel.NextPageCommand;
+dataPager.NavigateToPageCommand = viewModel.GoToPageCommand; // receives zero-based page index
+```
+
+Commands run after navigation succeeds; they do not trigger navigation themselves.
+
+### Template the numeric buttons
+
+```xaml
+<pager:SfDataPager PageSize="15" Source="{Binding Orders}">
+    <pager:SfDataPager.NumericButtonTemplate>
+        <DataTemplate>
+            <Label Text="{Binding PageNumber, StringFormat='P{0}'}"
+                   HorizontalOptions="Center" VerticalOptions="Center" />
+        </DataTemplate>
+    </pager:SfDataPager.NumericButtonTemplate>
+</pager:SfDataPager>
+```
+
 ### Style the pager
 
 ```csharp
@@ -214,5 +245,7 @@ dataPager.DefaultStyle = style;
 | Set up the DataPager for the first time | `references/getting-started.md` |
 | Choose normal vs on-demand paging or navigate pages | `references/paging-modes.md` |
 | Change button shape, size, display mode, ellipsis, or orientation | `references/customization.md` |
+| Replace navigation or numeric button content with templates | `references/customization.md` |
+| Run ViewModel commands after page navigation | `references/events.md` |
 | Apply colors, styles, or button templates | `references/appearance.md` |
 | Handle page change events | `references/events.md` |

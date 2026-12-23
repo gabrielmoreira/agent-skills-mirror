@@ -21,7 +21,7 @@ This guide covers the complete setup process for the Syncfusion .NET MAUI Schedu
 2. Choose the **.NET MAUI App** template
 3. Name your project (e.g., "MySchedulerApp")
 4. Choose a location and click **Next**
-5. Select the .NET framework version (7.0 or later)
+5. Select the .NET framework version (.NET 9 or later; .NET 10 and .NET 11 are supported)
 6. Click **Create**
 
 #### Using Visual Studio Code

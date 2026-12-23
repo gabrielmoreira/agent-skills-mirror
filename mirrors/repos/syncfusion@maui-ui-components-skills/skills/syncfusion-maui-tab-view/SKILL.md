@@ -72,6 +72,7 @@ The Syncfusion .NET MAUI Tab View (SfTabView) is an advanced tab navigation cont
 ### Tab Item Configuration
 📄 **Read:** [references/tab-item-configuration.md](references/tab-item-configuration.md)
 - Header content with text and icons
+- Custom header views using HeaderContent (any .NET MAUI view as the tab header)
 - ImagePosition for icon placement (Left, Top, Right, Bottom)
 - Font and text styling (FontSize, FontFamily, FontAttributes, TextColor)
 - Badge and notification indicators with BadgeText and BadgeSettings
@@ -103,6 +104,7 @@ The Syncfusion .NET MAUI Tab View (SfTabView) is an advanced tab navigation cont
 📄 **Read:** [references/swiping-gestures.md](references/swiping-gestures.md)
 - Enabling swipe navigation
 - EnableSwiping property
+- SwipingSensitivity to control swipe gesture sensitivity (default 5)
 - Touch gesture configuration
 - Platform-specific behavior
 - Accessibility considerations

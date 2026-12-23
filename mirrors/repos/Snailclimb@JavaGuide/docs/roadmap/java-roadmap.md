@@ -337,7 +337,7 @@ MongoDB 作为 Java 后端开发来说，是可选择性学习的，用的不多
 
 另外，你可以看看这篇 [Git 极简入门](https://javaguide.cn/tools/git/git-intro.html) ，像版本控制和 Git 的相关概念、Git 常见操作这篇文章都有介绍到。
 
-如果想要详细了解 Git 的话，可以看看[《Pro Git》](https://www.progit.cn/ "《Pro Git》")这本书，介绍的非常全面，免费，支持阅读，并且有中文版！
+如果想要详细了解 Git 的话，可以看看[《Pro Git》](https://git-scm.com/book/zh/v2 "《Pro Git》")这本书，介绍的非常全面，免费，支持阅读，并且有中文版！
 
 ![](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/20210423183640734.png)
 
@@ -399,7 +399,7 @@ Docker 常见概念解读，可以看 JavaGuide 的这篇[Docker 基本概念解
 
 准备 Java 后端面试，我建议先学会跟前端联调。用户点了查询按钮，在浏览器的 Network 面板里能看到什么？请求发往哪个地址、用什么方法、传了哪些参数，服务端返回的 [HTTP 状态码](../cs-basics/network/http-status-codes.md)和响应体分别是什么？
 
-如果你还想自己写页面，可以按[后端开发者全栈学习路线](./full-stack-roadmap.md)补 HTML、CSS、JavaScript，再根据项目选 Vue 或 React。打算借助 AI 写页面的朋友，可以先看[后端开发者必知的 JavaScript 和 TypeScript 核心知识](../full-stack/javascript-typescript-for-backend.md)，再挑几道[前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)练练手。
+如果你还想自己写页面，可以按[后端开发者全栈学习路线](./full-stack-roadmap.md)补 HTML、CSS、JavaScript，再根据项目选 Vue 或 React。打算借助 AI 写页面的朋友，可以先看[后端开发者需要掌握哪些 JavaScript 和 TypeScript 知识？](../full-stack/javascript-typescript-for-backend.md)，再挑几道[前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)练练手。
 
 查 JavaScript 语法和 API，我推荐用 [MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)。想系统学一遍的话，可以看开源教程[《The Modern JavaScript Tutorial》](https://javascript.info/)。
 

@@ -126,7 +126,7 @@ Confirm the second JSON line lists all 4 tools: `eval`, `inspect`, `tx`, and `ex
 
 ## 5. Install the Agent Skill (`SKILL.md`, optional)
 
-Sculta ships a compact Agent Skill ([`SKILL.md`](https://raw.githubusercontent.com/wrong-nebula/sculta/main/SKILL.md)) with verified recipes and token-efficient modeling rules. Ask the person whether they want it installed:
+Sculta ships a compact Agent Skill ([`skills/sculta/SKILL.md`](https://raw.githubusercontent.com/wrong-nebula/sculta/main/skills/sculta/SKILL.md)) with verified recipes and token-efficient modeling rules. Ask the person whether they want it installed:
 
 - **Project-local:** `.agents/skills/sculta/SKILL.md`
 - **User-global:** `~/.agents/skills/sculta/SKILL.md` (requires explicit approval since it is outside the workspace)
@@ -135,10 +135,10 @@ Install with:
 
 ```sh
 mkdir -p .agents/skills/sculta
-curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/SKILL.md -o .agents/skills/sculta/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/skills/sculta/SKILL.md -o .agents/skills/sculta/SKILL.md
 ```
 
-(On Path B, you may copy `~/src/sculta/SKILL.md` instead of curling.)
+(On Path B, you may copy `~/src/sculta/skills/sculta/SKILL.md` instead of curling.)
 
 **Check:** `head -n 5 .agents/skills/sculta/SKILL.md` shows `name: sculta`.
 

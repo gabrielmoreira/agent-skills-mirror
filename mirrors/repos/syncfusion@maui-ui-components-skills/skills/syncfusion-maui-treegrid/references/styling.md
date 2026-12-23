@@ -322,6 +322,29 @@ treeGrid.DefaultStyle.HeaderGridLineColor = Color.FromArgb("#219ebc");
 treeGrid.DefaultStyle.GridLineColor = Color.FromArgb("#219ebc");
 ```
 
+### Stroke thickness
+
+Customize the grid line stroke thickness of column header and data row cells using `TreeGridStyle.GridLineStrokeThickness` and `TreeGridStyle.HeaderGridLineStrokeThickness`:
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       GridLinesVisibility="Both"
+                       HeaderGridLinesVisibility="Both">
+    <syncfusion:SfTreeGrid.DefaultStyle>
+        <syncfusion:TreeGridStyle HeaderGridLineStrokeThickness="3"
+                                  GridLineStrokeThickness="3"/>
+    </syncfusion:SfTreeGrid.DefaultStyle>
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+treeGrid.GridLinesVisibility = TreeGridLinesVisibility.Both;
+treeGrid.HeaderGridLinesVisibility = TreeGridLinesVisibility.Both;
+treeGrid.DefaultStyle.HeaderGridLineStrokeThickness = 3;
+treeGrid.DefaultStyle.GridLineStrokeThickness = 3;
+```
+
 ### Choosing a styling approach
 
 | Need | Approach |

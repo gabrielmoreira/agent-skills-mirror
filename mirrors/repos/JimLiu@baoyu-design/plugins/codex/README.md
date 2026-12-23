@@ -158,12 +158,17 @@ In Codex Desktop with MCP Apps, ask “Use Open Artifacts to make a three-slide 
 After creating or updating an artifact, the agent calls `ShowArtifact {url}` by default for a read-only preview.
 It also opens `view_url` in the built-in browser when available and includes the link in its reply.
 
-- Choose **Refresh** to see changes. Only the card calls the read-only `ArtifactPreview` tool.
-- In **Slides**, use the buttons or arrow keys to turn pages. **Open in browser** takes you to the current slide.
+- Changes show by themselves while the card is on screen; **Refresh** takes a new picture now. Only the card calls the
+  read-only `ArtifactPreview` tool.
+- Use the buttons or arrow keys to turn pages: slides, a design's artboards, whiteboard pages, spreadsheet and doc tabs,
+  a film's scenes, or a long page by the screen. **Open in browser** takes you to the current one.
 - In **Data**, switch between saved datasets and numeric columns, then select a bar to see its value.
   The chart shows up to the first 50 rows from a local CSV, TSV or JSON file or a shared table.
   Open the full dashboard for its own charts, scripts, live queries and filters.
 
-Choose **Open in browser** to edit or comment, even if local Chromium cannot render an image. Codex uses its
-*Local URL open destination* setting. If opening the link fails, copy the address from the card.
+Choose **Open in browser** to edit or comment, even if local Chromium cannot render an image. Then **Send comments** on
+the card asks Codex to read them; if there are none, the button says **No comments yet**, and if Codex does not take the
+message, the card shows it to copy. The card's button opens your default browser: the app does not open this computer's
+addresses from a card, so Open Artifacts does. If nothing opens, copy the address from the card. Links in the
+conversation follow Codex's *Local URL open destination* setting.
 With no `url`, `ShowArtifact` offers to open the library. CLI sessions without MCP Apps use the page link.

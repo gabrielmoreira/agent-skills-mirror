@@ -6,7 +6,8 @@ identical standalone copies ship in VCP Screener, Exposure Coach,
 Downtrend Duration Analyzer, Stockbee Momentum Burst Screener,
 Stockbee Exhaustion Hammer Screener, Market Breadth Analyzer,
 Uptrend Analyzer, CANSLIM Screener, Dividend Growth Pullback Screener,
-Earnings Trade Analyzer, PEAD Screener, Value Dividend Screener and Pair Trade Screener.
+Earnings Trade Analyzer, PEAD Screener, Value Dividend Screener, Pair Trade Screener,
+Stockbee 20% Study and Kanchi Dividend SOP.
 
 ```json
 {
@@ -385,12 +386,73 @@ for the evaluated subset. Fewer than two usable histories produces a JSON
 coverage line on stdout and exits 1 without writing a file. A failed sector
 lookup exits before a symbol universe is known, with a reason on stderr.
 
+## Thirteenth producer: Stockbee 20% study scanning
+
+`stockbee-20pct-study/scripts/run_20pct_study.py scan` counts the declared
+universe once per symbol: the symbols the offline `--prices-json` file names
+(including entries without usable rows), the explicit `--symbols`, or the
+filtered `--fmp-universe` rows. `enrich`, `update-outcomes`, `summarize` and
+`backfill` consume recorded events rather than a screening universe and do not
+emit the block.
+
+A symbol is evaluated when it reaches a scan decision: an event, a threshold,
+price or dollar-volume rejection, or `insufficient_lookback`. Short histories
+stay legitimate decisions under this skill's documented zero-result contract.
+An offline null or empty list and an empty FMP list are `missing_data`.
+Malformed offline entries and nonempty histories without a valid bar are
+`invalid_data`. A failed FMP fetch or a non-list response is `provider_error`. A
+symbol with no bar on or before `--as-of` is `no_completed_price_data`.
+`--fmp-universe` history failures and `no_as_of_bar` were already counted by
+`explain_empty_scan`; coverage now gives the same split by symbol.
+
+JSON carries the block at the top level. Markdown and stdout show evaluated / total
+and the reasons for unevaluated symbols. A zero-event run with `partial` or
+`not_evaluable` coverage says **undetermined**. `scan --fmp-universe` still
+emits its single `ZERO_RESULT_REASON=<code>` line: `incomplete_evaluation`
+when the coverage verdict is not `complete`, `no_20pct_events` when it is.
+`--prices-json` and `--symbols` runs keep exit 0 and emit no `ZERO_RESULT_REASON` line.
+
+## Fourteenth producer: Kanchi dividend entry signals
+
+`kanchi-dividend-sop/scripts/build_entry_signals.py` counts the distinct tickers
+from `--tickers` or `--input`. `build_sop_plan.py` renders a plan template without
+market data and does not emit the block.
+
+A ticker is evaluated when Step 1 rejects it (`FAIL`) on measured evidence, or
+when Step 5 computes `TRIGGERED` or `WAIT` from a usable price and a buy target.
+A below-floor rejection needs a finite positive price; a cut, suspension or
+variable policy needs only the dividend rows. A confirmed empty dividend list
+rejects a ticker that has a quote or a profile. Without either, the provider does
+not know the symbol and the ticker is not evaluated. Without `--yield-floor`
+Step 1 is off, so only the Step 5 signal or a confirmed empty list decides.
+
+Every other ticker gets one reason, from the first input that stopped it in this
+order: dividends, quote, five-year yield history. Failed requests are
+`plan_gated` (HTTP 402), `rate_limited` or `provider_error`. An empty response is
+`missing_data`; an unreadable one, or a price that is not finite and positive, is
+`invalid_data`. Too few regular payments, or less than five years of prices or
+dividends, is `insufficient_history`. `split_basis_unverified` and
+`latest_dividend_unconfirmed` keep the names the row already uses. A payment
+history without a cadence is `analysis_failed`. Rows supplied through
+`--yield-history-json` replace the fetched ones, so their requests do not count.
+
+Payout safety and the event scan are not part of the count. FMP does not provide
+adjusted EPS, so counting them would leave every run incomplete. Their gaps stay
+on the row as `pre_order_blockers`, and `complete` coverage does not make a row
+`order_ready`.
+
+JSON carries the block at the top level, and an unevaluated row names its reason
+in `not_evaluated_reason`. Markdown and stdout show evaluated / total, the verdict
+and the reasons beside the ticker count. An incomplete run without a `TRIGGERED`
+ticker says **undetermined**. Exit codes are unchanged: exit zero means the
+reports were written.
+
 ## Pending producers
 
 The remaining #923 producers are pending separate batches.
-US Undervalued Growth and Kanchi Dividend SOP need accounting across their
-multi-stage filters. Parabolic Short, Theme Detector and Stockbee
-20% Study need definitions for their distinct screening units and modes.
+US Undervalued Growth needs accounting across its multi-stage filters.
+Parabolic Short and Theme Detector need definitions for their distinct
+screening units and modes.
 Their reports do not yet provide this guarantee.
 
 ## Consumers and replay

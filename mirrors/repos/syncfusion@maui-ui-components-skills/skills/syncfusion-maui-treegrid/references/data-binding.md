@@ -9,12 +9,15 @@
 - [Expanding Nodes Programmatically](#expanding-nodes-programmatically)
 - [Collapsing Nodes Programmatically](#collapsing-nodes-programmatically)
 - [Node Expansion Events](#node-expansion-events)
+- [Expand/Collapse Based on a Mapping Property](#expandcollapse-based-on-a-mapping-property)
+- [ItemsSourceChanged Event](#itemssourcechanged-event)
+- [Binding Dynamic Data Objects](#binding-dynamic-data-objects)
 
 ## Overview
 
 The `SfTreeGrid` is designed to display self-relational and hierarchical data in a tree structure with columns. The `ItemsSource` property binds the control to a collection of objects, and the `ChildPropertyName` property establishes the hierarchical relationship.
 
-There are two ways to bind a data source to `SfTreeGrid`:
+There are three ways to bind a data source to `SfTreeGrid` (self-relational, nested collection, and dynamic data objects):
 - **Binding self-relational data** — uses `ParentPropertyName` and `ChildPropertyName`
 - **Binding nested collection** — uses only `ChildPropertyName`
 
@@ -366,17 +369,228 @@ private void treeGrid_NodeExpanding(object sender, TreeGridNodeExpandingEventArg
 }
 ```
 
+Cancel expansion for a specific node:
+
+```csharp
+private void treeGrid_NodeExpanding(object sender, TreeGridNodeExpandingEventArgs e)
+{
+    if ((e.Node as EmployeeInfo)?.ID == 2)
+    {
+        e.Cancel = true; // Prevent this specific node from expanding
+    }
+}
+```
+
 ### NodeCollapsing
 
-Triggered before a node is collapsed. Also cancelable via the `Cancel` property of `TreeGridNodeCollapsingEventArgs`. Use it to keep specific nodes expanded when business logic requires it.
+Triggered before a node is collapsed. Cancelable. `TreeGridNodeCollapsingEventArgs` contains `Cancel` (set to `true` to cancel the collapse) and `Node` (the node being collapsed). Use it to keep specific nodes expanded when business logic requires it.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       ChildPropertyName="Children"
+                       NodeCollapsing="treeGrid_NodeCollapsing"/>
+```
+
+```csharp
+treeGrid.NodeCollapsing += treeGrid_NodeCollapsing;
+
+private void treeGrid_NodeCollapsing(object sender, TreeGridNodeCollapsingEventArgs e)
+{
+    if ((e.Node as EmployeeInfo)?.ID == 1)
+    {
+        e.Cancel = true; // Prevent this specific node from collapsing
+    }
+}
+```
 
 ### NodeExpanded
 
-Triggered after a node is expanded successfully. It helps to get the details of the node that was expanded. 
+Triggered after a node is expanded successfully, with `TreeGridNodeExpandedEventArgs`. Use `e.Node` to get the expanded node and perform post-expansion work.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       ChildPropertyName="Children"
+                       NodeExpanded="treeGrid_NodeExpanded" />
+```
+
+```csharp
+treeGrid.NodeExpanded += treeGrid_NodeExpanded;
+
+private void treeGrid_NodeExpanded(object sender, TreeGridNodeExpandedEventArgs e)
+{
+    var expandedNode = e.Node;
+    Debug.WriteLine($"Node expanded: {expandedNode}");
+}
+```
 
 ### NodeCollapsed
 
-Triggered after a node is collapsed successfully. It helps to get the details of the node that was collapsed. 
+Triggered after a node is collapsed successfully, with `TreeGridNodeCollapsedEventArgs`. Use `e.Node` to get the collapsed node.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       ChildPropertyName="Children"
+                       NodeCollapsed="treeGrid_NodeCollapsed" />
+```
+
+```csharp
+treeGrid.NodeCollapsed += treeGrid_NodeCollapsed;
+
+private void treeGrid_NodeCollapsed(object sender, TreeGridNodeCollapsedEventArgs e)
+{
+    var collapsedNode = e.Node;
+    Debug.WriteLine($"Node collapsed: {collapsedNode}");
+}
+```
+
+### Collapse a specific node or a business object
+
+```csharp
+var node = treeGrid.View.Nodes[0];
+treeGrid.CollapseNode(node);
+
+// Collapse a particular node and all of its child nodes
+treeGrid.CollapseAllNodes(node);
+
+// Resolve the node from a data object and collapse it
+treeGrid.AutoExpandMode = TreeGridExpandMode.None;
+var data = employeeViewModel.EmployeDetails[0];
+var businessNode = this.treeGrid.View.Nodes.GetNode(data);
+treeGrid.CollapseNode(businessNode);
+```
+
+> **Note:** Source typos: its samples show `CollapseAll()` and `ExpandAllNode(int)`; the documented methods are `CollapseAllNodes()` and `ExpandAllNodes(int level)`.
+
+## Expand/Collapse Based on a Mapping Property
+
+Set `ExpandStateMappingName` to the name of a boolean property in the data object. The TreeGrid automatically expands or collapses a node when that property's value changes.
+
+```csharp
+public class EmployeeInfo : INotifyPropertyChanged
+{
+    private bool _isExpanded;
+
+    public bool IsExpanded
+    {
+        get { return _isExpanded; }
+        set { _isExpanded = value; OnPropertyChanged("IsExpanded"); }
+    }
+}
+```
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       ChildPropertyName="Children"
+                       ExpandStateMappingName="IsExpanded"
+                       AutoExpandMode="AllNodesExpanded" />
+```
+
+```csharp
+treeGrid.ExpandStateMappingName = "IsExpanded";
+```
+
+> **Note:** The mapped property must raise `INotifyPropertyChanged` so changes are reflected immediately; the TreeGrid listens to property changes on the data objects and updates the expand/collapse state.
+
+## ItemsSourceChanged Event
+
+`ItemsSourceChanged` occurs when the data source is changed through the `ItemsSource` property. Its args, `TreeGridItemsSourceChangedEventArgs`, contain:
+
+- `OldItems` — the previous data source
+- `NewItems` — the new data source
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding EmployeeCollection}"
+                       ChildPropertyName="Children"
+                       ItemsSourceChanged="treeGrid_ItemsSourceChanged"/>
+```
+
+```csharp
+treeGrid.ItemsSourceChanged += treeGrid_ItemsSourceChanged;
+
+private void treeGrid_ItemsSourceChanged(object sender, TreeGridItemsSourceChangedEventArgs e)
+{
+    var oldSource = e.OldItems;
+    var newSource = e.NewItems;
+}
+```
+
+## Binding Dynamic Data Objects
+
+`SfTreeGrid` supports binding to dynamic data objects such as `ExpandoObject`. The hierarchy is formed by `ChildPropertyName`, which refers to a member of the dynamic object holding its child collection. Member values are read and written through the public `TreeGridDynamicPropertiesProvider`, which the TreeGrid uses automatically when the data source is dynamic.
+
+```csharp
+using System.Collections.ObjectModel;
+using System.Dynamic;
+
+public class EmployeeViewModel
+{
+    public ObservableCollection<ExpandoObject> Employees { get; set; }
+
+    public EmployeeViewModel()
+    {
+        Employees = new ObservableCollection<ExpandoObject>();
+
+        dynamic manager = new ExpandoObject();
+        manager.EmployeeID = 1;
+        manager.EmployeeName = "James Smith";
+        manager.Salary = 2000000d;
+        manager.Children = new ObservableCollection<ExpandoObject>();
+
+        dynamic employee = new ExpandoObject();
+        employee.EmployeeID = 2;
+        employee.EmployeeName = "Michael Fuller";
+        employee.Salary = 1200000d;
+        employee.Children = new ObservableCollection<ExpandoObject>();
+
+        manager.Children.Add(employee);
+        Employees.Add(manager);
+    }
+}
+```
+
+**Auto-generated columns:** when `AutoGenerateColumnsMode` is not `None`, a column is created for each member of the first dynamic item by value type: `TreeGridCheckBoxColumn` for `bool`, `TreeGridDateColumn` for `DateTime`, `TreeGridNumericColumn` for numeric types, `TreeGridTextColumn` for others. Members holding a collection (such as `Children`) are not generated as columns.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding Employees}"
+                       ChildPropertyName="Children" />
+```
+
+**Manually defined columns:** set `MappingName` to the member name in square brackets, such as `[EmployeeName]`.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding Employees}"
+                       ChildPropertyName="Children"
+                       ExpanderColumn="[EmployeeName]"
+                       AutoGenerateColumnsMode="None">
+    <syncfusion:SfTreeGrid.Columns>
+        <syncfusion:TreeGridNumericColumn MappingName="[EmployeeID]" HeaderText="Employee ID" />
+        <syncfusion:TreeGridTextColumn MappingName="[EmployeeName]" HeaderText="Employee Name" />
+        <syncfusion:TreeGridNumericColumn MappingName="[Salary]" HeaderText="Salary" />
+    </syncfusion:SfTreeGrid.Columns>
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+treeGrid.AutoGenerateColumnsMode = AutoGenerateColumnsMode.None;
+treeGrid.ExpanderColumn = "[EmployeeName]";
+treeGrid.Columns.Add(new TreeGridNumericColumn() { MappingName = "[EmployeeID]", HeaderText = "Employee ID" });
+treeGrid.Columns.Add(new TreeGridTextColumn() { MappingName = "[EmployeeName]", HeaderText = "Employee Name" });
+treeGrid.Columns.Add(new TreeGridNumericColumn() { MappingName = "[Salary]", HeaderText = "Salary" });
+```
+
+> **Note:** The TreeGrid removes the square brackets when it reads or writes the dynamic object value, including for sorting. The combination of dynamic data with filtering, searching, editing and self-relational binding (`ParentPropertyName`) is not confirmed in the source.
+
+| API | Description |
+|---|---|
+| `TreeGridDynamicPropertiesProvider` | Reads and writes values of dynamic objects. Derives from `TreeGridPropertiesProvider` and exposes `GetValue` and `SetValue` overloads. |
+| `TreeGridView.GetPropertyAccessProvider()` | Returns the provider used by the view, which is `TreeGridDynamicPropertiesProvider` for dynamic data. |
 
 ### Choosing a binding approach
 

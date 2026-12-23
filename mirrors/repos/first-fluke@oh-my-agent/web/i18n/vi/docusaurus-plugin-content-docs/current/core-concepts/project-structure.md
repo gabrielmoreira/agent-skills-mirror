@@ -231,10 +231,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -361,9 +358,9 @@ Entry `statusLine` vẫn dùng đường dẫn `bun` trực tiếp (hiển thị
 
 Thư mục `hooks/` của vendor **chỉ chứa các file được runtime thực thi hoặc đọc từ thư mục đó**. Chuỗi handler (phát hiện từ khóa, chế độ liên tục, skill injection, …) chạy trong process bên trong binary `oma` qua `oma hook run`; các file handler `.ts` được bundle vào CLI lúc build và KHÔNG được materialize vào thư mục vendor.
 
-**`oma-hook.sh`**: Script wrapper được tạo bởi `oma link`/`oma install`/`oma update`. Mọi event hook của vendor đi qua file này. Thứ tự resolve lúc runtime: `$OMA_BIN` (override rõ ràng) → `command -v oma` (PATH) → thư mục cài đặt quen thuộc như `$HOME/.bun/bin` và `$HOME/.local/share/mise/shims` (agent khởi chạy từ GUI nhận PATH tối thiểu) → `exit 0` (fail-open, không bao giờ block agent). Script không ghi thông tin riêng cho máy nên byte-identical với mọi developer và an toàn để commit. Truyền `"$@"` nguyên vẹn để các arg `--vendor`, `--event` và `--matcher` tới `oma hook run` không đổi. Có preamble self-dedup để ngăn double-fire khi cả cài đặt project và global cùng đăng ký một event.
+**`oma-hook.sh`**: Script wrapper được tạo bởi `oma link`/`oma install`/`oma update`. Mọi event hook của vendor đi qua file này. Thứ tự resolve lúc runtime: `$OMA_BIN` (override rõ ràng) → `command -v oma` (PATH) → thư mục cài đặt quen thuộc như `$HOME/.bun/bin` và `$HOME/.local/share/mise/shims` (agent khởi chạy từ GUI nhận PATH tối thiểu) → `exit 0` (fail-open, không bao giờ block agent). Script không ghi thông tin riêng cho máy nên byte-identical với mọi developer và an toàn để commit. Truyền `"$@"` nguyên vẹn để các arg `--vendor`, `--event` và `--matcher` tới `oma hook run` không đổi.
 
-**`hud.ts`**: Render chỉ báo `[OMA]` trên status bar, hiển thị tên model, mức dùng context (mã màu xanh/vàng/đỏ) và state workflow đang hoạt động. Được đăng ký trực tiếp dưới `statusLine` (không đi qua `oma hook run`) để giữ độ trễ render hot path. Chỉ materialize cho vendor có variant đăng ký `statusLine` hoặc event chỉ dành cho HUD (ví dụ claude, antigravity và qwen). Nó suy ra dialect vendor từ path đã cài, nên bản sao theo vendor có vai trò thực tế.
+**`hud.ts`**: Render chỉ báo `[OMA]` trên status bar, hiển thị tên model, mức dùng context (mã màu xanh/vàng/đỏ) và state workflow đang hoạt động. Được đăng ký trực tiếp dưới `statusLine` (không đi qua `oma hook run`) để giữ độ trễ render hot path.
 
 **`filter-test-output.sh`**: Shell filter cắt bớt output ồn của test runner. Handler test-filter trong process viết lại lệnh test Bash được phát hiện để pipe qua `<hookDir>/oma/filter-test-output.sh`, vì vậy file này được materialize cho mọi vendor có variant đăng ký `test-filter.ts` (tất cả trừ cursor).
 
@@ -373,7 +370,7 @@ Nguồn handler là SSOT tại `.agents/hooks/core/` và chạy trong process qu
 
 **`keyword-detector.ts`**: Handler thuần (`run(input, ctx): HandlerResult | null`) để phát hiện từ khóa. Logic:
 1. Làm sạch input (bỏ code block, chuỗi được trích dẫn, block system-echo được dán vào)
-2. Quét input đã làm sạch theo `keywords` trigger (literal) và `patterns` (regex)
+2. Quét input đã làm sạch theo `keywords` trigger
 3. Kiểm tra pattern thông tin trong cửa sổ 60 ký tự quanh mỗi match
 4. Áp dụng guard củng cố (suppress nếu cùng workflow đã trigger từ 2 lần trở lên trong 60 giây)
 5. Trả về result `context` chèn `[OMA WORKFLOW: ...]` hoặc `[OMA PERSISTENT MODE: ...]`
@@ -382,60 +379,18 @@ Nguồn handler là SSOT tại `.agents/hooks/core/` và chạy trong process qu
 
 **`scm-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse` (tool Bash/shell), từ chối `git add` các file có vẻ chứa secret. Thực thi `forbidden_patterns` trừ `allowed_exceptions` từ `.agents/skills/oma-scm/config/commit-config.yaml` (default nhúng khi thiếu config). Chạy trước `test-filter` trong chain của claude, codex, cursor, grok, kimi, kiro và qwen, cũng như trong bridge opencode (`tool.execute.before` throw để block) và bridge pi (`tool_call` trả về `{ block: true, reason }`); lệnh có tiền tố `OMA_SCM_ALLOW_SECRETS=1` bypass guard sau khi người dùng chấp thuận rõ ràng. Staging rộng (`git add -A` / `git add .`) cố ý không bị block, vì rule đó phụ thuộc vào consent của người dùng mà hook không quan sát được.
 
-**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob`. Lệnh shell chứa `OMA_CI_ALLOW_NATIVE=1` vẫn bypass được guard, nhưng chỉ như lối thoát dành cho operator khi tìm kiếm tài nguyên nằm ngoài project hoặc các path bị ignore mà guard không nhận ra. Lý do từ chối không nêu tiền tố này, và đó không phải đường fallback cho source của project.
+**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob`.
 
 **`triggers.json`**: Mapping keyword tới workflow, được inline tĩnh vào binary `oma` lúc build (source: `.agents/hooks/core/triggers.json`). Định nghĩa:
-- `workflows`: Map tên workflow tới `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` là phrase literal; `patterns` là raw regex string (compile với cờ `iu`). `explicit` (chỉ workflow liên tục) liệt kê các keyword được tính là lời gọi rõ ràng — chỉ các keyword này mới kích hoạt chế độ liên tục; mọi match khác được inject dưới dạng gợi ý.
+- `workflows`: Map tên workflow tới `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` liệt kê các tên khởi động workflow.
 - `informationalPatterns`: Phrase biểu thị câu hỏi (lọc khỏi auto-detection)
-- `excludedWorkflows`: Workflow yêu cầu gọi `/command` rõ ràng
 
-Các section ngôn ngữ trong `keywords`, `patterns` và `informationalPatterns` theo quy ước:
+Các section ngôn ngữ trong `keywords` và `informationalPatterns` theo quy ước:
 - `*`: Universal/English.
 - `en`: Về chức năng tương đương `*`.
 - `ko`/`ja`/`zh`/etc.: Cách diễn đạt theo ngôn ngữ cụ thể.
 
 Mọi section đều luôn được tải; setting `language` trong `.agents/oma-config.yaml` chỉ điều khiển ngôn ngữ phản hồi. Ranh giới từ phụ thuộc vào chính keyword: keyword ASCII khớp nguyên từ, keyword chứa văn bản không phải ASCII khớp như chuỗi con.
-
-#### Materialize theo vendor: before → after
-
-Các bản cài cũ sao chép **toàn bộ** tập `.agents/hooks/core/` (khoảng 20 file) vào thư mục hook của mỗi vendor, dù dispatch trong process khiến phần lớn trở thành file chết:
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-Bây giờ installer tạo whitelist từ JSON variant của vendor (`requiredVariantScripts` trong `cli/platform/hooks-composer.ts`) và chỉ materialize những gì vendor đó thực thi hoặc đọc. `oma-hook.sh` nằm ở gốc thư mục hook; các script khác nằm trong thư mục con `oma/`:
-
-<!-- oma-docs:ignore-start -->
-
-| Vendor | File được materialize | Lý do |
-|---|---|---|
-| claude, qwen | `oma-hook.sh`, `oma/hud.ts`, `oma/filter-test-output.sh` | statusLine + test-filter |
-| codex, grok, kiro | `oma-hook.sh`, `oma/filter-test-output.sh` | test-filter, không có statusLine |
-| cursor | `oma-hook.sh` | không có statusLine, không có test-filter |
-| commandcode | `oma-hook.sh` | Chỉ Stop, Command Code không có prompt event và PreToolUse không thể viết lại input ([hooks reference](https://commandcode.ai/docs/hooks/reference)) |
-| antigravity | không có (project), `hud.ts` + core hook được copy vào `~/.gemini/antigravity-cli/hooks/` | agy chỉ đọc setting từ HOME và workspace hook từ `.agents/hooks.json`, chạy handler trực tiếp từ `.agents/hooks/core/`; `.gemini/antigravity-cli/` trong project không bao giờ được tải (`homeOnly` variant flag) |
-| pi | toàn bộ tập `.agents/hooks/core/` dưới `.pi/extensions/oma/` | bridge pi spawn handler như subprocess thay vì dùng setting hook |
-
-<!-- oma-docs:ignore-end -->
-
-Thư mục đích được xóa trước khi copy, vì vậy chạy lại `oma install`/`oma update`/`oma link` trên cài đặt cũ sẽ tự dọn các file stale từ bản sao toàn bộ trước đó.
 
 #### Gỡ lỗi chuỗi handler độc lập
 

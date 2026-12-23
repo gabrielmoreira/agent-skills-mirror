@@ -2,12 +2,15 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Built-in ValidationMode](#built-in-validationmode)
+- [Validation Event Details](#validation-event-details)
 - [Cell Value Validation](#cell-value-validation)
 - [Row-Level Validation](#row-level-validation)
 - [Custom Validation Logic](#custom-validation-logic)
 - [IDataErrorInfo Support](#idataerrorinfo-support)
 - [INotifyDataErrorInfo Support](#inotifydataerrorinfo-support)
 - [Validation Display](#validation-display)
+- [Gotchas](#gotchas)
 
 ## Overview
 
@@ -15,6 +18,46 @@ DataGrid supports data validation to ensure data integrity. Validation can occur
 - **Cell level** - Validate individual cell values
 - **Row level** - Validate entire row data
 - **Custom logic** - Implement complex business rules
+
+## Built-in ValidationMode
+
+Built-in validation through `IDataErrorInfo`, `INotifyDataErrorInfo` and data annotations is enabled by setting `SfDataGrid.ValidationMode` or `DataGridColumn.ValidationMode`. Column-level mode takes priority over grid-level mode. When data is invalid, an error icon appears at the top right of the cell; hovering over it shows the error tip.
+
+```xaml
+<syncfusion:SfDataGrid x:Name="dataGrid"
+                       ItemsSource="{Binding Orders}"
+                       SelectionMode="Single"
+                       NavigationMode="Cell"
+                       AllowEditing="True"
+                       ValidationMode="InView"/>
+```
+
+```csharp
+dataGrid.ValidationMode = DataGridValidationMode.InView;
+```
+
+`DataGridValidationMode` values:
+- `InEdit` - shows error icon and tip, and blocks committing invalid data by not letting the user edit other cells.
+- `InView` - shows error icon and tip only.
+- `None` - disables built-in validation.
+
+> **Note:** `ValidationMode` is a static property set at initialization and applies throughout the data entry life cycle.
+
+Data annotation attributes (`Range`, `Required`, `StringLength`, `RegularExpression`) work with `ValidationMode` set to `InEdit` or `InView`; the attribute `ErrorMessage` is shown in the error tip.
+
+```csharp
+[RegularExpression(@"^[a-zA-Z]{1,40}$", ErrorMessage = "Numbers and special characters not allowed")]
+public string Customer { get; set; }
+```
+
+Customize the icon and tip: see [data-validation-customization.md](data-validation-customization.md) (`ErrorIconTemplate`, `ErrorTipTemplate`, `ErrorIconColor`, `ErrorTipBackground`, `ErrorTipTextColor`, master-details).
+
+## Validation Event Details
+
+- `CellValidating` fires when an edited cell commits or loses focus; if invalid, the user cannot move to other cells until fixed. `DataGridCellValidatingEventArgs`: `ColumnName`, `NewValue`, `IsValid`, `ErrorMessage`, `OriginalSource` (the DataGrid that fired it in nested grids).
+- `CellValidated` fires when the cell finished validating with valid data.
+- `RowValidating` fires after a cell loses focus or the row is committed; if invalid, the user cannot move to other rows until fixed. `DataGridRowValidatingEventArgs`: `RowData`, `IsValid`, `ErrorMessages`, `OriginalSource`.
+- `RowValidated` fires when the row finished validating with valid data.
 
 ## Cell Value Validation
 
@@ -401,7 +444,13 @@ dataGrid.CellValidating += (s, e) =>
 - Check range boundaries (inclusive vs exclusive)
 - Test edge cases thoroughly
 
+## Gotchas
+
+- Non-editable columns do not support custom validation through `CellValidating`; built-in validation shows messages but the cell cannot be edited.
+- `InEdit` blocks navigation to other cells until the error is fixed; `InView` only displays it.
+
 ## Next Steps
 
 - Read [editing.md](editing.md) for editing fundamentals
+- Read [data-validation-customization.md](data-validation-customization.md) for error icon/tip templates and master-details
 - Read [advanced-features.md](advanced-features.md) for complex scenarios

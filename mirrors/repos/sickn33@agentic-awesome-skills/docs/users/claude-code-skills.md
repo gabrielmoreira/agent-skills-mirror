@@ -5,7 +5,7 @@ Connect Claude Code to the local AAS catalog, ask it to inspect your project and
 For a single task, [choose a starter skill](#best-starter-skills-for-claude-code) and [review its files before installation](security-and-antivirus.md). If you already have a stack in mind, [compare the distribution options](#direct-install-and-plugins).
 
 > [!IMPORTANT]
-> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v23.0.0`. Keep that version throughout setup, selection and planning.
+> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v23.1.0`. Keep that version throughout setup, selection and planning.
 
 ## Track your progress
 
@@ -39,7 +39,7 @@ AAS_BACKUP="$HOME/.aas-mcp-backups"
 mkdir -p "$(dirname "$AAS_CONFIG")" "$(dirname "$AAS_CACHE")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host claude --scope user --version 23.0.0 \
+  --host claude --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -55,7 +55,7 @@ Replace the placeholder with the preview's actual `approvalDigest`, then run the
 ```bash
 AAS_APPROVAL="PASTE_THE_PREVIEW_APPROVAL_DIGEST"
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host claude --scope user --version 23.0.0 \
+  --host claude --scope user --version 23.1.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP" \
   --approve "$AAS_APPROVAL"
@@ -121,7 +121,9 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack plan \
 ```
 <!-- /aas-agent-setup -->
 
-Run validation first and stop if it fails. Expect `valid`, then `planned`. Review `aas-plan.json`, or import it together with the manifest into [Workbench](https://aaskills.tech/workbench/). Planning writes only the requested plan artifact and leaves target skills unchanged. Core apply and recovery remain experimental.
+A `valid` result confirms the manifest structure. For an imported or edited stack, [check the pinned catalog and every skill ID](aas-core.md#validate-and-preview-the-plan) before planning. Use `stack validate --catalog` when available or MCP `inspect_stack` on v23.0.0. Stop if either check fails.
+
+After `stack plan` returns `planned`, review `aas-plan.json`, or import it together with the manifest into [Workbench](https://aaskills.tech/workbench/). Planning writes only the requested plan artifact and leaves target skills unchanged. Core apply and recovery remain experimental.
 
 ## 6. Use the reviewed skills
 

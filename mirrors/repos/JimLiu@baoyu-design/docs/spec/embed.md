@@ -119,7 +119,8 @@ declared host, the Shell shows that notice over the top of the page instead.
 ## Artifact page → Shell: initial view and saving
 
 An editor using `@openartifactsai/runtime` can request several capabilities at once. If the Shell answers none
-within 1.5 seconds, the editor falls back to its local provider. Any `cap_grant`, including a refusal, confirms
+within 1.5 seconds, the editor falls back to its local provider. A long task on the page's thread, which a Shell of
+the same site shares, counts for at most 0.3 seconds of that wait. Any `cap_grant`, including a refusal, confirms
 that the Shell handles these requests. Each `use()` then waits for its own reply for up to 10 seconds by default,
 measured from the call. A refusal or timeout returns `null` for that capability for the rest of the page load.
 

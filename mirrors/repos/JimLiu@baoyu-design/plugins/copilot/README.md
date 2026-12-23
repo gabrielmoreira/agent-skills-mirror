@@ -53,15 +53,18 @@ the agent calls `ShowArtifact {url}`. You can open a slide deck or a Data dashbo
 3. In a local session, try “Use Open Artifacts to make a three-slide deck, then call ShowArtifact to show it in chat.”
 
 Copilot 1.8.0 blocks the local editor in an embedded frame. The agent calls `ShowArtifact {url}` for the same
-read-only preview as [Codex Desktop](../codex/README.md#the-card-in-the-conversation). Choose **Refresh** to see changes.
+read-only preview as [Codex Desktop](../codex/README.md#the-card-in-the-conversation). Changes show by themselves while
+the card is on screen; **Refresh** takes a new picture now.
 
-- **Slides** lets you page through the deck in chat with the buttons or arrow keys. The browser opens at that slide.
+- **Pages** turn in chat with the buttons or arrow keys: slides, a design's artboards, whiteboard pages, spreadsheet and
+  doc tabs, a film's scenes, or a long page by the screen. The browser opens at that one.
 - **Data** lets you switch numeric columns in a bar chart. The preview uses up to the first 50 rows of a locally
   saved CSV, TSV, JSON file or shared table. It can show up to six datasets with six numeric columns each.
   The card checks the first 24 saved dataset declarations. Each file or the first 50 rows of a shared table
   must fit within 256 KiB. Open the full dashboard for its own charts, scripts, live queries and filters.
 
-Choose **Open in browser** to edit or comment. This also works if local Chromium cannot render a preview image.
+Choose **Open in browser** to edit or comment. This also works if local Chromium cannot render a preview image. Then
+**Send comments** on the card asks Copilot to read them, or shows the message to copy if the app does not take it.
 When called without an artifact URL, `ShowArtifact` offers to open the library in the browser.
 
 ## Upgrade

@@ -4,10 +4,13 @@
 - [Numeric Button Shapes](#numeric-button-shapes)
 - [Generating Numeric Buttons](#generating-numeric-buttons)
 - [Customizing Button Size and Font Size](#customizing-button-size-and-font-size)
+- [Customizing Button Spacing](#customizing-button-spacing)
 - [Display Mode](#display-mode)
 - [Auto-Ellipsis Mode](#auto-ellipsis-mode)
 - [Customize the Auto-Ellipsis Text](#customize-the-auto-ellipsis-text)
 - [Orientation](#orientation)
+- [Navigation Button Templates](#navigation-button-templates)
+- [Numeric Button Template](#numeric-button-template)
 
 ## Numeric Button Shapes
 
@@ -161,6 +164,26 @@ this.Content = grid;
 **Defaults:**
 - `ButtonSize`: 40 (width and height)
 - `ButtonFontSize`: 14
+
+## Customizing Button Spacing
+
+The pager buttons use a default spacing of 8. Change it with the `SfDataPager.ButtonSpacing` property.
+
+```xaml
+<pager:SfDataPager x:Name="dataPager"
+                   PageSize="15"
+                   ButtonSpacing="15"
+                   Source="{Binding Orders}" />
+```
+
+```csharp
+SfDataPager dataPager = new SfDataPager();
+dataPager.PageSize = 15;
+dataPager.ButtonSpacing = 15;
+dataPager.Source = viewModel.Orders;
+```
+
+**Default:** `ButtonSpacing` is 8.
 
 ## Display Mode
 
@@ -382,3 +405,245 @@ this.Content = grid;
 ```
 
 **Available values:** `DataPagerScrollOrientation.Horizontal` (default), `DataPagerScrollOrientation.Vertical`
+
+## Navigation Button Templates
+
+Replace the default icons of the first, previous, next, and last buttons with your own content. Each property takes a `DataTemplate` whose root element is a `View`.
+
+| Property | Customizes |
+|---|---|
+| `FirstPageButtonTemplate` | First page button |
+| `PreviousPageButtonTemplate` | Previous page button |
+| `NextPageButtonTemplate` | Next page button |
+| `LastPageButtonTemplate` | Last page button |
+
+The default is `null`, which renders the built-in icon. The pager still provides the button itself (tap handling, enabled/disabled state, background); only the content inside is replaced.
+
+**XAML:**
+
+```xaml
+<ContentPage.BindingContext>
+    <local:OrderInfoViewModel x:Name="viewModel"/>
+</ContentPage.BindingContext>
+
+<Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="1" Padding="5">
+        <pager:SfDataPager x:Name="dataPager"
+                           PageSize="15"
+                           Source="{Binding Orders}">
+            <pager:SfDataPager.FirstPageButtonTemplate>
+                <DataTemplate>
+                    <Label Text="First" HorizontalOptions="Center" VerticalOptions="Center" />
+                </DataTemplate>
+            </pager:SfDataPager.FirstPageButtonTemplate>
+            <pager:SfDataPager.PreviousPageButtonTemplate>
+                <DataTemplate>
+                    <Label Text="&lt;" HorizontalOptions="Center" VerticalOptions="Center" />
+                </DataTemplate>
+            </pager:SfDataPager.PreviousPageButtonTemplate>
+            <pager:SfDataPager.NextPageButtonTemplate>
+                <DataTemplate>
+                    <Label Text="&gt;" HorizontalOptions="Center" VerticalOptions="Center" />
+                </DataTemplate>
+            </pager:SfDataPager.NextPageButtonTemplate>
+            <pager:SfDataPager.LastPageButtonTemplate>
+                <DataTemplate>
+                    <Label Text="Last" HorizontalOptions="Center" VerticalOptions="Center" />
+                </DataTemplate>
+            </pager:SfDataPager.LastPageButtonTemplate>
+        </pager:SfDataPager>
+    </Border>
+</Grid>
+```
+
+**C#:**
+
+```csharp
+SfDataPager dataPager = new SfDataPager();
+OrderInfoViewModel viewModel = new OrderInfoViewModel();
+dataPager.PageSize = 15;
+dataPager.Source = viewModel.Orders;
+
+dataPager.FirstPageButtonTemplate = new DataTemplate(() => new Label
+{
+    Text = "First",
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center
+});
+dataPager.PreviousPageButtonTemplate = new DataTemplate(() => new Label
+{
+    Text = "<",
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center
+});
+dataPager.NextPageButtonTemplate = new DataTemplate(() => new Label
+{
+    Text = ">",
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center
+});
+dataPager.LastPageButtonTemplate = new DataTemplate(() => new Label
+{
+    Text = "Last",
+    HorizontalOptions = LayoutOptions.Center,
+    VerticalOptions = LayoutOptions.Center
+});
+
+Border border = new Border();
+border.Padding = new Thickness(5);
+border.Content = dataPager;
+
+Grid grid = new Grid();
+grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Star });
+grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
+grid.Children.Add(border);
+grid.SetRow(border, 1);
+this.Content = grid;
+```
+
+> **Note:** The icon color settings of `DataPagerStyle` (`NavigationButtonIconColor`, `NavigationButtonDisableIconColor`) apply only to the built-in icons, not to template content. Style template content yourself.
+
+## Numeric Button Template
+
+`NumericButtonTemplate` customizes the content of every numeric page button. The default is `null`, which renders the built-in page number text.
+
+The template's `BindingContext` is a `BindingContextHelper` object. Its `PageNumber` property is the **one-based** page number shown by that button; bind with `{Binding PageNumber}`. When buttons are recycled during scrolling, `PageNumber` updates and the binding refreshes automatically.
+
+**XAML:**
+
+```xaml
+<ContentPage.BindingContext>
+    <local:OrderInfoViewModel x:Name="viewModel"/>
+</ContentPage.BindingContext>
+
+<Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="1" Padding="5">
+        <pager:SfDataPager x:Name="dataPager"
+                           PageSize="15"
+                           Source="{Binding Orders}">
+            <pager:SfDataPager.NumericButtonTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding PageNumber, StringFormat='P{0}'}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </DataTemplate>
+            </pager:SfDataPager.NumericButtonTemplate>
+        </pager:SfDataPager>
+    </Border>
+</Grid>
+```
+
+**C#:**
+
+```csharp
+SfDataPager dataPager = new SfDataPager();
+OrderInfoViewModel viewModel = new OrderInfoViewModel();
+dataPager.PageSize = 15;
+dataPager.Source = viewModel.Orders;
+
+dataPager.NumericButtonTemplate = new DataTemplate(() =>
+{
+    var label = new Label
+    {
+        HorizontalOptions = LayoutOptions.Center,
+        VerticalOptions = LayoutOptions.Center
+    };
+    label.SetBinding(Label.TextProperty, new Binding("PageNumber", stringFormat: "P{0}"));
+    return label;
+});
+
+Border border = new Border();
+border.Padding = new Thickness(5);
+border.Content = dataPager;
+
+Grid grid = new Grid();
+grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Star });
+grid.RowDefinitions.Add(new RowDefinition() { Height = GridLength.Auto });
+grid.Children.Add(border);
+grid.SetRow(border, 1);
+this.Content = grid;
+```
+
+### Choosing a template based on the page number
+
+`NumericButtonTemplate` also accepts a `DataTemplateSelector`. The selector's `item` argument is the same `BindingContextHelper`, so you can pick a template by page number. The template is re-evaluated when buttons are recycled.
+
+**Selector class:**
+
+```csharp
+using Syncfusion.Maui.DataPager;
+
+public class NumericButtonTemplateSelector : DataTemplateSelector
+{
+    public DataTemplate? EvenPageTemplate { get; set; }
+    public DataTemplate? OddPageTemplate { get; set; }
+
+    protected override DataTemplate? OnSelectTemplate(object item, BindableObject container)
+    {
+        var context = (BindingContextHelper)item;
+        return context.PageNumber % 2 == 0 ? EvenPageTemplate : OddPageTemplate;
+    }
+}
+```
+
+**XAML:**
+
+```xaml
+<ContentPage.Resources>
+    <ResourceDictionary>
+        <DataTemplate x:Key="evenTemplate">
+            <Label Text="Even"
+                   TextColor="Green"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </DataTemplate>
+        <DataTemplate x:Key="oddTemplate">
+            <Label Text="Odd"
+                   TextColor="Red"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </DataTemplate>
+        <local:NumericButtonTemplateSelector x:Key="NumericButtonSelector"
+                                             EvenPageTemplate="{StaticResource evenTemplate}"
+                                             OddPageTemplate="{StaticResource oddTemplate}" />
+    </ResourceDictionary>
+</ContentPage.Resources>
+
+<Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Border Grid.Row="1" Padding="5">
+        <pager:SfDataPager x:Name="dataPager"
+                           PageSize="10"
+                           Source="{Binding Orders}"
+                           NumericButtonTemplate="{StaticResource NumericButtonSelector}">
+        </pager:SfDataPager>
+    </Border>
+</Grid>
+```
+
+**C#:**
+
+```csharp
+dataPager.NumericButtonTemplate = new NumericButtonTemplateSelector
+{
+    EvenPageTemplate = new DataTemplate(() => new Label { Text = "Even", TextColor = Colors.Green, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center }),
+    OddPageTemplate = new DataTemplate(() => new Label { Text = "Odd", TextColor = Colors.Red, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center })
+};
+```
+
+### Numeric template gotchas
+
+- If the template (or the template the selector returns) does not produce a `View`, the pager falls back to the built-in page number text.
+- Ellipsis buttons are **not** affected by `NumericButtonTemplate`; their text comes from `AutoEllipsisText`.
+- `NumericButtonTextColor` and `NumericButtonSelectionTextColor` apply only to the built-in text. Style the template content yourself if you need to distinguish the current page.

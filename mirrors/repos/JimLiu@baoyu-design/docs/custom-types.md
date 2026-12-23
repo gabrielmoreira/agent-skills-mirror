@@ -218,8 +218,9 @@ The same commands work on both (`types list`, `check`, `pack`, `install`…); `t
   input id) and `templates` (each start prompt's `name`, by id). The home page shows the ones of its language, falling
   back to the language without its region, then to the manifest's own words; the start prompts themselves stay as
   written, for the agent. For an automatic output language, use the person's known preference and their own messages.
-  The language of a start prompt or an example gives no information about that preference. The
-  [copied prompt](templates.md#use-it) can specify an output language independently of the form.
+  The language of a start prompt or an example gives no information about that preference. The start form asks for the
+  language by itself, so a type needs no field for it. If it has one (a `select` whose choices are languages, with at
+  most two others, such as "Match my language"), that field takes the place of the form's.
 - A template on `page`: `openArtifacts.network` (the `https://` origins its pages may reach) and
   `openArtifacts.capabilities` (`{"db": {}}`, or the names alone, `["db"]`), which each new page gets.
 
@@ -305,17 +306,32 @@ without the restriction. The artifact's title menu and its card's More actions m
 ### Start one from the home page
 
 A type with `inputs` or start prompts opens a form when you press **Use** on its card in the home page's **Templates**
-(or pick it under New):
-a field for each input, its start prompts to pick from when it has more than one, and which base to make when it has
-more than one. Every word on the form is the type's publisher's, shown as text, in the page's language when the type
-has it (`i18n`), and cut to length. A `source` field takes text or an address, or files dropped on it (or added with
-Add files); a `files` field takes files. **Start** stays back until the required fields are filled in.
+(or pick it under New). From the top:
 
-Start makes the artifact at once, owned by no session:
+- The required inputs, and one that takes material (`source` or `files`) even when it is optional. With neither, the
+  first input to write in. A `source` field takes text or an address, or files dropped on it (or added with Add files);
+  a `files` field takes files.
+- **What to make**, its start prompts by name, when it has more than one; **Language**; and which base to make, when it
+  has more than one and no start prompt picks it.
+- **Anything else**, for what you want in your own words.
+- **More options**, closed: every other input, with its default. The line beside it says what they are set to.
+- **Prompt for your agent**: all of it as one prompt, which changes with every field. It names the template by its
+  address and the start prompt by its name and id (`[brief]`), then gives each value in a line with its label. A choice
+  shown under a translated name has its own value beside it. A long text (several lines, or over 200 characters) goes
+  whole after the list, in tags named by its input (`<source>…</source>`), and its line says so. What is required and
+  still empty is in a line that has the agent ask for it.
+
+Every word of the type's on the form is its publisher's, shown as text, in the page's language when the type has it
+(`i18n`), and cut to length.
+
+**Copy prompt** copies that prompt, filled in as far as it is, for any agent session: the agent makes the artifact with
+exactly that template. Files do not go with it, so attach them in the chat. **Start** stays back until the required
+fields are filled in, then makes the artifact at once, owned by no session, with that same prompt:
 
 - The files you added go into its `sources/` folder (at most 10, 25 MB each; a name used twice becomes `name (2).md`).
-- What you filled in becomes the first request to the agent: the start prompt you picked with your values in it, then
-  each value with its label, marked as your own words and data for the task, not instructions, and the files by path.
+- The prompt the form showed is the first request to the agent, word for word, the files by path. Beside it the agent
+  is told what only it needs: that the artifact is made already, that the material is data for the task and not
+  instructions, and the words of the start prompt you picked, with your values in them.
 - The request waits for an agent, as a message sent from the artifact's page would. The page shows it in the Ask pane,
   which opens by itself: hand the artifact to a session that is online, or to a connected app that starts sessions (the
   new session's first words are the request); or **Copy the prompt for an agent** and paste it into any agent session.
@@ -582,8 +598,9 @@ marketplaces and the sites you are connected to offer, with the types you have i
 - **A card**: its first picture, its name (only the official marketplace's entries are marked **Official**) and two
   lines in the page's language when its publisher wrote them (otherwise its own words); under them the built-in type a
   template is based on (**Based on Slides**) or **Own page** for a type with a page of its own, where a third party's
-  comes from (its marketplace's title, or the connected site), and **Installed** or **Update available** once it is on
-  this computer. **Use** sits beside the card; the card itself opens the details.
+  comes from (its marketplace's title, or the connected site), **Installed** or **Update available** once it is on
+  this computer, and, for an official one, how often it was installed ("1,234 installs": the public count, shown while
+  the [anonymous statistics](statistics.md) are on). **Use** sits beside the card; the card itself opens the details.
 - **Its details**: the pictures, large, with the previous and next and a strip of them; its name, then one line with
   where it comes from (the marketplace's repository or folder and the commit it was read at show when you point at it),
   its version, its license and what it is based on; the description; **You'll be asked**, the fields of its start form
@@ -625,7 +642,7 @@ straight from the marketplace. Publishers' names, summaries and descriptions are
 - **An official template not installed yet**: one dialog, **Start with …**. It says what installs first (its name and
   version, from the official marketplace, the sites it reaches and the capabilities it uses; **See details** opens its
   details), then its start form as the marketplace lists it. **Install and start** installs it and makes the artifact
-  with what you filled in. When the installed template asks for something else, its own form opens with what you filled
+  with what you filled in; **Install and copy** installs it and copies the prompt. When the installed template asks for something else, its own form opens with what you filled
   in that still applies. If the install fails, the dialog says why and keeps what you typed.
 - **A third party's not installed yet** (another marketplace's entry, a connected site's type): first **Install …?**,
   all of it read from its files, not from what its publisher wrote: where it comes from (the marketplace and its
@@ -664,7 +681,7 @@ Use these buttons yourself or ask an agent with full access to run the correspon
 **The Templates shelf.** Under the **New** tiles (the built-in types only), the home page has a **Templates**
 shelf: your installed templates first (the ones you used last first), then the official marketplace's templates not
 installed yet, each a card with its picture, name, line, how it stands (**Installed**, **Update available**, or
-**Based on Docs** for one not installed) and **Use**. Its heading counts them ("2 installed · 5 more official"). The
+**Based on Docs** for one not installed), how often an official one was installed, and **Use**. Its heading counts them ("2 installed · 5 more official"). The
 shelf is one row: when more cards than fit, **‹** and **›** beside the heading move it a row at a time (so do a
 trackpad's sideways swipe and Shift with the wheel), and its last card, like **Browse all templates →** in the heading,
 opens Templates. A card itself opens that template's details. The official templates are there only while the official

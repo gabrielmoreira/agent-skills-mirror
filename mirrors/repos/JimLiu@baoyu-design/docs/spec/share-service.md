@@ -119,6 +119,17 @@ one id never has two files at `_blob/<id>`. A path is refused (and left out by t
 backslash or control character, or starts with `_oa/` or `_share/` (in any case). Two paths that are equal lowercased
 and in Unicode NFC cannot both be shared.
 
+### Pictures of what other editors do not take: `_pictures/`
+
+A doc's revision also lists `_pictures/<key>.png` (`<key>` is 32 lowercase hex characters): its charts, diagrams, SVG
+uploads and cropped pictures as PNGs, which the page's Copy HTML gives an editor of another service. They are files like
+any other to the service, typed by their extension. The client makes them before it sends a revision, with the type's
+own `export` action, and keeps them by key; without Chrome, or when that fails or takes longer than a minute, the
+revision goes without them. They follow from the doc's content, so they never make a share count as behind, and a copy
+of the share leaves them out. The page looks for them in `/_share/manifest.json` on the content origin, and offers Copy
+HTML only when that says `allow_copy: true`. For another site to show them, and the uploads at `_blob/<id>`, their
+answers may not carry a `Cross-Origin-Resource-Policy` of `same-origin` or `same-site`.
+
 ### Where a revision came from: `_artifact.json`
 
 The manifest has no field for where an artifact came from, and the service keeps no field but its own, and no dot file

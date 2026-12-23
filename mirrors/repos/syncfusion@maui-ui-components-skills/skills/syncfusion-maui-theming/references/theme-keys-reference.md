@@ -230,6 +230,24 @@ foreach (var key in Application.Current.Resources.Keys)
 
 ### Data Visualization
 
+#### SfSurfaceChart
+Theme dictionary: `SfSurfaceChartStyles`, theme key: `SfSurfaceChartTheme` (`CommonTheme`).
+
+```xaml
+<x:String x:Key="SfSurfaceChartTheme">CommonTheme</x:String>
+<Color x:Key="SfSurfaceChartTitleTextColor">Blue</Color>
+<Color x:Key="SfSurfaceChartAxisLabelTextColor">Black</Color>
+<Color x:Key="SfSurfaceChartAxisTitleTextColor">Black</Color>
+<Color x:Key="SfSurfaceChartColorBarLabelTextColor">Black</Color>
+<Color x:Key="SfSurfaceChartMajorGridLineStroke">LightGray</Color>
+<Color x:Key="SfSurfaceChartMinorGridLineStroke">Gainsboro</Color>
+<Color x:Key="SfSurfaceChartMajorTickLineStroke">Gray</Color>
+<Color x:Key="SfSurfaceChartMinorTickLineStroke">LightGray</Color>
+<Color x:Key="SfSurfaceChartColorBarTickLineStroke">Gray</Color>
+<Color x:Key="SfSurfaceChartAxisLineStroke">Gray</Color>
+<Color x:Key="SfSurfaceChartWireframeStroke">Black</Color>
+```
+
 #### SfChart
 ```xaml
 <!-- Series -->

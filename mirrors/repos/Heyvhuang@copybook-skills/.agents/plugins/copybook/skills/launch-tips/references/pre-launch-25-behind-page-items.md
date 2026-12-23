@@ -69,7 +69,7 @@ Leave a short note in the project's brief, or in docs/launch-checks.md if there 
 
 ## Background
 
-Part 2: before you ship a vibe-coded site, have Opus 5.5 send out 5 subagents to check these 25 things behind the pages, then fix them all in one pass.
+Part 2: before you ship a vibe-coded site, have Opus send out 5 subagents to check these 25 things behind the pages, then fix them all in one pass.
 
 For effort, follow Anthropic's cost guide. The default medium is enough for well-scoped checks like these. The keys and payments groups are expensive to get wrong, so raise those to high. Thariq tested it: turning effort up mostly buys more verification and edge-case testing.
 

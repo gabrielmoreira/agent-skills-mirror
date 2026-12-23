@@ -112,8 +112,8 @@ Use the separate **entity row** below only for a page-level list where each
 row is its own object with its own actions, state and navigation (agents,
 connectors, secrets). Never mix the two in one surface.
 
-**Reference:** `packages/ui/src/workspace/session-spaces/space-share-modal.tsx`
-(`GROUP`, `ROW`, `TRAILING_BUTTON`, and the copy-link field).
+**Reference:** `packages/ui/src/access/share-dialog.tsx`
+(`SHARE_GROUP`, `SHARE_ROW`, `ShareRow`, and the copy-link field).
 
 ### Entity row (legacy customize views only)
 

@@ -64,7 +64,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`.agents/guidelines/code-authoring.md`](.agents/guidelines/code-authoring.md) |
 | 4 | ✓ | [`.agents/guidelines/comments-and-jsdoc.md`](.agents/guidelines/comments-and-jsdoc.md) |
 | 5 | ✓ | [`.agents/guidelines/development.md`](.agents/guidelines/development.md) |
-| 6 | ✓ | [`.agents/guidelines/nx-and-yarn-task.md`](.agents/guidelines/nx-and-yarn-task.md) |
+| 6 | ✓ | [`.agents/guidelines/nx-and-pnpm-task.md`](.agents/guidelines/nx-and-pnpm-task.md) |
 | 7 | ✓ | [`.agents/guidelines/pull-requests.md`](.agents/guidelines/pull-requests.md) |
 | 8 | ✓ | [`.agents/guidelines/sandboxes.md`](.agents/guidelines/sandboxes.md) |
 | 9 | ✓ | [`.agents/guidelines/testing.md`](.agents/guidelines/testing.md) |
@@ -108,12 +108,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 47 | ✓ | [`.agents/skills/update-browser-support/SKILL.md`](.agents/skills/update-browser-support/SKILL.md) |
 | 48 | ✓ | [`.agents/skills/update-pr-description/SKILL.md`](.agents/skills/update-pr-description/SKILL.md) |
 | 49 | ✓ | [`.cursor/mcp.json`](.cursor/mcp.json) |
-| 50 | ✓ | [`.cursor/rules/cursor-cloud.mdc`](.cursor/rules/cursor-cloud.mdc) |
-| 51 | ✓ | [`.cursor/rules/spy-mocking.mdc`](.cursor/rules/spy-mocking.mdc) |
-| 52 | ✓ | [`.cursorrules`](.cursorrules) |
+| 50 | ✓ | [`.cursor/rules/spy-mocking.mdc`](.cursor/rules/spy-mocking.mdc) |
+| 51 | ✓ | [`.cursorrules`](.cursorrules) |
+| 52 | ✓ | [`.obvious/guidelines/code-authoring.md`](.obvious/guidelines/code-authoring.md) |
 | 53 | ✓ | [`.obvious/guidelines/comments-and-jsdoc.md`](.obvious/guidelines/comments-and-jsdoc.md) |
 | 54 | ✓ | [`.obvious/guidelines/development.md`](.obvious/guidelines/development.md) |
-| 55 | ✓ | [`.obvious/guidelines/nx-and-yarn-task.md`](.obvious/guidelines/nx-and-yarn-task.md) |
+| 55 | ✓ | [`.obvious/guidelines/nx-and-pnpm-task.md`](.obvious/guidelines/nx-and-pnpm-task.md) |
 | 56 | ✓ | [`.obvious/guidelines/sandboxes.md`](.obvious/guidelines/sandboxes.md) |
 | 57 | ✓ | [`.obvious/skills/build-it/SKILL.md`](.obvious/skills/build-it/SKILL.md) |
 | 58 | ✓ | [`.obvious/skills/canary/SKILL.md`](.obvious/skills/canary/SKILL.md) |

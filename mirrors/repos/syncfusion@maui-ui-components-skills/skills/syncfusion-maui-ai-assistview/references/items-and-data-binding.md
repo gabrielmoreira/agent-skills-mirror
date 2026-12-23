@@ -32,9 +32,12 @@ Every item in `SfAIAssistView` is an `AssistItem`. The following properties appl
 | `Suggestion` | `AssistItemSuggestion` | Per-item suggestion list displayed below the response |
 | `SuggestionHeaderText` | `string` | Label shown above the response suggestion list |
 | `ShowAssistItemFooter` | `bool` | Show/hide the footer toolbar (Copy, Retry, Like, Dislike) for this item |
-| `ErrorMessage` | `string` | Displays an error state instead of normal content |
+| `Error` | `AssistError?` | Structured error for a response. Default `null`. Keeps response content. See [error-handling-and-retry.md](error-handling-and-retry.md) |
+| `ErrorMessage` | `string` | **Obsolete.** Use `AssistItem.Error` instead |
 | `IsStreamingEnabled` | `bool` | Marks this item as a streaming response — append tokens to `Text` and clear this flag (or call your own completion hook) when finished |
-| `Sources` | `IList<Uri>` | List of source URIs shown as reference chips for this response item |
+| `Sources` | `ObservableCollection<SourceInfo>` | Sources for this response item, shown in `SfCitationViewer`. `SourceInfo.Url` holds the URL as a string. See [citations.md](citations.md) |
+| `Parts` | `ObservableCollection<AssistMessagePartItem>` | Ordered message parts (reasoning, steps, tool calls, text) rendered in order. Empty by default. When empty, `Text` is used |
+| `ResponseLog` | `AssistResponseLog?` | Terminal snapshot of one response attempt (outcome, duration, token counts). Default `null` |
 
 ```csharp
 var item = new AssistItem
@@ -363,7 +366,7 @@ private void OnAttachmentTapped(object sender, AttachmentTappedEventArgs e)
 
 ## Error Response
 
-Display an error state on a response item by setting `AssistItem.ErrorMessage`. Use this when an AI service call fails.
+Show an error on a response item by setting `AssistItem.Error` to an `AssistError`. The item keeps its `Text`, so partial content stays visible.
 
 ```csharp
 private async Task GetResultAsync(AssistItem requestItem)
@@ -382,15 +385,20 @@ private async Task GetResultAsync(AssistItem requestItem)
     {
         AssistItems.Add(new AssistItem
         {
-            ErrorMessage = "An error occurred while processing your request. " +
-                           "Please try again.",
-            IsRequested = false
+            IsRequested = false,
+            Error = new AssistError(AssistErrorCategory.Server)
+            {
+                AllowRetry = true,
+                Exception = ex
+            }
         });
     }
 }
 ```
 
-> When `ErrorMessage` is set, it is shown instead of `Text`. The normal item content is not rendered.
+> **Obsolete:** `AssistItem.ErrorMessage` (and `IAssistItem.ErrorMessage`) is deprecated. It hides the item content and is ignored when `Error` is set.
+
+For categories, retry, recovery actions, and events, see [error-handling-and-retry.md](error-handling-and-retry.md).
 
 ---
 
@@ -535,6 +543,8 @@ sfAIAssistView.ItemsSourceConverter = new AssistItemConverter();
 ```
 
 > `AssistItem.Data` holds a reference to the original data object. Access it in templates or commands when you need the source model.
+
+> **Note:** `IAssistItem` now also requires `Parts` (`ObservableCollection<AssistMessagePartItem>`, the ordered parts of a response) and `ResponseLog` (`AssistResponseLog?`, the terminal snapshot of a response attempt), along with `Sources` (`ObservableCollection<SourceInfo>`). If you implement `IAssistItem` yourself, add all three. The `ErrorMessage` member is obsolete. `AssistItem` already provides them, so a converter that returns `AssistItem` needs no change.
 
 ---
 

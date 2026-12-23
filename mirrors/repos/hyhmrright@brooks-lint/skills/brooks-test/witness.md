@@ -9,7 +9,7 @@ of every scoped assertion and independence of behaviors against source.
 
 ## Decision AST and joint check
 
-For a completed review with no findings, put only `No findings.` between
+For a completed review with no findings, put only `No findings.`, `未发现问题。` or `未發現問題。` between
 `## Findings` and `## Summary`. Joint replay accepts this only for a finite
 AST domain with direct numeric or Boolean assertions for every input and
 no unresolved evidence. Check all six risks independently. Missing edits
@@ -36,7 +36,7 @@ exclusions or disputed groups. Only joint replay checks delivery.
 
 Run twice with a quoted heredoc. First use `--block` through the last
 source line only. Then use `--joint` with the identical input plus the
-separator and actual complete English draft. For example, discovery on
+separator and actual complete draft. For example, discovery on
 a two-parameter Python predicate uses
 
 ```sh
@@ -271,7 +271,7 @@ switch to explicit rows for the complete inventory.
 ## Final Markdown check
 
 For literal source blocks finish with `--joint` above. For explicit rows
-in English reports with inline JSON pipe a quoted heredoc to
+in localized reports with inline JSON pipe a quoted heredoc to
 `node scripts/check-witness.mjs --final`.
 Use a literal quoted heredoc, keeping the report outside the JSON so
 backticks and quotation marks need no escaping. On line one put the
@@ -285,8 +285,8 @@ any spans. Never use a placeholder for a missing edit.
 Alternatively add `markdown` containing the entire proposed
 report to the same input (source mode or rows with lines). Omit `report`
 and `score`. Include one **Health Score:** NN/100 line, ## Findings,
-severity headings, bold T-code titles ending in (Warning) or the appropriate
-severity, each of the four fields on its own single line, then ## Summary.
+one singular heading per tier (e.g. `### Warning`), matching bold titles
+`**[T5] Name — Title (Warning)**`, four single-line fields, then ## Summary.
 In each T5 Symptom put all replayed tuples of one group in order, each in
 its own inline code span. Reserve bracketed code there for tuples.
 Fix errors and replay before copying the checked text. This compares
@@ -365,7 +365,7 @@ floating-point operation or property test with an easier assertion.
 
 ## Automatic final response filter
 
-For compact English source replay, add `"compact":{}` to the source
+For compact source replay, add `"compact":{}` to the source
 configuration before discovery. This requires exactly the level-two sections
 `Test Suite Map`, `Findings`, `Summary` in order, map content and one canonical
 book title followed by ` — ` and a named principle per finding. A host can

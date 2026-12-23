@@ -189,7 +189,7 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     an agent app that shows no pages itself opens an artifact, the page opens in a tab here instead of the browser
     (the app started with the `open-artifacts://artifact/<id>` link when it is not running; that start has unit tests
     only, no run on a real machine).
-  - **Models**, **Access & limits**, **Usage**, **Types**: the view's own sections, through `library.settings` (below).
+  - **Send targets**, **Models**, **Access & limits**, **Usage**, **Types**: the view's own sections, through `library.settings` (below).
   - **Service & updates**: the service's state and its panel; the updates. Where the app updates itself they are one
     group: the version and Check, the automatic check and download, and "Offer updates in other apps" (the runtime
     policy, which other apps' pages follow). Elsewhere the runtime has its group (Check and the "check for updates"
@@ -249,6 +249,28 @@ route of the view's table (`SETTINGS_ROUTES` of `@openartifactsai/library-page/l
 (the app updates the runtime through the service panel), sends it with the table's method (a `GET` with `query` as
 search parameters, a `POST` with `body` as JSON) and answers the daemon's reply or its error message.
 
+## A page's devices
+
+A `page` artifact can declare a camera, a microphone and other devices; its Shell asks the person before the page gets
+one. A browser asks a second time by itself. The app does not, and the Shell delegates the camera and the microphone to
+the frame of every type of artifact, so the app's permission guard (`guardSession`, `src/devices.ts`) checks the
+decision itself. A request passes only when it comes from an artifact's own origin (`<id>.frame.localhost`), in a view
+that shows that artifact's Shell, and the daemon's record (`grants.list`, read for each request) says the person allowed
+that device for that artifact. A decision taken back stops the next request.
+
+| Device | In the app |
+| --- | --- |
+| Camera, microphone | Yes. macOS asks once for the app too (`NSCameraUsageDescription`, `NSMicrophoneUsageDescription`). |
+| Location | Yes, from the computer's location service. |
+| MIDI | Yes, system-exclusive messages included: Electron asks for one permission for both. |
+| Screen sharing | No. Electron names a screen picked in a picker and one captured with none the same (`display-capture`). |
+| Speech recognition | No: it needs a speech service Electron does not have. |
+| Motion sensors | No. |
+| Pages of a site | No device: the person's decisions are kept in the site's own view, where the app cannot check them. |
+
+A release is signed with the device entitlements (`build/entitlements.mac.plist`); an artifact installed as an app
+carries the same usage descriptions and is asked about under its own name.
+
 ## Look and language
 
 Settings in `<userData>/settings.json`, beside the sidebar's fold state: the look (`theme`: `system`, `light`,
@@ -284,7 +306,8 @@ page shows and does is the carried command line's `open-artifacts agents … --j
 `runtime status` with this app's executable as Node); the app knows no agent app's files itself.
 
 - **Detected**: each app found (or with something of its plugin's here), with its state as a badge (Not installed, Up
-  to date, Update available, Old name, Newer, Broken, Development link) and its version in words (x → y for an
+  to date, Update available, Old name, Newer, Broken, Development link, and Status unknown when the
+  app's files do not show whether it has the plugin: Grok Bot and ZCode always, Devin until `agents` installs it) and its version in words (x → y for an
   update), the engine's notes, one main button
   (the first action offered: Install, Update, Migrate, Repair, Steps…; never one that removes; Update and Migrate in
   the orange of their badge, so they are told from Install's blue) and a ⋯ menu with the
@@ -302,7 +325,15 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   again once approved. Its Steps… has **Download the ZIP** (making it first when it is missing, older or broken, then
   saving `open-artifacts-doubao-<version>.zip` in Downloads over one of that name and showing it in the Finder, with
   "Saved to <path>" and Show in Finder) and **Copy the Prompt**, the message for a Doubao task in this app's language;
-  the prompt is in the list of steps too. Kimi Work's Install and Update register the plugin in Kimi Work's Personal
+  the prompt is in the list of steps too. Grok Bot has **Install or Update** (`send`), whatever its state, which is never known
+  (its badge says Status unknown): it prepares the ZIP when needed and opens
+  `grokbot://app/v1/prompt?text=…` with the message that names the ZIP's path (this app's language, or English when that
+  does not fit in the 2,048 characters Grok Bot takes; `grokBotLink`). It is the only link to another app this one opens
+  (`openAppLink`, `appLinkTarget`: that scheme, host and path, `text` and nothing else; the log leaves the message out).
+  The result under the row says the message was handed over and what to do in Grok Bot, with **Copy the Message** for
+  when nothing shows there; a ZIP outside the home folder, a message no link takes and a link no app opened each say so
+  instead. Its ⋯ menu has Steps… (the same button, then **Download the ZIP** and **Copy the Prompt** for attaching it) and
+  **How to Uninstall**, the guide's last step alone. Kimi Work's Install and Update register the plugin in Kimi Work's Personal
   plugins; its row's note then says what to click there (install it, or Update) until Kimi Work runs that version, and
   it has no Uninstall (its Steps… say how to remove it in the app). MiniMax Code's Install, Update and Uninstall copy
   the plugin folder into its plugins folder, or remove it, as for Cursor; its row's note says when another folder there
@@ -607,8 +638,8 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   from the page's Move to),
   the links the app takes (`open-artifacts://artifact/<id>`, and `open-artifact://` of before the rename;
   `open-artifacts://install?entry=<slug>@<marketplace>`, and the forms refused) and the
-  arguments that ask to open, what a package adds to its `Info.plist` (nothing, or the URL type with both schemes with
-  `OA_DESKTOP_URL_SCHEME=1`), that no source registers the
+  arguments that ask to open, what a package adds to its `Info.plist` (the devices' usage descriptions, and the URL
+  type with both schemes with `OA_DESKTOP_URL_SCHEME=1`), that no source registers the
   scheme, and the sites' navigation rules against a fake daemon; no Electron.
 - `site-switcher.test.ts` (in `npm test`): the site switcher's logic: the button (the default site, or only this
   computer; its dot and words), the rows (the sites that are on, in order; the default checked; what a click does; which
@@ -618,6 +649,9 @@ npm test         # builds, then runs test/*.test.ts one file at a time
 - `smoke.test.ts`: the app in test mode: a blank doc in a tab, typing reaches the artifact's folder, no Node or
   bridge in the view, the tab comes back after `open-artifacts daemon restart` and after the daemon is stopped (the bar
   says it is reconnecting meanwhile), the daemon outlives the app.
+- `devices.test.ts`: which request gets a device (`src/devices.ts`), then a `page` artifact in the running app with
+  Chromium's fake camera: none before the Shell's dialog is answered, a working one after Allow, refused once it is
+  taken back.
 - `navigation.test.ts`: the navigation guards and the permission handler in the running app (a frame from the web is
   refused, a slide's YouTube player is let in, a page's full screen covers the window and ends when another tab comes
   forward), `--open`, and the refusal of port 4800 and the default home.
@@ -664,13 +698,17 @@ npm test         # builds, then runs test/*.test.ts one file at a time
   a time, closing stops it), a project's skills folder and links checked (`projectDirOf`), the MCP entry in each
   format (`mcpText`), the notice's count, the test-mode environment; Doubao Work's Download the ZIP (prepared first
   when offered, saved by version into the test's downloads folder over one of that name, shown; a failed prepare saves
-  nothing), Copy the Prompt in Chinese and English (the English the engine's `DOUBAO_PROMPT`), and the sign-in page
-  opened from an install's result only when it is `https://open.doubao.com`; every code of the engine's has words in
+  nothing), Copy the Prompt in Chinese and English (the English the engine's `DOUBAO_PROMPT`), Grok Bot's, which names no command, and the sign-in page
+  opened from an install's result only when it is `https://open.doubao.com`; Grok Bot's Install or Update (prepared first,
+  the link's message in both languages and in English when the Chinese one is too long, one link for two clicks, and what
+  each refusal says); every code of the engine's has words in
   both languages, with its arguments.
 - `agents.test.ts`: Agent plugins against the carried command line over a throwaway HOME and a fake Applications
   folder: the sidebar's row opens the section (the page in front, Settings not), the badges, Install (Installing… seen
   while it runs, the result under Cursor's row, put away with ×) and Uninstall (asked first) on Cursor, the old name's
-  folder moved with Migrate (the dot meanwhile), DeepSeek Harness's Steps, Hermes's Prepare the Folder, Pi and OpenCode
+  folder moved with Migrate (the dot meanwhile), DeepSeek Harness's Steps, Hermes's Prepare the Folder, Grok Bot's Install or
+  Update (refused with the ZIP outside the home folder; in an app whose home is inside it, the link logged, the message
+  copied, Steps and How to Uninstall), Pi and OpenCode
   installed with one click and Orca's approval asked and given (fake command lines from `e2e/lib/fake-agent-bin.mjs`; Orca on
   macOS only), Gemini on macOS (a temporary Core Data store, no files or connector before approval, three tools
   registered after **Allow Full Access**, both the connector and launcher gone after Uninstall), the skill's

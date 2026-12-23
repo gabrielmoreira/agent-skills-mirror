@@ -1,0 +1,28 @@
+llm-eval
+Derived from Anthropic's `claude-api` skill in `anthropics/skills`.
+
+Upstream repository: https://github.com/anthropics/skills
+Upstream commit: c82f95b (branch main)
+Upstream paths copied:
+- skills/claude-api/LICENSE.txt -> LICENSE.txt
+- skills/claude-api/shared/evals/eval-audit.md -> subskills/eval-audit/SKILL.md
+- skills/claude-api/shared/evals/build-eval.md -> subskills/build-eval/SKILL.md
+- skills/claude-api/shared/evals/eval-hillclimb.md -> subskills/eval-hillclimb/SKILL.md
+- skills/claude-api/shared/evals/cost-hillclimb.md -> subskills/cost-hillclimb/SKILL.md
+- skills/claude-api/shared/evals/report/SCHEMA.md -> references/schema.md
+- skills/claude-api/shared/evals/report/runner-scaffold.mjs -> scripts/runner-scaffold.mjs
+- skills/claude-api/shared/evals/report/build-report-lite.mjs -> scripts/build-report-lite.mjs
+- skills/claude-api/shared/cost-optimization.md -> references/cost-optimization.md
+- skills/claude-api/shared/prompt-caching.md -> references/prompt-caching.md
+- skills/claude-api/shared/prompt-audit.md -> references/prompt-audit.md
+- skills/claude-api/shared/live-sources.md -> references/live-sources.md
+
+License: Apache License, Version 2.0 (see LICENSE.txt).
+
+Summary of local modifications (per Apache-2.0 Section 4):
+1. Added top-level composite skill router `SKILL.md` (Chinese routing guide + repository metadata).
+2. Added YAML frontmatter (`name`, `description`) to `subskills/*/SKILL.md` and scope/upstream-boundary callouts to `subskills/cost-hillclimb/SKILL.md` and `references/{cost-optimization,prompt-caching,prompt-audit,live-sources}.md`.
+3. Rewrote internal `shared/evals/*` and carried-in `shared/*` relative paths to match this composite skill layout (`subskills/*/SKILL.md`, `references/*.md`, `scripts/*.mjs`).
+4. Replaced host-specific `/claude-api <subcommand>` invocations with local skill/reference routes (or explicit upstream notices where not bundled).
+5. Changed default runtime state directory from `.claude/hillclimb` to `.eval-hillclimb` in documentation and both `.mjs` scripts (`scripts/runner-scaffold.mjs`, `scripts/build-report-lite.mjs`).
+6. Annotated references to `build-report.mjs` (full viewer, not included in upstream public repo) and to unbundled `claude-api/shared/*` documents and `SKILL.md` pricing tables so agents do not attempt to read missing local files.

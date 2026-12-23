@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nexu-io/opengame` — 26 default patterns, 32 followed patterns, 1019 file(s) materialized.
+Mirror of `nexu-io/opengame` — 26 default patterns, 33 followed patterns, 1020 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `nexu-io/opengame` — 26 default patterns, 32 followed patterns, 1019
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 32 |
-| Files         | 1019 |
+| Followed pats | 33 |
+| Files         | 1020 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -53,6 +53,7 @@ Mirror of `nexu-io/opengame` — 26 default patterns, 32 followed patterns, 1019
 
 - `docs/repository-migration.md`
 - `docs/local-studio-dev.md`
+- `docs/daily-development.md`
 - `packages/design-system/README.md`
 - `docs/design-system.md`
 - `packages/design-system/brand/BRANDKIT.md`
@@ -1081,34 +1082,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 989 | → | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md) |
 | 990 | → | [`docs/assets.md`](docs/assets.md) |
 | 991 | → | [`docs/brand-kits.md`](docs/brand-kits.md) |
-| 992 | → | [`docs/design-system.md`](docs/design-system.md) |
-| 993 | → | [`docs/i18n.md`](docs/i18n.md) |
-| 994 | → | [`docs/install.md`](docs/install.md) |
-| 995 | → | [`docs/layout-contract.md`](docs/layout-contract.md) |
-| 996 | → | [`docs/local-studio-dev.md`](docs/local-studio-dev.md) |
-| 997 | → | [`docs/mcp-phase1-tools.md`](docs/mcp-phase1-tools.md) |
-| 998 | → | [`docs/model-gateway.md`](docs/model-gateway.md) |
-| 999 | → | [`docs/opengame-architecture.md`](docs/opengame-architecture.md) |
-| 1000 | → | [`docs/opengame-setup.md`](docs/opengame-setup.md) |
-| 1001 | → | [`docs/product/architecture.md`](docs/product/architecture.md) |
-| 1002 | → | [`docs/product/changes.md`](docs/product/changes.md) |
-| 1003 | → | [`docs/README.md`](docs/README.md) |
-| 1004 | → | [`docs/release-workflows.md`](docs/release-workflows.md) |
-| 1005 | → | [`docs/repository-migration.md`](docs/repository-migration.md) |
-| 1006 | → | [`docs/repository-storage.md`](docs/repository-storage.md) |
-| 1007 | → | [`docs/routing.md`](docs/routing.md) |
-| 1008 | → | [`docs/usage.md`](docs/usage.md) |
-| 1009 | → | [`install.md`](install.md) |
-| 1010 | → | [`library/ENTRY_TEMPLATE.md`](library/ENTRY_TEMPLATE.md) |
-| 1011 | → | [`library/README.md`](library/README.md) |
-| 1012 | → | [`library/README.zh-CN.md`](library/README.zh-CN.md) |
-| 1013 | → | [`packages/design-system/brand/BRANDKIT.md`](packages/design-system/brand/BRANDKIT.md) |
-| 1014 | → | [`packages/design-system/README.md`](packages/design-system/README.md) |
-| 1015 | → | [`README.ja.md`](README.ja.md) |
-| 1016 | → | [`README.md`](README.md) |
-| 1017 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 1018 | → | [`studio/skill-cover-attribution.md`](studio/skill-cover-attribution.md) |
-| 1019 | → | [`templates/game-kits/vendor/NOTICE-GameFactory-3A.md`](templates/game-kits/vendor/NOTICE-GameFactory-3A.md) |
+| 992 | → | [`docs/daily-development.md`](docs/daily-development.md) |
+| 993 | → | [`docs/design-system.md`](docs/design-system.md) |
+| 994 | → | [`docs/i18n.md`](docs/i18n.md) |
+| 995 | → | [`docs/install.md`](docs/install.md) |
+| 996 | → | [`docs/layout-contract.md`](docs/layout-contract.md) |
+| 997 | → | [`docs/local-studio-dev.md`](docs/local-studio-dev.md) |
+| 998 | → | [`docs/mcp-phase1-tools.md`](docs/mcp-phase1-tools.md) |
+| 999 | → | [`docs/model-gateway.md`](docs/model-gateway.md) |
+| 1000 | → | [`docs/opengame-architecture.md`](docs/opengame-architecture.md) |
+| 1001 | → | [`docs/opengame-setup.md`](docs/opengame-setup.md) |
+| 1002 | → | [`docs/product/architecture.md`](docs/product/architecture.md) |
+| 1003 | → | [`docs/product/changes.md`](docs/product/changes.md) |
+| 1004 | → | [`docs/README.md`](docs/README.md) |
+| 1005 | → | [`docs/release-workflows.md`](docs/release-workflows.md) |
+| 1006 | → | [`docs/repository-migration.md`](docs/repository-migration.md) |
+| 1007 | → | [`docs/repository-storage.md`](docs/repository-storage.md) |
+| 1008 | → | [`docs/routing.md`](docs/routing.md) |
+| 1009 | → | [`docs/usage.md`](docs/usage.md) |
+| 1010 | → | [`install.md`](install.md) |
+| 1011 | → | [`library/ENTRY_TEMPLATE.md`](library/ENTRY_TEMPLATE.md) |
+| 1012 | → | [`library/README.md`](library/README.md) |
+| 1013 | → | [`library/README.zh-CN.md`](library/README.zh-CN.md) |
+| 1014 | → | [`packages/design-system/brand/BRANDKIT.md`](packages/design-system/brand/BRANDKIT.md) |
+| 1015 | → | [`packages/design-system/README.md`](packages/design-system/README.md) |
+| 1016 | → | [`README.ja.md`](README.ja.md) |
+| 1017 | → | [`README.md`](README.md) |
+| 1018 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 1019 | → | [`studio/skill-cover-attribution.md`](studio/skill-cover-attribution.md) |
+| 1020 | → | [`templates/game-kits/vendor/NOTICE-GameFactory-3A.md`](templates/game-kits/vendor/NOTICE-GameFactory-3A.md) |
 
 ---
 

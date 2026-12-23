@@ -22,6 +22,7 @@ agent 的调用没有指定文件夹时，Open Artifacts 自己选一个，并�
 | 网页版 ChatGPT（`open-artifacts chatgpt`） | `workspace` | 这个连接器按路径区分自己的作品。 |
 | Gemini 应用（`mcp --harness gemini`） | `home` | 它在临时文件夹里启动 MCP 服务器，没有项目，新作品放在 `~/OpenArtifacts/artifacts/<slug>`。 |
 | Pi、OMP、Hermes Agent、`open-artifacts` 命令行、没有 profile 的应用 | `home` | 没有东西拦着写。 |
+| Grok Bot | `home` | 它的命令从你的主目录启动，所以新作品放在与主目录同名的文件夹里：`~/OpenArtifacts/<主目录名>/<slug>`。 |
 | OpenCode | `home` | 它的 profile 没有设默认值；OpenCode 2 的默认策略让 agent 往项目外写文件时不询问。如果你自己的 `permissions` 让 `external_directory` 询问，在它们之后加上 `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }`（[OpenCode](../plugins/opencode/README.zh-CN.md#作品放在哪里)）。 |
 | 用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon 的应用 | 始终 `workspace` | 受限的 daemon 把所有文件夹都留在工作区里，任何设置和调用都改不了。 |
 
@@ -130,9 +131,15 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 | `marketplaces` | 官方市场 `open-artifacts` | 添加过的市场，按名字：`{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}`（`source` 是 `github`、带 `url` 的 `url`，或带绝对路径 `path` 的 `directory`）。由 `open-artifacts marketplace add` 和 `remove`（以及模板库里的 **添加市场** 和 **移除**）写入；一旦写入，就包含全部市场，官方市场也在里面，可以用 `marketplace remove` 移除（模板库里它没有 **移除**）。每个市场读到的内容存在 `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`，不在这里。 |
 | `allowedMarketplaces` | 不设 | 设了之后，是唯一允许添加或读取的来源列表，写法和 `marketplace list` 显示的一样（`owner/repo/path#ref`、地址、文件夹）；GitHub 来源不带 `#ref` 时，它的任何分支或标签都允许。用于有人统一管理的电脑：之前添加、但不在列表里的市场仍然列出，带一条错误，不会被读取。`[]` 表示都不允许。 |
 
+[匿名统计](statistics.zh-CN.md)：
+
+| 键 | 默认 | 含义 |
+| --- | --- | --- |
+| `statistics` | 不设 | `false`：不计数，不发送，也不读取官方模板的安装次数。`true` 或不设：告诉过你之后开启。和**设置 → 匿名统计**里的开关、`open-artifacts statistics on` / `off` 是同一个。环境变量 `DO_NOT_TRACK=1` 和 `OPEN_ARTIFACTS_STATISTICS=off` 不管它怎么设都会关掉统计。计数和发送过的内容在主目录的 `statistics/` 里，不在这个文件里。 |
+
 主目录里还有 `agent-plugins/`，它不是设置：`open-artifacts agents install` 为各个 agent 应用组装的插件文件夹（按 marketplace
 的样子摆放，应用自己的命令从这里安装；Hermes 和 Devin 是交给应用的文件夹，由 `agents install` 生成、`agents update`
-替换；ZCode 是 `agents prepare` 准备的文件夹；豆包工作是它写出的 ZIP，`agent-plugins/doubao/open-artifacts-doubao.zip`，
+替换；ZCode 是 `agents prepare` 准备的文件夹；Grok Bot 是它写出的 ZIP，`agent-plugins/grok-bot/open-artifacts-grok-bot.zip`；豆包工作是它写出的 ZIP，`agent-plugins/doubao/open-artifacts-doubao.zip`，
 以及两次运行 `agents install doubao` 之间最多保留 10 分钟、只有你能读的 `agent-plugins/.doubao-sign-in.json`，用来完成豆包的登录；Kimi Work 是登记到它个人插件里的文件夹 `agent-plugins/kimi`，`agents update` 会按新版本重新组装它），以及 `agent-plugins/installs.json`，里面只记这条命令装过或准备过什么，
 某个操作写它时会加锁（`installs.json.lock`）。别手动改，交给这条命令：见
 [安装与升级](../plugins/README.md#install-and-upgrade)。
@@ -189,7 +196,7 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），以及 `orca.wakeIdleAgents` 和 `orca.wakeLine`。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），`orca.wakeIdleAgents`、`orca.wakeLine`，`language`（[界面语言](library.zh-CN.md)：`en`、`zh-CN` 或 `pt-BR`），以及 `statistics`（[匿名统计](statistics.zh-CN.md)：`on` 或 `off`）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
@@ -213,11 +220,11 @@ open-artifacts config set agentAccess protected
 | `agentAccess` | 你明确要求时，Agent 可以做什么 |
 | --- | --- |
 | `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。 |
-| `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，或停止分享。拿到链接的人可能获得访问权限。 |
+| `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，停止分享，以及把[文档发送](#发送目标)到你设置好的服务。拿到链接的人可能获得访问权限。 |
 | `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
 
 只有你能更改上述授权、管理远程登录。项目配置不能授予这些权限。原有的 Agent 应用沙箱、站点权限、模型和连接器授权仍然有效。
-无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)和[媒体来源](#媒体声音图片和视频)，也只有你能批准或拒绝页面使用这些来源的请求。
+无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)、[媒体来源](#媒体声音图片和视频)和[发送目标](#发送目标)，也只有你能批准或拒绝页面调用模型、生成媒体的请求。
 这些限制依赖应用标识自己的会话，无法隔离本来就能以你的系统身份读写文件的程序。
 
 `config unset agentAccess` 恢复保护模式，立即限制后续操作。已有链接、站点单独授权、自动更新和已发布的内容会保留，需要单独关闭。
@@ -251,16 +258,19 @@ open-artifacts config set agentAccess protected
 或者用浏览器的后退，回到作品库。页面窄于 600 像素时没有标签页：点顶栏的设置按钮，设置在一条带 **‹** 的栏下面打开，点 **‹**
 回来（见[在侧边面板里](library.zh-CN.md#在侧边面板里)）。
 
-浏览器里的设置页跟随[作品库的界面语言](library.zh-CN.md)。浏览器设为葡萄牙语时，点 **Configurações**（设置），
+浏览器里的设置页跟随[作品库的界面语言](library.zh-CN.md)：浏览器的语言，或你在**语言**里选的那种。浏览器设为葡萄牙语时，点 **Configurações**（设置），
 即可选择 **Compartilhamento**（分享）、**Acesso e limites**（权限与限额）等分区。
 
 | 分区 | 在这里做什么 |
 | --- | --- |
 | **分享** | 作品分享到的站点（本网络、官方站点、你添加的站点）：添加站点、登录、默认站点、自动分享、关闭站点、移除站点（见[站点](sharing.zh-CN.md#站点)）。在 Open Artifacts Desktop 里，站点的 **…** 菜单还有**打开站点**：提供实时分享的站点在 Desktop 标签页里打开，其他站点在浏览器里打开它的页面（见[在 Desktop 里管理站点](sharing.zh-CN.md#在-desktop-里管理站点)）。 |
 | **模型** | 你的模型来源：添加、编辑、测试、设为默认、删除；以及每个 Agent 应用的命令行用哪个模型、多大推理强度（见[下文](#模型允许和连接器)）。在**媒体**一组里设置由谁为作品生成语音、转写、图片、配乐、音效和视频（见[媒体](#媒体声音图片和视频)）。 |
+| **发送目标** | 文档可以发到哪里，比如公众号、飞书、Google Docs 或你自己的程序：添加、编辑、测试、登录、删除（见[下文](#发送目标)）。 |
 | **权限与限额** | 本机作品库的 [Agent 权限](#agent-权限)和[远程访问](#通过-https-打开自己的作品库)；**页面调用模型**里的**以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
 | **用量** | 每个作品今天、本月和累计的文本模型调用次数、token 和媒体用量。按**次数**排序时计入文本和媒体调用。**导出 JSON** 和 **导出 CSV** 会分开记录这两类用量。 |
 | **类型** | 类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型（见[自己做类型](custom-types.zh-CN.md)）。你连接的网站上的类型在**模板库**里，这一节有去那里的链接。 |
+| **匿名统计** | 这台电脑的[匿名统计](statistics.zh-CN.md)（不是**用量**，那是页面调用模型的次数）：开关，以及环境变量把它关掉时的原因；发送什么、从不发送什么；接下来会发送的内容和已经发送的内容，一字不差；**清空记录**会清空后者。 |
+| **语言** | 首页、工具栏和编辑器的语言：**跟随浏览器**、English、简体中文或 Português (Brasil)（[哪些编辑器带哪些语言](library.zh-CN.md)）。选完页面重新加载。作品内容保持原文。 |
 | **关于** | 正在运行的版本、**检查更新**、更新方式（**自动更新**、**有更新时提醒**或**关闭**）、有新版本时的更新或**立即重启切换**按钮，以及更新日志。点击首页标题旁边的 `v…` 版本号也会在更新日志顶部打开同样的检查与更新选项。 |
 
 在 daemon 的页面上，地址跟着分区走，形如 `#settings/<分区>`：`http://127.0.0.1:<port>/#settings/types` 打开类型，浏览器
@@ -278,7 +288,7 @@ open-artifacts config set agentAccess protected
 （与 [`open-artifacts agents`](../plugins/README.md#install-and-upgrade) 相同）。豆包工作的插件在找得到豆包的开发者命令行（`dbx`）时用它上传：
 第一次会在那一行显示验证码和 **打开登录页**，在那里同意授权后再点一次 **安装**（或 **升级**）。它的 **查看步骤**（那一行的按钮是 **安装** 或 **升级** 时，或者插件已是最新、那一行和别的应用一样没有按钮时，在那一行的 **⋯** 菜单里）里有 **下载 ZIP 包**，
 把插件 ZIP 存到「下载」文件夹，文件名是 `open-artifacts-doubao-<版本>.zip`，并显示出来；还有 **复制提示词**，按这个应用的语言给出一段话，
-贴进「本地电脑」任务，让豆包的 agent 自己安装。手动安装时直接上传 ZIP，无需解压。首次使用时如果缺少兼容的运行时，启动器会自动下载。Kimi Work 的 **安装** 和 **升级** 用应用里自带的命令行把插件登记到 Kimi Work 的个人插件；之后那一行的提示会说明要在 Kimi Work 里点什么（「插件」→「个人」：安装，或者「更新」），直到 Kimi Work 用上这个版本；没有 **卸载**，要在 Kimi Work 里移除。MiniMax Code 的 **安装**、**升级** 和 **卸载** 和 Cursor 一样，把插件文件夹复制进它的插件文件夹，或者删掉；那里另有文件夹也装着 Open Artifacts 时，那一行的提示会说明，因为 MiniMax Code 不会同时加载两份。
+贴进「本地电脑」任务，让豆包的 agent 自己安装。手动安装时直接上传 ZIP，无需解压。首次使用时如果缺少兼容的运行时，启动器会自动下载。Grok Bot 只有一个按钮 **安装或升级**：它写出 ZIP，再打开 Grok Bot，把一条消息交给你的主 Bot；你点 Confirm、点发送，再批准复制一个文件，Bot 就会存好 skill。之后的结果在这个页面上看不到，所以那一行一直显示 **状态未知**。⋯ 菜单里有 **怎么卸载**（要在 Grok Bot 里删除这个 skill）和 **查看步骤**：里面有同一条消息可以复制；Bot 只能从你的主目录里复制文件，复制不了时，可以改为自己附上 ZIP。Kimi Work 的 **安装** 和 **升级** 用应用里自带的命令行把插件登记到 Kimi Work 的个人插件；之后那一行的提示会说明要在 Kimi Work 里点什么（「插件」→「个人」：安装，或者「更新」），直到 Kimi Work 用上这个版本；没有 **卸载**，要在 Kimi Work 里移除。MiniMax Code 的 **安装**、**升级** 和 **卸载** 和 Cursor 一样，把插件文件夹复制进它的插件文件夹，或者删掉；那里另有文件夹也装着 Open Artifacts 时，那一行的提示会说明，因为 MiniMax Code 不会同时加载两份。
 
 使用 [Gemini 应用](../plugins/gemini/README.zh-CN.md)时，请先打开一次 Gemini。
 点 **安装** 会把启动器放在 Open Artifacts 主文件夹的 `gemini/open-artifacts/` 下，
@@ -304,6 +314,7 @@ Skill 文件夹（装没装都列）和每个装了 Skill 的项目，各自显�
   Agent 可以通过[站点远程 MCP](connecting-agents.zh-CN.md#远程-mcp) 查询自己能用的类型。
 - **模型**、**权限与限额**和**用量**适用于站点允许查看者在本浏览器使用自己模型密钥的情况。
 - [**默认文件夹**](library.zh-CN.md#在站点上的文件夹)决定新作品存放在哪里。
+- **语言**让本站的页面和编辑器用你选的语言显示，由本浏览器记住。
 - [**成员会话**](hosting.zh-CN.md#成员会话)让站点管理员可以将成员从所有设备上登出。
 - **回收站**可以恢复作品，作品所有者还可以永久删除作品。
 
@@ -319,7 +330,7 @@ API key（OpenAI、Anthropic 或 Gemini 兼容的接口、代理，或者你网�
 | 文件（在 `~/.agents/open-artifacts/` 里，或 `$OPEN_ARTIFACTS_HOME`） | 存的是 | 在哪里改 |
 | --- | --- | --- |
 | `models.json`（`$OPEN_ARTIFACTS_MODELS` 可指定别的路径） | 你的密钥来源（含各自的推理强度）、默认来源、限额，你为每个 Agent 应用的命令行选的模型和推理强度（`harness`），以及你的媒体来源（`media`，见[下文](#媒体声音图片和视频)）。写入时权限是 `0600`；密钥可以写成 `${ENV_VAR}`，从环境变量里读。没有哪个接口会返回密钥：列表里只显示最后四个字符。 | 首页的**设置 → 模型**；授权对话框里的**添加模型来源…** |
-| `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；以及每个作品的连接器许可。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**面板；**设置 → 权限与限额** |
+| `grants.json` | 你允许过什么：一个作品、某个类型的所有作品，或所有作品（**以后都允许**）；用**这个页面不允许**拒绝的页面；每个作品的连接器许可；以及你为页面允许或拒绝过的设备（摄像头、麦克风等）。作品删除后，它的条目一起删掉。 | 页面第一次调用时弹出的对话框；页面的 **AI 模型**和**权限**面板；**设置 → 权限与限额** |
 | `usage/models.jsonl` | 每次模型调用一行：时间、哪个作品、来源、模型、token（精确、估算或未报告）、耗时、结果。媒体调用那一行记的是它的 `kind` 和 `units`，不是 token。从不记提示词和回答，也从不记密钥。你拒绝的调用也会记下，显示为「未允许」，不计入任何合计；同一个作品在同一分钟里同一错误码的拒绝合成一行，带一个次数（面板里显示 ×N）。超过 400 天的记录合成每个作品一条合计；超过 50,000 行时，最早的几天合成每天一条合计。文件不会越来越大，合计也不变。 | 不用改：只是记录（在**设置 → 用量**里查看） |
 | `connectors.json`（`$OPEN_ARTIFACTS_CONNECTORS` 可指定别的路径） | 你的连接器：页面和 Data 看板可以调用的 MCP 服务器。 | 手动编辑（[Data](types/data.zh-CN.md)） |
 | `connector-usage.json` | 每个作品对每个连接器、每个工具的调用：次数、失败次数、最后一次调用。从不记参数和结果。 | 不用改：只是记录 |
@@ -573,6 +584,37 @@ agent 怎么用来源、没有来源时怎么办，见 [Agent 使用指南](agen
 每种每小时的上限是配乐 10 次、视频 4 次、其他 30 次。站点的
 运营者可以关掉你自己的密钥，或限定可用的地址（[自托管](hosting.zh-CN.md#生成媒体的页面和编辑器)）。
 
+### 发送目标
+
+**发送目标**是文档可以从页面直接发过去的地方：微信公众号的草稿箱、飞书或 Lark、Google Docs，或者你自己的程序。每种服务怎么设置，见
+[发送文档](send.zh-CN.md)。在**设置 → 发送目标**里设置，也可以在终端里：
+
+```bash
+open-artifacts send targets                              # 看设置了哪些；给程序用加 --json
+open-artifacts send targets add mp --provider wechat --set appId=wx… --secret-env WECHAT_APP_SECRET
+open-artifacts send targets add fs --provider feishu --set region=lark --set appId=cli_… --secret-stdin
+open-artifacts send targets add blog --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
+open-artifacts send targets set mp --label "我们的公众号"   # 修改；没写的保持不变
+open-artifacts send targets test mp
+open-artifacts send targets signin fs                    # 在浏览器里打开对方的登录页
+open-artifacts send targets remove mp
+```
+
+密钥从不写成参数，那样别的程序看得到。`--secret-stdin` 从标准输入读取并保存；`--secret-env 名字` 只保存名字，每次用时从 daemon 的
+环境变量里读。改了地址或应用 ID，保存的密钥会一起清掉，免得它自己跑到新地方去：需要重新填。
+
+`--set` 的名字：`wechat` 有 `appId` 和 `apiBase`，`feishu` 有 `region`、`appId` 和 `folder`，`google` 有 `clientId`；你自己的程序用什么名字都行
+（见[编写发送文档的程序](integrating/send-program.zh-CN.md)）。程序也可以有密钥，`--format` 选交给它哪种文件。
+
+| 文件（在 `~/.agents/open-artifacts/`，或 `$OPEN_ARTIFACTS_HOME`） | 内容 |
+| --- | --- |
+| `send.json` | 目标和它们的密钥，权限 `0600`。页面、agent 和列表都拿不到密钥，只显示最后四位 |
+| `send-tokens.json` | 飞书和 Google 的登录，权限 `0600`。**退出登录**或删除目标会删掉它 |
+| `send/<作品 id>.json` | 发到过哪里：标题、填过的内容、那边文档的 id，下次发送靠它更新。作品在回收站里时仍然保留 |
+
+发送由这台电脑上的 daemon 完成。站点上的作品，从发布它的那台电脑上发送。[通过 HTTPS](#通过-https-打开自己的作品库) 可以发送、修改目标，
+但登录要在这台电脑上做：对方会让浏览器回到这台电脑自己的地址。
+
 ## 通过 HTTPS 打开自己的作品库
 
 想在私有网络里的另一台设备上继续工作，可以直接启用内置的 HTTPS 入口。原来的 daemon 仍然读写原文件，无需部署站点或上传作品。
@@ -676,5 +718,7 @@ doctor 只读取：它不改你的设置，也不改别的应用的设置。
 - 只有在具有完整访问权限且用户明确要求时才运行 `config set`。授权和登录码由用户管理。不要直接改文件绕过拒绝。
 - 不要编辑 `models.json`、`grants.json` 或 `connectors.json`，也不要替人允许页面使用模型或连接器。你写的页面用到模型
   或连接器时，要能处理 `not_granted` 这个结果：告诉人去哪里允许（对话框，或页面的 **AI 模型**面板）。
+- 不要设置、修改、测试或登录发送目标，也不要索要它的密钥（在你的会话里，`open-artifacts send targets` 除 `list` 外会被拒绝）。只有用户要求时才
+  发送文档，见 [Agent 使用指南](agent-guide.zh-CN.md#把文档发到别的服务send)。
 - 不要设置、修改或测试媒体来源，也不要索要或传递密钥：在你的会话里，`open-artifacts media`（`list` 除外）会被拒绝。某一种
   没有来源时，告诉人去哪里设置（首页的**设置 → 模型**，或 `open-artifacts media add`）。

@@ -6,6 +6,7 @@ This guide covers all events and methods available in the SignaturePad control, 
 - [Overview](#overview)
 - [DrawStarted Event](#drawstarted-event)
 - [DrawCompleted Event](#drawcompleted-event)
+- [IsEmpty Property](#isempty-property)
 - [Clear Method](#clear-method)
 - [Event Handling Patterns](#event-handling-patterns)
 - [Validation Workflows](#validation-workflows)
@@ -14,11 +15,14 @@ This guide covers all events and methods available in the SignaturePad control, 
 
 ## Overview
 
-SignaturePad provides two key events and one primary method for signature management:
+SignaturePad provides two key events, one validation property, and one primary method for signature management:
 
 ### Events
 1. **DrawStarted** - Fires when drawing begins (supports cancellation)
 2. **DrawCompleted** - Fires when a drawing stroke completes
+
+### Properties
+1. **IsEmpty** - Indicates whether the signature pad contains a signature (`true` when no strokes are drawn)
 
 ### Methods
 1. **Clear()** - Removes all drawn content from the pad
@@ -285,9 +289,48 @@ private bool IsSignatureTooSmall(List<List<float>> points)
 }
 ```
 
-## Clear Method
+## IsEmpty Property
 
-Removes all drawn content from the SignaturePad, resetting it to empty state.
+The `IsEmpty` property indicates whether the Signature Pad contains a signature. It returns `true` when no strokes have been drawn and `false` after the user adds a stroke. Use this property to validate that a signature has been provided before continuing a workflow.
+
+### Property Signature
+
+```csharp
+public bool IsEmpty { get; }
+```
+
+### Validation Example (XAML + Code)
+
+```xaml
+<VerticalStackLayout Padding="20" Spacing="12">
+    <signaturePad:SfSignaturePad x:Name="signaturePad"
+                                 HeightRequest="200" />
+    <Label x:Name="validationLabel"
+           TextColor="Red"
+           IsVisible="False" />
+    <Button Text="Continue"
+            Clicked="OnContinueClicked" />
+</VerticalStackLayout>
+```
+
+```csharp
+private void OnContinueClicked(object? sender, EventArgs e)
+{
+    if (signaturePad.IsEmpty)
+    {
+        validationLabel.Text = "Please provide a signature.";
+        validationLabel.IsVisible = true;
+        return;
+    }
+
+    validationLabel.IsVisible = false;
+    // Continue to the next step.
+}
+```
+
+### Clear Method
+
+Removes all drawn content from the SignaturePad, resetting it to empty state. After `Clear()` is called, `IsEmpty` returns `true` again.
 
 ### Method Signature
 

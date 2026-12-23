@@ -5,7 +5,7 @@ Opus 5.5 can't hear its own soundtrack: beats from librosa, the grid checked bel
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in the project with your video.
+2. Send it to Opus in Claude Code, in the project with your video.
 3. You get: Sound effects and licensed music on the beat, and 5 timestamps to check with headphones.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

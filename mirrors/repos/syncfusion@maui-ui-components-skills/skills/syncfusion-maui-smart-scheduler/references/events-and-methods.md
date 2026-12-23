@@ -4,6 +4,7 @@
 - [Overview](#overview)
 - [AssistAppointmentResponseCompleted Event](#assistappointmentresponsecompleted-event)
 - [Event Arguments](#event-arguments)
+- [Rescheduling Multiple Appointments](#rescheduling-multiple-appointments)
 - [Manual vs Automatic Handling](#manual-vs-automatic-handling)
 - [Methods](#methods)
 - [Common Scenarios](#common-scenarios)
@@ -13,7 +14,7 @@
 
 ## Overview
 
-The SfSmartScheduler provides events and methods for programmatic control over the assist view and appointment handling. This allows you to:
+The SfSmartScheduler provides events and methods for programmatic control over the assist view and appointment handling. Use them to:
 - Intercept AI-generated appointments before they're added
 - Implement custom validation logic
 - Control assist view visibility programmatically
@@ -21,7 +22,7 @@ The SfSmartScheduler provides events and methods for programmatic control over t
 - Handle appointment actions manually
 
 **Key event:**
-- `AssistAppointmentResponseCompleted` - Fires when AI creates/modifies appointments
+- `AssistAppointmentResponseCompleted` - Fires when AI creates/modifies/deletes appointments
 
 **Key methods:**
 - `ResetAssistView()` - Reset assist view to initial state
@@ -37,9 +38,17 @@ The SfSmartScheduler provides events and methods for programmatic control over t
 The `AssistAppointmentResponseCompleted` event fires whenever the AI completes processing a user's natural language request that results in an appointment action (add, edit, or delete).
 
 **When it fires:**
-- After AI interprets user's natural language input
-- Before the appointment is automatically applied (if not handled)
-- For Create, Update, and Delete operations
+- After the AI interprets the request and writes its confirmation text
+- Before the change is applied to the scheduler (skipped when you set `Handled = true`)
+
+| Request | Times raised | `Action` | `Appointments` contains |
+|---------|--------------|----------|--------------------------|
+| Add | Once | `Add` | The new appointment |
+| Delete | Once **per removed appointment** | `Delete` | One removed appointment |
+| Edit one appointment | Once | `Edit` | The edited appointment |
+| Move several appointments ("move all Monday meetings to Tuesday") | Once | `Edit` | Every appointment that will move (may be empty) |
+
+Items are your own business objects when `AppointmentsSource` holds them through `AppointmentMapping`; otherwise they are `SchedulerAppointment`.
 
 **Use cases:**
 - Custom validation before adding appointments
@@ -64,14 +73,17 @@ smartScheduler.AssistAppointmentResponseCompleted += OnAssistAppointmentResponse
 ### Event Handler Signature
 
 ```csharp
+using Syncfusion.Maui.Scheduler;
+using Syncfusion.Maui.SmartScheduler;
+
 private void OnAssistAppointmentResponseCompleted(
     object sender, 
     AssistAppointmentResponseCompletedEventArgs e)
 {
-    // Access event data through 'e'
-    var appointment = e.Appointment;
-    var action = e.Action;
-    var response = e.AssistantResponse;
+    // All affected appointments (SchedulerAppointment or your mapped business objects)
+    ReadOnlyCollection<object> appointments = e.Appointments;
+    AppointmentAction action = e.Action;
+    string response = e.AssistantResponse;
     
     // Set e.Handled = true to prevent automatic handling
     e.Handled = false; // Default: let scheduler handle automatically
@@ -82,20 +94,29 @@ private void OnAssistAppointmentResponseCompleted(
 
 ## Event Arguments
 
-The `AssistAppointmentResponseCompletedEventArgs` provides detailed information about the AI-generated appointment action.
+`AssistAppointmentResponseCompletedEventArgs` (namespace `Syncfusion.Maui.SmartScheduler`, derives from `EventArgs`) describes the AI-generated appointment action.
 
-### Properties
+| Property | Type | Access | Description |
+|----------|------|--------|-------------|
+| `Appointments` | `ReadOnlyCollection<object>` | get | All appointments affected by the request, including custom-mapped business objects |
+| `Action` | `AppointmentAction` | get | Action performed: `Add`, `Edit`, or `Delete` |
+| `AssistantResponse` | `string` | get; set | The AI's text response. Set it to change the message shown to the user (ignored when moving several appointments) |
+| `Handled` | `bool` | get; set | Set `true` to stop the scheduler applying the action automatically |
+| `Appointment` | `SchedulerAppointment` | get | **Obsolete.** Use `Appointments` instead |
 
-#### Appointment
-**Type:** `SchedulerAppointment`  
-**Description:** The appointment object created or modified by the AI
+> `Appointment` is marked `[Obsolete("This property is deprecated. Use Appointments instead.")]`. It holds only one appointment and does not carry custom-mapped objects. Do not use it in new code.
+
+### Appointments
+
+**Type:** `ReadOnlyCollection<object>`  
+**Description:** Every appointment the request created, changed, or removed. Items are `SchedulerAppointment` instances, or your own business objects when the scheduler uses `AppointmentMapping`. Filter by type with `OfType<T>()`.
 
 ```csharp
+using System.Linq;
+
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    var appointment = e.Appointment;
-    
-    if (appointment != null)
+    foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
     {
         string subject = appointment.Subject;
         DateTime startTime = appointment.StartTime;
@@ -106,24 +127,38 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
 }
 ```
 
-#### AssistantResponse
-**Type:** `string`  
-**Description:** The AI's text response describing what it did
+**Custom-mapped business objects:** When `AppointmentMapping` maps your own class (for example `Meeting`), the collection contains those objects instead of `SchedulerAppointment`:
+
+```csharp
+private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
+{
+    foreach (var meeting in e.Appointments.OfType<Meeting>())
+    {
+        Console.WriteLine($"{e.Action}: {meeting.EventName} at {meeting.From}");
+    }
+}
+```
+
+### AssistantResponse
+
+**Type:** `string` (get; set)  
+**Description:** The AI's text response describing what it did. Assign a new value to replace the message. When several appointments move in one request, the value is empty and the control writes its own confirmation after the event, so changes are not shown.
 
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
     string aiResponse = e.AssistantResponse;
     // Example: "I've scheduled 'Team Meeting' for tomorrow at 2 PM"
-    
-    // Display to user or log
     Console.WriteLine($"AI Response: {aiResponse}");
+
+    // Replace the message shown to the user
+    e.AssistantResponse = $"{e.Appointments.Count} appointment(s) processed.";
 }
 ```
 
-#### Action
+### Action
+
 **Type:** `AppointmentAction` (enum)  
-**Description:** The type of action performed  
 **Values:** `Add`, `Edit`, `Delete`
 
 ```csharp
@@ -132,43 +167,68 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
     switch (e.Action)
     {
         case AppointmentAction.Add:
-            // Appointment was created
-            Console.WriteLine("New appointment added");
+            Console.WriteLine($"{e.Appointments.Count} appointment(s) added");
             break;
             
         case AppointmentAction.Edit:
-            // Appointment was modified
-            Console.WriteLine("Appointment updated");
+            Console.WriteLine($"{e.Appointments.Count} appointment(s) updated");
             break;
             
         case AppointmentAction.Delete:
-            // Appointment was removed
-            Console.WriteLine("Appointment deleted");
+            Console.WriteLine($"{e.Appointments.Count} appointment(s) deleted");
             break;
     }
 }
 ```
 
-#### Handled
-**Type:** `bool`  
+### Handled
+
+**Type:** `bool` (get; set)  
 **Description:** Controls whether the scheduler automatically applies the action
 
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    // Set to true to handle the appointment manually
+    // Set to true to handle the appointments manually
     e.Handled = true;
     
-    // Now you must manually add/update/delete the appointment
+    // Now you must add/update/delete the appointments yourself
     if (e.Action == AppointmentAction.Add)
     {
-        // Custom logic here
-        // Then manually add to scheduler if validated
+        foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
+        {
+            // Validate, then add to your AppointmentsSource
+        }
     }
 }
 ```
 
 ---
+
+## Rescheduling Multiple Appointments
+
+There is no public method for bulk rescheduling. Ask in natural language and the control applies the result:
+
+- A request such as "move all my Monday meetings to Tuesday" matches every appointment in the source range (and resource, if named) and shifts each by the same day offset, keeping its duration.
+- An appointment whose new slot overlaps another appointment on the same resource is skipped silently.
+- If no target date is given, the assistant asks for one and the event does not fire.
+- The event fires once with `Action = AppointmentAction.Edit`. `Appointments` holds the items that will move, with their **original** times (the move is applied after the event).
+- `AssistantResponse` is empty here, and setting it has no effect.
+- Set `Handled = true` to stop all of the moves.
+
+```csharp
+smartScheduler.AssistAppointmentResponseCompleted += (s, e) =>
+{
+    if (e.Action == AppointmentAction.Edit && e.Appointments.Count > 1)
+    {
+        // Times are still the pre-move values at this point
+        foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
+        {
+            Console.WriteLine($"Moving '{appointment.Subject}' from {appointment.StartTime:g}");
+        }
+    }
+};
+```
 
 ## Manual vs Automatic Handling
 
@@ -180,7 +240,8 @@ By default, `e.Handled = false`, so the scheduler automatically applies the AI's
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
     // Log the action but let scheduler handle it automatically
-    Console.WriteLine($"AI Action: {e.Action}, Subject: {e.Appointment?.Subject}");
+    var subjects = e.Appointments.OfType<SchedulerAppointment>().Select(a => a.Subject);
+    Console.WriteLine($"AI Action: {e.Action}, Subjects: {string.Join(", ", subjects)}");
     
     // e.Handled = false (default) - scheduler applies changes automatically
 }
@@ -202,16 +263,16 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
     
     if (e.Action == AppointmentAction.Add)
     {
-        // Custom validation
-        if (IsAppointmentValid(e.Appointment))
+        foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
         {
-            // Manually add to scheduler
-            AddAppointmentToScheduler(e.Appointment);
-        }
-        else
-        {
-            // Reject and notify user
-            DisplayAlert("Error", "Appointment validation failed", "OK");
+            if (IsAppointmentValid(appointment))
+            {
+                AddAppointmentToScheduler(appointment);
+            }
+            else
+            {
+                DisplayAlert("Error", $"'{appointment.Subject}' failed validation", "OK");
+            }
         }
     }
 }
@@ -316,9 +377,6 @@ public void OpenAssistView()
 private void QuickScheduleButton_Clicked(object sender, EventArgs e)
 {
     smartScheduler.OpenAssistView();
-    
-    // Optionally pre-fill with context
-    // (depends on API support for programmatic input)
 }
 ```
 
@@ -339,19 +397,20 @@ Validate appointments before adding them:
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Action == AppointmentAction.Add)
+    if (e.Action != AppointmentAction.Add)
+        return;
+
+    e.Handled = true; // Take control
+
+    foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
     {
-        e.Handled = true; // Take control
-        
-        var appointment = e.Appointment;
-        
         // Validation 1: Check if subject contains required keyword
         if (!appointment.Subject.Contains("Important") && IsHighPriorityTime(appointment.StartTime))
         {
             DisplayAlert("Validation Error", 
                 "High-priority time slots require 'Important' keyword in subject", 
                 "OK");
-            return;
+            continue;
         }
         
         // Validation 2: Check duration
@@ -361,7 +420,7 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
             DisplayAlert("Validation Error", 
                 "Meetings cannot exceed 4 hours. Please split into multiple sessions.", 
                 "OK");
-            return;
+            continue;
         }
         
         // Validation 3: Check resource availability (custom logic)
@@ -370,12 +429,11 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
             DisplayAlert("Resource Unavailable", 
                 "The requested resource is not available. Please choose a different time.", 
                 "OK");
-            return;
+            continue;
         }
         
         // All validations passed - manually add
         AddAppointmentToScheduler(appointment);
-        DisplayAlert("Success", $"'{appointment.Subject}' scheduled successfully", "OK");
     }
 }
 
@@ -393,8 +451,7 @@ private bool IsResourceAvailable(SchedulerAppointment appointment)
 
 private void AddAppointmentToScheduler(SchedulerAppointment appointment)
 {
-    // Add to scheduler's appointment collection
-    // Implementation depends on your data source setup
+    // Add to the collection bound to AppointmentsSource
 }
 ```
 
@@ -405,28 +462,31 @@ Require manager approval for certain appointments:
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Action == AppointmentAction.Add)
+    if (e.Action != AppointmentAction.Add)
+        return;
+
+    var needApproval = e.Appointments.OfType<SchedulerAppointment>()
+                                     .Where(RequiresApproval)
+                                     .ToList();
+    if (needApproval.Count == 0)
+        return; // Let scheduler handle automatically
+
+    e.Handled = true; // Prevent automatic addition
+
+    foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
     {
-        var appointment = e.Appointment;
-        
-        // Check if approval is needed
-        if (RequiresApproval(appointment))
+        if (needApproval.Contains(appointment))
         {
-            e.Handled = true; // Prevent automatic addition
-            
-            // Store for pending approval
             AddToPendingApprovals(appointment);
-            
-            // Notify user
-            DisplayAlert("Approval Required", 
-                $"'{appointment.Subject}' requires manager approval. You'll be notified once approved.", 
-                "OK");
-            
-            // Trigger approval workflow (email, notification, etc.)
             SendApprovalRequest(appointment);
         }
-        // else: Let scheduler handle automatically (e.Handled remains false)
+        else
+        {
+            AddAppointmentToScheduler(appointment);
+        }
     }
+
+    e.AssistantResponse = $"{needApproval.Count} appointment(s) sent for manager approval.";
 }
 
 private bool RequiresApproval(SchedulerAppointment appointment)
@@ -454,48 +514,22 @@ Log all AI-generated appointments for analytics:
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    // Log to analytics service
-    LogAppointmentAction(e);
-    
-    // Log to file or database
-    SaveAppointmentLog(e);
-    
-    // Update metrics
-    UpdateSchedulingMetrics(e);
-    
-    // Let scheduler handle automatically (e.Handled = false by default)
-}
-
-private void LogAppointmentAction(AssistAppointmentResponseCompletedEventArgs e)
-{
-    var logEntry = new
+    foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
     {
-        Timestamp = DateTime.Now,
-        Action = e.Action.ToString(),
-        Subject = e.Appointment?.Subject,
-        StartTime = e.Appointment?.StartTime,
-        AIResponse = e.AssistantResponse,
-        UserId = GetCurrentUserId()
-    };
-    
-    // Send to analytics service
-    AnalyticsService.Track("AppointmentAction", logEntry);
-}
+        var logEntry = new
+        {
+            Timestamp = DateTime.Now,
+            Action = e.Action.ToString(),
+            appointment.Subject,
+            appointment.StartTime,
+            AIResponse = e.AssistantResponse
+        };
 
-private void SaveAppointmentLog(AssistAppointmentResponseCompletedEventArgs e)
-{
-    // Save to database for audit trail
-    var logEntry = $"{DateTime.Now}: {e.Action} - {e.Appointment?.Subject}";
-    File.AppendAllText("appointment_log.txt", logEntry + Environment.NewLine);
-}
-
-private void UpdateSchedulingMetrics(AssistAppointmentResponseCompletedEventArgs e)
-{
-    // Update dashboard metrics
-    if (e.Action == AppointmentAction.Add)
-    {
-        IncrementAppointmentCount();
+        // Send to your analytics service
+        AnalyticsService.Track("AppointmentAction", logEntry);
     }
+
+    // Let scheduler handle automatically (e.Handled = false by default)
 }
 ```
 
@@ -506,53 +540,44 @@ Sync appointments with external calendar or CRM:
 ```csharp
 private async void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Action == AppointmentAction.Add)
+    if (e.Action != AppointmentAction.Add)
+        return;
+
+    e.Handled = true; // Handle manually to ensure sync completes
+    var appointments = e.Appointments.OfType<SchedulerAppointment>().ToList();
+
+    try
     {
-        e.Handled = true; // Handle manually to ensure sync completes
-        
-        try
+        foreach (var appointment in appointments)
         {
-            // Add to Syncfusion scheduler first
-            AddAppointmentToScheduler(e.Appointment);
-            
-            // Sync to external systems
-            await SyncToGoogleCalendar(e.Appointment);
-            await SyncToCRM(e.Appointment);
-            await SendCalendarInvites(e.Appointment);
-            
-            // Notify user of success
-            DisplayAlert("Success", 
-                $"'{e.Appointment.Subject}' scheduled and synced to all calendars", 
-                "OK");
+            AddAppointmentToScheduler(appointment);
+            await SyncToExternalCalendar(appointment);
+            await SyncToCRM(appointment);
         }
-        catch (Exception ex)
-        {
-            DisplayAlert("Sync Error", 
-                $"Appointment created but sync failed: {ex.Message}", 
-                "OK");
-            
-            // Log error
-            LogError(ex);
-        }
+
+        await DisplayAlert("Success", 
+            $"{appointments.Count} appointment(s) scheduled and synced", 
+            "OK");
+    }
+    catch (Exception ex)
+    {
+        await DisplayAlert("Sync Error", 
+            $"Appointments created but sync failed: {ex.Message}", 
+            "OK");
+        LogError(ex);
     }
 }
 
-private async Task SyncToGoogleCalendar(SchedulerAppointment appointment)
+private async Task SyncToExternalCalendar(SchedulerAppointment appointment)
 {
-    // Implementation for Google Calendar API sync
+    // Call your calendar API
     await Task.Delay(100); // Simulated API call
 }
 
 private async Task SyncToCRM(SchedulerAppointment appointment)
 {
-    // Implementation for CRM integration
+    // Call your CRM API
     await Task.Delay(100); // Simulated API call
-}
-
-private async Task SendCalendarInvites(SchedulerAppointment appointment)
-{
-    // Send invites to attendees
-    await Task.Delay(100); // Simulated email send
 }
 ```
 
@@ -563,13 +588,10 @@ Close assist view automatically after successful appointment creation:
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Action == AppointmentAction.Add && e.Appointment != null)
+    if (e.Action == AppointmentAction.Add && e.Appointments.Count > 0)
     {
-        // Show confirmation
-        DisplayAlert("Success", $"'{e.Appointment.Subject}' scheduled successfully", "OK");
-        
         // Auto-close assist view after short delay
-        Device.StartTimer(TimeSpan.FromSeconds(1.5), () =>
+        Dispatcher.StartTimer(TimeSpan.FromSeconds(1.5), () =>
         {
             smartScheduler.CloseAssistView();
             return false; // Stop timer
@@ -580,19 +602,19 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
 
 ### Scenario 6: Reset After Error
 
-Reset assist view if AI returns invalid response:
+Reset assist view if the AI returned no usable appointment:
 
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Appointment == null || string.IsNullOrEmpty(e.Appointment.Subject))
+    bool hasValid = e.Appointments.OfType<SchedulerAppointment>()
+                                  .Any(a => !string.IsNullOrEmpty(a.Subject));
+    if (!hasValid)
     {
-        // Invalid response
         DisplayAlert("Error", 
             "Could not understand your request. Please try rephrasing.", 
             "OK");
         
-        // Reset to clear bad state
         smartScheduler.ResetAssistView();
     }
 }
@@ -602,47 +624,53 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
 
 ## Best Practices
 
-### 1. Always Check for Null
+### 1. Use `Appointments`, Not `Appointment`
 
-AI-generated appointments may be null in error scenarios:
+`Appointment` is obsolete and carries only one `SchedulerAppointment`. Always read `Appointments`, which holds every affected item:
+
+```csharp
+// Avoid (obsolete, compiler warning CS0618)
+// var subject = e.Appointment?.Subject;
+
+// Use
+foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
+{
+    var subject = appointment.Subject;
+}
+```
+
+### 2. Handle an Empty Collection
+
+`Appointments` is empty when a multi-appointment move skipped every item because of conflicts. Check `Count` before relying on it:
+
+```csharp
+if (e.Appointments.Count == 0)
+{
+    Console.WriteLine("AI returned no appointments");
+    return;
+}
+```
+
+### 3. Provide User Feedback
+
+Inform users about the outcome through `AssistantResponse`:
 
 ```csharp
 private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    if (e.Appointment == null)
+    var subjects = string.Join(", ", e.Appointments.OfType<SchedulerAppointment>().Select(a => a.Subject));
+
+    e.AssistantResponse = e.Action switch
     {
-        Console.WriteLine("AI returned null appointment");
-        return;
-    }
-    
-    // Safe to access appointment properties
-    var subject = e.Appointment.Subject;
+        AppointmentAction.Add => $"Scheduled: {subjects}",
+        AppointmentAction.Edit => $"Modified: {subjects}",
+        AppointmentAction.Delete => $"Removed: {subjects}",
+        _ => e.AssistantResponse
+    };
 }
 ```
 
-### 2. Provide User Feedback
-
-Always inform users about the outcome:
-
-```csharp
-private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
-{
-    switch (e.Action)
-    {
-        case AppointmentAction.Add:
-            DisplayAlert("Success", $"Scheduled: {e.Appointment.Subject}", "OK");
-            break;
-        case AppointmentAction.Edit:
-            DisplayAlert("Updated", $"Modified: {e.Appointment.Subject}", "OK");
-            break;
-        case AppointmentAction.Delete:
-            DisplayAlert("Deleted", $"Removed: {e.Appointment.Subject}", "OK");
-            break;
-    }
-}
-```
-
-### 3. Handle Exceptions
+### 4. Handle Exceptions
 
 Wrap custom logic in try-catch:
 
@@ -651,60 +679,39 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
 {
     try
     {
-        // Custom validation or processing
         if (e.Action == AppointmentAction.Add)
         {
             e.Handled = true;
-            ValidateAndAddAppointment(e.Appointment);
+            foreach (var appointment in e.Appointments.OfType<SchedulerAppointment>())
+            {
+                ValidateAndAddAppointment(appointment);
+            }
         }
     }
     catch (Exception ex)
     {
-        DisplayAlert("Error", $"Failed to process appointment: {ex.Message}", "OK");
+        DisplayAlert("Error", $"Failed to process appointments: {ex.Message}", "OK");
         LogError(ex);
     }
 }
 ```
 
-### 4. Keep Event Handlers Lightweight
+### 5. Keep Event Handlers Lightweight
 
-Avoid heavy processing in event handlers:
+Do quick checks in the handler and move heavy work to the background:
 
 ```csharp
 private async void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
 {
-    // Quick validation
-    if (!QuickValidate(e.Appointment))
+    var appointments = e.Appointments.OfType<SchedulerAppointment>().ToList();
+
+    if (!appointments.All(QuickValidate))
     {
         e.Handled = true;
         return;
     }
     
-    // Offload heavy processing to background
-    if (NeedsExternalSync(e.Appointment))
-    {
-        await Task.Run(() => SyncToExternalSystems(e.Appointment));
-    }
-}
-```
-
-### 5. Document Custom Logic
-
-Add comments explaining why manual handling is needed:
-
-```csharp
-private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointmentResponseCompletedEventArgs e)
-{
-    // Manual handling required for compliance with corporate policy:
-    // - All client meetings must be approved by manager
-    // - High-value meetings (>$10k) trigger CRM workflow
-    // - External attendees require security clearance check
-    
-    if (e.Action == AppointmentAction.Add)
-    {
-        e.Handled = true;
-        ApplyCorporatePolicy(e.Appointment);
-    }
+    await Task.Run(() => SyncToExternalSystems(appointments));
 }
 ```
 
@@ -713,16 +720,28 @@ private void OnAssistAppointmentResponseCompleted(object sender, AssistAppointme
 ## Troubleshooting
 
 **Issue:** Event not firing  
-**Solution:** Ensure event handler is subscribed before using assist view
+**Solution:** Subscribe the handler before using the assist view
 
-**Issue:** `e.Appointment` is null  
-**Solution:** Check AI service configuration and test with simple prompts
+**Issue:** `e.Appointments` is empty  
+**Solution:** A multi-appointment move found a conflict for every item. Free the target slots or move fewer appointments
+
+**Issue:** Delete handler runs several times for one request  
+**Solution:** Expected: the event is raised once per removed appointment
+
+**Issue:** Event never fires and an alert appears when sending a prompt  
+**Solution:** Register an `IChatInferenceService` in the MAUI service container; the control resolves it with `GetService<IChatInferenceService>()`
+
+**Issue:** `OfType<SchedulerAppointment>()` returns nothing  
+**Solution:** The scheduler uses `AppointmentMapping`; filter by your business type instead (for example `OfType<Meeting>()`)
+
+**Issue:** Warning CS0618 on `e.Appointment`  
+**Solution:** Replace it with `e.Appointments`
 
 **Issue:** Changes not appearing in scheduler  
-**Solution:** If `e.Handled = true`, you must manually add/update appointments
+**Solution:** If `e.Handled = true`, you must add/update/delete the appointments yourself
 
 **Issue:** Methods (Reset/Close/Open) not working  
-**Solution:** Verify you're calling methods on the correct `SfSmartScheduler` instance
+**Solution:** Call methods on the correct `SfSmartScheduler` instance
 
 ---
 

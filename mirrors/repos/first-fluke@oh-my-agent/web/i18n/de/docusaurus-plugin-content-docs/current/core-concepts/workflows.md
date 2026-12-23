@@ -424,7 +424,7 @@ Cloudflares Audit-Methodik dient als Grundlage für die unabhängige Prüfung un
 **Schritte:**
 1. **Brief und Modus auflösen:** `shorts` (9:16), `explainer` (16:9) oder `demo` (eine mit `--capture` übergebene menschliche Bildschirmaufnahme) wählen; Modus-Defaults anwenden, die Flags überschreiben können.
 2. **Skript zusammenstellen:** Szenen und Narration erzeugen (LLM bei vorhandenem Schlüssel, sonst deterministische Gliederung aus dem Brief).
-3. **Assets synthetisieren:** Narration über `oma-voice`, Visuals standardmäßig über `oma-image`, schlüsselfreie Untertitel-Zuordnung und bei `demo` die eingelesene menschliche Aufnahme. Ein `oma-slide`-Frame wird nur für eine Szene verwendet, deren `visual.ref` ein bestehendes Deck-Verzeichnis nennt; Stock-Visuals (Pexels) und AIGC-Visuals (Pixelle) werden mit `--visual stock` oder `--visual aigc` angesprochen, wenn ihr Schlüssel gesetzt ist. `--source web --url` ergänzt nur URL-Kontext; die CLI öffnet keinen Browser und zeichnet ihn nicht auf. Jeder Provider fällt auf einen deterministischen Fallback zurück.
+3. **Assets synthetisieren:** Narration über `oma-voice`, Visuals standardmäßig über `oma-image`, schlüsselfreie Untertitel-Zuordnung und bei `demo` die eingelesene menschliche Aufnahme. Ein `oma-slide`-Frame wird nur für eine Szene verwendet, deren `visual.ref` ein bestehendes Deck-Verzeichnis nennt; Stock-Visuals (Pexels) werden mit `--visual stock` angesprochen, wenn ihr Schlüssel gesetzt ist. `--source web --url` ergänzt nur URL-Kontext; die CLI öffnet keinen Browser und zeichnet ihn nicht auf. Jeder Provider fällt auf einen deterministischen Fallback zurück.
 4. **Render-Spezifikation erstellen:** `render-spec.json` (Determinismus-Grenze) sowie Assets in das Laufverzeichnis schreiben.
 5. **Rendern:** Das verwaltete HyperFrames-Projekt (oder MoneyPrinterTurbo) als Subprozess starten. Ein normaler Compositor- oder Toolchain-Fehler lässt den Lauf fehlschlagen; der deterministische Platzhalter ist nur über den ausdrücklichen Mock-/Testpfad (`OMA_VIDEO_MOCK=1`) verfügbar. Ein `demo`-Lauf benötigt `--polish`, um die Aufnahme durch die `Demo`-Komposition zu leiten, in der personenbezogene Daten maskiert werden; ohne dieses Flag ist die Ausgabe-MP4 die rohe, unmaskierte Aufnahme.
 
@@ -484,16 +484,16 @@ oh-my-agent verwendet einen `UserPromptSubmit`-Hook, der vor der Verarbeitung je
 
 1. Der Benutzer gibt einen Prompt ein.
 2. Der Hook prüft, ob der Prompt mit einem `/command` beginnt (falls ja, wird die Keyword-Injektion übersprungen; der Befehl lädt den Workflow). Ein persistenter Slash-Befehl schreibt weiterhin die Zustandsdatei dieses Modus.
-3. Der Hook bereinigt die Eingabe (entfernt Codeblöcke, zitierte Strings sowie eingefügte System-Echo-Blöcke) und scannt anschließend die Keyword-Listen unter `workflows` in `.agents/hooks/core/triggers.json`. Diese Listen enthalten nur die expliziten Namen von `oma-mode`, `ultrawork` und `work`. Ein Verstärkungsschutz unterdrückt erneute Auslöser, wenn derselbe Workflow innerhalb der letzten 60 Sekunden bereits zweimal oder häufiger ausgelöst wurde.
+3. Der Hook bereinigt die Eingabe (entfernt Codeblöcke, zitierte Strings sowie eingefügte System-Echo-Blöcke) und scannt anschließend die Keyword-Listen unter `workflows` in `.agents/hooks/core/triggers.json`. Diese Listen enthalten nur die expliziten Namen von `oma-mode`, `ultrawork` und `work`.
 4. Bei einer Übereinstimmung wird geprüft, ob die Eingabe informationellen Mustern entspricht.
 5. Bei informationellem Charakter (z. B. "what is ultrawork?") wird die Eingabe herausgefiltert (es wird kein Workflow ausgelöst).
-6. Bei einem Treffer auf den expliziten Namen wird `[OMA WORKFLOW: {workflow-name}]` injiziert und der Agent angewiesen, diesen Workflow sofort zu starten. Treffen mehrere explizite Namen zu, gewinnt das längste Keyword, danach die Deklarationsreihenfolge.
+6. Bei einem Treffer auf den expliziten Namen wird `[OMA WORKFLOW: {workflow-name}]` injiziert und der Agent angewiesen, diesen Workflow sofort zu starten. Treffen mehrere explizite Namen zu, gewinnt das längste Keyword, danach das zuerst genannte.
 7. Derselbe explizite Treffer schreibt die Zustandsdatei des persistenten Modus. Wird der Modus innerhalb einer kurzen Frage genannt, startet er dennoch (`ultrawork로 해줄래?`). Eine Frage über den Modus (`What is ultrawork?`) startet ihn nicht.
 8. Der Agent liest das injizierte Tag und lädt die entsprechende Workflow-Datei aus `.agents/workflows/`.
 
 ### Sprachabschnitt-Konvention
 
-`.agents/hooks/core/triggers.json` verwendet eine sprachspezifische Abschnittsstruktur für `keywords`, `patterns` und `informationalPatterns`:
+`.agents/hooks/core/triggers.json` verwendet eine sprachspezifische Abschnittsstruktur für `keywords` und `informationalPatterns`:
 
 | Abschnitt | Verhalten |
 |-----------|-----------|
@@ -504,29 +504,6 @@ oh-my-agent verwendet einen `UserPromptSubmit`-Hook, der vor der Verarbeitung je
 Jeder Abschnitt wird immer geladen: Benutzer schreiben ihre Prompts in der Sprache, in der sie denken, und die Einstellung `language` in `.agents/oma-config.yaml` steuert nur die Antwortsprache. Ein in einer Sprache geschriebenes Keyword kann nur auf einen Prompt passen, der dieselbe Schrift enthält; das Zusammenführen aller Abschnitte kann daher bei Prompts ohne Bezug nicht auslösen.
 
 Wortgrenzen hängen nur vom Keyword selbst ab, nie von `language`: ASCII-Keywords passen nur auf ganze Wörter (daher passt "work" nicht auf "network" und "ulw" nicht auf einen längeren Bezeichner), während Keywords mit Nicht-ASCII-Text als Teilzeichenketten passen, weil CJK-Partikel direkt am Wort haften ("디버그해줘").
-
-### Pattern-Feld (rohe Regex) {#pattern-field-raw-regex}
-
-Der Detektor kann weiterhin ein `patterns`-Feld für Workflows kompilieren: rohe Regex-Strings mit `iu`-Flags für mehrteilige Absichten, die eine Keyword-Liste nicht ausdrücken kann. Die ausgelieferte `workflows`-Tabelle deklariert kein `patterns`. Jeder explizite Name ist auch in `keywords` vorhanden, weil ein Treffer nur dann als explizit zählt, wenn der erkannte Keyword-Text in der Liste `explicit` dieses Workflows steht.
-
-```jsonc
-{
-  "workflows": {
-    "ultrawork": {
-      "persistent": true,
-      "explicit": ["ultrawork", "ulw"],
-      "keywords": {
-        "*": ["ultrawork", "ulw"]
-      }
-    }
-  }
-}
-```
-
-Autorenregeln:
-- Strings werden direkt kompiliert — Backslashes einmal für JSON, einmal für Regex escapen (`\\b`, `\\s+`)
-- Keine automatische Wortgrenzen-Umrahmung — Pattern-Autoren behandeln `\b` selbst
-- Ungültige Regex wird zur Laufzeit stillschweigend übersprungen (zum Bearbeitungszeitpunkt der Konfiguration über Testfehler sichtbar)
 
 ### Filterung informationeller Muster
 
@@ -545,7 +522,7 @@ Wenn die Eingabe sowohl einem expliziten Modusnamen als auch einem informationel
 
 ### Ausgeschlossene Workflows
 
-Jeder Workflow außer `oma-mode`, `ultrawork` und `work` startet über seinen Slash-Befehl. Die Verfahrensdatei verbleibt in `.agents/workflows/`. `excludedWorkflows` nennt `stack-set`, `schedule` und `convert`, sodass eine Keyword-Bank diese drei selbst dann nicht routen kann, wenn später eine ergänzt wird. `/explain` bleibt Slash-only, weil „explain“ alltägliches Vokabular ist. Skill-Keyword-Hinweise stehen in derselben Datei getrennt davon und injizieren weiterhin Skill-Kontext.
+Jeder Workflow außer `oma-mode`, `ultrawork` und `work` startet über seinen Slash-Befehl. Die Verfahrensdatei verbleibt in `.agents/workflows/`. `/explain` bleibt Slash-only, weil „explain“ alltägliches Vokabular ist. Skill-Keyword-Hinweise stehen in derselben Datei getrennt davon und injizieren weiterhin Skill-Kontext.
 
 ---
 

@@ -3,24 +3,22 @@ name: kimi-webbridge
 description: |
   Operate websites in the user's real browser with existing login sessions: read pages, interact, capture screenshots, and automate browser workflows. Also use when building a reusable website CLI or script through Kimi WebBridge.
 metadata:
-  version: "2.0.40"
+  version: "2.0.44"
 ---
 
 # Kimi Browser Extension (formerly Kimi WebBridge)
 
-Control the user's real browser (with their login sessions) via a local daemon at `http://127.0.0.1:10086` (the default address — see [If a tool call fails](#if-a-tool-call-fails-daemon-or-extension-not-ready) for when it differs).
-
-For a reusable website CLI or script, follow the [CLI creation workflow](references/cli-creator/workflow.md). For one-off browser tasks, use the tools below.
+Use the user's browser and existing logins via `http://127.0.0.1:10086` ([connection help](#if-a-tool-call-fails-daemon-or-extension-not-ready)). Workers given the [session](#sessions) and supported options go straight to `/command` and leave cleanup to the coordinator. For reusable CLIs and scripts, follow the [CLI workflow](references/cli-creator/workflow.md).
 
 ## Common tools
 
-| Tool | Args | Returns | Note |
+| Tool | Args | Key results | Note |
 |------|------|---------|------|
-| `navigate` | `url`, `newTab`(bool), `group_title` | `{success, url, tabId}` | First call opens a tab — see [Tabs](#tabs-and-the-current-tab). `group_title` sets the group's visible label |
-| `find_tab` | `url`, `active`(bool) | `{success, url, tabId, borrowed}` | Re-select a tab in **this session**; `active:true` borrows the tab the **user** is viewing — see [Tabs](#tabs-and-the-current-tab) |
+| `navigate` | `url`, `newTab`(bool), `group_title` | `{success, url, tabId}` | See [tab targeting](#tabs-and-the-current-tab) |
+| `find_tab` | `url`, `active`(bool) | `{success, url, tabId}` | Match by host in this session. With `active:true`, the foreground tab must match `url`. |
 | `snapshot` | optional `ref`; `format:"aria"` opts into text with optional `max_chars` (1–60000), or `cursor` to continue | Default `{url, title, tree}`; ARIA `{url, title, tree_text}` | **Accessibility tree** (text) — use this to read page content and locate elements |
 | `find` | `query` | `{matches, totalMatches}` | Search page text for refs, then narrow with `snapshot(ref)` |
-| `read_page` | optional `max_chars`, `start`, `frame` | `{text, complete, nextStart?, note?}` | Read document text; follow completeness and continuation metadata |
+| `read_page` | optional `max_chars`, `start`, `frame` | `{text, complete}` | If incomplete, follow `note` and use `nextStart` when provided. |
 | `wait` | `text`, `text_gone`, `selector`, or `frame`; optional `timeout_ms` | condition result, timeout observation | See [Waiting for page state](#waiting-for-page-state) for matching and timeout handling |
 | `send_keys` | `keys`, optional `repeat`, `focus_emulation` | `{success, dispatched, os}` | e.g. `Enter`, `Escape`, `Mod+A`; acts on the focused element |
 | `mouse_click` | `selector`, optional `focus_emulation` | action result | Real pointer input for a visible element |
@@ -32,91 +30,86 @@ For a reusable website CLI or script, follow the [CLI creation workflow](referen
 | `network` | `cmd`(start\|stop\|list\|detail), `filter`(URL substring, for `list`), `requestId`(for `detail`) | `list`: `{count, requests:[{requestId, url, method, status, mimeType, completed}]}`; `detail`: that request plus `requestHeaders`, `requestBody`, `body` (the response) | Capture is per tab, from `start` on. Call `detail` before `stop` — stopping releases the response bodies, and `detail` then returns `bodyError` instead of `body` |
 | `upload` | `selector`, `files`(string[]) | `{success, fileCount}` | |
 | `save_as_pdf` | `paper_format`, `landscape`, `scale`, `print_background`, optional `path` | `{path, sizeBytes, mimeType, pageTitle}` | Render current page → PDF, returns a file path — see [Save as PDF](#screenshots-and-pdf-export) |
-| `list_tabs` | — | `{success, tabs:[{tabId, url, title, active, groupTitle, borrowed}]}` | Inspect tabs in the current session; `borrowed:true` identifies tabs to preserve during cleanup |
-| `list_browser_tabs` | — | `{success, tabs:[{tabId, windowId, url, title, active}]}` | Inspect all tabs visible to this WebBridge connection, across windows; does not attach or focus a tab |
-| `attach_tab` | `tabId` | `{success, tabId, url, title, borrowed}` | Attach a specific existing tab to this session without focusing it; borrowed tabs survive `close_session` |
-| `close_tab` | — | `{success, closed: bool}` | Close the current tab only when that is intended; it can close a borrowed tab |
-| `close_session` | optional `mode:"explicit"` (capability required) | `{success, closed: int}` | Close tabs opened by this session; borrowed tabs stay open. `closed` is the count. See [Sessions](#sessions) for when to call |
-| `mark_tab` | `keep:"deliverable"` or `"handoff"`; optional `tabId` | `{success, managed, keep, workId}` | Requires `capabilities.tab_lifecycle:1`; retain a live result or a page waiting for user action |
-| `finish_browser_work` | `workId`; optional `keep_group:true` | `{success, closed, closedTabIds, releasedTabIds, handoffTabIds, failedTabs, remainingTabIds}` | Requires `capabilities.tab_lifecycle:1`; finish this browser segment after recording findings and source URLs |
+| `list_tabs` | — | `{success, tabs:[{tabId, url, title, active, groupTitle, borrowed, keep}]}` | Session tabs. Preserve `borrowed:true` pages. |
+| `list_browser_tabs` | — | `{success, tabs:[{tabId, windowId, url, title, active}]}` | Inspect tabs across windows without attaching or changing focus. |
+| `attach_tab` | `tabId` | `{success, tabId, url, title}` | Select an existing tab without changing focus. |
+| `close_tab` | optional `tabId` if `tab_id_arg:true` | `{success, closed: bool}` | Can close borrowed tabs. Verify the target. |
+| `close_session` | No args for [normal completion](#task-completion) | `{success, closed, failedTabs, remainingTabIds}` | See [cleanup decisions](#residual-group-cleanup). |
+| `mark_tab` | `keep`, `tabId` | `{success, managed}` | [Protect a page](#task-completion) before cleanup. |
 
 ### Tabs and the current tab
 
-Single-tab tools (`snapshot`, `click`, `fill`, `screenshot`, `save_as_pdf`) act on the **current tab** — the one you most recently opened with `navigate`, selected with `find_tab`, or attached with `attach_tab`.
+Single-tab tools default to the last page selected by `navigate`, `find_tab` or `attach_tab`. With `tab_id_arg:true`, pass `tabId` to target a specific session tab.
 
-- **Opening pages**: use `newTab:true` for a new work page. To navigate a particular existing page, use its `tabId` when `/status` reports `tab_id_arg:true`. With lifecycle support, omitted targets create new pages; `newTab:false` reuses a task-created working page. Existing user pages are never implicitly overwritten by the new lifecycle.
-- **Going back to an earlier tab**: `find_tab` searches tabs already in this session by host, ignoring paths (`kimi.com` also matches `www.kimi.com`). For a specific tab among several on the same host, take its `tabId` from `list_tabs` and use `attach_tab` to select it exactly. Reattaching an owned tab preserves its ownership.
-- **Acting on a page the user already has open**: call `list_browser_tabs`, choose the tab by its URL/title and `tabId`, then call `attach_tab` with that ID. This also works for tabs in other windows and does not change the user's foreground tab. The attached tab is borrowed and remains open after `close_session`. For the particular tab the user is currently viewing, `find_tab` with `active:true` still works.
-- If `find_tab` errors with "no tab matching … in this session", the page isn't open in this session — `navigate` with `newTab:true` instead.
+- **New page** — use `navigate` with `newTab:true`. To reuse a task-created page, target its ID with `newTab:false` when supported. Only navigate a user page by explicit request and ID.
+- **Session page** — `find_tab` also matches subdomains and ignores paths. For an exact match use `list_tabs` then `attach_tab` by ID. If no match exists, open a new page.
+- **User page** — select by URL/title from `list_browser_tabs` and use `attach_tab` across windows without changing focus. For the user's current page use `find_tab` with `url` and `active:true`.
 
 ### Call Format
 
-Every command carries a top-level `session` naming the current task — see [Sessions](#sessions) below. The examples in later sections omit it only for brevity; in real calls always include it. Every reply is an envelope: `{"ok":true,"data":…}` on success (the **Returns** column above describes `data`) or `{"ok":false,"error":{"code","message"}}` on failure. The command format depends on the user's OS.
+POST JSON to `/command` with a top-level [session](#sessions) on every call. Check `ok` before using `data`. Use `data.tabId` from the tool that opened or selected the page. Later calls need not return it.
 
 **macOS / Linux** — inline JSON is fine:
 
 ```bash
 curl -s -X POST http://127.0.0.1:10086/command \
   -H 'Content-Type: application/json' \
-  -d '{"action":"navigate","args":{"url":"https://example.com","newTab":true,"group_title":"My task"},"session":"my-task"}'
+  -d '{"action":"navigate","args":{"url":"https://example.com","newTab":true,"group_title":"My task"},"session":"<session from startup>"}'
 ```
 
-If the inline call fails — a shell quoting/syntax error from bash, or an HTTP 400 from the daemon — do **not** retry the same command unchanged. Resend the request as a file body:
-
-1. Write the JSON body to a **uniquely-named** temp file with your own file-write tool — never with shell `echo`/heredoc, which mangles the JSON the same way. Use a fresh name per request (e.g. `/tmp/webbridge-req-<random>.json`).
-2. POST the file:
+On shell quoting errors or HTTP 400, use your file-write tool to save the JSON to a unique temporary file. Avoid shell `echo` and heredocs. Send the file and remove it afterwards.
 
 ```bash
 curl -s -X POST http://127.0.0.1:10086/command -H 'Content-Type: application/json' --data-binary @/tmp/webbridge-req-<random>.json
 ```
 
-3. Delete the temp file as soon as the request returns.
-
-**Windows (PowerShell / cmd)** — the shell corrupts non-ASCII characters (Chinese etc.) carried inline in command arguments or pipes; they reach the daemon as `?` and the text is unrecoverable. Send **every** request as a file body instead:
-
-1. Write the JSON body to a **uniquely-named** temp file with your own file-write tool — never with shell `echo`/heredoc, which corrupts non-ASCII the same way. Give **every** request its own filename with a random suffix (e.g. `webbridge-req-<random>.json`) so concurrent requests never share a file and overwrite each other.
-2. POST the file with `curl.exe` — always `curl.exe`, never bare `curl`, which Windows PowerShell aliases to `Invoke-WebRequest`:
+**Windows (PowerShell / cmd)** — always send a unique JSON file written with your file-write tool via `curl.exe`. Inline arguments and pipes can corrupt non-ASCII text. Remove the file afterwards.
 
 ```powershell
 curl.exe -s -X POST http://127.0.0.1:10086/command -H "Content-Type: application/json" --data-binary "@$env:TEMP\webbridge-req-<random>.json"
 ```
 
-3. Delete the temp file as soon as the request returns — don't leave request bodies on disk.
-
 ## Sessions
 
-**One task = one session, at most one working group.** Reading an existing page creates no group. The first new work page creates it; later new pages reuse it. A `session` collects every tab the task opens into one tab group, so the user sees a single group for "what the agent is doing right now". Pass it as a **top-level field** of the request body (not inside `args`).
+The coordinator checks `GET /status` once at startup.
 
-- **Pick one session name at the task's start, put it on every command, and never switch mid-task — even across different sites.** Switching session names per site is the #1 cause of fragmented tab groups.
-- When invoking platform CLIs within this task, set `KIMI_WEBBRIDGE_SESSION` to the same session name. It overrides platform defaults; nested commands leave cleanup to you. Standalone one-shot commands use their own session and clean only on success when lifecycle support exists.
-- Name it after the **task**, not the site (`camping-research`, `phone-compare`). Use multiple sessions only for genuinely unrelated parallel tasks.
-- `group_title` is the human-readable group label — write it in the user's language, on the **first** `navigate` of the task.
-- Keep startup updates about the user's task; defer tab cleanup decisions to [Task completion](#task-completion), without an opening reminder about closing the group.
+- Use `new_session` as the task session when present.
+- Otherwise generate a fresh `agent-<uuid>`. On this path, only mark pages and clean up the session if `capabilities.tab_lifecycle:1` is present. Ordinary tools remain available.
 
-```bash
-# First tab: set session + a human label (in the user's language)
-curl -s -X POST http://127.0.0.1:10086/command \
-  -d '{"action":"navigate","args":{"url":"https://www.kimi.com","newTab":true,"group_title":"K2.6 feature research"},"session":"k26-research"}'
-# Another site, same task → same session → joins the same group automatically
-curl -s -X POST http://127.0.0.1:10086/command \
-  -d '{"action":"navigate","args":{"url":"https://www.moonshot.cn","newTab":true},"session":"k26-research"}'
-```
+Share the original session across sites, workers and platform CLIs (`KIMI_WEBBRIDGE_SESSION`). Keep it on reconnect or resume. Never switch to a later suggestion or reuse a finished session.
+
+- Parallel workers must target their own `tabId` or run sequentially. Give the first new tab a `group_title` in the user's language. Reading existing pages needs no group.
+- Keep session IDs, tool names and cleanup rules out of user-facing updates. Never ask about cleanup between steps.
 
 ### Task completion
 
-Read `/status` at task start and again after a runtime upgrade or reconnect. New lifecycle tools are available only when `capabilities.tab_lifecycle` equals `1` (both daemon and extension support it). Ordinary tools remain available when the capability is absent.
+Only the coordinator finishes. Wait for **all** work, files and verification, save findings and source URLs. On stop, error, disconnect or incomplete work, preserve pages without asking.
 
-With lifecycle support:
+| Task-created page | Before finishing |
+|---|---|
+| Temporary research page | Leave unmarked for automatic closure. |
+| Live result, editor, form or unsaved work | `mark_tab` with `keep:"deliverable"`. |
+| Login, confirmation or other manual step | Mark `keep:"handoff"` before waiting. Reapply after reuse if still needed. |
+| Background page of uncertain value | With `new_session`, mark `keep:"review"`. Otherwise mark `keep:"handoff"` after last use and record the ID for the final question. |
 
-1. Keep the `workId` returned by browser tools for the current segment. All parallel workers share the session, but each must keep its own target tabId and pass it on page operations; the session current-page cursor is not worker-local. Platform CLI browser clients do this automatically. Only the coordinator finishes the segment after every worker has settled. If a CLI returned only business data, call `list_tabs` in that session after all workers settle to obtain the current `workId`.
-2. Record findings and source URLs before finishing research. Use `mark_tab` with `keep:"deliverable"` when the live page is useful to the user (an application, form, editor, or requested page), and `keep:"handoff"` before waiting for login, confirmation, or a manual step. Users need not ask for these technical distinctions.
-3. When research succeeds, call `finish_browser_work` with that segment's `workId`. It closes ordinary task-created pages, preserves existing user pages and handoffs, and releases foreground/deliverable pages from cleanup. Use `keep_group:true` only when the user requests the whole group. A later browser segment gets a new `workId`.
-4. On stop, error, disconnect, or incomplete work, retain pages for recovery. Actual reuse resumes a handoff page; unrelated messages do not consume it.
-5. An explicit user request to close the task's remaining temporary pages uses `close_session` with `mode:"explicit"`. It still excludes existing user pages. To close a specific user page, use `close_tab` only when that action is requested.
+When cleanup is supported, call `close_session` once on the **original** session with no arguments. If asked to keep the entire group, skip the question. In that case pass `{"keep_group":true}` with `new_session`, and skip the call on older components.
 
-Check `success` and `failedTabs`; failed pages remain recorded for retry. A stale work ID closes nothing. Report actual closure counts. Finishing browser work does not end the chat.
+```json
+{"action":"close_session","session":"<original session>"}
+```
 
-Without the capability, keep the existing browser tools usable and leave pages open after ordinary completion. Do not send new lifecycle calls or use legacy `close_session` for automatic cleanup. For an explicit request to close task pages, legacy `close_session` remains available; verify remaining pages with `list_browser_tabs` because older extensions return only a count. Mention an upgrade only when needed to explain unavailable automatic cleanup.
+Skip cleanup if a required mark fails or returns `managed:false`, or if the original scope is uncertain. After reconnect or upgrade, recheck `/status` and skip cleanup if lifecycle support changed. Never repeat a failed, skipped or stale close or broaden its scope.
+
+#### Residual group cleanup
+
+1. Give the key result first. Skip the question if `remainingTabIds` is empty or all remaining pages are known to need user action. Older components also use `handoff` for recorded undecided IDs. Otherwise check `list_tabs` in the original session for current titles and status. In a finished task consider only `keep:"review"`. On older components include only recorded undecided IDs and known temporary leftovers. Exclude active or borrowed pages, live results, pending actions and prior decisions. If none qualify, skip the question.
+2. Ask once via native `AskUserQuestion` or equivalent in the user's language. Give the group name if known, count and short titles, e.g. “要关闭「选型」里的 2 个页面（价格表、规格对比）吗？” Without a native tool ask in the final reply. If interaction is disabled, only report how many remain.
+3. For a finished task from `new_session`, recheck the original session and exact offered IDs. Use `close_session` with `{"mode":"confirmed","tabIds":[12,13]}` to close confirmed review pages, or `{"mode":"keep","tabIds":[12,13]}` for Keep or final dismissal. Never re-ask. On final dismissal add “已保留 2 个页面，回复「关闭刚保留的页面」即可清理。” A later request for those pages uses the same confirmed IDs with `retained:true`. Leave unverifiable pages open.
+4. Only a premature unanswered prompt followed by substantive work warrants one more question at final delivery. Waiting, progress updates and tab checks do not qualify.
+
+On older components remember decisions by session and tab ID. Only with `tab_id_arg:true`, recheck each confirmed ID, URL and background status in the original session immediately before `close_tab` by ID. Leave uncertain pages open.
+
+A separate explicit request for **all** managed pages allows `close_session` with `{"mode":"explicit"}` when session cleanup is supported. This can include active and waiting pages. Borrowed pages require a specific request. Report actual counts and failures.
 
 ## Reading pages
 
@@ -141,7 +134,7 @@ Text matching is case-insensitive and collapses whitespace. Text and selectors c
 - Use `click` / `fill` with observed refs. `fill` replaces existing text; to append, read the current value first and concatenate.
 - For Enter, Escape or shortcuts, use `send_keys`, e.g. `{"keys":"Enter"}`. On background tabs, enable focus emulation (below) before focusing the intended element, send the keys, then disable emulation. Verify the resulting page state: successful dispatch alone does not prove the form submitted. `Mod` selects Cmd on macOS and Ctrl elsewhere; native macOS text inputs may ignore Cmd editing shortcuts, so use `fill` for text replacement.
 - When a site requires real pointer events, use `mouse_click` with the observed selector and `focus_emulation:true` for a background tab. Login, CAPTCHA or other human-only gates may still require the user.
-- Use `evaluate` for attributes absent from the snapshot, page data extraction, verified in-page API requests, or interactions the higher-level tools cannot express. Wrap code in `(() => { ... })()` or `(async () => { ... })()` to avoid global declaration collisions and allow `await`. Keep returned data bounded; if serializing, use compact `JSON.stringify`.
+- Use `evaluate` for attributes absent from the snapshot, page data extraction, verified in-page API requests, or interactions the higher-level tools cannot express. Keep returned data bounded; if serializing, use compact `JSON.stringify`.
 - Raw `cdp` is a fallback. For background rendering/input, enable `Emulation.setFocusEmulationEnabled` with `{"enabled":true}` and disable it when done. `Page.bringToFront` first enables emulation if off; a subsequent call can activate the tab. Reserve activation for when background operation fails; `Target.activateTarget` is refused.
 
 ## Screenshots and PDF export
@@ -156,21 +149,15 @@ For `save_as_pdf`, optional arguments are `paper_format` (`letter` default, `a4`
 
 ## If a tool call fails (daemon or extension not ready)
 
-**If a tool call can't reach the daemon (connection refused), or the reply isn't the `ok` envelope above (another program is answering on that port), run `start` yourself, don't ask the user. It is safe anytime: it no-ops if the daemon is already up.** The binary is not on PATH: `~/.kimi-webbridge/bin/kimi-webbridge` (Windows: `%USERPROFILE%\.kimi-webbridge\bin\kimi-webbridge.exe`).
+- **`tab_not_found`** — check `list_tabs` (or `list_browser_tabs` for a failed attachment). Verify the intended page before continuing. Never replay an action on a replacement tab.
+- **`session_busy`** — wait for all workers to finish. **`session_finished`** — never reopen this task. For older errors follow `error.message`. Never switch sessions based on an error response.
+- **Connection refused or invalid command envelope** — run `~/.kimi-webbridge/bin/kimi-webbridge start` (Windows: `%USERPROFILE%\.kimi-webbridge\bin\kimi-webbridge.exe start`). It is safe if already running. Retry using the address printed by `start` or reported by `status` (`port` when running, `addr` otherwise). Use that address throughout the task.
+- **“held by another program”** — follow [Listen address](references/operations.md#listen-address).
+- **`extension_not_connected`** — relay the required user action in their language and resume after confirmation. Starting the daemon again won't reconnect the extension.
+- **Missing binary or persistent connection failure** — direct the user to the [English](https://www.kimi.com/en/products/kimi-webbridge) or [中文](https://www.kimi.com/products/kimi-webbridge) help page.
 
-Where the daemon listens is always in `start`'s output, or in `kimi-webbridge status` (`port` when it is running, `addr` when it is not). If it isn't `127.0.0.1:10086`, use that address for every call in this task. The config file is only for moving the daemon, never for finding it. Then retry the tool call.
-
-**If the reply is `ok:false` with code `extension_not_connected`**, the daemon is fine and the browser side isn't — `start` won't change that. The message names what the user has to do; relay it in their language and carry on once they confirm.
-
-**`start` fails with “held by another program”**: follow [Listen address](references/operations.md#listen-address) to move the daemon and reconnect the extension.
-
-If it still fails, the binary is missing (`command not found` means kimi-webbridge isn't installed), or the browser extension won't connect — point the user to the help page instead of deep-troubleshooting:
-
-- English: https://www.kimi.com/en/products/kimi-webbridge
-- 中文: https://www.kimi.com/products/kimi-webbridge
-
-Never run `stop` / `restart` / `upgrade` / `uninstall` automatically — those kill a running daemon. When `status` shows `version_mismatch`, `update_available` or `skill_mismatch`, or a command prints a `==> … Run: <command>` notice, read [Update notices](references/operations.md#update-notices) for when and how to relay it. When the user asks about kimi-webbridge itself (install, start/stop/upgrade, "is it running", what `status` means, moving it to another port), read `references/operations.md` first.
+Never run `stop`, `restart`, `upgrade` or `uninstall` automatically. For installation, daemon management, status or port changes, read [Operations](references/operations.md) first.
 
 ## Version mismatches
 
-If a tool error says **“Please update the Kimi Browser Extension”**, tell the user to update the browser extension using the help page above, then retry. Updating only the daemon does not add missing browser tools.
+For `version_mismatch`, `update_available`, `skill_mismatch` or a `==> … Run: <command>` notice, follow [Update notices](references/operations.md#update-notices). If a tool says “Please update the Kimi Browser Extension”, ask the user to update the extension via the help page above before retrying. A daemon upgrade alone cannot add browser tools.

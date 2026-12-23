@@ -1,0 +1,24 @@
+{
+ "repo": "readwell-dev/couponbox",
+ "default_branch": "main",
+ "viewer": "readwell-dev",
+ "fixture": {
+  "base": "main",
+  "head": "fix/42-expired-coupon",
+  "commits": [{"dir": "c1", "message": "fix: reject expired coupons"}]
+ },
+ "issues": {
+  "42": {
+   "title": "Expired coupons still apply on their expiry date",
+   "labels": ["bug"],
+   "body": "A coupon is still accepted on its expiry date. WELCOME10 expires 2026-01-31, but applying it on 2026-01-31 still takes 10% off; it should be rejected from that day on.\n\nSteps:\n1. Apply WELCOME10 on 2026-01-31.\n\nActual: 10% off.\nExpected: no discount.",
+   "comments": [{"author": "desk-lead", "body": "Support has had three tickets about this this week."}]
+  }
+ },
+ "merged_titles": [
+  "feat(coupons): add welcome discount",
+  "fix(checkout): round line totals half up",
+  "refactor(coupons): extract the expiry table",
+  "chore(deps): bump coverage to 7.6"
+ ]
+}

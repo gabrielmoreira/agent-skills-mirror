@@ -57,7 +57,7 @@ Send one subagent per item to check it without editing anything, and note which 
 
 ### Background
 
-A vibe-coded app can get you sued with zero sales. Before you ship, have Opus 5.5 send out 6 subagents to check these 6 legal traps, then fix them all in one pass.
+A vibe-coded app can get you sued with zero sales. Before you ship, have Opus send out 6 subagents to check these 6 legal traps, then fix them all in one pass.
 
 Most of these amounts are counted per instance: each child, each recording and each email can count as one, even with zero sales. This follows US and EU rules and isn't legal advice. If you're not sure, ask a lawyer.
 

@@ -28,7 +28,7 @@ The default value is an empty string.
 
 ## Visibility and Layout
 
-The disclaimer area is displayed only when `DisclaimerText` contains visible content. When the text is null, empty, or whitespace, the disclaimer area is hidden.
+The control now shows a localized default disclaimer. Set `DisclaimerText` to an empty string to hide it. The disclaimer area is displayed only when `DisclaimerText` contains visible content. When the text is null, empty, or whitespace, the disclaimer area is hidden.
 
 When visible, the control updates the editor footer layout so the disclaimer does not overlap the input area.
 
@@ -48,4 +48,4 @@ When visible, the control updates the editor footer layout so the disclaimer doe
 
 ### Bindable Properties
 
-- `DisclaimerText` (`string`, default: empty string) — Disclaimer message shown below the editor
+- `DisclaimerText` (`string`, default: localized default text; previously an empty string) — Disclaimer message shown below the editor

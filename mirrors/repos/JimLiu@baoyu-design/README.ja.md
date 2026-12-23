@@ -37,6 +37,7 @@ https://github.com/user-attachments/assets/0d141d5a-5176-4ddd-af0d-51c0df259363
 - [Artifact タイプの概要](docs/artifact-types.md) — 9 つのタイプの比較、選び方、保存モデル。
 - [エージェントによる Open Artifacts の使い方](docs/agent-guide.md) — MCP ツール、CLI でのフォールバック、ワークフローのライフサイクル、コメント、安全上のルール。
 - [設定と Artifact の保存場所](docs/settings.md) — プロジェクト内か `~/OpenArtifacts` か、その選び方、そして `open-artifacts config`。
+- [匿名の統計](docs/statistics.md) — 何を数え、何を送るか（送る内容そのまま）、決して送らないもの、オフにする方法（`open-artifacts statistics off`）。
 - [ライブラリページとフォルダー](docs/library.md) — ライブラリページで Artifact をフォルダーに分け、フォルダーをサイトで共有します（このフォルダーはディスク上のフォルダーではありません）。
 
 ### エージェント製品を作っていますか？
@@ -99,6 +100,7 @@ Orca は、プラグインに何を許可するかを一度だけ確認します
 | VS Code の [GitHub Copilot](plugins/copilot/README.md) | **Chat: Install Plugin from Source** を実行し、`https://github.com/openartifactsai/open-artifacts-copilot` を入力します。 |
 | [Antigravity](plugins/antigravity/README.md) | `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` を実行する（または展開した `antigravity/` フォルダーを `~/.gemini/config/plugins/open-artifacts` にコピーする）してから、アプリを再起動します。 |
 | [Grok Build](plugins/grok/README.md) | `grok plugin install openartifactsai/open-artifacts-grok --trust` を実行し（または展開した `grok/` フォルダーを `grok plugin install` でインストールし）、新しい `grok` セッションを始めます。 |
+| [Grok Bot](plugins/grok-bot/README.md)（xAI のクラウド Bot アプリ。アプリでの動作は未確認） | リリースの **Assets** にある `open-artifacts-grok-bot.zip` を、`npx -y @openartifactsai/cli@latest agents guide grok-bot` が表示するメッセージ（または Open Artifacts Desktop の **Agent plugins** の **Steps**）と一緒に Bot へ送ると、Bot が skill を保存し、すべての Bot で使えます。自分のコンピューターでのコマンド実行を許可してください。Open Artifacts はそこで動き、Node.js 22.18+ が必要です。 |
 | [ZCode](plugins/zcode/README.md) | `https://github.com/openartifactsai/open-artifacts-zcode` を恒久的な場所にクローンし、Plugin Marketplace でそのフォルダーをプラグインマーケットプレイスとして追加して、一覧から **Open Artifacts** をインストールします。 |
 | [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | `devin plugins install openartifactsai/open-artifacts-devin` を実行し、新しいセッションを始めます。 |
 | [WorkBuddy](plugins/workbuddy/README.md)（WorkBuddy AI デスクトップアプリ） | WorkBuddy で `openartifactsai/open-artifacts-workbuddy`（または展開した `open-artifacts-workbuddy` フォルダー）をプラグインマーケットプレイスとして追加し、そこから **Open Artifacts** をインストールして、新しいタスクを始めます。 |
@@ -117,7 +119,7 @@ Orca は、プラグインに何を許可するかを一度だけ確認します
 `copilot plugin update`、`devin plugins update`、クローンしたフォルダーでは `git pull`）を実行してください。これらのリポジトリーはリリースのたびに更新されます。
 `open-artifacts agents install` でインストールした場合は、Open Artifacts を更新したあとに `open-artifacts agents update --all` を実行します。
 ZIP またはソースのチェックアウトからインストールした場合は、ガイドの Upgrade の節に、リポジトリーへの切り替え方と、新しい ZIP で展開済みフォルダーを置き換える方法があります。
-豆包工作では、`open-artifacts agents update doubao`（またはインストールのコマンドをもう一度）を実行するか、新しいリリースの `open-artifacts-doubao.zip` をアップロードします。
+豆包工作では、`open-artifacts agents update doubao`（またはインストールのコマンドをもう一度）を実行するか、新しいリリースの `open-artifacts-doubao.zip` をアップロードします。Grok Bot では、新しい `open-artifacts-grok-bot.zip` を同じメッセージと一緒にもう一度 Bot へ送ります。
 Kimi Work では、Open Artifacts を更新したあとに `open-artifacts agents update kimi` を実行し、Kimi Work の **Plugins** の **Personal** タブで **Open Artifacts** の **Update** をクリックします。
 MiniMax Code では、Open Artifacts を更新したあとに `open-artifacts agents update minimax` を実行し、新しいセッションを始めます。
 

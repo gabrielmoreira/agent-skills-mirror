@@ -1,5 +1,7 @@
 # Contributing to OpenMotion
 
+For `nexu-io/opengame`, follow [daily development and QA handoff](docs/daily-development.md) before creating a branch or submitting a PR.
+
 [简体中文](CONTRIBUTING.zh-CN.md)
 
 ## Start with one useful contribution

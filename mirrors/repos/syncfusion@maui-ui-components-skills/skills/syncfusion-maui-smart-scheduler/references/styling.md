@@ -28,15 +28,15 @@ All styling is applied through the `SmartSchedulerAssistStyle` class accessible 
 
 ### Overview of Available Properties
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `PlaceholderColor` | Color | Color of placeholder text in input field |
-| `AssistViewHeaderTextColor` | Color | Color of header text |
-| `AssistViewHeaderBackground` | Brush | Background color/gradient of header |
-| `AssistViewHeaderFontSize` | double | Font size for header text |
-| `AssistViewHeaderFontFamily` | string | Font family for header text |
-| `AssistViewHeaderFontAttributes` | FontAttributes | Font attributes (Bold, Italic, None) |
-| `AssistViewHeaderFontAutoScalingEnabled` | bool | Enable/disable automatic font scaling |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `PlaceholderColor` | Color | `#49454F` | Color of placeholder text in input field |
+| `AssistViewHeaderTextColor` | Color | `#1C1B1F` | Color of header text |
+| `AssistViewHeaderBackground` | Brush | `#F7F2FB` | Background color/gradient of header |
+| `AssistViewHeaderFontSize` | double | `16` | Font size for header text |
+| `AssistViewHeaderFontFamily` | string | `null` | Font family for header text |
+| `AssistViewHeaderFontAttributes` | FontAttributes | `None` | Font attributes (Bold, Italic, None) |
+| `AssistViewHeaderFontAutoScalingEnabled` | bool | `false` | Enable/disable automatic font scaling |
 
 ---
 
@@ -288,7 +288,7 @@ smartScheduler.AssistViewSettings.AssistStyle = new SmartSchedulerAssistStyle
 - **Enable (`true`):** Respect user's system font size preferences (accessibility)
 - **Disable (`false`):** Maintain fixed font size for design consistency
 
-**Default:** Depends on Syncfusion implementation (typically `false`)
+**Default:** `false`
 
 ---
 
@@ -478,7 +478,7 @@ public partial class App : Application
     private void OnThemeChanged(object sender, AppThemeChangedEventArgs e)
     {
         // Update scheduler styling
-        MessagingCenter.Send<App, AppTheme>(this, "ThemeChanged", e.RequestedTheme);
+        // Optional app-level handling. MainPage subscribes on its own (see below).
     }
 }
 ```
@@ -491,10 +491,11 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
         
-        MessagingCenter.Subscribe<App, AppTheme>(this, "ThemeChanged", (sender, theme) =>
+        // MessagingCenter is obsolete. Subscribe to RequestedThemeChanged directly.
+        Application.Current.RequestedThemeChanged += (sender, e) =>
         {
             ApplyThemeBasedStyling();
-        });
+        };
         
         // Apply initial theme
         ApplyThemeBasedStyling();
@@ -612,13 +613,13 @@ Fonts and colors may render differently:
 - Check font family availability
 - Ensure colors display consistently
 
-### 5. Use System Fonts as Fallback
+### 5. Use a Single Font Family
 
-If custom font isn't available, system font is used:
+Set one registered font alias. Do not use a comma-separated list:
 
 ```csharp
-// Specify custom font with system fallback
-AssistViewHeaderFontFamily = "CustomFont, Segoe UI, Roboto, San Francisco"
+// Use one font alias registered in MauiProgram.cs
+AssistViewHeaderFontFamily = "OpenSansSemibold"
 ```
 
 ### 6. Keep It Simple

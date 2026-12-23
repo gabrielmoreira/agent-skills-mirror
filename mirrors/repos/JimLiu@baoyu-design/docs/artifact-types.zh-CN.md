@@ -20,7 +20,7 @@ Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套
 | `whiteboard` | [Whiteboard 白板](types/whiteboard.zh-CN.md) | 头脑风暴、复盘、流程图、架构图、思维导图、工作坊 | 实时文档库（`db/board/meta.json`） | 图片、SVG、交互网页嵌入 | PNG、流动箭头的 GIF 动图和 MP4 视频（及 `.zip` 归档） | 否 |
 | `sheets` | [Sheets 电子表格](types/sheets.zh-CN.md) | 预算表、进度追踪、排期表、记录清单、带公式的财务模型 | 工作簿操作日志（`sheet/sheet.json`） | CSV | XLSX、CSV（及 `.zip` 归档） | 否 |
 | `data` | [Data 数据看板](types/data.zh-CN.md) | 实时看板、KPI 记分卡、可独立嵌入的交互图表、周期报告与滚动叙事 | 实时文档库（`db/dash/meta.json`） | CSV、TSV、JSON、文本、Excel（经 Agent 转换）、实时 MCP 连接器 | PDF、HTML、JSON（及 `.zip` 归档） | 支持 |
-| `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、纯文本、Word（`.docx`）、PDF、HTML（及 `.zip` 归档） | 否 |
+| `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、纯文本、Word（`.docx`）、PDF、HTML（及 `.zip` 归档）；在站点或分享的副本里可以 **Copy HTML**；可[发到](send.zh-CN.md)公众号草稿箱、飞书或 Google Docs | 否 |
 | `motion` | [Motion 短动画](types/motion.zh-CN.md) | 动画故事、录屏演示、发布短片、科普动画、片头片尾和 GIF | 实时文档库（`db/film/meta.json`） | 图片、字体、音频、视频、影片源码 ZIP，可选录屏和相机录制 | MP4、GIF，可选 MOV、独立 HTML 和含 SRT 字幕的源码 ZIP | 支持 |
 | `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单；按网址翻译、复刻或保存副本的网页 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接）；在本机按网址镜像的网页（`capture`） | —（可发布到 Node 或 Cloudflare 站点） | 否 |
 
@@ -76,12 +76,13 @@ Open Artifacts 内部有三种存储模式，外加自由页面，了解它们�
    - Agent 用文件工具（或 `Artifact {action: "publish", url, files}`）写 `index.html`，用 `publish` 的 `capabilities` 参数声明能力。
    - 声明 `comments` 后，用户可以点击页面或用 Tab 和 Enter 写评论。自行绘制内容的页面可以为[讨论和草稿](types/page.zh-CN.md#评论在哪里)定位图钉。
    - 给文本框设置稳定的 `id`，便于[实时更新](types/page.zh-CN.md#核心功能)时保留当前输入框里的草稿和选区。
+   - 声明了 `camera`、`microphone` 等设备后，用户允许了页面才能使用（见 [Page](types/page.zh-CN.md#核心功能)）。
 
 所有类型共用 `<root>/_blobs/`（通过 `upload` 写入的内容寻址附件）、`<root>/comments.json` 和 `<root>/history/`。
 
 在页面里写的评论或回复，按 UTF-8 最多 4,096 个字节（`COMMENT_TEXT_BYTES`，和 claude.ai 的评论框一样；中文约 1,300 字）。输入和粘贴到 4,096 个字符就停；按字节算超长的评论不会发出，页面提示 “That comment is too long.”，草稿保留。文档（docs）的评论按字符计，框下有计数（4,000），超过 4,096 个字节时同样不发。Docs 的 Ask Agent 发的是一条评论，所以限长和评论一样，`@Agent ` 也算在内。也可以直接在评论框或回复框里从剪贴板粘贴一张参考图片或截图（包括 `page` 作品）：图片会随讨论保存在 `_comments/` 下，并在发给 Agent 时一并附带。
 
-编辑器自己的 Ask 输入框（Slides、Design、Design System、Whiteboard、Sheets、Data）和 Shell 的 Ask 一样：去掉首尾空白后按 UTF-8 最多 8,000 个字节（中文约 2,600 字）。超长的请求不会发出，页面提示 “That’s too long to send.”，草稿保留；发送失败时草稿也保留。用户的字不会被截断，编辑器附在后面的内容（选区、当前页）也不会。白板的光标聊天是短气泡，到 500 个字符就停。
+编辑器自己的 Ask 输入框（Slides、Design、Design System、Whiteboard、Sheets、Data）和 Shell 的 Ask 一样：去掉首尾空白后按 UTF-8 最多 8,000 个字节（中文约 2,600 字）。超长的请求不会发出，页面提示 “That’s too long to send.”，草稿保留；发送失败时草稿也保留。用户的字不会被截断，编辑器附在后面的内容（选区、当前页）也不会。白板的光标聊天是短气泡，到 500 个字符就停。从这些输入框发出的请求也会出现在 Shell 的「问 Agent」面板里，显示你的原话，Agent 的回复就在下面。按钮发出的请求（如 **Ask agent to fix**）不在那里列出，评论的回复仍在评论线程里。
 
 在 Shell 的「问 Agent」面板里，按 **Enter** 发送或交接，按 **Shift+Enter** 或 **Alt+Enter**（Mac 上为 Option+Enter）换行。一条消息最多可以加 4 张图片（PNG、JPEG、GIF 或 WebP，每张最多 20 MB）：点图片按钮、粘贴，或拖到输入框上；带图片的消息也要写几句话。Agent 收到的是这台电脑上的图片文件，Ask 记录里你的消息会列出图片名。只有这台电脑上的 Shell 能加图片，云端宿主上不行。拖动面板左边缘可以调宽或调窄（360 到 720 像素，最多占窗口的四分之三）；也可以聚焦边缘后用方向键（按住 Shift 一次挪得更多）、**Home** 和 **End**；双击边缘回到最初的宽度。宽度对所有作品都记住。收起面板会保留草稿和你选的会话、应用、模型与推理强度。如果所选项已不可用，需要重新选择后才能发送。交接过程中重新打开面板，可以继续写，但要等交接完成后才能再次发送。刷新页面或切换作品会清空草稿。
 
@@ -143,6 +144,6 @@ Open Artifacts 只凭确定的迹象判断「另一台设备」：运行它的�
 - [Whiteboard（白板）](types/whiteboard.zh-CN.md) — 多人共享无限白板、便利贴、图形、智能箭头、手绘、表格、交互网页嵌入。浮动工具栏的「列表」菜单可添加或去掉项目符号和编号。蜡笔、斜头马克笔和水彩笔支持压感和倾角。可以在整幅画或单个图层上涂改、换色，也能隐藏或清除涂改。刷新标签页后会恢复原来的页面和视图。
 - [Sheets（电子表格）](types/sheets.zh-CN.md) — 多工作表表格、Rust/WASM 公式引擎、筛选表、图表、交互控制面板、XLSX/CSV
 - [Data（数据看板）](types/data.zh-CN.md) — 追溯指标、按图表分享、选中单元格提问、跟随协作者和改编报告
-- [Docs（协作文档）](types/docs.zh-CN.md) — 多标签页活文档、按标签页和标题导航的大纲、文档主题、浮动格式工具栏、图片裁剪、可拖动行列的表格、智能芯片、修订建议、可编辑的图表和图注、SVG 和 Mermaid 图示、写作与审阅工具、Word/PDF 导入导出
+- [Docs（协作文档）](types/docs.zh-CN.md) — 多标签页活文档、按标签页和标题导航的大纲、文档主题、浮动格式工具栏、图片裁剪、拖动行列、复制整张表格为 Markdown 或 PNG、智能芯片、修订建议、可编辑的图表和图注、SVG 和 Mermaid 图示、写作与审阅工具、Word/PDF 导入导出
 - [Motion（短动画）](types/motion.zh-CN.md) — 用关键帧调动效，剪场景、录旁白，分组管理不同剪辑，导出单个场景或整部影片。
 - [Page（自由页面）](types/page.zh-CN.md) — Agent 自己写的 HTML 页面，按声明开放运行时能力（数据库、上传、评论、实时消息、模型、连接器工具）。数据文件改动时可以保留当前视图，原地更新内容。在本机上还能在自己的某个元素里实时显示另一件作品或它的一部分

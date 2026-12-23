@@ -4,6 +4,7 @@ This guide covers saving edited images, serializing annotations, and resetting i
 
 ## Table of Contents
 - [Saving Images](#saving-images)
+- [Preserve Metadata](#preserve-metadata)
 - [Image Save Events](#image-save-events)
 - [Serialization](#serialization)
 - [Deserialization](#deserialization)
@@ -56,6 +57,20 @@ private void OnSaveClicked(object sender, EventArgs e)
 {
     imageEditor.Save(ImageFileType.Png, "D:\\Syncfusion\\Pictures", "Syncfusion");
 }
+```
+
+### Preserve Metadata
+
+Set `PreserveMetadata` (`bool`, default `false`) on `SfImageEditor` to keep the source image's metadata, such as EXIF information, in the saved image.
+
+```xaml
+<imageEditor:SfImageEditor x:Name="imageEditor"
+                           Source="photo.jpg"
+                           PreserveMetadata="True" />
+```
+
+```csharp
+imageEditor.PreserveMetadata = true;
 ```
 
 ### Platform-Specific Save Locations

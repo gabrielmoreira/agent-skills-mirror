@@ -77,29 +77,26 @@ When you have an example you like (a file, a link, an artifact), give it to your
 
 - Ask any agent in your own words: the template says when it fits, and agents pick it.
 - Type `/open-artifacts <id> <what to make>`.
-- To skip the form, open **Use** or the template's details and find **Ask your agent**. Press **Copy** and paste the
-  prompt into your chat. You can add your request at the end of the prompt before or after copying.
+- On the home page, press **Use** on its card in **Templates**, under the **New** tiles (or find it in the Templates tab,
+  under **This computer**). Give it your material, and the form shows the prompt it makes of what you filled in.
+  **Copy prompt** takes it to any agent you already work with; **Start** makes the artifact now, with that same prompt
+  as its first request ([Start from a template](library.md#start-from-a-template)).
 
-  **Output language** defaults to **Auto**. The prompt asks the agent to use your preferred language for the whole
-  artifact and its reply. If it doesn't know your preference, it goes by your own words in the conversation or
-  request. If it's still unsure, it asks. For example, if you usually chat in Chinese, you can paste just a link to
-  an English podcast and get a Chinese digest, even with the app in English.
-
-  To get Simplified Chinese even in a new chat, choose **简体中文** in the box. The prompt names the language and this
-  browser remembers your choice for future template prompts. The interface and the start form keep their own settings.
-  For a one-time change or a language outside the list, name the language in your request.
+  **Language** defaults to **Auto**: the prompt asks the agent for the language you usually use with it, for the whole
+  artifact and its reply, and to ask if it's unsure. For example, if you usually chat in Chinese, you can paste just a
+  link to an English podcast and get a Chinese digest, even with the app in English. To get Simplified Chinese even in
+  a new chat, choose **简体中文**. The prompt names the language, and this browser remembers your choice for other
+  templates. For a language outside the list, name it under **Anything else**. A template that has a language field of
+  its own shows that field here instead.
 
   The prompt includes the template's address, so the agent uses exactly that template and asks for any missing
   inputs. A template from a marketplace is named by its entry (`<id>@<marketplace>`), which
   finds it whatever id it was installed under. The same prompt works on another computer: where the template is not
   installed, the agent says so and gives a link that opens it on that computer's home page, where its owner installs it
   with one click. You can also explicitly ask an agent with [full access](settings.md#agent-permissions) to install it.
-  An official template not installed here has **Install and copy** in the prompt box of its Use
-  dialog.
-- On the home page, press **Use** on its card in **Templates**, under the **New** tiles (or find it in the Templates tab,
-  under **This computer**). Its start form
-  asks what it needs; **Start** makes the artifact, and what you filled in becomes the first request to the agent that
-  builds it ([Start from a template](library.md#start-from-a-template)).
+  An official template not installed here has **Install and copy** and **Install and start** in its Use dialog.
+- With no form at all: a template's details have **Ask your agent**, a prompt with the template and the language only.
+  Press **Copy**, paste it into your chat and say what to make, there or in the box before you copy.
 
 An artifact made with a template is an artifact of its built-in type: it opens and exports the same way on any
 computer, even one without the template. When you change the template later, artifacts made already stay as they are;
@@ -158,6 +155,11 @@ Before anything is installed you see what it is: its name, version, where it com
 instructions in full (what agents will be told). A `.oatype` file from before 0.34 installs the same way. A zip you made
 yourself in Finder or Explorer works too: the files may be at its top, and `__MACOSX/` and `.DS_Store` are left out.
 When the repository is a marketplace, you are told to add it as one instead.
+
+The official templates, on the home page and in **Templates**, show how often each was installed. Installing one that is
+not on your computer yet adds one to that count: the dialog and the command line say so first, and only its name and
+version are sent. Templates from anywhere else are never counted. See [Anonymous statistics](statistics.md), which also
+says how to turn it off.
 
 A template someone else made can do less than one of your own: see
 [Install someone else's type](custom-types.md#install-someone-elses-type).

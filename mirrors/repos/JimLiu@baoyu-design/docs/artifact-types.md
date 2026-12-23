@@ -22,7 +22,7 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 | `whiteboard` | [Whiteboard](types/whiteboard.md) | Brainstorms, retros, flowcharts, architecture diagrams, mind maps, workshops | Live doc store (`db/board/meta.json`) | Images, SVGs, embeds | PNG, animated GIF and MP4 video of flowing arrows (+ `.zip` archive) | No |
 | `sheets` | [Sheets](types/sheets.md) | Budgets, trackers, schedules, record tables, financial models with live formulas | Workbook edit log (`sheet/sheet.json`) | CSV | XLSX, CSV (+ `.zip` archive) | No |
 | `data` | [Data](types/data.md) | Live dashboards, KPI scorecards, embeddable interactive charts, recurring reports and scroll stories | Live doc store (`db/dash/meta.json`) | CSV, TSV, JSON, text, Excel (converted), live MCP connectors | PDF, HTML, JSON (+ `.zip` archive) | Yes |
-| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive) | No |
+| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive); **Copy HTML** on a site or shared copy; [sent](send.md) to WeChat drafts, Feishu or Google Docs | No |
 | `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
 | `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists; a web page translated, rebuilt or copied from its URL | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link; a web page mirrored from its URL on this computer (`capture`) | — (publishes to a Node or Cloudflare site) | No |
 
@@ -107,6 +107,7 @@ Open Artifacts uses three storage styles, plus the free page—knowing which sty
    - Declare `comments` to let people place a comment by clicking or pressing Tab and Enter. A page that draws its
      own content can place pins for [threads and drafts](types/page.md#where-a-comment-is).
    - Give text fields stable `id`s so a [live update](types/page.md#key-features) can keep the draft and selection in the focused field.
+   - With `camera`, `microphone` or another device declared, the page uses it once the person allows it ([Page](types/page.md#key-features)).
 
 All types share `<root>/_blobs/` (content-addressed uploads via `upload`), `<root>/comments.json`, and `<root>/history/`.
 
@@ -122,7 +123,9 @@ An editor’s own Ask field (Slides, Design, Design System, Whiteboard, Sheets, 
 8,000 bytes of UTF-8 after trimming (about 2,600 Chinese characters). A longer request is not sent: the page says
 “That’s too long to send.” and keeps the draft. A request that fails keeps its draft too. The words are never cut, and
 neither is what the editor adds after them (the selection, the slide). The whiteboard’s cursor chat is a short bubble
-and stops at 500 characters.
+and stops at 500 characters. What you send from such a field also shows in the Shell’s Ask pane, in your words, with the
+agent’s reply under it. Requests from buttons, such as **Ask agent to fix**, are not listed there, and a comment’s reply
+stays in its thread.
 
 In the Shell’s Ask pane, press **Enter** to send or hand over, and **Shift+Enter** or **Alt+Enter** (Option+Enter on
 Mac) for a new line. Add up to 4 images to a message (PNG, JPEG, GIF or WebP, at most 20 MB each) with the image
@@ -212,6 +215,6 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 - [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload.
 - [Sheets](types/sheets.md) — Multi-sheet workbook with Rust/WASM formula engine, tables, charts, interactive panels, XLSX/CSV
 - [Data](types/data.md) — Trace metrics, link to charts, ask about cells, follow collaborators and remix reports
-- [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, tables with draggable rows and columns, smart chips, tracked suggestions, editable charts and captions, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
+- [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, draggable rows and columns, whole-table copying as Markdown or PNG, smart chips, tracked suggestions, editable charts and captions, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export
 - [Motion](types/motion.md) — Animate controls with keyframes, edit and narrate scenes, group alternate cuts and export a scene or a whole film.
 - [Page](types/page.md) — A free HTML page the agent writes, with the runtime capabilities it declares (database, uploads, comments, live messages, a model, connector tools). It can update data without reloading the page. On this computer it can also show another artifact, or one part of it, live in one of its elements

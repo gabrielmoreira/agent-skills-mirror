@@ -369,19 +369,15 @@ Set `IsFullScreen` to `true` on small mobile screens where a popup would be too 
 
 **Options:**
 - `StringTyped` - Text filter options
-- `NumberTyped` - Numeric filter options
-- `DateTyped` - Date filter options
 - `StronglyTyped` - Automatically detected based on underlying data type
 
 ```xaml
 <syncfusion:DataGridTextColumn MappingName="OrderID" FilterBehavior="StringTyped"/>
-<syncfusion:DataGridNumericColumn MappingName="Quantity" FilterBehavior="NumberTyped"/>
-<syncfusion:DataGridDateColumn MappingName="OrderDate" FilterBehavior="DateTyped"/>
 ```
 
 ```csharp
 dataGrid.Columns["OrderID"].FilterBehavior = FilterBehavior.StringTyped;
-dataGrid.Columns["Quantity"].FilterBehavior = FilterBehavior.NumberTyped;
+dataGrid.Columns["Quantity"].FilterBehavior = FilterBehavior.StronglyTyped;
 ```
 
 ### Filtering Null Values
@@ -479,10 +475,10 @@ Display filter row for user-driven filtering:
 ```
 
 **FilterRowPosition Options:**
-- `FixedTop` - Filter row at top of grid
-- `Top` - Filter row below headers
-- `Bottom` - Filter row at bottom
-- `None` - No filter row (default)
+- `FixedTop` - Fixed at top of grid
+- `FixedBottom` - Fixed at bottom of grid
+- `Scrollable` - Scrolls with the rows (see [filter-row.md](filter-row.md))
+
 
 
 ## Combining Sorting and Filtering
@@ -579,9 +575,11 @@ dataGrid.View.RefreshFilter();
 ### Filter Row Not Showing
 
 **Solutions:**
-- Set `FilterRowPosition` to FixedTop, Top, or Bottom
+- Set `FilterRowPosition` to FixedTop, FixedBottom, or Scrollable
 
 ## Next Steps
 
 - Read [searching.md](searching.md) for search functionality
 - Read [grouping-summaries.md](grouping-summaries.md) for grouping
+- Read [filtering-ui.md](filtering-ui.md) for filter UI modes (DataGridFilterMode), FilterIconTemplate, popup styling
+- Read [filter-row.md](filter-row.md) for the Filter Row

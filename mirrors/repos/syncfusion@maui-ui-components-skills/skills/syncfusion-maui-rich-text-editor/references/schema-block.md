@@ -72,6 +72,9 @@ Value (ObservableCollection<BlockNode>)
   - Children
     - ListItemNode ...
 - CodeBlockNode
+- BlockQuoteNode, HorizontalLineNode, TaskListNode and TaskItemNode (see [blockquote](blockquote.md), [horizontal line](horizontal-line.md), [task list](task-list.md))
+- CollapsibleNode, CollapsibleHeaderNode and CollapsibleBodyNode (see [collapsible sections](collapsible-sections.md))
+- MentionNode (see [mentions](mentions.md))
   - Attrs (CodeBlockAttrs)
   - Children
     - TextNode ("Console.WriteLine(...)")

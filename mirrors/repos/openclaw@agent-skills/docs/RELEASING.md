@@ -37,6 +37,12 @@ move a tag or overwrite an existing version.
 
 Update `.release-version` with the changelog version in each release preparation PR.
 
+The release tests use the official Node.js Linux x64 archive. When changing
+the Node.js version in validation, update `node_version` and `node_sha256` in
+`release.yml` together. Verify the archive digest against the release’s
+`SHASUMS256.txt` on nodejs.org. This keeps runtime setup independent of the
+seven-day minimum age for npm dependency resolution.
+
 ## Installing a pinned source
 
 Keep the verified source archive and its extracted directory outside the project
@@ -78,7 +84,7 @@ python3 /path/to/shared-skills/autoreview/scripts/autoreview \
 On Windows, use `python` or the installed `scripts/autoreview.ps1` launcher.
 Both PowerShell launchers search native Python applications without importing
 PowerShell modules for missing candidates. They try `py -3`, `python3`, then
-`python`, and require Python 3.10 or newer.
+`python`, and require Python 3.11 or newer.
 Existing native flags, executable selection, and trust checks still apply.
 Help does not contact a model. Dry-run checks source preparation and local
 executable capabilities; it does not prove model access or sandbox execution.
@@ -122,11 +128,11 @@ Symlink tests skip when Windows lacks permission to create links. This does not
 qualify native Windows provider execution or model access.
 
 The separate installed-source CI jobs check exact candidate tar/ZIP bytes against
-Git, then copy-install Autoreview outside the checkout. Ubuntu jobs exercise
-Python 3.10/3.11; Windows exercises the real copied PowerShell launcher. Each job
-uses a fresh Python environment before and after installing pinned Pillow/tomli
-proof dependencies. Tests decode a fixture PNG, parse fixture operator TOML, and
-check the actionable refusals when a required optional dependency is absent.
+Git, then copy-install Autoreview outside the checkout. Ubuntu exercises
+Python 3.11 and Windows exercises the real copied PowerShell launcher. Each job
+parses fixture operator TOML with the standard library before and after installing
+pinned Pillow. The image check verifies a clear refusal without Pillow and
+decodes a fixture PNG with it installed.
 Help, exact helper-byte `--version` identity, and a genuine unknown-option refusal
 run from a directory with spaces and Unicode; source, installation, and external state must remain unchanged.
 Windows profile and application-data directories are separate writable test

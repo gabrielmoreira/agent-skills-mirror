@@ -58,7 +58,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **ID generation:** `generateId()`, `generateUUID()` in `src/renderer/utils/ids.ts`
 - **Format file size:** `formatSize()` in `src/shared/formatters.ts`
 - **Truncate prose without splitting a word:** `truncateAtWordBoundary()` in `src/shared/formatters.ts`
-- **Format numbers:** `formatNumber()`, `formatCount()` in `src/shared/formatters.ts`
+- **Format numbers:** `formatNumber()`, `formatNumberWhole()`, `formatCount()` in `src/shared/formatters.ts`
 - **A history summary from free-form text / what a row renders of one:** `historySummaryLine()`, `historySummaryPreview()`, `clampHistoryEntry()` in `src/shared/history.ts`
 - **Searching history entries (panel, Director's Notes, CLI):** `createHistorySearchMatcher()` in `src/shared/history.ts`.
 - **Format tokens:** `formatTokens()`, `formatTokensCompact()` in `src/shared/formatters.ts`
@@ -116,7 +116,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Fixed-pitch font for shell text:** `resolveFixedPitchFontFamily()` / `resolveTerminalFontFamily()` / `isFixedPitchStack()` in `src/renderer/utils/fixedPitchFont.ts`, wrapped for React by `useFixedPitchFont()`.
 - **Saving the user's own font setup:** `captureTypographySnapshot(values)`, `typographySnapshotPatch(snapshot)`, `typographySnapshotMatches(snapshot, values)` in `src/shared/typographySnapshot.ts`, persisted under the single `typographySnapshot` setting and driven by `saveTypographySnapshot()` / `restoreTypographySnapshot()` in `src/renderer/stores/settingsThemeSlice.ts`.
 - **Whether a chord may be bound at all:** `findReservedShortcutCombo(keys)` over `RESERVED_SHORTCUT_COMBOS` in `src/shared/shortcutKeys.ts`.
-- **Whether a keystroke belongs to a text field (guard before `preventDefault`):** `isTextInputTarget()`, `isTextEntryTarget()` in `src/renderer/utils/messageScrollNavigation.ts`.
+- **Whether a keystroke belongs to a text field (guard before `preventDefault`):** `isTextInputTarget()`, `isTextEntryTarget()` in `src/renderer/utils/messageScrollNavigation.ts`; `isTextEditingKey(e)`, `isMacTextEditingChord(e)` in `src/renderer/utils/editableTarget.ts`.
 - **How much of the keyboard the user has mastered:** `collectBoundShortcuts(...maps)` (denominator) and `countUsedBoundShortcuts(bound, usedIds)` (numerator) in `src/renderer/constants/keyboardMastery.ts`.
 - **Naming the OS file manager in copy:** `getFileManagerName(platform)` / `fileManagerName()` in `src/renderer/utils/platformUtils.ts` return the bare noun (`Finder` / `Explorer` / `File Manager`), and `getRevealLabel()` / `getOpenInLabel()` are built from it.
 - **Parsing a Codex assistant directive:** `parseCodexDirective()`, `findCodexDirectives()`, `KNOWN_CODEX_DIRECTIVES` in `src/shared/codexDirectives.ts`.
@@ -138,7 +138,8 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Which account dirs exist for a provider (main):** `getProviderAccountDirs(toolType, options?)` in `src/main/agents/provider-account-dirs.ts`
 - **Keeping a user's OpenCode deny rules over Maestro's auto-approve:** `withOpenCodeUserDenyRules()` in `src/main/agents/opencode-config.ts`; `composeOpencodeAutoApproveConfig()`, `collectOpencodeDenyRules()`, `OPENCODE_AUTO_APPROVE_CONFIG_CONTENT` in `src/shared/opencodePermissions.ts`
 - **Reading a Codex account's credentials off disk:** `readCodexAuth()`, `codexAuthHeaders()`, `extractEmailFromJwt()` in `src/main/agents/codex-auth.ts`.
-- **Codex Cyber Access Program (Daybreak) and which models accept it:** `codexModelStatus()`, `filterModelsForCyberProgram()`, `describeCodexModelIssue()`, `codexCyberAccessArgs()`, `describeCodexModelReroute()` in `src/shared/codexCyberAccess.ts`, over `readCodexAccountAccess(codexHome)` in `src/main/agents/codex-model-access.ts`.
+- **Codex Cyber Access Program (Daybreak) and which models accept it:** `codexModelStatus()`, `filterModelsForCyberProgram()`, `describeHiddenCodexModels()`, `describeCodexModelIssue()`, `codexCyberAccessArgs()`, `describeCodexModelReroute()` in `src/shared/codexCyberAccess.ts`, over `readCodexAccountAccess(codexHome)` in `src/main/agents/codex-model-access.ts`.
+- **The Daybreak switch and per-model Daybreak support (every Codex model picker):** `describeCodexDaybreak()`, `codexDaybreakPatchForModel()`, `describeDaybreakRefusal()` in `src/shared/codexCyberAccess.ts`, `useCodexDaybreak()` in `src/renderer/hooks/agent/useCodexDaybreak.ts`, `pickTabModel()` / `setTabDaybreak()` in `src/renderer/services/codexDaybreak.ts`, drawn by `src/renderer/components/shared/CodexDaybreak.tsx`.
 - **A Claude cyber-safeguard refusal and the account's CVP status:** `parseClaudeCyberRefusal()`, `describeClaudeCyberRefusal()` in `src/shared/claudeCyberRefusal.ts`, shown through the optional `AgentOutputParser.extractNotice()` hook.
 - **Codex rate-limit reset credits:** spend rules in `src/shared/codexResetCredits.ts` (`describeCreditSpend`, `shouldAutoSpendCredit`, `nextCreditToSpend`, `describeCreditExpiry`), the two primitives in `src/main/agents/codex-reset-credits.ts` (`fetchCodexResetCredits` READs, `consumeCodexResetCredit` WRITEs), renderer state in `src/renderer/stores/codexResetCreditsStore.ts`, automation in `src/renderer/services/codexAutoReset.ts`.
 - **Claude usage-limit reset grants:** spend rules in `src/shared/claudeResetGrants.ts` (`describeClaudeGrantSpend`, `nextClaudeGrantToSpend`, `listedClaudeResetGrants`, `countClaudeResetGrants`), the two primitives in `src/main/agents/claude-reset-grants.ts` (`fetchClaudeResetGrants` READs, `consumeClaudeResetGrant` WRITEs), renderer state in `src/renderer/stores/claudeResetGrantsStore.ts`.
@@ -160,7 +161,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Toggling the unread filters:** `toggleAllUnreadFilters()` / `toggleTabUnreadFilter()` in `src/renderer/services/unreadFilters.ts`, with `areUnreadFiltersActive()` beside them.
 - **Scheduled Tasks (clock-driven Cue subs):** types and pure helpers in `src/shared/cue/scheduled-tasks.ts`, filesystem work in `src/main/cue/cue-scheduled-tasks.ts`.
 - **When a Cue schedule fires next or last fired:** `calculateNextScheduledTime()`, `calculatePreviousScheduledTime()` in `src/shared/cue/schedule-math.ts`.
-- **Cue fleet view (runs per hour, upcoming fires, chains, needs attention):** `buildCueFleetHours()`, `projectCueFleetUpcoming()` in `src/shared/cue/fleet-summary.ts`, `buildCueFleetChains()` in `src/shared/cue/fleet-chains.ts`, `deriveCueAttention()` in `src/shared/cue/fleet-attention.ts`, assembled by `getCueFleetSummary()` in `src/main/cue/cue-fleet-summary.ts`.
+- **Cue fleet view (runs per hour, upcoming fires, chains, flows, needs attention):** `buildCueFleetHours()`, `projectCueFleetUpcoming()` in `src/shared/cue/fleet-summary.ts`, `buildCueFleetChains()` in `src/shared/cue/fleet-chains.ts`, `buildCueFleetFlows()`, `applyCueAttentionToFlows()` in `src/shared/cue/fleet-flows.ts`, `deriveCueAttention()` in `src/shared/cue/fleet-attention.ts`, assembled by `getCueFleetSummary()` in `src/main/cue/cue-fleet-summary.ts`.
 - **Which agents a Cue fan-out runs on:** `resolveFanOutTargets()`, `fanOutTargetIds()` in `src/shared/cue/fan-out-targets.ts` (the dispatcher, the fleet view and the Pipeline List badges all resolve through it).
 - **Editing one Cue subscription in place:** `patchSubscriptionInYaml()`, `setSubscriptionTurnSettings()`, `findSubscriptionsByName()` in `src/main/cue/cue-subscription-edit.ts`.
 - **Coordinating a cue.yaml read-modify-write (any writer):** `guardedCueYamlWriteSync()` (every checked write goes through it; an unchecked `cue:writeYaml` save uses `lockedCueYamlWriteSync()`, the same lock without the check), `updateCueYaml()`, `withCueYamlLock()`, `CueYamlConflictError` in `src/main/cue/cue-yaml-write.ts`
@@ -188,6 +189,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Moving an agent to another directory:** `withWorkingDirectory(session, dir)`, `workingDirectoryChangeBlocker(session)`, `rebasePathOntoRoot()` in `src/renderer/utils/agentWorkingDirectory.ts`, with `isSameDirectory(a, b)` in `src/shared/sameDirectory.ts`.
 - **Which directory the Files panel shows (working dir or an Additional Directory):** `resolveFileTreeRoot()`, `fileTreeRootOptions()`, `isBrowsingAdditionalDirectory()` in `src/shared/fileTreeRoot.ts`; switch it with `withFileTreeRoot()` and give cwd-relative consumers `workingDirectoryFileTree()`, both in `src/renderer/utils/fileTreeRoot.ts`.
 - **Whether a PR is being opened right now:** `usePRCreationActive(worktreePath)` / `startPRCreation(target)` in `src/renderer/stores/prCreationStore.ts`, settled by `usePRCreationNotifier`.
+- **Why a queued message waits on another tab (the WAITING FOR OTHER TAB badge):** `getWaitingForOtherTabTitle(item, busy, isRetryPending)` in `src/renderer/utils/executionQueue.ts`, over `getQueueBusyContext()`; views pass `useRetryPendingTabPredicate()` from `src/renderer/stores/retryStore.ts`.
 - **Ending a turn with no process exit:** `settleTabThinkingState(session, tabId)` in `src/renderer/utils/tabHelpers`.
 - **Leaving inline wizard mode:** `flattenWizardIntoTab(tab, { summary? })` in `src/renderer/utils/tabHelpers/index.ts`.
 - **Which agents own an Opt+Cmd+# slot:** `buildSessionJumpSlotMap(visibleSessions)`, `sessionJumpShortcut(digit)` in `src/renderer/utils/sessionJumpSlots.ts`
@@ -201,7 +203,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Where a closed tab's name still exists:** `HistoryEntry.sessionName`, and in practice nowhere else; every surface that reopens a past session passes it as `handleResumeSession`'s third argument.
 - **Whether an AI tab is drawn in the tab strip:** `isAiTabHidden(tab)` in `src/renderer/utils/unifiedTabOrderUtils.ts`, and `visibleAiTabs(tabs)` beside it for the list form (returns the input by reference when nothing is hidden, so callers can memoize on identity).
 - **Whether a tab survives the unread filter:** `aiTabPassesUnreadFilter()`, `nonAiTabPassesUnreadFilter()` in `src/renderer/utils/tabHelpers`, over `getStuckTabIds()` in `src/renderer/utils/stuckTabs.ts`.
-- **Counting or listing an agent's tabs by visibility:** `tabStripSlotKeys()`, `tabStripVisibility()`, `countTabStrip()`, `countOpenTabs()`, `dropOrphanedTabs()`, `collectGroupMemberTabKeys()` in `src/shared/tabStripMembership.ts`.
+- **Counting or listing an agent's tabs by visibility:** `tabStripSlotKeys()`, `tabStripVisibility()`, `countTabStrip()`, `countOpenTabs()`, `dropOrphanedTabs()`, `collectGroupMemberTabKeys()`, `standaloneAiTabIds()` (AI chips in drawn order) in `src/shared/tabStripMembership.ts`.
 - **Never leaving an agent with an empty tab strip:** `ensureAgentHasVisibleTab()`, `agentHasVisibleTab()`, `createBlankAiTab()` in `src/renderer/utils/unifiedTabOrderUtils.ts`.
 - **Audio/video playback:** media NEVER becomes a file preview tab; `handleOpenFileTab()` in `src/renderer/hooks/tabs/internal/useFilePreviewTabHandlers.ts` diverts it to `useMediaPlaybackStore.openMedia()` / `enqueueMedia()`, and the one player is `FloatingMediaPlayer` under `MediaPlaybackHost`.
 - **Opening a clicked link:** `openUrl(url, { ctrlKey })` in `src/renderer/utils/openUrl.ts`, over `parseUrlRoutingHint()` / `isWebUrl()` / `stripUrlRoutingHint()` in `src/shared/urlRoutingHint.ts`
@@ -244,6 +246,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Who SENT this turn (Web Login attribution):** `getActingUser()` in `src/main/web-server/auth/acting-user.ts`, `noteTurnActor()` / `resolveTurnActor()` / `forgetAgentActors()` in `src/main/web-server/auth/turn-attribution.ts`.
 - **An agent's effective environment:** `resolveAgentEnvironment()`, `isSecretEnvKey()`, `maskEnvValue()`, `envSourceLabel()` in `src/shared/agentEnvironment.ts`, rendered by `<EnvVarList>` in `src/renderer/components/ui/EnvVarList.tsx`.
 - **Tiny uppercase state chip:** `<MiniBadge>` in `src/renderer/components/ui/MiniBadge.tsx`.
+- **"How this works" text for a surface (never a permanent footer paragraph):** `<HelpHoverIcon>` in `src/renderer/components/ui/HelpHoverIcon.tsx`.
 - **Maestro's outward links (website, Discord, docs, privacy):** `MAESTRO_LINKS`, `DiscordIcon` in `src/renderer/components/ui/MaestroLinks.tsx`.
 - **"Show N more" under a dashboard list:** `<ShowMoreButton>` in `src/renderer/components/UsageDashboard/ShowMoreButton.tsx`.
 - **The red Stop pill:** `<StopTurnButton>` in `src/renderer/components/ui/StopTurnButton.tsx`.
@@ -290,6 +293,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Adding a control to the Left Bar header:** the row is three zones (identity, indicators, menu) in `SessionList.tsx`; a status control goes in the CENTER band, and the wordmark is drawn in full or dropped (`showWordmark`), never truncated.
 - **Element width for JS-computed layout:** `useElementWidth(ref, enabled?)` in `src/renderer/hooks/ui/useElementWidth.ts`, and `useElementSize(ref, enabled?)` beside it when the height matters too.
 - **Keeping toasts off a surface the user works in:** `useToastAvoidZone()`, `toastBottomInset()` in `src/renderer/hooks/ui/useToastAvoidZone.ts`
+- **Which tabs the Usage Dashboard offers right now:** `isUsageDashboardTabAvailable()`, `buildUsageDashboardTabs()`, `loadUsageDashboardTabData()` in `src/renderer/components/UsageDashboard/availableTabs.ts`.
 - **Usage Dashboard card tile:** `<EntityTile>` in `src/renderer/components/UsageDashboard/EntityTile.tsx`.
 - **A label that must not truncate:** `useOptionalLabelFits(rowRef)` in `src/renderer/hooks/ui/useOptionalLabelFits.ts`
 - **A button label that must never wrap (swap to a short label):** `<FittingLabel>` in `src/renderer/components/ui/FittingLabel.tsx`
@@ -313,7 +317,8 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **A dropdown that picks one of many options by typing (filterable select):** `<FilterableSelect>` in `src/renderer/components/ui/FilterableSelect.tsx`
 - **Previewing a parquet file:** `<ParquetViewer>` in `src/renderer/components/ParquetViewer/`, over the main-process engine in `src/main/parquet/` and the shared filter language in `src/shared/parquet/`.
 - **Modal layer:** `useModalLayer()` in `src/renderer/hooks/ui/useModalLayer.ts` (do NOT use manual `registerLayer()` boilerplate)
-- **Keyboard-shortcut hint / kbd pill:** `<Keycap>` and `<KeycapHint>` in `src/renderer/components/ui/Keycap.tsx`.
+- **Keyboard-shortcut hint / kbd pill:** `<Keycap>`, `<KeycapHint>` and `<KeycapLegend>` (a picker's footer legend) in `src/renderer/components/ui/Keycap.tsx`.
+- **Drawing a chord (one cap per key):** `<ShortcutKeys theme keys size?>` in `src/renderer/components/ui/ShortcutKeys.tsx`; never render `formatShortcutKeys()` as an element of its own.
 - **Modal / find-bar ESC pill:** `<EscCloseButton>` in `src/renderer/components/ui/EscCloseButton.tsx`.
 - **Keeping a floating menu on screen:** `useContextMenuPosition(menuRef, x, y)` in `src/renderer/hooks/ui/useContextMenuPosition.ts`, which `useAnchoredMenuPosition` also passes through.
 - **How a floating surface looks (popover, menu, hover card, tooltip):** `elevatedSurfaceStyle(theme)`, `getElevatedSurfaceColors(colors)` in `src/renderer/utils/elevatedSurface.ts`
@@ -347,6 +352,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **A provider refusing an effort level:** `parseEffortRejection()`, `noteEffortRejection()`, `getEffortRejection()`, `describeEffortRejection()` in `src/shared/effortRejection.ts`.
 - **Auto Run document names (absolute path to folder-relative):** `resolveAutoRunDocumentName()`, `resolveAutoRunDocumentNames()` in `src/shared/autoRunDocumentPaths.ts`
 - **How many documents an Auto Run listing carries / counting their tasks:** `MAX_AUTO_RUN_DOCUMENTS`, `capAutoRunDocumentTree()` in `src/shared/autoRunDocumentLimit.ts`; count with one `window.maestro.autorun.countTasks()` call, never a `readDoc` per document.
+- **Queueing a document Auto Run behind an agent's current one:** `getAutoRunLaunchQueue()` in `src/main/autorun/autorun-launch-queue.ts`, over the shapes in `src/shared/autoRunQueue.ts`.
 - **Un-parking an Auto Run stopped on an error:** `registerBatchResumer()`, `getBatchResumer()` in `src/renderer/services/batchResumer.ts`.
 - **Carrying a running Auto Run across an update restart or a confirmed quit:** `saveAutoRunsForRestart()`, `resumeAutoRunsAfterRestart()` in `src/renderer/services/autoRunRestartResume.ts`, over `src/shared/autorunRestartResume.ts`.
 - **Quitting the app from the renderer (save Auto Runs, then quit):** `quitApp({ resumeAutoRuns? })` in `src/renderer/services/appQuit.ts`; never call `window.maestro.app.confirmQuit()` bare.
@@ -399,7 +405,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Auto Run steering notes (mid-run course correction):** `formatSteeringNotesBlock()`, `MAX_PENDING_STEERING_NOTES` in `src/shared/autorunSteering.ts`.
 - **Whether a new quick tunnel's address works yet:** `waitForTunnelAddress(origin, { onPending, isCancelled })` in `src/main/web-server/tunnel-address.ts`.
 - **Turning the web interface or its tunnel on or off:** `startLiveServer()`, `stopLiveServer()`, `disableAllLive()`, `turnLiveModeOff()`, `startTunnel()`, `stopTunnel()`, `getLiveModeState()`, `ensureCliServer()` in `src/main/web-server/live-mode.ts`.
-- **Lifetime counters that must never go down (`usageStats`, `autoRunStats`):** `mergeUsagePeaks()` in `src/shared/usagePeaks.ts`, `mergeAutoRunStats()` in `src/shared/autoRunStatsMerge.ts`, enforced in `settings:set`
+- **Lifetime counters that must never go down (`usageStats`, `autoRunStats`, `keyboardMasteryStats`, `totalActiveTimeMs`):** `mergeUsagePeaks()` and `mergeLifetimeCounter()` in `src/shared/usagePeaks.ts`, `mergeAutoRunStats()` in `src/shared/autoRunStatsMerge.ts`, `mergeKeyboardMasteryStats()` in `src/shared/keyboardMasteryMerge.ts`, enforced in `settings:set`
 - **Whether this renderer owns an app-wide side effect:** `useIsLifecycleOwner()` in `src/renderer/contexts/WindowContext.tsx` (primary desktop window only; a web-desktop tab also reads as `isMainWindow`)
 - **Context and grouping on Sentry events:** `v8OomFingerprint()` in `src/shared/sentryGrouping.ts` (one issue per process for V8 OOM minidumps, `['v8-oom', <process>]`, plus tag `native.crash: v8-oom`).
 - **Terminal scrollback persistence:** `serializeScrollbackWithinCap()`, `scrollbackByteLength()`, `TERMINAL_SCROLLBACK_MAX_BYTES`, `isValidTerminalScrollbackKey()` in `src/shared/terminalScrollback.ts`; file store in `src/main/terminal-scrollback-store.ts`; keys from open and snoozed tabs via `collectTerminalScrollbackKeys()` in `src/renderer/utils/terminalTabHelpers.ts`.

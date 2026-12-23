@@ -115,8 +115,8 @@ When a visual helps the reader decide, describe it in the pending block's `inten
 `reference/chart-definition.md` for comparisons, trends and data tables, or `reference/diagram.md` for an
 SVG diagram with labels people can edit. A fenced `mermaid` block also works for a flow or sequence.
 Use a numbered list for a fixed sequence of steps and a table when readers need to look up individual values.
-Tables' widths and controls, and the page's colour and zoom tools: `reference/writing.md` (Tables; Type and
-paragraph styles).
+See `reference/writing.md` for table widths and controls, copying a table as Markdown or a PNG, and the
+page's colour and zoom tools.
 For the **Selection** tools in **More → Review**, writing with a model or catching up on discussions, read
 `reference/model.md`. The agent can still write and suggest edits through the calls below without a model on the page.
 
@@ -301,8 +301,8 @@ everyone's edits since, not just yours.
 Some of what the page offers reaches nothing from the script: @-mentions of other people in the text (a chip names
 only `me` or a tab), what changed since a rev (`--since` gives the whole tab again),
 a column added to every row of a table by one op (insert a cell per row instead), sharing with accounts or
-by email (here: a link per role on the local network), and export to other services. Make a copy to send with
-`export`.
+by email (here: a link per role on the local network). A copy: `export`. To WeChat,
+Feishu, Google: `reference/files.md`.
 
 ## The references
 

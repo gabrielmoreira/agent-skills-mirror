@@ -38,6 +38,7 @@ Start in [docs/](docs/README.md) for full bilingual (English / 中文) guides fo
 - [Artifact types overview](docs/artifact-types.md) — Compare all 9 types, how to choose, and storage models.
 - [How agents use Open Artifacts](docs/agent-guide.md) — MCP tools, CLI fallback, workflow lifecycle, comments, and safety rules.
 - [Settings, and where artifacts are kept](docs/settings.md) — In the project or under `~/OpenArtifacts`, how to choose, and `open-artifacts config`.
+- [Anonymous statistics](docs/statistics.md) — What is counted and sent, word for word, what never is, and how to turn it off (`open-artifacts statistics off`).
 - [The library page and its folders](docs/library.md) — Sort artifacts into folders on the library page, and share a folder on a site (a folder is not a folder on disk).
 
 ### Building an agent product?
@@ -59,7 +60,7 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 | **Whiteboard** | A shared infinite board: stickies, shapes, arrows, ink, images, tables, embeds, live cursors, timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | A shared spreadsheet: several sheets of cells, a full formula engine, number formats, borders, merged cells, tables with filters, dropdowns, checkboxes, conditional formats, frozen and grouped rows, charts from cells, CSV import, cell history, formulas, rules and charts from words with your own model | `sheet/sheet.json` | XLSX, CSV | [Guide](docs/types/sheets.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
-| **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
+| **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML; [sent](docs/send.md) to WeChat drafts, Feishu or Google Docs | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | Animated films with sound, captions, scene timing and frame comments. Recording and alternate cuts are optional. | `db/film/meta.json` | MP4 and GIF, optionally MOV, HTML and ZIP | [Guide](docs/types/motion.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | A free HTML page the agent writes whole (a widget, tool, mini game or explainer page), or a web page translated or rebuilt from its URL with its own pictures, styles and scripts; it gets the runtime capabilities it declares (a shared database, uploads, comments, live messages, a model you pick, your connectors' tools); publishes to a self-hosted Node or Cloudflare site | `index.html` | — | [Guide](docs/types/page.md) · [SKILL](artifact-types/page/SKILL.md) |
 
@@ -97,7 +98,8 @@ Orca asks once what the plugin may do: Desktop asks you, and the command line sa
 prints the steps, and `open-artifacts agents prepare zcode` prepares the folder they use. For Doubao Work,
 `open-artifacts agents install doubao` uploads the plugin with Doubao's developer command line, signing in on Doubao's
 page the first time; `open-artifacts agents guide doubao` also gives a prompt to paste into a Doubao task, and the
-steps to upload the ZIP by hand. For Kimi Work (macOS), `open-artifacts agents install kimi` registers the plugin in
+steps to upload the ZIP by hand. For Grok Bot, `open-artifacts agents prepare grok-bot` writes a ZIP and
+`open-artifacts agents guide grok-bot` gives the message that has a Bot copy it and save the skill. For Kimi Work (macOS), `open-artifacts agents install kimi` registers the plugin in
 Kimi Work's Personal plugins with the command line inside the app, and you install it there with one click. The table below is the other way, from each plugin's
 own repository with the app's own commands. Keep to one way per computer;
 [Install and upgrade](plugins/README.md#install-and-upgrade) has the details, including what happens when you switch.
@@ -113,6 +115,7 @@ own repository with the app's own commands. Keep to one way per computer;
 | [GitHub Copilot](plugins/copilot/README.md) in VS Code | Run **Chat: Install Plugin from Source** and enter `https://github.com/openartifactsai/open-artifacts-copilot`. |
 | [Antigravity](plugins/antigravity/README.md) | Run `agy plugin install https://github.com/openartifactsai/open-artifacts-agy` (or copy the extracted `antigravity/` folder to `~/.gemini/config/plugins/open-artifacts`), then restart the app. |
 | [Grok Build](plugins/grok/README.md) | Run `grok plugin install openartifactsai/open-artifacts-grok --trust` (or `grok plugin install` the extracted `grok/` folder), then start a new `grok` session. |
+| [Grok Bot](plugins/grok-bot/README.md) (xAI's app with cloud Bots) | In Open Artifacts Desktop's **Agent plugins**, press **Install or Update** on Grok Bot's row, then Send in Grok Bot, and approve copying one file: the Bot saves the skill for all your Bots. Without Desktop, attach `open-artifacts-grok-bot.zip` from a release's **Assets** to a message to one of your Bots, with the prompt `npx -y @openartifactsai/cli@latest agents guide grok-bot` prints. Allow it to run commands on your computer, which needs Node.js 22.18+: Open Artifacts runs there. |
 | [ZCode](plugins/zcode/README.md) | Clone `https://github.com/openartifactsai/open-artifacts-zcode` to a permanent location, add that folder as a plugin marketplace in Plugin Marketplace, then install **Open Artifacts** from the listing. |
 | [Devin](plugins/devin/README.md) (CLI, Devin Desktop) | Run `devin plugins install openartifactsai/open-artifacts-devin`, then start a new session. |
 | [WorkBuddy](plugins/workbuddy/README.md) (WorkBuddy AI desktop app) | In WorkBuddy, add `openartifactsai/open-artifacts-workbuddy` as a plugin marketplace (or the extracted `open-artifacts-workbuddy` folder), install **Open Artifacts** from it, then start a new task. |
@@ -134,7 +137,7 @@ repositories. If you installed with `open-artifacts agents install`, run `open-a
 updating Open Artifacts instead. If you installed from the ZIP or a source checkout, the guide's Upgrade section says
 how to switch to the repository, or how to replace the extracted folder with the new ZIP's. For Doubao Work, run
 `open-artifacts agents update doubao` (or the install command again), or upload the new release's
-`open-artifacts-doubao.zip`. For Kimi Work, run `open-artifacts agents update kimi` after updating Open Artifacts,
+`open-artifacts-doubao.zip`. For Grok Bot, press **Install or Update** in Desktop again, or send a Bot the new `open-artifacts-grok-bot.zip` with the same message. For Kimi Work, run `open-artifacts agents update kimi` after updating Open Artifacts,
 then click **Update** on **Open Artifacts** in Kimi Work's **Plugins**, the **Personal** tab. For MiniMax Code, run
 `open-artifacts agents update minimax` after updating Open Artifacts, then start a new session. For the Gemini app,
 run `open-artifacts agents update gemini` (Gemini's command stays the same), then quit and reopen Gemini.
@@ -168,8 +171,8 @@ after you send comments you tell it to check them. How each app gets comments ba
 
 Only apps that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) get `ShowArtifact`.
 In [Claude Desktop](plugins/claude-code/README.md#claude-desktop), [Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation)
-and the [GitHub Copilot desktop app](plugins/copilot/README.md#github-copilot-desktop-app), you can page through slides
-or explore a bar chart in a read-only preview. [OpenCode Desktop](plugins/opencode/README.md#optional-preview-cards-in-opencode-desktop)
+and the [GitHub Copilot desktop app](plugins/copilot/README.md#github-copilot-desktop-app), you can page through slides,
+artboards, whiteboard pages, tabs and scenes, or explore a bar chart, in a read-only preview. [OpenCode Desktop](plugins/opencode/README.md#optional-preview-cards-in-opencode-desktop)
 offers the same card as an option. Choose **Open in browser** to edit or comment.
 [VS Code local chat](plugins/copilot/README.md#vs-code-local-chat), [Grok Build's classic IDE](plugins/cursor/README.md#grok-build-3354)
 and [Antigravity](plugins/antigravity/README.md) can embed the live editor.

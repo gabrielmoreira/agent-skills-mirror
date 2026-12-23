@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 106 file(s) materialized.
+Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 107 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 10
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 106 |
+| Files         | 107 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -157,21 +157,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 89 | ✓ | [`structure/remote-link.md`](structure/remote-link.md) |
 | 90 | ✓ | [`structure/remote-messaging.md`](structure/remote-messaging.md) |
 | 91 | ✓ | [`structure/remote-workspace.md`](structure/remote-workspace.md) |
-| 92 | ✓ | [`structure/routing-policy.md`](structure/routing-policy.md) |
-| 93 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
-| 94 | ✓ | [`structure/session-inspector.md`](structure/session-inspector.md) |
-| 95 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
-| 96 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
-| 97 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
-| 98 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
-| 99 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
-| 100 | → | [`CREDITS.md`](CREDITS.md) |
-| 101 | → | [`devlog/_plan/261219_rust_proxy/00_roadmap.md`](devlog/_plan/261219_rust_proxy/00_roadmap.md) |
-| 102 | → | [`devlog/_plan/261219_rust_proxy/10_e2e.md`](devlog/_plan/261219_rust_proxy/10_e2e.md) |
-| 103 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
-| 104 | → | [`native/BUILDING.md`](native/BUILDING.md) |
-| 105 | → | [`SECURITY.md`](SECURITY.md) |
-| 106 | → | [`structure/INDEX.md`](structure/INDEX.md) |
+| 92 | ✓ | [`structure/request-history-index.md`](structure/request-history-index.md) |
+| 93 | ✓ | [`structure/routing-policy.md`](structure/routing-policy.md) |
+| 94 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
+| 95 | ✓ | [`structure/session-inspector.md`](structure/session-inspector.md) |
+| 96 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
+| 97 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
+| 98 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
+| 99 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
+| 100 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
+| 101 | → | [`CREDITS.md`](CREDITS.md) |
+| 102 | → | [`devlog/_plan/261219_rust_proxy/00_roadmap.md`](devlog/_plan/261219_rust_proxy/00_roadmap.md) |
+| 103 | → | [`devlog/_plan/261219_rust_proxy/10_e2e.md`](devlog/_plan/261219_rust_proxy/10_e2e.md) |
+| 104 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 105 | → | [`native/BUILDING.md`](native/BUILDING.md) |
+| 106 | → | [`SECURITY.md`](SECURITY.md) |
+| 107 | → | [`structure/INDEX.md`](structure/INDEX.md) |
 
 ---
 

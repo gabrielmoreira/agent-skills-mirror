@@ -231,10 +231,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -361,9 +358,9 @@ MCP 服务器配置，包括：
 
 供应商的 `hooks/` 目录**只包含运行时会从该目录执行或读取的文件**。处理器链本身（关键词检测、持久化模式、技能注入等）在 `oma` 二进制内部通过 `oma hook run` 进程内运行；处理器 `.ts` 文件在构建 CLI 时打包，不会写入供应商目录。
 
-**`oma-hook.sh`**：由 `oma link`、`oma install` 或 `oma update` 写入的生成包装脚本。每个供应商钩子事件都会通过此文件。运行时解析顺序为：`$OMA_BIN`（显式覆盖）→ `command -v oma`（PATH）→ `$HOME/.bun/bin` 和 `$HOME/.local/share/mise/shims` 等已知安装目录（GUI 启动的智能体会继承精简 PATH）→ `exit 0`（故障开放，绝不阻塞智能体）。脚本不会写入机器特定信息，因此所有开发者得到的文件都逐字节相同，可安全提交。它会原样传递 `"$@"`，因此 `--vendor`、`--event` 和 `--matcher` 参数会不变地传到 `oma hook run`。其中包含自去重前导代码，用于在项目安装和全局安装同时注册相同事件时抑制重复触发。
+**`oma-hook.sh`**：由 `oma link`、`oma install` 或 `oma update` 写入的生成包装脚本。每个供应商钩子事件都会通过此文件。运行时解析顺序为：`$OMA_BIN`（显式覆盖）→ `command -v oma`（PATH）→ `$HOME/.bun/bin` 和 `$HOME/.local/share/mise/shims` 等已知安装目录（GUI 启动的智能体会继承精简 PATH）→ `exit 0`（故障开放，绝不阻塞智能体）。脚本不会写入机器特定信息，因此所有开发者得到的文件都逐字节相同，可安全提交。它会原样传递 `"$@"`，因此 `--vendor`、`--event` 和 `--matcher` 参数会不变地传到 `oma hook run`。
 
-**`hud.ts`**：在状态栏中渲染 `[OMA]` 指示器，显示模型名称、上下文使用量（按绿/黄/红标色）和活动工作流状态。它直接注册在 `statusLine` 下（不经 `oma hook run`），以保留热路径的渲染延迟。仅当供应商变体注册 `statusLine` 或仅 HUD 事件时才会生成（例如 claude、antigravity 和 qwen）。它从自身安装路径推断供应商方言，因此每个供应商的副本都承担实际作用。
+**`hud.ts`**：在状态栏中渲染 `[OMA]` 指示器，显示模型名称、上下文使用量（按绿/黄/红标色）和活动工作流状态。它直接注册在 `statusLine` 下（不经 `oma hook run`），以保留热路径的渲染延迟。
 
 **`filter-test-output.sh`**：削减测试运行器噪声的 Shell 过滤器。进程内的 test-filter 处理器会把检测到的 Bash 测试命令重写为通过 `<hookDir>/oma/filter-test-output.sh`，因此每个注册 `test-filter.ts` 变体的供应商都会生成此文件（cursor 除外）。
 
@@ -373,7 +370,7 @@ MCP 服务器配置，包括：
 
 **`keyword-detector.ts`**：纯处理器（`run(input, ctx): HandlerResult | null`），用于检测关键词。逻辑如下：
 1. 清理输入（去除代码块、引号字符串和粘贴的系统回显块）
-2. 在清理后的输入中扫描触发器的 `keywords`（字面短语）和 `patterns`（正则表达式）
+2. 在清理后的输入中扫描触发器的 `keywords`
 3. 在每次匹配前后 60 个字符的窗口内检查信息模式
 4. 应用强化保护机制（同一工作流在 60 秒内触发 2 次或以上时抑制）
 5. 返回 `context` 结果，注入 `[OMA WORKFLOW: ...]` 或 `[OMA PERSISTENT MODE: ...]`
@@ -382,60 +379,18 @@ MCP 服务器配置，包括：
 
 **`scm-guard.ts`**：在 `PreToolUse`（Bash/Shell 工具）上运行的纯处理器（`run()`），拒绝对可能含密钥文件执行 `git add`。它使用 `.agents/skills/oma-scm/config/commit-config.yaml` 中的 `forbidden_patterns` 减去 `allowed_exceptions` 强制执行规则（配置缺失时使用内置默认值）。在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中先于 `test-filter` 运行；在 opencode 桥接中会通过 `tool.execute.before` 抛出异常来阻止，在 pi 桥接中会返回 `tool_call` 的 `{ block: true, reason }`；命令以 `OMA_SCM_ALLOW_SECRETS=1` 为前缀时，在用户明确批准后可以绕过保护。广泛暂存（`git add -A` / `git add .`）有意不拦截，因为该规则依赖钩子无法观察的用户同意。
 
-**`code-intelligence-guard.ts`**：在 `PreToolUse` 上运行的纯处理器（`run()`），以程序化方式强制执行“Code Search”规则。当 `providers.code_intelligence` 解析为 `serena`（或 `gortex`），且 `providers.code_intelligence_guard` 不是 `off` 时，它会拒绝原生搜索工具（Claude Code 上的 `Grep`、`Glob`），以及起始可执行文件是递归代码搜索工具的 shell 命令（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`），拒绝原因会指明应改用的提供方工具（使用 Serena 时为 `serena_repl`）。非递归的 `grep`（管道过滤、单个文件）、不带名称谓词的 `find` 以及读取操作从不受影响。它在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中紧接 `scm-guard` 之后注册；安装器会合并链中的匹配器，因此 Claude 的 `PreToolUse` 条目变为 `Bash|Grep|Glob`。包含 `OMA_CI_ALLOW_NATIVE=1` 的 shell 命令仍可绕过该保护，但它只是操作者的应急出口，用于搜索项目之外的资源，或保护未能识别的被忽略路径。拒绝原因不会提到该前缀，它也不是搜索项目源代码的回退手段。
+**`code-intelligence-guard.ts`**：在 `PreToolUse` 上运行的纯处理器（`run()`），以程序化方式强制执行“Code Search”规则。当 `providers.code_intelligence` 解析为 `serena`（或 `gortex`），且 `providers.code_intelligence_guard` 不是 `off` 时，它会拒绝原生搜索工具（Claude Code 上的 `Grep`、`Glob`），以及起始可执行文件是递归代码搜索工具的 shell 命令（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`），拒绝原因会指明应改用的提供方工具（使用 Serena 时为 `serena_repl`）。非递归的 `grep`（管道过滤、单个文件）、不带名称谓词的 `find` 以及读取操作从不受影响。它在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中紧接 `scm-guard` 之后注册；安装器会合并链中的匹配器，因此 Claude 的 `PreToolUse` 条目变为 `Bash|Grep|Glob`。
 
 **`triggers.json`**：在构建时静态内联到 `oma` 二进制的关键词到工作流映射（源文件：`.agents/hooks/core/triggers.json`）。它定义：
-- `workflows`：工作流名称到 `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }` 的映射。`keywords` 是字面短语；`patterns` 是原始正则表达式字符串（用 `iu` 标志编译）。`explicit`（仅限持久化工作流）列出算作显式调用的关键词，只有它们会激活持久化模式；其他所有匹配都会作为建议注入。
+- `workflows`：工作流名称到 `{ persistent: boolean, keywords: { language: [...] } }` 的映射。`keywords` 列出启动该工作流的名称。
 - `informationalPatterns`：表示问题的短语（会从自动检测中过滤）
-- `excludedWorkflows`：要求显式 `/command` 调用的工作流
 
-`keywords`、`patterns` 和 `informationalPatterns` 中的语言区段遵循以下约定：
+`keywords` 和 `informationalPatterns` 中的语言区段遵循以下约定：
 - `*`：通用/英语。
 - `en`：功能上等同于 `*`。
 - `ko`/`ja`/`zh`/等：特定语言的措辞。
 
 所有区段始终加载；`.agents/oma-config.yaml` 中的 `language` 设置只控制响应语言。单词边界取决于关键词本身：ASCII 关键词匹配完整单词，含有非 ASCII 文本的关键词按子串匹配。
-
-#### 供应商生成：之前与之后 {#per-vendor-materialization-before--after}
-
-较旧的安装会把 `.agents/hooks/core/` 的**全部**文件（约 20 个）复制到每个供应商的钩子目录，虽然进程内调度使其中大部分成为无效文件：
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-现在，安装器从供应商的变体 JSON（`cli/platform/hooks-composer.ts` 中的 `requiredVariantScripts`）派生白名单，只生成该供应商实际执行或读取的文件。`oma-hook.sh` 保留在钩子目录根部，其他脚本放入其 `oma/` 子目录：
-
-<!-- oma-docs:ignore-start -->
-
-| 供应商 | 生成的文件 | 原因 |
-|---|---|---|
-| claude、qwen | `oma-hook.sh`、`oma/hud.ts`、`oma/filter-test-output.sh` | statusLine + test-filter |
-| codex、grok、kiro | `oma-hook.sh`、`oma/filter-test-output.sh` | test-filter，无 statusLine |
-| cursor | `oma-hook.sh` | 无 statusLine，无 test-filter |
-| commandcode | `oma-hook.sh` | 仅 Stop；Command Code 没有 prompt 事件，且 PreToolUse 无法重写输入（[钩子参考](https://commandcode.ai/docs/hooks/reference)） |
-| antigravity | 无（项目内）→ `hud.ts` + 核心钩子复制到 `~/.gemini/antigravity-cli/hooks/` | agy 只从 HOME 读取设置，并从 `.agents/hooks.json` 读取工作区钩子；后者直接运行 `.agents/hooks/core/` 中的处理器。项目 `.gemini/antigravity-cli/` 永远不会加载（`homeOnly` 变体标志） |
-| pi | `.agents/hooks/core/` 全部文件放在 `.pi/extensions/oma/` 下 | pi 桥接会把处理器作为子进程启动，而不是使用设置钩子 |
-
-<!-- oma-docs:ignore-end -->
-
-目标目录在复制前会清空，因此在旧安装上重新运行 `oma install`、`oma update` 或 `oma link` 会自动清除旧的完整复制文件。
 
 #### 单独调试处理器链 {#debugging-a-handler-chain-in-isolation}
 

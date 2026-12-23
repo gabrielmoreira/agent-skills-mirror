@@ -49,7 +49,7 @@ OpenCode 用自带的 Bun 直接运行服务端插件的 TypeScript。Desktop �
 }
 ```
 
-新开一个会话，让 OpenCode 预览一份幻灯片。插件会注册名为 `open_artifacts` 的本地 MCP 服务。打开 MCP Apps 后，模型除了三个原生工具，还能调用 `open_artifacts_ShowArtifact`。卡片通过 `ArtifactPreview` 加载幻灯片和已保存的 Data 表格图表。你可以在聊天里翻页、切换指标，要编辑或评论时打开完整页面。
+新开一个会话，让 OpenCode 预览一份幻灯片。插件会注册名为 `open_artifacts` 的本地 MCP 服务。打开 MCP Apps 后，模型除了三个原生工具，还能调用 `open_artifacts_ShowArtifact`。卡片通过 `ArtifactPreview` 加载作品各页的图片和已保存的 Data 表格图表。你可以在聊天里翻页、切换指标，要编辑或评论时打开完整页面。OpenCode 不接收卡片发来的消息，所以点**发送评论**时，卡片会显示这条消息，由你复制到聊天里。
 
 如果在 2.6.6 里看到服务已连接却显示 `tools=0`，先检查项目实际生效的设置。在 macOS 或 Linux 的项目目录里运行 `opencode api experimental.flag.get --param directory="$PWD"`。若 `data.mcp_apps` 为 `false`，请检查项目配置里的 `experimental`。即使它只设了其他选项，也会整块覆盖全局设置。在项目已有的 `experimental` 里加上 `"mcp_apps": true`，检查 `OPENCODE_FLAGS` 是否含有 `-mcp_apps`，然后新开一个会话。预览服务可以独立于窗口插件运行。
 

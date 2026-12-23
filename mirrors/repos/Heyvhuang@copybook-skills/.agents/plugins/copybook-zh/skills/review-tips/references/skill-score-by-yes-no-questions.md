@@ -5,7 +5,7 @@ Did the skill edit help: 10 real tasks, 8 yes/no questions, a blind judge subage
 ## Steps
 
 1. Copy the prompt and put the skill you want to test in the brackets.
-2. Send it to Opus 5.5 in Claude Code.
+2. Send it to Opus in Claude Code.
 3. You get: Before-and-after scores for the skill, a new version saved as a new file and the lines it changed.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -39,7 +39,7 @@ Mike Taylor, head of evals at Every and author of O'Reilly's book on prompt engi
 
 Mike only grades with yes/no questions. Say you have a skill that writes tweets. Check what it writes, one item at a time: 1 point for each one it gets right, 0 for each miss. Have another AI answer those questions, but grade a batch yourself first and compare answers with it. If it agrees with you on 9 out of 10, hand the rest over. Then every time you change the skill, rerun the same tasks and compare the scores.
 
-Send this to Opus 5.5 in Claude Code, with the skill you want to test in the brackets.
+Send this to Opus in Claude Code, with the skill you want to test in the brackets.
 
 ## Source
 

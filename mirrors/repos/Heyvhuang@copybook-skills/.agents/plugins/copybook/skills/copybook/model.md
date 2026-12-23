@@ -13,7 +13,7 @@ Copybook's 17 tips on models and cost. The order is by saves, not by fit: read t
 | gpt-6-3-astra-setup-review | Prompts, rules and API calls not updated for GPT-6.3 Astra: broad style rules and Pro or Ultrafast configs flagged, a diff each. |
 | hillclimb-a-cheaper-feature | Your costliest Claude API feature: a test set first, then cheaper models and lower effort step by step while accuracy holds. |
 | fable-5-2-agent-tree | Picking a model and effort per role: Haiku 5.5 finds files and runs tests, Opus 5.5 edits code, Fable on high only if stuck. |
-| advisor-opus-on-call | $20 plan on Opus 5.5 by default: Haiku reads code, looks up docs; Opus advises before plans, on repeat errors, before 'done'. |
+| advisor-opus-on-call | $20 plan on Opus by default: Haiku reads, Sonnet works, Opus advises, until Claude Code turns /advisor off on 5 January 2027. |
 | old-rules-review-for-fable-5-2 | Old-model rules work against Fable 5.2: delegation, think-less, style and 'never' lines quoted, fixes listed; 10 of 10 runs vs 0. |
 | 3-habits-burning-your-usage | Keep hitting the usage limit: 7 days of session logs scanned, the 3 costliest habits and their share, rules to plug them. |
 | fable-main-opus-subagents | Fable quota going fast: 3 settings send reading and lookups to half-price Opus subagents; Fable keeps the judgment. |

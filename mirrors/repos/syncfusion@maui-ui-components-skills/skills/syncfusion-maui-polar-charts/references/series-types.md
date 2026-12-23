@@ -4,6 +4,8 @@
 - [Overview](#overview)
 - [Polar Line Series](#polar-line-series)
 - [Polar Area Series](#polar-area-series)
+- [Polar Column Series](#polar-column-series)
+- [Polar Stacked Column Series](#polar-stacked-column-series)
 - [Grid Line Types](#grid-line-types)
 - [Closed vs Open Series](#closed-vs-open-series)
 - [Multiple Series Support](#multiple-series-support)
@@ -12,12 +14,14 @@
 
 ## Overview
 
-Syncfusion .NET MAUI Polar Chart supports two types of series for visualizing data in polar coordinates:
+Syncfusion .NET MAUI Polar Chart supports four types of series for visualizing data in polar coordinates:
 
 1. **PolarLineSeries** - Displays data as connected line segments
 2. **PolarAreaSeries** - Displays data as a filled area
+3. **PolarColumnSeries** - Displays data as columns around the polar axis
+4. **PolarStackingColumnSeries** - Displays data as stacked columns around the polar axis
 
-Both series types support:
+Line and area series support:
 - Circle and polygon grid lines (polar vs radar appearance)
 - Closed and open paths
 - Multiple series overlays
@@ -172,6 +176,182 @@ Use PolarAreaSeries when you need to:
 - Competency assessments (showing skill coverage)
 - Survey results (showing response coverage)
 - Resource allocation (showing distribution across categories)
+
+## Polar Column Series
+
+`PolarColumnSeries` draws each data point as a column that extends from the center along its category angle. Add it to the `Series` collection of `SfPolarChart`.
+
+**XAML:**
+```xaml
+<chart:SfPolarChart>
+    <chart:SfPolarChart.PrimaryAxis>
+        <chart:CategoryAxis/>
+    </chart:SfPolarChart.PrimaryAxis>
+
+    <chart:SfPolarChart.SecondaryAxis>
+        <chart:NumericalAxis/>
+    </chart:SfPolarChart.SecondaryAxis>
+
+    <chart:PolarColumnSeries ItemsSource="{Binding PlantDetails}"
+                             XBindingPath="Direction"
+                             YBindingPath="Tree"/>
+</chart:SfPolarChart>
+```
+
+**C#:**
+```csharp
+SfPolarChart chart = new SfPolarChart();
+chart.PrimaryAxis = new CategoryAxis();
+chart.SecondaryAxis = new NumericalAxis();
+
+PolarColumnSeries series = new PolarColumnSeries()
+{
+    ItemsSource = new PlantViewModel().PlantDetails,
+    XBindingPath = "Direction",
+    YBindingPath = "Tree"
+};
+
+chart.Series.Add(series);
+this.Content = chart;
+```
+
+### Spacing and Width
+
+- `Spacing`: Space between two segments. Default `0`, range 0 to 1 (0% to 100% of the available space).
+- `Width`: Width of each column. Default `0.8`, range 0 to 1.
+
+```xaml
+<chart:PolarColumnSeries ItemsSource="{Binding PlantDetails}"
+                         XBindingPath="Direction"
+                         YBindingPath="Tree"
+                         Spacing="0.3"
+                         Width="0.7"/>
+```
+
+```csharp
+PolarColumnSeries series = new PolarColumnSeries()
+{
+    ItemsSource = new PlantViewModel().PlantDetails,
+    XBindingPath = "Direction",
+    YBindingPath = "Tree",
+    Spacing = 0.3,
+    Width = 0.7
+};
+```
+
+### Corner Radius
+
+`CornerRadius` rounds the corners of the column segments.
+
+```xaml
+<chart:PolarColumnSeries ItemsSource="{Binding PlantDetails}"
+                         XBindingPath="Direction"
+                         YBindingPath="Tree"
+                         CornerRadius="5"/>
+```
+
+```csharp
+PolarColumnSeries series = new PolarColumnSeries()
+{
+    ItemsSource = new PlantViewModel().PlantDetails,
+    XBindingPath = "Direction",
+    YBindingPath = "Tree",
+    CornerRadius = 5
+};
+```
+
+## Polar Stacked Column Series
+
+`PolarStackingColumnSeries` stacks the values of several series at each category angle. Add one `PolarStackingColumnSeries` per data set to the `Series` collection.
+
+**XAML:**
+```xaml
+<chart:SfPolarChart>
+    <chart:SfPolarChart.PrimaryAxis>
+        <chart:CategoryAxis/>
+    </chart:SfPolarChart.PrimaryAxis>
+
+    <chart:SfPolarChart.SecondaryAxis>
+        <chart:NumericalAxis/>
+    </chart:SfPolarChart.SecondaryAxis>
+
+    <chart:PolarStackingColumnSeries ItemsSource="{Binding DataOne}"
+                                     XBindingPath="Name"
+                                     YBindingPath="Value"/>
+    <chart:PolarStackingColumnSeries ItemsSource="{Binding DataTwo}"
+                                     XBindingPath="Name"
+                                     YBindingPath="Value"/>
+</chart:SfPolarChart>
+```
+
+**C#:**
+```csharp
+SfPolarChart chart = new SfPolarChart();
+chart.PrimaryAxis = new CategoryAxis();
+chart.SecondaryAxis = new NumericalAxis();
+
+ViewModel viewModel = new ViewModel();
+
+chart.Series.Add(new PolarStackingColumnSeries()
+{
+    ItemsSource = viewModel.DataOne,
+    XBindingPath = "Name",
+    YBindingPath = "Value"
+});
+chart.Series.Add(new PolarStackingColumnSeries()
+{
+    ItemsSource = viewModel.DataTwo,
+    XBindingPath = "Name",
+    YBindingPath = "Value"
+});
+
+this.Content = chart;
+```
+
+### Spacing and Width
+
+`Spacing` (default `0`, range 0 to 1) and `Width` (default `0.8`, range 0 to 1) work the same as in `PolarColumnSeries`. Set the same values on every series in the stack.
+
+```xaml
+<chart:PolarStackingColumnSeries ItemsSource="{Binding DataOne}"
+                                 XBindingPath="Name"
+                                 YBindingPath="Value"
+                                 Spacing="0.3"
+                                 Width="0.7"/>
+```
+
+### Grouping Series
+
+Use `GroupingLabel` to split the series into separate stacks. Series that share a label stack together. If you do not set `GroupingLabel`, all series form a single stack.
+
+```xaml
+<chart:PolarStackingColumnSeries ItemsSource="{Binding DataOne}"
+                                 XBindingPath="Name"
+                                 YBindingPath="Value"
+                                 GroupingLabel="GroupOne"/>
+<chart:PolarStackingColumnSeries ItemsSource="{Binding DataTwo}"
+                                 XBindingPath="Name"
+                                 YBindingPath="Value"
+                                 GroupingLabel="GroupTwo"/>
+<chart:PolarStackingColumnSeries ItemsSource="{Binding DataThree}"
+                                 XBindingPath="Name"
+                                 YBindingPath="Value"
+                                 GroupingLabel="GroupOne"/>
+<chart:PolarStackingColumnSeries ItemsSource="{Binding DataFour}"
+                                 XBindingPath="Name"
+                                 YBindingPath="Value"
+                                 GroupingLabel="GroupTwo"/>
+```
+
+```csharp
+PolarStackingColumnSeries seriesOne = new PolarStackingColumnSeries()
+{
+    ItemsSource = viewModel.DataOne,
+    XBindingPath = "Name",
+    YBindingPath = "Value",
+    GroupingLabel = "GroupOne"
+};
+```
 
 ## Grid Line Types
 

@@ -5,7 +5,7 @@ Hover stuck on phones, forms red before anyone types: 47 modern CSS techniques a
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code or Codex, in your site's project.
+2. Send it to Opus in Claude Code or Codex, in your site's project.
 3. You get: good-css installed, and a ranked list of CSS issues in your styles, with no code changed.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -33,7 +33,7 @@ Show me the list of issues first. Don't change any code.
 
 ## Background
 
-Highly recommend installing [good-css](https://github.com/vojtaholik/good-css) in Claude Code or Codex, then having Opus 5.5 use it to check the site you vibe-coded. It holds 47 modern CSS techniques, and with it installed, your agent tries them first whenever it writes styles.
+Highly recommend installing [good-css](https://github.com/vojtaholik/good-css) in Claude Code or Codex, then having Opus use it to check the site you vibe-coded. It holds 47 modern CSS techniques, and with it installed, your agent tries them first whenever it writes styles.
 
 A few on the list you can check right away:
 
@@ -43,7 +43,7 @@ A few on the list you can check right away:
 - A price or timer ticks and the text next to it shifts. Add `tabular-nums` so every digit is the same width.
 - An icon button is too small to tap. Use a pseudo-element to grow the tap area to 44px without changing how it looks.
 
-Send this prompt to Opus 5.5.
+Send this prompt to Opus.
 
 ## Source
 

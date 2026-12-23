@@ -26,7 +26,7 @@ Run my app, open every page in Chrome yourself and screenshot it. List the 5 big
 
 Fable 5.2 + Opus 5.5 is scary good at UI. Before it touches code, have it run your app, screenshot every page and pick it apart. This works really well.
 
-Launch `claude --chrome`, run `/advisor fable` (Opus builds, Fable reviews), then paste the prompt.
+Launch `claude --chrome`, run `/advisor fable` (Opus builds, Fable reviews), then paste the prompt. Claude Code turns `/advisor` off for Claude subscriptions on 5 January 2027.
 
 ## Source
 

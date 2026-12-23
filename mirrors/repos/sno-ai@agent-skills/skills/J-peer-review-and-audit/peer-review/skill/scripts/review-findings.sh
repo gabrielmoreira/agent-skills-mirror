@@ -51,7 +51,9 @@ def load():
             line = line.strip()
             if line:
                 try:
-                    rows.append(json.loads(line))
+                    row = json.loads(line)
+                    if isinstance(row, dict):
+                        rows.append(row)
                 except Exception:
                     pass          # one torn line must not hide the rest
     return rows
@@ -163,6 +165,8 @@ if cmd == "record":
     for i, name in enumerate(args):
         if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
             print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
+        if i == len(args) - 1 and name in ("--run", "--scope", "--kind"):
+            print(f"review-findings record: {name} needs a value", file=sys.stderr); sys.exit(2)
         if name == "--date":
             try:
                 value = args[i + 1]

@@ -6,7 +6,7 @@ A fast browser for Claude Code: ChatGPT's computer use as a local MCP server, cl
 
 1. Copy the prompt, and fill in your live URL and local URL.
 2. Send it to Claude Code on your Mac, then again in the new session it asks for.
-3. You get: Opus 5.5 in Claude Code clicks through pages and compares live and local screenshots.
+3. You get: Opus in Claude Code clicks through pages and compares live and local screenshots.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 

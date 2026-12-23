@@ -145,12 +145,6 @@ Use this skill when you need to:
 - Deterministic composition order and filtering
 - Prompt composing event inspection
 
-### Prompt Library
-📄 **Read:** [references/prompt-library.md](references/prompt-library.md)
-- Browse, search, and pick from a catalog of predefined prompts
-- `SfPromptLibrary.ItemsSource` and the `PromptItem` model
-- Handle selection via the `PromptSelected` event or `PromptSelectedCommand`
-
 ### Disclaimer Message
 📄 **Read:** [references/disclaimer-message.md](references/disclaimer-message.md)
 - Disclaimer text below the editor
@@ -188,6 +182,85 @@ Use this skill when you need to:
 - Custom suggestion templates
 - State monitoring and server integration
 
+### Error Handling and Retry
+📄 **Read:** [references/error-handling-and-retry.md](references/error-handling-and-retry.md)
+- Structured errors with `AssistItem.Error`, recovery actions, retry and continue, offline queue, timeouts and error events.
+
+### Alternative Responses
+📄 **Read:** [references/alternative-responses.md](references/alternative-responses.md)
+- Keep retried responses as alternatives of one answer and navigate between them.
+
+### Thinking Mode and Loading Indicator
+📄 **Read:** [references/thinking-mode-and-loading.md](references/thinking-mode-and-loading.md)
+- Thinking mode picker, reasoning summary, and the response loading indicator type.
+
+### Response Log
+📄 **Read:** [references/response-log.md](references/response-log.md)
+- Response telemetry log: duration, tokens, and the details pill.
+
+### Export Conversation
+📄 **Read:** [references/export-conversation.md](references/export-conversation.md)
+- Copy or download the conversation as Markdown or JSON from the toolbar.
+
+### Tooltips
+📄 **Read:** [references/tooltips.md](references/tooltips.md)
+- Tooltips on interactive elements.
+
+### Attachment Drag-and-Drop and Paste
+📄 **Read:** [references/attachment-drop-and-paste.md](references/attachment-drop-and-paste.md)
+- Add attachments by dropping files or pasting from the clipboard; platform support and limits.
+
+### Mentions and Commands
+📄 **Read:** [references/mentions-and-commands.md](references/mentions-and-commands.md)
+- `#` topic mentions and `/` prompt commands.
+
+### Conversation Branching
+📄 **Read:** [references/conversation-branching.md](references/conversation-branching.md)
+- Branch a conversation from a response.
+
+### Context Usage Indicator
+📄 **Read:** [references/context-usage-indicator.md](references/context-usage-indicator.md)
+- Show context-window usage with `SfContextUsageIndicator`.
+
+### Primitive Controls
+Standalone Syncfusion controls that work with or beside SfAIAssistView.
+
+#### Prompt Input View
+📄 **Read:** [references/prompt-input-view.md](references/prompt-input-view.md)
+- Standalone `SfPromptInputView`: send and stop, attachments, action buttons, mic, styling.
+
+#### Prompt Library
+📄 **Read:** [references/prompt-library.md](references/prompt-library.md)
+- Browse, search, and pick from a catalog of predefined prompts
+- `SfPromptLibrary.ItemsSource` and the `PromptItem` model
+- Handle selection via the `PromptSelected` event or `PromptSelectedCommand`
+
+#### Citations
+📄 **Read:** [references/citations.md](references/citations.md)
+- Show response sources with `SfCitationViewer`, `AssistItem.Sources` and `SourceInfo` (replaces `SourceChipView`).
+
+#### Model Picker and Agent Selector
+📄 **Read:** [references/model-picker-and-agent-selector.md](references/model-picker-and-agent-selector.md)
+- Let users choose a model or an agent, with availability and capabilities.
+
+#### Conversation View
+📄 **Read:** [references/conversation-view.md](references/conversation-view.md)
+- `SfConversationView`: pin, rename, delete, archive, search.
+
+#### Agent Activity, Tool Calls and Approvals
+📄 **Read:** [references/agent-activity-and-tool-calls.md](references/agent-activity-and-tool-calls.md)
+- Agent activity card, tool call cards, approval cards and the approval flow.
+
+#### Agent Trace
+📄 **Read:** [references/agent-trace.md](references/agent-trace.md)
+- Step-by-step agent run timeline with `SfAgentTrace` and the Trace action on responses.
+
+### Migration Notes (Breaking Changes)
+- `AssistItem.Sources` is now `ObservableCollection<SourceInfo>` (`SourceInfo.Url` is a string). `SourceChipView` was removed; use `SfCitationViewer`.
+- `IAssistItem` now requires `Parts` and `ResponseLog`. `IAssistItem.ErrorMessage` is obsolete; use `AssistItem.Error`.
+- `RequestEditorView` now derives from `EditorView`. `CreateConversationListView()` was removed.
+- New defaults: `ShowScrollToBottomButton` and `ShowTimeBreak` are `true`; `DisclaimerText` is localized text.
+
 ### Styling
 📄 **Read:** [references/styling.md](references/styling.md)
 - Theme key application
@@ -204,4 +277,3 @@ Use this skill when you need to:
 - Platform-specific effects (iOS liquid glass)
 
 ---
-

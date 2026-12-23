@@ -42,6 +42,80 @@ dataGrid.ItemsSource = null;
 dataGrid.Columns.Clear();
 ```
 
+### LoadUIView
+
+By default each `DataGridCell` loads a `UIElement`. Set `DataGridColumn.LoadUIView="False"` to draw cell content directly and speed up loading/scrolling (all platforms except Windows; default `true`). It also applies to image columns, which then draw images directly; load the source with `ImageSource.FromResource()`.
+
+```xaml
+<syncfusion:SfDataGrid ItemsSource="{Binding OrdersInfo}">
+    <syncfusion:SfDataGrid.Columns>
+        <syncfusion:DataGridNumericColumn MappingName="OrderID" HeaderText="Order ID" LoadUIView="False"/>
+        <syncfusion:DataGridTextColumn MappingName="CustomerID" HeaderText="Customer ID" LoadUIView="False"/>
+    </syncfusion:SfDataGrid.Columns>
+</syncfusion:SfDataGrid>
+```
+
+Limitations:
+- Android: implicit and explicit padding are not supported (left/right padding applies; top/bottom adjust to content).
+- `DataGridColumn.LineBreakMode` is not supported on Android.
+- Runtime theme changes are not applied.
+- Not applicable to `DataGridTemplateColumn` and `DataGridCheckBoxColumn`.
+
+### Data Virtualization
+
+Records are created at runtime only when scrolling to the vertical end, which improves load time for large datasets (100+ records).
+
+```xaml
+<syncfusion:SfDataGrid ItemsSource="{Binding EmployeeDetails}"
+                       EnableDataVirtualization="True"/>
+```
+
+```csharp
+dataGrid.EnableDataVirtualization = true;
+```
+
+### Incremental Loading
+
+Bind a collection implementing `ISupportIncrementalLoading` (or the built-in `IncrementalList`) to `ItemsSource`. `LoadMoreItemsAsync` is called when the user scrolls near the end; it stops when `HasMoreItems` is false. `SfDataGrid.DataFetchSize` sets the `count` argument passed to `LoadMoreItemsAsync`.
+
+```xaml
+<syncfusion:SfDataGrid DataFetchSize="20"
+                       ItemsSource="{Binding IncrementalItemsSource}" />
+```
+
+```csharp
+public class ViewModel
+{
+    public IncrementalList<OrderInfo> IncrementalItemsSource { get; set; }
+
+    public ViewModel()
+    {
+        IncrementalItemsSource = new IncrementalList<OrderInfo>(LoadMoreItems) { MaxItemsCount = 200 };
+    }
+
+    async void LoadMoreItems(uint count, int baseIndex)
+    {
+        var list = GenerateOrders().Skip(baseIndex).Take(5).ToList();
+        IncrementalItemsSource.LoadItems(list);
+    }
+}
+```
+
+### Asynchronous Scrolling
+
+`AllowAsyncScrolling` (default `false`) renders content asynchronously during rapid scrolling: less UI-thread blocking, smoother complex templates. Supported for all column types only on Windows; may use extra memory during scrolling.
+
+```xaml
+<syncfusion:SfDataGrid ItemsSource="{Binding EmployeeDetails}"
+                       AllowAsyncScrolling="True"/>
+```
+
+```csharp
+dataGrid.AllowAsyncScrolling = true;
+```
+
+Choose by scenario: `LoadUIView` for all sizes, data virtualization for large local data, incremental loading for remote data, async scrolling for Windows. Techniques can be combined.
+
 ## Grid Events
 
 ### Grid Loaded
@@ -196,6 +270,98 @@ private void DataGrid_CellHovered(object sender, DataGridCellHoveredEventArgs e)
     
     Debug.WriteLine($"Hovering over {cellType} in column {columnName}");
 }
+```
+
+### Cell Tap Commands
+
+Each tap event has a matching command; the event args instance is the default command parameter, overridable via the `...CommandParameter` property.
+
+| Event | Command | Parameter property | Platforms |
+|---|---|---|---|
+| `CellTapped` | `CellTappedCommand` | `CellTappedCommandParameter` | Android, iOS, macOS, Windows |
+| `CellDoubleTapped` | `CellDoubleTappedCommand` | `CellDoubleTappedCommandParameter` | Android, iOS, macOS, Windows |
+| `CellLongPress` | `CellLongPressCommand` | `CellLongPressCommandParameter` | Android, iOS, macOS, Windows |
+| `CellRightTapped` | `CellRightTappedCommand` | `CellRightTappedCommandParameter` | Windows, macOS |
+
+```xaml
+<syncfusion:SfDataGrid CellTappedCommand="{Binding TapCommand}"
+                       ItemsSource="{Binding Orders}" />
+```
+
+```csharp
+Command TapCommand = new Command(ListenTapCommand);
+dataGrid.CellTappedCommand = TapCommand;
+
+private static void ListenTapCommand(object obj)
+{
+    if (obj is DataGridCellTappedEventArgs args)
+    {
+        var rowIndex = args.RowColumnIndex.RowIndex;
+        var rowData = args.RowData;
+        var column = args.Column;
+    }
+}
+```
+
+`DataGridCellRightTappedEventArgs` also exposes `PointerDeviceType` (Mouse, Pen, Touch).
+
+### Cell Pointer Events (Windows, macOS)
+
+Mouse-only events with matching commands (`CellEnteredCommand`, `CellHoveredCommand`, `CellExitedCommand` and `...CommandParameter` properties):
+
+- `CellEntered` - pointer enters a cell; args `DataGridCellEnteredEventArgs`.
+- `CellHovered` - pointer hovers a cell; args `DataGridCellHoveredEventArgs` (see above).
+- `CellExited` - pointer exits a cell; args `DataGridCellExitedEventArgs`.
+
+```xaml
+<syncfusion:SfDataGrid CellEntered="dataGrid_CellEntered"
+                       CellExited="dataGrid_CellExited"
+                       CellHoveredCommand="{Binding HoveredCommand}"
+                       ItemsSource="{Binding Orders}" />
+```
+
+```csharp
+private void dataGrid_CellEntered(object sender, DataGridCellEnteredEventArgs e)
+{
+    var rowIndex = e.RowColumnIndex.RowIndex;
+    var rowData = e.RowData;
+    var column = e.Column;
+}
+
+private void dataGrid_CellExited(object sender, DataGridCellExitedEventArgs e)
+{
+    var columnIndex = e.RowColumnIndex.ColumnIndex;
+}
+```
+
+### CellValueChanged
+
+Raised when a cell edit is committed in text, numeric, date, combo box, picker, or check box columns. `DataGridCellValueChangedEventArgs` has `Column`, `NewValue`, `RowColumnIndex`, `RowData`, and `CellValue` (the value when the cell entered edit mode).
+
+```csharp
+dataGrid.CellValueChanged += (s, e) =>
+{
+    var column = e.Column;
+    var newValue = e.NewValue;
+    var rowData = e.RowData;
+};
+```
+
+### ViewCreated and ItemsSourceChanged
+
+- `ViewCreated` - raised once `SfDataGrid.View` is created (`EventArgs`).
+- `ItemsSourceChanged` - raised when `ItemsSource` changes; `DataGridItemsSourceChangedEventArgs` exposes `NewItems`, `OldItems`, `NewView`, `OldView`.
+
+```csharp
+dataGrid.ViewCreated += (s, e) => { };
+
+dataGrid.ItemsSourceChanged += (object? sender, DataGridItemsSourceChangedEventArgs e) =>
+{
+    var newItemSource = e.NewItems;
+    var oldItemSource = e.OldItems;
+    var newView = e.NewView;
+    var oldView = e.OldView;
+};
 ```
 
 ## Event Handling Patterns

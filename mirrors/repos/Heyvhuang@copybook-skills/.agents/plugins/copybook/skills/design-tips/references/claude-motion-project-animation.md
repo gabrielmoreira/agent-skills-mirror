@@ -5,7 +5,7 @@ What in your project is worth animating: storyboards by Anthropic's Motion guide
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in your project.
+2. Send it to Opus in Claude Code, in your project.
 3. You get: Storyboards of what's worth animating; the one you pick becomes a 1080p MP4 made with HyperFrames.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -36,11 +36,11 @@ Show me the storyboards first. Don't build anything until I pick.
 
 ## Background
 
-Anthropic published its full [getting-started guide](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion) for Claude Motion. Because every animation is code, you can change one word, one number or the length of one scene, and everything else stays untouched. You can have Opus 5.5 follow its approach to go through your project, find the things most worth animating, and build them in Claude Code.
+Anthropic published its full [getting-started guide](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion) for Claude Motion. Because every animation is code, you can change one word, one number or the length of one scene, and everything else stays untouched. You can have Opus follow its approach to go through your project, find the things most worth animating, and build them in Claude Code.
 
-Motion doesn't use a video model. It animates only your text, charts, shapes and images. In Claude Code, Opus 5.5 writes the same kind of code with [HyperFrames](https://hyperframes.dev), and it even renders the MP4 on its own. The guide suggests you say who it's for, where it will play and roughly how long it should run, and attach your own report, data or screenshots.
+Motion doesn't use a video model. It animates only your text, charts, shapes and images. In Claude Code, Opus writes the same kind of code with [HyperFrames](https://hyperframes.dev), and it even renders the MP4 on its own. The guide suggests you say who it's for, where it will play and roughly how long it should run, and attach your own report, data or screenshots.
 
-Send this prompt to Opus 5.5.
+Send this prompt to Opus.
 
 ## Source
 

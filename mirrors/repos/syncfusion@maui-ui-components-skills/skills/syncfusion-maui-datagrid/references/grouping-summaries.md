@@ -597,7 +597,7 @@ dataGrid.GroupSummaryRows.Add(new DataGridSummaryRow
         {
             Name = "GroupTotal",
             MappingName = "Freight",
-            SummaryType = DataGridSummaryType.DoubleAggregate,
+            SummaryType = SummaryType.DoubleAggregate,
             Format = "Total: {Sum:C2}"
         }
     }
@@ -641,7 +641,7 @@ dataGrid.CaptionSummaryRow = new DataGridSummaryRow
         {
             Name = "TotalSalary",
             MappingName = "Salary",
-            SummaryType = DataGridSummaryType.DoubleAggregate,
+            SummaryType = SummaryType.DoubleAggregate,
             Format = "{Sum:c}"
         }
     }
@@ -655,7 +655,7 @@ dataGrid.CaptionSummaryRow = new DataGridSummaryRow
 ```csharp
 // Group by Country, then City
 dataGrid.GroupColumnDescriptions.Add(new GroupColumnDescription { ColumnName = "ShipCountry" });
-dataGrid.GroupColumnDescrip tions.Add(new GroupColumnDescription { ColumnName = "ShipCity" });
+dataGrid.GroupColumnDescriptions.Add(new GroupColumnDescription { ColumnName = "ShipCity" });
 
 // Summary for each group
 dataGrid.GroupSummaryRows.Add(new DataGridSummaryRow
@@ -666,7 +666,7 @@ dataGrid.GroupSummaryRows.Add(new DataGridSummaryRow
         {
             Name = "Count",
             MappingName = "OrderID",
-            SummaryType = DataGridSummaryType.CountAggregate,
+            SummaryType = SummaryType.CountAggregate,
             Format = "{Count} Orders"
         }
     }
@@ -674,6 +674,8 @@ dataGrid.GroupSummaryRows.Add(new DataGridSummaryRow
 ```
 
 ## Next Steps
+
+- Read [summaries.md](summaries.md) for summary templates, title+column summaries, formatting, custom aggregates, renderer overrides
 
 - Read [sorting-filtering.md](sorting-filtering.md) for data operations
 - Read [advanced-features.md](advanced-features.md) for more features

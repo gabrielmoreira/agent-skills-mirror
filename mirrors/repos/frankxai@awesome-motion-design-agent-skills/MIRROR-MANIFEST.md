@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `frankxai/awesome-motion-design-agent-skills` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `frankxai/awesome-motion-design-agent-skills` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `frankxai/awesome-motion-design-agent-skills` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,12 +65,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/generative-media-director/SKILL.md`](skills/generative-media-director/SKILL.md) |
 | 5 | ✓ | [`skills/motion-director/references/motion-quality-rubric.md`](skills/motion-director/references/motion-quality-rubric.md) |
 | 6 | ✓ | [`skills/motion-director/SKILL.md`](skills/motion-director/SKILL.md) |
-| 7 | ✓ | [`skills/remotion-video-agent/SKILL.md`](skills/remotion-video-agent/SKILL.md) |
-| 8 | ✓ | [`skills/site-motion-excellence-director/references/site-motion-excellence-gate.md`](skills/site-motion-excellence-director/references/site-motion-excellence-gate.md) |
-| 9 | ✓ | [`skills/site-motion-excellence-director/references/site-motion-spec.md`](skills/site-motion-excellence-director/references/site-motion-spec.md) |
-| 10 | ✓ | [`skills/site-motion-excellence-director/SKILL.md`](skills/site-motion-excellence-director/SKILL.md) |
-| 11 | ✓ | [`skills/web-motion-auditor/references/motion-quality-rubric.md`](skills/web-motion-auditor/references/motion-quality-rubric.md) |
-| 12 | ✓ | [`skills/web-motion-auditor/SKILL.md`](skills/web-motion-auditor/SKILL.md) |
+| 7 | ✓ | [`skills/remotion-video-agent/references/caption-delivery-check.md`](skills/remotion-video-agent/references/caption-delivery-check.md) |
+| 8 | ✓ | [`skills/remotion-video-agent/SKILL.md`](skills/remotion-video-agent/SKILL.md) |
+| 9 | ✓ | [`skills/site-motion-excellence-director/references/site-motion-excellence-gate.md`](skills/site-motion-excellence-director/references/site-motion-excellence-gate.md) |
+| 10 | ✓ | [`skills/site-motion-excellence-director/references/site-motion-spec.md`](skills/site-motion-excellence-director/references/site-motion-spec.md) |
+| 11 | ✓ | [`skills/site-motion-excellence-director/SKILL.md`](skills/site-motion-excellence-director/SKILL.md) |
+| 12 | ✓ | [`skills/web-motion-auditor/references/motion-quality-rubric.md`](skills/web-motion-auditor/references/motion-quality-rubric.md) |
+| 13 | ✓ | [`skills/web-motion-auditor/SKILL.md`](skills/web-motion-auditor/SKILL.md) |
 
 ---
 

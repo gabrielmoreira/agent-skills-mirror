@@ -35,7 +35,9 @@ here.
 
 ## Quick Start
 
-The installer uses Node.js and its standard library. On Windows, run
+The installer uses Node.js and its standard library. Omit `--target` to use
+the default directory. Explicit paths must contain a non-whitespace character.
+On Windows, run
 `node scripts/install-skills.cjs` with the same options as the Unix examples.
 Each installed skill declares its own runtime requirements.
 
@@ -124,6 +126,7 @@ Shared agent workflows: install or symlink https://github.com/openclaw/agent-ski
 
 ## Shared Autoreview
 
+Autoreview and its test harness require Python 3.11 or later.
 Install autoreview once with `node scripts/install-skills.cjs autoreview`. The
 default `~/.agents/skills/autoreview` symlink serves every repository. On Windows,
 add `--mode copy` if directory symlinks are unavailable.
@@ -138,6 +141,11 @@ Contribute shared improvements here first. After active reviews finish, update
 this checkout once to update every symlinked consumer. Copy-mode installations
 need `node scripts/install-skills.cjs --mode copy --force autoreview` after the
 source update. Review runs do not download or update code automatically.
+
+Codex branch reviews compare [changed images](skills/autoreview/references/images.md)
+from both commits. Deleted images use metadata unless you opt in to sharing
+their former pixels with `--review-deleted-images`. For a legacy CSV or TSV,
+see [reversible byte escapes](skills/autoreview/references/git-and-context.md#legacy-delimited-text).
 
 For pinned source archives, upgrade/rollback steps, and copy-versus-symlink
 identity limits, see [source installation](docs/RELEASING.md#installing-a-pinned-source).
@@ -204,7 +212,8 @@ Maintainers can qualify an exact branch through the same cross-platform CI with
 `gh workflow run validate.yml --ref <branch>`; pull requests and main pushes keep
 their automatic validation triggers.
 
-Development checks use Python 3.14 and Node.js 26, matching CI. Install the
+Development checks require Python 3.11 or later. CI tests the installed helper
+on Python 3.11 and runs the full checks with Python 3.14 and Node.js 26. Install the
 development dependencies once, then run the shared check command:
 
 ```sh

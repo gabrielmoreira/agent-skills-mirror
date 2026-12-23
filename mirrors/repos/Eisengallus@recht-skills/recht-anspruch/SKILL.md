@@ -1,6 +1,6 @@
 ---
 name: recht-anspruch
-version: 0.0.3
+version: 0.0.4
 description: >
   Das Prüfprogramm juristischer Texte im deutschen Zivilrecht prüfen: Arbeitet ein Gutachten
   oder Schriftsatz die in Betracht kommenden Anspruchskategorien vollständig und in tragfähiger
@@ -296,7 +296,7 @@ Vollständig: `references/defektkatalog.md`.
 | `zivilrecht/vertrag-primaer.md` | Erfüllungsansprüche: Stufen und Ebenen der Einwendungen |
 | `zivilrecht/vertrag-sekundaer.md` | das System der §§ 280 ff. BGB, Rücktritt, Gewährleistungs-Verweisungstechnik |
 | `zivilrecht/vertragsaehnlich.md` | Verschulden bei Vertragsanbahnung, GoA mit ihren vier Gestalten |
-| `zivilrecht/dinglich.md` | Vindikationslage, EBV-Folgen je Besitzerkategorie, § 1004 BGB, Besitzschutz, nachbarrechtlicher Ausgleich (§ 906 Abs. 2 Satz 2 BGB analog) |
+| `zivilrecht/dinglich.md` | Vindikationslage, EBV-Folgen je Besitzerkategorie, § 1004 BGB, Besitzschutz, nachbarrechtlicher Ausgleich (§ 906 Abs. 2 Satz 2 BGB, unmittelbar oder entsprechend) |
 | `zivilrecht/versicherung.md` | Trennung von Haftung und Deckung, Direktanspruch (§ 115 VVG), Forderungsübergang (§ 86 VVG), die drei Einwendungstatbestände des VVG nach ihrem Zeitpunkt, Quotelung |
 | `zivilrecht/delikt.md` | § 823 Abs. 1 und 2, § 826, § 831 BGB — je Grundlage ein Prüfungsgang |
 | `zivilrecht/bereicherung.md` | Leistungs- und Nichtleistungskondiktion, Sperren, Entreicherung |

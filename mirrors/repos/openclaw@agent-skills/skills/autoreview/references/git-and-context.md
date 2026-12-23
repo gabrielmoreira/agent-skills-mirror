@@ -4,6 +4,9 @@
 
 - Registered nested linked checkouts from same repository: outside current review
   scope; presence/edits do not make parent dirty. Ordinary adjacent files stay included.
+- Git 2.34 lacks NUL-delimited worktree listings. Match whole paths from the
+  NUL-delimited untracked list and verify each checkout’s Git directory and
+  backlink before excluding it. A newline in a path can resemble another entry.
 - Revalidate worktree boundaries without changing Git ignore rules.
 
 - Regular tracked RFC source companions may use a credential-named RFC directory:
@@ -24,8 +27,9 @@
 - Empty present source: line 1, column 1, empty excerpt. Empty physical lines:
   empty excerpt at column 1. Source identity mandatory.
 
-- Binary deletions stay in scope as Git deletion metadata; former contents neither
-  included nor reviewed. Check each local transition independently:
+- Binary deletions stay in scope as Git deletion metadata. Only
+  [explicit image review](images.md) includes deleted pixels.
+  Check each local transition independently:
   deleting working-tree file cannot hide staged binary change.
 
 - Finding locations may use native absolute paths resolving inside reviewed
@@ -52,6 +56,19 @@
   Git routing, `GH_REPO` redirection, checkout-owned executables.
 - Differently named `AUTOREVIEW_GIT` override child cannot also select as `git`:
   explicit `--base` required. Rejected GitHub configuration paths: same requirement.
+
+## Legacy delimited text
+
+Use `--mode branch --base <ref> --escape-non-utf8` for regular `.csv` or
+`.tsv` files that Git classifies as text. The default reports the encoding
+error with the path. The option preserves valid UTF-8 and shows each invalid
+byte as `\xHH` in the affected hunks. A literal backslash becomes `\\`.
+For example, Latin-1 café appears as `caf\xe9`, distinct from a literal
+`caf\\xe9`. Every pass identifies the affected paths. No encoding is guessed.
+
+Git binary changes, NULs and opaque control bytes in legacy text remain
+blocked. Paths and separate context files still require UTF-8. Neither
+this flag nor `--review-deleted-images` can be combined with `--review-batches`.
 
 ## Submodule pins
 

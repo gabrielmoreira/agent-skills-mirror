@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pydantic/pydantic-ai` — 26 default patterns, 50 followed patterns, 367 file(s) materialized.
+Mirror of `pydantic/pydantic-ai` — 26 default patterns, 51 followed patterns, 368 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 50 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 50 |
-| Files         | 367 |
+| Followed pats | 51 |
+| Files         | 368 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -75,6 +75,7 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 50 followed patterns, 
 - `docs/workspace.md`
 - `docs/durable_execution/overview.md`
 - `docs/deferred-tools.md`
+- `docs/realtime/fishaudio.md`
 - `docs/capabilities/web-fetch.md`
 - `docs/input.md`
 - `docs/tools-advanced.md`
@@ -467,14 +468,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 357 | → | [`docs/output.md`](docs/output.md) |
 | 358 | → | [`docs/persistence.md`](docs/persistence.md) |
 | 359 | → | [`docs/realtime/deployment.md`](docs/realtime/deployment.md) |
-| 360 | → | [`docs/timeouts.md`](docs/timeouts.md) |
-| 361 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
-| 362 | → | [`docs/tools.md`](docs/tools.md) |
-| 363 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
-| 364 | → | [`docs/version-policy.md`](docs/version-policy.md) |
-| 365 | → | [`docs/web.md`](docs/web.md) |
-| 366 | → | [`docs/workspace.md`](docs/workspace.md) |
-| 367 | → | [`THREAT_MODEL.md`](THREAT_MODEL.md) |
+| 360 | → | [`docs/realtime/fishaudio.md`](docs/realtime/fishaudio.md) |
+| 361 | → | [`docs/timeouts.md`](docs/timeouts.md) |
+| 362 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
+| 363 | → | [`docs/tools.md`](docs/tools.md) |
+| 364 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
+| 365 | → | [`docs/version-policy.md`](docs/version-policy.md) |
+| 366 | → | [`docs/web.md`](docs/web.md) |
+| 367 | → | [`docs/workspace.md`](docs/workspace.md) |
+| 368 | → | [`THREAT_MODEL.md`](THREAT_MODEL.md) |
 
 ---
 

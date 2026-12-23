@@ -36,6 +36,7 @@ description: Use when creating or editing Remotion videos, programmatic explaine
 
 - Measure each delivered file with a media probe: dimensions, stream duration, frame count, codec, and audio presence when required. Verify a full decode and retain the command. A successful render process alone cannot certify the delivered file.
 - Inspect each target ratio independently for text cutoffs and safe margins.
+- Check sidecar cue bounds and static preview parity with the [caption delivery check](references/caption-delivery-check.md).
 - No scene timing dead air.
 - Motion supports the script.
 - Assets are licensed or owned.

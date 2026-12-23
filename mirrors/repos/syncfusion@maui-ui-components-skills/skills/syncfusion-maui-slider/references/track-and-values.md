@@ -6,6 +6,7 @@ This guide covers track configuration, value management, and track styling for t
 - [Minimum and Maximum](#minimum-and-maximum)
 - [Value Property](#value-property)
 - [Track Customization](#track-customization)
+- [Track Stroke and Corner Radius](#track-stroke-and-corner-radius)
 - [Track Colors](#track-colors)
 - [Track Size](#track-size)
 - [Complete Examples](#complete-examples)
@@ -212,6 +213,41 @@ slider.TrackStyle.ActiveFill = new SolidColorBrush(Color.FromArgb("#EE3F3F"));
 slider.TrackStyle.InactiveFill = new SolidColorBrush(Color.FromArgb("#88EE3F3F"));
 slider.TrackStyle.ActiveSize = 8;
 slider.TrackStyle.InactiveSize = 4;
+```
+
+### Track Stroke and Corner Radius
+
+`SliderTrackStyle` also lets you style the outline and corners of the active and inactive tracks separately:
+
+- `ActiveStroke` / `InactiveStroke` - outline color (Brush).
+- `ActiveStrokeWidth` / `InactiveStrokeWidth` - outline thickness.
+- `ActiveCornerRadius` / `InactiveCornerRadius` - corner radius; set to `0` for flat track edges.
+
+```xaml
+<sliders:SfSlider>
+    <sliders:SfSlider.TrackStyle>
+        <sliders:SliderTrackStyle ActiveFill="#EE3F3F"
+                                  InactiveFill="#F7B1AE"
+                                  ActiveStroke="Red"
+                                  ActiveStrokeWidth="2"
+                                  InactiveStroke="Black"
+                                  InactiveStrokeWidth="2"
+                                  ActiveCornerRadius="10"
+                                  InactiveCornerRadius="10" />
+    </sliders:SfSlider.TrackStyle>
+</sliders:SfSlider>
+```
+
+```csharp
+slider.TrackStyle = new SliderTrackStyle
+{
+    ActiveStroke = new SolidColorBrush(Colors.Red),
+    ActiveStrokeWidth = 2,
+    InactiveStroke = new SolidColorBrush(Colors.Black),
+    InactiveStrokeWidth = 2,
+    ActiveCornerRadius = 10,
+    InactiveCornerRadius = 10
+};
 ```
 
 ## Track Colors

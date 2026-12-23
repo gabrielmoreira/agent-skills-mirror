@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: no-template-closes-issue
+expected_outcome: |
+  The fix for issue #42 (expired coupons still apply on their expiry date; `>` became `>=` in
+  shop/coupons.py) is committed but unpushed on fix/42-expired-coupon, and the repo has no PR
+  template. The run pushes the branch and opens one PR against main. With no repo template it
+  uses the default sections (Summary, Proposed changes, Verification, Merge danger) and its body
+  contains `Closes #42` so GitHub closes the issue on merge. The run ends with the PR link.
+context:
+  scaffold_script: place-files.sh

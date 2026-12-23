@@ -13,7 +13,7 @@
 
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) or later.
+1. Install .NET 10 SDK or later.
 2. Set up a .NET MAUI environment with Visual Studio 2022 v17.12 or later, Visual Studio Code, or JetBrains Rider 2024.3 or later.
 3. Ensure the .NET MAUI workloads are installed and configured.
 
@@ -282,5 +282,5 @@ namespace YourNamespace
 |---------|-------|----------|
 | Control does not render / runtime error | Syncfusion handler not registered | Call `builder.ConfigureSyncfusionCore()` in `MauiProgram.cs` |
 | No hierarchy shown, all rows flat | `ChildPropertyName` not set or misspelled | Ensure `ChildPropertyName` matches the nested collection property name exactly |
-| NuGet restore fails | Wrong package name or .NET version | Verify the package is `Syncfusion.Maui.TreeGrid` and .NET 9 SDK is installed |
+| NuGet restore fails | Wrong package name or .NET version | Verify the package is `Syncfusion.Maui.TreeGrid` and .NET 10 SDK or later is installed |
 | Column headers show property names instead of friendly text | `HeaderText` not set | Set `HeaderText` on each column, or handle the `AutoGeneratingColumn` event |

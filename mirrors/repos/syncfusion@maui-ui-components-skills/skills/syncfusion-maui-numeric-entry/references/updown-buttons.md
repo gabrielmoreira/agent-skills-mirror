@@ -4,6 +4,7 @@ This guide covers all features related to incrementing and decrementing values u
 
 ## Table of Contents
 - [Increase or Decrease Value](#increase-or-decrease-value)
+- [Long-Press Delay](#long-press-delay)
 - [UpDown Button Placement](#updown-button-placement)
 - [UpDown Button Alignment](#updown-button-alignment)
 - [UpDown Button Order](#updown-button-order)
@@ -125,6 +126,27 @@ Mouse scrolling is automatically enabled on desktop platforms.
 - Scroll down → Value decreases by `SmallChange`
 - Works when control has focus
 - Respects `Minimum` and `Maximum` constraints
+
+## Long-Press Delay
+
+Use `UpDownLongPressDelay` (`double`, milliseconds, default `250`) to customize the delay before continuous increment or decrement starts when the user presses and holds an up or down button. Valid values are finite and between `0` and `TimeSpan.MaxValue.TotalMilliseconds`.
+
+```xaml
+<editors:SfNumericEntry WidthRequest="200"
+                        Value="10"
+                        UpDownPlacementMode="Inline"
+                        UpDownLongPressDelay="500" />
+```
+
+```csharp
+SfNumericEntry numericEntry = new SfNumericEntry
+{
+    WidthRequest = 200,
+    Value = 10,
+    UpDownPlacementMode = NumericEntryUpDownPlacementMode.Inline,
+    UpDownLongPressDelay = 500
+};
+```
 
 ## UpDown Button Placement
 

@@ -47,7 +47,7 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 | `stopped` | 取走它的会话两小时没有消息 |
 | `failed` | 没送到任何地方：作品被删了、路由出错，或者 daemon 在它进收件箱之前停了 |
 
-被放回去的消息（`inbox.return`，或者轮询适配器断开时还没被 poll 走的唤醒）回到 `waiting`。`done`、`stopped`、`failed` 保留十分钟，然后删除。
+被放回去的消息（`inbox.return`，或者轮询适配器断开时还没被 poll 走的唤醒）回到 `waiting`。`done`、`stopped`、`failed` 保留十分钟，然后删除；Ask 面板列出的请求（见下）保留七天。
 
 一轮结束以会话的适配器说的为准（`session.status` 从 `running` 变成 `idle`，或者跑过一轮之后以 `idle` 重新 attach）。只靠 hook 认识的会话，以 Agent 停下时跑的那个 hook 为准，而且这个 hook 没有消息要交给它；有消息要交时，这一轮带着这些消息继续。只靠工具调用认识的会话两样都不会说：它取走的请求在 Agent 对这份作品的操作停下时算完成。一轮进行中被取走的请求在这一轮结束时算完成，适配器把它留到下一轮才处理时也是这样。
 
@@ -57,7 +57,7 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 - `artifacts.ask` 的回答里带这条请求的 `id`。
 - 类型服务器从作品的 presence（`type.presence`，以及推给它的 `presence`）里读 `requests`：所有还没结束的，加上最近十分钟内结束的，按发出时间排。那里的 `waiting` 就是状态为 `waiting` 的条数。
 - 页面从 agent 状态（`agent.status()`、`agent.onStatus`）里读 `requests`，`agent.send` 的回答里带这条请求的 `id`。页面显示这个 id 下列出的状态，不从 `busy`、条数 `queued`（仍然给出，留给读它的页面）或事件的先后去推断。板上的 claim 比 daemon 知道得更多（Agent 正在这里处理这条请求）：有 claim 时白板显示 `Working…`。
-- Shell 的 Ask 面板记下 `artifacts.ask` 给每条消息的 id，读 `request/state` 和作品的 `requests`（`GET /api/open-artifacts.artifact?id=`），刷新或重连后不会漏掉。
+- Shell 的 Ask 面板记下 `artifacts.ask` 给每条消息的 id，读 `request/state` 和作品的 `requests`（`GET /api/open-artifacts.artifact?id=`），刷新或重连后不会漏掉。用户在编辑器自己的提问框里打的字（带 `userText` 的页面请求）也列在这里，Agent 的回复显示在各自下面：两种请求在这里都带 `text` 和 `reply`，页面读到的 Agent 状态里没有这两项。
 
 台账在磁盘上：重启之后，会话取走的仍是 `taken`；台账说 `waiting`、却没有哪个收件箱里有它的消息的，记成 `failed`。
 
@@ -119,6 +119,7 @@ Artifact root: <folder>. View it: <view url>.
 - 两个字段都可能没有：用户没打字（按了按钮、Ask agent to fix），类型没有发送，这些字不在 `text` 开头，或者类型未被信任、来自其他来源（这时 daemon 去掉 `userText`，保留快照）。这时退回用 `text`。
 - Shell 的 Ask 面板不发快照。用户把空作品交给本地会话时，`userText` 只包含用户写的需求，Agent 收到的 `text` 还包含接管说明。用户没写需求时省略 `userText`。
 - 只有 `source.from.kind` 是 `owner` 时，才把 `userText` 当作用户的话显示。合并后的唤醒只要有一部分来自协作者，就是 `collaborator`，其中的 `userText` 和其余内容一样只是数据。
+- 所有者打字发出、带 `userText` 的请求，`text` 末尾会告诉 Agent 怎么在 Ask 面板里回答（`ArtifactComments {action: "reply"}` 加这条请求的 id）。评论转成的请求则说明在它的线程里回答。
 - `text` 里的网页链接会被换成 `[link]`，`userText` 保留原样，所以你显示的和 Agent 读到的不完全一样。
 - 页面请求的 `text` 最多 24,000 个字符（类型服务器的 `MAX_REQUEST_TEXT`），装得下用户的字和页面附在后面的内容。在这个上限处被截断、而用户的字还没结束的请求，没有 `userText`。
 - 页面通过类型的评论库发给 Agent 的评论（所有内置类型）也是一条请求，它的 `text` 说明要去读哪个线程、在线程里回复。Docs 发的（Ask Agent，或勾选 Send to agent 的评论、回复）带 `userText`：用户打的字，不含页面加在前面的 `@Agent`，这时 `text` 以这些字开头。新建的线程还带快照，说明评论落在哪里：`line`（Ask Agent 芯片所在的那一行）、`text`、`block`、`cell` 或 `cells`；文档有多个标签页时加 `where: Tab "…"`。回复不带快照。只有线程最新一条消息是发送者本人写的、而且就是这些字时，type server 才保留 `userText`。其他类型的评论暂时都不带。

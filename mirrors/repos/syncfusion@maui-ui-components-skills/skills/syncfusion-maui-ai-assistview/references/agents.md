@@ -103,3 +103,5 @@ When the user types `@` in the editor, the available agents are shown automatica
 - `SelectedAgent` (`AssistAgent`) — currently selected agent
 - `ShowSelectedAgent` (`bool`, default: `true`) — show or hide the selected agent in the editor
 - `SelectedAgentTemplate` (`DataTemplate`) — custom template for selected-agent rendering
+
+See also: [Model picker and agent selector](model-picker-and-agent-selector.md)

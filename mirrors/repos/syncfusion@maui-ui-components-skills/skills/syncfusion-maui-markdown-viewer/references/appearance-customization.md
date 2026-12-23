@@ -2,9 +2,12 @@
 
 ## Table of Contents
 - [Overview](#overview)
+- [Auto-Height (EnableAutoHeight)](#auto-height-enableautoheight)
 - [MarkdownStyleSettings Class](#markdownstylesettings-class)
 - [Heading Customization](#heading-customization)
 - [Body Text Styling](#body-text-styling)
+- [Text Highlight, Abbreviations and Footnotes](#text-highlight-abbreviations-and-footnotes)
+- [Mermaid Toolbar](#mermaid-toolbar)
 - [Table Styling](#table-styling)
 - [Complete Styling Example](#complete-styling-example)
 - [Platform Considerations](#platform-considerations)
@@ -33,6 +36,44 @@ Use `MarkdownStyleSettings` when you need to:
 
 For more advanced styling needs (hover effects, animations, complex selectors), see [custom-css-styling.md](custom-css-styling.md).
 
+## Auto-Height (EnableAutoHeight)
+
+The SfMarkdownViewer supports automatic height adjustment through the **EnableAutoHeight** property. When enabled, the control measures the rendered Markdown content and automatically adjusts its height to fit the content without requiring a fixed `HeightRequest` value. This is useful when the Markdown content length is unknown or dynamic, such as release notes or documentation pages embedded in a scrolling layout.
+
+**XAML:**
+```xaml
+<markdown:SfMarkdownViewer EnableAutoHeight="True">
+    <markdown:SfMarkdownViewer.Source>
+        # Order status
+
+        Your order has been shipped.
+
+        - Order number: 1024
+        - Estimated delivery: Friday
+    </markdown:SfMarkdownViewer.Source>
+</markdown:SfMarkdownViewer>
+```
+
+**C#:**
+```csharp
+var markdownViewer = new SfMarkdownViewer
+{
+    EnableAutoHeight = true,
+    Source = """
+        # Order status
+
+        Your order has been shipped.
+
+        - Order number: 1024
+        - Estimated delivery: Friday
+        """
+};
+```
+
+**Notes:**
+- With auto-height enabled, the control grows to fit its content, so placing it inside a `ScrollView` gives users a natural page-scrolling experience.
+- The property is a `bool`; when it is not enabled, the control height should be constrained by the layout (e.g., a fixed height or a parent with defined bounds).
+
 ## MarkdownStyleSettings Class
 
 The `MarkdownStyleSettings` class exposes properties for common styling scenarios:
@@ -49,12 +90,21 @@ The `MarkdownStyleSettings` class exposes properties for common styling scenario
 | `H3Color` | `string` | Text color for H3 headings | "#000000" |
 | `BodyFontSize` | `string` | Font size for paragraph text (use "px" unit) | "16px" |
 | `BodyTextColor` | `string` | Text color for body content | "#000000" |
+| `BodyLineHeight` | `string` | Line height for body content (use "px" unit, e.g., "24px") | - |
+| `BodyCharacterSpacing` | `string` | Character spacing for body content (use "px" unit, e.g., "0.5px") | - |
+| `BodyTextAlignment` | `TextAlignment` | Text alignment for body content | - |
+| `BodyFontAttributes` | `FontAttributes` | Font attributes (e.g., Bold, Italic) for body content | - |
+| `BodyFontFamily` | `string` | Font family for body content (e.g., "OpenSansRegular") | - |
 | `TableHeaderFontSize` | `string` | Font size for table headers (use "px" unit) | "16px" |
 | `TableDataFontSize` | `string` | Font size for table cells (use "px" unit) | "14px" |
 | `TableHeaderTextColor` | `string` | Text color for table headers | "#000000" |
 | `TableDataTextColor` | `string` | Text color for table cells | "#000000" |
 | `TableBackground` | `string` | Background color for tables | "transparent" |
 | `CssStyleRules` | `string` | Raw CSS for advanced styling | null |
+| `FootnotesReferenceColor` | color value | Color of footnote reference markers | - |
+| `AbbreviationsUnderlineColor` | color value | Underline color of abbreviated text | - |
+| `AbbreviationsUnderlineStyle` | style value | Underline style of abbreviated text | - |
+| `TextHighlightBackgroundColor` | color value | Background color of highlighted text | - |
 
 **Important:** Font sizes must include the "px" unit (e.g., "24px", not "24" or "24pt").
 
@@ -138,6 +188,107 @@ var brandedTheme = new MarkdownStyleSettings
 ```
 
 ## Body Text Styling
+
+Besides `BodyFontSize` and `BodyTextColor`, body text supports `BodyLineHeight`, `BodyCharacterSpacing`, `BodyTextAlignment`, `BodyFontAttributes` and `BodyFontFamily`:
+
+```xaml
+<markdown:SfMarkdownViewer Source="{Binding MarkdownContent}">
+    <markdown:SfMarkdownViewer.Settings>
+        <markdown:MarkdownStyleSettings BodyFontSize="16px"
+                                        BodyTextColor="#2C3E50"
+                                        BodyLineHeight="24px"
+                                        BodyCharacterSpacing="0.5px"
+                                        BodyTextAlignment="Center"
+                                        BodyFontAttributes="Bold"
+                                        BodyFontFamily="OpenSansRegular" />
+    </markdown:SfMarkdownViewer.Settings>
+</markdown:SfMarkdownViewer>
+```
+
+```csharp
+markdownViewer.Settings = new MarkdownStyleSettings
+{
+    BodyFontSize = "16px",
+    BodyTextColor = "#2C3E50",
+    BodyLineHeight = "24px",
+    BodyCharacterSpacing = "0.5px",
+    BodyTextAlignment = TextAlignment.Center,
+    BodyFontAttributes = FontAttributes.Bold,
+    BodyFontFamily = "OpenSansRegular"
+};
+```
+
+Specify `BodyLineHeight` and `BodyCharacterSpacing` with the "px" unit.
+
+## Text Highlight, Abbreviations and Footnotes
+
+Three `SfMarkdownViewer` properties (all `bool`) switch on these extended Markdown features:
+
+| Property | Description |
+|----------|-------------|
+| `IsTextHighlightEnabled` | Renders highlighted text for the `==text==` and `<mark>text</mark>` syntax |
+| `IsAbbreviationsEnabled` | Parses abbreviation definitions and shows a tooltip for each abbreviation |
+| `IsFootnotesEnabled` | Renders footnote references as clickable superscripts that open a preview popup |
+
+Style them through `MarkdownStyleSettings`:
+- `TextHighlightBackgroundColor` - background of highlighted text.
+- `AbbreviationsUnderlineColor` and `AbbreviationsUnderlineStyle` - underline of abbreviated text.
+- `FootnotesReferenceColor` - color of footnote reference markers.
+
+```xaml
+<markdown:SfMarkdownViewer Source="{Binding MarkdownContent}"
+                           IsTextHighlightEnabled="True"
+                           IsAbbreviationsEnabled="True"
+                           IsFootnotesEnabled="True">
+    <markdown:SfMarkdownViewer.Settings>
+        <markdown:MarkdownStyleSettings TextHighlightBackgroundColor="Yellow"
+                                        AbbreviationsUnderlineColor="Blue"
+                                        FootnotesReferenceColor="Red" />
+    </markdown:SfMarkdownViewer.Settings>
+</markdown:SfMarkdownViewer>
+```
+
+```csharp
+var markdownViewer = new SfMarkdownViewer
+{
+    Source = markdownContent,
+    IsTextHighlightEnabled = true,
+    IsAbbreviationsEnabled = true,
+    IsFootnotesEnabled = true,
+    Settings = new MarkdownStyleSettings
+    {
+        TextHighlightBackgroundColor = "Yellow",
+        AbbreviationsUnderlineColor = "Blue",
+        FootnotesReferenceColor = "Red"
+    }
+};
+```
+
+Sample content (the abbreviation and footnote syntax is the common Markdown-extension form; the user guide only documents the highlight syntax, so verify these two against your build):
+
+```markdown
+This is ==highlighted== and <mark>also highlighted</mark> text.
+
+The HTML specification is maintained by the W3C.
+*[HTML]: Hyper Text Markup Language
+*[W3C]: World Wide Web Consortium
+
+A statement with a footnote.[^1]
+
+[^1]: This is the footnote text.
+```
+
+## Mermaid Toolbar
+
+Set `ShowMermaidToolbar` (`bool`, default `false`) on `SfMarkdownViewer` to show a floating toolbar on Mermaid diagrams. It offers Zoom In, Zoom Out, Pan Left/Right/Up/Down and Reset View, and appears only when the markdown contains at least one Mermaid diagram (a fenced block starting with ```` ```mermaid ````). Mouse and touch gestures also work on diagrams.
+
+```xaml
+<markdown:SfMarkdownViewer ShowMermaidToolbar="True"
+                           HeightRequest="400"
+                           Source="{Binding MermaidMarkdown}" />
+```
+
+## Body Text Styling Details
 
 Body text makes up the majority of Markdown content. Proper styling ensures readability.
 

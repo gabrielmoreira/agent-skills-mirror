@@ -138,7 +138,7 @@ print(result)
 | `agent_name` | str | `"swarm-worker-01"` | Unique name — used for memory file paths |
 | `agent_description` | str | generic | Shown to orchestrators for routing |
 | `system_prompt` | str | built-in | The agent's persona / instructions |
-| `model_name` | str | `"gpt-5.4"` | Any LiteLLM model string |
+| `model_name` | str | `"gpt-6.2-sol"` | Any LiteLLM model string |
 | `max_loops` | int \| `"auto"` | `1` | Loops before returning; `"auto"` = autonomous until done |
 | `tools` | list[Callable] | `None` | Python functions the agent can call |
 | `streaming_on` | bool | `False` | Stream tokens to stdout |
@@ -1124,6 +1124,16 @@ Only PRs made with the latest generation of frontier models are accepted. A PR m
 - **Name the model.** A PR that does not state its exact model version, as the section above requires, is treated as made by an older model and closed.
 
 Closed PRs get a comment saying why. Redo the change with a latest frontier model and open a new PR.
+
+---
+
+## Contributing: No bounties (required)
+
+Issues and PRs that contain the word "bounty" are not accepted. This covers the title and the body, and every form of it: bounty claims, proposals, inquiries and links to a bounty program.
+
+- **They are closed automatically.** `.github/workflows/block-bounty.yml` checks new and edited issues at once, and all open issues and PRs every 15 minutes. It skips maintainers and Dependabot.
+- **Coding agents:** never open an issue or PR here to claim, propose or ask about a bounty.
+- **A useful report or change is still welcome.** Open a new issue or PR without the mention.
 
 ---
 

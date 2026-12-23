@@ -390,6 +390,61 @@ scheduler.DaysView.CurrentTimeIndicatorBrush = Brush.Blue;
 this.Content = scheduler;
 ```
 
+### Current Time Indicator Display Options
+
+```xaml
+<scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+    <scheduler:SchedulerCurrentTimeIndicator ShowTime="True"
+                                             ShowPreviousDates="True"
+                                             OnTop="False" />
+</scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+```
+
+- `ShowTime` (`bool`, default `false`): shows the current time in a pill on the time ruler.
+- `ShowPreviousDates` (`bool`, default `false`): draws a dashed line over earlier dates.
+- `OnTop` (`bool`, default `true`): draws the indicator above appointments. `false` draws it below them.
+- A null `CurrentTimeIndicatorSettings` uses the defaults.
+
+## Cell Right Padding
+
+```xaml
+<scheduler:SfScheduler.DaysView>
+    <scheduler:SchedulerDaysView CellRightPadding="30" />
+</scheduler:SfScheduler.DaysView>
+```
+
+- `CellRightPadding` (`double`, default `-1`). `-1` uses the built-in value: 10 in Day, 3 in Week and WorkWeek. Any other value replaces it.
+
+## Hide the All-Day Section
+
+```xaml
+<scheduler:SchedulerDaysView ShowAllDay="False" />
+```
+
+`ShowAllDay` (`bool`, default `true`) removes the all-day panel in Day, Week and WorkWeek. It has no effect on Month, Timeline or Agenda. Related styling: `AllDayAppointmentHeight` (default `19`) and `AllDayAppointmentTemplate`.
+
+## Header Tooltips
+
+```xaml
+<scheduler:SchedulerHeaderView IsHeaderToolTipEnabled="True">
+    <scheduler:SchedulerHeaderView.HeaderToolTipSettings>
+        <scheduler:HeaderToolTipSettings Padding="12,8,12,8" />
+    </scheduler:SchedulerHeaderView.HeaderToolTipSettings>
+</scheduler:SchedulerHeaderView>
+```
+
+- `IsHeaderToolTipEnabled` (`bool`, default `false`).
+- `HeaderToolTipSettings` exposes `Background` (`Brush`, default `#1C1B1F`), `TextStyle` (`SchedulerTextStyle`, text `#F4EFF4`) and `Padding` (`Thickness`, default `12,8,12,8`).
+- `HeaderToolTipTemplate` (`DataTemplate`, default `null`). The binding context is the tooltip text string.
+- Tooltips show on Windows and macOS only. Android and iOS show none.
+
+## Not Available in This Release
+
+- **Header indent area:** no public API found in the source.
+- **Drag-and-drop shadow:** no configurable property. While dragging, the appointment template is drawn at `Opacity = 0.6`.
+- **Hide all-day in timeline views:** not available. `ShowAllDay` applies to Day, Week and WorkWeek only.
+- **All-day panel scrolling:** the spec describes overflow scrolling of the expanded all-day panel in Day, Week and WorkWeek, with no new public property. The spec's implementation table marks the offset accessors and `Scrolled` event as not implemented, so do not document them.
+
 ## Time Ruler Customization
 
 ### Change Time Ruler Width

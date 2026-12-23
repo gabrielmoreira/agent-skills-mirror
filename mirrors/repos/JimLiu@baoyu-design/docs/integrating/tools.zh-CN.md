@@ -32,14 +32,41 @@ viewer 两个都能用。Docs 和 Sheets 自己管版本（doc 用 `call read` �
 请在视图的 `frame-src` 中保留该 HTTP 源。如果宿主从公网源加载 MCP Apps，`_meta["openai/ui"].permissions.loopbackNetwork`
 会请求宿主在 Chromium 的本地网络访问检查中放行该框架。页面显示时，Shell 会发出 `shell_hello`。
 如果内容安全策略拒绝框架（`securitypolicyviolation`），视图会立即提供 **Open in browser**（在浏览器中打开）和可复制的地址。
-等待 `shell_hello` 超时时，还会提供 **Retry**（重试）。`ui/open-link` 失败、返回 `isError` 或 3 秒内没有回应时，视图会提示复制地址。
+等待 `shell_hello` 超时时，还会提供 **Retry**（重试）。这两种情况下，如果宿主的能力里有 `serverTools`，视图会在页面的位置显示下面说的预览图。`ui/open-link` 失败、返回 `isError` 或 3 秒内没有回应时，视图会提示复制地址。
 
 启用 MCP Apps 后，如果 `clientInfo.name` 是 `codex-mcp-client`（Codex 桌面应用）或 `github/autopilot`（GitHub Copilot 桌面应用），
 daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定的 `ui://open-artifacts/preview.html`。
-卡片通过 MCP `tools/call` 调用 `ArtifactPreview {url, page?}`，获取预览图、某一页幻灯片（从 1 开始）或 Data 图表的数值。
-请遵守 `_meta.ui.visibility: ["app"]` 声明，只向模型提供 `ShowArtifact` 来展示预览。
+卡片通过 MCP `tools/call` 调用 `ArtifactPreview {url, page?, since?}`，获取某一页（从 1 开始）的图片或 Data 图表的数值；发送评论之前，用 `{url, comments: true}` 询问有没有评论。ChatGPT 应用（`hostInfo.name` 是 `chatgpt`）对本机的 `http:` 地址会回应 `ui/open-link`，却不打开；在那里卡片改为调用 `{url, open: "#page-p2"}`，由 daemon 用默认浏览器打开页面。
+请遵守 `_meta.ui.visibility: ["app"]` 声明，只向模型提供 `ShowArtifact`。
 卡片会链接到完整编辑器，供用户修改和评论。省略 `url` 时，链接指向作品库。为了兼容缓存的工具定义，
 此模式下 daemon 也接受旧地址 `ui://open-artifacts/copilot.html` 和 `ui://open-artifacts/view.html`。
+
+`ArtifactPreview` 的回答在 `structuredContent` 里：
+
+| 字段 | 含义 |
+| --- | --- |
+| `image` | 这一页的图片，`data:image/jpeg` 地址 |
+| `page`、`count` | 当前页和总页数；只有一页时没有 |
+| `title`、`place` | 这一页的名字，以及能让作品打开到这里的片段（`#slide-~intro`、`#page-p2`） |
+| `charts` | 仅 Data：已保存数据集的名字、标签和数列 |
+| `stamp` | 作品内容的标记；下次作为 `since` 传回，内容没变就只回答 `{unchanged: true, stamp}`，不生成图片 |
+| `comments` | 仅在传 `comments: true` 时返回，且只有这一项：未解决的评论串和还没被取走的请求共有多少；不知道时没有这一项 |
+| `opened` | 仅在传 `open`（`place` 那样的片段，或空字符串）时返回，且只有这一项：daemon 是否已在这台电脑的浏览器里打开页面 |
+
+失败时返回 `isError`，文本里有 `error.code`：`no_page`、`no_browser`（电脑上没有 Chrome、Chromium 或 Edge）、`unsupported`、`not_found`，或者 `unavailable`，只有最后一种值得重试。
+
+两种卡片都会按你的应用在 `hostCapabilities` 和 `hostContext` 里的声明工作：
+
+| 你的应用 | 卡片 |
+| --- | --- |
+| 会回应 `ui/message`（不论是否声明） | **发送评论**发出一条消息，请 Agent 阅读评论；没有评论时，预览卡片不发消息。返回错误或 `isError: true` 时，改为显示这条消息供复制 |
+| `updateModelContext` | 发送用户正在看的内容：作品和页，或者数据集和列 |
+| `viewState` | 用 `ui/set-view-state` 保存当前页，再从 `hostContext.viewState` 回到那一页 |
+| 发送 `ui/notifications/tool-cancelled`，或带 `isError` 的工具结果 | 在作品的位置说明原因 |
+| `theme`、`locale` | 浅色或深色；`zh…` 用中文，其他用英文 |
+| `ui/notifications/size-changed` | 需要的高度一变就上报。卡片自己不显示滚动条，框架比它矮时仍可滚动 |
+
+`ShowArtifact` 不带参数也能打开，所以它的 `_meta.ui.entrypoints` 声明了 `global` 和 `thread` 两个入口。
 
 每次调用返回一个结果对象。除了操作本身的返回内容，它还可能带 `error`（`code`、`message`、`fix`）、`next` 和 `note`（下一步做什么）、`notes`（例如归属变化之类的提示）、`current`（冲突时较新的内容），以及 `messages`（调用方收件箱里等着的消息：评论也会这样送到）。
 
@@ -91,7 +118,7 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 获得[允许分享或完整访问](../settings.zh-CN.md#agent-权限)后，`Artifact` 的 `share` 会列出 `lan` 和 `role`。
 `lan: true` 生成邀请（默认为 `viewer`，还可选 `commenter` 或 `editor`）。`lan: false` 停止局域网分享。
 `cloud` 可发布到已连接的站点，保护模式下单独授权的站点也可以。这些写操作需要 `modify`。
-`openWorldHint` 反映启用的远程类型，`Artifact` 还会考虑分享授权。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布、幻灯片、设计系统或网页的文件（不带令牌、不带 cookie，只跟随同一个源上指向作品当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
+`openWorldHint` 反映启用的远程类型，`Artifact` 还会考虑分享授权，以及 agent 可以发送时用户设置的[发送目标](../send.zh-CN.md)。`Artifact` 的 `import` 会从网上读取，但不发出这台电脑的任何东西：它向复制链接所指的分享服务读取这个分享的文件（不带令牌、不带 cookie、不跟随重定向），对 claude.ai 链接则向 claude.ai 和这个作品的内容源读取设计画布、幻灯片、设计系统或网页的文件（不带令牌、不带 cookie，只跟随同一个源上指向作品当前版本的那一次重定向），链接就写在调用里，运行前人就能看到；站点的托管 MCP 不提供它（`unsupported`）。类型在所有列出它的地方都会带 `remote`（和 `origin`），所以你的 Agent 和界面在调用前就能知道。本机路径永远不会发给远程类型：这样的调用会被以 `unsupported` 拒绝。详情见[远程类型](remote-types.zh-CN.md)。
 
 ## 选类型
 
@@ -148,7 +175,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 | 字段 | 拒绝的操作 |
 | --- | --- |
 | `create` | 带 `type_url` 的 `Artifact` `publish`；对一个目录的 `adopt`；`import` |
-| `modify` | 带 `url` 的 `Artifact` `publish`；效果为 `write` 的 `call` 或带 `kind` 的 `media` 调用（包括转写）；对无主作品或自己作品的 `adopt`；`ArtifactData` 里类别为 `write` 的每个动作（`set`、`update`、`delete`、`str_replace`、`batch`） |
+| `modify` | 带 `url` 的 `Artifact` `publish`；效果为 `write` 的 `call`、带 `kind` 的 `media` 调用（包括转写）或带 `to` 的 `send` 调用；对无主作品或自己作品的 `adopt`；`ArtifactData` 里类别为 `write` 的每个动作（`set`、`update`、`delete`、`str_replace`、`batch`） |
 | `remove` | `Artifact` `delete`；对别的会话作品的 `adopt` |
 | `reply` | `ArtifactComments` 的 `reply`、`resolve`、`reopen` |
 

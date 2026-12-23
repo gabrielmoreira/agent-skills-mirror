@@ -1,5 +1,5 @@
 ---
-name: implementing-interactive-viewer
+name: syncfusion-maui-interactive-viewer
 description: Implement intuitive content viewing with zoom, pan, rotate, and reset capabilities. Use when building image viewers, document visualization, or any application requiring detailed content inspection with smooth navigation. ALWAYS use this skill when users need interactive content viewing, zooming on images, panning large content, or rotating visual materials.
 metadata:
   author: "Syncfusion Inc"

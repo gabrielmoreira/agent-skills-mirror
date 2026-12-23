@@ -202,10 +202,6 @@ item that is not a precedent line, a name listed twice, a sub-rule named twice o
 line linking another precedent's file, and a list with no precedent at all each make it
 unreadable, and every lane then refuses to judge rather than pass or refuse every citation.
 
-For now a citation by the number a precedent had before precedents were named survives too,
-while that number belongs to a listed precedent: `former-precedent-numbers.mjs` holds the table,
-and the letter after a number is not checked. The table goes once no citation carries a number.
-
 Limit citations to three non-blank body lines. A citation licenses the reference, not an essay around it.
 
 Point the predicate at a different repository that has no `PRECEDENTS.md` of its own and
@@ -271,11 +267,11 @@ disappears.
 ### invalid-precedent
 
 A `precedent #<name>` citation of a name `PRECEDENTS.md` does not list, or of a sub-rule its
-precedent's line does not name, or, while citations by number still pass, a number no listed
-precedent had (see Validated precedent citations). A malformed citation is refused too: one that
-is not `precedent #<name>` or `precedent #<name>(<sub-rule>, ...)` with the sub-rule list closed
-on the same line and nothing but a space or punctuation other than `-`, `_` or `(` right after
-it. Cite a listed precedent or sub-rule in one of those forms, or drop the citation.
+precedent's line does not name (see Validated precedent citations). A malformed citation is
+refused too: one that is not `precedent #<name>` or `precedent #<name>(<sub-rule>, ...)` with the
+sub-rule list closed on the same line and nothing but a space or punctuation other than `-`, `_`
+or `(` right after it. Cite a listed precedent or sub-rule in one of those forms, or drop the
+citation.
 
 ### invalid-upstream-referent
 

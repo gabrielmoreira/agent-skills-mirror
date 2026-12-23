@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 103 file(s) materialized.
+Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 105 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ToolJet/ToolJet` — 26 default patterns, 0 followed patterns, 103 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 103 |
+| Files         | 105 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -144,24 +144,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 83 | ✓ | [`server/src/modules/data-queries/AGENTS.md`](server/src/modules/data-queries/AGENTS.md) |
 | 84 | ✓ | [`server/src/modules/data-query-folders/AGENTS.md`](server/src/modules/data-query-folders/AGENTS.md) |
 | 85 | ✓ | [`server/src/modules/data-sources/AGENTS.md`](server/src/modules/data-sources/AGENTS.md) |
-| 86 | ✓ | [`server/src/modules/folder-data-sources/AGENTS.md`](server/src/modules/folder-data-sources/AGENTS.md) |
-| 87 | ✓ | [`server/src/modules/git-sync-audit/AGENTS.md`](server/src/modules/git-sync-audit/AGENTS.md) |
-| 88 | ✓ | [`server/src/modules/git-sync/AGENTS.md`](server/src/modules/git-sync/AGENTS.md) |
-| 89 | ✓ | [`server/src/modules/group-permissions/AGENTS.md`](server/src/modules/group-permissions/AGENTS.md) |
-| 90 | ✓ | [`server/src/modules/idempotency/AGENTS.md`](server/src/modules/idempotency/AGENTS.md) |
-| 91 | ✓ | [`server/src/modules/import-export-resources/AGENTS.md`](server/src/modules/import-export-resources/AGENTS.md) |
-| 92 | ✓ | [`server/src/modules/licensing/AGENTS.md`](server/src/modules/licensing/AGENTS.md) |
-| 93 | ✓ | [`server/src/modules/login-configs/AGENTS.md`](server/src/modules/login-configs/AGENTS.md) |
-| 94 | ✓ | [`server/src/modules/mcp-oauth/AGENTS.md`](server/src/modules/mcp-oauth/AGENTS.md) |
-| 95 | ✓ | [`server/src/modules/organization-payments/AGENTS.md`](server/src/modules/organization-payments/AGENTS.md) |
-| 96 | ✓ | [`server/src/modules/personal-access-tokens/AGENTS.md`](server/src/modules/personal-access-tokens/AGENTS.md) |
-| 97 | ✓ | [`server/src/modules/scim/AGENTS.md`](server/src/modules/scim/AGENTS.md) |
-| 98 | ✓ | [`server/src/modules/ssrf/AGENTS.md`](server/src/modules/ssrf/AGENTS.md) |
-| 99 | ✓ | [`server/src/modules/templates/AGENTS.md`](server/src/modules/templates/AGENTS.md) |
-| 100 | ✓ | [`server/src/modules/tooljet-db/AGENTS.md`](server/src/modules/tooljet-db/AGENTS.md) |
-| 101 | ✓ | [`server/src/modules/versions/AGENTS.md`](server/src/modules/versions/AGENTS.md) |
-| 102 | ✓ | [`server/src/modules/workflows/AGENTS.md`](server/src/modules/workflows/AGENTS.md) |
-| 103 | ✓ | [`server/src/modules/workspace-branches/AGENTS.md`](server/src/modules/workspace-branches/AGENTS.md) |
+| 86 | ✓ | [`server/src/modules/events/AGENTS.md`](server/src/modules/events/AGENTS.md) |
+| 87 | ✓ | [`server/src/modules/folder-data-sources/AGENTS.md`](server/src/modules/folder-data-sources/AGENTS.md) |
+| 88 | ✓ | [`server/src/modules/git-sync-audit/AGENTS.md`](server/src/modules/git-sync-audit/AGENTS.md) |
+| 89 | ✓ | [`server/src/modules/git-sync/AGENTS.md`](server/src/modules/git-sync/AGENTS.md) |
+| 90 | ✓ | [`server/src/modules/group-permissions/AGENTS.md`](server/src/modules/group-permissions/AGENTS.md) |
+| 91 | ✓ | [`server/src/modules/idempotency/AGENTS.md`](server/src/modules/idempotency/AGENTS.md) |
+| 92 | ✓ | [`server/src/modules/import-export-resources/AGENTS.md`](server/src/modules/import-export-resources/AGENTS.md) |
+| 93 | ✓ | [`server/src/modules/licensing/AGENTS.md`](server/src/modules/licensing/AGENTS.md) |
+| 94 | ✓ | [`server/src/modules/login-configs/AGENTS.md`](server/src/modules/login-configs/AGENTS.md) |
+| 95 | ✓ | [`server/src/modules/mcp-oauth/AGENTS.md`](server/src/modules/mcp-oauth/AGENTS.md) |
+| 96 | ✓ | [`server/src/modules/organization-payments/AGENTS.md`](server/src/modules/organization-payments/AGENTS.md) |
+| 97 | ✓ | [`server/src/modules/personal-access-tokens/AGENTS.md`](server/src/modules/personal-access-tokens/AGENTS.md) |
+| 98 | ✓ | [`server/src/modules/scim/AGENTS.md`](server/src/modules/scim/AGENTS.md) |
+| 99 | ✓ | [`server/src/modules/ssrf/AGENTS.md`](server/src/modules/ssrf/AGENTS.md) |
+| 100 | ✓ | [`server/src/modules/templates/AGENTS.md`](server/src/modules/templates/AGENTS.md) |
+| 101 | ✓ | [`server/src/modules/tooljet-db/AGENTS.md`](server/src/modules/tooljet-db/AGENTS.md) |
+| 102 | ✓ | [`server/src/modules/versions/AGENTS.md`](server/src/modules/versions/AGENTS.md) |
+| 103 | ✓ | [`server/src/modules/workflows/AGENTS.md`](server/src/modules/workflows/AGENTS.md) |
+| 104 | ✓ | [`server/src/modules/workspace-branches/AGENTS.md`](server/src/modules/workspace-branches/AGENTS.md) |
+| 105 | ✓ | [`server/src/modules/workspace-context/AGENTS.md`](server/src/modules/workspace-context/AGENTS.md) |
 
 ---
 

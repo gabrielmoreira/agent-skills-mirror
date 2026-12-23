@@ -5,6 +5,7 @@
 - [Dropdown Customization](#dropdown-customization)
 - [Token Styling](#token-styling)
 - [Text and Alignment](#text-and-alignment)
+- [Wrap Selected Text](#wrap-selected-text)
 - [Events](#events)
 
 ## Basic Styling
@@ -265,6 +266,42 @@ autocomplete.CursorPosition = 4;
 
 **Note:** Two-way binding not supported on Android.
 
+### Keyboard
+
+Change the keyboard type shown in the editable input field using the `Keyboard` property. This is a bindable property available on the `SfAutocomplete` (defined on `DropDownListBase`) and is useful to display an appropriate virtual keyboard (e.g., numeric, email, or telephone) based on the expected input. The default value is `Keyboard.Default`.
+
+**XAML:**
+```xaml
+<editors:SfAutocomplete Placeholder="Enter an employee name"
+                        Keyboard="Text"
+                        DisplayMemberPath="Name"
+                        TextMemberPath="Name"
+                        ItemsSource="{Binding Employees}" />
+```
+
+**C#:**
+```csharp
+var autocomplete = new SfAutocomplete
+{
+    DisplayMemberPath = "Name",
+    TextMemberPath = "Name",
+    Placeholder = "Enter an employee name",
+    Keyboard = Keyboard.Text,
+    ItemsSource = viewModel.Employees
+};
+```
+
+**Common Keyboard Values:**
+- `Keyboard.Default` — the standard keyboard (default)
+- `Keyboard.Text` — standard text entry keyboard
+- `Keyboard.Numeric` — numeric keyboard for number entry
+- `Keyboard.Email` — email keyboard with `@` and `.` keys
+- `Keyboard.Telephone` — telephone keypad
+- `Keyboard.Url` — URL entry keyboard with `/` and `.` keys
+- `Keyboard.Chat` — text keyboard with emoji-friendly settings
+- `Keyboard.NumericPassword` / `Keyboard.Password` — keyboards suited for secure input
+- `Keyboard.Plain` — plain text keyboard without suggestions
+
 ### Return Type
 
 Specify keyboard return button type:
@@ -304,6 +341,24 @@ public class ViewModel
         await Application.Current.MainPage.DisplayAlert("Alert", parameter, "OK");
     }
 }
+```
+## Wrap Selected Text
+
+Set `IsTextWrappingEnabled` (`bool`, default `false`) to display the selected item text across multiple lines when `SelectionMode` is `Single`. The editor height grows to fit the wrapped text. Wrapping applies to the committed selected text, not to text while it is being typed, and has no effect in `Multiple` selection mode.
+
+```xaml
+<editors:SfAutocomplete ItemsSource="{Binding CountryList}"
+                        SelectionMode="Single"
+                        IsTextWrappingEnabled="True" />
+```
+
+```csharp
+SfAutocomplete autocomplete = new SfAutocomplete
+{
+    ItemsSource = viewModel.CountryList,
+    SelectionMode = AutocompleteSelectionMode.Single,
+    IsTextWrappingEnabled = true
+};
 ```
 
 ## Events

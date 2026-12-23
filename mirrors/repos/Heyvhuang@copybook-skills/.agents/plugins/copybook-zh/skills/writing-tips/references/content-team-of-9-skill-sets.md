@@ -5,7 +5,7 @@ Making content solo: skills for topics, writing, visuals, video, sound and sched
 ## Steps
 
 1. Copy the skill list and the prompt.
-2. In Claude Code, send Opus 5.5 the skill list followed by the prompt.
+2. In Claude Code, send Opus the skill list followed by the prompt.
 3. You get: The skills you'll use installed, and one topic run through to a draft in Postiz.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -82,9 +82,9 @@ Use the list above to set up a content pipeline for me:
 
 ## Background
 
-You can make content solo and still have a whole content team. Opus 5.5 in Claude Code is the editor-in-chief, and 9 skill sets each run one job: finding topics, writing, visuals, video editing, sound and scheduling.
+You can make content solo and still have a whole content team. Opus in Claude Code is the editor-in-chief, and 9 skill sets each run one job: finding topics, writing, visuals, video editing, sound and scheduling.
 
-Send the whole list to Opus 5.5 in Claude Code, then the prompt. It'll install them one by one and do a test run.
+Send the whole list to Opus in Claude Code, then the prompt. It'll install them one by one and do a test run.
 
 ## Source
 

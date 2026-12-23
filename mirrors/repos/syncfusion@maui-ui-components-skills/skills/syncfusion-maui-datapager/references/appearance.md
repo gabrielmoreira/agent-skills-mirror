@@ -41,6 +41,8 @@ The following `DataPagerStyle` properties accept `DataTemplate` values to fully 
 
 Use templates when you need custom icons, vector graphics, or complex button content beyond what the color properties provide.
 
+The same four navigation templates are also available directly on `SfDataPager`, together with `NumericButtonTemplate` for the numeric buttons. See `customization.md` for full examples, including the `DataTemplateSelector` support for numeric buttons.
+
 ## Applying a Custom Style
 
 **XAML:**

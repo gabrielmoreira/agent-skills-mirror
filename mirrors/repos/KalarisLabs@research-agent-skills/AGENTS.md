@@ -52,6 +52,8 @@ changes. The graphify skill is never committed: `skills/` is the only place skil
 
 ## Rules
 
+- Writing or rewriting a skill: follow `docs/maintainers/skill-standard.md` (template in `docs/maintainers/skill-template/`).
+
 - Keep SKILL.md under 500 lines. Put detail in `references/`.
 - Scripts: standard library first, `argparse`, exit codes 0/1/2, UTF-8 console setup, timeouts on HTTP.
 - New network domains in scripts need an entry in `security/allowed-domains.txt`.

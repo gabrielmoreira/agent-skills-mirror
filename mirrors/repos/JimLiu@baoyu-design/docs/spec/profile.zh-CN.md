@@ -31,6 +31,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `entry` | `harness-api` \| `mcp` \| `mod` \| `cli` | 是 | harness 怎么连到 daemon：通过 Harness API 的适配器、MCP 服务器、应用的 mod，或者它的 Agent 运行的命令行（`cli`：skill 里的启动器去运行 `open-artifacts`，给插件里只能带 skill 的应用用） |
 | `plugin` | string | 是 | harness 插件的包 |
 | `mcp` | `{ command, args }` | **否** | 怎么启动 MCP 桥 |
+| `cli` | string，一行，最多 300 个字符 | **否** | harness 的 Agent 运行的命令行，用于它不是这台电脑上的启动器时（见[下文](#cli)） |
 | `sessionEnv` | string | 是 | 工具进程里存放会话 id 的环境变量 |
 | `skillsDir` | 路径 | **否** | harness 在哪里找 skill |
 | `wake` | `("live" \| "inbox")[]` | 是 | 唤醒路径，按顺序 |
@@ -51,7 +52,20 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `toolNames` | `{ Artifact?, ArtifactData?, ArtifactComments? }` | 是 | harness 给工具起的名字 |
 | `source` | `shipped` \| `adapter` \| `user` | 否 | profile 的来源 |
 
-适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`、`sessionInfo`）的字段。它们只来自随附的文件或人自己的文件。
+适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`、`sessionInfo`）的字段，以及 Agent 会当作命令运行的那个字段（`cli`）。它们只来自随附的文件或人自己的文件。
+
+### `cli`
+
+为某个 harness 渲染的 skill（`skill install --harness <name>`、`skill.get`）和 `quickstart` 给出的步骤，都会写明要运行的命令行：
+`node <skill>/scripts/open-artifacts.mjs`，也就是这台电脑上的一个文件。如果 Agent 在别处工作，就用 `cli` 写明改给哪条命令行。其中的
+`${version}` 是这个运行时的版本：
+
+```json
+"cli": "npx -y @openartifactsai/cli@${version} --harness my-agent --session-env MY_CHAT_ID"
+```
+
+写在命令前面的 `--harness <name>` 和 `--session-env <VAR>` 指明应用和存放会话 ID 的变量，对整条命令有效。它们用于 Agent 的 shell
+里没有自己专用变量的应用。这样写明应用的命令算那个应用的 Agent 的命令：只有人能做的事会被拒绝，和设了该应用的 `markers` 时一样。
 
 ### `policy`
 
@@ -216,7 +230,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 ## `harness add`
 
-`open-artifacts harness add <profile.json>` 在写入前检查文件：`name` 必须是合法的 harness 名，`rules` 最多 4000 个字符，`nudge` 是 `{ command, args }`，`start` 如[上文](#start)所述，`generate` 如[上文](#generate)所述，`markers` 是环境变量名，`hookDialect` 是已知名字或映射，`sessionWorkspace` 和 `sessionInfo` 是已知名字。不合格的字段会被拒绝，并附一句说明它应有的形状。
+`open-artifacts harness add <profile.json>` 在写入前检查文件：`name` 必须是合法的 harness 名，`rules` 最多 4000 个字符，`nudge` 是 `{ command, args }`，`start` 如[上文](#start)所述，`generate` 如[上文](#generate)所述，`markers` 是环境变量名，`cli` 是一行、最多 300 个字符且不含反引号，`hookDialect` 是已知名字或映射，`sessionWorkspace` 和 `sessionInfo` 是已知名字。不合格的字段会被拒绝，并附一句说明它应有的形状。
 
 ```json
 {
@@ -249,6 +263,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `dsh` | L3 | harness-api | live、inbox | — | — | — |
 | `gemini` | L1 | mcp | inbox（`wakesIdle: false`） | — | — | —（一个会话：`app`） |
 | `grok` | L2 | mcp | inbox（`wakesIdle: false`） | `grok` | — | `GROK_SESSION_ID` |
+| `grok-bot` | L1 | cli | inbox（`wakesIdle: false`） | — | — | —（`--session-env CURSOR_CONVERSATION_ID`） |
 | `hermes` | L3 | harness-api | live、inbox | — | — | `HERMES_SESSION_KEY` |
 | `kimi` | L2 | mcp | inbox（`wakesIdle: false`） | `kimi` | — | `KIMI_CODE_SESSION_ID` |
 | `minimax` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | —（`--no-workspace`） |
@@ -259,7 +274,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `workbuddy` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 
-除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp`、`opencode`、`hermes` 和 `gemini` 外，每个随附的 profile 都写了
+除 `chatgpt`、`dsh`、`kimi` 和 `workbuddy` 外，每个随附的 profile 都写了 `"open": "browser"`。除 `pi`、`omp`、`opencode`、`hermes`、`gemini` 和 `grok-bot` 外，每个随附的 profile 都写了
 `"policy": { "artifacts": "workspace" }`。
 
 `doubao`（豆包工作，它的个人插件只能带 skill）是 `entry: "cli"`：它的 Agent 运行 skill 里的启动器
@@ -268,6 +283,11 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 它的 `markers` 是 `DOUBAO_OFFICE_AGENT_NAME`，豆包工作会在 Agent 运行的命令里设置它；豆包工作没有给人用的终端，人自己的
 命令不会带上它。那里没有办法开启新的一轮，所以它的 `rules` 让 Agent 每次给出 `view_url` 时都说明：从页面发出之后，回到这个
 任务说「看评论」；也不在后台跑 `wait`。
+
+`grok-bot`（Grok Bot，它的 Bot 在云端电脑上工作）是 `entry: "cli"`，它的 [`cli`](#cli) 是 Bot 用 npx 在人的电脑上运行的命令行。它没有
+`sessionEnv`：Cursor 也会设置 `CURSOR_CONVERSATION_ID`，所以由命令行指明这个变量。它的 `markers` 是 `SAND_LOCAL_EXEC_GENERATION`，
+Grok Bot 的应用会在它启动的 shell 里设置它（来自对应用代码的阅读，没有运行验证）。那些 shell 从主目录启动，主目录不是项目，所以这个
+profile 不设 `policy.artifacts`（见 [Grok Bot 插件](../../plugins/grok-bot/README.zh-CN.md)）。
 
 `kimi`（Kimi Work）没有 `open`：`Artifact {action: "open"}` 把页面链接交给 Kimi Work 的 agent，agent 可以在 Kimi Work 的内置浏览器里打开它。它的 `sessionEnv` 是 `KIMI_CODE_SESSION_ID`，设在 agent 自己运行的 shell 命令里。Kimi Work 不给 MCP 服务器会话变量，所以会话经 hook 传给 daemon（`session_id`，对话的文件夹在 `cwd` 里），daemon 只在近期有且仅有一个匹配会话时用它来识别调用者（见 [Kimi Work 插件](../../plugins/kimi/README.zh-CN.md#发送给-agent)）。
 

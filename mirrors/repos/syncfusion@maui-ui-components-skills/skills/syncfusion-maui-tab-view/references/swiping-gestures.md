@@ -54,6 +54,27 @@ tabView.EnableSwiping = true;
 
 **Default Value:** `false` (swipe disabled by default)
 
+### Swiping Sensitivity (SwipingSensitivity)
+
+The `SwipingSensitivity` property of the Tab View controls how sensitive the swipe gesture is when navigating between tabs. This helps prevent accidental tab changes during horizontal scrolling and enables a more consistent swipe experience across different devices and application scenarios.
+
+- Higher values require a longer swipe distance to change tabs (less sensitive)
+- Lower values make tab switching trigger with shorter swipes (more sensitive)
+- **Default value:** `5`
+
+**XAML:**
+```xaml
+<tabView:SfTabView EnableSwiping="True"
+                   SwipingSensitivity="25" />
+```
+
+**C#:**
+```csharp
+SfTabView tabView = new SfTabView();
+tabView.EnableSwiping = true;
+tabView.SwipingSensitivity = 25;
+```
+
 ### Basic Swipe Implementation
 
 ```csharp

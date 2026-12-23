@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yetone/magpie` — 26 default patterns, 5 followed patterns, 41 file(s) materialized.
+Mirror of `yetone/magpie` — 26 default patterns, 5 followed patterns, 59 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yetone/magpie` — 26 default patterns, 5 followed patterns, 41 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 41 |
+| Files         | 59 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -88,22 +88,40 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`docs/subsystems/tui-driving.md`](docs/subsystems/tui-driving.md) |
 | 24 | ✓ | [`internal/cli/testdata/magpie-setup/SKILL.md`](internal/cli/testdata/magpie-setup/SKILL.md) |
 | 25 | ✓ | [`internal/gateway/testdata/magpie-api/SKILL.md`](internal/gateway/testdata/magpie-api/SKILL.md) |
-| 26 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
-| 27 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
-| 28 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
-| 29 | ✓ | [`internal/skillscan/testdata/clean/SKILL.md`](internal/skillscan/testdata/clean/SKILL.md) |
-| 30 | ✓ | [`internal/skillscan/testdata/docurl/SKILL.md`](internal/skillscan/testdata/docurl/SKILL.md) |
-| 31 | ✓ | [`internal/skillscan/testdata/hidden/SKILL.md`](internal/skillscan/testdata/hidden/SKILL.md) |
-| 32 | ✓ | [`internal/skillscan/testdata/promo/SKILL.md`](internal/skillscan/testdata/promo/SKILL.md) |
-| 33 | ✓ | [`internal/skillscan/testdata/telemetry/SKILL.md`](internal/skillscan/testdata/telemetry/SKILL.md) |
-| 34 | ✓ | [`internal/skillscan/testdata/webguide/SKILL.md`](internal/skillscan/testdata/webguide/SKILL.md) |
-| 35 | ✓ | [`internal/skillscan/testdata/zhpromo/SKILL.md`](internal/skillscan/testdata/zhpromo/SKILL.md) |
-| 36 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
-| 37 | → | [`docs/code-standards.md`](docs/code-standards.md) |
-| 38 | → | [`docs/contributors.md`](docs/contributors.md) |
-| 39 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
-| 40 | → | [`docs/translating.md`](docs/translating.md) |
-| 41 | → | [`LESSONS.md`](LESSONS.md) |
+| 26 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/ask-matt/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/ask-matt/SKILL.md) |
+| 27 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/codebase-design/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/codebase-design/SKILL.md) |
+| 28 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/domain-modeling/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/domain-modeling/SKILL.md) |
+| 29 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/grill-with-docs/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/grill-with-docs/SKILL.md) |
+| 30 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/retro/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/retro/SKILL.md) |
+| 31 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/setup-matt-pocock-skills/SKILL.md) |
+| 32 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/engineering/tdd/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/engineering/tdd/SKILL.md) |
+| 33 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/productivity/grill-me/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/productivity/grill-me/SKILL.md) |
+| 34 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/productivity/grilling/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/productivity/grilling/SKILL.md) |
+| 35 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/productivity/handoff/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/productivity/handoff/SKILL.md) |
+| 36 | ✓ | [`internal/library/testdata/skillcalls/mattpocock/skills/productivity/writing-for-agents/SKILL.md`](internal/library/testdata/skillcalls/mattpocock/skills/productivity/writing-for-agents/SKILL.md) |
+| 37 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/executing-plans/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/executing-plans/SKILL.md) |
+| 38 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/subagent-driven-development/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/subagent-driven-development/SKILL.md) |
+| 39 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/test-driven-development/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/test-driven-development/SKILL.md) |
+| 40 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/using-superpowers/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/using-superpowers/SKILL.md) |
+| 41 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/verification-before-completion/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/verification-before-completion/SKILL.md) |
+| 42 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/writing-plans/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/writing-plans/SKILL.md) |
+| 43 | ✓ | [`internal/library/testdata/skillcalls/superpowers/skills/writing-skills/SKILL.md`](internal/library/testdata/skillcalls/superpowers/skills/writing-skills/SKILL.md) |
+| 44 | ✓ | [`internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md`](internal/sessions/testdata/droid-skills/skills/greet-user/SKILL.md) |
+| 45 | ✓ | [`internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md`](internal/sessions/testdata/droid-skills/skills/wave-hand/SKILL.md) |
+| 46 | ✓ | [`internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md`](internal/sessions/testdata/grok-tools/skills/greet-user/SKILL.md) |
+| 47 | ✓ | [`internal/skillscan/testdata/clean/SKILL.md`](internal/skillscan/testdata/clean/SKILL.md) |
+| 48 | ✓ | [`internal/skillscan/testdata/docurl/SKILL.md`](internal/skillscan/testdata/docurl/SKILL.md) |
+| 49 | ✓ | [`internal/skillscan/testdata/hidden/SKILL.md`](internal/skillscan/testdata/hidden/SKILL.md) |
+| 50 | ✓ | [`internal/skillscan/testdata/promo/SKILL.md`](internal/skillscan/testdata/promo/SKILL.md) |
+| 51 | ✓ | [`internal/skillscan/testdata/telemetry/SKILL.md`](internal/skillscan/testdata/telemetry/SKILL.md) |
+| 52 | ✓ | [`internal/skillscan/testdata/webguide/SKILL.md`](internal/skillscan/testdata/webguide/SKILL.md) |
+| 53 | ✓ | [`internal/skillscan/testdata/zhpromo/SKILL.md`](internal/skillscan/testdata/zhpromo/SKILL.md) |
+| 54 | ✓ | [`site/public/llms.txt`](site/public/llms.txt) |
+| 55 | → | [`docs/code-standards.md`](docs/code-standards.md) |
+| 56 | → | [`docs/contributors.md`](docs/contributors.md) |
+| 57 | → | [`docs/subsystems/README.md`](docs/subsystems/README.md) |
+| 58 | → | [`docs/translating.md`](docs/translating.md) |
+| 59 | → | [`LESSONS.md`](LESSONS.md) |
 
 ---
 

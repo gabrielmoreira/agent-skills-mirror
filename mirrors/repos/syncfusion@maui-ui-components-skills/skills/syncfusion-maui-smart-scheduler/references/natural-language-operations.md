@@ -23,8 +23,8 @@ The SfSmartScheduler's core strength is understanding natural language to perfor
 **Key capabilities:**
 - Understand informal time expressions ("tomorrow", "next Friday", "in 2 hours")
 - Parse dates in multiple formats ("March 25", "3/25/2026", "Friday")
-- Extract subjects, locations, durations, and recurrence patterns
-- Respect current scheduler context (view, resources, filters)
+- Extract subjects, dates, times, durations, and resource names
+- Respect configured resources and `AllowedViews`
 - Handle partial information with intelligent defaults
 
 ---
@@ -35,14 +35,14 @@ The SfSmartScheduler's core strength is understanding natural language to perfor
 
 1. **User Input:** User types natural language in assist view
 2. **AI Processing:** AI service analyzes text and extracts:
-   - Action (create, update, delete, query)
+   - Action (Add, Remove, Replace, GetAppointmentInformation, ChangeView, DateNavigation, or Others)
    - Subject/title
    - Date and time
    - Duration
-   - Recurrence pattern
-   - Resources/location
+   - Resource name (when resources are configured)
+   - Time range (for summaries, conflicts, and free time)
    - Additional context
-3. **Validation:** SfSmartScheduler validates against current view and resources
+3. **Validation:** SfSmartScheduler validates against existing appointments, configured resources, and `AllowedViews`
 4. **Execution:** Appointment is created, updated, or deleted
 5. **Confirmation:** User sees result in scheduler and assist view
 
@@ -54,14 +54,14 @@ Title: [Team Meeting]
 Date: [03/25/2026]
 Start Time: [14:00]
 End Time: [15:00]
-Recurrence: [None] ▼
-Location: [Conference Room A]
+Resource: [Conference Room A] ▼
+
 [Submit]
 ```
 
 **Natural Language:**
 ```
-"Schedule team meeting in conference room A on March 25th at 2pm for 1 hour"
+"Schedule team meeting for Conference Room A on March 25th at 2pm for 1 hour"
 ```
 
 The AI extracts all fields automatically, reducing clicks and making scheduling feel conversational.
@@ -95,6 +95,8 @@ Result: Creates appointment titled "Project Review" on March 25th (uses default 
 
 **Pattern:** "Schedule [subject] [when] for [duration]"
 
+If you give no end time or duration, the end time defaults to 1 hour after the start. If the date or time is in the past, the assistant asks for a future time. The assistant sets only the subject, start time, end time, and resource.
+
 **Examples:**
 
 ```
@@ -112,9 +114,11 @@ Result: Creates 30-minute appointment from 12:00 PM to 12:30 PM
 ```
 Result: Creates 6-hour appointment from 10:00 AM to 4:00 PM
 
-### With Location/Resources
+### With Resources
 
-**Pattern:** "Schedule [subject] in/at [location] [when]"
+**Pattern:** "Schedule [subject] in/for [resource name] [when]"
+
+This applies only when the scheduler has resources. The resource name must match a configured `SchedulerResource` name (case-insensitive). If it is missing or does not match, the assistant asks you to choose a resource. The assistant does not set a location.
 
 **Examples:**
 
@@ -124,49 +128,49 @@ Result: Creates 6-hour appointment from 10:00 AM to 4:00 PM
 Result: Creates appointment with resource "Conference Room B"
 
 ```
-"Book meeting at downtown office next Monday"
+"Book meeting for Downtown Office next Monday at 10am"
 ```
-Result: Creates appointment with location "Downtown Office"
+Result: Creates appointment with resource "Downtown Office" (if that resource is configured)
 
 ```
 "Schedule video call using Zoom on Wednesday at 11am"
 ```
-Result: Creates appointment with resource reference to "Zoom"
+Result: Creates appointment with resource "Zoom" (if that resource is configured)
 
-### Recurring Appointments
+### Recurring Appointments (Not Supported)
 
-**Pattern:** "Create [frequency] [subject] [when]"
+The assistant does not create or edit recurring appointments. Phrases like these are not supported:
 
 **Examples:**
 
 ```
 "Create weekly team meeting every Monday at 10am"
 ```
-Result: Creates recurring appointment every Monday at 10:00 AM
+Result: Not supported.
 
 ```
 "Schedule daily standup at 9am"
 ```
-Result: Creates daily recurring appointment at 9:00 AM
+Result: Not supported.
 
 ```
 "Add monthly review on the 15th at 2pm"
 ```
-Result: Creates monthly recurring appointment on the 15th
+Result: Not supported.
 
 ```
 "Create biweekly sprint planning every other Wednesday at 1pm"
 ```
-Result: Creates appointment every two weeks on Wednesday at 1:00 PM
+Result: Not supported.
 
 ### With Multiple Attributes
 
 **Complex Examples:**
 
 ```
-"Schedule weekly team retrospective every Friday at 3pm in main conference room for 1 hour"
+"Schedule team retrospective on Friday at 3pm for Main Conference Room for 1 hour"
 ```
-Result: Recurring appointment, weekly frequency, specific time, location, and duration
+Result: Appointment with specific time, resource, and duration
 
 ```
 "Add quarterly business review on the last Friday of March at 2pm for 2 hours"
@@ -174,9 +178,9 @@ Result: Recurring appointment, weekly frequency, specific time, location, and du
 Result: Appointment with specific date calculation, time, and duration
 
 ```
-"Create doctor appointment next Tuesday at 10:30am for 45 minutes at clinic"
+"Create doctor appointment next Tuesday at 10:30am for 45 minutes"
 ```
-Result: Specific time (including minutes), custom duration, location
+Result: Specific time (including minutes) and custom duration
 
 ---
 
@@ -185,6 +189,8 @@ Result: Specific time (including minutes), custom duration, location
 ### Modifying Existing Appointments
 
 **Pattern:** "Move/Reschedule/Change [subject] to [new when]"
+
+Subject matching is case-insensitive. If the new time overlaps another appointment on the same resource, the assistant asks for another time. When several appointments are moved at once, conflicting ones are skipped.
 
 **Examples:**
 
@@ -231,12 +237,12 @@ Result: Reduces appointment duration by 2 hours
 ```
 "Move standup to conference room A"
 ```
-Result: Updates location/resource while keeping time unchanged
+Result: Updates the resource (if Conference Room A is a configured resource) while keeping time unchanged
 
 ```
 "Change team sync to include video call"
 ```
-Result: Updates appointment details/notes
+Result: Not guaranteed. The assistant does not store notes or location.
 
 ---
 
@@ -273,14 +279,14 @@ Result: Deletes all appointments on Friday (may prompt for confirmation)
 Result: Deletes appointments involving "John" in current week
 
 ```
-"Remove standup for next Monday only"
+"Remove standup on next Monday"
 ```
-Result: Deletes single instance of recurring appointment
+Result: Deletes the standup on next Monday
 
 ```
-"Delete all recurring team syncs"
+"Delete all team syncs this week"
 ```
-Result: Removes entire recurring series (may prompt for confirmation)
+Result: Removes all matching team syncs this week. The assistant does not edit recurring appointments.
 
 ---
 
@@ -319,19 +325,39 @@ Result: Shows appointments using Conference Room A resource
 ```
 "When am I free tomorrow?"
 ```
-Result: Displays available time slots tomorrow
+Result: Lists up to 5 free ranges between 12:00 AM and 11:59 PM tomorrow, or says "No free time in that range."
 
 ```
 "Find free time this week for 1-hour meeting"
 ```
-Result: Suggests 1-hour slots with no conflicts
+Result: Lists up to 5 free ranges. Filtering by duration is not guaranteed.
 
 ```
 "Show available conference rooms Friday afternoon"
 ```
-Result: Lists unbooked conference room resources for Friday PM
+Result: LLM-generated answer. It is not guaranteed.
 
 ---
+
+## Custom Appointment Mapping
+
+When your business object is not a `SchedulerAppointment`, the AI layer maps between your type and `SchedulerAppointment` through the scheduler's `AppointmentMapping`. The mapping is applied only when it is non-null and the source object is not already a `SchedulerAppointment`.
+
+Configure the mapping with `SchedulerAppointmentMapping` from the `Syncfusion.Maui.Scheduler` package, the same way as for `SfScheduler`. For example, map a `Meeting` class with `Subject="EventName"`, `StartTime="From"` and `EndTime="To"`.
+
+When the AI creates, edits, or deletes mapped items, `AssistAppointmentResponseCompleted` returns your business objects in `e.Appointments`:
+
+```csharp
+smartScheduler.AssistAppointmentResponseCompleted += (s, e) =>
+{
+    foreach (var meeting in e.Appointments.OfType<Meeting>())
+    {
+        Console.WriteLine($"{e.Action}: {meeting.EventName} ({meeting.From:g} - {meeting.To:g})");
+    }
+};
+```
+
+Do not use the obsolete `e.Appointment` property here: it only returns a `SchedulerAppointment` and does not carry mapped objects. See [events-and-methods.md](events-and-methods.md) for all event arguments.
 
 ## Supported Patterns and Keywords
 
@@ -368,63 +394,60 @@ Result: Lists unbooked conference room resources for Friday PM
 - "for 1 hour", "for 30 minutes", "for 2 hours"
 - "1-hour", "30-minute", "all day"
 
-**Recurrence:**
-- "daily", "weekly", "monthly", "yearly"
-- "every day", "every Monday", "every other week"
-- "biweekly", "quarterly"
+**Recurrence:** Not supported. The assistant does not create or edit recurring appointments.
 
-### Resource/Location Keywords
+### Resource Keywords
 
-- "in [room name]", "at [location]"
+- "in [resource name]", "for [resource name]"
 - "using [resource]", "with [resource]"
 - "conference room", "meeting room"
-- "Zoom", "Teams", "video call"
+- Any configured `SchedulerResource` name (matched case-insensitively)
 
 ---
 
 ## Context-Aware Scheduling
 
-The SfSmartScheduler uses current scheduler state to inform natural language interpretation.
+The SfSmartScheduler interprets dates relative to the current date. It does not use the current view or `DisplayDate` to interpret dates.
 
-### Current View Context
+### Date Context
 
-**Day View:**
+**Time only:**
 ```
 "Schedule meeting at 2pm"
 ```
-Interprets as today at 2:00 PM (current day view date)
+Interprets as today at 2:00 PM
 
-**Week View:**
+**Weekday only:**
 ```
 "Add appointment on Wednesday"
 ```
-Uses Wednesday of the currently viewed week
+Uses the coming Wednesday, relative to today
 
-**Month View:**
+**Day of month only:**
 ```
 "Create event on the 15th"
 ```
-Uses 15th of currently viewed month
+Uses the 15th, relative to the current date
 
 ### Resource Context
 
-If user has filtered by specific resource:
+When resources are configured and the request names no resource:
 ```
 "Schedule meeting tomorrow at 10am"
 ```
-Automatically assigns the filtered resource to the appointment
+The assistant asks you to choose a resource. It does not assign one automatically.
 
 ### Time Zone Context
 
 Respects user's current time zone settings for all time interpretations.
 
-### Working Hours Context
+### Free Time Context
 
 When querying free time:
 ```
 "Find free time tomorrow"
 ```
-Returns slots within configured working hours (e.g., 9 AM - 5 PM)
+Lists up to 5 free ranges between 12:00 AM and 11:59 PM. Working hours are not used. If there are none, the assistant says "No free time in that range."
 
 ---
 
@@ -509,6 +532,8 @@ The SmartScheduler can interpret natural-language view-switching commands and ch
 
 **Pattern:** "Switch to / Show / Open / Change to [view]"
 
+Supported view names: Day, Week, WorkWeek, Month, TimelineDay, TimelineWeek, TimelineWorkWeek, TimelineMonth, and Agenda. If the view is not in `AllowedViews`, the assistant refuses and lists the available views.
+
 **Examples:**
 
 ```
@@ -529,7 +554,7 @@ Result: `View` becomes `SchedulerView.Agenda`.
 ```
 "Take me to the timeline"
 ```
-Result: `View` becomes `SchedulerView.TimelineWeek` (or another timeline view based on context).
+Result: `View` becomes `SchedulerView.TimelineWeek` (the LLM picks the timeline view; the exact view is not guaranteed).
 
 ```
 "Switch to day"
@@ -544,7 +569,7 @@ View-switching actions are performed by the SmartScheduler automatically — the
 this.SmartScheduler.ViewChanged += (sender, e) =>
 {
     // The AI has switched to a new view
-    var currentView = e.NewView;
+    var currentView = this.SmartScheduler.View;
 };
 ```
 
@@ -603,7 +628,7 @@ Which meeting? When?
 ```
 "Schedule standup tomorrow"
 ```
-Uses default duration (e.g., 30 minutes) and start time
+The end time defaults to 1 hour after the start. The assistant may ask for a start time.
 
 **With overrides:**
 ```
@@ -616,13 +641,13 @@ Before deploying, test the natural language patterns your users are likely to us
 - "Book a room for meeting"
 - "Set up team call"
 - "Plan review session"
-- Adjust AI prompts if certain phrases aren't understood
+- Add phrases that work well to `SuggestedPrompts`
 
 ### Provide Feedback to Users
 
 Configure `SuggestedPrompts` to show users example phrases:
 ```csharp
-smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
 {
     "Schedule team meeting tomorrow at 2pm",
     "Find free time this week",
@@ -637,20 +662,15 @@ If AI doesn't understand:
 - Prompt user to rephrase
 - Suggest specific patterns
 - Show example commands
-- Log unclear patterns for AI prompt improvement
+- Log unclear patterns to improve your `SuggestedPrompts`
 
-### Customize AI Prompts
+### Pre-fill the Input Text
 
-Adjust the AI service's system prompt to match your domain:
+Use `Prompt` to pre-fill the assist view input box. It is not a system prompt. The system prompt is fixed in the control.
 
 ```csharp
-// Example: Customize for healthcare
-smartScheduler.AssistViewSettings.Prompt = @"
-You are a medical appointment scheduler. 
-Understand appointment types: consultation, follow-up, procedure, check-up.
-Respect doctor availability and clinic hours.
-Prioritize urgent appointments.
-";
+// Pre-fills the input box (default is "")
+smartScheduler.AssistViewSettings.Prompt = "Book a meeting tomorrow at 10 AM";
 ```
 
 ### Performance Considerations
@@ -669,7 +689,7 @@ Prioritize urgent appointments.
 ```
 "Schedule board meeting next Wednesday at 10am in executive room"
 "Book conference room B for client presentation Friday 2-4pm"
-"Create weekly all-hands every Monday at 9am"
+"Create all-hands next Monday at 9am"
 "Find free time for 1-hour code review this week"
 ```
 
@@ -678,14 +698,14 @@ Prioritize urgent appointments.
 ```
 "Schedule patient consultation tomorrow at 9:30am in room 3"
 "Book Dr. Smith for follow-up next Monday at 2pm"
-"Add physical therapy session every Tuesday and Thursday at 10am"
+"Add physical therapy session next Tuesday at 10am"
 "Cancel checkup on Friday"
 ```
 
 ### Education
 
 ```
-"Schedule math class every Monday at 10am in room 205"
+"Schedule math class next Monday at 10am in Room 205"
 "Create parent-teacher conference next week"
 "Book computer lab for Friday afternoon"
 "Add study group session tomorrow at 3pm"
@@ -697,7 +717,7 @@ Prioritize urgent appointments.
 "Schedule haircut appointment for Sarah on Saturday at 11am"
 "Book car service next Tuesday at 9am"
 "Add massage session for client tomorrow at 2pm"
-"Create recurring maintenance every first Monday at 10am"
+"Create maintenance next Monday at 10am"
 ```
 
 ---
@@ -712,7 +732,7 @@ Prioritize urgent appointments.
 - Simplify language: "Schedule meeting tomorrow at 2pm" instead of complex sentences
 - Verify AI service is properly configured and responding
 - Check AI service logs for interpretation errors
-- Customize AI prompt to better understand your domain terminology
+- Use clear, common terms. The system prompt is fixed and cannot be changed
 - Test with example phrases from Syncfusion documentation
 
 ### Wrong Date/Time Interpretation
@@ -723,7 +743,7 @@ Prioritize urgent appointments.
 - Be explicit: Use "2:00 PM" instead of "afternoon"
 - Specify date fully: "March 25, 2026" instead of "the 25th"
 - Check time zone settings in scheduler configuration
-- Verify current view context matches expectation
+- Remember that dates are relative to the current date, not the displayed view
 
 ### Duplicate Appointments Created
 
@@ -740,10 +760,10 @@ Prioritize urgent appointments.
 **Issue:** Location/resource not attached to appointment
 
 **Solutions:**
-- Ensure resource names match exactly (case-sensitive in some configs)
+- Ensure resource names match a configured `SchedulerResource` name (check spelling; matching is case-insensitive)
 - Use "in" or "at" keywords: "in conference room A"
 - Verify resources are configured in scheduler
-- Check resource filtering in current view
+- If the assistant asks you to choose a resource, reply with a configured resource name
 
 ---
 

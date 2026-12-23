@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `NVIDIA/SkillEvaluator` — 26 default patterns, 12 followed patterns, 55 file(s) materialized.
+Mirror of `NVIDIA/SkillEvaluator` — 26 default patterns, 12 followed patterns, 57 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `NVIDIA/SkillEvaluator` — 26 default patterns, 12 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 55 |
+| Files         | 57 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -86,45 +86,47 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
 | 15 | ✓ | [`docs/README.md`](docs/README.md) |
 | 16 | ✓ | [`examples/grader-qualification-pilot/README.md`](examples/grader-qualification-pilot/README.md) |
-| 17 | ✓ | [`skills/skillevaluator/BENCHMARK.md`](skills/skillevaluator/BENCHMARK.md) |
-| 18 | ✓ | [`skills/skillevaluator/evals/config.yml`](skills/skillevaluator/evals/config.yml) |
-| 19 | ✓ | [`skills/skillevaluator/evals/evals.json`](skills/skillevaluator/evals/evals.json) |
-| 20 | ✓ | [`skills/skillevaluator/references/commands-tier1.md`](skills/skillevaluator/references/commands-tier1.md) |
-| 21 | ✓ | [`skills/skillevaluator/references/commands-tier2-tier3.md`](skills/skillevaluator/references/commands-tier2-tier3.md) |
-| 22 | ✓ | [`skills/skillevaluator/references/commands-validate.md`](skills/skillevaluator/references/commands-validate.md) |
-| 23 | ✓ | [`skills/skillevaluator/references/custom-graders.md`](skills/skillevaluator/references/custom-graders.md) |
-| 24 | ✓ | [`skills/skillevaluator/references/providers.md`](skills/skillevaluator/references/providers.md) |
-| 25 | ✓ | [`skills/skillevaluator/references/reports-and-ci.md`](skills/skillevaluator/references/reports-and-ci.md) |
-| 26 | ✓ | [`skills/skillevaluator/references/tier3-dataset-generation.md`](skills/skillevaluator/references/tier3-dataset-generation.md) |
-| 27 | ✓ | [`skills/skillevaluator/references/tier3-datasets.md`](skills/skillevaluator/references/tier3-datasets.md) |
-| 28 | ✓ | [`skills/skillevaluator/references/tier3-running.md`](skills/skillevaluator/references/tier3-running.md) |
-| 29 | ✓ | [`skills/skillevaluator/references/troubleshooting.md`](skills/skillevaluator/references/troubleshooting.md) |
-| 30 | ✓ | [`skills/skillevaluator/skill-card.md`](skills/skillevaluator/skill-card.md) |
-| 31 | ✓ | [`skills/skillevaluator/SKILL.md`](skills/skillevaluator/SKILL.md) |
-| 32 | ✓ | [`skills/skillevaluator/skill.oms.sig`](skills/skillevaluator/skill.oms.sig) |
-| 33 | ✓ | [`src/skillevaluator/reporting/assets/README.md`](src/skillevaluator/reporting/assets/README.md) |
-| 34 | ✓ | [`src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md`](src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md) |
-| 35 | ✓ | [`src/skillevaluator/tier3/reference_skills/calculator/SKILL.md`](src/skillevaluator/tier3/reference_skills/calculator/SKILL.md) |
-| 36 | ✓ | [`src/skillevaluator/tier3/reference_skills/create-custom-grader/SKILL.md`](src/skillevaluator/tier3/reference_skills/create-custom-grader/SKILL.md) |
-| 37 | ✓ | [`src/skillevaluator/tier3/reference_skills/task-list/SKILL.md`](src/skillevaluator/tier3/reference_skills/task-list/SKILL.md) |
-| 38 | ✓ | [`src/skillevaluator/tier3/reference_skills/text-analyzer/SKILL.md`](src/skillevaluator/tier3/reference_skills/text-analyzer/SKILL.md) |
-| 39 | ✓ | [`tests/fixtures/skills/lookup-code/SKILL.md`](tests/fixtures/skills/lookup-code/SKILL.md) |
-| 40 | ✓ | [`tests/fixtures/skills/simple/SKILL.md`](tests/fixtures/skills/simple/SKILL.md) |
-| 41 | ✓ | [`tests/fixtures/skillspector-2.13.3-passwd-mount/README.md`](tests/fixtures/skillspector-2.13.3-passwd-mount/README.md) |
-| 42 | ✓ | [`tests/fixtures/skillspector-2.13.3-reference-caveat/README.md`](tests/fixtures/skillspector-2.13.3-reference-caveat/README.md) |
-| 43 | ✓ | [`tests/fixtures/skillspector-2.13.3-reference-caveat/SKILL.md`](tests/fixtures/skillspector-2.13.3-reference-caveat/SKILL.md) |
-| 44 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 45 | → | [`ci/bundles/README.md`](ci/bundles/README.md) |
-| 46 | → | [`ci/examples/README.md`](ci/examples/README.md) |
-| 47 | → | [`ci/templates/README.md`](ci/templates/README.md) |
-| 48 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 49 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 50 | → | [`examples/starter/README.md`](examples/starter/README.md) |
-| 51 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 52 | → | [`README.md`](README.md) |
-| 53 | → | [`SECURITY.md`](SECURITY.md) |
-| 54 | → | [`SUPPORT.md`](SUPPORT.md) |
-| 55 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 17 | ✓ | [`examples/receivables-aging/README.md`](examples/receivables-aging/README.md) |
+| 18 | ✓ | [`examples/receivables-aging/SKILL.md`](examples/receivables-aging/SKILL.md) |
+| 19 | ✓ | [`skills/skillevaluator/BENCHMARK.md`](skills/skillevaluator/BENCHMARK.md) |
+| 20 | ✓ | [`skills/skillevaluator/evals/config.yml`](skills/skillevaluator/evals/config.yml) |
+| 21 | ✓ | [`skills/skillevaluator/evals/evals.json`](skills/skillevaluator/evals/evals.json) |
+| 22 | ✓ | [`skills/skillevaluator/references/commands-tier1.md`](skills/skillevaluator/references/commands-tier1.md) |
+| 23 | ✓ | [`skills/skillevaluator/references/commands-tier2-tier3.md`](skills/skillevaluator/references/commands-tier2-tier3.md) |
+| 24 | ✓ | [`skills/skillevaluator/references/commands-validate.md`](skills/skillevaluator/references/commands-validate.md) |
+| 25 | ✓ | [`skills/skillevaluator/references/custom-graders.md`](skills/skillevaluator/references/custom-graders.md) |
+| 26 | ✓ | [`skills/skillevaluator/references/providers.md`](skills/skillevaluator/references/providers.md) |
+| 27 | ✓ | [`skills/skillevaluator/references/reports-and-ci.md`](skills/skillevaluator/references/reports-and-ci.md) |
+| 28 | ✓ | [`skills/skillevaluator/references/tier3-dataset-generation.md`](skills/skillevaluator/references/tier3-dataset-generation.md) |
+| 29 | ✓ | [`skills/skillevaluator/references/tier3-datasets.md`](skills/skillevaluator/references/tier3-datasets.md) |
+| 30 | ✓ | [`skills/skillevaluator/references/tier3-running.md`](skills/skillevaluator/references/tier3-running.md) |
+| 31 | ✓ | [`skills/skillevaluator/references/troubleshooting.md`](skills/skillevaluator/references/troubleshooting.md) |
+| 32 | ✓ | [`skills/skillevaluator/skill-card.md`](skills/skillevaluator/skill-card.md) |
+| 33 | ✓ | [`skills/skillevaluator/SKILL.md`](skills/skillevaluator/SKILL.md) |
+| 34 | ✓ | [`skills/skillevaluator/skill.oms.sig`](skills/skillevaluator/skill.oms.sig) |
+| 35 | ✓ | [`src/skillevaluator/reporting/assets/README.md`](src/skillevaluator/reporting/assets/README.md) |
+| 36 | ✓ | [`src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md`](src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md) |
+| 37 | ✓ | [`src/skillevaluator/tier3/reference_skills/calculator/SKILL.md`](src/skillevaluator/tier3/reference_skills/calculator/SKILL.md) |
+| 38 | ✓ | [`src/skillevaluator/tier3/reference_skills/create-custom-grader/SKILL.md`](src/skillevaluator/tier3/reference_skills/create-custom-grader/SKILL.md) |
+| 39 | ✓ | [`src/skillevaluator/tier3/reference_skills/task-list/SKILL.md`](src/skillevaluator/tier3/reference_skills/task-list/SKILL.md) |
+| 40 | ✓ | [`src/skillevaluator/tier3/reference_skills/text-analyzer/SKILL.md`](src/skillevaluator/tier3/reference_skills/text-analyzer/SKILL.md) |
+| 41 | ✓ | [`tests/fixtures/skills/lookup-code/SKILL.md`](tests/fixtures/skills/lookup-code/SKILL.md) |
+| 42 | ✓ | [`tests/fixtures/skills/simple/SKILL.md`](tests/fixtures/skills/simple/SKILL.md) |
+| 43 | ✓ | [`tests/fixtures/skillspector-2.13.3-passwd-mount/README.md`](tests/fixtures/skillspector-2.13.3-passwd-mount/README.md) |
+| 44 | ✓ | [`tests/fixtures/skillspector-2.13.3-reference-caveat/README.md`](tests/fixtures/skillspector-2.13.3-reference-caveat/README.md) |
+| 45 | ✓ | [`tests/fixtures/skillspector-2.13.3-reference-caveat/SKILL.md`](tests/fixtures/skillspector-2.13.3-reference-caveat/SKILL.md) |
+| 46 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 47 | → | [`ci/bundles/README.md`](ci/bundles/README.md) |
+| 48 | → | [`ci/examples/README.md`](ci/examples/README.md) |
+| 49 | → | [`ci/templates/README.md`](ci/templates/README.md) |
+| 50 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 51 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 52 | → | [`examples/starter/README.md`](examples/starter/README.md) |
+| 53 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
+| 54 | → | [`README.md`](README.md) |
+| 55 | → | [`SECURITY.md`](SECURITY.md) |
+| 56 | → | [`SUPPORT.md`](SUPPORT.md) |
+| 57 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
 
 ---
 

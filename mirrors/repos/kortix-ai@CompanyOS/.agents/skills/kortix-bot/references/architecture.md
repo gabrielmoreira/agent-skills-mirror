@@ -473,8 +473,8 @@ The app answers only while the task's sandbox runs. When it has stopped, the bro
 - **Other people's queued prompts:** they wait for the log, where they carry their sender's name.
 
 **Navigation entry points (flag `kortix_v2_ux`):**
-- the icon rail's Bots button, on desktop (the rail is part of `kortix_v2_ux`; `sidebar_rail` is withdrawn into it);
-- the sidebar's Bots row, on a phone (first row, or top of the Spaces list with `chat` on);
+- the icon rail's Bots button, when `sidebar_rail` is on;
+- the sidebar's Bots row, when `sidebar_rail` is off (first row, or top of the Spaces list with `chat` on);
 - ⌘K "Bots" (`proj-bots` in `apps/web/src/lib/menu-registry.ts`).
 
 Bot chat sessions are kept out of the general Sessions list (`parent=root`, `session-list.ts`).

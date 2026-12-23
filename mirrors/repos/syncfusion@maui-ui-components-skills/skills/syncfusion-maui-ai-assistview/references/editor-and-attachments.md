@@ -60,7 +60,12 @@ sfAIAssistView.RequestEditor.FontSize = 14;
 
 ### RequestEditorView
 
-Use `RequestEditorView` to access and customize the full editor view wrapper (visual elements and overall appearance).
+`RequestEditorView` is the public editor class used by the prompt input. It derives from `EditorView`, which derives from the MAUI `Editor`.
+
+- Its constructor is `new RequestEditorView()`.
+- It inherits all `Editor` members (`Text`, `Placeholder`, `FontSize`, and so on).
+- `EditorView` adds keyboard handlers `OnKeyDown`, `OnKeyUp`, and `OnPreviewKeyDown`.
+- `SfAIAssistView` has no public `RequestEditorView` property. To style the live editor, use `RequestEditor` (an `Editor`) as shown above.
 
 ### AllowEditorExpansion
 

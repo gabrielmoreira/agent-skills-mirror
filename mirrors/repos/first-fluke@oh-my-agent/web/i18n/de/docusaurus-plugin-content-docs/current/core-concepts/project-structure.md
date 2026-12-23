@@ -231,10 +231,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -360,9 +357,9 @@ Der Eintrag `statusLine` bleibt ein direkter `bun`-Pfad (Anzeige im Hot Path, ni
 
 Das `hooks/`-Verzeichnis eines Vendors enthält **nur die Dateien, die aus diesem Verzeichnis zur Laufzeit ausgeführt oder gelesen werden**. Die Handlerkette selbst (Schlüsselworterkennung, persistenter Modus, Skill-Injektion usw.) läuft innerhalb des `oma`-Binaries über `oma hook run`; die `.ts`-Handler werden beim Build in die CLI gebündelt und **nicht** in Vendor-Verzeichnissen materialisiert.
 
-**`oma-hook.sh`** ist ein generiertes Wrapper-Skript, das `oma link`, `oma install` oder `oma update` schreibt. Jedes Vendor-Hook-Ereignis läuft über diese Datei. Die Auflösungsreihenfolge zur Laufzeit lautet: `$OMA_BIN` (explizite Überschreibung) → `command -v oma` (PATH) → bekannte Installationsverzeichnisse wie `$HOME/.bun/bin` und `$HOME/.local/share/mise/shims` (über die GUI gestartete Agenten erben einen verkürzten PATH) → `exit 0` (fail-open; der Agent wird niemals blockiert). Das Skript enthält nichts Rechnerspezifisches, ist daher für alle Entwickler byte-identisch und kann sicher versioniert werden. Es reicht `"$@"` unverändert weiter, damit `--vendor`, `--event` und `--matcher` unverändert bei `oma hook run` ankommen. Die Präambel zur Selbstentdoppelung unterdrückt doppelte Auslösungen, wenn sowohl eine Projekt- als auch eine globale Installation dasselbe Ereignis registriert.
+**`oma-hook.sh`** ist ein generiertes Wrapper-Skript, das `oma link`, `oma install` oder `oma update` schreibt. Jedes Vendor-Hook-Ereignis läuft über diese Datei. Die Auflösungsreihenfolge zur Laufzeit lautet: `$OMA_BIN` (explizite Überschreibung) → `command -v oma` (PATH) → bekannte Installationsverzeichnisse wie `$HOME/.bun/bin` und `$HOME/.local/share/mise/shims` (über die GUI gestartete Agenten erben einen verkürzten PATH) → `exit 0` (fail-open; der Agent wird niemals blockiert). Das Skript enthält nichts Rechnerspezifisches, ist daher für alle Entwickler byte-identisch und kann sicher versioniert werden. Es reicht `"$@"` unverändert weiter, damit `--vendor`, `--event` und `--matcher` unverändert bei `oma hook run` ankommen.
 
-**`hud.ts`** rendert den `[OMA]`-Indikator in der Statusleiste mit Modellnamen, Kontextverbrauch (farbcodiert: grün/gelb/rot) und dem Status des aktiven Workflows. Er wird direkt unter `statusLine` registriert, nicht über `oma hook run`, damit die Renderlatenz im Hot Path niedrig bleibt. Er wird nur für Vendors materialisiert, deren Variante ein `statusLine`- oder nur für den HUD bestimmtes Ereignis registriert, etwa Claude, Antigravity und Qwen. Das Skript erkennt das Dialektformat des Vendors aus seinem eigenen Installationspfad; die Kopie pro Vendor ist deshalb für die Ausführung erforderlich.
+**`hud.ts`** rendert den `[OMA]`-Indikator in der Statusleiste mit Modellnamen, Kontextverbrauch (farbcodiert: grün/gelb/rot) und dem Status des aktiven Workflows. Er wird direkt unter `statusLine` registriert, nicht über `oma hook run`, damit die Renderlatenz im Hot Path niedrig bleibt.
 
 **`filter-test-output.sh`** ist ein Shell-Filter, der störende Ausgaben von Test-Runnern kürzt. Der prozessinterne Testfilter schreibt erkannte Bash-Testbefehle so um, dass sie über `<hookDir>/oma/filter-test-output.sh` geleitet werden. Deshalb wird diese Datei für jeden Vendor materialisiert, dessen Variante `test-filter.ts` registriert (alle außer Cursor).
 
@@ -372,7 +369,7 @@ Die Handlerquellen sind unter `.agents/hooks/core/` die SSOT und laufen prozessi
 
 **`keyword-detector.ts`** ist ein reiner Handler (`run(input, ctx): HandlerResult | null`) für die Schlüsselworterkennung. Die Logik:
 1. Bereinigt die Eingabe (entfernt Codeblöcke, zitierte Zeichenketten und eingefügte System-Echo-Blöcke)
-2. Durchsucht die bereinigte Eingabe nach Trigger-`keywords` (wörtlich) und `patterns` (reguläre Ausdrücke)
+2. Durchsucht die bereinigte Eingabe nach Trigger-`keywords`
 3. Prüft in einem Fenster von 60 Zeichen um jeden Treffer auf Informationsmuster
 4. Wendet eine Verstärkungssperre an (unterdrückt die Auslösung, wenn derselbe Workflow innerhalb von 60 Sekunden mindestens zweimal ausgelöst wurde)
 5. Gibt ein `context`-Ergebnis zurück, das `[OMA WORKFLOW: ...]` oder `[OMA PERSISTENT MODE: ...]` injiziert
@@ -381,60 +378,18 @@ Die Handlerquellen sind unter `.agents/hooks/core/` die SSOT und laufen prozessi
 
 **`scm-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse` (Bash-/Shell-Tools), der `git add` für Dateien blockiert, die wahrscheinlich Geheimnisse enthalten. Er erzwingt `forbidden_patterns` abzüglich `allowed_exceptions` aus `.agents/skills/oma-scm/config/commit-config.yaml` und verwendet eingebettete Standardwerte, wenn die Konfiguration fehlt. In der Kette für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen läuft er vor `test-filter`; ebenso in der OpenCode-Bridge (`tool.execute.before` wirft zum Blockieren) und der Pi-Bridge (`tool_call` liefert `{ block: true, reason }`). Ein Befehl mit dem Präfix `OMA_SCM_ALLOW_SECRETS=1` umgeht den Guard nach ausdrücklicher Benutzerfreigabe. Breites Staging (`git add -A` / `git add .`) wird absichtlich nicht blockiert, weil diese Regel von der Zustimmung des Benutzers abhängt, die der Hook nicht erkennen kann.
 
-**`code-intelligence-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse`, der die Regel „Code Search“ mechanisch durchsetzt. Solange `providers.code_intelligence` zu `serena` (oder `gortex`) aufgelöst wird und `providers.code_intelligence_guard` nicht `off` ist, blockiert er die nativen Suchwerkzeuge (`Grep`, `Glob` in Claude Code) sowie Shell-Befehle, deren führendes Binary eine rekursive Codesuche ist (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); der Blockierungsgrund nennt das stattdessen zu verwendende Provider-Tool (bei Serena ist das `serena_repl`). Nicht rekursives `grep` (Pipe-Filter, einzelne Dateien), `find` ohne Namensprädikat und Lesezugriffe bleiben immer unberührt. Er wird für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen unmittelbar nach `scm-guard` registriert; der Installer bildet die Vereinigung der Matcher der Kette, sodass der `PreToolUse`-Eintrag von Claude zu `Bash|Grep|Glob` wird. Ein Shell-Befehl, der `OMA_CI_ALLOW_NATIVE=1` enthält, umgeht den Guard weiterhin, aber nur als Operator-Notausgang für Suchen in Ressourcen außerhalb des Projekts oder in ignorierten Pfaden, die der Guard nicht erkannt hat. Der Blockierungsgrund nennt dieses Präfix nicht, und es ist kein Ausweichweg für Projektquellcode.
+**`code-intelligence-guard.ts`** ist ein reiner Handler (`run()`) für `PreToolUse`, der die Regel „Code Search“ mechanisch durchsetzt. Solange `providers.code_intelligence` zu `serena` (oder `gortex`) aufgelöst wird und `providers.code_intelligence_guard` nicht `off` ist, blockiert er die nativen Suchwerkzeuge (`Grep`, `Glob` in Claude Code) sowie Shell-Befehle, deren führendes Binary eine rekursive Codesuche ist (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); der Blockierungsgrund nennt das stattdessen zu verwendende Provider-Tool (bei Serena ist das `serena_repl`). Nicht rekursives `grep` (Pipe-Filter, einzelne Dateien), `find` ohne Namensprädikat und Lesezugriffe bleiben immer unberührt. Er wird für Claude, Codex, Cursor, Grok, Kimi, Kiro und Qwen unmittelbar nach `scm-guard` registriert; der Installer bildet die Vereinigung der Matcher der Kette, sodass der `PreToolUse`-Eintrag von Claude zu `Bash|Grep|Glob` wird.
 
 **`triggers.json`** ist die Zuordnung von Schlüsselwörtern zu Workflows. Sie wird beim Build statisch in das `oma`-Binary eingebettet (Quelle: `.agents/hooks/core/triggers.json`). Sie definiert:
-- `workflows`: Map von Workflownamen auf `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` sind wörtliche Phrasen; `patterns` sind rohe Regex-Zeichenketten (mit den Flags `iu` kompiliert). `explicit` (nur persistente Workflows) listet die Schlüsselwörter auf, die als expliziter Aufruf gelten — nur diese aktivieren den persistenten Modus; jeder andere Treffer wird als Vorschlag eingefügt
+- `workflows`: Map von Workflownamen auf `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` listet die Namen auf, die den Workflow starten
 - `informationalPatterns`: Phrasen, die Fragen kennzeichnen und aus der automatischen Erkennung herausgefiltert werden
-- `excludedWorkflows`: Workflows, die einen expliziten Aufruf über `/command` verlangen
 
-Für die Sprachabschnitte in `keywords`, `patterns` und `informationalPatterns` gilt:
+Für die Sprachabschnitte in `keywords` und `informationalPatterns` gilt:
 - `*`: Universal/Englisch
 - `en`: funktional gleichwertig mit `*`
 - `ko`/`ja`/`zh`/usw.: sprachspezifische Formulierungen
 
 Jeder Abschnitt wird immer geladen; die Einstellung `language` in `.agents/oma-config.yaml` steuert nur die Antwortsprache. Wortgrenzen hängen vom Schlüsselwort selbst ab: ASCII-Schlüsselwörter passen nur auf ganze Wörter, Schlüsselwörter mit Nicht-ASCII-Text passen als Teilzeichenketten.
-
-#### Materialisierung pro Vendor: vorher → nachher
-
-Ältere Installationen kopierten den **gesamten** Satz unter `.agents/hooks/core/` (etwa 20 Dateien) in jedes Vendor-Hook-Verzeichnis, obwohl die prozessinterne Weiterleitung die meisten davon zu ungenutzten Dateien machte:
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-Der Installer leitet jetzt aus der Varianten-JSON eines Vendors (`requiredVariantScripts` in `cli/platform/hooks-composer.ts`) eine Whitelist ab und materialisiert nur, was dieser Vendor ausführt oder liest. `oma-hook.sh` bleibt im Stamm des Hook-Verzeichnisses; die übrigen Skripte landen in dessen Unterverzeichnis `oma/`:
-
-<!-- oma-docs:ignore-start -->
-
-| Vendor | Materialisierte Dateien | Grund |
-|---|---|---|
-| claude, qwen | `oma-hook.sh`, `oma/hud.ts`, `oma/filter-test-output.sh` | statusLine + test-filter |
-| codex, grok, kiro | `oma-hook.sh`, `oma/filter-test-output.sh` | test-filter, kein statusLine |
-| cursor | `oma-hook.sh` | kein statusLine, kein test-filter |
-| commandcode | `oma-hook.sh` | nur Stop — Command Code hat kein Prompt-Ereignis, und PreToolUse kann die Eingabe nicht umschreiben ([Hooks-Referenz](https://commandcode.ai/docs/hooks/reference)) |
-| antigravity | keine im Projekt — `hud.ts` und die Core-Hooks werden nach `~/.gemini/antigravity-cli/hooks/` kopiert | agy liest Einstellungen nur aus HOME; Workspace-Hooks aus `.agents/hooks.json` führen die Handler direkt aus `.agents/hooks/core/` aus. Ein Projektpfad `.gemini/antigravity-cli/` wird nie geladen (`homeOnly`-Variantenflag) |
-| pi | vollständiger `.agents/hooks/core/`-Satz unter `.pi/extensions/oma/` | Die Pi-Bridge startet Handler als Subprozesse statt über Settings-Hooks |
-
-<!-- oma-docs:ignore-end -->
-
-Das Zielverzeichnis wird vor dem Kopieren geleert. Wenn Sie `oma install`, `oma update` oder `oma link` auf einer älteren Installation erneut ausführen, werden dadurch automatisch die alten Dateien aus der vollständigen Kopie entfernt.
 
 #### Eine Handlerkette isoliert debuggen
 

@@ -23,6 +23,7 @@ Which one applies, when nothing is set:
 | ChatGPT on the web (`open-artifacts chatgpt`) | `workspace` | The connector tells its artifacts apart by their path. |
 | The Gemini app (`mcp --harness gemini`) | `home` | It starts its MCP server in the temporary folder, so there is no project; new artifacts go to `~/OpenArtifacts/artifacts/<slug>`. |
 | Pi, OMP, Hermes Agent, the `open-artifacts` command line, any app without a profile | `home` | Nothing stops the write. |
+| Grok Bot | `home` | Its commands start in your home folder, so new artifacts go to a folder with that one's name: `~/OpenArtifacts/<your home folder's name>/<slug>`. |
 | OpenCode | `home` | Its profile sets no default, and OpenCode 2's default policy lets its agent write outside the project without asking. If your own `permissions` ask for `external_directory`, add `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }` after them ([OpenCode](../plugins/opencode/README.md#where-artifacts-go)). |
 | An app that starts the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` | `workspace`, always | A confined daemon keeps every folder in the workspace; no setting or call changes that. |
 
@@ -146,10 +147,17 @@ The marketplaces Templates (on the home page) and `types search` list types from
 | `marketplaces` | the official one, `open-artifacts` | The marketplaces added, by name: `{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}` (a `source` is `github`, `url` with its `url`, or `directory` with an absolute `path`). Written by `open-artifacts marketplace add` and `remove` (and Templates' **Add marketplace** and **Remove**); written once, it holds all of them, the official one too, which `marketplace remove` can remove (Templates has no **Remove** for it). What each was read as is kept in `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`, not here. |
 | `allowedMarketplaces` | unset | When set, a list of the only sources that may be added or read, as `marketplace list` writes them (`owner/repo/path#ref`, an address, a folder); a GitHub one without `#ref` allows any branch or tag of it. For a computer someone manages: one added before that is not on the list stays listed, with an error, and is not read. `[]` allows none. |
 
+The [anonymous statistics](statistics.md):
+
+| Key | Default | Means |
+| --- | --- | --- |
+| `statistics` | unset | `false`: nothing is counted or sent, and the installs of official templates are not read. `true`, or unset: on, once you were told of them. The same switch as **Settings → Statistics** and `open-artifacts statistics on` / `off`. `DO_NOT_TRACK=1` and `OPEN_ARTIFACTS_STATISTICS=off` in the environment turn them off whatever it says. What was counted and sent is in `statistics/` in the home folder, not here. |
+
 The home folder also holds `agent-plugins/`, which is not a setting: the plugin folders `open-artifacts agents install`
 assembles for the agent apps (laid out as a marketplace, the apps' own commands install from it; for Hermes and Devin,
 the folder the app is given, which `agents install` makes and `agents update` replaces; for ZCode, the folder
-`agents prepare` makes; for Doubao Work, the ZIP it writes, `agent-plugins/doubao/open-artifacts-doubao.zip`, and,
+`agents prepare` makes; for Grok Bot, the ZIP it writes, `agent-plugins/grok-bot/open-artifacts-grok-bot.zip`; for
+Doubao Work, the ZIP it writes, `agent-plugins/doubao/open-artifacts-doubao.zip`, and,
 for at most 10 minutes between two runs of `agents install doubao`, `agent-plugins/.doubao-sign-in.json`, readable by
 you alone, which finishes signing in to Doubao; for Kimi Work, the folder `agent-plugins/kimi` registered in its
 Personal plugins, which `agents update` assembles again at the new version), and `agent-plugins/installs.json`, which records only what that command installed or prepared,
@@ -214,7 +222,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 
 - **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `agentAccess`, `sharing.enabled`,
   `sharing.defaultSite`, `sharing.autoShare`, the older `share.endpoint` and `share.enabled` (written as the
-  `sharing` keys that replaced them), `orca.wakeIdleAgents` and `orca.wakeLine`. `--project` and `--local` take the
+  `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN` or `pt-BR`) and `statistics` (the [anonymous statistics](statistics.md): `on` or `off`). `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
   [waking agents in Orca's terminals](#your-file); only your own file has them.
 - **Which project:** the one the current folder is in; `--workspace <dir>` names another. `--harness <name>` makes
@@ -244,13 +252,14 @@ open-artifacts config set agentAccess protected
 | `agentAccess` | What you delegate on request |
 | --- | --- |
 | `protected` (default) | Agents check sharing status and open the Share panel for you. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). |
-| `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites and stop sharing. A link may give its holder access. |
+| `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites, stop sharing and [send docs](#send-targets) to the services you set up. A link may give its holder access. |
 | `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing executable code and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
 
 Only you can change these grants or manage HTTPS sign-ins. Project settings cannot grant access. This choice leaves
 your agent app's sandbox, site permissions and the prompts for model and connector access in place. At every level,
 `full` included, only you can set up, change or test [model sources](#models-permissions-and-connectors) and
-[media sources](#media-sound-pictures-and-video), and approve or deny a page's requests to use them.
+[media sources](#media-sound-pictures-and-video) and [send targets](#send-targets), and approve or deny a page's requests to
+use a model or make media.
 Open Artifacts relies on apps identifying their sessions. Use operating system permissions to restrict access to files and processes.
 
 `config unset agentAccess` restores `protected`. This stops new delegated actions. Existing links, per-site grants,
@@ -288,16 +297,20 @@ the page is narrow, as in a side panel). The Artifacts tab, or the browser's Bac
 pixels the page has no tabs: the settings button in its bar opens Settings under a bar whose **‹** comes back ([In a
 side panel](library.md#in-a-side-panel)).
 
-In the browser, Settings follows the [library's language](library.md). If your browser is set to Portuguese,
+In the browser, Settings follows the [library's language](library.md): the browser's, or the one you choose in
+**Language**. If your browser is set to Portuguese,
 open **Configurações** and choose a section such as **Compartilhamento** (Sharing) or **Acesso e limites** (Access & limits).
 
 | Section | What you do there |
 | --- | --- |
 | **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). In Open Artifacts Desktop a site's **…** menu also has **Open site**: a site with live sharing opens in a Desktop tab, another opens its page in your browser ([Sites in Desktop](sharing.md#sites-in-desktop)). |
 | **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). Under **Media**, who makes speech, transcripts, pictures, music, sound effects and video for artifacts ([Media](#media-sound-pictures-and-video)). |
+| **Send targets** | The places a doc can be sent to, such as a WeChat Official Account, Feishu, Google Docs or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
 | **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
 | **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
 | **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
+| **Statistics** | The [anonymous statistics](statistics.md) of this computer (not **Usage**, which is what pages asked of models): the switch, and why they are off when the environment turns them off; what is sent and what never is; what will be sent next and what was sent, word for word; **Clear** empties that record. |
+| **Language** | The language of the home page, the toolbar and the editors: **Same as the browser**, English, 简体中文 or Português (Brasil) ([which editors have which](library.md)). The page loads again in it. Your content stays as written. |
 | **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
 On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`
@@ -323,7 +336,11 @@ sign-in code with **Open the Sign-in Page**, and once you approve there you pres
 Its **Steps** (in the row's **⋯** menu when **Install** or **Update** is the row's button, or once the plugin is up to
 date: the row then has no button, as for the other apps) have **Download the ZIP**, which saves the plugin ZIP to your Downloads folder as
 `open-artifacts-doubao-<version>.zip` and shows it, and **Copy the Prompt**, a message in this app's language to paste
-into a 「本地电脑」 task so Doubao's agent installs it itself. For manual installation, upload the ZIP directly. On first use the launcher downloads the runtime if no compatible version is installed. Kimi Work's **Install** and **Update** register the plugin
+into a 「本地电脑」 task so Doubao's agent installs it itself. For manual installation, upload the ZIP directly. On first use the launcher downloads the runtime if no compatible version is installed. Grok Bot has one
+button, **Install or Update**: it writes the ZIP and opens Grok Bot with a message for your primary Bot. Confirm it, press Send
+and approve copying one file, and the Bot saves the skill. The page cannot see what comes of it, so the row's status is
+always **Status unknown**. The ⋯ menu has **How to Uninstall** (you delete the skill in Grok Bot) and **Steps**, with the same message
+to copy and the ZIP to attach instead when the Bot cannot copy it: it copies from your home folder only. Kimi Work's **Install** and **Update** register the plugin
 in Kimi Work's Personal plugins with the command line inside the app; the row's note then says what to click in Kimi
 Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
 **Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin
@@ -360,6 +377,7 @@ the site and your role.
   [site's MCP server](connecting-agents.md#remote-mcp) lists the types an agent can use.
 - **Models**, **Access & limits** and **Usage** apply when the site lets viewers use their own model keys in this browser.
 - [**Default folder**](library.md#folders-on-a-site) sets where new artifacts go.
+- **Language** shows the site's pages and editors in the language you choose, remembered by this browser.
 - [**Member sessions**](hosting.md#member-sessions) lets a site admin sign a member out on all devices.
 - **Trash** lets you restore an artifact. Its owner can also delete it forever.
 
@@ -376,7 +394,7 @@ in an artifact's folder, so an export or a copy carries none of it.
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds | Changed in |
 | --- | --- | --- |
 | `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, the model and effort you chose for each agent app's command line (`harness`), and your media sources (`media`, [below](#media-sound-pictures-and-video)). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
-| `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; and each artifact's connector permissions. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** panel; **Settings → Access & limits** |
+| `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; each artifact's connector permissions; and the devices (camera, microphone, …) you allowed or declined for a page. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** and **Permissions** panels; **Settings → Access & limits** |
 | `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. A media call's line has its `kind` and `units` instead of tokens. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
 | `connectors.json` (`$OPEN_ARTIFACTS_CONNECTORS` names another path) | Your connectors: the MCP servers pages and Data dashboards may call. | By hand ([Data](types/data.md)) |
 | `connector-usage.json` | Each artifact's calls per connector and tool: counts, failures, the last call. Never arguments or results. | Nothing: a record |
@@ -695,6 +713,41 @@ limits and the usage are as on this computer, kept per browser and account (**Se
 limit is 10 for music, 4 for video and 30 for the others unless you set one. The site's
 operator can turn your keys off or limit the addresses ([hosting](hosting.md#pages-and-editors-that-make-media)).
 
+### Send targets
+
+A **send target** is a place a doc goes to from its page: the drafts of a WeChat Official Account, Feishu or Lark, Google
+Docs, or a program of your own. [Sending a doc](send.md) has the steps for each service. You set them up in **Settings →
+Send targets**, or in a terminal:
+
+```bash
+open-artifacts send targets                              # what is set up; --json for a program
+open-artifacts send targets add mp --provider wechat --set appId=wx… --secret-env WECHAT_APP_SECRET
+open-artifacts send targets add fs --provider feishu --set region=lark --set appId=cli_… --secret-stdin
+open-artifacts send targets add blog --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
+open-artifacts send targets set mp --label "Our account" # changes one; what you leave out stays
+open-artifacts send targets test mp
+open-artifacts send targets signin fs                    # opens the service's page in your browser
+open-artifacts send targets remove mp
+```
+
+A secret is never an argument, where other programs could see it. `--secret-stdin` reads it from standard input and keeps
+it. `--secret-env NAME` keeps only the name: the value is read from the environment of the daemon each time. A changed
+address or app ID drops the kept secret, so that it never goes to a new place by itself: give it again.
+
+`--set` takes `appId` and `apiBase` for `wechat`, `region`, `appId` and `folder` for `feishu`, `clientId` for `google`, and any
+name for a program of your own ([Writing a program to send docs with](integrating/send-program.md)). A program can get a
+secret too, and `--format` chooses the file it is given.
+
+| File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds |
+| --- | --- |
+| `send.json` | The targets and their keys. Mode `0600`. No page, agent or list ever gets a key: they show its last four characters |
+| `send-tokens.json` | The sign-ins at Feishu and Google. Mode `0600`. **Sign out** and removing the target delete them |
+| `send/<artifact id>.json` | What was sent where: the title, what you filled in, and the document's id at the service, so that the next send can update it. Kept while the artifact is in the trash |
+
+The daemon does the sending, on this computer. An artifact on a site is sent from the computer it was published from. Over
+[HTTPS](#open-your-library-over-https) you can send and change targets, but sign in at the computer itself: the service
+sends the browser back to that computer's own address.
+
 ## Open your library over HTTPS
 
 To work on your own artifacts from another device on a private network, enable the built-in HTTPS listener. The same
@@ -816,6 +869,8 @@ doctor only reads: it changes neither your settings nor another app's.
 - Never edit `models.json`, `grants.json` or `connectors.json`, and never allow a page's model or connector use for
   the person. A page you write that uses a model or a connector must work when the answer is `not_granted`: tell the
   person where to allow it (the dialog, or the page's **AI models** panel).
+- Never set up, change, test or sign in to a send target, and never ask for its keys (`open-artifacts send targets`, but
+  `list`, refuses inside your session). Send a doc only when asked: [agent guide](agent-guide.md#sending-a-doc-to-another-service-send).
 - Never set up, change or test a media source, and never ask for or pass a key: `open-artifacts media` (but `list`)
   refuses inside your session. When a kind has no source, tell the person where to set one up (**Settings → Models**
   on the home page, or `open-artifacts media add`).

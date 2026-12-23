@@ -1,46 +1,63 @@
 ---
 title: Shmuelie Copilot Skills
-description: Reusable GitHub Copilot CLI skills grouped into 14 focused plugins for .NET, WinUI 3, MSIX, PowerShell, CI/CD, GitHub, and technical authoring.
+description: Reusable Agent Plugins 1.0 skills grouped into 14 focused plugins for GitHub Copilot CLI, Copilot app, VS Code, Claude, Codex, and Agent Skills harnesses.
 ---
 
 # Shmuelie Copilot Skills
 
-Reusable [GitHub Copilot CLI](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins)
-skills distilled from real software, infrastructure, automation, and authoring
-projects.
+Reusable portable agent skills distilled from real software, infrastructure,
+automation, and authoring projects. All 14 focused plugins ship as portable
+[Agent Plugins 1.0](https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference)
+packages and are indexed in both `.github/plugin/marketplace.json` and
+`.claude-plugin/marketplace.json` — ready for **GitHub Copilot CLI**, the
+**GitHub Copilot app**, **Visual Studio Code**, **Claude** (Claude Code CLI and
+Cowork / desktop), **OpenAI Codex**, and other Agent Skills-compatible
+harnesses without duplicating any `SKILL.md` files.
 
 The marketplace supports two installation styles:
 
-- **Aggregate plugin** — install every skill with one command.
-- **Focused plugins** — install only the subject areas you use.
+- **Focused plugins (recommended across all harnesses)** — add the marketplace
+  and install only the subject areas you use.
+- **Aggregate plugin (Copilot CLI)** — install every skill with one legacy
+  Copilot CLI command.
 
 ## Quick start
+
+**GitHub Copilot CLI:**
 
 ```text
 copilot plugin install shmuelie/shmuelie-skills
 ```
 
-Then, inside an interactive session:
+**Claude Code CLI:**
 
 ```text
-/skills list
+claude plugin marketplace add shmuelie/shmuelie-skills
+claude plugin install shmuelie-dotnet@shmuelie-skills
 ```
 
-See the [installation guide](installation.md) for focused plugins, updates, and
+**Other Agent Skills harnesses:**
+
+```text
+npx skills add shmuelie/shmuelie-skills
+```
+
+See the [installation guide](installation.md) for **GitHub Copilot app**,
+**Visual Studio Code**, **Claude Cowork**, **OpenAI Codex**, updates, and
 troubleshooting.
 
 ## Marketplace at a glance
 
 | Plugins | Skills | Aggregate installs |
 |---:|---:|---:|
-| 14 | 50 | 1 |
+| 14 | 51 | 1 |
 
 ## Focused plugins
 
 | Plugin | Skills | Best for |
 |---|---:|---|
 | [`shmuelie-authoring`](plugins/shmuelie-authoring.md) | 5 | RFC-style specifications, readability, project proposals, artwork, and DocFX sites |
-| [`shmuelie-ci`](plugins/shmuelie-ci.md) | 2 | Azure Pipelines PowerShell YAML and Windows self-hosted GitHub Actions runners |
+| [`shmuelie-ci`](plugins/shmuelie-ci.md) | 3 | Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners |
 | [`shmuelie-copilot`](plugins/shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
 | [`shmuelie-data`](plugins/shmuelie-data.md) | 1 | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
 | [`shmuelie-devenv`](plugins/shmuelie-devenv.md) | 3 | Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis |

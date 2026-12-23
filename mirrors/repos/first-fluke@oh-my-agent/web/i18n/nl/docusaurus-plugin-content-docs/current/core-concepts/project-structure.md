@@ -231,10 +231,7 @@ your-project/
 ├── .claude/                           ← IDE Integration Layer
 │   ├── settings.json                  ← Hooks registration and permissions
 │   ├── hooks/                         ← Only the variant's runtime-required files (see below)
-│   │   ├── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
-│   │   └── oma/                       ← OMA-owned scripts this vendor needs at runtime
-│   │       ├── hud.ts                 ← [OMA] statusline indicator (bun path, not routed via oma hook)
-│   │       └── filter-test-output.sh  ← Test-output filter; in-process test-filter pipes Bash test commands through it
+│   │   └── oma-hook.sh                ← Generated wrapper: resolves oma binary, exec oma hook "$@"
 │   ├── skills/                        ← Symlinks → .agents/skills/
 │   │   ├── oma-frontend -> ../../.agents/skills/oma-frontend
 │   │   ├── oma-backend -> ../../.agents/skills/oma-backend
@@ -361,9 +358,9 @@ De entry `statusLine` blijft op een direct `bun`-pad staan (hot-path voor render
 
 De directory `hooks/` van een vendor bevat **alleen de bestanden die daar tijdens runtime iets uitvoert of leest**. De handlerketen zelf (keyword detection, persistent mode, skill injection, …) draait in-process in het `oma`-binary via `oma hook run`; handlerbestanden met extensie `.ts` worden tijdens het bouwen in de CLI gebundeld en worden NIET naar vendor-directories gematerialiseerd.
 
-**`oma-hook.sh`**: gegenereerd wrapper-script dat door `oma link`/`oma install`/`oma update` wordt geschreven. Elk hookevent van een vendor gaat via dit bestand. De resolutievolgorde tijdens runtime is: `$OMA_BIN` (expliciete override) → `command -v oma` (PATH) → bekende installatiedirectories zoals `$HOME/.bun/bin` en `$HOME/.local/share/mise/shims` (agenten die via een GUI starten erven een minimale PATH) → `exit 0` (fail-open, blokkeert de agent nooit). Er worden geen machinespecifieke waarden in het script geschreven, dus het bestand is byte-identiek voor elke ontwikkelaar en veilig om te committen. Het geeft `"$@"` ongewijzigd door, zodat de argumenten `--vendor`, `--event` en `--matcher` onveranderd bij `oma hook run` aankomen. Het bevat een self-dedup-preamble die dubbele triggers onderdrukt wanneer zowel een projectinstallatie als een globale installatie hetzelfde event registreert.
+**`oma-hook.sh`**: gegenereerd wrapper-script dat door `oma link`/`oma install`/`oma update` wordt geschreven. Elk hookevent van een vendor gaat via dit bestand. De resolutievolgorde tijdens runtime is: `$OMA_BIN` (expliciete override) → `command -v oma` (PATH) → bekende installatiedirectories zoals `$HOME/.bun/bin` en `$HOME/.local/share/mise/shims` (agenten die via een GUI starten erven een minimale PATH) → `exit 0` (fail-open, blokkeert de agent nooit). Er worden geen machinespecifieke waarden in het script geschreven, dus het bestand is byte-identiek voor elke ontwikkelaar en veilig om te committen. Het geeft `"$@"` ongewijzigd door, zodat de argumenten `--vendor`, `--event` en `--matcher` onveranderd bij `oma hook run` aankomen.
 
-**`hud.ts`**: rendert de `[OMA]`-indicator in de statusbalk met modelnaam, contextgebruik (kleurgecodeerd: groen/geel/rood) en actieve workflowstatus. Wordt rechtstreeks onder `statusLine` geregistreerd (niet via `oma hook run`) om de renderlatentie op het hot path laag te houden. Wordt alleen gematerialiseerd voor vendors waarvan de variant een `statusLine`- of alleen-HUD-event registreert (bijvoorbeeld claude, antigravity en qwen). De code leidt het vendordialect af uit het eigen geïnstalleerde pad; de kopie per vendor is dus functioneel vereist.
+**`hud.ts`**: rendert de `[OMA]`-indicator in de statusbalk met modelnaam, contextgebruik (kleurgecodeerd: groen/geel/rood) en actieve workflowstatus. Wordt rechtstreeks onder `statusLine` geregistreerd (niet via `oma hook run`) om de renderlatentie op het hot path laag te houden.
 
 **`filter-test-output.sh`**: shellfilter dat ruis uit test-runneroutput verwijdert. De in-process test-filterhandler herschrijft gedetecteerde Bash-testcommando's zodat ze via `<hookDir>/oma/filter-test-output.sh` worden gepiped. Daarom wordt dit bestand gematerialiseerd voor elke vendor waarvan de variant `test-filter.ts` registreert (alle behalve cursor).
 
@@ -373,7 +370,7 @@ De handlerbronnen zijn de SSOT in `.agents/hooks/core/` en draaien in-process vi
 
 **`keyword-detector.ts`**: pure handler (`run(input, ctx): HandlerResult | null`) voor keyword detection. De logica:
 1. Saniteert de invoer (verwijdert codeblokken, geciteerde strings en geplakte system-echo-blokken)
-2. Vergelijkt de opgeschoonde invoer met trigger-`keywords` (letterlijke waarden) en `patterns` (regex)
+2. Vergelijkt de opgeschoonde invoer met trigger-`keywords`
 3. Controleert informatieve patronen in een venster van 60 tekens rond elke match
 4. Past de reinforcement guard toe (onderdrukt dezelfde workflow als die binnen 60s twee keer of vaker is getriggerd)
 5. Geeft een `context`-resultaat terug dat `[OMA WORKFLOW: ...]` of `[OMA PERSISTENT MODE: ...]` injecteert
@@ -382,60 +379,18 @@ De handlerbronnen zijn de SSOT in `.agents/hooks/core/` en draaien in-process vi
 
 **`scm-guard.ts`**: pure handler (`run()`) op `PreToolUse` (Bash/shell-tools) die `git add` van vermoedelijke secretbestanden weigert. Handhaaft `forbidden_patterns` minus `allowed_exceptions` uit `.agents/skills/oma-scm/config/commit-config.yaml` (ingebouwde defaults wanneer de config ontbreekt). Draait vóór `test-filter` in de keten voor claude, codex, cursor, grok, kimi, kiro en qwen, en in de opencode-bridge (`tool.execute.before` werpt een fout om te blokkeren) en pi-bridge (`tool_call` retourneert `{ block: true, reason }`); een commando met prefix `OMA_SCM_ALLOW_SECRETS=1` omzeilt de guard na expliciete gebruikersgoedkeuring. Breed stagen (`git add -A` / `git add .`) wordt opzettelijk niet geblokkeerd; die regel hangt af van toestemming van de gebruiker, die de hook niet kan waarnemen.
 
-**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `serena` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (voor Serena is dat `serena_repl`). Niet-recursieve `grep` (pipefilters, losse bestanden), `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob` wordt. Een shellcommando dat `OMA_CI_ALLOW_NATIVE=1` bevat, omzeilt de guard nog steeds, maar alleen als noodluik voor operators bij zoekopdrachten naar resources buiten het project of genegeerde paden die de guard niet heeft herkend. De weigeringsreden noemt dat prefix niet, en het is geen terugvaloptie voor de broncode van het project.
+**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `serena` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (voor Serena is dat `serena_repl`). Niet-recursieve `grep` (pipefilters, losse bestanden), `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob` wordt.
 
 **`triggers.json`**: de mapping van keywords naar workflows, statisch ingebouwd in het `oma`-binary tijdens het bouwen (bron: `.agents/hooks/core/triggers.json`). Definieert:
-- `workflows`: map van workflownaam naar `{ persistent: boolean, keywords: { language: [...] }, patterns?: { language: [...] }, explicit?: [...] }`. `keywords` zijn letterlijke frases; `patterns` zijn onbewerkte regexstrings (gecompileerd met `iu`-vlaggen). `explicit` (alleen persistente workflows) somt de keywords op die als expliciete aanroep tellen — alleen die activeren de persistente modus; elke andere match wordt als suggestie geïnjecteerd.
+- `workflows`: map van workflownaam naar `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` bevat de namen die de workflow starten.
 - `informationalPatterns`: frases die vragen aanduiden (worden uitgefilterd bij automatische detectie)
-- `excludedWorkflows`: workflows waarvoor expliciet `/command`-gebruik vereist is
 
-Taalonderdelen in `keywords`, `patterns` en `informationalPatterns` volgen deze conventie:
+Taalonderdelen in `keywords` en `informationalPatterns` volgen deze conventie:
 - `*`: universeel/Engels.
 - `en`: functioneel gelijk aan `*`.
 - `ko`/`ja`/`zh`/enzovoort: taalspecifieke formuleringen.
 
 Elke sectie wordt altijd geladen; de instelling `language` in `.agents/oma-config.yaml` bepaalt alleen de antwoordtaal. Woordgrenzen hangen af van het keyword zelf: ASCII-keywords matchen hele woorden, keywords met niet-ASCII-tekst matchen als substrings.
-
-#### Materialisatie per vendor: vóór → na
-
-Oudere installaties kopieerden de **volledige** set `.agents/hooks/core/` (ongeveer 20 bestanden) naar de hookdirectory van elke vendor, hoewel de in-process dispatch de meeste daarvan als dode bestanden achterliet:
-
-```text
-# BEFORE — every vendor hookDir (.claude/hooks, .codex/hooks, .cursor/hooks, …)
-hooks/
-├── oma-hook.sh            ← executed (event dispatch)
-├── hud.ts                 ← executed (statusLine)
-├── filter-test-output.sh  ← read (test-filter pipe target)
-├── keyword-detector.ts    ← dead copy (runs in-process via oma hook)
-├── persistent-mode.ts     ← dead copy
-├── skill-injector.ts      ← dead copy
-├── state-boundary.ts      ← dead copy
-├── test-filter.ts         ← dead copy
-├── code-intelligence-primer.ts ← dead copy
-├── triggers.json          ← dead copy (inlined into the oma binary)
-├── types.ts, constants.ts, fs-utils.ts, hook-output.ts,
-│   agentmemory-client.ts, agy-input.ts,
-│   inject-log.ts, state-emit.ts, state-marker.ts,
-│   vendor-renderer.ts     ← dead copies (handler-chain internals)
-└── …
-```
-
-Nu leidt de installer een whitelist af uit de variant-JSON van de vendor (`requiredVariantScripts` in `cli/platform/hooks-composer.ts`) en materialiseert hij alleen wat die vendor uitvoert of leest. `oma-hook.sh` blijft in de root van de hookdirectory; de andere scripts gaan naar de subdirectory `oma/`:
-
-<!-- oma-docs:ignore-start -->
-
-| Vendor | Gematerialiseerde bestanden | Waarom |
-|---|---|---|
-| claude, qwen | `oma-hook.sh`, `oma/hud.ts`, `oma/filter-test-output.sh` | statusLine + test-filter |
-| codex, grok, kiro | `oma-hook.sh`, `oma/filter-test-output.sh` | test-filter, zonder statusLine |
-| cursor | `oma-hook.sh` | geen statusLine, geen test-filter |
-| commandcode | `oma-hook.sh` | alleen Stop — Command Code heeft geen prompt-event en PreToolUse kan de invoer niet herschrijven ([hooks-referentie](https://commandcode.ai/docs/hooks/reference)) |
-| antigravity | geen (project) — `hud.ts` + core hooks gekopieerd naar `~/.gemini/antigravity-cli/hooks/` | agy leest instellingen alleen uit HOME en workspace-hooks uit `.agents/hooks.json`, die handlers rechtstreeks uit `.agents/hooks/core/` uitvoert; een project-`.gemini/antigravity-cli/` wordt nooit geladen (`homeOnly` variantvlag) |
-| pi | volledige set `.agents/hooks/core/` onder `.pi/extensions/oma/` | de pi-bridge start handlers als subprocessen in plaats van settings-hooks te gebruiken |
-
-<!-- oma-docs:ignore-end -->
-
-De bestemmingsdirectory wordt vóór het kopiëren leeggemaakt. Als je `oma install`/`oma update`/`oma link` opnieuw uitvoert op een oudere installatie, worden achtergebleven bestanden uit de oude volledige kopie automatisch verwijderd.
 
 #### Een handlerketen afzonderlijk debuggen
 

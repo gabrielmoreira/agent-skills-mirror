@@ -12,11 +12,11 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
 | [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (monitor, once the session has used the skill) |
-| [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser and ask Claude to read the thread with `ArtifactComments` |
+| [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser, then press **Send comments** on the card or ask Claude to read the thread with `ArtifactComments` |
 | [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks, a [read-only preview in Codex Desktop](codex/README.md#the-card-in-the-conversation) with MCP Apps | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
 | [`cursor/`](cursor/README.md) | Cursor (editor) | MCP tools, skill, hooks | at session start, after each tool call, and at the end of a turn as a follow-up message |
 | [`copilot/`](copilot/README.md) | GitHub Copilot CLI, VS Code agent mode (Copilot harness) | MCP tools, skill, hooks | at session start, with the next message (CLI), at the end of a turn |
-| [`copilot/`](copilot/README.md#github-copilot-desktop-app) | GitHub Copilot desktop app (local sessions with MCP Apps) | MCP tools and a read-only preview in chat with `ShowArtifact` | open the full page to comment and ask Copilot to read the thread with `ArtifactComments` |
+| [`copilot/`](copilot/README.md#github-copilot-desktop-app) | GitHub Copilot desktop app (local sessions with MCP Apps) | MCP tools and a read-only preview in chat with `ShowArtifact` | open the full page to comment, then press **Send comments** on the card or ask Copilot to read the thread with `ArtifactComments` |
 | [`antigravity/`](antigravity/README.md) | Google Antigravity (`agy` CLI, app) | MCP tools, skill, hooks, a new conversation started from an artifact's page with the model you pick (while the app is running) | at session start, before each model call, at the end of a turn (the turn goes on); an idle conversation is started with `agentapi send-message` |
 | [`grok/`](grok/README.md) | Grok Build (`grok` CLI and terminal UI) | MCP tools, skill, hooks | after each tool call, and at the end of a turn (the turn goes on); an idle session gets them on its next turn |
 | [`zcode/`](zcode/README.md) | ZCode | MCP tools, skill, hooks, extension | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (the extension starts a turn the moment they are sent) |
@@ -25,13 +25,14 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 | [`kimi/`](kimi/README.md) | Kimi Work (Moonshot AI's desktop app, macOS) | MCP tools, skill (at the plugin's root), hooks | at session start, with the person's next message, and at the end of a turn (the turn goes on, once per turn); an idle chat gets them on its next turn |
 | [`minimax/`](minimax/README.md) | MiniMax Code (MiniMax's desktop agent app) | MCP tools, skill, hooks, through a launcher that runs the computer's runtime (downloading it the first time) | at session start, with the person's next message, and at the end of a turn (the turn goes on); an idle session gets them on its next turn |
 | [`doubao/`](doubao/README.md) | Doubao Work (豆包工作), in its local-computer tasks | skill, the command line (a launcher that downloads the runtime the first time) | when the person tells the agent to check them (「看评论」), or in the result of its next call: no hooks, and Doubao Work cannot be woken |
+| [`grok-bot/`](grok-bot/README.md) | Grok Bot (xAI's app whose Bots work on a cloud computer), on the person's own computer | skill, the command line (npx, run there through Grok Bot's access to that computer) | when the person tells the Bot to check them ("check the comments"), or in the result of its next call: no hooks, and nothing can start a Bot's turn |
 | [`orca/`](orca/README.md) | Orca (the agents in its terminals, on the computer its desktop runs on; a paired Orca server uses the Open Artifacts installed there, see [Remote Orca servers](orca/README.md#remote-orca-servers-ssh-and-wsl)) | pages as tabs in Orca's browser, a sidebar panel, a status bar item; for agents with no plugin of their own, an MCP server you add in Orca's settings | through each agent's own plugin; when the agent is done (idle), the plugin also types one fixed line into its terminal so the turn starts (a worker on `harness-kit` that answers `held`) |
 | [`dsh/`](dsh/README.md) | DeepSeek Harness | native tools, the Open Artifacts sidebar page, comment cards, `/open-artifacts`, a new session started from an artifact's page with the model and reasoning effort you pick | right away: a new turn when the session idles, added to the running turn otherwise (a full adapter, L3) |
 | [`pi/`](pi/README.md) | Pi (`pi` CLI) | native tools, skill, system prompt section, `/open-artifacts` | right away: the owner's words as a user message (a new turn when Pi is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`omp/`](omp/README.md) | OMP (`omp` CLI) | native tools, skill, system prompt, `/open-artifacts` | right away: the owner's words as a user message (a new turn when OMP is idle, steered into the running turn otherwise), anyone else's as a custom message the model reads (a full adapter, L3) |
 | [`opencode/`](opencode/README.md) | OpenCode 2 (the `opencode` command line, OpenCode Desktop's included) | native tools, skill, system prompt section, `/open-artifacts`, a new session started from an artifact's page with the model you pick, pages in the [session's side browser](opencode/README.md#opencode-desktop) on Desktop 2.6.4+ | right away: the owner's words as a user message (a new turn when the session is idle, steered into the running turn otherwise), anyone else's and system messages as a synthetic message labelled "Open Artifacts" that the model reads, which wakes an idle session too (a full adapter, L3) |
 | [`hermes/`](hermes/README.md) | Hermes Agent (CLI and gateway) | native tools, skill | in the gateway, right away: the owner's words as a new turn of the session that owns the artifact; anyone else's wait for its next turn, where the model reads them as data (a full adapter over `open-artifacts harness --stdio`, L3) |
-| [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a card | in the next tool result, or when the person presses "Send comments to ChatGPT" on the card |
+| [`chatgpt/`](chatgpt/README.md) | ChatGPT on the web | MCP tools over HTTPS, a preview card | in the next tool result, or when the person presses **Send comments** on the card |
 | [`gemini/`](gemini/README.md) | The Gemini app (macOS), as a local MCP server | MCP tools, through a launcher that runs the computer's runtime (`mcp.sh`, the command its connector runs) | when the person tells Gemini to check them ("check the comments") in any of its chats, or in the result of its next call: no hooks, and nothing can start a Gemini turn |
 | [`../skills/open-artifacts/`](../skills/open-artifacts/SKILL.md) | any other agent that reads skills (`npx skills add openartifactsai/open-artifacts-skills -g`) | the command line | in the result of any call, or by `wait` |
 
@@ -41,7 +42,7 @@ Numbered pins show a hollow dot while the agent request waits and a filled one o
 Closing the card on a design canvas after sending leaves that request on its original thread.
 
 Whatever the app, comments also come back in the `messages` of any Open Artifacts tool result, and an agent can
-wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for an Ask-pane request (`Request: ask_…`), `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}` (or the turn's final response, in apps with a `Stop` hook) sends the agent's reply back to the Ask pane. Such a request may also name images the person added in the pane, one path a line under the artifact's `_agent/attachments/`, for the agent to open with its own tools.
+wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for a request the person typed in the Ask pane (`Request: ask_…`) or in an editor's own Ask field (`Request: <id>`), `ArtifactComments {action: "reply", url, thread_id: "<the request's ID>", text}` (or the turn's final response, in apps with a `Stop` hook) puts the agent's reply under it in the Ask pane. An Ask-pane request may also name images the person added in the pane, one path a line under the artifact's `_agent/attachments/`, for the agent to open with its own tools.
 
 While the owner session works on the artifact, the page says which one: in Antigravity, Codex and Claude Code (their
 profiles' `sessionInfo`), the Shell's bar, the Ask pane and the comment thread being worked on show the session's title
@@ -82,10 +83,11 @@ https://<site>/t/<id>` installs one from its page on a site, through that site's
 `marketplace add` adds a list of types someone keeps, whose entries `types search` finds and `types install
 <slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)).
 
-On the home page, a marketplace template's start form and details show **Ask your agent**. The copied prompt names
-the template by its address `open-artifacts://type/<slug>@<marketplace>`. The agent creates with that exact `type_url`.
+On the home page, a template's start form shows the prompt it makes of what the person filled in (**Copy prompt**), and
+its details have **Ask your agent**, a prompt with the template and the language only. Either names a marketplace's
+template by its address `open-artifacts://type/<slug>@<marketplace>`. The agent creates with that exact `type_url`.
 For a missing template it gets `type_missing` with `current.install_url`, the home page link where the person installs
-it. The prompt also specifies the **Output language** for the artifact and reply. With **Auto**, the agent follows the
+it. The prompt also says the language of the artifact and reply. With **Auto**, the agent follows the
 person's known preferences or conversation and asks if unsure. See [Using a template](../docs/templates.md#use-it).
 
 An agent on a site's MCP lists and makes artifacts of the types published there, never publishes or changes one.
@@ -139,7 +141,7 @@ person picks that app in the consent dialog. The daemon reaches each app by the 
 | Codex, Cursor | its command line (`generate`, run read-only) | listed only when `codex` / `cursor-agent` is found; the dialog says the command line can still read files while it writes |
 | any MCP client that declares `sampling` | MCP sampling (`sampling/createMessage`) | the answer arrives in one piece; through `open-artifacts mcp` or HTTP MCP |
 | Antigravity, ZCode, Devin, Grok Build, WorkBuddy, Kimi Work, MiniMax Code, ChatGPT | MCP sampling only, if their MCP client declares it | no adapter that declares `caps.sample` and no `generate` in their profiles |
-| Doubao Work | none | its agent runs the command line: no MCP client, no adapter and no `generate` in its profile |
+| Doubao Work, Grok Bot | none | their agents run the command line: no MCP client, no adapter and no `generate` in their profiles |
 
 How far each row was checked: the adapters' rows (Pi, OMP, DeepSeek Harness, Hermes Agent, OpenCode) are what their
 code and tests show, against the kit's fake daemon with the app's model call faked; of the apps, only OpenCode was run
@@ -175,6 +177,13 @@ person's: `open-artifacts media` (but `list`) refuses inside an agent's session
 order](../docs/agent-guide.md#sound-pictures-and-video-media)). A site's remote MCP has no `media` (it answers `unsupported`): an
 agent makes media for a published artifact on the computer it was published from
 ([Hosting](../docs/hosting.md#pages-and-editors-that-make-media)).
+
+Every agent also gets the `send` action on a doc of this computer (`Artifact {action: "call", url, name: "send"}`): it puts
+the doc into WeChat drafts, Feishu, Google Docs or a program of the person's ([Sending a doc](../docs/send.md), [for
+agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). Without `to` it lists the places. With `to` it sends,
+which `sharing` and `full` access allow; under `protected` it answers `not_granted` with the call that opens the Export tab. The
+places, their keys and their sign-ins are the person's at every level: `open-artifacts send targets` (but `list`) refuses inside
+an agent's session. No plugin adds or changes anything for it, and a site's remote MCP answers `unsupported`.
 
 Pages open in the app itself when its adapter can show them. DeepSeek Harness can do this, as can OpenCode
 Desktop 2.6.4+ with plugin approval and the side browser enabled for a local session. Other agents open `view_url`
@@ -217,12 +226,17 @@ someone who already has Open Artifacts Desktop or the command line. The plugin i
   release updates the repository, and the plugin updates through the app's own plugin update.
 - **From a ZIP**, choose only your app's `open-artifacts-<app>.zip` on [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases).
   When upgrading from the combined ZIP, follow the app's guide to register the new folder or keep the existing
-  registered path. Doubao Work and MiniMax Code need a network connection on first use if no compatible runtime is installed.
+  registered path. Doubao Work and MiniMax Code need a network connection on first use if no compatible runtime is installed, and Grok Bot
+  always does (npx).
 
-Doubao Work, Kimi Work, MiniMax Code and the Gemini app have no separate plugin repositories. `open-artifacts agents install doubao`
+Doubao Work, Grok Bot, Kimi Work, MiniMax Code and the Gemini app have no separate plugin repositories. `open-artifacts agents install doubao`
 uploads Doubao Work's as a personal plugin with Doubao's developer command line (`dbx`), or a prompt pasted into a
 Doubao task has Doubao's agent run that command; by hand, you upload `open-artifacts-doubao.zip`, which each GitHub
 release has and `open-artifacts agents prepare doubao` writes ([its guide](doubao/README.md#install)).
+Grok Bot takes no upload: a Bot saves the skill in `open-artifacts-grok-bot.zip` as a private skill. You send it a message
+that names the ZIP `open-artifacts agents prepare grok-bot` wrote, and it copies the file from your computer (Desktop's
+**Install or Update** opens Grok Bot with that message), or you attach the ZIP, which each release has too
+([its guide](grok-bot/README.md#install)).
 `open-artifacts agents install kimi` registers the folder it assembles in Kimi Work's Personal plugins with the
 command line inside the app, and you install it there with one click; Kimi Work reads that folder's version each time
 it lists its plugins, so after `agents update kimi` it offers **Update**. By hand, you register the `kimi/` folder of
@@ -254,8 +268,8 @@ open-artifacts agents install claude-code   # install: also codex, copilot, grok
 open-artifacts agents update --all          # update every app whose plugin is older than this one
 open-artifacts agents install gemini         # review the requested file access and follow the approval prompt
 open-artifacts agents install orca --approve <fingerprint>   # Orca asks once what the plugin may do
-open-artifacts agents guide zcode           # the steps to do it by hand (for ZCode, the only way)
-open-artifacts agents prepare zcode         # the plugin folder those steps use (Hermes, Devin, ZCode, WorkBuddy, Doubao Work and Kimi Work)
+open-artifacts agents guide zcode           # the steps to do it by hand (for ZCode and Grok Bot, the only way)
+open-artifacts agents prepare zcode         # the plugin folder those steps use (Hermes, Devin, ZCode, WorkBuddy, Doubao Work, Kimi Work and Grok Bot)
 ```
 
 The plugin installed is the one this Open Artifacts carries (the same version as the command line or Desktop; nothing
@@ -280,11 +294,12 @@ and you run `update`.
 | Orca (macOS) | The app's own command line, `Orca.app/Contents/Resources/bin/orca plugin install openartifactsai/open-artifacts-orca@v<this version>`. Only the running Orca does it: when `orca status --json` says it is not running, `orca open --json` opens it first, in the background; one that cannot be opened is `app_not_running`. The first install stops with `needs_approval`, which names what the plugin may do and a fingerprint: run it again with `--approve <fingerprint>` (Desktop asks you). An update that asks for nothing new keeps the approval | Nothing |
 | ZCode | Only the steps by hand: `agents guide zcode`, and `agents prepare zcode` assembles the folder they add as a marketplace in `<home>/agent-plugins/zcode/`. ZCode has no command line for plugins, and where it keeps them is not known | Install it in ZCode's plugin store |
 | Doubao Work (macOS) | Uploaded as a personal plugin with Doubao's developer command line, `dbx` (`@doubao-dev/cli`): a `dbx` on PATH, else `npx -y @doubao-dev/cli@1` with Node.js 22.13.0+ (`OPEN_ARTIFACTS_DBX_BIN` names another). Signed out, it stops with `doubao_sign_in`, a link to `https://open.doubao.com/…` and a code: approve there, then run it again within 10 minutes. It finds your personal plugin named Open Artifacts (`dbx list`), pulls it and checks that it is this plugin, uploads the one carried here over it (`dbx upload`, in a temporary folder) and checks `dbx status`. `install` and `update` are the same, and there is no `uninstall`. `agents guide doubao` also gives a prompt to paste into a Doubao task, whose agent runs the install; and the steps by hand, with the ZIP `agents prepare doubao` writes, `<home>/agent-plugins/doubao/open-artifacts-doubao.zip` | A new 「本地电脑」 task: Doubao Work loads the plugin when a task starts. Then ask for Open Artifacts by name (「用 Open Artifacts 做……」) or pick it under 「技能」: a plain request goes to Doubao's own skills. To remove it: 「插件 · 技能」, 「插件」, 「管理」 |
+| Grok Bot | Only the steps by hand: `agents prepare grok-bot` writes `<home>/agent-plugins/grok-bot/open-artifacts-grok-bot.zip`, and `agents guide grok-bot` gives the message to send a Bot, which names that ZIP (or the one to send with it attached). Desktop's **Install or Update** does both and opens Grok Bot with the message; you press Send there | The Bot says the version it saved |
 
 ChatGPT on the web and GitHub Copilot in VS Code are not covered: use their guides.
 
-For Devin and ZCode the installed plugin cannot be read from their files. Devin's is shown as `agents` installed it (its
-record in `installs.json`, with a note that says so); otherwise, and for ZCode always, the list shows no plugin version
+For Devin, ZCode and Grok Bot the installed plugin cannot be read from their files (Grok Bot keeps private skills with the person's account). Devin's is shown as `agents` installed it (its
+record in `installs.json`, with a note that says so); otherwise, and for ZCode and Grok Bot always, the list shows no plugin version
 and no installed state, only whether the app is found, with a note to check in the app. Doubao Work's is read from the
 skill it copies from the plugin when the next task starts, `…/DoubaoWork/<profile>/.doubaowork/agent_mode/workspace/.user_skills/open-artifacts/SKILL.md`
 (under `~/Library/Application Support/`), whose `generated-by` gives the version (Doubao Work's own list shows a
@@ -348,7 +363,7 @@ States in the list:
 one. Nothing is offered for an app that is not found, whose command line is not found, or whose folder holds a plugin
 that is not Open Artifacts. Hermes, Devin, Pi, OMP, OpenCode, DeepSeek Harness, Orca, WorkBuddy, Kimi Work and Gemini also offer `guide` (Desktop: **Steps**)
 after these, even when nothing else can be done (their command line not found), and their guide starts with the
-command that does it for you when there is one (for OpenCode 1, the guide is only the note that OpenCode 2 is needed). ZCode offers only `guide`. Doubao Work offers `install` (absent),
+command that does it for you when there is one (for OpenCode 1, the guide is only the note that OpenCode 2 is needed). ZCode and Grok Bot offer only `guide` (and `prepare`); Desktop puts **Install or Update** on Grok Bot's row, which runs `prepare` and opens Grok Bot with the guide's message. Doubao Work offers `install` (absent),
 `update` (outdated) or `install` first (broken) when `dbx` is found, then `guide`; it has no `uninstall`, `repair` or
 `remove-legacy`, and after an upload that no task has loaded yet it offers `install` again after `guide`, to upload once
 more. Kimi Work offers `install` (absent, or broken) or `update` (outdated) when the command line inside its `.app` is
@@ -356,8 +371,8 @@ found, then `guide`; it has no `uninstall`, `repair` or `remove-legacy` (the plu
 the version registered is not installed yet it offers `install` again after `guide`, to register once more. `prepare`
 (Desktop: **Prepare the Folder**) is offered for Hermes, Devin, ZCode, WorkBuddy and Kimi Work when the app is
 found, the plugin is not installed, and what was prepared (the folder) is missing, older than the plugin carried here,
-or broken; for Doubao Work whenever the app is found and its ZIP is missing, older or broken, whatever the plugin's
-state (Desktop: **Download the ZIP** in its **Steps**).
+or broken; for Doubao Work and Grok Bot whenever the app is found and the ZIP is missing, older or broken, whatever the
+plugin's state (Desktop: **Download the ZIP** in its **Steps**, and Grok Bot's **Install or Update**).
 
 Things to know:
 
@@ -370,7 +385,7 @@ Things to know:
 - `--restart-daemon`: the Open Artifacts daemon runs from a folder the action replaces or removes; without it the
   command stops with `daemon_in_use`. With it the daemon is stopped, the change made and the daemon started again;
   connected apps reconnect. `update --all` takes `--restart-daemon` but not `--replace` or `--approve`: it never
-  replaces a plugin that came from elsewhere, and it skips ZCode (and Doubao Work while `dbx` is not found).
+  replaces a plugin that came from elsewhere, and it skips ZCode and Grok Bot (and Doubao Work while `dbx` is not found).
 - When Orca requests plugin permissions or the Gemini connector needs file and network access, the command stops with
   `needs_approval`. Review the requested access. To grant it, run the command again with `--approve <fingerprint>`
   using the fingerprint it printed.
@@ -419,7 +434,8 @@ why its guide clones. Devin's commands are as its help describes them, and were 
 GitHub Releases provides one `open-artifacts-<app>.zip` per plugin, including the ChatGPT web
 connector. Each ZIP includes its own marketplace catalog where applicable. Each guide has the
 ZIP steps. Doubao Work's plugin has no repository: `agents install doubao` uploads it, and `open-artifacts-doubao.zip`,
-a release asset of its own, is the file to upload in Doubao Work by hand. Kimi Work's has none either:
+a release asset of its own, is the file to upload in Doubao Work by hand. Grok Bot's has none either: `open-artifacts-grok-bot.zip` is the file to
+attach to a message to a Bot (`agents prepare grok-bot` writes it for a message that names its path instead). Nor has Kimi Work's:
 `agents install kimi` registers it, and by hand you register the ZIP's `kimi/` folder. Nor has MiniMax Code's:
 `agents install minimax` copies it, and by hand you copy the ZIP's `minimax/` folder to
 `~/.minimax/plugins/open-artifacts`. The [quick start](../README.md#1-as-a-plugin-in-your-agent-app-recommended) covers installation from npm for
@@ -550,6 +566,14 @@ most 300 characters; no hooks, no `com.doubao/cli.json`, no MCP server that is n
 same plugin in `vendor/agent-plugins/doubao/`, whole, for `agents prepare doubao`. It goes to no repository: each
 release's Publish to npm run attaches the ZIP to the GitHub release, after npm has the version its launcher downloads.
 
+`grok-bot/` (Grok Bot) is a `LIGHT_SKILL` plugin with no launcher: `SKILL.md` is rendered for the `grok-bot` harness, whose
+profile's [`cli`](../docs/spec/profile.md#cli) is the npx command line the Bot runs on the person's computer, and
+`reference/` is the skill's. `build-plugins.mjs` writes `dist/plugins/grok-bot/` and `dist/plugins/open-artifacts-grok-bot.zip`,
+and fails when the ZIP is not one to give a Bot (`packages/daemon/src/grok-bot-package.ts`: the limits of Grok Bot's plugin
+ZIPs, 64 MB, 5000 entries and no links; `plugin.json` and the skill naming the same version; a `description` of at most 1024
+characters). The skill carries the same plugin in `vendor/agent-plugins/grok-bot/`, for `agents prepare grok-bot`, and each
+release has the ZIP, attached after npm has the version its command line names.
+
 `minimax/` (MiniMax Code) is a `LIGHT_SKILL` plugin too, since MiniMax Code loads no plugin of more than 1024 files or
 64 MiB, nor one whose paths use more than ASCII letters, digits, `.`, `_` and `-`. Its skill is
 `skills/open-artifacts/SKILL.md` and `reference/` as they are, with `scripts/open-artifacts.mjs` the launcher bundled
@@ -563,7 +587,7 @@ hook events, `type: "command"` and a timeout of 1 to 10 seconds; each skill's `n
 `build-skill.mjs` checks the copy the skill carries in `vendor/agent-plugins/minimax/`, which `agents install minimax`
 copies whole, the same way. It is in no marketplace file and goes to no repository: it is in `open-artifacts-minimax.zip`.
 
-Every agent plugin but the npm ones, Doubao Work's, Kimi Work's and MiniMax Code's also goes to a repository of its own, whose root is the plugin folder
+Every agent plugin but the npm ones, Doubao Work's, Grok Bot's, Kimi Work's and MiniMax Code's also goes to a repository of its own, whose root is the plugin folder
 (`openartifactsai/open-artifacts-claude-code`, `-codex`, `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy` for
 Antigravity, `-grok` and `-workbuddy`): each release's Publish to npm run commits `dist/plugins/<name>` there and tags it, with
 `node scripts/publish-plugin-repo.mjs --all` (the table of repositories is in that script;
@@ -658,6 +682,7 @@ A call that names no folder leaves the choice to the daemon. With nothing set, i
 | Doubao Work | `<task folder>/artifacts/<slug>`, the task folder being `~/DoubaoWork/chats/<date>/<slug>` | not measured |
 | ChatGPT on the web | `<workspace>/artifacts/<slug>` | keep the workspace: the connector knows its artifacts by that path |
 | The Gemini app (`mcp --harness gemini`) | `~/OpenArtifacts/artifacts/<slug>`: Gemini starts the server in the temporary folder, which is no project | nothing to set |
+| Grok Bot | `~/OpenArtifacts/<home folder's name>/<slug>`: its commands start in the home folder; `~/OpenArtifacts/<project>/<slug>` when the Bot runs them in a project | nothing to set |
 | OpenCode | `~/OpenArtifacts/<project>/<slug>` | nothing to set: OpenCode 2 lets its agent write outside the project without asking; if your own `permissions` ask for `external_directory`, add `{ "action": "external_directory", "resource": "~/OpenArtifacts/*", "effect": "allow" }` |
 | Pi, OMP, Hermes Agent, the skill's command line, an app without a profile | `~/OpenArtifacts/<project>/<slug>` | nothing to set |
 
@@ -682,11 +707,15 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   and the [GitHub Copilot desktop app](copilot/README.md#github-copilot-desktop-app) share a read-only preview card.
   [OpenCode Desktop](opencode/README.md#optional-preview-cards-in-opencode-desktop) adds it alongside the native
   tools when you enable `experimental.mcp_apps` and the plugin's `options.preview`.
-  The agent calls `ShowArtifact {url}`. Only the card calls `ArtifactPreview` to refresh the image, turn slides
-  or load chart data. Use **Open in browser** for editing, comments and the full dashboard.
+  The agent calls `ShowArtifact {url}`. Only the card calls `ArtifactPreview`, for a picture of each page (slides,
+  artboards, whiteboard pages, tabs, scenes, or a screen at a time) and for chart data; it takes a new one when the
+  artifact changed. **Send comments** asks the agent to read the comments when there are any, and shows the message to
+  copy where the app takes none. Use **Open in browser** for editing, comments and the full dashboard; in the ChatGPT app, which
+  opens no page of this computer from a card, the daemon opens it.
   Clients that do not declare MCP Apps, including CLI sessions without a UI, get neither tool.
 - [VS Code local chat](copilot/README.md#vs-code-local-chat), [Grok Build's classic IDE](cursor/README.md#grok-build-3354)
-  and [Antigravity](antigravity/README.md) can embed the live editor. In Grok Build 3.35.4's Agents Window,
+  and [Antigravity](antigravity/README.md) can embed the live editor; an app that keeps the page out but passes the
+  card's tool calls on shows the same pictures instead. In Grok Build 3.35.4's Agents Window,
   open `view_url` in a browser.
 - **Hooks:** `… open-artifacts.mjs hook <event> --harness <name>` registers the session (and its processes, so the MCP
   bridge's calls are tied to it) and prints the messages that wait, in the app's own hook format: Claude Code and

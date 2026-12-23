@@ -1221,10 +1221,13 @@ fork 还可能包含 `backtrack_depth_from_tail` 与 `dropped_turn_id`，而
   "mode": "agent",
   "title": "User-set thread title",
   "system_prompt": "You are a useful assistant.",
+  "role": "reviewer",
   "model_provider": "custom",
   "model_provider_id": "lm-studio"
 }
 ```
+
+`role` 设置线程的[会话角色](./SESSION_ROLES.md)：关于此对话职责的指引，以一条 user 角色消息写入记录，线程有回合后即固定。id 从工作区或 `$CODEWHALE_HOME` 解析；`role_text` 直接提供文本，两者同时存在时以它为准；空的 `role` 会清除角色。`POST /v1/threads` 接受同样的两个字段。角色不会替换系统提示词，也不能放宽权限、工具、路径、网络访问或审批策略。
 
 `system_prompt` 的修改从下一个回合开始生效：已加载的引擎会被卸载，并用新的提示词根据线程历史重建。与修改 `workspace` 一样，线程有正在运行的回合时会拒绝该修改。
 
@@ -1703,11 +1706,52 @@ shell 命令不声明路径：它在被排除路径下写入的东西（构建�
 - `POST /v1/automations/{id}/run`
 - `POST /v1/automations/{id}/pause`
 - `POST /v1/automations/{id}/resume`
+- `POST /v1/automations/{id}/adopt`
 - `GET /v1/automations/{id}/runs?limit=20`
 
 创建与更新请求接受一个可选的 `model`。存在时，每次
 按计划或手动触发的运行都使用该模型；省略它则保持
 运行时默认的任务模型。
+
+创建与更新请求还接受可选的 `destination_thread_id`。设置后，每次运行都会作为新回合
+送入该现有线程，并使用该线程自己的模型和权限姿态；在 `PATCH` 中传入空字符串会清除它。
+
+按计划的运行使用自动化上保存的 `auto_approve`、`trust_mode` 和 `allow_shell`；
+未设置的项均为关闭。
+
+**谁可以授予更多权限。** 任务和自动化会在创建它们的请求结束之后运行，因此只有所有者
+（即出示运行时令牌的客户端）可以为它们设置 `auto_approve`、`trust_mode`、`allow_shell`、
+高于 `accept-edits` 的 `permission_posture`，或表示完全访问的旧版 `mode`。
+带有 `destination_thread_id` 的运行改用该线程的设置，因此也只有所有者可以把工作送入
+权限姿态高于 `accept-edits`、已开启 `trust_mode`，或在主机设置关闭 shell 时仍开启
+`allow_shell` 的线程。
+对于网页和移动端会话、设备客户端令牌，以及以 `--insecure-no-auth` 启动的运行时的所有调用方：
+
+- 如果任务或更新后的自动化会带有上述任一设置，或会在这样的线程中运行，
+  `POST /v1/tasks`、`POST /v1/automations` 和 `PATCH /v1/automations/{id}` 返回 `403`，
+  其中 `error.code` 为 `"owner_required"`。`POST /v1/triggers` 对其 `thread_id` 的处理相同。
+  如果原因在于目标线程，错误消息会指明 `destination_thread_id`。只有在
+  主机自身的 `allow_shell` 设置为开启时，才会接受请求中的 `allow_shell: true`。
+  主机未设置 `allow_shell` 时，对话会开启 shell，因为有人在场处理审批提示；
+  新的后台任务则不会开启，因为它们运行时无人值守。
+- 对于保存时带有上述任一设置或此类目标线程的自动化，编辑、运行、恢复或接管它，
+  运行它错过的一次执行，或更改其错过执行策略，都会返回同样的 `403`。
+  关闭这些设置、清除目标线程或改为普通线程的编辑会被接受。
+- 如果某个线程中有活动或已暂停的自动化、状态为 `pending` 或 `dispatching` 的触发器，
+  或者排队中或运行中的任务，那么会把该线程的权限提高到上述限制之上的
+  `PATCH /v1/threads/{id}` 以及带权限覆盖的历史恢复，都会返回同样的 `403`。
+  已暂停的自动化也计算在内，因为它仍可被恢复或手动运行。为这样的线程设置 `whale_id` 时，
+  必须在同一请求中给出不超过上述限制的 `permission_posture`。
+  降低线程权限、重命名和归档始终可用；没有此类工作的线程也可以提高权限。
+- 暂停、删除、跳过错过的执行以及取消触发器始终可用。
+
+除上述限制外，网页会话、移动端会话和具有 `drive` 意图的设备客户端令牌在对话和回合中等同于操作者：
+它们可以用主机允许的任何权限创建对话或发送回合。
+
+目标线程的设置在上述请求到达时读取，而不是在按计划的运行开始时读取。已保存的自动化和
+触发器不记录由谁创建；如果所有者之后提高了某个线程的权限，已为它保存的工作会以提高后的权限运行。
+提高线程权限之前，请先通过 `GET /v1/automations` 和 `GET /v1/triggers?thread_id=`
+检查指向它的自动化和触发器。
 
 **Operate**（常驻的具名操作；与 CWC
 `20de981` / PR #284 相同的 `OperateRecord`）
@@ -2970,7 +3014,10 @@ Fleet 流（`/v1/fleet/runs/{run_id}/events`）保留自己的结束帧，
 
 运行时 API 自带一份内置的开发源站允许名单：
 `http://localhost:3000`、`http://127.0.0.1:3000`、`http://localhost:1420`、
-`http://127.0.0.1:1420`。要添加更多源站（例如
+`http://127.0.0.1:1420`。该名单仅在运行时对调用方进行身份验证时适用。
+使用 `--insecure-no-auth` 时，除非你明确列出，否则不允许任何其他源站；浏览器从任何其他页面
+发出的请求都会返回 `403`。不发送 `Origin` 或 `Sec-Fetch-Site` 请求头的程序不受影响。
+要添加更多源站（例如
 在 Vite 默认的 `:5173` 上开发 UI 时），可用以下任一方式：
 
 - CLI 标志（可重复）：`codewhale app-server --http --cors-origin http://localhost:5173`
@@ -2981,7 +3028,7 @@ Fleet 流（`/v1/fleet/runs/{run_id}/events`）保留自己的结束帧，
   cors_origins = ["http://localhost:5173"]
   ```
 
-用户提供的源站会**堆叠在内置默认值之上**，而不是替换它们。
+启用身份验证时，用户提供的源站会**堆叠在内置默认值之上**，而不是替换它们。
 不支持通配符源站——显式允许名单模型被保留。跨源预检
 只声明 `Authorization`、
 `Content-Type`、`Accept`、`X-Codewhale-Runtime-Token` 以及兼容性的

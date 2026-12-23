@@ -245,6 +245,45 @@ this.Content = sunburst;
 - Thin strokes (1) for mobile or dense visualizations
 - No stroke for seamless, flowing appearance
 
+## Level Based Segment Coloring
+
+Set the `Fill` property of a `SunburstHierarchicalLevel` to paint every segment of that hierarchy level with one brush. Each level then has its own color, which makes the hierarchy depth easy to see.
+
+If `Fill` is `null` (the default), the chart uses its palette-based colors for that level.
+
+**XAML:**
+```xaml
+<sunburst:SfSunburstChart ItemsSource="{Binding DataSource}"
+                          ValueMemberPath="EmployeesCount">
+    <sunburst:SfSunburstChart.Levels>
+        <sunburst:SunburstHierarchicalLevel GroupMemberPath="Country" Fill="#8E0F97"/>
+        <sunburst:SunburstHierarchicalLevel GroupMemberPath="Department" Fill="#008F00"/>
+        <sunburst:SunburstHierarchicalLevel GroupMemberPath="JobGroup" Fill="#1313FF"/>
+        <sunburst:SunburstHierarchicalLevel GroupMemberPath="Designation" Fill="#F9A602"/>
+    </sunburst:SfSunburstChart.Levels>
+</sunburst:SfSunburstChart>
+```
+
+**C#:**
+```csharp
+SfSunburstChart sunburst = new SfSunburstChart();
+sunburst.ItemsSource = new SunburstViewModel().DataSource;
+sunburst.ValueMemberPath = "EmployeesCount";
+
+sunburst.Levels.Add(new SunburstHierarchicalLevel()
+{
+    GroupMemberPath = "Country",
+    Fill = Color.FromArgb("#8E0F97")
+});
+sunburst.Levels.Add(new SunburstHierarchicalLevel()
+{
+    GroupMemberPath = "Department",
+    Fill = Color.FromArgb("#008F00")
+});
+
+this.Content = sunburst;
+```
+
 ## Combined Appearance Examples
 
 ### Example 1: Dashboard Semi-Circle Widget

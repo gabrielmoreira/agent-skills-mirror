@@ -54,7 +54,8 @@ serves owner browsers. Adapters still use the loopback connection.
 The shipped integrations sit at these levels: Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode,
 Devin, WorkBuddy, Kimi Work and MiniMax Code are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`), OMP (`plugins/omp`) and OpenCode (`plugins/opencode`) are full adapters on the kit;
 Hermes Agent (`plugins/hermes`) is a full adapter in Python over `open-artifacts harness --stdio`; Doubao Work
-(`plugins/doubao`) is level 0, a skill whose launcher runs the command line.
+(`plugins/doubao`) is level 0, a skill whose launcher runs the command line, and so is Grok Bot (`plugins/grok-bot`), a skill
+whose agent works on another computer and runs the command line on the person's with npx.
 [`plugins/README.md`](../plugins/README.md) lists them.
 
 ## Level 0: the skill and the command line
@@ -89,6 +90,10 @@ and runs it with `OPEN_ARTIFACTS_HARNESS=<your harness>` and `OPEN_ARTIFACTS_PLU
 says `entry: "cli"` ([profile reference](spec/profile.md)). The command line never takes a plugin's or a skill's own
 folder for the workspace: run from there, what it makes goes to the person's Open Artifacts folder.
 
+An app whose agent does not run on the person's computer has no launcher there to name. Give its profile a
+[`cli`](spec/profile.md#cli), the command line the rendered skill and `quickstart` then give, as Grok Bot's does.
+`--harness <name>` and `--session-env <VAR>` before the command say which app and which session it is.
+
 - **What the person sees:** the agent replies with the artifact's `view_url`; they open it in a browser.
 - **How comments come back:** in the `messages` of the agent's next tool result, or while it runs `open-artifacts wait`.
 - **Check:** `open-artifacts doctor` says the home, the daemon, the runtime and the installed types are fine.
@@ -103,8 +108,9 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 `--harness` names your harness, so calls from it are tied to your profile (its agent name, its sessions). The agent gets
 `Artifact`, `ArtifactData` and `ArtifactComments`, and `ShowArtifact` when the client shows MCP Apps.
-The default view embeds the live page. The Codex and GitHub Copilot desktop apps use a
-[read-only preview](integrating/tools.md) with an app-only tool, `ArtifactPreview`.
+The default view embeds the live page, and shows pictures of it where your app keeps the page out. The Codex and GitHub
+Copilot desktop apps use a [read-only preview](integrating/tools.md). Both take their pictures from an app-only tool,
+`ArtifactPreview`.
 
 The session id comes from your profile's `sessionEnv`. When your app's variable is set in every terminal it opens, the
 person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `sessionEnv`, which marks a command as an
@@ -557,6 +563,7 @@ and the Shell still take the older names, and send them to a peer that speaks on
 | Answering pages' model calls with your app's model | [integrating/sampling.md](integrating/sampling.md) |
 | A program of your own that makes speech, transcripts, pictures, music, sound effects or video for artifacts (a media source) | [integrating/media.md](integrating/media.md) |
 | One tool of an MCP server as a media source, with a mapping | [integrating/media.md#a-tool-of-a-connector](integrating/media.md#a-tool-of-a-connector) |
+| A program of your own that a doc can be sent to: a blog, a wiki, a mailing service (a send target) | [integrating/send-program.md](integrating/send-program.md) |
 | Making speech, transcripts, pictures, music, sound effects or video for artifacts with your app's own models | [integrating/media-adapter.md](integrating/media-adapter.md) |
 | Lending your app's MCP servers to pages | [integrating/connectors.md](integrating/connectors.md) |
 | Adapters not written in JavaScript | [integrating/non-node.md](integrating/non-node.md) |

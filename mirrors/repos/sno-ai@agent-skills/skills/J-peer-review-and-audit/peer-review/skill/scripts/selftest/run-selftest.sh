@@ -658,6 +658,17 @@ case_receipt_runless_line() {
 }
 check "receipt skips start lines without a run field" case_receipt_runless_line
 
+case_receipt_non_object_line() {
+    local ledger="$ROOT/ledger-receipt-non-object.jsonl" out="$ROOT/receipt-non-object.out" err="$ROOT/receipt-non-object.err"
+    printf '%s\n' '[1, 2]' '5' \
+        '{"event":"start","run":"complete-run","ts":"2026-12-21T00:00:00Z"}' \
+        '{"event":"end","run":"complete-run","ts":"2026-12-21T00:00:01Z","outcome":"success"}' > "$ledger" || return 1
+    STATS_FILE="$ledger" bash "$RECEIPT" --since all >"$out" 2>"$err" || { cat "$err" >&2; return 1; }
+    head -n 1 "$out" | grep -Fq '1 run(s)' || return 1
+    ! grep -Fq 'Traceback' "$err"
+}
+check "receipt skips non-object JSON lines and counts the following run" case_receipt_non_object_line
+
 # ---- 12. --check turns the receipt into a gate; a clean ledger passes -------
 case_receipt_check() {
     local rc=0
@@ -835,6 +846,18 @@ REP
 }
 check "findings are recorded per file; a repeat updates the row, not a new one" case_findings
 
+case_findings_non_object_line() {
+    local store="$ROOT/non-object.jsonl" rep="$ROOT/non-object.md" err="$ROOT/non-object.err" out
+    printf '%s\n' '- [high] Missing row (src/list.ts:1)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" >/dev/null 2>&1 || return 1
+    printf '%s\n' '[1, 2]' >> "$store" || return 1
+
+    out="$(FINDINGS_FILE="$store" bash "$FINDINGS" list 2>"$err")" || { cat "$err" >&2; return 1; }
+    grep -Fq 'Missing row' <<<"$out" || return 1
+    ! grep -Fq 'Traceback' "$err"
+}
+check "list skips a non-object JSON line and shows the recorded finding" case_findings_non_object_line
+
 case_findings_record_unknown_option() {
     local store="$ROOT/record.jsonl" rep="$ROOT/record.md" out="$ROOT/record.out" err="$ROOT/record.err" rc=0
     printf '%s\n' '- [high] Retry replays the write (src/queue.ts:12)' > "$rep" || return 1
@@ -880,6 +903,30 @@ case_findings_record_bad_date() {
     grep -Fq '"first_seen": "2024-02-29"' "$ROOT/dated-leap.jsonl" && [[ "$failed" -eq 0 ]]
 }
 check "record rejects invalid or missing dates without changing findings and stores a valid date" case_findings_record_bad_date
+
+case_findings_record_missing_value() {
+    local store="$ROOT/record-missing.jsonl" rep="$ROOT/record-missing.md"
+    local out="$ROOT/record-missing.out" err="$ROOT/record-missing.err" option target rc failed=0
+    printf '%s\n' '- [high] Retry replays the write (src/queue.ts:12)' > "$rep" || return 1
+    FINDINGS_FILE="$store" bash "$FINDINGS" record "$rep" --run r1 --scope s1 --kind code >/dev/null 2>&1 || return 1
+    [[ "$(wc -l < "$store")" -eq 1 ]] || return 1
+    cp -- "$store" "$store.before" || return 1
+
+    for option in --run --scope --kind; do
+        for target in "$store" "$ROOT/absent-$option/findings.jsonl"; do
+            rc=0
+            FINDINGS_FILE="$target" bash "$FINDINGS" record "$rep" "$option" >"$out" 2>"$err" || rc=$?
+            if [[ "$rc" -ne 2 || -s "$out" || -e "$ROOT/absent-$option" ]] ||
+                ! cmp -s - "$err" <<< "review-findings record: $option needs a value" ||
+                ! cmp -s "$store" "$store.before"; then
+                printf 'record %s: expected exit 2 and no changes to %s, got exit %s\n' "$option" "$target" "$rc" >&2
+                failed=1
+            fi
+        done
+    done
+    return "$failed"
+}
+check "record rejects missing --run, --scope and --kind values without changing or creating findings" case_findings_record_missing_value
 
 case_findings_record_refused_creates_nothing() {
     local refused="$ROOT/findings-refused" rep="$ROOT/record-clean.md" rc=0

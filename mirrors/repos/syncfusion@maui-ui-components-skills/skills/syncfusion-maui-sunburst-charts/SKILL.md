@@ -34,6 +34,7 @@ The SfSunburstChart presents hierarchical data in concentric rings, where:
 
 **Key capabilities:**
 - Hierarchical level configuration with GroupMemberPath
+- Level based segment coloring with the Fill property of SunburstHierarchicalLevel
 - Customizable angles, radius, and inner radius
 - Data labels with rotation and overflow modes
 - Interactive tooltips with custom templates

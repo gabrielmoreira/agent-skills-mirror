@@ -87,6 +87,23 @@ The Rich Text Editor supports the following toolbar item types through the `Rich
 - **IncreaseIndent** - Increase paragraph indentation
 - **DecreaseIndent** - Decrease paragraph indentation
 
+### Blocks and Cleanup
+- **TextTransform** - UPPERCASE and lowercase actions (see [text-transformation.md](text-transformation.md))
+- **CodeBlock** - Insert a code block (see [code-blocks.md](code-blocks.md))
+- **InlineCode** - Inline code formatting (see [inline-code.md](inline-code.md))
+- **ClearFormat** - Remove formatting from the selection (see [clear-format.md](clear-format.md))
+- **BlockQuote** - Blockquote formatting (see [blockquote.md](blockquote.md))
+- **HorizontalLine** - Insert a divider (see [horizontal-line.md](horizontal-line.md))
+- **TaskList** - Interactive checklist (see [task-list.md](task-list.md))
+- **LineHeight** - Line height dropdown (see [line-height.md](line-height.md))
+- **CollapsibleBlock** - Collapsible heading or paragraph (see [collapsible-sections.md](collapsible-sections.md))
+
+### Import, Export, and AI
+- **ImportWord**, **ExportWord** - Word documents (see [word-import-export.md](word-import-export.md))
+- **ExportPdf** - PDF export (see [pdf-export.md](pdf-export.md))
+- **ImportMarkdown**, **ExportMarkdown** - Markdown files (see [markdown-import-export.md](markdown-import-export.md))
+- **AICommands**, **AIQuery** - AI Assistant entry points (see [ai-assistant.md](ai-assistant.md))
+
 ### Media and Links
 - **Hyperlink** - Insert/edit hyperlink
 - **Image** - Insert image

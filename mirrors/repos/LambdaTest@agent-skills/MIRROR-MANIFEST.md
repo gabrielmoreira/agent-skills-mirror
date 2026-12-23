@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 94 file(s) materialized.
+Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 96 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 94 |
+| Files         | 96 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -143,16 +143,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 82 | ✓ | [`serenity-bdd-skill/SKILL.md`](serenity-bdd-skill/SKILL.md) |
 | 83 | ✓ | [`smartui-skill/SKILL.md`](smartui-skill/SKILL.md) |
 | 84 | ✓ | [`specflow-skill/SKILL.md`](specflow-skill/SKILL.md) |
-| 85 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
-| 86 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
-| 87 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
-| 88 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
-| 89 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
-| 90 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
-| 91 | ✓ | [`web-automation-skill/SKILL.md`](web-automation-skill/SKILL.md) |
-| 92 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
-| 93 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
-| 94 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
+| 85 | ✓ | [`test-coverage-teardown-skill/SKILL.md`](test-coverage-teardown-skill/SKILL.md) |
+| 86 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
+| 87 | ✓ | [`test-plan-from-url-skill/SKILL.md`](test-plan-from-url-skill/SKILL.md) |
+| 88 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
+| 89 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
+| 90 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
+| 91 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
+| 92 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
+| 93 | ✓ | [`web-automation-skill/SKILL.md`](web-automation-skill/SKILL.md) |
+| 94 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
+| 95 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
+| 96 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
 
 ---
 

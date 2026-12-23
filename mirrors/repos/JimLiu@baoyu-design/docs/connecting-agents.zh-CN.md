@@ -299,6 +299,7 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 | `OMP_BASH_SESSION` | OMP |
 | `OPENCODE_SESSION_ID` | OpenCode |
 | `DOUBAO_OFFICE_AGENT_NAME`、`MCP_VM_CONVERSATION_ID` | 豆包工作 |
+| `SAND_LOCAL_EXEC_GENERATION`，或命令前的 `--harness grok-bot` | Grok Bot |
 | `KIMI_CODE_SESSION_ID` | Kimi Work |
 | 每个 Agent 应用配置的 `markers` 和 `sessionEnv` | `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` 里的配置，以及 Open Artifacts 自带的配置（自带的没有比上面更多的变量） |
 
@@ -492,6 +493,7 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 | Grok Build | 启动 `grok` 的环境里的 `OPEN_ARTIFACTS_REMOTE`，或者 `preset.json` | 同 Claude Code | 用探针运行过 |
 | WorkBuddy | 插件的 `remote` 设置项，WorkBuddy 里没有设置它的地方（在 `~/.workbuddy-ai/settings.json` 的 `pluginConfigs["open-artifacts@open-artifacts"].options.remote`）；或者 `preset.json` | `preset.json`、命令行或分享面板 | 从应用的文件里查到设置存放的位置；没有端到端运行过 |
 | 豆包工作 | **只能用 `preset.json`。** 插件没有设置项，它的 Agent 运行命令的环境你也设不了 | `preset.json`、命令行或分享面板 | 读了代码；没有运行 |
+| Grok Bot | 在你电脑上运行的命令**只能用 `preset.json`**。Bot 也可以不用你的电脑，把站点的[远程 MCP](#远程-mcp) 添加为自定义连接器 | `preset.json`、命令行或分享面板 | 读了代码；没有运行 |
 | Kimi Work | `preset.json`。Kimi Work 没有插件设置，所以插件没有 `remote` 设置项 | `preset.json`、命令行或分享面板 | 读了 Kimi Work 的代码；没有运行 |
 | MiniMax Code | `preset.json`。插件没有设置项；给 MiniMax Code 设的变量能到它的 MCP 服务器，到不了它的 hook，而 daemon 可能先由 hook 启动 | `preset.json`、命令行或分享面板 | 读了 MiniMax Code 的代码；没有运行 |
 | DeepSeek Harness | 它运行时的环境，或者 `preset.json` | 同 Claude Code | 读了插件代码；没有运行 |
@@ -536,7 +538,15 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 `mcp add --transport http`），见应用自己的文档。
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
-（`page_url`，1440×900），给能自己打开页面的客户端用。导出和 PDF 需要某个人的浏览器或一台连接着的电脑。
+（`page_url`，1440×900），给能自己打开页面的客户端用。
+
+在能显示 MCP Apps 的应用里，`ShowArtifact {url}` 会在对话里放一张卡片：作品的页面、**打开**和**发送评论**（发一条消息，请 Agent
+阅读评论）。不论用户是什么角色，这个页面都是只读的，地址 30 分钟内有效，需要时卡片会再要一个新的。幻灯片、数据看板和动画可以
+在卡片里翻页；其他类型显示为一张图，点它就打开作品。`page` 作品、站点上没有安装的类型，以及不让卡片嵌入其他网站页面的应用，
+只显示标题和按钮。只有这种地址能被任意网站嵌入，请像对待页面本身一样对待它。它放在工具结果的 `_meta` 里交给卡片，应用不会给
+模型看；每发出一个，站点的审计日志都会记一条（`mcp.snapshot_link`，`card: true`）。
+
+导出和 PDF 需要某个人的浏览器或一台连接着的电脑。
 `Artifact {action: "call", name: "media"}` 会以 `unsupported` 拒绝：媒体在电脑上或某个人的浏览器里生成
 （[用模型或连接器的页面](#用模型或连接器的页面)）。浏览器里的客户端
 必须从应用源，或 `OA_MCP_ORIGINS` 里列出的源发起调用。通过 `OA_FRAME_ANCESTORS` 允许[门户嵌入作品](hosting.zh-CN.md#在门户中嵌入作品)

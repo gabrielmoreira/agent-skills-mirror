@@ -10,10 +10,10 @@ Use this skill when online search, page fetch, code/docs lookup, company researc
 ## Current Source Of Truth
 
 - Hosted MCP endpoint: `https://mcp.exa.ai/mcp`
-- Official source: `exa-labs/exa-mcp-server@54b04a646d08d8b4d9ec7a480ff5333621ff9958`
-- Current npm package checked: `exa-mcp-server@3.5.1`; verified tarball SHA-256 `a8e23b87f9973fc0fdd7904666fbd9c841fea025b1bfd4017ab8c1b0d11f2a0f`
-- Hosted MCP `serverInfo.version` reports `3.7.0`; tool schemas below are from live `tools/list` on 2026-12-08. The npm package is `3.5.1`.
-- Hosted schema remains ahead of the open-source package: hosted `web_search_exa` requires `objective`, `web_search_advanced_exa` adds `decisions`, and hosted `web_fetch_exa` adds `offset` with a 20,000-character default. These are absent from npm 3.5.1.
+- Official source: `exa-labs/exa-mcp-server@54f2e2d196b21b4cfc6d6464aed220cdb7b16752`
+- npm package: `exa-mcp-server@3.7.0`, package `gitHead` `54f2e2d196b21b4cfc6d6464aed220cdb7b16752`; verified tarball SHA-256 `5e256f8d5cfcc54c95b24613d92ca1e8546b6e2b34c01aae10a7afb4e41440ad`
+- Hosted MCP `serverInfo.version` reports `3.7.0`; its tool schemas were checked live on 2026-12-22.
+- Hosted schema differs from npm 3.7.0: hosted `web_search_exa` requires `objective`, `web_search_advanced_exa` supports `decisions`, and hosted `web_fetch_exa` / `crawling_exa` support `offset`. npm does not expose those hosted-only parameters. Hosted fetch defaults to 20,000 characters; npm defaults to 3,000.
 - Tool schemas can change. Before adding new parameters, verify with `tools/list` through a normal HTTP client.
 
 Direct MCP HTTP is the required invocation model for this skill. `curl` is fine, but keep the session and SSE parsing in small shell helpers instead of repeating low-level flags at every call site.
@@ -46,8 +46,9 @@ Direct MCP HTTP is the required invocation model for this skill. `curl` is fine,
 
 - `query` required.
 - Common optional filters: `numResults`, `type` (`auto` | `lite` | `fast` | `instant`), `category`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `startCrawlDate`, `endCrawlDate`, `includeText`, `excludeText`, `userLocation`, `moderation`, `additionalQueries`, and hosted-only `decisions`.
-- `auto` is the recommended default and supports every parameter. `lite` uses cached content for lower cost and latency; it supports only `query`, `numResults`, `category`, domain and publication-date filters, `userLocation`, `moderation`, `textMaxCharacters`, and highlights parameters. Use `auto` for summaries, crawl-date or text filters, additional queries, context output, freshness controls, or subpages. `fast` and `instant` are legacy types; prefer `lite`, or `auto` when a needed parameter is unsupported by `lite`.
-- Content controls: `textMaxCharacters`, `contextMaxCharacters`, `enableSummary`, `summaryQuery`, `enableHighlights`, `highlightsMaxCharacters`, `highlightsQuery`, `maxAgeHours`, `livecrawlTimeout`, `subpages`, `subpageTarget`.
+- Hosted `auto` is the recommended default. `lite` uses cached content for lower cost and latency and supports filters, text/highlight controls, and `decisions`. Use `auto` when you need summaries, query expansion, or freshness controls.
+- Hosted optional fields: `numResults`, `type`, `category`, `includeDomains`, `excludeDomains`, `startPublishedDate`, `endPublishedDate`, `userLocation`, `moderation`, `additionalQueries`, `textMaxCharacters`, `enableSummary`, `summaryQuery`, `enableHighlights`, `highlightsMaxCharacters`, `highlightsQuery`, `maxAgeHours`, `livecrawlTimeout`, and `decisions`.
+- Hosted schema does not expose `startCrawlDate`, `endCrawlDate`, `includeText`, `excludeText`, `contextMaxCharacters`, `subpages`, or `subpageTarget`, although the npm package supports these source-level parameters. `fast` and `instant` are legacy types; prefer `lite` or `auto`.
 - Deprecated highlight controls: `highlightsNumSentences`, `highlightsPerUrl` (ignored); prefer `highlightsMaxCharacters`.
 - `maxAgeHours:0` returns live content fetched within the last 60 seconds; omit it to use cached content with fresh-fetch fallback.
 - Optional beta: add `dynamicHighlights=true` to the MCP URL to share one highlight budget across all results. On such a server, leave `highlightsMaxCharacters` unset.
@@ -65,13 +66,13 @@ Direct MCP HTTP is the required invocation model for this skill. `curl` is fine,
 }
 ```
 
-Hosted `decisions` accepts one or more named questions, each using `type:"noul"` for a true/false judgment, `type:"choice"` for a choice among named options, or `type:"score"` for a rating across ordered levels. Answers appear under `decisions.answers` and are judged from up to the first 20 results. Treat weak evidence or low confidence as unsettled, then inspect the supporting results before relying on the answer. This parameter is not available in npm `3.5.1`.
+Hosted `decisions` accepts one or more named questions, each using `type:"noul"` for a true/false judgment, `type:"choice"` for a choice among named options, or `type:"score"` for a rating across ordered levels. Answers appear under `decisions.answers` and are judged from up to the first 20 results. Treat weak evidence or low confidence as unsettled, then inspect the supporting results before relying on the answer. This parameter is not available in npm `3.7.0`.
 
 ### `web_fetch_exa`
 
 - `urls` required: array of URLs. Batch multiple URLs in one call.
-- `maxCharacters` optional: current hosted default `20000` characters per page; a response returns at most 40,000 bytes split across URLs.
-- `offset` optional on the hosted service: integer character position used to continue reading each page after a partial response. The package still defaults to 3,000 characters and does not expose `offset`.
+- `maxCharacters` optional: hosted default `20000` characters per page; npm default `3000`. A response returns at most 40,000 bytes split across URLs.
+- `offset` optional on hosted `web_fetch_exa` and `crawling_exa`: integer character position used to continue reading each page after a partial response. npm 3.7.0 does not expose `offset`.
 
 ```json
 {"urls":["https://docs.exa.ai/reference"],"maxCharacters":5000}

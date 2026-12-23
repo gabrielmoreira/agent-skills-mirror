@@ -5,7 +5,7 @@ Requests you repeat, commands you stop or undo, how you check changes: ranked by
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, in a project you use a lot.
+2. Send it to Opus in Claude Code, in a project you use a lot.
 3. You get: Mod ideas, each with what it should show; nothing is built until you pick.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -38,7 +38,7 @@ Leave a short note in docs/mod-ideas.md: ideas built, and ideas I passed on with
 
 ## Background
 
-Have Opus 5.5 go through your last 20 Claude Code sessions, and it can tell you **which mod you most need** to build for yourself.
+Have Opus go through your last 20 Claude Code sessions, and it can tell you **which mod you most need** to build for yourself.
 
 A mod is a small feature you add to Claude Code yourself, and you don't need to write any code. Describe what you want to see and Claude writes it **in one turn**. For example, showing how full your context is, or which files it just changed, right on your screen.
 

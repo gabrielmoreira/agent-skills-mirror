@@ -1,0 +1,75 @@
+# Module graph reuse in watch mode
+
+A watch rebuild keeps the previous build's module graph when only module
+source files changed. It rebuilds the changed modules, keeps the connections of
+every other module and runs the complete `seal`: chunks, optimizations and
+output are built again. There is no option; `lib/watch/Incremental.js` decides per rebuild.
+
+## What a reused build does
+
+- Builds the changed modules at once, as a fresh build does; imports they add
+  are resolved and built, imports they drop are disconnected.
+- Resolves again the imports of the changed modules and their entries: a
+  module factory may pick a target by reading those files. An importer that
+  rebuilds resolves its own imports instead.
+- Removes modules no entry reaches any more, before `finishMake` taps run.
+  Kept modules reached only through an entry of the previous build are reported
+  once a `finishMake` tap adds that entry again, and removed otherwise.
+- Builds a new `ModuleGraph`: each kept dependency is connected again to the
+  module `make` resolved it to, and each kept module starts with fresh exports
+  information, so `seal` computes everything again as in a fresh build. The
+  previous graph is only read, so its `Stats` keep their reasons, issuers,
+  depths and used exports. Modules are shared between builds, so a module's
+  source and size in an earlier `Stats` follow its latest build.
+- Reports each kept module through `stillValidModule`. When a plugin taps a
+  `buildQueue` hook, kept modules pass the queue alongside the rebuild instead.
+- Watches again what resolving each kept module's and kept entry's dependencies
+  read in the previous build; what a removed module resolved is dropped.
+- Keeps what lazy barrels (side-effect-free modules) deferred in the previous
+  build, so their deferred requests stay deferred.
+- Assumes module factory callbacks (a rule's `use` function, a
+  `NormalModuleReplacementPlugin` callback) depend only on their inputs and on
+  files, as `module.unsafeCache` already does: a callback answering differently
+  for the same request and files isn't asked again for kept dependencies.
+
+## When a rebuild builds a fresh graph
+
+Most reasons are known before `make`. Some show only once the changed modules
+are rebuilt; webpack then drops that compilation and starts a fresh one. Plugins
+see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
+`thisCompilation`, `compilation` and `make` twice for that rebuild, and
+`finishMake` too when the reason shows only there:
+
+- The changed module requests other exports of side-effect-free modules.
+- A module the rebuild dropped requested exports of side-effect-free modules.
+- A module requests exports a kept side-effect-free module still defers: a new
+  or cached importer, or one an entry added in `finishMake` reaches.
+- A kept side-effect-free module is built again: a file its loader reads
+  changed, or a plugin forced the build.
+- A `stillValidModule` tap changed what a kept module requests (a resource or an
+  export), its context or its resolve options.
+- A module this build built resolved imports, and no entry reaches it any more:
+  a changed file stopped importing another changed file.
+
+- A file was removed, no file changed, a changed file isn't a module resource,
+  the changed files are unknown, or resolving a request of another module read
+  a changed file.
+- A module factory marked a resolution uncacheable, so it resolves that
+  request on every build.
+- The previous build had errors or child compilations, executed modules while
+  building (`importModule`), did not finish sealing, or a plugin changed module
+  connections after `make`.
+- A module isn't a normal or external module or isn't cacheable, a changed
+  module is side-effect-free (a lazy barrel), or a description file of a module
+  changed.
+- `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
+  `module.unsafeCache` function (only the default one is allowed),
+  `experiments.deferImport` or a function `entry` is in use.
+
+Each rebuild logs whether it reused the graph, and if not, why, under
+`webpack.Incremental`. `stats.logging: "log"` shows it:
+
+```text
+LOG from webpack.Incremental
+    Rebuilding the module graph: a file was removed
+```

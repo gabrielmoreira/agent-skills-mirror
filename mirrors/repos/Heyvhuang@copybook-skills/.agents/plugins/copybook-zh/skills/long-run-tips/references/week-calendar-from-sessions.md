@@ -36,7 +36,7 @@ Say which session logs you skipped or couldn't read, and how many sessions the w
 
 ## Background
 
-A week of Claude Code sessions is too much to remember. Every weekend, have Opus 5.5 vibe-code a quick weekly calendar from your local session logs.
+A week of Claude Code sessions is too much to remember. Every weekend, have Opus vibe-code a quick weekly calendar from your local session logs.
 
 Then give it a subagent that only builds weekly calendars:
 

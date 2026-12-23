@@ -62,6 +62,98 @@ var inputLayout = new SfTextInputLayout
 
 **Default:** `ShowHint="True"`
 
+### Custom Hint View (HintView)
+
+Display any .NET MAUI `View` as the floating hint label using the **HintView** property. This enables richer hint content — such as styled text, icons, and other visual elements — beyond a plain text hint.
+
+**Important:** When `HintView` is assigned, it takes precedence over `Hint`. The custom view participates in the same floating behavior as the standard hint: it moves to the floating position when the input view receives focus or contains text, and returns to its resting position when appropriate. The `Hint` value is kept as a fallback but is not displayed while `HintView` is assigned.
+
+#### XAML
+
+```xaml
+<inputLayout:SfTextInputLayout ContainerType="Outlined"
+                                EnableHintAnimation="True">
+    <inputLayout:SfTextInputLayout.HintView>
+        <HorizontalStackLayout Spacing="4">
+            <Image Source="call.png"
+                   WidthRequest="16"
+                   HeightRequest="16"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Center" />
+            <Label Text="Contact Number"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="#2E7D32"
+                   VerticalTextAlignment="Center" />
+        </HorizontalStackLayout>
+    </inputLayout:SfTextInputLayout.HintView>
+    <Entry Placeholder="Enter your number" />
+</inputLayout:SfTextInputLayout>
+```
+
+#### C#
+
+```csharp
+var inputLayout = new SfTextInputLayout
+{
+    ContainerType = ContainerType.Outlined,
+    EnableHintAnimation = true
+};
+
+var hintLayout = new HorizontalStackLayout { Spacing = 4 };
+
+hintLayout.Children.Add(new Image
+{
+    Source = "call.png",
+    WidthRequest = 16,
+    HeightRequest = 16,
+    VerticalOptions = LayoutOptions.Center,
+    HorizontalOptions = LayoutOptions.Center
+});
+
+hintLayout.Children.Add(new Label
+{
+    Text = "Contact Number",
+    FontSize = 12,
+    FontAttributes = FontAttributes.Bold,
+    TextColor = Color.FromArgb("#2E7D32"),
+    VerticalTextAlignment = TextAlignment.Center
+});
+
+inputLayout.HintView = hintLayout;
+inputLayout.Content = new Entry { Placeholder = "Enter your number" };
+```
+
+### Hint Line Break Mode (HintLineBreakMode)
+
+Control how long hint text is displayed when the available space is limited using the **HintLineBreakMode** property. It accepts .NET MAUI `LineBreakMode` values such as wrapping and truncation.
+
+**XAML:**
+```xaml
+<inputLayout:SfTextInputLayout Hint="Business registration identification number"
+                               HintLineBreakMode="WordWrap"
+                               ContainerType="Outlined"
+                               HeightRequest="80"
+                               WidthRequest="150">
+    <Entry Text="2026001234" />
+</inputLayout:SfTextInputLayout>
+```
+
+**C#:**
+```csharp
+var inputLayout = new SfTextInputLayout
+{
+    Hint = "Business registration identification number",
+    HintLineBreakMode = LineBreakMode.TailTruncation,
+    ContainerType = ContainerType.Outlined,
+    Content = new Entry { Text = "2026001234" },
+    HeightRequest = 80,
+    WidthRequest = 150
+};
+```
+
+**Use when:** a long hint text needs to wrap across multiple lines or be truncated with ellipsis instead of being clipped or cut off inside the container.
+
 ## Fixed Hint Position
 
 Keep the hint always at the top position, even when the input is unfocused and empty.

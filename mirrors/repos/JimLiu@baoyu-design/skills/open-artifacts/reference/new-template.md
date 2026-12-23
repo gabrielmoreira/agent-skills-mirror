@@ -43,7 +43,7 @@ Then pick where to start:
 | name | Two to four words in the person's language: "Podcast digest", "周报幻灯片". |
 | base | From what each result is: the table below. Several forms of the same work (a doc or a web page): list them, the usual one first, `--base docs,page`. |
 | scope | The person's own types folder (`--scope user`, the default), for every project. `--scope project` only when they say it belongs to this project or repository. |
-| inputs | At most three. The material it works from as one `source` input (an address, text or a file); a `select` only for a real choice the person makes each time (length, audience, form). Nothing you can work out yourself. `required` only when nothing can be made without it. |
+| inputs | At most three. The material it works from as one `source` input (an address, text or a file); a `select` only for a real choice the person makes each time (length, audience, form). Nothing you can work out yourself. `required` only when nothing can be made without it. Give every other input a `default` that suits most people: the start form shows the required ones and the material at once, and keeps the rest under **More options**. No field for the language: the form asks for it by itself. |
 | start prompts | One, written as the person would ask, with `{{input}}` for each value; one per form when there are several bases (each with its `base`). |
 | `when` | One sentence in the person's words: "The person asks to sum up a podcast or a video interview." Agents pick templates by it, in the always-on prompt and in quickstart's catalog, so put what the material and the result are first: a list cuts the line at 160 columns (a Chinese character counts as two). |
 | `intents` | Two to five short phrases people say ("podcast summary", "播客总结"). Each is a name for the template: quickstart picks it only when the whole request is one of them (they are not searched for inside a sentence; `when` covers those). Never a built-in type's id. |
@@ -175,7 +175,8 @@ In a few lines:
 
 - What you made: its name, its id, the built-in type(s) it makes, and its folder.
 - How to use it: ask any agent for it in their words (its `when`), type `/open-artifacts <id> <what to make>`, or
-  click its tile in the home page's Templates (or its New menu), which opens its start form.
+  click its tile in the home page's Templates (or its New menu), which opens its start form: it makes one prompt of
+  what they fill in, to copy to any agent or to start with.
 - The example artifact, with its `view_url`.
 - How to share it: **Export** beside it in the home page's Settings → Types (or `open-artifacts types pack <id>`)
   makes `<id>-<version>.zip`, which anyone installs from Settings → Types → **Install type**, or with

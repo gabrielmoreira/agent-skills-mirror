@@ -1085,7 +1085,8 @@ that arrives there.
   has both). Anything `finish` throws shows only the site's general "the sign-in
   provider could not be reached" sentence; the error goes to the log, with secret settings blanked out.
 - `returnTo` from `finish` wins; without it, the person goes back to the `returnTo` that `start` was given (with
-  `state: true`) or to the home page.
+  `state: true`) or to the home page. What `start` is given is a path on the site and may end in `#…`, the place in the
+  artifact the person opened: encode it when you put it in an address of your own, and hand it back whole.
 - With `OA_AUTH=[]` and your button the only way in, the site's sign-in page goes straight to `start`
   ([hosting.md](hosting.md#roles-and-sharing)); `/auth/sign-in?choose=1` still shows the page.
 

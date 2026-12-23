@@ -5,7 +5,7 @@ Pages that look AI-made at a glance: every tell at desktop, tablet and phone wid
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code or Codex, in your site's project.
+2. Send it to Opus in Claude Code or Codex, in your site's project.
 3. You get: Every issue with its page, width and element, and the smallest fix, with no code changed.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -30,7 +30,7 @@ Show me the list first. Don't change any code.
 
 ## Background
 
-Highly recommend installing the new TasteSkill v2 in Claude Code or Codex, then having Opus 5.5 use it to give the site you vibe-coded a checkup. It came out two days ago. It opens your pages at desktop, tablet and phone widths and lists every AI-website tell they hit.
+Highly recommend installing the new TasteSkill v2 in Claude Code or Codex, then having Opus use it to give the site you vibe-coded a checkup. It came out two days ago. It opens your pages at desktop, tablet and phone widths and lists every AI-website tell they hit.
 
 A few on the list you can check right away:
 
@@ -43,7 +43,7 @@ A few on the list you can check right away:
 
 New tests: blind judges gave pages built with it 7.7 and pages without it 7.8, nearly a tie. It still came first on 2 of the 3 briefs.
 
-Send this to Opus 5.5 and it'll list every issue with the page and element it's on.
+Send this to Opus and it'll list every issue with the page and element it's on.
 
 ## Source
 

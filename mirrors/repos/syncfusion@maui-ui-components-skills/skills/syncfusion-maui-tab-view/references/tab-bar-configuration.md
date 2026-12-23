@@ -7,6 +7,8 @@
 - [TabBarBackground Styling](#tabbarbackground-styling)
 - [Indicator Configuration](#indicator-configuration)
 - [Tab Spacing and Padding](#tab-spacing-and-padding)
+- [Tab List Button](#tab-list-button)
+- [Center Button](#center-button)
 - [Complete Configuration Examples](#complete-configuration-examples)
 
 ---
@@ -449,6 +451,79 @@ var tabItems = new TabItemCollection
     }
 };
 tabView.Items = tabItems;
+```
+
+## Tab List Button
+
+Set `ShowTabListButton` (`bool`, default `false`) to show a hamburger button in the tab bar. Tapping it opens a popup listing all tab items; selecting an item navigates to that tab. It works for all `TabBarPlacement` values (Top, Bottom, Left, Right).
+
+The button is displayed only when all of these are true:
+- `ShowTabListButton` is `true`.
+- `TabWidthMode` is `SizeToContent`.
+- The tab items exceed the available tab bar size.
+
+Use `TabListButtonImageSource` to replace the default hamburger icon.
+
+```xaml
+<tabView:SfTabView TabWidthMode="SizeToContent"
+                   ShowTabListButton="True"
+                   TabListButtonImageSource="menu.png">
+    <tabView:SfTabView.Items>
+        <tabView:SfTabItem Header="Home" />
+        <tabView:SfTabItem Header="Products" />
+        <tabView:SfTabItem Header="Orders" />
+        <tabView:SfTabItem Header="Customers" />
+        <tabView:SfTabItem Header="Reports" />
+    </tabView:SfTabView.Items>
+</tabView:SfTabView>
+```
+
+```csharp
+SfTabView tabView = new SfTabView
+{
+    TabWidthMode = TabWidthMode.SizeToContent,
+    ShowTabListButton = true,
+    TabListButtonImageSource = ImageSource.FromFile("menu.png")
+};
+```
+
+## Center Button
+
+Set `IsCenterButtonEnabled` to `true` to show a button at the center of the tab bar, and customize it through `CenterButtonSettings`. Its properties are `Background`, `Stroke`, `StrokeThickness`, `CornerRadius`, `TextColor`, `Height`, `Width`, `Title`, `FontAttributes`, `FontFamily`, `FontSize`, `ImageSource`, `ImageSize` and `DisplayMode` (`CenterButtonDisplayMode`, for example `Image`). Handle taps with the `CenterButtonTapped` event.
+
+```xaml
+<tabView:SfTabView IsCenterButtonEnabled="True"
+                   CenterButtonTapped="OnCenterButtonTapped">
+    <tabView:SfTabView.CenterButtonSettings>
+        <tabView:CenterButtonSettings Height="45"
+                                      Width="45"
+                                      CornerRadius="50"
+                                      Background="#6750A4"
+                                      ImageSize="25"
+                                      DisplayMode="Image"
+                                      ImageSource="image.png" />
+    </tabView:SfTabView.CenterButtonSettings>
+</tabView:SfTabView>
+```
+
+```csharp
+SfTabView tabView = new SfTabView { IsCenterButtonEnabled = true };
+tabView.CenterButtonSettings = new CenterButtonSettings
+{
+    Height = 45,
+    Width = 45,
+    CornerRadius = new CornerRadius(50),
+    Background = Color.FromArgb("#6750A4"),
+    ImageSize = 25,
+    DisplayMode = CenterButtonDisplayMode.Image,
+    ImageSource = "image.png"
+};
+tabView.CenterButtonTapped += OnCenterButtonTapped;
+
+private void OnCenterButtonTapped(object sender, EventArgs e)
+{
+    DisplayAlert("Message", "CenterButton Clicked", "Ok");
+}
 ```
 
 ## Complete Configuration Examples

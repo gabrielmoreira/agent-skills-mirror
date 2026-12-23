@@ -33,7 +33,8 @@ npx skills update
 Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Kimi Work, MiniMax Code, DeepSeek Harness,
 Pi, OMP, OpenCode and Hermes Agent have a plugin that carries the same skill and adds tools and hooks that bring page comments back into the session. Use the
 plugin there: see the [quick start](https://github.com/openartifactsai/open-artifacts#quick-start). Doubao Work (豆包工作)
-has one too, a ZIP to upload with a light skill that downloads the runtime the first time. MiniMax Code's plugin
+has one too, a ZIP to upload with a light skill that downloads the runtime the first time, and so does Grok Bot, a ZIP to give a Bot whose skill runs the
+command line with npx. MiniMax Code's plugin
 carries the skill without the runtime: its launcher runs the one on the computer, or downloads it the first time.
 
 ## License

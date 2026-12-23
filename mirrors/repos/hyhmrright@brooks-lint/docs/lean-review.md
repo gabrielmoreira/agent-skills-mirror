@@ -28,6 +28,14 @@ Invoke `$brooks-verify Check shipping.py against shipping.contract.json` in an i
 
 Use Python 3, a trusted Lean 4 executable on PATH and a writable temporary directory. Use the checker from your brooks-lint installation and the complete source file at the revision to verify. A PR is optional. The checker reads the complete source as data. The separate process replays execute only the pinned fixtures.
 
+For an exact JSON contract, use Node.js 20+ to check the inputs and independently replay the Lean certificate in one invocation. From the checkout, after saving the two files below, run
+
+```sh
+node skills/brooks-verify/scripts/run.mjs lean_review shipping.py shipping.contract.json
+```
+
+The example returns a counterexample at 5000 (checker exit 1). A successful independent replay has `replayExit: 0`. The JSON points to the certificate in a temporary directory. Save it with the evidence if needed. The integer checker also accepts chains such as `2 <= n < 5` over supported integer operands. An unsupported operand leaves the result unverified.
+
 For a local demonstration, save the following as `shipping.py`.
 
 ```python
@@ -58,7 +66,7 @@ python3 -I skills/brooks-verify/scripts/lean_review.py shipping.py shipping.cont
 | `verified` | 0 | Lean checked equivalence for every built-in integer input under the supported translation. Changing `>` to `>=` gives this result. |
 | `unverified` | 2 | The check could not establish a result. Inspect the diagnostic, including unsupported syntax or an unavailable checker. |
 
-Both successful checks and confirmed counterexamples include a source SHA-256 digest and the complete Lean obligation in the JSON field `lean_certificate`. Save its decoded text to `Review.lean` and run `lean Review.lean` to replay it. The replay fixtures use Lean 4.19.0.
+The direct Python checker returns both proofs and counterexamples with a source SHA-256 digest and the complete Lean obligation in the JSON field `lean_certificate`. Save its decoded text to `Review.lean` and run `lean Review.lean` to replay it. The replay fixtures use Lean 4.19.0.
 
 Attach the PR revision, file and line, independent contract reference and witness to the review. Compare the base revision before calling a finding newly introduced. If the contract admits only nonnegative subtotals, ensure the witness satisfies that precondition. An unreachable witness leaves the reviewed behavior unresolved. Determine severity from the effect on callers. A failed proof alone supplies no evidence of a defect.
 
@@ -66,7 +74,7 @@ The [public npm 2.1.0 acceptance record](research/npm-2.1.0/) includes the relea
 
 ## Coverage and trust
 
-For the integer-predicate contract, use a standalone module containing one plain function with one positional parameter and one return statement. The supported fragment represents Boolean predicates built from integer comparisons against literals, Boolean constants, parentheses, and `and`, `or` and `not`. Plain int and bool annotations and module or function docstrings are accepted. Comparisons accept the parameter itself or its remainder modulo a nonzero integer literal on the left, and an integer literal on the right. For example, `year % 100 == 0` identifies century years. The input domain is plain Python integers. Calls, decorators, other arithmetic, side effects, floating point, overloaded operators and module initialization require a different analysis. Retain a complete revision and an attributable source for the expected behavior so another reviewer can reproduce the check.
+For the integer-predicate contract, use a standalone module containing one plain function with one positional parameter and one return statement. The supported fragment represents Boolean predicates built from integer comparisons against literals, Boolean constants, parentheses, and `and`, `or` and `not`. Plain int and bool annotations and module or function docstrings are accepted. Comparisons accept the parameter itself or its remainder modulo a nonzero integer literal on the left, and an integer literal on the right. Chained comparisons such as `2 <= year < 5` allow only integer literals and the parameter, with each adjacent comparison required. For example, `year % 100 == 0` identifies century years. The input domain is plain Python integers. Calls, decorators, other arithmetic, side effects, floating point, overloaded operators and module initialization require a different analysis. Retain a complete revision and an attributable source for the expected behavior so another reviewer can reproduce the check.
 
 For signed divisors the checker follows Python floor division. For example, `-5 % 4 == 3` and `5 % -4 == -3`. A zero or variable divisor yields `unverified`. The witness search examines a bounded set of inputs. Lean certifies a witness at a specific integer or proves equivalence over all integers. If neither obligation is discharged, the result is `unverified`.
 

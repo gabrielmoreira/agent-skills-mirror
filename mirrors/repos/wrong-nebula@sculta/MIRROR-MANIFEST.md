@@ -61,7 +61,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
+| 3 | ✓ | [`skills/sculta/SKILL.md`](skills/sculta/SKILL.md) |
 | 4 | → | [`docs/agent-setup.md`](docs/agent-setup.md) |
 
 ---

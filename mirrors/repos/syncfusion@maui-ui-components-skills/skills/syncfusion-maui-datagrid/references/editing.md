@@ -7,9 +7,12 @@
   - [Edit Tap Action](#edit-tap-action)
   - [Lost Focus Behavior](#lost-focus-behavior)
   - [Editor Selection Behavior](#editor-selection-behavior)
+- [Full Row Editing](#full-row-editing)
+- [IEditableObject Support](#ieditableobject-support)
 - [Editing Events](#editing-events)
 - [Programmatic Editing](#programmatic-editing)
 - [Common Editing Patterns](#Common-Editing-Patterns)
+- [Undo and Redo](#undo-and-redo)
 - [Troubleshooting](#troubleshooting)
 
 ## Enable Editing
@@ -36,7 +39,7 @@ dataGrid.SelectionMode = SelectionMode.Single; // Or Multiple
 
 ## Column-Level Editing
 
-Control editing for specific columns:
+Control editing for specific columns. Editable column types: `DataGridTextColumn`, `DataGridNumericColumn`, `DataGridDateColumn`, `DataGridPickerColumn`, `DataGridComboBoxColumn`.
 
 ```xaml
 <syncfusion:SfDataGrid AllowEditing="True">
@@ -54,6 +57,82 @@ Control editing for specific columns:
 
 **Note:** `DataGridColumn.AllowEditing` takes priority over `SfDataGrid.AllowEditing`.
 
+## Full Row Editing
+
+By default the grid edits one cell at a time. Set `SfDataGrid.AllowFullRowEditing` to `true` to edit all cells in a row (editing support must be enabled).
+
+```xaml
+<syncfusion:SfDataGrid x:Name="dataGrid"
+                       AllowEditing="True"
+                       AllowFullRowEditing="True"
+                       SelectionMode="Multiple"
+                       NavigationMode="Cell"
+                       ItemsSource="{Binding Orders}"/>
+```
+
+```csharp
+dataGrid.AllowEditing = true;
+dataGrid.AllowFullRowEditing = true;
+dataGrid.SelectionMode = DataGridSelectionMode.Multiple;
+dataGrid.NavigationMode = DataGridNavigationMode.Cell;
+```
+
+## IEditableObject Support
+
+Implement `IEditableObject` on the data object to commit or roll back changes at row level. Row changes are committed only when the user taps the next row.
+
+- `BeginEdit` - called when cells in a row enter edit mode.
+- `CancelEdit` - called on cancel; discard changes since the last `BeginEdit`.
+- `EndEdit` - called when moving to the next row; commit changes since the last `BeginEdit`.
+
+```csharp
+public class OrderInfo : INotifyPropertyChanged, IEditableObject
+{
+    private Dictionary<string, object> storedValues;
+
+    public void BeginEdit() => this.storedValues = this.BackUp();
+
+    public void CancelEdit()
+    {
+        if (this.storedValues == null)
+            return;
+
+        foreach (var item in this.storedValues)
+        {
+            var itemProperties = this.GetType().GetTypeInfo().DeclaredProperties;
+            var pDesc = itemProperties.FirstOrDefault(p => p.Name == item.Key);
+            if (pDesc != null)
+                pDesc.SetValue(this, item.Value);
+        }
+    }
+
+    public void EndEdit()
+    {
+        if (this.storedValues != null)
+        {
+            this.storedValues.Clear();
+            this.storedValues = null;
+        }
+    }
+
+    protected Dictionary<string, object> BackUp()
+    {
+        var dictionary = new Dictionary<string, object>();
+        var itemProperties = this.GetType().GetTypeInfo().DeclaredProperties;
+        foreach (var pDescriptor in itemProperties)
+        {
+            if (pDescriptor.CanWrite && pDescriptor.CanRead)
+                dictionary.Add(pDescriptor.Name, pDescriptor.GetValue(this));
+        }
+        return dictionary;
+    }
+
+    // Properties raise PropertyChanged as usual (INotifyPropertyChanged)
+}
+```
+
+> **Note:** This implementation works with simple properties. For nullable types or complex nested objects, make `BackUp()` and `CancelEdit()` handle null values and deep copying.
+
 ## Edit Modes
 
 ### Edit Tap Action
@@ -67,11 +146,13 @@ Control how users enter edit mode:
 
 ```csharp
 // Enter edit mode on single tap
-dataGrid.EditTapAction = TapAction.OnTap;
+dataGrid.EditTapAction = DataGridTapAction.OnTap;
 
 // Enter edit mode on double tap (default)
-dataGrid.EditTapAction = TapAction.OnDoubleTap;
+dataGrid.EditTapAction = DataGridTapAction.OnDoubleTap;
 ```
+
+> **Note:** On iOS and Android, the keyboard collapses when the editing cell loses focus.
 
 ### Lost Focus Behavior
 
@@ -82,18 +163,18 @@ Control what happens when grid loses focus:
 ```
 
 ```csharp
-// Default: DiscardChanges (editing canceled)
-dataGrid.LostFocusBehavior = DataGridLostFocusBehavior.Default;
+// Default: value is not committed when focus moves away
+dataGrid.LostFocusBehavior = DataGridLostFocusBehavior.None;
 
 // Commit changes when grid loses focus
 dataGrid.LostFocusBehavior = DataGridLostFocusBehavior.EndEditCurrentCell;
 ```
 
 **Options:**
-- `Default` (Default) - Cancel editing, don't save changes
+- `None` (default) - Value is not committed when focus moves away
 - `EndEditCurrentCell` - Commit changes when focus moves away
 
-**Note:** Applies only to `DataGridNumericColumn` and `DataGridTextColumn`.
+> **Note:** Applies only to `DataGridNumericColumn` and `DataGridTextColumn`. Other column types require explicit end-edit calls.
 
 ### Editor Selection Behavior
 
@@ -327,85 +408,7 @@ dataGrid.CellValueChanged += (s, e) =>
 
 ## Undo and Redo
 
-Enable undo and redo functionality for editing operations.
-
-### Enable Undo/Redo
-
-```xaml
-<syncfusion:SfDataGrid AllowEditing="True"
-                       NavigationMode="Cell"
-                       SelectionMode="Single"
-                       AllowUndoRedo="True"
-                       ItemsSource="{Binding Orders}" />
-```
-
-```csharp
-dataGrid.AllowEditing = true;
-dataGrid.NavigationMode = NavigationMode.Cell;
-dataGrid.SelectionMode = DataGridSelectionMode.Single;
-dataGrid.AllowUndoRedo = true;
-```
-
-**Keyboard Shortcuts:**
-- **Windows/Mac Catalyst:** `Ctrl + Z` (Undo), `Ctrl + Y` (Redo)
-- **iOS/Mac Catalyst:** `Cmd + Z` (Undo), `Cmd + Y` (Redo)
-
-**Note:** Undo/Redo is supported on desktop platforms. Mobile platform support may vary.
-
-### Set Maximum Undo/Redo Actions
-
-Limit the number of operations that can be undone/redone:
-
-```xaml
-<syncfusion:SfDataGrid AllowEditing="True"
-                       NavigationMode="Cell"
-                       SelectionMode="Single"
-                       AllowUndoRedo="True"
-                       MaxUndoRedoActions="20"
-                       ItemsSource="{Binding Orders}" />
-```
-
-```csharp
-dataGrid.AllowEditing = true;
-dataGrid.NavigationMode = NavigationMode.Cell;
-dataGrid.SelectionMode = DataGridSelectionMode.Single;
-dataGrid.AllowUndoRedo = true;
-dataGrid.MaxUndoRedoActions = 20;
-```
-
-### Undo Programmatically
-
-```csharp
-Button undoButton = new Button { Text = "Undo" };
-undoButton.Clicked += (s, e) =>
-{
-    dataGrid.UndoRedoController.Undo();
-};
-```
-
-### Redo Programmatically
-
-```csharp
-Button redoButton = new Button { Text = "Redo" };
-redoButton.Clicked += (s, e) =>
-{
-    dataGrid.UndoRedoController.Redo();
-};
-```
-
-### Check Undo/Redo Count
-
-```csharp
-// Get current action count
-int undoCount = dataGrid.UndoRedoController.UndoCount;
-int redoCount = dataGrid.UndoRedoController.RedoCount;
-```
-
-### Clear Undo/Redo Stack
-
-```csharp
-dataGrid.UndoRedoController.ClearHistory();
-```
+Set `AllowUndoRedo="True"` (default `false`) to undo/redo edits (`Ctrl+Z`/`Ctrl+Y`, `Cmd+Z`/`Cmd+Y`). See [undo-redo.md](undo-redo.md) for `MaxUndoRedoActions`, `DataGridUndoRedoController` (`Undo`, `Redo`, `ClearHistory`, `UndoCount`, `RedoCount`) and the `CellUndoing`/`CellRedoing` events.
 
 ## Troubleshooting
 

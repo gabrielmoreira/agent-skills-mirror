@@ -5,7 +5,7 @@
 ## Repository Map
 
 - [Cross-engine goal planner](https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md): Request named products from one engine or combine compatible producers in any dependency order.
-- [SKILL.md](SKILL.md): Ready-to-use Agent Skill (`name: sculta`) with token-efficient workflow, full syntax cheat sheet, verified recipes, and troubleshooting
+- [skills/sculta/SKILL.md](skills/sculta/SKILL.md): Ready-to-use Agent Skill (`name: sculta`) with token-efficient workflow, full syntax cheat sheet, verified recipes, and troubleshooting
 - [docs/agent-setup.md](docs/agent-setup.md): Step-by-step agent-driven setup runbook (interactive install, MCP wiring, skill install, and verified smoke test)
 - [README.md](README.md): Overview, quickstart, npm/CLI/MCP usage, and full 12-model / 9-lab benchmarks
 - [AGENTS.md](AGENTS.md): Step-by-step integration guide for AI agents (MCP, CLI, constrained decoding, feedback loop)
@@ -47,14 +47,14 @@ cargo build --release
 ## Sculta-Pipe Language Reference (Z-up; numbers are in your model unit, default meters)
 
 - Units: `units("mm")` (`m|cm|mm|um|in|ft`, default `m`) declares the unit your numbers are in. `.3mf` (`unit=`) and `.step` (`SI_UNIT`/`CONVERSION_BASED_UNIT`) carry it; `.glb` is scaled to metres (glTF is metres); `.stl`/`.obj` have no unit field and keep model units. CLI: `sculta eval --unit mm`.
-- Assignment, macros & comprehensions: `name = expr | op | op` (multi-line `|` supported; scalars persist across MCP `eval` calls; `_tmp = ...` stays local and is excluded from `scene.parts` / `scene: true` exports; `del("name")` deletes a named part; `def f(p1, p2=default) = expr`; `[expr for i in range(n)]` with 1/2/3-arg `range`; math `+ - * / % sqrt sin cos tan asin acos atan atan2 abs pi floor ceil round min max clamp pow rand(i, seed=0)` (`%` floored as in Python; `rand` a seeded hash in `[0, 1)` of whole numbers: loop index and literal seed); last assigned part exports).
+- Assignment, macros & comprehensions: `name = expr | op | op` (multi-line `|` supported; scalars persist across MCP `eval` calls; `_tmp = ...` stays local and is excluded from `scene.parts` / `scene: true` exports; `del("name")` deletes a named part; `def f(p1, p2=default) = expr` (usable as `f(x, ...)` or piped as `x | f(...)`); `[expr for i in range(n)]` with 1/2/3-arg `range`; math `+ - * / % sqrt sin cos tan asin acos atan atan2 abs pi floor ceil round min max clamp pow rand(i, seed=0)` (`%` floored as in Python; `rand` a seeded hash in `[0, 1)` of whole numbers: loop index and literal seed); last assigned part exports).
 - Common placement kwargs on primitives: `at=(x,y,z)` or `at=[(x,y,z),...]`, `z0=Z` (rests bottom at Z), `rot=(rx,ry,rz)`.
 - Primitives:
   - `box(sx, sy, sz, at=, z0=)`
   - `cyl(r, h, segs=32, axis=z, at=, z0=)` (`segs=6` places vertices at `k*60deg`)
   - `cone(r0, r1, h, segs=32, axis=z)`
   - `pipe(r_out, r_in, h, segs=32, axis=z)`
-  - `sphere(r, segs=32)` | `icosphere(r, subdiv=1)` | `torus(R, r, segs=32)`
+  - `sphere(r, segs=32, rings=)` | `icosphere(r, subdiv=1)` | `torus(R, r, segs=32, rings=)` (`rings` defaults to `max(segs/2, 12)`)
   - `gear(teeth, module=1.0, h=1.0, pressure_angle=20, bore=0)` (tooth 0 on `+X`, center distance `m*(z1+z2)/2`, gear 2 rotated `180/z2` degrees for even `z2` or zero for odd `z2`). Rotate `cyl(bore, h)` with the 32-sided bore for a flush fit, or allow clearance.
   - `revolve([(r,z), ...], segs=32)` (around Z, auto-closes to `r=0`)
   - `arc_tube(center=(x,y,z), rx=, rz=, start=-90, end=90, r=0.08)` (XZ elliptical arc)
@@ -62,7 +62,7 @@ cargo build --release
   - `extrude2d([(x,y), ...], z0=0, z1=1, holes=)`
   - `loft([(z, [(x,y), ...]), ...], segs=24)` (`segs` 8..128)
   - `thread(r_minor, r_major, pitch, turns, segs=28)` (`segs` 12..96)
-  - `sweep([(x,y), ...], [(x,y,z), ...], closed=false)`
+  - `sweep([(x,y), ...], [(x,y,z), ...], closed=false, up=)` (`up=(0,0,1)` keeps the section upright on turning/climbing paths)
   - `text3d("TEXT", height=0.5, depth=0.1)` (`size=` alias supported)
   - `sheet([[(x,y,z),...],...], t=0.02)` (thickened surface through a grid of points)
   - `load("path.glb|obj|stl", yup=)` (import mesh or uploaded asset key in `sculta-server`)
@@ -70,7 +70,7 @@ cargo build --release
   - Booleans: `add(b, at=)`, `cut(b, at=)`, `intersect(b)` (batch-accelerated when `at=[...]`)
   - Modeling: `bevel(edges, w, segs=1)` (`vertical|top_rim|bottom_rim|outer_rim|sharp|all`), `shell(t, open_top=true)`, `extrude(faces, d)`, `inset(faces, amt, depth=0)` (`top|bottom|sides|all`), `subsurf(levels=1, crease=false)`, `mirror(x|y|z)`, `pattern_linear(n, step)` / `array(n, step)`, `pattern_radial(n, r=, axis=z)` / `radial(n, r=, axis=z)`, `decimate(ratio=0.5, faces=)`, `remesh(voxel_size=0.0)`
   - Placement: `move(x,y,z)`, `rot(rx,ry,rz)`, `scale(sx,sy,sz)`, `align(x|y|z, min|center|max, val)`, `on(base, gap=0)`, `align_z0(z)`
-  - Materials: `mat(name, color=(r,g,b), metallic=0.1, roughness=0.5, faces=)`, `color(r,g,b)`
+  - Materials: `mat(name, color=(r,g,b), metallic=0, roughness=0.5, faces=)` (`color=` is sRGB input, converted to linear RGB on `.glb` export), `color(r,g,b)`
 - Use `part | group("roof/panels")` for nested GLB parents. Use `inst(_tile, at=[(0,0,0),(2,0,0)], group="roof/panels")` for copies sharing one mesh. Export with `--scene`.
 - Use `vcolor(color=(0.2,0.5,0.8))` for vertex colors and `tangents()` for tangents. See `sculta spec --topic uv` and `sculta spec --topic scene`.
 - Spatial Queries & State (emitted in compact observation output):

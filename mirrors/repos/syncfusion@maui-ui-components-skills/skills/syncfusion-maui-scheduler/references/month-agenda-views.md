@@ -93,6 +93,15 @@ this.Content = scheduler;
 - Shows only the calendar grid
 - Useful for custom implementations
 
+### Render Appointments Based on Time
+
+```xaml
+<scheduler:SchedulerMonthView RenderAppointmentsBasedOnTime="True" />
+```
+
+- `RenderAppointmentsBasedOnTime` (`bool`, default `false`). Timed appointments are drawn between their clock-time endpoints, so `StartHour` and `EndHour` have no effect on the bar. All-day appointments still span the full cell width.
+- The same setting exists on `SchedulerTimelineView` for Timeline Month.
+
 ### Adjust Appointment Height in Month View
 
 Use `AppointmentHeight` on `SchedulerMonthView` to control the rendered height (in pixels) of each appointment rendered as a text rectangle inside a Month cell. The default value of `-1` lets the scheduler compute the height automatically based on the available cell area.

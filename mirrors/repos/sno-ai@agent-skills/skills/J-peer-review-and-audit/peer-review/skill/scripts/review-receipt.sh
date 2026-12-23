@@ -66,6 +66,8 @@ for line in open(path, encoding="utf-8", errors="replace"):
         r = json.loads(line)
     except Exception:
         continue                      # a torn line must not hide the rest
+    if not isinstance(r, dict):
+        continue
     if r.get("ts", "")[:10] < since:
         continue
     if journey and r.get("journey") != journey:

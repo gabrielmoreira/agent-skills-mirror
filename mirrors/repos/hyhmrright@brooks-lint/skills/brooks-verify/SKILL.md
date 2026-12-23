@@ -1,18 +1,12 @@
 ---
 name: brooks-verify
 description: >
-  Verify a supported Python integer predicate, stable deduplication cost,
-  validate-before-write batch update, Bash/xargs worker exit propagation,
-  Go file handle lifetimes, Go 1.22 loop capture and callback completion,
-  Python cross-call Fibonacci cache correctness, Java date formatter concurrency,
-  or JavaScript comma-separated word-list acceptance
-  against an explicit contract with Lean 4.
-  Trigger for requests for formal verification, proof of order or failure
-  behavior, or a certified counterexample to a stated obligation.
-  Explain confirmed defects using the project's finding convention drawn from
-  fourteen classic engineering books.
-  Do NOT trigger for: general PR reviews, architecture audits, debt assessments,
-  test-suite reviews, health dashboards, automated fixes, or Lean tutorials.
+  Use Lean 4 for explicit proofs or certified counterexamples covering
+  Python integer predicates, stable deduplication, batch writes, Bash/xargs
+  failures, Go handles or loop capture, Fibonacci caching, Java date races
+  or JavaScript word lists. Explain defects using fourteen classic engineering books.
+  Do NOT trigger for: general PR reviews, architecture, debt, test reviews,
+  health dashboards, fixes or Lean tutorials.
 metadata:
   opencode/slash: "true"
 ---
@@ -21,37 +15,34 @@ metadata:
 
 ## Setup
 
-Batch the Iron Law (`../_shared/common.md` lines 6–20) with Steps 1, 3, 4
-and the applicable Step 2 contract in `verify-guide.md`. For example,
-`sed -n '1,16p;298,319p;432,485p' verify-guide.md` covers Go file handles.
-Select all relevant ranges. Read the full guide if the scope or offsets
-are unclear. Use its verification result format.
+Batch original source, revision, invocation, duty, domain, language/version
+and guide cuts with Python 3, trusted Lean 4 and writable temporary storage.
+Stop unsupported or ambiguous requests as unverified. Report missing tools
+without inventing exits. Never adapt source or substitute profiles.
 
-| Contract | Step 2 lines |
-| --- | --- |
-| Python predicate / stable deduplication | 17–37 / 38–60 |
-| Batch updates including pinned tools | 61–288 |
-| Bash worker | 289–297 |
-| Go handles / loop capture | 298–319 / 320–353 |
-| Python cache | 354–380 |
-| Java formatter | 381–408 |
-| JavaScript word list | 409–431 |
+Read common.md lines 6–11 from ../_shared and verify-guide.md lines 1–10, 430–455 and the selected row.
+For Go handles use `sed -n '1,10p;296,317p;430,455p' verify-guide.md`.
+For Batch updates the range is an index only. Read just the matching
+[batch.md](batch.md) rows including inherited ranges. Expand on uncertainty.
 
-For batch updates select only the matching rows of [batch.md](batch.md)
-and include the CI gate at line 486 onward for integration checks.
-Check the original source shape, version, invocation, domain
-and independent requirement before preparing inputs. Unsupported or ambiguous
-cases stay unverified. Never adapt source or substitute a nearby profile.
-Check prerequisites once before preparing certificates. Record actual
-checker output and exit only when run.
+| Contract | Step 2 lines | CHECKER |
+| --- | --- | --- |
+| Python predicate | 11–35 | lean_review |
+| Stable deduplication | 36–58 | lean_review |
+| Batch updates | 59–286 | verify_batch |
+| Bash worker | 287–295 | verify_worker |
+| Go handles | 296–317 | verify_handles |
+| Go loop capture | 318–351 | verify_capture |
+| Python cache | 352–378 | verify_cache |
+| Java formatter | 379–406 | verify_date |
+| JavaScript list | 407–429 | verify_list |
 
-Python 3, a trusted Lean 4 executable on PATH and a writable temporary directory are required to run the checker.
+Add lines 456 onward for integration checks.
 
-For a checker returning the exact JSON contract, optionally use Node
-`checkRun(result, exit, sourceBytes, contract)` from `../_shared/checks.mjs`
-on trusted checker stdout, observed exit, original Buffer and parsed input.
-Any mismatch blocks reuse. A consistent record only checks metadata and
-certificate presence. Require the actual kernel run for either verdict.
+For exact JSON contracts use scripts/run.mjs for checkRun and independent replay in one call.
+Preserve both exits. Only if Node is unavailable or prohibited, disclose
+manual checks of status, exit, original bytes, contract and Lean replay.
+Mismatches block certification.
 
 ## Process
 

@@ -5,7 +5,7 @@ You want Van Gogh, Monet or Bauhaus moving: drawn in code, and a delivery check 
 ## Steps
 
 1. Copy the install command, then the prompt.
-2. Run the command, then send the prompt to Opus 5.5 in Claude Code.
+2. Run the command, then send the prompt to Opus in Claude Code.
 3. You get: A 15-second animation in the style you pick, checked by its QA script and a subagent.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -81,7 +81,7 @@ If you want people on screen, use your own character art or connect an image mod
 
 https://github.com/alchaincyf/huashu-art-motion
 
-Once it's installed, send this to Opus 5.5 in Claude Code.
+Once it's installed, send this to Opus in Claude Code.
 
 ## Source
 

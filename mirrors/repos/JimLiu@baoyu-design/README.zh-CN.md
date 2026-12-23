@@ -36,6 +36,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 - [Artifact 类型总览](docs/artifact-types.zh-CN.md) — 对比全部 9 种类型、选型建议与存储模型。
 - [Agent 使用指南](docs/agent-guide.zh-CN.md) — MCP 工具、CLI 回退、生命周期、评论处理与安全边界。
 - [设置，以及作品存在哪里](docs/settings.zh-CN.md) — 放在项目里还是 `~/OpenArtifacts` 下、怎么选，以及 `open-artifacts config`。
+- [匿名统计](docs/statistics.zh-CN.md) — 统计什么、发送的原文、从不发送什么，以及怎么关掉（`open-artifacts statistics off`）。
 - [作品库页面和文件夹](docs/library.zh-CN.md) — 在作品库页面里把作品分到文件夹，在站点上还能共享文件夹（库文件夹不是磁盘上的文件夹）。
 
 ### 在做 Agent 产品？
@@ -52,7 +53,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 | **Whiteboard** | 多人共享的无限白板：便利贴、形状、箭头、手绘、图片、表格、嵌入网页、实时光标、计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | 多人共享的电子表格：多工作表单元格、完整公式引擎、数字格式、边框、合并单元格、带筛选的数据表、下拉菜单、复选框、条件格式、冻结与分组行列、基于单元格的图表、CSV 导入、单元格历史、用你自己的模型按一句话写公式、规则和图表 | `sheet/sheet.json` | XLSX、CSV | [指南](docs/types/sheets.zh-CN.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | 用上传文件、MCP 实时查询和计算结果制作看板与报告。可追溯来源、查找文字、分享单张图表、跟随协作者和编辑草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
-| **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
+| **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML；可[发到](docs/send.zh-CN.md)公众号草稿箱、飞书或 Google Docs | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | 给动画短片配乐和字幕，调整场景时长，在画面上标注意见。录制和多版本对比可选。 | `db/film/meta.json` | MP4、GIF，可选 MOV、HTML 和 ZIP | [指南](docs/types/motion.zh-CN.md) · [SKILL](artifact-types/motion/SKILL.md) |
 | **Page** | Agent 整张写好的自由 HTML 页面（小部件、小工具、小游戏或解释页），也可以按网址翻译或复刻一张网页，连同它的图片、样式和脚本；按声明开放运行时能力（共享数据库、上传、评论、实时消息、你选的模型、你的连接器里的工具）；可发布到自建的 Node 站点或 Cloudflare 站点 | `index.html` | — | [指南](docs/types/page.zh-CN.md) · [SKILL](artifact-types/page/SKILL.md) |
 
@@ -82,7 +83,7 @@ open-artifacts agents install claude-code
 Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命令行则提示你加上 `--approve <指纹>` 再运行一次。插件由 Orca 自己装，所以 Orca 没开时会先在后台把它打开。ZCode
 只能在它自己的插件市场里装：`open-artifacts agents guide zcode` 打印步骤，`open-artifacts agents prepare zcode`
 准备好步骤里要用的文件夹。豆包工作用 `open-artifacts agents install doubao`：它通过豆包的开发者命令行上传插件，第一次要在豆包的页面上登录；
-`open-artifacts agents guide doubao` 还给出一段可以贴进豆包任务的提示词，以及手动上传 ZIP 的步骤。Kimi Work（macOS）用 `open-artifacts agents install kimi`：它用应用里自带的命令行把插件登记到 Kimi Work 的个人插件，你再在那里点一下安装。下表是另一种装法：从各插件自己的仓库安装，用应用自带的命令。一台电脑上请只用其中一种；
+`open-artifacts agents guide doubao` 还给出一段可以贴进豆包任务的提示词，以及手动上传 ZIP 的步骤。Grok Bot 用 `open-artifacts agents prepare grok-bot` 生成 ZIP，再用 `open-artifacts agents guide grok-bot` 得到一条消息，发给 Bot，它就会复制这个 ZIP 并存好 skill。Kimi Work（macOS）用 `open-artifacts agents install kimi`：它用应用里自带的命令行把插件登记到 Kimi Work 的个人插件，你再在那里点一下安装。下表是另一种装法：从各插件自己的仓库安装，用应用自带的命令。一台电脑上请只用其中一种；
 换用另一种时会怎样，见[安装与升级](plugins/README.md#install-and-upgrade)。
 
 | Agent 应用 | 安装方法 |
@@ -96,6 +97,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | VS Code 里的 [GitHub Copilot](plugins/copilot/README.md) | 运行 **Chat: Install Plugin from Source**，填入 `https://github.com/openartifactsai/open-artifacts-copilot`。 |
 | [Antigravity](plugins/antigravity/README.md) | 运行 `agy plugin install https://github.com/openartifactsai/open-artifacts-agy`（或把解压出的 `antigravity/` 复制到 `~/.gemini/config/plugins/open-artifacts`），然后重启应用。 |
 | [Grok Build](plugins/grok/README.md) | 运行 `grok plugin install openartifactsai/open-artifacts-grok --trust`（或用 `grok plugin install` 安装解压出的 `grok/`），再开一个新的 `grok` 会话。 |
+| [Grok Bot](plugins/grok-bot/README.zh-CN.md)（xAI 的云端 Bot 应用） | 在 Open Artifacts Desktop 的 **Agent 插件** 里，点 Grok Bot 那一行的 **安装或升级**，再到 Grok Bot 里点发送，并批准复制一个文件：Bot 会把 skill 存给你所有的 Bot 用。没有 Desktop 时，把 Release 的 **Assets** 里的 `open-artifacts-grok-bot.zip` 附到发给任意一个 Bot 的消息里，连同 `npx -y @openartifactsai/cli@latest agents guide grok-bot` 打印的那段话一起发送。要允许它在你的电脑上运行命令：Open Artifacts 就在那里运行，需要 Node.js 22.18+。 |
 | [ZCode](plugins/zcode/README.md) | 把 `https://github.com/openartifactsai/open-artifacts-zcode` 克隆到一个长期保留的位置，在插件市场里把这个文件夹添加为插件市场，再从列表安装 **Open Artifacts**。 |
 | [Devin](plugins/devin/README.md)（CLI、Devin Desktop） | 运行 `devin plugins install openartifactsai/open-artifacts-devin`，再开一个新会话。 |
 | [WorkBuddy](plugins/workbuddy/README.zh-CN.md)（WorkBuddy AI 桌面应用） | 在 WorkBuddy 里把 `openartifactsai/open-artifacts-workbuddy`（或解压出的 `open-artifacts-workbuddy` 文件夹）添加为插件市场，从中安装 **Open Artifacts**，再新建一个任务。 |
@@ -114,7 +116,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
 `devin plugins update`，克隆出的文件夹用 `git pull`）：每次发版都会更新这些仓库。如果是用 `open-artifacts agents install`
 装的，更新 Open Artifacts 之后运行 `open-artifacts agents update --all` 即可。原来从 ZIP 或源码仓库安装的，
-指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。Gemini 应用运行 `open-artifacts agents update gemini`（Gemini 里的命令不用改），再退出并重新打开 Gemini。
+指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Grok Bot 在 Desktop 里再点一次 **安装或升级**，或者把新的 `open-artifacts-grok-bot.zip` 和同样的话再发给 Bot 一次。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。Gemini 应用运行 `open-artifacts agents update gemini`（Gemini 里的命令不用改），再退出并重新打开 Gemini。
 
 从 Open Artifact（0.22 及以前，插件名是 `open-artifact`）升级过来：换装之前，旧插件照常能用，它的运行时也照常自动更新。
 换装就是运行 `open-artifacts agents migrate <应用>`，或者卸载旧插件，再按上表安装 `open-artifacts`；细节见 [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin)，
@@ -140,7 +142,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 hooks。豆包工作的插件只有 skill：它的 agent 用命令行，你发完评论后要告诉它去看。每个应用怎样收到评论、各自测过什么，见 [plugins/README.md](plugins/README.md)。
 
 只有支持 [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) 的应用才会提供 `ShowArtifact`。
-在 [Claude Desktop](plugins/claude-code/README.md#claude-desktop)、[Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation) 和 [GitHub Copilot 桌面应用](plugins/copilot/README.md#github-copilot-desktop-app)里，你可以在只读预览卡中翻看幻灯片或查看交互式柱状图。[OpenCode Desktop](plugins/opencode/README.zh-CN.md#在-opencode-desktop-中启用预览卡片可选) 也可手动启用这张卡片。点 **Open in browser**（在浏览器打开）即可编辑或评论。
+在 [Claude Desktop](plugins/claude-code/README.md#claude-desktop)、[Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation) 和 [GitHub Copilot 桌面应用](plugins/copilot/README.md#github-copilot-desktop-app)里，你可以在只读预览卡中翻看幻灯片、画板、白板页面、标签页和场景，或查看交互式柱状图。[OpenCode Desktop](plugins/opencode/README.zh-CN.md#在-opencode-desktop-中启用预览卡片可选) 也可手动启用这张卡片。点 **Open in browser**（在浏览器打开）即可编辑或评论。
 [VS Code 本地聊天](plugins/copilot/README.md#vs-code-local-chat)、[Grok Build 经典 IDE](plugins/cursor/README.md#grok-build-3354) 和 [Antigravity](plugins/antigravity/README.md) 可嵌入实时编辑器。
 
 ### 2. 作为 skill 给其他 Agent 用

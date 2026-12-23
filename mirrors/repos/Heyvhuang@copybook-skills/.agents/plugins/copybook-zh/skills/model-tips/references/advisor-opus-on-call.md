@@ -1,12 +1,12 @@
 # /advisor: Sonnet 5.5 works, Opus on call
 
-$20 plan on Opus 5.5 by default: Haiku reads code, looks up docs; Opus advises before plans, on repeat errors, before 'done'.
+$20 plan on Opus by default: Haiku reads, Sonnet works, Opus advises, until Claude Code turns /advisor off on 5 January 2027.
 
 ## Steps
 
 1. Copy the prompt and the tree.
 2. Send the prompt and the agent tree to Claude Code.
-3. You get: The changes before any edit, then Sonnet 5.5 doing the work with Opus on call.
+3. You get: The changes before any edit, then Sonnet doing the work with Opus on call.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -54,9 +54,9 @@ read code     edits + tests   look up docs
 
 ## Background
 
-The $20 plan now runs your whole session on Opus 5.5 by default. To make your quota last longer, switch the main session to Sonnet 5.5 and keep Opus on call with `/advisor`.
+The $20 plan now runs your whole session on Opus by default. To make your quota last longer, switch the main session to Sonnet and keep Opus on call with `/advisor`.
 
-Launch with `claude --model sonnet --advisor opus` to make Opus an advisor on the sidelines. Sonnet 5.5 keeps doing the work and calls Opus in at three moments:
+Launch with `claude --model sonnet --advisor opus` to make Opus an advisor on the sidelines. Sonnet keeps doing the work and calls Opus in at three moments:
 
 - Before committing to a plan: is it right?
 - When the same error keeps coming back: am I heading the wrong way?
@@ -64,7 +64,7 @@ Launch with `claude --model sonnet --advisor opus` to make Opus an advisor on th
 
 Opus reads the whole session and gives advice. Sonnet still writes the code.
 
-The advisor docs: https://code.claude.com/docs/en/advisor
+The advisor docs, with the setting that keeps `/advisor` on after Claude Code turns it off for Claude subscriptions: https://code.claude.com/docs/en/advisor
 
 The original text is in an image.
 

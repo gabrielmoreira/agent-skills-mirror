@@ -20,7 +20,8 @@ to fill a template. Features and feature requests are out of scope, even if a
 bug label is present.
 
 Read [investigation guidance](references/investigation.md) before gathering
-evidence. Production results use `schemas/issue-investigation.schema.json`.
+evidence, and [the writing guide](references/writing.md) before drafting findings
+or comments. Production results use `schemas/issue-investigation.schema.json`.
 The older draft contract, schema and examples remain offline regression fixtures,
 not publishable production records.
 
@@ -38,6 +39,21 @@ not publishable production records.
 4. Prefer new deductions or inspected evidence over restating the report.
    Check counterevidence and explain uncertainty. No decisive new information
    and an outstanding appropriate question can legitimately mean no action.
+
+## Write for both audiences
+
+Every new or revised finding needs a short, descriptive `title`, a concise
+technical explanation (`text` and public-safe `public_text`), and a
+`plain_language` takeaway. The composed message puts the technical explanation
+first, then **In plain language:** with the conclusion and remaining uncertainty.
+Also supply `investigation.plain_language_summary` for the dashboard's overview.
+
+Assume the reader has never seen this issue. Explain what fails, what the
+investigation actually established and what is still unknown. Define unavoidable
+jargon. Do not equate a log message with a successful user-visible result.
+Put file paths, exact log excerpts and source references in evidence details,
+not in the headline or plain-English summary. Keep facts and hypotheses distinct
+in both versions; simplifying must not increase certainty.
 
 ## Propose capabilities
 

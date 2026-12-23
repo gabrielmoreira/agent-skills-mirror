@@ -425,7 +425,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 **Steps:**
 1. **Resolve the brief and mode:** Pick `shorts` (9:16), `explainer` (16:9), or `demo` (a human screen recording supplied with `--capture`); apply mode defaults, overridable by flags.
 2. **Compose the script:** Generate scenes + narration (LLM when a key is present, else a deterministic outline from the brief).
-3. **Synthesize assets:** Narration via `oma-voice`, visuals via `oma-image` by default, key-free caption alignment, and for `demo` the ingested human recording. An `oma-slide` frame is used only for a scene whose `visual.ref` names an existing deck directory; stock (Pexels) and AIGC (Pixelle) visuals are reached with `--visual stock` or `--visual aigc` when their key is set. `--source web --url` adds URL context only; the CLI does not open or record a browser. Each provider degrades to a deterministic fallback.
+3. **Synthesize assets:** Narration via `oma-voice`, visuals via `oma-image` by default, key-free caption alignment, and for `demo` the ingested human recording. An `oma-slide` frame is used only for a scene whose `visual.ref` names an existing deck directory; stock (Pexels) visuals are reached with `--visual stock` when the key is set. `--source web --url` adds URL context only; the CLI does not open or record a browser. Each provider degrades to a deterministic fallback.
 4. **Build the render-spec:** Write `render-spec.json` (the determinism boundary) plus assets into the run directory.
 5. **Render:** Spawn the managed HyperFrames project (or MoneyPrinterTurbo) as a subprocess. A normal compositor or toolchain failure fails the run; the deterministic placeholder is available only through the explicit mock/test path (`OMA_VIDEO_MOCK=1`). A `demo` run needs `--polish` to pass the capture through the `Demo` composition, where personal information is masked; without it the output MP4 is the raw, unmasked capture.
 
@@ -497,16 +497,16 @@ oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is
 
 1. User types a prompt
 2. Hook checks if the prompt starts with a `/command` (if so, skip keyword injection; the command loads the workflow). A persistent slash command still writes that mode's state file
-3. Hook sanitizes input (strips code blocks, quoted strings, pasted system-echo blocks) then scans the `workflows` keyword lists in `.agents/hooks/core/triggers.json`. Those lists contain only the explicit names of `oma-mode`, `ultrawork`, and `work`. A reinforcement guard suppresses re-triggers if the same workflow fired 2+ times in the last 60 seconds.
+3. Hook sanitizes input (strips code blocks, quoted strings, pasted system-echo blocks) then scans the `workflows` keyword lists in `.agents/hooks/core/triggers.json`. Those lists contain only the explicit names of `oma-mode`, `ultrawork`, and `work`.
 4. If a match is found, check if the input matches informational patterns
 5. If informational (e.g., "what is ultrawork?"), filter it out (no workflow triggers)
-6. If the explicit name matches, inject `[OMA WORKFLOW: {workflow-name}]` and tell the agent to start that workflow immediately. When several explicit names match, the longest keyword wins, then declaration order
+6. If the explicit name matches, inject `[OMA WORKFLOW: {workflow-name}]` and tell the agent to start that workflow immediately. When several explicit names match, the longest keyword wins, then the earliest one
 7. The same explicit match writes the persistent-mode state file. Naming the mode inside a short question still starts it (`ultrawork로 해줄래?`). A question about the mode (`What is ultrawork?`) does not
 8. The agent reads the injected tag and loads the corresponding workflow file from `.agents/workflows/`
 
 ### Language section convention
 
-`.agents/hooks/core/triggers.json` uses a per-language section structure for `keywords`, `patterns`, and `informationalPatterns`:
+`.agents/hooks/core/triggers.json` uses a per-language section structure for `keywords` and `informationalPatterns`:
 
 | Section | Behavior |
 |---------|----------|
@@ -517,29 +517,6 @@ oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is
 Every section is always loaded: users prompt in whichever language they think in, and the `language` setting in `.agents/oma-config.yaml` controls only the response language. A keyword written in one language can only match a prompt containing that script, so merging all sections cannot fire on unrelated prompts.
 
 Word boundaries depend only on the keyword itself, never on `language`: ASCII keywords match whole words only (so "work" does not match "network", and "ulw" does not match a longer identifier), while keywords containing non-ASCII text match as substrings because CJK particles attach directly to the word ("디버그해줘").
-
-### Pattern field (raw regex) {#pattern-field-raw-regex}
-
-The detector can still compile a workflow `patterns` field: raw regex strings with `iu` flags, for multi-token intent that a keyword list cannot express. The shipped `workflows` table does not declare `patterns`. Every explicit name is also present in `keywords`, because a match counts as explicit only when the matched keyword text is in that workflow's `explicit` list.
-
-```jsonc
-{
-  "workflows": {
-    "ultrawork": {
-      "persistent": true,
-      "explicit": ["ultrawork", "ulw"],
-      "keywords": {
-        "*": ["ultrawork", "ulw"]
-      }
-    }
-  }
-}
-```
-
-Authoring rules:
-- Strings are compiled directly; escape backslashes once for JSON, once for regex (`\\b`, `\\s+`)
-- No automatic word-boundary wrapping; pattern authors handle `\b` themselves
-- Invalid regex is silently skipped at runtime (visible at config edit time via test failures)
 
 ### Informational pattern filtering
 
@@ -558,7 +535,7 @@ If the input matches both an explicit mode name and an informational pattern, th
 
 ### Workflows the keyword hook does not open
 
-Every workflow other than `oma-mode`, `ultrawork`, and `work` starts from its slash command. The procedure file stays in `.agents/workflows/`. `excludedWorkflows` names `stack-set`, `schedule`, and `convert`, so a keyword bank cannot route those three even if one is added later. `/explain` stays slash-only because "explain" is everyday vocabulary. Skill keyword hints in the same file are separate and still inject skill context.
+Every workflow other than `oma-mode`, `ultrawork`, and `work` starts from its slash command. The procedure file stays in `.agents/workflows/`. `/explain` stays slash-only because "explain" is everyday vocabulary. Skill keyword hints in the same file are separate and still inject skill context.
 
 ---
 

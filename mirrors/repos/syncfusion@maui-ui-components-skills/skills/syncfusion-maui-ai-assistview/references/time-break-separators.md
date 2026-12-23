@@ -11,7 +11,7 @@
 
 ## Show Time Break
 
-Use `ShowTimeBreak` to enable or disable date-based separators between messages from different dates. The default value is `false`.
+Use `ShowTimeBreak` to enable or disable date-based separators between messages from different dates. The default value is `true` (changed from `false`). Set it to `false` to hide the separators.
 
 ```xaml
 <syncfusion:SfAIAssistView x:Name="sfAIAssistView"
@@ -48,8 +48,6 @@ Use `TimeBreakTemplate` to replace the default separator UI with a custom `DataT
 </syncfusion:SfAIAssistView>
 ```
 
-The built-in label and separator styling can be customized with `AIAssistStyle` properties.
-
 ---
 
 ## Scenarios
@@ -68,7 +66,7 @@ The built-in label and separator styling can be customized with `AIAssistStyle` 
 
 ### Bindable Properties
 
-- `ShowTimeBreak` (`bool`, default: `false`) — Show or hide time break separators
+- `ShowTimeBreak` (`bool`, default: `true`) — Show or hide time break separators
 - `TimeBreakTemplate` (`DataTemplate`) — Custom template for the time break area
 
 ### Styling Properties

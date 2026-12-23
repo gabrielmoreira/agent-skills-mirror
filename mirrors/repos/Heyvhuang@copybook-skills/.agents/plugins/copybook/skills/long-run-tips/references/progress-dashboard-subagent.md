@@ -40,7 +40,7 @@ Every time you let Fable 5.2 run a long task on its own, have it vibe-code a qui
 
 Then give it a subagent that only builds dashboards:
 
-- Name it dashboard-builder, run it on Opus 5.5 at medium effort, and preload a design skill
+- Name it dashboard-builder, run it on Opus at medium effort, and preload a design skill
 - The first time, it asks what style you like and saves it to memory. After that, every dashboard fits your taste and the task at hand
 - Call it before every long task. It builds the dashboard in the background in a minute or two, and the main session keeps coding without stopping
 - The dashboard shows four things: task progress, what's stuck, questions waiting on you, and what it'll do by default if you don't answer

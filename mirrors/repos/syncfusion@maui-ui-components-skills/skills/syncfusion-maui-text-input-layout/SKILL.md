@@ -73,6 +73,8 @@ Use this skill when users need to:
 ### Hints and Assistive Labels
 📄 **Read:** [references/hints-and-labels.md](references/hints-and-labels.md)
 - Hint/floating label (Hint, ShowHint)
+- Custom hint view (HintView) for rich hint content such as icons and styled text
+- Hint truncation (HintLineBreakMode) to wrap or truncate long hint text
 - Fixed hint position (IsHintAlwaysFloated)
 - Helper text (HelperText, ShowHelperText)
 - Error text (ErrorText, HasError)

@@ -13,7 +13,14 @@ side panel](#in-a-side-panel).
 
 In a browser, the library, Settings and the toolbar around each artifact follow the browser language.
 Portuguese (`pt`, including `pt-BR` and `pt-PT`) uses Brazilian Portuguese, Chinese (`zh`) uses Simplified Chinese,
-and other languages use English. Each editor handles its own interface language. Your content stays as written.
+and other languages use English. An editor opens in the browser's language too, when it has it: Slides, Design, Data,
+Whiteboard and Motion include Chinese, Portuguese and about thirty other languages; Design systems include Simplified
+and Traditional Chinese, Portuguese and nine others. Docs and Sheets include Simplified Chinese.
+
+To use another language than the browser's, choose it in **Settings → Language**: English, Simplified Chinese or
+Brazilian Portuguese, for the home page, the toolbar and the editors. On your computer it is also `open-artifacts config
+set language zh-CN` (`config unset language` follows the browser again); on a site, the browser remembers it. To give
+one artifact's editor any language it has, add `?lang=ja-JP` to its address. Your content stays as written.
 
 ## What a folder is
 
@@ -59,20 +66,30 @@ From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts*
 ## Start from a template
 
 A template (or any type that asks for something at its start) opens a short form when you press **Use** on its card
-in **Templates**, or pick it under **New**: what it asks for, its ready-made requests to pick from, and files you drop on it. **Start** makes the
-artifact at once, with your files in its `sources/` folder, and what you filled in becomes the first request to the
-agent that builds it: hand it to an agent from the artifact's page, or copy the prompt there. See
-[Start one from the home page](custom-types.md#start-one-from-the-home-page).
+in **Templates**, or pick it under **New**. On screen is only what it takes to start: your material (paste a link or
+text, or drop files), **What to make** when the template offers several, the **Language**, and **Anything else** for
+what you want in your own words. Choices that work as they are wait under **More options**, which says what they are
+set to.
 
-To skip the form, use **Ask your agent** in the start form or the template's details. Leave **Output language** on
-**Auto** to use your usual language, or pick a language for the artifact and the reply. This browser remembers the
-choice for copied template prompts only. Press **Copy** and paste the prompt into your chat. You can add your request
-at the end before or after copying. The template's address (`open-artifacts://type/<id>@<marketplace>` for a
-marketplace template) tells the agent exactly which one to use. See [Use it](templates.md#use-it).
+**Prompt for your agent**, at the end of the form, is everything you filled in as one prompt, and it changes as you
+type. There are two ways to use it, and both give the agent exactly that text:
+
+- **Copy prompt**: paste it into any agent where you already work. It never waits for a required field: the prompt has
+  the agent ask you for what is missing. Copying leaves files behind; attach them in your chat.
+- **Start**: makes the artifact at once, with your files in its `sources/` folder and the prompt as its first request.
+  Hand it to an agent from the artifact's page, or copy the prompt there.
+
+**Language** is the language of the whole artifact and the agent's reply. **Auto** is the one you usually use with your
+agent; this browser remembers another choice for the next template. A template with a language field of its own (an
+output language, what to translate into) shows that one instead, and what you pick there is remembered for that template.
+See [Start one from the home page](custom-types.md#start-one-from-the-home-page).
+
+A template's details have **Ask your agent**, a prompt with only the template and the language: add your request in the
+box, press **Copy** and paste it into your chat. See [Use it](templates.md#use-it).
 
 **Use** on an official template that is not installed yet opens a single dialog that says what installs first and asks
-its form; **Install and start** installs it and makes the artifact, and **Install and copy**, in its prompt box,
-installs it and copies the box instead. A template from another marketplace or a connected
+its form; **Install and start** installs it and makes the artifact, and **Install and copy** installs it and copies
+the prompt instead. A template from another marketplace or a connected
 site shows first what it would install, read from its files, before you install it. The official templates show only
 while the official marketplace can be read; see [Templates on the home page](custom-types.md#templates-on-the-home-page).
 
@@ -107,7 +124,8 @@ by its own width, so it changes back as soon as it is wider again.
 - **Templates' dialogs and the start form take the whole panel:** a template's details, **Use**'s install-and-start, a
   third party's **Install …?**, **Add marketplace** and a type's start form. At the top **‹** and the name (with
   Official for the official marketplace's); then the template's picture, its line and what it is based on ("Based on
-  Docs, installed." or "not installed yet."), the fields; at the foot the note and the main button. **‹** cancels.
+  Docs, installed." or "not installed yet."), the fields and the prompt; at the foot **Copy prompt** and **Start**.
+  **‹** cancels.
   A template's details keep their buttons at the foot: **Use this template** across it, then **Install**, **Update**
   or **Uninstall**, with the reason one failed above them.
 

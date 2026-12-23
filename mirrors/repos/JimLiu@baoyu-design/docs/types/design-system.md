@@ -51,7 +51,7 @@ If a save stalls, keep the tab open and retry when connected. Check the warning 
 
 To back up the project, choose **Whole folder (.zip)** in the host's Export tab if downloads are allowed. You can cancel while the archive is being prepared. Review the count of skipped items, if shown. The browser handles larger transfers directly.
 
-The host can set the editor language. In a standalone link, add `?lang=ja-JP` (or `&lang=ja-JP` after an existing query). Available packs are `de-DE`, `es-ES`, `es-419`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR` and `pt-BR`. The editor falls back to English. File names, brand copy, comments and requests stay in the language you wrote them in.
+The editor opens in the browser's language when it has it, or in the one you choose in [Settings → Language](../settings.md#settings-on-the-home-page) or a host sets. To choose another, add `?lang=ja-JP` (or `&lang=ja-JP` after an existing query). Available packs are `de-DE`, `es-ES`, `es-419`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR`, `pt-BR`, `zh-Hans` and `zh-Hant`. The editor falls back to English. File names, brand copy, comments and requests stay in the language you wrote them in.
 
 ### Bring a design system over from claude.ai
 

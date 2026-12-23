@@ -125,8 +125,10 @@ steps:
   - run: msbuild App.csproj -p:Platform=${{ matrix.platform }} -p:Configuration=Release
 ```
 
-## copilot-instructions.md Pattern
-- Always create `.github/copilot-instructions.md` in new repos.
+## Repository Instructions Pattern (`AGENTS.md` / `copilot-instructions.md`)
+- Always create repository-level agent instructions in new repos — prefer
+  portable `AGENTS.md` at the repo root and/or `.github/copilot-instructions.md`
+  for GitHub Copilot surfaces.
 - Include: build/test commands, architecture overview, key conventions, gotchas.
 - Update when architecture changes significantly.
 

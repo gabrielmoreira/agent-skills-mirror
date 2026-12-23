@@ -1814,10 +1814,19 @@ accept an empty string to clear a previously-set value (#562):
   "mode": "agent",
   "title": "User-set thread title",
   "system_prompt": "You are a useful assistant.",
+  "role": "reviewer",
   "model_provider": "custom",
   "model_provider_id": "lm-studio"
 }
 ```
+
+`role` sets the thread's [session role](SESSION_ROLES.md): guidance about the
+work this conversation owns, recorded as one user-role message and fixed once
+the thread has a turn. The id resolves from the workspace or
+`$CODEWHALE_HOME`; `role_text` supplies the text instead and wins when both are
+present, and an empty `role` clears it. `POST /v1/threads` accepts the same two
+fields. A role does not replace the system prompt and cannot widen permissions,
+tools, paths, network access or approval policy.
 
 A `system_prompt` change applies from the next turn: a loaded engine is
 unloaded and rebuilt from the thread's history with the new prompt. Like a
@@ -2485,14 +2494,52 @@ receipt naming the thread; it is never rerouted to a new thread. An empty
 string on `PATCH` clears the destination. Create and update return `404` for
 an unknown thread and `409` for an archived one.
 
-Scheduled automations never run with `auto_approve`, `trust_mode` or
-`allow_shell`. An automation saved earlier with any of them is paused the first
-time the scheduler reads it; its stored settings are left as saved. `GET
-/v1/automations` and `GET /v1/automations/{id}` report such a record with
-`status: "paused"` and a `paused_reason` sentence, and
-`POST /v1/automations/{id}/resume` answers `400` with that sentence until a
-`PATCH` has set all three settings to `false`. Resuming is then a separate
-call.
+A scheduled run uses the `auto_approve`, `trust_mode` and `allow_shell` settings
+saved on the automation; each one is off when it was not set.
+
+**Who may grant more.** Tasks and automations run after the request that made
+them is gone, so only the owner, a client that presents the Runtime token, may
+give them `auto_approve`, `trust_mode`, `allow_shell`, a `permission_posture`
+above `accept-edits`, or a legacy `mode` that means full access. A run with a
+`destination_thread_id` uses that thread's settings instead, so only the owner
+may send work to a thread whose posture is above `accept-edits`, or that has
+`trust_mode` on, or that has `allow_shell` on when the host's settings turn it
+off. For web and mobile sessions, device client tokens, and every caller of a
+Runtime started with `--insecure-no-auth`:
+
+- `POST /v1/tasks`, `POST /v1/automations` and `PATCH /v1/automations/{id}`
+  answer `403` with `error.code: "owner_required"` when the task or the
+  resulting automation would have one of them, or would run in such a thread.
+  `POST /v1/triggers` answers the same for its `thread_id`. The message names
+  `destination_thread_id` when the thread is the reason. `allow_shell: true` on
+  the request is accepted only when the host's own `allow_shell` setting is on.
+  When the host leaves `allow_shell` unset, conversations have shell on, because
+  a person is there to answer its approval prompts, but new background tasks do
+  not, because they run with nobody watching.
+- Editing, running, resuming or adopting an automation that was saved with one
+  of them or with such a destination, running its missed occurrence, or
+  changing its missed-run policy, answers the same `403`. An edit that turns the
+  settings off, clears the destination or names an ordinary thread is accepted.
+- `PATCH /v1/threads/{id}`, and a history resume with permission overrides,
+  answer the same `403` when they would raise a thread above these limits while
+  an active or paused automation, a `pending` or `dispatching` trigger, or a
+  queued or running task runs in it. A paused automation counts because it can
+  still be resumed or run by hand. Assigning a `whale_id` to such a thread needs
+  a `permission_posture` within the limits in the same request. Lowering,
+  renaming and archiving the thread always work, and so does raising a thread
+  that has no such work.
+- Pausing, deleting and skipping a missed occurrence always work, and so does
+  canceling a trigger.
+
+Apart from these limits, web sessions, mobile sessions and device client tokens
+with `drive` intent act as the operator for conversations and turns: they can
+create a conversation or send a turn with any access the host allows.
+
+The destination is read when one of these requests arrives, not when a scheduled
+run starts. Saved automations and triggers do not record who made them, so if
+the owner raises a thread's access later, work already saved for it runs with
+the raised access. Before you raise a thread, review the automations and
+triggers that name it: `GET /v1/automations` and `GET /v1/triggers?thread_id=`.
 
 **Delayed triggers** (one-shot messages; the HTTP face of `send_later`)
 - `GET /v1/triggers?thread_id=&status=&limit=50` — newest first; `thread_id`
@@ -3475,8 +3522,8 @@ files itself.
 - `GET /v1/ssh`, `GET /v1/cloud` → `{supported: false, owner:
   "codewhale-control-plane", reason}`; `POST /v1/ssh/connect` and
   `POST /v1/cloud/attach` → `501`: SSH workspace provisioning and hosted
-  cloud computers belong to the Apps control plane (ASCII Box for Managed
-  Computer), not to a second authority inside Core
+  cloud computers belong to the Apps control plane, not to a second authority
+  inside Core
 
 A remote Codewhale is an `app-server --http` runtime with a token — that is the
 whole attach model. These routes describe and probe it; they never execute
@@ -4428,7 +4475,11 @@ refusal.
 
 The runtime API ships with a built-in dev-origin allow-list:
 `http://localhost:3000`, `http://127.0.0.1:3000`, `http://localhost:1420`,
-`http://127.0.0.1:1420`. To add additional origins (e.g.
+`http://127.0.0.1:1420`. That list applies only when the Runtime authenticates
+its callers. With `--insecure-no-auth` no other origin is allowed unless you
+list it, and a request that a browser sends from any other page gets `403`;
+programs that send no `Origin` or `Sec-Fetch-Site` header are unaffected. To add
+additional origins (e.g.
 when developing a UI on Vite's default `:5173`), use any of:
 
 - CLI flag (repeatable): `codewhale app-server --http --cors-origin http://localhost:5173`
@@ -4439,8 +4490,8 @@ when developing a UI on Vite's default `:5173`), use any of:
   cors_origins = ["http://localhost:5173"]
   ```
 
-User-supplied origins **stack on top of** the built-in defaults; they do not
-replace them. Wildcard origins are not supported — the explicit allow-list
+With authentication on, user-supplied origins **stack on top of** the built-in
+defaults; they do not replace them. Wildcard origins are not supported — the explicit allow-list
 model is preserved. Cross-origin preflights advertise only `Authorization`,
 `Content-Type`, `Accept`, `X-Codewhale-Runtime-Token`, and the compatibility
 `X-DeepSeek-Runtime-Token` request header; custom request headers are not

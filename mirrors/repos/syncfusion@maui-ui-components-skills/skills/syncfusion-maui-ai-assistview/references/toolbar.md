@@ -8,6 +8,7 @@ The toolbar appears at the top of `SfAIAssistView` and provides session-level co
 - [Toolbar Menu Options](#toolbar-menu-options)
 - [Temporary Chat Mode](#temporary-chat-mode)
 - [Chat Mode Events](#chat-mode-events)
+- [Export Button](#export-button)
 
 ---
 
@@ -205,3 +206,15 @@ private void OnChatModeChanged(object sender, ChatModeChangedEventArgs e)
                            ChatModeChanging="OnChatModeChanging"
                            ChatModeChanged="OnChatModeChanged" />
 ```
+
+---
+
+## Export Button
+
+Set `EnableExport = true` to add an export button to the toolbar. Users can copy the conversation as Markdown or JSON, or download it as a file.
+
+```xaml
+<syncfusion:SfAIAssistView ShowToolbar="True" EnableExport="True" />
+```
+
+See `references/export-conversation.md` for the menu, and the `Exporting` and `Exported` events.

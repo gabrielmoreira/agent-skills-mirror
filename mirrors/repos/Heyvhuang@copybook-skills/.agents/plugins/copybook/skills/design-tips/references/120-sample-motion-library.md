@@ -24,7 +24,7 @@ Read https://github.com/showheyohtaki/motion-prompt and install the motion-promp
 
 ## Background
 
-Give Opus 5.5 a clickable motion dictionary: 120 moving samples, each labelled with its name and a ready-made prompt. Click the ones you like, and Claude Code builds them into your video or site.
+Give Opus a clickable motion dictionary: 120 moving samples, each labelled with its name and a ready-made prompt. Click the ones you like, and Claude Code builds them into your video or site.
 
 Five packs: motion graphics, camera moves and transitions, UI components, landing page and web effects, and photo looks and lighting.
 

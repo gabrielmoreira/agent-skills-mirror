@@ -57,10 +57,10 @@ Replace the default assist button with custom design:
 <smartScheduler:SfSmartScheduler x:Name="smartScheduler">
     <smartScheduler:SfSmartScheduler.AssistButtonTemplate>
         <DataTemplate>
-            <Grid BackgroundColor="#6750A4" 
-                  WidthRequest="60" 
-                  HeightRequest="60"
-                  CornerRadius="30">
+            <Grid BackgroundColor="Transparent" 
+                  WidthRequest="60" HeightRequest="60">
+                  <Border BackgroundColor="#6750A4" StrokeShape="RoundRectangle 30" />
+
                 <Label Text="AI"
                        FontAttributes="Bold"
                        FontSize="20"
@@ -83,9 +83,14 @@ smartScheduler.AssistButtonTemplate = new DataTemplate(() =>
         WidthRequest = 60,
         HeightRequest = 60
     };
-    
-    // Make it circular
-    grid.CornerRadius = 30;
+
+    // Grid has no CornerRadius. Use a Border with a rounded StrokeShape instead.
+    grid.BackgroundColor = Colors.Transparent;
+    grid.Children.Add(new Border
+    {
+        BackgroundColor = Color.FromArgb("#6750A4"),
+        StrokeShape = new RoundRectangle { CornerRadius = 30 }
+    });
 
     var label = new Label
     {
@@ -131,7 +136,7 @@ smartScheduler.AssistButtonTemplate = new DataTemplate(() =>
         StrokeShape = new RoundRectangle { CornerRadius = 30 },
         Padding = 16
     };
-    
+
     var label = new Label
     {
         Text = "🤖",
@@ -139,18 +144,34 @@ smartScheduler.AssistButtonTemplate = new DataTemplate(() =>
         HorizontalOptions = LayoutOptions.Center,
         VerticalOptions = LayoutOptions.Center
     };
-    
+
     button.Content = label;
-    
+
     // Add pulsing animation
     var animation = new Animation(v => button.Scale = v, 1, 1.1);
     animation.Commit(button, "Pulse", length: 1000, repeat: () => true);
-    
+
     return button;
 });
 ```
 
 ---
+
+## Voice Input
+
+Enable voice commands in the assist view. The default is `false`.
+
+```xml
+<smartScheduler:SchedulerAssistViewSettings EnableVoiceInput="True" ShowAssistViewBanner="True" />
+```
+
+```csharp
+scheduler.AssistViewSettings.EnableVoiceInput = true;
+```
+
+- `SchedulerAssistViewSettings.EnableVoiceInput` (`bool`, default `false`) is passed to the internal `SfAIAssistView`. It takes effect at runtime without recreating the control.
+- Requires the `Syncfusion.Maui.AIAssistView` package and an AI chat service registered in DI.
+- Speech permissions and per-platform speech behaviour are handled by `SfAIAssistView`. Add the microphone and speech-recognition permissions your platforms need, and confirm them in the AIAssistView documentation.
 
 ## Assist View Dimensions
 
@@ -172,7 +193,7 @@ Customize the height of the assist panel:
 smartScheduler.AssistViewSettings.AssistViewHeight = 420;
 ```
 
-**Default:** Adaptive based on platform and screen size
+**Default:** `-1`. A value of `-1` uses the full viewport height.
 
 **Recommendations:**
 - **Mobile (Phone):** 300-400 pixels
@@ -197,7 +218,7 @@ Customize the width of the assist panel:
 smartScheduler.AssistViewSettings.AssistViewWidth = 500;
 ```
 
-**Default:** Adaptive based on platform
+**Default:** `-1`. A value of `-1` uses 360 on Windows and macOS, and the full width on Android and iOS.
 
 **Recommendations:**
 - **Mobile (Phone):** Full width (or 90% of screen)
@@ -234,7 +255,7 @@ else // Desktop
 
 ### Header Text
 
-Change the assist view header text:
+Change the assist view header text. The default is `"AI Assistant"`.
 
 **XAML:**
 ```xaml
@@ -268,12 +289,12 @@ Fully customize header appearance:
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    
+
                     <Image Source="ai_icon.png" 
                            WidthRequest="24" 
                            HeightRequest="24"
                            Grid.Column="0"/>
-                    
+
                     <Label Text="AI Scheduler" 
                            FontSize="18"
                            FontAttributes="Bold"
@@ -281,7 +302,7 @@ Fully customize header appearance:
                            VerticalOptions="Center"
                            Grid.Column="1"
                            Margin="12,0,0,0"/>
-                    
+
                     <Button Text="✕" 
                             BackgroundColor="Transparent"
                             TextColor="White"
@@ -309,7 +330,7 @@ smartScheduler.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(()
             new ColumnDefinition { Width = GridLength.Auto }
         }
     };
-    
+
     var icon = new Image 
     { 
         Source = "ai_icon.png", 
@@ -317,7 +338,7 @@ smartScheduler.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(()
         HeightRequest = 24 
     };
     Grid.SetColumn(icon, 0);
-    
+
     var title = new Label 
     { 
         Text = "AI Scheduler",
@@ -328,7 +349,7 @@ smartScheduler.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(()
         Margin = new Thickness(12, 0, 0, 0)
     };
     Grid.SetColumn(title, 1);
-    
+
     var closeButton = new Button 
     { 
         Text = "✕",
@@ -337,11 +358,11 @@ smartScheduler.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(()
     };
     closeButton.Clicked += (s, e) => smartScheduler.CloseAssistView();
     Grid.SetColumn(closeButton, 2);
-    
+
     grid.Children.Add(icon);
     grid.Children.Add(title);
     grid.Children.Add(closeButton);
-    
+
     return grid;
 });
 ```
@@ -352,7 +373,7 @@ smartScheduler.AssistViewSettings.AssistViewHeaderTemplate = new DataTemplate(()
 
 ### Input Placeholder Text
 
-Customize the placeholder text in the input field:
+Customize the placeholder text in the input field. The default is `"Type here..."`.
 
 **XAML:**
 ```xaml
@@ -370,52 +391,34 @@ smartScheduler.AssistViewSettings.Placeholder = "Ask me to schedule meetings..."
 - "How can I help you today?"
 - "Schedule meetings naturally..."
 
-### AI System Prompt
+### Initial Input Text
 
-Configure the AI's behavior and instructions:
+Use `Prompt` to pre-fill the assist view input box. The default is `""`. It is not a system prompt. The system prompt is fixed in the control and cannot be changed.
 
 **XAML:**
 ```xaml
 <smartScheduler:SchedulerAssistViewSettings 
-    Prompt="You are a helpful scheduling assistant. Understand natural language and create appointments efficiently. Prioritize user preferences and suggest alternatives when conflicts arise." />
+    Prompt="Book a meeting tomorrow at 10 AM" />
 ```
 
 **C#:**
 ```csharp
-smartScheduler.AssistViewSettings.Prompt = @"
-You are a professional scheduling assistant for a corporate environment.
-- Understand natural language appointment requests
-- Check resource availability before booking
-- Detect and resolve scheduling conflicts
-- Suggest optimal meeting times
-- Respect working hours (9am-6pm)
-- Prioritize conference room capacity matching meeting size
-";
+smartScheduler.AssistViewSettings.Prompt =
+    "Book a meeting tomorrow at 10 AM";
 ```
 
-**Domain-Specific Prompts:**
+**Domain-Specific Initial Text:**
 
 **Healthcare:**
 ```csharp
-smartScheduler.AssistViewSettings.Prompt = @"
-You are a medical appointment scheduler.
-- Prioritize urgent cases
-- Respect doctor specializations and availability
-- Consider room equipment requirements
-- Suggest earliest available slots for patients
-- Handle appointment modifications sensitively
-";
+smartScheduler.AssistViewSettings.Prompt =
+    "Schedule a consultation tomorrow at 9 AM";
 ```
 
 **Education:**
 ```csharp
-smartScheduler.AssistViewSettings.Prompt = @"
-You are an academic scheduling assistant.
-- Understand class schedules and academic calendar
-- Respect room capacities and AV equipment needs
-- Avoid scheduling conflicts with exams and breaks
-- Suggest appropriate classroom assignments
-";
+smartScheduler.AssistViewSettings.Prompt =
+    "Book Room 205 next Monday at 10 AM";
 ```
 
 ---
@@ -445,7 +448,7 @@ Provide quick-action buttons for common tasks:
 public class ViewModel : INotifyPropertyChanged
 {
     private List<string> suggestedPrompts;
-    
+
     public List<string> SuggestedPrompts
     {
         get => suggestedPrompts;
@@ -468,7 +471,7 @@ public class ViewModel : INotifyPropertyChanged
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
-    
+
     protected void OnPropertyChanged(string propertyName)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
@@ -478,7 +481,7 @@ public class ViewModel : INotifyPropertyChanged
 
 **C# Direct Assignment:**
 ```csharp
-smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
 {
     "Find free time today",
     "Summarize my schedule",
@@ -491,7 +494,7 @@ smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<st
 
 **Corporate:**
 ```csharp
-smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
 {
     "Book conference room for 10 people",
     "Find time for project sync this week",
@@ -502,7 +505,7 @@ smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<st
 
 **Healthcare:**
 ```csharp
-smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
 {
     "Schedule patient consultation",
     "Find doctor's next available slot",
@@ -519,10 +522,10 @@ Update prompts based on context:
 public void UpdateSuggestedPromptsBasedOnTime()
 {
     var currentHour = DateTime.Now.Hour;
-    
+
     if (currentHour < 12) // Morning
     {
-        smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+        smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
         {
             "Summarize today's schedule",
             "Find free time this afternoon",
@@ -531,7 +534,7 @@ public void UpdateSuggestedPromptsBasedOnTime()
     }
     else // Afternoon/Evening
     {
-        smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+        smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
         {
             "Plan tomorrow's meetings",
             "Review remaining appointments",
@@ -649,7 +652,7 @@ smartScheduler.AssistViewSettings.AssistViewBannerTemplate = new DataTemplate(()
 
     grid.Children.Add(icon);
     grid.Children.Add(message);
-    
+
     return grid;
 });
 ```
@@ -709,7 +712,7 @@ public void ConfigureAdaptiveLayout()
 protected override void OnSizeAllocated(double width, double height)
 {
     base.OnSizeAllocated(width, height);
-    
+
     if (width > height) // Landscape
     {
         smartScheduler.AssistViewSettings.AssistViewWidth = width * 0.5;
@@ -755,24 +758,20 @@ public void ApplyCorporateBranding()
     smartScheduler.AssistViewSettings.AssistViewWidth = 550;
     smartScheduler.AssistViewSettings.AssistViewHeaderText = "Corporate Scheduler AI";
     smartScheduler.AssistViewSettings.Placeholder = "Schedule meetings, find rooms, check availability...";
-    
+
     // Suggested prompts
-    smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+    smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
     {
         "Book executive boardroom",
         "Find free time with CEO",
         "Check quarterly meeting schedule",
         "List today's client meetings"
     };
-    
-    // Corporate-specific AI prompt
-    smartScheduler.AssistViewSettings.Prompt = @"
-    You are a corporate scheduling assistant for [Company Name].
-    - Prioritize executive availability
-    - Respect meeting room hierarchies
-    - Suggest video calls for remote participants
-    - Maintain professional tone
-    ";
+
+    // Pre-fill the input box
+    smartScheduler.AssistViewSettings.Prompt =
+        "Book the executive boardroom tomorrow at 2 PM";
+
 }
 ```
 
@@ -783,23 +782,18 @@ public void ApplyHealthcareBranding()
 {
     smartScheduler.AssistViewSettings.AssistViewHeaderText = "Patient Scheduler";
     smartScheduler.AssistViewSettings.Placeholder = "Schedule appointments, check doctor availability...";
-    
-    smartScheduler.AssistViewSettings.SuggestedPrompts = new ObservableCollection<string>
+
+    smartScheduler.AssistViewSettings.SuggestedPrompts = new List<string>
     {
         "Next available with Dr. Smith",
         "Schedule consultation",
         "Check exam room availability",
         "List today's patients"
     };
-    
-    smartScheduler.AssistViewSettings.Prompt = @"
-    You are a medical appointment scheduler.
-    - Prioritize urgent and emergency cases
-    - Respect doctor specializations
-    - Consider room equipment (X-ray, ultrasound, etc.)
-    - Handle patient information sensitively
-    ";
-    
+
+    smartScheduler.AssistViewSettings.Prompt =
+        "Schedule a consultation tomorrow at 9 AM";
+
     // Show helpful banner
     smartScheduler.AssistViewSettings.ShowAssistViewBanner = true;
     smartScheduler.AssistViewSettings.AssistViewBannerTemplate = new DataTemplate(() =>

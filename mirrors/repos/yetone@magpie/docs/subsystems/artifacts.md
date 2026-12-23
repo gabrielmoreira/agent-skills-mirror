@@ -105,10 +105,11 @@ the gateway on loopback, so the server would see a local caller. The
 router tells it instead: `hubCall` sets `HubCaller.Base` for a caller that
 isn't `local` to `imageMCPBase` (`MAGPIE_PUBLIC_URL`, else the scheme and
 Host it called), and the Library passes it as `_meta["magpie/base"]` to
-this server alone (`HubBaseMeta`). The server keeps it only as an http(s)
-address with a host and a path at most, the path a proxy serves magpie
-under kept (`artifactBase`), and uses it for the text of its answers,
-never for access:
+this server alone (`HubBaseMeta`). Any base at all makes the caller an
+agent away (`artifactCaller.far`), also one that doesn't read as an
+address: it is the caller's own Host header. For the text of its answers
+the server keeps it only as an http(s) address with a host and a path at
+most, the path a proxy serves magpie under kept (`artifactBase`):
 
 - every address it answers is at that base (`artifactCaller.link`); the
   publish answer says so, and names `MAGPIE_PUBLIC_URL` when the base is
@@ -119,22 +120,45 @@ never for access:
   that magpie's computer doesn't have, is answered with why: the file is
   on the agent's computer, so pass the page as `html` and its files as
   `{text}`/`{base64}`, or put it in a folder mounted into both
-  (`artifactFarFile`). An absolute path magpie has is read as before;
+  (`artifactFarFile`). An absolute path magpie has is read as before,
+  except the ones no mounted folder holds (`farPrivate`, links followed):
+  anything hidden (`~/.ssh`, a project's `.env`), magpie's own folders, the
+  home's Library or AppData, and the system's (`/etc`, `/proc`, …);
+- `out_dir` is refused: an agent away writes no file on this computer;
 - `open_artifact` opens no browser on magpie's computer and answers the
   address to give the user.
 
 An agent on this computer is told no base and answered as before.
 
+A gateway key may use every MCP server unless it is limited to some, so a
+key that may use this one publishes the other files of this computer that
+magpie can read. Give a key for someone else an MCP list without
+`magpie-artifacts`.
+
+`out_dir` (`read_artifact`, `artifact_data`, `artifact_check`) is in the
+folder the agent works in or the temporary folder, once links are followed
+([artifacts_places.go](../../internal/gateway/artifacts_places.go),
+`outDir`). magpie runs outside an agent's sandbox, so a tool that wrote
+anywhere would be the way out of it. It is never a hidden folder (`.git`,
+`.ssh`), the home's Library or AppData, or all of the disk; it is held
+open as an `os.Root`, so a link made later doesn't lead out either; and a
+file already there isn't written over, except a screenshot by the next
+one. A `file_path` must be a regular file: a named pipe would hold the
+call for good.
+
 | Tool | Does |
 | --- | --- |
-| `publish_artifact` | Publishes a page from `file_path` (read on magpie's computer, relative to the agent's folder, `~` and `file://` read) or `html`, with `files` (a local path, `{text}`, `{base64}`, or null to remove one), `title`, `description`, `label` and `capabilities` ([Page runtime](#page-runtime)). With `id` it adds a version; with `version` it refuses a publish over a newer one. Answers the page's address. |
-| `artifact_guide` | How a page calls each capability (`db`, `user`, `artifact`, `assets`, `sample`, `comments`, `downloads`, `tts`, `dictation`, `mcp`, `files`, `room`, `permissions`): the calls' shapes, answers and error codes as the page runtime serves them, and what differs from claude.ai, for the ones `capabilities` names (a list or a declaration) or all of them ([guide.go](../../internal/artifact/guide.go), `Guide`). Publish's `capabilities` names each capability in a few words and points to it for the calls and declarations, and a db rule that doesn't read names the levels. Unlike publish it is not marked always loaded: an agent's tool search finds it when a page uses a capability (czr on Discord: both marked, the two cost ~2.4K tokens every turn of sessions that never made a page). `TestArtifactsAlwaysLoadedStaySmall` fails when another artifacts tool is marked or publish's `tools/list` entry passes 4000 bytes (6458 before the page calls moved here, 3836 after). `TestGuideNamesWhatRuntimeServes` fails when `runtime.js` serves a namespace (its `impls`) or a `user` call the guide lacks. The guide's opening says what a shared link serves its visitors (db, user and room, [Live sharing](#live-sharing)). |
-| `read_artifact` | What it is, its versions and files, its capabilities and how many documents its data holds, and the page as published, or one file with `path`, of the newest or a given version. |
-| `artifact_data` | The page's data, as its owner: `get`, `list`, `query`, `set`, `update`, `str_replace`, `delete`, `batch`, with the same paths, limits and errors as the page. A write is told to every open view of the page. |
-| `list_artifacts` | Newest first, with `query` over title and description and a `limit`. |
+| `publish_artifact` | Publishes a page from `file_path` (read on magpie's computer, relative to `root` or the agent's folder, `~` and `file://` read) or `html`, with `files` (a local path, `{text}`, `{base64}`, cross-artifact `{artifact, path, version?}`, or null to remove one), `edits` (targeted search-and-replace patches against an existing version), `title`, `description`, `label`, `icon`, `session_context`, `pin`, `contract` and `capabilities` ([Page runtime](#page-runtime)). With `id` and only metadata/pin fields, updates metadata in place without creating a new version. With `asset: true`, uploads `file_path`/`file_paths` (up to 32 files) to `/_blob/` or copies `asset_ids` from `from_id`. With `version` refuses a publish over a newer one. Answers the page's address. |
+| `artifact_guide` | How a page calls each capability (`db`, `user`, `artifact`, `assets`, `sample`, `comments`, `downloads`, `tts`, `dictation`, `mcp`, `files`, `room`, `paste`, `network`, `reads`, `embed`, `ui`, `trace`, `session`, `permissions`): the calls' shapes, answers and error codes as the page runtime serves them, and what differs from claude.ai, for the ones `capabilities` names (a list or a declaration) or all of them ([guide.go](../../internal/artifact/guide.go), `Guide`). Publish's `capabilities` names each capability in a few words and points to it for the calls and declarations, and a db rule that doesn't read names the levels. Unlike publish it is not marked always loaded: an agent's tool search finds it when a page uses a capability (czr on Discord: both marked, the two cost ~2.4K tokens every turn of sessions that never made a page). `TestArtifactsAlwaysLoadedStaySmall` fails when another artifacts tool is marked or publish's `tools/list` entry passes 4000 bytes (6458 before the page calls moved here, 3836 after). `TestGuideNamesWhatRuntimeServes` fails when `runtime.js` serves a namespace (its `impls`) or a `user` call the guide lacks. The guide's opening says what a shared link serves its visitors (db, user and room, [Live sharing](#live-sharing)). |
+| `read_artifact` | What it is (including `pinned`, `icon`, `session_context`, `contract`, assets and open comment count), its versions and files, its capabilities and how many documents its data holds, and the page as published, one file with `path`, up to 256 files with `paths`, or an uploaded asset with `asset_id`. Supports `out_dir` to write read files or assets to disk. |
+| `artifact_data` | The page's data, as its owner (or simulated at `as_level` `view`/`interact`/`admin`/`owner` with optional `as_user`): `get`, `list`, `query` (with `cursor` pagination), `set`, `update` (supports `{"__delete__": true}` at any object depth; rejected in `set` and arrays), `str_replace`, `delete`, `batch`, and `profiles` (`user_ids`). Supports `if_version` optimistic concurrency, `file_path` bulk import, and `out_dir` JSON export. A write is told to every open view of the page. |
+| `artifact_comments` | Reads, replies to, resolves, reopens, deletes, checks `status`, or long-poll `watch`es viewer comment threads on an artifact ([artifacts_comments_mcp.go](../../internal/gateway/artifacts_comments_mcp.go)). Single-thread reads include local file paths for comment image attachments. |
+| `artifact_check` | Verifies an artifact: `verify` runs static checks (doctype, title, script tag balance, JSON script blocks, broken relative/asset refs, undeclared `claude.use()` calls); `preview` also renders the page in a headless Chromium/Chrome browser over loopback CDP across `widths` and `theme` (`light`/`dark`), capturing console/page/network errors, broken images, horizontal overflow, and optional PNG screenshots in `out_dir`. The page is a model's, so Chrome keeps its own sandbox, and the preview's server, which every page open on this computer can ask, answers only at 127.0.0.1 under a random path (`artifactPreviewHandler`), with a token and a viewer of its own instead of the page's and the user's ([artifacts_check_mcp.go](../../internal/gateway/artifacts_check_mcp.go)). |
+| `artifact_room` | Broadcasts a live event (`send`, `topic` + optional `data` + optional `room`) to all open views of an artifact declaring `room`, or lists live connected `peers` and their presence. |
+| `list_artifacts` | Newest first, with `scope` (`all`, `mine`, `shared`, `pinned`, `files`, `assets`), `query` over title/description/icon, `limit`, and `cursor` pagination. |
 | `open_artifact` | Opens it in the user's browser (`proc.OpenBrowser`). |
 | `share_artifact` | Shares its newest version on usemagpie.ai, as Work › Artifacts' Share… does (`ShareLatest`), or with `stop` takes the link down (`Unshare`), only when the user asks; it answers the link. Shared already, it brings the link up to the newest version. It refuses an `@<n>`, and a link taken down on the site says so and isn't shared again by the same call ([Sharing](#sharing)). |
-| `delete_artifact` | Deletes it with every version, for good. |
+| `delete_artifact` | Deletes an artifact with every version for good, or with `asset_id`/`asset_ids` deletes only those uploaded `/_blob/` assets. |
 
 The server's `instructions` and the publish tool's description tell the
 agent when to make one: whenever a page would be clearer than text, or the
@@ -262,38 +286,140 @@ gateway, so an installed app works where magpie runs.
 
 ## Page runtime
 
-A page written for claude.ai's artifact runtime (contract 0.2.99) runs
-here as written: `window.claude.use(name)` is there before the page's own
-scripts, and resolves `db`, `user`, `artifact` (and `self`, its former
-name), `assets`, `sample`, `comments` ([Comments](#comments)), `downloads`, `tts` ([Reading
-aloud](#reading-aloud)), `dictation` ([Dictation](#dictation)), `mcp`
-([MCP](#mcp)), `files` ([Files](#files)), `room` ([Room](#room)) and the
+A page written for claude.ai's artifact runtime (contract `0.2.110`,
+`RuntimeContract`) runs here as written: `window.claude.use(name)` is there
+before the page's own scripts, alongside non-enumerable `window.claude.hot`
+(`snapshot`, `ready`, `accept`, `restart`, `data`, `from`, `gen`, `signal`)
+for in-memory hot-reload state and scroll/focus preservation across version
+updates (skipping password/hidden/file/autofill inputs). The shell mirrors
+magpie's theme setting (`light` / `dark` / `system`) onto
+`document.documentElement.dataset.theme` (`data-theme`). `use()` resolves `db`, `user`, `artifact` (and `self`, its former name),
+`assets`, `sample`, `comments` ([Comments](#comments)), `downloads`, `tts`
+([Reading aloud](#reading-aloud)), `dictation` ([Dictation](#dictation)),
+`mcp` ([MCP](#mcp)), `files` ([Files](#files)), `room` ([Room](#room)),
+`paste`, `network`, `reads`, `embed`, `ui`, `trace`, `session`, `endpoints`, `server`, `call`, `desktop` and the
 built-in `permissions`
 ([internal/artifact/runtime.js](../../internal/artifact/runtime.js),
 [runtime.go](../../internal/artifact/runtime.go),
 [caps.go](../../internal/artifact/caps.go),
 [db.go](../../internal/artifact/db.go),
+[session.go](../../internal/artifact/session.go),
+[endpoints.go](../../internal/artifact/endpoints.go),
+[server_sync.go](../../internal/artifact/server_sync.go),
+[desktop_perms.go](../../internal/artifact/desktop_perms.go),
 [artifacts_api.go](../../internal/gateway/artifacts_api.go),
 [artifacts_self.go](../../internal/gateway/artifacts_self.go),
 [assets.go](../../internal/artifact/assets.go),
 [svg.go](../../internal/artifact/svg.go),
 [artifacts_assets.go](../../internal/gateway/artifacts_assets.go),
-[artifacts_sample.go](../../internal/gateway/artifacts_sample.go)).
+[artifacts_sample.go](../../internal/gateway/artifacts_sample.go),
+[artifacts_reads.go](../../internal/gateway/artifacts_reads.go),
+[artifacts_session.go](../../internal/gateway/artifacts_session.go),
+[artifacts_endpoints.go](../../internal/gateway/artifacts_endpoints.go),
+[artifacts_endpoints_mcp.go](../../internal/gateway/artifacts_endpoints_mcp.go),
+[artifacts_server.go](../../internal/gateway/artifacts_server.go),
+[artifacts_call.go](../../internal/gateway/artifacts_call.go),
+[artifacts_desktop.go](../../internal/gateway/artifacts_desktop.go),
+[artifact_desktop.go](../../internal/gui/artifact_desktop.go)).
 
 Declaring:
 
 - `publish_artifact` takes `capabilities` as Claude's Artifact tool does
   (`ParseCapabilities`): left out, the version before's are carried
   forward; `{}` clears them; any other object is the whole set. A version
-  keeps the declaration it was published with (`Version.Capabilities`).
-- Every name in the contract is accepted and kept; only `ServedCaps` (`db`,
-  `user`, `artifact`, `self`, `assets`, `sample`, `comments`, `downloads`,
-  `tts`, `dictation`, `mcp`, `files`, `room`) are served, and the rest resolve null on the
-  page, as an unserved capability does on claude.ai. Declaring
+  keeps the declaration it was published with (`Version.Capabilities`) and
+  optional `Version.Contract`.
+- All 32 capability names in contract `0.2.110` are accepted and kept;
+  `ServedCaps` covers the 23 `claude.use()` namespaces above (plus `self`)
+  and the 7 browser device permissions (`camera`, `microphone`,
+  `geolocation`, `midi`, `motion`, `screenshare`, `speech`), which are
+  shimmed in `runtime.js`, consented via `permissions` in `shell.js`, and
+  delegated via dynamic `<iframe allow="...">` + hot-reload. Unserved
+  capabilities resolve null on the page, as on claude.ai. Declaring
   `permissions` is refused: it is built in. `db`'s `rules`, `user`'s
-  `scopes`, `artifact`'s `{"publish": false}` and `assets`' `upload`
-  (`"interact"` or `"admin"`) and `sample`'s `images` are checked at
-  publish.
+  `scopes`, `artifact`'s `publish` / `search` / `kind`, `assets`' `upload`,
+  `sample`'s `images` / `webSearch`, `comments`' `composer_only` /
+  `customAnchors`, `room`'s `topics` / `followView`, `network`'s `origins`,
+  `reads`' `sources` / `aliases`, `embed`'s `pins` / `frames`, `ui`'s
+  `composer`, `session`'s `model` / `system`, `endpoints`' OpenAPI `paths`
+  / `entry`, `server`'s `scope` / `entry`, `call`'s `voice` / `language` /
+  `model` / `canShare`, and `desktop`'s window geometry/title options are
+  checked at publish.
+- Cross-artifact read-only data (`reads`): `POST /a/<ref>/_api/reads`
+  (`get`/`query`, never mutates) and `GET /a/<ref>/_api/reads/events` (SSE)
+  serve live read-only snapshots of another local artifact's `db` declared
+  under `capabilities.reads`.
+- Persistent AI threads (`session`): `POST /a/<ref>/_api/session` (`list`,
+  `warm`, `send`, `stop`) and `GET /a/<ref>/_api/session/events` (SSE) keep
+  per-artifact threads in `<artifact>/sessions.json` and stream assistant
+  replies through the gateway's Messages routing under `SampleAgent`. A turn
+  goes on after the page is closed, so it spends the page's `sample` calls a
+  minute and waits in the same queue (2 running, 6 waiting, more refused with
+  `rate_limited`), and carries the newest 256 KiB of its thread.
+- What the viewer (`shell.js`) shows of a page's devices is what the frame's
+  `allow` holds, never what the page says it uses. A device given or taken
+  back opens the page again (`openAgain`), for `allow` counts from the next
+  navigation. Setting `src` at an address with a `#part` is none, so there
+  the frame is taken out and put in again.
+- `paste.read()` is answered only right after the viewer's click
+  (`navigator.userActivation`), allowed before or not.
+- Sandboxed HTTP endpoints (`endpoints`): `POST /a/<ref>/_api/endpoints`
+  validates `method`/`path` against the declared OpenAPI `paths`, executes
+  the artifact's handler (`_endpoints.js` or `entry`) inside an isolated
+  pure-Go `moejs` JS sandbox (32 MiB heap limit, 15s timeout) with `db`
+  bindings, strips `Set-Cookie`, and returns `{status, headers, body}`
+  which `runtime.js` wraps in a standard `Response`. The non-always-loaded
+  MCP tool `artifact_endpoints` exposes `get_endpoints`, `call_endpoint`,
+  and `run_script` to agents. Shared copies on `usemagpie.ai` serve
+  `POST /api/shares/<id>/rt/endpoints` backed by `ShareLive`'s SQLite store
+  (and declarative `x-response` definitions).
+- Local-first sync engine (`server`): `POST /a/<ref>/_api/server` and
+  `GET /a/<ref>/_api/server/events` (SSE) persist an idempotent operation
+  journal, materialized `state`, `computed` projections (optionally via
+  `_server.js` reducer in `moejs`), collaborative `texts` (set/splice), and
+  scoped `files` in `<artifact>/server.json`; `runtime.js` queues offline
+  ops in `unsent` (`localStorage`) and flushes automatically. Shared copies
+  on `usemagpie.ai` serve `POST /api/shares/<id>/rt/server` in `ShareLive`
+  SQLite and broadcast `{t: "server", seq}` over the live WebSocket.
+- Full-duplex voice session (`call`): `POST /a/<ref>/_api/call`
+  (shell-token-only) manages voice call sessions (`start`, `turn`,
+  `toolResult`, `config`, `end`) over Magpie's STT/LLM/TTS pipeline with
+  page tool calling and shared screen/camera frames; `shell.js` renders the
+  active `.call-bar` (Mute / Hang up) and relays all 11 contract events.
+  A turn is the page asking a model, so it counts with `sample`'s calls and
+  waits in their queue, and tools, frames and text have `sample`'s sizes
+  (`callTurn`, `callToolsOK`). The history sent is the newest
+  `artifactSampleText` of text and two frames, cut at whole turns. A page
+  keeps `artifactCallPageSess` calls; its oldest ends for one more, never
+  another page's.
+- Native desktop bridge (`desktop`): `POST /a/<ref>/_api/desktop` and
+  `GET /a/<ref>/_api/desktop/events` (SSE, shell-token-only) implement the
+  `claude.use("desktop")` surface (`fs`, `os`, `shell`, `window`,
+  `notification`, `screen`, `childProcess`, `pty`, `globalShortcut`, `Menu`,
+  `app.dock`, `tray`, `permissions`, `install`) plus CSS `app-region`
+  draggable-region tracking. Access is enforced across 3 persisted tiers
+  (`desktop_perms.json`): `default` (sandboxed `appdata/`), `app` (adds
+  project `FilesDir`, `shell`, `globalShortcut`), and `full` (Full Computer
+  Access with explicit red-warning confirmation for arbitrary `fs`,
+  `childProcess`, `pty`). Only the viewer sets the tier, in the shell's
+  question or its Permissions panel: it goes as the request's own `tier`
+  field, sent alone. What the page asks for goes as `module`/`method`/`args`,
+  which the shell relays with its token and the gateway never lets change the
+  tier. It is this computer's desktop: a browser signed in to magpie web
+  from elsewhere is refused, and its page isn't told of the capability.
+  `fs` and `shell` (`artifacts_desktop_fs.go`) open a folder below Full as
+  an `os.Root`, so no link leads out of it. In the project, `app` reads
+  anything but `.git` and writes no hidden file or folder: a git hook, an
+  agent's settings or an editor's tasks run commands, which is Full's.
+  `openPath` opens only what is shown (pictures, sound, video, PDF, text)
+  below Full, `trashItem` uses the system's trash and never deletes, and
+  `appdata/` holds 512 MiB. `os.info` leaves out the names of the computer
+  and the user, and a click-through window is refused, below `app`.
+  Commands (`artifacts_desktop_proc.go`) run in a `proc.Tree`, 64 at most,
+  and end when Full is taken back, when the artifact is deleted, or a minute
+  after its last tab closes. In Magpie's Wails v3 desktop build
+  (`internal/gui/artifact_desktop.go`), `install.request()` opens a real
+  native standalone `WebviewWindow` controlled via `DesktopWindowController`.
 
 On the page:
 
@@ -316,7 +442,10 @@ On the page:
   at a loopback Host, the artifact's own token, and a version declaring
   `db` (`artifactAPIOpen`), else `not_granted` or `revoked`.
 - `user.id()` is one id for the person at this computer (`viewerID`),
-  owner of every artifact here: `isOwner()` and `canEdit()` are true.
+  owner of every artifact here: `isOwner()`, `canEdit()` and
+  `can("data.write" | "files.write" | "assets.write" | "people.add")` are
+  true; `profiles(ids, {roles?})` accepts a single id or array and returns
+  frozen profile objects.
 
 The page publishing itself (`artifact`):
 
@@ -357,6 +486,10 @@ The page publishing itself (`artifact`):
   artifact here a ref names, by id, `/a/<id>` or a claude.ai
   `/artifact/<title>-<id>` link (host ignored), up to 200; it never
   rejects, and a ref naming nothing gets empty strings.
+- `search(query, {type?, cursor?})` (`POST /a/<ref>/_api/search`, exposed
+  when `{"artifact": {"search": true}}` is declared) searches artifacts on
+  this computer by title, description or id, paginated 20 per page, and
+  never rejects.
 
 Assets (`assets`), the files a page keeps for the people using it:
 
@@ -402,11 +535,15 @@ Assets (`assets`), the files a page keeps for the people using it:
 
 Sample (`sample`), the page asking a model:
 
-- `sample(input, opts)` resolves `{text, truncated, modelTierApplied,
-  modelApplied?}`, `sample.json` the value the answer holds, and
-  `limits()` what a call may carry. The input is a string or turns that
-  start and end on a user turn; turns of one role in a row are read as
-  one. A call is at most 256 KiB of text.
+- `sample(input, opts)` (aliased as `sample.sample`) resolves `{text,
+  truncated, modelTierApplied, modelApplied?}`, `sample.json` the value the
+  answer holds, and `limits()` what a call may carry (`images`,
+  `webSearch`, `tools`, `modelTiers`, `maxPromptBytes`). Declaring
+  `{"sample": {"webSearch": true}}` (or `{"maxSearches": 1..20}`) allows
+  `{webSearch: true}` on calls, attaching Anthropic's `web_search_20250305`
+  server tool; `{fast: "auto" | false}` is accepted too. The input is a
+  string or turns that start and end on a user turn; turns of one role in a
+  row are read as one. A call is at most 256 KiB of text.
 - Each round is `POST /a/<ref>/_api/sample` and goes into the gateway's
   own Messages handler (`sampleInner`) under the agent `artifacts`'s
   token, so it is routed, failed over, masked and counted in Usage as an
@@ -544,8 +681,21 @@ The store and API:
   (`CheckCommentText`). A thread opens again when a person writes in it,
   not when the agent answers; it goes with its last comment.
 - `POST <page>/_api/comments`, JSON as `text/plain` with `t` the token
-  and `op`: list, create, reply, resolve, delete (a thread, or one
-  comment), send, stop and can. Local callers at a loopback Host only.
+  and `op`: list, create, reply, edit (shell-only, editing the viewer's own
+  comment), resolve, delete (a thread, or one comment), send, stop and can.
+  Image attachments (up to 4 per comment, JPEG/PNG/WebP/GIF, 5 MiB max)
+  upload via `POST <page>/_api/comment-image` and serve via
+  `GET <page>/_api/comment-image/{img}?t=<shell token>`. Local callers at a
+  loopback Host only.
+- Declaring `{"comments": {"customAnchors": true}}` mounts
+  `comments.customAnchors(handlers)` (`compose`, `open`, `placed`,
+  `domAnchor`, `enterMode`, `exitMode`, `openClaude`, `stopClaude`,
+  `release`, `areas`) and `comments.ui({change, move?})` (`set`, `focus`,
+  `domAnchor`, `release`), bridged to the viewer shell. The shell passes
+  threads on, and `stopClaude`, only when magpie says the version shown
+  declares it (`customAnchors` in the list's answer, `page` on a stop): any
+  page can post what the runtime does. A card the page opens takes no
+  click for its first moment, as its composer does.
 - A page's own token, from a version declaring `comments` in full, may
   ask `can` only; a write with it is `consent_required`. The page's
   create, reply, resolve and delete go to the shell (`comment`), which
@@ -637,13 +787,13 @@ Sending to the agent:
 
 `downloads.save({filename, data})` hands the viewer a file through the
 shell, so it is served only where comments are: a page in its shell.
-- The runtime checks the call as contract 0.2.99 has it: the name (a
+- The runtime checks the call as contract `0.2.110` has it: the name (a
   string of at most 512 characters, cleaned of path, invisible
   characters and runs of space, cut to 240 bytes), the extension's
-  allowlist (`mov` is `not_signed`: a page's file has no content
-  credentials), data as a string, Blob, ArrayBuffer or view, at most
-  64 MiB, and no `request` (`request_unknown`). The extension gives the
-  type.
+  allowlist (including `.ics`; `mov` is `not_signed`: a page's file has no
+  content credentials), data as a string, Blob, ArrayBuffer or view, at
+  most 64 MiB, and `request` matched against active shell export requests
+  (`request_unknown` otherwise). The extension gives the type.
 - The shell checks the name and size again, since a page can post to it
   without the runtime, and asks the viewer: "Save “name”?" with its size,
   Cancel and Save. One file at a time (a second is `rate_limited`); Save
@@ -682,10 +832,13 @@ Like downloads it is served only in the shell.
   claimed ends it as `viewer_stopped`, and for 6 seconds after a new
   speak is `no_gesture` with `retryAfterMs`, a click or not. A page left
   hidden ends it (`hidden`), and one paused for 5 minutes (`time_limit`).
-- `language` is checked and kept, not sent: OpenAI's speech models tell
-  the language from the text. While the viewer dictates, `speak` and
-  `add` reject `busy`, and a dictation that starts ends the reading
-  (`interrupted`).
+- `active()` is synchronous boolean (`tstate !== "idle"`), `languages()`
+  returns supported BCP-47 tags, `soundButton(el, {tone?})` mounts or
+  removes a shell mute toggle over `el`, `mute()` stops playback and mutes,
+  and `onSound(fn)` reports `{drawn, on}`. `language` is validated (BCP-47)
+  and forwarded to `/_api/tts` (passed as `instructions` on `4o` speech
+  models). While the viewer dictates, `speak` and `add` reject `busy`, and
+  a dictation that starts ends the reading (`interrupted`).
 
 ### Dictation
 
@@ -715,8 +868,8 @@ served only in the shell, in a browser with `MediaRecorder`.
   phrase records while one is sent, so nothing said is lost.
 - The route takes the shell's token alone, for a version that declares
   `dictation`, a recording of 1 byte to 8 MiB in a browser's format
-  (webm, ogg, mp4, wav), and a language of two letters with an optional
-  region. It asks Settings › Models › Speech's
+  (webm, ogg, mp4, wav), and a BCP-47 language tag
+  (`^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}){0,4}$`). It asks Settings › Models › Speech's
   speech-to-text model (`AudioModel(catalog.ServesTranscription)`,
   Automatic the first one a provider serves) through `transcribe` as
   the `artifacts` agent, so masking, routing and Usage are the
@@ -772,8 +925,18 @@ served only in the shell.
   (`cache: {storedAt, revalidating}`), refetches when stale, polls at
   `refetchInterval` (30s at least, paused while the page is hidden, with
   a catch-up when it shows again), and holds at most 64 watches.
-- Not served: Claude's own servers for an artifact (`kind: "artifact"`)
-  and file arguments (`$file` rejects `capability_disabled`).
+- File arguments (`$file`) are served when the artifact version also
+  declares `assets` or `files` (`listTools()` includes `fileArgs: true`,
+  and `artifacts_pagemcp.go` resolves `{$file: assetId | {asset} | {path}}`
+  with optional `encoding: "utf8" | "base64" | "dataUrl"`); otherwise
+  `$file` rejects `capability_disabled`. A project path needs the viewer's
+  `files` consent: magpie alone decides which input reads one, refuses the
+  call with `files_consent_required` and nothing read, and the shell asks
+  and calls again with `files: true` (a watch never asks: it hears
+  `approval_required`). The MCP approval dialog also offers
+  "Allow once" alongside "Allow" and "Don't allow": it is for the call that
+  asked, and one that waited on the same question asks again. Claude's own
+  artifact-scoped servers (`kind: "artifact"`) are not served yet.
 
 ### Files
 
@@ -845,6 +1008,13 @@ sharing](#live-sharing)), on the same wire.
 - The socket is dialled again with a backoff (1s to 30s) and every room
   joined again; `onConnection` says when it drops. The artifact deleted
   closes it with 4001, which ends the room for good (`revoked`).
+- Follow & session bridge: `onFollow(fn, onError)`, `followControls()`
+  (resolving `"none"`), and (when `{"room": {"followView": true}}` is
+  declared) `follow(fn?)` track a peer's presence/viewport and exit on
+  trusted user input. In the local viewer shell, `canSendToClaudeSession()`
+  reports `"available"` or `"no_session"` and `sendToClaudeSession(data,
+  {deliver, attachPresence, onStatus})` stages or (after viewer
+  confirmation) sends structured JSON to the artifact's agent session.
 - Nothing is kept: a page that needs state for a late joiner keeps it
   in `db`.
 
@@ -1125,8 +1295,19 @@ magpie:
 - `shareMu` is held over each talk with the site, so a click and a publish
   at once never make two links; the store's own lock is taken only for
   share.json's write.
-- The site is `MAGPIE_SHARE_SITE`, else usemagpie.ai; in a test with no
-  `MAGPIE_SHARE_SITE` sharing is off, so a test never reaches the network.
+- A new share goes to `ShareSite`: `MAGPIE_SHARE_SITE`, else the site set in
+  share_site.json, else usemagpie.ai; in a test with neither, sharing is
+  off, so a test never reaches the network. A share_site.json that doesn't
+  read shares nowhere, rather than on the public site.
+- share.json keeps the `site` a share was made on, and every later call
+  about it (a new version, its assets, its access, taking it down) goes
+  there: its token is never sent to another site, and changing the site
+  moves new shares only. One from before `site` was kept has it in its link.
+- `shareAsk` asks over https, or plain http to this computer and the local
+  network by the address's own words (`shareReachable`), and follows no
+  redirect to another host or scheme. An answer over `maxShareAnswer` is an
+  error, never cut. Only a 404 that says "no such shared page" means the
+  share is gone; any other keeps its token.
 
 ### Live sharing
 
@@ -1198,6 +1379,104 @@ usemagpie.ai, so its visitors use it together
   `POST /api/shares/<id>/owner` gives a one-time code in the link's
   hash, which the link's page trades for an owner key its browser
   keeps.
+
+## Viewer Shell Controls, Work › Artifacts Organization & Offline Libraries
+
+- **Viewer Shell management API (`POST /a/<ref>/_api/shell`)**:
+  authenticated solely by `ShellToken` (never reachable with a page
+  token). Supports `source` (inspect all files in the shown version),
+  `export` (`html` or `zip` archive via `archive/zip`), `meta` (rename,
+  pin, archive, folder), `duplicate`, `stats` (`ArtifactStats`:
+  versions/db/assets footprint), `clear` (`db` or `assets`), and
+  `delete`.
+- **Viewer Shell UI (`shell.js`, `shell.css`)**:
+  - Floating toolbar `More` (`⋯`) menu: per-artifact theme switcher
+    (`System` / `Light` / `Dark`, mirrored onto shell `data-theme` and
+    forwarded to the iframe via `{type: "theme"}`), responsive viewport
+    width preview (`Full` / `1280px` / `700px` / `400px`), Source viewer
+    drawer with file tabs and Copy, Find in page (`Cmd/Ctrl+F`, bridged
+    to `runtime.js` text-node `<mark>` highlighting), Export HTML / ZIP,
+    Print, Rename, Duplicate, Permissions & storage dialog (with live DB
+    and Assets storage stats + Clear buttons), and Delete.
+  - Comment enhancements: drag-box area comments (`>= 12px` pointer drag
+    in comment mode produces `{path, x, y, w, h}` validated in
+    `CheckAnchor`), voice dictation button in comment composer when
+    browser `SpeechRecognition` is available, comments drawer author
+    (`All` / `You` / `Agents`) and text filters, Copy comment deep-link
+    (`#comment=<threadId>`), and automatic deep-link opening on load.
+  - Live `room` Follow Me bar: when peers are online in a `room`
+    declaring `followView: true`, `room.followControls()` resolves
+    `"host"` inside the viewer shell and a top bar lets viewers follow
+    or stop following peers.
+- **Work › Artifacts GUI & CLI parity (`internal/gui/artifacts.go`,
+  `internal/gui/assets/plugins/library/artifacts.js`,
+  `internal/cli/artifacts_cli.go`)**:
+  - `GET /api/artifacts` includes `pinned`, `folder`, `archived`,
+    `icon`, and storage stats (`dbDocs`, `dbBytes`, `assetFiles`,
+    `assetBytes`, `totalBytes`).
+  - `POST /api/artifacts/meta`, `POST /api/artifacts/duplicate`, and
+    `POST /api/artifacts/clear` are matched by `magpie artifacts
+    pin|unpin|rename|folder|archive|unarchive|duplicate|clear`.
+  - Work › Artifacts supports filter chips (`All`, `Pinned`, `Shared`,
+    `Archived`, plus dynamic folder pills), pinned-first sorting, row
+    management dialogs (Rename, Move to folder, Storage & data), and a
+    reopenable onboarding Guide toggle.
+- **Offline bundled libraries (`GET /a/_libs/{name}`,
+  `internal/artifact/libs.go`)**:
+  - Serves zero-dependency Magpie-authored offline scripts
+    (`chart.js`, `grid.js`, `mermaid.js`, `marked.js`) and
+    `manifest.json` with CORS and `nosniff`, plus optional local disk
+    overrides placed in `~/.magpie/artifacts/_libs/`.
+  - It is guarded as an artifact's files are: this computer's browser at
+    its own name, or one elsewhere while magpie is on the network, and
+    served under the page's sandbox CSP, so a file opened in its own tab
+    runs nothing at the gateway's origin. The manifest lists the local
+    files only to a program on this computer (no `Origin`), since any
+    website's sandboxed frame reads what an artifact's page does.
+
+## Sharing Collaboration, ACL, Remix & Artifact Types Ecosystem (Phase 6)
+
+- **Fine-grained sharing ACL & invites (`site/live.js`, `site/shares.js`)**:
+  - Shares keep `access` (`"anyone"` or `"invited"`) and `default_role`
+    (`"view"`, `"comment"`, `"interact"`, `"edit"`, `"admin"`).
+  - `GET/PATCH /api/shares/<id>/access` manages per-visitor or hashed-email
+    ACL entries (`share_acl`), `POST/DELETE /api/shares/<id>/links` mints
+    one-time or bounded-use expiring invite links (`share_links`, redeemed
+    atomically via `#invite=<token>` in `POST /api/shares/<id>/session`),
+    and `POST /api/shares/<id>/requests` + `/requests/<reqId>` lets viewers
+    request access and owners approve/deny.
+  - Shared live collaboration adds `POST /api/shares/<id>/rt/comments`
+    (`share_comments` in `ShareLive` SQLite with real-time `{t: "comments"}`
+    WebSocket broadcast), Follow Me peer toggles on `.peers`, a **Remix**
+    button backed by `GET /api/shares/<id>/bundle`, an inline pure-SVG **QR**
+    modal, and rich OpenGraph social preview cards at `GET /a/<id>/og.svg`
+    (with `og:image`, `og:type`, `og:url`, `twitter:card`).
+- **Self-hosted sharing server & Remix import (`internal/artifact/share.go`,
+  `internal/gui/artifacts.go`, `internal/cli/artifacts_cli.go`,
+  `internal/gateway/artifacts_mcp.go`)**:
+  - `SetShareSite` / `ConfiguredShareSite` persists a custom sharing base
+    URL in `<artifacts>/share_site.json` (`MAGPIE_SHARE_SITE` env takes
+    precedence, empty resets to `https://usemagpie.ai`), exposed via
+    `POST /api/artifacts/share-site` and `magpie artifacts share-site`.
+  - `ImportShared` downloads `/api/shares/<id>/bundle` (supporting
+    `#invite=<token>`) and imports it as a fresh local artifact (`POST
+    /api/artifacts/import`, `magpie artifacts import`, and `share_artifact`
+    `action: "import"`). The page is a stranger's, so it keeps only
+    `SharedCaps`, whatever the site says it declares: no `files`, `mcp`,
+    `sample`, `call` or `desktop`.
+  - `GetShareAccess`, `SetShareAccess`, and `CreateShareInviteLink` expose
+    ACL & one-time invite link management via `POST /api/artifacts/share-access`,
+    `magpie artifacts share-access`, and `share_artifact`.
+- **Artifact Types Ecosystem (`internal/artifact/types.go`,
+  `internal/artifact/guide.go`)**:
+  - Seven built-in starter manifests matching Claude Artifacts' type
+    ecosystem: `docs`, `slides`, `design`, `sheets`, `data`, `whiteboard`,
+    and `3d` — each with recommended capabilities, offline bundled
+    libraries, design conventions, and working zero-CDN starter HTML.
+  - Exposed through `artifact_guide` (`type` / `capabilities: ["types"]`),
+    `publish_artifact` (`type`), `POST /api/artifacts/new`, `magpie
+    artifacts types` / `magpie artifacts new <type> [title]`, and Work ›
+    Artifacts' "New from template" picker.
 
 ## Verification
 

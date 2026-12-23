@@ -1,6 +1,6 @@
 ---
 name: syncfusion-maui-datagrid
-description: Implements and customize Syncfusion .NET MAUI DataGrid (SfDataGrid) for displaying tabular data. Use when working with MAUI data grids, SfDataGrid, tabular data display, data binding to grids, or column configuration. Covers editing cells, sorting, filtering, grouping, paging, exporting to Excel/PDF, row operations, selection, and summaries.
+description: Implements and customize Syncfusion .NET MAUI DataGrid (SfDataGrid) for displaying tabular data. Use when working with MAUI data grids, SfDataGrid, tabular data display, data binding to grids, or column configuration. Covers editing cells, undo/redo, validation, sorting, filtering, filter row, grouping, summaries, paging, exporting to Excel/PDF, clipboard, row operations, swiping, selection, scrolling, context menu, tooltips, and master-details.
 metadata:
   author: "Syncfusion Inc"
   version: "36.1.28"
@@ -25,6 +25,11 @@ Use this skill when you need to:
 - Customize grid appearance and behavior
 - Optimize performance for large datasets
 - Implement master-detail views or custom row templates
+- Add a filter row, column menu, context menu, tooltips, or merged cells
+- Copy, cut and paste cells, undo/redo edits, or add a new-row entry row
+- Customize scrolling, swiping, pull to refresh, or load more
+- Save and restore grid state (serialization)
+- Apply data-driven (conditional) styles
 
 ## Component Overview
 
@@ -133,7 +138,8 @@ Use this skill when you need to:
 
 ### Selection & Navigation
 📄 **Read:** [references/selection.md](references/selection.md)
-- Selection modes (Single, Multiple, SingleDeselect, None)
+- Selection modes (Single, Multiple, SingleDeselect, Extended, None)
+- Selection unit (Row, Cell, Any), SelectCell/SelectCells, GetSelectedCells
 - Row and cell selection
 - Selection events (SelectionChanging, SelectionChanged)
 - Programmatic selection
@@ -220,6 +226,51 @@ Use this skill when you need to:
 - Common event scenarios
 - Event handling patterns
 - Performance monitoring
+
+### Column Types, Properties and Related Features
+Read the file that matches the task:
+- [references/column-types.md](references/column-types.md) — Text, CheckBox, Image, Template, Date, Numeric, Percent, Currency, TimePicker, Hyperlink columns
+- [references/column-types-advanced.md](references/column-types-advanced.md) — ComboBox, Picker, MultiColumnComboBox, IItemsSourceSelector
+- [references/column-properties.md](references/column-properties.md) — DisplayBinding, CellTemplate, header template, Format, CultureInfo, padding, alignment
+- [references/column-sizing.md](references/column-sizing.md) — ColumnWidthMode, DataGridColumnSizer
+- [references/column-menu.md](references/column-menu.md) — ShowColumnMenu, ColumnMenuItems
+- [references/column-stacked-headers.md](references/column-stacked-headers.md) — multi-level stacked headers
+- [references/column-unbound.md](references/column-unbound.md) — unbound columns (expression, QueryUnboundColumnValue)
+
+### Editing, Validation and Rows
+- [references/undo-redo.md](references/undo-redo.md) — AllowUndoRedo, UndoRedoController, CellUndoing/CellRedoing
+- [references/data-validation-customization.md](references/data-validation-customization.md) — ErrorIconTemplate, ErrorTipTemplate, validation in details view
+- [references/add-new-row.md](references/add-new-row.md) — AddNewRow, position, text, defaults, commit/cancel
+- [references/unbound-row.md](references/unbound-row.md) — unbound rows, GetUnboundRowAtRowIndex, InvalidateUnboundRow
+- [references/clipboard-operations.md](references/clipboard-operations.md) — copy/cut/paste, events, DataGridCopyPasteController
+- [references/swiping.md](references/swiping.md) — swipe templates, events, SwipeOffsetMode, swipe to delete
+
+### Filtering, Search and Summaries
+- [references/filter-row.md](references/filter-row.md) — FilterRowPosition, editors, conditions, custom renderers
+- [references/filtering-ui.md](references/filtering-ui.md) — DataGridFilterMode, FilterIconTemplate, popup styling
+- [references/summaries.md](references/summaries.md) — summary templates, TitleColumnCount, custom aggregate
+
+### Scrolling and Data Loading
+- [references/scrolling.md](references/scrolling.md) — ScrollingMode, diagonal scrolling, scrollbars, over-scroll, scroll state
+- [references/load-more.md](references/load-more.md) — LoadMoreOption, position, custom load more view
+- [references/pull-to-refresh.md](references/pull-to-refresh.md) — transition type, progress indicator
+- [references/data-binding.md](references/data-binding.md) — LiveDataUpdateMode, SetCellValue, CanMaintainScrollPosition
+
+### Export Details
+- [references/export-to-excel.md](references/export-to-excel.md) — Excel options, styles, RowExporting/CellExporting, DetailsView
+- [references/export-to-pdf.md](references/export-to-pdf.md) — PDF options, styles, header/footer, events
+
+### Views, Menus and Styling Details
+- [references/master-details.md](references/master-details.md) — relations, details events, DataTable relations
+- [references/merged-cells.md](references/merged-cells.md) — CoveredCells, merge by content
+- [references/context-menu.md](references/context-menu.md) — header, record, group and summary menus, events
+- [references/tooltip.md](references/tooltip.md) — tooltips, custom views, delay
+- [references/serialization.md](references/serialization.md) — save and restore grid state
+- [references/empty-view.md](references/empty-view.md) — EmptyView and EmptyViewTemplate
+- [references/styling-elements.md](references/styling-elements.md) — TargetType per element, hover highlighting
+- [references/conditional-styling.md](references/conditional-styling.md) — converter-based row, cell and summary styling
+
+> Several of these topics also have a short section in the broader files above (for example `advanced-features.md`). Prefer the dedicated file listed here.
 
 ### Localization
 📄 **Read:** [references/localization.md](references/localization.md)

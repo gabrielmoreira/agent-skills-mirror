@@ -5,7 +5,7 @@ The cache expires without warning: the status line shows minutes left, then what
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, with the prompt-caching doc link from the tip.
+2. Send it to Opus in Claude Code, with the prompt-caching doc link from the tip.
 3. You get: A status line showing the cache's minutes left, then the tokens your next message will re-cache.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -39,7 +39,7 @@ The official docs have a few more things I didn't know:
 - Editing CLAUDE.md mid-session doesn't break the cache, but the edit doesn't apply either until /clear, /compact or a restart.
 - Went down the wrong path and want a redo? /rewind back and it can pick up the cache you already had; /compact builds a new one.
 
-Send this prompt and the doc to Opus 5.5: https://code.claude.com/docs/en/prompt-caching
+Send this prompt and the doc to Opus: https://code.claude.com/docs/en/prompt-caching
 
 ## Source
 

@@ -126,8 +126,8 @@ computer.
 
 ## Grok Bot and the Agents Window
 
-Only for Grok Build on your own computer. Grok Bot runs its agents in a cloud machine, where the artifact pages on
-`127.0.0.1` cannot be reached. Grok Build's desktop Agents Window was not checked: it reads Cursor's plugin format
+This plugin is only for Grok Build on your own computer. Grok Bot, whose Bots work on a cloud computer, has
+[its own plugin](../grok-bot/README.md). Grok Build's desktop Agents Window was not checked: it reads Cursor's plugin format
 (`.cursor-plugin/`), which this folder does not carry.
 
 ## What was checked

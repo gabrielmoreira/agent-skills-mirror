@@ -11,6 +11,8 @@
 - [Binding Conversation Items](#binding-conversation-items)
 - [Conversation Header and Filters](#conversation-header-and-filters)
 - [Handling Conversation Item Taps](#handling-conversation-item-taps)
+- [Archive Conversations](#archive-conversations)
+- [Branch a Conversation](#branch-a-conversation)
 
 ---
 
@@ -276,3 +278,26 @@ sfAIAssistView.ConversationEmptyView = new Label
     VerticalOptions = LayoutOptions.Center
 };
 ```
+
+---
+
+## Archive Conversations
+
+Set `AssistConversationItem.IsArchived` to `true` to move a conversation out of the main list. Users can also archive from the conversation menu. Archived conversations show in their own group. Archiving a pinned conversation from the menu unpins it. Tapping an archived conversation unarchives it.
+
+```csharp
+conversationItem.IsArchived = true;
+
+sfAIAssistView.ConversationArchiveChanged += (s, e) =>
+{
+    // e.Item — the conversation; e.IsArchived — the new state
+};
+```
+
+See [conversation-view.md](conversation-view.md) for pin, rename, delete, and archive events.
+
+---
+
+## Branch a Conversation
+
+Set `EnableConversationBranching` to `true` to let users branch a conversation from a response. See [conversation-branching.md](conversation-branching.md).

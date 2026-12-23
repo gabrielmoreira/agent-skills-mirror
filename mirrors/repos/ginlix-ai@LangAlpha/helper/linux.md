@@ -167,6 +167,75 @@ machine file. New managed shells read these as data and set UV_DEFAULT_INDEX,
 PIP_INDEX_URL and npm_config_registry. Delete the files to revert. No global
 package manager settings change.
 
+### Optional secure WebSocket fallback
+
+The helper tries direct SSH first. When the pairing advertises fallback,
+helper 0.6.1 also tries a secure WebSocket on port 443 if the direct
+connection fails or the gateway's SSH banner has not arrived within four
+seconds. This covers networks that accept TCP and then stay silent.
+Helper 0.6.0 selects the direct route as soon as TCP connects.
+
+The direct attempt can still win while the relay connects. A relay that
+closes after the HTTP upgrade without forwarding SSH data leaves the direct
+attempt running. Once a route wins, the helper checks the pinned SSH host
+key and authenticates on that route only. A stalled key exchange, a key
+mismatch or a rejected login never switches routes. Explicit HTTP proxies
+are unsupported.
+
+1. Enable `SSH_GATEWAY_WSS_LISTEN=1` on the gateway. It binds a machine-only
+   WebSocket listener on 127.0.0.1:8023. Run the TLS proxy in the same
+   trusted network namespace. Keep untrusted processes out of it.
+   Check that no other service owns port 8023. The gateway starts only
+   when all configured listeners bind. If the port is occupied, unset
+   `SSH_GATEWAY_WSS_LISTEN` and restart to restore direct SSH and worker access.
+2. Choose the public TLS endpoint on port 443. For a separate HTTPS host,
+   set `SSH_GATEWAY_WSS_HOST=api.example.com` on the pairing API and route
+   exactly `/ws/ssh` on that host to `http://127.0.0.1:8023/langalpha/ssh`.
+   This requires helper 0.6.1 or later. Older helpers continue with direct SSH.
+   Supply only a DNS name. An invalid name disables the offer. With the setting
+   unset, helpers from 0.6.0 use `/langalpha/ssh` on the direct SSH host.
+   In either case, forward the WebSocket upgrade over HTTP/1.1. Replace
+   `X-Real-IP` with the actual client address. Never pass a client-supplied
+   value through. The gateway uses it for the same per-source limits as SSH.
+   Permit long connections and limit both total and per-client connections
+   at the proxy, including upgrades in progress. Each active relay uses
+   three gateway file descriptors. The gateway allows up to 256 relays,
+   or one per 16 open files allowed by its soft limit, whichever is lower.
+   A full relay refuses new connections before SSH can apply per-source
+   limits. Set the proxy’s per-client limit below the relay capacity so
+   one client cannot fill it. Allow for clients sharing a public IP and
+   leave room for direct SSH and workers. Keep the worker dial port private.
+3. Before advertising the route, check the address received by the gateway
+   on a staging connection. Have the test client send an `X-Real-IP` value
+   different from its address. The proxy must discard that value and send
+   exactly one address taken from the client connection. If the gateway
+   sees the supplied value, leave fallback disabled and fix the proxy.
+4. Set `SSH_GATEWAY_WSS=1` on the pairing API. Existing pairings keep
+   their saved routes until re-paired. Keep old endpoints available during migration.
+5. Check the route and SSH pin as the pairing user. Replace
+   `tunnel-01234567` with the deployment name under `~/.langalpha/helpers/`.
+   For an APT install, run `langalpha-helper doctor tunnel-01234567`.
+   For a standalone install, use the same bundled SFTP setting as the service.
+
+   ```sh
+   root="$HOME/.langalpha/helpers/tunnel-01234567"
+   LANGALPHA_BUNDLED_SFTP=1 "$root/current/langalpha-helper" doctor --dir "$root/state"
+   ```
+
+To stop offering fallback to new pairings, unset `SSH_GATEWAY_WSS` on the
+API. Keep the relay running for computers that still depend on it. Before
+downgrading a helper, verify direct SSH works on each computer that would
+lose its route.
+
+- Helper 0.6.0 supports same-host fallback only. It ignores
+  `gateway_wss_host` as soon as it loads a pairing.
+- Helpers older than 0.6, including 0.5.0, have no WebSocket support.
+  Both same-host and separate-host pairings rely on direct SSH.
+
+An older helper can drop an unsupported route when it saves the pairing.
+To restore a lost route, upgrade to 0.6.1 or later and re-pair while the
+API advertises fallback.
+
 ### Built-in browser
 
 On a release with browser artifacts, LangAlpha can supply the pinned
@@ -337,3 +406,36 @@ available while computers have custom selections or pending upgrades.
    traffic. To return to upstream downloads, unset both release variables
    only after switching all computers to Full with reuse off. Installed
    helpers keep running until explicitly removed or updated.
+
+### Private Ubuntu 22.04 installation kit
+
+For a machine without access to distribution mirrors, use a connected builder
+with Docker and a clean Ubuntu 22.04 target of the same architecture. Verify
+the helper package against its release attestation first. Supply a trusted
+Playwright Chromium directory that you have permission to distribute. Use
+the backend checkout matching the intended browser engine and PyAV pins.
+
+```sh
+uv run python -m scripts.linux_kit amd64 path/to/helper.deb path/to/chromium-1243 .
+```
+
+Use arm64 for an ARM target. The builder resolves dependencies on a clean
+Ubuntu image and prints the archive path and SHA256. Keep this kit private.
+Distribute the installer and checksum through a trusted channel independent
+of the archive. As the pairing user with sudo access, run
+
+```sh
+bash helper/debian/install-kit /path/to/kit.tar "$SHA256"
+langalpha-helper connect
+```
+
+An HTTPS URL also works if the host trusts the certificate. Allow several
+GiB for unpacking. Review APT's proposed changes. A host with different
+package versions may require an internal Ubuntu mirror. The kit keeps an
+existing Chromium revision if its native executable passes `--version`.
+If the installer reports an unusable browser, move that revision directory
+aside and rerun the installer. The kit supplies the browser cache and system
+packages for this OS.
+Pairing and runtime transfers still require connectivity to the deployment.
+Leave the optional Chromium download off when its CDN is blocked.
+Rebuild for browser updates and OS security updates.

@@ -60,7 +60,7 @@ Leave a short note in the project's brief, or in docs/break-tests.md if there is
 
 ## Background
 
-Before you ship, have Opus 5.5 send out 4 subagents whose only job is to break your app, and split 16 questions between them: security, data, flows and environment.
+Before you ship, have Opus send out 4 subagents whose only job is to break your app, and split 16 questions between them: security, data, flows and environment.
 
 Set all 4 subagents to high effort. The security one covers payments and login, where one mistake is a disaster, so you can raise it to xhigh or even max. Anthropic's Thariq has said that turning effort up mostly buys more verification and edge-case testing.
 

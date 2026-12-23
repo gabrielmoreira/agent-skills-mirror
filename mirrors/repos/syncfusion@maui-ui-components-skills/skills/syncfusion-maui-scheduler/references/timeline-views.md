@@ -422,6 +422,37 @@ scheduler.TimelineView.CurrentTimeIndicatorBrush = Brush.Green;
 this.Content = scheduler;
 ```
 
+### Current Time Indicator Display Options
+
+`SchedulerCurrentTimeIndicator` (`CurrentTimeIndicatorSettings`) works in timeline views too. Use `ShowTime`, `ShowPreviousDates` and `OnTop` as described in [day-week-views.md](day-week-views.md#current-time-indicator-display-options).
+
+## Custom Appointment Height in Timeline Views
+
+```xaml
+<scheduler:SfScheduler View="TimelineWeek">
+    <scheduler:SfScheduler.TimelineView>
+        <scheduler:SchedulerTimelineView AppointmentHeight="100" />
+    </scheduler:SfScheduler.TimelineView>
+</scheduler:SfScheduler>
+```
+
+- `AppointmentHeight` (`double`, default `-1`).
+- Month views use `SchedulerMonthView.AppointmentHeight`. Day views use `AllDayAppointmentHeight` for the all-day panel only.
+
+## Cell Bottom Padding
+
+```xaml
+<scheduler:SfScheduler.TimelineView>
+    <scheduler:SchedulerTimelineView CellBottomPadding="20" />
+</scheduler:SfScheduler.TimelineView>
+```
+
+`CellBottomPadding` (`double`, default `5`) applies to the four timeline views.
+
+## Sticky Resource Rows
+
+Pin resource rows so they stay visible while scrolling. See [resources-calendars.md](resources-calendars.md#sticky-resource-rows).
+
 ## Time Ruler Height
 
 Customize time ruler height:

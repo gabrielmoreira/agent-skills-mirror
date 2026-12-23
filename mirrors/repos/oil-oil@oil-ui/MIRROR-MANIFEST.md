@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `oil-oil/oil-ui` — 26 default patterns, 14 followed patterns, 52 file(s) materialized.
+Mirror of `oil-oil/oil-ui` — 26 default patterns, 15 followed patterns, 53 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `oil-oil/oil-ui` — 26 default patterns, 14 followed patterns, 52 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 14 |
-| Files         | 52 |
+| Followed pats | 15 |
+| Files         | 53 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `oil-oil/oil-ui` — 26 default patterns, 14 followed patterns, 52 fil
 - `references/image-ideation.md`
 - `references/workdir.md`
 - `references/task-explore.md`
+- `references/goal-directives.md`
 - `references/layout-and-viewport.md`
 - `references/task-review.md`
 - `references/direction-persuasion.md`
@@ -112,18 +113,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`skills/oil-ux/SKILL.md`](skills/oil-ux/SKILL.md) |
 | 39 | → | [`references/design-direction.md`](references/design-direction.md) |
 | 40 | → | [`references/direction-persuasion.md`](references/direction-persuasion.md) |
-| 41 | → | [`references/image-ideation.md`](references/image-ideation.md) |
-| 42 | → | [`references/layout-and-viewport.md`](references/layout-and-viewport.md) |
-| 43 | → | [`references/light-path.md`](references/light-path.md) |
-| 44 | → | [`references/media.md`](references/media.md) |
-| 45 | → | [`references/motion.md`](references/motion.md) |
-| 46 | → | [`references/play.md`](references/play.md) |
-| 47 | → | [`references/scroll-narrative.md`](references/scroll-narrative.md) |
-| 48 | → | [`references/task-explore.md`](references/task-explore.md) |
-| 49 | → | [`references/task-review.md`](references/task-review.md) |
-| 50 | → | [`references/tools.md`](references/tools.md) |
-| 51 | → | [`references/visual-language.md`](references/visual-language.md) |
-| 52 | → | [`references/workdir.md`](references/workdir.md) |
+| 41 | → | [`references/goal-directives.md`](references/goal-directives.md) |
+| 42 | → | [`references/image-ideation.md`](references/image-ideation.md) |
+| 43 | → | [`references/layout-and-viewport.md`](references/layout-and-viewport.md) |
+| 44 | → | [`references/light-path.md`](references/light-path.md) |
+| 45 | → | [`references/media.md`](references/media.md) |
+| 46 | → | [`references/motion.md`](references/motion.md) |
+| 47 | → | [`references/play.md`](references/play.md) |
+| 48 | → | [`references/scroll-narrative.md`](references/scroll-narrative.md) |
+| 49 | → | [`references/task-explore.md`](references/task-explore.md) |
+| 50 | → | [`references/task-review.md`](references/task-review.md) |
+| 51 | → | [`references/tools.md`](references/tools.md) |
+| 52 | → | [`references/visual-language.md`](references/visual-language.md) |
+| 53 | → | [`references/workdir.md`](references/workdir.md) |
 
 ---
 

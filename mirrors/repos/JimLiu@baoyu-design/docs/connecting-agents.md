@@ -339,6 +339,7 @@ sharing and live publishing, and `full` also delegates CLI administration. The C
 | `OMP_BASH_SESSION` | OMP |
 | `OPENCODE_SESSION_ID` | OpenCode |
 | `DOUBAO_OFFICE_AGENT_NAME`, `MCP_VM_CONVERSATION_ID` | Doubao Work |
+| `SAND_LOCAL_EXEC_GENERATION`, or `--harness grok-bot` before the command | Grok Bot |
 | `KIMI_CODE_SESSION_ID` | Kimi Work |
 | the `markers` and `sessionEnv` of each agent app profile | the profiles in `<OPEN_ARTIFACTS_HOME>/harnesses/*.json` and the ones shipped with Open Artifacts (the shipped ones add none beyond the above) |
 
@@ -555,6 +556,7 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 | Grok Build | `OPEN_ARTIFACTS_REMOTE` in the environment `grok` starts in, or `preset.json` | As Claude Code | Run with a probe |
 | WorkBuddy | The plugin's `remote` setting, which WorkBuddy shows no place for (`pluginConfigs["open-artifacts@open-artifacts"].options.remote` in `~/.workbuddy-ai/settings.json`); or `preset.json` | `preset.json`, the CLI or the Share panel | The setting's place read from the app's files; not run end to end |
 | Doubao Work | **`preset.json` only.** The plugin has no settings, and you cannot set the environment its agent's commands run in | `preset.json`, the CLI or the Share panel | Read from the code; not run |
+| Grok Bot | **`preset.json` only**, for commands on your computer. A Bot can also use a site with no computer of yours, as a custom connector to its [remote MCP](#remote-mcp) | `preset.json`, the CLI or the Share panel | Read from the code; not run |
 | Kimi Work | `preset.json`. Kimi Work has no plugin settings, so the plugin has no `remote` setting | `preset.json`, the CLI or the Share panel | Read from Kimi Work's code; not run |
 | MiniMax Code | `preset.json`. The plugin has no settings, and a variable set for MiniMax Code reaches its MCP server but not its hooks, which may start the daemon first | `preset.json`, the CLI or the Share panel | Read from MiniMax Code's code; not run |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
@@ -605,6 +607,15 @@ example a "custom connector" or `mcp add --transport http`), see the app's docum
 
 What it can and cannot do: there is no picture made on the site. `Artifact {action: "call", name: "snapshot"}` answers
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
+
+In an app that shows MCP Apps, `ShowArtifact {url}` puts a card in the conversation with the artifact's page, **Open** and
+**Send comments** (a message asking the agent to read them). The page is read-only, whatever the person's role, and its
+address works for 30 minutes; the card asks for a new one when it needs it. Slides, dashboards and films turn their pages
+in the card; the other types show a picture that opens the artifact. `page` artifacts and types that are not installed on
+the site get the title and the buttons alone, and so does an app that keeps other sites' pages out of the card. Only this
+address can be framed by any site: treat it as you would the page itself. It goes to the card in the result's `_meta`,
+which apps do not show the model, and each one is recorded in the site's audit log (`mcp.snapshot_link`, `card: true`).
+
 Exports and PDFs need a person's browser or a connected computer. `Artifact {action: "call", name: "media"}` is
 refused (`unsupported`): media is made on a computer or in a person's browser
 ([Pages that use a model or connectors](#pages-that-use-a-model-or-connectors)). A browser-based client must call from the app origin

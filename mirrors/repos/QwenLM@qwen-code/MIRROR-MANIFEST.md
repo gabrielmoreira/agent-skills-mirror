@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 187 file(s) materialized.
+Mirror of `QwenLM/qwen-code` — 26 default patterns, 12 followed patterns, 188 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 187 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 11 |
-| Files         | 187 |
+| Followed pats | 12 |
+| Files         | 188 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `QwenLM/qwen-code` — 26 default patterns, 11 followed patterns, 187 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `packages/web-shell/README.md`
 - `docs/design/README.md`
 - `README.md`
 - `packages/sdk-typescript/README.md`
@@ -241,7 +242,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 170 | ✓ | [`packages/sdk-java/qwencode/RELEASE.md`](packages/sdk-java/qwencode/RELEASE.md) |
 | 171 | ✓ | [`packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md`](packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md) |
 | 172 | ✓ | [`packages/vscode-ide-companion/README.md`](packages/vscode-ide-companion/README.md) |
-| 173 | ✓ | [`packages/web-shell/README.md`](packages/web-shell/README.md) |
+| 173 | ✓ | [`packages/web-shell/AGENTS.md`](packages/web-shell/AGENTS.md) |
 | 174 | ✓ | [`scripts/ci/ephemeral-runner/README.md`](scripts/ci/ephemeral-runner/README.md) |
 | 175 | ✓ | [`scripts/sandbox-runtime/README.md`](scripts/sandbox-runtime/README.md) |
 | 176 | ✓ | [`scripts/tui-parity/README.md`](scripts/tui-parity/README.md) |
@@ -255,7 +256,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 184 | → | [`packages/sdk-java/qwencode/README.md`](packages/sdk-java/qwencode/README.md) |
 | 185 | → | [`packages/sdk-python/README.md`](packages/sdk-python/README.md) |
 | 186 | → | [`packages/sdk-typescript/README.md`](packages/sdk-typescript/README.md) |
-| 187 | → | [`README.md`](README.md) |
+| 187 | → | [`packages/web-shell/README.md`](packages/web-shell/README.md) |
+| 188 | → | [`README.md`](README.md) |
 
 ---
 

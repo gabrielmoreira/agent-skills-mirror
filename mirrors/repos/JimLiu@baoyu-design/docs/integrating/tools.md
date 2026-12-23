@@ -38,16 +38,47 @@ the daemon's origin. Keep that HTTP origin in the view's `frame-src`. When the h
 origin, `_meta["openai/ui"].permissions.loopbackNetwork` asks it to allow the frame through Chromium's Local
 Network Access check. The Shell sends `shell_hello` when it appears. If the frame violates the content security
 policy (`securitypolicyviolation`), the view offers **Open in browser** and the address to copy immediately. If
-`shell_hello` times out, it also offers **Retry**. If `ui/open-link` fails, returns `isError` or gets no answer
+`shell_hello` times out, it also offers **Retry**. In both cases, a host with `serverTools` in its capabilities gets the
+preview below in the page's place. If `ui/open-link` fails, returns `isError` or gets no answer
 within 3 seconds, the view points to the address to copy.
 
 With MCP Apps enabled, `clientInfo.name` selects a read-only card for `codex-mcp-client` (Codex Desktop) and
 `github/autopilot` (GitHub Copilot desktop app). Read `ui://open-artifacts/preview.html` from the tool's
-`_meta.ui.resourceUri`. The card uses MCP `tools/call` to call `ArtifactPreview {url, page?}` for an image, a
-slide (numbered from 1) or Data chart values. Honor `_meta.ui.visibility: ["app"]` and expose only
-`ShowArtifact` to the model for previews. The card links to the full editor for changes and comments, or to
-the library if `url` is omitted. In this mode, the daemon also accepts the earlier
+`_meta.ui.resourceUri`. The card uses MCP `tools/call` to call `ArtifactPreview {url, page?, since?}` for an image of a
+page (numbered from 1) or Data chart values, and `{url, comments: true}` before it sends the comments. In the ChatGPT
+app (`hostInfo.name` is `chatgpt`), which answers `ui/open-link` for this computer's `http:` addresses and opens none,
+it calls `{url, open: "#page-p2"}` instead, and the daemon opens the page in the default browser. Honor
+`_meta.ui.visibility: ["app"]` and expose only `ShowArtifact` to the model. The card links to the full editor for
+changes and comments, or to the library if `url` is omitted. In this mode, the daemon also accepts the earlier
 `ui://open-artifacts/copilot.html` and `ui://open-artifacts/view.html` addresses for cached tool definitions.
+
+`ArtifactPreview` answers in `structuredContent`:
+
+| Field | Meaning |
+| --- | --- |
+| `image` | the page as a `data:image/jpeg` address |
+| `page`, `count` | the page shown and how many there are; absent for one page |
+| `title`, `place` | the page's name, and the fragment that opens the artifact there (`#slide-~intro`, `#page-p2`) |
+| `charts` | Data only: the saved datasets' names, labels and series |
+| `stamp` | what the artifact's content was; pass it as `since` and an unchanged artifact answers `{unchanged: true, stamp}` with no picture taken |
+| `comments` | only for `comments: true`, and then alone: how many open comment threads and requests not taken yet there are; absent when that is not known |
+| `opened` | only for `open` (a fragment as in `place`, or empty), and then alone: whether the daemon opened the page in this computer's browser |
+
+A failure is `isError` with `error.code` in its text: `no_page`, `no_browser` (no Chrome, Chromium or Edge on the
+computer), `unsupported`, `not_found`, or `unavailable`, the only one worth a retry.
+
+Both cards use what your app declares in `hostCapabilities` and `hostContext`:
+
+| Your app | The card |
+| --- | --- |
+| answers `ui/message` (declared or not) | **Send comments** posts a message asking the agent to read them; the preview card posts none when there are no comments. An error or `isError: true` shows the message to copy instead |
+| `updateModelContext` | sends what the person is looking at: the artifact and its page, or the dataset and column |
+| `viewState` | keeps the page with `ui/set-view-state` and returns to it from `hostContext.viewState` |
+| sends `ui/notifications/tool-cancelled`, or a tool result with `isError` | says so in place of the artifact |
+| `theme`, `locale` | light or dark; Chinese for `zh…`, English otherwise |
+| `ui/notifications/size-changed` | says the height it needs whenever that changes. It shows no scroll bar of its own, and scrolls when your frame is shorter |
+
+`ShowArtifact` can be opened without arguments, so its `_meta.ui.entrypoints` offers it as `global` and `thread`.
 
 Each call returns a result object. Besides what the action returns, it may carry `error` (`code`, `message`, `fix`),
 `next` and `note` (what to do next), `notes` (lines such as an ownership change), `current` (the newer content on a
@@ -108,7 +139,8 @@ another computer.
 With [sharing or full access](../settings.md#agent-permissions), `Artifact` advertises `lan` and `role` on `share`.
 `lan: true` opens an invitation (`viewer` by default, also `commenter` or `editor`). `lan: false` stops LAN sharing.
 `cloud` can publish to a connected site, including in protected mode with a site grant. These writes require `modify`.
-The `openWorldHint` annotation reflects enabled remote types and, for `Artifact`, delegated sharing. `Artifact` `import` reads from the web but sends nothing of this computer's: it asks the share
+The `openWorldHint` annotation reflects enabled remote types and, for `Artifact`, delegated sharing and a place the person
+set up to [send docs](../send.md) to, once agents may send. `Artifact` `import` reads from the web but sends nothing of this computer's: it asks the share
 service its copy link names for that share's files (no token, no cookie, no redirect followed), or, for a claude.ai
 link, claude.ai and that artifact's content origin for a design canvas's, slide deck's, design system's or page's files (no token, no cookie, no redirect
 followed but the one to the artifact's current version on that same origin), and the person can see the link in the
@@ -179,7 +211,7 @@ await oa.attach({ session: 'sub-7', workspace, role: 'subagent', may: { create: 
 | Field | Refuses |
 | --- | --- |
 | `create` | `Artifact` `publish` with `type_url`; `adopt` of a folder; `import` |
-| `modify` | `Artifact` `publish` with `url`; `call` of an action whose effect is `write` or a `media` call with `kind` (including transcription); `adopt` of an artifact without an owner or of its own; every `ArtifactData` action of kind `write` (`set`, `update`, `delete`, `str_replace`, `batch`) |
+| `modify` | `Artifact` `publish` with `url`; `call` of an action whose effect is `write` or a `media` call with `kind` (including transcription) or a `send` call with `to`; `adopt` of an artifact without an owner or of its own; every `ArtifactData` action of kind `write` (`set`, `update`, `delete`, `str_replace`, `batch`) |
 | `remove` | `Artifact` `delete`; `adopt` of another session's artifact |
 | `reply` | `ArtifactComments` `reply`, `resolve`, `reopen` |
 

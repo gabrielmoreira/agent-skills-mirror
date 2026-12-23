@@ -7,6 +7,8 @@
 - [Retrieve Auto-Calculated Width](#retrieve-auto-calculated-width)
 - [Apply ColumnWidthMode to a Particular Column](#apply-columnwidthmode-to-a-particular-column)
 - [Minimum and Maximum Column Widths](#minimum-and-maximum-column-widths)
+- [Refreshing ColumnSizer at Runtime](#refreshing-columnsizer-at-runtime)
+- [Customize Auto Width Calculation](#customize-auto-width-calculation)
 
 ## Overview
 
@@ -192,4 +194,76 @@ treeGrid.Columns.Add(new TreeGridTextColumn()
 });
 
 this.Content = treeGrid;
+```
+
+## Refreshing ColumnSizer at Runtime
+
+Refresh the column sizing for `SfTreeGrid.Columns` at runtime with `SfTreeGrid.ColumnSizer.Refresh`. For example, when `ColumnWidthMode.Auto` is applied and the underlying values change at run time:
+
+```xaml
+<Grid RowDefinitions="*,50">
+    <syncfusion:SfTreeGrid x:Name="treeGrid"
+                           Grid.Row="0"
+                           ItemsSource="{Binding PersonDetails}"
+                           ChildPropertyName="Children"
+                           ColumnWidthMode="Auto">
+    </syncfusion:SfTreeGrid>
+    <Button x:Name="button"
+            Grid.Row="1"
+            Text="Refresh ColumnSizer"
+            WidthRequest="200"
+            HorizontalOptions="Center"
+            Clicked="ColumnSizerChanged">
+    </Button>
+</Grid>
+```
+
+```csharp
+private void ColumnSizerChanged(object sender, EventArgs e)
+{
+    //Refreshes the column sizer of the SfTreeGrid
+    treeGrid.ColumnSizer.Refresh(true);
+}
+```
+
+## Customize Auto Width Calculation
+
+When a column needs more width than the applied auto width, or you want custom logic, derive a class from `TreeGridColumnSizer`, override `OnComputeCellWidth()` to return the desired width, and assign it to the `SfTreeGrid.ColumnSizer` property. To modify only the auto calculation of a column header cell, override `OnComputeHeaderCellWidth()` instead.
+
+```xaml
+<ContentPage.Resources>
+    <local:CustomColumnSizer x:Key="CustomColumnSizer"/>
+</ContentPage.Resources>
+
+<ContentPage.BindingContext>
+    <local:EmployeeViewModel />
+</ContentPage.BindingContext>
+
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding PersonDetails}"
+                       ChildPropertyName="Children"
+                       ColumnWidthMode="Auto"
+                       ColumnSizer="{x:StaticResource CustomColumnSizer}">
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+treeGrid.ColumnWidthMode = TreeGridColumnWidthMode.Auto;
+treeGrid.ColumnSizer = new CustomColumnSizer();
+
+public class CustomColumnSizer : TreeGridColumnSizer
+{
+    protected override double OnComputeHeaderCellWidth(string? cellValue, TreeGridColumn? column = null)
+    {
+        if (column?.MappingName == "FirstName")
+        {
+            // return width based on your logic
+            return 150;
+        }
+        else
+        {
+            return base.OnComputeHeaderCellWidth(cellValue, column);
+        }
+    }
+}
 ```

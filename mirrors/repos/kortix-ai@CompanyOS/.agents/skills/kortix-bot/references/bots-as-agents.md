@@ -142,7 +142,7 @@ where no equivalent exists. iMessage keeps working only where v0 data exists, an
 
 ## 8. Web UI (`packages/ui/src/workspace/bots/`, flag `kortix_v2_ux`)
 
-1. **Sidebar** (one layout whatever the icon rail / `agent_rail` say): **Bots** header (+ New, grid = All bots,
+1. **Sidebar** (one layout whatever `sidebar_rail` / `agent_rail` say): **Bots** header (+ New, grid = All bots,
    ⋯ = templates) → Bot rows (pixel mark, name, last message, unread dot or needs-you count) → **Needs you N**
    grouped by kind, then "Resolved today N" folded → **Sessions** grouped by Bot, one-line rows plus a status line.
 2. **All bots** page: Personal N / Team's bots N tabs, search, View templates, Create Bot; one card per Bot with its
@@ -168,7 +168,7 @@ where no equivalent exists. iMessage keeps working only where v0 data exists, an
 
 - Flag `kortix_v2_ux` per workspace. Off: no Bots surface, no `agent_chats` rows written, agents unchanged.
 - Turning it off keeps every row. The DM sessions stay readable as normal sessions.
-- Check every surface with the flag on and off, on desktop (with the icon rail) and on a phone, and with `agent_rail` on and off. `sidebar_rail` is withdrawn into the flag: a stored value changes nothing.
+- Check every surface with the flag on and off, and with `sidebar_rail` and `agent_rail` each on and off.
 
 ## 11. Verification
 

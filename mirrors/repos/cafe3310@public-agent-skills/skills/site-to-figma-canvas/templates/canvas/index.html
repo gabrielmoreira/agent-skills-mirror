@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Architecture Infinite Canvas</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hud-bar" aria-label="画板导航与工具栏">
+    <div class="hud-group" id="hud-nav-group">
+      <span class="hud-brand" id="hud-brand">无限画板</span>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn hud-btn-bordered" id="btn-toggle-overflows" title="显示或隐藏横向溢出轮播">横向溢出: 开</button>
+      <button class="hud-btn hud-btn-bordered" id="btn-toggle-unloc" title="显示或隐藏未本地化外链与内部文章泡泡">未本地化泡泡: 开</button>
+      <button class="hud-btn hud-btn-bordered" id="btn-toggle-edges" title="显示或隐藏页面关系连线">关系连线: 开</button>
+      <span class="hud-sep"></span>
+      <button class="hud-btn hud-btn-bordered" id="btn-zoom-out" title="缩小">−</button>
+      <span class="hud-zoom-readout" id="zoom-readout">100%</span>
+      <button class="hud-btn hud-btn-bordered" id="btn-zoom-in" title="放大">+</button>
+      <button class="hud-btn hud-btn-bordered" id="btn-fit" title="全景适应视口 (快捷键 0)">全景</button>
+      <button class="hud-btn hud-btn-bordered" id="btn-reset-zoom" title="100% 原始比例 (快捷键 1)">100%</button>
+      <span class="hud-sep"></span>
+      <button class="hud-btn hud-btn-bordered" id="btn-edit-mode" title="切换非线性编辑模式（拖拽定位、裁剪、淡出遮罩、编辑 [i] 标注）">编辑画板</button>
+    </div>
+  </header>
+
+  <main id="viewport" aria-label="无限画板视口">
+    <div id="world">
+      <svg id="connectors-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </main>
+
+  <aside class="inspector" id="inspector" aria-label="非线性画板属性面板">
+    <div class="insp-title">非线性画板编辑器</div>
+    <div class="insp-actions">
+      <button class="insp-btn" id="btn-export-json">导出 scene.json</button>
+      <button class="insp-btn secondary" id="btn-add-pin">新增 [i] 标注</button>
+      <button class="insp-btn secondary" id="btn-reset-scene">重置</button>
+    </div>
+    <div id="insp-body" class="insp-empty">点击画板中任意页面、横向溢出带、未本地化泡泡或标注卡，可拖拽定位，并实时调节裁剪范围、边缘淡出遮罩与 [i] 标注文字。</div>
+  </aside>
+
+  <div id="info-popover" popover="auto" role="tooltip">
+    <div class="pop-head">
+      <div class="pop-title" id="pop-title"></div>
+      <button class="pop-close" id="pop-close" aria-label="关闭标注">✕</button>
+    </div>
+    <a class="pop-url" id="pop-url" target="_blank" rel="noopener noreferrer"></a>
+    <div class="pop-body" id="pop-body"></div>
+    <div class="pop-links" id="pop-links"></div>
+    <div class="pop-meta" id="pop-meta"></div>
+  </div>
+
+  <script src="./scene-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

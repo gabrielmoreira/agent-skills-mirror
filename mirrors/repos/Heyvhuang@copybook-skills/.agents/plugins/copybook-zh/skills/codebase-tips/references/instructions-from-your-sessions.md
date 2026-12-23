@@ -5,7 +5,7 @@ Background you re-explain every new session: pulled from your last 20 sessions a
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Opus 5.5 in Claude Code, from the repo you work in.
+2. Send it to Opus in Claude Code, from the repo you work in.
 3. You get: Project instructions you can paste straight in, built from the background you keep re-explaining.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -38,11 +38,11 @@ Never put a secret, token or customer name from the sessions into the instructio
 
 ## Background
 
-Anthropic shared its full guide to Claude Code Projects, and every Pro and Max user on the waitlist got in the same day. You can have Opus 5.5 follow it to go through your recent sessions and turn the background you re-explain every time you start a new session into a set of project instructions.
+Anthropic shared its full guide to Claude Code Projects, and every Pro and Max user on the waitlist got in the same day. You can have Opus follow it to go through your recent sessions and turn the background you re-explain every time you start a new session into a set of project instructions.
 
 In a new project, every thread runs on Opus at high effort by default, which uses up your plan fastest. When you hit your limit, a thread doesn't end. It waits for the limit to reset and keeps going on its own. Without a word from you, it starts using your next usage window. So before you send a batch of work, check Thread model and Thread effort in the project settings, and give work that doesn't need Opus a smaller model or lower effort.
 
-Send this prompt to Opus 5.5.
+Send this prompt to Opus.
 
 ## Source
 

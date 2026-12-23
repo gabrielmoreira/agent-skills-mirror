@@ -84,6 +84,7 @@ When customizing appearance and behavior:
 - Token styling for multi-selection
 - Border and stroke customization
 - Text alignment and cursor position
+- Keyboard type customization using the Keyboard property
 - ReturnType and keyboard behavior
 - Events (Completed, DropDownOpening, ValueChanged, etc.)
 

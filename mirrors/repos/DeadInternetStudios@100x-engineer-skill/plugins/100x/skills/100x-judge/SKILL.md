@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 75 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.9"
+  version: "0.1.10"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -44,6 +44,7 @@ Start after polish and the one thing that must not break check. The owner can se
 8. Fix accepted findings, blockers first. Re-run `100x shots` or the one thing that must not break check for what you touched. Commit.
 9. `100x triage` must pass. It closes the round and says what comes next, another `100x brief` or all rounds done. Back to step 1 for the next round. After the first round, `100x run set review '{"status":"reviewed","model":"<model>"}'`, so a run that stops early still shows that a judge looked. The model is the one `100x review-verify` said ran, or the one you asked for with `"note":"model not verified by the app"` added when it said unknown. `100x finish` fills in the counts and the rounds from the files and refuses while a planned round is missing.
 10. `100x log review "<n> findings, <a> accepted, <r> rejected, <d> deferred" "<what changed>" "<evidence>" done`.
+11. Boundary. The round is closed and logged. Run `100x handoff check <the used tokens your app reports>` (never an estimate; no argument when the app gives none). If it says HANDOFF, follow `100x ref handoff`: write `.100x/HANDOFF.md`, run `100x handoff done`, disarm the watchdog, tell the owner to open a fresh session with `100x-continue`, and end the turn. Do not start the next round in this thread. `100x triage` prints this reminder too.
 
 ## Judging findings
 

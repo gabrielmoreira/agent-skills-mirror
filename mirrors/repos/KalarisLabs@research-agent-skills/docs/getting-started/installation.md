@@ -1,6 +1,6 @@
 ---
 title: Install Research Agent Skills
-description: Install all 280+ research agent skills, or only the ones you need, in Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode and Windsurf with one skills.sh command, GitHub CLI, the Claude Code marketplace or a checksum-verified shell installer.
+description: Install all 250 research agent skills, or only the ones you need, in Claude Code, Codex, Cursor, Gemini CLI, Copilot, OpenCode and Windsurf with one skills.sh command, GitHub CLI, the Claude Code marketplace or a checksum-verified shell installer.
 ---
 
 # Installation
@@ -70,7 +70,7 @@ scope prompts and flags; review its choice before installing.
 ## skills.sh discovery
 
 The [collection skill](https://github.com/KalarisLabs/research-agent-skills/blob/main/skills/research-agent-skills/SKILL.md)
-indexes all 280 specialist skills. Each specialist remains separately installable.
+indexes all 250 specialist skills. Each specialist remains separately installable.
 To install the entire collection into this project for Codex, run:
 
 ```sh

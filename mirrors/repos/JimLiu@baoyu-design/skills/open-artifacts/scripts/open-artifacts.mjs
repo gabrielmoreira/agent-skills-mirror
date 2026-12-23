@@ -16,7 +16,8 @@
  * names a variable that is set in this command's environment (`markers`, `sessionEnv`), and its session from the
  * profile's `sessionEnv` (Claude Code `CLAUDECODE` and `CLAUDE_CODE_SESSION_ID`, Codex `CODEX_THREAD_ID`, Antigravity
  * `ANTIGRAVITY_AGENT` and `ANTIGRAVITY_CONVERSATION_ID`); otherwise `cli` and no session (the workspace, the current
- * folder, still owns what is made). A plugin's MCP server and hooks pass `--harness` themselves. The profiles are the
+ * folder, still owns what is made). A plugin's MCP server and hooks pass `--harness` themselves, and a skill's command
+ * line may name it before the command (`--harness <name> [--session-env <VAR>] <command> …`). The profiles are the
  * daemon's harness profiles: the ones it ships (vendor/harnesses, or the daemon's own folder in a checkout), then the
  * person's and the adapters' in `<OPEN_ARTIFACTS_HOME>/harnesses/`, read as plain JSON.
  *
@@ -126,6 +127,14 @@ function harnessVariables() {
 
 // A plugin's MCP server and hooks name their harness with `--harness`: that wins over the variables, so an app started
 // from inside another agent's session (and holding its variables) does not take that session for its own.
+const args = process.argv.slice(2);
+// Written before the command, they are the command line's own (Grok Bot's skill): the daemon's command line reads them
+// too, and refuses there what only the person may do.
+while (args[0] === '--harness' || args[0] === '--session-env') {
+  const [flag, value = ''] = args.splice(0, 2);
+  if (flag === '--harness') env.OPEN_ARTIFACTS_HARNESS = value;
+  else if (/^[A-Z_][A-Z0-9_]*$/.test(value) && env[value] && !env.OPEN_ARTIFACTS_SESSION) env.OPEN_ARTIFACTS_SESSION = env[value];
+}
 const named = process.argv.indexOf('--harness');
 if (named > 1 && process.argv[named + 1] && !env.OPEN_ARTIFACTS_HARNESS) env.OPEN_ARTIFACTS_HARNESS = process.argv[named + 1];
 for (const [name, markers, sessionVariables] of harnessVariables()) {
@@ -137,8 +146,6 @@ for (const [name, markers, sessionVariables] of harnessVariables()) {
 }
 
 // ---------------------------------------------------------------- commands
-
-const args = process.argv.slice(2);
 
 /** Takes `--name <value>` (or a bare `--name`, as `true`) out of the arguments. */
 function take(name, hasValue) {

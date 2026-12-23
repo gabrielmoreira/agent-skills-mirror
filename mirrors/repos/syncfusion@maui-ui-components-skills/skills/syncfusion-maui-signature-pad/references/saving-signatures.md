@@ -7,6 +7,7 @@ This guide covers all methods for saving, exporting, and retrieving signature da
 - [ToImageSource Method](#toimagesource-method)
 - [Saving Signatures to File System](#saving-signatures-to-file-system)
 - [GetSignaturePoints Method](#getsignaturepoints-method)
+- [Exporting and Loading Stroke Data](#exporting-and-loading-stroke-data)
 - [Working with Signature Point Data](#working-with-signature-point-data)
 - [Integration with Documents and PDFs](#integration-with-documents-and-pdfs)
 - [Database Storage Strategies](#database-storage-strategies)
@@ -330,6 +331,34 @@ private void AnalyzeSignature(List<List<float>> points)
     Console.WriteLine($"- Total Strokes: {totalStrokes}");
     Console.WriteLine($"- Total Points: {totalPoints}");
     Console.WriteLine($"- Average Points per Stroke: {totalPoints / (double)totalStrokes:F2}");
+}
+```
+
+## Exporting and Loading Stroke Data
+
+Use `ExportStrokeData()` and `LoadFromStrokeData(...)` to save a signature and restore it later as editable strokes (unlike `ToImageSource()`, which produces a flat image).
+
+- `string ExportStrokeData()` - returns a JSON string with all stroke information.
+- `LoadFromStrokeData(string)` / `LoadFromStrokeData(Stream)` - restores a signature from previously exported JSON, preserving the original stroke appearance and structure so the signature stays editable.
+
+```csharp
+private string? savedStrokeData;
+
+private void OnSaveClicked(object? sender, EventArgs e)
+{
+    savedStrokeData = signaturePad.ExportStrokeData();
+}
+
+private void OnLoadClicked(object? sender, EventArgs e)
+{
+    if (savedStrokeData is null) return;
+
+    // From a string
+    signaturePad.LoadFromStrokeData(savedStrokeData);
+
+    // Or from a stream
+    using var stream = new MemoryStream(Encoding.UTF8.GetBytes(savedStrokeData));
+    signaturePad.LoadFromStrokeData(stream);
 }
 ```
 

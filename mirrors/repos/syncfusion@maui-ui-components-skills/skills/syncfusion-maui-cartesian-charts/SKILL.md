@@ -60,6 +60,13 @@ The **SfCartesianChart** control provides:
 - Financial data structure and binding
 - Bullish/bearish styling
 
+#### Technical Indicators
+📄 **Read:** [references/technical-indicators.md](references/technical-indicators.md)
+- SMA, EMA, TMA, Bollinger Band, MACD, RSI, Stochastic, Momentum, ATR, A/D indicators
+- Binding data directly or through SeriesName
+- Plotting oscillators on a secondary axis with YAxisName
+- IndicatorValueType and indicator-specific properties
+
 #### Statistical Charts
 📄 **Read:** [references/statistical-charts.md](references/statistical-charts.md)
 - Box and Whisker charts
@@ -109,6 +116,12 @@ The **SfCartesianChart** control provides:
 - Auto-scrolling delta
 - Axis positioning
 
+#### Scale Breaks
+📄 **Read:** [references/scale-breaks.md](references/scale-breaks.md)
+- Skipping a value range on a numerical Y axis with ChartAxisScaleBreak
+- BreakPosition (DataCount, Scale, Percent) and BreakPercent
+- Multiple breaks, wave or straight edges, Fill, Stroke, BreakSpacing
+
 ### Data Visualization & Interaction
 
 #### Data Labels
@@ -123,6 +136,7 @@ The **SfCartesianChart** control provides:
 📄 **Read:** [references/tooltips-and-interaction.md](references/tooltips-and-interaction.md)
 - Tooltip configuration and customization
 - Trackball feature for multi-series comparison
+- Per-point trackball customization via TrackballCreated and TrackballPointInfo (including IsVisible)
 - Crosshair for precise value reading
 - Tooltip templates
 - Interactive display modes

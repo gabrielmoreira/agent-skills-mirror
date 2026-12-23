@@ -690,6 +690,11 @@ public void ApplyPreset(string presetName)
 
 ## Next Steps
 
+- Control spacing with [line height](line-height.md) and choose bullet and number styles with the [list style picker](list-style-picker.md)
+- Add [task lists](task-list.md), [blockquotes](blockquote.md), [horizontal lines](horizontal-line.md), and [inline code](inline-code.md)
+- Remove unwanted formatting with [clear format](clear-format.md) and [paste cleanup](paste-cleanup.md)
+- Brand editor elements with [color customization](color-customization.md)
+
 - Explore [content management](content-management.md) for handling HTML text
 - Learn about [events](events-and-interactions.md) to track formatting changes
 - Implement [hyperlinks](hyperlinks.md) for rich content linking

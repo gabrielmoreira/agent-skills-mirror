@@ -10,6 +10,8 @@
 - [Sorting Events](#sorting-events)
 - [Disable Sorting for a Column](#disable-sorting-for-a-column)
 - [Custom Sorting](#custom-sorting)
+- [Sort Icon Color](#sort-icon-color)
+- [Sort Icon Template](#sort-icon-template)
 - [Filtering Overview](#filtering-overview)
 - [Filter Level](#filter-level)
 - [Programmatic View Filtering](#programmatic-view-filtering)
@@ -287,6 +289,150 @@ public class CustomSortComparer : IComparer<object>, ISortDirection
     }
 }
 ```
+
+## Sort Icon Color
+
+Change the default sort icon color with `TreeGridStyle.SortIconColor`.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding PersonDetails}"
+                       ChildPropertyName="Children">
+    <syncfusion:SfTreeGrid.DefaultStyle>
+        <syncfusion:TreeGridStyle SortIconColor="DodgerBlue"/>
+    </syncfusion:SfTreeGrid.DefaultStyle>
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+treeGrid.DefaultStyle.SortIconColor = Colors.DodgerBlue;
+```
+
+## Sort Icon Template
+
+Personalize the sort icon with `SfTreeGrid.SortIconTemplate`. The template appears in its regular form when the sort is ascending and is rotated downward when the sort is descending.
+
+```xaml
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding PersonDetails}"
+                       ChildPropertyName="Children"
+                       SortingMode="Multiple">
+    <syncfusion:SfTreeGrid.SortIconTemplate>
+        <DataTemplate>
+            <Image Source="expand_icon.png"/>
+        </DataTemplate>
+    </syncfusion:SfTreeGrid.SortIconTemplate>
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+treeGrid.SortingMode = TreeGridSortingMode.Multiple;
+treeGrid.SortIconTemplate = new DataTemplate(() =>
+{
+    var imageView = new Image()
+    {
+        Source = "expand_icon.png",
+        Aspect = Aspect.AspectFit,
+    };
+    return imageView;
+});
+```
+
+### Sort icon size
+
+When the icon is loaded through `SortIconTemplate`, set `HeightRequest` and `WidthRequest` on the template content to change its size.
+
+```xaml
+<syncfusion:SfTreeGrid.SortIconTemplate>
+    <DataTemplate>
+        <Image Source="sort_icon.png" HeightRequest="20" WidthRequest="20"/>
+    </DataTemplate>
+</syncfusion:SfTreeGrid.SortIconTemplate>
+```
+
+```csharp
+treeGrid.SortIconTemplate = new DataTemplate(() =>
+{
+    var imageView = new Image()
+    {
+        Source = "sort_icon.png",
+        Aspect = Aspect.AspectFit,
+        HeightRequest = 20,
+        WidthRequest = 20,
+    };
+    return imageView;
+});
+```
+
+### Sort icon template selector
+
+Assign a `DataTemplateSelector` to `SortIconTemplate` to supply different templates for the ascending and descending states. The `item` passed to `OnSelectTemplate` is a `SortColumnDescription`.
+
+```xaml
+<ContentPage.Resources>
+    <ResourceDictionary>
+        <DataTemplate x:Key="Descending">
+            <Image>
+                <Image.Source>
+                    <FontImageSource Color="Red"
+                                     Glyph="&#xe701;"
+                                     FontFamily="{OnPlatform iOS=MauiMaterialAssets, MacCatalyst=MauiMaterialAssets, WinUI=MauiMaterialAssets.ttf#, Android=MauiMaterialAssets.ttf#}"
+                                     Size="44"/>
+                </Image.Source>
+            </Image>
+        </DataTemplate>
+        <DataTemplate x:Key="Ascending">
+            <Image>
+                <Image.Source>
+                    <FontImageSource Color="Green"
+                                     Glyph="&#xe702;"
+                                     FontFamily="{OnPlatform iOS=MauiMaterialAssets, MacCatalyst=MauiMaterialAssets, WinUI=MauiMaterialAssets.ttf#, Android=MauiMaterialAssets.ttf#}"
+                                     Size="44"/>
+                </Image.Source>
+            </Image>
+        </DataTemplate>
+    </ResourceDictionary>
+</ContentPage.Resources>
+
+<syncfusion:SfTreeGrid x:Name="treeGrid"
+                       ItemsSource="{Binding PersonDetails}"
+                       ChildPropertyName="Children"
+                       SortingMode="Multiple">
+    <syncfusion:SfTreeGrid.SortIconTemplate>
+        <local:SortIconTemplate AscendingTemplate="{StaticResource Ascending}"
+                                DescendingTemplate="{StaticResource Descending}"/>
+    </syncfusion:SfTreeGrid.SortIconTemplate>
+</syncfusion:SfTreeGrid>
+```
+
+```csharp
+public class SortIconTemplate : DataTemplateSelector
+{
+    public DataTemplate? AscendingTemplate { get; set; }
+
+    public DataTemplate? DescendingTemplate { get; set; }
+
+    protected override DataTemplate? OnSelectTemplate(object item, BindableObject container)
+    {
+        var description = item as SortColumnDescription;
+        if (description == null)
+        {
+            return null;
+        }
+
+        if (description.SortDirection == System.ComponentModel.ListSortDirection.Ascending)
+        {
+            return AscendingTemplate;
+        }
+        else
+        {
+            return DescendingTemplate;
+        }
+    }
+}
+```
+
+> **Note:** Using a data template selector can cause performance issues, because converting the template views takes time within the framework.
 
 ## Filtering Overview
 

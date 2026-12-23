@@ -28,7 +28,7 @@ Maintain repository instructions in `AGENTS.md`. The root `CLAUDE.md` contains o
 2. All repository collaboration content you create or update must be in English: issue and pull request titles, bodies, and comments, review summaries, discussions, and release notes. This applies even when the user's request is in another language.
 3. Write new or edited code comments, docstrings, TODOs, and test descriptions in English. Preserve intentionally localized content and localization test data in their target languages.
 4. Check these language requirements before committing, pushing, or submitting repository content.
-5. Branch new work from the latest `main` and target all pull requests at `main`. Merge reviewed changes directly into `main` when authorized; do not use `feature/motion` as an intermediate integration branch.
+5. In `nexu-io/opengame`, when QA opens daily intake, start ordinary work with `npm run daily:start -- feature/<ticket>` and submit it with `npm run daily:pr` to the active Shanghai acceptance branch. Use `npm run daily:migrate` for unfinished work across days. Stop on missing or frozen lanes, unexpected commits or migration conflicts. Never silently retarget a PR or carry over another change. Before QA activates daily routing, continue the existing main workflow. With main enforcement enabled, only a frozen daily release or a confirmed same-repository `hotfix/*` may target `main`. Follow [daily development](docs/daily-development.md). Keep the default branch unchanged and obtain separate merge and release authorization. For other repositories, continue branching from and targeting the latest `main`.
 
 ## Repository PR review follow-up
 

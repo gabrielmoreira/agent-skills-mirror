@@ -20,6 +20,7 @@ import (
 )
 
 var writeMCPTools = map[string]struct{}{
+	"certificate_issue":   {},
 	"nginx_config_add":    {},
 	"nginx_config_enable": {},
 	"nginx_config_mkdir":  {},
@@ -30,6 +31,8 @@ var writeMCPTools = map[string]struct{}{
 }
 
 var readOnlyMCPTools = map[string]struct{}{
+	"certificate_get":        {},
+	"certificate_list":       {},
 	"nginx_config_base_path": {},
 	"nginx_config_get":       {},
 	"nginx_config_history":   {},
@@ -84,6 +87,10 @@ func mcpAuthRequired() gin.HandlerFunc {
 			currentUser, ok := user.GetTokenUser(token)
 			if ok {
 				c.Set("user", currentUser)
+				if !currentUser.IsAdmin() {
+					// Held to the tools of a token with the mcp:read scope.
+					c.Set(internalmcp.ServiceTokenPrincipalKey, internalmcp.ReadOnlyUserPrincipal(currentUser))
+				}
 				c.Next()
 				return
 			}

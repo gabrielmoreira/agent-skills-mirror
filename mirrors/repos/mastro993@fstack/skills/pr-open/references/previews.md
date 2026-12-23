@@ -1,8 +1,10 @@
 # Previews
 
+Read this when the diff has a visual change to show: UI, styles, copy, emails, generated images, or CLI output.
+
 ## What to capture
 
-One row per screen and state the diff changes: each page, route, component, email, or command, plus the states it reaches (empty, error, loading, a narrow viewport when layout moved). Three or four rows tell most stories.
+Start with one before/after row for the screen, state, email, or command that best shows the change. Add a row only when it shows a different effect the reviewer needs to see, such as a layout change visible only on mobile.
 
 - **Interaction or motion**: a short video, when the tool records one.
 - **Terminal output**: a `diff` block, before `-`, after `+`.
@@ -22,9 +24,21 @@ Name files `before-<state>.png` and `after-<state>.png`, beside the body file.
 
 Attaching publishes. Open each capture and confirm it shows fixture data only: no secrets or tokens, real names, emails, customer data, internal hostnames, or other apps' notifications. Recapture or crop; hold back what you can't make safe and say so in the reply.
 
+## Attach to GitHub
+
+Write the body beside the preview files. Pass each image or video with `--attach '<file>#<alt text>'`, repeated per file, on `gh pr create`, `gh pr edit`, or `gh pr comment`:
+
+```bash
+gh pr create --base <base> --title "<title>" --body-file <dir>/body.md \
+  --attach '<dir>/before-checkout.png#Checkout with an expired coupon, before' \
+  --attach '<dir>/after-checkout.png#Checkout with an expired coupon, after' [--draft]
+```
+
+`--attach` uploads images and video only, up to 50 per command. A body reference such as `![…](./before-checkout.png)`, resolved from the body file's directory, is rewritten to the upload and keeps its own alt text; an unreferenced file is appended to the end. Video has no alt text. Put other files, such as logs or traces, on a prerelease asset or the repository's approved artifact store, and link them.
+
 ## Blocked
 
-Missing credentials or services, a failing build, or no working tool: tell the user what blocked it and ask whether they'll send media or want the PR without previews. Without them, the Previews section says what's missing and why.
+Missing credentials or services, a failing build, or no working tool: tell the user what blocked it and ask whether they'll send media or want the PR without previews. Without them, note what's missing and why under Evidence or the template's preview field.
 
 ## Layout
 
