@@ -559,6 +559,7 @@ differ in what they pass on (from `plugins/README.md`, which records how each wa
 | Grok Bot | **`preset.json` only**, for commands on your computer. A Bot can also use a site with no computer of yours, as a custom connector to its [remote MCP](#remote-mcp) | `preset.json`, the CLI or the Share panel | Read from the code; not run |
 | Kimi Work | `preset.json`. Kimi Work has no plugin settings, so the plugin has no `remote` setting | `preset.json`, the CLI or the Share panel | Read from Kimi Work's code; not run |
 | MiniMax Code | `preset.json`. The plugin has no settings, and a variable set for MiniMax Code reaches its MCP server but not its hooks, which may start the daemon first | `preset.json`, the CLI or the Share panel | Read from MiniMax Code's code; not run |
+| Trae | `preset.json`. The plugin has no settings | `preset.json`, the CLI or the Share panel | Read from Trae's code; not run |
 | DeepSeek Harness | The environment it runs in, or `preset.json` | As Claude Code | Read from the plugin's code; not run |
 | ChatGPT on the web | The environment of `open-artifacts chatgpt`, or `preset.json` | As Claude Code | Read from the code; not run |
 | The Gemini app | **`preset.json` only.** Its connector takes a command and no variables, and an app opened from the Dock sees none from your shell | `preset.json`, the CLI or the Share panel | Read from the app's connector form; not run |

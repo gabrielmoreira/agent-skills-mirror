@@ -300,7 +300,7 @@ Account, Feishu, Google Docs, or whatever a program of the person's does with it
    or `document`), `ready`, `problem?` and `last?` (what was sent there last). With no target, tell the person where to add
    one: **Settings → Send targets** on the home page.
 2. `args: {to, title?, fields?, tab?, mode?, force?}` sends it. It needs `agentAccess` `sharing` or `full`. In `protected` it answers
-   `not_granted`: open the Export tab with `Artifact {action: "open", url, panel: "export"}`, and the person sends it there.
+   `not_granted`: open the Export page with `Artifact {action: "open", url, panel: "export"}`, and the person sends it there.
    - A title left out is the doc's own. A summary left out is its first words. When the send replaces an earlier one, the
      other fields stay as they were then.
    - `tab` is a tab's id or name; the first tab when left out, `"all"` for the whole doc.
@@ -344,6 +344,10 @@ fails, retry from the saved thread so the comment appears only once.
 On a design canvas the reviewer can close the card with **Esc** as soon as they post. Use the thread ID in the request to find the original spot, even if a different card is open.
 
 Comments sent from the page arrive prefixed with `[Artifact comment sent to agent]` or `[Artifact edit request sent to agent]` via plugin hooks, background monitors, tool result `messages`, or `ArtifactComments {action: "wait", timeout_ms: 600000}`.
+
+An idle Claude Code session starts a turn by itself when comments arrive: in the terminal once it has used the skill (a
+monitor), in the Claude desktop app once it owns an artifact (a background hook). They go to the session that owns the
+artifact, even when another session changed it last.
 
 In Codex, approve the plugin's hooks in `/hooks` after installation and each update. On Windows, Codex supplies
 `PLUGIN_ROOT` to the hooks automatically in both PowerShell and `cmd.exe`.

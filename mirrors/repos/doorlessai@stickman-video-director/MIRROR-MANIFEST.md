@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `doorlessai/stickman-video-director` — 26 default patterns, 0 followed patterns, 2823 file(s) materialized.
+Mirror of `doorlessai/stickman-video-director` — 26 default patterns, 0 followed patterns, 2825 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `doorlessai/stickman-video-director` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2823 |
+| Files         | 2825 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -2871,17 +2871,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2810 | ✓ | [`skills/directing-stickman-videos/tests/b9_cursor_test.py`](skills/directing-stickman-videos/tests/b9_cursor_test.py) |
 | 2811 | ✓ | [`skills/directing-stickman-videos/tests/b9_pen_test.py`](skills/directing-stickman-videos/tests/b9_pen_test.py) |
 | 2812 | ✓ | [`skills/directing-stickman-videos/tests/b9_stroke_schedule_test.py`](skills/directing-stickman-videos/tests/b9_stroke_schedule_test.py) |
-| 2813 | ✓ | [`skills/directing-stickman-videos/tests/character-explainer.test.mjs`](skills/directing-stickman-videos/tests/character-explainer.test.mjs) |
-| 2814 | ✓ | [`skills/directing-stickman-videos/tests/fixtures/a6-coastal-station.plan.json`](skills/directing-stickman-videos/tests/fixtures/a6-coastal-station.plan.json) |
-| 2815 | ✓ | [`skills/directing-stickman-videos/tests/fixtures/a6-night-library.plan.json`](skills/directing-stickman-videos/tests/fixtures/a6-night-library.plan.json) |
-| 2816 | ✓ | [`skills/directing-stickman-videos/tests/helpers/b5-png-review-fixture.mjs`](skills/directing-stickman-videos/tests/helpers/b5-png-review-fixture.mjs) |
-| 2817 | ✓ | [`skills/directing-stickman-videos/tests/helpers/b5-rehearsal-fixture.mjs`](skills/directing-stickman-videos/tests/helpers/b5-rehearsal-fixture.mjs) |
-| 2818 | ✓ | [`skills/directing-stickman-videos/tests/helpers/reference-review.mjs`](skills/directing-stickman-videos/tests/helpers/reference-review.mjs) |
-| 2819 | ✓ | [`skills/directing-stickman-videos/tests/narrative-blueprints.test.mjs`](skills/directing-stickman-videos/tests/narrative-blueprints.test.mjs) |
-| 2820 | ✓ | [`skills/directing-stickman-videos/tests/provider-routing.test.mjs`](skills/directing-stickman-videos/tests/provider-routing.test.mjs) |
-| 2821 | ✓ | [`skills/directing-stickman-videos/tests/runtime.test.mjs`](skills/directing-stickman-videos/tests/runtime.test.mjs) |
-| 2822 | ✓ | [`skills/directing-stickman-videos/tests/test_a6_references.py`](skills/directing-stickman-videos/tests/test_a6_references.py) |
-| 2823 | ✓ | [`skills/directing-stickman-videos/tests/thumbnail-prompt.test.mjs`](skills/directing-stickman-videos/tests/thumbnail-prompt.test.mjs) |
+| 2813 | ✓ | [`skills/directing-stickman-videos/tests/caption-tools.test.mjs`](skills/directing-stickman-videos/tests/caption-tools.test.mjs) |
+| 2814 | ✓ | [`skills/directing-stickman-videos/tests/character-explainer.test.mjs`](skills/directing-stickman-videos/tests/character-explainer.test.mjs) |
+| 2815 | ✓ | [`skills/directing-stickman-videos/tests/fixtures/a6-coastal-station.plan.json`](skills/directing-stickman-videos/tests/fixtures/a6-coastal-station.plan.json) |
+| 2816 | ✓ | [`skills/directing-stickman-videos/tests/fixtures/a6-night-library.plan.json`](skills/directing-stickman-videos/tests/fixtures/a6-night-library.plan.json) |
+| 2817 | ✓ | [`skills/directing-stickman-videos/tests/gemini-speech.test.mjs`](skills/directing-stickman-videos/tests/gemini-speech.test.mjs) |
+| 2818 | ✓ | [`skills/directing-stickman-videos/tests/helpers/b5-png-review-fixture.mjs`](skills/directing-stickman-videos/tests/helpers/b5-png-review-fixture.mjs) |
+| 2819 | ✓ | [`skills/directing-stickman-videos/tests/helpers/b5-rehearsal-fixture.mjs`](skills/directing-stickman-videos/tests/helpers/b5-rehearsal-fixture.mjs) |
+| 2820 | ✓ | [`skills/directing-stickman-videos/tests/helpers/reference-review.mjs`](skills/directing-stickman-videos/tests/helpers/reference-review.mjs) |
+| 2821 | ✓ | [`skills/directing-stickman-videos/tests/narrative-blueprints.test.mjs`](skills/directing-stickman-videos/tests/narrative-blueprints.test.mjs) |
+| 2822 | ✓ | [`skills/directing-stickman-videos/tests/provider-routing.test.mjs`](skills/directing-stickman-videos/tests/provider-routing.test.mjs) |
+| 2823 | ✓ | [`skills/directing-stickman-videos/tests/runtime.test.mjs`](skills/directing-stickman-videos/tests/runtime.test.mjs) |
+| 2824 | ✓ | [`skills/directing-stickman-videos/tests/test_a6_references.py`](skills/directing-stickman-videos/tests/test_a6_references.py) |
+| 2825 | ✓ | [`skills/directing-stickman-videos/tests/thumbnail-prompt.test.mjs`](skills/directing-stickman-videos/tests/thumbnail-prompt.test.mjs) |
 
 ---
 

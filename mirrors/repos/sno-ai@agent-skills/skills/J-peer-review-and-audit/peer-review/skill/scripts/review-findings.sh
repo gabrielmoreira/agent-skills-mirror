@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # review-findings.sh — the durable home for what reviews actually found.
 #
-#   review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--date <YYYY-MM-DD>]
+#   review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--reviewer <agent>] [--date <YYYY-MM-DD>]
 #   review-findings.sh list [--status <s>] [--file <substr>] [--severity <s>] [--limit <n>]
 #   review-findings.sh set <id-prefix> <accepted|rejected|superseded|undecided> [note]
 #   review-findings.sh prior <file> [<file>...]
+#   review-findings.sh scores
+#   review-findings.sh rank [--scope <id>] <agent> [<agent>...]
 #
 # Why this exists. The invocation ledger counts findings but does not retain their
 # text or prior decisions. A repeated review can raise a settled finding again.
@@ -16,8 +18,16 @@
 #
 # A finding's identity is its file plus its normalized title, so the same
 # problem raised in round 3 updates the round-1 row instead of appearing again.
-# `status` is the user's column: nothing here sets it to anything but
-# `undecided`.
+# `record` files a finding as `undecided`; `set` is the only thing that rules on it.
+#
+# `scores` and `rank` read those rulings together with the invocation ledger
+# (STATS_FILE), for reviews of the last 90 days. A reviewer's score is
+#   (2 * start + confirmed) / (2 + settled reviews + failed attempts + wrong findings)
+# plus a bonus for reviewers used less often, so every reviewer keeps getting turns
+# and the one whose findings hold up gets the most. `start` falls from 1 by 0.1 per
+# place in the given order. A settled review has no finding still undecided. `rank`
+# prints the agents best first; those that already reviewed this scope in the last
+# 24 hours go last, so the next round gets fresh eyes.
 set -Eeuo pipefail
 
 print_help() {
@@ -28,7 +38,7 @@ print_help() {
 cmd="$1"; shift
 
 case "$cmd" in
-    record|list|set|prior) ;;
+    record|list|set|prior|scores|rank) ;;
     -h|--help) print_help; exit 0 ;;
     *) echo "review-findings: unknown command '$cmd'" >&2; exit 2 ;;
 esac
@@ -39,8 +49,8 @@ if [[ "$cmd" != record ]]; then
     touch "$FINDINGS_FILE" 2>/dev/null || true
 fi
 
-python3 - "$FINDINGS_FILE" "$cmd" "$@" <<'PY'
-import hashlib, json, os, re, sys, datetime
+SCRIPT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/review-findings.sh" python3 - "$FINDINGS_FILE" "$cmd" "$@" <<'PY'
+import hashlib, json, math, os, re, shlex, sys, datetime
 
 store, cmd, args = sys.argv[1], sys.argv[2], sys.argv[3:]
 
@@ -124,7 +134,8 @@ def split_location(rest):
     return rest, ""
 
 def norm(title):
-    return re.sub(r'[^a-z0-9 ]', '', title.lower()).strip()
+    # \w keeps letters of every script, so titles in Chinese or Russian stay distinct.
+    return re.sub(r'[^\w ]|_', '', title.lower()).strip()
 
 def parse(report_path):
     out = []
@@ -158,14 +169,14 @@ if cmd == "record":
     # Several reports in one call: the backfill has thousands of them, and one
     # process per report would reload and rewrite the whole ledger each time.
     flagged = set()
-    for name in ("--run", "--scope", "--kind", "--date"):
+    for name in ("--run", "--scope", "--kind", "--reviewer", "--date"):
         if name in args:
             i = args.index(name)
             flagged.add(i); flagged.add(i + 1)
     for i, name in enumerate(args):
-        if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--date"):
+        if i not in flagged and name.startswith("--") and name not in ("--run", "--scope", "--kind", "--reviewer", "--date"):
             print(f"review-findings record: unknown option '{name}'", file=sys.stderr); sys.exit(2)
-        if i == len(args) - 1 and name in ("--run", "--scope", "--kind"):
+        if i == len(args) - 1 and name in ("--run", "--scope", "--kind", "--reviewer"):
             print(f"review-findings record: {name} needs a value", file=sys.stderr); sys.exit(2)
         if name == "--date":
             try:
@@ -186,7 +197,7 @@ if cmd == "record":
             print(f"review-findings record: cannot read {report}", file=sys.stderr)
     if len(parsed) != len(reports):
         sys.exit(1)
-    run, scope, kind = opt("--run", ""), opt("--scope", ""), opt("--kind", "")
+    run, scope, kind, reviewer = opt("--run", ""), opt("--scope", ""), opt("--kind", ""), opt("--reviewer", "")
     default_date = opt("--date") or datetime.date.today().isoformat()
     os.makedirs(os.path.dirname(store) or ".", exist_ok=True)
     lock = Lock(store); lock.__enter__()
@@ -194,6 +205,7 @@ if cmd == "record":
     by_id = {r["id"]: r for r in rows}
     order = {"low": 0, "medium": 1, "high": 2, "critical": 3}
     added = updated = 0
+    open_ids = {}
     for report, findings in parsed:
         # A backfilled report is dated by its own archive folder, not by today,
         # or every recovered finding would claim it was first seen at recovery.
@@ -225,10 +237,20 @@ if cmd == "record":
                 }
                 rows.append(r); by_id[fid] = r
                 added += 1
+            if run:
+                r.setdefault("runs", []).append(run)
+            if reviewer and reviewer not in r.setdefault("reviewers", []):
+                r["reviewers"].append(reviewer)
+            if r.get("status") == "undecided":
+                open_ids[fid] = r["title"]
     save(rows)
     lock.__exit__()
     print(f"[review-findings] {len(reports)} report(s): {added} new, {updated} already known "
           f"({len(rows)} findings on record)", file=sys.stderr)
+    if reviewer and open_ids:
+        print("Rule on each finding once you have checked it; the rulings decide who reviews next:", file=sys.stderr)
+        for fid, title in open_ids.items():
+            print(f"  bash {shlex.quote(os.environ['SCRIPT_PATH'])} set {fid} <accepted|rejected> '<evidence>'   # {title[:70]}", file=sys.stderr)
 
 elif cmd == "list":
     for name in args[::2]:
@@ -312,5 +334,62 @@ elif cmd == "prior":
           "Do not report them again as new; raise one only with new evidence, and say what changed.")
     print("\n".join(out))
     print("</prior_rulings>")
+
+elif cmd in ("scores", "rank"):
+    scope = ""
+    if cmd == "rank" and args[:1] == ["--scope"]:
+        scope, args = (args[1] if len(args) > 1 else ""), args[2:]
+    if (cmd == "rank") != bool(args) or any(a.startswith("--") for a in args):
+        print(f"review-findings {cmd}: {'needs at least one agent' if cmd == 'rank' else 'takes no arguments'}",
+              file=sys.stderr); sys.exit(2)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    findings, unsettled, tally, seen = load(), set(), {}, {}
+    def of(agent):
+        return tally.setdefault(agent, {"reviews": 0, "settled": 0, "failed": 0, "confirmed": 0, "wrong": 0})
+    for r in findings:
+        if r.get("status") == "undecided":
+            unsettled.update(r.get("runs", []))
+    recent = set()
+    stats = os.environ.get("STATS_FILE") or os.path.expanduser("~/.local/state/codex-review-stats.jsonl")
+    for line in open(stats, encoding="utf-8", errors="replace") if os.path.exists(stats) else ():
+        try:
+            row = json.loads(line)
+            # Older lines carry no reviewer_model and blamed reviewers for this script's own faults.
+            if row.get("event") != "end" or "reviewer_model" not in row:
+                continue
+            age = now - datetime.datetime.fromisoformat(row["ts"])
+        except (ValueError, KeyError, AttributeError, TypeError):
+            continue
+        if age.days >= 90:
+            continue
+        for failure in row.get("route_failures") or []:
+            agent, _, reason = failure.partition(" (")
+            if re.search(r"\): (exit:|watchdog|empty|no-verdict)", reason):
+                of(agent)["failed"] += 1
+        if row.get("outcome") == "success":
+            agent = row["reviewer"]
+            recent.add(row["run"])
+            of(agent)["reviews"] += 1
+            if row["run"] not in unsettled:
+                of(agent)["settled"] += 1
+            if scope and row.get("scope") == scope and age.days < 1:
+                seen[agent] = seen.get(agent, 0) + 1
+    for r in findings:
+        column = {"accepted": "confirmed", "rejected": "wrong"}.get(r.get("status"))
+        if column and recent.intersection(r.get("runs", [])):
+            for agent in r.get("reviewers", []):
+                of(agent)[column] += 1
+    if cmd == "scores":
+        print(f"{'REVIEWER':12s} {'REVIEWS':>7s} {'SETTLED':>7s} {'FAILED':>6s} {'CONFIRMED':>9s} {'WRONG':>5s}")
+        for agent, t in sorted(tally.items(), key=lambda item: -item[1]["confirmed"]):
+            print(f"{agent:12s} {t['reviews']:7d} {t['settled']:7d} {t['failed']:6d} {t['confirmed']:9d} {t['wrong']:5d}")
+    else:
+        used = {agent: of(agent)["reviews"] + of(agent)["failed"] for agent in args}
+        total = sum(used.values())
+        def score(agent):
+            t, start = tally[agent], 1 - 0.1 * args.index(agent)
+            return ((2 * start + t["confirmed"]) / (2 + t["settled"] + t["failed"] + t["wrong"])
+                    + math.sqrt(math.log(total + 1) / (used[agent] + 1)))
+        print("\n".join(sorted(args, key=lambda agent: (seen.get(agent, 0), -score(agent)))))
 PY
 

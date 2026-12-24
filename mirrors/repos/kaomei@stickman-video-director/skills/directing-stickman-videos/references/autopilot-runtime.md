@@ -165,7 +165,7 @@ Only a genuine explicit user choice may set `opening.user_override` with the sco
 
 ## Commands
 
-- `doctor`: dependency/font/key presence only; no network and no key values.
+- `doctor` checks local dependencies, fonts and key presence without network access or revealing key values. The general `doctor` command also reports `caption_aligner.whisper_importable` and `cached_models` for the selected Python interpreter (`--python PATH`, `B6_PYTHON` or `python3`). The probe lists local Whisper cache filenames without loading, downloading or validating weights. A `null` value means the check was unavailable. These fields never affect the exit code. You can supply already aligned captions.
 - `probe FILE`: duration and media streams.
 - `init DIR`: create a non-overwriting project scaffold; it is not production-ready until voice, captions and shots are filled.
 - `validate PROJECT [--seconds N]`: check real files, audio duration, shot coverage, cue timing, layers and SFX. Default is the complete film; `--seconds 20` checks only the sample range.

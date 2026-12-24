@@ -269,7 +269,7 @@ on, an anchor's JSON: `reference/requests.md`, Comments; the comment commands, s
 
 **Under a host**, sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for
 them, `Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. The Shell's Share panel
-manages access and its Export tab downloads the whole design system as a ZIP.
+manages access and its Export page downloads the whole design system as a ZIP.
 
 The server keeps the system's versions in `<root>/history/` (leave it): who changed which file, and when.
 `Artifact {action: "history", url}` lists them, here or on a site, and `read` with `at: <n>` gives a file as one left it. Asked to

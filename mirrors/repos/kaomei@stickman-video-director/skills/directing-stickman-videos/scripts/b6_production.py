@@ -22,8 +22,8 @@ FROZEN_V90_EXAMPLE_SHA256={
     'engine_manifest':'5b717ae1309e1a7b29e17dd12c0382dcec5521e10977003915f2fd026b5cc0fd',
     'source_fixture':'0a72e56eaa011f3daa4f5aceac281b7a8ff1d633807a0da475eb2ec562254236',
 }
-def read(p): return json.loads(Path(p).read_text())
-def save(p,v): Path(p).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+def read(p): return json.loads(Path(p).read_text(encoding='utf-8'))
+def save(p,v): Path(p).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
 def sha(p):
     digest = hashlib.sha256()
     with Path(p).open('rb') as source:
@@ -408,7 +408,8 @@ def caption_sidecars(out, cues, start, end):
     for i,cue in enumerate(visible,1):
         srt.append(f"{i}\n{stamp(cue['start'],',')} --> {stamp(cue['end'],',')}\n{cue['text']}\n")
         vtt.append(f"{stamp(cue['start'],'.')} --> {stamp(cue['end'],'.')}\n{cue['text']}\n")
-    (out/'captions.srt').write_text('\n'.join(srt));(out/'captions.vtt').write_text('\n'.join(vtt))
+    (out/'captions.srt').write_text('\n'.join(srt), encoding='utf-8')
+    (out/'captions.vtt').write_text('\n'.join(vtt), encoding='utf-8')
 
 class Engine:
     def __init__(self,c):

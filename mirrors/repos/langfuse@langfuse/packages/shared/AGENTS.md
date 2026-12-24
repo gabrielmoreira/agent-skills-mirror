@@ -58,7 +58,9 @@
 - Queue payload schemas: `src/server/queues.ts`. `EvalJobExecutionEventSchema`
   is a union on `type`. Observation jobs carry `observationS3Path`.
   Trace-transcript jobs carry `traceId`, `revision`, and `transcriptS3Path`
-  (the object key returned when the envelope was stored).
+  (the object key returned when the envelope was stored). Session-transcript
+  jobs carry `sessionId` instead of `traceId`; nothing enqueues them yet, and
+  the worker fails them as unrecoverable.
   `BlobStorageIntegrationProcessingQueue` jobs are a union on `name`: project
   exports and organization audit log exports share the queue.
 - Queue helpers: `src/server/redis/*`
@@ -111,7 +113,7 @@
 ## Export Entry Points
 
 - `@langfuse/shared/topics`: client-safe Topics contracts and configuration schemas in `src/topics`.
-- `@langfuse/shared/topics/server`: persistence, model setup, queues and execution progress in `src/server/topics`. Before changing processing, storage or costs, read the [Topics worker guide](../../worker/src/features/topics/README.md).
+- `@langfuse/shared/topics/server`: persistence, model setup, queues and execution progress in `src/server/topics`. `queue.ts` enqueues refits and window assignment; their payloads are in `src/server/queues.ts`. Before changing processing, storage or costs, read the [Topics worker guide](../../worker/src/features/topics/README.md).
   - Save models, the first Topics rule and trace idle time through `setup.ts`; refresh readiness and processing caches only after the transaction commits. A project has up to five rules (`slices.ts`); analyses are one-off clustering runs over a tracing filter and never change a rule's map.
   - Check Topics management revisions under the same transaction lock as the write in `postgres.ts` or `execution-store.ts`. Pass the authenticated API key id for API-initiated snapshots, never a user id from the request.
   - Model saves preserve automatic-processing state. Use `setTopicsAutomaticProcessing` to toggle it or change rule sampling.
@@ -283,7 +285,7 @@ the same PR.
    - Use `{CLICKHOUSE_CLUSTER_CLAUSE}` for every cluster-aware DDL clause.
    - Use `{CLICKHOUSE_REPLICATION_PREFIX}` only on table engines that should
      be replicated in clustered mode and plain in unclustered mode.
-   - Put literal `SETTINGS alter_sync = 2` on new column and index metadata ALTERs for tables that can be replicated. Unclustered deployments can use replicated tables too. Reserve mode-specific placeholders for SQL that actually differs between modes.
+   - Put `SETTINGS alter_sync = {CLICKHOUSE_REPLICA_SYNC}` on new column and index metadata ALTERs for tables that can be replicated, and `mutations_sync = {CLICKHOUSE_REPLICA_SYNC}` when a later step needs a mutation to finish. It renders `2` by default, or `3` (wait for active replicas only) with `CLICKHOUSE_MIGRATION_REPLICA_SYNC=3`. From migration 0064 on, the renderer rejects a literal `2` or `3`. Do not copy the literal `alter_sync = 2` from older migrations.
    - Run `src/server/clickhouse/prepareMigrations.test.ts`; it validates both
      rendered modes and protects the historical migration output.
    - Redefining views or materialized views follows strict patterns (no

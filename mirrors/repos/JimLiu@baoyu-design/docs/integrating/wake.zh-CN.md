@@ -310,7 +310,7 @@ daemon 会先整理这份列表再显示：最多 200 个模型、每个模型�
 
 ## Hook 和 nudge（MCP harness）
 
-没有适配器的 harness 通过 hook 接收唤醒：`open-artifacts hook <event> --harness <name>`，事件 `SessionStart`、`UserPromptSubmit` 和 `Stop` 由 profile 的 `hookDialect` 映射。回合运行期间有消息到达时，`Stop` 会让回合继续。Kimi Work 一轮只续一次：输入里是 `stop_hook_active: true` 的 `Stop`，它不理会回答，所以在 `kimi` 方言里这次 `Stop` 不取消息，消息留到人的下一条消息（`UserPromptSubmit`）。MiniMax Code 认 `claude-code` 方言，把 `Stop` 的 `reason` 作为一条新消息发给 agent，一轮最多续 8 次，所以它输入里是 `stop_hook_active: true` 的 `Stop` 也照样交出在等的消息，没有消息在等时就结束这一轮。
+没有适配器的 harness 通过 hook 接收唤醒：`open-artifacts hook <event> --harness <name>`，事件 `SessionStart`、`UserPromptSubmit` 和 `Stop` 由 profile 的 `hookDialect` 映射。回合运行期间有消息到达时，`Stop` 会让回合继续。Kimi Work 一轮只续一次：输入里是 `stop_hook_active: true` 的 `Stop`，它不理会回答，所以在 `kimi` 方言里这次 `Stop` 不取消息，消息留到人的下一条消息（`UserPromptSubmit`）。MiniMax Code 认 `claude-code` 方言，把 `Stop` 的 `reason` 作为一条新消息发给 agent，一轮最多续 8 次，所以它输入里是 `stop_hook_active: true` 的 `Stop` 也照样交出在等的消息，没有消息在等时就结束这一轮。Trae 认同一种方言；它的 `Stop` 那一项设了 `loop_limit: 10`，即最多连续继续几次。
 
 harness 无法在空闲会话里运行 hook 时，profile 可以给出 `nudge`：一个程序及其参数，填入 `${session}` 和 `${text}`，不经过 shell 运行。daemon 只从随 Open Artifacts 发布的 profile 文件或人自己添加的文件里读 `nudge`，绝不从适配器报告的内容里读。在 Windows 上 nudge 只运行 `.exe`：`.cmd` 或 `.bat` 会被跳过并记录日志，因为 Node 只能通过 shell 运行它们（[已知限制](limits.zh-CN.md)）。profile 里写 `"wakesIdle": false` 表示没有任何办法在空闲会话里开启回合：消息等人的下一个回合。
 

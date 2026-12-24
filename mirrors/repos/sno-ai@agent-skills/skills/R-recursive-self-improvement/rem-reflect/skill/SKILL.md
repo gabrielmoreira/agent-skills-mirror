@@ -13,6 +13,9 @@ requires:
 
 # Self Learning
 
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+
 > **Before you use it.** Sno Station sets the sharing level when it installs, by mode: `full` for `rem-enhanced` and
 > `metadata-only` (usage counts only) for `agent-native` and `local-first`. It preserves existing choices. With nightly uploads enabled and consent set to `full`, this tool sends
 > the text of your Claude Code, Codex, Hermes, OpenClaw, Cursor, Gemini, Grok and OpenCode sessions and every installed skill to Sno's cloud. It uses your

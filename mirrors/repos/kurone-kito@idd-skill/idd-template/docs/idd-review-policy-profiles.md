@@ -8,9 +8,9 @@ tags: [review-policy, profiles]
 # IDD Review Policy Profiles
 
 IDD separates the execution loop from the pull request review policy as
-much as possible. The default template still ships with a GitHub Copilot
-advisory review step, but adopters should choose a profile explicitly
-before they treat the imported workflow as final.
+much as possible. The default template ships with the `quiet-window`
+review policy, which works with any reviewer, but adopters should choose
+a profile explicitly before they treat the imported workflow as final.
 
 This page names the supported policy shapes and the instruction files
 that need customization when a repository does not use the default.
@@ -19,15 +19,18 @@ that need customization when a repository does not use the default.
 
 | Profile            | Use when                                                                                      | Review signal                                                                                                                                                                                                                                                                                           | Merge gate                                                                                            |
 | ------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `copilot-advisory` | The repository wants the distributed default.                                                 | GitHub Copilot is requested after review-fix pushes and before merge freshness checks, unless the head is settled by the low-risk tier: the convergence verdict's lowRiskTier.tier is "low-risk", AND the helper outcome is SATISFIED, AND copilotPending is false, AND sameHeadMarkerPresent is false. | CI, human/required reviewer states, unresolved conversations, and the Copilot advisory wait.          |
+| `quiet-window`     | The repository wants the distributed default: reviews from any bot or person.                 | Configured reviewers are requested; every review that arrives is triaged.                                                                                                                                                                                                                               | CI, human/required reviewer states, unresolved conversations, and the quiet-window review wait.       |
+| `copilot-advisory` | The repository wants GitHub Copilot as its advisory reviewer.                                 | GitHub Copilot is requested after review-fix pushes and before merge freshness checks, unless the head is settled by the low-risk tier: the convergence verdict's lowRiskTier.tier is "low-risk", AND the helper outcome is SATISFIED, AND copilotPending is false, AND sameHeadMarkerPresent is false. | CI, human/required reviewer states, unresolved conversations, and the Copilot advisory wait.          |
 | `human-required`   | A maintainer, CODEOWNER, or required reviewer must approve every PR.                          | Human review is the authoritative review signal.                                                                                                                                                                                                                                                        | CI, branch protection, required reviewer approval, and unresolved conversations.                      |
 | `no-advisory`      | The repository intentionally relies on CI and branch protection without an advisory reviewer. | No bot advisory reviewer is requested by IDD.                                                                                                                                                                                                                                                           | CI, branch protection, human review only when configured outside IDD, and unresolved conversations.   |
 | `external-bot`     | The repository wants a non-Copilot advisory bot.                                              | A named review bot provides advisory feedback with a stable completion signal.                                                                                                                                                                                                                          | CI, human/required reviewer states, unresolved conversations, and the external bot's advisory signal. |
 
 ## Default Profile
 
-`copilot-advisory` is the only profile implemented directly by the
-distributed template. It keeps the current behavior:
+`quiet-window` is the distributed default. The phase files implement it
+directly, so it needs no edits; see
+[Quiet-Window Profile](#quiet-window-profile). `copilot-advisory` keeps
+working unchanged, with this behavior:
 
 - E14 can request a Copilot re-review for the current PR head.
 - F2 and F3 can wait or hold based on Copilot advisory state.
@@ -35,7 +38,7 @@ distributed template. It keeps the current behavior:
   comments and CI advisory comments are handled as PATH B feedback
   during review triage.
 
-Use this profile when GitHub Copilot pull request review is available
+Use `copilot-advisory` when GitHub Copilot pull request review is available
 and the operator accepts it as an advisory signal rather than a required
 human approval.
 
@@ -148,6 +151,116 @@ the window, and it runs its full length from the last substantive review
 activity (with no such activity to anchor on, it reports elapsed). See
 [IDD policy constants](policy-constants.md) for the exact fold rule.
 
+## Quiet-Window Profile
+
+Select it with `"reviewPolicy": "quiet-window"` and tune it with the
+`reviewWait` keys (see [Review wait defaults](policy-constants.md#review-wait-defaults)).
+It does not depend on any one review bot. It replaces the advisory-bot wait
+at every caller: D4, E1's CI precondition, E12, E14, the zero-accepted
+re-review gate, F2, and F3. Under it, skip the AW1-AW6 gate decisions, the
+secondary-bot supplement, the E12 first-push hold, and the terminal Copilot
+routing in `idd-advisory-wait.instructions.md`. The `advisory-wait-state`
+helper still runs, but only its `reviewWait` object counts: ignore its
+top-level `outcome`, `f3Outcome`, and recovery fields, and do not pass
+`--wait`, which stops on the top-level `outcome`.
+
+A **counted review** is a submitted review (not `PENDING`) from any login,
+in state `APPROVED` or `CHANGES_REQUESTED` or with a non-blank body, that
+carries no review-reply stamp and no hidden IDD marker. Review rounds count
+counted reviews, not Copilot reviews.
+
+### Requesting reviews
+
+After the pull request opens (D4; Lite: its first E14) and after each push
+(E14), run the `advisory-wait-state` command from [Outcome](#outcome) and
+read `reviewWait`. Request a review from each `reviewWait.requestReviewers`
+login that is not in `reviewWait.reviewersOnHead` and has no pending
+request (`gh pr view {pr-number} --json reviewRequests`). Compare logins
+case-insensitively and without a trailing `[bot]`; every Copilot login
+counts as `copilot`. Run the claim revalidation gate immediately before
+each request:
+
+```sh
+gh pr edit {pr-number} --add-reviewer {login}
+```
+
+For any Copilot login, pass `@copilot`. If `gh` refuses a login, use the
+REST endpoint with the account login (`copilot-pull-request-reviewer[bot]`
+for Copilot):
+
+```sh
+gh api repos/{owner}/{repo}/pulls/{pr-number}/requested_reviewers -X POST -f "reviewers[]={bot-login}"
+```
+
+A failed request does not block: the quiet window still ends the wait. Note
+it in the session report, not in a pull request comment, because a plain
+comment counts as review activity and restarts the quiet window (observed
+2026-10-12 on the secondary quiet window, issue `#4123`). With an empty list,
+request nothing. Team requests are not supported.
+
+### Outcome
+
+Run the profile-selected `advisory-wait-state` command with `--pr`,
+`--claim-id`, `--agent-id`, and `--trusted-marker-logins`, and read its
+`reviewWait` object. F2 sees the same outcome as the `review-quiet-window`
+blocker of `pre-merge-readiness`. If the output has no `reviewWait` object,
+stop and ask the operator (a delegated worker reports `held`): the policy is
+not `quiet-window`, or the installed helper predates it.
+
+| `reviewWait.outcome` | Meaning                                                                                                                                            | Action                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `SKIPPED`            | The operator skipped the wait for this head.                                                                                                       | Satisfied.               |
+| `EARLY_EXIT`         | A counted review is on this head, `missingReviewers` is empty, `pendingRequestCount` is 0 (a `null` count blocks it), and no thread is unresolved. | Satisfied.               |
+| `QUIET_ELAPSED`      | `reviewWait.quietWindowMinutes` minutes have passed since `reviewWait.anchorAt`, the later of the head time and the newest review activity.        | Satisfied.               |
+| `WAIT`               | None of the above.                                                                                                                                 | Wait, then run it again. |
+
+While the outcome is `WAIT`, wait until `reviewWait.quietUntil` or for 10
+minutes, whichever is sooner, then run the helper again; follow the
+wake-up discipline in `idd-ci.instructions.md` (Lite:
+`lite/idd-ci-lite.instructions.md`). A `null` `quietUntil` means the head time
+is unknown: wait 10 minutes, and after three such reads in a row for one
+head, stop and ask the operator (a delegated worker reports `held`). A
+review that arrives meanwhile goes through E1 before F2 can pass, like any
+other review. Lite sessions run this loop in E14; Lite E1 routes a `WAIT`
+outcome there.
+
+### Skip offer
+
+Offer the skip only in a session that can wait for and receive a same-run
+operator reply (not **unattended** in the Discover sense). Never offer it
+from a delegated worker, an orchestrator child, or a Lite session.
+
+Offer it once per head, at the first `WAIT` read at which CI is green,
+`git rev-parse HEAD` equals the pull request head, no review thread is
+unresolved, and every review so far is triaged. Record that full head SHA and
+send one chat message:
+
+> Reply `skip wait` to end the review wait for `{short-sha}` now; otherwise it
+> ends at {quietUntil}, or later if new review activity arrives, and no reply
+> is needed. The review wait is the pause that gives reviewers time to post.
+> Skipping saves that time but may leave a late review on this head unseen. CI
+> is green on `{short-sha}`, the local HEAD equals the PR HEAD, and every
+> review so far is triaged.
+
+Write `unknown` for {quietUntil} when it is `null`. Then keep waiting as above.
+The offer changes nothing by itself. If the operator's reply `skip wait` arrives
+in this session while the pull request head still equals the recorded SHA, run
+the claim revalidation gate, then run the profile-selected `post-idd-marker`
+command with `--type review-wait-skip --target pr {pr-number} --agent-id
+{agent-id} --head-sha {recorded-sha} --timestamp {now} --apply`. With the
+vendored-node helper profile that is the command below; other profiles resolve
+the command as `docs/idd-helper-scripts.md` describes.
+
+```sh
+node scripts/post-idd-marker.mjs --type review-wait-skip --target pr {pr-number} --agent-id {agent-id} --head-sha {recorded-sha} --timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --apply
+```
+
+Pass the recorded SHA, never the pull request's current head: the marker must
+name the head the operator was shown. Then run the helper again; the outcome
+is `SKIPPED` for that head only. If the head has moved, post nothing; the new
+head gets its own offer. With one write account, the marker records the opt-in
+but does not prove who gave it.
+
 ## PR Review Profile Edit Surfaces
 
 Use this checklist when a repository records a PR review profile during
@@ -168,12 +281,28 @@ Apply these shared checks for every profile:
 - Run the repository's documented validation commands after editing
   docs or phase instructions.
 
+### `quiet-window` Edit Surface
+
+Use the distributed template behavior when reviews may come from any bot or
+person.
+
+- Documentation: record that the repository uses `quiet-window`.
+- Phase instructions: no edits. The imported phase files route to
+  [Quiet-Window Profile](#quiet-window-profile) when `reviewPolicy` is
+  `quiet-window`.
+- Policy values: set `"reviewPolicy": "quiet-window"`, and record whether the
+  repository keeps or tunes the `reviewWait` keys listed in
+  [IDD policy constants](policy-constants.md#review-wait-defaults).
+- Verification evidence: confirm that a pull request reaches F2 with no
+  `review-quiet-window` blocker once the quiet window has elapsed.
+
 ### `copilot-advisory` Edit Surface
 
-Use the distributed template behavior when Copilot advisory review is
-available and desired.
+Use the Copilot advisory behavior when Copilot advisory review is available
+and desired.
 
-- Documentation: record that the repository keeps `copilot-advisory`.
+- Documentation: record that the repository uses `copilot-advisory`, and set
+  `reviewPolicy` to that value in `.github/idd/config.json`.
 - Phase instructions: keep
   `.github/instructions/idd-advisory-wait.instructions.md`,
   `.github/instructions/idd-review-fix.instructions.md`,
@@ -181,7 +310,7 @@ available and desired.
   `.github/instructions/idd-merge.instructions.md`,
   `.github/instructions/idd-review-snapshot.instructions.md`, and
   `.github/instructions/idd-review-triage.instructions.md` aligned with
-  the imported default.
+  the imported phase files.
 - Policy values: record whether the repository keeps or customizes the
   advisory wait and request-cap defaults listed in
   [IDD policy constants](policy-constants.md).
@@ -326,10 +455,10 @@ warning.
   from the companion `idd-advisory-convergence-comment.yml`
   workflow. Ordinary human prose does not create or cancel the
   required check.
-- **`reviewPolicy`.** `human-required` and `no-advisory` make
-  `advisory-convergence` `not_applicable` (ready without Copilot
-  clauses). `copilot-advisory`, `external-bot`, absent, or an
-  invalid value keep today's primary-bot applicability. Do not
+- **`reviewPolicy`.** `quiet-window`, `human-required`, and
+  `no-advisory` make `advisory-convergence` `not_applicable` (ready
+  without Copilot clauses). `copilot-advisory`, `external-bot`, absent,
+  or an invalid value keep today's primary-bot applicability. Do not
   register the check as required unless the chosen policy actually
   wants an advisory-bot gate.
 
@@ -755,23 +884,26 @@ whether or not it is a regression.
 Before considering onboarding complete, record the selected profile in
 the target repository's local documentation or onboarding notes.
 
-- Choose `copilot-advisory` when the default GitHub Copilot advisory
-  path is available and desired.
+- Choose `quiet-window` (the distributed default) when reviews may come
+  from any bot or person and the wait should end on a quiet window.
+- Choose `copilot-advisory` when the GitHub Copilot advisory path is
+  available and desired.
 - Choose `human-required` when human approval is mandatory.
 - Choose `no-advisory` only after confirming the repository accepts CI
   and branch protection as sufficient gates.
 - Choose `external-bot` only after proving the bot's reviewer identity,
   current-head coverage signal, and wait/timeout behavior.
-- For any non-default PR review profile, apply the matching artifact
-  from `profiles/` and record its verification evidence.
+- For any profile other than `quiet-window` and `copilot-advisory`,
+  apply the matching artifact from `profiles/` and record its
+  verification evidence.
 - Record the review-thread resolution profile separately. Keep
   `fast-agent-resolve` for the distributed default, or customize the
   phase files listed above before choosing `hybrid-reviewer-ack` or
   `strict-reviewer-resolve`.
 - Complete the matching PR review profile edit-surface checklist before
   marking onboarding done. Documentation-only recording is sufficient
-  only for `copilot-advisory` when the imported default remains
-  unchanged.
+  only for `quiet-window` or `copilot-advisory` when the imported phase
+  files remain unchanged.
 
 Changing the profile is a workflow change, not only a documentation
 change. Update the phase files that enforce review and merge behavior in

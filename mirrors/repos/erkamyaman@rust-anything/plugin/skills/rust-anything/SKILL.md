@@ -482,7 +482,7 @@ decides to use them: `--accept-known-diffs`,
 (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
 `enable --force`. Ask first, every time: name the flag, what it covers and what would go
 unnoticed, then wait for the answer. A yes covers that one flag on that one crate. Do not
-write a `[[size]]` decision, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
+write a `[[size]]` decision or run `obligations size`, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
 `gate-settings.json`, delete `recorded-from.json`, `.rust-anything/tests.json` or a recorded case, or lower
 `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
 it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or

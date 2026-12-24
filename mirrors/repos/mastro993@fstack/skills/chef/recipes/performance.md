@@ -28,8 +28,6 @@ Take the **one-off fix** for a slow path with a target. Take the **sustained cli
 
 ## Both modes, then
 
-1. **Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the tests and the measurement still pass. Done when the tree is clean and the number still meets the target.
-
-2. **Pull request.** When the task asks for one, open it with [**pr-open**](../../pr-open/SKILL.md), carrying measure's one number and a link to its details file; otherwise the work ends at the branch. Done when the PR link is in hand, or the branch is the hand-off.
+**Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the tests and the measurement still pass. Done when the tree is clean and the number still meets the target.
 
 **Reply:** the baseline, the final number, the percent change, the attempts kept and reverted (for a climb, the logbook's digest), and the next idea worth trying.

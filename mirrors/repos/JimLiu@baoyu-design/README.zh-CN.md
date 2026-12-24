@@ -73,7 +73,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 
 如果已经有 Open Artifacts，也可以让它来装：装的是它自带的插件，不用下载，离线也能装。用 Open Artifacts Desktop
 （侧边栏的 **Agent 插件**）或命令行（`npm install -g @openartifactsai/cli`），它会找到你电脑上的 agent 应用，显示每个应用里的插件版本，并为 Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、
-Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca、WorkBuddy 和 Gemini 应用（本地 MCP 连接器）安装、更新或移除插件：
+Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code、Trae 和 DeepSeek Harness（macOS 上的应用，或 PATH 上 npm 装的 `dsh`），以及 macOS 上的 Orca、WorkBuddy 和 Gemini 应用（本地 MCP 连接器）安装、更新或移除插件：
 
 ```bash
 open-artifacts agents list
@@ -104,6 +104,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 | [豆包工作](plugins/doubao/README.zh-CN.md)（Doubao Work，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install doubao`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**；npm 镜像还没同步时，在 `-y` 后面加上 `--registry=https://registry.npmjs.org`）。第一次会打印登录链接：打开它，核对验证码并同意授权，再运行一次。然后新建一个「本地电脑」任务，点名使用（「用 Open Artifacts 做……」），或在「技能」里选它；不点名的话豆包会用自带的技能。手动安装：从 Release 的 **Assets** 下载 `open-artifacts-doubao.zip`，在「插件 · 技能」的「插件」标签点「+ 添加」→「上传插件」。缺少兼容运行时才会在首次使用时下载（约 40 MB）。 |
 | [Kimi Work](plugins/kimi/README.zh-CN.md)（月之暗面的桌面应用，macOS） | 运行 `npx -y @openartifactsai/cli@latest agents install kimi`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 Kimi Work 里打开「插件」→「个人」，安装 **Open Artifacts**（＋）。它没有自己的仓库：手动安装时，把 `open-artifacts-kimi.zip` 解压到一个长期保留的位置，用指南里的命令登记其中的 `kimi/` 文件夹。 |
 | [MiniMax Code](plugins/minimax/README.zh-CN.md)（MiniMax 的桌面 agent 应用） | 运行 `npx -y @openartifactsai/cli@latest agents install minimax`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 MiniMax Code 里开一个新会话。它没有自己的仓库：手动安装时，把 `open-artifacts-minimax.zip` 里的 `minimax/` 文件夹复制成 `~/.minimax/plugins/open-artifacts`。电脑上没有运行时时，第一次使用会下载它。 |
+| [Trae](plugins/trae/README.zh-CN.md)（字节跳动的 AI IDE，国际版） | 运行 `npx -y @openartifactsai/cli@latest agents install trae`（或在 Open Artifacts Desktop 的 **Agent 插件** 里点 **安装**），再在 Trae 里开一个新窗口。它没有自己的仓库：手动安装时，把 `open-artifacts-trae.zip` 里的 `trae/` 文件夹复制成 `~/.trae/plugins/local/open-artifacts/current`，再加上指南里的三个 hook。 |
 | [Orca](plugins/orca/README.zh-CN.md)（1.4.276+） | 与各 agent 自己的插件一起用：运行 `orca plugin install https://github.com/openartifactsai/open-artifacts-orca`，核对它列出的权限后，带上它打印的 `--approve <fingerprint>` 再运行一次。 |
 | [网页版 ChatGPT](plugins/chatgpt/README.md) | 用 `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` 运行连接器，再通过 HTTPS 接入。 |
 | [Gemini 应用](plugins/gemini/README.zh-CN.md)（macOS） | 先打开一次 Gemini。在 Desktop 的 **Agent 插件** 里找到 Gemini，点 **安装**。如果旧版只复制了启动器，点 **修复**。核对文件和网络访问权限，点 **允许完全访问** 后，退出并重新打开 Gemini，在 **Customize → Connectors → Custom apps** 下查找 **Open Artifacts**。用命令行安装时，运行 `npx -y @openartifactsai/cli@latest agents install gemini`，按提示授权。 |
@@ -116,7 +117,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 升级时运行对应指南里的更新命令（`claude plugin update`、`codex plugin marketplace upgrade`、`copilot plugin update`、
 `devin plugins update`，克隆出的文件夹用 `git pull`）：每次发版都会更新这些仓库。如果是用 `open-artifacts agents install`
 装的，更新 Open Artifacts 之后运行 `open-artifacts agents update --all` 即可。原来从 ZIP 或源码仓库安装的，
-指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Grok Bot 在 Desktop 里再点一次 **安装或升级**，或者把新的 `open-artifacts-grok-bot.zip` 和同样的话再发给 Bot 一次。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。Gemini 应用运行 `open-artifacts agents update gemini`（Gemini 里的命令不用改），再退出并重新打开 Gemini。
+指南的升级一节写了怎么切换到仓库，或者怎么用新版 ZIP 替换解压目录。豆包工作运行 `open-artifacts agents update doubao`（或再运行一次安装命令），或者上传新版本的 `open-artifacts-doubao.zip`。Grok Bot 在 Desktop 里再点一次 **安装或升级**，或者把新的 `open-artifacts-grok-bot.zip` 和同样的话再发给 Bot 一次。Kimi Work 在更新 Open Artifacts 之后运行 `open-artifacts agents update kimi`，再到 Kimi Work 的「插件」→「个人」里点 **Open Artifacts** 的「更新」。MiniMax Code 在更新 Open Artifacts 之后运行 `open-artifacts agents update minimax`，再开一个新会话。Trae 在更新 Open Artifacts 之后运行 `open-artifacts agents update trae`，再开一个新窗口。Gemini 应用运行 `open-artifacts agents update gemini`（Gemini 里的命令不用改），再退出并重新打开 Gemini。
 
 从 Open Artifact（0.22 及以前，插件名是 `open-artifact`）升级过来：换装之前，旧插件照常能用，它的运行时也照常自动更新。
 换装就是运行 `open-artifacts agents migrate <应用>`，或者卸载旧插件，再按上表安装 `open-artifacts`；细节见 [Switching from the `open-artifact` plugin](plugins/README.md#switching-from-the-open-artifact-plugin)，

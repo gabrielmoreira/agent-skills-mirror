@@ -259,8 +259,8 @@ Exporting (PDF, PowerPoint, HTML, a slide's PNG, and which suits what), sending 
 Canva, or following someone on it: `reference/what-people-can-do.md`, Presenting, importing, exporting, and history.
 
 Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for
-them, `Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. Edit details in that
-panel is the owner's (the deck's title and its thumbnail): leave the thumbnail as it is unless asked. The
+them, `Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. The deck's title
+and thumbnail, on that panel's Settings page, are the owner's: leave the thumbnail as it is unless asked. The
 roles a link gives, and sharing on the local network from the command line: `reference/cli.md`, Sharing.
 
 The server keeps the deck's versions in `<root>/history/` (leave it): who changed which slide, and when.

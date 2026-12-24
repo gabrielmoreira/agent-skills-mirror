@@ -14,8 +14,9 @@ changes on the other side does not come back.
 
 ## Send a doc
 
-1. Open the doc and choose **Share → Export**. Under **Send to** is a row for each of your targets. The last row goes to
-   Settings, to add one.
+1. Open the doc and choose **Share → Export**. Under **Send to** is a row for each of your targets. **More formats and
+   apps** lists the services you have not set up yet: **Connect** opens Settings with that service chosen, and **Add a
+   target…** opens it for a program of your own.
 2. Choose the target. Pick the tab, check the title, and fill in what the target asks for (for WeChat: author, summary,
    cover, original link, whether comments are open).
 3. When this doc was sent there before, choose between updating that one and making a new one. Feishu always makes a new
@@ -33,7 +34,7 @@ open-artifacts send <artifact> --to <target> --tab "Part 2" --title "A shorter t
 ```
 
 An agent can send for you when you allow agents to share ([Agent permissions](settings.md#agent-permissions)). Otherwise it opens the Export
-tab, and you press the button. No agent can add a target, see a key or sign in.
+page, and you press the button. No agent can add a target, see a key or sign in.
 
 ## WeChat Official Account
 

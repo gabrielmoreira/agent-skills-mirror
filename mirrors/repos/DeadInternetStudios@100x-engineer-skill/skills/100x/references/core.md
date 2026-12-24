@@ -21,7 +21,7 @@ The core stage is where the visual thesis is born. Write it under Moment in `pro
 - Two type choices, display and body, that load without a network. System fonts or font files in the repo.
 - One concrete visual world the product lives in. A ship's instrument panel, a field notebook, an arcade cabinet. It tells you shape, texture and motion.
 
-Start from a world in `references/looks.md`. It has thirteen with palettes, type stacks, shapes, motion and a signature moment, and every palette passes contrast. Invent a new world only at the same level of detail. When the project has no screen, such as a command line tool or an API, the look is the first run. Decide the help text voice, the output format and the first command that delights.
+Start from a world in `references/looks.md`. List them with `100x ref looks contents`, then print the rules and the one you pick, `100x ref looks "how to use"` and `100x ref looks "deep sea"`. It has thirteen with palettes, type stacks, shapes, motion and a signature moment, and every palette passes contrast. Invent a new world only at the same level of detail. When the project has no screen, such as a command line tool or an API, the look is the first run. Decide the help text voice, the output format and the first command that delights.
 
 The median AI app is the thing to beat. Purple to blue gradients, a sans serif on white, piles of rounded cards, emoji for icons, a centered hero with two buttons.
 

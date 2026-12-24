@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `p697/clawket` — 26 default patterns, 0 followed patterns, 34 file(s) materialized.
+Mirror of `p697/clawket` — 26 default patterns, 6 followed patterns, 40 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `p697/clawket` — 26 default patterns, 0 followed patterns, 34 file(s
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 34 |
+| Followed pats | 6 |
+| Files         | 40 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,12 @@ Mirror of `p697/clawket` — 26 default patterns, 0 followed patterns, 34 file(s
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/rules/relay.md`
+- `docs/rules/pairing.md`
+- `docs/rules/backends.md`
+- `docs/rules/cli.md`
+- `docs/rules/quality-gate.md`
+- `docs/rules/native-ios.md`
 
 ## File Index
 
@@ -93,6 +98,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 32 | ✓ | [`packages/bridge-runtime/CLAUDE.md`](packages/bridge-runtime/CLAUDE.md) |
 | 33 | ✓ | [`packages/relay-shared/AGENTS.md`](packages/relay-shared/AGENTS.md) |
 | 34 | ✓ | [`packages/relay-shared/CLAUDE.md`](packages/relay-shared/CLAUDE.md) |
+| 35 | → | [`docs/rules/backends.md`](docs/rules/backends.md) |
+| 36 | → | [`docs/rules/cli.md`](docs/rules/cli.md) |
+| 37 | → | [`docs/rules/native-ios.md`](docs/rules/native-ios.md) |
+| 38 | → | [`docs/rules/pairing.md`](docs/rules/pairing.md) |
+| 39 | → | [`docs/rules/quality-gate.md`](docs/rules/quality-gate.md) |
+| 40 | → | [`docs/rules/relay.md`](docs/rules/relay.md) |
 
 ---
 

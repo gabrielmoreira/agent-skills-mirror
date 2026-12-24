@@ -40,7 +40,7 @@
 | 3. 页面放进你的界面 | `open` 回调和嵌入方式 | 聊天旁边的页面 | 同上，另外 **Ask** 会新建或打开你的会话 |
 | 4. 作品库 | 根据作品事件生成卡片或列表 | 消息下面的卡片，或你自己的作品列表 | 同上 |
 
-已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、Kimi Work 和 MiniMax Code 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）、OMP（`plugins/omp`）和 OpenCode（`plugins/opencode`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifacts harness --stdio` 接入的 Python 完整适配器；豆包工作（`plugins/doubao`）是第 0 层，一个靠启动器运行命令行的 skill；Grok Bot（`plugins/grok-bot`）也是第 0 层，它的 Agent 在另一台电脑上工作，用 npx 在人的电脑上运行命令行。[`plugins/README.md`](../plugins/README.md) 列出了它们。
+已有的集成分布在这些层级：Claude Code、Codex、Cursor、Copilot、Antigravity、Grok Build、ZCode、Devin、WorkBuddy、Kimi Work、MiniMax Code 和 Trae 是带 hooks 的第 1 层；DeepSeek Harness（`plugins/dsh`）、Pi（`plugins/pi`）、OMP（`plugins/omp`）和 OpenCode（`plugins/opencode`）是基于 kit 的完整适配器；Hermes Agent（`plugins/hermes`）是通过 `open-artifacts harness --stdio` 接入的 Python 完整适配器；豆包工作（`plugins/doubao`）是第 0 层，一个靠启动器运行命令行的 skill；Grok Bot（`plugins/grok-bot`）也是第 0 层，它的 Agent 在另一台电脑上工作，用 npx 在人的电脑上运行命令行。[`plugins/README.md`](../plugins/README.md) 列出了它们。
 
 ## 第 0 层：skill 和命令行
 
@@ -82,7 +82,7 @@ node <plugin>/skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness my-
 
 会话 id 来自 profile 的 `sessionEnv`。如果你的应用在它打开的每个终端里都设置这个变量，连人自己运行的命令也有（比如 Orca 的 `ORCA_PANE_KEY`），它就不能当 `sessionEnv`，因为 `sessionEnv` 会把命令标记为 agent 的；改在命令行上指明：`mcp --harness my-agent --session-env MY_PANE_ID`。
 
-多个会话共用一个 MCP 服务器时，在每次调用的 `params._meta` 里用 `sessionId`、`threadId` 或 `conversationId` 传会话 ID，和 hook 登记的 ID 保持一致。知道工作区的绝对路径时，一并传入 `workspace`。如果进程在会话的工作目录之外启动，用 `--no-workspace` 或 `OPEN_ARTIFACTS_NO_WORKSPACE=1` 让桥省略进程自己的目录。
+多个会话共用一个 MCP 服务器时，在每次调用的 `params._meta` 里用 `sessionId`、`threadId`、`conversationId` 或 `chatSessionId` 传会话 ID，和 hook 登记的 ID 保持一致。知道工作区的绝对路径时，一并传入 `workspace`。如果进程在会话的工作目录之外启动，用 `--no-workspace` 或 `OPEN_ARTIFACTS_NO_WORKSPACE=1` 让桥省略进程自己的目录。
 
 进程在没人在里面干活的文件夹里启动时，这两样都不用：桥从不把磁盘根目录、临时文件夹或 Windows 自己的文件夹当工作区（放在这些文件夹里面的项目照样算）。桌面聊天应用就在这些地方启动 MCP 服务器，比如 Gemini 应用在 `/private/tmp`。这样的桥如果也报不出会话 ID，而你的 profile 是 `L1`、没有 `sessionEnv` 也没有 `hookDialect`，它就报会话 `app`。于是这个应用的所有对话是同一个会话：一个对话做的作品在下一个对话里也算 `mine`，评论等着这个会话。`gemini` profile 就是这样。
 

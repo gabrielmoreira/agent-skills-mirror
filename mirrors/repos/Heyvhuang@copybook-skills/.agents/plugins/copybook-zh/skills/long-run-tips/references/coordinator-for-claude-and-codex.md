@@ -1,12 +1,12 @@
 # Coordinator skill for Claude Code and Codex
 
-When a job is too big for one session, you get one tested set of changes from workers in Raycast Agents or five other tools.
+A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result.
 
 ## Steps
 
-1. Copy the commands for your agent and the fleet prompt, or copy the no-install prompt.
-2. Run your agent’s install commands, then send the fleet prompt with your goal to that agent.
-3. You get: A coordinator that splits your goal into lanes, runs the workers and brings you only your decisions.
+1. Copy the command for your agent and the start prompt, or only the planning prompt.
+2. Run your agent’s command in a terminal, then send that agent the start prompt with your goal.
+3. You get: One agent that splits up the job, runs the others, checks their work and brings you the decisions.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -35,7 +35,7 @@ codex plugin add coordinator@copybook
 npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill parallel-goal-fleet
 ```
 
-## Fleet prompt
+## Start prompt
 
 ```text
 Use the coordinator skill for this run. Goal: <your goal>.
@@ -45,7 +45,7 @@ Report the first missing step and who will check it.
 Only merge, deploy, migrate, make payments or delete within my explicit approval. Ask once about any missing permission.
 ```
 
-## Prompt
+## Planning prompt, no install
 
 ```text
 Before anyone writes code, plan this job as its coordinator. Goal: <what done means, and the check that proves it>.
@@ -59,21 +59,19 @@ Stop there and show me the briefs before any lane starts.
 
 ## Background
 
-Run your agent's commands in your terminal, and install one way per agent. The Claude Code command adds the Copybook marketplace when it is missing, then installs the Coordinator plugin. If you already added the marketplace, run `claude plugin marketplace update copybook` or `codex plugin marketplace upgrade copybook` first, and skip Codex's marketplace add line.
+You send one agent the goal. It writes a task for each part of the job and starts a separate Claude Code or Codex agent on it, with its own branch. It checks what comes back, returns what isn’t right, then tests all the parts together. It asks you before it merges, deploys, pays for or deletes anything you haven’t approved.
 
-The install adds two skills. Start in [Raycast Agents](https://www.raycast.com/blog/introducing-raycast-agents), [Amp](https://ampcode.com), [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh) to use that app’s workers. In a plain shell, the coordinator uses [Herdr](https://herdr.dev). It gives each writer a separate branch and a brief, checks the combined result and follows your project’s release rules.
+To try it with nothing installed, copy the [planning prompt](https://copybook.page/t/coordinator-skill-for-claude-code-and-codex#sheet-5). In one Claude Code or Codex chat, you get a plan to read before any code is written.
 
-Raycast Agents support is new in version 1.6 of the skill. The plugin has its own version number, so your plugin manager will show a different one.
+Install the skill one way per agent. You need Git, the GitHub CLI and a signed-in account for each agent you use. The other agents run in the app you start from: [Raycast Agents](https://www.raycast.com/blog/introducing-raycast-agents), [Amp](https://ampcode.com), [Orca](https://github.com/stablyai/orca), [T3 Code](https://github.com/pingdotgg/t3code) or [Paseo](https://paseo.sh). In a plain terminal they run in [Herdr](https://herdr.dev), version 0.9.5 or later. There the skill’s examples ask for full access to your files for every agent that writes, so check the permissions before you start and keep reviewers read-only.
 
-In Raycast Agents, you can steer a worker while it runs. A completion alert can go missing, so the coordinator asks each worker to report back and checks the saved handover too.
+The planning prompt works in a single chat in your project. It reads the repo and splits your goal into parts, each with its task, the files it owns, what it must not touch and the check that proves it done. Then it lists the decisions that are yours, and stops:
 
-Sign in to the worker tools you use and set up Git and the GitHub CLI. For the Herdr CLI (`herdr`), use version 0.9.5 or later. If you use the Herdr App, start the coordinator in a Herdr Core terminal. For Codex in Herdr Core, use `codex --no-daemon` to keep its commands in that terminal. A Gemini reader can give feedback only if you approve the provider and cost.
+## Setup notes
 
-To run the lanes in Herdr wherever the coordinator runs, add `Use Herdr for the lanes.` to the prompt.
+The Claude Code command adds the Copybook marketplace when it is missing. If you already have it, run `claude plugin marketplace update copybook` or `codex plugin marketplace upgrade copybook` first, and skip Codex’s marketplace add line.
 
-The Herdr writer examples request full access to your files by default. Check the permissions before starting. Give reviewers read-only access and have the coordinator save their replies.
-
-Without installing anything, the prompt below plans the same job in one Claude Code or Codex chat. Before anyone writes code, it reads the repo and turns your goal into lanes, each with a brief, the files it owns, what it must not touch and the check that proves it done, then lists the decisions that are yours.
+If you use the Herdr App, start in a Herdr Core terminal, and start Codex with `codex --no-daemon` to keep its commands there. To use Herdr from any other app, add `Use Herdr for the lanes.` to the start prompt.
 
 Copybook ships with this coordinator, and [the record](https://copybook.page/coordinator#record) lists each change of its own run. The source is in [Heyvhuang/copybook-skills](https://github.com/Heyvhuang/copybook-skills/tree/main/standalone/coordinator), with a README on what each script does. The model choices it ships with are an example. Swap in the models your account offers and keep the same workflow.
 

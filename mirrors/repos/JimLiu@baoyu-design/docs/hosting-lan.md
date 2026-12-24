@@ -358,7 +358,7 @@ The owner-key user owns the import by default. With `--owner <email>`, the site 
 address, refuses a disabled verified account, or creates a separate account if none has verified it. You can import
 while the site runs. The printed address uses `OA_APP_ORIGIN`, which defaults to `http://localhost:4900`.
 
-**From a browser:** on the home page, **Upload** takes the `.zip` an artifact's Export tab makes ("Whole folder
+**From a browser:** on the home page, **Upload** takes the `.zip` an artifact's Export page makes ("Whole folder
 (.zip)"), up to 100 MiB. The same upload with curl and the session from step 6:
 
 ```bash

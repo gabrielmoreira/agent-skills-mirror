@@ -19,7 +19,7 @@ Add to your MCP client config (Claude Code, Cursor, Codex, Antigravity, etc.) â€
   "mcpServers": {
     "sculta": {
       "command": "npx",
-      "args": ["-y", "-p", "sculta-3d", "sculta-mcp"]
+      "args": ["-y", "-p", "sculta-3d", "sculta-mcp", "--root", "/path/to/project"]
     }
   }
 }

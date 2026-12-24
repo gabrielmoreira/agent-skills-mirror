@@ -1,17 +1,17 @@
 ---
 name: launch-tips
-description: "Launch · 12 tips: pre-launch, speed, and legal checks, SEO tool pages, VPS lockdown."
+description: "Launch · 13 tips: pre-launch, speed, and legal checks, SEO tool pages, VPS lockdown."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Launch · 12 tips
+# Launch · 13 tips
 
-Copybook's 12 tips on launch, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 13 tips on launch, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 142 tips.
+- If none fits, say so and suggest copybook, which looks through all 146 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -26,4 +26,5 @@ Copybook's 12 tips on launch, most saved first. Each tip's text, where it goes a
 | [Builder on low effort, verifier on high](references/builder-and-verifier-subagents.md) `builder-and-verifier-subagents` | High effort mostly buys verification: a builder on low, a verifier on high, one CLAUDE.md rule runs each feature through both. |
 | [Market research prompt for startup ideas](references/overnight-startup-idea-research.md) `overnight-startup-idea-research` | To find a problem people would pay to solve, the prompt ranks three startup ideas using customer complaints with links. |
 | [Market read before you build](references/market-read-before-you-build.md) `market-read-before-you-build` | Advice with no research behind it: 25-40 competitors indexed, recurring complaints ranked, then where your direction will die. |
+| [Pre-launch check: 14 security holes](references/pre-launch-14-security-holes.md) `pre-launch-14-security-holes` | You won't attack your own app, someone will: 14 holes, from -1 orders to SQL injection, checked in your code with fixes. |
 | [Scaling check: cache, queue, load balancer](references/scaling-check.md) `scaling-check` | Whether your app needs them yet: six scaling fixes judged from your code, the file behind each answer, the monthly cost of each. |

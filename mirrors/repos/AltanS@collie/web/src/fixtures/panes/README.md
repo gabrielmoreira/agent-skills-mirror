@@ -4289,6 +4289,42 @@ Read by `lib/surface/sign-in.test.ts`.
 | --- | --- | --- |
 | `claude--v2325-theme-command--w61.txt` | `❯ /theme` in the chat, the theme list under it, `❯ ✔ Dark mode`, the footer | modal unreadable, the unread-dialog card (as before `idle.dialogRows`) |
 | `claude--v2325-theme-command--w40.txt` | The same at 40 columns | the unread-dialog card |
+
+## The sign-in screens redrawn (captured 2026-12-23, Claude Code 2.1.357, 40, 61 and 120 columns, issue 961)
+
+Since 2.1.353 the label `Paste code here if prompted` stands on a row of its own and the field is the `>` row
+under it, on `/login` and on the first run. A code longer than the row wraps on both and is never cut. The
+footers are in small letters: `esc to cancel` on `/login`, and on the first run, which had none, `esc to go
+back` over an empty field and `esc to clear` over text. The address is short, one id after `authorize?`, on
+`claude.ai` for a subscription and on `platform.claude.com` for the Console. After the submit key a spinner row
+`✶ Finishing sign-in…` stands for about a second, and a refused code reads `✘ OAuth error: …`. 2.1.353,
+2.1.355 and 2.1.356 drew the same field at 61, 120 and 220 columns; 2.1.354 was not run.
+
+Captured in a scratch tmux server (`tmux -L issue961 -f /dev/null`) with a scratch `HOME`, `BROWSER=/usr/bin/true`
+and a config folder that holds `{"hasCompletedOnboarding":true}` and the folder trust (`/login`), or nothing (the
+first run). No login was completed: every code is made up (`FAKE…`), so the screens after a taken code are not
+captured on this version. Privacy: every character of the address after `authorize?` is `X`, the OSC 8 link
+targets are gone, and the user name in the working folder is replaced at the same length. Read by
+`lib/surface/sign-in.test.ts`, `lib/sign-in-address.test.ts` and `bridge/surface/protocol.sign-in.test.ts`.
+
+| Fixture | State | Reads as |
+| --- | --- | --- |
+| `claude--v2357-login-methods--w61.txt` | `Select login method:`, three rows, `esc to cancel` | prompt-select, digit keys (login-methods.ts) |
+| `claude--v2357-login-console-methods--w61.txt` | `How do you want to sign in?` after `2`, Go back included | prompt-select, digit keys |
+| `claude--v2357-login-url--w{40,61,120}.txt` | The address, the label, `  >` under it, `esc to cancel` | sign-in card; field secret, empty |
+| `claude--v2357-login-console-url--w61.txt` | The Console address | sign-in card; field secret, empty |
+| `claude--v2357-login-url-typed--w61.txt` | 21 characters typed: `***************ESTATE` | field secret, draft |
+| `claude--v2357-login-url-pasted--w40.txt` | 102 characters: three rows of 33 `*`, then `345`, four columns in | field secret, draft wrapped |
+| `claude--v2357-login-url-pasted--w61.txt` | The same at 61 columns, two rows | field secret, draft wrapped |
+| `claude--v2357-login-finishing--w61.txt` | After Enter: `✶ Finishing sign-in…` over `esc to cancel` | no field; `idle.signInPending`; the unread-dialog card |
+| `claude--v2357-login-bad-code--w{40,61}.txt` | `✘ OAuth error: That code wasn't accepted. …`, `Press Enter to retry` | no field; `idle.signInErrors`; the unread-dialog card |
+| `claude--v2357-first-run-methods--w61.txt` | Under the art, the first list, nothing under it | prompt-select, digit keys |
+| `claude--v2357-first-run-url--w{40,61,120}.txt` | The address, the label, ` >` under it, `esc to go back` | sign-in card; field secret, empty |
+| `claude--v2357-first-run-url-typed--w61.txt` | 21 characters typed, `esc to clear` | field secret, draft |
+| `claude--v2357-first-run-url-pasted--w61.txt` | 102 characters on two rows, three columns in | field secret, draft wrapped |
+| `claude--v2357-first-run-finishing--w61.txt` | After Enter: the spinner row, no footer | no field; `idle.signInPending` |
+| `claude--v2357-first-run-bad-code--w61.txt` | The refused code, `Press Enter to retry (esc to continue without logging in)` | no field; `idle.signInErrors`; the unread-dialog card |
+
 ## MiniMax Code 0.7.7 on herdr-core (captured 2026-11-15, hc 0.1.21)
 
 `mcode--v077-*.txt` is MiniMax Code 0.7.7 (npm `@minimax-ai/code`) in a throwaway herdr-core 0.1.21
@@ -4645,3 +4681,12 @@ and `walk-pairs.ts`.
 | `omp--v19-7-0-switch-quick-roles--w160.txt` | `dialog` | `@` quick-roles state (`Quick role switch …`): declined by `switch.ts`, Escape card via `modal.ts` |
 | `omp--v19-7-0-switch-task--w160.txt` | `dialog` | `Alt+P` task-model state (`Switch Task Model`): declined by `switch.ts`, Escape card via `modal.ts` |
 | `omp--v19-7-0-switch-nomatch--w160.txt` | `dialog` | Search `zzzznomatch` (`No matching models`): declined by `switch.ts`, Escape card via `modal.ts` |
+
+## The survey questions on a narrow pane (field screens of 2026-12-22 and 12-23, Herdr ANSI)
+
+Two field screens a phone could not read, saved with `herdr pane read --source visible --format ansi` and cut to the row of the last turn's `✻` summary. Transport CRLF is normalized to LF. Privacy: the session titles in the box's top edge, the faint suggestion in the box and the project name in the statusline were replaced with text of the same display width (`#233 demo session`, `#313 demo thread`, `clear the cache.`, `stop the log`, `demo-project`), so every rule and column is unchanged.
+
+| Fixture | State | Reads as |
+| --- | --- | --- |
+| `claude--v2353-transcript-survey-wrapped-head--w69.txt` | 2.1.353 on Linux, 69 columns: the transcript question's head wrapped onto two rows, the update row under the keys | a `y`/`n`/`d` card over a live, empty box |
+| `claude--v2332-survey-cut-gap-row--w54.txt` | 2.1.332 on macOS, 54 columns: the rating survey (`⏺`) over `new task? /clear to… · ✔ Update installed · resta…` | a `1`/`2`/`3`/`0` card over a live, empty box |

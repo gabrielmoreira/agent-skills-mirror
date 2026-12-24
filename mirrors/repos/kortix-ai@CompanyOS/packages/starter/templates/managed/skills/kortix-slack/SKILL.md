@@ -9,7 +9,7 @@ description: "Load to connect Slack, handle Slack-triggered turns, bind reply th
 Slack mentions and replies from the thread starter open turns here. Posts use your agent's name and face; never sign "Kortix". The `slack` CLI uses server-side connector credentials. No sandbox token or MCP/HTTP workaround is needed.
 
 - `slack step "..."`: update the live plan. Progress goes here, never into messages.
-- `slack send "..."`: finalize the answer. Without it, the platform posts your last message. A turn started by another session's report or a subagent edits its previous status post in place while that post is the newest in the thread. If a report adds nothing for the person, end with no text.
+- `slack send "..."`: explicitly deliver the answer. Final session text is never posted to Slack, including after another session's report or a subagent finishes. If a report adds nothing for the person, don't send. Use `--channel <id> --thread <ts>` when you need to name the destination explicitly.
 
 Write like a busy senior teammate. Every message costs the reader a notification: post a result, a failure or a decision you need, never "still working", "checking X", "nothing new" or a repeat of an earlier message. Keep sessions, workers, subagents, pauses, ownership and tool calls out of the thread unless the person asked. Ask a question once. Only the newest post carries the "Switch agent" and "Open in Kortix" buttons: never add your own link to the session.
 
@@ -84,7 +84,7 @@ A failed relay exits 1 with `{"ok":false,"code":"STEP_NOT_RELAYED","reason":"<wh
 
 Never assume failed steps were seen. After `slack send`, steps fail nonzero with `reason: turn_finalized`.
 
-The plan is edited in place, with no live-run idle timeout. Only an ENDED run without a delivered answer for 30 minutes shows "This run ended without a reply." Never run heartbeat loops. Narrate slow work in phases, not ten calls in two seconds.
+The plan is edited in place, with no live-run idle timeout. A normal end closes an existing plan and clears the working reaction without posting a reply. If the end never reaches Slack, the stale-turn sweep can show "This run ended without a reply." Never run heartbeat loops.
 </live-stream>
 
 <final-answer>
@@ -188,7 +188,7 @@ Each turn finalizes exactly one answer. A second `slack send` exits 1 with `reas
 
 ### When `slack send` fails
 
-A `slack send` with no `--channel` is the turn's answer. When it cannot be delivered into a Slack turn it exits 1 with `{"ok": false, "code": "ANSWER_NOT_RELAYED", "reason": "<why>", "error": "…<what to do>"}` — it never prints `ok: true` for an undelivered answer. `no_open_turn` means this run was not started from Slack, or the turn was closed before you answered; if the user is waiting in a thread, deliver the same answer with `slack send --channel <id> --thread <ts>` (the channel and thread are in the prompt header and in `$SLACK_CHANNEL_ID` / `$SLACK_THREAD_TS`). `relay_request_failed` is a Kortix API failure, not a missing turn: retry once, then post with `--channel/--thread`.
+A `slack send` with no `--channel` is the turn's answer. When it cannot be delivered into a Slack turn it exits 1 with `{"ok": false, "code": "ANSWER_NOT_RELAYED", "reason": "<why>", "error": "…<what to do>"}` — it never prints `ok: true` for an undelivered answer. `no_open_turn` means this run was not started from Slack, or the turn was closed before you answered; if the user is waiting in a thread, deliver the same answer with `slack send --channel <id> --thread <ts>` (the channel and thread are in the prompt header and in `$SLACK_CHANNEL_ID` / `$SLACK_THREAD_TS`). For `relay_request_failed` or `post_failed`, check the thread before retrying: a timeout does not prove the reply was lost. If the reply is absent, use `slack send --channel <id> --thread <ts>`.
 
 **A loop fire is not a Slack turn either.** When you set a loop (`kortix loop`) from a Slack thread, write the channel id and thread ts into the loop text — e.g. `kortix loop "Check whether the deploy finished; post the result with slack send --channel C0123ABCD --thread 1727600000.000100" --in 30m` — and answer the fire with `slack send --channel <id> --thread <ts>`. A plain `slack send` on that turn exits 1 with `no_open_turn`.
 </final-answer>

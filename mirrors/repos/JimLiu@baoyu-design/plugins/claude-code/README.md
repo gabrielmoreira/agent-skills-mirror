@@ -120,8 +120,8 @@ settings. Without that, Claude Code asks before each write outside the working f
 |---|---|---|
 | MCP server `open-artifacts` | `.mcp.json` | the `Artifact`, `ArtifactData` and `ArtifactComments` tools, through the local daemon |
 | Skill `/open-artifacts` | `skills/open-artifacts/` | how to pick the type, create, fill, check and show an artifact; carries the daemon |
-| Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works |
-| Monitor | `monitors/monitors.json` | once the session has used the `/open-artifacts` skill, a notice whenever comments wait for it, so Claude reads them without you asking; a session that never uses the skill has none |
+| Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works. In the Claude desktop app a second Stop hook waits in the background and wakes an idle session when comments arrive |
+| Monitor | `monitors/monitors.json` | in the terminal, once the session has used the `/open-artifacts` skill, a notice whenever comments wait for it, so Claude reads them without you asking; a session that never uses the skill has none |
 
 ## Pages that ask a model
 
@@ -142,8 +142,8 @@ This entry was checked against one captured run of `claude`.
 ## Send to agent
 
 Press "Send to agent" (or "Ask Claude") on the page. The comments reach the session that made the artifact: right
-away if Claude is working (the Stop hook continues its turn), as a monitor notice if the session is idle, or with your
-next message. While the session works on the artifact, the Shell's bar, the Ask pane and the comment thread name it by
+away if Claude is working (the Stop hook continues its turn), as a notice that starts a turn if the session is idle (the
+monitor in the terminal, the background hook in the desktop app), or with your next message. While the session works on the artifact, the Shell's bar, the Ask pane and the comment thread name it by
 its title (`/rename`), with the model and effort of its latest answer, read from its transcript under
 `~/.claude/projects`, to you on this computer only.
 
@@ -152,9 +152,18 @@ The monitor (`open-artifacts watch`) starts the first time the session uses the 
 shows it) and runs until the session ends. A session that never uses the skill has
 no monitor. Neither has a session that made artifacts with the tools alone, or one you resumed, until it uses the
 skill: comments still reach it while Claude works and with your next message, but an idle session gets no notice.
-Monitors run in interactive sessions only. The monitor ends by itself once the session's Claude Code process or the
+Claude Code runs monitors in its terminal only. The monitor ends by itself once the session's Claude Code process or the
 shell it ran in is gone, so a session that was closed or killed (on Windows Claude Code does not always stop it)
 leaves no Node.js process behind.
+
+**In the Claude desktop app** no monitor runs. There the plugin's second `Stop` hook (`open-artifacts watch --rewake`,
+an `asyncRewake` hook) stays in the background after each turn of a session that owns an artifact, and ends once
+comments wait: Claude Code then starts a turn, which has them. Several comments sent at once start one turn. A session has one such
+process at most: the next turn's replaces it, and it ends with the session's Claude Code process. Comments wait for
+your next message when the app no longer runs the session, when you interrupted its first turn (Claude Code runs no
+`Stop` hook then), and after seven idle days. The hook ends at once in the
+terminal, in `claude -p`, in the IDE extensions and in a session that owns no artifact. In an IDE extension comments
+reach Claude while it works and with your next message.
 
 **`/goal` and apps that wait for a session to finish.** While the monitor runs, Claude Code counts it as background
 work: `/goal` keeps deferring its check, and an app that waits until no background task runs (an Orca automation, for

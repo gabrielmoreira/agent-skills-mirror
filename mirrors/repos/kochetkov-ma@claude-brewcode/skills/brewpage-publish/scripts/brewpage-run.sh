@@ -91,7 +91,7 @@ cmd_limits() {
   [ "$#" -eq 0 ] || die "limits takes no arguments"
   command -v jq >/dev/null || die "jq required"
   local body
-  body=$(curl -q -s -A "$BP_UA" https://brewpage.app/api/limits) || die "limits request failed"
+  body=$(curl -q -s -A "$BP_UA" --connect-timeout 10 --max-time 300 https://brewpage.app/api/limits) || die "limits request $(bp_curl_reason $?)"
   # -s: jq 1.6 -e returns 0 on an empty body.
   printf '%s' "$body" | jq -ser '.[0] | (.sites // empty) as $s | def mb: . / 1048576 * 10 | round / 10;
     "REQUEST_MAX_MB: \(.requestMaxBytes | mb)", "SITE_MAX_FILES: \($s.maxFiles)", "SITE_MAX_FILE_MB: \($s.maxFileBytes | mb)",
@@ -233,6 +233,15 @@ bp_selected_site() {
   bp_archive_gate "$rc" "$manifest" "$CHECKED_PATH"
 }
 
+# A single file passes the same gate as an archive: a flagged name waits for the digest of its bytes.
+bp_checked_file() {
+  local rc=0
+  bp_selected_file "$1" "$BP_RUN_DIR/checked" || rc=$?
+  [ "$rc" != 1 ] || return 1
+  [ "$rc$BREWPAGE_REVIEW_SHA256" != 0 ] || return 0
+  bp_archive_gate "$rc" "" "$CHECKED_PATH"
+}
+
 cmd_preflight() {
   local type="${1:-}" path="" pwfile="" ownerfile="" mcp_out="" ENTRY="" CHECKED_PATH=""
   local -a exclusions=()
@@ -254,7 +263,7 @@ cmd_preflight() {
   [ -n "$path" ] || die "preflight needs --path"
   check_review
   case "$type" in
-    file) [ -z "$ENTRY$BREWPAGE_REVIEW_SHA256" ] || die "entry and review SHA256 apply to sites only" ;;
+    file) [ -z "$ENTRY" ] || die "entry applies to sites only" ;;
     site-dir | site-zip) : ;;
     *) die "preflight type must be file, site-dir or site-zip" ;;
   esac
@@ -263,13 +272,27 @@ cmd_preflight() {
   bp_run_dir "${BP_FRESH##*/}" || exit 1
   trap 'exit 1' HUP INT TERM
   case "$type" in
-    file) bp_selected_file "$path" "$BP_RUN_DIR/checked" || exit 1 ;;
+    file) bp_checked_file "$path" || exit $? ;;
     site-dir) mcp_out="$BP_RUN_DIR/mcp-files.json"; bp_selected_site "$type" "$path" "$mcp_out" || exit $? ;;
     site-zip) bp_selected_site "$type" "$path" || exit $? ;;
   esac
   printf 'RUN: %s\nCHECKED_PATH: %s\n' "${BP_RUN_DIR##*/}" "$CHECKED_PATH"
   if [ -n "$mcp_out" ] && [ -f "$mcp_out" ]; then printf 'MCP_FILES_PATH: %s\n' "$mcp_out"; fi
   trap - EXIT
+}
+
+# `unsent` = bp_request saw that no byte left: drop the pending create. Anything else: the page may exist.
+write_failed() {
+  local rc="" unknown="outcome unknown, reconcile this write before trying again"
+  if [ -f "$BP_RUN_DIR/curl-exit.txt" ]; then rc=$(cat "$BP_RUN_DIR/curl-exit.txt"); fi
+  case "$rc" in
+    '') die "request failed; $unknown" ;;
+    *' unsent')
+      if [ "${BP_FIRST_CREATE:-0}" = 1 ]; then bp_history clear || exit 1; fi
+      die "could not connect to brewpage.app (curl exit ${rc% *}); nothing was sent, so nothing was published"
+      ;;
+    *) die "request $(bp_curl_reason "$rc"); $unknown: it may already be published, and a second run can publish it twice" ;;
+  esac
 }
 
 cmd_publish() {
@@ -345,8 +368,9 @@ cmd_publish() {
     case "$type" in html | html-file | site-dir | site-zip) : ;; *) die "--domain applies to HTML and site creates only" ;; esac
     python3 -I -S -c 'import re,sys; s=sys.argv[1]; sys.exit(0 if len(s)<=253 and "." in s and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",p) for p in s.split(".")) else 1)' "$domain" || die "--domain must be a lowercase ASCII hostname"
   fi
-  case "$type" in site-dir | site-zip) : ;; *) [ -z "$BREWPAGE_REVIEW_SHA256" ] || die "review SHA256 applies to sites only" ;; esac
+  [ -n "$path" ] || [ -z "$BREWPAGE_REVIEW_SHA256" ] || die "review SHA256 applies to --path only"
   if [ -n "$path" ]; then
+    case "$path" in *$'\n'* | *$'\r'*) die "selected path must be one line" ;; esac
     case "$type" in site-dir) [ -d "$path" ] || die "not a directory: $path" ;; *) [ -f "$path" ] || die "not a file: $path" ;; esac
   fi
   # Slot errors fail before the run is touched, so a staged run survives any bad flag or password file.
@@ -385,7 +409,7 @@ cmd_publish() {
     case "$type" in
       site-dir | site-zip) bp_selected_site "$type" "$path" || exit $?; resolved_entry="$ENTRY" ;;
       *)
-        bp_selected_file "$path" "$BP_RUN_DIR/checked" || exit 1
+        bp_checked_file "$path" || exit $?
         content="$CHECKED_PATH"
         case "$type" in
           html | html-file)
@@ -446,7 +470,6 @@ cmd_publish() {
     if [ -n "$domain" ]; then endpoint="$endpoint&domain=$domain"; fi
   fi
 
-  local unknown="request failed; outcome unknown, reconcile this write before trying again"
   case "$type" in
     html | html-file)
       local format=markdown
@@ -458,18 +481,18 @@ cmd_publish() {
         case "$endpoint" in *\?*) endpoint="$endpoint&verbatim=true" ;; *) endpoint="$endpoint?verbatim=true" ;; esac
       fi
       bp_operation_request "$method" "$endpoint" "$kind" "$BP_RUN_DIR/payload.json" || die "cannot preserve request fingerprint before dispatch"
-      response=$(bp_request "$method" "$endpoint" -H "Content-Type: application/json" -d @"$BP_RUN_DIR/payload.json") || die "$unknown"
+      response=$(bp_request "$method" "$endpoint" -H "Content-Type: application/json" -d @"$BP_RUN_DIR/payload.json") || write_failed
       bp_finish "$response" "$DAYS" html "$method" "$endpoint"
       ;;
     json)
       jq empty "$content" 2>/dev/null || die "payload is not valid JSON"
       bp_operation_request "$method" "$endpoint" "$kind" "$content" || die "cannot preserve request fingerprint before dispatch"
-      response=$(bp_request "$method" "$endpoint" -H "Content-Type: application/json" -d @"$content") || die "$unknown"
+      response=$(bp_request "$method" "$endpoint" -H "Content-Type: application/json" -d @"$content") || write_failed
       bp_finish "$response" "$DAYS" json "$method" "$endpoint"
       ;;
     file)
       bp_operation_request "$method" "$endpoint" "$kind" "$content" || die "cannot preserve request fingerprint before dispatch"
-      response=$(bp_request "$method" "$endpoint" -F "$(form_file file "$content")") || die "$unknown"
+      response=$(bp_request "$method" "$endpoint" -F "$(form_file file "$content")") || write_failed
       bp_finish "$response" "$DAYS" file "$method" "$endpoint"
       ;;
     site-dir | site-zip)
@@ -486,7 +509,7 @@ cmd_publish() {
       fi
       endpoint="$endpoint${separator}entry=$(jq -nr --arg e "$ENTRY" '$e | @uri')"
       bp_operation_request "$method" "$endpoint" "$kind" "$CHECKED_PATH" "$state" || die "cannot preserve request fingerprint before dispatch"
-      response=$(bp_request "$method" "$endpoint" -F "$(form_file archive "$CHECKED_PATH")" ${state:+--form-string "state=$state"}) || die "$unknown"
+      response=$(bp_request "$method" "$endpoint" -F "$(form_file archive "$CHECKED_PATH")" ${state:+--form-string "state=$state"}) || write_failed
       bp_finish "$response" "$DAYS" site "$method" "$endpoint"
       ;;
   esac

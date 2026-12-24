@@ -73,7 +73,8 @@ From Open Artifacts (Copilot CLI): `open-artifacts agents update copilot` (or **
 **Agent plugins** in the sidebar; `agents update --all` updates every app whose plugin is older), after you have updated
 Open Artifacts, then a new session or `/restart`. `agents uninstall copilot` removes it. If the plugin was installed
 from the repository, the ZIP or a checkout, Open Artifacts replaces it only after you agree: Desktop asks, and the
-command needs `--replace`.
+command needs `--replace`. If a plugin of your own came from the same marketplace, it stops there and shows Copilot's
+refusal, which names that plugin.
 
 From the repository, with Copilot CLI's own command:
 
@@ -88,9 +89,11 @@ If you registered the extracted ZIP or a checkout's `dist/plugins` directory, re
 [Install](#install) to switch to the repository:
 
 ```bash
-copilot plugin uninstall open-artifacts@open-artifacts
-copilot plugin marketplace remove open-artifacts
+copilot plugin marketplace remove open-artifacts --force
 ```
+
+`--force` uninstalls the plugins that came from it too; without it, Copilot CLI refuses while one is installed or when
+the folder is gone.
 
 To stay on the ZIP, replace the extracted folder at the same path with the one from the new ZIP: Copilot CLI loads a
 local marketplace's plugins from the folder.
@@ -108,8 +111,7 @@ To switch in Copilot CLI, run `open-artifacts agents migrate copilot` (Desktop: 
 plugin and installs the new one. By hand, remove the old plugin and its catalog, then follow [Install](#install):
 
 ```bash
-copilot plugin uninstall open-artifact@open-artifact
-copilot plugin marketplace remove open-artifact
+copilot plugin marketplace remove open-artifact --force
 ```
 
 In VS Code, uninstall **Open Artifact** in **Chat: Open Customizations**, then install the new plugin as in [Install](#install).

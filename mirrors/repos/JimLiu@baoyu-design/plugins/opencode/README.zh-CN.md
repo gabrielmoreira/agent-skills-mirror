@@ -6,7 +6,7 @@
 
 这是一个 OpenCode 插件（`opencode-open-artifacts`）。它基于 `@openartifactsai/harness-kit`，是 Harness API 上的完整适配器（L3），并自带 Open Artifacts 运行时（`@openartifactsai/cli`）。
 
-需要 OpenCode 2。已在 2.5.1 和 2.6.6 验证原生工具可用。OpenCode 1 使用另一套插件 API。
+需要 OpenCode 2。已在 2.5.1 和 2.6.6 验证原生工具可用。OpenCode 1 使用另一套插件 API。OpenCode 2 的开发版（`0.0.0-dev-…`）按有没有 `opencode plugin add` 命令来识别。
 
 ## OpenCode Desktop
 

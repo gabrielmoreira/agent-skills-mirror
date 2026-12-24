@@ -1,0 +1,18 @@
+{
+  "name": "harborline",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "dev": "tsx watch src/api/server.ts",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:reset": "tsx scripts/db-reset.ts"
+  },
+  "dependencies": { "express": "^5.1.0", "pg": "^8.16.0" },
+  "devDependencies": { "eslint": "^9.30.0", "prettier": "^3.6.0", "tsx": "^4.20.0", "typescript": "^5.9.0", "vitest": "^3.2.0" }
+}

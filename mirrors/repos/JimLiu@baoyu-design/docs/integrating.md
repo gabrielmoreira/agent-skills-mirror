@@ -52,7 +52,7 @@ serves owner browsers. Adapters still use the loopback connection.
 | 4. The library | Cards or a list from artifact events | Cards under messages, or your own artifact list | As above |
 
 The shipped integrations sit at these levels: Claude Code, Codex, Cursor, Copilot, Antigravity, Grok Build, ZCode,
-Devin, WorkBuddy, Kimi Work and MiniMax Code are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`), OMP (`plugins/omp`) and OpenCode (`plugins/opencode`) are full adapters on the kit;
+Devin, WorkBuddy, Kimi Work, MiniMax Code and Trae are level 1 with hooks; DeepSeek Harness (`plugins/dsh`), Pi (`plugins/pi`), OMP (`plugins/omp`) and OpenCode (`plugins/opencode`) are full adapters on the kit;
 Hermes Agent (`plugins/hermes`) is a full adapter in Python over `open-artifacts harness --stdio`; Doubao Work
 (`plugins/doubao`) is level 0, a skill whose launcher runs the command line, and so is Grok Bot (`plugins/grok-bot`), a skill
 whose agent works on another computer and runs the command line on the person's with npx.
@@ -117,7 +117,7 @@ person's own commands included (Orca's `ORCA_PANE_KEY`), it cannot be a `session
 agent's; name it on the command line instead: `mcp --harness my-agent --session-env MY_PANE_ID`.
 
 If one MCP server serves several conversations, send the conversation ID in each call's `params._meta` as
-`sessionId`, `threadId` or `conversationId`. Use the same ID as your hooks. Include `workspace` when you know its
+`sessionId`, `threadId`, `conversationId` or `chatSessionId`. Use the same ID as your hooks. Include `workspace` when you know its
 absolute path. When the process starts outside the working folders, use `--no-workspace` or
 `OPEN_ARTIFACTS_NO_WORKSPACE=1` to omit the process's own folder.
 

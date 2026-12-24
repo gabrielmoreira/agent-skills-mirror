@@ -78,36 +78,6 @@ Licence: Apache License, Version 2.0. [Full historical upstream licence](https:/
 
 Provenance gap: the exact upstream Noto artwork revision in the pinned 3.2.0 sprite has not been established. The installed package's licence supplies only the KickJump copyright line above, not a separate Google artwork copyright line or NOTICE. The historical release establishes the artwork licence; it is not asserted to be the sprite's source revision. Any revision-specific copyright and NOTICE still need to be matched. The full Apache licence is reproduced below.
 
-## Cold Email Crowd Hero
-
-/mcp's crowd (`src/components/McpCrowdHero.tsx`, mounted by `src/components/McpCrowd.astro`) is floo.design's Cold Email Crowd Hero, published on 21st.dev under the MIT License on 23 Nov 2026, copied in with its code, its timings and its springs; its colours, type, words and mark are the site's. [Component page](https://21st.dev/floodesign/cold-email-crowd-hero).
-
-MIT License
-
-Copyright (c) 2026 floo.design
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-## Open Peeps
-
-The figures in /mcp's crowd (`public/crowd/peeps/`) are the twenty Open Peeps busts by Pablo Stanley that the Cold Email Crowd Hero loads, self-hosted on 27 Nov 2026, compressed with svgo and recoloured in the site's ink and paper. Open Peeps is dedicated to the public domain under CC0 1.0. [Open Peeps](https://www.openpeeps.com/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-
 ## Geist
 
 Site body text and interface labels use the variable font; share images and the skills social preview use static lettering from `@fontsource/geist` 5.3.0. Both installed packages carry the same copyright line and licence text.

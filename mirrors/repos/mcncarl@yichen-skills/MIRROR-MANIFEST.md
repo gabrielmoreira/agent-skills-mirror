@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `mcncarl/yichen-skills` — 26 default patterns, 5 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 16 |
+| Followed pats | 5 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,11 @@ Mirror of `mcncarl/yichen-skills` — 26 default patterns, 0 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `THIRD_PARTY_NOTICES.md`
+- `yichen-content-archive/THIRD_PARTY_NOTICES.md`
+- `yichen-wechat-reader/THIRD_PARTY_NOTICES.md`
+- `yichen-wechat-local-vault/references/windows-live/PROVENANCE.md`
+- `yichen-wechat-local-vault/references/windows-snapshot/PROVENANCE.md`
 
 ## File Index
 
@@ -61,20 +65,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`plugins/yichen-grok-consult/skills/yichen-grok-consult/SKILL.md`](plugins/yichen-grok-consult/skills/yichen-grok-consult/SKILL.md) |
-| 3 | ✓ | [`yichen-agent-memory/SKILL.md`](yichen-agent-memory/SKILL.md) |
-| 4 | ✓ | [`yichen-asr/SKILL.md`](yichen-asr/SKILL.md) |
-| 5 | ✓ | [`yichen-bookmarks-export/SKILL.md`](yichen-bookmarks-export/SKILL.md) |
-| 6 | ✓ | [`yichen-chatgpt/SKILL.md`](yichen-chatgpt/SKILL.md) |
-| 7 | ✓ | [`yichen-content-archive/SKILL.md`](yichen-content-archive/SKILL.md) |
-| 8 | ✓ | [`yichen-mac-wechat-dual-open/SKILL.md`](yichen-mac-wechat-dual-open/SKILL.md) |
-| 9 | ✓ | [`yichen-qq-local-vault/SKILL.md`](yichen-qq-local-vault/SKILL.md) |
-| 10 | ✓ | [`yichen-unified-search/SKILL.md`](yichen-unified-search/SKILL.md) |
-| 11 | ✓ | [`yichen-web-research/SKILL.md`](yichen-web-research/SKILL.md) |
+| 3 | ✓ | [`plugins/yichen-grok-consult/THIRD_PARTY_NOTICES.md`](plugins/yichen-grok-consult/THIRD_PARTY_NOTICES.md) |
+| 4 | ✓ | [`yichen-agent-memory/SKILL.md`](yichen-agent-memory/SKILL.md) |
+| 5 | ✓ | [`yichen-asr/SKILL.md`](yichen-asr/SKILL.md) |
+| 6 | ✓ | [`yichen-asr/THIRD_PARTY_NOTICES.md`](yichen-asr/THIRD_PARTY_NOTICES.md) |
+| 7 | ✓ | [`yichen-bookmarks-export/SKILL.md`](yichen-bookmarks-export/SKILL.md) |
+| 8 | ✓ | [`yichen-bookmarks-export/THIRD_PARTY_NOTICES.md`](yichen-bookmarks-export/THIRD_PARTY_NOTICES.md) |
+| 9 | ✓ | [`yichen-content-archive/SKILL.md`](yichen-content-archive/SKILL.md) |
+| 10 | ✓ | [`yichen-qq-local-vault/SKILL.md`](yichen-qq-local-vault/SKILL.md) |
+| 11 | ✓ | [`yichen-wechat-local-vault/references/windows-snapshot/THIRD_PARTY_NOTICES.md`](yichen-wechat-local-vault/references/windows-snapshot/THIRD_PARTY_NOTICES.md) |
 | 12 | ✓ | [`yichen-wechat-local-vault/SKILL.md`](yichen-wechat-local-vault/SKILL.md) |
 | 13 | ✓ | [`yichen-wechat-reader/SKILL.md`](yichen-wechat-reader/SKILL.md) |
 | 14 | ✓ | [`yichen-wecom-local-vault/SKILL.md`](yichen-wecom-local-vault/SKILL.md) |
-| 15 | ✓ | [`yichen-wecom-operations/SKILL.md`](yichen-wecom-operations/SKILL.md) |
-| 16 | ✓ | [`yichen-x-article-draft-uploader/SKILL.md`](yichen-x-article-draft-uploader/SKILL.md) |
+| 15 | ✓ | [`yichen-x-article-draft-uploader/SKILL.md`](yichen-x-article-draft-uploader/SKILL.md) |
+| 16 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 17 | → | [`yichen-content-archive/THIRD_PARTY_NOTICES.md`](yichen-content-archive/THIRD_PARTY_NOTICES.md) |
+| 18 | → | [`yichen-wechat-local-vault/references/windows-live/PROVENANCE.md`](yichen-wechat-local-vault/references/windows-live/PROVENANCE.md) |
+| 19 | → | [`yichen-wechat-local-vault/references/windows-snapshot/PROVENANCE.md`](yichen-wechat-local-vault/references/windows-snapshot/PROVENANCE.md) |
+| 20 | → | [`yichen-wechat-reader/THIRD_PARTY_NOTICES.md`](yichen-wechat-reader/THIRD_PARTY_NOTICES.md) |
 
 ---
 

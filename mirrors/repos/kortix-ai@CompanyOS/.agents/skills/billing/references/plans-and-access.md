@@ -99,6 +99,9 @@ at the flat 100 credits per dollar, with no bonus.
 - A raise is granted per proration line at that line's own rate, so the grant
   is exactly the remaining share of (new credits − old credits)
   (`proration-grants.ts`).
+- A paid annual-to-monthly switch grants the full billed monthly allowance once
+  per invoice, using the normal paid-period grant and rollover rule. The unused
+  annual-time credit does not reduce that monthly entitlement.
 - The rollover cap is last month's credits, bonus included.
 - Store (RevenueCat) products grant their listed amount, no bonus: the store
   keeps its own cut.

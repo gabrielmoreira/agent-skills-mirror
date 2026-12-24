@@ -21,10 +21,24 @@ same daemon routes, so what you set in one shows in the other.
 
 ## From the Share panel
 
+**Share** opens the panel in the middle of the window, over the artifact. Escape, a press outside it and ✕ close it from
+any of its pages; the arrow beside a page's title goes back.
+
+### Title and thumbnail
+
+The gear beside the artifact's title opens **Settings**: the thumbnail, the title and whose artifact it is. **Edit**
+changes the title in place. The button on the picture opens **Edit thumbnail** (also in the title menu): **Take
+screenshot** uses the current view, **Upload image** takes a file, and an image can be pasted or dragged onto the
+picture, then moved in the frame. **Use original** goes back to the picture taken here. The gear is there for people
+who can edit the artifact. On a site the page has the title without the thumbnail, and for the owner also what viewers
+and editors may do.
+
 ### Sending an address or an invitation
 
-- **Copy artifact address** in the title menu or Export gives the current location, including the slide or heading
-  when available. On a site, send the address (`/a/<id>`) to someone who already has access. A public artifact opens
+- **Copy artifact address** in the title menu gives the current location, including the slide or heading when available.
+  On your computer, the link button at the top of the Share panel copies the same address while the artifact is shared
+  nowhere (**Copy private link**: it opens on this computer only), and the link of the first place it is shared in after
+  that (**Copy link**). On a site, send the address (`/a/<id>`) to someone who already has access. A public artifact opens
   at that address for everyone. Copying an address leaves network sharing alone.
 - To invite someone new, open **Share**. Under **General access** there is one **Copy link**, with a line beside it
   that says who the link lets in (for example "People with this link can view"). With **Anyone with the link**, the
@@ -83,7 +97,7 @@ Open Artifacts icon for the official site. Other sites can supply their own icon
    the site. Under it, one line of how it keeps up: for a snapshot when it was updated, with **Update now**; for live,
    how the sync stands.
 5. **The card's settings.** An open site card has a gear in its row. It opens the card's settings in the panel, with
-   Back (or Escape): for a snapshot **Update automatically** and **Allow copies**, who is signed in there (for each
+   Back: for a snapshot **Update automatically** and **Allow copies**, who is signed in there (for each
    way, when they differ) with **Manage all shares** and Sign out, and
    **Stop sharing** (it asks first, then goes back to the card). This network's card has no gear: its **Stop sharing**
    stays at its foot.
@@ -450,7 +464,7 @@ and the command ends with the link.
 | `--stop` | Stop sharing: the link stops working at once, and the copy at the service is deleted. |
 | `list [--all] [--json]` | Your shares at the service, newest first (`--all` also those you stopped). |
 
-Every update sends the artifact's current title. Renaming the artifact (Edit details) counts as a change: the Share
+Every update sends the artifact's current title. Renaming the artifact counts as a change: the Share
 panel offers Update now, and with automatic updates on the new title goes up by itself, without a new revision when no
 file changed. If a file changes while it is being sent, the update starts again once; a second change ends it with
 `conflict`, and you run it again.
@@ -546,7 +560,7 @@ Updating it, its automatic updates and copying work as for any share.
 
 The share service shows its preview picture (on its folder's page, for one): this computer's thumbnail of it. One
 shared before it had a current thumbnail (it was never opened here, or changed since) gets its preview once it has
-one: when its thumbnail is taken here (opening it does that) or chosen in **Edit details**, when its folder is sent,
+one: when its thumbnail is taken here (opening it does that) or chosen in [**Edit thumbnail**](#title-and-thumbnail), when its folder is sent,
 or when its share is read again from the service. The picture goes to the revision people see, with no new revision,
 and only while that revision is what the artifact is here; a share service that takes a preview only with a new
 revision gets it with the next update.

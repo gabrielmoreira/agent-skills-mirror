@@ -2,6 +2,34 @@
 
 每个版本先中文、后英文。发版时把对应版本的正文（不含版本标题）作为 Release 正文，见 `docs/release.md`。
 
+## 2.3.3 · 2026-12-23
+
+### 中文
+
+- **Skydive 后台屏** 可以搜索并选择要打开的应用，在悬浮窗里实时查看操作。小窗支持拖动、调整大小和最小化。无法显示悬浮窗时，回到 Skydive 页面也能查看预览。应用没能在后台屏打开时会给出提示。
+- **操控权限** 在 Skydive 首页统一管理五项权限。开关自动保存，下次开始实时会话时生效，停止后保留。允许操作 DSH Go 自身后，助手也能点击「停止」和「确认」。
+- **主屏和语音** 首次使用默认选择主屏并打开语音，点「开始」后就能说出任务。已有的屏幕和语音选择会保留。
+- **连接状态** 页面会跟随无障碍和 Shizuku 等通道的连接变化刷新。移除了固定的客户端版本请求头，遇到 403 时会给出更具体的提示。
+
+### English
+
+- **Skydive background screen** Search for an app and watch it run in a floating preview. Drag, resize or minimize the window. An in-page preview is available when the floating window cannot appear. Skydive now tells you if the selected app fails to open on the background screen.
+- **Control permissions** Manage all five switches on the Skydive home screen. Changes are saved for the next live session and persist after you stop. Allowing control of DSH Go lets the assistant tap Stop and Confirm in the app.
+- **Main screen and voice** New users can tap Start and speak their task. Existing screen and voice preferences are preserved.
+- **Connections** Skydive updates its status as accessibility and services such as Shizuku connect or disconnect. The client no longer sends a hardcoded version header, and 403 errors have clearer guidance.
+
+## 2.3.2 · 2026-12-23
+
+### 中文
+
+- **Android 紧急修复** 修复 2.3.1 正式包缺少 Flutter 插件注册代码导致的启动闪退。已安装 2.3.1 且无法打开应用的用户，请下载完整 APK 直接覆盖安装，保留应用数据。请勿卸载或清除数据。
+- **Skydive 实验室** 保留 Shizuku 和自连 ADB 下 UID 2000 与调用包名不匹配的修复。2.3.0 用户可直接增量更新到 2.3.2。
+
+### English
+
+- **Android hotfix** Restored Flutter plugin registration to fix the launch crash in 2.3.1. If you cannot open 2.3.1, install the full APK over it to keep your data. Do not uninstall the app or clear its data.
+- **Skydive Lab** Includes the fix for the UID 2000 package mismatch with Shizuku and wireless ADB. Users on 2.3.0 can update directly to 2.3.2 with a delta.
+
 ## 2.3.1 · 2026-12-23
 
 ### 中文

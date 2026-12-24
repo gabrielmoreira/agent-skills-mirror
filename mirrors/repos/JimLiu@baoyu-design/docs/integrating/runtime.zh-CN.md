@@ -40,7 +40,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.34.2' },
+  runtime: { dir: runtimeDir, version: '0.35.0' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```

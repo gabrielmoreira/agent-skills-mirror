@@ -116,7 +116,7 @@ open-artifacts import ~/Downloads/launch.zip --folder ./launch   # 放进你指�
 
 - **类型 ID**：`motion`（`type_url: "open-artifacts://type/motion"`）
 - **存储结构**：实时 JSON 文档库，位于 `<root>/db/`：
-  - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}`（在 Edit details 里给影片改名，标题也写到这里）
+  - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}`（在分享面板的“设置”页给影片改名，标题也写到这里）
   - `db/film/cover.json` — `{"v": 1, "scene", "at"}`：选作缩略图的那一帧（在那个场景里的秒数），由页面写入
   - `db/film/script.json` — `{"code": "window.CUT = kit.scenes();"}`（首批次最后写入）
   - `db/modules/scenes.json.json` — 场景列表与转场、阶段（`"rough"` → `"final"`）、画幅尺寸、帧率、配色板与字体、`"prompt": "2"`、其他画幅（`"ratios"`）

@@ -22,7 +22,7 @@ A flag-gated skill exists only while its flag is on.
 - An **agent** is one block under `agents:` in `kortix.yaml` or
   `agents/<name>.yaml`: prompt, model, tool permissions, and the things it may use.
 - Every session starts from the current config. A change reaches other sessions only when it is saved: a new config version, or a merged CR.
-- `/workspace` starts empty: Kortix checks out the repository there only when
+- Have the `kortix-workspace-files` skill? Load it: `/workspace` then holds the workspace's files, and its rules replace the rest of this point and `<config>` steps 1 and 2. Without it, `/workspace` starts empty: Kortix checks out the repository there only when
   your agent's environment declares a clone in `repos` (your prompt then names
   it and its setup progress). Otherwise `kortix workspaces clone` clones the
   repository onto your session branch. Send it with `kortix cr`; config: `<config>`.
@@ -56,11 +56,10 @@ Explicit download formats and other file outputs use `kortix-drives`; do not sub
 </deliverables>
 <config>
 ## Change the config
-`kortix.yaml` and the files it names (prompts, skills, tools, commands, extensions, triggers) change only with `kortix config`, on every workspace. Never clone, branch or `git push` for config.
-1. `kortix config pull <dir>`: a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
+1. Change `kortix.yaml` and the files it names only with `kortix config`, in every workspace. Never clone, branch or `git push` for config. Run `kortix config pull <dir>` into a new folder the first time; pull again before each change (your edits stay). Edit there until `kortix validate` exits 0.
 2. `kortix config push <dir> -m "<imperative summary>"`, then do what it prints. `Saved version vc_…`: live in new sessions and, when idle, in running ones. Report it; ask nobody to approve it.
-   Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Config/agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Tell the user the reason in one line, and who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
-   Config in Git: push opens a CR as `kortix cr open` does; go on at `<change-requests>` step 5. Its merge wakes you too: add no loop or trigger for it.
+   Exit 3, `A person must merge change request #<n>`: nothing saved, the change waits as a suggestion. Where Drive-style access is on, write on a path saves and read suggests; the permission lines of an agent (`kortix_permissions`, `connectors`, `secrets`, `apps`, `policy_sets`, `tools`, `skills`) need manage on its file (`/Config/agents/<name>.yaml`). A person with write accepts it (`kortix cr ls --suggestions`). Ask the user to approve it as in `<change-requests>` step 5, and say who may give you write (`kortix drive access <path>`), then end the turn; the merge wakes you. Exit 1 with `<path>.mine`: merge it into `<path>`, delete it, push again.
+   Git-backed config: push opens a CR like `kortix cr open`; follow `<change-requests>` step 5. The merge wakes you; add no loop or trigger.
 3. Undo, only when the user asks or a version you saved broke something: find it with `kortix config log`, then `kortix config revert <version> -m "<why>"`. It undoes that one version as a new version; later versions stay. Exit 1 names files changed since: edit them with pull and push instead. `kortix config restore <version> [<path>...]` puts paths back to an older version and also drops every later change there. Exit 3: held, as in step 2.
 </config>
 <change-requests>
@@ -80,10 +79,10 @@ A change request (CR) is the only way to the default branch. Do every step:
    - `Not merged. … Fix it and push`: fix it on your branch and push (a key: `CR_SECRET_DETECTED`
      below), then run `kortix cr show <n>` once: it waits for the check and prints the new line.
    - `Not merged yet. …`: nothing to fix. Go on with other work or end the turn.
-   - `Waits for a person …`: tell the user the reason in one line and end the turn (the merge wakes you). Pushing again does not change the cause.
+   - `Waits for a person …`: ask the user to approve it, then end the turn (the merge wakes you). Say what changes in one sentence, why it waits, and ask directly ("Can you approve it?") with the link `cr open` printed. Ask where the request came from: a Slack thread gets the ask with `slack send`, another channel with its own send. A worker session puts the ask and the link in its report, and the session that started it asks. Pushing again does not change the cause.
    - `kortix cr diff <n>` shows your diff. Empty: push again and use the same request.
 6. Share the CR number, title and URL from `cr open` or `cr show <n> --json`; never infer the URL. The
-   web reply shows **Review**. Name `kortix cr merge <n>` only to a CLI or channel user.
+   link opens this session with the change over it, and the chat input shows **Merge**. Name `kortix cr merge <n>` only to a CLI user.
 7. Never wait, poll, sleep, open a second CR or merge your own CR to get past a wait. Never add a permission to your own grant.
    A CR you opened that merges after `kortix cr open` answered wakes this session with a `cr-merged` message: report it, or start the step
    that needs it, then. Add no trigger and no loop for it. Merge your own CR only when the user asks (`403 CR_SELF_MERGE_REFUSED` without

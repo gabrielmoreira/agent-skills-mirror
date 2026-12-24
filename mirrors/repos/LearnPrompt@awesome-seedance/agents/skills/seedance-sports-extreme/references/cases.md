@@ -46,7 +46,7 @@ You’re trying this pose or just watching in disbelief?
 
 ## E2 · Seedance 2.5 Dance Clip Real Enough to Fool You
 
-- Seedance 2.5 · creator: @johnAGI168 · heat: 88 · stability: 51
+- Seedance 2.5 · creator: @johnAGI168 · heat: 87 · stability: 51
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-269d1fc95820) · [finished media](https://media.goodcase.ai/media/video/seedance-269d1fc95820.mp4) · [poster](https://media.goodcase.ai/media/poster/seedance-269d1fc95820.jpg) · [original source](https://x.com/johnAGI168/status/2095025524586193105)
 - Summary: 不会有人认为这是真的吧？😄 Seedance 2.5 也过于逼真了啊🫠连影子都那么真实 上传自己的图片，加上下面的提示词，你也能这么跳😂 Seedance 2.5 prompt 👇 Duration: 10秒 Aspect rati
 
@@ -206,7 +206,7 @@ NEGATIVE: No cartoon, anime, toy-like appearance, animation, duplicated characte
 
 ## E4 · Woman Snowboarding and Catching Air at an Alpine Resort
 
-- Seedance 2.0 · creator: @ayzalnooor24521 · heat: 73 · stability: 79
+- Seedance 2.0 · creator: @ayzalnooor24521 · heat: 72 · stability: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/ayzalnooor24521-seedance-ai-db77eb406bfb) · [finished media](https://media.goodcase.ai/media/video/ayzalnooor24521-seedance-ai-db77eb406bfb.mp4) · [poster](https://media.goodcase.ai/media/poster/ayzalnooor24521-seedance-ai-db77eb406bfb.jpg) · [original source](https://x.com/ayzalnooor24521/status/2094243156225315270)
 - Summary: Chasing the rush where snow meets the sky. Big jumps, fresh powder, and endless mountain energy. Created on seedance 2.0
 
@@ -220,7 +220,7 @@ High-energy, professional ski-film aesthetic, smooth camera movement, crisp deta
 
 ## E5 · Sports-ad montage of sprint, boxing, basketball, and surfing
 
-- Seedance 2.5 · creator: @iam_mian7 · heat: 72
+- Seedance 2.5 · creator: @iam_mian7 · heat: 71
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-explosive-sprint-start-on-professional-track-stadium-close-up-of-spikes-pushin-804378ee0755) · [finished media](https://media.goodcase.ai/cases/301e359ed019.mp4) · [poster](https://media.goodcase.ai/cases/734b08194857.jpg) · [original source](https://x.com/iam_mian7/status/2125519396420432258)
 - Summary: Put 3 AI models to the same prompt test. Now I'm curious to know which one nailed it. What's your pick ?? 1- Seedance 2.5 2- Minimax 3- Gemini Omni Flash Made w…
 
@@ -291,7 +291,7 @@ The campsite occupies the natural rock platform at the summit. The spatial layou
 
 ## E7 · Blonde Woman Scores a Spectacular Goal in High Heels
 
-- Seedance 2.0 · creator: @Alexneyef · heat: 65
+- Seedance 2.0 · creator: @Alexneyef · heat: 64
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-ultra-realistic-viral-smartphone-video-in-one-continuous-handheld-shot-4702582e360c) · [finished media](https://media.goodcase.ai/cases/708b5580c270.mp4) · [poster](https://media.goodcase.ai/cases/0f6e8055f9d7.jpg) · [original source](https://x.com/Alexneyef/status/2099607916789563863)
 - Summary: OMG, what a strike 😭 Nobody expected her to pull THAT off. This is AI. And the crazy part is, you don’t need advanced skills, a pile of references, or some com…
 

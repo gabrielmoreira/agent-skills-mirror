@@ -2,6 +2,10 @@
 
 <p align="center"><strong>The First Super Game Agent — Ship Your First $100K Game</strong></p>
 
+> [!TIP]
+> **☁️ Skip local setup — build and remix playable games instantly in [OpenGame Cloud](https://open-design.ai/studio/game?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opengame_top_en).**
+> Zero Node.js, Playwright, or API keys required — pick a viral template and ship 3D mini-games or playable ads in your browser. **[Launch Game Studio →](https://open-design.ai/studio/game?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opengame_top_en)**
+
 <p align="center">
   <img src="docs/readme/opengame-hero.webp" width="100%" alt="OpenGame — The First Super Game Agent. Remix, re-style, test, and publish playable 3D, anime, pixel, and 9:16 mini-games from 25 built-in playable templates across 22 local AI agents.">
 </p>
@@ -36,7 +40,7 @@ OpenGame is **the first open-source Super Game Agent** — turning **DeepSeek (D
 - 🚀 **Build AAA-Grade 3D Games with Your Agent.** Drive full-stack 3D gameplay, art, music, and voice straight from **DeepSeek (DSH)**, **Claude**, **Codex**, or **Gemini** — from one prompt to playable 3D action, racing, and open-world games.
 - 🎮 **One-Click Remix & Re-style Any Game.** Start from **25 built-in playable templates** (3D, voxel, anime, pixel & 9:16 hits) with full editable source — keep proven mechanics while swapping characters, worlds, and art styles in minutes.
 - 💰 **Ship Your First $100K Game: Create → Verify → Monetize.** Automated logic checks, balance simulation, headless playtesting, covers, and gameplay trailers — publish to **9 game platforms** (including **TapTap** Agent-guided via official CLI, **CrazyGames** Basic & SDK v3 Full Launch, **WeChat / Douyin / QQ Mini Games**, **Xiaohongshu**, **Telegram**, and **itch.io**) or export **9:16 Playable Ads** for **9 ad networks** (AppLovin, Google Ads, Unity, Meta, TikTok / Pangle, Mintegral, Moloco, Liftoff & MRAID).
-- ☁️ **Start Instantly in the Cloud — Zero Local Setup.** Open **[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en)** to run the hosted Super Agent (Game, Motion, Design, Image, Video & Audio) straight in your browser — or plug in your favorite [local agent](#agent-wall) and connect [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en).
+- ☁️ **Start Instantly in the Cloud — Zero Local Setup.** Open **[OpenDesign Cloud](https://open-design.ai/studio/game?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opengame_cloud_en)** to run the hosted Super Agent (Game, Motion, Design, Image, Video & Audio) straight in your browser — or plug in your favorite [local agent](#agent-wall) and connect [OpenDesign Go](https://go.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en).
 
 <a id="quick-start"></a> <a id="快速开始"></a>
 
@@ -44,7 +48,7 @@ OpenGame is **the first open-source Super Game Agent** — turning **DeepSeek (D
 
 ### 1. Start Instantly in OpenDesign Cloud (Recommended)
 
-No local Node.js, Playwright, or API-key setup required — open **[https://apps.open-design.ai](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=opengame&utm_content=readme_en)** to create, remix, playtest, and publish games and media directly with the hosted **Super Agent** in your browser.
+No local Node.js, Playwright, or API-key setup required — open **[OpenDesign Game Studio](https://open-design.ai/studio/game?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=opengame_cloud_en)** to create, remix, playtest, and publish games and media directly with the hosted **Super Agent** in your browser.
 
 ### 2. Local Development & Coding Agent Setup (Contributors / Self-Hosted)
 

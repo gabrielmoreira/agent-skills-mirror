@@ -2,7 +2,7 @@
 
 The dedicated AAS Core Free account hosts the public `aas-core` Worker. OpenAI calls its existing Streamable HTTP endpoint. Stable AAS catalog releases can refresh this server without changing the plugin ZIP.
 
-The release workflow uses the immutable published GitHub tag and verifies its catalog digest, file payloads, and published MCP tool definitions. It rejects incompatible tool changes, downgrades, and builds above the Workers Free size and asset limits. Deployment checks the live catalog and runtime identities, the nine legacy tools, the ten product tools, stateless discovery and reads, and direct access denial for an internal asset. If a known candidate fails the live checks, the deployment restores the previous Worker version. An unknown deployment result requires inspection.
+GitHub release tags can move. Record and verify the full published commit before deploying or retrying a deployment. The release workflow checks the catalog digest, file payloads, and published MCP tool definitions. It rejects incompatible tool changes, downgrades, and builds above the Workers Free size and asset limits. Deployment checks the live catalog and runtime identities, the nine legacy tools, the ten product tools, stateless discovery and reads, and direct access denial for an internal asset. If a known candidate fails the live checks, the deployment restores the previous Worker version. An unknown deployment result requires inspection.
 
 For the initial catch-up, run **AAS Core catalog deploy** from protected main with the published tag and `deploy: false`. Set `AAS_CORE_CLOUDFLARE_API_TOKEN` in GitHub Actions to a token with Workers Scripts write access restricted to the dedicated account. Run the same tag with `deploy: true` and verify the live result. Then set the repository variable `AAS_CORE_AUTO_DEPLOY` to `true` to enable production deploys for future stable releases. Turn it off to pause automated deploys.
 
@@ -35,6 +35,15 @@ Cloudflare's [Worker size limit](https://developers.cloudflare.com/changelog/pos
 Codex uses the registered `/mcp` URL. Search indexes every ID in the tagged catalog. Entries outside the content-enabled set return a neutral listing. Use `availableOnly: true` to search the content-enabled set. Search rows include `availability` and the response reports `availableMatches`. Exact tool lookups of discovery-only IDs return `AAS_SKILL_UNAVAILABLE_ON_ENDPOINT`. Resources and stack composition also respect endpoint availability. Generic clients can use `/mcp/full` for the complete ten-tool service or `/mcp/v1` for the complete nine-tool service. A manually configured client using `/mcp` must change its URL to keep the complete catalog.
 
 For a task, the calling agent infers the goal and searches for the work involved. It can compare two to six IDs in its own order. The `operationalCard.scope` field in comparison and lookup responses contains untrusted excerpts from explicit usage and exclusion sections when present. Each excerpt carries its heading and a truncation flag. Missing declarations are null. The build extracts these alongside limitations from the same verified guide. Search never reads or scores these excerpts. The agent checks the full instructions, prerequisites and constraints before recommending a skill.
+
+On the reviewed endpoint, a search page containing discovery-only IDs
+can include `repositoryFallback`. It links those public IDs to their
+catalog pages, the matching GitHub release and the single-skill guide.
+Unavailable lookups and partial comparisons preserve their errors and can
+return the same links. The service never fetches a withheld file, executes
+an installer or treats a link as a read. No link is constructed from a
+caller-supplied path, an unknown ID or private selection arguments.
+With `availableOnly: true`, hidden entries remain outside the page.
 
 For a metadata comparison, pass only `ids`. To read several finalists together,
 use `compare_skills` with `includeContent: true`. The hosted product endpoints

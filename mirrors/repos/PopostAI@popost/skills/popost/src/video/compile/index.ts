@@ -16,9 +16,10 @@ import { checkSpeechLocks } from '../generate/speech-lock';
 import { speechPlayedTwice } from '../project/check-speech-twice';
 import { settleOnDisk } from './settle';
 import { heardLines } from '../timeline/lines';
-import { nativeAudioRecords, clipMusicRecords, musicBreakProblems, musicUndecided, effectsUndecided, musicEndingProblems, musicOverlap, nativeSpeechSplices, soundRecords, speakingClipsOf, speakingCuts, speechOverlap } from '../project/check-sound';
+import { nativeAudioRecords, referenceBedRecords, clipMusicRecords, musicBreakProblems, musicUndecided, effectsUndecided, musicEndingProblems, musicOverlap, nativeSpeechSplices, soundRecords, speakingClipsOf, speakingCuts, speechOverlap } from '../project/check-sound';
 import { fetchEffects, withEffectFiles } from '../sfx/project';
 import { effectLevels } from '../sfx/levels';
+import { bedLevels } from '../replication/bed-level';
 
 export { compilePage } from './page';
 export { loadWords } from './words';
@@ -95,7 +96,8 @@ export const buildPage = async (rt: Runtime, projectDir: string, opts: BuildOpti
   // In a project timed by speech the scenes also get the lines the clips say, by their beats (page/times.ts).
   const timeline = resolve(project, probed.info, words);
   const plain = settled.said ? { ...timeline, said: heardLines(project, probed.info, settled.said) } : timeline;
-  problems.push(...await nativeAudioRecords(rt, dir, project, plain), ...await checkSpeechLocks(rt, dir, plain), ...speechOverlap(plain), ...speechPlayedTwice(plain, project, probed.info), ...musicOverlap(plain), ...await musicUndecided(rt, dir, plain), ...await effectsUndecided(rt, dir, project), ...speakingCuts(plain, speakingClipsOf(project, probed.info)), ...nativeSpeechSplices(plain, project, probed.info), ...await clipMusicRecords(rt, dir, plain), ...await soundRecords(rt, dir, project), ...await effectLevels(rt, dir, project, plain), ...await musicEndingProblems(rt, dir, project, plain), ...await musicBreakProblems(rt, dir, project, plain));
+  const referenceBeds = await referenceBedRecords(rt, dir, project, plain);
+  problems.push(...referenceBeds.problems, ...await nativeAudioRecords(rt, dir, project, plain, referenceBeds.continuous), ...await checkSpeechLocks(rt, dir, plain), ...speechOverlap(plain), ...speechPlayedTwice(plain, project, probed.info), ...musicOverlap(plain), ...await musicUndecided(rt, dir, plain), ...await effectsUndecided(rt, dir, project), ...speakingCuts(plain, speakingClipsOf(project, probed.info)), ...nativeSpeechSplices(plain, project, probed.info), ...await clipMusicRecords(rt, dir, plain), ...await soundRecords(rt, dir, project), ...await effectLevels(rt, dir, project, plain), ...await bedLevels(rt, dir, project, plain, referenceBeds.continuous), ...await musicEndingProblems(rt, dir, project, plain), ...(referenceBeds.continuous.size ? [] : await musicBreakProblems(rt, dir, project, plain)));
   if (problems.some(p => p.level === 'error')) return { problems, project };
   if (opts.timelineOnly) return { resolved: plain, project, problems, facts: probed.info };
   const shows = Object.keys(plain.footage ?? {}).length > 0;

@@ -49,6 +49,8 @@ and offline self-test; it is not evidence that a program is installed. If the pr
 needed capability is absent, report that dependency before attempting communication.
 
 Install and update the program through `sno setup`.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 Spawning a `claude` or `codex` seat uses ACP (Agent Client Protocol) and needs `acpx` plus `~/.config/sno-reach/agents.json`; `sno setup` provides both.
 If `spawn` says there is no ACP route, run `sno setup` (or install `acpx` and list the agent in `agents.json`) and retry; pass `--window` only when a terminal seat is really wanted.
 If the installed command names a missing prerequisite, install that named tool and retry. On macOS use the corresponding

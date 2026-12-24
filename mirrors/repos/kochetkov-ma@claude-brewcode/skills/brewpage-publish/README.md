@@ -1,87 +1,71 @@
-# BrewPage Publish
+# BrewPage Publish: turn a file, a page or a site into a link
 
-Prepare a local draft, share HTML, Markdown, JSON, files or a built site, or edit an existing [BrewPage](https://brewpage.app) publication in place.
+Your agent wrote a report, a web page or a small site, and somebody else should see it. This skill puts it on [BrewPage](https://brewpage.app) and gives you a link that opens in any browser. It can also change a page later under the same address, and build a form that keeps what visitors enter. BrewPage is free and needs no account.
+
+You use Claude Code? The plugin [brewdoc](https://doc-claude.brewcode.app/brewdoc/skills/publish/) has the same skill as `/brewdoc:publish`. This folder is for every other agent that loads skills.
 
 ## Install
 
-Copy the entire `brewpage-publish` folder into a skills directory your agent host loads. Keep [SKILL.md](SKILL.md), `scripts/` and all `references/` files together. Supported operations depend on the tools and permissions available in your session.
-
-## Use the skill
-
-Ask in plain language. If your host exposes the slash command, you can also use `/brewpage-publish report.md --ttl 1`.
-
-| Intent | Example request | Result |
-|--------|-----------------|--------|
-| Draft | “Prepare a draft of this RSVP form for local BrewPage preview.” | Local HTML and, if needed, a Page data declaration. Draft mode makes zero BrewPage calls or tool discovery requests. |
-| Publish | “Publish this file on BrewPage as an unlisted link. Use `report.md`.” | Publishes the supplied material as-is and returns its reader link. |
-| Compose and publish | “Create and publish a landing page for my workshop.” | Creates the requested page and publishes it. |
-| Update | “Update this publication at `<reader URL>` using `report-v2.md`.” | Verifies ownership and edits the identified publication in place. |
-
-## Publishing routes and access
-
-The skill prefers a BrewPage MCP tool exposed by your host whose schema supports the material, requested options and selected owner. A compatible tool can publish ordinary inline HTML directly. If a required capability is unavailable, the skill can choose authorized REST with the same owner before sending a write. A request to use MCP only requires a compatible tool. A denied or unconfirmed write never triggers a route or owner switch. If the outcome is unknown, the skill checks the selected owner's receipt or inventory before another write.
-
-Before an anonymous MCP write that could return an owner key or private management link, verify that the tool result reaches only the owner or an authorized private handoff. A shared transcript can expose those credentials even if you save them to a protected file afterward. If private MCP delivery cannot be verified, choose authorized REST with protected receipt handling before writing, or leave an MCP-only request pending.
-
-The skill preserves your access, password, retention and delivery choices. For unresolved choices that affect the result, it uses a structured question when the host offers one and asks in plain language otherwise. Anyone with an unlisted link can open it unless it is password-protected. Choose `public` for pages, sites or files you want readers to discover in the gallery and sitemap.
-
-A confirmed receipt includes the exact returned reader link, its effective access and any consequential notices. Share the reader link as returned, including any trailing slash.
-
-## Local inputs and REST helpers
-
-The bundled helpers use a POSIX environment such as macOS, Linux or WSL. For REST, the runner uses `bash`, `curl`, `jq` and Python 3 with `fcntl` for protected history, plus Git in a Git checkout. Local file checks use `node` and Python 3. Site checks also use `unzip`, and packaging directories uses `zip`. Inline MCP publishing can run without the local helpers.
-
-Common runner operations include `probe`, `limits`, `saved`, `stage`, `preflight`, `publish`, `update`, `owner-store`, `owner-recovery` and `cleanup`. Before sending local files to either route, the skill checks a private snapshot. It sends the checked bytes only if the selected route can represent them.
-
-| Option | Purpose |
-|--------|---------|
-| `--ttl N` | Request a lifetime in days for a new publication. REST defaults to 15 days. Use the confirmed expiry for actual retention. |
-| `--entry filename` | Select a site's relative entry at creation or request an entry change on replacement. On create, the default is root `index.html` or the shallowest HTML file, with ties by name. |
-| `--delivery-mode path\|subdomain` | Request a delivery address for a new publication. Sites require a subdomain. Use the effective address from the receipt. |
-| `--state JSON` | Enable Page data for eligible HTML pages and sites. |
-| `--domain hostname` | Request a custom hostname when creating an eligible HTML page or site without a password. Requires existing account owner proof. |
-| `auto` | Ask nothing: link-only page, owner key saved in the workspace, decisions listed in the report. |
-
-For command syntax, supported content types, password files and direct REST endpoints, see [Publishing](references/publishing.md).
-
-## Sites
-
-Select a built static directory with an HTML entry or a prebuilt ZIP. The runner packages a directory with its relative paths intact. It inspects and uploads a private copy of a supplied ZIP.
-
-Directory packaging skips reserved credential files, hidden files, system files, dependency directories, symlinks and unsupported file types. It can include allowed files in the root `.well-known/` directory, including extensionless files. A directly selected reserved file or a ZIP containing reserved entries is refused before transmission. Rebuild the archive without those files.
-
-For other flagged site contents, review the manifest, then rerun with `--confirmed --review-sha256` and the displayed `REVIEW_SHA256` value. If the digest changes, review the new manifest. Check the built files for embedded secrets before publishing.
-
-For current site limits, run the helper's `limits` command or query the public API.
+Copy the whole folder into the skills folder of your agent. For Claude Code without the plugin:
 
 ```bash
-curl -s -A "ClaudeCode/8.2.0 (+https://brewpage.app)" https://brewpage.app/api/limits
+git clone --depth 1 https://github.com/kochetkov-ma/claude-brewcode.git
+mkdir -p ~/.claude/skills
+cp -R claude-brewcode/skills/brewpage-publish ~/.claude/skills/
 ```
 
-## Ownership and updates
+It runs on macOS, Linux and WSL and needs `bash`, `curl`, `jq`, Python 3 and Node.js, for a site also `zip` and `unzip`.
 
-When you have selected an owner, the skill keeps that identity and reuses its authorized proof. Otherwise, it prefers a suitable connected account. For an explicit account request, a compatible MCP tool uses `requireAccount: true` and the client handles OAuth. If connection is unavailable or cancelled, the account operation stays pending. A fresh anonymous owner requires a route that sends neither account credentials nor a saved owner token.
+## Examples
 
-Before a first anonymous publication, choose authorized private storage or a protected delivery destination for the new owner key. The bundled REST runner can save proof in the workspace's `.claude/brewpage-history.md` with mode `0600`, or in a private folder outside it with `--no-save --receipt-dir`; later commands take it from that file and never copy it. Saving is confirmed by private readback. If publication succeeds and saving fails, the skill returns the reader link and uses protected key recovery or private delivery for that same publication. An account-owned result goes to the account's publications.
+| You say | You get |
+|---|---|
+| "Publish `report.md` for 3 days." | the Markdown file as a formatted page |
+| "Create and publish a landing page for my workshop." | a new page, written and published |
+| "Publish `./dist` as a site." | the whole folder under an address of its own |
+| "Publish an RSVP page that saves the answers." | a page with a form; you read the answers in its Data tab |
+| "Update `<link>` with `report-v2.md`." | the new content under the same link |
+| "Prepare a draft of this page, local only." | a file on your computer, nothing is sent |
 
-The REST runner keeps owner tokens and management links in protected files. If you decline workspace history, select a protected receipt directory with `--no-save --receipt-dir`. See [private receipts and recovery](references/ownership.md).
+The first time the skill asks where to keep the owner key, and it publishes nothing before you answer. Then you get the link, who can open it and when it disappears.
 
-For an update, identify the exact live item and its owner from a private receipt or authorized inventory. Use `update_publication` with the target and proof supported by the tool. The runner's `update` command accepts the exact saved reader URL or verified owner API URL. A content-only edit in the current format keeps the reader address and visitor entries. After a format or hosting change, share the effective reader link returned by BrewPage. A missing target or rejected edit leaves the request pending.
+If your agent has slash commands, `/brewpage-publish report.md --ttl 3` works too. With `auto` in the request it asks nothing: only people with the link can open the page, the key is saved in the project, and the report lists what was decided for you.
 
-For a full site replacement, supply the complete desired file set and keep the verified existing entry unless you request an entry change. Pass the verified entry explicitly to MCP. On REST, omit `--entry` to retain the entry from authorized site metadata. If the prior entry is unresolved or missing from the replacement, the update stays pending.
+## Who can open it, and for how long
 
-See [Ownership and receipts](references/ownership.md) for proof selection, protected recovery and reconciliation of an uncertain write.
+- **Only with the link** is the default. Whoever has the link can open the page, unless you ask for a password.
+- **Public** pages, sites and files appear in the BrewPage gallery and in search engines. Say "public" to get this.
+- A page lives 15 days if you say nothing; `--ttl` asks for another number of days. The answer names the real end.
 
-## Page data and custom domains
+The size limits of today:
 
-An HTML page or site can save visitor answers, votes or progress. Start with the local RSVP example, then publish the HTML and its Page data declaration together, with `--state` on REST or the `state` field on compatible MCP. The publication's Data tab shows the saved responses to the owner. [Page data recipe](references/page-data.md)
+```bash
+curl -s --connect-timeout 10 --max-time 300 -A "ClaudeCode/8.4.1 (+https://brewpage.app)" https://brewpage.app/api/limits
+```
 
-If you request a hostname you control, use an eligible HTML page or site and authorized domain management. The domain becomes live when BrewPage reports it active and serving. [Custom domains](references/custom-domain.md)
+## What it sends and what it stores
 
-## Part of Brewcode
+| | |
+|---|---|
+| Sent | the content you name, only to `https://brewpage.app` |
+| Never sent | files with names such as `.env` or `credentials.json`; from a folder also no hidden files, dependencies or symlinks |
+| Asked first | other files with a suspicious name such as `secrets.json`, alone or in a folder or ZIP: you see the names and decide |
+| Stored | the owner key in `.claude/brewpage-history.md`, readable only by you; the skill adds the file to `.gitignore` if Git does not ignore it yet. Or in a private folder outside the project, if you say so |
 
-The standalone skill is part of the [Brewcode repository](https://github.com/kochetkov-ma/claude-brewcode). For detailed workflow and hosting examples, see the [Brewdoc publish manual](https://doc-claude.brewcode.app/brewdoc/skills/publish/).
+Do not share or lose the owner key: whoever has it can change and delete your pages. If your agent is connected to the [BrewPage MCP server](https://github.com/kochetkov-ma/claude-brewcode/tree/main/mcp/brewpage) and signed in, a page can belong to your account instead. Without sign-in, publishing through that server can show the owner key and the private management link in the conversation: do not share that conversation.
+
+The skill cannot see every secret. Look at the content yourself before you publish it.
+
+## More
+
+- [All options and content types](references/publishing.md)
+- [Owner key, several owners, recovery](references/ownership.md)
+- [Forms, polls and votes](references/page-data.md)
+- [Your own domain](references/custom-domain.md)
+- [Manual with examples](https://doc-claude.brewcode.app/brewdoc/skills/publish/)
+
+The source is part of [claude-brewcode](https://github.com/kochetkov-ma/claude-brewcode). Something does not work? [Open an issue](https://github.com/kochetkov-ma/claude-brewcode/issues).
 
 ## License
 
-MIT
+The skill is MIT-licensed. BrewPage itself is a hosted service and not open source.

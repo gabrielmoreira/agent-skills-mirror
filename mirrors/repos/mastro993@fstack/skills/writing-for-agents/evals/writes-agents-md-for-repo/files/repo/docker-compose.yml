@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: harborline
+      POSTGRES_PASSWORD: harborline
+      POSTGRES_DB: harborline
+    ports:
+      - "5433:5432"

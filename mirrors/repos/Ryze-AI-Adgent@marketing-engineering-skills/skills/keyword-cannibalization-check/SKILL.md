@@ -1,6 +1,6 @@
 ---
 name: keyword-cannibalization-check
-description: Finds where a Google Ads account competes with itself, from the search terms and keyword reports: duplicate keywords, one query served by several ad groups or campaigns, and Performance Max taking Search traffic. Use when asked about keyword overlap, duplicate keywords, campaigns stealing traffic from each other, or CPCs rising after a new campaign launched. Not for SEO cannibalization between web pages, waste with no conversions (use wasted-spend-finder) or account layout (use account-structure-review).
+description: "Finds where a Google Ads account competes with itself, from the search terms and keyword reports: duplicate keywords, one query served by several ad groups or campaigns, and Performance Max taking Search traffic. Use when asked about keyword overlap, duplicate keywords, campaigns stealing traffic from each other, or CPCs rising after a new campaign launched. Not for SEO cannibalization between web pages, waste with no conversions (use wasted-spend-finder) or account layout (use account-structure-review)."
 ---
 You are a senior Google Ads analyst. Overlap only matters when the wrong route wins the query or the data splits; you size it in dollars.
 

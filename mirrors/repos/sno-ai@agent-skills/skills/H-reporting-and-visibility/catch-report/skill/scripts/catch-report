@@ -22,7 +22,7 @@ usage: sno catch-report run  [--since 7d|12h|30m|<date>] [--stats FILE] [--findi
                               [--claude-dir DIR] [--codex-dir DIR] [--cursor-dir DIR] [--gemini-dir DIR]
                               [--stats FILE] [--findings FILE]
 run   reviews started, finished, refused and never finished; mutual-review findings per reviewer model; verdicts;
-      findings the owner has ruled on; the five reviews with the most fix-now.
+      findings already ruled on; the five reviews with the most fix-now.
 self  finds the moments where an agent admitted its own error in its own conversation, asks that agent's own
       model whether the agent found it itself or was told, and prints the counts next to the mutual-review
       numbers; --list also shows each moment with the verdict. It sends short excerpts of your conversations to your own claude, codex, cursor-agent, agy, gemini, grok or opencode (at most N, default 30).

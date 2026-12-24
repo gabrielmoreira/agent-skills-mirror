@@ -116,7 +116,7 @@ In Open Artifacts Desktop, **File > Import…** takes it too.
 
 - **Type ID**: `motion` (`type_url: "open-artifacts://type/motion"`)
 - **Storage model**: Live JSON document store under `<root>/db/`:
-  - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}` (renaming the film in Edit details writes its title here too)
+  - `db/film/meta.json` — `{"v": 1, "title", "updatedAt"}` (renaming the film on the Share panel's Settings page writes its title here too)
   - `db/film/cover.json` — `{"v": 1, "scene", "at"}`: the frame chosen as the thumbnail (seconds into that scene), written by the page
   - `db/film/script.json` — `{"code": "window.CUT = kit.scenes();"}` (written last in the first batch)
   - `db/modules/scenes.json.json` — scene list and transitions, stage (`"rough"` → `"final"`), dimensions, FPS, palettes, fonts, `"prompt": "2"`, other aspect ratios (`"ratios"`)

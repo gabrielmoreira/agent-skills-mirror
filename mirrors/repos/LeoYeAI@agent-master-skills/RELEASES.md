@@ -2,6 +2,18 @@
 
 每次更新的详细发布说明。
 
+
+## v0.22.20 — 2026-12-24
+
+### 🚀 日更：新增 1 个 Skills，总计 3245
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选（SKILL.md 800B-30KB、完整 YAML 元数据、有效 description）。
+
+#### 部分新增亮点（前 30 个）
+- `forecast-audit` — Audit matched forecast backtests when changing the history window may change which origins get scored. Use when comparin
+
+---
+
 ## v0.22.19 — 2026-12-19
 
 ### 🛡️ 安全移除：移除 6 个 Skills，总计 3244

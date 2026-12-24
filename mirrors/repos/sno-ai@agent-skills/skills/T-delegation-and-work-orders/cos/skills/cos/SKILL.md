@@ -64,6 +64,9 @@ it against disk, and keeping every PL unstuck without waking the owner.
 first, plain language. Agent-facing text (cards, dispatch text, documents, commits) uses the
 project's working language.**
 
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+
 **Use `sno report-time` for every clock time the owner reads, never mental arithmetic.**
 
     sno report-time                                    # local time and UTC

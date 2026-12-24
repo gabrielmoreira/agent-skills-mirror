@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 723 file(s) materialized.
+Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 725 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/openclaw` — 26 default patterns, 22 followed patterns, 723
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 22 |
-| Files         | 723 |
+| Files         | 725 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -743,66 +743,68 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 661 | ✓ | [`skills/summarize/SKILL.md`](skills/summarize/SKILL.md) |
 | 662 | ✓ | [`skills/things-mac/SKILL.md`](skills/things-mac/SKILL.md) |
 | 663 | ✓ | [`skills/tmux/scripts/find-sessions.sh`](skills/tmux/scripts/find-sessions.sh) |
-| 664 | ✓ | [`skills/tmux/scripts/wait-for-text.sh`](skills/tmux/scripts/wait-for-text.sh) |
-| 665 | ✓ | [`skills/tmux/SKILL.md`](skills/tmux/SKILL.md) |
-| 666 | ✓ | [`skills/trello/SKILL.md`](skills/trello/SKILL.md) |
-| 667 | ✓ | [`skills/visualize/SKILL.md`](skills/visualize/SKILL.md) |
-| 668 | ✓ | [`skills/weather/SKILL.md`](skills/weather/SKILL.md) |
-| 669 | ✓ | [`skills/xurl/SKILL.md`](skills/xurl/SKILL.md) |
-| 670 | ✓ | [`src/agents/AGENTS.md`](src/agents/AGENTS.md) |
-| 671 | ✓ | [`src/agents/embedded-agent-runner/run/AGENTS.md`](src/agents/embedded-agent-runner/run/AGENTS.md) |
-| 672 | ✓ | [`src/channels/AGENTS.md`](src/channels/AGENTS.md) |
-| 673 | ✓ | [`src/channels/plugins/contracts/test-helpers/AGENTS.md`](src/channels/plugins/contracts/test-helpers/AGENTS.md) |
-| 674 | ✓ | [`src/cli/update-cli/AGENTS.md`](src/cli/update-cli/AGENTS.md) |
-| 675 | ✓ | [`src/daemon/fixtures/legacy-ca/README.md`](src/daemon/fixtures/legacy-ca/README.md) |
-| 676 | ✓ | [`src/gateway/AGENTS.md`](src/gateway/AGENTS.md) |
-| 677 | ✓ | [`src/gateway/assets/session-card/README.md`](src/gateway/assets/session-card/README.md) |
-| 678 | ✓ | [`src/hooks/bundled/README.md`](src/hooks/bundled/README.md) |
-| 679 | ✓ | [`src/infra/outbound/AGENTS.md`](src/infra/outbound/AGENTS.md) |
-| 680 | ✓ | [`src/plugin-sdk/AGENTS.md`](src/plugin-sdk/AGENTS.md) |
-| 681 | ✓ | [`src/plugins/AGENTS.md`](src/plugins/AGENTS.md) |
-| 682 | ✓ | [`src/secrets/egress-proxy/fixtures/emudhra/README.md`](src/secrets/egress-proxy/fixtures/emudhra/README.md) |
-| 683 | ✓ | [`src/tui/AGENTS.md`](src/tui/AGENTS.md) |
-| 684 | ✓ | [`src/update/AGENTS.md`](src/update/AGENTS.md) |
-| 685 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 686 | ✓ | [`test/fixtures/agents/prompt-snapshots/codex-runtime-happy-path/README.md`](test/fixtures/agents/prompt-snapshots/codex-runtime-happy-path/README.md) |
-| 687 | ✓ | [`test/fixtures/beam-live-handoff-client/README.md`](test/fixtures/beam-live-handoff-client/README.md) |
-| 688 | ✓ | [`test/fixtures/mcp-events/README.md`](test/fixtures/mcp-events/README.md) |
-| 689 | ✓ | [`test/fixtures/model-catalog/README.md`](test/fixtures/model-catalog/README.md) |
-| 690 | ✓ | [`test/fixtures/model-profile-parity/README.md`](test/fixtures/model-profile-parity/README.md) |
-| 691 | ✓ | [`test/fixtures/pr-merge-retention-compat/README.md`](test/fixtures/pr-merge-retention-compat/README.md) |
-| 692 | ✓ | [`test/fixtures/sqlite/README.md`](test/fixtures/sqlite/README.md) |
-| 693 | ✓ | [`test/fixtures/state-corpus-populated/README.md`](test/fixtures/state-corpus-populated/README.md) |
-| 694 | ✓ | [`test/fixtures/state-corpus/README.md`](test/fixtures/state-corpus/README.md) |
-| 695 | ✓ | [`test/helpers/AGENTS.md`](test/helpers/AGENTS.md) |
-| 696 | ✓ | [`ui/AGENTS.md`](ui/AGENTS.md) |
-| 697 | ✓ | [`ui/docs/design-system/README.md`](ui/docs/design-system/README.md) |
-| 698 | ✓ | [`ui/public/cloud-provider-icons/README.md`](ui/public/cloud-provider-icons/README.md) |
-| 699 | ✓ | [`ui/src/assets/themes/README.md`](ui/src/assets/themes/README.md) |
-| 700 | ✓ | [`ui/src/e2e/AGENTS.md`](ui/src/e2e/AGENTS.md) |
-| 701 | ✓ | [`ui/src/lib/reactive/README.md`](ui/src/lib/reactive/README.md) |
-| 702 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 703 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 704 | → | [`contributing/help/testing/writing-tests.md`](contributing/help/testing/writing-tests.md) |
-| 705 | → | [`contributing/reference/database-schemas/code-change-rules.md`](contributing/reference/database-schemas/code-change-rules.md) |
-| 706 | → | [`contributing/reference/pull-request-review-flow.md`](contributing/reference/pull-request-review-flow.md) |
-| 707 | → | [`contributing/reference/RELEASING.md`](contributing/reference/RELEASING.md) |
-| 708 | → | [`docs/auth-credential-semantics.md`](docs/auth-credential-semantics.md) |
-| 709 | → | [`docs/cli/mcp.md`](docs/cli/mcp.md) |
-| 710 | → | [`docs/gateway/audit.md`](docs/gateway/audit.md) |
-| 711 | → | [`docs/gateway/doctor/config-migrations.md`](docs/gateway/doctor/config-migrations.md) |
-| 712 | → | [`docs/gateway/secrets.md`](docs/gateway/secrets.md) |
-| 713 | → | [`docs/install/node.md`](docs/install/node.md) |
-| 714 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
-| 715 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
-| 716 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
-| 717 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
-| 718 | → | [`docs/security/incident-response.md`](docs/security/incident-response.md) |
-| 719 | → | [`docs/tools/plugin.md`](docs/tools/plugin.md) |
-| 720 | → | [`README.md`](README.md) |
-| 721 | → | [`SECURITY.md`](SECURITY.md) |
-| 722 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
-| 723 | → | [`VISION.md`](VISION.md) |
+| 664 | ✓ | [`skills/tmux/scripts/test_helpers.py`](skills/tmux/scripts/test_helpers.py) |
+| 665 | ✓ | [`skills/tmux/scripts/test_wait_for_text.py`](skills/tmux/scripts/test_wait_for_text.py) |
+| 666 | ✓ | [`skills/tmux/scripts/wait-for-text.sh`](skills/tmux/scripts/wait-for-text.sh) |
+| 667 | ✓ | [`skills/tmux/SKILL.md`](skills/tmux/SKILL.md) |
+| 668 | ✓ | [`skills/trello/SKILL.md`](skills/trello/SKILL.md) |
+| 669 | ✓ | [`skills/visualize/SKILL.md`](skills/visualize/SKILL.md) |
+| 670 | ✓ | [`skills/weather/SKILL.md`](skills/weather/SKILL.md) |
+| 671 | ✓ | [`skills/xurl/SKILL.md`](skills/xurl/SKILL.md) |
+| 672 | ✓ | [`src/agents/AGENTS.md`](src/agents/AGENTS.md) |
+| 673 | ✓ | [`src/agents/embedded-agent-runner/run/AGENTS.md`](src/agents/embedded-agent-runner/run/AGENTS.md) |
+| 674 | ✓ | [`src/channels/AGENTS.md`](src/channels/AGENTS.md) |
+| 675 | ✓ | [`src/channels/plugins/contracts/test-helpers/AGENTS.md`](src/channels/plugins/contracts/test-helpers/AGENTS.md) |
+| 676 | ✓ | [`src/cli/update-cli/AGENTS.md`](src/cli/update-cli/AGENTS.md) |
+| 677 | ✓ | [`src/daemon/fixtures/legacy-ca/README.md`](src/daemon/fixtures/legacy-ca/README.md) |
+| 678 | ✓ | [`src/gateway/AGENTS.md`](src/gateway/AGENTS.md) |
+| 679 | ✓ | [`src/gateway/assets/session-card/README.md`](src/gateway/assets/session-card/README.md) |
+| 680 | ✓ | [`src/hooks/bundled/README.md`](src/hooks/bundled/README.md) |
+| 681 | ✓ | [`src/infra/outbound/AGENTS.md`](src/infra/outbound/AGENTS.md) |
+| 682 | ✓ | [`src/plugin-sdk/AGENTS.md`](src/plugin-sdk/AGENTS.md) |
+| 683 | ✓ | [`src/plugins/AGENTS.md`](src/plugins/AGENTS.md) |
+| 684 | ✓ | [`src/secrets/egress-proxy/fixtures/emudhra/README.md`](src/secrets/egress-proxy/fixtures/emudhra/README.md) |
+| 685 | ✓ | [`src/tui/AGENTS.md`](src/tui/AGENTS.md) |
+| 686 | ✓ | [`src/update/AGENTS.md`](src/update/AGENTS.md) |
+| 687 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 688 | ✓ | [`test/fixtures/agents/prompt-snapshots/codex-runtime-happy-path/README.md`](test/fixtures/agents/prompt-snapshots/codex-runtime-happy-path/README.md) |
+| 689 | ✓ | [`test/fixtures/beam-live-handoff-client/README.md`](test/fixtures/beam-live-handoff-client/README.md) |
+| 690 | ✓ | [`test/fixtures/mcp-events/README.md`](test/fixtures/mcp-events/README.md) |
+| 691 | ✓ | [`test/fixtures/model-catalog/README.md`](test/fixtures/model-catalog/README.md) |
+| 692 | ✓ | [`test/fixtures/model-profile-parity/README.md`](test/fixtures/model-profile-parity/README.md) |
+| 693 | ✓ | [`test/fixtures/pr-merge-retention-compat/README.md`](test/fixtures/pr-merge-retention-compat/README.md) |
+| 694 | ✓ | [`test/fixtures/sqlite/README.md`](test/fixtures/sqlite/README.md) |
+| 695 | ✓ | [`test/fixtures/state-corpus-populated/README.md`](test/fixtures/state-corpus-populated/README.md) |
+| 696 | ✓ | [`test/fixtures/state-corpus/README.md`](test/fixtures/state-corpus/README.md) |
+| 697 | ✓ | [`test/helpers/AGENTS.md`](test/helpers/AGENTS.md) |
+| 698 | ✓ | [`ui/AGENTS.md`](ui/AGENTS.md) |
+| 699 | ✓ | [`ui/docs/design-system/README.md`](ui/docs/design-system/README.md) |
+| 700 | ✓ | [`ui/public/cloud-provider-icons/README.md`](ui/public/cloud-provider-icons/README.md) |
+| 701 | ✓ | [`ui/src/assets/themes/README.md`](ui/src/assets/themes/README.md) |
+| 702 | ✓ | [`ui/src/e2e/AGENTS.md`](ui/src/e2e/AGENTS.md) |
+| 703 | ✓ | [`ui/src/lib/reactive/README.md`](ui/src/lib/reactive/README.md) |
+| 704 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 705 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 706 | → | [`contributing/help/testing/writing-tests.md`](contributing/help/testing/writing-tests.md) |
+| 707 | → | [`contributing/reference/database-schemas/code-change-rules.md`](contributing/reference/database-schemas/code-change-rules.md) |
+| 708 | → | [`contributing/reference/pull-request-review-flow.md`](contributing/reference/pull-request-review-flow.md) |
+| 709 | → | [`contributing/reference/RELEASING.md`](contributing/reference/RELEASING.md) |
+| 710 | → | [`docs/auth-credential-semantics.md`](docs/auth-credential-semantics.md) |
+| 711 | → | [`docs/cli/mcp.md`](docs/cli/mcp.md) |
+| 712 | → | [`docs/gateway/audit.md`](docs/gateway/audit.md) |
+| 713 | → | [`docs/gateway/doctor/config-migrations.md`](docs/gateway/doctor/config-migrations.md) |
+| 714 | → | [`docs/gateway/secrets.md`](docs/gateway/secrets.md) |
+| 715 | → | [`docs/install/node.md`](docs/install/node.md) |
+| 716 | → | [`docs/plugins/codex-harness.md`](docs/plugins/codex-harness.md) |
+| 717 | → | [`docs/plugins/sdk-channel-plugins.md`](docs/plugins/sdk-channel-plugins.md) |
+| 718 | → | [`docs/plugins/sdk-provider-plugins/model-catalogs.md`](docs/plugins/sdk-provider-plugins/model-catalogs.md) |
+| 719 | → | [`docs/reference/database-schemas.md`](docs/reference/database-schemas.md) |
+| 720 | → | [`docs/security/incident-response.md`](docs/security/incident-response.md) |
+| 721 | → | [`docs/tools/plugin.md`](docs/tools/plugin.md) |
+| 722 | → | [`README.md`](README.md) |
+| 723 | → | [`SECURITY.md`](SECURITY.md) |
+| 724 | → | [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) |
+| 725 | → | [`VISION.md`](VISION.md) |
 
 ---
 

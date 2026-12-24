@@ -8,11 +8,11 @@ description: "Review a microsoft/PowerToys PR with at most three cloud review re
 Own one PR's review, not the drain. Finish the next useful operation and return
 a durable result. Do not build another orchestration or permission framework.
 
-Public review drafts must request concrete author changes, not explain coordinator
-work or incomplete validation. Do not invent a postable "qualified assessment"
-when no actionable finding survives. If required validation is incomplete, return
-the assessment privately with neutral pending metadata. A fully validated,
-evidence-adjudicated zero-finding review may recommend human approval.
+Drafts request concrete author changes, not coordinator or validation diagnostics.
+Retain valid cloud comments, including optional low-severity feedback, for operator approval.
+With substantive current-head cloud evidence and no remaining valid comments, recommend human `approve`, not terminal neutral.
+Missing broad local build/UI coverage alone is not a gate or proof those checks passed.
+Missing analysis or failed required checks stays pending, never invented approval.
 For a standalone general finding, use Affected code, Problem, Why it matters,
 Suggested change and Verification. Cloud caps, build-slot waits and permission
 instructions never belong in proposed comments or `review.body_prefix`.

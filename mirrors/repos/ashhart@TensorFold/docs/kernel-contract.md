@@ -1578,6 +1578,19 @@ FP16 and BF16 simulations must fail in each of the three accumulator orders. Poo
 reduction separately from the physical grid width, so the small stress grid remains a valid launch.
 NaN and both infinity signs have explicit class controls. These registrations still require the device gates.
 
+## Qwen4 routed FP8 prompt tiles
+
+[Gate 5 records](../zig/src/core/contract/q4wide_records.zig) for the `q4wide_fp8` image use the
+`Fp8Experts.run` launch and the kernels' 128-thread bound. Both launches have cluster width 1.
+
+| Symbol | Threads per block | Dynamic shared bytes | sm_121 registers per thread | sm_121 static shared bytes |
+| --- | ---: | ---: | ---: | ---: |
+| `tf_q4wide_up` | 128 | 0 | 182 | 32,768 |
+| `tf_q4wide_down` | 128 | 0 | 182 | 32,768 |
+
+The [sm_121 measurements](receipts/cuda-gate5-sm121/README.md) are provisional pending compiler and
+image verification. The other four release SMs and later compiler sets still need measurements.
+
 ## Qwen4 draft tap gather
 
 Qwen4's draft-only `tf_q4d2_gather_taps` copies raw BF16 words from tap planes into position-major draft rows.
@@ -1653,3 +1666,8 @@ control that reads the next row's picks, red. For several streams, `tf_tfq6_moe_
 planned windows of 1 to 100 rows and 8 to 512 slots against the one-row launches, with a control that reads the next
 row's picks and a refusal past 512 slots. `tfq6_moe_rows_records.zig` holds nvcc 13.0's usage on all five SMs; nvcc
 13.3 compiles the same registers and shared bytes.
+
+Inkling 2 Mini's Metal DFlash 2 selector adds `tf_ink2_df2_walk_sample` (`zig/kernels/metal/inkling2/dflash2_sample.metal`,
+registered in `inkling2_dflash2_metal_records.zig` with 256 threads and 528 bytes of threadgroup memory, tested by
+`metal_inkling2_dflash2*.zig`) for keyed-Gumbel coupled sampled walks matching `lanes.gpu_full`'s SplitMix64 uniform,
+with planted controls for dropping Gumbel noise (`walk_sample`) and unguarded invalid predecessors (`walk_sample_nonfinite`).

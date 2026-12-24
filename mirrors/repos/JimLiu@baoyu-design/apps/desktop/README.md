@@ -262,11 +262,14 @@ that device for that artifact. A decision taken back stops the next request.
 | --- | --- |
 | Camera, microphone | Yes. macOS asks once for the app too (`NSCameraUsageDescription`, `NSMicrophoneUsageDescription`). |
 | Location | Yes, from the computer's location service. |
-| MIDI | Yes, system-exclusive messages included: Electron asks for one permission for both. |
+| MIDI | No: Electron asks for one permission for notes and for the system-exclusive messages that rewrite a device. |
 | Screen sharing | No. Electron names a screen picked in a picker and one captured with none the same (`display-capture`). |
 | Speech recognition | No: it needs a speech service Electron does not have. |
 | Motion sensors | No. |
 | Pages of a site | No device: the person's decisions are kept in the site's own view, where the app cannot check them. |
+
+The app says in its views' `Permissions-Policy` header that MIDI, the motion sensors and screen capture are not lent
+(`NOT_LENT`), so the Shell there never asks the person for them: the page gets `unavailable`.
 
 A release is signed with the device entitlements (`build/entitlements.mac.plist`); an artifact installed as an app
 carries the same usage descriptions and is asked about under its own name.
@@ -338,7 +341,9 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   it has no Uninstall (its Steps… say how to remove it in the app). MiniMax Code's Install, Update and Uninstall copy
   the plugin folder into its plugins folder, or remove it, as for Cursor; its row's note says when another folder there
   holds Open Artifacts too (`minimax-name-taken`) or when its folder is a link MiniMax Code never loads
-  (`minimax-link-skipped`), and the next step is a new MiniMax Code session.
+  (`minimax-link-skipped`), and the next step is a new MiniMax Code session. Trae's copy the plugin folder and add its
+  hooks to `~/.trae/hooks.json`, or remove both; its row's note says when the hooks are missing (`trae-hooks-missing`) or
+  when Trae has another copy (`trae-other-copy`), and the next step is a new Trae window.
   For Gemini on macOS, Install copies the launcher and registers a local MCP connector after **Allow Full Access**
   (file and network access). Repair fixes a copy left without a connector. Uninstall removes the exact launcher
   registration and folder. Quit and reopen Gemini after a change to refresh **Customize → Connectors → Custom apps**.

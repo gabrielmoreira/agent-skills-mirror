@@ -17,6 +17,8 @@ requires:
 Needs: `tmux`, `jq`, GNU `timeout`, and `sno` with Reach, heartbeat and
 subscription-quota-check, plus the `handoff` skill. The provider-reading script also
 uses `awk` and OpenClaw's session exporter. Install programs through `sno setup`.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 A seat is a registered terminal address (see `join-talk`). The owner owns the work;
 the watchman reads ticks and acts on them, preferably from a seat other than the busy sender.
 

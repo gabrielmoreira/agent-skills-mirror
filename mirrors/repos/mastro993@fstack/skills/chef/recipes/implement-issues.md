@@ -109,7 +109,7 @@ Done when full verification is at or above the baseline, every item is met or ma
 
 ### 6. Hand back
 
-Leave the branch committed and checked out. When the task asks for a pull request, push and open it as a draft with [pr-open](../../pr-open/SKILL.md), a `Closes` line for the issue; otherwise the work ends at the branch. Done when `git status` is clean on the issue's branch, and the draft PR is open when the task asked for one.
+Leave the branch committed and checked out. When the task asks for a pull request, chef routes the branch next, before the reply. Done when `git status` is clean on the issue's branch.
 
 **Reply:** in this shape, with Deviations and Concerns lines when there are any, each decision citing its logbook entry ID, and empty parts dropped, and end the run there:
 
@@ -214,7 +214,7 @@ The integration tip is **known-good** when its checks match or beat the baseline
 
    Done when each finding is fixed, declined with a reason, or a follow-up, each such parent's verdict is in front of the user, and no worktree from the run is left.
 
-8. **Hand off.** When the task asks for a pull request, push the integration branch and open a draft PR with [pr-open](../../pr-open/SKILL.md), with a `Closes` line for each issue. Otherwise the work ends at the integration branch; merging it into the default branch is the user's call. Done when the integration branch holds every merged task, and the draft PR is open when the task asked for one.
+8. **Hand off.** The work ends at the integration branch; merging it into the default branch is the user's call. Done when the integration branch holds every merged task.
 
 **Reply:** the integration branch and each task's outcome (merged, with its branch, commits, and the check; waiting, with the question or the blocker; or a gap, with what the check found), the review's findings and what became of each, each parent's verdict criterion by criterion, follow-ups, and what the user does next, as markdown the harness renders. For example:
 

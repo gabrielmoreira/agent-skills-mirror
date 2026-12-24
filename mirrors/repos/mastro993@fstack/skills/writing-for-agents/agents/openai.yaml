@@ -1,0 +1,5 @@
+interface:
+  display_name: "Writing for Agents"
+  short_description: "Write skills and AGENTS.md files that say only what the agent can't know"
+policy:
+  allow_implicit_invocation: true

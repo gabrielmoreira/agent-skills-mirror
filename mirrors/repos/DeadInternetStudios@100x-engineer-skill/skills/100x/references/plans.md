@@ -8,9 +8,10 @@ Never use Fable at max effort, on any plan, as builder, judge or anything else. 
 
 | | Pro | Max | Ultra |
 |---|---|---|---|
-| Usage preset | `lite` | `medium` | `standard` |
-| Polish passes, judge rounds, features ahead | 1, 2, 2 | 2, 3, 3 | 3, 5, 5 |
-| Judge looks in a run | 3 | 5 | 8 |
+| Usage preset | `lite` | `standard` | `standard` |
+| Polish passes, judge rounds, features ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
+| Judge looks in a run, at most | 2 | 2 | 2 |
+| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
 | Builds | Sonnet, high | Opus, high | Opus, max |
 | Judge | Opus, medium | Fable, high | Fable, high |
 | Backup judge | none | Sonnet, high | Sonnet, high |
@@ -23,7 +24,7 @@ Use the newest version of each family the app lists. Model ids as of now: Fable 
 
 ## What to run
 
-1. The preset: `100x config preset <lite|medium|standard> --global` (or `--local`).
+1. The preset: `100x config preset <lite|standard> --global` (or `--local`).
 2. The helpers: `100x config set subagents.atOnce <n> --global` and `100x config set variants.parallel <true|false> --global`. Pro and Max are the built-in defaults for parallel versions, so write them anyway: a plan chosen later must undo an earlier one.
 3. The jobs: `100x config role <review|fallback|quick|overnight> --model <id> --option effort=<level> --global`, with the option id the app's list shows. For the builder, `100x config role builder` records it and Stage 0 compares it with the thread. For "none", `--clear`, and the judge is never cleared.
 
@@ -33,6 +34,7 @@ Deploys are not part of a plan standard. Putting something online is the owner's
 
 - Pro. A judge on Opus uses a lot of the allowance. When a window runs out mid-run, call `100x-continue` after the reset.
 - Every row. The judge is another model than the builder, from the same vendor. A judge from another vendor is stronger when the app's own subagent tool can name one.
+- Max with several briefs a night. Every child does the full run. `lite` keeps each one light, and `medium` sits between, for every run.
 - Every row. Nobody has measured the tokens of any of these. They are starting points.
 
 ## OpenAI plans
@@ -45,9 +47,10 @@ This came from third-party pages and a few OpenAI help pages. They disagree in p
 
 | | Go or Plus | Pro 100 | Pro 200 or 500 |
 |---|---|---|---|
-| Usage preset | `lite` | `medium` | `standard` |
-| Polish passes, judge rounds, features ahead | 1, 2, 2 | 2, 3, 3 | 3, 5, 5 |
-| Judge looks in a run | 3 | 5 | 8 |
+| Usage preset | `lite` | `standard` | `standard` |
+| Polish passes, judge rounds, features ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
+| Judge looks in a run, at most | 2 | 2 | 2 |
+| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
 | Builds | Sol, medium | Sol, high | Sol, high |
 | Judge, a different model | Astra, medium | Astra, high | Astra, high |
 | Backup judge | none | none | none |

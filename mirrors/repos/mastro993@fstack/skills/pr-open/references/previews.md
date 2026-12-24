@@ -12,11 +12,11 @@ Start with one before/after row for the screen, state, email, or command that be
 
 ## Capture
 
-1. **Base beside branch**: `git worktree add <scratch>/base origin/<base>`, with dependencies installed the project's way.
+1. **Base beside branch**: `git worktree add <scratch>/base origin/<base>`, with dependencies installed the project's way. When the checkout has uncommitted changes, capture the branch from a worktree too, `git worktree add --detach <scratch>/head HEAD`, since the PR holds only what is committed.
 2. **Start both** with the project's run command, on different ports.
 3. **Same conditions** on both sides (seed data, viewport, theme, locale, role), so every difference is the PR's.
 4. **Tool**, first that works: the harness's browser or preview tool; `playwright-cli`, `browser-use`, `agent-browser`; headless Chrome, `"<chrome>" --headless=new --window-size=1280,800 --screenshot=<file> <url>` (it won't go narrower than about 500 px; use a browser CLI for phone widths). Mobile apps: the harness's simulator or device tools. Ask before installing a tool.
-5. **Clean up**: stop the servers, `git worktree remove <scratch>/base`.
+5. **Clean up**: stop the servers, and `git worktree remove` each worktree you added.
 
 Name files `before-<state>.png` and `after-<state>.png`, beside the body file.
 

@@ -182,6 +182,11 @@ def copy_package(pkg: Path, dest: Path) -> None:
     if bad:
         raise ValueError(f"symbolic links point outside the package: {', '.join(bad)}")
     shutil.copytree(pkg, dest, ignore=shutil.ignore_patterns(*SKIP), symlinks=True)
+    # A link that resolved inside the source may escape after relocation (for example, an absolute link).
+    # Validate the copied tree before touching outputs or starting the rerun command.
+    bad = outside_symlinks(dest)
+    if bad:
+        raise ValueError(f"copied symbolic links point outside the package: {', '.join(bad)}")
 
 
 def _kill_tree(proc: subprocess.Popen) -> None:

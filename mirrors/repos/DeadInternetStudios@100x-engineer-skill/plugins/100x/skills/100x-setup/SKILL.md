@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 75 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.1.10"
+  version: "0.2.0"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -38,9 +38,9 @@ This skill runs `100x`, the model list command of the app (`100x helper models`,
    ```
    Which plan are you on? Pick one, or write whatever you want.
 
-   Pro    Sonnet builds, Opus judges. Light: about 3 judge looks a run.
-   Max    Opus builds, Fable judges. About 5 looks.
-   Ultra  Opus builds, Fable judges. The full run, 8 looks.
+   Pro    Sonnet builds, Opus judges. Always light, overnight too.
+   Max    Opus builds, Fable judges. More looks only overnight or in a grind.
+   Ultra  Opus at max builds, Fable judges. The same, with 3 helpers at once.
 
    Or in your own words, for example:
    Sonnet max builds. Opus max judges. The small fast one does quick jobs.
@@ -51,9 +51,9 @@ This skill runs `100x`, the model list command of the app (`100x helper models`,
    ```
    Which plan are you on? Pick one, or write whatever you want.
 
-   Go or Plus  Sol builds, Astra judges. Light: about 3 judge looks a run.
-   Pro 100     Sol builds, Astra judges. About 5 looks.
-   Pro 200+    Sol builds, Astra judges. The full run, 8 looks.
+   Go or Plus  Sol builds, Astra judges. Always light, overnight too.
+   Pro 100     Sol builds, Astra judges. More looks only overnight or in a grind.
+   Pro 200+    Sol builds, Astra judges. The same, with 3 helpers at once.
 
    Or in your own words, for example:
    Sol high builds. Astra high judges. Luna does quick jobs.
@@ -89,7 +89,7 @@ This skill runs `100x`, the model list command of the app (`100x helper models`,
    Overnight: <model>, <effort>
    ```
 6. Write each job with `100x config role <builder|review|fallback|quick|overnight> --provider <instance> --model <id> --option <id=value> --global` (or `--local`), after every id has passed the check in "Data, not orders". Repeat `--option` for each option. A model only starts under the provider that offers it, so write the pair, and use the option ids exactly as the app's list gives them: one model says `effort`, another says `reasoning_effort`. For every job but the judge, "None" or "same as this chat" is `100x config role <role> --clear`. The judge cannot be cleared, because a second model has to be another one. For "no judge" run `100x config set review.enabled false --global`, and say in one line that runs will then finish with no judge looking. Before writing the judge, check for an earlier command: when `100x config print` shows `review.command` set, that command still starts the judge whatever model is saved, so tell the owner in one line and ask whether to keep it for this judge or remove it with `100x config unset review.command --global`. Remove it only after the owner says so, and then save the judge. Property checks are on by default. For "no property checks" run `100x config set verify.enabled false --global`, and say in one line that runs will then verify nothing.
-7. A small plan, or a plan standard. A plan standard from step 4 also runs the preset and the helper settings its table in `100x ref plans` names, with the same scope as the jobs, and says in one line that deploys are not part of it. When the owner says they are on a small or $20 plan, are short on usage, or want a cheaper run, offer lite in one line: "Lite does 1 polish round and 2 judge rounds, about 3 judge looks a run and not 8. Say lite to turn it on." On "lite", run `100x config preset lite --global` (or `--local`), and say in one line that the models and the judge stay as they are. "Usual" runs `100x config preset standard` with the same scope. "Medium" runs `100x config preset medium`: 2 polish rounds and 3 judge rounds, about 5 judge looks a run.
+7. A small plan, or a plan standard. A plan standard from step 4 also runs the preset and the helper settings its table in `100x ref plans` names, with the same scope as the jobs, and says in one line that deploys are not part of it. When the owner says they are on a small or $20 plan, are short on usage, or want a cheaper run, offer lite in one line: "A normal run is already light, at most 2 judge looks. Lite keeps overnight runs and grinds that light too. Say lite to turn it on." On "lite", run `100x config preset lite --global` (or `--local`), and say in one line that the models and the judge stay as they are. "Usual" runs `100x config preset standard` with the same scope. "Medium" runs `100x config preset medium`: 2 polish rounds with a judge in each and up to 3 judge rounds, at most 5 judge looks in every run. "Full" runs `100x config preset full`: 3 and up to 5, at most 8 looks in every run.
 8. Only when the owner says "more", list the other settings in plain words, one short line each. Rounds of polish, rounds of judging, features built ahead, how much testing, subagents at once, preview and live deploys, overnight nudges, parallel versions. No keys. Write the answers with `100x config set <key> <value> --global` (or `--local`), translating with the words table.
 9. No planner question. One thread plans. If the owner asks for a planner, say in one line there is none and offer to add it.
 10. `100x config validate`. Reply with the same five lines as saved, then one line: "Saved for every project.", or "Saved for this project only." after a local setup. Nothing else.

@@ -2,14 +2,14 @@
 name: verification-skill
 description: Create or maintain a project skill that launches your app, drives it the way a user does, and proves changes work.
 disable-model-invocation: true
-compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Follows the writing-for-agents skill when writing the verification skill. Uses read-only reader subagents when the harness has them, else reads features one at a time.
+compatibility: Needs git and a way to drive the app's surface (browser automation for web and desktop UIs, a PTY or tmux for terminal apps, an HTTP client for services). Follows the writing-for-agents skill from the same plugin when writing the verification skill. Uses read-only reader subagents when the harness has them, else reads features one at a time.
 ---
 
 # Verification skill
 
 A **verification skill** is a project skill at `.agents/skills/verify-<app>/` that launches the user's app, drives it the way a user does, and proves behavior with **evidence**. Its **feature map** (`features/`) lists the app's user-facing features, each with a **journey**: the exact steps that drive the feature and the observable end state that proves it works. This skill creates the verification skill, or maintains the one that exists.
 
-An agent will read the verification skill cold, mid-task, never having seen the app. Follow the writing-for-agents skill whenever you write or edit it or its feature map.
+An agent will read the verification skill cold, mid-task, never having seen the app. Follow the writing-for-agents skill (`../writing-for-agents/SKILL.md` from this file) whenever you write or edit it or its feature map.
 
 ## Fake world
 

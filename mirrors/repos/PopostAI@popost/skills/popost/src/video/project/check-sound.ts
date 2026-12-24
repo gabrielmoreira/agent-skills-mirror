@@ -18,7 +18,7 @@ import { materialSrc, type FootageTable } from '../timeline/resolve';
 import type { Problem, Project, Resolved, SpeechBasis } from '../types';
 import { audioSeconds } from '../voice/index';
 import { error, warning } from './check-common';
-import { replicationSoundSource } from '../replication/audio-provenance';
+import { checkReplicationSound, REFERENCE_SOUND_RECEIPT, replicationSoundSource } from '../replication/audio-provenance';
 import { holdingLength, unknownSpeechOnce, type Holding } from './check-speech-cut';
 
 /** The record beside the voice a spoken fill mixed (retarget/speak.ts): <voice file>.mix.json with the file's hash. */
@@ -385,8 +385,34 @@ export const musicBreakProblems = async (rt: Runtime, dir: string, project: Proj
 };
 
 
-/** Independent audio may cover non-AI spans in mixed projects, never replace generated clip sound. */
-export const nativeAudioRecords = async (rt: Runtime, dir: string, project: Project, r: Resolved): Promise<Problem[]> => {
+/** Keep a separated reference stem on one continuous music track, using silence inherent in that stem. */
+export const referenceBedRecords = async (rt: Runtime, dir: string, project: Project, r: Resolved):
+Promise<{ continuous: ReadonlySet<string>; problems: Problem[] }> => {
+  const continuous = new Set<string>(), problems: Problem[] = [];
+  for (const track of project.tracks) {
+    if (track.type !== 'audio' || track.role !== 'music') continue;
+    const file = project.materials.find(m => m.id === track.material)?.file;
+    if (!file) continue;
+    const full = rt.path.resolve(dir, file);
+    if (!await rt.fs.stat(full + REFERENCE_SOUND_RECEIPT)) continue;
+    const strict = await checkReplicationSound(rt, dir, file);
+    problems.push(...strict.problems);
+    if (strict.source !== 'reference-stem') continue;
+    const mix = r.audio.find(a => a.id === track.id);
+    const enough = mix && await audioSeconds(rt, full) + 0.01 >= (mix.from ? mix.from.frame / mix.from.fps : 0) + r.frames / r.canvas.fps;
+    if (!mix || mix.start !== 0 || (mix.end ?? r.frames) !== r.frames || track.gain === undefined ||
+        track.gaps?.length || mix.duck || !enough) {
+      problems.push(error('tracks.' + track.id, 'The separated reference bed must cover the full video continuously at one base gain.',
+        'Use one music track from start to end at an explicit gain, with no inserted gaps. Keep the reference breaks in the source stem.'));
+      continue;
+    }
+    continuous.add(track.id);
+  }
+  return { continuous, problems };
+};
+
+/** Independent audio respects native speech and soundtrack ownership in mixed projects. */
+export const nativeAudioRecords = async (rt: Runtime, dir: string, project: Project, r: Resolved, referenceBeds?: ReadonlySet<string>): Promise<Problem[]> => {
   const native: [number, number][] = [];
   const add = async (id: string, start: number, end: number): Promise<void> => {
     const file = project.materials.find(m => m.id === id)?.file;
@@ -398,6 +424,8 @@ export const nativeAudioRecords = async (rt: Runtime, dir: string, project: Proj
   const out: Problem[] = [];
   for (const track of project.tracks) {
     if (track.type !== 'audio' || track.role === 'sfx') continue;
+    // A verified continuous reference bed is the music owner. musicOverlap still rejects any competing clip music.
+    if (track.role === 'music' && referenceBeds?.has(track.id)) continue;
     const file = project.materials.find(m => m.id === track.material)?.file;
     if (!file || await generatedClip(rt, dir, file)) continue;
     const full = rt.path.resolve(dir, file);

@@ -6,13 +6,13 @@ description: |
 
 # Skills Bank — Agent Guardrail
 
-> **DO NOT scan `lib/` (2.1G, 10k SKILL.md, 122 repos). It is raw clone cache, not curated.**
+> **Legacy note:** a project-local `lib/` may exist from older versions. It is no longer used by fetch/aggregate (repositories live in the shared cache). Do not scan it, and delete it manually once a fresh aggregate succeeds.
 
 ## Canonical Discovery (3 hops, not 122)
 
 1. Open `skills-aggregated/AGENTS.md` — pick hub from 4 (business, code-quality, frontend, server-side)
 2. Open `skills-aggregated/<hub>/SKILL.md` — pick sub-hub (16 total, not 122)
-3. Open `skills-aggregated/<hub>/<sub-hub>/routing.csv` — find `skill_id` by description, read `src_path` (points to `lib/.../SKILL.md`) or symlink `<sub-hub>/<skill_id>/SKILL.md`
+3. Open `skills-aggregated/<hub>/<sub-hub>/routing.csv` — find `skill_id` by description, read `src_path` (cache-relative materialized path — run `skills-bank materialize --routing <this routing.csv> <skill_id>` if not yet downloaded) or `src_url`, or symlink `<sub-hub>/<skill_id>/SKILL.md`
 
 ## Opencode Native (if synced)
 
@@ -20,8 +20,8 @@ When synced, hubs are also available via `skill` tool as 4 entries (business, co
 
 ## Anti-Patterns
 
-- NEVER `Glob **/SKILL.md` on repo root (hits `lib/` → 212k tokens)
-- NEVER read `lib/SKILL.md` (deleted router, was 122 repos)
+- NEVER `Glob **/SKILL.md` on repo root (hits a legacy `lib/` if present → 212k tokens)
+- NEVER read `lib/SKILL.md` (legacy router, was 122 repos)
 - ALWAYS use `skills-aggregated/` routers + `src_path` source-of-truth
 
 <!-- code-review-graph MCP tools -->

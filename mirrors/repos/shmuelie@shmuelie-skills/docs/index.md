@@ -1,4 +1,5 @@
 ---
+_layout: landing
 title: Shmuelie Copilot Skills
 description: Reusable Agent Plugins 1.0 skills grouped into 14 focused plugins for GitHub Copilot CLI, Copilot app, VS Code, Claude, Codex, and Agent Skills harnesses.
 ---

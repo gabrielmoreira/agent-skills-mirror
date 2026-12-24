@@ -114,7 +114,8 @@ export const soundSource = async (rt: Runtime, file: string, project?: string): 
   const read = (ext: string): Promise<{ audioSha256?: unknown } | undefined> => rt.fs.readText(file + ext).then((t) => JSON.parse(t) as { audioSha256?: unknown }, () => undefined);
   if ((await read(MUSIC_RECEIPT))?.audioSha256 === hash) return 'generated';
   if ((await read(USER_RECEIPT))?.audioSha256 === hash) return 'user';
-  if (project && await replicationSoundSource(rt, project, rt.path.relative(project, file)) === 'reference') return 'reference';
+  const strict = project && await replicationSoundSource(rt, project, rt.path.relative(project, file));
+  if (strict === 'reference' || strict === 'reference-stem') return 'reference';
   return undefined;
 };
 

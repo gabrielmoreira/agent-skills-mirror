@@ -94,7 +94,7 @@ cat >"$root/bin/claude" <<'STUB'
 printf '%s\n' "$@" >"$CAPTURE_ARGS"
 cat >/dev/null
 case "$CLAUDE_TEST_RESULT" in
-    ok) printf 'Verdict: needs-attention\n\n- [high] Wrong total (target.ts:1)\n' ;;
+    ok) printf '%s\n' '{"type":"result","is_error":false,"result":"Verdict: needs-attention\n\n- [high] Wrong total (target.ts:1)"}' ;;
     empty) exit 0 ;;
     fail) printf 'provider unavailable\n' >&2; exit 3 ;;
 esac

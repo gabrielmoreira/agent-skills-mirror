@@ -33,7 +33,10 @@ not say when it comes back. This reads the same state for free and tells you the
 Use the command installed by `sno setup`, with the installed `sno heartbeat`
 command for the wait branch. If a command names a missing prerequisite, install that
 tool and retry. On macOS use `bash`, `jq`, and `coreutils` for the named shell/JSON/GNU
-tools; put `coreutils/libexec/gnubin` on PATH. Windows requires WSL. Only the wait
+tools; put `coreutils/libexec/gnubin` on PATH. Windows requires WSL.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+Only the wait
 branch needs `sno heartbeat`, a proven background process and a reader-to-agent delivery path;
 if either capability is unsupported or unverified, skip the wait branch and name the missing
 capability. The read itself needs none of them.

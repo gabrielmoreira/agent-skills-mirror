@@ -25,8 +25,8 @@ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def digest(x): return hashlib.sha256(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def write(p,x):
     p=pathlib.Path(p);p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n')
-def read(p): return json.loads(pathlib.Path(p).read_text())
+    p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n', encoding='utf-8')
+def read(p): return json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
 def local(base,value):
     p=pathlib.Path(value)
     if p.is_absolute() or '..' in p.parts: raise ValueError('Project media must use contained relative paths: '+str(value))
@@ -152,7 +152,7 @@ def test_mode(p,d):
         raise ValueError('Incomplete simulation project')
     m=read(marker)
     if (any(m.get(k) is not False for k in ('paid','publish','production_authorized'))
-            or (marker.parent/'test-script.txt').read_text()!=d['script']
+            or (marker.parent/'test-script.txt').read_text(encoding='utf-8')!=d['script']
             or m.get('schema')!='b-simulation-v1' or m.get('style')!='B8' or m.get('test_only') is not True
             or m.get('script_sha256')!=hashlib.sha256(d['script'].encode()).hexdigest()
             or m.get('ratio')!=('9:16' if d['height']>d['width'] else '16:9')):
@@ -364,7 +364,7 @@ def make_boards(p,d,stage):
     write(out/'drawing-prompts.json',jobs);write(out/'shot-ledger.json',{'title':d['title'],'rules':d['story_rules'],'shots':shots,'cast':d['characters'],'warnings':result['warnings']})
     import html
     text=html.escape(json.dumps({'title':d['title'],'rules':d['story_rules'],'shots':shots,'cast':d['characters'],'warnings':result['warnings']},ensure_ascii=False,indent=2))
-    (out/'shot-ledger.html').write_text('<!doctype html><meta charset="utf-8"><title>B8 Director Proposal</title><style>body{max-width:1200px;margin:30px auto;background:#f1e7d3;color:#3c2418;font:16px/1.6 system-ui}img{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>B8 · '+html.escape(d['title'])+'</h1><p>Missing drawings remain pending. Check the complete shot ledger and compare each character with its own approved sheet before any approval.</p><img src="director-board.jpg"><img src="cast-style-board.jpg"><img src="keypose-board.jpg"><pre>'+text+'</pre>')
+    (out/'shot-ledger.html').write_text('<!doctype html><meta charset="utf-8"><title>B8 Director Proposal</title><style>body{max-width:1200px;margin:30px auto;background:#f1e7d3;color:#3c2418;font:16px/1.6 system-ui}img{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><h1>B8 · '+html.escape(d['title'])+'</h1><p>Missing drawings remain pending. Check the complete shot ledger and compare each character with its own approved sheet before any approval.</p><img src="director-board.jpg"><img src="cast-style-board.jpg"><img src="keypose-board.jpg"><pre>'+text+'</pre>', encoding='utf-8')
     files=[director,cast,keyposes,out/'drawing-prompts.json',out/'shot-ledger.json',out/'shot-ledger.html']
     report={'schema_version':1,'stage':stage,'created_at':now(),'global_digest':global_digest(d,stage,p.parent),'shot_digests':{s['id']:shot_digest(d,s,stage,p.parent) for s in shots},'artifacts':[{'path':str(f.relative_to(p.parent)),'sha256':sha(f)} for f in files],'approval':'pending','warnings':result['warnings'],'quality_review':visual.template(d,shots,stage)}
     if testing:
@@ -417,7 +417,7 @@ def approve(p,d,stage,artifact,note,start=0,end=None,authorize_through=None,*,te
     if approved.exists():
         if read(approved)!=report: raise ValueError('Approved review snapshot conflict')
     else:
-        with approved.open('x') as stream: stream.write(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+        with approved.open('x', encoding='utf-8') as stream: stream.write(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     cp,state,flow=checkpoint(p,d)
     record={'stage':stage,'user_message':note,'recorded_at':now(),'global_digest':report['global_digest'],'shot_digests':{s['id']:report['shot_digests'][s['id']] for s in shots},'range':[start,d['duration'] if end is None else end],'artifacts':report['artifacts'],'quality_review_manifest':{'path':str(approved.relative_to(p.parent)),'sha256':sha(approved)},'quality_review':copy.deepcopy(report['quality_review'])}
     if test_only:
@@ -486,7 +486,7 @@ def render_project(p,d,output,start=0,end=None,full=False):
     def stamp(t):
         ms=round(t*1000);h,ms=divmod(ms,3600000);m,ms=divmod(ms,60000);s,ms=divmod(ms,1000);return f'{h:02}:{m:02}:{s:02},{ms:03}'
     cues=[c for c in d.get('captions',[]) if c['start']<finish and c['end']>start]
-    srt.write_text(''.join(f"{i+1}\n{stamp(max(0,c['start']-start))} --> {stamp(min(finish,c['end'])-start)}\n{c['text']}\n\n" for i,c in enumerate(cues)))
+    srt.write_text(''.join(f"{i+1}\n{stamp(max(0,c['start']-start))} --> {stamp(min(finish,c['end'])-start)}\n{c['text']}\n\n" for i,c in enumerate(cues)), encoding='utf-8')
     result={'kind':'b8_encoded_sample' if not full else 'b8_encoded_film','created_at':now(),'range':[start,finish],'global_digest':global_digest(d,'sample',p.parent),'shot_digests':{s['id']:shot_digest(d,s,'sample',p.parent) for s in shots},'artifacts':[{'path':str(out.relative_to(p.parent)),'sha256':sha(out)},{'path':str(srt.relative_to(p.parent)),'sha256':sha(srt)}],'technical':report,'quality_review':visual.template(d,shots,'film' if full else 'sample', [start, finish]),'visual_review':'pending','actual_listening':'pending','user_acceptance':'pending'}
     if testing: result.update(test_only=True,production_authorized=False)
     reportfile=out.with_suffix('.report.json');write(reportfile,result)

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `wshobson/agents` — 26 default patterns, 13 followed patterns, 205 file(s) materialized.
+Mirror of `wshobson/agents` — 26 default patterns, 14 followed patterns, 207 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `wshobson/agents` — 26 default patterns, 13 followed patterns, 205 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 13 |
-| Files         | 205 |
+| Followed pats | 14 |
+| Files         | 207 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,6 +59,7 @@ Mirror of `wshobson/agents` — 26 default patterns, 13 followed patterns, 205 f
 - `docs/agent-skills.md`
 - `docs/usage.md`
 - `docs/authoring.md`
+- `docs/plugin-safety.md`
 - `docs/plugin-eval.md`
 - `docs/round-trip-results.md`
 - `docs/mlops.md`
@@ -225,57 +226,59 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 152 | ✓ | [`plugins/python-development/skills/python-type-safety/SKILL.md`](plugins/python-development/skills/python-type-safety/SKILL.md) |
 | 153 | ✓ | [`plugins/python-development/skills/uv-package-manager/SKILL.md`](plugins/python-development/skills/uv-package-manager/SKILL.md) |
 | 154 | ✓ | [`plugins/quantitative-trading/skills/backtesting-frameworks/SKILL.md`](plugins/quantitative-trading/skills/backtesting-frameworks/SKILL.md) |
-| 155 | ✓ | [`plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md`](plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md) |
-| 156 | ✓ | [`plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md`](plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md) |
-| 157 | ✓ | [`plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md`](plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md) |
-| 158 | ✓ | [`plugins/reverse-engineering/skills/memory-forensics/SKILL.md`](plugins/reverse-engineering/skills/memory-forensics/SKILL.md) |
-| 159 | ✓ | [`plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md`](plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md) |
-| 160 | ✓ | [`plugins/review-agent-governance/skills/review-agent-setup/SKILL.md`](plugins/review-agent-governance/skills/review-agent-setup/SKILL.md) |
-| 161 | ✓ | [`plugins/security-scanning/skills/attack-tree-construction/SKILL.md`](plugins/security-scanning/skills/attack-tree-construction/SKILL.md) |
-| 162 | ✓ | [`plugins/security-scanning/skills/sast-configuration/SKILL.md`](plugins/security-scanning/skills/sast-configuration/SKILL.md) |
-| 163 | ✓ | [`plugins/security-scanning/skills/security-requirement-extraction/SKILL.md`](plugins/security-scanning/skills/security-requirement-extraction/SKILL.md) |
-| 164 | ✓ | [`plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md`](plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md) |
-| 165 | ✓ | [`plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md`](plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md) |
-| 166 | ✓ | [`plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md`](plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md) |
-| 167 | ✓ | [`plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md`](plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md) |
-| 168 | ✓ | [`plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md`](plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md) |
-| 169 | ✓ | [`plugins/ship-mate/skills/scan/SKILL.md`](plugins/ship-mate/skills/scan/SKILL.md) |
-| 170 | ✓ | [`plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md`](plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md) |
-| 171 | ✓ | [`plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md`](plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md) |
-| 172 | ✓ | [`plugins/skill-forge-essentials/skills/session-guard/SKILL.md`](plugins/skill-forge-essentials/skills/session-guard/SKILL.md) |
-| 173 | ✓ | [`plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md`](plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md) |
-| 174 | ✓ | [`plugins/social-publishing/skills/social-publishing/SKILL.md`](plugins/social-publishing/skills/social-publishing/SKILL.md) |
-| 175 | ✓ | [`plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md`](plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md) |
-| 176 | ✓ | [`plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md`](plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md) |
-| 177 | ✓ | [`plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md`](plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md) |
-| 178 | ✓ | [`plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md`](plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md) |
-| 179 | ✓ | [`plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md`](plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md) |
-| 180 | ✓ | [`plugins/superself/skills/superself/SKILL.md`](plugins/superself/skills/superself/SKILL.md) |
-| 181 | ✓ | [`plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md`](plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md) |
-| 182 | ✓ | [`plugins/systems-programming/skills/memory-safety-patterns/SKILL.md`](plugins/systems-programming/skills/memory-safety-patterns/SKILL.md) |
-| 183 | ✓ | [`plugins/systems-programming/skills/rust-async-patterns/SKILL.md`](plugins/systems-programming/skills/rust-async-patterns/SKILL.md) |
-| 184 | ✓ | [`plugins/ui-design/skills/accessibility-compliance/SKILL.md`](plugins/ui-design/skills/accessibility-compliance/SKILL.md) |
-| 185 | ✓ | [`plugins/ui-design/skills/design-system-patterns/SKILL.md`](plugins/ui-design/skills/design-system-patterns/SKILL.md) |
-| 186 | ✓ | [`plugins/ui-design/skills/interaction-design/SKILL.md`](plugins/ui-design/skills/interaction-design/SKILL.md) |
-| 187 | ✓ | [`plugins/ui-design/skills/mobile-android-design/SKILL.md`](plugins/ui-design/skills/mobile-android-design/SKILL.md) |
-| 188 | ✓ | [`plugins/ui-design/skills/mobile-ios-design/SKILL.md`](plugins/ui-design/skills/mobile-ios-design/SKILL.md) |
-| 189 | ✓ | [`plugins/ui-design/skills/react-native-design/SKILL.md`](plugins/ui-design/skills/react-native-design/SKILL.md) |
-| 190 | ✓ | [`plugins/ui-design/skills/responsive-design/SKILL.md`](plugins/ui-design/skills/responsive-design/SKILL.md) |
-| 191 | ✓ | [`plugins/ui-design/skills/visual-design-foundations/SKILL.md`](plugins/ui-design/skills/visual-design-foundations/SKILL.md) |
-| 192 | ✓ | [`plugins/ui-design/skills/web-component-design/SKILL.md`](plugins/ui-design/skills/web-component-design/SKILL.md) |
-| 193 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
-| 194 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 195 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 196 | → | [`docs/agent-skills.md`](docs/agent-skills.md) |
-| 197 | → | [`docs/agents.md`](docs/agents.md) |
-| 198 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 199 | → | [`docs/authoring.md`](docs/authoring.md) |
-| 200 | → | [`docs/harnesses.md`](docs/harnesses.md) |
-| 201 | → | [`docs/mlops.md`](docs/mlops.md) |
-| 202 | → | [`docs/plugin-eval.md`](docs/plugin-eval.md) |
-| 203 | → | [`docs/plugins.md`](docs/plugins.md) |
-| 204 | → | [`docs/round-trip-results.md`](docs/round-trip-results.md) |
-| 205 | → | [`docs/usage.md`](docs/usage.md) |
+| 155 | ✓ | [`plugins/quantitative-trading/skills/forecast-audit/SKILL.md`](plugins/quantitative-trading/skills/forecast-audit/SKILL.md) |
+| 156 | ✓ | [`plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md`](plugins/quantitative-trading/skills/risk-metrics-calculation/SKILL.md) |
+| 157 | ✓ | [`plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md`](plugins/reverse-engineering/skills/anti-reversing-techniques/SKILL.md) |
+| 158 | ✓ | [`plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md`](plugins/reverse-engineering/skills/binary-analysis-patterns/SKILL.md) |
+| 159 | ✓ | [`plugins/reverse-engineering/skills/memory-forensics/SKILL.md`](plugins/reverse-engineering/skills/memory-forensics/SKILL.md) |
+| 160 | ✓ | [`plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md`](plugins/reverse-engineering/skills/protocol-reverse-engineering/SKILL.md) |
+| 161 | ✓ | [`plugins/review-agent-governance/skills/review-agent-setup/SKILL.md`](plugins/review-agent-governance/skills/review-agent-setup/SKILL.md) |
+| 162 | ✓ | [`plugins/security-scanning/skills/attack-tree-construction/SKILL.md`](plugins/security-scanning/skills/attack-tree-construction/SKILL.md) |
+| 163 | ✓ | [`plugins/security-scanning/skills/sast-configuration/SKILL.md`](plugins/security-scanning/skills/sast-configuration/SKILL.md) |
+| 164 | ✓ | [`plugins/security-scanning/skills/security-requirement-extraction/SKILL.md`](plugins/security-scanning/skills/security-requirement-extraction/SKILL.md) |
+| 165 | ✓ | [`plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md`](plugins/security-scanning/skills/stride-analysis-patterns/SKILL.md) |
+| 166 | ✓ | [`plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md`](plugins/security-scanning/skills/threat-mitigation-mapping/SKILL.md) |
+| 167 | ✓ | [`plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md`](plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md) |
+| 168 | ✓ | [`plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md`](plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md) |
+| 169 | ✓ | [`plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md`](plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md) |
+| 170 | ✓ | [`plugins/ship-mate/skills/scan/SKILL.md`](plugins/ship-mate/skills/scan/SKILL.md) |
+| 171 | ✓ | [`plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md`](plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md) |
+| 172 | ✓ | [`plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md`](plugins/skill-forge-essentials/skills/ai-debt-detector/SKILL.md) |
+| 173 | ✓ | [`plugins/skill-forge-essentials/skills/session-guard/SKILL.md`](plugins/skill-forge-essentials/skills/session-guard/SKILL.md) |
+| 174 | ✓ | [`plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md`](plugins/skill-forge-essentials/skills/visual-edit-precision/SKILL.md) |
+| 175 | ✓ | [`plugins/social-publishing/skills/social-publishing/SKILL.md`](plugins/social-publishing/skills/social-publishing/SKILL.md) |
+| 176 | ✓ | [`plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md`](plugins/startup-business-analyst/skills/competitive-landscape/SKILL.md) |
+| 177 | ✓ | [`plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md`](plugins/startup-business-analyst/skills/market-sizing-analysis/SKILL.md) |
+| 178 | ✓ | [`plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md`](plugins/startup-business-analyst/skills/startup-financial-modeling/SKILL.md) |
+| 179 | ✓ | [`plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md`](plugins/startup-business-analyst/skills/startup-metrics-framework/SKILL.md) |
+| 180 | ✓ | [`plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md`](plugins/startup-business-analyst/skills/team-composition-analysis/SKILL.md) |
+| 181 | ✓ | [`plugins/superself/skills/superself/SKILL.md`](plugins/superself/skills/superself/SKILL.md) |
+| 182 | ✓ | [`plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md`](plugins/systems-programming/skills/go-concurrency-patterns/SKILL.md) |
+| 183 | ✓ | [`plugins/systems-programming/skills/memory-safety-patterns/SKILL.md`](plugins/systems-programming/skills/memory-safety-patterns/SKILL.md) |
+| 184 | ✓ | [`plugins/systems-programming/skills/rust-async-patterns/SKILL.md`](plugins/systems-programming/skills/rust-async-patterns/SKILL.md) |
+| 185 | ✓ | [`plugins/ui-design/skills/accessibility-compliance/SKILL.md`](plugins/ui-design/skills/accessibility-compliance/SKILL.md) |
+| 186 | ✓ | [`plugins/ui-design/skills/design-system-patterns/SKILL.md`](plugins/ui-design/skills/design-system-patterns/SKILL.md) |
+| 187 | ✓ | [`plugins/ui-design/skills/interaction-design/SKILL.md`](plugins/ui-design/skills/interaction-design/SKILL.md) |
+| 188 | ✓ | [`plugins/ui-design/skills/mobile-android-design/SKILL.md`](plugins/ui-design/skills/mobile-android-design/SKILL.md) |
+| 189 | ✓ | [`plugins/ui-design/skills/mobile-ios-design/SKILL.md`](plugins/ui-design/skills/mobile-ios-design/SKILL.md) |
+| 190 | ✓ | [`plugins/ui-design/skills/react-native-design/SKILL.md`](plugins/ui-design/skills/react-native-design/SKILL.md) |
+| 191 | ✓ | [`plugins/ui-design/skills/responsive-design/SKILL.md`](plugins/ui-design/skills/responsive-design/SKILL.md) |
+| 192 | ✓ | [`plugins/ui-design/skills/visual-design-foundations/SKILL.md`](plugins/ui-design/skills/visual-design-foundations/SKILL.md) |
+| 193 | ✓ | [`plugins/ui-design/skills/web-component-design/SKILL.md`](plugins/ui-design/skills/web-component-design/SKILL.md) |
+| 194 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
+| 195 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 196 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 197 | → | [`docs/agent-skills.md`](docs/agent-skills.md) |
+| 198 | → | [`docs/agents.md`](docs/agents.md) |
+| 199 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 200 | → | [`docs/authoring.md`](docs/authoring.md) |
+| 201 | → | [`docs/harnesses.md`](docs/harnesses.md) |
+| 202 | → | [`docs/mlops.md`](docs/mlops.md) |
+| 203 | → | [`docs/plugin-eval.md`](docs/plugin-eval.md) |
+| 204 | → | [`docs/plugin-safety.md`](docs/plugin-safety.md) |
+| 205 | → | [`docs/plugins.md`](docs/plugins.md) |
+| 206 | → | [`docs/round-trip-results.md`](docs/round-trip-results.md) |
+| 207 | → | [`docs/usage.md`](docs/usage.md) |
 
 ---
 

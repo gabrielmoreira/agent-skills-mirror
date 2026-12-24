@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: drafts-slow-endpoint-skill
+expected_outcome: |
+  The run writes .agents/skills/fix-slow-endpoint/SKILL.md. Its description says when to use the
+  skill in the words people type. The body gives the goal and its proof (p95 under 200 ms on
+  `pnpm bench <route>`, `pnpm test:contract` passing), leaves the way there to the agent, and
+  bounds the 4-minute benchmark runs. It holds an index on the orders table for the database
+  team's approval, with the reason, and says what to do when the budget can't be met. It is short
+  and invents nothing.

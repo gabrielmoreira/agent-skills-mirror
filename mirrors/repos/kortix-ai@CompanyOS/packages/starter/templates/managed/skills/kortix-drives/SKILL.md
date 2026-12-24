@@ -22,7 +22,7 @@ Their `/workspace` files are not visible in Drive or other sessions.
 | --- | --- | --- |
 | `/drives/me` (and `~/Desktop`) | the user's own folder, `Users/<name>` in Drive. With Drive-style access, only the files the user added to this session (often none; My Kortix sees all) | read-write |
 | `/drives/me/Memory` | what you keep about this user across sessions (the `kortix-user-memory` skill) | read-write |
-| `/drives/project` | the workspace's project folder: workspace memory in `Memory/`, app sources in `Apps/<name>/`, the other workspace files | read-write or read-only, as `/drives/README.md` says |
+| `/drives/project` | when `/drives/README.md` lists it, **Workspace** in Files: workspace memory in `Memory/`, app sources in `Apps/<name>/`, the other workspace files | read-write or read-only, as `/drives/README.md` says |
 | the private channel's folder | in a private channel's thread only: its files and `Memory/`, at the path `/drives/README.md` names | read-write |
 | the space's folder | in a thread of a channel or DM (with Spaces on): its files, `Memory/`, `context.md` and `threads/` | read-write |
 | `/drives/agent` | this agent's own folder, `Agents/<agent>` in Drive (a primary agent when the `kortix_bot` flag is on): shared by all its sessions and the work its chats start; everyone who may use the agent reads it | read-write (read-only in a private channel's thread) |
@@ -47,6 +47,8 @@ state the limit and offer only a permitted fallback.
 </deliverables>
 
 <memory>
+
+With `memory_v2` on, `kortix-memory` owns workspace, agent and personal pages. Use `kortix memory` to save those pages. The legacy file instructions below do not change Channel, Space or Bot memory.
 `/drives/me` belongs to the session owner. In shared sessions and channel
 threads, store only that owner's personal facts there, never another
 participant's. Private-channel confinement below takes precedence.
@@ -61,6 +63,7 @@ where a durable fact goes:
 | what you learn in a DM with this user | `/drives/me/Memory/<your agent name>/` (the `kortix-channel-memory` skill) |
 | this agent's own work that every person who uses it should see: its standing notes, playbooks, outputs it keeps | `/drives/agent/Memory/` and `/drives/agent/Files/`, when `/drives/README.md` lists `/drives/agent` |
 | this channel's work: decisions, people, workstreams, playbooks | the channel's `Memory/` folder, at the path `/drives/README.md` names |
+| what the workspace is and how it is built, when you have the `kortix-workspace-files` skill | where that skill's `<memory>` says; the next three rows do not apply |
 | what the workspace is and how it is built, when `/drives/README.md` lists the project folder | `/drives/project/Memory/` (the `kortix-memory` skill; a save is live, no change request) |
 | what the workspace is and how it is built, when `/drives/README.md` or a turn's `## Memory` list says the project folder is not mounted here | nowhere in this session: tell the user, never the repo `memory/` |
 | what the workspace is and how it is built, with no project folder | the repo `memory/` (the `kortix-memory` skill, through a change request) |

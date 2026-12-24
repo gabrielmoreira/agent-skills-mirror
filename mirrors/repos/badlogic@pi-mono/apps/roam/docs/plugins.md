@@ -152,8 +152,8 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   top's; installed once at the workspace top). A plugin with no `package.json` above it has none. The Plugins tab says
   "needs install" for every plugin using a `package.json` that changed; one install of it serves them all. Pi Roam
   never runs npm in your folder: run `npm install` there, then Apply, which takes that install as done once npm's
-  `package-lock.json` lists the same dependencies (none there: at once) and rebuilds them (a restart only for a
-  `chord.external` package installed at another version than the Pi loaded: Node keeps the one it loaded).
+  lockfiles show it and rebuilds them; a `package.json` whose install top lists `chord.external` packages needs a
+  restart of Pi instead ([base.md](https://github.com/earendil-works/pi/blob/main/apps/roam/docs/base.md) "Plugin sources" holds the rule).
 - **A plugin repository's `package.json`** lists `@earendil-works/pi-roam` as a peer and a dev dependency (types and tests;
   the running Pi's instance is the one the plugin gets), never in `dependencies`; nor React, React DOM, Elanor or
   the other host packages (target §2, "Host packages"). Its `name` plays no role in Pi Roam. Its `tsconfig.json` extends
@@ -196,8 +196,10 @@ acme-tools/                          apps/roam/plugins/      (the root is one re
   `import { PollsKind } from "@acme/polls/contract"`): the contract is copied into your plugin, and the polls plugin
   must be installed in the Pi too for anything to serve it. Never a path into another plugin's folder or the base's
   `src/`: `test/api-surface.test.ts` refuses it for the built-ins.
-- **Tests** import `/v1*`, `/v1/testing` and their own plugin's files; built-in plugins' tests also the shared helpers
-  under `apps/roam/test/`: [testing.md](testing.md), "What runs where".
+- **Tests** are in `test/`: `<name>.test.ts` for server code, workers and pure functions, `<name>.test.tsx` for a component,
+  which runs in a real Chromium on a real server. Which one a rule needs, and what makes it good and fast:
+  [testing.md](testing.md), "Which test". They import `/v1*`, `/v1/testing`, `/v1/testing/component` and their own plugin's
+  files; built-in plugins' tests also the shared helpers under `apps/roam/test/` ("What runs where: the tiers").
 - **Built-in or under test:** a folder in `apps/roam/plugins/` is built-in, loaded by every Pi and test server; a plugin
   elsewhere is loaded with `testServer({ plugins: [dir] })` (`dir` a repository: its plugins load from a root of their
   own). A built-in folder passed there is refused as a duplicate.

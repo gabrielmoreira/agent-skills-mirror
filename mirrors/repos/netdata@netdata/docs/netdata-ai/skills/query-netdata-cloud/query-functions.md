@@ -263,18 +263,30 @@ when active: `<collector>:top-queries`, `<collector>:running-queries`,
 `<collector>:deadlock-info`, `<collector>:error-info` -- e.g.
 `postgres:top-queries`, `mysql:top-queries`, `mssql:deadlock-info`.
 The listing endpoint reports them when the collector is enabled.
-`mssql:query-history` lists the queries that finished between `after`
-and `before`, the last hour when both are absent, from SQL Server Query
-Store. Its counts and times can be totals of whole Query Store intervals,
-1 hour by default, not only of the requested range.
-A query that finished both before and after the range in one interval is
-listed too, because Query Store does not tell whether it also did in between.
+`mssql:query-history` estimates which SQL Server queries overlapped
+`after` to `before` (the last hour by default). Use `__sort` with
+`totalCpu`, `totalReads` or `totalLockWait`. Totals cover whole Query Store
+intervals, 1 hour by default. Check `Interval Start` and `Interval End`.
+For late finishes, the earliest finish minus the longest duration must
+precede `before` by more than 1% of the window, capped at 1 minute.
+Skip leading rows with `rowOptions` severity `warning` when ranking queries.
+Their `Query` names affected databases and explains the missing data.
+Treat `null` as unavailable. Wait totals can be partial, and turning off
+wait capture preserves earlier samples.
 `mssql:running-queries` lists the running requests, and the idle sessions
 that block others or hold an open transaction. `Blocked By` names every
 session a row waits for, `Parent` holds the `Row ID` of the first one, and
 `Blocked Sessions` counts the sessions nested below the row. A session that
 waits for several others counts only below the first, so use `Blocked By`
 to find every blocker.
+`mssql:blocking-history` ranks blockers by estimated blocked session time
+between `after` and `before` (default last hour). Check `Note` on each
+`Not recorded` row for gaps or missing blockers. SQL Server reports are
+best effort, so an empty result cannot rule out blocking.
+`mssql:session-history` (logs) shows requests and blockers sampled every
+10 seconds, plus recovered reports. Both Functions use `server` instead
+of `__job` and serve retained history even after a job is disabled or
+removed. Enable recording with `functions.session_history.enabled`.
 `postgres:query-plan` returns a plan of one statement: one the server
 recorded, or the estimated generic plan. Its `info` response lists
 candidates for the `statement` parameter, leaves out statements that can

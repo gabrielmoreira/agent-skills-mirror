@@ -4,6 +4,12 @@ All notable changes to this repository are recorded here in [Keep a Changelog](h
 
 ## [Unreleased]
 
+- parabolic-short-trade-planner: `screen_parabolic.py` emits the top-level `evaluation_coverage` block for the declared universe, with evaluated / total and reasons in Markdown and stdout and an **undetermined** empty result when coverage is incomplete. Candidate rows with missing profile evidence carry `evaluation_unavailable.profile`; existing `ZERO_RESULT_REASON` codes, exit codes and fail-closed no-report paths are unchanged. Reset `security_review` to `not_verified` pending a fresh review of the changed scripts (Refs #923). Rebuilt the package and plugin copy.
+- CANSLIM Screener: opt-in `--observations-dir` writes one row for every requested symbol before top-N truncation, with measured component scores, nulls and reasons for the rest, and symbols past `--max-candidates` (#1257).
+- VCP Screener: opt-in `--observations-dir` exports per-symbol evaluations before top-N truncation, including exclusions and unavailable inputs (#1256).
+- Market observation export: a composite row is checked against the report's `composite.data_quality`. A composite built from fewer than all components (`partial_composite`) or without usable component counts (`composite_quality_unknown`) is audit-only and left out of `--as-of` results, while the pair's ratio rows stay eligible. A composite from no component is null with `no_components_available`. An out-of-range `--as-of` is a usage error instead of a traceback (#1264).
+- Market Regime Daily: export saved breadth and uptrend report pairs as versioned JSONL, with optional as-of filtering and revision tracking (#1255).
+- GitHub triage filter: after a download, a shell, interpreter, `source`, `chmod +x`, a path or a Windows executable is held at any distance, including behind wrappers, assignments, quotes and shell keywords. A decoder whose decode flag belongs to it is held when a shell or interpreter is in the same text. More download commands, shells and Windows loader forms are covered, and the known gaps are listed in `docs/dev/github-triage.md` (#1253).
 - us-undervalued-growth-screener: `--max-api-calls 0` now stops with `max_api_calls must be positive` (exit 1) before any API call. It used to run with the configured budget, 350 by default (#1251). Rebuilt the package and plugin copy.
 - kanchi-dividend-sop: `build_entry_signals.py` emits the `evaluation_coverage` block for the requested tickers. A ticker counts as evaluated when Step 1 rejects it on measured evidence or Step 5 computes `TRIGGERED` or `WAIT`; every other row names its `not_evaluated_reason`. An incomplete run without a `TRIGGERED` ticker is undetermined. Signals, verdicts, order gates and exit codes are unchanged (Refs #923). Rebuilt the package and plugin copy.
 
@@ -12,6 +18,8 @@ All notable changes to this repository are recorded here in [Keep a Changelog](h
 
 - The skills index validator reports a non-list `required_skills` or `optional_skills` in a workflow manifest as WF-PARSE instead of per-character WF011 findings or a traceback (#1241).
 - The skills index validator reports a non-string entry in a workflow's `required_skills` or `optional_skills` as WF-PARSE instead of crashing with a traceback (#1248).
+
+- The quality dashboard now shows the share of executable skills with tests and the expiry date of each allowed CI failure. Test discovery follows the CI matrix in both supported test directories (#298).
 
 - Added `.github/CODEOWNERS` for security-sensitive paths and a read-only CI job that lists the sensitive paths a pull request changes, including renames and removals. It never runs pull-request code (#1226).
 

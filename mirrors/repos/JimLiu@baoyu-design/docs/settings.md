@@ -19,7 +19,7 @@ Which one applies, when nothing is set:
 
 | The session's app | Default | Why |
 | --- | --- | --- |
-| Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
+| Claude Code, Codex, Cursor, GitHub Copilot, Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, Trae, DeepSeek Harness | `workspace` | In their usual modes the ones that were measured ask before, or refuse, a write outside the working folder ([below](#let-your-app-write-to-the-open-artifacts-folder)); the others are kept the same until they are measured. |
 | ChatGPT on the web (`open-artifacts chatgpt`) | `workspace` | The connector tells its artifacts apart by their path. |
 | The Gemini app (`mcp --harness gemini`) | `home` | It starts its MCP server in the temporary folder, so there is no project; new artifacts go to `~/OpenArtifacts/artifacts/<slug>`. |
 | Pi, OMP, Hermes Agent, the `open-artifacts` command line, any app without a profile | `home` | Nothing stops the write. |
@@ -35,7 +35,8 @@ artifacts are meant to be seen by git.
 In Doubao Work the session's folder is the task's own folder, `~/DoubaoWork/chats/<date>/<slug>`. MiniMax Code shares
 one MCP server across sessions. With `--no-workspace` it omits its own folder. If the hooks identify one session,
 the daemon uses its folder. When several sessions match and no workspace is known, new artifacts default to
-`~/OpenArtifacts/artifacts/<slug>` and comments wait until a session takes over.
+`~/OpenArtifacts/artifacts/<slug>` and comments wait until a session takes over. Trae's server runs with
+`--no-workspace` too, but Trae names the chat with each call, so each chat gets the folder its hooks gave.
 
 A command run from a plugin's or skill's own folder (given by `OPEN_ARTIFACTS_PLUGIN_DIR`, `PLUGIN_ROOT` or
 an app's `*_PLUGIN_ROOT`) supplies no workspace of its own. Neither does one run in a folder nobody works in: the root
@@ -104,7 +105,7 @@ write:
 | Cursor CLI | None found: `--add-dir` does not lift it. `--force` allows every write. | 2026.11.13 |
 | Pi | Nothing to set. | 1.6.1 |
 
-These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, DeepSeek Harness, OMP, OpenCode, the
+These were measured on macOS, in each app's headless mode. Not measured: Antigravity, Grok Build, ZCode, Devin, WorkBuddy, Doubao Work, Kimi Work, MiniMax Code, Trae, DeepSeek Harness, OMP, OpenCode, the
 apps' interactive prompts, the Cursor editor, the Claude desktop app, Windows and Linux. Open Artifacts leaves these folder permissions to you.
 
 When an artifact's folder is outside the agent's working folder, the create result says so. An agent that cannot
@@ -345,7 +346,9 @@ in Kimi Work's Personal plugins with the command line inside the app; the row's 
 Work (**Plugins**, the **Personal** tab: install it, or **Update**) until Kimi Work runs that version, and there is no
 **Uninstall**: remove it in Kimi Work. MiniMax Code's **Install**, **Update** and **Uninstall** copy the plugin
 folder into its plugins folder, or remove it, as for Cursor; the row's note says when another folder there holds Open
-Artifacts too, which MiniMax Code would not load beside it.
+Artifacts too, which MiniMax Code would not load beside it. Trae's copy the plugin folder and add its three hooks to
+`~/.trae/hooks.json`, or remove both, leaving your own hooks; the row's note says when the hooks are missing
+(**Repair** adds them) or when Trae has another copy.
 
 For the [Gemini app](../plugins/gemini/README.md), open Gemini once before installing. **Install** adds the
 launcher under `gemini/open-artifacts/` in the Open Artifacts home and registers the local MCP connector after

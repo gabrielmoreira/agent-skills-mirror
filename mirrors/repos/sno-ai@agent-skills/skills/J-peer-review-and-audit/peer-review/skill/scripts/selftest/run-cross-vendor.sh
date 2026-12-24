@@ -57,6 +57,8 @@ elif agent == 'openclaw':
     print(json.dumps({'result': {'payloads': [{'text': text}]}}))
 elif agent == 'gemini':
     print(json.dumps({'response': text}))
+elif agent == 'claude':
+    print(json.dumps({'type': 'result', 'is_error': False, 'result': text}))
 else:
     print(text)
 PY
@@ -93,7 +95,7 @@ export PICK_FIXTURE="$root/pick.json" STATS_FILE="$root/stats.jsonl" REVIEW_OUTP
 tests=0 failures=0
 
 run_case() {
-    local name="$1" status=0 PATH="$PATH" MAX_RETRIES=0 BACKOFF_BASE_SECS=0
+    local name="$1" status=0 PATH="$PATH" MAX_RETRIES=0 BACKOFF_BASE_SECS=0 STALL_SECS=2
     unset REVIEW_CALLER REVIEW_AUTHOR_MODEL SNO_REACH_ADDR CODEX_THREAD_ID CLAUDECODE
     unset REVIEW_REVIEWER REVIEW_AUTHOR PS_TREE ANSWER_PROVIDER FAIL_AGENT RUN_MODE MAX_FILES_PER_WAVE
     export REVIEW_CALLER=claude-code
@@ -104,7 +106,7 @@ run_case() {
         configured-model) candidates='[{"agent":"codex","provider":"openai","vendor":"openai"}]' ;;
         codex-candidate-model) candidates='[{"agent":"codex","model":"gpt-x","provider":"openai","vendor":"openai"}]' ;;
         claude-model-failover)
-            export REVIEW_CALLER=codex MAX_RETRIES=1 BACKOFF_BASE_SECS
+            export REVIEW_CALLER=codex MAX_RETRIES=1 STALL_SECS=1 BACKOFF_BASE_SECS
             vendor=openai
             candidates='[{"agent":"claude-code","model":"claude-opus-x"},{"agent":"claude-code","model":"claude-sonnet-x"}]' ;;
         hermes-author|seat-hermes|ancestor-hermes)
@@ -261,8 +263,9 @@ if name == 'local-answer': expected_vendor = 'local:local-qwen'
 if name in ('other-answer', 'agy-review'): expected_vendor = 'google'
 assert end['reviewer_vendor'] == expected_vendor, end
 event = next(c for c in calls if c[:3] == ['observe', 'append', 'review.run'])
-assert '--agent=' + caller in event and '--author_harness=' + caller in event, event
-assert '--reviewer_harness=' + reviewer in event, event
+event_name = lambda agent: 'gemini' if agent == 'agy' else agent
+assert '--agent=' + event_name(caller) in event and '--author_harness=' + event_name(caller) in event, event
+assert '--reviewer_harness=' + event_name(reviewer) in event, event
 pick = next(c for c in calls if c[0] == 'subscription-quota-check')
 assert pick[pick.index('--from') + 1] == caller, pick
 assert pick[pick.index('--pick') + 1] == 'review', pick

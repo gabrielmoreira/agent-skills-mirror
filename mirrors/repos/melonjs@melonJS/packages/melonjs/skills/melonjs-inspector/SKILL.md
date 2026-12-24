@@ -41,8 +41,8 @@ block, before the assets load.
 `I` opens and closes it (`toggleKey` changes the key), and so does the
 **Inspector** button it puts in the game's bottom-left corner, the way in on a
 phone; `button: false` leaves the button out, for a game with its own (it is
-also left out where a script drives the browser). Opening it pauses the game;
-`pause: false` keeps it running.
+also left out where a script drives the browser). Opening it pauses the game
+and its sounds; `pause: false` keeps it running.
 
 ## Ask the running game: the query API
 
@@ -62,7 +62,7 @@ const report = await page.evaluate((id) => $inspector.inspect(id), enemies[0].id
 
 | call | gives |
 |---|---|
-| `overview()` | where to start: engine version, renderer, audio backend (`"webaudio"`, `"html5"` or `"none"`), `"2d"` or `"3d"`, screen size, paused or not, `loading` (wait while it is true: the scene is the loading screen's), the level and its format, the cameras, the selection, and `performance()` |
+| `overview()` | where to start: engine version, renderer, audio backend (`"webaudio"`, `"html5"` or `"none"`), `"2d"` or `"3d"`, screen size, paused or not, `loading` (wait while it is true: the scene is the loading screen's, or the game has not drawn a frame yet), the level and its format, the cameras, the selection, and `performance()` |
 | `tree({ depth, from, limit })` | the scene from the world down, `depth` levels of children (3); `from` an id starts lower |
 | `find({ name, class, text, limit })` | the nodes that match, anywhere in the scene: parts of a name or a class, in any case |
 | `inspect(id)` | everything about one node: every section of the Inspector dock with its rows, a sprite's `animations`, its `effects` with uniforms and GLSL/WGSL source. Without an id, the selection |
@@ -149,9 +149,11 @@ Each row names where a person looks, and what to ask for the same.
 | it is in the wrong place, turned or stretched | **Transform**: `Position` is relative to its parent (named in **Node**), `World position` is where it ends up once its containers moved it; then `Anchor`, `Rotation`, `Scale` (negative for a mirror), `Skew`, `Flipped`, `Moved by transform` (a `translate()` on the transform, which `Position` does not show), the `Matrix` itself and `Bounds`. `F` brings it to the middle of the view | `inspect(id)`, section `Transform` |
 | which object is this on screen | click it; click again for the one under it | `at(x, y)` |
 | it does not collide | the Shapes overlay (`C`): no outline means no body. Then **Physics body**: `Type`, `Sensor`, `Collision type`, `Collision mask` | `collides(a, b)`: `why` names the mask bit that keeps them apart; `collisions(id)` for what overlaps it now; `null` means no body |
+| a car does not drive, slides, or takes off | **Vehicle** (Rapier 3D adapter): `Wheels on the ground`, `Engine force` and `Brake`, `Steering`, `Side friction` and `Friction slip`; the Shapes overlay for a body that touches the ground | `inspect(id)`, section `Vehicle`; `trace` for the frames around a jump |
 | something hits through a wall, or a shot or a sight line is blocked | the Shapes overlay along the way | `ray(from, to)`: `hit` and `reaches` |
 | a Tiled or LDtk property is not read | **Tiled object** or **LDtk entity** on the object: what the level says it has, also for an object a game's own class built. A missing row means the level does not have it; a row there and not on the object means the class did not read it | `inspect(id)`, those sections |
 | the wrong tile, or a tile's property | click the tile layer: **Tile under the click** gives its cell, ids, class and properties | `at(x, y)` then `inspect` |
+| a sprite that should stand up looks flat, or is too tall | **Extrusion** (melonJS 20.24): no such section means it has none; `Height`, `Elevation`, `Taper`, and the camera's `Pitch`, 0 on a view that does not lean | `set(id, "extrusion.height", 40)` to try another, live |
 | an animation does not play | the **Animation** preview: the one marked is the one playing; **Sprite** has `Animation paused` | `inspect(id).animations` |
 | a shader effect does nothing | **Effects**: `off: this renderer runs no shader (Canvas)`, `off: it has no WGSL source`, or just `off`; then its uniforms | `inspect(id).effects[n].status` |
 | a sound does not play | the Assets tab, Sounds: a clip not listed never loaded, and the console says why (`failed loading <name>: <reason>`). A listed clip silent until the first click or key press is waiting for it, by the autoplay policy, and starts on it (`melonjs-audio`) | `assets()`; through the MCP server, `console_messages` for `failed loading` or `could not play` |
@@ -243,10 +245,29 @@ from a click, as a browser opens a window for nothing less),
 with the inspector and come back with it, where they were, a reload
 included.
 
-**Reload.** While registered it reloads the page when a file the page loaded
-changes on the server, and comes back as it was: open, with its selection,
-overlays and panels. Under Vite, which reloads by itself, only the coming
-back applies. `watch: false` and `restore: false` turn each off.
+**Reload on change.** While registered, open or closed, it loads the page again
+when a file the page loaded changes on the server (a script, a map, an image),
+and comes back as it was: open, with its selection, overlays and panels
+(`restore: false` for a fresh start). Under Vite, which reloads by itself, only
+the coming back applies. The `watch` option says when:
+
+| `watch` | the page is watched |
+|---|---|
+| left out | at a local address only: `localhost`, or a computer on the same network, so a phone that opens the game from it follows too |
+| `true` | anywhere |
+| `false` | never |
+| `{ interval, reload }` | anywhere: `interval` between two rounds of checks in ms (1000); `reload(url)` called once, in place of the reload |
+
+```js
+plugin.register(InspectorPlugin, "inspector", { watch: { interval: 2000 } });
+```
+
+**Never pass `watch: true` to a game that is online**: each new version put
+there reloads the page under whoever is playing, which looks like a crash. Up
+to inspector-plugin 0.2 that was the default: upgrade, or pass `watch: false`.
+The server must send an `ETag` or a `Last-Modified`; the status bar says how
+many files are watched, and nothing where none are. The option is not
+`inspector.watch(node, path)`, which keeps a value in the Watch panel.
 
 On a narrow screen the docks share a sheet under the game, behind tabs, and
 a pinch zooms. The Pick button stays in the top bar: off, a phone's game is
@@ -322,6 +343,9 @@ inspector.registerClassNames({ PlayerEntity, Enemy, Coin });
 It reads, and gives the game back as it was on closing: the camera where it
 was, the game resumed unless it was already paused. What to know:
 
+- **The sounds stop with the game** (melonJS 20.24), whatever paused it here:
+  opening, Pause, a step, a trace. They go on from where they were when it
+  runs again. Paused by its own menu, the game keeps the sounds it plays.
 - **Hiding a node** sets its `visibilityLayer` to 0 until it is shown again
   or the inspector closes. It is the one thing it changes in the scene.
 - **The pointer on the canvas is the inspector's** while it is open and Pick
@@ -343,6 +367,7 @@ glTF.
 | symptom | cause |
 |---|---|
 | `$inspector` is not defined | the plugin is not registered on this page, `consoleHandle: false` was passed, or the page already had a global of that name: use `plugin.cache.inspector.query` |
+| in a built game the classes are `x` or `t`, and `find({ class: "Player" })` finds nothing | the bundler shortened their names: with Vite 8, `build: { rolldownOptions: { output: { keepNames: true } } }` |
 | `inspect(id)` returns `null` for an id that worked a moment ago | the node left the scene (removed, or its level unloaded): `find` it again |
 | `performance().drawCalls` is `null` | they are counted on WebGL and WebGPU while the inspector is open: not on Canvas, and not while it is closed (`monitor()` counts them either way) |
 | `performance().costs` is empty | costs are recorded on demand: `inspector.recordCosts(true)`, let some frames run, read, then turn it off |
@@ -350,7 +375,9 @@ glTF.
 | `performance().heapBytes` is `null` | only Chromium browsers tell the heap; `assetBytes` is an estimate that works everywhere |
 | the tree shows classes as `e`, `IF`, `pz` | a minified build: `inspector.registerClassNames({ PlayerEntity, … })` |
 | the Assets tab shows no source for an asset | it loaded before the plugin was registered: register it before `loader.preload` |
-| the page reloads by itself during development | a loaded file changed on the server: that is `watch`, on by default; `watch: false` turns it off |
+| the page reloads by itself during development | a loaded file changed on the server: that is `watch`, on by default at a local address; `watch: false` turns it off |
+| a game that is online reloads by itself while it is played, as if it had crashed | before inspector-plugin 0.3 `watch` was on there too, and a new version put online reloaded the page: upgrade, or `watch: false` |
+| an `extrusion` or a scene of many sprites adds no draw calls | what shares a texture is sent to the graphics card in one call; `triangles`, in the Profiler and `monitor()`, counts every layer |
 | the inspector opens by itself on page load | it was open when this page was last loaded in this tab: `restore`, on by default |
 | the game stopped and the toolbar shows Play, though nobody paused it | the window, or the frame the game is in, lost focus: the engine pauses on blur. Click back in the game |
 | with the inspector open, dragging and the arrow keys do not move the view | the game is running: the camera is the game's until it is paused |

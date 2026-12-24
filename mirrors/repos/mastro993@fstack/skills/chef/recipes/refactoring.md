@@ -18,6 +18,4 @@
 
 6. **Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the pin and the build's checks still pass. Done when the tree is clean and those checks match the build's last run.
 
-7. **Pull request.** When the task asks for one, open it with [**pr-open**](../../pr-open/SKILL.md); otherwise the work ends at the branch. Done when the PR link is in hand, or the branch is the hand-off.
-
 **Reply:** the structure that changed, the pin it held against, the proof of equivalence, the reader-load gain, what was reverted, and the follow-ups. When the run ended at filed issues: the pin, the target, and each issue's link and title in create-issues' order.

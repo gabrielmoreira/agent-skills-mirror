@@ -57,7 +57,10 @@ Use `--eval-model` for the task and `--optimizer-model` for reflection. Use prov
    adding words like “decimal sum” can raise overlap while breaking a numeric-only
    contract. A judge score is also not ground truth.
 5. Writes `baseline_skill.md`, `evolved_skill.md`, `skill.diff`, `metrics.json`
-   and the optimizer logs to `output/<skill>/<timestamp>/`. `--apply`
+   and the optimizer logs to `output/<skill>/<timestamp>/`. With
+   `--record-holdout` the run also writes `holdout_evidence.jsonl` there
+   (see [Holdout evidence and offline replay](#holdout-evidence-and-offline-replay)).
+   `--apply`
    can overwrite the source `SKILL.md`, and only for an improved run.
    If evaluation fails or runs out of budget after a proposal exists,
    `evolved_skill.md` contains the baseline and `skill.diff` is empty.
@@ -76,6 +79,39 @@ An empty entry means the stage used no calls; skipped stages are absent.
 These are shared budget charges (including cache hits), not HTTP attempts,
 tokens or dollars. Refused calls are counted separately in `refused_calls`.
 Use a dedicated factory per concurrent run to keep the breakdown attributable.
+
+### What `--iterations` limits
+
+For GEPA, `--iterations N` allows at most `N × (train + val)` logical GEPA slots. With no
+validation rows it is `N × train`. GEPA stops early unless one whole iteration still
+fits: two minibatches of 3 plus a full validation. Merges fit in the same reserve. Up to
+one iteration may go unused; the limit is never raised for you.
+
+The smallest useful limit is `2 × val + 6` (`2 × train + 6` without validation rows):
+validate the baseline, then test one edit. Below that the CLI exits 1 before
+optimization and names the `--iterations` value to use. A synthetic or mined dataset has
+already been built and saved by then, so reuse it with `--eval-source golden`.
+
+`gepa_budget` in `metrics.json` keeps these counts apart:
+
+- `evaluations_charged`: logical cases GEPA charged, including tasks that failed before
+  scoring. This is what the limit covers. It is `null` if the search stopped before the
+  baseline finished. After an error it leaves out the unfinished batch.
+- `metric_calls.scoring` and `metric_calls.feedback`: metric calls actually started.
+  GEPA scores each reflected case again for feedback, outside the limit.
+- `metric_calls.raised`: how many of those calls raised an error.
+
+The cap is not on physical attempts. DSPy can resubmit slow examples, so a single
+logical slot can start multiple tasks. Metric counts are snapshots at reporting time;
+late completions can add calls. None of these counters measures provider spending. Reflection, lesson probes and the holdout are also outside
+this limit; use `--max-lm-calls` to cap model calls. MIPROv2 ignores `--iterations`.
+
+By default DSPy may start a case a second time when it runs past 120 seconds, and both copies
+spend model calls. `--cap-task-starts` starts each search case once, waits for it, and adds
+`task_starts` to `gepa_budget`. LM retries, adapter fallbacks, reflection and the holdout are
+not task starts. A stuck case then waits for its request timeout instead of a second copy.
+Run concurrent searches in separate processes: DSPy clears a shared progress-bar registry,
+which can interrupt another evaluator in the same process even with progress display disabled.
 
 | Exit code | Meaning |
 |-----------|---------|
@@ -206,9 +242,67 @@ label. This is not a secrecy boundary: use only shareable training examples.
 `--apply` remains disabled for this mode. Check labels independently; passing
 one fixed dataset does not establish generalization.
 
+## Holdout evidence and offline replay
+
+`metrics.json` records per-example scores, unit ratios and p-values, but not
+the responses or judge feedback behind them. `--record-holdout` (default off)
+additionally writes `holdout_evidence.jsonl` next to `metrics.json` (owner-only
+on POSIX). Python callers must opt in by keyword with `record_holdout=True`.
+Replay reconstructs independent votes from conversation groups and rejects
+inconsistent vote assignments. The evidence contains one row
+per holdout example and arm with the task reference and text, the rubric, the
+full example fields (category, difficulty, source and any case ID), the
+full agent response, the judge dimensions and feedback (or the heuristic/exact
+score detail), the task/judge model IDs, the inference-unit ID and which arm
+ran first. A header row pins the schema version, fitness, seed, significance
+alpha, trial ID, skill hashes and the full model description, including any
+`--served-*-model` pins. When `--protect-category` is used, the header also
+pins the protected rule and the dataset digest the audit reports.
+
+**Data boundary:** responses and judge feedback can contain sensitive text,
+especially for session-derived tasks. The file is local-only; the pipeline
+never uploads it. Review it before sharing a run directory, and treat it like
+the session data it may quote. Recording is capped at 8 MiB per run; when the
+cap is hit, recording stops, the live verdict still stands, and
+`metrics.json` → `holdout_evidence.complete` is `false`.
+
+Replay a recorded run offline (no model calls, no API keys):
+
+```sh
+python -m evolution.skills.holdout_replay output/<skill>/<timestamp>/
+python -m evolution.skills.holdout_replay output/<skill>/<timestamp>/ --json
+```
+
+Replay recomputes every score through the same fitness code path as the live
+run (`make_skill_metric` and the shared holdout aggregation): judge dimensions
+are replayed from the record instead of re-asking a judge, while heuristic and
+exact scores are recomputed from the recorded responses. It then reproduces
+the per-example scores, unit means, averages, improvement, p-value, arm order
+and status, and compares them with `metrics.json`. For a run with protected
+categories, replay also re-derives the protected audit from the recorded rows
+and the recomputed exact scores — row references, pass flags, per-category
+counts and the verdict — and reproduces a `protected_veto` status; an audit
+that no longer matches the evidence is refused.
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | The recorded verdict reproduces exactly from the evidence |
+| 1 | Refused: missing, incomplete, tampered or inconsistent evidence |
+| 3 | Intact evidence recomputes to a different verdict than `metrics.json` |
+
+Tamper checks: `metrics.json` stores the evidence file's SHA-256, byte count
+and row count; each row stores its response's SHA-256; replay re-draws the arm
+order from the recorded seed and re-scores every response. An altered score,
+a deleted row or a truncated response is refused even if the file digest is
+rewritten, because the recomputed score, row coverage or response hash no
+longer matches. Replay is an integrity check on the recorded verdict, not
+independent evidence that the judge was right: a fabricated but internally
+consistent record (responses, scores and digests rewritten together) cannot be
+detected without the original run.
+
 ## Before applying an edit
 
-The default skill limits are 15,000 characters and 20% growth. The checks protect at least 80% of tracked commands, flags, paths and code spans, at least half the body, and marked warning lines. The candidate must have valid frontmatter, a nonempty body and no nested header. These checks cannot establish that the remaining prose still means the same thing.
+The default skill limits are 15,000 characters and 20% growth. The checks protect at least 80% of tracked commands, flags, paths and code spans, at least half the body, and marked warning lines. For `Warning`, `Important`, `Caution`, `Incident` and `Never`, the guard follows wrapped text through the end of the warning sentence, including numbered list items. It tolerates rewrapping and equivalent bullet changes, but rejects deleting a warning or extending an unfinished rule with an exception. This literal check does not detect contradictions in a separate sentence. The candidate must have valid frontmatter, a nonempty body and no nested header. These checks cannot establish that the remaining prose still means the same thing.
 
 `--run-tests` runs the target repository tests with the evolved skill in a disposable clone of HEAD. The skill must match a tracked file. Only use trusted repositories: this is not a sandbox. Tests may never exercise the skill's meaning. See [lesson probes](probes.md) for behavioral checks.
 

@@ -109,7 +109,8 @@ The Bananza steps are:
    missing applied patches stop the build, or the deliberately empty `recomp/patches-dkb458752.txt`. `subsdk0` is not
    generated.
 5. Build the target (`dkb100` or `dkb458752`) from the current runtime sources with `tools/build_game.py`, without `--runtime-lib`, then copy the
-   executable, runtime libraries and RomFS index into place. The default worker limit is six; `--jobs` changes it.
+   executable, runtime libraries and RomFS index into place. The default worker limit is three quarters of the
+   logical processors, as far as the memory allows (`installer/layout.py` `default_jobs`); `--jobs` changes it.
 6. Translate the game's shaders: `tools/dkb_shader_census.py` writes the list of shader stages in the packed RomFS into
    `seed-nvn2.bin`, `dkb.exe --translate-shaders` lowers and translates them into the shader cache beside the executable
    (a few minutes, about 3 GB), and the pack is deleted. Last, `tools/pack_shader_cache.py` folds the cache's loose files (four per shader, about 118,000 on 3.2.0) into `shader-cache/shader-cache.pack`, so the folder copies and deletes in seconds instead of half an hour on Windows; a failure there is a warning. Without this step the first visit to each area waits for its

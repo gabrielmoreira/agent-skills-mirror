@@ -28,7 +28,9 @@ Choose the executable once and keep using it:
 - Otherwise run `type -a sno` (works in bash and zsh). If two `sno` files are listed, or the version is older
   than the installer said, tell the owner, use the newer absolute path, and note that a
   running shell may need `hash -r` or a new terminal.
-- If `sno` is not installed, say so. Do not look for its source.
+- If `sno` is not installed, say so and tell the person to install it:
+  https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+  Do not look for its source.
 
 In every command block, `sno` stands for that absolute executable. Then read the reference
 for this exact version, once:

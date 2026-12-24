@@ -15,7 +15,7 @@
 - **Live progressive drafting (`pending` blocks)**: Agents lay out a document skeleton with `pending` section placeholders, open the page immediately, and fill sections one by one while you watch.
 - **Comments, reactions, find & replace, per-tab history**: Anchor comments to specific words or suggestions, react inline, search/replace across the tab, and inspect or restore per-tab version history.
 - **Imports & exports**:
-  - **Import**: Markdown (`.md`), plain text, **Word (`.docx`)**, and **PDF** (as a new doc or a new tab in an existing doc).
+  - **Import**: Markdown (`.md`), plain text, **Word (`.docx`)**, and **PDF** (as a new doc or a new tab in an existing doc). From Word, a one-cell table ruled only down its left side comes in as a quote, and a large first line, bold or centred, as the title, so files from editors that style these by hand keep them.
   - **Export**: **Markdown**, **plain text**, **Word (`.docx`)**, **PDF** (Letter or A4), and **HTML** from **Share → Export** or CLI, plus portable `.zip` archives. On a site or a shared copy, **Copy HTML** puts the open tab on the clipboard for another editor.
   - **Send to**: the drafts of a **WeChat Official Account**, **Feishu / Lark**, **Google Docs**, or a program of your own ([Sending a doc](../send.md)).
 - **Pictures and recordings from your own sources**: a photo or an illustration the text truly needs and nobody gave is made with the image source you set up in **Settings → Models** ([Media](../settings.md#media-sound-pictures-and-video)). A recording or a video you give the agent (a meeting, an interview) can be transcribed and written up as a doc.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: distills-session-into-skill
+expected_outcome: |
+  The run writes .agents/skills/add-tenant/SKILL.md from session.md. It keeps what the next agent
+  can't guess: the harbour's time zone rather than the company's, the logo from the brand team,
+  the user's go-ahead before every production push, and `pnpm tenant:status <slug>` printing
+  `live` as the proof, because `tenant:push` reports success even when the upload failed. It
+  leaves out this tenant's details, the ticket, the VPN trouble, and the changelog the user
+  skipped once. It adds no rule the log doesn't support, and it is short.
+context:
+  scaffold_script: place-files.sh

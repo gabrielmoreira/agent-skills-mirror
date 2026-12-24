@@ -219,7 +219,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 | 名字 | 使用者 |
 | --- | --- |
-| `claude-code` | Claude Code、Codex、ZCode、Devin、WorkBuddy、MiniMax Code |
+| `claude-code` | Claude Code、Codex、ZCode、Devin、WorkBuddy、MiniMax Code、Trae |
 | `cursor` | Cursor |
 | `copilot` | GitHub Copilot |
 | `antigravity` | Antigravity |
@@ -271,6 +271,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `opencode` | L3 | harness-api | live、inbox | — | — | `OPENCODE_SESSION_ID` |
 | `orca` | L1 | mcp | live、inbox | — | — | —（`--session-env ORCA_PANE_KEY`） |
 | `pi` | L3 | harness-api | live、inbox | — | — | `PI_SESSION_ID` |
+| `trae` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `TRAE_CHAT_SESSION_ID`（`--no-workspace`） |
 | `workbuddy` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox（`wakesIdle: false`） | `claude-code` | — | — |
 
@@ -300,6 +301,8 @@ profile 不设 `policy.artifacts`（见 [Grok Bot 插件](../../plugins/grok-bot
 写文件，每次给出 `view_url` 的回复末尾都请用户回来说「看评论」，也不跑 `ArtifactComments wait`。
 
 `minimax`（MiniMax Code）没有 `sessionEnv` 和 `markers`：MiniMax Code 既不给 MCP 服务器、也不给 agent 运行的 shell 命令任何会话变量。它给所有会话只启动一次插件的 MCP 服务器，在主目录里启动，所以服务器的命令运行的是 `open-artifacts mcp --harness minimax --no-workspace`：桥不报工作区，hook 登记每个会话（`session_id`，会话的文件夹在 `cwd` 里），能确定会话就用它的文件夹，否则新作品暂时没有归属，默认放进用户的 Open Artifacts 文件夹（见 [MiniMax Code 插件](../../plugins/minimax/README.zh-CN.md#发送给-agent)）。
+
+`trae`（Trae）给每个窗口启动一次插件的 MCP 服务器，在插件的文件夹里启动，所以它的命令也带 `--no-workspace`。Trae 每次调用都会报是哪个对话（`_meta.chatSessionId`），hook 又登记了每个对话和它的文件夹，所以同一个窗口里的几个对话不会混在一起。它的 `sessionEnv` 是 `TRAE_CHAT_SESSION_ID`，Trae 的 agent 运行的命令里都有。Trae 不接受插件自带的 hook：`agents install trae` 把它们写进 `~/.trae/hooks.json`（见 [Trae 插件](../../plugins/trae/README.zh-CN.md#hook)）。
 
 `orca`（在 Orca 设置里添加的 MCP server，供没有自己 Open Artifacts 插件的 agent 使用；见 [Orca 插件](../../plugins/orca/README.zh-CN.md)）没有 `sessionEnv`：
 Orca 在每个终端里都设置 `ORCA_PANE_KEY`，包括人自己运行的命令，作为 `sessionEnv` 会把这些命令当成 agent 的。它改由 MCP 命令指明：

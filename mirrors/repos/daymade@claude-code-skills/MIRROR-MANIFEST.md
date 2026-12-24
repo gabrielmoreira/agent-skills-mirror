@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `daymade/claude-code-skills` — 26 default patterns, 156 followed patterns, 330 file(s) materialized.
+Mirror of `daymade/claude-code-skills` — 26 default patterns, 155 followed patterns, 329 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 156 followed pat
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 156 |
-| Files         | 330 |
+| Followed pats | 155 |
+| Files         | 329 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -133,7 +133,6 @@ Mirror of `daymade/claude-code-skills` — 26 default patterns, 156 followed pat
 - `ghostty-use/references/session_liveness.md`
 - `daymade-codex/local-codex/references/entry-identity.md`
 - `daymade-codex/local-codex/references/model-request-diagnostics.md`
-- `daymade-codex/local-codex/references/shared-daemon-maintenance.md`
 - `tibo-reset-codex/references/browser-session-migration.md`
 - `tibo-reset-codex/references/account-usage.md`
 - `tibo-reset-codex/references/signal-readings.md`
@@ -435,115 +434,114 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 219 | → | [`daymade-codex/interaction-design-board/references/interaction-design-method.md`](daymade-codex/interaction-design-board/references/interaction-design-method.md) |
 | 220 | → | [`daymade-codex/local-codex/references/entry-identity.md`](daymade-codex/local-codex/references/entry-identity.md) |
 | 221 | → | [`daymade-codex/local-codex/references/model-request-diagnostics.md`](daymade-codex/local-codex/references/model-request-diagnostics.md) |
-| 222 | → | [`daymade-codex/local-codex/references/shared-daemon-maintenance.md`](daymade-codex/local-codex/references/shared-daemon-maintenance.md) |
-| 223 | → | [`daymade-docs/doc-to-markdown/references/docx-numbering.md`](daymade-docs/doc-to-markdown/references/docx-numbering.md) |
-| 224 | → | [`daymade-docs/doc-to-markdown/references/pdf-acceptance.md`](daymade-docs/doc-to-markdown/references/pdf-acceptance.md) |
-| 225 | → | [`daymade-docs/docs-cleaner/references/delivery-entry-replay.md`](daymade-docs/docs-cleaner/references/delivery-entry-replay.md) |
-| 226 | → | [`daymade-docs/docx-creator/references/verification_protocol.md`](daymade-docs/docx-creator/references/verification_protocol.md) |
-| 227 | → | [`daymade-docs/excel-automation/references/formatting-reference.md`](daymade-docs/excel-automation/references/formatting-reference.md) |
-| 228 | → | [`daymade-docs/pdf-creator/references/illustrated-manual.md`](daymade-docs/pdf-creator/references/illustrated-manual.md) |
-| 229 | → | [`daymade-docs/photo-to-scanned-pdf/references/identity-document-copies.md`](daymade-docs/photo-to-scanned-pdf/references/identity-document-copies.md) |
-| 230 | → | [`daymade-docs/read-docx-review/references/full-comparison.md`](daymade-docs/read-docx-review/references/full-comparison.md) |
-| 231 | → | [`daymade-financial/financial-data-collector/references/output-schema.md`](daymade-financial/financial-data-collector/references/output-schema.md) |
-| 232 | → | [`daymade-financial/financial-data-collector/references/yfinance-pitfalls.md`](daymade-financial/financial-data-collector/references/yfinance-pitfalls.md) |
-| 233 | → | [`daymade-macos/developing-ios-apps/references/xcodegen-full.md`](daymade-macos/developing-ios-apps/references/xcodegen-full.md) |
-| 234 | → | [`daymade-macos/macos-cleaner/references/generated-payload-plans.md`](daymade-macos/macos-cleaner/references/generated-payload-plans.md) |
-| 235 | → | [`daymade-macos/macos-cleaner/references/storage-diagnosis.md`](daymade-macos/macos-cleaner/references/storage-diagnosis.md) |
-| 236 | → | [`daymade-macos/macos-cleaner/references/task-evidence-closeout.md`](daymade-macos/macos-cleaner/references/task-evidence-closeout.md) |
-| 237 | → | [`daymade-macos/macos-load-doctor/references/dev-server-watchers.md`](daymade-macos/macos-load-doctor/references/dev-server-watchers.md) |
-| 238 | → | [`daymade-macos/macos-permissions/references/automated-full-disk-access.md`](daymade-macos/macos-permissions/references/automated-full-disk-access.md) |
-| 239 | → | [`daymade-macos/macos-remote-ime-guard/references/mechanism-and-diagnostics.md`](daymade-macos/macos-remote-ime-guard/references/mechanism-and-diagnostics.md) |
-| 240 | → | [`daymade-macos/macos-troubleshooting/references/display-recovery.md`](daymade-macos/macos-troubleshooting/references/display-recovery.md) |
-| 241 | → | [`daymade-macos/macos-watchdog/references/event-driven-observers.md`](daymade-macos/macos-watchdog/references/event-driven-observers.md) |
-| 242 | → | [`daymade-macos/macos-watchdog/references/interrupted-batches.md`](daymade-macos/macos-watchdog/references/interrupted-batches.md) |
-| 243 | → | [`daymade-macos/macos-watchdog/references/native-job-readback.md`](daymade-macos/macos-watchdog/references/native-job-readback.md) |
-| 244 | → | [`daymade-macos/macos-watchdog/references/probe-cost.md`](daymade-macos/macos-watchdog/references/probe-cost.md) |
-| 245 | → | [`daymade-skill/skill-creator/references/context-inversion-and-state.md`](daymade-skill/skill-creator/references/context-inversion-and-state.md) |
-| 246 | → | [`daymade-skill/skill-creator/references/delivery-identity.md`](daymade-skill/skill-creator/references/delivery-identity.md) |
-| 247 | → | [`daymade-skill/skill-creator/references/eval_pipeline_schemas.md`](daymade-skill/skill-creator/references/eval_pipeline_schemas.md) |
-| 248 | → | [`daymade-skill/skill-creator/references/first-use-and-resume.md`](daymade-skill/skill-creator/references/first-use-and-resume.md) |
-| 249 | → | [`daymade-skill/skill-creator/references/fixed-command-entry.md`](daymade-skill/skill-creator/references/fixed-command-entry.md) |
-| 250 | → | [`daymade-skill/skill-creator/references/independent-review-protocol.md`](daymade-skill/skill-creator/references/independent-review-protocol.md) |
-| 251 | → | [`daymade-skill/skill-creator/references/materialization-budget.md`](daymade-skill/skill-creator/references/materialization-budget.md) |
-| 252 | → | [`daymade-skill/skill-creator/references/prerequisites.md`](daymade-skill/skill-creator/references/prerequisites.md) |
-| 253 | → | [`daymade-skill/skill-creator/references/release-readiness.md`](daymade-skill/skill-creator/references/release-readiness.md) |
-| 254 | → | [`daymade-skill/skill-creator/references/sanitization_checklist.md`](daymade-skill/skill-creator/references/sanitization_checklist.md) |
-| 255 | → | [`daymade-skill/skill-creator/references/skill-development-methodology.md`](daymade-skill/skill-creator/references/skill-development-methodology.md) |
-| 256 | → | [`daymade-skill/skill-creator/references/source-location-and-activation.md`](daymade-skill/skill-creator/references/source-location-and-activation.md) |
-| 257 | → | [`daymade-skill/skill-creator/references/source-snapshot-archives.md`](daymade-skill/skill-creator/references/source-snapshot-archives.md) |
-| 258 | → | [`daymade-skill/skill-governance/references/skill-surface-governance.md`](daymade-skill/skill-governance/references/skill-surface-governance.md) |
-| 259 | → | [`daymade-skill/skills-search/references/local-repository-search.md`](daymade-skill/skills-search/references/local-repository-search.md) |
-| 260 | → | [`debugging-network-issues/references/compressed-request-comparison.md`](debugging-network-issues/references/compressed-request-comparison.md) |
-| 261 | → | [`debugging-network-issues/references/intermittent-evidence-collection.md`](debugging-network-issues/references/intermittent-evidence-collection.md) |
-| 262 | → | [`deep-research/references/research_report_template.md`](deep-research/references/research_report_template.md) |
-| 263 | → | [`deep-research/references/research-asset-contract.md`](deep-research/references/research-asset-contract.md) |
-| 264 | → | [`douban-skill/references/troubleshooting.md`](douban-skill/references/troubleshooting.md) |
-| 265 | → | [`feishu-doc-scraper/references/archive-destination-handoff.md`](feishu-doc-scraper/references/archive-destination-handoff.md) |
-| 266 | → | [`feishu-doc-scraper/references/archive-storage-contract.md`](feishu-doc-scraper/references/archive-storage-contract.md) |
-| 267 | → | [`feishu-doc-scraper/references/table-capture.md`](feishu-doc-scraper/references/table-capture.md) |
-| 268 | → | [`frontend-visual-qa/references/browser-driving-and-observation-traps.md`](frontend-visual-qa/references/browser-driving-and-observation-traps.md) |
-| 269 | → | [`frontend-visual-qa/references/course-video-reading.md`](frontend-visual-qa/references/course-video-reading.md) |
-| 270 | → | [`frontend-visual-qa/references/delivery-verification.md`](frontend-visual-qa/references/delivery-verification.md) |
-| 271 | → | [`frontend-visual-qa/references/interaction-complexity-and-motion.md`](frontend-visual-qa/references/interaction-complexity-and-motion.md) |
-| 272 | → | [`frontend-visual-qa/references/markdown-reader-handoff.md`](frontend-visual-qa/references/markdown-reader-handoff.md) |
-| 273 | → | [`frontend-visual-qa/references/publication-journey-cases.md`](frontend-visual-qa/references/publication-journey-cases.md) |
-| 274 | → | [`ghostty-use/references/automatic-snapshots.md`](ghostty-use/references/automatic-snapshots.md) |
-| 275 | → | [`ghostty-use/references/session_liveness.md`](ghostty-use/references/session_liveness.md) |
-| 276 | → | [`git-safety-net/references/merge_verification.md`](git-safety-net/references/merge_verification.md) |
-| 277 | → | [`git-safety-net/references/prevention_practices.md`](git-safety-net/references/prevention_practices.md) |
-| 278 | → | [`git-safety-net/references/recovery_playbook.md`](git-safety-net/references/recovery_playbook.md) |
-| 279 | → | [`github-ops/references/ci-demand-and-notifications.md`](github-ops/references/ci-demand-and-notifications.md) |
-| 280 | → | [`github-ops/references/multi_account_repository_sync.md`](github-ops/references/multi_account_repository_sync.md) |
-| 281 | → | [`github-review-pr/references/behavioral-impact-review.md`](github-review-pr/references/behavioral-impact-review.md) |
-| 282 | → | [`ima-copilot/references/known_issues.md`](ima-copilot/references/known_issues.md) |
-| 283 | → | [`kimi-use/references/driving-kimi-app.md`](kimi-use/references/driving-kimi-app.md) |
-| 284 | → | [`kimi-use/references/kimi-cu-desktop-automation.md`](kimi-use/references/kimi-cu-desktop-automation.md) |
-| 285 | → | [`lark-cli-router/references/auth-recovery.md`](lark-cli-router/references/auth-recovery.md) |
-| 286 | → | [`lark-cli-router/references/permission-batch-recovery.md`](lark-cli-router/references/permission-batch-recovery.md) |
-| 287 | → | [`lark-cli-router/references/private-file-delivery.md`](lark-cli-router/references/private-file-delivery.md) |
-| 288 | → | [`llm-eval-harness/references/evaluation_disciplines.md`](llm-eval-harness/references/evaluation_disciplines.md) |
-| 289 | → | [`llm-eval-harness/references/machine-results.md`](llm-eval-harness/references/machine-results.md) |
-| 290 | → | [`llm-eval-harness/references/quality_blind_judge.md`](llm-eval-harness/references/quality_blind_judge.md) |
-| 291 | → | [`product-analysis/references/analysis_dimensions.md`](product-analysis/references/analysis_dimensions.md) |
-| 292 | → | [`product-analysis/references/synthesis_methodology.md`](product-analysis/references/synthesis_methodology.md) |
-| 293 | → | [`product-growth/references/customer-conversations.md`](product-growth/references/customer-conversations.md) |
-| 294 | → | [`promptfoo-evaluation/references/promptfoo_api.md`](promptfoo-evaluation/references/promptfoo_api.md) |
-| 295 | → | [`qa-expert/references/master_qa_prompt.md`](qa-expert/references/master_qa_prompt.md) |
-| 296 | → | [`QUICKSTART.md`](QUICKSTART.md) |
-| 297 | → | [`QUICKSTART.zh-CN.md`](QUICKSTART.zh-CN.md) |
-| 298 | → | [`README.md`](README.md) |
-| 299 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 300 | → | [`references/bounded-io.md`](references/bounded-io.md) |
-| 301 | → | [`references/ci-operations.md`](references/ci-operations.md) |
-| 302 | → | [`references/git-publication-transport.md`](references/git-publication-transport.md) |
-| 303 | → | [`references/new-skill-guide.md`](references/new-skill-guide.md) |
-| 304 | → | [`references/plugin-architecture.md`](references/plugin-architecture.md) |
-| 305 | → | [`references/plugin-troubleshooting.md`](references/plugin-troubleshooting.md) |
-| 306 | → | [`references/promotion-policy.md`](references/promotion-policy.md) |
-| 307 | → | [`repomix-safe-mixer/references/common_secrets.md`](repomix-safe-mixer/references/common_secrets.md) |
-| 308 | → | [`report-with-html/references/archive-reader.md`](report-with-html/references/archive-reader.md) |
-| 309 | → | [`report-with-html/references/interaction-components.md`](report-with-html/references/interaction-components.md) |
-| 310 | → | [`report-with-html/references/interactive-analysis.md`](report-with-html/references/interactive-analysis.md) |
-| 311 | → | [`report-with-html/references/long-lived-report-maintenance.md`](report-with-html/references/long-lived-report-maintenance.md) |
-| 312 | → | [`report-with-html/references/reading-surface-disclosure.md`](report-with-html/references/reading-surface-disclosure.md) |
-| 313 | → | [`report-with-html/references/visual-evidence.md`](report-with-html/references/visual-evidence.md) |
-| 314 | → | [`report-with-html/references/visualization-patterns.md`](report-with-html/references/visualization-patterns.md) |
-| 315 | → | [`scrapling-skill/references/troubleshooting.md`](scrapling-skill/references/troubleshooting.md) |
-| 316 | → | [`setup-notifications-via-wecom/references/historical-unknown-reconciliation.md`](setup-notifications-via-wecom/references/historical-unknown-reconciliation.md) |
-| 317 | → | [`tibo-reset-codex/references/account-usage.md`](tibo-reset-codex/references/account-usage.md) |
-| 318 | → | [`tibo-reset-codex/references/browser-session-migration.md`](tibo-reset-codex/references/browser-session-migration.md) |
-| 319 | → | [`tibo-reset-codex/references/forecast-feedback.md`](tibo-reset-codex/references/forecast-feedback.md) |
-| 320 | → | [`tibo-reset-codex/references/next-reset-forecast.md`](tibo-reset-codex/references/next-reset-forecast.md) |
-| 321 | → | [`tibo-reset-codex/references/signal-readings.md`](tibo-reset-codex/references/signal-readings.md) |
-| 322 | → | [`tunnel-doctor/references/controlmaster_path_flap_freeze.md`](tunnel-doctor/references/controlmaster_path_flap_freeze.md) |
-| 323 | → | [`tunnel-doctor/references/network_change_recovery.md`](tunnel-doctor/references/network_change_recovery.md) |
-| 324 | → | [`tunnel-doctor/references/provider_account_suspension.md`](tunnel-doctor/references/provider_account_suspension.md) |
-| 325 | → | [`tunnel-doctor/references/proxy_conflict_reference.md`](tunnel-doctor/references/proxy_conflict_reference.md) |
-| 326 | → | [`tunnel-doctor/references/tailscale_peer_relay_acceptance.md`](tunnel-doctor/references/tailscale_peer_relay_acceptance.md) |
-| 327 | → | [`tunnel-doctor/references/transfer-path-preflight.md`](tunnel-doctor/references/transfer-path-preflight.md) |
-| 328 | → | [`varun-reset-antigravity/references/forecast-feedback.md`](varun-reset-antigravity/references/forecast-feedback.md) |
-| 329 | → | [`varun-reset-antigravity/references/quota-mechanics-and-attribution.md`](varun-reset-antigravity/references/quota-mechanics-and-attribution.md) |
-| 330 | → | [`youtube-downloader/references/internal-sop.md`](youtube-downloader/references/internal-sop.md) |
+| 222 | → | [`daymade-docs/doc-to-markdown/references/docx-numbering.md`](daymade-docs/doc-to-markdown/references/docx-numbering.md) |
+| 223 | → | [`daymade-docs/doc-to-markdown/references/pdf-acceptance.md`](daymade-docs/doc-to-markdown/references/pdf-acceptance.md) |
+| 224 | → | [`daymade-docs/docs-cleaner/references/delivery-entry-replay.md`](daymade-docs/docs-cleaner/references/delivery-entry-replay.md) |
+| 225 | → | [`daymade-docs/docx-creator/references/verification_protocol.md`](daymade-docs/docx-creator/references/verification_protocol.md) |
+| 226 | → | [`daymade-docs/excel-automation/references/formatting-reference.md`](daymade-docs/excel-automation/references/formatting-reference.md) |
+| 227 | → | [`daymade-docs/pdf-creator/references/illustrated-manual.md`](daymade-docs/pdf-creator/references/illustrated-manual.md) |
+| 228 | → | [`daymade-docs/photo-to-scanned-pdf/references/identity-document-copies.md`](daymade-docs/photo-to-scanned-pdf/references/identity-document-copies.md) |
+| 229 | → | [`daymade-docs/read-docx-review/references/full-comparison.md`](daymade-docs/read-docx-review/references/full-comparison.md) |
+| 230 | → | [`daymade-financial/financial-data-collector/references/output-schema.md`](daymade-financial/financial-data-collector/references/output-schema.md) |
+| 231 | → | [`daymade-financial/financial-data-collector/references/yfinance-pitfalls.md`](daymade-financial/financial-data-collector/references/yfinance-pitfalls.md) |
+| 232 | → | [`daymade-macos/developing-ios-apps/references/xcodegen-full.md`](daymade-macos/developing-ios-apps/references/xcodegen-full.md) |
+| 233 | → | [`daymade-macos/macos-cleaner/references/generated-payload-plans.md`](daymade-macos/macos-cleaner/references/generated-payload-plans.md) |
+| 234 | → | [`daymade-macos/macos-cleaner/references/storage-diagnosis.md`](daymade-macos/macos-cleaner/references/storage-diagnosis.md) |
+| 235 | → | [`daymade-macos/macos-cleaner/references/task-evidence-closeout.md`](daymade-macos/macos-cleaner/references/task-evidence-closeout.md) |
+| 236 | → | [`daymade-macos/macos-load-doctor/references/dev-server-watchers.md`](daymade-macos/macos-load-doctor/references/dev-server-watchers.md) |
+| 237 | → | [`daymade-macos/macos-permissions/references/automated-full-disk-access.md`](daymade-macos/macos-permissions/references/automated-full-disk-access.md) |
+| 238 | → | [`daymade-macos/macos-remote-ime-guard/references/mechanism-and-diagnostics.md`](daymade-macos/macos-remote-ime-guard/references/mechanism-and-diagnostics.md) |
+| 239 | → | [`daymade-macos/macos-troubleshooting/references/display-recovery.md`](daymade-macos/macos-troubleshooting/references/display-recovery.md) |
+| 240 | → | [`daymade-macos/macos-watchdog/references/event-driven-observers.md`](daymade-macos/macos-watchdog/references/event-driven-observers.md) |
+| 241 | → | [`daymade-macos/macos-watchdog/references/interrupted-batches.md`](daymade-macos/macos-watchdog/references/interrupted-batches.md) |
+| 242 | → | [`daymade-macos/macos-watchdog/references/native-job-readback.md`](daymade-macos/macos-watchdog/references/native-job-readback.md) |
+| 243 | → | [`daymade-macos/macos-watchdog/references/probe-cost.md`](daymade-macos/macos-watchdog/references/probe-cost.md) |
+| 244 | → | [`daymade-skill/skill-creator/references/context-inversion-and-state.md`](daymade-skill/skill-creator/references/context-inversion-and-state.md) |
+| 245 | → | [`daymade-skill/skill-creator/references/delivery-identity.md`](daymade-skill/skill-creator/references/delivery-identity.md) |
+| 246 | → | [`daymade-skill/skill-creator/references/eval_pipeline_schemas.md`](daymade-skill/skill-creator/references/eval_pipeline_schemas.md) |
+| 247 | → | [`daymade-skill/skill-creator/references/first-use-and-resume.md`](daymade-skill/skill-creator/references/first-use-and-resume.md) |
+| 248 | → | [`daymade-skill/skill-creator/references/fixed-command-entry.md`](daymade-skill/skill-creator/references/fixed-command-entry.md) |
+| 249 | → | [`daymade-skill/skill-creator/references/independent-review-protocol.md`](daymade-skill/skill-creator/references/independent-review-protocol.md) |
+| 250 | → | [`daymade-skill/skill-creator/references/materialization-budget.md`](daymade-skill/skill-creator/references/materialization-budget.md) |
+| 251 | → | [`daymade-skill/skill-creator/references/prerequisites.md`](daymade-skill/skill-creator/references/prerequisites.md) |
+| 252 | → | [`daymade-skill/skill-creator/references/release-readiness.md`](daymade-skill/skill-creator/references/release-readiness.md) |
+| 253 | → | [`daymade-skill/skill-creator/references/sanitization_checklist.md`](daymade-skill/skill-creator/references/sanitization_checklist.md) |
+| 254 | → | [`daymade-skill/skill-creator/references/skill-development-methodology.md`](daymade-skill/skill-creator/references/skill-development-methodology.md) |
+| 255 | → | [`daymade-skill/skill-creator/references/source-location-and-activation.md`](daymade-skill/skill-creator/references/source-location-and-activation.md) |
+| 256 | → | [`daymade-skill/skill-creator/references/source-snapshot-archives.md`](daymade-skill/skill-creator/references/source-snapshot-archives.md) |
+| 257 | → | [`daymade-skill/skill-governance/references/skill-surface-governance.md`](daymade-skill/skill-governance/references/skill-surface-governance.md) |
+| 258 | → | [`daymade-skill/skills-search/references/local-repository-search.md`](daymade-skill/skills-search/references/local-repository-search.md) |
+| 259 | → | [`debugging-network-issues/references/compressed-request-comparison.md`](debugging-network-issues/references/compressed-request-comparison.md) |
+| 260 | → | [`debugging-network-issues/references/intermittent-evidence-collection.md`](debugging-network-issues/references/intermittent-evidence-collection.md) |
+| 261 | → | [`deep-research/references/research_report_template.md`](deep-research/references/research_report_template.md) |
+| 262 | → | [`deep-research/references/research-asset-contract.md`](deep-research/references/research-asset-contract.md) |
+| 263 | → | [`douban-skill/references/troubleshooting.md`](douban-skill/references/troubleshooting.md) |
+| 264 | → | [`feishu-doc-scraper/references/archive-destination-handoff.md`](feishu-doc-scraper/references/archive-destination-handoff.md) |
+| 265 | → | [`feishu-doc-scraper/references/archive-storage-contract.md`](feishu-doc-scraper/references/archive-storage-contract.md) |
+| 266 | → | [`feishu-doc-scraper/references/table-capture.md`](feishu-doc-scraper/references/table-capture.md) |
+| 267 | → | [`frontend-visual-qa/references/browser-driving-and-observation-traps.md`](frontend-visual-qa/references/browser-driving-and-observation-traps.md) |
+| 268 | → | [`frontend-visual-qa/references/course-video-reading.md`](frontend-visual-qa/references/course-video-reading.md) |
+| 269 | → | [`frontend-visual-qa/references/delivery-verification.md`](frontend-visual-qa/references/delivery-verification.md) |
+| 270 | → | [`frontend-visual-qa/references/interaction-complexity-and-motion.md`](frontend-visual-qa/references/interaction-complexity-and-motion.md) |
+| 271 | → | [`frontend-visual-qa/references/markdown-reader-handoff.md`](frontend-visual-qa/references/markdown-reader-handoff.md) |
+| 272 | → | [`frontend-visual-qa/references/publication-journey-cases.md`](frontend-visual-qa/references/publication-journey-cases.md) |
+| 273 | → | [`ghostty-use/references/automatic-snapshots.md`](ghostty-use/references/automatic-snapshots.md) |
+| 274 | → | [`ghostty-use/references/session_liveness.md`](ghostty-use/references/session_liveness.md) |
+| 275 | → | [`git-safety-net/references/merge_verification.md`](git-safety-net/references/merge_verification.md) |
+| 276 | → | [`git-safety-net/references/prevention_practices.md`](git-safety-net/references/prevention_practices.md) |
+| 277 | → | [`git-safety-net/references/recovery_playbook.md`](git-safety-net/references/recovery_playbook.md) |
+| 278 | → | [`github-ops/references/ci-demand-and-notifications.md`](github-ops/references/ci-demand-and-notifications.md) |
+| 279 | → | [`github-ops/references/multi_account_repository_sync.md`](github-ops/references/multi_account_repository_sync.md) |
+| 280 | → | [`github-review-pr/references/behavioral-impact-review.md`](github-review-pr/references/behavioral-impact-review.md) |
+| 281 | → | [`ima-copilot/references/known_issues.md`](ima-copilot/references/known_issues.md) |
+| 282 | → | [`kimi-use/references/driving-kimi-app.md`](kimi-use/references/driving-kimi-app.md) |
+| 283 | → | [`kimi-use/references/kimi-cu-desktop-automation.md`](kimi-use/references/kimi-cu-desktop-automation.md) |
+| 284 | → | [`lark-cli-router/references/auth-recovery.md`](lark-cli-router/references/auth-recovery.md) |
+| 285 | → | [`lark-cli-router/references/permission-batch-recovery.md`](lark-cli-router/references/permission-batch-recovery.md) |
+| 286 | → | [`lark-cli-router/references/private-file-delivery.md`](lark-cli-router/references/private-file-delivery.md) |
+| 287 | → | [`llm-eval-harness/references/evaluation_disciplines.md`](llm-eval-harness/references/evaluation_disciplines.md) |
+| 288 | → | [`llm-eval-harness/references/machine-results.md`](llm-eval-harness/references/machine-results.md) |
+| 289 | → | [`llm-eval-harness/references/quality_blind_judge.md`](llm-eval-harness/references/quality_blind_judge.md) |
+| 290 | → | [`product-analysis/references/analysis_dimensions.md`](product-analysis/references/analysis_dimensions.md) |
+| 291 | → | [`product-analysis/references/synthesis_methodology.md`](product-analysis/references/synthesis_methodology.md) |
+| 292 | → | [`product-growth/references/customer-conversations.md`](product-growth/references/customer-conversations.md) |
+| 293 | → | [`promptfoo-evaluation/references/promptfoo_api.md`](promptfoo-evaluation/references/promptfoo_api.md) |
+| 294 | → | [`qa-expert/references/master_qa_prompt.md`](qa-expert/references/master_qa_prompt.md) |
+| 295 | → | [`QUICKSTART.md`](QUICKSTART.md) |
+| 296 | → | [`QUICKSTART.zh-CN.md`](QUICKSTART.zh-CN.md) |
+| 297 | → | [`README.md`](README.md) |
+| 298 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 299 | → | [`references/bounded-io.md`](references/bounded-io.md) |
+| 300 | → | [`references/ci-operations.md`](references/ci-operations.md) |
+| 301 | → | [`references/git-publication-transport.md`](references/git-publication-transport.md) |
+| 302 | → | [`references/new-skill-guide.md`](references/new-skill-guide.md) |
+| 303 | → | [`references/plugin-architecture.md`](references/plugin-architecture.md) |
+| 304 | → | [`references/plugin-troubleshooting.md`](references/plugin-troubleshooting.md) |
+| 305 | → | [`references/promotion-policy.md`](references/promotion-policy.md) |
+| 306 | → | [`repomix-safe-mixer/references/common_secrets.md`](repomix-safe-mixer/references/common_secrets.md) |
+| 307 | → | [`report-with-html/references/archive-reader.md`](report-with-html/references/archive-reader.md) |
+| 308 | → | [`report-with-html/references/interaction-components.md`](report-with-html/references/interaction-components.md) |
+| 309 | → | [`report-with-html/references/interactive-analysis.md`](report-with-html/references/interactive-analysis.md) |
+| 310 | → | [`report-with-html/references/long-lived-report-maintenance.md`](report-with-html/references/long-lived-report-maintenance.md) |
+| 311 | → | [`report-with-html/references/reading-surface-disclosure.md`](report-with-html/references/reading-surface-disclosure.md) |
+| 312 | → | [`report-with-html/references/visual-evidence.md`](report-with-html/references/visual-evidence.md) |
+| 313 | → | [`report-with-html/references/visualization-patterns.md`](report-with-html/references/visualization-patterns.md) |
+| 314 | → | [`scrapling-skill/references/troubleshooting.md`](scrapling-skill/references/troubleshooting.md) |
+| 315 | → | [`setup-notifications-via-wecom/references/historical-unknown-reconciliation.md`](setup-notifications-via-wecom/references/historical-unknown-reconciliation.md) |
+| 316 | → | [`tibo-reset-codex/references/account-usage.md`](tibo-reset-codex/references/account-usage.md) |
+| 317 | → | [`tibo-reset-codex/references/browser-session-migration.md`](tibo-reset-codex/references/browser-session-migration.md) |
+| 318 | → | [`tibo-reset-codex/references/forecast-feedback.md`](tibo-reset-codex/references/forecast-feedback.md) |
+| 319 | → | [`tibo-reset-codex/references/next-reset-forecast.md`](tibo-reset-codex/references/next-reset-forecast.md) |
+| 320 | → | [`tibo-reset-codex/references/signal-readings.md`](tibo-reset-codex/references/signal-readings.md) |
+| 321 | → | [`tunnel-doctor/references/controlmaster_path_flap_freeze.md`](tunnel-doctor/references/controlmaster_path_flap_freeze.md) |
+| 322 | → | [`tunnel-doctor/references/network_change_recovery.md`](tunnel-doctor/references/network_change_recovery.md) |
+| 323 | → | [`tunnel-doctor/references/provider_account_suspension.md`](tunnel-doctor/references/provider_account_suspension.md) |
+| 324 | → | [`tunnel-doctor/references/proxy_conflict_reference.md`](tunnel-doctor/references/proxy_conflict_reference.md) |
+| 325 | → | [`tunnel-doctor/references/tailscale_peer_relay_acceptance.md`](tunnel-doctor/references/tailscale_peer_relay_acceptance.md) |
+| 326 | → | [`tunnel-doctor/references/transfer-path-preflight.md`](tunnel-doctor/references/transfer-path-preflight.md) |
+| 327 | → | [`varun-reset-antigravity/references/forecast-feedback.md`](varun-reset-antigravity/references/forecast-feedback.md) |
+| 328 | → | [`varun-reset-antigravity/references/quota-mechanics-and-attribution.md`](varun-reset-antigravity/references/quota-mechanics-and-attribution.md) |
+| 329 | → | [`youtube-downloader/references/internal-sop.md`](youtube-downloader/references/internal-sop.md) |
 
 ---
 

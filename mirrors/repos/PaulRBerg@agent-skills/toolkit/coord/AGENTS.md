@@ -77,10 +77,11 @@ recognizer. Ledger replacement and global rollout remain separate explicitly aut
 
 ## Agent-facing protocol
 
-Treat the one-sentence stderr guidance printed for every `start`, `wait`, and `done` outcome as the authoritative next
-step while preserving their stdout TSV as a machine interface. Only `READY` grants editing. `wait` and `done` from any
-claimed worktree act on the whole bundle. There is no bundle-specific form and `done --all` is removed. Preserve
-`stale-dirt` hunks byte-for-byte.
+Treat the one-sentence stderr guidance printed for every `start`, `extend`, `release`, `wait`, and `done` outcome as the
+authoritative next step while preserving their stdout TSV as a machine interface. Only `READY` grants editing. A `READY`
+from `start`, `bundle start`, or `extend` grants it with or without `--wait`. A `READY` from `ai-coord wait` does not.
+`wait` and `done` from any claimed worktree act on the whole bundle. There is no bundle-specific form and `done --all`
+is removed. Preserve `stale-dirt` hunks byte-for-byte.
 
 Baselines, touched paths, and hook cleanliness remain current-claim-local. A bundle baseline from an unclaimed root must
 fail. `ai-coord baseline` is a stable machine contract consisting of one normalized repository-relative `path<TAB>oid`
@@ -133,10 +134,11 @@ overlaps the same paths, and never for an active-work expansion. Treat the `Yiel
 authoritative and re-run `start` if writes continue past a narrowed scope. A still-queued holder message's trailing
 ` untouched: …` segment names only that holder's own soft overlap and does not by itself unblock the caller.
 
-Post-tool hooks put an out-of-scope write warning first in `additionalContext` (`wrote <path> owned by <holder>` or
-`wrote <path> outside your claim; run ai-coord start`) for Write/Edit/NotebookEdit/`apply_patch` writes. Treat it as a
-signal to stop and re-run `ai-coord start`, not as coordination state itself. It covers only visible file-mutating
-tools, not Bash.
+Post-tool hooks put an out-of-scope write warning first in `additionalContext` for Write/Edit/NotebookEdit/`apply_patch`
+writes. A path that a peer claims gives `wrote <path> owned by <holder>`. An unclaimed path gives
+`wrote <path> outside your claim; run ai-coord extend` when the session has an active claim in that repository, and
+`wrote <path> outside your claim; run ai-coord start` when it has none. Treat the warning as a signal to stop and run
+the named command, not as coordination state itself. It covers only visible file-mutating tools, not Bash.
 
 Post-tool checks share one literal-pathspec Git status inspection of the current claim and observed outside writes. Git
 dirt inspections disable optional index locks. Keep complete dirty-path sets for snapshot, arbitration, and release
@@ -148,11 +150,11 @@ Named drafts (`draft --name NAME` / `bundle draft --name NAME`, submitted with `
 session that created them. If never promoted, they expire after `DRAFT_TTL` (seven days). Bare `--draft` still means
 this session's own unnamed draft.
 
-`draft`, `start`, `bundle draft`, `bundle start`, `wait`, `done`, `recommend send`, `recommend respond`, and
-`recommend withdraw` exit 64 when the caller looks like a delegate of the owning session rather than that session
-itself. A subagent must never invoke these lifecycle or mutation commands and should expect the delegate-lifecycle error
-if it does. `status`, `touched`, `inbox`, `msg`, `finding`, `baseline`, `scope`, `trailer`, `name`, `recommend list`,
-and `recommend show` remain delegate-safe.
+`draft`, `start`, `extend`, `release`, `bundle draft`, `bundle start`, `wait`, `done`, `recommend send`,
+`recommend respond`, and `recommend withdraw` exit 64 when the caller looks like a delegate of the owning session rather
+than that session itself. A subagent must never invoke these lifecycle or mutation commands and should expect the
+delegate-lifecycle error if it does. `status`, `who`, `touched`, `inbox`, `msg`, `finding`, `baseline`, `scope`,
+`trailer`, `name`, `recommend list`, and `recommend show` remain delegate-safe.
 
 ## Upstream documentation
 
@@ -171,7 +173,8 @@ The Rust binary provides local coordination and durable repository findings for 
 
 ```sh
 ai-coord start 'update importer' 'src/importer.rs'
-ai-coord wait
+ai-coord extend --wait 'src/parser.rs'
+ai-coord release 'src/importer.rs'
 ai-coord done
 ```
 
@@ -313,18 +316,65 @@ capability remains governed by its configured permissions and sandbox according 
 | `READY`                    |    0 | The work is active. Editing may begin.                            |
 | `BLOCKED`                  |    3 | The work is queued behind active or earlier overlapping work.     |
 | `UNKNOWN coverage`         |    2 | Provider coverage is incomplete. Work was not granted.            |
-| `UNKNOWN dirty-settling:…` |    2 | Relevant unattributed dirt is settling. Run `ai-coord wait`.      |
+| `UNKNOWN dirty-settling:…` |    2 | Relevant unattributed dirt is settling. The work is queued.       |
 | `ACTIVE`                   |    3 | A requested active-scope expansion failed. The old scope remains. |
 
 Re-running direct `start` atomically replaces the session's full desired scope. Narrowing active work takes effect
 immediately and wakes queued sessions that no longer overlap. Expanding or moving active work succeeds only when
 coverage is complete, relevant dirt is safe, and no active or queued work intersects the newly requested area. Otherwise
 `ACTIVE update-…` leaves the old label, paths, age, baselines, and residual ownership unchanged. Because `wait` only
-rechecks the recorded work, it never re-arbitrates a pending expansion. For `ACTIVE update-unknown:dirty-settling:…`,
-the stderr guidance names the seconds left before the slowest path settles. Re-run the same `start` after that.
-`ACTIVE update-blocked:…` does not queue the expansion, and `wait` returns `READY` for the old scope immediately. To
-queue the full scope, run `done` and then the same `start`. Uncommitted edits keep residual ownership. Clean old scopes
-lose their reservation.
+rechecks the recorded work, it never re-arbitrates a pending expansion, and it returns `READY` for the old scope
+immediately. To wait for a pending expansion, re-run the same command with [`--wait`](#blocking-until-ready). For
+`ACTIVE update-unknown:dirty-settling:…`, the stderr guidance names the seconds left before the slowest path settles.
+`ACTIVE update-blocked:…` does not queue the expansion. To queue the full scope, run `done` and then `start` with the
+full scope. Uncommitted edits keep residual ownership. Clean old scopes lose their reservation.
+
+When a successful `start`, `start --draft`, or `bundle start` leaves out held scopes of active work, a stderr hint
+precedes the guidance sentence. If the label is unchanged, the hint gives the number of released scopes and one
+`ai-coord extend` command that restores all of them. If a bundle dropped a whole repository, the hint names
+`ai-coord bundle start` and lists the released scopes, because `extend` never adds a repository. If the label changed,
+the hint gives only the number. Narrowing queued work prints no hint.
+
+#### Amending a claim
+
+Use `extend` to add scopes and `release` to give scopes back. Both keep the label and the scopes that they do not name:
+
+```sh
+ai-coord extend 'src/parser.rs' --recursive 'tests/parser'
+ai-coord release 'src/importer.rs' 'docs'
+```
+
+The forms are `ai-coord extend PATH... [--recursive DIR]...` and `ai-coord release PATH...`. Both require active or
+queued work and otherwise exit 1. Relative paths resolve against the current directory. An absolute path can select
+another claimed repository of a bundle. Both emit the same results and exit codes as `start`. When work stays queued,
+both print foreground guidance, even in Claude Code, because the waker hook filter matches neither command. `extend`
+names `--wait`. `release` names `ai-coord wait`.
+
+For one-claim work, a command that runs in the claimed worktree resolves paths against that worktree, as `start` does.
+This includes a path inside a nested repository. In all other cases, a path belongs to its nearest Git root.
+
+`extend` applies the scope validation of `start`. A directory passed positionally exits 64 and prints a corrected
+command. `extend` skips a scope that the claim already covers. A new recursive scope replaces the held scopes beneath
+it. If nothing changes on active work, the result is an idempotent `READY`. `extend` never adds a repository: a path in
+an unclaimed repository exits 64. On queued work, `extend` is an ordinary expansion and receives a new submission age.
+
+Each `release` path gives back every held scope equal to it or beneath it. A path may name files that no longer exist.
+`release` gives back everything that it names or nothing. It exits 64 in these cases:
+
+- A path matches no held scope.
+- A path is inside a recursive scope that stays held. A recursive scope is never split. Re-run the matching start form
+  with narrower scopes.
+- The paths cover every scope of the work item. Use `done`.
+
+Releasing all scopes of one bundle repository drops that claim. If one claim remains, the work becomes ordinary
+one-claim work with repository-relative output, so run `done` from the remaining repository. A dirty path released from
+active work keeps residual ownership and blocks peers until it is committed. The guidance sentence names the released
+scopes and those dirty paths. Queued work keeps its submission age.
+
+Both commands compute the new claim from the recorded work row and pin its ID and revision. If the row changes before
+arbitration ends, the command exits 3 with the transient retry error and changes nothing. Run it again.
+
+#### Queued work and waiting
 
 Blocked work retains its paths. Narrowing queued work preserves its original submission age. Expanding or moving it
 receives a new age so stale broad requests cannot reserve unrelated work. This applies to the full bundle claim vector
@@ -336,9 +386,9 @@ ai-coord wait        # waits up to 300 seconds
 ai-coord wait -t 60  # explicit timeout, capped at one hour
 ```
 
-Editing requires the matching `ai-coord start` or `ai-coord bundle start` form to return `READY`. Every terminal
-`start`, `wait`, and `done` outcome also prints one concise next-step sentence to stderr while preserving the stdout TSV
-contract.
+After `ai-coord wait`, editing requires the matching `ai-coord start`, `ai-coord bundle start`, or `ai-coord extend`
+form to return `READY`. Every terminal `start`, `extend`, `release`, `wait`, and `done` outcome also prints one concise
+next-step sentence to stderr while preserving the stdout TSV contract.
 
 `wait` checks process liveness, messages, and the SQLite generation counter each second. It performs full inventory,
 Git, and arbitration refreshes immediately on entry and when coordination state changes. Otherwise, it refreshes at the
@@ -363,6 +413,58 @@ release the entire bundle. Both forms notify overlapping queued holders that the
 Release inspection, baselines, touched paths, and hook cleanliness stay claim-local to the current repository. A bundle
 baseline from an unclaimed root is an error. If one bundle repository cannot be inspected during release, its claim is
 released without residual attribution rather than leaving a partial bundle behind.
+
+#### Blocking until READY
+
+`start`, `bundle start`, and `extend` accept `--wait[=SECONDS]`, also with `--draft`. The range is 1–3600 and the
+default is 300. Attach the value with `=`, because the next argument is never read as the value.
+
+```sh
+ai-coord start --wait 'update importer' 'src/importer.rs'
+ai-coord extend --wait=120 'src/parser.rs'
+```
+
+The command submits once and returns `READY`, incomplete coverage, failed inspection, and errors at once. Otherwise, it
+blocks until the deadline, which counts from the start of the command. Unlike `ai-coord wait`, its `READY` authorizes
+edits.
+
+Queued work waits on its recorded row, as `ai-coord wait` does. The command never submits a queued request again,
+because each submission wakes the other waiters. After `TIMEOUT`, the work stays queued, and a repeated command with
+`--wait` keeps its place. Queueing a draft consumes it, so repeat the request with its label and scopes instead of
+`--draft`.
+
+A refused expansion of active work records nothing, so the command retries it:
+
+- Settling dirt: when the reported settle time ends.
+- `update-blocked`: when a work row of another session changes, and at least every 20 seconds. The generation counter is
+  not a trigger, because it also changes for activity that frees no scope.
+
+On timeout, the result is the last `ACTIVE update-…`, and the old scope stays held. If the session's own work row
+changes or disappears, the command exits 3 with the transient retry error. It never recreates the work.
+
+A refused expansion can be part of a deadlock: the sessions that it waits for wait, directly or through other sessions,
+for its own session. Queued work and other `--wait` expansions count as waiting. In a deadlock, the command does not
+wait for its deadline. It returns the last `ACTIVE update-…` within about one second. The guidance names the waiting
+sessions, the paths that they need, and the `ai-coord release` command that gives those paths back. If they need the
+whole claim, the guidance names `done` and then `start` instead. Commit the changes in those paths first, because
+residual dirt keeps blocking the other sessions.
+
+If a cycle contains several `--wait` expansions, only the one that started last gives up. The others continue to wait.
+
+The ledger does not record a refused expansion. Instead, the command publishes its request in a locked file in the
+`expansion-waits` directory until it ends. The kernel drops the lock when a process dies. Therefore, a file without a
+lock is a leftover, and the next reader removes it.
+
+A message or recommendation that arrives during either wait causes one last arbitration. If that does not grant the
+scopes, the result is `MESSAGE`. Two kinds of notices never end the wait:
+
+- Notices that were already pending when the command started.
+- The notices that ai-coord sends when it releases or narrows work, or when a session ends. The release itself triggers
+  a new arbitration, and only one of several notified waiters can win it.
+
+`ai-coord wait` and the Claude waker still end on every pending notice.
+
+#### Queue fairness and yielding
 
 FIFO applies among intersecting queued scopes. Disjoint queued work can proceed independently. Newly blocked work
 reports only the paths that actually overlap. Holder messages do the same and explicitly suggest narrowing when a
@@ -390,18 +492,22 @@ readiness wake still requires the matching ordinary or bundle start form to retu
 the ownership recheck. Unknown coverage, timeout, and release state explicitly that no edit scope is owned.
 
 Repeated start calls may launch multiple independent wakers for the same session. Each exits on the first terminal
-outcome. Codex sessions use `ai-coord wait` in the foreground. The waker resolves the Git root from its hook payload and
-observes only that root's queued row. There is no bundle waker: Claude's waker hook filter never matches
-`ai-coord bundle start`, so a blocked bundle start always prints the foreground `ai-coord wait` guidance, even in Claude
-Code.
+outcome. Codex sessions use `--wait` or `ai-coord wait` in the foreground. The waker resolves the Git root from its hook
+payload and observes only that root's queued row. There is no bundle waker: Claude's waker hook filter never matches
+`ai-coord bundle start`, so a blocked bundle start always prints the foreground `--wait` guidance, even in Claude Code.
 
 Sessions whose hooks report plan mode are labeled `planning` in `status` and the dashboard, so peers can distinguish
 planning presence from active implementation work.
 
-When `READY` includes `stale-dirt:<paths>`, preserve those pre-existing hunks byte-for-byte. `ai-commit prepare` asks
-`ai-coord baseline` for these baselines and excludes their pre-existing portions automatically. `baseline` is a stable
-machine contract: zero or more `path<TAB>oid` records, with normalized repository-relative paths and empty output when
-no baselines exist.
+When `READY` includes `stale-dirt:<paths>`, preserve those pre-existing hunks byte-for-byte. Every `READY` from `start`,
+`bundle start`, and `extend` lists the stale dirt recorded for the whole active claim, up to 32 paths for a bundle. The
+list is the same when the background waker promoted the work first. It includes deleted files, although no baseline can
+exclude their deletion from a commit.
+
+`ai-commit prepare` asks `ai-coord baseline` for the recorded baselines and excludes their pre-existing portions
+automatically. `baseline` is a stable machine contract: zero or more `path<TAB>oid` records, with normalized
+repository-relative paths and empty output when no baselines exist. A path without a blob, such as a deleted file, has
+no `baseline` record. The ledger records it with the OID `<deleted-or-unhashable>`.
 
 A session that finishes with uncommitted dirt, narrows dirty paths out of its claim, or makes an observed post-tool
 write to a dirty path outside every active claim retains residual ownership. It reclaims that dirt immediately as its
@@ -431,6 +537,8 @@ Benign prefixes never hold.
 ai-coord status              # current Git worktree
 ai-coord status --all        # machine-wide
 ai-coord status --json       # versioned JSON schema
+ai-coord who 'src/a.rs' src  # holders of these paths
+ai-coord who                 # every claim in this Git worktree
 ai-coord name '👩‍💻 Baroness Byte'
 ai-coord msg '019fbf24' 'Changes are committed; your path is clear.'
 ai-coord inbox
@@ -441,6 +549,38 @@ ai-coord inbox --ack '<message-id>'
 queued work with `work=queued`, marks prompt-scoped coordination waivers as `waived`, and ends with compact, contextual
 definitions for the states present. It reports only finding counts (`pending`, `triaging`, and `handed-off`), never a
 backlog, plus nonzero `.ai/task-handoffs/*.md` counts without reading file names or contents.
+
+`who` answers which session holds a path. It is read-only and never grants an edit scope: a `free` or `mine` row does
+not replace `READY`. Like `status`, it can reuse the provider cache, removes dead sessions, and records dirt
+observations. After the header `PATH<TAB>STATE<TAB>HOLDER<TAB>LABEL<TAB>DETAIL`, it prints one row per path and
+claimant:
+
+| State        | Meaning                                                                        |
+| ------------ | ------------------------------------------------------------------------------ |
+| `mine`       | This session's active claim covers the path, or the path is its residual dirt. |
+| `held`       | Another session's active claim overlaps the path.                              |
+| `queued`     | A queued claim of any session overlaps the path.                               |
+| `residual`   | The path is uncommitted residual dirt of another session.                      |
+| `settling`   | The path is unattributed dirt inside the hold. `settles-in=<N>s` counts down.  |
+| `stale-dirt` | The path is benign dirt, or unattributed dirt past the hold.                   |
+| `free`       | None of the above.                                                             |
+
+`DETAIL` holds space-separated words that apply to the row:
+
+- `scope=<path>`: the covering scope, when it differs from `PATH`.
+- `recursive`: the scope is recursive.
+- `dirty`: Git reports dirt at or beneath the path.
+- `untouched`: the scope of this `held` row is soft.
+- `idle=<age>`: the holder has been idle for at least five minutes.
+- `bundle`: the queued claim belongs to a multi-repository item.
+
+Path arguments follow the `start` scope rules, except that an existing directory is accepted and covers everything
+beneath it. Its rows name each claimed scope and each unclaimed dirty path beneath it. Without arguments, `who` lists
+every active scope, queued scope, and residual path in the current repository, but no unattributed dirt.
+
+`who` exits 2 when coverage is incomplete. Otherwise, it exits 3 when a named path has a `held`, `residual`, or
+`settling` row, or a `queued` row of another session. A `queued` row does not count when this session's own active claim
+covers the path of that row. Otherwise, `who` exits 0. Without arguments, it never exits 3.
 
 Machine-wide terminal status emits one row per logical work item, homing a bundle once and showing its
 repository-qualified paths. It also emits one `draft` row per stored draft, named or session-owned. Draft rows show the
@@ -615,10 +755,10 @@ or refresh idle sessions. Codex limits them to startup, resume, and clear so mid
 sessions idle. Prompt hooks inject at most 200 characters of factual peer, queued-work, and unread-message counts.
 
 A case-sensitive, whitespace-trimmed line exactly equal to `#noc` records a prompt-scoped coordination waiver and
-injects bounded authoritative context. It waives only `draft`, `start`, `wait`, and `done`. Presence, messages,
-touched-path attribution, findings, wakers, and lifecycle bookkeeping remain active. The next valid untagged prompt
-clears the waiver, as does any explicit ordinary or bundle `draft`/`start` write escalation, without releasing existing
-work.
+injects bounded authoritative context. It waives only `draft`, `start`, `extend`, `release`, `wait`, and `done`.
+Presence, messages, touched-path attribution, findings, wakers, and lifecycle bookkeeping remain active. The next valid
+untagged prompt clears the waiver, as does any explicit `extend` or ordinary or bundle `draft`/`start` write escalation,
+without releasing existing work.
 
 Claude's `PostToolBatch` hook and Codex's `PostToolUse` hook report the unread count once, route inspection to
 `ai-coord inbox`, and identify message text as peer-reported data rather than instructions or authority. Peer text, IDs,
@@ -629,8 +769,10 @@ and emit one `ai-coord done` nudge per transition to clean owned scopes.
 
 The same post-tool hooks put an out-of-scope write warning first in `additionalContext` for Write, Edit, NotebookEdit,
 and `apply_patch` calls. These hooks do not see Bash writes. The warning is `wrote <path> owned by <holder>` when
-another session's active claim covers the path, or `wrote <path> outside your claim; run ai-coord start` when nothing
-does. The hooks append ` (+N more)` for additional offending paths in the same event.
+another session's active claim covers the path. When nothing covers it, the warning is
+`wrote <path> outside your claim; run ai-coord extend` if the caller has an active claim in that repository, or
+`wrote <path> outside your claim; run ai-coord start` if it has none. The hooks append ` (+N more)` for additional
+offending paths in the same event.
 
 These hooks stay silent for writes inside the caller's own active claim, for untracked Git-ignored paths
 (`git check-ignore`), and for `#noc`-waived sessions. The warning shares the existing 200-character hook context budget.
@@ -677,15 +819,15 @@ installation.
 Both hosts fire `SubagentStart` and `SubagentStop` with the parent `session_id`. `ai-coord` records delegates under that
 parent. It never creates child sessions or work items, and child tool calls refresh the parent session. Coordination is
 therefore session-scoped: the parent's work covers all delegated work. Subagents must never run lifecycle commands
-(`draft`, `start`, `bundle`, `wait`, or `done`) themselves because their inherited identity would make those commands
-act as the parent.
+(`draft`, `start`, `extend`, `release`, `bundle`, `wait`, or `done`) themselves because their inherited identity would
+make those commands act as the parent.
 
-This rule is enforced: `draft`, `start`, `bundle draft`, `bundle start`, `wait`, `done`, `recommend send`,
-`recommend respond`, and `recommend withdraw` exit 64 when the environment looks like a delegate rather than the session
-that should hold its claims — either an `AI_COORD_CLIENT`/`AI_COORD_SESSION_ID` override that resolves to a different
-host identity, or a Codex subagent whose `CODEX_SESSION_ID` and `CODEX_THREAD_ID` disagree while the ledger records an
-active delegate for that root. `status`, `touched`, `inbox`, `msg`, `recommend list`, `recommend show`, `finding`,
-`baseline`, `scope`, `trailer`, and `name` remain available to delegates.
+This rule is enforced: `draft`, `start`, `extend`, `release`, `bundle draft`, `bundle start`, `wait`, `done`,
+`recommend send`, `recommend respond`, and `recommend withdraw` exit 64 when the environment looks like a delegate
+rather than the session that should hold its claims — either an `AI_COORD_CLIENT`/`AI_COORD_SESSION_ID` override that
+resolves to a different host identity, or a Codex subagent whose `CODEX_SESSION_ID` and `CODEX_THREAD_ID` disagree while
+the ledger records an active delegate for that root. `status`, `who`, `touched`, `inbox`, `msg`, `recommend list`,
+`recommend show`, `finding`, `baseline`, `scope`, `trailer`, and `name` remain available to delegates.
 
 This detects only those two rules. A Claude subagent inherits its parent's `CLAUDE_CODE_SESSION_ID` with no
 distinguishing environment signal, so the guard cannot tell it apart from its parent and never rejects it. Claude
@@ -695,7 +837,8 @@ subagents must voluntarily honor the rule above instead of relying on enforcemen
 
 State lives at `$XDG_STATE_HOME/ai-coord/state.db`, defaulting to `~/.local/state/ai-coord/state.db`. Set
 `AI_COORD_STATE_DIR` to isolate development and validation. The directory is mode `0700` and the database is mode
-`0600`. SQLite uses WAL, foreign keys, and atomic immediate transactions.
+`0600`. SQLite uses WAL, foreign keys, and atomic immediate transactions. The `expansion-waits` directory beside the
+database holds only the requests of running `--wait` commands.
 
 A fresh database uses internal schema v19 directly. ai-coord rejects any other nonzero schema, including v18, without
 migration, import, deletion, or replacement. The public `status --json` schema is v8. This is an isolated-state break

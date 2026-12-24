@@ -176,14 +176,15 @@ ultrawide ambient occlusion (#759), RADV's unwritten colour components (#524), t
 the Steam Deck's uv and .NET fetch. Patch releases 0.7.x follow as fixes land; 0.8.0 waits on the owner. 1.0.0 is the
 game played from start to end.
 
-## 0.7.2 (ready, not released yet)
+## 0.7.3 (23 December)
 
 A patch on 0.7.1 about updates and the launcher: the setup keeps its work folder beside the install and compiles only
 what changed (an update went from 682 s to 52-58 s on a 5700X), the launcher asks before each update and checks every
 6 hours, a Settings page for dkb.ini and the DLC folder in the setup form (#778), the Italian menu, and log lines for
 the audio output device (#762) and AMD's GPU resets (#776). Since then: the 56 RecompLauncher achievements (#796 to
 #806), every language the game ships (#799), the output that is opened again when it stops asking for sound (#808),
-Reflex 2 Frame Warp (#746) and AArch64 Linux (#777).
+Reflex 2 Frame Warp (#746) and AArch64 Linux (#777). 0.7.2 was prepared and never published; 0.7.3 carries it, with
+frame rate limits above 120 (#813), a dead zone per stick (#809) and more setup workers (#811).
 
 ## 0.8.0
 

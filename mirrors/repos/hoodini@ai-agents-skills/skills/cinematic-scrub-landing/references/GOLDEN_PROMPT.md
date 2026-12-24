@@ -50,10 +50,12 @@ You are building a single-page Vite + React + TypeScript + Tailwind v3 landing p
 
 ### PHASE 0 — Read the inputs and propose the design
 
+> **YUV.AI exception:** if the page is for YUV.AI itself, skip the palette and font extraction below and take every colour, font and component from the `yuv-design-system` skill (Neon Studio, v5). The extraction rules are for other brands.
+
 Before writing any code, output a brief plan (≤200 words) covering:
 - The extracted **5-color palette** (background, primary accent, secondary accent, supporting tone, ink/text). Extract from the logo and product image if no PALETTE was given. The palette must be **internally cohesive** — all warm OR all cool, never mixed. If the brand is warm (food, nature, nostalgia, animals) → no blues, teals, mints, or cyans. If the brand is cool (tech, finance, medical, sci-fi) → no warm tones except small accents.
 - The **typography trinity** (display / body / handwritten-accent) appropriate to LANGUAGE:
-  - `he`: Rubik (display) + Assistant (body) + Suez One (accent)
+  - `he`: Assistant 700 (display) + Assistant 400 (body); Karantina 700 only for a short lockup over a photo
   - `en`: Anton (display) + Inter (body) + Caveat (accent)
   - `ar`: Cairo (display) + Tajawal (body) + Reem Kufi (accent)
   - `es`/`fr`/`it`/`de`: Anton or Bebas Neue (display) + Inter (body) + Caveat (accent)
@@ -160,7 +162,7 @@ Replace entirely. This is the design system. Every utility is load-bearing:
 
 - `html { scroll-behavior: smooth; }` and `section[id] { scroll-margin-top: 90px; }` so navbar-anchored sections don't get covered by the fixed nav.
 - `body` background set to the `background` color (fallback for when the video fails). Cursor `crosshair`. Default font is body sans.
-- `.liquid-glass` and `.liquid-glass-strong` — backdrop-blur + saturate + inset-light border + masked gradient edge highlight. The strong variant has a stronger inset glow tinted with the accent color.
+- `.dark-glass` and `.dark-glass-strong` — backdrop-blur + saturate + inset-light border + masked gradient edge highlight. The strong variant has a stronger inset glow tinted with the accent color.
 - `.glass-pill` — compact rounded pill with the same glass treatment, sized for nav items and small badges.
 - `.cta-primary` — the brand CTA button: linear-gradient using accent → accent-shade, accent-color glow shadow that intensifies on hover, slight translate-y on hover.
 - `.brand-mark` — small square/circle for tiny logo marks if no SVG is provided.
@@ -276,13 +278,13 @@ Big primary-color gradient background. Floating decorative motif SVGs at low opa
 Cream paper background with a subtle dotted micro-pattern (masked at edges). Optional giant faded handwritten word in accent2 color at very low opacity. Headline panel: pure-white rounded card with shadow. Beside it, a quote card: dark background, accent-colored quote icon, font-accent (handwritten) testimonial, attribution underline. Body: polaroid bento grid — one large featured polaroid (`md:col-span-2 md:row-span-2`, -1.5° rotation) containing the PRODUCT_IMAGE inside a gradient frame with motif corner-tucks and a tag badge, plus 4 smaller polaroids each with a thematic icon-on-gradient image area, all with yellow tape, all with handwritten captions, slight different rotations.
 
 **Section type C — "Roast" (dark contemplation):**
-Dark background with radial accent and accent2 glows in opposite corners, plus the masked grid texture. Floating motif SVGs at very low opacity. Headline panel: `liquid-glass-strong` rounded panel with the accent-glow heading inside. Side label: `glass-pill` with a thematic icon and a one-line phrase. Body: **three pricing cards with three different visual treatments** (this variety is essential — do not make three identical cards):
+Dark background with radial accent and accent2 glows in opposite corners, plus the masked grid texture. Floating motif SVGs at very low opacity. Headline panel: `dark-glass-strong` rounded panel with the accent-glow heading inside. Side label: `glass-pill` with a thematic icon and a one-line phrase. Body: **three pricing cards with three different visual treatments** (this variety is essential — do not make three identical cards):
   1. Cream paper card with red/accent border, peanut-brown dark text, dashed-stamp badge top-right, classic 5.90 numeral, dark CTA.
   2. **Highlighted card** — accent-color gradient background, slightly larger (negative margin top to lift), ribbon at top-right, accent2 huge price numeral, accent2 CTA with intense glow.
   3. Dark card with accent2 trim, accent2 numeral with glow, motif icon, cta-primary button.
 
 **Section type D — "Signal" (the final action):**
-Full-bleed strong accent color (often red/orange/green) with two large blurred orbs of accent2 in opposite corners and a giant centered accent2 oval blur behind the text. Floating motif SVGs at 30% opacity. A single contained panel (dark-translucent `liquid-glass` style with the accent color tint) holding: stamp badge eyebrow at -2°, MASSIVE headline (60→148px responsive) mixing display-black and a handwritten line in the middle, ending with a short final word. Subtitle below in 2 lines. Big primary CTA button (cream background, accent text) with a small dot indicator pulsing. Optional secondary outlined link. Logo flanked by horizontal dividers ("מאת <BRAND> / by <BRAND>") at the bottom.
+Full-bleed strong accent color (often red/orange/green) with two large blurred orbs of accent2 in opposite corners and a giant centered accent2 oval blur behind the text. Floating motif SVGs at 30% opacity. A single contained panel (dark-translucent `dark-glass` style with the accent color tint) holding: stamp badge eyebrow at -2°, MASSIVE headline (60→148px responsive) mixing display-black and a handwritten line in the middle, ending with a short final word. Subtitle below in 2 lines. Big primary CTA button (cream background, accent text) with a small dot indicator pulsing. Optional secondary outlined link. Logo flanked by horizontal dividers ("מאת <BRAND> / by <BRAND>") at the bottom.
 
 **Section type E — "Workshop" / "Specs" (technical):**
 For tech/SaaS products where one of the beats is "how it works". Dark background, alternating left/right two-column rows: a numbered eyebrow + heading + body on one side, a glass card with code/diagram/screenshot on the other. Strong vertical rhythm. Use this in place of B or C if BRAND_CONTEXT is technical.
@@ -298,7 +300,7 @@ Pick 4 from the library matching the narrative arc, in the order that feels righ
 3. **Each non-hero section is fully opaque** with its own background class. Never use a partial scrim to "let the hero peek through" all sections — that's monotony pretending to be art.
 4. **Each section has its own visual identity.** Different background, different palette emphasis, different layout pattern. Five sections must not look like five variations of one card grid.
 5. **The narrative arc drives the section order.** Start with the emotion the BRAND_CONTEXT establishes; end with action. Don't pick sections at random.
-6. **Headlines stay readable on busy backgrounds.** Every floating text block (heading, quote, subtitle, cursor cue, badge) is wrapped in a panel — `liquid-glass-strong` over dark sections, white/cream card over light sections, `glass-pill` for small cues. No text floats naked over busy textures.
+6. **Headlines stay readable on busy backgrounds.** Every floating text block (heading, quote, subtitle, cursor cue, badge) is wrapped in a panel — `dark-glass-strong` over dark sections, white/cream card over light sections, `glass-pill` for small cues. No text floats naked over busy textures.
 7. **Headline max sizes**: hero headline caps at 78px desktop so the product/subject in the video stays visible. Section headlines can reach 108px. Final CTA headline can reach 148px because nothing else competes there.
 8. **Palette cohesion**: warm brand → no cool tones except the tiniest accent. Cool brand → no warm tones except the tiniest accent. Never use `#FFFFFF` for text — always use the project's `cream` value.
 9. **Logo treatment**: use the logo file as-is. Don't invert, don't tint, don't crop, don't wrap in a colored box that competes. Sizing: nav h-9 / hero attribution h-12 / final-CTA attribution h-16 / mini-footer h-6.
@@ -356,7 +358,7 @@ This template bakes in every painful lesson from the Bamba build:
 - **The original mistake of using a partial scrim to bleed the hero through all sections** produced a horrific, monotonous result. The corrected approach — each section fully opaque with its own brand identity — is now PHASE 7 + hard rule #3. Any future model is forced into the better pattern.
 - **The narrative arc** is what separates a portfolio page from a story. Bamba's arc was *longing → joy → nostalgia → contemplation → action*. The prompt forces you (or Claude) to articulate the arc up front so it actually drives the section choices.
 - **The decorative motif system** (peanut SVGs for Bamba, paws for animals, circuits for tech) gives each project its own character without requiring custom illustrations.
-- **Typography trinity per language** prevents the "default to Helvetica" failure mode. Hebrew gets Rubik/Assistant/Suez One. English gets Anton/Inter/Caveat. Etc.
+- **Typography trinity per language** prevents the "default to Helvetica" failure mode. Hebrew gets Assistant, with Karantina for a short lockup. English gets Anton/Inter/Caveat. Etc.
 - **Polaroid, stamp, ribbon, highlight-circle, ghost-text** — six reusable visual primitives that compose into "warm/editorial/premium" without ever feeling corporate.
 - **No backgrounds-on-floating-text** rule fixes the readability issue that surfaced when the original yellow section had headings sitting naked on top of the yellow.
 - **Hard rule #25 (don't add features)** prevents scope creep into contact forms / signup modals / cookie banners that the user didn't ask for.

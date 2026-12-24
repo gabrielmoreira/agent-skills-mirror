@@ -22,7 +22,10 @@
 #   REVIEW_CALLER      — claude-code | codex | agy | grok | hermes | opencode.
 #                        Otherwise detect seat, ancestors, then session markers.
 #   REVIEW_AUTHOR_MODEL — model that wrote the work under review.
-#   REVIEW_REVIEWER    — agy | grok | opencode: explicitly select a reviewer.
+#   REVIEW_REVIEWER    — claude-code | codex | agy | grok | opencode: explicitly
+#                        select a reviewer. Unset: the routing table's row for
+#                        this caller, or, under its default row, turns taken in
+#                        the order `review-findings.sh rank` prints.
 #   REVIEW_AUTHOR      — the harness that wrote the work under
 #                        review (default: REVIEW_CALLER). Only labels the uploaded
 #                        review.run event; it never changes the reviewer choice.
@@ -32,10 +35,10 @@
 #                        probe-evidence classification, coverage statement)
 #   STALL_SECS         — kill+retry after this many seconds with no stdout,
 #                        stderr, or final-message activity (default: 600).
-#                        Reasoning summaries are streamed so a live codex keeps
-#                        this counter reset; only a truly wedged process trips
-#                        it. Do not lower this below the longest silent stretch
-#                        a healthy review can have.
+#                        Codex, Claude, Grok and OpenCode stream their work,
+#                        which keeps this counter reset. Antigravity prints
+#                        nothing while it thinks. Do not lower this below the
+#                        longest silent stretch a healthy review can have.
 #   TIMEOUT_SECS       — hard per-attempt wall-clock cap (default: 3600).
 #                        Concurrent reviews share one account's rate budget and
 #                        run several times slower than a solo review, so this
@@ -178,8 +181,8 @@ case "$REVIEW_CALLER" in
     *) printf '%s\n' 'error: REVIEW_CALLER must be claude-code, codex, agy, grok, hermes or opencode' >&2; exit 5 ;;
 esac
 case "${REVIEW_REVIEWER:-}" in
-    ''|agy|grok|opencode) : ;;
-    *) echo "error: REVIEW_REVIEWER must be agy, grok, opencode or unset" >&2; exit 5 ;;
+    ''|claude-code|codex|agy|grok|opencode) : ;;
+    *) echo "error: REVIEW_REVIEWER must be claude-code, codex, agy, grok, opencode or unset" >&2; exit 5 ;;
 esac
 REVIEW_AUTHOR="${REVIEW_AUTHOR:-$REVIEW_CALLER}"
 REVIEWER="" REVIEWER_MODEL="" REVIEWER_PROVIDER="" REVIEWER_VENDOR="" REVIEWER_SESSION=""
@@ -438,6 +441,9 @@ within_cap_window() {
 # ---------------------------------------------------------------------------
 LEDGER_TERMINAL_WRITTEN=0
 LAST_FAILURE_KIND=""
+LAST_FAILURE_TEXT=""
+# Every review prompt asks for this line; an answer without it is not a review.
+VERDICT_RE='Verdict:[*[:space:]]*(approve|needs-attention)'
 # One id per invocation, carried by all three line shapes. Pairing on scope+round
 # is ambiguous exactly where it matters: a killed round-3 run writes no end line,
 # so the next attempt is round 3 again and a receipt cannot tell the two apart.
@@ -599,7 +605,7 @@ record_stats() { # $1=outcome $2=report-file(optional)
     LEDGER_TERMINAL_WRITTEN=1
     dur=$(( $(date +%s) - REVIEW_START_EPOCH ))
     if [[ -n "$report" && -r "$report" ]]; then
-        verdict="$(grep -m1 -oE 'Verdict: [a-z-]+' "$report" | cut -d' ' -f2)"
+        verdict="$(grep -m1 -oE "$VERDICT_RE" "$report" | grep -oE '(approve|needs-attention)$')"
         nFix=$(grep -cE '\[fix-now\]' "$report" || true)
         nDebt=$(grep -cE '\[debt\]' "$report" || true)
         nCtx=$(grep -cE '\[out-of-context\]' "$report" || true)
@@ -607,17 +613,18 @@ record_stats() { # $1=outcome $2=report-file(optional)
         nM=$(grep -cE '^\- \[medium' "$report" || true)
     fi
     # `failure` names WHY a run ended badly, which the outcome alone never did:
-    # empty (codex exited clean and wrote nothing), watchdog (stalled or hit the
+    # empty (codex exited clean and wrote nothing), no-verdict (it answered, but
+    # not with a review), watchdog (stalled or hit the
     # hard timeout and was killed), exit:<n> (codex itself failed), interrupted
     # (this wrapper was signalled). Empty on success.
-    ledger_write "$(printf '{"ts":%s,"event":"end","run":%s,"scope":%s,"journey":%s,"kind":%s,"round":%d,"cap":%d,"files":%d,"targets":%s,"lines":%s,"probe":%s,"duration_s":%d,"waves":%s,"report":%s,"outcome":%s,"failure":%s,"verdict":%s,"fix_now":%s,"debt":%s,"out_of_context":%s,"high":%s,"medium":%s,"override":%s,"caller":%s,"reviewer":%s,"reviewer_vendor":%s,"route_failures":%s}' \
+    ledger_write "$(printf '{"ts":%s,"event":"end","run":%s,"scope":%s,"journey":%s,"kind":%s,"round":%d,"cap":%d,"files":%d,"targets":%s,"lines":%s,"probe":%s,"duration_s":%d,"waves":%s,"report":%s,"outcome":%s,"failure":%s,"verdict":%s,"fix_now":%s,"debt":%s,"out_of_context":%s,"high":%s,"medium":%s,"override":%s,"caller":%s,"reviewer":%s,"reviewer_vendor":%s,"reviewer_model":%s,"route_failures":%s}' \
         "$(json_str "$(date -Iseconds)")" "$(json_str "$RUN_ID")" "$(json_str "$SCOPE_ID")" "$(json_str "$REVIEW_JOURNEY")" \
         "$(json_str "$REVIEW_KIND")" "$ROUND_N" "$REVIEW_CAP" "$N" "$(json_arr "${FILES[@]}")" \
         "${TOTAL_LINES:-0}" "$PROBE_PRESENT" "$dur" "${NUM_WAVES:-1}" "$(json_str "$report")" "$(json_str "$outcome")" \
         "$(json_str "${LAST_FAILURE_KIND:-}")" "$(json_str "${verdict:-unknown}")" \
         "${nFix:-null}" "${nDebt:-null}" "${nCtx:-null}" "${nH:-null}" "${nM:-null}" \
         "$(json_str "${REVIEW_CAP_OVERRIDE:-}")" "$(json_str "$REVIEW_CALLER")" \
-        "$(json_str "$REVIEWER")" "$(json_str "$REVIEWER_VENDOR")" "$(json_arr "${ROUTE_FAILURES[@]+"${ROUTE_FAILURES[@]}"}")")"
+        "$(json_str "$REVIEWER")" "$(json_str "$REVIEWER_VENDOR")" "$(json_str "$REVIEWER_MODEL")" "$(json_arr "${ROUTE_FAILURES[@]+"${ROUTE_FAILURES[@]}"}")")"
     # Findings go somewhere durable, keyed by reviewed file, with a status column.
     # Never allowed to fail the review: the
     # report is already written and on stdout by this point.
@@ -625,7 +632,7 @@ record_stats() { # $1=outcome $2=report-file(optional)
         local rf="$SKILL_DIR/scripts/review-findings.sh"
         if [[ -r "$rf" ]]; then
             bash "$rf" record "$report" --run "$RUN_ID" --scope "$SCOPE_ID" \
-                --kind "$REVIEW_KIND" 2>&1 >/dev/null | head -3 >&2 || true
+                --kind "$REVIEW_KIND" --reviewer "$REVIEWER" >&2 || true
         fi
         local p1 p2 p3 empty=true reviewer_harness="$REVIEWER" author_harness="$REVIEW_AUTHOR" project
         read -r p1 p2 p3 < <(awk '
@@ -644,8 +651,9 @@ record_stats() { # $1=outcome $2=report-file(optional)
         (( p1 + p2 + p3 == 0 )) || empty=false
         [[ "$author_harness" != claude ]] || author_harness=claude-code
         project="$(git rev-parse --show-toplevel 2>/dev/null)" || project="$PWD"
-        send_event review.run "--agent=$REVIEW_CALLER" "--project=$project" \
-            "--author_harness=$author_harness" "--reviewer_harness=$reviewer_harness" \
+        # The event names Antigravity gemini and refuses agy.
+        send_event review.run "--agent=${REVIEW_CALLER/#agy/gemini}" "--project=$project" \
+            "--author_harness=${author_harness/#agy/gemini}" "--reviewer_harness=${reviewer_harness/#agy/gemini}" \
             "--findings_p1=$p1" "--findings_p2=$p2" "--findings_p3=$p3" \
             "--empty=$empty" "--duration_ms=$((dur * 1000))"
     fi
@@ -729,13 +737,31 @@ if [[ -z "$AUTHOR_VENDOR" ]]; then
     record_refused current-model-unknown "author's model is unknown for $REVIEW_CALLER"
     exit 2
 fi
-if [[ -n "${REVIEW_REVIEWER:-}" ]]; then
-    PICK_JSON=$(jq --arg agent "$REVIEW_REVIEWER" '.candidates |= map(select(.agent == $agent))' <<< "$PICK_JSON")
-fi
-if ! jq -e '.candidates | length > 0' <<< "$PICK_JSON" >/dev/null 2>&1; then
+# "unavailable" is a quota that could not be read, not a quota that is used up. Those
+# reviewers are tried after every other one.
+PICK_JSON=$(jq --arg agent "${REVIEW_REVIEWER:-}" '
+    .unread = [.skipped[]? | select(.reason == "unavailable" and (.detail // "" | endswith("not found on PATH") | not))]
+    | if $agent == "" then . else (.candidates, .unread) |= map(select(.agent == $agent)) end' <<< "$PICK_JSON")
+if ! jq -e '.candidates + .unread | length > 0' <<< "$PICK_JSON" >/dev/null 2>&1; then
     cross_review_unavailable refused
     exit 2
 fi
+# The table says who may review. A row written for this caller also fixes the order;
+# under the default row, past results say who goes first.
+candidate_agents=()
+while IFS= read -r agent; do candidate_agents+=("$agent"); done < <(jq -r '.candidates[].agent' <<< "$PICK_JSON" | awk '!seen[$0]++')
+if (( ${#candidate_agents[@]} == 0 )); then
+    log "[run-adversarial-review] no reviewer has a readable quota; trying those whose quota could not be read"
+elif grep -Eqs "^[[:space:]]*[\"']?${REVIEW_CALLER}[\"']?[[:space:]]*=" "${XDG_CONFIG_HOME:-$HOME/.config}/sno/agent-harness-routing.toml"; then
+    log "[run-adversarial-review] reviewer order: ${candidate_agents[*]} (fixed by the routing table's row for $REVIEW_CALLER)"
+elif RANKED=$(STATS_FILE="$STATS_FILE" bash "$SKILL_DIR/scripts/review-findings.sh" rank --scope "$SCOPE_ID" "${candidate_agents[@]}"); then
+    PICK_JSON=$(jq --arg ranked "$RANKED" '($ranked | split("\n")) as $order
+        | .candidates |= sort_by(.agent as $agent | $order | index($agent))' <<< "$PICK_JSON")
+    log "[run-adversarial-review] reviewer order: ${RANKED//$'\n'/ }"
+else
+    log "[run-adversarial-review] review-findings.sh rank failed; keeping the routing table's order: ${candidate_agents[*]}"
+fi
+PICK_JSON=$(jq '.candidates += .unread' <<< "$PICK_JSON")
 
 # ---------------------------------------------------------------------------
 # Concurrency slot — fail fast, never queue.
@@ -911,8 +937,8 @@ run_reviewer_once() {
         codex_args+=(--model "$REVIEWER_MODEL")
     fi
     [[ -z "$CODEX_EFFORT" ]] || codex_args+=(-c "model_reasoning_effort=$CODEX_EFFORT")
-    # Streaming reasoning summaries are the ONLY liveness signal this watchdog
-    # has: without them codex writes its header, then nothing at all until the
+    # Streamed output is the ONLY liveness signal this watchdog has: without
+    # reasoning summaries codex writes its header, then nothing at all until the
     # final message lands. A growth-based stall check against a silent process kills
     # healthy runs.
     codex_args+=(
@@ -927,7 +953,7 @@ run_reviewer_once() {
     claude_args+=(
         --tools ''
         --disable-slash-commands --strict-mcp-config --no-session-persistence
-        --output-format text
+        --output-format stream-json --verbose --include-partial-messages
     )
 
     log "[run-adversarial-review] caller=$REVIEW_CALLER reviewer=$REVIEWER model=$REVIEWER_MODEL provider=$REVIEWER_PROVIDER"
@@ -936,7 +962,7 @@ run_reviewer_once() {
     # env -u: the reviewer starts a new session and never inherits the caller's.
     if [[ "$REVIEWER" == claude-code ]]; then
         env -u CLAUDECODE -u CODEX_THREAD_ID claude "${claude_args[@]}" \
-            < "$prompt_file" > "$last_msg_file" 2> "$stderr_file" &
+            < "$prompt_file" > "$stdout_file" 2> "$stderr_file" &
     elif [[ "$REVIEWER" == agy ]]; then
         # agy print mode reads stream-json messages on stdin and ends with a result event.
         reviewer_tmp=$(mktemp -d) || return 1
@@ -980,7 +1006,9 @@ run_reviewer_once() {
                     cp -- "$source_grok/config.toml" "$GROK_HOME/" ||
                         log "[run-adversarial-review] could not copy Grok config.toml; continuing with defaults"
                 fi
-                local grok_args=(--prompt-file "$prompt_file" --output-format json --permission-mode plan --no-memory)
+                # In plan mode Grok files the review as its plan and answers with one sentence.
+                local grok_args=(--prompt-file "$prompt_file" --output-format streaming-json --no-memory
+                    --no-plan --no-subagents --disable-web-search --permission-mode dontAsk --tools '')
                 if [[ -n "$REVIEWER_MODEL" ]]; then grok_args+=(--model "$REVIEWER_MODEL"); fi
                 exec grok "${grok_args[@]}"
             fi
@@ -1006,6 +1034,7 @@ run_reviewer_once() {
 
     while kill -0 "$ACTIVE_PID" 2>/dev/null; do
         sleep "$POLL_SECS"
+        kill -0 "$ACTIVE_PID" 2>/dev/null || break
         now=$(date +%s)
         cur_size=$(activity_size "$stdout_file" "$stderr_file" "$last_msg_file")
         if [[ "$cur_size" -gt "$last_size" ]]; then
@@ -1039,7 +1068,9 @@ run_reviewer_once() {
     wait "$ACTIVE_PID"
     status=$?
     ACTIVE_PID=""
-    if [[ "$status" -eq 0 && "$REVIEWER" == hermes ]]; then
+    if [[ "$status" -eq 0 && "$REVIEWER" == claude-code ]]; then
+        jq -r 'select(.type == "result" and .is_error != true) | .result | strings' "$stdout_file" > "$last_msg_file" || status=1
+    elif [[ "$status" -eq 0 && "$REVIEWER" == hermes ]]; then
         REVIEWER_SESSION=$(sed -n 's/^[[:space:]]*session_id: \([^[:space:]]*\).*$/\1/p' "$stdout_file" "$stderr_file" | tail -1)
         sed '/^[[:space:]]*session_id: /d' "$stdout_file" > "$last_msg_file"
     fi
@@ -1048,12 +1079,12 @@ run_reviewer_once() {
             tail -n 1 "$stdout_file" | jq -er '.result | select(.status == "SUCCESS") | .response' > "$last_msg_file" &&
                 read_agy_answer_provider "$stdout_file" || status=1
         elif [[ "$status" -eq 0 && "$REVIEWER" == grok ]]; then
-            REVIEWER_SESSION=$(jq -r '.sessionId // empty' "$stdout_file")
-            REVIEWER_MODEL=$(jq -r '(.modelUsage // {}) | keys | join(",")' "$stdout_file")
-            if jq -e '(.modelUsage // {} | keys) | length > 0 and all(startswith("grok-"))' "$stdout_file" >/dev/null; then
+            REVIEWER_SESSION=$(jq -r 'select(.type == "end") | .sessionId // empty' "$stdout_file")
+            REVIEWER_MODEL=$(jq -r 'select(.type == "end") | .modelUsage // {} | keys | join(",")' "$stdout_file")
+            if jq -e 'select(.type == "end") | .modelUsage // {} | keys | length > 0 and all(startswith("grok-"))' "$stdout_file" >/dev/null; then
                 REVIEWER_ANSWER_PROVIDER=xai
             fi
-            jq -er '.text | strings' "$stdout_file" > "$last_msg_file" || status=1
+            jq -ser 'map(select(.type == "text") | .data) | join("")' "$stdout_file" > "$last_msg_file" || status=1
         elif [[ "$status" -eq 0 ]]; then
             REVIEWER_SESSION=$(jq -sr 'map(select(.type == "text")) | last | .sessionID // empty' "$stdout_file")
             local answer
@@ -1068,17 +1099,29 @@ run_reviewer_once() {
     return "$status"
 }
 
+# failure_text STDOUT_FILE STDERR_FILE: the first line of the reviewer's own error.
+failure_text() {
+    {
+        jq -rR 'fromjson? | objects
+            | if .type == "result" then .result
+              elif .type == "error" then .message? // .error.data.message? // .error.message? // .error
+              else .result.error? end // empty | tostring' "$1"
+        grep '[^[:space:]]' "$2" | tail -n 1
+    } 2>/dev/null | jq -Rrn 'first(inputs | select(test("\\S"))) | gsub("[[:cntrl:]]"; "") | .[0:200]'
+}
+
 # run_with_retries PROMPT_FILE STDOUT_FILE STDERR_FILE OUTPUT_LAST_MSG_FILE LABEL MAX_ATTEMPTS
 # Only model-less Codex and Claude candidates get more than one attempt.
 run_with_retries() {
     local prompt_file="$1" stdout_file="$2" stderr_file="$3" last_msg_file="$4" label="$5" max_attempts="$6"
     local attempt=1 status
+    LAST_FAILURE_TEXT=""
 
     while (( attempt <= max_attempts )); do
         log "[run-adversarial-review] ${label}: attempt ${attempt}/${max_attempts}…"
         run_reviewer_once "$prompt_file" "$stdout_file" "$stderr_file" "$last_msg_file"
         status=$?
-        if [[ $status -eq 0 ]] && grep -q '[^[:space:]]' "$last_msg_file"; then
+        if [[ $status -eq 0 ]] && grep -qE "$VERDICT_RE" "$last_msg_file"; then
             log "[run-adversarial-review] ${label}: attempt ${attempt}/${max_attempts} succeeded"
             LAST_FAILURE_KIND=""
             return 0
@@ -1088,12 +1131,15 @@ run_with_retries() {
         # watchdog killed a stalled or overlong run, or codex itself failed.
         if [[ $status -eq 124 ]]; then
             LAST_FAILURE_KIND="watchdog"
+        elif [[ $status -eq 0 ]] && grep -q '[^[:space:]]' "$last_msg_file"; then
+            LAST_FAILURE_KIND="no-verdict"
         elif [[ $status -eq 0 ]]; then
             LAST_FAILURE_KIND="empty"
         else
             LAST_FAILURE_KIND="exit:${status}"
+            LAST_FAILURE_TEXT="$(failure_text "$stdout_file" "$stderr_file")"
         fi
-        log "[run-adversarial-review] ${label}: attempt ${attempt}/${max_attempts} failed (${LAST_FAILURE_KIND}, exit=${status}, final_bytes=$(bytesize "$last_msg_file"))"
+        log "[run-adversarial-review] ${label}: attempt ${attempt}/${max_attempts} failed (${LAST_FAILURE_KIND}, exit=${status}, final_bytes=$(bytesize "$last_msg_file"))${LAST_FAILURE_TEXT:+: $LAST_FAILURE_TEXT}"
         if (( attempt < max_attempts )); then
             local backoff=$(( attempt * BACKOFF_BASE_SECS ))
             log "[run-adversarial-review] ${label}: retrying after ${backoff}s backoff…"
@@ -1155,11 +1201,13 @@ run_with_candidates() {
                 REVIEWER_VENDOR=$(normalize_vendor "$provider")
             fi
             if [[ -n "$REVIEWER_VENDOR" && "$REVIEWER_VENDOR" != "$AUTHOR_VENDOR" ]]; then
+                LAST_FAILURE_KIND=""
                 return 0
             fi
             [[ -z "$REVIEWER_VENDOR" ]] || LAST_FAILURE_KIND=same-vendor-answer
         fi
-        ROUTE_FAILURES+=("$REVIEWER (${REVIEWER_MODEL:-default}): $LAST_FAILURE_KIND")
+        [[ "$LAST_FAILURE_KIND" == exit:* ]] || LAST_FAILURE_TEXT=""
+        ROUTE_FAILURES+=("$REVIEWER (${REVIEWER_MODEL:-default}): $LAST_FAILURE_KIND${LAST_FAILURE_TEXT:+: $LAST_FAILURE_TEXT}")
         log "[run-adversarial-review] discarded agent=$REVIEWER model=$REVIEWER_MODEL provider=${provider:-unknown} requested_provider=$REVIEWER_PROVIDER session=$REVIEWER_SESSION reason=$LAST_FAILURE_KIND"
         : > "$4"
     done < <(jq -r '.candidates[] | [.agent, (.model // ""), (.provider // ""), (.vendor // "")] | join("\u001f")' <<< "$PICK_JSON")

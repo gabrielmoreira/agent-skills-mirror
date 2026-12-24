@@ -68,7 +68,7 @@ mkdir -p "$QUOTA_FIXTURES"
 printf '%s\n' '{"ok":true,"agent":"hermes","model":"gpt-test","provider":"openai-codex","model_vendor":"openai","vendor":{"verdict":"short_only","tightest_window":{"used_pct":99.0,"seconds_to_reset":123}}}' >"$QUOTA_FIXTURES/sender.json"
 printf '%s\n' '{"ok":true,"from":{"agent":"hermes","model":"gpt-test","provider":"openai-codex","vendor":"openai","verdict":"short_only"},"candidates":[{"agent":"hermes","model":"qwen-test","provider":"local-reason","vendor":"local:local-reason","in_place":true,"verdict":"unread"},{"agent":"claude-code","model":"sonnet-test","provider":"anthropic","vendor":"anthropic","in_place":false,"verdict":"go"}]}' >"$QUOTA_FIXTURES/pick.json"
 run() {
-  "$WATCH" --from "${FROM_OVERRIDE:-hermes}" --seat sender@host --state "$TMP/watch.state" --cwd "$REPO" --quota-cmd "$FAKE"
+  "$WATCH" --from "${FROM_OVERRIDE:-hermes}" --seat sender@host --state "$TMP/watch.state" --cwd "$REPO" --quota-cmd "$FAKE" "$@"
 }
 out=$(run)
 check "crossing includes ordered unread and next-agent candidates" 'ROTATE from=hermes seat=sender@host remaining=1%' "$out"
@@ -94,6 +94,18 @@ check "healthy tick reads no other agent" "1" "$(wc -l <"$QUOTA_LOG" | tr -d ' '
 for sender in claude-code codex agy grok opencode hermes; do
   check "accepts $sender sender" "HOLD from=$sender" "$(FROM_OVERRIDE="$sender" run)"
 done
+sed_i 's/used_pct":95/used_pct":50/' "$QUOTA_FIXTURES/sender.json"
+for pair in '08 8' '010 10'; do
+  read -r input expected <<<"$pair"
+  out=$(run --threshold-pct "$input")
+  if [[ "$out" == "HOLD from=hermes remaining=50% threshold=$expected%" ]]; then
+    printf 'PASS watch --threshold-pct %s\n' "$input"
+  else
+    printf 'FAIL watch --threshold-pct %s: got %q\n' "$input" "$out"
+    fail=1
+  fi
+done
+sed_i 's/used_pct":50/used_pct":95/' "$QUOTA_FIXTURES/sender.json"
 if "$WATCH" --from codex --to claude-code-code --seat sender@host --state "$TMP/x" --cwd "$REPO" --quota-cmd "$FAKE" >/dev/null 2>&1; then rc=0; else rc=$?; fi
 check "removed --to is rejected" "2" "$rc"
 printf 'rotated %s from=hermes to=claude-code remaining=1%% commits=1\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$TMP/watch.state"

@@ -68,7 +68,7 @@ Two looks in a row never use the same seat. A lens has two seats and the positio
 | Stage 3, Depth | the builder's cut hints | the `depth` challenge |
 | Stage 4, each polish pass | a loop judge | a loop challenge |
 | Stage 5 | the red run, and the ledger | the red run as usual, then the `properties` challenge |
-| Stage 6 | judge rounds: code, UI and UX, ship | the same rounds, each one a round challenge |
+| Stage 6 | the judge rounds | the same rounds, each one a round challenge |
 | A fill clock, each round | a loop judge | a loop challenge |
 | A fill clock, the Skeptic lens and the last stretch | one more judge round, and the judge before the finish | a round challenge, with the seat and the brief of its lens |
 | Stage 8 | `100x finish` | `100x finish`, which checks all of this |
@@ -112,7 +112,7 @@ For a polish pass or a fill round. Write `.100x/loops/<name>/ask.md` as the refe
 
 ## A round challenge
 
-Stage 6, up to `review.rounds`: the code and how it behaves, then the UI and UX, then the ship test. The owner's `5 rounds of judging` sets the number.
+Stage 6, up to `review.rounds`. With 1 or 2 rounds each one is the ship test over everything. With more: the code and how it behaves, then the UI and UX, then the ship test. The owner's `5 rounds of judging` sets the number.
 
 1. Commit. Stop your own dev server so its port is free.
 2. `100x brief` opens the round and writes the brief for the builder in another chair. `100x review-call` says which round and lens it is, and that nothing starts. `100x log review "solo round <n>, seat <who>" "self-review by design, no other model" "this chat"`.

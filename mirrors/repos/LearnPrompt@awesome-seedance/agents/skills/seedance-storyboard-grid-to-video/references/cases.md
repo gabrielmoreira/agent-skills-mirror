@@ -133,7 +133,7 @@ Create a 12-second 16:9 animated croissant-making sequence that follows the 8-sh
 
 ## E3 · Santa opens a golden perfume and flies over a snowy night city
 
-- Seedance 2.5 · creator: @Xaroon_x · heat: 71
+- Seedance 2.5 · creator: @Xaroon_x · heat: 70
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-create-a-spectacular-30-second-hollywood-quality-christmas-commercial-titled-s-becb1ad1b9b6) · [finished media](https://media.goodcase.ai/cases/b28cd61114e8.mp4) · [poster](https://media.goodcase.ai/cases/5f6125f159eb.jpg) · [original source](https://x.com/Xaroon_x/status/2130312395847238038)
 - Summary: Santa's got a magical Christmas surprise 🎅✨ Watch the festive magic come alive with Seedance 2.5 on @WizstarAI Pure Christmas wonder 🎄 #WizstarChristmas #Wizs…
 
@@ -252,7 +252,7 @@ Use the storyboard grid Image1 as the exact visual reference for character desig
 
 ## E6 · Ultra-Real Summer Home Video From a Master Reference
 
-- Seedance 2.5 · creator: @ElsaSofia__AI · heat: 53 · stability: 79
+- Seedance 2.5 · creator: @ElsaSofia__AI · heat: 52 · stability: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-made-with-seedance-2-5-in-1080p-bb09011ebea2) · [finished media](https://media.goodcase.ai/media/video/seedance-made-with-seedance-2-5-in-1080p-bb09011ebea2.mp4) · [poster](https://media.goodcase.ai/media/poster/seedance-made-with-seedance-2-5-in-1080p-bb09011ebea2.jpg) · [original source](https://x.com/ElsaSofia__AI/status/2096554912448659864)
 - Summary: Made with Seedance 2.5 in 1080p Duration: 30 seconds Aspect Ratio: 16:9 Prompt Ultra realistic personal summer home-video featuring Elsa. Use the provided Maste…
 

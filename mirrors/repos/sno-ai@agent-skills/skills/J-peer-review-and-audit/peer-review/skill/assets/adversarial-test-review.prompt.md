@@ -58,10 +58,21 @@ review. Delete them and answer the only question instead.
 
 ## Output
 
-Same structure the other reviews use: a verdict, then findings, each carrying a
-**Trigger** (the realistic sequence that reaches the problem), a **Consequence**
-(what a reader of this suite would wrongly believe, and what it costs), and a
-**Refutation** (an honest attempt to kill your own finding).
+Output Markdown in exactly this shape, with the `Verdict:` line and the bracketed
+words in English, no preamble:
+
+Target: <the files under review>
+Verdict: <approve | needs-attention>
+
+<one or two sentences: does the test prove what it claims?>
+
+Findings:
+- [<severity: critical|high|medium>] [fix-now] <short title> (<path>:<line_start>-<line_end>, confidence <0.00-1.00>)
+  Trigger: <the realistic sequence that reaches the problem>
+  Consequence: <what a reader of this suite would wrongly believe, and what it costs>
+  Refutation: <your honest attempt to kill this finding, and why it survives>
+
+Use `approve` only when there are no findings; then write "None." under "Findings:".
 
 **This is one pass.** There is no second round on a test file. Say everything
 worth saying now, and nothing that is not.

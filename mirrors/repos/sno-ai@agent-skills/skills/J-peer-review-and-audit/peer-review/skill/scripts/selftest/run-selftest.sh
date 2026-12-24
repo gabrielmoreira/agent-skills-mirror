@@ -57,8 +57,9 @@ case "${STUB_MODE:-ok}" in
     ok)    [[ -n "$out" ]] && printf 'Verdict: approve\n\nFindings:\n- [high] [fix-now] stub finding (src/stub.ts:1-2, confidence 0.90)\n' > "$out"; exit 0 ;;
     clean) [[ -n "$out" ]] && printf 'Verdict: approve\n\nFindings: none\n' > "$out"; exit 0 ;;
     debt)  [[ -n "$out" ]] && printf 'Verdict: approve\n\nFindings:\n- [medium] [debt] old issue (a.ts:3, confidence 0.50)\n' > "$out"; exit 0 ;;
+    chatty) printf 'I will review the inlined file from its ordinary paths first.\n' > "$out"; exit 0 ;;
     empty) [[ -n "$out" ]] && : > "$out"; exit 0 ;;          # clean exit, nothing written
-    fail)  exit 3 ;;
+    fail)  printf '%s\n' 'hook: SessionStart' "ERROR: You've hit your \"usage\" limit" >&2; exit 3 ;;
     hang)  sleep 300 ;;                                       # never writes, never exits
 esac
 STUB
@@ -213,7 +214,8 @@ cat > "$ROOT/bin/claude" <<'STUB'
 #!/usr/bin/env bash
 [[ "${1:-}" == auth ]] && exit 0    # the wrapper's logged-in probe
 cat >/dev/null
-printf 'Verdict: approve\n\nFindings: none\n\nstub-claude-report\n'
+for _ in $(seq "${STUB_CLAUDE_SECONDS:-0}"); do printf '{"type":"stream_event"}\n'; sleep 1; done
+printf '%s\n' '{"type":"result","is_error":false,"result":"Verdict: approve\n\nFindings: none\n\nstub-claude-report"}'
 STUB
 chmod +x "$ROOT/bin/claude"
 
@@ -223,6 +225,16 @@ sv_run() { # $1 = report path; run the wrapper as a Claude caller, extra env fro
     CODEX_EFFORT=stub-effort MAX_RETRIES=0 POLL_SECS=1 PROGRESS_SECS=1000 \
         bash "$REVIEW" "$TARGET" >/dev/null 2>&1
 }
+case_claude_streams() { # five seconds of work under a two-second stall limit
+    local rep="$ROOT/claude-streams.md"
+    REVIEW_CALLER=codex STALL_SECS_OVERRIDE=2 STUB_CLAUDE_SECONDS=5 REVIEW_OUTPUT_FILE="$rep" \
+        STUB_REVIEW_PICK='{"ok":true,"candidates":[{"agent":"claude-code","vendor":"anthropic"}]}' \
+        run_review "$TARGET" || return 1
+    grep -q 'stub-claude-report' "$rep" && ! grep -q 'stream_event' "$rep" || return 1
+    has '"outcome":"success","failure":""'
+}
+check "a Claude reviewer that streams its work outlives the stall limit" case_claude_streams
+
 case_cross_vendor_no_header() { # other vendor installed and logged in: used, no label
     local rep="$ROOT/sv-cross.md"
     STUB_MODE=ok sv_run "$rep" || return 1
@@ -291,7 +303,7 @@ case_agy_detected_from_agy() {
     env -u REVIEW_CALLER CLAUDECODE=1 STUB_MODE=ok "$ROOT/agy-proc/agy" \
         bash -c "$(declare -f agy_run); ROOT='$ROOT' REVIEW='$REVIEW' TARGET='$TARGET' OBSERVE_LOG='$OBSERVE_LOG' GEMINI_CAPTURE='$GEMINI_CAPTURE' agy_run '$ROOT/gemini-detect.md'" || return 1
     grep -q 'stub finding' "$ROOT/gemini-detect.md" || return 1
-    grep -Eq '^append review.run --agent=agy --project=/[^ ]+ --author_harness=agy --reviewer_harness=codex ' "$OBSERVE_LOG"
+    grep -Eq '^append review.run --agent=gemini --project=/[^ ]+ --author_harness=gemini --reviewer_harness=codex ' "$OBSERVE_LOG"
 }
 check "an agy caller is found from its agy process ahead of Claude's marker and is reviewed by Codex" case_agy_detected_from_agy
 case_agy_named_reviewer_agy() {
@@ -303,7 +315,7 @@ case_agy_named_reviewer_agy() {
     IFS='|' read -r run_cwd child < "$GEMINI_CAPTURE.env"
     [[ "$child" == 1 && "$run_cwd" != "$PWD" && ! -e "$run_cwd" ]] || return 1
     jq -e '.event == "user" and (.message.content | startswith("[sno-oneshot]") and contains("export const a = 1;"))' "$GEMINI_CAPTURE.stdin" >/dev/null || return 1
-    grep -Eq -- '--author_harness=claude-code --reviewer_harness=agy ' "$OBSERVE_LOG"
+    grep -Eq -- '--author_harness=claude-code --reviewer_harness=gemini ' "$OBSERVE_LOG"
 }
 check "a named agy reviewer runs agy read-only in an empty folder with the review as a stream-json message" case_agy_named_reviewer_agy
 
@@ -371,20 +383,22 @@ if [[ "$CONFIG_CASE" == with-config ]]; then
 else
     [[ ! -e "$HOME/.grok/config.toml" ]] || exit 11
 fi
-[[ "$1" == --prompt-file && "$3 $4 $5 $6 $7" == '--output-format json --permission-mode plan --no-memory' ]] || exit 12
+[[ "$1" == --prompt-file && " $* " == *' --output-format streaming-json '* && " $* " == *' --no-plan '* && " $* " != *' plan '* ]] || exit 12
 if [[ "$CONFIG_CASE" == default-model ]]; then
-    [[ $# == 7 ]] || exit 12
+    [[ " $* " != *' --model '* ]] || exit 12
 else
-    [[ "${8:-} ${9:-}" == '--model grok-fixture' && $# == 9 ]] || exit 12
+    [[ " $* " == *' --model grok-fixture '* ]] || exit 12
 fi
 grep -q '^\[sno-oneshot\]' "$2" || exit 13
-printf '%s\n' '{"text":"Verdict: approve\n\nFindings: none\n\nreview-from-grok","sessionId":"grok-1","modelUsage":{"grok-fixture":{}}}'
+printf '%s\n' '{"type":"thought","data":"private thinking"}' \
+    '{"type":"text","data":"Verdict: approve\n\nFindings: none\n\n"}' '{"type":"text","data":"review-from-grok"}' \
+    '{"type":"end","sessionId":"grok-1","modelUsage":{"grok-fixture":{}}}'
 STUB
     chmod +x "$ROOT/bin/grok"
     HOME="$home" GROK_HOME="$home/.grok" TEST_HOME="$home" CONFIG_CASE="$1" \
         REVIEW_REVIEWER=grok REVIEW_OUTPUT_FILE="$report" \
         STUB_REVIEW_PICK='{"ok":true,"candidates":[{"agent":"grok","provider":"xai","model":'$model',"vendor":"xai"}]}' \
-        run_review "$TARGET" && grep -q 'review-from-grok' "$report"
+        run_review "$TARGET" && [[ "$(cat "$report")" == $'Verdict: approve\n\nFindings: none\n\nreview-from-grok' ]]
 }
 check 'Grok reviews from an isolated home with its tied model' case_grok_reviewer with-config
 check 'Grok reviews without a model flag when its pick has no model' case_grok_reviewer default-model
@@ -479,6 +493,40 @@ check 'OpenCode reads comments and trailing commas in opencode.jsonc' case_openc
 check 'OpenCode warns and reviews with malformed settings' case_opencode_reviewer malformed '"judge-1"' acme/judge-1
 check 'OpenCode reviews when its config file is absent' case_opencode_reviewer without-config '"judge-1"' acme/judge-1
 
+case_next_round_new_reviewer() { # same files again: the reviewer that has not seen them goes first
+    local home="$ROOT/agy-rotation-home"
+    local pick='{"ok":true,"from":{"vendor":"anthropic"},"candidates":[{"agent":"codex","vendor":"openai"},{"agent":"agy","vendor":"google"}]}'
+    agy_transcript "$home" '{"type":"PLANNER_RESPONSE","model":"gemini-fixture"}' || return 1
+    STUB_REVIEW_PICK="$pick" REVIEW_OUTPUT_FILE="$ROOT/round-1.md" run_review "$TARGET" || return 1
+    HOME="$home" STUB_REVIEW_PICK="$pick" REVIEW_OUTPUT_FILE="$ROOT/round-2.md" KEEP=1 run_review "$TARGET" || return 1
+    [[ "$(jq -r 'select(.event == "end") | .reviewer' "$ledger" | paste -sd' ')" == 'codex agy' ]]
+}
+check "the second round of a scope goes to another reviewer" case_next_round_new_reviewer
+case_unread_quota_goes_last() { # the quota service failing is not a used-up quota
+    local home="$ROOT/agy-unread-home"
+    local skipped='"skipped":[{"agent":"codex","vendor":"openai","reason":"unavailable"},{"agent":"grok","vendor":"xai","reason":"no-quota"},{"agent":"hermes","vendor":"xai","reason":"unavailable","detail":"hermes command not found on PATH"}]'
+    agy_transcript "$home" '{"type":"PLANNER_RESPONSE","model":"gemini-fixture"}' || return 1
+    STUB_REVIEW_PICK='{"ok":true,"from":{"vendor":"anthropic"},"candidates":[],'"$skipped"'}' run_review "$TARGET" || return 1
+    has '"reviewer":"codex"' || return 1
+    HOME="$home" STUB_REVIEW_PICK='{"ok":true,"from":{"vendor":"anthropic"},"candidates":[{"agent":"agy","vendor":"google"}],'"$skipped"'}' \
+        run_review "$TARGET" || return 1
+    has '"reviewer":"agy"' || return 1
+    STUB_GEMINI=error HOME="$home" STUB_REVIEW_PICK='{"ok":true,"from":{"vendor":"anthropic"},"candidates":[{"agent":"agy","vendor":"google"}],'"$skipped"'}' \
+        run_review "$TARGET" || return 1
+    has '"reviewer":"codex"' && has 'agy (default): exit:1: boom'
+}
+check "a reviewer whose quota could not be read is tried last, one without quota never" case_unread_quota_goes_last
+case_own_row_keeps_order() { # a row written for the caller is the user's order, every round
+    local table="$XDG_CONFIG_HOME/sno/agent-harness-routing.toml" rc=0
+    printf '[agents.codex]\n[routes]\ndefault = [ { codex = 1 } ]\nclaude-code = [ { codex = 1 }, { agy = 1 } ]\n' > "$table"
+    local pick='{"ok":true,"from":{"vendor":"anthropic"},"candidates":[{"agent":"codex","vendor":"openai"},{"agent":"agy","vendor":"google"}]}'
+    STUB_REVIEW_PICK="$pick" REVIEW_OUTPUT_FILE="$ROOT/pinned-1.md" run_review "$TARGET" &&
+        STUB_REVIEW_PICK="$pick" REVIEW_OUTPUT_FILE="$ROOT/pinned-2.md" KEEP=1 run_review "$TARGET" || rc=$?
+    rm -f "$table"
+    [[ "$rc" -eq 0 && "$(jq -r 'select(.event == "end") | .reviewer' "$ledger" | paste -sd' ')" == 'codex codex' ]]
+}
+check "a routing row written for the caller keeps its order" case_own_row_keeps_order
+
 case_new_callers() {
     local caller="$1" capture="$ROOT/$1-pick" report="$ROOT/$1-caller.md"
     local args=(-u REVIEW_CALLER -u SNO_REACH_ADDR -u REVIEW_REVIEWER -u GROK_AGENT
@@ -519,14 +567,22 @@ case_empty() {
 }
 check "codex exiting clean with no report is recorded as failure=empty" case_empty
 
+case_no_verdict() { # an opening sentence and nothing else is not a review
+    local rc=0
+    STUB_MODE=chatty run_review "$TARGET" || rc=$?
+    [[ "$rc" -eq 2 ]] && has '"outcome":"failed","failure":"no-verdict"'
+}
+check "an answer without a verdict line is a failed review, not a clean one" case_no_verdict
+
 # ---- 3. codex failing is distinguished from producing nothing --------------
 case_exit() {
     local rc=0
     STUB_MODE=fail run_review "$TARGET" || rc=$?
     [[ "$rc" -eq 2 ]] || return 1
-    has '"failure":"exit:3"'
+    has '"failure":"exit:3"' || return 1
+    jq -e 'select(.event == "end") | .route_failures == ["codex (stub-model): exit:3: ERROR: You'"'"'ve hit your \"usage\" limit"]' "$ledger" >/dev/null
 }
-check "codex exiting nonzero is recorded as failure=exit:<n>, not empty" case_exit
+check "codex exiting nonzero is recorded as failure=exit:<n> with codex's own error" case_exit
 
 # ---- 4. the watchdog kill is recorded, not silent --------------------------
 case_watchdog() {
@@ -738,7 +794,7 @@ check "review-receipt.sh prints clean help with -h and --help" case_help \
 check "review-backfill.sh prints clean help with -h and --help" case_help \
     review-backfill.sh 'review-backfill.sh [--since <YYYY-MM-DD>] [--dry-run]'
 check "review-findings.sh prints clean help with -h and --help" case_help \
-    review-findings.sh 'review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--date <YYYY-MM-DD>]'
+    review-findings.sh 'review-findings.sh record <report.md> [--run <id>] [--scope <id>] [--kind <k>] [--reviewer <agent>] [--date <YYYY-MM-DD>]'
 check "run-adversarial-review.sh prints clean help with -h and --help" case_help \
     run-adversarial-review.sh 'run-adversarial-review.sh <file1> [<file2> ...]'
 
@@ -1106,6 +1162,14 @@ case_findings_set_empty_prefix() {
 check "set rejects an empty prefix without changing findings and accepts a real prefix" case_findings_set_empty_prefix
 
 # ---- 18. a successful review files its own findings, unprompted -------------
+case_findings_other_scripts() { # titles without Latin letters are separate findings
+    export FINDINGS_FILE="$ROOT/findings-scripts.jsonl"
+    printf -- '- [high] [fix-now] \xe5\x8f\xac\xe5\x9b\x9e\xe6\x97\xb6\xe9\x99\x90\xe6\xb2\xa1\xe6\x9c\x89\xe8\xa6\x86\xe7\x9b\x96\xe8\xbf\x9e\xe6\x8e\xa5 (a.ts:1, confidence 0.90)\n- [high] [fix-now] \xe5\xb9\xb6\xe5\x8f\x91\xe5\x86\x99\xe5\x85\xa5\xe4\xbc\x9a\xe4\xb8\xa2\xe6\x95\xb0\xe6\x8d\xae (a.ts:9, confidence 0.90)\n' > "$ROOT/scripts.md"
+    bash "$FINDINGS" record "$ROOT/scripts.md" 2>/dev/null || return 1
+    [[ "$(jq -r .title "$FINDINGS_FILE" | wc -l)" -eq 2 ]]
+}
+check "two findings in one file with Chinese titles are two rows" case_findings_other_scripts
+
 case_findings_wired() {
     local store="$ROOT/findings-wired.jsonl"
     : > "$store"
@@ -1299,6 +1363,38 @@ case_plan_journey_cap() {
     has '"override":"manual-override-2"'
 }
 check "a journey gets five planning judgments total; the sixth is refused unless a reason overrides" case_plan_journey_cap
+
+# ---- past results decide the reviewer order --------------------------------
+case_rank_learns() {
+    local dir="$ROOT/rank" now agent n
+    mkdir -p "$dir"; : > "$dir/stats.jsonl"
+    now="$(date -Iseconds)"
+    export FINDINGS_FILE="$dir/findings.jsonl"
+    rank() { STATS_FILE="$dir/stats.jsonl" bash "$FINDINGS" rank codex agy grok | paste -sd' '; }
+    [[ "$(rank)" == 'codex agy grok' ]] || return 1                 # no history: the given order
+    for agent in codex agy grok; do
+        for n in 1 2 3 4; do
+            printf '{"ts":"%s","event":"end","run":"%s-%s","scope":"s","outcome":"success","reviewer":"%s","reviewer_model":"","route_failures":[]}\n' \
+                "$now" "$agent" "$n" "$agent" >> "$dir/stats.jsonl"
+            printf 'Verdict: needs-attention\n\n- [high] [fix-now] %s bug %s (a.ts:%s, confidence 0.90)\n' "$agent" "$n" "$n" > "$dir/r.md"
+            bash "$FINDINGS" record "$dir/r.md" --run "$agent-$n" --reviewer "$agent" 2>"$dir/record.err" || return 1
+            grep -q "set [0-9a-f]* <accepted|rejected> .* $agent bug $n" "$dir/record.err" || return 1
+            [[ -r "$(sed -n 's/^  bash \(.*\) set .*/\1/p' "$dir/record.err")" ]] || return 1   # runnable from any folder
+        done
+    done
+    [[ "$(rank)" == 'codex agy grok' ]] || return 1                 # unruled findings prove nothing
+    jq -r '[.id, .reviewers[0]] | @tsv' "$FINDINGS_FILE" | while read -r n agent; do
+        case "$agent" in grok) n="$n accepted" ;; codex) n="$n rejected" ;; agy) [[ "$n" < 8 ]] && n="$n accepted" || n="$n rejected" ;; esac
+        # shellcheck disable=SC2086 # id and status are two words
+        bash "$FINDINGS" set $n 2>/dev/null
+    done
+    [[ "$(rank)" == 'grok agy codex' ]] || { rank; return 1; }
+    STATS_FILE="$dir/stats.jsonl" bash "$FINDINGS" scores | grep -Eq '^grok +4 +4 +0 +4 +0$' || return 1
+    printf '{"ts":"%s","event":"end","run":"x","outcome":"failed","reviewer":"grok","reviewer_model":"","route_failures":["codex (default): no-quota","grok (default): exit:1: boom"]}\n' "$now" >> "$dir/stats.jsonl"
+    STATS_FILE="$dir/stats.jsonl" bash "$FINDINGS" scores | grep -Eq '^grok +4 +4 +1 +4 +0$'
+}
+check "confirmed findings move a reviewer up, wrong ones move it down, failures are counted" case_rank_learns
+export FINDINGS_FILE="$ROOT/findings-default.jsonl"
 
 printf '1..%d\n' "$tests"
 [[ "$failures" -eq 0 ]] || { printf '%d failure(s)\n' "$failures" >&2; exit 1; }

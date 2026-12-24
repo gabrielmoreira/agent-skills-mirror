@@ -9,7 +9,7 @@ compatibility: Works best with a question tool (AskUserQuestion or the harness's
 
 Turn a rough request into an agreed **brief** before any work starts. Run it in the conversation with the person, since the brief is agreed with them. The brief holds:
 
-- **Goal**: what the person wants to be true afterwards, in one sentence. Every later subagent brief states it before its task, the pull request's Why section opens with it, and the final report says where the work ended against it.
+- **Goal**: what the person wants to be true afterwards, in one sentence. Every later subagent brief states it before its task, the pull request's Summary leads with it, and the final report says where the work ended against it.
 - **Change**: the smallest change that meets the goal.
 - **Out of scope**: the nearby work that stays as it is.
 - **Done-check**: a condition that can fail: a command, a test, or an observation someone can make ("`pnpm test src/cart.test.ts` passes, with a new case for an empty cart"). "It works" cannot fail, so it is no done-check.

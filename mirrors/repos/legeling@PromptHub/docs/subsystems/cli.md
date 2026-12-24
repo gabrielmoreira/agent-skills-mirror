@@ -19,6 +19,7 @@
 | CLI 入口与版本 | `apps/cli/src/index.ts`、`packages/core/src/cli/run.ts`、`packages/core/src/cli/types.ts` | 可执行入口、命令分发与 `CLI_VERSION` 运行时版本常量 |
 | Prompt 命令 | `packages/core/src/cli/prompt-command.ts`、`packages/core/src/cli/prompt-store-command.ts`、`packages/core/src/cli/prompt-utils.ts` | `prompt` 增删改查、中文标题前缀检索、标签筛选、变量渲染复制、版本 diff 与回滚，以及 `prompt store search\|show\|install` 官方精选与社区公开商店命令（含导入溯源与匿名设备哈希） |
 | 资产命令 | `packages/core/src/cli/skill-command.ts`、`packages/core/src/cli/skill-npx-command.ts`、`packages/core/src/cli/rules-command.ts`、`packages/core/src/cli/mcp-command.ts`、`packages/core/src/cli/mcp-version-command.ts`、`packages/core/src/cli/plugin-command.ts` | Skill（含 `npx skills` 双向导入/导出）、Rules、MCP（含版本历史）与 Plugin 命令行管理 |
+| 本地只读 MCP 服务 | `packages/core/src/cli/serve-mcp-command.ts`、`packages/core/src/cli/serve-mcp-protocol.ts`、`packages/core/src/cli/serve-mcp-store.ts` | `prompthub serve-mcp` 零外部依赖 JSON-RPC 2.0 over stdio 只读 MCP Server、4 只读工具与 `prompts/list\|get`、私密目录子树强隔离及短生命周期只读 SQLite 访问 |
 | 社区投稿命令 | `packages/core/src/cli/share-command.ts`、`packages/core/src/cli/share-assets.ts`、`packages/core/src/community-share/snapshot-builder.ts`、`packages/core/src/community-share/standalone-assets.ts`、`packages/core/src/community-share/store-lock.ts` | `prompthub share` 全 5 类资产一条命令快速投稿与 `list` / `update` / `remove` 管理（共享脱敏快照、直投资产解析、跨进程资产/台账互斥锁与 `secrets/community-shares.json` 双向台账） |
 | Agent 与环境命令 | `packages/core/src/cli/agent-command.ts`、`packages/core/src/cli/agent-assets.ts`、`packages/core/src/cli/doctor-command.ts`、`packages/core/src/cli/workspace-command.ts`、`packages/core/src/cli/sync-command.ts` | Agent 列表/配置、健康检查（`doctor`）、工作区导入导出与同步命令 |
 | Agent 注册表 | `packages/shared/constants/platforms.ts`、`packages/shared/constants/agent-definitions/index.ts`、`packages/shared/constants/agent-platform-capabilities.ts` | 平台 ID、全局规则文件、Skill/MCP/Plugin 支持能力矩阵 |
@@ -58,9 +59,10 @@
 - StepCode（`stepcode`，阶跃星辰）作为独立内置 Agent 接入（内置 Agent 计数达到 53）：经 `packages/core/src/stepcode-paths.ts` 按 `$STEP_CODING_AGENT_DIR`（严格绝对路径，`configDir = dirname($STEP_CODING_AGENT_DIR)`、`agentDir = $STEP_CODING_AGENT_DIR`）→ `$STEPCODE_CONFIG_DIR`（严格绝对路径或无 `..` 路径穿越的相对目录名拼于主目录下，`agentDir = <configDir>/agent`）→ 默认 `~/.stepcode`（Windows `%USERPROFILE%\.stepcode`）统一解析配置根与规则目录（全链路函数回调防 `$&`、POSIX 禁 `~\`、Win 强制盘符/UNC、拒绝 NUL/普通文件/不安全软链）。基于 `stepfun-ai/Step-Code 3ba89e0c` 实证，全局规则 `stepcode-global` 管理 `<agentDir>/AGENTS.md` 并复用 `globalRuleOverrideFile: "AGENTS.override.md"` 只读覆写提醒，无实证用户级 Skills/MCP 文件故诚实声明 `skillsSupported: false` 与 `mcpSupported: false`（CLI `agent configure stepcode --skills-path` / `--mcp-path` 均以 `UNSUPPORTED_AGENT_OPTION` 退出 2 拒配，不进入 Skills/MCP 目标），原生配置列出 `config.toml`、`models.json`、`agent/AGENTS.md`（存在 `$STEP_CODING_AGENT_DIR` 时自动同步为 `<$STEP_CODING_AGENT_DIR>/AGENTS.md`），CLI 命令为 `step`；桌面端探测链路（`apps/desktop/src/main/services/stepcode-platform-detection.ts`）核验非软链 `config.toml`/`models.json`/`<agentDir>/AGENTS.md`/`<agentDir>/AGENTS.override.md` 判 `installed`，仅 PATH 存在真实非空具可执行权限的 `step` CLI（兼容 Homebrew/`npm -g` 软链，拒绝断链、0 字节与 `0644`；若宿主机安装有同名非 StepCode `step` 工具如 Smallstep CLI 且未初始化配置目录，仅会归入可区分的 `cli-only` 而不会误判 `installed`）判 `cli-only`；CLI `agent` / `rules` 全链路一致操作 `stepcode`。
 - PI-Desktop（`pi-desktop`，`vastsa/pi-desktop`）作为独立内置 Agent 接入（内置 Agent 计数达到 54，Wave 5 7 刀收官）：经 `packages/core/src/pi-desktop-paths.ts` 按 `$PI_DESKTOP_AGENTS_DIR`（严格绝对路径、函数回调防 `$&`、POSIX 禁 `~\`、Win 强制盘符/UNC、拦截 `~/../` 穿越/NUL/普通文件/不安全软链）→ 默认 `~/.agents`（Windows `%USERPROFILE%\.agents`）解析 Agents 根目录；Skills 位于 `<agentsDir>/skills`；全局规则 `pi-desktop-global` 固定指向 `~/.pi/agent/AGENTS.md`（Windows `%USERPROFILE%\.pi\agent\AGENTS.md`，与 Pi 共享且不受 `PI_CODING_AGENT_DIR` 影响；若 `~/.pi/agent/` 已存在用户自建 `CLAUDE.md` 且无 `AGENTS.md`，新建 `AGENTS.md` 会被 Pi 优先加载），经 `globalRuleRootDirByOs` / `resolvedGlobalRulePath` / `externalFileOverrides` 保证桌面概览、配置编辑器、Rules 工作台与 CLI `agent get` 100% 统一；原生目录型 MCP 位于 `<agentsDir>/servers/<id>.json`（经 `packages/core/src/mcp-pi-desktop-dir.ts` 与 `mcp-pi-desktop-ops.ts` 支持 `stdio` 与 `streamable-http`→`http`，拒绝 SSE 与非法/穿越服务名，支持两轮加密暂停/恢复与坏 JSON/非 UTF-8/0444/软链 fail-closed）；Provider/Sessions/Usage 诚实保持 `planned`/`unsupported`；桌面端探测链路（`apps/desktop/src/main/services/pi-desktop-platform-detection.ts`）严禁将通用 `~/.agents`、其他助手写入的 `~/.agents/skills` 或 Pi 独有的 `~/.pi/agent/AGENTS.md` 误判为已安装，仅在核验非软链 macOS `PI-Desktop.app`（Bundle ID `net.aiuo.pi-desktop`）、Windows `PI-Desktop.exe`、专属数据目录 `pi.sqlite`（`$PI_DESKTOP_DATA_DIR` → `storage-location.json` → `~/.pi-desktop`）或合法 `<agentsDir>/servers/*.json` 时判 `installed`；CLI `agent` / `rules` / `mcp` / `skill` 全链路一致操作 `pi-desktop`。
 
-### 3.3 Prompt 中文标题前缀检索
+### 3.3 Prompt 全文子串检索与 `--` 终结符
 
-- `prompt list` / `prompt search` 在调用 `PromptDB.search` 时启用中文标题前缀匹配（`matchHanTitlePrefix = true`），既支持输入汉字标题前缀命中多条结果，又保留英文/字面词精确语义与 `--tag` 组合过滤。
+- `prompt search` 经 `PromptDB.search` 统一复用 `buildPromptKeywordFilterSql`，覆盖标题、描述、中英系统/用户提示词、备注与 `tags` JSON 元素，支持中日韩任意子串（含句中与结尾）、英文大小写不敏感子串、LIKE 特殊字符安全转义（`%` / `_` / `\`）、空字节拦截、多词跨字段严格 `AND`（支持引号包裹或空格分隔多位置词）以及 `--tags` / `--scope` / `--folder-id` / `--favorite` 等结构化过滤组合。
+- 全局选项解析（`run.ts`）与子命令帮助检测（`prompt-command.ts`）遇到首个 `--` 终结符即停止消费其后参数并原样透传；`prompt search` 将 `--` 后的全部字面量与前半段普通位置词按空格合并为多词 `AND` 关键词（例如 `prompthub prompt search -- --full`、`prompthub prompt search --tags 晚班 -- --ar 16:9`），避免以 `--` 开头的关键词被误解析为选项或静默丢失。
 
 ### 3.4 `npx skills` 命令行导入与反向导出
 
@@ -97,6 +99,20 @@
   - 发远端请求前先校验 `secrets/` 与台账真实可写；若目录只读或在远端创建成功后落盘突发失败，立即返回 `SHARE_LOCAL_STORE_ERROR`（退出码 `5`），后者自动使用刚返回的管理 Token 撤回远端条目并在错误详情中如实报告回滚状态（绝不泄露明文 Token）。
   - 命中明文 API Key、私钥、广告外链、本机隐私路径或越界软链一律返回 `SHARE_SECURITY_BLOCKED`（退出码 `4`）并附可读修复建议；若同一本地资产已发布，重复执行 `share <kind>` 返回 `CONFLICT`（退出码 `4`）并提示改用 `prompthub share update <shareId>`；更新/下架时目标服务源不匹配返回 `SHARE_ORIGIN_MISMATCH`（退出码 `4`），绝不向错源发送管理 Token。
 
+### 3.8 本地只读 stdio MCP Server（`prompthub serve-mcp`）
+
+- 顶级命令 `prompthub serve-mcp`（支持全局 `--data-dir` / `--app-data-dir` 与 `prompthub serve-mcp --help`，与 `prompthub mcp <crud>` 互不冲突）采用零第三方 SDK 依赖的 JSON-RPC 2.0 over stdio（NDJSON，兼容 `\r\n`）实现，供 Claude Code、Cursor、Codex、Claude Desktop 等外部 AI 客户端按需拉起并检索/渲染本机 PromptHub 资产库。
+- 支持协议方法：`initialize`（协商兼容 `2025-03-26` / `2024-11-05`，返回 `capabilities: { tools: {}, prompts: {} }` 与 `serverInfo: { name: "prompthub", version: CLI_VERSION }`）、`notifications/initialized`（通知不回包）、`ping`、`tools/list`、`tools/call`、`prompts/list` 与 `prompts/get`。
+- 严格暴露 4 个只读工具，禁止任何写入、删除、分享或公开发布能力：
+  - `search_prompts`：按多词关键词（复用 `#31` 跨字段严格 `AND` 检索）、标签、目录或类型检索，返回有界摘要（默认 20、上限 50）；
+  - `get_prompt`：按精确 ID 或标题返回完整 Prompt 与变量定义，绝不暴露本机绝对文件路径；
+  - `render_prompt`：复用 `@prompthub/shared/utils/prompt-variables` 统一变量引擎渲染（默认值、内联选项、系统变量与 `{{CLIPBOARD}}`），缺失必填变量返回结构化错误 `MISSING_REQUIRED_VARIABLES`；
+  - `list_folders`：列出全部非私密、非隐藏目录及可见 Prompt 数量。
+- 安全、隐私与并发防锁边界：
+  - **私密目录 100% 强制隔离**：任何 `isPrivate` 目录及其嵌套子目录下的 Prompt 在 `list_folders`、`search_prompts`、`get_prompt`、`render_prompt`、`prompts/list`、`prompts/get` 中均彻底不可见；直接按 ID 或标题查询私密项统一返回 `Prompt not found`，绝不泄露存在性、名称或数量。
+  - **短生命周期只读 SQLite**：每次请求按需校验 `storage-maintenance.json` 并以 `{ readOnly: true }` 打开数据库、查询完毕立即 `close()`，不长期持有写锁或 `.clients` 租约，不阻塞桌面端写入且下次调用即可读到最新变更；收到 `stdin` EOF、`SIGINT` 或 `SIGTERM` 时优雅退出且零残留锁文件。
+  - **输出纯净与防 DoS**：运行期间屏蔽 `console.log`/`info`/`warn`/`debug`，确保 `stdout` 仅输出单行合法 JSON-RPC 响应，诊断日志全部走 `stderr`；支持非空 JSON-RPC 批量请求数组（单批上限 100 项，空数组与超限批次返回 `-32600`，纯通知批次不回包）；请求 `id` 严格按 MCP 规范仅接受字符串或整数；4 个工具按 `additionalProperties: false` 严格拒绝未知字段（`-32602`）；单行正文上限 1 MiB（不含行尾 `\r\n` / `\n`，流式丢弃超限字节并回 `-32600`），对非法 JSON（`-32700`）、未知方法（`-32601`）与非法参数（`-32602`）均安全返回规范错误且不崩溃。
+
 ---
 
 ## 4. 重要约束与故障语义
@@ -118,10 +134,12 @@ pnpm --dir apps/cli exec vitest run \
   tests/prompt.test.ts \
   tests/prompt-store.test.ts \
   tests/share.test.ts \
+  tests/serve-mcp.test.ts \
   tests/agent-root-distribution.test.ts
 
-# Core Agent 设置升级与迁移测试
+# Core Agent 设置升级、迁移与 serve-mcp 协议测试
 pnpm --dir packages/core exec vitest run \
   tests/agent-settings-upgrade.test.ts \
-  tests/agent-resource-schema.test.ts
+  tests/agent-resource-schema.test.ts \
+  tests/serve-mcp.test.ts
 ```

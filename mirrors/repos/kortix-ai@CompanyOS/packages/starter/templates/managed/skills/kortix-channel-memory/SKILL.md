@@ -7,6 +7,8 @@ metadata:
 
 <skill name="kortix-channel-memory">
 
+With `memory_v2` on, use `kortix-memory` for workspace, agent, and personal pages. This skill still describes the channel itself.
+
 <folders>
 A thread in a channel or a DM has memory: Markdown files in Drive. People
 read and edit the same files in the channel's or DM's Memory tab. Nothing is

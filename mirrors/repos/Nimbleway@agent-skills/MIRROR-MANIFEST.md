@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Nimbleway/agent-skills` — 26 default patterns, 0 followed patterns, 192 file(s) materialized.
+Mirror of `Nimbleway/agent-skills` — 26 default patterns, 0 followed patterns, 193 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Nimbleway/agent-skills` — 26 default patterns, 0 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 192 |
+| Files         | 193 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -172,85 +172,86 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 111 | ✓ | [`skills/meeting-prep/references/nimble-playbook.md`](skills/meeting-prep/references/nimble-playbook.md) |
 | 112 | ✓ | [`skills/meeting-prep/references/profile-and-onboarding.md`](skills/meeting-prep/references/profile-and-onboarding.md) |
 | 113 | ✓ | [`skills/meeting-prep/SKILL.md`](skills/meeting-prep/SKILL.md) |
-| 114 | ✓ | [`skills/nimble-databricks-data-products/assets/nimble-logo.png`](skills/nimble-databricks-data-products/assets/nimble-logo.png) |
-| 115 | ✓ | [`skills/nimble-databricks-data-products/references/app-cookbook.md`](skills/nimble-databricks-data-products/references/app-cookbook.md) |
-| 116 | ✓ | [`skills/nimble-databricks-data-products/references/branding.md`](skills/nimble-databricks-data-products/references/branding.md) |
-| 117 | ✓ | [`skills/nimble-databricks-data-products/references/dashboard-cookbook.md`](skills/nimble-databricks-data-products/references/dashboard-cookbook.md) |
-| 118 | ✓ | [`skills/nimble-databricks-data-products/references/databricks-skills.md`](skills/nimble-databricks-data-products/references/databricks-skills.md) |
-| 119 | ✓ | [`skills/nimble-databricks-data-products/references/extract-templates.md`](skills/nimble-databricks-data-products/references/extract-templates.md) |
-| 120 | ✓ | [`skills/nimble-databricks-data-products/references/install-nimble-integration.md`](skills/nimble-databricks-data-products/references/install-nimble-integration.md) |
-| 121 | ✓ | [`skills/nimble-databricks-data-products/references/preflight.md`](skills/nimble-databricks-data-products/references/preflight.md) |
-| 122 | ✓ | [`skills/nimble-databricks-data-products/scripts/build_dashboard.py`](skills/nimble-databricks-data-products/scripts/build_dashboard.py) |
-| 123 | ✓ | [`skills/nimble-databricks-data-products/scripts/ingest.sh`](skills/nimble-databricks-data-products/scripts/ingest.sh) |
-| 124 | ✓ | [`skills/nimble-databricks-data-products/SKILL.md`](skills/nimble-databricks-data-products/SKILL.md) |
-| 125 | ✓ | [`skills/nimble-web-expert/README.md`](skills/nimble-web-expert/README.md) |
-| 126 | ✓ | [`skills/nimble-web-expert/references/batch-patterns.md`](skills/nimble-web-expert/references/batch-patterns.md) |
-| 127 | ✓ | [`skills/nimble-web-expert/references/error-handling.md`](skills/nimble-web-expert/references/error-handling.md) |
-| 128 | ✓ | [`skills/nimble-web-expert/references/nimble-agents/reference.md`](skills/nimble-web-expert/references/nimble-agents/reference.md) |
-| 129 | ✓ | [`skills/nimble-web-expert/references/nimble-crawl/reference.md`](skills/nimble-web-expert/references/nimble-crawl/reference.md) |
-| 130 | ✓ | [`skills/nimble-web-expert/references/nimble-extract-templates/reference.md`](skills/nimble-web-expert/references/nimble-extract-templates/reference.md) |
-| 131 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/browser-actions.md`](skills/nimble-web-expert/references/nimble-extract/browser-actions.md) |
-| 132 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/browser-investigation.md`](skills/nimble-web-expert/references/nimble-extract/browser-investigation.md) |
-| 133 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/network-capture.md`](skills/nimble-web-expert/references/nimble-extract/network-capture.md) |
-| 134 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/parsing-schema.md`](skills/nimble-web-expert/references/nimble-extract/parsing-schema.md) |
-| 135 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/reference.md`](skills/nimble-web-expert/references/nimble-extract/reference.md) |
-| 136 | ✓ | [`skills/nimble-web-expert/references/nimble-map/reference.md`](skills/nimble-web-expert/references/nimble-map/reference.md) |
-| 137 | ✓ | [`skills/nimble-web-expert/references/nimble-search/reference.md`](skills/nimble-web-expert/references/nimble-search/reference.md) |
-| 138 | ✓ | [`skills/nimble-web-expert/references/nimble-search/search-focus-modes.md`](skills/nimble-web-expert/references/nimble-search/search-focus-modes.md) |
-| 139 | ✓ | [`skills/nimble-web-expert/references/nimble-tasks/reference.md`](skills/nimble-web-expert/references/nimble-tasks/reference.md) |
-| 140 | ✓ | [`skills/nimble-web-expert/references/recipes.md`](skills/nimble-web-expert/references/recipes.md) |
-| 141 | ✓ | [`skills/nimble-web-expert/rules/nimble-web-expert.mdc`](skills/nimble-web-expert/rules/nimble-web-expert.mdc) |
-| 142 | ✓ | [`skills/nimble-web-expert/rules/output.md`](skills/nimble-web-expert/rules/output.md) |
-| 143 | ✓ | [`skills/nimble-web-expert/rules/setup.md`](skills/nimble-web-expert/rules/setup.md) |
-| 144 | ✓ | [`skills/nimble-web-expert/SKILL.md`](skills/nimble-web-expert/SKILL.md) |
-| 145 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart-dark.svg`](skills/onboard-your-agent/assets/benchmark-chart-dark.svg) |
-| 146 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart-light.svg`](skills/onboard-your-agent/assets/benchmark-chart-light.svg) |
-| 147 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart.svg`](skills/onboard-your-agent/assets/benchmark-chart.svg) |
-| 148 | ✓ | [`skills/onboard-your-agent/assets/build.py`](skills/onboard-your-agent/assets/build.py) |
-| 149 | ✓ | [`skills/onboard-your-agent/assets/onboarding-inline.html`](skills/onboard-your-agent/assets/onboarding-inline.html) |
-| 150 | ✓ | [`skills/onboard-your-agent/assets/onboarding.html`](skills/onboard-your-agent/assets/onboarding.html) |
-| 151 | ✓ | [`skills/onboard-your-agent/assets/onboarding.png`](skills/onboard-your-agent/assets/onboarding.png) |
-| 152 | ✓ | [`skills/onboard-your-agent/references/benchmark.md`](skills/onboard-your-agent/references/benchmark.md) |
-| 153 | ✓ | [`skills/onboard-your-agent/SKILL.md`](skills/onboard-your-agent/SKILL.md) |
-| 154 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart-dark.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart-dark.svg) |
-| 155 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart-light.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart-light.svg) |
-| 156 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart.svg) |
-| 157 | ✓ | [`skills/onboard-your-gtm-agent/assets/build.py`](skills/onboard-your-gtm-agent/assets/build.py) |
-| 158 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding-inline.html`](skills/onboard-your-gtm-agent/assets/onboarding-inline.html) |
-| 159 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding.html`](skills/onboard-your-gtm-agent/assets/onboarding.html) |
-| 160 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding.png`](skills/onboard-your-gtm-agent/assets/onboarding.png) |
-| 161 | ✓ | [`skills/onboard-your-gtm-agent/references/benchmark.md`](skills/onboard-your-gtm-agent/references/benchmark.md) |
-| 162 | ✓ | [`skills/onboard-your-gtm-agent/SKILL.md`](skills/onboard-your-gtm-agent/SKILL.md) |
-| 163 | ✓ | [`skills/people-research/agents/buying-committee-map.json`](skills/people-research/agents/buying-committee-map.json) |
-| 164 | ✓ | [`skills/people-research/agents/contact-job-change-monitor.json`](skills/people-research/agents/contact-job-change-monitor.json) |
-| 165 | ✓ | [`skills/people-research/agents/people-discovery.json`](skills/people-research/agents/people-discovery.json) |
-| 166 | ✓ | [`skills/people-research/agents/person-brief.json`](skills/people-research/agents/person-brief.json) |
-| 167 | ✓ | [`skills/people-research/SKILL.md`](skills/people-research/SKILL.md) |
-| 168 | ✓ | [`skills/portfolio-monitoring/SKILL.md`](skills/portfolio-monitoring/SKILL.md) |
-| 169 | ✓ | [`skills/seo-intel/references/ai-platform-profiles.md`](skills/seo-intel/references/ai-platform-profiles.md) |
-| 170 | ✓ | [`skills/seo-intel/references/ai-visibility-agent-prompt.md`](skills/seo-intel/references/ai-visibility-agent-prompt.md) |
-| 171 | ✓ | [`skills/seo-intel/references/audit-agent-prompt.md`](skills/seo-intel/references/audit-agent-prompt.md) |
-| 172 | ✓ | [`skills/seo-intel/references/content-gap-agent-prompt.md`](skills/seo-intel/references/content-gap-agent-prompt.md) |
-| 173 | ✓ | [`skills/seo-intel/references/github-seo-checks.md`](skills/seo-intel/references/github-seo-checks.md) |
-| 174 | ✓ | [`skills/seo-intel/references/keyword-research-agent-prompt.md`](skills/seo-intel/references/keyword-research-agent-prompt.md) |
-| 175 | ✓ | [`skills/seo-intel/references/memory-and-distribution.md`](skills/seo-intel/references/memory-and-distribution.md) |
-| 176 | ✓ | [`skills/seo-intel/references/nimble-playbook.md`](skills/seo-intel/references/nimble-playbook.md) |
-| 177 | ✓ | [`skills/seo-intel/references/profile-and-onboarding.md`](skills/seo-intel/references/profile-and-onboarding.md) |
-| 178 | ✓ | [`skills/seo-intel/references/seo-audit-checks.md`](skills/seo-intel/references/seo-audit-checks.md) |
-| 179 | ✓ | [`skills/seo-intel/references/seo-extraction-prompt.md`](skills/seo-intel/references/seo-extraction-prompt.md) |
-| 180 | ✓ | [`skills/seo-intel/references/serp-query-patterns.md`](skills/seo-intel/references/serp-query-patterns.md) |
-| 181 | ✓ | [`skills/seo-intel/references/wf-ai-visibility.md`](skills/seo-intel/references/wf-ai-visibility.md) |
-| 182 | ✓ | [`skills/seo-intel/references/wf-competitor-keywords.md`](skills/seo-intel/references/wf-competitor-keywords.md) |
-| 183 | ✓ | [`skills/seo-intel/references/wf-content-gap.md`](skills/seo-intel/references/wf-content-gap.md) |
-| 184 | ✓ | [`skills/seo-intel/references/wf-github-seo.md`](skills/seo-intel/references/wf-github-seo.md) |
-| 185 | ✓ | [`skills/seo-intel/references/wf-keyword-research.md`](skills/seo-intel/references/wf-keyword-research.md) |
-| 186 | ✓ | [`skills/seo-intel/references/wf-rank-tracker.md`](skills/seo-intel/references/wf-rank-tracker.md) |
-| 187 | ✓ | [`skills/seo-intel/references/wf-site-audit.md`](skills/seo-intel/references/wf-site-audit.md) |
-| 188 | ✓ | [`skills/seo-intel/SKILL.md`](skills/seo-intel/SKILL.md) |
-| 189 | ✓ | [`skills/talent-sourcing/references/memory-and-distribution.md`](skills/talent-sourcing/references/memory-and-distribution.md) |
-| 190 | ✓ | [`skills/talent-sourcing/references/nimble-playbook.md`](skills/talent-sourcing/references/nimble-playbook.md) |
-| 191 | ✓ | [`skills/talent-sourcing/references/profile-and-onboarding.md`](skills/talent-sourcing/references/profile-and-onboarding.md) |
-| 192 | ✓ | [`skills/talent-sourcing/SKILL.md`](skills/talent-sourcing/SKILL.md) |
+| 114 | ✓ | [`skills/monitor-supply-chain-risks/SKILL.md`](skills/monitor-supply-chain-risks/SKILL.md) |
+| 115 | ✓ | [`skills/nimble-databricks-data-products/assets/nimble-logo.png`](skills/nimble-databricks-data-products/assets/nimble-logo.png) |
+| 116 | ✓ | [`skills/nimble-databricks-data-products/references/app-cookbook.md`](skills/nimble-databricks-data-products/references/app-cookbook.md) |
+| 117 | ✓ | [`skills/nimble-databricks-data-products/references/branding.md`](skills/nimble-databricks-data-products/references/branding.md) |
+| 118 | ✓ | [`skills/nimble-databricks-data-products/references/dashboard-cookbook.md`](skills/nimble-databricks-data-products/references/dashboard-cookbook.md) |
+| 119 | ✓ | [`skills/nimble-databricks-data-products/references/databricks-skills.md`](skills/nimble-databricks-data-products/references/databricks-skills.md) |
+| 120 | ✓ | [`skills/nimble-databricks-data-products/references/extract-templates.md`](skills/nimble-databricks-data-products/references/extract-templates.md) |
+| 121 | ✓ | [`skills/nimble-databricks-data-products/references/install-nimble-integration.md`](skills/nimble-databricks-data-products/references/install-nimble-integration.md) |
+| 122 | ✓ | [`skills/nimble-databricks-data-products/references/preflight.md`](skills/nimble-databricks-data-products/references/preflight.md) |
+| 123 | ✓ | [`skills/nimble-databricks-data-products/scripts/build_dashboard.py`](skills/nimble-databricks-data-products/scripts/build_dashboard.py) |
+| 124 | ✓ | [`skills/nimble-databricks-data-products/scripts/ingest.sh`](skills/nimble-databricks-data-products/scripts/ingest.sh) |
+| 125 | ✓ | [`skills/nimble-databricks-data-products/SKILL.md`](skills/nimble-databricks-data-products/SKILL.md) |
+| 126 | ✓ | [`skills/nimble-web-expert/README.md`](skills/nimble-web-expert/README.md) |
+| 127 | ✓ | [`skills/nimble-web-expert/references/batch-patterns.md`](skills/nimble-web-expert/references/batch-patterns.md) |
+| 128 | ✓ | [`skills/nimble-web-expert/references/error-handling.md`](skills/nimble-web-expert/references/error-handling.md) |
+| 129 | ✓ | [`skills/nimble-web-expert/references/nimble-agents/reference.md`](skills/nimble-web-expert/references/nimble-agents/reference.md) |
+| 130 | ✓ | [`skills/nimble-web-expert/references/nimble-crawl/reference.md`](skills/nimble-web-expert/references/nimble-crawl/reference.md) |
+| 131 | ✓ | [`skills/nimble-web-expert/references/nimble-extract-templates/reference.md`](skills/nimble-web-expert/references/nimble-extract-templates/reference.md) |
+| 132 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/browser-actions.md`](skills/nimble-web-expert/references/nimble-extract/browser-actions.md) |
+| 133 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/browser-investigation.md`](skills/nimble-web-expert/references/nimble-extract/browser-investigation.md) |
+| 134 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/network-capture.md`](skills/nimble-web-expert/references/nimble-extract/network-capture.md) |
+| 135 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/parsing-schema.md`](skills/nimble-web-expert/references/nimble-extract/parsing-schema.md) |
+| 136 | ✓ | [`skills/nimble-web-expert/references/nimble-extract/reference.md`](skills/nimble-web-expert/references/nimble-extract/reference.md) |
+| 137 | ✓ | [`skills/nimble-web-expert/references/nimble-map/reference.md`](skills/nimble-web-expert/references/nimble-map/reference.md) |
+| 138 | ✓ | [`skills/nimble-web-expert/references/nimble-search/reference.md`](skills/nimble-web-expert/references/nimble-search/reference.md) |
+| 139 | ✓ | [`skills/nimble-web-expert/references/nimble-search/search-focus-modes.md`](skills/nimble-web-expert/references/nimble-search/search-focus-modes.md) |
+| 140 | ✓ | [`skills/nimble-web-expert/references/nimble-tasks/reference.md`](skills/nimble-web-expert/references/nimble-tasks/reference.md) |
+| 141 | ✓ | [`skills/nimble-web-expert/references/recipes.md`](skills/nimble-web-expert/references/recipes.md) |
+| 142 | ✓ | [`skills/nimble-web-expert/rules/nimble-web-expert.mdc`](skills/nimble-web-expert/rules/nimble-web-expert.mdc) |
+| 143 | ✓ | [`skills/nimble-web-expert/rules/output.md`](skills/nimble-web-expert/rules/output.md) |
+| 144 | ✓ | [`skills/nimble-web-expert/rules/setup.md`](skills/nimble-web-expert/rules/setup.md) |
+| 145 | ✓ | [`skills/nimble-web-expert/SKILL.md`](skills/nimble-web-expert/SKILL.md) |
+| 146 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart-dark.svg`](skills/onboard-your-agent/assets/benchmark-chart-dark.svg) |
+| 147 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart-light.svg`](skills/onboard-your-agent/assets/benchmark-chart-light.svg) |
+| 148 | ✓ | [`skills/onboard-your-agent/assets/benchmark-chart.svg`](skills/onboard-your-agent/assets/benchmark-chart.svg) |
+| 149 | ✓ | [`skills/onboard-your-agent/assets/build.py`](skills/onboard-your-agent/assets/build.py) |
+| 150 | ✓ | [`skills/onboard-your-agent/assets/onboarding-inline.html`](skills/onboard-your-agent/assets/onboarding-inline.html) |
+| 151 | ✓ | [`skills/onboard-your-agent/assets/onboarding.html`](skills/onboard-your-agent/assets/onboarding.html) |
+| 152 | ✓ | [`skills/onboard-your-agent/assets/onboarding.png`](skills/onboard-your-agent/assets/onboarding.png) |
+| 153 | ✓ | [`skills/onboard-your-agent/references/benchmark.md`](skills/onboard-your-agent/references/benchmark.md) |
+| 154 | ✓ | [`skills/onboard-your-agent/SKILL.md`](skills/onboard-your-agent/SKILL.md) |
+| 155 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart-dark.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart-dark.svg) |
+| 156 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart-light.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart-light.svg) |
+| 157 | ✓ | [`skills/onboard-your-gtm-agent/assets/benchmark-chart.svg`](skills/onboard-your-gtm-agent/assets/benchmark-chart.svg) |
+| 158 | ✓ | [`skills/onboard-your-gtm-agent/assets/build.py`](skills/onboard-your-gtm-agent/assets/build.py) |
+| 159 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding-inline.html`](skills/onboard-your-gtm-agent/assets/onboarding-inline.html) |
+| 160 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding.html`](skills/onboard-your-gtm-agent/assets/onboarding.html) |
+| 161 | ✓ | [`skills/onboard-your-gtm-agent/assets/onboarding.png`](skills/onboard-your-gtm-agent/assets/onboarding.png) |
+| 162 | ✓ | [`skills/onboard-your-gtm-agent/references/benchmark.md`](skills/onboard-your-gtm-agent/references/benchmark.md) |
+| 163 | ✓ | [`skills/onboard-your-gtm-agent/SKILL.md`](skills/onboard-your-gtm-agent/SKILL.md) |
+| 164 | ✓ | [`skills/people-research/agents/buying-committee-map.json`](skills/people-research/agents/buying-committee-map.json) |
+| 165 | ✓ | [`skills/people-research/agents/contact-job-change-monitor.json`](skills/people-research/agents/contact-job-change-monitor.json) |
+| 166 | ✓ | [`skills/people-research/agents/people-discovery.json`](skills/people-research/agents/people-discovery.json) |
+| 167 | ✓ | [`skills/people-research/agents/person-brief.json`](skills/people-research/agents/person-brief.json) |
+| 168 | ✓ | [`skills/people-research/SKILL.md`](skills/people-research/SKILL.md) |
+| 169 | ✓ | [`skills/portfolio-monitoring/SKILL.md`](skills/portfolio-monitoring/SKILL.md) |
+| 170 | ✓ | [`skills/seo-intel/references/ai-platform-profiles.md`](skills/seo-intel/references/ai-platform-profiles.md) |
+| 171 | ✓ | [`skills/seo-intel/references/ai-visibility-agent-prompt.md`](skills/seo-intel/references/ai-visibility-agent-prompt.md) |
+| 172 | ✓ | [`skills/seo-intel/references/audit-agent-prompt.md`](skills/seo-intel/references/audit-agent-prompt.md) |
+| 173 | ✓ | [`skills/seo-intel/references/content-gap-agent-prompt.md`](skills/seo-intel/references/content-gap-agent-prompt.md) |
+| 174 | ✓ | [`skills/seo-intel/references/github-seo-checks.md`](skills/seo-intel/references/github-seo-checks.md) |
+| 175 | ✓ | [`skills/seo-intel/references/keyword-research-agent-prompt.md`](skills/seo-intel/references/keyword-research-agent-prompt.md) |
+| 176 | ✓ | [`skills/seo-intel/references/memory-and-distribution.md`](skills/seo-intel/references/memory-and-distribution.md) |
+| 177 | ✓ | [`skills/seo-intel/references/nimble-playbook.md`](skills/seo-intel/references/nimble-playbook.md) |
+| 178 | ✓ | [`skills/seo-intel/references/profile-and-onboarding.md`](skills/seo-intel/references/profile-and-onboarding.md) |
+| 179 | ✓ | [`skills/seo-intel/references/seo-audit-checks.md`](skills/seo-intel/references/seo-audit-checks.md) |
+| 180 | ✓ | [`skills/seo-intel/references/seo-extraction-prompt.md`](skills/seo-intel/references/seo-extraction-prompt.md) |
+| 181 | ✓ | [`skills/seo-intel/references/serp-query-patterns.md`](skills/seo-intel/references/serp-query-patterns.md) |
+| 182 | ✓ | [`skills/seo-intel/references/wf-ai-visibility.md`](skills/seo-intel/references/wf-ai-visibility.md) |
+| 183 | ✓ | [`skills/seo-intel/references/wf-competitor-keywords.md`](skills/seo-intel/references/wf-competitor-keywords.md) |
+| 184 | ✓ | [`skills/seo-intel/references/wf-content-gap.md`](skills/seo-intel/references/wf-content-gap.md) |
+| 185 | ✓ | [`skills/seo-intel/references/wf-github-seo.md`](skills/seo-intel/references/wf-github-seo.md) |
+| 186 | ✓ | [`skills/seo-intel/references/wf-keyword-research.md`](skills/seo-intel/references/wf-keyword-research.md) |
+| 187 | ✓ | [`skills/seo-intel/references/wf-rank-tracker.md`](skills/seo-intel/references/wf-rank-tracker.md) |
+| 188 | ✓ | [`skills/seo-intel/references/wf-site-audit.md`](skills/seo-intel/references/wf-site-audit.md) |
+| 189 | ✓ | [`skills/seo-intel/SKILL.md`](skills/seo-intel/SKILL.md) |
+| 190 | ✓ | [`skills/talent-sourcing/references/memory-and-distribution.md`](skills/talent-sourcing/references/memory-and-distribution.md) |
+| 191 | ✓ | [`skills/talent-sourcing/references/nimble-playbook.md`](skills/talent-sourcing/references/nimble-playbook.md) |
+| 192 | ✓ | [`skills/talent-sourcing/references/profile-and-onboarding.md`](skills/talent-sourcing/references/profile-and-onboarding.md) |
+| 193 | ✓ | [`skills/talent-sourcing/SKILL.md`](skills/talent-sourcing/SKILL.md) |
 
 ---
 

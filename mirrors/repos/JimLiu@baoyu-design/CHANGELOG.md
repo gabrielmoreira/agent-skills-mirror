@@ -8,6 +8,43 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.35.0] - 2026-12-22
+
+Send a doc to WeChat, Feishu, Google Docs or a program of your own, a new Share dialog, pages that can use your camera and microphone once you allow it, and a plugin for Trae.
+
+### Added
+
+- Docs: send a doc from **Export → Send to**, with `open-artifacts send`, or by an agent you let share. It goes with a title, summary, cover and the service’s own fields, says what did not come along, and can update what was sent last time.
+- **Settings → Send targets** and `open-artifacts send targets`: the accounts and programs a doc can go to. Keys stay on this computer and are shown by their last four characters, an agent can never set one up, and **Test** says what is wrong before anything is sent. See [docs/send.md](docs/send.md).
+- WeChat gets a draft through its official API, and nothing is published. Charts, diagrams, SVGs and cropped pictures go as PNGs, links to other sites become notes at the end, and code and wide tables scroll sideways on a phone.
+- Feishu and Google Docs take the Word export with your own sign-in; a Google Doc can be updated in place.
+- A program of your own can be a send target ([how to write one](docs/integrating/send-program.md)). The Docs type also exports `article` (HTML with its pictures in a folder) and `facts` for programs.
+- Docs: **Copy HTML** where the doc has a public address, such as on a site, with every picture at an address of its own.
+- Pages: a page that declares camera, microphone, speech recognition, screen sharing, MIDI, motion or location can use it after you press **Allow**. **Permissions** in the title menu takes it back. Desktop gives the camera, microphone and location to artifacts on your computer.
+- Trae: `open-artifacts agents install trae`, or Desktop’s **Agent plugins** page, installs the plugin and its hooks, and the release has `open-artifacts-trae.zip`. Checked so far in Trae 3.6.38 on macOS (international): the plugin loads and its tools connect.
+
+### Changed
+
+- **Share** is a dialog in the middle of the window. A gear opens its Settings, with the title and the thumbnail (take a screenshot, upload, drag or paste a picture).
+- **Export** lists each format once: a click exports with the default named on the row, and the menu at its end has the other sizes, papers and ranges. The less used formats are under **More formats and apps**.
+- Docs: charts and drawings in Word, PDF and downloads are sharper and use the font the page shows them in.
+
+### Fixed
+
+- Docs: a click on a tab link opens that tab.
+- Docs: Markdown bold, italic or struck words that open on code or an escaped character end where they were closed.
+- Editors: a long task no longer leaves a page without what its host gives it, such as a Sheet showing “Open this Sheet in the host.”
+- Windows: writing a doc, a Sheet or a page’s comments while another process writes it no longer fails now and then with “EPERM: operation not permitted”.
+
+### Integrators
+
+- New harness profile `trae` (MCP with `--no-workspace`, `claude-code` hooks, `wakesIdle: false`).
+- Shell messages: `devices`, `devices_r` and `devices_changed` carry a page’s device requests to the Shell, which answers `unavailable` for a device its own document cannot delegate. A host that frames the Shell must delegate a device for pages to use it.
+- `ChromeFormat.variants` now share the format’s row: pressing the row exports the first variant that is not disabled, so put the usual one first.
+- A host that keeps artifact details itself (`setDetailsHost`): they are now on the Share panel’s Settings page and **Edit thumbnail**; the callbacks are the same.
+- MCP tools: a `send` call with `to` needs `may.modify`, and `Artifact` is marked `openWorldHint` once agents may send to a target.
+- Share services: a doc’s revision can carry `_pictures/<key>.png`, and for other sites to show them their answers must not send a `Cross-Origin-Resource-Policy` of `same-origin` or `same-site`. See [the share service spec](docs/spec/share-service.md).
+
 ## [0.34.2] - 2026-12-22
 
 Anonymous statistics you can turn off, install counts for official templates, one prompt behind a template's start form, documents and canvases that reopen where you left off, and cards in chat that do more.
@@ -1789,6 +1826,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.35.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.2...v0.35.0
 [0.34.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.1...v0.34.2
 [0.34.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.0...v0.34.1
 [0.34.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.33.1...v0.34.0

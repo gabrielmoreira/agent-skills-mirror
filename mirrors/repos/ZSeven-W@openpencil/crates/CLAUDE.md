@@ -24,12 +24,14 @@ crates/
 ├── op-host-web/          Browser bundle entry: wasm32-unknown-unknown cdylib, pure-Rust WebGPU/WebGL2 (`wgpu-backend`, zero CanvasKit)
 ├── op-host-desktop/      Desktop binary `openpencil-desktop` (`casement`/`winit` + `wgpu`); also shares CLI/MCP/`--serve-web` dispatch via `op-host-services`
 ├── op-cli/               `op` command-line tool
+├── op-video/             Embedded video: MP4/MOV container reading (wasm32-clean) + desktop H.264 pictures, film strips and FFmpeg-backed import
 ├── op-util/              Dependency-free leaf: shared collaboration-id grammar + hex-colour / JSON / XML helpers
 ├── op-brand/             Pure brand extraction: website HTML/CSS (fetcher injected) or screenshot pixels → shadcn-vocabulary design variables + design.md (`BrandKit`); applied via `EditorState::apply_brand_kit` (one undo step), MCP `brand_extract`, `op brand:extract`, Studio Home 加链接
 └── …                     op-mcp / op-ai / op-ai-skills / op-codegen / op-orchestrator / op-figma /
                           op-git / op-opmerge / op-pen-loader / op-design-lint / op-config-store /
                           op-process-io / op-acp / op-i18n / op-rpc-transport / op-smoke /
-                          op-host-services / op-host-web-server / op-html / op-auth-bridge / op-studio-web-sdk / op-render-export
+                          op-host-services / op-host-web-server / op-html / op-auth-bridge / op-studio-web-sdk / op-render-export /
+                          op-board-renderer (headless community renderer, `deploy/board-renderer/`)
 ```
 
 `op-util` is the workspace's single source for the collaboration namespace/id
@@ -123,15 +125,15 @@ Mutators on `Document`:
 | PropertyPanel     | Right rail — 设计/代码 tabs + 10 sections + interactive inputs (X/Y/W/H/R, hex, stroke width) + flex/size toggles + fill-type picker | `property_panel.rs` + the `property_panel_*.rs` family + `property_panel/`, `property_panel_snapshot/`, `property_panel_tests/` |
 | AIChatPlaceholder | Floating — chat with drag + 4-corner snap + collapse pill                                                                            | `ai_chat_panel.rs`                                                                                                                      |
 | LocalePicker      | TopBar Globe-button dropdown (15 native names + Check)                                                                               | `locale_picker.rs`                                                                                                                      |
-| StatusBar         | Floating bottom-right — zoom controls + the motion timeline toggle (film glyph, desktop editor only)                                 | `status_bar.rs`                                                                                                                         |
-| MotionTimeline    | Docked under the canvas (toggle: StatusBar film or `M`) — one screen's animations for one trigger on absolute time: screen dropdown, tabs, play/loop/zoom, ruler, tree-indented lanes with property sub-tracks, playhead; top-edge height drag | `motion_timeline.rs` (view) + `_rows.rs` + `_layout.rs` (one walk for paint + hit) + `_paint.rs` + `_flow.rs` (shared input) + `canvas_paint_scene.rs` |
+| StatusBar         | Floating bottom-right — zoom controls + the prototype connection controls (desktop editor only)                                 | `status_bar.rs`                                                                                                                         |
+| MotionTimeline    | Docked under the canvas (toggle: Toolbar film, desktop editor only, or `M`) — one screen's animations for one trigger on absolute time: screen dropdown, tabs, play/loop/zoom, ruler with the “Add media” menu, tree-indented lanes with property sub-tracks, sound strips and video lanes (film strip, trim grips, a picked stretch with its cut / keep bar), split / mute / delete of the picked video part, playhead; top-edge height drag | `motion_timeline.rs` (view) + `_rows.rs` + `_layout.rs` (one walk for paint + hit) + `_header.rs` / `_add.rs` / `_audio.rs` / `_video.rs` / `_range.rs` / `_menu.rs` + `_paint.rs` + `_flow.rs` (shared input) + `canvas_paint_scene.rs` + `video_frames.rs` |
 | icons             | lucide d-string library (50+ icons; 24×24 viewBox stroke art)                                                                        | `icons.rs`                                                                                                                              |
 | brand_icons       | Claude / OpenAI / Gemini / Copilot / Antigravity / Grok filled logos + OpenCode primitive logo                                      | `brand_icons.rs`                                                                                                                        |
 | ColorPicker       | HSV overlay (Cmd-Shift-C or fill/stroke swatch click) — sat/value box + hue strip + hex input                                        | `color_picker.rs`                                                                                                                       |
 | LayerContextMenu  | Right-click overlay on layer rows + page tabs (Rename / Duplicate / Delete / Group / Ungroup / Lock / Hide; subset on page tabs)     | `layer_context_menu.rs`                                                                                                                 |
 | AgentSettings     | Cmd+, modal — 880×640 with sidebar nav (Agents / MCP / Images / System) + scrollable right pane                                      | `agent_settings_panel.rs` + `agent_settings_{i18n,images,mcp,system}.rs`                                                                |
 | theme             | shadcn-dark palette tokens (incl. `canvas_surface`)                                                                                  | `theme.rs`                                                                                                                              |
-| i18n              | 15 canonical locale catalogs, 2,327 direct keys each, sharded main → `_git` → `_panel` → `_collab` → `_model3d` in the `op-i18n` crate                       | `op-i18n/src/i18n/{en,zh_cn,zh_tw,ja,ko,fr,es,de,pt,ru,hi,tr,th,vi,id}{,_git,_panel,_collab,_model3d}.rs`                                                 |
+| i18n              | 15 canonical locale catalogs, 2,419 direct keys each, sharded main → `_git` → `_panel` → `_collab` → `_model3d` in the `op-i18n` crate                       | `op-i18n/src/i18n/{en,zh_cn,zh_tw,ja,ko,fr,es,de,pt,ru,hi,tr,th,vi,id}{,_git,_panel,_collab,_model3d}.rs`                                                 |
 
 ## Theme + i18n
 
@@ -329,6 +331,10 @@ MP4 uses the shared `op-motion-export` frame clock and in-process Rust H.264 enc
 
 The Live Canvas CLI exports an authored layer or board as GIF, APNG, numbered PNG frames in a ZIP, or MP4. For example, `op export --item hero --output reveal.apng --format apng --clip reveal --fps 30`. The export samples one trigger on a fixed crop and includes the exact end frame. Use `--duration-ms` to choose the export length for a looping clip.
 
+Exports take 1–120 fps. GIF stops at 60, because its frame delays are whole hundredths of a second.
+
+Document curves are clamped to [0, 1] and cannot overshoot. A bounce is a `motion_spring::Spring` sampled into linear keyframes, so Play, exports and older versions show it without a new easing kind. Movement without a bounce uses two keyframes on `motion_spring::SETTLE`. When a preset or a generated-design recipe (`motion_recipe_shapes.rs`) changes shape, keep recognising the old one: `earlier_animation` names existing presets, `is_earlier_recipe` lets a recipe be replaced.
+
 The full MCP catalog adds motion reads, presets, animation and transition edits, motion preference, frame samples, and export. `get_motion_frames` returns a PNG image and the timestamp and pixel bounds of each cell. The built-in design loop uses the same read, preset, and image-sampling tools.
 
 Container `audioTracks` embed recordings and generated narration in `.op`.
@@ -338,6 +344,20 @@ The desktop timeline offers audio import and system or natural online voiceover
 for selected text.
 Its play clock drives prepared audio playback; MP4 export muxes the same tracks.
 FFmpeg/ffprobe are required for media IO. See `op-audio/README.md` for details.
+
+**Video on the timeline.** An image layer whose `video.segments` is non-empty
+is an edited video: its parts are pieces of the one recording embedded in
+`video.src`, and its `src` is the poster. One without segments only references
+a recording for Preview. `op-editor-core/src/video_{tracks,edit,import}.rs` own
+the model and the undoable edits; adding one declares `formatVersion` 1.3.
+A stretch of a video picked by dragging over the film (`video_range.rs`,
+`motion_timeline_range.rs`) can be cut out, kept alone or muted; what follows
+a cut moves up. Its title band moves a part and a click on the film seeks.
+Hosts supply pictures through `video_frames::set_canvas_pictures` and
+`set_film_strips` (desktop: `op-video` threads in `video_host.rs`; web:
+`<video>` elements in `web_video/`). Its sound joins the audio mix, and MP4
+export draws and mixes the parts. Play mode, HTML and Lottie show the poster,
+touch devices cannot edit it, and shared sessions refuse the edits.
 
 Web's `apply_press` runs the same order with two extra tiers split out (`press_import_locale_tiers`, `press_variables_tiers`, `press_font_and_picker_tiers`) because its overlay set differs; the relative priority is identical.
 
@@ -476,7 +496,10 @@ Review threads live in the document (`PenDocument.comments`, jian schema `commen
 
 - **Commands:** `EditorCommand::Comment(CommentCommand)` (`op-editor-core/src/comments.rs`). Validation lives on the `CommentLookup` trait, implemented by `EditorState` and the detached `CommentSnapshot` MCP tools capture. Producers supply id + time (wasm has no clock). Comment edits are ordinary undo steps.
 - **MCP:** `list_comments` (archived hidden unless `include_archived` / `status`), `get_comment`, `add_comment`, `reply_comment`, `set_comment_status` in `op-mcp/src/comment_tools.rs`; the CLI reaches them through the generic `op <tool> key=value`.
-- **GUI:** shared state/transitions in `op-editor-core/src/comment_ui.rs`, widgets `comment_pins.rs` / `comment_popover.rs` / `comment_flow.rs`, host arms `widget_host/comments.rs`. Toolbar button or `C` arms comment mode. Pins paint right after the canvas and hit-test first in the canvas tier; the popover paints at the bottom of the top-most overlay band and hit-tests right after the HTML-import diagnostics notice. The popover input sits in `active_text_input` above the image popovers. In a collaboration session comment edits are refused (`RootMetadata`).
+- **GUI:** shared state/transitions in `op-editor-core/src/comment_ui.rs`, widgets `comment_pins.rs` / `comment_popover.rs` / `comment_flow.rs`, host arms `widget_host/comments.rs`. Toolbar button or `C` arms comment mode. Pins paint right after the canvas and hit-test first in the canvas tier; the popover paints at the bottom of the top-most overlay band and hit-tests right after the HTML-import diagnostics notice. The popover input sits in `active_text_input` above the image popovers. The eye button (shown while a thread is active), the popover and `Shift+C` hide every comment; arming comment mode shows them again.
+- **Clocks:** hosts pass `host_now_ms()` (time since start, for carets and notices) and `host_wall_ms()` (Unix epoch) separately. Messages and thread ids use the wall clock. Older files may hold start-relative times, which the popover leaves undated.
+- **Authors:** `comment_author.rs` matches a message's name against the session roster for colour and picture, else derives initials and a colour from the name.
+- **Collaboration:** `comments` is a shared document setting (`op-collab/src/document_field.rs`), merged thread by thread in `op-editor-core/src/comments_merge.rs`: messages written at once are all kept, and undo removes only its author's. Owners that understand it use session ids starting `session-xl-comments-`; in an older owner's session a comment edit is rolled back with a notice.
 
 ## Canonical `.op` / `.pen` loader (v0.8.0+)
 

@@ -482,8 +482,8 @@ broken change, not a partial one. `apps/mobile` runs `useSession` from
 `@kortix/sdk/react`: a browser global used unguarded in that import graph
 (`document`, `window.location`, `sessionStorage`, `crypto.randomUUID`) is a
 crash on a phone. A host with no DOM events reports foreground, online and a
-manual retry through `notifyHostSignal`; it observes the stream for sounds,
-haptics and a live-updates indicator through `subscribeRuntimeStream`.
+manual retry through `notifyHostSignal`; it observes the stream for sounds and
+haptics through `subscribeRuntimeStream`.
 
 > **Do not add a second reconnect loop.** Before the seam existed, mobile kept
 > 856 lines reimplementing reconnect/backoff/heartbeat/coalescing beside the

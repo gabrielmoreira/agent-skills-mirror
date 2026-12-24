@@ -3,7 +3,7 @@
  * integrated loudness ffmpeg's EBU R 128 meter reads, and PCM written as a WAV file (tests and cut effects).
  */
 import type { Runtime } from '../../runtime';
-import { FfmpegError, runFfmpeg } from '../media/ffmpeg';
+import { FfmpegError, runFfmpeg, type RunResult } from '../media/ffmpeg';
 import { ANALYSIS_RATE } from './measure';
 
 /** The longest sound measured: a reference longer than this is read to here (20 min is 106 MB of samples). */
@@ -27,8 +27,11 @@ export const decodeMono = async (rt: Runtime, file: string, rate = ANALYSIS_RATE
 };
 
 /** The integrated loudness of a file in LUFS (EBU R 128), or undefined when ffmpeg gives none (a sound shorter than its 0.4 s gate, or silence). */
-export const integratedLoudness = async (rt: Runtime, file: string): Promise<number | undefined> => {
-  const r = await runFfmpeg(rt, ['-nostats', '-i', file, '-vn', '-map', '0:a:0', '-af', 'ebur128=framelog=quiet', '-f', 'null', '-']);
+export const integratedLoudness = (rt: Runtime, file: string): Promise<number | undefined> => integratedLoudnessOf((args) => runFfmpeg(rt, args), ['-i', file]);
+
+/** The same of any input: its ffmpeg arguments, and its bytes when it is piped in. */
+export const integratedLoudnessOf = async (run: (args: string[], stdin?: Uint8Array) => Promise<RunResult>, input: readonly string[], stdin?: Uint8Array): Promise<number | undefined> => {
+  const r = await run(['-nostats', ...input, '-vn', '-map', '0:a:0', '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], stdin);
   const summary = r.stderr.slice(r.stderr.lastIndexOf('Integrated loudness:'));
   const value = Number(/I:\s*(-?[\d.]+)\s*LUFS/.exec(summary)?.[1]);
   return r.code === 0 && Number.isFinite(value) && value > -70 ? Math.round(value * 10) / 10 : undefined;

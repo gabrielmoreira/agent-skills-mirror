@@ -35,7 +35,7 @@ Photorealistic live-action quality, cinematic composition, natural human movemen
 
 ## E2 · Close-up shifting from a closed eye to glossy red lips and fingers
 
-- Seedance 2.0 · creator: @bobolv235824 · heat: 95
+- Seedance 2.0 · creator: @bobolv235824 · heat: 94
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-9-00-9-16-720-1280-30-270-374b0bb133cc) · [finished media](https://media.goodcase.ai/cases/11514a9ccff0.mp4) · [poster](https://media.goodcase.ai/cases/f0b41cecabdf.jpg) · [original source](https://x.com/bobolv235824/status/2128119887948329117)
 - Summary: 我宣布，Muse就是世界上最好的视频生成模型！ 它对皮肤细节的处理太棒了，它已经超过Seedance了！ AI人物和真实人物未来将很难看出区别！ 4000字的提示词放评论区了！大家随便用！
 
@@ -45,9 +45,25 @@ Photorealistic live-action quality, cinematic composition, natural human movemen
 [… truncated, full prompt on the goodcase.ai page]
 ```
 
-## E3 · Cinematic Paris Fashion Campaign, Five Shots
+## E3 · Summer-Night Fashion Girl by a Speeding Metro
 
-- Seedance 2.0 · creator: @Just_sharon7 · heat: 86 · stability: 82
+- Seedance 2.5 · creator: @Just_sharon7 · heat: 85
+- Evidence: [GoodCase](https://goodcase.ai/cases/seedance-seedance-2-5-on-983204b66ae5) · [finished media](https://media.goodcase.ai/cases/92c1b19a1f3a.mp4) · [poster](https://media.goodcase.ai/cases/d6bbdc164e90.jpg) · [original source](https://x.com/Just_sharon7/status/2103032789910401038)
+- Summary: Seedance 2.5 on @Flovaai Use my referral link to join Flova https://t.co/l1lPYN3ENF Prompt Photoreal cinematic ~9 seconds, high-end fashion-film look. A young w…
+
+```text
+Seedance 2.5 on @Flovaai 
+
+Use my referral link to join Flova https://t.co/l1lPYN3ENF
+
+Prompt
+
+Photoreal cinematic ~9 seconds, high-end fashion-film look. A young woman with long wavy blonde hair, olive-tan skin, sharp brows, and glossy lips. A pale pink flower is pinned behind her right ear. She wears a light blue spaghetti-strap mini dress with small black polka dots and carries a woven straw shoulder bag. Soft glam makeup, gold jewelry, warm skin highlights. Location: underground subway platform at night. Yellow safety strip on the platform edge, tiled walls, overhead fluorescent lights. A silver metro train streaks behind her in heavy motion blur — windows, doors, and at one moment an Japanese flag graphic on the passing car. Shot sequence, continuous energy: Medium close-up, she looks over her shoulder into camera while the train screams past behind her. Profile: she brings a lip wand or finger to her mouth, applying gloss as hair lifts in the train wind. She turns, hair swinging, eyes on camera, slight smirk. Wider on the platform: she touches her collarbone / strap, dress and bag readable, train still moving in the background. Head tipped back, hair flying, chin up, train with the flag ripping through frame. She looks back and smiles. Fast hair flip — hand rakes through hair, back partly to camera. Tight close-up: she blows a kiss to lens, fingers near lips, flower still in hair. Camera: mixed handheld fashion-cam and locked beauty close-ups. Shallow depth of field on her face, background train smeared into silver-and-light streaks. Practical station lighting plus a warm key on her skin. Color: creamy highlights, rich dark hair, the pink flower and red lips pop against cool subway metal. Motion: hair and dress always moving from train rush / her own turns. No extra people in focus. Mood: confident, flirty, summer-night city girl, music-video energy. Audio direction: upbeat dance-pop / Latin-pop, lyrics in the vein of “she got that vibe… dance all night… eyes on me.” Train rumble low under the track. Style keywords: photoreal fashion film, subway platform, motion-blur train, polka-dot sundress, pink hair flower, straw bag, glossy lips, hair flip, blow kiss, shallow focus, night metro lighting, 4K, no text overlay. Character lock (use with the reference still): Same woman 📷dp.jpg as the daylight field photo: long blonde center-parted waves, pink flower over the right ear, light blue black-polka-dot sundress, woven bag, warm skin, full lips. Keep identity consistent across every shot. #flovacpp
+```
+
+## E4 · Cinematic Paris Fashion Campaign, Five Shots
+
+- Seedance 2.0 · creator: @Just_sharon7 · heat: 85 · stability: 82
 - Evidence: [GoodCase](https://goodcase.ai/cases/youmind-paris-fashion-campaign-streetwear) · [finished media](https://media.goodcase.ai/media/video/youmind-paris-fashion-campaign-streetwear.mp4) · [poster](https://media.goodcase.ai/media/poster/youmind-paris-fashion-campaign-streetwear.jpg) · [original source](https://x.com/Just_sharon7/status/2083793251132186998)
 - Summary: 15 秒五个场景的巴黎街拍广告，每个场景固定 3 秒并写死机位和背景地标，用同一只粉色手袋贯穿全片当身份锚点，靠真实人群和手持质感把广告片拍出街拍抓拍的偶然感。
 
@@ -74,25 +90,9 @@ camera movement, real people in background every scene, hyper-realistic photogra
 AVOID: cartoon, CGI, plastic skin, robotic movement, stiff poses, blurry face, overexposed, watermark, text overlay, logo, AI generated look, jerky motion, empty streets, studio background, fake crowd, extra fingers, deformed
 ```
 
-## E4 · Summer-Night Fashion Girl by a Speeding Metro
-
-- Seedance 2.5 · creator: @Just_sharon7 · heat: 85
-- Evidence: [GoodCase](https://goodcase.ai/cases/seedance-seedance-2-5-on-983204b66ae5) · [finished media](https://media.goodcase.ai/cases/92c1b19a1f3a.mp4) · [poster](https://media.goodcase.ai/cases/d6bbdc164e90.jpg) · [original source](https://x.com/Just_sharon7/status/2103032789910401038)
-- Summary: Seedance 2.5 on @Flovaai Use my referral link to join Flova https://t.co/l1lPYN3ENF Prompt Photoreal cinematic ~9 seconds, high-end fashion-film look. A young w…
-
-```text
-Seedance 2.5 on @Flovaai 
-
-Use my referral link to join Flova https://t.co/l1lPYN3ENF
-
-Prompt
-
-Photoreal cinematic ~9 seconds, high-end fashion-film look. A young woman with long wavy blonde hair, olive-tan skin, sharp brows, and glossy lips. A pale pink flower is pinned behind her right ear. She wears a light blue spaghetti-strap mini dress with small black polka dots and carries a woven straw shoulder bag. Soft glam makeup, gold jewelry, warm skin highlights. Location: underground subway platform at night. Yellow safety strip on the platform edge, tiled walls, overhead fluorescent lights. A silver metro train streaks behind her in heavy motion blur — windows, doors, and at one moment an Japanese flag graphic on the passing car. Shot sequence, continuous energy: Medium close-up, she looks over her shoulder into camera while the train screams past behind her. Profile: she brings a lip wand or finger to her mouth, applying gloss as hair lifts in the train wind. She turns, hair swinging, eyes on camera, slight smirk. Wider on the platform: she touches her collarbone / strap, dress and bag readable, train still moving in the background. Head tipped back, hair flying, chin up, train with the flag ripping through frame. She looks back and smiles. Fast hair flip — hand rakes through hair, back partly to camera. Tight close-up: she blows a kiss to lens, fingers near lips, flower still in hair. Camera: mixed handheld fashion-cam and locked beauty close-ups. Shallow depth of field on her face, background train smeared into silver-and-light streaks. Practical station lighting plus a warm key on her skin. Color: creamy highlights, rich dark hair, the pink flower and red lips pop against cool subway metal. Motion: hair and dress always moving from train rush / her own turns. No extra people in focus. Mood: confident, flirty, summer-night city girl, music-video energy. Audio direction: upbeat dance-pop / Latin-pop, lyrics in the vein of “she got that vibe… dance all night… eyes on me.” Train rumble low under the track. Style keywords: photoreal fashion film, subway platform, motion-blur train, polka-dot sundress, pink hair flower, straw bag, glossy lips, hair flip, blow kiss, shallow focus, night metro lighting, 4K, no text overlay. Character lock (use with the reference still): Same woman 📷dp.jpg as the daylight field photo: long blonde center-parted waves, pink flower over the right ear, light blue black-polka-dot sundress, woven bag, warm skin, full lips. Keep identity consistent across every shot. #flovacpp
-```
-
 ## E5 · Woman Playing Tennis on a Skateboard on a Pink Court at Night
 
-- Seedance 2.5 · creator: @AIwithNatalia · heat: 84
+- Seedance 2.5 · creator: @AIwithNatalia · heat: 83
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-create-a-photorealistic-cinematic-fashion-sports-video-set-on-a-pink-tennis-cou-b27f2c8361f5) · [finished media](https://media.goodcase.ai/cases/6d94ac862edd.mp4) · [poster](https://media.goodcase.ai/cases/322498c2ac13.jpg) · [original source](https://x.com/AIwithNatalia/status/2107056982163402833)
 - Summary: Too glam to play by the rules🖤🎾🛹 Created with Seedance 2.5 on @TapNow_AI PROMPT: Create a photorealistic cinematic fashion-sports video set on a pink tennis …
 
@@ -113,7 +113,7 @@ Negative prompt: distorted face, changing identity, extra fingers, extra limbs, 
 
 ## E6 · Pink-Haired Woman Wandering Through a Fading European City
 
-- Seedance 2.5 · creator: @Just_sharon7 · heat: 80
+- Seedance 2.5 · creator: @Just_sharon7 · heat: 79
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-what-if-every-beautiful-moment-disappears-before-we-even-realize-it-was-happeni-e781d14cb692) · [finished media](https://media.goodcase.ai/cases/0440b58f61c0.mp4) · [poster](https://media.goodcase.ai/cases/78da937a2c39.jpg) · [original source](https://x.com/Just_sharon7/status/2102013620066636225)
 - Summary: What if every beautiful moment disappears before we even realize it was happening? Seedance 2.5 on @TapNow_AI Prompt A cinematic fashion short film, ~20 seconds…
 
@@ -158,7 +158,7 @@ Cinematic fashion film, editorial movement, motion blur, anamorphic flares, gold
 
 ## E7 · A Woman Changes Outfits on a Persian Rug Beneath a Ceiling Fan
 
-- Seedance 2.5 · creator: @Zoyavelle · heat: 78
+- Seedance 2.5 · creator: @Zoyavelle · heat: 77
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-a-cinematic-top-down-overhead-shot-of-a-young-asian-woman-lying-barefoot-on-an-279944014505) · [finished media](https://media.goodcase.ai/cases/6c0160709a73.mp4) · [poster](https://media.goodcase.ai/cases/8457e12426f4.jpg) · [original source](https://x.com/Zoyavelle/status/2108060187840180394)
 - Summary: Made with seedance 2.5 Prompt: A cinematic top-down overhead shot of a young Asian woman lying barefoot on an elegant vintage Persian rug in a warm, cozy living…
 
@@ -172,7 +172,7 @@ Style: photorealistic cinematic fashion video, warm cozy atmosphere, seamless tr
 
 ## E8 · A Seoul Girl’s Day from Morning Makeup to City Strolls
 
-- Seedance 2.5 · creator: @AIwithkhan · heat: 77
+- Seedance 2.5 · creator: @AIwithkhan · heat: 76
 - Evidence: [GoodCase](https://goodcase.ai/cases/seedance-2-5-shot-1-ecu-85mm-push-in-close-up-of-a-smartphone-alarm-vibrating-beside-a-k-e0b5d7d74a37) · [finished media](https://media.goodcase.ai/cases/1be66a61eacc.mp4) · [poster](https://media.goodcase.ai/cases/6d751a665387.jpg) · [original source](https://x.com/AIwithkhan/status/2113244959990329635)
 - Summary: A Day in the Life of a Korean Baddie 💋 Seedance 2.5 just got us amazed Prompt : STYLE: Hyper-realistic cinematic K-fashion editorial, Seoul street aesthetic, c…
 

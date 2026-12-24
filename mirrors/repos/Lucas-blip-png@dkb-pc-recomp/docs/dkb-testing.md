@@ -302,8 +302,8 @@ are derived from the game, so keep them out of reports unless you have checked t
 A suite is a batch of scenarios, `tests/scenarios/suites/<name>.toml`, with `[[entry]]` tables that each name a
 scenario (or a recording's folder) and may set `seconds`, `env`, `sweep`, `repeat` and `build` (a folder under `build/` that replaces `--build` for that
 entry, for a scenario whose save needs one game version). `release.toml` is the check before a release tag: the cave at
-its own length, the 20 layers at 25 s each, then 70 s of the 3.2.0 open world from #411's save in `build/dkb458752`
-(about 19 minutes on one GPU; that entry is skipped without the save). It needs your saves, so it runs locally; CI
+its own length, the 20 layers at 65 s each (the save is loaded at about 45), then 70 s of the 3.2.0 open world from #411's save in `build/dkb458752`
+(about 27 minutes on one GPU; that entry is skipped without the save). It needs your saves, so it runs locally; CI
 cannot.
 
     python tools/scenario.py --suite release --build build/dkb100 --baseline save      once, on a build you trust

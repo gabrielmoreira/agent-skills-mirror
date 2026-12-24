@@ -1,11 +1,16 @@
 ---
 name: docfx-sites
-description: "DocFX documentation sites for GitHub Pages: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, modern template SVG navbar logo + 32x32 CSS sizing, Open Graph/Twitter Card social previews, canonical URLs, title deduplication, dual favicons, progressive Web Share controls, surfacing root CHANGELOG.md/PRIVACY.md, section sidebar TOCs, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD. Use when creating, migrating, styling, or troubleshooting a DocFX documentation site."
+description: "DocFX documentation sites for GitHub Pages with a shared style guide (STYLE.md) and starter templates: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, pure modern template CSS + 32x32 logo.svg navbar icon, favicon.svg/favicon.ico/apple-touch-icon.png, 1200x630 Open Graph/Twitter Card social previews, canonical URLs, title deduplication, sitemap and robots.txt, main.js navbar iconLinks, .page-actions progressive Web Share controls, _layout: landing homepages, surfacing root CHANGELOG.md/PRIVACY.md, docs/guides/ section overviews, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD with post-build HTML verification. Use when creating, migrating, styling, auditing, or troubleshooting a DocFX documentation site."
 ---
 
-When creating, migrating from Jekyll, styling, or deploying a
+When creating, migrating from Jekyll, styling, auditing, or deploying a
 [DocFX](https://dotnet.github.io/docfx/) documentation site (especially with
 the `modern` template on GitHub Pages), apply this domain knowledge.
+
+- **Shared style specification:** read [`STYLE.md`](STYLE.md) for the complete
+  cross-project style contract and compliance checklist.
+- **Starter files:** copy and adapt the canonical overlay, config, `robots.txt`,
+  and workflow files from [`templates/`](templates/).
 
 # DocFX Documentation Sites — Domain Knowledge
 
@@ -43,7 +48,10 @@ dotnet docfx docs/docfx.json --serve
   `*.html` files, exclude `_site/` (e.g., `^_site(?:[/\\]|$)`) so running a
   local DocFX build never causes spurious validation failures.
 
-## 2. `docs/docfx.json`, Navigation & Surfacing Root Files
+## 2. `docs/docfx.json`, Navigation, Footer & Surfacing Root Files
+
+Use [`templates/docfx.json.template`](templates/docfx.json.template) as the
+starting point:
 
 ```json
 {
@@ -62,18 +70,36 @@ dotnet docfx docs/docfx.json --serve
     "resource": [
       {
         "src": "../assets",
-        "files": ["icon.svg"],
+        "files": [
+          "logo.svg",
+          "favicon.svg",
+          "favicon.ico",
+          "apple-touch-icon.png",
+          "social-preview.png"
+        ],
         "dest": "images"
+      },
+      {
+        "files": ["robots.txt"]
       }
     ],
+    "sitemap": {
+      "baseUrl": "https://owner.github.io/repo/",
+      "priority": 0.5,
+      "changefreq": "weekly"
+    },
     "output": "_site",
     "template": ["default", "modern", "template"],
     "globalMetadata": {
       "_appName": "Example Project",
       "_appTitle": "Example Project",
-      "_appLogoPath": "images/icon.svg",
-      "_appFaviconPath": "images/icon.svg",
-      "_appFooter": "Example Project — MIT License",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.ico",
+      "_appFooter": "MIT License · Author Name · <a href=\"https://github.com/owner/repo\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+      "_siteBaseUrl": "https://owner.github.io/repo/",
+      "_defaultDescription": "Concise fallback description for pages without frontmatter description.",
+      "_socialImagePath": "images/social-preview.png",
+      "_socialImageAlt": "Example Project — concise card description",
       "_enableSearch": true,
       "_enableNewTab": true,
       "_disableContribution": false,
@@ -88,9 +114,10 @@ dotnet docfx docs/docfx.json --serve
 ```
 
 ### CRITICAL Gotcha: `toc.yml` Paths for Root-Level Files (`src: ".."`)
-When `docfx.json` pulls a root repository file (such as `CHANGELOG.md` or
-`PRIVACY.md`) with `"src": ".."`, reference it in `docs/toc.yml` using the
-relative parent path **`../CHANGELOG.md`**, not `CHANGELOG.md`:
+When `docfx.json` pulls a root repository file (such as `CHANGELOG.md`,
+`PRIVACY.md`, or `SECURITY.md`) with `"src": ".."`, reference it in
+`docs/toc.yml` using the relative parent path **`../CHANGELOG.md`**, not
+`CHANGELOG.md`:
 
 ```yaml
 - name: Home
@@ -99,22 +126,32 @@ relative parent path **`../CHANGELOG.md`**, not `CHANGELOG.md`:
   href: guides/
 - name: Changelog
   href: ../CHANGELOG.md
-- name: GitHub
-  href: https://github.com/owner/repo
 ```
 
 Using `href: CHANGELOG.md` fails `--warningsAsErrors` with
 `InvalidFileLink: Invalid file link:(~/CHANGELOG.md)` and
 `Unable to find file "CHANGELOG.md" for Href referenced by TOC file "toc.yml"`.
 
-### Section Sidebars (`docs/<section>/toc.yml`)
-For multi-module or multi-plugin repositories, split large single-page catalogs
-into a folder (`docs/<section>/index.md`, `docs/<section>/toc.yml`, and
-`docs/<section>/<item>.md`) and reference `href: <section>/` from root
-`docs/toc.yml`. Enforce in your repository validation script that every
-catalog item has a matching Markdown page and `toc.yml` entry.
+### Navbar External Links (`public/main.js`) & Footer (`_appFooter`)
+- Do **not** add a `GitHub` text item to `docs/toc.yml`. Expose GitHub (and
+  optional package registry links such as NuGet `box-seam`) as navbar icon
+  buttons via `docs/template/public/main.js` (`iconLinks`, auto-imported by
+  DocFX `modern`'s `docfx.min.js` — see
+  [`templates/template/public/main.js.template`](templates/template/public/main.js.template)).
+- Format `_appFooter` as `<License> · <Author> · GitHub [· <Package Registry>]`
+  with `target="_blank" rel="noopener noreferrer"`.
 
-## 3. `modern` Template Navbar Logo & Favicon Sizing
+### Landing Homepage & Section Sidebars (`docs/guides/`)
+- Set `_layout: landing` plus `title:` and `description:` YAML frontmatter on
+  `docs/index.md` along with an explicit `# <Project Name>` H1 heading.
+- Place narrative guides in `docs/guides/` (and domain catalogs in semantic
+  folders like `docs/plugins/` or `docs/modules/`). Give every section folder
+  a dedicated `<section>/index.md` ("Overview") listed first in
+  `<section>/toc.yml`, referenced as `href: <section>/` from root
+  `docs/toc.yml`. Enforce in repository validation scripts that every catalog
+  item has a matching Markdown page and `toc.yml` entry.
+
+## 3. `modern` Template Pure CSS, Navbar Logo & Icon Set
 
 ### Problem
 In DocFX's `modern` template, pointing `_appLogoPath` at a high-resolution
@@ -122,35 +159,33 @@ raster PNG (for example, `256×256`) without CSS sizing causes the navbar logo
 to render oversized or stretched, breaking header alignment.
 
 ### Fix
-1. **Prefer a vector SVG for `_appLogoPath`** (for example, `images/icon.svg`
-   staged from `assets/icon.svg` via `resource` in `docfx.json`) so the navbar
-   icon stays crisp at every DPI and theme. (Use `images/icon.svg` or a
-   multi-size `images/favicon.ico` for `_appFaviconPath`; see `icon-assets` for
-   SVG/ICO authoring.)
-2. **Register a custom template overlay after `default` and `modern`** in
-   `docfx.json`:
+1. **Maintain the standard web icon set under `assets/`** and stage it into
+   `images/` via `docfx.json`:
+   - `assets/logo.svg` (`_appLogoPath: "images/logo.svg"`)
+   - `assets/favicon.svg` (simplified SVG for `16×16` legibility)
+   - `assets/favicon.ico` (`16`, `32`, `48`; `_appFaviconPath: "images/favicon.ico"`)
+   - `assets/apple-touch-icon.png` (`180×180`)
+   - `assets/social-preview.svg` (master) → `assets/social-preview.png` (`1200×630`)
+   (See `icon-assets` for SVG/ICO authoring.)
+2. **Register a single custom template overlay after `default` and `modern`**
+   in `docfx.json`:
    ```json
    "template": ["default", "modern", "template"]
    ```
-3. **Constrain `#logo` in `docs/template/public/main.css`**:
-   ```css
-   #logo {
-     width: 32px;
-     height: 32px;
-     margin-right: 0.5rem;
-     flex-shrink: 0;
-   }
-   ```
+3. **Keep `docs/template/public/main.css` strictly to pure `modern` defaults**
+   — constrain `#logo` (`32×32`, `margin-right: 0.5rem`, `flex-shrink: 0`) plus
+   `.page-actions` and `.share-page-btn` layout/hidden rules (see
+   [`templates/template/public/main.css`](templates/template/public/main.css)).
 4. **Verify generated output** after `dotnet docfx docs/docfx.json --warningsAsErrors`:
-   - Confirm `docs/_site/public/main.css` and `docs/_site/images/icon.svg` are
-     emitted.
+   - Confirm `docs/_site/public/main.css`, `docs/_site/public/main.js`,
+     `docs/_site/public/share.js`, and all `docs/_site/images/*` assets exist.
    - Confirm `docs/_site/index.html` references `public/main.css` and renders
-     `<img id="logo" ... src="images/icon.svg">`.
+     `<img id="logo" ... src="images/logo.svg">`.
 
-## 4. Social Media Link Previews, Canonical URLs, Dual Favicons & Web Share
+## 4. Social Media Link Previews, Canonical URLs, Icons, Sitemap & Web Share
 
 ### `modern` Template `_master.tmpl` Gotchas
-DocFX's built-in `templates/modern/layout/_master.tmpl` has two surprises when
+DocFX's built-in `templates/modern/layout/_master.tmpl` has four surprises when
 adding SEO and social link-preview metadata:
 1. **Duplicate `<meta name="description">`**: `_master.tmpl` renders both
    `{{#_description}}` and `{{#description}}`, emitting two description meta
@@ -160,132 +195,63 @@ adding SEO and social link-preview metadata:
    `{{title}} | {{_appTitle}}`, producing `My Project | My Project` on
    `docs/index.md` when frontmatter `title` matches `_appTitle`.
 3. **SVG `og:image` is ignored by social unfurlers**: LinkedIn, X, Bluesky,
-   Discord, Slack, and Teams require a raster image (such as a `1200×630` PNG)
-   for `og:image` / `twitter:image` previews.
+   Discord, Slack, and Teams require a raster image (`1200×630` PNG) for
+   `og:image` / `twitter:image` previews.
+4. **Spurious `/#L1` on GitHub edit URLs**: DocFX can emit `sourceurl`/`docurl`
+   ending in `/#L1` or `/#L<n>` instead of clean links or `#L<n>`.
 
-### Fix: `conceptual.extension.js` + `layout/_master.tmpl` Overlay
+### Fix: `conceptual.extension.js` (+ `ManagedReference.extension.js`) + `layout/_master.tmpl`
 
-1. **Stage raster assets and configure site-wide metadata in `docs/docfx.json`**:
-   ```json
-   "resource": [
-     {
-       "src": "../assets",
-       "files": ["icon.svg", "favicon.ico", "social-preview.png"],
-       "dest": "images"
-     }
-   ],
-   "globalMetadata": {
-     "_appName": "Example Project",
-     "_appTitle": "Example Project",
-     "_siteBaseUrl": "https://owner.github.io/repo/",
-     "_defaultDescription": "Concise fallback description for pages without frontmatter description.",
-     "_socialImagePath": "images/social-preview.png",
-     "_socialImageAlt": "Example Project — concise card description"
-   }
-   ```
-   Generate a multi-size `assets/favicon.ico` (`16`, `32`, `48`) and a
-   `1200×630` `assets/social-preview.png` from `assets/icon.svg` (see
-   `icon-assets`). Add concise `description:` YAML frontmatter to each docs page.
+1. **Compute normalized metadata in `docs/template/conceptual.extension.js`**
+   (full starter in [`templates/template/conceptual.extension.js`](templates/template/conceptual.extension.js)):
+   - Deduplicate `_pageTitle` and set `_ogTitle`.
+   - Compute single `_effectiveDescription` (`model.description` → optional
+     `rootDescriptions[rawPath]` for surfaced root files without frontmatter →
+     `model._defaultDescription`).
+   - Normalize `sourceurl`/`docurl` (`replace(/\/#L1$/, '').replace(/\/#L(\d+)$/, '#L$1')`).
+   - Compute clean directory `_canonicalUrl` (stripping trailing `index.html`)
+     and absolute `_socialImageUrl` from `_siteBaseUrl` + `_socialImagePath`.
+   - When the site generates `.NET` API reference `metadata`, also include
+     [`templates/template/ManagedReference.extension.js`](templates/template/ManagedReference.extension.js)
+     so API pages get canonical URLs, social images, and single descriptions
+     while keeping DocFX's `partials/title`.
 
-2. **Compute normalized metadata in `docs/template/conceptual.extension.js`**:
-   ```javascript
-   exports.preTransform = function (model) {
-     return model;
-   };
+2. **Emit normalized metadata, triple icon links, and `.page-actions` in
+   `docs/template/layout/_master.tmpl`** (full starter in
+   [`templates/template/layout/_master.tmpl`](templates/template/layout/_master.tmpl)):
+   - Keep `{{!include(/^public/.*/)}}` and omit stock `{{!include(favicon.ico)}}`
+     / `{{!include(logo.svg)}}` so DocFX's default root placeholders are not
+     emitted into `_site/`.
+   - Emit deduplicated `<title>`, single `<meta name="description">`,
+     `<link rel="canonical">`, Open Graph (including
+     `<meta property="og:image:type" content="image/png">`, `1200×630`),
+     Twitter Card (`summary_large_image`), and all three icon links
+     (`images/favicon.ico` `sizes="any"`, `images/favicon.svg`
+     `type="image/svg+xml"`, and `images/apple-touch-icon.png`).
 
-   exports.postTransform = function (model) {
-     var appTitle = (model._appTitle || model._appName || '').trim();
-     var rawTitle = (model.title || '').trim();
-
-     model._pageTitle = (rawTitle && appTitle && rawTitle !== appTitle)
-       ? rawTitle + ' | ' + appTitle
-       : (rawTitle || appTitle);
-     model._ogTitle = rawTitle || appTitle;
-     model._effectiveDescription = (model.description || model._defaultDescription || '').trim();
-
-     var baseUrl = (model._siteBaseUrl || '').replace(/\/+$/, '');
-     var pagePath = (model._path || '').replace(/\\/g, '/').replace(/^\/+/, '');
-     if (pagePath === 'index.html') {
-       pagePath = '';
-     } else if (pagePath.endsWith('/index.html')) {
-       pagePath = pagePath.slice(0, -'index.html'.length);
-     }
-     if (baseUrl) {
-       model._canonicalUrl = baseUrl + '/' + pagePath;
-     }
-
-     var socialImagePath = (model._socialImagePath || '').replace(/^\/+/, '');
-     if (baseUrl && socialImagePath) {
-       model._socialImageUrl = baseUrl + '/' + socialImagePath;
-     }
-     return model;
-   };
-   ```
-
-3. **Emit deduplicated `<title>`, single description, canonical, Open Graph,
-   Twitter Card, and dual favicons in `docs/template/layout/_master.tmpl`**:
-   ```html
-   <title>{{#_pageTitle}}{{_pageTitle}}{{/_pageTitle}}{{^_pageTitle}}{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}}{{#_appTitle}} | {{_appTitle}}{{/_appTitle}}{{/_pageTitle}}</title>
-   <meta name="title" content="{{#_pageTitle}}{{_pageTitle}}{{/_pageTitle}}{{^_pageTitle}}{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}}{{#_appTitle}} | {{_appTitle}}{{/_appTitle}}{{/_pageTitle}}">
-   {{#_effectiveDescription}}<meta name="description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
-   {{#_canonicalUrl}}<link rel="canonical" href="{{_canonicalUrl}}">{{/_canonicalUrl}}
-   <meta property="og:type" content="website">
-   {{#_appName}}<meta property="og:site_name" content="{{_appName}}">{{/_appName}}
-   <meta property="og:title" content="{{#_ogTitle}}{{_ogTitle}}{{/_ogTitle}}{{^_ogTitle}}{{_appTitle}}{{/_ogTitle}}">
-   {{#_effectiveDescription}}<meta property="og:description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
-   {{#_canonicalUrl}}<meta property="og:url" content="{{_canonicalUrl}}">{{/_canonicalUrl}}
-   {{#_socialImageUrl}}
-   <meta property="og:image" content="{{_socialImageUrl}}">
-   <meta property="og:image:width" content="1200">
-   <meta property="og:image:height" content="630">
-   {{#_socialImageAlt}}<meta property="og:image:alt" content="{{_socialImageAlt}}">{{/_socialImageAlt}}
-   <meta name="twitter:card" content="summary_large_image">
-   <meta name="twitter:image" content="{{_socialImageUrl}}">
-   {{#_socialImageAlt}}<meta name="twitter:image:alt" content="{{_socialImageAlt}}">{{/_socialImageAlt}}
-   {{/_socialImageUrl}}
-   <meta name="twitter:title" content="{{#_ogTitle}}{{_ogTitle}}{{/_ogTitle}}{{^_ogTitle}}{{_appTitle}}{{/_ogTitle}}">
-   {{#_effectiveDescription}}<meta name="twitter:description" content="{{_effectiveDescription}}">{{/_effectiveDescription}}
-   <link rel="icon" href="{{_rel}}images/favicon.ico" sizes="any">
-   <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}images/icon.svg{{/_appFaviconPath}}" type="image/svg+xml">
-   ```
-
-4. **Add a privacy-friendly progressive-enhancement Web Share control**
+3. **Add a privacy-friendly progressive-enhancement Web Share control**
    (zero third-party scripts or cookies):
-   - Place a `hidden` button in `layout/_master.tmpl` beside `.contribution`
-     carrying `data-share-title`, `data-share-text`, and `data-share-url`, and
-     load `<script type="module" src="./{{_rel}}public/share.js"></script>`
-     (automatically copied to `_site/public/` by `{{!include(/^public/.*/)}}`).
-   - In `docs/template/public/share.js`, unhide the button only when
-     `typeof navigator.share === 'function'`, call `navigator.share({ title, text, url })`,
-     and ignore `AbortError` when the user cancels the OS share sheet:
-     ```javascript
-     const shareButton = document.getElementById('share-page-btn');
-     if (shareButton && typeof navigator.share === 'function') {
-       shareButton.hidden = false;
-       shareButton.addEventListener('click', async () => {
-         try {
-           await navigator.share({
-             title: shareButton.dataset.shareTitle || document.title,
-             text: shareButton.dataset.shareText || '',
-             url: shareButton.dataset.shareUrl || window.location.href
-           });
-         } catch (error) {
-           if (error && error.name === 'AbortError') return;
-           throw error;
-         }
-       });
-     }
-     ```
-   - Use Bootstrap utility classes (`btn btn-sm btn-outline-secondary`) plus a
-     `.share-page-btn[hidden] { display: none; }` rule in `public/main.css` so
-     the button follows DocFX's light/dark `data-bs-theme` automatically.
+   - Place `.contribution` (guarded by `{{^_disableContribution}}`) and the
+     `hidden` `#share-page-btn` button inside a dedicated
+     `<div class="page-actions d-print-none">` wrapper below `<article>`, so
+     Share still renders when `_disableContribution: true`.
+   - Load `<script type="module" src="./{{_rel}}public/share.js"></script>`
+     (starter: [`templates/template/public/share.js`](templates/template/public/share.js)),
+     which unhides `#share-page-btn` only when
+     `typeof navigator.share === 'function'` and ignores `AbortError`.
 
-5. **Verify emitted HTML**:
+4. **Ship `sitemap` + `docs/robots.txt`**:
+   - Configure `"sitemap"` in `docs/docfx.json` and stage `docs/robots.txt`
+     (starter: [`templates/robots.txt.template`](templates/robots.txt.template))
+     referencing `https://<owner>.github.io/<repo>/sitemap.xml`.
+
+5. **Verify emitted HTML & assets**:
    - Run `dotnet docfx docs/docfx.json --warningsAsErrors` (0 warnings).
-   - Confirm every emitted HTML page has a non-duplicated `<title>`, exactly one
-     `<meta name="description">`, an absolute HTTPS `canonical` URL,
-     `og:image` pointing to the `1200×630` PNG, `twitter:card=summary_large_image`,
-     both `favicon.ico` and `icon.svg` links, and `public/share.js`.
+   - Confirm `sitemap.xml`, `robots.txt`, `public/{main.css,main.js,share.js}`,
+     and `images/{logo.svg,favicon.svg,favicon.ico,apple-touch-icon.png,social-preview.png}`
+     are emitted, and that `index.html` has a non-duplicated `<title>`, exactly
+     one `<meta name="description">`, clean directory `canonical` URL, Open
+     Graph (`og:image:type`), Twitter Card, and all three icon `<link>` tags.
 
 ## 5. Migrating from Jekyll (`docs/_config.yml`)
 
@@ -337,8 +303,11 @@ When generating C# API reference docs alongside conceptual guides, add a
 Keep top-level `permissions: contents: read` so PR validation (`build-pr`)
 never receives `pages: write` or `id-token: write`, scope write/OIDC
 permissions strictly to non-PR `build` and `deploy` jobs, watch `assets/**`
-(not only `assets/icon.svg`) so favicon/social-card changes rebuild the site,
-and pin actions to immutable commit SHAs with `persist-credentials: false`:
+(plus `src/**` / `*.slnx` / `global.json` when generating `.NET` API reference
+`metadata`), pin actions to immutable commit SHAs with
+`persist-credentials: false`, and run a post-build PowerShell HTML/asset
+verification step in both `build-pr` and `build` (full starter in
+[`templates/pages.yml.template`](templates/pages.yml.template)):
 
 ```yaml
 name: Deploy documentation
@@ -388,6 +357,7 @@ jobs:
             ${{ runner.os }}-docfx-
       - run: dotnet tool restore
       - run: dotnet docfx docs/docfx.json --warningsAsErrors
+      # Plus post-build HTML/asset verification — see templates/pages.yml.template
 
   build:
     if: github.event_name != 'pull_request'
@@ -411,6 +381,7 @@ jobs:
             ${{ runner.os }}-docfx-
       - run: dotnet tool restore
       - run: dotnet docfx docs/docfx.json --warningsAsErrors
+      # Plus post-build HTML/asset verification — see templates/pages.yml.template
       - uses: actions/configure-pages@<pinned-sha> # v5
         with:
           enablement: true

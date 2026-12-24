@@ -22,6 +22,8 @@ runtime before creating a receiver. If unavailable, retain ownership and report 
 input. No runtime or installation is bundled with this skill.
 
 Install/update through `sno setup`; install any named missing prerequisite before transferring ownership.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 On macOS use the corresponding Homebrew formula: `bash`, `coreutils`, `findutils`,
 `gnu-sed`, `gnu-tar`, `flock`, `tmux`, `jq`, or `util-linux`; follow the installed guide's
 GNU command PATH instructions. Windows requires WSL.

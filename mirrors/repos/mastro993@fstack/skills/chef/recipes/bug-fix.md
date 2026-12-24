@@ -12,6 +12,4 @@
 
 5. **Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the checks implement ran still pass. Done when the tree is clean and those checks match implement's last run.
 
-6. **Pull request.** When the task asks for one, open it with [**pr-open**](../../pr-open/SKILL.md); otherwise the work ends at the branch. Done when the PR link is in hand, or the branch is the hand-off.
-
 **Reply:** what was broken, the root cause at `file:line`, the fix with its branch and commits, and the reproduction's output pasted as it was, failing before the fix and passing after ([prove-it-works.md](../references/prove-it-works.md)).

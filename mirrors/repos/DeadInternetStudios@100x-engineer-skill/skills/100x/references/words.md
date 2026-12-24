@@ -24,8 +24,10 @@ The owner reads what you write. A setting name, a setting value or an internal s
 | overnight | working through the night, one child per idea |
 | UNREVIEWED | no judge looked at it |
 | fill clock | working for the whole time you asked for, not stopping early |
-| judge round | the judge looks, you fix, a fresh judge looks again. The first look is the code, then the UI and UX, the last asks if it is ready to ship |
+| judge round | the judge looks, you fix, a fresh judge looks again. A normal run has one look at everything, and a second when the first was not clean. A longer review looks at the code, then the UI and UX, and last asks if it is ready to ship |
 | grind | the judge looks, you fix, and a fresh judge looks again, for as long as it takes until one says it is ready to ship |
+| cook | one sentence in, a finished product out: it works out what the product needs, builds it, and goes on until a judge says it is ready to ship |
+| receipt, proof | the short proof at the end of a fix or a feature: what was tried, before and after, and what was not checked |
 | adhd | a short back and forth, a few lines and one question at a time |
 | solo | the whole run done by the model in this chat alone, with no helpers and no second model. It checks its own work in writing at every step, and says nobody else looked |
 | challenge | the model in this chat attacks its own work from another chair, writes down what could be wrong, tests each one, and fixes what broke |
@@ -53,10 +55,12 @@ Say "max effort" or "high effort". Never say `reasoning_effort` or `effort=max`.
 | `test.budget` `after-polish` | one careful test of the one thing that must not break, after the polish |
 | `test.budget` `full` | test everything |
 | `polish.passes` N | N rounds of polish on the look and feel |
-| preset lite | the small-plan setup: 1 round of polish, 2 rounds of judging, 2 features built ahead. About 3 judge looks a run and not 8 |
-| preset medium | the middle setup: 2 rounds of polish, 3 rounds of judging, 3 features built ahead. About 5 judge looks a run and not 8 |
+| `polish.judge` true | another model checks each round of polish |
+| preset lite | the usual setup, written down so a grind or an overnight run stays light too |
+| preset medium | the middle setup: 2 rounds of polish with a judge in each, up to 3 rounds of judging, 3 features built ahead. At most 5 judge looks a run |
+| preset full | the long setup, which a grind and an overnight run use: 3 rounds of polish with a judge in each, up to 5 rounds of judging, 5 features built ahead. At most 8 judge looks a run |
 | plan Pro, Max, Ultra | the standard setup for that Claude plan, from `references/plans.md` |
-| preset standard | the usual setup: 3 rounds of polish, 5 rounds of judging, 5 features built ahead |
+| preset standard | the usual setup: 1 round of polish, up to 2 rounds of judging, nothing built ahead. At most 2 judge looks a run |
 | `polish.dudPasses` N | N extra rounds when the first try felt flat |
 | `depth.predictedFollowups` with `depth.max` N | builds the N features you will probably ask for next, each easy to remove |
 | `variants.parallel` false | versions of one idea are built one after another |
@@ -116,6 +120,7 @@ The owner calls skills and runs no commands. Never tell them to run `100x <comma
 | have the judge look again | `100x-judge` |
 | keep judging and fixing until a judge says it is ready to ship | `100x-grind` |
 | choose which models do which job | `100x-setup` |
+| get a finished product from one sentence | `100x-cook` |
 | see an idea fast, with no judge | `100x-mockup` |
 | make a project work by a deadline | `100x-wrapup` |
 | leave and have it work while away | `100x-overnight` |

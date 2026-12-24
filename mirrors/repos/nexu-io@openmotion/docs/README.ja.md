@@ -2,6 +2,10 @@
 
 <p align="center"><strong>Claude Motion と CapCut に代わるオープンソースの動画スタジオ</strong></p>
 
+> [!TIP]
+> **☁️ Node.js・FFmpeg・API キー設定不要 — ブラウザでそのまま [OpenMotion クラウド版](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_ja) を体験。**
+> 参考動画から編集可能なモーションをすぐ生成し、ブランドキットを適用して MP4 を書き出せます。**[クラウド版を開く →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_ja)**
+
 <p align="center">
   <picture>
     <source type="image/webp" srcset="readme/capcut-claude-motion-cover.ja.webp">
@@ -48,9 +52,9 @@ OpenMotion は、**AI エージェントが動画制作の全工程を担うフ�
 
 ### ☁️ OpenDesign Cloud ですぐに始める（おすすめ）
 
-ローカルへの Node.js や FFmpeg のインストール、API キー設定は不要です。**[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_ja)** を開くだけで、ホスト版 **Super Agent**（Motion、Game、Design、画像・動画・音声制作）をブラウザ上でそのまま使えます。
+ローカルへの Node.js や FFmpeg のインストール、API キー設定は不要です。**[OpenDesign Cloud](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_ja)** を開くだけで、ホスト版 **Super Agent**（Motion、Game、Design、画像・動画・音声制作）をブラウザ上でそのまま使えます。
 
-**[OpenDesign Cloud を開く →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_ja)**
+**[OpenDesign Cloud を開く →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_ja)**
 
 ---
 

@@ -6,6 +6,7 @@
 
 - [Calling a skill and where it is installed](#calling-a-skill-and-where-it-is-installed)
 - [In Cursor every helper starts through the SDK](#in-cursor-every-helper-starts-through-the-sdk)
+- [How many helpers](#how-many-helpers)
 - [Waiting for a judge or a child](#waiting-for-a-judge-or-a-child)
 - [When the app asks again after the run is closed](#when-the-app-asks-again-after-the-run-is-closed)
 - [Where the models come from](#where-the-models-come-from)
@@ -41,6 +42,10 @@ In Cursor a helper is a judge, an arm of a bake-off or a child, and it starts th
 - **Never MAX mode, always the 300k window.** The catalog marks every 1m window as a MAX mode variant, and the default variant of a model with a window is one of them (`muse-wonder-1.0` defaults to `context 1m, reasoning_effort xhigh`). A helper started without `--context` would therefore run in MAX mode without a word. `100x helper run` refuses any selection that could mean a MAX variant, so `--context 300k` is required, and a receipt or result that reports MAX mode exits 3. `max` is a reasoning effort and is not MAX mode: `muse-wonder-1.0` at `--effort max --context 300k` is a variant the catalog does not mark as MAX. The SDK result names the model, the effort and the window that ran. In the runs checked it did not report MAX mode itself, so the check is the catalog's variant plus the window the result reports. It also refuses a named 1m window whether or not the catalog flags it, and a selection that no listed variant matches. A helper runs with the task tool off, so it cannot start a subagent of its own. `helper.only` in the global config (`muse-wonder-1.0 reasoning_effort=max context=300k`) locks every helper on the machine to one selection, and `helper.ceiling` limits the number of helpers a night or a run asks for at once. It is not a count of live sessions, and it does not count judges, this thread or other chats. A project file can set neither, and a helper command that hard-codes `--context 1m` is refused.
 - `100x helper run --model <id> --effort <level> --context <size> --task-file <file> --cwd <folder>` runs one helper to its end in the foreground and prints the model asked for and the model the SDK reports. Exit code 3 means another model ran, and that run does not count as a run of the model that was chosen. In Cursor run it with `block_until_ms` 0 and wait for its finished notice. A judge started by you follows the same rule: the app's own subagent tool, not a shell command.
 - Do not call `100x review-verify` for these helpers. It reads the hooks log of the Task tool, and the SDK result is the record.
+
+## How many helpers
+
+At most `subagents.atOnce` helpers at once, 1 by default, the owner's `max N subagents` phrase aside. The cap is never a total and never blocks a judge, which runs alone: it counts children only, not judges or this thread, and it caps what a night or a run asks for, not live sessions. Where a session limit applies, set `subagents.atOnce` and `helper.ceiling` low enough to leave room. Apart from judges, a child starts only from `100x-overnight` or for parallel versions, up to the cap; the rest queue. Start one with your app's subagent tool (in Cursor `100x helper run`) and pass the `target` that `100x config target overnight` prints. An empty target means this thread's model, except under `helper.only`: then that command and `100x night next` print the locked selection. An app with no subagent tool runs without them.
 
 ## Waiting for a judge or a child
 

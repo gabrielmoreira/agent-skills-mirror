@@ -207,6 +207,8 @@ export interface RetargetInput {
    * voice for the whole video, lowered while a line is spoken (timeline/mix.ts), and fades out like any sound of a plan.
    */
   music?: string;
+  /** A reviewed source-clock music and effects stem carries its original dynamics and pauses: one gain, no ducking. The fill then sets that gain from the speech (replication/bed-level.ts). */
+  continuousReferenceMusic?: boolean;
   /**
    * Where the reference's music stops for a moment (sound/breaks.ts; seconds of the reference), as the music plan
    * records them: the music track gets a gap on each, moved with the shots when time is re-flowed.
@@ -620,7 +622,7 @@ export const retarget = (input: RetargetInput): RetargetOutput => {
   });
   // The music stops where the reference's does: gaps on the music track, on the re-flowed clock when time was re-flowed.
   const gaps = gapsOf(input.musicBreaks ?? [], { fps, ...(retimed ? { map: at } : {}), total: total / fps });
-  const gapped = gaps.length ? { gaps } : {};
+  const musicMix = input.continuousReferenceMusic ? { gain: -6 } : gaps.length ? { gaps } : {};
   const musicHere = Boolean((plan.sound && !input.wordsFile) || (input.music && input.music !== plan.sound));
   if (gaps.length && musicHere) notes.push('The music stops where the reference\'s does (the music plan\'s breaks): "gaps" ' + gaps.map(([a, b]) => a.toFixed(2) + '-' + b.toFixed(2) + ' s').join(', ') + (retimed ? ', moved with the re-flowed shots.' : ', at the reference\'s times.'));
   if (plan.sound) {
@@ -630,11 +632,11 @@ export const retarget = (input: RetargetInput): RetargetOutput => {
     // The voice the engine mixed is as long as the video; a file of the plan's own may be longer and then ends softly.
     // The layers of the mix (timeline/mix.ts): the voice with the frames its lines are spoken on, or the plan's sound as music.
     const spokenLines = flow && input.spoken ? input.spoken.frames.flatMap((n, i): [number, number][] => (n > 0 ? [[stretch(flow.starts[i] ?? 0), Math.min(total, stretch(flow.starts[i] ?? 0) + n)]] : [])) : [];
-    tracks.push(input.wordsFile ? { id: 'sound', type: 'audio', material: id, role: 'voice', lines: spokenLines } : { id: 'sound', type: 'audio', material: id, role: 'music', fadeOut: SOUND_FADE_SECONDS, ...gapped });
+    tracks.push(input.wordsFile ? { id: 'sound', type: 'audio', material: id, role: 'voice', lines: spokenLines } : { id: 'sound', type: 'audio', material: id, role: 'music', fadeOut: SOUND_FADE_SECONDS, ...musicMix });
   }
   if (input.music && input.music !== plan.sound) {
-    tracks.push({ id: 'music', type: 'audio', material: use(input.music, 'audio'), role: 'music', fadeOut: SOUND_FADE_SECONDS, ...gapped });
-    notes.push('The fill\'s sound (' + input.music + ') lies under the voice: ' + -UNDER_VOICE_DB + ' dB lower while a line is spoken, at its own level in the pauses.');
+    tracks.push({ id: 'music', type: 'audio', material: use(input.music, 'audio'), role: 'music', fadeOut: SOUND_FADE_SECONDS, ...musicMix });
+    notes.push(input.continuousReferenceMusic ? 'The reference music and effects play continuously at one gain; they do not give way to single lines.' : 'The fill\'s sound (' + input.music + ') lies under the voice: ' + -UNDER_VOICE_DB + ' dB lower while a line is spoken, at its own level in the pauses.');
   }
   const dialogue = (input.dialogue ?? []).filter((i) => (lines[i] ?? '').trim());
   if (dialogue.length) notes.push(dialogue.length + ' line(s) are said by the person of a clip (' + dialogue.map((i) => 'captions[' + i + ']').join(', ') + '): the voice-over does not read them, and their clips are heard at full level.');

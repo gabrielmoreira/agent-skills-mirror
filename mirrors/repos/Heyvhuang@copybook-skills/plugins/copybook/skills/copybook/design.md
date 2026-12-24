@@ -1,6 +1,6 @@
-# Design · 35 tips
+# Design · 37 tips
 
-Copybook's 35 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 37 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -16,8 +16,10 @@ Copybook's 35 tips on design. The order is by saves, not by fit: read the whole 
 | design-md-from-sites-you-like | Pages look AI-made since Opus hasn't seen what you like: 3-5 screenshots become a DESIGN.md; add taste-skill and Impeccable. |
 | tasteskill-v2-ai-look-check | Pages that look AI-made at a glance: every tell at desktop, tablet and phone widths, FAIL before WARN, code untouched. |
 | dashboard-redesign-2-skills | Dashboards that look AI-made on sight: ui-ux-pro-max and frontend-design in one redesign prompt, then a four-angle review. |
+| better-visuals-on-opus-5-6 | Opus 5.6 keeps pages and graphics simple unless you ask for more: one line for a more polished result, for more tokens and time. |
 | screenshot-first-ui-rebuild | For crowded pages, Claude Code flags the five biggest layout problems and rebuilds each page with consistent spacing and type. |
 | codex-computer-use-as-mcp-server | A fast browser for Claude Code: ChatGPT's computer use as a local MCP server, clicking pages and comparing live with local. |
+| design-prompt-up-to-100-rounds | Opus calls a design done after one pass: a commit per round, the best version kept, even if that's your original. |
 | html-page-prompt-more-diagrams | When a page reads like a wall of text, show the main ideas in diagrams and keep the details in tooltips and toggles. |
 | ui-ux-audit-as-a-senior-designer | A review with a designer's authority: taste baseline, correctness fixed, cheap-looking parts found, big changes proposed. |
 | lemo-opuscar-launch-films | No video model on hand: narration by TTS, music from free sample libraries, every frame in one of 43 styles, 30 to 60 minutes. |
@@ -32,7 +34,7 @@ Copybook's 35 tips on design. The order is by saves, not by fit: read the whole 
 | learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
 | 5-design-prompts | A site that looks like every other AI site: a DESIGN.md from 10 real sites, 3 mockups to choose from and a harsh 1 to 10 score. |
 | pixel-art-rendering-rules | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
-| unslop-prompt | Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass. |
+| unslop-prompt | Pages that scream AI at first glance: every slop sign listed, then a five-line plan and nine passes, each for your OK. |
 | 703-video-prompts-one-remade | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
 | ui-research-skill | Agents answer UI questions from memory: 4 to 6 references checked, each finding labeled, one recommendation. |
 | hallmark-audit-and-redesign | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |

@@ -76,8 +76,8 @@ such as `maccoder-2.agent@<host>`. An explicit address is used as given.
   or start/resume the agent with `sno reach terminal -- <agent command>` and register there.
 - A failed wake is not a failed mail delivery. Keep the original card and fix the named input
   failure; never resend the card or claim the recipient read it merely because input was accepted.
-- `sno is missing` — the machine lacks the Reach install (`sno setup` installs it). Tell the
-  person; do not retry.
+- `sno is missing` — Sno Station is not installed. Tell the person to install it
+  (https://github.com/sno-ai/agent-skills#all-skills-with-sno-station); do not retry.
 - `jq is missing` or `flock is missing` — install it (`flock` comes from util-linux), then run it again.
 - `ORCA_TERMINAL_HANDLE is empty` — an Orca shell without a terminal handle; Reach cannot
   address it. Tell the person; do not retry.

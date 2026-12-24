@@ -22,7 +22,7 @@ computed from the usage ledger and is not persisted. Window projections and
 routing summaries reuse versioned log snapshots; appends and rewrites invalidate
 them, and price/provider changes also invalidate priced projections. Single-session
 lookups use the cached identity index. Native exclusions are applied per caller.
-The kept projection goes with the Sessions page's stats, once no page has
+The kept projection goes with Usage › Sessions' stats, once no page has
 asked for two minutes or the app's page has gone away (`letGoStats`,
 `usage.ForgetGatewaySessions`); the next ask counts the ledger again. It was
 kept for the life of the process, and the start's warm-up builds it, so an
@@ -194,7 +194,16 @@ The page asks for the agent's newest 500 rows (`?limit=500`), and the next
 older sessions; `total` is the agent's rows and `more` says there are rows
 after the page. The rows are placed by their last activity first, from what
 is known of them already, and only the page's are given a title, a size and
-their calls (`usage.Vias` from the page's oldest start). One
+their calls (`usage.Vias` from the page's oldest start). The agent's own are
+placed the same way: `sessions.Manage` hands the page its rows' ids, last
+moments and conversation count (`ManagedRows`), and prices, titles and adds
+up the subagents of only the rows the page picks (`ManageAsk.Page`). The
+gateway's are read where the projection has them (`usage.GatewayRows`).
+Every one of ~11k Codex threads was made whole for the 500 shown before,
+~190 MB allocated an open. See
+[`internal/sessions/manage_page.go`](../../internal/sessions/manage_page.go),
+`TestManagePageIsPartOfTheList`, `TestManageMakesOnlyThePageWhole` and
+`TestSessionsManagePagesMergeBoth`. One
 `sessions.ReadGatewayRecords` a request indexes the recording store once
 for every title and size: each gateway row's title walked every day folder
 again before, and ~12,000 gateway sessions held the page for minutes
@@ -263,14 +272,19 @@ where a folder would be, with "(prompt not recorded)" when no text was kept,
 so it doesn't read as a native session with an empty prompt (#2285: a Pi
 subagent whose session file is in a temp folder). Verification:
 `TestTopSessionsMarkWhatOnlyTheGatewaySaw`, `sessions-overview.test.cjs`.
-`/api/sessions` makes a row only of the gateway sessions its limit can
-show: `usage.EachGatewaySession` walks the projection newest first without
-a copy, `listedExternal` stops at the limit, and `sessions.EachMerged`
-makes each row when the merge reaches it. Every one of ~10k gateway
-sessions past the natives' cap was copied three times and made a row on
-each poll while a session grew. Verification:
+`/api/sessions` makes a row only when it is read, one at a time and in one
+row's room (`listRows` in `internal/gui/session_rows.go`): from the listing,
+the gateway's sessions the listing doesn't hold (`usage.GatewayBeside`,
+which looks the natives' keys up in the projection and stops at the limit)
+and what the gateway sent (`ViaIndex.SeenOf`), in the order
+`sessions.MergedOrder` gives. A poll takes each row's sum (`rowSum`) and
+encodes only the rows the page doesn't have, so a field added to
+`sessionJSON` or to anything in it must be read by `rowSum.session` too, or
+a page goes on showing the old value. Before, each poll while a session grew
+made all ~6,600 rows and encoded each for its hash. Verification:
 `TestSessionsListMakesOnlyTheGatewayRowsItShows`,
-`TestEachMergedMakesOnlyTheRowsItReaches`. Their
+`TestSessionsRowsAreWhatEachWasMadeOf`, `TestRowSumSeesWhatJSONShows`,
+`TestSessionsPollMakesNoRows`, `TestGatewayBesideIsWhatNoNativeHolds`. Their
 models, token totals, start/last timestamps and effective prices come from the
 same usage records used by Usage and stats endpoints.
 
@@ -398,6 +412,40 @@ lists a session's models by the model asked. Verification:
 `TestSpeedsNameTheRouterAndTheModelItPicked`,
 `TestNexusAutoSpeedsByTheModelItPicked`, `TestSettledCountedAsVersioned`,
 `usage-picked-model.test.cjs`, `usage-speed-picked.test.cjs`.
+
+The rows of the Requests page and the sums of finished days (page-v1.json,
+heat-v1.json, requests-v1.bin) hold the prices they were counted at. What
+they asked is kept beside them (`catalog_asks.go`, catalog-asks-v1.json),
+and they are counted again when one of those questions is answered
+otherwise. It is asked once more when the catalog's files change and by
+each new build (`catalog.Build`, in `catalog.DiskKey`), so a magpie that
+prices what the one before had no price for corrects the days already
+counted without anyone raising a number. "No price" is an answer as a price
+is. A magpie that serves pages does both behind them (`prices_aside.go`,
+`usage.PricesAside`): it shows the figures from before, asks two seconds
+later, and only when an answer differs counts the rows, the open pages and
+the heatmap again beside them, under the new name, and shows them once all
+are there. A command that prints and ends asks and counts itself. What
+can't be read is no answer (`provider.PricesUnread`, `catalog.Unread`):
+settings.json, providers.json or plugins.json that doesn't parse, a catalog
+file gone or broken with its copy, a plugin list never given, a provider's
+kept list. Nothing is counted then, the build isn't taken as asked, and it
+is asked again after 15 seconds, doubling up to ten minutes. A plugin host
+that isn't up, or another computer's magpie that is away, answers from its
+last list. Meanwhile the asks hold a `held` question, so a magpie that
+quits halfway asks again at its next start, and an older one, which doesn't
+know the question, counts again once. Money limits are counted from the
+calls at today's prices, never from these sums. Two builds of a tree have
+one version: each is told apart by its own file's size and time, and where
+that can't be read the second asks nothing until the catalog changes.
+Verification: `TestPricesAskedBehindThePage`,
+`TestAnUpdateThatPricesTheSameCountsNothing`,
+`TestPricesThatCannotBeReadAreAskedLater`, `TestQuitWhilePricesAreAsked`,
+`TestCatalogChangedWhileDaysAreCounted`, `TestTheMagpieBeforeCountsOnce`,
+`TestTierPricesAreAsked`, `TestFinishedDaysPricedByTheNewRules`,
+`TestNewRulesCountedAfterAQuit`,
+`TestNewRulesPriceTheCallsOfAGoneSession`, `TestUnreadableCatalogChangesNoSum`,
+`TestMainNamesTheBuildForPrices`.
 
 Claude Code's sessions are read from every folder it is run in
 (`appdir.ClaudeHomes`, `sessions.ClaudeDirs`): `$CLAUDE_CONFIG_DIR` or
@@ -1482,15 +1530,18 @@ browser `sessions-search-typed.test.cjs`.
 The same search over every agent at once (cryingLiu on X) can't read the
 files each query: this computer's Claude Code history alone is 29 GB in
 7,390 files. `sessions.SearchSaid` asks an index of the words said in them,
-`said-v3.db` beside `sessions.json`: an SQLite FTS5 table with no text kept,
+`said-v4.db` beside `sessions.json`: an SQLite FTS5 table with no text kept,
 only which words are in which session (`content=''`, `detail='none'`; the
 user's and the model's text, and each tool's call and answer, `indexed`,
 each also with its URL escapes undone). `said-v1.db` held the text alone,
 so a domain or a word only a command or its output had was found by
 nothing (cryingLiu on X); `said-v2.db` held the words as written, so
 `%2Fapi.example.com` was `2fapi` and `api` didn't find it (lucgry on
-Discord). Both are deleted when `said-v3.db` is opened (`saidOld`) and the
-new one is made again. It is made the first
+Discord); `said-v3.db` said which session has the words but not where in
+it, so a search read the whole file of each, 11 GB of one, and it held the
+base64 of the pictures a Codex tool answered with (18 GB of an 18,181
+session history's words, 80 MB without). They are deleted when
+`said-v4.db` is opened (`saidOld`) and the new one is made again. It is made the first
 time a search asks, in the background, the newest sessions first, from the
 sessions `sessions.json` already lists (`saidSessions`), and brought up to
 date by the next search more than 10 s on (`saidStale`): a Claude Code or
@@ -1504,8 +1555,23 @@ a cold `sessions.json`) it says `listing` instead, so neither the page nor
 the MCP server reads an empty first answer as "no session says it". Words are letter-or-digit runs matched by their start
 (`auth` finds `authentication`); Chinese, Japanese and Korean go as each
 two characters side by side (`saidWords`, `saidTerms`). The index only says
-which sessions are worth reading: those are read newest first with
-`SearchSession` for the hit and the words round it, to `limit` hits.
+which sessions are worth reading: those are read newest first
+(`searchFound`) for the hit and the words round it, to `limit` hits. A row
+holds the words of up to 50,000 distinct ones (`saidChunk`) and, of a file
+that only grows (`saidGrows`), of 4 MB of it (`saidRowBytes`), with where
+those lines are (`chunks.lo`, `chunks.hi`). A part's words are all in one
+row, so a search asks for rows that hold every term and reads their lines
+alone (`searchLines`); another session, or a file shorter than the index
+read or moved since, is read whole with `SearchSession`.
+A Claude Code line is read in one pass (`ccSaidLineOf`), for the index, a
+search and an opened transcript alike: a tool's second copy of its answer
+(`toolUseResult`), a picture's base64 and the message of a line that is
+neither the user's nor the model's are passed over and copied nowhere, and a
+line it isn't sure of (a member twice, in other letters, of another kind) is
+left to encoding/json (`TestClaudeLineAsBefore`).
+After 6 s of reading (`saidReadMost`) a search with a hit gives what it has,
+in the middle of a session too; one with none yet reads the session it is at
+to its end or first hit.
 `SaidFound.Cut` says there may be more, and `Slow` that the reads ran out
 of time; `SaidText` then names the most one search gives (`TextHow.Most`)
 and how to narrow it (`TextHow.Narrow`), and never says to ask for a

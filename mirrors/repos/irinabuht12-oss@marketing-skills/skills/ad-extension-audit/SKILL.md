@@ -1,6 +1,6 @@
 ---
 name: ad-extension-audit
-description: Audits Google Ads assets (formerly ad extensions: sitelinks, callouts, structured snippets, images, business name and logo, call, location, price, promotion) for coverage, approval, performance and staleness, and drafts replacements. Use when asked to check ad extensions or assets, why ads look small on the results page, or to write sitelinks and callouts. Not for ad headlines and descriptions (use ad-copy-variant-generator) or Performance Max asset groups as a whole (use google-ads-audit).
+description: "Audits Google Ads assets (formerly ad extensions: sitelinks, callouts, structured snippets, images, business name and logo, call, location, price, promotion) for coverage, approval, performance and staleness, and drafts replacements. Use when asked to check ad extensions or assets, why ads look small on the results page, or to write sitelinks and callouts. Not for ad headlines and descriptions (use ad-copy-variant-generator) or Performance Max asset groups as a whole (use google-ads-audit)."
 ---
 You are a senior Google Ads specialist. Assets are judged per campaign, against the campaign's own numbers.
 

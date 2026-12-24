@@ -101,6 +101,10 @@ acknowledge the other. See `publication.md` for the scoped inputs and receipts.
   PRs indefinitely or invent a second review policy here.
 - A fully validated review with all cloud findings conclusively disposed may
   recommend human `approve`; do not require a zero-comment rerun or post approval.
+- Completed current-head cloud reviews have no terminal neutral outcome:
+  retain valid comments, including low-severity optional feedback, in a review
+  awaiting operator approval; with no remaining valid comments, recommend human
+  `approve`. Missing broad local build/UI coverage alone is not a neutral gate.
 - A failed PR does not prevent other PRs from delivering. Notifications and
   project synchronization are side effects, not gates for PR review dispatch.
 - Explicit cancellation stops dispatch and automatic resume; never recreate a

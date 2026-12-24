@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 13 file(s) materialized.
+Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vinta/awesome-python` — 26 default patterns, 4 followed patterns, 1
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 13 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,17 +64,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/audit-the-list/references/rename-checks.md`](.agents/skills/audit-the-list/references/rename-checks.md) |
 | 2 | ✓ | [`.agents/skills/audit-the-list/scripts/audit_priority.py`](.agents/skills/audit-the-list/scripts/audit_priority.py) |
-| 3 | ✓ | [`.agents/skills/audit-the-list/SKILL.md`](.agents/skills/audit-the-list/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/preview-verdicts/assets/template.html`](.agents/skills/preview-verdicts/assets/template.html) |
-| 5 | ✓ | [`.agents/skills/preview-verdicts/SKILL.md`](.agents/skills/preview-verdicts/SKILL.md) |
-| 6 | ✓ | [`.agents/skills/scan-github-stars/scripts/scan_github_stars.py`](.agents/skills/scan-github-stars/scripts/scan_github_stars.py) |
-| 7 | ✓ | [`.agents/skills/scan-github-stars/SKILL.md`](.agents/skills/scan-github-stars/SKILL.md) |
-| 8 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 9 | ✓ | [`website/templates/llms.txt`](website/templates/llms.txt) |
-| 10 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 11 | → | [`DESIGN.md`](DESIGN.md) |
-| 12 | → | [`README.md`](README.md) |
-| 13 | → | [`SPONSORSHIP.md`](SPONSORSHIP.md) |
+| 3 | ✓ | [`.agents/skills/audit-the-list/scripts/import_counts.py`](.agents/skills/audit-the-list/scripts/import_counts.py) |
+| 4 | ✓ | [`.agents/skills/audit-the-list/SKILL.md`](.agents/skills/audit-the-list/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/preview-verdicts/assets/template.html`](.agents/skills/preview-verdicts/assets/template.html) |
+| 6 | ✓ | [`.agents/skills/preview-verdicts/SKILL.md`](.agents/skills/preview-verdicts/SKILL.md) |
+| 7 | ✓ | [`.agents/skills/scan-github-stars/scripts/scan_github_stars.py`](.agents/skills/scan-github-stars/scripts/scan_github_stars.py) |
+| 8 | ✓ | [`.agents/skills/scan-github-stars/SKILL.md`](.agents/skills/scan-github-stars/SKILL.md) |
+| 9 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 10 | ✓ | [`website/templates/llms.txt`](website/templates/llms.txt) |
+| 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 12 | → | [`DESIGN.md`](DESIGN.md) |
+| 13 | → | [`README.md`](README.md) |
+| 14 | → | [`SPONSORSHIP.md`](SPONSORSHIP.md) |
 
 ---
 

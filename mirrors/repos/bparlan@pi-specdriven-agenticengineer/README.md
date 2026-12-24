@@ -189,3 +189,11 @@ This will:
 1. Install the hermetic toolchain (Python 3.12, UV, Just)
 2. Deploy essential skills to `~/.omp/agent/skills/`
 3. Merge default configuration into `~/.omp/agent/config.yml`
+
+## License
+
+Copyright (C) 2026 Barış Parlan. Licensed under the [GNU Affero General Public License v3.0](LICENSE).
+
+You can use, study, change and share this code, also commercially. If you share a changed version, or let people use one over a network, you must offer them its source code under the same license.
+
+Contributions are welcome and are accepted under the same license.

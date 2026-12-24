@@ -1,6 +1,6 @@
-# Launch · 12 tips
+# Launch · 13 tips
 
-Copybook's 12 tips on launch. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../launch-tips/references/<name>.md`.
+Copybook's 13 tips on launch. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../launch-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -15,4 +15,5 @@ Copybook's 12 tips on launch. The order is by saves, not by fit: read the whole 
 | builder-and-verifier-subagents | High effort mostly buys verification: a builder on low, a verifier on high, one CLAUDE.md rule runs each feature through both. |
 | overnight-startup-idea-research | To find a problem people would pay to solve, the prompt ranks three startup ideas using customer complaints with links. |
 | market-read-before-you-build | Advice with no research behind it: 25-40 competitors indexed, recurring complaints ranked, then where your direction will die. |
+| pre-launch-14-security-holes | You won't attack your own app, someone will: 14 holes, from -1 orders to SQL injection, checked in your code with fixes. |
 | scaling-check | Whether your app needs them yet: six scaling fixes judged from your code, the file behind each answer, the monthly cost of each. |

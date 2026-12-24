@@ -21,7 +21,7 @@ Write one sentence under `## Must not break` in `.100x/project.md`. "If X is wro
 | `text` | apps with lots of words, marketing, docs | `100x shots` per state, `100x text lint` on its `texts.txt`, then read the strings as a stranger | lint clean and nothing vague left |
 | `main-flow` | nothing above fits | the main flow from start to end with `100x shots --steps`, console clean | the flow finishes at phone and desktop sizes |
 
-More detail for each kind is in [kinds.md](kinds.md). The `properties` kind and the verification ledger are in [properties.md](properties.md), which also says when to start that procedure outside this stage: any time `100x verify cover <file>` finds no rule. How to run the screen shots is in [shots.md](shots.md).
+More detail for each kind is in [kinds.md](kinds.md): print only yours, such as `100x ref kinds numbers`. The `properties` kind and the verification ledger are in [properties.md](properties.md), which also says when to start that procedure outside this stage: any time `100x verify cover <file>` finds no rule. How to run the screen shots is in [shots.md](shots.md).
 
 ## Step 2. Write the check as code
 
@@ -56,7 +56,7 @@ Read the failing output. Fix the cause in the app, not in the check. Never loose
 
 ## How deep this goes
 
-`test.budget` in the settings decides. `after-polish` (the default) runs this stage once, after the third polish pass. `quick-only` skips it, so record `status` skipped and say why. `full` adds a `main-flow` check to the kind you picked.
+`test.budget` in the settings decides. `after-polish` (the default) runs this stage once, after the polish. `quick-only` skips it, so record `status` skipped and say why. `full` adds a `main-flow` check to the kind you picked.
 
 ## Rules
 

@@ -11,6 +11,7 @@ This is an OpenCode plugin (`opencode-open-artifacts`). It is a full adapter (L3
 `@openartifactsai/harness-kit`, and it carries the Open Artifacts runtime (`@openartifactsai/cli`).
 
 The plugin needs OpenCode 2. The native tools work with both 2.5.1 and 2.6.6. OpenCode 1 uses a different plugin API.
+Development builds of OpenCode 2 (`0.0.0-dev-…`) are recognized by their `opencode plugin add` command.
 
 ## OpenCode Desktop
 

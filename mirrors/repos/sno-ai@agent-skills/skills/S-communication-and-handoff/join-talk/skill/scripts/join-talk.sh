@@ -49,7 +49,7 @@ while (($# > 0)); do
   esac
 done
 
-command -v sno >/dev/null || die 4 'sno is missing: Reach registration needs it (installed by sno setup)'
+command -v sno >/dev/null || die 4 'sno is missing: Reach registration needs it (install Sno Station: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station)'
 command -v jq >/dev/null || die 4 'jq is missing: join-talk needs it to detect another terminal holding the same address'
 command -v flock >/dev/null || die 4 'flock is missing: join-talk needs it so two terminals joining together do not pick the same address (install util-linux flock)'
 

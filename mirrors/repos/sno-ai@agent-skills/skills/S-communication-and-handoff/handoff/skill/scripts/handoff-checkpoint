@@ -190,7 +190,7 @@ while (( $# )); do
     case "$1" in
         -h|--help) usage 0 ;;
         --verify) mode=verify ;;
-        --repo) (( $# >= 2 )) || usage; repo="$2"; shift ;;
+        --repo) [[ -n "${2:-}" ]] || usage; repo="$2"; shift ;;
         -*) usage ;;
         *) [[ -z "$file" ]] || usage; file="$1" ;;
     esac

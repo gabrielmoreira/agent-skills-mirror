@@ -392,7 +392,7 @@ The site keeps the types people publish (`open-artifacts types publish`) and run
   (Free), always on, at no extra cost ("Time Travel and backups", last updated Nov 6, 2026). For a copy you keep:
   `wrangler d1 export open-artifacts --remote --output=catalog.sql` **(not run)** ("Import and export data").
 - **Artifacts** (the Durable Objects): there is no account-level export of Durable Object storage. Each artifact's
-  owner can download it from the Shell ("Whole folder (.zip)" in its Export tab) or through a linked computer (the working copy is a full
+  owner can download it from the Shell ("Whole folder (.zip)" on its Export page) or through a linked computer (the working copy is a full
   copy, kept in sync). Restoring is importing that zip again (`artifacts.import`, or the Link). SQLite-backed
   objects also have a point-in-time recovery API, reachable only from code, which this host does not use.
 - An artifact deleted for good ([below](#deleting-the-trash-and-purge)) cannot be brought back by a D1 restore: the

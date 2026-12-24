@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `streamlit/agent-skills` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
+Mirror of `streamlit/agent-skills` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `streamlit/agent-skills` — 26 default patterns, 1 followed patterns,
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 5 |
+| Followed pats | 0 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `streamlit/agent-skills` — 26 default patterns, 1 followed patterns,
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `CONTRIBUTING.md`
+_None._
 
 ## File Index
 
@@ -59,11 +59,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.github/instructions/reviewing-skills.instructions.md`](.github/instructions/reviewing-skills.instructions.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`developing-with-streamlit/SKILL.md`](developing-with-streamlit/SKILL.md) |
-| 5 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 3 | ✓ | [`developing-with-streamlit/SKILL.md`](developing-with-streamlit/SKILL.md) |
 
 ---
 

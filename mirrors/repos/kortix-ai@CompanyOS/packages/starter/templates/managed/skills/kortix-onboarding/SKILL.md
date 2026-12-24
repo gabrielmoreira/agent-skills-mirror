@@ -133,8 +133,8 @@ personal path below is conditional on that writable personal mount.
 - `cat /drives/me/Memory/MEMORY.md`: what you already know about this person
   (`kortix-user-memory`).
 - `ls /drives/me/Memory/company /drives/me/Company`: what the company
-  workspace already holds. `ls /drives/project/Memory` (with a project
-  folder) or `ls memory/`: the workspace brain (`kortix-memory`).
+  workspace already holds. The workspace brain: list the folder that
+  the `<where>` section of `kortix-memory` names.
 - `kortix access ls`: who is in the workspace. More than one member → this
   person may be a teammate (see **Teammates**).
 - `kortix channels status`: Slack or Microsoft Teams already connected.

@@ -4,7 +4,7 @@
 
 fstack holds two kinds of document, and every change keeps each one its own kind.
 
-- A **skill** (`skills/<name>/SKILL.md`) is one specialized action. It guides that action alone, not what comes before or after it: pr-open guides opening a pull request, and the cleanup, review, and verify that come before belong to the workflow that calls pr-open.
+- A **skill** (`skills/<name>/SKILL.md`) is one specialized action. It guides that action alone, not what comes before or after it: pr-open writes and publishes a pull request, and the cleanup, review, and verify before it and the babysitting after it belong to the workflow that calls pr-open.
 - A **workflow** is orchestration toward a goal, such as fixing a bug or building a feature. Each workflow is a chef recipe, `skills/chef/recipes/<name>.md`; chef routes a task to its workflow.
 
 Who calls whom:

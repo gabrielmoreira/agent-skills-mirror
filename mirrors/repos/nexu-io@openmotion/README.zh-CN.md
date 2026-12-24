@@ -2,6 +2,10 @@
 
 <p align="center"><strong>Claude Motion 与 CapCut 的开源替代方案</strong></p>
 
+> [!TIP]
+> **☁️ 免装 Node.js / FFmpeg、免配 API Key — 直接在浏览器使用 [OpenMotion 云端版](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_zh)。**
+> 上传参考视频一键复刻可编辑动效，套用品牌规范快速导出成片 MP4。**[立即在线制作 →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_zh)**
+
 <p align="center">
   <picture>
     <source type="image/webp" srcset="docs/readme/capcut-claude-motion-cover.zh-CN.webp">
@@ -48,9 +52,9 @@ OpenMotion 是一个**由 AI Agent 驱动的全栈视频创作工作台**，也�
 
 ### ☁️ 立即在线使用 OpenDesign 云端版（推荐）
 
-无需在本地安装 Node.js、FFmpeg 或配置 API Key，直接打开 **[OpenDesign 云端版](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_zh)**，在浏览器里一站式体验 **Super Agent**（Motion 动效、游戏、设计、图片、视频与音频创作）。
+无需在本地安装 Node.js、FFmpeg 或配置 API Key，直接打开 **[OpenDesign 云端版](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_zh)**，在浏览器里一站式体验 **Super Agent**（Motion 动效、游戏、设计、图片、视频与音频创作）。
 
-**[立即打开 OpenDesign 云端版 →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_zh)**
+**[立即打开 OpenDesign 云端版 →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_zh)**
 
 ---
 

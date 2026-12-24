@@ -27,6 +27,8 @@ installed, Reach is broken). `WARN` means it works worse than it should. Exit st
 no `FAIL`, 1 otherwise, 2 for a wrong command line.
 
 Prerequisites: bash 4+, GNU coreutils and jq. `sno medic` with no arguments, or `--help`, prints the usage.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 ## Use
 

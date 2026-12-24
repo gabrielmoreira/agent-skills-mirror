@@ -24,7 +24,7 @@ model vendors. Reach picks them from `${XDG_CONFIG_HOME:-~/.config}/sno/agent-ha
 
 1. Check that the command exists: `sno reach pair --help` prints a usage line and starts
    nothing. If the `sno` command itself is missing, Sno Station is not installed: stop and
-   point the person to its install instructions at https://github.com/sno-ai/sno-station. If
+   point the person to its install instructions at https://github.com/sno-ai/agent-skills#all-skills-with-sno-station. If
    `sno` runs but `pair` is not a known verb, its Reach program is older than required and
    `sno setup` updates it. In both cases do not imitate the pair by hand.
 2. Both agents run with approval prompts off. Start a pair only when the person asked for

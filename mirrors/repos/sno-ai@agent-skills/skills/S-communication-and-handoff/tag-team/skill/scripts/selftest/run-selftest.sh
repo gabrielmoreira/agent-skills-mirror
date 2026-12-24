@@ -32,7 +32,7 @@ rules = {
     "check agents before reporting": "Check before you report: `sno reach seats --json` for the two addresses, then `sno reach watch <address> --timeout 60 --idle 10` on each. Tell the person what you saw and give the two `view:` lines.",
     "do not restart the pair": "Do not start the pair again.",
     "no additional reviewer during fixes": "Do not start a third reviewer and do not run `peer-review` on the same change while the pair is still exchanging fixes.",
-    "missing sno means install Sno Station": "If the `sno` command itself is missing, Sno Station is not installed: stop and point the person to its install instructions at https://github.com/sno-ai/sno-station.",
+    "missing sno means install Sno Station": "If the `sno` command itself is missing, Sno Station is not installed: stop and point the person to its install instructions at https://github.com/sno-ai/agent-skills#all-skills-with-sno-station.",
     "missing pair means update Reach": "If `sno` runs but `pair` is not a known verb, its Reach program is older than required and `sno setup` updates it.",
     "do not imitate the pair in either case": "In both cases do not imitate the pair by hand.",
     "relay unavailable agent reasons": "`no different-vendor pair available; no agents started`: report the agents and reasons printed by the command.",

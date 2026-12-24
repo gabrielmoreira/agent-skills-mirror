@@ -1,11 +1,11 @@
 # Unslop prompt for pages that look AI-made
 
-Pages that scream AI at first glance: every slop sign listed, a five-line direction for your OK, then fixes pass by pass.
+Pages that scream AI at first glance: every slop sign listed, then a five-line plan and nine passes, each for your OK.
 
 ## Steps
 
 1. Copy the prompt, or the install command for the full skill.
-2. In your project, send the prompt to Claude Code, or run the install in a terminal.
+2. In your project, send it to Claude Code, then say OK to its five-line plan and to each pass.
 3. You get: The page without its AI look, with features, content and section order untouched.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -46,15 +46,13 @@ After each pass, show me a screenshot of the same part of the page at desktop an
 I'll accept or name one thing that's off. Fix only that, then show the same screenshot again.
 At the end, say which signs from the audit you left in place and why.
 
-## Install command
+## Install the full skill
 
 ```bash
 npx skills add heydamir/unslop
 ```
 
 ## Background
-
-A dashboard unslop video just hit 1.5M+ views. A designer did it by hand. Now AI can do the same for Claude Code's UIs: audit like a lead designer, fix pass by pass until nobody can tell AI made it.
 
 If that's still not enough, install the full skill. It'll even make the before/after video for you:
 

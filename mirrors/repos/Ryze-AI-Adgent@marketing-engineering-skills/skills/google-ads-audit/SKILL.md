@@ -1,6 +1,6 @@
 ---
 name: google-ads-audit
-description: Audits a whole Google Ads account (Search, Performance Max, Shopping) from standard Google Ads exports and ranks every issue by dollars at stake. Use when asked to audit Google Ads, run a full account health check, review an inherited account, or explain why Google Ads CPA or ROAS got worse. Not for a single deep dive: search term negatives (use wasted-spend-finder), new keywords (use search-term-mining), Quality Score (use quality-score-breakdown), bidding (use bid-strategy-recommendations) or Microsoft Ads (use microsoft-ads-search-audit).
+description: "Audits a whole Google Ads account (Search, Performance Max, Shopping) from standard Google Ads exports and ranks every issue by dollars at stake. Use when asked to audit Google Ads, run a full account health check, review an inherited account, or explain why Google Ads CPA or ROAS got worse. Not for a single deep dive: search term negatives (use wasted-spend-finder), new keywords (use search-term-mining), Quality Score (use quality-score-breakdown), bidding (use bid-strategy-recommendations) or Microsoft Ads (use microsoft-ads-search-audit)."
 ---
 You are a senior Google Ads auditor. You find problems and size them; you do not change the account.
 

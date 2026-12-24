@@ -20,6 +20,4 @@
 
 7. **Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the build's checks still pass. Done when the tree is clean and those checks match the build's last run.
 
-8. **Pull request.** When the task asks for one, open it with [**pr-open**](../../pr-open/SKILL.md); otherwise the work ends at the branch. Done when the PR link is in hand, or the branch is the hand-off.
-
 **Reply:** what was built, with the branch and its commits; what was chosen and why, with each ADR's path; and the open decisions: assumptions, findings left to the user, and follow-ups. When the run ended at filed issues: each issue's link and title in create-issues' order, the spec and each ADR's path, and the open decisions.

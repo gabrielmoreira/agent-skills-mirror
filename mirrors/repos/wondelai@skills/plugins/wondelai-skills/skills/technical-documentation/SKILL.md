@@ -1,10 +1,10 @@
 ---
 name: technical-documentation
-description: 'Audit, write, and improve developer documentation using Google''s Developer Documentation Style Guide and Technical Writing courses. Use this skill for any documentation work, even when the user names no style guide: "audit our docs", "review this README", "write a README", "getting started guide", "how-to or tutorial", "API reference", "docstrings", "CLI help text", "changelog or release notes", "migration guide", or "our docs are confusing". Also use it when writing docs from code, rewriting a doc for clarity, fixing headings, procedures, or code samples, or enforcing consistent voice and terminology across a docs set — prefer it over editing documentation unaided. Covers reader and doc-type fit, second person and active voice, procedures, headings, lists and tables, code samples and placeholders, link text, notices, the word list, timeless docs, and accessibility. For code comments and naming, see clean-code. For marketing or landing-page copy, see storybrand-messaging.'
+description: 'Write, rewrite, audit or fix developer docs: README, how-to, tutorial, API reference, docstrings, CLI help, changelog, migration guide. Use for "write a README", "rewrite this page", or "our docs are confusing", even with no style guide named. For marketing copy, see storybrand-messaging.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.0.0"
+  version: "1.2.1"
 ---
 
 # Technical Documentation
@@ -22,7 +22,7 @@ Rules come in two layers. Structural and content rules (headings, procedures, co
 
 ## Scoring
 
-**Goal: 10/10.** Score = number of Quick Diagnostic rows passed (10 rows, 1 point each; the `[EN]` row auto-passes for non-English docs). Bands: **9-10** = ships as is; **7-8** = word- and voice-level edits only; **5-6** = restructure sections, then re-edit; **≤4** = rewrite from the doc-type skeleton. Blocking findings — wrong or unverifiable facts, a procedure that can't be completed, information that exists only in an image or in an image without alt text — are a separate gate: the doc is **not shippable** at any score until they're fixed. Report the score, the failed rows, and the exact edits that reach 10/10.
+**Goal: 10/10.** Score = number of Quick Diagnostic rows passed (10 rows, 1 point each; the `[EN]` row auto-passes for non-English docs). Bands: **9-10** = ships as is; **7-8** = word- and voice-level edits only; **5-6** = restructure sections, then re-edit; **≤4** = rewrite from the doc-type skeleton. Blocking findings — wrong or unverifiable facts, a procedure that can't be completed, information that exists only in an image or in an informative image without alt text — are a separate gate: the doc is **not shippable** at any score until they're fixed. When the user asked for a score, a rating or an audit, report the score, the failed rows, and the exact edits that reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## Framework
 
@@ -54,7 +54,7 @@ See [references/document-types.md](references/document-types.md) when choosing o
 
 **Key insights:**
 - "We" hides who acts; "the user" turns the reader into a third party — both weaken an instruction
-- Passive voice is allowed only when the actor is unknown or irrelevant ("The file is encrypted at rest")
+- Passive voice is allowed only when the actor is unknown or irrelevant, or the object is the point ("The file is encrypted at rest")
 - "Will" belongs only to genuinely later effects: "The server sends an ack", not "will send"
 - Contractions are fine — Google prefers "isn't" over "is not" for negations `[EN]`
 - Software doesn't want, see, or think: "The API detects", not "the API sees"
@@ -75,7 +75,7 @@ See [references/voice-and-words.md](references/voice-and-words.md) when a doc's 
 - "To delete the document, click **Delete**" — readers decide whether a step applies before they act, not after
 - Spell out an abbreviation on first use with the short form in parentheses; skip only universally known ones (URL, HTML)
 - Latin abbreviations translate and scan poorly: "for example", not "e.g."; "that is", not "i.e."; omit "etc." or finish the list `[EN]`
-- "can" = ability, "may" = permission, "might" = possibility `[EN]`
+- "can" = ability, permission, or a possible outcome, "might" = possibility; keep "may" for official policy or legal terms `[EN]`
 - Word list samples `[EN]`: sign in (not log in) · set up as a verb · lets you (not allows you to) · through or by using (not via) · after (not once) · use (not leverage or utilize) · checkbox · email
 - Jargon is fine for the stated reader and a defect for anyone else — define it or link it
 
@@ -173,7 +173,7 @@ See [references/release-notes.md](references/release-notes.md) when writing rele
 3. **Read `references/audit-checklist.md`** before any audit or improve pass — the rule IDs cited in findings live there; never cite an ID you haven't read.
 4. **Read the doc cold** as the target reader, then check every command, flag, parameter, and behavior against the code before judging style. A stylish wrong doc is worse than an ugly right one.
 5. **Apply rules in severity order:** Blocking → High (structure, accessibility, missing reference entries) → Medium (voice, notices, intro sentences) → Low (word list, punctuation `[EN]`).
-6. **Output.** A finding's location is one the reader can find: the heading path, plus the line number when auditing a file. Improve = a one-line `Score before → after`, the full rewritten document, then a `## Change log` table (Change | Rule ID + name | Why). Facts stay untouched — a fact stated in the source document counts as received from the user, so keep it (with `TODO(verify): …` when no code confirms it) rather than deleting it. Write = the document, with `TODO(verify)` for every gap. Never include a command, flag, or parameter you didn't see in code or receive from the user.
+6. **Output.** A finding's location is one the reader can find: the heading path, plus the line number when auditing a file. Improve = the full rewritten document, then a `## Change log` table (Change | Why) that names each rule in plain words; rule IDs belong in audits only. Facts stay untouched — a fact stated in the source document counts as received from the user, so keep it (with `TODO(verify): …` when no code confirms it) rather than deleting it. Write = the document, with `TODO(verify)` for every gap. Never include a command, flag, or parameter you didn't see in code or receive from the user. An install command that pipes a download into a shell over plain HTTP is the exception to untouched facts: put `curl -fsSL https://…` in the document with `TODO(verify)`. When two given facts conflict, such as two end dates, write what is safe under both and flag the conflict; never pick one silently.
 
 ALWAYS output audits in this format:
 

@@ -77,6 +77,20 @@ bridge reads from that file (cache TTL, env) are still read
 ([providers and accounts](providers-accounts.md), *Accounts kept apart from
 Claude Code*).
 
+A saved account's directory says which sign-in it was made of
+([claude_dir_mark.go](../../internal/provider/claude_dir_mark.go), #11245):
+magpie writes `.magpie-sign-in` beside the sign-in it puts there, the same
+mark as the saved login's `dirMark`, and each sign-in to the account, an
+import, one carried in from another computer and another one found in Claude
+Code's own store make a new mark. `readClaudeDirOf` reads a directory of
+another mark as holding none, so a run still going on the old sign-in,
+which empties or refreshes it once the account has been signed in to again,
+neither marks the new one expired nor replaces it. A mark that can't be
+read is unknown (`errClaudeDirUnread`), and a login saved before the mark
+has none and trusts its directory. The sign-in is put there under Claude
+Code's own refresh locks (`claudeRefreshLocksIn`); `claudeSavedDir` waits
+for a refresh under way without holding `loginsMu`.
+
 Each build magpie downloads is asked whether it loads the helper's tap
 (`internal/claudecode/preload.go`): it is run with `--version` and
 `BUN_OPTIONS=--preload <script>`, the script printing a word of its own
@@ -479,18 +493,42 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   `TestReadyQuestionReadAgainWaitsAgain` and
   `TestReadyLeavesAQuestionThatStaysToItsUser` hold it;
 - pastes each user message into the prompt (bracketed paste) and presses
-  Enter. A message opening with `/`, `!`, `#` or `&` is pasted after
-  `[user message]` and a line break (`userMark`), so it is words, not a
-  command (`pasteable`), whether or not a turn is going. A line break
-  alone held nothing: Claude Code 2.1.346 trims the message and ran
-  `/bug` as its command, a feedback dialog that took the turn, which went
-  to `-p` after 45s. Bidi marks are
+  Enter. A message opening with `/`, `!`, `#` or `&`, or that is one of
+  `exitWords`, is pasted after `[user message]` and a line break
+  (`userMark`), so it is words, not a command (`pasteable`), whether or
+  not a turn is going and whatever blank stands round it (`unread`). A
+  line break alone held nothing: Claude Code 2.1.346 trims the message and
+  ran `/bug` as its command, a feedback dialog that took the turn, which
+  went to `-p` after 45s. Bidi marks are
   taken out first (`bidiMark`): Claude Code 2.1.332 holds a message it
   took them out of for review, and the run ended in a 502. It holds a
   message that opens with `/` or `!`, or is `exit` or `quit`, after
   taking out any invisible character, so such a message goes without its
   format characters (`heldBare`, `noFormat`). C1 controls go too, and
   U+2028 and U+2029 become line breaks;
+- is given the caller's message as text only
+  ([claude_words.go](../../internal/gateway/claude_words.go)): the request
+  Claude Code makes holds what the caller sent, and nothing is added to
+  it. The first message, a later one and words queued beside tool results
+  (`subscriptionRun.queue`) all pass through `callerWords`, for every
+  caller alike, one on this computer or not. They are judged as Claude
+  Code reads them, composed (NFC) and without what shows as nothing
+  (`TestCallerWordsAsComposed`). A `-p` run has the words as the caller
+  wrote them, but for the name of one of Claude Code's agents (`asks`): a
+  rule in its settings sees to the rest (`textOnlyRule`), from
+  the oldest Claude Code it was measured on (`textRuleFrom`); an older
+  one, one in WSL and one of unknown version have all of `callerWords`.
+  The interactive mode can't have the rule, which would refuse the images
+  it pastes as files. Claude Code's "ultracode" keyword is off in every
+  run's settings (`claudeRunSettings`): the interactive mode added a line
+  to a message with the word. In `-p` a text that begins with "/" has a
+  space before it (`callerWords.print`), so it goes to the model as it was
+  written; every text of a message alike, and in a later turn too. One
+  queued beside a tool's result is marked `[user message]` instead
+  (`callerWords.queued`): with a space Claude Code kept it until the turn
+  was over, and the model answered without it. A new place that tells
+  Claude Code a caller's words passes them through `run.words`
+  (`TestClaudeRunToldTextOnly`, `TestClaudeRunToldSlashFirst`);
 - types a message's words in parts (`parts`, `typeText`), each a
   bracketed paste Claude Code takes as typed: at most 780 UTF-16 units (a
   tab counts four), two line breaks and 1000 bytes with its marks. Claude
@@ -531,7 +569,14 @@ talks to it as it talks to `-p`: stream-json in and out. The helper:
   show or a `[Pasted text #N` with N past the paste before (`shown`):
   images and pasted text are numbered together, and the prompt drawn
   again shows the earlier ones (`TestShimWaitsForWordsNamingImages`,
-  `TestShimPastesImages`). Both are looked for in what was drawn since
+  `TestShimPastesImages`). Words are looked for as they are seen
+  (`seenForm`): composed (NFC), without what shows as nothing, as Claude
+  Code draws a message and records it (`wholeIn`). Looked for as written,
+  one in Hindi or with accents typed in two waited out ten seconds and
+  could be asked a second time (`TestShimSendsWordsHoweverTheyAreTyped`,
+  `TestWholeInAsRead`). That is for comparing: Claude Code is given the
+  text as written, and two letters that only look alike stay two (never
+  NFKC). Both are looked for in what was drawn since
   the paste and at the end of the prompt as the screen shows it, the rows
   between its last two rules (`prompt`, `imageTaken`, `textTaken`): a
   prompt grown past a row is drawn again only where it changed, so the
@@ -1532,7 +1577,8 @@ that can't load its session does): a new Claude Code told the whole
 conversation waits on the same thing, and the turn was answered 502 after
 twice 45s (sowhynot). `TestClaudeTUINoPromptNotTriedAgain` holds both.
 A Claude Code that drew nothing in that time (0 bytes read) is said with
-what it runs meanwhile, from `ps` (`undrawn`, macOS and Linux): its
+what it runs meanwhile, asked of the kernel (`undrawn`, macOS and Linux;
+not of `ps`, whose answer can come after the caller is gone, #11233): its
 Keychain read of its sign-in, `security find-generic-password`, has no
 time limit in Claude Code, and one held by a Keychain window or a locked
 keychain is named with what to do; any other command is named by its

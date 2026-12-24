@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
+Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 22 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,22 +65,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`.cursor/rules/no-unrequested-globals.mdc`](.cursor/rules/no-unrequested-globals.mdc) |
 | 5 | ✓ | [`.cursor/rules/public-before-private.mdc`](.cursor/rules/public-before-private.mdc) |
 | 6 | ✓ | [`.cursor/rules/service-internal-ipc.mdc`](.cursor/rules/service-internal-ipc.mdc) |
-| 7 | ✓ | [`skills/lightllm-profiler-control/SKILL.md`](skills/lightllm-profiler-control/SKILL.md) |
-| 8 | ✓ | [`skills/test_model/deepseekr1-base-tp/SKILL.md`](skills/test_model/deepseekr1-base-tp/SKILL.md) |
-| 9 | ✓ | [`skills/test_model/deepseekr1-mtp-ep/SKILL.md`](skills/test_model/deepseekr1-mtp-ep/SKILL.md) |
-| 10 | ✓ | [`skills/test_model/deepseekr1-mtp-tp/SKILL.md`](skills/test_model/deepseekr1-mtp-tp/SKILL.md) |
-| 11 | ✓ | [`skills/test_model/deepseekv32-ep/SKILL.md`](skills/test_model/deepseekv32-ep/SKILL.md) |
-| 12 | ✓ | [`skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md`](skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md) |
-| 13 | ✓ | [`skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md`](skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md) |
-| 14 | ✓ | [`skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md) |
-| 15 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh) |
-| 16 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/SKILL.md`](skills/test_model/qwen3-8b-pd-nixl/SKILL.md) |
-| 17 | ✓ | [`skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md`](skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md) |
-| 18 | ✓ | [`skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md`](skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md) |
-| 19 | ✓ | [`skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md) |
-| 20 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh) |
-| 21 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md`](skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md) |
-| 22 | ✓ | [`skills/test_model/SKILL.md`](skills/test_model/SKILL.md) |
+| 7 | ✓ | [`review_skills/ai-code-review/SKILL.md`](review_skills/ai-code-review/SKILL.md) |
+| 8 | ✓ | [`skills/lightllm-profiler-control/SKILL.md`](skills/lightllm-profiler-control/SKILL.md) |
+| 9 | ✓ | [`skills/test_model/deepseekr1-base-tp/SKILL.md`](skills/test_model/deepseekr1-base-tp/SKILL.md) |
+| 10 | ✓ | [`skills/test_model/deepseekr1-mtp-ep/SKILL.md`](skills/test_model/deepseekr1-mtp-ep/SKILL.md) |
+| 11 | ✓ | [`skills/test_model/deepseekr1-mtp-tp/SKILL.md`](skills/test_model/deepseekr1-mtp-tp/SKILL.md) |
+| 12 | ✓ | [`skills/test_model/deepseekv32-ep/SKILL.md`](skills/test_model/deepseekv32-ep/SKILL.md) |
+| 13 | ✓ | [`skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md`](skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md) |
+| 14 | ✓ | [`skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md`](skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md) |
+| 15 | ✓ | [`skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md) |
+| 16 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh) |
+| 17 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/SKILL.md`](skills/test_model/qwen3-8b-pd-nixl/SKILL.md) |
+| 18 | ✓ | [`skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md`](skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md) |
+| 19 | ✓ | [`skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md`](skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md) |
+| 20 | ✓ | [`skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md) |
+| 21 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh) |
+| 22 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md`](skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md) |
+| 23 | ✓ | [`skills/test_model/SKILL.md`](skills/test_model/SKILL.md) |
 
 ---
 

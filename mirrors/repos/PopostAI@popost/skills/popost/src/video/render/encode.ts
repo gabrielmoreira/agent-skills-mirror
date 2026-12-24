@@ -121,7 +121,7 @@ export const joinedSounds = (audio: readonly ResolvedAudio[], fps: number): Reso
  * One filter chain per audio item that sounds inside the range: trimmed, played at its rate, delayed to its start, gain
  * applied; an item with fadeOut fades to silence over its last seconds (at most half of what is heard of it).
  */
-const audioInputs = (job: EncodeJob): AudioInput[] => {
+const audioInputs = (job: Pick<EncodeJob, 'audio' | 'fps' | 'from' | 'to'>): AudioInput[] => {
   const duration = (job.to - job.from) / job.fps;
   return joinedSounds(job.audio, job.fps).flatMap((a) => {
     const start = (a.start - job.from) / job.fps;
@@ -153,6 +153,15 @@ const audioGraph = (inputs: readonly AudioInput[], duration: number): string => 
   const labels = inputs.map((_x, i) => '[a' + i + ']').join('');
   const mix = inputs.length > 1 ? labels + 'amix=inputs=' + inputs.length + ':normalize=0:dropout_transition=0,' : labels;
   return [...chains, mix + 'aresample=async=1:first_pts=0,apad=whole_dur=' + s6(duration) + ',atrim=end=' + s6(duration) + '[aout]'].join(';');
+};
+
+/** Render just the given layers to analysis PCM, using the same timestamp, gain and tempo code as export. */
+export const audioAnalysisArgs = (audio: readonly ResolvedAudio[], frames: number, fps: number, rate: number): string[] => {
+  const duration = frames / fps;
+  const inputs = audioInputs({ audio, from: 0, to: frames, fps });
+  const source = ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo'];
+  const mix = inputs.length ? [...inputs.flatMap(x => ['-i', x.file]), '-filter_complex', audioGraph(inputs, duration), '-map', '[aout]'] : [];
+  return ['-v', 'error', ...source, ...mix, '-t', s6(duration), '-ac', '2', '-ar', String(rate), '-f', 'f32le', '-'];
 };
 
 /**

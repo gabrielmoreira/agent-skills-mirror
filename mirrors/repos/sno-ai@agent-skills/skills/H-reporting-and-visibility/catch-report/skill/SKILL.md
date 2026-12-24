@@ -23,6 +23,8 @@ claim from records already on this machine. It leaves those records intact.
 
 Prerequisites: bash 4+, GNU date, find and grep, and jq. `self` also needs the `claude` and/or `codex` command
 line (`cursor-agent` for Cursor, `agy` or `gemini` for Gemini), logged in.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 ## Use
 
@@ -55,7 +57,7 @@ line (`cursor-agent` for Cursor, `agy` or `gemini` for Gemini), logged in.
    not seen.
 4. For the details behind a number: `sno catch-report run` prints the review records (reviews started, finished,
    refused and never finished; per reviewer model the high and medium findings and `fix-now`; verdicts;
-   the five reviews with the most `fix-now`; findings the owner has ruled on), and `sno catch-report self --list`
+   the five reviews with the most `fix-now`; findings already ruled on), and `sno catch-report self --list`
    prints each self-check moment with the model's verdict. Both take `--stats FILE` and `--findings FILE` for
    records kept elsewhere. The records are `~/.local/state/codex-review-stats.jsonl` and
    `~/.local/state/codex-reviews/findings.jsonl`.

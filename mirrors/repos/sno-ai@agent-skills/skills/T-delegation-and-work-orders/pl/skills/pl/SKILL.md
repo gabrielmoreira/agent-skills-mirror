@@ -47,6 +47,8 @@ never turn an actual functional failure into a pass or quit silently. These defa
 the testing and approval instructions below and in subordinate skills and templates.
 
 Before running the commands below, set `PL_SKILL_DIR` to the absolute path of this skill's directory (the folder holding this SKILL.md) in the same Bash call. Reach is the installed `sno reach` command; it needs no skill directory.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 The pocket-card reminder may add context only. By default, never install or invoke a hook that denies tools
 because a message is unanswered or prevents a session from ending. Read and answer

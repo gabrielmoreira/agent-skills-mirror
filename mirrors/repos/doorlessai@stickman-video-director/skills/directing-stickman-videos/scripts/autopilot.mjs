@@ -11,6 +11,20 @@ import {canonicalJson} from './canonical-json.mjs';
 import {writeRuntime} from './b-simulation.mjs';
 const [command, ...args] = process.argv.slice(2);
 const option = (flag, fallback) => args.includes(flag) ? args[args.indexOf(flag) + 1] : fallback;
+function captionAlignerStatus() {
+  const python = option('--python', process.env.B6_PYTHON || 'python3');
+  const note = 'Whisper is optional. You can supply already aligned captions.';
+  try {
+    const probe = spawnSync(python, ['-B', path.join(ROOT, 'scripts/align_captions.py'), '--doctor'],
+      {encoding: 'utf8', timeout: 15000, windowsHide: true});
+    if (probe.status === 0) {
+      const {whisper_importable, cached_models} = JSON.parse(probe.stdout.trim().split('\n').at(-1));
+      return {whisper_importable, cached_models, note};
+    }
+  } catch { /* A failed optional probe must not block other workflows. */ }
+  return {whisper_importable: null, cached_models: null, note: 'Python probe unavailable. ' + note};
+}
+
 async function main() {
   if (option('--style')==='B6' && !option('--example') && option('--engine')!=='legacy' && ['doctor','init'].includes(command)) {
     const {studio}=await import('./b6-studio.mjs');
@@ -117,7 +131,9 @@ print("ok")`,path.join(ROOT,'scripts')], {encoding: 'utf8'});
       const {checkPack} = await import('./b6-dynamic-meme.mjs');
       try { checks.b6_complete_pack = checkPack().ok; } catch { checks.b6_complete_pack = false; }
     }
-    console.log(JSON.stringify({checks, ...(!checks.canvas || !checks.sharp ? {setup: 'From this Skill directory with Node 20+ run npm ci --prefer-offline --no-audit, then repeat doctor. Installation may need network access.'} : {}), gemini_key_present: Boolean(process.env.GEMINI_API_KEY), network_checked: false, note: 'Key presence is not quota/billing verification'}, null, 2));
+    console.log(JSON.stringify({checks, ...(!checks.canvas || !checks.sharp ? {setup: 'From this Skill directory with Node 20+ run npm ci --prefer-offline --no-audit, then repeat doctor. Installation may need network access.'} : {}),
+      caption_aligner: captionAlignerStatus(), gemini_key_present: Boolean(process.env.GEMINI_API_KEY),
+      network_checked: false, note: 'Key presence is not quota/billing verification'}, null, 2));
     if (Object.values(checks).some(v => !v)) process.exitCode = 1;
   } else if (command === 'probe') console.log(JSON.stringify(probe(path.resolve(args[0])), null, 2));
   else if (command === 'init') {

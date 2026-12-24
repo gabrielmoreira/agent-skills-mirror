@@ -12,8 +12,7 @@ Open or update a PR only when the user has authorized it. For a text-only reques
 
 ## Read the change
 
-- **Base and diff**: the branch the user named, else the default (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`). Run `git fetch origin`, read `git log --format='%h %s%n%b' origin/<base>..HEAD` and `git diff origin/<base>...HEAD`, and check for an open PR with `gh pr view --json number,url,state,isDraft,title,body`.
-- **Uncommitted work, when publishing**: on the base branch, move it to a new branch named the repo's way. Commit the files that belong to the change with conventional messages, asking when unclear; leave unrelated changes in the tree and mention them.
+- **Base and diff**: the branch the user named, else an open PR's `baseRefName`, else the default (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`). Run `git fetch origin`, read `git log --format='%h %s%n%b' origin/<base>..HEAD` and `git diff origin/<base>...HEAD`, and check for an open PR with `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. The PR holds what is committed: leave uncommitted changes alone and mention them in the reply. On the base branch, or with no commits ahead of it, there is no PR to open: say so and push nothing.
 - **Issue**: named by the user, the branch (`fix/42-…`, `feat/PAY-118-…`), or a commit (`Closes #42`). `gh issue view <n> --json title,body,labels,comments` holds the why and, for a bug, the repro. A tracker ticket you can't read keeps its key; the why comes from the user and the commits.
 - **Template**: `.github/pull_request_template.md` (any case) or a `PULL_REQUEST_TEMPLATE/` folder, also at the root or in `docs/`. With several, pick by change type and say which.
 - **Title rules**: a PR-title lint in `.github/workflows/`, commitlint (`scope-enum`), or CONTRIBUTING; scopes in use from `gh pr list --state merged --limit 15 --json title`.
@@ -93,7 +92,7 @@ Write the body to a scratch directory, `git push -u origin HEAD`, then:
 gh pr create --base <base> --title "<title>" --body-file <dir>/body.md [--draft]
 ```
 
-For an existing PR on the branch, rewrite it with `gh pr edit`. Draft or ready follows the user's and the repo's habit (their instructions, the calling skill, their recent PRs), else draft; when the user or caller wants it ready and it is an open draft, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
+Pass `--draft` unless the user or the caller asks for the PR ready. For an existing PR on the branch, rewrite it with `gh pr edit`; when it is a draft they want ready, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
 
 Read back with `gh pr view --json title,body,url`: the title as written, previews on uploaded assets, and mermaid and diff blocks intact.
 

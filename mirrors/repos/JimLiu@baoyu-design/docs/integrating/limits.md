@@ -69,7 +69,8 @@ text, fenced selection included.
 ## OpenCode
 
 The OpenCode plugin is a level-3 integration for OpenCode 2. OpenCode 1 uses a different API and has no
-`opencode plugin` command. `open-artifacts agents` looks for OpenCode Desktop's own command line on macOS
+`opencode plugin add` command. `open-artifacts agents` checks for that command when a development build
+(`0.0.0-dev-…`) does not say which version it is. It looks for OpenCode Desktop's own command line on macOS
 and uses `opencode` on `PATH` elsewhere.
 
 The [side browser](../../plugins/opencode/README.md#opencode-desktop) requires a local session in Desktop

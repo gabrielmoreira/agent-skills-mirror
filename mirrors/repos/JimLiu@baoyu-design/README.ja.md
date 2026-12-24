@@ -76,7 +76,7 @@ Artifact をその一部にできます。エージェントは自身のツー�
 
 すでに Open Artifacts がある場合は、Open Artifacts 自身が持っているプラグインを使って、これを代わりに任せることもできます（ダウンロードは不要で、オフラインでも動きます）。
 Open Artifacts Desktop（サイドバーの **Agent plugins**）またはコマンドライン（`npm install -g @openartifactsai/cli`）を使うと、コンピューター上のエージェントアプリを見つけ、
-それぞれのプラグインのバージョンを表示し、Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code、
+それぞれのプラグインのバージョンを表示し、Claude Code、Codex、GitHub Copilot CLI、Grok Build、Cursor、Antigravity、Hermes、Devin、Pi、OMP、OpenCode、MiniMax Code、Trae、
 DeepSeek Harness（macOS ではそのアプリ、または PATH 上の npm の `dsh`）、そして macOS では Orca と WorkBuddy のプラグインをインストール、更新、削除できます。
 
 ```bash
@@ -107,6 +107,7 @@ Orca は、プラグインに何を許可するかを一度だけ確認します
 | [豆包工作](plugins/doubao/README.md)（Doubao Work、macOS） | `npx -y @openartifactsai/cli@latest agents install doubao` を実行します（または Open Artifacts Desktop の **Agent plugins** で **Install**。npm のミラーが最新版に追いついていないときは `-y` の後に `--registry=https://registry.npmjs.org` を付けます）。初回は表示されるサインインのリンクを開き、コードを確かめて承認してから、もう一度実行します。そのあと新しい「本地电脑」（ローカルコンピューター）のタスクで、名前を挙げて頼む（「用 Open Artifacts 做……」）か、「技能」（スキル）から選びます。名前を挙げない依頼は豆包自身のスキルが受けます。手でインストールする場合は、リリースの **Assets** にある `open-artifacts-doubao.zip` を「插件 · 技能」（プラグイン・スキル）の「插件」タブの「+ 添加」（追加）→「上传插件」（プラグインをアップロード）でアップロードします。必要に応じて初回の利用時にランタイム（約 40 MB）をダウンロードします。 |
 | [Kimi Work](plugins/kimi/README.md)（Moonshot AI のデスクトップアプリ、macOS） | `npx -y @openartifactsai/cli@latest agents install kimi` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、Kimi Work で **Plugins** の **Personal** タブを開いて **Open Artifacts** をインストールします（＋）。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-kimi.zip` を恒久的な場所に展開し、その `kimi/` フォルダーをガイドにあるコマンドで登録します。 |
 | [MiniMax Code](plugins/minimax/README.md)（MiniMax のデスクトップエージェントアプリ） | `npx -y @openartifactsai/cli@latest agents install minimax` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、MiniMax Code で新しいセッションを始めます。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-minimax.zip` の `minimax/` フォルダーを `~/.minimax/plugins/open-artifacts` としてコピーします。コンピューターにランタイムがないときは、初回の利用時にダウンロードします。 |
+| [Trae](plugins/trae/README.md)（ByteDance の AI IDE、国際版） | `npx -y @openartifactsai/cli@latest agents install trae` を実行し（または Open Artifacts Desktop の **Agent plugins** で **Install**）、Trae で新しいウィンドウを開きます。専用のリポジトリーはありません。手でインストールする場合は、`open-artifacts-trae.zip` の `trae/` フォルダーを `~/.trae/plugins/local/open-artifacts/current` としてコピーし、ガイドにある 3 つのフックを追加します。 |
 | [Orca](plugins/orca/README.md)（1.4.276 以降） | 各エージェント自身のプラグインと併用します。`orca plugin install https://github.com/openartifactsai/open-artifacts-orca` を実行し、表示されるアクセス権を確認してから、出力された `--approve <fingerprint>` を付けてもう一度実行します。 |
 | [Web 版の ChatGPT](plugins/chatgpt/README.md) | `npx -y @openartifactsai/cli@latest chatgpt --workspace ~/Documents` でコネクターを実行し、HTTPS で接続します。 |
 | [DeepSeek Harness](https://www.npmjs.com/package/dsh-open-artifacts) | Plugins で **Add plugin** を選び、npm パッケージとして `dsh-open-artifacts` を入力します。CLI では、Web プロファイル向けに `dsh plugin --profile web add dsh-open-artifacts` を実行します（dsh をインストールしていない場合は `npx -p @deepseek-ai/dsh dsh plugin --profile web add dsh-open-artifacts`。pnpm が必要です）。 |
@@ -122,6 +123,7 @@ ZIP またはソースのチェックアウトからインストールした場�
 豆包工作では、`open-artifacts agents update doubao`（またはインストールのコマンドをもう一度）を実行するか、新しいリリースの `open-artifacts-doubao.zip` をアップロードします。Grok Bot では、新しい `open-artifacts-grok-bot.zip` を同じメッセージと一緒にもう一度 Bot へ送ります。
 Kimi Work では、Open Artifacts を更新したあとに `open-artifacts agents update kimi` を実行し、Kimi Work の **Plugins** の **Personal** タブで **Open Artifacts** の **Update** をクリックします。
 MiniMax Code では、Open Artifacts を更新したあとに `open-artifacts agents update minimax` を実行し、新しいセッションを始めます。
+Trae では、Open Artifacts を更新したあとに `open-artifacts agents update trae` を実行し、新しいウィンドウを開きます。
 
 Open Artifact（0.22 以前、プラグイン名は `open-artifact`）から移る場合：切り替えるまで古いプラグインはそのまま動き、
 ランタイムも自動で更新され続けます。切り替えは、`open-artifacts agents migrate <app>` を実行するか、古いプラグインをアンインストールしてから、上の表のとおり `open-artifacts` を

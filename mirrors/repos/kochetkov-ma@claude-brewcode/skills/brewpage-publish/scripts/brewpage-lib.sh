@@ -40,7 +40,7 @@ HISTORY_FILE="$BP_ROOT/.claude/brewpage-history.md"
 BP_TMPDIR="${TMPDIR:-/tmp}"
 BP_TMPDIR="${BP_TMPDIR%/}"
 # User-Agent on every brewpage.app request: <client>/<shipped version> (+https://brewpage.app).
-BP_UA="ClaudeCode/8.2.0 (+https://brewpage.app)"
+BP_UA="ClaudeCode/8.4.1 (+https://brewpage.app)"
 
 bp_history() {
   local operation="$1"
@@ -195,6 +195,11 @@ bp_begin() {
   fi
 }
 
+# $1 = curl's exit code; the numbers repeat the limits of the requests.
+bp_curl_reason() {
+  if [ "$1" = 28 ]; then echo 'timed out (limits: 10 s to connect, 300 s in total)'; else echo "failed (curl exit $1)"; fi
+}
+
 # curl reads the header file; neither shell argv nor output contains the password.
 # A function has its own positional parameters, so no `set --` juggling is needed.
 bp_request() {
@@ -213,13 +218,22 @@ bp_request() {
   if [ -n "${BP_HEADER_FILE:-}" ]; then
     set -- -H "@$BP_HEADER_FILE" "$@"
   fi
+  local output status rc=0
+  # Emptied before the pending record: a reason left by an earlier request must never clear it.
+  : > "$BP_RUN_DIR/curl-exit.txt" || return 1
   if [ "${BP_FIRST_CREATE:-0}" = 1 ]; then
     if [ "$method" != GET ]; then printf '%s' "$BP_OPERATION_REQUEST" | bp_history pending || return 1; fi
   fi
-  local output status
   : > "$BP_RUN_DIR/http-status.txt" || return 1
-  output=$(curl -q -s -A "$BP_UA" -X "$method" "$url" "$@" -w $'\nBP_HTTP_STATUS:%{http_code}') || return 1
+  output=$(curl -q -s -A "$BP_UA" -X "$method" "$url" --connect-timeout 10 --max-time 300 "$@" -w $'\nBP_HTTP_STATUS:%{http_code} %{time_appconnect}') || rc=$?
   status="${output##*$'\n'BP_HTTP_STATUS:}"
+  if [ "$rc" -ne 0 ]; then
+    # No answer and no finished TLS handshake with the API (behind a proxy too) = no byte of the request left.
+    case "$status" in '000 0'[.,]000000) rc="$rc unsent" ;; esac
+    printf '%s' "$rc" > "$BP_RUN_DIR/curl-exit.txt"
+    return 1
+  fi
+  status="${status%% *}"
   case "$status" in
     [0123456789][0123456789][0123456789])
       printf '%s' "$status" > "$BP_RUN_DIR/http-status.txt" || return 1

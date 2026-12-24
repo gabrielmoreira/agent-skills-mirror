@@ -267,7 +267,7 @@ What the person can choose for each in Settings → Models:
 
 | Name | Used by |
 | --- | --- |
-| `claude-code` | Claude Code, Codex, ZCode, Devin, WorkBuddy, MiniMax Code |
+| `claude-code` | Claude Code, Codex, ZCode, Devin, WorkBuddy, MiniMax Code, Trae |
 | `cursor` | Cursor |
 | `copilot` | GitHub Copilot |
 | `antigravity` | Antigravity |
@@ -322,6 +322,7 @@ mapping, `sessionWorkspace` and `sessionInfo` known names. A bad field is refuse
 | `opencode` | L3 | harness-api | live, inbox | — | — | `OPENCODE_SESSION_ID` |
 | `orca` | L1 | mcp | live, inbox | — | — | — (`--session-env ORCA_PANE_KEY`) |
 | `pi` | L3 | harness-api | live, inbox | — | — | `PI_SESSION_ID` |
+| `trae` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | `TRAE_CHAT_SESSION_ID` (`--no-workspace`) |
 | `workbuddy` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | `CODEBUDDY_SESSION_ID` |
 | `zcode` | L2 | mcp | inbox (`wakesIdle: false`) | `claude-code` | — | — |
 
@@ -364,6 +365,12 @@ shell commands a session variable. It starts the plugin's MCP server once for al
 the server's command runs `open-artifacts mcp --harness minimax --no-workspace`: the bridge names no workspace, the hooks
 register each session (`session_id`, with the session's folder as `cwd`), and the daemon uses a session's folder
 when it can identify the session. Otherwise new artifacts have no owner and default to the Open Artifacts folder ([the MiniMax Code plugin](../../plugins/minimax/README.md#send-to-agent)).
+
+`trae` (Trae) starts the plugin's MCP server once per window, in the plugin's folder, so its command has `--no-workspace`
+too. Trae names the chat with each call (`_meta.chatSessionId`), and the hooks register each chat with its folder, so
+several chats of one window keep apart. Its `sessionEnv`, `TRAE_CHAT_SESSION_ID`, is set in the commands Trae's agent
+runs. Trae takes no hooks from a plugin: `agents install trae` writes them to `~/.trae/hooks.json`
+([the Trae plugin](../../plugins/trae/README.md#hooks)).
 
 `orca` (the MCP server added in Orca's settings for agents that have no Open Artifacts plugin of their own; see the [Orca plugin](../../plugins/orca/README.md)) has no
 `sessionEnv`: Orca sets `ORCA_PANE_KEY` in every terminal, the person's own commands included, so as a `sessionEnv` it would mark them as

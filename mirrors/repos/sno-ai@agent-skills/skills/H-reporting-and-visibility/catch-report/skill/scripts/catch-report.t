@@ -117,7 +117,8 @@ cat >"$root/bin/claude" <<'SH'
 printf 'CALL %s\n' "$(printf '%s' "$*" | head -c 200 | tr '\n' ' ')" >>"$FAKE_ROOT/claude-calls"
 prompt="$(cat)"
 [[ -n "$prompt" ]] || { echo 'Error: Input must be provided either through stdin or as a prompt argument when using --print' >&2; exit 1; }
-printf '%s' "$prompt" >"$FAKE_ROOT/last-claude-prompt"
+# Several calls run at once; the rename keeps one whole prompt.
+printf '%s' "$prompt" >"$FAKE_ROOT/last-claude-prompt.$$" && mv -f "$FAKE_ROOT/last-claude-prompt.$$" "$FAKE_ROOT/last-claude-prompt"
 if [[ "$prompt" == *USER-POINTED* ]]; then echo PROMPTED; else echo SELF; fi
 SH
 cat >"$root/bin/codex" <<'SH'

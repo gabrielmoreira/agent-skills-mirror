@@ -5,6 +5,8 @@ description: "Load for a person’s durable preferences, corrections, context, o
 
 <skill name="kortix-user-memory">
 
+With `memory_v2` on, load `kortix-memory` and use the `me` store. The instructions below are for flag-off workspaces.
+
 <overview>
 Personal memory is Markdown in the user's Drive Memory folder, editable by
 that user in Drive → My files → Memory. Load `kortix-drives` first: it owns

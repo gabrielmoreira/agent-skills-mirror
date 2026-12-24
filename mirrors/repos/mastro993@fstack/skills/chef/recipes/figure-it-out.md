@@ -21,6 +21,4 @@ metadata:
 
 7. **Prove it.** Rerun the done-check against its baseline, and run **verify** on the real app when the user touches the result. Close the trail with logbook's steps 3 and 4. Done when the done-check passes, or its gap is named, and the logbook is verified.
 
-8. **Pull request.** When the task asks for one, open it with [**pr-open**](../../pr-open/SKILL.md); otherwise the work ends at the branch. Done when the PR link is in hand, or the branch is the hand-off.
-
-**Reply:** the workflow you designed and why each rigor gate was there; the done-check's baseline and final output, pasted as they were; each change of course with its logbook entry; what is verified and what is still uncertain; and the branch or PR. A workflow-only run replies with the goal, the done-check, the rigor, and the workflow.
+**Reply:** the workflow you designed and why each rigor gate was there; the done-check's baseline and final output, pasted as they were; each change of course with its logbook entry; what is verified and what is still uncertain; and the branch. A workflow-only run replies with the goal, the done-check, the rigor, and the workflow.

@@ -496,6 +496,7 @@ link: published art_0mwrwucojb833c54804e959cb to work by itself
 | Grok Bot | 在你电脑上运行的命令**只能用 `preset.json`**。Bot 也可以不用你的电脑，把站点的[远程 MCP](#远程-mcp) 添加为自定义连接器 | `preset.json`、命令行或分享面板 | 读了代码；没有运行 |
 | Kimi Work | `preset.json`。Kimi Work 没有插件设置，所以插件没有 `remote` 设置项 | `preset.json`、命令行或分享面板 | 读了 Kimi Work 的代码；没有运行 |
 | MiniMax Code | `preset.json`。插件没有设置项；给 MiniMax Code 设的变量能到它的 MCP 服务器，到不了它的 hook，而 daemon 可能先由 hook 启动 | `preset.json`、命令行或分享面板 | 读了 MiniMax Code 的代码；没有运行 |
+| Trae | `preset.json`。插件没有设置项 | `preset.json`、命令行或分享面板 | 读了 Trae 的代码；没有运行 |
 | DeepSeek Harness | 它运行时的环境，或者 `preset.json` | 同 Claude Code | 读了插件代码；没有运行 |
 | 网页版 ChatGPT | `open-artifacts chatgpt` 的环境，或者 `preset.json` | 同 Claude Code | 读了代码；没有运行 |
 | Gemini 应用 | **只能用 `preset.json`**。它的连接器只填一条命令，没有地方设变量；从 Dock 打开的应用也读不到你 shell 里的变量 | `preset.json`、CLI 或分享面板 | 看了应用的连接器表单；没有运行 |

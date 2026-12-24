@@ -2,7 +2,9 @@
 
 Done when you have built the top predicted next asks behind seams, each with a cut hint in `run.json`, and tagged `100x/depth`.
 
-The owner always asks for more after seeing the first version. Ask for it first. This stage turns the likely second round of requests into work already done, so the morning review starts at a fuller product. Skip when `depth.predictedFollowups` is false. `depth.max` caps how many features this stage builds.
+Only for a run with `depth.max` above 0, which is what a grind and an overnight run use. At 0, the default, build nothing here: predict as step 1 says, push the likely asks as step 4 says, and go on to polish.
+
+This stage turns the likely second round of requests into work already done, so the morning review starts at a fuller product. Skip building when `depth.predictedFollowups` is false. `depth.max` caps how many features this stage builds.
 
 ## 1. Predict
 

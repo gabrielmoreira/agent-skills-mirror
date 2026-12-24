@@ -35,6 +35,7 @@ case "$FROM" in
 esac
 [[ "$FROM" =~ ^(claude-code|codex|agy|grok|hermes|opencode)$ && -n "$SEAT" ]] || usage
 [[ -n "$STATE" && -n "$CWD" && "$THRESHOLD" =~ ^[0-9]+$ ]] || usage
+THRESHOLD=$((10#$THRESHOLD))
 CWD="$(cd -- "$CWD" && pwd -P)" || exit 2
 command -v jq >/dev/null || { printf 'rotate-agent-watch: jq is required and missing\n' >&2; exit 2; }
 command -v "${QUOTA_CMD[0]}" >/dev/null || { printf 'rotate-agent-watch: quota command not found: %s\n' "${QUOTA_CMD[0]}" >&2; exit 2; }

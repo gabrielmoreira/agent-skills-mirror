@@ -55,10 +55,10 @@ Mirror of `ax128/AegisGate` — 26 default patterns, 13 followed patterns, 14 fi
 - `README_zh.md`
 - `UPSTREAM-QUICKSTART.md`
 - `WEBUI-QUICKSTART.md`
+- `WEBUI-API-CONTRACT.md`
 - `OTHER_TERMINAL_CLIENTS_USAGE.md`
 - `config/README.md`
 - `CHANGELOG.md`
-- `WEBUI-API-CONTRACT.md`
 - `WEBUI-ROLE-EVALUATION.md`
 - `ROADMAP.md`
 - `SECURITY.md`

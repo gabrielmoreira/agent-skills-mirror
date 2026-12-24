@@ -1,10 +1,10 @@
 ---
 name: clean-code
-description: 'Write readable, maintainable code through disciplined naming, small functions, and clean error handling. Use when the user mentions "clean up this code", "this function is too long", "code smells", "naming conventions", "boy scout rule", "single responsibility", or "unit test quality". Also trigger when reviewing a pull request for readability, untangling a messy function, debating comment styles, or improving error-handling patterns. Covers SRP, comment discipline, formatting, and unit testing. For refactoring techniques, see refactoring-patterns. For architecture and dependency rules, see clean-architecture.'
+description: 'Review or tidy code for readability: names, function size, comments, error handling, tests. Use for "clean up this code", "tidy this function", "make these tests readable", "better names", or reviewing a pull request. For step-by-step restructuring of tested code, see refactoring-patterns.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.0"
+  version: "1.6.0"
 ---
 
 # Clean Code Framework
@@ -17,13 +17,15 @@ A disciplined approach to writing code that communicates intent, minimizes surpr
 
 ## Scoring
 
-**Goal: 10/10.** Rate any code 0-10 against the principles below. Report the current score and the specific improvements needed to reach 10/10.
+**Goal: 10/10.** Score = [Quick Diagnostic](#quick-diagnostic) rows passed (10 rows, 1 point each). Leave out rows the material can't show, such as test run time, and scale: `score = round(passed / rows judged × 10)`. A pasted function or two is too small for the count: give 0-2 points each for names, function design, comments, error and empty results, and flow and formatting, show the five numbers and check the total against the bands. Bands:
 
 - **9-10:** Names reveal intent, functions are small and focused, error handling is consistent, tests are clean and comprehensive
 - **7-8:** Mostly clean with minor naming ambiguities or a few long functions; tests may lack edge cases
 - **5-6:** Mixed — good patterns alongside unclear names, duplicated logic, or inconsistent error handling
 - **3-4:** Long multi-purpose functions, misleading names, poor or missing tests
-- **1-2:** Nearly unreadable — magic numbers, cryptic abbreviations, no structure, no tests
+- **0-2:** Nearly unreadable — magic numbers, cryptic abbreviations, no structure, no tests
+
+When the user asked for a score, a rating or an audit, give the score and say in plain words what failed. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Clean Code Framework
 
@@ -56,7 +58,7 @@ See [references/naming-conventions.md](references/naming-conventions.md) when re
 
 ### 2. Functions
 
-**Core concept:** Functions should be small, do one thing, and do it well — ideally 4-6 lines, zero to two arguments, one level of abstraction.
+**Core concept:** Functions should be small, do one thing, and do it well — ideally 4-10 lines, zero to two arguments (three at most), one level of abstraction.
 
 **Why it works:** Small single-purpose functions are easy to name, understand, test, and reuse; long functions hide bugs, resist testing, and accumulate responsibilities.
 
@@ -64,8 +66,8 @@ See [references/naming-conventions.md](references/naming-conventions.md) when re
 - Step-Down Rule: code reads top-down, each function calling the next level of abstraction
 - Argument count: zero best, one fine, two acceptable, three+ requires justification
 - Flag arguments are a smell — the function does two things; split it
-- Command-Query Separation: change state or return a value, never both
-- Extract till you drop: if you can pull out a named function, do it
+- Command-Query Separation: change state or return a value, never both. Before you split a function that does both, find who relies on the side effect (a saved field another process reads, an email, a log), and carry over annotations such as `@Transactional`
+- Extract till you drop, with one stop rule: extract when the new function has a simpler interface than its body. If it only moves lines behind a name as complex as the code, leave it inline. A short, flat loop stays one function; put the rules its name can't carry (thresholds, rates, defaults, the empty result) in the docstring
 - No hidden side effects — the name must tell the whole truth
 
 **Code applications:**
@@ -87,7 +89,8 @@ See [references/functions-and-methods.md](references/functions-and-methods.md) w
 **Why it works:** Comments rot — code changes but comments often don't, creating documentation worse than none. Clean formatting lets developers scan code like a newspaper: headlines first, details on demand.
 
 **Key insights:**
-- The best comment is a well-named extracted function
+- Try a better name first; write the comment when it states something the signature cannot: units, invariants, side conditions, the reason for a choice
+- This rule and the stop rule in section 2 also settle conflicts with software-design-philosophy, which favors deep modules and interface comments
 - Acceptable: legal headers, TODOs, public API docs, genuine "why" explanations
 - Commented-out code and journal comments: delete — version control remembers
 - Vertical openness between concepts; vertical density within them; declare variables near usage
@@ -98,7 +101,7 @@ See [references/functions-and-methods.md](references/functions-and-methods.md) w
 | Context | Pattern | Example |
 |---------|---------|---------|
 | **Explaining "what"** | Replace with better name | `// check if eligible` → `isEligible()` |
-| **Explaining "why"** | Keep as comment | `// RFC 7231 requires this header for proxies` |
+| **Explaining "why"** | Keep as comment | `// RFC 9110 requires proxies to send Via` |
 | **Commented-out code** | Delete it | Trust version control |
 | **Team formatting** | Decide once, automate | Prettier, Black, gofmt |
 
@@ -116,6 +119,7 @@ See [references/comments-formatting.md](references/comments-formatting.md) when 
 - Define exception classes by the caller's needs, not the failure type
 - Don't return null (use empty collections, Optional, or throw); don't pass null either
 - Special Case / Null Object pattern: return an object with default behavior instead of null
+- Where the language's idiom is a returned error (Go `error`, Rust `Result`), follow it: return the error, wrap it with context, never discard it
 
 **Code applications:**
 
@@ -198,9 +202,9 @@ See [references/code-smells.md](references/code-smells.md) when a smell is hard 
 | Question | If No | Action |
 |----------|-------|--------|
 | Can you understand each function without reading its body? | Names don't reveal intent | Rename to describe what it does |
-| Are all functions under 20 lines? | Functions do too many things | Extract sub-operations into named helpers |
-| Zero commented-out code blocks? | Dead code creating confusion | Delete — version control has history |
-| Is error handling separate from business logic? | Try-catch clutters the main flow | Extract handlers; exceptions over return codes |
+| Is every function under 20 lines, doing one thing, with no boolean flag argument? | Functions do too many things | Extract sub-operations into named helpers; split a flag into two functions |
+| Does every comment say something the code can't, with no commented-out code? | Noise hides the comments that matter | Delete it, or rename so the comment isn't needed |
+| Is error handling separate from business logic, with no null returned to mean "nothing" or "failed"? | Try-catch and null checks clutter the main flow | Extract handlers; exceptions over return codes; empty collections over null |
 | Does every class have a single responsibility? | Classes accumulate unrelated duties | Split into focused, well-named classes |
 | Is there a test for every public method? | No safety net for changes | Add tests before changing further |
 | Are test names descriptive of behavior? | Failures are hard to interpret | Rename to `shouldDoXWhenY` |
@@ -212,7 +216,7 @@ See [references/code-smells.md](references/code-smells.md) when a smell is hard 
 
 Based on Robert C. Martin's seminal guide to software craftsmanship:
 
-- [*"Clean Code: A Handbook of Agile Software Craftsmanship"*](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882?tag=wondelai00-20) by Robert C. Martin
+- [*"Clean Code: A Handbook of Agile Software Craftsmanship"*](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882?tag=wondelai00-20) by Robert C. Martin (1st edition, 2008, the edition this skill follows)
 - [*"The Clean Coder: A Code of Conduct for Professional Programmers"*](https://www.amazon.com/Clean-Coder-Conduct-Professional-Programmers/dp/0137081073?tag=wondelai00-20) by Robert C. Martin
 - [*"Clean Architecture: A Craftsman's Guide to Software Structure and Design"*](https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164?tag=wondelai00-20) by Robert C. Martin
 - [*"Refactoring: Improving the Design of Existing Code"*](https://www.amazon.com/Refactoring-Improving-Existing-Addison-Wesley-Signature/dp/0134757599?tag=wondelai00-20) by Martin Fowler

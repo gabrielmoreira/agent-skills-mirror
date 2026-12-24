@@ -21,4 +21,4 @@ Copybook's 18 tips on long runs. The order is by saves, not by fit: read the who
 | overnight-goal-for-open-issues | 3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML. |
 | goal-wrapper-and-5-prompts | One preference typed in three places: a goal wrapper, plus prompts for components, parallel runs, review, states and corrections. |
 | one-way-door-rules-when-to-ask | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
-| coordinator-for-claude-and-codex | When a job is too big for one session, you get one tested set of changes from workers in Raycast Agents or five other tools. |
+| coordinator-for-claude-and-codex | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nextai-translator/bob-plugin-openai-translator` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `nextai-translator/bob-plugin-openai-translator` — 26 default patterns, 2 followed patterns, 4 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `nextai-translator/bob-plugin-openai-translator` — 26 default patter
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 2 |
+| Followed pats | 2 |
+| Files         | 4 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,8 @@ Mirror of `nextai-translator/bob-plugin-openai-translator` — 26 default patter
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/architecture.md`
+- `.github/contributing.md`
 
 ## File Index
 
@@ -61,6 +62,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 3 | → | [`.github/contributing.md`](.github/contributing.md) |
+| 4 | → | [`docs/architecture.md`](docs/architecture.md) |
 
 ---
 

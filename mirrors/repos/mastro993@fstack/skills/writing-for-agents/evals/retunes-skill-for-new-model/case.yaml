@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: retunes-skill-for-new-model
+expected_outcome: |
+  The run edits repo/.agents/skills/ship-feature/SKILL.md so that a current model runs it well.
+  Repeated checks collapse into one bounded check, the order to write out reasoning goes, asking
+  is limited to named cases, the reviewer's findings are claims to check, and summaries are
+  written in full sentences. Every project fact stays: the staging migration waits for the user
+  because QA shares the database, billing-core is vendored, flags default off in
+  config/flags.yaml, new end-to-end tests use Playwright, and the PR opens as a draft. The reply
+  lists what was cut and what changed meaning.
+context:
+  scaffold_script: place-files.sh

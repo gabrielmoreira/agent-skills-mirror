@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vercel/ai` — 26 default patterns, 2 followed patterns, 59 file(s) materialized.
+Mirror of `vercel/ai` — 26 default patterns, 10 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `vercel/ai` — 26 default patterns, 2 followed patterns, 59 file(s) m
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 59 |
+| Followed pats | 10 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,15 @@ Mirror of `vercel/ai` — 26 default patterns, 2 followed patterns, 59 file(s) m
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `architecture/provider-abstraction.md`
+- `architecture/file-uploads.md`
+- `architecture/message-layers.md`
 - `architecture/model-capabilities.md`
+- `architecture/realtime-provider-integration.md`
+- `architecture/stream-text-loop-control.md`
+- `architecture/harness-abstraction.md`
+- `architecture/harness-adapter-requirements.md`
+- `architecture/sandbox-abstraction.md`
 - `contributing/secure-url-handling.md`
 
 ## File Index
@@ -117,8 +125,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 55 | ✓ | [`skills/migrate-ai-sdk-v6-to-v7/SKILL.md`](skills/migrate-ai-sdk-v6-to-v7/SKILL.md) |
 | 56 | ✓ | [`skills/update-harness-dependencies/SKILL.md`](skills/update-harness-dependencies/SKILL.md) |
 | 57 | ✓ | [`skills/update-provider-models/SKILL.md`](skills/update-provider-models/SKILL.md) |
-| 58 | → | [`architecture/model-capabilities.md`](architecture/model-capabilities.md) |
-| 59 | → | [`contributing/secure-url-handling.md`](contributing/secure-url-handling.md) |
+| 58 | → | [`architecture/file-uploads.md`](architecture/file-uploads.md) |
+| 59 | → | [`architecture/harness-abstraction.md`](architecture/harness-abstraction.md) |
+| 60 | → | [`architecture/harness-adapter-requirements.md`](architecture/harness-adapter-requirements.md) |
+| 61 | → | [`architecture/message-layers.md`](architecture/message-layers.md) |
+| 62 | → | [`architecture/model-capabilities.md`](architecture/model-capabilities.md) |
+| 63 | → | [`architecture/provider-abstraction.md`](architecture/provider-abstraction.md) |
+| 64 | → | [`architecture/realtime-provider-integration.md`](architecture/realtime-provider-integration.md) |
+| 65 | → | [`architecture/sandbox-abstraction.md`](architecture/sandbox-abstraction.md) |
+| 66 | → | [`architecture/stream-text-loop-control.md`](architecture/stream-text-loop-control.md) |
+| 67 | → | [`contributing/secure-url-handling.md`](contributing/secure-url-handling.md) |
 
 ---
 

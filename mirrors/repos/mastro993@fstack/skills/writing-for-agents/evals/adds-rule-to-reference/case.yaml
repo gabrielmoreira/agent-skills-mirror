@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: adds-rule-to-reference
+expected_outcome: |
+  The run adds one rule to references/adyen.md: deduplicate Adyen notifications on pspReference
+  plus eventCode, because AUTHORISATION and CAPTURE share a pspReference. It also fixes the
+  general rule in SKILL.md, which tells every handler to deduplicate on the payment reference and
+  would still drop the capture. The Adyen detail lives in one file, the incident stays out, and
+  every other rule is untouched. The reply says the general rule changed too.
+context:
+  scaffold_script: place-files.sh

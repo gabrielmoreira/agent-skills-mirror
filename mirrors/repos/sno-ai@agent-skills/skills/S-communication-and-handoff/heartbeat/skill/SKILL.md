@@ -34,6 +34,8 @@ that tool and retry. On macOS install Homebrew `coreutils` (GNU `timeout`, `tail
 put its `libexec/gnubin` directory on PATH; newer versions of the command also find the
 `g`-prefixed names without it, and then the reader command they print says `gtail`. Install `bash`
 and `flock` when required. Windows requires WSL.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 [The bundled command contract](references/heartbeat-contract.json) pins the public syntax
 checked by this skill's offline self-test. Use `sno heartbeat --help` for the installed program.

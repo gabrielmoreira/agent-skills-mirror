@@ -1,10 +1,10 @@
 ---
 name: cold-start-problem
-description: 'Start and scale networked products using Andrew Chen''s "The Cold Start Problem" framework for network effects. Use when the user mentions "network effects", "chicken and egg", "cold start", "two-sided marketplace", "atomic network", "hard side", "liquidity", "critical mass", "invite-only launch", "how do I get my first users", or "the marketplace has no buyers or sellers". Also trigger when launching a marketplace, social, or collaboration product that is worthless without other users, deciding launch sequencing and seeding tactics, or diagnosing stalled network growth at scale. Covers the five stages: cold start, tipping point, escape velocity, hitting the ceiling, and the moat. For word-of-mouth virality, see contagious. For habit-driven retention, see hooked-ux.'
+description: 'Launch and grow products that are useless until other people join: marketplaces, social and team apps. Use for "chicken and egg", "no buyers or sellers yet", "how do I get my first users", or "which city first". For getting people to share or talk about a product, see contagious.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.1"
 ---
 
 # The Cold Start Problem
@@ -17,13 +17,15 @@ A framework for starting and scaling products that live or die by network effect
 
 ## Scoring
 
-**Goal: 10/10.** Rate launch plans and growth strategies for networked products 0-10 against the principles below. Report the current score and the specific changes needed to reach 10/10.
+**Goal: 10/10.** Score launch plans and growth strategies for networked products by the eight [Quick Diagnostic](#quick-diagnostic) rows: `score = round(rows passed / 8 × 10)`. Report the score, the rows that failed, and the changes needed to reach 10/10.
 
 - **9-10:** Named atomic network with an instrumented magic moment, hard side solved first, repeatable tipping playbook, density/liquidity metrics, explicit ceiling and moat plan
 - **7-8:** Clear atomic network and hard-side focus, but tipping tactics are ad hoc or metrics still track totals over density
 - **5-6:** Network effects acknowledged, but the launch targets a broad market and both sides are treated equally
 - **3-4:** Generic user-acquisition plan; network thinking limited to "add invites and hope it spreads"
 - **0-2:** Big-bang launch to everyone at once, vanity signups, no hard-side strategy, no liquidity measures
+
+When the user asked for a score, a rating or an audit, give the score and say in plain words what failed. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## Framework
 

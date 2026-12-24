@@ -9,16 +9,22 @@ Codex skills give your agent a repeatable procedure for tasks such as planning a
 
 ## Direct install and plugins
 
+For a discovery-only result in the official AAS Core plugin, open the
+skill's catalog link and expand **Install from GitHub**. The page uses
+the skill's source folder and release to prepare commands for your project.
+If GitHub CLI cannot find that folder, use the
+[Git or ZIP option](getting-started.md#if-github-cli-cannot-find-a-skill).
+
 Start in a Git repository with [GitHub CLI](https://cli.github.com/) installed and signed in. Preview the instructions for [concise-planning](https://aaskills.tech/skill/concise-planning/), a skill that turns a feature request into a checklist.
 
 ```bash
-gh skill preview sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md@v23.1.0
+gh skill preview sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md@v23.2.0
 ```
 
 Review the files and any scripts first. If you approve, install the same release for this project.
 
 ```bash
-gh skill install sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md --agent codex --scope project --pin v23.1.0
+gh skill install sickn33/agentic-awesome-skills skills/concise-planning/SKILL.md --agent codex --scope project --pin v23.2.0
 ```
 
 ### Verify the install
@@ -37,7 +43,7 @@ In the Codex app, ask Codex to use the concise-planning skill with the same requ
 For hosted discovery, [install the official AAS Core plugin for Codex and ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ae34d602f74819183e75f3190913fd3). The [AAS Core plugin guide](https://aaskills.tech/plugins/aas-core/) includes a sample prompt and explains why some skills are available for discovery only. The steps below configure the complete local catalog.
 
 > [!IMPORTANT]
-> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v23.1.0`. Keep that version throughout setup, selection and planning.
+> AAS Core and its catalog are distributed through GitHub Releases. npm publication of `aas_core` is permanently disabled. These examples use release `v23.2.0`. Keep that version throughout setup, selection and planning.
 
 ## Track your progress
 
@@ -71,7 +77,7 @@ AAS_BACKUP="$HOME/.aas-mcp-backups"
 mkdir -p "$(dirname "$AAS_CONFIG")" "$(dirname "$AAS_CACHE")"
 
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 23.1.0 \
+  --host codex --scope user --version 23.2.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP"
 ```
@@ -87,7 +93,7 @@ Replace the placeholder with the preview's actual `approvalDigest`, then run the
 ```bash
 AAS_APPROVAL="PASTE_THE_PREVIEW_APPROVAL_DIGEST"
 node "$AAS_SOURCE/tools/bin/aas.js" mcp configure \
-  --host codex --scope user --version 23.1.0 \
+  --host codex --scope user --version 23.2.0 \
   --config "$AAS_CONFIG" --cache-root "$AAS_CACHE" \
   --backup-dir "$AAS_BACKUP" \
   --approve "$AAS_APPROVAL"
@@ -111,6 +117,19 @@ version. Do not install anything or change project files.
 ```
 
 You should receive actual tool results and the skill content. A directory existing on disk is not enough.
+
+For a focused search, tell Codex which parts of your stack are required.
+This also works with the hosted plugin on catalogs with technology filters.
+
+```text
+Use AAS Core to find a guide for authentication with the Azure SDK in Rust.
+Keep both Azure and Rust as required technologies. Compare the readable
+guides and show which one covers credentials for my app. Do not install anything.
+```
+
+In the tool call, look for `"tags":["tech-azure","tech-rust"]`. Adding
+`"categories":["identity-access"]` narrows the task. If the SDK is optional,
+ask Codex to [broaden the search](aas-core.md#narrow-a-search-explicitly).
 
 ## 4. Get your first project selection
 
@@ -169,7 +188,7 @@ node "$AAS_SOURCE/tools/bin/aas.js" stack install-preview \
 ```
 <!-- /aas-agent-setup -->
 
-This command returns an installation command; it does not execute it. Run the returned command with `--dry-run`, review the destination, release and selected IDs, then remove only `--dry-run` if you approve installation. The destination is this project's `.agents/skills` directory. Keep the generated destination or choose the actual skill directory your client reads. The direct installer distributes complete skill bundles; it does not apply the Core plan.
+This command returns an installation command; it does not execute it. Run the returned command with `--dry-run`, review the destination and selected IDs, and check the commit against the release. If missing, add `--commit <full-sha>` and preview again. Keep that pin when removing `--dry-run` after approval. The destination is this project's `.agents/skills` directory. Keep the generated destination or choose the actual skill directory your client reads. The direct installer distributes complete skill bundles; it does not apply the Core plan.
 
 Reopen the client if needed and ask it to use a selected skill on your original task. Check the resulting test, review or artifact. That is your first useful use, beyond merely producing a valid manifest.
 

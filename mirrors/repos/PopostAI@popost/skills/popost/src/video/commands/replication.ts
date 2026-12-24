@@ -11,6 +11,9 @@ import { readReplication, evidenceProblems } from '../replication/io';
 import { artifactFacts, outputAudioProblems, outputPlanProblems } from '../replication/production';
 import { checkPairs, PAIRS_FILE, type PairUse } from '../replication/pairs';
 import { MOTION_BUNDLE } from '../replication/motion-bundle';
+import { artifactStemProblems } from '../replication/stem-levels';
+import { levelReferenceStem } from '../replication/level-stem';
+import { referenceBedRecords } from '../project/check-sound';
 import { preserveReferenceSound } from '../replication/audio-provenance';
 import { matchingReviewClock, timelineJoins } from '../replication/review';
 import { sourceRevision } from '../replication/revision';
@@ -91,11 +94,35 @@ const sound = command('preserve explicitly approved music/effects from the bound
     { flag: '--reference', required: true, help: 'actual bound original video' },
     { flag: '--out', required: true, help: 'lossless WAV inside the project' },
     { flag: '--given', help: 'the user\'s own words about keeping the reference soundtrack, when they said some; without them it is kept as the default' },
+    { flag: '--stem', help: 'reviewed isolated music and effects WAV on the original reference clock' },
+    { flag: '--stem-review', help: 'JSON with sourceFingerprint, stemSha256, method, speech=absent, inspectedThrough seconds and review evidence' },
+    { flag: '--pre-cleanup', help: 'stem before any residual-speech cleanup, on the same clock, to check for introduced music drops' },
   ],
 }, async (args, rt) => {
   try {
-    const receipt = await preserveReferenceSound(rt, { dir: userPath(rt, args.req('dir')), reference: userPath(rt, args.req('reference')), out: userPath(rt, args.req('out')), ...(args.string('given') ? { given: args.string('given')! } : {}) });
-    printJson(rt, { ok: true, file: args.req('out'), source: 'reference', receipt });
+    const stem = args.string('stem'), review = args.string('stem-review'), before = args.string('pre-cleanup');
+    if (Boolean(stem) !== Boolean(review) || (before && !stem)) throw new Error('--stem and --stem-review go together; --pre-cleanup requires them.');
+    const given = args.string('given');
+    const receipt = await preserveReferenceSound(rt, {
+      dir: userPath(rt, args.req('dir')), reference: userPath(rt, args.req('reference')), out: userPath(rt, args.req('out')),
+      ...(given ? { given } : {}),
+      ...(stem && review ? { stem: { file: userPath(rt, stem), review: userPath(rt, review), ...(before ? { preCleanup: userPath(rt, before) } : {}) } } : {}),
+    });
+    printJson(rt, { ok: true, file: args.req('out'), source: receipt.version === 2 ? 'reference-stem' : 'reference', receipt });
+  } catch (e) { throw new VideoCommandError(e instanceof Error ? e.message : String(e)); }
+});
+
+const levelStem = command('even out the level of an already separated reference music/effects WAV before reviewing it', {
+  positionals: [{ name: 'file', help: 'already isolated music/effects WAV on the source clock' }],
+  options: [
+    { flag: '--out', required: true, help: 'new leveled WAV on the same source clock' },
+    { flag: '--seconds', help: 'seconds retained from the beginning of the source; defaults to the entire file' },
+  ],
+}, async (args, rt) => {
+  try {
+    const out = userPath(rt, args.req('out')), seconds = args.string('seconds');
+    const result = await levelReferenceStem(rt, userPath(rt, args.req('file')), out, seconds === undefined ? undefined : Number(seconds));
+    printJson(rt, { ok: true, file: out, ...result });
   } catch (e) { throw new VideoCommandError(e instanceof Error ? e.message : String(e)); }
 });
 
@@ -193,6 +220,10 @@ const check = command('check source readiness, or an exact final artifact and it
   const built = await buildPage(rt, dir); problems.push(...built.problems);
   if (built.resolved) {
     problems.push(...await outputPlanProblems(rt, dir, c, built.resolved), ...await outputAudioProblems(rt, dir, c, built.resolved));
+    if (built.project) {
+      const beds = await referenceBedRecords(rt, dir, built.project, built.resolved);
+      problems.push(...await artifactStemProblems(rt, dir, artifact, built.resolved, beds.continuous));
+    }
     // A project that speaks is accepted only with the check of this very file's sound track against the script (sound/soundtrack-run.ts).
     if (built.project) problems.push(...await finalSpeechGate(rt, { dir, shown: args.req('dir'), artifact: args.req('artifact'), fingerprint: actual.fingerprint, lines: (await scriptOfBuilt(rt, dir, { project: built.project, resolved: built.resolved, ...(built.facts ? { facts: built.facts } : {}) })).lines.length }));
     if (c.events.some(e => e.kind === 'comparison')) {
@@ -229,4 +260,4 @@ const check = command('check source readiness, or an exact final artifact and it
   return accepted ? 0 : 2;
 });
 
-export const replicationCommands: Commands = { init, check, schema, helpers, timeline, sound, observe, clock, ...bookCommands };
+export const replicationCommands: Commands = { init, check, schema, helpers, timeline, sound, 'level-stem': levelStem, observe, clock, ...bookCommands };

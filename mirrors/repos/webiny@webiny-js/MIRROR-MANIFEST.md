@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 120 file(s) materialized.
+Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 121 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webiny/webiny-js` — 26 default patterns, 0 followed patterns, 120 f
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 120 |
+| Files         | 121 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -122,63 +122,64 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 61 | ✓ | [`skills/user-skills/configure-entraid/SKILL.md`](skills/user-skills/configure-entraid/SKILL.md) |
 | 62 | ✓ | [`skills/user-skills/configure-okta/SKILL.md`](skills/user-skills/configure-okta/SKILL.md) |
 | 63 | ✓ | [`skills/user-skills/content-models/SKILL.md`](skills/user-skills/content-models/SKILL.md) |
-| 64 | ✓ | [`skills/user-skills/dependency-injection/SKILL.md`](skills/user-skills/dependency-injection/SKILL.md) |
-| 65 | ✓ | [`skills/user-skills/full-stack-architect/SKILL.md`](skills/user-skills/full-stack-architect/SKILL.md) |
-| 66 | ✓ | [`skills/user-skills/generated/admin/aco/SKILL.md`](skills/user-skills/generated/admin/aco/SKILL.md) |
-| 67 | ✓ | [`skills/user-skills/generated/admin/ai-powerups/SKILL.md`](skills/user-skills/generated/admin/ai-powerups/SKILL.md) |
-| 68 | ✓ | [`skills/user-skills/generated/admin/build-params/SKILL.md`](skills/user-skills/generated/admin/build-params/SKILL.md) |
-| 69 | ✓ | [`skills/user-skills/generated/admin/cms/SKILL.md`](skills/user-skills/generated/admin/cms/SKILL.md) |
-| 70 | ✓ | [`skills/user-skills/generated/admin/configs/SKILL.md`](skills/user-skills/generated/admin/configs/SKILL.md) |
-| 71 | ✓ | [`skills/user-skills/generated/admin/env-config/SKILL.md`](skills/user-skills/generated/admin/env-config/SKILL.md) |
-| 72 | ✓ | [`skills/user-skills/generated/admin/file-manager/SKILL.md`](skills/user-skills/generated/admin/file-manager/SKILL.md) |
-| 73 | ✓ | [`skills/user-skills/generated/admin/form/SKILL.md`](skills/user-skills/generated/admin/form/SKILL.md) |
-| 74 | ✓ | [`skills/user-skills/generated/admin/graphql-client/SKILL.md`](skills/user-skills/generated/admin/graphql-client/SKILL.md) |
-| 75 | ✓ | [`skills/user-skills/generated/admin/graphql-playground/SKILL.md`](skills/user-skills/generated/admin/graphql-playground/SKILL.md) |
-| 76 | ✓ | [`skills/user-skills/generated/admin/languages/SKILL.md`](skills/user-skills/generated/admin/languages/SKILL.md) |
-| 77 | ✓ | [`skills/user-skills/generated/admin/lexical/SKILL.md`](skills/user-skills/generated/admin/lexical/SKILL.md) |
-| 78 | ✓ | [`skills/user-skills/generated/admin/local-storage/SKILL.md`](skills/user-skills/generated/admin/local-storage/SKILL.md) |
-| 79 | ✓ | [`skills/user-skills/generated/admin/router/SKILL.md`](skills/user-skills/generated/admin/router/SKILL.md) |
-| 80 | ✓ | [`skills/user-skills/generated/admin/security/SKILL.md`](skills/user-skills/generated/admin/security/SKILL.md) |
-| 81 | ✓ | [`skills/user-skills/generated/admin/SKILL.md`](skills/user-skills/generated/admin/SKILL.md) |
-| 82 | ✓ | [`skills/user-skills/generated/admin/tenancy/SKILL.md`](skills/user-skills/generated/admin/tenancy/SKILL.md) |
-| 83 | ✓ | [`skills/user-skills/generated/admin/ui/SKILL.md`](skills/user-skills/generated/admin/ui/SKILL.md) |
-| 84 | ✓ | [`skills/user-skills/generated/admin/website-builder/SKILL.md`](skills/user-skills/generated/admin/website-builder/SKILL.md) |
-| 85 | ✓ | [`skills/user-skills/generated/admin/websockets/SKILL.md`](skills/user-skills/generated/admin/websockets/SKILL.md) |
-| 86 | ✓ | [`skills/user-skills/generated/api/aco/SKILL.md`](skills/user-skills/generated/api/aco/SKILL.md) |
-| 87 | ✓ | [`skills/user-skills/generated/api/ai-powerups/SKILL.md`](skills/user-skills/generated/api/ai-powerups/SKILL.md) |
-| 88 | ✓ | [`skills/user-skills/generated/api/bug-reporter/SKILL.md`](skills/user-skills/generated/api/bug-reporter/SKILL.md) |
-| 89 | ✓ | [`skills/user-skills/generated/api/build-params/SKILL.md`](skills/user-skills/generated/api/build-params/SKILL.md) |
-| 90 | ✓ | [`skills/user-skills/generated/api/cms/SKILL.md`](skills/user-skills/generated/api/cms/SKILL.md) |
-| 91 | ✓ | [`skills/user-skills/generated/api/db/SKILL.md`](skills/user-skills/generated/api/db/SKILL.md) |
-| 92 | ✓ | [`skills/user-skills/generated/api/event-publisher/SKILL.md`](skills/user-skills/generated/api/event-publisher/SKILL.md) |
-| 93 | ✓ | [`skills/user-skills/generated/api/file-manager/SKILL.md`](skills/user-skills/generated/api/file-manager/SKILL.md) |
-| 94 | ✓ | [`skills/user-skills/generated/api/graphql/SKILL.md`](skills/user-skills/generated/api/graphql/SKILL.md) |
-| 95 | ✓ | [`skills/user-skills/generated/api/key-value-store/SKILL.md`](skills/user-skills/generated/api/key-value-store/SKILL.md) |
-| 96 | ✓ | [`skills/user-skills/generated/api/languages/SKILL.md`](skills/user-skills/generated/api/languages/SKILL.md) |
-| 97 | ✓ | [`skills/user-skills/generated/api/logger/SKILL.md`](skills/user-skills/generated/api/logger/SKILL.md) |
-| 98 | ✓ | [`skills/user-skills/generated/api/mailer/SKILL.md`](skills/user-skills/generated/api/mailer/SKILL.md) |
-| 99 | ✓ | [`skills/user-skills/generated/api/opensearch/SKILL.md`](skills/user-skills/generated/api/opensearch/SKILL.md) |
-| 100 | ✓ | [`skills/user-skills/generated/api/scheduler/SKILL.md`](skills/user-skills/generated/api/scheduler/SKILL.md) |
-| 101 | ✓ | [`skills/user-skills/generated/api/security/SKILL.md`](skills/user-skills/generated/api/security/SKILL.md) |
-| 102 | ✓ | [`skills/user-skills/generated/api/SKILL.md`](skills/user-skills/generated/api/SKILL.md) |
-| 103 | ✓ | [`skills/user-skills/generated/api/system/SKILL.md`](skills/user-skills/generated/api/system/SKILL.md) |
-| 104 | ✓ | [`skills/user-skills/generated/api/tasks/SKILL.md`](skills/user-skills/generated/api/tasks/SKILL.md) |
-| 105 | ✓ | [`skills/user-skills/generated/api/tenancy/SKILL.md`](skills/user-skills/generated/api/tenancy/SKILL.md) |
-| 106 | ✓ | [`skills/user-skills/generated/api/tenant-manager/SKILL.md`](skills/user-skills/generated/api/tenant-manager/SKILL.md) |
-| 107 | ✓ | [`skills/user-skills/generated/api/webhooks/SKILL.md`](skills/user-skills/generated/api/webhooks/SKILL.md) |
-| 108 | ✓ | [`skills/user-skills/generated/api/website-builder/SKILL.md`](skills/user-skills/generated/api/website-builder/SKILL.md) |
-| 109 | ✓ | [`skills/user-skills/generated/api/workflows/SKILL.md`](skills/user-skills/generated/api/workflows/SKILL.md) |
-| 110 | ✓ | [`skills/user-skills/generated/cli/command/SKILL.md`](skills/user-skills/generated/cli/command/SKILL.md) |
-| 111 | ✓ | [`skills/user-skills/generated/cli/SKILL.md`](skills/user-skills/generated/cli/SKILL.md) |
-| 112 | ✓ | [`skills/user-skills/generated/extensions/SKILL.md`](skills/user-skills/generated/extensions/SKILL.md) |
-| 113 | ✓ | [`skills/user-skills/generated/infra/SKILL.md`](skills/user-skills/generated/infra/SKILL.md) |
-| 114 | ✓ | [`skills/user-skills/infrastructure-extensions/SKILL.md`](skills/user-skills/infrastructure-extensions/SKILL.md) |
-| 115 | ✓ | [`skills/user-skills/local-development/SKILL.md`](skills/user-skills/local-development/SKILL.md) |
-| 116 | ✓ | [`skills/user-skills/mailer-providers/SKILL.md`](skills/user-skills/mailer-providers/SKILL.md) |
-| 117 | ✓ | [`skills/user-skills/mailer-smtp/SKILL.md`](skills/user-skills/mailer-smtp/SKILL.md) |
-| 118 | ✓ | [`skills/user-skills/project-structure/SKILL.md`](skills/user-skills/project-structure/SKILL.md) |
-| 119 | ✓ | [`skills/user-skills/webiny-sdk/SKILL.md`](skills/user-skills/webiny-sdk/SKILL.md) |
-| 120 | ✓ | [`skills/user-skills/website-builder/SKILL.md`](skills/user-skills/website-builder/SKILL.md) |
+| 64 | ✓ | [`skills/user-skills/database-storages/SKILL.md`](skills/user-skills/database-storages/SKILL.md) |
+| 65 | ✓ | [`skills/user-skills/dependency-injection/SKILL.md`](skills/user-skills/dependency-injection/SKILL.md) |
+| 66 | ✓ | [`skills/user-skills/full-stack-architect/SKILL.md`](skills/user-skills/full-stack-architect/SKILL.md) |
+| 67 | ✓ | [`skills/user-skills/generated/admin/aco/SKILL.md`](skills/user-skills/generated/admin/aco/SKILL.md) |
+| 68 | ✓ | [`skills/user-skills/generated/admin/ai-powerups/SKILL.md`](skills/user-skills/generated/admin/ai-powerups/SKILL.md) |
+| 69 | ✓ | [`skills/user-skills/generated/admin/build-params/SKILL.md`](skills/user-skills/generated/admin/build-params/SKILL.md) |
+| 70 | ✓ | [`skills/user-skills/generated/admin/cms/SKILL.md`](skills/user-skills/generated/admin/cms/SKILL.md) |
+| 71 | ✓ | [`skills/user-skills/generated/admin/configs/SKILL.md`](skills/user-skills/generated/admin/configs/SKILL.md) |
+| 72 | ✓ | [`skills/user-skills/generated/admin/env-config/SKILL.md`](skills/user-skills/generated/admin/env-config/SKILL.md) |
+| 73 | ✓ | [`skills/user-skills/generated/admin/file-manager/SKILL.md`](skills/user-skills/generated/admin/file-manager/SKILL.md) |
+| 74 | ✓ | [`skills/user-skills/generated/admin/form/SKILL.md`](skills/user-skills/generated/admin/form/SKILL.md) |
+| 75 | ✓ | [`skills/user-skills/generated/admin/graphql-client/SKILL.md`](skills/user-skills/generated/admin/graphql-client/SKILL.md) |
+| 76 | ✓ | [`skills/user-skills/generated/admin/graphql-playground/SKILL.md`](skills/user-skills/generated/admin/graphql-playground/SKILL.md) |
+| 77 | ✓ | [`skills/user-skills/generated/admin/languages/SKILL.md`](skills/user-skills/generated/admin/languages/SKILL.md) |
+| 78 | ✓ | [`skills/user-skills/generated/admin/lexical/SKILL.md`](skills/user-skills/generated/admin/lexical/SKILL.md) |
+| 79 | ✓ | [`skills/user-skills/generated/admin/local-storage/SKILL.md`](skills/user-skills/generated/admin/local-storage/SKILL.md) |
+| 80 | ✓ | [`skills/user-skills/generated/admin/router/SKILL.md`](skills/user-skills/generated/admin/router/SKILL.md) |
+| 81 | ✓ | [`skills/user-skills/generated/admin/security/SKILL.md`](skills/user-skills/generated/admin/security/SKILL.md) |
+| 82 | ✓ | [`skills/user-skills/generated/admin/SKILL.md`](skills/user-skills/generated/admin/SKILL.md) |
+| 83 | ✓ | [`skills/user-skills/generated/admin/tenancy/SKILL.md`](skills/user-skills/generated/admin/tenancy/SKILL.md) |
+| 84 | ✓ | [`skills/user-skills/generated/admin/ui/SKILL.md`](skills/user-skills/generated/admin/ui/SKILL.md) |
+| 85 | ✓ | [`skills/user-skills/generated/admin/website-builder/SKILL.md`](skills/user-skills/generated/admin/website-builder/SKILL.md) |
+| 86 | ✓ | [`skills/user-skills/generated/admin/websockets/SKILL.md`](skills/user-skills/generated/admin/websockets/SKILL.md) |
+| 87 | ✓ | [`skills/user-skills/generated/api/aco/SKILL.md`](skills/user-skills/generated/api/aco/SKILL.md) |
+| 88 | ✓ | [`skills/user-skills/generated/api/ai-powerups/SKILL.md`](skills/user-skills/generated/api/ai-powerups/SKILL.md) |
+| 89 | ✓ | [`skills/user-skills/generated/api/bug-reporter/SKILL.md`](skills/user-skills/generated/api/bug-reporter/SKILL.md) |
+| 90 | ✓ | [`skills/user-skills/generated/api/build-params/SKILL.md`](skills/user-skills/generated/api/build-params/SKILL.md) |
+| 91 | ✓ | [`skills/user-skills/generated/api/cms/SKILL.md`](skills/user-skills/generated/api/cms/SKILL.md) |
+| 92 | ✓ | [`skills/user-skills/generated/api/db/SKILL.md`](skills/user-skills/generated/api/db/SKILL.md) |
+| 93 | ✓ | [`skills/user-skills/generated/api/event-publisher/SKILL.md`](skills/user-skills/generated/api/event-publisher/SKILL.md) |
+| 94 | ✓ | [`skills/user-skills/generated/api/file-manager/SKILL.md`](skills/user-skills/generated/api/file-manager/SKILL.md) |
+| 95 | ✓ | [`skills/user-skills/generated/api/graphql/SKILL.md`](skills/user-skills/generated/api/graphql/SKILL.md) |
+| 96 | ✓ | [`skills/user-skills/generated/api/key-value-store/SKILL.md`](skills/user-skills/generated/api/key-value-store/SKILL.md) |
+| 97 | ✓ | [`skills/user-skills/generated/api/languages/SKILL.md`](skills/user-skills/generated/api/languages/SKILL.md) |
+| 98 | ✓ | [`skills/user-skills/generated/api/logger/SKILL.md`](skills/user-skills/generated/api/logger/SKILL.md) |
+| 99 | ✓ | [`skills/user-skills/generated/api/mailer/SKILL.md`](skills/user-skills/generated/api/mailer/SKILL.md) |
+| 100 | ✓ | [`skills/user-skills/generated/api/opensearch/SKILL.md`](skills/user-skills/generated/api/opensearch/SKILL.md) |
+| 101 | ✓ | [`skills/user-skills/generated/api/scheduler/SKILL.md`](skills/user-skills/generated/api/scheduler/SKILL.md) |
+| 102 | ✓ | [`skills/user-skills/generated/api/security/SKILL.md`](skills/user-skills/generated/api/security/SKILL.md) |
+| 103 | ✓ | [`skills/user-skills/generated/api/SKILL.md`](skills/user-skills/generated/api/SKILL.md) |
+| 104 | ✓ | [`skills/user-skills/generated/api/system/SKILL.md`](skills/user-skills/generated/api/system/SKILL.md) |
+| 105 | ✓ | [`skills/user-skills/generated/api/tasks/SKILL.md`](skills/user-skills/generated/api/tasks/SKILL.md) |
+| 106 | ✓ | [`skills/user-skills/generated/api/tenancy/SKILL.md`](skills/user-skills/generated/api/tenancy/SKILL.md) |
+| 107 | ✓ | [`skills/user-skills/generated/api/tenant-manager/SKILL.md`](skills/user-skills/generated/api/tenant-manager/SKILL.md) |
+| 108 | ✓ | [`skills/user-skills/generated/api/webhooks/SKILL.md`](skills/user-skills/generated/api/webhooks/SKILL.md) |
+| 109 | ✓ | [`skills/user-skills/generated/api/website-builder/SKILL.md`](skills/user-skills/generated/api/website-builder/SKILL.md) |
+| 110 | ✓ | [`skills/user-skills/generated/api/workflows/SKILL.md`](skills/user-skills/generated/api/workflows/SKILL.md) |
+| 111 | ✓ | [`skills/user-skills/generated/cli/command/SKILL.md`](skills/user-skills/generated/cli/command/SKILL.md) |
+| 112 | ✓ | [`skills/user-skills/generated/cli/SKILL.md`](skills/user-skills/generated/cli/SKILL.md) |
+| 113 | ✓ | [`skills/user-skills/generated/extensions/SKILL.md`](skills/user-skills/generated/extensions/SKILL.md) |
+| 114 | ✓ | [`skills/user-skills/generated/infra/SKILL.md`](skills/user-skills/generated/infra/SKILL.md) |
+| 115 | ✓ | [`skills/user-skills/infrastructure-extensions/SKILL.md`](skills/user-skills/infrastructure-extensions/SKILL.md) |
+| 116 | ✓ | [`skills/user-skills/local-development/SKILL.md`](skills/user-skills/local-development/SKILL.md) |
+| 117 | ✓ | [`skills/user-skills/mailer-providers/SKILL.md`](skills/user-skills/mailer-providers/SKILL.md) |
+| 118 | ✓ | [`skills/user-skills/mailer-smtp/SKILL.md`](skills/user-skills/mailer-smtp/SKILL.md) |
+| 119 | ✓ | [`skills/user-skills/project-structure/SKILL.md`](skills/user-skills/project-structure/SKILL.md) |
+| 120 | ✓ | [`skills/user-skills/webiny-sdk/SKILL.md`](skills/user-skills/webiny-sdk/SKILL.md) |
+| 121 | ✓ | [`skills/user-skills/website-builder/SKILL.md`](skills/user-skills/website-builder/SKILL.md) |
 
 ---
 

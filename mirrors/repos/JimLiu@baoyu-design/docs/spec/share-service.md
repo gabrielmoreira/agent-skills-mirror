@@ -95,7 +95,7 @@ snapshot. The share's `live_url`, as the service answers it, is kept with the sh
 
 ### Previews
 
-A revision's preview picture is this computer's thumbnail of the artifact (the one chosen in Edit details, the one its
+A revision's preview picture is this computer's thumbnail of the artifact (the one chosen in Edit thumbnail, the one its
 page declares, else the one captured, only when it was taken of the artifact as it is now). It goes with each new
 revision, before the commit, when there is one. A share whose live revision has none (`content.preview: false`, or
 `preview: false` kept here: shared before there was a current thumbnail) is sent one later, to the live revision,

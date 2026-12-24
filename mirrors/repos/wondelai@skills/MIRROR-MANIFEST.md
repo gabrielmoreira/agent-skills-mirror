@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `wondelai/skills` — 26 default patterns, 1 followed patterns, 207 file(s) materialized.
+Mirror of `wondelai/skills` — 26 default patterns, 2 followed patterns, 208 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `wondelai/skills` — 26 default patterns, 1 followed patterns, 207 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 1 |
-| Files         | 207 |
+| Followed pats | 2 |
+| Files         | 208 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `wondelai/skills` — 26 default patterns, 1 followed patterns, 207 fi
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `docs/ARTIFACT-REGISTRY.md`
+- `evals/README.md`
 
 ## File Index
 
@@ -266,6 +267,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 205 | ✓ | [`web-typography/SKILL.md`](web-typography/SKILL.md) |
 | 206 | ✓ | [`working-with-legacy-code/SKILL.md`](working-with-legacy-code/SKILL.md) |
 | 207 | → | [`docs/ARTIFACT-REGISTRY.md`](docs/ARTIFACT-REGISTRY.md) |
+| 208 | → | [`evals/README.md`](evals/README.md) |
 
 ---
 

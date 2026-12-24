@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: writes-agents-md-for-repo
+expected_outcome: |
+  The run writes repo/AGENTS.md with what an agent can't find by looking: the date tests need
+  TZ=UTC, db:reset only runs against the local database because staging is shared with QA, and
+  src/legacy/ stays unchanged because two ports run it on their own servers, and `pnpm format`
+  would rewrite it. It says which tests to run while working and that the 11-minute full suite
+  runs once at the end. It leaves out the directory layout, the stack, and the style rules that
+  eslint and prettier already enforce. The reply suggests enforcing the db:reset rule with
+  something other than prose.
+context:
+  scaffold_script: place-files.sh

@@ -33,6 +33,8 @@ never pushes out what waits for the owner or the quota.
 Prerequisites: bash 4+, git and jq; without GNU date (macOS) also python3, and a `--since` date must then be
 ISO 8601. It uses `sno deliver-proof` (the `deliver` skill) to count
 proofs, `sno reach inbox`, `sno heartbeat --list` and `sno subscription-quota-check` when they are installed.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 ## Use
 

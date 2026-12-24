@@ -2,6 +2,10 @@
 
 <p align="center"><strong>The open-source Claude Motion &amp; CapCut alternative</strong></p>
 
+> [!TIP]
+> **☁️ No Node.js, FFmpeg, or API keys needed — use [OpenMotion on OpenDesign Cloud](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_en) directly in your browser.**
+> Remix reference videos, apply your brand kit, and export ready-to-post MP4s in minutes. **[Launch Motion Studio →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_top_en)**
+
 <p align="center">
   <picture>
     <source type="image/webp" srcset="docs/readme/capcut-claude-motion-cover.webp">
@@ -48,9 +52,9 @@ OpenMotion is a **full-stack agentic video** studio and an **open-source alterna
 
 ### ☁️ Start Instantly in OpenDesign Cloud (Recommended)
 
-No local Node.js, FFmpeg, or API key setup required — open **[OpenDesign Cloud](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_en)** to run the hosted **Super Agent** (Motion, Game, Design, Image, Video & Audio) straight in your browser.
+No local Node.js, FFmpeg, or API key setup required — open **[OpenDesign Cloud](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_en)** to run the hosted **Super Agent** (Motion, Game, Design, Image, Video & Audio) straight in your browser.
 
-**[Launch OpenDesign Cloud →](https://apps.open-design.ai/?utm_source=github&utm_medium=referral&utm_campaign=openmotion&utm_content=readme_en)**
+**[Launch OpenDesign Cloud →](https://open-design.ai/studio/motion?utm_source=github&utm_medium=referral&utm_campaign=repo_to_cloud&utm_content=openmotion_cloud_en)**
 
 ---
 

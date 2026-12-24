@@ -49,7 +49,7 @@ Focus an asset tile and press **Ctrl+A** (**⌘A**) to select across all groups.
 
 If a save stalls, keep the tab open and retry when connected. Check the warning if the browser cannot store a draft. If someone else edited the same file, review the differing versions before choosing which one to keep. In **History**, you can inspect and restore an individual file. A download from a historical preview uses that version.
 
-To back up the project, choose **Whole folder (.zip)** in the host's Export tab if downloads are allowed. You can cancel while the archive is being prepared. Review the count of skipped items, if shown. The browser handles larger transfers directly.
+To back up the project, choose **Whole folder (.zip)** on the host's Export page if downloads are allowed. You can cancel while the archive is being prepared. Review the count of skipped items, if shown. The browser handles larger transfers directly.
 
 The editor opens in the browser's language when it has it, or in the one you choose in [Settings → Language](../settings.md#settings-on-the-home-page) or a host sets. To choose another, add `?lang=ja-JP` (or `&lang=ja-JP` after an existing query). Available packs are `de-DE`, `es-ES`, `es-419`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR`, `pt-BR`, `zh-Hans` and `zh-Hant`. The editor falls back to English. File names, brand copy, comments and requests stay in the language you wrote them in.
 

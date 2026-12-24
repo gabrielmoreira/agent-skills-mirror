@@ -2,8 +2,8 @@
 name: open-artifacts
 description: Make an Open Artifacts (a slide deck, a design canvas, a whiteboard, a data dashboard, a doc, a short animated motion piece, …) as a folder of files that opens as a live local page where the person views, edits, comments and exports, with their comments coming back to you. Use when the person types `/open-artifacts <type> <what to make>`, or asks for something they will look at closely, keep, change, comment on or present - a presentation, pitch or talk deck; app screens, a mockup, a landing page, a poster, flyer or graphic, or "a few options" to look at; a brainstorm or retro board, a flowchart or an architecture sketch; a dashboard, KPI tracker or recurring report from their data; a document, report, proposal, plan, spec, memo or notes to keep, share or comment on; a short animated video, an explainer, a promo or a GIF; a widget or mini game - or asks to keep or share a diagram you drew, or to make an Open Artifacts template or type. Not for answers read once, code, or a file in a format they named.
 argument-hint: <type> <what to make>
-generated-by: open-artifacts 0.34.2
-etag: 1841d04df2850f15
+generated-by: open-artifacts 0.35.0
+etag: 379a1b6c3a22fcf8
 ---
 
 # Make an artifact: `/open-artifacts <type> <what to make>`
@@ -237,7 +237,8 @@ For local sharing or administration, check `open-artifacts config get agentAcces
   If it offers a ZIP, download only that app's file from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases).
   For Codex, extract `open-artifacts-codex.zip` and register the `open-artifacts-codex/` folder as a marketplace.
   Upload `open-artifacts-doubao.zip` directly in Doubao Work.
-  For MiniMax Code, extract `open-artifacts-minimax.zip` and copy its `minimax/` folder as directed. Doubao Work and MiniMax Code
+  For MiniMax Code, extract `open-artifacts-minimax.zip` and copy its `minimax/` folder as directed.
+  For Trae, extract `open-artifacts-trae.zip`, copy its `trae/` folder and add the hooks as directed. Doubao Work and MiniMax Code
   download the runtime on first use if no compatible version is installed.
 - **A copy link** (`https://…/a/<id>/copy`) is an artifact someone shared to the web:
   `Artifact {action: "import", source: "<the link>"}` (or `open-artifacts import <the link>`) makes a local copy

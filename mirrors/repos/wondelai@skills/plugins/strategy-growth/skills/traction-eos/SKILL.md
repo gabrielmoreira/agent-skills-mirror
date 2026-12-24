@@ -1,10 +1,10 @@
 ---
 name: traction-eos
-description: 'Implement the Entrepreneurial Operating System (EOS) to align vision and execution across a company. Use when the user mentions "EOS", "Entrepreneurial Operating System", "V/TO", "quarterly rocks", "Level 10 meetings", "accountability chart", "IDS process", "my company feels chaotic", "we keep having the same problems", or "get the whole team aligned". Also trigger when a growing company needs meeting structure, goal-setting frameworks, or a systematic way to solve recurring organizational issues. Covers the six EOS components: Vision, People, Data, Issues, Process, Traction. For team motivation design, see drive-motivation. For lean experimentation, see lean-startup.'
+description: 'Set up EOS, one operating system for running a whole company. Use for quarterly rocks, a weekly leadership meeting, an accountability chart or a company scorecard, or when the business feels chaotic and the same problems keep coming back. To manage one team, see high-output-management.'
 license: MIT
 metadata:
   author: wondelai
-  version: "1.4.1"
+  version: "1.5.1"
 ---
 
 # Entrepreneurial Operating System (EOS)
@@ -17,7 +17,7 @@ A complete system for running a business with six key components. Designed for e
 
 ## Scoring
 
-**Goal: 10/10.** Score the business by how many of the six Quick Diagnostic rows pass (each component is either in place or not), mapped to the bands below. Bands: **9-10** = all six diagnostic rows pass and rocks consistently hit 80%+ completion; **7-8** = five rows pass, one component weak; **5-6** = three to four rows pass; **3-4** = one to two rows pass; **<=2** = no operating rhythm in place. Always state the current score, the failing diagnostic rows, and the next action for each.
+**Goal: 10/10.** Score the business by how many of the six Quick Diagnostic rows pass (each component is either in place or not), mapped to the bands below. Bands: **9-10** = all six diagnostic rows pass and rocks consistently hit 80%+ completion; **7-8** = five rows pass, one component weak; **5-6** = three to four rows pass; **3-4** = one to two rows pass; **<=2** = no operating rhythm in place. When the user asked for a score, a rating or an audit, state the current score, the failing diagnostic rows, and the next action for each, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
 
 ## The Six Key Components
 
@@ -67,7 +67,7 @@ Visionary ←→ Integrator
 
 **Tool: People Analyzer** — evaluate every person on two dimensions:
 
-1. **Right Person (core values fit):** Rate +, +/-, or - on each core value. Must be "+" on all; one "+/-" is a conversation; any "-" means wrong person.
+1. **Right Person (core values fit):** Rate +, +/-, or - on each core value. The leadership team sets The Bar first; the usual one for five values is at least three "+", at most two "+/-", and no "-". Below it: coach with a deadline, then decide.
 2. **Right Seat (GWC):** **G**ets it (understands the role), **W**ants it (genuinely), **C**apacity (mental, physical, emotional). Must be "yes" on all three.
 
 **People decisions:**
@@ -85,7 +85,7 @@ See [references/people.md](references/people.md) when building the accountabilit
 **Tool: Scorecard** — a weekly report card of 5-15 numbers that tell you how the business is doing. Weekly data spots problems 2-4 weeks earlier than monthly and replaces gut-feel management with accountability.
 
 **Scorecard rules:**
-- Activity-based metrics (leading indicators), not results (lagging)
+- Mostly activity-based metrics (leading, about 70%), plus a few results (lagging) such as revenue and cash
 - Weekly numbers — monthly is too slow to react
 - Every number has an owner and a goal
 - Red/green: on track or off track
@@ -130,7 +130,7 @@ See [references/issues.md](references/issues.md) when facilitating IDS — a Fiv
 
 **Question:** Have you documented and consistently followed your core processes?
 
-**Tool: Core Process Documentation** — the 20/80 rule: document 20% of your processes to get 80% consistency.
+**Tool: Core Process Documentation** — the 20/80 rule: document every core process, but only the 20% of steps that produce 80% of the result.
 
 **Core processes to identify:** HR (hiring, onboarding, reviews), sales (lead → close), operations (delivery, fulfillment), customer service (support → resolution), finance (invoicing, collections).
 
@@ -206,7 +206,7 @@ Typical rollout: 2 years to full implementation.
 
 **Self-implementation** (read the book, follow the tools — free, slower) vs. **EOS Implementer** (certified facilitator — faster, expensive).
 
-See [references/implementation.md](references/implementation.md) when planning the rollout — phase-by-phase sequencing and the self-vs-Implementer decision. For examples of how real companies sequenced it, see [references/case-studies.md](references/case-studies.md).
+See [references/implementation.md](references/implementation.md) when planning the rollout — phase-by-phase sequencing and the self-vs-Implementer decision. For illustrative rollouts by company type (SaaS, consulting, manufacturing, agency, healthcare), see [references/case-studies.md](references/case-studies.md) — models to follow, not evidence to cite.
 
 ## Organizational Checkup
 

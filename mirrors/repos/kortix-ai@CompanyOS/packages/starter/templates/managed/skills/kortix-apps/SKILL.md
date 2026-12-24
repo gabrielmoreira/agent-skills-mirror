@@ -73,7 +73,9 @@ folder: `kortix apps deploy <folder>`.
 
 `apps/<slug>` is the App's place in the workspace: the `path` in `kortix.yaml`,
 which never changes. The folder that holds its files depends on the workspace.
-**Ask the CLI; never guess:**
+**Ask the CLI; never guess.** Have the `kortix-workspace-files` skill? Load it:
+both commands below then print the same folder, and its rules replace the rest
+of this section up to Deploy.
 
 ```bash
 SRC=$(kortix apps source storefront)     # edit the source here
@@ -474,8 +476,7 @@ stage`), never in the source folder: nothing in the Drive ignores `node_modules`
 
 1. **Model the domain.** Tables, fields, relations, and the 5–10 actions
    people take. Write it down first, as `<app>.md` in workspace memory
-   (the `kortix-memory` skill's `<where>`: `/drives/project/Memory/` with a
-   project folder, else the repository's `memory/`).
+   (the `kortix-memory` skill's `<where>` says which folder).
 2. **Backend App.** `kortix apps launch --template convex`, then
    connect, discover and push as references/convex.md shows (`launch` writes
    the admin key to the workspace secret `BACKEND_ADMIN_KEY` and the dashboard's

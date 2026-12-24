@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns, 63 file(s) materialized.
+Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openchamber/openchamber` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 63 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,58 +70,64 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`.agents/skills/openchamber-change-discipline/references/live-dev-instance.md`](.agents/skills/openchamber-change-discipline/references/live-dev-instance.md) |
 | 10 | ✓ | [`.agents/skills/openchamber-change-discipline/references/updater-testing.md`](.agents/skills/openchamber-change-discipline/references/updater-testing.md) |
 | 11 | ✓ | [`.agents/skills/openchamber-change-discipline/SKILL.md`](.agents/skills/openchamber-change-discipline/SKILL.md) |
-| 12 | ✓ | [`.agents/skills/openchamber-ui-guidance/references/surfaces.md`](.agents/skills/openchamber-ui-guidance/references/surfaces.md) |
-| 13 | ✓ | [`.agents/skills/openchamber-ui-guidance/SKILL.md`](.agents/skills/openchamber-ui-guidance/SKILL.md) |
-| 14 | ✓ | [`.agents/skills/opencode-v2/references/builtin-tools.md`](.agents/skills/opencode-v2/references/builtin-tools.md) |
-| 15 | ✓ | [`.agents/skills/opencode-v2/references/mcp-spawn-probe.md`](.agents/skills/opencode-v2/references/mcp-spawn-probe.md) |
-| 16 | ✓ | [`.agents/skills/opencode-v2/references/session-load-sweep.md`](.agents/skills/opencode-v2/references/session-load-sweep.md) |
-| 17 | ✓ | [`.agents/skills/opencode-v2/SKILL.md`](.agents/skills/opencode-v2/SKILL.md) |
-| 18 | ✓ | [`.agents/skills/performance-engineering/references/desktop-memory.md`](.agents/skills/performance-engineering/references/desktop-memory.md) |
-| 19 | ✓ | [`.agents/skills/performance-engineering/references/ios-webkit.md`](.agents/skills/performance-engineering/references/ios-webkit.md) |
-| 20 | ✓ | [`.agents/skills/performance-engineering/references/loopback-traffic.md`](.agents/skills/performance-engineering/references/loopback-traffic.md) |
-| 21 | ✓ | [`.agents/skills/performance-engineering/references/ui-interaction-costs.md`](.agents/skills/performance-engineering/references/ui-interaction-costs.md) |
-| 22 | ✓ | [`.agents/skills/performance-engineering/SKILL.md`](.agents/skills/performance-engineering/SKILL.md) |
-| 23 | ✓ | [`.agents/skills/pr-review/SKILL.md`](.agents/skills/pr-review/SKILL.md) |
-| 24 | ✓ | [`.agents/skills/relay-transport/SKILL.md`](.agents/skills/relay-transport/SKILL.md) |
-| 25 | ✓ | [`.agents/skills/rtl-layout/SKILL.md`](.agents/skills/rtl-layout/SKILL.md) |
-| 26 | ✓ | [`.agents/skills/serve-sim/SKILL.md`](.agents/skills/serve-sim/SKILL.md) |
-| 27 | ✓ | [`.agents/skills/settings-ui-patterns/references/controls.md`](.agents/skills/settings-ui-patterns/references/controls.md) |
-| 28 | ✓ | [`.agents/skills/settings-ui-patterns/references/layout.md`](.agents/skills/settings-ui-patterns/references/layout.md) |
-| 29 | ✓ | [`.agents/skills/settings-ui-patterns/references/search.md`](.agents/skills/settings-ui-patterns/references/search.md) |
-| 30 | ✓ | [`.agents/skills/settings-ui-patterns/SKILL.md`](.agents/skills/settings-ui-patterns/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/sync-state-invariants/SKILL.md`](.agents/skills/sync-state-invariants/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/theme-system/references/adding-themes.md`](.agents/skills/theme-system/references/adding-themes.md) |
-| 33 | ✓ | [`.agents/skills/theme-system/references/icons.md`](.agents/skills/theme-system/references/icons.md) |
-| 34 | ✓ | [`.agents/skills/theme-system/references/tokens-and-examples.md`](.agents/skills/theme-system/references/tokens-and-examples.md) |
-| 35 | ✓ | [`.agents/skills/theme-system/SKILL.md`](.agents/skills/theme-system/SKILL.md) |
-| 36 | ✓ | [`.agents/skills/triage-issues/references/feature-facts.md`](.agents/skills/triage-issues/references/feature-facts.md) |
-| 37 | ✓ | [`.agents/skills/triage-issues/references/idea-rounds.md`](.agents/skills/triage-issues/references/idea-rounds.md) |
-| 38 | ✓ | [`.agents/skills/triage-issues/references/product-stances.md`](.agents/skills/triage-issues/references/product-stances.md) |
-| 39 | ✓ | [`.agents/skills/triage-issues/references/security-advisory.md`](.agents/skills/triage-issues/references/security-advisory.md) |
-| 40 | ✓ | [`.agents/skills/triage-issues/SKILL.md`](.agents/skills/triage-issues/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/triage-prs/references/round.md`](.agents/skills/triage-prs/references/round.md) |
-| 42 | ✓ | [`.agents/skills/triage-prs/scripts/finish.sh`](.agents/skills/triage-prs/scripts/finish.sh) |
-| 43 | ✓ | [`.agents/skills/triage-prs/scripts/prep.sh`](.agents/skills/triage-prs/scripts/prep.sh) |
-| 44 | ✓ | [`.agents/skills/triage-prs/scripts/push-pending.py`](.agents/skills/triage-prs/scripts/push-pending.py) |
-| 45 | ✓ | [`.agents/skills/triage-prs/scripts/round_io.py`](.agents/skills/triage-prs/scripts/round_io.py) |
-| 46 | ✓ | [`.agents/skills/triage-prs/scripts/round_workers.py`](.agents/skills/triage-prs/scripts/round_workers.py) |
-| 47 | ✓ | [`.agents/skills/triage-prs/scripts/round.py`](.agents/skills/triage-prs/scripts/round.py) |
-| 48 | ✓ | [`.agents/skills/triage-prs/scripts/staged-finish.sh`](.agents/skills/triage-prs/scripts/staged-finish.sh) |
-| 49 | ✓ | [`.agents/skills/triage-prs/scripts/test_push_pending.py`](.agents/skills/triage-prs/scripts/test_push_pending.py) |
-| 50 | ✓ | [`.agents/skills/triage-prs/scripts/test_round.py`](.agents/skills/triage-prs/scripts/test_round.py) |
-| 51 | ✓ | [`.agents/skills/triage-prs/SKILL.md`](.agents/skills/triage-prs/SKILL.md) |
-| 52 | ✓ | [`.agents/skills/ui-api-decoupling/references/browser-assets-and-auth.md`](.agents/skills/ui-api-decoupling/references/browser-assets-and-auth.md) |
-| 53 | ✓ | [`.agents/skills/ui-api-decoupling/references/implementation-map.md`](.agents/skills/ui-api-decoupling/references/implementation-map.md) |
-| 54 | ✓ | [`.agents/skills/ui-api-decoupling/references/runtime-parity.md`](.agents/skills/ui-api-decoupling/references/runtime-parity.md) |
-| 55 | ✓ | [`.agents/skills/ui-api-decoupling/SKILL.md`](.agents/skills/ui-api-decoupling/SKILL.md) |
-| 56 | ✓ | [`.agents/skills/update-changelog/references/examples.mjs`](.agents/skills/update-changelog/references/examples.mjs) |
-| 57 | ✓ | [`.agents/skills/update-changelog/references/preview.tsx`](.agents/skills/update-changelog/references/preview.tsx) |
-| 58 | ✓ | [`.agents/skills/update-changelog/SKILL.md`](.agents/skills/update-changelog/SKILL.md) |
-| 59 | ✓ | [`.agents/skills/writing-for-agents/references/audit-checklist.md`](.agents/skills/writing-for-agents/references/audit-checklist.md) |
-| 60 | ✓ | [`.agents/skills/writing-for-agents/SKILL.md`](.agents/skills/writing-for-agents/SKILL.md) |
-| 61 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 62 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 63 | ✓ | [`packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md`](packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md) |
+| 12 | ✓ | [`.agents/skills/openchamber-ui-guidance/references/phone.md`](.agents/skills/openchamber-ui-guidance/references/phone.md) |
+| 13 | ✓ | [`.agents/skills/openchamber-ui-guidance/references/surfaces.md`](.agents/skills/openchamber-ui-guidance/references/surfaces.md) |
+| 14 | ✓ | [`.agents/skills/openchamber-ui-guidance/SKILL.md`](.agents/skills/openchamber-ui-guidance/SKILL.md) |
+| 15 | ✓ | [`.agents/skills/opencode-v2/references/builtin-tools.md`](.agents/skills/opencode-v2/references/builtin-tools.md) |
+| 16 | ✓ | [`.agents/skills/opencode-v2/references/mcp-spawn-probe.md`](.agents/skills/opencode-v2/references/mcp-spawn-probe.md) |
+| 17 | ✓ | [`.agents/skills/opencode-v2/references/runtime-behaviour.md`](.agents/skills/opencode-v2/references/runtime-behaviour.md) |
+| 18 | ✓ | [`.agents/skills/opencode-v2/references/session-load-sweep.md`](.agents/skills/opencode-v2/references/session-load-sweep.md) |
+| 19 | ✓ | [`.agents/skills/opencode-v2/references/version-changes.md`](.agents/skills/opencode-v2/references/version-changes.md) |
+| 20 | ✓ | [`.agents/skills/opencode-v2/SKILL.md`](.agents/skills/opencode-v2/SKILL.md) |
+| 21 | ✓ | [`.agents/skills/performance-engineering/references/desktop-memory.md`](.agents/skills/performance-engineering/references/desktop-memory.md) |
+| 22 | ✓ | [`.agents/skills/performance-engineering/references/ios-webkit.md`](.agents/skills/performance-engineering/references/ios-webkit.md) |
+| 23 | ✓ | [`.agents/skills/performance-engineering/references/loopback-traffic.md`](.agents/skills/performance-engineering/references/loopback-traffic.md) |
+| 24 | ✓ | [`.agents/skills/performance-engineering/references/measurement.md`](.agents/skills/performance-engineering/references/measurement.md) |
+| 25 | ✓ | [`.agents/skills/performance-engineering/references/ui-interaction-costs.md`](.agents/skills/performance-engineering/references/ui-interaction-costs.md) |
+| 26 | ✓ | [`.agents/skills/performance-engineering/SKILL.md`](.agents/skills/performance-engineering/SKILL.md) |
+| 27 | ✓ | [`.agents/skills/pr-review/SKILL.md`](.agents/skills/pr-review/SKILL.md) |
+| 28 | ✓ | [`.agents/skills/relay-transport/SKILL.md`](.agents/skills/relay-transport/SKILL.md) |
+| 29 | ✓ | [`.agents/skills/rtl-layout/SKILL.md`](.agents/skills/rtl-layout/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/serve-sim/SKILL.md`](.agents/skills/serve-sim/SKILL.md) |
+| 31 | ✓ | [`.agents/skills/settings-ui-patterns/references/controls.md`](.agents/skills/settings-ui-patterns/references/controls.md) |
+| 32 | ✓ | [`.agents/skills/settings-ui-patterns/references/layout.md`](.agents/skills/settings-ui-patterns/references/layout.md) |
+| 33 | ✓ | [`.agents/skills/settings-ui-patterns/references/search.md`](.agents/skills/settings-ui-patterns/references/search.md) |
+| 34 | ✓ | [`.agents/skills/settings-ui-patterns/SKILL.md`](.agents/skills/settings-ui-patterns/SKILL.md) |
+| 35 | ✓ | [`.agents/skills/sync-state-invariants/SKILL.md`](.agents/skills/sync-state-invariants/SKILL.md) |
+| 36 | ✓ | [`.agents/skills/theme-system/references/adding-themes.md`](.agents/skills/theme-system/references/adding-themes.md) |
+| 37 | ✓ | [`.agents/skills/theme-system/references/icons.md`](.agents/skills/theme-system/references/icons.md) |
+| 38 | ✓ | [`.agents/skills/theme-system/references/motion.md`](.agents/skills/theme-system/references/motion.md) |
+| 39 | ✓ | [`.agents/skills/theme-system/references/navigation.md`](.agents/skills/theme-system/references/navigation.md) |
+| 40 | ✓ | [`.agents/skills/theme-system/references/tokens-and-examples.md`](.agents/skills/theme-system/references/tokens-and-examples.md) |
+| 41 | ✓ | [`.agents/skills/theme-system/SKILL.md`](.agents/skills/theme-system/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/triage-issues/references/feature-facts.md`](.agents/skills/triage-issues/references/feature-facts.md) |
+| 43 | ✓ | [`.agents/skills/triage-issues/references/idea-rounds.md`](.agents/skills/triage-issues/references/idea-rounds.md) |
+| 44 | ✓ | [`.agents/skills/triage-issues/references/product-stances.md`](.agents/skills/triage-issues/references/product-stances.md) |
+| 45 | ✓ | [`.agents/skills/triage-issues/references/security-advisory.md`](.agents/skills/triage-issues/references/security-advisory.md) |
+| 46 | ✓ | [`.agents/skills/triage-issues/SKILL.md`](.agents/skills/triage-issues/SKILL.md) |
+| 47 | ✓ | [`.agents/skills/triage-prs/references/round.md`](.agents/skills/triage-prs/references/round.md) |
+| 48 | ✓ | [`.agents/skills/triage-prs/scripts/finish.sh`](.agents/skills/triage-prs/scripts/finish.sh) |
+| 49 | ✓ | [`.agents/skills/triage-prs/scripts/prep.sh`](.agents/skills/triage-prs/scripts/prep.sh) |
+| 50 | ✓ | [`.agents/skills/triage-prs/scripts/push-pending.py`](.agents/skills/triage-prs/scripts/push-pending.py) |
+| 51 | ✓ | [`.agents/skills/triage-prs/scripts/round_io.py`](.agents/skills/triage-prs/scripts/round_io.py) |
+| 52 | ✓ | [`.agents/skills/triage-prs/scripts/round_workers.py`](.agents/skills/triage-prs/scripts/round_workers.py) |
+| 53 | ✓ | [`.agents/skills/triage-prs/scripts/round.py`](.agents/skills/triage-prs/scripts/round.py) |
+| 54 | ✓ | [`.agents/skills/triage-prs/scripts/staged-finish.sh`](.agents/skills/triage-prs/scripts/staged-finish.sh) |
+| 55 | ✓ | [`.agents/skills/triage-prs/scripts/test_push_pending.py`](.agents/skills/triage-prs/scripts/test_push_pending.py) |
+| 56 | ✓ | [`.agents/skills/triage-prs/scripts/test_round.py`](.agents/skills/triage-prs/scripts/test_round.py) |
+| 57 | ✓ | [`.agents/skills/triage-prs/SKILL.md`](.agents/skills/triage-prs/SKILL.md) |
+| 58 | ✓ | [`.agents/skills/ui-api-decoupling/references/browser-assets-and-auth.md`](.agents/skills/ui-api-decoupling/references/browser-assets-and-auth.md) |
+| 59 | ✓ | [`.agents/skills/ui-api-decoupling/references/implementation-map.md`](.agents/skills/ui-api-decoupling/references/implementation-map.md) |
+| 60 | ✓ | [`.agents/skills/ui-api-decoupling/references/runtime-parity.md`](.agents/skills/ui-api-decoupling/references/runtime-parity.md) |
+| 61 | ✓ | [`.agents/skills/ui-api-decoupling/SKILL.md`](.agents/skills/ui-api-decoupling/SKILL.md) |
+| 62 | ✓ | [`.agents/skills/update-changelog/references/examples.mjs`](.agents/skills/update-changelog/references/examples.mjs) |
+| 63 | ✓ | [`.agents/skills/update-changelog/references/preview.tsx`](.agents/skills/update-changelog/references/preview.tsx) |
+| 64 | ✓ | [`.agents/skills/update-changelog/SKILL.md`](.agents/skills/update-changelog/SKILL.md) |
+| 65 | ✓ | [`.agents/skills/writing-for-agents/references/audit-checklist.md`](.agents/skills/writing-for-agents/references/audit-checklist.md) |
+| 66 | ✓ | [`.agents/skills/writing-for-agents/SKILL.md`](.agents/skills/writing-for-agents/SKILL.md) |
+| 67 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 68 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 69 | ✓ | [`packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md`](packages/sdk/examples/agent-desk/skills/deploy-notes/SKILL.md) |
 
 ---
 

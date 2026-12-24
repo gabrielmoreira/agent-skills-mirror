@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Canner/WrenAI` — 26 default patterns, 0 followed patterns, 26 file(s) materialized.
+Mirror of `Canner/WrenAI` — 26 default patterns, 0 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Canner/WrenAI` — 26 default patterns, 0 followed patterns, 26 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 26 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -77,14 +77,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 16 | ✓ | [`core/wren/src/wren/skills_content/usage/SKILL.md`](core/wren/src/wren/skills_content/usage/SKILL.md) |
 | 17 | ✓ | [`core/wren/src/wren/skills_content/wren-planner/SKILL.md`](core/wren/src/wren/skills_content/wren-planner/SKILL.md) |
 | 18 | ✓ | [`docs/core/reference/skills.md`](docs/core/reference/skills.md) |
-| 19 | ✓ | [`skills/.claude-plugin/marketplace.json`](skills/.claude-plugin/marketplace.json) |
-| 20 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
-| 21 | ✓ | [`skills/AUTHORING.md`](skills/AUTHORING.md) |
-| 22 | ✓ | [`skills/index.json`](skills/index.json) |
-| 23 | ✓ | [`skills/install.sh`](skills/install.sh) |
-| 24 | ✓ | [`skills/README.md`](skills/README.md) |
-| 25 | ✓ | [`skills/SKILLS.md`](skills/SKILLS.md) |
-| 26 | ✓ | [`skills/wren/SKILL.md`](skills/wren/SKILL.md) |
+| 19 | ✓ | [`integrations/antigravity/skills/wren-semantic-analytics/SKILL.md`](integrations/antigravity/skills/wren-semantic-analytics/SKILL.md) |
+| 20 | ✓ | [`skills/.claude-plugin/marketplace.json`](skills/.claude-plugin/marketplace.json) |
+| 21 | ✓ | [`skills/.claude-plugin/plugin.json`](skills/.claude-plugin/plugin.json) |
+| 22 | ✓ | [`skills/AUTHORING.md`](skills/AUTHORING.md) |
+| 23 | ✓ | [`skills/index.json`](skills/index.json) |
+| 24 | ✓ | [`skills/install.sh`](skills/install.sh) |
+| 25 | ✓ | [`skills/README.md`](skills/README.md) |
+| 26 | ✓ | [`skills/SKILLS.md`](skills/SKILLS.md) |
+| 27 | ✓ | [`skills/wren/SKILL.md`](skills/wren/SKILL.md) |
 
 ---
 

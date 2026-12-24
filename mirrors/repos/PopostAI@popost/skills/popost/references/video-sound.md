@@ -8,7 +8,10 @@ why and what to do.
 
 For any clip produced by an AI video model, that model makes all required speech, off-camera narration, music, ambience and effects together with the pictures. Follow the actual reference and brief in its prompt; do not ask the user to choose voice/music services, and never ask them to upload or record a voice: without one the clips keep the model's own voice. The only exceptions are the user's own choices: a voice they upload or name (a catalog voice, in their words) goes to the video model as the voice reference, music they upload is used directly, and music they ask to have generated is made as a separate track ([below](#generated-music)). A text-only request for narration, or a catalog voice you picked, is neither. A dedicated speech API field is not required for prompt-driven native dialogue.
 
-Across clips preserve one speaker, language, timbre and delivery; use a supported reference from the accepted take when possible. Complete words and synchronized cuts matter. Background music/effect continuity is best effort, not a delivery gate or a reason to ask for separate music. Missing audio, omissions and imperfect speech are model-output limitations to describe honestly. Preserve the generated file; do not automatically regenerate, replace the native voice, or mark the provider generation failed. Actual editing mistakes still need fixing. A review must report what was heard, never infer success from requested lines.
+Across clips preserve one speaker, language, timbre and delivery; use a supported reference from the accepted take when possible. Complete words and synchronized cuts matter. Background music/effect continuity is best effort, not a delivery gate or a reason to ask for separate music. For a strict replication where the user asks to keep the reference music and effects under new speech, follow
+[the separated reference stem workflow](video-replication.md#preserve-music-under-replaced-speech). Its single
+verified music track can continue under isolated native dialogue, with the clip's picture and speech still aligned.
+Missing audio, omissions and imperfect speech are model-output limitations to describe honestly. Preserve the generated file; do not automatically regenerate, replace the native voice, or mark the provider generation failed. Actual editing mistakes still need fixing. A review must report what was heard, never infer success from requested lines.
 
 Only one lead voice should be heard at a time. Native picture and audio use identical source trims and speed. Never overlay duplicate TTS on native speech. Separate synthesis tools below are for non-AI-video production; they are not additional setup steps for AI-generated clips. `clipMusic: "model-native"` is the standard generated soundtrack route and requires no exception confirmation.
 
@@ -116,7 +119,8 @@ popost video music plan --project project --music generated --style "<genre, moo
   the sound analysis).
 - `reference` keeps the reference's soundtrack whole: its music, effects and ambience, at the reference's timing (its
   breaks are its own). It is never possible where the reference has narration or on-camera lines: its old words must
-  not come into the new video, so the plan refuses it; plan the user's file there, or none. After the first
+  not come into the new video, so the plan refuses whole-track extraction. Where the user asks to preserve the music and effects under replacement
+speech, use the [separated reference stem workflow](video-replication.md#preserve-music-under-replaced-speech). After the first
   fill, `popost video replication sound <project> --reference <the reference video> --out <project>/assets/reference.wav
   [--given "<the user's words, when they said some>"]` takes it out and verifies it; write `"sound": "assets/reference.wav"`
   into the fill and fill again (`video-replication.md`). It is the original's music: say so once with the plan (the

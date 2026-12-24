@@ -27,6 +27,8 @@ answered from a script or a table before they are ever answered by thinking abou
 ## Clock times for the owner — the `sno report-time` command
 
 Sno Station provides `sno report-time`; `sno setup` installs it.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
 
 **Never write a clock time for the user that the command did not produce.**
 

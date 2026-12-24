@@ -259,7 +259,8 @@ For local sharing or administration, check `node <skill>/scripts/open-artifacts.
   If it offers a ZIP, download only that app's file from [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases).
   For Codex, extract `open-artifacts-codex.zip` and register the `open-artifacts-codex/` folder as a marketplace.
   Upload `open-artifacts-doubao.zip` directly in Doubao Work.
-  For MiniMax Code, extract `open-artifacts-minimax.zip` and copy its `minimax/` folder as directed. Doubao Work and MiniMax Code
+  For MiniMax Code, extract `open-artifacts-minimax.zip` and copy its `minimax/` folder as directed.
+  For Trae, extract `open-artifacts-trae.zip`, copy its `trae/` folder and add the hooks as directed. Doubao Work and MiniMax Code
   download the runtime on first use if no compatible version is installed.
 - **A copy link** (`https://…/a/<id>/copy`) is an artifact someone shared to the web:
   `Artifact {action: "import", source: "<the link>"}` (or `open-artifacts import <the link>`) makes a local copy

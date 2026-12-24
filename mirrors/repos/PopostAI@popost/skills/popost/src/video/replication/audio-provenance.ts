@@ -3,6 +3,8 @@ import { z } from 'zod';
 import type { Runtime } from '../../runtime';
 import { sha256, sha256File } from '../../core/util';
 import { runFfmpegOk } from '../media/ffmpeg';
+import { audioSeconds } from '../voice/index';
+import { checkStemCleanup, matchesSourceMix } from './stem-levels';
 import { isOutside } from '../project/check';
 import { error } from '../project/check-common';
 import type { Problem } from '../types';
@@ -13,12 +15,21 @@ import { evidenceProblems, readReplication } from './io';
 export const REFERENCE_SOUND_RECEIPT = '.replication-sound.json';
 const METHOD = 'ffmpeg-pcm-s16le-stereo-48000-v1';
 const hash = z.string().regex(/^[a-f0-9]{64}$/i);
-const receiptSchema = z.strictObject({ version: z.literal(1), origin: z.literal('reference'), method: z.literal(METHOD),
-  referenceFile: z.string().min(1), sourceFingerprint: hash, audioSha256: hash, pcmSha256: hash,
+const binding = {
+  origin: z.literal('reference'), referenceFile: z.string().min(1), sourceFingerprint: hash, audioSha256: hash,
   given: z.string().trim().min(1), authorizationSha256: hash,
+} as const;
+const stemReviewSchema = z.strictObject({
+  sourceFingerprint: hash, stemSha256: hash, method: z.string().trim().min(1),
+  speech: z.literal('absent'), inspectedThrough: z.number().finite().positive(), evidence: z.string().trim().min(1),
 });
+const receiptSchema = z.discriminatedUnion('version', [
+  z.strictObject({ ...binding, version: z.literal(1), method: z.literal(METHOD), pcmSha256: hash }),
+  z.strictObject({ ...binding, version: z.literal(2), method: z.literal('separated-reference-stem'),
+    review: stemReviewSchema, preCleanupSha256: hash.optional() }),
+]);
 export type ReferenceSoundReceipt = z.infer<typeof receiptSchema>;
-export type StrictSoundSource = 'reference' | 'registered-voice';
+export type StrictSoundSource = 'reference' | 'reference-stem' | 'registered-voice';
 const authorizationHash = (c: ReplicationContract): string => sha256(JSON.stringify((c.audio.musicEvidence ?? []).map(e => {
   const { file: _portablePath, ...bound } = e; return bound;
 })));
@@ -59,17 +70,30 @@ const comparePcm = async (rt: Runtime, source: string, audio: string, sourceHash
   cache.add(key); verifiedPcm.set(rt, cache); return true;
 };
 
+const stemProblems = (c: ReplicationContract): Problem[] => {
+  const out = checkReplicationReadiness(c);
+  if (c.audio.music !== 'preserve' || !c.audio.sourceRoles.includes('music') ||
+      !c.audio.musicEvidence?.some(e => e.kind === 'user'))
+    out.push(issue('A separated reference stem requires recorded user authorization to preserve the source music.'));
+  return out;
+};
+
+const referenceEnd = (c: ReplicationContract): number => (c.scope?.span[1] ?? c.source.frames) / c.source.fps;
 const KEPT_BY_DEFAULT = 'default: the reference\'s own soundtrack is kept where nobody speaks over it';
-/** Create one full-length lossless source soundtrack, with its real authorization and verified source binding. */
-export const preserveReferenceSound = async (rt: Runtime, o: { dir: string; reference: string; out: string; given?: string }): Promise<ReferenceSoundReceipt> => {
+/** Lossless source extraction or a reviewed, reference-clock music and effects stem. */
+export const preserveReferenceSound = async (rt: Runtime, o: {
+  dir: string; reference: string; out: string; given?: string;
+  stem?: { file: string; review: string; preCleanup?: string };
+}): Promise<ReferenceSoundReceipt> => {
   const read = await readReplication(rt, o.dir);
-  // Keeping the reference's own music is the default where nobody speaks over it; the user's words are recorded when
-  // there are some. Where it may be posted is the user's to judge, and the delivery says so.
-  const given = o.given?.trim() || KEPT_BY_DEFAULT;
-  // This explicit command is the music request. Commit its policy only after the actual extraction is verified.
-  const c = read.contract ? { ...read.contract, audio: { ...read.contract.audio, music: 'preserve' as const,
-    musicEvidence: [...(read.contract.audio.musicEvidence ?? []), { kind: o.given?.trim() ? 'user' as const : 'measured' as const, detail: given }] } } : undefined;
-  const problems = [...read.problems, ...(c ? preservedMusicProblems(c) : [issue('A valid strict replication contract is required.')])];
+  const existing = read.contract?.audio.musicEvidence ?? [];
+  const userWords = o.given?.trim() || existing.find(e => e.kind === 'user')?.detail;
+  const given = (o.stem ? userWords : o.given?.trim()) || KEPT_BY_DEFAULT;
+  const evidence = existing.some(e => e.detail === given && (!o.stem || e.kind === 'user')) ? existing :
+    [...existing, { kind: userWords && (o.stem || o.given?.trim()) ? 'user' as const : 'measured' as const, detail: given }];
+  const c = read.contract ? { ...read.contract, audio: { ...read.contract.audio, music: 'preserve' as const, musicEvidence: evidence } } : undefined;
+  const problems = [...read.problems, ...(c ? (o.stem ? stemProblems(c) : preservedMusicProblems(c)) : [issue('A valid strict replication contract is required.')])];
+  if (o.stem && !userWords) throw new Error('Provide the actual user authorization for preserving this reference soundtrack.');
   if (problems.some(p => p.level === 'error')) throw new Error(problems.map(p => p.message).join(' '));
   if (!c) throw new Error('A valid strict replication contract is required.');
   const output = rt.path.resolve(o.dir, o.out), relative = rt.path.relative(rt.path.resolve(o.dir), output);
@@ -88,18 +112,43 @@ export const preserveReferenceSound = async (rt: Runtime, o: { dir: string; refe
   if (rt.fs.realpath && isOutside(rt.path.relative(await rt.fs.realpath(o.dir), await rt.fs.realpath(rt.path.dirname(output))))) throw new Error('The soundtrack output resolves outside the project.');
   if (await rt.fs.stat(output)) await localFile(rt, o.dir, relative);
   if (rt.path.resolve(source) === output) throw new Error('Do not overwrite the reference.');
-  await runFfmpegOk(rt, ['-y', '-loglevel', 'error', '-i', source, '-map', '0:a:0', '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', output]);
-  const audioHash = await sha256File(rt, output), pcmHash = await referenceSoundPcmHash(rt, source);
-  if (!await comparePcm(rt, source, output, sourceHash, audioHash, pcmHash)) throw new Error('The extracted soundtrack differs from the actual reference PCM.');
-  const receipt: ReferenceSoundReceipt = { version: 1, origin: 'reference', method: METHOD, referenceFile,
-    sourceFingerprint: sourceHash, audioSha256: audioHash, pcmSha256: pcmHash, given, authorizationSha256: authorizationHash(c) };
-  await rt.fs.writeFile(rt.path.join(o.dir, REPLICATION_FILE), JSON.stringify(c, null, 2) + '\n');
-  await rt.fs.writeFile(output + REFERENCE_SOUND_RECEIPT, JSON.stringify(receipt, null, 2) + '\n');
   const inventoryFile = rt.path.join(o.dir, 'replication.audio.json');
   const prior = await rt.fs.stat(inventoryFile) ? await json(rt, inventoryFile) as { version?: number; items?: unknown[] } : { version: 1, items: [] };
-  if (prior.version !== 1 || !Array.isArray(prior.items)) throw new Error('The existing strict audio inventory is invalid; the verified extraction is retained.');
-  const item = { file: relative, sha256: audioHash, kind: 'sound', role: 'music', speech: c.audio.sourceSpeech,
-    evidence: [{ kind: 'measured', detail: 'Full source soundtrack matches actual decoded PCM; reference dialogue/narration is excluded by the confirmed source-role inventory.', file: relative, sha256: audioHash, media: 'audio' }] };
+  if (prior.version !== 1 || !Array.isArray(prior.items)) throw new Error('The existing strict audio inventory is invalid.');
+  const common = { origin: 'reference' as const, referenceFile, sourceFingerprint: sourceHash, given, authorizationSha256: authorizationHash(c) };
+  let receipt: ReferenceSoundReceipt;
+  if (o.stem) {
+    const bytes = await rt.fs.readFile(o.stem.file);
+    const header = new TextDecoder();
+    if (!['RIFF', 'RF64', 'BW64'].includes(header.decode(bytes.subarray(0, 4))) || header.decode(bytes.subarray(8, 12)) !== 'WAVE')
+      throw new Error('The reviewed stem must be a WAV file.');
+    const audioSha256 = sha256(bytes);
+    const review = stemReviewSchema.parse(await json(rt, o.stem.review));
+    if (sourceHash !== review.sourceFingerprint || audioSha256 !== review.stemSha256 || audioSha256 === sourceHash)
+      throw new Error('The stem review must identify this exact reference and separated WAV.');
+    const seconds = referenceEnd(c);
+    if (review.inspectedThrough + 0.01 < seconds || await audioSeconds(rt, o.stem.file) + 0.01 < seconds)
+      throw new Error('The stem and its review must cover the retained reference interval on the original source clock.');
+    if (await matchesSourceMix(rt, source, o.stem.file, seconds))
+      throw new Error('The stem is an unseparated copy of the reference soundtrack.');
+    if (o.stem.preCleanup) await checkStemCleanup(rt, o.stem.file, o.stem.preCleanup, seconds);
+    if (rt.path.resolve(o.stem.file) !== output) await rt.fs.writeFile(output, bytes);
+    if (await sha256File(rt, output) !== audioSha256) throw new Error('The reviewed stem changed while importing.');
+    receipt = { ...common, version: 2, method: 'separated-reference-stem', audioSha256, review,
+      ...(o.stem.preCleanup ? { preCleanupSha256: await sha256File(rt, o.stem.preCleanup) } : {}) };
+  } else {
+    await runFfmpegOk(rt, ['-y', '-loglevel', 'error', '-i', source, '-map', '0:a:0', '-vn', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', output]);
+    const audioSha256 = await sha256File(rt, output), pcmSha256 = await referenceSoundPcmHash(rt, source);
+    if (!await comparePcm(rt, source, output, sourceHash, audioSha256, pcmSha256)) throw new Error('The extracted soundtrack differs from the actual reference PCM.');
+    receipt = { ...common, version: 1, method: METHOD, audioSha256, pcmSha256 };
+  }
+  await rt.fs.writeFile(rt.path.join(o.dir, REPLICATION_FILE), JSON.stringify(c, null, 2) + '\n');
+  await rt.fs.writeFile(output + REFERENCE_SOUND_RECEIPT, JSON.stringify(receipt, null, 2) + '\n');
+  const item = { file: relative, sha256: receipt.audioSha256, kind: 'sound', role: 'music',
+    speech: receipt.version === 2 ? 'absent' : c.audio.sourceSpeech,
+    evidence: [{ kind: receipt.version === 2 ? 'observed' : 'measured',
+      detail: receipt.version === 2 ? receipt.review.evidence : 'Full source soundtrack matches actual decoded PCM; reference dialogue/narration is excluded by the confirmed source-role inventory.',
+      file: relative, sha256: receipt.audioSha256, media: 'audio' }] };
   const items = prior.items.filter(v => !v || typeof v !== 'object' || !('file' in v) || v.file !== relative);
   await rt.fs.writeFile(inventoryFile, JSON.stringify({ version: 1, items: [...items, item] }, null, 2) + '\n');
   return receipt;
@@ -130,11 +179,18 @@ export const checkReplicationSound = async (rt: Runtime, dir: string, file: stri
     if (intent.length) return { problems: intent };
     if (await rt.fs.stat(full + REFERENCE_SOUND_RECEIPT)) {
       const receipt = receiptSchema.parse(await json(rt, full + REFERENCE_SOUND_RECEIPT));
-      problems.push(...preservedMusicProblems(c));
-      if (use.role !== 'music' || use.speech !== c.audio.sourceSpeech || receipt.sourceFingerprint !== c.source.fingerprint || receipt.audioSha256 !== actual || receipt.authorizationSha256 !== authorizationHash(c))
+      problems.push(...(receipt.version === 2 ? stemProblems(c) : preservedMusicProblems(c)));
+      const speech = receipt.version === 2 ? 'absent' : c.audio.sourceSpeech;
+      if (use.role !== 'music' || use.speech !== speech || receipt.sourceFingerprint !== c.source.fingerprint || receipt.audioSha256 !== actual || receipt.authorizationSha256 !== authorizationHash(c))
         problems.push(issue('The reference soundtrack or its approval/role binding changed.'));
       const reference = await localFile(rt, dir, receipt.referenceFile), sourceHash = await sha256File(rt, reference);
-      if (sourceHash !== c.source.fingerprint || !await comparePcm(rt, reference, full, sourceHash, actual, receipt.pcmSha256)) problems.push(issue('The soundtrack does not match the actual reference decoded PCM.'));
+      if (sourceHash !== c.source.fingerprint) problems.push(issue('The bound original reference changed.'));
+      if (receipt.version === 2) {
+        if (receipt.review.sourceFingerprint !== sourceHash || receipt.review.stemSha256 !== actual || receipt.review.inspectedThrough + 0.01 < referenceEnd(c))
+          problems.push(issue('The separated stem review no longer covers this reference and audio.'));
+        return { ...(problems.length ? {} : { source: 'reference-stem' as const }), problems };
+      }
+      if (!await comparePcm(rt, reference, full, sourceHash, actual, receipt.pcmSha256)) problems.push(issue('The soundtrack does not match the actual reference decoded PCM.'));
       return { ...(problems.length ? {} : { source: 'reference' as const }), problems };
     }
     if (await rt.fs.stat(full + '.voice.json')) {

@@ -19,7 +19,7 @@ Done when the run reaches `100x finish` without a question to the owner, or ends
 - **Missing assets.** Draw them or generate them. See `references/polish.md`.
 - **A failing install or build.** Try the nearest alternative, another library or an older version, up to three times. Then simplify the feature and list it under `nextAsks`.
 - **A stage that drags.** After about 90 minutes of wall time in one stage, ship what exists in it and move on. Run `100x clock` to know the time. Log the cut.
-- **The deadline nears.** With 20 percent of the time left and the run not at finish, stop the remaining stages and run the `100x-wrapup` skill, then finish. Finish takes fewer polish passes than the setting from then on, and the report says "1 of 3". With a fill clock the same rule starts at 80 percent used, and only when the run has no working version yet.
+- **The deadline nears.** With 20 percent of the time left and the run not at finish, stop the remaining stages and run the `100x-wrapup` skill, then finish. Finish takes fewer polish passes than the setting from then on, and the report says so, for example "1 of 3". With a fill clock the same rule starts at 80 percent used, and only when the run has no working version yet.
 
 ## Safe while nobody watches
 

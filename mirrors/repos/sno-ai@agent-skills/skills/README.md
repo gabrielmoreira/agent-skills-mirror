@@ -1,5 +1,15 @@
 # Skills
 
+Install the skills into your project, without Sno Station (`cos` and `pl` are complete only with it):
+
+```bash
+npx -y skills add sno-ai/agent-skills -y
+```
+
+For one skill, add `--skill <name>`, for example `--skill less-is-more`. Most skills call Sno Station
+programs: [install Sno Station with every skill](../README.md#all-skills-with-sno-station) (Linux, macOS,
+or WSL2 on Windows). Every other way to install is in the [README](../README.md#install).
+
 Each unit is one skill, or a family of skills that ship together, and lives in the directory of
 its category: `<category>/<unit>/`. `../registry.yaml` records the same category for every unit.
 Category codes and order are fixed: J M S H T R. A skill that ships inside another unit's

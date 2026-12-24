@@ -172,6 +172,16 @@ message, never a new agent in the same sandbox).
 - Not yet: a step's own healthcheck, artifacts or separate verifier (refused
   with a reason).
 
+### Script identity in a fresh workspace
+
+`oracle`, `nop`, and their step setup scripts run as My Kortix in a fresh
+workspace. Reference solutions can therefore make the same workspace changes
+as the agent being measured, without bypassing Kortix rules. Non-fresh trials
+keep the job's approved sandbox agent (My Kortix cannot boot a task image).
+Seed pre-existing agents in `environment/workspace/kortix.yaml`, including the
+base worker and built-in My Kortix, rather than creating them in `setup.sh`.
+Setup and solution scripts must fail on command errors (`set -euo pipefail`).
+
 ## Verify a change locally
 
 1. `pnpm worktree start evals --no-web` (or your worktree). A worktree stack

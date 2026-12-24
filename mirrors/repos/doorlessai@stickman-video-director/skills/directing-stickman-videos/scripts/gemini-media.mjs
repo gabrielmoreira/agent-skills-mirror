@@ -9,6 +9,33 @@ const required = flag => { if (!args.includes(flag) || !value(flag) || value(fla
 function wav(pcm, rate) {
   const h = Buffer.alloc(44); h.write('RIFF'); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40); return Buffer.concat([h, pcm]);
 }
+// Walk the RIFF chunks rather than assuming a fixed 44-byte PCM header.
+function isCompleteWave(bytes) {
+  if (bytes.toString('latin1', 0, 4) !== 'RIFF' || bytes.toString('latin1', 8, 12) !== 'WAVE') return false;
+  const end = 8 + bytes.readUInt32LE(4);
+  if (end > bytes.length) return false;
+  let hasFormat = false;
+  for (let pos = 12; pos + 8 <= end;) {
+    const id = bytes.toString('latin1', pos, pos + 4);
+    const size = bytes.readUInt32LE(pos + 4);
+    pos += 8 + size + (size % 2); // odd chunks have one pad byte
+    if (pos > end) return false;
+    if (id === 'fmt ') hasFormat = size >= 16;
+    if (id === 'data') return hasFormat && size > 0;
+  }
+  return false;
+}
+function speechBytes(bytes, mime) {
+  const [type, ...params] = mime.toLowerCase().split(';').map(s => s.trim());
+  if (['audio/wav', 'audio/wave', 'audio/x-wav', 'audio/vnd.wave'].includes(type)) {
+    if (!isCompleteWave(bytes)) throw new Error('Invalid or incomplete WAV response: ' + mime);
+    return bytes;
+  }
+  if (type !== 'audio/l16' && type !== 'audio/pcm') throw new Error('Unsupported speech format: ' + mime);
+  const rate = params.find(p => /^rate\s*=/.test(p))?.split('=')[1] ?? '24000';
+  if (!/^\s*\d+$/.test(rate) || Number(rate) < 1 || Number(rate) > 0x7fffffff) throw new Error('Invalid PCM sample rate: ' + mime);
+  return wav(bytes, Number(rate));
+}
 async function main() {
   if (!['speech', 'image'].includes(kind)) throw new Error('Use speech or image');
   if (kind === 'speech' && args.includes('--direction')) throw new Error('Autopilot uses the selected named voice without extra voice/style instructions; remove --direction');
@@ -16,6 +43,7 @@ async function main() {
   const key = process.env.GEMINI_API_KEY; if (!key) throw new Error('Set GEMINI_API_KEY in the environment; do not paste it in chat');
   const model = required('--model'); if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error('Invalid model ID');
   const output = path.resolve(required('--output')), receipt = `${output}.request.json`;
+  if (kind === 'speech' && path.extname(output).toLowerCase() !== '.wav') throw new Error('Speech output must end in .wav');
   if (fs.existsSync(output) || fs.existsSync(receipt)) throw new Error('Output or prior request receipt exists; inspect it before any retry');
   const input = fs.readFileSync(required(kind === 'speech' ? '--text' : '--prompt'), 'utf8');
   const parts = [], refs = [];
@@ -42,12 +70,11 @@ async function main() {
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {method: 'POST', headers: {'Content-Type': 'application/json', 'x-goog-api-key': key}, body: JSON.stringify({contents: [{role: 'user', parts}], generationConfig: config}), signal: AbortSignal.timeout(180000)});
     if (!response.ok) throw new Error(`Provider HTTP ${response.status}; response body deliberately omitted`);
     const data = await response.json(), candidates = data.candidates?.[0]?.content?.parts || [];
-    const payload = candidates.map(p => p.inlineData || p.inline_data).find(p => p && (kind === 'speech' ? p.mimeType?.startsWith('audio/') : p.mimeType?.startsWith('image/')));
+    const payload = candidates.map(p => p.inlineData || p.inline_data).find(p => p && (kind === 'speech' ? /^audio\//i.test(p.mimeType) : p.mimeType?.startsWith('image/')));
     if (!payload?.data) throw new Error('No native media payload returned; inspect request receipt/provider history');
     let bytes = Buffer.from(payload.data, 'base64');
     if (kind === 'speech') {
-      if (!/\.wav$/i.test(output) || !/^audio\/(?:L16|pcm)/i.test(payload.mimeType)) throw new Error('Expected PCM audio and .wav destination');
-      const rate = Number(payload.mimeType.match(/rate=(\d+)/)?.[1] || 24000); bytes = wav(bytes, rate);
+      bytes = speechBytes(bytes, payload.mimeType);
     } else if (!(payload.mimeType === 'image/png' && /\.png$/i.test(output) || payload.mimeType === 'image/jpeg' && /\.jpe?g$/i.test(output))) throw new Error(`Output extension must match native ${payload.mimeType}`);
     fs.writeFileSync(output, bytes, {flag: 'wx'}); Object.assign(record, {status: 'complete', output, sha256: crypto.createHash('sha256').update(bytes).digest('hex')});
   } catch (e) { record.status = 'failed_or_unknown'; record.error = e.message; throw e; }

@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `espressif/esp-claw` — 26 default patterns, 3 followed patterns, 53 file(s) materialized.
+Mirror of `espressif/esp-claw` — 26 default patterns, 3 followed patterns, 54 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `espressif/esp-claw` — 26 default patterns, 3 followed patterns, 53 
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 53 |
+| Files         | 54 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -86,34 +86,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 23 | ✓ | [`components/lua_modules/lua_module_im/skills/im_messaging/SKILL.md`](components/lua_modules/lua_module_im/skills/im_messaging/SKILL.md) |
 | 24 | ✓ | [`components/lua_modules/lua_module_pkg/skills/skills_lab/SKILL.md`](components/lua_modules/lua_module_pkg/skills/skills_lab/SKILL.md) |
 | 25 | ✓ | [`components/lua_modules/lua_module_router/skills/message_rules/SKILL.md`](components/lua_modules/lua_module_router/skills/message_rules/SKILL.md) |
-| 26 | ✓ | [`tools/agent_eval/tasks/fixtures/eval_air_sensor/SKILL.md`](tools/agent_eval/tasks/fixtures/eval_air_sensor/SKILL.md) |
-| 27 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/air_quality_monitor/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/air_quality_monitor/SKILL.md) |
-| 28 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/alarm_sound_player/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/alarm_sound_player/SKILL.md) |
-| 29 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/barcode_scanner/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/barcode_scanner/SKILL.md) |
-| 30 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/calendar_sync/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/calendar_sync/SKILL.md) |
-| 31 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/cloud_reminder/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/cloud_reminder/SKILL.md) |
-| 32 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/desk_posture_coach/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/desk_posture_coach/SKILL.md) |
-| 33 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/door_sensor_alert/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/door_sensor_alert/SKILL.md) |
-| 34 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/energy_meter/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/energy_meter/SKILL.md) |
-| 35 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/habit_tracker/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/habit_tracker/SKILL.md) |
-| 36 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/modbus_rtu_master/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/modbus_rtu_master/SKILL.md) |
-| 37 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/mqtt_bridge/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/mqtt_bridge/SKILL.md) |
-| 38 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/nfc_card_reader/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/nfc_card_reader/SKILL.md) |
-| 39 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/ota_update_helper/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/ota_update_helper/SKILL.md) |
-| 40 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/plant_watering/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/plant_watering/SKILL.md) |
-| 41 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/pomodoro_timer/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/pomodoro_timer/SKILL.md) |
-| 42 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/sleep_tracker/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/sleep_tracker/SKILL.md) |
-| 43 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/smart_plug_scheduler/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/smart_plug_scheduler/SKILL.md) |
-| 44 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/stepper_motor_control/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/stepper_motor_control/SKILL.md) |
-| 45 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/thermostat_control/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/thermostat_control/SKILL.md) |
-| 46 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/timelapse_camera/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/timelapse_camera/SKILL.md) |
-| 47 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/voice_memo_recorder/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/voice_memo_recorder/SKILL.md) |
-| 48 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/weather_forecast/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/weather_forecast/SKILL.md) |
-| 49 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/wechat_reminder_bot/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/wechat_reminder_bot/SKILL.md) |
-| 50 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/zigbee_gateway/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/zigbee_gateway/SKILL.md) |
-| 51 | → | [`components/build_support/skill_builder/COMPONENT_SKILL_BUILD.md`](components/build_support/skill_builder/COMPONENT_SKILL_BUILD.md) |
-| 52 | → | [`components/build_support/skill_builder/skills/skill_creator/references/skill-package-spec.md`](components/build_support/skill_builder/skills/skill_creator/references/skill-package-spec.md) |
-| 53 | → | [`components/lua_modules/lua_module_app/skills/app_creator/references/app-package-spec.md`](components/lua_modules/lua_module_app/skills/app_creator/references/app-package-spec.md) |
+| 26 | ✓ | [`components/ui/system_ui/theme/skills/theme_creator/SKILL.md`](components/ui/system_ui/theme/skills/theme_creator/SKILL.md) |
+| 27 | ✓ | [`tools/agent_eval/tasks/fixtures/eval_air_sensor/SKILL.md`](tools/agent_eval/tasks/fixtures/eval_air_sensor/SKILL.md) |
+| 28 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/air_quality_monitor/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/air_quality_monitor/SKILL.md) |
+| 29 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/alarm_sound_player/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/alarm_sound_player/SKILL.md) |
+| 30 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/barcode_scanner/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/barcode_scanner/SKILL.md) |
+| 31 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/calendar_sync/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/calendar_sync/SKILL.md) |
+| 32 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/cloud_reminder/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/cloud_reminder/SKILL.md) |
+| 33 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/desk_posture_coach/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/desk_posture_coach/SKILL.md) |
+| 34 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/door_sensor_alert/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/door_sensor_alert/SKILL.md) |
+| 35 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/energy_meter/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/energy_meter/SKILL.md) |
+| 36 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/habit_tracker/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/habit_tracker/SKILL.md) |
+| 37 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/modbus_rtu_master/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/modbus_rtu_master/SKILL.md) |
+| 38 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/mqtt_bridge/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/mqtt_bridge/SKILL.md) |
+| 39 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/nfc_card_reader/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/nfc_card_reader/SKILL.md) |
+| 40 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/ota_update_helper/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/ota_update_helper/SKILL.md) |
+| 41 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/plant_watering/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/plant_watering/SKILL.md) |
+| 42 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/pomodoro_timer/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/pomodoro_timer/SKILL.md) |
+| 43 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/sleep_tracker/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/sleep_tracker/SKILL.md) |
+| 44 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/smart_plug_scheduler/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/smart_plug_scheduler/SKILL.md) |
+| 45 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/stepper_motor_control/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/stepper_motor_control/SKILL.md) |
+| 46 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/thermostat_control/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/thermostat_control/SKILL.md) |
+| 47 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/timelapse_camera/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/timelapse_camera/SKILL.md) |
+| 48 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/voice_memo_recorder/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/voice_memo_recorder/SKILL.md) |
+| 49 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/weather_forecast/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/weather_forecast/SKILL.md) |
+| 50 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/wechat_reminder_bot/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/wechat_reminder_bot/SKILL.md) |
+| 51 | ✓ | [`tools/agent_eval/tasks/fixtures/skill_distractors/zigbee_gateway/SKILL.md`](tools/agent_eval/tasks/fixtures/skill_distractors/zigbee_gateway/SKILL.md) |
+| 52 | → | [`components/build_support/skill_builder/COMPONENT_SKILL_BUILD.md`](components/build_support/skill_builder/COMPONENT_SKILL_BUILD.md) |
+| 53 | → | [`components/build_support/skill_builder/skills/skill_creator/references/skill-package-spec.md`](components/build_support/skill_builder/skills/skill_creator/references/skill-package-spec.md) |
+| 54 | → | [`components/lua_modules/lua_module_app/skills/app_creator/references/app-package-spec.md`](components/lua_modules/lua_module_app/skills/app_creator/references/app-package-spec.md) |
 
 ---
 

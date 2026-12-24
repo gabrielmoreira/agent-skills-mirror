@@ -273,9 +273,9 @@ from the board, first.
 ## Sharing, exports, history
 
 Sharing is the person's: `Artifact {action: "open", url, panel: "share"}` opens the Share panel for them, and
-`Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. Its Export tab saves a
-PNG, a GIF or MP4 while arrows flow, and the board file; Edit details is the owner's: leave the thumbnail as it is
-unless asked.
+`Artifact {action: "share", url}` tells you how it is shared. Never turn it on yourself. Its Export page saves a
+PNG, a GIF or MP4 while arrows flow, and the board file; Settings is the owner's: leave the thumbnail as it is unless
+asked.
 
 Every change to the board is kept as a version: `Artifact {action: "history", url}` lists them, here or on a site, and
 `read` with `at: <n>` gives a file as one left it. Asked to undo or go back, to archive a board, to share it on the

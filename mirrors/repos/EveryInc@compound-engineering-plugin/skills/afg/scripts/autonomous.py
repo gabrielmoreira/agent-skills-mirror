@@ -1171,19 +1171,13 @@ def never_started(repo, flow):
     return {j["id"] for j in bad} if bad else None
 
 
-def checks_at(repo, sha, onto=None):
-    """(state, failing names, names that succeeded). state is green, red, unknown, or not-run when GitHub started nothing.
-
-    With onto, a pull-request run that GitHub ties only to pull requests into another branch says nothing about this one.
-    """
-    policy = getattr(repo, "policy", None) or {}
-    ignored = set(policy.get("autonomous_ignored_checks", []))
+def ci_signals(repo, sha, onto, ignored):
     runs = gh_json("api", f"repos/{repo.name}/commits/{sha}/check-runs?per_page=100")
     stats = gh_json("api", f"repos/{repo.name}/commits/{sha}/status?per_page=100")
     flows = gh_json("api", f"repos/{repo.name}/actions/runs?head_sha={sha}&per_page=100")
     rows, contexts, flow_rows = runs["check_runs"], stats["statuses"], flows["workflow_runs"]
     if runs["total_count"] > len(rows) or len(contexts) >= 100 or flows["total_count"] > len(flow_rows):
-        return "unknown", [], []
+        return None
     # Comments, schedules, manual runs and Dependabot's own updater attach to the same commit without testing it.
     # Code scanning is dynamic too and does test it, so the event alone does not say; GitHub sets the path.
     apart = [f for f in flow_rows if f.get("event") in NOT_CI
@@ -1195,8 +1189,57 @@ def checks_at(repo, sha, onto=None):
     rows = [c for c in rows if (c.get("check_suite") or {}).get("id") not in other - {None}]
     rows = [c for c in rows if c.get("name") not in ignored]
     contexts = [c for c in contexts if c.get("context") not in ignored]
+    return rows, contexts, ci
+
+
+UNCOVERED_LOOKBACK = 5
+
+
+@lru_cache(maxsize=None)
+def uncovered(repo, sha, onto, ignored):
+    """True when no CI covers this repository: no workflow that tests commits, and nothing on recent commits either.
+
+    A commit pushed seconds ago is quiet even where CI exists, and an outside service can post statuses with no
+    workflow at all, so both must hold. Anything that cannot be read counts as covered.
+    """
+    try:
+        flows = gh_json("api", f"repos/{repo.name}/actions/workflows?per_page=100")
+        # GitHub lists Dependabot, the dependency graph and Copilot as active workflows with no file; only a
+        # workflow file or code scanning tests commits.
+        if flows["total_count"] > len(flows["workflows"]) or any(
+                f.get("state") == "active" and str(f.get("path", "")).startswith((".github/workflows/", "dynamic/github-code-scanning/"))
+                for f in flows["workflows"]):
+            return False
+        # A long pull request can hold the whole lookback, so the landing branch's own recent commits count too.
+        fork = git("merge-base", sha, repo.tip()).stdout.strip()
+        earlier = git("rev-list", "--first-parent", f"--max-count={UNCOVERED_LOOKBACK + 1}", sha).stdout.split()[1:]
+        base = git("rev-list", "--first-parent", f"--max-count={UNCOVERED_LOOKBACK + 1}", fork).stdout.split()
+        # A shallow clone hides the history an outside service may have reported on.
+        if min(len(earlier), len(base) - 1) < UNCOVERED_LOOKBACK and git("rev-parse", "--is-shallow-repository").stdout.strip() == "true":
+            return False
+        for commit in dict.fromkeys(c for c in earlier + base if c != sha):
+            signals = ci_signals(repo, commit, onto, ignored)
+            if signals is None or any(signals):
+                return False
+    except UNREADABLE:
+        return False
+    return True
+
+
+def checks_at(repo, sha, onto=None):
+    """(state, failing names, names that succeeded). state is green, red, unknown, or not-run when GitHub started nothing.
+
+    With onto, a pull-request run that GitHub ties only to pull requests into another branch says nothing about this one.
+    """
+    policy = getattr(repo, "policy", None) or {}
+    ignored = set(policy.get("autonomous_ignored_checks", []))
+    signals = ci_signals(repo, sha, onto, ignored)
+    if signals is None:
+        return "unknown", [], []
+    rows, contexts, ci = signals
     idle = False
     if policy.get("autonomous_ci") == "if-running":
+        idle = not (rows or contexts or ci) and uncovered(repo, sha, onto, frozenset(ignored))
         for f in [f for f in ci if f.get("status") == "completed" and f.get("conclusion") == "failure"]:
             dead = never_started(repo, f)
             if dead:
@@ -1604,12 +1647,16 @@ def change_of(base, head):
 
 
 def carried_review(rows, subject, head, base):
+    return carried_review_on(rows, subject, head, base, ONTO)
+
+
+def carried_review_on(rows, subject, head, base, onto):
     """A review of this exact change on an earlier base, when nothing in the folders it touches has moved since."""
     jobs = {r["job"] for r in rows if r["event"] == "adopt" and (r.get("sha") == head or f"pr:{r.get('pr')}" == subject)}
     mine = {f"direct:{r['sha']}" if r.get("sha") else f"pr:{r.get('pr')}" for r in rows if r["event"] == "adopt" and r["job"] in jobs}
     # The latest word on this job's work, whatever it was about.
     last = next((r for r in reversed(rows) if r["event"] == "receipt" and r.get("kind") == "review" and r.get("subject") in mine
-                 and r.get("onto") == ONTO), None)
+                 and r.get("onto") == onto), None)
     if not last or not last.get("ok") or not last.get("change") or last["change"] != change_of(base, head):
         return None
     if git("merge-base", "--is-ancestor", last["from"], base, check=False).returncode != 0:
@@ -2413,6 +2460,9 @@ def cmd_looked(a, repo):
 def looked_at(repo, rows):
     out = {}
     for r in rows:
+        # Saved checks can start failing without a new commit. Only a later survey can clear that motion again.
+        if r["event"] == "main-check" and not r["ok"] and r["tip"] == repo.tip():
+            out.pop("main-red", None)
         if r["event"] == "looked" and r["tip"] == repo.tip() and parse_iso(r["at"]) > now() - timedelta(days=PARK_DAYS):
             out[r["motion"]] = {"at": r["at"], "what": r["what"]}
     return out
@@ -3567,7 +3617,7 @@ def job_report(repo, rows, job_id, head):
                   and r.get("head") == head and r.get("ok")), None)
         if not r and kind == "review":
             try:
-                r = carried_review(rows, subject, head, repo.tip())
+                r = audit_carried_review(repo, rows, subject, head, adopts[-1])
             except UNREADABLE:
                 r = None
             return {"base": r["base"], "carried_from": r["head"]} if r else None
@@ -3580,6 +3630,27 @@ def job_report(repo, rows, job_id, head):
         verdict = next((r for r in reversed(rows) if r["event"] == "upstream-verdict" and r["job"] == job_id and r["sha"] == head), None)
         return {**out, "reproduce": passed("reproduce"), "verdict": {"ok": verdict["ok"], "no": verdict["no"]} if verdict else None}
     return {**out, "test": passed("test"), "review": passed("review")}
+
+
+def audit_carried_review(repo, rows, subject, head, adoption):
+    """Use the adopted branch, and replay a script landing only with evidence available at its gate."""
+    key = "pr" if adoption.get("pr") else "sha"
+    onto = adoption.get("onto")
+    intent = None
+    for i, row in enumerate(rows):
+        if row.get(key) != adoption[key] or row.get("head") != head or row.get("onto") != onto:
+            continue
+        if row["event"] == "land-intent":
+            intent = i
+        elif row["event"] == "land":
+            if row.get("by") != "script" or intent is None:
+                return None
+            base = rows[intent].get("base")
+            if not base or not SHA.fullmatch(base):
+                return None
+            return carried_review_on(rows[:intent], subject, head, base, onto)
+    base = branch_tip(repo, onto, {})
+    return carried_review_on(rows, subject, head, base, onto) if base else None
 
 
 def cmd_audit(a, repo):

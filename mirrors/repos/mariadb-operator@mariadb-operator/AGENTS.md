@@ -76,7 +76,7 @@ mariadb-operator/
 ├── docs/                    # Feature docs + generated api_reference.md
 ├── examples/                # Example manifests (incl. multi-cluster/) and Flux GitOps setup
 ├── hack/                    # Dev/CI scripts (install_*.sh, config/, manifests/)
-├── make/                    # Modular Makefiles: build, deploy, deps, dev, docs, gen, helm, mode, net, pki, azure
+├── make/                    # Modular Makefiles: build, deploy, deps, dev, docs, gen, helm, mode, net, pki, azure, renovate
 ├── test/e2e/                # E2E tests (Ginkgo) + test/utils/ — do NOT add new E2E tests for now
 └── csi-driver-host-path/    # Vendored submodule — ignore
 ```
@@ -109,6 +109,7 @@ The root `Makefile` includes `make/*.mk`. Run `make help` (or bare `make`) to li
 | `make crd-size` | Fail if generated CRDs exceed 900KB (K8s hard limit is 1MB) |
 | `make dump` | Dump cluster state (CRs, pods, events, logs) for debugging |
 | `make release` | Test release locally with goreleaser |
+| `make renovate-validate` / `renovate-dry-run` | Validate the Renovate config / print the update branches it would create |
 
 Pass extra Ginkgo args with `TEST_ARGS`, e.g. `make test-int TEST_ARGS="--focus='some spec'"` or `TEST_ARGS="--label-filter=basic"`.
 
