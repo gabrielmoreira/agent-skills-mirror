@@ -194,11 +194,13 @@ A new owner key replaces the old one. Sign in as the owner at:
 | Owner key | `{"kind":"owner-key"}` | 无 |
 | Google（OIDC） | `{"kind":"oidc","id":"google","name":"Google","issuer":"https://accounts.google.com","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/oidc:google/callback` |
 | GitHub（**OAuth App**，不是 GitHub App） | `{"kind":"github","clientId":"…","clientSecret":"…"}` | `https://artifacts.example.com/auth/github/callback` |
-| 其他 OIDC（Okta、Keycloak、Authentik、Microsoft Entra） | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/oidc:sso/callback` |
+| 其他 OIDC（Okta、Keycloak、Authentik） | `{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff","clientId":"…","clientSecret":"…","scopes":["openid","email","profile","groups"]}` | `https://artifacts.example.com/auth/oidc:sso/callback` |
 
 - `id` 只能用小写字母、数字、`-` 和 `_`；在 OIDC 回调地址里接在 `/auth/oidc:` 后面。
 - OIDC 的 `issuer` 必须是 https。只有登录服务标明已验证的邮箱才算数；群组取自 `groups` 声明。GitHub 申请的权限是
   `read:user user:email`。
+- **Microsoft Entra ID** 不会说明邮箱是否已验证，也没有 `groups` 这个 scope。这会影响什么、该怎么配，见
+  [Azure 指南](hosting-azure.zh-CN.md#用-microsoft-entra-id-登录)，在任何服务器上都适用。
 - 在另一个管理员能登录之前，保留 `{"kind":"owner-key"}`。
 
 示例：
@@ -242,6 +244,8 @@ aws cloudformation deploy --stack-name open-artifacts --template-file deploy/aws
 `sudo sh -c 'cd /srv/open-artifacts/deploy/docker && docker compose exec host node packages/host/src/node/main.ts owner-key'`
 拿到 owner 地址。子网必须是公有子网。如果要用存储桶，需要你自己先建好。费用包括实例、数据卷、弹性 IP 和数据传输。
 `deploy/aws/README.md`（英文）里有实例上的升级、恢复，以及为什么不用 Fargate。
+
+想在 Azure 上运行、又不想照看服务器，见 [Azure Container Apps 上的站点](hosting-azure.zh-CN.md)。
 
 ## 升级
 

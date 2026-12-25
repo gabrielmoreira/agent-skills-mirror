@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { AllowanceUsedUp, applyCloudHistoryLinks, applyCloudResponse, buildCloudBatch, removeLocallyWrittenSessions, sendCloudBatch, slimAnsweredRequest } from './cloud.ts';
+import { AllowanceUsedUp, applyCloudHistoryLinks, applyCloudResponse, buildCloudBatch, nextUpload, removeLocallyWrittenSessions, sendCloudBatch, slimAnsweredRequest } from './cloud.ts';
 import type { CloudResponse } from './cloud.ts';
-import { isObject, reflectionFiles, SettingsUnavailable, stationCell, readStationSettings } from './config.ts';
+import { isObject, limits, reflectionFiles, SettingsUnavailable, stationCell, readStationSettings } from './config.ts';
 import type { Config } from './config.ts';
 import type { Backend } from './backend.ts';
 import { traceKey } from './evidence.ts';
@@ -21,10 +21,7 @@ import { observe } from './observe.ts';
 export interface Reflection { failed: boolean; report: string[] }
 
 export function reflect(store: string, config: Config, runId: string, backend: Backend, log: string[], now: Date): Reflection {
-  // Only tonight's sessions (and their earlier versions, which the labeler reads) keep their text.
-  const tonight = eligibleTraces(existingTraces(store, () => false), now.getTime());
-  const tonightSessions = new Set(Object.values(tonight.halves).flat().map(trace => `${trace.user_id}/${trace.agent_id}/${trace.session_id}`));
-  const traces = existingTraces(store, trace => tonightSessions.has(`${trace.user_id}/${trace.agent_id}/${trace.session_id}`));
+  const traces = existingTraces(store);
   const pool = eligibleTraces(traces, now.getTime());
   const labels = readLabels(store);
   const eligible = Object.values(pool.halves).flat();
@@ -102,16 +99,19 @@ export function reflect(store: string, config: Config, runId: string, backend: B
   let local: ReturnType<typeof writeLocally> | undefined;
   const fallbackLines: string[] = [];
   const responses: CloudResponse[] = [];
-  let currentAcknowledged = saved.includes(runId);
+  let currentAcknowledged = saved.some(id => id.startsWith(runId));
+  const deadline = Date.now() + limits.cloudWaitMs;
   for (;;) {
     const remaining = retained.filter(trace => !acknowledged.has(`${trace.agent_id}/${trace.session_id}/${trace.version}`));
-    const pending = readdirSync(staging).some(id =>
-      existsSync(join(staging, id, 'cloud-request.json')) && !existsSync(join(staging, id, 'cloud-response.json')));
-    if (!pending && currentAcknowledged) break;
     let response: CloudResponse;
+    let pending: string | undefined;
     try {
-      const batch = buildCloudBatch(store, config, runId, remaining, labels, !historyAcknowledged);
-      response = sendCloudBatch(store, batch);
+      pending = nextUpload(store, acknowledged);
+      if (!pending && currentAcknowledged) break;
+      const left = deadline - Date.now();
+      if (left <= 0) { log.push(`cloud run ${pending ?? runId} waits for the next night: tonight's time for uploads is used up`); break; }
+      const batch = pending ? undefined : buildCloudBatch(store, config, runId, remaining, labels, !historyAcknowledged);
+      response = sendCloudBatch(store, batch, left, acknowledged);
     } catch (error) {
       if (error instanceof AllowanceUsedUp) {
         log.push(`cloud run ${runId}: ${error.message}`);
@@ -131,12 +131,10 @@ export function reflect(store: string, config: Config, runId: string, backend: B
         fallbackLines.push(...log.filter(line => line.startsWith('local writer:')));
         break;
       }
-      const pendingRun = readdirSync(staging).sort().find(id =>
-        existsSync(join(staging, id, 'cloud-request.json')) && !existsSync(join(staging, id, 'cloud-response.json')));
-      log.push(`cloud run ${pendingRun ?? runId} send failed: ${String(error)}; local run and report unchanged`);
+      log.push(`cloud run ${pending ?? runId} send failed: ${String(error)}; local run and report unchanged`);
       break;
     }
-    currentAcknowledged ||= response.run_id === runId;
+    currentAcknowledged ||= response.run_id.startsWith(runId);
     if (enhanced) {
       try { saveLocalSettings(store, response); }
       catch (error) { log.push(`local settings not saved: ${String(error)}`); }
@@ -161,7 +159,7 @@ export function reflect(store: string, config: Config, runId: string, backend: B
     .map(item => isObject(item.page) ? `${item.page.page_id}: ${item.page.summary}` : '').filter(Boolean);
   const lessons = readLessons(store).filter(lesson => lesson.status === 'candidate' && lesson.listed === true);
   const proposals = readLedger(store).filter(row => row.type === 'proposal' && row.verdict === 'pending');
-  const currentProposals = proposals.filter(row => row.run_id === runId);
+  const currentProposals = proposals.filter(row => String(row.run_id).startsWith(runId));
   observe('rsi.proposal', { level: 'user', proposal_count: currentProposals.length,
     skills_touched: new Set(currentProposals.map(row => row.target)).size }, join(staging, runId, reflectionFiles.runLog));
   const evidence = responses.map(response => join(staging, response.run_id, 'cloud-request.json'));
@@ -195,7 +193,7 @@ function signalLines(store: string, runId: string, now: Date): string[] {
   const sinceRun = new Date(since).toISOString().slice(0, 10).replaceAll('-', '');
   const judgments = readLedger(store).filter(row => row.type === 'lesson-judgment' && typeof row.run_id === 'string' && row.run_id >= sinceRun);
   const having = (key: string, value: string): number => judgments.filter(row => row[key] === value).length;
-  const tonight = readLessons(store).filter(lesson => lesson.created_run === runId);
+  const tonight = readLessons(store).filter(lesson => lesson.created_run.startsWith(runId));
   return [
     `Lessons tonight: ${tonight.length}, backed by a test verdict: ${tonight.filter(lesson => lesson.verdict_ref?.kind === 'test').length}`,
     `Sessions shown lessons at start: ${new Set(of('shown').map(row => row.session_id)).size}`,

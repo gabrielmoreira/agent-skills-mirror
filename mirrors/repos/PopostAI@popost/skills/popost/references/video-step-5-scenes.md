@@ -13,6 +13,9 @@ graphics, do this before writing its scene; it is not optional:
 
 1. Open `ref/shots/NN-frames.jpg` (consecutive frames with their times) and say what moves, from where to where, and
    what keeps moving after the main move.
+   When `ref/shots/NN.md` has "Movements, part by part", the shot is one long animation without cuts: open every
+   `ref/shots/NN-part-PP.jpg` and write the scene part by part (`<skill>/references/video-motion.md`, "A long animation
+   without cuts").
 2. Read `ref/shots/NN.md`, "Motion events": the measured curve of the shot's main moving element (start, duration,
    overshoot, bounces, squash, the closest easing, ready to paste). For another element, measure it:
    `popost video measure curve reference.mp4 --from S --to S --roi x,y,w,h`.

@@ -51,7 +51,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$LOG" ] && [ -n "$REPO" ] && [ -n "$PL" ] && [ -n "$COS" ] || {
   echo "usage: --log <path> --repo <worktree> --pl <addr> --cos <addr>" >&2; exit 64; }
-[ -n "$FROM" ] || FROM="$COS"
+[ -n "$FROM" ] || FROM="$PL"   # the PL runs this watch, so its mailbox is the one here
 
 [[ "$STALL_MIN" =~ ^[0-9]+$ && "$TICK" =~ ^[0-9]+$ && "$TICK" -gt 0 ]] || { printf 'stall-min and tick-secs must be nonnegative integers; tick-secs must be positive\n' >&2; exit 64; }
 TICKS_TO_STALL=$(( (STALL_MIN * 60 + TICK - 1) / TICK ))

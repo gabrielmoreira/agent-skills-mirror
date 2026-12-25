@@ -38,6 +38,12 @@ usage() {
 }
 die() { printf 'handoff-checkpoint: %s\n' "$1" >&2; exit 2; }
 
+# nested_state <dir>: HEAD and uncommitted content of a submodule or nested repository, which git lists as one path.
+nested_state() (
+    cd -- "$1" || exit 0
+    { git rev-parse HEAD; git diff HEAD; git ls-files -zo --exclude-standard | xargs -0 cat --; } 2>/dev/null || :
+)
+
 # git_state <top> <path-to-ignore>: sets BRANCH HEAD_SHA HEAD_LINE RECENT and UNCOMMITTED (path -> "XY hash").
 declare -A UNCOMMITTED=()
 BRANCH='' HEAD_SHA='' HEAD_LINE='' RECENT=''
@@ -54,7 +60,9 @@ git_state() {
     while IFS= read -r -d '' entry; do
         xy="${entry:0:2}"; path="${entry:3}"
         [[ "$path" == "$skip" || ( -n "$skip" && "$path" == "$skip.lock" ) ]] && continue
-        if [[ -f "$top/$path" ]]; then hash="$(sha256sum <"$top/$path" | cut -d' ' -f1)"; else hash='-'; fi
+        if [[ -f "$top/$path" && -r "$top/$path" ]]; then hash="$(sha256sum <"$top/$path" | cut -d' ' -f1)"
+        elif [[ -e "$top/$path/.git" ]]; then hash="$(nested_state "$top/$path" | sha256sum | cut -d' ' -f1)"
+        else hash='-'; fi
         UNCOMMITTED["$path"]="${xy// /} $hash"
     done < <(git -C "$top" status --porcelain=v1 -z --untracked-files=all --no-renames)
 }
@@ -89,6 +97,7 @@ TMP='' BLOCK='' RUNTIME='' SESSION_ID=''
 cmd_write() {  # <file> <repo>
     local file="$1" repo="$2" top n=0 lock_fd
     [[ -d "$(dirname -- "$file")" ]] || die "the folder for the record does not exist: $(dirname -- "$file")"
+    [[ ! -d "$file" ]] || die "the record is a folder, not a file: $file"
     if command -v flock >/dev/null 2>&1; then
         exec {lock_fd}>"$file.lock"
         flock -x "$lock_fd"

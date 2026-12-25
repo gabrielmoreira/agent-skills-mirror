@@ -26,35 +26,21 @@ your-project/
 │   │   │   │   ├── code-intelligence.md
 │   │   │   │   ├── skill-routing.md
 │   │   │   │   ├── context-loading.md
-│   │   │   │   ├── prompt-structure.md
 │   │   │   │   ├── clarification-protocol.md
-│   │   │   │   ├── context-budget.md
-│   │   │   │   ├── difficulty-guide.md
-│   │   │   │   ├── quality-principles.md
-│   │   │   │   ├── vendor-detection.md
-│   │   │   │   ├── session-metrics.md
-│   │   │   │   ├── common-checklist.md
-│   │   │   │   ├── lessons-learned.md
+│   │   │   │   ├── dispatch.md
+│   │   │   │   ├── runtime-errors.md
 │   │   │   │   ├── test-approach.md
 │   │   │   │   ├── anti-ai-prose.md
+│   │   │   │   ├── git-signals.md
 │   │   │   │   └── api-contracts/
 │   │   │   │       ├── README.md
 │   │   │   │       └── template.md
 │   │   │   ├── runtime/
 │   │   │   │   ├── memory-protocol.md
 │   │   │   │   ├── result-contract.md
-│   │   │   │   ├── event-spec.md
-│   │   │   │   └── execution-protocols/
-│   │   │   │       ├── claude.md
-│   │   │   │       ├── antigravity.md
-│   │   │   │       ├── codex.md
-│   │   │   │       ├── commandcode.md / grok.md / kimi.md / kiro.md
-│   │   │   │       ├── opencode.md / pi.md
-│   │   │   │       └── qwen.md
+│   │   │   │   └── event-spec.md
 │   │   │   └── conditional/
-│   │   │       ├── quality-score.md
-│   │   │       ├── experiment-ledger.md
-│   │   │       ├── exploration-loop.md
+│   │   │       ├── experiments.md
 │   │   │       └── diagram-engine.md
 │   │   │
 │   │   ├── oma-frontend/
@@ -109,6 +95,7 @@ your-project/
 │   │   │       ├── examples.md
 │   │   │       ├── iso-planning.md
 │   │   │       ├── task-template.json
+│   │   │       ├── tracker-template.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-qa/
@@ -125,9 +112,7 @@ your-project/
 │   │   │   ├── SKILL.md
 │   │   │   └── resources/
 │   │   │       ├── execution-protocol.md
-│   │   │       ├── debugging-checklist.md
 │   │   │       ├── bug-report-template.md
-│   │   │       ├── checklist.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-tf-infra/
@@ -169,11 +154,7 @@ your-project/
 │   │   ├── oma-orchestration/
 │   │   │   ├── SKILL.md
 │   │   │   ├── resources/
-│   │   │   │   ├── subagent-prompt-template.md
-│   │   │   │   └── memory-schema.md
-│   │   │   ├── scripts/
-│   │   │   │   ├── spawn-agent.sh
-│   │   │   │   └── verify.sh
+│   │   │   │   └── subagent-prompt-template.md
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
 │   │   │
@@ -187,6 +168,7 @@ your-project/
 │   │       └── resources/
 │   │           ├── conventional-commits.md
 │   │           ├── merge-risk.md
+│   │           ├── merge-invariants.md
 │   │           └── ...
 │   │
 │   ├── workflows/                    ← Process definitions
@@ -201,8 +183,8 @@ your-project/
 │   │
 │   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
-│   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
-│   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
+│   │   ├── db-engineer.md / debug-investigator.md / design-reviewer.md / docs-curator.md
+│   │   ├── engineer.md / frontend-engineer.md / judge.md / mobile-engineer.md / pm-planner.md
 │   │   ├── qa-reviewer.md / refactor-engineer.md
 │   │   ├── research-explorer.md / tf-infra-engineer.md
 │   │   └── variants/                  ← per-vendor generation settings (destination, model, tools)
@@ -213,15 +195,13 @@ your-project/
 │   │   ├── ultrawork-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
-│   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
 │   │       ├── task-board-{sessionId}.md          ← Task assignments and status
 │   │       ├── progress-{agentId}-{taskId}-{runId}-{sessionId}.md ← Run-scoped progress updates
-│   │       ├── result-{agentId}-{taskId}-{runId}-{sessionId}.md   ← Run-scoped final outputs
 │   │       ├── session-metrics.md         ← Session evidence and experiment results
 │   │       ├── experiment-ledger-{sessionId}.md ← Experiment tracking (conditional)
 │   │       ├── lessons-{sessionId}.md     ← Lessons from actual experiments (conditional)
-│   │       ├── session-work.md            ← Work workflow session state
-│   │       ├── session-ultrawork.md       ← Ultrawork workflow session state
+│   │       ├── session-work-{sessionId}.md ← Work workflow session state
+│   │       ├── session-ultrawork-{sessionId}.md ← Ultrawork workflow session state
 │   │       ├── session-oma-mode-{sessionId}.md ← oma-mode session state
 │   │       ├── session-cost-{sessionId}.md ← Per-session spawn cost telemetry
 │   │       └── archive/
@@ -275,9 +255,9 @@ Esta lista cubre las claves más comunes. Consulta la [referencia de configuraci
 Aquí vive la experiencia de las habilidades. Contiene los directorios de habilidades además de los recursos `_shared`; el preset `all` se deriva de este árbol activo.
 
 **`_shared/`**: recursos usados por todos los agentes:
-- `core/`: política de ejecución, reglas de inteligencia de código, enrutamiento, carga de contexto, estructura de prompts, protocolo de aclaración, presupuesto de contexto, evaluación de dificultad, principios de calidad, enfoque de pruebas, detección de proveedores, métricas de sesión, lista común de comprobaciones, lecciones aprendidas y plantillas de contratos API.
-- `runtime/`: protocolo de memoria, especificación de eventos, contrato de resultados y protocolos de ejecución específicos del proveedor.
-- `conditional/`: medición de quality score, seguimiento del experiment ledger, protocolo del exploration loop y motor de diagramas (solo se carga cuando se activa).
+- `core/`: política de ejecución, reglas de inteligencia de código, enrutamiento, carga de contexto, protocolo de aclaración, enfoque de pruebas y plantillas de contratos API.
+- `runtime/`: protocolo de memoria, especificación de eventos y contrato de resultados.
+- `conditional/`: experimentos y lecciones aprendidas y motor de diagramas (solo se carga cuando se activa).
 
 **`oma-{skill}/`**: directorios de cada habilidad. Cada uno contiene:
 - `SKILL.md`: capa 1, cargada cuando se enruta la habilidad; identidad, enrutamiento y reglas principales.
@@ -371,15 +351,17 @@ Las fuentes de los handlers son la SSOT en `.agents/hooks/core/` y se ejecutan e
 **`keyword-detector.ts`**: handler puro (`run(input, ctx): HandlerResult | null`) para la detección de palabras clave. Lógica:
 1. Sanitiza la entrada (elimina bloques de código, cadenas entrecomilladas y bloques de eco del sistema pegados).
 2. Analiza la entrada limpia contra `keywords` de activación.
-3. Comprueba patrones informativos en una ventana de 60 caracteres alrededor de cada coincidencia.
+3. Comprueba patrones informativos en una ventana de 60 caracteres alrededor de cada coincidencia y si la frase llama al flujo (`workflow-call.ts`).
 4. Aplica el guard de refuerzo (suprime el evento si el mismo flujo de trabajo se activó 2 o más veces en 60 s).
-5. Devuelve un resultado `context` que inyecta `[OMA WORKFLOW: ...]` o `[OMA PERSISTENT MODE: ...]`.
+5. Devuelve un resultado `context` que inyecta `[OMA WORKFLOW: ...]`.
 
 **`persistent-mode.ts`**: handler puro (`run()`) que comprueba archivos de estado activos en `.agents/state/` y refuerza la ejecución de flujos de trabajo persistentes. Se llama en proceso mediante `oma hook run` en eventos `Stop`.
 
 **`scm-guard.ts`**: handler puro (`run()`) en `PreToolUse` (herramientas Bash/shell) que deniega `git add` de archivos probablemente secretos. Aplica `forbidden_patterns` menos `allowed_exceptions` de `.agents/skills/oma-scm/config/commit-config.yaml` (valores integrados cuando falta la configuración). Se ejecuta antes de `test-filter` en la cadena de claude, codex, cursor, grok, kimi, kiro y qwen, y en el puente de opencode (`tool.execute.before` lanza un error para bloquear) y el puente de pi (`tool_call` devuelve `{ block: true, reason }`); un comando precedido por `OMA_SCM_ALLOW_SECRETS=1` omite el guard después de la aprobación explícita del usuario. El staging amplio (`git add -A` / `git add .`) no se bloquea intencionadamente: esa regla depende del consentimiento del usuario, que el hook no puede observar.
 
-**`code-intelligence-guard.ts`**: handler puro (`run()`) en `PreToolUse` que aplica de forma mecánica la regla "Code Search". Mientras `providers.code_intelligence` se resuelva a `serena` (o `gortex`) y `providers.code_intelligence_guard` no sea `off`, deniega las herramientas de búsqueda nativas (`Grep` y `Glob` en Claude Code) y los comandos de shell cuyo binario inicial sea una búsqueda recursiva de código (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), y el motivo de la denegación nombra la herramienta del proveedor que debe usarse en su lugar (`serena_repl` en el caso de Serena). El `grep` no recursivo (filtros con pipe, archivos individuales), `find` sin predicado de nombre y las lecturas nunca se ven afectados. Se registra justo después de `scm-guard` para claude, codex, cursor, grok, kimi, kiro y qwen; el instalador toma la unión de los matchers de la cadena, de modo que la entrada `PreToolUse` de Claude pasa a ser `Bash|Grep|Glob`.
+**`code-intelligence-guard.ts`**: handler puro (`run()`) en `PreToolUse` que aplica de forma mecánica la regla "Code Search". Mientras `providers.code_intelligence` se resuelva a `serena` (o `gortex`) y `providers.code_intelligence_guard` no sea `off`, deniega las herramientas de búsqueda nativas (`Grep` y `Glob` en Claude Code) y los comandos de shell cuyo binario inicial sea una búsqueda recursiva de código (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), y el motivo de la denegación nombra la herramienta del proveedor que debe usarse en su lugar (`serena_repl` en el caso de Serena). El `grep` no recursivo (filtros con pipe, archivos individuales), `rg` como filtro de una tubería, la búsqueda solo en archivos nombrados, `find` sin predicado de nombre y las lecturas nunca se ven afectados. Se registra justo después de `scm-guard` para claude, codex, cursor, grok, kimi, kiro y qwen; el instalador toma la unión de los matchers de la cadena, de modo que la entrada `PreToolUse` de Claude pasa a ser `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
+
+**`role-guard.ts`**: handler puro (`run()`) en `PreToolUse` que mantiene a un subagente dentro de los límites de su rol, en los hosts que nombran el rol en el evento (Claude Code y Codex). Deniega las ediciones del proyecto por parte de `qa-reviewer`, `design-reviewer`, `judge` y `research-explorer`, y las de `.agents/` por parte de cualquier rol que defina la instalación. `.agents/results/`, `.agents/state/`, la carpeta de notas que fija `.agents/mcp.json` y los archivos fuera del proyecto siguen permitidos. Donde `.agents/` es la fuente y no se instaló (`_version.json` no tiene `mode`), se puede editar. El guard lee las rutas de las herramientas de edición y de `apply_patch`; no ve un archivo que escriba un comando de shell. `role_guard.enabled: false` lo desactiva.
 
 **`triggers.json`**: mapa de palabra clave a flujo de trabajo, integrado estáticamente en el binario `oma` durante el build (fuente: `.agents/hooks/core/triggers.json`). Define:
 - `workflows`: mapa del nombre de flujo de trabajo a `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` enumera los nombres que inician el flujo de trabajo.
@@ -432,15 +414,14 @@ Aquí escriben los agentes su progreso durante las sesiones de orquestación. Es
 
 | Archivo | Propietario | Propósito |
 |------|-------------|----------|
-| `orchestrator-session-{sessionId}.md` | Orquestador | Metadatos de la sesión: ID, estado, hora de inicio y fase actual. |
 | `task-board-{sessionId}.md` | Orquestador | Asignaciones de tareas: agente, tarea, prioridad, estado y dependencias. |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Esa ejecución | Actualizaciones turno a turno: acciones realizadas, archivos leídos/modificados y estado actual. |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Esa ejecución | Salida final: estado de finalización, resumen, archivos modificados y criterios de aceptación. |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Esa ejecución | Una entrada cuando algo cambió: una parte terminada, un bloqueo u otro enfoque. |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Esa ejecución | Salida final: estado de finalización, resumen, archivos modificados y criterios de aceptación. |
 | `session-metrics.md` | Orquestador | Correcciones relevantes y evidencia de experimentos. |
 | `experiment-ledger-{sessionId}.md` | Orquestador/QA | Filas de evidencia de experimentos reales. |
 | `lessons-{sessionId}.md` | Orquestador | Lecciones respaldadas por evidencia de experimentos (condicional). |
-| `session-work.md` | Flujo de trabajo Work | Estado específico de la sesión de Work. |
-| `session-ultrawork.md` | Flujo de trabajo Ultrawork | Seguimiento de fases específico de Ultrawork. |
+| `session-work-{sessionId}.md` | Flujo de trabajo Work | Estado específico de la sesión de Work. |
+| `session-ultrawork-{sessionId}.md` | Flujo de trabajo Ultrawork | Seguimiento de fases específico de Ultrawork. |
 | `session-oma-mode-{sessionId}.md` | Flujo de trabajo oma-mode | Criterios, registros de iteración y resultados del juez de una ejecución. |
 | `session-cost-{sessionId}.md` | Sistema | Telemetría de coste de spawns por sesión. |
 | `archive/metrics-{date}.md` | Sistema | Métricas de sesión archivadas (retención de 30 días). |

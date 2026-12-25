@@ -15,11 +15,11 @@ Niektóre workflowy są [trwałe](../getting-started/glossary.md#persistent-work
 |---|---|---|
 | [`/oma-mode`](#oma-mode) | Tryb autonomiczny: podajesz cel, a on wybiera trasę, wykonuje ją i kontynuuje do osiągnięcia celu | Tak |
 | [`/work`](#work) | Budowa obejmująca wiele domen w jednym przebiegu: wczytuje plan albo zleca PM jego napisanie, równoległa implementacja z kontrolami każdego zadania, przegląd QA, pętla poprawek | Tak |
-| [`/ultrawork`](#ultrawork) | Pięciofazowy workflow jakości z 12 odizolowanymi etapami przeglądu | Tak |
+| [`/ultrawork`](#ultrawork) | Pięciofazowy workflow jakości z maksymalnie 10 odizolowanymi przeglądami, tyloma, ilu wymaga zmiana | Tak |
 | [`/plan`](#plan) | Podział zadań przez PM z zależnościami i kontraktami API | Nie |
 | [`/brainstorm`](#brainstorm) | Ideacja w stylu design-first przed planowaniem | Nie |
 | [`/architecture`](#architecture) | Decyzje architektoniczne, przeglądy i ADR | Nie |
-| [`/deepinit`](#deepinit) | Generowanie AGENTS.md, ARCHITECTURE.md i `docs/` dla istniejącej bazy kodu | Nie |
+| [`/deepinit`](#deepinit) | Napisanie AGENTS.md dla istniejącej bazy kodu; inne dokumenty harnessu na życzenie | Nie |
 | [`/review`](#review) | Przegląd QA: bezpieczeństwo, wydajność, dostępność, jakość kodu | Nie |
 | [`/security`](#security) | Skany bezpieczeństwa kodu źródłowego, umiejętności agentów i komponentów MCP; walidacja ustaleń; bramki CI | Nie |
 | [`/debug`](#debug) | Diagnoza i naprawa błędu z testem regresji | Nie |
@@ -31,6 +31,7 @@ Niektóre workflowy są [trwałe](../getting-started/glossary.md#persistent-work
 | [`/stack-set`](#stack-set) | Referencje specyficzne dla stosu dla umiejętności domenowej | Nie |
 | [`/video`](#video) | Generowanie MP4 przez umiejętność `oma-video` | Nie |
 | [`/schedule`](#schedule) | Cykliczne zadania agentów uruchamiane według harmonogramu | Nie |
+| [`/unslop`](#unslop) | Ocena lub poprawa tekstów interfejsu, strony docelowej albo szkicu | Nie |
 | [`/explain`](#explain) | Interaktywne objaśnienie HTML dla zmiany w kodzie lub tematu | Nie |
 
 ---
@@ -58,9 +59,9 @@ Przegląd planu korzysta z autoryzacji już udzielonej dla zadania. Agenci pytaj
 
 ## Workflowy trwałe {#persistent-workflows}
 
-Workflowy trwałe działają do czasu ukończenia wszystkich zadań. Utrzymują stan w `.agents/state/` i ponownie wstrzykują kontekst `[OMA PERSISTENT MODE: ...]` przy każdej wiadomości użytkownika, dopóki nie zostaną jawnie dezaktywowane.
+Workflowy trwałe działają do czasu ukończenia wszystkich zadań. Utrzymują stan w `.agents/state/`, a hook Stop odsyła agenta do pracy, gdy próbuje on zatrzymać się zbyt wcześnie.
 
-Tryb trwały uruchamia się wyłącznie przy **jawnym wywołaniu**: slash commandzie workflowu (`/ultrawork` albo formie z przestrzenią nazw, np. `/oma:ultrawork`) lub własnej nazwie workflowu w zwykłym tekście (lista `explicit` w `triggers.json`: „oma-mode”, „ultrawork”/„ulw”, „work mode”/„work workflow”). Hook słów kluczowych nie otwiera workflowu na podstawie żadnego innego zdania.
+Tryb trwały uruchamia się wyłącznie przy **jawnym wywołaniu**: slash commandzie workflowu (`/ultrawork` albo formie z przestrzenią nazw, np. `/oma:ultrawork`) lub zdaniu, które wywołuje workflow jego własną nazwą: „oma-mode”, „ultrawork”/„ulw”, „work mode”/„work workflow” (także „work 모드”, „oma 모드”, „울트라워크”). Zdanie, które tylko wspomina nazwę („Add a work mode toggle”, „Delete the oma-mode state file”), niczego nie uruchamia, podobnie jak każde inne zdanie.
 
 ### /oma-mode {#oma-mode}
 
@@ -71,14 +72,14 @@ Tryb trwały uruchamia się wyłącznie przy **jawnym wywołaniu**: slash comman
 **Słowa kluczowe wyzwalające:**
 | Język | Słowa kluczowe |
 |----------|----------|
-| Jawne (trwałe) | "oma-mode" |
+| Jawne (trwałe) | "oma-mode", "oma mode", "oma 모드" |
 
 **Kroki:**
 1. **Krok 1, odczytaj cel:** Ustal oczekiwany wynik, każdy jawny wybór lub limit oraz warunek zakończenia, zapisany jako kryteria ukończenia, z których każde zawiera weryfikację możliwą do wykonania przez sędziego (wskazaną przez Ciebie kontrolę, a w przeciwnym razie kontrole wyprowadzone z opisanego zachowania). Kryteria są ustalane przed uruchomieniem pierwszej trasy.
-2. **Krok 2, wybierz trasę:** Wygrywa pierwszy pasujący wiersz: workflow lub umiejętność wskazane z nazwy; odpowiedź tylko do odczytu na pytanie; `/debug` przy nieprawidłowym zachowaniu; `/review` dla przeglądu; `/plan` dla samego planu; inny workflow, który odpowiada za dany wynik; `/ultrawork` tylko na jawne żądanie; **Open-ended** (`open-ended-protocol.md`) dla dużej, wysoce niepewnej lub przekrojowej zmiany, której niewiadome uniemożliwiają wiarygodny plan z góry (najpierw najbardziej ryzykowne niewiadome, najpierw mechanizm weryfikacji, atomowe jednostki możliwe do niezależnego wdrożenia); jeden właściciel dla zmiany, którą może ukończyć jeden agent: wyspecjalizowany subagent właściwej umiejętności albo ta sesja, gdy takiej roli nie ma; `/work` dla zmiany, której części różni specjaliści mogą budować niezależnie, albo takiej, która jest zbyt duża na kontekst jednego agenta. Gdy `/work` jest niedostępny, zmiana trafia do właściwej umiejętności.
+2. **Krok 2, wybierz trasę:** Wygrywa pierwszy pasujący wiersz: workflow lub umiejętność wskazane z nazwy; odpowiedź tylko do odczytu na pytanie; `/debug` przy nieprawidłowym zachowaniu; `/review` dla przeglądu; `/plan` dla samego planu; inny workflow, który odpowiada za dany wynik; `/ultrawork` tylko na jawne żądanie; **Open-ended** (`open-ended-protocol.md`) dla dużej, wysoce niepewnej lub przekrojowej zmiany, której niewiadome uniemożliwiają wiarygodny plan z góry (najpierw najbardziej ryzykowne niewiadome, najpierw mechanizm weryfikacji, atomowe jednostki możliwe do niezależnego wdrożenia); `/work` dla zmiany, dla której żądanie chce zespołu lub pracy równoległej, albo której jeden agent nie może ukończyć: zbyt dużej na jego kontekst lub wymagającej osobnych właścicieli pracujących równolegle; jeden właściciel dla każdej innej zmiany: wyspecjalizowany subagent, którego rola ma wszystkie właściwe umiejętności, w przeciwnym razie `engineer`, a ta sesja dla zmiany w pełni opisanej w żądaniu albo gdy nie można uruchomić subagenta. Gdy `/work` jest niedostępny, zmiana trafia do właściwej umiejętności.
 3. **Krok 3, podaj i zapisz:** Wypisz jedną linię `Route:` i zapisz wybór jako decyzję routingu. Tryb nie czeka na potwierdzenie.
 4. **Krok 4, wykonaj:** Postępuj zgodnie z wybranym workflowem, sekwencją open-ended lub umiejętnością bez zmian. Gdy okaże się, że praca należy do innego wiersza, zmień trasę, wypisując nową linię `Route:`. Każdy krok lub jednostka trasy jest kopiowana pod swoją nazwą na listę zadań i oznaczana jako wykonana albo jako pominięta wraz z powodem.
-5. **Krok 5, oceń i kontynuuj:** Osobno uruchomiony sędzia ze świeżym kontekstem wykonuje weryfikację każdego kryterium i zapisuje PASS, FAIL, REGRESSED lub BLOCKED. Same wyniki PASS kończą przebieg; kryterium z wynikiem FAIL lub REGRESSED uruchamia kolejną iterację obejmującą wyłącznie pozostałą pracę. Przebieg zatrzymuje się po 5 iteracjach albo gdy trasa osiągnie własny budżet prób, limit kosztu lub termin; tryb nigdy nie uruchamia kolejnej trasy, żeby obejść ten limit. Po każdej ocenie `oma verify judge` sprawdza artefakty: raport musi być powiązany z zakończonym potwierdzeniem uruchomienia `qa-reviewer`, którego dowody nadal odpowiadają workspace, albo musi istnieć zapis o fallbacku inline. Iteracja, która nie przejdzie tej kontroli, nie jest uznawana za ocenioną.
+5. **Krok 5, oceń i kontynuuj:** Osobno uruchomiony sędzia ze świeżym kontekstem wykonuje weryfikację każdego kryterium i zapisuje PASS, FAIL, REGRESSED lub BLOCKED. Same wyniki PASS kończą przebieg; kryterium z wynikiem FAIL lub REGRESSED uruchamia kolejną iterację obejmującą wyłącznie pozostałą pracę. Przebieg zatrzymuje się po 5 iteracjach (`oma verify judge` odrzuca kolejną) albo gdy trasa osiągnie własny budżet prób, limit kosztu lub termin; tryb nigdy nie uruchamia kolejnej trasy, żeby obejść ten limit. Po każdej ocenie `oma verify judge` sprawdza artefakty: raport musi być powiązany z zakończonym potwierdzeniem uruchomienia `judge`, którego dowody nadal odpowiadają workspace, albo musi istnieć zapis o fallbacku inline. Iteracja, która nie przejdzie tej kontroli, nie jest uznawana za ocenioną.
 6. **Krok 6, zaraportuj:** Wykorzystane trasy, zmiany, końcowy stan każdego kryterium wraz z dowodami sędziego oraz to, co pozostało, zredagowane zgodnie z `anti-ai-prose.md` dla zwięzłego języka bez pustych frazesów. Następnie tryb kończy tryb trwały, aby sesja mogła się zatrzymać. Raport zawiera każde ostrzeżenie z końcowego uruchomienia `oma verify judge`, w tym to o sędzim, który ma tego samego dostawcę i model co implementujący.
 
 **Kiedy używać:** Gdy chcesz przekazać cel, zamiast wybierać workflow. Na hostach z natywną pętlą `/goal` (takich jak Claude Code i Codex CLI) możesz sterować zewnętrznymi ponowieniami za pomocą `/goal`, ustawiając jako warunek zatrzymania raport sędziego `/oma-mode` zaliczający każde kryterium. Publikacja, wdrożenie, działania destrukcyjne, wydatki ponad podany budżet i buildy nadal wymagają Twojej autoryzacji.
@@ -94,39 +95,36 @@ Tryb trwały uruchamia się wyłącznie przy **jawnym wywołaniu**: slash comman
 **Słowa kluczowe wyzwalające:**
 | Język | Słowa kluczowe |
 |----------|----------|
-| Jawne (trwałe) | "work mode", "work workflow" |
+| Jawne (trwałe) | "work mode", "work workflow", "work 모드", "work 워크플로우" |
 
 Samo słowo „work” nie jest wyzwalaczem — to zwykłe słownictwo („Does this work on Windows?”). „step by step” i jego tłumaczenia również nie uruchamiają tego workflowu.
 
 **Kroki:**
-1. **Krok 0, przygotowanie:** Odczytaj przewodnik ładowania kontekstu, protokół pamięci i politykę współpracy. Wykryj dostawcę oraz to, czy sesja działa w Orca. Użyj ponownie identyfikatora sesji wywołującego albo wygeneruj nowy (`YYYYMMDD-HHmmss`).
-2. **Krok 1, załaduj/utwórz plan:** Sprawdź `.agents/results/plan-{sessionId}.json`, a następnie najnowszy `plan-*.json`. Jeśli nie ma planu — albo plan nie jest gotowy do wykonania (zadaniu brakuje agenta, poziomu priorytetu, zależności lub kryteriów akceptacji) — deleguj inline do `/plan`, aby utworzyć plan z tym samym ID sesji. Przedstaw plan i ponownie użyj istniejącej autoryzacji; przed delegowaniem pytaj tylko o istotną brakującą decyzję albo nową autoryzację.
-3. **Krok 2, inicjalizacja sesji:** Wczytaj `oma-config.yaml` i ustal dostawcę oraz model każdego agenta. Dla każdego zadania wybierz potrzebne referencje umiejętności, dopasowując zadanie do sygnatur intencji zainstalowanych umiejętności; wystarczy jedna pewnie dopasowana umiejętność. Zapisz zadania w `task-board-{sessionId}.md` albo, w sesji Orca, jako zadania Orca z zależnościami.
-4. **Krok 3, uruchomienie agentów:** Dla każdego poziomu priorytetu (najpierw poziom 1) dispatchuj agentów zgodnie z Dispatch Rule: worker Orca w sesji Orca; w przeciwnym razie natywny subagent, gdy bieżący runtime i docelowy dostawca się zgadzają; w pozostałych przypadkach `oma agent spawn`. Każdy agent otrzymuje swoje zadanie, kontrakty API oraz wybrane referencje wraz z warunkami ich ładowania.
-5. **Krok 4, monitorowanie:** W Orca koordynator kończy turę, a Orca budzi go, gdy worker złoży raport albo zada pytanie. Poza nią preferuje powiadomienia hosta o ukończeniu, a gdy ich brak, odpytuje `oma agent status` i zmienione pliki `progress-*` danego przebiegu z ograniczonym backoffem.
-6. **Krok 5, weryfikuj:** Dla każdego ukończonego agenta uruchom mechaniczną samokontrolę (lint, typecheck, testy, zakres diffu; do 3 cykli), następnie `verify.sh {agent-type} {workspace}` (backend, frontend, mobile, qa, debug i pm; pozostałe typy agentów zapisują `SKIP`), a potem krzyżowy przegląd QA. Po niepowodzeniu weryfikacji uruchom ponownie z kontekstem błędu. Powtarzające się niepowodzenia mogą uzasadniać alternatywne hipotezy, ale pierwotna próba, każde ponowienie i każda hipoteza zużywają ten sam łączny budżet odzyskiwania (`max_attempts`, domyślnie 3 łącznie z pierwotną próbą). Jeśli budżet nie wystarcza na rundę porównawczą, zachowaj nierozwiązane dowody.
-7. **Krok 6, iteracja:** Dla ustaleń CRITICAL i HIGH zapisz decyzję naprawczą dla każdego ustalenia i wyślij poprawkę do jej właściciela, przez maksymalnie 5 cykli poprawek. `session.quota_cap` kończy pętlę wcześniej tylko dla uruchomień `oma agent spawn`; nie liczy workerów Orca. Jeśli reaktywne poprawki zawodzą, a budżet jeszcze jest, uruchom rundę Exploration Loop.
-8. **Krok 7, raport końcowy:** Opcjonalnie zweryfikuj dokumentację (`docs.auto_verify`), a następnie przedstaw podsumowanie sesji z zadaniami ukończonymi, częściowymi i nieudanymi.
+1. **Krok 0, czy potrzebny jest zespół?** Gdy jeden agent może dokończyć zmianę, a nikt nie prosił o zespół, robi to właściwa umiejętność lub rola. Nie powstaje sesja, plan ani notatki.
+2. **Krok 1, plan:** Ustal jeden [identyfikator sesji](../guide/multi-agent-project.md#session-id-strategy) przebiegu: identyfikator wywołującego, przerwanego przebiegu, `sid` hooka albo nowy. Weź `.agents/results/plan-{sessionId}.json`, a inny plan tylko wtedy, gdy został wskazany lub jego cel jest celem tego zlecenia. W przeciwnym razie utwórz plan przez `/plan`. Każde zadanie potrzebuje agenta, poziomu priorytetu, zależności i kryteriów akceptacji. Plan jest pokazywany; pytania dotyczą tylko brakujących decyzji lub uprawnień.
+3. **Krok 2, start:** Wybierz referencje umiejętności dla każdego zadania, zapisz zadania w `task-board-{sessionId}.md` lub jako Orca Tasks i uruchom każde zadanie, którego zależności są ukończone: wewnątrz Orca jako workera Orca, jako natywnego subagenta, gdy ta sesja może go uruchomić dla CLI danej roli, a w pozostałych przypadkach przez `oma agent spawn`.
+4. **Krok 3, oczekiwanie:** Czekaj na wiadomość, że agent skończył. Tylko gdy host jej nie wysyła, odpytuj `oma agent status` w coraz dłuższych odstępach.
+5. **Krok 4, sprawdzenie:** Dla każdego ukończonego zadania: jego potwierdzenie z wymaganymi sprawdzeniami planu, `oma verify agent` dla zakresu, sekretów i sprawdzeń roli oraz wspólne kontrakty API.
+6. **Krok 5, scalanie:** `oma run merge` scala pracę z osobnych worktree w kolejności zależności i raz sprawdza ją jako całość. Ponieważ zapisuje to commity w twojej gałęzi, pytanie o zgodę pada raz, przed pierwszym worktree. Następny poziom startuje z tego commita.
+7. **Krok 6, przegląd:** Jeden agent QA ocenia scalony wynik pod kątem bezpieczeństwa (OWASP), wydajności, dostępności i jakości kodu. `WARNING` oznacza wyłącznie ustalenia MEDIUM i liczy się jako zaliczone; ustalenia trafiają do raportu.
+8. **Krok 7, naprawa:** Zapisz decyzję dla każdego ustalenia CRITICAL i HIGH i przekaż poprawkę właścicielowi kodu. Zadanie ma łącznie 3 próby (albo `max_attempts`), a zmiana 2 rundy przeglądu. `session.quota_cap` liczy tylko uruchomienia `oma agent spawn`, bez workerów Orca.
+9. **Krok 8, raport:** Zaktualizuj tracker w `docs/plans/work/`, opcjonalnie zweryfikuj dokumentację (`docs.auto_verify`) i wypisz, co jest ukończone, częściowe i nieudane.
 
 ```mermaid
 flowchart TD
-  S1{"Step 1: usable plan JSON?"} -->|no| MK["Create the plan with /plan, same session ID"]
-  S1 -->|yes| S2
-  MK --> S2["Step 2: session ID, task references, task board or Orca Tasks"]
-  S2 --> S3["Step 3: dispatch by priority tier, tier 1 first; Orca worker, native subagent, or oma agent spawn --task-id"]
-  S3 --> S4["Step 4: wait for Orca wake-ups or completion notifications; poll only on the spawn fallback"]
-  S4 --> SC["Step 5: mechanical self-check, up to 3 cycles"]
-  SC --> VS{"verify.sh, or SKIP for unsupported agent types"}
-  VS -->|"PASS or SKIP"| QA{"QA cross-review"}
-  QA -->|"FAIL: findings back to the agent"| SC
-  QA -->|PASS| S6["Collect claims; emit and verify the QA verdict"]
-  S6 --> S7(["Step 7: final report"])
-  VS -->|FAIL| CL{"classify the failure"}
-  CL -->|"workflow evidence"| EV(["one metadata-only repair, then partial handoff if it still fails"])
-  CL -->|product| BG{"attempts left in max_attempts?"}
-  BG -->|"yes: retry with error context or a 2-3 hypothesis round"| S3
-  BG -->|no| STOP(["preserve partial evidence; report partial or failed"])
-  QA -.->|"review limit reached"| STOP
+  T{"Step 0: can one agent finish it?"} -->|yes| SOLO(["Owning skill or role; no session, plan, or notes"])
+  T -->|no| P["Step 1: take the plan of this request, or create it with /plan"]
+  P --> D["Step 2: start every task whose dependencies are done; Orca worker, native subagent, or oma agent spawn --task-id"]
+  D --> W["Step 3: wait for the message of each agent"]
+  W --> C{"Step 4: receipt, oma verify agent, API contracts"}
+  C -->|pass| M["Step 5: merge the worktrees of the tier, check once"]
+  M -->|"tasks left"| D
+  M -->|"no task left"| Q{"Step 6: one QA review of the merged result"}
+  Q -->|"PASS or WARNING"| R(["Step 8: update the tracker, final report"])
+  Q -->|"FAIL: CRITICAL or HIGH"| L{"Step 7: attempt and review round left?"}
+  C -->|fail| L
+  L -->|"yes: fix the cause, or try two hypotheses"| D
+  L -->|no| STOP(["keep the results; report partial or failed"])
 ```
 
 **W Orca:** gdy sesja działa w [Orca](https://github.com/stablyai/orca) (środowisko zawiera `ORCA_CLI_COMMAND` albo `ORCA_TERMINAL_HANDLE`), każdy agent jest workerem Orca uruchamianym przez `orca orchestration worker-start --agent <vendor>`, na dowolnym dostawcy zainstalowanym w Orca. Każdy worker zapisuje własne potwierdzenie `oma agent begin`/`verify`/`finish`, a workery QA są tylko do odczytu na mocy instrukcji. Zobacz [Wykonanie równoległe](./parallel-execution.md#inside-orca).
@@ -140,66 +138,61 @@ flowchart TD
 
 ### /ultrawork {#ultrawork}
 
-**Opis:** Workflow skupiony na jakości. Obejmuje 5 faz, łącznie 17 kroków i 12 odizolowanych etapów przeglądu. Każda faza ma bramkę, która musi przejść przed kontynuacją.
+**Opis:** Workflow skupiony na jakości: `/work` i do dziesięciu odizolowanych przeglądów, tyle, ile wymaga zmiana. Obejmuje 5 faz. Każda faza ma bramkę, która musi przejść przed kontynuacją.
 
 **Trwały:** Tak. Plik stanu: `.agents/state/ultrawork-state-{sessionId}.json`.
 
 **Słowa kluczowe wyzwalające:**
 | Język | Słowa kluczowe |
 |----------|----------|
-| Jawne (trwałe) | "ultrawork", "ulw" |
+| Jawne (trwałe) | "ultrawork", "ulw", "울트라워크" |
 
-**Fazy i kroki:**
+**Fazy i przeglądy:**
 
-| Faza | Kroki | Agent | Perspektywa przeglądu |
-|-------|-------|-------|-------------------|
-| **PLAN** | 1–4 | Agent PM (autor, krok 1) + recenzenci CCR (kroki 2–4) | Kompletność, metarecenzja, nadmierne projektowanie/prostota |
-| **IMPL** | 5 | Agenci deweloperscy (uruchomieni) | Implementacja |
-| **VERIFY** | 6–8 | Recenzenci CCR | Zgodność, bezpieczeństwo (OWASP), zapobieganie regresji |
-| **REFINE** | 9–13 | Agent refaktoryzacji (kroki 9, 11, 13) + recenzenci CCR (kroki 10, 12) | Dzielenie plików, ponowne użycie, wpływ kaskadowy, spójność, martwy kod |
-| **SHIP** | 14–17 | Recenzenci CCR | Jakość kodu (lint/coverage), przepływ UX, powiązane problemy, gotowość wdrożeniowa |
+| Faza | Przeglądy | Kiedy są potrzebne |
+|---|---|---|
+| **PLAN** | Kompletność, prostota | Plan ma więcej niż jedno zadanie do wykonania |
+| **IMPL** | Brak; agenci deweloperscy pracują równolegle | – |
+| **VERIFY** | Zgodność, bezpieczeństwo (OWASP), regresja | Zawsze |
+| **REFINE** | Ponowne użycie, spójność, jakość (lint, typy, pokrycie); potem agent refaktoryzacji porządkuje kod | Zmieniono więcej niż 50 linii |
+| **SHIP** | Ścieżki użytkownika | Zmiana dotyczy ekranów, tras lub tekstów, które widzi użytkownik |
+| **SHIP** | Wydanie | Zmiana dotyczy migracji, sekretów lub wdrożenia |
 
-Każdy etap przeglądu działa jako osobny subagent recenzujący ze świeżym kontekstem ([przegląd międzykontekstowy, Cross-Context Review](../getting-started/glossary.md#cross-context-review-ccr)). Agent PM nie przegląda inline własnego planu.
+Przeglądy z jednego wiersza wykonuje jeden osobny subagent recenzujący ze świeżym kontekstem ([przegląd międzykontekstowy, Cross-Context Review](../getting-started/glossary.md#cross-context-review-ccr)). `.agents/results/reviews-{sessionId}.json` podaje dla każdego wiersza, czy jest potrzebny i dlaczego. Agent PM nie przegląda inline własnego planu. Recenzenci sami nie uruchamiają kontroli. Przed każdą fazą sesja uruchamia raz to, czego potrzebują (testy i audyt, później lint, typy i pokrycie), i przekazuje im wyjście. Przed SHIP_GATE `oma verify reviews` sprawdza, czy każdy wymagany przegląd ma własne ukończone uruchomienie.
 
 **Definicje bramek:**
-- **PLAN_GATE:** Plan udokumentowany, założenia wymienione, alternatywy rozważone, przegląd nadmiernego projektowania wykonany, zakres autoryzowany.
+- **PLAN_GATE:** Plan udokumentowany, założenia wymienione, alternatywy rozważone, nadmierne projektowanie wykluczone, zakres autoryzowany.
 - **IMPL_GATE:** Odpowiednie kontrole i testy nieemitujące przechodzą, zmodyfikowano tylko zaplanowane pliki, zapisano bazowe dowody dla rzeczywistych eksperymentów. Kontrole builda uruchamiaj tylko po jawnym zażądaniu.
 - **VERIFY_GATE:** Implementacja spełnia wymagania, zero CRITICAL, zero HIGH, brak regresji, spełnione odpowiednie cele pomiarowe projektu.
 - **REFINE_GATE:** Przestrzegane reguły utrzymywalności projektu, uchwycone możliwości integracji, sprawdzone efekty uboczne, kod oczyszczony, brak nierozwiązanej regresji.
 - **SHIP_GATE:** Kontrole jakości przechodzą, UX zweryfikowany, powiązane problemy usunięte, checklista wdrożeniowa ukończona, odpowiednie cele pomiarowe projektu spełnione na podstawie aktualnych dowodów. Korzystaj z istniejącej autoryzacji; publikacja lub wdrożenie wymaga autoryzacji dla tej czynności.
 
 **Zachowanie po niepowodzeniu bramki:**
-- Pierwsze niepowodzenie: wróć do właściwego kroku, popraw i spróbuj ponownie.
-- Drugie niepowodzenie tego samego problemu: oceń przyczynę ponownie; jeśli alternatywy warto przetestować w ramach pozostałego budżetu, porównaj izolowane eksperymenty z wymaganym zachowaniem i zdefiniowanymi metrykami.
-- Limity: niepowodzenie PLAN wraca do kroku 1 tylko przed pierwszym przydzieleniem zadania (potem plan jest niezmienny). Retry VERIFY i REFINE kończą się, gdy liczba niepowodzeń bramek osiągnie skonfigurowane maksimum (domyślnie 5 cykli VERIFY + REFINE) albo gdy zostanie przekroczony limit kosztu sesji.
+- Wróć do właściwego kroku i usuń przyczynę: jedna ponowna próba z ustaleniami, jeśli przyczyna jest znana, a jeśli nie, dwie różne hipotezy równolegle.
+- Limity: po niepowodzeniu PLAN plan można zmienić tylko przed pierwszym przydzieleniem zadania (potem jest niezmienny). W każdej fazie zadanie ma łącznie 3 próby (albo `max_attempts`), a zmiana 2 rundy przeglądu. `session.quota_cap` liczy tylko uruchomienia `oma agent spawn`. Po osiągnięciu limitu workflow zatrzymuje się, zachowuje wyniki i zgłasza `partial` z kontrolami, które nadal nie przechodzą.
 
 ```mermaid
 flowchart TD
-  S1["Step 1: PM Agent writes the plan JSON"] --> PR["Steps 2-4: 3 CCR reviewers, completeness, meta-review, simplicity"]
+  S1["Write the plan JSON, cleanup included"] --> PR["plan review, when due: completeness, simplicity"]
   PR --> PG{"PLAN_GATE"}
   PG -->|"fail, before first dispatch"| S1
-  PG -->|pass| S5["Step 5: implementation agents in parallel"]
-  S5 --> IG{"IMPL_GATE"}
-  IG -->|"fail: re-spawn failed agents"| S5
-  IG -->|pass| VR["Steps 6-8: 3 CCR reviewers, alignment, safety, regression"]
+  PG -->|pass| S4["Implementation agents in parallel, then decide which reviews are due"]
+  S4 --> IG{"IMPL_GATE"}
+  IG -->|"fail: only the failed tasks"| S4
+  IG -->|pass| VR["verify review, always: alignment, safety, regression"]
   VR --> VG{"VERIFY_GATE"}
-  VG -->|fail| VL{"cycle limit or cost cap reached?"}
-  VL -->|"no: root-cause fix"| S5
-  VG -->|pass| RF["Steps 9-13: 2 CCR reviews, then refactor actions"]
+  VG -->|"fail: root-cause fix"| S4
+  VG -->|pass| RF["refine review, when due: reuse, consistency, quality; then the Refactor Agent"]
   RF --> RG{"REFINE_GATE"}
-  RG -->|fail| RL{"cycle limit or cost cap reached?"}
-  RL -->|"no: re-spawn Refactor Agent"| RF
-  RG -->|"pass, or recorded skip"| SR["Steps 14-17: 4 CCR reviewers, quality, UX, related issues, deployment"]
+  RG -->|"fail: re-spawn Refactor Agent"| RF
+  RG -->|"pass, or not due"| SR["flow and release reviews, when due"]
   SR --> SG{"SHIP_GATE"}
-  SG -->|"fail: re-run affected steps"| SR
+  SG -->|"fail: back to the phase of the fault"| S4
   SG -->|pass| DONE(["Final results; optional oma docs verify"])
-  VL -->|yes| STOP(["Stop: save step results, report unresolved items"])
-  RL -->|yes| STOP
+  PG & IG & VG & RG & SG -->|"attempts or review rounds used up"| STOP(["Stop: keep the results, report partial"])
 ```
 
 **Ulepszenia warunkowe:** porównania zdefiniowanych metryk, decyzje i dowody z eksperymentów, eksploracja hipotez w ramach budżetu oraz wnioski poparte przyczynami nadającymi się do ponownego użycia.
-
-**Warunek pominięcia REFINE:** zadania Simple poniżej 50 linii.
 
 **Kiedy używać:** Pełny proces przeglądu przed decyzją, czy wynik jest gotowy do wydania. Workflow zapisuje kontrole i ustalenia; nie podejmuje za Ciebie decyzji o gotowości produkcyjnej.
 
@@ -213,11 +206,11 @@ flowchart TD
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/plan`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
-**Kroki:** Zbierz wymagania -> przeanalizuj wykonalność techniczną (analiza kodu MCP) -> oceń złożoność (Simple/Medium/Complex) -> zdefiniuj kontrakty API (jeśli praca przekracza granice) -> rozłóż zadania -> przejrzyj z użytkownikiem -> zapisz artefakty planu (JSON maszynowy + czytelny dla człowieka tracker Markdown dla Medium/Complex).
+**Kroki:** Zbierz wymagania -> przeanalizuj wykonalność techniczną (analiza kodu MCP) -> oceń złożoność (Simple/Medium/Complex) -> zdefiniuj kontrakty API (jeśli praca przekracza granice) -> rozłóż zadania -> pokaż plan -> zapisz artefakty planu (JSON maszynowy + czytelny dla człowieka tracker Markdown dla Medium/Complex).
 
-**Wynik:** `.agents/results/plan-{sessionId}.json`, zapis pamięci oraz (dla Medium/Complex) `docs/plans/work/{NNN}-{name}.md` z tabelą zadań, dziennikiem decyzji i notatkami postępu. Cykl życia śledzi pole `Status` w nagłówku Markdown (`Active` -> `Completed`); planów nie przenosi się między katalogami. Podejścia wybrane przez `/brainstorm` są zapisywane w `docs/decisions/{NNN}-{name}.md`.
+**Wynik:** `.agents/results/plan-{sessionId}.json` oraz (dla Medium/Complex) `docs/plans/work/{NNN}-{name}.md` z tabelą zadań, dziennikiem decyzji i notatkami postępu. Cykl życia śledzi pole `Status` w nagłówku Markdown (`Active` -> `Completed`); planów nie przenosi się między katalogami. Podejścia wybrane przez `/brainstorm` są zapisywane w `docs/decisions/{NNN}-{name}.md`.
 
-**Wykonanie:** Inline (bez uruchamiania subagentów). Workflow `/work` zużywa plan, aktualizując pola zadania/statusu podczas wykonywania.
+**Wykonanie:** Inline (bez uruchamiania subagentów). Workflow `/work` korzysta z planu i aktualizuje tracker raz, na końcu przebiegu.
 
 ---
 
@@ -249,13 +242,13 @@ flowchart TD
 
 ### /deepinit {#deepinit}
 
-**Opis:** Pełna inicjalizacja projektu. Analizuje istniejącą bazę kodu, generuje AGENTS.md, ARCHITECTURE.md i uporządkowaną bazę wiedzy `docs/`.
+**Opis:** Pisze AGENTS.md, którego potrzebuje istniejąca baza kodu: polecenia, decyzje wraz z powodami i to, co jest zabronione. Inne dokumenty, takie jak ARCHITECTURE.md czy baza wiedzy `docs/`, powstają na życzenie.
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/deepinit`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
-**Kroki:** Przygotowanie -> analiza bazy kodu (typ projektu, architektura, niejawne reguły, domeny, granice) -> generowanie ARCHITECTURE.md (mapa domeny, poniżej 200 linii) -> generowanie bazy wiedzy `docs/` (decisions/, plans/, generated/, product-specs/, references/, dokumenty domenowe) -> generowanie głównego AGENTS.md (około 100 linii, spis treści) -> generowanie granicznych plików AGENTS.md (pakiety monorepo, każdy poniżej 50 linii) -> aktualizacja istniejącego harnessu (przy ponownym uruchomieniu) -> walidacja (brak martwych linków, limity linii).
+**Kroki:** Przygotowanie -> ustalenie, czego kod nie mówi (polecenia, decyzje i ich powody, zakazane wzorce, różnice względem zwyczajów frameworka) -> napisanie AGENTS.md (poniżej 100 linii) -> napisanie innych dokumentów, o które poprosisz (ARCHITECTURE.md, graniczne AGENTS.md, `docs/`) -> sprawdzenie i raport (brak martwych linków, limity linii).
 
-**Wynik:** AGENTS.md, ARCHITECTURE.md, docs/decisions/, docs/plans/, docs/PLANS.md, docs/QUALITY-SCORE.md, docs/CODE-REVIEW.md oraz znalezione dokumenty właściwe dla domen.
+**Wynik:** AGENTS.md. Na życzenie: ARCHITECTURE.md, pliki AGENTS.md pakietów monorepo oraz dokumenty w `docs/`, takie jak decyzje, plany i CODE-REVIEW.md.
 
 ---
 
@@ -265,13 +258,13 @@ flowchart TD
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/review`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
-**Kroki:** Ustal zakres przeglądu -> automatyczne kontrole bezpieczeństwa (`npm audit`, `bandit` albo odpowiednik dla danego stosu) -> ręczny przegląd bezpieczeństwa (OWASP Top 10) -> analiza wydajności -> przegląd dostępności (WCAG 2.2 AA) -> przegląd jakości kodu -> wygeneruj raport QA.
+**Kroki:** Ustal zakres przeglądu -> automatyczne kontrole bezpieczeństwa (`npm audit`, `bandit` albo odpowiednik dla danego stosu) -> ręczny przegląd bezpieczeństwa (OWASP Top 10) -> analiza wydajności -> przegląd dostępności (WCAG 2.2 AA) -> przegląd jakości kodu -> zapisz raport QA w `.agents/results/result-review-{sessionId}.md`.
 
 **Zakres:** Zakres wynika z żądania: konkretne pliki, branch funkcji, PR albo cały projekt. PR lub branch jest porównywany diffem z branchem bazowym. Gdy zakres nie został podany, workflow przegląda bieżące niezacommitowane zmiany i zmiany na branchu oraz podaje to założenie; pyta tylko wtedy, gdy nie ma z czego wyprowadzić zakresu.
 
-**Opcjonalna pętla poprawka–weryfikacja** (z `--fix`): po raporcie QA uruchom agentów domenowych, aby poprawili problemy CRITICAL/HIGH, ponownie uruchom QA i powtórz maksymalnie 3 razy.
+**Opcjonalna pętla poprawka–weryfikacja** (z `--fix`): po raporcie QA uruchom agentów domenowych, aby poprawili problemy CRITICAL/HIGH, ponownie uruchom QA, maksymalnie w 2 rundach przeglądu.
 
-**Delegowanie:** Przy dużym zakresie deleguje kroki 2–7 uruchomionemu subagentowi QA.
+**Delegowanie:** Przy dużym zakresie deleguje przegląd uruchomionemu subagentowi QA.
 
 ---
 
@@ -279,20 +272,20 @@ flowchart TD
 
 **Opis:** Uruchom umiejętność `oma-security` dla kodu źródłowego, umiejętności agentów lub komponentów MCP. Workflow wybiera odpowiedni silnik, zapisuje zakres sprawdzenia i dowody, weryfikuje ustalenia oraz stosuje skonfigurowaną bramkę CI. Test penetracyjny testowego wdrożenia webowego o określonym zakresie odbywa się tylko na wyraźne żądanie ARTEX, na platformie ARTEX, którą dostarczasz i która została sprawdzona.
 
-**Punkt wejścia:** `/security`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania. Wewnątrz workflowu Deepsec i skanery Cisco są wybierane według celu i intencji. Skan repozytorium obejmuje tylko kod źródłowy; skany umiejętności, MCP i runtime nie są dodawane w sposób dorozumiany.
+**Punkt wejścia:** `/security`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania. Wewnątrz workflowu cel i intencja decydują o sposobie sprawdzenia. Skan repozytorium obejmuje tylko kod źródłowy; skany umiejętności, MCP i runtime nie są dodawane w sposób dorozumiany.
 
 **Cele i silniki:**
 
 | Cel | Silnik |
 |--------|--------|
-| Kod źródłowy | Domyślnie Vercel Deepsec; Cisco AI Deep SAST na żądanie |
+| Kod źródłowy | Domyślnie agent czyta kod; Cloudflare `security-audit`, Vercel Deepsec lub Cisco AI Deep SAST, gdy użytkownik wskaże jeden z nich lub zgodzi się na koszt |
 | Pakiet umiejętności agenta | Cisco Skill Scanner |
 | Komponent lub serwer MCP | Cisco MCP Scanner |
 | Testowe wdrożenie webowe (test penetracyjny runtime) | Domyślnie brak. ARTEX tylko na wyraźne żądanie, na dostarczonej przez użytkownika i sprawdzonej platformie ARTEX, w granicach autoryzowanego celu i zakresu wykonania |
 
 Testowanie runtime nie ma dołączonego silnika: umiejętność nie instaluje, nie buduje ani nie wdraża platformy ARTEX. Bez wyraźnego żądania ARTEX, konkretnego testowego wdrożenia webowego i sprawdzonej platformy workflow podaje brakujący warunek wstępny, zapisuje etap runtime jako `skipped` i kontynuuje pozostałe wybrane operacje.
 
-Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania problemów w lokalnej piaskownicy. Nie dodaje kolejnego skanera ani nie dowodzi większej trafności wykrywania.
+Umiejętność `security-audit` od Cloudflare to opcjonalny silnik, używany w jednym sprawdzonym commicie; [oma-security](./agents.md#oma-security) wyjaśnia, dlaczego skanery ją oznaczają. Lokalne odtwarzanie działa w piaskownicy według zasad `oma-security`.
 
 **Kroki:**
 
@@ -304,7 +297,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 **Zasoby:** `deepsec-setup.md`, `deepsec-scanning.md`, `deepsec-config.md` i `deepsec-matchers.md` dotyczą Deepsec. `cisco-source.md`, `skill-scanning.md`, `mcp-scanning.md` i `artex.md` dotyczą pozostałych silników. `findings-contract.md`, `validation.md` i `ci.md` określają wspólne reguły dotyczące dowodów, weryfikacji i bramek. Wszystkie zasoby znajdują się w `.agents/skills/oma-security/resources/`.
 
-**Reguły:** Nie umieszczaj poświadczeń w raportach ani kontroli wersji. Traktuj kod źródłowy i wyniki skanerów jako niezaufane dane wejściowe. Odtwarzaj problemy lokalnie w piaskownicy systemu operacyjnego; ogranicz ruch ARTEX do autoryzowanego zakresu środowiska wykonawczego. Nieudane, częściowe lub pominięte skany oraz nieskuteczne próby wykorzystania podatności nie dowodzą, że cel jest bezpieczny. Ustalenie `confirmed` wymaga niezależnej weryfikacji i zaobserwowanego dowodu na zapisanej rewizji lub wdrożeniu; samo potwierdzenie statyczne pozostaje `needs_validation`.
+**Reguły:** Nie umieszczaj poświadczeń w raportach ani kontroli wersji. Traktuj kod źródłowy i wyniki skanerów jako niezaufane dane wejściowe. Odtwarzaj problemy lokalnie w piaskownicy systemu operacyjnego; ogranicz ruch ARTEX do autoryzowanego zakresu środowiska wykonawczego. Nieudane, częściowe lub pominięte skany oraz nieskuteczne próby wykorzystania podatności nie dowodzą, że cel jest bezpieczny. Ustalenie `confirmed` wymaga niezależnej weryfikacji na zapisanej rewizji lub wdrożeniu i jest oznaczone jako „reproduced” lub „not executed”; gdy brakuje rozstrzygającego faktu, pozostaje `needs_validation`.
 
 **Kiedy używać:** Skanowanie bezpieczeństwa kodu źródłowego, umiejętności agentów lub komponentów MCP; triage i weryfikacja ustaleń; bramki bezpieczeństwa CI; albo ograniczony test penetracyjny wdrożenia testowego na platformie ARTEX, którą już obsługujesz. Użyj `/review` do szerszego przeglądu jakości kodu, dostępności i wydajności.
 
@@ -316,7 +309,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/debug`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
-**Kroki:** Zbierz informacje o błędzie -> odtwórz (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> zdiagnozuj przyczynę źródłową (Serena REPL `s.lsp.find_referencing_symbols` do prześledzenia ścieżki wykonania) -> zaproponuj minimalną poprawkę (wymagana zgoda użytkownika) -> zastosuj poprawkę i napisz test regresji -> przeskanuj podobne wzorce (możesz uruchomić subagenta debug-investigator, gdy zakres przekracza 10 plików) -> udokumentuj błąd w pamięci.
+**Kroki:** Zbierz informacje o błędzie -> odtwórz (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> zdiagnozuj przyczynę źródłową (Serena REPL `s.lsp.find_referencing_symbols` do prześledzenia ścieżki wykonania) -> zaproponuj minimalną poprawkę (pyta tylko wtedy, gdy brakuje decyzji) -> napisz test regresji, który nie przechodzi, i zastosuj poprawkę -> przeskanuj podobne wzorce (możesz uruchomić subagenta debug-investigator, gdy zakres przekracza 10 plików) -> zapisz raport błędu w `.agents/results/bugs/`.
 
 **Kryteria uruchomienia subagenta:** Błąd obejmuje wiele domen, zakres skanowania przekracza 10 plików albo potrzebne jest głębokie śledzenie zależności.
 
@@ -334,7 +327,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 2. **Ustal zakres i kontekst:** Sklasyfikuj żądany wynik: ustalenia (audyt), dokument systemu designu, kierunek redesignu albo tokeny. Odczytaj żądanie, istniejący `DESIGN.md`, `.design-context.md`, jeśli istnieje, materiały marki, obsługiwane języki i UI, którego dotyczy zadanie. Dla istniejącej strony lub aplikacji załaduj `redesign-protocol.md` i przed zaproponowaniem zmian ustal Preserve albo Overhaul. Workflow pyta tylko o wybór, który istotnie zmienia wynik i na który nie odpowiadają żądanie, artefakty ani baza kodu. `.design-context.md` jest tworzony lub aktualizowany tylko wtedy, gdy decyzję wsparł rzeczywisty etap rozpoznania.
 3. **Dobierz wytyczne i zbierz referencje:** Wybierz jednego dostawcę dla operacji przez `external-design-skills.md` (Interface Design, Taste albo Impeccable). Zadanie wyłącznie dokumentacyjne lub dotyczące kontraktu tokenów pozostaje lokalne. Opcjonalne dane wejściowe ładują się tylko wtedy, gdy zadanie ich wymaga: żądany seed dostawcy (`getdesign-fetcher.md`), żądana operacja Stitch (`stitch-integration.md`), grafika i placeholdery (`asset-strategy.md`) albo powierzchnia zbudowana wokół tabeli danych lub siatki (`data-grid.md`). Niedostępna integracja jest zgłaszana jako ograniczenie dowodów, a nie po cichu zastępowana.
 4. **Zdecyduj o kierunku:** Zastosuj wybrane wytyczne do dowodów z projektu. Alternatywne kierunki są przedstawiane tylko wtedy, gdy nierozstrzygnięty wybór istotnie wpływa na wynik; istniejący kierunek i autoryzacja wystarczają, gdy go rozstrzygają.
-5. **Przygotuj artefakt:** System designu tworzy lub aktualizuje `DESIGN.md` zgodnie z `design-md-spec.md`, zachowując wszystkie dziewięć sekcji, w tym sekcję 9 (Agent Prompt Guide). Tokeny są zgodne z `design-tokens.md` i mapują role semantyczne na istniejący system tokenów i format motywu projektu. Audyt zwraca ustalenia ze sprawdzonym miejscem, dowodem, skutkiem i rekomendacją i niczego nie edytuje.
+5. **Przygotuj artefakt:** System designu tworzy lub aktualizuje `DESIGN.md` zgodnie z `design-md-spec.md`: tokeny projektowe we front matter (format DESIGN.md od Google), potem jego sekcje i Agent Prompt Guide. Tokeny są zgodne z `design-tokens.md` i mapują role semantyczne na istniejący system tokenów i format motywu projektu. Audyt zwraca ustalenia ze sprawdzonym miejscem, dowodem, skutkiem i rekomendacją i niczego nie edytuje.
 6. **Zweryfikuj i przekaż:** Uruchom odpowiednie kontrole z `checklist.md` i wskaż, co zostało sprawdzone. Zaraportuj dostarczone artefakty, wybraną trasę i jej pochodzenie, wyniki weryfikacji i pozostałe ograniczenia, a następnie przekaż implementację do `oma-frontend` (web) lub `oma-mobile` (natywnie).
 
 **Ograniczenia:** Każdy kierunek mieści się w ramach marki projektu, pokrycia fontów CJK tam, gdzie te języki są obsługiwane, istniejącego stosu implementacyjnego, responsywnego zachowania od najmniejszego obsługiwanego viewportu oraz WCAG AA, chyba że projekt wyznacza ostrzejszy cel. Kontrole wymagające wyrenderowanej implementacji są określane, ale przy pracy wyłącznie na dokumentach pozostają nieuruchomione.
@@ -355,21 +348,21 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 ### /convert {#convert}
 
-**Opis:** Konwertuj plik z jednego formatu na inny, kierując go według kategorii mediów. **Dokumenty** (PDF przez `opendataloader-pdf`/`oma-pdf`; HWP/HWPX/HWPML przez `kordoc`/`oma-hwp`) są wyodrębniane do Markdownu. Pliki **obrazów**, **wideo** i **audio** są transkodowane do formatu docelowego przez `ffmpeg` (już dostarczone dla `oma-video`).
+**Opis:** Konwertuj plik z jednego formatu na inny, kierując go według kategorii mediów. **Dokumenty** (PDF przez `opendataloader-pdf`/`oma-pdf`; HWP/HWPX/HWPML/DOCX/XLSX/PPTX przez `kordoc`/`oma-hwp`) są wyodrębniane do Markdownu. Pliki **obrazów**, **wideo** i **audio** są transkodowane do formatu docelowego przez `ffmpeg` (już dostarczone dla `oma-video`).
 
 **Słowa kluczowe wyzwalające:** Brak (wywoływany jawnie ze ścieżką pliku wejściowego).
 
-**Kroki:** Zweryfikuj wejście i skieruj według kategorii (dokument `.pdf`/`.hwp*`; obraz `.jpg`/`.png`/`.webp`/…; wideo `.mp4`/`.mov`/…; audio `.mp3`/`.wav`/…) -> rozstrzygnij format docelowy (dokument domyślnie = Markdown; media = jawne `--to`) -> konwertuj (PDF: `uvx opendataloader-pdf`, skany używają hybrydowego OCR; HWP: `bunx kordoc@latest`; media: `ffmpeg`) -> normalizuj dokumenty (PDF: `uvx mdformat`; HWP: `flatten-tables.ts`) -> zweryfikuj (odczytaj Markdown / media `ffprobe`) -> zaraportuj format źródło→cel oraz wybory jakości/kodeka.
+**Kroki:** Zweryfikuj wejście i skieruj według kategorii (dokument `.pdf`/`.hwp*`/`.docx`/`.xlsx`/`.pptx`; obraz `.jpg`/`.png`/`.webp`/…; wideo `.mp4`/`.mov`/…; audio `.mp3`/`.wav`/…) -> rozstrzygnij format docelowy (dokument domyślnie = Markdown; media = jawne `--to`) -> konwertuj (PDF: `uvx opendataloader-pdf`, skany używają kordoc albo hybrydowego OCR; HWP/Office: `bunx kordoc@latest --table-format gfm`; media: `ffmpeg`) -> zweryfikuj (odczytaj Markdown / media `ffprobe`) -> zaraportuj format źródło→cel oraz wybory jakości/kodeka.
 
 **Reguły:** Kieruj według kategorii — nigdy nie uruchamiaj konwertera dokumentów na pliku multimedialnym ani odwrotnie. Domyślna lokalizacja wyniku to ten sam katalog co plik wejściowy. Raportuj wybory jakości/kodeka dla mediów (transkodowanie nie jest bezstratne). Nigdy nie pomijaj kroków. Język odpowiedzi wynika z `.agents/oma-config.yaml`.
 
-**Kiedy używać:** Konwersja dokumentów PDF lub koreańskiej rodziny HWP do Markdownu na potrzeby zasilania LLM/RAG albo transkodowanie obrazów (jpg→webp/png), wideo (mov→mp4, mp4→gif) i audio (wav→mp3) między formatami.
+**Kiedy używać:** Konwersja dokumentów PDF, z rodziny HWP lub Office do Markdownu na potrzeby zasilania LLM/RAG albo transkodowanie obrazów (jpg→webp/png), wideo (mov→mp4, mp4→gif) i audio (wav→mp3) między formatami.
 
 ---
 
 ### /docs {#docs}
 
-**Opis:** Wykrywanie dryfu dokumentacji i synchronizacja przez `oma-docs`. Tryb verify znajduje uszkodzone odwołania w całym Markdownie repozytorium (domyślne glob `**/*.md`); tryb sync proponuje poprawki per dokument dla stron dotkniętych diffem gita. Wykonuje się inline (bez uruchamiania subagentów); wszyscy dostawcy wywołują bezpośrednio `oma docs`.
+**Opis:** Wykrywanie dryfu dokumentacji i synchronizacja przez `oma-docs`. Tryb verify znajduje uszkodzone odwołania w całym Markdownie repozytorium (domyślne glob `**/*.{md,mdx}`); tryb sync proponuje poprawki per dokument dla stron dotkniętych diffem gita. Wykonuje się inline (bez uruchamiania subagentów); wszyscy dostawcy wywołują bezpośrednio `oma docs`.
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/docs`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
@@ -377,7 +370,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 **Reguły:** Nigdy nie stosuj automatycznie poprawek sync (wymagane potwierdzenie `[y]` per dokument). Nigdy nie modyfikuj `.agents/` (SSOT). Jeśli brakuje `oma docs`, wypisz wskazówkę instalacji i zakończ — nie przechodź do ręcznych grepów.
 
-**Pliki odczytywane:** docelowy Markdown (`**/*.md` albo żądany glob), `git diff` dla `changedFiles` w sync.
+**Pliki odczytywane:** docelowy Markdown (`**/*.{md,mdx}` albo żądany glob), `git diff` dla `changedFiles` w sync.
 **Pliki zapisywane:** `docs/generated/doc-refs.json` (zawsze regenerowany przez verify), `docs/generated/url-drift.json` (gdy uruchamia się kontrola URL-i), zatwierdzone poprawki dokumentacji (po `[y]` w sync).
 
 **Kiedy używać:** Sprawdzanie, czy dokumentacja nadal odpowiada bazie kodu (uszkodzone ścieżki plików, polecenia CLI, klucze konfiguracji, zmienne środowiskowe), albo proponowanie poprawek po zmianie kodu.
@@ -390,7 +383,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 **Słowa kluczowe wyzwalające:** Brak. Uruchom go przez `/recap`. Hook słów kluczowych nie otwiera tego workflowu na podstawie zdania.
 
-**Kroki:** Wykryj tryb i rozstrzygnij zakres (`daily` domyślnie z dzisiejszą datą; `period`, gdy wyrażenia typu "this week" / "지난 7일" rozstrzygają się do `--window Nd`) -> wyodrębnij filtr `--tool` tylko, gdy użytkownik jawnie wymienia narzędzia (`grok, claude, codex, qwen, cursor, antigravity`) -> preflight (`command -v oma`) -> uruchom `oma recap --json` (daily: `--date YYYY-MM-DD` albo pominięte; period: `--window 7d` / `30d`) -> zsyntetyzuj i zapisz w kontrakcie umiejętności (próg tematu 15 minut, szablon dzienny albo wielodniowy) -> zaraportuj TL;DR w 3 punktach i ścieżkę zapisu.
+**Kroki:** Wykryj tryb i rozstrzygnij zakres (`daily` domyślnie z dzisiejszą datą; `period` dla okresu kalendarzowego, np. "this week", albo przesuwanego, np. "지난 7일") -> wyodrębnij filtr `--tool` tylko, gdy użytkownik jawnie wymienia narzędzia (`grok, claude, codex, qwen, cursor, antigravity`) -> uruchom `oma recap --json` (daily: `--date YYYY-MM-DD`; okres kalendarzowy lub zakres dat: `--since` / `--until`; okres przesuwany: `--window 7d` / `30d`) -> zsyntetyzuj i zapisz w kontrakcie umiejętności (próg tematu 15 minut, szablon dzienny albo wielodniowy) -> zaraportuj TL;DR w 3 punktach i ścieżkę zapisu.
 
 **Reguły:** Nigdy nie modyfikuj `.agents/` (SSOT). Nigdy nie tłumacz automatycznie terminów technicznych (nazw projektu, narzędzi, flag CLI) w zapisanym podsumowaniu. Nie twórz podsumowania, gdy nie ma źródła.
 
@@ -408,7 +401,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 **Słowa kluczowe wyzwalające:** Brak (wyłączone z automatycznego wykrywania).
 
 <!-- oma-docs:ignore-start -->
-**Kroki:** Wykryj (przeskanuj manifesty: pyproject.toml, package.json, Cargo.toml, pom.xml, go.mod, mix.exs, Gemfile, *.csproj, Package.swift, *.xcodeproj, pubspec.yaml) -> potwierdź (wyświetl wykryty stos i uzyskaj potwierdzenie użytkownika) -> wygeneruj (`stack/stack.yaml`, `stack/tech-stack.md`, `stack/snippets.md` z 8 wymaganymi wzorcami, a dla backendu `stack/api-template.*`; stos mobile trzyma fragment usługi API lub repozytorium w `stack/snippets.md`) -> zweryfikuj.
+**Kroki:** Wykryj (`oma stack detect --json` czyta manifesty ze wszystkich folderów) -> przedstaw (pokaż każdą część i pytaj tylko o to, co niepewne) -> wygeneruj (`stack/stack.yaml`, `stack/tech-stack.md`, `stack/snippets.md` z 8 wymaganymi wzorcami, a dla backendu `stack/api-template.*`; stos mobile trzyma fragment usługi API lub repozytorium w `stack/snippets.md`) -> zweryfikuj.
 <!-- oma-docs:ignore-end -->
 
 **Wynik:** Pliki w katalogu `stack/` rozstrzygniętej umiejętności domenowej (np. `.agents/skills/oma-backend/stack/` albo `.agents/skills/oma-mobile/stack/`). Nie modyfikuje SKILL.md ani `resources/`.
@@ -423,7 +416,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 **Kroki:**
 1. **Rozstrzygnij brief i tryb:** wybierz `shorts` (9:16), `explainer` (16:9) albo `demo` (nagranie ekranu wykonane przez człowieka i dostarczone przez `--capture`); zastosuj domyślne wartości trybu, które można nadpisać flagami.
-2. **Skomponuj skrypt:** wygeneruj sceny i narrację (LLM, gdy istnieje klucz, w przeciwnym razie deterministyczny zarys z briefu).
+2. **Skomponuj skrypt:** Agent pisze sceny i narrację i przekazuje je przez `--script <path>`. Bez tego pliku CLI tworzy deterministyczny zarys z briefu. CLI nie wywołuje żadnego LLM.
 3. **Zsyntetyzuj zasoby:** narracja przez `oma-voice`, wizualia domyślnie przez `oma-image`, dopasowanie napisów bez klucza, a dla `demo` wczytane nagranie wykonane przez człowieka. Klatka `oma-slide` jest używana tylko dla sceny, której `visual.ref` wskazuje istniejący katalog talii; wizualia stock (Pexels) są dostępne przez `--visual stock`, gdy ustawiony jest ich klucz. `--source web --url` dodaje wyłącznie kontekst URL; CLI nie otwiera ani nie nagrywa przeglądarki. Każdy dostawca przechodzi do deterministycznego fallbacku.
 4. **Zbuduj render-spec:** zapisz `render-spec.json` (granicę determinizmu) i zasoby w katalogu uruchomienia.
 5. **Renderuj:** uruchom zarządzany projekt HyperFrames (albo MoneyPrinterTurbo) jako podproces. Zwykły błąd kompozytora lub toolchainu kończy przebieg niepowodzeniem; deterministyczny placeholder jest dostępny wyłącznie przez jawny tryb mock/test (`OMA_VIDEO_MOCK=1`). Przebieg `demo` wymaga `--polish`, aby przepuścić nagranie przez kompozycję `Demo`, w której dane osobowe są maskowane; bez tej opcji wynikowy plik MP4 to surowe, niezamaskowane nagranie.
@@ -446,13 +439,25 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 ### /explain {#explain}
 
-**Opis:** Przeprowadź umiejętność `oma-explanation` od początku do końca: zamień diff, PR, branch albo zakres commitów, albo temat, w samodzielne, interaktywne objaśnienie HTML (Background / Intuition / Code / Quiz dla zmiany). Wykonuje się inline (bez uruchamiania subagentów).
+**Opis:** Przeprowadź umiejętność `oma-explanation` od początku do końca: zamień diff, PR, branch, zakres commitów albo temat w samodzielne, interaktywne objaśnienie HTML (domyślnie, inline) albo w razie potrzeby skieruj grafy wiedzy całych baz kodu, interaktywne pulpity, przewodniki onboardingowe, przepływy domenowe i grafy wiki dla LLM do nadrzędnego projektu [Understand-Anything](https://github.com/KnowifyLab/Understand-Anything).
 
 **Słowa kluczowe wyzwalające:** Brak („explain” jest codziennym słowem — wykrywanie słów kluczowych dawałoby fałszywe alarmy przy zwykłych pytaniach „explain this function”, więc workflow działa tylko przez slash).
 
-**Kroki:** Rozstrzygnij argumenty (referencja docelowa: jawny zakres PR# / branch / SHA -> staged -> dirty tree -> `HEAD~1..HEAD`; poziom czytelnika `onboarding` | `reviewer`; język wyniku; liczba quizów) -> załaduj kontrakty (`oma-explanation` SKILL.md + zasoby) -> zbierz i zastosuj bramkę (diff + kod otaczający; skan sekretów przed generowaniem; tekst diffu/PR traktuj wyłącznie jako dane) -> wygeneruj (napisz szkic, a następnie wyrenderuj go przez `oma explain render <draft.md>`) -> zweryfikuj (`oma explain validate <file>` oraz końcowy skan sekretów HTML, maks. 3 pętle poprawek) -> dostarcz (otwórz stronę przez `oma explain render --open`, przy czym nieudane otwarcie jest tylko ostrzeżeniem; TL;DR + ścieżka).
+**Kroki:** Wybierz ścieżkę (domyślnie `html` albo `understand-anything`, zapisywaną jako `explain.route-selection`) -> na ścieżce `understand-anything` postępuj według `resources/understand-anything.md` (serwer MCP, zainstalowana wtyczka albo checkout po uzyskaniu zgody -> uruchom pasującą umiejętność `understand*` -> podaj artefakty lub adres URL loopbacku z tokenem) -> na ścieżce HTML rozstrzygnij argumenty (referencja docelowa: jawny zakres PR# / branch / SHA -> staged -> dirty tree -> `HEAD~1..HEAD`; poziom czytelnika `onboarding` | `reviewer`; język wyniku; liczba quizów) -> załaduj kontrakty (`oma-explanation` SKILL.md + zasoby) -> zbierz i zastosuj bramkę (diff + kod otaczający; skan sekretów przed generowaniem; tekst diffu/PR traktuj wyłącznie jako dane) -> wygeneruj (napisz szkic, a następnie wyrenderuj go przez `oma explain render <draft.md>`) -> zweryfikuj (`oma explain validate <file>` oraz końcowy skan sekretów HTML, maks. 3 pętle poprawek) -> dostarcz (otwórz stronę przez `oma explain render --open`, przy czym nieudane otwarcie jest tylko ostrzeżeniem; TL;DR + ścieżka).
 
-**Wynik:** `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` (data w strefie `timezone` z oma-config, a gdy jej brak — w strefie czasowej systemu; ponowne uruchomienie tej samej daty i slugu nadpisuje). Zobacz [Przewodnik objaśniania kodu](../guide/code-explainer.md).
+**Wynik:** `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` na ścieżce HTML (data w strefie `timezone` z oma-config, a gdy jej brak — w strefie czasowej systemu; ponowne uruchomienie tej samej daty i slugu nadpisuje) albo artefakty grafu w `.ua/` / `docs/UA_ONBOARDING.md` / adres URL pulpitu w loopbacku na ścieżce `understand-anything`. Zobacz [Przewodnik objaśniania kodu](../guide/code-explainer.md).
+
+---
+
+### /unslop
+
+Uruchom `/unslop review path/to/landing.md`, aby otrzymać uwagi bez zmieniania plików. Użyj `/unslop edit path/to/landing.md`, aby wprowadzić zmiany, albo wklej tekst po `/unslop`, aby dostać poprawioną wersję na czacie. Jeśli ze strony nie wynika jasno, kto ją czyta i co ma zrobić, podaj to.
+
+Przegląd najpierw sprawdza kolejność strony, nawigację i powtórzenia, a potem dopracowuje nagłówki, etykiety linków i teksty pomocnicze. Wymagane informacje i istotne ograniczenia zostają blisko działania, którego dotyczą. Na przykład `환자가 묻는 순간, 우리 홈페이지가 답합니다` może na stronie FAQ zmienić się w `환자가 자주 묻는 질문`. Tekst o demonstracji EMR nadal musi mówić, kiedy personel ma sam skopiować i wkleić szkic.
+
+Design, frontend, aplikacje mobilne, QA i lokalizacja produktu korzystają z tego samego przewodnika, gdy praca obejmuje teksty. Workflow jest dostępny w instalacjach z `oma-unslop`, w tym w presetach Frontend i Content. Jeśli host ma selektor umiejętności, wybierz `unslop`.
+
+W checkoucie kodu źródłowego OMA polecenie `oma skill eval --skill oma-unslop --live` uruchamia syntetyczne przypadki tekstów ze skonfigurowanym agentem oceniającym. CI sprawdza punktację fixtures i wykrywanie workflowu bez wywoływania modelu.
 
 ---
 
@@ -462,7 +467,7 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 |--------|--------|-----------|
 | **Czym są** | Wiedza agenta (co agent wie) | Procesy orkiestracji (jak agenci współpracują) |
 | **Lokalizacja** | `.agents/skills/oma-{name}/` | `.agents/workflows/{name}.md` |
-| **Aktywacja** | Host dopasowuje nazwę i opis umiejętności; skill injector może dodać podpowiedzi | Komenda slash. `oma-mode`, `ultrawork` i `work` uruchamiają się też, gdy prompt wymienia nazwę trybu |
+| **Aktywacja** | Host dopasowuje nazwę umiejętności, a większość hostów także opis; skill injector może dodać podpowiedzi | Komenda slash. `oma-mode`, `ultrawork` i `work` uruchamiają się też, gdy zdanie wywołuje tryb po nazwie |
 | **Zakres** | Wykonanie w jednej domenie | Wielokrokowe, często wieloagentowe |
 | **Przykłady** | „Zbuduj komponent React” | „Zaplanuj funkcję -> zbuduj -> przejrzyj -> zatwierdź” |
 
@@ -474,9 +479,9 @@ Metodyka audytu Cloudflare służy do niezależnej weryfikacji i odtwarzania pro
 
 oh-my-agent używa hooka `UserPromptSubmit` uruchamianego przed przetworzeniem każdej wiadomości użytkownika. Ustawienia dostawcy rejestrują jeden wpis `<hookDir>/oma-hook.sh --vendor <v> --event <e>`, który kieruje do `oma hook run`, gdzie łańcuch handlerów działa w procesie. Łańcuch składa się z:
 
-1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, wbudowane w plik binarny `oma`): tabela `workflows` kieruje słowami kluczowymi wyłącznie do `oma-mode`, `ultrawork` i `work`, i to tylko po jawnej nazwie każdego trybu. Podpowiedzi słów kluczowych umiejętności znajdują się w tym samym pliku i pozostają bez zmian.
-2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): logika TypeScript skanująca wejście użytkownika względem tych jawnych nazw i wstrzykująca kontekst aktywacji workflowu.
-3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): egzekwuje wykonywanie workflowu trwałego przez sprawdzanie aktywnych plików stanu i ponowne wstrzykiwanie kontekstu workflowu.
+1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, wbudowane w plik binarny `oma`): tabela `workflows` kieruje słowami kluczowymi wyłącznie do `oma-mode`, `ultrawork` i `work`, i to tylko po jawnej nazwie każdego trybu. Podpowiedzi słów kluczowych umiejętności znajdują się w tym samym pliku.
+2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): logika TypeScript szukająca tych nazw w wejściu użytkownika i wstrzykująca kontekst aktywacji workflowu. Obok niej `workflow-call.ts` odróżnia wywołanie trybu od samej wzmianki o jego nazwie.
+3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): działa przy `Stop` i egzekwuje wykonywanie workflowu trwałego: dopóki plik stanu jest aktywny, odsyła agenta do pracy.
 
 ### Przepływ wykrywania {#detection-flow}
 
@@ -485,8 +490,8 @@ oh-my-agent używa hooka `UserPromptSubmit` uruchamianego przed przetworzeniem k
 3. Hook oczyszcza wejście (usuwa bloki kodu, ciągi w cudzysłowach i wklejone bloki echo systemu), a następnie skanuje listy słów kluczowych `workflows` w `.agents/hooks/core/triggers.json`. Listy te zawierają wyłącznie jawne nazwy `oma-mode`, `ultrawork` i `work`.
 4. Jeśli znaleziono dopasowanie, sprawdź, czy wejście pasuje do wzorców informacyjnych
 5. Jeśli jest informacyjne (np. „what is ultrawork?”), odfiltruj je (workflow nie zostaje wyzwolony)
-6. Jeśli pasuje jawna nazwa, wstrzyknij `[OMA WORKFLOW: {workflow-name}]` i poleć agentowi natychmiast rozpocząć ten workflow. Gdy pasuje kilka jawnych nazw, wygrywa najdłuższe słowo kluczowe, a następnie to, które występuje wcześniej
-7. To samo jawne dopasowanie zapisuje plik stanu trybu trwałego. Wymienienie trybu w krótkim pytaniu nadal go uruchamia (`ultrawork로 해줄래?`). Pytanie o sam tryb (`What is ultrawork?`) go nie uruchamia
+6. Jeśli zdanie wywołuje tryb („use ultrawork for this”, „work 모드로 고쳐줘”), wstrzyknij `[OMA WORKFLOW: {workflow-name}]` i poleć agentowi natychmiast rozpocząć ten workflow. Zdanie, które tylko wspomina nazwę („ultrawork is slow”, „Add a work mode toggle”), niczego nie wyzwala. Gdy wywołanych jest kilka nazw, wygrywa najdłuższa, a następnie ta, która występuje wcześniej
+7. To samo wywołanie zapisuje plik stanu trybu trwałego. Wymienienie trybu w krótkim pytaniu nadal go uruchamia (`ultrawork로 해줄래?`). Pytanie o sam tryb (`What is ultrawork?`) go nie uruchamia
 8. Agent odczytuje wstrzyknięty znacznik i ładuje odpowiadający plik workflowu z `.agents/workflows/`
 
 ### Konwencja sekcji językowych {#language-section-convention}
@@ -501,7 +506,7 @@ oh-my-agent używa hooka `UserPromptSubmit` uruchamianego przed przetworzeniem k
 
 Każda sekcja jest zawsze ładowana: użytkownicy piszą prompty w języku, w którym myślą, a ustawienie `language` w `.agents/oma-config.yaml` steruje wyłącznie językiem odpowiedzi. Słowo kluczowe zapisane w jednym języku może pasować tylko do promptu zawierającego to pismo, więc scalenie wszystkich sekcji nie może wyzwolić workflowu w niepowiązanych promptach.
 
-Granice słów zależą wyłącznie od samego słowa kluczowego, nigdy od `language`: słowa kluczowe ASCII dopasowują się tylko jako całe słowa (więc „work” nie pasuje do „network”, a „ulw” nie pasuje do dłuższego identyfikatora), natomiast słowa kluczowe zawierające tekst spoza ASCII dopasowują się jako podciągi, ponieważ partykuły w językach CJK doklejają się bezpośrednio do słowa („디버그해줘”).
+Granice słów zależą wyłącznie od samego słowa kluczowego, nigdy od `language`: słowa kluczowe ASCII dopasowują się tylko jako całe słowa (więc „work” nie pasuje do „network”, a „ulw” nie pasuje do dłuższego identyfikatora), natomiast słowa kluczowe zawierające tekst spoza ASCII dopasowują się jako podciągi, ponieważ partykuły w językach CJK doklejają się bezpośrednio do słowa („디버그해줘”). Jeśli takie słowo kluczowe zaczyna się od słowa ASCII, ta strona zachowuje granicę: „work 모드” nie zostanie znalezione w „network 모드”.
 
 ### Filtrowanie wzorców informacyjnych {#informational-pattern-filtering}
 
@@ -537,26 +542,31 @@ Workflowy trwałe (oma-mode, ultrawork, work) tworzą pliki stanu w `.agents/sta
 └── work-state-{sessionId}.json
 ```
 
-`{sessionId}` to ID sesji hosta, więc równoległe sesje nie współdzielą pliku. Plik zapisuje nazwę workflowu, ID sesji, czas aktywacji i licznik wzmocnień, a po `oma goal set` także kontrakt celu. Postęp faz jest przechowywany w plikach pamięci, takich jak `session-ultrawork.md`, a nie tutaj.
+`{sessionId}` to ID sesji hosta, więc równoległe sesje nie współdzielą pliku. Plik zapisuje nazwę workflowu, ID sesji, czas aktywacji, ostatnią aktywność i licznik wzmocnień, a po `oma goal set` także kontrakt celu. Postęp faz jest przechowywany w plikach pamięci, takich jak `session-ultrawork-*.md`, a nie tutaj.
 
 ### Wzmocnienie {#reinforcement}
 
-Gdy aktywny jest workflow trwały, hook `persistent-mode.ts` wstrzykuje `[OMA PERSISTENT MODE: {workflow-name}]` do każdej wiadomości użytkownika. Dzięki temu workflow kontynuuje działanie także między turami rozmowy.
+Gdy aktywny jest workflow trwały, hook `persistent-mode.ts` blokuje zatrzymanie i odpowiada komunikatem `[OMA PERSISTENT MODE: {workflow-name}]`: przeczytaj workflow ponownie i kontynuuj od pierwszego kroku bez wyniku. Po 5 blokadach bez wiadomości od Ciebie pozwala sesji się zatrzymać i zapisuje workflow jako nieudany.
+
+Nie blokuje ani nie liczy, dopóki sesja czeka: jej subagenci lub polecenia w tle jeszcze działają, sesja ustawiła sobie jednorazowe wybudzenie, użytkownik poprosił ją, żeby poczekała, albo sesja działa [w Orca](./parallel-execution.md#inside-orca), gdzie workery są osobnymi sesjami.
 
 ### Kontrakt celu (opcjonalna bramka zatrzymania + budżet) {#goal-contract-optional-stop-gate-budget}
 
 `oma goal set` dołącza mechaniczny kontrakt ukończenia do aktywnego workflowu trwałego:
 
-- `--gate typecheck|test|lint`: hook Stop pozwala zakończyć sesję **wyłącznie wtedy, gdy przejdzie skrypt tego pakietu w package.json** (uruchamiany jako tablica argv, bez powłoki; polecenia dowolnego formatu są celowo odrzucane). Po błędzie blokuje z końcówką wyjścia; błędy i timeouty liczą się do limitu wzmocnienia, więc czerwona bramka nie może blokować wiecznie.
+- `--gate typecheck|test|lint`: hook Stop pozwala zakończyć sesję **wyłącznie wtedy, gdy przejdzie skrypt tego pakietu w package.json** (uruchamiany jako tablica argv, bez powłoki; polecenia dowolnego formatu są celowo odrzucane). Po błędzie blokuje z końcówką wyjścia; błędy i timeouty liczą się do limitu wzmocnienia, więc czerwona bramka nie może blokować wiecznie. Bramka, która przechodzi, kończy workflow bez względu na to, w którym jest miejscu, więc ustaw ją dopiero pod koniec. `/work` i `/ultrawork` robią to w ostatnim kroku, używając `typecheck` lub `lint`, jeśli projekt ma taki skrypt i on przechodzi.
 - `--budget-minutes <n>`: budżet czasu zegarowego od aktywacji. Po przekroczeniu dezaktywuje workflow i pozwala na uczciwe częściowe zatrzymanie, zapisane w śladzie zdarzeń sesji.
+- `--end partial|failed --reason <text>`: kończy przebieg, który limit albo brak uprawnienia zatrzymał przed ukończeniem. Następne zatrzymanie kończy workflow bez uruchamiania bramki i zapisuje go jako nieudany, wraz z powodem. `/work` i `/ultrawork` robią to w ostatnim kroku.
+
+Zanim bramka, która przeszła, albo `--end` zakończy workflow, hook raz pyta o decyzje, których przebieg nie zapisał, na przykład o werdykt rundy przeglądu. Które były wymagane, pokazują potwierdzenia uruchomień. To, czego brakuje jeszcze przy następnym zatrzymaniu, trafia do dziennika zdarzeń sesji jako `decision.missing`.
 
 Bez kontraktu tryb trwały zachowuje się jak opisano wyżej — kontrakt jest opcjonalny. Zobacz `goal set` w [referencji poleceń CLI](../cli-interfaces/commands.md#goal-set).
 
 ### Dezaktywacja {#deactivation}
 
-Aby dezaktywować workflow trwały, użytkownik mówi „workflow done” (albo jego odpowiednik w skonfigurowanym języku). To:
+Aby dezaktywować workflow trwały, użytkownik wysyła „stop”, „cancel”, „workflow done” albo to samo w dowolnym obsługiwanym języku, samo lub z ostatnim krokiem („stop and commit”). „Stop the dev server” prosi o coś innego i pozostawia workflow aktywny. „Wait”, „hold on” lub „pause” wstrzymuje go tylko do następnej wiadomości. Dezaktywacja:
 1. Usuwa plik stanu z `.agents/state/`
-2. Zatrzymuje wstrzykiwanie kontekstu trybu trwałego
+2. Pozwala sesji znów się zatrzymać
 3. Przywraca zwykłe działanie
 
 Workflow może także zakończyć się naturalnie, gdy wszystkie kroki zostaną ukończone i końcowa bramka przejdzie. Jeśli skonfigurowano bramkę przez `goal set`, przejście tej bramki dezaktywuje workflow automatycznie.
@@ -571,10 +581,10 @@ Workflow może także zakończyć się naturalnie, gdy wszystkie kroki zostaną 
 | Cel przekazany od początku do końca | `/oma-mode` → wybór trasy → kontynuacja do spełnienia warunku zakończenia → raport |
 | Złożony projekt wielodomenowy | `/work` → PM planuje → przegląd w autoryzowanym zakresie → uruchomienie agentów → przegląd QA → poprawki → raport |
 | Wykonanie ustalonego planu | `/plan` → podział zadań → `/work` → rozstrzygnięcie zależności → uruchomienie niezależnych zadań → weryfikacja każdego zadania → raport |
-| Dostarczenie o maksymalnej jakości | `/ultrawork` → PLAN (plan + 3 przeglądy) → IMPL → VERIFY (3 przeglądy) → REFINE (2 przeglądy + 3 działania refaktoryzacyjne) → SHIP (4 przeglądy) |
+| Dostarczenie o maksymalnej jakości | `/ultrawork` → PLAN (plan + 2 przeglądy) → IMPL → VERIFY (3 przeglądy) → REFINE (3 przeglądy + porządki) → SHIP (2 przeglądy); tylko te przeglądy, których wymaga zmiana |
 | Badanie błędu | `/debug` → reprodukcja → przyczyna źródłowa → minimalna poprawka → test regresji → skan podobnych wzorców |
 | Pipeline od designu do implementacji | `/brainstorm` → dokument designu → `/plan` → podział zadań → `/work` → implementacja równoległa → `/review` → `/scm` |
-| Konfiguracja nowej bazy kodu | `/deepinit` → AGENTS.md + ARCHITECTURE.md + `docs/` |
+| Konfiguracja nowej bazy kodu | `/deepinit` → AGENTS.md |
 
 ---
 

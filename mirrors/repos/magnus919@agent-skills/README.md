@@ -432,6 +432,10 @@ Operate Grafana OSS, Enterprise, and Cloud with version-aware discovery, decisio
 
 Search, download, and extract public-domain books from Project Gutenberg. Look up books by ID or keyword via gutendex, download plain-text and EPUB editions, strip licensing boilerplate, and classify fiction vs non-fiction. Ships a portable Python CLI with zero external dependencies.
 
+### [hardware-product-development](hardware-product-development/SKILL.md)
+
+Decide when a prototype is ready for tooling, pilot production or ramp. Connect physical revisions to factory tests, firmware compatibility and field support.
+
 ### [harness-engineering](harness-engineering/SKILL.md)
 
 Design, build, diagnose, and evolve agent harnesses across instructions, tools, environments, durable state, context, verification, recovery, and bounded loops. Ships safe scaffolding, structural audits, explicit check execution, and evidence-based improvement patterns.
@@ -523,6 +527,10 @@ Explicitly assess where a technology project stands, identify missing prerequisi
 ### [managing-editor](managing-editor/SKILL.md)
 
 Coordinate editorial work from intake through publication across news, books, journals, magazines, digital content, and organizational publishing. Includes decision-right mapping, quality and correction workflows, contributor communication, bounded subagent delegation, and reusable planning and release templates.
+
+### [manufacturing-sourcing](manufacturing-sourcing/SKILL.md)
+
+Compare factory offers, inspection terms and cash exposure with reusable RFQs and an offline landed-cost calculator.
 
 ### [meetings](meetings/SKILL.md)
 
@@ -641,7 +649,7 @@ Turn intended product outcomes into observable, governed evidence. Covers metric
 
 ### [product-design-and-ux](product-design-and-ux/SKILL.md)
 
-Turn validated evidence and approved product scope into traceable user-facing behavior: information architecture, plain-language content, task flows, applicable state and recovery models, interface contracts, authorized usability evidence, and observable engineering handoffs. Portable and framework-neutral; routes WCAG/ARIA depth to web-accessibility and formal software acceptance to spec-driven-development. Ships 10 focused references and 6 fillable templates.
+Turn validated evidence and approved product scope into traceable user-facing behavior: information architecture, plain-language content, task flows, applicable state and recovery models, interface contracts, authorized usability evidence, and observable engineering handoffs. Portable and framework-neutral; routes WCAG/ARIA depth to web-accessibility and formal software acceptance to spec-driven-development. Includes illustrated comparisons for judging visual hierarchy, density and interaction feedback.
 
 ### [product-discovery](product-discovery/SKILL.md)
 
@@ -674,7 +682,7 @@ Build and maintain outcome-based product roadmaps and portfolio views that seque
 
 ### [product-shaping](product-shaping/SKILL.md)
 
-Set appetites instead of estimates and shape raw ideas into bounded pitches before committing time: Basecamp's Shape Up method adapted for teams whose builders include AI agents. Covers appetite-setting, problem narrowing (grab-bag detection), breadboard/fat-marker solution sketching including non-UI work, five-ingredient pitches, betting with circuit breakers, discovered scopes with hill-state tracking, scope hammering, and hybrid-adaptation practices — budget currencies, batched steering, verification cost inside scope, and kill criteria for non-converging agent loops. Ships 6 reference files (including an independent-evidence anti-patterns record), 2 fillable templates (pitch, scope map), and 6 evals. Upstream of product-methodology; consumes validated problems from product-discovery.
+Shape raw ideas into bounded pitches with Basecamp’s Shape Up. Set an appetite, de-risk rabbit holes, use circuit breakers and hill charts, and limit agent build and review budgets. Use the [Simple, Lovable, Complete review](product-shaping/references/simple-lovable-complete.md) to cut scope while protecting the whole job, or decide to maintain a finished product.
 
 ### [product-strategy](product-strategy/SKILL.md)
 
@@ -784,6 +792,8 @@ Choose, validate, and operate a solo business within one founder's cash, time,
 distribution and support capacity. Connect customer evidence to a bounded offer,
 capacity-aware economics and a proceed/revise/stop decision, with primary-source
 research and routes to existing discovery, financial and operating skills.
+The [solo app launch guide](solo-startup/references/solo-app-launch.md) covers
+a first buyer, assisted delivery, one-time use and setup costs.
 
 ### [spec-driven-development](spec-driven-development/SKILL.md)
 

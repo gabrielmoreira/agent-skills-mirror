@@ -111,7 +111,8 @@ export function buildCloudBatch(store: string, config: Config, runId: string, re
       const label = labels.get(traceKey(trace));
       if (!label || label.decision !== 'keep') throw new Error(`cloud batch: missing keep decision for ${trace.trace_id}`);
       const chunks = chunkRendering(trace.trace_id, renderTrace(trace, loadRenderBudgets()));
-      const calls = readCalls(trace);
+      // Copied, because an excerpt cut from a tool result keeps the whole result in memory.
+      const calls = structuredClone(readCalls(trace));
       // Code's verdicts travel beside the calls; a session whose verdicts cannot be computed still uploads, with none.
       let verdicts: Verdict[] = [];
       try { verdicts = externalVerdicts(calls); }
@@ -135,7 +136,7 @@ export function buildCloudBatch(store: string, config: Config, runId: string, re
     catalogue: installedCatalogue(skillRoots(config)),
     usage_reads: readLessonReads(store, []).filter(read => selectedSessions.has(read.session_id)),
     usage_shown: readLessonsShown(store, []).filter(row => selectedSessions.has(row.session_id)),
-    outcome_summary: { adopted_units: skillImpact(skillRoots(config), existingTraces(store, () => false), readLabels(store), ledger) },
+    outcome_summary: { adopted_units: skillImpact(skillRoots(config), existingTraces(store), readLabels(store), ledger) },
     ...(includeHistory ? { history: {
       pages: readPages(store), lessons: readLessons(store),
       proposals: ledger.filter(row => row.type === 'proposal'),
@@ -144,15 +145,67 @@ export function buildCloudBatch(store: string, config: Config, runId: string, re
   };
 }
 
+// The cloud stores an upload in one database write, and a very large one takes that database down. A saved request
+// over this size (as sent) goes out as several runs, `<id>-part1` and on; only the first carries the history.
+const UPLOAD_BYTES = 25_000_000;
+// Returns the id of the run to send now. Sessions the cloud answered in an earlier run are left out: every night's
+// request repeats the open sessions of the last three days. A request with nothing else left is removed; one that
+// already fits keeps its id and its bytes.
+function fitUpload(staging: string, id: string, acknowledged: ReadonlySet<string>): string | undefined {
+  const path = join(staging, id, 'cloud-request.json');
+  const request: unknown = JSON.parse(readFileSync(path, 'utf8'));
+  if (!isObject(request) || !Array.isArray(request.halves)) return id;
+  const { halves, history, usage_reads: reads, usage_shown: shown, ...rest } = request;
+  const size = (value: unknown): number => Buffer.byteLength(JSON.stringify(value) ?? '');
+  const all = halves.filter(isObject).flatMap(half => (Array.isArray(half.sessions) ? half.sessions : []).filter(isObject)
+    .map(session => ({ harness: String(half.harness), session })));
+  const open = all.filter(({ harness, session }) => !acknowledged.has(`${harness}/${session.session_id}/${session.version}`));
+  if (open.length === all.length && size(request) <= UPLOAD_BYTES) return id;
+  if (!open.length) { unlinkSync(path); return undefined; }
+  const parts: (typeof open)[] = [[]];
+  let used = size(rest) + size(history);
+  for (const item of open) {
+    const bytes = size(item.session);
+    if (parts.at(-1)?.length && used + bytes > UPLOAD_BYTES) { parts.push([]); used = size(rest); }
+    parts.at(-1)?.push(item);
+    used += bytes;
+  }
+  parts.forEach((part, index) => {
+    const runId = `${id}-part${index + 1}`;
+    const ids = new Set(part.map(item => item.session.session_id));
+    const usage = (rows: unknown): unknown[] => (Array.isArray(rows) ? rows : []).filter(row => isObject(row) && ids.has(row.session_id));
+    writeJson(join(staging, runId, 'cloud-request.json'), { ...rest, run_id: runId,
+      halves: [...new Set(part.map(item => item.harness))].map(harness =>
+        ({ harness, sessions: part.filter(item => item.harness === harness).map(item => item.session) })),
+      usage_reads: usage(reads), usage_shown: usage(shown), ...(index === 0 && history ? { history } : {}) });
+  });
+  unlinkSync(path);
+  return `${id}-part1`;
+}
+
+// The id of the oldest saved request that has no answer yet, made ready to send.
+export function nextUpload(store: string, acknowledged: ReadonlySet<string> = new Set()): string | undefined {
+  const staging = join(store, reflectionFiles.staging);
+  for (const id of readdirSync(staging).sort()) {
+    if (!existsSync(join(staging, id, 'cloud-request.json')) || existsSync(join(staging, id, 'cloud-response.json'))) continue;
+    const ready = fitUpload(staging, id, acknowledged);
+    if (ready) return ready;
+  }
+  return undefined;
+}
+
+// Sends the oldest saved request that has no answer yet; `batch` is saved and sent only when there is none.
 export function sendCloudBatch(store: string, batch: {
   schema_version: number; run_id: string; halves: unknown; catalogue: unknown; usage_reads: unknown; usage_shown: unknown; outcome_summary: unknown;
-}, waitMs: number = limits.cloudWaitMs): CloudResponse {
-  const staging = join(store, reflectionFiles.staging);
-  const pending = readdirSync(staging).sort().find(id =>
-    existsSync(join(staging, id, 'cloud-request.json')) && !existsSync(join(staging, id, 'cloud-response.json')));
-  const directory = join(staging, pending ?? batch.run_id);
+} | undefined, waitMs: number = limits.cloudWaitMs, acknowledged: ReadonlySet<string> = new Set()): CloudResponse {
+  let id = nextUpload(store, acknowledged);
+  if (!id && batch) {
+    writeJson(join(store, reflectionFiles.staging, batch.run_id, 'cloud-request.json'), batch);
+    id = nextUpload(store, acknowledged);
+  }
+  if (!id) throw new Error('cloud batch: nothing to send');
+  const directory = join(store, reflectionFiles.staging, id);
   const requestPath = join(directory, 'cloud-request.json');
-  if (!pending) writeJson(requestPath, batch);
   // A half surrogate pair (from a session or an older truncation) is invalid JSON text for the sno CLI,
   // and a NUL (session text, older proposal signatures) is refused by the cloud's JSON column;
   // the same replacement on every send keeps a replayed request byte-identical.
@@ -268,7 +321,7 @@ export function applyCloudResponse(store: string, config: Config, response: Clou
     }
   }
   let citedTraces = new Map<string, Trace>();
-  try { if (citedIds.size) citedTraces = new Map(existingTraces(store, trace => citedIds.has(trace.trace_id)).map(trace => [trace.trace_id, trace])); }
+  try { if (citedIds.size) citedTraces = new Map(existingTraces(store).filter(trace => citedIds.has(trace.trace_id)).map(trace => [trace.trace_id, trace])); }
   catch (error) { appendFileSync(runLog, `trigger match: traces not read: ${String(error)}; lessons land without one\n`); }
   const cited = (id: unknown): Trace | undefined => typeof id === 'string' && citedIds.has(id) ? citedTraces.get(id) : undefined;
   for (const half of response.halves) {
@@ -355,7 +408,7 @@ export function applyCloudResponse(store: string, config: Config, response: Clou
         judgment_id: item.judgment_id, target_hashes: hashes });
       linked.add(item.judgment_id);
     }
-    const traces = new Map(existingTraces(store, () => false).map(trace => [trace.trace_id, trace]));
+    const traces = new Map(existingTraces(store).map(trace => [trace.trace_id, trace]));
     const labels = readLabels(store);
     // A judgment counts when this session was shown the lesson at start (the index line carries the advice) or read it in full.
     const seen = new Set(readLessonReads(store, []).map(read => `${read.session_id}::${read.lesson_id}`));
@@ -382,7 +435,7 @@ export function applyCloudResponse(store: string, config: Config, response: Clou
         harmful: lesson.harmful + Number(item.effect === 'harmful') }]);
     }
   }
-  atomicWrite(join(store, reflectionFiles.index), renderIndex(readPages(store), existingTraces(store, () => false)));
+  atomicWrite(join(store, reflectionFiles.index), renderIndex(readPages(store), existingTraces(store)));
   observe('rsi.lesson', { level: 'user', count: userLessonsIssued },
     join(store, reflectionFiles.staging, response.run_id, reflectionFiles.runLog));
   for (const [project, count] of projectLessonsIssued) {

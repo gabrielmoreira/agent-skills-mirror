@@ -35,7 +35,7 @@ What the program does with it:
 
 You are shown consecutive frames of a video, the time of each frame under it; a time on an orange band is a frame
 inside a measured transition. `opening.jpg` holds the first 3 seconds, `shots/NN-frames.jpg` each shot from just
-before the change into it to its end, and `transitions/NN.jpg` each change that is not a plain cut, frame by frame,
+before the change into it to its end (`shots/NN-part-PP.jpg` the same shot part by part when it is one long animation), and `transitions/NN.jpg` each change that is not a plain cut, frame by frame,
 named by the shot it leads into. Open every one, in order. Then write `elements.json`: one entry per shot, numbered
 and timed as the list of shots gives them. Say what the frames show: a label the measurement gave (a transition's kind)
 can be wrong, and what you see wins. Write nothing you cannot see.
@@ -82,6 +82,8 @@ A layer:
 - `look`: precise enough to redraw it: colours (hex when you can tell), shape, corner radius, the weight and size of
   its type, outline, plate, shadow, angle.
 - `content`: what it shows or says.
+- `matter`: what it is made of, for every person, product, object and picture on a designed ground (and any other layer
+  that is not plainly drawn): see "What a layer is made of".
 - `enters`, `moves`, `leaves`: how and when, in seconds of the video ("pops in at 2.6 s", "scrolls down from
   3.0 s to the end of the shot").
 
@@ -137,6 +139,24 @@ its path) is given differently without a note or a `description` that says what 
 field labelled `measured` does not agree with the reading. Copy measured numbers exactly: a re-make is set from them.
 A file without `status` is still valid; its values count as unlabelled.
 
+### What a layer is made of
+
+`matter` decides how a re-make makes the layer, so look at the thing itself, not at the page it stands on:
+
+- `flat`: lettering, drawn shapes, icons, plain colour. Code draws it exactly.
+- `still`: a photographed or rendered thing that keeps its shape, side and light while it moves, scales or turns flat
+  in the picture. A picture of it, moved as a layer.
+- `live`: a photographed or rendered thing that changes its own shape, pose, side or light: a hand that closes, a face,
+  a product that turns in space, cloth, liquid, metal whose reflections travel. Only footage shows it; drawn in code it
+  comes out as plastic.
+
+**What it works on**: `"worksOn": ["word"]` on a `live` layer names the layers it pulls, presses, rolls or turns: a hand
+that stretches a stroke, a finger that tips a letter over. Leave it out when it only shares the page with them. It
+decides how the shot is made ([video-motion.md](video-motion.md), "A living thing on a designed page").
+
+One layer for each thing: a hand that holds a ring over a word is three layers (`live`, `live`, `flat`), never one
+layer called "animation". Footage that fills the frame needs no `matter`.
+
 ### Roles
 
 - `design`: the re-make keeps its look: a ground, a frame, the captions, a sticker, the type of a title.
@@ -170,7 +190,7 @@ picture in behind a curved edge, a recording of an app follows, and the platform
    "layers": [
      {"id": "ground", "kind": "ground", "box": [0, 0, 1, 1], "look": "flat deep blue #1d2b53", "role": "design"},
      {"id": "title", "kind": "title", "box": [0.1, 0.32, 0.8, 0.2], "look": "white heavy sans, 9% of the height, two lines, centred", "content": "the question the video answers", "role": "content", "enters": "rises and fades in 0.2-0.6 s"},
-     {"id": "plane", "kind": "object", "box": [0.02, 0.62, 0.14, 0.12], "look": "white paper plane with a thin grey outline, tilted 15 degrees up", "content": "a paper plane", "role": "design", "enters": "flies in from the left at 1.6 s", "moves": "along a rising curve to the right edge, 1.6-2.4 s"},
+     {"id": "plane", "kind": "object", "box": [0.02, 0.62, 0.14, 0.12], "look": "white paper plane with a thin grey outline, tilted 15 degrees up", "content": "a paper plane", "matter": "flat", "role": "design", "enters": "flies in from the left at 1.6 s", "moves": "along a rising curve to the right edge, 1.6-2.4 s"},
      {"id": "handle", "kind": "platform", "box": [0.72, 0.03, 0.25, 0.05], "look": "small white text at 60%", "content": "the account handle", "role": "platform"}
    ],
    "rebuild": "A deep blue card with the title rising in; at 1.6 s a paper plane enters at the left and flies up and to the right. The plane carries on into shot 2."},

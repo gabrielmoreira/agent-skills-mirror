@@ -14,7 +14,7 @@ const FORMAT = 'popost-voice-cache';
 const VERSION = 1;
 
 /** A kept line: the WAV as the platform made it, its word times (seconds) when it gave them, and the operation that made it. */
-export interface KeptLine { audio: Uint8Array; words?: unknown[]; operationKey: string }
+export interface KeptLine { audio: Uint8Array; words?: unknown[]; operationKey: string; variant?: string }
 
 const keyOf = (voiceId: string, text: string, speed: number): string => sha256(JSON.stringify({ format: FORMAT, version: VERSION, voiceId, text, speed }));
 const baseOf = (rt: Runtime, key: string): string => rt.path.join(rt.path.resolve(rt.cwd), '.popost', 'video-cache', 'voice', key);
@@ -25,10 +25,10 @@ export const keptLine = async (rt: Runtime, voiceId: string, text: string, speed
   const key = keyOf(voiceId, text, speed);
   const base = baseOf(rt, key);
   try {
-    const record = JSON.parse(await rt.fs.readText(base + '.json')) as { format?: string; key?: string; audioSha256?: string; operationKey?: string; words?: unknown };
+    const record = JSON.parse(await rt.fs.readText(base + '.json')) as { format?: string; key?: string; audioSha256?: string; operationKey?: string; words?: unknown; variant?: unknown };
     const audio = await rt.fs.readFile(base + '.wav');
     if (record.format !== FORMAT || record.key !== key || record.audioSha256 !== sha256(audio) || typeof record.operationKey !== 'string') return undefined;
-    return { audio, operationKey: record.operationKey, ...(Array.isArray(record.words) ? { words: record.words } : {}) };
+    return { audio, operationKey: record.operationKey, ...(Array.isArray(record.words) ? { words: record.words } : {}), ...(typeof record.variant === 'string' ? { variant: record.variant } : {}) };
   } catch {
     return undefined;
   }
@@ -44,7 +44,7 @@ export const keepLine = async (rt: Runtime, voiceId: string, text: string, speed
     await rt.fs.mkdir(rt.path.dirname(base));
     await rt.fs.writeFile(temporary, line.audio);
     await rt.fs.rename(temporary, base + '.wav');
-    const record = { format: FORMAT, key, voiceId, text, speed, operationKey: line.operationKey, audioSha256: sha256(line.audio), ...(line.words ? { words: line.words } : {}) };
+    const record = { format: FORMAT, key, voiceId, text, speed, operationKey: line.operationKey, audioSha256: sha256(line.audio), ...(line.words ? { words: line.words } : {}), ...(line.variant ? { variant: line.variant } : {}) };
     await rt.fs.writeFile(temporary, JSON.stringify(record));
     await rt.fs.rename(temporary, base + '.json');
   } catch {

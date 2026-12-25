@@ -45,6 +45,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `hookDialect` | name or mapping | yes | the hook format ([below](#hook-dialects)) |
 | `nudge` | `{ command, args, env?, envFile? }` | **no** | the command that starts a turn in an idle session |
 | `start` | `{ command, args, env?, envFile?, session?, models?, modelsFrom? }` | **no** | the command that starts a new session of the app for an artifact no session owns ([below](#start)) |
+| `link` | `HarnessLink[]` | **no** | the app's own links that open it with a new conversation whose first message is typed in, for the person to send ([below](#link)) |
 | `generate` | `{ command, args, input, output, isolation, models?, efforts?, listModels?, knownModels?, env?, images? }` | **no** | the command line that writes text for a page's model call ([below](#generate)) |
 | `sessionWorkspace` | `"codex-rollout"` | **no** | how to find a session's folder when nothing said it |
 | `sessionInfo` | `"antigravity"` \| `"codex"` \| `"claude-code"` | **no** | how to read what the person knows a session by: its title in its app, its model and reasoning effort, from that app's own records on this computer. The Shell's bar, its Ask pane and a page's comment threads show them while the session works on the artifact, to the owner on this computer only |
@@ -56,8 +57,8 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `toolNames` | `{ Artifact?, ArtifactData?, ArtifactComments? }` | yes | the names the harness gave the tools |
 | `source` | `shipped` \| `adapter` \| `user` | no | where the profile came from |
 
-The fields an adapter may not set are the ones that would make the daemon run a command (`mcp`, `nudge`, `start`, `generate`), write
-somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`), and the one the agent runs as a command (`cli`). They come only from a shipped file or the person's own.
+The fields an adapter may not set are the ones that would make the daemon run a command (`mcp`, `nudge`, `start`, `generate`),
+open an app (`link`), write somewhere (`skillsDir`) or read files (`sessionWorkspace`, `sessionInfo`), and the one the agent runs as a command (`cli`). They come only from a shipped file or the person's own.
 
 ### `cli`
 
@@ -159,6 +160,41 @@ Carbon and Hydrogen at their thinking levels, for example), in its order, asked 
 (`GetAvailableModels`, its `agentModelSorts`); when that does not answer, Antigravity's own tiers, Flash Lite, Flash and
 Pro. The conversation id the command prints becomes the owner; the conversation's hooks then register it with the daemon as any
 conversation's do. Checked by hand against Antigravity 2.37.0 on macOS; not on Windows or Linux.
+
+### `link`
+
+How the person hands an artifact to an app that cannot be started from outside: the daemon opens the app's own link,
+which shows a new conversation with the first message typed in, and the person sends it there (`artifacts.start` with
+`adapter: "link:<name>:<id>"`, [Harness API](harness-api.md#other-http-routes-an-adapter-uses)). The link itself sends
+nothing, and the artifact keeps its owner, or none, until the new conversation adopts it.
+
+```json
+{
+  "link": [
+    { "id": "desktop", "title": "Claude Desktop", "url": "claude://code/new?q=${text}", "maxChars": 14000 },
+    { "id": "terminal", "title": "Claude Code (terminal)", "url": "claude-cli://open?q=${text}", "maxChars": 5000 }
+  ]
+}
+```
+
+| Key | Means |
+| --- | --- |
+| `id` | the link's name in this profile: lower-case letters, digits and hyphens, at most 64 characters, no name twice |
+| `title` | what the person picks it by, at most 100 characters |
+| `url` | the link, at most 500 characters, of a scheme the app registered. `${text}` stands once, as the whole value of one query field, and is replaced by the message, URL-encoded. Schemes that the browser or the system opens itself (`http`, `https`, `file`, `mailto`, `ssh` and others) and Open Artifacts' own are refused |
+| `maxChars` | the longest message the app takes, 500 to 100,000 characters (default 4,000, `HARNESS_LINK_MAX_CHARS`). A longer one is not cut: `artifacts.start` answers `too_large`, and the person copies the prompt instead |
+
+One link that is not of this shape drops the whole list. A link is offered only while this computer has an app for its
+scheme: macOS is asked through Launch Services, Windows by the scheme's key under `HKEY_CLASSES_ROOT`, Linux with
+`xdg-mime` where there is a display. The answer is kept a minute (`LINK_STARTERS_TTL_MS`). An app that starts a session
+by itself, through its adapter or a `start`, is not offered by its links too. Nor are links offered to a page signed in
+from another device, as the app would open on this computer's screen.
+
+Like `start`, `link` is read only from a shipped profile or the person's own file; one in a profile an adapter reports
+is dropped and never opened. `OPEN_ARTIFACTS_APP_LINKS=off` on the daemon offers none.
+
+Shipped: `claude-code`, the example above, and `codex` (`codex://new?prompt=${text}`). Checked by hand on macOS for
+Claude Code in a terminal and Codex; not on Windows or Linux.
 
 ### `agentMedia`
 

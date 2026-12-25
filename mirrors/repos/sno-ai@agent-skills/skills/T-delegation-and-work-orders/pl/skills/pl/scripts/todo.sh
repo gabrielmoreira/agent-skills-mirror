@@ -350,8 +350,13 @@ def write_board(board, rows):
         out += [""] + board["tail"]
 
     directory = os.path.dirname(BOARD) or "."
+    # mkstemp makes a private file; the board keeps the mode it had, or an ordinary new file's.
+    umask = os.umask(0)
+    os.umask(umask)
+    mode = os.stat(BOARD).st_mode & 0o7777 if os.path.exists(BOARD) else 0o666 & ~umask
     fd, tmp = tempfile.mkstemp(dir=directory, prefix=".TODO.md.")
     try:
+        os.chmod(tmp, mode)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write("\n".join(out).rstrip("\n") + "\n")
             fh.flush()

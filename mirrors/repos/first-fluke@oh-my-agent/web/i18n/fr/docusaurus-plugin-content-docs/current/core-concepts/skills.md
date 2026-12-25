@@ -15,7 +15,7 @@ Une compétence entre dans le contexte par étapes. La sélection ne présente a
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ Sources : `.agents/hooks/core/skill-injector.ts`, `.agents/skills/_shared/core/s
 
 ### Couche 1 : SKILL.md (lue lorsque la compétence est sélectionnée)
 
-Chaque compétence possède un fichier `SKILL.md` à sa racine. Le hook d’injection transmet une **référence de chemin**, et non le contenu : une compétence non sélectionnée ne coûte donc rien au-delà de sa `description`. Chaque `SKILL.md` comporte un frontmatter YAML et les mêmes quatre sections de premier niveau ; `oma skill lint` signale une compétence qui en omet une ou dont le corps dépasse 500 lignes.
-
-| Partie | Contenu |
-|--------|---------|
-| Frontmatter | `name` et une `description` de routage (ce que fait la compétence et quand l’utiliser) |
-| `## Scheduling` | Objectif, signature d’intention, quand l’utiliser, quand NE PAS l’utiliser, entrées et sorties attendues, dépendances |
-| `## Structural Flow` | Transitions, échec et récupération, états de sortie |
-| `## Logical Operations` | Chemin canonique de commande ou de workflow, périmètre des ressources, garde-fous |
-| `## References` | Fichiers de la couche 2, chacun avec la condition qui justifie sa lecture |
+Chaque compétence possède un fichier `SKILL.md` à sa racine. Le hook d’injection transmet une **référence de chemin**, et non le contenu : une compétence non sélectionnée ne coûte donc rien au-delà de sa `description`. Chaque `SKILL.md` comporte un frontmatter YAML avec `name` et une `description` de routage (ce que fait la compétence et quand l’utiliser). Le corps n’a pas de titres imposés. Il contient ce qu’un modèle ne peut pas savoir seul : les étapes avec leurs commandes et leurs fichiers, les règles et les décisions du projet, et les fichiers de la couche 2, chacun avec la condition qui justifie sa lecture. `oma skill lint` signale un corps de plus de 500 lignes, les références cassées et les marqueurs oubliés.
 
 Frontmatter actuel d’`oma-frontend` :
 
@@ -66,9 +58,8 @@ Le dispatch CLI assemble lui-même le prompt du sous-agent : celui-ci démarre d
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ Tous les agents partagent les fondations de `.agents/skills/_shared/`. Elles son
 |-----------|------|------------------------|
 | **`execution-policy.md`** | Règles d’autorisation, de clarification, de vérification et d’achèvement pour chaque compétence et chaque workflow. | Injectée dans chaque prompt `oma agent spawn` ; les agents natifs la lisent si elle n’est pas fournie |
 | **`skill-routing.md`** | Route selon le résultat de la tâche, la responsabilité et les dépendances réelles ; aucune chaîne d’agents obligatoire ni quota de tours. | Référencée par les compétences d’orchestration et de coordination |
-| **`context-loading.md`** | Entrée de la compétence responsable, références conditionnelles et limites de chargement du runtime. | Lors de la composition du contexte |
-| **`prompt-structure.md`** | Guide les transmissions de tâches peu familières avec un objectif, un contexte, des contraintes réelles et des preuves d’acceptation ; aucun modèle obligatoire pour les tâches directes. | Lors de la composition d’une transmission peu familière ; pas un préchargement obligatoire |
+| **`context-loading.md`** | Quoi lire, quoi transmettre à un autre agent et quoi enregistrer avant que le contexte soit plein. | Pour composer un contexte ou un passage de relais, et lors des tâches longues |
 | **`clarification-protocol.md`** | Résout les détails courants à partir du contexte et ne demande que les informations manquantes importantes ou une autorisation. | Lorsque les exigences sont ambiguës |
 | **`code-intelligence.md`** | Utiliser la capacité d’intelligence du code configurée pour la recherche, la navigation et l’analyse d’impact dans le code. | Recherche ou navigation dans le code |
 | **`test-approach.md`** | `test_approach` par tâche issu du plan PM et bloc `TDD_EVIDENCE` pour les tâches `tdd`. | Tâches dont le plan définit `test_approach` |
-| **`context-budget.md`** | Estimations de taille des fichiers, mesure réelle des prompts, lectures ciblées et checkpoints. | Tâches longues ou diagnostic de la surcharge de contexte |
-| **`difficulty-guide.md`** | Choisit la profondeur de planification et les livrables selon les dépendances et les besoins de vérification. | Lorsque la décomposition nécessite une estimation de difficulté |
-| **`quality-principles.md`** | Indications sur le périmètre, la maintenabilité, les preuves et une vérification proportionnée. | Au début des workflows axés qualité (ultrawork) |
-| **`vendor-detection.md`** | Résout le fournisseur cible de chaque agent depuis la configuration et choisit entre le dispatch natif et `oma agent spawn`. | Lorsque les détails du dispatch ne sont pas résolus |
-| **`session-metrics.md`** | Preuves de session facultatives, sans score de pénalité conversationnel ni d’évaluateur. | Rétrospective demandée ou correction importante |
-| **`common-checklist.md`** | Vérifications transversales applicables ; aucune limite globale du nombre de lignes ni exigence généralisée de catch. | Revue transversale lorsque c’est pertinent |
-| **`lessons-learned.md`** | Consigne et applique des leçons étayées par des preuves, avec des conditions de version et de déclenchement ; aucun seuil RCA automatique. | Référencée après les erreurs et à la fin d’une session |
+| **`dispatch.md`** | Comment les agents sont lancés, ce qu’ils reçoivent, combien de fois un travail est repris et comment il est fusionné. | Avant le lancement du premier agent |
+| **`runtime-errors.md`** | Que faire quand le quota du fournisseur est épuisé, quand les fichiers du workflow ne peuvent être lus ou écrits, et après des échecs répétés. | Après l'une de ces erreurs |
 | **`anti-ai-prose.md`** | Diagnostics de prose partagés. | Audits de prose académique et revues de style des traductions |
+| **`git-signals.md`** | Commandes qui lisent dans l’historique Git les fichiers les plus modifiés, les auteurs, les fichiers à bugs, la tendance et les reverts. | Choix des cibles de refactoring, évaluation d’un dépôt inconnu |
 | **`stack-verify.schema.json`** | Définitions `verify:` partagées, réutilisées par les schémas de stack backend et mobile. | Validation des schémas de stack |
 | **`api-contracts/`** | Modèle de contrat facultatif. Réutilisez les schémas du projet ; les contrats générés se trouvent en dehors des sources de la compétence. | Lorsqu’un travail traversant des frontières est planifié |
 
@@ -184,20 +170,10 @@ Tous les agents partagent les fondations de `.agents/skills/_shared/`. Elles son
 | Ressource | Rôle |
 |-----------|------|
 | **`result-contract.md`** | Identité du run, chemin des claims et contrat d’achèvement des résultats d’agent. Injecté dans chaque prompt `oma agent spawn` ; les agents natifs le suivent avec `oma agent begin`, `oma agent verify` et `oma agent finish`. |
-| **`memory-protocol.md`** | Format et opérations des fichiers mémoire pour les sous-agents CLI. Définit les protocoles On Start, During Execution et On Completion, avec outils mémoire configurables (lecture/écriture/édition) et extension de suivi d’expériences. |
-| **`event-spec.md`** | Contrat des événements de workflow durables, ajoutés à `events.jsonl` sous le profil home d’OMA et inspectés avec `oma state get` ou `oma state list`. |
-| **`execution-protocols/claude.md`** | Patterns d’exécution propres à Claude Code, injectés par `oma agent spawn` lorsque le fournisseur est claude. |
-| **`execution-protocols/antigravity.md`** | Patterns d’exécution de l’Antigravity CLI (`agy`). |
-| **`execution-protocols/codex.md`** | Patterns d’exécution du Codex CLI. |
-| **`execution-protocols/commandcode.md`** | Patterns d’exécution de CommandCode. |
-| **`execution-protocols/grok.md`** | Patterns d’exécution de Grok. |
-| **`execution-protocols/kimi.md`** | Patterns d’exécution de Kimi Code. |
-| **`execution-protocols/kiro.md`** | Patterns d’exécution de Kiro. |
-| **`execution-protocols/opencode.md`** | Patterns d’exécution de l’extension OpenCode. |
-| **`execution-protocols/pi.md`** | Patterns d’exécution de l’extension pi. |
-| **`execution-protocols/qwen.md`** | Patterns d’exécution du Qwen CLI. |
+| **`memory-protocol.md`** | Les notes d’une exécution : quels fichiers existent, qui les écrit et quand. Les outils mémoire (lecture/écriture/édition) sont configurables. |
+| **`event-spec.md`** | Comment enregistrer une décision de workflow avec `oma state emit`, et comment elle est vérifiée. |
 
-Les protocoles propres aux fournisseurs sont injectés automatiquement pour les agents lancés par CLI avec `oma agent spawn`. Les sous-agents natifs utilisent les règles d’intégration du fournisseur sélectionné.
+Ce dont un seul fournisseur a besoin, par exemple l’usage de son outil de question ou de ses outils de fichiers, fait partie d’OMA : `oma agent spawn` l’ajoute au prompt, et les fichiers d’agent qu’OMA écrit pour ce fournisseur se terminent par là.
 
 ### Ressources conditionnelles (`.agents/skills/_shared/conditional/`)
 
@@ -205,9 +181,7 @@ Elles ne sont chargées que lorsque les conditions d’exécution correspondante
 
 | Ressource | Condition | Chargée par |
 |-----------|-----------|-------------|
-| **`quality-score.md`** | Un baseline défini ou une comparaison d’expériences est nécessaire | Orchestrator (la transmet au prompt QA) |
-| **`experiment-ledger.md`** | Une hypothèse réelle est comparée à un baseline ou à une autre approche | Coordinateur (tient le registre partagé ; les agents parallèles écrivent des résultats propres à la tâche ou au run, qu’il fusionne) |
-| **`exploration-loop.md`** | La récupération échoue à plusieurs reprises et des alternatives méritent d’être testées dans la limite du budget | Orchestrator (inline, avant les agents d’hypothèses) |
+| **`experiments.md`** | Une autre approche est comparée à une référence, un échec revient, une leçon est consignée ou consultée, ou une rétrospective est demandée | L'agent qui en a besoin ; le coordinateur tient le registre |
 | **`diagram-engine.md`** | Un workflow s’apprête à produire un diagramme structurel (architecture, séquence, flux de données, cycle de vie) | Le workflow qui produit le diagramme |
 
 Ces ressources sont différées jusqu’à ce que leurs déclencheurs respectifs s’appliquent. La difficulté seule ne les injecte pas.
@@ -218,8 +192,8 @@ Ces ressources sont différées jusqu’à ce que leurs déclencheurs respectifs
 
 Trois chemins amènent une compétence dans le contexte. Aucun d’eux ne démarre à lui seul un workflow ni n’autorise une délégation.
 
-1. **Découverte native de l’hôte.** Les runtimes qui prennent en charge les compétences listent le `name` et la `description` de chaque compétence ; le modèle lit le SKILL.md dont la description correspond au résultat demandé.
-2. **Indication par mots-clés d’OMA.** Là où OMA installe son hook de prompt, `skill-injector` compare le prompt aux mots-clés multilingues de `.agents/hooks/core/triggers.json` et ajoute une note consultative `[OMA SKILLS DETECTED: ...]` qui liste jusqu’à trois chemins de SKILL.md. Pour « Build a login form with Tailwind CSS », seul le mot-clé `tailwind` correspond : la note suggère donc `oma-frontend`.
+1. **Découverte native de l’hôte.** Les runtimes qui prennent en charge les compétences listent les compétences installées, et le modèle lit le SKILL.md qui correspond au résultat demandé. La plupart affichent le `name` et la `description` de chaque compétence. Codex CLI (0.176.0 et versions ultérieures) omet les descriptions par défaut. OMA désactive cela (`omit_skill_descriptions = false` sous `[features]`) dans la configuration Codex qu’il met en place : le `.codex/config.toml` du projet, ou le vôtre dans une installation globale. Une valeur que vous avez définie vous-même est conservée.
+2. **Indication par mots-clés d’OMA.** Là où OMA installe son hook de prompt, `skill-injector` compare le prompt aux mots-clés multilingues de `.agents/hooks/core/triggers.json` et ajoute une note consultative `[OMA SKILLS DETECTED: ...]` qui liste jusqu’à trois chemins de SKILL.md. Pour « Build a login form with Tailwind CSS », les mots-clés `login form`, `with tailwind` et `css` correspondent : la note suggère donc `oma-frontend`.
 3. **Invocation explicite.** Un workflow slash comme `/plan`, `/review` ou `/debug`, ou le nom de la compétence dans le prompt.
 
 ### Responsabilité selon le résultat
@@ -235,6 +209,9 @@ Une seule compétence responsable traite une tâche délimitée ; n’ajoutez un
 | Frontières système, compromis d’architecture, ADR | oma-architecture |
 | Diagnostiquer et corriger un comportement incorrect | oma-debug |
 | Revoir la correction, la sécurité, l’accessibilité, la performance | oma-qa |
+| Analyse de vulnérabilités du code, des compétences ou des serveurs MCP ; test d’intrusion | oma-security |
+| Journaux, métriques, traces, alertes, SLO, diagnostic d’incidents | oma-observability |
+| Terraform, ressources cloud, IAM, connexion au cloud depuis la CI | oma-tf-infra |
 | Système visuel, DESIGN.md, direction de refonte | oma-design |
 | Idéation ou exploration d’alternatives demandée | oma-brainstorm |
 | Exigences, dépendances, critères d’acceptation | oma-pm |
@@ -258,25 +235,40 @@ Tous ces comportements proviennent de `.agents/hooks/core/skill-injector.ts`.
 | Symptôme | Cause | Que faire |
 |----------|-------|-----------|
 | Aucune note `[OMA SKILLS DETECTED]` | Le prompt commence par `/`, un [workflow persistant](../getting-started/glossary.md#persistent-workflow) est actif pour la session, ou le message est un message d’agent relayé | Comportement attendu : le workflow gère le contexte. Nommez la compétence si vous en avez besoin |
-| Une compétence attendue manque dans la note | Seules les 3 meilleures correspondances sont listées (10 points par mot-clé correspondant) | Utilisez un terme plus précis ou nommez la compétence |
+| Une compétence attendue manque dans la note | Seules les 3 meilleures correspondances sont listées (10 points par mot-clé correspondant ; un mot-clé contenu dans un autre plus long ne compte pas) | Utilisez un terme plus précis ou nommez la compétence |
 | Une compétence suggérée plus tôt n’est plus suggérée | Un chemin de SKILL.md n’est suggéré qu’une fois par session ; l’enregistrement dans `.agents/state/skill-sessions.json` expire après une heure sans nouvelle suggestion | La suggestion précédente reste valable |
 | Un mot-clé est ignoré | Le texte placé dans des blocs de code, entre backticks ou entre guillemets doubles est retiré avant la comparaison | Mentionnez le terme en texte brut |
-| oma-academic-writing, oma-docs, oma-explanation, oma-scholar ou oma-skill-creation n’est jamais suggéré | Ces compétences n’ont aucun mot-clé dans `triggers.json` | Utilisez `/docs` ou `/explain`, ou nommez la compétence ; la découverte de l’hôte voit toujours leurs descriptions |
 | L’indication nomme une compétence sans rapport | La correspondance repose sur des mots-clés et reste consultative | Énoncez le résultat voulu ; la note demande au modèle d’exercer son jugement |
+
+---
+
+## Compétences d’autres dépôts {#skills-from-other-repositories}
+
+Certaines compétences d’OMA confient une partie de leur travail à la compétence d’un autre projet, par exemple [ppt-master](https://github.com/hugohe3/ppt-master) pour les fichiers PowerPoint modifiables ou [archify](https://github.com/tt-a1i/archify) pour les diagrammes interactifs. OMA ne contient aucune copie de ces compétences. L’agent prend la première qu’il trouve :
+
+1. Une copie installée pour votre environnement, dans la version que vous avez installée.
+2. La version qu’OMA a relue, chargée avec le [CLI skills](https://github.com/vercel-labs/skills) pour la tâche en cours. Rien n’est installé.
+
+Un mainteneur d’OMA lit un commit de chaque dépôt, et l’agent charge exactement ce commit. Une modification ultérieure de l’autre projet ne vous parvient que lorsqu’une version d’OMA la reprend. [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) les répertorie tous.
+
+Trois fonctionnent autrement :
+
+- **last30days** est installé : `oma market update` demande confirmation, puis installe la version relue. Voir [Étude de marché](../guide/market-research.md).
+- **Understand-Anything** ne fonctionne que comme plugin complet : l’agent en utilise un déjà installé ou, après votre accord, récupère et compile la version relue. Voir [Explicateur de code](../guide/code-explainer.md).
+- **HyperFrames** suit sa version la plus récente, et ses compétences doivent correspondre : `oma video doctor --install` les installe dans la version la plus récente. Voir [Génération vidéo](../guide/video-generation.md).
+
+Le CLI skills refuse une compétence qu’un audit de sécurité sur [skills.sh](https://www.skills.sh) juge critique. L’agent vous montre alors les constats et ne charge la compétence qu’après votre accord. Le CLI skills omet ce contrôle lorsque `DISABLE_TELEMETRY` ou `DO_NOT_TRACK` est défini ; OMA définit `DISABLE_TELEMETRY` pour Claude Code tant que `telemetry` ne vaut pas `true` dans oma-config.
 
 ---
 
 ## Calcul des économies de tokens {#token-savings-math}
 
-Mesurez le coût en contexte avant d’annoncer des économies. Les mots simple, medium et complex désignent deux choses différentes :
-
-- **Scénarios du script** (`routed`, `simple`, `medium`, `complex`, `all`) : comparaisons cumulatives de taille de fichiers affichées par `scripts/measure-skill-context.ts`. Ce ne sont pas des politiques de chargement, et `all` n’est qu’un plafond.
-- **Difficulté du chargeur** (Simple, Medium, Complex) : sélectionne le budget souple du contexte qu’injecte le dispatch CLI. Voir [Chargement des ressources selon la tâche](#resource-loading-by-task).
+Mesurez le coût en contexte avant d’annoncer des économies. Les scénarios qu’affiche `scripts/measure-skill-context.ts` (`routed`, `simple`, `medium`, `complex`, `all`) sont des comparaisons cumulatives de taille de fichiers, pas des politiques de chargement, et `all` n’est qu’un plafond.
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 Le script fournit des estimations (octets UTF-8 / 4). `routed` correspond à l’entrée seule ; `simple`, `medium` et `complex` ajoutent, pour comparaison, des fichiers hypothétiques de protocole, d’exemples et de stack. Ces noms sont conservés pour la compatibilité avec le script, et non comme des instructions de préchargement. Un checkout neuf peut utiliser un seed de plateforme comme proxy de taille ; il ne charge pas toutes les plateformes.
@@ -285,11 +277,11 @@ La commande de contexte affiche l’injection réelle du contexte de la tâche :
 
 ## Chargement des ressources selon la tâche {#resource-loading-by-task}
 
-Chaque niveau de difficulté commence par la compétence responsable. Le graphe est un index de références ; l’adjacence n’autorise pas le chargement d’un autre spécialiste, d’un guide de résolution d’erreurs ou d’un workflow d’expériences conditionnel.
+Le chargement commence par la compétence responsable. Le graphe est un index de références ; l’adjacence n’autorise pas le chargement d’un autre spécialiste, d’un guide de résolution d’erreurs ou d’un workflow d’expériences conditionnel.
 
-Le chargeur utilise des budgets souples de 1 500 / 4 000 / 8 000 tokens estimés pour Simple / Medium / Complex. Une entrée qui dépasse le budget est conservée et le dépassement est signalé. Les références complémentaires restent différées, sauf sélection explicite une fois leur déclencheur de tâche résolu. Une entrée requise n’est jamais remplacée par des documents plus petits sans rapport.
+Le SKILL.md responsable est injecté en entier et les autres références sont listées comme chemins différés, à lire lorsque leur déclencheur s’applique. `--difficulty` ne change pas les fichiers injectés. Il fixe seulement la taille (1 500 / 4 000 / 8 000 tokens estimés pour Simple / Medium / Complex) au-delà de laquelle la sortie signale que la compétence dépasse le budget.
 
-La vérification s’adapte au risque de la tâche et aux exigences du projet. Une étiquette de difficulté n’impose ni suite de tests complète, ni réponse preflight fixe, ni seconde approbation d’un travail déjà autorisé.
+La vérification s’adapte au risque de la tâche et aux exigences du projet.
 
 ## Cartes de chargement du contexte (par agent) {#context-loading-task-maps-per-agent}
 
@@ -342,7 +334,7 @@ La référence de stack est complémentaire : les manifestes du projet et le cod
 | Revue de performance | checklist.md (section Performance) |
 | Revue d’accessibilité | checklist.md (section Accessibility) |
 | Audit complet | checklist.md (toutes les sections), plus iso-quality.md lorsqu’une revue fondée sur des normes est demandée |
-| Comparaison d’une métrique définie | quality-score.md (conditionnel) |
+| Comparaison d’une métrique définie | experiments.md (conditionnel) |
 
 ---
 
@@ -350,7 +342,7 @@ La référence de stack est complémentaire : les manifestes du projet et le cod
 
 Lorsque l’orchestrateur rédige le prompt d’un sous-agent (`oma-orchestration/resources/subagent-prompt-template.md`), il ne fournit que les données de la tâche : rôle de l’agent, ID de tâche, workspace, chemins autorisés, description de la tâche, critères d’acceptation, références de la tâche avec leurs conditions de chargement et contraintes importantes.
 
-- Pour le dispatch CLI, `oma agent spawn` injecte déjà `execution-policy.md`, `result-contract.md`, le protocole d’exécution du fournisseur et le SKILL.md responsable : le prompt ne les répète donc pas.
+- Pour le dispatch CLI, `oma agent spawn` injecte déjà `execution-policy.md`, `result-contract.md` et le SKILL.md responsable : le prompt ne les répète donc pas.
 - Pour le dispatch natif, transmettez les chemins de ces fichiers et de la compétence responsable si le runtime ne les a pas fournis.
 - N’ajoutez une section d’error-playbook qu’après un échec observé, et `runtime/memory-protocol.md` uniquement lorsque l’agent coordonne ou reprend un état de tâche durable.
 

@@ -7,7 +7,8 @@ Downtrend Duration Analyzer, Stockbee Momentum Burst Screener,
 Stockbee Exhaustion Hammer Screener, Market Breadth Analyzer,
 Uptrend Analyzer, CANSLIM Screener, Dividend Growth Pullback Screener,
 Earnings Trade Analyzer, PEAD Screener, Value Dividend Screener, Pair Trade Screener,
-Stockbee 20% Study, Kanchi Dividend SOP and Parabolic Short Trade Planner.
+Stockbee 20% Study, Kanchi Dividend SOP, Parabolic Short Trade Planner,
+Theme Detector and US Undervalued Growth Screener.
 
 ```json
 {
@@ -431,9 +432,11 @@ order: dividends, quote, five-year yield history. Failed requests are
 `plan_gated` (HTTP 402), `rate_limited` or `provider_error`. An empty response is
 `missing_data`; an unreadable one, or a price that is not finite and positive, is
 `invalid_data`. Too few regular payments, or less than five years of prices or
-dividends, is `insufficient_history`. `split_basis_unverified` and
-`latest_dividend_unconfirmed` keep the names the row already uses. A payment
-history without a cadence is `analysis_failed`. Rows supplied through
+dividends, is `insufficient_history`. So are closes that end before the window
+does, or that leave too many months without a month-end price.
+`split_basis_unverified` and `latest_dividend_unconfirmed` keep the names the row
+already uses. A payment history without a cadence is `analysis_failed`, and so is
+one that gives too few usable months although the prices are there. Rows supplied through
 `--yield-history-json` replace the fetched ones, so their requests do not count.
 
 Payout safety and the event scan are not part of the count. FMP does not provide
@@ -441,8 +444,13 @@ adjusted EPS, so counting them would leave every run incomplete. Their gaps stay
 on the row as `pre_order_blockers`, and `complete` coverage does not make a row
 `order_ready`.
 
+A row whose quote is from another day than `--as-of` (`price_date_mismatch`)
+counts as evaluated: its signal is computed from that price, and the row keeps the
+flag. Coverage says that a decision was reached, not that the price is current.
+
 JSON carries the block at the top level, and an unevaluated row names its reason
-in `not_evaluated_reason`. Markdown and stdout show evaluated / total, the verdict
+in `not_evaluated_reason`. The CSV has the same column and repeats the run verdict
+on every row as `coverage_verdict`. Markdown and stdout show evaluated / total, the verdict
 and the reasons beside the ticker count. An incomplete run without a `TRIGGERED`
 ticker says **undetermined**. Exit codes are unchanged: exit zero means the
 reports were written.
@@ -502,12 +510,85 @@ not the coverage verdict. Existing `ZERO_RESULT_REASON` codes and exit
 behavior are unchanged, including when a profile-failed candidate is later
 removed by `--watch-min-grade` or `--top`.
 
-## Pending producers
+## Sixteenth producer: theme detection
 
-The remaining #923 producers are pending separate batches.
-US Undervalued Growth needs accounting across its multi-stage filters.
-Theme Detector needs definitions for its distinct screening units and modes.
-Their reports do not yet provide this guarantee.
+`theme-detector/scripts/theme_detector.py` combines several inputs, so its
+universe is the declared input set, like Uptrend Analyzer: every industry FINVIZ
+names, plus every theme selected for scoring. Themes cut by `--max-themes` are
+outside the universe. That cut is a configured cap applied before scoring, and
+`metadata.data_sources.theme_selection` records both counts. Its priority can use
+ETF volume, so a failed ETF fetch can change which themes are selected.
+
+An industry is evaluated when its 1W, 1M, 3M and 6M returns are finite. An empty
+one is `missing_data` and a non-finite one is `invalid_data`. Such an industry is
+left out of outlier capping, ranking and theme matching. Industries that FINVIZ
+Elite lists without any value count as `missing_data` too.
+
+A theme is evaluated when every input that applies to it is available:
+
+- `volume_intensity`: at least one proxy ETF has volume data. Applies to themes
+  with proxy ETFs.
+- `uptrend_signal`: every known sector of the theme has an uptrend ratio.
+- `stock_metrics`: at least one representative stock has an RSI and at least one
+  has a 52-week distance. Applies when the theme has representative stocks or
+  `--dynamic-stocks` is on.
+
+A theme with no proxy ETF, no expected stocks and no industry mapped to a sector
+has no applicable input, so its industry returns alone make it evaluated.
+
+One delisted static ticker or closed ETF therefore does not make every run
+partial. Unavailable inputs are `missing_data`, because the scanner does not
+report why a fetch failed; the uptrend input is `provider_error` when the whole
+sector fetch failed. The theme row maps each one in `evaluation_unavailable`, and
+only the first contributes to the counts. Valuation is not required, since a
+missing P/E can be a real result. Scan hits and narrative scores are optional.
+Stale uptrend data stays in the `data_quality` flags.
+
+Scores and ranks are unchanged, so an unevaluated theme keeps its fallback heat.
+If only the ETF, stock and uptrend fetches fail, the industries are still
+evaluated and the verdict is `partial`. Markdown and stderr therefore show the
+industry and theme counts separately beside evaluated / total. If no industry has
+usable returns, the verdict is `not_evaluable`. An empty report with incomplete
+coverage says **undetermined**. FINVIZ returning no industries still exits 1
+without a report.
+
+## Seventeenth producer: US undervalued growth screening
+
+`us-undervalued-growth-screener` builds the block in `scripts/screen_coverage.py`
+for both the bounded `discover` stage and `screen-full-snapshot`. The universe is
+every named symbol in the retrieved listing universe, plus common stocks the
+provider returned without a price or market cap, which are `missing_data`.
+Other listings the provider did not return are outside it. In `discover`, each
+failed screener request adds one `universe_fetch_failed` member, because the
+number of stocks behind it is unknown, and `listing_enumeration_verified` is
+false. Snapshot collection stops instead of freezing such a universe.
+
+A symbol is evaluated when measured evidence decided it: a listing exclusion, a
+measured estimate rejection such as non-positive FY1 EPS, growth and forward P/E
+outside every research lane, a measured hard filter, or a pool decision with a
+usable FCF yield. `deferred_by_budget` is evaluated, because it ranks measured
+candidates. Otherwise the first matching reason applies:
+
+- `not_requested`: outside the bounded estimate seed, or a lane member whose
+  liquidity or FCF was never requested.
+- `plan_gated`, `rate_limited`, `provider_error`, `invalid_data`: the estimate
+  request failed. The reason comes from the client's last recorded failure.
+- `missing_data`, `insufficient_history`: listing, estimate, growth, liquidity
+  or FCF evidence is absent or too short.
+- `invalid_data`: the estimate series, price or units contradict each other.
+- `unit_reconciliation_required`, `sector_metrics_unavailable`: the generic
+  ratios are not usable for this issuer.
+- `candidate_limit`: a liquid lane member cut by the provider pool cap.
+
+The block is at the top level of `broad-screen-audit.json`, `run-summary.json`
+(also printed to stdout) and the final report JSON. Final Markdown shows
+evaluated / total and the reasons, or "not reported" for an older audit. With no
+selected candidate and incomplete coverage it says **undetermined**. A bounded
+run normally is `partial`. Existing statuses, `ZERO_RESULT_REASON` codes and exit
+codes are unchanged, so exit 0 can accompany incomplete coverage. A
+`screen-full-snapshot` run stopped by the call budget during packet generation
+carries no block. A `discover` run stopped there leaves its earlier audit file,
+with the block, but no `run-summary.json`.
 
 ## Consumers and replay
 

@@ -81,7 +81,7 @@ const step = (s: Game, input: FrameInput, frame: number): Game => {
 
 Draw its entities with the elements the host draws (`<Mesh3d>` with a `<Cuboid>` or `<Sphere>`), not `<Entities>`,
 whose Manifold shapes need the engine. integrations/playable/examples/star-catch.tsx in raea's share folder is the whole
-pattern (/opt/raea/share/raea/integrations/playable/examples/ on a raea cloud box, beside brick-rush.tsx).
+pattern (/opt/raea/share/raea/integrations/playable/examples/ in a raea cloud agent VM, beside brick-rush.tsx).
 
 ## Sound
 

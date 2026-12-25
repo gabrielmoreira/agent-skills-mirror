@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 scripts_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 mkdir -p "$root/home" "$root/bin"
 export HOME="$root/home"
 unset SNO_SECRETS_CMD OPENAI_BASE_URL OPENAI_API_KEY SNO_ROSTER_FILE

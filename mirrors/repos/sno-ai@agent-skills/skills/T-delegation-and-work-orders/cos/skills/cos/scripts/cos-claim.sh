@@ -33,7 +33,8 @@ done
 
 readonly REGISTRY="${SNO_PL_REGISTRY:-$HOME/.local/state/pl-registry.tsv}"
 readonly REACH_ROOT="${SNO_REACH_ROOT:-$HOME/.local/state/sno-reach}"
-readonly HOST="${COS_CLAIM_HOST:-$(hostname)}"
+HOST="${COS_CLAIM_HOST:-$(hostname)}"
+readonly HOST="${HOST,,}"
 readonly PL_LEASE_SECONDS=86400
 
 die() {
@@ -251,11 +252,31 @@ ensure_current_registration() {
     fi
 }
 
+# The Reach form of a repository name: lowercase, with "-" for what an address cannot hold.
+# Letters outside ASCII are dropped, so a checksum keeps two such names apart.
+seat_name() {
+    local seat
+    seat="$(printf '%s' "$1" | LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C tr -cd ' -~' | LC_ALL=C tr -c 'a-z0-9-' '-' | sed 's/^-*//')"
+    [[ -z "$(printf '%s' "$1" | LC_ALL=C tr -d ' -~')" ]] || seat="${seat:+$seat-}$(printf '%s' "$1" | cksum | cut -d' ' -f1)"
+    printf '%s\n' "$seat"
+}
+
+# A row holds the folder name as it is; only its Reach address takes the seat form.
+routable_repo() {
+    [[ "$1" != */* && "$1" != *$'\t'* && "$(seat_name "$1")" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]]
+}
+
+# The repository this window works in, also when it was opened in a subfolder.
+home_repo_name() {
+    basename -- "$(git rev-parse --show-toplevel 2>/dev/null || printf '%s' "$PWD")"
+}
+
 # Default seat is repo-derived, matching how a PL derives its own. A repo may
 # occasionally carry a second COS; that one takes an explicit lettered seat
 # rather than silently sharing the first one's Reach seat.
 seat_address() {
-    local repo="$1"
+    local repo
+    repo="$(seat_name "$1")"
     local letter="${2:-}"
     if [[ -n "$letter" ]]; then
         printf 'cos.%s-%s@%s\n' "$repo" "$letter" "$HOST"
@@ -321,7 +342,7 @@ cmd_whoami() {
     [[ -z "$letter" || "$letter" =~ ^[a-z]$ ]] ||
         { DIE_CODE=64 die 'whoami seat must be one lowercase letter'; }
 
-    repo="$(basename -- "$PWD")"
+    repo="$(home_repo_name)"
     address="$(seat_address "$repo" "$letter")"
 
     # A warning that fires for your own window is a warning nobody reads. The
@@ -359,8 +380,8 @@ cmd_register() {
     (($# <= 1)) || { DIE_CODE=64 die 'register accepts at most one seat letter'; }
     [[ -z "$letter" || "$letter" =~ ^[a-z]$ ]] ||
         { DIE_CODE=64 die 'COS seat must be one lowercase letter'; }
-    repo="$(basename -- "$PWD")"
-    [[ "$repo" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] ||
+    repo="$(home_repo_name)"
+    routable_repo "$repo" ||
         die "working-directory repository is not routable: $repo"
     address="$(seat_address "$repo" "$letter")"
     owner_id="$(owner_token "$repo")"
@@ -482,7 +503,7 @@ cmd_claim() {
     require_row "$repo"
     local home_repo mine mine_address owner prior
     local -a existing=()
-    home_repo="$(basename -- "$PWD")"
+    home_repo="$(home_repo_name)"
     mine="$(owner_token "$home_repo")"
     [[ -n "$letter" ]] && mine="$mine-$letter"
     mine_address="$(seat_address "$home_repo" "$letter")"
@@ -537,7 +558,7 @@ cmd_reap() {
     local repo="$1" reach_root now now_iso
     local -A expired_lanes=()
 
-    [[ "$repo" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] ||
+    routable_repo "$repo" ||
         { DIE_CODE=64 die "repository name is not a routable token: $repo"; }
     [[ -f "$REGISTRY" && ! -L "$REGISTRY" ]] ||
         die "registry is unavailable or unsafe: $REGISTRY. Nothing was written."
@@ -567,9 +588,9 @@ cmd_open() {
 
     # Validate before the first write, so a name the address grammar rejects cannot
     # leave a corrupt row behind.
-    [[ "$repo" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] ||
+    routable_repo "$repo" ||
         DIE_CODE=64 die "repository name is not a routable token: $repo
-  Allowed: lowercase letters, digits and hyphens. Nothing was written."
+  Give the folder name alone, with a letter or digit in it. Nothing was written."
     [[ "$lane" =~ ^[a-z0-9][a-z0-9-]{0,31}$ ]] ||
         DIE_CODE=64 die "lane name is not a routable token: $lane
   Allowed: lowercase letters, digits and hyphens. Nothing was written."
@@ -578,9 +599,9 @@ cmd_open() {
     # one address race for every card: whoever touches it first owns it. A second
     # window therefore needs a second lane and a second address, not a different name.
     if [[ "$lane" == all ]]; then
-        pl_address="pl.$repo@$HOST"
+        pl_address="pl.$(seat_name "$repo")@$HOST"
     else
-        pl_address="pl.$repo-$lane@$HOST"
+        pl_address="pl.$(seat_name "$repo")-$lane@$HOST"
     fi
     cos_address="$(seat_address "$repo")"
     mine="$(owner_token "$repo")"
@@ -686,7 +707,7 @@ cmd_release() {
     [[ -z "$letter" || "$letter" =~ ^[a-z]$ ]] ||
         { DIE_CODE=64 die 'release seat must be one lowercase letter'; }
     require_row "$repo"
-    home_repo="$(basename -- "$PWD")"
+    home_repo="$(home_repo_name)"
     mine="$(owner_token "$home_repo")"
     [[ -n "$letter" ]] && mine="$mine-$letter"
     mine_address="$(seat_address "$home_repo" "$letter")"

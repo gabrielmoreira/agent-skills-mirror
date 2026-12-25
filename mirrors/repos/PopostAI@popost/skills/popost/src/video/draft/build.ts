@@ -10,6 +10,7 @@
 import type { Runtime } from '../../runtime';
 import { heavyJobs, mapLimit } from '../host';
 import { runFfmpegOk } from '../media/ffmpeg';
+import { UNTAGGED } from '../media/footage';
 import type { Boundary, Box, Material, Measure, MotionEvent, MotionSpec, Project, Segment, ShotMeasure, Track, TransitionSpec } from '../types';
 
 export interface DraftNote { at: string; kind: 'approximate' | 'left-out' | 'inferred'; message: string }
@@ -30,19 +31,12 @@ export interface DraftOptions {
 
 const even = (n: number): number => Math.max(2, Math.round(n / 2) * 2);
 
-/**
- * The PNG is written without colour tags. A frame of a BT.709 video would otherwise carry cICP / cHRM / gAMA chunks,
- * and Chrome converts a tagged picture when it draws it: dark backgrounds came out clearly darker (measured on a real
- * reference: 36 became 23). The pixel values are the same with or without the tags.
- */
-const UNTAGGED = ',format=rgb24,setparams=color_primaries=unknown:color_trc=unknown:colorspace=unknown';
-
 /** One frame of the source as a PNG, optionally cropped to a box given in fractions of the frame. */
 const grab = async (rt: Runtime, video: string, frame: number, out: string, size: { width: number; height: number }, box?: Box): Promise<void> => {
   const crop = box
     ? ',crop=' + [even(box[2] * size.width), even(box[3] * size.height), Math.round(box[0] * size.width), Math.round(box[1] * size.height)].join(':')
     : '';
-  await runFfmpegOk(rt, ['-y', '-i', video, '-vf', 'select=eq(n\\,' + Math.max(0, frame) + ')' + crop + UNTAGGED, '-frames:v', '1', '-fps_mode', 'passthrough', out]);
+  await runFfmpegOk(rt, ['-y', '-i', video, '-vf', 'select=eq(n\\,' + Math.max(0, frame) + ')' + crop + ',' + UNTAGGED, '-frames:v', '1', '-fps_mode', 'passthrough', out]);
 };
 
 const transitionSpec = (b: Boundary, toFrames: (n: number) => number): TransitionSpec | undefined => {

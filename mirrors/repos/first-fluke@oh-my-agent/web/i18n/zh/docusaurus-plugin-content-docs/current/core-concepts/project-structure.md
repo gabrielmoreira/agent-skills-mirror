@@ -26,35 +26,21 @@ your-project/
 │   │   │   │   ├── code-intelligence.md
 │   │   │   │   ├── skill-routing.md
 │   │   │   │   ├── context-loading.md
-│   │   │   │   ├── prompt-structure.md
 │   │   │   │   ├── clarification-protocol.md
-│   │   │   │   ├── context-budget.md
-│   │   │   │   ├── difficulty-guide.md
-│   │   │   │   ├── quality-principles.md
-│   │   │   │   ├── vendor-detection.md
-│   │   │   │   ├── session-metrics.md
-│   │   │   │   ├── common-checklist.md
-│   │   │   │   ├── lessons-learned.md
+│   │   │   │   ├── dispatch.md
+│   │   │   │   ├── runtime-errors.md
 │   │   │   │   ├── test-approach.md
 │   │   │   │   ├── anti-ai-prose.md
+│   │   │   │   ├── git-signals.md
 │   │   │   │   └── api-contracts/
 │   │   │   │       ├── README.md
 │   │   │   │       └── template.md
 │   │   │   ├── runtime/
 │   │   │   │   ├── memory-protocol.md
 │   │   │   │   ├── result-contract.md
-│   │   │   │   ├── event-spec.md
-│   │   │   │   └── execution-protocols/
-│   │   │   │       ├── claude.md
-│   │   │   │       ├── antigravity.md
-│   │   │   │       ├── codex.md
-│   │   │   │       ├── commandcode.md / grok.md / kimi.md / kiro.md
-│   │   │   │       ├── opencode.md / pi.md
-│   │   │   │       └── qwen.md
+│   │   │   │   └── event-spec.md
 │   │   │   └── conditional/
-│   │   │       ├── quality-score.md
-│   │   │       ├── experiment-ledger.md
-│   │   │       ├── exploration-loop.md
+│   │   │       ├── experiments.md
 │   │   │       └── diagram-engine.md
 │   │   │
 │   │   ├── oma-frontend/
@@ -109,6 +95,7 @@ your-project/
 │   │   │       ├── examples.md
 │   │   │       ├── iso-planning.md
 │   │   │       ├── task-template.json
+│   │   │       ├── tracker-template.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-qa/
@@ -125,9 +112,7 @@ your-project/
 │   │   │   ├── SKILL.md
 │   │   │   └── resources/
 │   │   │       ├── execution-protocol.md
-│   │   │       ├── debugging-checklist.md
 │   │   │       ├── bug-report-template.md
-│   │   │       ├── checklist.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-tf-infra/
@@ -169,11 +154,7 @@ your-project/
 │   │   ├── oma-orchestration/
 │   │   │   ├── SKILL.md
 │   │   │   ├── resources/
-│   │   │   │   ├── subagent-prompt-template.md
-│   │   │   │   └── memory-schema.md
-│   │   │   ├── scripts/
-│   │   │   │   ├── spawn-agent.sh
-│   │   │   │   └── verify.sh
+│   │   │   │   └── subagent-prompt-template.md
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
 │   │   │
@@ -187,6 +168,7 @@ your-project/
 │   │       └── resources/
 │   │           ├── conventional-commits.md
 │   │           ├── merge-risk.md
+│   │           ├── merge-invariants.md
 │   │           └── ...
 │   │
 │   ├── workflows/                    ← Process definitions
@@ -201,8 +183,8 @@ your-project/
 │   │
 │   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
-│   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
-│   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
+│   │   ├── db-engineer.md / debug-investigator.md / design-reviewer.md / docs-curator.md
+│   │   ├── engineer.md / frontend-engineer.md / judge.md / mobile-engineer.md / pm-planner.md
 │   │   ├── qa-reviewer.md / refactor-engineer.md
 │   │   ├── research-explorer.md / tf-infra-engineer.md
 │   │   └── variants/                  ← per-vendor generation settings (destination, model, tools)
@@ -213,15 +195,13 @@ your-project/
 │   │   ├── ultrawork-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
-│   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
 │   │       ├── task-board-{sessionId}.md          ← Task assignments and status
 │   │       ├── progress-{agentId}-{taskId}-{runId}-{sessionId}.md ← Run-scoped progress updates
-│   │       ├── result-{agentId}-{taskId}-{runId}-{sessionId}.md   ← Run-scoped final outputs
 │   │       ├── session-metrics.md         ← Session evidence and experiment results
 │   │       ├── experiment-ledger-{sessionId}.md ← Experiment tracking (conditional)
 │   │       ├── lessons-{sessionId}.md     ← Lessons from actual experiments (conditional)
-│   │       ├── session-work.md            ← Work workflow session state
-│   │       ├── session-ultrawork.md       ← Ultrawork workflow session state
+│   │       ├── session-work-{sessionId}.md ← Work workflow session state
+│   │       ├── session-ultrawork-{sessionId}.md ← Ultrawork workflow session state
 │   │       ├── session-oma-mode-{sessionId}.md ← oma-mode session state
 │   │       ├── session-cost-{sessionId}.md ← Per-session spawn cost telemetry
 │   │       └── archive/
@@ -275,9 +255,9 @@ your-project/
 技能专业知识所在的位置。这里包含技能目录和 `_shared` 资源；`all` 预设从这个实时目录派生。
 
 **`_shared/`**：所有智能体共用的资源：
-- `core/`：执行策略、代码智能规则、路由、上下文加载、提示结构、澄清协议、上下文预算、难度评估、质量原则、测试方法、供应商检测、会话指标、通用检查清单、经验教训和 API 契约模板
-- `runtime/`：记忆协议、事件规范、结果契约以及供应商专用执行协议
-- `conditional/`：质量评分、实验账本、探索循环协议和图表引擎（仅在触发时加载）
+- `core/`：执行策略、代码智能规则、路由、上下文加载、澄清协议、测试方法和 API 契约模板
+- `runtime/`：记忆协议、事件规范和结果契约
+- `conditional/`：实验与经验教训、图表引擎（仅在触发时加载）
 
 **`oma-{skill}/`**：按技能划分的目录。每个目录包含：
 - `SKILL.md`：第一层，路由到该技能时加载，包含身份、路由和核心规则
@@ -371,15 +351,17 @@ MCP 服务器配置，包括：
 **`keyword-detector.ts`**：纯处理器（`run(input, ctx): HandlerResult | null`），用于检测关键词。逻辑如下：
 1. 清理输入（去除代码块、引号字符串和粘贴的系统回显块）
 2. 在清理后的输入中扫描触发器的 `keywords`
-3. 在每次匹配前后 60 个字符的窗口内检查信息模式
+3. 在每次匹配前后 60 个字符的窗口内检查信息模式，并检查句子是否调用该工作流（`workflow-call.ts`）
 4. 应用强化保护机制（同一工作流在 60 秒内触发 2 次或以上时抑制）
-5. 返回 `context` 结果，注入 `[OMA WORKFLOW: ...]` 或 `[OMA PERSISTENT MODE: ...]`
+5. 返回 `context` 结果，注入 `[OMA WORKFLOW: ...]`
 
 **`persistent-mode.ts`**：纯处理器（`run()`），检查 `.agents/state/` 中的活动状态文件，并强化持久化工作流执行。在 `Stop` 事件上通过 `oma hook run` 进程内调用。
 
 **`scm-guard.ts`**：在 `PreToolUse`（Bash/Shell 工具）上运行的纯处理器（`run()`），拒绝对可能含密钥文件执行 `git add`。它使用 `.agents/skills/oma-scm/config/commit-config.yaml` 中的 `forbidden_patterns` 减去 `allowed_exceptions` 强制执行规则（配置缺失时使用内置默认值）。在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中先于 `test-filter` 运行；在 opencode 桥接中会通过 `tool.execute.before` 抛出异常来阻止，在 pi 桥接中会返回 `tool_call` 的 `{ block: true, reason }`；命令以 `OMA_SCM_ALLOW_SECRETS=1` 为前缀时，在用户明确批准后可以绕过保护。广泛暂存（`git add -A` / `git add .`）有意不拦截，因为该规则依赖钩子无法观察的用户同意。
 
-**`code-intelligence-guard.ts`**：在 `PreToolUse` 上运行的纯处理器（`run()`），以程序化方式强制执行“Code Search”规则。当 `providers.code_intelligence` 解析为 `serena`（或 `gortex`），且 `providers.code_intelligence_guard` 不是 `off` 时，它会拒绝原生搜索工具（Claude Code 上的 `Grep`、`Glob`），以及起始可执行文件是递归代码搜索工具的 shell 命令（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`），拒绝原因会指明应改用的提供方工具（使用 Serena 时为 `serena_repl`）。非递归的 `grep`（管道过滤、单个文件）、不带名称谓词的 `find` 以及读取操作从不受影响。它在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中紧接 `scm-guard` 之后注册；安装器会合并链中的匹配器，因此 Claude 的 `PreToolUse` 条目变为 `Bash|Grep|Glob`。
+**`code-intelligence-guard.ts`**：在 `PreToolUse` 上运行的纯处理器（`run()`），以程序化方式强制执行“Code Search”规则。当 `providers.code_intelligence` 解析为 `serena`（或 `gortex`），且 `providers.code_intelligence_guard` 不是 `off` 时，它会拒绝原生搜索工具（Claude Code 上的 `Grep`、`Glob`），以及起始可执行文件是递归代码搜索工具的 shell 命令（`rg`、`ag`、`ack`、`fd`、`grep -r`、`find -name`/`-path`、`git grep`），拒绝原因会指明应改用的提供方工具（使用 Serena 时为 `serena_repl`）。非递归的 `grep`（管道过滤、单个文件）、过滤管道的 `rg`、仅搜索指定文件的检索、不带名称谓词的 `find` 以及读取操作从不受影响。它在 claude、codex、cursor、grok、kimi、kiro 和 qwen 的链中紧接 `scm-guard` 之后注册；安装器会合并链中的匹配器，因此 Claude 的 `PreToolUse` 条目变为 `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`。
+
+**`role-guard.ts`**：在 `PreToolUse` 上运行的纯处理器（`run()`），在事件中附带角色名称的宿主（Claude Code 和 Codex）上，让子智能体遵守自己角色的限制。它会拒绝 `qa-reviewer`、`design-reviewer`、`judge` 和 `research-explorer` 编辑项目，也会拒绝安装所定义的任何角色编辑 `.agents/`。`.agents/results/`、`.agents/state/`、`.agents/mcp.json` 设定的笔记文件夹以及项目之外的文件仍可写入。如果 `.agents/` 是源代码而不是安装产物（`_version.json` 中没有 `mode`），则可以编辑 `.agents/`。它只读取编辑工具和 `apply_patch` 的路径，因此无法发现由 shell 命令写入的文件。`role_guard.enabled: false` 可将其关闭。
 
 **`triggers.json`**：在构建时静态内联到 `oma` 二进制的关键词到工作流映射（源文件：`.agents/hooks/core/triggers.json`）。它定义：
 - `workflows`：工作流名称到 `{ persistent: boolean, keywords: { language: [...] } }` 的映射。`keywords` 列出启动该工作流的名称。
@@ -432,15 +414,14 @@ echo '{"cwd":"/path/to/project"}' \
 
 | 文件 | 所有者 | 用途 |
 |------|-------|------|
-| `orchestrator-session-{sessionId}.md` | 编排器 | 会话元数据：ID、状态、开始时间和当前阶段 |
 | `task-board-{sessionId}.md` | 编排器 | 任务分配：智能体、任务、优先级、状态和依赖关系 |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 该运行 | 按轮次记录的进度：执行的操作、读取或修改的文件以及当前状态 |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 该运行 | 最终输出：完成状态、摘要、变更文件和验收标准 |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 该运行 | 有变化时写一条：完成的部分、遇到的阻碍、改用的方法 |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 该运行 | 最终输出：完成状态、摘要、变更文件和验收标准 |
 | `session-metrics.md` | 编排器 | 实质性纠正和实验证据 |
 | `experiment-ledger-{sessionId}.md` | 编排器/QA | 实际实验的证据行 |
 | `lessons-{sessionId}.md` | 编排器 | 有实验证据支撑的经验教训（条件性） |
-| `session-work.md` | work 工作流 | work 专用会话状态 |
-| `session-ultrawork.md` | ultrawork 工作流 | ultrawork 专用阶段跟踪 |
+| `session-work-{sessionId}.md` | work 工作流 | work 专用会话状态 |
+| `session-ultrawork-{sessionId}.md` | ultrawork 工作流 | ultrawork 专用阶段跟踪 |
 | `session-oma-mode-{sessionId}.md` | oma-mode 工作流 | 单次运行的标准、迭代记录和 judge 结果 |
 | `session-cost-{sessionId}.md` | 系统 | 每个会话的启动成本遥测 |
 | `archive/metrics-{date}.md` | 系统 | 归档的会话指标（保留 30 天） |

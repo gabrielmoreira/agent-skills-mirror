@@ -284,6 +284,10 @@ environment the wheel cannot be installed into. With nothing suitable found and
 versions it did find. `OMH_PYTHON=/path/to/python3.12` overrides the search
 entirely.
 
+Debian and Ubuntu keep `ensurepip` in a separate `python3-venv` package. Without
+it the installer adds pip to OMH's own environment from a pip wheel pinned by
+version and SHA-256, so neither root nor `apt install` is needed.
+
 ### Hermes, OMH and the omher desktop app in one command
 
 ```sh
@@ -521,8 +525,11 @@ wake pipe on real Windows pipes.
   prompts a redraw prints. A
   path such as `src/a.py`, a `/name` nothing answers to and
   a word with a slash inside it stay plain. An explicit `/dag <task>` or
-  `DAG: <task>` has the same effect as the old command. A bare `/dag`
-  opens the graph and keeps its ordinary slash style. While the draft holds `dag-ulw`,
+  `DAG: <task>` has the same effect as the old command. `/dag`, `/agents` and
+  `/persistent` light up as soon as you have typed them, each in its mode's
+  colours, and go plain again when a control such as `status` follows. The
+  colour shows the mode, it starts nothing: a bare `/dag` sent as it is still
+  opens the graph. While the draft holds `dag-ulw`,
   `dag ulw` or `/dag-ulw` (any case, as a whole word), its letters run
   violet, magenta, pink and lavender with a brighter band sweeping through
   them, and the composer's two rules are drawn heavy (`━`) in the same
@@ -1028,8 +1035,8 @@ wake pipe on real Windows pipes.
   to queue. The preview estimates the initial status; Hermes resolves the
   default owner when it creates the ticket. `Enter` or `Esc` cancels without
   discarding the draft.
-- A view on the alternate screen (Ctrl+O, `/history`, `/logs`, `/dag`, an
-  agent's log, the bot board, `/keys`) takes the mouse for itself, since that
+- A view on the alternate screen (Ctrl+O, `/history`, `/logs`, `/dag`, Places,
+  an agent's log, the bot board, `/keys`) takes the mouse for itself, since that
   screen has no scrollback for the terminal to scroll: the wheel scrolls the
   page three lines a notch (on the bot board too, where the highlight stays
   on its row), a drag selects text (shown reversed) and copies it when you
@@ -1237,7 +1244,11 @@ wake pipe on real Windows pipes.
   ┃      pnpm test  0.4s
   ```
 
-  What each printed is left out until Ctrl+O unfolds the run. A call with an
+  Calls the model sends together are one run from the start, `…` standing for
+  a command it still writes. What each printed is left out until Ctrl+O
+  unfolds the run. When a call follows one that already showed its output, the
+  last of those lines stay under it and give way one by one to the commands
+  that join, so nothing jumps while the turn works. A call with an
   answer under it, a diff, recalled records, or a failure keeps a row of its
   own. A shell call whose heredoc feeds an interpreter its script
   (`python3 - <<'PY'`, `uv run python - <<'PY'`, `bash <<EOF`) names the
@@ -1446,7 +1457,8 @@ wake pipe on real Windows pipes.
   `NO_COLOR`; `display.inline_images: off` in Hermes' config turns it off. The
   prompt waits up to 2 seconds for its previews before it is printed, and
   prints with only the image names when they do not come in time. `/history`
-  shows a kitty preview as its name only. A `!` line or a command that sends no prompt gives its
+  shows a kitty preview as its name only. An image the prompt already holds is
+  not attached a second time: a notice names the token it has. A `!` line or a command that sends no prompt gives its
   tokens back to the composer. Enter right after a paste or a drop waits for
   Hermes to answer it, under `waiting for the image…`, and the prompt goes
   with that image (a one-line paste shaped like a path joins it the same
@@ -1561,12 +1573,12 @@ Vim mode help, `/keys vim` opens it directly, and `q` or `Esc` closes it):
 | `@` | Starts a file or folder reference; Hermes offers matches above the composer |
 | `!` | At the start of a line, makes it a shell command Hermes runs when you send it (30 s at most); it and its output are not sent to the model |
 | `?` | On an empty composer, shows this list; `/keys` does too |
-| ↑ / ↓ | Move between the composer's rows, walk the input history at its first and last row (earlier sessions' too, shared with `hermes --tui`), or move through an open completion menu (Ctrl+J / Ctrl+K and Ctrl+N / Ctrl+P move through the menu too) |
+| ↑ / ↓ | Move between the composer's rows, walk the input history at its first and last row (earlier sessions' too, shared with `hermes --tui`), or move through an open completion menu (Ctrl+J / Ctrl+K and Ctrl+N / Ctrl+P move through the menu too). Sending a recalled line puts the draft you left back |
 | Ctrl+N / Ctrl+P | Move down / up in lists, menus, pickers and prompts; scroll one line in pagers, including /dag. Also work in CLI theme, model-chain and setup pickers |
-| Ctrl+R | Searches the input history; Ctrl+R again finds an older match, Enter puts it in the composer, Esc leaves the composer as it was |
+| Ctrl+R | Searches the input history; Ctrl+R again finds an older match, Enter puts it in the composer as ↑ would, Esc leaves the composer as it was |
 | Ctrl+X | Opens the all-profile sessions table |
 | Alt+P | Opens correction or dictionary actions at cursor; Cancel/Esc closes; never sends |
-| Ctrl+S | Opens the bot board, as `/bots` does: this machine's Hermes profiles, their gateways and sessions, read-only |
+| Ctrl+S | Opens Places (Inbox, Signals, Artifacts, Board, Bots; `/places`, `/inbox`, `/signals`, `/artifacts` also open it); lands on the most urgent unread signal or Inbox item, else last Place or Bots |
 | Ctrl+P | Folds the plan above the composer to its header and the item it is on, or expands it again, while a turn runs or between turns; the header says which on its right; on an open menu, Ctrl+P and Ctrl+N move the menu instead |
 | ↑ | On an empty composer with prompts queued, takes them back into the composer to edit; a queued shell line comes back on its own |
 | ↓ / Ctrl+N | On an empty composer while the agent view under the info line shows subagents, gives its rows the keys as the agent list; in a DAG run, to its folding tree; while it shows `↓ Kanban`, focuses the existing ticket rows |
@@ -1599,14 +1611,15 @@ Vim mode help, `/keys vim` opens it directly, and `q` or `Esc` closes it):
 | Enter, Esc | In a subagent's session on the main screen, Enter sends what you typed to that agent (a steer while it runs; after it ended, a turn that continues it where Hermes can); Esc goes back to main; slash commands, `!` lines and images stay in the composer |
 | ← / →, q or Esc | In an agent's log, show the agent before or after, or go back; the pager's keys scroll it |
 | Tab / n, Shift+Tab / p, Space / Enter, d | In `/dag`, highlight the next or the previous box, fold or unfold the highlighted one, or show or hide Node details; ↑ / ↓, PageUp / PageDown, Ctrl+D / Ctrl+U, Ctrl+F / Ctrl+B and g / G scroll, h opens Runs, q or Esc leaves |
-| ↑ / ↓, Enter or →, ← or Esc or q, r | On the bot board (Bots and Watches, Tab or 1 / 2; / filters lists, n opens new-watch templates), move, open a profile's sessions or a session's last messages or watch details (l / h also drill in/out), go back (on the top list, close the board), or read it again now; it reads again every 5 s by itself |
+| 1-5 or [ / ], Enter or →, Esc or ←, q, r | In Places (Ctrl+S, `/places`), switch between Inbox, Signals, Artifacts, Board and Bots, move with j / k or ↑ / ↓, open or back out (l / h too), refresh, or close; m marks a live Inbox run read, n starts a new empty chat, s stages a reference without sending, p promotes a verified signal, d dismisses a signal until it happens again, and u mutes its profile rule or, on a Muted row, unmutes it (each asks y/Esc) |
+| ↑ / ↓, Enter or →, ← or Esc or q, r | On the bot board (`/bots`, `/watches`; Bots and Watches, Tab or 1 / 2; / filters lists, n opens new-watch templates), move, open a profile's sessions or a session's last messages or watch details (l / h also drill in/out), go back (on the top list, close the board), or read it again now; it reads again every 5 s by itself |
 | a / f / x | In Watch detail, open actions, draft a fix, or draft a run-once request; the board stays read-only |
 | ↑ / ↓, Enter, y, Esc / q | In watch actions, choose and select, confirm after the prompt appears, or go back |
 | e | In a watch that needs action, prepare a worktree fix draft without creating a ticket |
 | ↑ / ↓, a, Enter, Esc / q | On focused Kanban rows, select a ticket, open actions beneath it, read details, or go back without changing the chat draft |
 | Tab / n, b, /, f, c, o, ?, r | In `/kanban`, `/kanban needs`, or `/kanban resume`, cycle lenses, pin a board, search, filter by status, capture triage, open board/worker ops, show help, or refresh |
 | j / k, Space / b, g / G, q or Esc | In a pager (`/history`, `/logs`, an agent's log, this list), move a line, a page (Ctrl+D / Ctrl+U half-page, Ctrl+F / Ctrl+B full-page), or to either end (g / gg top), or leave; flat pagers (diff, keys, /logs, bot-board detail) also support / line search and n / N (Esc clears search before closing) |
-| Drag, double click, triple click, wheel | In a pager (`/dag` and the bot board too), select text and copy it when you let go (without the rails), copy a word, copy a row, or scroll three lines; the footer says what the copy did |
+| Drag, double click, triple click, wheel | In a pager (`/dag`, Places and the bot board too), select text and copy it when you let go (without the rails), copy a word, copy a row, or scroll three lines; the footer says what the copy did |
 
 In Vim NORMAL, Esc cancels a pending Space leader and discards any earlier
 Escape confirmation without clearing the draft, interrupting a turn or opening
@@ -1814,6 +1827,9 @@ rest of this page says.
   image; put twice, the image goes twice. Each edit command is one undo step;
   an insertion (`i`, `a`, `I`, `A`, `o`, `O`) or change (`c`, `s`, `S`, `C`)
   and what you type after it until Esc are one, including counted copies.
+  Deleting a word or to a line's start or end in INSERT (Ctrl+W, Ctrl+U,
+  Ctrl+K and the by-word Backspace and Delete) starts a new step, so `u` brings
+  the deleted text back.
 - On a terminal that sends no key reports, an Esc and the key after it in
   the same read arrive as Alt and that key. In INSERT that is Esc and then
   the key: NORMAL, and the key as its command (Esc then `h` moves left).
@@ -1996,8 +2012,11 @@ words, any skill whose name a built-in command takes, such as Hermes' own
 stderr, kept in memory only), `/dag` (the session's delegation graph as
 boxes, full screen in the pager and redrawn from the HUD's newest read: Tab
 and Shift+Tab move the highlight, Space folds a box, d shows or hides Node
-details; it sends nothing anywhere; q or Esc closes it), `/bots` (the bot
-board, also Ctrl+S, described below), `/copy`, `/image`,
+details; it sends nothing anywhere; q or Esc closes it), `/places` (opens the
+Places hub, also Ctrl+S, optionally naming `inbox`, `signals`, `artifacts`,
+`board`, or `bots`; `/inbox`, `/signals`, and `/artifacts` jump straight to
+those Places), `/bots` (the standalone read-only bot board, described below),
+`/copy`, `/image`,
 `/paste` (the clipboard
 image), `/theme`, `/wallpaper`, `/omh-model`, `/rewind`, `/todos` (the session's whole
 plan), `/whats-new` (this version's What's new, also `/whatsnew`), `/model` (alone, a picker of the models Hermes offers this session,
@@ -2053,8 +2072,46 @@ Names whose letters only appear in order come last, so `/rld` offers
 `/model`, `/sessions` and `/rewind` filters rank the same way: rows that
 contain what you type first, then rows holding its letters in order.
 
-The bot board (Ctrl+S, `/bots`, or `/watches`; `Space b` / `Space w` in Vim
-NORMAL) unifies Bots and Watches (`Tab` or `1`/`2` switches tabs) full screen,
+Places (Ctrl+S, `/places [inbox|signals|artifacts|board|bots]`, `/inbox`,
+`/signals`, or `/artifacts`) is a full-screen hub on the alternate screen while
+Chat stays home. It groups five Places (`[1] Inbox`, `[2] Signals`,
+`[3] Artifacts`, `[4] Board`, and `[5] Bots`), with `1`–`5` or `[` / `]` to
+switch Places, `j` / `k` or `↑` / `↓` (plus `Space` / `b`, `PageUp` /
+`PageDown`, `g` / `G`, `Home` / `End`, and the wheel) to move or scroll,
+`Enter` / `→` / `l` to open detail, `Esc` / `←` / `h` to back out, `r` to
+refresh, and `q` (or `Esc` at the top level) to return to Chat. A terminal
+under 100 columns shows a single-pane list or detail view; 100 columns or wider
+shows a split master/detail view; below `40 × 10` it refuses to open (or
+returns to Chat on resize) with a muted size notice. `Ctrl+S` lands on the most
+urgent active failure/watch signal, then a waiting/review signal, then an
+unread Inbox run, otherwise the last visited Place or Bots on first open. When
+any count is positive, the info line shows one quiet chip (`watch`, `signal`,
+and unread Inbox counts with `Ctrl+S`; warning styling only when a watch needs
+action; zero/unavailable counts take no space). Navigating through Places keeps
+your composer draft, caret, attachments, queue, and approvals intact. When the
+TUI is on a shared gateway with native change events, open Places refresh from
+those events; on standalone stdio or when an optional RPC
+is unavailable, Places degrades honestly to bounded read-only local projections
+(marking Inbox read requires a live connected gateway, and `permission_denied`
+never bypasses to local reads). Every preview is inert sanitized text (no
+HTML/JS execution or Kitty image sequences). Artifacts and Board stay read-only
+inside Places (Kanban ticket actions stay in `/kanban`), and Inbox continuation
+is unavailable in the TUI under stock Hermes; the actions available inside
+Places (`m` to mark an eligible live Inbox run read, `n` to start a new empty
+chat when idle, with a notice naming the Inbox run, `s` to stage a reference into the composer
+without sending, `p` to promote an active verified signal with a structured
+diagnosis to a `ztd` triage ticket, `d` to dismiss an active signal locally
+until it happens again, and `u` to mute an active signal's profile rule locally
+while keeping underlying reports readable, persisted off the render thread under
+`<OMH_HOME>/tui/places-preferences/<profile>.json`) each require an explicit
+`y` confirmation and disarm on `Esc`, resize, focus loss, selection change,
+Place switch, or a refresh that changed the item. A muted rule that hides
+something stays as one `Muted:` row at the end of Signals; `u` there takes the
+mute back. TUIs open side by side share these choices. The footer lists the
+keys that act on the selected row, and says why when one cannot.
+
+The standalone bot board (`/bots` or `/watches`; `Space b` / `Space w` in Vim
+NORMAL; Bots is also Place 5 in Places) unifies Bots and Watches (`Tab` or `1`/`2` switches tabs) full screen,
 and changes nothing. Every region on it is a rounded box, in the
 launch card's style, its columns divided by lines that meet the edges in
 joints. Its first page opens with a box of what every profile adds up to
@@ -4106,19 +4163,18 @@ OMH's setup footprint is intentionally bounded:
 - It installs managed Hermes-visible skills and records local status contracts.
 - It can repair or reapply managed `skills.external_dirs` when a Hermes
   profile drifts.
-- It applies the same managed registration to every Hermes bot profile —
-  each an independent home under `~/.hermes/profiles/<name>` — so Desktop bot
-  chats see the same OMH skills as the default chat. See
+- It refreshes the same registration in the Hermes bot profiles where OMH is
+  on, and leaves every other profile as it is. See
   [Bot Profiles](#bot-profiles).
-- It enables the managed `omh` plugin and selects the OMH memory provider only
-  when the corresponding provider slot is free. Existing foreign ownership is
-  preserved.
+- It enables the managed `omh` plugin. On the first setup of a home it also
+  selects the OMH memory provider when that slot is free; a provider you chose
+  or emptied is never changed after that, unless you pass `--memory-mode`.
 - It writes no display key and installs nothing into Hermes' terminal: bare
   `hermes` is stock Hermes, and bare `omh` opens the OMH TUI. An install made
   by an earlier version, which wrote `display.interface`, `display.skin` and
   `display.sections` and installed a status widget and skin files, is migrated
-  once per config by the next `omh setup` or `omh update`, primary home and
-  every bot profile alike: see
+  once per config by the next `omh setup` or `omh update`, in the primary home
+  and in the bot profiles where OMH is on: see
   [Returning `hermes` to stock Hermes](#returning-hermes-to-stock-hermes).
   `--no-omh-tui` is accepted and does nothing; setup and update ask no
   display question.
@@ -4141,8 +4197,8 @@ selection. Model-alias writes remain a separate preview-and-approval step.
 
 For normal managed refresh, `omh update --json` emits exactly one final JSON
 document after plugin, registration and profile processing, preserving existing
-install fields. Inspect `hermes_profiles` for refreshed, bootstrapped,
-`host_managed`, `unregistered_kept` and failed rows, not just installed skills.
+install fields. Inspect `hermes_profiles` for `refreshed`, `host_managed`,
+`off`, `unreadable` and `failed` rows, not just installed skills.
 An unreadable/invalid-UTF-8 or protected profile is named as failed; later healthy
 profiles still synchronize, without rewriting the unreadable config. A required
 refresh failure produces `status: partial`, `failures`, `exit_code: 1` and a
@@ -4231,11 +4287,11 @@ it, the first line says that instead of naming stock Hermes.
 `--dry-run` previews it and writes nothing. A home that is not registered
 (one `--skip-apply` left that way, or a home or bot profile that opted out
 with `omh uninstall --registration-only`) keeps its config as it is, since
-registering is what carries the release. `omh update` still removes the
-widget and the skin files its manifest records there, keeping the skin its
-config names, and so does `omh setup` for such a bot profile; for the
-primary home, `omh setup` registers it again and runs the release in the
-same write.
+registering is what carries the release. In the primary home `omh update`
+still removes the widget and the skin files its manifest records there,
+keeping the skin its config names, and `omh setup` registers it again and
+runs the release in the same write. Such a bot profile keeps its files too,
+until `omh apply --profile <name>` or an uninstall.
 
 ### TUI Themes
 
@@ -4319,23 +4375,37 @@ Rules worth knowing:
 
 Hermes bot profiles (`hermes profile create`, Desktop bot chats) are fully
 independent Hermes homes under `~/.hermes/profiles/<name>` — each with its own
-`config.yaml`, skills resolution, and plugin directory. A registration written
-only to the primary home never reaches them, which is why a bot chat can show
-zero OMH skills while the default chat has the full set.
+`config.yaml`, skills resolution, and plugin directory — and you decide for
+each one whether OMH is on:
 
-`omh setup` and `omh update` sync every profile automatically:
-
-- an already-registered profile is refreshed to the running version — its
+- `omh apply --profile <name>` turns OMH on in one profile. Nothing else does,
+  except omher's New bot, which runs that command for the bot you just made.
+- `omh setup` and `omh update` refresh the profiles where OMH is on: the
   plugin bundle, under the same manifest-checked refusals the primary home
   gets, and the same display release
-  ([Returning `hermes` to stock Hermes](#returning-hermes-to-stock-hermes));
-- a profile with no OMH bundle at all — including a bot created after
-  install — gets the full bootstrap on the next `omh setup` or `omh update`;
-- a deliberately unregistered profile (see below) is left alone.
+  ([Returning `hermes` to stock Hermes](#returning-hermes-to-stock-hermes)).
+- Every other profile stays byte for byte as it is, and setup and update name
+  those profiles and the command in one line.
 
-A bot made after install does not have to wait for the next update:
+OMH is on in a home when its plugin folder is there, `omh` is in
+`plugins.enabled` and not in `plugins.disabled`, and the config registers an
+OMH skills folder. Take away any of the three, with `hermes plugins disable
+omh` or by hand, and OMH stays off there until you ask for it again. The
+primary home follows the same rule for `omh update`, which then says how to
+turn it on. `omh setup` is asking for OMH in the primary home, unless
+`plugins.disabled` names `omh`: then setup leaves that home as it is too.
+
+OMH reads `config.yaml` without a YAML parser. Comments, quotes, any indent
+and one-line `[a, b]` or `{key: [a]}` values read as Hermes reads them. Where
+`plugins` or `skills` uses an alias, a merge key, an anchor on the section or
+a bracketed value over several lines, or the file holds more than one YAML
+document, OMH cannot tell whether it is on: it changes nothing in that home
+(status `unreadable`), and setup and update say so and what to do, on a line
+of its own. `omh setup` on such a primary home stops with the reason.
+
 `omh apply --profile <name>` runs the same per-profile pass for that one
-profile and nothing else. It does not update OMH or its skill pack, does not
+profile and nothing else, and takes `omh` out of `plugins.disabled` there. It
+does not update OMH or its skill pack, does not
 read or write the main home or any other profile, makes no network call and
 runs no Hermes command; no other Hermes home or profile is touched. Like the
 update, it records the config write in OMH's own state file
@@ -4348,27 +4418,22 @@ not a live profile folder of its own under `<Hermes home>/profiles`: a link,
 or on Windows a junction, is refused, since the write would land in its
 target. The folder is checked again right before the first write, so a
 profile deleted or swapped for a link in between is refused too. It also
-refuses before `omh setup` has installed OMH's skills. A deliberately
-unregistered profile stays unregistered. A second run changes nothing.
+refuses before `omh setup` has installed OMH's skills. A second run changes
+nothing.
 
-A failure is never left looking like the opt-out. Before a bot's first
-bundle goes in, the registration runs as a dry run, so a config OMH cannot
-edit (`skills.external_dirs` that is not a list, say) fails the profile
-before anything is written to it; a write that still fails after the bundle
-went in removes that bundle again. Once the config is repaired, `omh apply
---profile <name>` or `omh update` sets the profile up. `omh update` takes the
-same path for every profile.
+Before anything is written, the registration runs as a dry run, so a config
+OMH cannot edit (`skills.external_dirs` that is not a list, say) fails
+the profile before anything is written to it; a write that still fails after
+the bundle went in removes that bundle again. Repair the config and run the
+command again.
 
-Exit codes: 0 the profile is registered, 1 it was left unregistered or the
-pass failed, 2 the name was refused and nothing was attempted. `--json`
-prints one object:
+Exit codes: 0 OMH is on there, 1 the pass failed, 2 the name was refused and
+nothing was attempted. `--json` prints one object:
 
-- registered, or a dry run of it: `profile`, `status` (`bootstrapped`,
+- turned on or refreshed, or a dry run of it: `profile`, `status` (`bootstrapped`,
   `refreshed` or `host_managed`), `registration` (`added`, `migrated` or
   `unchanged`), `registered_dir`, `retired_external_dirs`, `display_release`,
   `hermes_home`, `dry_run`, `gateway_restart_hint` (null on a dry run);
-- left unregistered: `status` `unregistered_kept`, with `registration`,
-  `display_release` and the same last three keys;
 - failed: `status` `failed`, `error`, and `plugin_bundle_rolled_back` when a
   bundle had to be taken back;
 - refused: `{"profile", "status": "refused", "reason", "dry_run"}`.
@@ -4676,7 +4741,7 @@ degraded, connecting, turned off, failed, disconnected, reconnecting, or
 unknown when nothing read says what it is now), whether a person must act,
 since when it is not connected, the reason and Hermes' own guidance, the fix
 and the restart command for the gateway that serves it. The OMH TUI bot board
-(`/bots`, Ctrl+S) draws them on each bot's card and box, and omher's sidebar
+(`/bots`, and Place 5 in Places via Ctrl+S) draws them on each bot's card and box, and omher's sidebar
 and bot page show them by running that command (its boundary rule 43).
 Nothing on any of them restarts or changes anything.
 
@@ -4705,9 +4770,8 @@ omh --hermes-home ~/.hermes/profiles/<name> uninstall --registration-only
 ```
 
 That removes every OMH-managed skills directory the profile's config named,
-whichever one it was registered at. The plugin directory stays in place as
-the opt-out marker; setup and update never re-register a profile in that
-state.
+whichever one it was registered at. The plugin directory stays in place;
+setup and update never re-register a profile in that state.
 
 Registration-only removes managed skill entries by real path, including the
 primary skill store A even when the profile selects a different runtime store B.
@@ -4715,8 +4779,6 @@ It also recognizes a configured runtime store's managed skills candidate; an
 arbitrary external directory is never owned just because its basename is
 `skills` or `omh`. It preserves store data, plugin files and plugin enablement:
 it does not disable the plugin. Desktop mounting must be observed separately.
-The remaining plugin directory plus absent managed registration is the opt-out
-marker; the next sync leaves that profile unregistered.
 
 OMH workflows are skill triggers, not Hermes slash commands, so they do not
 appear in the `/` autocomplete — in any chat, bot or default. Invoke them as
@@ -4971,6 +5033,132 @@ nothing. Discord messages Hermes batches into one event are judged as one
 message, so a quiet word batched with other text does not mute. The 🫡 goes
 through the adapter's private reaction method and follows its reactions
 setting.
+
+### A main chat that stays free
+
+One line in the chat is enough. A new install has this in the main profile.
+Anywhere else `omh handover on` switches it on, `omh handover off` off again, and
+`--profile <name>` names a bot profile; `omh setup` and `omh update` change
+nothing about an install that is there already. The chat does everyday jobs itself, with you there to approve them: apps, your screen,
+websites, accounts, messages, mail, reminders, notes and your own files. Only work on
+the code or files of a project becomes one task for a Hermes board worker,
+and you get one acknowledgement and one result. You never name a mode. It covers
+the omher app's main chat, the `omh` terminal, Hermes Desktop and messaging
+chats, but not Hermes' own terminal chat (`hermes`).
+
+- The chat keeps computer use, the browser and the shell, which skills such as
+  Apple Notes, Reminders, Messages and mail need. A worker cannot do such jobs:
+  Hermes lets nobody click or type where no person can approve it. The chat also
+  writes and edits your own files, such as a list in Documents. It has no
+  `execute_code` and no helper agents. A connected tool goes by the name of its
+  server: one for local files, git, a shell, SSH, an editor, containers, notebooks or running code is the
+  worker's, and of GitHub, GitLab and the like only what writes files or commits.
+  Everything else stays, also a browser or screen server and a tool that writes a
+  note or moves a file in your cloud drive. OMH cannot see what a server with
+  another name does.
+- An edit of a project's files goes to the worker. A project is a git repository.
+  Your home folder kept in git, Hermes' own folder, an Obsidian vault, Homebrew's
+  folder and a hidden folder right in your home folder, such as `~/.oh-my-zsh`, are
+  not. With `write_file` and `patch` every file named has to be outside a project,
+  also behind a link. When Hermes keeps its files in a container or on another
+  machine, OMH cannot tell and refuses both tools, whatever the path; there the
+  chat writes a file of your own with the shell. Hermes' own protections of its
+  settings and of secret files stay as they are.
+- In the shell, a command that plainly changes files or the history of a project
+  goes to the worker too. OMH reads redirects (`>`, `>>`), `rm`, `mv`, `cp`,
+  `mkdir`, `touch`, `tee`, `ln`, `chmod` and the like, `sed -i`, `perl -i`,
+  `patch`, git commands that change files or history (also making or deleting a
+  branch or a tag, worktrees and submodules), `gh pr merge` and `gh pr checkout`
+  in the project's folder, and adding, removing or syncing packages with
+  npm, pnpm, yarn, bun, uv, poetry or cargo, also behind `cd`, `env`, `sudo` and
+  `sh -c`. Reading a project and running its tests stay in the chat. It misses what
+  a script or another program writes: `python fix.py`, `python - <<EOF`, `make`, a
+  formatter, `find -delete`, `xargs`, a download, a path held in a variable, and
+  whatever comes after the first 50,000 characters of a command. This
+  sorts work and is no security boundary; Hermes' own approvals are.
+- The chat acts on what you write or send, a photo or a voice message included,
+  and on a `/goal`, `/loop` or `/heartbeat` you set. Board news, a worker's
+  report, another bot, or a message that only mentions the bot or quotes something,
+  or on Slack only forwards something, with or without a file, sends and changes
+  nothing, whatever the channel's history above it says: no screen,
+  no browser, no shell. The chat is not offered those tools then, and a call is
+  refused. When OMH itself fails and cannot tell who wrote, it holds them back too;
+  what you type in the app or the terminal goes on as usual.
+  What a forwarded message says about its own end counts for nothing. Words Hermes
+  puts below a forward in the same message are not seen as yours; send them again.
+  Other platforms do not mark a forwarded message, so there it reads as your own
+  words. **One word of your own beside a forward or a quote opens every tool for the
+  whole turn, and the model reads the other person's text in that turn too.** From
+  there only Hermes' approvals stand between that text and your computer, so read
+  what you pass on, above all when you have approvals switched off. On the email
+  platform the chat only answers, since anybody can send a mail.
+- **This protection is part of the hand-over and is off whenever the hand-over is.**
+  That is so while no worker can take a card: Hermes' gateway does not run,
+  `kanban.max_spawn` is `0`, no profile may take the card, or the chat has no board
+  tools. Then every turn has all its tools, also one that a bot, a mail, a worker's
+  report or a forwarded message started, as in Hermes without OMH.
+- The task has a goal, constraints, a "done when" with a command, evidence and
+  known facts. The command has to fail before the work starts and to pass on the
+  final commit ([the card's contract](AGENT-BOARD.md#hold-a-card-to-its-own-contract)).
+- Change your mind in one line, at any time: the task gets your new wish and a new
+  check, and you get the result of the new wish only.
+- The result says what you have now and at most two things that are weak,
+  unchecked or were decided for you. The line `✓ OMH` below it is the check OMH
+  ran itself. The rest is on the card.
+- If Hermes is killed while it writes you a result, the result comes right after
+  the answer to your next message.
+- A worker's question reaches you as it stands, and only you can answer it.
+- What one go cannot settle stays open: "keep the open issues below 10", "get the
+  site ready by Friday". It is one task on the board with a line `Stays open:`,
+  and workers come back to it, also after a restart or a day without Hermes. A
+  schedule named `omh-goals` looks at all of them every 30 minutes without a
+  model and writes one line for each: started, busy, nothing to do yet, waiting
+  for you, over the limit of 6 runs in 24 hours, or failed. The lines are kept
+  with the schedule's runs (`hermes cron`).
+- A goal that cannot go on without you asks you at once, one question at a time,
+  and waits for your answer. Other news of goals and Outcomes is one message in 24
+  hours for all of them together, and none for 7 days after one you did not
+  answer. In between, ask the chat how it stands. A worker's other known ways to
+  message you are refused; a script it writes itself is not looked into.
+- "Done" is OMH's own check here too. A goal that waits for a file from outside
+  needs no commit for it: OMH looks at the file where it is, and the `✓ OMH` line
+  says that no commit holds it.
+- "Stop that" ends a goal for good, also while a worker is on it.
+- All of this needs Hermes' gateway to run. While it is off nothing starts and
+  nobody is messaged; goals wait on the board and go on when it is back.
+
+The command sets these in the profile's `config.yaml`, all of them or none. A
+value of your own stays, and `off` takes back only what the command noted that it
+wrote, plus the switch itself. When a setting of yours stands against it, or `off`
+could not give the file back, nothing changes and the command says why.
+
+| Setting | Value | What for |
+| --- | --- | --- |
+| `plugins.entries.omh.settings.main_session` | `free` | the chat hands work over, and cards are held to their contract |
+| `platform_toolsets.<platform>` | `kanban` added to every list that is there | the chat can file a card. `x_search` goes in beside it, since Hermes would otherwise drop X search for an xAI login. Without a `cli` list one is added |
+| `kanban.default_assignee` | the profile itself | who works the cards. Hermes runs a card in a session of its own, so no second profile is needed. Name another profile here and the chat gives its work to that one, once `omh handover on --profile <name>` ran for it |
+| `kanban.auto_decompose` | `false` | a worker's second question waits for you. With Hermes' default, `true`, Hermes plans such a task anew and runs it without your answer |
+| `delegation.oneshot_max_children` | `3` | a worker may start three helpers; Hermes' default is two |
+
+Worth setting yourself:
+
+| Setting | Value | What it changes for workers |
+| --- | --- | --- |
+| `model.default` | `claude-sonnet-5-6` | the worker runs the same model. A smaller one is not recommended: Haiku got 4 of 12 follow-up messages right, Sonnet 12 |
+| `kanban.dispatch_interval_seconds` | `2` (Hermes' default is 60) | a worker starts within about 2 seconds of the hand-over instead of up to a minute |
+| `display.platforms.<platform>.tool_progress` and `.interim_assistant_messages` | `off` and `false`, messaging chats only | nothing; the chat sends only the two messages |
+
+The project has to be a git repository, since a check counts for a commit. A
+platform without a list of its own in `platform_toolsets`, such as Matrix, keeps
+doing the work in the chat. Do not shorten `platform_toolsets.cli` for this,
+because the app, the terminal and every worker read it. Without the board tools a
+chat keeps all its tools. Open a new chat after switching.
+
+The main profile's gateway (`hermes gateway start`) starts every worker. While it
+does not run, or the board lets nothing start, the chat does the work itself with
+all its tools, also in turns no person started, and hands over again from the first
+message after that. Each message asks Hermes anew. `omh doctor` names the reason and what helps; for another profile
+`omh handover on --profile <name>` does.
 
 ### Build identity
 

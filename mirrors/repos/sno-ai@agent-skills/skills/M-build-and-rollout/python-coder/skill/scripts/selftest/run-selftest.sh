@@ -4,6 +4,7 @@ set -Eeuo pipefail
 
 selftest_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 skill="$(cd -- "$selftest_dir/../.." && pwd)/SKILL.md"
+skill_ref="${skill%/SKILL.md}/references/advanced-patterns.md"
 
 python3 - "$skill" <<'PY'
 import pathlib
@@ -21,6 +22,18 @@ rules = {
 missing = [name for name, phrase in rules.items() if phrase not in text]
 if missing:
     raise SystemExit(f"python-coder: missing load-bearing rules: {', '.join(missing)}")
+PY
+
+# The two patterns that name their own class must run as written on every supported Python, not only on 3.14.
+python3 - "$skill_ref" <<'PY'
+import pathlib
+import re
+import sys
+
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+for name in ("class CircuitBreaker:", "class _Sentinel:"):
+    block = next(b for b in re.findall(r"```python\n(.*?)```", text, re.S) if name in b)
+    exec(compile("import threading\n" + block, name, "exec"), {"__name__": "pattern"})
 PY
 
 printf 'python-coder text contract passed\n'

@@ -42,7 +42,8 @@ RECEIVER
 chmod +x "$root/receiver.sh"
 sno reach init --as "$addr" --name Watch >/dev/null
 tmux new-session -d -s "$session" "env SENT=$(printf '%q' "$sent") bash $(printf '%q' "$root/receiver.sh")"
-sno reach register --as "$addr" --channel tmux \
+# Named, or Reach takes the agent that runs this test for the one in the window.
+SNO_REACH_HARNESS=codex sno reach register --as "$addr" --channel tmux \
   --handle "$(tmux list-panes -t "$session" -F '#{pane_id}')" >/dev/null
 
 # One fixture log carrying both classes, interleaved the way a real log does it.
@@ -150,6 +151,10 @@ check "unknown flag exits 64" \
   bash -c 'bash "$1" --log /dev/null --nope 2>/dev/null; test $? -eq 64' _ "$WATCH"
 check "non-numeric startup deadline exits 64" \
   bash -c 'bash "$1" --log /dev/null --startup-deadline soon 2>/dev/null; test $? -eq 64' _ "$WATCH"
+
+# A caller that captures the output gets it when the run ends, not when the startup timer does.
+check 'a finished watch releases its output at once' \
+  bash -c 'timeout 20 bash -c "out=\$(bash \"\$1\" --log \"\$2\" --startup-deadline 60); :" _ "$1" "$2"' _ "$WATCH" "$fixture"
 
 printf '1..%d\n' "$tests"
 [[ "$failures" -eq 0 ]] || { printf '%d failure(s)\n' "$failures" >&2; exit 1; }

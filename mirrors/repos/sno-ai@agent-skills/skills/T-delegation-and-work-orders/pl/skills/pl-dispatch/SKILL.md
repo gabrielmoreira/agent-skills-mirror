@@ -363,7 +363,10 @@ after a spawn are the launch window, and they belong to you, not to an alarm:
   `--ring`**: on Codex a background exit wakes nobody, so the ring is the only thing that
   actually reaches you when the run ends, when the spawn never started, or when the watch
   dies.
-- **Arm the launch heartbeat in the same turn, then end the turn.**
+- **Arm the launch heartbeat in the same turn, then end the turn.** Every `sno heartbeat` runs until
+  stopped: start each one, and the log watch, as a background command of its own, or the next never
+  starts. On Codex run each alone, without `&` or `nohup`, and leave it running; Codex kills what a
+  finished command left in the background.
   `sno heartbeat --interval 3m --label pl-<name> -- sno reach ring "$PL_ADDR"`; the ring starts each
   launch check. On the first ring run `sno reach doctor --as <address>` to confirm identity. Each
   check is at most one bounded read of the retained seat, `sno reach watch <seat> --timeout 5`
@@ -391,6 +394,8 @@ after a spawn are the launch window, and they belong to you, not to an alarm:
   replacement; the callsign is kept).
 - **Keep the tick at 3 minutes through the window.** The launch heartbeat and the persistent
   log watch stay armed throughout; the cruise interval starts only once launch is confirmed.
+  Then stop the launch heartbeat (`sno heartbeat --stop pl-<name>`) and arm the cruise one: while the
+  old one runs, `pl-watch`'s command reports "already armed" and leaves it at 3 minutes.
   A long tick at minute 0 turns the window straight back into blind waiting.
 
 Every dispatch still demands the on-station ACK card (the order rides in the dispatch text,

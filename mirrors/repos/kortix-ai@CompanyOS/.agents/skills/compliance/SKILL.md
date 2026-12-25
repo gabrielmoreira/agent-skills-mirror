@@ -198,10 +198,10 @@ the code: `tests/unit/subprocessors.test.ts` (section "Keep the list true").
 
 Every plan may sign the DPA. Signing is optional.
 
-An owner or admin opens Workspace settings › General
-(`/workspaces/<id>/admin/general`). The DPA is in Compliance, under the EU data
-boundary. The old `/admin/security` lands on General's Sign-in and the old
-`/admin/legal` on `#general-compliance`. Under the DPA, Legal documents links
+An owner or admin opens Workspace settings › Security › Rules
+(`/workspaces/<id>/settings/security`). The DPA is in Compliance, under the EU data
+boundary. The old `/admin/security` and `/admin/legal` land there too, at
+`#general-sign-in` and `#general-compliance`. Under the DPA, Legal documents links
 the Terms of Service, the Privacy Policy, `/legal/subprocessors`, `/security`,
 `/compliance` and the imprint, each in a new tab (Kortix cloud only, like the
 DPA). "Sign the DPA" opens the public direct link of the

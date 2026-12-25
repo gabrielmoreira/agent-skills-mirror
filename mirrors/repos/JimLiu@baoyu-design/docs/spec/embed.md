@@ -29,20 +29,21 @@ artifact as `open-artifact://artifact/<id>`.
 
 | Message | Fields | |
 | --- | --- | --- |
-| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set) or your sidebar opens or closes |
+| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `message?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set) or your sidebar opens or closes |
 | `goto` | `hash` | show this place; the Shell answers with `place` |
 
 `caps.sessions`: you can start and open sessions. `caps.toolbar`: you draw your own toolbar, so the Shell hides its
-close button. `caps.switcher`: your app lists and switches artifacts itself, so the Shell's title menu has no
-"Switch artifact" (with "All artifacts"). `caps.home`: your app has a home to go back to (its library), so the Shell's
-bar starts with a home button left of the title and has no close button at the right; the home button sends `close`,
-as the close button does (asking first when leaving loses work). It is ignored with `caps.toolbar`. `caps.browser`: you
-open pages in the computer's browser and your view opens no tabs of its own, so the title menu offers "Open in
-browser", which sends `open_browser`, in place of "Open in new tab". `caps.artifacts` (home page only): a click on an
-artifact sends `open_artifact` instead of navigating.
-`library` (home page only): list only that harness's artifacts (by the owner session's harness), or that folder's: the
-owner session works in it, the artifact's folder is under it, or the artifact was made for a project the folder is in
-or holds (so an artifact kept in the person's Open Artifacts folder is still listed for its project).
+close button. `caps.message` (the home page only, with `artifacts`): the page is shown beside a conversation, and you
+put a message into it; the start form then offers **Start in this conversation** and no other agent. `caps.switcher`:
+your app lists and switches artifacts itself, so the Shell's title menu has no "Switch artifact" (with "All artifacts").
+`caps.home`: your app has a home to go back to (its library), so the Shell's bar starts with a home button left of the
+title and has no close button at the right; the home button sends `close`, as the close button does (asking first when
+leaving loses work). It is ignored with `caps.toolbar`. `caps.browser`: you open pages in the computer's browser and
+your view opens no tabs of its own, so the title menu offers "Open in browser", which sends `open_browser`, in place of
+"Open in new tab". `caps.artifacts` (home page only): a click on an artifact sends `open_artifact` instead of
+navigating. `library` (home page only): list only that harness's artifacts (by the owner session's harness), or that
+folder's: the owner session works in it, the artifact's folder is under it, or the artifact was made for a project the
+folder is in or holds (so an artifact kept in the person's Open Artifacts folder is still listed for its project).
 
 ## Shell → host
 
@@ -113,7 +114,7 @@ declared host, the Shell shows that notice over the top of the page instead.
 | --- | --- |
 | `home_hello` | — (sent to `*` on load) |
 | `home_ready` | — |
-| `open_artifact` | `url`, `id`, `title`, `type` |
+| `open_artifact` | `url`, `id`, `title`, `type`, `message?` (only with `caps.message`, at most 8,000 characters, `MAX_HOST_TEXT`: the person pressed **Start in this conversation**; show the artifact and put this into the conversation in their name) |
 | `open_session`, `new_session` | as from the Shell |
 
 ## Artifact page → Shell: initial view and saving
@@ -147,13 +148,14 @@ host messages above.
 On this computer a page artifact can show another artifact inside one of its elements (`use('embed')`, see the page
 type's `capabilities.md`). The page's runtime frames the other artifact's Shell, `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`
 (with `open_artifacts_card=read` when the page asked for it view-only, and the part's fragment), in a closed shadow
-root of the element. That Shell talks with the page that frames it over three messages of its own:
+root of the element. That Shell talks with the page that frames it over four messages of its own:
 
 | Message | Direction | Fields | |
 | --- | --- | --- | --- |
 | `embed_input` | page → Shell | `input` (JSON of at most 256 KB, `MAX_EMBED_INPUT_BYTES`, or `null`) | after each `shell_hello`, and when the input changes |
 | `embed_size` | Shell → page | `height` (px, at most `MAX_EMBED_HEIGHT`, or `null`: it fills the height it is given) | as the embedded page reports it |
 | `embed_emit` | Shell → page | `data` (JSON of at most 64 KB, `MAX_EMBED_EMIT_BYTES`) | as the embedded page sends it |
+| `embed_part` | Shell → page | `found` (boolean) | `false` when the part the address names is not there, `true` when it is back |
 
 - The Shell takes `embed_input` only when its address has `open_artifacts_embed=1`, it holds no view ticket, and the
   message comes from its parent window. The origin of that message is the one `embed_size` and `embed_emit` go to.
@@ -164,6 +166,15 @@ root of the element. That Shell talks with the page that frames it over three me
   artifact made from a type takes the page's scheme (a page artifact keeps its own colors). Where adapters declared
   origins, it is refused and the embed keeps the viewer's scheme.
 - An embedded Shell hands its page no board port, and its page cannot embed again (`nested`).
+- `embed_part` comes from an editor whose address named a part (`#artboard-…`, `#play-…`, `#page-…`, `#slide-…`):
+  design, whiteboard, motion and slides. It judges once its content has loaded, waits until the part has been gone for
+  a second and nobody is typing or dragging in it, and says `found: true` as soon as the part is there again. A new
+  document in the frame counts as found. The embedding page keeps the frame, out of sight, under a line and Open.
+  A live card on a canvas on this computer (`open_artifacts_card=read` or `edit`) hears the same message from the Shell
+  it frames.
+- A live card's Shell also sends `embed_escape` (no fields) to its parent window: Escape was pressed in the page and
+  nothing there took it (not typed in a field, not prevented, and it closed and changed nothing). A board takes the
+  keyboard back on the card. The Shell of a page embedded in a page sends none.
 - With `open_artifacts_card=read`, a page artifact's inner shell adds `card=read` to its requests: the server serves it
   as a viewer that may only view, so saves, data writes and comments are refused.
 
@@ -179,7 +190,7 @@ never the other artifact's id, title or address. Validators: `embedOverlayOf`, `
 | `embed_frame` | inner shell → Shell | `key` (`EMBED_KEY`), `id`, `type`, `title`, `part` (`''` or a fragment), `editable`, `scheme` (`light` \| `dark`), `input` | when the page shows an embed, and again when its scheme or input changes |
 | `embed_place` | inner shell → Shell | `key`, `rect` (the element's box in the inner shell's viewport, px), `clip` (the part of it that shows, or `null`), `inert` (the page is in comment mode) | when any of them changes, and for every key when the page's frame moves or resizes |
 | `embed_drop` | inner shell → Shell | `key`, or `null` for every key | when the page removes an embed, and with `null` when the page's frame loads another document |
-| `embed_event` | Shell → inner shell | `key`, `event`: `hello`, `size` (`height`), `emit` (`data`), `refused` (`reason`), `scroll` (`dx`, `dy`) | passed to the page for a key it holds |
+| `embed_event` | Shell → inner shell | `key`, `event`: `hello`, `size` (`height`), `emit` (`data`), `part` (`found`), `refused` (`reason`), `scroll` (`dx`, `dy`) | passed to the page for a key it holds |
 
 - Only a site's Shell draws overlays, and only from its own content frame. It holds at most `MAX_EMBEDS` (12) and
   refuses another (`too_many`), its own artifact (`self`), any while it is itself an embed (`nested`), and an
@@ -188,7 +199,7 @@ never the other artifact's id, title or address. Validators: `embedOverlayOf`, `
   plus `open_artifacts_card=read` when `editable` is false, and `part` as the fragment. The site answers that request
   with `frame-ancestors 'self'` (and the portals) and checks the viewer's access as for any `/a/<id>`.
 - Between the two Shells, on the same origin, the messages of this computer travel: `shell_hello`, `embed_size` and
-  `embed_emit` up, `host_hello` (theme only) and `embed_input` down. The embedded Shell opens that channel only when
+  `embed_emit` and `embed_part` up, `host_hello` (theme only) and `embed_input` down. The embedded Shell opens that channel only when
   its parent is on its own origin, and posts to `location.origin`. The outer Shell takes a message only from that
   overlay's window and origin.
 - The overlay has its own footer (kind, title, Open). It takes the pointer only while the part that shows is at least

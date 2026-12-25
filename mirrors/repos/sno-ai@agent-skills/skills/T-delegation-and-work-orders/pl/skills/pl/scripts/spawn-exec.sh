@@ -397,7 +397,12 @@ Then report the result with the same card path:
   printf '%s\n' '<result and evidence>' | sno reach reply --as ${addr} --card "<exact card path>" --state completed
 Use --state failed if the work failed. A question asking for information takes
 reply without --state. Do not dismiss an actionable question or decision.
-For later supervision, arm a heartbeat that rings your own seat, then end the turn:
+When the journey is finished, send the PL one new card for the close audit, with these headers
+(Reach has no "result" card: the PL could neither answer it nor put it away):
+  Subject: [STATUS] close-audit requested: ${journey}
+  X-Type: status
+For later supervision, arm a heartbeat that rings your own seat, then end the turn. It runs
+until stopped, so start it as a background command of its own (on Codex without "&", which kills it):
   sno heartbeat --interval 10m --label pl-${callsign} -- sno reach ring ${addr}
 If Reach reports a delivered card with wake exit 5 or 6, inspect the recipient
 seat; do not resend the card.
@@ -552,11 +557,14 @@ write_startup_receipt() {
 EOF
   # The executor registers its Reach seat before it starts working; a failed registration
   # is a failed spawn rather than an executor nobody can reach.
+  # The runner names its runtime: otherwise Reach takes the agent that started tmux for the one in
+  # this window, and refuses to wake it.
   case "$runtime" in
-    grok) printf 'SNO_REACH_HARNESS=grok ' ;;
+    claude) printf 'SNO_REACH_HARNESS=claude-code ' ;;
     opencode)
       opencode_session="ses_$(tr -d '-' </proc/sys/kernel/random/uuid)"
       printf 'SNO_REACH_HARNESS=opencode OPENCODE_SESSION_ID=%q ' "$opencode_session" ;;
+    *) printf 'SNO_REACH_HARNESS=%s ' "$runtime" ;;
   esac
   printf "sno reach register --as %q --channel tmux --handle \"\$(tmux display-message -p '#{pane_id}')\"\n" "$addr"
   printf 'register_rc=$?\n'
@@ -572,7 +580,9 @@ EOF
   printf 'systemd-run --user --scope --quiet --unit=%q env SNO_EXEC_SPAWN_ID=%q \\\n' \
     "$runtime_unit" "$mission_spawn_id"
   case "$runtime" in
-    codex)  printf '  codex --dangerously-bypass-approvals-and-sandbox %s \\\n' "$resume_line" ;;
+    codex)    # trusting the checkout skips the trust question that would hold the seat
+      printf '  codex --dangerously-bypass-approvals-and-sandbox -c %q %s \\\n' \
+        "projects={$(jq -cn --arg dir "$repo" '$dir')={trust_level=\"trusted\"}}" "$resume_line" ;;
     claude) printf '  claude --dangerously-skip-permissions %s \\\n' "$resume_line" ;;
     hermes) printf '  hermes chat --yolo --query \\\n' ;;
     openclaw) printf '  openclaw tui --message \\\n' ;;

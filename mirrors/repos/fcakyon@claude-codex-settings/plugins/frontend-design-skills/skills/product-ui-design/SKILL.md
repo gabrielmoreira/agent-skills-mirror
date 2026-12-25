@@ -25,7 +25,7 @@ Carry place, selection, focus and draft through sign-in, navigation, panels and 
 - **Hit targets.** Click both the checkbox and its label. Each must toggle it exactly once. See [label target controls](references/control-examples.md#bad-vs-good-label-target-controls).
 - **Consistency.** Share one component where web, extension and native shells show the same view. Verify the shipped name, logo, copy and state on each.
 
-**Show only what changes a decision.** Keep what identifies an item, explains a consequence or helps recovery, and cut the rest, including hints that repeat the control. Versions, IDs, sync logs and queue counts belong in About or an admin page, so an update button says **Update**. Endpoints, models and other expert options go under **Advanced** or to admins. See [details and boxes](references/control-examples.md#bad-vs-good-details-and-boxes-nobody-needs). Propagate changes to every affected view. Never show a missing or delayed value as zero. For copy, use writing-guidelines and its `references/product-pages.md`.
+**Show only what changes a decision.** Keep only what identifies an item, helps recovery, or names what an irreversible step deletes, sends or charges. An app screen holds labels, state and actions, never disclaimers, cautions, privacy reminders, limits, advice or how a feature works. Those go in the docs. Versions, IDs, sync logs and queue counts belong in About or an admin page, so an update button says **Update**. Endpoints, models and other expert options go under **Advanced** or to admins. See [details and boxes](references/control-examples.md#bad-vs-good-details-and-boxes-nobody-needs). Propagate changes to every affected view. Never show a missing or delayed value as zero. For copy, use writing-guidelines and its `references/product-pages.md`.
 
 ## Choose the smallest surface
 
@@ -82,6 +82,7 @@ Show position in long sequences with a quiet count such as `4/35`. Use motion to
 ## UI engineering hygiene
 
 - `tabular-nums` for numbers and `min-w-0` on truncating flex children.
+- Show the result of a quick answer at once and save in the background. Bring the item back with a note if the save fails, and ignore a second press that lands on the next item.
 - Keep saving, failure and completion mutually exclusive. See [editor states](references/control-examples.md#bad-vs-good-single-toast-slot-and-editor-states).
 - Never block paste. Set `spellCheck={false}` on emails and codes. See [OTP codes](references/control-examples.md#bad-vs-good-otp-verification-codes).
 - Transition color, opacity and transform by name, never layout properties or `all`.

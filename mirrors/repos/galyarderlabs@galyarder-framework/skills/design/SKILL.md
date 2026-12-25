@@ -15,3 +15,11 @@ description: "Build design and motion as code, with animations, diagrams, and vi
 ---
 
 **Note**: Act as the `design-engineer` agent: read `.agents/agents/design-engineer/SOUL.md` and follow it.
+
+Design is calibrated by iteration with the operator as sole grader:
+reference opened live, desktop and mobile (390px) screenshots looked
+at before reporting, measured numbers every round, size nudges read
+literally ("too big" scales everything, "only X" touches only X),
+images generated at the container's exact aspect ratio, landed
+values written into DESIGN.md. Method: `.agents/skills/design-engineering`
+Part 5; references: `.agents/skills/design-tools` and `mobbin-design`.

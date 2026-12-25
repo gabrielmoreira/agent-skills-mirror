@@ -166,6 +166,12 @@ grep -Fq 'codex: weekly 52% used' <<<"$spend" && ! grep -Fq 'codex: 5-hour' <<<"
 grep -Fq 'no earlier reading' <<<"$spend" || fail 'the first run says there is no earlier reading'
 ok 'Spend: usage now, first run says there is no earlier reading'
 
+# a clock time without a zone is the owner's own, also far from UTC
+left="$(TZ=Asia/Shanghai ago 3600 '+%Y-%m-%d %H:%M')"
+status="$(TZ=Asia/Shanghai run run --since "$left" --repo "$repo")"
+grep -Fq '2 commits' <<<"$(section Done)" || fail "--since '$left' in Shanghai covers the last hour"
+ok 'a --since time without a zone is local time'
+
 # folders that overlap (a repo and a --charters folder inside it, or the same folder twice) list a file once
 status="$(cd "$repo" && run run --since 12h --repo "$repo" --charters "$repo/docs" --charters docs --charters ./docs)"
 [[ "$(grep -c 'Ship the login page' "$root/out")" == 1 ]] || fail 'a charter found through overlapping folders is listed once'

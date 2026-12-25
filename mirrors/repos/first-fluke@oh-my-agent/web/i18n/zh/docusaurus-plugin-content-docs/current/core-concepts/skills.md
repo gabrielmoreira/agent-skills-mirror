@@ -15,7 +15,7 @@ description: OMA 技能如何被选择并渐进式加载，涵盖 SKILL.md 结�
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ flowchart TD
 
 ### 第一层：SKILL.md（选定技能时读取） {#layer-1-skillmd-read-when-the-skill-is-selected}
 
-每个技能的根目录都有一个 `SKILL.md` 文件。注入器钩子传递的是**路径引用**，而不是文件正文，因此未被选定的技能除了 `description` 外不会产生额外开销。每个 `SKILL.md` 都有 YAML frontmatter 和相同的四个顶层章节；缺少其中某个章节或正文超过 500 行的技能，会被 `oma skill lint` 报告。
-
-| 部分 | 内容 |
-|------|------|
-| Frontmatter | `name` 和用于路由的 `description`（技能做什么、何时使用） |
-| `## Scheduling` | 目标、意图签名、何时使用、何时不使用、预期输入和输出、依赖 |
-| `## Structural Flow` | 状态转换、失败与恢复、退出状态 |
-| `## Logical Operations` | 规范命令或工作流路径、资源范围、护栏 |
-| `## References` | 第二层文件，每个文件都附有读取它的依据条件 |
+每个技能的根目录都有一个 `SKILL.md` 文件。注入器钩子传递的是**路径引用**，而不是文件正文，因此未被选定的技能除了 `description` 外不会产生额外开销。每个 `SKILL.md` 都有 YAML frontmatter，包含 `name` 和用于路由的 `description`（技能做什么、何时使用）。正文没有固定标题，只写模型自己无法知道的内容：带有命令和文件的步骤、项目的规则和决定，以及第二层文件，每个文件都附有读取它的依据条件。正文超过 500 行、引用失效或留有占位符的技能，会被 `oma skill lint` 报告。
 
 当前 `oma-frontend` 的 frontmatter：
 
@@ -66,9 +58,8 @@ CLI 调度会自行组装子智能体提示，因此子智能体启动时上下�
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ flowchart TD
 |------|------|---------|
 | **`execution-policy.md`** | 适用于每个技能和工作流的授权、澄清、验证和完成规则。 | 注入每个 `oma agent spawn` 提示；未提供时由原生智能体自行读取 |
 | **`skill-routing.md`** | 按任务结果、归属和实际依赖路由；没有强制的智能体链，也没有回合配额。 | 由编排技能和协调技能引用 |
-| **`context-loading.md`** | 所属技能的入口、按条件加载的参考资料，以及运行时加载边界。 | 组合上下文时 |
-| **`prompt-structure.md`** | 指导不熟悉任务的交接，涵盖目标、上下文、真实约束和验收证据；直接任务没有强制模板。 | 组合不熟悉的交接时；不是强制预加载 |
+| **`context-loading.md`** | 读什么、交给另一个智能体什么，以及上下文装满前保存什么。 | 组织上下文或交接时，以及长任务中 |
 | **`clarification-protocol.md`** | 根据上下文确定常规细节，仅在缺少关键信息或授权时才询问。 | 需求不明确时 |
 | **`code-intelligence.md`** | 使用配置的代码智能能力进行代码搜索、导航和影响分析。 | 代码搜索或导航 |
 | **`test-approach.md`** | PM 计划中每个任务的 `test_approach`，以及 `tdd` 任务的 `TDD_EVIDENCE` 块。 | 计划设置了 `test_approach` 的任务 |
-| **`context-budget.md`** | 文件大小估算、实际提示测量、限定范围的读取和检查点。 | 长任务或上下文开销诊断 |
-| **`difficulty-guide.md`** | 根据依赖关系和验证需求，选择规划深度和交付物。 | 任务分解需要难度估计时 |
-| **`quality-principles.md`** | 范围、可维护性、证据，以及与任务相称的验证指导。 | 以质量为重点的工作流（ultrawork）开始时 |
-| **`vendor-detection.md`** | 根据配置解析每个智能体的目标供应商，并选择原生调度或 `oma agent spawn`。 | 调度细节尚未确定时 |
-| **`session-metrics.md`** | 可选的会话证据，不含对话或评估器罚分。 | 被要求的复盘或实质性纠正 |
-| **`common-checklist.md`** | 适用的跨领域检查；没有全局行数限制，也没有一刀切的异常捕获要求。 | 跨领域审查（相关时） |
-| **`lessons-learned.md`** | 记录并应用有证据支持、带版本和触发条件的经验教训；不设自动 RCA 阈值。 | 出错后和会话结束时引用 |
+| **`dispatch.md`** | 如何启动智能体、交给它们什么、工作最多重复几次，以及如何合并。 | 启动第一个智能体之前 |
+| **`runtime-errors.md`** | 提供商配额用尽、工作流文件无法读写以及反复失败时的处理方法。 | 发生上述错误之后 |
 | **`anti-ai-prose.md`** | 共享的文字诊断规则。 | 学术文字审查和翻译风格审查 |
+| **`git-signals.md`** | 从 Git 历史读取变更频率、作者、易出错文件、趋势和回滚的命令。 | 选择重构目标，或评估陌生仓库时 |
 | **`stack-verify.schema.json`** | 后端和移动端栈 schema 复用的共享 `verify:` 定义。 | 栈 schema 验证 |
 | **`api-contracts/`** | 可选的契约模板。复用项目现有模式；生成的契约位于技能源码之外。 | 规划跨边界工作时 |
 
@@ -184,20 +170,10 @@ flowchart TD
 | 资源 | 用途 |
 |------|------|
 | **`result-contract.md`** | 智能体结果的运行标识、声明路径和完成契约。注入每个 `oma agent spawn` 提示；原生智能体通过 `oma agent begin`、`oma agent verify` 和 `oma agent finish` 遵循它。 |
-| **`memory-protocol.md`** | CLI 子智能体的记忆文件格式和操作。定义使用可配置记忆工具（read/write/edit）的 On Start、During Execution 和 On Completion 协议，并包含实验追踪扩展。 |
-| **`event-spec.md`** | 持久的工作流事件契约，追加到 OMA 主目录中该配置档下的 `events.jsonl`，可用 `oma state get` 或 `oma state list` 查看。 |
-| **`execution-protocols/claude.md`** | Claude Code 专用执行模式。供应商为 claude 时由 `oma agent spawn` 注入。 |
-| **`execution-protocols/antigravity.md`** | Antigravity CLI（`agy`）执行模式。 |
-| **`execution-protocols/codex.md`** | Codex CLI 专用执行模式。 |
-| **`execution-protocols/commandcode.md`** | CommandCode 执行模式。 |
-| **`execution-protocols/grok.md`** | Grok 执行模式。 |
-| **`execution-protocols/kimi.md`** | Kimi Code 执行模式。 |
-| **`execution-protocols/kiro.md`** | Kiro 执行模式。 |
-| **`execution-protocols/opencode.md`** | OpenCode 扩展的执行模式。 |
-| **`execution-protocols/pi.md`** | pi 扩展的执行模式。 |
-| **`execution-protocols/qwen.md`** | Qwen CLI 专用执行模式。 |
+| **`memory-protocol.md`** | 一次运行的记录：有哪些文件、由谁写、何时写。记忆工具（read/write/edit）可以配置。 |
+| **`event-spec.md`** | 如何用 `oma state emit` 记录工作流决策，以及如何验证。 |
 
-供应商专用的执行协议会由 `oma agent spawn` 自动注入 CLI 启动的智能体。原生子智能体使用所选供应商的集成规则。
+仅某一供应商需要的内容（例如如何使用它的提问工具或文件工具）内置于 OMA：`oma agent spawn` 会将其追加到提示词中，OMA 为该供应商生成的智能体文件也以它结尾。
 
 ### 条件资源（`.agents/skills/_shared/conditional/`） {#conditional-resources-agentsskills_sharedconditional}
 
@@ -205,9 +181,7 @@ flowchart TD
 
 | 资源 | 触发条件 | 加载方 |
 |------|---------|-------|
-| **`quality-score.md`** | 需要已定义的基线或实验对比 | 编排器（传递给 QA 智能体提示） |
-| **`experiment-ledger.md`** | 将实际假设与基线或其他方案进行比较 | 协调者（维护共享台账；并行智能体写入任务/运行范围的结果，由协调者合并） |
-| **`exploration-loop.md`** | 多次恢复失败，且有值得在预算内测试的替代方案 | 编排器（启动假设智能体前内联） |
+| **`experiments.md`** | 将另一种方法与基线比较、同一失败反复出现、记录或查阅经验教训，或被要求做回顾时 | 需要它的智能体（台账由协调者维护） |
 | **`diagram-engine.md`** | 工作流即将输出结构图（架构、时序、数据流、生命周期） | 输出该图的工作流 |
 
 这些资源会推迟加载，直到各自的触发条件成立。仅凭难度不会注入它们。
@@ -218,8 +192,8 @@ flowchart TD
 
 有三条路径会把技能带入上下文。它们本身都不会启动工作流，也不会授权委派。
 
-1. **宿主原生发现。** 支持技能的运行时会列出每个技能的 `name` 和 `description`；模型读取描述与所需结果匹配的 SKILL.md。
-2. **OMA 关键词提示。** 在 OMA 安装了提示钩子的地方，`skill-injector` 会将提示与 `.agents/hooks/core/triggers.json` 中的多语言关键词进行匹配，并添加一条建议性的 `[OMA SKILLS DETECTED: ...]` 注释，最多列出三个 SKILL.md 路径。对于“使用 Tailwind CSS 构建登录表单”（Build a login form with Tailwind CSS），只有 `tailwind` 关键词匹配，因此该注释会建议 `oma-frontend`。
+1. **宿主原生发现。** 支持技能的运行时会列出已安装的技能，模型读取与所需结果匹配的 SKILL.md。大多数运行时会列出每个技能的 `name` 和 `description`。Codex CLI（0.176.0 及更高版本）默认不列出描述。OMA 会在它所配置的 Codex 设置中关闭这一行为（`[features]` 下的 `omit_skill_descriptions = false`）：项目的 `.codex/config.toml`，全局安装时则是你自己的配置。你自己设定的值会保留。
+2. **OMA 关键词提示。** 在 OMA 安装了提示钩子的地方，`skill-injector` 会将提示与 `.agents/hooks/core/triggers.json` 中的多语言关键词进行匹配，并添加一条建议性的 `[OMA SKILLS DETECTED: ...]` 注释，最多列出三个 SKILL.md 路径。对于“Build a login form with Tailwind CSS”，关键词 `login form`、`with tailwind` 和 `css` 匹配，因此该注释会建议 `oma-frontend`。
 3. **显式调用。** 使用 `/plan`、`/review` 或 `/debug` 等斜杠工作流，或在提示中点名该技能。
 
 ### 按结果确定归属 {#ownership-by-outcome}
@@ -235,6 +209,9 @@ flowchart TD
 | 系统边界、架构权衡、ADR | oma-architecture |
 | 诊断并修复错误行为 | oma-debug |
 | 审查正确性、安全、无障碍、性能 | oma-qa |
+| 源码、技能、MCP 服务器的漏洞扫描，渗透测试 | oma-security |
+| 日志、指标、链路追踪、告警、SLO、故障诊断 | oma-observability |
+| Terraform、云资源、IAM、CI 的云端登录 | oma-tf-infra |
 | 视觉系统、DESIGN.md、重新设计方向 | oma-design |
 | 被要求的构思或备选方案探索 | oma-brainstorm |
 | 需求、依赖、验收标准 | oma-pm |
@@ -258,25 +235,40 @@ flowchart TD
 | 现象 | 原因 | 处理方式 |
 |------|------|---------|
 | 完全没有 `[OMA SKILLS DETECTED]` 注释 | 提示以 `/` 开头，会话中有活跃的[持久化工作流](../getting-started/glossary.md#persistent-workflow)，或该消息是转发的智能体消息 | 属于预期行为：上下文由工作流负责。如有需要，请点名技能 |
-| 注释中缺少预期的技能 | 只列出前 3 个匹配项（每个匹配关键词计 10 分） | 使用更具体的术语，或点名技能 |
+| 注释中缺少预期的技能 | 只列出前 3 个匹配项（每个匹配关键词计 10 分；包含在更长匹配中的关键词不计分） | 使用更具体的术语，或点名技能 |
 | 之前建议过的技能不再被建议 | 每个 SKILL.md 路径在每个会话中只建议一次；`.agents/state/skill-sessions.json` 中的记录在一小时内没有新建议后过期 | 之前的建议仍然适用 |
 | 某个关键词被忽略 | 匹配前会移除代码块、反引号或双引号内的文本 | 用普通文本提及该术语 |
-| oma-academic-writing、oma-docs、oma-explanation、oma-scholar 或 oma-skill-creation 从未被建议 | 这些技能在 `triggers.json` 中没有关键词 | 使用 `/docs` 或 `/explain`，或点名技能；宿主发现仍能看到它们的描述 |
 | 提示中出现无关的技能 | 匹配基于关键词，仅供参考 | 说明你想要的结果；该注释会提醒模型自行判断 |
+
+---
+
+## 来自其他仓库的技能 {#skills-from-other-repositories}
+
+OMA 的一些技能会把部分工作交给其他项目的技能，例如用 [ppt-master](https://github.com/hugohe3/ppt-master) 制作可编辑的 PowerPoint 文件，用 [archify](https://github.com/tt-a1i/archify) 绘制交互式图表。OMA 不包含这些技能的副本。智能体按以下顺序查找，使用最先找到的一个：
+
+1. 已为你的运行时安装的副本，版本就是你安装的版本。
+2. OMA 审阅过的版本，由 [skills CLI](https://github.com/vercel-labs/skills) 为当前任务加载，不会安装任何内容。
+
+OMA 的维护者会阅读每个仓库的一个提交，智能体加载的正是这个提交。其他项目之后的改动，只有在某个 OMA 版本采纳后才会到你这里。[`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) 列出了全部仓库。
+
+有三个的方式不同：
+
+- **last30days** 需要安装：`oma market update` 会先询问，再安装审阅过的版本。参见[市场研究](../guide/market-research.md)。
+- **Understand-Anything** 只能作为完整插件运行：智能体使用已安装的插件，或者在你同意后检出并构建审阅过的版本。参见[代码讲解器](../guide/code-explainer.md)。
+- **HyperFrames** 始终使用最新版本，它的技能也必须与之匹配：`oma video doctor --install` 会安装最新版本的技能。参见[视频生成](../guide/video-generation.md)。
+
+如果 [skills.sh](https://www.skills.sh) 上的安全审计把某个技能评为 critical，skills CLI 会拒绝加载它。这时智能体会向你展示审计结果，只有在你同意后才加载该技能。设置了 `DISABLE_TELEMETRY` 或 `DO_NOT_TRACK` 时，skills CLI 会跳过这项检查；除非 oma-config 中的 `telemetry` 为 `true`，否则 OMA 会为 Claude Code 设置 `DISABLE_TELEMETRY`。
 
 ---
 
 ## 令牌节省计算 {#token-savings-math}
 
-先测量上下文成本，再声称节省。simple、medium 和 complex 这几个词被用于两种不同的东西：
-
-- **脚本场景**（`routed`、`simple`、`medium`、`complex`、`all`）是 `scripts/measure-skill-context.ts` 输出的累积文件大小对比。它们不是加载策略，`all` 只是上限。
-- **加载器难度**（Simple、Medium、Complex）为 CLI 调度注入的上下文选择软预算。参见[按任务加载资源](#resource-loading-by-task)。
+先测量上下文成本，再声称节省。`scripts/measure-skill-context.ts` 输出的场景（`routed`、`simple`、`medium`、`complex`、`all`）是累积文件大小对比，不是加载策略，`all` 只是上限。
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 该脚本报告的估算值按 UTF-8 字节数除以 4 计算。`routed` 只有入口；`simple`、`medium` 和 `complex` 会加入假设存在的协议、示例和技术栈文件，用于对比。保留这些名称是为了兼容脚本，不是预加载指令。全新检出时可能用一个平台种子作为大小代理值，并不会加载每个平台。
@@ -285,11 +277,11 @@ oma agent context backend --difficulty Medium
 
 ## 按任务加载资源 {#resource-loading-by-task}
 
-每个难度级别都从所属技能开始。引用图是参考资料索引；相邻关系不授权加载其他专业技能、错误处理手册或条件实验工作流。
+加载从所属技能开始。引用图是参考资料索引；相邻关系不授权加载其他专业技能、错误处理手册或条件实验工作流。
 
-加载器为 Simple / Medium / Complex 分别设定 1,500 / 4,000 / 8,000 个估算令牌的软预算。超出预算的入口仍会保留，并报告超出部分。辅助参考资料保持推迟加载，除非在其任务触发条件确定后明确选定。必需的入口绝不会用更小的无关文档替换。
+所属的 SKILL.md 会完整注入，其余参考资料以推迟加载的路径列出，在各自的触发条件成立时读取。`--difficulty` 不改变注入哪些文件，只决定输出在多大规模时注明技能超出预算（Simple / Medium / Complex 分别为 1,500 / 4,000 / 8,000 个估算令牌）。
 
-验证取决于任务风险和项目要求。难度标签不要求完整的测试套件、固定的预检响应，也不要求对已获授权的工作再次批准。
+验证取决于任务风险和项目要求。
 
 ## 上下文加载任务映射（按智能体） {#context-loading-task-maps-per-agent}
 
@@ -342,7 +334,7 @@ oma agent context backend --difficulty Medium
 | 性能审查 | checklist.md（性能章节） |
 | 无障碍审查 | checklist.md（无障碍章节） |
 | 完整审计 | checklist.md（所有章节）；要求基于标准的审查时另加 iso-quality.md |
-| 已定义指标的对比 | quality-score.md（条件资源） |
+| 已定义指标的对比 | experiments.md（条件资源） |
 
 ---
 
@@ -350,7 +342,7 @@ oma agent context backend --difficulty Medium
 
 编排器编写子智能体提示（`oma-orchestration/resources/subagent-prompt-template.md`）时，只提供任务数据：智能体角色、任务 ID、工作区、允许的路径、任务描述、验收标准、带加载条件的任务参考资料，以及关键约束。
 
-- 对于 CLI 调度，`oma agent spawn` 已经注入 `execution-policy.md`、`result-contract.md`、供应商执行协议和所属 SKILL.md，因此提示中不再重复它们。
+- 对于 CLI 调度，`oma agent spawn` 已经注入 `execution-policy.md`、`result-contract.md` 和所属 SKILL.md，因此提示中不再重复它们。
 - 对于原生调度，如果运行时没有提供这些文件和所属技能，就传入它们的路径。
 - 只有在观察到失败后才加入 error-playbook 章节；只有当智能体需要协调或恢复持久任务状态时才加入 `runtime/memory-protocol.md`。
 

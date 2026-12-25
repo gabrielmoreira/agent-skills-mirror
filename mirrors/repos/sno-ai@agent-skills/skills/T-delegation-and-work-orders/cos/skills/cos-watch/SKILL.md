@@ -60,6 +60,8 @@ start the next one. The same on every runtime, with no waiting command and no po
 loop:
 
 ```bash
+# Run this as a background command of its own: the heartbeat runs until stopped (on Codex without
+# `&`, which kills it when the command ends).
 # Register first, or a PL's card cannot ring this window between ticks.
 # register prints `cos-claim: registered address=<addr> owner=<token>`; keep the address.
 COS_ADDR=$(bash "${COS_SKILL_DIR}/scripts/cos-claim.sh" register [<seat-letter>] \
@@ -92,7 +94,7 @@ the exact action it was built to abolish.
 | Source | Proves | Does NOT prove |
 |---|---|---|
 | **Turn lock + heartbeat-ring, read as ONE pair** — the idle-inhibitor reading `Codex is running an active turn` (it exists only for Codex on Linux with systemd; on any other setup judge liveness from the seat and `sno reach seats` instead), together with whether that lane's heartbeat-ring is armed (`sno heartbeat --list`) | the pair, and only the pair: **lock = a turn is executing**; **no lock + heartbeat-ring armed = healthy between ticks** (reachable, NOT working); **no lock and no heartbeat-ring = not reachable on schedule**, a compliance failure | **the lock alone anything**: a turn stuck on one command holds it too. Also: Claude-runtime agents take no lock at all |
-| Role from arguments — `codex exec …` vs plain `codex …` | executor versus interactive window | **which** window. A PL's window and one the owner opened are indistinguishable — say so rather than guessing |
+| Role — under a `<log>.runner` script or `codex exec …`, versus any other `codex …` | executor versus interactive window | **which** window. A PL's window and one the owner opened are indistinguishable — say so rather than guessing |
 | Heartbeat file age | recent activity when fresh | **nothing when stale.** A PL deep in an owner conversation leaves no other disk trace |
 | Inbox and artifact movement | work is landing | quiet may mean thinking, waiting, or dead. Repo-wide, so it cannot tell two lanes apart |
 

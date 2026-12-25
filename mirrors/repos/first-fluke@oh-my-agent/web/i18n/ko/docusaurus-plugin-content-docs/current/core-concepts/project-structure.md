@@ -26,35 +26,21 @@ your-project/
 │   │   │   │   ├── code-intelligence.md
 │   │   │   │   ├── skill-routing.md
 │   │   │   │   ├── context-loading.md
-│   │   │   │   ├── prompt-structure.md
 │   │   │   │   ├── clarification-protocol.md
-│   │   │   │   ├── context-budget.md
-│   │   │   │   ├── difficulty-guide.md
-│   │   │   │   ├── quality-principles.md
-│   │   │   │   ├── vendor-detection.md
-│   │   │   │   ├── session-metrics.md
-│   │   │   │   ├── common-checklist.md
-│   │   │   │   ├── lessons-learned.md
+│   │   │   │   ├── dispatch.md
+│   │   │   │   ├── runtime-errors.md
 │   │   │   │   ├── test-approach.md
 │   │   │   │   ├── anti-ai-prose.md
+│   │   │   │   ├── git-signals.md
 │   │   │   │   └── api-contracts/
 │   │   │   │       ├── README.md
 │   │   │   │       └── template.md
 │   │   │   ├── runtime/
 │   │   │   │   ├── memory-protocol.md
 │   │   │   │   ├── result-contract.md
-│   │   │   │   ├── event-spec.md
-│   │   │   │   └── execution-protocols/
-│   │   │   │       ├── claude.md
-│   │   │   │       ├── antigravity.md
-│   │   │   │       ├── codex.md
-│   │   │   │       ├── commandcode.md / grok.md / kimi.md / kiro.md
-│   │   │   │       ├── opencode.md / pi.md
-│   │   │   │       └── qwen.md
+│   │   │   │   └── event-spec.md
 │   │   │   └── conditional/
-│   │   │       ├── quality-score.md
-│   │   │       ├── experiment-ledger.md
-│   │   │       ├── exploration-loop.md
+│   │   │       ├── experiments.md
 │   │   │       └── diagram-engine.md
 │   │   │
 │   │   ├── oma-frontend/
@@ -109,6 +95,7 @@ your-project/
 │   │   │       ├── examples.md
 │   │   │       ├── iso-planning.md
 │   │   │       ├── task-template.json
+│   │   │       ├── tracker-template.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-qa/
@@ -125,9 +112,7 @@ your-project/
 │   │   │   ├── SKILL.md
 │   │   │   └── resources/
 │   │   │       ├── execution-protocol.md
-│   │   │       ├── debugging-checklist.md
 │   │   │       ├── bug-report-template.md
-│   │   │       ├── checklist.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-tf-infra/
@@ -169,11 +154,7 @@ your-project/
 │   │   ├── oma-orchestration/
 │   │   │   ├── SKILL.md
 │   │   │   ├── resources/
-│   │   │   │   ├── subagent-prompt-template.md
-│   │   │   │   └── memory-schema.md
-│   │   │   ├── scripts/
-│   │   │   │   ├── spawn-agent.sh
-│   │   │   │   └── verify.sh
+│   │   │   │   └── subagent-prompt-template.md
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
 │   │   │
@@ -187,6 +168,7 @@ your-project/
 │   │       └── resources/
 │   │           ├── conventional-commits.md
 │   │           ├── merge-risk.md
+│   │           ├── merge-invariants.md
 │   │           └── ...
 │   │
 │   ├── workflows/                    ← Process definitions
@@ -201,8 +183,8 @@ your-project/
 │   │
 │   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
-│   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
-│   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
+│   │   ├── db-engineer.md / debug-investigator.md / design-reviewer.md / docs-curator.md
+│   │   ├── engineer.md / frontend-engineer.md / judge.md / mobile-engineer.md / pm-planner.md
 │   │   ├── qa-reviewer.md / refactor-engineer.md
 │   │   ├── research-explorer.md / tf-infra-engineer.md
 │   │   └── variants/                  ← per-vendor generation settings (destination, model, tools)
@@ -213,15 +195,13 @@ your-project/
 │   │   ├── ultrawork-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
-│   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
 │   │       ├── task-board-{sessionId}.md          ← Task assignments and status
 │   │       ├── progress-{agentId}-{taskId}-{runId}-{sessionId}.md ← Run-scoped progress updates
-│   │       ├── result-{agentId}-{taskId}-{runId}-{sessionId}.md   ← Run-scoped final outputs
 │   │       ├── session-metrics.md         ← Session evidence and experiment results
 │   │       ├── experiment-ledger-{sessionId}.md ← Experiment tracking (conditional)
 │   │       ├── lessons-{sessionId}.md     ← Lessons from actual experiments (conditional)
-│   │       ├── session-work.md            ← Work workflow session state
-│   │       ├── session-ultrawork.md       ← Ultrawork workflow session state
+│   │       ├── session-work-{sessionId}.md ← Work workflow session state
+│   │       ├── session-ultrawork-{sessionId}.md ← Ultrawork workflow session state
 │   │       ├── session-oma-mode-{sessionId}.md ← oma-mode session state
 │   │       ├── session-cost-{sessionId}.md ← Per-session spawn cost telemetry
 │   │       └── archive/
@@ -275,9 +255,9 @@ your-project/
 스킬 전문성이 담겨 있는 곳입니다. 스킬 디렉토리와 `_shared` 리소스가 들어 있으며, `all` 프리셋은 이 실제 트리에서 확장됩니다.
 
 **`_shared/`**: 모든 에이전트가 사용하는 리소스입니다.
-- `core/`: 실행 정책, 코드 인텔리전스 규칙, 라우팅, 컨텍스트 로딩, 프롬프트 구조, 명확화 프로토콜, 컨텍스트 예산, 난이도 평가, 품질 원칙, 테스트 접근법, 벤더 감지, 세션 메트릭, 공통 체크리스트, 학습된 교훈, API 컨트랙트 템플릿
-- `runtime/`: 메모리 프로토콜, 이벤트 사양, 결과 계약, 벤더별 실행 프로토콜
-- `conditional/`: 품질 점수 측정, 실험 원장 추적, 탐색 루프 프로토콜, 다이어그램 엔진 (트리거 시에만 로드됨)
+- `core/`: 실행 정책, 코드 인텔리전스 규칙, 라우팅, 컨텍스트 로딩, 명확화 프로토콜, 테스트 접근법, API 컨트랙트 템플릿
+- `runtime/`: 메모리 프로토콜, 이벤트 사양, 결과 계약
+- `conditional/`: 실험과 교훈, 다이어그램 엔진 (트리거 시에만 로드됨)
 
 **`oma-{skill}/`**: 스킬별 디렉토리. 각각 다음을 포함합니다.
 - `SKILL.md`: 레이어 1이며 스킬 라우팅 시 로드됩니다. 정체성, 라우팅, 핵심 규칙을 담습니다.
@@ -371,15 +351,17 @@ Claude Code용 훅과 권한을 등록합니다. 이제 각 이벤트 훅 항목
 **`keyword-detector.ts`**: 키워드 감지를 담당하는 순수 핸들러(`run(input, ctx): HandlerResult | null`)입니다. 동작은 다음과 같습니다.
 1. 입력을 정제합니다 (코드 블록, 인용 문자열, 붙여넣은 시스템 에코 블록 제거)
 2. 정제된 입력을 트리거 `keywords`와 대조해 스캔합니다
-3. 각 매치 주변 60자 윈도우에서 정보성 패턴을 확인합니다
+3. 각 매치 주변 60자 윈도우에서 정보성 패턴을 확인하고, 문장이 워크플로우를 부르는지도 확인합니다(`workflow-call.ts`)
 4. 강화 가드를 적용합니다 (동일 워크플로우가 60초 안에 2회 이상 트리거되면 억제)
-5. `[OMA WORKFLOW: ...]` 또는 `[OMA PERSISTENT MODE: ...]`를 주입하는 `context` 결과를 반환합니다
+5. `[OMA WORKFLOW: ...]`를 주입하는 `context` 결과를 반환합니다
 
 **`persistent-mode.ts`**: `.agents/state/`의 활성 상태 파일을 확인하고 지속 워크플로우 실행을 강제하는 순수 핸들러(`run()`)입니다. `Stop` 이벤트에서 `oma hook run`을 통해 인프로세스로 호출됩니다.
 
 **`scm-guard.ts`**: `PreToolUse`(Bash/셸 도구)에서 동작하는 순수 핸들러(`run()`)로, 시크릿일 가능성이 있는 파일의 `git add`를 거부합니다. `.agents/skills/oma-scm/config/commit-config.yaml`의 `forbidden_patterns`에서 `allowed_exceptions`를 뺀 목록을 강제합니다(설정이 없으면 내장 기본값을 씁니다). claude, codex, cursor, grok, kimi, kiro, qwen에서는 체인상 `test-filter`보다 먼저 실행되고, opencode 브릿지에서는 `tool.execute.before`가 예외를 던져 차단하며, pi 브릿지에서는 `tool_call`이 `{ block: true, reason }`을 반환합니다. 사용자가 명시적으로 승인한 뒤 명령 앞에 `OMA_SCM_ALLOW_SECRETS=1`을 붙이면 가드를 우회합니다. 광범위 스테이징(`git add -A` / `git add .`)은 의도적으로 막지 않는데, 이 규칙은 훅이 관찰할 수 없는 사용자 동의에 달려 있기 때문입니다.
 
-**`code-intelligence-guard.ts`**: `PreToolUse`에서 동작하는 순수 핸들러(`run()`)로, "Code Search" 규칙을 기계적으로 강제합니다. `providers.code_intelligence`가 `serena`(또는 `gortex`)로 해석되고 `providers.code_intelligence_guard`가 `off`가 아닌 동안에는 네이티브 검색 도구(Claude Code의 `Grep`, `Glob`)와, 맨 앞에 오는 바이너리가 재귀 코드 검색인 셸 명령(`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`)을 거부하며, 거부 사유는 대신 써야 할 프로바이더 도구(Serena의 경우 `serena_repl`)의 이름을 알려 줍니다. 재귀가 아닌 `grep`(파이프 필터, 단일 파일), 이름 조건이 없는 `find`, 읽기는 어떤 경우에도 건드리지 않습니다. claude, codex, cursor, grok, kimi, kiro, qwen에서는 `scm-guard` 바로 뒤에 등록되며, 설치 프로그램이 체인의 matcher를 하나로 합치므로 Claude의 `PreToolUse` 항목은 `Bash|Grep|Glob`이 됩니다.
+**`code-intelligence-guard.ts`**: `PreToolUse`에서 동작하는 순수 핸들러(`run()`)로, "Code Search" 규칙을 기계적으로 강제합니다. `providers.code_intelligence`가 `serena`(또는 `gortex`)로 해석되고 `providers.code_intelligence_guard`가 `off`가 아닌 동안에는 네이티브 검색 도구(Claude Code의 `Grep`, `Glob`)와, 맨 앞에 오는 바이너리가 재귀 코드 검색인 셸 명령(`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`)을 거부하며, 거부 사유는 대신 써야 할 프로바이더 도구(Serena의 경우 `serena_repl`)의 이름을 알려 줍니다. 재귀가 아닌 `grep`(파이프 필터, 단일 파일), 파이프를 거르는 `rg`, 지정한 파일만 찾는 검색, 이름 조건이 없는 `find`, 읽기는 어떤 경우에도 건드리지 않습니다. claude, codex, cursor, grok, kimi, kiro, qwen에서는 `scm-guard` 바로 뒤에 등록되며, 설치 프로그램이 체인의 matcher를 하나로 합치므로 Claude의 `PreToolUse` 항목은 `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`이 됩니다.
+
+**`role-guard.ts`**: `PreToolUse`에서 동작하는 순수 핸들러(`run()`)로, 이벤트에 역할 이름을 함께 보내는 호스트(Claude Code와 Codex)에서 하위 에이전트가 자기 역할의 한도를 지키게 합니다. `qa-reviewer`, `design-reviewer`, `judge`, `research-explorer`가 프로젝트를 고치는 것과, 설치된 역할이 `.agents/`를 고치는 것을 거부합니다. `.agents/results/`, `.agents/state/`, `.agents/mcp.json`이 정한 메모 폴더, 프로젝트 밖의 파일은 그대로 쓸 수 있습니다. `.agents/`가 설치된 것이 아니라 소스인 곳(`_version.json`에 `mode`가 없음)에서는 `.agents/`도 고칠 수 있습니다. 편집 도구와 `apply_patch`의 경로만 읽으므로, 셸 명령이 쓰는 파일은 잡지 못합니다. `role_guard.enabled: false`로 끕니다.
 
 **`triggers.json`**: 키워드-워크플로우 매핑으로, 빌드 시점에 `oma` 바이너리에 정적으로 인라인됩니다(원본은 `.agents/hooks/core/triggers.json`). 다음을 정의합니다.
 - `workflows`: 워크플로우 이름에서 `{ persistent: boolean, keywords: { language: [...] } }`로의 매핑. `keywords`는 워크플로우를 시작하는 이름의 목록입니다.
@@ -432,15 +414,14 @@ echo '{"cwd":"/path/to/project"}' \
 
 | 파일 | 소유자 | 목적 |
 |------|--------|------|
-| `orchestrator-session-{sessionId}.md` | 오케스트레이터 | 세션 메타데이터: ID, 상태, 시작 시간, 현재 단계 |
 | `task-board-{sessionId}.md` | 오케스트레이터 | 태스크 할당: 에이전트, 태스크, 우선순위, 상태, 의존성 |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 턴별 업데이트: 수행한 작업, 읽은/수정한 파일, 현재 상태 |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 최종 출력: 완료 상태, 요약, 변경된 파일, 인수 기준 |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 무언가 달라졌을 때의 기록: 끝난 부분, 막힌 점, 다른 방법 |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 최종 출력: 완료 상태, 요약, 변경된 파일, 인수 기준 |
 | `session-metrics.md` | 오케스트레이터 | 중요한 수정과 실험 증거 |
 | `experiment-ledger-{sessionId}.md` | 오케스트레이터/QA | 실제 실험의 증거 행 |
 | `lessons-{sessionId}.md` | 오케스트레이터 | 실험 증거로 뒷받침되는 교훈 (조건부) |
-| `session-work.md` | Work 워크플로우 | Work 전용 세션 상태 |
-| `session-ultrawork.md` | Ultrawork 워크플로우 | Ultrawork 전용 단계 추적 |
+| `session-work-{sessionId}.md` | Work 워크플로우 | Work 전용 세션 상태 |
+| `session-ultrawork-{sessionId}.md` | Ultrawork 워크플로우 | Ultrawork 전용 단계 추적 |
 | `session-oma-mode-{sessionId}.md` | oma-mode 워크플로우 | 실행 1회의 기준, 반복 기록, judge 결과 |
 | `session-cost-{sessionId}.md` | 시스템 | 세션별 스폰 비용 텔레메트리 |
 | `archive/metrics-{date}.md` | 시스템 | 보관된 세션 메트릭 (30일 보존) |

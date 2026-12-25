@@ -29,13 +29,13 @@ Bảng này là danh sách chính thức các skill đã cài đặt. Bảng đ�
 | [`oma-docs`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-docs/SKILL.md) | Check documentation references, sync docs to code changes, and detect translation drift. Use for documentation maintenance in a repository. |
 | [`oma-explanation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-explanation/SKILL.md) | Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything. |
 | [`oma-frontend`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-frontend/SKILL.md) | Implement or modify web UI in React, Next.js, or Angular. Use for components, pages, styles, forms, and frontend state or data flows. |
-| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Convert Hangul HWP, HWPX, or HWPML documents to Markdown with kordoc. Use for text, table, and image extraction from these formats. |
-| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
+| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Read HWP, HWPX, HWPML, DOCX, XLSX, and PPTX files as Markdown with kordoc: text, tables, images. Reads only, never creates or edits these files; a PPTX that is to become a deck belongs to oma-slide. |
+| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images, reference-guided variations, or one described change to a picture through the OMA image CLI. Use for image assets or vendor comparisons; masks, crops, and resizing use an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
-| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
+| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown with opendataloader-pdf; Korean and English scans with kordoc. Use for PDF parsing, not PDF layout creation. |
 | [`oma-pm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pm/SKILL.md) | Turn product requirements into scoped tasks with dependencies and acceptance criteria. Use for implementation planning and prioritization. |
 | [`oma-qa`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-qa/SKILL.md) | Review changes for correctness, security, accessibility, and performance. Use for scoped quality reviews or verification plans; bug fixes use oma-debug. |
 | [`oma-recap`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-recap/SKILL.md) | Summarize AI conversation histories for a specified date or period. Use for daily work recaps and cross-tool activity summaries. |
@@ -43,7 +43,7 @@ Bảng này là danh sách chính thức các skill đã cài đặt. Bảng đ�
 | [`oma-scholar`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scholar/SKILL.md) | Search academic literature and generate, validate, or compare Knows paper sidecars. Use for claim/evidence analysis and literature synthesis. |
 | [`oma-scm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scm/SKILL.md) | Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations. |
 | [`oma-search`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-search/SKILL.md) | Find external documentation, web sources, or remote code with citations. Local code navigation uses the configured code tools. |
-| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Scan application source, agent skills, and MCP components, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
+| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Check application source, agent skills, MCP components, leaked keys, packages, and images for security problems, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
 | [`oma-skill-creation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-skill-creation/SKILL.md) | Create or revise OMA skills and their references. Use for skill routing, execution contracts, conditional loading, and authoring validation. |
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
@@ -64,6 +64,8 @@ Runtime điều phối theo vai trò chuẩn. Mỗi vai trò có đúng một đ
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
+| `judge` | `judge.md` | | không có: `/oma-mode` giao cho nó `judge-protocol.md` |
+| `engineer` | `engineer.md` | | không có: bản giao việc nêu tên chúng |
 | `backend` | `backend-engineer.md` | `backend-engineer` | oma-backend |
 | `frontend` | `frontend-engineer.md` | `frontend-engineer` | oma-frontend, oma-design |
 | `mobile` | `mobile-engineer.md` | `mobile-engineer` | oma-mobile |
@@ -84,7 +86,7 @@ Các định nghĩa agent trong `.agents/agents/` là nguồn sự thật. OMA c
 |---------|--------------------|
 | Claude Code | `.claude/agents/<name>.md` |
 | Codex CLI | `.codex/agents/<name>.toml` |
-| Cursor | `.cursor/agents/` |
+| Cursor | `.cursor/agents/`, và `.grok/agents/` cho chương trình terminal mới (Grok Build 2) |
 | OpenCode | `.opencode/agents/` |
 | Kiro | `.kiro/agents/` |
 | Grok | `.grok/agents/` |
@@ -130,14 +132,14 @@ flowchart TD
 | **Git** | oma-scm | Tạo Conventional Commits, tách commit theo tính năng |
 | **Tìm kiếm & Truy xuất** | oma-search | Bộ định tuyến tìm kiếm cho các nguồn bên ngoài, kèm trích dẫn (tài liệu Context7, các provider web, mã từ xa qua `gh`/`glab`, fetch URL đã biết) |
 | **Hồi tưởng** | oma-recap | Phân tích lịch sử hội thoại đa công cụ và tóm tắt công việc theo chủ đề |
-| **Xử lý tài liệu** | oma-hwp, oma-pdf | Chuyển đổi HWP/HWPX/HWPML và PDF sang Markdown để nạp vào LLM/RAG |
+| **Xử lý tài liệu** | oma-hwp, oma-pdf | Chuyển đổi HWP, Office (DOCX/XLSX/PPTX) và PDF sang Markdown để nạp vào LLM/RAG |
 | **Tài liệu** | oma-docs | Bảo trì tài liệu: tham chiếu hỏng, tài liệu bị ảnh hưởng bởi diff, drift bản dịch và lint tài liệu đã dịch |
 | **Giải thích** | oma-explanation | Bản giải thích HTML ngoại tuyến cho một thay đổi mã (diff, PR, branch, commit range) hoặc cho một chủ đề, hệ thống hay câu hỏi |
 | **Viết học thuật** | oma-academic-writing, oma-scholar | Soạn thảo và audit văn phong học thuật chuẩn xuất bản; nghiên cứu, tìm kiếm và peer review bằng sidecar Knows |
-| **Bảo mật** | oma-security | Quét mã nguồn ứng dụng, gói skill của agent và thành phần MCP (Deepsec, trình quét Cisco), với xác thực phát hiện độc lập và cổng CI; penetration test trên một bản triển khai web thử nghiệm có phạm vi xác định chỉ chạy trên nền tảng ARTEX do người dùng cung cấp và đã được rà soát |
-| **Tái cấu trúc** | oma-refactor | Tái cấu trúc tăng dần bảo toàn hành vi, nhắm hotspot, có safety net bằng characterization test và commit chỉ refactor |
+| **Bảo mật** | oma-security | Quét mã nguồn ứng dụng, gói skill của agent và thành phần MCP (rà soát bằng cách đọc mã, trình quét Cisco; Deepsec hoặc Cloudflare `security-audit` khi được yêu cầu), với xác thực phát hiện độc lập và cổng CI; penetration test trên một bản triển khai web thử nghiệm có phạm vi xác định chỉ chạy trên nền tảng ARTEX do người dùng cung cấp và đã được rà soát |
+| **Tái cấu trúc** | oma-refactor | Tái cấu trúc tăng dần bảo toàn hành vi, nhắm hotspot, có safety net bằng characterization test và các bước nhỏ chỉ refactor |
 | **Nghiên cứu thị trường** | oma-market | Nghiên cứu pain point, xu hướng, đối thủ và discovery từ tín hiệu cộng đồng với khung SWOT/Porter's 5F/PESTEL tự bật theo ý định |
-| **Soạn skill** | oma-skill-creation | Tạo và xác thực skill OMA theo định dạng SSL-lite |
+| **Soạn skill** | oma-skill-creation | Tạo và kiểm tra skill OMA |
 | **Tạo media** | oma-image, oma-slide, oma-video, oma-voice | Tạo ảnh AI, deck trình chiếu HTML và PPTX chỉnh sửa được, video short/explainer/demo và TTS/STT cục bộ |
 
 ---
@@ -235,7 +237,7 @@ Các bản tóm tắt này giải thích lĩnh vực và quy tắc chính của 
 - shadcn/ui trước, mở rộng qua cva, không bao giờ sửa trực tiếp `components/ui/*`
 - Ánh xạ 1:1 design token (không bao giờ hardcode màu)
 - Request proxy: giữ nguyên quy ước `proxy.ts` hiện có của Next.js 16+; kiểm tra phiên bản đã cài và routing trước khi đề xuất đổi tên thành `middleware.ts`
-- Theo dõi toàn bộ đường đi của giá trị qua các tệp, từ component sở hữu đến component đọc giá trị: đi qua từ 3 ranh giới component trở lên thông qua các component trung gian chỉ chuyển tiếp giá trị là prop drilling. Chọn chiến lược đầu tiên phù hợp: (1) đọc state server từ TanStack Query hoặc state URL từ nuqs ngay tại nơi sử dụng; (2) chỉ dùng Jotai atom hoặc Zustand của dự án cho state client thực sự cần chia sẻ; (3) kết hợp component qua `children` hoặc slot. Không chuyển state server/URL vào store client hay yêu cầu áp dụng cả ba chiến lược.
+- Theo dõi toàn bộ đường đi của giá trị qua các tệp, từ component sở hữu đến component đọc giá trị: đi qua từ 3 ranh giới component trở lên thông qua các component trung gian chỉ chuyển tiếp giá trị là prop drilling. Chọn chiến lược đầu tiên phù hợp: (1) đọc state server từ TanStack Query hoặc state URL từ nuqs ngay tại nơi sử dụng; (2) kết hợp component qua `children` hoặc slot; (3) chỉ khi cách đó không phù hợp mới dùng Jotai atom hoặc Zustand của dự án cho state client thực sự cần chia sẻ. Không chuyển state server/URL vào store client hay yêu cầu áp dụng cả ba chiến lược.
 - Import tuyệt đối với `@/` bắt buộc
 - Mục tiêu FCP < 1s
 - Breakpoint responsive: 320px, 768px, 1024px, 1440px
@@ -419,9 +421,10 @@ Tham chiếu stack chứa `stack.yaml` (khai báo có cấu trúc và contract `
 - Observability-as-code: dashboard Grafana Jsonnet, PrometheusRule CRD, OpenSLO YAML, alert SLO burn-rate
 - Meta-observability: sức khỏe tự thân pipeline, lệch đồng hồ, guardrail cardinality, ma trận lưu giữ
 - Bao phủ tín hiệu MELT+P: metrics, logs, traces, profiles, cost, audit, privacy
+- Lời gọi tới mô hình ngôn ngữ: thời gian phản hồi, token và lỗi, không ghi lại prompt và câu trả lời
 - Di chuyển pipeline log được đánh giá dựa trên mức hỗ trợ upstream hiện tại và yêu cầu của dự án
 
-**Khi nào KHÔNG sử dụng:** Observability LLM ops / gen_ai (dùng Langfuse, Arize Phoenix, LangSmith, Braintrust), lineage pipeline dữ liệu (OpenLineage + Marquez, dbt test, Airflow lineage), telemetry tầng vật lý IoT / datacenter (Nlyte, Sunbird, Device42), điều phối chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), hạ tầng GPU / TPU (NVIDIA DCGM Exporter), chuỗi cung ứng phần mềm (sigstore, in-toto, SLSA), quy trình phản ứng sự cố / paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), kiểm tra toàn bộ gói tin TLS, quét bảo mật hoặc penetration testing (dùng oma-security; skill này chỉ bao phủ telemetry bảo mật), thiết lập một nhà cung cấp duy nhất đã được skill riêng của họ bao phủ.
+**Khi nào KHÔNG sử dụng:** Phiên bản prompt, đánh giá và điểm chất lượng của ứng dụng LLM (dùng Langfuse, Arize Phoenix, LangSmith, Braintrust), lineage pipeline dữ liệu (OpenLineage + Marquez, dbt test, Airflow lineage), telemetry tầng vật lý IoT / datacenter (Nlyte, Sunbird, Device42), điều phối chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), hạ tầng GPU / TPU (NVIDIA DCGM Exporter), chuỗi cung ứng phần mềm (sigstore, in-toto, SLSA), quy trình phản ứng sự cố / paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), kiểm tra toàn bộ gói tin TLS, quét bảo mật hoặc penetration testing (dùng oma-security; skill này chỉ bao phủ telemetry bảo mật), thiết lập một nhà cung cấp duy nhất đã được skill riêng của họ bao phủ.
 
 **Quy tắc cốt lõi:**
 - Phân loại ý định trước khi định tuyến: setup | migrate | investigate | alert | trace | tune | route
@@ -434,7 +437,7 @@ Tham chiếu stack chứa `stack.yaml` (khai báo có cấu trúc và contract `
 - Áp dụng che PII và kiểm soát baggage nhận biết sampling tại điểm thu thập; kiểm tra các yêu cầu về lưu giữ, xóa và audit cho hệ thống đích
 - Bàn giao cấu hình hoạt động được hoặc các đề xuất được gắn nhãn rõ ràng; scaffold và các kiểm tra chưa xác minh không được tính là thiết lập hoàn tất
 
-Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (multi-tenant, cross-application, SLO, release) và bảy tín hiệu (metrics, logs, traces, profiles, cost, audit, privacy).
+Các hướng dẫn bao quát bốn tầng (L3, L4, mesh, L7), bốn ranh giới (multi-tenant, cross-application, SLO, release) và bảy tín hiệu (metrics, logs, traces, profiles, cost, audit, privacy).
 
 ---
 
@@ -446,7 +449,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Khi nào KHÔNG sử dụng:** Quét bằng trình quét, penetration test, xác thực phát hiện hoặc cổng CI bảo mật (dùng oma-security), triển khai ban đầu và tính năng mới (dùng các agent lĩnh vực).
 
-**Thứ tự ưu tiên đánh giá:** Bảo mật > Hiệu suất > Accessibility > Chất lượng mã.
+**Thứ tự đánh giá:** bảo mật và tính đúng đắn, hiệu suất, accessibility, chất lượng mã. Báo cáo được sắp xếp theo mức độ nghiêm trọng, bất kể thuộc mảng nào.
 
 **Mức độ nghiêm trọng:**
 - **CRITICAL**: Vi phạm bảo mật, rủi ro mất dữ liệu
@@ -476,10 +479,10 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 **Quy tắc cốt lõi:**
 - Xác định nguyên nhân gốc, không chỉ triệu chứng
 - Sửa tối thiểu: chỉ thay đổi những gì cần thiết
-- Mỗi bản sửa đều có test hồi quy; chạy lại nó cùng kiểm tra thất bại ban đầu (đỏ trước khi sửa, xanh sau khi sửa)
+- Mỗi bản sửa đều có test hồi quy. Khi người dùng hoặc workflow đang hoạt động yêu cầu kiểm tra, chạy nó cùng kiểm tra thất bại ban đầu (đỏ trước khi sửa, xanh sau khi sửa); nếu không, đưa ra các lệnh và báo cáo là chưa chạy
 - Chỉ chạy các bộ test rộng hơn khi người dùng hoặc workflow đang hoạt động yêu cầu; nếu không, báo cáo là chưa chạy
 - Tìm mẫu tương tự ở nơi khác
-- Ghi lại lỗi trong `.agents/results/bugs/`: báo cáo rút gọn trong `resources/debugging-checklist.md`, hoặc `resources/bug-report-template.md` đầy đủ cho lỗi Complex hoặc CRITICAL/HIGH
+- Viết báo cáo lỗi trong `.agents/results/bugs/` khi người dùng hoặc workflow đang hoạt động yêu cầu, hoặc khi lỗi ở mức CRITICAL/HIGH (mẫu: `resources/bug-report-template.md`)
 
 **Công cụ code intelligence (Gortex hoặc Serena) sử dụng:**
 - `s.lsp.find_symbol` hoặc điều hướng symbol bằng Gortex: định vị hàm
@@ -512,21 +515,13 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Khi nào sử dụng:** Tính năng phức tạp cần nhiều agent song song, thực thi tự động, triển khai fullstack.
 
-**Cấu hình mặc định:**
+**Giới hạn:** 3 agent cùng lúc, 3 lần thử cho mỗi task và 2 vòng review cho mỗi thay đổi. Các giới hạn nằm trong `.agents/skills/_shared/core/dispatch.md`. Model, vendor và ngân sách lấy từ cấu hình dự án.
 
-| Cài đặt | Mặc định | Mô tả |
-|---------|---------|-------------|
-| MAX_PARALLEL | 3 | Subagent đồng thời tối đa |
-| MAX_RECOVERY_ATTEMPTS | 3 | Tổng số lần thử lại và giả thuyết khám phá cho mỗi task, kể cả lần thử ban đầu |
-| POLL_INTERVAL | backoff có giới hạn | Chỉ là phương án dự phòng khi không có thông báo hoàn thành (subagent native của Claude Code trả về đồng bộ) |
+**Quy trình:** các bước của [`/work`](./workflows.md#work): lập plan → bắt đầu → chờ → kiểm tra → merge → review → sửa → báo cáo.
 
-Đây là các mặc định của workflow; các thiết lập về model, vendor, mức song song và ngân sách được phân giải từ cấu hình dự án.
+**Tham chiếu của task:** Mỗi task được so khớp với mô tả của các skill đã cài, và coordinator chọn các tham chiếu mà task cần. Một skill khớp với độ tin cậy cao là đủ; tập này chỉ mở rộng khi việc phân loại chưa chắc chắn hoặc một phụ thuộc đòi hỏi lĩnh vực khác. Lựa chọn và lý do của nó được ghi trong task board dưới dạng ghi chú của coordinator; launcher không cưỡng chế chúng.
 
-**Giai đoạn quy trình:** Plan → References (chọn tham chiếu theo từng task) → Setup (artifact session và task board) → Execute (điều phối các task sẵn sàng trong giới hạn MAX_PARALLEL) → Monitor → Verify (vòng lặp review) → Collect (claim và báo cáo theo phạm vi run).
-
-**Tham chiếu của task:** Mỗi task được so khớp với intent signature của các skill đã cài, và coordinator chọn các tham chiếu mà task cần. Một skill khớp với độ tin cậy cao là đủ; tập này chỉ mở rộng khi việc phân loại chưa chắc chắn hoặc một phụ thuộc đòi hỏi lĩnh vực khác. Lựa chọn và lý do của nó được ghi trong task board dưới dạng ghi chú của coordinator; launcher không cưỡng chế chúng.
-
-**Vòng lặp review giữa agent:** xem [Luồng điều phối](#orchestration-flow) để biết sơ đồ và giới hạn vòng lặp.
+**Vòng lặp review giữa agent:** xem [Luồng điều phối](#orchestration-flow) để biết các bước kiểm tra và giới hạn.
 
 **Bằng chứng session:** Ghi lại các sửa chữa đáng kể và các phát hiện review đã được phân xử khi hữu ích, kèm nguyên nhân, tác động và cách xác minh. Không áp dụng điểm phạt hay việc tạm dừng do điểm số kích hoạt.
 
@@ -593,7 +588,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Quy trình:**
 1. Phân giải ngày hoặc cửa sổ thời gian từ đầu vào ngôn ngữ tự nhiên (today, yesterday, last Monday, ngày cụ thể)
-2. Lấy dữ liệu hội thoại bằng `oma recap --date YYYY-MM-DD --json` cho một ngày lịch hoặc `oma recap --window 7d --json` cho cửa sổ trượt (`1d`, `3d`, `7d`, `2w`, `30d`); thu hẹp bằng `--tool`
+2. Lấy dữ liệu hội thoại bằng `oma recap --date YYYY-MM-DD --json` cho một ngày lịch, dùng `--since YYYY-MM-DD --until YYYY-MM-DD` thay cho `--date` với một kỳ theo lịch như tuần này hoặc một khoảng ngày, hoặc `oma recap --window 7d --json` cho cửa sổ trượt (`1d`, `3d`, `7d`, `2w`, `30d`); thu hẹp bằng `--tool`
 3. Nhóm theo nội dung (dự án và chủ đề), không theo công cụ; cửa sổ từ 3 ngày trở lên được nhóm theo dự án thay vì theo ngày
 4. Trích xuất chủ đề (tính năng đã làm, lỗi đã sửa, công cụ đã khám phá)
 5. Render tóm tắt theo chủ đề hàng ngày/theo kỳ
@@ -602,11 +597,11 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-hwp
 
-**Lĩnh vực:** Chuyển đổi HWP / HWPX / HWPML (trình xử lý văn bản Hàn Quốc) sang Markdown bằng `kordoc`.
+**Lĩnh vực:** Chuyển đổi HWP / HWPX / HWPML (trình xử lý văn bản Hàn Quốc) và DOCX / XLSX / PPTX sang Markdown bằng `kordoc`.
 
-**Khi nào sử dụng:** Chuyển đổi tài liệu HWP Hàn Quốc (`.hwp`, `.hwpx`, `.hwpml`) sang Markdown, chuẩn bị tài liệu chính phủ/doanh nghiệp Hàn Quốc cho ngữ cảnh LLM hoặc RAG, trích xuất nội dung có cấu trúc (bảng, tiêu đề, danh sách, hình ảnh, chú thích, hyperlink) từ HWP.
+**Khi nào sử dụng:** Chuyển đổi tài liệu HWP (`.hwp`, `.hwpx`, `.hwpml`) và Office (`.docx`, `.xlsx`, `.pptx`) sang Markdown, chuẩn bị tài liệu chính phủ/doanh nghiệp Hàn Quốc cho ngữ cảnh LLM hoặc RAG, trích xuất nội dung có cấu trúc (bảng, tiêu đề, danh sách, hình ảnh, chú thích, hyperlink) từ các file này.
 
-**Khi nào KHÔNG sử dụng:** File PDF (dùng oma-pdf), XLSX/DOCX (ngoài phạm vi), tạo/chỉnh sửa HWP (ngoài phạm vi), file đã là văn bản (dùng công cụ Read trực tiếp).
+**Khi nào KHÔNG sử dụng:** File PDF (dùng oma-pdf), tạo/chỉnh sửa các file này (ngoài phạm vi), PPTX cần làm thành slide (dùng oma-slide), file đã là văn bản (dùng công cụ Read trực tiếp).
 
 **Quy tắc cốt lõi:**
 - Sử dụng `bunx kordoc@latest` để chạy (không cần cài đặt); luôn truyền `@latest` hoặc phiên bản cố định
@@ -614,26 +609,25 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 - Nếu không chỉ định thư mục đầu ra, kết quả xuất ra cùng thư mục với đầu vào
 - kordoc xử lý bảo toàn cấu trúc (tiêu đề, bảng, bảng lồng nhau, chú thích, hyperlink, hình ảnh)
 - Phòng vệ bảo mật (ZIP bomb, XXE, SSRF, XSS) do kordoc cung cấp; đừng thêm cơ chế tự chế
-- Với HWP được mã hóa hoặc khóa DRM, báo cáo rõ hạn chế cho người dùng
-- Hậu xử lý với `resources/flatten-tables.ts` để chuyển khối HTML `<table>` thành bảng pipe GFM và loại bỏ ký tự Private Use Area của font Hancom
+- Với HWP có mật khẩu, hỏi mật khẩu; báo rõ cho người dùng khi file bị khóa DRM
+- Ghi bảng thành bảng pipe GFM bằng `--table-format gfm`
 
 ---
 
 ### oma-pdf
 
-**Lĩnh vực:** Chuyển đổi PDF sang Markdown bằng `opendataloader-pdf`.
+**Lĩnh vực:** Chuyển đổi PDF sang Markdown bằng `opendataloader-pdf`; bản scan tiếng Hàn và tiếng Anh bằng `kordoc`.
 
 **Khi nào sử dụng:** Chuyển đổi tài liệu PDF sang Markdown cho ngữ cảnh LLM hoặc RAG, trích xuất nội dung có cấu trúc (bảng, tiêu đề, danh sách) từ PDF, chuẩn bị dữ liệu PDF để AI tiêu thụ.
 
 **Khi nào KHÔNG sử dụng:** Tạo/sinh PDF (dùng công cụ tài liệu phù hợp), chỉnh sửa PDF đã có (ngoài phạm vi), đọc đơn giản file đã là văn bản (dùng công cụ Read trực tiếp).
 
 **Quy tắc cốt lõi:**
-- Sử dụng `uvx opendataloader-pdf` để chạy (không cần cài đặt)
+- Sử dụng `uvx opendataloader-pdf` để chạy; cần `uv` và Java 11 trở lên. Nếu thiếu, PDF có chữ được chuyển bằng `kordoc`, có thể mất tiêu đề và thứ tự đọc của trang nhiều cột
 - Định dạng đầu ra mặc định là Markdown
 - Nếu không chỉ định thư mục đầu ra, kết quả xuất ra cùng thư mục với PDF đầu vào
 - Bảo toàn cấu trúc tài liệu (tiêu đề, bảng, danh sách, hình ảnh)
-- Với PDF quét, dùng chế độ lai có OCR
-- Luôn chạy `uvx mdformat` trên đầu ra để chuẩn hóa định dạng Markdown
+- Với PDF quét, kiểm tra ngôn ngữ trước: tiếng Hàn và tiếng Anh dùng `kordoc --ocr-mode on`, chữ viết khác dùng chế độ lai
 - Xác thực Markdown đầu ra có thể đọc và có cấu trúc tốt
 - Báo cáo mọi vấn đề chuyển đổi (bảng thiếu, văn bản lỗi) cho người dùng
 
@@ -641,11 +635,11 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-academic-writing
 
-**Lĩnh vực:** Văn phong học thuật tiếng Anh chuẩn xuất bản: soạn thảo, chỉnh sửa và audit bài luận, báo cáo, phần phân tích, tóm tắt điều hành, kết luận và tổng quan tài liệu.
+**Lĩnh vực:** Văn phong học thuật chuẩn xuất bản, bằng ngôn ngữ nộp bài: soạn thảo, chỉnh sửa và audit bài luận, báo cáo, phần phân tích, tóm tắt điều hành, kết luận và tổng quan tài liệu.
 
-**Khi nào sử dụng:** Soạn hoặc chỉnh sửa báo cáo/bài luận/phần phân tích học thuật, viết tóm tắt điều hành, kết luận hoặc tổng quan tài liệu, viết lại văn phong nghe như AI thành tiếng Anh học thuật tự nhiên, đánh bóng bản nháp theo tiêu chí hạng cao (HD, A, top-band), rà soát độ đa dạng câu, chất lượng động từ, hedging và tuân thủ anti-AI.
+**Khi nào sử dụng:** Soạn hoặc chỉnh sửa báo cáo/bài luận/phần phân tích học thuật, viết tóm tắt điều hành, kết luận hoặc tổng quan tài liệu, viết lại văn phong nghe như AI thành văn phong học thuật tự nhiên, đánh bóng bản nháp theo tiêu chí hạng cao (HD, A, top-band), rà soát độ đa dạng câu, chất lượng động từ, hedging và tuân thủ anti-AI.
 
-**Khi nào KHÔNG sử dụng:** Dịch thuật (dùng oma-translation), tìm nguồn / thu thập trích dẫn / tìm kiếm tài liệu (dùng oma-scholar), tài liệu mã / README / văn bản tham chiếu API (dùng skill lĩnh vực tương ứng), copy không trang trọng hoặc marketing, viết học thuật không phải tiếng Anh (soạn bằng tiếng Anh rồi chuyển cho oma-translation).
+**Khi nào KHÔNG sử dụng:** Dịch thuật (dùng oma-translation), tìm nguồn / thu thập trích dẫn / tìm kiếm tài liệu (dùng oma-scholar), tài liệu mã / README / văn bản tham chiếu API (dùng skill lĩnh vực tương ứng), copy không trang trọng hoặc marketing.
 
 **Chế độ:** `draft` (heading + prose + Writing Notes + Claim-Evidence Map), `revise` (bản gốc + bản sửa + danh sách thay đổi), `review` (báo cáo tuân thủ PASS/FAIL về cấu trúc câu, chất lượng động từ, anti-AI, tính cụ thể, hedging, độ rõ đoạn, nhịp điệu và liên kết claim-evidence).
 
@@ -673,11 +667,13 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 | Mục tiêu | Engine mặc định |
 |--------|----------------|
-| Mã nguồn ứng dụng hoặc diff mã nguồn | Deepsec (Cisco AI Deep SAST khi được chọn tường minh) |
+| Mã nguồn ứng dụng hoặc diff mã nguồn | Agent đọc mã (Cloudflare `security-audit`, Deepsec hoặc Cisco AI Deep SAST khi người dùng gọi tên hoặc đồng ý chi phí) |
 | Thư mục hoặc gói skill của agent | Cisco Skill Scanner |
 | Mã nguồn, cấu hình hoặc server MCP | Cisco MCP Scanner |
 | Bản triển khai web thử nghiệm (`web_runtime`, `pentest`) | Mặc định không có. ARTEX chỉ khi được yêu cầu tường minh, trên nền tảng do người dùng cung cấp và đã được rà soát |
-| Tái hiện cục bộ có giới hạn | Phương pháp xác thực của Cloudflare (không mạng bên ngoài) |
+| Tái hiện cục bộ có giới hạn | Quy tắc sandbox của skill (không mạng bên ngoài) |
+
+**Cloudflare `security-audit` (tùy chọn):** chỉ dùng khi người dùng gọi tên hoặc đồng ý chi phí, để rà soát một thay đổi hoặc kiểm toán toàn bộ. Snyk và Socket đều cảnh báo skill này, và công cụ `skills` từ chối tải nó. Snyk xếp rủi ro cao vì chỉ dẫn của nó yêu cầu người rà soát tìm khóa viết cứng trong mã (giá trị có thể đến được mô hình), đọc văn bản do người đóng góp viết và thay đổi cài đặt khi chuẩn bị chương trình agent OMP. Socket xếp mức nghiêm trọng mà không liệt kê cảnh báo nào, và lý do không được công bố. Vì vậy OMA lấy nó bằng `git` tại đúng một commit có chỉ dẫn và script đã được đọc trước; commit mới hơn chỉ được dùng sau khi đã có người đọc phần thay đổi.
 
 **Quy tắc cốt lõi:**
 - Một lần quét repository chung chỉ chọn mã nguồn; quét skill, MCP và runtime không được thêm vào theo ngụ ý
@@ -685,7 +681,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 - Kết quả thất bại hoặc rỗng không bao giờ tự động chọn engine, model hoặc trình phân tích có phí khác
 - Giữ nguyên và resume trạng thái `.deepsec/` hiện có; không bao giờ khởi tạo lại để xóa một lần chạy thất bại hoặc nhiễu
 - Khóa hoặc công cụ đã cài không đồng nghĩa với ủy quyền cho các lần gọi có phí hay phạm vi rộng hơn; dùng lại ủy quyền hiện có theo execution policy dùng chung
-- Mỗi candidate duy nhất được chuyển cho một verifier mới không phải là bên phát hiện ra nó; `confirmed` cần bằng chứng quan sát độc lập
+- Mỗi candidate duy nhất được chuyển cho một verifier mới không phải là bên phát hiện ra nó; `confirmed` nghĩa là verifier đó đã đọc mã và đồng ý, được ghi "not executed" cho đến khi một lần chạy tái hiện được
 - Không kết quả nào chứng minh một mục tiêu là an toàn; cổng không thể pass khi các kiểm tra bắt buộc vẫn chưa hoàn tất
 
 **Đầu ra:** mỗi lần gọi một thư mục `.agents/results/security/<run-id>/` với `run.json`, `findings.json` và `report.md` (cùng `runtime.json` cho web runtime và `gate.json` cho CI).
@@ -713,11 +709,11 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-explanation
 
-**Lĩnh vực:** Bản giải thích HTML ngoại tuyến, tự chứa, với hai chế độ: chế độ thay đổi (một diff, PR, branch hoặc commit range, gồm bối cảnh, trực giác, walkthrough mã và quiz năm câu hỏi) và chế độ chủ đề (một khái niệm, hệ thống hoặc câu hỏi dưới dạng trang trực quan một trang).
+**Lĩnh vực:** Bản giải thích HTML ngoại tuyến, tự chứa, với hai chế độ: chế độ thay đổi (một diff, PR, branch hoặc commit range, gồm bối cảnh, trực giác, walkthrough mã và quiz năm câu hỏi) và chế độ chủ đề (một khái niệm, hệ thống hoặc câu hỏi dưới dạng trang trực quan một trang), cùng với route có điều kiện `understand-anything` sang dự án upstream [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) cho đồ thị tri thức của cả codebase, dashboard tương tác, hướng dẫn onboarding, domain flow và wiki graph cho LLM.
 
-**Khi nào sử dụng:** Giải thích diff, pull request, branch hoặc commit range, hoặc một chủ đề, hệ thống hay câu hỏi, dưới dạng một trang HTML chạy được ngoại tuyến.
+**Khi nào sử dụng:** Giải thích diff, pull request, branch hoặc commit range, hoặc một chủ đề, hệ thống hay câu hỏi, dưới dạng một trang HTML chạy được ngoại tuyến; hoặc khám phá một codebase, lĩnh vực nghiệp vụ hay wiki cho LLM dưới dạng đồ thị tri thức tương tác có dashboard.
 
-**Quy trình:** Model viết bản nháp Markdown; `oma explain render` chuyển nó thành một file HTML tại `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, và `oma explain validate` kiểm tra file đó (sửa và validate lại tối đa 3 lần). Trang được mở bằng `oma explain render --open`; mở không thành công không bị coi là thất bại. Skill chỉ được kích hoạt bằng `/explain`, bằng cách nêu tên skill hoặc qua ủy quyền; skill này bị loại khỏi gợi ý theo từ khóa.
+**Quy trình:** Chọn HTML route mặc định hoặc route có điều kiện `understand-anything` (ghi lại thành `explain.route-selection`). Trên HTML route, model viết bản nháp Markdown, `oma explain render` ghi `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, `oma explain validate` kiểm tra file đó (tối đa 3 vòng sửa) và `oma explain render --open` mở nó. Trên route `understand-anything`, `resources/understand-anything.md` chọn một MCP server đã kết nối, một plugin đã cài hoặc checkout của phiên bản đã xem xét, yêu cầu sự đồng ý trước khi clone, build và tải viewer, rồi chạy upstream skill `understand*` tương ứng. Skill được kích hoạt bằng `/explain`, bằng cách nêu tên skill hoặc qua ủy quyền; các gợi ý skill mang tính tham khảo chỉ phản ứng với những cụm từ dành riêng cho explainer.
 
 **Khi nào KHÔNG sử dụng:** Trang tài liệu thông thường, triển khai feature trực tiếp hoặc slide deck (dùng `oma-slide` cho presentation).
 
@@ -725,7 +721,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-image
 
-**Lĩnh vực:** Tạo ảnh AI đa vendor với điều phối song song nhận biết authentication (Codex `gpt-image-2`, model Gemini-family “nano-banana” của Antigravity qua `agy` với model cụ thể được chọn bên trong, Pollinations flux/zimage).
+**Lĩnh vực:** Tạo ảnh AI bằng vendor sẵn sàng đầu tiên, hoặc bằng tất cả để so sánh: Codex và Antigravity (`agy`), hai vendor tự chọn model, và Pollinations.
 
 **Khi nào sử dụng:** Tạo ảnh, asset trực quan, minh họa, ảnh sản phẩm, concept art hoặc mockup; so sánh output giữa nhiều model ảnh cho cùng prompt; tạo ảnh từ prompt trong workflow editor.
 
@@ -733,8 +729,8 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Quy tắc cốt lõi:**
 - Xác định brief: dùng các chi tiết được cung cấp và các mặc định sáng tạo hợp lý, và chỉ hỏi khi một lựa chọn còn thiếu làm thay đổi đáng kể kết quả. Prompt mở rộng không cần phê duyệt riêng khi việc tạo ảnh đã được ủy quyền
-- Điều phối theo authentication: chỉ chạy vendor đã xác thực; với `--vendor all`, mọi vendor được yêu cầu phải khả dụng
-- Chốt chi phí: xác nhận trước run có chi phí ước tính ≥ $0.20 (`--yes`/`OMA_IMAGE_YES=1` bỏ qua); `pollinations` và `antigravity` mặc định miễn phí
+- Một vendor cho mỗi yêu cầu: `auto` dùng vendor sẵn sàng đầu tiên và chỉ chuyển sang vendor tiếp theo khi lỗi; `--vendor all` để so sánh, khi đó mọi vendor phải khả dụng
+- Chốt chi phí: xác nhận trước run có chi phí ước tính ≥ $0.20 (`--yes`/`OMA_IMAGE_YES=1` bỏ qua); `antigravity` không tính phí từng ảnh, `pollinations` trả từ số dư pollen
 - An toàn path: output ngoài `$PWD` cần `--allow-external-output`; `n` tối đa = 5
 - Output có ghi nhận: mọi run ghi `manifest.json` cạnh ảnh với prompt, vendor/model, input và metadata artifact. Đây là dữ liệu tái lập, không hứa hẹn ảnh giống hệt từng pixel.
 - Tự chuyển tiếp ảnh tham chiếu đính kèm qua `--reference <path>` (codex/antigravity)
@@ -754,11 +750,11 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Quy tắc cốt lõi:**
 - detect-trap trước: không chạy engine nếu chưa preflight (`--force` chỉ sau khi người dùng xác nhận lại rõ ràng)
-- Một engine, được cài như một skill: `oma market resolve` đọc bản cài qua skills CLI (hoặc một bản pin); `oma market update` cài engine khi còn thiếu và cập nhật nó trong trường hợp còn lại, sau khi người dùng đồng ý
+- Một engine, được cài như một skill: `oma market resolve` đọc bản cài qua skills CLI (hoặc một bản pin); `oma market update` cài phiên bản mà OMA đã xem xét, hoặc chuyển engine đã cài sang phiên bản đó, sau khi người dùng đồng ý
 - Tuân thủ nguyên văn `SKILL.md` của engine đã resolve; thay thế duy nhất là dùng `oma market run <args>` thay cho lệnh raw `python3 scripts/last30days.py`
 - Không chỉ WebSearch: không có engine, không có Python 3.12+ hoặc exit khác 0 → dừng và báo cáo
 - Chỉ bật keyed sources qua setup wizard upstream với sự đồng ý của người dùng; source bị bỏ qua vẫn hiện ở footer
-- Framework chỉ trích dẫn cluster của engine. Badge của engine là dòng đầu tiên; brief ứng viên được ghi trước, sau đó upstream LAWs 1–8 và phần tự kiểm tra `resources/output-laws.md` phải pass trên file đã ghi trước khi bàn giao
+- Framework chỉ trích dẫn cluster của engine. Badge của engine là dòng đầu tiên; brief ứng viên được ghi trước, sau đó upstream LAWs và phần tự kiểm tra `resources/output-laws.md` phải pass trên file đã ghi trước khi bàn giao
 - Mỗi run chỉ một brief tại `.agents/results/market/{topic-slug}-{YYYYMMDD}.md`; framework tự bật theo ý định (pain/trend → SWOT, competitor → SWOT + Porter's 5F, discovery → SWOT + PESTEL)
 
 **Quy trình:** detect-trap → `oma market resolve` → đọc SKILL.md upstream → bước pre-research upstream (setup wizard, phân giải handle/subreddit, kế hoạch query) → `oma market run … --emit=compact` → tổng hợp theo OUTPUT CONTRACT upstream → thêm các phần framework vào giữa phần thân của engine và footer của engine → ghi file → tự kiểm tra file đã ghi, sửa và kiểm tra lại.
@@ -767,7 +763,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-refactor
 
-**Lĩnh vực:** Tái cấu trúc bảo toàn hành vi: tái tổ chức tăng dần an toàn với định vị code smell / SATD / hotspot, safety net bằng characterization test và commit chỉ refactor.
+**Lĩnh vực:** Tái cấu trúc bảo toàn hành vi: tái tổ chức tăng dần an toàn với định vị code smell / SATD / hotspot, safety net bằng characterization test và các bước nhỏ chỉ refactor.
 
 **Khi nào sử dụng:** Tái cấu trúc trên file/module cụ thể (extract, move, rename, decompose, căn chỉnh idiom), refactor chuẩn bị trước feature, cứu code legacy/brownfield (khám phá seam + characterization test), chọn mục tiêu theo hotspot (churn × complexity), audit xem code đã an toàn để refactor chưa.
 
@@ -775,13 +771,13 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 **Quy tắc cốt lõi:**
 - Bảo toàn hành vi: consumer contract (nhận biết Hyrum) là bất khả xâm phạm; tuning chỉ là hệ quả, không phải mục tiêu
-- Có thể kiểm chứng: không tái cấu trúc khi thiếu net; nếu safety net thiếu/yếu, trước tiên viết characterization (golden-master) test trong commit riêng
-- Tăng dần: mỗi commit một transformation có tên; thất bại lặp lại thì dùng Mikado (ghi prerequisite, revert đầy đủ, đệ quy)
-- Tách biệt (hai vai): không trộn thay đổi hành vi vào commit refactor (chỉ commit kiểu `refactor:`)
+- Có thể kiểm chứng: không tái cấu trúc khi thiếu net; nếu safety net thiếu/yếu, trước tiên viết characterization (golden-master) test thành một bước riêng
+- Tăng dần: mỗi bước một transformation có tên; thất bại lặp lại thì dùng Mikado (ghi prerequisite, chỉ hoàn tác bước này, đệ quy)
+- Tách biệt (hai vai): không trộn thay đổi hành vi vào một bước refactor; chỉ commit (mỗi bước một `refactor:`) khi bạn yêu cầu
 - Kinh tế: khả năng đọc là mục tiêu chính; không refactor code sắp xóa hoặc code lạnh ít churn
 - Lệch convention cần route ADR của oma-architecture, không sửa cục bộ; mọi metric chỉ là proxy (Goodhart)
 
-**Quy trình:** PREPARE (phân loại green/brownfield, gate kích thước sẵn có của dự án nếu có, xếp hạng hotspot) → ACQUIRE (đọc code bằng symbol tool, thu metric + tín hiệu git) → REASON (lập chuỗi transformation nguyên tử / expand-contract) → ACT (một transformation engine-first) → VERIFY (chạy lại test không đổi rồi commit, hoặc Mikado revert; khi việc chạy test bị loại trừ, dừng trước transformation tiếp theo và báo cáo transformation đã áp dụng là chưa được xác minh) → FINALIZE (delta metric + kết luận khả năng đọc).
+**Quy trình:** PREPARE (phân loại green/brownfield, gate kích thước sẵn có của dự án nếu có, xếp hạng hotspot) → ACQUIRE (đọc code bằng symbol tool, thu metric + tín hiệu git) → REASON (lập chuỗi transformation nguyên tử / expand-contract) → ACT (một transformation engine-first) → VERIFY (chạy lại test không đổi, hoặc hoàn tác bước đó bằng Mikado; lúc bắt đầu hỏi một lần xem có được chạy test không, nếu không được đồng ý thì vẫn làm tiếp và báo cáo từng bước là chưa được xác minh) → FINALIZE (delta metric + kết luận khả năng đọc).
 
 ---
 
@@ -802,7 +798,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 - Quy tắc tạo cục bộ và lint bám theo tính tương thích với production, không phải toàn bộ schema v0.9 chuẩn; `resources/canonical-delta.md` trình bày phần khác biệt khi import hoặc lint một bản ghi của bên thứ ba
 - Claim có bằng chứng dùng `supported_by`; định nghĩa và câu hỏi mở có thể giữ neo vào nguồn. `oma scholar lint` cảnh báo khi dưới 1.5 relation trên mỗi statement, nhưng tỷ lệ này là chỉ số chẩn đoán, không phải hạn mức
 - Xác thực trước khi chia sẻ (`oma scholar lint`); dùng `--lenient` cho sidecar bên thứ ba
-- knows.academy → fallback OpenAlex cho paper cũ/không phải 2026; proxy API công khai không cần auth
+- knows.academy và OpenAlex được tìm cùng lúc nên paper cũ/không phải 2026 cũng được tìm thấy; proxy API công khai không cần auth
 
 **Quy trình:** PREPARE (mode + source) → ACQUIRE (metadata, section hoặc text cục bộ) → REASON (trích claim/evidence/relation) → ACT (generate/lint/review/analyze/compare/fetch) → VERIFY (schema, enum, ID, relation) → FINALIZE (sidecar/report/summary cùng caveat).
 
@@ -810,20 +806,20 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 
 ### oma-skill-creation
 
-**Lĩnh vực:** Soạn và xác thực skill OMA theo định dạng Markdown SSL-lite (Scheduling / Structural Flow / Logical Operations / References).
+**Lĩnh vực:** Soạn và kiểm tra skill OMA.
 
-**Khi nào sử dụng:** Tạo skill mới trong `.agents/skills/{name}/SKILL.md`, cập nhật skill hiện có sang định dạng SSL-lite, thêm canonical command/workflow path cho skill nhiều thao tác, audit xem skill đủ chi tiết về định tuyến/thực thi/xác thực/khôi phục chưa, quyết định ví dụ nên nằm inline hay trong `resources/`.
+**Khi nào sử dụng:** Tạo skill mới trong `.agents/skills/{name}/SKILL.md`, chỉnh sửa skill hiện có, audit xem skill đủ chi tiết về định tuyến/thực thi/xác thực/khôi phục chưa, quyết định nội dung nào nằm trong `SKILL.md` và nội dung nào nằm trong `resources/`.
 
 **Khi nào KHÔNG sử dụng:** Cài skill bên thứ ba vào `$CODEX_HOME/skills` (bên ngoài), tạo plugin bundle Codex (bên ngoài), viết plan dự án chung không liên quan soạn skill (dùng oma-pm), sửa trực tiếp code sản phẩm/hạ tầng/frontend/backend/mobile (dùng skill chuyên gia tương ứng).
 
 **Quy tắc cốt lõi:**
-- Giữ chính xác bốn section cấp cao: Scheduling, Structural Flow, Logical Operations, References
+- Chỉ viết những gì mô hình không thể tự biết: đường dẫn, lệnh, ký hiệu đánh dấu, thiết lập, quyết định của dự án; không có tiêu đề cố định
 - Giữ YAML frontmatter có `name` và `description` rõ ràng; chạy `oma skill audit` sau khi sửa description (cảnh báo ≥ 60%, fail ≥ 75% TF-IDF cosine collision)
-- Có ranh giới `When NOT to use` cụ thể và route chéo đến skill liền kề
-- Thêm đúng một canonical path inline (`Canonical command path` cho lệnh mong manh/lặp lại, `Canonical workflow path` cho flow nghiên cứu/phán đoán)
-- Đưa chi tiết dài theo variant vào `resources/`, không đặt trong body chính; không tạo README/changelog/install docs trong skill
+- Nêu tên skill liền kề sẽ tiếp nhận công việc
+- Viết đúng một quy trình theo thứ tự thực thi, kèm file, lệnh và đầu ra thật
+- Đưa chi tiết dài hoặc hiếm dùng vào `resources/` và nêu tên mỗi file một lần, kèm trường hợp cần đến nó; không tạo README/changelog/install docs trong skill
 
-**Quy trình:** PREPARE (mục đích, trigger, ranh giới, I/O, dependency) → ACQUIRE (đọc 1-3 skill tương tự + convention) → REASON (inline hay `resources/`) → ACT (soạn theo template SSL-lite) → VERIFY (kiểm tra structural/routing/execution/formatting) → FINALIZE (file thay đổi + report xác thực).
+**Quy trình:** đọc skill và những gì nó tải → viết `name` và `description` → viết một quy trình kèm các nhánh và lỗi → chuyển chi tiết dài vào `resources/` → chạy `oma skill lint` và `oma skill audit` → báo cáo thay đổi và những điểm còn mở.
 
 ---
 
@@ -838,13 +834,13 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 **Quy tắc cốt lõi:**
 - Skill soạn HTML; CLI xử lý mọi phần còn lại (scaffold, validate, bundle, export)
 - Chỉ dùng asset cục bộ: không dùng URL từ xa trong `<img src>`/`<video src>`, chỉ `./assets/<file>`
-- CJK → bắt buộc font Pretendard trên mọi slide tiếng Hàn/Nhật/Trung
-- Wrapper `prefers-reduced-motion`, focus state hiển thị và cấu trúc slide chuẩn trên mỗi slide: `oma slide validate` đo từng `.slide` bên trong `.deck-stage` như khung 1920×1080, không có opt-out theo từng slide hay từng phần tử
+- CJK → bắt buộc dùng font của ngôn ngữ trên slide: Pretendard cho tiếng Hàn, Pretendard JP hoặc Noto Sans JP cho tiếng Nhật, Noto Sans SC hoặc TC cho tiếng Trung
+- Focus state hiển thị và cấu trúc slide chuẩn trên mỗi slide: `oma slide validate` đo từng `.slide` bên trong `.deck-stage` như khung 1920×1080, không có opt-out theo từng slide hay từng phần tử
 - Tối đa 3 vòng auto-fix khi validate, sau đó đưa diff cho người dùng
 - Giao việc tạo ảnh cho oma-image; Canva MCP là tùy chọn và chỉ tự cấp khi người dùng đồng ý rõ ràng
-- `native-pptx`: tải ppt-master từ danh mục skill của runtime hoặc `bunx skills use hugohe3/ppt-master@ppt-master`, không bao giờ sửa nó, chỉ cài các package Python của nó khi có sự đồng ý, và tuân theo các gate riêng của nó
+- `native-pptx`: tải ppt-master ([bản đã cài hoặc phiên bản đã xem xét](./skills.md#skills-from-other-repositories)), không bao giờ sửa nó, chỉ cài các package Python của nó khi có sự đồng ý, và tuân theo các gate riêng của nó
 
-**CLI:** `oma slide create` (scaffold workspace), `oma slide style get` (lấy một file style), `oma slide asset fetch-video` (tải video), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` và `oma slide doctor`.
+**CLI:** `oma slide create` (scaffold workspace), `oma slide style get` (in ra một style), `oma slide asset fetch-video` (tải video), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` và `oma slide doctor`.
 
 **Quy trình:** 7 giai đoạn: DETECT (route + mode), DISCOVER (dùng lại mục đích, đối tượng khán giả, số slide và asset được cung cấp; chỉ một câu hỏi gộp cho những lựa chọn còn thiếu có ảnh hưởng đáng kể đến deck), STYLE (style được cung cấp, quy ước của deck hiện có hoặc một preset phù hợp; 3 preview trực tiếp chỉ khi có yêu cầu khám phá style hoặc khi định hướng là một lựa chọn quan trọng còn mở), GENERATE (`slide-NN.html` ở 1920×1080), VALIDATE (`oma slide validate`, ≤3 vòng auto-fix), REVIEW (viewer + bbox editor tùy chọn), DELIVER (`bundle` + export PDF/PNG/PPTX tùy chọn).
 
@@ -861,7 +857,7 @@ Ma trận bao phủ có bốn tầng (L3, L4, mesh, L7), bốn ranh giới (mult
 **Quy tắc cốt lõi:**
 - Chuyển công việc trên clip có sẵn sang tham chiếu media-processing trước khi chọn creation mode/provider; các thao tác này dùng công cụ đã cài, không phải một generation mode mới của CLI
 - Cấu hình provider có thể không cần key cho fallback asset được hỗ trợ. Provider stock (Pexels) chỉ được dùng với `--visual stock` cùng env key của nó; nếu không, visual là ảnh tĩnh `oma-image` không cần key. Compositor failure không bao giờ được thay bằng fallback video
-- Frame `oma-slide` chỉ được dùng cho scene có `visual.ref` là một thư mục deck có sẵn; provider không tạo deck, và scene slide thiếu thư mục đó sẽ render placeholder
+- Frame `oma-slide` chỉ được dùng cho scene có `visual.ref` là một thư mục deck có sẵn; provider không tạo deck, và scene thiếu thư mục đó sẽ nhận ảnh tĩnh `oma-image`
 - Việc tạo video dùng chốt chi phí ở mức ≥ `$0.20` (`--yes`/`OMA_VIDEO_YES=1` cho công việc có phí đã được ủy quyền) và giới hạn duration 180s / 40 scene; các thiết lập này nằm dưới `video:` trong `.agents/oma-config.yaml`
 - Input render được ghi trong `render-spec.json`, asset, seed và Pretendard nhúng; `OMA_VIDEO_MOCK=1` là test harness cho golden fixture, không phải output bàn giao cho người dùng
 - Capture demo do con người thực hiện; `--source web --url` cung cấp ngữ cảnh, không bắt đầu ghi hình và không tự động hóa đăng nhập. Che token trong URL ở log/manifest
@@ -876,31 +872,31 @@ Clip có sẵn dùng việc kiểm tra stream/PTS của nguồn, tiêu chí ch�
 
 ### oma-voice
 
-**Lĩnh vực:** Tạo/transcribe speech cục bộ qua Voicebox, cùng chuyển đổi audio có sẵn, khớp thời lượng và xử lý loudness bằng FFmpeg.
+**Lĩnh vực:** Tạo/transcribe speech cục bộ qua Voicebox hoặc VoiceStudio, cùng chuyển đổi audio có sẵn, khớp thời lượng và xử lý loudness bằng FFmpeg.
 
 **Khi nào sử dụng:** Tạo audio notification ngắn khi agent hoàn tất task hoặc bị chặn, tạo voiceover/narration/audio asset (mp3 hoặc wav), transcribe file audio cục bộ (mp3, wav, m4a, webm, flac) thành Markdown, so sánh voice profile bằng cách chạy lại cùng text với các profile id khác nhau.
 
 Cũng dùng để khớp speech có sẵn vào một khoảng thời gian được yêu cầu, resample, chuyển đổi kênh và các loudness profile được yêu cầu. Việc đặt vào video vẫn thuộc về oma-video.
 
-**Khi nào KHÔNG sử dụng:** Cloud TTS hoặc voice đa ngôn ngữ fidelity cao trên cloud, dictation microphone terminal thời gian thực (dùng hotkey dictation của Voicebox), upload sample voice cloning / tạo profile (làm trong UI desktop Voicebox), video/music/sound design.
+**Khi nào KHÔNG sử dụng:** Cloud TTS hoặc voice đa ngôn ngữ fidelity cao trên cloud, dictation microphone terminal thời gian thực (dùng hotkey dictation của Voicebox), clone giọng nói khi chủ giọng chưa cho phép, video/music/sound design.
 
 **Quy tắc cốt lõi:**
-- Cần Voicebox cho việc tạo/transcribe; xử lý audio có sẵn bỏ qua các kiểm tra health, profile và model của nó
+- File speech và transcript được tạo bằng `oma voice say` và `oma voice transcribe` qua Voicebox hoặc VoiceStudio (`voice.backend`); xử lý audio có sẵn không cần backend, profile hay model
 - Chỉ TTS mới cần profile; transcribe và xử lý file cục bộ không cần
-- Giới hạn độ dài: TTS tối đa 5000 ký tự mỗi lần gọi, STT 30 phút; v1 không tự chunk
+- Giới hạn độ dài: thông báo bằng giọng nói bị cắt ở 240 ký tự; một file speech nhận tối đa 50.000 ký tự với Voicebox (tự chia văn bản dài), và 4.096 ký tự mỗi lần gọi với VoiceStudio; STT 30 phút
 - Minh bạch khi tự gọi: notification chỉ chạy khi task vượt `auto_notify_after_sec` (mặc định 60s); luôn thông báo ý định trong một dòng
 - Output path được yêu cầu tường minh đồng nghĩa với ủy quyền cho đích đó; hãy làm rõ khi việc thay thế các file không liên quan còn mơ hồ. Lần gọi bị ngắt không ghi output dở dang
 - Audio/transcript được lưu đều kèm manifest; việc xử lý ghi lại dữ liệu nguồn/thao tác thực, không bịa generation id
 
-**Quy trình:** PREPARE (xác thực text/audio/language/path/profile) → ACQUIRE (hỏi một lần nếu thiếu tín hiệu) → ACT (MCP `voicebox_speak` hoặc `voicebox_transcribe`) → VERIFY (audio/transcript tồn tại + field manifest) → FINALIZE (ghi `manifest.json`, báo cáo path).
+**Quy trình:** PREPARE (xác thực text/audio/language/path/profile) → ACQUIRE (hỏi một lần nếu thiếu tín hiệu) → ACT (file qua `oma voice say` hoặc `oma voice transcribe`, thông báo bằng giọng nói qua MCP `voicebox_speak`) → VERIFY (audio/transcript tồn tại) → FINALIZE (báo cáo path).
 
-Yêu cầu trên file có sẵn được chuyển sang xử lý cục bộ trước chuỗi Voicebox này. Giữ nguyên audio gốc, suy ra mục tiêu tempo và loudness từ yêu cầu bàn giao, và tách các phép đo kỹ thuật khỏi độ tự nhiên của speech chưa được đánh giá.
+Yêu cầu trên file có sẵn được chuyển sang xử lý cục bộ trước chuỗi này. Giữ nguyên audio gốc, suy ra mục tiêu tempo và loudness từ yêu cầu bàn giao, và tách các phép đo kỹ thuật khỏi độ tự nhiên của speech chưa được đánh giá.
 
 ---
 
 ## Ủy quyền và làm rõ {#charter-preflight-charter_check}
 
-Agent không xuất một khối preflight cố định. Mọi định nghĩa trong `.agents/agents/` đều tuân theo `.agents/skills/_shared/core/execution-policy.md`, file mà `oma agent spawn` chèn vào prompt của mỗi subagent cùng với `.agents/skills/_shared/runtime/result-contract.md`.
+Agent không xuất một khối preflight cố định. Mọi file agent mà OMA ghi vào project đều chỉ tới `.agents/skills/_shared/core/execution-policy.md` và `.agents/skills/_shared/runtime/result-contract.md`, và `oma agent spawn` chèn cả hai vào prompt của mỗi subagent.
 
 | Tình huống | Agent làm gì |
 |-----------|---------------------|
@@ -915,7 +911,7 @@ Subagent được spawn không thể hỏi trực tiếp người dùng. Nó bá
 
 ## Tải skill {#two-layer-skill-loading}
 
-Agent đọc toàn bộ SKILL.md sở hữu của mình và đọc từng file `resources/` một, chỉ khi task đáp ứng trigger đã nêu của file đó: các phần checklist cho phần xác minh chưa giải quyết, error playbook chỉ sau khi quan sát thấy lỗi, `common-checklist.md` chỉ cho review rộng liên lĩnh vực. Độ khó đặt ra ngân sách kích thước mềm; nó không bao giờ thêm skill hay checklist đầy đủ. Xem [Skill](./skills.md) để biết mô hình tải và [Tải tài nguyên theo task](./skills.md#resource-loading-by-task).
+Agent đọc toàn bộ SKILL.md sở hữu của mình và đọc từng file `resources/` một, chỉ khi task đáp ứng trigger đã nêu của file đó: các phần checklist cho phần xác minh chưa giải quyết và error playbook chỉ sau khi quan sát thấy lỗi. Xem [Skill](./skills.md) để biết mô hình tải và [Tải tài nguyên theo task](./skills.md#resource-loading-by-task).
 
 ---
 
@@ -963,45 +959,25 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 Khi chạy workflow đa agent (`/work`):
 
 1. **Agent PM** phân tách yêu cầu thành task với các tier ưu tiên dạng số (`1` = không phụ thuộc; tier thấp hơn chạy trước), phụ thuộc và tiêu chí chấp nhận. Plan hợp lệ hiện có sẽ được dùng lại
-2. **Session được khởi tạo**: session ID được tạo, tham chiếu theo từng task được chọn, và `orchestrator-session-{sessionId}.md` cùng `task-board-{sessionId}.md` được tạo trong memory store đã cấu hình
-3. **Task tier 1** bắt đầu song song (tối đa MAX_PARALLEL agent đồng thời)
-4. **Tiến trình được giám sát**: orchestrator ưu tiên thông báo hoàn thành từ host; với các run `oma agent spawn` không có thông báo đó, một coordinator poll các file theo phạm vi run `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` đã thay đổi, với backoff có giới hạn. Subagent native của Claude Code trả về đồng bộ
+2. **Session được khởi tạo**: session ID được tạo, tham chiếu theo từng task được chọn, và `session-work-{sessionId}.md` cùng `task-board-{sessionId}.md` được tạo trong memory store đã cấu hình
+3. **Task tier 1** bắt đầu song song (tối đa 3 agent đồng thời)
+4. **Chờ**: coordinator chờ thông báo agent đã xong. Chỉ khi host không gửi thông báo, nó mới hỏi `oma agent status` với khoảng cách tăng dần
 5. **Các tier sau** bắt đầu khi phụ thuộc của chúng hoàn thành
-6. **Vòng lặp review** chạy cho mỗi agent hoàn thành (xem bên dưới)
+6. **Kiểm tra, merge, review**: từng kết quả được kiểm tra, công việc được merge, và kết quả đã merge được review một lần (xem bên dưới)
 7. **Kết quả được thu thập** từ các file kết quả theo phạm vi run và claim có cấu trúc
 8. **Báo cáo cuối** với tóm tắt session, file thay đổi, vấn đề còn lại
 
 ### Vòng lặp review giữa agent {#agent-to-agent-review-loop}
 
-Nguồn: `.agents/skills/oma-orchestration/SKILL.md` (PHASE 4.5).
+Mỗi task đã xong được kiểm tra trước: receipt kèm các kiểm tra bắt buộc của plan, rồi `oma verify agent` cho phạm vi, secret và kiểm tra theo vai trò. Các kiểm tra này mang tính cơ học. Chất lượng thiết kế và tiêu chí chấp nhận được đánh giá trong một lần QA review trên kết quả đã merge, vì agent thường đánh giá quá cao kết quả của chính mình. Phát hiện CRITICAL và HIGH quay về bên phụ trách code; phát hiện MEDIUM được ghi vào báo cáo.
 
-```mermaid
-flowchart TD
-    done["Agent completes work"] --> self["1. Mechanical self-check: lint, type-check, tests, diff scope"]
-    self --> supported{"Automated verify supported for this agent type?"}
-    supported -->|"backend, frontend, mobile, qa, debug, pm"| verify["2. oma verify agent"]
-    supported -->|"db, refactor, architecture, tf-infra, docs"| skip["Record SKIP"]
-    verify -->|PASS| review["3. QA cross-review"]
-    skip --> review
-    verify -->|FAIL| fix["Agent fixes from the feedback"]
-    review -->|FAIL| fix
-    fix --> self
-    review -->|PASS| accept["Accept result"]
-```
-
-Tự kiểm tra chỉ mang tính cơ học. Chất lượng thiết kế và tiêu chí chấp nhận được đánh giá trong lượt review chéo của QA, vì agent có xu hướng đánh giá quá cao đầu ra của chính mình.
-
-| Bộ đếm | Tối đa | Khi vượt quá |
-|---------|-----|-------------|
-| Chu kỳ tự kiểm tra và sửa | 3 | Vẫn chuyển sang review chéo |
-| Số lần review chéo từ chối | 2 | Báo cáo cho người dùng kèm lịch sử review |
-| Tổng số vòng lặp | 5 | Dừng phục hồi; giữ lại các kiểm tra thất bại và trả về `partial` hoặc `failed` |
+Các giới hạn nằm trong `.agents/skills/_shared/core/dispatch.md`. Mỗi task có 3 lần thử, tính cả retry và giả thuyết khám phá: `oma agent begin` và `oma agent spawn` từ chối lần tiếp theo. Mỗi thay đổi có 2 vòng review, do [`oma goal cycle`](../cli-interfaces/commands.md#goal-cycle) đếm; sau đó lần chạy báo cáo cho bạn. Khi chạm giới hạn, nó giữ lại kết quả và các kiểm tra thất bại rồi báo cáo `partial` hoặc `failed`. [`/work`](./workflows.md#work) trình bày các bước bằng sơ đồ.
 
 ---
 
 ## Định nghĩa agent {#agent-definitions}
 
-`.agents/agents/` chứa các định nghĩa subagent đã lưu trong repository và là nguồn sự thật, mỗi file cho một vai trò trong bảng [Vai trò dispatch](#dispatch-roles). Mỗi file thiết lập danh tính và `skills:` của agent, một phần execution-protocol trỏ tới execution policy và result contract dùng chung, cùng các quy tắc lĩnh vực; một số file bổ sung tóm tắt kiến trúc hoặc quy trình. Chúng được dùng khi spawn subagent qua Task/Agent tool (Claude Code) hoặc CLI, và OMA chiếu chúng thành [file agent native](#native-agent-files) cho từng runtime.
+`.agents/agents/` chứa các định nghĩa subagent đã lưu trong repository và là nguồn sự thật, mỗi file cho một vai trò trong bảng [Vai trò dispatch](#dispatch-roles). Mỗi file thiết lập danh tính và `skills:` của agent, nội dung mà báo cáo cần có, cùng các quy tắc lĩnh vực; một số file bổ sung tóm tắt kiến trúc hoặc quy trình. OMA kết thúc mỗi file được ghi vào project từ các định nghĩa này bằng dòng chỉ tới execution policy và result contract dùng chung. Chúng được dùng khi spawn subagent qua Task/Agent tool (Claude Code) hoặc CLI, và OMA chiếu chúng thành [file agent native](#native-agent-files) cho từng runtime.
 
 ---
 
@@ -1011,10 +987,10 @@ Trong session điều phối, agent phối hợp qua các file bộ nhớ chia s
 
 | File | Chủ sở hữu | Mục đích | Khác |
 |------|-------|---------|--------|
-| `orchestrator-session-{sessionId}.md` | Orchestrator | Session ID, trạng thái, thời gian bắt đầu, theo dõi giai đoạn | Chỉ đọc |
+| `session-{workflow}-{sessionId}.md` | Orchestrator | Session ID, trạng thái, thời gian bắt đầu, theo dõi giai đoạn | Chỉ đọc |
 | `task-board-{sessionId}.md` | Orchestrator | Phân công task, ưu tiên, cập nhật trạng thái | Chỉ đọc |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Run đó | Tiến trình từng lượt: hành động, file đọc/sửa, trạng thái hiện tại | Orchestrator đọc |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Run đó | Kết quả cuối: trạng thái (completed/failed), tóm tắt, file thay đổi, checklist tiêu chí chấp nhận | Orchestrator đọc |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Run đó | Một mục khi có thay đổi: một phần đã xong, một trở ngại, một cách làm khác | Orchestrator đọc |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Run đó | Kết quả cuối: trạng thái (completed/failed), tóm tắt, file thay đổi, checklist tiêu chí chấp nhận | Orchestrator đọc |
 | `session-metrics-{sessionId}.md` | Orchestrator | Bằng chứng session tùy chọn: sửa chữa đáng kể, làm lại, phát hiện review đã được phân xử | QA đọc |
 | `lessons-{sessionId}.md` | Orchestrator | Bài học có bằng chứng cho session | Tất cả đọc |
 | `experiment-ledger-{sessionId}.md` | Orchestrator/QA | Bằng chứng cho các thí nghiệm thực sự | Tất cả đọc |

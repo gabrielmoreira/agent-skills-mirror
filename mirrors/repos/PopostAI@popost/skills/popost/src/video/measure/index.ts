@@ -33,6 +33,8 @@ export const DETAIL_FPS = 15;
 export interface MeasureOptions {
   /** Measure only the first this many seconds; source then describes the measured part. */
   maxSeconds?: number;
+  /** The clip was ordered as a list of shots with hard cuts (`video shots --hard-cuts`); never set for a reference. */
+  hardCuts?: boolean;
   /** Told what is being done (decoding, the cuts, shot k of n), for a progress line. */
   onStage?: OnStage;
 }
@@ -100,7 +102,7 @@ export const measureVideo = async (rt: Runtime, file: string, opts: MeasureOptio
   // Bars round a picture of other proportions never change: the cuts are judged inside them (bars.ts).
   const live = liveBox(t);
   const judged = live ? cropThumbs(t, live) : t;
-  const boundaries = detectBoundaries(judged, computeSignals(judged));
+  const boundaries = detectBoundaries(judged, computeSignals(judged), opts.hardCuts ? { hardCuts: true } : {});
   const shots: ShotMeasure[] = [];
   for (let i = 0; i <= boundaries.length; i++) {
     opts.onStage?.('measuring the shots', i, boundaries.length + 1);

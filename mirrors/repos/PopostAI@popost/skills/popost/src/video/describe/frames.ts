@@ -8,6 +8,7 @@
  */
 import type { Boundary, Measure, ShotMeasure } from '../types';
 import type { SheetSpec } from '../look/sheets';
+import { partFrames, shotParts } from '../measure/movements';
 
 /** The opening: its first seconds, so many frames a second. */
 export const OPENING_SECONDS = 3;
@@ -80,6 +81,10 @@ const two = (n: number): string => String(n).padStart(2, '0');
 export const OPENING_FILE = 'opening.jpg';
 /** The sheet of shot n (from 1). */
 export const shotSheetFile = (n: number): string => 'shots/' + two(n) + '-frames.jpg';
+/** The sheet of part p (from 1) of the long animation that is shot n (measure/movements.ts). */
+export const partFile = (n: number, p: number): string => 'shots/' + two(n) + '-part-' + two(p) + '.jpg';
+/** Frames of a part's sheet, at most. */
+export const PART_FRAMES = 24;
 /** The sheet of the transition into shot n (from 1). */
 export const transitionFile = (n: number): string => 'transitions/' + two(n) + '.jpg';
 
@@ -99,23 +104,25 @@ export const transitionFrames = (lo: number, hi: number): number[] => {
 };
 
 export interface PictureSheet extends SheetSpec {
-  kind: 'opening' | 'shot' | 'transition';
-  /** The shot (from 1) the sheet shows, or the one the transition leads into. */
+  kind: 'opening' | 'shot' | 'part' | 'transition';
+  /** The shot (from 1) the sheet shows (whole, or a part of it), or the one the transition leads into. */
   shot?: number;
   /** A transition's sheet that starts with the very short shot before it (joinedShots): that shot's number. */
   with?: number;
 }
 
-/** The sheets describe writes for a measured video: the opening, one per shot, one per change that is not a plain cut. */
+/** The sheets describe writes for a measured video: the opening, one per shot, one per part of a long animation, one per change that is not a plain cut. */
 export const pictureSheets = (m: Measure): PictureSheet[] => {
   const fps = m.source.fps, last = m.source.frames - 1;
   const marked = m.boundaries.filter((b) => b.kind !== 'cut' && b.end - b.start > 1).map((b) => [b.start + 1, b.end - 1] as const);
   const opening = [...new Set(Array.from({ length: OPENING_SECONDS * OPENING_PER_SECOND }, (_, i) => Math.round((i * fps) / OPENING_PER_SECOND)).filter((f) => f <= last))];
   const sheets: PictureSheet[] = [{ kind: 'opening', file: OPENING_FILE, frames: opening, marked }];
+  const parts = shotParts(m);
   m.shots.forEach((s, k) => {
     const into = k > 0 ? m.boundaries[k - 1] : undefined;
     const lo = into ? Math.max(0, into.start + 1 - Math.round(LEAD_IN * fps)) : 0;
     sheets.push({ kind: 'shot', shot: k + 1, file: shotSheetFile(k + 1), frames: spreadFrames(lo, Math.min(last, s.end - 1), SHOT_FRAMES), marked });
+    parts[k]?.forEach((p, i) => sheets.push({ kind: 'part', shot: k + 1, file: partFile(k + 1, i + 1), frames: partFrames(p, PART_FRAMES).filter((f) => f <= last), marked }));
   });
   const joined = joinedShots(m);
   m.boundaries.forEach((b, k) => {

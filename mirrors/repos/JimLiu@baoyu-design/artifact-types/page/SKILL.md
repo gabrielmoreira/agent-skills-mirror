@@ -239,10 +239,10 @@ links: never put a key, a token or a private value in it.
 
 ## Shown on a whiteboard
 
-A whiteboard can show the page in place of its link card. Only when the person asks for a page that works with the
-board it sits on, have it ask to be connected: the person then sees **Connect to board** over it, and once they
-connect it, the page gets the board's open page as a whiteboard embed with `"board": "change"` does (the whiteboard
-type's embeds reference has the copy and the edits). Ask once per load, from a script at the end of the page:
+A whiteboard can show the page in place of its link card. Only when the person asks for a page that works with its
+board, have it ask to be connected: a card you write can connect it (the whiteboard type's live reference), else the
+person sees **Connect to board** over it. The page then gets the board's open page as an embed with `"board": "change"`
+does (that type's embeds reference). Ask once per load, from a script at the end of the page:
 
 ```js
 const link = new MessageChannel();

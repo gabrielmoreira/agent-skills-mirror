@@ -187,20 +187,18 @@ function walk(root: string, recursive: boolean): string[] {
   return files;
 }
 
-// Every stored session, all versions. `withText` picks the traces that keep their records; every other
-// trace comes back with `records: []`, so a store of gigabytes of session text is never in memory at once.
-// A caller passes `() => false` only when it reads a trace's summary fields, never its text.
-export function existingTraces(store: string, withText: (trace: Trace) => boolean = () => true): Trace[] {
-  return walk(join(store, 'raw'), true).filter(path => /\.v\d+\.json$/.test(path)).map(path => {
-    const value: unknown = JSON.parse(readFileSync(path, 'utf8'));
-    if (!isObject(value) || typeof value.session_id !== 'string' || typeof value.version !== 'number'
-      || !Array.isArray(value.source_line_range) || !Array.isArray(value.records)) throw new Error(`raw: invalid trace ${path}`);
-    // Store-owned immutable format; reject missing identity before indexing it.
-    if (!['claude-code', 'codex', 'hermes', 'openclaw', 'cursor', 'gemini', 'grok', 'opencode'].includes(String(value.agent_id))) throw new Error(`raw: invalid agent_id ${path}`);
-    const trace = value as unknown as Trace;
-    if (!withText(trace)) trace.records = [];
-    return trace;
-  });
+// A stored trace's text is read from its file when it is used, and only the last one read stays in memory: one
+// night's new sessions can hold more text than Node's heap. A caller must not keep the records of many traces.
+let loaded: { path: string; records: StoredRecord[] } | undefined;
+function storedRecords(path: string): StoredRecord[] {
+  if (loaded?.path !== path) {
+    loaded = undefined;
+    loaded = { path, records: (JSON.parse(readFileSync(path, 'utf8')) as Trace).records };
+  }
+  return loaded.records;
+}
+function withStoredRecords(trace: Trace, path: string): Trace {
+  return Object.defineProperty(trace, 'records', { configurable: true, enumerable: true, get: () => storedRecords(path) });
 }
 
 type TraceVersion = Pick<Trace, 'session_id' | 'agent_id' | 'user_id' | 'version' | 'source_line_range' | 'source_path' | 'source_mtime'>;
@@ -220,6 +218,20 @@ function firstLine(path: string): string {
     return Buffer.concat(chunks).toString('utf8');
   } finally { closeSync(fd); }
 }
+
+// Every stored session, all versions, with the path of its file. Only the first line of each file, the metadata, is
+// read here: the text of all stored sessions is many gigabytes, and `records` reads one session's when it is used.
+export function traceFiles(store: string): { path: string; trace: Trace }[] {
+  return walk(join(store, 'raw'), true).filter(path => /\.v\d+\.json$/.test(path)).map(path => {
+    const value: unknown = JSON.parse(firstLine(path).replace(/,"records":\[$/, '}'));
+    if (!isObject(value) || typeof value.session_id !== 'string' || typeof value.version !== 'number'
+      || !Array.isArray(value.source_line_range)) throw new Error(`raw: invalid trace ${path}`);
+    // Store-owned immutable format; reject missing identity before indexing it.
+    if (!['claude-code', 'codex', 'hermes', 'openclaw', 'cursor', 'gemini', 'grok', 'opencode'].includes(String(value.agent_id))) throw new Error(`raw: invalid agent_id ${path}`);
+    return { path, trace: withStoredRecords(value as unknown as Trace, path) };
+  });
+}
+export function existingTraces(store: string): Trace[] { return traceFiles(store).map(file => file.trace); }
 
 function traceVersions(store: string): TraceVersion[] {
   return walk(join(store, 'raw'), true).filter(path => /\.v\d+\.json$/.test(path)).map(path => {
@@ -419,6 +431,7 @@ export function harvest(store: string, config: Config, state: State, user: strin
     const target = join(store, 'raw', pathPart(user), pathPart(identity.project_id), harness, `${encodeURIComponent(detail.id)}.v${version}.json`);
     if (existsSync(target)) throw new Error(`raw: refusing to replace ${target}`);
     atomicWrite(target, serializeTrace(trace));
+    withStoredRecords(trace, target);
     existing.push(trace); traces.push(trace);
     state.cursors[key] = Math.max(state.cursors[key], mtime);
     delete state.pending[path];

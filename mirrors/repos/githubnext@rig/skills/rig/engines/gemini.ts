@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { spawn } from "node:child_process";
+import { runJsonCli } from "./cli.ts";
 import { debug } from "../rig.ts";
-import type { AgentFactory } from "../rig.ts";
-import { agentLifecycle } from "./utils.ts";
+import type { AgentFactory, GeneratedImage, ImageGenerator } from "../rig.ts";
+import { agentLifecycle, imageObject, requestImageJson } from "./utils.ts";
 
 const debugCreate = debug("engine:gemini:create");
 const debugAsk = debug("engine:gemini:ask");
@@ -36,7 +36,7 @@ export function geminiEngine(options: GeminiEngineOptions = {}): AgentFactory {
     approvalMode,
   } = options;
 
-  return (agentOptions) => {
+  const createAgent: AgentFactory = (agentOptions) => {
     if (agentOptions.tools && agentOptions.tools.length > 0) {
       throw new Error("geminiEngine does not support Rig tools");
     }
@@ -64,12 +64,15 @@ export function geminiEngine(options: GeminiEngineOptions = {}): AgentFactory {
             "--prompt",
             fullPrompt,
           ];
-          const output = await runGemini(command, cliArgs, {
+          const output = await runJsonCli("Gemini", command, cliArgs, {
             ...(cwd !== undefined && { cwd }),
             env: { ...process.env, ...env },
             signal,
           });
           signal.throwIfAborted();
+          if (!isGeminiOutput(output)) {
+            throw new Error("Gemini CLI returned an invalid response envelope");
+          }
           if (output.error !== undefined) {
             throw new Error(output.error.message ?? "Gemini CLI request failed");
           }
@@ -85,75 +88,31 @@ export function geminiEngine(options: GeminiEngineOptions = {}): AgentFactory {
       },
     };
   };
-}
-
-function runGemini(
-  command: string,
-  args: string[],
-  options: {
-    cwd?: string;
-    env: NodeJS.ProcessEnv;
-    signal: AbortSignal;
-  },
-): Promise<GeminiOutput> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
-      cwd: options.cwd,
-      env: options.env,
-      signal: options.signal,
-    });
-    let stdout = "";
-    let stderr = "";
-    let processError: unknown;
-    let killTimer: NodeJS.Timeout | undefined;
-    const forceKill = () => {
-      killTimer = setTimeout(() => child.kill("SIGKILL"), 5_000);
-      killTimer.unref();
-    };
-    options.signal.addEventListener("abort", forceKill, { once: true });
-    child.stdout.setEncoding("utf8");
-    child.stderr.setEncoding("utf8");
-    child.stdout.on("data", (chunk: string) => {
-      stdout += chunk;
-    });
-    child.stderr.on("data", (chunk: string) => {
-      stderr += chunk;
-    });
-    child.once("error", (error) => {
-      processError = error;
-    });
-    child.once("close", (code) => {
-      options.signal.removeEventListener("abort", forceKill);
-      if (killTimer) {
-        clearTimeout(killTimer);
+  const generate: ImageGenerator = async (prompt, { model = "gemini-nano-banana-3", signal }) => {
+    const key = env?.["GOOGLE_API_KEY"] ?? env?.["GEMINI_API_KEY"] ?? process.env["GOOGLE_API_KEY"] ?? process.env["GEMINI_API_KEY"];
+    if (!key?.trim()) throw new Error("Gemini image generation requires GOOGLE_API_KEY or GEMINI_API_KEY");
+    const body = imageObject(await requestImageJson("Gemini", "https://generativelanguage.googleapis.com/v1beta/interactions",
+      { "x-goog-api-key": key, "Api-Revision": "2026-05-20" },
+      { model, input: [{ type: "text", text: prompt }], store: false }, signal));
+    const steps = body?.["steps"];
+    const images: GeneratedImage[] = [];
+    if (!Array.isArray(steps)) return images;
+    for (const step of steps as unknown[]) {
+      const output = imageObject(step);
+      const content = output?.["content"];
+      if (output?.["type"] !== "model_output" || !Array.isArray(content)) continue;
+      for (const block of content as unknown[]) {
+        const part = imageObject(block);
+        if (part?.["type"] !== "image") continue;
+        const mimeType = part["mime_type"];
+        const base64 = part["data"];
+        if (typeof mimeType !== "string" || typeof base64 !== "string") throw new Error("Gemini returned invalid image data");
+        images.push({ type: "image", mimeType, base64 });
       }
-      if (options.signal.aborted) {
-        reject(options.signal.reason);
-        return;
-      }
-      if (processError) {
-        reject(processError);
-        return;
-      }
-      if (code !== 0) {
-        reject(new Error(stderr.trim() || `Gemini CLI exited with code ${code}`));
-        return;
-      }
-      let output: unknown;
-      try {
-        output = JSON.parse(stdout);
-      } catch {
-        reject(new Error("Gemini CLI returned invalid JSON"));
-        return;
-      }
-      if (!isGeminiOutput(output)) {
-        reject(new Error("Gemini CLI returned an invalid response envelope"));
-        return;
-      }
-      resolve(output);
-    });
-    child.stdin.end();
-  });
+    }
+    return images;
+  };
+  return Object.assign(createAgent, { generateImages: generate });
 }
 
 function isGeminiOutput(value: unknown): value is GeminiOutput {

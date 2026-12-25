@@ -22,10 +22,10 @@
 
 | 消息 | 字段 | |
 | --- | --- | --- |
-| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`）、`sidebar?`（`true` 显示，`false` 收起） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化（不带 `accent` 的主题会收回之前主题设的 accent）或你的侧栏打开、收起时再发一次 |
+| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`message?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`）、`sidebar?`（`true` 显示，`false` 收起） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化（不带 `accent` 的主题会收回之前主题设的 accent）或你的侧栏打开、收起时再发一次 |
 | `goto` | `hash` | 显示这个位置；Shell 用 `place` 回答 |
 
-`caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.home`：你的应用有可以回去的首页（它的作品库），所以 Shell 顶栏的标题左边多一个首页按钮，右边不再有关闭按钮；首页按钮发送 `close`，和关闭按钮一样（离开会丢失工作时先问人）。有 `caps.toolbar` 时它被忽略。`caps.browser`：你在电脑的浏览器里打开页面，你的视图自己不开标签页，所以标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它发送 `open_browser`。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
+`caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.message`（只对首页，和 `artifacts` 一起用）：页面开在一个对话旁边，你会把消息放进这个对话；这时开始表单只提供**在这个对话里开始**，不列别的 agent。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.home`：你的应用有可以回去的首页（它的作品库），所以 Shell 顶栏的标题左边多一个首页按钮，右边不再有关闭按钮；首页按钮发送 `close`，和关闭按钮一样（离开会丢失工作时先问人）。有 `caps.toolbar` 时它被忽略。`caps.browser`：你在电脑的浏览器里打开页面，你的视图自己不开标签页，所以标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它发送 `open_browser`。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
 
 ## Shell → 宿主
 
@@ -73,7 +73,7 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 | --- | --- |
 | `home_hello` | —（加载时发给 `*`） |
 | `home_ready` | — |
-| `open_artifact` | `url`、`id`、`title`、`type` |
+| `open_artifact` | `url`、`id`、`title`、`type`、`message?`（只在有 `caps.message` 时，最多 8,000 个字符，`MAX_HOST_TEXT`：用户点了**在这个对话里开始**；显示作品，并以用户的名义把这段话放进对话） |
 | `open_session`、`new_session` | 与 Shell 发的相同 |
 
 ## 作品页面 → Shell：初始视图与保存
@@ -94,18 +94,21 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 
 ## 页面里嵌入的作品（`open_artifacts_embed=1`）
 
-在本机上，页面作品可以在自己的某个元素里显示另一件作品（`use('embed')`，见页面类型的 `capabilities.md`）。页面的运行时在元素的封闭 shadow root 里框住那件作品的 Shell：`/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`（页面要求只读时加 `open_artifacts_card=read`，嵌入一部分时带上那部分的片段）。这个 Shell 和框住它的页面之间有三条自己的消息：
+在本机上，页面作品可以在自己的某个元素里显示另一件作品（`use('embed')`，见页面类型的 `capabilities.md`）。页面的运行时在元素的封闭 shadow root 里框住那件作品的 Shell：`/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`（页面要求只读时加 `open_artifacts_card=read`，嵌入一部分时带上那部分的片段）。这个 Shell 和框住它的页面之间有四条自己的消息：
 
 | 消息 | 方向 | 字段 | |
 | --- | --- | --- | --- |
 | `embed_input` | 页面 → Shell | `input`（不超过 256 KB 的 JSON，`MAX_EMBED_INPUT_BYTES`；或 `null`） | 每次 `shell_hello` 之后，以及输入改变时 |
 | `embed_size` | Shell → 页面 | `height`（像素，最多 `MAX_EMBED_HEIGHT`；或 `null`：占满给它的高度） | 被嵌页面报告时 |
 | `embed_emit` | Shell → 页面 | `data`（不超过 64 KB 的 JSON，`MAX_EMBED_EMIT_BYTES`） | 被嵌页面发出时 |
+| `embed_part` | Shell → 页面 | `found`（布尔） | 地址指的那部分不在时发 `false`，回来时发 `true` |
 
 - 只有地址带 `open_artifacts_embed=1`、没有视图票据的 Shell 才收 `embed_input`，而且只收父窗口发来的。这条消息的源就是 `embed_size` 和 `embed_emit` 发往的源。收到 `embed_input` 之前，Shell 保留最近的高度和最先的 32 条消息。
 - Shell 把 `embed_input` 转给自己的页面框（页面框每次载入后再发一次），并把页面的 `embed_size` 和 `embed_emit` 往上转。只有页面作品的内层 Shell 读 `embed_input`，并以 `embed.input()` 交给页面。
 - 嵌入它的页面是未声明宿主：它用只带 `theme` 的 `host_hello` 回答 `shell_hello`，由类型做成的作品因此跟随页面的明暗（页面作品保持自己的配色）。适配器声明了源时，它会被拒绝，嵌入保持访问者的明暗。
 - 嵌入中的 Shell 不给页面白板端口，它的页面也不能再嵌入（`nested`）。
+- `embed_part` 由地址里带了某一部分（`#artboard-…`、`#play-…`、`#page-…`、`#slide-…`）的编辑器发出：设计、白板、动画和幻灯片。内容载入后才判断；那部分连续缺了一秒、且没有人正在里面打字或拖动时才报缺失，一回来就发 `found: true`。页面框载入新文档视为已找到。嵌入它的页面保留框架但不显示，改为一行说明和 Open。本机画布上的实时卡片（`open_artifacts_card=read` 或 `edit`）从它框住的 Shell 收到同一条消息。
+- 实时卡片的 Shell 还会向父窗口发 `embed_escape`（没有字段）：在页面里按了 Escape，而页面没有用它（不是在输入框里按的，没有被阻止，也没有关掉或改变任何东西）。白板收到后把键盘拿回到卡片上。嵌在页面里的页面，它的 Shell 不发这条。
 - 有 `open_artifacts_card=read` 时，页面作品的内层 Shell 给自己的请求加上 `card=read`：服务端把它当作只能查看的访问者，保存、数据写入和评论都会被拒绝。
 
 ### 在站点上
@@ -117,11 +120,11 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 | `embed_frame` | 内层 Shell → Shell | `key`（`EMBED_KEY`）、`id`、`type`、`title`、`part`（`''` 或一个片段）、`editable`、`scheme`（`light` \| `dark`）、`input` | 页面显示一个嵌入时，以及它的明暗或输入改变时 |
 | `embed_place` | 内层 Shell → Shell | `key`、`rect`（元素在内层 Shell 视口里的框，像素）、`clip`（其中露出来的部分，或 `null`）、`inert`（页面处于评论模式） | 其中任何一项改变时；页面框移动或改变大小时，每个键都再发一次 |
 | `embed_drop` | 内层 Shell → Shell | `key`，或 `null` 表示全部 | 页面移除一个嵌入时；页面框载入另一个文档时发 `null` |
-| `embed_event` | Shell → 内层 Shell | `key`、`event`：`hello`、`size`（`height`）、`emit`（`data`）、`refused`（`reason`）、`scroll`（`dx`、`dy`） | 键是页面持有的，就转给页面 |
+| `embed_event` | Shell → 内层 Shell | `key`、`event`：`hello`、`size`（`height`）、`emit`（`data`）、`part`（`found`）、`refused`（`reason`）、`scroll`（`dx`、`dy`） | 键是页面持有的，就转给页面 |
 
 - 只有站点的 Shell 画叠加框，而且只听自己内容框发来的消息。最多 `MAX_EMBEDS`（12）个，再多的拒绝（`too_many`），嵌入自己所在的作品拒绝（`self`），自己就是嵌入时一概拒绝（`nested`），收不下的 `embed_frame` 也拒绝（`bad_call`）。
 - 叠加框的地址由 Shell 自己拼：自己源上的 `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`，`editable` 为 false 时加 `open_artifacts_card=read`，`part` 作为片段。站点对这个请求回 `frame-ancestors 'self'`（以及门户），并像任何 `/a/<id>` 一样检查访问者的权限。
-- 两个 Shell 同源，它们之间走本机那套消息：`shell_hello`、`embed_size`、`embed_emit` 向上，`host_hello`（只带主题）和 `embed_input` 向下。被嵌的 Shell 只在父窗口与自己同源时打开这条通道，并发往 `location.origin`。外层 Shell 只收那个叠加框的窗口和源发来的消息。
+- 两个 Shell 同源，它们之间走本机那套消息：`shell_hello`、`embed_size`、`embed_emit`、`embed_part` 向上，`host_hello`（只带主题）和 `embed_input` 向下。被嵌的 Shell 只在父窗口与自己同源时打开这条通道，并发往 `location.origin`。外层 Shell 只收那个叠加框的窗口和源发来的消息。
 - 叠加框有自己的页脚（类型、标题、Open）。只有露出的部分至少 160 × 120 像素、且 500 毫秒内没有移动时，它才接收指针；在此之前，上面有一层挡板吞掉点击。评论模式（`inert`）下，所有按压都穿过它落到页面上。内层 Shell 自己的界面盖在页面上时（评论模式、评论列表、卡片或输入框、问题卡片），它把每个位置都以 `clip: null` 发出，叠加框就不会挡住这些界面。
 - 在叠加框上滚动滚轮或触摸滚动，会以 `scroll`（`dx`、`dy`）回到页面，页面的运行时把元素最近的可滚动祖先（或整个文档）滚动同样的距离。
 - 框架核心用访问者自己的权限解析链接：访问者打不开的作品是 `not_found`，页面的分享链接不会把被嵌的作品也给访客（访客本来就打得开的除外）。

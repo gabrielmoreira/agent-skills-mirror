@@ -16,7 +16,7 @@ object is checked against) is `NAME.parts.ts`, not this.
 - In the raea app (it launched you): the plan tools, `plan_read`, `plan_add`, `plan_update` and `plan_close`
   ([reference/feed.md](reference/feed.md)). Each turn's prompt also carries `raea://plan/<project>`: the open tasks by
   id. Use the tools rather than writing the file yourself, so the person's list changes at once.
-- Anywhere else (a terminal in the project's folder, a headless run, a raea cloud box): `raea goal tasks` lists the
+- Anywhere else (a terminal in the project's folder, a headless run, a raea cloud agent VM): `raea goal tasks` lists the
   open tasks by id (`--json` the whole plan), and `raea goal tasks --apply EDITS.json` (or `-` for stdin) applies
   edits by id, the same edits the plan tools make: `[{ "op": "state", "ref": "t-k3x9q2ab", "state": "done" }, { "op":
   "add", "title": "Grade the hall", "under": "Look" }]`. It reads the plan by running the brief, and writes each edit

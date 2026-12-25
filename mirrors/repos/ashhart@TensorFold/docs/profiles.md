@@ -48,6 +48,23 @@ Coverage includes:
   `TF_GLM_PROMPT_STEPS`, `TF_GLM_SHARED` (on unless `0`).
 - Nemotron and Nemotron Omni on CUDA: `TF_KV_PAGES`, with their existing default-on parser.
 - Gemma 4, Bienenelfe-1, Spark2.5, Dory and GLM on the core CUDA page adapter: `TF_KV_SHARE`, where the adapter is served.
+  On CUDA, only Spark2.5 (`spark2_5`) shares whole prompt pages by default, provided there is no usable
+  automatic SSD store and the cache can hold a page and a state. For an enabled cache the startup line gives
+  the prefix page and state limits or the reason for using copies.
+  Both limits come from the copy budget left after stream admission, including any `--prompt-cache-gib`
+  setting. The page store keeps sliding windows in that same budget and holds at most 64 states by default.
+  A smaller `--checkpoint-slots` caps the count. Sharing remains opt-in for Kolibri-1 (`kolibri1`) and
+  Kolibri 1.1 (`kolibri1_1`), whose variable-size index blocks need a separate budget calculation.
+
+  Spark2.5 keeps automatic SSD spill where available so conversations can resume after a restart. The startup
+  line reports `automatic SSD spill (#3619)` when the server chooses that path. Shared pages
+  live only until the engine closes. With `--prompt-cache-gib 0` or plain `--confidential`, no prompts are
+  retained even when disk is unavailable. Bounded confidential retention keeps its existing rules. Explicit disk
+  use, per-key cache salts and disabled paging keep the copy path where supported.
+  CUDA still refuses standalone `--learn`. A positive `TF_KV_SHARE=n`
+  requests the existing page store with up to `n` states and retains its mode restrictions. Set `TF_KV_SHARE=0`
+  for copies. As before, setting this variable also bypasses automatic spill.
+
   Dory's `TF_KV_SHARE` also puts its full-attention caches in pool pages, as `TENSORFOLD_DORY_KV_PAGES=1` does;
   with `TENSORFOLD_DORY_KV_PAGES=0` it refuses to load, by both names. With the switch unset, the startup line
   shows `TENSORFOLD_DORY_KV_PAGES=1 (arithmetic, TF_KV_SHARE)` and kept states carry the same identity as `=1`.
@@ -59,7 +76,8 @@ Coverage includes:
   dense/MoE, Flash Next, Bienenelfe-1, Gemma 4, Spark2.5, Dory, LFM2.5-24B-A2B, Muse Spark Open, Ling,
   Ripple, Inkling 2 Mini):
   `TENSORFOLD_PROMPT_CACHE_KEEP_OTHERS`, exact `1` only.
-- Flash Next on CUDA: `TF_FLASHNEXT_KV_PAGES`, `TF_FLASHNEXT_KV_PAGES_ALL`.
+- Flash Next on CUDA: `TF_FLASHNEXT_KV_PAGES`, `TF_FLASHNEXT_KV_PAGES_ALL`, `TF_FLASHNEXT_STATE_PAGES` (exact `1`, with
+  `TF_FLASHNEXT_KV_PAGES`).
 - Flash Next on CUDA: `TF_FLASHNEXT_PENALTIES`, presence and frequency penalties served by default, where exact `0`
   refuses a nonzero penalty as before; zero penalties launch nothing.
 - Flash Next on CUDA with `--loop-adapter` at two passes or more: `TF_FLASHNEXT_LOOP_GRAPHS`, verify, shared-window

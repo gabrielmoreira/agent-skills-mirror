@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 25 file(s) materialized.
+Mirror of `stablyai/orca` — 26 default patterns, 6 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 25 file(
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 5 |
-| Files         | 25 |
+| Followed pats | 6 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `stablyai/orca` — 26 default patterns, 5 followed patterns, 25 file(
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `docs/ARCHITECTURE.md`
 - `docs/agents-md-refs/test-antipatterns.md`
 - `docs/STYLEGUIDE.md`
 - `docs/agents-md-refs/component-fixtures.md`
@@ -65,29 +66,31 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`docs/agents-md-refs/macos-daemon-tcc-attribution.md`](docs/agents-md-refs/macos-daemon-tcc-attribution.md) |
-| 3 | ✓ | [`docs/site/src/app/docs/llms.txt/route.ts`](docs/site/src/app/docs/llms.txt/route.ts) |
-| 4 | ✓ | [`resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md`](resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md) |
-| 5 | ✓ | [`skills/jira-tickets/SKILL.md`](skills/jira-tickets/SKILL.md) |
-| 6 | ✓ | [`skills/linear-tickets/SKILL.md`](skills/linear-tickets/SKILL.md) |
-| 7 | ✓ | [`skills/orca-cli/SKILL.md`](skills/orca-cli/SKILL.md) |
-| 8 | ✓ | [`skills/orca-computer-use/SKILL.md`](skills/orca-computer-use/SKILL.md) |
-| 9 | ✓ | [`skills/orca-emulator-android/SKILL.md`](skills/orca-emulator-android/SKILL.md) |
-| 10 | ✓ | [`skills/orca-emulator/SKILL.md`](skills/orca-emulator/SKILL.md) |
-| 11 | ✓ | [`skills/orca-jira/SKILL.md`](skills/orca-jira/SKILL.md) |
-| 12 | ✓ | [`skills/orca-linear/SKILL.md`](skills/orca-linear/SKILL.md) |
-| 13 | ✓ | [`skills/orca-per-workspace-env/SKILL.md`](skills/orca-per-workspace-env/SKILL.md) |
-| 14 | ✓ | [`skills/orca-plugin-authoring/SKILL.md`](skills/orca-plugin-authoring/SKILL.md) |
-| 15 | ✓ | [`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) |
-| 16 | ✓ | [`src/main/daemon/AGENTS.md`](src/main/daemon/AGENTS.md) |
-| 17 | ✓ | [`src/renderer/src/components/native-chat/composer/AGENTS.md`](src/renderer/src/components/native-chat/composer/AGENTS.md) |
-| 18 | ✓ | [`src/renderer/src/store/AGENTS.md`](src/renderer/src/store/AGENTS.md) |
-| 19 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 20 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
-| 21 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
-| 22 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
-| 23 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
-| 24 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
-| 25 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
+| 3 | ✓ | [`docs/development.md`](docs/development.md) |
+| 4 | ✓ | [`docs/site/src/app/docs/llms.txt/route.ts`](docs/site/src/app/docs/llms.txt/route.ts) |
+| 5 | ✓ | [`resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md`](resources/native-chat-visuals/skills/orca-chat-visuals/SKILL.md) |
+| 6 | ✓ | [`skills/jira-tickets/SKILL.md`](skills/jira-tickets/SKILL.md) |
+| 7 | ✓ | [`skills/linear-tickets/SKILL.md`](skills/linear-tickets/SKILL.md) |
+| 8 | ✓ | [`skills/orca-cli/SKILL.md`](skills/orca-cli/SKILL.md) |
+| 9 | ✓ | [`skills/orca-computer-use/SKILL.md`](skills/orca-computer-use/SKILL.md) |
+| 10 | ✓ | [`skills/orca-emulator-android/SKILL.md`](skills/orca-emulator-android/SKILL.md) |
+| 11 | ✓ | [`skills/orca-emulator/SKILL.md`](skills/orca-emulator/SKILL.md) |
+| 12 | ✓ | [`skills/orca-jira/SKILL.md`](skills/orca-jira/SKILL.md) |
+| 13 | ✓ | [`skills/orca-linear/SKILL.md`](skills/orca-linear/SKILL.md) |
+| 14 | ✓ | [`skills/orca-per-workspace-env/SKILL.md`](skills/orca-per-workspace-env/SKILL.md) |
+| 15 | ✓ | [`skills/orca-plugin-authoring/SKILL.md`](skills/orca-plugin-authoring/SKILL.md) |
+| 16 | ✓ | [`skills/orchestration/SKILL.md`](skills/orchestration/SKILL.md) |
+| 17 | ✓ | [`src/main/daemon/AGENTS.md`](src/main/daemon/AGENTS.md) |
+| 18 | ✓ | [`src/renderer/src/components/native-chat/composer/AGENTS.md`](src/renderer/src/components/native-chat/composer/AGENTS.md) |
+| 19 | ✓ | [`src/renderer/src/store/AGENTS.md`](src/renderer/src/store/AGENTS.md) |
+| 20 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 21 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
+| 22 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
+| 23 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
+| 24 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
+| 25 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
+| 26 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 27 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
 
 ---
 

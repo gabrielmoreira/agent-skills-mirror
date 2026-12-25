@@ -46,8 +46,11 @@ image model drew freely, or from your own art), or a sprite this tool made befor
               says "reproduce the attached image; THE ONLY CHANGE: ...". Writes reference.png, prompt.txt and
               request.json.
   pose        The picture that came back -> the master with only the changed part taken: the picture is read on
-              the master's own lattice, the new cells outside the silhouette and the differing cells that hang
-              together with them are taken, every other cell stays the master's cell. So the build cannot change.
+              the master's own lattice; the new cells outside the silhouette with the differing cells that hang
+              together with them, and every other group of differing cells of some size inside the silhouette (a
+              leg lifted in front of the body), are taken; every other cell stays the master's cell. So the build
+              cannot change. The size below which a group is noise grows with the master (1 percent of its cells,
+              2 to 10): an arm moved by three cells on a 28-row sprite is a change.
   ask-view    Another view (a side view for walking, a back view): the master stands on the left half of a wide
               reference picture and the prompt says "THE ONLY CHANGE: in the empty right half, add a SECOND
               figure: the same character" in that view, exactly as tall. Writes reference.png, prompt.txt and
@@ -95,6 +98,7 @@ LINEUP_SCHEMA = "generate2dsprite.pixel_lineup.v1"
 PICTURE = 1024                     # a square picture
 WIDE = (1536, 1024)                # the picture of two figures
 MIN_CELL = 8                       # px: a picture with smaller cells is no source of pixels
+MIN_PURITY = 0.75         # of a cell's pixels have its colour: masters read well lay above 0.93, a grid that is not there at 0.56
 RULER_MIN_CELL = 7                 # px: beside a ruler the lattice is known, so a cell may be one px smaller
 POSE_CELL, VIEW_CELL = 16, 14      # px a sprite pixel in a reference picture, at most
 RULERS = {"hibit": "auto", "pixel": "dark"}   # the finishes that make the ruler of a redraw, and their outline mode
@@ -307,6 +311,10 @@ def master_from(picture: np.ndarray, *, colors: int = 48, line: Sequence[int] | 
     if cell < MIN_CELL:
         raise LookError(f"the picture's cells are only about {cell:.1f} px: cells this small are soft and give no clean edge. "
                         f"Ask for ONE figure, large (cells of {MIN_CELL} px or more)")
+    if max(snap["purity"].values()) < MIN_PURITY:
+        raise LookError(f"no pixel grid fits this picture: on the best one found, cells of {snap['period'][0]:.0f}x{snap['period'][1]:.0f} px, only "
+                        f"{100 * max(snap['purity'].values()):.0f} percent of a cell has one colour. It is painted too finely to be read as it "
+                        f"is: bring it down to the height you plan (ask-redraw, redraw), or ask for ONE figure, large (cells of {MIN_CELL} px or more)")
     sprite = snap["sprite"].copy()
     edge = clean_edge(sprite, snap["key"], outline)
     sprite = pg.crop_to_figure(sprite).copy()
@@ -656,9 +664,11 @@ def _design(path: str | Path) -> tuple[Path, Path, dict | None]:
     return p, p, None
 
 
-def make_ruler(cutout: Path, height: int, finish: str, colors: int, line: Sequence[int] | None) -> tuple[np.ndarray, dict, Path]:
+def make_ruler(cutout: Path, height: int, finish: str, colors: int, line: Sequence[int] | None, edge: str = "rule"
+               ) -> tuple[np.ndarray, dict, Path]:
     """The ruler: the design brought down to ``height`` rows by video2dsprite's finish_frames.py (hibit or pixel), in a
-    temporary folder. With ``line``, the ruler's outline colour becomes that colour (one line colour for a cast).
+    temporary folder. With ``line``, the ruler's outline colour becomes that colour (one line colour for a cast); a look
+    whose edge is kept as drawn (``edge`` "drawn") gets no line added.
     Returns the 1x ruler (cropped), what was made, and the temporary folder (its finish/ holds finish.json, the
     palette and the frame); the caller removes the folder."""
     if not FINISH.is_file():
@@ -669,7 +679,7 @@ def make_ruler(cutout: Path, height: int, finish: str, colors: int, line: Sequen
         source = work / "source"
         source.mkdir()
         shutil.copyfile(cutout, source / "0000.png")
-        outline = _hex(line) if line is not None and finish == "hibit" else RULERS[finish]
+        outline = "none" if edge == "drawn" else _hex(line) if line is not None and finish == "hibit" else RULERS[finish]
         command = [sys.executable, str(FINISH), finish, "--frames", str(source), "--output-dir", str(work / "finish"),
                    "--target-height", str(height), "--anchor", "feet", "--colors", str(colors), "--outline", outline,
                    "--loop-policy", "oneshot", "--clip", "ruler", "--character", "ruler"]
@@ -705,7 +715,7 @@ def cmd_ask_redraw(o: argparse.Namespace) -> dict:
     height, lowered, work = o.height, [], None
     try:
         for attempt in range(4):
-            ruler, made, work = make_ruler(cutout, height, o.ruler, o.colors, line)
+            ruler, made, work = make_ruler(cutout, height, o.ruler, o.colors, line, o.outline)
             h, w = ruler.shape[:2]
             try:
                 cell = beside_cell(w, h, o.cell)
@@ -764,13 +774,27 @@ def _fit(picture: np.ndarray, request: dict, master: np.ndarray) -> tuple[dict, 
 
 # --------------------------------------------------------------------------- pose
 
+SMALLEST_SHARE = 0.01       # a group of differing cells smaller than this share of the master's cells is noise ...
+SMALLEST_RANGE = (2, 10)    # ... at least 2 and at most 10 cells (10 dropped an arm moved by three cells on a
+                            # 28-row sprite; 2 keeps a single stray cell out)
+
+
+def smallest_change(master: np.ndarray) -> int:
+    """The smallest group of differing cells that is a change and not noise, for a master of its size: 1 percent of
+    its cells, 2 to 10 (a 28-row figure of about 300 cells: 3; a figure of 1000 cells or more: 10)."""
+    count = int((np.asarray(master)[..., 3] > 0).sum())
+    return int(min(SMALLEST_RANGE[1], max(SMALLEST_RANGE[0], round(SMALLEST_SHARE * count))))
+
+
 def take_change(cells: np.ndarray, on: np.ndarray, full: np.ndarray, smallest: int = 10) -> tuple[np.ndarray, np.ndarray, dict]:
     """The master with only the changed part of a picture's cells. ``cells`` and ``on`` are the picture read on the
     master's lattice (colours and which cells are figure), ``full`` is the master on that lattice (RGBA). Taken are
     the new cells outside the master's silhouette that form a group of at least ``smallest`` cells (a weapon, a
-    raised arm) and the differing cells that hang together with them; when the change adds nothing outside the
-    silhouette, the differing groups of at least ``smallest`` cells are taken instead. Returns the sprite on the
-    lattice, the mask of taken cells and the record."""
+    raised arm) with the differing cells that hang together with them, and every other group of at least
+    ``smallest`` differing cells, inside the silhouette too (a leg lifted in front of the body, a hand moved across
+    it). Before 0.8.0 the groups inside were taken only when nothing new lay outside: a step pose whose hand stuck
+    out by three cells kept 6 of its 78 changed cells and lost the lifted leg. Returns the sprite on the lattice, the
+    mask of taken cells and the record."""
     m_on = full[..., 3] > 0
     dist = np.abs(cells - full[..., :3].astype(np.float32)).sum(axis=2)
     equal = m_on & on & (dist < pg.EQUAL)
@@ -780,7 +804,7 @@ def take_change(cells: np.ndarray, on: np.ndarray, full: np.ndarray, smallest: i
         if len(group) >= smallest:
             for j, i in group:
                 seeds[j, i] = True
-    how = "the new part outside the silhouette and what hangs together with it"
+    parts = []
     region = np.zeros_like(on)
     if seeds.any():
         stack = [(int(j), int(i)) for j, i in zip(*np.where(seeds))]
@@ -791,19 +815,36 @@ def take_change(cells: np.ndarray, on: np.ndarray, full: np.ndarray, smallest: i
                 continue
             region[j, i] = True
             stack += [(j + 1, i), (j - 1, i), (j, i + 1), (j, i - 1)]
-    else:
-        how = f"the differing groups of {smallest} cells or more (nothing new lies outside the silhouette)"
-        for group in pg.components(differs):
-            if len(group) >= smallest:
-                for j, i in group:
-                    region[j, i] = True
+        parts.append("the new part outside the silhouette and what hangs together with it")
+    inside = 0
+    for group in pg.components(differs & ~region):
+        if len(group) >= smallest:
+            inside += len(group)
+            for j, i in group:
+                region[j, i] = True
+    if inside:
+        parts.append(f"the differing groups of {smallest} cells or more" + (" besides" if seeds.any() else ""))
     out = full.copy()
     take = region & on
     out[take, :3] = np.round(cells[take])
     out[take, 3] = 255
     out[region & ~on, 3] = 0
-    return out, region, {"how": how, "pictureEqual": int(equal.sum()), "cellsTaken": int(region.sum()),
+    return out, region, {"how": "; ".join(parts) or "nothing", "smallest": int(smallest), "pictureEqual": int(equal.sum()),
+                         "cellsTaken": int(region.sum()), "groupCellsInside": int(inside),
                          "newCells": int((take & ~m_on).sum()), "cellsEmptied": int((region & ~on & m_on).sum())}
+
+
+def master_window(sprite: np.ndarray, where: Sequence[int], shape: Sequence[int]) -> np.ndarray:
+    """The cells of ``sprite`` that lie on the master's cells (the master's cell (0, 0) at ``where`` in the sprite), as
+    an array of the master's height and width. A pose shorter or narrower than the master (a walk's contact pose one
+    row lower, the feet off the ground at a jump's apex) leaves the cells it lacks empty (issue #20)."""
+    mh, mw = int(shape[0]), int(shape[1])
+    part = np.zeros((mh, mw) + sprite.shape[2:], dtype=sprite.dtype)
+    y0, x0 = max(0, int(where[1])), max(0, int(where[0]))
+    win = sprite[y0:max(y0, int(where[1]) + mh), x0:max(x0, int(where[0]) + mw)]
+    oy, ox = y0 - int(where[1]), x0 - int(where[0])
+    part[oy:oy + win.shape[0], ox:ox + win.shape[1]] = win
+    return part
 
 
 def cmd_pose(o: argparse.Namespace) -> dict:
@@ -820,7 +861,10 @@ def cmd_pose(o: argparse.Namespace) -> dict:
     mh, mw = master.shape[:2]
     full = np.zeros((rows, cols, 4), dtype=np.uint8)
     full[at[1]:at[1] + mh, at[0]:at[0] + mw] = master
-    out, region, taken = take_change(cells, on, full, o.smallest)
+    smallest = o.smallest if o.smallest is not None else smallest_change(master)
+    if smallest < 1:
+        raise LookError("--smallest is at least 1 cell")
+    out, region, taken = take_change(cells, on, full, smallest)
     if not region.any():
         raise LookError("the picture shows no change: every cell is the master's. Generate again, or say the change more plainly")
     # the taken part only: the key colour left on it (as on a master), its colours, its outline; every other cell
@@ -843,7 +887,7 @@ def cmd_pose(o: argparse.Namespace) -> dict:
     only = np.ascontiguousarray((region & opaque)[y0:int(ys.max()) + 1, x0:int(xs.max()) + 1])
     sprite, outline = close_outline(cropped, pg.outline_colour(master), mode, only=only)
     where = [at[0] - x0 + outline["offset"][0], at[1] - y0 + outline["offset"][1]]       # the master's cell (0, 0) in the pose
-    part = sprite[where[1]:where[1] + mh, where[0]:where[0] + mw]
+    part = master_window(sprite, where, master.shape)
     kept = int(((master[..., 3] > 0) & (part[..., 3] > 0) & (part[..., :3] == master[..., :3]).all(axis=2)).sum())
     total = int((master[..., 3] > 0).sum())
     out_dir = _new_dir(o.output_dir)
@@ -1225,8 +1269,8 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--image", required=True, help="the picture the image model drew from the request's reference")
     q.add_argument("--request", required=True, help="the folder of ask-pose (or its request.json)")
     q.add_argument("--name", default="pose", help="file stem (default pose)")
-    q.add_argument("--smallest", type=int, default=10, help="the smallest group of new or differing cells that is a change "
-                                                            "and not noise (default 10)")
+    q.add_argument("--smallest", type=int, help="the smallest group of new or differing cells that is a change and not "
+                                                "noise (default: 1 percent of the master's cells, 2 to 10)")
     q.add_argument("--new-colours", type=int, default=8, help="the most colours the change may add (default 8)")
     q.add_argument("--output-dir", "--out-dir", required=True, help="new folder for the sprite and its files")
     v = sub.add_parser("ask-view", help="the reference and the prompt of 'a second figure: the same character in another view'")

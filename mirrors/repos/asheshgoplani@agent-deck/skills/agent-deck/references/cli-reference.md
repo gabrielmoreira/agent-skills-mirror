@@ -1102,7 +1102,7 @@ agent-deck worktree checkpoint restore FILE --path NEW_PATH [--expect SHA256]
 
 Move tracked text changes and a handoff note between Git checkouts at a known
 base commit. Restore creates a new detached worktree outside the existing
-worktrees. See [the worktree guide](../../../docs/guide/worktrees.md#save-and-restore-a-task-checkpoint)
+worktrees. See [the worktree guide](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/worktrees.md#save-and-restore-a-task-checkpoint)
 for supported changes and file handling.
 
 ### worktree trust-hooks
@@ -1150,7 +1150,7 @@ agent-deck mcp detach <session> <mcp> [--global] [--restart]
 
 ## Secret Commands
 
-Store API keys and tokens once and refer to them from any env map as `secret:NAME`. Guide: [docs/guide/secrets.md](../../../docs/guide/secrets.md).
+Store API keys and tokens once and refer to them from any env map as `secret:NAME`. Guide: [docs/guide/secrets.md](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/secrets.md).
 
 ```bash
 agent-deck secret set openai                       # hidden prompt, typed twice
@@ -1535,7 +1535,7 @@ Renames a session on a remote instance.
 agent-deck remote <name> <command> [arguments]
 ```
 
-`remote <name>` forwards a command to run *on* that remote, using the remote's own accounts, harnesses and worktrees rather than the controller's: `list/status/health`, `show/output/send`, `add/launch`, `session start/stop/restart/fork/archive/unarchive/set`, `session send-keys` (one `--named-key`, `--text` or `--enter` per call; `--stream` is not forwarded), `session switch/switch-preview/switch-account`, `worktree list/info/cleanup`, `mcp list/attach`, `skill list/attached/attach/detach`, `group list/reorder`, and the read-only `limits [--json]` (the remote's own accounts and 5h/7d windows; a remote whose agent-deck predates `limits` answers `unsupported remote command "limits" on remote "NAME"; update its agent-deck`, as `{error, remote, remote_version}` under `--json`). Use `remote exec <name> <command>` if `<command>` happens to collide with a top-level `remote` management verb (e.g. `list`).
+`remote <name>` forwards a command to run *on* that remote, using the remote's own accounts, harnesses and worktrees rather than the controller's: `list/status/health`, `show/output/send`, `add/launch`, `session start/stop/restart/fork/archive/unarchive/set`, `session send-keys` (one `--named-key`, `--text` or `--enter` per call; `--stream` is not forwarded), `session command <id|title> "/model <model>"` (`/model` only; `--json`, `--timeout`, `--wait-idle`), `session switch/switch-preview/switch-account`, `worktree list/info/cleanup`, `mcp list/attach`, `skill list/attached/attach/detach`, `group list/reorder`, and the read-only `limits [--json]` (the remote's own accounts and 5h/7d windows; a remote whose agent-deck predates `limits` answers `unsupported remote command "limits" on remote "NAME"; update its agent-deck`, as `{error, remote, remote_version}` under `--json`). Use `remote exec <name> <command>` if `<command>` happens to collide with a top-level `remote` management verb (e.g. `list`).
 
 `session switch`/`switch-preview` forwarded this way runs the remote's own switch engine with the same guards as a local switch (ownership revalidation, managed-source refusal, journaled account/harness moves) — the CLI only forwards a closed set of subcommands, so no local path or credential can reach it. `switch-preview --json` previews losses/warnings before committing; the confirmed switch reports `verified`, `pending`, or `failed` with `recovery_required` when applicable. This requires the remote to already be a target you can reach and administer — it does not let a controller switch accounts *for* a remote it doesn't own.
 
@@ -1682,7 +1682,7 @@ resume flag, so both are false on a default install. Configure with `[deepseek]`
 `trusted_hosts`, `resume_flag`, `extra_args`, `env_file`) and give each account its own
 harness home with `[profiles.<account>.deepseek].config_dir`.
 
-See [docs/tools/deepseek.md](../../../docs/tools/deepseek.md) for the full guide.
+See [docs/tools/deepseek.md](https://github.com/asheshgoplani/agent-deck/blob/main/docs/tools/deepseek.md) for the full guide.
 
 ## Session Resolution
 
@@ -1726,11 +1726,11 @@ groups, branches or "working on"), checked against a strict allow-list;
 `stats --fleet` merges
 this box with `<profile>/obs/fleet/*.json`, marks boxes older than 30 minutes
 stale and puts any box's unsafe signal first. Details:
-[docs/reference/obs-fleet.md](../../../docs/reference/obs-fleet.md).
+[docs/reference/obs-fleet.md](https://github.com/asheshgoplani/agent-deck/blob/main/docs/reference/obs-fleet.md).
 
 `--json` is the whole `agent-deck.stats/v1` record for every view. Flags and
-schema: [docs/reference/stats.md](../../../docs/reference/stats.md); what each
-harness reports: [docs/guide/observability.md](../../../docs/guide/observability.md).
+schema: [docs/reference/stats.md](https://github.com/asheshgoplani/agent-deck/blob/main/docs/reference/stats.md); what each
+harness reports: [docs/guide/observability.md](https://github.com/asheshgoplani/agent-deck/blob/main/docs/guide/observability.md).
 
 ## Costs
 

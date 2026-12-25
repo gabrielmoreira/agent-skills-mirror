@@ -47,7 +47,9 @@ seconds of your own card). There is no idle:
 after any reply you end the turn with the heartbeat-ring armed — copy the standard command verbatim,
 never improvise shell:
 ```bash
-# From the repo root. Ten minutes is the default while a night shift is declared; 3m in a launch window,
+# From the repo root, as a background command of its own: the heartbeat runs until stopped (on Codex
+# without `&`, which kills it when the command ends).
+# Ten minutes is the default while a night shift is declared; 3m in a launch window,
 # 20-30m steady daytime, 45-60m when everything waits on someone else.
 # One resolver, never a repository-only first-row lookup: on a repository with several PL lanes
 # that would silently hand one lane another lane's seat; the resolver refuses rather than guesses.
@@ -163,9 +165,8 @@ four loud answers mean, and what you do about each:
 
 - **`STOPPED` / `stopped`** — the runtime is halted by a stop signal (SIGSTOP) and **will not resume on its
   own**. Not a slow agent. Attach to the pane, then relaunch; nothing you send it will arrive.
-- **`unknown` on a Claude executor** — this instrument cannot read that runtime (its
-  background helpers make it look busy forever, and its turn record never reads as closed). Read
-  the pane yourself; do not treat it as idle and do not treat it as working.
+- **`unknown`** — the window is gone and no terminal state file matches this spawn, so nothing
+  says why. It is not a finish. Read the spawn log and the journey thread before you relaunch.
 - **`runtime-mismatch`** — the spawn record and the process in the pane are different things. The
   record is stale, or the pane is not the executor it names. Check which agent actually holds
   that callsign before sending it anything.

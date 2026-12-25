@@ -32,12 +32,13 @@ const shots = command(
       { flag: '--out', metavar: 'DIR', help: 'keep the middle frame of each shot there (shot-NN.jpg)' },
       { flag: '--onto', metavar: 'TEMPLATE', help: 'a template directory: the clip\'s shots are put on its shots in order' },
       { flag: '--first', kind: 'int', default: 1, help: 'with --onto: the template shot (from 1) the clip\'s first shot goes on' },
+      { flag: '--hard-cuts', kind: 'flag', help: 'the clip was ordered with "shots": two separate cuts are never read as one slow change' },
     ],
   },
   async (args, rt) => {
     const typed = args.req('clip');
     const clip = userPath(rt, typed);
-    const m = await measureVideo(rt, clip);
+    const m = await measureVideo(rt, clip, args.flag('hard-cuts') ? { hardCuts: true } : {});
     const fps = m.source.fps;
     const out = args.string('out');
     const found = [];

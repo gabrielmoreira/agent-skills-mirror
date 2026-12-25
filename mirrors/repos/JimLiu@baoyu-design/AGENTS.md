@@ -20,6 +20,7 @@ plain folders on disk.
 | `docs/` | Bilingual user & agent guides (`*.md` and `*.zh-CN.md`), `docs/types/`, the integrator guide (`docs/integrating*`, `docs/spec/`), and contributor `docs/references/`. |
 | `scripts/` | Build, plugin packaging, WASM, npm staging/publishing, and changelog scripts. |
 | `deploy/docker/stage.sh` | Files the host image needs, including type references. Check with `packages/host/test/docker-stage.test.ts` after building. |
+| `deploy/azure/` | Bicep template for Azure Container Apps (Postgres catalog, artifacts in Blob Storage). A change to those settings of the host updates it, its README and `docs/hosting-azure*.md`. |
 | `e2e/` | End-to-end tests driving built artifact types via CLI and Chrome DevTools Protocol. |
 
 ## Essential commands

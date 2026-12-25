@@ -18,7 +18,7 @@ What that means for the components in this file:
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Row hover in a list, sidebar nav          | `transition-colors duration-fast`. Color only — never position.                                                        |
 | Keyboard-driven selection / arrow-key nav | **None.** `transition-none`.                                                                                           |
-| `Disclosure`, `Tabs`                      | 200ms, `ease-out`. Built in — do not add more.                                                                         |
+| `Disclosure`, `Tabs`                      | 200ms, `ease-out`. Built in — do not add more. In a chat turn a `Disclosure` takes its height at once and only fades.   |
 | `Modal`, `Dialog`, sheets                 | 300ms max, `ease-out`, enter from `scale-0.97`. Built into `modal.tsx`.                                                |
 | Toast                                     | Owned by `toast.tsx`. Do not restyle its motion.                                                                       |
 | `Loading`                                 | Ships its own rotation. Never add `animate-spin`.                                                                      |

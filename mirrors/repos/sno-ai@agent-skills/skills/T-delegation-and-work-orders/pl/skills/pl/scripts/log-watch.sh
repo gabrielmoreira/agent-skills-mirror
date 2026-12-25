@@ -131,10 +131,12 @@ fi
 if (( since_given )); then
   [[ "$since_bytes" =~ ^[0-9]+$ ]] || {
     printf 'log-watch: --since-bytes takes a byte count\n' >&2; usage >&2; exit 64; }
+  since_bytes=$((10#$since_bytes))
   start=(-c "+$(( since_bytes + 1 ))")
 fi
 [[ "$deadline" =~ ^[0-9]+$ ]] || {
   printf 'log-watch: --startup-deadline takes whole seconds, got: %s\n' "$deadline" >&2; exit 64; }
+deadline=$((10#$deadline))
 [[ ${#ring_to[@]} -eq 0 || -n "$from_addr" ]] || from_addr="${ring_to[0]}"
 
 # Prerequisites (sno only when ringing); one message, checked before anything starts.
@@ -194,7 +196,8 @@ tail_pid=$!
 # The timer writes a deadline line, which the loop ignores after any log output.
 started=0
 if (( deadline > 0 )); then
-  ( sleep "$deadline"; printf '\004STARTUP-DEADLINE\n' > "$fifo" 2>/dev/null ) &
+  # Its output is closed: the sleep outlives a kill of the subshell and would hold a caller's pipe open.
+  ( sleep "$deadline"; printf '\004STARTUP-DEADLINE\n' > "$fifo" ) >/dev/null 2>&1 &
   timer_pid=$!
 fi
 

@@ -81,6 +81,26 @@ run_join display --name 'Mac Coder!'
 grep -Fq -- "sno reach init --as maccoder.agent@$host --name Mac Coder!" "$LOG" || fail 'display name was modified'
 pass 'call name removes whitespace and unsupported punctuation while display name stays intact'
 
+# Names Reach would refuse as they are: a leading digit, no Latin letter, more than 32 characters.
+plain_repo="$REPO"
+chinese=$'\xe6\x88\x91\xe7\x9a\x84\xe9\xa1\xb9\xe7\x9b\xae'
+while IFS='|' read -r folder want; do
+  REPO="$WORK/$folder"
+  mkdir -p "$REPO/sub"
+  git -C "$REPO" init -q
+  run_join folder
+  [[ $rc -eq 0 && "$out" == "joined $want.agent@$host" ]] || fail "folder $folder: rc=$rc out=$out $(cat "$WORK/folder.err")"
+done <<NAMES
+2024-report|seat-2024-report
+$chinese|shell
+a-really-long-repository-name-for-this-test|a-really-long-repository-name
+NAMES
+REPO="$plain_repo"
+run_join chinese --name "$chinese"
+[[ $rc -eq 0 && "$out" == "joined seat.agent@$host" ]] || fail "chinese name: rc=$rc out=$out $(cat "$WORK/chinese.err")"
+grep -Fq -- "--name $chinese" "$LOG" || fail 'chinese display name was modified'
+pass 'folders and names Reach would refuse still give a valid address'
+
 # 3. A live seat held by another terminal steps aside with a suffix; the same terminal reuses it.
 seat="$FAKE_HOME/.local/state/sno-reach/my-repo-v2.agent@$host"
 mkdir -p "$seat"

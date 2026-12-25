@@ -22,8 +22,8 @@ export const paths = {
   identity: join(homedir(), '.sno', 'identity.json'),
   references: fileURLToPath(new URL('../references/', import.meta.url)),
 };
-// `cloudWaitMs`: how long one nightly upload waits for the cloud's answer, so a stalled cloud cannot hold
-// the run silently for as long as the scheduler allows.
+// `cloudWaitMs`: how long a night waits for the cloud's answers in all, so neither a stalled cloud nor a backlog of
+// saved nights can hold the run into the next one.
 // `localSessionsPerHalf`: how many sessions per harness the Local First nightly run asks its own CLI about;
 // one agent call each, so a night with hundreds of eligible sessions cannot run for hours.
 export const limits = { firstDays: 7, quietMinutes: 30, chunkCharacters: 40_000, cloudWaitMs: 6 * 3_600_000, localSessionsPerHalf: 3 };

@@ -681,17 +681,17 @@ document is [Site discovery](spec/site-discovery.md).
 
 ## Which kind of site
 
-| | On your LAN | Your own server with a domain | Cloudflare |
-| --- | --- | --- | --- |
-| Guide | [hosting-lan.md](hosting-lan.md) | [hosting-server.md](hosting-server.md) | [hosting-cloudflare.md](hosting-cloudflare.md) |
-| Who can reach it | Computers on that network | Anyone on the internet | Anyone on the internet |
-| You need | An always-on computer (a NAS, a mini PC, a spare Mac); Node 22.18 or later, or Docker | A server with a public address (VPS, EC2), Docker; two domain names you control (or one, [weaker](#one-domain-for-both)); ports 80 and 443 | A Cloudflare account; one zone (domain) on it for the artifacts; Node 22.18 or later on your computer to deploy |
-| Names | None: `http://192.168.1.20:4900` with `nip.io`, or LAN wildcard DNS (one name, `nas.lan` and `{id}.nas.lan`, only [weaker](#one-domain-for-both)) | An app host and a wildcard on a second registrable domain; or both on one domain, [weaker](#one-domain-for-both) | The `workers.dev` address for the app, a wildcard route on your zone for artifacts; or the app on a Custom Domain of the same zone, [weaker](#one-domain-for-both) |
-| HTTPS | No, plain http (private network only) | Yes, Caddy gets certificates | Yes, Cloudflare's |
-| Costs | Your electricity | The server, the domains | Workers Paid ($5 a month minimum) is the realistic plan; usage above it is billed |
-| Backups | `deploy/backup.sh` | `deploy/backup.sh`, daily on AWS | D1 Time Travel for the catalog; each artifact's zip |
-| Cannot do | Reach anyone outside the network; encrypt traffic | Keep two origins apart on one domain as well as on two | `open-artifacts-host` commands (an admin API stands in for `link-token`); uploads over 32 MiB; types added after the build |
-| Run for these guides | Yes, on one computer with `127-0-0-1.nip.io` (not a real LAN) | The host without Docker, yes; Docker, Caddy and AWS, no | Locally under `wrangler dev`; a real deployment on 2026-11-22 |
+| | On your LAN | Your own server with a domain | Cloudflare | Azure Container Apps |
+| --- | --- | --- | --- | --- |
+| Guide | [hosting-lan.md](hosting-lan.md) | [hosting-server.md](hosting-server.md) | [hosting-cloudflare.md](hosting-cloudflare.md) | [hosting-azure.md](hosting-azure.md) |
+| Who can reach it | Computers on that network | Anyone on the internet | Anyone on the internet | Anyone on the internet |
+| You need | An always-on computer (a NAS, a mini PC, a spare Mac); Node 22.18 or later, or Docker | A server with a public address (VPS, EC2), Docker; two domain names you control (or one, [weaker](#one-domain-for-both)); ports 80 and 443 | A Cloudflare account; one zone (domain) on it for the artifacts; Node 22.18 or later on your computer to deploy | An Azure subscription; two domain names; Cloudflare Tunnel or a reverse proxy in front for the wildcard name |
+| Names | None: `http://192.168.1.20:4900` with `nip.io`, or LAN wildcard DNS (one name, `nas.lan` and `{id}.nas.lan`, only [weaker](#one-domain-for-both)) | An app host and a wildcard on a second registrable domain; or both on one domain, [weaker](#one-domain-for-both) | The `workers.dev` address for the app, a wildcard route on your zone for artifacts; or the app on a Custom Domain of the same zone, [weaker](#one-domain-for-both) | An app host and a wildcard on a second registrable domain |
+| HTTPS | No, plain http (private network only) | Yes, Caddy gets certificates | Yes, Cloudflare's | Yes, the tunnel's or your proxy's |
+| Costs | Your electricity | The server, the domains | Workers Paid ($5 a month minimum) is the realistic plan; usage above it is billed | The container, the database, the registry and the storage, billed around the clock |
+| Backups | `deploy/backup.sh` | `deploy/backup.sh`, daily on AWS | D1 Time Travel for the catalog; each artifact's zip | Point-in-time restore of the database and the storage |
+| Cannot do | Reach anyone outside the network; encrypt traffic | Keep two origins apart on one domain as well as on two | `open-artifacts-host` commands (an admin API stands in for `link-token`); uploads over 32 MiB; types added after the build | Several hosts at once; an upload over 100 MB through Cloudflare's Free and Pro plans |
+| Run for these guides | Yes, on one computer with `127-0-0-1.nip.io` (not a real LAN) | The host without Docker, yes; Docker, Caddy and AWS, no | Locally under `wrangler dev`; a real deployment on 2026-11-22 | The host with Postgres and an emulator of the storage, yes; Azure, no |
 
 Then connect your computers and agents: [connecting-agents.md](connecting-agents.md).
 

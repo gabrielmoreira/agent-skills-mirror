@@ -36,8 +36,9 @@
 # on top of live ones. Any observation gap yields UNKNOWN and exit 3.
 #
 # ROLE from argv, positively identified: the binary basename must be exactly
-# `codex` or `claude`. For Codex the token right after it decides — `exec` is an
-# executor a PL spawned, a service subcommand (mcp-server, app-server,
+# `codex` or `claude`. A runtime started by spawn-exec.sh (a child of its `.runner`
+# script) is an executor. Otherwise, for Codex the token right after it decides — `exec`
+# is a headless executor, a service subcommand (mcp-server, app-server,
 # remote-control …) is not an agent and is dropped, anything else is an
 # interactive window. For Claude, `-p`/`--print` is a one-shot headless run and
 # anything else is a window. Windows are counted across known agent runtimes.
@@ -96,7 +97,7 @@ fi
 command -v python3 >/dev/null 2>&1 || die "python3 is required"
 
 set +e
-python3 - "$REGISTRY" "$STATE_DIR" "$cos_id" "$show_all" "$as_json" "$(date +%s)" "${top:-$PWD}" "$(hostname)" <<'PY'
+python3 - "$REGISTRY" "$STATE_DIR" "$cos_id" "$show_all" "$as_json" "$(date +%s)" "${top:-$PWD}" "$(hostname | tr '[:upper:]' '[:lower:]')" <<'PY'
 import json, os, re, sys, subprocess, datetime
 from email.parser import BytesParser
 from email.policy import default as email_policy
@@ -231,7 +232,8 @@ def mailbox_command(address, verb):
     try:
         result = subprocess.run(
             ["sno", "reach", verb, "--as", address],
-            capture_output=True, text=True, timeout=15)
+            capture_output=True, text=True, timeout=15,
+            env=dict(os.environ, TZ="UTC"))   # `log` prints times in the caller's zone
     except (OSError, subprocess.SubprocessError):
         return None
     if result.returncode != 0:
@@ -500,6 +502,9 @@ def root_normaliser(known_roots):
     return normalise
 
 
+SPAWN_RUNNER = re.compile(r"(?:\S*/)?bash .*\.runner$")
+
+
 def agent_role(args):
     """None (not an agent) | 'executor' | 'window'. Positive identification: the
     binary basename must be exactly `codex` or `claude` — which excludes helper
@@ -545,7 +550,10 @@ def scan_processes(normalise=lambda p: p):
     repos: {root: {windows, executors, window_turn, executor_turn, watchers}}
     Reach registration, rather than a listener process, establishes deliverability."""
     try:
-        proc = subprocess.run(["ps", "-eo", "pid,ppid,args", "--no-headers"],
+        # This user's processes only: another user's agent is never this user's PL, and its
+        # unreadable directory would turn every row UNKNOWN.
+        proc = subprocess.run(["ps", "-u", str(os.geteuid()), "-o", "pid,ppid,args",
+                               "--no-headers"],
                               capture_output=True, text=True, timeout=15)
     except (OSError, subprocess.SubprocessError):
         return {}, False
@@ -553,13 +561,14 @@ def scan_processes(normalise=lambda p: p):
         return {}, False
 
     ok = True
-    procs, turn_parents = {}, set()
+    procs, parents, turn_parents = {}, {}, set()
     for line in proc.stdout.splitlines():
         parts = line.strip().split(None, 2)
         if len(parts) < 3:
             continue
         pid, ppid, args = parts
         procs[pid] = args
+        parents[pid] = ppid
         if "systemd-inhibit" in args and TURN_LOCK_MARKER in args:
             turn_parents.add(ppid)
 
@@ -578,7 +587,10 @@ def scan_processes(normalise=lambda p: p):
 
         if "systemd-inhibit" in args:
             continue
-        role = agent_role(args)
+        # spawn-exec.sh runs an interactive runtime directly under its `<log>.runner` script;
+        # the arguments alone would call that executor a window.
+        spawned = SPAWN_RUNNER.match(procs.get(parents[pid], ""))
+        role = "executor" if spawned else agent_role(args)
         if role is None:
             continue
         binary = "claude" if any(os.path.basename(t) == "claude"

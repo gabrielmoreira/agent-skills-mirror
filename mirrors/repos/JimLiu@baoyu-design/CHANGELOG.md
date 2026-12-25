@@ -8,6 +8,54 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.36.0] - 2026-12-24
+
+Start a template from its card and hand it to an agent, host a site on Azure, and more in Design, Design systems, Dashboards and Whiteboard.
+
+### Added
+
+- Templates: a card on the home page or the Templates page opens one start form, with no prompt to copy. **Hand to** lists the open conversations, the apps that start a session by themselves, the apps opened with the message filled in (Claude Desktop, Claude Code in a terminal, Codex) and **Copy prompt**. The artifact is made first and waits for the agent. In an app’s side panel, Start sends the request into the conversation beside it. See [docs/templates.md](docs/templates.md).
+- Self-hosting: a site can keep its catalog in Postgres and its artifacts in Azure Blob Storage, so a container whose disk does not last loses nothing. [docs/hosting-azure.md](docs/hosting-azure.md) and `deploy/azure/` set up Azure Container Apps; neither has been run on Azure yet.
+- Design: resize elements by their handles, with **Lock ratio** and four corner radii; play artboards in full screen; **Paste to replace**, replace a picture and drop media into an artboard; export every page at once as PDF or PNG.
+- Design systems: live HTML pages, grouped in the sidebar, and a printed brand book.
+- Dashboards: named versions and **Auto-publish** in the version history, and a Google Sheet as a source.
+- Whiteboard: a board shown inside a page, a deck or a canvas is a small live view, and a card of a board on a board is live too. Text has **Clear formatting** and a panel of sizes; shapes have Lock ratio and resizing from the center.
+- Docs: **More → Add spaces around Latin text** puts the missing spaces between Chinese or Japanese and English or numbers, with Undo.
+- Yoruba joins the languages.
+
+### Changed
+
+- WeChat drafts have comments open unless you turn them off. An account that cannot have comments gets the draft without them, and is told so.
+- A template’s start prompt can leave the base to the agent; the form shows **Agent decides**.
+- Docs: a copied or downloaded chart or diagram is at least twice its size on screen.
+- Dashboards: each way a source can fail has its own words, and Retry keeps the notice in place while it loads.
+- Design: a right click takes elements only in the artboard you are working in; undo steps carry over an edit made elsewhere; a still artboard opens as a screen of Prototype view; the bars step aside while a prototype plays.
+- With reduced motion, SVG animations that never end are held still.
+
+### Fixed
+
+- Claude Code desktop app: a comment now wakes the idle session.
+- Sheets: copying a chart puts its picture on the clipboard.
+- Docs: Word import keeps quotes written as one-cell tables and titles set by hand.
+- Copilot: a plugin installed from another folder can be updated, repaired and renamed again.
+- OpenCode 2 development builds are offered the plugin.
+- A plugin in Codex no longer looks turned off because of a list that follows it in Codex’s settings.
+- Design systems: on Windows, a file that another program holds for a moment is no longer taken for one that is gone, nor does it make a sync fail.
+- Whiteboard: changes to the same text made offline are both kept, and finishing a quick resize no longer drops elements of other pages.
+- Slides: a live card without a fill can be clicked, and a deck inside another page takes the keyboard when pressed.
+- Design: a download turned away for a moment can be saved again.
+
+### Integrators
+
+- Harness profiles take `link`: the app’s own link that opens a new conversation with the message filled in. The `claude-code` and `codex` profiles ship one. See [docs/spec/profile.md](docs/spec/profile.md#link).
+- `GET harnesses` lists `link:<harness>:<link>` starters (`mode: "link"`, `pluginMissing`), the daemon’s `platform`, and `waiting` sessions. `artifacts.start` with a link answers `{ started: false, opened: true }`. `OPEN_ARTIFACTS_APP_LINKS=off` offers none.
+- Home page embeds: with the host cap `message` (`onMessage` in `embedLibrary`), a template starts in the conversation beside the page, and `open_artifact` carries the message to send.
+- Embedded pages: `embed_part` says when the part an address names is gone or back, and a live card’s `embed_escape` gives the keyboard back.
+- An error body can carry `refusal`, a type’s own word for why it refused a call.
+- The runtime contract is 1.11.0: versions carry a name, a write that is not a JSON object is answered with 400, and a page is told whether people outside have written.
+- The Claude Code plugin has a second Stop hook, `open-artifacts watch --rewake`, for its desktop app.
+- The Shell and MCP App frames allow `screen-wake-lock`.
+
 ## [0.35.0] - 2026-12-22
 
 Send a doc to WeChat, Feishu, Google Docs or a program of your own, a new Share dialog, pages that can use your camera and microphone once you allow it, and a plugin for Trae.
@@ -1826,6 +1874,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.36.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.2...v0.35.0
 [0.34.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.1...v0.34.2
 [0.34.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.0...v0.34.1

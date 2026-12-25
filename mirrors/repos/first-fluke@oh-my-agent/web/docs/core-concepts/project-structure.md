@@ -26,35 +26,21 @@ your-project/
 │   │   │   │   ├── code-intelligence.md
 │   │   │   │   ├── skill-routing.md
 │   │   │   │   ├── context-loading.md
-│   │   │   │   ├── prompt-structure.md
 │   │   │   │   ├── clarification-protocol.md
-│   │   │   │   ├── context-budget.md
-│   │   │   │   ├── difficulty-guide.md
-│   │   │   │   ├── quality-principles.md
-│   │   │   │   ├── vendor-detection.md
-│   │   │   │   ├── session-metrics.md
-│   │   │   │   ├── common-checklist.md
-│   │   │   │   ├── lessons-learned.md
+│   │   │   │   ├── dispatch.md
+│   │   │   │   ├── runtime-errors.md
 │   │   │   │   ├── test-approach.md
 │   │   │   │   ├── anti-ai-prose.md
+│   │   │   │   ├── git-signals.md
 │   │   │   │   └── api-contracts/
 │   │   │   │       ├── README.md
 │   │   │   │       └── template.md
 │   │   │   ├── runtime/
 │   │   │   │   ├── memory-protocol.md
 │   │   │   │   ├── result-contract.md
-│   │   │   │   ├── event-spec.md
-│   │   │   │   └── execution-protocols/
-│   │   │   │       ├── claude.md
-│   │   │   │       ├── antigravity.md
-│   │   │   │       ├── codex.md
-│   │   │   │       ├── commandcode.md / grok.md / kimi.md / kiro.md
-│   │   │   │       ├── opencode.md / pi.md
-│   │   │   │       └── qwen.md
+│   │   │   │   └── event-spec.md
 │   │   │   └── conditional/
-│   │   │       ├── quality-score.md
-│   │   │       ├── experiment-ledger.md
-│   │   │       ├── exploration-loop.md
+│   │   │       ├── experiments.md
 │   │   │       └── diagram-engine.md
 │   │   │
 │   │   ├── oma-frontend/
@@ -109,6 +95,7 @@ your-project/
 │   │   │       ├── examples.md
 │   │   │       ├── iso-planning.md
 │   │   │       ├── task-template.json
+│   │   │       ├── tracker-template.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-qa/
@@ -125,9 +112,7 @@ your-project/
 │   │   │   ├── SKILL.md
 │   │   │   └── resources/
 │   │   │       ├── execution-protocol.md
-│   │   │       ├── debugging-checklist.md
 │   │   │       ├── bug-report-template.md
-│   │   │       ├── checklist.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-tf-infra/
@@ -169,11 +154,7 @@ your-project/
 │   │   ├── oma-orchestration/
 │   │   │   ├── SKILL.md
 │   │   │   ├── resources/
-│   │   │   │   ├── subagent-prompt-template.md
-│   │   │   │   └── memory-schema.md
-│   │   │   ├── scripts/
-│   │   │   │   ├── spawn-agent.sh
-│   │   │   │   └── verify.sh
+│   │   │   │   └── subagent-prompt-template.md
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
 │   │   │
@@ -187,6 +168,7 @@ your-project/
 │   │       └── resources/
 │   │           ├── conventional-commits.md
 │   │           ├── merge-risk.md
+│   │           ├── merge-invariants.md
 │   │           └── ...
 │   │
 │   ├── workflows/                    ← Process definitions
@@ -201,8 +183,8 @@ your-project/
 │   │
 │   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
-│   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
-│   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
+│   │   ├── db-engineer.md / debug-investigator.md / design-reviewer.md / docs-curator.md
+│   │   ├── engineer.md / frontend-engineer.md / judge.md / mobile-engineer.md / pm-planner.md
 │   │   ├── qa-reviewer.md / refactor-engineer.md
 │   │   ├── research-explorer.md / tf-infra-engineer.md
 │   │   └── variants/                  ← per-vendor generation settings (destination, model, tools)
@@ -212,15 +194,13 @@ your-project/
 │   │   ├── work-state-{sessionId}.json    ← (exists only while the workflow is active)
 │   │   ├── ultrawork-state-{sessionId}.json
 │   │   └── memories/                  ← Coordination memory store (canonical path)
-│   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
 │   │       ├── task-board-{sessionId}.md          ← Task assignments and status
 │   │       ├── progress-{agentId}-{taskId}-{runId}-{sessionId}.md ← Run-scoped progress updates
-│   │       ├── result-{agentId}-{taskId}-{runId}-{sessionId}.md   ← Run-scoped final outputs
 │   │       ├── session-metrics.md         ← Session evidence and experiment results
 │   │       ├── experiment-ledger-{sessionId}.md ← Experiment tracking (conditional)
 │   │       ├── lessons-{sessionId}.md     ← Lessons from actual experiments (conditional)
-│   │       ├── session-work.md            ← Work workflow session state
-│   │       ├── session-ultrawork.md       ← Ultrawork workflow session state
+│   │       ├── session-work-{sessionId}.md ← Work workflow session state
+│   │       ├── session-ultrawork-{sessionId}.md ← Ultrawork workflow session state
 │   │       ├── session-oma-mode-{sessionId}.md ← oma-mode session state
 │   │       ├── session-cost-{sessionId}.md ← Per-session spawn cost telemetry
 │   │       └── archive/
@@ -274,9 +254,9 @@ This list covers the most common keys. See the [configuration reference](../guid
 Where skill expertise lives. It holds the skill directories plus `_shared` resources; the `all` preset derives from this live tree.
 
 **`_shared/`**: Resources used by all agents:
-- `core/`: Execution policy, code-intelligence rules, routing, context loading, prompt structure, clarification protocol, context budget, difficulty assessment, quality principles, test approach, vendor detection, session metrics, common checklist, lessons learned, API contract templates
-- `runtime/`: Memory protocol, event spec, result contract, and vendor-specific execution protocols
-- `conditional/`: Quality score measurement, experiment ledger tracking, exploration loop protocol, diagram engine (loaded only when triggered)
+- `core/`: Execution policy, code-intelligence rules, routing, context loading, clarification protocol, test approach, API contract templates
+- `runtime/`: Memory protocol, event spec, and result contract
+- `conditional/`: Experiments and lessons, diagram engine (loaded only when triggered)
 
 **`oma-{skill}/`**: Per-skill directories. Each contains:
 - `SKILL.md`: Layer 1, loaded when the skill is routed. Identity, routing, core rules.
@@ -370,14 +350,16 @@ The handler sources are the SSOT at `.agents/hooks/core/` and run in-process via
 **`keyword-detector.ts`**: Pure handler (`run(input, ctx): HandlerResult | null`) for keyword detection. Logic:
 1. Sanitizes input (strips code blocks, quoted strings, pasted system-echo blocks)
 2. Scans cleaned input against trigger `keywords`
-3. Checks for informational patterns in a 60-character window around each match
-4. Returns a `context` result injecting `[OMA WORKFLOW: ...]` or `[OMA PERSISTENT MODE: ...]`
+3. Checks for informational patterns in a 60-character window around each match, and whether the sentence calls the workflow (`workflow-call.ts`)
+4. Returns a `context` result injecting `[OMA WORKFLOW: ...]`
 
 **`persistent-mode.ts`**: Pure handler (`run()`) that checks for active state files in `.agents/state/` and reinforces persistent workflow execution. Called in-process via `oma hook run` on `Stop` events.
 
-**`scm-guard.ts`**: Pure handler (`run()`) on `PreToolUse` (Bash/shell tools) that denies `git add`, `git stage`, and `git commit -a` when they would stage a likely-secret file. Enforces `scm.forbidden_patterns` minus `scm.allowed_exceptions` from `.agents/oma-config.yaml` (embedded defaults when they are absent); `*.env.schema` (Varlock) is always allowed. Runs before `test-filter` in the chain for claude, codex, cursor, grok, kimi, kiro, and qwen, and in the opencode bridge (`tool.execute.before` throws to block) and pi bridge (`tool_call` returns `{ block: true, reason }`); a command prefixed with `OMA_SCM_ALLOW_SECRETS=1` bypasses the guard after explicit user approval. Broad staging (`git add -A`, `git add .`, `git add <folder>`) is not blocked for being broad — that rule depends on user consent the hook cannot observe. The guard asks git which new or changed files it would stage and blocks only when one of them matches. The same handler denies `git commit` while a subagent of the session is still running, because a pre-commit hook that stashes unstaged changes can discard the edits the subagent is writing. Open subagents come from the host's `SubagentStart` / `SubagentStop` hooks (Claude Code, Codex, Copilot), recorded one file each under `.agents/state/open-subagents/`; a start without a stop expires after two hours, and the built-in read-only `Explore` and `Plan` agents are ignored. A commit prefixed with `OMA_SCM_ALLOW_BUSY=1` bypasses the check after the user confirms the agents are not editing the tree.
+**`scm-guard.ts`**: Pure handler (`run()`) on `PreToolUse` (Bash/shell tools) that denies `git add`, `git stage`, and `git commit -a` when they would stage a likely-secret file. Enforces `scm.forbidden_patterns` minus `scm.allowed_exceptions` from `.agents/oma-config.yaml` (embedded defaults when they are absent); `*.env.schema` (Varlock) is always allowed. Runs before `test-filter` in the chain for claude, codex, cursor, grok, kimi, kiro, and qwen, and in the opencode bridge (`tool.execute.before` throws to block) and pi bridge (`tool_call` returns `{ block: true, reason }`); a command prefixed with `OMA_SCM_ALLOW_SECRETS=1` bypasses the guard after explicit user approval. Broad staging (`git add -A`, `git add .`, `git add <folder>`) is not blocked for being broad — that rule depends on user consent the hook cannot observe. The guard asks git which new or changed files it would stage and blocks only when one of them matches. A search, an `echo` or a commit message that only quotes such a command is left alone. The same handler denies `git commit` while a subagent of the session is still running, because a pre-commit hook that stashes unstaged changes can discard the edits the subagent is writing. Open subagents come from the host's `SubagentStart` / `SubagentStop` hooks (Claude Code, Codex, Copilot), recorded one file each under `.agents/state/open-subagents/`; a start without a stop expires after two hours, and two kinds of agents are ignored: the built-in read-only `Explore` and `Plan`, and on Claude Code a subagent of the session whose definition takes `Write`, `Edit`, `NotebookEdit` and `Agent` away (the reviewers). A commit prefixed with `OMA_SCM_ALLOW_BUSY=1` bypasses the check after the user confirms the agents are not editing the tree.
 
-**`code-intelligence-guard.ts`**: Pure handler (`run()`) on `PreToolUse` that enforces the "Code Search" rule mechanically. While `providers.code_intelligence` resolves to `serena` (or `gortex`) and `providers.code_intelligence_guard` is not `off`, it denies the native search tools (`Grep`, `Glob` on Claude Code) and shell commands whose leading binary is a recursive code search (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), and the deny reason names the provider tool to use instead (for Serena, `serena_repl`). Non-recursive `grep` (pipe filters, single files), `find` without a name predicate, and reads are never touched. Registered right after `scm-guard` for claude, codex, cursor, grok, kimi, kiro, and qwen; the installer unions the chain's matchers, so Claude's `PreToolUse` entry becomes `Bash|Grep|Glob`.
+**`code-intelligence-guard.ts`**: Pure handler (`run()`) on `PreToolUse` that enforces the "Code Search" rule mechanically. While `providers.code_intelligence` resolves to `serena` (or `gortex`) and `providers.code_intelligence_guard` is not `off`, it denies the native search tools (`Grep`, `Glob` on Claude Code) and shell commands whose leading binary is a recursive code search (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), and the deny reason names the provider tool to use instead (for Serena, `serena_repl`). Non-recursive `grep` (pipe filters, single files), `rg` filtering a pipe, a search of named files only, `find` without a name predicate, and reads are never touched. Registered right after `scm-guard` for claude, codex, cursor, grok, kimi, kiro, and qwen; the installer unions the chain's matchers, so Claude's `PreToolUse` entry becomes `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
+
+**`role-guard.ts`**: Pure handler (`run()`) on `PreToolUse` that keeps a subagent within the limits of its role, on the hosts that name the role in the event (Claude Code and Codex). It denies edits of the project by `qa-reviewer`, `design-reviewer`, `judge` and `research-explorer`, and edits of `.agents/` by any role that the installation defines. `.agents/results/`, `.agents/state/`, the notes folder that `.agents/mcp.json` sets, and files outside the project stay allowed. `.agents/` is open for edits where it is the source and nothing installed it (`_version.json` has no `mode`). The guard reads the paths of the edit tools and of `apply_patch`; a file that a shell command writes is not seen. `role_guard.enabled: false` turns it off.
 
 **`triggers.json`**: The keyword-to-workflow mapping, statically inlined into the `oma` binary at build time (source: `.agents/hooks/core/triggers.json`). Defines:
 - `workflows`: Map of workflow name to `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` lists the names that start the workflow.
@@ -430,15 +412,14 @@ Where agents write their progress during orchestration sessions. This is the can
 
 | File | Owner | Purpose |
 |------|-------|---------|
-| `orchestrator-session-{sessionId}.md` | Orchestrator | Session metadata: ID, status, start time, current phase |
 | `task-board-{sessionId}.md` | Orchestrator | Task assignments: agent, task, priority, status, dependencies |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | That run | Turn-by-turn updates: actions taken, files read/modified, current status |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | That run | Final output: completion status, summary, files changed, acceptance criteria |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | That run | An entry when something changed: a finished part, a blocker, another approach |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | That run | Final output: completion status, summary, files changed, acceptance criteria |
 | `session-metrics.md` | Orchestrator | Material corrections and experiment evidence |
 | `experiment-ledger-{sessionId}.md` | Orchestrator/QA | Evidence rows for actual experiments |
 | `lessons-{sessionId}.md` | Orchestrator | Lessons backed by experiment evidence (conditional) |
-| `session-work.md` | Work workflow | Work-specific session state |
-| `session-ultrawork.md` | Ultrawork workflow | Ultrawork-specific phase tracking |
+| `session-work-{sessionId}.md` | Work workflow | Work-specific session state |
+| `session-ultrawork-{sessionId}.md` | Ultrawork workflow | Ultrawork-specific phase tracking |
 | `session-oma-mode-{sessionId}.md` | oma-mode workflow | Criteria, iteration records, and judge results for one run |
 | `session-cost-{sessionId}.md` | System | Per-session spawn cost telemetry |
 | `archive/metrics-{date}.md` | System | Archived session metrics (30-day retention) |

@@ -43,6 +43,8 @@ export interface TakeRequest {
   products?: unknown; anchor?: unknown; firstFrame?: unknown; lastFrame?: unknown; continues?: unknown; videos?: unknown; audios?: unknown;
   /** Why this clip stays a call of its own (each shot another outfit, another place): it is never joined to its neighbours. */
   ownTake?: unknown;
+  /** The shots the clip cuts between (shot-list.ts). */
+  shots?: unknown;
   note?: unknown;
 }
 
@@ -99,6 +101,7 @@ const clipsOf = (requests: readonly unknown[], times: BeatTimes, settled: Readon
     const mine = beats as number[], speakers = new Set(speech.lines.map((l) => l.speaker));
     const fixed = typeof r.ownTake === 'string' && r.ownTake.trim() ? 'it says so ("ownTake": ' + JSON.stringify(r.ownTake.trim()) + ')'
       : settled.has(r.file) ? 'it is made or agreed already'
+        : Array.isArray(r.shots) ? 'it has a shot list of its own ("shots")'
         : r.firstFrame !== undefined || r.lastFrame !== undefined || r.continues !== undefined ? 'it is made from a frame'
           : (Array.isArray(r.videos) && r.videos.length) || (Array.isArray(r.audios) && r.audios.length) ? 'it follows a reference clip or sound'
             : speakers.size !== 1 || speech.lines.some((l) => l.offscreen) ? 'several people speak in it, or someone off camera'

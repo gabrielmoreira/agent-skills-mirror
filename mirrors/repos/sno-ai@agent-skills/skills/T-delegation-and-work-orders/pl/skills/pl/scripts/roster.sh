@@ -119,7 +119,7 @@ def pid_alive(pid):
     try: os.kill(int(pid), 0); return True
     except (OSError, ValueError, TypeError): return False
 
-work_cache, read_failures = {}, []
+work_cache, read_failures = {"": []}, []   # a PL or COS claim has no journey, so no cards
 def work_messages(journey):
     if journey not in work_cache:
         with tempfile.TemporaryDirectory() as directory:

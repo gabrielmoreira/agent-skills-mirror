@@ -1,0 +1,4 @@
+interface:
+  display_name: "Measure resource use"
+  short_description: "Check CPU, GPU, memory growth, build size and cost"
+  default_prompt: "Use $fast-resources to check whether my server retains memory after repeated requests."

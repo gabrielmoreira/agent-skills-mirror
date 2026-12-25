@@ -74,7 +74,12 @@ any of these holds:
 
 1. The chat has no message yet.
 2. The newest message of that thread is a notice: a failed start or a stopped turn pulls nothing in.
-3. That message is older than 15 min (`CONTINUE_THREAD_IDLE_MS`).
+3. That message is older than 15 min (`CONTINUE_THREAD_IDLE_MS`), and the thread is not quiet. A quiet thread
+   takes the message for a day (`CONTINUE_THREAD_QUIET_MS`): the person wrote in it, the agent answered, its
+   worker does not run and did not fail, and the chat has a place for one more running worker. This holds only
+   when no router read the message (3.1.2). The clock cannot tell a new subject from the same one, and a second
+   session for the same subject loses the context of the first. The other direction costs less: a new subject
+   in a session that has other context is still answered.
 4. The thread's worker is at work: a `thread` run of the root is `running`, and the agent posted (`cli` or
    `auto`) after the person's newest message in the thread, or the worker has an open turn (a
    `session_turns` row that is not `ended`) and that message is older than 30 s (`CONTINUE_THREAD_BUSY_MS`).
@@ -90,9 +95,8 @@ A retry of a joined message returns the stored row, whatever thread it joined.
 
 #### 3.1.2 The thread router
 
-The time rules above read the clock, never the message. So a follow-up 20 min after an answer started a
-second session for the same work, and new work sent right after an answer went to the session of the old
-work. The thread router (`thread-router.ts`, `routeThread`) reads the message. It is not
+The time rules above read the clock, never the message. So they guess: new work sent after an answer goes to
+the session of the old work. The thread router (`thread-router.ts`, `routeThread`) reads the message. It is not
 `routeAgentChatMessage` (3.2), which delivers a stored message.
 
 - **When it runs.** For a plain message with `continue_thread`, after the retry check and before the
@@ -254,6 +258,12 @@ A reply hands over the deliverable itself, never a report about it. `BotMessage.
   line with what it does (`useBotThreadLiveReply`, `activity` only); its text stays in its session, which "View
   work" opens. `?thread=<root>` scrolls to that thread's newest message. Mobile shows the same stored messages
   and posts through the same route.
+- Web: an answer shows while the worker writes it. kortixd reads the text of the `kortix board post` call as the
+  model writes it and publishes `kortix.chat.draft` on the session's event stream (`harness/pi/chat-draft.ts`).
+  The chat reads the stream of at most 2 sessions (`liveSessions`), draws the draft where the post will land,
+  and the stored message takes over its row (`useBotChatDrafts`, `adopted`). A worker whose computer is older
+  than this, or a post whose text comes from a file, sends no draft. Text is written out at a steady pace however
+  it arrives, so a burst from the model or a post that lands whole never drops in at once (`useWrittenText`).
 
 ### 3.5 Out of scope: tasks and suggestions
 

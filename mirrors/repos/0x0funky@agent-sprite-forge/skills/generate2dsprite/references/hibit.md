@@ -89,13 +89,29 @@ license, copyright lines, effect, options) and `CREDITS.txt` (pixelfx's LICENSE 
 with the frames and credit pixelfx in the game. pixelfx's stand-in character is never drawn, and the Patch
 Pixel font in its gallery is not MIT and is never used.
 
+### What worked with pixelfx on one game
+
+pixelfx 0.3.1, a game's sword and spear skills (the clips replaced its own code-drawn skill effects). Each clip was
+recoloured with `--ramp`, dark to light (fire `#39010b` to `#fddf5e`, lightning `#16236a` to `#d2ecff`, frost
+`#1e5a78` to `#e6fbff`; the fire clips also `--snap` to their caster's `palette.json`) and sized with `--opts`:
+`{"reach": 90}` for a skill thrust, `{"radius": 44}` for a skill slash, a reach of 60 or a radius of 28 to 30 for a
+plain attack. A fire spear skill: `melee/thrust` through the body and `fire/fire-ring` on the floor under the target; a
+lightning sword skill: `melee/sword-slash` and `lightning/zap-hit` on the body where it cut; a frost sword skill:
+`melee/sword-slash` and `ice/frost-nova` on the floor.
+
+A slash is centred on the hit point; a thrust starts at the hand with its star on the hit point; a floor clip (a
+ring, a nova) stands on the target's ground line; clips are mirrored for the side that strikes, and runtime
+particles add only a few sparks. Rejected there: `lightning/lightning-strike` (a column up to about 65 px wide that
+hid the enemy), `lightning/thunderclap` and `melee/heavy-cleave` (large dark smoke).
+
 ### Route B: the image route
 
 1. Prompt one square 2x2 sheet: "4 frames of <effect> in 2 rows x 2 columns, read left to right, top row first",
    the 4 phases (for an impact: contact flash, wide burst with a ring, peak burst with sparkles, fading sparkles),
    each frame centred in its quarter inside the middle 70 percent with one scale and one centre point, the same
-   flat lineless 3-tone style as the master and the character's palette colours by hex, solid opaque shapes on a
-   flat key, no text, no ground. Generate it with `route_media.py image`.
+   flat lineless 3-tone style as the master and the character's colours named in words (no hex list: the
+   character's palette is applied in step 3), solid opaque shapes on a flat key, no text, no ground. Generate it
+   with `route_media.py image`.
 2. Key and register with one scale and one offset for every frame, so a burst grows and a poof spreads as drawn:
    `generate2dsprite.py process --input <sheet> --target asset --mode sheet --rows 2 --cols 2 --scale-strategy
    registered --cell-size 512 --output-dir <new>`. (`fit` and `preserve` re-centre each frame: the effect jumps.)

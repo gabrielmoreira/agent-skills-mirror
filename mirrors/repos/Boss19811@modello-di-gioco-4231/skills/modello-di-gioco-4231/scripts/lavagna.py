@@ -27,7 +27,8 @@ x = 0 is our goal line (we attack left to right), y = 0 is the top touchline.
 "kind": "drill" (default) never says who is who: player labels (except S and
 N) are dropped and only passes and shots keep a number. "kind": "principle"
 keeps role codes. In both, runs and dribbles move the dot at their "from"
-point in the animation, in the step of the pass with the same number.
+point in the animation, in the step of the pass with the same number. The side
+without the ball reacts by itself ("react": false keeps it still).
 The JSON format is described in references/lavagna-tattica.md.
 """
 import json
@@ -491,6 +492,217 @@ def build_steps(spec):
     return steps
 
 
+# Animation only: how the side without the ball reacts while the ball travels.
+SHIFT = (0.25, 0.35)   # share of the ball's movement (length, width) the block follows
+MAX_SHIFT = 5.0        # metres a dot of the block moves in one step
+MAX_PRESS = 5.5        # metres the closest dot moves towards the new ball carrier
+PRESS_FROM = 16.0      # beyond this distance nobody jumps to press
+BALL_GAP = 2.4         # metres to keep from the ball's path (dot and ball do not touch)
+DOT_GAP = 3.4          # metres to keep between two dots
+
+
+def path_at(pts, t):
+    """Point at time t (0-1) on an arrow, with the same curve as the animation."""
+    if len(pts) == 3:
+        u = 1 - t
+        return [u * u * pts[0][k] + 2 * u * t * pts[1][k] + t * t * pts[2][k] for k in (0, 1)]
+    n = len(pts) - 1
+    k = min(int(t * n), n - 1)
+    f = t * n - k
+    return [pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f]
+
+
+def react_at(t):
+    """Progress of a reaction: it starts a moment after the ball, then slows down."""
+    t = max(0.0, (t - 0.12) / 0.88)
+    return t * t * (3 - 2 * t)
+
+
+def add_reactions(spec, steps):
+    """Add "react" moves to the steps, so that the side without the ball does not stand still.
+
+    In every step the block slides with the ball, the closest dot goes towards the new
+    carrier and dots left behind the ball run back. No arrow and no label is drawn for them.
+    Arrows of the board always win: a dot that receives the ball is at its place when
+    the ball arrives, and nobody steps onto the ball's path of this step or the next."""
+    players = spec.get("players", [])
+    if spec.get("react") is False or not players:
+        return steps
+    n = len(players)
+    team = [p.get("team", "A") for p in players]
+    side = [t if t in ("A", "B") else ("A" if t == "GK" and p["at"][0] < L / 2 else
+                                       "B" if t == "GK" else None)
+            for t, p in zip(team, players)]
+    goal_x = {"A": 0.0, "B": L}               # the goal each side defends
+    vx0, vy0, vx1, vy1 = view_metres(spec)
+    areas = [(min(a["rect"][0], a["rect"][2]), min(a["rect"][1], a["rect"][3]),
+              max(a["rect"][0], a["rect"][2]), max(a["rect"][1], a["rect"][3]))
+             for a in spec.get("areas", [])]
+    bounds = []                               # a dot stays in the smallest area it starts in
+    for p in players:
+        x, y = p["at"]
+        box = (max(0.0, vx0), max(0.0, vy0), min(L, vx1), min(W, vy1))
+        if spec.get("kind", "drill") == "drill":
+            inside = [a for a in areas if a[0] <= x <= a[2] and a[1] <= y <= a[3]]
+            if inside:
+                box = min(inside, key=lambda a: (a[2] - a[0]) * (a[3] - a[1]))
+        bounds.append((min(x, box[0] + 1.5), min(y, box[1] + 1.5),
+                       max(x, box[2] - 1.5), max(y, box[3] - 1.5)))
+
+    def metres(q):
+        return [q[0] / S - PAD, q[1] / S - PAD]
+
+    def dist(a, b):
+        return math.hypot(a[0] - b[0], a[1] - b[1])
+
+    # 1. replay the arrows alone: who touches the ball, where, and in which step
+    pos = [list(p["at"]) for p in players]
+    plan = []
+    for step in steps:
+        ball = next((a for a in reversed(step) if a["type"] != "run"), None)
+        path = [metres(q) for q in ball["pts"]] if ball else None
+        runs = {a["player"]: [metres(q) for q in a["pts"]] for a in step if a["player"] >= 0}
+        giver = taker = -1
+        if ball:
+            giver = min(range(n), key=lambda k: dist(pos[k], path[0]))
+            giver = giver if dist(pos[giver], path[0]) <= 4 else -1
+        for j, pts in runs.items():
+            pos[j] = list(pts[-1])
+        if ball and ball["type"] == "dribble":
+            giver = taker = ball["player"]
+        elif ball and ball["type"] == "pass":
+            taker = min(range(n), key=lambda k: dist(pos[k], path[-1]))
+            taker = taker if dist(pos[taker], path[-1]) <= 4 else -1
+        plan.append({"type": ball["type"] if ball else None, "path": path, "runs": runs,
+                     "giver": giver, "taker": taker, "drawn": [list(q) for q in pos]})
+
+    # 2. step by step, move the side that does not have the ball
+    real = [list(p["at"]) for p in players]
+    base = [list(p["at"]) for p in players]    # where the board puts each dot
+    ref = [None] * n                           # where the ball was when it stood there
+    owner = None
+    for i, (step, now) in enumerate(zip(steps, plan)):
+        after = plan[i + 1] if i + 1 < len(plan) else None
+        for act in step:                       # a run starts from where the dot really is
+            if act["player"] >= 0:
+                x, y = real[act["player"]]
+                act["pts"][0] = act["start"] = [px(x), px(y)]
+                now["runs"][act["player"]][0] = [x, y]
+        path = now["path"]
+        ends = {j: list(pts[-1]) for j, pts in now["runs"].items()}
+        fixed = dict(ends)
+        for j in range(n):                     # dots that must be at their place
+            must = j in (now["giver"], now["taker"]) or (after and j == after["giver"])
+            if j not in fixed and must:
+                fixed[j] = list(real[j] if j == now["giver"] and j != now["taker"]
+                                and not (after and j == after["giver"]) else now["drawn"][j])
+        moves = {}
+        if path:
+            for k in (now["giver"], now["taker"]):
+                if k >= 0 and side[k]:
+                    owner = side[k]
+                    break
+            rest = "A" if owner == "B" else "B"
+            here, there = path[0], path[-1]
+            for j in range(n):
+                if ref[j] is None:
+                    ref[j] = here
+            free = [j for j in range(n) if side[j] == rest and j not in fixed]
+            goal = [goal_x[rest], W / 2]
+            carrier = fixed.get(now["taker"], there)
+            behind = 1 if goal[0] > L / 2 else -1     # direction towards the goal to defend
+            presser = -1
+            covered = any(side[j] == rest and dist(q, carrier) < 5 for j, q in ends.items())
+            outfield = [j for j in free if team[j] != "GK"]
+            if outfield and not covered and now["type"] != "shot":
+                presser = min(outfield, key=lambda j: dist(real[j], carrier)
+                              + (4 if (carrier[0] - real[j][0]) * behind > 0 else 0))
+                if dist(real[presser], carrier) > PRESS_FROM:
+                    presser = -1
+            free.sort(key=lambda j: (j != presser, dist(real[j], there)))
+            lane = after["path"] if after and after["path"] else None
+            ball_now = [path_at(path, k / 12) for k in range(13)]
+            ball_next = [path_at(lane, k / 12) for k in range(13)] if lane else []
+
+            def fit(j, end, ideal):
+                """How bad an end point is: distance from the ideal plus what it would hit."""
+                x, y = end
+                cost = dist(end, ideal)
+                x0, y0, x1, y1 = bounds[j]
+                if not (x0 <= x <= x1 and y0 <= y <= y1):
+                    cost += 200
+                a = real[j]
+                way = [[a[0] + (x - a[0]) * react_at(k / 12), a[1] + (y - a[1]) * react_at(k / 12)]
+                       for k in range(13)]
+                if not (now["type"] == "shot" and team[j] == "GK"):
+                    gap = min(dist(w, b) for w, b in zip(way, ball_now))
+                    cost += 40 * max(0.0, BALL_GAP - gap)
+                    if ball_next:
+                        cost += 40 * max(0.0, BALL_GAP - min(dist(end, b) for b in ball_next))
+                for k in range(n):
+                    if k == j:
+                        continue
+                    stop = fixed.get(k, moves.get(k, real[k]))
+                    if k in free and k not in moves:
+                        continue               # it will make room for this dot
+                    cost += 40 * max(0.0, DOT_GAP - dist(end, stop))
+                    b = real[k]
+                    for t in range(2, 12):
+                        if k in now["runs"]:
+                            q = path_at(now["runs"][k], t / 12)
+                        else:
+                            f = react_at(t / 12)
+                            q = [b[0] + (stop[0] - b[0]) * f, b[1] + (stop[1] - b[1]) * f]
+                        cost += 30 * max(0.0, 3.1 - dist(way[t], q))
+                return cost
+
+            for j in free:
+                a = real[j]
+                if team[j] == "GK":
+                    aim = there if now["type"] == "shot" else [a[0], W / 2 + (there[1] - W / 2) * 0.12]
+                    ideals, top = [[a[0], aim[1]]], 2.5
+                elif j == presser:
+                    # in front of the carrier, on the goal side; other angles if the way is taken
+                    turn = math.atan2(goal[1] - carrier[1], goal[0] - carrier[0])
+                    ideals = [[carrier[0] + 3.8 * math.cos(turn + d), carrier[1] + 3.8 * math.sin(turn + d)]
+                              for d in (0, 0.5, -0.5, 1, -1, 1.5, -1.5)]
+                    top = MAX_PRESS
+                else:
+                    x = base[j][0] + SHIFT[0] * (there[0] - ref[j][0])
+                    y = base[j][1] + SHIFT[1] * (there[1] - ref[j][1])
+                    late = (there[0] - x) * behind    # the ball is past this dot: run back
+                    x += behind * min(max(late, 0) * 0.5, 4)
+                    ideals, top = [[x, y]], MAX_SHIFT
+                options = []
+                for rank, ideal in enumerate(ideals):
+                    d = dist(a, ideal)
+                    f = min(1.0, top / d) if d else 0
+                    aim = [a[0] + (ideal[0] - a[0]) * f, a[1] + (ideal[1] - a[1]) * f]
+                    for r in (0, 1.2, 2.4, 3.6):
+                        for w in range(8 if r else 1):
+                            end = [aim[0] + r * math.cos(w * math.pi / 4),
+                                   aim[1] + r * math.sin(w * math.pi / 4)]
+                            if dist(a, end) <= top + 0.1:
+                                options.append((fit(j, end, aim) + 0.5 * rank, len(options), end))
+                    options.append((fit(j, a, aim) + 0.5 * rank, len(options), list(a)))
+                moves[j] = min(options)[2]
+        for j in list(fixed):
+            if j not in ends:
+                moves[j] = fixed[j]
+        for j, end in moves.items():
+            if dist(real[j], end) > 0.05:
+                step.append({"type": "react", "index": -1, "player": j,
+                             "pts": [[px(real[j][0]), px(real[j][1])], [px(end[0]), px(end[1])]],
+                             "origin": [px(players[j]["at"][0]), px(players[j]["at"][1])],
+                             "start": [px(real[j][0]), px(real[j][1])]})
+            real[j] = list(end)
+        for j, end in ends.items():
+            real[j] = list(end)
+            base[j] = list(end)
+            ref[j] = path[-1] if path else ref[j]
+    return steps
+
+
 HTML_JS = r"""
 (function () {
   var svg = document.querySelector('#board svg');
@@ -616,6 +828,11 @@ HTML_JS = r"""
   }
   var busy = false, timers = [], next = 0;   // next = index of the next step to show
   var DUR = 1200, PAUSE = 300;
+  function ease(t) {
+    // the side without the ball reacts a moment after the pass (same curve as react_at)
+    t = Math.max(0, (t - 0.12) / 0.88);
+    return t * t * (3 - 2 * t);
+  }
   function placePlayer(g, act, q) {
     // move the dot so that its centre follows the run: start offset + path progress
     var dx = act.start[0] - act.origin[0] + (q[0] - act.pts[0][0]);
@@ -624,7 +841,7 @@ HTML_JS = r"""
   }
   function prepare() {
     reset(); next = 0;
-    var hasBall = DATA.steps.some(function (st) { return st.some(function (a) { return a.type !== 'run'; }); });
+    var hasBall = DATA.steps.some(function (st) { return st.some(function (a) { return a.type !== 'run' && a.type !== 'react'; }); });
     if (hasBall) { balls.style.display = 'none'; }
     arrows.forEach(function (a) { a.style.opacity = '0.15'; });
   }
@@ -636,7 +853,7 @@ HTML_JS = r"""
       if (t0 === null) t0 = ts;
       var t = Math.min((ts - t0) / DUR, 1);
       step.forEach(function (act) {
-        var q = at(act.pts, t);
+        var q = at(act.pts, act.type === 'react' ? ease(t) : t);
         if (act.type === 'pass' || act.type === 'shot' || act.type === 'dribble') {
           mball.style.display = '';
           var off = act.type === 'dribble' ? 9 : 0;
@@ -721,7 +938,7 @@ TEAM_NAMES = [n for lang in UI.values() for n in lang["teams"].values()]
 def render_html(spec, svg, name):
     lang = spec.get("lang") or ("it" if spec.get("credit", "").startswith("Metodologia") else "en")
     ui = UI.get(lang, UI["en"])
-    data = json.dumps({"steps": build_steps(apply_kind(spec)), "name": name,
+    data = json.dumps({"steps": add_reactions(spec, build_steps(apply_kind(spec))), "name": name,
                        "bibs": BIBS, "teams": ui["teams"],
                        "known": TEAM_NAMES}).replace("</", "<\\/")
     names = spec.get("legend", {})

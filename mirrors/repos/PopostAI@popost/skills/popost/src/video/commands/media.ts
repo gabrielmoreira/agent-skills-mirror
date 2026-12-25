@@ -33,7 +33,7 @@ const canDraw = async (rt: Runtime): Promise<string | true> => {
 const HOSTED = 'popost.ai';
 const LOCAL = 'local';
 const HOSTED_NOTE = {
-  speak: 'popost: voices (popost:default-male, popost:default-female: free for a limited time while the catalog has a free voice, for every account; popost:<id> from popost video voice list), paid voices with word times; for non-AI-video or explicit external audio work, never required for model-native clip audio',
+  speak: 'popost: voices (popost:default-male, popost:default-female: free for a limited time for accounts with a current plan, while the catalog has a free voice; popost:<id> from popost video voice list), paid voices with word times; for non-AI-video or explicit external audio work, never required for model-native clip audio',
   transcribe: 'popost.ai transcribes the speech (a transcriber of your own in POPOST_ASR_CMD goes first when it is set, then the local one when popost video transcriber prepare put it here)',
   music: 'popost video music make: background music generated from a description, only when the user asked for generated music in their own words (popost video music plan --music generated --asked); never proposed or made by default. Priced by its length (popost video music quote). When the generator is not available the quote says so and the plan has no generated bed. popost video music separate: the music taken out of a generated clip, also only when the user asked for it. Both are paid only after the user said yes to their own price (--agreed)',
   paid: 'read live prices before paid work; each paid command prints its price without --confirm (exit code 3) and charges only with --confirm --max-credits N under valid scope/account/cost authorization',

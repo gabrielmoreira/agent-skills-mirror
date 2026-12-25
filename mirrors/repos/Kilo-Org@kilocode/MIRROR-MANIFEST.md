@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Kilo-Org/kilocode` — 26 default patterns, 2 followed patterns, 39 file(s) materialized.
+Mirror of `Kilo-Org/kilocode` — 26 default patterns, 2 followed patterns, 40 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Kilo-Org/kilocode` — 26 default patterns, 2 followed patterns, 39 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 39 |
+| Files         | 40 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,44 +61,45 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.kilo/skills/chart/SKILL.md`](.kilo/skills/chart/SKILL.md) |
-| 2 | ✓ | [`.kilo/skills/gh-issues/SKILL.md`](.kilo/skills/gh-issues/SKILL.md) |
-| 3 | ✓ | [`.kilo/skills/icon-jetbrains/examples.md`](.kilo/skills/icon-jetbrains/examples.md) |
-| 4 | ✓ | [`.kilo/skills/icon-jetbrains/palette.md`](.kilo/skills/icon-jetbrains/palette.md) |
-| 5 | ✓ | [`.kilo/skills/icon-jetbrains/SKILL.md`](.kilo/skills/icon-jetbrains/SKILL.md) |
-| 6 | ✓ | [`.kilo/skills/icon-vscode/SKILL.md`](.kilo/skills/icon-vscode/SKILL.md) |
-| 7 | ✓ | [`.kilo/skills/jetbrains-arch/SKILL.md`](.kilo/skills/jetbrains-arch/SKILL.md) |
-| 8 | ✓ | [`.kilo/skills/jetbrains-cli-pin/SKILL.md`](.kilo/skills/jetbrains-cli-pin/SKILL.md) |
-| 9 | ✓ | [`.kilo/skills/jetbrains-dev/SKILL.md`](.kilo/skills/jetbrains-dev/SKILL.md) |
-| 10 | ✓ | [`.kilo/skills/jetbrains-sandbox/SKILL.md`](.kilo/skills/jetbrains-sandbox/SKILL.md) |
-| 11 | ✓ | [`.kilo/skills/jetbrains-session/SKILL.md`](.kilo/skills/jetbrains-session/SKILL.md) |
-| 12 | ✓ | [`.kilo/skills/jetbrains-ui/SKILL.md`](.kilo/skills/jetbrains-ui/SKILL.md) |
-| 13 | ✓ | [`.kilo/skills/kilocode-merge-minimizer/SKILL.md`](.kilo/skills/kilocode-merge-minimizer/SKILL.md) |
-| 14 | ✓ | [`.kilo/skills/pr-track-v1/SKILL.md`](.kilo/skills/pr-track-v1/SKILL.md) |
-| 15 | ✓ | [`.kilocode/skills/vscode-visual-regression/SKILL.md`](.kilocode/skills/vscode-visual-regression/SKILL.md) |
-| 16 | ✓ | [`.opencode/skills/effect/SKILL.md`](.opencode/skills/effect/SKILL.md) |
-| 17 | ✓ | [`.opencode/skills/rtl-aware-development/SKILL.md`](.opencode/skills/rtl-aware-development/SKILL.md) |
-| 18 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 19 | ✓ | [`packages/codemode/AGENTS.md`](packages/codemode/AGENTS.md) |
-| 20 | ✓ | [`packages/core/src/tool/AGENTS.md`](packages/core/src/tool/AGENTS.md) |
-| 21 | ✓ | [`packages/effect-drizzle-sqlite/AGENTS.md`](packages/effect-drizzle-sqlite/AGENTS.md) |
-| 22 | ✓ | [`packages/kilo-docs/AGENTS.md`](packages/kilo-docs/AGENTS.md) |
-| 23 | ✓ | [`packages/kilo-docs/pages/ai-providers/gemini.md`](packages/kilo-docs/pages/ai-providers/gemini.md) |
-| 24 | ✓ | [`packages/kilo-docs/pages/customize/skills.md`](packages/kilo-docs/pages/customize/skills.md) |
-| 25 | ✓ | [`packages/kilo-jetbrains/AGENTS.md`](packages/kilo-jetbrains/AGENTS.md) |
-| 26 | ✓ | [`packages/kilo-vscode/AGENTS.md`](packages/kilo-vscode/AGENTS.md) |
-| 27 | ✓ | [`packages/llm/AGENTS.md`](packages/llm/AGENTS.md) |
-| 28 | ✓ | [`packages/opencode/AGENTS.md`](packages/opencode/AGENTS.md) |
-| 29 | ✓ | [`packages/opencode/src/server/routes/instance/httpapi/AGENTS.md`](packages/opencode/src/server/routes/instance/httpapi/AGENTS.md) |
-| 30 | ✓ | [`packages/opencode/src/session/llm/AGENTS.md`](packages/opencode/src/session/llm/AGENTS.md) |
-| 31 | ✓ | [`packages/opencode/test/AGENTS.md`](packages/opencode/test/AGENTS.md) |
-| 32 | ✓ | [`packages/opencode/test/fixture/skills/agents-sdk/SKILL.md`](packages/opencode/test/fixture/skills/agents-sdk/SKILL.md) |
-| 33 | ✓ | [`packages/opencode/test/fixture/skills/cloudflare/SKILL.md`](packages/opencode/test/fixture/skills/cloudflare/SKILL.md) |
-| 34 | ✓ | [`packages/opencode/test/server/AGENTS.md`](packages/opencode/test/server/AGENTS.md) |
-| 35 | ✓ | [`packages/schema/AGENTS.md`](packages/schema/AGENTS.md) |
-| 36 | ✓ | [`packages/session-ui/AGENTS.md`](packages/session-ui/AGENTS.md) |
-| 37 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
-| 38 | → | [`packages/kilo-docs/pages/contributing/architecture/config-schema.md`](packages/kilo-docs/pages/contributing/architecture/config-schema.md) |
-| 39 | → | [`TESTING.md`](TESTING.md) |
+| 2 | ✓ | [`.kilo/skills/client-e2e/SKILL.md`](.kilo/skills/client-e2e/SKILL.md) |
+| 3 | ✓ | [`.kilo/skills/gh-issues/SKILL.md`](.kilo/skills/gh-issues/SKILL.md) |
+| 4 | ✓ | [`.kilo/skills/icon-jetbrains/examples.md`](.kilo/skills/icon-jetbrains/examples.md) |
+| 5 | ✓ | [`.kilo/skills/icon-jetbrains/palette.md`](.kilo/skills/icon-jetbrains/palette.md) |
+| 6 | ✓ | [`.kilo/skills/icon-jetbrains/SKILL.md`](.kilo/skills/icon-jetbrains/SKILL.md) |
+| 7 | ✓ | [`.kilo/skills/icon-vscode/SKILL.md`](.kilo/skills/icon-vscode/SKILL.md) |
+| 8 | ✓ | [`.kilo/skills/jetbrains-arch/SKILL.md`](.kilo/skills/jetbrains-arch/SKILL.md) |
+| 9 | ✓ | [`.kilo/skills/jetbrains-cli-pin/SKILL.md`](.kilo/skills/jetbrains-cli-pin/SKILL.md) |
+| 10 | ✓ | [`.kilo/skills/jetbrains-dev/SKILL.md`](.kilo/skills/jetbrains-dev/SKILL.md) |
+| 11 | ✓ | [`.kilo/skills/jetbrains-sandbox/SKILL.md`](.kilo/skills/jetbrains-sandbox/SKILL.md) |
+| 12 | ✓ | [`.kilo/skills/jetbrains-session/SKILL.md`](.kilo/skills/jetbrains-session/SKILL.md) |
+| 13 | ✓ | [`.kilo/skills/jetbrains-ui/SKILL.md`](.kilo/skills/jetbrains-ui/SKILL.md) |
+| 14 | ✓ | [`.kilo/skills/kilocode-merge-minimizer/SKILL.md`](.kilo/skills/kilocode-merge-minimizer/SKILL.md) |
+| 15 | ✓ | [`.kilo/skills/pr-track-v1/SKILL.md`](.kilo/skills/pr-track-v1/SKILL.md) |
+| 16 | ✓ | [`.kilocode/skills/vscode-visual-regression/SKILL.md`](.kilocode/skills/vscode-visual-regression/SKILL.md) |
+| 17 | ✓ | [`.opencode/skills/effect/SKILL.md`](.opencode/skills/effect/SKILL.md) |
+| 18 | ✓ | [`.opencode/skills/rtl-aware-development/SKILL.md`](.opencode/skills/rtl-aware-development/SKILL.md) |
+| 19 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 20 | ✓ | [`packages/codemode/AGENTS.md`](packages/codemode/AGENTS.md) |
+| 21 | ✓ | [`packages/core/src/tool/AGENTS.md`](packages/core/src/tool/AGENTS.md) |
+| 22 | ✓ | [`packages/effect-drizzle-sqlite/AGENTS.md`](packages/effect-drizzle-sqlite/AGENTS.md) |
+| 23 | ✓ | [`packages/kilo-docs/AGENTS.md`](packages/kilo-docs/AGENTS.md) |
+| 24 | ✓ | [`packages/kilo-docs/pages/ai-providers/gemini.md`](packages/kilo-docs/pages/ai-providers/gemini.md) |
+| 25 | ✓ | [`packages/kilo-docs/pages/customize/skills.md`](packages/kilo-docs/pages/customize/skills.md) |
+| 26 | ✓ | [`packages/kilo-jetbrains/AGENTS.md`](packages/kilo-jetbrains/AGENTS.md) |
+| 27 | ✓ | [`packages/kilo-vscode/AGENTS.md`](packages/kilo-vscode/AGENTS.md) |
+| 28 | ✓ | [`packages/llm/AGENTS.md`](packages/llm/AGENTS.md) |
+| 29 | ✓ | [`packages/opencode/AGENTS.md`](packages/opencode/AGENTS.md) |
+| 30 | ✓ | [`packages/opencode/src/server/routes/instance/httpapi/AGENTS.md`](packages/opencode/src/server/routes/instance/httpapi/AGENTS.md) |
+| 31 | ✓ | [`packages/opencode/src/session/llm/AGENTS.md`](packages/opencode/src/session/llm/AGENTS.md) |
+| 32 | ✓ | [`packages/opencode/test/AGENTS.md`](packages/opencode/test/AGENTS.md) |
+| 33 | ✓ | [`packages/opencode/test/fixture/skills/agents-sdk/SKILL.md`](packages/opencode/test/fixture/skills/agents-sdk/SKILL.md) |
+| 34 | ✓ | [`packages/opencode/test/fixture/skills/cloudflare/SKILL.md`](packages/opencode/test/fixture/skills/cloudflare/SKILL.md) |
+| 35 | ✓ | [`packages/opencode/test/server/AGENTS.md`](packages/opencode/test/server/AGENTS.md) |
+| 36 | ✓ | [`packages/schema/AGENTS.md`](packages/schema/AGENTS.md) |
+| 37 | ✓ | [`packages/session-ui/AGENTS.md`](packages/session-ui/AGENTS.md) |
+| 38 | ✓ | [`packages/ui/AGENTS.md`](packages/ui/AGENTS.md) |
+| 39 | → | [`packages/kilo-docs/pages/contributing/architecture/config-schema.md`](packages/kilo-docs/pages/contributing/architecture/config-schema.md) |
+| 40 | → | [`TESTING.md`](TESTING.md) |
 
 ---
 

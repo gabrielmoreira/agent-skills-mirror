@@ -5,7 +5,7 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cos_claim="$script_dir/../../../../cos/skills/cos/scripts/cos-claim.sh"
 [[ -x "$cos_claim" ]] || cos_claim="$script_dir/../../cos/scripts/cos-claim.sh"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 mkdir -p "$root/bin" "$root/home" "$root/repo" "$root/logs with spaces"
 printf 'Read this fixture.\n' >"$root/dispatch.md"
 env HOME="$root/home" SNO_PL_REGISTRY="$root/registry.tsv" \
@@ -33,10 +33,11 @@ cat >"$root/bin/opencode" <<'EOF'
 printf '%s\n' "${@: -1}" >"$CAPTURE_PROMPT"
 EOF
 cp -- "$root/bin/opencode" "$root/bin/grok"
+printf '#!/usr/bin/env bash\nprintf "%%s\\n" "$@" >"$CAPTURE_PROMPT.args"\nprintf "%%s\\n" "$@" >"$CAPTURE_PROMPT"\n' >"$root/bin/codex"
 chmod +x "$root/bin/"*
 
 fail=0
-for runtime in opencode grok; do
+for runtime in opencode grok codex; do
     log="$root/logs with spaces/$runtime.log"
     rc=0
     env HOME="$root/home" PATH="$root/bin:$PATH" PL_REGISTRY="$root/registry.tsv" \
@@ -53,4 +54,16 @@ for runtime in opencode grok; do
         fail=1
     fi
 done
+if grep -Fq 'Subject: [STATUS] close-audit requested: j-codex' "$root/logs with spaces/codex.log.dispatch"; then
+    printf 'ok - the dispatch names the form of the closing card\n'
+else
+    printf 'not ok - the dispatch does not name the form of the closing card\n'
+    fail=1
+fi
+if grep -Fxq "projects={\"$root/repo\"={trust_level=\"trusted\"}}" "$root/logs with spaces/codex.log.prompt.args"; then
+    printf 'ok - codex starts with the checkout trusted, so no question holds the seat\n'
+else
+    printf 'not ok - codex starts without trust for the checkout\n'
+    fail=1
+fi
 exit "$fail"

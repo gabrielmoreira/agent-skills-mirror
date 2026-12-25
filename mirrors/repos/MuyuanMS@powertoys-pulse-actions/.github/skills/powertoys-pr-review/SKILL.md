@@ -82,12 +82,12 @@ Load only the reference needed for the current operation:
 | Map findings to diff, form minimal/atomic suggestions, draft author-ready prose | [drafting-and-posting.md](./references/drafting-and-posting.md) |
 | Community contributor context checks, without process nags for members/bots | [phase0-context-review.md](./references/phase0-context-review.md) |
 
-Validate the literal final suggestion blocks on the pinned upstream tree,
-including raw-blob EOL safety. A passing altered fork is not proof of the
-upstream tree. Architectural concerns need grounded evidence, not an invented
-replacement implementation. Never copy unassessed cloud comments.
+Prefer native code suggestions for small safe edits, including optional feedback.
+Validate the exact literal on the pinned upstream tree, including raw-blob EOL
+safety; a passing altered fork is not proof. Architectural concerns need grounded
+evidence, not an invented replacement. Never copy unassessed cloud comments.
 Before returning, complete [final quality and retained receipts](./references/review-quality.md).
-The cap finishes supported drafts; it does not mark unanswered reviews clean.
+The cap finishes supported drafts; pending patch validation needs a saved next operation.
 
 ## Return exactly one outcome
 

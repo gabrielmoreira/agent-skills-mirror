@@ -21,7 +21,7 @@ Set these variables in the operator's environment (inject the token from secure 
 From the repository root:
 
 ```sh
-bun test --no-env-file apps/api/scripts/e2e-workspace-volume.test.ts
+bun test --no-env-file apps/api/src/__tests__/e2e-workspace-volume.test.ts
 bun --no-env-file apps/api/scripts/e2e-workspace-volume.ts --preflight
 bun --no-env-file apps/api/scripts/e2e-workspace-volume.ts
 ```

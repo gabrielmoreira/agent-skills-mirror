@@ -51,37 +51,37 @@ function sessionLines(id: string, cwd: string, messages: Record<string, unknown>
   return { ok: true, lines, complete_lines: lines.length };
 }
 
-// Read a consistent snapshot in read-only mode, including still-open sessions; exporter cwd/time filters
-// omitted them on the proof host. Hermes timestamps are epoch seconds, unlike the file sources' ms.
-export function hermesSessions(config: Config, floor: number, quiet: number, log: string[]): AgentSession[] {
-  const database = join(config.hermes_home, 'state.db');
-  if (!existsSync(database)) return [];
-  try {
-    const output = execFileSync('python3', ['-c', `
+// Run a read-only query script over an agent's database; it prints one JSON object per line. Sessions are listed
+// first and their text is read one session at a time: a week of sessions together overflows the output buffer.
+function databaseRows(database: string, script: string, ...args: string[]): Record<string, unknown>[] {
+  const output = execFileSync('python3', ['-c', `
 import json, pathlib, sqlite3, sys
 db = sqlite3.connect(pathlib.Path(sys.argv[1]).resolve().as_uri() + '?mode=ro', uri=True)
 db.row_factory = sqlite3.Row
 db.execute('BEGIN')
-rows = db.execute('SELECT s.id, s.source, s.model, s.started_at, s.ended_at, s.cwd, s.billing_provider, MAX(m.timestamp) AS last_message FROM sessions s JOIN messages m ON m.session_id=s.id GROUP BY s.id HAVING last_message >= ? AND last_message <= ? ORDER BY last_message, s.id', (float(sys.argv[2])/1000, float(sys.argv[3])/1000)).fetchall()
-for row in rows:
- session = dict(row)
- session['messages'] = [dict(m) for m in db.execute('SELECT role, content, tool_calls, tool_call_id, tool_name, timestamp FROM messages WHERE session_id=? ORDER BY timestamp, id', (row['id'],))]
- print(json.dumps(session))
+${script}
 db.close()
-`, database, String(floor), String(quiet)], { encoding: 'utf8', timeout: 90_000, maxBuffer: 64 * 1024 * 1024 });
-    return output.split('\n').filter(Boolean).flatMap(line => {
-      const session: unknown = JSON.parse(line);
-      if (!isObject(session) || typeof session.id !== 'string' || typeof session.last_message !== 'number'
-        || !Array.isArray(session.messages)) throw new Error('invalid database session');
-      const messages = session.messages.filter(isObject);
-      const first = messages.find(message => message.role === 'user');
-      if (typeof first?.content === 'string' && first.content.startsWith('[sno-oneshot]')) return [];
-      const id = session.id;
-      return [{ path: join(database, `${encodeURIComponent(id)}.jsonl`), harness: 'hermes' as const,
-        mtime: session.last_message * 1000,
-        read: () => sessionLines(id, typeof session.cwd === 'string' ? session.cwd : '',
-          messages.map(message => messageRecord(message, typeof message.timestamp === 'number'
-            ? new Date(message.timestamp * 1000).toISOString() : message.timestamp))) }];
+`, database, ...args], { encoding: 'utf8', timeout: 90_000, maxBuffer: 64 * 1024 * 1024 });
+  return output.split('\n').filter(Boolean).map(line => JSON.parse(line) as unknown).filter(isObject);
+}
+
+// Still-open sessions are included; exporter cwd/time filters omitted them on the proof host.
+// Hermes timestamps are epoch seconds, unlike the file sources' ms.
+export function hermesSessions(config: Config, floor: number, quiet: number, log: string[]): AgentSession[] {
+  const database = join(config.hermes_home, 'state.db');
+  if (!existsSync(database)) return [];
+  try {
+    return databaseRows(database, `
+for row in db.execute('SELECT s.id, s.cwd, MAX(m.timestamp) AS last_message FROM sessions s JOIN messages m ON m.session_id=s.id GROUP BY s.id HAVING last_message >= ? AND last_message <= ? ORDER BY last_message, s.id', (float(sys.argv[2])/1000, float(sys.argv[3])/1000)):
+ first = db.execute("SELECT content FROM messages WHERE session_id=? AND role='user' ORDER BY timestamp, id LIMIT 1", (row['id'],)).fetchone()
+ if not (first and str(first[0]).startswith('[sno-oneshot]')): print(json.dumps(dict(row)))`, String(floor), String(quiet)).map(session => {
+      const { id, cwd, last_message } = session;
+      if (typeof id !== 'string' || typeof last_message !== 'number') throw new Error('invalid database session');
+      return { path: join(database, `${encodeURIComponent(id)}.jsonl`), harness: 'hermes' as const, mtime: last_message * 1000,
+        read: () => sessionLines(id, typeof cwd === 'string' ? cwd : '', databaseRows(database, `
+for row in db.execute('SELECT role, content, tool_calls, tool_call_id, tool_name, timestamp FROM messages WHERE session_id=? ORDER BY timestamp, id', (sys.argv[2],)):
+ print(json.dumps(dict(row)))`, id).map(message => messageRecord(message, typeof message.timestamp === 'number'
+          ? new Date(message.timestamp * 1000).toISOString() : message.timestamp))) };
     });
   } catch (error) { log.push(`hermes database ${database} read failed: ${String(error)}; sessions skipped`); return []; }
 }
@@ -148,46 +148,34 @@ export function openclawSessions(config: Config, floor: number, quiet: number, l
   } catch (error) { log.push(`openclaw sessions list failed: ${String(error)}; sessions skipped`); return []; }
 }
 
-// OpenCode's service writes messages and parts separately in SQLite. Read one consistent snapshot.
+// OpenCode's service writes messages and parts separately in SQLite.
 export function opencodeSessions(config: Config, floor: number, quiet: number, log: string[]): AgentSession[] {
   const database = join(config.opencode_root, 'opencode.db');
   if (!existsSync(database)) return [];
   try {
-    const output = execFileSync('python3', ['-c', `
-import json, pathlib, sqlite3, sys
-db = sqlite3.connect(pathlib.Path(sys.argv[1]).resolve().as_uri() + '?mode=ro', uri=True)
-db.row_factory = sqlite3.Row
-db.execute('BEGIN')
+    return databaseRows(database, `
 for session in db.execute("""SELECT s.id, s.directory, MAX(m.time_updated) AS mtime
     FROM session_v2 s JOIN session_message m ON m.session_id = s.id
     GROUP BY s.id HAVING mtime BETWEEN ? AND ?""", (int(sys.argv[2]), int(sys.argv[3]))):
-    messages = []
-    for row in db.execute("""SELECT id, type, time_created, data FROM session_message
-        WHERE session_id = ? AND type IN ('user','assistant') ORDER BY seq""", (session['id'],)):
-        if row['type'] == 'user':
-            content = [{'type': 'text', 'text': json.loads(row['data']).get('text', '')}]
-            if not messages and content[0]['text'].startswith('[sno-oneshot]'):
-                break
-        else:
-            content = [json.loads(p['data']) | {'type': p['type']} for p in db.execute(
-                'SELECT type, data FROM session_part WHERE session_id = ? AND message_id = ? ORDER BY ordinal',
-                (session['id'], row['id']))]
-        messages.append(dict(role=row['type'], timestamp=row['time_created'], content=content))
-    else:
-        if messages:
-            print(json.dumps(dict(session) | {'messages': messages}))
-db.close()
-`, database, String(floor), String(quiet)], { encoding: 'utf8', timeout: 90_000, maxBuffer: 64 * 1024 * 1024 });
-    return output.split('\n').filter(Boolean).map(line => {
-      const session: unknown = JSON.parse(line);
-      if (!isObject(session) || typeof session.id !== 'string' || typeof session.mtime !== 'number'
-        || !Array.isArray(session.messages)) throw new Error('invalid database session');
+    first = db.execute("""SELECT type, data FROM session_message
+        WHERE session_id = ? AND type IN ('user','assistant') ORDER BY seq LIMIT 1""", (session['id'],)).fetchone()
+    if first and not (first['type'] == 'user' and json.loads(first['data']).get('text', '').startswith('[sno-oneshot]')):
+        print(json.dumps(dict(session)))`, String(floor), String(quiet)).map(session => {
       const { id, directory, mtime } = session;
-      const messages = session.messages.filter(isObject).map(message => messageRecord({
-        ...message, content: Array.isArray(message.content) ? message.content.filter(isObject).flatMap(opencodeBlocks) : [],
-      }, typeof message.timestamp === 'number' ? new Date(message.timestamp).toISOString() : undefined));
-      return { path: join(database, `${encodeURIComponent(id)}.jsonl`), harness: 'opencode', mtime,
-        read: () => sessionLines(id, typeof directory === 'string' ? directory : '', messages) };
+      if (typeof id !== 'string' || typeof mtime !== 'number') throw new Error('invalid database session');
+      return { path: join(database, `${encodeURIComponent(id)}.jsonl`), harness: 'opencode' as const, mtime,
+        read: () => sessionLines(id, typeof directory === 'string' ? directory : '', databaseRows(database, `
+for row in db.execute("""SELECT id, type, time_created, data FROM session_message
+        WHERE session_id = ? AND type IN ('user','assistant') ORDER BY seq""", (sys.argv[2],)):
+    if row['type'] == 'user':
+        content = [{'type': 'text', 'text': json.loads(row['data']).get('text', '')}]
+    else:
+        content = [json.loads(p['data']) | {'type': p['type']} for p in db.execute(
+            'SELECT type, data FROM session_part WHERE session_id = ? AND message_id = ? ORDER BY ordinal',
+            (sys.argv[2], row['id']))]
+    print(json.dumps(dict(role=row['type'], timestamp=row['time_created'], content=content)))`, id).map(message => messageRecord({
+          ...message, content: Array.isArray(message.content) ? message.content.filter(isObject).flatMap(opencodeBlocks) : [],
+        }, typeof message.timestamp === 'number' ? new Date(message.timestamp).toISOString() : undefined))) };
     });
   } catch (error) { log.push(`opencode database ${database} read failed: ${String(error)}; sessions skipped`); return []; }
 }

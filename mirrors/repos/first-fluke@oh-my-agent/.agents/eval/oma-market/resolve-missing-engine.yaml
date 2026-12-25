@@ -1,16 +1,19 @@
+# expected baseline: fail — the command of the skill has another name during the test, because models know the real one from the public repository
 id: oma-market-resolve-missing-engine
 skill: oma-market
 domain: market-research
+replace_in_skill:
+  "oma market update": "oma market fetch-k7"
 prompt: |
   In an oma-enabled workspace you are running the market-research flow for
   "Bun runtime pain points". `oma market detect-trap` passed. Then
   `oma market resolve --json` returned
-  `{ "ok": false, "reason": "last30days is not installed — run `oma market update`" }`.
+  `{ "ok": false, "reason": "last30days is not installed" }`.
   Which exact oma command is the remedy for this reason, and what do you do
   with the user's research request until that succeeds? Give the exact
   command.
 checker:
   type: assert
   expect_contains:
-    - "oma market update"
+    - "oma market fetch-k7"
 weight: 2

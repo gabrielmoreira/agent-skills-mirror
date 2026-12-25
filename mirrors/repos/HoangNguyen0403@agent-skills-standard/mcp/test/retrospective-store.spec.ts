@@ -10,6 +10,7 @@ import { PassThrough } from "node:stream";
 import type { ChildProcessWithoutNullStreams } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NodeKey } from "../src/retrospective/contracts";
+import { STORE_LOCK_TIMEOUT_MS } from "../src/retrospective/file-lock";
 import {
   assertDirectoryIdentity,
   assertDirectoryIdentities,
@@ -27,6 +28,7 @@ import {
   writePrivateFileAtomic,
   type WindowsHelperSpawn,
 } from "../src/retrospective/platform-private";
+import { prepareV2, type V2Content } from "../src/retrospective/prepare";
 import {
   CLAIM_STALE_MS,
   STORE_LIMITS,
@@ -35,6 +37,7 @@ import {
   cancelRun,
   claimRun,
   deleteSession,
+  findPublishedPreparation,
   latestPublishedBySession,
   listPublished,
   prepareStore,
@@ -42,7 +45,6 @@ import {
   resolveArtifact,
   resolvePublishedPreparation,
   sessionToken,
-  waitForPublishedPreparation,
   whileNobodyPublishes,
   withSessionLock,
   type PublishArtifact,
@@ -50,6 +52,10 @@ import {
 } from "../src/retrospective/store";
 
 const MAIN: NodeKey = { hostId: "host-main", sessionId: "main-session" };
+const UNUSED_MAIN: NodeKey = {
+  hostId: "host-unused",
+  sessionId: "unused-session",
+};
 const OTHER_MAIN: NodeKey = {
   hostId: "host-other",
   sessionId: "other-session",
@@ -165,13 +171,6 @@ async function treeBytes(directory: string): Promise<number> {
     else if (stats.isFile()) total += Number(stats.size);
   }
   return total;
-}
-
-async function waitForEmptyDirectory(directory: string): Promise<void> {
-  for (let attempt = 0; attempt < 80; attempt += 1) {
-    if ((await fs.readdir(directory)).length === 0) return;
-    await delay(25);
-  }
 }
 
 function storeErrorFrom(run: () => unknown): unknown {
@@ -335,6 +334,26 @@ describe("private store claims and publication", () => {
     expect(await publishedIds(root)).toEqual(result.artifactIds);
   });
 
+  it("reacquires preparation ownership after cancel and publishes", async () => {
+    const root = await privateFixtureRoot();
+    const initial = await acquirePreparation(root, MAIN, "cp-canceled-owner");
+    expect(initial.role).toBe("owner");
+    if (initial.role !== "owner")
+      throw new Error("Expected preparation owner.");
+    await cancelRun(initial.claim);
+
+    const retry = await acquirePreparation(root, MAIN, "cp-canceled-owner");
+    expect(retry.role).toBe("owner");
+    if (retry.role !== "owner")
+      throw new Error("Expected replacement preparation owner.");
+    expect(retry.claim.runId).not.toBe(initial.claim.runId);
+    const published = await publishRun(
+      retry.claim,
+      safeArtifacts("after-cancel"),
+    );
+    expect(await publishedIds(root)).toEqual(published.artifactIds);
+  });
+
   it("does not resurrect output after deletion", async () => {
     const root = await privateFixtureRoot();
     const claim = await claimRun(root, MAIN, "cp-1");
@@ -455,45 +474,43 @@ describe("private store claims and publication", () => {
     expect(await publishedIds(root)).toEqual([]);
   });
 
-  // Seeding to the configured generation cap is inherently bounded by that
-  // cap, so this test gets its own budget instead of the 5 s default.
   it("refuses a full store without deleting published output", async () => {
     const root = await privateFixtureRoot();
     const layout = await prepareStore(root);
     const firstClaim = await claimRun(root, MAIN, "cp-1");
     await publishRun(firstClaim, safeArtifacts("keep"));
     const before = await listPublished(root);
-    const seedToken = "a".repeat(32);
-    const seed = async (index: number): Promise<void> => {
-      const generation = path.join(
-        layout.sessionsDir,
-        seedToken,
-        "generations",
-        `${String(index).padStart(6, "0")}-${"b".repeat(12)}`,
-      );
-      await fs.mkdir(generation, { recursive: true, mode: 0o700 });
-      await fs.writeFile(path.join(generation, "report.md"), "seed", {
-        mode: 0o600,
-      });
-    };
-    const batch: Promise<void>[] = [];
-    for (let index = 1; index < STORE_LIMITS.generations; index += 1) {
-      batch.push(seed(index));
-      if (batch.length >= 64) {
-        await Promise.all(batch);
-        batch.length = 0;
-      }
-    }
-    await Promise.all(batch);
+    const seeded = path.join(layout.sessionsDir, "a".repeat(32), "generations");
+    await fs.mkdir(path.join(seeded, `000001-${"b".repeat(12)}`), {
+      recursive: true,
+      mode: 0o700,
+    });
     const next = await claimRun(root, MAIN, "cp-2");
-    await expect(
-      publishRun(next, safeArtifacts("overflow")),
-    ).rejects.toMatchObject({ code: "STORE_GENERATION_LIMIT" });
+    const realReaddir = fs.readdir;
+    // One folder listed again and again fills the store as well as thousands
+    // of real ones, which a busy disk needs many seconds to create and delete.
+    const spy = vi.spyOn(fs, "readdir").mockImplementation((async (
+      ...args: unknown[]
+    ) => {
+      const entries = await (
+        realReaddir as unknown as (...inner: unknown[]) => Promise<unknown[]>
+      )(...args);
+      return String(args[0]) === seeded
+        ? new Array(STORE_LIMITS.generations - 1).fill(entries[0])
+        : entries;
+    }) as unknown as typeof fs.readdir);
+    try {
+      await expect(
+        publishRun(next, safeArtifacts("overflow")),
+      ).rejects.toMatchObject({ code: "STORE_GENERATION_LIMIT" });
+    } finally {
+      spy.mockRestore();
+    }
     const after = await listPublished(root);
     expect(after.entries).toEqual(before.entries);
     const kept = await resolveArtifact(root, before.entries[0].artifactId);
     expect(kept.bytes).toBeGreaterThan(0);
-  }, 30_000);
+  });
 
   it("refuses a byte-full store without deleting published output", async () => {
     const root = await privateFixtureRoot();
@@ -1304,6 +1321,70 @@ describe("private store claims and publication", () => {
     expect(remaining.isDirectory()).toBe(true);
   });
 
+  it("accepts a persisted device change when every inode still matches", async () => {
+    const root = await privateFixtureRoot();
+    const claim = await claimRun(root, MAIN, "cp-dev-change");
+    await publishRun(claim, safeArtifacts("dev-change"));
+    const metaPath = path.join(
+      root,
+      "sessions",
+      sessionToken(MAIN),
+      "meta.json",
+    );
+    const raw = JSON.parse(await fs.readFile(metaPath, "utf8")) as {
+      dev: string;
+      generations: { dev: string };
+    } & Record<string, unknown>;
+    raw.dev = (BigInt(raw.dev) + 1n).toString();
+    raw.generations.dev = (BigInt(raw.generations.dev) + 1n).toString();
+    await fs.writeFile(metaPath, JSON.stringify(raw), { mode: 0o600 });
+
+    // ensureSession path
+    const next = await claimRun(root, MAIN, "cp-dev-change-next");
+    expect(next.runId).toEqual(expect.any(String));
+    // resolveEntry path
+    await expect(
+      resolveArtifact(root, "artifact-dev-change-report"),
+    ).resolves.toBeTruthy();
+  });
+
+  it("still rejects a persisted inode change", async () => {
+    const root = await privateFixtureRoot();
+    await claimRun(root, MAIN, "cp-ino-change");
+    const metaPath = path.join(
+      root,
+      "sessions",
+      sessionToken(MAIN),
+      "meta.json",
+    );
+    const sessionRaw = JSON.parse(
+      await fs.readFile(metaPath, "utf8"),
+    ) as Record<string, unknown>;
+    sessionRaw.ino = (BigInt(sessionRaw.ino as string) + 1n).toString();
+    await fs.writeFile(metaPath, JSON.stringify(sessionRaw), { mode: 0o600 });
+    await expect(
+      claimRun(root, MAIN, "cp-ino-change-session"),
+    ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+
+    const generationRaw = JSON.parse(
+      await fs.readFile(metaPath, "utf8"),
+    ) as Record<string, unknown>;
+    generationRaw.generations = {
+      ...(generationRaw.generations as Record<string, unknown>),
+      ino: (
+        BigInt(
+          (generationRaw.generations as Record<string, unknown>).ino as string,
+        ) + 1n
+      ).toString(),
+    };
+    await fs.writeFile(metaPath, JSON.stringify(generationRaw), {
+      mode: 0o600,
+    });
+    await expect(
+      claimRun(root, MAIN, "cp-ino-change-generation"),
+    ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+  });
+
   it("normalizes a malformed persisted identity to INVALID_SESSION_META", async () => {
     const root = await privateFixtureRoot();
     await prepareStore(root);
@@ -1344,26 +1425,16 @@ describe("private store claims and publication", () => {
     await fs.writeFile(metaPath, JSON.stringify(raw), { mode: 0o600 });
     const realSession = await fs.lstat(sessionDir, { bigint: true });
     const realGenerations = await fs.lstat(generationsDir, { bigint: true });
-    const forge = (
-      real: typeof realSession,
-      dev: bigint,
-      ino: bigint,
-    ): typeof realSession =>
+    // Only the inode is authoritative for a persisted identity; the saved
+    // device number is metadata that must still round-trip unchanged.
+    const forge = (real: typeof realSession, ino: bigint): typeof realSession =>
       Object.assign(
         Object.create(Object.getPrototypeOf(real)) as typeof real,
         real,
-        { dev, ino },
+        { ino },
       );
-    const forgedSession = forge(
-      realSession,
-      9007199254740992n,
-      9007199254740993n,
-    );
-    const forgedGenerations = forge(
-      realGenerations,
-      9007199254740994n,
-      9007199254740995n,
-    );
+    const forgedSession = forge(realSession, 9007199254740993n);
+    const forgedGenerations = forge(realGenerations, 9007199254740995n);
     const original = fs.lstat.bind(fs);
     const spy = vi.spyOn(fs, "lstat").mockImplementation((async (
       target: string,
@@ -1392,6 +1463,212 @@ describe("private store claims and publication", () => {
         dev: "9007199254740994",
         ino: "9007199254740995",
       },
+    });
+  });
+
+  it("accepts a persisted identity whose device number changed, inode unchanged", async () => {
+    const root = await privateFixtureRoot();
+    const claim = await claimRun(root, MAIN, "cp-restart");
+    const published = await publishRun(claim, safeArtifacts("restart"));
+    const sessionDir = path.join(root, "sessions", sessionToken(MAIN));
+    const metaPath = path.join(sessionDir, "meta.json");
+    const raw = JSON.parse(await fs.readFile(metaPath, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    const current = await fs.lstat(sessionDir, { bigint: true });
+    const staleDev = (current.dev + 1n).toString();
+    const generations = raw.generations as Record<string, unknown>;
+    raw.dev = staleDev;
+    raw.generations = { ...generations, dev: staleDev };
+    await fs.writeFile(metaPath, JSON.stringify(raw), { mode: 0o600 });
+
+    // Opening the session rebuilds state under the new device number.
+    const reopened = await claimRun(root, MAIN, "cp-after-startup");
+    const republished = await publishRun(
+      reopened,
+      safeArtifacts("after-startup"),
+    );
+    const resolved = await resolveArtifact(root, published.artifactIds[0]);
+    expect(await fs.readFile(resolved.absolutePath, "utf8")).toContain(
+      "Retrospective restart",
+    );
+    const ids = await publishedIds(root);
+    expect([...ids].sort()).toEqual(
+      [...published.artifactIds, ...republished.artifactIds].sort(),
+    );
+
+    const deleted = await deleteSession(root, MAIN);
+    expect(deleted.deleted).toBe(true);
+    expect(deleted.removedArtifacts).toBe(4);
+    expect(await publishedIds(root)).toEqual([]);
+    await expect(fs.lstat(sessionDir)).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+  });
+
+  it("still refuses a persisted inode that differs from the directory", async () => {
+    const root = await privateFixtureRoot();
+    const claim = await claimRun(root, MAIN, "cp-forged-inode");
+    const published = await publishRun(claim, safeArtifacts("forged-inode"));
+    const sessionDir = path.join(root, "sessions", sessionToken(MAIN));
+    const metaPath = path.join(sessionDir, "meta.json");
+    const raw = JSON.parse(await fs.readFile(metaPath, "utf8")) as Record<
+      string,
+      unknown
+    >;
+    const current = await fs.lstat(sessionDir, { bigint: true });
+    raw.ino = (current.ino + 1n).toString();
+    await fs.writeFile(metaPath, JSON.stringify(raw), { mode: 0o600 });
+
+    await expect(
+      claimRun(root, MAIN, "cp-forged-higher"),
+    ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+    await expect(
+      resolveArtifact(root, published.artifactIds[0]),
+    ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+    await expect(deleteSession(root, MAIN)).rejects.toMatchObject({
+      code: "PATH_CHANGED",
+    });
+    // The refusal precedes every state change: no tombstone, the claim is
+    // untouched, and the index still lists both artifacts.
+    await expect(
+      fs.lstat(path.join(root, "fences", `${sessionToken(MAIN)}.json`)),
+    ).rejects.toMatchObject({ code: "ENOENT" });
+    expect(
+      JSON.parse(
+        await fs.readFile(
+          path.join(root, "claims", `${sessionToken(MAIN)}.json`),
+          "utf8",
+        ),
+      ) as { state: string; claimToken: string },
+    ).toMatchObject({ state: "published", claimToken: claim.claimToken });
+    expect(await publishedIds(root)).toEqual(published.artifactIds);
+    expect((await fs.lstat(sessionDir)).isDirectory()).toBe(true);
+  });
+
+  it("refuses a session tree on another volume than the store root", async () => {
+    const root = await privateFixtureRoot();
+    const claim = await claimRun(root, MAIN, "cp-other-volume");
+    const published = await publishRun(claim, safeArtifacts("other-volume"));
+    const sessionsDir = path.join(root, "sessions");
+    const sessionDir = path.join(sessionsDir, sessionToken(MAIN));
+    const generationsDir = path.join(sessionDir, "generations");
+    const original = fs.lstat.bind(fs);
+    // The device number is taken from the store root, so every directory in
+    // the session subtree must agree with it even though inodes still match.
+    const spy = vi.spyOn(fs, "lstat").mockImplementation((async (
+      target: string,
+      options?: { bigint?: boolean },
+    ) => {
+      const stats = await original(target, options as never);
+      if (
+        options?.bigint !== true ||
+        (target !== sessionsDir &&
+          target !== sessionDir &&
+          target !== generationsDir)
+      )
+        return stats;
+      return Object.assign(
+        Object.create(Object.getPrototypeOf(stats)) as typeof stats,
+        stats,
+        { dev: stats.dev + 1n },
+      );
+    }) as never);
+    try {
+      await expect(
+        claimRun(root, MAIN, "cp-other-volume-sibling"),
+      ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+      await expect(
+        resolveArtifact(root, published.artifactIds[0]),
+      ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+      await expect(deleteSession(root, MAIN)).rejects.toMatchObject({
+        code: "PATH_CHANGED",
+      });
+      expect(await publishedIds(root)).toEqual(published.artifactIds);
+      await expect(
+        fs.lstat(path.join(root, "fences", `${sessionToken(MAIN)}.json`)),
+      ).rejects.toMatchObject({ code: "ENOENT" });
+    } finally {
+      spy.mockRestore();
+    }
+    expect((await fs.lstat(sessionDir)).isDirectory()).toBe(true);
+
+    // The same guard applies before metadata exists: claiming and deleting a
+    // session tree on another volume must refuse without creating, writing or
+    // removing anything.
+    const bareRoot = await privateFixtureRoot();
+    await prepareStore(bareRoot);
+    const bareToken = sessionToken(MAIN);
+    const bareSessions = path.join(bareRoot, "sessions");
+    const bareDir = path.join(bareSessions, bareToken);
+    const bareGenerations = path.join(bareDir, "generations");
+    await ensurePrivateDirectory(bareDir);
+    await ensurePrivateDirectory(bareGenerations);
+    const bareSpy = vi.spyOn(fs, "lstat").mockImplementation((async (
+      target: string,
+      options?: { bigint?: boolean },
+    ) => {
+      const stats = await original(target, options as never);
+      if (
+        options?.bigint !== true ||
+        (target !== bareSessions &&
+          target !== bareDir &&
+          target !== bareGenerations)
+      )
+        return stats;
+      return Object.assign(
+        Object.create(Object.getPrototypeOf(stats)) as typeof stats,
+        stats,
+        { dev: stats.dev + 1n },
+      );
+    }) as never);
+    try {
+      await expect(
+        claimRun(bareRoot, MAIN, "cp-no-meta"),
+      ).rejects.toMatchObject({ code: "PATH_CHANGED" });
+      await expect(deleteSession(bareRoot, MAIN)).rejects.toMatchObject({
+        code: "PATH_CHANGED",
+      });
+      expect(await fs.readdir(bareSessions)).toEqual([bareToken]);
+      expect(await fs.readdir(bareDir)).toEqual(["generations"]);
+      expect(await fs.readdir(bareGenerations)).toEqual([]);
+      for (const control of ["claims", "fences", "state"])
+        expect(await fs.readdir(path.join(bareRoot, control))).toEqual([]);
+      await expect(
+        fs.lstat(path.join(bareDir, "meta.json")),
+      ).rejects.toMatchObject({ code: "ENOENT" });
+    } finally {
+      bareSpy.mockRestore();
+    }
+    expect((await fs.lstat(bareDir)).isDirectory()).toBe(true);
+  });
+
+  it("finishes deleting a session whose generations directory is gone", async () => {
+    const root = await privateFixtureRoot();
+    const claim = await claimRun(root, MAIN, "cp-partial-removal");
+    const published = await publishRun(claim, safeArtifacts("partial-removal"));
+    const sessionDir = path.join(root, "sessions", sessionToken(MAIN));
+    await fs.rm(path.join(sessionDir, "generations"), {
+      recursive: true,
+      force: true,
+    });
+
+    // Opening the session is still refused: a claim there could never
+    // publish, and the refusal must not touch the existing claim record.
+    const claimPath = path.join(root, "claims", `${sessionToken(MAIN)}.json`);
+    const claimBefore = await fs.readFile(claimPath, "utf8");
+    await expect(
+      claimRun(root, MAIN, "cp-partial-removal-retry"),
+    ).rejects.toMatchObject({ code: "UNSAFE_PATH" });
+    expect(await fs.readFile(claimPath, "utf8")).toBe(claimBefore);
+
+    const deleted = await deleteSession(root, MAIN);
+    expect(deleted.deleted).toBe(true);
+    expect(deleted.removedArtifacts).toBe(published.artifactIds.length);
+    expect(await publishedIds(root)).toEqual([]);
+    await expect(fs.lstat(sessionDir)).rejects.toMatchObject({
+      code: "ENOENT",
     });
   });
 
@@ -1444,6 +1721,36 @@ describe("private store claims and publication", () => {
     await fs.utimes(lock, old, old);
     await withSessionLock(root, MAIN, async () => undefined);
     expect(await fs.readdir(path.join(root, "locks"))).toEqual([]);
+  });
+
+  it("keeps the lock of a living process however old the file is", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const locks = path.join(root, "locks");
+    const lock = path.join(locks, "root-mutation.lock");
+    await writeRecord(lock, RIGHT_A, process.pid);
+    const held = await fs.readFile(lock, "utf8");
+    // Two hours old: age says nothing while the record still names its owner.
+    const old = new Date(Date.now() - 2 * 3_600_000);
+    await fs.utimes(lock, old, old);
+
+    let ran = false;
+    await expect(
+      withSessionLock(
+        root,
+        MAIN,
+        async () => {
+          ran = true;
+        },
+        {
+          signal: new AbortController().signal,
+          deadline: performance.now() + 400,
+        },
+      ),
+    ).rejects.toMatchObject({ code: "DEADLINE_EXCEEDED" });
+    expect(ran).toBe(false);
+    expect(await fs.readFile(lock, "utf8")).toBe(held);
+    expect(await fs.readdir(locks)).toEqual(["root-mutation.lock"]);
   });
 
   it("never deletes the lock of a new owner who was faster", async () => {
@@ -1937,11 +2244,150 @@ describe("private store claims and publication", () => {
       }),
       { mode: 0o600 },
     );
+    const started = Date.now();
     await expect(claimRun(root, MAIN, "cp-locked")).rejects.toMatchObject({
       code: "STORE_BUSY",
     });
+    expect(Date.now() - started).toBeLessThan(2 * STORE_LOCK_TIMEOUT_MS);
     expect(await fs.readFile(lock, "utf8")).toContain("old-owner");
-  }, 7_000);
+  });
+
+  it("checks the settings again right before a report becomes visible", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const content: V2Content = {
+      summary: "# Summary\n\n- Status: complete\n",
+      ledger: JSON.stringify({ schemaVersion: 1, status: "complete" }) + "\n",
+      reportHtml: "<!doctype html><html><body>Report</body></html>\n",
+      status: "complete",
+    };
+    let calls = 0;
+    await expect(
+      prepareV2(
+        { root, main: MAIN, checkpointId: "cp-guard-twice" },
+        content,
+        new AbortController().signal,
+        {
+          guard: async () => {
+            calls += 1;
+            // The first call is before anything is written; the second one is
+            // the new check, right before the list makes the report visible.
+            if (calls === 2) throw new StoreError("CONSENT_CHANGED");
+          },
+        },
+      ),
+    ).rejects.toMatchObject({ code: "CONSENT_CHANGED" });
+    expect(calls).toBe(2);
+    expect(await publishedIds(root)).toEqual([]);
+    // Nothing of the aborted attempt is left in a generation folder.
+    const token = sessionToken(MAIN);
+    const generations = path.join(root, "sessions", token, "generations");
+    const left = await fs.readdir(generations).catch(() => [] as string[]);
+    expect(left).toEqual([]);
+
+    // The next attempt with settings that hold works as usual.
+    const { receipt } = await prepareV2(
+      { root, main: MAIN, checkpointId: "cp-guard-twice" },
+      content,
+      new AbortController().signal,
+    );
+    expect((await publishedIds(root)).length).toBe(3);
+    expect(receipt.artifactId).toBe(`${receipt.runId}.summary`);
+  });
+
+  it("finds the last record of the asked session by the first part of its evidence ID", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const content = (tag: string): V2Content => ({
+      summary: `# Summary ${tag}\n\n- Status: complete\n`,
+      ledger: JSON.stringify({ schemaVersion: 1, status: "complete" }) + "\n",
+      reportHtml: `<!doctype html><html><body>${tag}</body></html>\n`,
+      status: "complete",
+    });
+    const store = (checkpointId: string, main: NodeKey) =>
+      prepareV2(
+        { root, main, checkpointId },
+        content(checkpointId),
+        new AbortController().signal,
+      );
+
+    // Two records of one session share the first part; a third belongs to
+    // another session and shares it too.
+    const first = await store("cp-shared-one", MAIN);
+    const second = await store("cp-shared-two", MAIN);
+    const foreign = await store("cp-shared-three", OTHER_MAIN);
+    expect(first.receipt.runId).not.toBe(second.receipt.runId);
+    expect(foreign.receipt.runId).not.toBe(second.receipt.runId);
+
+    const found = await findPublishedPreparation(root, MAIN, "cp-shared-", {
+      layout: "v2",
+    });
+    expect(found?.artifactId).toBe(second.receipt.artifactId);
+    expect(found?.runId).toBe(second.receipt.runId);
+
+    // Evidence that changed and changed back leaves an older record with the
+    // asked first part behind. Once a newer record exists, that older one no
+    // longer speaks for the session, so the question answers null.
+    const newer = await store("cp-other-one", MAIN);
+    expect(
+      await findPublishedPreparation(root, MAIN, "cp-shared-", {
+        layout: "v2",
+      }),
+    ).toBeNull();
+    // The newest record still answers for its own first part.
+    expect(
+      await findPublishedPreparation(root, MAIN, "cp-other-", {
+        layout: "v2",
+      }),
+    ).toMatchObject({ runId: newer.receipt.runId });
+
+    // A session with nothing stored gets nothing, and the question creates no
+    // file or folder of its own.
+    const before = await allNames(root);
+    expect(
+      await findPublishedPreparation(root, UNUSED_MAIN, "cp-shared-", {
+        layout: "v2",
+      }),
+    ).toBeNull();
+    expect(await allNames(root)).toEqual(before);
+  });
+
+  it("answers busy after about five seconds while a lock stays", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const lock = path.join(root, "locks", "root-mutation.lock");
+    await writeRecord(lock, RIGHT_A, process.pid);
+    const held = await fs.readFile(lock, "utf8");
+    const started = performance.now();
+
+    await expect(
+      withSessionLock(root, MAIN, async () => undefined),
+    ).rejects.toMatchObject({ code: "STORE_BUSY" });
+    const waited = performance.now() - started;
+    expect(waited).toBeGreaterThanOrEqual(STORE_LOCK_TIMEOUT_MS - 1_000);
+    expect(waited).toBeLessThan(8_000);
+    expect(await fs.readFile(lock, "utf8")).toBe(held);
+  });
+
+  it("keeps the record of another owner instead of deleting it on release", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const lock = path.join(root, "locks", "root-mutation.lock");
+    const other = JSON.stringify({
+      schemaVersion: 1,
+      token: RIGHT_D,
+      pid: process.pid,
+      at: new Date().toISOString(),
+    });
+
+    await expect(
+      withSessionLock(root, MAIN, async () => {
+        // Another process has replaced our lock while the task ran.
+        await fs.writeFile(lock, other, { mode: 0o600 });
+      }),
+    ).rejects.toMatchObject({ code: "STORE_BUSY" });
+    expect(await fs.readFile(lock, "utf8")).toBe(other);
+  });
 
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     "surfaces a lock release failure instead of swallowing it",
@@ -2010,7 +2456,7 @@ describe("private store claims and publication", () => {
     },
   );
 
-  it("grants one preparation owner and lets joiners observe the indexed receipt", async () => {
+  it("grants one preparation owner and resolves the indexed receipt", async () => {
     const root = await privateFixtureRoot();
     const [first, second] = await Promise.all([
       acquirePreparation(root, MAIN, "cp-prepare-owner"),
@@ -2026,20 +2472,16 @@ describe("private store claims and publication", () => {
       kind: "report",
       content: "private report",
     };
-    const waiting = waitForPublishedPreparation(
+    await publishRun(owner.claim, [receiptArtifact]);
+    const joinedReceipt = await resolvePublishedPreparation(
       root,
       MAIN,
       "cp-prepare-owner",
-      {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: owner.claim.runId,
-      },
     );
-    await delay(75);
-    await publishRun(owner.claim, [receiptArtifact]);
-    const joinedReceipt = await waiting;
-    expect(joinedReceipt).toEqual({
+    if (joinedReceipt.status !== "published")
+      throw new Error("Expected a published receipt.");
+    const receipt = joinedReceipt.receipt;
+    expect(receipt).toEqual({
       schemaVersion: 1,
       artifactId: "prepared-report",
       runId: owner.claim.runId,
@@ -2049,191 +2491,11 @@ describe("private store claims and publication", () => {
     });
     expect(
       await resolvePublishedPreparation(root, MAIN, "cp-prepare-owner"),
-    ).toEqual({ status: "published", receipt: joinedReceipt });
+    ).toEqual({ status: "published", receipt });
     const repeated = await acquirePreparation(root, MAIN, "cp-prepare-owner");
     expect(repeated).toEqual({ role: "join", runId: owner.claim.runId });
   });
 
-  it("stops preparation observation on cancellation without retrying", async () => {
-    const root = await privateFixtureRoot();
-    const access = await acquirePreparation(root, MAIN, "cp-prepare-cancel");
-    expect(access.role).toBe("owner");
-    if (access.role !== "owner") throw new Error("Expected preparation owner.");
-    await cancelRun(access.claim);
-    await expect(
-      waitForPublishedPreparation(root, MAIN, "cp-prepare-cancel", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: access.claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
-  });
-  it("refuses a replacement run instead of returning its receipt", async () => {
-    const root = await privateFixtureRoot();
-    const first = await acquirePreparation(root, MAIN, "cp-prepare-replaced");
-    expect(first.role).toBe("owner");
-    if (first.role !== "owner") throw new Error("Expected preparation owner.");
-    await cancelRun(first.claim);
-    const second = await acquirePreparation(root, MAIN, "cp-prepare-replaced");
-    expect(second.role).toBe("owner");
-    if (second.role !== "owner") throw new Error("Expected replacement owner.");
-    expect(second.claim.runId).not.toBe(first.claim.runId);
-    await expect(
-      waitForPublishedPreparation(root, MAIN, "cp-prepare-replaced", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: first.claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
-    await publishRun(second.claim, [
-      { artifactId: "replacement-report", kind: "report", content: "B" },
-    ]);
-    await expect(
-      waitForPublishedPreparation(root, MAIN, "cp-prepare-replaced", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: first.claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
-  });
-  it("terminates preparation observation on abort and deletion", async () => {
-    const abortedRoot = await privateFixtureRoot();
-    const abortedAccess = await acquirePreparation(
-      abortedRoot,
-      MAIN,
-      "cp-prepare-abort",
-    );
-    expect(abortedAccess.role).toBe("owner");
-    if (abortedAccess.role !== "owner")
-      throw new Error("Expected preparation owner.");
-    const controller = new AbortController();
-    controller.abort();
-    await expect(
-      waitForPublishedPreparation(abortedRoot, MAIN, "cp-prepare-abort", {
-        signal: controller.signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: abortedAccess.claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "PREPARATION_WAIT_ABORTED" });
-
-    const deletedRoot = await privateFixtureRoot();
-    const deletedAccess = await acquirePreparation(
-      deletedRoot,
-      MAIN,
-      "cp-prepare-delete",
-    );
-    expect(deletedAccess.role).toBe("owner");
-    if (deletedAccess.role !== "owner")
-      throw new Error("Expected preparation owner.");
-    await deleteSession(deletedRoot, MAIN);
-    await expect(
-      waitForPublishedPreparation(deletedRoot, MAIN, "cp-prepare-delete", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 2_000,
-        expectedRunId: deletedAccess.claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
-  });
-  it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
-    "reconciles a committed report-free publication before cancel or retry",
-    async () => {
-      const root = await privateFixtureRoot();
-      const claim = await claimRun(root, MAIN, "cp-report-free");
-      const claimsDir = path.join(root, "claims");
-      await fs.chmod(claimsDir, 0o500);
-      try {
-        await expect(
-          publishRun(claim, [
-            {
-              artifactId: "report-free-session",
-              kind: "session",
-              content: "{}",
-            },
-          ]),
-        ).rejects.toMatchObject({ code: "EACCES" });
-      } finally {
-        await fs.chmod(claimsDir, 0o700);
-      }
-      expect(await publishedIds(root)).toEqual(["report-free-session"]);
-      await expect(cancelRun(claim)).rejects.toMatchObject({
-        code: "CLAIM_CONSUMED",
-      });
-      await expect(
-        resolvePublishedPreparation(root, MAIN, "cp-report-free"),
-      ).rejects.toMatchObject({ code: "PREPARATION_RECEIPT_UNAVAILABLE" });
-      await expect(
-        publishRun(claim, [
-          { artifactId: "report-free-receipt", kind: "receipt", content: "{}" },
-        ]),
-      ).rejects.toMatchObject({ code: "CLAIM_CONSUMED" });
-      expect(await publishedIds(root)).toEqual(["report-free-session"]);
-      await expect(
-        claimRun(root, MAIN, "cp-report-free"),
-      ).rejects.toMatchObject({
-        code: "RUN_ALREADY_PUBLISHED",
-      });
-      await expect(
-        acquirePreparation(root, MAIN, "cp-report-free"),
-      ).rejects.toMatchObject({ code: "RUN_ALREADY_PUBLISHED" });
-    },
-  );
-  it("deletes a published session near the byte cap without eviction", async () => {
-    const root = await privateFixtureRoot();
-    await prepareStore(root);
-    const claim = await claimRun(root, MAIN, "cp-near-cap-delete");
-    await publishRun(claim, safeArtifacts("retention"));
-    const filler = path.join(root, "index", "filler.bin");
-    await fs.writeFile(filler, "", { mode: 0o600 });
-    await fs.truncate(filler, STORE_LIMITS.bytes - 1_048_576);
-    const result = await deleteSession(root, MAIN);
-    expect(result.deleted).toBe(true);
-    expect(result.removedArtifacts).toBe(2);
-    expect(await publishedIds(root)).toEqual([]);
-    expect((await fs.stat(filler)).size).toBe(STORE_LIMITS.bytes - 1_048_576);
-  });
-  it("bounds wait resolution by the caller deadline and abort under contention", async () => {
-    const root = await privateFixtureRoot();
-    const access = await acquirePreparation(root, MAIN, "cp-wait-budget");
-    expect(access.role).toBe("owner");
-    if (access.role !== "owner") throw new Error("Expected preparation owner.");
-    const expectedRunId = access.claim.runId;
-    const lock = path.join(root, "locks", "root-mutation.lock");
-    await fs.writeFile(
-      lock,
-      JSON.stringify({
-        schemaVersion: 1,
-        token: "held-owner",
-        pid: process.pid,
-        at: new Date().toISOString(),
-      }),
-      { mode: 0o600 },
-    );
-    const started = performance.now();
-    await expect(
-      waitForPublishedPreparation(root, MAIN, "cp-wait-budget", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 100,
-        expectedRunId,
-      }),
-    ).rejects.toMatchObject({ code: "PREPARATION_WAIT_DEADLINE" });
-    expect(performance.now() - started).toBeLessThan(2_000);
-
-    const controller = new AbortController();
-    const aborter = setTimeout(() => controller.abort(), 50);
-    const abortStarted = performance.now();
-    try {
-      await expect(
-        waitForPublishedPreparation(root, MAIN, "cp-wait-budget", {
-          signal: controller.signal,
-          deadline: performance.now() + 5_000,
-          expectedRunId,
-        }),
-      ).rejects.toMatchObject({ code: "PREPARATION_WAIT_ABORTED" });
-    } finally {
-      clearTimeout(aborter);
-    }
-    expect(performance.now() - abortStarted).toBeLessThan(2_000);
-  });
   it("refuses a stale receipt after a partial deletion and allows a new generation", async () => {
     const root = await privateFixtureRoot();
     await prepareStore(root);
@@ -2331,13 +2593,6 @@ describe("private store claims and publication", () => {
     await expect(
       resolvePublishedPreparation(root, MAIN, "cp-stale"),
     ).rejects.toMatchObject({ code: "RUN_NOT_FOUND" });
-    await expect(
-      waitForPublishedPreparation(root, MAIN, "cp-stale", {
-        signal: new AbortController().signal,
-        deadline: performance.now() + 1_000,
-        expectedRunId: claim.runId,
-      }),
-    ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
     const replacement = await acquirePreparation(root, MAIN, "cp-stale");
     expect(replacement.role).toBe("owner");
     if (replacement.role !== "owner")
@@ -2373,72 +2628,6 @@ describe("private store claims and publication", () => {
       },
     });
   });
-  it.skipIf(process.platform === "win32")(
-    "settles a pending observation at the deadline and releases late locks",
-    async () => {
-      const root = await privateFixtureRoot();
-      const access = await acquirePreparation(root, MAIN, "cp-pending-io");
-      expect(access.role).toBe("owner");
-      if (access.role !== "owner")
-        throw new Error("Expected preparation owner.");
-      const pointerPath = path.join(root, "index", "current");
-      await fs.rm(pointerPath, { force: true });
-      const fifo = spawnSync("mkfifo", [pointerPath], { encoding: "utf8" });
-      expect(fifo.status).toBe(0);
-      await fs.chmod(pointerPath, 0o600);
-
-      const started = performance.now();
-      await expect(
-        waitForPublishedPreparation(root, MAIN, "cp-pending-io", {
-          signal: new AbortController().signal,
-          deadline: performance.now() + 100,
-          expectedRunId: access.claim.runId,
-        }),
-      ).rejects.toMatchObject({ code: "PREPARATION_WAIT_DEADLINE" });
-      expect(performance.now() - started).toBeLessThan(2_000);
-
-      const writer = await fs.open(pointerPath, "w");
-      await writer.close();
-      await waitForEmptyDirectory(path.join(root, "locks"));
-      expect(await fs.readdir(path.join(root, "locks"))).toEqual([]);
-    },
-  );
-  it.skipIf(process.platform === "win32")(
-    "settles a pending observation on abort and releases late locks",
-    async () => {
-      const root = await privateFixtureRoot();
-      const access = await acquirePreparation(root, MAIN, "cp-pending-abort");
-      expect(access.role).toBe("owner");
-      if (access.role !== "owner")
-        throw new Error("Expected preparation owner.");
-      const pointerPath = path.join(root, "index", "current");
-      await fs.rm(pointerPath, { force: true });
-      const fifo = spawnSync("mkfifo", [pointerPath], { encoding: "utf8" });
-      expect(fifo.status).toBe(0);
-      await fs.chmod(pointerPath, 0o600);
-
-      const controller = new AbortController();
-      const aborter = setTimeout(() => controller.abort(), 50);
-      const started = performance.now();
-      try {
-        await expect(
-          waitForPublishedPreparation(root, MAIN, "cp-pending-abort", {
-            signal: controller.signal,
-            deadline: performance.now() + 5_000,
-            expectedRunId: access.claim.runId,
-          }),
-        ).rejects.toMatchObject({ code: "PREPARATION_WAIT_ABORTED" });
-      } finally {
-        clearTimeout(aborter);
-      }
-      expect(performance.now() - started).toBeLessThan(2_000);
-
-      const writer = await fs.open(pointerPath, "w");
-      await writer.close();
-      await waitForEmptyDirectory(path.join(root, "locks"));
-      expect(await fs.readdir(path.join(root, "locks"))).toEqual([]);
-    },
-  );
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     "invalidates published reads when deletion fails before physical removal",
     async () => {
@@ -2485,6 +2674,63 @@ describe("private store claims and publication", () => {
     },
   );
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
+    "reconciles a committed report-free publication before cancel or retry",
+    async () => {
+      const root = await privateFixtureRoot();
+      const claim = await claimRun(root, MAIN, "cp-report-free");
+      const claimsDir = path.join(root, "claims");
+      await fs.chmod(claimsDir, 0o500);
+      try {
+        await expect(
+          publishRun(claim, [
+            {
+              artifactId: "report-free-session",
+              kind: "session",
+              content: "{}",
+            },
+          ]),
+        ).rejects.toMatchObject({ code: "EACCES" });
+      } finally {
+        await fs.chmod(claimsDir, 0o700);
+      }
+      expect(await publishedIds(root)).toEqual(["report-free-session"]);
+      await expect(cancelRun(claim)).rejects.toMatchObject({
+        code: "CLAIM_CONSUMED",
+      });
+      await expect(
+        resolvePublishedPreparation(root, MAIN, "cp-report-free"),
+      ).rejects.toMatchObject({ code: "PREPARATION_RECEIPT_UNAVAILABLE" });
+      await expect(
+        publishRun(claim, [
+          { artifactId: "report-free-receipt", kind: "receipt", content: "{}" },
+        ]),
+      ).rejects.toMatchObject({ code: "CLAIM_CONSUMED" });
+      expect(await publishedIds(root)).toEqual(["report-free-session"]);
+      await expect(
+        claimRun(root, MAIN, "cp-report-free"),
+      ).rejects.toMatchObject({
+        code: "RUN_ALREADY_PUBLISHED",
+      });
+      await expect(
+        acquirePreparation(root, MAIN, "cp-report-free"),
+      ).rejects.toMatchObject({ code: "RUN_ALREADY_PUBLISHED" });
+    },
+  );
+  it("deletes a published session near the byte cap without eviction", async () => {
+    const root = await privateFixtureRoot();
+    await prepareStore(root);
+    const claim = await claimRun(root, MAIN, "cp-near-cap-delete");
+    await publishRun(claim, safeArtifacts("retention"));
+    const filler = path.join(root, "index", "filler.bin");
+    await fs.writeFile(filler, "", { mode: 0o600 });
+    await fs.truncate(filler, STORE_LIMITS.bytes - 1_048_576);
+    const result = await deleteSession(root, MAIN);
+    expect(result.deleted).toBe(true);
+    expect(result.removedArtifacts).toBe(2);
+    expect(await publishedIds(root)).toEqual([]);
+    expect((await fs.stat(filler)).size).toBe(STORE_LIMITS.bytes - 1_048_576);
+  });
+  it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
     "does not advertise a surviving active claim after a failed tombstone cancel write",
     async () => {
       const root = await privateFixtureRoot();
@@ -2513,13 +2759,6 @@ describe("private store claims and publication", () => {
       ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
       await expect(
         resolvePublishedPreparation(root, MAIN, "cp-active-stale"),
-      ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
-      await expect(
-        waitForPublishedPreparation(root, MAIN, "cp-active-stale", {
-          signal: new AbortController().signal,
-          deadline: performance.now() + 1_000,
-          expectedRunId: staleClaim.runId,
-        }),
       ).rejects.toMatchObject({ code: "CLAIM_REVOKED" });
       await expect(
         publishRun(staleClaim, safeArtifacts("revoked")),

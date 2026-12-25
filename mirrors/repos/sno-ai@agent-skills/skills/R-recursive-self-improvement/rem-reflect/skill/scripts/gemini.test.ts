@@ -284,15 +284,17 @@ console.log(JSON.stringify({ event: 'result', result: process.env.FAKE_GEMINI ==
   }
 });
 
-test('the sno rem-reflect launcher, installed alone, finds the program in the Gemini skills folder', () => {
-  const home = tmp('gemini-only-home');
-  const installed = join(home, '.gemini', 'skills', 'rem-reflect', 'scripts');
-  mkdirSync(installed, { recursive: true });
-  writeFileSync(join(installed, 'rem-reflect.ts'), "console.log(`ran ${process.argv.slice(2).join(' ')}`);\n");
+test('the sno rem-reflect launcher, installed alone, finds the program in the Gemini skills folder or a moved Claude or Codex folder', () => {
   const bin = tmp('launcher-bin');
   copyFileSync(fileURLToPath(new URL('./rem-reflect', import.meta.url)), join(bin, 'rem-reflect'));
-  const result = spawnSync('bash', [join(bin, 'rem-reflect'), 'status'], { encoding: 'utf8',
-    env: { HOME: home, PATH: `${dirname(process.execPath)}:${SYSTEM_PATH}` } });
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout, 'ran status\n');
+  for (const [folder, moved] of [['.gemini', undefined], ['claude-work', 'CLAUDE_CONFIG_DIR'], ['codex-work', 'CODEX_HOME']] as const) {
+    const home = tmp('launcher-home');
+    const installed = join(home, folder, 'skills', 'rem-reflect', 'scripts');
+    mkdirSync(installed, { recursive: true });
+    writeFileSync(join(installed, 'rem-reflect.ts'), "console.log(`ran ${process.argv.slice(2).join(' ')}`);\n");
+    const result = spawnSync('bash', [join(bin, 'rem-reflect'), 'status'], { encoding: 'utf8',
+      env: { HOME: home, PATH: `${dirname(process.execPath)}:${SYSTEM_PATH}`, ...(moved ? { [moved]: join(home, folder) } : {}) } });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, 'ran status\n');
+  }
 });

@@ -3,7 +3,7 @@
 Slide decks, design canvases, whiteboards, spreadsheets, data dashboards, docs, animated films and design systems as folders of files that open in one local page where you view, edit
 and comment. Type `/open-artifacts slides a 6-slide pitch for this repo` (or `design …`, `whiteboard …`, `sheets …`, `data …`, `docs …`, `motion …`, `page …`).
 
-For chat in **Claude Desktop**, use the [local MCP server](#claude-desktop). The plugin instructions below are for Claude Code.
+For chat in **Claude Desktop**, use the [local MCP server](#claude-desktop). The plugin instructions below are for Claude Code, in a terminal, an IDE or the desktop app.
 
 ## Install
 
@@ -59,7 +59,22 @@ pages, tabs and scenes and switch chart metrics for saved Data tables. The read-
 artifact while it is on screen. Choose **Open in browser** to edit or comment, then **Send comments** on the card to ask
 Claude to read them.
 Cowork can share the same server. The MCP handshake selects the preview there, but we have only checked the
-card interactions in Claude Desktop chat.
+card interactions in Claude Desktop chat, and in Claude Code sessions that the card shows its first page.
+
+### Claude Code sessions in the desktop app
+
+A Claude Code session in the desktop app needs no entry in that file: the plugin's own MCP server gives it the same
+read-only preview card. The app keeps pages of this computer out of the conversation, so the card shows a picture of
+each page; **Open in browser** opens the page itself.
+
+The first page comes with the card, as it was when Claude showed it. For another page or a new picture the card asks,
+and Claude Code decides on that as on Claude's own tools, which can take a few seconds: in a session that asks before
+tools run, allow `ArtifactPreview` when it asks; it only reads. So the card asks only when you turn a page or press
+**Refresh**: press that after a change.
+
+If the card says that your app does not let pages from `127.0.0.1` show, or stays at "Preview unavailable" although
+nothing was refused, the plugin or the running Open Artifacts is an older version: [upgrade](#upgrade) and start a new
+session. Claude Code in a terminal shows no cards.
 
 ## Upgrade
 
@@ -118,7 +133,7 @@ settings. Without that, Claude Code asks before each write outside the working f
 
 | Part | File | Does |
 |---|---|---|
-| MCP server `open-artifacts` | `.mcp.json` | the `Artifact`, `ArtifactData` and `ArtifactComments` tools, through the local daemon |
+| MCP server `open-artifacts` | `.mcp.json` | the `Artifact`, `ArtifactData` and `ArtifactComments` tools, through the local daemon; in the desktop app also `ShowArtifact`, the [preview card](#claude-code-sessions-in-the-desktop-app) |
 | Skill `/open-artifacts` | `skills/open-artifacts/` | how to pick the type, create, fill, check and show an artifact; carries the daemon |
 | Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works. In the Claude desktop app a second Stop hook waits in the background and wakes an idle session when comments arrive |
 | Monitor | `monitors/monitors.json` | in the terminal, once the session has used the `/open-artifacts` skill, a notice whenever comments wait for it, so Claude reads them without you asking; a session that never uses the skill has none |

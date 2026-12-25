@@ -6,7 +6,7 @@
  */
 import type { OptionSpec, ParsedArgs } from '../../args';
 import type { Runtime } from '../../runtime';
-import { creditsHelpEn } from '../../providers/api-errors';
+import { creditsHelpEn, voiceWaysEn } from '../../providers/api-errors';
 import { accountBalance, pricingPage } from '../hosted-api';
 import { hasHostedVoice, hostedVoicePage } from '../voice/hosted';
 import { PriceNotAgreed, Wallet, type PriceItem } from '../wallet';
@@ -93,8 +93,14 @@ export const walletFor = async (rt: Runtime, args: ParsedArgs, items: readonly P
   const credits = items.reduce((n, i) => n + i.credits, 0);
   if (credits === 0) return new Wallet(max ?? 0);
   const balance = await accountBalance(rt);
-  if (balance !== undefined && balance < credits)
-    throw new VideoCommandError('Not enough credits: this needs ' + credits + ' credits and the balance is ' + balance + '. Nothing was charged; popost account shows the balance. ' + (await freeVoices(rt, items)) + creditsHelpEn(pricingPage(rt)) + '. [INSUFFICIENT_CREDITS]');
+  if (balance !== undefined && balance < credits) {
+    // A free voice the account may use comes first. Without one a voice-over has ways of its own to go on; together
+    // with other paid work both are said.
+    const free = await freeVoices(rt, items), page = pricingPage(rt);
+    const paid = items.filter((i) => i.credits > 0), speech = !free && paid.some((i) => i.kind === 'speech');
+    const ways = [...(speech && paid.every((i) => i.kind === 'speech') ? [] : [creditsHelpEn(page)]), ...(speech ? ['For the voice-over: ' + voiceWaysEn(page)] : [])].join('. ');
+    throw new VideoCommandError('Not enough credits: this needs ' + credits + ' credits and the balance is ' + balance + '. Nothing was charged; popost account shows the balance. ' + free + ways + '. [INSUFFICIENT_CREDITS]');
+  }
   const price = { credits, ...(balance !== undefined ? { balance } : {}), items: [...items] };
   if (max === undefined) throw new PriceNotAgreed(price, NEXT);
   if (credits > max) throw new PriceNotAgreed({ ...price, maxCredits: max }, OVER);

@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 41 file(s) materialized.
+Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 44 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `0xJacky/nginx-ui` — 26 default patterns, 0 followed patterns, 41 fi
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 41 |
+| Files         | 44 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -99,7 +99,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`mcp/service_tokens.go`](mcp/service_tokens.go) |
 | 39 | ✓ | [`mcp/tool_scope_test.go`](mcp/tool_scope_test.go) |
 | 40 | ✓ | [`mcp/transport_test.go`](mcp/transport_test.go) |
-| 41 | ✓ | [`mcp/variable_secret_reference_read_only_security_test.go`](mcp/variable_secret_reference_read_only_security_test.go) |
+| 41 | ✓ | [`mcp/upstream/register.go`](mcp/upstream/register.go) |
+| 42 | ✓ | [`mcp/upstream/status_test.go`](mcp/upstream/status_test.go) |
+| 43 | ✓ | [`mcp/upstream/status.go`](mcp/upstream/status.go) |
+| 44 | ✓ | [`mcp/variable_secret_reference_read_only_security_test.go`](mcp/variable_secret_reference_read_only_security_test.go) |
 
 ---
 

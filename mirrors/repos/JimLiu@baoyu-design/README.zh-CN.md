@@ -49,7 +49,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 |---|---|---|---|---|
 | **Slides** | 演示文稿支持自定义画幅，导入 PowerPoint 和 PDF 时可中断后继续，还提供幻灯片栏、总览、演讲者备注、逐项动画、转场、演示模式、可编辑图表、布局检查和多边形相框 | `project/deck.json` | PDF、PPTX、HTML、PNG | [指南](docs/types/slides.zh-CN.md) · [SKILL](artifact-types/slides/SKILL.md) |
 | **Design** | 由实时 `.dc.html` 画板组成的无限画布：界面、组件、可点击原型、便签、多页面 | `project/canvas.json` | PNG、JPEG、PDF、HTML | [指南](docs/types/design.zh-CN.md) · [SKILL](artifact-types/design/SKILL.md) |
-| **Design System** | 可搜索的品牌手册，含主题令牌、对比度检查、字体、组件预览和素材。Design、Slides、Data 和 Motion 均可安装副本 | `project/design-system.json` | 整个文件夹（.zip） | [指南](docs/types/design-system.zh-CN.md) · [SKILL](artifact-types/design-system/SKILL.md) |
+| **Design System** | 可搜索的品牌手册，含主题令牌、对比度检查、字体、独立 HTML 页面、组件预览和素材。Design、Slides、Data 和 Motion 均可安装副本 | `project/design-system.json` | 整个文件夹（.zip） | [指南](docs/types/design-system.zh-CN.md) · [SKILL](artifact-types/design-system/SKILL.md) |
 | **Whiteboard** | 多人共享的无限白板：便利贴、形状、箭头、手绘、图片、表格、嵌入网页、实时光标、计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | 多人共享的电子表格：多工作表单元格、完整公式引擎、数字格式、边框、合并单元格、带筛选的数据表、下拉菜单、复选框、条件格式、冻结与分组行列、基于单元格的图表、CSV 导入、单元格历史、用你自己的模型按一句话写公式、规则和图表 | `sheet/sheet.json` | XLSX、CSV | [指南](docs/types/sheets.zh-CN.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | 用上传文件、MCP 实时查询和计算结果制作看板与报告。可追溯来源、查找文字、分享单张图表、跟随协作者和编辑草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
@@ -143,7 +143,7 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 hooks。豆包工作的插件只有 skill：它的 agent 用命令行，你发完评论后要告诉它去看。每个应用怎样收到评论、各自测过什么，见 [plugins/README.md](plugins/README.md)。
 
 只有支持 [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) 的应用才会提供 `ShowArtifact`。
-在 [Claude Desktop](plugins/claude-code/README.md#claude-desktop)、[Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation) 和 [GitHub Copilot 桌面应用](plugins/copilot/README.md#github-copilot-desktop-app)里，你可以在只读预览卡中翻看幻灯片、画板、白板页面、标签页和场景，或查看交互式柱状图。[OpenCode Desktop](plugins/opencode/README.zh-CN.md#在-opencode-desktop-中启用预览卡片可选) 也可手动启用这张卡片。点 **Open in browser**（在浏览器打开）即可编辑或评论。
+在 [Claude Desktop](plugins/claude-code/README.md#claude-desktop)（聊天和 Claude Code 会话）、[Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation) 和 [GitHub Copilot 桌面应用](plugins/copilot/README.md#github-copilot-desktop-app)里，你可以在只读预览卡中翻看幻灯片、画板、白板页面、标签页和场景，或查看交互式柱状图。[OpenCode Desktop](plugins/opencode/README.zh-CN.md#在-opencode-desktop-中启用预览卡片可选) 也可手动启用这张卡片。点 **Open in browser**（在浏览器打开）即可编辑或评论。
 [VS Code 本地聊天](plugins/copilot/README.md#vs-code-local-chat)、[Grok Build 经典 IDE](plugins/cursor/README.md#grok-build-3354) 和 [Antigravity](plugins/antigravity/README.md) 可嵌入实时编辑器。
 
 ### 2. 作为 skill 给其他 Agent 用
@@ -192,6 +192,7 @@ Open Artifacts 默认只允许本机访问。要在另一台设备上编辑同�
 - [把作品放到站点上](docs/hosting.zh-CN.md)：站点怎么工作、该选哪一种。从这里开始。
 - [家里或办公室内网的站点](docs/hosting-lan.zh-CN.md)：不要域名，走 http。
 - [带域名的自有服务器站点](docs/hosting-server.zh-CN.md)：Docker Compose 加 Caddy、登录方式、AWS。
+- [Azure Container Apps 上的站点](docs/hosting-azure.zh-CN.md)：一个容器，加 Postgres 和 Blob Storage。
 - [Cloudflare 上的站点](docs/hosting-cloudflare.zh-CN.md)：一个 Worker，加 D1 和 Durable Objects。
   - [用 GitHub Actions 部署](docs/hosting-cloudflare.zh-CN.md#用-github-actions-部署)：用一个模板仓库部署同样的站点。
 - [连接你的电脑和 Agent](docs/connecting-agents.zh-CN.md)：`open-artifacts site add`（或 `remote add`）、发布、自动发布新建的作品、安装时的

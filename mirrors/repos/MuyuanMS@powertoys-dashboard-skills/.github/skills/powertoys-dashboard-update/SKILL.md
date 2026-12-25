@@ -57,7 +57,7 @@ Use `Get-StalePrReviewQueue.ps1` for PR discovery and
 `Get-PrReviewDispatchPlan.ps1` for assignments. Execute the plan; do not merely
 report it. Refill after completion even when the queue has not changed.
 Cloud waits use read-only status checks, not occupied heavy workers.
-Compilations share one exclusive build slot.
+Compilations share one exclusive build slot; queue small suggestion checks, not prose-only substitutions.
 Start independent assignments concurrently when agents are available: normal
 plans default to three review plus two assessment workers; drains to six plus
 two. Honor each lane's actual capacity and existing owners, refill on waits,

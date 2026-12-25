@@ -41,6 +41,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `hookDialect` | 名字或映射 | 是 | hook 格式（[见下文](#hook-方言)） |
 | `nudge` | `{ command, args, env?, envFile? }` | **否** | 在空闲会话里开启回合的命令 |
 | `start` | `{ command, args, env?, envFile?, session?, models?, modelsFrom? }` | **否** | 为没有会话拥有的作品新开一个应用会话的命令（[见下文](#start)） |
+| `link` | `HarnessLink[]` | **否** | 应用自己的链接：打开它，新建一个第一条消息已经填好的对话，由用户发送（[见下文](#link)） |
 | `generate` | `{ command, args, input, output, isolation, models?, efforts?, listModels?, knownModels?, env?, images? }` | **否** | 为页面的模型调用写文字的命令行（[见下文](#generate)） |
 | `sessionWorkspace` | `"codex-rollout"` | **否** | 没有人告知时怎么找到会话的目录 |
 | `sessionInfo` | `"antigravity"` \| `"codex"` \| `"claude-code"` | **否** | 怎么读出人认得这个会话的信息：它在应用里的标题、模型和推理强度，从这台电脑上那个应用自己的记录里读。会话处理这个作品时，Shell 顶栏、Ask 面板和页面的评论线程会显示它们，只给这台电脑上的所有者看 |
@@ -52,7 +53,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `toolNames` | `{ Artifact?, ArtifactData?, ArtifactComments? }` | 是 | harness 给工具起的名字 |
 | `source` | `shipped` \| `adapter` \| `user` | 否 | profile 的来源 |
 
-适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`、`sessionInfo`）的字段，以及 Agent 会当作命令运行的那个字段（`cli`）。它们只来自随附的文件或人自己的文件。
+适配器不能设置的，是会让 daemon 运行命令（`mcp`、`nudge`、`start`、`generate`）、打开应用（`link`）、写入某处（`skillsDir`）或读取文件（`sessionWorkspace`、`sessionInfo`）的字段，以及 Agent 会当作命令运行的那个字段（`cli`）。它们只来自随附的文件或人自己的文件。
 
 ### `cli`
 
@@ -131,6 +132,32 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 和 `nudge` 一样，`start` 只从随附的 profile 或人自己的文件（`harness add`）读取；适配器在 `hello` 里报告的 profile 带的 `start` 会被丢弃，绝不运行。
 
 随附的：`antigravity`，就是上面的例子（`agentapi new-conversation [--model=<id>] [--title=<title>] -- <text>`，通过应用的 hub 文件指向正在运行的应用）。它提供 Antigravity 自己的模型选择器里列出的那些模型（比如 Gemini 4 Neon、Carbon、Hydrogen 的各档思考强度），顺序也一样，是向应用的语言服务问来的（`GetAvailableModels` 的 `agentModelSorts`）；问不到时，提供 Antigravity 自己的几档：Flash Lite、Flash 和 Pro。命令打印的对话 id 成为所有者，之后这个对话的 hook 像其他对话一样向 daemon 登记它。在 macOS 上对 Antigravity 2.37.0 手动验证过；Windows 和 Linux 上没有验证。
+
+### `link`
+
+从外面启动不了的应用，用户怎么把作品交给它：daemon 打开应用自己的链接，应用里出现一个新对话，第一条消息已经填好，由用户在那里发送（`artifacts.start`，`adapter` 为 `"link:<name>:<id>"`，见 [Harness API](harness-api.zh-CN.md#适配器用到的其他-http-路由)）。链接本身什么都不发送；新对话接手之前，作品的所有者不变，没有所有者的仍然没有。
+
+```json
+{
+  "link": [
+    { "id": "desktop", "title": "Claude Desktop", "url": "claude://code/new?q=${text}", "maxChars": 14000 },
+    { "id": "terminal", "title": "Claude Code (terminal)", "url": "claude-cli://open?q=${text}", "maxChars": 5000 }
+  ]
+}
+```
+
+| 键 | 含义 |
+| --- | --- |
+| `id` | 这个链接在 profile 里的名字：小写字母、数字和连字符，最多 64 个字符，不能重复 |
+| `title` | 用户挑选时看到的名字，最多 100 个字符 |
+| `url` | 链接，最多 500 个字符，用的是应用自己登记的 scheme。`${text}` 恰好出现一次，是某个查询字段的整个值，会换成 URL 编码后的消息。浏览器或系统自己会打开的 scheme（`http`、`https`、`file`、`mailto`、`ssh` 等）和 Open Artifacts 自己的 scheme 都不接受 |
+| `maxChars` | 应用能接受的最长消息，500 到 100,000 个字符（默认 4,000，`HARNESS_LINK_MAX_CHARS`）。超过时不会截断：`artifacts.start` 回答 `too_large`，由用户改为复制提示词 |
+
+有一个链接不符合这个格式，整个列表都不要。只有这台电脑上有应用能打开这个 scheme 时才会列出它：macOS 问 Launch Services，Windows 看 `HKEY_CLASSES_ROOT` 下这个 scheme 的键，Linux 在有显示器时用 `xdg-mime`。查到的结果保留一分钟（`LINK_STARTERS_TTL_MS`）。能自己新开会话的应用（通过适配器或 `start`）不再列出它的链接。从别的设备登录的页面也不列，因为应用会在这台电脑的屏幕上打开。
+
+和 `start` 一样，`link` 只从随附的 profile 或用户自己的文件读取；适配器报告的 profile 里带的会被丢弃，绝不打开。daemon 设了 `OPEN_ARTIFACTS_APP_LINKS=off` 时一个都不列。
+
+随附的：`claude-code`，就是上面的例子；`codex`（`codex://new?prompt=${text}`）。在 macOS 上手动验证过终端里的 Claude Code 和 Codex；Windows 和 Linux 上没有验证。
 
 ### `agentMedia`
 

@@ -163,9 +163,10 @@ and you use the change for real. The contract lanes run nightly on `dev` (no
 browser); a red night comments the failing lanes and suspect commits once per
 new set of failing lanes. `CI` and `CodeQL` run weekly on `dev`. The pull
 request into `staging` runs nothing. The release PR into `prod` runs the
-release suite once — contract lanes, deployed smoke, browser journeys against
-staging, CI, CodeQL, scanners — and it is the only gate. In the rare case
-you want CI before a `dev` merge, add a label: `test` runs the lanes once
+release suite once — contract lanes, CI, CodeQL, scanners — and it is the
+only gate. The staging-credential jobs (deployed smoke, browser journeys
+against staging) run only on the trusted `workflow_dispatch` path. In the
+rare case you want CI before a `dev` merge, add a label: `test` runs the lanes once
 (~20 min), `preview` deploys once (~7 min) with no tests. A push re-runs
 neither. Never add them by default. `tests/unit/sandbox-workflow.test.ts` fails
 when a workflow other than `tests.yml` and `deploy-preview.yml` triggers on a
@@ -178,7 +179,7 @@ equivalent of every CI job your change touches:
 | Change touches | CI job (post-merge / release) | Run locally before the merge |
 | --- | --- | --- |
 | shared code, the API, the SDK, a migration, the runtime | `Tests` lanes nightly on `dev` and in the release suite | the package's test file, `pnpm test -- --id <ID>` |
-| browser-visible behavior | release-suite browser journeys against staging | drive the page with agent-browser |
+| browser-visible behavior | release-suite browser journeys against staging (trusted `workflow_dispatch` path) | drive the page with agent-browser |
 | `apps/api` | `Tests` `packages-api` lane → API typecheck and lint | `pnpm --filter kortix-api typecheck` and `pnpm --filter kortix-api lint` (after fixing a violation: `lint:prune`) |
 | `apps/web` | `CI` → Frontend build | `pnpm --filter ./apps/web build` |
 | `apps/kortix-sandbox-agent-server` | `CI` → Sandbox agent build | `bun run typecheck && bun run lint && bun run test:architecture` in that directory |

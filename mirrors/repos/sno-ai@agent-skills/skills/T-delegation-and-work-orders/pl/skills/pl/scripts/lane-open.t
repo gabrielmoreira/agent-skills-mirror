@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 script_dir="$(cd -- "$(dirname -- "$0")" && pwd)"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 host="$(hostname)"
 export PL_REGISTRY="$root/registry.tsv"
 export SNO_REACH_ROOT="$root/reach"
@@ -74,6 +74,32 @@ check 'a repository name keeps its full text in the address' \
 check 'the new registry holds the header and exactly one row' test "$(wc -l <"$PL_REGISTRY")" -eq 2
 check 'the new registry header names the reach_address column' test "$(head -n 1 "$PL_REGISTRY")" = \
   $'home_repo\tlane\treach_address\theartbeat_name\truntime\towning_cos\tstate\tnote'
+
+# A repository folder is not always a valid address part, and a PL can start below its root.
+for name in 'My App' $'\xe6\x88\x91\xe7\x9a\x84\xe9\xa1\xb9\xe7\x9b\xae' $'\xe6\x88\x91\xe7\x9a\x84\xe8\xae\xa1\xe5\x88\x92'; do
+  mkdir -p "$root/$name/web"
+  git -C "$root/$name" init -q
+  open_lane --repo "$root/$name/web"
+  check "opens a lane for a folder named $name, from a subfolder" test "$status" -eq 0
+  check "resolves the lane of $name" test "$(bash "$script_dir/lane-resolve.sh" --repo "$root/$name" --field addr 2>/dev/null)" = \
+    "$(tail -n 1 "$PL_REGISTRY" | cut -f3)"
+done
+check 'My App gets a lowercase address' grep -q $'^My App\tall\tpl.my-app@' "$PL_REGISTRY"
+check 'every repository has its own address' test -z "$(cut -f3 "$PL_REGISTRY" | sort | uniq -d)"
+
+# Reach takes lowercase hosts only, and a Windows machine's Linux reports an uppercase one.
+mkdir -p "$root/bin"
+printf '#!/bin/sh\necho DESKTOP-AB1\n' >"$root/bin/hostname"
+chmod +x "$root/bin/hostname"
+PATH="$root/bin:$PATH" open_lane --repo upper-host
+check 'an uppercase host name still opens a lane' test "$(cut -f3 "$root/out")" = pl.upper-host@desktop-ab1
+
+# The boot block in SKILL.md, as written, on a machine where no PL ever ran.
+awk '/# Resolve one row;/ {on = 1} /sno reach inbox --as/ {on = 0} on' "$script_dir/../SKILL.md" >"$root/boot.sh"
+mkdir -p "$root/first-pl"
+booted="$(cd "$root/first-pl" && PL_REGISTRY="$root/none/registry.tsv" PL_SKILL_DIR="$script_dir/.." \
+  bash -c 'source "$1" >/dev/null; printf "%s" "$PL_ADDR"' _ "$root/boot.sh" 2>/dev/null)" || true
+check 'the boot block opens the first lane of a new machine' test "$booted" = "pl.first-pl@$host"
 
 printf '1..%d\n' "$tests"
 [[ "$failures" -eq 0 ]] || { printf '%d failure(s)\n' "$failures" >&2; exit 1; }

@@ -408,7 +408,7 @@ const lookLike = async (rt: Runtime, video: string, typed: string, out: string):
   printJson(rt, {
     ok: true, video, like, dir: out, scale: r.scale,
     pictures: r.sheets.map((s) => ({ file: s.file, frames: s.frames.length, from: s.seconds[0] ?? 0, to: s.seconds[s.seconds.length - 1] ?? 0 })),
-    ...reviewFields(delivery, 'Hold each against the reference\'s picture of the same name in ' + like + ' (shots/NN-frames.jpg, transitions/NN.jpg, opening.jpg): the same frames, the same effects, each effect as visible as there? An effect, motion or transition the reference has and yours lacks or hides is fixed, not noted. Open a reference picture again only for a detail your notes lack. After a fix, look only at what the new render drew anew (its next names popost video look <render> --unseen) and at the worst shots of its compare: every picture opened is sent to the model.'),
+    ...reviewFields(delivery, 'Hold each against the reference\'s picture of the same name in ' + like + ' (shots/NN-frames.jpg, shots/NN-part-PP.jpg, transitions/NN.jpg, opening.jpg): the same frames, the same effects, each effect as visible as there? An effect, motion or transition the reference has and yours lacks or hides is fixed, not noted. Open a reference picture again only for a detail your notes lack. After a fix, look only at what the new render drew anew (its next names popost video look <render> --unseen) and at the worst shots of its compare: every picture opened is sent to the model.'),
     ...(r.notes.length ? { notes: r.notes } : {}),
   });
 };

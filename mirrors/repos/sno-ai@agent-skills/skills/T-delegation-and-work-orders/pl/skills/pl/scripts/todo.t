@@ -588,6 +588,11 @@ check "six concurrent writers all land, with distinct ids" six_writers_all_land
 check "no partial write is left behind" bash -c \
     'test "$(find "'"$repo"'" -maxdepth 1 -name ".TODO.md.*" | wc -l)" -eq 0'
 
+chmod 644 "$repo/TODO.md"
+"$TODO" --repo "$repo" add --name 'mode check' --prd p --state queued --decision low >/dev/null 2>&1
+check "a write keeps the board readable to those who could read it" bash -c \
+    'ls -l "'"$repo"'/TODO.md" | grep -q "^-rw-r--r--"'
+
 # --------------------------------------------------------------- missing board
 
 repo="$root/noboard"

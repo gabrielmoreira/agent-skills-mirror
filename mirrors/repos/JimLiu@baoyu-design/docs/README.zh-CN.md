@@ -44,6 +44,7 @@
 | [把作品放到站点上](hosting.zh-CN.md) | 想先弄清站点怎么工作、该选哪一种。从这里开始。 |
 | [家里或办公室内网的站点](hosting-lan.zh-CN.md) | 大家都在同一个网络里；不要域名，走 http。含 systemd、launchd 和 Docker 的配置。 |
 | [带域名的自有服务器站点](hosting-server.zh-CN.md) | VPS 或 EC2，用 Docker Compose 加 Caddy；登录方式、AWS CloudFormation、备份。 |
+| [Azure Container Apps 上的站点](hosting-azure.zh-CN.md) | 在你的 Azure 订阅里，没有服务器和磁盘要照看：Postgres、Blob Storage、托管标识。 |
 | [Cloudflare 上的站点](hosting-cloudflare.zh-CN.md) | 不想自己维护服务器：一个 Worker，加 D1 和 Durable Objects。 |
 | [连接你的电脑和 Agent](connecting-agents.zh-CN.md) | 连接电脑、发布、自动发布新建的作品、各个 Agent 应用的预设、远程 MCP、仪表盘的数据。 |
 | [插件](plugins.zh-CN.md) | 想让大家用公司账号登录，权限来自你自己的服务或一张表，按规定拒绝某些操作，或者让别的系统知道发生了什么。在 Node 和 Cloudflare 上使用插件、五个实际演练的例子，以及怎么写插件。 |
@@ -82,3 +83,4 @@
 - [packages/host/README.md](../packages/host/README.md) — Node 站点的全部设置。
 - [deploy/cloudflare/README.md](../deploy/cloudflare/README.md) — Cloudflare Worker 的内部结构、限制与费用。
 - [deploy/aws/README.md](../deploy/aws/README.md) — AWS 部署说明。
+- [deploy/azure/README.md](../deploy/azure/README.md) — Azure 模板会创建什么，以及它的参数（英文）。

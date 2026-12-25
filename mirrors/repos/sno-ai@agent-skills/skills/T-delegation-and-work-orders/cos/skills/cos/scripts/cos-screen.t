@@ -6,7 +6,7 @@ set -Eeuo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 screen="${COS_SCREEN_UNDER_TEST:-$script_dir/cos-screen.sh}"
 root="$(mktemp -d)"
-trap 'env -u TMUX TMUX_TMPDIR="$root/tmux" tmux kill-server >/dev/null 2>&1 || true; rm -r -- "$root"' EXIT
+trap 'env -u TMUX TMUX_TMPDIR="$root/tmux" tmux kill-server >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
 mkdir -p "$root/bin" "$root/tmux"
 export TMUX_TMPDIR="$root/tmux" SNO_PL_REGISTRY="$root/registry.tsv" PATH="$root/bin:$PATH"
 unset TMUX

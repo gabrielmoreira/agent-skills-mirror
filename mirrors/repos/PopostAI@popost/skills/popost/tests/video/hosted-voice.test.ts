@@ -95,3 +95,34 @@ describe('lines spoken before, side by side and once', () => {
     expect([operationKeys.length, wallet.spent]).toEqual([2, 2]);
   });
 });
+
+describe('a free voice the platform cannot speak alike, or at all', () => {
+  const free = { ...male, id: '11111111-2222-4333-8444-555555555555', name: 'Free male', defaultFor: null, creditsPer1k: 0, wordTimes: false };
+  const platform = (answer: (n: number) => Response) => {
+    let asked = 0;
+    const rt = createTestRuntime({ env: { POPOST_API_KEY: 'test-platform-credential', POPOST_BASE_URL: 'https://platform.example.test/api/open/v1' },
+      fetchHandler: async (request) => {
+        const url = new URL(request.url);
+        if (url.hostname === 'audio.example.test') return new Response(wav(), { headers: { 'content-type': 'audio/wav' } });
+        if (url.pathname.endsWith('/quote')) return Response.json({ success: true, data: { credits: 0 }, error: null });
+        return answer((asked += 1));
+      } });
+    return { rt, asked: () => asked };
+  };
+  const spoken = (variant: string) => Response.json({ success: true, data: { audioUrl: 'https://audio.example.test/line.wav', chargedCredits: 0, words: null, variant }, error: null });
+
+  it('says once that lines were spoken by different engines, also when they come from the cache', async () => {
+    const { rt } = platform((n) => spoken(n === 1 ? 'a' : 'b'));
+    await hostedSpeech(rt, free, 'One', '/work/1.wav', new Wallet(0));
+    expect(rt.err.join('')).not.toMatch(/same engine/);
+    await hostedSpeech(rt, free, 'Two', '/work/2.wav', new Wallet(0));
+    await hostedSpeech(rt, free, 'Three', '/work/3.wav', new Wallet(0));
+    await hostedSpeech(rt, free, 'Two', '/work/4.wav', new Wallet(0));
+    expect(rt.err.join('').match(/same engine/g)).toHaveLength(1);
+  });
+  it('asks once when every free voice is busy, and hands the choice to the user', async () => {
+    const { rt, asked } = platform(() => Response.json({ success: false, data: null, error: { code: 'UPSTREAM_ERROR', message: 'busy', details: { reason: 'free_voice_busy', pricingUrl: 'https://example.test/en/pricing' } } }, { status: 503 }));
+    await expect(hostedSpeech(rt, free, 'One', '/work/1.wav', new Wallet(0))).rejects.toThrow(/Every free voice is busy.*they choose.*paid-male.*example\.test\/en\/pricing.*own speech API key.*mimo\.mi\.com.*POPOST_TTS_CMD.*own recording/);
+    expect(asked()).toBe(1);
+  });
+});

@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 command_path="$(realpath -- "${1:-$(dirname -- "${BASH_SOURCE[0]}")/deliver-proof}")"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 count=0
 
 ok() { count=$((count + 1)); printf 'ok %s - %s\n' "$count" "$1"; }
@@ -214,5 +214,19 @@ status="$(cd -- "$root/bsdpath" && PATH="$root/bsd:$PATH" run see work.md 2 ../p
 grep -Eq '^\| 2 \| pass \| see: observed \| 0 \| \.\./pass/second\.txt \|' "$root/bsdpath/work.md" || fail 'evidence outside the charter folder recorded as ../pass/second.txt'
 [[ "$(PATH="$root/bsd:$PATH" run check "$root/bsdpath/work.md")" == 0 ]] || fail 'check with a BSD realpath'
 ok 'a BSD realpath records the same relative evidence path'
+
+charter parallel
+printf '# Work\n\n## Success checks\n1. a\n2. b\n3. c\n4. d\n5. e\n6. f\n' >"$root/parallel/work.md"
+for n in 1 2 3 4 5 6; do "$command_path" run "$root/parallel/work.md" "$n" -- true >/dev/null 2>&1 & done
+wait
+[[ "$(run check "$root/parallel/work.md")" == 0 ]] || fail "proofs run side by side lost rows: $(tail -n 1 "$root/out")"
+ok 'proofs run side by side all keep their rows'
+
+charter crlf
+printf '# Work\r\n\r\n## Success checks\r\n1. a\r\n\r\n## Proof\r\n\r\n## Report\r\n' >"$root/crlf/work.md"
+[[ "$(run run "$root/crlf/work.md" 1 -- true)" == 0 ]] || fail 'a charter with CRLF line endings runs'
+[[ "$(run check "$root/crlf/work.md")" == 0 ]] || fail 'a charter with CRLF line endings checks'
+! grep -qv $'\r$' "$root/crlf/work.md" || fail 'a charter with CRLF line endings keeps them'
+ok 'a charter with CRLF line endings is proven and keeps them'
 
 printf '1..%s\n' "$count"

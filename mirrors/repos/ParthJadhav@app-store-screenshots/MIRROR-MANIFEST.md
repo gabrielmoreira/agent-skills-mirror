@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followed patterns, 183 file(s) materialized.
+Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followed patterns, 187 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ParthJadhav/app-store-screenshots` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 183 |
+| Files         | 187 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -231,17 +231,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 170 | ✓ | [`skills/app-store-screenshots/template/tests/unit/element-edits.test.ts`](skills/app-store-screenshots/template/tests/unit/element-edits.test.ts) |
 | 171 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-assets.test.ts`](skills/app-store-screenshots/template/tests/unit/export-assets.test.ts) |
 | 172 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-plan.test.ts`](skills/app-store-screenshots/template/tests/unit/export-plan.test.ts) |
-| 173 | ✓ | [`skills/app-store-screenshots/template/tests/unit/locale.test.ts`](skills/app-store-screenshots/template/tests/unit/locale.test.ts) |
-| 174 | ✓ | [`skills/app-store-screenshots/template/tests/unit/manual-install.test.ts`](skills/app-store-screenshots/template/tests/unit/manual-install.test.ts) |
-| 175 | ✓ | [`skills/app-store-screenshots/template/tests/unit/placement.test.ts`](skills/app-store-screenshots/template/tests/unit/placement.test.ts) |
-| 176 | ✓ | [`skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts`](skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts) |
-| 177 | ✓ | [`skills/app-store-screenshots/template/tests/unit/project-schema.test.ts`](skills/app-store-screenshots/template/tests/unit/project-schema.test.ts) |
-| 178 | ✓ | [`skills/app-store-screenshots/template/tests/unit/sheet.test.ts`](skills/app-store-screenshots/template/tests/unit/sheet.test.ts) |
-| 179 | ✓ | [`skills/app-store-screenshots/template/tests/unit/style-lab.test.ts`](skills/app-store-screenshots/template/tests/unit/style-lab.test.ts) |
-| 180 | ✓ | [`skills/app-store-screenshots/template/tests/unit/translations.test.ts`](skills/app-store-screenshots/template/tests/unit/translations.test.ts) |
-| 181 | ✓ | [`skills/app-store-screenshots/template/tests/unit/utils.test.ts`](skills/app-store-screenshots/template/tests/unit/utils.test.ts) |
-| 182 | ✓ | [`skills/app-store-screenshots/template/tsconfig.json`](skills/app-store-screenshots/template/tsconfig.json) |
-| 183 | ✓ | [`skills/app-store-screenshots/template/vitest.config.mts`](skills/app-store-screenshots/template/vitest.config.mts) |
+| 173 | ✓ | [`skills/app-store-screenshots/template/tests/unit/export-render.test.ts`](skills/app-store-screenshots/template/tests/unit/export-render.test.ts) |
+| 174 | ✓ | [`skills/app-store-screenshots/template/tests/unit/image-cache.test.ts`](skills/app-store-screenshots/template/tests/unit/image-cache.test.ts) |
+| 175 | ✓ | [`skills/app-store-screenshots/template/tests/unit/locale.test.ts`](skills/app-store-screenshots/template/tests/unit/locale.test.ts) |
+| 176 | ✓ | [`skills/app-store-screenshots/template/tests/unit/manual-install.test.ts`](skills/app-store-screenshots/template/tests/unit/manual-install.test.ts) |
+| 177 | ✓ | [`skills/app-store-screenshots/template/tests/unit/placement.test.ts`](skills/app-store-screenshots/template/tests/unit/placement.test.ts) |
+| 178 | ✓ | [`skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts`](skills/app-store-screenshots/template/tests/unit/png-rgb.test.ts) |
+| 179 | ✓ | [`skills/app-store-screenshots/template/tests/unit/project-schema.test.ts`](skills/app-store-screenshots/template/tests/unit/project-schema.test.ts) |
+| 180 | ✓ | [`skills/app-store-screenshots/template/tests/unit/readme-quick-start.test.ts`](skills/app-store-screenshots/template/tests/unit/readme-quick-start.test.ts) |
+| 181 | ✓ | [`skills/app-store-screenshots/template/tests/unit/sheet.test.ts`](skills/app-store-screenshots/template/tests/unit/sheet.test.ts) |
+| 182 | ✓ | [`skills/app-store-screenshots/template/tests/unit/skill-scaffold.test.ts`](skills/app-store-screenshots/template/tests/unit/skill-scaffold.test.ts) |
+| 183 | ✓ | [`skills/app-store-screenshots/template/tests/unit/style-lab.test.ts`](skills/app-store-screenshots/template/tests/unit/style-lab.test.ts) |
+| 184 | ✓ | [`skills/app-store-screenshots/template/tests/unit/translations.test.ts`](skills/app-store-screenshots/template/tests/unit/translations.test.ts) |
+| 185 | ✓ | [`skills/app-store-screenshots/template/tests/unit/utils.test.ts`](skills/app-store-screenshots/template/tests/unit/utils.test.ts) |
+| 186 | ✓ | [`skills/app-store-screenshots/template/tsconfig.json`](skills/app-store-screenshots/template/tsconfig.json) |
+| 187 | ✓ | [`skills/app-store-screenshots/template/vitest.config.mts`](skills/app-store-screenshots/template/vitest.config.mts) |
 
 ---
 

@@ -44,6 +44,7 @@ Guides for putting artifacts on a **site** (a server that gives them a web addre
 | [Putting artifacts on a site](hosting.md) | You want to know how a site works and which kind to run. Start here. |
 | [A site on your home or office network](hosting-lan.md) | Everyone is on one network; no domain, plain http. Includes systemd, launchd and Docker set-ups. |
 | [A site on your own server, with a domain](hosting-server.md) | A VPS or EC2 with Docker Compose and Caddy, sign-in providers, AWS CloudFormation, backups. |
+| [A site on Azure Container Apps](hosting-azure.md) | No server and no disk to look after, in your Azure subscription: Postgres, Blob Storage, a managed identity. |
 | [A site on Cloudflare](hosting-cloudflare.md) | No server to look after: a Worker, D1 and Durable Objects. |
 | [Connecting your computers and agents](connecting-agents.md) | Connecting a computer, publishing, publishing by itself, install-time presets per agent app, remote MCP, dashboards' data. |
 | [Plugins](plugins.md) | People should sign in with your company's login, permissions should come from your own service or a table, an action must be refused by policy, or other systems must hear what happens. Using plugins on Node and Cloudflare, five worked examples, and writing one. |
@@ -83,3 +84,4 @@ Runnable code: [examples/](../examples/README.md).
 - [packages/host/README.md](../packages/host/README.md) — Every setting of the Node site.
 - [deploy/cloudflare/README.md](../deploy/cloudflare/README.md) — The Worker's internals, limits and costs.
 - [deploy/aws/README.md](../deploy/aws/README.md) — AWS deployment details.
+- [deploy/azure/README.md](../deploy/azure/README.md) — What the Azure template creates, and its parameters.

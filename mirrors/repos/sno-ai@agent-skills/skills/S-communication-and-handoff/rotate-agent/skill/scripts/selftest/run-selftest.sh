@@ -131,7 +131,7 @@ for sender in cursor openclaw gemini; do
     rc=0
     out=$("$script" --from "$sender" "${opts[@]}" --cwd "$REPO" --quota-cmd "$FAKE" 2>&1) || rc=$?
     check "${script##*/} names the unrouted sender $sender" "2 ${script##*/}: $expected" "$rc $out"
-    check "${script##*/} does not read quota for $sender" '0' "$(wc -l <"$QUOTA_LOG")"
+    check "${script##*/} does not read quota for $sender" '0' "$(wc -l <"$QUOTA_LOG" | tr -d ' ')"
   done
 done
 # The agy routing id launches the gemini Reach seat kind.
@@ -159,6 +159,10 @@ for pair in 'grok opencode' 'opencode grok'; do
   out=$(SNO_REACH_STATE_ROOT="$TMP/reach" PATH="$GF:/usr/bin:/bin" "$PREFLIGHT" --from "$sender" --to "$receiver" --cwd "$REPO" --quota-cmd "$FAKE" || true)
   check "preflight routes $sender to $receiver" "OK receiver-command|reach spawn $receiver --as preflight.rotate-agent@" "$(grep -m1 receiver-command <<<"$out")|$(cat "$SPAWN_LOG")"
 done
+: >"$SPAWN_LOG"; : >"$QUOTA_LOG"
+SNO_REACH_STATE_ROOT="$TMP/reach" PATH="$GF:/usr/bin:/bin" "$PREFLIGHT" --from grok --to opencode --model free-model --provider opencode --cwd "$REPO" --quota-cmd "$FAKE" >/dev/null 2>&1 || true
+check "preflight reads and starts OpenCode as provider/model" '--agent opencode --json --model opencode/free-model|--window --model opencode/free-model' \
+  "$(tail -n1 "$QUOTA_LOG")|$(grep -o -e '--window.*' "$SPAWN_LOG")"
 cat >"$GF/unreadable-quota" <<'SH'
 #!/usr/bin/env bash
 case "$2:$QUOTA_TEST_SIDE" in

@@ -57,8 +57,8 @@ Explain an observed failure and its remedy, never reject an unfamiliar terminal 
 Options, only when the person names them: `join-talk.sh review.example-repo@host1` picks the address;
 `--name "Mac Coder"` picks the display name and derives `maccoder.agent@<host>`.
 The display name is preserved. The call name is lowercased and removes whitespace and characters
-outside Reach's address alphabet (letters, digits and hyphens). Without `--name`, the repository
-name supplies the display name. Another terminal using the same call name gets a numeric suffix,
+outside Reach's address alphabet (letters, digits and hyphens); it starts with `seat` when no letter
+comes first and is cut to 30 characters. Without `--name`, the repository name supplies the display name. Another terminal using the same call name gets a numeric suffix,
 such as `maccoder-2.agent@<host>`. An explicit address is used as given.
 
 ## After joining

@@ -21,8 +21,10 @@
 #  10. SCM & commit rules        scm
 #  11. Skill overrides           video, image, voice, hwp, pdf, scholar, diagram, market
 #  12. Refactor guard hook       refactor_guard
+#  13. Role guard hook           role_guard
 #
-# Full schema: web/docs/guide/per-agent-models.md
+# Every key:              https://firstfluke.com/oh-my-agent/docs/guide/configuration-reference/
+# A model for each agent: https://firstfluke.com/oh-my-agent/docs/guide/per-agent-models/
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. Global preferences
@@ -139,16 +141,19 @@ providers:
 model_preset: auto
 
 # Per-agent override (optional) — shallow-merged on top of the preset entry.
-# Agent ids: architecture, design, qa, pm, backend, frontend, mobile,
-#            db, debug, refactor, docs, tf-infra, explore, eval
+# Agent ids: architecture, design, qa, judge, pm, engineer, backend, frontend,
+#            mobile, db, debug, refactor, docs, tf-infra, explore, eval
 # Each AgentSpec accepts:
 #   model:    "<owner>/<slug>"  required.  Slugs follow OpenRouter convention
 #             (https://openrouter.ai/models). Only models whose owning vendor
 #             ships a forkable CLI (antigravity, claude, codex, qwen) are usable —
-#             API-only entries (api_only: true) are skipped. Custom slugs go
-#             in `models:` below. "<provider>/<model-id>" routes the role
-#             through a `providers.<name>` LLM provider instead (see section 1).
-#   effort:   none | low | medium | high | xhigh   (ignored for cli-session models like Claude)
+#             API-only entries (api_only: true) are skipped. A Claude or Codex
+#             name that OMA does not know goes to the CLI as written; other
+#             custom slugs go in `models:` below. "<provider>/<model-id>" routes
+#             the role through a `providers.<name>` LLM provider instead (see
+#             section 1).
+#   effort:   none | low | medium | high | xhigh   (for Claude Code read by
+#             `oma agent spawn` and `oma agent review` only)
 #   thinking: true | false                          (vendor-dependent)
 #   memory:   user | project | local                (per-agent memory tier)
 #
@@ -159,16 +164,17 @@ model_preset: auto
 #   default: { effort: medium, cli: codex }
 #
 # `eval` below pins skill-eval dispatch (`oma skill eval --live`) to
-# `anthropic/claude-sonnet-5-5` for consistent benchmark/eval grading
+# `anthropic/claude-sonnet-5-6` for consistent benchmark/eval grading
 # (antigravity external dispatch runs over `agy acp`). Add your own entries
 # alongside it, e.g.
 #   backend: { model: openai/gpt-6.1-terra, effort: high }
 agents:
   eval:
-    model: anthropic/claude-sonnet-5-5
+    model: anthropic/claude-sonnet-5-6
 
 # Inline custom model slugs (optional) — the home for any slug not in the
-# built-in registry. `cli_model` must be the exact id the CLI itself accepts:
+# built-in registry, except Claude and Codex ones, which need no entry.
+# `cli_model` must be the exact id the CLI itself accepts:
 # for antigravity that is an `agy models` display name, not a slug
 # (`gemini-3.8-flash` is rejected). `cli_model` and
 # `supports.native_dispatch_from` are read by `oma agent spawn` only.
@@ -219,7 +225,6 @@ agents:
 # .agents/state/memories/session-cost-{sessionId}.md. Omit to disable.
 #
 # All keys optional. Omitting a key leaves that dimension uncapped.
-# Schema source: cli/io/session-cost.ts (loadQuotaCap / normalizeQuotaCap).
 #
 # session:
 #   quota_cap:
@@ -244,8 +249,7 @@ agents:
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # Tunes the project-local memory sweep. CLI flags (--keep / --max-age-days)
-# override these; these override the built-in defaults. Schema source:
-# cli/commands/memory/memory/gc.ts (loadMemoryGcConfig).
+# override these; these override the built-in defaults.
 #
 # memory:
 #   gc:
@@ -442,8 +446,7 @@ scm:
 # Precedence: shipped defaults < this file < env < flags
 
 # ── video (oma-video) ────────────────────────────────────────────────────────
-# Brief → script → assets → render. Defaults: DEFAULT_VIDEO_CONFIG in
-# cli/commands/video/config.ts.
+# Brief → script → assets → render.
 # video:
 #   default_output_dir: .agents/results/videos
 #   default_mode: shorts            # shorts | explainer | demo
@@ -451,7 +454,7 @@ scm:
 #   default_locale: en
 #   default_captions: tiktok
 #   default_visual: auto
-#   default_voice: none
+#   default_voice: none             # none | a Voicebox or VoiceStudio voice
 #   default_music: none
 #   default_compositor: hyperframes
 #   default_timeout_sec: 600
@@ -483,11 +486,10 @@ scm:
 #     check_interval_min: 60        # 0 = check on every compose
 
 # ── image (oma-image) ────────────────────────────────────────────────────────
-# Image generation across codex / antigravity / pollinations. Defaults:
-# DEFAULTS in cli/commands/image/config.ts.
+# Image generation across codex / antigravity / pollinations.
 # image:
 #   default_output_dir: .agents/results/images
-#   default_vendor: auto            # auto | codex | antigravity | pollinations
+#   default_vendor: auto            # auto = the first that works | codex | antigravity | pollinations | all
 #   default_size: 1024x1024
 #   default_quality: auto
 #   default_count: 1
@@ -509,32 +511,32 @@ scm:
 
 # ── voice (oma-voice) ────────────────────────────────────────────────────────
 # Local TTS / STT via Voicebox or VoiceStudio. `backend: auto` uses the first
-# healthy one (Voicebox, then VoiceStudio); oma-video narration follows the
-# same setting. Profile names come from
-# the selected backend; both ship as null and must be set per machine, so
-# this is the section most worth filling in.
+# healthy one (Voicebox, then VoiceStudio), and oma-video uses the same one.
+# The voice of a video is video.default_voice, not a profile from here.
+# Profile names come from the selected backend; both ship as null and must be
+# set per machine, so this is the section most worth filling in.
 # voice:
 #   backend: auto                   # auto | voicebox | voicestudio
 #   notification_profile: null
-#   asset_profile: null
+#   asset_profile: null             # /oma-voice only
 #   output_dir: .agents/results/voice
 #   auto_notify_after_sec: 60       # null disables auto-notification
-#   max_tts_chars: 5000
+#   max_tts_chars: 5000           # optional: ask above this length
 #   max_stt_minutes: 30
 
 # ── hwp (oma-hwp) ────────────────────────────────────────────────────────────
-# HWP / HWPX / HWPML → Markdown via kordoc. The advertised input formats stay
+# HWP / HWPX / HWPML / DOCX / XLSX / PPTX → Markdown via kordoc. The advertised input formats stay
 # in the skill config; they are scope, not preference.
 # hwp:
 #   format: markdown                # markdown | json | chunks
 #   version:
 #     channel: latest               # latest | pinned
-#     pinned: "4.7.3"
+#     pinned: "<version>"
 #   output:
 #     default_location: same_dir    # same_dir | cwd
 
 # ── pdf (oma-pdf) ────────────────────────────────────────────────────────────
-# PDF → Markdown via opendataloader-pdf.
+# PDF → Markdown via opendataloader-pdf; kordoc reads Korean and English scans.
 # pdf:
 #   format: markdown
 #   image_output: "off"             # off | embedded | external
@@ -562,8 +564,7 @@ scm:
 # Claude plugin cache. Engine config and
 # API keys live in ~/.config/last30days/ (owned by the upstream setup wizard).
 # Inspect with `oma market resolve --json`; force a refresh with
-# `oma market update`. Defaults: DEFAULT_MARKET_CONFIG in
-# cli/commands/market/resolve.ts.
+# `oma market update`.
 # market:
 #   path: null                      # explicit engine dir (pin)
 #   python: null                    # Python ≥ 3.12 interpreter; else LAST30DAYS_PYTHON,
@@ -589,3 +590,18 @@ scm:
 # refactor_guard:
 #   enabled: false
 #   max_lines: 500
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 13. Role guard hook (role-guard)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# In Claude Code and Codex, the roles that only review or research
+# (`qa-reviewer`, `design-reviewer`, `judge`, `research-explorer`) cannot edit a
+# file of the project, and no role can edit `.agents/`, because `oma update`
+# replaces its files. Their results in `.agents/results/` and `.agents/state/`
+# stay allowed. An edit through a shell command is not seen.
+# Handler: `.agents/hooks/core/role-guard.ts`.
+#
+# On by default. Turn it off when your agents develop what is in `.agents/`.
+# role_guard:
+#   enabled: true

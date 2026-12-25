@@ -152,6 +152,23 @@ grep -q 'step one finished' "$record" || fail 'agent-written text survives'
 ok 'refresh rewrites only the machine record'
 
 # the record file may live inside the checkout without disturbing verify
+git init -q "$repo/nested"
+printf 'one\n' >"$repo/nested/file.txt"
+(cd -- "$repo" && "$command_path" "$root/nested.md" >/dev/null)
+[[ "$(run --verify "$root/nested.md")" == 0 ]] || fail 'unchanged nested repository matches'
+printf 'two\n' >"$repo/nested/file.txt"
+[[ "$(run --verify "$root/nested.md")" == 1 ]] && grep -qx 'DRIFT changed: nested/' "$root/out" || fail 'a change inside a nested repository or submodule is drift'
+rm -rf -- "$repo/nested"
+ok 'a nested repository is compared by its content'
+
+if (( $(id -u) != 0 )); then
+    printf 'private\n' >"$repo/unreadable.txt"
+    chmod 000 "$repo/unreadable.txt"
+    [[ "$(cd -- "$repo" && run "$root/unreadable.md")" == 0 ]] && grep -Fqx -- '- ?? unreadable.txt sha256:-' "$root/unreadable.md" || fail 'a file this user cannot read stopped the record'
+    rm -f -- "$repo/unreadable.txt"
+    ok 'a file this user cannot read is listed without a hash'
+fi
+
 inside="$repo/progress-inside.md"
 (cd -- "$repo" && "$command_path" "$inside" >/dev/null 2>&1)
 status="$(run --verify "$inside")"
@@ -200,6 +217,10 @@ status="$(cd -- "$repo" && run --repo '' "$empty_repo_record")"
 [[ "$status" == 2 && ! -s "$root/out" ]] || fail "empty --repo exits 2 with no stdout (got $status)"
 awk 'END { exit !(NR == 1 && /^usage:/) }' "$root/err" || fail 'empty --repo prints one usage line on stderr'
 [[ ! -e "$empty_repo_record" && ! -e "$empty_repo_record.lock" ]] || fail 'empty --repo creates neither record nor lock'
+status="$(cd -- "$repo" && run "$root/empty")"
+[[ "$status" == 2 && ! -s "$root/out" ]] || fail "a folder as the record exits 2 with no stdout (got $status)"
+cmp -s "$root/err" <(printf 'handoff-checkpoint: the record is a folder, not a file: %s\n' "$root/empty") || fail 'a folder as the record prints one exact error line'
+[[ ! -e "$root/empty.lock" ]] || fail 'a folder as the record leaves no lock'
 ok 'unusable input exits 2 with one line'
 non_git
 locked_write

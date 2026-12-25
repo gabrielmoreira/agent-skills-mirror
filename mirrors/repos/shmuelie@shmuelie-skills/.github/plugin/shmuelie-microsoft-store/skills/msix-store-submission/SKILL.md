@@ -28,25 +28,36 @@ in `Package.appxmanifest`:
     <DisplayName>App Name</DisplayName>
     <PublisherDisplayName>Publisher Name</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
+    <uap17:UpdateWhileInUse>defer</uap17:UpdateWhileInUse>
 </Properties>
 
 <mp:PhoneIdentity PhoneProductId="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-                  PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+                  PhonePublisherId="YYYYYYYY-YYYY-YYYY-YYYY-YYYYYYYYYYYY" />
 ```
 
 ### Key Fields
 | Field | Source | Notes |
 |-------|--------|-------|
-| `Identity Name` | Partner Center → App identity | Format: `<PublisherId>.<AppName>` (e.g., `56889Shmuelie.ModernMeeter`) |
-| `Identity Publisher` | Partner Center → App identity | CN from your publisher certificate (a GUID) |
-| `PublisherDisplayName` | Partner Center → Account settings | Must match exactly (e.g., `Shmuelie`) |
-| `PhoneProductId` | Partner Center → App identity | A real GUID assigned to your app |
+| `Identity Name` | Partner Center → App identity | Format: `<PublisherId>.<AppName>` (e.g., `12345Publisher.AppName`) |
+| `Identity Publisher` | Partner Center → App identity | `CN=<PublisherGuid>` from your publisher certificate |
+| `PublisherDisplayName` | Partner Center → Account settings | Must match exactly |
+| `PhoneProductId` | Partner Center → App identity | Real app GUID assigned by Partner Center |
+| `PhonePublisherId` | Partner Center → App identity | Real publisher GUID matching `CN=<PublisherGuid>` (not an all-zeros placeholder) |
 | `Identity Version` | You set this | Must be 4-part: `x.y.z.0` |
+| `uap17:UpdateWhileInUse` | Manifest `<Properties>` | Set to `defer` so Store auto-updates do not abruptly terminate running background servers, CLI sessions, or tray apps |
+
+### Packaged Full-Trust & CLI Application Declarations
+- On `<Application>`, declare `EntryPoint="Windows.FullTrustApplication"`,
+  `uap10:TrustLevel="mediumIL"`, and `uap10:RuntimeBehavior="packagedClassicApp"`.
+- For pure CLI / headless apps invoked through `windows.appExecutionAlias`, set
+  `AppListEntry="none"` on `<uap:VisualElements>` and explain the alias launch
+  steps in `notesForCertification`.
 
 ### Common Mistakes
 - Using placeholder values (`CN=MyApp`) — Store rejects packages with wrong publisher.
-- Forgetting `PhoneProductId` — use the GUID from Partner Center, not a dummy.
+- Leaving `PhoneProductId` or `PhonePublisherId` as dummy/all-zero GUIDs — align both with Partner Center and validate parity in `Test-StoreListing.ps1`.
 - `PublisherDisplayName` mismatch — must be identical to your Partner Center account name.
+- Emitting both `Square44x44Logo.png` and `Square44x44Logo.scale-100.png` — keep the unsuffixed base filename as `scale-100` to avoid duplicate MakePri `scale-100` candidates.
 
 ## Signing Configuration
 
@@ -153,10 +164,28 @@ package at install time unless you strip it.
   `version="..."` will corrupt `<?xml version="1.0"?>`, `MinVersion`, or
   `MaxVersionTested`.
 
-### Symbols, Deterministic Builds & Third-Party Notices
+### Symbols, Deterministic Builds, Native AOT CLI Packaging & Third-Party Notices
+- **Native AOT console `Exe` MSIX packaging**: the Windows App SDK only
+  auto-enables the publish output group for `WinExe` apps. For a console
+  `OutputType=Exe` published with `dotnet publish -p:PublishAppxPackage=true`,
+  enable the publish output group explicitly and reference only the MSIX build
+  tooling (without bundling the WinUI runtime):
+  ```xml
+  <PropertyGroup>
+      <IncludePublishItemsOutputGroup Condition="'$(PublishAppxPackage)' == 'true'">true</IncludePublishItemsOutputGroup>
+      <DefaultItemExcludes>$(DefaultItemExcludes);AppPackages\**;BundleArtifacts\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+      <PackageReference Include="Microsoft.WindowsAppSDK.Base">
+          <ExcludeAssets>runtime;native;contentFiles</ExcludeAssets>
+      </PackageReference>
+  </ItemGroup>
+  ```
 - **Native AOT `.appxsym` parity**: for `PublishAot=true` builds, pack the
   **actual Native AOT publish PDB** matching the packaged native `.exe` into
-  `.appxsym` for both `x64` and `arm64` inside the Store `.msixupload`.
+  `.appxsym` for both `x64` and `arm64` inside the Store `.msixupload`, and
+  assert in CI that `.msixupload` contains `1` `.msixbundle` and `2` `.appxsym`
+  entries.
 - **Strip private source paths (including Native AOT PDBs)**: enable
   `<Deterministic>true</Deterministic>`, `<PathMap>`,
   `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>`, and native
@@ -168,8 +197,10 @@ package at install time unless you strip it.
   NuGet and native dependencies in the package payload before public/Store
   release.
 - **Store release-notes contract**: keep plain-text release notes in
-  `store/release-notes/vX.Y.Z.txt` and enforce **<= 1,500 characters** in CI
-  before tagging a release.
+  `store/release-notes/vX.Y.Z.txt` (drafted with `scripts/New-StoreReleaseNotes.ps1`
+  from `CHANGELOG.md`) and enforce **<= 1,500 characters** in CI before tagging
+  a release. Reuse the exact file as both the GitHub Release body and Partner
+  Center "What's new" text.
 
 ## Solution Configuration
 
@@ -233,10 +264,22 @@ jobs:
   pushed tag (`vX.Y.Z` minus `v`), `.csproj` / `Directory.Build.props`
   `<Version>`, and `Package.appxmanifest` `<Identity Version>` (`X.Y.Z.0`) all
   match before building.
-- **Release artifacts & provenance**: pack the combined `x64` + `ARM64`
-  `.msixbundle` and real publish-PDB `.appxsym` files into `.msixupload`, emit
-  `SHA256SUMS.txt`, and attach SLSA provenance via
-  `actions/attest-build-provenance` (`id-token: write`, `attestations: write`).
+- **Release artifacts, baseline & automated Partner Center submission**: pack
+  the combined `x64` + `ARM64` `.msixbundle` and real publish-PDB `.appxsym`
+  files into `.msixupload` (verifying 1 `.msixbundle` + 2 `.appxsym` entries),
+  resolve the prior stable release's `*_store-listing.zip` across paginated
+  releases (`per_page=100`) to build a delta listing bundle and compute
+  `IS_LATEST_STABLE`, emit `SHA256SUMS.txt` + SLSA provenance via
+  `actions/attest-build-provenance` (`id-token: write`, `attestations: write`),
+  and submit both `.msixupload` and listing deltas via the Partner Center
+  Submission API (`scripts/Ci/Submit-MicrosoftStore.mjs` with release-intent
+  gating and `targetPublishMode=Manual`) rather than package-only `msstore publish`
+  (see `store-listing-automation`).
+- **Store install & verification docs**: publish a `docs/install-from-store.md`
+  page documenting unambiguous WinGet Store installation
+  (`winget install --id <StoreProductId> --source msstore`) and post-install
+  verification (`winget show --id <StoreProductId> --source msstore` and
+  `Get-AppxPackage -Name '<PackageIdentityName>'`).
 - **GitHub Actions artifact storage trap**: dual-arch `.msix` and `.msixupload`
   artifacts quickly exhaust private-repository Actions storage under the 90-day
   default retention. Always set an explicit short `retention-days` (e.g., `7`–`14`)

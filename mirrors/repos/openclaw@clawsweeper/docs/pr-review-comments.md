@@ -59,6 +59,10 @@ thread resolution, not ordinary issue comments. When that cursor changes, apply
 logs `reviewed_pr_activity_cursor_drift` with the expected and two observed
 version/count/digest cursors, distinguishing stable drift from a change between
 reads. It never logs review bodies and still refuses publication on drift.
+GitHub's GraphQL API can intermittently return `null` for a review commit that a
+force-push made unreachable. The cursor reader fills those commit IDs from the
+REST reviews and comments endpoints before hashing, so unchanged activity does
+not count as drift. It makes those extra requests only when a commit is missing.
 
 When a restricted review records a security concern or asks for security attention,
 its public comment asks a maintainer to discuss the details privately. It includes
@@ -328,7 +332,9 @@ merge, and why not yet" in this order:
    and after, an `Example:` block shows that concrete case under the summary.
 3. `## Merge readiness` leads with one dynamic plain-language outcome, the
    number of real items remaining, a short bottom line, priority, the reviewed
-   head, and an owner-decision pointer only when a decision packet exists. A PR
+   head, and an owner-decision pointer only when a decision packet exists.
+   When author policy waives a proof gap, the comment omits the reviewer's
+   bottom line because it can still ask for that proof. A PR
    whose only open hold is that decision reads
    `⏳ Ready, awaiting maintainer decision` with no remaining items: the
    decision is the owner's work, not a defect in the PR.

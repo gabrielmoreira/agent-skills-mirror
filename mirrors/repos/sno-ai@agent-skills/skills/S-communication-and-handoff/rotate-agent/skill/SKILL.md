@@ -58,6 +58,10 @@ or process before treating it as dead.
 
 ## Watchman: arm, read, act
 
+Run `join-talk` first and put `SNO_REACH_ADDR=<your address>` before every `sno reach call`: a Codex
+receiver often answers by mail, and mail to a watchman without an address is refused. The preflight and
+`rotate-agent-resume` find that address and read such an answer themselves.
+
 The scripts ship under this skill's `scripts/`; use their full paths or put them on PATH.
 Test a candidate from the handoff pick before arming:
 
@@ -147,8 +151,8 @@ to hand off. `restored=no` means all next-agent candidates use resume from disk.
 For a next-agent candidate, map `claude-code` to launch kind `claude` and `agy` to
 `gemini` (Antigravity CLI). The other launch kinds match their ids. Pass `--model M` and the raw
 `--provider P` to `sno reach spawn`, always with `--window`. Launch Grok with
-`sno reach spawn grok` and OpenCode with `sno reach spawn opencode`;
-OpenCode's vendor is the provider in the selected model id.
+`sno reach spawn grok` and OpenCode with `sno reach spawn opencode --model P/M` (one
+argument, no `--provider`); OpenCode's vendor is the provider in the selected model id.
 
 When A can answer, send the order:
 
@@ -158,7 +162,7 @@ sno reach call <A-seat> "ROTATE: run the handoff skill now; receiver kind <kind>
 
 The handoff skill verifies readiness without writes. Hermes readiness
 must be attributed using `rotate-agent-answer-provider --agent <agent> --seat <B-seat>
---receipt <REACH-RECEIPT-id>` with the call's `deliveryReceipt`. No provider or a
+--latest`, right after the answer. No provider or a
 wrong provider fails that candidate before A releases. Claude Code, Codex and Grok have fixed vendors. Use the selected Antigravity model to identify its vendor.
 For OpenCode, get B's session ID from `.opencode_session` in `<state>/<B>/reachable.json`, where
 `<state>` is Reach's state root `${SNO_REACH_ROOT:-~/.local/state/sno-reach}`.
@@ -215,4 +219,4 @@ under that state path; another handoff uses a fresh label and state path.
 
 If every candidate fails, report `HOLD no-candidate`; A continues when still able.
 Do not make a blind read or a changed model name into success. Hermes provider
-comes from the last successful API call in the receipt's turn span. Unknown attribution is failure, and independent work continues.
+comes from the seat's last successful API call. Unknown attribution is failure, and independent work continues.

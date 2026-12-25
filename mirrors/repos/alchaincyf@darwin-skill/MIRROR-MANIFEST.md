@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `alchaincyf/darwin-skill` — 26 default patterns, 4 followed patterns, 5 file(s) materialized.
+Mirror of `alchaincyf/darwin-skill` — 26 default patterns, 4 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `alchaincyf/darwin-skill` — 26 default patterns, 4 followed patterns
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 5 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,7 +54,7 @@ Mirror of `alchaincyf/darwin-skill` — 26 default patterns, 4 followed patterns
 - `references/v3-evidence.md`
 - `references/eval-protocol.md`
 - `references/runtime-neutrality.md`
-- `references/skilllens-evidence.md`
+- `references/rubric.md`
 
 ## File Index
 
@@ -62,11 +62,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`SKILL.md`](SKILL.md) |
-| 2 | → | [`references/eval-protocol.md`](references/eval-protocol.md) |
-| 3 | → | [`references/runtime-neutrality.md`](references/runtime-neutrality.md) |
-| 4 | → | [`references/skilllens-evidence.md`](references/skilllens-evidence.md) |
-| 5 | → | [`references/v3-evidence.md`](references/v3-evidence.md) |
+| 1 | ✓ | [`references/skilllens-evidence.md`](references/skilllens-evidence.md) |
+| 2 | ✓ | [`SKILL.md`](SKILL.md) |
+| 3 | → | [`references/eval-protocol.md`](references/eval-protocol.md) |
+| 4 | → | [`references/rubric.md`](references/rubric.md) |
+| 5 | → | [`references/runtime-neutrality.md`](references/runtime-neutrality.md) |
+| 6 | → | [`references/v3-evidence.md`](references/v3-evidence.md) |
 
 ---
 

@@ -48,7 +48,7 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | --- | --- |
 | Slides | `packages/slides-core`, `packages/slides-editor` |
 | Design | `packages/design-core`, `packages/design-editor`, `packages/dc` (`.dc.html` format & `support.js` runtime) |
-| Design System | `packages/design-system-core`, `packages/design-system-editor` |
+| Design System | `packages/design-system-core`, `packages/design-system-editor` (a folder of `src/` holds one feature, its view, state and rules together; `test/layers.test.ts` keeps the rules free of React, the stores and the host) |
 | Whiteboard | `packages/whiteboard-core`, `packages/whiteboard-editor` |
 | Sheets | `packages/sheets-core`, `packages/sheets-editor` |
 | Data | `packages/data-core`, `packages/data-editor` |
@@ -608,8 +608,10 @@ when its controller is released, another replaces it or the page reloads.
     If the extension lists `mimeTypes` it must include `text/html;profile=mcp-app`. In `packages/daemon/src/mcp-app.ts`,
     `clientAppMode` selects a read-only preview for `clientInfo.name` equal to `codex-mcp-client` (Codex Desktop),
     `github/autopilot` (GitHub Copilot desktop app), `claude-ai` (Claude Desktop chat), `local-agent-mode-<server>`
-    (Claude's shared Cowork and Code process) or `opencode`. Other MCP Apps clients get the live view, including
-    VS Code local chat, Grok Build's classic IDE and Antigravity.
+    (servers the Claude desktop app runs itself, for Cowork and Code), `claude-code` (Claude Code, which runs its plugins'
+    servers; it declares the extension in the desktop app's sessions and not in a terminal) or `opencode`. The Claude
+    desktop app takes only `https` origins with a domain name in `frameDomains`, so the live view cannot show there.
+    Other MCP Apps clients get the live view, including VS Code local chat, Grok Build's classic IDE and Antigravity.
     The stdio bridge remembers this choice from `initialize` and sends `X-Open-Artifacts-UI: 1` and
     `X-Open-Artifacts-Preview` (`1` for preview, `0` for live). For Copilot desktop it also sends
     `X-Open-Artifacts-Copilot-App: 1` for older daemons. With an older bridge that sends the UI header
@@ -636,10 +638,21 @@ when its controller is released, another replaces it or the page reloads.
     scenes at their middle, tabs), each with the fragment that opens the editor there; a doc with one tab, a design system
     and a page go by the screen (`SnapshotRequest.screen`, at most `PREVIEW_SCREENS`). `since` is the stamp of an earlier
     answer (`contentStamp` in `daemon.ts`, from the content files alone): unchanged, no Chrome starts. The card checks
-    after 20 s, doubling to 5 minutes, while it is on screen. `CARD_PREVIEW_ERRORS` are the failures a card names. For Data, `preview-data.ts` reads local
+    after 20 s, doubling to 5 minutes, while it is on screen (not in Claude Code, below). `CARD_PREVIEW_ERRORS` are the failures a card names. For Data, `preview-data.ts` reads local
     CSV, TSV or JSON attachments and shared saved rows to supply the card's bar chart. It skips live queries and
     dashboard scripts. The browser link opens the full editor for comments and changes, or the library when `url`
     is absent.
+  - Claude Code decides on a card's call as on the agent's own (`mcp_call` with `check_permissions`): the permission
+    mode, the rules, a question to the person, or auto mode's model; `readOnlyHint` does not skip it. Once a
+    `PostToolUse` hook has seen the result, whatever the hook answers, the card gets its `content` without
+    `structuredContent` (2.1.358). So its mode is `preview-checked` (`X-Open-Artifacts-Calls-Checked: 1`):
+    `toolCallContent` puts the answer in `content` too, the picture as an image block, the card reads either (`toolData`
+    in `mcp-card.ts`), and it calls only when the person does something: no checks for changes, no count before Send
+    comments. Auto mode's model took from 2 to 24 s to allow a call, so the `ShowArtifact` result carries the first page
+    itself, an `ArtifactPreview` answer in `_meta['open-artifacts/preview']` (`FIRST_PREVIEW_META`), which Claude Code
+    gives the card and not the model, hooks or not. When it fails or takes over 8 s the result comes without it and the
+    card asks. The mode goes by the client's name, since Claude Desktop's chat starts the bridge with `--harness
+    claude-code` as well.
   - The cards share one script, `cardKitJs` in `packages/protocol/src/mcp-card.ts` (no imports, so the host can serve it
     too): MCP Apps over `postMessage` or ChatGPT's `window.openai`, language, theme, height (with no scroll bar of the card's own:
     beside one the picture is narrower, and the height it says would keep the bar), Send comments and the message
@@ -1054,6 +1067,17 @@ when its controller is released, another replaces it or the page reloads.
   the grant's `config.info` says whether the page gets the method. Editors follow their link cards with editor-kit's
   `watchLinkedArtifacts` (up to 200 links at once, again after a minute away; a host that answers `not_granted` or
   `not_found` is not asked again).
+- **Versions have names** (runtime contract 1.10.0): `history.rename(n, name)` names a version, and `""` takes the name
+  away. The type server serves it as `POST _api/history/rename`, for the owner and editors (403 `not_writer` for anyone
+  else), and keeps the name on the version (`packages/type-server/src/history.ts`). A version with a name or a note
+  takes no later changes, and is removed for age only when every other one has either.
+- **A page knows whether outsiders are let in** (runtime contract 1.11.0): `artifact.outsiders()` and `onOutsiders` say
+  whether a share link is on, or a guest has ever changed the artifact (`guestsWrote` in its sharing file, never taken
+  back). Told to the owner's pages on this computer only: the session's `outsiders`, then an `outsiders` event. A
+  whiteboard gives a connected page none of its content while it is true.
+- **A refused call says which rule refused it**: a type's data action can answer with a `refusal` word beside `code` and
+  `message` (a Sheet's `unknownSheetName`, `answerTooLarge`). It passes through the daemon's Artifact tool
+  (`OpenArtifactsError.refusal` in `packages/protocol/src/errors.ts`), so a page reads the word and not the sentence.
 - **`sample` on a site, with the viewer's key** (`OA_SAMPLE=viewer-key`, the default; `parseSample` in
   `packages/host/src/core/config.ts` and the Cloudflare config): the boot's `cloud.sample` (`{mode, endpoints?}`) tells
   the Shell. The Shell's `models` (`packages/shell/src/lib/models-backend.ts`, the `ModelsBackend` the dialog, the AI
@@ -1298,12 +1322,17 @@ when its controller is released, another replaces it or the page reloads.
   that has it changes nothing. It refuses a session that is neither live nor recent (`not_found`),
   and is the person's only: `originRefusal` (the check `types.*` routes use) and any `X-Open-Artifacts-Agent` header
   answer 403 `not_granted`; it logs an `audit:` line. The Shell offers the hand-over in one picker (`HandOver.tsx`: `HandOverPicker`, with
-  `handOverChoices` in `shell/model.ts`, which reads `harnesses`): the live sessions (`artifacts.assign`), then the
-  connected apps whose adapter says `caps.sessions.start` and the apps `harnesses` lists in `starters` (`artifacts.start`, one entry per app), then the `recent` sessions (`recentSessions` in `shell/model.ts`: named by the app, then the session's title, else its folder, else the start of its id, with when it was last seen; `artifacts.assign`), under a heading each when more than one kind is offered; the picker starts on the first live session, else the first app, else the latest recent session. It names the
+  `handOverChoices` in library-page's `hand-over.ts`, which the start form shares and `shell/model.ts` re-exports; it
+  reads `harnesses`): the live sessions (`artifacts.assign`), then the connected apps whose adapter says
+  `caps.sessions.start` and the apps `harnesses` lists in `starters` (`artifacts.start`, one entry per app), then the
+  apps opened with the message typed in (`mode: "link"`, below), then the `recent` sessions (`recentSessions`: named by
+  the app, then the session's title, else its folder, else the start of its id, with when it was last seen;
+  `artifacts.assign`), under a heading each when more than one kind is offered; the picker starts on the first live
+  session, else the first app, else the first link, else the latest recent session. It names the
   connected agent apps that offer neither (an adapter with `caps.tools` and no live session), for the prompt to be
   pasted there. For an app whose adapter also says `caps.sessions.models`, the picker reads `harnesses.models`
   once the app is picked and adds a model picker and, for a model with efforts, an effort picker (`modelPick` and
-  `modelGroups` in `shell/model.ts`: the person's last choice for that app, kept in `localStorage` under
+  `modelGroups` in `hand-over.ts`: the person's last choice for that app, kept in `localStorage` under
   `START_MODEL_KEY`, while still listed, else the app's default; an app that names none gets a **Default model**
   option, `offersAppDefault`, which sends no model); what is picked goes out as the
   `model` and `effort` of `artifacts.start`, and **Hand over** waits for the list. The Ask pane shows the picker
@@ -1435,6 +1464,24 @@ when its controller is released, another replaces it or the page reloads.
   `orca repo add --kind=folder` and launches again. Neither prints the new session's id: the session adopts the
   artifact from its first message. The tests set both variables to `off` (`scripts/test-env.mjs`, `e2e/run.mjs`);
   `DaemonOptions.hostStarters` takes a stand-in.
+
+- **An app opened with the message typed in** (`packages/daemon/src/app-links.ts`, `startByLink` in `daemon.ts`;
+  `LINK_STARTER_PREFIX`, `HarnessLink` in the protocol; `docs/spec/profile.md#link`): for an app nothing can start a
+  session of from outside (Claude Desktop, Claude Code in a terminal, Codex). `linksOf` reads the profile's `link` from
+  a shipped or the person's own file only, `validLinks` keeps the list when every link has the shape, and `AppLinks`
+  offers one while the system has an app for its scheme (`systemHandled`: Launch Services through `osascript`, `reg
+  query HKCR\<scheme>`, `xdg-mime`), kept `LINK_STARTERS_TTL_MS`; `GET harnesses` waits `LINK_STARTERS_WAIT_MS` for the
+  first answer. `opensAppsFor` is true only for a loopback request to the daemon's own address that did not sign in from
+  another device: the app comes up on this computer's screen. The page checks once more with `platform` (`opensAppsHere`
+  in `hand-over.ts`), for a forward that keeps the port. A link whose app has neither the plugin nor the skill
+  (`agent-apps/ready.ts`: the driver's `detect` and the skills folders, no program run; a session heard from settles it)
+  carries `pluginMissing`: the pickers say so and never pick it for the person. `linkMessage` starts with a line of
+  names, so no message begins with `/`. The link is opened without a shell (`systemOpenLink`: `open`, `rundll32
+  url.dll,FileProtocolHandler`, `xdg-open`). Nothing changes hands: the record gets `handedTo {id, title, at}` (dropped by the store once there is an
+  owner), a waiting start request stays in the `unowned` inbox, and the artifact's page says whom it waits for
+  (`Stage.tsx`, `StartRequest.tsx`, `AskPane.tsx`: open it again, another agent, copy the prompt).
+  `OPEN_ARTIFACTS_APP_LINKS` is `off` in the tests, or a program run with the link; `DaemonOptions.appLinks` takes a
+  stand-in.
 
 - **Agents' artifacts in Orca** (`packages/daemon/src/orca-open.ts`, for a Remote Orca Server: `orca-ide serve` on a
   machine without a screen, the Orca desktop a paired client): after `HarnessHub.show`'s browser step did not open the
@@ -1605,8 +1652,18 @@ when its controller is released, another replaces it or the page reloads.
   at once and what waits under More options, and finds the type's own language field (`languageFieldOf`, by its choices:
   `languages.ts`, which also keeps the person's picks in this browser). `startPromptText` (`start-prompt.ts`) makes the one
   prompt of it all, a long value after the list in tags named by its input; Copy copies that text, and Start calls the
-  host's `create(type, into, start)` with a `StartRequest` (`base`, `prompt`, `values`, `files`, and that text as
-  `request`). A `source` or `files`
+  host's `create(type, into, start, to)` with a `StartRequest` (`base`, `prompt`, `values`, `files`, and that text as
+  `request`). `startCommand` (`start-command.ts`) makes the short line for a conversation. `StartFrame.tsx` is the frame
+  the installed and the not yet installed template's forms share, `StartFields.tsx` its fields, `StartTarget.tsx` the
+  Hand to picker over `start-target.ts` (`startTargets` groups `handOverChoices`; `pickTarget` opens on the kept target,
+  never on an open conversation, else the first app that starts by itself, else the first link, else Copy). It shows
+  only when the host has `PageHost.targets`, which only the daemon's own page gives: `createStarted` makes the
+  artifact and sends its files, then `handStarted` hands it over (`artifacts.assign` or `artifacts.start`), and what
+  went wrong is left for the artifact's page to say (`home/start-note.ts`). With `targets.here()` (a frame whose
+  `host_hello` has `caps.artifacts` and `caps.message`: the MCP App view, or `embedLibrary` with `onMessage`) there is
+  no picker: `open_artifact` carries the take-over prompt, and the frame puts it into the conversation (`ui/message` in
+  `mcp-app.ts`). `last-start.ts` keeps, per template and in this browser, the choices and the target of the last start
+  (`LAST_STARTS`, 40; never typed text or files) for Used recently. A `source` or `files`
   input's value carries the files' `sources/<name>` paths, named as the daemon names them (`startFileNames`). Each host
   sends `artifacts.create` with `start: {prompt?, values, files?: names, request?}` (`startedCreateBody`), then each file's bytes
   to `artifacts.source?id&name` (`startFileUploads`, `application/octet-stream`): the daemon's page itself
@@ -1616,7 +1673,11 @@ when its controller is released, another replaces it or the page reloads.
   `startRequestFor` checks the start before anything is made. The request is `request` word for word (at most
   `TEMPLATE_LIMITS.request`), with a `note` apart from it (`WakeSourceRequest.note`: the artifact is made already, and
   the start prompt's words) that the message's text and `artifacts.start` add after the person's words and the page does
-  not show; without `request` it is `startRequestText` (the files as `- Files:`) and no note. `artifacts.create` puts it in the `unowned` inbox (`stageStartRequest`: a wake whose request id starts with
+  not show; without `request` it is `startRequestText` (the files as `- Files:`) and no note. A start prompt that names
+  no base beside one that does leaves it to the agent (`startPromptLeavesBase` in protocol's `template.ts`): the form
+  sends no `base` and its prompt says so (`baseLeftToAgent`, `start.baseLeft`), the artifact is made as the first base,
+  and the note (`openBaseNote`, with or without `request`) has the agent keep it or make the other one, copy `sources/`
+  and delete this one. `artifacts.create` puts it in the `unowned` inbox (`stageStartRequest`: a wake whose request id starts with
   `START_REQUEST_PREFIX`, `start_`, its text with URLs as written) and answers `prompt: startedTakeOverPrompt` (adopt,
   no title, so the page's copy stays the one `artifacts.ask` knows) and `files`. `artifacts.source` is the person's
   only (`originRefusal`, the agent header), at most `START_FILE_LIMITS` (10 files, 25 MB each), and `saveStartFile`
@@ -1751,9 +1812,9 @@ when its controller is released, another replaces it or the page reloads.
   build` runs in the CLI process (`checkType --for-share` per folder entry, deterministic JSON, `--check` exits 1).
   The library page's Templates view (`packages/library-page/src/gallery/`, the `gallery` prop of `ArtifactsPage`: the
   daemon's page, Desktop and DSH, not a site's home page) reads `marketplaces`, then `marketplaces.entries` once per
-  marketplace on its own (a failure marks that marketplace's chip and stays where its cards would be, with Retry; one
-  still reading after 8 s says it is slow, until the daemon's own time limit answers), and
-  `types.sites` for the connected sites' chips (`sourceChips`: each source's count for the search, every category);
+  marketplace on its own (a failure marks that marketplace in the source menu and stays where its cards would be, with
+  Retry; one still reading after 8 s says it is slow, until the daemon's own time limit answers), and `types.sites` for
+  the connected sites in that menu (`sourceChips`: each source's count for the search, every category);
   `gallery/logic.ts` caps and flattens every publisher string (no HTML)
   and picks the page language's words with `i18nFor`. `galleryEntryOf` keeps an entry's `inputs` and `templates` as
   the protocol reads a manifest's (`inputsOf`, `startPromptsOf`, `TEMPLATE_LIMITS`), their `i18n` words
@@ -1787,8 +1848,10 @@ when its controller is released, another replaces it or the page reloads.
   official entry is one card, keyed by its card, else `local:<id>`, which `cardAt` resolves). The shelf is one row that
   scrolls sideways, as many columns as fit at 240 px (`rowColumns`), with ‹ › paging a row's width and an end card to
   Templates; narrow, it is the first four as rows. With no template at all the shelf is left out and the tiles end with
-  Browse templates…. The library's search, filter and layout sit on the Your artifacts heading under the shelf on the
-  home page (`homeSection`), in the page heading elsewhere; a menu that grows past the window moves up (`Menu`). A card's Use
+  Browse templates…. A card is one button that starts its template, on the shelf and in Templates (`TemplateCard.tsx`,
+  `RecentTemplates.tsx`); where a click cannot start it (`cardStarts` in `gallery/logic.ts`: nothing to ask, the id is
+  another type's, a host that makes nothing) it opens the details. The library's search, filter and layout sit on the Your artifacts heading under the shelf on the
+  home page (`homeSection`), in the page heading elsewhere; a menu that grows past the window moves up (`Menu`). Starting from a card
   (`startTemplate`, `templateFlow`) starts an installed one (`begin`), installs an official one and starts it in one
   dialog (`types.preview {entry}`, `types.install {sha256}`, then `startInstalled`), or shows a third party's
   confirmation read from `types.preview` first (`gallery/TemplateUse.tsx`, whose Install only and Install and use act
@@ -1849,7 +1912,11 @@ when its controller is released, another replaces it or the page reloads.
   Shell's `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1` (plus `open_artifacts_card=read` for `editable: false`)
   and the runtime frames it in a closed shadow root of the element, with a footer. The framed Shell
   (`SHELL_PARAMS.embed`) takes `embed_input` from its parent window only and passes the page's `embed_size` and
-  `embed_emit` back to that origin (`docs/spec/embed.md`); it hands its page no board port. A page artifact's inner
+  `embed_emit` back to that origin (`docs/spec/embed.md`), as well as the editor's `embed_part` when the part the
+  address names is not there (`editor-kit/src/part-report.ts`; the page hides the frame under a line and Open, and a
+  canvas's live card does the same); it hands its page no board port. A live card's Shell also passes up `embed_escape`,
+  an Escape its page made nothing of (`runtime/src/unused-escape.ts` in the editors, `frame/client/page.ts` in a page), and
+  a whiteboard takes the keyboard back on the card (`watchCardEscape`). A page artifact's inner
   shell under `open_artifacts_card=read` adds `card=read` to every `/api/frame/*` request, and `viewerOf` serves it as
   a `view` viewer that cannot comment, so view-only holds on the server (also for a page in a board's or design's card).
   On a site the page cannot frame the app origin (the page's frame is on a content domain, and the session cookie is
@@ -1861,10 +1928,29 @@ when its controller is released, another replaces it or the page reloads.
   (`__frame_embed_show/place/drop`), which the inner shell moves into its viewport and sends up as `embed_frame`,
   `embed_place` and `embed_drop`. The Shell (`shell/embed-overlay.ts`) builds `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`
   itself, draws it in a layer over its content frame with a footer, lets it take the pointer only at 160 × 120 px or
-  more after 500 ms in place, and sends the embedded Shell's hello, size and emit, and wheel scrolls over it, back as
-  `embed_event`. The embedded Shell opens its channel only to a parent on its own origin. `/a/<id>` with
+  more after 500 ms in place, and sends the embedded Shell's hello, size, emit and missing part, and wheel scrolls
+  over it, back as `embed_event`. The embedded Shell opens its channel only to a parent on its own origin. `/a/<id>` with
   `open_artifacts_embed=1` answers with `frame-ancestors 'self'` (plus the portals), every other answer stays `'none'`,
   and a Shell of an artifact allows `frame-src 'self'`.
+
+- **A Node site with no disk to keep** (`packages/host/src/node/`): what makes a host replaceable on a container platform.
+  - *The catalog on Postgres* (`postgres.ts`, loaded only with `OA_DATABASE_URL`): the catalog's SQL is written once, for
+    SQLite and D1, and `postgres-sql.ts` rewrites it (placeholders, `json_each`, `INTEGER` as `BIGINT`, …). A new query
+    has to stay within what it knows; `test/postgres-catalog.test.ts` runs the catalog's tests on Postgres. Every write
+    goes over one connection, the one that holds the site's advisory lock: when the session ends, Postgres frees the
+    lock and no write of that host can land any more. Reads use a small pool.
+  - *One active host* (`lease.ts`: `SiteLease`; `front.ts`): with Postgres, the listener opens before the lock is held,
+    says `standby` on the health check and holds requests until the host opens. With SQLite, `host.lock` in the data
+    folder is locked, and a second host refuses to start.
+  - *Artifacts in an object store* (`artifact-folders.ts` over `object-store.ts`; `azure-blob.ts` with
+    `OA_ARTIFACTS_URL`): everything on the host still works on a plain folder. Ask `folders.ready(id)` before using one,
+    `await folders.saved(id)` before telling a client that something is saved, and call `folders.changed(id)` after
+    other writes. A save uploads contents by their SHA-256, then the index with `If-Match`, then deletes what nothing
+    names; a refused index means that another host took over, and this one ends. A copy that differs from the store and
+    is not known as this disk's own goes to `set-aside/`, never away; a save whose answer was lost is remembered
+    (`tried`), since the store may have it. Published types' packages are kept beside them
+    (`site-types.ts`). Another store is another `ObjectStore`.
+  - `azure-identity.ts` gets managed identity tokens for both, with no Azure SDK.
 
 - **Page artifacts on the Node site** (`packages/host/src/node/frames.ts`, `core/page-host.ts`): the rooms send
   `/page/…` on an artifact's content host (the inner shell and its API, under the viewer's page token) and every page
@@ -1985,7 +2071,7 @@ when its controller is released, another replaces it or the page reloads.
   `published-here` (a non-installed local with that uid), `installed` (an install with that uid and the listed
   sha256), `update` (an install with that uid, other bytes), `clash` (a different uid holds the id), else `new`. Agents
   may read it as they may `types.preview` (`typesRefusal`: origin and cross-site checks); the answer always carries
-  `THIRD_PARTY_NOTICE`. The library page's Templates (`packages/library-page/src/gallery/`, a chip per site) reads it
+  `THIRD_PARTY_NOTICE`. The library page's Templates (`packages/library-page/src/gallery/`, each site in its source menu) reads it
   when the view opens and installs through the same confirmation (`settings/TypeDialogs.tsx`: `types.preview {url}`,
   then `types.install`); Settings → Types links there (`SiteTypes.tsx`, its logic in
   `settings/logic/connected-site-types.ts`, lists them only where the host has no Templates).

@@ -55,8 +55,9 @@ From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts*
 - **Templates** sits on a tinted band of its own: first the templates on this computer (the ones you installed and
   your own, the ones you used last first, each marked **Installed**, or **Update available**), then the official
   marketplace's templates you have not installed (marked **Official**). Each card has its picture, its name, one line
-  and **Use**; the card itself opens its details in Templates. Beside the title it says how many are installed and how
-  many official ones there are besides. The shelf is one row: when there are more than fit, **‹** and **›** beside
+  and **Use**. Clicking the card starts the template too; one that asks nothing at its start shows its details
+  instead, as **Use** makes its artifact at once. Beside the title it says how many are installed and how many
+  official ones there are besides. The shelf is one row: when there are more than fit, **‹** and **›** beside
   **Browse all templates →** move it a row's width (a trackpad scrolls it too), and it ends with **Browse all
   templates**. With nothing to show, the tiles end with **Browse templates…** instead.
 - **Your artifacts**, with how many there are (or how many a filter or a search leaves, "3 of 23"), has the library's
@@ -65,40 +66,70 @@ From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts*
 
 ## Start from a template
 
-A template (or any type that asks for something at its start) opens a short form when you press **Use** on its card
-in **Templates**, or pick it under **New**. On screen is only what it takes to start: your material (paste a link or
-text, or drop files), **What to make** when the template offers several, the **Language**, and **Anything else** for
-what you want in your own words. Choices that work as they are wait under **More options**, which says what they are
-set to.
+Click a template on the home page's shelf or in **Templates**, or pick it under **New**. When it asks for something at
+its start (as any type may), a form opens.
 
-**Prompt for your agent**, at the end of the form, is everything you filled in as one prompt, and it changes as you
-type. There are two ways to use it, and both give the agent exactly that text:
+**On the left is the template:** its picture, **Give it** (what to bring), **You get** (what it makes) and **About this
+template**, which opens its details in place of the form (what you filled in is not kept). Under them, **Or say it in any conversation** is one line to
+paste into any agent's chat instead of using the form, such as `/open-artifacts podcast-digest <link>`. It follows the
+form as you fill it in, and leaves files behind: attach them in the chat.
 
-- **Copy prompt**: paste it into any agent where you already work. It never waits for a required field: the prompt has
-  the agent ask you for what is missing. Copying leaves files behind; attach them in your chat.
-- **Start**: makes the artifact at once, with your files in its `sources/` folder and the prompt as its first request.
-  Hand it to an agent from the artifact's page, or copy the prompt there.
+**On the right is what it takes to start:** your material (paste a link or text, or drop files), **What to make** when
+the template offers several, the **Language**, and **Anything else** for what you want in your own words. Choices that
+work as they are wait under **More options**, which says what they are set to. **What the agent is given**, closed, is
+everything you filled in as one prompt. It changes as you type, and the agent gets exactly that text.
+
+**Hand to**, at the foot, is who does the work. Its menu lists who can take it on this computer, by how much is left for
+you to do:
+
+| In the menu | What you do |
+| --- | --- |
+| **Conversations already open** | Nothing more. The conversation takes the work when you press **Start**; a busy one, when it is done with what it is on. |
+| **New conversation, starts by itself** | Nothing more. For an app that lists its models, pick the model and the reasoning effort beside it. |
+| **New conversation, filled in for you** | Press Return there once. Open Artifacts opens the app with the message typed in: Claude Desktop, Claude Code in a terminal, or Codex, when this computer has it. |
+| **Any other app** (**Copy prompt**) | Paste it into any agent's conversation. The button turns to **Copy**. |
+
+Whichever you pick, the artifact is made first, with your files in its `sources/` folder and the prompt as its first
+request, so what you filled in is kept. The next form opens on the choice you made last. An open conversation is never
+picked for you: it may be in the middle of something else.
+
+An app to press Return in needs the Open Artifacts plugin. One that doesn't seem to have it says **Needs the plugin
+first** in the menu and links to how to add it. You can still pick it, but the form never does so for you.
+
+When an app was opened with the message typed in, the artifact's page waits for it, and changes by itself once the agent
+takes over. Until then it can open the app again, give the work to another agent, or copy the prompt.
+
+**Beside a conversation** (the page in an agent app's side panel) there is no one to pick: **Start in this
+conversation** hands the work to the agent you are talking to. If the app does not take the message, the panel shows
+the words to copy.
+
+Open Artifacts Desktop and DeepSeek Harness have two buttons in place of **Hand to**. **Copy prompt** copies the prompt
+and makes nothing; it never waits for a required field, as the prompt has the agent ask you for what is missing.
+**Start** makes the artifact: Desktop opens it, and you hand it to an agent from its page; DeepSeek Harness opens a new
+session for it.
 
 **Language** is the language of the whole artifact and the agent's reply. **Auto** is the one you usually use with your
 agent; this browser remembers another choice for the next template. A template with a language field of its own (an
 output language, what to translate into) shows that one instead, and what you pick there is remembered for that template.
 See [Start one from the home page](custom-types.md#start-one-from-the-home-page).
 
+**Used recently**, at the top of **Templates**, has the installed templates you used last. **Use again** opens the form
+with the choices you made last time and the same agent picked. What you wrote and the files you added are not kept.
+
 A template's details have **Ask your agent**, a prompt with only the template and the language: add your request in the
 box, press **Copy** and paste it into your chat. See [Use it](templates.md#use-it).
 
-**Use** on an official template that is not installed yet opens a single dialog that says what installs first and asks
-its form; **Install and start** installs it and makes the artifact, and **Install and copy** installs it and copies
-the prompt instead. A template from another marketplace or a connected
-site shows first what it would install, read from its files, before you install it. The official templates show only
-while the official marketplace can be read; see [Templates on the home page](custom-types.md#templates-on-the-home-page).
+An official template that is not installed yet starts from the same form. A line under it says what is installed first,
+and **Start** (or **Copy**) installs it and goes on. A template from another marketplace or a connected site first shows
+what it would install, read from its files. The official templates show only while the official marketplace can be read;
+see [Templates on the home page](custom-types.md#templates-on-the-home-page).
 
 An artifact's card says, in **More actions**, which template it was made with. A page made with someone else's
 template runs restricted until you lift it there (**Lift restriction…**, which asks first). **Save as template…** keeps
 an artifact of a built-in type as a template of your own ([Make one](custom-types.md#make-one)).
 
-To make a template from nothing, press **Make your own template** under the cards in **Templates**: say in a sentence
-what each artifact made with it should be, and **Copy prompt** gives you the prompt for your agent, which makes the
+To make a template from nothing, press **Start** on **Make your own template**, the last card in **Templates**: say in a
+sentence what each artifact made with it should be, and **Copy prompt** gives you the prompt for your agent, which makes the
 whole template. **Export**, in your own template's details or beside it in **Settings → Types**, downloads it as a
 `.zip` to share; **Install from a file or GitHub…** installs one someone shared, from its `.zip` or its GitHub
 repository. See [Templates: make, share and install](templates.md).
@@ -115,7 +146,8 @@ by its own width, so it changes back as soon as it is wider again.
   templates, and the rest of that menu where the page has it (a folder, Import from link).
 - **Templates**, with **All templates ›**: the first four on the wide page's shelf as rows (your installed templates
   first, then the official ones), each with its picture, its name, Official for the official marketplace's, one line
-  and **Use**. With none to show, **Browse templates…** sits with the chips (on a page with Templates).
+  and **Use**. A row starts its template as the wide page's card does. With none to show, **Browse templates…** sits
+  with the chips (on a page with Templates).
 - **Recent**, with **All artifacts ›**: the five artifacts changed last, each with its type and when. A row opens the
   artifact as its card does.
 - **All artifacts ›** opens the whole library, with its folders, filters, layout and New, under a bar with **‹** (back).
@@ -124,8 +156,8 @@ by its own width, so it changes back as soon as it is wider again.
 - **Templates' dialogs and the start form take the whole panel:** a template's details, **Use**'s install-and-start, a
   third party's **Install …?**, **Add marketplace** and a type's start form. At the top **‹** and the name (with
   Official for the official marketplace's); then the template's picture, its line and what it is based on ("Based on
-  Docs, installed." or "not installed yet."), the fields and the prompt; at the foot **Copy prompt** and **Start**.
-  **‹** cancels.
+  Docs, installed." or "not installed yet."), **About this template**, the fields and the prompt; at the foot **Start in
+  this conversation** beside a conversation, else **Hand to** and **Start**. **‹** cancels.
   A template's details keep their buttons at the foot: **Use this template** across it, then **Install**, **Update**
   or **Uninstall**, with the reason one failed above them.
 

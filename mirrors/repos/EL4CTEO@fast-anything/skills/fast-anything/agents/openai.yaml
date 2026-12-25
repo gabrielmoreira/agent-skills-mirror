@@ -1,4 +1,4 @@
 interface:
-  display_name: "Profile an application"
-  short_description: "Find the measured cause of slow code"
-  default_prompt: "Use $fast-anything to find where my app spends its time and rank the fixes."
+  display_name: "Diagnose a slow workload"
+  short_description: "Trace bottlenecks and regressions before editing"
+  default_prompt: "Use $fast-anything to find the measured bottleneck in my workload and compare possible fixes."

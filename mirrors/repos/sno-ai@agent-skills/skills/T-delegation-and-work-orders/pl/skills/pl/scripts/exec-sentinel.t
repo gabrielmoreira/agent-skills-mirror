@@ -26,6 +26,14 @@ tmux new-window -t "$session" "bash $(printf '%q' "$root/receiver.sh")"
 mapfile -t panes < <(tmux list-panes -a -t "$session" -F '#{pane_id}')
 sno reach register --as "$pl" --channel tmux --handle "${panes[0]}" >/dev/null
 sno reach register --as "$cos" --channel tmux --handle "${panes[1]}" >/dev/null
+# The supervisor may live on another host; the PL must still get its own alarm.
+for _ in 1 2; do
+  SNO_SCRATCH="$root/remote" bash "$script_dir/exec-sentinel.sh" --log "$root/none.log" --repo "$root/repo" --pl "$pl" \
+    --cos owner.sam@another-host --journey remote-owner --stall-min 1 --tick-secs 60 >/dev/null 2>&1
+done
+sno reach inbox --as "$pl" | grep -Fq 'SENTINEL STALL: remote-owner'
+sno reach log --as "$pl" --work remote-owner | cut -f1 | while read -r card; do rm -f -- "$card"; done
+printf 'ok - the PL is alarmed when its supervisor is on another host\n'
 tick() { bash "$script_dir/exec-sentinel.sh" --log "$root/executor.log" --repo "$root/repo" --pl "$pl" --cos "$cos" --from "$cos" --journey example-work --stall-min 2 --tick-secs 60 > "$root/out"; }
 cards() { find "$SNO_REACH_ROOT/$1/new" -type f -print0 | xargs -0 -r grep -lF "$2" | wc -l; }
 assert_cards() {

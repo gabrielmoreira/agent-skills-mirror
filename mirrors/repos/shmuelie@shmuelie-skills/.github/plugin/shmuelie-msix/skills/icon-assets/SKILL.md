@@ -118,22 +118,32 @@ Match the icon style to the target platform:
 
 ## Partner Center Store Listing Artwork
 
-In addition to packaged MSIX `Assets/` icons, Partner Center requires 7 Store
-listing images. Generate them alongside MSIX icons from master SVGs
-(`assets/icon.svg` and `assets/icon-wide.svg`) into `store/assets/`:
+In addition to packaged MSIX `Assets/` or `Images/` icons (keeping unsuffixed
+base PNGs as `scale-100` to avoid duplicate MakePri `scale-100` candidates),
+Partner Center accepts 7 Store listing artwork images. Generate them alongside
+MSIX icons from master SVGs (`assets/icon.svg` and `assets/icon-wide.svg`) via
+`scripts/New-StoreAssets.ps1 -Scope All|Store|Msix` into `store/assets/` using
+exact Partner Center Submission API `imageType` names and canonical
+dimension-suffixed kebab filenames:
 
-| Asset | Size | Notes |
-|---|---:|---|
-| `Icon` | `300 × 300` | Square Store app icon |
-| `StoreLogoSquare` | `1080 × 1080` | 1:1 Store box art |
-| `StoreLogo9x16` | `1440 × 2160` | 2:3 / 9:16 Store poster art |
-| `PromotionalArt16x9` | `1920 × 1080` | **Text-free** 16:9 promotional hero art |
-| Medium square tile | `358 × 358` | Promotional square |
-| Feature showcase | `1000 × 800` | Feature banner |
-| Compact wide banner | `414 × 180` | Compact Store banner |
+| Filename (`store/assets/`) | Partner Center API `imageType` | Size | Design & Safe-Zone Notes |
+|---|---|---:|---|
+| `store-logo-300x300.png` | `Icon` | `300 × 300` | Full-bleed 1:1 brand mark plate (no text) |
+| `poster-art-1440x2160.png` | `StoreLogo9x16` | `1440 × 2160` | **Titled card**: icon + title + subtitle in upper 2/3 safe zone + bottom-third fade |
+| `box-art-1080x1080.png` | `StoreLogoSquare` | `1080 × 1080` | **Titled card**: icon + title + subtitle in upper 2/3 safe zone + bottom-third fade |
+| `super-hero-1920x1080.png` | `PromotionalArt16x9` | `1920 × 1080` | **Strictly text-free & UI-free** geometric brand motif in upper 2/3 + bottom-third fade (required for trailers) |
+| `square-icon-358x358.png` | `SquareIcon358X358` | `358 × 358` | Full-bleed 1:1 brand mark plate (no text) |
+| `background-1000x800.png` | `BackgroundImage1000X800` | `1000 × 800` | **Strictly text-free & UI-free** geometric brand motif in upper 2/3 + bottom-third fade |
+| `promotional-414x180.png` | `PromotionalArtwork414X180` | `414 × 180` | Horizontal compact banner: icon left + title/subtitle right |
 
-See `store-listing-automation` for schema validation, screenshots, trailers,
-and delta-only submission bundles.
+Prefer zero-dependency Windows `System.Drawing` (delegating from PS 7 to
+Windows PowerShell 5.1) for geometric marks; deterministic SVG rasterization
+(Inkscape, ImageMagick, or headless Edge) is acceptable for complex SVGs when
+outputs follow the same filenames, dimensions, and safe-zone layout rules.
+
+See `store-listing-automation` for canonical `store/listing.json` schema
+validation, clean-UI screenshots, trailers, delta-only submission bundles, and
+automated Partner Center Submission API uploads.
 
 ## NuGet Package Icons
 

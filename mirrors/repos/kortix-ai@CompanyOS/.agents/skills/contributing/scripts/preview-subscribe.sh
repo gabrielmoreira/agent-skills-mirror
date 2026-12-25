@@ -27,7 +27,6 @@ if [ -z "$origin" ] || [ -z "$session" ]; then
 fi
 origin="${origin%/}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo="$(cd "$here/../../../.." && pwd)"
 
 # Pull the signed-in session out of the browser's Supabase auth cookie
 # (@supabase/ssr format: base64-<base64url(JSON)>, chunked past ~3180 bytes —
@@ -60,16 +59,12 @@ if [ -z "$access_token" ] || [ -z "$account_id" ]; then
   exit 2
 fi
 
-# Same test-mode Stripe secret already on the preview runtime allowlist
-# (KE2E_STRIPE_SECRET_KEY / KE2E_STRIPE_WEBHOOK_SECRET —
-# tests/src/core/preview-stack.ts). Not a new secret: apps/api/.env.staging is
-# the repo's own dotenvx-encrypted mirror of the same value.
-# PREVIEW_STRIPE_TEST_* win: a Kortix session sandbox without the staging
-# dotenvx key sets them as project secrets. Otherwise read the file with
-# --overload — plain `dotenvx get` returns an already-set STRIPE_SECRET_KEY
-# from the environment, which in a company sandbox is a LIVE key.
-stripe_secret_key="${PREVIEW_STRIPE_TEST_SECRET_KEY:-$(dotenvx get STRIPE_SECRET_KEY --overload -f "$repo/apps/api/.env.staging" 2>/dev/null || true)}"
-stripe_webhook_secret="${PREVIEW_STRIPE_TEST_WEBHOOK_SECRET:-$(dotenvx get STRIPE_WEBHOOK_SECRET --overload -f "$repo/apps/api/.env.staging" 2>/dev/null || true)}"
+# Preview-scoped Stripe test credentials: the same test-mode account the
+# preview runtime uses (read from the preview secret blob, never staging).
+# Set them as Kortix project secrets (PREVIEW_STRIPE_TEST_*); there is no
+# staging fallback.
+stripe_secret_key="${PREVIEW_STRIPE_TEST_SECRET_KEY:-}"
+stripe_webhook_secret="${PREVIEW_STRIPE_TEST_WEBHOOK_SECRET:-}"
 case "$stripe_secret_key" in
   sk_test_*|rk_test_*) ;;
   *) echo "refusing: the Stripe key is not a test-mode key (set PREVIEW_STRIPE_TEST_SECRET_KEY=sk_test_…)" >&2; exit 3 ;;

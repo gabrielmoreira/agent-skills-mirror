@@ -54,7 +54,8 @@ the owner anything.
    version, read its current official documentation and record the facts that constrain the
    work with the page and version.
 2. Draft Owner decisions, Outcome, Scope and non-goals, and Success checks from the template.
-   Length follows the work: a few lines for a small task, a sliced charter (named slices, each
+   Save it in the project, with its other plans or documents when it has a place for them, so the
+   executor and the owner can open it. Length follows the work: a few lines for a small task, a sliced charter (named slices, each
    with its own checks) for a big one. There is one kind of charter, not sizes.
 3. Read it as the executor: for each check, could someone tell pass from fail without asking?
    Walk one real example through it. Fix the gaps that would make the result fail. Do not run

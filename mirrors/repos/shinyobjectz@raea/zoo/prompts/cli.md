@@ -180,7 +180,7 @@ raea init [--layout feature] [--code] [--farm]   (a project's files where they'r
 raea cut TAKE "line" ... | --at A-B ... [--append]   (cuts.ts and words.json: a take under media/ cut in the pauses around each line it says, transcribed first if it has no TAKE.words.json; or at those seconds)
 
 ## words
-raea words FILE [-o OUT.words.json]   (what FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm's Whisper on a raea cloud box)
+raea words FILE [-o OUT.words.json]   (what FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm's Whisper in a raea cloud agent VM)
 
 ## frame
 raea frame TAKE [--at S]   (how a take fits the edit: a talking take for <FaceFrame>, a screen for <ScreenFit>, from where its face is)

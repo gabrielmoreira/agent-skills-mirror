@@ -196,7 +196,7 @@ permalink: /ja/skill-catalog/
 | **Pair Trade Screener** | 共和分検定でペアトレード機会を検出。ヘッジ比率、半減期、z-scoreシグナルを算出 | <span class="badge badge-api">FMP必須</span> |
 | **Stanley Druckenmiller Investment** | ドラッケンミラーの投資哲学をエンコード。マクロポジショニング、非対称リスク/リターン評価 | <span class="badge badge-free">API不要</span> |
 | **Strategy Pivot Designer** | バックテスト停滞時に構造的に異なる戦略ピボット案を生成。4つの決定論的トリガーで局所最適を脱出 | <span class="badge badge-free">API不要</span> |
-| **[Strategy Portfolio Analyzer]({{ '/ja/skills/strategy-portfolio-analyzer/' | relative_url }})** | 同じ資金を複数戦略へ配分する、明示的で全額投資のロングオンリー配分を比較。指定した資金源から調達した候補、同額の現金代替とパッシブ代替、1戦略ずつ外した対照、固定グリッドを扱う。リターンと保有銘柄の冗長性を別々に示し、リスク寄与、符号付きの指標差、危機時の効果と平常時の負担、上限の超過を報告する。重みの最適化も取引の承認もしない。ベータ版の最初の増分で、監査向けペア出力とジャーナル出力は次回 | <span class="badge badge-free">API不要</span> |
+| **[Strategy Portfolio Analyzer]({{ '/ja/skills/strategy-portfolio-analyzer/' | relative_url }})** | 同じ資金を複数戦略へ配分する、明示的で全額投資のロングオンリー配分を比較。指定した資金源から調達した候補、同額の現金代替とパッシブ代替、1戦略ずつ外した対照、固定グリッドを扱う。リターンと保有銘柄の冗長性を別々に示し、リスク寄与、符号付きの指標差、危機時の効果と平常時の負担、上限の超過を報告する。重みの最適化も取引の承認もしない。ベータ版。監査向けの A10 ペアを1組出力でき、ジャーナル出力は次回 | <span class="badge badge-free">API不要</span> |
 
 ---
 
@@ -253,7 +253,7 @@ permalink: /ja/skill-catalog/
 | **[Event Edge Miner]({{ '/ja/skills/event-edge-miner/' | relative_url }})** | 決算発表直前の予想と実績の差、初動、決算集中日ごとに同業他社との収益差を検証 | <span class="badge badge-free">API不要</span> |
 | **[Quant Method Selector]({{ '/ja/skills/quant-method-selector/' | relative_url }})** | トレード研究の問いに合わせて、統計検定、特徴量の診断、機械学習、検証方法を選ぶ。単純な比較対象、採用しない手法とその理由、情報漏れを防ぐ検証設計、最初の実験を示す。研究設計の相談用で、データ取得、モデル学習、バックテストの実行機能は持たない。experimental | <span class="badge badge-free">API不要</span> |
 | **[Trading Strategy Auditor]({{ '/ja/skills/trading-strategy-auditor/' | relative_url }})** | 完了したバックテストをフォワードテストの前に監査。証拠ファイルを SHA-256 で実行に結び付け、日次の NAV またはリターン系列から指標を再計算し、研究上の処分を 1 つ出力する（INVALID_BACKTEST、INSUFFICIENT_EVIDENCE、ARCHIVE、HOLD、SHADOW_REVIEW_CANDIDATE）。ベータ版。SHADOW_REVIEW_CANDIDATE には完全で事前宣言された証拠が必要なため、実行の多くは INSUFFICIENT_EVIDENCE か HOLD で終わる。実取引は承認しない | <span class="badge badge-free">API不要</span> |
-| **[Strategy Research Journal]({{ '/ja/skills/strategy-research-journal/' | relative_url }})** | 戦略ファミリーのリサーチ記録をオフラインの追記専用ジャーナルとして保持。仮説の改訂、全試行と実行、ホールドアウトの閲覧、理由つきの選択と却下を残し、試行数を透明に集計し、閲覧済みの検証期間を警告する。取引は承認しない。ベータ版の最初の増分で、監査向け台帳のエクスポート、計画との紐付け、ディスカバリー台帳へのマッピングは次回 | <span class="badge badge-free">API不要</span> |
+| **[Strategy Research Journal]({{ '/ja/skills/strategy-research-journal/' | relative_url }})** | 戦略ファミリーのリサーチ記録をオフラインの追記専用ジャーナルとして保持。仮説の改訂、全試行と実行、ホールドアウトの閲覧、理由つきの選択と却下を残し、試行数を透明に集計し、閲覧済みの検証期間を警告する。取引は承認しない。監査スキルのチェック A6 向けに `strategy_trial_ledger` を書き出せる。ベータ版で、計画との紐付けとディスカバリー台帳へのマッピングは次回 | <span class="badge badge-free">API不要</span> |
 
 ---
 

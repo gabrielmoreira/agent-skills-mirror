@@ -52,7 +52,8 @@ while [[ $# -gt 0 ]]; do
         *) shift ;;
     esac
 done
-cat >/dev/null   # drain the piped prompt so the wrapper never blocks on write
+[[ -z "${CAPTURE_PROMPT:-}" ]] || exec < <(tee "$CAPTURE_PROMPT")
+prompt=$(cat)   # drain the piped prompt so the wrapper never blocks on write
 case "${STUB_MODE:-ok}" in
     ok)    [[ -n "$out" ]] && printf 'Verdict: approve\n\nFindings:\n- [high] [fix-now] stub finding (src/stub.ts:1-2, confidence 0.90)\n' > "$out"; exit 0 ;;
     clean) [[ -n "$out" ]] && printf 'Verdict: approve\n\nFindings: none\n' > "$out"; exit 0 ;;
@@ -60,6 +61,7 @@ case "${STUB_MODE:-ok}" in
     chatty) printf 'I will review the inlined file from its ordinary paths first.\n' > "$out"; exit 0 ;;
     empty) [[ -n "$out" ]] && : > "$out"; exit 0 ;;          # clean exit, nothing written
     fail)  printf '%s\n' 'hook: SessionStart' "ERROR: You've hit your \"usage\" limit" >&2; exit 3 ;;
+    split) [[ "$prompt" == *'This is wave 2/2'* ]] && v=needs-attention || v=approve; printf 'Verdict: %s\n' "$v" > "$out"; exit 0 ;;
     hang)  sleep 300 ;;                                       # never writes, never exits
 esac
 STUB
@@ -619,6 +621,15 @@ case_sigterm() {
 }
 check "SIGTERM closes the record with outcome=interrupted" case_sigterm
 
+case_folder_target() {
+    local rc=0; mkdir -p "$ROOT/folder"
+    run_review "$ROOT/folder" || rc=$?
+    [[ "$rc" -eq 4 ]] || return 1
+    rc=0; run_review <(printf 'diff\n') || rc=$?
+    [[ "$rc" -eq 4 ]]
+}
+check "a folder or a pipe as target is refused instead of reviewed as empty" case_folder_target
+
 # ---- 7. round counting does not double now that start lines exist ----------
 # The hard cap keys on this. Two completed reviews of one scope must leave the
 # third reporting round 3 — counting every scope hit would say 5 and refuse.
@@ -632,6 +643,68 @@ case_rounds() {
     ! grep -q '"round":[45],' "$ledger"
 }
 check "round counter reads completed reviews only (2 done -> next is round 3)" case_rounds
+
+case_failed_not_a_round() { # a reviewer that never answered used up no review
+    ledger="$ROOT/ledger-failed-rounds.jsonl"; : > "$ledger"
+    local i test_file="$ROOT/failed-first.test.ts"
+    printf 'it("x", () => {});\n' > "$test_file"
+    for i in 1 2 3; do STUB_MODE=fail KEEP=1 run_review "$TARGET" || true; done
+    STUB_MODE=ok KEEP=1 run_review "$TARGET" || return 1
+    STUB_MODE=fail KEEP=1 run_review "$test_file" || true
+    STUB_MODE=ok KEEP=1 run_review "$test_file"
+}
+check "failed runs do not use up the review cap" case_failed_not_a_round
+
+case_two_projects() { # one relative path, two projects: each has its own cap
+    ledger="$ROOT/ledger-projects.jsonl"; : > "$ledger"
+    local p kind
+    for p in one two; do
+        mkdir -p "$ROOT/$p"; printf 'x = 1\n' | tee "$ROOT/$p/app.py" "$ROOT/$p/test_app.py" > "$ROOT/$p/PLAN.md"
+        ( cd "$ROOT/$p" && STUB_MODE=ok KEEP=1 REVIEW_CAP=1 run_review app.py &&
+            STUB_MODE=ok KEEP=1 REVIEW_CAP=1 REVIEW_KIND=plan run_review PLAN.md &&
+            STUB_MODE=ok KEEP=1 run_review test_app.py ) || return 1
+    done
+    ! ( cd "$ROOT/two" && STUB_MODE=ok KEEP=1 run_review ./test_app.py )
+}
+check "the same relative path in two projects does not share a cap" case_two_projects
+
+case_wave_verdict() {
+    STUB_MODE=split MAX_FILES_PER_WAVE=1 run_review "$TARGET" "$PROMPT" || return 1
+    has '"outcome":"success".*"verdict":"needs-attention"'
+}
+check "one wave that needs attention decides the recorded verdict" case_wave_verdict
+
+case_output_folder() {
+    REVIEW_OUTPUT_FILE="$ROOT/new folder/review.md" STUB_MODE=ok run_review "$TARGET" && [[ -s "$ROOT/new folder/review.md" ]]
+}
+check "REVIEW_OUTPUT_FILE in a folder that does not exist yet is written" case_output_folder
+
+case_latin1_target() {
+    local latin="$ROOT/latin.py" seen="$ROOT/latin.prompt"
+    printf '# r\351sum\351\nx = 1\n' > "$latin"
+    CAPTURE_PROMPT="$seen" STUB_MODE=ok run_review "$latin" || return 1
+    iconv -f UTF-8 -t UTF-8 "$seen" >/dev/null && grep -qx 'x = 1' "$seen"
+}
+check "a target that is not UTF-8 reaches the reviewer as valid UTF-8" case_latin1_target
+
+case_foreign_slots() { # /tmp/codex-review-slots made by another account
+    local rc=0
+    mkdir "$TMPDIR/codex-review-slots" && chmod 555 "$TMPDIR/codex-review-slots" || return 1
+    STUB_MODE=ok run_review "$TARGET" || rc=$?
+    rmdir "$TMPDIR/codex-review-slots"
+    [[ "$rc" -eq 0 ]]
+}
+check "a slot folder another account made does not block every review" case_foreign_slots
+
+case_caller_from_command_text() { # an agent named in the command is not the caller
+    ledger="$ROOT/ledger-caller.jsonl"; : > "$ledger"
+    printf '#!/bin/bash\nbash -c "$1; true"\n' > "$ROOT/bin/hermes"; chmod +x "$ROOT/bin/hermes"
+    env -u REVIEW_CALLER -u SNO_REACH_ADDR -u CURSOR_AGENT REVIEW_AUTHOR_MODEL=anthropic/x STATS_FILE="$ledger" MAX_RETRIES=0 POLL_SECS=1 \
+        "$ROOT/bin/hermes" "FOCUS='how codex is called' bash '$REVIEW' '$TARGET'" >/dev/null 2>&1
+    rm "$ROOT/bin/hermes"
+    has '"caller":"hermes"'
+}
+check "an agent named in the shell command is not taken for the caller" case_caller_from_command_text
 
 # ---- 8. the cap refusal is itself recorded, and does not count as a round ---
 case_cap_refused() {
@@ -696,10 +769,19 @@ case_receipt() {
     grep -q 'NOT ACTUALLY COVERED (2)' <<<"$out" || return 1
     grep -q 'killed before it finished'  <<<"$out" || return 1
     grep -q 'review failed: empty'       <<<"$out" || return 1
-    grep -q '^KILLED'                    <<<"$out" || return 1
+    grep -q '^NO END'                    <<<"$out" || return 1
     grep -q '^done'                      <<<"$out"
 }
 check "receipt lists killed and failed runs under 'not actually covered'" case_receipt
+
+case_receipt_running() {
+    start_review_bg "$ROOT/ledger-running.jsonl"
+    await_start || return 1
+    local out; out="$(STATS_FILE="$ledger" bash "$RECEIPT" --since all)"
+    kill -9 "$BG_PID"; reap
+    grep -q 'still running, or killed' <<<"$out"
+}
+check "receipt does not call a review in progress killed" case_receipt_running
 
 case_receipt_runless_line() {
     local ledger="$ROOT/ledger-receipt-runless.jsonl" out="$ROOT/receipt-runless.out" err="$ROOT/receipt-runless.err" rc=0
@@ -776,6 +858,20 @@ case_backfill_bad_since() {
     bash "$backfill" --dry-run >/dev/null 2>&1
 }
 check "backfill rejects invalid --since values and accepts a date or no --since" case_backfill_bad_since
+
+case_backfill_recovers() { # the lines Codex writes for one review
+    local dir="$ROOT/backfill-real" day="$ROOT/backfill-real/2026/12/20"
+    mkdir -p "$day"
+    printf '%s\n' \
+        '{"timestamp":"2026-12-20T10:00:00Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context/>"}]}}' \
+        '{"timestamp":"2026-12-20T10:00:01Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"[sno-oneshot] You are performing an adversarial software review."}]}}' \
+        '{"timestamp":"2026-12-20T10:01:00Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Verdict: needs-attention\n\n- [high] [fix-now] lost row (a.py:1-2, confidence 0.90)"}]}}' \
+        > "$day/rollout-2026-12-20T10-00-00-01a2a683-92fd-7701-a132-6c85ecd5ad47.jsonl"
+    CODEX_SESSIONS_DIR="$dir" REVIEW_ARCHIVE_DIR="$dir/archive" FINDINGS_FILE="$dir/findings.jsonl" \
+        bash "$HERE/../review-backfill.sh" --since 2026-12-01 >/dev/null 2>&1 || return 1
+    grep -q '"title": "lost row"' "$dir/findings.jsonl" && grep -q 'needs-attention' "$dir/archive/2026-12-20/backfill-6c85ecd5ad47.md"
+}
+check "backfill recovers a review from a Codex session" case_backfill_recovers
 
 case_help() {
     local script="$1" synopsis="$2" flag out failed=0 err="$ROOT/help.err"
@@ -1239,6 +1335,15 @@ case_auto_test_kind() { # all targets are test material -> kind=test, cap 1
 }
 check "an all-test target set selects the test prompt and a cap of one" case_auto_test_kind
 
+case_repo_below_test_folder() {
+    local repo="$ROOT/test/shop"
+    mkdir -p "$repo/src" "$repo/tests"; git init -q "$repo"
+    printf 'x = 1\n' | tee "$repo/src/a.py" > "$repo/tests/a.py"
+    run_review "$repo/src/a.py" && has '"kind":"code"' || return 1
+    run_review "$repo/tests/a.py" && has '"kind":"test"'
+}
+check "source in a repository below a folder named test is reviewed as code" case_repo_below_test_folder
+
 case_explicit_code_wins() { # an explicit REVIEW_KIND is never overridden
     REVIEW_KIND=code run_review "$TEST_TARGET" || return 1
     has '"kind":"code"'
@@ -1268,6 +1373,16 @@ case_mixed_batch_defers() { # production reviewed, test material moved out
     grep '"event":"start"' "$ledger" | grep -q 'other.ts'
 }
 check "a mixed batch reviews the production file and defers the test file" case_mixed_batch_defers
+
+case_deferred_command() { # the printed command must run as it stands
+    local dir="$ROOT/my project/tests" err="$ROOT/deferred.err" line
+    mkdir -p "$dir"; printf 'it("x", () => {});\n' > "$dir/a.test.ts"
+    REVIEW_ERR="$err" run_review "$OTHER" "$dir/a.test.ts" || return 1
+    line=$(grep -F 'REVIEW_KIND=test bash' "$err") || return 1
+    ledger="$ROOT/ledger-deferred.jsonl"; : > "$ledger"
+    STATS_FILE="$ledger" bash -c "$line" >/dev/null 2>&1 && has '"kind":"test"'
+}
+check "the printed command for deferred test files runs with spaces in the path" case_deferred_command
 
 case_test_prompt_scope() { # the prompt must forbid the production questions
     local p="$HERE/../../assets/adversarial-test-review.prompt.md"

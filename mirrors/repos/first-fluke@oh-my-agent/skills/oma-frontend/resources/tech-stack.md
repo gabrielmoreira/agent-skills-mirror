@@ -64,7 +64,7 @@ For projects using the Next.js 16+ proxy convention, preserve `proxy.ts`. Check 
 - `src/proxy.ts` is the canonical request-proxy / auth-gate location
 <!-- oma-docs:ignore-end -->
 
-Do not infer that a framework entry point is unused from missing imports alone. Verify its location, exports, configuration, and relevant tests before reporting a wiring defect.
+Do not infer that a framework entry point is unused from missing imports alone. Verify its location, exports, configuration, and relevant tests before reporting a wiring defect. Drop a finding that rests only on the old file name; keep any wiring or authorization defect that evidence supports.
 
 Reference: https://nextjs.org/docs/messages/middleware-to-proxy
 
@@ -148,9 +148,9 @@ Guidance:
 3. **Default-free does not mean optional analysis**: if neither atomic nor single-store clearly
    fits, the state probably belongs in TanStack Query (server) or nuqs (URL), not here.
 
-## Optional Serena examples
+## Before you add or change a component
 
-Run these examples in `serena_repl` when Serena is the configured provider. Otherwise use the project-selected provider or native search under the shared code-intelligence contract.
-- `s.lsp.find_symbol("ComponentName")`: locate existing component
-- `s.lsp.get_symbols_overview("src/components/Button.tsx")`: inspect the symbols in the component file
-- `s.lsp.find_referencing_symbols("Button", "src/components/Button.tsx")`: find usages before changes
+Ask the configured code-intelligence provider (operations: `../references/_shared/core/code-intelligence.md`):
+- Find `ComponentName`: does it exist already, and where?
+- Outline of `src/components/Button.tsx`: what else does this file declare?
+- References of `Button` in `src/components/Button.tsx`: who uses it?

@@ -29,13 +29,13 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 | [`oma-docs`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-docs/SKILL.md) | Check documentation references, sync docs to code changes, and detect translation drift. Use for documentation maintenance in a repository. |
 | [`oma-explanation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-explanation/SKILL.md) | Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything. |
 | [`oma-frontend`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-frontend/SKILL.md) | Implement or modify web UI in React, Next.js, or Angular. Use for components, pages, styles, forms, and frontend state or data flows. |
-| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Convert Hangul HWP, HWPX, or HWPML documents to Markdown with kordoc. Use for text, table, and image extraction from these formats. |
-| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
+| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Read HWP, HWPX, HWPML, DOCX, XLSX, and PPTX files as Markdown with kordoc: text, tables, images. Reads only, never creates or edits these files; a PPTX that is to become a deck belongs to oma-slide. |
+| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images, reference-guided variations, or one described change to a picture through the OMA image CLI. Use for image assets or vendor comparisons; masks, crops, and resizing use an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
-| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
+| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown with opendataloader-pdf; Korean and English scans with kordoc. Use for PDF parsing, not PDF layout creation. |
 | [`oma-pm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pm/SKILL.md) | Turn product requirements into scoped tasks with dependencies and acceptance criteria. Use for implementation planning and prioritization. |
 | [`oma-qa`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-qa/SKILL.md) | Review changes for correctness, security, accessibility, and performance. Use for scoped quality reviews or verification plans; bug fixes use oma-debug. |
 | [`oma-recap`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-recap/SKILL.md) | Summarize AI conversation histories for a specified date or period. Use for daily work recaps and cross-tool activity summaries. |
@@ -43,7 +43,7 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 | [`oma-scholar`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scholar/SKILL.md) | Search academic literature and generate, validate, or compare Knows paper sidecars. Use for claim/evidence analysis and literature synthesis. |
 | [`oma-scm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scm/SKILL.md) | Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations. |
 | [`oma-search`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-search/SKILL.md) | Find external documentation, web sources, or remote code with citations. Local code navigation uses the configured code tools. |
-| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Scan application source, agent skills, and MCP components, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
+| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Check application source, agent skills, MCP components, leaked keys, packages, and images for security problems, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
 | [`oma-skill-creation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-skill-creation/SKILL.md) | Create or revise OMA skills and their references. Use for skill routing, execution contracts, conditional loading, and authoring validation. |
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
@@ -64,6 +64,8 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
+| `judge` | `judge.md` | | 없음: `/oma-mode`가 `judge-protocol.md`를 전달 |
+| `engineer` | `engineer.md` | | 없음: 브리프가 지정 |
 | `backend` | `backend-engineer.md` | `backend-engineer` | oma-backend |
 | `frontend` | `frontend-engineer.md` | `frontend-engineer` | oma-frontend, oma-design |
 | `mobile` | `mobile-engineer.md` | `mobile-engineer` | oma-mobile |
@@ -84,7 +86,7 @@ OMA는 [스킬](../getting-started/glossary.md#skill), 디스패치 역할, [에
 |---------|--------------------|
 | Claude Code | `.claude/agents/<name>.md` |
 | Codex CLI | `.codex/agents/<name>.toml` |
-| Cursor | `.cursor/agents/` |
+| Cursor | `.cursor/agents/`, 새 터미널 프로그램(Grok Build 2)은 `.grok/agents/` |
 | OpenCode | `.opencode/agents/` |
 | Kiro | `.kiro/agents/` |
 | Grok | `.grok/agents/` |
@@ -130,14 +132,14 @@ flowchart TD
 | **Git** | oma-scm | Conventional Commits 생성, 기능별 커밋 분할 |
 | **검색 및 탐색** | oma-search | 인용을 붙이는 외부 소스 검색 라우터 (Context7 문서, 웹 프로바이더, `gh`/`glab` 원격 코드, 알려진 URL 가져오기) |
 | **회고** | oma-recap | 크로스 도구 대화 이력 분석 및 주제별 작업 요약 |
-| **문서 처리** | oma-hwp, oma-pdf | LLM/RAG 수집을 위한 HWP/HWPX/HWPML 및 PDF → Markdown 변환 |
+| **문서 처리** | oma-hwp, oma-pdf | LLM/RAG 수집을 위한 HWP, Office(DOCX/XLSX/PPTX), PDF → Markdown 변환 |
 | **문서화** | oma-docs | 문서 유지보수: 깨진 참조, diff의 영향을 받는 문서, 번역 드리프트, 번역 문서 린트 |
 | **설명** | oma-explanation | 코드 변경(diff, PR, 브랜치, 커밋 범위)이나 주제·시스템·질문을 다루는 오프라인 HTML 설명서 |
 | **학술 글쓰기** | oma-academic-writing, oma-scholar | 출판 수준 학술 산문 작성과 감사, Knows 사이드카 기반 학술 연구·검색·동료 검토 |
-| **보안** | oma-security | 애플리케이션 소스, 에이전트 스킬 패키지, MCP 컴포넌트 스캔(Deepsec, Cisco 스캐너). 발견 사항의 독립 검증과 CI 게이트 포함. 범위가 정해진 웹 테스트 배포의 침투 테스트는 사용자가 제공하고 검토한 ARTEX 플랫폼에서만 실행 |
-| **리팩터링** | oma-refactor | 동작을 보존하는 점진적 구조 개선. 핫스팟 타기팅, 특성화 테스트 안전망, 리팩터링만 담는 커밋 |
+| **보안** | oma-security | 애플리케이션 소스, 에이전트 스킬 패키지, MCP 컴포넌트 스캔(코드를 읽는 검토, Cisco 스캐너, 요청 시 Deepsec 또는 Cloudflare `security-audit`). 발견 사항의 독립 검증과 CI 게이트 포함. 범위가 정해진 웹 테스트 배포의 침투 테스트는 사용자가 제공하고 검토한 ARTEX 플랫폼에서만 실행 |
+| **리팩터링** | oma-refactor | 동작을 보존하는 점진적 구조 개선. 핫스팟 타기팅, 특성화 테스트 안전망, 리팩터링만 하는 작은 단계 |
 | **시장 조사** | oma-market | 커뮤니티 신호 기반 페인·트렌드·경쟁·발견 조사. 의도에 따라 SWOT / Porter's 5F / PESTEL 자동 선택 |
-| **스킬 작성** | oma-skill-creation | SSL-lite 형식으로 OMA 스킬을 만들고 검증 |
+| **스킬 작성** | oma-skill-creation | OMA 스킬을 만들고 점검 |
 | **미디어 생성** | oma-image, oma-slide, oma-video, oma-voice | AI 이미지 생성, HTML과 편집 가능한 PPTX 발표 덱, 숏폼·설명·데모 영상, 로컬 TTS/STT |
 
 ---
@@ -235,7 +237,7 @@ flowchart TD
 - shadcn/ui 우선, cva로 확장, `components/ui/*`를 직접 수정하지 않음
 - 디자인 토큰 1:1 매핑 (컬러 하드코딩 금지)
 - 요청 프록시: 기존 Next.js 16+ `proxy.ts` 관례를 유지하고, `middleware.ts`로 이름을 바꾸자고 제안하기 전에 설치된 버전과 라우팅을 확인
-- 파일을 넘나들며 값의 소유 컴포넌트부터 읽는 컴포넌트까지 전체 경로를 추적한다. 값을 전달하기만 하는 중간 컴포넌트를 거쳐 컴포넌트 경계를 3개 이상 넘으면 prop drilling이다. 다음 순서에서 처음 적용할 수 있는 방법을 선택한다. (1) 서버 상태는 TanStack Query에서, URL 상태는 nuqs에서 사용하는 위치에서 직접 읽는다. (2) 실제로 공유가 필요한 클라이언트 상태에만 프로젝트의 Jotai 아톰이나 Zustand를 사용한다. (3) `children`이나 슬롯으로 컴포넌트를 합성한다. 서버·URL 상태를 클라이언트 스토어로 옮기거나 세 방법을 모두 요구하지 않는다.
+- 파일을 넘나들며 값의 소유 컴포넌트부터 읽는 컴포넌트까지 전체 경로를 추적한다. 값을 전달하기만 하는 중간 컴포넌트를 거쳐 컴포넌트 경계를 3개 이상 넘으면 prop drilling이다. 다음 순서에서 처음 적용할 수 있는 방법을 선택한다. (1) 서버 상태는 TanStack Query에서, URL 상태는 nuqs에서 사용하는 위치에서 직접 읽는다. (2) `children`이나 슬롯으로 컴포넌트를 합성한다. (3) 합성으로 풀 수 없을 때만, 실제로 공유가 필요한 클라이언트 상태에 프로젝트의 Jotai 아톰이나 Zustand를 사용한다. 서버·URL 상태를 클라이언트 스토어로 옮기거나 세 방법을 모두 요구하지 않는다.
 - `@/` 절대 임포트 필수
 - FCP 목표 < 1초
 - 반응형 브레이크포인트: 320px, 768px, 1024px, 1440px
@@ -419,9 +421,10 @@ flowchart TD
 - Observability-as-code: Grafana Jsonnet 대시보드, PrometheusRule CRD, OpenSLO YAML, SLO burn-rate 알람
 - 메타 관측성: 파이프라인 자체 건강성, 클록 스큐, 카디널리티 가드레일, 보관 매트릭스
 - MELT+P 시그널 커버리지: metrics, logs, traces, profiles, cost, audit, privacy
+- 언어 모델 호출: 응답 시간, 토큰, 오류(프롬프트와 답변은 기록하지 않음)
 - 현재 업스트림 지원 상황과 프로젝트 요구 사항을 기준으로 평가하는 로그 파이프라인 마이그레이션
 
-**사용하지 말아야 할 때:** LLM ops / gen_ai 관측성(Langfuse, Arize Phoenix, LangSmith, Braintrust 사용), 데이터 파이프라인 lineage(OpenLineage + Marquez, dbt test, Airflow lineage), IoT / 데이터센터 물리 계층 텔레메트리(Nlyte, Sunbird, Device42), 카오스 엔지니어링 오케스트레이션(Chaos Mesh, Litmus, Gremlin, ChaosToolkit), GPU / TPU 인프라(NVIDIA DCGM Exporter), 소프트웨어 공급망(sigstore, in-toto, SLSA), 인시던트 대응 워크플로우 / 페이징(PagerDuty, Jira Service Management, Grafana Cloud IRM), 전체 TLS 패킷 검사, 보안 스캔이나 침투 테스트(oma-security 사용. 이 스킬은 보안 텔레메트리만 다룸), 해당 벤더의 고유 스킬로 이미 다루는 단일 벤더 셋업.
+**사용하지 말아야 할 때:** LLM 앱의 프롬프트 버전 관리, 평가, 품질 점수(Langfuse, Arize Phoenix, LangSmith, Braintrust 사용), 데이터 파이프라인 lineage(OpenLineage + Marquez, dbt test, Airflow lineage), IoT / 데이터센터 물리 계층 텔레메트리(Nlyte, Sunbird, Device42), 카오스 엔지니어링 오케스트레이션(Chaos Mesh, Litmus, Gremlin, ChaosToolkit), GPU / TPU 인프라(NVIDIA DCGM Exporter), 소프트웨어 공급망(sigstore, in-toto, SLSA), 인시던트 대응 워크플로우 / 페이징(PagerDuty, Jira Service Management, Grafana Cloud IRM), 전체 TLS 패킷 검사, 보안 스캔이나 침투 테스트(oma-security 사용. 이 스킬은 보안 텔레메트리만 다룸), 해당 벤더의 고유 스킬로 이미 다루는 단일 벤더 셋업.
 
 **핵심 규칙:**
 - 라우팅 전에 의도 분류: setup | migrate | investigate | alert | trace | tune | route
@@ -434,7 +437,7 @@ flowchart TD
 - PII 마스킹과 샘플링 인식 baggage 제어를 수집 시점에 적용하고, 대상 시스템의 보관·삭제·감사 요구 사항을 확인
 - 동작하는 설정이나 명시적으로 레이블을 붙인 제안을 전달하며, 스캐폴드와 검증되지 않은 검사는 완료된 셋업으로 치지 않음
 
-커버리지 매트릭스는 계층 4개(L3, L4, mesh, L7), 경계 4개(multi-tenant, cross-application, SLO, release), 시그널 7개(metrics, logs, traces, profiles, cost, audit, privacy)로 구성됩니다.
+가이드는 계층 4개(L3, L4, mesh, L7), 경계 4개(multi-tenant, cross-application, SLO, release), 시그널 7개(metrics, logs, traces, profiles, cost, audit, privacy)를 다룹니다.
 
 ---
 
@@ -446,7 +449,7 @@ flowchart TD
 
 **사용하지 말아야 할 때:** 스캐너 기반 스캔, 침투 테스트, 발견 사항 검증, 보안 CI 게이트(oma-security 사용), 초기 구현과 신규 기능(도메인 에이전트 사용).
 
-**리뷰 우선순위:** 보안 > 성능 > 접근성 > 코드 품질.
+**리뷰 순서:** 보안과 정확성, 성능, 접근성, 코드 품질. 보고서는 분야와 관계없이 심각도 순으로 정렬합니다.
 
 **심각도 수준:**
 - **CRITICAL**: 보안 침해, 데이터 손실 위험
@@ -476,10 +479,10 @@ flowchart TD
 **핵심 규칙:**
 - 증상이 아닌 근본 원인 식별
 - 최소 수정: 필요한 것만 변경
-- 모든 수정에 회귀 테스트. 원래 실패하던 검사와 함께 다시 실행 (수정 전 red, 수정 후 green)
+- 모든 수정에 회귀 테스트. 사용자나 활성 워크플로우가 검사를 요청하면 원래 실패하던 검사와 함께 실행하고 (수정 전 red, 수정 후 green), 그렇지 않으면 명령을 알려 주고 실행하지 않았다고 보고
 - 더 넓은 테스트 스위트는 사용자나 활성 워크플로우가 요구할 때만 실행하고, 그렇지 않으면 실행하지 않았다고 보고
 - 다른 곳에서 유사한 패턴 검색
-- 버그를 `.agents/results/bugs/` 아래에 문서화: `resources/debugging-checklist.md`의 축약 보고서, 또는 Complex이거나 CRITICAL/HIGH인 버그에는 전체 `resources/bug-report-template.md`
+- 사용자나 활성 워크플로우가 요청했거나 CRITICAL/HIGH 버그일 때 `.agents/results/bugs/` 아래에 버그 보고서 작성 (양식: `resources/bug-report-template.md`)
 
 **사용하는 코드 인텔리전스 도구 (Gortex 또는 Serena):**
 - `s.lsp.find_symbol` 또는 Gortex 심볼 탐색: 함수 위치 찾기
@@ -512,21 +515,13 @@ flowchart TD
 
 **사용 시기:** 여러 에이전트가 병렬로 필요한 복잡한 기능, 자동화된 실행, 풀스택 구현.
 
-**설정 기본값:**
+**한도:** 동시에 에이전트 3개, 태스크당 시도 3회, 변경당 리뷰 2라운드입니다. `.agents/skills/_shared/core/dispatch.md`에 적혀 있습니다. 모델, 벤더, 예산은 프로젝트 설정에서 정합니다.
 
-| 설정 | 기본값 | 설명 |
-|---------|---------|-------------|
-| MAX_PARALLEL | 3 | 최대 동시 서브에이전트 수 |
-| MAX_RECOVERY_ATTEMPTS | 3 | 원래 시도를 포함한, 태스크당 재시도와 탐색 가설의 총 횟수 |
-| POLL_INTERVAL | 상한이 있는 백오프 | 완료 알림을 쓸 수 없을 때만 쓰는 폴백 (Claude Code 네이티브 서브에이전트는 동기적으로 반환) |
+**흐름:** [`/work`](./workflows.md#work)의 단계를 따릅니다: 계획 → 시작 → 대기 → 검사 → 병합 → 리뷰 → 수정 → 보고.
 
-이 값들은 워크플로우 기본값이며, 모델, 벤더, 병렬도, 예산 설정은 프로젝트 설정에서 결정됩니다.
+**태스크 레퍼런스:** 각 태스크를 설치된 스킬의 설명(`description`)과 대조하고, 코디네이터가 태스크에 필요한 레퍼런스를 선택합니다. 확실하게 일치하는 스킬 하나면 충분하며, 분류가 불확실하거나 의존성 때문에 다른 도메인이 필요할 때만 범위를 넓힙니다. 선택 내용과 그 이유는 태스크 보드에 코디네이터 메모로 기록되며, 런처가 이를 강제하지는 않습니다.
 
-**워크플로우 단계:** Plan → References (태스크별 레퍼런스 선택) → Setup (세션과 태스크 보드 산출물) → Execute (MAX_PARALLEL 안에서 준비된 태스크 디스패치) → Monitor → Verify (리뷰 루프) → Collect (클레임과 실행 범위 보고서).
-
-**태스크 레퍼런스:** 각 태스크를 설치된 스킬의 의도 시그니처와 대조하고, 코디네이터가 태스크에 필요한 레퍼런스를 선택합니다. 확실하게 일치하는 스킬 하나면 충분하며, 분류가 불확실하거나 의존성 때문에 다른 도메인이 필요할 때만 범위를 넓힙니다. 선택 내용과 그 이유는 태스크 보드에 코디네이터 메모로 기록되며, 런처가 이를 강제하지는 않습니다.
-
-**에이전트 간 리뷰 루프:** 다이어그램과 루프 한도는 [오케스트레이션 흐름](#orchestration-flow)을 참고하세요.
+**에이전트 간 리뷰 루프:** 검사 내용과 한도는 [오케스트레이션 흐름](#orchestration-flow)을 참고하세요.
 
 **세션 증거:** 필요할 때 중요한 수정과 판정을 거친 리뷰 발견 사항을 원인, 영향, 검증과 함께 기록합니다. 페널티 점수도, 점수에 따른 일시 중지도 적용되지 않습니다.
 
@@ -593,7 +588,7 @@ flowchart TD
 
 **프로세스:**
 1. 자연어 입력(today, yesterday, last Monday, 명시적 날짜)에서 날짜 또는 시간 범위 해석
-2. 달력 기준 하루는 `oma recap --date YYYY-MM-DD --json`, 이동 구간은 `oma recap --window 7d --json`(`1d`, `3d`, `7d`, `2w`, `30d`)으로 대화 데이터를 가져오고, `--tool`로 범위를 좁힘
+2. 달력 기준 하루는 `oma recap --date YYYY-MM-DD --json`, 이번 주 같은 달력 기간이나 날짜 범위는 `--date` 대신 `--since YYYY-MM-DD --until YYYY-MM-DD`를 쓰고, 이동 구간은 `oma recap --window 7d --json`(`1d`, `3d`, `7d`, `2w`, `30d`)으로 대화 데이터를 가져오고, `--tool`로 범위를 좁힘
 3. 도구가 아니라 내용(프로젝트와 테마)별로 그룹핑. 3일 이상 구간은 날짜가 아니라 프로젝트별로 그룹핑
 4. 테마 추출(작업한 기능, 수정한 버그, 탐색한 도구)
 5. 주제별 일/기간 요약 렌더링
@@ -602,11 +597,11 @@ flowchart TD
 
 ### oma-hwp
 
-**도메인:** `kordoc`을 사용한 HWP / HWPX / HWPML(한글 워드프로세서) → Markdown 변환.
+**도메인:** `kordoc`을 사용한 HWP / HWPX / HWPML(한글 워드프로세서)와 DOCX / XLSX / PPTX → Markdown 변환.
 
-**사용 시기:** 한국어 HWP 문서(`.hwp`, `.hwpx`, `.hwpml`)를 Markdown으로 변환, LLM 컨텍스트 또는 RAG용 한국 정부/기업 문서 준비, HWP에서 구조화된 콘텐츠(표, 헤딩, 목록, 이미지, 각주, 하이퍼링크) 추출.
+**사용 시기:** HWP(`.hwp`, `.hwpx`, `.hwpml`)와 Office(`.docx`, `.xlsx`, `.pptx`) 문서를 Markdown으로 변환, LLM 컨텍스트 또는 RAG용 한국 정부/기업 문서 준비, 이 파일들에서 구조화된 콘텐츠(표, 헤딩, 목록, 이미지, 각주, 하이퍼링크) 추출.
 
-**사용하지 말아야 할 때:** PDF 파일(oma-pdf 사용), XLSX/DOCX(범위 외), HWP 생성/편집(범위 외), 이미 텍스트인 파일(Read 도구 직접 사용).
+**사용하지 말아야 할 때:** PDF 파일(oma-pdf 사용), 이 파일들의 생성/편집(범위 외), 덱으로 만들 PPTX(oma-slide 사용), 이미 텍스트인 파일(Read 도구 직접 사용).
 
 **핵심 규칙:**
 - 실행에 `bunx kordoc@latest` 사용 (설치 불필요. 항상 `@latest` 또는 고정 버전 전달)
@@ -614,26 +609,25 @@ flowchart TD
 - 출력 디렉토리가 지정되지 않으면 입력과 동일한 디렉토리에 출력
 - kordoc이 구조 보존 처리(헤딩, 표, 중첩 표, 각주, 하이퍼링크, 이미지)
 - 보안 방어(ZIP bomb, XXE, SSRF, XSS)는 kordoc이 제공 (커스텀 방어 추가 금지)
-- 암호화된 또는 DRM 잠금 HWP의 경우 제한 사항을 사용자에게 명확히 보고
-- HTML `<table>` 블록을 GFM 파이프 테이블로 변환하고 Hancom 폰트 Private Use Area 문자를 제거하기 위해 `resources/flatten-tables.ts`로 후처리
+- 암호가 걸린 HWP는 암호를 묻고, DRM 잠금 파일은 사용자에게 명확히 보고
+- `--table-format gfm`으로 표를 GFM 파이프 테이블로 작성
 
 ---
 
 ### oma-pdf
 
-**도메인:** `opendataloader-pdf`를 사용한 PDF → Markdown 변환.
+**도메인:** `opendataloader-pdf`를 사용한 PDF → Markdown 변환. 한국어·영어 스캔은 `kordoc` 사용.
 
 **사용 시기:** LLM 컨텍스트 또는 RAG용 PDF 문서를 Markdown으로 변환, PDF에서 구조화된 콘텐츠(표, 헤딩, 목록) 추출, AI가 바로 쓸 수 있는 PDF 데이터 준비.
 
 **사용하지 말아야 할 때:** PDF 생성/작성(적절한 문서 도구 사용), 기존 PDF 편집(범위 외), 이미 텍스트인 파일의 단순 읽기(Read 도구 직접 사용).
 
 **핵심 규칙:**
-- 실행에 `uvx opendataloader-pdf` 사용 (설치 불필요)
+- 실행에 `uvx opendataloader-pdf` 사용 (`uv`와 Java 11 이상 필요). 없으면 텍스트 PDF는 `kordoc`으로 변환하며, 제목과 다단 쪽의 읽기 순서를 잃을 수 있음
 - 기본 출력 형식은 Markdown
 - 출력 디렉토리가 지정되지 않으면 입력 PDF와 동일한 디렉토리에 출력
 - 문서 구조 보존(헤딩, 표, 목록, 이미지)
-- 스캔된 PDF의 경우 OCR을 포함한 하이브리드 모드 사용
-- Markdown 포매팅 정규화를 위해 항상 출력에 `uvx mdformat` 실행
+- 스캔된 PDF는 먼저 언어 확인: 한국어·영어는 `kordoc --ocr-mode on`, 다른 문자는 하이브리드 모드
 - 출력 Markdown이 읽을 수 있고 구조적으로 양호한지 검증
 - 변환 문제(누락된 표, 깨진 텍스트)를 사용자에게 보고
 
@@ -641,11 +635,11 @@ flowchart TD
 
 ### oma-academic-writing
 
-**도메인:** 출판 수준의 학술 영어 산문. 에세이, 보고서, 분석 절, 요약문, 결론, 문헌 검토를 작성하고 수정하고 감사합니다.
+**도메인:** 제출할 언어로 쓰는 출판 수준의 학술 산문. 에세이, 보고서, 분석 절, 요약문, 결론, 문헌 검토를 작성하고 수정하고 감사합니다.
 
-**사용 시기:** 학술 보고서·에세이·분석 절을 작성하거나 수정할 때, 요약문이나 결론이나 문헌 검토를 쓸 때, AI 티가 나는 산문을 자연스러운 학술 영어로 다시 쓸 때, 초안을 최상위 루브릭 수준(HD, A, top-band)까지 다듬을 때, 문장 다양성·동사 품질·헤징·안티 AI 준수를 기준으로 산문을 검토할 때.
+**사용 시기:** 학술 보고서·에세이·분석 절을 작성하거나 수정할 때, 요약문이나 결론이나 문헌 검토를 쓸 때, AI 티가 나는 산문을 자연스러운 학술 문장으로 다시 쓸 때, 초안을 최상위 루브릭 수준(HD, A, top-band)까지 다듬을 때, 문장 다양성·동사 품질·헤징·안티 AI 준수를 기준으로 산문을 검토할 때.
 
-**사용하지 말아야 할 때:** 번역(oma-translation 사용), 출처 발굴·인용 수집·문헌 검색(oma-scholar 사용), 코드 문서·README·API 레퍼런스 텍스트(해당 도메인 스킬 사용), 비격식 문체나 마케팅 카피, 영어가 아닌 학술 글쓰기(영어로 먼저 쓰고 oma-translation에 넘기기).
+**사용하지 말아야 할 때:** 번역(oma-translation 사용), 출처 발굴·인용 수집·문헌 검색(oma-scholar 사용), 코드 문서·README·API 레퍼런스 텍스트(해당 도메인 스킬 사용), 비격식 문체나 마케팅 카피.
 
 **모드:** `draft`(헤딩 + 산문 + Writing Notes + 주장-근거 맵), `revise`(원문 + 수정본 + 변경 목록), `review`(문장 구조, 동사 품질, 안티 AI, 구체성, 헤징, 문단 명료성, 리듬, 주장-근거 정합성에 대한 PASS/FAIL 준수 보고서).
 
@@ -673,11 +667,13 @@ flowchart TD
 
 | 대상 | 기본 엔진 |
 |--------|----------------|
-| 애플리케이션 소스 또는 소스 diff | Deepsec (명시적으로 선택하면 Cisco AI Deep SAST) |
+| 애플리케이션 소스 또는 소스 diff | 에이전트가 코드를 직접 읽음 (Cloudflare `security-audit`, Deepsec이나 Cisco AI Deep SAST는 사용자가 이름을 말하거나 비용에 동의한 경우) |
 | 에이전트 스킬 디렉토리 또는 패키지 | Cisco Skill Scanner |
 | MCP 소스, 설정, 서버 | Cisco MCP Scanner |
 | 웹 테스트 배포 (`web_runtime`, `pentest`) | 기본값 없음. 명시적으로 요청한 경우에만, 사용자가 제공하고 검토한 플랫폼에서 ARTEX 사용 |
-| 범위를 제한한 로컬 재현 | Cloudflare 검증 방식 (외부 네트워크 없음) |
+| 범위를 제한한 로컬 재현 | 스킬의 샌드박스 규칙 (외부 네트워크 없음) |
+
+**Cloudflare `security-audit` (선택):** 사용자가 이름을 말하거나 비용에 동의한 경우에만 변경 하나의 검토나 전체 감사에 사용합니다. Snyk와 Socket은 이 스킬에 경고를 표시하며 `skills` 도구는 불러오기를 거부합니다. Snyk가 고위험으로 평가한 이유는 지침에 따라 검토자가 코드에 박힌 키를 찾고(값이 모델에 전달될 수 있음), 기여자가 작성한 글을 읽고, OMP 에이전트 프로그램을 준비할 때 설정을 바꾸기 때문입니다. Socket은 경고 항목을 하나도 나열하지 않은 채 critical로 평가하며, 그 이유는 공개되어 있지 않습니다. 그래서 OMA는 지침과 스크립트를 먼저 읽어 본 커밋 하나를 `git`으로 가져옵니다. 더 새로운 커밋은 누군가 변경 내용을 읽은 뒤에만 사용합니다.
 
 **핵심 규칙:**
 - 일반 저장소 스캔은 소스만 선택하며, 스킬·MCP·런타임 스캔을 암묵적으로 추가하지 않음
@@ -685,7 +681,7 @@ flowchart TD
 - 실패하거나 비어 있는 결과가 다른 엔진, 모델, 유료 분석기를 자동으로 선택하지 않음
 - 기존 `.deepsec/` 상태를 보존하고 재개하며, 실패했거나 노이즈가 많은 실행을 지우려고 다시 초기화하지 않음
 - 키나 도구가 설치되어 있다고 해서 유료 호출이나 더 넓은 범위가 승인된 것은 아님. 공유 실행 정책에 따라 기존 승인을 재사용
-- 고유한 후보는 각각 그것을 발견하지 않은 새 검증자에게 넘기며, `confirmed`에는 독립적으로 관찰한 증거가 필요
+- 고유한 후보는 각각 그것을 발견하지 않은 새 검증자에게 넘기며, `confirmed`는 검증자가 코드를 읽고 동의했다는 뜻이고 실행으로 재현하기 전까지는 "not executed"로 표시
 - 어떤 결과도 대상이 안전하다는 것을 입증하지 않으며, 필수 검사가 끝나지 않은 동안에는 게이트를 통과시킬 수 없음
 
 **출력:** 호출마다 `.agents/results/security/<run-id>/` 하나에 `run.json`, `findings.json`, `report.md`를 기록합니다(웹 런타임은 `runtime.json`, CI는 `gate.json`이 추가됨).
@@ -713,11 +709,11 @@ flowchart TD
 
 ### oma-explanation
 
-**도메인:** 두 가지 모드의 오프라인 자체 완결형 HTML 설명서. 변경 모드는 diff, PR, 브랜치, 커밋 범위를 배경, 직관, 코드 워크스루, 다섯 문항 퀴즈로 설명하고, 주제 모드는 개념, 시스템, 질문을 한 페이지짜리 시각 자료로 정리합니다.
+**도메인:** 두 가지 모드의 오프라인 자체 완결형 HTML 설명서. 변경 모드는 diff, PR, 브랜치, 커밋 범위를 배경, 직관, 코드 워크스루, 다섯 문항 퀴즈로 설명하고, 주제 모드는 개념, 시스템, 질문을 한 페이지짜리 시각 자료로 정리합니다. 여기에 조건부 `understand-anything` route를 더해 코드베이스 전체 지식 그래프, 대화형 대시보드, 온보딩 가이드, 도메인 흐름, LLM 위키 그래프 요청을 upstream [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)으로 보냅니다.
 
-**사용 시기:** diff, pull request, 브랜치, 커밋 범위, 또는 주제·시스템·질문을 오프라인에서도 볼 수 있는 HTML 페이지 하나로 설명할 때.
+**사용 시기:** diff, pull request, 브랜치, 커밋 범위, 또는 주제·시스템·질문을 오프라인에서도 볼 수 있는 HTML 페이지 하나로 설명할 때. 또는 코드베이스, 비즈니스 도메인, LLM 위키를 대화형 지식 그래프와 대시보드로 탐색할 때.
 
-**워크플로우:** 모델이 Markdown 초안을 쓰면 `oma explain render`가 이를 `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` HTML 파일 하나로 만들고, `oma explain validate`가 검사합니다(수정과 재검증은 최대 3회). 페이지는 `oma explain render --open`으로 열며, 열기에 실패해도 실패로 보지 않습니다. 이 스킬은 `/explain`, 스킬 이름 지정, 위임으로만 활성화되며 키워드 힌트에서는 제외됩니다.
+**워크플로우:** 기본 HTML route와 조건부 `understand-anything` route 중에서 고릅니다(`explain.route-selection`으로 기록). HTML route에서는 모델이 Markdown 초안을 쓰고, `oma explain render`가 `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`을 만들고, `oma explain validate`가 검사하며(수정 루프 최대 3회), `oma explain render --open`으로 엽니다. `understand-anything` route에서는 `resources/understand-anything.md`에 따라 이미 연결된 MCP 서버, 설치된 플러그인, 또는 검토된 버전의 체크아웃을 쓰고, 클론·빌드·뷰어 다운로드 전에 동의를 받은 뒤 해당하는 upstream `understand*` 스킬을 실행합니다. 이 스킬은 `/explain`, 스킬 이름 지정, 위임으로 활성화되며, 참고용 스킬 힌트는 설명서를 뜻하는 표현에만 반응합니다.
 
 **사용하지 말아야 할 때:** 일반 문서 페이지, 실제 기능 구현, 발표 덱 작성에는 사용하지 않습니다(발표에는 `oma-slide` 사용).
 
@@ -725,7 +721,7 @@ flowchart TD
 
 ### oma-image
 
-**도메인:** 인증 상태를 인지해 병렬로 디스패치하는 멀티 벤더 AI 이미지 생성(Codex `gpt-image-2`, `agy`를 통한 Antigravity Gemini 계열 "nano-banana" 모델. 정확한 모델은 내부에서 선택, Pollinations flux/zimage).
+**도메인:** 처음 준비된 벤더로, 비교할 때는 모든 벤더로 만드는 AI 이미지 생성(모델을 스스로 선택하는 Codex와 Antigravity(`agy`), 그리고 Pollinations).
 
 **사용 시기:** 이미지, 비주얼 에셋, 일러스트, 제품 사진, 콘셉트 아트, 목업을 생성할 때, 같은 프롬프트로 여러 이미지 모델의 결과를 비교할 때, 에디터 워크플로우 안에서 프롬프트로 이미지를 만들 때.
 
@@ -733,8 +729,8 @@ flowchart TD
 
 **핵심 규칙:**
 - 브리프 확정: 제공된 세부 정보와 합리적인 창작 기본값을 사용하고, 빠진 선택이 결과를 크게 바꿀 때만 질문. 생성이 이미 승인되어 있으면 확장한 프롬프트에 별도 승인이 필요하지 않음
-- 인증을 인지한 디스패치: 인증된 벤더만 실행하고, `--vendor all`에서는 요청한 모든 벤더가 사용 가능해야 함
-- 비용 가드레일: 추정 비용이 0.20달러 이상이면 확인(`--yes` / `OMA_IMAGE_YES=1`로 우회). 기본값인 `pollinations`와 `antigravity`는 무료
+- 요청마다 벤더 하나: `auto`는 처음 준비된 벤더를 쓰고 실패할 때만 다음 벤더로 넘어감. `--vendor all`은 비교용이며 모든 벤더가 사용 가능해야 함
+- 비용 가드레일: 추정 비용이 0.20달러 이상이면 확인(`--yes` / `OMA_IMAGE_YES=1`로 우회). `antigravity`는 이미지별 요금이 없고, `pollinations`는 pollen 잔액에서 차감
 - 경로 안전성: `$PWD` 밖으로 출력하려면 `--allow-external-output`이 필요하고 최대 `n`은 5
 - 기록된 출력: 모든 실행이 프롬프트, 벤더/모델, 입력, 산출물 메타데이터가 담긴 `manifest.json`을 이미지 옆에 작성합니다. 재현성 데이터를 기록하지만 픽셀이 동일한 이미지를 보장하지는 않습니다.
 - 첨부된 참조 이미지를 `--reference <path>`로 자동 전달(codex, antigravity)
@@ -754,11 +750,11 @@ flowchart TD
 
 **핵심 규칙:**
 - detect-trap 먼저: 사전 점검 없이 엔진을 절대 실행하지 않음(`--force`는 사용자가 명시적으로 재확인한 경우에만)
-- 엔진 하나, 스킬로 설치: `oma market resolve`는 skills CLI로 설치한 사본(또는 pin)을 읽고, `oma market update`는 없을 때 설치하고 있으면 업데이트하며, 그 전에 사용자 동의를 받습니다
+- 엔진 하나, 스킬로 설치: `oma market resolve`는 skills CLI로 설치한 사본(또는 pin)을 읽고, `oma market update`는 OMA가 검토한 버전을 설치하거나 설치된 엔진을 그 버전으로 맞추며, 그 전에 사용자 동의를 받습니다
 - 해석된 엔진의 `SKILL.md`를 그대로 따름. 유일한 대체는 원시 `python3 scripts/last30days.py` 호출 대신 `oma market run <args>`를 쓰는 것
 - WebSearch만으로 대신하지 않음: 엔진이 없거나, Python 3.12+가 없거나, 0이 아닌 종료 코드가 나오면 중단하고 보고
 - 키가 필요한 소스는 사용자 동의를 받아 업스트림 설정 마법사로만 활성화하며, 건너뛴 소스는 푸터에 계속 표시
-- 프레임워크는 엔진 클러스터만 인용. 엔진의 배지를 첫 줄에 두고, 후보 브리프를 먼저 작성한 뒤, 전달하기 전에 작성된 파일이 업스트림 LAW 1~8과 `resources/output-laws.md` 자체 점검을 통과해야 함
+- 프레임워크는 엔진 클러스터만 인용. 엔진의 배지를 첫 줄에 두고, 후보 브리프를 먼저 작성한 뒤, 전달하기 전에 작성된 파일이 업스트림 LAW와 `resources/output-laws.md` 자체 점검을 통과해야 함
 - 실행 한 번에 브리프 하나를 `.agents/results/market/{topic-slug}-{YYYYMMDD}.md`에 작성. 프레임워크는 의도에 따라 자동 선택(pain·trend는 SWOT, competitor는 SWOT + Porter's 5F, discovery는 SWOT + PESTEL)
 
 **워크플로우:** detect-trap → `oma market resolve` → 업스트림 SKILL.md 읽기 → 업스트림 사전 조사 단계(설정 마법사, 핸들·서브레딧 해석, 쿼리 계획) → `oma market run … --emit=compact` → 업스트림 OUTPUT CONTRACT에 따라 종합 → 엔진 본문과 엔진 푸터 사이에 프레임워크 섹션 추가 → 작성 → 작성된 파일을 자체 점검하고, 수정한 뒤 다시 점검.
@@ -767,7 +763,7 @@ flowchart TD
 
 ### oma-refactor
 
-**도메인:** 동작을 보존하는 리팩터링. 코드 스멜·SATD·핫스팟을 겨냥해 특성화 테스트 안전망 위에서 안전하게 점진적으로 구조를 개선하고, 리팩터링만 담은 커밋을 만듭니다.
+**도메인:** 동작을 보존하는 리팩터링. 코드 스멜·SATD·핫스팟을 겨냥해 특성화 테스트 안전망 위에서 리팩터링만 하는 작은 단계로 안전하고 점진적으로 구조를 개선합니다.
 
 **사용 시기:** 특정 파일이나 모듈에 리팩터링을 실행할 때(추출, 이동, 이름 변경, 분해, 관용구 정렬), 기능 개발 전 준비 리팩터링을 할 때, 레거시나 브라운필드를 구조할 때(seam 발굴과 특성화 테스트), 핫스팟(변경 빈도 × 복잡도)으로 리팩터링 대상을 고를 때, 지금 리팩터링해도 안전한지 감사할 때.
 
@@ -775,13 +771,13 @@ flowchart TD
 
 **핵심 규칙:**
 - 동작 보존: 소비자 컨트랙트(Hyrum의 법칙을 의식한)는 불가침이며, 성능 개선은 부수 효과일 뿐 목표가 아님
-- 검증 가능성: 안전망 없이 구조를 바꾸지 않음. 안전망이 없거나 약하면 특성화(골든 마스터) 테스트를 먼저 별도 커밋으로 작성
-- 점진성: 커밋 하나에 이름 붙은 변환 하나. 반복해서 실패하면 미카도 방식으로 선행 조건을 기록하고 완전히 되돌린 뒤 재귀
-- 분리(두 모자): 리팩터링 커밋에 동작 변경을 절대 섞지 않음(`refactor:` 타입만)
+- 검증 가능성: 안전망 없이 구조를 바꾸지 않음. 안전망이 없거나 약하면 특성화(골든 마스터) 테스트를 먼저 별도 단계로 작성
+- 점진성: 한 단계에 이름 붙은 변환 하나. 반복해서 실패하면 미카도 방식으로 선행 조건을 기록하고 그 단계만 되돌린 뒤 재귀
+- 분리(두 모자): 리팩터링 단계에 동작 변경을 절대 섞지 않음. 커밋(단계마다 `refactor:` 하나)은 부탁받았을 때만 만듦
 - 경제성: 가독성이 가장 큰 목표이며, 삭제 예정 코드나 변경이 드문 차가운 코드는 리팩터링하지 않음
 - 관례에서 벗어나려면 로컬 수정이 아니라 oma-architecture의 ADR 경로를 거쳐야 하고, 모든 지표는 대리 지표입니다(굿하트의 법칙)
 
-**워크플로우:** PREPARE(그린필드·브라운필드 분류, 프로젝트에 이미 있는 크기 게이트, 핫스팟 순위) → ACQUIRE(심볼 도구로 코드 읽기, 지표와 git 신호 수집) → REASON(원자적 변환 순서 또는 expand-contract 계획) → ACT(엔진 우선 변환 하나) → VERIFY(테스트를 그대로 다시 돌려 통과하면 커밋, 실패하면 미카도 되돌리기. 테스트 실행이 배제된 경우에는 다음 변환 전에 멈추고 적용한 변환을 미검증으로 보고) → FINALIZE(지표 변화와 가독성 판정).
+**워크플로우:** PREPARE(그린필드·브라운필드 분류, 프로젝트에 이미 있는 크기 게이트, 핫스팟 순위) → ACQUIRE(심볼 도구로 코드 읽기, 지표와 git 신호 수집) → REASON(원자적 변환 순서 또는 expand-contract 계획) → ACT(엔진 우선 변환 하나) → VERIFY(테스트를 그대로 다시 돌리고, 실패하면 미카도 방식으로 그 단계를 되돌림. 테스트를 돌려도 되는지 시작할 때 한 번만 묻고, 허락이 없으면 계속 진행하면서 단계마다 미검증으로 보고) → FINALIZE(지표 변화와 가독성 판정).
 
 ---
 
@@ -802,7 +798,7 @@ flowchart TD
 - 로컬 생성 규칙과 lint는 프로덕션 호환성을 기준으로 하며, 정규 v0.9 스키마 전체를 따르는 것은 아님. 서드파티 레코드를 가져오거나 lint할 때 생기는 차이는 `resources/canonical-delta.md`가 다룸
 - 근거가 있는 주장은 `supported_by`를 쓰고, 정의와 열린 질문은 원문에 고정된 채로 둘 수 있음. `oma scholar lint`는 진술당 관계가 1.5 미만이면 경고하지만, 이 비율은 진단 지표이지 할당량이 아님
 - 공유 전에 검증(`oma scholar lint`). 서드파티 사이드카에는 `--lenient` 사용
-- 오래되었거나 2026년 이전 논문은 knows.academy에서 OpenAlex로 폴백하며, 공개 프록시 API는 인증이 필요 없음
+- knows.academy와 OpenAlex를 함께 검색하므로 오래되었거나 2026년이 아닌 논문도 찾으며, 공개 프록시 API는 인증이 필요 없음
 
 **워크플로우:** PREPARE(모드와 원본) → ACQUIRE(메타데이터, 절, 또는 로컬 텍스트) → REASON(주장·근거·관계 추출) → ACT(생성·검증·리뷰·분석·비교·가져오기) → VERIFY(스키마, 열거형, ID, 관계) → FINALIZE(사이드카·보고서·요약과 유의 사항).
 
@@ -810,20 +806,20 @@ flowchart TD
 
 ### oma-skill-creation
 
-**도메인:** SSL-lite 마크다운 형식(Scheduling / Structural Flow / Logical Operations / References)으로 OMA 스킬을 작성하고 검증합니다.
+**도메인:** OMA 스킬을 작성하고 점검합니다.
 
-**사용 시기:** `.agents/skills/{name}/SKILL.md`에 새 스킬을 만들 때, 기존 스킬을 SSL-lite 형식으로 갱신할 때, 실행 비중이 큰 스킬에 정규 명령이나 워크플로우 경로를 넣을 때, 스킬에 라우팅·실행·검증·복구 정보가 충분한지 감사할 때, 예시를 본문에 둘지 `resources/`로 뺄지 정할 때.
+**사용 시기:** `.agents/skills/{name}/SKILL.md`에 새 스킬을 만들 때, 기존 스킬을 고칠 때, 스킬에 라우팅·실행·검증·복구 정보가 충분한지 감사할 때, 무엇을 `SKILL.md`에 두고 무엇을 `resources/`로 뺄지 정할 때.
 
 **사용하지 말아야 할 때:** 서드파티 스킬을 `$CODEX_HOME/skills`에 설치할 때(외부 영역), Codex 플러그인 번들을 만들 때(외부 영역), 스킬 작성과 무관한 일반 프로젝트 계획을 세울 때(oma-pm 사용), 제품·인프라·프론트엔드·백엔드·모바일 코드를 직접 고칠 때(해당 전문 스킬 사용).
 
 **핵심 규칙:**
-- 최상위 네 섹션을 그대로 유지: Scheduling, Structural Flow, Logical Operations, References
+- 모델이 스스로 알 수 없는 것만 작성(경로, 명령, 표시, 설정, 프로젝트의 결정). 정해진 헤딩은 없음
 - YAML 프론트매터에 명확한 `name`과 `description`을 두고, description을 수정한 뒤에는 `oma skill audit`을 실행(TF-IDF 코사인 60% 이상 경고, 75% 이상 실패)
-- 인접 스킬로 연결되는 구체적인 `When NOT to use` 경계를 포함
-- 인라인 정규 경로를 정확히 하나만 추가(깨지기 쉽고 반복되는 명령에는 `Canonical command path`, 판단과 조사 흐름에는 `Canonical workflow path`)
-- 변형별 긴 설명은 본문이 아니라 `resources/`에 두고, 스킬 안에 README·체인지로그·설치 문서를 만들지 않음
+- 일을 넘겨받는 인접 스킬의 이름을 명시
+- 절차는 하나만, 실행 순서대로, 실제 파일·명령·출력과 함께 작성
+- 길거나 드물게 쓰는 설명은 `resources/`에 두고, 각 파일은 필요한 경우와 함께 한 번만 언급. 스킬 안에 README·체인지로그·설치 문서를 만들지 않음
 
-**워크플로우:** PREPARE(목적, 트리거, 경계, 입출력, 의존성) → ACQUIRE(비슷한 스킬 1~3개와 관례 읽기) → REASON(본문에 둘지 `resources/`로 뺄지) → ACT(SSL-lite 템플릿으로 초안 작성) → VERIFY(구조·라우팅·실행·형식 검사) → FINALIZE(변경 파일과 검증 보고서).
+**워크플로우:** 스킬과 스킬이 불러오는 파일 읽기 → `name`과 `description` 작성 → 분기와 실패를 포함한 절차 하나 작성 → 긴 설명을 `resources/`로 옮기기 → `oma skill lint`와 `oma skill audit` 실행 → 변경 사항과 남은 문제 보고.
 
 ---
 
@@ -838,13 +834,13 @@ flowchart TD
 **핵심 규칙:**
 - 스킬은 HTML만 작성하고, 나머지(스캐폴드, 검증, 번들, 내보내기)는 전부 CLI가 담당
 - 로컬 에셋만 사용: `<img src>`와 `<video src>`에 원격 URL을 쓰지 않고 `./assets/<file>`만 씀
-- 한국어·일본어·중국어 슬라이드에는 Pretendard 폰트 필수
-- 모든 슬라이드에 `prefers-reduced-motion` 래퍼, 눈에 보이는 포커스 상태, 정규 슬라이드 구조 필수: `oma slide validate`는 `.deck-stage` 안의 각 `.slide`를 1920×1080 프레임으로 측정하며, 슬라이드별·요소별 예외는 없음
+- 한국어·일본어·중국어 슬라이드에는 그 언어의 폰트 필수: 한국어는 Pretendard, 일본어는 Pretendard JP 또는 Noto Sans JP, 중국어는 Noto Sans SC 또는 TC
+- 모든 슬라이드에 눈에 보이는 포커스 상태와 정규 슬라이드 구조 필수: `oma slide validate`는 `.deck-stage` 안의 각 `.slide`를 1920×1080 프레임으로 측정하며, 슬라이드별·요소별 예외는 없음
 - 검증 자동 수정은 최대 3회까지 돌리고, 그 뒤에는 diff를 사용자에게 보여줌
 - 이미지 생성은 oma-image에 위임하며, Canva MCP는 선택 사항이고 사용자가 명시적으로 동의할 때만 자동 프로비저닝
-- `native-pptx`: 런타임 스킬 카탈로그 또는 `bunx skills use hugohe3/ppt-master@ppt-master`로 ppt-master를 로드하고, 이를 절대 수정하지 않으며, Python 패키지는 동의를 받았을 때만 설치하고, ppt-master 자체의 게이트를 따름
+- `native-pptx`: ppt-master([설치된 사본 또는 검토된 버전](./skills.md#skills-from-other-repositories))를 로드하고, 이를 절대 수정하지 않으며, Python 패키지는 동의를 받았을 때만 설치하고, ppt-master 자체의 게이트를 따름
 
-**CLI:** `oma slide create`(워크스페이스 스캐폴드), `oma slide style get`(스타일 파일 가져오기), `oma slide asset fetch-video`(비디오 다운로드), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit`, `oma slide doctor`.
+**CLI:** `oma slide create`(워크스페이스 스캐폴드), `oma slide style get`(스타일 하나 출력), `oma slide asset fetch-video`(비디오 다운로드), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit`, `oma slide doctor`.
 
 **워크플로우:** 7단계입니다. DETECT(경로와 모드) → DISCOVER(제공된 목적, 청중, 슬라이드 수, 에셋을 재사용하고, 덱에 크게 영향을 주는 빠진 선택이 있을 때만 질문을 하나로 묶어서 함) → STYLE(제공된 스타일, 기존 덱 관례, 또는 적합한 프리셋. 라이브 미리보기 3개는 스타일 탐색을 요청받았거나 방향이 아직 열려 있는 중요한 선택일 때만 제시) → GENERATE(1920×1080 `slide-NN.html`) → VALIDATE(`oma slide validate`, 자동 수정 3회 이하) → REVIEW(뷰어와 선택적 bbox 편집기) → DELIVER(`bundle`과 선택적 PDF/PNG/PPTX 내보내기).
 
@@ -861,7 +857,7 @@ flowchart TD
 **핵심 규칙:**
 - 기존 영상 요청은 생성 모드·프로바이더를 선택하기 전에 미디어 처리 참고자료로 분기합니다. 설치된 도구를 사용하며 새 CLI 생성 모드를 추가한 것은 아닙니다
 - 지원되는 에셋 폴백에는 키를 선택적으로 설정할 수 있습니다. 스톡 프로바이더(Pexels)는 `--visual stock`과 해당 환경 키가 있을 때만 사용되며, 그렇지 않으면 비주얼은 키가 필요 없는 `oma-image` 스틸입니다. 컴포지터 실패를 폴백 영상으로 대체하지 않습니다
-- `oma-slide` 프레임은 `visual.ref`가 기존 덱 디렉토리인 장면에만 사용합니다. 프로바이더는 덱을 생성하지 않으며, 덱이 없는 슬라이드 장면은 플레이스홀더로 렌더링됩니다
+- `oma-slide` 프레임은 `visual.ref`가 기존 덱 디렉토리인 장면에만 사용합니다. 프로바이더는 덱을 생성하지 않으며, 덱이 없는 장면에는 `oma-image` 스틸이 들어갑니다
 - 새 영상 생성에는 `$0.20` 이상 비용 가드레일과 180초·40장면 제한이 적용됩니다. `--yes` / `OMA_VIDEO_YES=1`은 이미 허용된 유료 작업에만 사용합니다. 이 설정은 `.agents/oma-config.yaml`의 `video:` 아래에 있습니다
 - `render-spec.json`, 에셋, 시드, 임베드된 Pretendard에 렌더 입력을 기록합니다. `OMA_VIDEO_MOCK=1`은 골든 픽스처를 위한 테스트 하네스이며 사용자 산출물이 아닙니다.
 - 데모는 사람이 녹화합니다. `--source web --url`은 맥락만 제공하며 녹화나 로그인을 자동화하지 않습니다. URL 토큰은 로그와 매니페스트에서 마스킹합니다
@@ -876,31 +872,31 @@ flowchart TD
 
 ### oma-voice
 
-**도메인:** Voicebox를 통한 로컬 음성 생성·전사와 FFmpeg를 통한 기존 음성의 형식 변환·길이 조정·음량 처리를 담당합니다.
+**도메인:** Voicebox 또는 VoiceStudio를 통한 로컬 음성 생성·전사와 FFmpeg를 통한 기존 음성의 형식 변환·길이 조정·음량 처리를 담당합니다.
 
 **사용 시기:** 에이전트 작업 완료나 차단 상황을 알리는 짧은 알림 오디오를 만들 때, 보이스오버·내레이션·오디오 에셋(mp3 또는 wav)을 만들 때, 로컬 오디오 파일(mp3, wav, m4a, webm, flac)을 Markdown으로 전사할 때, 같은 텍스트를 다른 프로필 id로 다시 돌려 음성 프로필을 비교할 때.
 
 기존 음성을 지정된 시간에 맞추거나 샘플레이트·채널·음량을 변환할 때도 사용합니다. 영상 안의 배치는 oma-video가 담당합니다.
 
-**사용하지 말아야 할 때:** 클라우드 TTS나 고품질 다국어 클라우드 음성이 필요할 때, 터미널에서 실시간 마이크 받아쓰기를 할 때(Voicebox의 핫키 딕테이션 사용), 음성 복제 샘플 업로드나 프로필 생성(Voicebox 데스크톱 앱 UI에서 처리), 영상·음악·사운드 디자인.
+**사용하지 말아야 할 때:** 클라우드 TTS나 고품질 다국어 클라우드 음성이 필요할 때, 터미널에서 실시간 마이크 받아쓰기를 할 때(Voicebox의 핫키 딕테이션 사용), 주인의 허락 없이 목소리를 복제할 때, 영상·음악·사운드 디자인.
 
 **핵심 규칙:**
-- 음성 생성·전사에는 Voicebox가 필요합니다. 기존 파일 처리는 Voicebox 상태·프로필·모델 검사를 거치지 않습니다
+- 음성 파일과 전사는 Voicebox 또는 VoiceStudio(`voice.backend`)를 쓰는 `oma voice say`와 `oma voice transcribe`로 만듭니다. 기존 파일 처리에는 백엔드, 프로필, 모델이 모두 필요 없습니다
 - 프로필은 TTS에만 필요합니다. 전사와 로컬 파일 처리에는 필요하지 않습니다
-- 길이 제한: TTS는 호출당 5000자, STT는 30분입니다. v1은 자동 분할하지 않습니다
+- 길이 제한: 말로 알리는 알림은 240자에서 자릅니다. 음성 파일은 Voicebox에서 50,000자까지(긴 글은 Voicebox가 나눕니다), VoiceStudio에서 호출당 4,096자입니다. STT는 30분입니다
 - 자동 호출의 투명성: 알림은 작업이 `auto_notify_after_sec`(기본 60초)를 넘을 때만 발동하며, 항상 한 줄로 의도를 밝힙니다
 - 사용자가 명시한 출력 경로에는 저장할 수 있습니다. 관련 없는 파일을 덮어쓸지 모호할 때만 확인합니다. 호출이 중단되면 부분 출력을 남기지 않습니다
 - 저장한 음성·전사에는 매니페스트를 남깁니다. 파일 처리는 실제 원본·작업 정보를 기록하며 생성 id를 만들어내지 않습니다
 
-**워크플로우:** PREPARE(텍스트·오디오·언어·경로·프로필 검증) → ACQUIRE(신호가 빠졌으면 한 번만 명확화) → ACT(MCP `voicebox_speak` 또는 `voicebox_transcribe`) → VERIFY(오디오·전사 존재 여부와 매니페스트 필드) → FINALIZE(`manifest.json` 작성, 경로 보고).
+**워크플로우:** PREPARE(텍스트·오디오·언어·경로·프로필 검증) → ACQUIRE(신호가 빠졌으면 한 번만 명확화) → ACT(파일은 `oma voice say` 또는 `oma voice transcribe`, 말로 알리는 알림은 MCP `voicebox_speak`) → VERIFY(오디오·전사 존재 여부) → FINALIZE(경로 보고).
 
-기존 파일은 이 Voicebox 흐름보다 먼저 로컬 처리로 분기합니다. 원본 음성을 보존하고 요청된 출력 조건에서 속도·음량 목표를 정합니다. 기술적 측정값과 아직 평가하지 못한 음성 자연스러움을 구분합니다.
+기존 파일은 이 흐름보다 먼저 로컬 처리로 분기합니다. 원본 음성을 보존하고 요청된 출력 조건에서 속도·음량 목표를 정합니다. 기술적 측정값과 아직 평가하지 못한 음성 자연스러움을 구분합니다.
 
 ---
 
 ## 승인과 명확화 {#charter-preflight-charter_check}
 
-에이전트는 고정된 사전 점검 블록을 출력하지 않습니다. `.agents/agents/`의 모든 정의는 `.agents/skills/_shared/core/execution-policy.md`를 따르며, `oma agent spawn`은 이 파일을 `.agents/skills/_shared/runtime/result-contract.md`와 함께 각 서브에이전트 프롬프트에 주입합니다.
+에이전트는 고정된 사전 점검 블록을 출력하지 않습니다. OMA가 프로젝트에 만드는 모든 에이전트 파일은 `.agents/skills/_shared/core/execution-policy.md`와 `.agents/skills/_shared/runtime/result-contract.md`를 읽으라고 지정하며, `oma agent spawn`은 두 파일을 각 서브에이전트 프롬프트에 주입합니다.
 
 | 상황 | 에이전트의 행동 |
 |-----------|---------------------|
@@ -915,7 +911,7 @@ flowchart TD
 
 ## 스킬 로딩 {#two-layer-skill-loading}
 
-에이전트는 담당 SKILL.md를 전부 읽고, `resources/` 파일은 태스크가 각 파일에 명시된 트리거를 충족할 때만 하나씩 읽습니다. 체크리스트 섹션은 검증이 끝나지 않았을 때, 에러 플레이북은 실패가 관찰된 뒤에만, `common-checklist.md`는 광범위한 크로스 도메인 리뷰일 때만 읽습니다. 난이도는 소프트 크기 예산을 정할 뿐, 스킬이나 전체 체크리스트를 추가하지 않습니다. 로딩 모델은 [스킬](./skills.md)을, 태스크별 로딩은 [태스크별 리소스 로딩](./skills.md#resource-loading-by-task)을 참고하세요.
+에이전트는 담당 SKILL.md를 전부 읽고, `resources/` 파일은 태스크가 각 파일에 명시된 트리거를 충족할 때만 하나씩 읽습니다. 체크리스트 섹션은 검증이 끝나지 않았을 때, 에러 플레이북은 실패가 관찰된 뒤에만 읽습니다. 로딩 모델은 [스킬](./skills.md)을, 태스크별 로딩은 [태스크별 리소스 로딩](./skills.md#resource-loading-by-task)을 참고하세요.
 
 ---
 
@@ -963,45 +959,25 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 멀티 에이전트 워크플로우(`/work`) 실행 시:
 
 1. **PM 에이전트**가 요청을 숫자 우선순위 티어(`1` = 의존성 없음, 낮은 티어가 먼저 실행), 의존성, 인수 기준이 있는 태스크로 분해. 유효한 기존 계획이 있으면 재사용
-2. **세션 초기화**: 세션 ID를 생성하고, 태스크별 레퍼런스를 선택한 뒤, 설정된 메모리 저장소에 `orchestrator-session-{sessionId}.md`와 `task-board-{sessionId}.md`를 생성
-3. **티어 1 태스크**를 병렬로 시작 (최대 MAX_PARALLEL 동시 에이전트)
-4. **진행 상황 모니터링**: 오케스트레이터는 호스트의 완료 알림을 우선 사용하며, 완료 알림이 없는 `oma agent spawn` 실행이라면 코디네이터 하나가 변경된 실행 범위의 `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` 파일을 상한이 있는 백오프로 폴링. Claude Code 네이티브 서브에이전트는 동기적으로 반환
+2. **세션 초기화**: 세션 ID를 생성하고, 태스크별 레퍼런스를 선택한 뒤, 설정된 메모리 저장소에 `session-work-{sessionId}.md`와 `task-board-{sessionId}.md`를 생성
+3. **티어 1 태스크**를 병렬로 시작 (최대 3개 동시 에이전트)
+4. **대기**: 코디네이터가 에이전트가 끝났다는 알림을 기다림. 호스트가 알림을 보내지 않을 때만 간격을 늘려 가며 `oma agent status`로 확인
 5. **이후 티어**는 의존성이 완료되면 시작
-6. **리뷰 루프**: 완료된 에이전트마다 실행 (아래 참고)
+6. **검사, 병합, 리뷰**: 결과를 하나씩 검사하고, 작업을 병합한 뒤, 합친 결과를 한 번 리뷰 (아래 참고)
 7. **결과 수집**: 실행 범위가 지정된 결과 파일과 구조화된 클레임에서 결과를 모음
 8. **최종 보고서**: 세션 요약, 변경된 파일, 남은 이슈 포함
 
 ### 에이전트 간 리뷰 루프 {#agent-to-agent-review-loop}
 
-출처: `.agents/skills/oma-orchestration/SKILL.md` (PHASE 4.5).
+끝난 태스크는 먼저 검사합니다. 계획의 필수 검사가 담긴 receipt를 보고, `oma verify agent`로 범위, 비밀 값, 역할별 항목을 확인합니다. 이 검사는 기계적입니다. 설계 품질과 인수 기준은 합친 결과에 대한 QA 리뷰 한 번으로 판단합니다. 에이전트는 자기 결과물을 후하게 평가하는 경향이 있기 때문입니다. CRITICAL과 HIGH 지적은 코드를 맡은 에이전트에게 돌아가고, MEDIUM 지적은 보고서에 적습니다.
 
-```mermaid
-flowchart TD
-    done["Agent completes work"] --> self["1. Mechanical self-check: lint, type-check, tests, diff scope"]
-    self --> supported{"Automated verify supported for this agent type?"}
-    supported -->|"backend, frontend, mobile, qa, debug, pm"| verify["2. oma verify agent"]
-    supported -->|"db, refactor, architecture, tf-infra, docs"| skip["Record SKIP"]
-    verify -->|PASS| review["3. QA cross-review"]
-    skip --> review
-    verify -->|FAIL| fix["Agent fixes from the feedback"]
-    review -->|FAIL| fix
-    fix --> self
-    review -->|PASS| accept["Accept result"]
-```
-
-자체 점검은 기계적인 검사만 합니다. 에이전트는 자기 결과물을 과대평가하는 경향이 있으므로, 설계 품질과 인수 기준은 QA 크로스 리뷰에서 판단합니다.
-
-| 카운터 | 최대 | 초과 시 |
-|---------|-----|-------------|
-| 자체 점검과 수정 사이클 | 3 | 결과와 상관없이 크로스 리뷰로 넘김 |
-| 크로스 리뷰 거부 | 2 | 리뷰 이력과 함께 사용자에게 보고 |
-| 전체 루프 반복 | 5 | 복구를 중단하고, 실패한 검사를 보존한 채 `partial` 또는 `failed` 반환 |
+한도는 `.agents/skills/_shared/core/dispatch.md`에 적혀 있습니다. 시도는 태스크당 3회이고 재시도와 탐색 가설도 셉니다. 그다음 시도는 `oma agent begin`과 `oma agent spawn`이 거절합니다. 리뷰는 변경당 2라운드이며([`oma goal cycle`](../cli-interfaces/commands.md#goal-cycle)이 셉니다), 그 뒤에는 사용자에게 보고합니다. 한도에 이르면 결과와 실패한 검사를 남기고 `partial` 또는 `failed`로 보고합니다. 단계 그림은 [`/work`](./workflows.md#work)에 있습니다.
 
 ---
 
 ## 에이전트 정의 {#agent-definitions}
 
-`.agents/agents/`에는 체크인된 원본 서브에이전트 정의가 [디스패치 역할](#dispatch-roles) 표의 역할마다 하나씩 있습니다. 각 파일은 에이전트의 정체성과 `skills:`, 공유 실행 정책과 결과 컨트랙트를 가리키는 실행 프로토콜 섹션, 도메인 규칙을 정하며, 일부는 아키텍처나 프로세스 요약을 덧붙입니다. Task/Agent 도구(Claude Code)나 CLI로 서브에이전트를 스폰할 때 사용되며, OMA는 이를 런타임별 [네이티브 에이전트 파일](#native-agent-files)로 투사합니다.
+`.agents/agents/`에는 체크인된 원본 서브에이전트 정의가 [디스패치 역할](#dispatch-roles) 표의 역할마다 하나씩 있습니다. 각 파일은 에이전트의 정체성과 `skills:`, 보고서에 담을 내용, 도메인 규칙을 정하며, 일부는 아키텍처나 프로세스 요약을 덧붙입니다. OMA는 이 정의로 프로젝트에 만드는 파일마다 끝에 공유 실행 정책과 결과 컨트랙트를 가리키는 줄을 붙입니다. Task/Agent 도구(Claude Code)나 CLI로 서브에이전트를 스폰할 때 사용되며, OMA는 이를 런타임별 [네이티브 에이전트 파일](#native-agent-files)로 투사합니다.
 
 ---
 
@@ -1011,10 +987,10 @@ flowchart TD
 
 | 파일 | 소유자 | 목적 | 다른 에이전트 |
 |------|-------|---------|--------|
-| `orchestrator-session-{sessionId}.md` | 오케스트레이터 | 세션 ID, 상태, 시작 시간, 단계 추적 | 읽기 전용 |
+| `session-{workflow}-{sessionId}.md` | 오케스트레이터 | 세션 ID, 상태, 시작 시간, 단계 추적 | 읽기 전용 |
 | `task-board-{sessionId}.md` | 오케스트레이터 | 태스크 할당, 우선순위, 상태 업데이트 | 읽기 전용 |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 턴별 진행 상황: 수행한 작업, 읽기/수정한 파일, 현재 상태 | 오케스트레이터가 읽음 |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 최종 출력: 상태(완료/실패), 요약, 변경된 파일, 인수 기준 체크리스트 | 오케스트레이터가 읽음 |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 무언가 달라졌을 때의 기록: 끝난 부분, 막힌 점, 다른 방법 | 오케스트레이터가 읽음 |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | 해당 실행 | 최종 출력: 상태(완료/실패), 요약, 변경된 파일, 인수 기준 체크리스트 | 오케스트레이터가 읽음 |
 | `session-metrics-{sessionId}.md` | 오케스트레이터 | 선택적 세션 증거: 중요한 수정, 재작업, 판정을 거친 리뷰 발견 사항 | QA가 읽음 |
 | `lessons-{sessionId}.md` | 오케스트레이터 | 증거로 뒷받침되는 세션 교훈 | 모두 읽음 |
 | `experiment-ledger-{sessionId}.md` | 오케스트레이터/QA | 실제 실험의 증거 | 모두 읽음 |

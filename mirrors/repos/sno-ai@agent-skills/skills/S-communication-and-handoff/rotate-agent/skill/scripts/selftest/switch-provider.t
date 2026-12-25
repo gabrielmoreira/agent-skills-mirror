@@ -212,6 +212,7 @@ LOG
 check 'queued turn keeps its last provider across log rotation' local-reason "$("$SCRIPTS/rotate-agent-answer-provider" --agent hermes --seat sender@host --receipt REACH-RECEIPT-queued)"
 if "$SCRIPTS/rotate-agent-answer-provider" --agent hermes --seat sender@host --receipt REACH-RECEIPT-missing >"$TMP/out"; then exit 1; fi
 check 'unknown receipt prints nothing' '' "$(cat "$TMP/out")"
+check 'a Reach state folder set with SNO_REACH_ROOT is used' openai-codex "$(env -u SNO_REACH_STATE_ROOT SNO_REACH_ROOT="$TMP/reach" "$SCRIPTS/rotate-agent-answer-provider" --agent hermes --seat sender@host --latest)"
 check 'one-shot provider' local-reason "$("$SCRIPTS/rotate-agent-answer-provider" --agent hermes --session agent-test)"
 check 'latest Hermes successful call' openai-codex "$("$SCRIPTS/rotate-agent-answer-provider" --agent hermes --seat sender@host --latest)"
 printf "INFO [agent-test] agent.turn_context: conversation turn: session=agent-test msg='Review the conversation…'\n" >>"$HERMES_HOME/logs/agent.log"

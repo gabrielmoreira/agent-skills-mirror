@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: "Adversarial review and fix loop for code, specs, plans, and migration manifests."
+description: "Adversarial review and fix loop for code, specs, plans, and migration manifests, by a model from another vendor. Use to review work that exists, and whenever the user wants someone else, another model or a second opinion to check it."
 requires:
   programs:
     - {name: subscription-quota-check, min_version: "1.0"}
@@ -46,6 +46,7 @@ change added that no observed failure or stated requirement needs (a lock, cap, 
 map, flag, gate, state table, queue, one-caller abstraction, un-retired old path, test that restates
 the code). A Cut item is always a deletion or a swap for something that already exists, never an
 addition, and it counts against the verdict: unrequested behaviour is a defect.
+The feature the change exists to add is never cut, even when the reviewer lists it: keep it and tell the user.
 
 **By default (a project may choose otherwise), a finding is not an instruction to add code.** The defect report comes back
 in two tiers and the active agent keeps them apart: **"Must fix"** holds only findings on the
@@ -120,7 +121,7 @@ Review mode from user intent:
 Read every target file first. Then gather related context until you can answer: "If I were implementing this, what would confuse or trip me up?" The active agent uses this context to enrich authoritative findings, not to relitigate them.
 
 - **Code:** files importing/imported by the target; the interfaces/types it implements or consumes; related tests; config it reads (env vars, YAML, references to the project's secrets store); AGENTS.md/CLAUDE.md/README conventions in the same app directory.
-- **The change itself:** for a review of a change, write `git diff <base> -- <files>` to a `.patch` file and pass it as an extra target. The reviewer is asked what the change added and what it caused; whole files alone cannot show either.
+- **The change itself:** for a review of a change, write `git diff <base> -- <files>` to a `.patch` file and pass it as an extra target. The reviewer is asked what the change added and what it caused; whole files alone cannot show either. Say what the change is for in one line, `CHARTER="lets a user retry a failed upload"`, taken from the request, the commit message or the change itself: without it the reviewer may call the whole feature unrequested.
 - **Plans/specs:** sibling documents of the same change (a design, its spec and its task list are one unit), and the base spec when the document only describes a change to it; the actual source the plan references (verify paths, function names, line numbers are current); prior related plans and decisions; the current state of code the plan proposes to modify.
 
 **Probe ground truth (plans/specs) — required, not optional.** Before running the script, verify the plan's load-bearing empirical claims against reality — run the counts, check the files exist, dump the schemas, excerpt the referenced docs — and write the raw command output to a `PROBE-RESULTS-<topic>.md` file. Pass it as an additional target: the plan prompt treats probe files as authoritative reality and the plan's text as claims, which is what lets it mark premises CONTRADICTED instead of merely unverified.
@@ -180,7 +181,7 @@ person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno
 - Hermes reviewer: `hermes chat --query-file <prompt> --oneshot -Q --ignore-user-config --ignore-rules [-m <model> --provider <provider>]`. The printed `session_id` is used with `sno rotate-agent-answer-provider --agent hermes --session <id>` to confirm the actual answering vendor.
 - Antigravity reviewer: set `REVIEW_REVIEWER=agy` to select only that reviewer. The transcript’s `PLANNER_RESPONSE.model` identifies the answering vendor. If `agy` is missing, the wrapper logs `reason=agy-not-installed` and tries the next candidate. Antigravity runs in plan mode from an empty folder, receives the review as a stream-json message on stdin, and marks the conversation with `[sno-oneshot]`.
 - Grok reviewer: select `REVIEW_REVIEWER=grok` or use a Grok candidate. The wrapper runs `grok --prompt-file <file> --output-format streaming-json --no-memory --no-plan --no-subagents --disable-web-search --permission-mode dontAsk --tools ''` in an empty folder with a temporary home holding a copy of `~/.grok/auth.json` and, if present, `config.toml`. It adds `--model` only when the candidate supplies one and checks the answering models in `.modelUsage`.
-- OpenCode reviewer: select `REVIEW_REVIEWER=opencode` or use an OpenCode candidate. The wrapper sends the review on stdin to `opencode run --standalone --archived --format json [-m <provider/model>] --agent sno-review` in an empty working folder and a temporary home. It passes the provider and model settings from `opencode.jsonc` or `opencode.json` and a deny-all agent in `OPENCODE_CONFIG_CONTENT`. It uses the user's OpenCode data directory in place, so the provider login can renew there. Each review is archived and marked `[sno-oneshot]`. The answering model and provider come from `opencode api --standalone GET /api/session/<id>/message` against the same data. For a free model served by `opencode`, the model ID identifies the maker. An unrecognized maker fails with `vendor-unknown` and the wrapper tries the next candidate.
+- OpenCode reviewer: select `REVIEW_REVIEWER=opencode` or use an OpenCode candidate. It needs OpenCode 2 or newer, which `curl -fsSL https://opencode.ai/install | bash` installs; with 1.x (`opencode --version`) every OpenCode review fails with `exit:1`. The wrapper sends the review on stdin to `opencode run --standalone --archived --format json [-m <provider/model>] --agent sno-review` in an empty working folder and a temporary home. It passes the provider and model settings from `opencode.jsonc` or `opencode.json` and a deny-all agent in `OPENCODE_CONFIG_CONTENT`. It uses the user's OpenCode data directory in place, so the provider login can renew there. Each review is archived and marked `[sno-oneshot]`. The answering model and provider come from `opencode api --standalone GET /api/session/<id>/message` against the same data. For a free model served by `opencode`, the model ID identifies the maker. An unrecognized maker fails with `vendor-unknown` and the wrapper tries the next candidate.
 - Every prompt starts with `[sno-oneshot] Station one-shot run, not a user session.` Hermes ignores user configuration and rules. Payloads travel by stdin/file, not a large shell argument. All runners remove caller session markers.
 
 **Choose the wave size; do not inherit it.** `MAX_FILES_PER_WAVE` decides how many files one
@@ -195,18 +196,18 @@ starting points: a cross-document consistency review wants the whole set in one 
 fits under `PAYLOAD_LIMIT`; a security sweep over unrelated modules wants 2–3; the default 8
 is for a batch of related files where neither concern dominates.
 
-**Run it in the background and wait for it.** A review usually takes one to four minutes per wave and can take eight, longer when it fails over. Start the script as a background command and collect it when it exits; a foreground command with a two-minute limit kills it with nothing to show. Do not lower `STALL_SECS` or `TIMEOUT_SECS` to fit a command limit.
+**Run it in the background and wait for it.** A review usually takes one to four minutes per wave and can take eight, longer when it fails over. Start the script as a background command and collect it when it exits; a foreground command with a two-minute limit kills it with nothing to show. In Codex, run it as an ordinary command and keep polling that same command session until it exits: a process started with `&` or `nohup` is killed when the command that started it returns. Do not lower `STALL_SECS` or `TIMEOUT_SECS` to fit a command limit.
 
 **Reliability.** Before launch, state the target file count, expected wave count, one response per wave, and projected runtime. The script prints progress every `PROGRESS_SECS` (default 30s), kills the whole reviewer process tree if stdout, stderr, and the final-message file show no activity for `STALL_SECS` (default 600s) or an attempt exceeds `TIMEOUT_SECS` (default 3600s). When a Codex or Claude candidate omits its model, the wrapper retries stalls, timeouts, nonzero exits, empty final responses and answers without a `Verdict:` line up to `MAX_RETRIES` (default 2, so 3 attempts) with bounded backoff. A same-vendor or unknown-vendor answer is discarded immediately without retry. It clears the final-message file before every attempt; an accepted nonempty final answer is the canonical report. `POLL_SECS` and `BACKOFF_BASE_SECS` are also overridable. Reviews are safe to run in parallel: Codex, Claude, Grok and OpenCode stream their work, so a live reviewer keeps resetting the stall counter; Antigravity prints nothing while it thinks, which can last minutes. `MAX_PARALLEL` (default 8) caps how many reviews run at once machine-wide; over the cap the script exits `9` immediately rather than queueing — retry this file later. If the payload exceeds `PAYLOAD_LIMIT` (default 90KiB) or `MAX_FILES_PER_WAVE` (default 8), it auto-splits into waves; plan mode pins the first target into every wave. Exhausted candidates exit `2` and retain capture paths; a failed merged-report write exits `7`. A legitimately quiet large run can need a larger `STALL_SECS`, but never replace this wrapper with an unbounded direct call.
 
-**A review that produced nothing must not read as a clean bill of health.** Every invocation writes a `start` line to `~/.local/state/codex-review-stats.jsonl` at dispatch and one terminal line — `end` or `refused` — when it stops; a start with no terminal line is a run that was killed, and is the only trace an uncatchable kill can leave.
+**A review that produced nothing must not read as a clean bill of health.** Every invocation writes a `start` line to `~/.local/state/codex-review-stats.jsonl` at dispatch and one terminal line — `end` or `refused` — when it stops; a start with no terminal line is a run still in progress or one that was killed, and is the only trace an uncatchable kill can leave.
 
 `review-receipt.sh` reads that record; `review-findings.sh` keeps a separate findings ledger. Neither makes a reviewer call:
 
 ```bash
 scripts/review-receipt.sh [--since <date|today|all>] [--journey <id>] [--check]
 ```
-One row per invocation — status, round, verdict, finding count, targets — then a **"not actually covered"** section listing every run that was killed, failed, or refused. Run it after any fan-out of more than a couple of reviews, and before reporting what a batch covered. `--check` exits non-zero when anything is uncovered, so it can gate.
+One row per invocation — status, round, verdict, finding count, targets — then a **"not actually covered"** section listing every run that has no end yet, was killed, failed, or was refused. Run it after any fan-out of more than a couple of reviews, and before reporting what a batch covered. `--check` exits non-zero when anything is uncovered, so it can gate.
 
 ```bash
 scripts/review-findings.sh list [--status undecided] [--file <substr>]
@@ -226,8 +227,8 @@ the reviews, failures, confirmed and wrong findings of the last 90 days. A findi
 
 ```bash
 # <skill-dir> is the directory that holds this SKILL.md.
-REVIEW_CALLER=claude-code bash <skill-dir>/scripts/run-adversarial-review.sh \
-  apps/foo/src/a.ts apps/foo/src/b.ts
+REVIEW_CALLER=claude-code CHARTER="<what the change is for>" bash <skill-dir>/scripts/run-adversarial-review.sh \
+  apps/foo/src/a.ts apps/foo/src/b.ts change.patch
 
 # Focused review:
 FOCUS="concurrency" REVIEW_CALLER=claude-code \
@@ -254,7 +255,7 @@ how easy they look. Every fixed line must trace to a Critical/High finding.
 
 **"Cut" is applied first, by deleting.** By default (a project may choose otherwise) it is the one tier the active agent acts on without
 asking, because removing unrequested behaviour cannot widen scope; if a Cut item is something the
-owner explicitly asked for, keep it and say so. **Then the "Must fix" tier is fixed.** Walk it most-severe-first. Every "Also found" item is
+owner explicitly asked for, or the feature the change exists to add, keep it and say so. **Then the "Must fix" tier is fixed.** Walk it most-severe-first. Every "Also found" item is
 recorded with `review-findings.sh` and listed to the user under its own heading; if one of them
 looks worth building, say so as a proposal and stop — do not dispatch it, do not fold it into the
 fix. A fix that would add new behaviour to close a "Must fix" item is a sign the item was

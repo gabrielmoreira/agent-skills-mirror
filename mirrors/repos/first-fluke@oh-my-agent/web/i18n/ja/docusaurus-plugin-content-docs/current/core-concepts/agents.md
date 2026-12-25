@@ -29,13 +29,13 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 | [`oma-docs`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-docs/SKILL.md) | Check documentation references, sync docs to code changes, and detect translation drift. Use for documentation maintenance in a repository. |
 | [`oma-explanation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-explanation/SKILL.md) | Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything. |
 | [`oma-frontend`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-frontend/SKILL.md) | Implement or modify web UI in React, Next.js, or Angular. Use for components, pages, styles, forms, and frontend state or data flows. |
-| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Convert Hangul HWP, HWPX, or HWPML documents to Markdown with kordoc. Use for text, table, and image extraction from these formats. |
-| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
+| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Read HWP, HWPX, HWPML, DOCX, XLSX, and PPTX files as Markdown with kordoc: text, tables, images. Reads only, never creates or edits these files; a PPTX that is to become a deck belongs to oma-slide. |
+| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images, reference-guided variations, or one described change to a picture through the OMA image CLI. Use for image assets or vendor comparisons; masks, crops, and resizing use an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
-| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
+| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown with opendataloader-pdf; Korean and English scans with kordoc. Use for PDF parsing, not PDF layout creation. |
 | [`oma-pm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pm/SKILL.md) | Turn product requirements into scoped tasks with dependencies and acceptance criteria. Use for implementation planning and prioritization. |
 | [`oma-qa`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-qa/SKILL.md) | Review changes for correctness, security, accessibility, and performance. Use for scoped quality reviews or verification plans; bug fixes use oma-debug. |
 | [`oma-recap`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-recap/SKILL.md) | Summarize AI conversation histories for a specified date or period. Use for daily work recaps and cross-tool activity summaries. |
@@ -43,7 +43,7 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 | [`oma-scholar`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scholar/SKILL.md) | Search academic literature and generate, validate, or compare Knows paper sidecars. Use for claim/evidence analysis and literature synthesis. |
 | [`oma-scm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scm/SKILL.md) | Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations. |
 | [`oma-search`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-search/SKILL.md) | Find external documentation, web sources, or remote code with citations. Local code navigation uses the configured code tools. |
-| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Scan application source, agent skills, and MCP components, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
+| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Check application source, agent skills, MCP components, leaked keys, packages, and images for security problems, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
 | [`oma-skill-creation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-skill-creation/SKILL.md) | Create or revise OMA skills and their references. Use for skill routing, execution contracts, conditional loading, and authoring validation. |
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
@@ -64,6 +64,8 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
+| `judge` | `judge.md` | | なし：`/oma-mode` が `judge-protocol.md` を渡します |
+| `engineer` | `engineer.md` | | なし：指示書が指定します |
 | `backend` | `backend-engineer.md` | `backend-engineer` | oma-backend |
 | `frontend` | `frontend-engineer.md` | `frontend-engineer` | oma-frontend, oma-design |
 | `mobile` | `mobile-engineer.md` | `mobile-engineer` | oma-mobile |
@@ -84,7 +86,7 @@ OMA は、[スキル](../getting-started/glossary.md#skill)、ディスパッチ
 |---------|--------------------|
 | Claude Code | `.claude/agents/<name>.md` |
 | Codex CLI | `.codex/agents/<name>.toml` |
-| Cursor | `.cursor/agents/` |
+| Cursor | `.cursor/agents/`。新しいターミナル版（Grok Build 2）は `.grok/agents/` |
 | OpenCode | `.opencode/agents/` |
 | Kiro | `.kiro/agents/` |
 | Grok | `.grok/agents/` |
@@ -130,14 +132,14 @@ flowchart TD
 | **Git** | oma-scm | Conventional Commits の生成、機能単位のコミット分割 |
 | **検索・取得** | oma-search | 外部ソースを出典付きで検索するルーター（Context7 ドキュメント、ウェブプロバイダー、`gh`/`glab` のリモートコード、既知の URL の取得） |
 | **レトロスペクティブ** | oma-recap | ツール横断の会話履歴分析とテーマ別作業サマリー |
-| **ドキュメント処理** | oma-hwp, oma-pdf | LLM/RAG 取り込みのための HWP/HWPX/HWPML および PDF から Markdown への変換 |
+| **ドキュメント処理** | oma-hwp, oma-pdf | LLM/RAG 取り込みのための HWP、Office（DOCX/XLSX/PPTX）、PDF から Markdown への変換 |
 | **ドキュメント** | oma-docs | ドキュメントの保守：壊れた参照、差分の影響を受けるドキュメント、翻訳のドリフト、翻訳ドキュメントの lint |
 | **解説** | oma-explanation | コード変更（差分、PR、ブランチ、コミット範囲）や、トピック、システム、質問についてのオフライン HTML 解説 |
 | **アカデミックライティング** | oma-academic-writing, oma-scholar | 出版品質の学術文の作成・監査、Knows サイドカーによる学術研究・検索・査読 |
-| **セキュリティ** | oma-security | アプリケーションのソース、エージェントのスキルパッケージ、MCP コンポーネントのスキャン（Deepsec、Cisco のスキャナー）と、独立した指摘の検証、CI ゲート。スコープを定めたウェブテスト環境のペネトレーションテストは、ユーザーが用意したレビュー済みの ARTEX プラットフォームでのみ実行 |
-| **リファクタリング** | oma-refactor | ホットスポット、特性テストの安全網、リファクタリング専用コミットを使う、動作を保つ段階的な構造変更 |
+| **セキュリティ** | oma-security | アプリケーションのソース、エージェントのスキルパッケージ、MCP コンポーネントのスキャン（コードを読むレビュー、Cisco のスキャナー。Deepsec と Cloudflare `security-audit` は依頼された場合）と、独立した指摘の検証、CI ゲート。スコープを定めたウェブテスト環境のペネトレーションテストは、ユーザーが用意したレビュー済みの ARTEX プラットフォームでのみ実行 |
+| **リファクタリング** | oma-refactor | ホットスポット、特性テストの安全網、リファクタリングだけの小さなステップを使う、動作を保つ段階的な構造変更 |
 | **市場調査** | oma-market | コミュニティシグナルからの課題・トレンド・競合・発見の調査と、意図に応じた SWOT/Porter の 5F/PESTEL の枠組み |
-| **スキル作成** | oma-skill-creation | SSL-lite 形式での OMA スキルの作成と検証 |
+| **スキル作成** | oma-skill-creation | OMA スキルの作成と検査 |
 | **メディア生成** | oma-image, oma-slide, oma-video, oma-voice | AI 画像生成、HTML と編集可能な PPTX のプレゼンテーションデッキ、短編・解説・デモ動画、ローカル TTS/STT |
 
 ---
@@ -235,7 +237,7 @@ flowchart TD
 - shadcn/uiファースト、cvaで拡張、`components/ui/*`を直接変更しない
 - デザイントークンの1:1マッピング（色のハードコード禁止）
 - リクエストプロキシ：既存の Next.js 16+ の `proxy.ts` の規約を維持する。`middleware.ts` への名前変更を提案する前に、インストール済みのバージョンとルーティングを確認する
-- 値の所有元から読み取り先まで、ファイルをまたぐ経路全体を追跡する。値を転送するだけの中間コンポーネントを通り、コンポーネント境界を3つ以上越える経路は props ドリリングに当たる。次の順序で最初に適用できる方法を選ぶ：(1) サーバー状態は TanStack Query、URL 状態は nuqs から利用箇所で直接読む。(2) 実際に共有が必要なクライアント状態だけに、プロジェクトの Jotai atom または Zustand を使う。(3) `children` やスロットでコンポーネントを合成する。サーバー状態や URL 状態をクライアントストアに移したり、3つの方法をすべて要求したりしない。
+- 値の所有元から読み取り先まで、ファイルをまたぐ経路全体を追跡する。値を転送するだけの中間コンポーネントを通り、コンポーネント境界を3つ以上越える経路は props ドリリングに当たる。次の順序で最初に適用できる方法を選ぶ：(1) サーバー状態は TanStack Query、URL 状態は nuqs から利用箇所で直接読む。(2) `children` やスロットでコンポーネントを合成する。(3) 合成で解決できない場合に限り、実際に共有が必要なクライアント状態にプロジェクトの Jotai atom または Zustand を使う。サーバー状態や URL 状態をクライアントストアに移したり、3つの方法をすべて要求したりしない。
 - `@/`による絶対インポート必須
 - FCPターゲット < 1秒
 - レスポンシブブレークポイント：320px、768px、1024px、1440px
@@ -419,9 +421,10 @@ flowchart TD
 - observability-as-code：Grafana Jsonnetダッシュボード、PrometheusRule CRD、OpenSLO YAML、SLO burn-rateアラート
 - メタオブザーバビリティ：パイプラインの自己ヘルス、クロックスキュー、カーディナリティガードレール、保持マトリクス
 - MELT+Pシグナルカバレッジ：metrics、logs、traces、profiles、cost、audit、privacy
+- 言語モデルの呼び出し：応答時間、トークン、エラー（プロンプトと回答は記録しない）
 - 現在の upstream のサポート状況とプロジェクトの要件に照らして評価する、ログパイプラインの移行
 
-**使用すべきでない場合：** LLM ops / gen_aiオブザーバビリティ（Langfuse、Arize Phoenix、LangSmith、Braintrustを使用）、データパイプラインlineage（OpenLineage + Marquez、dbt test、Airflow lineage）、IoT / データセンターの物理層テレメトリ（Nlyte、Sunbird、Device42）、カオスエンジニアリングオーケストレーション（Chaos Mesh、Litmus、Gremlin、ChaosToolkit）、GPU / TPUインフラ（NVIDIA DCGM Exporter）、ソフトウェアサプライチェーン（sigstore、in-toto、SLSA）、インシデントレスポンスワークフロー / ページング（PagerDuty、Jira Service Management、Grafana Cloud IRM）、完全な TLS パケットインスペクション、セキュリティスキャンやペネトレーションテスト（oma-security を使用。このスキルが扱うのはセキュリティテレメトリだけ）、該当ベンダーの固有スキルで既にカバーされている単一ベンダーセットアップ。
+**使用すべきでない場合：** LLMアプリのプロンプトのバージョン管理・評価・品質スコア（Langfuse、Arize Phoenix、LangSmith、Braintrustを使用）、データパイプラインlineage（OpenLineage + Marquez、dbt test、Airflow lineage）、IoT / データセンターの物理層テレメトリ（Nlyte、Sunbird、Device42）、カオスエンジニアリングオーケストレーション（Chaos Mesh、Litmus、Gremlin、ChaosToolkit）、GPU / TPUインフラ（NVIDIA DCGM Exporter）、ソフトウェアサプライチェーン（sigstore、in-toto、SLSA）、インシデントレスポンスワークフロー / ページング（PagerDuty、Jira Service Management、Grafana Cloud IRM）、完全な TLS パケットインスペクション、セキュリティスキャンやペネトレーションテスト（oma-security を使用。このスキルが扱うのはセキュリティテレメトリだけ）、該当ベンダーの固有スキルで既にカバーされている単一ベンダーセットアップ。
 
 **コアルール：**
 - ルーティング前にインテントを分類：setup | migrate | investigate | alert | trace | tune | route
@@ -434,7 +437,7 @@ flowchart TD
 - PII の redaction とサンプリング対応の baggage 制御を収集時点で適用する。対象システムの保持、消去、監査の要件を確認する
 - 動作する設定、または明示的にラベルを付けた提案を提供する。スキャフォールドや未検証のチェックは、完了したセットアップとはみなさない
 
-カバレッジマトリクスには、4 つのレイヤー（L3、L4、mesh、L7）、4 つの境界（multi-tenant、cross-application、SLO、release）、7 つのシグナル（metrics、logs、traces、profiles、cost、audit、privacy）があります。
+ガイドには、4 つのレイヤー（L3、L4、mesh、L7）、4 つの境界（multi-tenant、cross-application、SLO、release）、7 つのシグナル（metrics、logs、traces、profiles、cost、audit、privacy）があります。
 
 ---
 
@@ -446,7 +449,7 @@ flowchart TD
 
 **使用すべきでない場合：** スキャナーによるスキャン、ペネトレーションテスト、指摘の検証、セキュリティの CI ゲート（oma-security を使用）、初期実装と新機能（ドメインエージェントを使用）。
 
-**レビュー優先順位：** セキュリティ > パフォーマンス > アクセシビリティ > コード品質。
+**レビューの順序：** セキュリティと正しさ、パフォーマンス、アクセシビリティ、コード品質。レポートは分野にかかわらず重大度順に並べます。
 
 **重要度レベル：**
 - **CRITICAL**：セキュリティ侵害、データ損失リスク
@@ -476,10 +479,10 @@ flowchart TD
 **コアルール：**
 - 症状ではなく根本原因を特定する
 - 最小限の修正：必要な箇所だけを変更する
-- すべての修正に回帰テストを付ける。元の失敗したチェックとあわせて再実行する（修正前は red、修正後は green）
+- すべての修正に回帰テストを付ける。ユーザーまたはアクティブなワークフローがチェックを求める場合は、元の失敗したチェックとあわせて実行する（修正前は red、修正後は green）。それ以外はコマンドを示し、未実行として報告する
 - より広いスイートは、ユーザーまたはアクティブなワークフローが求める場合だけ実行する。それ以外は未実行として報告する
 - 他の場所で類似パターンを検索する
-- バグは `.agents/results/bugs/` に記録する：`resources/debugging-checklist.md` の簡潔なレポート、または Complex や CRITICAL/HIGH のバグでは完全な `resources/bug-report-template.md`
+- バグレポートは、ユーザーまたはアクティブなワークフローが求めた場合と、CRITICAL/HIGH のバグの場合に `.agents/results/bugs/` に書く（書式：`resources/bug-report-template.md`）
 
 **使用するコードインテリジェンスツール（Gortex または Serena）：**
 - `s.lsp.find_symbol` または Gortex のシンボルナビゲーション：関数を特定する
@@ -512,21 +515,13 @@ flowchart TD
 
 **使用すべき場合：** 並列で複数エージェントを必要とする複雑な機能、自動実行、フルスタック実装。
 
-**設定デフォルト：**
+**上限：** 同時に 3 エージェント、タスクごとに 3 回の試行、変更ごとに 2 ラウンドのレビューです。`.agents/skills/_shared/core/dispatch.md` に書かれています。モデル、ベンダー、予算はプロジェクト設定で決まります。
 
-| 設定 | デフォルト | 説明 |
-|---------|---------|-------------|
-| MAX_PARALLEL | 3 | 同時サブエージェント最大数 |
-| MAX_RECOVERY_ATTEMPTS | 3 | タスクごとのリトライと探索仮説の合計（最初の試行を含む） |
-| POLL_INTERVAL | 上限付きバックオフ | 完了通知が利用できない場合だけのフォールバック（Claude Code のネイティブサブエージェントは同期的に結果を返す） |
+**流れ：** [`/work`](./workflows.md#work) のステップです。プラン → 開始 → 待機 → 確認 → マージ → レビュー → 修正 → レポート。
 
-これらはワークフローのデフォルトです。モデル、ベンダー、並列度、予算の設定はプロジェクトの設定から解決されます。
+**タスクのリファレンス：** 各タスクをインストール済みスキルの descriptionと照合し、コーディネーターが必要なリファレンスを選びます。確信を持って一致したスキルが 1 つあれば十分です。分類が不確かな場合、または依存関係が別のドメインを必要とする場合にだけ、セットを広げます。選択とその理由はコーディネーターのメモとしてタスクボードに記録され、ランチャーがそれを強制することはありません。
 
-**ワークフローフェーズ：** Plan → References（タスクごとのリファレンスを選択）→ Setup（セッションとタスクボードの成果物）→ Execute（MAX_PARALLEL の範囲で準備できたタスクをディスパッチ）→ Monitor → Verify（レビューループ）→ Collect（申告と実行単位のレポート）。
-
-**タスクのリファレンス：** 各タスクをインストール済みスキルのインテントシグネチャと照合し、コーディネーターが必要なリファレンスを選びます。確信を持って一致したスキルが 1 つあれば十分です。分類が不確かな場合、または依存関係が別のドメインを必要とする場合にだけ、セットを広げます。選択とその理由はコーディネーターのメモとしてタスクボードに記録され、ランチャーがそれを強制することはありません。
-
-**エージェント間レビューループ：** 図とループの上限は[オーケストレーションフロー](#orchestration-flow)を参照してください。
+**エージェント間レビューループ：** 確認の内容と上限は[オーケストレーションフロー](#orchestration-flow)を参照してください。
 
 **セッションの証拠：** 有用な場合に、重要な訂正と判定済みのレビュー指摘を、原因、影響、検証結果とあわせて記録します。ペナルティスコアは適用されず、スコアによる一時停止もありません。
 
@@ -593,7 +588,7 @@ flowchart TD
 
 **プロセス：**
 1. 自然言語入力（today、yesterday、last Monday、明示的な日付）から日付または時間範囲を解決
-2. 暦日なら `oma recap --date YYYY-MM-DD --json`、ローリングウィンドウ（`1d`、`3d`、`7d`、`2w`、`30d`）なら `oma recap --window 7d --json` で会話データを取得し、`--tool` で絞り込む
+2. 暦日なら `oma recap --date YYYY-MM-DD --json`、今週のような暦の期間や日付の範囲なら `--date` の代わりに `--since YYYY-MM-DD --until YYYY-MM-DD` を指定し、ローリングウィンドウ（`1d`、`3d`、`7d`、`2w`、`30d`）なら `oma recap --window 7d --json` で会話データを取得し、`--tool` で絞り込む
 3. ツールではなく内容（プロジェクトとテーマ）でグループ化する。3 日以上のウィンドウでは、日ではなくプロジェクトでグループ化する
 4. テーマの抽出（取り組んだ機能、修正したバグ、探索したツール）
 5. テーマ別の日次／期間サマリーをレンダリング
@@ -602,11 +597,11 @@ flowchart TD
 
 ### oma-hwp
 
-**ドメイン：** `kordoc`を使用したHWP / HWPX / HWPML（韓国語ワードプロセッサ）→ Markdown変換。
+**ドメイン：** `kordoc`を使用したHWP / HWPX / HWPML（韓国語ワードプロセッサ）とDOCX / XLSX / PPTX → Markdown変換。
 
-**使用すべき場合：** 韓国語HWP文書（`.hwp`、`.hwpx`、`.hwpml`）のMarkdown変換、LLMコンテキストまたはRAGのための韓国の政府／企業文書の準備、HWPからの構造化コンテンツ（表、見出し、リスト、画像、脚注、ハイパーリンク）の抽出。
+**使用すべき場合：** HWP（`.hwp`、`.hwpx`、`.hwpml`）と Office（`.docx`、`.xlsx`、`.pptx`）の文書の Markdown 変換、LLM コンテキストや RAG のための韓国の政府／企業文書の準備、これらのファイルからの構造化コンテンツ（表、見出し、リスト、画像、脚注、ハイパーリンク）の抽出。
 
-**使用すべきでない場合：** PDFファイル（oma-pdfを使用）、XLSX/DOCX（スコープ外）、HWP生成／編集（スコープ外）、既にテキストファイル（Readツールを直接使用）。
+**使用すべきでない場合：** PDF ファイル（oma-pdf を使用）、これらのファイルの作成／編集（スコープ外）、デッキにする PPTX（oma-slide を使用）、既にテキストのファイル（Read ツールを直接使用）。
 
 **コアルール：**
 - 実行に`bunx kordoc@latest`を使用。インストール不要で、常に`@latest`または固定バージョンを渡します
@@ -614,26 +609,25 @@ flowchart TD
 - 出力ディレクトリが指定されない場合、入力と同じディレクトリに出力
 - kordocが構造保持を処理（見出し、表、ネストされた表、脚注、ハイパーリンク、画像）
 - セキュリティ防御（ZIP bomb、XXE、SSRF、XSS）はkordocが提供。カスタム防御の追加は禁止です
-- 暗号化またはDRMロックされたHWPの場合、制限をユーザーに明確に報告
-- HTMLの`<table>`ブロックをGFMパイプテーブルに変換し、Hancomフォントの私用領域文字を削除するために、`resources/flatten-tables.ts`で後処理
+- パスワードで保護されたHWPはパスワードをユーザーに尋ね、DRMロックされたファイルは明確に報告
+- `--table-format gfm`で表をGFMパイプテーブルとして出力
 
 ---
 
 ### oma-pdf
 
-**ドメイン：** `opendataloader-pdf`を使用したPDF → Markdown変換。
+**ドメイン：** `opendataloader-pdf`を使用したPDF → Markdown変換。韓国語と英語のスキャンは`kordoc`を使用。
 
 **使用すべき場合：** LLMコンテキストまたはRAGのためのPDF文書のMarkdown変換、PDFからの構造化コンテンツ（表、見出し、リスト）の抽出、AI消費のためのPDFデータの準備。
 
 **使用すべきでない場合：** PDF生成／作成（適切な文書ツールを使用）、既存PDF編集（スコープ外）、既にテキストのファイルの単純な読み取り（Readツールを直接使用）。
 
 **コアルール：**
-- 実行に`uvx opendataloader-pdf`を使用。インストール不要です
+- 実行に`uvx opendataloader-pdf`を使用。`uv`とJava 11以降が必要です。ない場合、テキストPDFは`kordoc`で変換しますが、見出しや段組みページの読み順が失われることがあります
 - デフォルト出力形式はMarkdown
 - 出力ディレクトリが指定されない場合、入力PDFと同じディレクトリに出力
 - 文書構造を保持（見出し、表、リスト、画像）
-- スキャンされたPDFの場合、OCR付きハイブリッドモードを使用
-- Markdownフォーマット正規化のために、常に出力に`uvx mdformat`を実行
+- スキャンされたPDFは先に言語を確認します。韓国語と英語は`kordoc --ocr-mode on`、ほかの文字はハイブリッドモードを使用
 - 出力Markdownが読みやすく構造化されているか検証
 - 変換の問題（欠落した表、文字化けしたテキスト）をユーザーに報告
 
@@ -641,11 +635,11 @@ flowchart TD
 
 ### oma-academic-writing
 
-**ドメイン：** 出版品質の英語学術文。エッセイ、レポート、分析、エグゼクティブサマリー、結論、文献レビューの作成・改稿・監査。
+**ドメイン：** 提出する言語で書く出版品質の学術文。エッセイ、レポート、分析、エグゼクティブサマリー、結論、文献レビューの作成・改稿・監査。
 
-**使用すべき場合：** 学術レポートやエッセイ、分析、エグゼクティブサマリー、結論、文献レビューの作成または改稿、AI らしい英語の書き換え、文の多様性・動詞・ヘッジ・アンチ AI の監査、HD/A/上位帯のルーブリックに合わせた推敲。
+**使用すべき場合：** 学術レポートやエッセイ、分析、エグゼクティブサマリー、結論、文献レビューの作成または改稿、AI らしい文章の書き換え、文の多様性・動詞・ヘッジ・アンチ AI の監査、HD/A/上位帯のルーブリックに合わせた推敲。
 
-**使用すべきでない場合：** 翻訳（oma-translation）、出典の探索や引用収集、文献検索（oma-scholar）、コードドキュメントや README、API リファレンス（該当するドメインスキル）、くだけた文章やマーケティングコピー、非英語の学術文（英語で作成してから oma-translation に渡す）。
+**使用すべきでない場合：** 翻訳（oma-translation）、出典の探索や引用収集、文献検索（oma-scholar）、コードドキュメントや README、API リファレンス（該当するドメインスキル）、くだけた文章やマーケティングコピー。
 
 **モード：** `draft`（見出し、本文、Writing Notes、Claim-Evidence Map）、`revise`（原文、改稿、変更一覧）、`review`（文構造、動詞、アンチ AI、具体性、ヘッジ、段落の明瞭さ、リズム、主張と証拠の対応を PASS/FAIL で監査）。
 
@@ -673,11 +667,13 @@ flowchart TD
 
 | 対象 | デフォルトエンジン |
 |--------|----------------|
-| アプリケーションのソースまたはソースの差分 | Deepsec（明示的に選択した場合は Cisco AI Deep SAST） |
+| アプリケーションのソースまたはソースの差分 | エージェントがコードを読む（Cloudflare `security-audit`、Deepsec や Cisco AI Deep SAST は、ユーザーが名指しするか費用に同意した場合） |
 | エージェントのスキルディレクトリまたはパッケージ | Cisco Skill Scanner |
 | MCP のソース、設定、サーバー | Cisco MCP Scanner |
 | ウェブのテスト環境（`web_runtime`、`pentest`） | デフォルトではなし。ARTEX は、明示的に依頼され、ユーザーが用意したレビュー済みのプラットフォームがある場合のみ |
-| 範囲を限定したローカルでの再現 | Cloudflare の検証手法（外部ネットワークなし） |
+| 範囲を限定したローカルでの再現 | スキルのサンドボックス規則（外部ネットワークなし） |
+
+**Cloudflare `security-audit`（任意）：** ユーザーが名指しするか費用に同意した場合にのみ、1 件の変更のレビューや全体の監査に使います。Snyk と Socket はこのスキルに警告を出し、`skills` ツールは読み込みを拒否します。Snyk が高リスクとする理由は、指示の中でレビュアーにハードコードされた鍵を探させること（値がモデルに届く可能性があります）、コントリビューターが書いた文章を読ませること、OMP というエージェントプログラムを準備する際に設定を変更することです。Socket はアラートを 1 件も挙げずに critical と評価しており、理由は公開されていません。そのため OMA は、指示とスクリプトを事前に読んだ 1 つのコミットを `git` で取得します。新しいコミットは、変更内容を誰かが読んでから使います。
 
 **コアルール：**
 - 一般的なリポジトリスキャンではソースだけを選ぶ。スキル、MCP、ランタイムのスキャンを暗黙に追加しない
@@ -685,7 +681,7 @@ flowchart TD
 - 失敗や空の結果を理由に、別のエンジン、モデル、有料のアナライザーを自動で選ばない
 - 既存の `.deepsec/` の状態を保持して再開する。失敗した実行やノイズの多い実行を消すために再初期化しない
 - キーやツールがインストールされていても、有料の呼び出しやスコープの拡大を承認したことにはならない。共有の実行ポリシーに従い、既存の承認を再利用する
-- 一意の候補はそれぞれ、それを発見していない新しい検証者に渡す。`confirmed` には独立して観測された証拠が必要
+- 一意の候補はそれぞれ、それを発見していない新しい検証者に渡す。`confirmed` は検証者がコードを読んで同意したことを意味し、実行で再現するまでは「not executed」と表示する
 - どの結果も対象が安全であることを証明しない。必須のチェックが未完了の間はゲートを通過できない
 
 **出力：** 呼び出しごとに 1 つの `.agents/results/security/<run-id>/`。`run.json`、`findings.json`、`report.md` を含みます（ウェブランタイムでは `runtime.json`、CI では `gate.json` も含みます）。
@@ -713,11 +709,11 @@ flowchart TD
 
 ### oma-explanation
 
-**ドメイン：** 2 つのモードによる、オフラインで自己完結した HTML 解説：変更モード（差分、PR、ブランチ、コミット範囲について、背景、直感、コードの読み解き、5 問のクイズを含む）とトピックモード（概念、システム、質問を 1 ページのビジュアルシートにまとめる）。
+**ドメイン：** 2 つのモードによる、オフラインで自己完結した HTML 解説：変更モード（差分、PR、ブランチ、コミット範囲について、背景、直感、コードの読み解き、5 問のクイズを含む）とトピックモード（概念、システム、質問を 1 ページのビジュアルシートにまとめる）。加えて、コードベース全体のナレッジグラフ、インタラクティブなダッシュボード、オンボーディングガイド、ドメインフロー、LLM Wiki グラフ向けに、上流の [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) を使う条件付きの `understand-anything` 経路。
 
-**使用すべき場合：** 差分、プルリクエスト、ブランチ、コミット範囲、またはトピック、システム、質問を、オフライン対応の 1 つの HTML ページで説明する場合。
+**使用すべき場合：** 差分、プルリクエスト、ブランチ、コミット範囲、またはトピック、システム、質問を、オフライン対応の 1 つの HTML ページで説明する場合。または、コードベース、業務ドメイン、LLM Wiki を、インタラクティブなナレッジグラフとダッシュボードで探索する場合。
 
-**ワークフロー：** モデルが Markdown の下書きを書き、`oma explain render` がそれを `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` の 1 つの HTML ファイルに変換し、`oma explain validate` が検査します（修正と再検証は最大 3 回）。ページは `oma explain render --open` で開きます。開くのに失敗しても、失敗とはみなしません。有効になるのは `/explain`、スキル名の指定、委任の場合だけで、このスキルはキーワードヒントの対象外です。
+**ワークフロー：** デフォルトの HTML 経路と、条件付きの `understand-anything` 経路のどちらかを選びます（`explain.route-selection` として記録）。HTML 経路では、モデルが Markdown の下書きを書き、`oma explain render` が `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` を書き出し、`oma explain validate` が検査し（修正ループは最大 3 回）、`oma explain render --open` で開きます。`understand-anything` 経路では、`resources/understand-anything.md` に従い、接続済みの MCP サーバー、インストール済みのプラグイン、または確認済みバージョンのチェックアウトを使います。クローン、ビルド、ビューアーのダウンロードの前には同意を求め、対応する上流の `understand*` スキルを実行します。有効になるのは `/explain`、スキル名の指定、委任の場合です。参考用のスキルヒントは、解説文書に特有の表現にだけ反応します。
 
 **使用すべきでない場合：** 通常のドキュメントページ、実機能の実装、スライドデッキ（プレゼンテーションには `oma-slide`）。
 
@@ -725,7 +721,7 @@ flowchart TD
 
 ### oma-image
 
-**ドメイン：** 認証状態を考慮したマルチベンダー AI 画像生成。Codex の `gpt-image-2`、`agy` 経由の Antigravity Gemini 系「nano-banana」モデル（モデルは内部で選択）、Pollinations の flux/zimage を扱います。
+**ドメイン：** 最初に使えるベンダーによる AI 画像生成。比較するときはすべてのベンダーを使う。モデルを自分で選ぶ Codex と Antigravity（`agy`）、および Pollinations を扱います。
 
 **使用すべき場合：** 画像、ビジュアルアセット、イラスト、商品写真、コンセプトアート、モックアップの生成、同じプロンプトを複数の画像モデルで比較、エディターワークフロー内でのプロンプト画像生成。
 
@@ -733,8 +729,8 @@ flowchart TD
 
 **コアルール：**
 - brief を解決する：提供された詳細と妥当なクリエイティブのデフォルトを使い、不足している選択が結果を大きく変える場合にだけ質問する。生成がすでに承認されていれば、展開したプロンプトに別途の承認は不要
-- 認証状態に応じてディスパッチし、`--vendor all` では指定したすべてのベンダーが利用可能であることを確認する
-- 推定費用が $0.20 以上の実行では確認する（`--yes`/`OMA_IMAGE_YES=1` で回避可能）。デフォルトの `pollinations` と `antigravity` は無料
+- 依頼ごとに 1 ベンダー：`auto` は最初に使えるベンダーを使い、失敗したときだけ次に進む。`--vendor all` は比較用で、すべてのベンダーが利用可能である必要がある
+- 推定費用が $0.20 以上の実行では確認する（`--yes`/`OMA_IMAGE_YES=1` で回避可能）。`antigravity` は画像ごとの料金なし、`pollinations` は pollen 残高から支払う
 - `$PWD` 外への出力には `--allow-external-output` を使い、`n` の上限は 5
 - 各実行は画像の横に `manifest.json` を書く。プロンプト、ベンダー/モデル、入力、成果物メタデータを記録し、ピクセル単位の同一性は保証しない
 - 添付された参照画像は `--reference <path>` で自動転送する（codex/antigravity）
@@ -754,11 +750,11 @@ flowchart TD
 
 **コアルール：**
 - detect-trap を最初に実行し、明示的な再確認がない限り（`--force`）エンジンを起動しない
-- エンジンは 1 つで、スキルとしてインストールする：`oma market resolve` は skills CLI のインストール（またはピン）を読み取る。`oma market update` は、ユーザーの同意を得たうえで、エンジンがなければインストールし、あれば更新する
+- エンジンは 1 つで、スキルとしてインストールする：`oma market resolve` は skills CLI のインストール（またはピン）を読み取る。`oma market update` は、ユーザーの同意を得たうえで、OMA が確認したバージョンをインストールするか、インストール済みのものをそのバージョンにそろえる
 - 解決したエンジンの `SKILL.md` に従い、raw `python3 scripts/last30days.py` の代わりに `oma market run <args>` を使うことだけを置き換える
 - WebSearch だけで済ませない。エンジン、Python 3.12 以降、または正常終了がない場合は停止して報告する
 - キー付きソースは upstream のセットアップウィザードでユーザーが同意した場合だけ有効にし、スキップしたソースはフッターに残す
-- フレームワークはエンジンのクラスタだけを引用する。エンジンのバッジを先頭行にする。まず候補のブリーフを書き、書き出したファイルが upstream の LAWs 1〜8 と `resources/output-laws.md` のセルフチェックに合格してから納品する
+- フレームワークはエンジンのクラスタだけを引用する。エンジンのバッジを先頭行にする。まず候補のブリーフを書き、書き出したファイルが upstream の LAWs と `resources/output-laws.md` のセルフチェックに合格してから納品する
 - 実行ごとに `.agents/results/market/{topic-slug}-{YYYYMMDD}.md` に 1 つのブリーフを書き、意図に応じてフレームワークを自動切替する（pain/trend → SWOT、competitor → SWOT + Porter's 5F、discovery → SWOT + PESTEL）
 
 **ワークフロー：** detect-trap → `oma market resolve` → upstream の `SKILL.md` を読む → upstream の事前調査（セットアップウィザード、ハンドル/サブレディット解決、クエリ計画）→ `oma market run … --emit=compact` → upstream の OUTPUT CONTRACT に従って合成 → エンジン本文とエンジンフッターの間にフレームワークのセクションを追加 → 書き込み → 書き出したファイルをセルフチェックし、修正して再チェック。
@@ -767,7 +763,7 @@ flowchart TD
 
 ### oma-refactor
 
-**ドメイン：** 動作を保つリファクタリング。コードスメル、SATD、ホットスポットを対象に、特性テストの安全網とリファクタリング専用コミットで段階的に構造を変更します。
+**ドメイン：** 動作を保つリファクタリング。コードスメル、SATD、ホットスポットを対象に、特性テストの安全網とリファクタリングだけの小さなステップで段階的に構造を変更します。
 
 **使用すべき場合：** 特定ファイル/モジュールのリファクタリング（抽出、移動、名前変更、分割、イディオム整合）、機能前の準備、レガシー救済（継ぎ目の発見と特性テスト）、ホットスポット（変更頻度 × 複雑度）による対象選定、現時点で安全に変更できるかの監査。
 
@@ -775,13 +771,13 @@ flowchart TD
 
 **コアルール：**
 - 動作を保つ。利用者との契約（Hyrum を考慮）を破らず、改善は副作用であって目標にしない
-- 検証可能にする。安全網がなければ、まず特性（ゴールデンマスター）テストを別コミットで書く
-- 段階的にする。コミットごとに名前付き変換を 1 つだけ行い、失敗を繰り返す場合は前提を記録して完全に戻す Mikado を使う
-- 分離する。動作変更をリファクタリングコミットに混ぜず、`refactor:` 型だけを使う
+- 検証可能にする。安全網がなければ、まず特性（ゴールデンマスター）テストを独立したステップとして書く
+- 段階的にする。ステップごとに名前付き変換を 1 つだけ行い、失敗を繰り返す場合は前提を記録してそのステップだけを戻す Mikado を使う
+- 分離する。動作変更をリファクタリングのステップに混ぜない。コミット（ステップごとに `refactor:` を 1 つ）は頼まれたときだけ作る
 - 経済性を考える。可読性を優先し、削除予定または変更の少ないコードは触らない
 - 規約からの逸脱は oma-architecture の ADR ルートに送り、ローカル修正で済ませない。メトリクスはすべて代理指標（Goodhart）である
 
-**ワークフロー：** PREPARE（green/brownfield の分類、プロジェクトに既存のサイズゲートがあればそれ、ホットスポット順位）→ ACQUIRE（シンボルツールでコードを読み、メトリクスと Git シグナルを収集）→ REASON（原子的変換の順序/expand-contract を計画）→ ACT（エンジンファーストで 1 変換）→ VERIFY（テストを変えずに再実行してコミット、または Mikado で戻す。テストを実行できない場合は、次の変換の前に止まり、適用済みの変換を未検証として報告する）→ FINALIZE（メトリクス差分と可読性の判定）。
+**ワークフロー：** PREPARE（green/brownfield の分類、プロジェクトに既存のサイズゲートがあればそれ、ホットスポット順位）→ ACQUIRE（シンボルツールでコードを読み、メトリクスと Git シグナルを収集）→ REASON（原子的変換の順序/expand-contract を計画）→ ACT（エンジンファーストで 1 変換）→ VERIFY（テストを変えずに再実行する、または Mikado でそのステップを戻す。テストを実行してよいかを最初に一度だけ尋ね、許可がなければそのまま進めて各ステップを未検証として報告する）→ FINALIZE（メトリクス差分と可読性の判定）。
 
 ---
 
@@ -802,7 +798,7 @@ flowchart TD
 - ローカルの生成ルールと lint は本番環境との互換性を追うもので、正規の v0.9 スキーマ全体ではない。第三者のレコードを取り込む、または lint する場合の差分は `resources/canonical-delta.md` が扱う
 - 証拠のある主張には `supported_by` を使う。定義や未解決の問いはソースに紐づけたままでよい。`oma scholar lint` はステートメントあたりの関係が 1.5 未満だと警告するが、この比率は診断の目安であってノルマではない
 - 共有前に `oma scholar lint` で検証し、第三者サイドカーには `--lenient` を使う
-- 古い/2026 年以前の論文は knows.academy から OpenAlex にフォールバックし、公開プロキシ API は認証不要
+- knows.academy と OpenAlex を同時に検索するため、古い論文や 2026 年以外の論文も見つかる。公開プロキシ API は認証不要
 
 **ワークフロー：** PREPARE（モードとソース）→ ACQUIRE（メタデータ、節、またはローカルテキスト）→ REASON（主張、証拠、関係を抽出）→ ACT（生成/lint/レビュー/分析/比較/取得）→ VERIFY（スキーマ、enum、ID、関係）→ FINALIZE（留保付きのサイドカー/レポート/要約）。
 
@@ -810,20 +806,20 @@ flowchart TD
 
 ### oma-skill-creation
 
-**ドメイン：** SSL-lite Markdown 形式（Scheduling / Structural Flow / Logical Operations / References）で OMA スキルを作成・検証します。
+**ドメイン：** OMA スキルを作成し、検査します。
 
-**使用すべき場合：** `.agents/skills/{name}/SKILL.md` の新規作成、既存スキルの SSL-lite 化、実行量の多いスキルへの正規コマンド/ワークフローパスの追加、ルーティング/実行/検証/復旧の詳細の監査、例を本文と `resources/` のどちらに置くかの判断。
+**使用すべき場合：** `.agents/skills/{name}/SKILL.md` の新規作成、既存スキルの改訂、ルーティング/実行/検証/復旧の詳細の監査、`SKILL.md` と `resources/` のどちらに何を置くかの判断。
 
 **使用すべきでない場合：** `$CODEX_HOME/skills` への外部スキルのインストール、Codex プラグインバンドルの作成、スキル作成と関係のない一般的なプロジェクト計画（oma-pm）、製品/インフラ/フロントエンド/バックエンド/モバイルコードの直接編集（対応するスペシャリストスキル）。
 
 **コアルール：**
-- 上位セクションを Scheduling、Structural Flow、Logical Operations、References の 4 つに固定する
+- モデルが自力では知り得ないことだけを書く（パス、コマンド、マーカー、設定、プロジェクトの決定）。決まった見出しはない
 - 明確な `name` と `description` を含む YAML frontmatter を保ち、説明変更後に `oma skill audit` を実行する（TF-IDF cosine collision が 60% 以上で警告、75% 以上で失敗）
-- 隣接スキルへのルートを含む具体的な `When NOT to use` 境界を置く
-- インラインの正規パスは 1 つだけ（壊れやすい/反復的なコマンドなら `Canonical command path`、判断/調査フローなら `Canonical workflow path`）
-- 長いバリエーション固有の詳細は本文ではなく `resources/` に置き、スキル内に README/変更履歴/インストール文書を作らない
+- 引き継ぎ先となる隣接スキルを挙げる
+- 手順は 1 つだけ、実行順に、実在するファイル、コマンド、出力とともに書く
+- 長い詳細やまれな詳細は `resources/` に置き、各ファイルを必要とする場面とともに一度だけ挙げる。スキル内に README/変更履歴/インストール文書を作らない
 
-**ワークフロー：** PREPARE（目的、トリガー、境界、入出力、依存関係）→ ACQUIRE（類似スキル 1-3 個と規約を読む）→ REASON（本文か `resources/` かを決定）→ ACT（SSL-lite テンプレートから下書き）→ VERIFY（構造、ルーティング、実行、形式を検査）→ FINALIZE（変更ファイルと検証レポート）。
+**ワークフロー：** スキルと、それが読み込むものを読む → `name` と `description` を書く → 分岐と失敗を含む手順を 1 つ書く → 長い詳細を `resources/` に移す → `oma skill lint` と `oma skill audit` を実行する → 変更と未解決の点を報告する。
 
 ---
 
@@ -838,13 +834,13 @@ flowchart TD
 **コアルール：**
 - HTML はスキルが作成し、CLI はその他（足場、検証、バンドル、出力）を行う
 - ローカルアセットだけを使い、`<img src>`/`<video src>` にリモート URL を置かず、`./assets/<file>` だけを使う
-- CJK のスライドでは Pretendard フォントを必須とする
-- `prefers-reduced-motion` ラッパー、見えるフォーカス状態、正規のスライド構造をすべてのスライドに必須とする：`oma slide validate` は `.deck-stage` 内の各 `.slide` を 1920×1080 のフレームとして測定し、スライド単位や要素単位のオプトアウトはない
+- CJK のスライドでは、その言語のフォントを必須とする（韓国語は Pretendard、日本語は Pretendard JP または Noto Sans JP、中国語は Noto Sans SC または TC）
+- 見えるフォーカス状態と正規のスライド構造をすべてのスライドに必須とする：`oma slide validate` は `.deck-stage` 内の各 `.slide` を 1920×1080 のフレームとして測定し、スライド単位や要素単位のオプトアウトはない
 - 検証の自動修正は最大 3 回。その後は差分をユーザーに示す
 - 画像生成は oma-image に委譲し、Canva MCP は明示的な同意がある場合だけ任意で自動提供する
-- `native-pptx`：ppt-master をランタイムのスキルカタログまたは `bunx skills use hugohe3/ppt-master@ppt-master` からロードし、変更は加えない。Python パッケージは同意がある場合だけインストールし、ppt-master 自身のゲートに従う
+- `native-pptx`：ppt-master（[インストール済みのコピーか、確認済みのバージョン](./skills.md#skills-from-other-repositories)）をロードし、変更は加えない。Python パッケージは同意がある場合だけインストールし、ppt-master 自身のゲートに従う
 
-**CLI：** `oma slide create`（ワークスペースの足場）、`oma slide style get`（スタイルファイルの取得）、`oma slide asset fetch-video`（動画のダウンロード）、`oma slide import pptx`、`oma slide validate`、`oma slide bundle`、`oma slide export pdf|png|pptx`、`oma slide edit`、`oma slide doctor`。
+**CLI：** `oma slide create`（ワークスペースの足場）、`oma slide style get`（スタイル 1 件の表示）、`oma slide asset fetch-video`（動画のダウンロード）、`oma slide import pptx`、`oma slide validate`、`oma slide bundle`、`oma slide export pdf|png|pptx`、`oma slide edit`、`oma slide doctor`。
 
 **ワークフロー：** 7 段階：DETECT（ルートとモード）→ DISCOVER（提供された目的、対象者、スライド数、アセットを再利用する。デッキに大きく影響する不足した選択についてだけ、まとめて 1 回質問する）→ STYLE（提供されたスタイル、既存デッキの規約、または適切なプリセット。3 つのライブプレビューは、スタイルの探索を求められた場合、または方向性が未決の重要な選択である場合だけ）→ GENERATE（1920×1080 の `slide-NN.html`）→ VALIDATE（`oma slide validate`、自動修正ループは 3 回以内）→ REVIEW（ビューアーと任意の bbox エディター）→ DELIVER（`bundle` と、任意で PDF/PNG/PPTX 出力）。
 
@@ -861,7 +857,7 @@ flowchart TD
 **コアルール：**
 - 既存クリップの作業は、作成モードやプロバイダーを選ぶ前にメディア処理のリファレンスへルーティングする。これらの操作はインストール済みのツールを使い、新しい CLI 生成モードは使わない
 - 対応するアセットフォールバックのプロバイダー設定はキー任意。ストックのプロバイダー（Pexels）は、`--visual stock` と環境キーがある場合にだけ使われ、それ以外のビジュアルはキー不要の `oma-image` の静止画になる。コンポジターの失敗をフォールバック動画で置き換えない
-- `oma-slide` のフレームは、`visual.ref` が既存のデッキディレクトリであるシーンにだけ使う。プロバイダーはデッキを生成せず、デッキのないスライドシーンはプレースホルダーをレンダリングする
+- `oma-slide` のフレームは、`visual.ref` が既存のデッキディレクトリであるシーンにだけ使う。プロバイダーはデッキを生成せず、デッキのないシーンには `oma-image` の静止画を使う
 - 作成では `$0.20` 以上でコストガードレールが働き（承認済みの有料作業には `--yes`/`OMA_VIDEO_YES=1`）、上限は 180 秒 / 40 シーン。これらの設定は `.agents/oma-config.yaml` の `video:` 配下にある
 - レンダリング入力は `render-spec.json`、アセット、seed、埋め込み Pretendard に記録し、`OMA_VIDEO_MOCK=1` はユーザー成果物ではなくゴールデンフィクスチャ用のテストハーネス
 - デモのキャプチャは人間が行う。`--source web --url` はコンテキストを渡すだけで、録画の開始やログインの自動化はしない。ログ/manifest では URL のトークンをマスクする
@@ -876,31 +872,31 @@ flowchart TD
 
 ### oma-voice
 
-**ドメイン：** Voicebox によるローカルの音声生成と転写、および FFmpeg による既存音声の変換、長さの調整、ラウドネス処理。
+**ドメイン：** Voicebox または VoiceStudio によるローカルの音声生成と転写、および FFmpeg による既存音声の変換、長さの調整、ラウドネス処理。
 
 **使用すべき場合：** エージェントの完了/ブロッカー通知、mp3/wav のナレーションや音声アセット、ローカル音声（mp3、wav、m4a、webm、flac）の Markdown 転写、同じテキストを異なる profile id で再実行する音声比較。
 
 既存の音声を指定された時間枠に収める場合、リサンプリング、チャンネル変換、指定されたラウドネスプロファイルにも使います。動画への配置は引き続き oma-video が担当します。
 
-**使用すべきでない場合：** クラウド TTS や高忠実度の多言語クラウド音声、リアルタイム端末マイク入力（Voicebox のホットキー口述）、音声クローンのサンプルアップロード/プロファイル作成（Voicebox デスクトップアプリ UI）、動画/音楽/サウンドデザイン。
+**使用すべきでない場合：** クラウド TTS や高忠実度の多言語クラウド音声、リアルタイム端末マイク入力（Voicebox のホットキー口述）、声の持ち主の許可を得ていない音声クローン、動画/音楽/サウンドデザイン。
 
 **コアルール：**
-- Voicebox は生成と転写に必須。既存音声の処理では、Voicebox のヘルス、profile、モデルのチェックを行わない
+- 音声ファイルと転写は、Voicebox または VoiceStudio（`voice.backend`）を使う `oma voice say` と `oma voice transcribe` で作る。既存音声の処理にはバックエンド、profile、モデルのいずれも不要
 - profile が必要なのは TTS だけ。転写とローカルファイルの処理には不要
-- 長さの上限：1 回の TTS は 5000 文字、STT は 30 分。v1 は自動分割しない
+- 長さの上限：読み上げ通知は 240 文字で切る。音声ファイルは Voicebox では 50,000 文字まで（長い文章は Voicebox が分割する）、VoiceStudio では 1 回 4,096 文字。STT は 30 分
 - 自動呼び出しの透明性：通知は `auto_notify_after_sec`（デフォルト 60 秒）を超えるタスクだけで発火し、意図を常に 1 行で告知する
 - 明示的に指定された出力パスは、その出力先を承認したものとみなす。無関係なファイルの置き換えがあいまいな場合は確認する。中断された呼び出しは部分出力を書かない
 - 保存した音声と転写には manifest を含める。処理では実際のソースと操作のデータを記録し、生成 ID をでっち上げない
 
-**ワークフロー：** PREPARE（テキスト/音声/言語/パス/profile の検証）→ ACQUIRE（シグナルが欠けている場合だけ 1 回確認）→ ACT（MCP の `voicebox_speak` または `voicebox_transcribe`）→ VERIFY（音声/転写と manifest フィールド）→ FINALIZE（`manifest.json` を書き、パスを報告）。
+**ワークフロー：** PREPARE（テキスト/音声/言語/パス/profile の検証）→ ACQUIRE（シグナルが欠けている場合だけ 1 回確認）→ ACT（ファイルは `oma voice say` または `oma voice transcribe`、読み上げ通知は MCP の `voicebox_speak`）→ VERIFY（音声/転写の有無）→ FINALIZE（パスを報告）。
 
-既存ファイルのリクエストは、この Voicebox の手順より先にローカル処理へディスパッチします。元の音声を保持し、テンポとラウドネスの目標は依頼された納品形式から導きます。技術的な測定値は、評価していない音声の自然さとは分けて扱います。
+既存ファイルのリクエストは、この手順より先にローカル処理へディスパッチします。元の音声を保持し、テンポとラウドネスの目標は依頼された納品形式から導きます。技術的な測定値は、評価していない音声の自然さとは分けて扱います。
 
 ---
 
 ## 承認と明確化 {#charter-preflight-charter_check}
 
-エージェントは固定のプリフライトブロックを出力しません。`.agents/agents/` のすべての定義は `.agents/skills/_shared/core/execution-policy.md` に従います。`oma agent spawn` はこのファイルを、`.agents/skills/_shared/runtime/result-contract.md` とともに各サブエージェントのプロンプトに注入します。
+エージェントは固定のプリフライトブロックを出力しません。OMA がプロジェクトに生成するすべてのエージェントファイルは `.agents/skills/_shared/core/execution-policy.md` と `.agents/skills/_shared/runtime/result-contract.md` を指し示し、`oma agent spawn` はこの 2 つを各サブエージェントのプロンプトに注入します。
 
 | 状況 | エージェントの対応 |
 |-----------|---------------------|
@@ -915,7 +911,7 @@ flowchart TD
 
 ## スキルのロード {#two-layer-skill-loading}
 
-エージェントは担当の SKILL.md を全文読み、`resources/` のファイルは、タスクが各ファイルに記載されたトリガーを満たした場合にだけ 1 つずつ読みます。チェックリストのセクションは未解決の検証のため、エラープレイブックは失敗を実際に確認した後だけ、`common-checklist.md` はドメインをまたぐ広範なレビューの場合だけです。難易度が決めるのはソフトなサイズの予算であり、スキルや完全なチェックリストを追加することはありません。ロードの仕組みは[スキル](./skills.md)と[タスクごとのリソースロード](./skills.md#resource-loading-by-task)を参照してください。
+エージェントは担当の SKILL.md を全文読み、`resources/` のファイルは、タスクが各ファイルに記載されたトリガーを満たした場合にだけ 1 つずつ読みます。チェックリストのセクションは未解決の検証のため、エラープレイブックは失敗を実際に確認した後だけです。ロードの仕組みは[スキル](./skills.md)と[タスクごとのリソースロード](./skills.md#resource-loading-by-task)を参照してください。
 
 ---
 
@@ -963,45 +959,25 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 マルチエージェントワークフロー（`/work`）を実行する場合：
 
 1. **PM エージェント**がリクエストを、数値の優先度ティア（`1` = 依存関係なし。小さいティアから先に実行）、依存関係、受入基準を持つタスクに分解する。有効な既存のプランがあれば再利用する
-2. **セッションを初期化：** セッション ID を生成し、タスクごとのリファレンスを選択して、設定済みメモリストアに `orchestrator-session-{sessionId}.md` と `task-board-{sessionId}.md` を作成する
-3. **ティア 1 のタスク**を並列で開始する（同時実行は MAX_PARALLEL まで）
-4. **進捗を監視：** オーケストレーターはホストの完了通知を優先する。完了通知のない `oma agent spawn` の実行では、1 つのコーディネーターが、変更のあった実行単位の `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` を上限付きバックオフでポーリングする。Claude Code のネイティブサブエージェントは同期的に結果を返す
+2. **セッションを初期化：** セッション ID を生成し、タスクごとのリファレンスを選択して、設定済みメモリストアに `session-work-{sessionId}.md` と `task-board-{sessionId}.md` を作成する
+3. **ティア 1 のタスク**を並列で開始する（同時実行は 3 まで）
+4. **待機**：コーディネーターはエージェントが終わったという通知を待つ。ホストが通知を送らない場合だけ、間隔を広げながら `oma agent status` で確認する
 5. **後続のティア**は、依存するタスクが完了したら開始する
-6. **レビューループ**を完了した各エージェントで実行する（下記参照）
+6. **確認、マージ、レビュー**：各結果を確認し、作業をマージし、マージした結果を一度レビューする（下記参照）
 7. **結果を収集：** 実行単位の結果ファイルと構造化された申告から集める
 8. **最終レポート：** セッションの要約、変更ファイル、残りの課題をまとめる
 
 ### エージェント間レビューループ
 
-出典：`.agents/skills/oma-orchestration/SKILL.md`（PHASE 4.5）。
+終わったタスクはまず確認します。プランの必須チェックを含むレシートを見て、次に `oma verify agent` でスコープ、シークレット、ロール固有の項目を確認します。これらは機械的な確認です。設計の品質と受入基準は、マージした結果に対する 1 回の QA レビューで判断します。エージェントは自分の成果を高く評価しがちだからです。CRITICAL と HIGH の指摘はコードの担当に戻り、MEDIUM の指摘はレポートに載ります。
 
-```mermaid
-flowchart TD
-    done["Agent completes work"] --> self["1. Mechanical self-check: lint, type-check, tests, diff scope"]
-    self --> supported{"Automated verify supported for this agent type?"}
-    supported -->|"backend, frontend, mobile, qa, debug, pm"| verify["2. oma verify agent"]
-    supported -->|"db, refactor, architecture, tf-infra, docs"| skip["Record SKIP"]
-    verify -->|PASS| review["3. QA cross-review"]
-    skip --> review
-    verify -->|FAIL| fix["Agent fixes from the feedback"]
-    review -->|FAIL| fix
-    fix --> self
-    review -->|PASS| accept["Accept result"]
-```
-
-セルフチェックは機械的なチェックだけです。エージェントは自分の出力を過大評価しがちなため、設計の質と受入基準は QA のクロスレビューで判断します。
-
-| カウンター | 上限 | 超過時 |
-|---------|-----|-------------|
-| セルフチェックと修正のサイクル | 3 | 結果にかかわらずクロスレビューへ進む |
-| クロスレビューでの差し戻し | 2 | レビュー履歴とともにユーザーに報告する |
-| ループの合計反復回数 | 5 | 復旧を止め、失敗したチェックを残して `partial` または `failed` を返す |
+上限は `.agents/skills/_shared/core/dispatch.md` に書かれています。試行はタスクごとに 3 回で、再試行と探索仮説も数えます。その次の試行は `oma agent begin` と `oma agent spawn` が拒否します。レビューは変更ごとに 2 ラウンドで（[`oma goal cycle`](../cli-interfaces/commands.md#goal-cycle) が数えます）、その後はユーザーに報告します。上限に達すると、結果と失敗したチェックを残し、`partial` または `failed` と報告します。手順の図は [`/work`](./workflows.md#work) にあります。
 
 ---
 
 ## エージェント定義 {#agent-definitions}
 
-`.agents/agents/` には、正本となるチェックイン済みのサブエージェント定義があり、[ディスパッチロール](#dispatch-roles)の表のロールに 1 つずつ対応します。各ファイルは、エージェントのアイデンティティと `skills:`、共有の実行ポリシーと結果コントラクトを指す実行プロトコルのセクション、ドメインのルールを定めます。アーキテクチャやプロセスの概要を加えるファイルもあります。これらは Task/Agent ツール（Claude Code）や CLI でサブエージェントをスポーンするときに使われ、OMA は各ランタイム向けの[ネイティブエージェントファイル](#native-agent-files)へ投影します。
+`.agents/agents/` には、正本となるチェックイン済みのサブエージェント定義があり、[ディスパッチロール](#dispatch-roles)の表のロールに 1 つずつ対応します。各ファイルは、エージェントのアイデンティティと `skills:`、レポートに含める内容、ドメインのルールを定めます。アーキテクチャやプロセスの概要を加えるファイルもあります。OMA はこの定義からプロジェクトに生成する各ファイルの末尾に、共有の実行ポリシーと結果コントラクトを示す行を追加します。これらは Task/Agent ツール（Claude Code）や CLI でサブエージェントをスポーンするときに使われ、OMA は各ランタイム向けの[ネイティブエージェントファイル](#native-agent-files)へ投影します。
 
 ---
 
@@ -1011,10 +987,10 @@ flowchart TD
 
 | ファイル | オーナー | 目的 | その他 |
 |------|-------|---------|--------|
-| `orchestrator-session-{sessionId}.md` | オーケストレーター | セッション ID、状態、開始時刻、フェーズ追跡 | 読み取り専用 |
+| `session-{workflow}-{sessionId}.md` | オーケストレーター | セッション ID、状態、開始時刻、フェーズ追跡 | 読み取り専用 |
 | `task-board-{sessionId}.md` | オーケストレーター | タスク割り当て、優先度、状態更新 | 読み取り専用 |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | その実行 | ターンごとの進捗：実行内容、読み取り/変更ファイル、現在の状態 | オーケストレーターが読む |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | その実行 | 最終出力：状態（completed/failed）、要約、変更ファイル、受入基準チェックリスト | オーケストレーターが読む |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | その実行 | 変化があったときの記録：終わった部分、行き詰まり、別の方法 | オーケストレーターが読む |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | その実行 | 最終出力：状態（completed/failed）、要約、変更ファイル、受入基準チェックリスト | オーケストレーターが読む |
 | `session-metrics-{sessionId}.md` | オーケストレーター | 任意のセッションの証拠：重要な訂正、やり直し、裁定済みのレビュー指摘 | QA が読む |
 | `lessons-{sessionId}.md` | オーケストレーター | セッションで得た、証拠に裏付けられた学び | 全員が読む |
 | `experiment-ledger-{sessionId}.md` | オーケストレーター/QA | 実際の実験の証拠 | 全員が読む |

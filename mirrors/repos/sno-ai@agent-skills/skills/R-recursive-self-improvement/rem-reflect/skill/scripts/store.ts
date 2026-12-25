@@ -49,11 +49,11 @@ export function writeJson(path: string, value: unknown): void {
   atomicWrite(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-export function git(store: string, args: string[]): string {
+export function git(store: string, args: string[], timeout = 30_000): string {
   return execFileSync('git', [
     '-C', store, '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgSign=false',
     '-c', 'user.name=rem-reflect', '-c', 'user.email=rem-reflect@localhost', ...args,
-  ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000, maxBuffer: 256 * 1024 * 1024 });
+  ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout, maxBuffer: 256 * 1024 * 1024 });
 }
 
 export function headRevision(store: string): string | undefined {
@@ -166,19 +166,20 @@ export function releaseLock(store: string): void {
   unlinkSync(join(store, 'run.lock'));
 }
 
+// No time limit on these git calls: how long they take grows with the sessions stored since the last commit.
 export function commitStore(store: string, message: string, command: string = 'run', files: string[] = []): boolean {
   try {
     if (command === 'run') {
       const owned = ['raw', 'wiki', 'ledger', 'staging', 'state.json', 'config.json', 'identity.json', '.gitignore']
         .filter(path => existsSync(join(store, path)));
-      git(store, ['add', '--all', '--', ...owned]);
+      git(store, ['add', '--all', '--', ...owned], 0);
     }
     else if (files.length) {
       if (files.includes('ledger/usage.jsonl')) throw new Error('verdict command cannot stage ledger/usage.jsonl');
-      git(store, ['add', '--', ...files]);
+      git(store, ['add', '--', ...files], 0);
     }
-    if (!git(store, ['diff', '--cached', '--name-only']).trim()) return false;
-    git(store, ['commit', '--quiet', '-m', message]);
+    if (!git(store, ['diff', '--cached', '--name-only'], 0).trim()) return false;
+    git(store, ['commit', '--quiet', '-m', message], 0);
     return true;
   } catch (error) {
     const stderr = isObject(error) && typeof error.stderr === 'string' ? error.stderr : '';

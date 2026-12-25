@@ -356,11 +356,13 @@ Declaring:
   `language` / `model` / `canShare`, and `desktop`'s window geometry/title
   options are checked at publish.
 - Cross-artifact read-only data (`reads`): `POST /a/<ref>/_api/reads`
-  (`get`/`query`, never mutates) and `GET /a/<ref>/_api/reads/events` (SSE)
+  (`get`/`query`, never mutates) and `GET /a/<ref>/_api/reads/events` (a
+  [stream](#streams))
   serve live read-only snapshots of another local artifact's `db` declared
   under `capabilities.reads`.
 - Persistent AI threads (`session`): `POST /a/<ref>/_api/session` (`list`,
-  `warm`, `send`, `stop`) and `GET /a/<ref>/_api/session/events` (SSE) keep
+  `warm`, `send`, `stop`) and `GET /a/<ref>/_api/session/events` (a
+  [stream](#streams)) keep
   per-artifact threads in `<artifact>/sessions.json` and stream assistant
   replies through the gateway's Messages routing under `SampleAgent`. A turn
   goes on after the page is closed, so it spends the page's `sample` calls a
@@ -386,7 +388,8 @@ Declaring:
   `POST /api/shares/<id>/rt/endpoints` backed by `ShareLive`'s SQLite store
   (and declarative `x-response` definitions).
 - Local-first sync engine (`server`): `POST /a/<ref>/_api/server` and
-  `GET /a/<ref>/_api/server/events` (SSE) persist an idempotent operation
+  `GET /a/<ref>/_api/server/events` (a [stream](#streams)) persist an
+  idempotent operation
   journal, materialized `state`, `computed` projections (optionally via
   `_server.js` reducer in `moejs`), collaborative `texts` (set/splice), and
   scoped `files` in `<artifact>/server.json`; `runtime.js` queues offline
@@ -434,7 +437,8 @@ Declaring:
   reads what to do about it, in their language (`callSaid`); the page is told
   the whole reason.
 - Native desktop bridge (`desktop`): `POST /a/<ref>/_api/desktop` and
-  `GET /a/<ref>/_api/desktop/events` (SSE, shell-token-only) implement the
+  `GET /a/<ref>/_api/desktop/events` (a [stream](#streams),
+  shell-token-only) implement the
   `claude.use("desktop")` surface (`fs`, `os`, `shell`, `window`,
   `notification`, `screen`, `childProcess`, `pty`, `globalShortcut`, `Menu`,
   `app.dock`, `tray`, `permissions`, `install`) plus CSS `app-region`
@@ -505,7 +509,7 @@ On the page:
   the runtime.
 - Store calls are `POST /a/<ref>/_api/db` with JSON as `text/plain` (a
   simple request, so no preflight from the opaque origin); changes come on
-  `GET /a/<ref>/_api/events` (SSE, the token in `t`), which a write by the
+  `GET /a/<ref>/_api/events` (a [stream](#streams)), which a write by the
   page, by the agent, or by another magpie process (looked for every 2s)
   is told on, and `onSnapshot` queries again. A call needs this computer
   at a loopback Host, the artifact's own token, and a version declaring
@@ -616,7 +620,9 @@ Sample (`sample`), the page asking a model:
 - Each round is `POST /a/<ref>/_api/sample` and goes into the gateway's
   own Messages handler (`sampleInner`) under the agent `artifacts`'s
   token, so it is routed, failed over, masked and counted in Usage as an
-  agent's request is. None of the page's headers go with it. Its answer
+  agent's request is. None of the page's headers go with it, only whether
+  its viewer is at this computer: a provider that works in a folder here
+  isn't offered to one elsewhere (`sampleShown`). Its answer
   streams back as NDJSON: `{"text"}` pieces, then `{"end": {stop,
   truncated, tier, model, content}}`, or `{"error": {code, message,
   reason?}}` once text has gone out. A refusal before any text is a JSON
@@ -733,7 +739,7 @@ The viewer shell:
   the list holds Open and Resolved and a composer for the whole page.
   ⌘↩ posts, ⌘⇧↩ sends to the agent picked. Which threads show depends on
   the version ([Comments by version](#comments-by-version)).
-- `<page>/_api/shell?t=<shell token>` is its stream: `{"comments":true}`
+- `<page>/_api/shell?t=<shell token>` is its [stream](#streams): `{"comments":true}`
   when threads change, in this process or another, and `{"version":n}`
   when one is published, so a shell on the newest loads it and reloads
   its list (which also carries `versions`, newest first, with `n`, `at`,
@@ -879,7 +885,12 @@ Sending to the agent:
   failed (`atWork` in atwork.go). So does one this magpie wrote and has no
   more, as when its end couldn't be saved on a full disk (`RunHere`). A run
   an older magpie wrote says no owner, and is believed for 25 minutes, a
-  little longer than a run may take.
+  little longer than a run may take. A run saves its end before its magpie
+  lets go of it, so one that ended between a read of the file and the look
+  for it isn't lost (#11343): what looks lost is read again, and only what
+  still reads the same is (`sure`, for threads, visitors' threads and
+  sessions alike). A waiting thread that is stopped is still had until its
+  file says so (`sends.off`).
 - Not on usemagpie.ai: a shared copy has no shell and `comments`
   resolves null, whether or not its link takes comments ([Comments on a
   link](#comments-on-a-link)).
@@ -1176,6 +1187,55 @@ sharing](#live-sharing)), on the same wire.
 - Nothing is kept: a page that needs state for a late joiner keeps it
   in `db`.
 
+### Streams
+
+What changes while a page is open is told to it, and to the viewer round
+it, on up to four streams (`pageStream` in
+[internal/gateway/artifacts_stream.go](../../internal/gateway/artifacts_stream.go),
+`stream` in runtime.js and shell.js, the same function in both,
+`TestScriptsShareOneStream`). Each is a WebSocket at the address that is
+an EventSource's too, with the token in `t`; magpie sends JSON objects and
+reads nothing.
+
+- A browser keeps six connections to an HTTP/1.1 host, for all its tabs
+  together, and an EventSource holds one of them for as long as it is
+  open. The viewer held one, and a page that follows anything another, so
+  the seventh page open never loaded, or the fourth (chiyan171, #9043).
+  WebSockets aren't among the six (Chromium
+  allows 255 in all, Firefox 200), so pages open side by side, all in
+  sight, work as well as hidden tabs do, and a hidden page's streams stay
+  open: a listener that saves, a session's run or a server feed goes on.
+  Closing a hidden page's streams would have stopped those, and left the
+  seventh page in sight waiting; one stream shared by the browser's tabs
+  would have to be relayed by the viewer into each page, whose own origin
+  is opaque.
+- An EventSource is what is left where no WebSocket gets through: a page
+  loaded before magpie was updated, or a proxy that passes no upgrade. A
+  stream that has been a WebSocket comes back as one.
+- `/shell` and `/desktop/events` are opened as WebSockets from the viewer's
+  own origin alone (this host's, or the one magpie web's page was opened
+  at, `viewerOrigin`); the page's four take its token, as its own origin is
+  opaque. A stream ends with its gateway (`streamsEnding`), and is
+  asked for again after a second, then up to every ten.
+- One that was lost and is back brings what came meanwhile:
+
+  | Stream | On coming back |
+  | --- | --- |
+  | `/shell` | the threads, the newest version (loaded in the frame, unless it is pinned) and the link are read again |
+  | `/events` | every `onSnapshot` asks again, and magpie tells a version newer than the page's `v` |
+  | `/reads/events` | every `onSnapshot` of that source asks again |
+  | `/session/events` | magpie sends the threads whole on opening |
+  | `/server/events` | magpie sends its `seq` on opening, and a page behind it syncs |
+  | `/desktop/events` | nothing: what a program said to no page is gone, so it stays open as long as the page |
+
+  Until then a page asks again itself: its data every 30 seconds, its
+  session every 15.
+
+Tests: `TestArtifactStreamsAreWebSockets` in internal/gateway,
+`TestWebOnePortOpensAnArtifact` through magpie web's port, and
+internal/gui/tests/artifact-many-open.test.cjs, fourteen pages in one
+browser in both engines.
+
 ## Added by the user, and Claude Code's own tool
 
 [internal/library/artifacts.go](../../internal/library/artifacts.go):
@@ -1224,11 +1284,17 @@ deletes one; one gone already is gone as asked
 A row says the title, who made it, when, how many versions it has, and
 "Shared" when it is. A click opens the newest in the browser. Its menu
 copies the link, lists Earlier versions (when it has any) in the app's
-menu to open one, installs it as an app ([Install as app](#install-as-app)), shares it after asking (`Share…`, then the shared link
+menu to open one, each with who made it, when, and its size (the page and
+its files together; one without a recorded size says none), installs it as an app ([Install as app](#install-as-app)), shares it after asking (`Share…`, then the shared link
 is copied) or copies the shared link and stops sharing it, and deletes it
 after asking. `POST /api/artifacts/share {id}` answers `{url, version}`
 and `POST /api/artifacts/unshare {id}` takes the link down; the list
-carries `shared` and `sharedVersion`. A find field shows once there are 8 or more. With
+carries `shared` and `sharedVersion`. A shared link is copied as it is
+sent to someone, here, from the viewer's invite menu and as a 1-time
+link the owner makes on the shared page (site/shares.js): the page's title,
+a space and the address on one line (`titled`), the address alone for a
+page without a title. This computer's own address is copied bare, and
+`magpie artifacts share` prints the bare address. A find field shows once there are 8 or more. With
 none yet, the page says what one is, offers three things to ask an agent
 for in plain words (a click copies one; only its glyph turns to a
 check), and names
@@ -1588,10 +1654,10 @@ What the owner's magpie does with them
   `comments.json` is what agents read: the threads of `artifact_comments`
   and `read_artifact`, what a run is given, what `watch` waits on. A
   visitor is a stranger, so none of their words go there, and nothing but
-  visitors.go reads that file. A visitor's thread has no Send, and magpie
-  refuses one (`unavailable`). `ListAll` puts both together for the viewer
-  alone; the page hears of a visitor's thread its id, element path and
-  point.
+  visitors.go and drafts.go reads that file. A visitor's thread has no
+  Send; the one agent it can be given to is below. `ListAll` puts both
+  together for the viewer alone; the page hears of a visitor's thread its
+  id, element path and point.
 - They are asked for while the page is open and no longer
   (`FollowVisitors`, for as long as the shell's stream is), once a minute;
   a site that fails, 429 and 5xx included, is asked half as often each
@@ -1621,6 +1687,52 @@ What the owner's magpie does with them
   (`TestArtifactVisitorsWordsReachNoAgent`,
   `TestArtifactOwnCommentsStayOffTheLink`), and in both engines
   `internal/gui/tests/artifact-link-comments.test.cjs`.
+
+A visitor's thread given to an agent
+([artifacts_visitors.go](../../internal/gateway/artifacts_visitors.go),
+[drafts.go](../../internal/artifact/drafts.go)). The words are a
+stranger's, so the run is not `Send`'s:
+
+- Only the viewer starts one, on this computer, from the thread's card,
+  with the comments it was showing (`sendVisitor`). No agent, tool or
+  site does.
+- It is offered (`visitorOffer`) for Claude Code alone, 2.1.356 or later,
+  which magpie set up and which asks with magpie's key, on a model no
+  Claude subscription may serve (`onClaudePlan`: a group, a fallback or a
+  remote magpie that may count as one). Where it isn't, the card says why
+  in a line; answering, resolving and deleting are as they were. Not on
+  Windows. The run is held to the last of these once more as it is routed
+  (`heldFromVisitors`), so a change of settings in the middle of it ends
+  it.
+- The agent has an empty home and folder, none of the user's settings,
+  and an environment made for it. Its tools are `read_file` and
+  `edit_file`, on the page's text files as this run holds them in memory;
+  what an endpoint runs isn't among them (`DraftFiles`). Anything else it
+  reaches for ends the run (`errVisitorTool`).
+- It reaches its model and its tools at `/v1/magpie/page-run/<secret>/`,
+  which is there while the run is, for calls from this computer alone
+  (`visitorRunOf`). The request that goes on to the model is made here
+  (`visitorRun.ask`): the run's own prompt, the model's own words and
+  calls, and the tools' answers as this run gave them. What else Claude
+  Code wrote into it stays here. The run is in no session record; Usage
+  has its calls.
+- What it makes is a draft: edits kept with the thread in
+  `visitors.json`, in no version, which neither runs nor is read by an
+  agent. The viewer is shown what changes in each file's source (shell op
+  `changes`; what doesn't show in a text or in a file's name is written
+  out, and what is left out is the same in both) and uses it or discards
+  it. `UseDraft` takes the sum of what was shown, so a draft that the page
+  has moved on from is refused (`changed`), and there is no sum when a file
+  changed too much to be shown.
+- Used, it is a version with `Asked` set, and the link stays at the one it
+  shows until the viewer puts it there (`Update link`, shell op
+  `link-update` with the version shown). Until then nothing else moves the
+  link on: `ShareLatest` answers `ErrHeld`, to the CLI and to agents too.
+- What the agent said at the end is for the viewer, on the card. It isn't
+  posted; an answer is the viewer's to write.
+- Tests: `internal/gateway/artifacts_visitors_test.go`,
+  `internal/artifact/drafts_test.go`, `TestClaudeWired` and the same GUI
+  file.
 
 ### Live sharing
 
@@ -1737,9 +1849,9 @@ usemagpie.ai, so its visitors use it together
     reopenable onboarding Guide toggle.
 - **Offline bundled libraries (`GET /a/_libs/{name}`,
   `internal/artifact/libs.go`)**:
-  - Serves the upstream builds of Chart.js, Grid.js, Mermaid and Marked
-    (`chart.js`, `grid.js`, `mermaid.js`, `marked.js`, kept gzipped), web
-    fonts, and `manifest.json` with CORS and `nosniff`, plus optional local
+  - Serves the upstream builds of Chart.js, Grid.js, Mermaid, Pele and
+    Marked (`chart.js`, `grid.js`, `mermaid.js`, `pele.js`, `marked.js`, kept
+    gzipped), web fonts, and `manifest.json` with CORS and `nosniff`, plus optional local
     disk overrides placed in `~/.magpie/artifacts/_libs/`.
   - `marked.js` is served with `internal/artifact/marked_safe.js` after it.
     Marked itself passes raw HTML and `javascript:` links through and leaves
@@ -1748,6 +1860,29 @@ usemagpie.ai, so its visitors use it together
     guard writes raw HTML as text (bare tags such as `<br>` aside) and drops
     such links, in every `Renderer` and `Marked` a page makes. A page's own
     renderer method answers for itself, and so does a `marked.js` in `_libs/`.
+  - `pele.js` is [Pele](https://github.com/obsidianmd/pele)'s
+    `dist/pele.global.js` as published: a second renderer of Mermaid's
+    diagram text, beside `mermaid.js`, which draws an SVG string at once
+    (`pele.render(text).svg`). It writes no script, handler or HTML from a
+    diagram and drops `javascript:`, `data:` and `vbscript:` links by itself
+    (`internal/gui/tests/artifact-pele.test.cjs`), so it has no guard of
+    magpie's. A diagram's `img:` may ask for an http(s) picture unless the
+    page passes `images: false`. It declares its global with a top-level
+    `var`, so an import of that name is compiled to `var`, not `const`
+    (`offlineImportWord`).
+  - Three.js is there twice, since r188 draws some things differently and a
+    page keeps the one it was made with. `three.js`, `esm-three.mjs` and
+    `importmap.json` are r170 for good: older pages name them, in a tag or in
+    the import map stored in the page. New pages name `three-188.js` and
+    `esm-three-188.mjs`, by the guide or by the page `WrapStandaloneJSX`
+    writes for a component, and `importmap-three-188.json` is their map. A
+    component published over a page that has r170 keeps r170 until its author
+    changes the address, in the page or as a comment in the component
+    (`// /a/_libs/three-188.js`). A `three.js` of the user's own in `_libs/`
+    is served at both addresses, unless there is a `three-188.js` beside it.
+  - Both shims export every name their library has
+    (`internal/artifact/three_names.go`): a name a module lacks is a syntax
+    error, and a page's own OrbitControls or GLTFLoader module imports dozens.
   - It is guarded as an artifact's files are: this computer's browser at
     its own name, or one elsewhere while magpie is on the network, and
     served under the page's sandbox CSP, so a file opened in its own tab
@@ -1812,14 +1947,14 @@ usemagpie.ai, so its visitors use it together
     `magpie artifacts share-access`, and `share_artifact`.
 - **Artifact Types Ecosystem (`internal/artifact/types.go`,
   `internal/artifact/templates/*.html`, `internal/artifact/guide.go`)**:
-  - Seven built-in starter studios matching Claude Artifacts' type
-    ecosystem: `docs`, `slides`, `design`, `sheets`, `data`, `whiteboard`,
-    and `3d` — each with recommended capabilities, real upstream gzip-embedded
+  - Eight built-in starter studios matching Claude Artifacts' type
+    ecosystem: `docs`, `slides`, `motion`, `design`, `sheets`, `data`,
+    `whiteboard`, and `3d` — each with recommended capabilities, real upstream gzip-embedded
     offline libraries (`React 18.3.1`, `ReactDOM 18.3.1`, `Sucrase 3.35.0` JSX/TSX
     compiler + `<script type="text/tsx">` runner + `LucideReact` proxy,
-    `Twind 1.0.8` Tailwind CSS v3, `Lucide 0.469.0`, `D3 7.9.0`, `Three.js r170`,
+    `Twind 1.0.8` Tailwind CSS v3, `Lucide 0.469.0`, `D3 7.9.0`, `Three.js r188` and `r170`,
     `KaTeX 0.16.21`, `Chart.js 4.5.0`, `Grid.js 5.0.2 + CSS`, `Mermaid 11.17.2`,
-    `Marked 15.0.12`) and SIL OFL fonts (`Inter`, `DM Sans`, `Space Grotesk`),
+    `Pele 1.13.0`, `Marked 15.0.12`) and SIL OFL fonts (`Inter`, `DM Sans`, `Space Grotesk`),
     design conventions, and working zero-CDN interactive starter studios.
   - Server-side `.jsx`/`.tsx`/`.ts` transpilation (`internal/artifact/jsx.go`,
     powered by embedded Sucrase inside in-process `moejs` with SHA-256 caching)
@@ -1853,6 +1988,14 @@ usemagpie.ai, so its visitors use it together
     macOS AppKit/Carbon + Windows Win32 (`SetLayeredWindowAttributes`,
     `RegisterHotKey`/`WM_HOTKEY` loop, `TrackPopupMenuEx`, `FlashWindowEx`) +
     Linux D-Bus Unity badge/`xdotool`/`zenity` native host bridges, and tier-downgrade cleanup.
+    A page changes its own window only, by that window's handle (on Linux
+    through GTK: `artifact_desktop_gtk3.go`, `artifact_desktop_gtk4.go`),
+    never the window in use, which may be another app's or hold a question of
+    magpie's. On Windows its icon goes on the window in use only when that is
+    magpie's (`ownFrontWindow`), and a window on every workspace, topmost
+    there, comes down with the rest while the viewer is asked
+    (`wailsArtifactWindow.Hold`). No page's window is under 5% opaque
+    (`artifactOpacity`).
 - **Shared Viewer Shell Parity, Shared `sample` & GUI Access Manager
   (`site/shares.js`, `site/live.js`, `internal/artifact/share.go`,
   `internal/gui/artifacts.go`, `plugins/library/artifacts.js`)**:
@@ -2010,6 +2153,56 @@ usemagpie.ai, so its visitors use it together
     persistent `artifact_comments` `unwatch`/`resume_replies`; real-visit error
     telemetry (`POST /a/{ref}/_api/telemetry`) surfaced in `artifact_check`;
     and `publish_artifact` `force`/`overwrite_unread`.
+  - Phases 18–22 full parity wave:
+    - Share offline packaging (`share.go`): transitively bundles referenced
+      `/a/_libs/*` assets (including `fonts.css` -> `*.woff2`, and the script
+      each `esm-*.mjs` shim the page imports loads) into `_libs/*`
+      with path-depth-aware relative URL rewriting, pre-compiles supporting
+      `.jsx`/`.tsx`/`.ts` files before upload, and forwards opt-in
+      `sample: {shared: true}` and public 16-char share IDs in `reads.sources`
+      (`SharedCaps` for `ImportShared` stays unchanged).
+    - Viewer Shell inspection tools (`artifacts_shell_api.go`, `shell.js`,
+      `runtime.js`): Trace Inspector (`trace-inspect` toggling
+      `data-inspecting` + floating provenance card), ShellToken-gated version
+      diff drawer (`op: "diff"` reusing `diffRows`), and graphical DB document
+      browser (`db_browse`/`db_put`/`db_delete`).
+    - DB transactions, batches & operators (`db.go`, `artifacts_api.go`,
+      `site/livedb.js`, `runtime.js`): `FieldValue` sentinels (`increment`,
+      `arrayUnion`, `arrayRemove`, `serverTimestamp`, `deleteField`), atomic
+      `batch`, optimistic `commit_tx` (`409 aborted` with auto-retry in
+      `db.runTransaction`), `count()`, and `startAfter` cursor pagination
+      (non-enumerable extensions preserving 0.2.110 `Object.keys(db)`).
+    - Cross-platform desktop bridge & persistent OS installer
+      (`artifact_desktop_windows.go`, `artifact_desktop_linux.go`,
+      `artifacts_desktop_install.go`): Win32 all-workspaces, `WM_NCHITTEST`
+      drag/no-drag regions, PNG->ICO `WM_SETICON`; Linux X11 `wmctrl`/`xprop`/
+      `xdotool` + XDG Desktop Portal `GlobalShortcuts`; persistent
+      `desktop_install.json` + user-space OS app launchers (`.app`/`.desktop`/
+      `.url`) with `desktop.install.uninstall()`.
+    - Offline frontend libs & advanced endpoints (`libs.go`, `jsx.go`,
+      `endpoints.go`, `endpoints_schedule.go`, `artifacts_endpoints_mcp.go`):
+      offline `recharts.js`, `papaparse.js`, `lodash.js`, `/a/_libs/importmap*.json`,
+      and virtual `/a/_libs/esm-*.mjs` shims; endpoints binary (`isBase64`/
+      `bodyBase64`), SSE (`chunks` -> `ReadableStream`), `FormData` uploads,
+      and declarative `endpoints.schedules` (`list_schedules`/`run_schedule`).
+  - **Phase 23** (`endpoints_schedule.go`, `gateway.go`, `types.go`,
+    `templates/motion.html`, `runtime.js`, `shell.js`, `artifacts_call.go`,
+    `artifacts_call_ws.go`, `site/live.js`, `artifact_desktop_gtk3.go`,
+    `artifact_desktop_gtk4.go`, `artifact_desktop_helpers.go`):
+      gateway background `KeepEndpointSchedules` ticker loop: each schedule's
+      last run is kept in `endpoint_schedules_last.json`, apart from the
+      50-entry log, and written down before it runs; one whose last run can't
+      be read or written waits. `ImportShared` drops a shared page's
+      `schedules`, so a stranger's code never runs with its page unopened;
+      `motion` starter studio (no starter puts a db value into HTML); `embed.picture()` lazy inert previews + full
+      `embed.render()` handle (`takes`, `chip`, `zooms`, `onKey`, `over_cap`,
+      `render_artifact` target, input propagation); `ui.comment` `set({avoid})`;
+      `call.onClosing` warning & time-limit expiry; share-scoped
+      `user.search(q, {familiar})` (`rt/search`: the owner and the caller;
+      the people given access, for a caller who is one of them, the owner or
+      the owner's agent; never who only asked for access, nor an invited
+      address); Linux GTK3/GTK4 native
+      drag regions & dock icon support.
 
 ## Verification
 

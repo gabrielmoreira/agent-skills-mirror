@@ -30,7 +30,7 @@ Popost project, including with a user-selected provider.
     `POPOST_ASR_CMD` are the other ways (`video-tools.md`). Resolve that gap before claiming speech/timing analysis;
     a reference known to have no speech does not require paid transcription or a local speech-model installation.
   - `speak` `"popost.ai"`: voice-over with `popost:` voices (`popost:default-male`, `popost:default-female`,
-    `popost:VOICE_ID`; `video-performers.md`): the defaults speak with a voice that is free for a limited time while the catalog has one, for every account; the other voices are paid in credits. `null`: no voice-over. Leave out `--voice`, `"voice"`,
+    `popost:VOICE_ID`; `video-performers.md`): the defaults speak with a voice that is free for a limited time while the catalog shows one (accounts with a current plan); the other voices are paid in credits. `null`: no voice-over. Leave out `--voice`, `"voice"`,
     `--speak`, `--keep-length`, `--fit-tempo` and `--pace` below when voice-over is not required. If required narration
     cannot be made, resolve the chosen speaker service or obtain user audio/a decision before proceeding without it.
   - `music` `"popost.ai"` (with a connected account): popost.ai can generate a music bed, which is only for a user

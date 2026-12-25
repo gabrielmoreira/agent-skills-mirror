@@ -13,7 +13,8 @@ Ed25519-signed receipt; denied calls never reach the signing hook.
 
 Install it in projects where a Claude Code agent:
 
-- Reviews, comments on, or merges pull requests (`gh pr review`, `gh pr merge`)
+- Reviews, comments on, or merges pull requests (`gh pr review`, `gh pr merge`,
+  or the GitHub MCP server)
 - Triages issues (`gh issue comment`, `gh issue close`)
 - Publishes releases (`gh release create`)
 - Modifies CI configuration (`.github/workflows/`, `.gitlab-ci.yml`)
@@ -51,7 +52,7 @@ mkdir -p ./review-receipts
 echo "/review-receipts/" >> .gitignore
 echo "/review-governance.key" >> .gitignore
 if [ ! -e ./review-governance.key ]; then
-  d=$(mktemp -d) && npx protect-mcp@0.32.5 init --dir "$d" && mv "$d/keys/gateway.json" ./review-governance.key
+  d=$(mktemp -d) && (cd / && npx protect-mcp@0.32.5 init --dir "$d") && mv "$d/keys/gateway.json" ./review-governance.key
 fi
 chmod 600 ./review-governance.key
 ```
@@ -112,7 +113,9 @@ Verify every receipt offline with the public key:
 
 ```bash
 PUB=$(node -p 'JSON.parse(require("fs").readFileSync("./review-governance.key")).publicKey')
-npx @veritasacta/verify@0.11.1 --replay-chain ./review-receipts/receipts.jsonl --key "$PUB"
+# npx runs programs from node_modules in the current folder and its parents first.
+# Start it in /, because the agent can write in the project and in /tmp.
+(cd / && npx @veritasacta/verify@0.11.1 --replay-chain "$OLDPWD/review-receipts/receipts.jsonl" --key "$PUB")
 ```
 
 Exit 0 means every receipt verified. Exit 1 means a receipt failed

@@ -15,7 +15,7 @@ Een skill komt in fasen in de context. Bij de selectie ziet het model alleen een
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ Bronnen: `.agents/hooks/core/skill-injector.ts`, `.agents/skills/_shared/core/sk
 
 ### Laag 1: SKILL.md (gelezen wanneer de skill wordt geselecteerd) {#layer-1-skillmd-read-when-the-skill-is-selected}
 
-Elke skill heeft een `SKILL.md` in de root. De injector-hook geeft een **padverwijzing** door, niet de inhoud, dus een niet-geselecteerde skill kost niets bovenop zijn `description`. Elke `SKILL.md` heeft YAML-frontmatter en dezelfde vier top-levelsecties; `oma skill lint` meldt een skill waarin er een ontbreekt of waarvan de inhoud langer is dan 500 regels.
-
-| Onderdeel | Inhoud |
-|------|----------|
-| Frontmatter | `name` en een routerende `description` (wat de skill doet en wanneer je hem gebruikt) |
-| `## Scheduling` | Doel, intentsignatuur, wanneer gebruiken, wanneer NIET gebruiken, verwachte invoer en uitvoer, afhankelijkheden |
-| `## Structural Flow` | Overgangen, falen en herstel, eindtoestanden |
-| `## Logical Operations` | Canoniek commando- of workflowpad, resourcescope, guardrails |
-| `## References` | Laag 2-bestanden, elk met de voorwaarde die het lezen ervan rechtvaardigt |
+Elke skill heeft een `SKILL.md` in de root. De injector-hook geeft een **padverwijzing** door, niet de inhoud, dus een niet-geselecteerde skill kost niets bovenop zijn `description`. Elke `SKILL.md` heeft YAML-frontmatter met `name` en een routerende `description` (wat de skill doet en wanneer je hem gebruikt). De inhoud heeft geen vaste koppen. Ze bevat wat een model niet uit zichzelf kan weten: de stappen met hun commando's en bestanden, de regels en beslissingen van het project, en de Laag 2-bestanden, elk met de voorwaarde die het lezen ervan rechtvaardigt. `oma skill lint` meldt een inhoud van meer dan 500 regels, kapotte verwijzingen en achtergebleven placeholders.
 
 Huidige frontmatter van `oma-frontend`:
 
@@ -66,9 +58,8 @@ CLI-dispatch stelt de subagentprompt zelf samen, zodat de subagent start met de 
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ Alle agenten delen gemeenschappelijke fundamenten uit `.agents/skills/_shared/`.
 |----------|------|-------------|
 | **`execution-policy.md`** | Regels voor autorisatie, verduidelijking, verificatie en voltooiing voor elke skill en workflow. | Geïnjecteerd in elke `oma agent spawn`-prompt; native agenten lezen het als het niet is aangeleverd |
 | **`skill-routing.md`** | Routeert op basis van taakresultaat, eigenaarschap en daadwerkelijke afhankelijkheden; geen verplichte agentketen of beurtquotum. | Door orchestratie- en coördinatieskills geraadpleegd |
-| **`context-loading.md`** | Entry van de verantwoordelijke skill, conditionele referenties en laadgrenzen van de runtime. | Bij het samenstellen van context |
-| **`prompt-structure.md`** | Geeft richtlijnen voor overdrachten van onbekende taken met doel, context, echte beperkingen en acceptatiebewijs; geen verplicht sjabloon voor directe taken. | Bij het samenstellen van een onbekende overdracht; niet verplicht vooraf geladen |
+| **`context-loading.md`** | Wat je leest, wat je aan een andere agent overdraagt en wat je bewaart voordat de context vol is. | Bij het samenstellen van context of een overdracht en bij lange taken |
 | **`clarification-protocol.md`** | Lost routinedetails op uit de context en vraagt alleen om wezenlijke ontbrekende informatie of toestemming. | Bij ambigue requirements |
 | **`code-intelligence.md`** | Gebruik de geconfigureerde code-intelligentie voor zoeken in code, navigatie en impactanalyse. | Zoeken of navigeren in code |
 | **`test-approach.md`** | `test_approach` per taak uit het PM-plan en het `TDD_EVIDENCE`-blok voor `tdd`-taken. | Taken waarvan het plan `test_approach` instelt |
-| **`context-budget.md`** | Schattingen van bestandsgrootte, daadwerkelijke promptmeting, afgebakende leesacties en checkpoints. | Lange taken of diagnose van contextoverhead |
-| **`difficulty-guide.md`** | Kiest planningsdiepte en deliverables op basis van afhankelijkheden en verificatiebehoeften. | Wanneer decompositie een moeilijkheidsinschatting nodig heeft |
-| **`quality-principles.md`** | Richtlijnen voor scope, onderhoudbaarheid, bewijs en evenredige verificatie. | Aan het begin van kwaliteitsworkflows (ultrawork) |
-| **`vendor-detection.md`** | Bepaalt de doelvendor van elke agent uit de configuratie en kiest native dispatch of `oma agent spawn`. | Wanneer dispatchdetails nog niet vaststaan |
-| **`session-metrics.md`** | Optioneel sessiebewijs zonder strafscores voor gesprekken of evaluators. | Gevraagde retrospective of wezenlijke correctie |
-| **`common-checklist.md`** | Toepasselijke domeinoverstijgende controles; geen globale limieten op het aantal regels en geen algemene catch-verplichting. | Domeinoverstijgende review wanneer relevant |
-| **`lessons-learned.md`** | Op bewijs gebaseerde lessen vastleggen en toepassen, met versie-/triggervoorwaarden; geen automatische RCA-drempel. | Na fouten en aan het einde van een sessie |
+| **`dispatch.md`** | Hoe agenten worden gestart, wat ze meekrijgen, hoe vaak werk wordt herhaald en hoe het wordt samengevoegd. | Voordat de eerste agent start |
+| **`runtime-errors.md`** | Wat te doen bij een bereikt providerquotum, bij workflowbestanden die niet te lezen of te schrijven zijn en na herhaalde mislukkingen. | Na een van deze fouten |
 | **`anti-ai-prose.md`** | Gedeelde diagnostiek voor proza. | Audits van academische tekst en stijlreviews van vertalingen |
+| **`git-signals.md`** | Commando's die churn, auteurs, bugbestanden, trend en reverts uit de Git-geschiedenis lezen. | Refactoringdoelen kiezen, een onbekende repository beoordelen |
 | **`stack-verify.schema.json`** | Gedeelde `verify:`-definities die de stackschema's van backend en mobile hergebruiken. | Validatie van stackschema's |
 | **`api-contracts/`** | Optioneel contractsjabloon. Hergebruik projectschema's; gegenereerde contracten staan buiten de skillbron. | Wanneer werk over grenzen heen wordt gepland |
 
@@ -184,20 +170,10 @@ Alle agenten delen gemeenschappelijke fundamenten uit `.agents/skills/_shared/`.
 | Resource | Doel |
 |---------|---------|
 | **`result-contract.md`** | Runidentiteit, claimpad en voltooiingscontract voor agentresultaten. Geïnjecteerd in elke `oma agent spawn`-prompt; native agenten volgen het met `oma agent begin`, `oma agent verify` en `oma agent finish`. |
-| **`memory-protocol.md`** | Formaat en bewerkingen van geheugenbestanden voor CLI-subagenten. Beschrijft On Start, During Execution en On Completion met configureerbare geheugentools (lezen/schrijven/bewerken), plus de extensie voor experimenttracking. |
-| **`event-spec.md`** | Contract voor duurzame workflowevents, toegevoegd aan `events.jsonl` onder het OMA-homeprofiel en te inspecteren met `oma state get` of `oma state list`. |
-| **`execution-protocols/claude.md`** | Claude Code-specifieke uitvoeringspatronen. Wordt door `oma agent spawn` geïnjecteerd wanneer de vendor claude is. |
-| **`execution-protocols/antigravity.md`** | Uitvoeringspatronen voor de Antigravity CLI (`agy`). |
-| **`execution-protocols/codex.md`** | Uitvoeringspatronen voor Codex CLI. |
-| **`execution-protocols/commandcode.md`** | Uitvoeringspatronen voor CommandCode. |
-| **`execution-protocols/grok.md`** | Uitvoeringspatronen voor Grok. |
-| **`execution-protocols/kimi.md`** | Uitvoeringspatronen voor Kimi Code. |
-| **`execution-protocols/kiro.md`** | Uitvoeringspatronen voor Kiro. |
-| **`execution-protocols/opencode.md`** | Uitvoeringspatronen voor de OpenCode-extensie. |
-| **`execution-protocols/pi.md`** | Uitvoeringspatronen voor de pi-extensie. |
-| **`execution-protocols/qwen.md`** | Uitvoeringspatronen voor Qwen CLI. |
+| **`memory-protocol.md`** | De notities van een run: welke bestanden er zijn, wie ze schrijft en wanneer. De geheugentools (lezen/schrijven/bewerken) zijn configureerbaar. |
+| **`event-spec.md`** | Hoe je een workflowbeslissing vastlegt met `oma state emit` en hoe die wordt geverifieerd. |
 
-Vendor-specifieke uitvoeringsprotocollen worden automatisch geïnjecteerd bij CLI-gespawnde agenten via `oma agent spawn`. Native subagenten gebruiken de integratieregels van de geselecteerde vendor.
+Wat alleen één vendor nodig heeft, zoals het gebruik van zijn vraagtool of bestandstools, zit in OMA zelf: `oma agent spawn` voegt het aan de prompt toe, en de agentbestanden die OMA voor die vendor schrijft eindigen ermee.
 
 ### Conditionele resources (`.agents/skills/_shared/conditional/`) {#conditional-resources-agentsskills_sharedconditional}
 
@@ -205,9 +181,7 @@ Deze worden alleen geladen wanneer tijdens de uitvoering aan specifieke voorwaar
 
 | Resource | Triggerconditie | Geladen door |
 |----------|-----------------|--------------|
-| **`quality-score.md`** | Een gedefinieerde baseline of experimentvergelijking is nodig | Orchestrator (geeft door aan QA-agentprompt) |
-| **`experiment-ledger.md`** | Een daadwerkelijke hypothese wordt vergeleken met een baseline of een andere aanpak | Coördinator (beheert de gedeelde ledger; parallelle agenten schrijven taak-/rungebonden resultaten die hij samenvoegt) |
-| **`exploration-loop.md`** | Herhaald herstel mislukt en alternatieven zijn binnen het budget het testen waard | Orchestrator (inline, vóór hypotheses te spawnen) |
+| **`experiments.md`** | Een andere aanpak wordt met een nulmeting vergeleken, een fout komt steeds terug, een les wordt vastgelegd of opgezocht, of er is om een terugblik gevraagd | De agent die het nodig heeft; de coördinator houdt het logboek bij |
 | **`diagram-engine.md`** | Een workflow staat op het punt een structureel diagram te produceren (architectuur, sequence, dataflow, levenscyclus) | De workflow die het diagram produceert |
 
 Deze resources worden uitgesteld totdat hun afzonderlijke triggers van toepassing zijn. De moeilijkheidsgraad alleen injecteert ze niet.
@@ -218,8 +192,8 @@ Deze resources worden uitgesteld totdat hun afzonderlijke triggers van toepassin
 
 Drie paden brengen een skill in de context. Geen van die paden start op zichzelf een workflow of geeft toestemming voor delegatie.
 
-1. **Host-native discovery.** Runtimes met skillondersteuning tonen de `name` en `description` van elke skill; het model leest de SKILL.md waarvan de beschrijving past bij het gevraagde resultaat.
-2. **OMA-keywordhint.** Waar OMA zijn prompthook installeert, matcht `skill-injector` de prompt met meertalige keywords in `.agents/hooks/core/triggers.json` en voegt een adviserende `[OMA SKILLS DETECTED: ...]`-notitie toe met maximaal drie SKILL.md-paden. Bij "Build a login form with Tailwind CSS" matcht alleen het keyword `tailwind`, dus de notitie stelt `oma-frontend` voor.
+1. **Host-native discovery.** Runtimes met skillondersteuning tonen de geïnstalleerde skills, en het model leest de SKILL.md die bij het gevraagde resultaat past. De meeste tonen de `name` en `description` van elke skill. Codex CLI (0.176.0 en later) laat de beschrijvingen standaard weg. OMA zet dat uit (`omit_skill_descriptions = false` onder `[features]`) in de Codex-configuratie die het inricht: de `.codex/config.toml` van het project, of die van jou bij een globale installatie. Een waarde die je zelf hebt gezet blijft staan.
+2. **OMA-keywordhint.** Waar OMA zijn prompthook installeert, matcht `skill-injector` de prompt met meertalige keywords in `.agents/hooks/core/triggers.json` en voegt een adviserende `[OMA SKILLS DETECTED: ...]`-notitie toe met maximaal drie SKILL.md-paden. Bij "Build a login form with Tailwind CSS" matchen de keywords `login form`, `with tailwind` en `css`, dus de notitie stelt `oma-frontend` voor.
 3. **Expliciete invocatie.** Een slash-workflow zoals `/plan`, `/review` of `/debug`, of de skill bij naam noemen in de prompt.
 
 ### Eigenaarschap per resultaat {#ownership-by-outcome}
@@ -235,6 +209,9 @@ Eén verantwoordelijke skill behandelt een afgebakende taak; voeg alleen een ove
 | Systeemgrenzen, architectuurafwegingen, ADR | oma-architecture |
 | Onjuist gedrag diagnosticeren en oplossen | oma-debug |
 | Correctheid, beveiliging, toegankelijkheid, prestaties reviewen | oma-qa |
+| Kwetsbaarheidsscan van broncode, skills of MCP-servers; penetratietest | oma-security |
+| Logs, metrics, traces, alerts, SLO's, incidentdiagnose | oma-observability |
+| Terraform, cloudresources, IAM, cloudaanmelding voor CI | oma-tf-infra |
 | Visueel systeem, DESIGN.md, herontwerprichting | oma-design |
 | Gevraagde ideevorming of verkenning van alternatieven | oma-brainstorm |
 | Requirements, afhankelijkheden, acceptatiecriteria | oma-pm |
@@ -258,25 +235,40 @@ Al dit gedrag komt uit `.agents/hooks/core/skill-injector.ts`.
 | Symptoom | Oorzaak | Wat te doen |
 |---------|-------|------------|
 | Helemaal geen `[OMA SKILLS DETECTED]`-notitie | De prompt begint met `/`, er is een [persistente workflow](../getting-started/glossary.md#persistent-workflow) actief voor de sessie, of het bericht is een doorgestuurd agentbericht | Verwacht gedrag: de workflow beheert de context. Noem de skill als je hem nodig hebt |
-| Een verwachte skill ontbreekt in de notitie | Alleen de top 3 matches worden getoond (10 punten per gematcht keyword) | Gebruik een specifiekere term of noem de skill |
+| Een verwachte skill ontbreekt in de notitie | Alleen de top 3 matches worden getoond (10 punten per gematcht keyword; een keyword binnen een langere match telt niet) | Gebruik een specifiekere term of noem de skill |
 | Een eerder voorgestelde skill wordt niet opnieuw voorgesteld | Een SKILL.md-pad wordt één keer per sessie voorgesteld; het record in `.agents/state/skill-sessions.json` verloopt na een uur zonder nieuwe voorstellen | Het eerdere voorstel blijft gelden |
 | Een keyword wordt genegeerd | Tekst in code fences, backticks of dubbele aanhalingstekens wordt vóór het matchen verwijderd | Noem de term in gewone tekst |
-| oma-academic-writing, oma-docs, oma-explanation, oma-scholar of oma-skill-creation wordt nooit voorgesteld | Deze skills hebben geen keywords in `triggers.json` | Gebruik `/docs` of `/explain`, of noem de skill; host-discovery ziet hun beschrijvingen nog steeds |
 | De hint noemt een niet-gerelateerde skill | Matchen gebeurt op keywords en is adviserend | Formuleer het resultaat dat je wilt; de notitie vraagt het model zelf te oordelen |
+
+---
+
+## Skills uit andere repositories {#skills-from-other-repositories}
+
+Sommige OMA-skills geven een deel van hun werk aan een skill van een ander project, bijvoorbeeld aan [ppt-master](https://github.com/hugohe3/ppt-master) voor bewerkbare PowerPoint-bestanden of aan [archify](https://github.com/tt-a1i/archify) voor interactieve diagrammen. OMA bevat geen kopie van deze skills. De agent neemt de eerste die hij vindt:
+
+1. Een kopie die voor je runtime is geïnstalleerd, in de versie die jij hebt geïnstalleerd.
+2. De versie die OMA heeft beoordeeld, door de [skills-CLI](https://github.com/vercel-labs/skills) geladen voor de taak van dat moment. Er wordt niets geïnstalleerd.
+
+Een maintainer van OMA leest één commit van elke repository, en de agent laadt precies die commit. Een latere wijziging in het andere project bereikt je pas wanneer een OMA-release die overneemt. [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) somt ze allemaal op.
+
+Drie werken anders:
+
+- **last30days** wordt geïnstalleerd: `oma market update` vraagt eerst toestemming en installeert dan de beoordeelde versie. Zie [Marktonderzoek](../guide/market-research.md).
+- **Understand-Anything** werkt alleen als volledige plugin: de agent gebruikt een geïnstalleerde of haalt na jouw ja de beoordeelde versie op en bouwt die. Zie [Code-uitlegger](../guide/code-explainer.md).
+- **HyperFrames** volgt zijn nieuwste release, en de skills moeten daarbij passen: `oma video doctor --install` installeert ze in de nieuwste versie. Zie [Video genereren](../guide/video-generation.md).
+
+De skills-CLI weigert een skill die een beveiligingsaudit op [skills.sh](https://www.skills.sh) als kritiek beoordeelt. De agent toont je dan de bevindingen en laadt de skill alleen na jouw ja. De skills-CLI slaat deze controle over wanneer `DISABLE_TELEMETRY` of `DO_NOT_TRACK` is ingesteld; OMA stelt `DISABLE_TELEMETRY` in voor Claude Code, tenzij `telemetry` in oma-config `true` is.
 
 ---
 
 ## Tokenbesparingsberekening {#token-savings-math}
 
-Meet contextkosten voordat je besparingen claimt. De woorden simple, medium en complex worden voor twee verschillende dingen gebruikt:
-
-- **Scriptscenario's** (`routed`, `simple`, `medium`, `complex`, `all`) zijn cumulatieve vergelijkingen van bestandsgrootte die `scripts/measure-skill-context.ts` afdrukt. Het zijn geen laadbeleidsregels, en `all` is alleen een bovengrens.
-- **Moeilijkheid in de loader** (Simple, Medium, Complex) kiest het zachte budget voor de context die CLI-dispatch injecteert. Zie [Resources laden per taak](#resource-loading-by-task).
+Meet contextkosten voordat je besparingen claimt. De scenario's die `scripts/measure-skill-context.ts` afdrukt (`routed`, `simple`, `medium`, `complex`, `all`) zijn cumulatieve vergelijkingen van bestandsgrootte, geen laadbeleid, en `all` is alleen een bovengrens.
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 Het script rapporteert schattingen als UTF-8-bytes / 4. `routed` is alleen de entry; `simple`, `medium` en `complex` voegen hypothetische protocol-, voorbeeld- en stackbestanden toe ter vergelijking. Hun namen blijven behouden voor scriptcompatibiliteit, niet als instructies om vooraf te laden. Een verse checkout kan één platformseed als proxy voor de omvang gebruiken; er wordt niet elk platform geladen.
@@ -285,11 +277,11 @@ Het contextcommando toont de daadwerkelijke injectie van de taakcontext: een hea
 
 ## Resources laden per taak {#resource-loading-by-task}
 
-Elk moeilijkheidsniveau begint met de verantwoordelijke skill. De graaf is een referentie-index; aangrenzende knopen geven geen toestemming om een andere specialist, een error playbook of een conditionele experimentworkflow te laden.
+Het laden begint met de verantwoordelijke skill. De graaf is een referentie-index; aangrenzende knopen geven geen toestemming om een andere specialist, een error playbook of een conditionele experimentworkflow te laden.
 
-De loader hanteert zachte budgetten van 1.500 / 4.000 / 8.000 geschatte tokens voor Simple / Medium / Complex. Een entry die het budget overschrijdt, blijft behouden en de overschrijding wordt gerapporteerd. Ondersteunende referenties blijven uitgesteld, tenzij ze expliciet worden geselecteerd nadat hun taaktrigger is vastgesteld. Een vereiste entry wordt nooit vervangen door kleinere, niet-gerelateerde documenten.
+De verantwoordelijke SKILL.md wordt volledig geïnjecteerd en de andere referenties staan als uitgestelde paden vermeld, om te lezen wanneer hun trigger geldt. `--difficulty` verandert niet welke bestanden worden geïnjecteerd. Het bepaalt alleen vanaf welke omvang (1.500 / 4.000 / 8.000 geschatte tokens voor Simple / Medium / Complex) de uitvoer meldt dat de skill boven het budget zit.
 
-Verificatie volgt het risico van de taak en de requirements van het project. Een moeilijkheidslabel vereist geen volledige testsuite, geen vast preflightantwoord en geen tweede goedkeuring voor werk waarvoor al toestemming is verleend.
+Verificatie volgt het risico van de taak en de requirements van het project.
 
 ## Context-loading-taakkaarten (per agent) {#context-loading-task-maps-per-agent}
 
@@ -342,7 +334,7 @@ De stackreferentie is aanvullend: projectmanifesten en bestaande code gaan voor.
 | Performancereview | checklist.md (sectie Performance) |
 | Toegankelijkheidsreview | checklist.md (sectie Accessibility) |
 | Volledige audit | checklist.md (alle secties), plus iso-quality.md wanneer een review op basis van standaarden wordt gevraagd |
-| Vergelijking van een gedefinieerde metric | quality-score.md (conditioneel) |
+| Vergelijking van een gedefinieerde metric | experiments.md (conditioneel) |
 
 ---
 
@@ -350,7 +342,7 @@ De stackreferentie is aanvullend: projectmanifesten en bestaande code gaan voor.
 
 Wanneer de orchestrator een subagentprompt schrijft (`oma-orchestration/resources/subagent-prompt-template.md`), levert hij alleen taakgegevens: agentrol, taak-ID, werkruimte, toegestane paden, taakbeschrijving, acceptatiecriteria, taakreferenties met hun laadvoorwaarden en wezenlijke beperkingen.
 
-- Bij CLI-dispatch injecteert `oma agent spawn` al `execution-policy.md`, `result-contract.md`, het uitvoeringsprotocol van de vendor en de verantwoordelijke SKILL.md, dus de prompt herhaalt die niet.
+- Bij CLI-dispatch injecteert `oma agent spawn` al `execution-policy.md`, `result-contract.md` en de verantwoordelijke SKILL.md, dus de prompt herhaalt die niet.
 - Geef bij native dispatch de paden van die bestanden en van de verantwoordelijke skill door als de runtime ze niet heeft aangeleverd.
 - Voeg pas een error-playbook-sectie toe na een waargenomen fout, en `runtime/memory-protocol.md` alleen wanneer de agent duurzame taakstatus coördineert of hervat.
 

@@ -403,7 +403,7 @@ release, at Promote to Production, and nowhere else. The rules:
 |---|---|---|
 | T0 static | `tsc`, lint, architecture checks, migration lint | anytime, seconds per package |
 | Targeted | the one test file or flow that covers your change | on your box, seconds |
-| Release suite | contract lanes (flows, DB, packages) on the release tree, the deployed smoke and the browser journeys against staging, CI, CodeQL, scanners | once per release, on the pull request into `prod` |
+| Release suite | contract lanes (flows, DB, packages) on the release tree, CI, CodeQL, scanners; the staging-credential deployed smoke and browser journeys run only on the trusted `workflow_dispatch` path | once per release, on the pull request into `prod` |
 
 | Where | What runs | Blocks? |
 |---|---|---|
@@ -765,24 +765,26 @@ See `tests/e2e/helpers/session-auth.ts` for the exact calls.
   request into `staging` run nothing. A red nightly run comments the failing
   lanes and suspect commits on the commit, once per new set of failing lanes.
 - The release suite (`tests-release.yml`, on the release PR into `prod`) runs
-  the contract lanes, the deployed API smoke (the flows tagged `deployed`, one
-  or two per deployment seam) and the browser journeys against deployed
-  staging, in parallel. `full suite + quality gates` requires all of them and
-  every other check on the release commit. A browser spec exists only for a
-  money-path journey (sign-in, onboarding, session load and streaming, desktop
-  parity, billing, connectors, invites); everything else is a REST flow or
-  nothing. CI records a video of every browser journey in the run's
-  `tests-release-browser-shard-N` artifact. A failed release-suite run reruns
-  its failed jobs once by itself (`rerun-failed-once.yml`): a job that passes
-  on the rerun is a flake to fix or delete.
+  the contract lanes and the secret-free checks. `full suite + quality gates`
+  requires all of them and every other check on the release commit. The
+  staging-credential jobs — the deployed API smoke (the flows tagged
+  `deployed`, one or two per deployment seam), the browser journeys against
+  deployed staging and the test-account sweeps — run only on the trusted
+  `workflow_dispatch` path, never on a pull request. A browser spec exists
+  only for a money-path journey (sign-in, onboarding, session load and
+  streaming, desktop parity, billing, connectors, invites); everything else
+  is a REST flow or nothing. CI records a video of every browser journey in
+  the run's `tests-release-browser-shard-N` artifact. A failed release-suite
+  run reruns its failed jobs once by itself (`rerun-failed-once.yml`): a job
+  that passes on the rerun is a flake to fix or delete.
 - `tests/unit/sandbox-workflow.test.ts` allows only `tests.yml` and
   `deploy-preview.yml` to trigger on pull requests into `dev`. It pins the
   full test and preview lanes to their label-added events. The isolated
   authorization HTTP fixture is the only check on normal PR updates.
 - The deployed half of the release suite (`--target-api-full`,
-  `--target-browser-full`) waits up to 15 min for staging to serve
-  `RELEASE_SOURCE_SHA`, then fails when any `deployed` flow is excluded or any
-  configured Playwright journey fails.
+  `--target-browser-full`), on the trusted `workflow_dispatch` path, waits up
+  to 15 min for staging to serve `RELEASE_SOURCE_SHA`, then fails when any
+  `deployed` flow is excluded or any configured Playwright journey fails.
 - The `preview` label is not part of the development flow. Adding it deploys a
   Platinum self-host environment for the PR (~7 min), once, and runs no tests.
   A push does not redeploy. Only `gh workflow run deploy-preview.yml -f

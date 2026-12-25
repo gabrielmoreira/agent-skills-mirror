@@ -61,7 +61,7 @@ On a dashboard that has a page, write only `dash/look`, apart from those weights
 
 In Properties, Style previews changes above the page's base look. The reader can reset an individual
 property to inherit its value again. A design system may still be selected after a local adjustment.
-The `tweaks` field stores these overrides. A whole `set` or a `delete` clears them, and only History brings them back, so read the document first and say so if it has any. To change a value that a tweak covers, also `update` `tweaks.<key>` (`palette`, `page`, `font`, `size` or `corners`) to `null`. A `palette` is only the name of a whole set (`Clay`, `Ocean`, `Meadow` or `own`), so one color of it can't be changed there: it goes in the look's `charts`, among the colors now showing.
+The `tweaks` field stores these overrides. A whole `set` or a `delete` clears them, and only Version history brings them back, so read the document first and say so if it has any. To change a value that a tweak covers, also `update` `tweaks.<key>` (`palette`, `page`, `font`, `size` or `corners`) to `null`. A `palette` is only the name of a whole set (`Clay`, `Ocean`, `Meadow` or `own`), so one color of it can't be changed there: it goes in the look's `charts`, among the colors now showing.
 
 ## Changing the design system
 

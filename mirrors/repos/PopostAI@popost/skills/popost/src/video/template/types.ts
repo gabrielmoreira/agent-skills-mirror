@@ -11,7 +11,7 @@
  * A fill is a RetargetPlan (src/retarget): the same format a retarget takes, so a model learns one format.
  */
 import type { CameraAim } from '../describe/aim';
-import type { DroppedRole, LayerKind, Mark } from '../elements/types';
+import type { DroppedRole, LayerKind, Mark, Matter } from '../elements/types';
 import type { Inset } from '../describe/inset';
 import type { ShotLooks } from '../describe/kind';
 import type { SpeechFacts } from '../describe/speech-kind';
@@ -44,7 +44,7 @@ export type FillKind = 'footage' | 'picture' | 'color' | 'card' | 'scene';
 export type TemplateTransition = Pick<TransitionSpec, 'transition' | 'frames' | 'direction' | 'mode' | 'via'>;
 
 /** A layer of a shot as the reading of the frames saw it (elements.json): its box, its look, what it showed, how it moved. */
-export interface TemplateLayer { id: string; kind: LayerKind; box: Box; look: string; content?: string; enters?: string; moves?: string; leaves?: string }
+export interface TemplateLayer { id: string; kind: LayerKind; box: Box; look: string; content?: string; matter?: Matter; worksOn?: string[]; enters?: string; moves?: string; leaves?: string }
 
 /** What the reading of the frames (src/video/elements) said of a shot, as the template keeps it. */
 export interface TemplateElements {

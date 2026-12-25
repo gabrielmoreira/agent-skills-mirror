@@ -90,7 +90,7 @@ cleanup() {
         "$main_unit" "$nested_unit" "$cleared_unit" "$unsafe_unit" \
         "$cleanup_main_unit" "$cleanup_nested_unit" >/dev/null 2>&1 || true
     [[ -z "$cleared_launcher_pid" ]] || wait "$cleared_launcher_pid" 2>/dev/null || true
-    rm -r -- "$root"
+    rm -rf -- "$root"
 }
 trap cleanup EXIT INT TERM
 

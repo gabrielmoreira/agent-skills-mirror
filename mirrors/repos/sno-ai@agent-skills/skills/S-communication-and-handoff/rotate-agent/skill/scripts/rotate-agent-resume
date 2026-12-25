@@ -32,6 +32,8 @@ while (( $# )); do
 done
 [[ "$TO" =~ ^(claude-code|codex|agy|grok|hermes|opencode)$ && "$WORK" =~ ^[a-z0-9][a-z0-9-]*$ && -n "$CWD" && -n "$CHECKPOINT" ]] || usage
 [[ "$TO" != hermes || ( -n "$MODEL" && -n "$PROVIDER" ) ]] || usage
+# OpenCode names a model provider/model; the handoff pick lists the two parts separately.
+[[ "$TO" != opencode || -z "$MODEL" || -z "$PROVIDER" ]] || { MODEL="$PROVIDER/${MODEL#"$PROVIDER/"}"; PROVIDER=""; }
 # Like realpath -m: resolve the parts that exist, require nothing to exist. GNU first; python3 on macOS.
 resolve_path() {
   realpath -m -- "$1" 2>/dev/null ||
@@ -47,6 +49,20 @@ bounded() {
   (( left > 0 )) || return 124
   (( left >= seconds )) || seconds="$left"
   timeout "$seconds" "$@"
+}
+# A call reads the receiver's window only; Codex often answers by mail instead, which needs a return address.
+SELF="$(sno reach whoami 2>/dev/null)" || SELF=''
+[[ -z "$SELF" ]] || export SNO_REACH_ADDR="$SELF"
+ask() { # <seat> <text> <expected regex> <seconds>: the receiver's answer from its window, else from this agent's inbox
+  local out mail status=0
+  out="$(bounded "$(($4 + 5))" sno reach call "$1" "$2" --expect "$3" --timeout "$4" 2>&1)" || status=$?
+  if (( status != 0 )) && [[ -n "$SELF" && "$out" =~ \<call-[^\>]+\> ]] &&
+     mail="$(bounded 10 sno reach wait --as "$SELF" --reply-to "${BASH_REMATCH[0]}" --from "$1" --timeout 5 2>/dev/null)" &&
+     mail="$(sed -e '1,/^$/d' -e ':a' -e '/=$/{N;s/=\n//;ba' -e '}' -e '/^>/d' "$mail")" && grep -Eq -- "$3" <<<"$mail"; then
+    out="$mail"; status=0
+  fi
+  printf '%s\n' "$out"
+  return "$status"
 }
 log_failure() {
   printf 'rotate-agent-resume: operation=%s target=%s error=%s; %s\n' "$1" "$2" "$3" "$4" >&2
@@ -108,7 +124,7 @@ if (( verify_status > 1 )); then
   log_failure verify "$CHECKPOINT" "$verify_out" 'receiver will reconcile available files and task records'
 fi
 rebuild() {
-  local agent="$1" model="$2" provider="$3" cli kind seat spawned nonce ready release_status receipt actual_provider
+  local agent="$1" model="$2" provider="$3" cli kind seat spawned nonce ready release_status actual_provider
   cli="$agent"; kind="$agent"
   case "$agent" in claude-code) cli=claude; kind=claude ;; agy) kind=gemini ;; esac
   command -v "$cli" >/dev/null || { log_failure rebuild "$agent" 'CLI unavailable' 'brief retained'; return 1; }
@@ -139,8 +155,8 @@ Progress record: $CHECKPOINT
 Read the COMPLETE record, including objective/authorization, exclusions, Done, Next and expected result, Known failure, Report destination and any original Reach work card. Do not redo Done. Reconcile actual file/tool results with the record before repeating actions. Available checkout comparison:
 $verify_out
 Use existing scoped memory retrieval for this checkout/session; retrieval failure does not discard the brief. Preserve the original work-card chain and Reply-To; call mail is transport-only, never accept or complete call mail. If this is card-backed work, the recovery initiator must send you your actual receiver card under the same X-Work and continuing Reply-To before release; report its real Message-ID and your recipient. Do not fabricate a response/cancellation from the absent sender. If no original card exists, keep the actual owner instruction and destination; do not invent a card.
-Confirm the exact unfinished next action is recoverable, then output HANDOFF_READY $nonce on its own line. Remain paused and make no task edits until explicit HANDOFF_RELEASE $nonce. If essential facts cannot be recovered, report what is missing and output HANDOFF_LOST $nonce instead."
-  if ! ready="$(bounded 90 sno reach call "$seat" "$prompt" --expect "HANDOFF_(READY|LOST) $nonce" --timeout 90 2>&1)"; then
+Confirm the exact unfinished next action is recoverable, then write the delivery receipt and HANDOFF_READY $nonce on lines of their own in the text of your reply itself, not printed by a command. Remain paused and make no task edits until explicit HANDOFF_RELEASE $nonce. If essential facts cannot be recovered, report what is missing and output HANDOFF_LOST $nonce instead."
+  if ! ready="$(ask "$seat" "$prompt" "HANDOFF_(READY|LOST) $nonce" 90)"; then
     log_failure readiness "$seat" "$ready" 'receiver remains paused; no release sent'
     return 1
   fi
@@ -150,19 +166,15 @@ Confirm the exact unfinished next action is recoverable, then output HANDOFF_REA
     return 2
   fi
   if [[ "$agent" == hermes ]]; then
-    receipt="$(jq -er 'select(.verified == true) | .deliveryReceipt | strings | select(length > 0)' <<<"$ready")" || receipt=''
-    actual_provider=''
-    if [[ -n "$receipt" ]]; then
-      actual_provider="$(bounded 20 "$HERE/rotate-agent-answer-provider" --agent "$agent" --seat "$seat" --receipt "$receipt")" || actual_provider=''
-    fi
+    actual_provider="$(bounded 20 "$HERE/rotate-agent-answer-provider" --agent "$agent" --seat "$seat" --latest)" || actual_provider=''
     if [[ -z "$actual_provider" || "$actual_provider" != "$provider" ]]; then
       log_failure readiness "$seat" "wrong-or-unknown-provider expected=$provider actual=${actual_provider:-unknown}" 'receiver remains paused'
       return 1
     fi
   fi
-  local release="HANDOFF_RELEASE $nonce. The recovery initiator releases the owner's authorized task from $CHECKPOINT; the sender is already stopped, so this is not a fabricated sender response. Correlate your real receiver work card/recipient when present. Before any task write, emit HANDOFF_RELEASED $nonce as a standalone line. Then perform the unfinished action, mention the earlier failed operation and report outcome=rebuilt, original_conversation=lost and next_action=completed|unfinished|blocked with its actual result. Before the first task action, run ${CKPT_CMD[*]} with no FILE in your session to create your default current record. Copy every human-readable task section from $CHECKPOINT into that record, keeping its freshly written machine runtime/session identity. Keep that single current record accurate before actions and at task boundaries; retain $CHECKPOINT as readable prior history. Later prompt/compaction injection reads your session record. Auxiliary writer/retrieval/report failures are logged and do not revoke your task ownership. Report to ${REPORT_TO:-the continuing destination in the brief}."
+  local release="HANDOFF_RELEASE $nonce. The recovery initiator releases the owner's authorized task from $CHECKPOINT; the sender is already stopped, so this is not a fabricated sender response. Correlate your real receiver work card/recipient when present. Before any task write, write the delivery receipt and HANDOFF_RELEASED $nonce as standalone lines in the text of your reply itself, not printed by a command. Then perform the unfinished action, mention the earlier failed operation and report outcome=rebuilt, original_conversation=lost and next_action=completed|unfinished|blocked with its actual result. Before the first task action, run ${CKPT_CMD[*]} with no FILE in your session to create your default current record. Copy every human-readable task section from $CHECKPOINT into that record, keeping its freshly written machine runtime/session identity. Keep that single current record accurate before actions and at task boundaries; retain $CHECKPOINT as readable prior history. Later prompt/compaction injection reads your session record. Auxiliary writer/retrieval/report failures are logged and do not revoke your task ownership. Report to ${REPORT_TO:-the continuing destination in the brief}."
   release_status=0
-  bounded 90 sno reach call "$seat" "$release" --expect "^HANDOFF_RELEASED $nonce$" --timeout 90 || release_status=$?
+  ask "$seat" "$release" "^HANDOFF_RELEASED $nonce$" 90 || release_status=$?
   if (( release_status != 0 )); then
     log_failure release "$seat" "receipt missing (exit $release_status)" 'transfer unresolved; inspect this receiver and Reach records; do not start another receiver'
     return 2

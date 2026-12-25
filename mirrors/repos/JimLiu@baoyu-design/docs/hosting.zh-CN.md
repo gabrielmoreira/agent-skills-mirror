@@ -552,17 +552,17 @@ curl https://artifacts.example.com/.well-known/open-artifacts
 
 ## 选哪一种站点
 
-| | 内网 | 带域名的自有服务器 | Cloudflare |
-| --- | --- | --- | --- |
-| 指南 | [hosting-lan.zh-CN.md](hosting-lan.zh-CN.md) | [hosting-server.zh-CN.md](hosting-server.zh-CN.md) | [hosting-cloudflare.zh-CN.md](hosting-cloudflare.zh-CN.md) |
-| 谁能访问 | 同一网络里的电脑 | 互联网上的任何人 | 互联网上的任何人 |
-| 需要 | 一台常开的电脑（NAS、迷你主机、闲置的 Mac）；Node 22.18 或更高，或者 Docker | 一台有公网地址的服务器（VPS、EC2）和 Docker；两个你能管理的域名（或者一个，[更弱](#只有一个域名)）；80 和 443 端口 | 一个 Cloudflare 账号，上面有一个给作品用的 zone（域名）；部署用的电脑上装 Node 22.18 或更高 |
-| 名字 | 不需要：`http://192.168.1.20:4900` 配 `nip.io`，或者内网通配 DNS（只用一个名字，`nas.lan` 和 `{id}.nas.lan`，[更弱](#只有一个域名)） | 一个应用主机名，加第二个可注册域名上的通配；或者都放在一个域名上，[更弱](#只有一个域名) | 应用用 `workers.dev` 地址，作品用你 zone 上的通配路由；或者应用用同一个 zone 上的 Custom Domain，[更弱](#只有一个域名) |
-| HTTPS | 没有，走 http（仅限内网） | 有，Caddy 自动申请证书 | 有，用 Cloudflare 的 |
-| 费用 | 电费 | 服务器和域名 | 实际可用的是 Workers Paid（每月最低 5 美元），超出部分按量计费 |
-| 备份 | `deploy/backup.sh` | `deploy/backup.sh`，AWS 上每天自动 | 目录库用 D1 Time Travel；作品各自导出 zip |
-| 做不到 | 网络外的人访问；加密传输 | 在一个域名上，没法把两个源隔得和两个域名时一样开 | `open-artifacts-host` 命令（`link-token` 由管理 API 代替）；超过 32 MiB 的上传；构建之后新加的类型 |
-| 写指南时运行过 | 是，在一台电脑上用 `127-0-0-1.nip.io`（不是真实内网） | 不用 Docker 的站点，运行过；Docker、Caddy、AWS 没有 | 本地 `wrangler dev` 运行过；2026-11-22 做过一次真实部署 |
+| | 内网 | 带域名的自有服务器 | Cloudflare | Azure Container Apps |
+| --- | --- | --- | --- | --- |
+| 指南 | [hosting-lan.zh-CN.md](hosting-lan.zh-CN.md) | [hosting-server.zh-CN.md](hosting-server.zh-CN.md) | [hosting-cloudflare.zh-CN.md](hosting-cloudflare.zh-CN.md) | [hosting-azure.zh-CN.md](hosting-azure.zh-CN.md) |
+| 谁能访问 | 同一网络里的电脑 | 互联网上的任何人 | 互联网上的任何人 | 互联网上的任何人 |
+| 需要 | 一台常开的电脑（NAS、迷你主机、闲置的 Mac）；Node 22.18 或更高，或者 Docker | 一台有公网地址的服务器（VPS、EC2）和 Docker；两个你能管理的域名（或者一个，[更弱](#只有一个域名)）；80 和 443 端口 | 一个 Cloudflare 账号，上面有一个给作品用的 zone（域名）；部署用的电脑上装 Node 22.18 或更高 | 一个 Azure 订阅；两个域名；前面放 Cloudflare Tunnel 或反向代理来接通配名字 |
+| 名字 | 不需要：`http://192.168.1.20:4900` 配 `nip.io`，或者内网通配 DNS（只用一个名字，`nas.lan` 和 `{id}.nas.lan`，[更弱](#只有一个域名)） | 一个应用主机名，加第二个可注册域名上的通配；或者都放在一个域名上，[更弱](#只有一个域名) | 应用用 `workers.dev` 地址，作品用你 zone 上的通配路由；或者应用用同一个 zone 上的 Custom Domain，[更弱](#只有一个域名) | 应用主机名，加第二个可注册域名上的通配名字 |
+| HTTPS | 没有，走 http（仅限内网） | 有，Caddy 自动申请证书 | 有，用 Cloudflare 的 | 有，由隧道或你的代理提供 |
+| 费用 | 电费 | 服务器和域名 | 实际可用的是 Workers Paid（每月最低 5 美元），超出部分按量计费 | 容器、数据库、镜像仓库和存储，全天计费 |
+| 备份 | `deploy/backup.sh` | `deploy/backup.sh`，AWS 上每天自动 | 目录库用 D1 Time Travel；作品各自导出 zip | 数据库和存储的时间点恢复 |
+| 做不到 | 网络外的人访问；加密传输 | 在一个域名上，没法把两个源隔得和两个域名时一样开 | `open-artifacts-host` 命令（`link-token` 由管理 API 代替）；超过 32 MiB 的上传；构建之后新加的类型 | 多个站点进程同时工作；经 Cloudflare 免费版和 Pro 版上传超过 100 MB |
+| 写指南时运行过 | 是，在一台电脑上用 `127-0-0-1.nip.io`（不是真实内网） | 不用 Docker 的站点，运行过；Docker、Caddy、AWS 没有 | 本地 `wrangler dev` 运行过；2026-11-22 做过一次真实部署 | 站点配 Postgres 和存储模拟器，运行过；Azure 没有 |
 
 然后连接你的电脑和 Agent：[connecting-agents.zh-CN.md](connecting-agents.zh-CN.md)。
 

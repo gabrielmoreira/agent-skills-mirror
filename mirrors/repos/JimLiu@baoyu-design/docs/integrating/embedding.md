@@ -257,6 +257,11 @@ harness's artifacts or one workspace's (those made for the workspace's project t
 [where artifacts go](../settings.md)). With `onOpenArtifact`, a click sends you `open_artifact` instead of navigating,
 so you show the artifact in your own pane.
 
+When the page is beside a conversation, pass `onMessage(message, artifact)` as well. The form that starts a template
+then has one button, **Start in this conversation**: the page makes the artifact, calls `onOpenArtifact`, then
+`onMessage` with the words that have an agent take the artifact over. Send them into that conversation as the person's.
+Leave `onMessage` out where there is no conversation beside the page: the form then lets the person pick an agent.
+
 ## A read-only snapshot for anyone with a link
 
 A page that shows a snapshot of an artifact to the public (no account, nothing can be written, no agent, no history,

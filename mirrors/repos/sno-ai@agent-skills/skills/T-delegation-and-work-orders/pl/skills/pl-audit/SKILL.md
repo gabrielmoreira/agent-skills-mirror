@@ -120,9 +120,10 @@ the structure is normative, the wording is not. After PASS, ① for
 tmux sessions, set the window title to the shape the seal actually took —
 `bash "${PL_SKILL_DIR}/scripts/callsign.sh" title done <name> "SEALED — window closable" --journey <j-id>` when the charter is finished, or
 `bash "${PL_SKILL_DIR}/scripts/callsign.sh" title wait <name> "SEALED slice — agent stays, waiting for the next slice" --journey <j-id>` when it is not.
-**Use the second one whenever the charter is still open**; ② **in the same breath as
+**Use the second one whenever the charter is still open**; when it is finished, also stop the
+sentinel (`sno heartbeat --stop sentinel-<name>`), or it reports the finished executor as stalled; ② **in the same breath as
 the PASS card, send the durable announcement** — an `info` card (no To) with `SNO_OWNER_ADDR` on Cc
-("SEALED: <callsign> · <journey> · window closable" + one-line outcome). This
+("[FYI] SEALED: <callsign> · <journey> · window closable" + one-line outcome). This
 card is the of-record announcement and survives your own death. ③ in your very next
 owner-facing message, one line per sealed case: "<callsign> · <journey> ·
 audited, formally closed, window closable" — and the card waits in the owner's inbox,

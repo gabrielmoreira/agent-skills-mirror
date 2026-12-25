@@ -99,8 +99,11 @@ never assume that a familiar seat name identifies the right running agent.
 |---|---|---|
 | 0 | An actual mail answer or verified receiver output arrived, matching `--expect` when supplied. | Inspect the returned response. Require the task's own result before claiming completion. |
 | 3 | The channel runtime refused the send. | Repair the runtime or request routing; no successful conversation is established. |
-| 4 | No qualifying receiver output arrived before the deadline. | Inspect the seat and delivery state before retrying; do not assume it did no work. |
+| 4 | No qualifying receiver output arrived before the deadline. | Read your inbox first: a call to a window does not see an answer sent by mail (`Re: [ANSWER]`), and Codex often answers that way. Then inspect the seat and delivery state before retrying; do not assume it did no work. |
 | 5 | The seat could not be read. | Verify its address, registration and runtime before attempting another call. |
+
+Call as yourself: `join-talk` first, then `SNO_REACH_ADDR=<your address> sno reach call …`. Without the
+variable the call goes out as `caller.local@<host>`, and an answer by mail is refused.
 
 Choose a finite timeout for each call/watch/wait; do not convert a timeout into success.
 A fresh nonce with `--expect` helps distinguish new receiver output from old screen content.

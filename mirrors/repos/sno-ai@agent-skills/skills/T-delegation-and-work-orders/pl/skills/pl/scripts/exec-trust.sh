@@ -50,6 +50,8 @@ done
 # would write a key nothing matches.
 [[ "$repo" == /* ]] || { printf 'exec-trust: --repo must be absolute, got: %s\n' "$repo" >&2; exit 64; }
 [[ -d "$repo" ]] || { printf 'exec-trust: no such directory: %s\n' "$repo" >&2; exit 65; }
+# The runtime sees the real path of its directory: no trailing slash, no symlink.
+repo="$(cd -- "$repo" && pwd -P)"
 command -v jq >/dev/null 2>&1 || { printf 'exec-trust: jq is required\n' >&2; exit 69; }
 
 config="$config_dir/.claude.json"
@@ -96,6 +98,8 @@ updated="$(jq --arg p "$repo" --arg ver "$onboarding_version" '
         | .hasCompletedProjectOnboarding = true))
 ' <<<"$current")" || { printf 'exec-trust: failed to compose the updated config\n' >&2; exec 9>&-; exit 65; }
 
+# This file can hold login data, so the copy that replaces it stays private.
+umask 077
 tmp="$config.exec-trust.$$"
 printf '%s\n' "$updated" > "$tmp" && mv -f -- "$tmp" "$config" || {
     rm -f -- "$tmp"; printf 'exec-trust: failed to write %s\n' "$config" >&2; exec 9>&-; exit 65; }

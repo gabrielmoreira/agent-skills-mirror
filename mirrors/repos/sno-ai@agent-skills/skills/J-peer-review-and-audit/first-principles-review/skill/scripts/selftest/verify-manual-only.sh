@@ -26,8 +26,8 @@ if not re.search(r"^description:\s*.*MANUAL-ONLY", frontmatter, re.MULTILINE):
     raise SystemExit("frontmatter description lacks MANUAL-ONLY")
 if not all(re.search(rf"^  {key}:\s*\S+", metadata, re.MULTILINE) for key in ("display_name", "short_description", "default_prompt")):
     raise SystemExit("metadata interface is invalid")
-if not re.search(r"^  allow_implicit_invocation:\s*false\s*$", metadata, re.MULTILINE):
-    raise SystemExit("metadata must set allow_implicit_invocation to false")
+if re.search(r"^  allow_implicit_invocation:\s*false\s*$", metadata, re.MULTILINE):
+    raise SystemExit("metadata must not hide the skill from a request that names it")
 PY
 }
 
@@ -46,7 +46,7 @@ expect_rejection() {
 valid_copy="$temporary/valid"
 /bin/cp -R "$skill_dir" "$valid_copy"
 check_skill "$valid_copy"
-printf 'PASS: source skill is MANUAL-ONLY with valid frontmatter and explicit implicit-invocation denial\n'
+printf 'PASS: source skill is MANUAL-ONLY with valid frontmatter, and Codex can load it when it is named\n'
 
 missing_marker="$temporary/missing-manual-marker"
 /bin/cp -R "$valid_copy" "$missing_marker"
@@ -59,20 +59,9 @@ path.write_text(path.read_text(encoding="utf-8").replace("MANUAL-ONLY:", "", 1),
 PY
 expect_rejection "temporary copy without MANUAL-ONLY" check_skill "$missing_marker"
 
-implicit_enabled="$temporary/implicit-invocation-enabled"
-/bin/cp -R "$valid_copy" "$implicit_enabled"
-python3 - "$implicit_enabled/agents/openai.yaml" <<'PY'
-import pathlib
-import sys
-
-path = pathlib.Path(sys.argv[1])
-path.write_text(
-    path.read_text(encoding="utf-8").replace(
-        "allow_implicit_invocation: false", "allow_implicit_invocation: true", 1
-    ),
-    encoding="utf-8",
-)
-PY
-expect_rejection "temporary copy with implicit invocation enabled" check_skill "$implicit_enabled"
+hidden="$temporary/hidden-from-codex"
+/bin/cp -R "$valid_copy" "$hidden"
+printf '\npolicy:\n  allow_implicit_invocation: false\n' >>"$hidden/agents/openai.yaml"
+expect_rejection "temporary copy hidden from Codex" check_skill "$hidden"
 
 printf 'verify-manual-only passed\n'

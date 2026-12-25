@@ -26,35 +26,21 @@ your-project/
 │   │   │   │   ├── code-intelligence.md
 │   │   │   │   ├── skill-routing.md
 │   │   │   │   ├── context-loading.md
-│   │   │   │   ├── prompt-structure.md
 │   │   │   │   ├── clarification-protocol.md
-│   │   │   │   ├── context-budget.md
-│   │   │   │   ├── difficulty-guide.md
-│   │   │   │   ├── quality-principles.md
-│   │   │   │   ├── vendor-detection.md
-│   │   │   │   ├── session-metrics.md
-│   │   │   │   ├── common-checklist.md
-│   │   │   │   ├── lessons-learned.md
+│   │   │   │   ├── dispatch.md
+│   │   │   │   ├── runtime-errors.md
 │   │   │   │   ├── test-approach.md
 │   │   │   │   ├── anti-ai-prose.md
+│   │   │   │   ├── git-signals.md
 │   │   │   │   └── api-contracts/
 │   │   │   │       ├── README.md
 │   │   │   │       └── template.md
 │   │   │   ├── runtime/
 │   │   │   │   ├── memory-protocol.md
 │   │   │   │   ├── result-contract.md
-│   │   │   │   ├── event-spec.md
-│   │   │   │   └── execution-protocols/
-│   │   │   │       ├── claude.md
-│   │   │   │       ├── antigravity.md
-│   │   │   │       ├── codex.md
-│   │   │   │       ├── commandcode.md / grok.md / kimi.md / kiro.md
-│   │   │   │       ├── opencode.md / pi.md
-│   │   │   │       └── qwen.md
+│   │   │   │   └── event-spec.md
 │   │   │   └── conditional/
-│   │   │       ├── quality-score.md
-│   │   │       ├── experiment-ledger.md
-│   │   │       ├── exploration-loop.md
+│   │   │       ├── experiments.md
 │   │   │       └── diagram-engine.md
 │   │   │
 │   │   ├── oma-frontend/
@@ -109,6 +95,7 @@ your-project/
 │   │   │       ├── examples.md
 │   │   │       ├── iso-planning.md
 │   │   │       ├── task-template.json
+│   │   │       ├── tracker-template.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-qa/
@@ -125,9 +112,7 @@ your-project/
 │   │   │   ├── SKILL.md
 │   │   │   └── resources/
 │   │   │       ├── execution-protocol.md
-│   │   │       ├── debugging-checklist.md
 │   │   │       ├── bug-report-template.md
-│   │   │       ├── checklist.md
 │   │   │       └── error-playbook.md
 │   │   │
 │   │   ├── oma-tf-infra/
@@ -169,11 +154,7 @@ your-project/
 │   │   ├── oma-orchestration/
 │   │   │   ├── SKILL.md
 │   │   │   ├── resources/
-│   │   │   │   ├── subagent-prompt-template.md
-│   │   │   │   └── memory-schema.md
-│   │   │   ├── scripts/
-│   │   │   │   ├── spawn-agent.sh
-│   │   │   │   └── verify.sh
+│   │   │   │   └── subagent-prompt-template.md
 │   │   │   └── config/
 │   │   │       └── cli-config.yaml
 │   │   │
@@ -187,6 +168,7 @@ your-project/
 │   │       └── resources/
 │   │           ├── conventional-commits.md
 │   │           ├── merge-risk.md
+│   │           ├── merge-invariants.md
 │   │           └── ...
 │   │
 │   ├── workflows/                    ← Process definitions
@@ -201,8 +183,8 @@ your-project/
 │   │
 │   ├── agents/                        ← Checked-in subagent definitions
 │   │   ├── architecture-reviewer.md / backend-engineer.md
-│   │   ├── db-engineer.md / debug-investigator.md / docs-curator.md
-│   │   ├── frontend-engineer.md / mobile-engineer.md / pm-planner.md
+│   │   ├── db-engineer.md / debug-investigator.md / design-reviewer.md / docs-curator.md
+│   │   ├── engineer.md / frontend-engineer.md / judge.md / mobile-engineer.md / pm-planner.md
 │   │   ├── qa-reviewer.md / refactor-engineer.md
 │   │   ├── research-explorer.md / tf-infra-engineer.md
 │   │   └── variants/                  ← per-vendor generation settings (destination, model, tools)
@@ -213,15 +195,13 @@ your-project/
 │   │   ├── ultrawork-state-{sessionId}.json
 │   │   ├── keyword-detector-state.json    ← Keyword re-trigger guard
 │   │   └── memories/                  ← Coordination memory store (canonical path)
-│   │       ├── orchestrator-session-{sessionId}.md ← Session ID, status, phase tracking
 │   │       ├── task-board-{sessionId}.md          ← Task assignments and status
 │   │       ├── progress-{agentId}-{taskId}-{runId}-{sessionId}.md ← Run-scoped progress updates
-│   │       ├── result-{agentId}-{taskId}-{runId}-{sessionId}.md   ← Run-scoped final outputs
 │   │       ├── session-metrics.md         ← Session evidence and experiment results
 │   │       ├── experiment-ledger-{sessionId}.md ← Experiment tracking (conditional)
 │   │       ├── lessons-{sessionId}.md     ← Lessons from actual experiments (conditional)
-│   │       ├── session-work.md            ← Work workflow session state
-│   │       ├── session-ultrawork.md       ← Ultrawork workflow session state
+│   │       ├── session-work-{sessionId}.md ← Work workflow session state
+│   │       ├── session-ultrawork-{sessionId}.md ← Ultrawork workflow session state
 │   │       ├── session-oma-mode-{sessionId}.md ← oma-mode session state
 │   │       ├── session-cost-{sessionId}.md ← Per-session spawn cost telemetry
 │   │       └── archive/
@@ -275,9 +255,9 @@ Danh sách này gồm các key phổ biến nhất. Xem [tham chiếu cấu hìn
 Nơi lưu kiến thức chuyên môn của skill. Ở đây có các thư mục skill cùng tài nguyên `_shared`; preset `all` được suy ra từ cây đang chạy này.
 
 **`_shared/`**: Tài nguyên dùng cho mọi agent:
-- `core/`: Execution policy, rule code-intelligence, định tuyến, tải context, cấu trúc prompt, clarification protocol, context budget, đánh giá độ khó, quality principles, test approach, phát hiện vendor, session metrics, common checklist, lessons learned và API contract template
-- `runtime/`: Memory protocol, event spec, result contract và execution protocol theo vendor
-- `conditional/`: Đo quality score, theo dõi experiment ledger, protocol exploration loop, diagram engine (chỉ tải khi được kích hoạt)
+- `core/`: Execution policy, rule code-intelligence, định tuyến, tải context, clarification protocol, test approach và API contract template
+- `runtime/`: Memory protocol, event spec và result contract
+- `conditional/`: Thử nghiệm và bài học, diagram engine (chỉ tải khi được kích hoạt)
 
 **`oma-{skill}/`**: Thư mục của từng skill. Mỗi thư mục gồm:
 - `SKILL.md`: Lớp 1, tải khi skill được định tuyến. Chứa identity, định tuyến và quy tắc cốt lõi.
@@ -371,15 +351,17 @@ Nguồn handler là SSOT tại `.agents/hooks/core/` và chạy trong process qu
 **`keyword-detector.ts`**: Handler thuần (`run(input, ctx): HandlerResult | null`) để phát hiện từ khóa. Logic:
 1. Làm sạch input (bỏ code block, chuỗi được trích dẫn, block system-echo được dán vào)
 2. Quét input đã làm sạch theo `keywords` trigger
-3. Kiểm tra pattern thông tin trong cửa sổ 60 ký tự quanh mỗi match
+3. Kiểm tra pattern thông tin trong cửa sổ 60 ký tự quanh mỗi match, và xem câu có gọi workflow không (`workflow-call.ts`)
 4. Áp dụng guard củng cố (suppress nếu cùng workflow đã trigger từ 2 lần trở lên trong 60 giây)
-5. Trả về result `context` chèn `[OMA WORKFLOW: ...]` hoặc `[OMA PERSISTENT MODE: ...]`
+5. Trả về result `context` chèn `[OMA WORKFLOW: ...]`
 
 **`persistent-mode.ts`**: Handler thuần (`run()`) kiểm tra các state file đang hoạt động trong `.agents/state/` và củng cố việc chạy workflow liên tục. Được gọi trong process qua `oma hook run` trên event `Stop`.
 
 **`scm-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse` (tool Bash/shell), từ chối `git add` các file có vẻ chứa secret. Thực thi `forbidden_patterns` trừ `allowed_exceptions` từ `.agents/skills/oma-scm/config/commit-config.yaml` (default nhúng khi thiếu config). Chạy trước `test-filter` trong chain của claude, codex, cursor, grok, kimi, kiro và qwen, cũng như trong bridge opencode (`tool.execute.before` throw để block) và bridge pi (`tool_call` trả về `{ block: true, reason }`); lệnh có tiền tố `OMA_SCM_ALLOW_SECRETS=1` bypass guard sau khi người dùng chấp thuận rõ ràng. Staging rộng (`git add -A` / `git add .`) cố ý không bị block, vì rule đó phụ thuộc vào consent của người dùng mà hook không quan sát được.
 
-**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob`.
+**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `rg` lọc pipe, tìm kiếm chỉ trong các file được chỉ định, `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
+
+**`role-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, giữ subagent trong giới hạn vai trò của nó, trên các host có nêu vai trò trong event (Claude Code và Codex). Handler từ chối việc `qa-reviewer`, `design-reviewer`, `judge` và `research-explorer` sửa dự án, và việc bất kỳ vai trò nào do bản cài đặt định nghĩa sửa `.agents/`. `.agents/results/`, `.agents/state/`, thư mục ghi chú do `.agents/mcp.json` đặt và các file ngoài dự án vẫn được phép. Ở nơi `.agents/` là mã nguồn chứ không phải do cài đặt (`_version.json` không có `mode`), có thể sửa `.agents/`. Guard đọc đường dẫn của các tool chỉnh sửa và của `apply_patch`; file do lệnh shell ghi thì không thấy được. `role_guard.enabled: false` để tắt.
 
 **`triggers.json`**: Mapping keyword tới workflow, được inline tĩnh vào binary `oma` lúc build (source: `.agents/hooks/core/triggers.json`). Định nghĩa:
 - `workflows`: Map tên workflow tới `{ persistent: boolean, keywords: { language: [...] } }`. `keywords` liệt kê các tên khởi động workflow.
@@ -432,15 +414,14 @@ Nơi agent ghi progress trong các session orchestration. Đây là kho memory �
 
 | File | Owner | Mục đích |
 |------|-------|---------|
-| `orchestrator-session-{sessionId}.md` | Orchestrator | Metadata session: ID, status, thời điểm bắt đầu, phase hiện tại |
 | `task-board-{sessionId}.md` | Orchestrator | Phân công task: agent, task, priority, status, dependency |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Lần chạy đó | Cập nhật từng lượt: hành động, file đã đọc/thay đổi, status hiện tại |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Lần chạy đó | Output cuối: status hoàn tất, summary, file đã thay đổi, tiêu chí chấp nhận |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Lần chạy đó | Một mục khi có thay đổi: một phần đã xong, một trở ngại, một cách làm khác |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Lần chạy đó | Output cuối: status hoàn tất, summary, file đã thay đổi, tiêu chí chấp nhận |
 | `session-metrics.md` | Orchestrator | Các sửa chữa đáng kể và bằng chứng experiment |
 | `experiment-ledger-{sessionId}.md` | Orchestrator/QA | Các dòng bằng chứng cho experiment thực sự |
 | `lessons-{sessionId}.md` | Orchestrator | Bài học có bằng chứng experiment hỗ trợ (tùy điều kiện) |
-| `session-work.md` | Work workflow | State session theo Work workflow |
-| `session-ultrawork.md` | Ultrawork workflow | Theo dõi phase theo Ultrawork |
+| `session-work-{sessionId}.md` | Work workflow | State session theo Work workflow |
+| `session-ultrawork-{sessionId}.md` | Ultrawork workflow | Theo dõi phase theo Ultrawork |
 | `session-oma-mode-{sessionId}.md` | oma-mode workflow | Tiêu chí, bản ghi từng lần lặp và kết quả judge cho một lần chạy |
 | `session-cost-{sessionId}.md` | System | Telemetry chi phí spawn theo session |
 | `archive/metrics-{date}.md` | System | Metrics session đã lưu trữ (giữ 30 ngày) |

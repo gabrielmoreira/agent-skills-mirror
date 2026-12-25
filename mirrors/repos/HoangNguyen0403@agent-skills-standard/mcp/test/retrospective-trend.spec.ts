@@ -36,10 +36,6 @@ afterEach(async () => {
   }
 });
 
-/** The store key of a session, which is what tells sessions apart. */
-function keyOf(sessionId: string): string {
-  return sessionToken({ hostId: "test-host", sessionId });
-}
 const OTHER_SESSION = sessionToken({
   hostId: "test-host",
   sessionId: "sess-elsewhere",
@@ -109,7 +105,7 @@ function makeSampleLedger(
   if (extra.answers !== undefined) {
     claims.push({
       template: "permission-answers",
-      values: { answers: extra.answers },
+      values: { answers: extra.answers, answersBasis: "successful-responses" },
       scope: {
         nodes: [{ hostId: "h", sessionId: "s" }],
         from: "2026-10-01T00:00:00Z",
@@ -194,8 +190,9 @@ async function publishTestLedger(
   sessionId: string,
   checkpointId: string,
   ledgerContent: string,
+  hostId = "test-host",
 ) {
-  const main: NodeKey = { hostId: "test-host", sessionId };
+  const main: NodeKey = { hostId, sessionId };
   const claim = await claimRun(root, main, checkpointId, { layout: "v2" });
   const summaryId = `${claim.runId}.summary`;
   const ledgerId = `${claim.runId}.ledger`;
@@ -240,6 +237,7 @@ describe("computeRates", () => {
           template: "permission-answers",
           values: {
             answers: 5,
+            answersBasis: "successful-responses",
           },
         },
         {
@@ -316,7 +314,7 @@ describe("computeRates", () => {
         },
         {
           template: "permission-answers",
-          values: { answers: 10 },
+          values: { answers: 10, answersBasis: "successful-responses" },
         },
         {
           template: "error-stop-exposure",
@@ -357,7 +355,7 @@ describe("computeRates", () => {
         },
         {
           template: "permission-answers",
-          values: { answers: 2 },
+          values: { answers: 2, answersBasis: "successful-responses" },
         },
       ],
       agents: [{ turns: 25 }, { turns: 15 }],
@@ -369,6 +367,35 @@ describe("computeRates", () => {
     expect(rates.compactionsPer100TurnsTenths).toBeNull();
     expect(rates.permissionAnswersPer100TurnsTenths).toBe(50);
   });
+  it("does not compare a legacy attempt count with successful-response counts", () => {
+    const legacy = computeRates({
+      session: "sess-legacy-permission",
+      claims: [
+        {
+          template: "permission-answers",
+          values: { answers: 2 },
+          scope: { to: "2026-10-03T12:00:00Z" },
+        },
+      ],
+      agents: [{ turns: 25 }, { turns: 15 }],
+    });
+    expect(legacy.turns).toBe(40);
+    expect(legacy.permissionAnswersPer100TurnsTenths).toBeNull();
+
+    const measured = computeRates({
+      session: "sess-measured-permission",
+      claims: [
+        {
+          template: "permission-answers",
+          values: { answers: 2, answersBasis: "successful-responses" },
+          scope: { to: "2026-10-03T12:00:00Z" },
+        },
+      ],
+      agents: [{ turns: 25 }, { turns: 15 }],
+    });
+    expect(measured.permissionAnswersPer100TurnsTenths).toBe(50);
+  });
+
   it("keeps missing legacy values unknown and preserves explicit zeros", () => {
     const missing = computeRates({
       session: "sess-legacy-missing",
@@ -396,7 +423,10 @@ describe("computeRates", () => {
             compactionsMain: 0,
           },
         },
-        { template: "permission-answers", values: { answers: 0 } },
+        {
+          template: "permission-answers",
+          values: { answers: 0, answersBasis: "successful-responses" },
+        },
         {
           template: "routing-order",
           values: { editEpisodes: 4, unguarded: 0 },
@@ -737,7 +767,7 @@ describe("loadPreviousReports", () => {
     expect(reports[0].session).toBe("sess-match");
   });
 
-  it("excludes the current session by its store key, not its short id", async () => {
+  it("excludes the current session by its full ID", async () => {
     const root = await newRoot();
     const currentLedger = makeSampleLedger(
       "01a2a1b5",
@@ -766,11 +796,114 @@ describe("loadPreviousReports", () => {
     const reports = await loadPreviousReports(
       root,
       TARGET_FOLDER,
-      keyOf("01a2a1b5-d04b-71dc-b90c-000000000001"),
+      "01a2a1b5-d04b-71dc-b90c-000000000001",
       10,
     );
     expect(reports).toHaveLength(1);
     expect(reports[0].session).toBe("sess-older");
+  });
+
+  it("keeps two sessions whose short ids are equal", async () => {
+    const root = await newRoot();
+    // A record holds only the first eight characters of the id, so both say
+    // "2026-10-"; only the full id tells the two sessions apart.
+    const shared = "2026-10-";
+    await publishTestLedger(
+      root,
+      "2026-10-01T10:00:00.000Z-first",
+      "cp-1",
+      JSON.stringify(
+        makeSampleLedger(shared, TARGET_FOLDER, "2026-10-01T10:00:00Z"),
+      ),
+    );
+    await publishTestLedger(
+      root,
+      "2026-10-01T10:00:00.000Z-second",
+      "cp-1",
+      JSON.stringify(
+        makeSampleLedger(shared, TARGET_FOLDER, "2026-10-01T11:00:00Z"),
+      ),
+    );
+    const reports = await loadPreviousReports(
+      root,
+      TARGET_FOLDER,
+      "current-session",
+      10,
+    );
+    expect(reports).toHaveLength(2);
+    expect(reports.map((rate) => rate.to)).toEqual([
+      "2026-10-01T11:00:00Z",
+      "2026-10-01T10:00:00Z",
+    ]);
+  });
+
+  it("counts two hosts of one session as one earlier session", async () => {
+    const root = await newRoot();
+    const ledger = makeSampleLedger(
+      "two-hosts",
+      TARGET_FOLDER,
+      "2026-10-02T10:00:00Z",
+    );
+    await publishTestLedger(
+      root,
+      "two-hosts",
+      "cp-1",
+      JSON.stringify(ledger),
+      "local",
+    );
+    await publishTestLedger(
+      root,
+      "two-hosts",
+      "cp-2",
+      JSON.stringify(ledger),
+      "my-laptop",
+    );
+    const others = await loadPreviousReports(root, TARGET_FOLDER, null, 10);
+    expect(others).toHaveLength(1);
+    const none = await loadPreviousReports(
+      root,
+      TARGET_FOLDER,
+      "two-hosts",
+      10,
+    );
+    expect(none).toEqual([]);
+  });
+
+  it("keeps each report without a session file as its own earlier session", async () => {
+    const root = await newRoot();
+    // One workspace, so both share the synthetic session id of its tracker.
+    const first = makeSampleLedger(null, TARGET_FOLDER, "2026-10-02T10:00:00Z");
+    const second = makeSampleLedger(
+      null,
+      TARGET_FOLDER,
+      "2026-10-03T10:00:00Z",
+    );
+    await publishTestLedger(root, "tracker-abc", "cp-1", JSON.stringify(first));
+    await publishTestLedger(
+      root,
+      "tracker-abc",
+      "cp-2",
+      JSON.stringify(second),
+    );
+
+    const reports = await loadPreviousReports(root, TARGET_FOLDER, null, 10);
+    expect(reports.map((report) => report.to)).toEqual([
+      "2026-10-03T10:00:00Z",
+      "2026-10-02T10:00:00Z",
+    ]);
+  });
+
+  it("keeps one rate for two records of one session", async () => {
+    const root = await newRoot();
+    const ledger = makeSampleLedger(
+      "sess-twice",
+      TARGET_FOLDER,
+      "2026-10-02T10:00:00Z",
+    );
+    await publishTestLedger(root, "sess-twice", "cp-1", JSON.stringify(ledger));
+    await publishTestLedger(root, "sess-twice", "cp-2", JSON.stringify(ledger));
+    const reports = await loadPreviousReports(root, TARGET_FOLDER, null, 10);
+    expect(reports).toHaveLength(1);
   });
 
   it("orders reports by coverage to descending", async () => {
@@ -840,6 +973,50 @@ describe("loadPreviousReports", () => {
     expect(reports.map((r) => r.session)).toEqual(["sess-b", "sess-c"]);
   });
 
+  it("keeps the later record when two of a session end at the same time", async () => {
+    const root = await newRoot();
+    const earlier = makeSampleLedger(
+      "sess-tie",
+      TARGET_FOLDER,
+      "2026-10-04T10:00:00Z",
+      {
+        turnsMain: 3,
+        turnsOthers: 3,
+      },
+    );
+    const later = makeSampleLedger(
+      "sess-tie",
+      TARGET_FOLDER,
+      "2026-10-04T10:00:00Z",
+      {
+        turnsMain: 9,
+        turnsOthers: 9,
+      },
+    );
+    await publishTestLedger(
+      root,
+      "sess-tie",
+      "cp-earlier",
+      JSON.stringify(earlier),
+    );
+    await publishTestLedger(
+      root,
+      "sess-tie",
+      "cp-later",
+      JSON.stringify(later),
+    );
+
+    const reports = await loadPreviousReports(
+      root,
+      TARGET_FOLDER,
+      "sess-current",
+      10,
+    );
+    expect(reports).toHaveLength(1);
+    expect(reports[0]?.to).toBe("2026-10-04T10:00:00Z");
+    expect(reports[0]?.turns).toBe(18);
+  });
+
   it("keeps two sessions whose ids share their first eight characters apart", async () => {
     const root = await newRoot();
     const first = makeSampleLedger(
@@ -876,7 +1053,6 @@ describe("loadPreviousReports", () => {
       "2026-10-02T10:00:00Z",
       "2026-10-01T10:00:00Z",
     ]);
-    expect(new Set(reports.map((report) => report.sessionToken)).size).toBe(2);
   });
 
   it("deduplicates reports by session keeping only the newest", async () => {
@@ -1000,7 +1176,7 @@ describe("loadPreviousReports", () => {
       return await realOpen(target as never, flags as never, mode as never);
     }) as typeof fs.open);
 
-    let reports: SessionRates[] = [];
+    let reports: SessionRates[];
     try {
       reports = await loadPreviousReports(
         root,

@@ -184,7 +184,8 @@ needs_validation bar. Do not accept the audit's reason as given; check it agains
 A real defect that was filed as hardening or rejected is the most valuable thing you can find.
 Do not pad: a missing best practice with no affected principal or resource is not a finding.
 
-Return exactly one JSON object and nothing else:
+A program parses your reply. Its first character is { and its last is }: no code fence, and
+no sentence before or after. Return exactly one JSON object and nothing else:
 {"items":[{"item_id":"...","verdict":"not_a_finding|needs_validation|confirmed",
 "evidence":"repository-relative file:line and why"}],
 "new_candidates":[{"title":"...","principal":"...","input":"...","control":"...",

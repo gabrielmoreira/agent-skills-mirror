@@ -237,7 +237,7 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   `onSaved` and `saved` give the page's save state, `onModelUse` and `onModelNotice` what the hidden Shell bar's AI
   mark and notice would show, `sidebar`, `setSidebar` and `onSidebar` let a page hide and show the app's sidebar with
   its own side panel) and
-  `embedLibrary` (the home page). Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.
+  `embedLibrary` (the home page; with `onOpenArtifact` and `onMessage`, a template starts in the conversation beside it). Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.
   This preserves a Motion version and watch mode or a dashboard card. To edit a dashboard at a card, load the
   base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
   view. Clear the previous place on an empty hash.

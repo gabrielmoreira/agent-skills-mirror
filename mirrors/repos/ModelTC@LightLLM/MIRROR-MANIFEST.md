@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
+Mirror of `ModelTC/LightLLM` — 26 default patterns, 1 followed patterns, 39 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 23 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 23 |
+| Followed pats | 1 |
+| Files         | 39 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `ModelTC/LightLLM` — 26 default patterns, 0 followed patterns, 23 fi
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `README.md`
 
 ## File Index
 
@@ -59,29 +59,45 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.cursor/rules/config-and-metadata-comments.mdc`](.cursor/rules/config-and-metadata-comments.mdc) |
-| 2 | ✓ | [`.cursor/rules/named-args-and-types.mdc`](.cursor/rules/named-args-and-types.mdc) |
-| 3 | ✓ | [`.cursor/rules/no-test-only-production-api.mdc`](.cursor/rules/no-test-only-production-api.mdc) |
-| 4 | ✓ | [`.cursor/rules/no-unrequested-globals.mdc`](.cursor/rules/no-unrequested-globals.mdc) |
-| 5 | ✓ | [`.cursor/rules/public-before-private.mdc`](.cursor/rules/public-before-private.mdc) |
-| 6 | ✓ | [`.cursor/rules/service-internal-ipc.mdc`](.cursor/rules/service-internal-ipc.mdc) |
-| 7 | ✓ | [`review_skills/ai-code-review/SKILL.md`](review_skills/ai-code-review/SKILL.md) |
-| 8 | ✓ | [`skills/lightllm-profiler-control/SKILL.md`](skills/lightllm-profiler-control/SKILL.md) |
-| 9 | ✓ | [`skills/test_model/deepseekr1-base-tp/SKILL.md`](skills/test_model/deepseekr1-base-tp/SKILL.md) |
-| 10 | ✓ | [`skills/test_model/deepseekr1-mtp-ep/SKILL.md`](skills/test_model/deepseekr1-mtp-ep/SKILL.md) |
-| 11 | ✓ | [`skills/test_model/deepseekr1-mtp-tp/SKILL.md`](skills/test_model/deepseekr1-mtp-tp/SKILL.md) |
-| 12 | ✓ | [`skills/test_model/deepseekv32-ep/SKILL.md`](skills/test_model/deepseekv32-ep/SKILL.md) |
-| 13 | ✓ | [`skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md`](skills/test_model/glm5.3-flash-fp8kv-scenarios/SKILL.md) |
-| 14 | ✓ | [`skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md`](skills/test_model/qwen2.5-14b-fp8kv-gsm8k/SKILL.md) |
-| 15 | ✓ | [`skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3-8b-gsm8k-scenarios/SKILL.md) |
-| 16 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3-8b-pd-nixl/check_nvidia_peermem.sh) |
-| 17 | ✓ | [`skills/test_model/qwen3-8b-pd-nixl/SKILL.md`](skills/test_model/qwen3-8b-pd-nixl/SKILL.md) |
-| 18 | ✓ | [`skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md`](skills/test_model/qwen3-vl-8b-mmmu-val/SKILL.md) |
-| 19 | ✓ | [`skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md`](skills/test_model/qwen3-vl-8b-vit-sep-mode/SKILL.md) |
-| 20 | ✓ | [`skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md`](skills/test_model/qwen3.5-0.8b-gsm8k-scenarios/SKILL.md) |
-| 21 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh`](skills/test_model/qwen3.5-0.8b-pd-nixl/check_nvidia_peermem.sh) |
-| 22 | ✓ | [`skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md`](skills/test_model/qwen3.5-0.8b-pd-nixl/SKILL.md) |
-| 23 | ✓ | [`skills/test_model/SKILL.md`](skills/test_model/SKILL.md) |
+| 1 | ✓ | [`.agents/README_zh.md`](.agents/README_zh.md) |
+| 2 | ✓ | [`.agents/README.md`](.agents/README.md) |
+| 3 | ✓ | [`.agents/skills/ai-code-review/references/bug-ignore-rules_zh.md`](.agents/skills/ai-code-review/references/bug-ignore-rules_zh.md) |
+| 4 | ✓ | [`.agents/skills/ai-code-review/references/bug-ignore-rules.md`](.agents/skills/ai-code-review/references/bug-ignore-rules.md) |
+| 5 | ✓ | [`.agents/skills/ai-code-review/references/code-detail-rules_zh.md`](.agents/skills/ai-code-review/references/code-detail-rules_zh.md) |
+| 6 | ✓ | [`.agents/skills/ai-code-review/references/code-detail-rules.md`](.agents/skills/ai-code-review/references/code-detail-rules.md) |
+| 7 | ✓ | [`.agents/skills/ai-code-review/references/simplification-rules_zh.md`](.agents/skills/ai-code-review/references/simplification-rules_zh.md) |
+| 8 | ✓ | [`.agents/skills/ai-code-review/references/simplification-rules.md`](.agents/skills/ai-code-review/references/simplification-rules.md) |
+| 9 | ✓ | [`.agents/skills/ai-code-review/SKILL_ZH.md`](.agents/skills/ai-code-review/SKILL_ZH.md) |
+| 10 | ✓ | [`.agents/skills/ai-code-review/SKILL.md`](.agents/skills/ai-code-review/SKILL.md) |
+| 11 | ✓ | [`.agents/skills/contribute-code/references/design_zh.md`](.agents/skills/contribute-code/references/design_zh.md) |
+| 12 | ✓ | [`.agents/skills/contribute-code/references/design.md`](.agents/skills/contribute-code/references/design.md) |
+| 13 | ✓ | [`.agents/skills/contribute-code/references/service-internal-ipc_zh.md`](.agents/skills/contribute-code/references/service-internal-ipc_zh.md) |
+| 14 | ✓ | [`.agents/skills/contribute-code/references/service-internal-ipc.md`](.agents/skills/contribute-code/references/service-internal-ipc.md) |
+| 15 | ✓ | [`.agents/skills/contribute-code/references/triton_zh.md`](.agents/skills/contribute-code/references/triton_zh.md) |
+| 16 | ✓ | [`.agents/skills/contribute-code/references/triton.md`](.agents/skills/contribute-code/references/triton.md) |
+| 17 | ✓ | [`.agents/skills/contribute-code/SKILL_ZH.md`](.agents/skills/contribute-code/SKILL_ZH.md) |
+| 18 | ✓ | [`.agents/skills/contribute-code/SKILL.md`](.agents/skills/contribute-code/SKILL.md) |
+| 19 | ✓ | [`.agents/skills/inference-tests/references/cache_zh.md`](.agents/skills/inference-tests/references/cache_zh.md) |
+| 20 | ✓ | [`.agents/skills/inference-tests/references/cache.md`](.agents/skills/inference-tests/references/cache.md) |
+| 21 | ✓ | [`.agents/skills/inference-tests/references/deepseek_zh.md`](.agents/skills/inference-tests/references/deepseek_zh.md) |
+| 22 | ✓ | [`.agents/skills/inference-tests/references/deepseek.md`](.agents/skills/inference-tests/references/deepseek.md) |
+| 23 | ✓ | [`.agents/skills/inference-tests/references/glm53_zh.md`](.agents/skills/inference-tests/references/glm53_zh.md) |
+| 24 | ✓ | [`.agents/skills/inference-tests/references/glm53.md`](.agents/skills/inference-tests/references/glm53.md) |
+| 25 | ✓ | [`.agents/skills/inference-tests/references/pd-nixl_zh.md`](.agents/skills/inference-tests/references/pd-nixl_zh.md) |
+| 26 | ✓ | [`.agents/skills/inference-tests/references/pd-nixl.md`](.agents/skills/inference-tests/references/pd-nixl.md) |
+| 27 | ✓ | [`.agents/skills/inference-tests/references/qwen_zh.md`](.agents/skills/inference-tests/references/qwen_zh.md) |
+| 28 | ✓ | [`.agents/skills/inference-tests/references/qwen.md`](.agents/skills/inference-tests/references/qwen.md) |
+| 29 | ✓ | [`.agents/skills/inference-tests/references/vision_zh.md`](.agents/skills/inference-tests/references/vision_zh.md) |
+| 30 | ✓ | [`.agents/skills/inference-tests/references/vision.md`](.agents/skills/inference-tests/references/vision.md) |
+| 31 | ✓ | [`.agents/skills/inference-tests/scripts/check_nvidia_peermem.sh`](.agents/skills/inference-tests/scripts/check_nvidia_peermem.sh) |
+| 32 | ✓ | [`.agents/skills/inference-tests/SKILL_ZH.md`](.agents/skills/inference-tests/SKILL_ZH.md) |
+| 33 | ✓ | [`.agents/skills/inference-tests/SKILL.md`](.agents/skills/inference-tests/SKILL.md) |
+| 34 | ✓ | [`.agents/skills/lightllm-profiler-control/SKILL_ZH.md`](.agents/skills/lightllm-profiler-control/SKILL_ZH.md) |
+| 35 | ✓ | [`.agents/skills/lightllm-profiler-control/SKILL.md`](.agents/skills/lightllm-profiler-control/SKILL.md) |
+| 36 | ✓ | [`docs/CN/README.md`](docs/CN/README.md) |
+| 37 | ✓ | [`docs/EN/README.md`](docs/EN/README.md) |
+| 38 | ✓ | [`test/start_scripts/README.md`](test/start_scripts/README.md) |
+| 39 | → | [`README.md`](README.md) |
 
 ---
 

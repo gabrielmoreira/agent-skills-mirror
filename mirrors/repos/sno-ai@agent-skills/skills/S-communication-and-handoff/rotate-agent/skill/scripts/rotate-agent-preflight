@@ -41,6 +41,8 @@ esac
 CLI="$TO" KIND="$TO"
 case "$TO" in claude-code) CLI=claude; KIND=claude ;; agy) KIND=gemini ;; esac
 [[ "$TO" != hermes || ( -n "$MODEL" && -n "$PROVIDER" ) ]] || usage
+# OpenCode names a model provider/model; the handoff pick lists the two parts separately.
+[[ "$TO" != opencode || -z "$MODEL" || -z "$PROVIDER" ]] || { MODEL="$PROVIDER/${MODEL#"$PROVIDER/"}"; PROVIDER=""; }
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DEADLINE=$((SECONDS + 285))
 bounded() {
@@ -48,6 +50,20 @@ bounded() {
   (( left > 0 )) || return 1
   (( left >= cap )) || cap="$left"
   timeout "$cap" "$@"
+}
+# A call reads the receiver's window only; Codex often answers by mail instead, which needs a return address.
+SELF="$(sno reach whoami 2>/dev/null)" || SELF=''
+[[ -z "$SELF" ]] || export SNO_REACH_ADDR="$SELF"
+ask() { # <seat> <text> <expected regex> <seconds>: the receiver's answer from its window, else from this agent's inbox
+  local out mail status=0
+  out="$(bounded "$(($4 + 5))" sno reach call "$1" "$2" --expect "$3" --timeout "$4" 2>&1)" || status=$?
+  if (( status != 0 )) && [[ -n "$SELF" && "$out" =~ \<call-[^\>]+\> ]] &&
+     mail="$(bounded 10 sno reach wait --as "$SELF" --reply-to "${BASH_REMATCH[0]}" --from "$1" --timeout 5 2>/dev/null)" &&
+     mail="$(sed -e '1,/^$/d' -e ':a' -e '/=$/{N;s/=\n//;ba' -e '}' -e '/^>/d' "$mail")" && grep -Eq -- "$3" <<<"$mail"; then
+    out="$mail"; status=0
+  fi
+  printf '%s\n' "$out"
+  return "$status"
 }
 SEAT="preflight.rotate-agent@$(hostname -s | tr '[:upper:]' '[:lower:]')"
 readonly SEAT
@@ -132,14 +148,10 @@ if tmux capture-pane -p -t "$pane" | grep -qi 'trust'; then
   fail receiver-trust "$TO stopped at its trust prompt in $CWD" "open $TO once in $CWD by hand, accept the prompt, exit, then rerun"
 fi
 nonce="PREFLIGHT_$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')"
-answer="$(bounded 120 sno reach call "$SEAT" "Reply with exactly $nonce and nothing else." --expect "$nonce" --timeout 120)" ||
+ask "$SEAT" "Write the delivery receipt, then $nonce, in the text of your reply itself, not printed by a command, and nothing else." "$nonce" 120 >/dev/null ||
   fail receiver-answer "$TO did not answer a call" "try the next candidate"
 if [[ "$TO" == hermes ]]; then
-  receipt="$(jq -er 'select(.verified == true) | .deliveryReceipt | select(type == "string" and length > 0)' <<<"$answer")" || receipt=''
-  actual=''
-  if [[ -n "$receipt" ]]; then
-    actual="$(bounded 20 "$HERE/rotate-agent-answer-provider" --agent "$TO" --seat "$SEAT" --receipt "$receipt")" || actual=''
-  fi
+  actual="$(bounded 20 "$HERE/rotate-agent-answer-provider" --agent "$TO" --seat "$SEAT" --latest)" || actual=''
   if [[ -z "$actual" || "$actual" != "$PROVIDER" ]]; then
     printf 'rotate-agent-preflight: operation=answer seat=%s command=call error=wrong-or-unknown-provider expected=%s actual=%s\n' "$SEAT" "$PROVIDER" "${actual:-unknown}" >&2
     fail receiver-answer "provider was ${actual:-unknown}, expected $PROVIDER" "try the next candidate"

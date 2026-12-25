@@ -9,6 +9,8 @@ RULES = {
     "thin dispatcher": "Act as a thin dispatcher.",
     "codex owns the implementation": "hand the whole implementation to Codex through a direct `codex exec` run",
     "canonical skills are the Codex ones": "do not use same-named Claude skills as substitutes",
+    "language skills are looked for in Codex's own folder": "`${CODEX_HOME:-~/.codex}/skills`",
+    "codex does not start codex": "do not start another `codex exec`",
     "sandbox stays off": 'configured `sandbox_mode = "danger-full-access"`',
     "connection errors do not establish a cause": "A connection or credential error does not identify its cause.",
     "one owner for the run": "A direct `codex exec` has one owner: this session.",

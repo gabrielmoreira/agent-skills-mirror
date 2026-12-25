@@ -29,13 +29,13 @@ Esta tabela é a lista oficial das skills instaladas. Ela é gerada a partir do 
 | [`oma-docs`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-docs/SKILL.md) | Check documentation references, sync docs to code changes, and detect translation drift. Use for documentation maintenance in a repository. |
 | [`oma-explanation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-explanation/SKILL.md) | Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything. |
 | [`oma-frontend`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-frontend/SKILL.md) | Implement or modify web UI in React, Next.js, or Angular. Use for components, pages, styles, forms, and frontend state or data flows. |
-| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Convert Hangul HWP, HWPX, or HWPML documents to Markdown with kordoc. Use for text, table, and image extraction from these formats. |
-| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
+| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Read HWP, HWPX, HWPML, DOCX, XLSX, and PPTX files as Markdown with kordoc: text, tables, images. Reads only, never creates or edits these files; a PPTX that is to become a deck belongs to oma-slide. |
+| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images, reference-guided variations, or one described change to a picture through the OMA image CLI. Use for image assets or vendor comparisons; masks, crops, and resizing use an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
-| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
+| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown with opendataloader-pdf; Korean and English scans with kordoc. Use for PDF parsing, not PDF layout creation. |
 | [`oma-pm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pm/SKILL.md) | Turn product requirements into scoped tasks with dependencies and acceptance criteria. Use for implementation planning and prioritization. |
 | [`oma-qa`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-qa/SKILL.md) | Review changes for correctness, security, accessibility, and performance. Use for scoped quality reviews or verification plans; bug fixes use oma-debug. |
 | [`oma-recap`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-recap/SKILL.md) | Summarize AI conversation histories for a specified date or period. Use for daily work recaps and cross-tool activity summaries. |
@@ -43,7 +43,7 @@ Esta tabela é a lista oficial das skills instaladas. Ela é gerada a partir do 
 | [`oma-scholar`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scholar/SKILL.md) | Search academic literature and generate, validate, or compare Knows paper sidecars. Use for claim/evidence analysis and literature synthesis. |
 | [`oma-scm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scm/SKILL.md) | Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations. |
 | [`oma-search`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-search/SKILL.md) | Find external documentation, web sources, or remote code with citations. Local code navigation uses the configured code tools. |
-| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Scan application source, agent skills, and MCP components, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
+| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Check application source, agent skills, MCP components, leaked keys, packages, and images for security problems, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
 | [`oma-skill-creation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-skill-creation/SKILL.md) | Create or revise OMA skills and their references. Use for skill routing, execution contracts, conditional loading, and authoring validation. |
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
@@ -64,6 +64,8 @@ O runtime faz o dispatch por papel canônico. Cada papel tem uma definição ver
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
+| `judge` | `judge.md` | | nenhuma: `/oma-mode` entrega a ele `judge-protocol.md` |
+| `engineer` | `engineer.md` | | nenhuma: o briefing as nomeia |
 | `backend` | `backend-engineer.md` | `backend-engineer` | oma-backend |
 | `frontend` | `frontend-engineer.md` | `frontend-engineer` | oma-frontend, oma-design |
 | `mobile` | `mobile-engineer.md` | `mobile-engineer` | oma-mobile |
@@ -84,7 +86,7 @@ As definições de agentes em `.agents/agents/` são a fonte de verdade. O OMA a
 |---------|--------------------|
 | Claude Code | `.claude/agents/<name>.md` |
 | Codex CLI | `.codex/agents/<name>.toml` |
-| Cursor | `.cursor/agents/` |
+| Cursor | `.cursor/agents/`, e `.grok/agents/` para o novo programa de terminal (Grok Build 2) |
 | OpenCode | `.opencode/agents/` |
 | Kiro | `.kiro/agents/` |
 | Grok | `.grok/agents/` |
@@ -130,14 +132,14 @@ flowchart TD
 | **Git** | oma-scm | Geração de Conventional Commits e divisão de commits por funcionalidade |
 | **Busca e recuperação** | oma-search | Roteador de busca para fontes externas com citações (docs Context7, providers web, código remoto `gh`/`glab` e fetch de URLs conhecidas) |
 | **Retrospectiva** | oma-recap | Análise do histórico de conversas entre ferramentas e resumos de trabalho temáticos |
-| **Processamento de documentos** | oma-hwp, oma-pdf | Conversão de HWP/HWPX/HWPML e PDF para Markdown para ingestão em LLM/RAG |
+| **Processamento de documentos** | oma-hwp, oma-pdf | Conversão de HWP, Office (DOCX/XLSX/PPTX) e PDF para Markdown para ingestão em LLM/RAG |
 | **Documentação** | oma-docs | Manutenção da documentação: referências quebradas, documentos afetados por um diff, deriva de tradução e lint de documentos traduzidos |
 | **Explicação** | oma-explanation | Explicações HTML offline de uma mudança de código (diff, PR, branch, intervalo de commits) ou de um tema, sistema ou pergunta |
 | **Escrita acadêmica** | oma-academic-writing, oma-scholar | Redação e auditoria de prosa acadêmica de nível de publicação e pesquisa acadêmica, busca e peer review com sidecars Knows |
-| **Segurança** | oma-security | Scan de código-fonte de aplicações, pacotes de skills de agentes e componentes MCP (Deepsec, scanners da Cisco), com validação independente de achados e gates de CI; testes de penetração de um deploy de teste web com escopo definido somente em uma plataforma ARTEX fornecida e revisada pelo usuário |
-| **Refatoração** | oma-refactor | Reestruturação incremental que preserva comportamento, com foco em hotspots, redes de testes de caracterização e commits apenas de refatoração |
+| **Segurança** | oma-security | Scan de código-fonte de aplicações, pacotes de skills de agentes e componentes MCP (revisão por leitura do código, scanners da Cisco; Deepsec ou Cloudflare `security-audit` sob pedido), com validação independente de achados e gates de CI; testes de penetração de um deploy de teste web com escopo definido somente em uma plataforma ARTEX fornecida e revisada pelo usuário |
+| **Refatoração** | oma-refactor | Reestruturação incremental que preserva comportamento, com foco em hotspots, redes de testes de caracterização e passos pequenos apenas de refatoração |
 | **Pesquisa de mercado** | oma-market | Pesquisa de pain points, tendências, concorrentes e descoberta a partir de sinais comunitários, com frameworks SWOT/Porter 5F/PESTEL escolhidos automaticamente pela intenção |
-| **Criação de skills** | oma-skill-creation | Criação e validação de skills OMA no formato SSL-lite |
+| **Criação de skills** | oma-skill-creation | Criação e verificação de skills OMA |
 | **Geração de mídia** | oma-image, oma-slide, oma-video, oma-voice | Geração de imagens por IA, decks de apresentação em HTML e PPTX editável, vídeo curto, explainer e demo, e TTS/STT local |
 
 ---
@@ -235,7 +237,7 @@ Estes resumos explicam o domínio e as regras principais de cada skill. O SKILL.
 - shadcn/ui primeiro, estender via cva, nunca modificar `components/ui/*` diretamente
 - Mapeamento 1:1 de design tokens (nunca hardcode cores)
 - Proxy de requisições: preserve a convenção `proxy.ts` existente do Next.js 16+; verifique a versão instalada e o roteamento antes de propor renomear para `middleware.ts`
-- Rastreie todo o percurso do valor entre arquivos, do componente que o possui até aquele que o lê: cruzar 3 ou mais limites de componentes por intermediários que apenas repassam o valor é prop drilling. Escolha a primeira estratégia aplicável: (1) leia o estado do servidor no TanStack Query ou o estado da URL no nuqs diretamente onde é consumido; (2) use os atoms Jotai ou Zustand do projeto apenas para estado de cliente realmente compartilhado; (3) componha componentes com `children` ou slots. Não mova estado do servidor/URL para uma store de cliente nem exija as três estratégias.
+- Rastreie todo o percurso do valor entre arquivos, do componente que o possui até aquele que o lê: cruzar 3 ou mais limites de componentes por intermediários que apenas repassam o valor é prop drilling. Escolha a primeira estratégia aplicável: (1) leia o estado do servidor no TanStack Query ou o estado da URL no nuqs diretamente onde é consumido; (2) componha componentes com `children` ou slots; (3) somente quando a composição não servir, use os atoms Jotai ou Zustand do projeto para estado de cliente realmente compartilhado. Não mova estado do servidor/URL para uma store de cliente nem exija as três estratégias.
 - Imports absolutos com `@/` obrigatório
 - Meta de FCP < 1s
 - Breakpoints responsivos: 320px, 768px, 1024px, 1440px
@@ -419,9 +421,10 @@ A referência de stack contém `stack.yaml` (a declaração estruturada e o cont
 - Observability-as-code: dashboards Grafana Jsonnet, CRD PrometheusRule, YAML OpenSLO, alertas SLO burn-rate
 - Meta-observabilidade: saúde própria do pipeline, desvio de relógio, guardrails de cardinalidade, matriz de retenção
 - Cobertura de sinais MELT+P: metrics, logs, traces, profiles, cost, audit, privacy
+- Chamadas a modelos de linguagem: tempo de resposta, tokens e erros, sem registrar prompts nem respostas
 - Migrações de pipeline de logs avaliadas com base no suporte upstream atual e nos requisitos do projeto
 
-**Quando NÃO usar:** Observabilidade de LLM ops / gen_ai (use Langfuse, Arize Phoenix, LangSmith, Braintrust), lineage de pipeline de dados (OpenLineage + Marquez, dbt test, Airflow lineage), telemetria de camada física IoT / datacenter (Nlyte, Sunbird, Device42), orquestração de chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), infraestrutura GPU / TPU (NVIDIA DCGM Exporter), cadeia de suprimento de software (sigstore, in-toto, SLSA), workflow de resposta a incidentes / paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), inspeção completa de pacotes TLS, scan de segurança ou testes de penetração (use oma-security; esta skill cobre apenas telemetria de segurança), configuração de único vendor já coberta pela skill própria daquele vendor.
+**Quando NÃO usar:** Versões de prompts, avaliações e pontuações de qualidade de aplicações LLM (use Langfuse, Arize Phoenix, LangSmith, Braintrust), lineage de pipeline de dados (OpenLineage + Marquez, dbt test, Airflow lineage), telemetria de camada física IoT / datacenter (Nlyte, Sunbird, Device42), orquestração de chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), infraestrutura GPU / TPU (NVIDIA DCGM Exporter), cadeia de suprimento de software (sigstore, in-toto, SLSA), workflow de resposta a incidentes / paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), inspeção completa de pacotes TLS, scan de segurança ou testes de penetração (use oma-security; esta skill cobre apenas telemetria de segurança), configuração de único vendor já coberta pela skill própria daquele vendor.
 
 **Regras principais:**
 - Classificar intenção antes de rotear: setup | migrate | investigate | alert | trace | tune | route
@@ -434,7 +437,7 @@ A referência de stack contém `stack.yaml` (a declaração estruturada e o cont
 - Aplicar a redação de PII e os controles de baggage cientes de sampling na coleta; verificar os requisitos de retenção, apagamento e auditoria do sistema de destino
 - Entregar configuração funcional ou propostas rotuladas explicitamente; scaffolds e verificações não confirmadas não contam como configuração concluída
 
-A matriz de cobertura tem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (multi-tenant, cross-application, SLO, release) e sete sinais (metrics, logs, traces, profiles, cost, audit, privacy).
+Os guias cobrem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (multi-tenant, cross-application, SLO, release) e sete sinais (metrics, logs, traces, profiles, cost, audit, privacy).
 
 ---
 
@@ -446,7 +449,7 @@ A matriz de cobertura tem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (
 
 **Quando NÃO usar:** Scans conduzidos por scanners, testes de penetração, validação de achados ou gates de CI de segurança (use oma-security), implementação inicial e novas funcionalidades (use os agentes de domínio).
 
-**Ordem de prioridade da revisão:** Segurança > Performance > Acessibilidade > Qualidade de Código.
+**Ordem da revisão:** segurança e correção, desempenho, acessibilidade, qualidade do código. O relatório é ordenado por severidade, qualquer que seja a área.
 
 **Níveis de severidade:**
 - **CRITICAL**: Brecha de segurança, risco de perda de dados
@@ -476,10 +479,10 @@ A matriz de cobertura tem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (
 **Regras principais:**
 - Identificar causa raiz, não apenas sintomas
 - Correção mínima: alterar apenas o necessário
-- Cada correção recebe um teste de regressão; reexecutá-lo com a verificação que falhava originalmente (vermelho antes da correção, verde depois)
+- Cada correção recebe um teste de regressão. Quando o usuário ou o workflow ativo pedir verificações, executá-lo com a verificação que falhava originalmente (vermelho antes da correção, verde depois); caso contrário, informar os comandos e reportá-los como não executados
 - Executar suítes mais amplas somente quando o usuário ou o workflow ativo exigir; caso contrário, reportá-las como não executadas
 - Buscar padrões similares em outros lugares
-- Documentar o bug em `.agents/results/bugs/`: o relatório condensado de `resources/debugging-checklist.md` ou o `resources/bug-report-template.md` completo para bugs Complex ou CRITICAL/HIGH
+- Escrever um relatório do bug em `.agents/results/bugs/` quando o usuário ou o workflow ativo pedir, ou para um bug CRITICAL/HIGH (modelo: `resources/bug-report-template.md`)
 
 **Ferramentas de inteligência de código usadas (Gortex ou Serena):**
 - `s.lsp.find_symbol` ou a navegação de símbolos do Gortex: localizar a função
@@ -512,21 +515,13 @@ A matriz de cobertura tem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (
 
 **Quando usar:** Funcionalidades complexas requerendo múltiplos agentes em paralelo, execução automatizada, implementação full-stack.
 
-**Padrões de configuração:**
+**Limites:** 3 agentes ao mesmo tempo, 3 tentativas por tarefa e 2 rodadas de revisão por mudança. Eles estão em `.agents/skills/_shared/core/dispatch.md`. Modelo, vendor e orçamento vêm da configuração do projeto.
 
-| Configuração | Padrão | Descrição |
-|--------------|--------|-----------|
-| MAX_PARALLEL | 3 | Máximo de subagentes concorrentes |
-| MAX_RECOVERY_ATTEMPTS | 3 | Total de novas tentativas e hipóteses de exploração por tarefa, incluindo a tentativa original |
-| POLL_INTERVAL | backoff limitado | Fallback usado apenas quando as notificações de conclusão não estão disponíveis (subagentes nativos do Claude Code retornam de forma síncrona) |
+**Fluxo:** os passos de [`/work`](./workflows.md#work): planejar → iniciar → esperar → verificar → mesclar → revisar → corrigir → relatar.
 
-Estes são padrões do workflow; as configurações de modelo, vendor, paralelismo e orçamento são resolvidas a partir da configuração do projeto.
+**Referências de tarefa:** Cada tarefa é comparada com as descrições das skills instaladas, e o coordenador seleciona as referências de que ela precisa. Uma skill correspondida com confiança é suficiente; o conjunto só se amplia quando a classificação é incerta ou quando uma dependência exige outro domínio. A seleção e o motivo são registrados no task board como notas do coordenador; o launcher não os impõe.
 
-**Fases do workflow:** Plan → References (selecionar referências por tarefa) → Setup (artefatos de sessão e de task board) → Execute (despachar tarefas prontas dentro de MAX_PARALLEL) → Monitor → Verify (loop de revisão) → Collect (claims e relatórios com escopo de execução).
-
-**Referências de tarefa:** Cada tarefa é comparada com as assinaturas de intenção das skills instaladas, e o coordenador seleciona as referências de que ela precisa. Uma skill correspondida com confiança é suficiente; o conjunto só se amplia quando a classificação é incerta ou quando uma dependência exige outro domínio. A seleção e o motivo são registrados no task board como notas do coordenador; o launcher não os impõe.
-
-**Loop de revisão agente-para-agente:** veja [Fluxo de orquestração](#orchestration-flow) para o diagrama e os limites do loop.
+**Loop de revisão agente-para-agente:** veja [Fluxo de orquestração](#orchestration-flow) para as verificações e os limites.
 
 **Evidência de sessão:** Registra correções relevantes e achados de revisão julgados quando útil, com causa, impacto e verificação. Não há pontuação de penalidade nem pausa acionada por pontuação.
 
@@ -593,7 +588,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 **Processo:**
 1. Resolver data ou janela de tempo a partir de entrada em linguagem natural (today, yesterday, last Monday, data explícita)
-2. Obter os dados da conversa com `oma recap --date YYYY-MM-DD --json` para um dia do calendário ou `oma recap --window 7d --json` para uma janela móvel (`1d`, `3d`, `7d`, `2w`, `30d`); restrinja com `--tool`
+2. Obter os dados da conversa com `oma recap --date YYYY-MM-DD --json` para um dia do calendário, com `--since YYYY-MM-DD --until YYYY-MM-DD` em vez de `--date` para um período de calendário como esta semana ou um intervalo de datas, ou `oma recap --window 7d --json` para uma janela móvel (`1d`, `3d`, `7d`, `2w`, `30d`); restrinja com `--tool`
 3. Agrupar por conteúdo (projetos e temas), não por ferramenta; uma janela de 3 dias ou mais agrupa por projeto em vez de por dia
 4. Extrair temas (funcionalidades trabalhadas, bugs corrigidos, ferramentas exploradas)
 5. Renderizar resumo temático diário/periódico
@@ -602,11 +597,11 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-hwp
 
-**Domínio:** Conversão de HWP / HWPX / HWPML (processador de texto coreano) para Markdown usando `kordoc`.
+**Domínio:** Conversão de HWP / HWPX / HWPML (processador de texto coreano) e DOCX / XLSX / PPTX para Markdown usando `kordoc`.
 
-**Quando usar:** Converter documentos HWP coreanos (`.hwp`, `.hwpx`, `.hwpml`) para Markdown, preparar documentos governamentais/empresariais coreanos para contexto de LLM ou RAG, extrair conteúdo estruturado (tabelas, cabeçalhos, listas, imagens, notas de rodapé, hyperlinks) de HWP.
+**Quando usar:** Converter documentos HWP (`.hwp`, `.hwpx`, `.hwpml`) e Office (`.docx`, `.xlsx`, `.pptx`) para Markdown, preparar documentos governamentais/empresariais coreanos para contexto de LLM ou RAG, extrair conteúdo estruturado (tabelas, cabeçalhos, listas, imagens, notas de rodapé, hyperlinks) desses arquivos.
 
-**Quando NÃO usar:** Arquivos PDF (use oma-pdf), XLSX/DOCX (fora de escopo), gerar/editar HWP (fora de escopo), arquivos já em texto (use a ferramenta Read diretamente).
+**Quando NÃO usar:** Arquivos PDF (use oma-pdf), criar/editar esses arquivos (fora de escopo), um PPTX que vai virar apresentação (use oma-slide), arquivos já em texto (use a ferramenta Read diretamente).
 
 **Regras principais:**
 - Use `bunx kordoc@latest` para executar (nenhuma instalação necessária); sempre passe `@latest` ou uma versão fixada
@@ -614,26 +609,25 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 - Se nenhum diretório de saída for especificado, a saída vai para o mesmo diretório da entrada
 - O kordoc cuida da preservação de estrutura (cabeçalhos, tabelas, tabelas aninhadas, notas de rodapé, hyperlinks, imagens)
 - As defesas de segurança (ZIP bomb, XXE, SSRF, XSS) são fornecidas pelo kordoc; não adicione as suas próprias
-- Para HWP criptografados ou bloqueados por DRM, reporte claramente a limitação ao usuário
-- Pós-processe com `resources/flatten-tables.ts` para converter blocos HTML `<table>` em tabelas pipe GFM e remover caracteres da Private Use Area da fonte Hancom
+- Para HWP protegido por senha, peça a senha; informe claramente ao usuário quando o arquivo estiver bloqueado por DRM
+- Grave as tabelas como tabelas pipe GFM com `--table-format gfm`
 
 ---
 
 ### oma-pdf
 
-**Domínio:** Conversão de PDF para Markdown usando `opendataloader-pdf`.
+**Domínio:** Conversão de PDF para Markdown usando `opendataloader-pdf`; digitalizações em coreano e inglês com `kordoc`.
 
 **Quando usar:** Converter documentos PDF para Markdown para contexto de LLM ou RAG, extrair conteúdo estruturado (tabelas, cabeçalhos, listas) de PDFs, preparar dados PDF para consumo por IA.
 
 **Quando NÃO usar:** Gerar/criar PDFs (use ferramentas documentais apropriadas), editar PDFs existentes (fora de escopo), leitura simples de arquivos já em texto (use a ferramenta Read diretamente).
 
 **Regras principais:**
-- Use `uvx opendataloader-pdf` para executar (nenhuma instalação necessária)
+- Use `uvx opendataloader-pdf` para executar; requer `uv` e Java 11 ou mais recente. Sem eles, um PDF com texto é convertido com `kordoc`, que pode perder títulos e a ordem de leitura de páginas com várias colunas
 - O formato de saída padrão é Markdown
 - Se nenhum diretório de saída for especificado, a saída vai para o mesmo diretório do PDF de entrada
 - Preserve a estrutura do documento (cabeçalhos, tabelas, listas, imagens)
-- Para PDFs escaneados, use o modo híbrido com OCR
-- Sempre execute `uvx mdformat` na saída para normalizar a formatação Markdown
+- Para PDFs escaneados, verifique primeiro o idioma: coreano e inglês com `kordoc --ocr-mode on`, outras escritas no modo híbrido
 - Valide se o Markdown de saída é legível e bem estruturado
 - Reporte quaisquer problemas de conversão (tabelas ausentes, texto distorcido) ao usuário
 
@@ -641,11 +635,11 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-academic-writing
 
-**Domínio:** Prosa acadêmica em inglês, pronta para publicação: redigir, revisar e auditar ensaios, relatórios, seções de análise, resumos executivos, conclusões e revisões de literatura.
+**Domínio:** Prosa acadêmica pronta para publicação, no idioma em que o trabalho é entregue: redigir, revisar e auditar ensaios, relatórios, seções de análise, resumos executivos, conclusões e revisões de literatura.
 
-**Quando usar:** Redigir ou revisar relatórios, ensaios e seções de análise acadêmica, escrever resumos executivos, conclusões ou revisões de literatura, reescrever prosa com aparência de IA em inglês natural, polir um texto para qualidade de topo (HD, A, top-band) e revisar variedade de frases, qualidade verbal, modalização e conformidade anti-IA.
+**Quando usar:** Redigir ou revisar relatórios, ensaios e seções de análise acadêmica, escrever resumos executivos, conclusões ou revisões de literatura, reescrever prosa com aparência de IA em prosa acadêmica natural, polir um texto para qualidade de topo (HD, A, top-band) e revisar variedade de frases, qualidade verbal, modalização e conformidade anti-IA.
 
-**Quando NÃO usar:** Tradução (use oma-translation), descoberta de fontes, coleta de citações ou busca bibliográfica (use oma-scholar), documentação de código/README/texto de referência de API (use a skill de domínio correspondente), texto informal ou de marketing e escrita acadêmica que não seja em inglês (redija em inglês e depois encaminhe para oma-translation).
+**Quando NÃO usar:** Tradução (use oma-translation), descoberta de fontes, coleta de citações ou busca bibliográfica (use oma-scholar), documentação de código/README/texto de referência de API (use a skill de domínio correspondente), texto informal ou de marketing.
 
 **Modos:** `draft` (título + prosa + Writing Notes + Claim-Evidence Map), `revise` (original + revisão + lista de mudanças), `review` (relatório PASS/FAIL de conformidade sobre estrutura de frases, qualidade verbal, anti-IA, especificidade, modalização, clareza de parágrafos, ritmo e alinhamento entre alegações e evidências).
 
@@ -673,11 +667,13 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 | Alvo | Engine padrão |
 |--------|----------------|
-| Código-fonte da aplicação ou diff de código-fonte | Deepsec (Cisco AI Deep SAST quando selecionado explicitamente) |
+| Código-fonte da aplicação ou diff de código-fonte | O agente lê o código (Cloudflare `security-audit`, Deepsec ou Cisco AI Deep SAST quando o usuário cita um deles ou aceita o custo) |
 | Diretório ou pacote de skill de agente | Cisco Skill Scanner |
 | Código-fonte, configuração ou servidor MCP | Cisco MCP Scanner |
 | Deploy de teste web (`web_runtime`, `pentest`) | Nenhum por padrão. ARTEX somente mediante pedido explícito, em uma plataforma fornecida e revisada pelo usuário |
-| Reprodução local delimitada | Método de validação da Cloudflare (sem rede externa) |
+| Reprodução local delimitada | Regras de sandbox da skill (sem rede externa) |
+
+**Cloudflare `security-audit` (opcional):** usada somente quando o usuário a cita ou aceita o custo, para revisar uma mudança ou fazer uma auditoria completa. Snyk e Socket a sinalizam, e a ferramenta `skills` se recusa a carregá-la. O Snyk a classifica como de alto risco porque as instruções mandam os revisores procurar chaves fixas no código (um valor pode então chegar ao modelo), ler texto escrito por um colaborador e alterar configurações na preparação do programa de agentes OMP. O Socket a classifica como crítica sem nenhum alerta listado, e o motivo não é público. Por isso o OMA a obtém com `git` em um único commit cujas instruções e scripts foram lidos antes; um commit mais novo só é usado depois que alguém lê o que mudou.
 
 **Regras principais:**
 - Um scan geral de repositório seleciona apenas o código-fonte; scans de skill, MCP e runtime não são adicionados por implicação
@@ -685,7 +681,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 - Um resultado com falha ou vazio nunca seleciona automaticamente outro engine, modelo ou analisador pago
 - Preserve e retome o estado existente de `.deepsec/`; nunca reinicialize para apagar uma execução com falha ou ruidosa
 - Uma chave ou ferramenta instalada não autoriza chamadas pagas nem um escopo mais amplo; reutilize a autorização existente conforme a política de execução compartilhada
-- Cada candidato único vai para um verificador novo que não o descobriu; `confirmed` exige prova observada de forma independente
+- Cada candidato único vai para um verificador novo que não o descobriu; `confirmed` significa que esse verificador leu o código e concorda, com a marca "not executed" até que uma execução o reproduza
 - Nenhum resultado estabelece que um alvo é seguro; um gate não pode passar enquanto verificações obrigatórias estiverem incompletas
 
 **Saída:** um `.agents/results/security/<run-id>/` por invocação com `run.json`, `findings.json` e `report.md` (além de `runtime.json` para execuções de runtime web e `gate.json` para CI).
@@ -713,11 +709,11 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-explanation
 
-**Domínio:** Explicações em HTML offline e autocontidas em dois modos: modo de mudança (um diff, PR, branch ou intervalo de commits, com contexto, intuição, percurso pelo código e um quiz de cinco perguntas) e modo de tema (um conceito, sistema ou pergunta como uma folha visual de uma página).
+**Domínio:** Explicações em HTML offline e autocontidas em dois modos: modo de mudança (um diff, PR, branch ou intervalo de commits, com contexto, intuição, percurso pelo código e um quiz de cinco perguntas) e modo de tema (um conceito, sistema ou pergunta como uma folha visual de uma página), além da rota condicional `understand-anything` para o projeto upstream [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything), para grafos de conhecimento de bases de código inteiras, dashboards interativos, guias de onboarding, fluxos de domínio e grafos wiki para LLM.
 
-**Quando usar:** Explicar um diff, pull request, branch ou intervalo de commits, ou um tema, sistema ou pergunta, como uma única página HTML que funciona offline.
+**Quando usar:** Explicar um diff, pull request, branch ou intervalo de commits, ou um tema, sistema ou pergunta, como uma única página HTML que funciona offline; ou explorar uma base de código, um domínio de negócio ou uma wiki para LLM como um grafo de conhecimento interativo com dashboard.
 
-**Workflow:** O modelo escreve um rascunho em Markdown; `oma explain render` o transforma em um único arquivo HTML em `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, e `oma explain validate` o verifica (corrigir e validar novamente no máximo 3 vezes). A página é aberta com `oma explain render --open`; uma abertura que falha não conta como falha. A ativação ocorre apenas por `/explain`, pela menção do nome da skill ou por delegação; a skill fica fora das dicas por palavra-chave.
+**Workflow:** Selecionar a rota HTML padrão ou a rota condicional `understand-anything` (registrada como `explain.route-selection`). Na rota HTML, o modelo escreve um rascunho em Markdown, `oma explain render` grava `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, `oma explain validate` o verifica (no máximo 3 loops de correção) e `oma explain render --open` o abre. Na rota `understand-anything`, `resources/understand-anything.md` seleciona um servidor MCP já conectado, um plugin instalado ou um checkout da versão revisada, exige consentimento antes de clonar, fazer o build e baixar o visualizador, e então executa a skill upstream `understand*` correspondente. A skill é ativada por `/explain`, pela menção do nome da skill ou por delegação; as dicas não vinculantes de skill só reagem a expressões específicas de explainer.
 
 **Quando NÃO usar:** Uma página documental comum, implementação de recurso em andamento ou deck de slides (use `oma-slide` para apresentações).
 
@@ -725,7 +721,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-image
 
-**Domínio:** Geração de imagens de IA com dispatch paralelo entre vendors e consciência de autenticação (Codex `gpt-image-2`, modelos da família Gemini “nano-banana” do Antigravity via `agy`, com o modelo exato selecionado internamente, Pollinations flux/zimage).
+**Domínio:** Geração de imagens de IA com o primeiro vendor pronto, ou com todos para comparar: Codex e Antigravity (`agy`), que escolhem o modelo por conta própria, e Pollinations.
 
 **Quando usar:** Gerar imagens, assets visuais, ilustrações, fotos de produto, concept art ou mockups; comparar saídas de vários modelos de imagem para o mesmo prompt; produzir imagens a partir de prompts em workflows de edição.
 
@@ -733,8 +729,8 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 **Regras principais:**
 - Resolva o brief: use os detalhes fornecidos e padrões criativos razoáveis e pergunte somente quando uma escolha ausente mudar o resultado de forma relevante. Um prompt ampliado não precisa de aprovação separada quando a geração já está autorizada
-- Dispatch com autenticação: execute apenas vendors autenticados; com `--vendor all`, todos os vendors solicitados precisam estar disponíveis
-- Proteção de custo: confirme antes de execuções com custo estimado ≥ $0.20 (`--yes`/`OMA_IMAGE_YES=1` ignora essa etapa); `pollinations` e `antigravity` são gratuitos por padrão
+- Um vendor por solicitação: `auto` usa o primeiro pronto e só passa ao próximo se ele falhar; `--vendor all` compara, e todos os vendors precisam estar disponíveis
+- Proteção de custo: confirme antes de execuções com custo estimado ≥ $0.20 (`--yes`/`OMA_IMAGE_YES=1` ignora essa etapa); `antigravity` não cobra por imagem, `pollinations` é pago com o saldo de pollen
 - Segurança de caminho: saídas fora de `$PWD` exigem `--allow-external-output`; `n` máximo = 5
 - Saídas registradas: toda execução grava `manifest.json` junto às imagens com prompt, vendor/modelo, entradas e metadados do artefato. Isso registra dados de reprodutibilidade, mas não promete pixels idênticos.
 - Encaminhe automaticamente imagens de referência anexadas com `--reference <path>` (codex/antigravity)
@@ -754,11 +750,11 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 **Regras principais:**
 - Execute detect-trap primeiro: nunca rode o mecanismo sem preflight (`--force` somente após reconfirmação explícita do usuário)
-- Um mecanismo, instalado como skill: `oma market resolve` lê a instalação feita pela skills CLI (ou uma versão fixada); `oma market update` o instala quando falta e o atualiza nos demais casos, depois que o usuário concorda
+- Um mecanismo, instalado como skill: `oma market resolve` lê a instalação feita pela skills CLI (ou uma versão fixada); `oma market update` instala a versão que a OMA revisou, ou leva a ela uma já instalada, depois que o usuário concorda
 - Siga literalmente o `SKILL.md` do mecanismo resolvido; a única substituição é `oma market run <args>` no lugar da chamada bruta `python3 scripts/last30days.py`
 - Nunca use somente WebSearch: sem mecanismo, sem Python 3.12+ ou com saída diferente de zero, pare e informe
 - Fontes que exigem chave só são ativadas pelo assistente de configuração upstream com consentimento do usuário; fontes ignoradas continuam visíveis no rodapé
-- Frameworks citam somente clusters do mecanismo. O badge do mecanismo é a primeira linha; o brief candidato é gravado primeiro e, depois, as LAWs 1–8 upstream e a auto-verificação de `resources/output-laws.md` precisam passar no arquivo gravado antes da entrega
+- Frameworks citam somente clusters do mecanismo. O badge do mecanismo é a primeira linha; o brief candidato é gravado primeiro e, depois, as LAWs upstream e a auto-verificação de `resources/output-laws.md` precisam passar no arquivo gravado antes da entrega
 - Um único brief por execução em `.agents/results/market/{topic-slug}-{YYYYMMDD}.md`; frameworks alternam automaticamente por intenção (pain/trend → SWOT, competitor → SWOT + Porter 5F, discovery → SWOT + PESTEL)
 
 **Workflow:** detect-trap → `oma market resolve` → leia o SKILL.md upstream → etapas upstream de pré-pesquisa (assistente de configuração, resolução de handle/subreddit, plano de consultas) → `oma market run … --emit=compact` → sintetize conforme o OUTPUT CONTRACT upstream → adicione as seções de frameworks entre o corpo do mecanismo e o rodapé do mecanismo → grave → faça a auto-verificação do arquivo gravado, corrija e verifique novamente.
@@ -767,7 +763,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-refactor
 
-**Domínio:** Refatoração que preserva comportamento: reestruturação incremental segura com foco em code smells/SATD/hotspots, redes de testes de caracterização e commits apenas de refatoração.
+**Domínio:** Refatoração que preserva comportamento: reestruturação incremental segura com foco em code smells/SATD/hotspots, redes de testes de caracterização e passos pequenos apenas de refatoração.
 
 **Quando usar:** Executar refatoração em arquivos ou módulos específicos (extrair, mover, renomear, decompor, alinhar idioms), refatoração preparatória antes de uma funcionalidade, recuperar um legado/brownfield (descoberta de seams e testes de caracterização), selecionar alvos por hotspot (churn × complexidade) ou auditar se o código está seguro para refatorar agora.
 
@@ -775,13 +771,13 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 **Regras principais:**
 - Preservação de comportamento: o contrato do consumidor, atento à Lei de Hyrum, é inviolável; tuning é efeito colateral, nunca objetivo
-- Verificável: nunca reestruture sem uma rede de segurança; se ela faltar ou for fraca, escreva primeiro testes de caracterização (golden-master) em commits separados
-- Incremental: uma transformação nomeada por commit; em falhas repetidas use Mikado (registre o pré-requisito, reverta completamente e recorra)
-- Separado (dois chapéus): nunca misture mudanças de comportamento em commits de refatoração (somente commits com tipo `refactor:`)
+- Verificável: nunca reestruture sem uma rede de segurança; se ela faltar ou for fraca, escreva primeiro testes de caracterização (golden-master) como um passo à parte
+- Incremental: uma transformação nomeada por passo; em falhas repetidas use Mikado (registre o pré-requisito, desfaça só este passo e recorra)
+- Separado (dois chapéus): nunca misture mudanças de comportamento em um passo de refatoração; commits (um `refactor:` por passo) só quando você pedir
 - Econômico: legibilidade é o objetivo dominante; não refatore código que será removido nem código frio com pouco churn
 - Desvio de convenção exige a rota de ADR do oma-architecture, não uma edição local; todas as métricas são proxies (Goodhart)
 
-**Workflow:** PREPARE (classifique green/brownfield, qualquer limite de tamanho já existente no projeto e ranking de hotspots) → ACQUIRE (leia o código com ferramentas de símbolos e colete métricas e sinais do git) → REASON (planeje a sequência de transformação atômica/expand-contract) → ACT (uma transformação engine-first) → VERIFY (rode novamente os testes sem mudanças → commit, ou reverta com Mikado; quando a execução de testes estiver descartada, pare antes da próxima transformação e reporte a aplicada como não verificada) → FINALIZE (delta de métricas e veredito de legibilidade).
+**Workflow:** PREPARE (classifique green/brownfield, qualquer limite de tamanho já existente no projeto e ranking de hotspots) → ACQUIRE (leia o código com ferramentas de símbolos e colete métricas e sinais do git) → REASON (planeje a sequência de transformação atômica/expand-contract) → ACT (uma transformação engine-first) → VERIFY (rode novamente os testes sem mudanças, ou desfaça o passo com Mikado; no início ele pergunta uma vez se pode rodar testes e, sem um sim, segue em frente e reporta cada passo como não verificado) → FINALIZE (delta de métricas e veredito de legibilidade).
 
 ---
 
@@ -802,7 +798,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 - As regras locais de geração e o lint acompanham a compatibilidade de produção, não o schema canônico completo da v0.9; `resources/canonical-delta.md` cobre a diferença ao importar ou fazer lint de um registro de terceiros
 - Claims com evidência usam `supported_by`; definições e questões em aberto podem ficar ancoradas na fonte. `oma scholar lint` avisa abaixo de 1.5 relações por statement, mas a proporção é um diagnóstico, não uma cota
 - Valide antes de compartilhar (`oma scholar lint`); use `--lenient` para sidecars de terceiros
-- knows.academy → fallback para OpenAlex em artigos antigos ou anteriores a 2026; a API proxy pública não exige autenticação
+- knows.academy e OpenAlex são consultados juntos, então artigos antigos ou que não são de 2026 também são encontrados; a API proxy pública não exige autenticação
 
 **Workflow:** PREPARE (modo + fonte) → ACQUIRE (metadados, seções ou texto local) → REASON (extraia claims, evidências e relações) → ACT (gere/linte/revise/analise/compare/busque) → VERIFY (schema, enums, IDs e relações) → FINALIZE (sidecar/relatório/resumo com ressalvas).
 
@@ -810,20 +806,20 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 
 ### oma-skill-creation
 
-**Domínio:** Criar e validar skills OMA no formato Markdown SSL-lite (Scheduling / Structural Flow / Logical Operations / References).
+**Domínio:** Escrever e verificar skills OMA.
 
-**Quando usar:** Criar uma skill nova em `.agents/skills/{name}/SKILL.md`, atualizar uma skill existente para o formato SSL-lite, adicionar um caminho canônico de comando ou workflow a uma skill intensiva em execução, auditar se a skill tem roteamento, execução, validação e recuperação suficientes e decidir se exemplos pertencem ao corpo ou a `resources/`.
+**Quando usar:** Criar uma skill nova em `.agents/skills/{name}/SKILL.md`, revisar uma existente, auditar se a skill tem roteamento, execução, validação e recuperação suficientes e decidir o que fica em `SKILL.md` e o que vai para `resources/`.
 
 **Quando NÃO usar:** Instalar skills de terceiros em `$CODEX_HOME/skills` (externo), criar um pacote de plugin Codex (externo), escrever um plano geral de projeto que não seja sobre autoria de skills (use oma-pm) ou editar diretamente código de produto, infraestrutura, frontend, backend ou mobile (use a skill especialista correspondente).
 
 **Regras principais:**
-- Mantenha exatamente as quatro seções de nível superior: Scheduling, Structural Flow, Logical Operations, References
+- Escreva apenas o que um modelo não consegue saber sozinho: caminhos, comandos, marcadores, configurações, decisões do projeto; sem títulos fixos
 - Preserve frontmatter YAML com `name` e `description` claros; execute `oma skill audit` depois de editar a descrição (aviso em ≥ 60%, falha em ≥ 75% de colisão de cosseno TF-IDF)
-- Inclua limites concretos de `When NOT to use` com rotas para skills adjacentes
-- Adicione exatamente um caminho canônico inline (`Canonical command path` para comandos frágeis/repetíveis, `Canonical workflow path` para fluxos de julgamento/pesquisa)
-- Coloque detalhes longos específicos de variantes em `resources/`, não no corpo principal; não crie README/changelog/docs de instalação dentro de uma skill
+- Nomeie a skill vizinha que assume o trabalho
+- Escreva um único procedimento na ordem em que ele é executado, com os arquivos, comandos e saídas reais
+- Coloque detalhes longos ou raros em `resources/` e cite cada arquivo uma vez, com o caso que precisa dele; não crie README/changelog/docs de instalação dentro de uma skill
 
-**Workflow:** PREPARE (propósito, gatilhos, limites, entradas/saídas e dependências) → ACQUIRE (leia 1-3 skills análogas e convenções) → REASON (inline vs `resources/`) → ACT (redija a partir do template SSL-lite) → VERIFY (checagens estruturais, de roteamento, execução e formatação) → FINALIZE (arquivos alterados e relatório de validação).
+**Workflow:** ler a skill e o que ela carrega → escrever `name` e `description` → escrever um procedimento com suas ramificações e falhas → mover detalhes longos para `resources/` → executar `oma skill lint` e `oma skill audit` → relatar as mudanças e o que continua em aberto.
 
 ---
 
@@ -838,13 +834,13 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 **Regras principais:**
 - A skill escreve o HTML; a CLI faz todo o resto (scaffold, validate, bundle, export)
 - Use somente assets locais: sem URLs remotas em `<img src>`/`<video src>`, apenas `./assets/<file>`
-- Para CJK, a fonte Pretendard é obrigatória em qualquer slide coreano, japonês ou chinês
-- O wrapper `prefers-reduced-motion`, estados de foco visíveis e a estrutura canônica de slide são obrigatórios em todos os slides: `oma slide validate` mede cada `.slide` dentro de `.deck-stage` como o quadro de 1920×1080, sem opt-out por slide ou por elemento
+- Para CJK, uma fonte do idioma do slide é obrigatória: Pretendard para coreano, Pretendard JP ou Noto Sans JP para japonês, Noto Sans SC ou TC para chinês
+- Estados de foco visíveis e a estrutura canônica de slide são obrigatórios em todos os slides: `oma slide validate` mede cada `.slide` dentro de `.deck-stage` como o quadro de 1920×1080, sem opt-out por slide ou por elemento
 - No máximo 3 iterações de auto-fix na validação; depois apresente o diff ao usuário
 - Encaminhe geração de imagens para oma-image; o Canva MCP é opcional e só é provisionado automaticamente com consentimento explícito do usuário
-- `native-pptx`: carrega o ppt-master do catálogo de skills do runtime ou com `bunx skills use hugohe3/ppt-master@ppt-master`, nunca o modifica, instala seus pacotes Python somente com consentimento e segue os gates próprios dele
+- `native-pptx`: carrega o ppt-master ([uma cópia instalada ou a versão revisada](./skills.md#skills-from-other-repositories)), nunca o modifica, instala seus pacotes Python somente com consentimento e segue os gates próprios dele
 
-**CLI:** `oma slide create` (scaffold do workspace), `oma slide style get` (buscar um arquivo de estilo), `oma slide asset fetch-video` (download de vídeo), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` e `oma slide doctor`.
+**CLI:** `oma slide create` (scaffold do workspace), `oma slide style get` (mostrar um estilo), `oma slide asset fetch-video` (download de vídeo), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` e `oma slide doctor`.
 
 **Workflow:** 7 fases — DETECT (rota + modo), DISCOVER (reutilize o propósito, o público, a quantidade de slides e os assets fornecidos; uma única pergunta agrupada somente para escolhas ausentes que afetem o deck de forma relevante), STYLE (o estilo fornecido, as convenções do deck existente ou um preset adequado; 3 previews ao vivo somente quando a exploração de estilo for solicitada ou quando a direção for uma escolha relevante em aberto), GENERATE (`slide-NN.html` em 1920×1080), VALIDATE (`oma slide validate`, ≤3 loops de auto-fix), REVIEW (viewer e editor bbox opcional), DELIVER (`bundle` + exportação opcional para PDF/PNG/PPTX).
 
@@ -861,7 +857,7 @@ Estes são padrões do workflow; as configurações de modelo, vendor, paralelis
 **Regras principais:**
 - Encaminhe o trabalho com clipes existentes para a referência de processamento de mídia antes da seleção de modo de criação/provider; essas operações usam ferramentas instaladas, não um novo modo de geração da CLI
 - A configuração de providers é opcional por chave para fallbacks de assets compatíveis. O provider de stock (Pexels) só é alcançado com `--visual stock` e a respectiva chave de ambiente; caso contrário, os visuais são stills do `oma-image`, que não exigem chave. Uma falha do compositor nunca é substituída por um vídeo fallback
-- Um frame do `oma-slide` só é usado em uma cena cujo `visual.ref` é um diretório de deck existente; o provider não gera um deck, e uma cena de slide sem deck renderiza um placeholder
+- Um frame do `oma-slide` só é usado em uma cena cujo `visual.ref` é um diretório de deck existente; o provider não gera um deck, e uma cena sem deck recebe uma imagem estática do `oma-image`
 - A criação usa a proteção de custo em ≥ `$0.20` (`--yes`/`OMA_VIDEO_YES=1` para trabalho pago já autorizado) e limites de 180 s de duração / 40 cenas; essas configurações ficam em `video:` no `.agents/oma-config.yaml`
 - Entradas de render são registradas em `render-spec.json`, junto com assets, seed e Pretendard incorporado; `OMA_VIDEO_MOCK=1` é um harness de teste para fixtures golden, não uma entrega ao usuário
 - A captura de demonstração é feita por uma pessoa; `--source web --url` fornece contexto e não inicia a gravação nem automatiza o login. Mascare tokens de URL em logs/manifest
@@ -876,31 +872,31 @@ Clipes existentes usam a inspeção de stream/PTS da fonte, critérios explícit
 
 ### oma-voice
 
-**Domínio:** Geração e transcrição de fala locais por meio do Voicebox, além de conversão de áudio existente, ajuste de duração e processamento de loudness com FFmpeg.
+**Domínio:** Geração e transcrição de fala locais por meio do Voicebox ou do VoiceStudio, além de conversão de áudio existente, ajuste de duração e processamento de loudness com FFmpeg.
 
 **Quando usar:** Gerar áudio curto de notificação para conclusão ou bloqueio de tarefa de agente, produzir voiceover/narração/assets de áudio (mp3 ou wav), transcrever arquivos de áudio locais (mp3, wav, m4a, webm, flac) para Markdown e comparar perfis de voz executando o mesmo texto novamente com ids de perfil diferentes.
 
 Use também para ajustar uma fala existente a uma janela solicitada, fazer resampling, converter canais e aplicar perfis de loudness solicitados. O posicionamento no vídeo continua com o oma-video.
 
-**Quando NÃO usar:** TTS em cloud ou vozes multilíngues de alta fidelidade em cloud, ditado em tempo real pelo microfone do terminal (use o ditado por hotkey do Voicebox), upload de amostra de clonagem ou criação de perfil (feito na UI desktop do Voicebox), vídeo/música/design de som.
+**Quando NÃO usar:** TTS em cloud ou vozes multilíngues de alta fidelidade em cloud, ditado em tempo real pelo microfone do terminal (use o ditado por hotkey do Voicebox), clonar uma voz sem a permissão do dono, vídeo/música/design de som.
 
 **Regras principais:**
-- O Voicebox é obrigatório para geração/transcrição; o processamento de áudio existente dispensa as verificações de saúde, de perfil e de modelo dele
+- Arquivos de fala e transcrições saem de `oma voice say` e `oma voice transcribe` com o Voicebox ou o VoiceStudio (`voice.backend`); o processamento de áudio existente não precisa de backend, perfil nem modelo
 - Um perfil é obrigatório apenas para TTS; a transcrição e o processamento de arquivos locais não exigem um
-- Limites de tamanho: TTS aceita no máximo 5000 caracteres por chamada, STT aceita 30 minutos; v1 não faz chunking automático
+- Limites de tamanho: uma notificação falada é cortada em 240 caracteres; um arquivo de fala aceita até 50.000 caracteres no Voicebox, que divide sozinho textos longos, e 4.096 por chamada no VoiceStudio; STT aceita 30 minutos
 - Transparência de invocação automática: notificações só disparam quando a tarefa excede `auto_notify_after_sec` (padrão 60s); sempre anuncie a intenção em uma linha
 - Um caminho de saída solicitado explicitamente autoriza esse destino; esclareça a substituição ambígua de arquivos não relacionados. Uma chamada interrompida não grava saída parcial
 - Áudios e transcrições persistidos incluem um manifest; o processamento registra dados reais de fonte/operação, sem ids de geração inventados
 
-**Workflow:** PREPARE (valide texto/áudio/idioma/caminho/perfil) → ACQUIRE (esclareça uma vez se faltar algum sinal) → ACT (MCP `voicebox_speak` ou `voicebox_transcribe`) → VERIFY (presença de áudio/transcrição e campos do manifest) → FINALIZE (grave `manifest.json` e informe o caminho).
+**Workflow:** PREPARE (valide texto/áudio/idioma/caminho/perfil) → ACQUIRE (esclareça uma vez se faltar algum sinal) → ACT (um arquivo com `oma voice say` ou `oma voice transcribe`, uma notificação falada com MCP `voicebox_speak`) → VERIFY (presença de áudio/transcrição) → FINALIZE (informe o caminho).
 
-Solicitações sobre arquivos existentes são encaminhadas ao processamento local antes desta sequência do Voicebox. Preserve o áudio bruto, derive as metas de andamento e de loudness a partir da entrega solicitada e mantenha as medições técnicas separadas da naturalidade da fala, que não é avaliada.
+Solicitações sobre arquivos existentes são encaminhadas ao processamento local antes desta sequência. Preserve o áudio bruto, derive as metas de andamento e de loudness a partir da entrega solicitada e mantenha as medições técnicas separadas da naturalidade da fala, que não é avaliada.
 
 ---
 
 ## Autorização e clarificação {#charter-preflight-charter_check}
 
-Os agentes não imprimem um bloco fixo de preflight. Toda definição em `.agents/agents/` remete a `.agents/skills/_shared/core/execution-policy.md`, que `oma agent spawn` injeta no prompt de cada subagente junto com `.agents/skills/_shared/runtime/result-contract.md`.
+Os agentes não imprimem um bloco fixo de preflight. Todo arquivo de agente que o OMA escreve em um projeto indica `.agents/skills/_shared/core/execution-policy.md` e `.agents/skills/_shared/runtime/result-contract.md`, e `oma agent spawn` injeta os dois no prompt de cada subagente.
 
 | Situação | O que o agente faz |
 |-----------|---------------------|
@@ -915,7 +911,7 @@ Um subagente iniciado por spawn não pode perguntar diretamente ao usuário. Ele
 
 ## Carregamento de skills {#two-layer-skill-loading}
 
-Um agente lê por inteiro o SKILL.md da skill responsável e lê os arquivos de `resources/` um de cada vez, somente quando a tarefa atende ao gatilho declarado de cada arquivo: seções do checklist para verificações ainda não resolvidas, um playbook de erros somente após uma falha observada, `common-checklist.md` somente para uma revisão ampla entre domínios. A dificuldade define um orçamento flexível de tamanho; ela nunca acrescenta skills nem checklists completos. Consulte [Skills](./skills.md) para o modelo de carregamento e [Carregamento de recursos por tarefa](./skills.md#resource-loading-by-task).
+Um agente lê por inteiro o SKILL.md da skill responsável e lê os arquivos de `resources/` um de cada vez, somente quando a tarefa atende ao gatilho declarado de cada arquivo: seções do checklist para verificações ainda não resolvidas e um playbook de erros somente após uma falha observada. Consulte [Skills](./skills.md) para o modelo de carregamento e [Carregamento de recursos por tarefa](./skills.md#resource-loading-by-task).
 
 ---
 
@@ -963,45 +959,25 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 Ao executar um workflow multiagente (`/work`):
 
 1. **O agente PM** decompõe a solicitação em tarefas com tiers numéricos de prioridade (`1` = sem dependências; tiers menores rodam primeiro), dependências e critérios de aceitação. Um plano existente válido é reutilizado
-2. **Sessão inicializada**: ID de sessão gerado, referências por tarefa selecionadas e `orchestrator-session-{sessionId}.md` e `task-board-{sessionId}.md` criados no armazenamento de memória configurado
-3. **Tarefas do tier 1** são iniciadas em paralelo (até MAX_PARALLEL agentes simultâneos)
-4. **Progresso monitorado**: o orquestrador prefere as notificações de conclusão do host; em execuções de `oma agent spawn` sem elas, um coordenador consulta os arquivos com escopo de execução `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` que mudaram, com backoff limitado. Subagentes nativos do Claude Code retornam de forma síncrona
+2. **Sessão inicializada**: ID de sessão gerado, referências por tarefa selecionadas e `session-work-{sessionId}.md` e `task-board-{sessionId}.md` criados no armazenamento de memória configurado
+3. **Tarefas do tier 1** são iniciadas em paralelo (até 3 agentes simultâneos)
+4. **Espera**: o coordenador espera a mensagem de que um agente terminou. Somente quando o host não envia nenhuma, consulta `oma agent status` em intervalos crescentes
 5. **Tiers seguintes** são iniciados quando suas dependências são concluídas
-6. **O loop de revisão** roda para cada agente concluído (veja abaixo)
+6. **Verificar, mesclar, revisar**: cada resultado é verificado, o trabalho é mesclado e o resultado mesclado é revisado uma vez (veja abaixo)
 7. **Resultados coletados** dos arquivos de resultado com escopo de execução e dos claims estruturados
 8. **Relatório final** com resumo da sessão, arquivos alterados e problemas restantes
 
 ### Loop de revisão agente-para-agente {#agent-to-agent-review-loop}
 
-Fonte: `.agents/skills/oma-orchestration/SKILL.md` (PHASE 4.5).
+Cada tarefa concluída é verificada primeiro: seu recibo com as verificações obrigatórias do plano e depois `oma verify agent` para escopo, segredos e verificações do papel. Essas verificações são mecânicas. A qualidade do design e os critérios de aceitação são julgados em uma única revisão de QA do resultado mesclado, porque os agentes tendem a superestimar a própria saída. Achados CRITICAL e HIGH voltam ao responsável pelo código; achados MEDIUM vão para o relatório.
 
-```mermaid
-flowchart TD
-    done["Agent completes work"] --> self["1. Mechanical self-check: lint, type-check, tests, diff scope"]
-    self --> supported{"Automated verify supported for this agent type?"}
-    supported -->|"backend, frontend, mobile, qa, debug, pm"| verify["2. oma verify agent"]
-    supported -->|"db, refactor, architecture, tf-infra, docs"| skip["Record SKIP"]
-    verify -->|PASS| review["3. QA cross-review"]
-    skip --> review
-    verify -->|FAIL| fix["Agent fixes from the feedback"]
-    review -->|FAIL| fix
-    fix --> self
-    review -->|PASS| accept["Accept result"]
-```
-
-A auto-verificação é apenas mecânica. A qualidade do design e os critérios de aceitação são julgados na revisão cruzada do QA, porque os agentes tendem a superestimar a própria saída.
-
-| Contador | Máx. | Ao exceder |
-|---------|-----|-------------|
-| Ciclos de auto-verificação e correção | 3 | Escalar para a revisão cruzada de qualquer forma |
-| Rejeições na revisão cruzada | 2 | Reportar ao usuário com o histórico de revisões |
-| Total de iterações do loop | 5 | Parar a recuperação; preservar as verificações com falha e retornar `partial` ou `failed` |
+Os limites estão em `.agents/skills/_shared/core/dispatch.md`. Uma tarefa tem 3 tentativas, e novas tentativas e hipóteses de exploração contam: `oma agent begin` e `oma agent spawn` recusam a próxima. Uma mudança tem 2 rodadas de revisão, contadas por [`oma goal cycle`](../cli-interfaces/commands.md#goal-cycle); depois disso, a execução reporta a você. Ao atingir um limite, ela mantém os resultados e as verificações que falharam e reporta `partial` ou `failed`. [`/work`](./workflows.md#work) mostra os passos em um diagrama.
 
 ---
 
 ## Definições de agentes {#agent-definitions}
 
-`.agents/agents/` contém as definições de subagentes versionadas que são a fonte de verdade, uma por papel na tabela de [Papéis de dispatch](#dispatch-roles). Cada arquivo define a identidade do agente e `skills:`, uma seção de protocolo de execução que aponta para a política de execução e o contrato de resultado compartilhados, e as regras do domínio; alguns acrescentam um resumo da arquitetura ou do processo. Eles são usados ao iniciar subagentes pela ferramenta Task/Agent (Claude Code) ou pela CLI, e o OMA os projeta nos [arquivos de agentes nativos](#native-agent-files) de cada runtime.
+`.agents/agents/` contém as definições de subagentes versionadas que são a fonte de verdade, uma por papel na tabela de [Papéis de dispatch](#dispatch-roles). Cada arquivo define a identidade do agente e `skills:`, o que o relatório contém, e as regras do domínio; alguns acrescentam um resumo da arquitetura ou do processo. O OMA termina cada arquivo que escreve em um projeto a partir delas com a linha que indica a política de execução e o contrato de resultado compartilhados. Eles são usados ao iniciar subagentes pela ferramenta Task/Agent (Claude Code) ou pela CLI, e o OMA os projeta nos [arquivos de agentes nativos](#native-agent-files) de cada runtime.
 
 ---
 
@@ -1011,10 +987,10 @@ Durante sessões de orquestração, os agentes coordenam por arquivos de memóri
 
 | Arquivo | Proprietário | Finalidade | Outros |
 |------|-------|---------|--------|
-| `orchestrator-session-{sessionId}.md` | Orchestrator | ID da sessão, status, hora de início e rastreamento de fases | Somente leitura |
+| `session-{workflow}-{sessionId}.md` | Orchestrator | ID da sessão, status, hora de início e rastreamento de fases | Somente leitura |
 | `task-board-{sessionId}.md` | Orchestrator | Atribuições de tarefas, prioridades e atualizações de status | Somente leitura |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Essa execução | Progresso turno a turno: ações, arquivos lidos/modificados e status atual | Lido pelo orquestrador |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Essa execução | Saída final: status (completed/failed), resumo, arquivos alterados e checklist dos critérios de aceitação | Lido pelo orquestrador |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Essa execução | Uma entrada quando algo mudou: uma parte concluída, um bloqueio, outra abordagem | Lido pelo orquestrador |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Essa execução | Saída final: status (completed/failed), resumo, arquivos alterados e checklist dos critérios de aceitação | Lido pelo orquestrador |
 | `session-metrics-{sessionId}.md` | Orchestrator | Evidência de sessão opcional: correções relevantes, retrabalho e achados de revisão julgados | Lido pelo QA |
 | `lessons-{sessionId}.md` | Orchestrator | Lições da sessão baseadas em evidências | Lido por todos |
 | `experiment-ledger-{sessionId}.md` | Orchestrator/QA | Evidências de experimentos reais | Lido por todos |

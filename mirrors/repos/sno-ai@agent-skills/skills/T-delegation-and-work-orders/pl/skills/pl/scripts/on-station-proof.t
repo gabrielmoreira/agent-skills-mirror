@@ -15,7 +15,7 @@ for d in "$script_dir/../../../../cos/skills/cos/scripts" "$script_dir/../../cos
 done
 [[ -n "$cos_claim" ]] || { echo 'SKIP: cos skill not installed'; exit 0; }
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 host="$(hostname)"
 export HOME="$root/home" SNO_REACH_ROOT="$root/reach"
 export PL_REGISTRY="$root/registry.tsv"

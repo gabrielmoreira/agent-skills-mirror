@@ -166,9 +166,10 @@ def validate(path: Path) -> list[str]:
     positions: list[int] = []
     for heading in SECTIONS:
         marker = f"## {heading}"
-        count = text.count(marker)
-        require(count == 1, f"expected one {marker} section, found {count}", errors)
-        positions.append(text.find(marker))
+        # At a line start only: a "### Falsifiers ..." subheading is not a second section.
+        found = [match.start() for match in re.finditer(rf"^{re.escape(marker)}", text, re.MULTILINE)]
+        require(len(found) == 1, f"expected one {marker} section, found {len(found)}", errors)
+        positions.append(found[0] if found else -1)
         require(bool(section_content(text, heading)), f"{marker} must not be empty", errors)
     require(positions == sorted(positions) and all(position >= 0 for position in positions), "required sections are out of order", errors)
     require("?" not in re.sub(r"https?://\S+", "", text), "report must not contain questions", errors)

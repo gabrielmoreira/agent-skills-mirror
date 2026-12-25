@@ -11,7 +11,9 @@ workstation they run on: the shared memory, agent-to-agent messaging (Sno Reach)
 and the `sno` command the skills call.
 
 Review and takeover select from `claude-code`, `codex`, `agy`, `grok`, `hermes`, `opencode` using
-`${XDG_CONFIG_HOME:-~/.config}/sno/agent-harness-routing.toml`. Review requires another vendor. Takeover may stay on the same vendor.
+`${XDG_CONFIG_HOME:-~/.config}/sno/agent-harness-routing.toml`. Review requires another vendor. Takeover may stay on the same vendor. Under the default route, `peer-review`
+orders reviewers by whose earlier findings proved real, sends the next round to one that has not read the work,
+and moves to the next reviewer when one has no quota, fails or gives no verdict.
 
 ## Read first
 

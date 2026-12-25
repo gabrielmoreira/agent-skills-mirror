@@ -11,7 +11,7 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
-| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns an artifact) |
+| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor, a [read-only preview in the desktop app](claude-code/README.md#claude-code-sessions-in-the-desktop-app) with MCP Apps | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns an artifact) |
 | [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser, then press **Send comments** on the card or ask Claude to read the thread with `ArtifactComments` |
 | [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks, a [read-only preview in Codex Desktop](codex/README.md#the-card-in-the-conversation) with MCP Apps | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
 | [`cursor/`](cursor/README.md) | Cursor (editor) | MCP tools, skill, hooks | at session start, after each tool call, and at the end of a turn as a follow-up message |
@@ -84,8 +84,11 @@ https://<site>/t/<id>` installs one from its page on a site, through that site's
 `marketplace add` adds a list of types someone keeps, whose entries `types search` finds and `types install
 <slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)).
 
-On the home page, a template's start form shows the prompt it makes of what the person filled in (**Copy prompt**), and
-its details have **Ask your agent**, a prompt with the template and the language only. Either names a marketplace's
+On the home page, a template's start form makes the artifact and hands it to the agent the person picks (**Hand to**): an
+open session, a new one, or the app opened with the message typed in (Claude Desktop, Claude Code in a terminal, Codex).
+In the app's side panel it posts the message into the conversation (**Start in this conversation**). The form also shows
+the prompt it makes of what the person filled in (**Copy prompt**), and a template's details have **Ask your agent**, a
+prompt with the template and the language only. Either names a marketplace's
 template by its address `open-artifacts://type/<slug>@<marketplace>`. The agent creates with that exact `type_url`.
 For a missing template it gets `type_missing` with `current.install_url`, the home page link where the person installs
 it. The prompt also says the language of the artifact and reply. With **Auto**, the agent follows the
@@ -719,13 +722,13 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   started with `--no-workspace` (below).
   The `--harness` it names wins over the session variables of other agent apps (`CLAUDECODE`, `CODEX_THREAD_ID`), which
   an app started from inside another agent's session inherits.
-- With MCP Apps, [Claude Desktop](claude-code/README.md#claude-desktop), [Codex Desktop](codex/README.md#the-card-in-the-conversation)
+- With MCP Apps, [Claude Desktop](claude-code/README.md#claude-desktop) (chat and Claude Code sessions), [Codex Desktop](codex/README.md#the-card-in-the-conversation)
   and the [GitHub Copilot desktop app](copilot/README.md#github-copilot-desktop-app) share a read-only preview card.
   [OpenCode Desktop](opencode/README.md#optional-preview-cards-in-opencode-desktop) adds it alongside the native
   tools when you enable `experimental.mcp_apps` and the plugin's `options.preview`.
   The agent calls `ShowArtifact {url}`. Only the card calls `ArtifactPreview`, for a picture of each page (slides,
   artboards, whiteboard pages, tabs, scenes, or a screen at a time) and for chart data; it takes a new one when the
-  artifact changed. **Send comments** asks the agent to read the comments when there are any, and shows the message to
+  artifact changed (in Claude Code sessions, when you press **Refresh**). **Send comments** asks the agent to read the comments when there are any, and shows the message to
   copy where the app takes none. Use **Open in browser** for editing, comments and the full dashboard; in the ChatGPT app, which
   opens no page of this computer from a card, the daemon opens it.
   Clients that do not declare MCP Apps, including CLI sessions without a UI, get neither tool.

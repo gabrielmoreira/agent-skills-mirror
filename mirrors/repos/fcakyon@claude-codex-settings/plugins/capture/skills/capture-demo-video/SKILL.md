@@ -7,24 +7,90 @@ description: This skill should be used when the user asks to "record a demo", "c
 
 Record the actual product flow. Identify what the reviewer needs to see with [Plan a Demo](../plan-demo/SKILL.md), then prepare the recorder with [Cirro Setup](../cirro-setup/SKILL.md).
 
-For a single-skill ZIP install, get the companion instructions and lock from [Cirro Setup](https://github.com/fcakyon/claude-codex-settings/tree/main/plugins/capture/skills/cirro-setup).
+For a single-skill ZIP install, get the companion instructions and lock from [Cirro Setup](https://github.com/fcakyon/claude-codex-settings/tree/main/plugins/capture/skills/cirro-setup) and pass `cirroPath`.
 
-- For Playwright Chromium, import `createCdpCirroSession` from `scripts/cdp-cirro-recorder.mjs`. It calibrates the window (with a viewport fallback on `headless-shell`), runs the repaint tick, requires frames to match the viewport, writes `concat.txt` from unclipped frame durations, records the full pointer path, click and hold events at their actual times, writes frames with bounded concurrency, and samples up to 12 click, zoom and reveal moments with `sampleFrames` (`contactSheet.maxFrames` changes the cap).
-- Pick a style with `preset`: a `PRESETS` name (`pr`, `landing`, `docs`, `social`, `terminal`), or `{ base, ...overrides }`, which `resolvePreset` merges into nested `pacing`, `autoZoom`, `stage` and `gif` settings. Without a preset `createCdpCirroSession` stays unstaged with a fixed dwell, while `wrapNativeRecording` defaults to `pr`.
-- Pass `autoStart: false`, load the page with `goto` or `setContent`, then `await session.startCapture()`. It waits for fonts and a fresh paint, so frame 0 is the page instead of a blank `about:blank` frame, and repeated calls share one start.
-- `pr`, `landing` and `docs` hold each `moveAndClick`, `doubleClick` and `hover` until the revealed content is readable: a playing video's cycle, short CSS and Web Animations, and reading time at about 220 words per minute (`pacing.readingWpm`). Pass `waitForContent` with the revealed panel's selector or locator to scope the wait, or call `session.waitForContentReady(target)` before switching tabs or views. On its own, an explicit `dwellMs` replaces the automatic wait. Passed with `waitForContent`, it sets the wait's minimum.
-- `autoZoom` punches in on compact controls and stays wide on wide targets. When a tab, modal or trigger opens a larger area, pass `focus` with that area's selector or locator so the camera frames it whole, and call `markWideZone({ x, y, width, height })` for regions that must stay wide, so the lower half of an animated tab, modal or wide section is never cropped.
-- Hide secrets with `redact(targets)`. Selectors and locators default to `mode: "placeholder"`: matched text, field values and field placeholders become realistic stand-ins from `REDACTION_PLACEHOLDERS` (`alex@example.com`, `+1 (555) 010-0199`, `$42.00`, `sk_example_00000000`, `ID-000000`) and stay in sync as the DOM changes, with no black boxes. Pass `placeholder` as a string, `{ type }` or a map of custom placeholders. Fixed rects, `<canvas>`, `<img>` and `<video>` targets, and `mode: "mask"` get opaque masks, and only masks take a `startMs` and `endMs` window. Use synthetic accounts and forms. Replacing an input changes the value a form can submit. Call `redact` before `startCapture`, because frames from before a later call fall back to a mask.
-- `autoRedact` is off by default. `autoRedact: "pii"` (or `true`) swaps emails, phones, prices, keys and tokens, cards, IDs, IPs and home paths across every page and fills each `[data-redact]` element (`data-redact="email"` picks its type), while `autoRedact: "mask"` boxes every `[data-redact]` element. `replacePiiText(text)` applies the same swaps to any string.
+## Record a web page
+
+Start from this script. It covers most takes without reading the recorder's source, and needs `npm i playwright-core` beside it and an installed Chrome. `<this skill>` is the full path of this folder, with forward slashes on Windows too.
+
+```js
+import { chromium } from "playwright-core";
+import { recordDemo } from "file://<this skill>/scripts/cdp-cirro-recorder.mjs";
+
+const browser = await chromium.launch({ channel: "chrome" });
+try {
+  const { mp4, contactSheet } = await recordDemo(
+    browser,
+    {
+      url: "http://127.0.0.1:3000/settings",
+      storageState: "signed-in.json", // Playwright cookies and localStorage, when the page needs an account
+      open: ({ page }) => page.getByRole("heading", { name: "Settings" }).waitFor(), // the first frame
+      outDir: "/tmp/demo",
+      name: "after",
+      stage: { title: "Example app" },
+    },
+    async ({ page, step, moveAndClick, typeText, fastForward }) => {
+      await step("Invite a teammate from Settings", async () => {
+        await moveAndClick(page.getByRole("button", { name: "Invite" }));
+        await typeText(page.getByLabel("Email"), "sam@example.com");
+      });
+      await step("They get a link and join your workspace", async () => {
+        await moveAndClick(page.getByRole("button", { name: "Send invite" }));
+        await fastForward(() => page.getByText("Sam joined").waitFor(), { speed: 6 });
+      });
+    },
+  );
+  console.log(mp4, contactSheet);
+} finally {
+  await browser.close();
+}
+```
+
+- **Take**: `recordDemo` signs in, opens the page, films, renders and closes. It takes `width`, `height`, `colorScheme`, `autoRedact` and `preset` (default `pr`). Use `width: 390, height: 844` for a phone. `open(session)` runs before the first frame, so wait for the page there. A failed take saves `<name>-failed.png`, the page as it was.
+- **Steps**: `step(caption, actions)` keeps the caption up until its actions finish, and long enough to read. Put every action in a step.
+- **Actions**: `moveAndClick`, `doubleClick`, `hover`, `typeText(locator, text)`, `shortcut("Meta+K")`, `drag(from, to)`, `scroll(pixelsOrLocator)` and `highlight(locator)` take Playwright locators and record real input. Clicks, hovers and drags also take an `{ x, y }` point, for example on a canvas, and `button: "right"` opens a context menu. Click the visible control once and assert the result by name before continuing. Stop a take on a missed click or an empty hover card.
+- **Pacing**: leave `dwellMs` out. `pr`, `landing` and `docs` hold each click, double click and hover until the result is readable, from its video, animations and word count. An explicit `dwellMs` replaces that wait, or sets its minimum when passed with `waitForContent`. Before switching views, `session.waitForContentReady(target)` runs the same wait.
+- **Captions**: Cirro draws one centered line 32 px above the bottom edge. `finishAndRender` prints a `CaptionWarning` when one covers the control or list row being clicked or typed into. For a control pinned to the bottom, act outside a step: `caption(text, { durationMs })` returns at once, so `hold` until it ends. Lines never wrap, so keep them under 20 characters at 390 px wide and 75 at 1280 px.
+- **Output**: `pr` writes `<name>.mp4`, `<name>-poster.png` and a `<name>-contact.png` sheet of up to 12 moments. Check the sheet and the full take for missing states, covered controls, awkward pointer behavior and sensitive material before sharing.
+
+## Make it easy to follow
+
+1. Show one journey in 15 to 35 seconds, and record a second journey as a second video.
+2. Start where the user would start, and end on the result they wanted.
+3. Write captions for someone who has never seen the app. Say what the step gives them in one short sentence, not which button is pressed.
+4. Fill the app with believable sample data: real-looking names, files and numbers.
+5. If the change alters existing behavior, film the same steps on the old build with `name: "before"`.
+
+Say in the text next to the video if any part is not live, such as a replayed response, a stub server or sample data standing in for a real result.
+
+## Adjust the look
+
+Pass `autoZoom`, `stage`, `formats`, `coverMs` and `cursor` to `recordDemo` or `finishAndRender`, or put the first three in a custom `preset`.
+
+- `preset` is `pr`, `landing`, `docs`, `social`, `terminal`, or `{ base, ...overrides }` with nested `pacing`, `autoZoom`, `stage` and `gif`. `landing` adds `.webm`, and `docs` and `terminal` add `.gif`. Without `preset`, a `createCdpCirroSession` take has a fixed dwell, no zoom or stage, and writes `.mp4` and `.webm`, while `wrapNativeRecording` uses `pr`. Pass `formats` to choose from `mp4`, `webm`, `gif` and `poster`.
+- `autoZoom` punches in on compact controls and stays wide on wide targets. When a click opens a larger area, pass that area as `focus` so the camera frames it whole. Call `markWideZone({ x, y, width, height })` for regions that must stay wide. `pr` leaves it off, because a crop hides the rest of the page from a reviewer. `autoZoom: true` turns it on.
+- `stage` adds a backdrop, soft shadow, window chrome and optional intro and outro slates. `stage: false` leaves the bare page.
+- Playback starts at the beginning while the poster shows a settled frame. `coverMs` sets both.
+- The default `cursor: "auto"` fades the pointer after 700 ms of stillness. Use `"hidden"` for hands-off tours or footage with a pointer already in it, and `"always"` when viewers must track it.
 - Speed through waits with `fastForward(fn, { speed })`, or `fastForward({ startWallMs, endWallMs, speed })` with `session.stamp()` values for work that already finished.
-- A preset stage runs `scripts/studio-stage.mjs` in `finishAndRender`: a Screen Studio style backdrop, soft shadow, and, with a `browser`, window chrome and optional intro and outro slates. Playback starts at the beginning while the separate poster shows a settled frame. Use `coverMs` only to set both explicitly. Each preset then exports its `formats`: `pr` and `docs` write `.mp4`, a two-pass palette `.gif`, a poster and a `-contact.png` sheet, `landing` writes `.mp4`, `.webm` and a poster, and `social` writes `.mp4` and a poster.
-- `scripts/terminal-cirro-recorder.mjs` records `recordTerminalDemo` in four themes (`midnight`, `warm-studio`, `obsidian`, `paper-light`). Short command and exec output appears one line at a time, about 450 ms apart. Longer listings share a time budget. Set `lineDelayMs` on a step to change the pace. It draws ANSI output as text tokens that never reach `innerHTML`, masks keys, tokens, credential values, cookies, URL credentials and home paths on the parsed text so color codes cannot split a secret past the rules (a step's `scrub: false` opts out), and runs scripted `command` steps or live `exec` steps through `execFile` without a shell, fast-forwarding slow ones.
-- `scripts/scene-cirro-recorder.mjs` records `recordSceneDemo` templates: `onboarding-permission`, `macos-install`, `before-after` and `spotlight-card`. Show one centered permission at a time. After granting it, keep the pointer on the same button for the next step. Terminal and scene pages draw their own backdrop, so they skip the studio stage unless `stage` is passed.
+
+## Hide private data
+
+Use synthetic accounts and forms. For anything left, call `redact(targets)` in `open`, or before `startCapture` in a session of your own, because frames from before a later call fall back to a mask.
+
+- Selectors and locators become realistic stand-ins (`alex@example.com`, `$42.00`, `sk_example_00000000`) that follow DOM changes, with no black boxes. Pass `placeholder` as a string, `{ type }` or a map to choose them. Replacing an input changes the value a form can submit.
+- Fixed rects, `<canvas>`, `<img>` and `<video>` targets, and `mode: "mask"` get opaque masks, and only masks take a `startMs` and `endMs` window.
+- `autoRedact: "pii"` on the session swaps emails, phones, prices, keys, cards, IDs, IPs and home paths on every page and fills each `[data-redact]` element (`data-redact="email"` picks its type). `autoRedact: "mask"` boxes those elements instead. `replacePiiText(text)` applies the same swaps to any string.
+
+## Terminal, scene and native takes
+
+- `scripts/terminal-cirro-recorder.mjs` records `recordTerminalDemo` in four themes (`midnight`, `warm-studio`, `obsidian`, `paper-light`) with scripted `command` steps or live `exec` steps, which run without a shell. Short output appears about 450 ms a line (`lineDelayMs` changes it), and slow commands are sped up. Keys, tokens, credentials, cookies and home paths are masked unless a step sets `scrub: false`.
+- `scripts/scene-cirro-recorder.mjs` records `recordSceneDemo` templates: `onboarding-permission`, `macos-install`, `before-after` and `spotlight-card`. Show one centered permission at a time, and keep the pointer on the same button for the next step.
 - Show each feature in action with `spotlight-card`. Pass `features` with one `{ title, media: { video, atMs, clipMs, frame } }` per clip. Use `window` for a bare Mac view, `phone` for portrait phone footage, `browser` for a web page and `plain` if the recording already has a frame. Set `media.still: true` for a single frame at `atMs`.
-- For browser work, prefer the available browser recorder. Record real pointer and click events with timestamps when the recorder supports them. Keep the viewport and scale steady. Save the original recording and its event journal together.
-- For a native app, run `cirro record --list --json`, then `cirro record --window ID --cursor hidden --duration-ms 12000 --output recording.webm`. Pass the footage, its events and `browser` to `wrapNativeRecording`, which defaults to the `pr` preset, for the same camera, stage and exports. Each native take goes into a fresh directory inside `outDir` so the original stays intact. Without `browser`, the stage falls back to a plain ffmpeg frame with no chrome, slates or sheet labels. Use `--screen ID` for a requested full-screen capture. Linux native recording needs X11. On macOS, use `record --list --request-permission` in the recording host if permission is required.
-- Keep the pointer only where it explains an action. The default `cursor: "auto"` fades the arrow and glow after 700 ms of stillness and brings them back for the next action. Use `cursor: "hidden"` for hands-off tours or footage with a pointer already in it, and `cursor: "always"` when viewers need to track the pointer throughout. Pass this to `finishAndRender`, the scene spec or `wrapNativeRecording`. For native fades, record with `--cursor hidden` and a synchronized input journal. A baked-in pointer cannot fade.
-- Let the recorder glide to each target and pause on the result. It scrolls smoothly when needed and slows down at both ends of each move. Longer trips extend the minimum `glideMs` or `dragMs` time. Click the visible control once and assert the resulting state by name before continuing. Stop a take on a missed click or an empty hover card. Use the actual app with sample data that supports the full interaction. Check the full take for missing states, unexpected overlays, awkward pointer behavior, and sensitive material before sharing.
+- Terminal and scene pages draw their own backdrop, so they skip the studio stage unless `stage` is passed.
+- For a native app, run `cirro record --list --json`, then `cirro record --window ID --cursor hidden --duration-ms 12000 --output recording.webm`. Pass the footage, its input events and `browser` to `wrapNativeRecording` for the same camera, stage and exports. Each take goes into a fresh directory inside `outDir`. Without `browser`, the stage is a plain frame with no chrome, slates or sheet labels. Pointer fades need `--cursor hidden` and a synchronized input journal. Use `--screen ID` for a requested full-screen capture. Linux native recording needs X11. On macOS, use `record --list --request-permission` in the recording host if permission is required.
+- For another browser recorder, record real pointer and click events with timestamps, keep the viewport and scale steady, and save the original recording with its event journal.
+- For a take that one page and one story cannot tell, drive `createCdpCirroSession(browser, { preset: "pr", autoStart: false })` yourself: load the page, `await session.startCapture()`, act, then `session.finishAndRender({ outDir, name })`.
 - For a custom CDP capture, use `viewport: null` and `Browser.setWindowBounds` until `window.innerWidth` and `window.innerHeight` equal the target, then fail on any other frame size instead of scaling, because `ffmpeg scale` stretches the page while event coordinates stay unscaled. If unchanged frames stall the screencast, toggle a 1px element's `backgroundColor` during capture (opacity-only changes can be skipped on `<canvas>` views) and stop it afterward. Pace each click as an anchor `move`, eased `move` events about 32 ms apart through arrival, a 0.25s hover, the `click`, then a hold `move` and a 1.2s dwell.
 
-Run `cirro inspect recording.webm --json` and pass the recording and usable input journal to [Create Demo Video](../create-demo-video/SKILL.md).
+For custom edits, run `cirro inspect recording.webm --json` and pass the recording and usable input journal to [Create Demo Video](../create-demo-video/SKILL.md).

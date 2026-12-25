@@ -30,11 +30,15 @@ usage() {
 
 append_row() {
     local charter="$1" row="$2" tmp
+    # Proofs may run side by side; the charter is replaced whole, so one writer at a time. The lock
+    # is on the folder: it leaves no file behind and ends with this process.
+    exec 9<"$(dirname -- "$charter")"
+    flock 9 2>/dev/null || python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX)' 2>/dev/null || true
     tmp="$(mktemp "${charter}.XXXXXX")"
     chmod "$(file_mode "$charter")" "$tmp"
     PROOF_ROW="$row" awk '
         function flush_blanks(    i) {
-            for (i = 0; i < blanks; i++) print ""
+            for (i = 0; i < blanks; i++) print cr
             blanks = 0
         }
         BEGIN {
@@ -42,27 +46,29 @@ append_row() {
             header = "| check | result | how | exit | log | at (UTC) |"
             separator = "| --- | --- | --- | --- | --- | --- |"
         }
-        $0 == "## Proof" { proof = 1; found = 1; print; next }
+        # Lines ending in CRLF are compared without it, and written back with it.
+        { line = $0; cr = sub(/\r$/, "", line) ? "\r" : "" }
+        line == "## Proof" { proof = 1; found = 1; print; next }
         proof && /^## / {
-            if (!header_seen) { print header; print separator }
-            print row
+            if (!header_seen) { print header cr; print separator cr }
+            print row cr
             flush_blanks()
             proof = 0
         }
         proof && /^[[:space:]]*$/ { blanks++; next }
         proof { flush_blanks() }
-        proof && $0 == header { header_seen = 1 }
+        proof && line == header { header_seen = 1 }
         { print }
         END {
             if (proof) {
-                if (!header_seen) { print header; print separator }
-                print row
+                if (!header_seen) { print header cr; print separator cr }
+                print row cr
                 flush_blanks()
             } else if (!found) {
-                print "\n## Proof\n"
-                print header
-                print separator
-                print row
+                print cr "\n## Proof" cr "\n" cr
+                print header cr
+                print separator cr
+                print row cr
             }
         }
     ' "$charter" >"$tmp"
@@ -84,6 +90,7 @@ esac
 charter="$(realpath -- "$2")"
 charter_dir="$(dirname -- "$charter")"
 mapfile -t checks < <(awk '
+    { sub(/\r$/, "") }
     $0 == "## Success checks" { section = 1; next }
     /^## / { section = 0 }
     section && /^[0-9]+[.][[:space:]]+~~/ { next }
@@ -100,6 +107,7 @@ if [[ $1 == check ]]; then
         latest_result[$number]="$result"
         latest_log[$number]="$log"
     done < <(awk '
+        { sub(/\r$/, "") }
         $0 == "## Proof" { proof = 1; next }
         /^## / { proof = 0 }
         proof && /^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {

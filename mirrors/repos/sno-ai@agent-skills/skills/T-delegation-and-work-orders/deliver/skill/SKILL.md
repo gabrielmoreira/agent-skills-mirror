@@ -44,6 +44,7 @@ available, run `scripts/deliver-proof` from this skill's folder instead.
    If `<charter-name>.state.md` sits beside the charter, an earlier executor stopped partway:
    run `sno handoff-checkpoint --verify` on it (the `handoff` skill ships the command), read its Done
    and Next lists, treat Done as finished, and continue from Next instead of starting over.
+   If the command is not installed, read the file without it.
 2. **Plan, only as much as needed.** Work with dependent steps gets a `## Plan` in the charter:
    the steps in order and who does each. One or two steps need none. A plan of more than three
    steps gets one independent review, then work starts; there is no second plan document. A

@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: "Write and improve test-owned code: tests, test scripts, fixtures, evals, and test-only helpers. Use whenever Codex is asked to create or change test code. Its only job is to produce the strongest practical tests in the repository's existing harness, run them, and fix defects in the test code."
+description: "Load before the first edit to any test, even one added case, and before creating one: tests, test scripts, fixtures, evals and test-only helpers. How to write the strongest practical tests in the repository's existing harness, run them, and fix defects in the test code. Not for production code (python-coder, rust-coder, shellscript-coder, ts-coder)."
 requires:
   programs: []
   harness:

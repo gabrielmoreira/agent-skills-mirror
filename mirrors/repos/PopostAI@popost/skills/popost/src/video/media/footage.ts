@@ -84,8 +84,15 @@ const measuredHere = async (rt: Runtime, file: string, receipt: NonNullable<Spee
 export const speechSpans = async (rt: Runtime, file: string, seconds: number): Promise<[number, number][] | undefined> =>
   (await speechReading(rt, file, seconds))?.spans;
 
+/**
+ * The end of a filter chain that writes a PNG for Chrome: RGB without colour tags. A frame of a BT.709 video would
+ * otherwise carry cICP / cHRM / gAMA chunks, and Chrome converts a tagged picture when it draws it: dark and middle
+ * tones came out clearly darker (measured: 36 became 23). The pixel values are the same with or without the tags.
+ */
+export const UNTAGGED = 'format=rgb24,setparams=color_primaries=unknown:color_trc=unknown:colorspace=unknown';
+
 /** Bumped whenever the pictures an extraction writes would change, so that old caches are not reused. */
-export const EXTRACT_VERSION = 2;
+export const EXTRACT_VERSION = 3;
 
 export interface ExtractJob {
   /** Absolute path of the video. */
@@ -107,7 +114,7 @@ const filterChain = (job: ExtractJob, lo: number, hi: number): string => [
   'trim=start_frame=' + lo + ':end_frame=' + (hi + 1),
   'setpts=PTS-STARTPTS',
   'scale=' + job.width + ':' + job.height + ':in_color_matrix=' + job.colour.matrix + ':in_range=' + job.colour.range + ':flags=lanczos+accurate_rnd+full_chroma_int',
-  'format=rgb24',
+  UNTAGGED,
 ].join(',');
 
 /** The file name of a source frame's picture inside a cache directory. */
@@ -144,7 +151,7 @@ export const extractFrames = async (rt: Runtime, job: ExtractJob): Promise<{ ext
 };
 
 /** Bumped whenever the pictures an interpolation writes would change (its filter or settings), so that old caches are not reused. */
-export const INTERPOLATE_VERSION = 1;
+export const INTERPOLATE_VERSION = 2;
 
 /**
  * ffmpeg's motion-compensated interpolation with its default motion search (bilateral, overlapped blocks), which was
@@ -185,7 +192,7 @@ const interpolateChain = (job: InterpolateJob): string => {
     'tpad=stop=2:stop_mode=clone',
     'minterpolate=fps=' + job.canvasFps + ':' + MINTERPOLATE,
     'scale=' + job.width + ':' + job.height + ':in_color_matrix=' + job.colour.matrix + ':in_range=' + job.colour.range + ':flags=lanczos+accurate_rnd+full_chroma_int',
-    'format=rgb24',
+    UNTAGGED,
   ].join(',');
 };
 

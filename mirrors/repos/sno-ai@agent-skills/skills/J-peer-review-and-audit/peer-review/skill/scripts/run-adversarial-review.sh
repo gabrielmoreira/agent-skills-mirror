@@ -125,6 +125,7 @@ agent_from_command() {
     read -r -a words <<< "$1"
     for word in "${words[@]}"; do
         case "${word##*/}" in
+            -c|-[a-z]c) return 1 ;;    # what follows is a shell command, which may name any agent
             claude) printf claude-code; return ;;
             codex|hermes|openclaw|grok|opencode) printf '%s' "${word##*/}"; return ;;
             opencode-pty) printf opencode; return ;;
@@ -197,8 +198,9 @@ FILES=("$@")
 N=${#FILES[@]}
 
 for f in "${FILES[@]}"; do
-    if [[ ! -r "$f" ]]; then
-        echo "error: target file not readable: $f" >&2
+    # A folder or a pipe would reach the reviewer as empty text and could be approved.
+    if [[ ! -f "$f" || ! -r "$f" ]]; then
+        echo "error: target file not readable: $f (give files, not folders or pipes)" >&2
         exit 4
     fi
 done
@@ -216,7 +218,11 @@ done
 # re-batching cannot reset.
 # ---------------------------------------------------------------------------
 is_test_file() { # $1 = path -> 0 when it is test material
-    local p="$1"
+    # Folders above the repository say nothing about the file: ~/test/shop/src/a.py is source.
+    local p="$1" in_repo
+    if in_repo=$(git -C "$(dirname -- "$1")" rev-parse --show-prefix 2>/dev/null); then
+        p="$in_repo$(basename -- "$1")"
+    fi
     [[ "$p" == */tests/* || "$p" == tests/* ]] && return 0
     [[ "$p" == */test/*  || "$p" == test/*  ]] && return 0
     [[ "$p" == */spec/*  || "$p" == spec/*  ]] && return 0
@@ -258,7 +264,7 @@ if [[ "$REVIEW_KIND" == "code" && ${#TEST_FILES[@]} -gt 0 && ${#PROD_FILES[@]} -
     N=${#FILES[@]}
     printf '%s\n' "[run-adversarial-review] mixed batch: ${#DEFERRED_TEST_FILES[@]} test file(s) moved OUT of this code review." >&2
     printf '%s\n' "  A test file needs one purpose-only pass, not up to three production rounds. Run:" >&2
-    printf '%s\n' "    REVIEW_KIND=test bash $0 ${DEFERRED_TEST_FILES[*]}" >&2
+    printf '%s\n' "    REVIEW_KIND=test bash$(printf ' %q' "$0" "${DEFERRED_TEST_FILES[@]}")" >&2
     printf '%s\n' "  Recorded as deferred in the ledger." >&2
 fi
 
@@ -371,9 +377,11 @@ case "$REVIEW_KIND" in
     test) _default_cap=1 ;;   # one pass, never a round loop
     *)    _default_cap=5 ;;   # plan/spec/doc: five judgment passes per window
 esac
+# The same relative path in two projects is two files; the caps key on the full path.
+mapfile -t ABS_FILES < <(realpath -- "${FILES[@]}")
 REVIEW_CAP="${REVIEW_CAP:-$_default_cap}"
 require_uint REVIEW_CAP "$REVIEW_CAP"
-SCOPE_KEY="$(printf '%s\n' "${FILES[@]}" | LC_ALL=C sort | sha1sum | cut -c1-12)"
+SCOPE_KEY="$(printf '%s\n' "${ABS_FILES[@]}" | LC_ALL=C sort | sha1sum | cut -c1-12)"
 SCOPE_ID="${REVIEW_JOURNEY}:${SCOPE_KEY}"
 
 REVIEW_CAP_WINDOW_HOURS="${REVIEW_CAP_WINDOW_HOURS:-24}"
@@ -436,8 +444,7 @@ within_cap_window() {
 #                  no reviewer from another vendor, author's model unknown.
 #                  No `outcome` key.
 #   event=end      the review finished, well or badly. Carries `outcome`.
-# Only `end` lines carry `outcome`, which is
-# what the round counter above keys on.
+# Only `end` lines carry `outcome`; the round counter keys on `"outcome":"success"`.
 # ---------------------------------------------------------------------------
 LEDGER_TERMINAL_WRITTEN=0
 LAST_FAILURE_KIND=""
@@ -500,13 +507,10 @@ record_refused() { # $1 = reason tag, $2 = human detail
         "$(json_str "$REVIEW_KIND")" "${ROUND_N:-0}" "$REVIEW_CAP" "$N" "$(json_arr "${FILES[@]}")" \
         "$(json_str "$1")" "$(json_str "$2")")"
 }
-# Round counting must see COMPLETED reviews only. Each invocation now writes a
-# `start` line as well as an end line, and a refused invocation writes a
-# `refused` line — counting raw scope hits would make every round count double
-# and trip the cap during what is really round 2. Only end lines carry an
-# `outcome` key, so `"outcome":"` counts completed reviews.
+# Round counting must see COMPLETED reviews only: `"outcome":"success"`. A start or
+# refused line is not a review, and neither is a run that failed or was interrupted.
 PRIOR_ROUNDS=$( { grep -F "\"scope\":\"${SCOPE_ID}\"" "$STATS_FILE" 2>/dev/null || true; } \
-    | grep -F '"outcome":"' | within_cap_window | grep -c . || true )
+    | grep -F '"outcome":"success"' | within_cap_window | grep -c . || true )
 ROUND_N=$(( PRIOR_ROUNDS + 1 ))
 if (( ROUND_N > REVIEW_CAP )) && [[ -z "${REVIEW_CAP_OVERRIDE:-}" ]]; then
     log "[run-adversarial-review] HARD CAP: scope ${SCOPE_ID} already reviewed ${PRIOR_ROUNDS}x (cap ${REVIEW_CAP} for ${REVIEW_KIND})."
@@ -527,7 +531,7 @@ fi
 # override reason is supplied through REVIEW_CAP_OVERRIDE.
 if [[ "$REVIEW_KIND" == "plan" || "$REVIEW_KIND" == "spec" || "$REVIEW_KIND" == "doc" ]] && [[ -z "${REVIEW_CAP_OVERRIDE:-}" ]]; then
     plan_kinds=$( { grep -E '"kind":"(plan|spec|doc)"' "$STATS_FILE" 2>/dev/null || true; } \
-        | grep -F '"outcome":"' | within_cap_window || true )
+        | grep -F '"outcome":"success"' | within_cap_window || true )
 
     if [[ "$REVIEW_JOURNEY" != "adhoc" ]]; then
         journey_seen=$(printf '%s\n' "$plan_kinds" \
@@ -541,7 +545,7 @@ if [[ "$REVIEW_KIND" == "plan" || "$REVIEW_KIND" == "spec" || "$REVIEW_KIND" == 
     fi
 
     already=()
-    for f in "${FILES[@]}"; do
+    for f in "${ABS_FILES[@]}"; do
         seen=$(printf '%s\n' "$plan_kinds" | grep -cF "$(json_str "$f")" || true)
         (( seen >= REVIEW_CAP )) && already+=("$f")
     done
@@ -562,9 +566,9 @@ fi
 # works and re-reviewing a source file after a fix is the intended loop.
 if [[ "$REVIEW_KIND" == "test" && -z "${REVIEW_CAP_OVERRIDE:-}" ]]; then
     already=()
-    for f in "${FILES[@]}"; do
+    for f in "${ABS_FILES[@]}"; do
         seen=$( { grep -F "\"kind\":\"test\"" "$STATS_FILE" 2>/dev/null || true; } \
-            | grep -F '"outcome":"' | grep -F "$(json_str "$f")" | within_cap_window \
+            | grep -F '"outcome":"success"' | grep -F "$(json_str "$f")" | within_cap_window \
             | grep -c . || true )
         (( seen > 0 )) && already+=("$f")
     done
@@ -596,16 +600,19 @@ if [[ "$REVIEW_JOURNEY" != "adhoc" ]] && { [[ -z "$CHARTER" ]] || [[ -z "$FENCE"
     exit 11
 fi
 
+[[ -z "${REVIEW_OUTPUT_FILE:-}" ]] || mkdir -p -- "$(dirname -- "$REVIEW_OUTPUT_FILE")"
+
 record_stats() { # $1=outcome $2=report-file(optional)
     local outcome="$1" report="${2:-}" dur verdict="" nFix="" nDebt="" nCtx="" nH="" nM=""
         # Written-once: the interrupt handler and the four success/failure paths can
-    # both reach here, and a second end line would inflate the round counter that
-    # keys on `"outcome":"` and trip the hard cap a round early.
+    # both reach here, and a second end line would inflate the round counter and
+    # trip the hard cap a round early.
     [[ "$LEDGER_TERMINAL_WRITTEN" -eq 1 ]] && return 0
     LEDGER_TERMINAL_WRITTEN=1
     dur=$(( $(date +%s) - REVIEW_START_EPOCH ))
     if [[ -n "$report" && -r "$report" ]]; then
-        verdict="$(grep -m1 -oE "$VERDICT_RE" "$report" | grep -oE '(approve|needs-attention)$')"
+        # A merged report has one verdict per wave; one needs-attention decides.
+        verdict="$(grep -oE "$VERDICT_RE" "$report" | grep -oE '(approve|needs-attention)$' | sort | tail -n 1)"
         nFix=$(grep -cE '\[fix-now\]' "$report" || true)
         nDebt=$(grep -cE '\[debt\]' "$report" || true)
         nCtx=$(grep -cE '\[out-of-context\]' "$report" || true)
@@ -617,9 +624,9 @@ record_stats() { # $1=outcome $2=report-file(optional)
     # not with a review), watchdog (stalled or hit the
     # hard timeout and was killed), exit:<n> (codex itself failed), interrupted
     # (this wrapper was signalled). Empty on success.
-    ledger_write "$(printf '{"ts":%s,"event":"end","run":%s,"scope":%s,"journey":%s,"kind":%s,"round":%d,"cap":%d,"files":%d,"targets":%s,"lines":%s,"probe":%s,"duration_s":%d,"waves":%s,"report":%s,"outcome":%s,"failure":%s,"verdict":%s,"fix_now":%s,"debt":%s,"out_of_context":%s,"high":%s,"medium":%s,"override":%s,"caller":%s,"reviewer":%s,"reviewer_vendor":%s,"reviewer_model":%s,"route_failures":%s}' \
+    ledger_write "$(printf '{"ts":%s,"event":"end","run":%s,"scope":%s,"journey":%s,"kind":%s,"round":%d,"cap":%d,"files":%d,"targets":%s,"paths":%s,"lines":%s,"probe":%s,"duration_s":%d,"waves":%s,"report":%s,"outcome":%s,"failure":%s,"verdict":%s,"fix_now":%s,"debt":%s,"out_of_context":%s,"high":%s,"medium":%s,"override":%s,"caller":%s,"reviewer":%s,"reviewer_vendor":%s,"reviewer_model":%s,"route_failures":%s}' \
         "$(json_str "$(date -Iseconds)")" "$(json_str "$RUN_ID")" "$(json_str "$SCOPE_ID")" "$(json_str "$REVIEW_JOURNEY")" \
-        "$(json_str "$REVIEW_KIND")" "$ROUND_N" "$REVIEW_CAP" "$N" "$(json_arr "${FILES[@]}")" \
+        "$(json_str "$REVIEW_KIND")" "$ROUND_N" "$REVIEW_CAP" "$N" "$(json_arr "${FILES[@]}")" "$(json_arr "${ABS_FILES[@]}")" \
         "${TOTAL_LINES:-0}" "$PROBE_PRESENT" "$dur" "${NUM_WAVES:-1}" "$(json_str "$report")" "$(json_str "$outcome")" \
         "$(json_str "${LAST_FAILURE_KIND:-}")" "$(json_str "${verdict:-unknown}")" \
         "${nFix:-null}" "${nDebt:-null}" "${nCtx:-null}" "${nH:-null}" "${nM:-null}" \
@@ -781,7 +788,8 @@ PICK_JSON=$(jq '.candidates += .unread' <<< "$PICK_JSON")
 # records its owner's pid and any slot whose owner is gone is reclaimed on the
 # next scan. That keeps a crashed run from permanently burning a slot.
 # ---------------------------------------------------------------------------
-SLOT_DIR="${TMPDIR:-/tmp}/codex-review-slots"
+# Per user: a folder another account made in /tmp cannot be written to.
+SLOT_DIR="${TMPDIR:-/tmp}/codex-review-slots-$UID"
 SLOT_HELD=""
 
 release_slot() {
@@ -1250,7 +1258,8 @@ build_prompt() {
             cat -- "$f"
         done
         printf '\nUser focus: %s\n' "$FOCUS_TEXT"
-    } > "$out_file"
+    # Codex refuses a prompt with one byte that is not UTF-8; mark such bytes with U+FFFD.
+    } | python3 -c 'import sys; sys.stdout.buffer.write(sys.stdin.buffer.read().decode("utf-8", "replace").encode())' > "$out_file"
 }
 
 # ---------------------------------------------------------------------------

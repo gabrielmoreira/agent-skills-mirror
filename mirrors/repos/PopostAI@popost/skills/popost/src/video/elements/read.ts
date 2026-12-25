@@ -6,10 +6,10 @@
  */
 import { error, warning } from '../project/check-common';
 import { KNOWN_AS, TRANSITION_KINDS, type Box, type Problem, type Unrecovered } from '../types';
-import { LAYER_KINDS, MARKS, ROLES, STATUS_FIELDS, type Elements, type FieldStatus, type Layer, type Mark, type ReadTransition, type ShotReading } from './types';
+import { LAYER_KINDS, MARKS, MATTERS, ROLES, STATUS_FIELDS, type Elements, type FieldStatus, type Layer, type Mark, type ReadTransition, type ShotReading } from './types';
 
 const SHOT_KEYS = ['shot', 'time', 'job', 'layout', 'sameEffectAsNext', 'transitionIn', 'layers', 'captions', 'emphasis', 'rebuild', 'drop', 'status'];
-const LAYER_KEYS = ['id', 'kind', 'box', 'look', 'content', 'role', 'enters', 'moves', 'leaves', 'status'];
+const LAYER_KEYS = ['id', 'kind', 'box', 'look', 'content', 'matter', 'worksOn', 'role', 'enters', 'moves', 'leaves', 'status'];
 const TRANSITION_KEYS = ['kind', 'seconds', 'description', 'status'];
 const READ_KINDS: readonly string[] = [...TRANSITION_KINDS, 'custom'];
 const LAYER_EXAMPLE = '{"id": "title", "kind": "title", "box": [0.1, 0.2, 0.8, 0.15], "look": "white heavy sans, 7% of the height, yellow underline", "content": "the question the video answers", "role": "content"}';
@@ -69,6 +69,8 @@ const layerOf = (raw: unknown, at: string): { layer?: Layer; problems: Problem[]
   if (!filled(raw.id)) out.push(error(at + '.id', 'A layer needs an "id": a short name, unique in its shot.', 'Write "id": "title" (or "page", "mark", "ground").'));
   if (!oneOf(LAYER_KINDS, raw.kind)) out.push(error(at + '.kind', '"kind" is ' + JSON.stringify(raw.kind) + '; it is one of the kinds listed.', 'Write the kind that names what the layer is; "other" when none does.', [...LAYER_KINDS]));
   if (!oneOf(ROLES, raw.role)) out.push(error(at + '.role', '"role" is ' + JSON.stringify(raw.role) + '; it is design (keep the look), content (the new subject goes here), platform or creator (never re-made).', 'Write one of the roles listed.', [...ROLES]));
+  if (raw.matter !== undefined && !oneOf(MATTERS, raw.matter)) out.push(error(at + '.matter', '"matter" is ' + JSON.stringify(raw.matter) + '; it is flat (lettering, drawn shapes), still (a photographed or rendered thing that moves as one piece) or live (one that changes its own shape, pose, side or light).', 'Write one of the three.', [...MATTERS]));
+  if (raw.worksOn !== undefined && !(Array.isArray(raw.worksOn) && raw.worksOn.every(filled))) out.push(error(at + '.worksOn', '"worksOn" is a list of the ids of the layers this one pulls, presses, rolls or turns; it is ' + JSON.stringify(raw.worksOn) + '.', 'Write for example "worksOn": ["word"], or leave it out.'));
   out.push(...boxProblems(raw.box, at + '.box'));
   if (!isText(raw.look)) out.push(error(at + '.look', 'A layer needs a "look": its colours, shape, weight, outline, plate and angle, precisely enough to redraw it.', 'Write for example "look": "white heavy sans, 7% of the height, on a yellow plate with round corners".'));
   out.push(...wordsProblems(raw, ['content', 'enters', 'moves', 'leaves'], at));
@@ -79,7 +81,7 @@ const layerOf = (raw: unknown, at: string): { layer?: Layer; problems: Problem[]
   if (layer.role === 'design' && !layer.look.trim()) out.push(warning(at + '.look', 'Layer "' + layer.id + '" keeps its look in the re-make, and its "look" is empty.', 'Say its colours, shape, weight, outline and angle, precisely enough to redraw it.'));
   if (layer.role === 'content' && !filled(layer.content)) out.push(warning(at + '.content', 'Layer "' + layer.id + '" is a place for the new subject, and its "content" does not say what the reference showed there.', 'Say what it shows or says, so that the re-make knows what to put in its place.'));
   const pick = (k: 'content' | 'enters' | 'moves' | 'leaves') => (filled(layer[k]) ? { [k]: layer[k] } : {});
-  return { layer: { id: layer.id, kind: layer.kind, box: layer.box, look: layer.look, ...pick('content'), role: layer.role, ...pick('enters'), ...pick('moves'), ...pick('leaves'), ...(labels.status ? { status: labels.status } : {}) }, problems: out };
+  return { layer: { id: layer.id, kind: layer.kind, box: layer.box, look: layer.look, ...pick('content'), ...(layer.matter ? { matter: layer.matter } : {}), ...(layer.worksOn?.length ? { worksOn: layer.worksOn } : {}), role: layer.role, ...pick('enters'), ...pick('moves'), ...pick('leaves'), ...(labels.status ? { status: labels.status } : {}) }, problems: out };
 };
 
 const transitionOf = (raw: unknown, at: string): { transition?: ReadTransition; problems: Problem[] } => {

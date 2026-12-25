@@ -7,6 +7,14 @@ lane_resolve="$(dirname -- "$(readlink -f -- "$0")")/lane-resolve.sh"
 die() { local code="$1"; shift; printf 'lane-open: %s\n' "$*" >&2; exit "$code"; }
 # Octal mode of a file, following symlinks as GNU `chmod --reference` does; BSD stat on macOS.
 file_mode() { stat -L -c %a -- "$1" 2>/dev/null || stat -L -f '%Mp%Lp' -- "$1"; }
+# The Reach form of a repository name: lowercase, with "-" for what an address cannot hold.
+# Letters outside ASCII are dropped, so a checksum keeps two such names apart.
+seat_name() {
+  local seat
+  seat="$(printf '%s' "$1" | LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C tr -cd ' -~' | LC_ALL=C tr -c 'a-z0-9-' '-' | sed 's/^-*//')"
+  [[ -z "$(printf '%s' "$1" | LC_ALL=C tr -d ' -~')" ]] || seat="${seat:+$seat-}$(printf '%s' "$1" | cksum | cut -d' ' -f1)"
+  printf '%s\n' "$seat"
+}
 
 repo=''
 lane=all
@@ -31,9 +39,12 @@ while (($# > 0)); do
   esac
 done
 [[ -n "$repo" ]] || die 64 '--repo is required; nothing written. See --help.'
+# A path anywhere inside a git checkout names that checkout; a bare name is taken as given.
+[[ "$repo" != */* || ! -d "$repo" ]] || repo="$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$repo")"
 repo="$(basename -- "$repo")"
-[[ "$repo" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] ||
-  die 64 "repository is not routable: $repo; use lowercase letters, digits and hyphens."
+seat="$(seat_name "$repo")"
+[[ "$repo" != *$'\t'* && "$seat" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] ||
+  die 64 "repository name gives no Reach address: $repo; it needs a letter or digit and at most 64 characters."
 [[ "$lane" =~ ^[a-z0-9][a-z0-9-]{0,31}$ ]] ||
   die 64 "lane is not routable: $lane; use lowercase letters, digits and hyphens."
 case "$runtime" in claude|codex) ;; *) die 64 "invalid runtime: $runtime; use claude or codex." ;; esac
@@ -62,13 +73,13 @@ if awk -F '\t' -v repo="$repo" -v lane="$lane" '
   die 64 "active lane already exists: $repo/$lane; nothing written. Resolve it with: bash \"$lane_resolve\"."
 fi
 
-suffix="$repo"
+suffix="$seat"
 heartbeat="$repo"
 if [[ "$lane" != all ]]; then
   suffix+="-$lane"
   heartbeat+="-$lane"
 fi
-address="pl.$suffix@$(hostname)"
+address="pl.$suffix@$(hostname | tr '[:upper:]' '[:lower:]')"
 staging=''
 trap '[[ -z "$staging" ]] || rm -f -- "$staging"' EXIT
 staging="$(mktemp "${registry}.open.XXXXXXXXXX")"

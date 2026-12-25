@@ -71,7 +71,7 @@ Both cards use what your app declares in `hostCapabilities` and `hostContext`:
 
 | Your app | The card |
 | --- | --- |
-| answers `ui/message` (declared or not) | **Send comments** posts a message asking the agent to read them; the preview card posts none when there are no comments. An error or `isError: true` shows the message to copy instead |
+| answers `ui/message` (declared or not) | **Send comments** posts a message asking the agent to read them; the preview card posts none when there are no comments. In the library view, **Start in this conversation** posts the message that has the agent take over the artifact just made. An error or `isError: true` shows the message to copy instead |
 | `updateModelContext` | sends what the person is looking at: the artifact and its page, or the dataset and column |
 | `viewState` | keeps the page with `ui/set-view-state` and returns to it from `hostContext.viewState` |
 | sends `ui/notifications/tool-cancelled`, or a tool result with `isError` | says so in place of the artifact |

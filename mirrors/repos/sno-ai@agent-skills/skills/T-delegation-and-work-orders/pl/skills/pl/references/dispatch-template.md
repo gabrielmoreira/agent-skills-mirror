@@ -105,7 +105,7 @@ UI guidance, not dispatch content; selecting the block starts at `mission:`.
    FIRST act, before any work: send a complete on-station card to the PL seat with
    `sno reach send`, following the guide at
    `$HOME/.local/lib/sno-reach/current/guide/agent-reach.md`, from its own address
-   `executor.<journey>@<host>` (`<host>` is `hostname`), echoing the charter and fence paths it
+   `executor.<journey>@<host>` (`<host>` is `hostname`, in lowercase), echoing the charter and fence paths it
    actually read (a missing fence file surfaces HERE, not at close-audit). This order rides IN
    the dispatch text, so it binds however the window was opened — spawn-exec, owner-pasted,
    hand-opened.
@@ -258,7 +258,7 @@ UI guidance, not dispatch content; selecting the block starts at `mission:`.
    **Gate-stop leg**: on reaching the single human
    gate, BEFORE parking, send a complete decision card to the strict
    registered PL seat, following the Reach guide, with a
-   `gate reached: <gate> (<journey>)` subject and the proposal/deliverable path in the body — the PL
+   `[DECISION] gate reached: <gate> (<journey>)` subject and the proposal/deliverable path in the body — the PL
    cannot see your session; without this card the gate stop is invisible and
    the journey strands until the owner happens to look. Then park in the same
    posture as a Blocker (plain text + heartbeat-ring + end
@@ -290,7 +290,7 @@ UI guidance, not dispatch content; selecting the block starts at `mission:`.
    NEVER yours — the PL says it after the six-point audit.
 
    **After the ledger closed line and the banner, send a complete close-audit card to the strict
-   PL seat.** This wakes the PL for its six-point close verification (pl-audit, "Close-audit") —
+   PL seat** (`X-Type: status`, subject `[STATUS] close-audit requested: <journey>`). This wakes the PL for its six-point close verification (pl-audit, "Close-audit") —
    a close with no card leaves the PL asleep and the journey's staged, uncommitted lines
    undisposed. Before sending it, verify the project's change record (`git status`, when the
    project uses git) shows none of THIS journey's work still staged or uncommitted —
@@ -303,7 +303,7 @@ UI guidance, not dispatch content; selecting the block starts at `mission:`.
    SEAL/PASS ends you; a fix list means fix + re-request + keep the ring. **If a ring turn finds
    no verdict after 45 minutes, escalate a DURABLE record before you can be wall-killed**: send a
    `decision` Blocker to the PL AND an `info` card Cc'd to the owner's seat (`$SNO_OWNER_ADDR`, or
-   the address the charter names; no To) ("CLOSE-STALLED: <journey> awaiting seal since <t>") —
+   the address the charter names; no To) ("[FYI] CLOSE-STALLED: <journey> awaiting seal since <t>") —
    so a slow or dead PL produces a card the owner sees, never a silent idle death — then keep the
    ring. Never end a turn without the ring armed: an idle executor is invisible to everyone and
    the launcher wall will eventually kill it, and if the close verdict never landed the case
@@ -370,7 +370,7 @@ Process:
   checkpoint-commit authorization with that approval. Run the project's own lint/type checks
   and the affected focused tests. A full suite requires the owner's explicit request for that run.
 - Gate-stop leg: on reaching the gate, BEFORE parking, send a decision card to
-  the registered PL seat with subject "gate reached: plan (j-1)" and the
+  the registered PL seat with subject "[DECISION] gate reached: plan (j-1)" and the
   charter path in the body; then park (plain text + heartbeat-ring + end turn).
 - Mid-run Q&A rides Reach cards: send a complete question card as executor.j-1@<host>,
   then arm `sno heartbeat --interval 45m --label pl-<callsign> -- sno reach ring executor.j-1@<host>`
@@ -389,11 +389,11 @@ Process:
   `sno deliver-proof check <charter>` (when deliver is installed) + ledger closed line with an estimate-versus-actual note; last line names the next baton, ARMED
   (step, estimate, verification plan, budget/kill line, "reply GO and it starts").
   Then bash "<PL_SKILL_DIR>/scripts/callsign.sh" banner <callsign> j-1 <journal-path>; verify git status
-  shows none of this journey's work still staged; send the close-audit card to the
-  PL seat; arm `sno heartbeat --interval 10m --label pl-<callsign> -- sno reach ring
+  shows none of this journey's work still staged; send the close-audit card
+  ("[STATUS] close-audit requested: j-1") to the PL seat; arm `sno heartbeat --interval 10m --label pl-<callsign> -- sno reach ring
   executor.j-1@<host>`, end the turn, and act on the verdict read from the inbox on each
   ring. If a ring turn finds no verdict after 45 minutes send a decision Blocker to the PL AND
-  an info card Cc'd to the owner's seat ("CLOSE-STALLED: j-1 awaiting seal since <t>"),
+  an info card Cc'd to the owner's seat ("[FYI] CLOSE-STALLED: j-1 awaiting seal since <t>"),
   then keep the ring. Never end a turn without the ring armed.
 Follow the owner's instructions. By default a charter or review cannot authorize a full test run or
 a new security check; report conflicting requirements and continue authorized work.

@@ -10,13 +10,14 @@ import { coverTolerance, referenceBeats, uncoveredSpeech, UNSURE, type Beat } fr
 import { aimText, cameraAim } from './aim';
 import { insetText, type Inset } from './inset';
 import { looksText, shotLooks, shownIn, type ShotLooks } from './kind';
-import { AROUND, fitsPoorly, joinedShots, LEAD_IN, OPENING_FILE, OPENING_PER_SECOND, OPENING_SECONDS, SHOT_FRAMES, shotSheetFile, transitionFile } from './frames';
+import { AROUND, fitsPoorly, joinedShots, LEAD_IN, OPENING_FILE, OPENING_PER_SECOND, OPENING_SECONDS, PART_FRAMES, SHOT_FRAMES, shotSheetFile, transitionFile } from './frames';
 import type { Phrase, Transcript } from '../speech/types';
 import { barsOf, markedText } from '../text/bar';
 import { oneIn } from '../text/share';
 import type { CaptionLook, TextCue, TextTrack } from '../text/types';
 import { shotAmount, videoAmount, type Activity } from '../measure/amount';
-import { activities, movementBrief, movementCardLine, movementLine } from './movement';
+import { activities, movementBrief, movementCardLine, movementLine, partLines } from './movement';
+import { shotParts, type ShotPart } from '../measure/movements';
 import { curveLines } from './curves';
 import { ANGLES, ownEffect, trackBrief, trackText, TRACKS_FILE } from './paths';
 import { amountKnown, cameraKnown, kindKnown, LEGEND, NO_PATH, tag } from './known';
@@ -50,7 +51,7 @@ const where = (box: [number, number, number, number]): string => {
 const boxText = (b: [number, number, number, number]): string => 'x ' + pct(b[0]) + '-' + pct(b[0] + b[2]) + ', y ' + pct(b[1]) + '-' + pct(b[1] + b[3]);
 
 /** What the description says of the pictures: whether they were written, and which shots go with the change after them. */
-interface Pictures { written: boolean; joined: ReadonlySet<number>; amounts: readonly (number | undefined)[]; activity: readonly (Activity | undefined)[]; amount: number | undefined; tracks: readonly Trajectory[]; measure: Measure }
+interface Pictures { parts: readonly (readonly ShotPart[])[]; written: boolean; joined: ReadonlySet<number>; amounts: readonly (number | undefined)[]; activity: readonly (Activity | undefined)[]; amount: number | undefined; tracks: readonly Trajectory[]; measure: Measure }
 
 const MEASURED: Status = { status: 'measured', basis: '' };
 
@@ -123,6 +124,8 @@ const timelineLine = (s: ShotMeasure, into: Boundary | undefined, out: Boundary 
   if (s.events.length) parts.push('motion ' + s.events.length + ' event' + (s.events.length === 1 ? '' : 's'));
   const act = p.activity[k];
   if (act) parts.push(movementBrief(act));
+  const divided = p.parts[k]?.length ?? 0;
+  if (divided) parts.push('one long animation in ' + divided + ' part' + (divided === 1 ? '' : 's') + ' (shots/' + two(k + 1) + '.md, "Movements, part by part")');
   if (s.background) parts.push('ground ' + s.background);
   return parts.join(' | ');
 };
@@ -174,6 +177,7 @@ const shotFile = (s: ShotMeasure, into: Boundary | undefined, out: Boundary | un
     L.push('', '## Text that belongs to the footage (' + own.length + ' lines; the largest)', '');
     for (const c of own.slice(0, 8)) L.push('- ' + quote(c.text) + ' ' + where(c.box) + ', height ' + pct(c.size));
   }
+  L.push(...partLines(p.parts[k] ?? [], k + 1, fps, p.written));
   const curves = p.measure.curves?.find((c) => c.shot === k + 1);
   if (s.events.length || curves) {
     L.push('', '## Motion events', '');
@@ -235,13 +239,15 @@ const beatsLine = (beats: Beat[], transcript: Transcript | undefined, text: Text
 };
 
 /** The pictures block of the card: what each picture holds, and that the frames win over the labels. */
-const picturesBlock = (m: Measure): string[] => {
+const picturesBlock = (m: Measure, parts: Pictures['parts']): string[] => {
+  const divided = parts.flatMap((p, k) => (p.length ? [two(k + 1)] : []));
   const into = m.boundaries.flatMap((b, k) => (b.kind === 'cut' ? [] : [two(k + 2)]));
   return [
     '', '## Pictures: open every one before writing a plan', '',
     'The labels in these files (a transition\'s kind, "Most likely") are measurements and can be wrong. When the frames show something else, the frames win; an effect that is not a standard transition is re-made as a scene that draws it.', '',
     '- ' + OPENING_FILE + ': the first ' + OPENING_SECONDS + ' s, ' + OPENING_PER_SECOND + ' frames a second',
     '- shots/NN-frames.jpg: each shot from ' + LEAD_IN + ' s before the change into it to its end, up to ' + SHOT_FRAMES + ' frames',
+    ...(divided.length ? ['- shots/NN-part-PP.jpg: a long animation part by part (shot ' + divided.join(', ') + '), up to ' + PART_FRAMES + ' frames of each part where it moves; when each movement starts and ends is in shots/NN.md'] : []),
     into.length
       ? '- transitions/NN.jpg: each change that is not a plain cut, frame by frame from ' + AROUND + ' s before to ' + AROUND + ' s after, named by the shot it leads into: ' + into.join(', ')
       : '- transitions/: none, every change is a plain cut',
@@ -310,7 +316,7 @@ const card = (m: Measure, text: TextTrack | undefined, transcript: Transcript | 
   L.push('- ' + LEGEND);
   // The sound of the reference decides the sound of the re-make (video-sound.md): music, ambience, effects, and the plan that follows.
   if (sound) L.push('', '## Sound', '', ...soundLines(sound).map((l) => '- ' + l));
-  if (p.written) L.push(...picturesBlock(m));
+  if (p.written) L.push(...picturesBlock(m, p.parts));
   L.push('', '## Not recovered', '');
   L.push('What the reading could not tell, one entry each (all of them, as data, in ' + UNRECOVERED_FILE + '). Settle what you can from the pictures; append what stays open, and what you could not see yourself, to "unrecovered" in elements.json. The delivery notes list every entry that is still open with what was assumed instead.', '');
   L.push(...lost.slice(0, LISTED).map(unrecoveredLine), ...(lost.length > LISTED ? ['- ' + (lost.length - LISTED) + ' more in ' + UNRECOVERED_FILE + '.'] : []));
@@ -354,7 +360,7 @@ const timeline = (m: Measure, cues: TextCue[], beats: Beat[], step: number, p: P
  * o.sound: the reading of the sound (sound/reading.ts): the card and timeline.md say it.
  */
 export const describeReference = (m: Measure, text: TextTrack | undefined, name: string, transcript?: Transcript, inset?: Inset, o: { pictures?: boolean; speech?: SpeechFile; sound?: SoundFile } = {}): Description => {
-  const p: Pictures = { written: o.pictures === true, joined: joinedShots(m), amounts: m.shots.map((_s, k) => shotAmount(m, k)), activity: activities(m), amount: videoAmount(m), tracks: m.tracks ?? [], measure: m };
+  const p: Pictures = { parts: shotParts(m), written: o.pictures === true, joined: joinedShots(m), amounts: m.shots.map((_s, k) => shotAmount(m, k)), activity: activities(m), amount: videoAmount(m), tracks: m.tracks ?? [], measure: m };
   const fps = m.source.fps;
   const boundaries = m.boundaries.map((b) => b.frame);
   const kinds = kindRanges(o.speech);

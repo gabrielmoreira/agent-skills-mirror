@@ -76,8 +76,9 @@ WeChat takes no links to other sites and only some formatting, so a few things c
 | You, in the line under the title, when your computer has no name for you | Left out: `@You` means nothing to a reader. |
 | Open suggestions, comments, unfinished sections | Not sent. |
 
-The panel lists what was left out. Readers' comments under the article are something else: **Open comments** turns them on,
-if your account may have them.
+The panel lists what was left out. Readers' comments under the article are something else: **Open comments** is on unless
+you turn it off, and a doc keeps your choice the next time you send it. If your account cannot have comments, the draft is
+made without them and the panel says so.
 
 **The cover** is the picture you choose, or the first one in the text. WeChat takes no article without a cover, so a doc
 with no picture needs one. While the cover stays the same, an update uses the copy WeChat already has.

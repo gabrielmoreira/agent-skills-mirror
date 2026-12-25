@@ -123,11 +123,12 @@ export const connected = (rt: Runtime): boolean => {
 
 // ---------- speech ----------
 
-export interface SpeechAnswer { audioUrl: string; chargedCredits: number; words: WordTime[] }
+/** variant (free voices): which way of speaking them made the line; lines that differ in it do not sound quite alike. */
+export interface SpeechAnswer { audioUrl: string; chargedCredits: number; words: WordTime[]; variant?: string }
 
 export const speechAnswerOf = (data: unknown): SpeechAnswer => {
   if (!isRecord(data) || typeof data.audioUrl !== 'string' || typeof data.chargedCredits !== 'number') throw new Error('Invalid speech response.');
-  return { audioUrl: data.audioUrl, chargedCredits: data.chargedCredits, words: wordTimesOf(data.words) };
+  return { audioUrl: data.audioUrl, chargedCredits: data.chargedCredits, words: wordTimesOf(data.words), ...(typeof data.variant === 'string' && data.variant ? { variant: data.variant.slice(0, 8) } : {}) };
 };
 
 // ---------- new voices ----------

@@ -105,6 +105,15 @@ def generate_postmortem(
             f"Postmortem requires CLOSED or INVALIDATED thesis, got status={thesis['status']}"
         )
 
+    # Validate the output location before mutating the thesis.
+    if journal_dir:
+        j_dir = Path(journal_dir)
+    else:
+        j_dir = state_path.parent / JOURNAL_DIR_NAME
+    pm_path = j_dir / f"pm_{thesis_id}.md"
+    if pm_path.is_symlink():
+        raise ValueError("Output path must not be a symbolic link")
+
     # Unsupported legacy shorts remain inspectable after retirement. Do not
     # calculate long-side metrics or relax update()'s write-time validation.
     # Their historical report masks untrusted accounting without changing state.
@@ -122,14 +131,9 @@ def generate_postmortem(
         thesis_store.update(state_path, thesis_id, {"outcome": outcome_update})
 
     # Generate postmortem from template
-    if journal_dir:
-        j_dir = Path(journal_dir)
-    else:
-        j_dir = state_path.parent / JOURNAL_DIR_NAME
     j_dir.mkdir(parents=True, exist_ok=True)
 
     content = _render_postmortem(thesis)
-    pm_path = j_dir / f"pm_{thesis_id}.md"
     pm_path.write_text(content, encoding="utf-8", newline="\n")
 
     logger.info("Generated postmortem: %s", pm_path)
@@ -240,6 +244,44 @@ def _render_postmortem(thesis: dict) -> str:
 # -- Summary Stats -------------------------------------------------------------
 
 
+def _is_win(outcome: dict) -> bool:
+    """Return True when realized P&L is above zero.
+
+    The sign comes from pnl_dollars, because pnl_pct is rounded to two decimals
+    and can store a small gain or loss as zero. pnl_pct is the fallback when
+    dollars are missing. Breakeven is not a win.
+    """
+    pnl = outcome.get("pnl_dollars")
+    if pnl is None:
+        pnl = outcome.get("pnl_pct")
+    return pnl is not None and pnl > 0
+
+
+def _is_winning_trade(thesis: dict) -> bool:
+    """Apply _is_win, reading past rounding in records without a position.
+
+    Those records store pnl_dollars per share, so a gain below half a cent is
+    saved as zero. The recorded prices are not rounded and decide the sign;
+    pnl_pct is used when a price is missing.
+    """
+    outcome = thesis.get("outcome", {})
+    position = thesis.get("position") or {}
+    has_quantity = position.get("shares") or position.get("quantity")
+    if has_quantity or outcome.get("pnl_dollars") != 0:
+        return _is_win(outcome)
+    entry_price = thesis.get("entry", {}).get("actual_price")
+    exit_price = thesis.get("exit", {}).get("actual_price")
+    if entry_price is not None and exit_price is not None:
+        return exit_price > entry_price
+    return _is_win({"pnl_pct": outcome.get("pnl_pct")})
+
+
+def _lacks_only_pnl_pct(thesis: dict) -> bool:
+    """Return True for a trade with pnl_dollars but no pnl_pct."""
+    outcome = thesis.get("outcome", {})
+    return outcome.get("pnl_pct") is None and outcome.get("pnl_dollars") is not None
+
+
 def summary_stats(state_dir: str) -> dict:
     """Compute summary statistics across all terminal theses with P&L.
 
@@ -259,34 +301,35 @@ def summary_stats(state_dir: str) -> dict:
     stats: dict[str, Any] = {
         "count": 0,
         "wins": 0,
-        "losses": 0,
         "total_pnl_pct": 0.0,
         "by_type": {},
     }
 
     excluded = 0
+    missing_pct = 0
     for entry in all_terminal:
         thesis = thesis_store.get(state_path, entry["thesis_id"])
         if thesis_store._has_unsupported_equity_short(thesis):
             excluded += 1
             continue
-        pnl_pct = thesis.get("outcome", {}).get("pnl_pct")
+        outcome = thesis.get("outcome", {})
+        pnl_pct = outcome.get("pnl_pct")
         if pnl_pct is None:
+            missing_pct += _lacks_only_pnl_pct(thesis)
             continue
+        is_win = _is_winning_trade(thesis)
 
         stats["count"] += 1
         stats["total_pnl_pct"] += pnl_pct
-        if pnl_pct >= 0:
+        if is_win:
             stats["wins"] += 1
-        else:
-            stats["losses"] += 1
 
         ttype = thesis.get("thesis_type", "unknown")
         if ttype not in stats["by_type"]:
             stats["by_type"][ttype] = {"count": 0, "wins": 0, "total_pnl_pct": 0.0}
         stats["by_type"][ttype]["count"] += 1
         stats["by_type"][ttype]["total_pnl_pct"] += pnl_pct
-        if pnl_pct >= 0:
+        if is_win:
             stats["by_type"][ttype]["wins"] += 1
 
     result = {
@@ -307,6 +350,8 @@ def summary_stats(state_dir: str) -> dict:
 
     if excluded:
         result["excluded_unsupported_equity_shorts"] = excluded
+    if missing_pct:
+        result["excluded_missing_pnl_pct"] = missing_pct
     return result
 
 
@@ -430,23 +475,25 @@ def monthly_report(
     content = _render_monthly_report(month, start, end, theses)
     if excluded:
         content += f"\nExcluded unsupported equity shorts: {excluded}\n"
+    missing_pct = sum(_lacks_only_pnl_pct(thesis) for _, thesis in theses)
+    if missing_pct:
+        content += f"\nExcluded from win rate and average (no pnl_pct): {missing_pct}\n"
     if output:
         out_path = Path(output)
     else:
         j_dir = Path(journal_dir) if journal_dir else state_path.parent / JOURNAL_DIR_NAME
         out_path = j_dir / f"monthly-review-{month}.md"
+    if out_path.is_symlink():
+        raise ValueError("Output path must not be a symbolic link")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(content, encoding="utf-8")
     return str(out_path)
 
 
 def _render_monthly_report(month: str, start: str, end: str, theses: list[tuple[str, dict]]) -> str:
-    pnl_values = [
-        t.get("outcome", {}).get("pnl_pct")
-        for _, t in theses
-        if t.get("outcome", {}).get("pnl_pct") is not None
-    ]
-    wins = sum(1 for p in pnl_values if p >= 0)
+    counted = [t for _, t in theses if t.get("outcome", {}).get("pnl_pct") is not None]
+    pnl_values = [t["outcome"]["pnl_pct"] for t in counted]
+    wins = sum(1 for t in counted if _is_winning_trade(t))
     avg_pnl = round(sum(pnl_values) / len(pnl_values), 2) if pnl_values else None
 
     distribution: dict[Any, int] = {}

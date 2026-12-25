@@ -28,7 +28,8 @@ sentence each: what should be different, and how to tell it works.
 1. Fork and branch from `main`.
 2. Keep one change per pull request.
 3. Run the check: `bash scripts/check.sh origin/main` (needs gitleaks, PyYAML and jq). To check one
-   unit alone: `bash scripts/check-unit.sh <unit>`.
+   unit alone: `bash scripts/check-unit.sh <unit>`. On macOS both also need Homebrew's `bash` and `coreutils`,
+   with `PATH="$(brew --prefix coreutils)/libexec/gnubin:$(brew --prefix)/bin:$PATH"`.
 4. Sign off every commit (DCO). We do not use a CLA.
 
    ```bash

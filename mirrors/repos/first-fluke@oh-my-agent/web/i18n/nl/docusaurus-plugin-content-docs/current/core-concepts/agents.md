@@ -29,13 +29,13 @@ Deze tabel is de gezaghebbende lijst van geïnstalleerde skills. `cli/scripts/ge
 | [`oma-docs`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-docs/SKILL.md) | Check documentation references, sync docs to code changes, and detect translation drift. Use for documentation maintenance in a repository. |
 | [`oma-explanation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-explanation/SKILL.md) | Create an offline HTML explanation of a code change (diff, PR, branch) or topic, or route codebase knowledge-graph, interactive dashboard, onboarding, domain-flow, and wiki-graph requests to Understand-Anything. |
 | [`oma-frontend`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-frontend/SKILL.md) | Implement or modify web UI in React, Next.js, or Angular. Use for components, pages, styles, forms, and frontend state or data flows. |
-| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Convert Hangul HWP, HWPX, or HWPML documents to Markdown with kordoc. Use for text, table, and image extraction from these formats. |
-| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images or reference-guided variations through the OMA image CLI. Use for image assets or explicit vendor comparisons; pixel editing uses an editor. |
+| [`oma-hwp`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-hwp/SKILL.md) | Read HWP, HWPX, HWPML, DOCX, XLSX, and PPTX files as Markdown with kordoc: text, tables, images. Reads only, never creates or edits these files; a PPTX that is to become a deck belongs to oma-slide. |
+| [`oma-image`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-image/SKILL.md) | Generate raster images, reference-guided variations, or one described change to a picture through the OMA image CLI. Use for image assets or vendor comparisons; masks, crops, and resizing use an editor. |
 | [`oma-market`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-market/SKILL.md) | Research customer pain points, trends, and competitors through the OMA market engine. Use for market discovery or voice-of-customer analysis. |
 | [`oma-mobile`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-mobile/SKILL.md) | Implement Flutter, React Native, native Swift, or native Kotlin Android apps. Use for mobile screens, widgets, platform integrations, and application data flows. |
 | [`oma-observability`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-observability/SKILL.md) | Design or troubleshoot telemetry, SLOs, and incident diagnostics. Route to the relevant signal, system boundary, or vendor guide. |
 | [`oma-orchestration`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-orchestration/SKILL.md) | Dispatch and supervise parallel specialist agents with durable task state. Use for automated multi-agent execution, to coordinate agents step by step, or to hand a task to a named vendor or model. |
-| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown using opendataloader-pdf. Use for PDF parsing, not PDF layout creation. |
+| [`oma-pdf`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pdf/SKILL.md) | Extract PDF text, headings, tables, and images into Markdown with opendataloader-pdf; Korean and English scans with kordoc. Use for PDF parsing, not PDF layout creation. |
 | [`oma-pm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-pm/SKILL.md) | Turn product requirements into scoped tasks with dependencies and acceptance criteria. Use for implementation planning and prioritization. |
 | [`oma-qa`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-qa/SKILL.md) | Review changes for correctness, security, accessibility, and performance. Use for scoped quality reviews or verification plans; bug fixes use oma-debug. |
 | [`oma-recap`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-recap/SKILL.md) | Summarize AI conversation histories for a specified date or period. Use for daily work recaps and cross-tool activity summaries. |
@@ -43,7 +43,7 @@ Deze tabel is de gezaghebbende lijst van geïnstalleerde skills. `cli/scripts/ge
 | [`oma-scholar`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scholar/SKILL.md) | Search academic literature and generate, validate, or compare Knows paper sidecars. Use for claim/evidence analysis and literature synthesis. |
 | [`oma-scm`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-scm/SKILL.md) | Manage Git branches, merges, conflicts, commits, and release baselines. Use for repository history and change-management operations. |
 | [`oma-search`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-search/SKILL.md) | Find external documentation, web sources, or remote code with citations. Local code navigation uses the configured code tools. |
-| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Scan application source, agent skills, and MCP components, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
+| [`oma-security`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-security/SKILL.md) | Check application source, agent skills, MCP components, leaked keys, packages, and images for security problems, validate findings, and configure scan gates. Penetration tests of a scoped web test deployment run only on a user-supplied, reviewed runtime platform. Use oma-qa for broad quality reviews and domain skills for remediation. |
 | [`oma-skill-creation`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-skill-creation/SKILL.md) | Create or revise OMA skills and their references. Use for skill routing, execution contracts, conditional loading, and authoring validation. |
 | [`oma-slide`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-slide/SKILL.md) | Create, import, revise, or export presentation decks through the OMA slide CLI or the ppt-master route. Use for HTML slides, editable PPTX, and PDF, PNG, or PPTX deck delivery. |
 | [`oma-tf-infra`](https://github.com/first-fluke/oh-my-agent/blob/main/.agents/skills/oma-tf-infra/SKILL.md) | Create or review Terraform infrastructure and plans. Use for cloud resources, IAM, networking, state management, and infrastructure changes. |
@@ -64,6 +64,8 @@ De runtime dispatcht op canonieke rol. Elke rol heeft één ingecheckte definiti
 | `pm` | `pm-planner.md` | `pm-planner` | oma-pm |
 | `architecture` | `architecture-reviewer.md` | `architecture-reviewer` | oma-architecture |
 | `qa` | `qa-reviewer.md` | `qa-reviewer` | oma-qa |
+| `judge` | `judge.md` | | geen: `/oma-mode` geeft hem `judge-protocol.md` |
+| `engineer` | `engineer.md` | | geen: de opdracht noemt ze |
 | `backend` | `backend-engineer.md` | `backend-engineer` | oma-backend |
 | `frontend` | `frontend-engineer.md` | `frontend-engineer` | oma-frontend, oma-design |
 | `mobile` | `mobile-engineer.md` | `mobile-engineer` | oma-mobile |
@@ -84,7 +86,7 @@ De agentdefinities onder `.agents/agents/` zijn de bron van waarheid. OMA projec
 |---------|--------------------|
 | Claude Code | `.claude/agents/<name>.md` |
 | Codex CLI | `.codex/agents/<name>.toml` |
-| Cursor | `.cursor/agents/` |
+| Cursor | `.cursor/agents/`, en `.grok/agents/` voor het nieuwe terminalprogramma (Grok Build 2) |
 | OpenCode | `.opencode/agents/` |
 | Kiro | `.kiro/agents/` |
 | Grok | `.grok/agents/` |
@@ -130,14 +132,14 @@ flowchart TD
 | **Git** | oma-scm | Conventional Commits genereren en commits per functie opsplitsen |
 | **Zoeken en ophalen** | oma-search | Zoekrouter voor externe bronnen met bronvermelding (Context7-documentatie, webproviders, externe code via `gh`/`glab` en het ophalen van bekende URL's) |
 | **Retrospectief** | oma-recap | Conversatiegeschiedenis over tools heen analyseren en thematische werksamenvattingen maken |
-| **Documentverwerking** | oma-hwp, oma-pdf | HWP/HWPX/HWPML en PDF naar Markdown converteren voor LLM/RAG-inname |
+| **Documentverwerking** | oma-hwp, oma-pdf | HWP, Office (DOCX/XLSX/PPTX) en PDF naar Markdown voor LLM/RAG-inname |
 | **Documentatie** | oma-docs | Documentatieonderhoud: kapotte verwijzingen, docs die door een diff worden geraakt, vertaaldrift en linting van vertaalde docs |
 | **Uitleg** | oma-explanation | Offline HTML-uitleg van een codewijziging (diff, PR, branch, commitreeks) of van een onderwerp, systeem of vraag |
 | **Academisch schrijven** | oma-academic-writing, oma-scholar | Publicatieklare academische tekst opstellen/controleren en Knows-sidecars voor onderzoek, zoeken en peerreview |
-| **Beveiliging** | oma-security | Applicatiebroncode, agentskillpakketten en MCP-componenten scannen (Deepsec, Cisco-scanners), met onafhankelijke validatie van bevindingen en CI-gates; penetratietests van een afgebakende webtestdeployment alleen op een door de gebruiker aangeleverd en beoordeeld ARTEX-platform |
-| **Refactoring** | oma-refactor | Gedragsbehoudende, stapsgewijze herstructurering met hotspotselectie, karakteriseringstests als vangnet en refactor-only commits |
+| **Beveiliging** | oma-security | Applicatiebroncode, agentskillpakketten en MCP-componenten scannen (codereview door te lezen, Cisco-scanners; Deepsec of Cloudflare `security-audit` op verzoek), met onafhankelijke validatie van bevindingen en CI-gates; penetratietests van een afgebakende webtestdeployment alleen op een door de gebruiker aangeleverd en beoordeeld ARTEX-platform |
+| **Refactoring** | oma-refactor | Gedragsbehoudende, stapsgewijze herstructurering met hotspotselectie, karakteriseringstests als vangnet en kleine refactor-only stappen |
 | **Marktonderzoek** | oma-market | Communitysignalen onderzoeken naar pijnpunten, trends, concurrenten en discovery met intentafhankelijke SWOT/Porter's 5F/PESTEL-frameworks |
-| **Skill-auteurschap** | oma-skill-creation | OMA-skills maken en valideren in SSL-lite-formaat |
+| **Skill-auteurschap** | oma-skill-creation | OMA-skills maken en controleren |
 | **Mediageneratie** | oma-image, oma-slide, oma-video, oma-voice | AI-afbeeldingen, HTML- en bewerkbare PPTX-presentatiedecks, korte/uitleg/demo-video's en lokale TTS/STT |
 
 ---
@@ -235,7 +237,7 @@ Deze samenvattingen beschrijven het domein en de belangrijkste regels van elke s
 - shadcn/ui eerst, uitbreiden via cva; wijzig `components/ui/*` nooit rechtstreeks
 - Design tokens 1:1 mappen; hardcode nooit kleuren
 - Request-proxy: behoud een bestaande Next.js 16+-conventie met `proxy.ts`; controleer de geïnstalleerde versie en routering voordat je voorstelt om naar `middleware.ts` te hernoemen
-- Volg het volledige pad van de waarde over bestanden heen, van eigenaar tot lezer: 3 of meer componentgrenzen via tussenliggende componenten die de waarde alleen doorgeven is prop drilling. Kies de eerste toepasselijke strategie: (1) lees serverstate uit TanStack Query of URL-state uit nuqs direct waar deze wordt gebruikt; (2) gebruik Jotai-atoms of Zustand van het project alleen voor werkelijk gedeelde clientstate; (3) stel componenten samen met `children` of slots. Verplaats server-/URL-state niet naar een clientstore en vereis niet alle drie de strategieën.
+- Volg het volledige pad van de waarde over bestanden heen, van eigenaar tot lezer: 3 of meer componentgrenzen via tussenliggende componenten die de waarde alleen doorgeven is prop drilling. Kies de eerste toepasselijke strategie: (1) lees serverstate uit TanStack Query of URL-state uit nuqs direct waar deze wordt gebruikt; (2) stel componenten samen met `children` of slots; (3) alleen als compositie niet past, gebruik je Jotai-atoms of Zustand van het project voor werkelijk gedeelde clientstate. Verplaats server-/URL-state niet naar een clientstore en vereis niet alle drie de strategieën.
 - Absolute imports met `@/` zijn verplicht
 - FCP-doel < 1s
 - Responsive breakpoints: 320px, 768px, 1024px, 1440px
@@ -419,9 +421,10 @@ De stackreferentie bevat `stack.yaml` (de gestructureerde declaratie en het `ver
 - Observability-as-code: Grafana Jsonnet-dashboards, PrometheusRule CRD, OpenSLO YAML, SLO burn-rate-alerts
 - Meta-observability: pipeline-zelfgezondheid, clock skew, cardinality-guardrails, retentiematrix
 - MELT+P-signaaldekking: metrics, logs, traces, profiles, cost, audit, privacy
+- Aanroepen van taalmodellen: responstijd, tokens en fouten, zonder prompts of antwoorden vast te leggen
 - Migraties van logpipelines, beoordeeld tegen de huidige upstream-ondersteuning en de projectrequirements
 
-**Wanneer NIET gebruiken:** LLM ops/gen_ai-observability (gebruik Langfuse, Arize Phoenix, LangSmith, Braintrust), data-pipeline-lineage (OpenLineage + Marquez, dbt test, Airflow lineage), IoT-/fysieke datacentertelemetrie (Nlyte, Sunbird, Device42), orchestratie van chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), GPU-/TPU-infrastructuur (NVIDIA DCGM Exporter), software supply chain (sigstore, in-toto, SLSA), incidentresponsworkflow/paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), volledige TLS-pakketinspectie, beveiligingsscans of penetratietests (gebruik oma-security; deze skill dekt alleen beveiligingstelemetrie) of een single-vendor setup die al door de eigen skill van die vendor wordt gedekt.
+**Wanneer NIET gebruiken:** Promptversies, evaluaties en kwaliteitsscores van LLM-apps (gebruik Langfuse, Arize Phoenix, LangSmith, Braintrust), data-pipeline-lineage (OpenLineage + Marquez, dbt test, Airflow lineage), IoT-/fysieke datacentertelemetrie (Nlyte, Sunbird, Device42), orchestratie van chaos engineering (Chaos Mesh, Litmus, Gremlin, ChaosToolkit), GPU-/TPU-infrastructuur (NVIDIA DCGM Exporter), software supply chain (sigstore, in-toto, SLSA), incidentresponsworkflow/paging (PagerDuty, Jira Service Management, Grafana Cloud IRM), volledige TLS-pakketinspectie, beveiligingsscans of penetratietests (gebruik oma-security; deze skill dekt alleen beveiligingstelemetrie) of een single-vendor setup die al door de eigen skill van die vendor wordt gedekt.
 
 **Kernregels:**
 - Classificeer de intent vóór routering: setup | migrate | investigate | alert | trace | tune | route
@@ -434,7 +437,7 @@ De stackreferentie bevat `stack.yaml` (de gestructureerde declaratie en het `ver
 - Pas PII-redactie en samplingbewuste baggage-controles toe bij collectie; controleer de eisen voor retentie, wissing en audit van het doelsysteem
 - Lever werkende configuratie of expliciet gelabelde voorstellen; scaffolds en niet-geverifieerde controles tellen niet als voltooide setup
 
-De dekkingsmatrix heeft vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenant, cross-application, SLO, release) en zeven signalen (metrics, logs, traces, profiles, cost, audit, privacy).
+De gidsen behandelen vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenant, cross-application, SLO, release) en zeven signalen (metrics, logs, traces, profiles, cost, audit, privacy).
 
 ---
 
@@ -446,7 +449,7 @@ De dekkingsmatrix heeft vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenan
 
 **Wanneer NIET gebruiken:** Scannergestuurde scans, penetratietests, validatie van bevindingen of beveiligings-CI-gates (gebruik oma-security), of initiële implementatie en nieuwe features (gebruik de domeinagenten).
 
-**Reviewprioriteit:** Beveiliging > Prestaties > Toegankelijkheid > Codekwaliteit.
+**Reviewvolgorde:** beveiliging en correctheid, prestaties, toegankelijkheid, codekwaliteit. Het rapport is op ernst gesorteerd, ongeacht het gebied.
 
 **Ernstniveaus:**
 - **CRITICAL**: beveiligingsinbreuk of risico op dataverlies
@@ -476,10 +479,10 @@ De dekkingsmatrix heeft vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenan
 **Kernregels:**
 - Zoek de grondoorzaak, niet alleen de symptomen
 - Minimale fix: verander alleen wat nodig is
-- Elke fix krijgt een regressietest; draai die opnieuw samen met de oorspronkelijk falende controle (rood vóór de fix, groen erna)
+- Elke fix krijgt een regressietest. Vraagt de gebruiker of de actieve workflow om controles, draai die test dan samen met de oorspronkelijk falende controle (rood vóór de fix, groen erna); geef anders de commando's en meld ze als niet uitgevoerd
 - Draai bredere suites alleen wanneer de gebruiker of de actieve workflow dat vereist; meld ze anders als niet uitgevoerd
 - Zoek elders naar vergelijkbare patronen
-- Documenteer de bug onder `.agents/results/bugs/`: het beknopte rapport in `resources/debugging-checklist.md`, of het volledige `resources/bug-report-template.md` voor Complex- of CRITICAL/HIGH-bugs
+- Schrijf een bugrapport onder `.agents/results/bugs/` wanneer de gebruiker of de actieve workflow erom vraagt, of bij een CRITICAL/HIGH-bug (sjabloon: `resources/bug-report-template.md`)
 
 **Gebruikte code-intelligentietools (Gortex of Serena):**
 - `s.lsp.find_symbol` of symbolnavigatie in Gortex: lokaliseer de functie
@@ -512,21 +515,13 @@ De dekkingsmatrix heeft vier lagen (L3, L4, mesh, L7), vier grenzen (multi-tenan
 
 **Wanneer gebruiken:** Complexe features waarvoor meerdere agenten parallel nodig zijn, geautomatiseerde uitvoering en full-stackimplementatie.
 
-**Configuratiestandaarden:**
+**Limieten:** 3 agenten tegelijk, 3 pogingen per taak en 2 reviewrondes per wijziging. Ze staan in `.agents/skills/_shared/core/dispatch.md`. Model, vendor en budget komen uit de projectconfiguratie.
 
-| Instelling | Standaard | Beschrijving |
-|---------|---------|-------------|
-| MAX_PARALLEL | 3 | Maximum aantal gelijktijdige subagenten |
-| MAX_RECOVERY_ATTEMPTS | 3 | Totaal aantal herhaalpogingen en exploratiehypotheses per taak, de oorspronkelijke poging inbegrepen |
-| POLL_INTERVAL | begrensde backoff | Alleen als fallback wanneer voltooiingsmeldingen niet beschikbaar zijn (native subagenten van Claude Code keren synchroon terug) |
+**Verloop:** de stappen van [`/work`](./workflows.md#work): plannen → starten → wachten → controleren → samenvoegen → reviewen → herstellen → rapporteren.
 
-Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellingen worden bepaald door de projectconfiguratie.
+**Taakreferenties:** Elke taak wordt vergeleken met de beschrijvingen van de geïnstalleerde skills, en de coördinator selecteert de referenties die de taak nodig heeft. Eén skill die met vertrouwen matcht, is voldoende; de set wordt alleen uitgebreid wanneer de classificatie onzeker is of een afhankelijkheid een ander domein vereist. De selectie en de reden ervoor worden als coördinatornotities op het task board vastgelegd; de launcher dwingt ze niet af.
 
-**Workflowfasen:** Plan → References (referenties per taak selecteren) → Setup (sessie- en task-board-artefacten) → Execute (gereedstaande taken dispatchen binnen MAX_PARALLEL) → Monitor → Verify (reviewlus) → Collect (claims en rungebonden rapporten).
-
-**Taakreferenties:** Elke taak wordt vergeleken met de intentsignaturen van de geïnstalleerde skills, en de coördinator selecteert de referenties die de taak nodig heeft. Eén skill die met vertrouwen matcht, is voldoende; de set wordt alleen uitgebreid wanneer de classificatie onzeker is of een afhankelijkheid een ander domein vereist. De selectie en de reden ervoor worden als coördinatornotities op het task board vastgelegd; de launcher dwingt ze niet af.
-
-**Reviewlus tussen agenten:** zie [Orchestratiestroom](#orchestration-flow) voor het diagram en de luslimieten.
+**Reviewlus tussen agenten:** zie [Orchestratiestroom](#orchestration-flow) voor de controles en de limieten.
 
 **Sessie-evidence:** Legt waar nuttig wezenlijke correcties en beoordeelde reviewbevindingen vast, met oorzaak, impact en verificatie. Er geldt geen strafscore en geen door een score geactiveerde pauze.
 
@@ -593,7 +588,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 **Proces:**
 1. Los datum of tijdvenster op uit natuurlijke taal (today, yesterday, last Monday of een expliciete datum)
-2. Haal conversatiegegevens op met `oma recap --date YYYY-MM-DD --json` voor een kalenderdag of `oma recap --window 7d --json` voor een rollend venster (`1d`, `3d`, `7d`, `2w`, `30d`); verfijn met `--tool`
+2. Haal conversatiegegevens op met `oma recap --date YYYY-MM-DD --json` voor een kalenderdag, met `--since YYYY-MM-DD --until YYYY-MM-DD` in plaats van `--date` voor een kalenderperiode zoals deze week of een datumbereik, of `oma recap --window 7d --json` voor een rollend venster (`1d`, `3d`, `7d`, `2w`, `30d`); verfijn met `--tool`
 3. Groepeer op inhoud (projecten en thema's), niet op tool; een venster van 3 dagen of meer groepeert per project in plaats van per dag
 4. Extraheer thema's (features waaraan is gewerkt, bugs die zijn opgelost, tools die zijn verkend)
 5. Render een thematische dag- of periodesamenvatting
@@ -602,11 +597,11 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-hwp
 
-**Domein:** HWP/HWPX/HWPML (Koreaanse tekstverwerker) naar Markdown converteren met `kordoc`.
+**Domein:** HWP / HWPX / HWPML (Koreaanse tekstverwerker) en DOCX / XLSX / PPTX naar Markdown converteren met `kordoc`.
 
-**Wanneer gebruiken:** Koreaanse HWP-documenten (`.hwp`, `.hwpx`, `.hwpml`) naar Markdown converteren, Koreaanse overheids- of bedrijfsdocumenten voorbereiden voor LLM-context of RAG, en gestructureerde inhoud (tabellen, koppen, lijsten, afbeeldingen, voetnoten, hyperlinks) uit HWP halen.
+**Wanneer gebruiken:** HWP- (`.hwp`, `.hwpx`, `.hwpml`) en Office-documenten (`.docx`, `.xlsx`, `.pptx`) naar Markdown converteren, Koreaanse overheids- en bedrijfsdocumenten voorbereiden voor LLM-context of RAG en gestructureerde inhoud (tabellen, koppen, lijsten, afbeeldingen, voetnoten, hyperlinks) uit deze bestanden halen.
 
-**Wanneer NIET gebruiken:** PDF-bestanden (gebruik oma-pdf), XLSX/DOCX (buiten scope), HWP genereren/bewerken (buiten scope) of al-tekstbestanden (gebruik de Read-tool direct).
+**Wanneer NIET gebruiken:** PDF-bestanden (gebruik oma-pdf), deze bestanden maken of bewerken (buiten scope), een PPTX die een deck moet worden (gebruik oma-slide) of al-tekstbestanden (gebruik de Read-tool direct).
 
 **Kernregels:**
 - Gebruik `bunx kordoc@latest` (geen installatie nodig); geef altijd `@latest` of een gepinde versie door
@@ -614,26 +609,25 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 - Zonder uitvoermap komt de uitvoer in dezelfde map als het invoerbestand
 - kordoc behoudt structuur (koppen, tabellen, geneste tabellen, voetnoten, hyperlinks en afbeeldingen)
 - kordoc levert beveiligingen tegen ZIP-bombs, XXE, SSRF en XSS; voeg geen eigen beveiligingen toe
-- Meld de beperking duidelijk wanneer HWP versleuteld of met DRM vergrendeld is
-- Gebruik daarna `resources/flatten-tables.ts` om HTML-`<table>`-blokken om te zetten naar GFM-pipe-tabellen en Hancom Private Use Area-tekens te verwijderen
+- Vraag bij een HWP met wachtwoord om het wachtwoord; meld een DRM-vergrendeling duidelijk aan de gebruiker
+- Schrijf tabellen als GFM-pipe-tabellen met `--table-format gfm`
 
 ---
 
 ### oma-pdf
 
-**Domein:** PDF naar Markdown converteren met `opendataloader-pdf`.
+**Domein:** PDF naar Markdown converteren met `opendataloader-pdf`; Koreaanse en Engelse scans met `kordoc`.
 
 **Wanneer gebruiken:** PDF's naar Markdown converteren voor LLM-context of RAG, gestructureerde inhoud (tabellen, koppen, lijsten) uit PDF's halen en PDF-gegevens voorbereiden voor AI-gebruik.
 
 **Wanneer NIET gebruiken:** PDF's genereren of maken (gebruik passende documenttools), bestaande PDF's bewerken (buiten scope) of al-tekstbestanden eenvoudig lezen (gebruik de Read-tool direct).
 
 **Kernregels:**
-- Gebruik `uvx opendataloader-pdf` (geen installatie nodig)
+- Gebruik `uvx opendataloader-pdf`; hiervoor zijn `uv` en Java 11 of nieuwer nodig. Zonder die twee wordt een PDF met tekst met `kordoc` geconverteerd, wat koppen en de leesvolgorde van pagina's met meerdere kolommen kan kosten
 - Het standaarduitvoerformaat is Markdown
 - Zonder uitvoermap komt de uitvoer in dezelfde map als de invoer-PDF
 - Behoud de documentstructuur (koppen, tabellen, lijsten en afbeeldingen)
-- Gebruik voor gescande PDF's de hybride modus met OCR
-- Voer altijd `uvx mdformat` uit op de uitvoer om Markdown te normaliseren
+- Controleer bij gescande PDF's eerst de taal: Koreaans en Engels met `kordoc --ocr-mode on`, andere schriften in de hybride modus
 - Valideer dat de Markdown leesbaar en goed gestructureerd is
 - Meld conversieproblemen (ontbrekende tabellen, verminkte tekst) aan de gebruiker
 
@@ -641,11 +635,11 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-academic-writing
 
-**Domein:** Publicatieklare academische Engelse tekst: essays, rapporten, analysesecties, executive summaries, conclusies en literatuuroverzichten opstellen, reviseren en auditen.
+**Domein:** Publicatieklare academische tekst, in de taal waarin het werk wordt ingeleverd: essays, rapporten, analysesecties, executive summaries, conclusies en literatuuroverzichten opstellen, reviseren en auditen.
 
-**Wanneer gebruiken:** Academische rapporten, essays of analysesecties opstellen of reviseren, executive summaries, conclusies of literatuuroverzichten schrijven, AI-achtig klinkende tekst herschrijven tot natuurlijk academisch Engels, een concept polijsten tot rubric-kwaliteit in de hoogste band (HD, A, top-band), of tekst beoordelen op zinsvariatie, werkwoordkwaliteit, hedging en anti-AI-naleving.
+**Wanneer gebruiken:** Academische rapporten, essays of analysesecties opstellen of reviseren, executive summaries, conclusies of literatuuroverzichten schrijven, AI-achtig klinkende tekst herschrijven tot natuurlijke academische tekst, een concept polijsten tot rubric-kwaliteit in de hoogste band (HD, A, top-band), of tekst beoordelen op zinsvariatie, werkwoordkwaliteit, hedging en anti-AI-naleving.
 
-**Wanneer NIET gebruiken:** Vertalen (gebruik oma-translation), bronnen zoeken, citaties verzamelen of literatuur doorzoeken (gebruik oma-scholar), codedocumentatie/README/API-referentietekst (gebruik de relevante domeinskill), informele of marketingtekst, of niet-Engelse academische tekst (schrijf eerst in het Engels en draag daarna over aan oma-translation).
+**Wanneer NIET gebruiken:** Vertalen (gebruik oma-translation), bronnen zoeken, citaties verzamelen of literatuur doorzoeken (gebruik oma-scholar), codedocumentatie/README/API-referentietekst (gebruik de relevante domeinskill), informele of marketingtekst.
 
 **Modi:** `draft` (heading + prose + Writing Notes + Claim-Evidence Map), `revise` (origineel + revisie + lijst met wijzigingen) en `review` (PASS/FAIL-rapport over zinsstructuur, werkwoordkwaliteit, anti-AI, specificiteit, hedging, alineahelderheid, ritme en claim-evidence-alignment).
 
@@ -673,11 +667,13 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 | Doel | Standaardengine |
 |--------|----------------|
-| Applicatiebroncode of source-diff | Deepsec (Cisco AI Deep SAST wanneer expliciet gekozen) |
+| Applicatiebroncode of source-diff | De agent leest de code (Cloudflare `security-audit`, Deepsec of Cisco AI Deep SAST wanneer de gebruiker er een noemt of met de kosten instemt) |
 | Map of pakket van een agentskill | Cisco Skill Scanner |
 | MCP-broncode, -configuratie of -server | Cisco MCP Scanner |
 | Webtestdeployment (`web_runtime`, `pentest`) | Standaard geen. ARTEX alleen op uitdrukkelijk verzoek, op een door de gebruiker aangeleverd en beoordeeld platform |
-| Afgebakende lokale reproductie | Validatiemethode van Cloudflare (geen extern netwerk) |
+| Afgebakende lokale reproductie | Sandboxregels van de skill (geen extern netwerk) |
+
+**Cloudflare `security-audit` (opt-in):** wordt alleen gebruikt wanneer de gebruiker de skill noemt of met de kosten instemt, voor de review van één wijziging of een volledige audit. Snyk en Socket markeren de skill, en de tool `skills` weigert hem te laden. Snyk geeft een hoog risico omdat de instructies reviewers laten zoeken naar hardgecodeerde sleutels (een waarde kan dan bij het model terechtkomen), tekst laten lezen die een bijdrager heeft geschreven en instellingen wijzigen bij het inrichten van het agentprogramma OMP. Socket noemt de skill kritiek zonder een melding te vermelden, en de reden is niet openbaar. Daarom haalt OMA de skill met `git` op bij één commit waarvan de instructies en scripts eerst zijn gelezen; een nieuwere commit wordt pas gebruikt nadat iemand de wijzigingen heeft gelezen.
 
 **Kernregels:**
 - Een algemene repositoryscan selecteert alleen broncode; skill-, MCP- en runtimescans worden niet impliciet toegevoegd
@@ -685,7 +681,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 - Een mislukt of leeg resultaat selecteert nooit automatisch een andere engine, een ander model of een betaalde analyzer
 - Behoud en hervat bestaande `.deepsec/`-state; initialiseer nooit opnieuw om een mislukte of rumoerige run te wissen
 - Een geïnstalleerde key of tool geeft geen toestemming voor betaalde calls of een bredere scope; hergebruik bestaande autorisatie volgens het gedeelde uitvoeringsbeleid
-- Elke unieke kandidaat gaat naar een nieuwe verifier die hem niet zelf heeft ontdekt; `confirmed` vereist onafhankelijk waargenomen bewijs
+- Elke unieke kandidaat gaat naar een nieuwe verifier die hem niet zelf heeft ontdekt; `confirmed` betekent dat die verifier de code heeft gelezen en het ermee eens is, gemarkeerd als "not executed" tot een run het reproduceert
 - Geen enkel resultaat bewijst dat een doel veilig is; een gate kan niet slagen zolang vereiste controles onvolledig zijn
 
 **Uitvoer:** één `.agents/results/security/<run-id>/` per invocatie met `run.json`, `findings.json` en `report.md` (plus `runtime.json` voor webruntime en `gate.json` voor CI).
@@ -713,11 +709,11 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-explanation
 
-**Domein:** Offline, zelfstandige HTML-uitleg in twee modi: wijzigingsmodus (een diff, PR, branch of commitreeks, met achtergrond, intuïtie, een codewalkthrough en een quiz van vijf vragen) en onderwerpmodus (een concept, systeem of vraag als visueel overzicht op één pagina).
+**Domein:** Offline, zelfstandige HTML-uitleg in twee modi: wijzigingsmodus (een diff, PR, branch of commitreeks, met achtergrond, intuïtie, een codewalkthrough en een quiz van vijf vragen) en onderwerpmodus (een concept, systeem of vraag als visueel overzicht op één pagina), plus een voorwaardelijke route `understand-anything` naar het upstream-project [KnowifyLab/Understand-Anything](https://github.com/KnowifyLab/Understand-Anything) voor kennisgrafen van hele codebases, interactieve dashboards, onboardinggidsen, domeinstromen en LLM-wikigrafen.
 
-**Wanneer gebruiken:** Een diff, pull request, branch of commitreeks, of een onderwerp, systeem of vraag, uitleggen als één HTML-pagina die offline werkt.
+**Wanneer gebruiken:** Een diff, pull request, branch of commitreeks, of een onderwerp, systeem of vraag, uitleggen als één HTML-pagina die offline werkt; of een codebase, een bedrijfsdomein of een LLM-wiki verkennen als interactieve kennisgraaf met dashboard.
 
-**Workflow:** Het model schrijft een Markdown-concept; `oma explain render` maakt daar één HTML-bestand van in `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, en `oma explain validate` controleert het (corrigeren en opnieuw valideren, maximaal 3 keer). De pagina wordt geopend met `oma explain render --open`; een mislukte open is geen fout. Activering gebeurt alleen via `/explain`, door de skill te noemen of via delegatie; de skill is uitgesloten van keywordhints.
+**Workflow:** Kies tussen de standaard HTML-route en de voorwaardelijke route `understand-anything` (vastgelegd als `explain.route-selection`). Op de HTML-route schrijft het model een Markdown-concept, `oma explain render` schrijft `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`, `oma explain validate` controleert het (maximaal 3 fixlussen) en `oma explain render --open` opent het. Op de route `understand-anything` neemt `resources/understand-anything.md` een al verbonden MCP-server, een geïnstalleerde plugin of een checkout van de beoordeelde versie, vraagt het toestemming voordat er wordt gekloond, gebouwd of een viewer gedownload, en voert het de passende upstream-skill `understand*` uit. Activering gebeurt via `/explain`, door de skill te noemen of via delegatie; vrijblijvende skillhints reageren alleen op formuleringen die bij een explainer horen.
 
 **Wanneer NIET gebruiken:** Een gewone docs-pagina, live feature-implementatie of slide deck (gebruik `oma-slide` voor presentaties).
 
@@ -725,7 +721,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-image
 
-**Domein:** Multi-vendor AI-afbeeldingen genereren met auth-bewuste parallelle dispatch (Codex `gpt-image-2`, Antigravity Gemini-familie “nano-banana” via `agy` met intern geselecteerd model, Pollinations flux/zimage).
+**Domein:** AI-afbeeldingen genereren met de eerste beschikbare vendor, of met allemaal om ze te vergelijken: Codex en Antigravity (`agy`), die zelf het model kiezen, en Pollinations.
 
 **Wanneer gebruiken:** Afbeeldingen, visuele assets, illustraties, productfoto's, concept art of mockups genereren; dezelfde prompt met meerdere beeldmodellen vergelijken; afbeeldingen uit prompts in editorworkflows maken.
 
@@ -733,8 +729,8 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 **Kernregels:**
 - Werk de briefing uit: gebruik aangeleverde details en redelijke creatieve standaarden, en vraag alleen wanneer een ontbrekende keuze het resultaat wezenlijk verandert. Een uitgebreide prompt heeft geen aparte goedkeuring nodig wanneer generatie al is geautoriseerd
-- Auth-bewuste dispatch: voer alleen geauthenticeerde vendors uit; met `--vendor all` moet elke gevraagde vendor beschikbaar zijn
-- Kostengate: bevestig runs waarvan de geschatte kosten ≥ $0.20 zijn (`--yes`/`OMA_IMAGE_YES=1` omzeilt dit); `pollinations` en `antigravity` zijn standaard gratis
+- Eén vendor per verzoek: `auto` neemt de eerste beschikbare en gaat alleen bij een mislukking naar de volgende; `--vendor all` vergelijkt, en dan moet elke vendor beschikbaar zijn
+- Kostengate: bevestig runs waarvan de geschatte kosten ≥ $0.20 zijn (`--yes`/`OMA_IMAGE_YES=1` omzeilt dit); `antigravity` rekent niets per afbeelding, `pollinations` wordt betaald uit het pollen-tegoed
 - Padveiligheid: output buiten `$PWD` vereist `--allow-external-output`; maximaal `n` = 5
 - Geregistreerde output: elke run schrijft naast de afbeeldingen een `manifest.json` met prompt, vendor/model, inputs en artefactmetadata. Dit legt reproduceerbaarheidsgegevens vast, maar belooft geen pixelidentieke output.
 - Stuur bijgevoegde referentieafbeeldingen automatisch door via `--reference <path>` (codex/antigravity)
@@ -754,11 +750,11 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 **Kernregels:**
 - Eerst detect-trap: start de engine nooit zonder preflight (`--force` alleen na expliciete bevestiging door de gebruiker)
-- Eén engine, geïnstalleerd als skill: `oma market resolve` leest de installatie van de skills-CLI (of een pin); `oma market update` installeert de engine wanneer die ontbreekt en werkt die anders bij, nadat de gebruiker akkoord is gegaan
+- Eén engine, geïnstalleerd als skill: `oma market resolve` leest de installatie van de skills-CLI (of een pin); `oma market update` installeert de versie die OMA heeft beoordeeld, of brengt een geïnstalleerde engine naar die versie, nadat de gebruiker akkoord is gegaan
 - Volg de `SKILL.md` van de opgeloste engine letterlijk; de enige vervanging is `oma market run <args>` in plaats van de ruwe aanroep `python3 scripts/last30days.py`
 - Nooit alleen WebSearch: geen engine, geen Python 3.12+ of een niet-nul exitcode → stoppen en rapporteren
 - Bronnen met keys worden alleen via de upstream setup wizard met gebruikersconsent ingeschakeld; overgeslagen bronnen blijven in de footer zichtbaar
-- Frameworks citeren alleen engineclusters. De badge van de engine is de eerste regel; eerst wordt de kandidaat-brief geschreven, daarna moeten upstream LAWs 1–8 en de self-check uit `resources/output-laws.md` slagen op het geschreven bestand voordat het wordt opgeleverd
+- Frameworks citeren alleen engineclusters. De badge van de engine is de eerste regel; eerst wordt de kandidaat-brief geschreven, daarna moeten de upstream LAWs en de self-check uit `resources/output-laws.md` slagen op het geschreven bestand voordat het wordt opgeleverd
 - Eén brief per run in `.agents/results/market/{topic-slug}-{YYYYMMDD}.md`; frameworks schakelen automatisch volgens intent (pain/trend → SWOT, competitor → SWOT + Porter's 5F, discovery → SWOT + PESTEL)
 
 **Workflow:** detect-trap → `oma market resolve` → upstream SKILL.md lezen → upstream pre-research-stappen (setup wizard, handle/subreddit oplossen, queryplan) → `oma market run … --emit=compact` → synthese volgens upstream OUTPUT CONTRACT → de frameworksecties toevoegen tussen de enginebody en de enginefooter → schrijven → self-check op het geschreven bestand, corrigeren en opnieuw controleren.
@@ -767,7 +763,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-refactor
 
-**Domein:** Gedragsbehoudende refactoring: veilig en stapsgewijs herstructureren met code-smell/SATD/hotspotselectie, karakteriseringstests als vangnet en refactor-only commits.
+**Domein:** Gedragsbehoudende refactoring: veilig en stapsgewijs herstructureren met code-smell/SATD/hotspotselectie, karakteriseringstests als vangnet en kleine refactor-only stappen.
 
 **Wanneer gebruiken:** Refactoring uitvoeren op specifieke bestanden/modules (extract, move, rename, decompose, idiom alignment), voorbereidend refactoren vóór een feature, legacy/brownfield rescue (seams vinden + karakteriseringstests), refactordoelen kiezen op hotspot (churn × complexity) of auditen of code nu veilig te refactoren is.
 
@@ -775,13 +771,13 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 **Kernregels:**
 - Gedrag behouden: het consumercontract (Hyrum-aware) is onaantastbaar; tuning is bijeffect, nooit doel
-- Verifieerbaar: herstructureer nooit zonder vangnet; ontbreekt het of is het zwak, schrijf dan EERST karakteriseringstests (golden master) in aparte commits
-- Incrementeel: één benoemde transformatie per commit; bij herhaald falen Mikado gebruiken (voorwaarde registreren, volledig terugdraaien, recursief werken)
-- Gescheiden (twee petten): meng gedragswijzigingen nooit in refactor-commits (alleen `refactor:`-type)
+- Verifieerbaar: herstructureer nooit zonder vangnet; ontbreekt het of is het zwak, schrijf dan EERST karakteriseringstests (golden master) als aparte stap
+- Incrementeel: één benoemde transformatie per stap; bij herhaald falen Mikado gebruiken (voorwaarde registreren, alleen deze stap terugdraaien, recursief werken)
+- Gescheiden (twee petten): meng gedragswijzigingen nooit in een refactorstap; commits (één `refactor:` per stap) alleen als je erom vraagt
 - Economisch: leesbaarheid is het hoofddoel; refactor geen code die verdwijnt of koude code met weinig churn
 - Afwijken van conventies vereist de ADR-route van oma-architecture, geen lokale wijziging; alle metrics zijn proxies (Goodhart)
 
-**Workflow:** PREPARE (green/brownfield classificeren, een eventuele bestaande size gate van het project, hotspotrangschikking) → ACQUIRE (code lezen via symboltools, metrics + git-signalen verzamelen) → REASON (atomaire transformatievolgorde/expand-contract plannen) → ACT (één engine-first-transformatie) → VERIFY (tests ongewijzigd opnieuw draaien → commit, of Mikado revert; is testuitvoering uitgesloten, stop dan vóór de volgende transformatie en meld de toegepaste transformatie als niet geverifieerd) → FINALIZE (metricdelta + oordeel over leesbaarheid).
+**Workflow:** PREPARE (green/brownfield classificeren, een eventuele bestaande size gate van het project, hotspotrangschikking) → ACQUIRE (code lezen via symboltools, metrics + git-signalen verzamelen) → REASON (atomaire transformatievolgorde/expand-contract plannen) → ACT (één engine-first-transformatie) → VERIFY (tests ongewijzigd opnieuw draaien, of de stap met Mikado terugdraaien; aan het begin vraagt hij één keer of tests mogen draaien, en zonder toestemming gaat hij door en meldt elke stap als niet geverifieerd) → FINALIZE (metricdelta + oordeel over leesbaarheid).
 
 ---
 
@@ -802,7 +798,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 - Lokale generatieregels en lint volgen productiecompatibiliteit, niet het volledige canonieke v0.9-schema; `resources/canonical-delta.md` behandelt het verschil bij het importeren of linten van een record van derden
 - Claims met bewijs gebruiken `supported_by`; definities en open vragen mogen aan de bron verankerd blijven. `oma scholar lint` waarschuwt onder 1.5 relaties per statement, maar die verhouding is een diagnose, geen quotum
 - Valideer vóór delen (`oma scholar lint`); gebruik `--lenient` voor sidecars van derden
-- knows.academy → OpenAlex-fallback voor oudere of niet-2026 papers; de publieke proxy-API heeft geen auth nodig
+- knows.academy en OpenAlex worden samen doorzocht, zodat ook oudere of niet-2026 papers gevonden worden; de publieke proxy-API heeft geen auth nodig
 
 **Workflow:** PREPARE (modus + bron) → ACQUIRE (metadata, secties of lokale tekst) → REASON (claims/evidence/relations extraheren) → ACT (generate/lint/review/analyze/compare/fetch) → VERIFY (schema, enums, ID's en relaties) → FINALIZE (sidecar/rapport/samenvatting met kanttekeningen).
 
@@ -810,20 +806,20 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 
 ### oma-skill-creation
 
-**Domein:** OMA-skills maken en valideren in SSL-lite Markdown-formaat (Scheduling / Structural Flow / Logical Operations / References).
+**Domein:** OMA-skills schrijven en controleren.
 
-**Wanneer gebruiken:** Een nieuwe skill onder `.agents/skills/{name}/SKILL.md` maken, een bestaande skill naar SSL-lite omzetten, een canoniek commando- of workflowpad toevoegen aan een uitvoeringsintensieve skill, auditen of een skill genoeg routerings-, uitvoerings-, validatie- en herstel-detail heeft, of bepalen of voorbeelden inline of in `resources/` horen.
+**Wanneer gebruiken:** Een nieuwe skill onder `.agents/skills/{name}/SKILL.md` maken, een bestaande skill herzien, auditen of een skill genoeg routerings-, uitvoerings-, validatie- en herstel-detail heeft, of bepalen wat in `SKILL.md` en wat in `resources/` hoort.
 
 **Wanneer NIET gebruiken:** Externe skills installeren in `$CODEX_HOME/skills` (extern), een Codex-pluginbundle maken (extern), een algemeen projectplan zonder skill-auteurschap schrijven (gebruik oma-pm) of product-/infrastructuur-/frontend-/backend-/mobilecode direct bewerken (gebruik de passende specialistische skill).
 
 **Kernregels:**
-- Behoud exact de vier top-levelsecties: Scheduling, Structural Flow, Logical Operations, References
+- Schrijf alleen wat een model niet uit zichzelf kan weten: paden, commando's, markeringen, instellingen, beslissingen van het project; geen vaste koppen
 - Houd YAML-frontmatter met duidelijke `name` en `description`; voer `oma skill audit` uit na wijzigingen aan de description (waarschuwt bij ≥ 60%, faalt bij ≥ 75% TF-IDF-cosinecollision)
-- Neem concrete `When NOT to use`-grenzen op met verwijzingen naar aangrenzende skills
-- Voeg precies één inline canoniek pad toe (`Canonical command path` voor kwetsbare/herhaalbare commando's, `Canonical workflow path` voor oordeel-/onderzoeksstromen)
-- Zet lange variantspecifieke details in `resources/`, niet in de hoofdtekst; maak geen README/changelog/install-docs in een skill
+- Noem de aangrenzende skill die het overneemt
+- Schrijf één procedure in de volgorde van uitvoering, met de echte bestanden, commando's en uitvoer
+- Zet lange of zeldzame details in `resources/` en noem elk bestand één keer, met het geval dat het nodig heeft; maak geen README/changelog/install-docs in een skill
 
-**Workflow:** PREPARE (doel, triggers, grenzen, I/O, afhankelijkheden) → ACQUIRE (1-3 vergelijkbare skills + conventies lezen) → REASON (inline versus `resources/`) → ACT (opstellen vanuit het SSL-lite-sjabloon) → VERIFY (structurele/routerings-/uitvoerings-/formattingchecks) → FINALIZE (gewijzigde bestanden + validatierapport).
+**Workflow:** de skill lezen en wat hij laadt → `name` en `description` schrijven → één procedure met vertakkingen en fouten schrijven → lange details naar `resources/` verplaatsen → `oma skill lint` en `oma skill audit` uitvoeren → de wijzigingen en open punten melden.
 
 ---
 
@@ -838,13 +834,13 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 **Kernregels:**
 - De skill schrijft HTML; de CLI doet de rest (scaffold, validate, bundle, export)
 - Alleen lokale assets: geen remote URL's in `<img src>`/`<video src>`, alleen `./assets/<file>`
-- CJK → Pretendard-font verplicht op elke Koreaanse/Japanse/Chinese slide
-- `prefers-reduced-motion`-wrapper, zichtbare focus states en de canonieke slidestructuur op elke slide: `oma slide validate` meet elke `.slide` binnen `.deck-stage` als het frame van 1920×1080, zonder opt-out per slide of per element
+- CJK → font van de taal van de slide verplicht: Pretendard voor Koreaans, Pretendard JP of Noto Sans JP voor Japans, Noto Sans SC of TC voor Chinees
+- Zichtbare focus states en de canonieke slidestructuur op elke slide: `oma slide validate` meet elke `.slide` binnen `.deck-stage` als het frame van 1920×1080, zonder opt-out per slide of per element
 - Maximaal 3 autofix-iteraties bij validatie; toon daarna de diff aan de gebruiker
 - Delegeert beeldgeneratie naar oma-image; Canva MCP is optioneel en wordt alleen met expliciete gebruikersconsent automatisch geprovisioneerd
-- `native-pptx`: laadt ppt-master uit de skillcatalogus van de runtime of met `bunx skills use hugohe3/ppt-master@ppt-master`, wijzigt die nooit, installeert de Python-packages ervan alleen met toestemming en volgt de eigen gates ervan
+- `native-pptx`: laadt ppt-master ([een geïnstalleerde kopie of de beoordeelde versie](./skills.md#skills-from-other-repositories)), wijzigt die nooit, installeert de Python-packages ervan alleen met toestemming en volgt de eigen gates ervan
 
-**CLI:** `oma slide create` (werkruimte-scaffold), `oma slide style get` (een stijlbestand ophalen), `oma slide asset fetch-video` (video downloaden), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` en `oma slide doctor`.
+**CLI:** `oma slide create` (werkruimte-scaffold), `oma slide style get` (één stijl tonen), `oma slide asset fetch-video` (video downloaden), `oma slide import pptx`, `oma slide validate`, `oma slide bundle`, `oma slide export pdf|png|pptx`, `oma slide edit` en `oma slide doctor`.
 
 **Workflow:** 7 fasen — DETECT (route + modus), DISCOVER (het aangeleverde doel, publiek, aantal slides en de assets hergebruiken; één gebundelde vraag, alleen voor ontbrekende keuzes die het deck wezenlijk beïnvloeden), STYLE (de aangeleverde stijl, bestaande deckconventies of een passende preset; 3 live previews alleen wanneer om stijlverkenning is gevraagd of de richting een wezenlijke open keuze is), GENERATE (`slide-NN.html` op 1920×1080), VALIDATE (`oma slide validate`, ≤3 autofix-lussen), REVIEW (viewer + optionele bbox-editor), DELIVER (`bundle` + optionele PDF/PNG/PPTX-export).
 
@@ -861,7 +857,7 @@ Dit zijn workflowstandaarden; model-, vendor-, parallellisme- en budgetinstellin
 **Kernregels:**
 - Routeer werk aan bestaande clips naar de referentie voor mediaverwerking vóór de keuze van creatiemodus of provider; deze operaties gebruiken geïnstalleerde tools, geen nieuwe generatiemodus van de CLI
 - Providerconfiguratie is optioneel voor ondersteunde asset-fallbacks. De stockprovider (Pexels) wordt alleen bereikt met `--visual stock` en de bijbehorende env-key; anders zijn visuals sleutelvrije `oma-image`-stills. Een compositorfout wordt nooit vervangen door een fallbackvideo
-- Een `oma-slide`-frame wordt alleen gebruikt voor een scène waarvan `visual.ref` een bestaande deckmap is; de provider genereert geen deck, en een slidescène zonder deck rendert een placeholder
+- Een `oma-slide`-frame wordt alleen gebruikt voor een scène waarvan `visual.ref` een bestaande deckmap is; de provider genereert geen deck, en een scène zonder deck krijgt een `oma-image`-still
 - Creatie gebruikt de kostengate bij ≥ `$0.20` (`--yes`/`OMA_VIDEO_YES=1` voor al geautoriseerd betaald werk) en limieten van 180s duur / 40 scènes; deze instellingen staan onder `video:` in `.agents/oma-config.yaml`
 - Renderinputs staan in `render-spec.json`, assets, seed en ingesloten Pretendard; `OMA_VIDEO_MOCK=1` is een testharnas voor golden fixtures, geen gebruikersdeliverable
 - Een demo-opname wordt door een mens gemaakt; `--source web --url` levert context en start geen opname en automatiseert geen login. Maskeer URL-tokens in logs/manifest
@@ -876,31 +872,31 @@ Bestaande clips gebruiken inspectie van bronstreams/PTS, expliciete criteria voo
 
 ### oma-voice
 
-**Domein:** Lokale spraakgeneratie en -transcriptie via Voicebox, plus conversie, duurpassing en loudnessverwerking van bestaande audio met FFmpeg.
+**Domein:** Lokale spraakgeneratie en -transcriptie via Voicebox of VoiceStudio, plus conversie, duurpassing en loudnessverwerking van bestaande audio met FFmpeg.
 
 **Wanneer gebruiken:** Korte notificatieaudio genereren voor voltooide agenttaken of blockers, voice-over/narratie/audio-assets (mp3 of wav) maken, lokale audiobestanden (mp3, wav, m4a, webm, flac) naar Markdown transcriberen of voiceprofielen vergelijken door dezelfde tekst opnieuw te draaien met verschillende profiel-ID's.
 
 Gebruik de skill ook om bestaande spraak in een gevraagd tijdvenster te passen, voor resampling, kanaalconversie en gevraagde loudnessprofielen. Plaatsing in video blijft bij oma-video.
 
-**Wanneer NIET gebruiken:** Cloud-TTS of meertalige cloudstemmen met hoge fidelity, realtime terminalmicrofoondictatie (gebruik Voicebox' hotkey-dictation), sample-upload voor voice cloning/profielcreatie (doe dat in de UI van de Voicebox-desktopapp) of video-/muziek-/sounddesign.
+**Wanneer NIET gebruiken:** Cloud-TTS of meertalige cloudstemmen met hoge fidelity, realtime terminalmicrofoondictatie (gebruik Voicebox' hotkey-dictation), een stem klonen zonder toestemming van de eigenaar ervan of video-/muziek-/sounddesign.
 
 **Kernregels:**
-- Voicebox is vereist voor generatie en transcriptie; verwerking van bestaande audio slaat de health-, profiel- en modelcontroles ervan over
+- Spraakbestanden en transcripties komen van `oma voice say` en `oma voice transcribe` via Voicebox of VoiceStudio (`voice.backend`); verwerking van bestaande audio heeft geen backend, profiel of model nodig
 - Een profiel is alleen vereist voor TTS; transcriptie en lokale bestandsverwerking hebben er geen nodig
-- Lengtelimieten: TTS maximaal 5000 tekens per call, STT maximaal 30 minuten; v1 chunkt niet automatisch
+- Lengtelimieten: een gesproken notificatie wordt na 240 tekens afgekapt; een spraakbestand kan bij Voicebox, dat lange teksten zelf splitst, tot 50.000 tekens bevatten en bij VoiceStudio 4.096 per call; STT maximaal 30 minuten
 - Transparantie bij auto-invocatie: notificaties alleen bij taken langer dan `auto_notify_after_sec` (standaard 60s); kondig de intent altijd in één regel aan
 - Een uitdrukkelijk gevraagd outputpad autoriseert die bestemming; vraag om verduidelijking bij een dubbelzinnige vervanging van niet-gerelateerde bestanden. Een onderbroken call schrijft geen gedeeltelijke output
 - Opgeslagen audio en transcripten bevatten een manifest; verwerking legt echte bron- en operatiegegevens vast zonder verzonnen generatie-ID's
 
-**Workflow:** PREPARE (tekst/audio/taal/pad/profiel valideren) → ACQUIRE (eenmalig verduidelijken als een signaal ontbreekt) → ACT (MCP `voicebox_speak` of `voicebox_transcribe`) → VERIFY (aanwezigheid van audio/transcript + manifestvelden) → FINALIZE (`manifest.json` schrijven, pad rapporteren).
+**Workflow:** PREPARE (tekst/audio/taal/pad/profiel valideren) → ACQUIRE (eenmalig verduidelijken als een signaal ontbreekt) → ACT (een bestand met `oma voice say` of `oma voice transcribe`, een gesproken notificatie met MCP `voicebox_speak`) → VERIFY (aanwezigheid van audio/transcript) → FINALIZE (pad rapporteren).
 
-Verzoeken voor bestaande bestanden worden naar lokale verwerking gedispatcht vóór deze Voicebox-reeks. Behoud de ruwe audio, leid tempo- en loudnessdoelen af uit de gevraagde oplevering en houd technische metingen gescheiden van niet-beoordeelde natuurlijkheid van de spraak.
+Verzoeken voor bestaande bestanden worden naar lokale verwerking gedispatcht vóór deze reeks. Behoud de ruwe audio, leid tempo- en loudnessdoelen af uit de gevraagde oplevering en houd technische metingen gescheiden van niet-beoordeelde natuurlijkheid van de spraak.
 
 ---
 
 ## Autorisatie en verduidelijking {#charter-preflight-charter_check}
 
-Agenten drukken geen vast preflightblok af. Elke definitie in `.agents/agents/` verwijst naar `.agents/skills/_shared/core/execution-policy.md`, dat `oma agent spawn` samen met `.agents/skills/_shared/runtime/result-contract.md` in elke subagentprompt injecteert.
+Agenten drukken geen vast preflightblok af. Elk agentbestand dat OMA in een project schrijft noemt `.agents/skills/_shared/core/execution-policy.md` en `.agents/skills/_shared/runtime/result-contract.md`, en `oma agent spawn` injecteert beide in elke subagentprompt.
 
 | Situatie | Wat de agent doet |
 |-----------|---------------------|
@@ -915,7 +911,7 @@ Een gespawnde subagent kan de gebruiker niet rechtstreeks vragen. Hij rapporteer
 
 ## Skills laden {#two-layer-skill-loading}
 
-Een agent leest zijn verantwoordelijke SKILL.md volledig en leest `resources/`-bestanden één voor één, alleen wanneer de taak voldoet aan de vermelde trigger van elk bestand: checklistsecties voor onopgeloste verificatie, een error playbook pas na een waargenomen fout, `common-checklist.md` alleen voor een brede domeinoverstijgende review. De moeilijkheidsgraad bepaalt een zacht omvangbudget; die voegt nooit skills of volledige checklists toe. Zie [Skills](./skills.md) voor het laadmodel en [Resources laden per taak](./skills.md#resource-loading-by-task).
+Een agent leest zijn verantwoordelijke SKILL.md volledig en leest `resources/`-bestanden één voor één, alleen wanneer de taak voldoet aan de vermelde trigger van elk bestand: checklistsecties voor onopgeloste verificatie en een error playbook pas na een waargenomen fout. Zie [Skills](./skills.md) voor het laadmodel en [Resources laden per taak](./skills.md#resource-loading-by-task).
 
 ---
 
@@ -963,45 +959,25 @@ oma agent spawn qa prompts/review.md session-01 --task-id task-5 --read-only
 Bij een multi-agentworkflow (`/work`):
 
 1. **PM-agent** splitst het verzoek op in taken met numerieke prioriteitstiers (`1` = geen afhankelijkheden; lagere tiers draaien eerst), afhankelijkheden en acceptatiecriteria. Een geldig bestaand plan wordt hergebruikt
-2. **Sessie geïnitialiseerd:** sessie-ID gegenereerd, referenties per taak geselecteerd, en `orchestrator-session-{sessionId}.md` en `task-board-{sessionId}.md` aangemaakt in de geconfigureerde geheugenopslag
-3. **Tier 1-taken** starten parallel (maximaal MAX_PARALLEL gelijktijdige agenten)
-4. **Voortgang gemonitord:** de orchestrator geeft de voorkeur aan voltooiingsmeldingen van de host; voor `oma agent spawn`-runs zonder die meldingen pollt één coördinator de gewijzigde rungebonden `progress-{agentId}-{taskId}-{runId}-{sessionId}.md`-bestanden met begrensde backoff. Native subagenten van Claude Code keren synchroon terug
+2. **Sessie geïnitialiseerd:** sessie-ID gegenereerd, referenties per taak geselecteerd, en `session-work-{sessionId}.md` en `task-board-{sessionId}.md` aangemaakt in de geconfigureerde geheugenopslag
+3. **Tier 1-taken** starten parallel (maximaal 3 gelijktijdige agenten)
+4. **Wachten**: de coördinator wacht op de melding dat een agent klaar is. Alleen als de host er geen stuurt, vraagt hij `oma agent status` op met steeds langere tussenpozen
 5. **Latere tiers** starten wanneer hun afhankelijkheden zijn voltooid
-6. **Reviewlus** draait voor elke voltooide agent (zie hieronder)
+6. **Controleren, samenvoegen, reviewen**: elk resultaat wordt gecontroleerd, het werk wordt samengevoegd en het samengevoegde resultaat wordt één keer beoordeeld (zie hieronder)
 7. **Resultaten verzameld** uit rungebonden resultaatbestanden en gestructureerde claims
 8. **Eindrapport** met sessiesamenvatting, gewijzigde bestanden en resterende problemen
 
 ### Reviewlus tussen agenten {#agent-to-agent-review-loop}
 
-Bron: `.agents/skills/oma-orchestration/SKILL.md` (PHASE 4.5).
+Elke voltooide taak wordt eerst gecontroleerd: de receipt met de verplichte controles van het plan, daarna `oma verify agent` voor scope, geheimen en rolspecifieke controles. Deze controles zijn mechanisch. Ontwerpkwaliteit en acceptatiecriteria worden beoordeeld in één QA-review van het samengevoegde resultaat, omdat agenten hun eigen werk vaak te hoog inschatten. CRITICAL- en HIGH-bevindingen gaan terug naar de eigenaar van de code; MEDIUM-bevindingen komen in het rapport.
 
-```mermaid
-flowchart TD
-    done["Agent completes work"] --> self["1. Mechanical self-check: lint, type-check, tests, diff scope"]
-    self --> supported{"Automated verify supported for this agent type?"}
-    supported -->|"backend, frontend, mobile, qa, debug, pm"| verify["2. oma verify agent"]
-    supported -->|"db, refactor, architecture, tf-infra, docs"| skip["Record SKIP"]
-    verify -->|PASS| review["3. QA cross-review"]
-    skip --> review
-    verify -->|FAIL| fix["Agent fixes from the feedback"]
-    review -->|FAIL| fix
-    fix --> self
-    review -->|PASS| accept["Accept result"]
-```
-
-De zelfcontrole is uitsluitend mechanisch. Ontwerpkwaliteit en acceptatiecriteria worden beoordeeld in de QA-cross-review, omdat agenten hun eigen output vaak overschatten.
-
-| Teller | Max | Bij overschrijding |
-|---------|-----|-------------|
-| Cycli van zelfcontrole en fix | 3 | Hoe dan ook escaleren naar cross-review |
-| Afwijzingen in cross-review | 2 | Aan de gebruiker rapporteren met de reviewgeschiedenis |
-| Totaal aantal lusiteraties | 5 | Herstel stoppen; mislukte controles bewaren en `partial` of `failed` teruggeven |
+De limieten staan in `.agents/skills/_shared/core/dispatch.md`. Een taak krijgt 3 pogingen, en herpogingen en verkenningshypothesen tellen mee: `oma agent begin` en `oma agent spawn` weigeren de volgende. Een wijziging krijgt 2 reviewrondes, geteld door [`oma goal cycle`](../cli-interfaces/commands.md#goal-cycle); daarna rapporteert de run aan de gebruiker. Bij een limiet bewaart hij de resultaten en de mislukte controles en meldt hij `partial` of `failed`. [`/work`](./workflows.md#work) toont de stappen als diagram.
 
 ---
 
 ## Agentdefinities {#agent-definitions}
 
-`.agents/agents/` bevat de ingecheckte subagentdefinities die de bron van waarheid zijn, één per rol in de tabel [Dispatchrollen](#dispatch-roles). Elk bestand legt de identiteit van de agent en `skills:` vast, een sectie met het uitvoeringsprotocol die verwijst naar het gedeelde uitvoeringsbeleid en het resultaatcontract, en domeinregels; sommige voegen een samenvatting van architectuur of proces toe. Ze worden gebruikt bij het spawnen van subagenten via de Task/Agent-tool (Claude Code) of de CLI, en OMA projecteert ze naar de [native agentbestanden](#native-agent-files) voor elke runtime.
+`.agents/agents/` bevat de ingecheckte subagentdefinities die de bron van waarheid zijn, één per rol in de tabel [Dispatchrollen](#dispatch-roles). Elk bestand legt de identiteit van de agent en `skills:` vast, wat het rapport bevat, en domeinregels; sommige voegen een samenvatting van architectuur of proces toe. OMA sluit elk bestand dat het hieruit in een project schrijft af met de regel die het gedeelde uitvoeringsbeleid en het resultaatcontract noemt. Ze worden gebruikt bij het spawnen van subagenten via de Task/Agent-tool (Claude Code) of de CLI, en OMA projecteert ze naar de [native agentbestanden](#native-agent-files) voor elke runtime.
 
 ---
 
@@ -1011,10 +987,10 @@ Tijdens orchestratiesessies coördineren agenten via gedeelde geheugenbestanden 
 
 | Bestand | Eigenaar | Doel | Anderen |
 |---------|----------|------|---------|
-| `orchestrator-session-{sessionId}.md` | Orchestrator | Sessie-ID, status, starttijd en fasebewaking | Alleen-lezen |
+| `session-{workflow}-{sessionId}.md` | Orchestrator | Sessie-ID, status, starttijd en fasebewaking | Alleen-lezen |
 | `task-board-{sessionId}.md` | Orchestrator | Taaktoewijzingen, prioriteiten en statusupdates | Alleen-lezen |
-| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Die run | Voortgang per beurt: acties, gelezen/gewijzigde bestanden en huidige status | Orchestrator leest |
-| `result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Die run | Einduitvoer: status (`completed`/`failed`), samenvatting, gewijzigde bestanden en acceptatiecriteria-checklist | Orchestrator leest |
+| `progress-{agentId}-{taskId}-{runId}-{sessionId}.md` | Die run | Een regel wanneer er iets is veranderd: een voltooid deel, een blokkade, een andere aanpak | Orchestrator leest |
+| `.agents/results/result-{agentId}-{taskId}-{runId}-{sessionId}.md` | Die run | Einduitvoer: status (`completed`/`failed`), samenvatting, gewijzigde bestanden en acceptatiecriteria-checklist | Orchestrator leest |
 | `session-metrics-{sessionId}.md` | Orchestrator | Optioneel sessiebewijs: wezenlijke correcties, herwerk en beoordeelde reviewbevindingen | QA leest |
 | `lessons-{sessionId}.md` | Orchestrator | Op bewijs gebaseerde lessen voor de sessie | Iedereen leest |
 | `experiment-ledger-{sessionId}.md` | Orchestrator/QA | Bewijs voor daadwerkelijke experimenten | Iedereen leest |

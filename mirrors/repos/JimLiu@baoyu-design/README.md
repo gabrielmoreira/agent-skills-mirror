@@ -56,7 +56,7 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 |---|---|---|---|---|
 | **Slides** | Flexible slide sizes, resumable PowerPoint and PDF import, slide rail, overview, speaker notes, builds and transitions, presenter mode, editable diagrams, layout checks and polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
 | **Design** | An infinite canvas of live `.dc.html` artboards: screens, components, click-through prototypes, notes, pages | `project/canvas.json` | PNG, JPEG, PDF, HTML | [Guide](docs/types/design.md) · [SKILL](artifact-types/design/SKILL.md) |
-| **Design System** | Searchable brand book with theme tokens, contrast checks, typography, component previews and assets. Install a copy in Design, Slides, Data or Motion | `project/design-system.json` | Whole folder (.zip) | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
+| **Design System** | Searchable brand book with theme tokens, contrast checks, typography, HTML pages, component previews and assets. Install a copy in Design, Slides, Data or Motion | `project/design-system.json` | Whole folder (.zip) | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
 | **Whiteboard** | A shared infinite board: stickies, shapes, arrows, ink, images, tables, embeds, live cursors, timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | A shared spreadsheet: several sheets of cells, a full formula engine, number formats, borders, merged cells, tables with filters, dropdowns, checkboxes, conditional formats, frozen and grouped rows, charts from cells, CSV import, cell history, formulas, rules and charts from words with your own model | `sheet/sheet.json` | XLSX, CSV | [Guide](docs/types/sheets.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
@@ -172,7 +172,7 @@ after you send comments you tell it to check them. How each app gets comments ba
 [plugins/README.md](plugins/README.md).
 
 Only apps that support [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) get `ShowArtifact`.
-In [Claude Desktop](plugins/claude-code/README.md#claude-desktop), [Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation)
+In [Claude Desktop](plugins/claude-code/README.md#claude-desktop) (chat and Claude Code sessions), [Codex Desktop](plugins/codex/README.md#the-card-in-the-conversation)
 and the [GitHub Copilot desktop app](plugins/copilot/README.md#github-copilot-desktop-app), you can page through slides,
 artboards, whiteboard pages, tabs and scenes, or explore a bar chart, in a read-only preview. [OpenCode Desktop](plugins/opencode/README.md#optional-preview-cards-in-opencode-desktop)
 offers the same card as an option. Choose **Open in browser** to edit or comment.
@@ -228,6 +228,7 @@ with them, edit and comment together, and your agents publish to it. The guides 
 - [Putting artifacts on a site](docs/hosting.md): how a site works and which kind to run. Start here.
 - [On your home or office network](docs/hosting-lan.md): no domain, plain http.
 - [On your own server, with a domain](docs/hosting-server.md): Docker Compose with Caddy, sign-in providers, AWS.
+- [On Azure Container Apps](docs/hosting-azure.md): one container, with Postgres and Blob Storage.
 - [On Cloudflare](docs/hosting-cloudflare.md): a Worker with D1 and Durable Objects.
   - [Deploy from GitHub Actions](docs/hosting-cloudflare.md#deploy-from-github-actions): the same site from a
     template repository.

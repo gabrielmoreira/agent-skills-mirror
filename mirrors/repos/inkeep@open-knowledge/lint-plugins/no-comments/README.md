@@ -181,7 +181,7 @@ A comment may begin with one of three markers:
 | `github-issue` | `owner/repo#N`, or a `github.com` issue or pull URL normalized to it |
 | `rfc` | `RFC <n>`, optionally with a section |
 | `commonmark` | `CommonMark §<n>` |
-| `package-version` | `pkg@<version>`, checked against the version this repo declares |
+| `package-version` | `pkg@<version>`, where the version identifies the release the constraint was observed in |
 
 Normalizing the URL form means the referent a browser hands you is accepted without rewriting. Several referents may be
 listed comma-separated when one constraint genuinely has two sources; each part is validated on its

@@ -29,9 +29,11 @@ a PR into `dev` versus the release PR — and point here for the rest.
 It takes the `dev` HEAD, merges it into `staging` itself (a PR that runs
 nothing), waits until staging serves that SHA, and opens the release PR into
 `prod`. That PR runs the **release suite** once: the contract lanes on the
-release tree, the deployed smoke and the browser journeys against staging,
-CI, CodeQL and the scanners. Its check `full suite + quality gates` requires
-every one of them green, and it is the only check that blocks anything
+release tree, CI, CodeQL and the scanners. The staging-credential jobs (the
+deployed smoke, the browser journeys against staging and the test-account
+sweeps) run only on the trusted `workflow_dispatch` path and never on a pull
+request. Its check `full suite + quality gates` requires every job of that
+run green, and it is the only check that blocks anything
 (testing reset, 2026-10-16). Never `git push …:prod`, never open a manual PR
 into `prod`, never cherry-pick onto `prod`.
 

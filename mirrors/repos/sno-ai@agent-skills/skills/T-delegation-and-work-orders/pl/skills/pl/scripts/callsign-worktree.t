@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 callsign="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/callsign.sh"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 
 home="$root/home"
 main="$root/main-repo"

@@ -211,8 +211,38 @@ again before, and ~12,000 gateway sessions held the page for minutes
 and a session opened from Usage, ask for every one. See
 [`internal/sessions/gateway_records.go`](../../internal/sessions/gateway_records.go),
 `TestSessionsManagePages` and `sessions-manage-older.test.cjs`.
-It answers before a first read of a long history (hey_boyce on X: the page
-stood on its placeholder rows on its first open). A file it would read whole
+A session's details say how many requests it made and how often it called
+each tool (cheez_ai on X), on the Sessions page and in Usage's Sessions
+list. `GET /api/sessions/work?agent=&id=&via=` answers for that one session
+when its details are opened, never with the list. The tools are its parse's
+(`Days`, a subagent's in its session's), and the requests are counted from
+its own files' call readers (`ReadCallSource`), no other session's. `via` is
+the row's calls through magpie: Claude Code's, Codex's and Qoder's files
+hold those too, so the higher number stands; the others' leave them to the
+gateway, so they are added. Droid's and Grok Build's files hold a total and
+some agents' have no reader of calls: requests are 0 then, and the page
+leaves the line out. See [`internal/sessions/work.go`](../../internal/sessions/work.go),
+`TestWorkOf`, `TestWorkOfByWhatFilesSay` and `sessions-work.test.cjs`.
+With `agent=*` (`sessions.EveryAgent`) the page's rows are every agent's, in
+one order (eachg0 on X: the latest session is looked for before one knows
+whose it is). The page has it as a tab before the agents', "All",
+only while two of them have sessions, and answers an agent's own list
+otherwise; it opens on it only for a reader who picked it. Where the
+agents' tabs fit the head but not with this one too, the tabs go without
+their counts, so that nobody's became the menu for it
+(`sessions-toolbar.test.cjs`). An agent's own
+list reads what changed in all its files before it is placed; here the rows
+are placed by the parses kept, a changed file by its own time (which is never
+before its last activity), and only the files of the page's rows are read,
+then placed again (`manageEvery`): at most a page an agent, whatever the
+history. See
+[`internal/sessions/manage_every.go`](../../internal/sessions/manage_every.go),
+`TestEveryAgentReadsThePageOnly` (it counts the reads),
+`TestEveryAgentInOneList`, `TestEveryAgentWhenAnOldSessionGoesOn`,
+`TestEveryAgentWhenFilesWereTouched`,
+`TestSessionsManageEveryAgent` and `sessions-every-agent.test.cjs`.
+The management page answers before a first read of a long history (hey_boyce
+on X: the page stood on its placeholder rows on its first open). A file it would read whole
 (no parse kept, an older index, a file written over, or a Claude Code or
 Codex parse that can't be read on after a restart because its window
 wasn't kept on disk) is read behind the
@@ -836,8 +866,9 @@ is written (`readsAllInTests`).
 `/api/sessions/reads` (GET; POST `{all, agents}`) in
 [`sessions_reads.go`](../../internal/gui/sessions_reads.go) gives the
 choice and the agents found (`sessions.Found`, by a stat of each agent's
-folder, nothing in it read; WSL distros are not looked into, Allow all
-covers them), and `sessions/manage` carries the same as `reads`. While
+folder, nothing in it read; then those found only in a WSL distro,
+`wslFound`, by the same stat as the distro's last listing took it,
+`wslFoundIn`), and `sessions/manage` carries the same as `reads`. While
 `asked` is false the Sessions page shows the consent (`consentCard` in
 the sessions plugin, a card as wide as the gateway conversations card,
 which shows beside it since manage lists gateway sessions before any
@@ -1490,6 +1521,15 @@ for the line filter), `TestContainsFold`, `TestMayHoldSkipsAFileWithoutTheWords`
 `TestGatewayTitleAndSearch`, `TestSessionsSearch*`; browser
 `sessions-search.test.cjs`.
 
+`agent=*` searches every agent's sessions, for the page's list of them all
+(`searchEvery`). Reading each agent's files from the start for every query
+would take minutes, so their own are looked up in the index of what was said
+(`SearchSaid`, below), with `indexed` of `listed` in it and `listing` while
+they are still being found; the page says so and asks again every 3 s, as it
+does for Other agents, which that list has no need of. Sessions seen only
+through the gateway aren't in the index and are read as above. Each hit names
+its `agent`: two agents can hold one session id. `TestSessionsSearchEveryAgent`.
+
 With `only=typed` (on `/api/sessions/search` and `/api/sessions/said`) only
 what the user typed in each turn is searched (choco9527 on Discord: a team's
 12.7k gateway sessions all matched a word their system prompt, or the history
@@ -2023,8 +2063,22 @@ is a long context, not a leak. The prompt reader (`promptOf`, already run off
 the request path by `inspectPrompt`) adds each piece's length as it reads it
 into `Prompt.sent`: the system prompt (with skills and memory), the tools'
 definitions, images, and everything read (`all`). A tool result shared by the
-files it read counts once (`again`). `upParts` scales those to the bytes
-that went on the wire into the row's `UpParts`. A row gets none when its
+files it read counts once (`again`). A conversation of 32 KB or more is read
+on from where the request before it left off: what its first messages came to
+is kept by a hash of their bytes (`promptPast`,
+[`prompt_past.go`](../../internal/gateway/prompt_past.go)): the sizes and the
+names of the tools and files, not the text. 32 readings of at most 2 MB
+(`pastMost`, `TestPromptPastIsBounded`) are kept, and none in a gateway at
+rest. The last six messages, the system prompt and the tools are read every
+time (`TestPromptReadOnIsTheWholePrompt`). The facts a request is routed by
+(`bodyFacts`: its turn, folder, and whether it is a compaction) are read on
+the same way (`factsPast`,
+[`facts_past.go`](../../internal/gateway/facts_past.go)), from a place where
+the model had just spoken and the user or a tool speaks next. What can't be
+told apart there is read whole
+(`TestFactsReadOnAreTheWholeRequests`). `upParts`
+scales those to the bytes that went on the wire into the row's `UpParts`. A
+row gets none when its
 bytes up aren't its body's: a Responses WebSocket delta, a body whose images
 went as files, or a body not read. The request page keeps the parts in
 255ths of `UpBytes` in the packed row (`upMix`, flag `rowUpParts`, still 152
@@ -2192,6 +2246,27 @@ agent's launch command (the gateway's variables and `--model`) with
 Subagents (`parent_conversation_id`) are not read. On Windows, agy's
 conversations in a WSL distro's `~/.gemini/antigravity-cli` are read with
 the distro's other sessions (`wslScan`, `TestWSLAntigravityApp`).
+OpenCode's in a WSL distro (uk.jent on Discord) are read from
+`~/.local/share/opencode` there, `opencode.db` or an older OpenCode's
+`storage/` files, by
+[`opencode_wsl.go`](../../internal/sessions/opencode_wsl.go): listed and
+transcribed, resumed through `wsl.exe`, their calls on Usage. SQLite
+can't take a WAL database's locks over `\\wsl.localhost`, so the database
+is opened by `OpenUntouched`, in place while its `-wal` is empty, else from
+a copy of the two. One opened serves every read until none came for two
+minutes (`wslOCIdle`), and a changed database is copied again after a
+minute for each 50 MB of it at the soonest (`wslOCEvery`), so what is new
+in a large one shows that much later. The distro's listing keeps each
+session's parent, subagent kind and call size, so a stopped distro's stay
+as they were and nothing opens the database for a listing. One that can't
+be opened keeps the sessions it had. A `$XDG_DATA_HOME` or `$OPENCODE_DB`
+set in the distro isn't seen from Windows. Such a session can't be deleted
+from the Sessions page (`rowDeletable`): OpenCode's are deleted by its own
+command, and the one on Windows has Windows' sessions. Verification:
+`TestWSLOpenCode`, `TestWSLOpenCodeSubagentKind`,
+`TestWSLOpenCodeStopped`, `TestWSLOpenCodeCopies`,
+`TestWSLOpenCodeCopyCloses`, `TestWSLOpenCodeUnreadable`,
+`TestWSLOpenCodeFound`.
 Cindy runs agy ACP as a plugin with an isolated data folder for each
 Antigravity account. `cindyAgyDirs` lists
 `<Cindy data>/owners/*/plugin-engine-accounts/_root__cindy-antigravity-acp/agy/*/.gemini/antigravity-cli`,
@@ -2684,6 +2759,15 @@ recorded the relayed helpers unmarked (recih, #7852). The header counts
 only on a magpie's request, so a direct one that sets it is not taken for
 Claude Code's.
 
+An agent's request to name its conversation is told the same way, by the
+prompt it opens with (`titling`, titling.go): DeepSeek Harness's, OpenCode's,
+Qwen Code's and omp's say nowhere else what they are for. The row's Kind is
+`title`, under the Title purpose with Codex's own, which names itself in a
+header. A prompt quoted by the user, or more than `compactLead` bytes into
+the system prompt, stays a turn. The fact is read with the compaction's
+(`bodyFacts`), and marks the kept conversation's turn too. Another agent's
+title prompt goes into `titleSystems`, copied from its release.
+
 A requests page also holds `BigWrite` (big_write.go): the gateway-served
 row that wrote the most to the cache, kept per chunk (`chunkPart.big`) and
 merged as the cells are. Rows read from session files have no request to
@@ -2992,6 +3076,20 @@ all history. The existing `models` field and session statistics keep their prior
 aggregation and meaning.
 These are fields on the existing API responses; no endpoint or statistics
 structure is added.
+
+The Sessions tab counts a Git repository as one project, whichever clone or
+worktree a session ran in ([`session_repos.go`](../../internal/gui/session_repos.go),
+cheez_ai on X). The stats answer carries `repos` (folder to `host/owner/name`,
+only for folders whose repository is known) and, with usage synced from other
+computers, `others`: what each used in a repository over the same range
+([`usage.OthersRepoUse`](../../internal/usage/shared_use.go), kept a day at a
+time and read again only for a day that changed). Everything else in the answer
+stays per folder and this computer's. `/api/sessions/overview?repo=` narrows to
+a repository's folders as `cwd=` does to one. Folders are looked up by
+[`gitrepo.Keys`](../../internal/gitrepo/known.go): each once, off the reader's
+goroutine, and kept in `repo-folders.json` (0600, bounded, never synced). A
+folder that is gone or can't be read is unknown, never "no repository", and
+stays its own project. No `git` is run.
 
 In the Usage request APIs, `session_role` classifies the canonical Codex actor as
 `main`, `subagent` or `unknown`. For a confirmed identity, `session` is its root

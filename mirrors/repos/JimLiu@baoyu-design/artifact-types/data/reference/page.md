@@ -93,7 +93,7 @@ Scripts get `d3` v7 (all but d3-dsv, d3-fetch, d3-polygon and d3-random) and `da
   input that didn't load stops it with status `"error"`, except that when every input that stopped it is `"connect"`
   or `"declined"`, the calc has that status too (`"connect"` if any input has it).
 - `dash.loader(id, {description, fn})` says how an answer becomes rows. Before you write one, for a file too, read
-  "A loader" in `reference/sources.md`. It should only reshape: anything that changes a number belongs in the query
+  `reference/loaders.md`. It should only reshape: anything that changes a number belongs in the query
   or a calc. Calcs and loaders are declared once, at a script's top level.
 - `dash.draw` fills drawings (`reference/one-writer.md`). `dash.colors` is the series colors. `dash.refresh(id)` runs
   a source again, and from a draw or `onData` would never stop. `dash.params()`, `dash.setParams({name: value})` and

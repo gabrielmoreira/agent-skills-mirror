@@ -15,11 +15,11 @@ Some workflows are [persistent](../getting-started/glossary.md#persistent-workfl
 |---|---|---|
 | [`/oma-mode`](#oma-mode) | Autonomous mode: state a goal and it picks the route, runs it, and continues until the goal is met | Yes |
 | [`/work`](#work) | A multi-domain build in one run: loads a plan or has the PM write one, parallel implementation with per-task checks, QA review, fix loop | Yes |
-| [`/ultrawork`](#ultrawork) | The 5-phase quality workflow with 12 isolated review steps | Yes |
+| [`/ultrawork`](#ultrawork) | The 5-phase quality workflow with up to 10 isolated reviews, as many as the change needs | Yes |
 | [`/plan`](#plan) | PM task breakdown with dependencies and API contracts | No |
 | [`/brainstorm`](#brainstorm) | Design-first ideation before planning | No |
 | [`/architecture`](#architecture) | Architecture decisions, reviews, and ADRs | No |
-| [`/deepinit`](#deepinit) | Generating AGENTS.md, ARCHITECTURE.md, and `docs/` for an existing codebase | No |
+| [`/deepinit`](#deepinit) | Writing AGENTS.md for an existing codebase; other harness documents on request | No |
 | [`/review`](#review) | QA review: security, performance, accessibility, code quality | No |
 | [`/security`](#security) | Security scans of source, agent skills, and MCP components; finding validation; CI gates | No |
 | [`/debug`](#debug) | Bug diagnosis and fix with a regression test | No |
@@ -59,9 +59,9 @@ Plan review reuses authorization already given for the task. Agents ask only for
 
 ## Persistent workflows
 
-Persistent workflows keep running until all tasks are done. They maintain state in `.agents/state/` and reinject `[OMA PERSISTENT MODE: ...]` context on each user message until explicitly deactivated.
+Persistent workflows keep running until all tasks are done. They maintain state in `.agents/state/`, and the Stop hook sends the agent back to work when it tries to stop early.
 
-Persistent mode starts only on an **explicit invocation**: the workflow's slash command (`/ultrawork`, or a namespaced form such as `/oma:ultrawork`), or the workflow's own name in plain text (the `explicit` list in `triggers.json`: "oma-mode", "ultrawork"/"ulw", "work mode"/"work workflow"). The keyword hook does not open a workflow from any other sentence.
+Persistent mode starts only on an **explicit invocation**: the workflow's slash command (`/ultrawork`, or a namespaced form such as `/oma:ultrawork`), or a sentence that calls the workflow by its own name: "oma-mode", "ultrawork"/"ulw", "work mode"/"work workflow" (also "work 모드", "oma 모드", "울트라워크"). A sentence that only mentions the name ("Add a work mode toggle", "Delete the oma-mode state file") starts nothing, and neither does any other sentence.
 
 ### /oma-mode
 
@@ -72,14 +72,14 @@ Persistent mode starts only on an **explicit invocation**: the workflow's slash 
 **Trigger keywords:**
 | Language | Keywords |
 |----------|----------|
-| Explicit (persistent) | "oma-mode" |
+| Explicit (persistent) | "oma-mode", "oma mode", "oma 모드" |
 
 **Steps:**
 1. **Step 1, Read the goal:** Identify the outcome, any explicit choice or limit, and the finish condition, written as completion criteria that each carry a verification a judge can execute (the check you named, otherwise checks derived from the behavior you described). The criteria are fixed before the first route runs.
-2. **Step 2, Select the route:** The first matching row wins: a named workflow or skill; a read-only answer for a question; `/debug` for incorrect behavior; `/review` for a review; `/plan` for a plan only; another workflow that owns the outcome; `/ultrawork` only on explicit request; **Open-ended** (`open-ended-protocol.md`) for a large, high-uncertainty, or cross-cutting change whose unknowns prevent a reliable upfront plan (riskiest unknowns first, verification harness first, atomic landable units); one owner for a change a single agent can finish, the specialist subagent for the owning skill, or this session when no such role exists; `/work` for a change whose parts different specialists can build independently, or one too large for a single agent's context. When `/work` is unavailable the change goes to the owning skill too.
+2. **Step 2, Select the route:** The first matching row wins: a named workflow or skill; a read-only answer for a question; `/debug` for incorrect behavior; `/review` for a review; `/plan` for a plan only; another workflow that owns the outcome; `/ultrawork` only on explicit request; **Open-ended** (`open-ended-protocol.md`) for a large, high-uncertainty, or cross-cutting change whose unknowns prevent a reliable upfront plan (riskiest unknowns first, verification harness first, atomic landable units); `/work` for a change the request wants a team or a parallel run for, or one a single agent cannot finish: too large for its context, or in need of separate owners who work in parallel; one owner for any other change: the specialist subagent whose role has every owning skill, otherwise `engineer`, and this session for a change the request states completely or when no subagent can be dispatched. When `/work` is unavailable the change goes to the owning skill too.
 3. **Step 3, State and record:** Print one `Route:` line and record the selection as a routing decision. It does not wait for confirmation.
 4. **Step 4, Run:** Follow the selected workflow, open-ended sequence, or skill unchanged. Re-route with a new `Route:` line when the work proves to belong to a different row. Each step or unit of the route is copied into the task list by name and marked done, or skipped with the reason.
-5. **Step 5, Judge and continue:** A separately dispatched judge with fresh context executes every criterion's verification and records PASS, FAIL, REGRESSED, or BLOCKED. All PASS ends the run; a FAIL or REGRESSED criterion starts the next iteration on the remaining work only. The run stops after 5 iterations, or when a route reaches its own attempt budget, cost cap, or deadline; the mode never starts another route to get past that limit. After each judgment `oma verify judge` checks the artifacts: the report must be bound to a finished `qa-reviewer` run receipt whose evidence still matches the workspace, or the inline fallback must be on record. An iteration that fails the check is not judged.
+5. **Step 5, Judge and continue:** A separately dispatched judge with fresh context executes every criterion's verification and records PASS, FAIL, REGRESSED, or BLOCKED. All PASS ends the run; a FAIL or REGRESSED criterion starts the next iteration on the remaining work only. The run stops after 5 iterations (`oma verify judge` fails a later one), or when a route reaches its own attempt budget, cost cap, or deadline; the mode never starts another route to get past that limit. After each judgment `oma verify judge` checks the artifacts: the report must be bound to a finished `judge` run receipt whose evidence still matches the workspace, or the inline fallback must be on record. An iteration that fails the check is not judged.
 6. **Step 6, Report:** Routes taken, changes, each criterion's final state with the judge's evidence, and what remains, edited against `anti-ai-prose.md` for direct, filler-free prose. The report carries each warning from a final `oma verify judge` run, including the one for a judge that shares its vendor and model with the implementer. The mode then ends persistent mode so the session can stop.
 
 **When to use:** When you want to hand over a goal instead of choosing a workflow. On hosts with a native `/goal` loop (such as Claude Code and Codex CLI), you can drive outer retries with `/goal` by setting the stop condition to the `/oma-mode` judge report passing every criterion. Publishing, deployment, destructive actions, spending beyond a stated budget, and builds still need your authorization.
@@ -95,39 +95,36 @@ Persistent mode starts only on an **explicit invocation**: the workflow's slash 
 **Trigger keywords:**
 | Language | Keywords |
 |----------|----------|
-| Explicit (persistent) | "work mode", "work workflow" |
+| Explicit (persistent) | "work mode", "work workflow", "work 모드", "work 워크플로우" |
 
 Bare "work" is not a trigger — it is ordinary vocabulary ("Does this work on Windows?"). "step by step" and its translations do not start this workflow either.
 
 **Steps:**
-1. **Step 0, Preparation:** Read the context-loading guide, the memory protocol, and the collaboration policy. Detect the vendor and whether the session runs inside Orca. Reuse the caller's session ID or generate one (`YYYYMMDD-HHmmss`).
-2. **Step 1, Load or Create Plan:** Check for `.agents/results/plan-{sessionId}.json`, then the most recent `plan-*.json`. If none is found, or the plan is not execution-ready (a task missing its agent, priority tier, dependencies, or acceptance criteria), create one through `/plan` with the same session ID. Present the plan and reuse existing authorization; ask only for a material missing decision or new authorization.
-3. **Step 2, Initialize Session:** Load `oma-config.yaml` and resolve each agent's vendor and model. For each task, select the skill references it needs by matching the task against the installed skills' intent signatures; one confidently matched skill is enough. Record the tasks in `task-board-{sessionId}.md`, or as Orca Tasks with dependencies inside an Orca session.
-4. **Step 3, Spawn Agents:** For each priority tier (tier 1 first), dispatch agents by the Dispatch Rule: an Orca worker inside an Orca session; otherwise a native subagent when the current runtime and target vendor match; otherwise `oma agent spawn`. Each agent receives its task, the API contracts, and its selected references with their load conditions.
-5. **Step 4, Monitor:** Inside Orca, the coordinator ends its turn and Orca wakes it when a worker reports or asks a question. Elsewhere it prefers host completion notifications, and otherwise polls `oma agent status` and changed run-scoped `progress-*` files with bounded backoff.
-6. **Step 5, Verify and QA Review:** For each completed agent, run a mechanical self-check (lint, typecheck, tests, diff scope; up to 3 cycles), then `verify.sh {agent-type} {workspace}` (backend, frontend, mobile, qa, debug, and pm; other agent types record `SKIP`), then a QA cross-review for security (OWASP), performance, accessibility, and code quality. The original attempt, each retry, and each hypothesis consume the same aggregate recovery budget (`max_attempts`, default 3 including the original).
-7. **Step 6, Iterate:** For CRITICAL and HIGH findings, record a remediation choice per finding and send the fix to its owner, for up to 5 fix cycles. `session.quota_cap` ends the loop early only for `oma agent spawn` runs; it does not count Orca workers. If reactive fixes fail and budget remains, run an Exploration Loop round.
-8. **Step 7, Final Report:** Optionally verify docs (`docs.auto_verify`), then present the session summary with completed, partial, and failed tasks.
+1. **Step 0, Does this need a team?** When one agent can finish the change and you did not ask for a team, the owning skill or role does it. No session, plan, or notes are created.
+2. **Step 1, Plan:** Settle the one [session ID](../guide/multi-agent-project.md#session-id-strategy) of the run: the caller's, that of an interrupted run, the hook's `sid`, or a new one. Take `.agents/results/plan-{sessionId}.json`, and another plan only when you named it or its goal is the goal of this request. Otherwise create one through `/plan`. Every task needs an agent, a priority tier, its dependencies, and acceptance criteria. The plan is shown; only missing decisions or rights are asked for.
+3. **Step 2, Start:** Choose the skill references of each task, record the tasks in `task-board-{sessionId}.md` or as Orca Tasks, and start every task whose dependencies are done: as an Orca worker inside Orca, as a native subagent when this session can start one for the role's CLI, otherwise with `oma agent spawn`.
+4. **Step 3, Wait:** Wait for the message that an agent is finished. Only where the host sends none, ask `oma agent status` at growing intervals.
+5. **Step 4, Check:** For each finished task: its receipt with the required checks of the plan, `oma verify agent` for scope, secrets, and role checks, and the API contracts it shares.
+6. **Step 5, Merge:** `oma run merge` merges the work from separate worktrees in the order of the dependencies and checks it once as a whole. Because this writes commits into your branch, you are asked once, before the first worktree. The next tier starts from that commit.
+7. **Step 6, Review:** One QA agent reviews the merged result for security (OWASP), performance, accessibility, and code quality. `WARNING` means only MEDIUM findings and passes; the findings go into the report.
+8. **Step 7, Repair:** Record a decision for each CRITICAL and HIGH finding and send the fix to the owner of the code. A task gets 3 attempts in total (or `max_attempts`), and a change gets 2 review rounds. `session.quota_cap` counts `oma agent spawn` runs only, not Orca workers.
+9. **Step 8, Report:** Update the tracker in `docs/plans/work/`, optionally verify the docs (`docs.auto_verify`), and list what is done, partial, and failed.
 
 ```mermaid
 flowchart TD
-  S1{"Step 1: usable plan JSON?"} -->|no| MK["Create the plan with /plan, same session ID"]
-  S1 -->|yes| S2
-  MK --> S2["Step 2: session ID, task references, task board or Orca Tasks"]
-  S2 --> S3["Step 3: dispatch by priority tier, tier 1 first; Orca worker, native subagent, or oma agent spawn --task-id"]
-  S3 --> S4["Step 4: wait for Orca wake-ups or completion notifications; poll only on the spawn fallback"]
-  S4 --> SC["Step 5: mechanical self-check, up to 3 cycles"]
-  SC --> VS{"verify.sh, or SKIP for unsupported agent types"}
-  VS -->|"PASS or SKIP"| QA{"QA cross-review"}
-  QA -->|"FAIL: findings back to the agent"| SC
-  QA -->|PASS| S6["Collect claims; emit and verify the QA verdict"]
-  S6 --> S7(["Step 7: final report"])
-  VS -->|FAIL| CL{"classify the failure"}
-  CL -->|"workflow evidence"| EV(["one metadata-only repair, then partial handoff if it still fails"])
-  CL -->|product| BG{"attempts left in max_attempts?"}
-  BG -->|"yes: retry with error context or a 2-3 hypothesis round"| S3
-  BG -->|no| STOP(["preserve partial evidence; report partial or failed"])
-  QA -.->|"review limit reached"| STOP
+  T{"Step 0: can one agent finish it?"} -->|yes| SOLO(["Owning skill or role; no session, plan, or notes"])
+  T -->|no| P["Step 1: take the plan of this request, or create it with /plan"]
+  P --> D["Step 2: start every task whose dependencies are done; Orca worker, native subagent, or oma agent spawn --task-id"]
+  D --> W["Step 3: wait for the message of each agent"]
+  W --> C{"Step 4: receipt, oma verify agent, API contracts"}
+  C -->|pass| M["Step 5: merge the worktrees of the tier, check once"]
+  M -->|"tasks left"| D
+  M -->|"no task left"| Q{"Step 6: one QA review of the merged result"}
+  Q -->|"PASS or WARNING"| R(["Step 8: update the tracker, final report"])
+  Q -->|"FAIL: CRITICAL or HIGH"| L{"Step 7: attempt and review round left?"}
+  C -->|fail| L
+  L -->|"yes: fix the cause, or try two hypotheses"| D
+  L -->|no| STOP(["keep the results; report partial or failed"])
 ```
 
 **Inside Orca:** when the session runs in [Orca](https://github.com/stablyai/orca) (the environment has `ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE`), every agent is an Orca worker started with `orca orchestration worker-start --agent <vendor>`, on any vendor Orca has installed. Each worker records its own `oma agent begin`/`verify`/`finish` receipt, and QA workers are read-only by instruction. See [Parallel execution](./parallel-execution.md#inside-orca).
@@ -141,66 +138,61 @@ flowchart TD
 
 ### /ultrawork
 
-**Description:** The quality-focused workflow. It has 5 phases, 17 total steps, and 12 isolated review steps. Every phase has a gate that must pass before proceeding.
+**Description:** The quality-focused workflow: `/work` plus up to ten isolated reviews, as many as the change needs. It has 5 phases. Every phase has a gate that must pass before the next one starts.
 
 **Persistent:** Yes. State file: `.agents/state/ultrawork-state-{sessionId}.json`.
 
 **Trigger keywords:**
 | Language | Keywords |
 |----------|----------|
-| Explicit (persistent) | "ultrawork", "ulw" |
+| Explicit (persistent) | "ultrawork", "ulw", "울트라워크" |
 
-**Phases and steps:**
+**Phases and reviews:**
 
-| Phase | Steps | Agent | Review Perspective |
-|-------|-------|-------|-------------------|
-| **PLAN** | 1-4 | PM Agent (author, Step 1) + CCR reviewers (Steps 2-4) | Completeness, Meta-review, Over-engineering/Simplicity |
-| **IMPL** | 5 | Dev Agents (spawned) | Implementation |
-| **VERIFY** | 6-8 | CCR reviewers | Alignment, Safety (OWASP), Regression Prevention |
-| **REFINE** | 9-13 | Refactor Agent (Steps 9, 11, 13) + CCR reviewers (Steps 10, 12) | File splitting, Reusability, Cascade Impact, Consistency, Dead Code |
-| **SHIP** | 14-17 | CCR reviewers | Code Quality (lint/coverage), UX Flow, Related Issues, Deployment Readiness |
+| Phase | Reviews | Due when |
+|---|---|---|
+| **PLAN** | Completeness, simplicity | The plan has more than one task for the work |
+| **IMPL** | None; the implementation agents work in parallel | – |
+| **VERIFY** | Alignment, safety (OWASP), regression | Always |
+| **REFINE** | Reuse, consistency, quality (lint, types, coverage); then the Refactor Agent cleans up | More than 50 lines changed |
+| **SHIP** | User flow | The change touches screens, routes, or texts that a user sees |
+| **SHIP** | Release | The change touches migrations, secrets, or the deployment |
 
-Each review step runs as its own fresh-context reviewer subagent ([Cross-Context Review](../getting-started/glossary.md#cross-context-review-ccr)). The PM Agent does not review its own plan inline.
+One reviewer subagent of its own, with fresh context, does the reviews of one row ([Cross-Context Review](../getting-started/glossary.md#cross-context-review-ccr)). `.agents/results/reviews-{sessionId}.json` says for each row whether it is due, and why. The PM Agent does not review its own plan inline. The reviewers run no checks themselves. Before each phase, the session runs once what they need (tests and audit, later lint, type check, and coverage) and hands them the output. Before SHIP_GATE, `oma verify reviews` checks that each due review has a finished run of its own.
 
 **Gate definitions:**
-- **PLAN_GATE:** Plan documented, assumptions listed, alternatives considered, over-engineering review done, scope authorized.
+- **PLAN_GATE:** Plan documented, assumptions listed, alternatives considered, over-engineering ruled out, scope authorized.
 - **IMPL_GATE:** Applicable non-emitting checks and tests pass, only planned files modified, baseline evidence recorded for actual experiments. Build checks run only when explicitly requested.
 - **VERIFY_GATE:** Implementation matches requirements, zero CRITICAL, zero HIGH, no regressions, applicable project measurement targets met.
 - **REFINE_GATE:** Project maintainability rules followed, integration opportunities captured, side effects verified, code cleaned, no unresolved regression.
 - **SHIP_GATE:** Quality checks pass, UX verified, related issues resolved, deployment checklist complete, applicable project measurement targets met with current evidence. Reuse existing authorization; publishing or deployment requires authorization for that action.
 
 **Gate failure behavior:**
-- First failure: return to the relevant step, fix, and retry.
-- Second failure on the same issue: reassess the cause; if alternatives merit testing within the remaining budget, compare isolated experiments against required behavior and defined metrics.
-- Limits: a PLAN failure returns to Step 1 only before the first task dispatch (the plan is immutable afterward). VERIFY and REFINE retries stop when the gate-failure count reaches the configured maximum (default 5 VERIFY + REFINE cycles) or the session cost cap is exceeded.
+- Return to the relevant step and fix the cause: one retry with the findings when the cause is known, or two different hypotheses side by side when it is not.
+- Limits: after a PLAN failure, the plan can change only before the first task dispatch (it is immutable afterward). In every phase, a task gets 3 attempts in total (or `max_attempts`), and a change gets 2 review rounds. `session.quota_cap` counts `oma agent spawn` runs only. At a limit the workflow stops, keeps the results, and reports `partial` with the checks that still fail.
 
 ```mermaid
 flowchart TD
-  S1["Step 1: PM Agent writes the plan JSON"] --> PR["Steps 2-4: 3 CCR reviewers, completeness, meta-review, simplicity"]
+  S1["Write the plan JSON, cleanup included"] --> PR["plan review, when due: completeness, simplicity"]
   PR --> PG{"PLAN_GATE"}
   PG -->|"fail, before first dispatch"| S1
-  PG -->|pass| S5["Step 5: implementation agents in parallel"]
-  S5 --> IG{"IMPL_GATE"}
-  IG -->|"fail: re-spawn failed agents"| S5
-  IG -->|pass| VR["Steps 6-8: 3 CCR reviewers, alignment, safety, regression"]
+  PG -->|pass| S4["Implementation agents in parallel, then decide which reviews are due"]
+  S4 --> IG{"IMPL_GATE"}
+  IG -->|"fail: only the failed tasks"| S4
+  IG -->|pass| VR["verify review, always: alignment, safety, regression"]
   VR --> VG{"VERIFY_GATE"}
-  VG -->|fail| VL{"cycle limit or cost cap reached?"}
-  VL -->|"no: root-cause fix"| S5
-  VG -->|pass| RF["Steps 9-13: 2 CCR reviews, then refactor actions"]
+  VG -->|"fail: root-cause fix"| S4
+  VG -->|pass| RF["refine review, when due: reuse, consistency, quality; then the Refactor Agent"]
   RF --> RG{"REFINE_GATE"}
-  RG -->|fail| RL{"cycle limit or cost cap reached?"}
-  RL -->|"no: re-spawn Refactor Agent"| RF
-  RG -->|"pass, or recorded skip"| SR["Steps 14-17: 4 CCR reviewers, quality, UX, related issues, deployment"]
+  RG -->|"fail: re-spawn Refactor Agent"| RF
+  RG -->|"pass, or not due"| SR["flow and release reviews, when due"]
   SR --> SG{"SHIP_GATE"}
-  SG -->|"fail: re-run affected steps"| SR
+  SG -->|"fail: back to the phase of the fault"| S4
   SG -->|pass| DONE(["Final results; optional oma docs verify"])
-  VL -->|yes| STOP(["Stop: save step results, report unresolved items"])
-  RL -->|yes| STOP
+  PG & IG & VG & RG & SG -->|"attempts or review rounds used up"| STOP(["Stop: keep the results, report partial"])
 ```
 
 **Conditional enhancements:** Defined metric comparisons, experiment decisions and evidence, budgeted hypothesis exploration, and lessons supported by reusable causes.
-
-**REFINE skip condition:** Simple tasks under 50 lines.
 
 **When to use:** A full review process before you decide whether the result is ready for release. The workflow records checks and findings; it does not make a production-readiness decision for you.
 
@@ -214,11 +206,11 @@ flowchart TD
 
 **Trigger keywords:** None. Start it with `/plan`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Gather requirements -> Analyze technical feasibility (MCP code analysis) -> Assess complexity (Simple/Medium/Complex) -> Define API contracts (if cross-boundary) -> Decompose into tasks -> Review with user -> Save plan artifacts (machine-readable JSON + human-readable markdown tracker for Medium/Complex).
+**Steps:** Gather requirements -> Analyze technical feasibility (MCP code analysis) -> Assess complexity (Simple/Medium/Complex) -> Define API contracts (if cross-boundary) -> Decompose into tasks -> Show the plan -> Save plan artifacts (machine-readable JSON + human-readable markdown tracker for Medium/Complex).
 
-**Output:** `.agents/results/plan-{sessionId}.json`, memory write, and (Medium/Complex) `docs/plans/work/{NNN}-{name}.md` with task table, decision log, progress notes. Lifecycle is tracked via the `Status` field in the markdown header (`Active` -> `Completed`); plans are not moved between folders. Approaches selected via `/brainstorm` are saved to `docs/decisions/{NNN}-{name}.md`.
+**Output:** `.agents/results/plan-{sessionId}.json` and (Medium/Complex) `docs/plans/work/{NNN}-{name}.md` with task table, decision log, progress notes. Lifecycle is tracked via the `Status` field in the markdown header (`Active` -> `Completed`); plans are not moved between folders. Approaches selected via `/brainstorm` are saved to `docs/decisions/{NNN}-{name}.md`.
 
-**Execution:** Inline (no subagent spawning). Consumed by `/work`, which updates task/status fields during execution.
+**Execution:** Inline (no subagent spawning). Consumed by `/work`, which updates the tracker once, at the end of a run.
 
 ---
 
@@ -250,13 +242,13 @@ flowchart TD
 
 ### /deepinit
 
-**Description:** Full project initialization. Analyzes an existing codebase, generates AGENTS.md, ARCHITECTURE.md, and a structured `docs/` knowledge base.
+**Description:** Writes the AGENTS.md an existing codebase needs: commands, decisions with their reasons and what is forbidden. Other documents, such as ARCHITECTURE.md and a `docs/` knowledge base, are written when you ask.
 
 **Trigger keywords:** None. Start it with `/deepinit`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Preparation -> Analyze codebase (project type, architecture, implicit rules, domains, boundaries) -> Generate ARCHITECTURE.md (domain map, under 200 lines) -> Generate `docs/` knowledge base (decisions/, plans/, generated/, product-specs/, references/, domain docs) -> Generate root AGENTS.md (~100 lines, table of contents) -> Generate boundary AGENTS.md files (monorepo packages, under 50 lines each) -> Update existing harness (if re-running) -> Validate (no dead links, line limits).
+**Steps:** Preparation -> Find what the code does not say (commands, decisions and their reasons, forbidden patterns, differences from framework defaults) -> Write AGENTS.md (under 100 lines) -> Write the other documents you ask for (ARCHITECTURE.md, boundary AGENTS.md, `docs/`) -> Check and report (no dead links, line limits).
 
-**Output:** AGENTS.md, ARCHITECTURE.md, docs/decisions/, docs/plans/, docs/PLANS.md, docs/QUALITY-SCORE.md, docs/CODE-REVIEW.md, and domain-specific docs as discovered.
+**Output:** AGENTS.md. On request: ARCHITECTURE.md, AGENTS.md files for monorepo packages, and documents under `docs/` such as decisions, plans and CODE-REVIEW.md.
 
 ---
 
@@ -266,13 +258,13 @@ flowchart TD
 
 **Trigger keywords:** None. Start it with `/review`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Identify review scope -> Automated security checks (`npm audit`, `bandit`, or the stack's equivalent) -> Manual security review (OWASP Top 10) -> Performance analysis -> Accessibility review (WCAG 2.2 AA) -> Code quality review -> Generate QA report.
+**Steps:** Identify review scope -> Automated security checks (`npm audit`, `bandit`, or the stack's equivalent) -> Manual security review (OWASP Top 10) -> Performance analysis -> Accessibility review (WCAG 2.2 AA) -> Code quality review -> Write the QA report to `.agents/results/result-review-{sessionId}.md`.
 
 **Scope:** The scope comes from the request: specific files, a feature branch, a PR, or the entire project. A PR or branch is diffed against its base branch. With no scope given, the workflow reviews the current uncommitted and branch changes and states that assumption; it asks only when there is nothing to scope from.
 
-**Optional fix-verify loop** (with `--fix`): After QA report, spawn domain agents to fix CRITICAL/HIGH issues, re-run QA, repeat up to 3 times.
+**Optional fix-verify loop** (with `--fix`): After QA report, spawn domain agents to fix CRITICAL/HIGH issues, re-run QA, for at most 2 review rounds.
 
-**Delegation:** For large scopes, delegates Steps 2-7 to a spawned QA agent subagent.
+**Delegation:** For large scopes, delegates the review to a spawned QA agent subagent.
 
 ---
 
@@ -280,20 +272,20 @@ flowchart TD
 
 **Description:** Run the `oma-security` skill for source code, agent skills, or MCP components. The workflow selects the relevant engine, records its coverage and evidence, validates findings, and applies a configured CI gate. A penetration test of a scoped web test deployment runs only on an explicit ARTEX request, against an ARTEX platform that you supply and that has been reviewed.
 
-**Entry point:** `/security`. The keyword hook does not open this workflow from a sentence. Inside the workflow, Deepsec and the Cisco scanners are selected by target and intent. A repository scan selects source only; skill, MCP, and runtime scans are not added by implication.
+**Entry point:** `/security`. The keyword hook does not open this workflow from a sentence. Inside the workflow, the target and intent select how it is checked. A repository scan selects source only; skill, MCP, and runtime scans are not added by implication.
 
 **Targets and engines:**
 
 | Target | Engine |
 |--------|--------|
-| Source code | Vercel Deepsec by default; Cisco AI Deep SAST when requested |
+| Source code | The agent reads the code by default; Cloudflare `security-audit`, Vercel Deepsec or Cisco AI Deep SAST when you name one or agree to the cost |
 | Agent skill package | Cisco Skill Scanner |
 | MCP component or server | Cisco MCP Scanner |
 | Web test deployment (runtime penetration test) | None by default. ARTEX only on explicit request, on a user-supplied, reviewed ARTEX platform, within the authorized target and execution scope |
 
 Runtime testing has no bundled engine: the skill does not install, build, or deploy an ARTEX platform. Without an explicit ARTEX request, a concrete web test deployment, and a reviewed platform, the workflow states the missing prerequisite, records the runtime stage as `skipped`, and continues with the other selected operations.
 
-Cloudflare's audit methodology guides independent verification and local sandbox reproduction. It does not add another scanner or establish better detection accuracy.
+Cloudflare's `security-audit` skill is an opt-in engine, used at one reviewed commit; [oma-security](./agents.md#oma-security) says why scanners flag it. Local reproduction runs in a sandbox under the rules of `oma-security`.
 
 **Steps:**
 
@@ -305,7 +297,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 **Resources:** `deepsec-setup.md`, `deepsec-scanning.md`, `deepsec-config.md`, and `deepsec-matchers.md` cover Deepsec. `cisco-source.md`, `skill-scanning.md`, `mcp-scanning.md`, and `artex.md` cover the other engines. `findings-contract.md`, `validation.md`, and `ci.md` define shared evidence, validation, and gating rules. All resources are under `.agents/skills/oma-security/resources/`.
 
-**Rules:** Keep credentials out of reports and version control. Treat source and scanner output as untrusted input. Run local reproductions in an OS sandbox; keep ARTEX traffic within its authorized runtime scope. Failed, partial, or skipped scans and unsuccessful exploit attempts do not establish that a target is secure. A `confirmed` finding requires independent verification and observed proof on the recorded revision or deployment; static support remains `needs_validation`.
+**Rules:** Keep credentials out of reports and version control. Treat source and scanner output as untrusted input. Run local reproductions in an OS sandbox; keep ARTEX traffic within its authorized runtime scope. Failed, partial, or skipped scans and unsuccessful exploit attempts do not establish that a target is secure. A `confirmed` finding requires independent verification on the recorded revision or deployment and is marked "reproduced" or "not executed"; one with a decisive fact missing remains `needs_validation`.
 
 **When to use:** Security scanning of source, agent skills, or MCP components; finding triage and validation; CI security gates; or a bounded penetration test of a test deployment on an ARTEX platform you already operate. Use `/review` for a broader code quality, accessibility, and performance review.
 
@@ -317,7 +309,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 **Trigger keywords:** None. Start it with `/debug`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Collect error info -> Reproduce (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> Diagnose root cause (Serena REPL `s.lsp.find_referencing_symbols` to trace execution path) -> Propose minimal fix (user confirmation required) -> Apply fix + write regression test -> Scan for similar patterns (may spawn debug-investigator subagent if scope > 10 files) -> Document bug in memory.
+**Steps:** Collect error info -> Reproduce (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> Diagnose root cause (Serena REPL `s.lsp.find_referencing_symbols` to trace execution path) -> Propose minimal fix (asks only when a decision is missing) -> Write a failing regression test + apply the fix -> Scan for similar patterns (may spawn debug-investigator subagent if scope > 10 files) -> Save the bug report in `.agents/results/bugs/`.
 
 **Subagent spawn criteria:** Error spans multiple domains, scan scope > 10 files, or deep dependency tracing needed.
 
@@ -335,7 +327,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 2. **Establish scope and context:** Classify the requested result: findings (an audit), a design-system document, a redesign direction, or tokens. Read the request, the existing `DESIGN.md`, `.design-context.md` when present, brand material, supported languages, and the affected UI. For an existing site or application, load `redesign-protocol.md` and establish Preserve or Overhaul before proposing changes. The workflow asks only about a choice that materially changes the result and that the request, the artifacts, and the codebase do not answer. `.design-context.md` is created or updated only when a substantive discovery pass informed the decision.
 3. **Select guidance and gather references:** Select one supplier for the operation through `external-design-skills.md` (Interface Design, Taste, or Impeccable). A documentation-only or token-contract task stays local. Optional inputs load only when the task calls for them: a requested vendor seed (`getdesign-fetcher.md`), a requested Stitch operation (`stitch-integration.md`), imagery and placeholders (`asset-strategy.md`), or a surface built around a data table or grid (`data-grid.md`). An unavailable integration is reported as an evidence limit, not replaced silently.
 4. **Decide the direction:** Apply the selected guidance to the project evidence. Alternative directions are presented only when an unresolved choice materially affects the result; an existing direction and authorization are sufficient when they answer it.
-5. **Produce the artifact:** A design system creates or updates `DESIGN.md` per `design-md-spec.md`, keeping all nine sections including Section 9 (Agent Prompt Guide). Tokens follow `design-tokens.md` and map semantic roles onto the project's existing token system and theme format. An audit returns findings with the inspected location, evidence, effect, and recommendation, and edits nothing.
+5. **Produce the artifact:** A design system creates or updates `DESIGN.md` per `design-md-spec.md`: design tokens in the front matter (Google's DESIGN.md format), then its sections and the Agent Prompt Guide. Tokens follow `design-tokens.md` and map semantic roles onto the project's existing token system and theme format. An audit returns findings with the inspected location, evidence, effect, and recommendation, and edits nothing.
 6. **Verify and hand off:** Run the applicable checks in `checklist.md` and name what was inspected. Report the delivered artifacts, the selected route and its provenance, the verification results, and the remaining limits, then hand implementation to `oma-frontend` (web) or `oma-mobile` (native).
 
 **Constraints:** Every direction stays within the project's brand, CJK font coverage where those languages are supported, the existing implementation stack, responsive behaviour from the smallest supported viewport, and WCAG AA unless the project sets a stricter target. Checks that need a rendered implementation are specified but stay unrun for document-only work.
@@ -356,21 +348,21 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 ### /convert
 
-**Description:** Convert a file from one format to another, routed by media category. **Documents** (PDF via `opendataloader-pdf`/`oma-pdf`; HWP/HWPX/HWPML via `kordoc`/`oma-hwp`) extract to Markdown. **Image**, **video**, and **audio** files transcode to a target format via `ffmpeg` (already provisioned for `oma-video`).
+**Description:** Convert a file from one format to another, routed by media category. **Documents** (PDF via `opendataloader-pdf`/`oma-pdf`; HWP/HWPX/HWPML/DOCX/XLSX/PPTX via `kordoc`/`oma-hwp`) extract to Markdown. **Image**, **video**, and **audio** files transcode to a target format via `ffmpeg` (already provisioned for `oma-video`).
 
 **Trigger keywords:** None (invoked explicitly with an input file path).
 
-**Steps:** Validate input & route by category (document `.pdf`/`.hwp*`; image `.jpg`/`.png`/`.webp`/…; video `.mp4`/`.mov`/…; audio `.mp3`/`.wav`/…) -> Resolve target format (document default = Markdown; media = explicit `--to`) -> Convert (PDF: `uvx opendataloader-pdf`, scanned PDFs use hybrid OCR; HWP: `bunx kordoc@latest`; media: `ffmpeg`) -> Normalize documents (PDF: `uvx mdformat`; HWP: `flatten-tables.ts`) -> Verify (read Markdown / `ffprobe` media) -> Report source→target format and any quality/codec choices.
+**Steps:** Validate input & route by category (document `.pdf`/`.hwp*`/`.docx`/`.xlsx`/`.pptx`; image `.jpg`/`.png`/`.webp`/…; video `.mp4`/`.mov`/…; audio `.mp3`/`.wav`/…) -> Resolve target format (document default = Markdown; media = explicit `--to`) -> Convert (PDF: `uvx opendataloader-pdf`, scanned PDFs use kordoc or hybrid OCR; HWP/Office: `bunx kordoc@latest --table-format gfm`; media: `ffmpeg`) -> Verify (read Markdown / `ffprobe` media) -> Report source→target format and any quality/codec choices.
 
 **Rules:** Route by category — never run a document converter on a media file or vice versa. Default output location is the same directory as the input file. Report quality/codec choices for media (transcode is not lossless). Never skip steps. Response language follows `.agents/oma-config.yaml`.
 
-**When to use:** Converting PDF or Korean HWP-family documents to Markdown for LLM/RAG ingestion, or transcoding images (jpg→webp/png), video (mov→mp4, mp4→gif), and audio (wav→mp3) between formats.
+**When to use:** Converting PDF, HWP-family, or Office documents to Markdown for LLM/RAG ingestion, or transcoding images (jpg→webp/png), video (mov→mp4, mp4→gif), and audio (wav→mp3) between formats.
 
 ---
 
 ### /docs
 
-**Description:** Documentation drift detection and sync via `oma-docs`. Verify mode finds broken refs across all repo markdown (default glob `**/*.md`); sync mode proposes per-doc patches for docs affected by a git diff. Executes inline (no subagent spawning); all vendors invoke `oma docs` directly.
+**Description:** Documentation drift detection and sync via `oma-docs`. Verify mode finds broken refs across all repo markdown (default glob `**/*.{md,mdx}`); sync mode proposes per-doc patches for docs affected by a git diff. Executes inline (no subagent spawning); all vendors invoke `oma docs` directly.
 
 **Trigger keywords:** None. Start it with `/docs`. The keyword hook does not open this workflow from a sentence.
 
@@ -378,7 +370,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 **Rules:** Never auto-apply sync patches (per-doc `[y]` confirmation required). Never modify `.agents/` (SSOT). If `oma docs` is missing, print an install hint and exit — do not fall back to manual greps.
 
-**Files read:** target markdown (`**/*.md` or requested glob), `git diff` for sync `changedFiles`.
+**Files read:** target markdown (`**/*.{md,mdx}` or requested glob), `git diff` for sync `changedFiles`.
 **Files written:** `docs/generated/doc-refs.json` (always regenerated by verify), `docs/generated/url-drift.json` (when URL check runs), approved doc patches (on sync `[y]`).
 
 **When to use:** Checking whether docs still match the codebase (broken file paths, CLI commands, config keys, env vars), or proposing doc patches after a code change.
@@ -391,7 +383,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 **Trigger keywords:** None. Start it with `/recap`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Detect mode and resolve window (`daily` default with today; `period` when phrases like "this week" / "지난 7일" resolve to `--window Nd`) -> Extract a `--tool` filter only when the user explicitly names tools (`grok, claude, codex, qwen, cursor, antigravity`) -> Preflight (`command -v oma`) -> Run `oma recap --json` (daily: `--date YYYY-MM-DD` or omitted; period: `--window 7d` / `30d`) -> Synthesize and save under the skill contract (15-minute theme threshold, daily vs multi-day template) -> Report a 3-bullet TL;DR and the save path.
+**Steps:** Detect mode and resolve window (`daily` default with today; `period` for a calendar period such as "this week" or a rolling one such as "지난 7일") -> Extract a `--tool` filter only when the user explicitly names tools (`grok, claude, codex, qwen, cursor, antigravity`) -> Run `oma recap --json` (daily: `--date YYYY-MM-DD`; calendar period or date range: `--since` / `--until`; rolling period: `--window 7d` / `30d`) -> Synthesize and save under the skill contract (15-minute theme threshold, daily vs multi-day template) -> Report a 3-bullet TL;DR and the save path.
 
 **Rules:** Never modify `.agents/` (SSOT). Never auto-translate technical terms (project names, tool names, CLI flags) in the saved recap. Do not fabricate a recap when no source is available.
 
@@ -409,7 +401,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 **Trigger keywords:** None (excluded from auto-detection).
 
 <!-- oma-docs:ignore-start -->
-**Steps:** Detect (scan manifests: pyproject.toml, package.json, Cargo.toml, pom.xml, go.mod, mix.exs, Gemfile, *.csproj, Package.swift, *.xcodeproj, pubspec.yaml) -> Confirm (display detected stack, get user confirmation) -> Generate (`stack/stack.yaml`, `stack/tech-stack.md`, `stack/snippets.md` with 8 mandatory patterns, and for backend `stack/api-template.*`; a mobile stack keeps its API service or repository snippet in `stack/snippets.md`) -> Verify.
+**Steps:** Detect (`oma stack detect --json` reads the manifests of every folder) -> Present (show each part and ask only about what is unsure) -> Generate (`stack/stack.yaml`, `stack/tech-stack.md`, `stack/snippets.md` with 8 mandatory patterns, and for backend `stack/api-template.*`; a mobile stack keeps its API service or repository snippet in `stack/snippets.md`) -> Verify.
 <!-- oma-docs:ignore-end -->
 
 **Output:** Files in the resolved domain skill's `stack/` directory (e.g. `.agents/skills/oma-backend/stack/` or `.agents/skills/oma-mobile/stack/`). Does not modify SKILL.md or `resources/`.
@@ -424,7 +416,7 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 **Steps:**
 1. **Resolve the brief and mode:** Pick `shorts` (9:16), `explainer` (16:9), or `demo` (a human screen recording supplied with `--capture`); apply mode defaults, overridable by flags.
-2. **Compose the script:** Generate scenes + narration (LLM when a key is present, else a deterministic outline from the brief).
+2. **Compose the script:** The agent writes the scenes and the narration and passes them with `--script <path>`. Without that file, the CLI builds a deterministic outline from the brief. It calls no LLM.
 3. **Synthesize assets:** Narration via `oma-voice`, visuals via `oma-image` by default, key-free caption alignment, and for `demo` the ingested human recording. An `oma-slide` frame is used only for a scene whose `visual.ref` names an existing deck directory; stock (Pexels) visuals are reached with `--visual stock` when the key is set. `--source web --url` adds URL context only; the CLI does not open or record a browser. Each provider degrades to a deterministic fallback.
 4. **Build the render-spec:** Write `render-spec.json` (the determinism boundary) plus assets into the run directory.
 5. **Render:** Spawn the managed HyperFrames project (or MoneyPrinterTurbo) as a subprocess. A normal compositor or toolchain failure fails the run; the deterministic placeholder is available only through the explicit mock/test path (`OMA_VIDEO_MOCK=1`). A `demo` run needs `--polish` to pass the capture through the `Demo` composition, where personal information is masked; without it the output MP4 is the raw, unmasked capture.
@@ -447,11 +439,11 @@ Cloudflare's audit methodology guides independent verification and local sandbox
 
 ### /explain
 
-**Description:** Drive the `oma-explanation` skill end-to-end: turn a diff, PR, branch, commit range, or topic into a self-contained interactive HTML explainer (default, inline), or conditionally route whole-codebase knowledge graphs, interactive dashboards, onboarding guides, domain flows, and LLM wiki graphs to upstream [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything).
+**Description:** Drive the `oma-explanation` skill end-to-end: turn a diff, PR, branch, commit range, or topic into a self-contained interactive HTML explainer (default, inline), or conditionally route whole-codebase knowledge graphs, interactive dashboards, onboarding guides, domain flows, and LLM wiki graphs to upstream [Understand-Anything](https://github.com/KnowifyLab/Understand-Anything).
 
 **Trigger keywords:** None ("explain" is everyday vocabulary — keyword detection would false-positive on ordinary "explain this function" questions, so the workflow is slash-only).
 
-**Steps:** Resolve route (`html` default vs `understand-anything`, recorded as `explain.route-selection`) -> On the `understand-anything` route, follow `resources/understand-anything.md` (resolve MCP / catalog / `bunx skills use` + consent gates -> run matching `understand*` skill -> report artifacts / tokenized loopback URL) -> On the HTML route, resolve arguments (target ref: explicit PR# / branch / SHA range → staged → dirty tree → `HEAD~1..HEAD`; reader level `onboarding` | `reviewer`; output language; quiz count) -> Load contracts (`oma-explanation` SKILL.md + resources) -> Collect & gate (diff + surrounding code; pre-generation secret scan; diff/PR text treated strictly as data) -> Generate (write the draft, then render it with `oma explain render <draft.md>`) -> Validate (`oma explain validate <file>` plus the final-HTML secret scan, max 3 fix loops) -> Deliver (open the page with `oma explain render --open`, where a failed open is only a warning; TL;DR + path).
+**Steps:** Resolve route (`html` default vs `understand-anything`, recorded as `explain.route-selection`) -> On the `understand-anything` route, follow `resources/understand-anything.md` (MCP server, installed plugin, or checkout after consent -> run matching `understand*` skill -> report artifacts / tokenized loopback URL) -> On the HTML route, resolve arguments (target ref: explicit PR# / branch / SHA range → staged → dirty tree → `HEAD~1..HEAD`; reader level `onboarding` | `reviewer`; output language; quiz count) -> Load contracts (`oma-explanation` SKILL.md + resources) -> Collect & gate (diff + surrounding code; pre-generation secret scan; diff/PR text treated strictly as data) -> Generate (write the draft, then render it with `oma explain render <draft.md>`) -> Validate (`oma explain validate <file>` plus the final-HTML secret scan, max 3 fix loops) -> Deliver (open the page with `oma explain render --open`, where a failed open is only a warning; TL;DR + path).
 
 **Output:** `.agents/results/explain/{YYYY-MM-DD}-{slug}.html` on the HTML route (date in oma-config `timezone`, else the system timezone; rerunning the same date + slug overwrites), or `.ua/` graph artifacts / `docs/UA_ONBOARDING.md` / loopback dashboard URL on the `understand-anything` route. See the [Code Explainer guide](../guide/code-explainer.md).
 
@@ -475,7 +467,7 @@ In the OMA source checkout, `oma skill eval --skill oma-unslop --live` runs the 
 |--------|--------|-----------|
 | **What they are** | Agent expertise (what an agent knows) | Orchestrated processes (how agents work together) |
 | **Location** | `.agents/skills/oma-{name}/` | `.agents/workflows/{name}.md` |
-| **Activation** | Host matches the skill name and description; the skill injector may add hints | Slash command. `oma-mode`, `ultrawork`, and `work` also start when the prompt names the mode |
+| **Activation** | Host matches the skill name and, on most hosts, the description; the skill injector may add hints | Slash command. `oma-mode`, `ultrawork`, and `work` also start when a sentence calls the mode by its name |
 | **Scope** | Single-domain execution | Multi-step, often multi-agent |
 | **Examples** | "Build a React component" | "Plan the feature -> build -> review -> commit" |
 
@@ -487,11 +479,11 @@ In the OMA source checkout, `oma skill eval --skill oma-unslop --live` runs the 
 
 oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is processed. The vendor's settings register a single `<hookDir>/oma-hook.sh --vendor <v> --event <e>` entry that routes into `oma hook run`, where the handler chain runs in-process. The chain consists of:
 
-1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, inlined into the `oma` binary): The `workflows` table keyword-routes only `oma-mode`, `ultrawork`, and `work`, and only by each mode's explicit name. Skill keyword hints live in the same file and are unchanged.
+1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, inlined into the `oma` binary): The `workflows` table keyword-routes only `oma-mode`, `ultrawork`, and `work`, and only by each mode's explicit name. Skill keyword hints live in the same file.
 
-2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): TypeScript logic that scans the user's input against those explicit names and injects workflow activation context.
+2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): TypeScript logic that scans the user's input for those names and injects workflow activation context. `workflow-call.ts` beside it tells a call of a mode from a mention of its name.
 
-3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): Enforces persistent workflow execution by checking for active state files and reinjecting workflow context.
+3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): Runs on `Stop` and enforces persistent workflow execution: while a state file is active, it sends the agent back to work.
 
 ### Detection flow
 
@@ -500,8 +492,8 @@ oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is
 3. Hook sanitizes input (strips code blocks, quoted strings, pasted system-echo blocks) then scans the `workflows` keyword lists in `.agents/hooks/core/triggers.json`. Those lists contain only the explicit names of `oma-mode`, `ultrawork`, and `work`.
 4. If a match is found, check if the input matches informational patterns
 5. If informational (e.g., "what is ultrawork?"), filter it out (no workflow triggers)
-6. If the explicit name matches, inject `[OMA WORKFLOW: {workflow-name}]` and tell the agent to start that workflow immediately. When several explicit names match, the longest keyword wins, then the earliest one
-7. The same explicit match writes the persistent-mode state file. Naming the mode inside a short question still starts it (`ultrawork로 해줄래?`). A question about the mode (`What is ultrawork?`) does not
+6. If the sentence calls the mode ("use ultrawork for this", "work 모드로 고쳐줘"), inject `[OMA WORKFLOW: {workflow-name}]` and tell the agent to start that workflow immediately. A sentence that only mentions the name ("ultrawork is slow", "Add a work mode toggle") triggers nothing. When several names are called, the longest one wins, then the earliest one
+7. The same call writes the persistent-mode state file. Naming the mode inside a short question still starts it (`ultrawork로 해줄래?`). A question about the mode (`What is ultrawork?`) does not
 8. The agent reads the injected tag and loads the corresponding workflow file from `.agents/workflows/`
 
 ### Language section convention
@@ -516,7 +508,7 @@ oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is
 
 Every section is always loaded: users prompt in whichever language they think in, and the `language` setting in `.agents/oma-config.yaml` controls only the response language. A keyword written in one language can only match a prompt containing that script, so merging all sections cannot fire on unrelated prompts.
 
-Word boundaries depend only on the keyword itself, never on `language`: ASCII keywords match whole words only (so "work" does not match "network", and "ulw" does not match a longer identifier), while keywords containing non-ASCII text match as substrings because CJK particles attach directly to the word ("디버그해줘").
+Word boundaries depend only on the keyword itself, never on `language`: ASCII keywords match whole words only (so "work" does not match "network", and "ulw" does not match a longer identifier), while keywords containing non-ASCII text match as substrings because CJK particles attach directly to the word ("디버그해줘"). If such a keyword begins with an ASCII word, that side keeps its boundary: "work 모드" is not found in "network 모드".
 
 ### Informational pattern filtering
 
@@ -552,26 +544,31 @@ Persistent workflows (oma-mode, ultrawork, work) create state files in `.agents/
 └── work-state-{sessionId}.json
 ```
 
-`{sessionId}` is the host session ID, so concurrent sessions do not share a file. A file records the workflow name, session ID, activation time, and reinforcement count, plus the goal contract after `oma goal set`. Phase progress is kept in memory files such as `session-ultrawork.md`, not here.
+`{sessionId}` is the host session ID, so concurrent sessions do not share a file. A file records the workflow name, session ID, activation time, last activity, and reinforcement count, plus the goal contract after `oma goal set`. Phase progress is kept in memory files such as `session-ultrawork-*.md`, not here.
 
 ### Reinforcement
 
-While a persistent workflow is active, the `persistent-mode.ts` hook injects `[OMA PERSISTENT MODE: {workflow-name}]` into every user message. This ensures the workflow continues executing even across conversation turns.
+While a persistent workflow is active, the `persistent-mode.ts` hook blocks a stop and answers with `[OMA PERSISTENT MODE: {workflow-name}]`: read the workflow again and continue at the first step that has no result. After 5 blocks without a message from you, it lets the session stop and records the workflow as failed.
+
+It neither blocks nor counts while the session waits: its subagents or background commands still run, it has set itself a one-time wake-up, you have asked it to wait, or it runs [inside Orca](./parallel-execution.md#inside-orca), where workers are sessions of their own.
 
 ### Goal contract (optional stop gate + budget)
 
 `oma goal set` attaches a mechanical completion contract to an active persistent workflow:
 
-- `--gate typecheck|test|lint`: the Stop hook allows the session to end **only when that package.json script passes** (run as an argv array, no shell; free-form commands are rejected by design). On failure it blocks with the output tail; failures and timeouts count toward the reinforcement limit so a red gate cannot block forever.
+- `--gate typecheck|test|lint`: the Stop hook allows the session to end **only when that package.json script passes** (run as an argv array, no shell; free-form commands are rejected by design). On failure it blocks with the output tail; failures and timeouts count toward the reinforcement limit so a red gate cannot block forever. A gate that passes ends the workflow wherever it stands, so set it near the end. `/work` and `/ultrawork` do that in their last step, with `typecheck` or `lint`, when the project has such a script and it passes.
 - `--budget-minutes <n>`: wall-clock budget from activation. Exceeding it deactivates the workflow and allows an honest partial stop, recorded on the session event trail.
+- `--end partial|failed --reason <text>`: ends a run that a limit or a missing permission stopped before it was complete. The next stop ends the workflow without running a gate and records it as failed, with the reason. `/work` and `/ultrawork` do that in their last step.
+
+Before a passing gate or `--end` ends the workflow, the hook asks once for the decisions that the run has not recorded, such as the verdict of a review round. The run receipts show which ones were due. What is still missing at the next stop goes into the session's event log as `decision.missing`.
 
 Without a contract, persistent mode behaves as described above — the contract is opt-in. See `goal set` in the [CLI commands reference](../cli-interfaces/commands.md#goal-set).
 
 ### Deactivation
 
-To deactivate a persistent workflow, the user says "workflow done" (or equivalent in their configured language). This:
+To deactivate a persistent workflow, the user sends "stop", "cancel", "workflow done", or the same in any supported language, alone or followed by a last step ("stop and commit"). "Stop the dev server" asks for something else and leaves the workflow on. "Wait", "hold on" or "pause" only holds it until the next message. Deactivation:
 1. Deletes the state file from `.agents/state/`
-2. Stops injecting the persistent mode context
+2. Lets the session stop again
 3. Returns to normal operation
 
 The workflow can also end naturally when all steps are completed and the final gate passes. When a `goal set` gate is configured, passing that gate deactivates the workflow automatically.
@@ -586,10 +583,10 @@ The workflow can also end naturally when all steps are completed and the final g
 | A goal handed over end to end | `/oma-mode` → select route → continue until the finish condition holds → report |
 | Complex multi-domain project | `/work` → PM plans → review within authorized scope → agents spawn → QA reviews → fix issues → report |
 | Running a settled plan | `/plan` → task breakdown → `/work` → resolve dependencies → spawn independent tasks → verify each task → report |
-| Maximum quality delivery | `/ultrawork` → PLAN (plan + 3 reviews) → IMPL → VERIFY (3 reviews) → REFINE (2 reviews + 3 refactor actions) → SHIP (4 reviews) |
+| Maximum quality delivery | `/ultrawork` → PLAN (plan + 2 reviews) → IMPL → VERIFY (3 reviews) → REFINE (3 reviews + cleanup) → SHIP (2 reviews); only the reviews that the change needs run |
 | Bug investigation | `/debug` → reproduce → root cause → minimal fix → regression test → similar pattern scan |
 | Design-to-implementation pipeline | `/brainstorm` → design document → `/plan` → task breakdown → `/work` → parallel implementation → `/review` → `/scm` |
-| New codebase setup | `/deepinit` → AGENTS.md + ARCHITECTURE.md + `docs/` |
+| New codebase setup | `/deepinit` → AGENTS.md |
 
 ---
 

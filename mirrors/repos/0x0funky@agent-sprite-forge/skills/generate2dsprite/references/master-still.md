@@ -42,18 +42,22 @@ Every command writes a new `--output-dir`: it refuses an existing one, stages it
 | `facing_parts` | parts named in the facing sentence | `face, gaze and chest` (props `front`) |
 | `view` | camera words | `side view (profile to three-quarter)` for left and right |
 | `class` | framing preset: `hero`, `mob`, `boss`, `prop` | `hero` |
-| `finish` | `hd` or `pixel`: sets the style line | `hd` |
+| `finish` | `hd`, `pixel` or `hibit`: sets the style line (`hibit`: flat lineless art for the hibit finish, [hibit.md](hibit.md)) | `hd` |
 | `key` | flat key colour (`#RRGGBB`, `magenta`, `green`, `blue`) | `#FF00FF` |
 | `genre` | the game, written into the style line ("for a side-scrolling action game") | none |
 | `pronoun` | `he`, `she`, `it`, `they` | `they` |
 | `identity_ref` | `{path, what, copy}`: the FIRST attached image, copied exactly | none |
-| `style_ref` | `{path, what, do_not_copy}`: an approved in-game peer sprite; an empty `do_not_copy` drops that clause | none |
+| `style_ref` | `{path, what, do_not_copy}`: an approved in-game peer sprite, optional: give it only when a new character must match a sprite the game already has; it also asks for that sprite's figure size, so a cast drawn against one hero comes out in the hero's build; an empty `do_not_copy` drops that clause | none |
 | `allowed_text` | the one written mark allowed (a crest symbol); all other text stays banned | none |
 | `extra_bans` | extra "no ..." items | `[]` |
 | `opaque_parts` | parts named in the opaque-pixels sentence ("hair, spear, flames") | none |
 | `extra` | one more art-direction paragraph, placed before the background line | none |
 
 On PowerShell, quote a hex key (`--key "#00FF00"`), or the `#` starts a comment; `--key green` works everywhere. Choose green or blue for purple and pink designs. `pad` and `approve` warn when more than 0.5% of the subject's colours lean to the key.
+
+### Builds in heads
+
+Say the build in the identity, in plain words and in heads, as the character's own picture or concept draws it. One game's cast said "drawn as a tiny cute chibi map character about two heads tall: a big round head, ...", "drawn as a compact heroic figure about three heads tall" and "drawn realistically, about six heads tall". Every character keeps its own build: a foe is not drawn in the hero's build because the hero came first. A figure that will be only a few dozen rows tall needs a build made for that size ([pixel-looks.md](pixel-looks.md#small-figures-need-a-design-for-their-size)).
 
 ## What the prompt says
 
@@ -150,7 +154,7 @@ Warnings: the subject touches an edge of the still, so it may be cut; the subjec
 | `subject` | the short noun phrase |
 | `identity_recap` | long, precise visual description, a noun phrase reused verbatim after "The same" in every motion prompt |
 | `facing`, `view` | `left`/`right`/`front`/`back`/`none`; camera words |
-| `finish` | `hd` or `pixel` |
+| `finish` | `hd`, `pixel` or `hibit` |
 | `class` | `hero`, `mob`, `boss` or `prop` |
 | `framing` | `canvas` [1024, 1024], `subject_height_px`, `top_margin_px`, `lead_px`, `preset`; measured on `master.png`: `subject_bbox` [x0, y0, x1, y1], `anchor` (stance midpoint on the feet line), `opaque_area_px` (alpha >= 128), `width_limited` |
 | `key` | `"#FF00FF"` (upper-case hex) |

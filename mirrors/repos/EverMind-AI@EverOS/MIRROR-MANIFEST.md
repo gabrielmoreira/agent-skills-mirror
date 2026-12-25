@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 27 file(s) materialized.
+Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EverMind-AI/EverOS` — 26 default patterns, 4 followed patterns, 27 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 27 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -85,10 +85,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`plugins/claude-code/skills/search/SKILL.md`](plugins/claude-code/skills/search/SKILL.md) |
 | 22 | ✓ | [`plugins/claude-code/skills/status/SKILL.md`](plugins/claude-code/skills/status/SKILL.md) |
 | 23 | ✓ | [`plugins/codex-directory/skills/everos-memory/SKILL.md`](plugins/codex-directory/skills/everos-memory/SKILL.md) |
-| 24 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
-| 25 | → | [`benchmarks/README.md`](benchmarks/README.md) |
-| 26 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 27 | → | [`docs/engineering.md`](docs/engineering.md) |
+| 24 | ✓ | [`skills/everos-memory/SKILL.md`](skills/everos-memory/SKILL.md) |
+| 25 | ✓ | [`skills/everos-setup/SKILL.md`](skills/everos-setup/SKILL.md) |
+| 26 | → | [`.claude/rules/init-py-and-reexport.md`](.claude/rules/init-py-and-reexport.md) |
+| 27 | → | [`benchmarks/README.md`](benchmarks/README.md) |
+| 28 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 29 | → | [`docs/engineering.md`](docs/engineering.md) |
 
 ---
 

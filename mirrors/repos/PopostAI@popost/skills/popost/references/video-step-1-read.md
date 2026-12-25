@@ -22,7 +22,7 @@ part out, charges nothing and lists in `leftOut` how to add it (credits, `popost
 lines by hand; [video-tools.md](video-tools.md)): pass those on to the user once. A reference with sound that nobody heard is not a silent one: before deciding that it has no narrator, set up the local transcriber within the preparation the user allowed in step 0 (`popost video transcriber prepare --light` is enough to learn whether someone speaks) and run `describe` again. A transcription that fails does not stop
 the reading (`leftOut` says so): run the same command again, which starts a new one. `describe` measures shots, cuts, transitions, camera, motion, how much the picture moves, colours (captions and speech with those tools) and draws
 the pictures to open, consecutive frames with the time of each under it: `ref/opening.jpg` (the first 3 s, 6 frames a
-second), `ref/shots/NN-frames.jpg` (each shot from just before the change into it to its end, up to 12 frames) and
+second), `ref/shots/NN-frames.jpg` (each shot from just before the change into it to its end, up to 12 frames), `ref/shots/NN-part-PP.jpg` (a long animation without cuts, part by part) and
 `ref/transitions/NN.jpg` (each change that is not a plain cut, frame by frame from 0.2 s before to 0.2 s after, named
 by the shot it leads into). A time on an orange band is a frame inside a measured transition. With a text reader and a
 transcriber `describe` can take a few minutes; every 15 s it writes a line on stderr saying which part is where
@@ -112,7 +112,7 @@ what the re-make does with a voice:
 | `narration` | heard while nobody on screen says it | a voice-over (steps 4 and 6) |
 | `on-camera` | a visible person says it: a talking head, an interview, a presenter in a window | the person of a generated clip says the lines (step 3); no voice-over reads them |
 | `sung` | the lyrics of the music | no voice |
-| `fragments` | a few exclamations or single words, no script | no voice |
+| `fragments` | a few exclamations or single words, no script; not a voice that reads the words on the screen aloud, which is `narration` however short its lines are | no voice |
 | `none` | nothing is said | no voice |
 | `unknown` | not transcribed (skipped, failed, no transcriber) | treated as no narration: no voice; say so in the delivery notes |
 

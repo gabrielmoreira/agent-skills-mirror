@@ -1,17 +1,17 @@
 ---
 name: long-run-tips
-description: "Long runs · 18 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
+description: "Long runs · 20 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Long runs · 18 tips
+# Long runs · 20 tips
 
-Copybook's 18 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 20 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 146 tips.
+- If none fits, say so and suggest copybook, which looks through all 148 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -26,10 +26,12 @@ Copybook's 18 tips on long runs, most saved first. Each tip's text, where it goe
 | [Slow-computer audit when agents run](references/slow-computer-audit-for-agents.md) `slow-computer-audit-for-agents` | Many agents open and the Mac bogs down: a dry-run map of processes and startup items, cleaned only where you approve. |
 | [The job worth a dynamic workflow in Claude Code](references/job-worth-a-dynamic-workflow.md) `job-worth-a-dynamic-workflow` | Which job is worth many agents: repo-wide checks, migrations or fix loops, planned on one directory with at most 10 agents. |
 | [Bedtime report of tasks safe to run overnight](references/bedtime-report-of-safe-tasks.md) `bedtime-report-of-safe-tasks` | Unused quota overnight: an hour before bed, 3-5 reversible, verifiable tasks from today, prompts ready, nothing changed. |
+| [4-role AI development team for Claude Code](references/4-role-ai-development-team.md) `4-role-ai-development-team` | One session doing every job slows down: a board and a file per role; nothing merges until the tester and reviewer both pass it. |
 | [HANDOFF.md for the next agent](references/handoff-md-for-the-next-agent.md) `handoff-md-for-the-next-agent` | A task longer than one session: progress, decisions, files, checks and next steps kept current for the next agent. |
 | [Scheduled-agents review by Anthropic's guide](references/scheduled-agents-review.md) `scheduled-agents-review` | 'The last 24 hours' in a scheduled task skips or repeats work: fixed windows, silent read failures and risky posting flagged. |
 | [AGENTS.md rule: decisions made without asking](references/decision-page-for-long-tasks.md) `decision-page-for-long-tasks` | A summary hides choices: missed work fixed, result-changing ones put on one page, those to confirm in red; 3 of 3 runs vs 0. |
 | [Claude Code or Codex /goal for open issues and TODOs overnight](references/overnight-goal-for-open-issues.md) `overnight-goal-for-open-issues` | 3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML. |
 | [Goal wrapper and 5 prompts built on it](references/goal-wrapper-and-5-prompts.md) `goal-wrapper-and-5-prompts` | One preference typed in three places: a goal wrapper, plus prompts for components, parallel runs, review, states and corrections. |
 | [One-way door rules for AGENTS.md: when to ask](references/one-way-door-rules-when-to-ask.md) `one-way-door-rules-when-to-ask` | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
+| [Agent task template: goal, done, limits](references/agent-task-template.md) `agent-task-template` | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | [Coordinator skill for Claude Code and Codex](references/coordinator-for-claude-and-codex.md) `coordinator-for-claude-and-codex` | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |

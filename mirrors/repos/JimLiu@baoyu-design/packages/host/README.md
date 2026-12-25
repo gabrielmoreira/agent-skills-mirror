@@ -10,8 +10,9 @@ For your own second device, the local daemon can [serve your library over HTTPS]
 **What the host is:**
 
 - one process;
-- one SQLite catalog of users, grants, links and sessions;
-- one folder of artifacts, in the same layout the local daemon uses;
+- one SQLite catalog of users, grants, links and sessions (or a Postgres database);
+- one folder of artifacts, in the same layout the local daemon uses (or an Azure Blob Storage container, with copies
+  here of the ones in use);
 - the same type servers and editors as the local app.
 
 **What it is not:**
@@ -31,6 +32,7 @@ were not available on the machine where it was written.
 - [The two origins](#the-two-origins)
 - [Deploy with Docker and Caddy](#deploy-with-docker-and-caddy)
 - [Settings](#settings)
+- [Without a disk to keep](#without-a-disk-to-keep-postgres-and-azure-blob-storage)
 - [Sign-in](#sign-in)
 - [Accounts and sharing](#accounts-and-sharing)
 - [Getting artifacts onto the host](#getting-artifacts-onto-the-host)
@@ -251,7 +253,8 @@ The Caddy configuration does four things:
 WebSockets need no extra settings.
 
 `deploy/aws` has a CloudFormation template that makes an EC2 instance with all of this on it. Its README covers the
-details.
+details. `deploy/azure` has a template for Azure Container Apps, with the catalog in Postgres and the artifacts in Blob
+Storage; the guide is [docs/hosting-azure.md](../../docs/hosting-azure.md).
 
 ### Without Docker
 
@@ -319,7 +322,12 @@ made with it is still needed.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `OA_DATA_DIR` | `~/.open-artifacts-host` (`~/.open-artifact-host` when only that one exists: a host set up before 0.23) | The catalog (`host.db`), `artifacts/`, and `keys.json` on localhost. The Docker image sets `/data`. |
+| `OA_DATA_DIR` | `~/.open-artifacts-host` (`~/.open-artifact-host` when only that one exists: a host set up before 0.23) | The catalog (`host.db`), `artifacts/`, and `keys.json` on localhost. The Docker image sets `/data`. One host at a time: a second one on the same folder refuses to start. |
+| `OA_DATABASE_URL` | none: `host.db` in the data folder | The catalog's Postgres database (tested on version 17), `postgres://user:password@host:5432/database`. See [Without a disk to keep](#without-a-disk-to-keep-postgres-and-azure-blob-storage). |
+| `OA_DATABASE_AUTH` | `password` | `azure` signs in to the database with the Azure managed identity the host runs as; the address then has the identity's name as its user and no password. |
+| `OA_ARTIFACTS_URL` | none: `artifacts/` and `types/` in the data folder | The Azure Blob Storage container the artifacts and published types are kept in, `https://<account>.blob.core.windows.net/<container>`, with a folder after it if you like. The data folder then holds copies of what is in use. |
+| `OA_ARTIFACTS_KEY` | none: the managed identity | A key of that storage account, for a host that runs outside Azure. |
+| `OA_ARTIFACTS_CACHE_MB` | `1024` | About how much of the disk those copies may take. The ones used longest ago go first; an open artifact stays, so it can be more. |
 | `OA_PORT` | `4900` | The public port. |
 | `OA_BIND` | `127.0.0.1` | The address to listen on. The Docker image sets `0.0.0.0`. |
 | `OA_TRASH_DAYS` | `30` | Days an artifact stays in the trash before the hourly upkeep deletes it for good (its folder and catalog rows). `0` keeps it until its owner deletes it from the trash. |
@@ -347,6 +355,59 @@ made with it is still needed.
 | `OA_OAUTH_CLIENTS` | none | Pre-registered OAuth clients: `[{"client_id":"…","client_name":"…","redirect_uris":["https://…"]}]`. |
 | `OA_MCP_EVENTS` | off | Feedback as MCP events (Beta): `/mcp` also serves MCP revision `2026-07-28` with the Events extension. `1` offers `poll` and `push`; a comma-separated list offers exactly those of `poll`, `push`, `webhook`. `webhook` (the host POSTs events to URLs clients subscribe) is on only when named. Another word stops the host with a configuration error. |
 
+## Without a disk to keep: Postgres and Azure Blob Storage
+
+A container platform (Azure Container Apps, Kubernetes, Cloud Run, ECS) gives a container a disk that goes with it, and
+starts the new container before it stops the old one. Two settings make the host fit that. Each works on its own:
+
+- `OA_DATABASE_URL` puts the catalog (accounts, sharing, titles, the trash, sign-ins) in **Postgres**.
+- `OA_ARTIFACTS_URL` puts the artifacts' files and the published types in **Azure Blob Storage**. S3 is not supported yet.
+
+A new container needs nothing else but its settings: give it `OA_SIGNING_KEYS` and `OA_OWNER_KEY`, and plugins through
+`OA_PLUGINS` and files in the image.
+
+**One host is active at a time.** This is for replacing a host, not for running several: an artifact that is open lives
+in one process.
+
+- With Postgres, a host holds a lock in the database while it serves. The next one waits for it. Meanwhile it answers
+  its health check (`"standby": true`), so the platform goes on and stops the old one, and it holds the requests that
+  already come in, for up to a minute. The old one saves everything, lets go of the lock, and the new one opens.
+- A host that waits longer than two minutes is no replacement but a second copy. It then fails its health check until
+  its turn comes.
+- A host that loses its database session (a restart of the database, 15 seconds without an answer) stops answering
+  and writing at once, and ends with exit code 1 so that the platform starts it again.
+- With SQLite, a host locks its data folder. A second one on the same folder ends with a message that says so.
+
+**The database.** Connect to Postgres itself (port 5432), never through a pooler in transaction mode such as PgBouncer
+on 6432: the lock belongs to a session. A host uses up to 9 connections, and during a hand-over two hosts are connected.
+The first start makes the tables. The certificate is checked for any server outside your own network;
+`sslrootcert=<file>` in the address names another root.
+
+**The artifacts.** An artifact is fetched when somebody opens it, and its copy goes 20 minutes after the last use.
+
+- What a linked computer or an agent sends is in the store before it is told that it was saved. What people do on a page
+  follows about a second later (for a large artifact that changes all the time, up to 15 seconds). A container that is
+  killed without warning can lose that much. One that is stopped saves everything first, unless the store does not answer
+  just then either.
+- While the store does not answer, a file that is sent is refused, to be sent again. An agent's action (a comment, a
+  change of data) is answered after 10 seconds at most, and saved once the store is back, if the host still runs then:
+  refused, it would be done twice.
+- While the store does not answer, open artifacts keep working and are saved once it is back. Others say that their
+  files cannot be reached right now.
+- Give each site a container, or a folder in one, of its own.
+- Run such a host on Linux or macOS. Windows does not let a file be replaced while it is read for the store, so a change
+  made at that moment can fail there.
+- On a disk that outlives its host, a copy is deleted only when the store is known to have what it holds. One with changes
+  that were never saved while the artifact moved on, or whose artifact is gone from the store, is moved to
+  `<OA_DATA_DIR>/set-aside/`, and the log says so. Nothing there is used again: look at it, and delete it yourself.
+
+Moving an existing site takes one start for the artifacts: set `OA_ARTIFACTS_URL`, and the host uploads what is in its
+data folder (the log says when it is done). There is no such step for the catalog: a site starts with an empty
+Postgres database.
+
+**Checked here** on Postgres 17 and with a stand-in for Blob Storage, and against Azurite, Microsoft's emulator; the image
+too, in containers. **Not on Azure itself.**
+
 ## Sign-in
 
 `OA_AUTH` lists the sign-in methods offered on the sign-in page.
@@ -371,13 +432,17 @@ OA_AUTH='[{"kind":"owner-key"},
    "clientId":"1234-abc.apps.googleusercontent.com","clientSecret":"GOCSPX-…"}]'
 ```
 
-Any other OIDC provider, such as Okta, Keycloak, Authentik or Microsoft Entra, works the same way with its issuer
+Any other OIDC provider, such as Okta, Keycloak or Authentik, works the same way with its issuer
 URL. This example uses the callback `https://artifacts.example.com/auth/oidc:sso/callback`:
 
 ```sh
 OA_AUTH='[{"kind":"oidc","id":"sso","name":"Company SSO","issuer":"https://login.example.com/realms/staff",
   "clientId":"open-artifacts","clientSecret":"…","scopes":["openid","email","profile","groups"]}]'
 ```
+
+Microsoft Entra ID sends no `email_verified`, so its addresses never count, and it has no `groups` scope:
+[docs/hosting-azure.md](../../docs/hosting-azure.md#signing-in-with-microsoft-entra-id) has the entry and the settings
+that go with it.
 
 GitHub and the owner key together:
 
@@ -777,7 +842,14 @@ docker compose up -d --build
 Compose gives the host 30 seconds to stop on SIGTERM. The host closes its connections and the catalog, then exits.
 Expect a short outage while the new container starts.
 
+With `OA_ARTIFACTS_URL`, give a container more time to stop (120 seconds is plenty): it saves what is not saved yet
+first.
+
 ## Backup and restore
+
+With `OA_DATABASE_URL` and `OA_ARTIFACTS_URL`, back up those two with their own tools (point-in-time restore of both on
+Azure: [docs/hosting-azure.md](../../docs/hosting-azure.md#backup-and-restore)); the data folder holds nothing that is
+not there. Restore both to the same moment. `deploy/backup.sh` is for a site that keeps everything in its data folder.
 
 `deploy/backup.sh` writes one `.tar.gz` with three things in it:
 
@@ -865,6 +937,13 @@ backup stop working.
 - **Random 502 errors after idle periods.**
   - The proxy keeps idle upstream connections longer than the host does (130 seconds with `OA_TRUST_PROXY=1`, 5
     seconds without). Lower the proxy's keep-alive, or set `OA_TRUST_PROXY=1`.
+- **The log says "Another host is active on this database: waiting for it to stop."**
+  - With `OA_DATABASE_URL`, another process holds the site's lock. It is the old container, about to end, or a second
+    copy or replica: run one.
+- **The host ends with "no longer the site's active one", or with "was saved … by another host".**
+  - Its database session ended, or, with `OA_ARTIFACTS_URL`, another host saved the same artifact. Let the platform
+    start it again. When it keeps happening, look for a pooler in front of the database, or for a second site that
+    uses the same storage container.
 - **The host refuses to start.**
   - The message names the variable and what is wrong with it, for example
     `OA_SIGNING_KEYS is required` or `OA_CONTENT_ORIGIN must be a different site from OA_APP_ORIGIN` (the message

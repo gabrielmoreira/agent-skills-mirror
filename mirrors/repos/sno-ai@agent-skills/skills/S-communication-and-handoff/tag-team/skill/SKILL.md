@@ -57,8 +57,14 @@ The command waits a few minutes for the first review and then returns. A final l
 `no verified review result` means only that no review reached this command before it
 returned; the two assignments stay stored. It does not show that the pair failed, and it does
 not show that both agents are still working. Check before you report: `sno reach seats --json`
-for the two addresses, then `sno reach watch <address> --timeout 60 --idle 10` on each. Tell
+for the two addresses, then read each window with `tmux capture-pane -pt <name>`, the name in its
+`view:` line (`sno reach watch` prints nothing for a window that stands still). Tell
 the person what you saw and give the two `view:` lines. Do not start the pair again.
+
+One exception: a window that has closed, or stands at a folder-trust, sign-in or first-run
+question, never took its task. That question is the person's to answer: ask them to open that
+agent once in this folder, answer it and exit. Then end both windows with
+`tmux kill-session -t <name>` and start the pair once more.
 
 ## After the first review
 
@@ -72,6 +78,8 @@ the person what you saw and give the two `view:` lines. Do not start the pair ag
   promise that it answered. Only an explicit answer from the reviewer to this question
   counts. With any exit code, if the output holds no such answer, say the state is unknown
   and give the two `view:` lines.
+- A Codex reviewer often answers by mail. To receive that, run `join-talk` once and put
+  `SNO_REACH_ADDR=<your address>` before the call; after exit 4, read `sno reach inbox --as <your address>`.
 - After a first review that listed defects, report the work as reviewed clean only when the
   reviewer's own answer says so.
 

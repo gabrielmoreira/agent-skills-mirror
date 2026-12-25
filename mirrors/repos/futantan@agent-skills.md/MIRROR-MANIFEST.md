@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `futantan/agent-skills.md` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `futantan/agent-skills.md` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `futantan/agent-skills.md` — 26 default patterns, 0 followed pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 3 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,6 +61,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`app/llms.txt/route.ts`](app/llms.txt/route.ts) |
+| 3 | ✓ | [`skills/find-agent-skills/SKILL.md`](skills/find-agent-skills/SKILL.md) |
 
 ---
 

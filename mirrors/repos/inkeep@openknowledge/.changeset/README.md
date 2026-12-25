@@ -18,28 +18,22 @@ holds three bits of information:
 
 Follow the [changelog authoring and review policy](../AGENTS.md) when writing release notes.
 
-## Open Knowledge convention — pre-1.0 bump types
+## Choosing the bump
 
-**While Open Knowledge is pre-1.0, a breaking change is `minor`. NEVER declare a `major` bump in a changeset.** OK uses a modified semver where the bump types sit one level lower:
+A break requires a second sign-off. Never declare `major` in a changeset, even a private one. A new major release requires a team decision.
 
 | The change | Before 1.0 | From 1.0 |
 |---|---|---|
-| Breaks a public contract | `minor` | `major` |
-| A new feature, however large | `patch` | `minor` |
+| Breaks a public contract | `minor` | `minor` |
+| Adds a feature without breaking callers | `patch` | `minor` |
 | A fix, polish or internal change | `patch` | `patch` |
 
-The public API includes `/v1` operations at `beta` or `stable`, CLI commands, MCP tool schemas including `exec`, the editing format and the collaboration socket protocol. Use `patch` by default. Before 1.0, a breaking change requires `minor` because the first Cloud release of a new minor refuses older Cloud apps.
-
-**Why:** under standard semver, going from `0.X.Y` to `1.0.0` is a once-in-a-product-lifetime decision. Until OK explicitly takes a major (decided by the team, not by an individual changeset), every change lands as `minor` or `patch` per the rule above. This lets us ship breaking changes without prematurely advertising a 1.0 stability promise.
-
-**Mechanic:** the OK fixed-group (`@inkeep/openknowledge`, `-core`, `-server`, `-app`, `-desktop`) bumps in lock-step on the highest declared bump type across all queued changesets. A single `major` declaration on any one package pulls the entire group to `1.0.0` — once. Don't be that changeset.
-
-When `1.0.0` does eventually ship, this convention will be retired and standard semver resumes: a breaking change is then `major`.
-
-> Run `pnpm changeset` from the OpenKnowledge workspace root and choose `minor` or `patch`.
+Public contracts include `beta` and `stable` API operations, CLI commands, MCP tools, the editing format and the collaboration protocol. Before 1.0 a new minor can raise the minimum Cloud app version. From 1.0 only a new major can raise it. Consider what installed apps will need to keep working.
 
 ## Breaking changesets are named `breaking-*.md`
 
-A changeset that declares a breaking bump (`minor` before 1.0, `major` from 1.0) is named `breaking-<name>.md`, and only a breaking changeset carries that prefix. Rename the file `pnpm changeset` writes. Review rules on GitHub match file paths, not bump types, so the name is what lets them ask for two approvals on a breaking change. CI checks every changeset a pull request adds or changes, in both directions; breaking changesets that were already pending when the rule arrived keep their names.
+Run `pnpm changeset` from the OpenKnowledge workspace root. For a break, choose `minor` and rename the new file to `.changeset/breaking-<name>.md` in the same PR. Only a public note can declare a break. A filename containing `.private.` is excluded from releases.
+
+Before 1.0 every public minor needs that prefix. From 1.0 leave it off an ordinary feature minor. A prefixed patch cannot declare a break, even beside a feature minor. A breaking note already on the base cannot cover a new break.
 
 > Nothing on `main` carries a release version: the packages commit `0.0.0-unknown`, and each release stamps its version from the tag at build time. A changeset is deleted from `main` by the daily cleanup once a published stable carries it.

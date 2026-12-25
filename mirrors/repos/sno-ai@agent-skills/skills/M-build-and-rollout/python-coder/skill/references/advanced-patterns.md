@@ -143,11 +143,11 @@ For class-level singletons, use `ClassVar` + class lock:
 from typing import ClassVar
 
 class CircuitBreaker:
-    _instances: ClassVar[dict[str, CircuitBreaker]] = {}
+    _instances: ClassVar[dict[str, "CircuitBreaker"]] = {}
     _instances_lock: ClassVar[threading.Lock] = threading.Lock()
 
     @classmethod
-    def for_provider(cls, provider: str) -> CircuitBreaker:
+    def for_provider(cls, provider: str) -> "CircuitBreaker":
         key = provider.lower()
         with cls._instances_lock:
             if key not in cls._instances:
@@ -199,9 +199,9 @@ When `None` is a valid value and you need a distinct "not provided" signal:
 
 class _Sentinel:
     """Singleton sentinel — distinct from None, False, 0, ''."""
-    _instance: _Sentinel | None = None
+    _instance: "_Sentinel | None" = None
 
-    def __new__(cls) -> _Sentinel:
+    def __new__(cls) -> "_Sentinel":
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance

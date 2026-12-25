@@ -79,6 +79,7 @@ method: match spaces) and draw it as an area.
 | `credit` | The mandatory closing line, in the user's language |
 | `lang` | `"it"` or `"en"` for the buttons of the interactive board (default: guessed from `credit`) |
 | `expect` | Dots per side as written in the card, e.g. `{"A": 7, "B": 6, "GK": 1, "S": 1}`: the script warns if the board differs. Always set it on drill boards |
+| `react` | `false` keeps the side without the ball still in the animation (default: it reacts, see below) |
 
 ## Drill boards (`"kind": "drill"`)
 
@@ -103,6 +104,14 @@ step, in number order. A run or dribble moves the dot that stands at its `from` 
 the dot reaches the space while that ball travels (set the pass `to` at the run's end, about
 1.5 m short of it). Without `step`, a run moves with the first pass. A dot can run twice:
 the second run starts where the first ended. A dribble moves the ball with the dot.
+
+**The side without the ball moves by itself.** In every step the script slides its block with
+the ball, sends the closest dot towards the new ball carrier and brings back the dots the ball
+has passed. Write nothing for this: no extra arrows, no labels, and no comment on these moves in
+the card. Your arrows always win (a dot that has to win the ball is there when the ball
+arrives), and the moves keep off the ball's path. They do not count towards the 3 runs. They
+follow the direction of play, so place the sides as in "Coordinates". The static board shows
+the starting positions, as before.
 
 The script enforces the rule: with `kind` "drill" it removes player labels (except S and N)
 and the numbers of runs and dribbles. The written card does not change: it still gives

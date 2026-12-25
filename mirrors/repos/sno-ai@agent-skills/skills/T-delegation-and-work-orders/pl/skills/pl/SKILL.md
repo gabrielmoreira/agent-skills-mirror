@@ -47,12 +47,6 @@ never turn an actual functional failure into a pass or quit silently. These defa
 the testing and approval instructions below and in subordinate skills and templates.
 
 Before running the commands below, set `PL_SKILL_DIR` to the absolute path of this skill's directory (the folder holding this SKILL.md) in the same Bash call. Reach is the installed `sno reach` command; it needs no skill directory.
-If the `sno` command itself is missing, Sno Station is not installed: tell the
-person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
-
-The pocket-card reminder may add context only. By default, never install or invoke a hook that denies tools
-because a message is unanswered or prevents a session from ending. Read and answer
-messages through the normal workflow; keep independent authorized work moving.
 
 Layers, top to bottom: owner (hard decisions, business judgment, direction) →
 **COS** (Chief of Staff, the `cos` skill — optional to run; supervises 1–3 PLs, one COS per project; a lane no COS has claimed is supervised by the owner directly) → **PL
@@ -86,7 +80,8 @@ Procedures live after §Sub-skill routing. Iron-rule numbers never change.
 ### Iron rule 0 — end every turn with the heartbeat-ring armed; you are not a process that wakes itself
 
 Between turns you are STOPPED, not running; a turn that ends without an armed ring
-ends your supervision. The LAST act of every turn: arm
+ends your supervision. The LAST act of every turn: arm, in its own background command
+(runs until stopped; on Codex without `&`, which kills it),
 `sno heartbeat --interval 10m --label pl-<name> -- sno reach ring <OWN-ADDR>` (arm at most one: skip it when
 `sno heartbeat --list` already shows that label), then end the turn. Never block, wait or poll; the ring starts the next turn. Intervals:
 **while a night shift is declared: 10m unless the owner names a different one, never
@@ -360,10 +355,16 @@ situation from a remembered summary of it:
 `charter`, `deliver`, `agentic-time-estimate`, `agentic-walkthrough`. Orca (an optional terminal
 workspace app) is used only if installed; tmux is the primary path. Export `SNO_OWNER_ADDR` (the
 owner's own Reach address, e.g. `owner.me@host1`) before booting: it receives cards for any lane no
-COS has claimed. The scripts check what they use and stop with one message when something is
+COS has claimed. When it is unset and the owner is talking to you in this window, do not ask for it: register this
+window with `join-talk` if it has no seat yet and export this window's own address, because that is where the owner reads. The scripts check what they use and stop with one message when something is
 missing. `spawn-exec.sh` starts a Codex executor unless you pass `--runtime claude`. The frontmatter
 hook prints `references/pocket-card.md` under a `sno setup` or Claude plugin install; installed
 elsewhere, or in Codex, it prints nothing and the pocket card is simply not shown.
+If the `sno` command itself is missing, Sno Station is not installed: tell the
+person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+The pocket-card reminder may add context only. By default, never install or invoke a hook that denies tools
+because a message is unanswered or prevents a session from ending. Read and answer
+messages through the normal workflow; keep independent authorized work moving.
 
 **Terms.** Each word is defined once, here; the sub-skills use these meanings.
 - *COS* (Chief of Staff): the agent of the optional `cos` skill that supervises one to three PLs of a
@@ -472,6 +473,9 @@ takes over. Spawning and walking away, or ending a turn without the ring armed, 
    background task re-invokes the session, but keep `--ring` anyway.
    It rings on all three terminal outcomes: the run
    ended, the spawn never started, or the watch lost its own tail.
+   A watch and a heartbeat run until stopped, so each is a background command of its own. On Codex
+   that means: run it alone, without `&` or `nohup`, and leave it running. Codex kills what a finished
+   command left in the background, and nothing says so.
 2. **Read the log yourself, unfiltered, at T+5 and T+10**, then stop. Confirm by name: which
    checkout, which branch, which charter it opened, whether its first action matches the
    dispatch's first instruction. No filter can do this — one tuned for failure stays silent
@@ -651,7 +655,8 @@ thread. Any in-window ruling is written back to the same thread immediately.
     :
   else
     RC=$?
-    if [[ "$RC" -ne 64 || "$ROW" != 'lane-resolve: no active row '* ]]; then
+    # A machine that never ran a PL has no registry yet; lane-open creates it.
+    if [[ "$ROW" != 'lane-resolve: no active row '* && "$ROW" != 'lane-resolve: no registry '* ]]; then
       printf '%s\n' "$ROW" >&2; exit "$RC"
     fi
     bash "${PL_SKILL_DIR}/scripts/lane-open.sh" --repo "$PWD" \

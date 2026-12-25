@@ -21,7 +21,7 @@ npx agent-skills-standard@latest sync   # install skills
 - **Published version:** Read it from the [npm package page](https://www.npmjs.com/package/agent-skills-standard) badge or your installed binary (`ags --version`). That is the version consumers get from `@latest`.
 - **Source target:** `2.8.2` (see [package.json](package.json)). This patch makes `ags sync` honor hand-edited `.skillsrc` filters without deleting the lockfile or changing the pinned ref. The source version is not a publication claim.
 - **Upgrade:** Run `ags upgrade` to update the CLI and refresh MCP to the compatible version. MCP is checked even when the CLI is already current. Use `ags upgrade --cli-only` to leave MCP alone, or `ags upgrade --dry-run` to check the CLI version without making changes.
-- If `ags -V` still shows an older version after reinstalling, verify your shell's PATH order (e.g. `~/Library/pnpm` before `~/Library/pnpm/bin`), run `hash -r`, and verify with `ags -V` again.
+- If `ags -V` still shows an older version after an upgrade, your shell probably finds another `ags` first, for example one that npm or another pnpm version installed, or an alias. `type -a ags` lists all of them in order (on Windows: `where.exe ags`). If `ags upgrade` finds the new version, it names the folder that has to come first in your `PATH`.
 - **`ags skills` command availability:** Run `ags --help` to check whether your installed build supports `ags skills`. If it does not, edit `.skillsrc` directly.
 
 ---
@@ -71,7 +71,7 @@ Kiro skills installed before this change have no `metadata.triggers`, so MCP fil
 | `verify`    | Check installed files against `.skills-lock.json` (`--strict`, `--attestation`)                                                                                   |
 | `policy`    | Manage and check project agent policies (status, check, validate, compile, adopt)                                                                                  |
 | `hooks`    | Manage pre-edit reminder hooks (status, install, install --enforce, uninstall)                                                                                     |
-| `retrospective` | Local reports about your agent sessions (enable, disable, status, index, prepare)                                                                                          |
+| `retrospective` | Local reports about your agent sessions (enable, disable, status, index, text-on, text-off, prepare)                                                                       |
 
 ### Install Safety & Sync Options
 
@@ -130,9 +130,15 @@ Local reports about your own agent sessions. Nothing is read before you accept t
 ags retrospective enable               # read and accept the consent text once
 ags retrospective status               # is it switched on?
 ags retrospective prepare --finished   # one report for every finished session
+ags retrospective prepare --session <file> --session <file> # earlier sessions you name
 ags retrospective index                # one page with all sessions
+ags retrospective text-on --project <folder> # keep the wording of questions and answers
 ags retrospective disable              # switch it off
 ```
+
+Prompt counts and finish checks need consent text version 7 or later; question forms and the question
+text need version 8. `prepare` takes exactly one of `--finished`, one or more `--session` files, or a
+`--manifest`.
 
 Your own scheduler can run `prepare --finished` every night. AGS never starts it. How to set that up: [Every night, automatically](../docs/session-retrospective.md#every-night-automatically).
 

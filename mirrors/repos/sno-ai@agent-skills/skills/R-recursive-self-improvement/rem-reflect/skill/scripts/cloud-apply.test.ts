@@ -10,12 +10,16 @@ import { readLedger } from './ledger.ts';
 import { appendRows, readLessons } from './lessons.ts';
 import { readPages, writePage } from './pages.ts';
 import type { Page } from './pages.ts';
-import { writeJson } from './store.ts';
+import { atomicWrite, writeJson } from './store.ts';
 import { fixtureConfig, makeStore, writeInstalledSkill } from './test-helpers.ts';
 import { fileURLToPath } from 'node:url';
+import { serializeTrace } from './harvest.ts';
 import type { Trace } from './harvest.ts';
 import { reflect } from './reflect.ts';
 import { FixtureBackend, writeStationSettings } from './test-helpers.ts';
+
+// Stored sessions in the store's own format: metadata on the first line, then one record a line.
+const writeTrace = (path: string, trace: object): void => atomicWrite(path, serializeTrace({ records: [], ...trace } as unknown as Trace));
 
 function experienceLesson(id: string) {
   const situation = { task_type: 'report', trigger: 'writing an account report', tools: ['account_read'] };
@@ -76,7 +80,7 @@ test('experience graph: persists supported criterion judgments independently of 
   const original = { ...experienceLesson('L-effects'), status: 'accepted', judgment_id: 'j-original' };
   appendRows(join(store, 'wiki', 'lessons.jsonl'), [original]);
   for (const id of ['helped', 'harmful', 'unobserved']) {
-    writeJson(join(store, 'raw', 'codex', `${id}.v1.json`), {
+    writeTrace(join(store, 'raw', 'codex', `${id}.v1.json`), {
       trace_id: `${id}.v1`, session_id: id, version: 1, agent_id: 'codex', user_id: 'local-u',
       source_line_range: [1, 1], records: [],
     });
@@ -146,7 +150,7 @@ test('a saved cloud answer resumes after a page write without duplicating items 
       read_judgments: [{ trace_id: 'read-session.v1', lesson_id: lesson.lesson_id, followed: 'yes', effect: 'helped' }],
       log_entry: 'Grounded learning' }] };
 
-  writeJson(join(store, 'raw', 'codex', 'read-session.v1.json'), {
+  writeTrace(join(store, 'raw', 'codex', 'read-session.v1.json'), {
     trace_id: 'read-session.v1', session_id: 'read-session', version: 1, agent_id: 'codex', user_id: 'local-u',
     source_line_range: [1, 1], records: [],
   });
@@ -285,7 +289,7 @@ test('a judgment on a lesson the session was shown at start, never read in full,
     helped: 0, harmful: 0, measured: false, created_run: 'r', project_id: 'p', agent_id: 'codex', user_id: 'local-u', skill_target: null,
     scenario: situation, situation, advice: 'read the compiler error', because: 'it names the line', applies_to: 'general',
     polarity: 'from_failure', evidence: [], counter_examples: 'not searched', listed: true }]);
-  writeJson(join(store, 'raw', 'codex', 'shown-session.v1.json'), {
+  writeTrace(join(store, 'raw', 'codex', 'shown-session.v1.json'), {
     trace_id: 'shown-session.v1', session_id: 'shown-session', version: 1, agent_id: 'codex', user_id: 'local-u',
     source_line_range: [1, 1], records: [],
   });
@@ -310,7 +314,7 @@ test('a judgment the cloud sends apart as shown-only is applied like a read judg
   const store = makeStore(config);
   const runId = '20261104-0100';
   appendRows(join(store, 'wiki', 'lessons.jsonl'), [{ ...experienceLesson('L-shown'), status: 'accepted' }]);
-  writeJson(join(store, 'raw', 'codex', 'shown-session.v1.json'), {
+  writeTrace(join(store, 'raw', 'codex', 'shown-session.v1.json'), {
     trace_id: 'shown-session.v1', session_id: 'shown-session', version: 1, agent_id: 'codex', user_id: 'local-u',
     source_line_range: [1, 1], records: [],
   });
@@ -331,7 +335,7 @@ test('a cloud lesson whose evidence sits in a failed call lands with the trigger
   // The real Codex session (redacted) whose `uv run python -m pytest …` failed at line 710 and passed at 720.
   const fixtures = JSON.parse(readFileSync(fileURLToPath(new URL('./selftest/fixtures/verdict-traces.json', import.meta.url)), 'utf8')) as Record<string, Trace>;
   const trace = fixtures.codex_pytest;
-  writeJson(join(store, 'raw', 'codex', `${trace.trace_id}.json`), trace);
+  writeTrace(join(store, 'raw', 'codex', `${trace.trace_id}.json`), trace);
   const situation = { task_type: 'fix', trigger: 'a pytest run fails on a self-referencing edge', tools: [] };
   const lessonRow = (id: string, line: number) => ({ lesson_id: id, page_id: `pg-${id}`, status: 'candidate', count: 1, helped: 0, harmful: 0,
     measured: false, created_run: runId, project_id: trace.project_id, agent_id: 'codex', user_id: trace.user_id, skill_target: null,

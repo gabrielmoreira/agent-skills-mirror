@@ -25,6 +25,15 @@ export type LayerRole = (typeof ROLES)[number];
 export type DroppedRole = Extract<LayerRole, 'platform' | 'creator'>;
 export const isDropped = (role: LayerRole): role is DroppedRole => role === 'platform' || role === 'creator';
 
+/**
+ * What a layer is made of, which decides how a re-make makes it. flat: lettering, drawn shapes, plain colour (code
+ * draws it exactly). still: a photographed or rendered thing that moves as one rigid piece (a picture moved as a
+ * layer). live: a photographed or rendered thing that changes its own shape, pose, side or light (a hand, a face, a
+ * product that turns, liquid), which only footage shows.
+ */
+export const MATTERS = ['flat', 'still', 'live'] as const;
+export type Matter = (typeof MATTERS)[number];
+
 /** The kinds of mark a shot puts on something. */
 export const MARKS = ['box', 'zoom', 'pointer', 'circle', 'underline', 'arrow', 'other'] as const;
 export type MarkKind = (typeof MARKS)[number];
@@ -62,6 +71,9 @@ export interface Layer {
   look: string;
   /** What it shows or says. */
   content?: string;
+  matter?: Matter;
+  /** For a living thing: the ids of the layers of its shot it works on (pulls, presses, rolls, turns). */
+  worksOn?: string[];
   role: LayerRole;
   /** How and when (seconds of the video) it enters, moves and leaves. */
   enters?: string;

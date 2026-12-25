@@ -1,6 +1,6 @@
 ---
 name: rust-coder
-description: "Implement, refactor, and migrate production Rust with repository-grounded ownership, type-driven invariants, explicit errors, safe concurrency, minimal unsafe code, and verified Cargo workflows. Use for Rust features, crates, CLIs, services, libraries, async code, FFI, performance work, migrations, or substantial .rs and Cargo.toml changes, including requests such as 'rust-coder', 'write Rust', or 'implement this Rust feature with Codex'."
+description: "Load before the first edit to any Rust file (.rs, Cargo.toml), even a one-line fix, and before creating one. How to write, fix and refactor Rust: crates, services, async code, FFI and migrations. Not for test files alone (test-writer), or for explaining or reviewing code."
 requires:
   programs: []
   harness:

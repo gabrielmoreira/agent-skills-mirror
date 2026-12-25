@@ -80,7 +80,7 @@ in_fence() { # $1 = repo-relative path
 }
 
 if [ "$worktree" = 1 ]; then
-  files="$(git -C "$repo" status --porcelain | cut -c4- | sed 's/^"\(.*\)"$/\1/')"
+  files="$(git -C "$repo" -c core.quotePath=false status --porcelain -uall | cut -c4- | sed 's/^"\(.*\)"$/\1/')"
   label="worktree (report-only; other sessions' files may be listed)"
 else
   git -C "$repo" rev-parse --verify --quiet "${commit}^{commit}" >/dev/null || {
@@ -93,8 +93,9 @@ else
     exit 3
   fi
   # --root: root commits enumerate their files (else empty list = false PASS)
+  # core.quotePath=false: a non-ASCII name would otherwise arrive quoted and match nothing
   # --no-renames: a rename INTO the fence must surface the out-of-fence source
-  files="$(git -C "$repo" diff-tree --root --no-renames --no-commit-id --name-only -r "$commit")"
+  files="$(git -C "$repo" -c core.quotePath=false diff-tree --root --no-renames --no-commit-id --name-only -r "$commit")"
   label="commit $commit"
 fi
 

@@ -23,6 +23,7 @@ import { breaksSays } from '../sound/breaks';
 import { MUSIC_PLAN_FILE, readMusicPlan, writeMusicPlan, type ClipMusicException, type MusicPlan } from '../music/provenance';
 import { readSettled } from '../compile/settle';
 import { timelineOf } from '../timeline/spans';
+import { routedToClips } from '../generate/soundless';
 import { command, PROJECT_OPTION, userPath, VideoCommandError } from './shared';
 
 /** The length the music would have: the project's video.json, else the reference's, else half a minute (only to price it). */
@@ -148,7 +149,8 @@ export const musicPlan = command(
     const project = userPath(rt, args.req('project'));
     const kept = await readMusicPlan(rt, project);
     const choice = args.string('music');
-    const native = args.flag('native-clips') || await nativeOnly(rt, project);
+    // A shot the user chose to have generated settles it before any clip is ordered: the reference's soundtrack cannot go under it.
+    const native = args.flag('native-clips') || await nativeOnly(rt, project) || (choice === undefined && await routedToClips(rt, project));
     // Music the user asked to have generated: being recorded now, or on record and only shown or amended. The routine
     // --native-clips does not undo their request; --music none does.
     const onRequest = choice === 'generated' ? Boolean(args.string('asked')?.trim()) : choice === undefined && await requestedMusic(rt, project);
@@ -158,7 +160,7 @@ export const musicPlan = command(
       const own = await uploadedMusic(rt, project);
       if (choice === 'own' && !own) throw new VideoCommandError('Import the actual user-uploaded music with video music own first.');
       if (kept && kept.music !== 'none' && kept.music !== 'own') await rt.fs.writeFile(rt.path.join(project, 'production/prior-audio-plan.json'), JSON.stringify(kept, null, 2));
-      const plan: MusicPlan = { version: 1, music: own ? 'own' : 'none', clipMusic: [MODEL_NATIVE] };
+      const plan = withSilentEnd({ version: 1, music: own ? 'own' : 'none', clipMusic: [MODEL_NATIVE] }, args, kept);
       await writeMusicPlan(rt, project, plan);
       printJson(rt, { ok: true, project, plan, show: ['The video model produces all clip audio. No separate voice/music selection is needed.'], next: 'Continue Popost materials, render and actual-output review. Disclose model-output limitations; do not automatically regenerate or replace native audio.' });
       return;

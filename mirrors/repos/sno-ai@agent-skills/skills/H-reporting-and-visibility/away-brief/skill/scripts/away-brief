@@ -5,7 +5,7 @@
 # reading shows usage now and only two readings show what was spent. A source it cannot read is named on
 # a `not read: <what> -> <why>` line and the rest still prints.
 # Exit 0 printed, 2 bad usage. Needs bash 4+, git and jq; without GNU date (macOS) also python3, and a --since date
-# must then be ISO 8601 (no zone means UTC). sno deliver-proof, sno handoff-checkpoint
+# must then be ISO 8601. A date without a zone is local time. sno deliver-proof, sno handoff-checkpoint
 # records, sno, sno heartbeat and sno subscription-quota-check are used when present.
 set -Eeuo pipefail
 
@@ -50,8 +50,8 @@ done
 
 # GNU date first; BSD date and python3 where GNU is absent (macOS).
 epoch_of() { # <date text> -> epoch seconds
-  date -u -d "$1" +%s 2>/dev/null ||
-    python3 -c 'import datetime as d, sys; s = sys.argv[1]; t = d.datetime.fromisoformat(s[:-1] + "+00:00" if s.endswith("Z") else s); print(int((t if t.tzinfo else t.replace(tzinfo=d.timezone.utc)).timestamp()))' "$1" 2>/dev/null
+  date -d "$1" +%s 2>/dev/null ||
+    python3 -c 'import datetime as d, sys; s = sys.argv[1]; print(int(d.datetime.fromisoformat(s[:-1] + "+00:00" if s.endswith("Z") else s).timestamp()))' "$1" 2>/dev/null
 }
 if [[ "$SINCE" =~ ^([0-9]+)([mhd])$ ]]; then
   case "${BASH_REMATCH[2]}" in m) unit=60 ;; h) unit=3600 ;; d) unit=86400 ;; esac

@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 
 # lane-resolve.sh reclaims expired leases through cos-claim.sh, which lives in the
 # sibling cos skill. HOME here is an empty fixture, so point the resolver at the real

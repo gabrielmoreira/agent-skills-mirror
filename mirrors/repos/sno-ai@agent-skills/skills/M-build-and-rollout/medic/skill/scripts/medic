@@ -74,9 +74,17 @@ fi
 # 3. The core skills, where each vendor reads them.
 problems=()
 for v in ${vendors[@]+"${vendors[@]}"}; do
-  case "$v" in claude) dir="$HOME/.claude/skills" ;; codex) dir="$HOME/.agents/skills" ;; esac
+  # `sno setup` writes to each agent's own config folder, which these variables can move; Codex also reads ~/.agents/skills.
+  case "$v" in
+    claude) dirs=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills") ;;
+    codex) dirs=("${CODEX_HOME:-$HOME/.codex}/skills" "$HOME/.agents/skills") ;;
+  esac
   lost=()
-  for s in "${CORE_SKILLS[@]}"; do [[ -f "$dir/$s/SKILL.md" ]] || lost+=("$s"); done
+  for s in "${CORE_SKILLS[@]}"; do
+    found=
+    for dir in "${dirs[@]}"; do [[ ! -f "$dir/$s/SKILL.md" ]] || found=1; done
+    [[ -n "$found" ]] || lost+=("$s")
+  done
   (( ${#lost[@]} == 0 )) || problems+=("$v is missing $(join "${lost[@]}")")
 done
 if (( ${#problems[@]} )); then
@@ -128,11 +136,12 @@ else
     ok reach "sno doctor reports Reach as ok"
   fi
 
-  files_bad="$(jq -r '.skills[]? | select(.result != "ok") | .target' <<<"$doctor")"
+  # sno doctor names the fix for each file; `sno update` never touches a file that was edited.
+  files_bad="$(jq -r '[.skills[]? | select(.result != "ok")] | select(length > 0) | "\(length)\t\(.[0] | if (.detail // "") == "" then .target else .detail end)"' <<<"$doctor")"
   if [[ -n "$files_bad" ]]; then
-    n="$(grep -c . <<<"$files_bad")"
-    first="$(head -n3 <<<"$files_bad" | paste -sd, - | sed 's/,/, /g')"
-    warn skill-files "$n skill file(s) fail sno doctor, first: $first" "run: sno update"
+    first="${files_bad#*$'\t'}" fix="run sno doctor and read its message"
+    [[ "$first" != *"; fix: "* ]] || fix="${first##*; fix: } (sno doctor lists every file)"
+    warn skill-files "${files_bad%%$'\t'*} skill file(s) fail sno doctor, first: ${first%%; fix: *}" "$fix"
   else
     ok skill-files "every installed skill file passes sno doctor"
   fi
@@ -177,7 +186,8 @@ if [[ -z "$lack" ]]; then
     case "$verdict" in
       go|short_only) ok quota "$v quota reads $verdict" ;;
       wait) warn quota "$v quota reads wait, so it will refuse new work now" "wait for the reset shown by: sno subscription-quota-check --vendor $v --human" ;;
-      *) warn quota "$v quota could not be read" "log in to $v on this machine, then run: sno subscription-quota-check --vendor $v --human" ;;
+      *) reason="$(jq -r '.vendors[0].reason // empty' <<<"$reading" 2>/dev/null || true)"
+         warn quota "$v quota could not be read${reason:+: $reason}" "log in to $v if the reason names a login, otherwise try again in a few minutes: sno subscription-quota-check --vendor $v --human" ;;
     esac
   done
 else

@@ -29,6 +29,7 @@ Load this reference whenever adding, modifying, or removing features, artifact t
   - `docs/hosting.md` / `.zh-CN.md`
   - `docs/hosting-lan.md` / `.zh-CN.md`
   - `docs/hosting-server.md` / `.zh-CN.md`
+  - `docs/hosting-azure.md` / `.zh-CN.md` (with `deploy/azure/README.md`)
   - `docs/hosting-cloudflare.md` / `.zh-CN.md`
   - `docs/connecting-agents.md` / `.zh-CN.md`
   - `docs/plugins.md` / `.zh-CN.md`

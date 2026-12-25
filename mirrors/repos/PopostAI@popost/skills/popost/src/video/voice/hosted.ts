@@ -22,6 +22,8 @@ export interface HostedVoice {
   creditsPer1k?: number; wordTimes?: boolean; speedControl?: boolean;
   /** The free voice the platform puts first for a default (the free twin of its default voice), while it is free. */
   freeDefaultFor?: 'male' | 'female' | null;
+  /** The paid voice of the same person, beside a free voice. */
+  paidVoiceId?: string | null;
 }
 const client = (rt: Runtime) => new PopostClient(rt, { timeoutSec: 180 });
 export const hasHostedVoice = (rt: Runtime): boolean => client(rt).hasKey();
@@ -32,7 +34,8 @@ export const hostedVoicePage = async (rt: Runtime, scope = 'all', page = 1) => {
 };
 /**
  * The voice a selector names. `default-male` / `default-female`: the free voice the platform puts first for that
- * default while there is one (for every account: a voice-over then costs nothing), else its default voice.
+ * default while there is one (popost.ai lists the free voices to accounts with a current plan only), else its default
+ * voice, which is paid and quoted first.
  * `paid-male` / `paid-female`: the default voice itself, which times every word and has a speed setting. Else an id.
  */
 export const selectHostedVoice = async (rt: Runtime, selector = 'default-male'): Promise<HostedVoice> => {
@@ -54,7 +57,7 @@ export const selectHostedVoice = async (rt: Runtime, selector = 'default-male'):
     if (!result.items.length || page * 100 >= result.total) break;
   }
   if (fallback) return fallback;
-  throw new Error('The selected voice or configured default is unavailable. Run popost video voice list and choose an available voice.');
+  throw new Error('The selected voice or configured default is unavailable. Run popost video voice list and choose an available voice. A free voice is listed only while the account has a current plan: when it was one, tell the user, and offer a paid voice (paid-male, paid-female) with its quote.');
 };
 export const quoteHostedVoice = async (rt: Runtime, voiceId: string, text: string): Promise<number> => {
   const result = await client(rt).request('POST', '/voices/quote', { body: { voiceId, text } });
@@ -115,9 +118,10 @@ const speakFresh = async (rt: Runtime, voice: HostedVoice, text: string, out: st
     charged = result.chargedCredits;
     await downloadVoiceAudio(rt, result.audioUrl, out, LINE_AGAIN);
     if (own) await atSpeed(rt, out, speed);
-    const line: KeptLine = { audio: await rt.fs.readFile(out), operationKey, ...(result.words.length ? { words: result.words.map(({ text: t, start, end }) => ({ text: t, start, end })) } : {}) };
+    const line: KeptLine = { audio: await rt.fs.readFile(out), operationKey, ...(result.words.length ? { words: result.words.map(({ text: t, start, end }) => ({ text: t, start, end })) } : {}), ...(result.variant ? { variant: result.variant } : {}) };
     await writeLine(rt, out, voice, text, line);
     await keepLine(rt, voice.id, text, speed, line);
+    noteVariant(rt, voice, line.variant);
     return charged;
   } finally {
     wallet.settle(credits, charged);
@@ -125,6 +129,20 @@ const speakFresh = async (rt: Runtime, voice: HostedVoice, text: string, out: st
 };
 /** Lines being spoken in this process, by voice, text and speed: the same line asked twice at once is spoken once. */
 const speaking = new WeakMap<Runtime, Map<string, Promise<number>>>();
+/** The variant each free voice was first heard in by this process, and the voices already reported as mixed. */
+const heard = new WeakMap<Runtime, { first: Map<string, string>; told: Set<string> }>();
+/** Says once per voice that its lines were not all spoken the same way: nobody hears that from the files' names. */
+const noteVariant = (rt: Runtime, voice: HostedVoice, variant: string | undefined): void => {
+  if (!variant) return;
+  let state = heard.get(rt);
+  if (!state) { state = { first: new Map(), told: new Set() }; heard.set(rt, state); }
+  const first = state.first.get(voice.id);
+  if (first === undefined) state.first.set(voice.id, variant);
+  else if (first !== variant && !state.told.has(voice.id)) {
+    state.told.add(voice.id);
+    rt.stderr('The lines in the free voice ' + voice.name + ' were not all spoken by the same engine (one was busy), so they may not sound quite alike. Listen to them together. When it is audible, tell the user: a paid voice speaks every line alike (quote it first).\n');
+  }
+};
 /**
  * Speaks text into the WAV at out and returns the credits charged. The platform's word times go beside it, as
  * <out>.words.json { "words": [{ "text", "start", "end" }] } in seconds from the start of the WAV (speakLines reads
@@ -143,6 +161,7 @@ export const hostedSpeech = async (rt: Runtime, voice: HostedVoice, text: string
     if (!kept) return speakFresh(rt, voice, text, out, wallet, speed, operationPath);
     await rt.fs.writeFile(out, kept.audio);
     await writeLine(rt, out, voice, text, kept);
+    noteVariant(rt, voice, kept.variant);
     return 0;
   });
   running.set(key, work);

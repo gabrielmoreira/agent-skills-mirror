@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,11 +63,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`skills/fast-anything/agents/openai.yaml`](skills/fast-anything/agents/openai.yaml) |
 | 3 | ✓ | [`skills/fast-anything/SKILL.md`](skills/fast-anything/SKILL.md) |
 | 4 | ✓ | [`skills/fast-optimize/agents/openai.yaml`](skills/fast-optimize/agents/openai.yaml) |
-| 5 | ✓ | [`skills/fast-optimize/SKILL.md`](skills/fast-optimize/SKILL.md) |
-| 6 | ✓ | [`skills/fast-port/agents/openai.yaml`](skills/fast-port/agents/openai.yaml) |
-| 7 | ✓ | [`skills/fast-port/SKILL.md`](skills/fast-port/SKILL.md) |
-| 8 | ✓ | [`skills/fast-verify/agents/openai.yaml`](skills/fast-verify/agents/openai.yaml) |
-| 9 | ✓ | [`skills/fast-verify/SKILL.md`](skills/fast-verify/SKILL.md) |
+| 5 | ✓ | [`skills/fast-optimize/references/porting.md`](skills/fast-optimize/references/porting.md) |
+| 6 | ✓ | [`skills/fast-optimize/SKILL.md`](skills/fast-optimize/SKILL.md) |
+| 7 | ✓ | [`skills/fast-resources/agents/openai.yaml`](skills/fast-resources/agents/openai.yaml) |
+| 8 | ✓ | [`skills/fast-resources/references/leaks.md`](skills/fast-resources/references/leaks.md) |
+| 9 | ✓ | [`skills/fast-resources/references/size.md`](skills/fast-resources/references/size.md) |
+| 10 | ✓ | [`skills/fast-resources/SKILL.md`](skills/fast-resources/SKILL.md) |
+| 11 | ✓ | [`skills/fast-verify/agents/openai.yaml`](skills/fast-verify/agents/openai.yaml) |
+| 12 | ✓ | [`skills/fast-verify/SKILL.md`](skills/fast-verify/SKILL.md) |
 
 ---
 

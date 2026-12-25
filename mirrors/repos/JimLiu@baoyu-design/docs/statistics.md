@@ -79,14 +79,15 @@ later, for up to 35 days, and then dropped. One the service answered is not sent
 
 ### The counts on the cards
 
-To show how often each official template was installed, the home page reads the public counts, at most once an hour:
+To show how often each official template was installed, on the home page's **Templates** shelf and in a template's
+details, the home page reads the public counts, at most once an hour:
 
 ```http
 GET https://open-artifacts.ai/api/v1/stats/templates
 ```
 
-It sends nothing of yours. While the statistics are off, or before you were told of them, it is not asked, and the cards
-show no counts.
+It sends nothing of yours. While the statistics are off, or before you were told of them, it is not asked, and no counts
+are shown.
 
 ## What is never sent
 

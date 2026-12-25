@@ -75,7 +75,7 @@ The rules OpenKnowledge code cites as `precedent #<name>`, or as `precedent #<na
 
 ## Tier-3 React-runtime test substrate
 
-- `no-new-jsdom-tests`: Tier-3 jsdom tests are retired; existing ones run in a dedicated Vitest project, never a global preload. Sub-rules: `filename-contract`, `layer-scope`, `invocation-contract`, `throw-injection`, `tiptap-mount-caveats`, `common-pitfalls`.
+- `no-new-jsdom-tests`: No test runs on jsdom, happy-dom or any other emulated DOM.
 
 ## Editor DOM-tree exclusivity + delete-then-recreate coordination
 

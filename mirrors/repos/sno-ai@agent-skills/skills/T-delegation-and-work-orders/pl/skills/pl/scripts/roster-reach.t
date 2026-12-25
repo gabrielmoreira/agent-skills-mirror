@@ -4,8 +4,13 @@ set -Eeuo pipefail
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(mktemp -d)"
 session="a1-roster-$$"
-trap 'tmux kill-session -t "$session" 2>/dev/null || true; rm -r -- "$root"' EXIT
+trap 'tmux kill-session -t "$session" 2>/dev/null || true; rm -rf -- "$root"' EXIT
 host="$(hostname)"
+# `sno` finds its reach command under the real HOME, not the test's.
+mkdir -p "$root/bin"
+printf '#!/usr/bin/env bash\nHOME=%q exec %q "$@"\n' "$HOME" "$(command -v sno)" >"$root/bin/sno"
+chmod +x "$root/bin/sno"
+export PATH="$root/bin:$PATH"
 export HOME="$root/home" SNO_REACH_ROOT="$root/reach"
 mkdir -p "$HOME/.local/state" "$root/repo"
 name="$(bash "$script_dir/callsign.sh" claim --journey j-roster --repo "$root/repo" --kind executor)"
@@ -55,5 +60,9 @@ printf 'not a Reach directory\n' >"$root/bad-store"
 SNO_REACH_ROOT="$root/bad-store" bash "$script_dir/roster.sh" >"$root/bad.out"
 grep -Fq 'REACH-READ-FAILED: j-roster' "$root/bad.out"
 ! grep -Fq "NO-ACK: $name" "$root/bad.out"
+bash "$script_dir/callsign.sh" claim --repo "$root/repo" --kind pl >/dev/null
+bash "$script_dir/roster.sh" >"$root/pl.out"
+if grep -F 'REACH-READ-FAILED' "$root/pl.out"; then exit 1; fi
+printf 'ok - a PL claim, which has no journey, raises no Reach alarm\n'
 printf 'ok - Reach on-station card clears the roster acknowledgment alarm\n'
 printf 'ok - a raw non-ASCII Subject does not crash the roster\n'

@@ -233,7 +233,7 @@ The Phase 0 evaluation set includes negative cases, where the correct answer is 
 - [ ] Parse runs on the existing update tick (web 32ms `STREAM_COMMIT_MS`, mobile ~20Hz pacer), never per delta.
 - [ ] One parser per (`partID`, block index), reused across ticks.
 - [ ] Nodes are keyed by statement name. Unchanged statements do not re-render (asserted by render count in a test).
-- [ ] An unfinished last statement is held back. A referenced but undefined statement shows a fixed-size placeholder.
+- [ ] An unfinished last statement is held back, except a `Table` on web: it shows its header and the rows it has finished (`GenuiPending`). A referenced but undefined statement shows a fixed-size placeholder.
 - [ ] Each component reserves its final height, so finishing the block causes no layout jump.
 - [ ] `rehypeStreamWords` word fade-in is off inside blocks.
 - [ ] A stream that ends mid-block renders its valid statements and a one-line "Response was cut off" note.

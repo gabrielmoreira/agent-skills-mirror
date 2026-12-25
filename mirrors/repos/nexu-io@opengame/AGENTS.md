@@ -284,3 +284,18 @@ Every PR is checked by `npm run security:check` (wired into `npm run check` and 
 1. **Reuse security primitives; never bypass them.** Do not introduce `node:vm`, `shell: true`, `sql.raw()`, hardcoded `--no-sandbox`, raw `error.message` on HTTP 500 responses, or worker subprocesses inheriting `process.env`. Reuse `launchDesignHeadlessBrowser`, `buildRenderSubprocessEnv`, `assertWorkspaceWritable`, `WindowedRateLimiter`, `designPreviewHeaders`, and root `app.onError`.
 2. **Protect untrusted media and preview boundaries.** All `ffmpeg`/`ffprobe` invocations on external/user inputs must pass `-protocol_whitelist file`; all `sharp(input)` calls on untrusted images must specify `limitInputPixels`; HTML/SVG/XML previews must enforce `Content-Security-Policy: sandbox` or `Content-Disposition: attachment`.
 3. **Ratchet baseline down and require regression tests.** Pre-existing L1 debt is tracked in `.security/baseline.json` (L0 rules cannot be baselined or waived). Never increase baseline counts; after fixing a tracked issue, run `npm run security:check -- --update-baseline` and add a permanent security regression test. Temporary L1 waivers require `// security-waiver: <reason> (owner: @handle, expires: YYYY-MM-DD)` and `CODEOWNERS` approval.
+
+## Prism
+- Workspace ID: 16ab1edf-bcc4-4220-a655-e91f2f08518a
+- Workspace name: OD Cloud
+- Use this Workspace for OpenDesign Cloud common-page CMS resources and file uploads unless the user explicitly overrides it for the task.
+- Content modules:
+  - Explore page (`explore-page`): Resource `3f10f580-fd84-4479-af00-23f140d484da` -> `studio/src/motion/explorePageClient.ts` (consumed by `ExploreStudios.tsx`, `HomeLanding.tsx`, `ExploreBlackFridaySpotlight.tsx`, `HomeModelGrid.tsx`, `ExploreStories.tsx`, `HomeGameShelf.tsx`). All top-level sections are optional; omitting a section in Prism hides it on the frontend while keeping local offline fallbacks when Prism is unavailable.
+  - Global top banner & campaign modal (`beam/global-placements`): Resource `f76fe5c9-8406-4024-95ed-2f512d4d11e7` -> `studio/src/motion/globalPlacementsClient.ts`.
+  - Game templates (`od-motion/game-templates`): Resource `b298833a-6acd-4353-8244-1b9353648f67` -> `shared/prism-game-templates.ts`.
+  - Motion templates (`od-motion/video-templates`): Resource `1500c9af-186b-457f-b74d-a58113f657d8` -> `prism-templates.ts` (`shared/template-config.json`).
+- Localization uses the CMS Workspace/Resource 11-locale model (`en` default, `zh`, `ja`, `ko`, `de`, `fr`, `ru`, `es`, `pt-br`, `it`, `tr`) with one shared business Schema; do not embed all languages inside the Schema.
+- Content environment & CMS read timing: Explore page and global placements read dynamically at browser runtime via `resolvePrismDeliveryEnv()` + `resolvePrismDeliveryOrigin()` (`VITE_PRISM_CONTENT_ENV` / `VITE_PRISM_DELIVERY_ORIGIN` / `meta[name="od-prism-origin"]`, prod defaults to `https://r.open-design.ai`, 10-minute `localStorage` SWR cache, channel `default`). Never hardcode internal hostnames in public browser bundles or fall back from prod to dev.
+- Live application page: `https://open-design.ai/studio/explore`.
+- Prism Visual CMS for Explore uses document-driven locale (`<html lang>` + `data-prism-locale` set in `studio/src/i18n/I18n.tsx`) rather than URL locale prefixes; the visual manifest lives in `shared/prism-visual-manifest.ts` and is served at `/prism-visual.json` (dev plaintext; prod encrypted via `PRISM_VISUAL_PUBLIC_KEY_PEM`).
+- Use `prism-content` for content migration/edits (validate `dev/default` previews and wait for explicit user approval before production JSON publication) and `prism-file` for uploading public media files into this Workspace.

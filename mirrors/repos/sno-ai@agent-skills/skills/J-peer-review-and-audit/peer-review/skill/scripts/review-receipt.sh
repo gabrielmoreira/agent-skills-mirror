@@ -13,7 +13,7 @@
 # only thing that knows, and it already writes the ledger this reads.
 #
 # "Uncovered" is any of:
-#   - a start line with no matching end line (the run was killed)
+#   - a start line with no matching end line (still running, or killed)
 #   - an end line whose outcome is not success
 #   - a refused line (cap reached, contract unmet, no concurrency slot)
 set -Eeuo pipefail
@@ -99,9 +99,9 @@ for run, s in starts.items():
     e = ends.get(run)
     rd, cap = s.get("round", 0), s.get("cap", 0)
     if e is None:
-        entries.append((s["ts"], "KILLED", rd, cap, "-", "-", s.get("kind", "?"), names(s),
-                        "started, never finished — no end line"))
-        uncovered.append((names(s), "the run was killed before it finished; nothing was reviewed"))
+        entries.append((s["ts"], "NO END", rd, cap, "-", "-", s.get("kind", "?"), names(s),
+                        "still running, or killed"))
+        uncovered.append((names(s), "no report yet: still running, or killed before it finished"))
     elif e.get("outcome") == "success":
         # A plan review with no probe file checked the document against itself
         # only. It ran, so it is covered — but not against reality, and the row

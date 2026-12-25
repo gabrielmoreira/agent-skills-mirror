@@ -105,7 +105,7 @@ discover_session_file() { # runtime checkout since-epoch
     case "$runtime" in
         claude)
             # The runtime encodes the working directory in the path, so this is exact.
-            slug="$(printf '%s' "$checkout" | tr '/.' '--')"
+            slug="$(printf '%s' "$checkout" | LC_ALL=C.UTF-8 sed 's/[^A-Za-z0-9]/-/g')"
             dir="$HOME/.claude/projects/$slug"
             [[ -d "$dir" ]] || return 1
             find "$dir" -maxdepth 1 -name '*.jsonl' -exec "${STAT_MTIME[@]}" {} + 2>/dev/null |
@@ -272,7 +272,13 @@ if [[ -n "$pane_pid" ]]; then
     elif [[ -n "$tree" ]]; then
         # Dedicated-scope runner, or an agent started by hand. Fall back to the recorded
         # name inside this pane's tree only; two matches cannot be decided.
+        # A runtime can start helpers under its own name (Codex runs its app-server that way),
+        # so a match below another match is that runtime's helper, not a second candidate.
         name_matches="$(awk -v rt="$runtime" '{ c = $2; sub(/.*\//, "", c) } c == rt { print $1 }' <<<"$tree")"
+        for match in $name_matches; do
+            helpers="$(descendants "$match" | awk '{ print $1 }')"
+            [[ -z "$helpers" ]] || name_matches="$(grep -vxF -- "$helpers" <<<"$name_matches")"
+        done
         if [[ -n "$name_matches" ]]; then
             if (( $(grep -c . <<<"$name_matches") == 1 )); then
                 runtime_pid="$name_matches"
@@ -394,8 +400,10 @@ case "$runtime" in
             # non-terminal assistant fragment and a different, non-empty reason at termination.
             if boundary_stream="$(jq -r '
                 if (.type == "user" and (.isSidechain != true) and
-                    ((.message.content | type) == "array") and
-                    any(.message.content[]?; .type != "tool_result")) then
+                    (if (.message.content | type) == "string" then
+                         (.isMeta != true) and
+                         (.message.content | test("^<(local-command|command-name|bash-)") | not)
+                     else any(.message.content[]?; .type != "tool_result") end)) then
                     "open"
                 elif (.type == "assistant" and (.isSidechain != true) and
                       ((.message.stop_reason // "") != "") and

@@ -15,7 +15,7 @@ Skill đi vào ngữ cảnh theo từng giai đoạn. Bước chọn chỉ đưa
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ Nguồn: `.agents/hooks/core/skill-injector.ts`, `.agents/skills/_shared/core/sk
 
 ### Tầng 1: SKILL.md (đọc khi skill được chọn) {#layer-1-skillmd-read-when-the-skill-is-selected}
 
-Mỗi skill có tệp `SKILL.md` ở thư mục gốc. Hook injector truyền một **tham chiếu đường dẫn** chứ không truyền nội dung, nên skill chưa được chọn không tốn gì ngoài trường `description`. Mọi `SKILL.md` đều có frontmatter YAML và cùng bốn section cấp cao; `oma skill lint` báo cáo skill nào bỏ sót một section hoặc có body vượt quá 500 dòng.
-
-| Phần | Nội dung |
-|------|----------|
-| Frontmatter | `name` và `description` dùng để định tuyến (skill làm gì và khi nào dùng) |
-| `## Scheduling` | Mục tiêu, chữ ký ý định, khi nào dùng, khi nào KHÔNG dùng, đầu vào và đầu ra dự kiến, phụ thuộc |
-| `## Structural Flow` | Chuyển tiếp, thất bại và phục hồi, trạng thái kết thúc |
-| `## Logical Operations` | Canonical command hoặc workflow path, phạm vi tài nguyên, guardrail |
-| `## References` | Các file tầng 2, mỗi file kèm điều kiện biện minh cho việc đọc nó |
+Mỗi skill có tệp `SKILL.md` ở thư mục gốc. Hook injector truyền một **tham chiếu đường dẫn** chứ không truyền nội dung, nên skill chưa được chọn không tốn gì ngoài trường `description`. Mọi `SKILL.md` đều có frontmatter YAML với `name` và `description` dùng để định tuyến (skill làm gì và khi nào dùng). Phần thân không có tiêu đề cố định. Nó chứa những gì mô hình không thể tự biết: các bước kèm lệnh và file, các quy tắc và quyết định của dự án, cùng các file tầng 2, mỗi file kèm điều kiện biện minh cho việc đọc nó. `oma skill lint` báo cáo phần thân dài hơn 500 dòng, tham chiếu hỏng và placeholder còn sót lại.
 
 Frontmatter hiện tại của `oma-frontend`:
 
@@ -66,9 +58,8 @@ Dispatch qua CLI tự lắp ghép prompt của subagent, nên subagent bắt đ�
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ Mọi agent dùng chung nền tảng từ `.agents/skills/_shared/`. Các tài n
 |----------|---------|-------------|
 | **`execution-policy.md`** | Quy tắc ủy quyền, làm rõ, xác minh và hoàn tất cho mọi skill và workflow. | Được inject vào mọi prompt `oma agent spawn`; agent native đọc nếu chưa được cung cấp |
 | **`skill-routing.md`** | Định tuyến theo kết quả task, quyền sở hữu và phụ thuộc thực tế; không có chuỗi agent bắt buộc hay hạn mức lượt. | Orchestrator và skill coordination tham chiếu |
-| **`context-loading.md`** | Entry sở hữu, các tham chiếu có điều kiện và ranh giới tải ở runtime. | Khi soạn ngữ cảnh |
-| **`prompt-structure.md`** | Hướng dẫn bàn giao task chưa quen thuộc bằng mục tiêu, ngữ cảnh, ràng buộc thực sự và bằng chứng nghiệm thu; không có template bắt buộc cho task trực tiếp. | Khi soạn một lần bàn giao chưa quen thuộc; không phải preload bắt buộc |
+| **`context-loading.md`** | Cần đọc gì, bàn giao gì cho agent khác và lưu gì trước khi context đầy. | Khi soạn context hoặc bàn giao, và trong tác vụ dài |
 | **`clarification-protocol.md`** | Giải quyết các chi tiết thường lệ từ ngữ cảnh và chỉ hỏi khi thiếu thông tin quan trọng hoặc cần được ủy quyền. | Khi yêu cầu chưa rõ |
 | **`code-intelligence.md`** | Dùng năng lực code-intelligence đã cấu hình để tìm kiếm mã, điều hướng và phân tích tác động. | Tìm kiếm hoặc điều hướng mã |
 | **`test-approach.md`** | `test_approach` theo từng task từ plan của PM và khối `TDD_EVIDENCE` cho các task `tdd`. | Task có plan đặt `test_approach` |
-| **`context-budget.md`** | Ước lượng kích thước file, đo prompt thực tế, đọc có phạm vi và checkpoint. | Task dài hoặc chẩn đoán overhead ngữ cảnh |
-| **`difficulty-guide.md`** | Chọn độ sâu lập kế hoạch và sản phẩm bàn giao dựa trên phụ thuộc và nhu cầu xác minh. | Khi việc phân rã cần ước lượng độ khó |
-| **`quality-principles.md`** | Hướng dẫn về phạm vi, khả năng bảo trì, bằng chứng và mức xác minh tương xứng. | Khi workflow tập trung chất lượng (ultrawork) bắt đầu |
-| **`vendor-detection.md`** | Phân giải vendor đích của mỗi agent từ cấu hình và chọn điều phối native hoặc `oma agent spawn`. | Khi chi tiết điều phối chưa được giải quyết |
-| **`session-metrics.md`** | Bằng chứng session tùy chọn, không có điểm phạt về hội thoại hay evaluator. | Retrospective được yêu cầu hoặc có sửa hướng đáng kể |
-| **`common-checklist.md`** | Các kiểm tra liên lĩnh vực áp dụng được; không có giới hạn số dòng toàn cục hay yêu cầu catch áp dụng cho mọi trường hợp. | Review liên lĩnh vực khi liên quan |
-| **`lessons-learned.md`** | Ghi nhận và áp dụng các bài học có bằng chứng kèm điều kiện phiên bản/trigger; không có ngưỡng RCA tự động. | Tham chiếu sau lỗi và khi kết thúc session |
+| **`dispatch.md`** | Cách khởi động agent, những gì agent nhận được, công việc được lặp lại bao nhiêu lần và được merge ra sao. | Trước khi agent đầu tiên bắt đầu |
+| **`runtime-errors.md`** | Cách xử lý khi hết hạn mức của provider, khi không đọc hoặc ghi được tệp workflow, và sau nhiều lần thất bại. | Sau một trong các lỗi này |
 | **`anti-ai-prose.md`** | Chẩn đoán văn phong dùng chung. | Audit văn phong học thuật và review văn phong bản dịch |
+| **`git-signals.md`** | Các lệnh đọc từ lịch sử Git những file thay đổi nhiều, tác giả, file hay có lỗi, xu hướng và các lần revert. | Khi chọn mục tiêu tái cấu trúc hoặc đánh giá một repository lạ |
 | **`stack-verify.schema.json`** | Định nghĩa `verify:` dùng chung, được tái sử dụng bởi stack schema của backend và mobile. | Xác thực stack schema |
 | **`api-contracts/`** | Template contract tùy chọn. Dùng lại schema của project; contract được tạo ra nằm ngoài nguồn của skill. | Khi lập kế hoạch công việc qua ranh giới |
 
@@ -184,20 +170,10 @@ Mọi agent dùng chung nền tảng từ `.agents/skills/_shared/`. Các tài n
 | Tài nguyên | Mục đích |
 |----------|---------|
 | **`result-contract.md`** | Danh tính run, claim path và contract hoàn tất cho kết quả của agent. Được inject vào mọi prompt `oma agent spawn`; agent native tuân theo nó bằng `oma agent begin`, `oma agent verify` và `oma agent finish`. |
-| **`memory-protocol.md`** | Định dạng và thao tác file memory cho CLI subagent. Định nghĩa protocol On Start, During Execution và On Completion dùng các memory tool có thể cấu hình (read/write/edit), gồm extension theo dõi thử nghiệm. |
-| **`event-spec.md`** | Contract sự kiện workflow bền vững, được nối thêm vào `events.jsonl` trong profile OMA home và kiểm tra bằng `oma state get` hoặc `oma state list`. |
-| **`execution-protocols/claude.md`** | Mẫu thực thi dành riêng cho Claude Code, được `oma agent spawn` inject khi vendor là claude. |
-| **`execution-protocols/antigravity.md`** | Mẫu thực thi Antigravity CLI (`agy`). |
-| **`execution-protocols/codex.md`** | Mẫu thực thi dành riêng cho Codex CLI. |
-| **`execution-protocols/commandcode.md`** | Mẫu thực thi CommandCode. |
-| **`execution-protocols/grok.md`** | Mẫu thực thi Grok. |
-| **`execution-protocols/kimi.md`** | Mẫu thực thi Kimi Code. |
-| **`execution-protocols/kiro.md`** | Mẫu thực thi Kiro. |
-| **`execution-protocols/opencode.md`** | Mẫu thực thi OpenCode extension. |
-| **`execution-protocols/pi.md`** | Mẫu thực thi pi extension. |
-| **`execution-protocols/qwen.md`** | Mẫu thực thi dành riêng cho Qwen CLI. |
+| **`memory-protocol.md`** | Ghi chú của một lần chạy: có những file nào, ai ghi và khi nào. Các memory tool (read/write/edit) có thể cấu hình. |
+| **`event-spec.md`** | Cách ghi một quyết định của workflow bằng `oma state emit` và cách nó được kiểm tra. |
 
-Các protocol thực thi theo vendor được tự động inject cho agent được spawn qua CLI bằng `oma agent spawn`. Subagent native sử dụng quy tắc tích hợp của vendor đã chọn.
+Những gì chỉ riêng một vendor cần, chẳng hạn cách dùng công cụ đặt câu hỏi hay công cụ file của nó, nằm sẵn trong OMA: `oma agent spawn` nối vào prompt, và các file agent mà OMA ghi cho vendor đó cũng kết thúc bằng phần này.
 
 ### Tài nguyên có điều kiện (`.agents/skills/_shared/conditional/`) {#conditional-resources-agentsskills_sharedconditional}
 
@@ -205,9 +181,7 @@ Chỉ tải khi trong quá trình thực thi có điều kiện tương ứng:
 
 | Tài nguyên | Điều kiện trigger | Agent tải |
 |----------|-------------------|-----------|
-| **`quality-score.md`** | Cần có baseline đã xác định hoặc phép so sánh thử nghiệm | Orchestrator (truyền vào prompt agent QA) |
-| **`experiment-ledger.md`** | Một giả thuyết thực sự được so sánh với baseline hoặc một hướng tiếp cận khác | Coordinator (duy trì ledger dùng chung; các agent song song ghi kết quả theo phạm vi task/run để coordinator gộp lại) |
-| **`exploration-loop.md`** | Phục hồi lặp lại không thành công và có phương án thay thế đáng thử trong ngân sách | Orchestrator (inline, trước khi spawn agent giả thuyết) |
+| **`experiments.md`** | Khi so sánh cách làm khác với mốc ban đầu, cùng một lỗi lặp lại, ghi lại hoặc tra cứu bài học, hoặc được yêu cầu nhìn lại | Agent cần đến; điều phối viên giữ sổ ghi |
 | **`diagram-engine.md`** | Một workflow sắp xuất sơ đồ cấu trúc (kiến trúc, sequence, data-flow, vòng đời) | Workflow xuất sơ đồ đó |
 
 Các tài nguyên này được hoãn tải cho đến khi trigger riêng của từng tài nguyên được đáp ứng. Chỉ riêng độ khó không khiến chúng được inject.
@@ -218,8 +192,8 @@ Các tài nguyên này được hoãn tải cho đến khi trigger riêng của 
 
 Có ba đường đưa một skill vào ngữ cảnh. Không đường nào tự nó khởi động workflow hay cho phép ủy quyền.
 
-1. **Khám phá native của host.** Các runtime hỗ trợ skill liệt kê `name` và `description` của mọi skill; model đọc SKILL.md có description khớp với kết quả được yêu cầu.
-2. **Gợi ý từ khóa của OMA.** Ở nơi OMA cài prompt hook, `skill-injector` so khớp prompt với các từ khóa đa ngôn ngữ trong `.agents/hooks/core/triggers.json` và thêm ghi chú tư vấn `[OMA SKILLS DETECTED: ...]` liệt kê tối đa ba đường dẫn SKILL.md. Với “Build a login form with Tailwind CSS”, chỉ từ khóa `tailwind` khớp, nên ghi chú gợi ý `oma-frontend`.
+1. **Khám phá native của host.** Các runtime hỗ trợ skill liệt kê những skill đã cài, và model đọc SKILL.md khớp với kết quả được yêu cầu. Đa số hiển thị `name` và `description` của từng skill. Codex CLI (từ 0.176.0) mặc định bỏ phần mô tả. OMA tắt hành vi này (`omit_skill_descriptions = false` trong `[features]`) ở cấu hình Codex mà nó thiết lập: `.codex/config.toml` của dự án, hoặc của bạn khi cài đặt global. Giá trị do bạn tự đặt được giữ nguyên.
+2. **Gợi ý từ khóa của OMA.** Ở nơi OMA cài prompt hook, `skill-injector` so khớp prompt với các từ khóa đa ngôn ngữ trong `.agents/hooks/core/triggers.json` và thêm ghi chú tư vấn `[OMA SKILLS DETECTED: ...]` liệt kê tối đa ba đường dẫn SKILL.md. Với “Build a login form with Tailwind CSS”, các từ khóa `login form`, `with tailwind` và `css` khớp, nên ghi chú gợi ý `oma-frontend`.
 3. **Gọi tường minh.** Một slash workflow như `/plan`, `/review` hoặc `/debug`, hoặc nêu tên skill trong prompt.
 
 ### Quyền sở hữu theo kết quả {#ownership-by-outcome}
@@ -235,6 +209,9 @@ Một skill sở hữu xử lý một task có phạm vi; chỉ thêm bàn giao 
 | Ranh giới hệ thống, đánh đổi kiến trúc, ADR | oma-architecture |
 | Chẩn đoán và sửa hành vi sai | oma-debug |
 | Review tính đúng đắn, bảo mật, accessibility, hiệu suất | oma-qa |
+| Quét lỗ hổng của mã nguồn, skill hoặc máy chủ MCP; kiểm thử xâm nhập | oma-security |
+| Log, metric, trace, cảnh báo, SLO, chẩn đoán sự cố | oma-observability |
+| Terraform, tài nguyên đám mây, IAM, đăng nhập đám mây cho CI | oma-tf-infra |
 | Hệ thống trực quan, DESIGN.md, hướng thiết kế lại | oma-design |
 | Lên ý tưởng hoặc khám phá phương án được yêu cầu | oma-brainstorm |
 | Yêu cầu, phụ thuộc, tiêu chí chấp nhận | oma-pm |
@@ -258,25 +235,40 @@ Mọi hành vi dưới đây đều đến từ `.agents/hooks/core/skill-inject
 | Triệu chứng | Nguyên nhân | Cách xử lý |
 |---------|-------|------------|
 | Hoàn toàn không có ghi chú `[OMA SKILLS DETECTED]` | Prompt bắt đầu bằng `/`, một [workflow liên tục](../getting-started/glossary.md#persistent-workflow) đang hoạt động trong session, hoặc tin nhắn là tin nhắn agent được chuyển tiếp | Đúng như dự kiến: workflow sở hữu ngữ cảnh. Hãy nêu tên skill nếu bạn cần |
-| Skill mong đợi không có trong ghi chú | Chỉ 3 kết quả khớp cao nhất được liệt kê (10 điểm cho mỗi từ khóa khớp) | Dùng thuật ngữ cụ thể hơn hoặc nêu tên skill |
+| Skill mong đợi không có trong ghi chú | Chỉ 3 kết quả khớp cao nhất được liệt kê (10 điểm cho mỗi từ khóa khớp; từ khóa nằm trong một từ khóa khớp dài hơn không được tính) | Dùng thuật ngữ cụ thể hơn hoặc nêu tên skill |
 | Skill đã gợi ý trước đó không được gợi ý lại | Mỗi đường dẫn SKILL.md chỉ được gợi ý một lần mỗi session; bản ghi trong `.agents/state/skill-sessions.json` hết hạn sau một giờ không có gợi ý mới | Gợi ý trước đó vẫn còn hiệu lực |
 | Một từ khóa bị bỏ qua | Văn bản bên trong code fence, backtick hoặc dấu ngoặc kép bị loại bỏ trước khi so khớp | Nhắc thuật ngữ đó bằng văn bản thường |
-| oma-academic-writing, oma-docs, oma-explanation, oma-scholar hoặc oma-skill-creation không bao giờ được gợi ý | Các skill này không có từ khóa trong `triggers.json` | Dùng `/docs` hoặc `/explain`, hoặc nêu tên skill; khám phá của host vẫn thấy description của chúng |
 | Gợi ý nêu một skill không liên quan | So khớp dựa trên từ khóa và chỉ mang tính tư vấn | Nêu kết quả bạn muốn; ghi chú yêu cầu model tự phán đoán |
+
+---
+
+## Skill từ các repository khác {#skills-from-other-repositories}
+
+Một số skill của OMA giao một phần công việc cho skill của dự án khác, ví dụ [ppt-master](https://github.com/hugohe3/ppt-master) cho file PowerPoint chỉnh sửa được hoặc [archify](https://github.com/tt-a1i/archify) cho sơ đồ tương tác. OMA không chứa bản sao nào của các skill này. Agent dùng bản đầu tiên tìm thấy:
+
+1. Bản đã cài cho runtime của bạn, đúng phiên bản bạn đã cài.
+2. Phiên bản mà OMA đã xem xét, được [skills CLI](https://github.com/vercel-labs/skills) tải cho tác vụ đang làm. Không có gì được cài đặt.
+
+Người bảo trì OMA đọc một commit của mỗi repository, và agent tải đúng commit đó. Thay đổi về sau ở dự án kia chỉ đến với bạn khi một bản phát hành OMA tiếp nhận nó. [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) liệt kê tất cả.
+
+Ba trường hợp hoạt động khác:
+
+- **last30days** được cài đặt: `oma market update` hỏi trước rồi cài phiên bản đã xem xét. Xem [Nghiên cứu thị trường](../guide/market-research.md).
+- **Understand-Anything** chỉ chạy khi có plugin đầy đủ: agent dùng plugin đã cài hoặc, sau khi bạn đồng ý, checkout và build phiên bản đã xem xét. Xem [Code Explainer](../guide/code-explainer.md).
+- **HyperFrames** theo bản phát hành mới nhất của nó, và các skill của nó phải khớp theo: `oma video doctor --install` cài chúng ở phiên bản mới nhất. Xem [Tạo video](../guide/video-generation.md).
+
+skills CLI từ chối skill bị một đợt kiểm tra bảo mật trên [skills.sh](https://www.skills.sh) đánh giá là critical. Khi đó agent cho bạn xem các phát hiện và chỉ tải skill sau khi bạn đồng ý. skills CLI bỏ qua bước kiểm tra này khi `DISABLE_TELEMETRY` hoặc `DO_NOT_TRACK` được đặt; OMA đặt `DISABLE_TELEMETRY` cho Claude Code, trừ khi `telemetry` là `true` trong oma-config.
 
 ---
 
 ## Toán tiết kiệm token {#token-savings-math}
 
-Hãy đo chi phí ngữ cảnh trước khi khẳng định mức tiết kiệm. Hai thứ khác nhau cùng dùng các từ simple, medium và complex:
-
-- **Kịch bản của script** (`routed`, `simple`, `medium`, `complex`, `all`) là các phép so sánh kích thước file cộng dồn do `scripts/measure-skill-context.ts` in ra. Chúng không phải chính sách tải, và `all` chỉ là giới hạn trên.
-- **Độ khó của loader** (Simple, Medium, Complex) chọn ngân sách mềm cho ngữ cảnh mà dispatch qua CLI inject. Xem [Tải tài nguyên theo task](#resource-loading-by-task).
+Hãy đo chi phí ngữ cảnh trước khi khẳng định mức tiết kiệm. Các kịch bản do `scripts/measure-skill-context.ts` in ra (`routed`, `simple`, `medium`, `complex`, `all`) là phép so sánh kích thước file cộng dồn, không phải chính sách tải, và `all` chỉ là giới hạn trên.
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 Script báo cáo các ước lượng UTF-8 byte / 4. `routed` chỉ gồm entry; `simple`, `medium` và `complex` thêm các file giả định gồm protocol, ví dụ và stack để so sánh. Tên của chúng được giữ lại để tương thích với script, không phải chỉ dẫn tải trước. Checkout mới có thể dùng một seed nền tảng làm proxy kích thước; việc này không tải mọi nền tảng.
@@ -285,11 +277,11 @@ Lệnh context in ra phần ngữ cảnh task thực tế được inject: heade
 
 ## Tải tài nguyên theo task {#resource-loading-by-task}
 
-Mọi mức độ khó đều bắt đầu bằng skill sở hữu. Graph là một chỉ mục tham chiếu; việc kề cận trong graph không cho phép tải specialist khác, playbook lỗi hay workflow thử nghiệm có điều kiện.
+Việc tải bắt đầu từ skill sở hữu. Graph là một chỉ mục tham chiếu; việc kề cận trong graph không cho phép tải specialist khác, playbook lỗi hay workflow thử nghiệm có điều kiện.
 
-Loader dùng ngân sách mềm 1.500 / 4.000 / 8.000 token ước tính cho Simple / Medium / Complex. Entry vượt ngân sách vẫn được giữ lại và phần vượt mức được báo cáo. Các tham chiếu hỗ trợ vẫn bị hoãn tải, trừ khi được chọn tường minh sau khi trigger theo task của chúng đã được xác định. Entry bắt buộc không bao giờ bị thay bằng các tài liệu nhỏ hơn không liên quan.
+SKILL.md sở hữu được inject toàn bộ, còn các tham chiếu khác được liệt kê dưới dạng đường dẫn hoãn tải và được đọc khi trigger của chúng áp dụng. `--difficulty` không thay đổi file nào được inject. Nó chỉ đặt ngưỡng kích thước (1.500 / 4.000 / 8.000 token ước tính cho Simple / Medium / Complex) mà vượt quá thì đầu ra ghi chú rằng skill vượt ngân sách.
 
-Việc xác minh tuân theo rủi ro của task và yêu cầu của project. Nhãn độ khó không đòi hỏi bộ test đầy đủ, phản hồi preflight cố định hay lần phê duyệt thứ hai cho công việc đã được ủy quyền.
+Việc xác minh tuân theo rủi ro của task và yêu cầu của project.
 
 ## Bản đồ task context-loading (theo agent) {#context-loading-task-maps-per-agent}
 
@@ -342,7 +334,7 @@ Tham chiếu stack chỉ mang tính bổ trợ: manifest của dự án và mã 
 | Review hiệu suất | checklist.md (phần Performance) |
 | Review accessibility | checklist.md (phần Accessibility) |
 | Audit đầy đủ | checklist.md (tất cả các phần), cùng iso-quality.md khi có yêu cầu review dựa trên tiêu chuẩn |
-| So sánh số liệu đã xác định | quality-score.md (có điều kiện) |
+| So sánh số liệu đã xác định | experiments.md (có điều kiện) |
 
 ---
 
@@ -350,7 +342,7 @@ Tham chiếu stack chỉ mang tính bổ trợ: manifest của dự án và mã 
 
 Khi orchestrator viết prompt cho subagent (`oma-orchestration/resources/subagent-prompt-template.md`), nó chỉ cung cấp dữ liệu task: vai trò agent, task ID, workspace, đường dẫn được phép, mô tả task, tiêu chí chấp nhận, các tham chiếu của task kèm điều kiện tải và các ràng buộc quan trọng.
 
-- Với dispatch qua CLI, `oma agent spawn` đã inject `execution-policy.md`, `result-contract.md`, vendor execution protocol và SKILL.md sở hữu, nên prompt không lặp lại chúng.
+- Với dispatch qua CLI, `oma agent spawn` đã inject `execution-policy.md`, `result-contract.md` và SKILL.md sở hữu, nên prompt không lặp lại chúng.
 - Với dispatch native, hãy truyền đường dẫn của các file đó và của skill sở hữu nếu runtime chưa cung cấp.
 - Chỉ thêm phần error-playbook sau khi đã quan sát thấy lỗi, và chỉ thêm `runtime/memory-protocol.md` khi agent điều phối hoặc resume trạng thái task bền vững.
 

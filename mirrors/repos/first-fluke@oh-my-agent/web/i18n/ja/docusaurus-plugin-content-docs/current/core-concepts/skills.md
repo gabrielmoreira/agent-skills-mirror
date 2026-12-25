@@ -15,7 +15,7 @@ description: OMA スキルがどのように選択され、段階的にロード
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ flowchart TD
 
 ### Layer 1: SKILL.md（スキルが選択されたときに読む）
 
-すべてのスキルはルートに `SKILL.md` ファイルを持ちます。インジェクターフックが渡すのは本文ではなく **パス参照** なので、選択されていないスキルは `description` 以外のコストを消費しません。すべての `SKILL.md` は YAML フロントマターと、共通する 4 つのトップレベルセクションを持ちます。いずれかのセクションが欠けている場合や、本文が 500 行を超える場合は、`oma skill lint` が報告します。
-
-| 部分 | 内容 |
-|------|----------|
-| フロントマター | `name` と、ルーティング用の `description`（スキルが何をするか、いつ使うか） |
-| `## Scheduling` | ゴール、意図のシグネチャ、使用すべき場合、使用すべきでない場合、想定する入力と出力、依存関係 |
-| `## Structural Flow` | 遷移、失敗と復旧、終了状態 |
-| `## Logical Operations` | 正規のコマンドまたはワークフローのパス、リソースのスコープ、ガードレール |
-| `## References` | Layer 2 のファイルと、それぞれを読む根拠となる条件 |
+すべてのスキルはルートに `SKILL.md` ファイルを持ちます。インジェクターフックが渡すのは本文ではなく **パス参照** なので、選択されていないスキルは `description` 以外のコストを消費しません。すべての `SKILL.md` は YAML フロントマターを持ち、`name` とルーティング用の `description`（スキルが何をするか、いつ使うか）を記します。本文に決まった見出しはありません。モデルが自力では知り得ないことを書きます。コマンドとファイルを伴う手順、プロジェクトの規則と決定、そして Layer 2 のファイルと、それぞれを読む根拠となる条件です。本文が 500 行を超える場合、参照が壊れている場合、プレースホルダーが残っている場合は、`oma skill lint` が報告します。
 
 現在の `oma-frontend` のフロントマター：
 
@@ -66,9 +58,8 @@ CLI ディスパッチはサブエージェントのプロンプトを自分で�
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ flowchart TD
 |----------|---------|-------------|
 | **`execution-policy.md`** | すべてのスキルとワークフローに適用される、承認、明確化、検証、完了のルール。 | すべての `oma agent spawn` プロンプトに注入されます。提供されていない場合はネイティブエージェントが読みます |
 | **`skill-routing.md`** | タスクの成果、担当、実際の依存関係でルーティングします。必須のエージェント連鎖やターン数のクォータはありません。 | オーケストレーターとコーディネーションスキルが参照 |
-| **`context-loading.md`** | 担当スキルのエントリ、条件付きリファレンス、ランタイムのロード境界。 | コンテキストを組み立てるとき |
-| **`prompt-structure.md`** | なじみのないタスクの引き継ぎで、ゴール、コンテキスト、実際の制約、受入基準を満たす証拠を示す指針です。直接依頼されたタスクに必須のテンプレートはありません。 | なじみのない引き継ぎを組み立てるとき。必須の事前ロードではありません |
+| **`context-loading.md`** | 何を読むか、別のエージェントに何を渡すか、コンテキストが埋まる前に何を保存するか。 | コンテキストや引き継ぎを組み立てるとき、長いタスクで |
 | **`clarification-protocol.md`** | 通常の詳細はコンテキストから解決し、重要な不足情報と承認だけを求めます。 | 要件が曖昧な場合 |
 | **`code-intelligence.md`** | コード検索、ナビゲーション、影響分析には、設定済みのコードインテリジェンス機能を使います。 | コード検索またはナビゲーション |
 | **`test-approach.md`** | PM のプランにあるタスクごとの `test_approach` と、`tdd` タスク向けの `TDD_EVIDENCE` ブロック。 | プランで `test_approach` が設定されたタスク |
-| **`context-budget.md`** | ファイルサイズの推定値、実際のプロンプトの計測、範囲を絞った読み取り、チェックポイント。 | 長いタスク、またはコンテキストのオーバーヘッドを診断するとき |
-| **`difficulty-guide.md`** | 依存関係と検証の必要性から、計画の深さと成果物を決めます。 | タスク分解で難易度の見積もりが必要なとき |
-| **`quality-principles.md`** | スコープ、保守性、証拠、タスクに見合った検証に関する指針です。 | 品質重視ワークフロー（ultrawork）の開始時 |
-| **`vendor-detection.md`** | 設定から各エージェントの対象ベンダーを解決し、ネイティブディスパッチか `oma agent spawn` かを選びます。 | ディスパッチの詳細が未解決のとき |
-| **`session-metrics.md`** | 会話や評価者に関するペナルティスコアを伴わない、任意のセッションの証拠。 | 振り返りが依頼されたとき、または重要な訂正があったとき |
-| **`common-checklist.md`** | 該当するドメイン横断のチェック。全体に適用する行数の上限や、catch を一律に求める要件はありません。 | ドメイン横断のレビューが関連する場合 |
-| **`lessons-learned.md`** | バージョンやトリガーの条件を付けて、証拠に裏付けられた学びを記録し、適用します。RCA を自動で実施するしきい値はありません。 | エラー後とセッション終了時に参照 |
+| **`dispatch.md`** | エージェントの起動方法、渡す情報、作業を繰り返す回数、成果のマージ方法。 | 最初のエージェントを起動する前 |
+| **`runtime-errors.md`** | プロバイダーの利用上限、ワークフローファイルの読み書きの失敗、繰り返しの失敗への対処。 | これらのエラーが起きたとき |
 | **`anti-ai-prose.md`** | 共有の文章診断。 | 学術的な文章の監査と、翻訳スタイルのレビュー |
+| **`git-signals.md`** | Git 履歴から変更頻度、作者、バグの多いファイル、推移、リバートを読み取るコマンド。 | リファクタリング対象の選定や、初めて見るリポジトリの評価 |
 | **`stack-verify.schema.json`** | backend と mobile のスタックスキーマが再利用する、共有の `verify:` 定義。 | スタックスキーマの検証 |
 | **`api-contracts/`** | 任意のコントラクトテンプレート。プロジェクトのスキーマを再利用します。生成されたコントラクトは、スキルのソースの外にあります。 | 境界をまたぐ作業を計画するとき |
 
@@ -184,20 +170,10 @@ flowchart TD
 | リソース | 目的 |
 |----------|---------|
 | **`result-contract.md`** | エージェント結果の実行 ID、申告パス、完了コントラクト。すべての `oma agent spawn` プロンプトに注入されます。ネイティブエージェントは `oma agent begin`、`oma agent verify`、`oma agent finish` でこれに従います。 |
-| **`memory-protocol.md`** | CLI サブエージェント向けのメモリファイル形式と操作。設定可能なメモリツール（read / write / edit）を使う On Start、During Execution、On Completion のプロトコルを定義します。実験追跡の拡張も含みます。 |
-| **`event-spec.md`** | 永続的なワークフローイベントのコントラクト。イベントは OMA ホームプロファイル配下の `events.jsonl` に追記され、`oma state get` または `oma state list` で確認できます。 |
-| **`execution-protocols/claude.md`** | Claude Code 固有の実行パターン。ベンダーが claude のとき、`oma agent spawn` が注入します。 |
-| **`execution-protocols/antigravity.md`** | Antigravity CLI（`agy`）の実行パターン。 |
-| **`execution-protocols/codex.md`** | Codex CLI 固有の実行パターン。 |
-| **`execution-protocols/commandcode.md`** | CommandCode の実行パターン。 |
-| **`execution-protocols/grok.md`** | Grok の実行パターン。 |
-| **`execution-protocols/kimi.md`** | Kimi Code の実行パターン。 |
-| **`execution-protocols/kiro.md`** | Kiro の実行パターン。 |
-| **`execution-protocols/opencode.md`** | OpenCode 拡張の実行パターン。 |
-| **`execution-protocols/pi.md`** | pi 拡張の実行パターン。 |
-| **`execution-protocols/qwen.md`** | Qwen CLI 固有の実行パターン。 |
+| **`memory-protocol.md`** | 実行の記録。どのファイルがあり、誰が、いつ書くかを定めます。メモリツール（read / write / edit）は設定できます。 |
+| **`event-spec.md`** | ワークフローの決定を `oma state emit` で記録する方法と、その検証方法。 |
 
-ベンダー固有の実行プロトコルは、CLI 起動のエージェントなら `oma agent spawn` が自動で注入します。ネイティブサブエージェントは、選択したベンダーの統合規則を使います。
+特定のベンダーだけに必要な内容（質問ツールやファイルツールの使い方など）は OMA に組み込まれています。`oma agent spawn` がプロンプトに追加し、OMA がそのベンダー向けに生成するエージェントファイルも末尾にこの内容を持ちます。
 
 ### 条件付きリソース（`.agents/skills/_shared/conditional/`）
 
@@ -205,9 +181,7 @@ flowchart TD
 
 | リソース | トリガー条件 | ロード元 |
 |----------|-------------------|-----------|
-| **`quality-score.md`** | 定義済みのベースラインまたは実験の比較が必要になる | Orchestrator（QA エージェントのプロンプトへ渡す） |
-| **`experiment-ledger.md`** | 実際の仮説を、ベースラインまたは別のアプローチと比較する | Coordinator（共有の台帳を管理します。並列エージェントはタスク単位・実行単位の結果を書き、Coordinator がそれを統合します） |
-| **`exploration-loop.md`** | 復旧を繰り返しても失敗し、予算の範囲で代替案を試す価値がある | Orchestrator（仮説エージェントをスポーンする前にインラインで渡す） |
+| **`experiments.md`** | 別の方法をベースラインと比較するとき、同じ失敗が繰り返されるとき、教訓を残す・参照するとき、または振り返りを依頼されたとき | 必要とするエージェント（台帳はコーディネーターが管理） |
 | **`diagram-engine.md`** | ワークフローが構造図（アーキテクチャ、シーケンス、データフロー、ライフサイクル）を出力しようとしている | 図を出力するワークフロー |
 
 これらのリソースは、それぞれのトリガー条件を満たすまでロードを後回しにします。難易度だけでは注入しません。
@@ -218,8 +192,8 @@ flowchart TD
 
 スキルがコンテキストに入る経路は 3 つあります。どの経路も、それ単独ではワークフローを開始せず、委任を承認することもありません。
 
-1. **ホストのネイティブ検出。** スキルをサポートするランタイムは、すべてのスキルの `name` と `description` を一覧にします。モデルは、依頼された成果に description が一致する SKILL.md を読みます。
-2. **OMA のキーワードヒント。** OMA がプロンプトフックをインストールしている環境では、`skill-injector` がプロンプトを `.agents/hooks/core/triggers.json` の多言語キーワードと照合します。そして、最大 3 つの SKILL.md パスを挙げた助言の `[OMA SKILLS DETECTED: ...]` ノートを追加します。「Tailwind CSS でログインフォームを作成」の場合、一致するのは `tailwind` キーワードだけなので、ノートは `oma-frontend` を提案します。
+1. **ホストのネイティブ検出。** スキルをサポートするランタイムはインストール済みのスキルを一覧にし、モデルは依頼された成果に合う SKILL.md を読みます。ほとんどのランタイムは各スキルの `name` と `description` を表示します。Codex CLI（0.176.0 以降）は既定で description を省きます。OMA は、自分が設定する Codex の構成（プロジェクトの `.codex/config.toml`、グローバルインストールではユーザーの構成）でこれを無効にします（`[features]` の `omit_skill_descriptions = false`）。自分で指定した値はそのまま残ります。
+2. **OMA のキーワードヒント。** OMA がプロンプトフックをインストールしている環境では、`skill-injector` がプロンプトを `.agents/hooks/core/triggers.json` の多言語キーワードと照合します。そして、最大 3 つの SKILL.md パスを挙げた助言の `[OMA SKILLS DETECTED: ...]` ノートを追加します。「Build a login form with Tailwind CSS」の場合、キーワード `login form`、`with tailwind`、`css` が一致するので、ノートは `oma-frontend` を提案します。
 3. **明示的な呼び出し。** `/plan`、`/review`、`/debug` などのスラッシュワークフロー、またはプロンプトでスキル名を指定する方法です。
 
 ### 成果による担当
@@ -235,6 +209,9 @@ flowchart TD
 | システム境界、アーキテクチャのトレードオフ、ADR | oma-architecture |
 | 誤った動作の診断と修正 | oma-debug |
 | 正確性、セキュリティ、アクセシビリティ、パフォーマンスのレビュー | oma-qa |
+| ソース、スキル、MCP サーバーの脆弱性スキャン、ペネトレーションテスト | oma-security |
+| ログ、メトリクス、トレース、アラート、SLO、インシデント診断 | oma-observability |
+| Terraform、クラウドリソース、IAM、CI のクラウドログイン | oma-tf-infra |
 | ビジュアルシステム、DESIGN.md、リデザインの方向性 | oma-design |
 | 依頼されたアイデア出しや代替案の検討 | oma-brainstorm |
 | 要件、依存関係、受入基準 | oma-pm |
@@ -258,25 +235,40 @@ flowchart TD
 | 症状 | 原因 | 対処 |
 |---------|-------|------------|
 | `[OMA SKILLS DETECTED]` ノートがまったく出ない | プロンプトが `/` で始まっている、セッションで[永続ワークフロー](../getting-started/glossary.md#persistent-workflow)が有効になっている、またはメッセージが中継されたエージェントメッセージである | 想定どおりの動作です。コンテキストはワークフローが管理します。必要ならスキル名を指定してください |
-| 期待したスキルがノートにない | 一覧に出るのは上位 3 件の一致だけです（一致したキーワード 1 つにつき 10 点） | より具体的な用語を使うか、スキル名を指定してください |
+| 期待したスキルがノートにない | 一覧に出るのは上位 3 件の一致だけです（一致したキーワード 1 つにつき 10 点。より長い一致の中にあるものは数えません） | より具体的な用語を使うか、スキル名を指定してください |
 | 以前に提案されたスキルが再び提案されない | SKILL.md のパスはセッションごとに 1 回だけ提案されます。`.agents/state/skill-sessions.json` の記録は、新しい提案がないまま 1 時間たつと期限切れになります | 以前の提案は引き続き有効です |
 | キーワードが無視される | コードフェンス、バッククォート、ダブルクォートの中のテキストは、照合の前に取り除かれます | その用語をプレーンテキストで書いてください |
-| oma-academic-writing、oma-docs、oma-explanation、oma-scholar、oma-skill-creation が提案されない | これらのスキルは `triggers.json` にキーワードがありません | `/docs` や `/explain` を使うか、スキル名を指定してください。ホストの検出は引き続き description を参照します |
 | ヒントが無関係なスキルを挙げる | 照合はキーワードベースで、助言にすぎません | 求める成果を明記してください。ノートはモデルに判断を委ねるよう指示しています |
+
+---
+
+## ほかのリポジトリのスキル {#skills-from-other-repositories}
+
+OMA のスキルの一部は、作業の一部をほかのプロジェクトのスキルに任せます。たとえば、編集可能な PowerPoint ファイルには [ppt-master](https://github.com/hugohe3/ppt-master)、対話型の図には [archify](https://github.com/tt-a1i/archify) を使います。OMA はこれらのスキルのコピーを含みません。エージェントは次の順に探し、最初に見つかったものを使います。
+
+1. ランタイムにインストール済みのコピー。バージョンは、あなたがインストールしたものです。
+2. OMA が確認したバージョン。[skills CLI](https://github.com/vercel-labs/skills) が、その作業のために読み込みます。何もインストールしません。
+
+OMA のメンテナーは各リポジトリのコミットを 1 つ読み、エージェントはまさにそのコミットを読み込みます。その後のほかのプロジェクトでの変更は、OMA のリリースが取り込むまで届きません。一覧は [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) にあります。
+
+次の 3 つは扱いが異なります。
+
+- **last30days** はインストールします。`oma market update` が、許可を求めてから、確認済みのバージョンをインストールします。[市場調査](../guide/market-research.md)を参照してください。
+- **Understand-Anything** は、プラグイン全体がそろっていないと動きません。エージェントはインストール済みのものを使います。なければ、あなたの同意を得てから、確認済みのバージョンを取得してビルドします。[コード解説](../guide/code-explainer.md)を参照してください。
+- **HyperFrames** は常に最新リリースを使い、スキルもそれに合わせる必要があります。`oma video doctor --install` は最新バージョンのスキルをインストールします。[動画生成](../guide/video-generation.md)を参照してください。
+
+skills CLI は、[skills.sh](https://www.skills.sh) のセキュリティ監査で critical と評価されたスキルを拒否します。その場合、エージェントは指摘内容を見せ、あなたが同意したときだけスキルを読み込みます。`DISABLE_TELEMETRY` または `DO_NOT_TRACK` が設定されていると、skills CLI はこの確認を省きます。OMA は、oma-config の `telemetry` が `true` でない限り、Claude Code に `DISABLE_TELEMETRY` を設定します。
 
 ---
 
 ## トークン節約の計算 {#token-savings-math}
 
-節約を主張する前に、コンテキストのコストを計測してください。simple、medium、complex という言葉は、2 つの異なるものに使われています。
-
-- **スクリプトのシナリオ**（`routed`、`simple`、`medium`、`complex`、`all`）は、`scripts/measure-skill-context.ts` が出力する、累積のファイルサイズ比較です。ロードのポリシーではありません。`all` は上限にすぎません。
-- **ローダーの難易度**（Simple、Medium、Complex）は、CLI ディスパッチが注入するコンテキストのソフトな予算を選びます。[タスクごとのリソースロード](#resource-loading-by-task)を参照してください。
+節約を主張する前に、コンテキストのコストを計測してください。`scripts/measure-skill-context.ts` が出力するシナリオ（`routed`、`simple`、`medium`、`complex`、`all`）は累積のファイルサイズ比較であり、ロードのポリシーではありません。`all` は上限にすぎません。
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 スクリプトは UTF-8 バイト数 / 4 の推定値を報告します。`routed` はエントリのみです。`simple`、`medium`、`complex` は比較用に、想定上のプロトコル、例、スタックの各ファイルを追加します。これらの名前はスクリプトとの互換性のために残してあり、事前ロードの指示ではありません。新しいチェックアウトでは、サイズの目安としてプラットフォームのシードを 1 つ使う場合があります。すべてのプラットフォームをロードするわけではありません。
@@ -285,11 +277,11 @@ context コマンドは、実際に注入されるタスクコンテキストを
 
 ## タスクごとのリソースロード {#resource-loading-by-task}
 
-どの難易度でも、担当スキルから始めます。グラフはリファレンスのインデックスです。隣接関係は、別のスペシャリスト、エラープレイブック、条件付きの実験ワークフローをロードする許可にはなりません。
+ロードは担当スキルから始めます。グラフはリファレンスのインデックスです。隣接関係は、別のスペシャリスト、エラープレイブック、条件付きの実験ワークフローをロードする許可にはなりません。
 
-ローダーは、Simple / Medium / Complex にそれぞれ推定 1,500 / 4,000 / 8,000 トークンのソフトな予算を使います。予算を超えるエントリも保持し、超過を報告します。補助リファレンスは、タスクのトリガーが確定したあとで明示的に選択しない限り、ロードを後回しにしたままです。必須のエントリを、より小さな無関係のドキュメントで置き換えることはありません。
+担当の SKILL.md は全文が注入され、ほかのリファレンスは後回しのパスとして一覧に出ます。各トリガーが当てはまるときに読みます。`--difficulty` を変えても、注入されるファイルは変わりません。出力に予算超過と記すサイズ（Simple / Medium / Complex で推定 1,500 / 4,000 / 8,000 トークン）が変わるだけです。
 
-検証は、タスクのリスクとプロジェクトの要件に従います。難易度のラベルによって、完全なテストスイート、固定のプリフライト応答、承認済みの作業への再度の承認が必要になることはありません。
+検証は、タスクのリスクとプロジェクトの要件に従います。
 
 ## コンテキストロードのタスクマップ（エージェント別）
 
@@ -342,7 +334,7 @@ context コマンドは、実際に注入されるタスクコンテキストを
 | パフォーマンスレビュー | checklist.md（Performance セクション） |
 | アクセシビリティレビュー | checklist.md（Accessibility セクション） |
 | 完全監査 | checklist.md（全セクション）。規格に基づくレビューが依頼された場合は iso-quality.md も |
-| 定義済みメトリクスの比較 | quality-score.md（条件付き） |
+| 定義済みメトリクスの比較 | experiments.md（条件付き） |
 
 ---
 
@@ -350,7 +342,7 @@ context コマンドは、実際に注入されるタスクコンテキストを
 
 オーケストレーターがサブエージェントのプロンプト（`oma-orchestration/resources/subagent-prompt-template.md`）を書くときは、タスクのデータだけを渡します。エージェントのロール、タスク ID、ワークスペース、許可されたパス、タスクの説明、受入基準、ロード条件付きのタスクリファレンス、重要な制約です。
 
-- CLI ディスパッチでは、`oma agent spawn` が `execution-policy.md`、`result-contract.md`、ベンダーの実行プロトコル、担当の SKILL.md をすでに注入しているため、プロンプトでは繰り返しません。
+- CLI ディスパッチでは、`oma agent spawn` が `execution-policy.md`、`result-contract.md`、担当の SKILL.md をすでに注入しているため、プロンプトでは繰り返しません。
 - ネイティブディスパッチでは、ランタイムが提供していない場合に、それらのファイルと担当スキルのパスを渡します。
 - error-playbook のセクションは失敗を実際に確認した後にだけ追加し、`runtime/memory-protocol.md` はエージェントが永続的なタスク状態を調整または再開する場合にだけ追加します。
 

@@ -6,12 +6,13 @@
  * pictures to a model and write what it answers to elements.json.
  */
 import type { Runtime } from '../../runtime';
-import { fitsPoorly, joinedShots, OPENING_FILE, shotSheetFile, transitionFile } from '../describe/frames';
+import { fitsPoorly, joinedShots, OPENING_FILE, partFile, shotSheetFile, transitionFile } from '../describe/frames';
 import { shownIn } from '../describe/kind';
 import type { TextTrack } from '../text/types';
 import type { Measure } from '../types';
 import { measuredLabel } from './check';
 import { trackBrief, transitionTrack } from '../describe/paths';
+import { shotParts } from '../measure/movements';
 import { ELEMENTS_FILE } from './types';
 
 /** The page that holds the instructions, in the Skill, and the heading they start at. */
@@ -31,6 +32,8 @@ export interface QuestionShot {
   /** The shot's sheet, and the sheet of the change into it when it is not a plain cut. */
   frames: string;
   transition?: string;
+  /** The sheets of a long animation, part by part. */
+  parts?: string[];
   /** The change into it as the measurement labelled it, and what the measurement doubted. */
   in: string;
 }
@@ -49,7 +52,7 @@ const runs = (xs: readonly number[]): string =>
 
 /** The shots as the reader is to number them, with the measured change into each. */
 export const questionShots = (m: Measure): QuestionShot[] => {
-  const fps = m.source.fps, joined = joinedShots(m);
+  const fps = m.source.fps, joined = joinedShots(m), divided = shotParts(m);
   return m.shots.map((s, k) => {
     const b = k > 0 ? m.boundaries[k - 1] : undefined;
     const transition = b && b.kind !== 'cut' ? transitionFile(k + 1) : undefined;
@@ -58,7 +61,7 @@ export const questionShots = (m: Measure): QuestionShot[] => {
     const track = transitionTrack(m, k + 1);
     const path = track ? '; measured ' + trackBrief(track, fps) + ' (shots/' + String(k + 1).padStart(2, '0') + '.md, "Paths")' : '';
     const part = joined.has(k) ? '; very short, on a flat ground with something moving: most likely part of the change into shot ' + (k + 2) : '';
-    return { shot: k + 1, time: [two(s.start / fps), two(s.end / fps)], frames: shotSheetFile(k + 1), ...(transition ? { transition } : {}), in: into + path + part };
+    return { shot: k + 1, time: [two(s.start / fps), two(s.end / fps)], frames: shotSheetFile(k + 1), ...(transition ? { transition } : {}), ...(divided[k]?.length ? { parts: (divided[k] ?? []).map((_p, i) => partFile(k + 1, i + 1)) } : {}), in: into + path + part };
   });
 };
 
@@ -79,13 +82,13 @@ const textPart = (m: Measure, text: TextTrack | undefined): string[] => {
  */
 export const videoQuestions = (m: Measure, text: TextTrack | undefined, exists: (file: string) => boolean): { pictures: string[]; shots: QuestionShot[]; text: string } => {
   const shots = questionShots(m);
-  const pictures = [OPENING_FILE, ...shots.flatMap((s) => [...(s.transition ? [s.transition] : []), s.frames])].filter(exists);
+  const pictures = [OPENING_FILE, ...shots.flatMap((s) => [...(s.transition ? [s.transition] : []), s.frames, ...(s.parts ?? [])])].filter(exists);
   const { width, height, duration } = m.source;
   const lines = [
     '## This video', '',
     width + 'x' + height + ', ' + duration.toFixed(2) + ' s, ' + shots.length + ' shot' + (shots.length === 1 ? '' : 's') + '. Open the pictures in this order: ' + pictures.join(', ') + '.', '',
     'The shots (copy "shot" and "time"; "in" is the change into each as the measurement labelled it, which the frames confirm or correct):', '',
-    ...shots.map((s) => '- shot ' + s.shot + ', time [' + s.time.join(', ') + ']: ' + (s.shot === 1 ? 'opens the video' + s.in.slice('start'.length) : 'in ' + s.in) + (s.transition ? ' (' + s.transition + ')' : '') + '; frames ' + s.frames),
+    ...shots.map((s) => '- shot ' + s.shot + ', time [' + s.time.join(', ') + ']: ' + (s.shot === 1 ? 'opens the video' + s.in.slice('start'.length) : 'in ' + s.in) + (s.transition ? ' (' + s.transition + ')' : '') + '; frames ' + s.frames + (s.parts ? ', part by part ' + s.parts.join(', ') : '')),
     '', ...textPart(m, text), '',
     'Write the whole file, ' + ELEMENTS_FILE + ', with one entry for each of the ' + shots.length + ' shots.',
   ];

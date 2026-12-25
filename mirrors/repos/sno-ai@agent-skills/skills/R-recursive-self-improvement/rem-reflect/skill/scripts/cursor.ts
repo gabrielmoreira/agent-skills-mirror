@@ -1,10 +1,10 @@
 import { accessSync, constants, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
-import { isObject, reflectionFiles } from './config.ts';
+import { isObject } from './config.ts';
 import type { ParsedLine } from './harvest.ts';
 import { gitTop } from './identity.ts';
-import { firstMessageRecall, recall } from './recall.ts';
+import { firstMessageRecall, recall, recentUsageLines } from './recall.ts';
 import type { CommandResult } from './rem-reflect.ts';
 import { atomicWrite } from './store.ts';
 
@@ -44,9 +44,7 @@ export function recordedProject(agent: 'cursor' | 'gemini' | 'grok', id: string,
 }
 
 export function shownBefore(store: string, session: string): boolean {
-  const path = join(store, reflectionFiles.usage);
-  if (!existsSync(path)) return false;
-  return readFileSync(path, 'utf8').split('\n').some(line => {
+  return recentUsageLines(store, new Date()).some(line => {
     try { const row: unknown = JSON.parse(line); return isObject(row) && row.type === 'shown' && row.session_id === session; }
     catch { return false; }
   });

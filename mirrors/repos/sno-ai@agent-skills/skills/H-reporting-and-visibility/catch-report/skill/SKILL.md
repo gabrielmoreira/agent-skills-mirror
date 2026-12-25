@@ -21,7 +21,7 @@ claim from records already on this machine. It leaves those records intact.
   judges claude conversations, codex judges codex conversations) whether the agent found the error itself or
   was told. It then prints the two side by side.
 
-Prerequisites: bash 4+, GNU date, find and grep, and jq. `self` also needs the `claude` and/or `codex` command
+Prerequisites: bash 4+, GNU date, find and grep, and jq. `self` also needs `timeout` (GNU coreutils) and the `claude` and/or `codex` command
 line (`cursor-agent` for Cursor, `agy` or `gemini` for Gemini), logged in.
 If the `sno` command itself is missing, Sno Station is not installed: tell the
 person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
@@ -56,7 +56,7 @@ person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno
    out loud within ten steps of a failure or in a known admission phrase (English and Chinese); quiet fixes are
    not seen.
 4. For the details behind a number: `sno catch-report run` prints the review records (reviews started, finished,
-   refused and never finished; per reviewer model the high and medium findings and `fix-now`; verdicts;
+   failed, refused and never finished; per reviewer model the high and medium findings and `fix-now`; verdicts;
    the five reviews with the most `fix-now`; findings already ruled on), and `sno catch-report self --list`
    prints each self-check moment with the model's verdict. Both take `--stats FILE` and `--findings FILE` for
    records kept elsewhere. The records are `~/.local/state/codex-review-stats.jsonl` and

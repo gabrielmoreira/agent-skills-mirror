@@ -496,6 +496,25 @@ Check at least these dimensions when relevant:
 - Test coverage of the changed behavior, including failure and regression paths.
 - Documentation and operational instructions required by the implementation change.
 
+Apply these targeted review probes whenever the diff touches their failure surface:
+
+- **DB migration environment parity.** For migrations touching privileges,
+  tables/views/sequences, or extension GUCs (for example, `pgvector`
+  `hnsw.*`/`ivfflat.*`), do not treat a local Docker superuser single-connection
+  pass as sufficient. Verify parity against managed non-superuser cloud
+  PostgreSQL (`rolsuper = false`, plus **fresh-connection** extension library
+  loading so custom GUC behavior holds before any prior query loads the
+  extension) and confirm target-schema `ALTER DEFAULT PRIVILEGES` covers
+  `TABLES`, `SEQUENCES`, and `FUNCTIONS` for the actual executing and
+  application roles.
+- **Anti-mock-drift & adjacent adversarial probes.** For heuristic
+  ranking/filtering or API-to-UI adapter PRs, verify that tests validate against
+  real wire shapes and values (shared schemas, typed contracts, or recorded
+  fixtures) rather than hand-written mock literals that can drift silently from
+  the producer. Pair happy-path checks with 2–3 adjacent adversarial cases on
+  realistic data — such as exact-title/ID preservation, compound-word/homonym
+  collision, and tenant/role isolation — to catch collateral regressions.
+
 Do not spend report space on style preferences or speculative edge cases with no
 plausible execution path.
 
@@ -642,6 +661,25 @@ provide a newest-to-oldest summary table with PR, author, exact head, merge stat
 decision, next owner, and smallest next action. Keep dynamic contributor counts and
 other derived queue totals out of persistent repository docs; compute them live in the
 report when relevant.
+
+For long-open, Draft, heavily drifted, or conflicted PRs during a single review or an
+all-open sweep, apply **live-state-first stale/conflicted PR governance**: do not
+permanently defer a PR merely because its branch is old, far behind base, or
+conflicted, and do not close it as obsolete without verifying whether the underlying
+runtime, cloud, or security condition still exists live.
+
+- **Live state confirms the underlying problem is gone or superseded by current base:**
+  record the live verification evidence alongside the immutable Git snapshot ledger and
+  recommend `CLOSE_AS_SUPERSEDED` (closing without `--delete-branch` when authorized so
+  commit history stays auditable).
+- **The draft is too stale or conflicted to land cleanly, while the underlying defect
+  or excessive-privilege risk still exists live:** recommend **split lossless closure**
+  — `DECLINE` the unmergeable draft (closing without `--delete-branch` and recording
+  the live-state evidence when authorized) paired with a clean tracking issue or
+  decision record anchored to current base, so retiring an expired draft never buries
+  active runtime or security debt. Follow
+  [Close a Stale or Conflicted PR Losslessly](references/remediation_and_landing.md#close-a-stale-or-conflicted-pr-losslessly)
+  when closure or follow-up issue creation is explicitly authorized.
 
 ### 10. Release the Local Review Refs
 

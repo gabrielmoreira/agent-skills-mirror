@@ -70,21 +70,22 @@ for i, p in enumerate(paths):
     try:
         with open(p, encoding="utf-8", errors="replace") as fh:
             for line in fh:
-                if '"user_message"' in line and not is_review:
-                    try:
-                        msg = json.loads(line)["payload"].get("message", "")
-                    except Exception:
+                if '"message"' not in line:
+                    continue
+                try:
+                    rec = json.loads(line)
+                    msg = rec["payload"]
+                    if rec["type"] != "response_item" or msg["type"] != "message":
                         continue
-                    head = msg[:400].lower()
-                    if "adversarial" in head and "review" in head:
-                        is_review = True
-                elif '"agent_message"' in line:
-                    try:
-                        rec = json.loads(line)
-                        last = rec["payload"].get("message", "")
-                        ts = rec.get("timestamp", ts)[:10] or ts
-                    except Exception:
-                        pass
+                    text = "".join(part.get("text", "") for part in msg["content"])
+                except Exception:
+                    continue
+                if msg["role"] == "user" and not is_review:
+                    head = text[:400].lower()
+                    is_review = "adversarial" in head and "review" in head
+                elif msg["role"] == "assistant":
+                    last = text
+                    ts = rec.get("timestamp", ts)[:10] or ts
     except OSError:
         continue
     if not is_review or not last:

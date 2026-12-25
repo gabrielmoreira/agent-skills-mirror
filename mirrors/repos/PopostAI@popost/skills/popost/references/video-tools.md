@@ -137,7 +137,7 @@ promising a fixed tariff or a subscription entitlement.
 With a connected account, `popost video voice list` shows the live voice catalog; use `popost:default-male`,
 `popost:default-female` or `popost:VOICE_ID` (recommended over a speaker of your own) and follow
 [people and shared voices](video-performers.md). Listing and quoting are free. The defaults speak with a voice that is
-free for a limited time while the catalog has one (`paid-male` / `paid-female` name the paid defaults). A paid voice
+free for a limited time while the catalog shows one, which it does to accounts with a current plan (`paid-male` / `paid-female` name the paid defaults). A paid voice
 comes with the time of every word, so a spoken fill needs no transcriber to time its captions; a free one is timed by
 a transcriber on this machine, else by popost.ai's transcription at a price shown first (`--no-word-times` goes without). `popost video voice create` makes a personal
 voice from the user's own recording (with their consent, on a paid plan; same page). `popost video voice narrator`
@@ -464,6 +464,9 @@ the platform's free quotes (the reference pictures of a clip are uploaded for it
 ```
 
 - One request per run of shots in which the person talks on, every line in order: `popost video takes` writes them from any list and says what each shot plays (`video-performers.md`, "One take per run"). `"start": "line"` in `speech` starts a clip with its first line where that line begins in the middle of a shot; `"ownTake": "<why>"` on a request keeps it a call of its own.
+- Several people the reference cuts between: `"shots": [{ "shot": 3, "shows": "close-up of the guest" }]`, one entry per
+  template shot the clip plays over; the program writes their seconds (`video-performers.md`, "A conversation the
+  reference cuts through").
 - An off-camera participant in the conversation uses `"offscreen": true` on each of their lines. Keep that role out of the visible cast when the role never appears. The model hears the off-camera speaker and only lip-syncs the visible speaker on their own lines.
 - `language`: a tag such as `en-US`, `zh-CN`, `ja`; the lines are written in it. `speaker`: a role of the clip's
   `cast`; several speakers are several roles. `beat`: the template's beat the line re-makes (TEMPLATE.md marks them
@@ -774,6 +777,10 @@ under the band). Pointer, boxes and zoom are drawn into the recording, the same 
 | `check`: an effect is heard over a spoken line, jumps out of the video, or `effects start between` | Write the `"gain"` the fix names, or delete the effect; `sfx place --density low` thins them all. After a fill, `sfx place` again (video-step-6-voice.md). |
 | `render`: `The effect "..." could not be downloaded` | No network and the sound was never fetched on this machine: connect and render again, or delete its `sfx` tracks and say so in the notes. |
 | `materials`: `N speaking clips are ordered apart` | The same person talks on through those shots: `popost video takes <list> --template T --out P --write <new list>`, then use the new list and name each take's file in every shot of its run. Only for another outfit or place per shot: `"ownTake": "<the reason>"` on each. |
+| `materials`: `The reference cuts N times in this conversation` | Add `"shots"` with what each named shot shows, or `"shots": "continuous"` for one shot on purpose (`video-performers.md`, "A conversation the reference cuts through") |
+| `materials`: `A raw reference video can copy its creator’s face` | `popost video motion-guide <reference> --from S --to S --out assets/<name>.guide.mp4`, then name that file in `"videos"` (`video-performers.md`, "A movement words cannot carry") |
+| `template fill` ends with exit code 3 and `confirm.reason` `routes` | A shot shows something photographed or rendered on a designed page: `popost video routes show`, decide each shot, `popost video routes confirm --judged` (video-step-3-content.md, "First, how each mixed shot is made"). |
+| `ground clip`: `The ground of this clip is not flat` | The model built a studio. Make the clip again with `"firstFrame"` from `popost video ground picture` (`video-motion.md`, "A living thing on a designed page"). |
 | An on-camera beat is said by no clip | Make the clip of that shot with `speech.lines` naming the beat ("Lines a person says"). When it costs more than is left, stop and tell the user the price. |
 | A paid command ends with exit code 3 and `confirm` | Nothing was made or charged for the blocked operation. For a new-clip quote above the account balance, follow the [Skill's video balance rule](../SKILL.md#insufficient-balance-for-new-video-clips). With sufficient balance and within the agreed budget: run it again with `--confirm --max-credits <left>` (never `music make` and `music separate`: show the user their price and wait for a yes, `--agreed`). Above it, or the scope changed: show the user `confirm` and ask. `"reason": "unplanned"`: "The built-in generator". |
 | `materials` / `generate`: a clip failed with `VIDEO_REQUEST_REJECTED` or `VIDEO_OPTION_UNSUPPORTED` | The model will not take the request as it is; nothing was charged (a paid clip was refunded). Read `failure.reason` (`error.reason` of `generate`): it names the part, for example a picture's aspect ratio or a setting. Running it again unchanged fails again: change that part (a setting the model lists in `--models`; a picture of the user's only after asking them), then run again. Do not change the model on your own. |

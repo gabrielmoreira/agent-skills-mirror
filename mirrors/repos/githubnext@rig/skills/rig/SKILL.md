@@ -138,7 +138,7 @@ Read only when the task needs the listed detail:
 - [Agent API and schemas](./agent-api.md) — spec fields, schema overloads, tools, and invocation options.
 - [Prompt intents](./prompt-intents.md) — complete helper semantics, dynamic inputs, writes, and failure behavior.
 - [Composition and addons](./composition.md) — delegation patterns, dynamic sets, repair, steering, and addon lifecycle.
-- [Sample catalog](./samples.md) — find the closest pattern and task family before creating a new example; read its linked programs to avoid duplicate lessons.
+- [Sample catalog](https://github.com/githubnext/rig/blob/main/samples/README.md) — repository-only examples; find the closest pattern before creating a new sample. Samples are not part of the installed skill.
 - [Dynamic workflows](./dynamic-workflows.md) — bounded fan-out, failure semantics, limits, budget, events, and convergence loops.
 - [Claude workflow conversion](./claude-workflow-conversion.md) — mapping Claude Code dynamic-workflow scripts onto rig primitives, including model selection and the Anthropic engine.
 - [Running programs](./runtime.md) — launch essentials, stdin, typechecking, and SDK credential forwarding.
@@ -146,5 +146,6 @@ Read only when the task needs the listed detail:
 - [Harness tools](./harness-tools.md) — registering `run_rig` in a trusted SDK driver with pipe-based credential handoff.
 - [Agentic Workflows](./agentic-workflows.md) — workflow imports, permissions, prerequisites, SDK handoff, and integration testing.
 - [Engines](./engines.md) — adapter selection, provider configuration, tools, output enforcement, and lifecycle.
+- [Image generation](./image-generation.md) — generate images across engines, choose a model, and handle bytes or saved files.
 - [Debug logging](./debugging.md) — `RIG_DEBUG` categories for launch, agent, workflow, and engine diagnosis.
 - [Linting](./linting.md) — linter usage, autofixes, rules, and rule development.

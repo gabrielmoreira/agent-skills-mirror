@@ -4,8 +4,9 @@
  * its frames have to be looked at before its scene is written.
  */
 import { shotActivity, type Activity } from '../measure/amount';
+import type { ShotPart } from '../measure/movements';
 import type { Measure } from '../types';
-import { shotSheetFile } from './frames';
+import { partFile, shotSheetFile } from './frames';
 
 const pct = (v: number): string => Math.round(v * 100) + '%';
 const two = (n: number): string => String(n).padStart(2, '0');
@@ -38,4 +39,23 @@ export const movementCardLine = (acts: readonly (Activity | undefined)[], writte
   const which = moving.map((n) => '#' + two(n)).join(', ');
   return '- Movement: ' + moving.length + ' of ' + known + ' shots move throughout (' + which + '); the others enter then hold, move in parts or stand still (shots/NN.md says which). Before writing the scene of a shot that moves throughout, open '
     + (written ? 'its shots/NN-frames.jpg' : 'its frames') + ' and read video-motion.md: it is re-made with motion from its first frame to its last, never with a still picture after an entrance';
+};
+
+/**
+ * The section of shots/NN.md for a long animation (measure/movements.ts): its parts, and in each when every movement
+ * starts, is strongest and ends. Seconds of the video. n: the shot from 1.
+ */
+export const partLines = (parts: readonly ShotPart[], n: number, fps: number, written: boolean): string[] => {
+  if (!parts.length) return [];
+  const s = (f: number): string => (f / fps).toFixed(2);
+  const still = (p: ShotPart): string => {
+    const last = p.movements[p.movements.length - 1];
+    return last && (p.end - last.end) / fps >= 0.3 ? '; then still to ' + s(p.end) : '';
+  };
+  return ['', '## Movements, part by part', '',
+    'This shot is one long animation: ' + parts.length + ' part' + (parts.length === 1 ? '' : 's') + ', each with the seconds its movements start, are strongest and end [measured]. Find in its picture what moves and what sets it off, then write the scene part by part from these seconds; the pictures of the whole shot are too far apart for it.',
+    ...parts.map((p, i) => '- Part ' + (i + 1) + ', ' + s(p.start) + '-' + s(p.end) + ' s' + (written ? ' (' + partFile(n, i + 1) + ')' : '') + ': '
+      + (p.newPicture ? 'a new picture stands at once at ' + s(p.start) + '; ' : '')
+      + (p.movements.length ? 'moves ' + p.movements.map((x) => s(x.start) + '-' + s(x.end) + (x.end - x.start > 0.3 * fps ? ' (strongest ' + s(x.strongest) + ')' : '')).join(', ') + still(p) : 'still')),
+  ];
 };

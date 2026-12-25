@@ -15,7 +15,7 @@ description: OMA 스킬이 선택되고 점진적으로 로딩되는 방식을 �
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ flowchart TD
 
 ### Layer 1: SKILL.md (스킬이 선택될 때 읽음)
 
-모든 스킬의 루트에는 `SKILL.md` 파일이 있습니다. 주입 훅은 본문이 아니라 **경로 참조**를 전달하므로, 선택되지 않은 스킬은 `description` 말고는 비용이 들지 않습니다. 모든 `SKILL.md`에는 YAML 프론트매터와 동일한 최상위 네 섹션이 있으며, `oma skill lint`는 섹션이 하나라도 빠졌거나 본문이 500줄을 넘는 스킬을 보고합니다.
-
-| 구성 | 내용 |
-|------|----------|
-| 프론트매터 | `name`과 라우팅용 `description`(스킬이 하는 일과 사용 시기) |
-| `## Scheduling` | 목표, 의도 시그니처, 사용 시기, 사용하지 말아야 할 때, 예상 입출력, 의존성 |
-| `## Structural Flow` | 전환, 실패와 복구, 종료 상태 |
-| `## Logical Operations` | 정규 명령 또는 워크플로우 경로, 리소스 범위, 가드레일 |
-| `## References` | Layer 2 파일과 각 파일을 읽어야 하는 조건 |
+모든 스킬의 루트에는 `SKILL.md` 파일이 있습니다. 주입 훅은 본문이 아니라 **경로 참조**를 전달하므로, 선택되지 않은 스킬은 `description` 말고는 비용이 들지 않습니다. 모든 `SKILL.md`에는 `name`과 라우팅용 `description`(스킬이 하는 일과 사용 시기)을 담은 YAML 프론트매터가 있습니다. 본문에는 정해진 헤딩이 없습니다. 모델이 스스로 알 수 없는 것만 담습니다. 명령과 파일이 있는 단계, 프로젝트의 규칙과 결정, 그리고 Layer 2 파일과 각 파일을 읽어야 하는 조건입니다. `oma skill lint`는 500줄을 넘는 본문, 깨진 참조, 남아 있는 플레이스홀더를 보고합니다.
 
 현재 `oma-frontend` 프론트매터:
 
@@ -66,9 +58,8 @@ CLI 디스패치는 서브에이전트 프롬프트를 직접 조립하므로, �
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ flowchart TD
 |----------|---------|-------------|
 | **`execution-policy.md`** | 모든 스킬과 워크플로우에 적용되는 승인, 명확화, 검증, 완료 규칙. | 모든 `oma agent spawn` 프롬프트에 주입되며, 네이티브 에이전트는 제공되지 않았으면 직접 읽음 |
 | **`skill-routing.md`** | 태스크 결과, 담당 영역, 실제 의존성에 따라 라우팅하며, 반드시 거쳐야 하는 에이전트 체인이나 턴 할당량은 없습니다. | 오케스트레이터와 코디네이션 스킬에서 참조 |
-| **`context-loading.md`** | 담당 스킬의 엔트리, 조건부 레퍼런스, 런타임 로딩 경계. | 컨텍스트를 구성할 때 |
-| **`prompt-structure.md`** | 익숙하지 않은 태스크를 인계할 때 목표, 컨텍스트, 실제 제약 조건, 인수 증거를 담도록 안내하며, 직접 처리하는 태스크에는 필수 템플릿이 없습니다. | 익숙하지 않은 인계를 구성할 때. 필수 사전 로딩 대상은 아님 |
+| **`context-loading.md`** | 읽을 것, 다른 에이전트에게 넘길 것, 컨텍스트가 차기 전에 저장할 것. | 컨텍스트나 인계를 구성할 때, 긴 작업에서 |
 | **`clarification-protocol.md`** | 일상적인 세부 사항은 컨텍스트에서 해결하고, 중요한 정보가 빠졌거나 승인이 필요할 때만 질문합니다. | 요구사항이 모호할 때 |
 | **`code-intelligence.md`** | 코드 검색, 탐색, 영향 분석에 설정된 코드 인텔리전스 기능을 사용합니다. | 코드 검색 또는 탐색 |
 | **`test-approach.md`** | PM 계획에서 정하는 태스크별 `test_approach`와 `tdd` 태스크용 `TDD_EVIDENCE` 블록. | 계획에 `test_approach`가 지정된 태스크 |
-| **`context-budget.md`** | 파일 크기 추정, 실제 프롬프트 측정, 범위를 좁힌 읽기, 체크포인트. | 긴 태스크 또는 컨텍스트 오버헤드 진단 |
-| **`difficulty-guide.md`** | 의존성과 검증 요구 사항에 따라 계획의 깊이와 산출물을 정합니다. | 태스크 분해에 난이도 추정이 필요할 때 |
-| **`quality-principles.md`** | 범위, 유지보수성, 증거, 적정 수준의 검증을 다루는 지침. | 품질 중심 워크플로우(ultrawork) 시작 시 |
-| **`vendor-detection.md`** | 설정에서 각 에이전트의 대상 벤더를 해석하고, 네이티브 디스패치와 `oma agent spawn` 중 하나를 선택합니다. | 디스패치 세부 사항이 정해지지 않았을 때 |
-| **`session-metrics.md`** | 대화 페널티 점수나 평가자 페널티 점수가 없는 선택적 세션 증거. | 요청된 회고 또는 중요한 수정 |
-| **`common-checklist.md`** | 해당하는 크로스 도메인 검사 항목이며, 전역 줄 수 제한이나 일괄적인 catch 요구는 없습니다. | 관련이 있을 때의 크로스 도메인 리뷰 |
-| **`lessons-learned.md`** | 증거로 뒷받침되는 교훈을 버전/트리거 조건과 함께 기록하고 적용하며, 자동 RCA 임계값은 없습니다. | 에러 후 및 세션 종료 시 참조 |
+| **`dispatch.md`** | 에이전트를 띄우는 방법, 넘겨줄 내용, 작업을 반복하는 횟수, 결과를 합치는 방법. | 첫 에이전트를 시작하기 전 |
+| **`runtime-errors.md`** | 프로바이더 사용 한도에 걸렸을 때, 워크플로우 파일을 읽거나 쓰지 못할 때, 같은 실패가 반복될 때의 대처. | 이런 오류가 난 뒤 |
 | **`anti-ai-prose.md`** | 공유 산문 진단. | 학술 산문 감사와 번역 문체 리뷰 |
+| **`git-signals.md`** | Git 기록에서 변경이 잦은 파일, 작성자, 버그가 많은 파일, 추세, 되돌리기를 읽는 명령. | 리팩터링 대상을 고르거나 처음 보는 저장소를 살펴볼 때 |
 | **`stack-verify.schema.json`** | backend와 mobile 스택 스키마가 재사용하는 공유 `verify:` 정의. | 스택 스키마 검증 |
 | **`api-contracts/`** | 선택적으로 쓰는 컨트랙트 템플릿입니다. 프로젝트 스키마를 재사용하세요. 생성된 컨트랙트는 스킬 소스 밖에 있습니다. | 크로스 바운더리 작업 계획 시 |
 
@@ -184,20 +170,10 @@ flowchart TD
 | 리소스 | 목적 |
 |----------|---------|
 | **`result-contract.md`** | 에이전트 결과의 실행 식별자, 클레임 경로, 완료 컨트랙트. 모든 `oma agent spawn` 프롬프트에 주입되며, 네이티브 에이전트는 `oma agent begin`, `oma agent verify`, `oma agent finish`로 이를 따릅니다. |
-| **`memory-protocol.md`** | CLI 서브에이전트용 메모리 파일 형식과 연산. On Start, During Execution, On Completion 프로토콜을 설정 가능한 메모리 도구(read/write/edit)로 정의합니다. 실험 추적 확장 포함. |
-| **`event-spec.md`** | 지속 워크플로우 이벤트 컨트랙트. OMA 홈 프로필 아래 `events.jsonl`에 추가되며, `oma state get` 또는 `oma state list`로 확인합니다. |
-| **`execution-protocols/claude.md`** | Claude Code 전용 실행 패턴. 벤더가 claude일 때 `oma agent spawn`이 주입합니다. |
-| **`execution-protocols/antigravity.md`** | Antigravity CLI(`agy`) 실행 패턴. |
-| **`execution-protocols/codex.md`** | Codex CLI 전용 실행 패턴. |
-| **`execution-protocols/commandcode.md`** | CommandCode 실행 패턴. |
-| **`execution-protocols/grok.md`** | Grok 실행 패턴. |
-| **`execution-protocols/kimi.md`** | Kimi Code 실행 패턴. |
-| **`execution-protocols/kiro.md`** | Kiro 실행 패턴. |
-| **`execution-protocols/opencode.md`** | OpenCode 확장 실행 패턴. |
-| **`execution-protocols/pi.md`** | pi 확장 실행 패턴. |
-| **`execution-protocols/qwen.md`** | Qwen CLI 전용 실행 패턴. |
+| **`memory-protocol.md`** | 실행의 기록: 어떤 파일이 있고, 누가, 언제 쓰는지. 메모리 도구(read/write/edit)는 설정할 수 있습니다. |
+| **`event-spec.md`** | 워크플로우 결정을 `oma state emit`으로 기록하는 방법과 검증 방식입니다. |
 
-벤더별 실행 프로토콜은 CLI로 스폰된 에이전트에 `oma agent spawn`이 자동으로 주입합니다. 네이티브 서브에이전트는 선택된 벤더의 통합 규칙을 사용합니다.
+벤더 하나에만 필요한 내용(질문 도구나 파일 도구를 쓰는 방법 등)은 OMA 안에 들어 있습니다. `oma agent spawn`이 프롬프트에 덧붙이고, OMA가 그 벤더용으로 만드는 에이전트 파일도 이 내용으로 끝납니다.
 
 ### 조건부 리소스 (`.agents/skills/_shared/conditional/`)
 
@@ -205,9 +181,7 @@ flowchart TD
 
 | 리소스 | 트리거 조건 | 로딩 주체 |
 |----------|-------------------|-----------|
-| **`quality-score.md`** | 정의된 기준선이나 실험 비교가 필요할 때 | 오케스트레이터 (QA 에이전트 프롬프트에 전달) |
-| **`experiment-ledger.md`** | 실제 가설을 기준선이나 다른 접근 방식과 비교할 때 | 코디네이터 (공유 원장을 관리하며, 병렬 에이전트가 태스크/실행 범위 결과를 기록하면 코디네이터가 병합) |
-| **`exploration-loop.md`** | 복구가 반복해서 실패했고, 예산 범위에서 대안을 시험해 볼 가치가 있을 때 | 오케스트레이터 (인라인, 가설 에이전트 스폰 전) |
+| **`experiments.md`** | 다른 방법을 기준선과 비교하거나, 같은 실패가 반복되거나, 교훈을 남기거나 찾거나, 회고를 요청받았을 때 | 필요한 에이전트 (기록표는 코디네이터가 관리) |
 | **`diagram-engine.md`** | 워크플로우가 구조 다이어그램(아키텍처, 시퀀스, 데이터 흐름, 라이프사이클)을 출력하려 할 때 | 다이어그램을 출력하는 워크플로우 |
 
 이 리소스는 각자의 트리거 조건에 해당할 때까지 로딩이 보류됩니다. 난이도만으로는 주입되지 않습니다.
@@ -218,8 +192,8 @@ flowchart TD
 
 스킬이 컨텍스트에 들어오는 경로는 세 가지입니다. 어느 경로도 그 자체로 워크플로우를 시작하거나 위임을 승인하지 않습니다.
 
-1. **호스트 네이티브 탐색.** 스킬을 지원하는 런타임은 모든 스킬의 `name`과 `description`을 나열하고, 모델은 요청한 결과에 맞는 description을 가진 SKILL.md를 읽습니다.
-2. **OMA 키워드 힌트.** OMA가 프롬프트 훅을 설치한 곳에서는 `skill-injector`가 프롬프트를 `.agents/hooks/core/triggers.json`의 다국어 키워드와 대조하고, 최대 세 개의 SKILL.md 경로를 나열한 권고성 `[OMA SKILLS DETECTED: ...]` 노트를 추가합니다. "Build a login form with Tailwind CSS"라는 프롬프트에서는 `tailwind` 키워드만 매칭되므로 노트가 `oma-frontend`를 제안합니다.
+1. **호스트 네이티브 탐색.** 스킬을 지원하는 런타임은 설치된 스킬을 나열하고, 모델은 요청한 결과에 맞는 SKILL.md를 읽습니다. 대부분은 스킬마다 `name`과 `description`을 보여 줍니다. Codex CLI(0.176.0 이상)는 기본적으로 설명을 뺍니다. OMA는 자신이 설정하는 Codex 설정(프로젝트의 `.codex/config.toml`, 전역 설치에서는 사용자의 설정)에서 이를 끕니다(`[features]`의 `omit_skill_descriptions = false`). 직접 지정한 값은 그대로 둡니다.
+2. **OMA 키워드 힌트.** OMA가 프롬프트 훅을 설치한 곳에서는 `skill-injector`가 프롬프트를 `.agents/hooks/core/triggers.json`의 다국어 키워드와 대조하고, 최대 세 개의 SKILL.md 경로를 나열한 권고성 `[OMA SKILLS DETECTED: ...]` 노트를 추가합니다. "Build a login form with Tailwind CSS"라는 프롬프트에서는 `login form`, `with tailwind`, `css` 키워드가 매칭되므로 노트가 `oma-frontend`를 제안합니다.
 3. **명시적 호출.** `/plan`, `/review`, `/debug` 같은 슬래시 워크플로우를 쓰거나 프롬프트에서 스킬 이름을 지정하는 경우입니다.
 
 ### 결과 기준 담당
@@ -235,6 +209,9 @@ flowchart TD
 | 시스템 경계, 아키텍처 트레이드오프, ADR | oma-architecture |
 | 잘못된 동작의 진단과 수정 | oma-debug |
 | 정확성, 보안, 접근성, 성능 리뷰 | oma-qa |
+| 소스, 스킬, MCP 서버의 취약점 스캔, 침투 테스트 | oma-security |
+| 로그, 메트릭, 트레이스, 알림, SLO, 장애 진단 | oma-observability |
+| Terraform, 클라우드 리소스, IAM, CI의 클라우드 로그인 | oma-tf-infra |
 | 시각 시스템, DESIGN.md, 리디자인 방향 | oma-design |
 | 요청된 아이디어 탐색 또는 대안 탐색 | oma-brainstorm |
 | 요구사항, 의존성, 인수 기준 | oma-pm |
@@ -258,25 +235,40 @@ flowchart TD
 | 증상 | 원인 | 조치 |
 |---------|-------|------------|
 | `[OMA SKILLS DETECTED]` 노트가 아예 없음 | 프롬프트가 `/`로 시작하거나, 세션에서 [지속 워크플로우](../getting-started/glossary.md#persistent-workflow)가 활성 상태이거나, 메시지가 중계된 에이전트 메시지임 | 정상 동작입니다. 워크플로우가 컨텍스트를 관리합니다. 스킬이 필요하면 이름을 지정하세요 |
-| 기대한 스킬이 노트에 없음 | 상위 3개 매칭만 표시됨 (매칭된 키워드당 10점) | 더 구체적인 용어를 쓰거나 스킬 이름을 지정하세요 |
+| 기대한 스킬이 노트에 없음 | 상위 3개 매칭만 표시됨 (매칭된 키워드당 10점, 더 긴 매칭 안에 든 키워드는 세지 않음) | 더 구체적인 용어를 쓰거나 스킬 이름을 지정하세요 |
 | 앞서 제안된 스킬이 다시 제안되지 않음 | SKILL.md 경로는 세션당 한 번만 제안되며, `.agents/state/skill-sessions.json`의 기록은 새 제안 없이 한 시간이 지나면 만료됨 | 앞선 제안이 여전히 유효합니다 |
 | 키워드가 무시됨 | 코드 펜스, 백틱, 큰따옴표 안의 텍스트는 매칭 전에 제거됨 | 용어를 일반 텍스트로 언급하세요 |
-| oma-academic-writing, oma-docs, oma-explanation, oma-scholar, oma-skill-creation이 전혀 제안되지 않음 | 이 스킬들은 `triggers.json`에 키워드가 없음 | `/docs`나 `/explain`을 쓰거나 스킬 이름을 지정하세요. 호스트 탐색은 여전히 이 스킬들의 description을 봅니다 |
 | 힌트가 관련 없는 스킬을 가리킴 | 매칭은 키워드 기반이며 권고일 뿐임 | 원하는 결과를 명시하세요. 노트는 모델에게 판단해서 적용하라고 안내합니다 |
+
+---
+
+## 다른 저장소의 스킬 {#skills-from-other-repositories}
+
+OMA 스킬 중 일부는 작업의 일부를 다른 프로젝트의 스킬에 맡깁니다. 예를 들어 편집 가능한 PowerPoint 파일은 [ppt-master](https://github.com/hugohe3/ppt-master)가, 대화형 다이어그램은 [archify](https://github.com/tt-a1i/archify)가 만듭니다. OMA에는 이 스킬들의 사본이 들어 있지 않습니다. 에이전트는 다음 순서로 찾아 먼저 나온 것을 씁니다.
+
+1. 런타임에 설치된 사본. 버전은 사용자가 설치한 그대로입니다.
+2. OMA가 검토한 버전. [skills CLI](https://github.com/vercel-labs/skills)가 해당 작업에만 불러오며, 아무것도 설치하지 않습니다.
+
+OMA 메인테이너가 저장소마다 커밋 하나를 읽고, 에이전트는 정확히 그 커밋을 불러옵니다. 그 뒤에 다른 프로젝트에서 바뀐 내용은 OMA 릴리스가 받아들여야 전달됩니다. 전체 목록은 [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts)에 있습니다.
+
+세 가지는 방식이 다릅니다.
+
+- **last30days**는 설치합니다. `oma market update`가 먼저 묻고 검토된 버전을 설치합니다. [시장 조사](../guide/market-research.md)를 참고하세요.
+- **Understand-Anything**은 플러그인 전체가 있어야 실행됩니다. 에이전트는 설치된 플러그인을 쓰고, 없으면 동의를 받은 뒤 검토된 버전을 내려받아 빌드합니다. [코드 설명서](../guide/code-explainer.md)를 참고하세요.
+- **HyperFrames**는 항상 최신 릴리스를 쓰므로 스킬도 그에 맞아야 합니다. `oma video doctor --install`이 최신 버전의 스킬을 설치합니다. [영상 생성](../guide/video-generation.md)을 참고하세요.
+
+skills CLI는 [skills.sh](https://www.skills.sh)의 보안 감사에서 critical로 평가된 스킬을 거부합니다. 그러면 에이전트가 지적 내용을 보여 주고, 사용자가 동의해야만 그 스킬을 불러옵니다. `DISABLE_TELEMETRY`나 `DO_NOT_TRACK`이 설정되어 있으면 skills CLI는 이 확인을 건너뜁니다. OMA는 oma-config의 `telemetry`가 `true`가 아니면 Claude Code에 `DISABLE_TELEMETRY`를 설정합니다.
 
 ---
 
 ## 토큰 절약 계산 {#token-savings-math}
 
-절약을 주장하기 전에 컨텍스트 비용을 측정하세요. simple, medium, complex라는 단어는 서로 다른 두 가지 대상에 쓰입니다:
-
-- **스크립트 시나리오**(`routed`, `simple`, `medium`, `complex`, `all`)는 `scripts/measure-skill-context.ts`가 출력하는 누적 파일 크기 비교입니다. 로딩 정책이 아니며, `all`은 상한일 뿐입니다.
-- **로더 난이도**(Simple, Medium, Complex)는 CLI 디스패치가 주입하는 컨텍스트의 소프트 예산을 정합니다. [태스크별 리소스 로딩](#resource-loading-by-task)을 참고하세요.
+절약을 주장하기 전에 컨텍스트 비용을 측정하세요. `scripts/measure-skill-context.ts`가 출력하는 시나리오(`routed`, `simple`, `medium`, `complex`, `all`)는 누적 파일 크기 비교이며 로딩 정책이 아닙니다. `all`은 상한일 뿐입니다.
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 이 스크립트는 UTF-8 바이트를 4로 나눈 추정치를 보고합니다. `routed`는 엔트리만 포함하고, `simple`, `medium`, `complex`는 비교를 위해 가상의 프로토콜, 예제, 스택 파일을 더합니다. 이 이름은 스크립트 호환성을 위해 유지한 것이며, 미리 로딩하라는 지시가 아닙니다. 새로 받은 체크아웃에서는 플랫폼 시드 하나를 크기 대리 지표로 쓸 수도 있으며, 모든 플랫폼을 로딩하지는 않습니다.
@@ -285,11 +277,11 @@ oma agent context backend --difficulty Medium
 
 ## 태스크별 리소스 로딩 {#resource-loading-by-task}
 
-어떤 난이도든 담당 스킬에서 시작합니다. 그래프는 레퍼런스 인덱스이며, 인접해 있다고 해서 다른 전문 스킬, 에러 플레이북, 조건부 실험 워크플로우를 로딩해도 되는 것은 아닙니다.
+로딩은 담당 스킬에서 시작합니다. 그래프는 레퍼런스 인덱스이며, 인접해 있다고 해서 다른 전문 스킬, 에러 플레이북, 조건부 실험 워크플로우를 로딩해도 되는 것은 아닙니다.
 
-로더는 Simple / Medium / Complex에 각각 추정 토큰 1,500 / 4,000 / 8,000의 소프트 예산을 적용합니다. 예산을 초과하는 엔트리는 그대로 유지하고 초과분을 보고합니다. 보조 레퍼런스는 태스크 트리거가 확정된 뒤 명시적으로 선택하지 않는 한 계속 보류됩니다. 필수 엔트리를 관련 없는 더 작은 문서로 대체하는 일은 없습니다.
+담당 SKILL.md는 전부 주입되고, 나머지 레퍼런스는 보류 경로로 나열되어 각 트리거가 적용될 때 읽습니다. `--difficulty`는 주입되는 파일을 바꾸지 않습니다. 출력에 스킬이 예산을 넘었다고 표시하는 크기(Simple / Medium / Complex에 추정 토큰 1,500 / 4,000 / 8,000)만 정합니다.
 
-검증은 태스크의 위험도와 프로젝트 요구 사항에 맞춰 수행합니다. 난이도 레이블이 있다고 해서 전체 테스트 스위트나 고정된 사전 점검 응답이 필요한 것은 아니며, 이미 승인된 작업을 다시 승인받아야 하는 것도 아닙니다.
+검증은 태스크의 위험도와 프로젝트 요구 사항에 맞춰 수행합니다.
 
 ## 컨텍스트 로딩 태스크 맵 (에이전트별)
 
@@ -342,7 +334,7 @@ oma agent context backend --difficulty Medium
 | 성능 리뷰 | checklist.md (Performance 섹션) |
 | 접근성 리뷰 | checklist.md (Accessibility 섹션) |
 | 전체 감사 | checklist.md (전체 섹션). 표준 기반 리뷰를 요청하면 iso-quality.md 추가 |
-| 정의된 지표 비교 | quality-score.md (조건부) |
+| 정의된 지표 비교 | experiments.md (조건부) |
 
 ---
 
@@ -350,7 +342,7 @@ oma agent context backend --difficulty Medium
 
 오케스트레이터가 서브에이전트 프롬프트(`oma-orchestration/resources/subagent-prompt-template.md`)를 작성할 때는 태스크 데이터만 제공합니다. 에이전트 역할, 태스크 ID, 워크스페이스, 허용 경로, 태스크 설명, 인수 기준, 로딩 조건이 붙은 태스크 레퍼런스, 중요한 제약 조건이 여기에 해당합니다.
 
-- CLI 디스패치에서는 `oma agent spawn`이 이미 `execution-policy.md`, `result-contract.md`, 벤더 실행 프로토콜, 담당 SKILL.md를 주입하므로 프롬프트에서 반복하지 않습니다.
+- CLI 디스패치에서는 `oma agent spawn`이 이미 `execution-policy.md`, `result-contract.md`, 담당 SKILL.md를 주입하므로 프롬프트에서 반복하지 않습니다.
 - 네이티브 디스패치에서는 런타임이 제공하지 않았다면 이 파일들과 담당 스킬의 경로를 전달합니다.
 - 에러 플레이북 섹션은 실패가 관찰된 뒤에만, `runtime/memory-protocol.md`는 에이전트가 영속 태스크 상태를 조율하거나 재개할 때만 추가합니다.
 

@@ -32,10 +32,10 @@
  * they have none yet.
  *
  * Reads STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET from the environment — the
- * same test-mode Stripe secret already used to test every preview
+ * preview-scoped test-mode Stripe credentials the preview runtime uses
  * (KE2E_STRIPE_SECRET_KEY / KE2E_STRIPE_WEBHOOK_SECRET on the preview runtime
- * allowlist). No new secret; preview-subscribe.sh sources them from the
- * repo's own dotenvx-encrypted apps/api/.env.staging.
+ * allowlist). preview-subscribe.sh requires PREVIEW_STRIPE_TEST_* project
+ * secrets; it never falls back to staging.
  */
 import { Client } from '../../../../tests/src/core/client';
 import { subscribe } from '../../../../tests/src/fixtures/billing';

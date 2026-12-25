@@ -69,6 +69,54 @@ raw runs are ignored. See `docs/codex-behavior-evals.md` for isolation, evidence
 limitations, and authentication. Never run live evaluation as an implicit offline
 validation step. The historical Anthropic runner remains separate.
 
+## Real PR comparisons
+
+The [PR30 study kit](../evals/pr30/README.md) freezes 30 upstream pull requests and a paired Review/Test grading protocol for 3.1 development. Its offline checks supply no model results.
+
+[Hard12](../evals/hard12/README.md) evaluates the second 3.1 candidate on disjoint repositories with multi-path contracts and partial assertions. Keep its results separate from PR30.
+
+[Open18](../evals/open18/README.md) separates open correctness discovery
+from excerpt detection. Keep private witnesses out of diagnostic inputs.
+
+[Deep12](../evals/deep12/README.md) tests state-dependent discovery,
+pooled input and Test fallback after Open18. Preserve the distinction
+between a served guide, a complete read and a correct answer.
+
+[State12](../evals/state/README.md) scores distinct mechanisms within
+a patch, cross-file state effects and bounded clean controls. Check pooled
+input separately from cache savings and per-assertion Test results.
+
+[Transfer18](../evals/transfer/README.md) uses different PRs from the
+State12 repositories. Check complete multi-defect discovery and state
+traces separately. Split standard Test input from short excerpts.
+
+[Fresh12](../evals/fresh/README.md) uses three new repositories. Check
+control alarms, failure stages, paired Test losses and pooled tokens for
+mixed or incomplete excerpts against the frozen criteria.
+
+[Gate18](../evals/gate/README.md) expands to three further repositories.
+Check both state and return-value traces, strict paired Test losses and
+guide calls alongside pooled input, including cached tokens.
+
+[Persist24](../evals/persist/README.md) doubles the initial control count
+from Gate18 and pairs four multi-defect cases with cross-file state traces.
+Check the ten standard inspections separately from the pooled totals.
+[Holdout32](../evals/holdout/README.md) separates disk persistence from
+in-process reuse and checks denial counts and paired Test outcomes.
+[Final36](../evals/final36/README.md) checks three persistent cache paths
+and separates paired assertion judgments from probe effectiveness.
+[Recheck42](../evals/recheck42/README.md) covers persisted JSON, legacy
+readers, independent callbacks and negative controls on six new repositories.
+[Storage48](../evals/storage48/README.md) checks SQLite and disk cache
+state, executable AST controls and paired Test outcomes on five new repositories.
+[Behavior54](../evals/behavior54/README.md) checks observable changes in
+clean controls, cross-file persistence and independent Test assertions.
+[Paths62](../evals/paths62/README.md) covers multi-path preflight, replay files, SQLite,
+directory creation and a separate vocabulary control series.
+[Cross72](../evals/cross72/README.md) checks macOS and Linux controls, ambient locale
+counterexamples, SQL and document sessions, spreadsheet cells and capped reads.
+Its Registry28 supplement measures style and lexer registration separately.
+
 ## Parser-Fidelity Benchmark
 
 `evals/benchmark-corpus.json` is a FROZEN corpus of 30 real, model-generated reports (one per curated sample, across all six modes) each paired with an independently-graded finding inventory. `scripts/benchmark.mjs` (`npm run benchmark`) runs the shipped parser (`report-parse.mjs` / `sarif.mjs`) against it and reports severity-count fidelity, risk-code precision/recall, and SARIF validity; `npm test` guards the same as a deterministic regression. This is distinct from the eval suite: it benchmarks the **parser/SARIF plumbing**, not model judgment. The corpus is a frozen artifact — regenerate it only by re-running the generation workflow and hand-checking the new ground truth; do NOT hand-edit `report` or `truth` to make a failing parser pass.

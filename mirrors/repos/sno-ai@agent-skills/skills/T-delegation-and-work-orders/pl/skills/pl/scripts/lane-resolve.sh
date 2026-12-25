@@ -29,6 +29,15 @@ fi
 REGISTRY="${PL_REGISTRY:-$HOME/.local/state/pl-registry.tsv}"
 COS_CLAIM="${PL_COS_CLAIM:-$cos_dir/scripts/cos-claim.sh}"
 
+# The Reach form of a repository name: lowercase, with "-" for what an address cannot hold.
+# Letters outside ASCII are dropped, so a checksum keeps two such names apart.
+seat_name() {
+  local seat
+  seat="$(printf '%s' "$1" | LC_ALL=C tr 'A-Z' 'a-z' | LC_ALL=C tr -cd ' -~' | LC_ALL=C tr -c 'a-z0-9-' '-' | sed 's/^-*//')"
+  [[ -z "$(printf '%s' "$1" | LC_ALL=C tr -d ' -~')" ]] || seat="${seat:+$seat-}$(printf '%s' "$1" | cksum | cut -d' ' -f1)"
+  printf '%s\n' "$seat"
+}
+
 repo=""
 lane="${PL_LANE:-}"
 field="all"
@@ -56,6 +65,8 @@ esac
   printf 'lane-resolve: no registry at %s\n' "$REGISTRY" >&2; exit 65; }
 
 [[ -n "$repo" ]] || repo="$PWD"
+# A path anywhere inside a git checkout names that checkout; a bare name is taken as given.
+[[ "$repo" != */* || ! -d "$repo" ]] || repo="$(git -C "$repo" rev-parse --show-toplevel 2>/dev/null || printf '%s' "$repo")"
 repo="$(basename -- "$repo")"
 
 [[ -x "$COS_CLAIM" ]] || {
@@ -104,7 +115,7 @@ esac
 
 # An unclaimed lane is not an error — it means the owner supervises it until a COS claims it.
 case "$r_cos" in
-  cos/*) cos_addr="cos.${r_cos#cos/}@$(hostname)" ;;
+  cos/*) cos_addr="cos.$(seat_name "${r_cos#cos/}")@$(hostname | tr '[:upper:]' '[:lower:]')" ;;
   *)
     # Only the fields that print the supervisor address need the owner's address.
     [[ "$field" != cos_addr && "$field" != all ]] || [[ -n "${SNO_OWNER_ADDR:-}" ]] || {

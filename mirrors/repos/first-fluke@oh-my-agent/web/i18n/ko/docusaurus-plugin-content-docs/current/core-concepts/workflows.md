@@ -15,11 +15,11 @@ description: OMA 워크플로우 레퍼런스입니다. 슬래시 명령, 지속
 |---|---|---|
 | [`/oma-mode`](#oma-mode) | 자율 모드: 목표를 말하면 경로를 고르고 실행하며, 목표를 달성할 때까지 계속 진행 | 예 |
 | [`/work`](#work) | 한 번의 실행으로 끝내는 멀티 도메인 구축: 계획을 불러오거나 PM이 새로 작성, 태스크별 체크가 붙은 병렬 구현, QA 리뷰, 수정 루프 | 예 |
-| [`/ultrawork`](#ultrawork) | 12개의 격리된 리뷰 스텝을 포함한 5단계 품질 워크플로우 | 예 |
+| [`/ultrawork`](#ultrawork) | 변경에 필요한 만큼, 최대 10개의 격리된 리뷰를 하는 5단계 품질 워크플로우 | 예 |
 | [`/plan`](#plan) | 의존성과 API 컨트랙트를 포함한 PM 태스크 분해 | 아니오 |
 | [`/brainstorm`](#brainstorm) | 기획 전 디자인 우선 아이디어 탐색 | 아니오 |
 | [`/architecture`](#architecture) | 아키텍처 결정, 리뷰, ADR | 아니오 |
-| [`/deepinit`](#deepinit) | 기존 코드베이스용 AGENTS.md, ARCHITECTURE.md, `docs/` 생성 | 아니오 |
+| [`/deepinit`](#deepinit) | 기존 코드베이스용 AGENTS.md 작성 (다른 하네스 문서는 요청할 때) | 아니오 |
 | [`/review`](#review) | 보안, 성능, 접근성, 코드 품질 QA 리뷰 | 아니오 |
 | [`/security`](#security) | 소스, 에이전트 스킬, MCP 구성 요소의 보안 스캔, 발견 사항 검증, CI 게이트 | 아니오 |
 | [`/debug`](#debug) | 회귀 테스트를 포함한 버그 진단과 수정 | 아니오 |
@@ -59,9 +59,9 @@ description: OMA 워크플로우 레퍼런스입니다. 슬래시 명령, 지속
 
 ## 지속 워크플로우 {#persistent-workflows}
 
-지속 워크플로우는 모든 태스크가 완료될 때까지 계속 실행됩니다. `.agents/state/`에 상태를 유지하고, 명시적으로 비활성화될 때까지 매 사용자 메시지에 `[OMA PERSISTENT MODE: ...]` 컨텍스트를 재주입합니다.
+지속 워크플로우는 모든 태스크가 완료될 때까지 계속 실행됩니다. `.agents/state/`에 상태를 유지하고, 에이전트가 일찍 멈추려 하면 Stop 훅이 다시 작업으로 돌려보냅니다.
 
-지속 모드는 **명시적 호출**, 즉 워크플로우의 슬래시 커맨드(`/ultrawork`, 또는 `/oma:ultrawork` 같은 네임스페이스 형식)나 평문으로 쓴 워크플로우 자체의 이름으로 호출할 때만 시작됩니다(`triggers.json`의 `explicit` 목록: "oma-mode", "ultrawork"/"ulw", "work mode"/"work workflow"). 키워드 훅은 그 밖의 문장으로는 워크플로우를 열지 않습니다.
+지속 모드는 **명시적 호출**, 즉 워크플로우의 슬래시 커맨드(`/ultrawork`, 또는 `/oma:ultrawork` 같은 네임스페이스 형식)나 워크플로우를 그 이름으로 부르는 문장("oma-mode", "ultrawork"/"ulw", "work mode"/"work workflow", "work 모드", "oma 모드", "울트라워크")으로만 시작됩니다. 이름을 언급만 하는 문장("work mode 버튼 추가해줘", "oma-mode 상태 파일 지워줘")이나 그 밖의 문장으로는 아무것도 시작되지 않습니다.
 
 ### /oma-mode
 
@@ -72,14 +72,14 @@ description: OMA 워크플로우 레퍼런스입니다. 슬래시 명령, 지속
 **트리거 키워드:**
 | 언어 | 키워드 |
 |----------|----------|
-| 명시적 호출 (지속) | "oma-mode" |
+| 명시적 호출 (지속) | "oma-mode", "oma mode", "oma 모드" |
 
 **단계:**
 1. **Step 1 (목표 읽기):** 원하는 결과, 명시적인 선택이나 한도, 그리고 종료 조건을 파악합니다. 종료 조건은 각각 judge가 실행할 수 있는 검증을 담은 완료 기준(사용자가 지정한 검사, 없으면 설명한 동작에서 도출한 검사)으로 작성하며, 첫 경로를 실행하기 전에 고정합니다.
-2. **Step 2 (경로 선택):** 처음으로 일치하는 행을 적용합니다. 이름으로 지정한 워크플로우나 스킬, 질문에는 읽기 전용 답변, 잘못된 동작에는 `/debug`, 리뷰에는 `/review`, 계획만 필요하면 `/plan`, 해당 결과를 담당하는 다른 워크플로우, 명시적으로 요청한 경우에만 `/ultrawork`, 미지수가 많아 사전 계획을 믿고 밀기 어려운 대규모·횡단 변경에는 **Open-ended**(`open-ended-protocol.md`로 가장 위험한 미지수 우선 검증, 검증 하네스 선구축, 독립 착지 단위 분해), 에이전트 하나로 끝낼 수 있는 변경에는 담당자 하나(담당 스킬의 스페셜리스트 서브에이전트, 해당 역할이 없으면 이 세션), 여러 스페셜리스트가 각자 독립적으로 만들 수 있는 부분으로 나뉘거나 단일 에이전트 컨텍스트에 담기지 않는 변경에는 `/work` 순입니다. `/work`를 사용할 수 없으면 변경은 담당 스킬로 보냅니다.
+2. **Step 2 (경로 선택):** 처음으로 일치하는 행을 적용합니다. 이름으로 지정한 워크플로우나 스킬, 질문에는 읽기 전용 답변, 잘못된 동작에는 `/debug`, 리뷰에는 `/review`, 계획만 필요하면 `/plan`, 해당 결과를 담당하는 다른 워크플로우, 명시적으로 요청한 경우에만 `/ultrawork`, 미지수가 많아 사전 계획을 믿고 밀기 어려운 대규모·횡단 변경에는 **Open-ended**(`open-ended-protocol.md`로 가장 위험한 미지수 우선 검증, 검증 하네스 선구축, 독립 착지 단위 분해), 요청이 팀이나 병렬 실행을 원하거나 에이전트 하나로 끝낼 수 없는 변경(컨텍스트에 담기지 않거나 병렬로 일할 별도 담당자가 필요한 경우)에는 `/work`, 그 밖의 변경에는 담당자 하나(담당 스킬을 모두 가진 역할의 스페셜리스트 서브에이전트, 없으면 `engineer`, 요청이 내용을 전부 정한 변경이거나 서브에이전트를 띄울 수 없으면 이 세션) 순입니다. `/work`를 사용할 수 없으면 변경은 담당 스킬로 보냅니다.
 3. **Step 3 (알림과 기록):** `Route:` 줄 하나를 출력하고 선택 내용을 라우팅 결정으로 기록합니다. 확인을 기다리지 않습니다.
 4. **Step 4 (실행):** 선택한 워크플로우, Open-ended 시퀀스 또는 스킬을 변경 없이 그대로 따릅니다. 작업이 다른 행에 해당하는 것으로 드러나면 새 `Route:` 줄을 출력하고 경로를 바꿉니다. 경로의 각 단계나 단위는 이름 그대로 task list에 복사되고, 완료 또는 사유를 붙인 건너뜀으로 표시됩니다.
-5. **Step 5 (판정과 계속):** 새 컨텍스트로 별도 디스패치된 judge가 모든 기준의 검증을 실행하고 PASS, FAIL, REGRESSED 또는 BLOCKED를 기록합니다. 모두 PASS이면 실행을 마칩니다. FAIL이나 REGRESSED 기준이 있으면 남은 작업만 대상으로 다음 반복을 시작합니다. 실행은 5회 반복 뒤, 또는 경로가 자체 시도 예산, 비용 한도, 기한에 도달하면 멈춥니다. 이 모드는 그 한도를 넘기려고 다른 경로를 시작하지 않습니다. 각 판정 뒤에는 `oma verify judge`가 아티팩트를 확인합니다. 보고서는 증거가 현재 워크스페이스와 일치하는 완료된 `qa-reviewer` 실행 영수증에 묶여 있거나, 인라인 폴백이 기록되어 있어야 합니다. 이 확인에 실패한 반복은 판정된 것으로 보지 않습니다.
+5. **Step 5 (판정과 계속):** 새 컨텍스트로 별도 디스패치된 judge가 모든 기준의 검증을 실행하고 PASS, FAIL, REGRESSED 또는 BLOCKED를 기록합니다. 모두 PASS이면 실행을 마칩니다. FAIL이나 REGRESSED 기준이 있으면 남은 작업만 대상으로 다음 반복을 시작합니다. 실행은 5회 반복 뒤(그 이후 반복은 `oma verify judge`가 실패 처리), 또는 경로가 자체 시도 예산, 비용 한도, 기한에 도달하면 멈춥니다. 이 모드는 그 한도를 넘기려고 다른 경로를 시작하지 않습니다. 각 판정 뒤에는 `oma verify judge`가 아티팩트를 확인합니다. 보고서는 증거가 현재 워크스페이스와 일치하는 완료된 `judge` 실행 영수증에 묶여 있거나, 인라인 폴백이 기록되어 있어야 합니다. 이 확인에 실패한 반복은 판정된 것으로 보지 않습니다.
 6. **Step 6 (보고):** 거친 경로, 변경 사항, 각 기준의 최종 상태와 judge의 근거, 남은 작업을 `anti-ai-prose.md` 기준에 맞춰 군더더기 없는 직접적인 문장으로 보고합니다. 그런 다음 세션이 멈출 수 있도록 지속 모드를 종료합니다. 보고서에는 마지막 `oma verify judge` 실행이 출력한 경고를 모두 싣습니다. judge가 구현자와 같은 벤더·모델로 실행된 경우의 경고도 포함합니다.
 
 **사용 시기:** 워크플로우를 고르는 대신 목표를 맡기고 싶을 때 사용합니다. 네이티브 `/goal` 루프가 있는 호스트(Claude Code, Codex CLI 등)에서는 종료 조건을 `/oma-mode` judge 보고서가 모든 기준을 통과하는 상태로 지정해 `/goal`로 바깥쪽 재시도를 구동할 수 있습니다. 게시, 배포, 파괴적 작업, 명시한 예산을 넘는 지출, 빌드에는 여전히 사용자의 승인이 필요합니다.
@@ -95,39 +95,36 @@ description: OMA 워크플로우 레퍼런스입니다. 슬래시 명령, 지속
 **트리거 키워드:**
 | 언어 | 키워드 |
 |----------|----------|
-| 명시적 호출 (지속) | "work mode", "work workflow" |
+| 명시적 호출 (지속) | "work mode", "work workflow", "work 모드", "work 워크플로우" |
 
 단독으로 쓴 "work"는 일상적인 어휘("Does this work on Windows?")이므로 트리거가 아닙니다. "step by step"과 그 번역어도 이 워크플로우를 시작하지 않습니다.
 
 **단계:**
-1. **Step 0 (준비):** 컨텍스트 로딩 가이드, 메모리 프로토콜, 협업 정책을 읽습니다. 벤더와 Orca 세션 여부를 감지합니다. 호출한 워크플로우의 세션 ID를 재사용하거나 새 ID(`YYYYMMDD-HHmmss`)를 생성합니다.
-2. **Step 1 (계획 로딩/생성):** `.agents/results/plan-{sessionId}.json`을 확인하고, 없으면 가장 최근의 `plan-*.json`을 확인합니다. 계획이 없거나 태스크별 에이전트, 우선순위 티어, 의존성, 인수 기준이 빠져 있으면 같은 세션 ID로 `/plan`을 실행해 계획을 생성합니다. 계획을 제시하고 기존 승인을 재사용하며, 중요한 미결정 사항이나 새로운 승인이 필요한 경우에만 확인합니다.
-3. **Step 2 (세션 초기화):** `oma-config.yaml`을 로딩하고 에이전트별 벤더와 모델을 결정합니다. 태스크마다 설치된 스킬의 인텐트 시그니처와 태스크를 대조해 필요한 스킬 레퍼런스를 선택합니다. 확실하게 일치하는 스킬 하나면 충분합니다. 태스크는 `task-board-{sessionId}.md`에 기록하고, Orca 세션 안에서는 의존성이 지정된 Orca Task로 기록합니다.
-4. **Step 3 (에이전트 스폰):** 우선순위 티어마다(티어 1부터) Dispatch Rule에 따라 에이전트를 디스패치합니다. Orca 세션 안에서는 Orca 워커, 그 밖에서는 현재 런타임과 대상 벤더가 일치하면 네이티브 서브에이전트, 나머지는 `oma agent spawn`입니다. 각 에이전트는 자신의 태스크, API 컨트랙트, 로딩 조건이 붙은 선택된 레퍼런스를 받습니다.
-5. **Step 4 (모니터링):** Orca 안에서는 코디네이터가 턴을 끝내고, 워커가 보고하거나 질문하면 Orca가 코디네이터를 깨웁니다. 그 밖에서는 호스트의 완료 알림을 우선 사용하고, 없으면 `oma agent status`와 변경된 실행 범위 `progress-*` 파일을 상한이 있는 백오프로 폴링합니다.
-6. **Step 5 (검증과 QA 리뷰):** 완료된 에이전트마다 기계적 자체 점검(lint, typecheck, 테스트, diff 범위, 최대 3사이클)을 실행하고, 이어서 `verify.sh {agent-type} {workspace}`(backend, frontend, mobile, qa, debug, pm. 그 밖의 에이전트 유형은 `SKIP`으로 기록)를 실행한 뒤, 보안(OWASP), 성능, 접근성, 코드 품질에 대한 QA 교차 리뷰를 진행합니다. 최초 시도, 재시도, 가설은 모두 같은 통합 복구 예산(`max_attempts`, 최초 시도 포함 기본 3)을 소비합니다.
-7. **Step 6 (반복):** CRITICAL과 HIGH 발견 사항마다 조치 선택을 기록하고 담당 에이전트에게 수정을 보냅니다(수정 사이클 최대 5회). `session.quota_cap`은 `oma agent spawn` 실행에 대해서만 루프를 일찍 끝내며, Orca 워커는 세지 않습니다. 반응적 수정이 실패하고 예산이 남아 있으면 Exploration Loop를 한 라운드 실행합니다.
-8. **Step 7 (최종 보고):** 설정된 경우 문서를 검증(`docs.auto_verify`)한 뒤, completed, partial, failed 태스크를 담은 세션 요약을 제시합니다.
+1. **Step 0 (팀이 필요한가):** 에이전트 하나로 끝낼 수 있고 팀을 요청하지 않았다면 담당 스킬이나 역할이 바로 처리합니다. 세션도, 계획도, 기록도 만들지 않습니다.
+2. **Step 1 (계획):** 이번 실행의 [세션 ID](../guide/multi-agent-project.md#session-id-strategy) 하나를 정합니다. 호출자의 ID, 중단된 실행의 ID, 훅의 `sid`, 또는 새 ID입니다. `.agents/results/plan-{sessionId}.json`을 씁니다. 다른 계획은 사용자가 지정했거나 목표가 이 요청과 같을 때만 씁니다. 없으면 `/plan`으로 만듭니다. 모든 태스크에는 에이전트, 우선순위 티어, 의존성, 인수 기준이 있어야 합니다. 계획을 보여 주고, 빠진 결정이나 권한만 묻습니다.
+3. **Step 2 (시작):** 태스크마다 스킬 레퍼런스를 고르고, 태스크를 `task-board-{sessionId}.md`나 Orca Tasks에 기록한 뒤, 의존성이 끝난 태스크를 모두 시작합니다. Orca 안에서는 Orca 워커로, 이 세션이 그 역할의 CLI로 네이티브 서브에이전트를 띄울 수 있으면 그것으로, 그 밖에는 `oma agent spawn`으로 띄웁니다.
+4. **Step 3 (대기):** 에이전트가 끝났다는 알림을 기다립니다. 호스트가 알림을 보내지 않을 때만 간격을 늘려 가며 `oma agent status`로 확인합니다.
+5. **Step 4 (검사):** 끝난 태스크마다 계획의 필수 검사가 담긴 receipt, 범위·비밀 값·역할별 항목을 보는 `oma verify agent`, 함께 쓰는 API 계약을 확인합니다.
+6. **Step 5 (병합):** `oma run merge`가 별도 worktree에서 한 작업을 의존성 순서대로 병합하고, 합친 상태를 한 번 검사합니다. 사용자의 브랜치에 커밋을 쓰는 일이므로, 첫 worktree를 만들기 전에 한 번 묻습니다. 다음 티어는 그 커밋에서 시작합니다.
+7. **Step 6 (리뷰):** QA 에이전트 하나가 합친 결과의 보안(OWASP), 성능, 접근성, 코드 품질을 리뷰합니다. `WARNING`은 MEDIUM 지적만 있다는 뜻이며 통과로 봅니다. 지적은 보고서에 적습니다.
+8. **Step 7 (수정):** CRITICAL과 HIGH 지적마다 결정을 기록하고, 코드를 맡은 에이전트에게 수정을 보냅니다. 시도는 태스크당 모두 3회(또는 `max_attempts`), 리뷰는 변경당 2라운드입니다. `session.quota_cap`은 `oma agent spawn` 실행만 세고 Orca 워커는 세지 않습니다.
+9. **Step 8 (보고):** `docs/plans/work/`의 진행표를 고치고, 선택적으로 문서를 검증한 뒤(`docs.auto_verify`), 완료·부분 완료·실패한 것을 정리합니다.
 
 ```mermaid
 flowchart TD
-  S1{"Step 1: 사용할 수 있는 plan JSON이 있는가?"} -->|아니오| MK["같은 세션 ID로 /plan 실행해 계획 생성"]
-  S1 -->|예| S2
-  MK --> S2["Step 2: 세션 ID, 태스크 레퍼런스, 태스크 보드 또는 Orca Task"]
-  S2 --> S3["Step 3: 우선순위 티어별 디스패치(티어 1부터). Orca 워커, 네이티브 서브에이전트, 또는 oma agent spawn --task-id"]
-  S3 --> S4["Step 4: Orca 호출이나 완료 알림 대기. 폴링은 spawn 폴백에서만"]
-  S4 --> SC["Step 5: 기계적 자체 점검, 최대 3사이클"]
-  SC --> VS{"verify.sh, 지원하지 않는 에이전트 유형은 SKIP"}
-  VS -->|"PASS 또는 SKIP"| QA{"QA 교차 리뷰"}
-  QA -->|"FAIL: 발견 사항을 에이전트에게 반환"| SC
-  QA -->|PASS| S6["claim 수집, QA verdict emit 후 검증"]
-  S6 --> S7(["Step 7: 최종 보고"])
-  VS -->|FAIL| CL{"실패 분류"}
-  CL -->|"워크플로우 증거"| EV(["메타데이터 전용 복구 1회, 그래도 실패하면 partial로 인계"])
-  CL -->|제품| BG{"max_attempts에 시도가 남았는가?"}
-  BG -->|"예: 오류 컨텍스트로 재시도하거나 2-3개 가설 라운드"| S3
-  BG -->|아니오| STOP(["부분 증거 보존. partial 또는 failed 보고"])
-  QA -.->|"리뷰 한도 도달"| STOP
+  T{"Step 0: can one agent finish it?"} -->|yes| SOLO(["Owning skill or role; no session, plan, or notes"])
+  T -->|no| P["Step 1: take the plan of this request, or create it with /plan"]
+  P --> D["Step 2: start every task whose dependencies are done; Orca worker, native subagent, or oma agent spawn --task-id"]
+  D --> W["Step 3: wait for the message of each agent"]
+  W --> C{"Step 4: receipt, oma verify agent, API contracts"}
+  C -->|pass| M["Step 5: merge the worktrees of the tier, check once"]
+  M -->|"tasks left"| D
+  M -->|"no task left"| Q{"Step 6: one QA review of the merged result"}
+  Q -->|"PASS or WARNING"| R(["Step 8: update the tracker, final report"])
+  Q -->|"FAIL: CRITICAL or HIGH"| L{"Step 7: attempt and review round left?"}
+  C -->|fail| L
+  L -->|"yes: fix the cause, or try two hypotheses"| D
+  L -->|no| STOP(["keep the results; report partial or failed"])
 ```
 
 **Orca 안에서:** 세션이 [Orca](https://github.com/stablyai/orca) 안에서 실행되면(환경에 `ORCA_CLI_COMMAND` 또는 `ORCA_TERMINAL_HANDLE`이 있음) 모든 에이전트는 `orca orchestration worker-start --agent <vendor>`로 시작하는 Orca 워커이며, Orca에 설치된 어떤 벤더로도 실행할 수 있습니다. 각 워커는 자신의 `oma agent begin`/`verify`/`finish` 실행 기록을 남기고, QA 워커는 지시문으로만 읽기 전용이 됩니다. [병렬 실행](./parallel-execution.md#inside-orca)을 참조하세요.
@@ -141,66 +138,61 @@ flowchart TD
 
 ### /ultrawork
 
-**설명:** 품질에 초점을 둔 워크플로우입니다. 5단계, 17개 스텝, 그 중 12개가 별도 리뷰 스텝이며 모든 단계에는 진행 전 통과해야 하는 게이트가 있습니다.
+**설명:** 품질에 초점을 둔 워크플로우입니다. `/work`에 격리된 리뷰를 변경에 필요한 만큼, 최대 10개까지 더한 것으로, 5단계입니다. 모든 단계에는 진행 전 통과해야 하는 게이트가 있습니다.
 
 **지속:** 예. 상태 파일: `.agents/state/ultrawork-state-{sessionId}.json`.
 
 **트리거 키워드:**
 | 언어 | 키워드 |
 |----------|----------|
-| 명시적 호출 (지속) | "ultrawork", "ulw" |
+| 명시적 호출 (지속) | "ultrawork", "ulw", "울트라워크" |
 
-**단계 및 스텝:**
+**단계와 리뷰:**
 
-| 단계 | 스텝 | 에이전트 | 리뷰 관점 |
-|-------|-------|-------|-------------------|
-| **PLAN** | 1-4 | PM 에이전트 (작성, Step 1) + CCR 리뷰어 (Step 2-4) | 완전성, 메타 리뷰, 과잉 엔지니어링/단순성 |
-| **IMPL** | 5 | Dev 에이전트 (스폰) | 구현 |
-| **VERIFY** | 6-8 | CCR 리뷰어 | 정렬, 안전성 (OWASP), 회귀 방지 |
-| **REFINE** | 9-13 | Refactor 에이전트 (Step 9, 11, 13) + CCR 리뷰어 (Step 10, 12) | 파일 분할, 재사용성, 연쇄 영향, 일관성, 데드 코드 |
-| **SHIP** | 14-17 | CCR 리뷰어 | 코드 품질 (lint/커버리지), UX 흐름, 관련 이슈, 배포 준비 |
+| 단계 | 리뷰 | 필요한 경우 |
+|---|---|---|
+| **PLAN** | 완전성, 단순성 | 계획에 작업 태스크가 둘 이상일 때 |
+| **IMPL** | 없음. 개발 에이전트가 병렬로 작업 | – |
+| **VERIFY** | 정렬, 안전성 (OWASP), 회귀 | 항상 |
+| **REFINE** | 재사용, 일관성, 품질 (lint, 타입, 커버리지). 그다음 Refactor 에이전트가 정리 | 변경이 50줄을 넘을 때 |
+| **SHIP** | 사용자 흐름 | 사용자가 보는 화면, 라우트, 문구를 바꿀 때 |
+| **SHIP** | 릴리스 | 마이그레이션, 시크릿, 배포를 건드릴 때 |
 
-각 리뷰 스텝은 새 컨텍스트로 시작하는 별도의 리뷰어 서브에이전트로 실행됩니다([교차 컨텍스트 리뷰](../getting-started/glossary.md#cross-context-review-ccr)). PM 에이전트는 자신이 작성한 계획을 인라인으로 리뷰하지 않습니다.
+한 행의 리뷰는 새 컨텍스트로 시작하는 별도의 리뷰어 서브에이전트 하나가 맡습니다([교차 컨텍스트 리뷰](../getting-started/glossary.md#cross-context-review-ccr)). 행마다 필요한지와 그 이유는 `.agents/results/reviews-{sessionId}.json`에 적힙니다. PM 에이전트는 자신이 작성한 계획을 인라인으로 리뷰하지 않습니다. 리뷰어는 검사를 직접 실행하지 않습니다. 각 단계 전에 리뷰어에게 필요한 것(테스트와 감사, 나중에는 lint, 타입 검사, 커버리지)을 세션이 한 번 실행하고 그 출력을 넘겨줍니다. SHIP_GATE 전에 `oma verify reviews`가 해야 할 리뷰마다 끝난 전용 실행이 있는지 확인합니다.
 
 **게이트 정의:**
-- **PLAN_GATE:** 계획 문서화, 가정 나열, 대안 검토, 과잉 엔지니어링 리뷰 완료, 작업 범위 승인.
+- **PLAN_GATE:** 계획 문서화, 가정 나열, 대안 검토, 과잉 엔지니어링 없음 확인, 작업 범위 승인.
 - **IMPL_GATE:** 산출물을 생성하지 않는 해당 검사와 테스트 통과, 계획된 파일만 수정, 실제 실험의 기준선 증거 기록. 빌드 검사는 명시적으로 요청한 경우에만 실행합니다.
 - **VERIFY_GATE:** 구현이 요구사항과 일치, CRITICAL 0건, HIGH 0건, 회귀 없음, 해당하는 프로젝트 측정 목표 충족.
 - **REFINE_GATE:** 프로젝트 유지보수성 규칙 준수, 통합 기회 포착, 부작용 확인, 코드 정리, 해결되지 않은 회귀 없음.
 - **SHIP_GATE:** 품질 검사 통과, UX 확인, 관련 이슈 해결, 배포 체크리스트 완료, 해당하는 프로젝트 측정 목표를 최신 증거로 충족. 기존 승인을 적용하며, 게시나 배포에는 해당 행동에 대한 승인이 필요합니다.
 
 **게이트 실패 동작:**
-- 첫 번째 실패: 관련 스텝으로 돌아가 수정 후 재시도.
-- 같은 이슈에서 두 번째 실패: 원인을 재평가하고, 남은 예산 안에서 테스트할 가치가 있는 대안이 있으면 격리된 실험을 요구 동작과 정의된 지표 기준으로 비교.
-- 한도: PLAN 실패는 첫 태스크 디스패치 전에만 Step 1로 돌아갑니다(이후에는 계획을 변경할 수 없습니다). VERIFY와 REFINE 재시도는 게이트 실패 횟수가 설정된 최대치(기본 VERIFY + REFINE 5사이클)에 도달하거나 세션 비용 한도를 넘으면 중단됩니다.
+- 관련 스텝으로 돌아가 원인을 고칩니다. 원인을 알면 지적 사항과 함께 한 번 다시 시도하고, 모르면 서로 다른 가설 두 개를 나란히 시험합니다.
+- 한도: PLAN이 실패하면 첫 태스크 디스패치 전에만 계획을 고칠 수 있습니다(이후에는 변경할 수 없습니다). 모든 단계에서 시도는 태스크당 모두 3회(또는 `max_attempts`), 리뷰는 변경당 2라운드입니다. `session.quota_cap`은 `oma agent spawn` 실행만 셉니다. 한도에 이르면 워크플로우는 멈추고 결과를 보존하며, 아직 실패하는 검사와 함께 `partial`로 보고합니다.
 
 ```mermaid
 flowchart TD
-  S1["Step 1: PM Agent writes the plan JSON"] --> PR["Steps 2-4: 3 CCR reviewers, completeness, meta-review, simplicity"]
+  S1["Write the plan JSON, cleanup included"] --> PR["plan review, when due: completeness, simplicity"]
   PR --> PG{"PLAN_GATE"}
   PG -->|"fail, before first dispatch"| S1
-  PG -->|pass| S5["Step 5: implementation agents in parallel"]
-  S5 --> IG{"IMPL_GATE"}
-  IG -->|"fail: re-spawn failed agents"| S5
-  IG -->|pass| VR["Steps 6-8: 3 CCR reviewers, alignment, safety, regression"]
+  PG -->|pass| S4["Implementation agents in parallel, then decide which reviews are due"]
+  S4 --> IG{"IMPL_GATE"}
+  IG -->|"fail: only the failed tasks"| S4
+  IG -->|pass| VR["verify review, always: alignment, safety, regression"]
   VR --> VG{"VERIFY_GATE"}
-  VG -->|fail| VL{"cycle limit or cost cap reached?"}
-  VL -->|"no: root-cause fix"| S5
-  VG -->|pass| RF["Steps 9-13: 2 CCR reviews, then refactor actions"]
+  VG -->|"fail: root-cause fix"| S4
+  VG -->|pass| RF["refine review, when due: reuse, consistency, quality; then the Refactor Agent"]
   RF --> RG{"REFINE_GATE"}
-  RG -->|fail| RL{"cycle limit or cost cap reached?"}
-  RL -->|"no: re-spawn Refactor Agent"| RF
-  RG -->|"pass, or recorded skip"| SR["Steps 14-17: 4 CCR reviewers, quality, UX, related issues, deployment"]
+  RG -->|"fail: re-spawn Refactor Agent"| RF
+  RG -->|"pass, or not due"| SR["flow and release reviews, when due"]
   SR --> SG{"SHIP_GATE"}
-  SG -->|"fail: re-run affected steps"| SR
+  SG -->|"fail: back to the phase of the fault"| S4
   SG -->|pass| DONE(["Final results; optional oma docs verify"])
-  VL -->|yes| STOP(["Stop: save step results, report unresolved items"])
-  RL -->|yes| STOP
+  PG & IG & VG & RG & SG -->|"attempts or review rounds used up"| STOP(["Stop: keep the results, report partial"])
 ```
 
 **조건부 기능 확장:** 정의된 지표 비교, 실험 결정과 증거, 예산이 정해진 가설 탐색, 재사용 가능한 원인이 뒷받침하는 교훈.
-
-**REFINE 건너뛰기 조건:** 50줄 미만의 Simple 태스크.
 
 **사용 시기:** 결과가 출시 준비 상태인지 직접 판단하기 전에 전체 리뷰 절차를 실행할 때 사용합니다. 워크플로우는 검사와 발견 사항을 기록하지만 프로덕션 준비 여부를 대신 결정하지 않습니다.
 
@@ -214,11 +206,11 @@ flowchart TD
 
 **트리거 키워드:** 없음. `/plan`으로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
-**단계:** 요구사항 수집 -> 기술 실현 가능성 분석 (MCP 코드 분석) -> 복잡도 평가 (Simple/Medium/Complex) -> API 컨트랙트 정의 (경계를 넘는 경우) -> 태스크 분해 -> 사용자 리뷰 -> 계획 산출물 저장 (기계가 읽는 JSON과, Medium/Complex일 때 사람이 읽는 Markdown 트래커).
+**단계:** 요구사항 수집 -> 기술 실현 가능성 분석 (MCP 코드 분석) -> 복잡도 평가 (Simple/Medium/Complex) -> API 컨트랙트 정의 (경계를 넘는 경우) -> 태스크 분해 -> 계획 제시 -> 계획 산출물 저장 (기계가 읽는 JSON과, Medium/Complex일 때 사람이 읽는 Markdown 트래커).
 
-**출력:** `.agents/results/plan-{sessionId}.json`, 메모리 기록, (Medium/Complex인 경우) 태스크 표, 결정 로그, 진행 메모가 담긴 `docs/plans/work/{NNN}-{name}.md`. 라이프사이클은 Markdown 헤더의 `Status` 필드(`Active` -> `Completed`)로 추적하며, 계획 파일을 폴더 간에 옮기지 않습니다. `/brainstorm`으로 선택한 접근 방식은 `docs/decisions/{NNN}-{name}.md`에 저장됩니다.
+**출력:** `.agents/results/plan-{sessionId}.json`, (Medium/Complex인 경우) 태스크 표, 결정 로그, 진행 메모가 담긴 `docs/plans/work/{NNN}-{name}.md`. 라이프사이클은 Markdown 헤더의 `Status` 필드(`Active` -> `Completed`)로 추적하며, 계획 파일을 폴더 간에 옮기지 않습니다. `/brainstorm`으로 선택한 접근 방식은 `docs/decisions/{NNN}-{name}.md`에 저장됩니다.
 
-**실행:** 인라인 (서브에이전트 스폰 없음). `/work`에서 소비하며, 실행 중에 태스크와 상태 필드를 업데이트합니다.
+**실행:** 인라인 (서브에이전트 스폰 없음). `/work`에서 소비하며, 실행이 끝날 때 트래커를 한 번 업데이트합니다.
 
 ---
 
@@ -250,13 +242,13 @@ flowchart TD
 
 ### /deepinit
 
-**설명:** 전체 프로젝트 초기화. 기존 코드베이스를 분석하고, AGENTS.md, ARCHITECTURE.md, 구조화된 `docs/` 지식 베이스를 생성합니다.
+**설명:** 기존 코드베이스에 필요한 AGENTS.md를 작성합니다. 명령, 이유가 있는 결정, 금지 사항을 담습니다. ARCHITECTURE.md나 `docs/` 지식 베이스 같은 다른 문서는 요청할 때 만듭니다.
 
 **트리거 키워드:** 없음. `/deepinit`으로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
-**단계:** 준비 -> 코드베이스 분석 (프로젝트 유형, 아키텍처, 암묵적 규칙, 도메인, 경계) -> ARCHITECTURE.md 생성 (도메인 맵, 200줄 미만) -> `docs/` 지식 베이스 생성 (decisions/, plans/, generated/, product-specs/, references/, 도메인 문서) -> 루트 AGENTS.md 생성 (약 100줄, 목차) -> 경계 AGENTS.md 파일 생성 (모노레포 패키지, 각 50줄 미만) -> 기존 하네스 업데이트 (재실행 시) -> 검증 (깨진 링크 없음, 줄 수 제한).
+**단계:** 준비 -> 코드만 봐서는 알 수 없는 것 찾기 (명령, 결정과 그 이유, 금지 패턴, 프레임워크 기본값과 다른 점) -> AGENTS.md 작성 (100줄 미만) -> 요청한 다른 문서 작성 (ARCHITECTURE.md, 경계 AGENTS.md, `docs/`) -> 검사와 보고 (깨진 링크 없음, 줄 수 제한).
 
-**출력:** AGENTS.md, ARCHITECTURE.md, docs/decisions/, docs/plans/, docs/PLANS.md, docs/QUALITY-SCORE.md, docs/CODE-REVIEW.md, 그리고 발견된 도메인별 문서.
+**출력:** AGENTS.md. 요청할 때: ARCHITECTURE.md, 모노레포 패키지의 AGENTS.md, 결정·계획·CODE-REVIEW.md 같은 `docs/` 아래 문서.
 
 ---
 
@@ -266,13 +258,13 @@ flowchart TD
 
 **트리거 키워드:** 없음. `/review`로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
-**단계:** 리뷰 범위 식별 -> 자동화 보안 검사 (`npm audit`, `bandit` 또는 스택에 맞는 동등한 도구) -> 수동 보안 리뷰 (OWASP Top 10) -> 성능 분석 -> 접근성 리뷰 (WCAG 2.2 AA) -> 코드 품질 리뷰 -> QA 보고서 생성.
+**단계:** 리뷰 범위 식별 -> 자동화 보안 검사 (`npm audit`, `bandit` 또는 스택에 맞는 동등한 도구) -> 수동 보안 리뷰 (OWASP Top 10) -> 성능 분석 -> 접근성 리뷰 (WCAG 2.2 AA) -> 코드 품질 리뷰 -> QA 보고서를 `.agents/results/result-review-{sessionId}.md`에 저장.
 
 **범위:** 범위는 요청에서 가져옵니다. 특정 파일, 기능 브랜치, PR, 프로젝트 전체가 될 수 있습니다. PR이나 브랜치는 베이스 브랜치와 비교합니다. 범위가 주어지지 않으면 워크플로우는 현재 커밋되지 않은 변경과 브랜치 변경을 리뷰하고, 그렇게 가정했다는 점을 밝힙니다. 범위를 정할 근거가 전혀 없을 때만 질문합니다.
 
-**선택적 수정-검증 루프** (`--fix`): QA 보고서 후 CRITICAL/HIGH 이슈를 수정하기 위해 도메인 에이전트를 스폰, QA 재실행, 최대 3회 반복.
+**선택적 수정-검증 루프** (`--fix`): QA 보고서 후 CRITICAL/HIGH 이슈를 수정하기 위해 도메인 에이전트를 스폰, QA 재실행, 리뷰는 최대 2라운드.
 
-**위임:** 범위가 클 경우 2-7단계를 스폰된 QA 에이전트 서브에이전트에 위임합니다.
+**위임:** 범위가 클 경우 리뷰를 스폰된 QA 에이전트 서브에이전트에 위임합니다.
 
 ---
 
@@ -280,20 +272,20 @@ flowchart TD
 
 **설명:** 소스 코드, 에이전트 스킬 또는 MCP 구성 요소를 대상으로 `oma-security` 스킬을 실행합니다. 워크플로우는 대상에 맞는 엔진을 선택하고, 커버리지와 증거를 기록하며, 발견 사항을 검증하고 설정된 CI 게이트를 적용합니다. 범위가 정해진 웹 테스트 배포의 침투 테스트는 ARTEX를 명시적으로 요청한 경우에만, 사용자가 제공하고 검토를 마친 ARTEX 플랫폼을 대상으로 실행합니다.
 
-**진입점:** `/security`. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다. 워크플로우 안에서는 대상과 인텐트에 따라 Deepsec와 Cisco 스캐너를 고릅니다. 저장소 스캔은 소스만 선택하며, 스킬, MCP, 런타임 스캔이 암묵적으로 추가되지는 않습니다.
+**진입점:** `/security`. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다. 워크플로우 안에서는 대상과 인텐트에 따라 검사 방법을 고릅니다. 저장소 스캔은 소스만 선택하며, 스킬, MCP, 런타임 스캔이 암묵적으로 추가되지는 않습니다.
 
 **대상과 엔진:**
 
 | 대상 | 엔진 |
 |------|------|
-| 소스 코드 | 기본은 Vercel Deepsec이며, 요청 시 Cisco AI Deep SAST 사용 |
+| 소스 코드 | 기본은 에이전트가 코드를 직접 읽음. Cloudflare `security-audit`, Vercel Deepsec이나 Cisco AI Deep SAST는 사용자가 이름을 말하거나 비용에 동의하면 사용 |
 | 에이전트 스킬 패키지 | Cisco Skill Scanner |
 | MCP 구성 요소 또는 서버 | Cisco MCP Scanner |
 | 웹 테스트 배포 (런타임 침투 테스트) | 기본 엔진 없음. 명시적으로 요청한 경우에만, 사용자가 제공하고 검토한 ARTEX 플랫폼에서 승인된 대상과 실행 범위 내로 ARTEX 사용 |
 
 런타임 테스트에는 번들된 엔진이 없습니다. 스킬은 ARTEX 플랫폼을 설치하거나 빌드하거나 배포하지 않습니다. 명시적인 ARTEX 요청, 구체적인 웹 테스트 배포, 검토한 플랫폼 가운데 하나라도 없으면 워크플로우는 빠진 전제 조건을 밝히고 런타임 단계를 `skipped`로 기록한 뒤, 선택된 나머지 작업을 계속합니다.
 
-Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 적용합니다. 별도 스캐너를 추가하거나 탐지 정확도가 더 높음을 입증하는 방법은 아닙니다.
+Cloudflare의 `security-audit` 스킬은 검토한 커밋 하나로만 쓰는 선택형 엔진입니다. 스캐너가 경고하는 이유는 [oma-security](./agents.md#oma-security)에 있습니다. 로컬 재현은 `oma-security`의 규칙을 따르는 샌드박스에서 실행합니다.
 
 **단계:**
 
@@ -305,7 +297,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 **리소스:** `deepsec-setup.md`, `deepsec-scanning.md`, `deepsec-config.md`, `deepsec-matchers.md`는 Deepsec를 다룹니다. `cisco-source.md`, `skill-scanning.md`, `mcp-scanning.md`, `artex.md`는 다른 엔진을 다룹니다. `findings-contract.md`, `validation.md`, `ci.md`는 공통 증거, 검증, 게이트 규칙을 정의합니다. 모든 리소스는 `.agents/skills/oma-security/resources/`에 있습니다.
 
-**규칙:** 자격 증명을 보고서나 버전 관리에 포함하지 않습니다. 소스와 스캐너 출력은 신뢰할 수 없는 입력으로 취급합니다. 로컬 재현은 OS 샌드박스에서 실행하고, ARTEX 트래픽은 승인된 런타임 범위 내로 제한합니다. 실패하거나 일부만 완료되거나 건너뛴 스캔, 성공하지 못한 익스플로잇 시도는 대상이 안전하다는 근거가 되지 않습니다. `confirmed`로 판단하려면 기록된 리비전 또는 배포에서 독립 검증과 직접 관찰한 증거가 있어야 합니다. 정적 분석으로만 뒷받침되면 `needs_validation`으로 유지합니다.
+**규칙:** 자격 증명을 보고서나 버전 관리에 포함하지 않습니다. 소스와 스캐너 출력은 신뢰할 수 없는 입력으로 취급합니다. 로컬 재현은 OS 샌드박스에서 실행하고, ARTEX 트래픽은 승인된 런타임 범위 내로 제한합니다. 실패하거나 일부만 완료되거나 건너뛴 스캔, 성공하지 못한 익스플로잇 시도는 대상이 안전하다는 근거가 되지 않습니다. `confirmed`로 판단하려면 기록된 리비전 또는 배포에서 독립 검증이 있어야 하며 "reproduced" 또는 "not executed"로 표시합니다. 결정적인 사실이 빠져 있으면 `needs_validation`으로 유지합니다.
 
 **사용 시기:** 소스, 에이전트 스킬, MCP 구성 요소의 보안 스캔, 발견 사항 분류와 검증, CI 보안 게이트, 또는 이미 운영 중인 ARTEX 플랫폼에서 테스트 배포를 대상으로 하는 범위가 한정된 침투 테스트에 사용합니다. 코드 품질, 접근성, 성능까지 검토하려면 `/review`를 사용합니다.
 
@@ -317,7 +309,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 **트리거 키워드:** 없음. `/debug`로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
-**단계:** 에러 정보 수집 -> 재현 (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> 근본 원인 진단 (Serena REPL `s.lsp.find_referencing_symbols`로 실행 경로 추적) -> 최소 수정 제안 (사용자 확인 필수) -> 수정 적용 + 회귀 테스트 작성 -> 유사 패턴 스캔 (범위가 10파일을 넘으면 debug-investigator 서브에이전트를 스폰할 수 있음) -> 메모리에 버그 문서화.
+**단계:** 에러 정보 수집 -> 재현 (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> 근본 원인 진단 (Serena REPL `s.lsp.find_referencing_symbols`로 실행 경로 추적) -> 최소 수정 제안 (결정이 빠졌을 때만 질문) -> 실패하는 회귀 테스트 작성 + 수정 적용 -> 유사 패턴 스캔 (범위가 10파일을 넘으면 debug-investigator 서브에이전트를 스폰할 수 있음) -> `.agents/results/bugs/`에 버그 리포트 저장.
 
 **서브에이전트 스폰 기준:** 에러가 여러 도메인에 걸치거나, 스캔 범위 > 10파일이거나, 깊은 의존성 추적이 필요한 경우.
 
@@ -335,7 +327,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 2. **범위와 컨텍스트 확정:** 요청된 결과를 발견 사항(감사), 디자인 시스템 문서, 리디자인 방향, 토큰 가운데 하나로 분류합니다. 요청, 기존 `DESIGN.md`, `.design-context.md`(있는 경우), 브랜드 자료, 지원 언어, 영향을 받는 UI를 읽습니다. 기존 사이트나 애플리케이션이라면 `redesign-protocol.md`를 로드하고, 변경을 제안하기 전에 Preserve인지 Overhaul인지 정합니다. 워크플로우는 결과를 실질적으로 바꾸면서 요청, 산출물, 코드베이스에서 답을 찾을 수 없는 선택에 대해서만 질문합니다. `.design-context.md`는 실질적인 탐색 과정이 결정에 반영된 경우에만 만들거나 업데이트합니다.
 3. **지침 선택과 레퍼런스 수집:** `external-design-skills.md`를 통해 작업에 쓸 공급자 하나(Interface Design, Taste, Impeccable)를 선택합니다. 문서만 다루는 작업이나 토큰 계약 작업은 로컬에서 처리합니다. 선택 입력은 태스크에 필요할 때만 로드합니다. 요청된 벤더 시드(`getdesign-fetcher.md`), 요청된 Stitch 작업(`stitch-integration.md`), 이미지와 플레이스홀더(`asset-strategy.md`), 데이터 테이블이나 그리드를 중심으로 만든 화면(`data-grid.md`)이 여기에 해당합니다. 사용할 수 없는 통합은 조용히 대체하지 않고 증거의 한계로 보고합니다.
 4. **방향 결정:** 선택한 지침을 프로젝트 증거에 적용합니다. 대안 방향은 해결되지 않은 선택이 결과에 실질적으로 영향을 줄 때만 제시합니다. 기존 방향과 승인으로 그 선택에 답할 수 있으면 그것으로 충분합니다.
-5. **산출물 작성:** 디자인 시스템 작업은 `design-md-spec.md`에 따라 `DESIGN.md`를 만들거나 업데이트하며, Section 9(Agent Prompt Guide)를 포함한 아홉 섹션을 모두 유지합니다. 토큰은 `design-tokens.md`를 따르며, 시맨틱 역할을 프로젝트의 기존 토큰 시스템과 테마 형식에 매핑합니다. 감사는 검사한 위치, 증거, 영향, 권장 사항을 담은 발견 사항을 돌려주며 아무것도 수정하지 않습니다.
+5. **산출물 작성:** 디자인 시스템 작업은 `design-md-spec.md`에 따라 `DESIGN.md`를 만들거나 업데이트합니다. 디자인 토큰은 front matter에 두고(Google의 DESIGN.md 형식), 그 뒤에 각 섹션과 Agent Prompt Guide를 씁니다. 토큰은 `design-tokens.md`를 따르며, 시맨틱 역할을 프로젝트의 기존 토큰 시스템과 테마 형식에 매핑합니다. 감사는 검사한 위치, 증거, 영향, 권장 사항을 담은 발견 사항을 돌려주며 아무것도 수정하지 않습니다.
 6. **검증과 인계:** `checklist.md`에서 해당하는 검사를 실행하고 무엇을 검사했는지 밝힙니다. 전달한 산출물, 선택한 경로와 그 출처, 검증 결과, 남은 한계를 보고한 뒤 구현을 `oma-frontend`(웹) 또는 `oma-mobile`(네이티브)에 인계합니다.
 
 **제약:** 모든 방향은 프로젝트의 브랜드, CJK 언어를 지원하는 경우의 CJK 폰트 커버리지, 기존 구현 스택, 지원하는 가장 작은 뷰포트부터의 반응형 동작을 벗어나지 않으며, 프로젝트가 더 엄격한 목표를 정하지 않았다면 WCAG AA를 따릅니다. 렌더링된 구현이 필요한 검사는 명시하되, 문서만 다루는 작업에서는 실행하지 않은 채로 둡니다.
@@ -356,21 +348,21 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 ### /convert
 
-**설명:** 미디어 범주에 따라 라우팅하여 파일을 다른 형식으로 변환합니다. **문서**(`opendataloader-pdf`/`oma-pdf` 기반 PDF, `kordoc`/`oma-hwp` 기반 HWP/HWPX/HWPML)는 Markdown으로 추출됩니다. **이미지**, **비디오**, **오디오** 파일은 `ffmpeg`(이미 `oma-video`용으로 준비됨)로 대상 형식으로 트랜스코딩됩니다.
+**설명:** 미디어 범주에 따라 라우팅하여 파일을 다른 형식으로 변환합니다. **문서**(`opendataloader-pdf`/`oma-pdf` 기반 PDF, `kordoc`/`oma-hwp` 기반 HWP/HWPX/HWPML/DOCX/XLSX/PPTX)는 Markdown으로 추출됩니다. **이미지**, **비디오**, **오디오** 파일은 `ffmpeg`(이미 `oma-video`용으로 준비됨)로 대상 형식으로 트랜스코딩됩니다.
 
 **트리거 키워드:** 없음 (입력 파일 경로와 함께 명시적으로 호출).
 
-**단계:** 입력 검증 및 범주별 라우팅(문서 `.pdf`/`.hwp*`; 이미지 `.jpg`/`.png`/`.webp`/…; 비디오 `.mp4`/`.mov`/…; 오디오 `.mp3`/`.wav`/…) -> 대상 형식 결정(문서 기본값 = Markdown; 미디어 = 명시적 `--to`) -> 변환(PDF: `uvx opendataloader-pdf`, 스캔된 PDF는 하이브리드 OCR 사용; HWP: `bunx kordoc@latest`; 미디어: `ffmpeg`) -> 문서 정규화(PDF: `uvx mdformat`; HWP: `flatten-tables.ts`) -> 검증(Markdown 읽기 / `ffprobe`로 미디어 확인) -> 원본→대상 형식 및 품질/코덱 선택 사항 보고.
+**단계:** 입력 검증 및 범주별 라우팅(문서 `.pdf`/`.hwp*`/`.docx`/`.xlsx`/`.pptx`; 이미지 `.jpg`/`.png`/`.webp`/…; 비디오 `.mp4`/`.mov`/…; 오디오 `.mp3`/`.wav`/…) -> 대상 형식 결정(문서 기본값 = Markdown; 미디어 = 명시적 `--to`) -> 변환(PDF: `uvx opendataloader-pdf`, 스캔된 PDF는 kordoc 또는 하이브리드 OCR 사용; HWP/Office: `bunx kordoc@latest --table-format gfm`; 미디어: `ffmpeg`) -> 검증(Markdown 읽기 / `ffprobe`로 미디어 확인) -> 원본→대상 형식 및 품질/코덱 선택 사항 보고.
 
 **규칙:** 범주별로 라우팅하며, 미디어 파일에 문서 변환기를 돌리거나 그 반대로 하지 않습니다. 기본 출력 위치는 입력 파일과 같은 디렉토리입니다. 미디어의 품질/코덱 선택 사항을 보고합니다(트랜스코딩은 무손실이 아닙니다). 단계를 건너뛰지 않습니다. 응답 언어는 `.agents/oma-config.yaml`을 따릅니다.
 
-**사용 시기:** LLM/RAG 수집을 위해 PDF나 한국어 HWP 계열 문서를 Markdown으로 변환, 또는 이미지(jpg→webp/png), 비디오(mov→mp4, mp4→gif), 오디오(wav→mp3)를 형식 간 트랜스코딩.
+**사용 시기:** LLM/RAG 수집을 위해 PDF, HWP 계열, Office 문서를 Markdown으로 변환, 또는 이미지(jpg→webp/png), 비디오(mov→mp4, mp4→gif), 오디오(wav→mp3)를 형식 간 트랜스코딩.
 
 ---
 
 ### /docs
 
-**설명:** `oma-docs`를 통한 문서 드리프트 탐지와 동기화입니다. verify 모드는 저장소의 모든 마크다운(기본 글롭 `**/*.md`)에서 깨진 참조를 찾고, sync 모드는 git diff의 영향을 받는 문서에 문서별 패치를 제안합니다. 인라인으로 실행하며(서브에이전트를 스폰하지 않습니다), 모든 벤더가 `oma docs`를 직접 호출합니다.
+**설명:** `oma-docs`를 통한 문서 드리프트 탐지와 동기화입니다. verify 모드는 저장소의 모든 마크다운(기본 글롭 `**/*.{md,mdx}`)에서 깨진 참조를 찾고, sync 모드는 git diff의 영향을 받는 문서에 문서별 패치를 제안합니다. 인라인으로 실행하며(서브에이전트를 스폰하지 않습니다), 모든 벤더가 `oma docs`를 직접 호출합니다.
 
 **트리거 키워드:** 없음. `/docs`로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
@@ -378,7 +370,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 **규칙:** sync 패치를 절대 자동 적용하지 않습니다(문서마다 `[y]` 확인 필요). `.agents/`를 절대 수정하지 않습니다(SSOT). `oma docs`가 없으면 설치 힌트를 출력하고 종료합니다. 수동 grep으로 대체하지 않습니다.
 
-**읽는 파일:** 대상 마크다운(`**/*.md` 또는 요청한 글롭), sync의 `changedFiles`를 위한 `git diff`.
+**읽는 파일:** 대상 마크다운(`**/*.{md,mdx}` 또는 요청한 글롭), sync의 `changedFiles`를 위한 `git diff`.
 **쓰는 파일:** `docs/generated/doc-refs.json`(verify가 항상 재생성), `docs/generated/url-drift.json`(URL 검사를 돌릴 때), 승인된 문서 패치(sync에서 `[y]`를 누를 때).
 
 **사용 시기:** 문서가 아직 코드베이스와 맞는지 확인할 때(깨진 파일 경로, CLI 명령, 설정 키, 환경 변수), 또는 코드 변경 후 문서 패치를 제안할 때.
@@ -391,7 +383,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 **트리거 키워드:** 없음. `/recap`으로 시작합니다. 키워드 훅은 문장만으로 이 워크플로우를 열지 않습니다.
 
-**단계:** 모드 감지와 구간 해석(기본은 오늘 기준 `daily`. "이번 주"나 "지난 7일" 같은 표현이 `--window Nd`로 해석되면 `period`) -> 사용자가 도구를 명시적으로 지목할 때만 `--tool` 필터 추출(`grok, claude, codex, qwen, cursor, antigravity`) -> 사전 점검(`command -v oma`) -> `oma recap --json` 실행(daily는 `--date YYYY-MM-DD` 또는 생략, period는 `--window 7d` / `30d`) -> 스킬 계약에 따라 종합하고 저장(15분 테마 임계값, 일간과 다일간 템플릿 구분) -> 3줄 TL;DR과 저장 경로 보고.
+**단계:** 모드 감지와 구간 해석(기본은 오늘 기준 `daily`. "이번 주" 같은 달력 기간이나 "지난 7일" 같은 이동 기간은 `period`) -> 사용자가 도구를 명시적으로 지목할 때만 `--tool` 필터 추출(`grok, claude, codex, qwen, cursor, antigravity`) -> `oma recap --json` 실행(daily는 `--date YYYY-MM-DD`, 달력 기간이나 날짜 범위는 `--since` / `--until`, 이동 기간은 `--window 7d` / `30d`) -> 스킬 계약에 따라 종합하고 저장(15분 테마 임계값, 일간과 다일간 템플릿 구분) -> 3줄 TL;DR과 저장 경로 보고.
 
 **규칙:** `.agents/`를 절대 수정하지 않습니다(SSOT). 저장된 회고에서 기술 용어(프로젝트 이름, 도구 이름, CLI 플래그)를 자동 번역하지 않습니다. 원본이 없을 때 회고를 지어내지 않습니다.
 
@@ -409,7 +401,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 **트리거 키워드:** 없음 (자동 감지에서 제외).
 
 <!-- oma-docs:ignore-start -->
-**단계:** 감지 (매니페스트 스캔: pyproject.toml, package.json, Cargo.toml, pom.xml, go.mod, mix.exs, Gemfile, *.csproj, Package.swift, *.xcodeproj, pubspec.yaml) -> 확인 (감지된 스택 표시, 사용자 확인) -> 생성 (`stack/stack.yaml`, `stack/tech-stack.md`, 필수 패턴 8개가 담긴 `stack/snippets.md`, 백엔드의 경우 `stack/api-template.*`. 모바일 스택은 API 서비스 또는 리포지토리 스니펫을 `stack/snippets.md`에 둡니다) -> 검증.
+**단계:** 감지 (`oma stack detect --json`이 모든 폴더의 매니페스트를 읽습니다) -> 제시 (각 부분을 보여 주고 불확실한 것만 묻습니다) -> 생성 (`stack/stack.yaml`, `stack/tech-stack.md`, 필수 패턴 8개가 담긴 `stack/snippets.md`, 백엔드의 경우 `stack/api-template.*`. 모바일 스택은 API 서비스 또는 리포지토리 스니펫을 `stack/snippets.md`에 둡니다) -> 검증.
 <!-- oma-docs:ignore-end -->
 
 **출력:** 해석된 도메인 스킬의 `stack/` 디렉토리에 파일 생성(예: `.agents/skills/oma-backend/stack/` 또는 `.agents/skills/oma-mobile/stack/`). SKILL.md나 `resources/`는 수정하지 않습니다.
@@ -424,7 +416,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 **단계:**
 1. **브리프와 모드 결정:** `shorts`(9:16), `explainer`(16:9), `demo`(`--capture`로 제공하는 사람의 화면 녹화) 중 하나를 고르고 모드 기본값을 적용합니다. 플래그로 덮어쓸 수 있습니다.
-2. **스크립트 작성:** 장면과 내레이션을 생성합니다(키가 있으면 LLM으로, 없으면 브리프에서 결정론적 개요로).
+2. **스크립트 작성:** 에이전트가 장면과 내레이션을 쓰고 `--script <path>`로 넘깁니다. 이 파일이 없으면 CLI가 브리프에서 결정론적 개요를 만듭니다. CLI는 LLM을 호출하지 않습니다.
 3. **에셋 합성:** 내레이션은 `oma-voice`, 비주얼은 기본적으로 `oma-image`, 자막은 키가 필요 없는 정렬로 만들며, `demo`에서는 가져온 사람의 녹화본을 씁니다. `oma-slide` 프레임은 `visual.ref`가 기존 덱 디렉토리를 가리키는 장면에만 사용합니다. 스톡(Pexels) 비주얼은 해당 키가 설정되어 있을 때 `--visual stock`으로 사용합니다. `--source web --url`은 URL 컨텍스트만 추가하며, CLI는 브라우저를 열거나 녹화하지 않습니다. 각 프로바이더는 결정론적 폴백으로 저하됩니다.
 4. **render-spec 구성:** 실행 디렉토리에 `render-spec.json`(결정성의 경계)과 에셋을 씁니다.
 5. **렌더:** 관리되는 HyperFrames 프로젝트(또는 MoneyPrinterTurbo)를 서브프로세스로 스폰합니다. 일반 컴포지터나 도구 체인 실패는 실행을 실패시킵니다. 결정론적 플레이스홀더는 명시적인 mock/test 경로(`OMA_VIDEO_MOCK=1`)에서만 사용할 수 있습니다. `demo` 실행에서 캡처를 개인정보가 마스킹되는 `Demo` 컴포지션에 통과시키려면 `--polish`가 필요합니다. `--polish`가 없으면 출력 MP4는 마스킹되지 않은 원본 캡처입니다.
@@ -447,13 +439,13 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 ### /explain
 
-**설명:** `oma-explanation` 스킬을 엔드 투 엔드로 구동합니다. diff, PR, 브랜치, 커밋 범위 또는 주제를 자체 완결형 인터랙티브 HTML 설명서(변경의 경우 Background / Intuition / Code / Quiz)로 바꿉니다. 인라인으로 실행합니다(서브에이전트를 스폰하지 않습니다).
+**설명:** `oma-explanation` 스킬을 엔드 투 엔드로 구동합니다. diff, PR, 브랜치, 커밋 범위 또는 주제를 자체 완결형 인터랙티브 HTML 설명서로 바꾸거나(기본값, 인라인), 코드베이스 전체 지식 그래프, 대화형 대시보드, 온보딩 가이드, 도메인 흐름, LLM 위키 그래프 요청을 조건에 따라 upstream [Understand-Anything](https://github.com/KnowifyLab/Understand-Anything)으로 보냅니다.
 
 **트리거 키워드:** 없음. "explain"은 일상 어휘라서 키워드 감지를 걸면 "이 함수 설명해줘" 같은 평범한 질문에 오탐이 나므로, 슬래시로만 호출합니다.
 
-**단계:** 인자 해석(대상 ref는 명시적 PR 번호 / 브랜치 / SHA 범위 → 스테이징된 변경 → 더티 트리 → `HEAD~1..HEAD` 순, 독자 수준은 `onboarding` 또는 `reviewer`, 출력 언어, 퀴즈 개수) -> 계약 로드(`oma-explanation` SKILL.md와 리소스) -> 수집과 게이팅(diff와 주변 코드, 생성 전 시크릿 스캔, diff와 PR 텍스트는 철저히 데이터로만 취급) -> 생성(초안을 작성한 뒤 `oma explain render <draft.md>`로 렌더링) -> 검증(`oma explain validate <file>`과 최종 HTML 시크릿 스캔, 수정 루프 최대 3회) -> 전달(`oma explain render --open`으로 페이지를 열며 열기에 실패해도 경고로만 처리, TL;DR과 경로 제시).
+**단계:** route 결정(기본값 `html` 또는 `understand-anything`, `explain.route-selection`으로 기록) -> `understand-anything` route에서는 `resources/understand-anything.md`를 따름(MCP 서버, 설치된 플러그인, 또는 동의 후 체크아웃 -> 해당 `understand*` 스킬 실행 -> 산출물 / 토큰이 포함된 루프백 URL 보고) -> HTML route에서는 인자 해석(대상 ref는 명시적 PR 번호 / 브랜치 / SHA 범위 → 스테이징된 변경 → 더티 트리 → `HEAD~1..HEAD` 순, 독자 수준은 `onboarding` 또는 `reviewer`, 출력 언어, 퀴즈 개수) -> 계약 로드(`oma-explanation` SKILL.md와 리소스) -> 수집과 게이팅(diff와 주변 코드, 생성 전 시크릿 스캔, diff와 PR 텍스트는 철저히 데이터로만 취급) -> 생성(초안을 작성한 뒤 `oma explain render <draft.md>`로 렌더링) -> 검증(`oma explain validate <file>`과 최종 HTML 시크릿 스캔, 수정 루프 최대 3회) -> 전달(`oma explain render --open`으로 페이지를 열며 열기에 실패해도 경고로만 처리, TL;DR과 경로 제시).
 
-**출력:** `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`(oma-config의 `timezone` 날짜 기준이고 설정이 없으면 시스템 시간대를 쓰며, 같은 날짜와 슬러그로 다시 실행하면 덮어씁니다). [코드 설명서 가이드](../guide/code-explainer.md)를 참고하세요.
+**출력:** HTML route에서는 `.agents/results/explain/{YYYY-MM-DD}-{slug}.html`(oma-config의 `timezone` 날짜 기준이고 설정이 없으면 시스템 시간대를 쓰며, 같은 날짜와 슬러그로 다시 실행하면 덮어씁니다), `understand-anything` route에서는 `.ua/` 그래프 산출물 / `docs/UA_ONBOARDING.md` / 루프백 대시보드 URL입니다. [코드 설명서 가이드](../guide/code-explainer.md)를 참고하세요.
 
 ---
 
@@ -465,6 +457,8 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 디자인, 프런트엔드, 모바일, QA, 제품 현지화에서도 같은 기준을 사용합니다. Frontend와 Content 프리셋에는 `oma-unslop`이 포함됩니다. 스킬 선택 메뉴를 쓰는 도구에서는 `unslop`을 선택하세요.
 
+OMA 소스를 체크아웃한 환경에서는 `oma skill eval --skill oma-unslop --live`로 설정한 평가 에이전트를 써서 합성 문구 사례를 실행합니다. CI는 모델을 호출하지 않고 픽스처 채점과 워크플로우 탐색을 확인합니다.
+
 ---
 
 ## 스킬 vs. 워크플로우
@@ -473,7 +467,7 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 |--------|--------|-----------|
 | **정의** | 에이전트 전문성 (에이전트가 아는 것) | 오케스트레이션 프로세스 (에이전트가 협업하는 방법) |
 | **위치** | `.agents/skills/oma-{name}/` | `.agents/workflows/{name}.md` |
-| **활성화** | 호스트가 스킬 이름과 설명을 맞추고, skill injector가 힌트를 더할 수 있음 | 슬래시 명령. `oma-mode`, `ultrawork`, `work`는 프롬프트가 모드 이름을 말할 때도 시작 |
+| **활성화** | 호스트가 스킬 이름(대부분은 설명도)을 맞추고, skill injector가 힌트를 더할 수 있음 | 슬래시 명령. `oma-mode`, `ultrawork`, `work`는 문장이 모드를 이름으로 부를 때도 시작 |
 | **범위** | 단일 도메인 실행 | 다단계, 종종 멀티 에이전트 |
 | **예시** | "React 컴포넌트 만들어줘" | "기능 계획 -> 구현 -> 리뷰 -> 커밋" |
 
@@ -485,9 +479,9 @@ Cloudflare 감사 방법론은 독립 검증과 로컬 샌드박스 재현에 �
 
 oh-my-agent은 각 사용자 메시지가 처리되기 전에 실행되는 `UserPromptSubmit` 훅을 사용합니다. 벤더 설정은 `<hookDir>/oma-hook.sh --vendor <v> --event <e>` 항목 하나를 등록하고, 이 항목이 인프로세스 핸들러 체인이 실행되는 `oma hook run`으로 연결됩니다. 체인은 다음으로 구성됩니다:
 
-1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, `oma` 바이너리에 인라인됨): `workflows` 표는 `oma-mode`, `ultrawork`, `work`만 키워드로 라우팅하고, 각 모드의 명시적 이름만 사용합니다. 같은 파일의 skill 키워드 힌트는 그대로입니다.
-2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): 사용자 입력에서 그 명시적 이름을 찾아 워크플로우 활성화 컨텍스트를 주입하는 TypeScript 로직.
-3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): 활성 상태 파일을 확인하고 워크플로우 컨텍스트를 다시 주입해 지속 워크플로우 실행을 강제합니다.
+1. **`triggers.json`** (`.agents/hooks/core/triggers.json`, `oma` 바이너리에 인라인됨): `workflows` 표는 `oma-mode`, `ultrawork`, `work`만 키워드로 라우팅하고, 각 모드의 명시적 이름만 사용합니다. skill 키워드 힌트도 같은 파일에 있습니다.
+2. **`keyword-detector.ts`** (`.agents/hooks/core/keyword-detector.ts`): 사용자 입력에서 그 이름을 찾아 워크플로우 활성화 컨텍스트를 주입하는 TypeScript 로직. 옆의 `workflow-call.ts`가 모드를 부르는 문장과 이름을 언급만 하는 문장을 구별합니다.
+3. **`persistent-mode.ts`** (`.agents/hooks/core/persistent-mode.ts`): `Stop`에서 실행되어 지속 워크플로우 실행을 강제합니다. 활성 상태 파일이 있는 동안 에이전트를 다시 작업으로 돌려보냅니다.
 
 ### 감지 흐름
 
@@ -496,8 +490,8 @@ oh-my-agent은 각 사용자 메시지가 처리되기 전에 실행되는 `User
 3. 훅이 입력을 정제(코드 블록, 인용 문자열, 붙여넣은 시스템 에코 블록 제거)한 뒤 `.agents/hooks/core/triggers.json`의 `workflows` 키워드 목록을 스캔합니다. 그 목록에는 `oma-mode`, `ultrawork`, `work`의 명시적 이름만 있습니다.
 4. 매칭이 발견되면, 입력이 정보성 패턴에 해당하는지 확인합니다.
 5. 정보성이면 필터링되며(예: "what is ultrawork?"), 워크플로우는 트리거되지 않습니다.
-6. 명시적 이름이 일치하면 `[OMA WORKFLOW: {workflow-name}]`를 주입하고 그 워크플로우를 바로 시작하라고 알립니다. 여러 명시적 이름이 일치하면 더 긴 키워드가 우선하고, 그다음은 먼저 나온 이름입니다.
-7. 같은 명시적 일치가 지속 모드 상태 파일을 기록합니다. 짧은 질문 안에 모드 이름이 있으면 시작합니다(`ultrawork로 해줄래?`). 모드에 대한 질문(`What is ultrawork?`)은 시작하지 않습니다.
+6. 문장이 모드를 부르면("use ultrawork for this", "work 모드로 고쳐줘") `[OMA WORKFLOW: {workflow-name}]`를 주입하고 그 워크플로우를 바로 시작하라고 알립니다. 이름을 언급만 하는 문장("ultrawork가 너무 느려", "work mode 버튼 추가해줘")은 아무것도 트리거하지 않습니다. 여러 이름을 부르면 더 긴 이름이 우선하고, 그다음은 먼저 나온 이름입니다.
+7. 같은 호출이 지속 모드 상태 파일을 기록합니다. 짧은 질문 안에 모드 이름이 있으면 시작합니다(`ultrawork로 해줄래?`). 모드에 대한 질문(`What is ultrawork?`)은 시작하지 않습니다.
 8. 에이전트가 주입된 태그를 읽고 `.agents/workflows/`에서 해당 워크플로우 파일을 로드합니다.
 
 ### 언어 섹션 컨벤션
@@ -512,7 +506,7 @@ oh-my-agent은 각 사용자 메시지가 처리되기 전에 실행되는 `User
 
 모든 섹션은 항상 로드됩니다. 사용자는 자신이 생각하는 언어로 프롬프트를 입력하며, `.agents/oma-config.yaml`의 `language` 설정은 응답 언어만 제어하기 때문입니다. 한 언어로 쓴 키워드는 그 언어의 문자가 들어 있는 프롬프트에만 일치할 수 있으므로, 모든 섹션을 합쳐도 관련 없는 프롬프트에서 발동하지 않습니다.
 
-단어 경계는 키워드 자체에만 좌우되며 `language` 설정과는 무관합니다. ASCII 키워드는 전체 단어일 때만 일치하므로 "work"는 "network"와 일치하지 않고 "ulw"는 더 긴 식별자와 일치하지 않습니다. ASCII가 아닌 텍스트를 포함한 키워드는 CJK 조사가 단어에 바로 붙기 때문에 부분 문자열로 일치합니다("디버그해줘").
+단어 경계는 키워드 자체에만 좌우되며 `language` 설정과는 무관합니다. ASCII 키워드는 전체 단어일 때만 일치하므로 "work"는 "network"와 일치하지 않고 "ulw"는 더 긴 식별자와 일치하지 않습니다. ASCII가 아닌 텍스트를 포함한 키워드는 CJK 조사가 단어에 바로 붙기 때문에 부분 문자열로 일치합니다("디버그해줘"). 이런 키워드가 ASCII 단어로 시작하면 그쪽 경계는 유지됩니다. "work 모드"는 "network 모드"에서 찾히지 않습니다.
 
 ### 정보성 패턴 필터링
 
@@ -548,26 +542,31 @@ oh-my-agent은 각 사용자 메시지가 처리되기 전에 실행되는 `User
 └── work-state-{sessionId}.json
 ```
 
-`{sessionId}`는 호스트 세션 ID이므로 동시에 실행되는 세션이 같은 파일을 공유하지 않습니다. 파일에는 워크플로우 이름, 세션 ID, 활성화 시각, 강화 횟수가 기록되며, `oma goal set` 이후에는 목표 계약도 함께 기록됩니다. 단계 진행 상황은 이 파일이 아니라 `session-ultrawork.md` 같은 메모리 파일에 남습니다.
+`{sessionId}`는 호스트 세션 ID이므로 동시에 실행되는 세션이 같은 파일을 공유하지 않습니다. 파일에는 워크플로우 이름, 세션 ID, 활성화 시각, 마지막 활동 시각, 강화 횟수가 기록되며, `oma goal set` 이후에는 목표 계약도 함께 기록됩니다. 단계 진행 상황은 이 파일이 아니라 `session-ultrawork-*.md` 같은 메모리 파일에 남습니다.
 
 ### 강화
 
-지속 워크플로우가 활성인 동안 `persistent-mode.ts` 훅이 모든 사용자 메시지에 `[OMA PERSISTENT MODE: {workflow-name}]`를 주입합니다. 이를 통해 대화 턴이 바뀌어도 워크플로우가 계속 실행됩니다.
+지속 워크플로우가 활성인 동안 `persistent-mode.ts` 훅은 종료를 막고 `[OMA PERSISTENT MODE: {workflow-name}]`로 답합니다. 워크플로우를 다시 읽고 결과가 없는 첫 단계부터 이어서 하라는 내용입니다. 사용자 메시지 없이 5번 막으면 세션 종료를 허용하고 워크플로우를 실패로 기록합니다.
+
+세션이 기다리는 동안에는 막지도 세지도 않습니다. 서브에이전트나 백그라운드 명령이 아직 실행 중이거나, 세션이 스스로 한 번 깨어나도록 예약해 두었거나, 사용자가 기다리라고 했거나, 워커가 별도의 세션인 [Orca 안](./parallel-execution.md#inside-orca)에서 실행 중일 때입니다.
 
 ### 목표 계약 (선택적 정지 게이트와 예산)
 
 `oma goal set`은 활성 지속 워크플로우에 기계적으로 확인 가능한 완료 계약을 붙입니다.
 
-- `--gate typecheck|test|lint`: Stop 훅은 **해당 package.json 스크립트가 통과할 때만** 세션 종료를 허용합니다(셸 없이 argv 배열로 실행하며, 자유 형식 명령은 설계상 거부합니다). 실패하면 출력 끝부분과 함께 차단하고, 실패와 타임아웃은 강화 한도에 반영되므로 빨간 게이트가 영원히 막을 수는 없습니다.
+- `--gate typecheck|test|lint`: Stop 훅은 **해당 package.json 스크립트가 통과할 때만** 세션 종료를 허용합니다(셸 없이 argv 배열로 실행하며, 자유 형식 명령은 설계상 거부합니다). 실패하면 출력 끝부분과 함께 차단하고, 실패와 타임아웃은 강화 한도에 반영되므로 빨간 게이트가 영원히 막을 수는 없습니다. 게이트가 통과하면 워크플로우는 어느 스텝에 있든 끝나므로 끝날 무렵에 설정하세요. `/work`와 `/ultrawork`는 프로젝트에 `typecheck`나 `lint` 스크립트가 있고 그것이 통과하면 마지막 스텝에서 게이트를 설정합니다.
 - `--budget-minutes <n>`: 활성화 시점부터의 wall-clock 예산입니다. 이를 넘기면 워크플로우를 비활성화하고 솔직하게 부분 완료로 멈추도록 허용하며, 세션 이벤트 기록에 남깁니다.
+- `--end partial|failed --reason <text>`: 한도에 걸리거나 권한이 없어서 완료되기 전에 멈춘 실행을 끝냅니다. 다음 종료 때 게이트를 실행하지 않고 워크플로우를 끝내며, 그 이유와 함께 실패로 기록합니다. `/work`와 `/ultrawork`는 마지막 스텝에서 이렇게 합니다.
+
+게이트 통과나 `--end`로 워크플로우가 끝나기 전에, 훅은 그 실행이 기록하지 않은 결정(예: 리뷰 라운드의 판정)을 한 번 묻습니다. 어떤 결정이 필요했는지는 실행 영수증으로 알 수 있습니다. 다음 종료 때도 없는 결정은 세션의 이벤트 로그에 `decision.missing`으로 남습니다.
 
 계약이 없으면 지속 모드는 위에서 설명한 대로 동작합니다. 계약은 선택 사항입니다. [CLI 명령 레퍼런스](../cli-interfaces/commands.md#goal-set)의 `goal set`을 참고하세요.
 
 ### 비활성화
 
-지속 워크플로우를 비활성화하려면 사용자가 "workflow done"(또는 설정 언어의 동등 표현)이라고 말합니다. 그러면 다음이 일어납니다:
+지속 워크플로우를 비활성화하려면 사용자가 "그만", "취소", "workflow done" 또는 지원하는 언어의 같은 표현을 보냅니다. 그 말만 보내도 되고, 마지막 작업을 덧붙여도 됩니다("그만하고 커밋해줘"). "개발 서버를 멈춰줘"는 다른 일을 부탁하는 말이므로 워크플로우는 그대로 유지됩니다. "잠깐만", "멈춰봐", "wait"는 다음 메시지까지만 멈춥니다. 비활성화하면 다음이 일어납니다:
 1. `.agents/state/`에서 상태 파일 삭제
-2. 지속 모드 컨텍스트 주입 중지
+2. 세션 종료를 다시 허용
 3. 정상 동작으로 복귀
 
 모든 스텝이 완료되고 마지막 게이트를 통과하면 자연스럽게 종료될 수도 있습니다. `goal set` 게이트가 설정되어 있으면 그 게이트를 통과할 때 워크플로우가 자동으로 비활성화됩니다.
@@ -582,10 +581,10 @@ oh-my-agent은 각 사용자 메시지가 처리되기 전에 실행되는 `User
 | 처음부터 끝까지 맡기는 목표 | `/oma-mode` → 경로 선택 → 종료 조건이 충족될 때까지 계속 → 보고 |
 | 복잡한 멀티 도메인 프로젝트 | `/work` → PM 계획 → 승인된 범위 내 리뷰 → 에이전트 스폰 → QA 리뷰 → 이슈 수정 → 보고 |
 | 확정된 계획 실행 | `/plan` → 태스크 분해 → `/work` → 의존성 해결 → 독립 태스크 스폰 → 태스크별 검증 → 보고 |
-| 최대 품질 제공 | `/ultrawork` → PLAN (계획 + 리뷰 3회) → IMPL → VERIFY (리뷰 3회) → REFINE (리뷰 2회 + 리팩터 작업 3회) → SHIP (리뷰 4회) |
+| 최대 품질 제공 | `/ultrawork` → PLAN (계획 + 리뷰 2개) → IMPL → VERIFY (리뷰 3개) → REFINE (리뷰 3개 + 정리) → SHIP (리뷰 2개). 변경에 필요한 리뷰만 실행 |
 | 버그 조사 | `/debug` → 재현 → 근본 원인 → 최소 수정 → 회귀 테스트 → 유사 패턴 스캔 |
 | 디자인에서 구현까지 | `/brainstorm` → 설계 문서 → `/plan` → 태스크 분해 → `/work` → 병렬 구현 → `/review` → `/scm` |
-| 새 코드베이스 설정 | `/deepinit` → AGENTS.md + ARCHITECTURE.md + `docs/` |
+| 새 코드베이스 설정 | `/deepinit` → AGENTS.md |
 
 ---
 

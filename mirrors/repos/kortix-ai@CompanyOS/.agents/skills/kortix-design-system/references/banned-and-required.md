@@ -83,7 +83,7 @@ Paths are written in full. The values and the copy are in `kortix-brand` (`layou
 - ✅ Status in a row → a bare `size-4` glyph in `STATUS_TEXT`; a resting state in meta ink. ❌ a tinted tile in a row or feed, ❌ raw palette icon colors, ❌ hue on a person, model or neutral event.
 - ✅ Color → `kortix-*` + semantic tokens. ❌ `text-emerald-600`, `bg-amber-500`.
 - ✅ Clickable elements → `cursor: pointer`; disabled keep `default`. ❌ `cursor-default` on an interactive element.
-- ✅ Meta separators → `InlineMeta` or `text-muted-foreground/40` bullet (`&bull;`). ❌ inconsistent separators.
+- ✅ Separator between facts (`#152 • Open • 15 minutes ago`) → `InlineMeta`, which draws the bullet. Inside one line of running text → a `•` in an `aria-hidden` span. ❌ the middle dot `·`, ❌ `facts.join(' · ')`, ❌ a hyphen or a pipe.
 - ✅ Empty tab, folder or list → `EmptyState` + `EmptyArt` (one Phosphor glyph), one title, one sentence, outline buttons with icons (D14). ❌ centered `<p>` only, ❌ any other decorative tile or illustration, ❌ a forked or restyled `EmptyState` / `EmptyArt` (Q23).
 - ✅ Alerts → `Alert`. ❌ hand-rolled colored banners.
 - ✅ Pending spinners → `Loading` from `loading.tsx`. ❌ `CircleNotchIcon`, `SpinnerIcon`, or any `animate-spin` icon.

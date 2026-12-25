@@ -46,7 +46,7 @@ const store = createPageStore({ api, host, t });
 | Interface | Where it goes | What it is |
 | --- | --- | --- |
 | `PageApi` | `createPageStore({ api })`, `PageEnv.api` | The host's routes as functions: `list`, `open`, `preview`, `update` (title, pinned), `remove`, `restore`, `saveThumbnail`, `thumbnailUrl`, and `events` (library events; null where there are none), and optionally `importLink(link)` (a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai, from its link: see below) and `folders` (`FolderApi`, the library's folders: see below). `PageArtifact.folderId` names the folder an artifact is filed in. The answers are the `./library` shapes; a host's server makes them from the daemon's Library API with `artifactList`, `openAnswer`, `deleteAnswer`, `pageView` and `importedView`. |
-| `PageHost` | `createPageStore({ host })` | The app: `canCreate`, `create(type?, into?)` (start a session, empty or to make one of `type`; the host decides what it says to the agent; `into`: the folder whose page is on screen, with `PageApi.folders`, where a host that makes the artifact itself files it), optionally `folderLink(id)` (a folder's link, for its Copy link; without it there is none), `away`, `pendingWindow`, `show(answer, pending, from?)` (show an opened artifact and remember the folder it opened from, when supplied), `copy`, `visible`, and optionally `capture` (take a thumbnail of a page) and `storage` (where the layout choice is kept). |
+| `PageHost` | `createPageStore({ host })` | The app: `canCreate`, `create(type?, into?, start?, to?)` (start a session, empty or to make one of `type`; the host decides what it says to the agent; `into`: the folder whose page is on screen, with `PageApi.folders`, where a host that makes the artifact itself files it), optionally `targets` (who a start form can hand the artifact to, below under Use), `folderLink(id)` (a folder's link, for its Copy link; without it there is none), `away`, `pendingWindow`, `show(answer, pending, from?)` (show an opened artifact and remember the folder it opened from, when supplied), `copy`, `visible`, and optionally `capture` (take a thumbnail of a page) and `storage` (where the layout choice is kept). |
 | `Translate` | `createPageStore({ t })`, `PageEnv.t` | The page's words. `translator(lookup)` wraps the host's locale lookup and falls back to the page's own words for a key it does not know. |
 | `ExternalStore<SessionsSnapshot>` | `PageEnv.sessions` | The host's conversation list (`ids`, `byId[id].title`), for the session titles a card and the search show. `EMPTY_SESSIONS` is none. |
 | `PageUpdates` | `PageEnv.updates`, optional | An update offer and its run: an `ExternalStore<UpdateState>` plus `start`, `later`, `close`, `reopen` and the panel's words `t`, and optionally `check()`, `setPolicy(mode)` (`'auto' \| 'prompt' \| 'bundled'`) and `restart()`: a host that can finish an update itself (a runtime that takes effect when a service restarts) gives `restart`, and the finished panel of a `restart: true` state then has a primary button with the word `restart` beside Close. Without `restart` the panel only says what to do (`done.restart`), as before. When `check`, `setPolicy`, or `UpdateState` metadata (`checking`, `checkedAt`, `checkError`, `pending`, `restarting`, `policy`, `canCheck`, `statusText`) are supplied, the changelog dialog opened from `VersionBadge` shows version status, Check for updates, update/restart controls, and the update mode segmented control above the release notes; `VersionBadge` highlights when an update is available or waiting to restart. `quiet: true` draws no top banner panel, keeping controls inside the version dialog and the host's own UI. Without `updates` the page draws no update panel. |
@@ -199,11 +199,11 @@ the library's place. `PageState.gallery` says what it shows (`null`: not on scre
 and `closeGallery()` move it (the settings and Templates take turns), and `galleryInstall` is set when a link asked to
 install that entry: its details open as for any card, and Install waits for the person's click.
 
-At the top: a search with **+ Add marketplace** at its right, a chip for each source with its count (`sourceChips` in
+At the top: a search with **+ Add marketplace** at its right, the source menu, each source with its count (`sourceChips` in
 `gallery/logic.ts`: All, Official for the official marketplace, Installed, each other marketplace by its title, each
-connected site; a chip counts the cards matching the search in every category, and choosing one resets the category,
+connected site; a line counts the cards matching the search in every category, and choosing one resets the category,
 so it shows what it counts) and the categories present. Each marketplace is read on its own
-(`marketplaces.entries`): one that is slow or cannot be read is marked on its chip and says why where its cards would
+(`marketplaces.entries`): one that is slow or cannot be read is marked in the menu and says why where its cards would
 be, with Retry, and the others show. A card (`gallery/TemplateCard.tsx`) shows its first picture,
 its name (an **Official** mark only for the official marketplace's) and summary in the page's language (else its own),
 the built-in type a template is based on (or **Own page**), where a third party's comes from, **Installed** or
@@ -239,7 +239,7 @@ not allowed here with the daemon's words, unreachable, too slow, not an index, n
 here already (Show it). What was read belongs to the address read (`addStateOf`): editing it puts that away. The name
 is checked as it is typed (`nameProblemOf`, against the marketplaces listed and the official name, with a free one
 from the protocol's `freeMarketplaceName`, the daemon's own suggestion); **Add marketplace** calls `marketplaces.add
-{source, as}`, then Templates chooses its chip; a `conflict` is shown as a taken name and the list is read again. After
+{source, as}`, then Templates chooses it as the source; a `conflict` is shown as a taken name and the list is read again. After
 8 seconds a read says it is slow, with Stop reading.
 
 **Use** (`startTemplate(card)`, `templateFlow` in `gallery/logic.ts`): one on this computer calls `begin`; an official
@@ -253,15 +253,24 @@ yet; its Install only and Install and use act at that click, and Install and use
 clash opens its details. `templatesChanged()` counts the installs these dialogs make, so the cards read how they stand
 again.
 
-The start form and the install dialog end in the prompt they make of what is filled in (`startPromptText` in
-`start-prompt.ts`). It is read-only and follows the fields; Copy copies it, and Start passes it on as
+The start form and the install dialog hold the prompt they make of what is filled in (`startPromptText` in
+`start-prompt.ts`), closed under the fields. It is read-only and follows them; Copy copies it, and Start passes it on as
 `StartRequest.request`, which the daemon makes the first request word for word. A host passes `request` on as it is
 (`startedCreateBody` does). A template's details have **Ask your agent** instead (`components/PromptBox.tsx`), an editable
 prompt with the template's address and the language only. A language chosen in either is kept in this browser
 (`languages.ts`); **Auto** clears the choice. See [Use it](../../docs/templates.md#use-it).
 
-The start form (`components/StartDialog.tsx`: `useStartForm` and `StartFields`, which the install-and-start dialog
-draws too) has on screen what `startFormLayout` says: the required inputs and one for material, the start prompts, the
+Both sit in one frame (`components/StartFrame.tsx`): the template on the left, with the line that starts it from any
+conversation (`startCommand` in `start-command.ts`, following the form), the form on the right, and at the foot who takes
+the work (`components/StartTarget.tsx`) with one button. Who can be picked is the host's `PageHost.targets`
+(`choices()`, `models(adapter)`, `storage`), grouped by `startTargets` in `start-target.ts`: conversations already open,
+apps that start by themselves, apps opened with the message filled in, and Copy prompt. The form opens on the one used
+last, never on an open conversation unless the person picks it. The choice goes to the host as `create`'s fourth argument
+(`StartTo`); the host makes the artifact first and hands it over after. Only the target and its model are kept in the
+browser, never what was typed. A host without `targets` has two buttons instead, Copy prompt and Start.
+
+The start form (`components/StartDialog.tsx`; its fields, `useStartForm` and `StartFields`, are in
+`components/StartFields.tsx`) has on screen what `startFormLayout` says: the required inputs and one for material, the start prompts, the
 language (the type's own field for it, when `languageFieldOf` finds one) and a line for anything else; the other inputs
 wait under More options. It opens on its first start prompt; a start prompt that names one of a template's bases (`base` in its
 `templates`) picks that base when it is chosen (`selectStartPrompt` in `start-form.ts`), and the form opens on the

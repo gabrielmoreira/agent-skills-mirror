@@ -41,10 +41,20 @@ fi
 [[ "$1" == reach ]] || exit 64
 shift
 verb="$1"; shift
+if [[ "$verb" == whoami && -n "${BY_MAIL:-}" ]]; then printf 'watch.man@host\n'; exit 0; fi
+if [[ "$verb" == wait ]]; then printf '%s\n' "$FIXTURE_ROOT/answer.mail"; exit 0; fi
 if [[ "$verb" == call ]]; then
   seat="$1"; prompt="$2"; shift 2
   printf '%s\n' "$prompt" >>"$FIXTURE_ROOT/prompts"
   nonce="$(sed -n 's/.*HANDOFF_READY \([a-f0-9]*\).*/\1/p' <<<"$prompt" | head -n1)"
+  if [[ -n "${BY_MAIL:-}" ]]; then
+    [[ "$SNO_REACH_ADDR" == watch.man@host ]] || exit 4
+    if [[ "$prompt" == HANDOFF_RELEASE* ]]; then nonce="$(awk '{gsub(/\./,"",$2); print $2}' <<<"$prompt")"; word=HANDOFF_RELEASED; else word=HANDOFF_READY; fi
+    # As Reach stores it: the quoted request is wrapped with a trailing =, and the wrapped part carries no > of its own.
+    printf 'From: b\nSubject: Re: [ANSWER] instruction\n\n> If facts are missing, output =\nHANDOFF_LOST %s instead.\n\n%s %s\n' "$nonce" "$word" "$nonce" >"$FIXTURE_ROOT/answer.mail"
+    printf 'call observe %s <call-1@host>: exit 4; stored; receipt not verified\n' "$seat" >&2
+    exit 4
+  fi
   if [[ "$prompt" == HANDOFF_RELEASE* ]]; then
     printf '%s\n' "$seat" >>"$FIXTURE_ROOT/released"
     [[ -z "${RELEASE_FAIL:-}" ]] || { printf 'receiver receipt was not observed\n' >&2; exit 4; }
@@ -55,15 +65,15 @@ if [[ "$verb" == call ]]; then
   fi
   exit 0
 fi
-seat=''; kind="${1:-}"
+seat=''; choice=''; kind="${1:-}"
 while (( $# )); do
-  case "$1" in --as) seat="$2"; shift ;; esac
+  case "$1" in --as) seat="$2"; shift ;; --model|--provider) choice+=" $1 $2"; shift ;; esac
   shift
 done
 case "$verb" in
   init|watch) exit 0 ;;
   spawn)
-    printf '%s %s\n' "$kind" "$seat" >>"$FIXTURE_ROOT/spawned"
+    printf '%s %s%s\n' "$kind" "$seat" "$choice" >>"$FIXTURE_ROOT/spawned"
     [[ -z "${SPAWN_FAIL:-}" ]] || { printf 'external startup failed\n' >&2; exit 1; }
     mkdir -p "$SNO_REACH_STATE_ROOT/$seat"
     printf '{}\n' >"$SNO_REACH_STATE_ROOT/$seat/reachable.json" ;;
@@ -180,4 +190,19 @@ for receiver in grok opencode; do
     grep -q '^rebuilt next_action=unfinished ' "$root/out" || fail "$receiver receiver did not rebuild and take ownership"
   ok "Reach can rebuild with $receiver when the original agent runs out of quota"
 done
+reset_calls
+printf '#!/usr/bin/env bash\nexit 0\n' >"$root/bin/opencode"; chmod +x "$root/bin/opencode"
+[[ "$(QUOTA_VERDICT=wait run --to opencode --model free-model --provider opencode --cwd "$root/work" --checkpoint "$record" --work joined --checkpoint-cmd "$checkpoint_cmd")" == 0 ]] &&
+  grep -q '^opencode [^ ]* --model opencode/free-model$' "$root/spawned" || fail 'OpenCode takes one provider/model, not a separate provider'
+ok "the pick's separate model and provider start OpenCode as provider/model"
+reset_calls
+[[ "$(QUOTA_VERDICT=wait BY_MAIL=1 recover mailed)" == 0 ]] && grep -q '^rebuilt next_action=unfinished ' "$root/out" || fail 'answers sent by mail were not read'
+ok 'a receiver that answers by mail instead of in its window is heard'
+reset_calls
+printf '#!/usr/bin/env bash\nexit 0\n' >"$root/bin/hermes"; chmod +x "$root/bin/hermes"
+mkdir -p "$root/hermes/logs" "$root/reach/resume.hermes-hermes@$(hostname | tr '[:upper:]' '[:lower:]')"
+printf '{"session_id":"s1"}\n' >"$root/reach/resume.hermes-hermes@$(hostname | tr '[:upper:]' '[:lower:]')/transcript.json"
+printf 'INFO [s1] agent.conversation_loop: API call #1: model=qwen provider=local in=1 out=1\n' >"$root/hermes/logs/agent.log"
+[[ "$(HERMES_HOME="$root/hermes" QUOTA_VERDICT=wait run --to hermes --model qwen --provider local --cwd "$root/work" --checkpoint "$record" --work hermes --checkpoint-cmd "$checkpoint_cmd")" == 0 ]] || fail 'a ready Hermes receiver on the chosen provider was refused'
+ok 'a Hermes receiver that answered on the chosen provider is released'
 printf '1..%s\n' "$count"

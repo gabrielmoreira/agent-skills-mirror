@@ -26,7 +26,7 @@ Make visuals look better. Up to 100 rounds, commit each. Keep the best version u
 
 If you still think Opus 5.6 sucks at design, try this prompt. Opus always calls it done after one pass. This makes it keep going until it stops getting better.
 
-Across 11 runs on our site, we kept 329 of 425 rounds.
+Across 11 runs on our site, all before Opus 5.6, we kept 329 of 425 rounds.
 
 ## Source
 

@@ -94,7 +94,7 @@ export function buildReport(input: ReportInput): string {
   const { store, config } = input;
   const ledger = readLedger(store);
   const labels = readLabels(store);
-  const traces = existingTraces(store, () => false);
+  const traces = existingTraces(store);
   const lessons = readLessons(store);
   const pages = readPages(store).map(page => ({ skill_target: page.skill_target, last_seen: page.last_seen }));
 

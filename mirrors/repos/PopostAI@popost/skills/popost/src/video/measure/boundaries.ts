@@ -117,17 +117,36 @@ const toBoundary = (t: Thumbs, sg: Signals, c: Candidate, lo: number, hi: number
   };
 };
 
+/** Two hard cuts at least this far apart (seconds) have a shot between them, however much its picture moves. */
+const SHOT_BETWEEN = 0.5;
+
+/**
+ * The ramps that can be one transition: a slow change that runs over two separate hard cuts with a shot between them
+ * is that shot's own movement (a person who acts in close-up), and would join the two cuts into one.
+ */
+export const oneChange = <R extends { s: number; e: number }>(ramps: readonly R[], chains: readonly (readonly { frame: number }[])[], fps: number): R[] =>
+  ramps.filter((r) => {
+    const inside = chains.filter((c) => c.some((x) => x.frame > r.s && x.frame <= r.e));
+    return !inside.some((c, i) => i > 0 && (c[0]?.frame ?? 0) - (inside[i - 1]?.at(-1)?.frame ?? 0) >= SHOT_BETWEEN * fps);
+  });
+
+/** How a video is read: `hardCuts` for a clip ordered as a list of shots, where two separate cuts are never one slow change. */
+export interface BoundaryOptions {
+  hardCuts?: boolean;
+}
+
 /** The merged candidate spans before they are described (for inspection and tests). */
-export const candidates = (t: Thumbs, sg: Signals): Candidate[] => {
+export const candidates = (t: Thumbs, sg: Signals, opts: BoundaryOptions = {}): Candidate[] => {
   const chains = cutChains(sg, findCuts(sg));
-  const ramps: Candidate[] = findRamps(t, sg).map((r) => ({ s: r.s, e: r.e, cuts: [], ramp: true }));
+  const found = findRamps(t, sg);
+  const ramps: Candidate[] = (opts.hardCuts ? oneChange(found, chains, sg.fps) : found).map((r) => ({ s: r.s, e: r.e, cuts: [], ramp: true }));
   return mergeAll(sg, [...widen(sg, chains, ramps), ...ramps]);
 };
 
 /** Finds and describes every boundary of a video from its thumbnails (every frame, in order). */
-export const detectBoundaries = (t: Thumbs, sg: Signals = computeSignals(t)): Boundary[] => {
+export const detectBoundaries = (t: Thumbs, sg: Signals = computeSignals(t), opts: BoundaryOptions = {}): Boundary[] => {
   if (sg.n < 3) return [];
-  const groups = candidates(t, sg);
+  const groups = candidates(t, sg, opts);
   const out: Boundary[] = [];
   groups.forEach((g, i) => {
     const lo = i > 0 ? (groups[i - 1] as Candidate).e : 0;

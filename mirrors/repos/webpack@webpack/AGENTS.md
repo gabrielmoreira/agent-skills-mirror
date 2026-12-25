@@ -138,9 +138,9 @@ A hint reuses existing reporting: `SizeLimitsPlugin` and `DuplicatePackagesPlugi
 
 ### Type annotations
 
-Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. `unknown` is for a type you can't yet name (then narrow); prefer a real one such as `import("…").Foo`. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
+Use the most specific real type, in `test/` too. `EXPECTED_ANY`, `EXPECTED_OBJECT`, `EXPECTED_FUNCTION` (aliases for `any`, `object`, `Function`) are **only** for a value that genuinely can be any value/object/function. Instead of `unknown`, name the real type, such as `import("…").Foo`, or use a generic. When a function's output type depends on its input, use a generic (`@template`) rather than widening.
 
-> [!REQUIRED] > **Add no new `any`, `unknown`, `object`, `Function` or untyped identifier without a real reason**, written in a comment beside it and in the PR body. Real reasons: the value truly is any value (a thrown one is `ThrownValue`), or a compatibility fallback marked `TODO in the next major release`. Not reasons: silencing an error, skipping a cast, a stand-in or mock in a test, or a type that is merely long. Don't dodge the count with an alias of the same type (`{}`, `WeakKey`, a renamed `object`): that hides it, and doesn't remove it.
+> [!REQUIRED] > **Write real types. Use `any`, `unknown`, `object`, `Function` or an untyped identifier only when there is no other way, always with a `// types-coverage-ignore <kind>: <reason>` comment** on the line above, the reason also in the PR body. Real reasons: the value truly is any value (a thrown one is `ThrownValue`; it, a `catch` variable and a generic's `unknown` or `object` bound need none), or a compatibility fallback marked `TODO in the next major release`. Not reasons: silencing an error, skipping a cast, a stand-in or mock in a test, or a type that is merely long. Don't dodge the count with an alias of the same type (`{}`, `WeakKey`, a renamed `object`): that hides it, and doesn't remove it.
 
 Never write `@ts-ignore`, and don't silence a type error with `@ts-expect-error` either: fix the type, or the code, so it type-checks. `@ts-expect-error` belongs only in a type test, to prove a wrong use is refused (a guard that fails once that use type-checks), and one per behavior is enough.
 
@@ -181,7 +181,11 @@ Code that runs outside webpack's own module graph (tests, examples, tooling, a m
 
 Outside a language's syntax layer (`lib/{css,html,javascript,markdown}/syntax*.js`, the minifiers, the generated tables, and JavaScript's `regexp.js` and `ScopeAnalyzer.js`), require that language's `syntax.js`, webpack's `css.syntax`, `html.syntax`, `javascript.syntax` or `markdown.syntax`, and read the parser from its `parser` getter (`const { Field, NodeType } = require("./syntax").parser`), never `syntax-parser.js` or `syntax-printer.js` directly, so the internals can move behind it. Type-only `@import`s may name `syntax-parser.js`.
 
-**Plugins change the AST; the printer only lays it out** ([policy](./docs/syntax.md#print-modes-and-plugins)).
+**Plugins change the AST; the printer only lays it out**, in every language ([policy](./docs/syntax.md#print-modes-and-plugins)):
+
+- **A change to what prints goes in a plugin** (compression, mangling, lowering), never in `syntax-printer.js`, even where the printer still holds old code like it.
+- **A plugin reads and edits nodes, never strings**: no regexp over, slice of or comparison with printed text.
+- **Keep one plugin in one file**: ask before splitting it.
 
 **Read each input once**: never re-tokenize or re-parse text a syntax layer already read or printed; carry the first pass forward. A second pass needs a real cause in a `// WHY:` comment.
 
@@ -237,7 +241,7 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 **Cover every line you add or change**: a commit must not lower coverage (CI enforces patch coverage, target 90%+). Every new branch, fast path and fallback needs a test: `configCases/` when a real build reaches it, a focused `*.unittest.js` only when a config case can't reasonably drive it or adds nothing (e.g. tokenizer cold-path fallbacks, where fast and delegated branches each still need exercising). Check with `yarn cover:unit` or the PR's "patch" report until no changed line is missing.
 
-**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds an untyped identifier or a `Function`.** Prefer real types ([Type annotations](#type-annotations)) and run `yarn types:cover` if you widened any annotation.
+**Don't lower type coverage either.** CI reports the delta on the PR (`yarn types:cover:report`), counting `any` (`EXPECTED_ANY`, a written `any` and the one inferred where no type is written, e.g. `new Map()` or `const list = []`), `unknown`, `object`, `Function` and untyped identifiers (whose type holds an `any`, other than one TypeScript's built-in lib writes) added (🔴) or removed (🟢), and lists where each one stands. **The Types Coverage job fails when a pull request adds one without its [ignore comment](#type-annotations)** (one per spot; kind `untyped` for an identifier); the comment only stops the failure, the spot still counts. Run `yarn types:cover` if you widened any annotation.
 
 ### Read CI rather than re-running it
 

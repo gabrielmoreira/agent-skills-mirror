@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `every-app/open-seo` — 26 default patterns, 0 followed patterns, 68 file(s) materialized.
+Mirror of `every-app/open-seo` — 26 default patterns, 0 followed patterns, 69 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `every-app/open-seo` — 26 default patterns, 0 followed patterns, 68 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 68 |
+| Files         | 69 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -99,34 +99,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`.agents/skills/openseo-review-web-content/SKILL.md`](.agents/skills/openseo-review-web-content/SKILL.md) |
 | 39 | ✓ | [`.agents/skills/papercuts/agents/openai.yaml`](.agents/skills/papercuts/agents/openai.yaml) |
 | 40 | ✓ | [`.agents/skills/papercuts/SKILL.md`](.agents/skills/papercuts/SKILL.md) |
-| 41 | ✓ | [`.agents/skills/review-brief/SKILL.md`](.agents/skills/review-brief/SKILL.md) |
-| 42 | ✓ | [`.agents/skills/review-simplify/SKILL.md`](.agents/skills/review-simplify/SKILL.md) |
-| 43 | ✓ | [`.agents/skills/review-ui-states/SKILL.md`](.agents/skills/review-ui-states/SKILL.md) |
-| 44 | ✓ | [`.agents/skills/seo-audit/SKILL.md`](.agents/skills/seo-audit/SKILL.md) |
-| 45 | ✓ | [`.agents/skills/seo-coach/SKILL.md`](.agents/skills/seo-coach/SKILL.md) |
-| 46 | ✓ | [`.agents/skills/seo-project-setup/SKILL.md`](.agents/skills/seo-project-setup/SKILL.md) |
-| 47 | ✓ | [`.agents/skills/seo-report/SKILL.md`](.agents/skills/seo-report/SKILL.md) |
-| 48 | ✓ | [`.agents/skills/setup-openseo/SKILL.md`](.agents/skills/setup-openseo/SKILL.md) |
-| 49 | ✓ | [`.agents/skills/simple-issue-description/agents/openai.yaml`](.agents/skills/simple-issue-description/agents/openai.yaml) |
-| 50 | ✓ | [`.agents/skills/simple-issue-description/SKILL.md`](.agents/skills/simple-issue-description/SKILL.md) |
-| 51 | ✓ | [`.agents/skills/takeover/SKILL.md`](.agents/skills/takeover/SKILL.md) |
-| 52 | ✓ | [`.agents/skills/test-audit/SKILL.md`](.agents/skills/test-audit/SKILL.md) |
-| 53 | ✓ | [`.agents/skills/verify-local-mcp/SKILL.md`](.agents/skills/verify-local-mcp/SKILL.md) |
-| 54 | ✓ | [`.claude/CLAUDE.md`](.claude/CLAUDE.md) |
-| 55 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 56 | ✓ | [`plugins/openseo/skills/ai-prompt-research/SKILL.md`](plugins/openseo/skills/ai-prompt-research/SKILL.md) |
-| 57 | ✓ | [`plugins/openseo/skills/ai-visibility-audit/SKILL.md`](plugins/openseo/skills/ai-visibility-audit/SKILL.md) |
-| 58 | ✓ | [`plugins/openseo/skills/competitive-landscape/SKILL.md`](plugins/openseo/skills/competitive-landscape/SKILL.md) |
-| 59 | ✓ | [`plugins/openseo/skills/competitor-analysis/SKILL.md`](plugins/openseo/skills/competitor-analysis/SKILL.md) |
-| 60 | ✓ | [`plugins/openseo/skills/keyword-clustering/SKILL.md`](plugins/openseo/skills/keyword-clustering/SKILL.md) |
-| 61 | ✓ | [`plugins/openseo/skills/keyword-research/SKILL.md`](plugins/openseo/skills/keyword-research/SKILL.md) |
-| 62 | ✓ | [`plugins/openseo/skills/link-prospecting/SKILL.md`](plugins/openseo/skills/link-prospecting/SKILL.md) |
-| 63 | ✓ | [`plugins/openseo/skills/local-seo/SKILL.md`](plugins/openseo/skills/local-seo/SKILL.md) |
-| 64 | ✓ | [`plugins/openseo/skills/seo-audit/SKILL.md`](plugins/openseo/skills/seo-audit/SKILL.md) |
-| 65 | ✓ | [`plugins/openseo/skills/seo-coach/SKILL.md`](plugins/openseo/skills/seo-coach/SKILL.md) |
-| 66 | ✓ | [`plugins/openseo/skills/seo-project-setup/SKILL.md`](plugins/openseo/skills/seo-project-setup/SKILL.md) |
-| 67 | ✓ | [`plugins/openseo/skills/seo-report/SKILL.md`](plugins/openseo/skills/seo-report/SKILL.md) |
-| 68 | ✓ | [`web/public/llms.txt`](web/public/llms.txt) |
+| 41 | ✓ | [`.agents/skills/pull-request/SKILL.md`](.agents/skills/pull-request/SKILL.md) |
+| 42 | ✓ | [`.agents/skills/review-brief/SKILL.md`](.agents/skills/review-brief/SKILL.md) |
+| 43 | ✓ | [`.agents/skills/review-simplify/SKILL.md`](.agents/skills/review-simplify/SKILL.md) |
+| 44 | ✓ | [`.agents/skills/review-ui-states/SKILL.md`](.agents/skills/review-ui-states/SKILL.md) |
+| 45 | ✓ | [`.agents/skills/seo-audit/SKILL.md`](.agents/skills/seo-audit/SKILL.md) |
+| 46 | ✓ | [`.agents/skills/seo-coach/SKILL.md`](.agents/skills/seo-coach/SKILL.md) |
+| 47 | ✓ | [`.agents/skills/seo-project-setup/SKILL.md`](.agents/skills/seo-project-setup/SKILL.md) |
+| 48 | ✓ | [`.agents/skills/seo-report/SKILL.md`](.agents/skills/seo-report/SKILL.md) |
+| 49 | ✓ | [`.agents/skills/setup-openseo/SKILL.md`](.agents/skills/setup-openseo/SKILL.md) |
+| 50 | ✓ | [`.agents/skills/simple-issue-description/agents/openai.yaml`](.agents/skills/simple-issue-description/agents/openai.yaml) |
+| 51 | ✓ | [`.agents/skills/simple-issue-description/SKILL.md`](.agents/skills/simple-issue-description/SKILL.md) |
+| 52 | ✓ | [`.agents/skills/takeover/SKILL.md`](.agents/skills/takeover/SKILL.md) |
+| 53 | ✓ | [`.agents/skills/test-audit/SKILL.md`](.agents/skills/test-audit/SKILL.md) |
+| 54 | ✓ | [`.agents/skills/verify-local-mcp/SKILL.md`](.agents/skills/verify-local-mcp/SKILL.md) |
+| 55 | ✓ | [`.claude/CLAUDE.md`](.claude/CLAUDE.md) |
+| 56 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 57 | ✓ | [`plugins/openseo/skills/ai-prompt-research/SKILL.md`](plugins/openseo/skills/ai-prompt-research/SKILL.md) |
+| 58 | ✓ | [`plugins/openseo/skills/ai-visibility-audit/SKILL.md`](plugins/openseo/skills/ai-visibility-audit/SKILL.md) |
+| 59 | ✓ | [`plugins/openseo/skills/competitive-landscape/SKILL.md`](plugins/openseo/skills/competitive-landscape/SKILL.md) |
+| 60 | ✓ | [`plugins/openseo/skills/competitor-analysis/SKILL.md`](plugins/openseo/skills/competitor-analysis/SKILL.md) |
+| 61 | ✓ | [`plugins/openseo/skills/keyword-clustering/SKILL.md`](plugins/openseo/skills/keyword-clustering/SKILL.md) |
+| 62 | ✓ | [`plugins/openseo/skills/keyword-research/SKILL.md`](plugins/openseo/skills/keyword-research/SKILL.md) |
+| 63 | ✓ | [`plugins/openseo/skills/link-prospecting/SKILL.md`](plugins/openseo/skills/link-prospecting/SKILL.md) |
+| 64 | ✓ | [`plugins/openseo/skills/local-seo/SKILL.md`](plugins/openseo/skills/local-seo/SKILL.md) |
+| 65 | ✓ | [`plugins/openseo/skills/seo-audit/SKILL.md`](plugins/openseo/skills/seo-audit/SKILL.md) |
+| 66 | ✓ | [`plugins/openseo/skills/seo-coach/SKILL.md`](plugins/openseo/skills/seo-coach/SKILL.md) |
+| 67 | ✓ | [`plugins/openseo/skills/seo-project-setup/SKILL.md`](plugins/openseo/skills/seo-project-setup/SKILL.md) |
+| 68 | ✓ | [`plugins/openseo/skills/seo-report/SKILL.md`](plugins/openseo/skills/seo-report/SKILL.md) |
+| 69 | ✓ | [`web/public/llms.txt`](web/public/llms.txt) |
 
 ---
 

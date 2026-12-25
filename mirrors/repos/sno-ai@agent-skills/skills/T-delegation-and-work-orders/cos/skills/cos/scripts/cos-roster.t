@@ -23,13 +23,18 @@ host="$(hostname)"
 socket="cos-roster-$RANDOM"
 signal="cos-roster-ready-$RANDOM"
 agent=''
-trap '[[ -z "$agent" ]] || kill "$agent" 2>/dev/null || true; env -u TMUX tmux -L "$socket" kill-server >/dev/null 2>&1 || true; rm -r -- "$root"' EXIT
+trap '[[ -z "$agent" ]] || kill "$agent" 2>/dev/null || true; env -u TMUX tmux -L "$socket" kill-server >/dev/null 2>&1 || true; rm -rf -- "$root"' EXIT
 export SNO_REACH_ROOT="$root/reach"
 
 mkdir -p \
     "$root/cos/skills/cos/scripts" \
     "$root/cos/skills/cos/references" \
     "$root/home/.local/state"
+# `sno` finds its reach command under the real HOME, not the test's.
+mkdir -p "$root/bin"
+printf '#!/usr/bin/env bash\nHOME=%q exec %q "$@"\n' "$HOME" "$(command -v sno)" >"$root/bin/sno"
+chmod +x "$root/bin/sno"
+export PATH="$root/bin:$PATH"
 ln -s "$roster" "$root/cos/skills/cos/scripts/cos-roster.sh"
 mkdir -p "$root/checkouts/example-repo"
 git -C "$root/checkouts/example-repo" init -q
@@ -181,4 +186,35 @@ else
     cat "$root/over-cap.json" "$root/over-cap.err"
     exit 1
 fi
-printf '1..7\n'
+# A card that just arrived is minutes old in every zone, and an interactive runtime under
+# spawn-exec.sh's runner is an executor, not a window.
+sno reach init --as "executor.j-1@$host" --name amber >/dev/null
+env -u TMUX tmux -L "$socket" new-session -d -s zone "$pane_command"
+env -u TMUX timeout 10 tmux -L "$socket" wait-for "$signal"
+printf 'From: amber <executor.j-1@%s>\nTo: PL <pl.example-repo@%s>\nSubject: [STATUS] on-station\nDate: %s\nMessage-ID: <zone-%s@%s>\nX-Work: j-1\nX-Type: status\n\nhere\n' \
+    "$host" "$host" "$(date -R)" "$(date +%s)" "$host" |
+    TZ=America/Los_Angeles sno reach send --no-ring --as "executor.j-1@$host" >/dev/null
+printf '#!/usr/bin/env bash\n(exec -a codex sleep 60)\n:\n' >"$root/j-1.log.runner"
+(cd "$root/checkouts/example-repo" && exec bash "$root/j-1.log.runner") &
+agent=$!
+sleep 1
+TZ=America/Los_Angeles HOME="$root/home" bash "$root/cos/skills/cos/scripts/cos-roster.sh" \
+    --cos cos/example-repo --json >"$root/zone.json" 2>"$root/zone.err" || true
+pkill -P "$agent" || true
+wait "$agent" 2>/dev/null || true
+agent=''
+if jq -e '.pls[0].last_mailbox_activity == "0m"' "$root/zone.json" >/dev/null; then
+    printf 'ok 8 - a new card is new outside UTC\n'
+else
+    printf 'not ok 8 - a new card has the wrong age outside UTC\n'
+    cat "$root/zone.json" "$root/zone.err"
+    exit 1
+fi
+if jq -e '.pls[0].executors == 1 and .pls[0].windows == 0' "$root/zone.json" >/dev/null; then
+    printf 'ok 9 - an executor started by spawn-exec.sh is counted as an executor\n'
+else
+    printf 'not ok 9 - an executor started by spawn-exec.sh was called a window\n'
+    cat "$root/zone.json"
+    exit 1
+fi
+printf '1..9\n'

@@ -46,7 +46,7 @@ if [ ! -d "$REPO" ] || [ ! -f "$REGISTRY" ]; then
 	exit 2
 fi
 case "$SEAT" in
-	pl.*@"$(hostname)") ;;
+	pl.*@"$(hostname | tr '[:upper:]' '[:lower:]')") ;;
 	*) echo "cos-since: registry has no strict PL address for $repo_base" >&2; exit 2 ;;
 esac
 
@@ -57,10 +57,24 @@ echo "=== since $SINCE  (now $now_local) ==="
 
 # 1. Mailbox movement. Read the strict repository seat through the public log,
 #    then restore the compact timestamp prefix consumed by this script.
-if ! log=$(sno reach log --as "$SEAT" 2>/dev/null |
+if ! log=$(TZ=UTC sno reach log --as "$SEAT" 2>/dev/null |
 	python3 -c '
 import datetime
+import email.utils
 import sys
+
+
+def sender(path, shown):
+    # The log shows the display name, which is a callsign for an executor; the card has the address.
+    try:
+        with open(path, errors="replace") as card:
+            for line in card:
+                if line.lower().startswith("from:"):
+                    return email.utils.parseaddr(line[5:])[1] or shown
+    except OSError:
+        pass
+    return shown
+
 
 since = sys.argv[1].rstrip("Z")
 for line in sys.stdin:
@@ -74,7 +88,7 @@ for line in sys.stdin:
     except ValueError:
         raise SystemExit(2)
     if stamp.rstrip("Z") >= since:
-        print(f"{stamp} {fields[3].strip()} {fields[4].strip()} ({fields[0]})")
+        print(f"{stamp} {sender(fields[0], fields[3].strip())} {fields[4].strip()} ({fields[0]})")
 ' "$SINCE"); then
 	echo "cos-since: Reach log failed for $SEAT" >&2
 	exit 2
@@ -95,9 +109,13 @@ fi
 #    matches its own command line, and a dispatch file that quotes the launch
 #    command makes a parked executor advertise a runner that does not exist.
 #    `--sandbox read-only` is an adversarial review, never a product executor.
+#    spawn-exec.sh runs an interactive runtime directly under its `<log>.runner` script.
 echo "--- product executors ---"
-execs=$(ps -eo pid=,etime=,args= 2>/dev/null |
-	awk '(($3 ~ /codex$/ && $4 == "exec") || ($3 ~ /claude$/ && $0 ~ / (-p|--print)( |$)/)) && $0 !~ /sandbox read-only/')
+spawned=$(ps -u "$(id -u)" -o pid=,ppid=,args= 2>/dev/null |
+	awk '$3 ~ /(^|\/)bash$/ && /\.runner$/ { runner[$1] = 1 } { parent[$1] = $2 }
+		END { for (p in parent) if (parent[p] in runner) printf "%s ", p }')
+execs=$(ps -u "$(id -u)" -o pid=,etime=,args= 2>/dev/null |
+	awk -v spawned=" $spawned" 'index(spawned, " " $1 " ") || (($3 ~ /codex$/ && $4 == "exec") || ($3 ~ /claude$/ && $0 ~ / (-p|--print)( |$)/)) && $0 !~ /sandbox read-only/')
 if [ -n "$execs" ]; then
 	moved=1
 	printf '%s\n' "$execs" | cut -c1-150

@@ -78,7 +78,7 @@ Add the issue's definition-of-done items. Done when every criterion has its chec
 
 **Claim the issue** before the first commit, so others see it's taken: assign it to the account your tracker tool is signed in as (the agent's own account where it has one, else the user's), as trackers.md's Assign row shows. Already the user's or yours, it's claimed. Claiming sets the assignee only: leave the issue's status to the tracker's integration unless the user or repo asks you to move it. If the tracker refuses the assignment or has none (a plan file), say so in the reply and carry on.
 
-Follow implement through its step 3 to build the checklist test-first, the checklist as its test list, on the branch the caller set up or on a new one from the base, named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key, or a plan file's task ID). Step 5 below takes the place of implement's step 4. When an item is green, commit only the files you changed, the commit subject naming the criterion (after the task ID, for a plan file).
+Follow implement, all but its Review section, to build the checklist, on the branch the caller set up or on a new one from the base, named the repo's way with the issue reference in it (the bare key, like `PROJ-118`, where the tracker links branches by key, or a plan file's task ID). Each automated item's test fails before its code exists and passes after. Step 5 below takes the place of implement's review. When an item is green, commit only the files you changed, the commit subject naming the criterion (after the task ID, for a plan file).
 
 - **Copy the pattern.** Add an abstraction (a base class, a helper module, a dependency) only when nothing existing fits, and record why as a logbook decision.
 - **Exactly the issue.** Subtraction (deleting code the change leaves unused, in the change's path) is part of the work; record each deletion as a logbook decision. Other extras go in Follow-ups. A change the criteria don't need is a stop (below).
@@ -103,7 +103,7 @@ An attempt is one hypothesis, changed and run; rerunning the same thing is not a
 
 1. **Full verification.** Rerun every baseline check on the final tree through the logbook's `run`; a run from earlier in the session doesn't count. Match or beat the baseline, and name any check still red.
 2. **Spec review.** Read the diff from the base (`git diff <base>...HEAD`), not your memory of it, against each checklist item: **met** (its test seen passing), **not met**, or **manual**. Then look for **extra** (in the diff, not in the issue, beyond step 4's subtraction), **leftovers** (debugging output, or code left unused that step 4's subtraction should have deleted), and **misread** (built, but not what the criterion means). Not met or misread goes back to step 4; extra and leftovers come out.
-3. **Quality review**, a separate pass after the spec review. A fresh REVIEW agent follows [code-review](../../code-review/SKILL.md) on `<base>...HEAD`, with the issue as the requirements. Without subagents, follow code-review yourself and say the review wasn't independent. Fix confirmed findings within scope, commit, and rerun full verification; the rest become follow-ups.
+3. **Quality review**, a separate pass after the spec review. Review `<base>...HEAD` as implement's Review section says, with the issue as the requirements. A runner whose branch joins an integration branch leaves this to step 7 of [Several issues](#several-issues), which reviews the whole. Fix confirmed findings within scope, commit, and rerun full verification; the rest become follow-ups.
 
 Done when full verification is at or above the baseline, every item is met or manual, and the review's in-scope findings are fixed and committed.
 
@@ -135,7 +135,7 @@ Every task ends finished on one **integration branch**.
 
 **You own the plan, the integration branch, and the check on every result. Each task belongs to its runner, a fresh BUILD agent that follows [One issue](#one-issue) on that issue alone; route every change to a task or its code through its runner, so one set of rules governs each issue.**
 
-Reach the tracker with the Read, Blocked by, Parent or children, and Existing PR rows of trackers.md. The tracker is the state: re-derive it every run, a "carry on" in a new session included ([make-operations-idempotent.md](../references/make-operations-idempotent.md)). With neither a tracker nor a plan file, say so before planning and offer the paths that work: file the issues on a tracker, or write a plan file in the repository, both with [create-issues](../../create-issues/SKILL.md), then plan from them; or build the tasks one at a time, each pasted in as one issue through [One issue](#one-issue).
+Reach the tracker with the Read, Blocked by, Parent or children, and Existing PR rows of trackers.md. The tracker is the state: re-derive it every run, a "carry on" in a new session included. With neither a tracker nor a plan file, say so before planning and offer the paths that work: file the issues on a tracker, or write a plan file in the repository, both with [create-issues](../../create-issues/SKILL.md), then plan from them; or build the tasks one at a time, each pasted in as one issue through [One issue](#one-issue).
 
 The integration tip is **known-good** when its checks match or beat the baseline recorded for the branch. Every runner starts from a known-good tip, and every merge ends on one.
 
@@ -149,7 +149,7 @@ The integration tip is **known-good** when its checks match or beat the baseline
    - **Shared**: the state two issues would both change.
    - **Split**: the smallest safe split into runs.
 
-   Split only on clean seams. Issues whose footprints overlap, shared state included, run one after the other, each from the tip that holds the one before; when unsure, run them in order ([separate-before-serializing-shared-state.md](../references/separate-before-serializing-shared-state.md)). Run one runner at a time by default; start runners side by side only for issues with disjoint footprints and no blocker between them. Otherwise keep the tracker's order.
+   Split only on clean seams. Issues whose footprints overlap, shared state included, run one after the other, each from the tip that holds the one before; when unsure, run them in order. Run one runner at a time by default; start runners side by side only for issues with disjoint footprints and no blocker between them. Otherwise keep the tracker's order.
 
    Show the plan as markdown the harness renders, shaped like this example:
 
@@ -208,8 +208,8 @@ The integration tip is **known-good** when its checks match or beat the baseline
    Done when every task is merged, or waits on the user's answer, an outside blocker, or a gap. With any task waiting, the run ends here and the reply says what each one waits on.
 
 7. **Check the whole.**
-   - A fresh REVIEW agent follows [code-review](../../code-review/SKILL.md) on `<default>...<integration branch>`, with the issue links as the requirements. Confirmed findings go to one fresh runner following [implement](../../implement/SKILL.md) on the integration branch, with the findings as its requirements, since the integration branch has no single builder to take them back.
-   - **Parent check.** For each parent whose children are all done (the goal's parent, a plan file included, or a nested parent found while collecting, innermost first), check each of its own criteria against the merged work, on the integration branch or, for work merged earlier, the default branch, citing the PR or file:line ([prove-it-works.md](../references/prove-it-works.md)). The verdict is **all met**, or the **gaps**, each unmet criterion listed. What happens to the parent next (closing it, filing the gaps) is the user's call.
+   - Decide on [deslop](../../deslop/SKILL.md) for the integration branch as Cleanup in [SKILL.md](../SKILL.md) says, then run [code-review](../../code-review/SKILL.md) from this session on `<default>...<integration branch>`, with the issue links as the requirements. Confirmed findings go to one fresh runner following [implement](../../implement/SKILL.md) on the integration branch, with the findings as its requirements and no further review, since the integration branch has no single builder to take them back.
+   - **Parent check.** For each parent whose children are all done (the goal's parent, a plan file included, or a nested parent found while collecting, innermost first), check each of its own criteria against the merged work, on the integration branch or, for work merged earlier, the default branch, citing the PR or file:line. The verdict is **all met**, or the **gaps**, each unmet criterion listed. What happens to the parent next (closing it, filing the gaps) is the user's call.
    - Remove every worktree this run created, following [workspace's cleanup](../../workspace/references/cleanup.md).
 
    Done when each finding is fixed, declined with a reason, or a follow-up, each such parent's verdict is in front of the user, and no worktree from the run is left.

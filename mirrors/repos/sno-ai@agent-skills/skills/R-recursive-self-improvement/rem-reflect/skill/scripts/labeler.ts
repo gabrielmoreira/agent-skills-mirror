@@ -1,6 +1,6 @@
 import { reflectionFiles, limits, isObject } from './config.ts';
 import { message } from './text.ts';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BackendError } from './backend.ts';
 import { CeilingReached } from './session.ts';
@@ -8,6 +8,7 @@ import type { Backend, Cli } from './backend.ts';
 import type { Harness } from './identity.ts';
 import { sameSession, traceKey, validateEvidence, validateRange } from './evidence.ts';
 import type { Evidence } from './evidence.ts';
+import { traceFiles } from './harvest.ts';
 import type { Trace } from './harvest.ts';
 import { checkContract, firstObject, reference } from './model-json.ts';
 import { loadRenderBudgets, renderHeader, renderTrace, truncate } from './render.ts';
@@ -21,20 +22,7 @@ export interface Label { decision: 'keep' | 'drop'; outcome: Outcome; reason: st
 export interface LabelOutput extends Omit<Label, 'labeled_by' | 'model'> { notes: string }
 
 export function labelPaths(store: string): Map<string, string> {
-  const paths = new Map<string, string>();
-  function walk(directory: string): void {
-    if (!existsSync(directory)) return;
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      const path = join(directory, entry.name);
-      if (entry.isDirectory()) walk(path);
-      else if (/\.v\d+\.json$/.test(entry.name)) {
-        const trace: Trace = JSON.parse(readFileSync(path, 'utf8'));
-        paths.set(traceKey(trace), path.replace(/\.json$/, '.label.json'));
-      }
-    }
-  }
-  walk(join(store, reflectionFiles.raw));
-  return paths;
+  return new Map(traceFiles(store).map(({ path, trace }) => [traceKey(trace), path.replace(/\.json$/, '.label.json')]));
 }
 export function readLabels(store: string): Map<string, Label> {
   const labels = new Map<string, Label>();

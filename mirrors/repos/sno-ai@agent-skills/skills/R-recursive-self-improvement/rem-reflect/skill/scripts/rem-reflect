@@ -6,8 +6,8 @@ set -Eeuo pipefail
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 for cand in \
   "$DIR/rem-reflect.ts" \
-  "$HOME/.claude/skills/rem-reflect/scripts/rem-reflect.ts" \
-  "$HOME/.codex/skills/rem-reflect/scripts/rem-reflect.ts" \
+  "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/rem-reflect/scripts/rem-reflect.ts" \
+  "${CODEX_HOME:-$HOME/.codex}/skills/rem-reflect/scripts/rem-reflect.ts" \
   "$HOME/.agents/skills/rem-reflect/scripts/rem-reflect.ts" \
   "$HOME/.gemini/skills/rem-reflect/scripts/rem-reflect.ts" \
   "${GROK_HOME:-$HOME/.grok}/skills/rem-reflect/scripts/rem-reflect.ts"; do

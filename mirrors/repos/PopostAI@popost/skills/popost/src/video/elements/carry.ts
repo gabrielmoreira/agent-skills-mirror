@@ -65,7 +65,7 @@ export const droppedShots = (e: Elements, m: Measure, from: number): DroppedShot
   }));
 
 const kept = (l: Layer): TemplateLayer => ({
-  id: l.id, kind: l.kind, box: l.box, look: l.look, ...(l.content ? { content: l.content } : {}),
+  id: l.id, kind: l.kind, box: l.box, look: l.look, ...(l.content ? { content: l.content } : {}), ...(l.matter ? { matter: l.matter } : {}), ...(l.worksOn?.length ? { worksOn: l.worksOn } : {}),
   ...(l.enters ? { enters: l.enters } : {}), ...(l.moves ? { moves: l.moves } : {}), ...(l.leaves ? { leaves: l.leaves } : {}),
 });
 

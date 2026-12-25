@@ -96,7 +96,36 @@ clone a working tree or synchronize arbitrary files.
   A day also carries `served`, the rids of the calls a plugin listed as its
   own (`usage.ServedDays`, plugins#1835); a day older than yesterday whose
   list changed is put again (`usageState.Served`,
-  `TestUsageServedCallsShared`). After each sync `usage.SettleShared`
+  `TestUsageServedCallsShared`).
+  A call names the Git repository it was made in (`SharedCall.Repo`,
+  `host/owner/name`; cheez_ai on X), so the Projects chart counts one
+  across computers. It is what the agent's session file says, else what
+  [`gitrepo`](../../internal/gitrepo/known.go) knows of the session's
+  folder, always through `gitrepo.Key`, which gives nothing for a path, a
+  `file:` URL, this computer's own address, a path in someone's home on an
+  SSH server or one with a query or a token in it, and drops the user,
+  password and port. The folder is never in a day
+  (`TestSharedCallsNameTheRepositoryAlone`). A sync never looks in a
+  folder macOS asks about (Desktop, Documents, Downloads, other volumes):
+  it takes what the Sessions tab found there. Days put before, or with a
+  folder not known yet (`usageState.Repos.Unsure`), are filled in by
+  `shareRepos`, `repoDays` (10) a round and the newest first
+  (`TestDaysSharedBeforeGetTheirRepositories`,
+  `TestARepositoryKnownLaterReachesItsDays`), and all of them again once
+  magpie may read an agent's sessions it wasn't allowed to
+  (`usageState.Repos.Unread`, `TestAnAgentReadLaterReachesItsDays`): the day's
+  own file is read back, the repositories written into it and the rest left
+  as it was, and it is put only if that changed it. The other computers'
+  days an older magpie kept here are fetched again the same way
+  (`Repos.Again`, `TestOthersDaysKeptWithoutRepositoriesComeAgain`). An
+  older magpie reads a day with `repo` in it and skips the field; a day
+  without one counts under no project. A computer writes only its own days,
+  so an older one never writes another's. An older magpie sharing from the
+  same computer (a second gateway, an older command line) puts yesterday
+  and today without them: such days are named again once a day (`namedOn`
+  in `usageState.Sent`, which it leaves), so the two don't write over each
+  other's files at every share
+  (`TestAnOlderMagpieSharingFromHereToo`). After each sync `usage.SettleShared`
   ([`shared_settle.go`](../../internal/usage/shared_settle.go)) counts each
   reported call once across the kept days: this computer's own row first,
   then a gateway that served it, then the largest copy (cost, tokens, then
@@ -692,7 +721,34 @@ clock.
   (`ICloudGone`; `icloud_test.go`, `auto-backup-icloud.test.cjs`).
 - **Sign-ins:** off unless picked (`SignIns`, with `Passphrase`); see
   [Sign-ins, when picked](#sign-ins-when-picked).
-- **Plugins:** ride the providers part. `AddPlugins` only adds, so a removal is
+- **Plugins:** ride the providers part. A restore of a file the user picked
+  names the ones that aren't here before it installs them
+  (`Bundle.NewPlugins`, what `provider.AddPlugins` would install, a git one by
+  its address). Import asks `POST /api/backup/look`, which opens the file and
+  puts nothing in, shows them under a ticked tick and waits for a second
+  Import; another file or passphrase, or the file saved over since (it is
+  read again at each Import), is looked at afresh. `magpie restore` asks once
+  on a terminal; `--plugins` and `--no-plugins` answer without one.
+  `Parts.Plugins` is the answer: the list that was shown, by the names
+  `NewPlugins` gave, and what is installed is those of it that are in the file
+  and still not here. Not given, it is none, and `Result.PluginsSkipped` names
+  them: `POST /api/backup/import` without `plugins`, and `magpie restore` with
+  no terminal and no flag (its passphrase piped in), where no one has seen the
+  list. Restoring one of magpie's own automatic backups installs them and says
+  which were added or failed. A plugin here is told from the file's by its
+  package (`plugin.Name`): the same one from npm at another version, or the
+  same repository at another ref, stays as it is and isn't named. A
+  repository's package is known only once it is fetched, so one that is a
+  plugin here from another address is named, then refused before `plugins/` is
+  touched (`plugin.KeepHere`, `TestKeepHere`). A name is shown on one line, as
+  text: one with a character other than printable ASCII is quoted
+  (`shownSpec`, `ShownNames`).
+  A plugin added from a folder or a file isn't in a file (`Carried`):
+  `WithPluginsLeft` names those in one the user makes
+  (`Bundle.PluginsLeft`, names only, never a path; not in a sync's or an
+  automatic backup's), so making it and restoring it both say so
+  (`TestRestoreNamesPlugins`, `import-plugins.test.cjs`). In a sync,
+  `AddPlugins` only adds, so a removal is
   `syncOnce`'s: it keeps the names both sides had after the last sync
   (`state.Plugins`), and a name one side has since lost is removed on the other
   (`pluginPlan`, `removePlugin`), however the providers part came out. One that
@@ -738,8 +794,9 @@ written is left out, and a part that can't be read fails the backup), their coun
 history (`provider.QuotaHistoryData`). `Collect` never adds it, so a sync, a
 join and an automatic backup carry no usage: sync shares usage by day files
 (`usage.go`), and an automatic backup would hold the whole log every day.
-Routing history (debug data) and `usage-others` (the other computers' days)
-are never in a backup file.
+Routing history (debug data), `usage-others` (the other computers' days) and
+`repo-folders.json` (which repository each folder here belongs to) are never
+in a backup file.
 
 `Restore` with `Parts.Usage` (on in `All`; `magpie restore --no-usage` and
 the Import form's tick turn it off) merges, never replaces:

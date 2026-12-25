@@ -380,7 +380,8 @@ watch mode of an embedded Motion film. Clear that artifact's saved place when th
 
 Your app can show the person's artifacts its own way. Three choices, said as `caps.library`:
 
-- `home`: embed the daemon's home page with `embedLibrary`, filtered to your harness or workspace.
+- `home`: embed the daemon's home page with `embedLibrary`, filtered to your harness or workspace. Beside a
+  conversation, `onMessage` starts templates in it.
 - `cards`: a card under the message that made or changed an artifact.
 - `own`: your own list, kept from artifact events.
 

@@ -20,7 +20,7 @@ Run each as one line from the project root. `<skill-dir>` is this skill's folder
 
 | Verb | Flags | Writes |
 |---|---|---|
-| `plan` | `--master` (generate2dsprite.master.v1), `--output-dir` (new), `--actions` (default `idle,walk,run,attack,jump,hurt`), `--views side[,front,back]` with `--view-master VIEW=FILE`, `--finish hd\|pixel` (default the master's), `--target-height`, `--fps` (fractions allowed: `12.5`, `25/2`) or `--frame-ms 80`, `--formats png,webm,packed`, `--tiers`, `--duration 6`, `--resolution 720p`, `--max-takes 3`, `--jobs 3`, `--pin-last auto\|on\|off`, `--gen-timeout`, `--style`, `--pronoun`, `--palette` or `--colors N` (pixel), `--outline selective\|dark\|none` (pixel), `--canvas WxH`, `--canvas-anchor X,Y`, `--no-colour-lock`, `--oneshot-timing auto\|source`, `--oneshot-ms attack=700,...`, `--matte-profile`, `--library` | the set folder: `master/<view>/` byte copies, `set_plan.json` |
+| `plan` | `--master` (generate2dsprite.master.v1), `--output-dir` (new), `--actions` (default `idle,walk,run,attack,jump,hurt`), `--views side[,front,back]` with `--view-master VIEW=FILE`, `--finish hd\|pixel\|hibit` (default the master's), `--target-height`, `--fps` (fractions allowed: `12.5`, `25/2`) or `--frame-ms 80`, `--formats png,webm,packed`, `--tiers`, `--duration 6`, `--resolution 720p`, `--max-takes 3`, `--jobs 3`, `--pin-last auto\|on\|off`, `--gen-timeout`, `--style`, `--pronoun`, `--palette` or `--colors N` (pixel and hibit), `--outline selective\|dark\|none` (pixel; hibit also `auto` and `#RRGGBB`), `--canvas WxH`, `--canvas-anchor X,Y`, `--no-colour-lock`, `--oneshot-timing auto\|source`, `--oneshot-ms attack=700,...`, `--matte-profile`, `--library` | the set folder: `master/<view>/` byte copies, `set_plan.json` |
 | `run` | `--plan`, `--actions`, `--max-takes`, `--jobs`, `--stagger 2`, `--media-cli`, `--timeout`, `--progress-file <jsonl>` | `actions/<id>/job/`, `actions/<id>/takes/tNN/...`, `set_state.json`, `takes.jsonl` |
 | `review` | `--plan`, `--peer <other set>` | `review/<id>/tNN-sheet.png`, `review/<id>/tNN-final.png`, `review/lineup-NNN.png`, `review/review-NNN.json` |
 | `accept` | `--plan`, `--action`, `--take`, `--window START:END`, `--note` | the acceptance in `set_state.json`; `takes/tNN/review-verdict-NNN.json` and, for a packaged take, the verdict in its package |
@@ -52,7 +52,7 @@ so an accept or a retake made while a run works is never lost.
 
 `master.json` comes from generate2dsprite (`generate2dsprite.master.v1`): `name`,
 `identity_recap` (the long identity phrase every motion prompt repeats), `facing`
-(left, right, front, back), `finish` (hd or pixel), `class` (hero, mob, boss, spirit, ...),
+(left, right, front, back), `finish` (hd, pixel or hibit), `class` (hero, mob, boss, spirit, ...),
 `framing` {canvas, subject_height_px, top_margin_px}, `key`, `files` (the padded master PNG and
 its sha256), `references`, `transform` and `route`. `plan` checks the PNG's sha256, keys an
 opaque master on its flat key exactly like prepare_i2v_input (soft matte), measures the subject
@@ -129,14 +129,15 @@ agent can read and edit `motion`, `negatives` and `gates` in `set_plan.json` bef
    `hit` (attacks; `impactMs`), `custom:<key>`, `cancel` mapped through the same warp, `end`. Timing
    `source`, or a retime that fails, keeps the old cut: `retime.py --range` over the motion window
    (onset - 2 to settle + 3) at the clip's speed.
-9. **Finish.** `finish_frames.py hd|pixel --frames registered/frames --output-dir finished
+9. **Finish.** `finish_frames.py hd|pixel|hibit --frames registered/frames --output-dir finished
    --target-height N [--scale-ref FILE] [--palette FILE | --colors N] [--outline M] [--canvas WxH
    [--canvas-anchor X,Y]] [--colour-lock job/master.png] [--loop-policy oneshot]`. The
    scale-reference action (idle when planned) finishes first; every other action passes its finish
    record as `--scale-ref`, so one character keeps one body height. The colour lock is on by default
-   (the action's keyed job master; `plan --no-colour-lock` turns it off). A pixel set without
-   `--palette` learns `--colors` (default 32) colours on the scale-reference action and passes that
-   `palette.json` to every other action, so the whole character shares one palette. One-shots are
+   for hd and pixel (the action's keyed job master; `plan --no-colour-lock` turns it off); hibit never
+   locks. A pixel or hibit set without `--palette` learns `--colors` (default 32; hibit 16) colours on
+   the scale-reference action and passes that `palette.json` to every other action, so the whole
+   character shares one palette. One-shots are
    finished with `--loop-policy oneshot`. Until finish_frames.py is installed the private stand-in runs (same arguments):
    rest pose = frame 0, scale = target / rest height (or the reference scale times sqrt of the
    rest-area ratio, clamped to 3%), grid pinned to the stance anchor, premultiplied box resample;
@@ -266,9 +267,11 @@ All JSON written by the set holds paths relative to the set folder; absolute pat
 
 ## Limits
 
-- Front and back views need their own approved stills (`--view-master`); the sprite-gen trick of
-  redrawing a mid-step still before a front or back walk is not implemented, and the turn gate is
-  off for those views.
+- Front and back views need their own approved stills (`--view-master`); their walks are planned
+  with the `walk-front` and `walk-back` words of motion-prompts.md (the side walk's heel and toe
+  cannot be seen from the front), and the turn gate is off for those views. The sprite-gen trick
+  of redrawing a mid-step still before a front or back walk is not implemented here; for a pixel
+  sprite, `pixel_motion.py walk4` makes a front or back walk from one step pose without a clip.
 - The gates measure geometry, not taste. A clip that passes every number can still drift in
   design; that is what the review is for.
 - Accepting a different take of the scale-reference action does not refinish the other actions;

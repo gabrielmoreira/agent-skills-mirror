@@ -1,5 +1,0 @@
-interface:
-  display_name: "Why"
-  short_description: "Explain why code is the way it is, from its history"
-policy:
-  allow_implicit_invocation: false

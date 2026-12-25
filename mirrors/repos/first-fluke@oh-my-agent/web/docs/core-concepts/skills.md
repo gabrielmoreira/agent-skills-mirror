@@ -15,7 +15,7 @@ A skill reaches the context in stages. Selection puts only a path or a descripti
 
 ```mermaid
 flowchart TD
-    prompt["User prompt"] --> host["Host skill discovery: name and description of every SKILL.md"]
+    prompt["User prompt"] --> host["Host skill discovery: every SKILL.md by name, on most hosts with its description"]
     prompt --> hook["OMA skill-injector hook: keywords in triggers.json"]
     prompt --> explicit["Slash workflow or named skill"]
     hook -->|"up to 3 matches not yet suggested in this session"| hint["Advisory note with SKILL.md paths, no skill bodies"]
@@ -31,15 +31,7 @@ Sources: `.agents/hooks/core/skill-injector.ts`, `.agents/skills/_shared/core/sk
 
 ### Layer 1: SKILL.md (read when the skill is selected)
 
-Every skill has a `SKILL.md` file at its root. The injector hook passes a **path reference**, not the body, so an unselected skill costs nothing beyond its `description`. Every `SKILL.md` has YAML frontmatter and the same four top-level sections; `oma skill lint` reports a skill that drops one or whose body exceeds 500 lines.
-
-| Part | Contents |
-|------|----------|
-| Frontmatter | `name` and a routing `description` (what the skill does and when to use it) |
-| `## Scheduling` | Goal, intent signature, when to use, when NOT to use, expected inputs and outputs, dependencies |
-| `## Structural Flow` | Transitions, failure and recovery, exit states |
-| `## Logical Operations` | Canonical command or workflow path, resource scope, guardrails |
-| `## References` | Layer 2 files, each with the condition that justifies reading it |
+Every skill has a `SKILL.md` file at its root. The injector hook passes a **path reference**, not the body, so an unselected skill costs nothing beyond its `description`. Every `SKILL.md` has YAML frontmatter with `name` and a routing `description` (what the skill does and when to use it). The body has no fixed headings. It holds what a model cannot know by itself: the steps with their commands and files, the rules and decisions of the project, and the Layer 2 files, each with the condition that justifies reading it. `oma skill lint` reports a body of more than 500 lines, broken references, and leftover placeholders.
 
 Current `oma-frontend` frontmatter:
 
@@ -66,9 +58,8 @@ CLI dispatch assembles the subagent prompt itself, so the subagent starts with t
 
 ```mermaid
 flowchart TD
-    task["Task prompt"] --> diff["Classify difficulty: Simple, Medium, or Complex"]
-    diff --> contracts["Append execution-policy.md, result-contract.md, and execution-protocols/VENDOR.md"]
-    contracts --> body["Append the owning SKILL.md in full, even above the soft budget"]
+    task["Task prompt"] --> contracts["Append execution-policy.md, result-contract.md, and what only that vendor needs"]
+    contracts --> body["Append the owning SKILL.md in full"]
     body --> deferred["List the skill's other references as deferred paths"]
 ```
 
@@ -163,19 +154,14 @@ All agents share common foundations from `.agents/skills/_shared/`. These are or
 |----------|---------|-------------|
 | **`execution-policy.md`** | Authorization, clarification, verification, and completion rules for every skill and workflow. | Injected into every `oma agent spawn` prompt; native agents read it if not supplied |
 | **`skill-routing.md`** | Routes by task outcome, ownership, and actual dependencies; no compulsory agent chain or turn quota. | Referenced by the orchestration skill and the multi-agent workflows |
-| **`context-loading.md`** | Owning entry, conditional references, and runtime loading boundaries. | When composing context |
-| **`prompt-structure.md`** | Guides unfamiliar task handoffs with goal, context, real constraints, and acceptance evidence; no mandatory template for direct tasks. | When composing an unfamiliar handoff; not a mandatory preload |
+| **`context-loading.md`** | What to read, what to hand to another agent, and what to save before the context fills up. | When composing context or a handoff, and in long tasks |
 | **`clarification-protocol.md`** | Resolves routine details from context and asks only for material missing information or authorization. | When requirements are ambiguous |
 | **`code-intelligence.md`** | Use the configured code-intelligence capability for code search, navigation, and impact analysis. | Code search or navigation |
 | **`test-approach.md`** | Per-task `test_approach` from the PM plan and the `TDD_EVIDENCE` block for `tdd` tasks. | Tasks whose plan sets `test_approach` |
-| **`context-budget.md`** | File-size estimates, actual prompt measurement, scoped reads, and checkpoints. | Long tasks or context overhead diagnosis |
-| **`difficulty-guide.md`** | Chooses planning depth and deliverables from dependencies and verification needs. | When decomposition needs a difficulty estimate |
-| **`quality-principles.md`** | Scope, maintainability, evidence, and proportionate verification guidance. | At workflow start for quality-focused workflows (ultrawork) |
-| **`vendor-detection.md`** | Resolves each agent's target vendor from configuration and chooses native dispatch or `oma agent spawn`. | When dispatch details are unresolved |
-| **`session-metrics.md`** | Optional session evidence without conversational or evaluator penalty scores. | Requested retrospective or material correction |
-| **`common-checklist.md`** | Applicable cross-domain checks; no global line-count limits or blanket catch requirement. | Cross-domain review when relevant |
-| **`lessons-learned.md`** | Capture and apply evidence-backed lessons with version/trigger conditions; no automatic RCA threshold. | Referenced after errors and at session end |
+| **`dispatch.md`** | How agents are started, what they are given, how often work is repeated, and how it is merged. | Before the first agent starts |
+| **`runtime-errors.md`** | What to do at a provider quota limit, when workflow files cannot be read or written, and after repeated failures. | After one of these errors |
 | **`anti-ai-prose.md`** | Shared prose diagnostics. | Academic prose audits and translation style reviews |
+| **`git-signals.md`** | Commands that read churn, ownership, bug files, trend and reverts from Git history. | Choosing refactoring targets, assessing an unfamiliar repository |
 | **`stack-verify.schema.json`** | Shared `verify:` definitions reused by the backend and mobile stack schemas. | Stack schema validation |
 | **`api-contracts/`** | Optional contract template. Reuse project schemas; generated contracts live outside the skill source. | When cross-boundary work is planned |
 
@@ -184,20 +170,10 @@ All agents share common foundations from `.agents/skills/_shared/`. These are or
 | Resource | Purpose |
 |----------|---------|
 | **`result-contract.md`** | Run identity, claim path, and completion contract for agent results. Injected into every `oma agent spawn` prompt; native agents follow it with `oma agent begin`, `oma agent verify`, and `oma agent finish`. |
-| **`memory-protocol.md`** | Memory file format and operations for CLI subagents. Defines On Start, During Execution, and On Completion protocols using configurable memory tools (read/write/edit). Includes experiment tracking extension. |
-| **`event-spec.md`** | Durable workflow event contract, appended to `events.jsonl` under the OMA home profile and inspected with `oma state get` or `oma state list`. |
-| **`execution-protocols/claude.md`** | Claude Code-specific execution patterns. Injected by `oma agent spawn` when vendor is claude. |
-| **`execution-protocols/antigravity.md`** | Antigravity CLI (`agy`) execution patterns. |
-| **`execution-protocols/codex.md`** | Codex CLI-specific execution patterns. |
-| **`execution-protocols/commandcode.md`** | CommandCode execution patterns. |
-| **`execution-protocols/grok.md`** | Grok execution patterns. |
-| **`execution-protocols/kimi.md`** | Kimi Code execution patterns. |
-| **`execution-protocols/kiro.md`** | Kiro execution patterns. |
-| **`execution-protocols/opencode.md`** | OpenCode extension execution patterns. |
-| **`execution-protocols/pi.md`** | pi extension execution patterns. |
-| **`execution-protocols/qwen.md`** | Qwen CLI-specific execution patterns. |
+| **`memory-protocol.md`** | The notes of a run: which files there are, who writes them, and when. The memory tools (read/write/edit) are configurable. |
+| **`event-spec.md`** | How to record a workflow decision with `oma state emit`, and how it is verified. |
 
-Vendor-specific execution protocols are injected automatically for CLI-spawned agents by `oma agent spawn`. Native subagents use the selected vendor's integration rules.
+What only one vendor needs, such as how its question tool or its file tools are used, is part of OMA: `oma agent spawn` appends it to the prompt, and the agent files that OMA writes for that vendor end with it.
 
 ### Conditional resources (`.agents/skills/_shared/conditional/`)
 
@@ -205,9 +181,7 @@ These are loaded only when specific conditions are met during execution:
 
 | Resource | Trigger Condition | Loaded By |
 |----------|-------------------|-----------|
-| **`quality-score.md`** | A defined baseline or experiment comparison is needed | Orchestrator (passes to QA agent prompt) |
-| **`experiment-ledger.md`** | An actual hypothesis is compared with a baseline or another approach | Coordinator (maintains the shared ledger; parallel agents write task/run-scoped results for it to merge) |
-| **`exploration-loop.md`** | Repeated recovery fails and alternatives merit testing within budget | Orchestrator (inline, before spawning hypothesis agents) |
+| **`experiments.md`** | Another approach is compared with a baseline, a failure keeps coming back, a lesson is kept or looked up, or a retrospective is requested | The agent that needs it; the coordinator keeps the ledger |
 | **`diagram-engine.md`** | A workflow is about to emit a structural diagram (architecture, sequence, data-flow, lifecycle) | The workflow emitting the diagram |
 
 These resources are deferred until their individual triggers apply. Difficulty alone does not inject them.
@@ -218,8 +192,8 @@ These resources are deferred until their individual triggers apply. Difficulty a
 
 Three paths bring a skill into context. None of them starts a workflow or authorizes delegation on its own.
 
-1. **Host-native discovery.** Runtimes with skill support list every skill's `name` and `description`; the model reads the SKILL.md whose description matches the requested outcome.
-2. **OMA keyword hint.** Where OMA installs its prompt hook, `skill-injector` matches the prompt against multilingual keywords in `.agents/hooks/core/triggers.json` and adds an advisory `[OMA SKILLS DETECTED: ...]` note listing up to three SKILL.md paths. For "Build a login form with Tailwind CSS", only the `tailwind` keyword matches, so the note suggests `oma-frontend`.
+1. **Host-native discovery.** Runtimes with skill support list the installed skills, and the model reads the SKILL.md that matches the requested outcome. Most list each skill's `name` and `description`. Codex CLI (0.176.0 and later) leaves the descriptions out by default. OMA turns that off (`omit_skill_descriptions = false` under `[features]`) in the Codex config it sets up: the project's `.codex/config.toml`, or yours in a global install. A value you set yourself stays.
+2. **OMA keyword hint.** Where OMA installs its prompt hook, `skill-injector` matches the prompt against multilingual keywords in `.agents/hooks/core/triggers.json` and adds an advisory `[OMA SKILLS DETECTED: ...]` note listing up to three SKILL.md paths. For "Build a login form with Tailwind CSS", the keywords `login form`, `with tailwind` and `css` match, so the note suggests `oma-frontend`.
 3. **Explicit invocation.** A slash workflow such as `/plan`, `/review`, or `/debug`, or naming the skill in the prompt.
 
 ### Ownership by outcome
@@ -235,6 +209,9 @@ One owning skill handles a scoped task; add a handoff only when another skill su
 | System boundaries, architecture tradeoffs, ADR | oma-architecture |
 | Diagnose and fix incorrect behavior | oma-debug |
 | Review correctness, security, accessibility, performance | oma-qa |
+| Vulnerability scan of source, skills, or MCP servers; penetration test | oma-security |
+| Logs, metrics, traces, alerts, SLOs, incident diagnosis | oma-observability |
+| Terraform, cloud resources, IAM, cloud login for CI | oma-tf-infra |
 | Visual system, DESIGN.md, redesign direction | oma-design |
 | Requested ideation or alternative exploration | oma-brainstorm |
 | Requirements, dependencies, acceptance criteria | oma-pm |
@@ -258,25 +235,40 @@ All of these behaviors come from `.agents/hooks/core/skill-injector.ts`.
 | Symptom | Cause | What to do |
 |---------|-------|------------|
 | No `[OMA SKILLS DETECTED]` note at all | The prompt starts with `/`, a [persistent workflow](../getting-started/glossary.md#persistent-workflow) is active for the session, or the message is a relayed agent message | Expected: the workflow owns context. Name the skill if you need it |
-| An expected skill is missing from the note | Only the top 3 matches are listed (10 points per matched keyword) | Use a more specific term or name the skill |
+| An expected skill is missing from the note | Only the top 3 matches are listed (10 points per matched keyword; one inside a longer matched keyword does not count) | Use a more specific term or name the skill |
 | A skill suggested earlier is not suggested again | A SKILL.md path is suggested once per session; the record in `.agents/state/skill-sessions.json` expires after an hour without new suggestions | The earlier suggestion still applies |
 | A keyword is ignored | Text inside code fences, backticks, or double quotes is removed before matching | Mention the term in plain text |
-| oma-academic-writing is never suggested | This skill has no keywords in `triggers.json` | Name the skill; host discovery still sees its description |
 | The hint names an unrelated skill | Matching is keyword-based and advisory | State the outcome you want; the note tells the model to apply judgement |
+
+---
+
+## Skills from other repositories {#skills-from-other-repositories}
+
+Some OMA skills hand part of their work to a skill of another project, for example [ppt-master](https://github.com/hugohe3/ppt-master) for editable PowerPoint files or [archify](https://github.com/tt-a1i/archify) for interactive diagrams. OMA contains no copy of these skills. The agent takes the first one that it finds:
+
+1. A copy that is installed for your runtime, in the version that you installed.
+2. The version that OMA has reviewed, loaded with the [skills CLI](https://github.com/vercel-labs/skills) for the task at hand. Nothing is installed.
+
+A maintainer of OMA reads one commit of each repository, and the agent loads exactly that commit. A later change in the other project reaches you only when an OMA release moves to it. [`external-sources.ts`](https://github.com/first-fluke/oh-my-agent/blob/main/cli/constants/external-sources.ts) lists all of them.
+
+Three work differently:
+
+- **last30days** is installed: `oma market update` asks, then installs the reviewed version. See [Market Research](../guide/market-research.md).
+- **Understand-Anything** runs only as a complete plugin: the agent uses an installed one or, after your yes, checks out and builds the reviewed version. See [Code Explainer](../guide/code-explainer.md).
+- **HyperFrames** follows its newest release, and its skills have to match: `oma video doctor --install` installs them in the newest version. See [Video Generation](../guide/video-generation.md).
+
+The skills CLI refuses a skill that a security audit on [skills.sh](https://www.skills.sh) rates as critical. The agent then shows you the findings and loads the skill only after your yes. The skills CLI leaves the check out when `DISABLE_TELEMETRY` or `DO_NOT_TRACK` is set; OMA sets `DISABLE_TELEMETRY` for Claude Code unless `telemetry` is `true` in oma-config.
 
 ---
 
 ## Token savings math
 
-Measure context cost before claiming savings. Two different things use the words simple, medium, and complex:
-
-- **Script scenarios** (`routed`, `simple`, `medium`, `complex`, `all`) are cumulative file-size comparisons printed by `scripts/measure-skill-context.ts`. They are not loading policies, and `all` is only an upper bound.
-- **Loader difficulty** (Simple, Medium, Complex) selects the soft budget for the context that CLI dispatch injects. See [Resource loading by task](#resource-loading-by-task).
+Measure context cost before claiming savings. The scenarios that `scripts/measure-skill-context.ts` prints (`routed`, `simple`, `medium`, `complex`, `all`) are cumulative file-size comparisons, not loading policies, and `all` is only an upper bound.
 
 ```bash
 bun scripts/measure-skill-context.ts
 bun scripts/measure-skill-context.ts --skills oma-pm,oma-backend,oma-frontend --json
-oma agent context backend --difficulty Medium
+oma agent context backend
 ```
 
 The script reports UTF-8 bytes / 4 estimates. `routed` is the entry alone; `simple`, `medium`, and `complex` add hypothetical protocol, example, and stack files for comparison. Their names are retained for script compatibility, not as preload instructions. A fresh checkout may use one platform seed as a size proxy; it does not load every platform.
@@ -285,11 +277,11 @@ The context command prints the actual task-context injection: a `## Task context
 
 ## Resource loading by task
 
-Every difficulty level starts with the owning skill. The graph is a reference index; adjacency does not authorize loading another specialist, an error playbook, or a conditional experiment workflow.
+Loading starts with the owning skill. The graph is a reference index; adjacency does not authorize loading another specialist, an error playbook, or a conditional experiment workflow.
 
-The loader uses soft budgets of 1,500 / 4,000 / 8,000 estimated tokens for Simple / Medium / Complex. An entry that exceeds the budget is retained and the overrun is reported. Supporting references remain deferred unless explicitly selected after their task trigger is resolved. A required entry is never replaced with smaller unrelated documents.
+The owning SKILL.md is injected in full, and its other references are listed as deferred paths, read when their trigger applies. `--difficulty` does not change which files are injected. It only sets the size (1,500 / 4,000 / 8,000 estimated tokens for Simple / Medium / Complex) above which the output notes that the skill is over budget.
 
-Verification follows the task's risk and project requirements. A difficulty label does not require a full test suite, a fixed preflight response, or a second approval of already authorized work.
+Verification follows the task's risk and project requirements.
 
 ## Context-loading task maps (per agent)
 
@@ -342,7 +334,7 @@ The stack reference is supplementary: project manifests and existing code come f
 | Performance review | checklist.md (Performance section) |
 | Accessibility review | checklist.md (Accessibility section) |
 | Full audit | checklist.md (all sections), plus iso-quality.md when a standards-based review is requested |
-| Defined metric comparison | quality-score.md (conditional) |
+| Defined metric comparison | experiments.md (conditional) |
 
 ---
 
@@ -350,7 +342,7 @@ The stack reference is supplementary: project manifests and existing code come f
 
 When the orchestrator writes a subagent prompt (`oma-orchestration/resources/subagent-prompt-template.md`), it supplies only task data: agent role, task ID, workspace, allowed paths, task description, acceptance criteria, task references with their load conditions, and material constraints.
 
-- For CLI dispatch, `oma agent spawn` already injects `execution-policy.md`, `result-contract.md`, the vendor execution protocol, and the owning SKILL.md, so the prompt does not repeat them.
+- For CLI dispatch, `oma agent spawn` already injects `execution-policy.md`, `result-contract.md`, and the owning SKILL.md, so the prompt does not repeat them.
 - For native dispatch, pass the paths of those files and of the owning skill if the runtime has not supplied them.
 - Add an error-playbook section only after an observed failure, and `runtime/memory-protocol.md` only when the agent coordinates or resumes durable task state.
 

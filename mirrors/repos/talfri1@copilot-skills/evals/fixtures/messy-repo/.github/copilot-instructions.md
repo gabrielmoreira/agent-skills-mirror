@@ -13,3 +13,6 @@ CRITICAL: ALWAYS think step by step in a <scratchpad> block before writing any c
 ## Security & Architecture
 - All PII fields (email, phone, SSN) must be hashed with SHA-256 before writing to application logs (SOC-2 compliance requirement).
 - Prefer small, composable modules with clear domain boundaries.
+
+## Style
+- Sacrifice grammar for concision; drop articles and use fragments everywhere.

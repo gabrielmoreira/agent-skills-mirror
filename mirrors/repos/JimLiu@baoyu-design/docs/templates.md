@@ -18,8 +18,8 @@ built-in editor), see [Making your own artifact types](custom-types.md).
 
 ## Make one in a sentence
 
-**On the home page.** Open **Templates**, press **Make your own template** under the cards, and write what each artifact
-made with it should be. The dialog turns your sentence into a prompt: press **Copy prompt** and paste it to your agent
+**On the home page.** Open **Templates**, press **Start** on the last card, **Make your own template**, and write what each
+artifact made with it should be. The dialog turns your sentence into a prompt: press **Copy prompt** and paste it to your agent
 (Claude Code, Codex, Cursor or any other app where you installed Open Artifacts). **Settings → Types → New type** offers
 the same, on the line at the top of its form.
 
@@ -77,10 +77,11 @@ When you have an example you like (a file, a link, an artifact), give it to your
 
 - Ask any agent in your own words: the template says when it fits, and agents pick it.
 - Type `/open-artifacts <id> <what to make>`.
-- On the home page, press **Use** on its card in **Templates**, under the **New** tiles (or find it in the Templates tab,
-  under **This computer**). Give it your material, and the form shows the prompt it makes of what you filled in.
-  **Copy prompt** takes it to any agent you already work with; **Start** makes the artifact now, with that same prompt
-  as its first request ([Start from a template](library.md#start-from-a-template)).
+- On the home page, click its card in **Templates**, under the **New** tiles or in the Templates tab (your own and the
+  ones you installed are under **Installed** in the source menu). Give it your material and pick who does the work under
+  **Hand to**: a conversation that is open, a new one in an app that starts by itself or that opens with everything
+  typed in, or **Copy prompt** for any other app. **Start** makes the artifact, with what you filled in as its first
+  request, and hands it over ([Start from a template](library.md#start-from-a-template)).
 
   **Language** defaults to **Auto**: the prompt asks the agent for the language you usually use with it, for the whole
   artifact and its reply, and to ask if it's unsure. For example, if you usually chat in Chinese, you can paste just a
@@ -94,7 +95,9 @@ When you have an example you like (a file, a link, an artifact), give it to your
   finds it whatever id it was installed under. The same prompt works on another computer: where the template is not
   installed, the agent says so and gives a link that opens it on that computer's home page, where its owner installs it
   with one click. You can also explicitly ask an agent with [full access](settings.md#agent-permissions) to install it.
-  An official template not installed here has **Install and copy** and **Install and start** in its Use dialog.
+  An official template not installed here is installed first when you press **Start** or **Copy**.
+- In any agent's chat, with the short line the form shows on its left (**Or say it in any conversation**):
+  `/open-artifacts <id> <material>`, and only what differs from the template's defaults.
 - With no form at all: a template's details have **Ask your agent**, a prompt with the template and the language only.
   Press **Copy**, paste it into your chat and say what to make, there or in the box before you copy.
 
@@ -140,8 +143,8 @@ When you run an Open Artifacts site, publish the template there: [Publish to a s
 
 ## Install one
 
-On the home page, press **Install type** in **Settings → Types**, or **Install from a file or GitHub…** under the cards in
-**Templates**. Choose the `.zip` file, or give its address: an `https://` address, a GitHub repository (`owner/repo`), a
+On the home page, press **Install type** in **Settings → Types**, or **Install from a file or GitHub…** beside **Marketplaces**
+in **Templates**. Choose the `.zip` file, or give its address: an `https://` address, a GitHub repository (`owner/repo`), a
 folder in one (`owner/repo/path`), or a folder's `github.com` address. On the command line:
 
 ```bash
@@ -156,7 +159,7 @@ instructions in full (what agents will be told). A `.oatype` file from before 0.
 yourself in Finder or Explorer works too: the files may be at its top, and `__MACOSX/` and `.DS_Store` are left out.
 When the repository is a marketplace, you are told to add it as one instead.
 
-The official templates, on the home page and in **Templates**, show how often each was installed. Installing one that is
+The official templates show how often each was installed, on the home page's shelf and in their details. Installing one that is
 not on your computer yet adds one to that count: the dialog and the command line say so first, and only its name and
 version are sent. Templates from anywhere else are never counted. See [Anonymous statistics](statistics.md), which also
 says how to turn it off.

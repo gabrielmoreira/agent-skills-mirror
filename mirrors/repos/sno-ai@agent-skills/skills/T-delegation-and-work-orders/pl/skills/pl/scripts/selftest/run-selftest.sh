@@ -27,7 +27,7 @@ PY
 
 callsign="$selftest_dir/../callsign.sh"
 test_dir="$(mktemp -d)"
-trap 'rm -r -- "$test_dir"' EXIT
+trap 'rm -rf -- "$test_dir"' EXIT
 mkdir -- "$test_dir/home" "$test_dir/blocked-home"
 touch -- "$test_dir/blocked-home/.local"
 
@@ -116,6 +116,25 @@ for flag in --log --ring --from --journey --startup-deadline --since-bytes; do
     fi
 done
 
+watch_failed=0
+status=0
+bash "$log_watch" --log "$test_dir/never.log" --print --since-bytes 010 \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -ne 0 || -s "$test_dir/stderr" ]] ||
+    ! grep -Fq 'tail -F -c +11 -- ' "$test_dir/stdout"; then
+    printf 'log-watch.sh --since-bytes 010: expected byte 11, empty stderr and exit 0, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    watch_failed=1
+fi
+
+status=0
+timeout 14 bash "$log_watch" --log "$test_dir/never.log" --startup-deadline 08 >"$test_dir/stdout" || status=$?
+if [[ "$status" -ne 3 ]] || ! grep -q '^NEVER-STARTED | no output within 8s\.' "$test_dir/stdout"; then
+    printf 'log-watch.sh --startup-deadline 08: expected NEVER-STARTED after 8s and exit 3, got exit %s\n' "$status" >&2
+    exit 1
+fi
+(( watch_failed == 0 )) || exit 1
+
 mkdir -- "$test_dir/bin"
 ln -s -- "$(command -v sed)" "$test_dir/bin/sed"
 cat >"$test_dir/docker-help" <<'HELP'
@@ -179,6 +198,19 @@ for flag in --repo --commit --fence; do
         exit 1
     fi
 done
+
+fence_repo="$test_dir/fence repo"
+mkdir -p "$fence_repo/docs"
+git -C "$fence_repo" init -q
+printf 'x\n' >"$fence_repo/docs/résumé.md"
+printf 'docs/\n' >"$test_dir/docs.fence"
+git -C "$fence_repo" add docs
+git -C "$fence_repo" -c user.name=t -c user.email=t@example.com commit -qm docs
+if ! bash "$selftest_dir/../fence-check.sh" --repo "$fence_repo" --commit HEAD --fence "$test_dir/docs.fence" >"$test_dir/stdout"; then
+    printf 'fence-check.sh: a non-ASCII file inside the fence was reported as outside it\n' >&2
+    cat -- "$test_dir/stdout" >&2
+    exit 1
+fi
 
 status=0
 PATH="$test_dir/bin" "$BASH" "$selftest_dir/../docker-env-doctor.sh" \

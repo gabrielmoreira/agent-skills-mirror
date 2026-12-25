@@ -103,6 +103,7 @@ An opinionated guide to the best Python frameworks, libraries, and tools.
 **Python Language**
 
 - [Implementations](#implementations)
+- [C and C++ Bindings](#c-and-c-bindings)
 - [Built-in Classes Enhancement](#built-in-classes-enhancement)
 - [Functional Programming](#functional-programming)
 - [Asynchronous Programming](#asynchronous-programming)
@@ -190,6 +191,7 @@ _Libraries for building AI applications, LLM integrations, and autonomous agents
   - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) - A Whisper reimplementation on CTranslate2, up to 4 times faster than openai-whisper with less memory.
   - [openai-whisper](https://github.com/openai/whisper) - A general-purpose automatic speech recognition model trained on 680k hours of multilingual and multitask supervised data.
   - [gTTS](https://github.com/pndurette/gTTS) - Python library and CLI tool for converting text to speech using Google Translate TTS.
+  - [mlx-audio](https://github.com/Neywa-Labs/mlx-audio) - Run text-to-speech and speech-to-text models locally on Apple Silicon with MLX.
   - [funasr](https://github.com/modelscope/FunASR) - Industrial-grade speech recognition toolkit with speaker diarization and emotion detection.
 
 ### Deep Learning
@@ -615,6 +617,9 @@ _Libraries for scientific computing. Also see [Python-for-Scientists](https://gi
   - [networkx](https://github.com/networkx/networkx) - High-productivity software for complex networks.
 - Computational Geometry
   - [shapely](https://github.com/shapely/shapely) - Manipulation and analysis of geometric objects in the Cartesian plane.
+  - [trimesh](https://github.com/mikedh/trimesh) - Loads, analyzes, and edits triangular meshes, such as STL files.
+  - [cadquery](https://github.com/CadQuery/cadquery) - A parametric CAD scripting framework built on Open Cascade.
+  - [build123d](https://github.com/build123d/build123d) - A Pythonic CAD library derived from CadQuery.
 - Other
   - [colour-science](https://github.com/colour-science/colour) - Implementing a comprehensive number of colour theory transformations and algorithms.
   - [manim](https://github.com/ManimCommunity/manim) - An animation engine for explanatory math videos.
@@ -659,26 +664,27 @@ _Tools for static analysis, linters and code quality checkers. Also see [awesome
 - General
   - [import-linter](https://github.com/import-linter/import-linter) - A linter that enforces architectural constraints on imports between Python modules.
   - [vulture](https://github.com/jendrikseipp/vulture) - A tool for finding and analyzing dead Python code.
+  - [deptry](https://github.com/osprey-oss/deptry) - A tool that finds unused, missing, and transitive dependencies in a project.
   - [complexipy](https://github.com/rohaquinlop/complexipy) - Cognitive complexity analysis for Python code, written in Rust.
-  - [prospector](https://github.com/prospector-dev/prospector) - A tool to analyze Python code.
 - Git Hooks
   - [pre-commit](https://github.com/pre-commit/pre-commit) - A framework for managing and maintaining multi-language pre-commit hooks.
+  - [prek](https://github.com/j178/prek) - A fast Git hook manager that runs existing pre-commit configs, written in Rust.
 - Linters and Formatters
   - [ruff](https://github.com/astral-sh/ruff) - An extremely fast Python linter and code formatter.
   - [black](https://github.com/psf/black) - The uncompromising Python code formatter.
-  - [isort](https://github.com/PyCQA/isort) - A Python utility / library to sort imports.
-  - [pylint](https://github.com/pylint-dev/pylint) - A fully customizable source code analyzer.
+  - [isort](https://github.com/PyCQA/isort) - A tool and library for sorting and grouping Python imports.
   - [flake8](https://github.com/PyCQA/flake8) - A wrapper around `pycodestyle`, `pyflakes` and McCabe.
     - [awesome-flake8-extensions](https://github.com/DmytroLitvinov/awesome-flake8-extensions)
+  - [pylint](https://github.com/pylint-dev/pylint) - A fully customizable source code analyzer.
   - [bandit](https://github.com/PyCQA/bandit) - A tool designed to find common security issues in Python code.
 - Refactoring
-  - [rope](https://github.com/python-rope/rope) - Rope is a Python refactoring library.
+  - [libcst](https://github.com/Instagram/LibCST) - A syntax tree parser for writing codemods that keep comments and formatting.
+  - [rope](https://github.com/python-rope/rope) - A Python refactoring library for renaming, moving, and extracting code.
   - [ast-grep-cli](https://github.com/ast-grep/ast-grep) - A CLI tool for structural code search, linting, and rewriting based on syntax trees.
 - Type Checkers - [awesome-python-typing](https://github.com/typeddjango/awesome-python-typing)
   - [mypy](https://github.com/python/mypy) - A static type checker for Python.
   - [ty](https://github.com/astral-sh/ty) - An extremely fast Python type checker and language server.
   - [pyright](https://github.com/microsoft/pyright) - Full-featured static type checker for Python from Microsoft, the engine behind Pylance.
-  - [basedpyright](https://github.com/DetachHead/basedpyright) - A pyright fork with stricter defaults and Pylance features in its language server.
   - [pyrefly](https://github.com/pyrefly-org/pyrefly) - A fast type checker and language server for Python.
 
 ### Testing
@@ -801,11 +807,14 @@ _Software and libraries for DevOps._
 - Deployment
   - [fabric](https://github.com/fabric/fabric) - A simple, Pythonic tool for remote execution and deployment.
   - [chalice](https://github.com/aws/chalice) - A Python serverless microframework for AWS.
-- Monitoring and Processes
-  - [psutil](https://github.com/giampaolo/psutil) - A cross-platform process and system utilities module.
+- Monitoring
+  - [opentelemetry-sdk](https://github.com/open-telemetry/opentelemetry-python) - Collect and export traces, metrics, and logs from Python applications.
+  - [prometheus-client](https://github.com/prometheus/client_python) - The official Prometheus client, for exposing metrics from Python applications.
   - [sentry-sdk](https://github.com/getsentry/sentry-python) - Sentry SDK for Python.
-  - [supervisor](https://github.com/Supervisor/supervisor) - Supervisor process control system for UNIX.
   - [flower](https://github.com/mher/flower) - A real-time monitor and web admin for Celery task queues.
+- Processes
+  - [psutil](https://github.com/giampaolo/psutil) - A cross-platform process and system utilities module.
+  - [supervisor](https://github.com/Supervisor/supervisor) - Supervisor process control system for UNIX.
   - [sh](https://github.com/amoffat/sh) - A full-fledged subprocess replacement for Python.
 - Backup
   - [borgbackup](https://github.com/borgbackup/borg) - A deduplicating archiver with compression and encryption.
@@ -938,10 +947,11 @@ _Libraries for working with graphical user interface applications._
 
 ### Text Processing
 
-_Libraries for parsing and manipulating plain text._
+_Libraries for parsing and manipulating plain text, and for comparing text or Python objects._
 
 - Diffs
   - [difflib](https://docs.python.org/3/library/difflib.html) - (Python standard library) Helpers for computing deltas.
+  - [deepdiff](https://github.com/qlustered/deepdiff) - Finds differences between nested Python objects, such as dicts and lists.
 - Encoding and Unicode
   - [charset-normalizer](https://github.com/jawah/charset_normalizer) - Universal character encoding detector, and a dependency of requests.
   - [chardet](https://github.com/chardet/chardet) - Python character encoding detector.
@@ -1094,6 +1104,15 @@ _Implementations of Python._
 - [Cython](https://github.com/cython/cython) - Optimizing static compiler for Python.
 - [pyodide](https://github.com/pyodide/pyodide) - Python distribution for the browser and Node.js based on WebAssembly.
 
+### C and C++ Bindings
+
+_Libraries for calling C and C++ code from Python. Also see Cython in [Implementations](#implementations)._
+
+- [ctypes](https://docs.python.org/3/library/ctypes.html) - (Python standard library) Calls functions in C shared libraries.
+- [cffi](https://github.com/python-cffi/cffi) - Calls C libraries from Python using C-like declarations.
+- [pybind11](https://github.com/pybind/pybind11) - A header-only library for exposing C++ code to Python.
+- [nanobind](https://github.com/wjakob/nanobind) - C++ bindings with smaller binaries and faster builds than pybind11.
+
 ### Built-in Classes Enhancement
 
 _Libraries for enhancing Python built-in classes._
@@ -1194,13 +1213,17 @@ _Libraries to create packaged executables for release distribution._
 
 ### Configuration Files
 
-_Libraries for storing and parsing configuration options._
+_Libraries for storing and parsing configuration options and secrets._
 
-- [configparser](https://docs.python.org/3/library/configparser.html) - (Python standard library) INI file parser.
-- [python-dotenv](https://github.com/theskumar/python-dotenv) - Reads key-value pairs from a `.env` file and sets them as environment variables.
-- [pydantic-settings](https://github.com/pydantic/pydantic-settings) - Settings management using Pydantic models with validation, loading from environment variables and secrets files.
-- [hydra-core](https://github.com/hydra-ecosystem/hydra) - Hydra is a framework for elegantly configuring complex applications.
-- [dynaconf](https://github.com/dynaconf/dynaconf) - Dynaconf is a configuration manager with plugins for Django and Flask.
+- General
+  - [configparser](https://docs.python.org/3/library/configparser.html) - (Python standard library) INI file parser.
+  - [python-dotenv](https://github.com/theskumar/python-dotenv) - Reads key-value pairs from a `.env` file and sets them as environment variables.
+  - [pydantic-settings](https://github.com/pydantic/pydantic-settings) - Settings management using Pydantic models with validation, loading from environment variables and secrets files.
+  - [hydra-core](https://github.com/hydra-ecosystem/hydra) - Hydra is a framework for elegantly configuring complex applications.
+  - [dynaconf](https://github.com/dynaconf/dynaconf) - Dynaconf is a configuration manager with plugins for Django and Flask.
+- Secret Storage
+  - [keyring](https://github.com/jaraco/keyring) - Stores and reads passwords in the operating system's keychain.
+  - [hvac](https://github.com/hvac/hvac) - A Python client for HashiCorp Vault.
 
 **Security**
 

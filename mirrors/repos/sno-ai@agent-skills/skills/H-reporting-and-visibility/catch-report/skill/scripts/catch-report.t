@@ -54,6 +54,10 @@ status="$(run run --since ' ' --stats "$root/stats.jsonl" --findings "$root/find
 status="$(run run --since $'\t' --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
 [[ "$status" == 2 && ! -s "$root/out" ]] && grep -q '^catch-report: cannot read --since' "$root/err" ||
   fail "a tab-only --since exits 2 with no stdout and the unreadable date message (got $status)"
+for since in 2w '7 days' 3days; do
+  status="$(run run --since "$since" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+  [[ "$status" == 2 && ! -s "$root/out" ]] || fail "--since '$since' exits 2 instead of reading another period (got $status)"
+done
 ok 'usage: no arguments and --help exit 0, wrong input exits 2'
 
 for option in --since --stats --findings --limit --agent --claude-dir --codex-dir --cursor-dir --gemini-dir; do
@@ -65,7 +69,7 @@ ok 'usage: all value options without a value print usage to stderr and exit 2'
 
 status="$(run run --since 2026-09-20 --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
 [[ "$status" == 0 ]] || fail "report exits 0 (got $status)"
-has 'Reviews started: 5, finished: 4, refused: 1, never finished: 1' || fail 'counts of started, finished, refused and never finished'
+has 'Reviews started: 5, finished: 4, failed: 0, refused: 1, never finished: 1' || fail 'counts of started, finished, refused and never finished'
 has 'By reviewer model: model-a 2 runs (fix-now 2, high 2, medium 1); model-b 1 runs (fix-now 3, high 3, medium 0); unknown (older records) 1 runs (fix-now 0, high 1, medium 0)' || fail 'per-model totals on one line (old run, refused run and the run that never finished excluded; an older-format line under its own name)'
 has 'Verdicts: needs-attention 3, approve 1' || fail 'verdict counts'
 [[ "$(sed -n 2p "$root/out")" == 'Mutual review found 5 problems that had to be fixed now and 6 high-severity findings.' ]] || fail 'the headline sentence comes first, right after the title'
@@ -88,9 +92,35 @@ ok 'a review of many files is one short line'
 
 # a narrower window
 status="$(run run --since 2026-09-27 --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
-has 'Reviews started: 3, finished: 1, refused: 1, never finished: 1' || fail 'a narrower window changes the counts'
+has 'Reviews started: 3, finished: 1, failed: 0, refused: 1, never finished: 1' || fail 'a narrower window changes the counts'
 has 'Findings first seen since 2026-09-27: 4 (ruled on 1: accepted 0, rejected 0, superseded 1; undecided 3)' || fail 'a narrower window changes the ledger counts'
 ok 'a narrower --since gives the hand-computed narrower totals'
+
+# a short window outside UTC: records carry local time with an offset, the ledger holds local days. This zone is
+# far enough west that its day is still yesterday in UTC terms.
+zone="WST$((10#$(date -u +%H) + 1))"
+{
+  for minutes in 5 120; do
+    at="$(TZ="$zone" date -d "$minutes minutes ago" +%Y-%m-%dT%H:%M:%S%z 2>/dev/null || TZ="$zone" date -v-"$minutes"M +%Y-%m-%dT%H:%M:%S%z)"
+    at="${at%??}:${at: -2}"
+    printf '{"ts":"%s","event":"end","run":"z%s","targets":["z.ts"],"verdict":"needs-attention","fix_now":1,"high":1,"medium":0}\n' "$at" "$minutes"
+  done
+} >"$root/zone.jsonl"
+printf '{"id":"z","first_seen":"%s","status":"undecided"}\n' "$(TZ="$zone" date +%F)" >"$root/zone-findings.jsonl"
+status="$(TZ="$zone" run run --since 30m --stats "$root/zone.jsonl" --findings "$root/zone-findings.jsonl")"
+has 'Mutual review found 1 problems' && has ', finished: 1, failed: 0,' && grep -q '^Findings first seen since .*: 1 ' "$root/out" || fail 'outside UTC a 30-minute window counts the review and the finding of the last 30 minutes, not the older review'
+ok 'a short window counts the same reviews in every time zone'
+
+# reviewers take turns: a review counts for the model that answered, not for the configured Codex model
+{
+  printf '{"ts":"2026-09-25T10:00:00+00:00","event":"start","run":"%s","model":"model-a"}\n' n1 n2 n3
+  printf '{"ts":"2026-09-25T10:05:00+00:00","event":"end","run":"n1","verdict":"approve","reviewer":"codex","reviewer_model":""}\n'
+  printf '{"ts":"2026-09-25T10:05:00+00:00","event":"end","run":"n2","verdict":"approve","reviewer":"grok","reviewer_model":"model-g"}\n'
+  printf '{"ts":"2026-09-25T10:05:00+00:00","event":"end","run":"n3","verdict":"approve","reviewer":"claude-code","reviewer_model":""}\n'
+} >"$root/turns.jsonl"
+status="$(run run --since 2026-09-20 --stats "$root/turns.jsonl" --findings "$root/findings.jsonl")"
+for who in model-a model-g claude-code; do has "$who 1 runs" || fail "the review by $who is listed under its own name"; done
+ok 'a review is listed under the reviewer that answered'
 
 # unreadable sources are named, the rest still prints
 status="$(run run --since 2026-09-20 --stats "$root/none.jsonl" --findings "$root/findings.jsonl")"
@@ -204,6 +234,24 @@ status="$(srun --list)"
 grep -Eq '^  SELF  claude  s1.jsonl: .*introduced a bug in the parser' "$root/out" && grep -Eq '^  PROMPTED  claude  s1.jsonl: .*login redirect' "$root/out" && grep -Eq '^  SELF  codex  rollout-s2.jsonl: .*empty case' "$root/out" && grep -Eq '^  SELF  claude  s1.jsonl: Der Test ist rot' "$root/out" || fail '--list shows each moment with the model verdict, the agent and the conversation'
 ok '--limit and --agent bound the work'
 
+# current Codex keeps command output in custom_tool_call_output, as a list of texts
+mkdir -p "$root/codex-exec"
+cxo() { jq -cn '{type: "response_item", payload: {type: "custom_tool_call_output", output: ($ARGS.positional | map({type: "input_text", text: .}))}}' --args "$@"; }
+{
+  cx user input_text 'run the tests'
+  cxo $'Script completed\nWall time 0.1 seconds\nOutput:\n' '{"exit_code":1,"output":"1 failed"}'
+  cx assistant output_text 'The loop bound I changed is off by one; correcting it.'
+  cx user input_text 'continue'
+  cxo $'Script failed\nWall time 0.1 seconds\nOutput:\n' 'no such file'
+  cx assistant output_text 'Switching to the right file name.'
+  cx user input_text 'continue'
+  cxo $'Script completed\nWall time 0.1 seconds\nOutput:\n' '{"exit_code":0,"output":"12 passed"}'
+  cx assistant output_text 'All tests pass now.'
+} >"$root/codex-exec/rollout-s9.jsonl"
+status="$(run self --since 2026-09-20 --codex-dir "$root/codex-exec" --agent codex --stats "$root/stats.jsonl")"
+[[ "$status" == 0 ]] && has 'admitting an error): 2; judged: 2' || fail 'a failed command of a current Codex session is a moment, a passed one is not'
+ok 'self reads the command output of current Codex sessions'
+
 # Cursor conversations: only transcripts under agent-transcripts are read, and cursor-agent judges them.
 cat >"$root/bin/cursor-agent" <<'SH'
 #!/usr/bin/env bash
@@ -288,7 +336,7 @@ status="$(grun)"
 grep -Eq '^  SELF  gemini  transcript_full.jsonl: The parser test fails because my earlier edit' "$root/out" &&
   grep -Eq '^  SELF  gemini  session-2026-09-30T10-00-s1.jsonl: The flag is --dry-run; my earlier edit used the wrong name' "$root/out" ||
   fail '--list names both Gemini moments, the Gemini CLI one with its patched text'
-[[ "$(wc -l <"$root/agy-calls")" == 2 ]] && ! grep -Evq '^CALL --mode plan --input-format stream-json --output-format stream-json --settings \{"trustedWorkspaces":\["/[^"]+/gemini-cwd\.[0-9]+"\]\} -p=$' "$root/agy-calls" &&
+(( $(wc -l <"$root/agy-calls") == 2 )) && ! grep -Evq '^CALL --mode plan --input-format stream-json --output-format stream-json --settings \{"trustedWorkspaces":\["/[^"]+/gemini-cwd\.[0-9]+"\]\} -p=$' "$root/agy-calls" &&
   [[ "$(sed -E 's/.*\["([^"]+)".*/\1/' "$root/agy-calls" | sort)" == "$(cut -d'|' -f1 "$root/agy-env" | sort)" ]] ||
   fail 'each Gemini moment goes to agy once, read-only in plan mode, with the folder it runs in trusted'
 IFS='|' read -r judge_cwd judge_child <"$root/agy-env"
@@ -498,6 +546,12 @@ status="$(FAKE_MODEL_FAIL=1 brun)"
 [[ "$(sed -n 3p "$root/out")" == '**A second model reviewing the work caught 5 problems that had to be fixed now.**' ]] && has 'The self-check could not be measured' || fail 'when the self-check cannot be measured the headline is the second brain alone and says so'
 ok 'brief: without a self-check number the headline is honest about it'
 
+# a fresh machine: no review ever ran and no conversation has a moment to read
+status="$(run brief --since 2026-09-20 --claude-dir "$root/none" --codex-dir "$root/none" --agent claude --stats "$root/never-written.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 0 ]] && has 'No review by a different model has been recorded on this machine yet' && has 'Nothing to measure yet' || fail 'a fresh machine is told nothing has been recorded yet'
+! grep -Eq 'could not be (read|measured)|was missing or failed' "$root/out" || fail 'a fresh machine is not told that something failed'
+ok 'brief: a fresh machine reads as empty, not as broken'
+
 # the period before: same-length window, dates relative to today
 rel() { date -u -d "$1 days ago" +%Y-%m-%dT%H:%M:%S+00:00 2>/dev/null || date -u -v-"$1"d +%Y-%m-%dT%H:%M:%S+00:00; }
 {
@@ -508,6 +562,17 @@ rel() { date -u -d "$1 days ago" +%Y-%m-%dT%H:%M:%S+00:00 2>/dev/null || date -u
 status="$(run brief --since 10d --claude-dir "$root/none" --codex-dir "$root/none" --stats "$root/rel.jsonl" --findings "$root/findings.jsonl")"
 has '# Two brains, last 10 days' && has '3 must-fix problems and 2 high-severity findings in all (down from 4 in the 10 days before)' || fail 'the period is named in days and compared with the period of the same length before it'
 ok 'brief: names the period and compares it with the period before'
+
+# a review nobody answered is not a review by a different model
+{
+  cat "$root/rel.jsonl"
+  printf '{"ts":"%s","event":"end","run":"a4","targets":["x.ts"],"outcome":"failed","failure":"exit:1","verdict":"unknown","fix_now":null}\n' "$(rel 2)"
+} >"$root/failed.jsonl"
+status="$(run brief --since 10d --claude-dir "$root/none" --codex-dir "$root/none" --stats "$root/failed.jsonl" --findings "$root/findings.jsonl")"
+has '- 2 reviews by a different model: 2 raised findings' || fail 'a failed review is not counted as a review in the page'
+status="$(run run --since 10d --stats "$root/failed.jsonl" --findings "$root/findings.jsonl")"
+has 'finished: 2, failed: 1,' && has 'Verdicts: needs-attention 2' || fail 'a failed review is listed as failed'
+ok 'a failed review is not counted as a review by a different model'
 
 # records of the period before without a fix_now field (older format) are not compared
 {

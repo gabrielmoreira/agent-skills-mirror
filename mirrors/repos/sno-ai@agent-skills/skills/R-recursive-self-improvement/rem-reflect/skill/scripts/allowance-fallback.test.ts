@@ -146,11 +146,10 @@ for (const mode of ['agent-native', 'rem-enhanced']) {
     const requests = readFileSync(String(process.env.REM_REQUEST_CAPTURE), 'utf8').trim().split('\n').map(line => JSON.parse(line));
     assert.deepEqual(requests[0].args, ['rem', 'judge', '--json']);
     assert.ok(requests[1].batch.run_id.startsWith('20261016-0000-local-'));
-    for (const request of requests.slice(1)) {
-      const versions = request.batch.halves.flatMap((half: { sessions: { trace_id: string }[] }) => half.sessions.map(row => row.trace_id)).sort();
-      assert.deepEqual(versions, request.batch.run_id === '20261020-0500' ? ['first.v2', 'quiet.v1'] : ['quiet.v1']);
-    }
-    assert.ok(requests.some(request => request.batch.run_id === '20261020-0500'));
+    // The first two requests were refused; these are the night after the reset.
+    const versions = requests.slice(2).map(request => request.batch.halves.flatMap((half: { sessions: { trace_id: string }[] }) => half.sessions.map(row => row.trace_id)));
+    assert.deepEqual(versions, [['quiet.v1'], ['first.v2']], 'a session waiting in several saved nights is uploaded once');
+    assert.equal(requests[3].batch.run_id, '20261020-0500-part1');
     assert.equal(readLessons(store).length, 3, 'the cloud handles the grown version after reset');
     assert.deepEqual(pendingSessions(), []);
   });

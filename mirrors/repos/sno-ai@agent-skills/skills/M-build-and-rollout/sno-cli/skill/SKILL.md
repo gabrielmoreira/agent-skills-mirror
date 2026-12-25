@@ -48,7 +48,7 @@ binary, so it is the authority for every flag.
 
 - Pass `--json` when you parse the output. Stdout is then exactly one JSON value.
 - A command you typed incompletely or inexactly is completed, or answered, instead of failing:
-  - Unique prefixes of subcommands and flags work: typing sno stat runs sno station.
+  - Unique prefixes of subcommands and flags work: typing sno doc runs sno doctor.
   - A missing value gets a default, and a note says which (`notes` in JSON, the first line in text).
   - When nothing sensible can run, you get guidance: a JSON object with `"usage": true` and
     `"executed": false`, or full help plus an example, and the exit code is 0. A normal result has
@@ -121,8 +121,8 @@ sno project status --json
 sno usage --json
 ```
 
-`doctor` exits 0 on warnings. Read the rows whose result is `failed` or `missing` and relay
-each with its fix. If `usage` says the machine is not registered, tell the owner and offer
+`doctor` exits 0 on warnings. Read the rows whose result is `fail`, `failed` or `missing`
+and relay each with its fix. If `usage` says the machine is not registered, tell the owner and offer
 `sno account register`.
 
 ### Update
@@ -149,11 +149,12 @@ later message. If there is no later message, your answer is the plan and the que
 ### Local REM jobs
 
 ```text
-sno station rem-start --type noop --scope persona:demo
+sno station rem-start --scope persona:demo
 sno station rem-status --wait --timeout 60
 ```
 
-`rem-status` without an id reads the most recent job started on this machine.
+`rem-start` runs the daily cleanup of the whole memory store now; `--scope` is only a name recorded with the
+job. It needs a `sno` newer than 1.7.0, which refuses it with `invalid_request`. `rem-status` without an id reads the most recent job started on this machine.
 
 ## Owner-only actions
 

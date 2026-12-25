@@ -5,7 +5,7 @@ import { chmodSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appendRows } from './lessons.ts';
-import { firstMessageRecall } from './recall.ts';
+import { firstMessageRecall, recentUsageLines } from './recall.ts';
 import { verdictCommand } from './adopt.ts';
 import { git } from './store.ts';
 import { fixtureCheckout, fixtureConfig, makeStore, tmp } from './test-helpers.ts';
@@ -138,4 +138,21 @@ test('a compaction restart through the plain SessionStart hook resends every rec
   });
   assert.equal(result.status, 0, result.stderr);
   for (const id of ids) assert.match(result.stdout, new RegExp(`advice for ${id}\\b`));
+});
+
+test('a message reads the last seven days of a long usage ledger, not all of it', () => {
+  const store = makeStore(fixtureConfig());
+  const now = new Date('2026-12-24T00:00:00Z');
+  const row = (day: number, id: string): string => JSON.stringify({ type: 'first-message-recall', session_id: id,
+    time: new Date(now.getTime() - day * 86_400_000).toISOString(), note: '\u8bb0'.repeat(400) });
+  // More than two read blocks of old rows, then the recent ones.
+  const old = Array.from({ length: 8000 }, (_, i) => row(30, `old-${i}`));
+  writeFileSync(join(store, 'ledger/usage.jsonl'), [...old, ...['a', 'b', 'c'].map(id => row(2, id))].join('\n') + '\n');
+  const lines = recentUsageLines(store, now);
+  assert.deepEqual(lines.slice(-3).map(line => JSON.parse(line).session_id), ['a', 'b', 'c']);
+  assert.ok(lines.length < old.length / 2, `${lines.length} rows read`);
+  writeFileSync(join(store, 'ledger/usage.jsonl'), Array.from({ length: 8000 }, (_, i) => row(1, `new-${i}`)).join('\n') + '\n');
+  const recent = recentUsageLines(store, now).map(line => JSON.parse(line).session_id);
+  assert.equal(recent.length, 8000);
+  assert.deepEqual([recent[0], recent.at(-1)], ['new-0', 'new-7999']);
 });

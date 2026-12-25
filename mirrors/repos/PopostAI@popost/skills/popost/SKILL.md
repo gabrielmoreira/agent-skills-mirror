@@ -1,7 +1,7 @@
 ---
 name: popost
 metadata:
-  version: "4.6.32"
+  version: "4.6.34"
 description: Reproduce reference videos with new content; create, reproduce and edit social image posts; save supported social links to My Inspirations. Use for video remakes, single-image posts, carousels, editable canvas/Studio projects and inspiration saving from TikTok, Instagram, X, Xiaohongshu, Douyin, YouTube, Threads, LinkedIn, Reddit, Bilibili, Lemon8, Kuaishou, WeChat or Weibo links, local media and written briefs. Retrieve only the source content supported by the selected link service.
 ---
 
@@ -105,6 +105,17 @@ Give both paths in the same reply, in this order:
 2. **Mention using their own video model API key.** If the user already has a key for a compatible service, that service can generate the clips through an adapter called by `popost video materials`. Popost still handles reference analysis, the timeline, rendering, review, and the editable project. If the user chooses this route, verify the model's support for the task's reference inputs, clip lengths, aspect ratios, and billing terms. The user needs to share only the service name in chat. Configure its key in the adapter's credential store or environment, following [Bring a video provider](references/video-tools.md#bring-a-video-provider).
 
 Keep the reference analysis and parsing results, storyboard, quote, and editable project. Pause new paid clip generation while the user decides whether to top up or use their own service. Preserve any provider already selected by the user.
+
+### Voice-over: free voices busy, or credits short
+
+The free voices come first, and popost.ai moves between its free speech services by itself when one is busy. When it answers that every free voice is busy, that the free voices need a current plan, or that the balance does not cover the voice-over, stop the voice-over and give the user these two ways in the same reply, in this order. Say why it stopped. Never switch voice, service or billing by yourself.
+
+1. **Recommend a paid Popost voice first.** The paid voice of the same person (`paidVoiceId` in `popost video voice list`), or `paid-male` / `paid-female`. Quote it (`popost video voice quote`) and show the credits and the balance; when the balance is short, add the shortfall and the purchase link (`details.pricingUrl`, or `pricing` in `popost account`).
+2. **Their own speech API key.** Say it in a sentence or two: with a key of their own the voice-over runs on their account; without one, they can create a key at a free speech platform, such as [Xiaomi MiMo](https://mimo.mi.com/) (free at present), and you connect it. [A free key of the user's own](references/own-services.md#a-free-key-of-the-users-own) has the steps and a ready adapter. They name the service in chat and keep the key in their environment, never in the chat.
+
+After the two, add in one short sentence what else is possible: their own recording of the words; and, only for a person who speaks on camera in a generated clip, the clip's own speech from the video model, without a voice-over.
+
+When the free voices are only busy, say too that the same command can be run again some minutes later: the lines already spoken are kept. Keep the script, the finished lines and the project while the user decides.
 
 ## Review and deliver
 

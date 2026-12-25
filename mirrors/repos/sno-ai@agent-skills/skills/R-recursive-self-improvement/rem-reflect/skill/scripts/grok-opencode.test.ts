@@ -50,9 +50,16 @@ with sqlite3.connect(sys.argv[1]) as db:
         ], 1):
             part = {'id': f'call_{ordinal}', 'name': 'bash', 'state': state}
             db.execute('INSERT INTO session_part VALUES (?, ?, ?, ?, ?, ?)', (session+'a', session, ordinal, 'tool', part['id'], json.dumps(part)))
+    # Two ordinary sessions that together print more than one read may (64 MB).
+    for session in ['ses_long1', 'ses_long2']:
+        db.execute('INSERT INTO session_v2 VALUES (?, ?)', (session, ''))
+        db.execute('INSERT INTO session_message VALUES (?, ?, ?, ?, ?, ?, ?)', (session+'a', session, 'assistant', 1, at, at, '{}'))
+        db.execute('INSERT INTO session_part VALUES (?, ?, ?, ?, ?, ?)', (session+'a', session, 0, 'text', None, json.dumps({'text': 'x' * 40_000_000})))
 `, join(opencode_root, 'opencode.db'), String(at)]);
-  const { traces } = harvest(tmp('grok-opencode-store'), config, emptyState(), 'u', now);
-  assert.deepEqual(traces.map(trace => [trace.agent_id, trace.session_id]).sort(), [['grok', 'grok-normal'], ['opencode', 'ses_normal']]);
+  const harvested = harvest(tmp('grok-opencode-store'), config, emptyState(), 'u', now).traces;
+  assert.deepEqual(harvested.map(trace => [trace.agent_id, trace.session_id]).sort(), [['grok', 'grok-normal'],
+    ['opencode', 'ses_long1'], ['opencode', 'ses_long2'], ['opencode', 'ses_normal']]);
+  const traces = harvested.filter(trace => trace.session_id.endsWith('normal'));
   const rendered = traces.flatMap(trace => renderTrace(trace, loadRenderBudgets()).records.map(record => record.text)).join('');
   assert.match(rendered, /user Fix the Grok parser/);
   assert.match(rendered, /assistant Grok parser repaired/);

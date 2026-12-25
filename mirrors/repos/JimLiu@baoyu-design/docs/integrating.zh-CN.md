@@ -273,7 +273,7 @@ const embed = embedArtifact(this.transport(request.view), {
 
 你的应用可以用自己的方式展示人的作品。三种选择，用 `caps.library` 声明：
 
-- `home`：用 `embedLibrary` 嵌入 daemon 的首页，只显示你的 harness 或某个工作目录的作品。
+- `home`：用 `embedLibrary` 嵌入 daemon 的首页，只显示你的 harness 或某个工作目录的作品。旁边有对话时，`onMessage` 让模板就在那个对话里开始。
 - `cards`：在创建或修改了作品的那条消息下面放一张卡片。
 - `own`：你自己的列表，根据作品事件维护。
 

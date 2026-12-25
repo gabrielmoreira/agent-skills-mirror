@@ -129,9 +129,11 @@ host="$(hostname | tr '[:upper:]' '[:lower:]')"
 repo="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 repo="$(basename -- "$repo" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9-\n' '-')"
 repo="${repo#-}"
-[[ -n "$repo" ]] || repo='shell'
+[[ "$repo" == *[a-z0-9]* ]] || repo='shell'
 [[ -n "$name" ]] || name="$repo"
-call_name="$(printf '%s' "$name" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr -cd 'a-z0-9-')"
+# Reach wants a letter first and at most 32 characters; two are kept for a collision suffix.
+call_name="$(printf '%s\n' "$name" | LC_ALL=C tr '[:upper:]' '[:lower:]' | LC_ALL=C tr -cd 'a-z0-9-\n' |
+  sed 's/^-*//; s/^[0-9]/seat-&/; s/^$/seat/' | cut -c1-30 | sed 's/-*$//')"
 
 # Same terminal, same seat: rerunning is a no-op. Another live terminal holding the derived
 # address gets out of the way with a numeric suffix.

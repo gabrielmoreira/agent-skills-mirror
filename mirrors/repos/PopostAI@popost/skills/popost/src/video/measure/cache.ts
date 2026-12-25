@@ -37,7 +37,7 @@ export const measureCached = async (rt: Runtime, file: string, opts: MeasureOpti
   const source = await sha256File(rt, file);
   const tool = await toolIdentity(rt).catch(() => undefined);
   if (!tool) return measureVideo(rt, file, opts);
-  const key = sha256(JSON.stringify({ format: FORMAT, version: VERSION, source, tool, maxSeconds: opts.maxSeconds ?? null }));
+  const key = sha256(JSON.stringify({ format: FORMAT, version: VERSION, source, tool, maxSeconds: opts.maxSeconds ?? null, ...(opts.hardCuts ? { hardCuts: true } : {}) }));
   // describe may name --project while compare discovers its project from the render. Sharing the working-directory
   // cache lets both reuse the same reference without trusting another project's content or metadata.
   const root = rt.path.resolve(rt.cwd);

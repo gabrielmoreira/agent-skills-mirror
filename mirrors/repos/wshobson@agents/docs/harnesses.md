@@ -42,8 +42,8 @@ formats used by other tools.
 
 Copilot entries describe the adapter output and declared capabilities. The adapter rewrites
 `TodoWrite` references to `todo` without declaring a native equivalent. Claude model aliases
-map to `claude-fable-5`, `claude-opus-4.8`, `claude-sonnet-5`, and `claude-haiku-4.5`.
-The `inherit` alias maps to `claude-sonnet-5`.
+map to `claude-fable-5.2`, `claude-opus-5.6`, `claude-sonnet-5.6`, and `claude-haiku-5.5`.
+The `inherit` alias maps to `claude-sonnet-5.6`.
 
 ## Claude Code native features
 
@@ -70,8 +70,8 @@ rules to write portable content.
 | --- | --- | --- | --- | --- | --- | --- |
 | `tools: Read, Grep` (agent allowlist) | dropped; `sandbox_mode = "read-only"` heuristic | dropped (Cursor doesn't honor) | converted to `permission:` deny block | rewritten to agy-native tool names | rewritten to `tools: read, search` | rewritten to Pi built-in names; `tools: []` becomes `read, grep, find, ls` |
 | `color: blue` (agent) | dropped | dropped | dropped | dropped | dropped | dropped |
-| `model: opus` (agent) | mapped to `gpt-5.5` | rewritten to `inherit` | rewritten to `anthropic/claude-opus-4-8` | mapped to `pro` | mapped to `claude-opus-4.8` | rewritten to `anthropic/claude-opus-4-8` |
-| `model: fable` (agent) | mapped to `gpt-5.5` | rewritten to `inherit` | rewritten to `anthropic/claude-fable-5` | mapped to `pro` | mapped to `claude-fable-5` | rewritten to `anthropic/claude-fable-5` |
+| `model: opus` (agent) | mapped to `gpt-5.5` | rewritten to `inherit` | rewritten to `anthropic/claude-opus-5-6` | mapped to `pro` | mapped to `claude-opus-5.6` | rewritten to `anthropic/claude-opus-5-6` |
+| `model: fable` (agent) | mapped to `gpt-5.5` | rewritten to `inherit` | rewritten to `anthropic/claude-fable-5-2` | mapped to `pro` | mapped to `claude-fable-5.2` | rewritten to `anthropic/claude-fable-5-2` |
 | `TodoWrite` in body | no equivalent — leave as-is | no equivalent — leave as-is | works as-is | no equivalent | rewritten to `todo` | no equivalent |
 | Skill body > 8 KB | split into `references/details.md` | passed through | passed through | passed through | passed through | passed through |
 | Agent named `worker` | namespaced to `<plugin>__worker` | passed through | passed through | passed through (no `<plugin>__` namespacing — the plugin dir already scopes it) | namespaced to `<plugin>__worker.agent.md` | namespaced to `<plugin>__worker.md` (the agents directory is flat) |
@@ -171,6 +171,10 @@ Gotchas:
   valid selector, `python-testing-patterns` and the exact `plugins/...` path are. Skill directory
   names are unique across plugins and `make smoke-test` keeps them that way; a duplicate would
   collide on install.
+- **Check the source before you install.** Our skills come only from `wshobson/agents` on
+  GitHub, and a copy elsewhere can contain anything. Both installers fetch the current version,
+  not one that a scanner checked earlier. To install a version you have read, use `--pin <sha>`
+  with `gh skill`.
 - **`gh skill` installs from the latest GitHub release when one exists**, and from `main` only
   when the repo has none. This repo publishes no releases, so installs track `main`. Creating a
   release would freeze `gh skill` installs at that tag until the next one.

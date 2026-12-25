@@ -70,14 +70,22 @@ effect of handoff. Secrets and raw credentials do not belong in the brief.
    The routing table is `${XDG_CONFIG_HOME:-~/.config}/sno/agent-harness-routing.toml`. The six ids are
    `claude-code`, `codex`, `agy`, `grok`, `hermes`, and `opencode`. Convert Reach kind `claude` to
    `claude-code` and Reach kind `gemini` to `agy` for `--from`. A receiver may use the same vendor.
-   Choose a fresh address B and display name. Run `sno reach init --as <B> --name <display>`
+   Choose a fresh address B, `<role>.<name>@<this machine's hostname>`, and display name. Run `sno reach init --as <B> --name <display>`
    and verify success **before** `sno reach spawn <agent> --as <B> --cwd <checkout> --window`.
-   Pass the pick's `--model M` and raw `--provider P`. Map `claude-code` to launch kind `claude`
+   Pass the pick's `--model M` and raw `--provider P`; OpenCode takes them as one `--model P/M`.
+   Map `claude-code` to launch kind `claude`
    and `agy` to `gemini` (Antigravity CLI). Other launch kinds match their ids.
    Always pass `--window` so the receiver remains visible after the caller leaves. Never hand a task to an ACP seat.
    Inspect the returned seat and actual runtime/checkout. `sno reach doctor --as <B>` checks
-   readiness. If A will send cards,
+   readiness. Also read B's window before you call it, with `tmux capture-pane -pt <handle>` and the handle
+   `spawn` printed: an agent that never ran in this folder stops at its first-run,
+   sign-in, folder-trust or permission question, and `doctor` still passes. Those questions are the
+   user's to answer: never press a key in that window. Tell the user to open that agent once in this
+   folder, answer them and exit; keep ownership, and try the next candidate or wait. If A will send cards,
    initialize/register A as needed. Direct calls need no A card; inspect B before retrying.
+   A calls as itself: run `join-talk` once, then put `SNO_REACH_ADDR=<A>` before every `sno reach call`.
+   Without it the call names no return address, and the answer of a receiver that replies by mail,
+   as Codex often does, is refused.
 3. **Verify readiness without writing.** Send the short launcher below through
    `sno reach call <B> <launcher> --expect <ready-nonce> --timeout 280`.
    Normal call stores the complete launcher as `X-Type: call` mail and submits one short
@@ -86,11 +94,15 @@ effect of handoff. Secrets and raw credentials do not belong in the brief.
    Call mail is transport-only: never accept or complete it. Dismiss handled call mail;
    keep the original task card and its Reply-To for acceptance and completion.
    Mail storage or a cue alone never proves readiness, release or task completion.
+   A call reads B's window only. On exit 4, look for an answer by mail before anything else:
+   `sno reach wait --as <A> --reply-to <call-id> --from <B> --timeout 10`, with the `<call-...>` id from the
+   call's last error line. The mail it names is new receiver output; judge its unquoted lines. This holds for
+   the release in step 6 too.
    B reads the whole brief, verifies bytes, SHA-256 and end marker, then returns the fresh
    readiness nonce, measured digest and intended checkout. B makes no task edits. A checks
    new receiver output, not a prompt echo. Before release, a picked Hermes receiver
    must answer on the chosen vendor: use rotate-agent's `rotate-agent-answer-provider`
-   with `--agent <agent> --seat <B> --receipt <call-deliveryReceipt>`. Unknown or wrong provider
+   with `--agent <agent> --seat <B> --latest`, right after the answer. Unknown or wrong provider
    fails that candidate; log the seat/model/error and try the next pick candidate with B paused.
    Claude Code, Codex and Grok have fixed vendors. Use the selected Antigravity model to identify its vendor. For OpenCode, get B's session ID from `.opencode_session`
    in `<state>/<B>/reachable.json`, where `<state>` is Reach's state root `${SNO_REACH_ROOT:-~/.local/state/sno-reach}`.
@@ -234,7 +246,7 @@ Each call or wait has a deadline of at most 280 seconds. Acceptance observation 
 at most 60 times with `sleep 5` between runs, inside that one 300-second budget. Do not create an unattended background polling loop.
 
 For call exit 0, inspect the new receiver receipt, not just the command status. Exit 3 means
-the runtime refused: repair the runtime before retry. Exit 4 means no qualifying output by
+the runtime refused: repair the runtime before retry. Exit 4 means no qualifying output in B's window by
 the deadline: inspect delivery and seat state before retry. Exit 5 means the seat was unreadable:
 verify its registration and runtime. A failed check reports the exact step and current owner.
 
@@ -251,7 +263,8 @@ This is a full ownership handoff in <CURRENT_CHECKOUT>.
 Read <BRIEF_PATH>. Verify exactly <BYTE_COUNT> bytes, SHA-256 <DIGEST>, and the final marker
 <!-- AGENT_CUTOVER_EOF -->. Report any mismatch; do not execute an unverified brief.
 Read the owner's authorization, exclusions, task state and acceptance checks.
-Return <READY_NONCE>, the measured digest and intended checkout. Do not make task edits.
+Write the delivery receipt, then <READY_NONCE>, the measured digest and intended checkout in the
+text of your reply itself, not printed by a command. Do not make task edits.
 Start only after the sender's explicit release names that digest, your card ID when present,
 and its fresh release nonce. Recheck the digest and card identity. Before any task write,
 output HANDOFF_RELEASED followed by that nonce as one standalone line of your reply text, not

@@ -73,6 +73,7 @@ Run the real daemon in a temporary home, with the browser off, as
 | `OPEN_ARTIFACTS_PORT` | `0`: any free port |
 | `OPEN_ARTIFACTS_BROWSER` | `none`: nothing opens by itself, in the browser or in Orca |
 | `OPEN_ARTIFACTS_DESKTOP_LAUNCH` | `off`: never starts Open Artifacts Desktop with an `open-artifacts://` link |
+| `OPEN_ARTIFACTS_APP_LINKS` | `off`: never offers or opens an agent app by its link. Or the path of a program, which is run with the link in place of the system's opener |
 | `OPEN_ARTIFACTS_USER_TYPES` | a folder with a small type of your own, so the test needs no built types |
 | `OPEN_ARTIFACTS_BUILTIN_TYPES` | an empty folder |
 | `OPEN_ARTIFACTS_WAKE_MERGE_MS` | a short merge window, e.g. `20` |

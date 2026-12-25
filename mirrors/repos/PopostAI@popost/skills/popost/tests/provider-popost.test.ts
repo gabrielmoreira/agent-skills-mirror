@@ -52,6 +52,8 @@ describe('client and model list', () => {
   it.each([
     [401, 'UNAUTHORIZED', undefined, ['no longer valid', 'POPOST_API_KEY']],
     [403, 'FORBIDDEN', undefined, ['not allowed']],
+    [403, 'FORBIDDEN', { reason: 'members_only', pricingUrl: 'https://example.test/en/pricing' }, ['current plan', 'paid-male', 'https://example.test/en/pricing ', 'https://mimo.mi.com/ ', 'POPOST_TTS_CMD', 'own recording', 'only for a person who speaks on camera']],
+    [503, 'UPSTREAM_ERROR', { reason: 'free_voice_busy', pricingUrl: 'https://example.test/en/pricing' }, ['Every free voice is busy', 'they choose', 'these two ways', 'paid-female', 'https://mimo.mi.com/ ', 'POPOST_TTS_CMD', 'lines already spoken are kept']],
     [402, 'INSUFFICIENT_CREDITS', { required: 24, balance: 5 }, ['Not enough credits', '24', '5', '/pricing', 'their own video model API key']],
     [402, 'INSUFFICIENT_CREDITS', { required: 24, balance: 5, pricingUrl: 'https://example.test/zh/pricing' }, ['https://example.test/zh/pricing ']],
     [402, 'INSUFFICIENT_CREDITS', { reason: 'free_plan', pricingUrl: 'https://example.test/en/pricing' }, ['free plan', 'https://example.test/en/pricing ', 'their own video model API key']],

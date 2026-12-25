@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Agents365-ai/drawio-skill` — 26 default patterns, 0 followed patterns, 82 file(s) materialized.
+Mirror of `Agents365-ai/drawio-skill` — 26 default patterns, 0 followed patterns, 83 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Agents365-ai/drawio-skill` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 82 |
+| Files         | 83 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -125,22 +125,23 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 64 | ✓ | [`skills/drawio-skill/scripts/restyle.py`](skills/drawio-skill/scripts/restyle.py) |
 | 65 | ✓ | [`skills/drawio-skill/scripts/runbook.py`](skills/drawio-skill/scripts/runbook.py) |
 | 66 | ✓ | [`skills/drawio-skill/scripts/rustimports.py`](skills/drawio-skill/scripts/rustimports.py) |
-| 67 | ✓ | [`skills/drawio-skill/scripts/seqlayout.py`](skills/drawio-skill/scripts/seqlayout.py) |
-| 68 | ✓ | [`skills/drawio-skill/scripts/shapesearch.py`](skills/drawio-skill/scripts/shapesearch.py) |
-| 69 | ✓ | [`skills/drawio-skill/scripts/sqlerd.py`](skills/drawio-skill/scripts/sqlerd.py) |
-| 70 | ✓ | [`skills/drawio-skill/scripts/svgflow.py`](skills/drawio-skill/scripts/svgflow.py) |
-| 71 | ✓ | [`skills/drawio-skill/scripts/tfimports.py`](skills/drawio-skill/scripts/tfimports.py) |
-| 72 | ✓ | [`skills/drawio-skill/scripts/tfstate.py`](skills/drawio-skill/scripts/tfstate.py) |
-| 73 | ✓ | [`skills/drawio-skill/scripts/timelapse.py`](skills/drawio-skill/scripts/timelapse.py) |
-| 74 | ✓ | [`skills/drawio-skill/scripts/tubemap.py`](skills/drawio-skill/scripts/tubemap.py) |
-| 75 | ✓ | [`skills/drawio-skill/scripts/validate.py`](skills/drawio-skill/scripts/validate.py) |
-| 76 | ✓ | [`skills/drawio-skill/SKILL.md`](skills/drawio-skill/SKILL.md) |
-| 77 | ✓ | [`skills/drawio-skill/styles/built-in/colorblind-safe.json`](skills/drawio-skill/styles/built-in/colorblind-safe.json) |
-| 78 | ✓ | [`skills/drawio-skill/styles/built-in/corporate.json`](skills/drawio-skill/styles/built-in/corporate.json) |
-| 79 | ✓ | [`skills/drawio-skill/styles/built-in/dark.json`](skills/drawio-skill/styles/built-in/dark.json) |
-| 80 | ✓ | [`skills/drawio-skill/styles/built-in/default.json`](skills/drawio-skill/styles/built-in/default.json) |
-| 81 | ✓ | [`skills/drawio-skill/styles/built-in/handdrawn.json`](skills/drawio-skill/styles/built-in/handdrawn.json) |
-| 82 | ✓ | [`skills/drawio-skill/styles/schema.json`](skills/drawio-skill/styles/schema.json) |
+| 67 | ✓ | [`skills/drawio-skill/scripts/safe_xml.py`](skills/drawio-skill/scripts/safe_xml.py) |
+| 68 | ✓ | [`skills/drawio-skill/scripts/seqlayout.py`](skills/drawio-skill/scripts/seqlayout.py) |
+| 69 | ✓ | [`skills/drawio-skill/scripts/shapesearch.py`](skills/drawio-skill/scripts/shapesearch.py) |
+| 70 | ✓ | [`skills/drawio-skill/scripts/sqlerd.py`](skills/drawio-skill/scripts/sqlerd.py) |
+| 71 | ✓ | [`skills/drawio-skill/scripts/svgflow.py`](skills/drawio-skill/scripts/svgflow.py) |
+| 72 | ✓ | [`skills/drawio-skill/scripts/tfimports.py`](skills/drawio-skill/scripts/tfimports.py) |
+| 73 | ✓ | [`skills/drawio-skill/scripts/tfstate.py`](skills/drawio-skill/scripts/tfstate.py) |
+| 74 | ✓ | [`skills/drawio-skill/scripts/timelapse.py`](skills/drawio-skill/scripts/timelapse.py) |
+| 75 | ✓ | [`skills/drawio-skill/scripts/tubemap.py`](skills/drawio-skill/scripts/tubemap.py) |
+| 76 | ✓ | [`skills/drawio-skill/scripts/validate.py`](skills/drawio-skill/scripts/validate.py) |
+| 77 | ✓ | [`skills/drawio-skill/SKILL.md`](skills/drawio-skill/SKILL.md) |
+| 78 | ✓ | [`skills/drawio-skill/styles/built-in/colorblind-safe.json`](skills/drawio-skill/styles/built-in/colorblind-safe.json) |
+| 79 | ✓ | [`skills/drawio-skill/styles/built-in/corporate.json`](skills/drawio-skill/styles/built-in/corporate.json) |
+| 80 | ✓ | [`skills/drawio-skill/styles/built-in/dark.json`](skills/drawio-skill/styles/built-in/dark.json) |
+| 81 | ✓ | [`skills/drawio-skill/styles/built-in/default.json`](skills/drawio-skill/styles/built-in/default.json) |
+| 82 | ✓ | [`skills/drawio-skill/styles/built-in/handdrawn.json`](skills/drawio-skill/styles/built-in/handdrawn.json) |
+| 83 | ✓ | [`skills/drawio-skill/styles/schema.json`](skills/drawio-skill/styles/schema.json) |
 
 ---
 

@@ -4,7 +4,7 @@ description: 使用 Tiana Cloud 管理实例、安装 CLI、登录和恢复账�
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.49"
+  version: "1.0.50"
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana
 ---
 
@@ -57,4 +57,4 @@ CLI 保存账号登录态。登录失败或凭据过期时复用原实例完成�
 
 ## 问题反馈
 
-当用户要求反馈问题、联系客服或排查受阻需要提交诊断上下文时，阅读[问题反馈](references/feedback.md)。遇到网络、证书或 HTTP/2 连接问题，在报错环境中先按指南自行探测。将诊断摘要与问题说明、资源和报错信息一起脱敏，完整展示给用户确认后再执行 `tiana feedback send` 提交到 Tiana 助手，并将返回的小助手直达链接和微信小程序链接一并交付给用户。
+当用户要求反馈问题、联系客服或排查受阻需要提交诊断上下文时，阅读[问题反馈](references/feedback.md)。遇到网络、证书或 HTTP/2 连接问题，在报错环境中先按指南自行探测，区分原生握手与实际使用的传输通道。将诊断摘要与问题说明、资源和报错信息一起脱敏，完整展示给用户确认后再执行 `tiana feedback send` 提交到 Tiana 助手，并将返回的小助手直达链接和微信小程序链接一并交付给用户。

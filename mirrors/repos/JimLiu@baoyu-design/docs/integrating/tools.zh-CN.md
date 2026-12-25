@@ -59,7 +59,7 @@ daemon 会提供只读卡片。请加载工具的 `_meta.ui.resourceUri` 指定�
 
 | 你的应用 | 卡片 |
 | --- | --- |
-| 会回应 `ui/message`（不论是否声明） | **发送评论**发出一条消息，请 Agent 阅读评论；没有评论时，预览卡片不发消息。返回错误或 `isError: true` 时，改为显示这条消息供复制 |
+| 会回应 `ui/message`（不论是否声明） | **发送评论**发出一条消息，请 Agent 阅读评论；没有评论时，预览卡片不发消息。作品库视图里的**在这个对话里开始**发出的消息，请 Agent 接手刚建好的作品。返回错误或 `isError: true` 时，改为显示这条消息供复制 |
 | `updateModelContext` | 发送用户正在看的内容：作品和页，或者数据集和列 |
 | `viewState` | 用 `ui/set-view-state` 保存当前页，再从 `hostContext.viewState` 回到那一页 |
 | 发送 `ui/notifications/tool-cancelled`，或带 `isError` 的工具结果 | 在作品的位置说明原因 |

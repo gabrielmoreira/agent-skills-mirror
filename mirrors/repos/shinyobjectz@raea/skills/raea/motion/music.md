@@ -68,7 +68,7 @@ Generated sources are made once per their inputs (the prompt, the length, the se
 `assets/`, and played like any file. SAO runs on this computer and installs itself the first time it's used
 (`raea setup-audio` does it ahead of time).
 
-Policy, the same everywhere raea runs (this guide, the raea skill, raea cloud's boxes and the desktop): a piece's music
+Policy, the same everywhere raea runs (this guide, the raea skill, raea cloud and the desktop): a piece's music
 is one instrumental bed from `raea gen music` (raea cloud's `generate` tool is the same model); effects and foley are
 SAO or recorded packs (`motion/sources`); narration is Pocket TTS (`<Speech>`). Never music written note by note, a
 held pad or drone, a voice or lyrics in the bed, or a second track to fix the first.

@@ -340,7 +340,7 @@ Flags: `--append`, `--at` (1).
 Access: HEADLESS. Arguments besides flags: 1.
 
 ```
-raea words FILE [-o OUT.words.json]   (what FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm's Whisper on a raea cloud box)
+raea words FILE [-o OUT.words.json]   (what FILE says, word by word, into its words.json beside it: parakeet-mlx on a Mac, the farm's Whisper in a raea cloud agent VM)
 ```
 
 Flags: `-o` (1).

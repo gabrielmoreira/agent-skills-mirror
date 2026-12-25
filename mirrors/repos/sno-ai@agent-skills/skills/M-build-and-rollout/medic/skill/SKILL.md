@@ -49,7 +49,7 @@ person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno
 | `commands` | `sno deliver-proof`, `sno handoff-checkpoint`, `sno rotate-agent-resume` and `sno rem-reflect` answer `--help` | reinstall the skills |
 | `hooks` | `sno doctor` reports hooks configured (and trusted, for codex) for each installed agent | reinstall the skills |
 | `reach` | `sno doctor` reports Reach as ok | the fix `sno doctor` names |
-| `skill-files` | every installed skill file passes `sno doctor` | update the skills |
+| `skill-files` | every installed skill file passes `sno doctor` | the fix `sno doctor` names |
 | `seat` | this agent's own seat (`SNO_REACH_ADDR`) is live, or at least one seat is live | run `join-talk` in this window |
 | `heartbeat` | at least one heartbeat is running on this machine | arm one when a long job starts |
 | `quota` | each installed agent's subscription quota can be read and is not `wait` | log in, or wait for the reset |

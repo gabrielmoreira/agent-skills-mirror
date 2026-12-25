@@ -20,8 +20,7 @@ and saves the user's edits back into them. A file you write shows on the page wi
 (requests from the page) and `<root>/.artifact.json` belong to the local server: never write inside them. (A file
 you draft only to upload it sits in `<root>/src/`: Creating, step 2.)
 
-This file holds what every system needs. The rest is in `reference/`, one file per kind of work (The references, at
-the end): read a file when you reach the work it names, and not before.
+Read the relevant guide in `reference/` when you reach its task. See The references below.
 
 **With the Artifact tool** (a host app runs the type for you: it starts the server itself and shows the page in its
 own pane), use the host's way of opening the artifact instead of `open`, never run `open`, `serve`, `share`, `wait` or
@@ -72,6 +71,7 @@ read-only and `open-artifacts check` reports it as an error; say so, write nothi
 | `design-system.json` | the index (above) | `title` IS the system's name; written LAST |
 | `tokens.json` | the tokens object | written whole |
 | `README.md`, other `*.md` sections | the brand book | other `*.md` outside `components/` (and `archived/`, `api/`) are further sections (max 24) |
+| `guides/*.html` | live pages | `reference/format.md` |
 | `components/<Comp>/README.md` | guidelines | |
 | `components/<Comp>/preview.html` | the live preview | |
 | `components/<Comp>/<Comp>.d.ts` | its props | read for the Props tab and its `api/` card |
@@ -80,9 +80,8 @@ read-only and `open-artifacts check` reports it as an error; say so, write nothi
 | `fonts/<file>` | font files | listed by `tokens.json` `type.fonts[].file`; a hosted (Google) face has no file: name it in `type.families` only |
 | `api/…` cards, `tokens.css`, `manifest.json`, the README's usage block | GENERATED | use the editor or `open-artifacts generate <root>` (see Revising and `reference/craft.md`) |
 
-An upload: `open-artifacts upload <root> <file> --group <Group>` (its limits and its record: `reference/format.md`,
-Uploads). Text (md json csv txt, js/css) is a file, not an upload. Paths: relative, `/`-separated, no leading `/`, no
-`..`, no dot-files or toolchain files (`reference/format.md`).
+Upload media with `open-artifacts upload <root> <file> --group <Group>` (32 MiB locally, 25 on sites, SVG 2).
+See `reference/format.md` for records. Keep text in files. Use relative paths with `/`, without `..`, dotfiles or toolchain files.
 
 - `README.md` is your text; the page appends a generated "How to use this system" block between
   `<!-- open-artifacts:usage (generated, do not edit) -->` and `<!-- /open-artifacts:usage -->`: never write

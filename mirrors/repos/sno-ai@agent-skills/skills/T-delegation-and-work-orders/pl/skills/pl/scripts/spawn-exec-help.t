@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 launcher="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/spawn-exec.sh"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 export HOME="$root/home"
 mkdir -p "$HOME"
 

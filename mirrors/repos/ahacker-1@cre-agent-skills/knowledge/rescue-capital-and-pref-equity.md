@@ -43,7 +43,7 @@ Evaluate:
 - Minimum multiple
 - Redemption date
 - Waterfall priority
-- Catch-up and participation rights
+- Catch-up (any right to receive missed accrued preferred return before common distributions resume, not the JV promote catch-up defined in `jv-waterfall-mechanics-and-promote-structures.md`) and participation (sharing in upside beyond the stated return); terms vary, so read the document
 - Conversion rights
 - Dilution triggers
 - Major-decision consent rights
@@ -92,7 +92,7 @@ Score each capital source on:
 
 ## Rescue Capital Fit Rules
 
-- Use sponsor equity when the gap is modest and sponsor liquidity is available.
+- Use sponsor equity when the gap is modest and the sponsor has committed the cash.
 - Use third-party common equity when value needs a true reset and the sponsor accepts dilution.
 - Use preferred equity when the asset is viable, senior debt remains in place, and the gap can be solved with priority economics plus governance rights.
 - Use mezzanine debt only when current-pay burden and intercreditor mechanics are realistic.

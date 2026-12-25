@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 scripts_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 root="$(mktemp -d)"
-trap 'rm -r -- "$root"' EXIT
+trap 'rm -rf -- "$root"' EXIT
 mkdir -p "$root/home with spaces" "$root/repo/ai-doc" "$root/scratch with spaces"
 printf 'fixture dispatch\n' >"$root/dispatch.md"
 

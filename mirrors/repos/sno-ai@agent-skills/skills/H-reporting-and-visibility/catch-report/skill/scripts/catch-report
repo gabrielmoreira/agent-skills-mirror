@@ -8,7 +8,7 @@
 #         agent's own model (claude judges claude conversations, codex codex ones, cursor-agent cursor ones,
 #         agy or else gemini Gemini ones).
 # Exit 0 printed, 1 when run could read neither record, 2 bad usage. Needs bash 4+ and jq, with GNU or BSD (macOS) date and find;
-# self also needs the claude, codex, cursor-agent and/or agy or gemini command line.
+# self also needs timeout and the claude, codex, cursor-agent and/or agy or gemini command line.
 set -Eeuo pipefail
 
 usage() {
@@ -100,17 +100,32 @@ utc_from_epoch() { # <epoch seconds>
 
 if [[ "$SINCE" =~ ^([0-9]+)([mhd])$ ]]; then
   cutoff="$(utc_ago "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}")"
+  # The findings ledger holds local days.
+  if (( GNU_DATE )); then cutoff_day="$(date -d "$cutoff UTC" +%F)"; else cutoff_day="$(date -r "$(utc_epoch "$cutoff")" +%F)"; fi
 else
-  [[ "$SINCE" == *[!$' \t']* ]] && cutoff="$(utc_at "$SINCE")" || { printf 'catch-report: cannot read --since %s (use 7d, 12h, 30m or a date)\n' "$SINCE" >&2; exit 2; }
+  # GNU date reads "2w" as an hour and "7 days" as the future.
+  [[ "$SINCE" == *[!$' \t']* && ! "$SINCE" =~ ^[0-9]+([A-Za-z]|\ *(min|minute|hour|day|week|month|year)s?)$ ]] && cutoff="$(utc_at "$SINCE")" || { printf 'catch-report: cannot read --since %s (use 7d, 12h, 30m or a date)\n' "$SINCE" >&2; exit 2; }
+  cutoff_day="${cutoff%%T*}"
 fi
-cutoff_day="${cutoff%%T*}"
+
+# Review records carry local time with its offset; .utc is the same instant in the form of $cutoff. A torn line
+# (a review killed mid-write) is skipped, not fatal.
+review_records() {
+  jq -cR --arg fmt "$TFMT" '
+    fromjson? // empty
+    | .utc = (.ts // "" | (capture("^(?<t>.{19})(?<s>[+-])(?<h>[0-9]{2}):(?<m>[0-9]{2})$")
+        | (.t + "Z" | fromdate) - ((.s + "1" | tonumber) * ((.h | tonumber) * 3600 + (.m | tonumber) * 60)) | strftime($fmt)) // .)' -- "$STATS"
+}
+
+# A review that failed or was interrupted has an end line too, but no reviewer answered.
+REVIEWED='def reviewed: (.event == "end" and (.outcome // "success") == "success") or (.event == null and .verdict != null);'
 
 # ---- mutual review: totals over every review that ended since the cutoff, "reviews fix_now high medium"
 mutual_totals() {
   [[ -r "$STATS" ]] || return 1
-  jq -cR 'fromjson? // empty' -- "$STATS" | jq -s -r --arg s "$cutoff" '
+  review_records | jq -s -r --arg s "$cutoff" "$REVIEWED"'
     def n: . // 0;
-    map(select(.ts >= $s and (.event == "end" or (.event == null and .verdict != null))))
+    map(select(.utc >= $s and reviewed))
     | "\(length) \(map(.fix_now | n) | add // 0) \(map(.high | n) | add // 0) \(map(.medium | n) | add // 0)"'
 }
 
@@ -123,20 +138,21 @@ if [[ "$mode" == run ]]; then
   fi
   if [[ -r "$STATS" ]]; then
     readable=1
-    # A torn line (a review killed mid-write) is skipped, not fatal.
-    jq -cR 'fromjson? // empty' -- "$STATS" | jq -s -r --arg s "$cutoff" '
+    review_records | jq -s -r --arg s "$cutoff" "$REVIEWED"'
       def n: . // 0;
       . as $all
       | ($all | map(select(.event == "start" and .run != null)) | map({key: .run, value: .model}) | from_entries) as $model
       | ($all | map(select(.run != null and (.event == "end" or .event == "refused")) | .run) | unique) as $closed
-      | ($all | map(select(.ts >= $s))) as $w
+      | ($all | map(select(.utc >= $s))) as $w
       | ($w | map(select(.event == "start"))) as $starts
-      | ($w | map(select(.event == "end" or (.event == null and .verdict != null)))) as $ends
+      | ($w | map(select(.event == "end" and (.outcome // "success") != "success"))) as $failed
+      | ($w | map(select(reviewed))) as $ends
       | ($w | map(select(.event == "refused"))) as $refused
       | ($starts | map(select(.run as $r | $closed | index($r) | not))) as $lost
-      | "Reviews started: \($starts | length), finished: \($ends | length), refused: \($refused | length), never finished: \($lost | length)",
-        "By reviewer model: \( $ends | group_by($model[.run // ""] // "unknown (older records)") | sort_by(-length)
-          | map("\($model[.[0].run // ""] // "unknown (older records)") \(length) runs (fix-now \(map(.fix_now | n) | add), high \(map(.high | n) | add), medium \(map(.medium | n) | add))") | join("; ") )",
+      | "Reviews started: \($starts | length), finished: \($ends | length), failed: \($failed | length), refused: \($refused | length), never finished: \($lost | length)",
+        "By reviewer model: \( $ends | map(.who = ([.reviewer_model, (if (.reviewer // "codex") == "codex" then $model[.run // ""] else null end), .reviewer] | map(select(. != null and . != "")) | first // "unknown (older records)"))
+          | group_by(.who) | sort_by(-length)
+          | map("\(.[0].who) \(length) runs (fix-now \(map(.fix_now | n) | add), high \(map(.high | n) | add), medium \(map(.medium | n) | add))") | join("; ") )",
         "Verdicts: \( $ends | map(.verdict // "unknown") | group_by(.) | map({v: .[0], c: length}) | sort_by(-.c) | map("\(.v) \(.c)") | join(", ") )",
         "Most fix-now:",
         ( $ends | map(select((.fix_now | n) > 0)) | sort_by(-(.fix_now | n)) | .[:5][]
@@ -171,7 +187,7 @@ do_self() {
 #    agent's own model then judges each moment. A conversation is first reduced to short rows:
 #    A = assistant text, U = user text, F = failing tool output, T = other tool output.
 ADMIT='(my mistake|i was wrong|i made a mistake|i introduced (a|the) (bug|regression)|that was a bug in my|the bug was in my|i broke |i missed |i got (that|this|it) wrong|turns out i |i overlooked|my (earlier|previous|first) (fix|change|edit|attempt|code|assumption) (was wrong|broke|missed|did not|didn.t))'
-FAILING='(^|\n)(not ok|FAIL|FAILED|Error|error:|Traceback|[A-Za-z]+Error:)|[Ee]xit code [1-9]|exited with code [1-9]'
+FAILING='(^|\n)(not ok|FAIL|FAILED|Error|error:|Traceback|[A-Za-z]+Error:)|[Ee]xit[_ ]code"?:? ?[1-9]|exited with code [1-9]'
 # Chinese admissions (wrote it backwards, wrote it wrong, got it wrong, my fault, I was wrong), as escapes
 # because shipped files hold no CJK characters.
 ADMIT_ZH="$(jq -rn '"\u5199\u53cd|\u5199\u9519|\u641e\u9519|\u5f04\u9519|\u6211\u7684\u9519|\u6211\u9519\u4e86"')"
@@ -188,7 +204,8 @@ ROWS_CODEX='
   .timestamp as $ts | (if .type == "response_item" then .payload as $p
     | if $p.type == "message" and $p.role == "assistant" then ($p.content[]? | select(.type == "output_text") | {k: "A", t: .text})
       elif $p.type == "message" and $p.role == "user" then ($p.content[]? | {k: "U", t: (.text // "")})
-      elif $p.type == "function_call_output" then (($p.output | tostring) as $c | if ($c | test($failing; "i")) then {k: "F", t: $c[:300]} else {k: "T"} end)
+      elif $p.type == "function_call_output" or $p.type == "custom_tool_call_output" then
+        (($p.output | if type == "array" then map(.text? // "") | join("\n") else tostring end) as $c | if ($c | test("^Script failed|" + $failing; "i")) then {k: "F", t: $c[:300]} else {k: "T"} end)
       else empty end
   else empty end) | . + {ts: $ts}'
 # Cursor rows: `{role, message: {content}}`, no tool output and no timestamps, so only admissions qualify.
@@ -272,7 +289,7 @@ collect() { # <agent> <dir>
       jq -c --arg agent "$agent" --arg file "$f" '. + {agent: $agent, file: $file}' >>"$work/all.jsonl" || true
   # The UTC suffix: BSD find (macOS) cannot read the T form and silently matches wrongly, and GNU find
   # would otherwise read the time as local.
-  done < <(find "$dir" -type f ${only[@]+"${only[@]}"} -name '*.jsonl' -newermt "$cutoff_day ${cutoff#*T} UTC" -size -60M -print0 2>/dev/null | sort -z)
+  done < <(find "$dir" -type f ${only[@]+"${only[@]}"} -name '*.jsonl' -newermt "${cutoff/T/ } UTC" -size -60M -print0 2>/dev/null | sort -z)
 }
 collect_opencode() {
   local rows cutoff_ms
@@ -528,9 +545,9 @@ else period="since $cutoff_day"; before="the period of the same length before"; 
 
 MF=""
 if [[ -r "$STATS" ]]; then
-  MF="$(jq -cR 'fromjson? // empty' -- "$STATS" | jq -s -c --arg s "$cutoff" --arg p "$prev_cutoff" '
+  MF="$(review_records | jq -s -c --arg s "$cutoff" --arg p "$prev_cutoff" "$REVIEWED"'
     def n: . // 0;
-    def ends($a; $b): map(select(.ts >= $a and .ts < $b and (.event == "end" or (.event == null and .verdict != null))));
+    def ends($a; $b): map(select(.utc >= $a and .utc < $b and reviewed));
     ends($s; "9999") as $c | ends($p; $s) as $q
     | {reviews: ($c | length), fixnow: ($c | map(.fix_now | n) | add // 0), high: ($c | map(.high | n) | add // 0),
        with_fix: ($c | map(select((.fix_now | n) > 0)) | length), approved: ($c | map(select(.verdict == "approve")) | length),
@@ -543,7 +560,9 @@ M=0; [[ -z "$MF" ]] || M="$(jq -r .fixnow <<<"$MF")"
 judged_ok=$((self_n + prompted_n + none_n))
 S=$self_n; (( sampled == 0 )) || S=$estimate
 printf '# Two brains, %s\n\n' "$period"
-if [[ -z "$MF" ]]; then
+if [[ ! -e "$STATS" ]]; then
+  printf 'No review by a different model has been recorded on this machine yet, so the second brain has no numbers here. Ask for a peer-review to start.\n'
+elif [[ -z "$MF" ]]; then
   printf 'The review records could not be read (%s), so the second brain has no numbers here.\n' "$STATS"
 elif (( judged_ok > 0 && sampled )); then
   printf '**The two brains together: a second model reviewing the work caught %s problems that had to be fixed, and the agents caught their own mistakes in an estimated %s moments (plausibly %s to %s).**\n' "$M" "$estimate" "$est_lo" "$est_hi"
@@ -583,7 +602,9 @@ if [[ -n "$MF" ]]; then
   fi
 fi
 printf '\n## The first brain catching itself\n'
-if (( judged_ok == 0 )); then
+if (( total_cands == 0 )); then
+  printf 'Nothing to measure yet: no conversation in this period has a failing command or an admitted mistake to read.\n'
+elif (( judged_ok == 0 )); then
   printf 'The self-check could not be measured: no moment could be judged (claude or codex was missing or failed, or no conversation had a moment to read).\n'
 else
   who_else="were someone else pointing it out"; (( prompted_n != 1 )) || who_else="was someone else pointing it out"

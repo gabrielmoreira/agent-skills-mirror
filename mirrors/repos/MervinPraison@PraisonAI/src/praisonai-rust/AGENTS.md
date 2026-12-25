@@ -66,7 +66,7 @@ Simpler than competitors • Type-safe • Zero-cost abstractions • Blazing fa
 │       │
 │       ├── praisonai-derive/     # Proc-macro crate
 │       │   ├── Cargo.toml
-│       │   └── src/lib.rs        # #[tool] attribute macro
+│       │   └── src/              # #[tool]: lib.rs, expand.rs, schema.rs
 │       │
 │       ├── praisonai-cli/        # CLI binary crate
 │       │   ├── Cargo.toml
@@ -116,7 +116,7 @@ Documentation site: the PraisonAIDocs repository, docs/rust/ (Mintlify)
 |--------|---------|-------|
 | `agent/` | `Agent`, `AgentBuilder`; the loop (`run.rs`), its controls (`controls.rs`), events, agent as a tool | Works |
 | `tools/` | `Tool`, `ToolRegistry`, `FunctionTool`; runtime half of `#[tool]` | Works |
-| `llm/` | `LlmProvider`, `OpenAiProvider`, `MockLlmProvider`; the HTTP transport, also used by `embedding/` | Works |
+| `llm/` | `LlmProvider`, `OpenAiProvider` (Chat Completions), `OpenAiResponsesProvider`, `AnthropicProvider`, `GeminiProvider`, `MockLlmProvider`; the HTTP transport, also used by `embedding/` | Works |
 | `failover/` | `FailoverProvider`: several models or keys behind one `LlmProvider` | Works |
 | `sse.rs` | Event-stream parser for `llm/` and `mcp/` | Works |
 | `memory/` | `MemoryAdapter`, in-process conversation history | Works; no long-term backend |
@@ -158,7 +158,7 @@ Section 8 has complete implementations.
 tokio = { version = "1.49", features = ["full"] } # Async runtime (1.49+: runtime::Id)
 async-trait = "0.1"                                # Async trait support
 serde = { version = "1", features = ["derive"] }  # Serialization
-serde_json = "1"                                   # JSON
+serde_json = { version = "1", features = ["float_roundtrip"] }  # JSON, floats as in Python
 serde_yaml = "0.9"                                 # YAML config
 thiserror = "2"                                    # Error handling
 anyhow = "1"                                       # Error context
@@ -188,6 +188,8 @@ impl Agent {
     pub async fn run(&self, task: &str) -> Result<String>;          // same as chat
     pub async fn execute(&self, prompt: &str) -> Result<RunOutput>; // plus finish reason, usage, tool calls
     pub fn execute_stream(&self, prompt: &str) -> AgentEventStream; // the same, as it happens
+    // The answer as a `T`, checked against a JSON schema.
+    pub async fn execute_structured<T>(&self, prompt: &str, schema: &OutputSchema) -> Result<(T, RunOutput)>;
 
     pub async fn add_tool(&self, tool: impl Tool + 'static);
     pub async fn try_add_tool(&self, tool: impl Tool + 'static) -> Result<()>; // refuses duplicates
@@ -203,6 +205,7 @@ Rules of the loop:
 - A tool that is unknown, gets unusable arguments, fails, times out or panics is reported to the model; the run goes on.
 - History changes only when a run succeeds, and then by the whole turn. Dropping the future cancels the run.
 - More than `max_iterations` model calls (default 10) is `Error::MaxIterations`, which holds what was done.
+- With an output schema, answers are checked here even if the provider enforces it. A wrong one goes back to the model, and calls that already ran are not repeated (the model can still ask for new ones, under the same controls); after `max_retries` of the output guardrails, on the last iteration, or if it was cut off, the run fails with `Error::InvalidOutput`. Order: schema, guardrails, `AfterAgent` hooks, and the schema again if they changed the answer.
 
 ### 4.2 AgentBuilder
 
@@ -233,6 +236,7 @@ impl AgentBuilder {
     pub fn require_approval(self, tool: impl Into<String>, risk: RiskLevel) -> Self;
     pub fn approver(self, approver: impl Approver + 'static) -> Self;
     pub fn context_config(self, config: ContextConfig) -> Self; // trim requests, not history
+    pub fn output_schema(self, schema: OutputSchema) -> Self;   // answers are JSON that matches
 
     pub fn build(self) -> Result<Agent>;                        // rejects settings that cannot work
 }
@@ -356,6 +360,10 @@ pub trait LlmProvider: Send + Sync {
     async fn chat(&self, messages: &[Message], tools: Option<&[ToolDefinition]>) -> Result<LlmResponse>;
     async fn chat_stream(..) -> Result<Box<dyn Stream<Item = Result<String>> + Send + Unpin>>;
     async fn chat_events(..) -> Result<LlmEventStream> { .. } // default: one `chat` call
+    // What agents call. The defaults pass on to `chat` and `chat_events`.
+    async fn respond(&self, request: LlmRequest<'_>) -> Result<LlmResponse> { .. }
+    async fn respond_events(&self, request: LlmRequest<'_>) -> Result<LlmEventStream> { .. }
+    fn supports_output_schema(&self, request: &LlmRequest<'_>) -> bool { false } // if not, agents ask for the JSON in words
     fn model(&self) -> &str;
 }
 
@@ -364,16 +372,20 @@ pub struct Message {
     pub content: String,
     pub tool_call_id: Option<String>,
     pub tool_calls: Option<Vec<ToolCall>>,
+    pub reasoning_content: Option<String>,
 }
 ```
 
-`LlmConfig` (for `OpenAiProvider`, or `AgentBuilder::llm_config`) has the model, key, base URL, sampling options, and:
+An agent picks its provider with `provider_for(config)`: `anthropic/…` and `gemini/…` (or `google/…`) models use the vendor's own API, and OpenAI's models at OpenAI itself use `OpenAiResponsesProvider`, because Chat Completions has no reasoning beside tools from GPT-5.4 on. Every model at another base URL, models of OpenAI without the Responses API, and a `max_tokens` below 16 use `OpenAiProvider`. Code that only wants "this model" calls `provider_for`; `OpenAiProvider::new` always means Chat Completions. The effort is sent only if it is set, so `gpt-6-luna` reasons beside tools at its default, `medium`; `OpenAiProvider` has to send `none` there, and both send `none` beside a custom temperature unless an effort is set. A new model API is one file with a `Wire` (`llm/driver.rs`), which has the retries, deadlines and streaming.
+
+`LlmConfig` (for all of them, or `AgentBuilder::llm_config`) has the model, key, base URL, sampling options, and:
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
 | `timeout` | 600 s | One attempt: the whole reply, or the headers of a stream |
 | `connect_timeout` | 10 s | Opening the connection |
 | `stream_idle_timeout` | 300 s | Silence between two chunks |
+| `http2` | false | Let the server choose HTTP/2, where calls share a connection |
 | `max_retries` | 2 | Repeats after rate limits, server errors, timeouts and lost connections |
 
 ### 4.7 Errors
@@ -382,7 +394,7 @@ pub struct Message {
 
 - `error.llm_failure()` gives the `LlmFailure`: `kind`, `status`, `code`, `retry_after`, `request_id`.
 - `error.is_retryable()` says whether the same call can succeed later.
-- `error.partial_run()` gives what a run did before `Error::MaxIterations`.
+- `error.partial_run()` gives what a run did before `Error::MaxIterations`, `Error::InvalidOutput`, or a failure after tools had started.
 - `Error::Unsupported` means that there is no implementation, and names what to use instead.
 
 ---
@@ -493,6 +505,9 @@ praisonai-rust "What is 2+2?"
 
 # With specific model (before or after the subcommand)
 praisonai-rust --model gpt-6-luna "Explain quantum computing"
+
+# Only JSON that matches a schema on stdout, or exit code 1
+praisonai-rust --output-schema city.json "The largest city of Japan"
 
 # Jobs server
 praisonai-rust jobs --help
@@ -724,6 +739,7 @@ praisonai/src/config.rs           # Inline tests
 praisonai/tests/*.rs                   # Integration tests, one binary per topic
 praisonai-cli/tests/*.rs               # Run the built binary against local servers
 praisonai/examples/real_agent_test.rs  # Real LLM run (needs OPENAI_API_KEY)
+praisonai/examples/openai_responses_check.rs  # Before a release: the Responses API (needs OPENAI_API_KEY)
 ```
 
 CI runs `cargo test --workspace` on Linux, macOS and Windows, and `cargo clippy -- -D warnings` for `praisonai-cli` and `praisonai-derive`, on every PR that touches `src/praisonai-rust/` (`.github/workflows/praisonai-rust-tests.yml`). `praisonai` still has Clippy warnings, so check there that you add none. CI does not run `cargo fmt --check`, because some files are not formatted; do not reformat them along with other changes.
@@ -779,19 +795,18 @@ cargo clippy
 # Login (one-time)
 cargo login <API_TOKEN>
 
-# Publish in dependency order
-cargo publish -p praisonai-derive
-# wait ~1 min
-cargo publish -p praisonai
-# wait ~1 min
-cargo publish -p praisonai-cli
+# Cargo orders the three crates and waits for each
+cargo publish --workspace --dry-run
+cargo publish --workspace
+# Stopped halfway? Leave out what is already published:
+cargo publish --workspace --exclude praisonai-derive
 ```
 
 ### 11.3 Version Bumping
 
-The version lives once, in `[workspace.package]` of the workspace `Cargo.toml`; the three crates use `version.workspace = true`. When releasing, bump it there and update the version of the `praisonai` and `praisonai-derive` dependencies wherever a crate names them, and in the README.
+The version lives once, in `[workspace.package]` of the workspace `Cargo.toml`; the three crates use `version.workspace = true`. When releasing, bump it there and update the version of the `praisonai` and `praisonai-derive` dependencies wherever a crate names them, and in the README. `praisonai` asks for exactly its own version of `praisonai-derive` (`=`). `CHANGELOG.md` names what users have to change.
 
-Code generated by `#[tool]` calls into `praisonai::tools::macro_support`. If that interface changes, bump the minor version (while below 1.0): Cargo would otherwise pair an older `praisonai` with the newer macro, and user code would not compile.
+Code generated by `#[tool]` calls into `praisonai::tools::macro_support`. If that interface changes, bump the minor version (while below 1.0). The exact requirement keeps the pair together, also in patch releases, so always publish both crates.
 
 ---
 
@@ -811,6 +826,7 @@ Every feature implemented must have a corresponding CLI representation:
 | Chat | `agent.chat(prompt)` | `praisonai-rust chat` |
 | Run workflow | `team.start(task)` | `praisonai-rust run workflow.yaml` |
 | Single prompt | `agent.execute_stream(prompt)` | `praisonai-rust "prompt"` |
+| Structured output | `.output_schema(schema)` | `praisonai-rust --output-schema file.json "prompt"` |
 | Jobs | `JobsClient` | `praisonai-rust jobs` |
 
 ---
@@ -918,7 +934,7 @@ use praisonai::workflows::{AgentFlow, Route, Parallel, Loop, Repeat, Process, St
 use praisonai::tools::{Tool, ToolRegistry, ToolResult, ToolDefinition};
 
 // LLM
-use praisonai::llm::{LlmProvider, LlmResponse, Message, MockLlmProvider, OpenAiProvider, Role};
+use praisonai::llm::{AnthropicProvider, GeminiProvider, LlmProvider, LlmResponse, Message, MockLlmProvider, OpenAiProvider, OpenAiResponsesProvider, Role};
 
 // Memory
 use praisonai::memory::{Memory, MemoryAdapter, ConversationHistory};
@@ -940,9 +956,13 @@ use praisonai::error::{Error, LlmErrorKind, Result};
 | Hooks, guardrails, approval in the loop | `praisonai/src/agent/controls.rs` |
 | Tool trait | `praisonai/src/tools/mod.rs` |
 | ToolRegistry | `praisonai/src/tools/mod.rs` |
-| #[tool] macro | `praisonai-derive/src/lib.rs` |
+| #[tool] macro | `praisonai-derive/src/expand.rs`, `schema.rs` |
 | LlmProvider | `praisonai/src/llm/mod.rs` |
 | OpenAiProvider | `praisonai/src/llm/openai.rs` |
+| OpenAiResponsesProvider | `praisonai/src/llm/responses/` |
+| AnthropicProvider | `praisonai/src/llm/anthropic.rs`, its schema rules in `anthropic/schema.rs` |
+| GeminiProvider | `praisonai/src/llm/gemini.rs` |
+| Provider for a model name | `praisonai/src/llm/route.rs` |
 | AgentTeam | `praisonai/src/workflows/mod.rs` |
 | AgentFlow | `praisonai/src/workflows/mod.rs` |
 | MemoryConfig | `praisonai/src/config.rs` |
@@ -962,7 +982,7 @@ What works is in the module table in section 3.1. Known gaps:
 | Feature | State |
 |---------|-------|
 | Long-term memory | No backend. `build` refuses `with_long_term()` |
-| Structured output (JSON schema) | Not implemented |
+| Structured output | JSON schemas of the keywords listed at `OutputSchema`; none are derived from Rust types |
 | Image input in messages | Not implemented; `VisionAgent` has its own calls |
 | Video, deep research, realtime voice, running code | `Error::Unsupported` |
 | Bots, gateway, sandbox | Traits only |
@@ -977,9 +997,14 @@ What works is in the module table in section 3.1. Known gaps:
 | Variable | Purpose | Default |
 |----------|---------|---------|
 | `OPENAI_API_KEY` | API key; also sent to a custom base URL, unless `api_key` is set (an empty one sends none) | Needed for OpenAI itself |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL` | The same for `AnthropicProvider`, which reads no `OPENAI_` variable | Needed for Anthropic itself |
 | `OPENAI_BASE_URL` | OpenAI-compatible API base URL (falls back to legacy `OPENAI_API_BASE`, then `https://api.openai.com/v1`); an explicit `base_url` wins | - |
+| `GOOGLE_API_KEY`, `GEMINI_API_KEY` | API key for `GeminiProvider`; the first one set wins | Needed for Google itself |
 | `PRAISONAI_EMBEDDING_MODEL` | Embedding model, unless set in code | - |
 | `PRAISONAI_PLUGINS` | Plugins switch of the config loader in `parity/` | - |
+| `PRAISONAI_HOME` | Folder of the user's files for the config loader | `~/.praisonai` |
+| `MISTRAL_API_KEY` | API key for `OCRAgent` | - |
+| `DO_NOT_TRACK`, `PRAISONAI_TELEMETRY_DISABLED`, `PRAISONAI_DISABLE_TELEMETRY`, `PRAISONAI_PERFORMANCE_DISABLED` | Each turns telemetry off | - |
 | `PRAISONAI_JOBS_API_KEY` | CLI only: key for `jobs` | - |
 | `RUST_LOG` | CLI log filter; logs go to stderr | `warn`, or debug for this project with `-v` |
 

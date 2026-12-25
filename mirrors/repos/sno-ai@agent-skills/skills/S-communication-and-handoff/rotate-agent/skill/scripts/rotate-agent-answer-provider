@@ -27,7 +27,7 @@ done
 [[ "$LATEST" == false || ( -n "$SEAT" && -z "$RECEIPT" && -z "$SESSION" && -z "$SESSION_KEY" ) ]] || usage
 if [[ -n "$SEAT" ]]; then
   [[ -n "$RECEIPT" || "$LATEST" == true ]] || usage
-  record="${SNO_REACH_STATE_ROOT:-$HOME/.local/state/sno-reach}/$SEAT/transcript.json"
+  record="${SNO_REACH_STATE_ROOT:-${SNO_REACH_ROOT:-$HOME/.local/state/sno-reach}}/$SEAT/transcript.json"
   if [[ "$AGENT" == hermes ]]; then
     SESSION="$(jq -er '.session_id | select(type == "string" and length > 0)' "$record")" || exit 1
   else

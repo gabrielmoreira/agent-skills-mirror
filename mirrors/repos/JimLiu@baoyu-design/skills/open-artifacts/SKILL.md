@@ -68,6 +68,17 @@ Decide this before you make anything. When the person typed `/open-artifacts <ty
     do it the usual way: a reply, or a file.
 - **A type by name.** "Make this in slides", "put it on a whiteboard" mean that type, not a look to imitate in some
   other format. Pick the type that fits what they are making, usually the one they named.
+- **An artifact inside another.** When what you make should show one of the person's artifacts (this quarter's
+  dashboard in the review deck, the brand in a brief), put the real one in, live, rather than a drawing of it; for one
+  figure, or how it looked on a day, copy that instead. Pages, decks and boards can hold one: the type's reference
+  says how. Where it cannot go in, give its link.
+  - No link in the request: look with `Artifact {action: "list", scope: "all"}`. Ask when several match, when none
+    does, or when the only match is someone else's and the person did not name it.
+  - When the thing to show does not exist yet, make it first as an artifact of the type that fits, then put it in; it
+    may still be filling up. Do not make extra artifacts nobody asked for.
+  - A link may point at a single part: add `#` and the part's id (`#slide-2`). The whole artifact still loads, so this
+    keeps nothing private. Each viewer needs access to the inner artifact and otherwise sees a notice in its place.
+  - Changing the inner artifact is a separate request: leave it as it is unless the person agrees.
 - **How it leaves later is not a file format.** Emailed, printed, presented or uploaded: the person exports from the
   page (a deck as PDF, PPTX, HTML or PNG; a design as PNG, JPEG, PDF or HTML; a board as PNG; a dashboard as PDF, HTML or JSON; a film as MP4, MOV, GIF, HTML or a source ZIP; other types list theirs
   in `exports`). Make a plain file instead only when the person names the format ("a .pptx file", "a Keynote file"),
@@ -229,6 +240,11 @@ For local sharing or administration, check `node <skill>/scripts/open-artifacts.
   (`Artifact {action: "publish", url, files, if_match}`; `ArtifactData` `set` and `delete` of an existing document
   need it). On a `conflict`, merge your change into `current` and write again; `executionStatus: "not_executed"` on
   it means nothing was written.
+- **What an artifact shown inside another gives up.** In there it has no camera, microphone, location or clipboard, and
+  shows no artifact inside itself: when it needs one of those, give its link instead. Exports get its card or cover,
+  as do people who may not open it: tell the person who will see it. The type that holds it says how to write it:
+  `reference/live-artifacts.md` in slides, `reference/canvas.md` in design, `reference/links.md` in whiteboard,
+  `embed` in page.
 - Some apps keep you to your workspace: there a folder or a file path outside it (an action's `file` or `out`,
   ArtifactData's `file_path` or `out_file`) answers `not_granted`. Use a path inside the workspace instead.
 - To share it, `Artifact {action: "open", url, panel: "share"}` opens its Share panel for the person; to export

@@ -233,7 +233,7 @@ gh pr view <pr> --json body --jq .body | grep -cE '\]\(\./output/'              
 | Push to `dev` (the merge) | no `Tests` lane. `secret-scan`, `secrets-guard`, path-gated `DB Migrations`, `i18n-catalogs`, `deploy-api-router-dev`, `Terraform Apply Global`. | no |
 | Dispatch / schedule on `dev` | `Deploy Dev` and `Desktop`: dispatch only. `Tests`: nightly (a red night comments on the commit). `drata`: daily. `Mobile TestFlight`: daily at 04:23 UTC, one iOS build when mobile app files changed (production API, TestFlight only). `CI`, `CodeQL`: weekly. | no |
 | PR into `staging` | none: Promote to Production opens and merges it | no |
-| PR into `prod` (release PR) | the release suite, once: `tests-release.yml` (contract lanes, deployed API smoke, browser journeys against staging) plus `CI`, `CodeQL`, `secret-scan`, `secrets-guard`, path-gated `DB Migrations`, `Terraform CI`, `Security Scan`, `i18n-catalogs`, `drata`. `full suite + quality gates` requires every one green and is the only required check in the repo. | **yes, the only gate** |
+| PR into `prod` (release PR) | the release suite, once: `tests-release.yml` (contract lanes; no staging credential) plus `CI`, `CodeQL`, `secret-scan`, `secrets-guard`, path-gated `DB Migrations`, `Terraform CI`, `Security Scan`, `i18n-catalogs`, `drata`. The staging-credential deployed jobs run only on the trusted `workflow_dispatch` path. `full suite + quality gates` requires every one green and is the only required check in the repo. | **yes, the only gate** |
 
 `tests/unit/sandbox-workflow.test.ts` allows only `tests.yml` and `deploy-preview.yml`
 on pull requests into `dev`, with the isolated authorization fixture as the only

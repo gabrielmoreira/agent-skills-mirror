@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `QwenLM/qwen-code` — 26 default patterns, 12 followed patterns, 180 file(s) materialized.
+Mirror of `QwenLM/qwen-code` — 26 default patterns, 12 followed patterns, 183 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `QwenLM/qwen-code` — 26 default patterns, 12 followed patterns, 180 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 180 |
+| Files         | 183 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -212,44 +212,47 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 140 | ✓ | [`packages/managed-agent-server/AGENTS.md`](packages/managed-agent-server/AGENTS.md) |
 | 141 | ✓ | [`packages/managed-agent-server/distribution/systemd/README.md`](packages/managed-agent-server/distribution/systemd/README.md) |
 | 142 | ✓ | [`packages/managed-agent-server/distribution/systemd/README.zh-CN.md`](packages/managed-agent-server/distribution/systemd/README.zh-CN.md) |
-| 143 | ✓ | [`packages/managed-agent-server/README.md`](packages/managed-agent-server/README.md) |
-| 144 | ✓ | [`packages/managed-agent-server/verification/src/test/resources/capability-parity/README.md`](packages/managed-agent-server/verification/src/test/resources/capability-parity/README.md) |
-| 145 | ✓ | [`packages/mobile-mcp/README.md`](packages/mobile-mcp/README.md) |
-| 146 | ✓ | [`packages/mobile-shell/README.md`](packages/mobile-shell/README.md) |
-| 147 | ✓ | [`packages/node-repl/README.md`](packages/node-repl/README.md) |
-| 148 | ✓ | [`packages/qwen-live/README.md`](packages/qwen-live/README.md) |
-| 149 | ✓ | [`packages/qwen/e2e/README.md`](packages/qwen/e2e/README.md) |
-| 150 | ✓ | [`packages/qwen/README.md`](packages/qwen/README.md) |
-| 151 | ✓ | [`packages/sdk-java/client/AGENTS.md`](packages/sdk-java/client/AGENTS.md) |
-| 152 | ✓ | [`packages/sdk-java/client/README.md`](packages/sdk-java/client/README.md) |
-| 153 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.md`](packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.md) |
-| 154 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.zh-CN.md) |
-| 155 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.md) |
-| 156 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.zh-CN.md) |
-| 157 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.md) |
-| 158 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.zh-CN.md) |
-| 159 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/README.md`](packages/sdk-java/managed-kubernetes-archive/README.md) |
-| 160 | ✓ | [`packages/sdk-java/qwencode/AGENTS.md`](packages/sdk-java/qwencode/AGENTS.md) |
-| 161 | ✓ | [`packages/sdk-java/qwencode/RELEASE.md`](packages/sdk-java/qwencode/RELEASE.md) |
-| 162 | ✓ | [`packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md`](packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md) |
-| 163 | ✓ | [`packages/vscode-ide-companion/README.md`](packages/vscode-ide-companion/README.md) |
-| 164 | ✓ | [`packages/web-shell/AGENTS.md`](packages/web-shell/AGENTS.md) |
-| 165 | ✓ | [`packages/worker-gateway/README.md`](packages/worker-gateway/README.md) |
-| 166 | ✓ | [`scripts/ci/ephemeral-runner/README.md`](scripts/ci/ephemeral-runner/README.md) |
-| 167 | ✓ | [`scripts/sandbox-runtime/README.md`](scripts/sandbox-runtime/README.md) |
-| 168 | ✓ | [`scripts/tui-parity/README.md`](scripts/tui-parity/README.md) |
-| 169 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 170 | → | [`docs/design/README.md`](docs/design/README.md) |
-| 171 | → | [`docs/developers/development/integration-tests.md`](docs/developers/development/integration-tests.md) |
-| 172 | → | [`docs/evaluation.md`](docs/evaluation.md) |
-| 173 | → | [`docs/users/qwen-serve-mobile.md`](docs/users/qwen-serve-mobile.md) |
-| 174 | → | [`docs/users/qwen-serve.md`](docs/users/qwen-serve.md) |
-| 175 | → | [`docs/users/support/tos-privacy.md`](docs/users/support/tos-privacy.md) |
-| 176 | → | [`packages/sdk-java/qwencode/README.md`](packages/sdk-java/qwencode/README.md) |
-| 177 | → | [`packages/sdk-python/README.md`](packages/sdk-python/README.md) |
-| 178 | → | [`packages/sdk-typescript/README.md`](packages/sdk-typescript/README.md) |
-| 179 | → | [`packages/web-shell/README.md`](packages/web-shell/README.md) |
-| 180 | → | [`README.md`](README.md) |
+| 143 | ✓ | [`packages/managed-agent-server/example/README.md`](packages/managed-agent-server/example/README.md) |
+| 144 | ✓ | [`packages/managed-agent-server/README.md`](packages/managed-agent-server/README.md) |
+| 145 | ✓ | [`packages/managed-agent-server/verification/example-e2e/fixtures/direct-skill/SKILL.md`](packages/managed-agent-server/verification/example-e2e/fixtures/direct-skill/SKILL.md) |
+| 146 | ✓ | [`packages/managed-agent-server/verification/example-e2e/fixtures/suite/skills/suite-proof/SKILL.md`](packages/managed-agent-server/verification/example-e2e/fixtures/suite/skills/suite-proof/SKILL.md) |
+| 147 | ✓ | [`packages/managed-agent-server/verification/src/test/resources/capability-parity/README.md`](packages/managed-agent-server/verification/src/test/resources/capability-parity/README.md) |
+| 148 | ✓ | [`packages/mobile-mcp/README.md`](packages/mobile-mcp/README.md) |
+| 149 | ✓ | [`packages/mobile-shell/README.md`](packages/mobile-shell/README.md) |
+| 150 | ✓ | [`packages/node-repl/README.md`](packages/node-repl/README.md) |
+| 151 | ✓ | [`packages/qwen-live/README.md`](packages/qwen-live/README.md) |
+| 152 | ✓ | [`packages/qwen/e2e/README.md`](packages/qwen/e2e/README.md) |
+| 153 | ✓ | [`packages/qwen/README.md`](packages/qwen/README.md) |
+| 154 | ✓ | [`packages/sdk-java/client/AGENTS.md`](packages/sdk-java/client/AGENTS.md) |
+| 155 | ✓ | [`packages/sdk-java/client/README.md`](packages/sdk-java/client/README.md) |
+| 156 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.md`](packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.md) |
+| 157 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/deploy/k2-resident/README.zh-CN.md) |
+| 158 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.md) |
+| 159 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/qualification/README.zh-CN.md) |
+| 160 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.md) |
+| 161 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.zh-CN.md`](packages/sdk-java/managed-kubernetes-archive/distribution/kubernetes/README.zh-CN.md) |
+| 162 | ✓ | [`packages/sdk-java/managed-kubernetes-archive/README.md`](packages/sdk-java/managed-kubernetes-archive/README.md) |
+| 163 | ✓ | [`packages/sdk-java/qwencode/AGENTS.md`](packages/sdk-java/qwencode/AGENTS.md) |
+| 164 | ✓ | [`packages/sdk-java/qwencode/RELEASE.md`](packages/sdk-java/qwencode/RELEASE.md) |
+| 165 | ✓ | [`packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md`](packages/sdk-typescript/src/daemon-mcp/serve-bridge/README.md) |
+| 166 | ✓ | [`packages/vscode-ide-companion/README.md`](packages/vscode-ide-companion/README.md) |
+| 167 | ✓ | [`packages/web-shell/AGENTS.md`](packages/web-shell/AGENTS.md) |
+| 168 | ✓ | [`packages/worker-gateway/README.md`](packages/worker-gateway/README.md) |
+| 169 | ✓ | [`scripts/ci/ephemeral-runner/README.md`](scripts/ci/ephemeral-runner/README.md) |
+| 170 | ✓ | [`scripts/sandbox-runtime/README.md`](scripts/sandbox-runtime/README.md) |
+| 171 | ✓ | [`scripts/tui-parity/README.md`](scripts/tui-parity/README.md) |
+| 172 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 173 | → | [`docs/design/README.md`](docs/design/README.md) |
+| 174 | → | [`docs/developers/development/integration-tests.md`](docs/developers/development/integration-tests.md) |
+| 175 | → | [`docs/evaluation.md`](docs/evaluation.md) |
+| 176 | → | [`docs/users/qwen-serve-mobile.md`](docs/users/qwen-serve-mobile.md) |
+| 177 | → | [`docs/users/qwen-serve.md`](docs/users/qwen-serve.md) |
+| 178 | → | [`docs/users/support/tos-privacy.md`](docs/users/support/tos-privacy.md) |
+| 179 | → | [`packages/sdk-java/qwencode/README.md`](packages/sdk-java/qwencode/README.md) |
+| 180 | → | [`packages/sdk-python/README.md`](packages/sdk-python/README.md) |
+| 181 | → | [`packages/sdk-typescript/README.md`](packages/sdk-typescript/README.md) |
+| 182 | → | [`packages/web-shell/README.md`](packages/web-shell/README.md) |
+| 183 | → | [`README.md`](README.md) |
 
 ---
 

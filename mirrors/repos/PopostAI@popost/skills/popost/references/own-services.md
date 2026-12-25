@@ -1,9 +1,9 @@
 # Bringing your own services
 
 popost.ai's hosted services are the recommended way (nothing to install, one account), and every one of them can be replaced by a service the user runs or pays for
-themselves. This page is the contract for that: what popost calls, with which input, and what it expects back. It names
-no service and ships no adapter: the user's Agent writes a small adapter for the service the user chose, following this
-page, and points popost at it.
+themselves. This page is the contract for that: what popost calls, with which input, and what it expects back. popost
+ships no adapter: the user's Agent writes a small one for the service the user chose, following this page, and points
+popost at it. For speech there is an example to copy, for a service that gives free keys.
 
 ## How an adapter is plugged in
 
@@ -53,6 +53,51 @@ page, and points popost at it.
   it, captions follow the spoken words exactly; without it popost spreads the line's words evenly or needs a
   transcriber.
 - A service with no speed setting should change the speed itself after speaking, keeping the pitch.
+
+#### A free key of the user's own
+
+For a user who wants a voice-over on a key of their own and has none yet. Xiaomi MiMo speaks Chinese and English and
+was free for a limited time in December 2026; its price page says whether it still is.
+
+1. The user signs in at https://mimo.mi.com/ , opens the API platform's console and creates an API key
+   (https://mimo.mi.com/platform/console/api-keys ).
+2. The user puts the key in the environment the Agent runs in, as `MIMO_API_KEY`. It is not pasted into the chat, and
+   not written into the project.
+3. The Agent saves this adapter outside the project, in a path without spaces, such as `~/.popost/mimo-tts.mjs`:
+
+```js
+// <text.txt> <out.wav> [voice] [speed]
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+const [textFile, out, voice, speed] = process.argv.slice(2);
+const fail = (why) => { console.error(why); process.exit(1); };
+if (!process.env.MIMO_API_KEY) fail('MIMO_API_KEY is not set.');
+const ask = () => fetch('https://api.xiaomimimo.com/v1/chat/completions', {
+  method: 'POST',
+  headers: { 'api-key': process.env.MIMO_API_KEY, 'content-type': 'application/json' },
+  body: JSON.stringify({
+    model: 'mimo-v2.5-tts',
+    messages: [{ role: 'assistant', content: readFileSync(textFile, 'utf8').trim() }],
+    audio: { format: 'wav', voice: voice || '冰糖' },
+  }),
+});
+let answer = await ask();
+for (let i = 1; answer.status === 429 && i <= 4; i++) { await new Promise((r) => setTimeout(r, i * 5000)); answer = await ask(); }
+if (!answer.ok) fail('Speech service: HTTP ' + answer.status + ' ' + (await answer.text()).slice(0, 300));
+const data = (await answer.json()).choices?.[0]?.message?.audio?.data;
+if (!data) fail('Speech service: no recording in the answer.');
+const wav = Buffer.from(data, 'base64');
+if (!speed || Number(speed) === 1) writeFileSync(out, wav);
+else if (spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', '-', '-af', 'atempo=' + Number(speed), out], { input: wav }).status !== 0) fail('ffmpeg could not change the speed.');
+```
+
+4. Set `POPOST_TTS_CMD="node /absolute/path/mimo-tts.mjs"` and name one of the service's voices wherever popost takes a
+   voice (`--voice`, `"voice"` in a fill): 冰糖, 茉莉 (female), 苏打, 白桦 (male) in Chinese; Mia, Chloe (female), Milo,
+   Dean (male) in English. A name that starts with `popost:` is still spoken by popost.ai.
+5. Speak one line and let the user hear it before the whole script. The service gives no word times: a transcriber
+   measures them (above), or popost spreads each line's words evenly.
+
+Another service works the same way: change the address, the header and the body.
 
 ### One shared voice
 

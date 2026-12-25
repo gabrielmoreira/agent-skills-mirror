@@ -85,6 +85,13 @@ for mention in re.findall(r"`(sno [a-z][a-z -]*?)(?: <[^`]*)?`", text):
     path, rest = resolve(mention.split())
     if unknown_subcommand(path, rest):
         problems.append(f"the text names a command the binary lacks: `{mention}`")
+for typed, runs in re.findall(r"typing (sno [a-z -]+?) runs (sno [a-z -]+?)\.", text):
+    done = subprocess.run([binary, *typed.split()[1:], "--help"], capture_output=True, text=True, timeout=60,
+                          stdin=subprocess.DEVNULL)
+    if f"Usage: {runs} " not in done.stdout:
+        problems.append(f"the text says `{typed}` runs `{runs}`, and it does not")
+if "result is `fail`, `failed` or `missing`" not in text:
+    problems.append("sno doctor marks a broken skill, hook or Reach row `fail` and a broken product row `failed`; name both")
 if checked == 0:
     problems.append("no command block was checked")
 if problems:

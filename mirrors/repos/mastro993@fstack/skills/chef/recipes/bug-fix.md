@@ -1,15 +1,9 @@
 # Fix a bug
 
-**You own the evidence.** Every line that ships traces to an observation from the running program; a change that only might help is a guess and stays out. When evidence rules out a hypothesis, revert everything that hypothesis led to, and ship the smallest change the evidence supports ([fix-root-causes.md](../references/fix-root-causes.md)).
+Ends with the root cause fixed on a branch, the failing check that showed the bug committed before the fix, and a fresh review.
 
-1. **Workspace.** Run [**workspace**](../../workspace/SKILL.md). Done when you hold the branch, its base, and the baseline of the project's checks.
+- **Cause before fix.** Reproduce the bug and confirm its cause before you change code. When the cause isn't plain from the reproduction and the code, use [**diagnose**](../../diagnose/SKILL.md), which says what confirms one. Without a confirmed cause, the run ends with the strongest hypothesis and what you need from the user, not with a speculative fix.
+- **Fix the fault, not where it surfaced.** When the state that triggers the symptom is legitimate, handle it where the code broke; when it should never exist, fix what produced it. Look for the same fault elsewhere, and for damage it already did to stored data.
+- **Build** with [**implement**](../../implement/SKILL.md), the reproduction as its first failing test and its done-check. A fix that evidence rules out is reverted whole before the next attempt.
 
-2. **Cause.** Run [**diagnose**](../../diagnose/SKILL.md) on the report. Skip it only when the user already gave the cause with runtime evidence; their reproduction then stands in for diagnose's. Done when you hold a confirmed cause at `file:line` and a reproduction that fires on demand, with the output line that shows the bug. A strongest hypothesis or "not reproduced" ends the run here, with diagnose's answer and its ask as the reply.
-
-3. **Design** the fix with [**design**](../../design/SKILL.md) when it crosses a function boundary, the cause as its question. Done when design's decision is in hand, or the fix stays inside one function.
-
-4. **Fix** with [**implement**](../../implement/SKILL.md). Hand it the goal, the cause as the place the fix lands, design's decision when there is one, and the reproduction twice: as the first failing test on its test list, and as its done-check, so [**verify**](../../verify/SKILL.md) checks the fix on the surface where the bug showed. When implement stops after two failed attempts, revert what those attempts changed and go back to step 2 with its report. Done when implement reports a committed, reviewed branch with the reproduction failing before the fix and passing after.
-
-5. **Clean up.** Run [**comment-sweep**](../../comment-sweep/SKILL.md), then [**deslop**](../../deslop/SKILL.md), on the branch. Both leave their edits uncommitted; commit them once the checks implement ran still pass. Done when the tree is clean and those checks match implement's last run.
-
-**Reply:** what was broken, the root cause at `file:line`, the fix with its branch and commits, and the reproduction's output pasted as it was, failing before the fix and passing after ([prove-it-works.md](../references/prove-it-works.md)).
+**Reply:** what was broken, the root cause at `file:line`, the fix with its branch, and the reproduction's output before and after.

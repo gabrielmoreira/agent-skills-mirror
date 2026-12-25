@@ -2,7 +2,7 @@
 
 > The structural and rhetorical contract for all generated HTML explainer documents.
 > Read this document to understand WHAT content is generated and in what tone.
-> For HOW the HTML is styled and behaves, see `html-contract.md`.
+> For HOW hand-written HTML is styled and behaves, see `html-by-hand.md`.
 
 > **Authoring path**: write a draft and render it with `oma explain render` (see
 > `draft-format.md`). The four sections below become panels in the same order; the renderer
@@ -55,7 +55,7 @@ The Code section is a high-level walkthrough of the changes.
 
 ## 5. Quiz
 
-The Quiz verifies understanding. While `html-contract.md` defines the interaction and JS behavior, this document governs question quality:
+The Quiz verifies understanding. While `html-by-hand.md` defines the interaction and JS behavior, this document governs question quality:
 
 - **Count**: 5 questions by default (this count is parameterizable).
 - **Difficulty**: Medium. Questions must be answerable only if the reader understood the substance of the change. No trick questions or gotchas.
@@ -82,7 +82,7 @@ Choose from the following conceptual families:
 - **Theme-Aware Colors**: All diagram elements (borders, text, arrows, node backgrounds) MUST use CSS variables (e.g. `var(--border-color)`, `var(--text-primary)`) or `currentColor` rather than hardcoded hex colors, ensuring seamless adaptation to Dark/Light theme toggling.
 - **Accessibility (a11y)**: Diagrams must include `role="img"` and a descriptive `aria-label` or `<title>` element summarizing the diagram flow for assistive technologies.
 - Use semantic HTML lists (`<ul>`, `<ol>`, `<dl>`) for textual lists.
-- **archify sidecar (optional)**: an interactive archify diagram is a *separate* `.archify.html` file linked by a plain `<a href>` — it is never embedded (no `<iframe>` / `<object>` / `<script src>`), and the inline SVG/CSS diagram above stays in place so the explainer remains complete offline. See `_shared/conditional/diagram-engine.md`.
+- **archify sidecar (optional)**: an interactive archify diagram is a *separate* `.archify.html` file linked by a plain `<a href>` — it is never embedded (no `<iframe>` / `<object>` / `<script src>`), and the inline SVG/CSS diagram above stays in place so the explainer remains complete offline. See `../references/_shared/conditional/diagram-engine.md`.
 
 ---
 
@@ -103,7 +103,7 @@ The explainer must read with authoritative clarity, smooth transitions between s
 - **English Prose**: Aim for Martin Kleppmann-like clarity. Classic style, engaging, logically rigorous but accessible.
 - **Punctuation restraint**: Em-dashes are limited to a handful per document. Prefer commas, colons, parentheses, or a second sentence. CJK prose avoids em-dashes entirely (mirrors the repo's `cjk-em-dash` lint rule for translated docs).
 - **CJK Output**: Follow the `translation_voice` register configured in `.agents/oma-config.yaml`.
-- **i18n Rules**: Prose and quiz content must be in the user's requested language. However, following `.agents/rules/i18n-guide.md`, **code blocks, identifiers, and inline code are always in English**. Do not translate technical terms or variable names.
+- **i18n Rules**: Prose and quiz content must be in the user's requested language. However, following `../references/_shared/rules/i18n-guide.md`, **code blocks, identifiers, and inline code are always in English**. Do not translate technical terms or variable names.
 
 ---
 

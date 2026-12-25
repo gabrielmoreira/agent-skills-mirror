@@ -132,7 +132,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 71 | ✓ | [`skills/100x/references/watchdog.md`](skills/100x/references/watchdog.md) |
 | 72 | ✓ | [`skills/100x/references/words.md`](skills/100x/references/words.md) |
 | 73 | ✓ | [`skills/100x/SKILL.md`](skills/100x/SKILL.md) |
-| 74 | ✓ | [`standalone/prove-it/SKILL.md`](standalone/prove-it/SKILL.md) |
+| 74 | ✓ | [`test/standalone/prove-it/SKILL.md`](test/standalone/prove-it/SKILL.md) |
 | 75 | ✓ | [`vendor/unslop-text/SKILL.md`](vendor/unslop-text/SKILL.md) |
 
 ---

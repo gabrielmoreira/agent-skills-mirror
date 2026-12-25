@@ -11,10 +11,15 @@
 - **Multi-theme design tokens with WCAG contrast checks**: Manage `color` (multiple themes like Light/Dark with automatic contrast inspection), `type` (font files, families, text style groups), `spacing`, `radius`, `shadow`, and custom token families (`opacity`, `zIndex`, `motion`, …) in `project/tokens.json`.
 - **Living brand book**: Author `project/README.md` plus up to 24 extra Markdown guideline sections, topped by a live visual cover (`components/Cover/preview.html`).
 - **Component previews.** Pair `components/<Comp>/preview.html` with the component's `README.md` and TypeScript props. Plain HTML cards work without a bundle. Interactive components can load a local bundle and its dependencies. With reduced motion enabled, the editor shows still previews of animated SVGs and keeps the original files.
+- **Your own pages.** An HTML file you write in `project/` (`guides/voice.html`) gets a section and a sidebar row of its own, shown live. A component outside the bundle can also have its own section when its preview starts with a `page` marker. A `<!-- @dsCard name="Voice" group="Guides" subtitle="…" width=1280 height=720 -->` comment near the top names the page, groups it and sets its size. Without a group, the sidebar groups pages by their top folder. Links between pages open the corresponding section.
 - **Organized brand asset library**: Group logos, icons, illustrations, videos, and PDFs under `project/assets/<Group>/` with configurable tile sizes (`xl` to `xs`).
 - **Generated files.** The editor and `open-artifacts generate` refresh the compiled stylesheet, manifest, API cards and usage guide. They leave hand-written copies of `tokens.css` and `api/tokens.md` alone.
+- **Printing.** The browser's Print puts the whole brand book on paper, from the first section to the last, without the bar, the sidebar or the editing controls.
 - **Built from real sources**: Extract exact tokens, fonts, and exported components directly from an existing code repository, design tool export, or brand folder—or start lean from scratch.
 - **Reuse.** Install a copy in another artifact. After a brand change, ask the agent to refresh the installed copy in the work that needs it.
+
+When another artifact shows a read-only copy of the live book, you can browse sections without a second toolbar.
+Open the book itself to edit or comment. On supported Android browsers, Back dismisses the topmost menu or dialog first.
 
 ## How to use (for users)
 
@@ -28,6 +33,7 @@ Without an agent: the **Design system** tile on the home page starts one blank a
 hand** goes to its sections, where you add colors, type, spacing and assets yourself.
 
 ### Browse, edit & apply across artifacts
+- **Manage files.** The file details link to the section that uses the file. Check the affected sections before deleting. During setup, a file changed since you opened the confirmation stays in the project. Media uploads allow 32 MiB locally and 25 MiB on sites. SVGs allow 2 MiB.
 - **Edit tokens live**: Adjust hex/oklch colors, check contrast ratios across Light/Dark themes, tweak type scale/spacing, or drop brand media into asset groups.
 - **Reuse in other artifacts**: When creating a deck, UI design, dashboard, or film, tell your agent *"use our Acme design system"*.
 - **Keep in sync**: If a system is synced from code (`"editing": "code"`), edit the source code and ask your agent to re-sync.

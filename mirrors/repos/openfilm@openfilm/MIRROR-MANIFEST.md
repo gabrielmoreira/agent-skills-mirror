@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 9 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,14 +60,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`plugins/blender/skills/blender/SKILL.md`](plugins/blender/skills/blender/SKILL.md) |
-| 3 | ✓ | [`plugins/browser/skills/browser/SKILL.md`](plugins/browser/skills/browser/SKILL.md) |
-| 4 | ✓ | [`plugins/canvas/skills/canvas/SKILL.md`](plugins/canvas/skills/canvas/SKILL.md) |
-| 5 | ✓ | [`plugins/cut/skills/cut/SKILL.md`](plugins/cut/skills/cut/SKILL.md) |
-| 6 | ✓ | [`plugins/davinci-resolve/skills/davinci-resolve/SKILL.md`](plugins/davinci-resolve/skills/davinci-resolve/SKILL.md) |
-| 7 | ✓ | [`plugins/film/skills/film/SKILL.md`](plugins/film/skills/film/SKILL.md) |
-| 8 | ✓ | [`plugins/media/skills/media/SKILL.md`](plugins/media/skills/media/SKILL.md) |
-| 9 | ✓ | [`skills/openfilm/SKILL.md`](skills/openfilm/SKILL.md) |
+| 2 | ✓ | [`plugins/asana/skills/asana/SKILL.md`](plugins/asana/skills/asana/SKILL.md) |
+| 3 | ✓ | [`plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md`](plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md) |
+| 4 | ✓ | [`plugins/blender/skills/blender/SKILL.md`](plugins/blender/skills/blender/SKILL.md) |
+| 5 | ✓ | [`plugins/box/skills/box/SKILL.md`](plugins/box/skills/box/SKILL.md) |
+| 6 | ✓ | [`plugins/browser/skills/browser/SKILL.md`](plugins/browser/skills/browser/SKILL.md) |
+| 7 | ✓ | [`plugins/canvas/skills/canvas/SKILL.md`](plugins/canvas/skills/canvas/SKILL.md) |
+| 8 | ✓ | [`plugins/cut/skills/cut/SKILL.md`](plugins/cut/skills/cut/SKILL.md) |
+| 9 | ✓ | [`plugins/davinci-resolve/skills/davinci-resolve/SKILL.md`](plugins/davinci-resolve/skills/davinci-resolve/SKILL.md) |
+| 10 | ✓ | [`plugins/film/skills/film/SKILL.md`](plugins/film/skills/film/SKILL.md) |
+| 11 | ✓ | [`plugins/iqiyihao/skills/iqiyihao/SKILL.md`](plugins/iqiyihao/skills/iqiyihao/SKILL.md) |
+| 12 | ✓ | [`plugins/jianying/skills/jianying/SKILL.md`](plugins/jianying/skills/jianying/SKILL.md) |
+| 13 | ✓ | [`plugins/media/skills/media/SKILL.md`](plugins/media/skills/media/SKILL.md) |
+| 14 | ✓ | [`plugins/shopify/skills/shopify/SKILL.md`](plugins/shopify/skills/shopify/SKILL.md) |
+| 15 | ✓ | [`plugins/sound/skills/sound/SKILL.md`](plugins/sound/skills/sound/SKILL.md) |
+| 16 | ✓ | [`plugins/wecom/skills/wecom/SKILL.md`](plugins/wecom/skills/wecom/SKILL.md) |
+| 17 | ✓ | [`skills/openfilm/SKILL.md`](skills/openfilm/SKILL.md) |
 
 ---
 

@@ -14,13 +14,16 @@ import { productCommands } from '../video/commands/product';
 import { sittingCommands } from '../video/commands/sitting';
 import { voiceProfileCommands } from '../video/commands/voice-profile';
 import { elementsCommands } from '../video/commands/elements';
+import { groundCommands } from '../video/commands/ground';
 import { inputsCommands } from '../video/commands/inputs';
 import { generateCommands } from '../video/commands/generate';
 import { loopCommands, loopGroups } from '../video/commands/loop';
 import { makeCommands, makeGroups } from '../video/commands/make';
 import { mediaCommands } from '../video/commands/media';
+import { motionGuideCommands } from '../video/commands/motion-guide';
 import { musicCommands } from '../video/commands/music';
 import { upscaleCommands } from '../video/commands/upscale';
+import { routesCommands } from '../video/commands/routes';
 import { sfxCommands } from '../video/commands/sfx';
 import { speechKindCommands } from '../video/commands/speech-kind';
 import { measureGroup, readCommands, readGroups } from '../video/commands/read';
@@ -33,8 +36,8 @@ import type { Commands } from '../video/commands/shared';
 import { runSubcommand, type Subcommand } from '../workflow/subcommands';
 
 const PROG = 'popost video';
-const COMMANDS: Commands = { ...mediaCommands, ...cleanCommands, ...makeCommands, ...readCommands, ...loopCommands, ...generateCommands, ...sourceCommands, ...clipCommands, ...speechCommands, ...takeCommands, 'speech-check': speechCheck };
-const GROUPS: Readonly<Record<string, Commands>> = { ...makeGroups, ...readGroups, ...loopGroups, elements: elementsCommands, cast: castCommands, product: productCommands, sitting: sittingCommands, inputs: inputsCommands, voice: voiceProfileCommands, music: musicCommands, upscale: upscaleCommands, sfx: sfxCommands, transcriber: transcriberCommands, 'speech-kind': speechKindCommands, replication: replicationCommands };
+const COMMANDS: Commands = { ...mediaCommands, ...motionGuideCommands, ...cleanCommands, ...makeCommands, ...readCommands, ...loopCommands, ...generateCommands, ...sourceCommands, ...clipCommands, ...speechCommands, ...takeCommands, 'speech-check': speechCheck };
+const GROUPS: Readonly<Record<string, Commands>> = { ...makeGroups, ...readGroups, ...loopGroups, elements: elementsCommands, routes: routesCommands, ground: groundCommands, cast: castCommands, product: productCommands, sitting: sittingCommands, inputs: inputsCommands, voice: voiceProfileCommands, music: musicCommands, upscale: upscaleCommands, sfx: sfxCommands, transcriber: transcriberCommands, 'speech-kind': speechKindCommands, replication: replicationCommands };
 
 /** The groups appear in the command list (help, usage errors) as commands that take a command of their own. */
 const groupEntry = (commands: Commands): Subcommand => ({

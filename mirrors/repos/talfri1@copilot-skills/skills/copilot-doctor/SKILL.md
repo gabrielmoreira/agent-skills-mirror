@@ -10,20 +10,20 @@ Diagnose the repository's GitHub Copilot setup for configuration errors, always-
 
 ## Step 1: Inventory All Copilot Surfaces
 Scan the repository (and user-level config if the user asked to include global) for:
-- **Always-on instructions:** `.github/copilot-instructions.md`, root `AGENTS.md`, any `.github/instructions/*.instructions.md` with `applyTo: "**/*"` or `applyTo: "**"`, plus `CLAUDE.md` if present.
+- **Always-on instructions & memory:** `.github/copilot-instructions.md`, root `AGENTS.md`, any `.github/instructions/*.instructions.md` with `applyTo: "**/*"` or `applyTo: "**"`, plus `CLAUDE.md` and saved memory files (`MEMORY.md`, `.claude/memory/**`, Copilot memory files) if present.
 - **Path-scoped instructions:** `.github/instructions/**/*.instructions.md` and nested `**/AGENTS.md`.
 - **Agent skills:** `.github/skills/**/SKILL.md` and `.claude/skills/**/SKILL.md`.
 - **Legacy prompt files:** `.github/prompts/**/*.prompt.md` (note: deprecated in VS Code's Copilot harness in favor of `SKILL.md`).
 - **Custom agents:** `.github/agents/**/*.agent.md`.
 - **Hooks:** `.github/hooks/*.json` and referenced scripts.
-- **MCP config:** `.vscode/mcp.json` or repo-level MCP configuration files.
+- **MCP config:** `.vscode/mcp.json` or repo-level MCP configuration files (inspect server names/structure only—never print tokens, headers, or `env` secret values).
 - **Cloud agent setup:** `.github/workflows/copilot-setup-steps.yml` (if present).
 
 ## Step 2: Run Diagnostic Checks
 
 ### 1. Always-On Context & AI-Credit Footprint
-- Measure total lines and approximate words/tokens loaded on **every turn** (`copilot-instructions.md` + root `AGENTS.md` + any global-glob `.instructions.md` + all `SKILL.md` frontmatter names/descriptions).
-- Flag always-on files that are heavily bloated with stack-specific rules that should move to path-scoped `.instructions.md` or on-demand skills.
+- Measure total lines, bytes, and approximate words/tokens loaded on **every turn** (`copilot-instructions.md` + root `AGENTS.md` + any global-glob `.instructions.md` + always-loaded memory files + all `SKILL.md` frontmatter names/descriptions), including a **per-skill context cost breakdown** so oversized descriptions stand out.
+- Flag always-on instruction or memory files that exceed **~200 lines or 25 KB**, or that are bloated with stack-specific rules that should move to path-scoped `.instructions.md` or on-demand skills.
 - Flag `SKILL.md` files missing `disable-model-invocation: true` when they are clearly manual workflows (audits, releases, migrations) that shouldn't auto-trigger.
 
 ### 2. Frontmatter & Schema Validity

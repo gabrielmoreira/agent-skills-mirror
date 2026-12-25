@@ -2,7 +2,7 @@
 repo: cheaper-inference/OmniRoute
 repoUrl: https://github.com/cheaper-inference/OmniRoute.git
 refType: branch
-ref: release/v3.8.56
+ref: release/v3.8.57
 ---
 
 # Mirror Manifest
@@ -15,7 +15,7 @@ Mirror of `cheaper-inference/OmniRoute` — 26 default patterns, 5 followed patt
 |---------------|-------|
 | Repo          | `cheaper-inference/OmniRoute` |
 | Ref Type      | `branch` |
-| Ref           | `release/v3.8.56` |
+| Ref           | `release/v3.8.57` |
 | Default pats  | 26 |
 | Followed pats | 5 |
 | Files         | 332 |

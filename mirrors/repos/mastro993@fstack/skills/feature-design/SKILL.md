@@ -2,7 +2,7 @@
 name: feature-design
 description: Shape a rough feature idea with its owner into a spec someone can build from.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the how, design, domain-driven-design, ux-brainstorm, spec-review, create-issues, and implement skills from the same plugin, and to chef for issues.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the design, domain-driven-design, ux-brainstorm, spec-review, create-issues, and implement skills from the same plugin, and to chef for issues.
 ---
 
 # Feature design
@@ -26,7 +26,7 @@ Research with the Exa MCP (when its tools aren't listed yet, look them up with T
 The project and the world are the source of truth; what the user says about them is a claim to check. Before replying at all:
 
 - **Decisions**: read every ADR (they are short, and the one you skip is the one you will contradict), the glossary, the README, and every page under `docs/` that touches the idea.
-- **Code**: follow `../how/SKILL.md` from this file on the area the idea touches, asking what exists today, what already half-solves the problem, the data and rules behind it, and the stack's constraints. Its map is your grounding, not a reply to the user.
+- **Code**: read the area the idea touches: what exists today, what already half-solves the problem, the data and rules behind it, and the stack's constraints, each noted at `file:line`.
 - **Tracker**: look for issues that already ask for this, or decided against it.
 - **Outside**: research how established products solve the same problem, and what the libraries or platforms involved can and can't do. Trust what you find over what you remember.
 

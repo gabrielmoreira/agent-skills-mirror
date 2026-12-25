@@ -211,7 +211,9 @@ The same commands work on both (`types list`, `check`, `pack`, `install`…); `t
   form ([Start one from the home page](#start-one-from-the-home-page)).
 - `templates` (an older field): its start prompts. `{{id}}` puts an input's value in; `{{#id}}…{{/id}}` keeps the text
   only when the input has a value. A start prompt may also name a `base` (one of the template's bases): picking it on
-  the start form switches the base to match.
+  the start form switches the base to match. One that names none, beside others that do, leaves the base to the agent,
+  which chooses once it has seen the material: say in its `prompt` and in `SKILL.md` how to choose. When none names a
+  base, the start form asks for it, and the first is the default.
 - `gallery`, `author`, `license`, `homepage`: what lists of templates show of it.
 - `i18n`: its words in other languages, by language tag (`"zh-CN": {…}`): `name`, `title`, `summary`, `description`,
   `gallery` (`title`, `summary`, `tags`), `inputs` (each one's `label`, `placeholder`, `help` and `options` names, by
@@ -305,8 +307,9 @@ without the restriction. The artifact's title menu and its card's More actions m
 
 ### Start one from the home page
 
-A type with `inputs` or start prompts opens a form when you press **Use** on its card in the home page's **Templates**
-(or pick it under New). From the top:
+A type with `inputs` or start prompts opens a form when you click its card in the home page's **Templates** (or pick it
+under New). Beside its picture the form says what to give it (**Give it**: the label of its first input to write in or
+add files to) and what it makes (**You get**: its `summary`, else its description). From the top, the form has:
 
 - The required inputs, and one that takes material (`source` or `files`) even when it is optional. With neither, the
   first input to write in. A `source` field takes text or an address, or files dropped on it (or added with Add files);
@@ -314,31 +317,43 @@ A type with `inputs` or start prompts opens a form when you press **Use** on its
 - **What to make**, its start prompts by name, when it has more than one; **Language**; and which base to make, when it
   has more than one and no start prompt picks it.
 - **Anything else**, for what you want in your own words.
-- **More options**, closed: every other input, with its default. The line beside it says what they are set to.
-- **Prompt for your agent**: all of it as one prompt, which changes with every field. It names the template by its
-  address and the start prompt by its name and id (`[brief]`), then gives each value in a line with its label. A choice
-  shown under a translated name has its own value beside it. A long text (several lines, or over 200 characters) goes
+- **More options**, closed: every other input, with its default. The line beside it says what they are set to. Which
+  base to make is here too when a start prompt picks it. It reads **Agent decides** while the start prompt you picked
+  leaves it to the agent; you can still pick one yourself.
+- **What the agent is given**, closed: all of it as one prompt, which changes with every field. It names the template
+  by its address and the start prompt by its name and id (`[brief]`), then gives each value in a line with its label. A
+  choice shown under a translated name has its own value beside it. A long text (several lines, or over 200 characters) goes
   whole after the list, in tags named by its input (`<source>…</source>`), and its line says so. What is required and
   still empty is in a line that has the agent ask for it.
 
 Every word of the type's on the form is its publisher's, shown as text, in the page's language when the type has it
 (`i18n`), and cut to length.
 
-**Copy prompt** copies that prompt, filled in as far as it is, for any agent session: the agent makes the artifact with
-exactly that template. Files do not go with it, so attach them in the chat. **Start** stays back until the required
-fields are filled in, then makes the artifact at once, owned by no session, with that same prompt:
+**Copy prompt** beside that prompt copies it, filled in as far as it is, for any agent session: the agent makes the
+artifact with exactly that template. Files do not go with it, so attach them in the chat. **Or say it in any
+conversation** is the short way to say the same: `/open-artifacts <id> <material>`, then only what differs from the
+template's defaults.
+
+**Start** stays back until the required fields are filled in, then makes the artifact at once, owned by no session, with
+that same prompt, and hands it to who is picked under **Hand to**:
 
 - The files you added go into its `sources/` folder (at most 10, 25 MB each; a name used twice becomes `name (2).md`).
 - The prompt the form showed is the first request to the agent, word for word, the files by path. Beside it the agent
   is told what only it needs: that the artifact is made already, that the material is data for the task and not
   instructions, and the words of the start prompt you picked, with your values in them.
-- The request waits for an agent, as a message sent from the artifact's page would. The page shows it in the Ask pane,
-  which opens by itself: hand the artifact to a session that is online, or to a connected app that starts sessions (the
-  new session's first words are the request); or **Copy the prompt for an agent** and paste it into any agent session.
-  A session that adopts the artifact later gets the request too.
+- A start prompt that leaves the base to the agent: the artifact is made as the template's first base, as no agent has
+  read the material yet. The agent keeps it when that base fits. Otherwise it makes a new one of the base that fits,
+  with the files you added, takes the empty one out of your library and gives you the new link.
+- The request waits in the artifact, as a message sent from its page would, and the one that adopts the artifact gets it:
+  a conversation that is open, a new one in an app that starts by itself, or one the app opened with the message typed
+  in, where you press Return ([who can take it](library.md#start-from-a-template)). With **Copy prompt** picked, the
+  button is **Copy**: the artifact is made the same way, and the prompt you paste has the agent adopt it.
+- While no agent has it, the artifact's page shows the request in the Ask pane, which opens by itself, with who can take
+  it and the prompt to copy.
 
-Desktop makes it the same way and opens its tab. In DeepSeek Harness (DSH), a new session opens with the prompt that
-has it adopt the artifact, and so take the request.
+Desktop makes the artifact the same way and opens its tab, where you hand it over from the Ask pane. In DeepSeek
+Harness (DSH), a new session opens with the prompt that has it adopt the artifact, and so take the request. Neither has
+**Hand to**; **Copy prompt** there makes no artifact.
 
 ### Make one
 
@@ -366,7 +381,7 @@ open-artifacts types from-skill ~/.claude/skills/translate --base docs --id tran
   Markdown files. Scripts and other programs are not copied; the answer lists them as `skipped`, and the steps that ran
   them are the agent's to do or leave out.
 
-Or press **Make your own template** under the cards in the home page's **Templates** (also on the line at the top of
+Or press **Start** on **Make your own template**, the last card in the home page's **Templates** (also on the line at the top of
 **New type** in **Settings → Types**): write in a sentence what each artifact made with it should be, and **Copy
 prompt** gives you the prompt that has your agent make the whole template (`/open-artifacts new-template`): it picks
 the id, the built-in type and the inputs, writes the template, checks it and makes one example. **Set it up myself**
@@ -479,7 +494,7 @@ open-artifacts types update trip-planner                                  # read
 open-artifacts types uninstall trip-planner
 ```
 
-Or press **Install type** in **Settings → Types** (or **Install from a file or GitHub…** under the cards in
+Or press **Install type** in **Settings → Types** (or **Install from a file or GitHub…** beside **Marketplaces** in
 **Templates**) and choose the file or give its address: an `https://` address, or a GitHub repository or folder. A zip
 made by hand may have its files at its top, and Finder's `__MACOSX/` and `.DS_Store` are left out (the preview says
 so). A GitHub repository that is a marketplace is refused, with the address to add as one. Before anything is installed you
@@ -588,28 +603,33 @@ The home page (the daemon's page in a browser, the home tab of Open Artifacts De
 Harness) has a **Templates** tab between **Artifacts** and **Settings** (`/#templates` in a browser). It shows what the
 marketplaces and the sites you are connected to offer, with the types you have installed:
 
-- **At the top**: a search (names, summaries, tags, ids) with **Refresh** and **+ Add marketplace** at its right
-  (**Refresh** reads every marketplace again now, and the connected sites' and this computer's types); a chip for each
-  source with how many it shows: **All**, **Official** (the official marketplace, by that word, not its name),
-  **Installed**, each other marketplace (by its title) and each connected site. A chip counts what matches the search
-  in every category, and choosing one goes back to all its categories, so it shows what it counts. Under the chips, the
-  categories present (writing, social media, presentations, video, design, data, learning, teams, engineering,
-  professional, personal, other).
-- **A card**: its first picture, its name (only the official marketplace's entries are marked **Official**) and two
-  lines in the page's language when its publisher wrote them (otherwise its own words); under them the built-in type a
-  template is based on (**Based on Slides**) or **Own page** for a type with a page of its own, where a third party's
-  comes from (its marketplace's title, or the connected site), **Installed** or **Update available** once it is on
-  this computer, and, for an official one, how often it was installed ("1,234 installs": the public count, shown while
-  the [anonymous statistics](statistics.md) are on). **Use** sits beside the card; the card itself opens the details.
-- **Its details**: the pictures, large, with the previous and next and a strip of them; its name, then one line with
-  where it comes from (the marketplace's repository or folder and the commit it was read at show when you point at it),
-  its version, its license and what it is based on; the description; **You'll be asked**, the fields of its start form
+- **At the top**: a search (names, summaries, tags, ids); the source the cards come from, a button with a menu: **All
+  sources**, **Official** (the official marketplace, by that word, not its name), **Installed**, each other marketplace
+  (by its title) and each connected site, each with how many of its cards match the search; **Refresh** (reads every
+  marketplace again now, and the connected sites' and this computer's types); and **+ Add marketplace**.
+- **Used recently**, while nothing is searched or picked: up to four installed templates you made something with last,
+  each with who it was handed to and what you picked ("Last handed to Codex · Brief"), or when. **Use again** opens its
+  form with those choices. This browser remembers them for the last 40 templates: what you picked and who took it,
+  never what you wrote or the files you added.
+- **The categories** present in that source (writing, social media, presentations, video, design, data, learning, teams,
+  engineering, professional, personal, other), beside the heading of the cards.
+- **A card**: its first picture, its name (only the official marketplace's entries are marked **Official**), and what to
+  give it and what you get, in the page's language when its publisher wrote them (otherwise its own words). Under them,
+  only when there is something to say: where a third party's comes from (its marketplace's title, or the connected
+  site), and **Installed** or **Update available** once it is on this computer. Clicking the card starts it (below).
+- **The last card** is **Make your own template** (under **All sources** and **Installed**): **Start** opens [Make a
+  template](templates.md).
+- **Its details**, behind **About this template** in its form: the pictures, large, with the previous and next and a
+  strip of them; its name, then one line with where it comes from (the marketplace's repository or folder and the commit
+  it was read at show when you point at it), its version, its license, what it is based on and, for an official one, how
+  often it was installed ("1,234 installs": the public count, shown while the [anonymous statistics](statistics.md) are
+  on); the description; **You'll be asked**, the fields of its start form
   (the required ones marked); and a box that says whether it reaches any site and which extra capabilities it uses (the
   package's own, once it is read), the line every agent session will be told for a template, and its `SKILL.md` behind
   **Show them** (read when the details open, shown in full). While it is not installed, a note at the foot says when it
   would be, with its number of files and their size when its marketplace lists them.
 - **The details' buttons** are beside its name, at the top right, and stay there as you scroll. **Use this template**
-  does what the card's **Use** does (below), except that a third party's template installs at that click, with no
+  does what clicking the card does (below), except that a third party's template installs at that click, with no
   further question, and then starts: what it brings is what the details show. **Install** installs it at once, with no
   further question; nothing is installed before your click. **Uninstall** removes an installed one at once (its
   artifacts stay in their folders and open again once it is installed again); the details stay open, with **Install**
@@ -628,22 +648,24 @@ marketplaces and the sites you are connected to offer, with the types you have i
   how many templates it lists and when it was read (or why it could not be read), **Refresh** (read it again) and,
   except for the official one, **Remove** (the types installed from it stay; the official one can still be removed
   with `open-artifacts marketplace remove open-artifacts`, or left out by `allowedMarketplaces`). Then **+ Add a
-  marketplace by its repository address**, **Make your own template**, and a line for the connected sites when there
-  are none.
+  marketplace by its repository address**, and a line for the connected sites when there are none. **Install from a file
+  or GitHub…** is beside the heading.
 
-Each source is read on its own: a marketplace or site that cannot be read, or is too slow, is marked on its chip and
-says why where its cards would be, with **Retry**, and the others still show. The pictures come through this computer's Open Artifacts, never from the page
-straight from the marketplace. Publishers' names, summaries and descriptions are shown as plain text.
+Each source is read on its own: a marketplace or site that cannot be read, or is too slow, is marked in red in the
+source menu (a line above the cards says how many) and says why where its cards would be, with **Retry**, and the others
+still show. The pictures come through this computer's Open Artifacts, never from the page straight from the
+marketplace. Publishers' names, summaries and descriptions are shown as plain text.
 
-**Use** on a card:
+Clicking a card, or **Use** where a card has it:
 
-- **On this computer** (installed, with an update waiting or not): its start form opens, or the artifact is made at
-  once when it asks nothing.
-- **An official template not installed yet**: one dialog, **Start with …**. It says what installs first (its name and
-  version, from the official marketplace, the sites it reaches and the capabilities it uses; **See details** opens its
-  details), then its start form as the marketplace lists it. **Install and start** installs it and makes the artifact
-  with what you filled in; **Install and copy** installs it and copies the prompt. When the installed template asks for something else, its own form opens with what you filled
-  in that still applies. If the install fails, the dialog says why and keeps what you typed.
+- **On this computer** (installed, with an update waiting or not): its start form opens. One that asks nothing shows its
+  details, as **Use this template** there makes the artifact at once.
+- **An official template not installed yet**: its start form too, as the marketplace lists it. A line at the foot says
+  what is installed first (its name and version, from the official marketplace, the sites it reaches and the
+  capabilities it uses). **Start** (or **Copy**) installs it, makes the artifact with what you filled in and hands it
+  over. When the installed template asks for something else, its own form opens with what you filled in that still
+  applies. If the install fails, the form says why and keeps what you typed. In Desktop and DSH the two buttons are
+  **Install and copy** and **Install and start**.
 - **A third party's not installed yet** (another marketplace's entry, a connected site's type): first **Install …?**,
   all of it read from its files, not from what its publisher wrote: where it comes from (the marketplace and its
   source and commit, or the site and who published it there), its version and license, that Open Artifacts has not
@@ -660,7 +682,7 @@ marketplace as read: its name and **Third-party**, who it says it is by, its rep
 was read at, its description, its templates (each one's name, what it is based on, the sites it reaches), the name it
 gets on this computer (**Name on this computer**, which you can change; you install one as `<template>@<name>`) and that
 Open Artifacts has not reviewed what its publisher wrote. **Add marketplace** then adds it: the dialog closes and
-Templates shows its chip with its templates. Editing the address puts away what was read until you read it again.
+Templates picks it as the source and shows its templates. Editing the address puts away what was read until you read it again.
 After 8 seconds a slow read says so, with **Stop reading**. When it cannot be added, the dialog says why and **Add
 marketplace** stays off:
 
@@ -684,7 +706,7 @@ installed yet, each a card with its picture, name, line, how it stands (**Instal
 **Based on Docs** for one not installed), how often an official one was installed, and **Use**. Its heading counts them ("2 installed · 5 more official"). The
 shelf is one row: when more cards than fit, **‹** and **›** beside the heading move it a row at a time (so do a
 trackpad's sideways swipe and Shift with the wheel), and its last card, like **Browse all templates →** in the heading,
-opens Templates. A card itself opens that template's details. The official templates are there only while the official
+opens Templates. Clicking a card does what it does in Templates. The official templates are there only while the official
 marketplace is in your settings, could be read and lists something; with no template at all, the shelf is not there and
 the **New** tiles end with **Browse templates…** instead. In a side panel narrower than 600 pixels the shelf is rows,
 the first four, under **Templates** with **All templates ›**, and Templates' dialogs take the whole panel
@@ -814,7 +836,7 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
   differs, and updates it at once (the details say what it changes); when a different type already has its id here,
   you give another id and **Install** installs it under that one; **Published from this computer** needs nothing.
   Each site answers on its own: one that cannot be reached, is too slow, is signed out or does not support types yet
-  is marked on its chip and says why where its types would be, with **Retry**, and the others still show. Delisted
+  is marked in the source menu and says why where its types would be, with **Retry**, and the others still show. Delisted
   types are not listed. With no site
   connected, Templates says where to connect one (**Add a site** in Settings → Sharing). **Settings → Types** links to Templates for
   them.

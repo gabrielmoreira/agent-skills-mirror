@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `CursorTouch/Windows-MCP` — 26 default patterns, 0 followed patterns, 2 file(s) materialized.
+Mirror of `CursorTouch/Windows-MCP` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `CursorTouch/Windows-MCP` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 2 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,8 +59,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/windows-mcp-tool-tester/SKILL.md`](.claude/skills/windows-mcp-tool-tester/SKILL.md) |
-| 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
+| 2 | ✓ | [`.claude/skills/windows-mcp-tool-tester/SKILL.md`](.claude/skills/windows-mcp-tool-tester/SKILL.md) |
+| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`plugins/windows-mcp/skills/windows-desktop-control/SKILL.md`](plugins/windows-mcp/skills/windows-desktop-control/SKILL.md) |
+| 5 | ✓ | [`plugins/windows-mcp/skills/windows-mcp-setup/SKILL.md`](plugins/windows-mcp/skills/windows-mcp-setup/SKILL.md) |
+| 6 | ✓ | [`plugins/windows-mcp/skills/windows-mcp-troubleshooting/SKILL.md`](plugins/windows-mcp/skills/windows-mcp-troubleshooting/SKILL.md) |
+| 7 | ✓ | [`src/windows_mcp/skills/windows-desktop-control/SKILL.md`](src/windows_mcp/skills/windows-desktop-control/SKILL.md) |
 
 ---
 

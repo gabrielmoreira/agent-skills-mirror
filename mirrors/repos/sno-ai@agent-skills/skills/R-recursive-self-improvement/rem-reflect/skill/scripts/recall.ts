@@ -1,8 +1,8 @@
-import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, fstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { cloudStepGate } from './cloud.ts';
-import { isObject, loadConfig, reflectionFiles } from './config.ts';
+import { isObject, limits, loadConfig, reflectionFiles } from './config.ts';
 import { message } from './text.ts';
 import { gitRemote, projectId } from './identity.ts';
 import type { Harness } from './identity.ts';
@@ -62,12 +62,35 @@ function pendingVerdictLine(store: string, revision: string | undefined, lessons
 function armed(heartbeat: string): boolean {
   return heartbeat.split('\n').some(line => /(?:^|\s)rem-reflect(?:\s|$)/.test(line));
 }
-// Read the working usage file, counting lines that do not parse (they are left in place).
-function countBadUsage(store: string): number {
+const USAGE_BLOCK = 4 * 1024 * 1024;
+// The usage rows of the last seven days, read from the end of the file: it only grows, and every message reads it.
+// A session's rows are written at its first message, so one still open after seven days is treated as new once more.
+export function recentUsageLines(store: string, now: Date): string[] {
   const path = join(store, reflectionFiles.usage);
-  if (!existsSync(path)) return 0;
+  if (!existsSync(path)) return [];
+  const since = now.getTime() - limits.firstDays * 86_400_000;
+  const fd = openSync(path, 'r');
+  try {
+    let start = fstatSync(fd).size;
+    let tail = Buffer.alloc(0);
+    while (start > 0) {
+      const block = Buffer.alloc(Math.min(USAGE_BLOCK, start));
+      start -= block.length;
+      readSync(fd, block, 0, block.length, start);
+      tail = Buffer.concat([block, tail]);
+      if (start === 0) break;
+      const cut = tail.indexOf(10) + 1;
+      const first = tail.subarray(cut, tail.indexOf(10, cut)).toString('utf8');
+      const time = /"time":"([^"]+)"/.exec(first)?.[1];
+      if (cut && time && Date.parse(time) < since) return tail.subarray(cut).toString('utf8').split('\n').filter(Boolean);
+    }
+    return tail.toString('utf8').split('\n').filter(Boolean);
+  } finally { closeSync(fd); }
+}
+// Count recent usage lines that do not parse (they are left in place).
+function countBadUsage(store: string, now: Date): number {
   let bad = 0;
-  for (const line of readFileSync(path, 'utf8').split('\n').filter(Boolean)) {
+  for (const line of recentUsageLines(store, now)) {
     try { JSON.parse(line); } catch { bad++; }
   }
   return bad;
@@ -104,7 +127,7 @@ export function recall(store: string, agent: Harness, input: RecallInput, now: D
   const pending = pendingVerdictLine(store, revision, lessons, project);
   if (pending) prefix.push(pending);
   const stderr: string[] = [];
-  const bad = countBadUsage(store);
+  const bad = countBadUsage(store, now);
   if (bad) stderr.push(message('usageMalformedCount', { n: bad }));
   try {
     appendUsage(store, { type: 'shown', session_id: input.session_id, cwd: input.cwd, project_id: project,
@@ -121,8 +144,9 @@ export function firstMessageRecall(store: string, agent: Harness, input: RecallI
   const rows: Record<string, unknown>[] = [];
   const usage = join(store, reflectionFiles.usage);
   try {
-    const text = existsSync(usage) ? readFileSync(usage, 'utf8') : '';
-    for (const line of text.split('\n').filter(Boolean)) {
+    for (const line of recentUsageLines(store, now)) {
+      // Only this session's rows and the last allowance refusal are used below.
+      if (!line.includes(input.session_id) && !line.includes('first-message-recall-skipped')) continue;
       try { const row: unknown = JSON.parse(line); if (isObject(row)) rows.push(row); }
       catch (error) { stderr.push(`${usage}: ${String(error)}; malformed usage row ignored, lesson delivery continues`); }
     }

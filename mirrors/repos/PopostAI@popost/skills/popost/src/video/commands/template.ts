@@ -37,6 +37,8 @@ import { materialReceiptFile } from '../generate/provenance';
 import { fillReplicationProblems } from '../replication/production';
 import { loadTemplate, saveTemplate } from '../template/save';
 import { splitLongShots } from '../template/split';
+import { routeFillProblems } from '../template/routes';
+import { holdRoutes } from '../template/routes-record';
 import { startsOf } from '../template/structure';
 import { generatedFills, swapTest, type SwapFill } from '../template/swap';
 import { FILES, SHOTS_FILE, type TemplatePackage } from '../template/types';
@@ -113,7 +115,7 @@ const save = command(
       { flag: '--name', required: true, help: 'the template\'s name' },
       { flag: '--label', help: 'where it came from, for people (never a file name of a private data set); default: the name' },
       { flag: '--fps', kind: 'number', help: 'target frame rate from 1 to 120; choose before filling (default: half a source rate above 40, otherwise rounded)' },
-      { flag: '--max-shot', kind: 'number', help: 'cut a longer shot into equal parts of at most this many seconds (for clips a generator makes)' },
+      { flag: '--max-shot', kind: 'number', help: 'cut a longer shot into parts of at most this many seconds (for clips a generator makes): a long animation between its movements, any other shot into equal parts' },
     ],
   },
   looping(async (args, rt) => {
@@ -264,6 +266,8 @@ const fill = command(
     const outDir = userPath(rt, args.req('out'));
     const lengthAsked = lengthAskedOf(args.number('length-seconds'), args.string('length-asked'));
     if (lengthAsked.error) throw new VideoCommandError(lengthAsked.error);
+    // A shot that puts a living thing on a designed ground is made the way the user chose (template/routes-record.ts).
+    const decided = await holdRoutes(rt, outDir, pkg.template, { project: args.req('out'), template: args.req('template-dir') });
     const assets = args.string('assets');
     const assetsDir = assets === undefined ? undefined : userPath(rt, assets);
     const speak = args.flag('speak');
@@ -279,6 +283,7 @@ const fill = command(
     if (voiced.problems.length) return refused(rt, 'The narration would not speak with the voice of the AI clips; nothing was written.', voiced.problems);
     const plan = voiced.plan;
     const before = [
+      ...routeFillProblems(decided.routes, decided.chosen, plan.shots),
       ...await fillProblems(rt, pkg, plan, assetsDir ?? outDir, args.number('pace'), fitTempo, { speak, ...(voiceAsked ? { asked: voiceAsked } : {}) }),
       ...await fillReplicationProblems(rt, pkg.dir, assetsDir ?? outDir, { speak, sound: plan.sound, beds: plan.beds, projectDir: outDir }),
     ];
