@@ -34,6 +34,8 @@ Certains workflows sont [persistants](../getting-started/glossary.md#persistent-
 | [`/unslop`](#unslop) | Relire ou réécrire les textes d’une interface, d’une page de destination ou d’un brouillon | Non |
 | [`/explain`](#explain) | Une explication HTML interactive d’une modification de code ou d’un sujet | Non |
 
+Le tableau montre la forme que la plupart des hôtes utilisent. Kimi Code et Pi utilisent `/skill:work`, OpenCode `@work` et ZCode `$work`. Dans Codex, nommez le workflow dans votre message : « Exécute le workflow work ». Voir [Capacités des fournisseurs](../guide/vendor-capabilities.md) pour chaque hôte.
+
 ---
 
 ## Choisir une compétence ou un workflow {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Mots-clés de déclenchement :** aucun. Lancez-le avec `/architecture`. Le hook de mots-clés n’ouvre pas ce workflow à partir d’une phrase.
 
-**Étapes :** cadrer la décision (nouvelle architecture / revue / analyse de compromis / priorisation d’investissement / rédaction d’ADR) -> sélectionner la méthode par routage diagnostique -> analyser l’architecture actuelle avec Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) -> synthétiser l’avis des parties prenantes lorsque le caractère transversal justifie le coût -> produire une recommandation avec hypothèses, compromis, risques et étapes de validation explicites -> transmettre à `/plan` lorsqu’une implémentation est nécessaire.
+**Étapes :** cadrer la décision (nouvelle architecture / revue / analyse de compromis / priorisation d’investissement / rédaction d’ADR) -> sélectionner la méthode par routage diagnostique -> analyser l’architecture actuelle avec `oma-code` (`code_symbols`, `code_definition`, `code_references`) -> synthétiser l’avis des parties prenantes lorsque le caractère transversal justifie le coût -> produire une recommandation avec hypothèses, compromis, risques et étapes de validation explicites -> transmettre à `/plan` lorsqu’une implémentation est nécessaire.
 
 **Règles :** ne pas écrire de code d’implémentation ni de plan de tâches dans ce workflow. Passer à `/plan` après la décision d’architecture. Utiliser les outils MCP tout au long du workflow ; ne pas les remplacer par des lectures brutes ou grep.
 
@@ -309,7 +311,7 @@ La compétence `security-audit` de Cloudflare est un moteur sur demande, utilis�
 
 **Mots-clés de déclenchement :** aucun. Lancez-le avec `/debug`. Le hook de mots-clés n’ouvre pas ce workflow à partir d’une phrase.
 
-**Étapes :** recueillir les informations d’erreur -> reproduire (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> diagnostiquer la cause profonde (Serena REPL `s.lsp.find_referencing_symbols` pour suivre le chemin d’exécution) -> proposer la correction minimale (question seulement s’il manque une décision) -> écrire un test de régression qui échoue, puis appliquer la correction -> rechercher les motifs similaires (peut lancer un sous-agent debug-investigator au-delà de 10 fichiers) -> enregistrer le rapport de bug dans `.agents/results/bugs/`.
+**Étapes :** recueillir les informations d’erreur -> reproduire (`code_search`, `code_symbols`) -> diagnostiquer la cause profonde (`code_references` pour suivre le chemin d’exécution) -> proposer la correction minimale (question seulement s’il manque une décision) -> écrire un test de régression qui échoue, puis appliquer la correction -> rechercher les motifs similaires (peut lancer un sous-agent debug-investigator au-delà de 10 fichiers) -> enregistrer le rapport de bug dans `.agents/results/bugs/`.
 
 **Critères de lancement d’un sous-agent :** erreur qui traverse plusieurs domaines, périmètre de plus de 10 fichiers ou traçage de dépendances approfondi.
 
@@ -362,16 +364,16 @@ La compétence `security-audit` de Cloudflare est un moteur sur demande, utilis�
 
 ### /docs
 
-**Description :** Détecter la dérive documentaire et proposer une synchronisation via `oma-docs`. Le mode verify trouve les références cassées dans tout le Markdown du dépôt (glob par défaut `**/*.{md,mdx}`) ; le mode sync propose des patches par document pour ceux qu’un diff Git affecte. Le workflow s’exécute inline, sans sous-agent ; tous les fournisseurs invoquent directement `oma docs`.
+**Description :** Détecter la dérive documentaire et proposer une synchronisation via `oma-docs`. Le mode verify trouve les références cassées dans tout le Markdown du dépôt (glob par défaut `**/*.{md,mdx}`) ; le mode sync propose des patches par document pour ceux qu’un diff Git affecte. Le mode `i18n` liste les traductions périmées ou manquantes, et le mode `lint` contrôle le style des documents traduits. Le workflow s’exécute inline, sans sous-agent ; tous les fournisseurs invoquent directement `oma docs`.
 
 **Mots-clés de déclenchement :** aucun. Lancez-le avec `/docs`. Le hook de mots-clés n’ouvre pas ce workflow à partir d’une phrase.
 
-**Étapes :** détecter le mode (`verify` par défaut ; `sync` si le prompt mentionne sync ou fournit une plage de diff Git) -> prévol (`command -v oma` ; pour sync, confirmer un diff utilisable et revenir à `HEAD~1..HEAD` si nécessaire) -> Verify : `oma docs verify --json` (exit `0` sans référence cassée, `1` avec références cassées) ou Sync : `oma docs sync --json` sur la plage -> synthétiser selon le contrat hôte-LLM (verify : grouper par CRITICAL/HIGH/MEDIUM/LOW avec corrections concrètes ; sync : rédiger des patches unified diff minimaux) -> présenter chaque patch sync interactivement (`[y] apply [n] skip [d] show diff [s] show full proposal`, sans application automatique) -> après application, régénérer l’index via `oma docs verify --json` -> signaler le mode, les compteurs par type et les pointeurs vers `docs/generated/doc-refs.json` / `url-drift.json`.
+**Étapes :** détecter le mode (`verify` par défaut ; `sync` si le prompt mentionne sync ou fournit une plage de diff Git ; `i18n` pour les traductions périmées ou manquantes ; `lint` pour le style des documents traduits) -> prévol (`command -v oma` ; pour sync, confirmer un diff utilisable et revenir à `HEAD~1..HEAD` si nécessaire) -> Verify : `oma docs verify --json` (exit `0` sans référence cassée, `1` avec références cassées), Sync : `oma docs sync --json` sur la plage, i18n : `oma docs i18n --json` ou lint : `oma docs lint --json` -> synthétiser selon le contrat hôte-LLM (verify : grouper par CRITICAL/HIGH/MEDIUM/LOW avec corrections concrètes ; sync : rédiger des patches unified diff minimaux) -> décider d’abord de chaque patch sync : une demande de mise à jour de la documentation couvre les patches de son périmètre ; pour les autres et pour les choix ouverts, demander (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> enregistrer une seule décision pour toute l’exécution, appliquer les patches et régénérer l’index une fois via `oma docs verify --json` -> signaler le mode, les compteurs par type et les pointeurs vers `docs/generated/doc-refs.json` / `url-drift.json`.
 
-**Règles :** ne jamais appliquer automatiquement les patches sync (confirmation `[y]` requise pour chaque document). Ne jamais modifier `.agents/` (SSOT). Si `oma docs` manque, afficher une indication d’installation et quitter ; ne pas revenir à des grep manuels.
+**Règles :** n’appliquer un patch sync que si la demande le couvre ou si l’utilisateur l’approuve. Les modes `i18n` et `lint` ne font que signaler : `oma-translation` corrige les traductions, et seulement quand les modifications sont autorisées. Ne jamais modifier `.agents/` (SSOT). Si `oma docs` manque, afficher une indication d’installation et quitter ; ne pas revenir à des grep manuels.
 
 **Fichiers lus :** Markdown cible (`**/*.{md,mdx}` ou glob demandé), `git diff` pour les `changedFiles` du mode sync.
-**Fichiers écrits :** `docs/generated/doc-refs.json` (régénéré par verify), `docs/generated/url-drift.json` (si le contrôle URL s’exécute), patches approuvés (après `[y]`).
+**Fichiers écrits :** `docs/generated/doc-refs.json` (régénéré par verify), `docs/generated/url-drift.json` (si le contrôle URL s’exécute), patches approuvés (en mode sync).
 
 **Quand l’utiliser :** vérifier que la documentation correspond au code (chemins, commandes CLI, clés de configuration, variables d’environnement) ou proposer des patches après un changement de code.
 

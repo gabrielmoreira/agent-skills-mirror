@@ -1,9 +1,9 @@
 ---
 name: tag-team
-description: "Put two agents on one task: one builds, the other reviews what it built, and they settle the findings between themselves. Use when asked to pair agents, tag-team a task, or have work built and reviewed without the person carrying it between agents. Not for reviewing work that already exists (peer-review) or for passing a task on (handoff)."
+description: "Put two agents on one task: one builds, the other reviews, and they settle the findings between themselves. Use when asked to pair agents, check the result of their task, or continue their interrupted work. Use peer-review to review unrelated existing work and handoff to pass on other tasks."
 requires:
   programs:
-    - {name: reach, min_version: "2.7"}
+    - {name: reach, min_version: "2.12"}
   harness:
     - {slot: 4.shell, need: required}
 ---
@@ -14,18 +14,18 @@ One command starts two new agents on the same task in the current project folder
 implements. The second reads the result and the changed files and answers with concrete
 defects or an explicit no-defect result. Their assignments tell them to keep exchanging fixes
 and reviews through Reach, the messaging layer between agents (see the `reach` skill). The
-command itself brings back only the first review; following the rest is your job (below).
+command returns a task reference. Use it to find the result or continue from saved progress in another conversation.
 
-Needs: Sno Station with Reach 2.7 or later, tmux, and two signed-in agents from different
+Needs: Sno Station with Reach 2.12 or later, tmux, and two signed-in agents from different
 model vendors. Reach picks them from `${XDG_CONFIG_HOME:-~/.config}/sno/agent-harness-routing.toml`. The routing ids are
 `claude-code`, `codex`, `agy`, `grok`, `hermes`, and `opencode`.
 
 ## Before you start
 
-1. Check that the command exists: `sno reach pair --help` prints a usage line and starts
-   nothing. If the `sno` command itself is missing, Sno Station is not installed: stop and
+1. Check that `sno reach pair --help` lists `--status` and starts nothing. If the
+   `sno` command itself is missing, Sno Station is not installed: stop and
    point the person to its install instructions at https://github.com/sno-ai/agent-skills#all-skills-with-sno-station. If
-   `sno` runs but `pair` is not a known verb, its Reach program is older than required and
+   `sno` runs but the help does not list `--status`, its Reach program is older than required and
    `sno setup` updates it. In both cases do not imitate the pair by hand.
 2. Both agents run with approval prompts off. Start a pair only when the person asked for
    one. If you are proposing it yourself, say that the two agents will act without asking
@@ -48,12 +48,12 @@ word.
 
 - `Agents use <a> (<vendor>) and <b> (<vendor>).` This run has one agent from each of two
   vendors, so the review comes from the other vendor.
+- `Task: <task-reference>` names the task for both roles. Save it with the user's work.
 - `Implementer: <address>; view: tmux attach-session -t <name>` and the same line for
   `Reviewer`. Pass both lines to the person unchanged: that is how they watch.
-- `Review returned by <address>:` followed by the first review. Relay its findings or its
-  no-defect result.
+- `Review returned by <address>:` followed by the review that closed the review assignment.
 
-The command waits a few minutes for the first review and then returns. A final line saying
+The command waits a few minutes for a terminal review answer and then returns. A final line saying
 `no verified review result` means only that no review reached this command before it
 returned; the two assignments stay stored. It does not show that the pair failed, and it does
 not show that both agents are still working. Check before you report: `sno reach seats --json`
@@ -66,22 +66,28 @@ question, never took its task. That question is the person's to answer: ask them
 agent once in this folder, answer it and exit. Then end both windows with
 `tmux kill-session -t <name>` and start the pair once more.
 
-## After the first review
+## Check progress or retrieve the result
 
-- The first review says no defect: the pair is finished. Report that, with the changed paths
-  it names.
-- The first review lists defects: the pair is not finished. Report the findings as open. The
-  fix and the next review travel between the two agents' mailboxes, not back to this command.
-- To learn where it stands, ask the reviewer:
-  `sno reach call <reviewer address> "In one line: is your latest review of the fixed files clean, or what is still open?" --timeout 120`.
-  Read the output itself. Exit 0 only means the reviewer received the question; it is not a
-  promise that it answered. Only an explicit answer from the reviewer to this question
-  counts. With any exit code, if the output holds no such answer, say the state is unknown
-  and give the two `view:` lines.
-- A Codex reviewer often answers by mail. To receive that, run `join-talk` once and put
-  `SNO_REACH_ADDR=<your address>` before the call; after exit 4, read `sno reach inbox --as <your address>`.
-- After a first review that listed defects, report the work as reviewed clean only when the
-  reviewer's own answer says so.
+Run `sno reach pair --status <task-reference>` from any conversation on this computer. Read
+the latest saved reports from the implementer and reviewer. `running` with findings means
+the review is open. `failed` is a failure. Report the task complete only when the current
+assignments show completion and give the deliverable paths. A later handoff can leave an
+older assignment in the history; use `sno squad` to identify the current owner. If status
+shows a missing report, say which result is still unknown.
+
+## Continue interrupted work
+
+When the user asks to continue this task with another agent, read `sno reach pair --status`
+for its task reference and open the saved progress file for the interrupted role. Check
+`sno squad` for the current owner and whether its conversation has exited. If the owner is
+still active, use the live transfer in the `handoff` skill. If it exited, use that skill's
+sender-gone procedure with the agent the user chose. For a named replacement, use a fresh
+receiver and create its transfer card before release. Carry the original work, card and reply destination
+into the receiver assignment. Keep the paired roles separate when completing a review. The receiving
+agent updates the same task progress and reports the actual result on its own transfer card. After release,
+tell the other member of the pair the new address before it sends any new review request or fix. The receiver
+reads the latest reports through `sno reach pair --status <task-reference>`, including replies addressed to
+the previous agent.
 
 ## While they work
 

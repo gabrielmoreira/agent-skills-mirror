@@ -183,6 +183,9 @@ When a cua-driver call surprises you, diagnose cua-driver first:
   (`no change since …; focused element is …` names the focused row on macOS)
   and `tree_format:"elements"` for structured rows. `full_output:true` restores
   the old payload (both forms, `_note`, `background_input`, 2 000 nodes).
+  A native table, list or outline shows only its rows in view, and a closing
+  line counts the rest: pass `query` to search every row, `full_output:true` to
+  list them, or scroll.
 - **Empty `tree_markdown`?** `get_window_state` returns **both** the
   AX tree and a screenshot by default. On a surface without AX support
   (such as a canvas), the tree is empty and the response carries
@@ -640,6 +643,9 @@ window that another app's window covers:
 - A web `<select>` in Chrome or an Electron app: `set_value` types the
   option's text into the closed control and the menu never opens. A
   `click` on it is refused (`select_menu_would_raise_window`).
+- A web menu button (`<button aria-haspopup="menu">`) is also an
+  `AXPopUpButton`, but the page draws its menu and no window rises: `click`
+  it, or `press_key` down, up, space or return on it, as usual.
 - A native popup button (`AXPopUpButton`): AppKit lists its items only
   while the menu is open. `set_value` chooses the item by typing its title
   into the closed popup (AppKit type-select) when the app takes it, and
@@ -990,16 +996,11 @@ that mutation.
 
 ## Browsers on macOS
 
-Use [the browser workflow](BROWSER.md) to bind a Chrome or Edge window,
-choose a tab and issue CDP commands. Existing-profile preparation is separately
-approved and may automate the exact product-specific remote-debugging control;
-it does not depend on System Events or direct profile-file edits. When Chrome
-withholds the setup page's web AX subtree, the adapter uses only a temporary
-tab it created and navigated, proves the committed native URL and expected
-selected internal-tab title with no omnibox edit in progress, revalidates the
-window, and PID-routes its bounded checkbox-pixel fallback. The same control's
-state must verify after mutation; unsupported appearance, scale, zoom,
-window-size, or toolbar geometry refuses without a click.
+Use [the browser workflow](BROWSER.md) to bind a Chromium browser window,
+choose a tab and issue CDP commands. Only the user can turn remote debugging
+on. Chrome shows its "Allow remote debugging?" prompt in front of other apps,
+so a background attach refuses with `background_unavailable` unless the browser
+is already in front. Pass `delivery_mode:"foreground"` when the user agreed.
 
 Chrome can deliver trusted `Input.dispatchMouseEvent` events to the bound
 tab, including an inactive one, without raising the browser window or moving

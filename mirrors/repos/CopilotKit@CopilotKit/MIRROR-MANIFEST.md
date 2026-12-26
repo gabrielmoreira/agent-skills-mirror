@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `CopilotKit/CopilotKit` — 26 default patterns, 8 followed patterns, 607 file(s) materialized.
+Mirror of `CopilotKit/CopilotKit` — 26 default patterns, 8 followed patterns, 606 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `CopilotKit/CopilotKit` — 26 default patterns, 8 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 607 |
+| Files         | 606 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -661,18 +661,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 593 | ✓ | [`tools/genui-eval/README.md`](tools/genui-eval/README.md) |
 | 594 | ✓ | [`tools/intelligence-smoke/README.md`](tools/intelligence-smoke/README.md) |
 | 595 | ✓ | [`tools/learned-skill-conformance/README.md`](tools/learned-skill-conformance/README.md) |
-| 596 | ✓ | [`tools/railway-runner-deploy/README.md`](tools/railway-runner-deploy/README.md) |
-| 597 | ✓ | [`tools/runtime-conformance/AGENTS.md`](tools/runtime-conformance/AGENTS.md) |
-| 598 | ✓ | [`tools/runtime-conformance/README.md`](tools/runtime-conformance/README.md) |
-| 599 | ✓ | [`tools/runtime-conformance/REGRESSIONS.md`](tools/runtime-conformance/REGRESSIONS.md) |
-| 600 | → | [`.claude/docs/architecture.md`](.claude/docs/architecture.md) |
-| 601 | → | [`.claude/docs/documentation.md`](.claude/docs/documentation.md) |
-| 602 | → | [`.claude/docs/git.md`](.claude/docs/git.md) |
-| 603 | → | [`.claude/docs/hooks.md`](.claude/docs/hooks.md) |
-| 604 | → | [`.claude/docs/workflow.md`](.claude/docs/workflow.md) |
-| 605 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 606 | → | [`README.md`](README.md) |
-| 607 | → | [`VERSIONING.md`](VERSIONING.md) |
+| 596 | ✓ | [`tools/runtime-conformance/AGENTS.md`](tools/runtime-conformance/AGENTS.md) |
+| 597 | ✓ | [`tools/runtime-conformance/README.md`](tools/runtime-conformance/README.md) |
+| 598 | ✓ | [`tools/runtime-conformance/REGRESSIONS.md`](tools/runtime-conformance/REGRESSIONS.md) |
+| 599 | → | [`.claude/docs/architecture.md`](.claude/docs/architecture.md) |
+| 600 | → | [`.claude/docs/documentation.md`](.claude/docs/documentation.md) |
+| 601 | → | [`.claude/docs/git.md`](.claude/docs/git.md) |
+| 602 | → | [`.claude/docs/hooks.md`](.claude/docs/hooks.md) |
+| 603 | → | [`.claude/docs/workflow.md`](.claude/docs/workflow.md) |
+| 604 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 605 | → | [`README.md`](README.md) |
+| 606 | → | [`VERSIONING.md`](VERSIONING.md) |
 
 ---
 

@@ -373,7 +373,8 @@ ambiguities by leaning toward comment recall:
 
 - **`/` — regex or division?** A regex may only start where a value may not have just ended, so
   the scan checks the previous significant token. After `)`, `]`, `}`, an identifier, a number,
-  a string, or a value keyword, `/` is division. Everything else opens a regex. A regex literal
+  a string, or a value keyword, `/` is division. Everything else opens a regex. `++` and `--` are
+  skipped, so the token before them decides. A regex literal
   cannot span a line, so a scan that reaches a newline rewinds and treats the `/` as division —
   which keeps a trailing comment on a line of arithmetic visible.
 - **`<` — JSX or comparison?** Only in `.tsx` / `.jsx`, and only in expression position. A type

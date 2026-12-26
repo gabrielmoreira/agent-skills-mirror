@@ -196,10 +196,10 @@ case_event_missing() {
     local rc=0; : > "$OBSERVE_LOG"; REVIEW_ERR="$ROOT/err.txt"
     PATH="$ROOT/bin:/usr/bin:/bin" STUB_MODE=ok run_review "$TARGET" || rc=$?
     unset REVIEW_ERR
-    [[ "$rc" -eq 2 ]] && has '"event":"refused"' && \
-        grep -q 'cross review was not possible' "$ROOT/err.txt"
+    [[ "$rc" -eq 0 && ! -s "$OBSERVE_LOG" ]] && has '"outcome":"success"' && \
+        grep -q 'reviewed without Sno Station' "$ROOT/err.txt"
 }
-check "pick tool missing: the review is refused and recorded" case_event_missing
+check "sno missing: an installed reviewer still reviews, nothing is uploaded, and the last line says so" case_event_missing
 case_event_broken() {
     local rc=0; REVIEW_ERR="$ROOT/err.txt"
     FAKE_OBSERVE_EXIT=3 STUB_MODE=ok run_review "$TARGET" || rc=$?

@@ -26,12 +26,12 @@ def split_line(text, start, end, max_chars=42, max_lines=2):
 
 
 def from_manifest(m):
-    cues, t = [], 0.0
+    cues, t = [], 0.0; xf = float((m.get("assembly") or {}).get("xfade") or 0)  # each crossfade pulls later shots forward
     for sh in m.get("shots", []):
         d = float(sh.get("duration_s", 0))
         if sh.get("narration"):
             cues += split_line(sh["narration"], t + 0.1, t + d - 0.1)
-        t += d
+        t += d - xf
     return cues
 
 

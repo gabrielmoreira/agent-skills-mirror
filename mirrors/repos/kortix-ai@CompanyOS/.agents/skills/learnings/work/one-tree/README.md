@@ -95,7 +95,28 @@ Today a path is config (`manifest`, `convention`, `reference`, `closure`), conte
   `commands/config-tree.ts`.
 - Bounds of a session's tree: 20,000 files, 150 MiB raw, 100 MiB packed. Past them the
   route answers 413 `config_tree_too_large` and the box gets no tree.
-- A session whose `/workspace` already holds a declared clone gets no tree.
+- A session whose `/workspace` already holds a clone gets no tree. Its prompt says so, and
+  names `kortix config pull <dir>` and `kortix config push <dir>`.
+- A file a session already has at a tree path (other bytes, a symlink, a folder where the
+  tree has a file) stays as it is. The prompt names the first 10.
+
+A session that runs while its workspace moves follows it, with no restart and no new poll:
+
+1. The answer of `POST …/config-release` carries `one_tree: true` while the flag is on. The
+   box asks at boot, when the API tells it (`notifyConfigViewChanged`), and on its 60 s
+   tick. `followConfigFlags` (kortixd `lib/config/feature-flags.ts`) writes the three
+   config flags into the daemon's own env from each answer. The same path takes a running
+   session from git to the config volume, and back.
+2. The tree starts late. The prompt note, the release notice, the unsaved-changes note and
+   the bind of `/workspace/memory` follow it.
+3. Order on the flag write: `bringOneTreeToRunningSessions` tells the running boxes first
+   and waits at most 30 s (200 boxes, 16 at a time); a box answers when its tree landed, or
+   after 20 s. Then the mount pass takes `/drives/project` away. A box past a bound gets
+   its tree on its own tick.
+4. A box asleep at the move has lost its mounts at the stop. It gets the tree when the wake
+   asks it to converge, or on its tick.
+5. A command that runs in `/drives/project` at that moment is ended (exit 143). The empty
+   mount folder is removed, so the next `cd` there says "No such file or directory".
 
 ### Who may save app source
 
@@ -213,23 +234,22 @@ A person's file wins at each of these points: what is not as the row names it st
 
 From `apps/api`, `src/scripts/config-volume-import.ts`, one environment at a time:
 
-1. No option: the config import.
-2. `--project-folder`: the other files of the repository to `/Project`. **Run it before
-   `config_volume` and `path_access` go on:** `path_access` splits the agents into files, the
-   config then differs from git, and this import refuses `config_import_stale`. A
-   workspace past that point turns GitHub sync on instead: its first pass makes `/Project`.
-3. `config_volume` and `path_access` on.
-4. `--one-tree --dry-run`: counts, sizes, and every refusal at once.
-5. `--one-tree`. Files that cannot move (over 5 MiB, a refused path) refuse the switch;
+1. `--switch --one-tree --dry-run`: counts, sizes, and every refusal at once, for a workspace that
+   git still serves and for one that has `/Project`.
+2. `--switch --one-tree`. Files that cannot move (over 5 MiB, a refused path) refuse the switch;
    `--accept-left-out` moves the rest and leaves those in the backup.
 
-The operator route (`PUT /v1/admin/api/projects/:id/features`) does step 5 for at most
+The runbook for one workspace and for many, the states and the refusals of the first step are in
+`../config-volume/README.md`, "Operator runbook: the switch". `--one-tree` alone does the last
+step for a workspace that has `config_volume`, `path_access` and `/Project`.
+
+The operator route (`PUT /v1/admin/api/projects/:id/features`) does the last step for at most
 500 files and 25 MB, else 413 `one_tree_use_script`.
 
 | Code | What to do |
 |---|---|
 | `one_tree_not_ready` | Import the config; turn `path_access` on |
-| `one_tree_project_folder_missing` | Step 2 |
+| `one_tree_project_folder_missing` | Run `--switch`: it makes the folder |
 | `one_tree_path_collision` | Two files claim one path, or a person made `/Memory`: move or rename one |
 | `one_tree_files_left_out` | Shrink or move the files, or `--accept-left-out` |
 | `one_tree_files_moving`, `one_tree_sync_busy` | Run it again |

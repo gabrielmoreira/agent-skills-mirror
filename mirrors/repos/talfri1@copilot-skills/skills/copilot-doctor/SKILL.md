@@ -29,12 +29,13 @@ Scan the repository (and user-level config if the user asked to include global) 
 ### 2. Frontmatter & Schema Validity
 - **`SKILL.md`:** Verify valid YAML frontmatter, `name` matches the parent directory name, and `description` is concise (not a multi-paragraph dump or long list of synonym phrases).
 - **`.instructions.md`:** Verify `applyTo` is present and valid glob syntax. Test whether each glob matches **at least one file** in the repo; flag dead globs and ambiguous overlaps between two `.instructions.md` files.
-- **`.agent.md`:** Verify `name`, `description`, `tools`, and `model` fields. Flag overly broad tool access on read-only agents (e.g., edit/terminal tools on a reviewer) and expensive flagship model pins on simple search/read subagents.
+- **`.agent.md`:** Verify `name`, `description`, `tools`, and `model` fields. Flag overly broad tool access on read-only agents (e.g., edit/terminal tools on a reviewer) and expensive token-billed flagship model pins (e.g., `gpt-6.3-astra`, `claude-opus-5-6`) on simple search/read subagents.
 - **`.github/hooks/*.json`:** Verify valid JSON, `"version": 1`, recognized hook events (`sessionStart`, `preToolUse`, `postToolUse`, `errorOccurred`), and that referenced script paths exist and are executable.
 
 ### 3. Harness & Multi-Tool Hygiene
 - **Local → Copilot harness migration:** List any `.github/prompts/*.prompt.md` files that don't have a corresponding `.github/skills/<name>/SKILL.md` (or that duplicate one).
 - **Duplicate/competing configs:** Check if both `copilot-instructions.md` and `AGENTS.md` (or `CLAUDE.md`) exist and whether they duplicate or diverge on core repo facts.
+- **Deprecated model/runtime settings:** If the repo includes OpenAI/Codex or agent runtime configs targeting `gpt-6.3-astra`, flag unsupported legacy settings (`reasoning.mode: "pro"`, `service_tier: "ultrafast"`, or combining `persistent` mode with a fixed `reasoning.effort`) and stale `gpt-6.2-astra` pins.
 - **MCP server bloat:** If `.vscode/mcp.json` configures many always-on MCP servers, note which ones look unused or could be scoped to specific custom agents to save AI Credits.
 
 ### 4. Cloud Agent Readiness (Quick Check)

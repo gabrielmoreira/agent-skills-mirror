@@ -66,7 +66,9 @@ npm run check
 
 - `npm run typecheck` checks all authored TypeScript: the main process, three sandbox preloads, React renderer,
   standalone notice/status pages, build and packaging scripts, test helpers, development tests and packaged tests.
-- `npm test` rebuilds the app and runs development tests sequentially. Each test uses an isolated profile and port.
+- `npm test` rebuilds the app, runs non-Electron unit tests in parallel, then runs Electron development tests sequentially. Each Electron test uses an isolated profile and port.
+- `npm run test:unit` runs only the fast non-Electron unit tests in parallel (no Electron launch).
+- `npm run test:electron` rebuilds the app and runs only the Electron development tests sequentially.
 - `npm run check` runs the strict typecheck followed by `npm test`.
 - `npm run package` builds and signs the local macOS app (on Windows: the unsigned x64 folder); run
   `npm run test:packaged` after packaging finishes.

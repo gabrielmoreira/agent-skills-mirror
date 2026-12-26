@@ -140,9 +140,13 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     partition of their own (`persist:open-artifacts-servers`: no preload, no daemon channel, never the token). Such
     tabs may load only the remotes' addresses and the live address of each enabled site (https, or http on this
     computer) at the top level. Other web addresses open in the system browser. When a site's
-    sign-in redirects to an external provider, the browser opens the site's sign-in page with the return path so it
-    can use its own session or start a new sign-in. The site tab keeps its sign-in choices. Only a sign-in completed
-    in Desktop signs that partition in. Neither browser cookies nor the computer's Link token are imported.
+    sign-in redirects to an external provider, Desktop checks `GET /api/open-artifacts.auth.me` for `desktopSignInUrl`:
+    if the site supports `/auth/desktop`, Desktop starts an ephemeral `127.0.0.1` callback listener and opens
+    `/auth/desktop` in the system browser with a PKCE challenge, then redeems the single-use code at
+    `POST /auth/desktop/redeem` inside `persist:open-artifacts-servers` and reloads the waiting tab(s); on an older site
+    that does not advertise `desktopSignInUrl`, Desktop falls back to an isolated, sandboxed sign-in window in
+    `persist:open-artifacts-servers` (no preload, local daemon and loopback origins blocked) until sign-in returns to
+    the site. Neither browser cookies nor the computer's Link token are imported.
     Such a tab has no saved state or place, takes its title from the library and closes without asking. When the
     site cannot be reached, the same tab shows the editable working copy here until reloaded.
 - **Service panel**: the daemon this app shares with the agent apps (its version, and whether it is the one the app
@@ -632,8 +636,10 @@ test only through the test code (`launchApp(…, { binary })`), which always pas
 ## Tests
 
 ```bash
-npm run check    # strict typecheck, then builds and runs development tests
-npm test         # builds, then runs test/*.test.ts one file at a time
+npm run check         # strict typecheck, then builds and runs development tests
+npm test              # builds, runs non-Electron unit tests in parallel, then Electron tests sequentially
+npm run test:unit     # non-Electron unit tests in parallel only
+npm run test:electron # builds, then runs Electron tests sequentially
 ```
 
 - `unit.test.ts`: the profile guards and test-mode flags, the navigation rules, back and forward over tabs (and the

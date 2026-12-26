@@ -81,6 +81,28 @@ console.log(JSON.stringify({schema_version:1,run_id:batch.run_id,history_acknowl
   assert.equal(readFileSync(join(store, 'staging', '20260908-0000', 'REPORT.md'), 'utf8'), report);
 });
 
+test('a run that dies while labeling keeps the labels already made, and the next night asks only for the rest', () => {
+  const config = fixtureConfig({ claude_root: tmp('c'), codex_root: tmp('x') });
+  const store = makeStore(config);
+  for (const id of ['one', 'two', 'three']) {
+    writeCodexSession(config.codex_root, id, [codexMeta(id, '/n'), codexUser('do it'), codexAssistant('ok')], Date.parse('2026-09-07T00:00:00Z'));
+  }
+  const dying = new FixtureBackend({ label: () => {
+    if (dying.calls.filter(call => call.kind === 'labeler').length === 3) throw new Error('killed while labeling');
+    return { decision: 'keep', outcome: 'success', reason: 'made before the crash', evidence: [], key_ranges: [], notes: '' };
+  } });
+  const died = run(store, new Date('2026-09-08T00:00:00Z'), 'u', dying);
+  assert.equal(died.code, 1);
+  assert.match(died.lines.join('\n'), /killed while labeling/);
+  assert.deepEqual([...readLabels(store).values()].map(label => label.reason), ['made before the crash', 'made before the crash']);
+
+  const next = new FixtureBackend();
+  const resumed = run(store, new Date('2026-09-09T00:00:00Z'), 'u', next);
+  assert.equal(resumed.code, 0, resumed.lines.join('\n'));
+  assert.equal(next.calls.filter(call => call.kind === 'labeler').length, 1);
+  assert.equal(readLabels(store).size, 3);
+});
+
 test('eligible lessons show their advice and both accept commands, while no eligible lesson shows neither command', t => {
   const bin = tmp('report-bin');
   const sno = join(bin, 'sno');

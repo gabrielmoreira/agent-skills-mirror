@@ -90,6 +90,45 @@ Generated statically from the bundled workflows. Node packs are resolved against
 | VAEDecodeTiled | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 | VAELoader | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/ltx25_dfr_i2v.api.json
+| class_type | node pack |
+|---|---|
+| CFGGuider | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPTextEncode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ComfyMathExpression | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CreateVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| EmptyLTXVLatentVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| GetImageSize | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSamplerSelect | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVAddGeneratedKeyframes | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVAddLatentGuide | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVAudioVAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVConcatAVLatent | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVConditioning | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVCropGuides | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVEmptyLatentAudio | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVImgToVideoInplace | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVLatentUpsampler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVPreprocess | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVSeparateAVLatent | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LTXVSeparateGeneratedKeyframes | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LatentUpscaleModelLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoraLoaderModelOnly | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ManualSigmas | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveBoolean | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveFloat | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveInt | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveStringMultiline | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| RandomNoise | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ResizeImageMaskNode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SamplerCustomAdvanced | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecodeTiled | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -119,3 +158,13 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | ltx-2.5-audio-vae-bf16.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | ltx-2.5-video-vae-bf16.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
+
+### workflows/ltx25_dfr_i2v.api.json
+| file | license |
+|---|---|
+| gemma4-12b-with-proj-ltx-2.5-bf16.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |
+| ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |
+| ltx-2.5-22b-ic-lora-pixel-spatial-upscaler-x2-1.0.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |
+| ltx-2.5-audio-vae-bf16.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |
+| ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |
+| ltx-2.5-video-vae-bf16.safetensors | Lightricks LTX-2 Community License (NOT OSI-approved; free commercial use below $10M annual revenue) |

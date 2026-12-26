@@ -203,6 +203,57 @@ Generated statically from the bundled workflows. Node packs are resolved against
 | VAEEncode | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 | VAELoader | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/flux3_klein_edit.api.json
+| class_type | node pack |
+|---|---|
+| CLIPLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPTextEncode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ConditioningZeroOut | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSampler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ReferenceMultiLatent | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
+### workflows/flux3_klein_edit_ref.api.json
+| class_type | node pack |
+|---|---|
+| CLIPLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPTextEncode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ConditioningZeroOut | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSampler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ReferenceMultiLatent | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
+### workflows/kandinsky_imagesr2_upscale.api.json
+| class_type | node pack |
+|---|---|
+| BasicGuider | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ColorTransfer | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ConditioningEmpty | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| DisableNoise | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| GetImageSize | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ImageMergeTileList | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ImageScaleBy | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSamplerSelect | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KandinskyImageSRScheduler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveFloat | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveInt | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SamplerCustomAdvanced | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SplitImageToTileList | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEEncode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -289,3 +340,23 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | qwen_2.5_vl_7b_fp8_scaled.safetensors | Qwen text/VL encoder: Apache-2.0 (unverified) |
 | qwen_image_edit_2511_bf16.safetensors | Qwen-Image family: Apache-2.0 (unverified for 2.1/2511 builds) |
 | qwen_image_vae.safetensors | Qwen-Image family: Apache-2.0 (unverified for 2.1/2511 builds) |
+
+### workflows/flux3_klein_edit.api.json
+| file | license |
+|---|---|
+| flux2-vae.safetensors | FLUX.2 VAE: Apache-2.0 (unverified) |
+| flux3-image-klein-int8-convrot.safetensors | FLUX Kommunity License (free commercial use below $5M annual revenue) |
+| qwen3vl_4b_int8_convrot.safetensors | Qwen3-VL text encoder: Apache-2.0 (unverified) |
+
+### workflows/flux3_klein_edit_ref.api.json
+| file | license |
+|---|---|
+| flux2-vae.safetensors | FLUX.2 VAE: Apache-2.0 (unverified) |
+| flux3-image-klein-int8-convrot.safetensors | FLUX Kommunity License (free commercial use below $5M annual revenue) |
+| qwen3vl_4b_int8_convrot.safetensors | Qwen3-VL text encoder: Apache-2.0 (unverified) |
+
+### workflows/kandinsky_imagesr2_upscale.api.json
+| file | license |
+|---|---|
+| Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors | MIT |
+| ae.safetensors | FLUX.1 VAE: Apache-2.0 (unverified) |

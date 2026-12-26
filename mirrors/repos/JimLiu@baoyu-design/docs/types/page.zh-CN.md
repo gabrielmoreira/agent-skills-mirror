@@ -140,7 +140,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 4. 需要长期保存或共享的状态放在 `db`，不要放在 `localStorage`。
 5. 不要自己写 `.artifact.json`、`db/`、`history/`、`comments.json` 或以 `.`、`_` 开头的文件。
 6. 页面里调用 `artifact.publish(html)` 时，只有在该视图加载后没有别人改过页面才会替换 `index.html`（否则返回 `conflict`）；之后所有视图都会重新加载。页面把自己的 `outerHTML` 发回来时，服务端注入 `<head>` 的运行时不会写进文件。
-7. 要做设计：页面没有任何默认样式。写页面前先读类型自带的 `reference/design.md`（从主题和真实内容出发，颜色和字体写成 token 并配一套深色值，用系统字体或放在页面旁的字体文件，360px 宽也能用，加载完就是完整的，加载中和空状态都要设计）；画图示前读 `diagrams.md`，画图表前读 `charts.md`。
+7. 要做设计：页面没有任何默认样式。写页面前先读类型自带的 `reference/design.md`（从主题和真实内容出发，颜色和字体写成 token 并配一套深色值，用系统字体或放在页面旁的字体文件，遵循层级亲密性与中英文混排规范，360px 宽也能用，加载完就是完整的，加载中和空状态都要设计）；画图示前读 `diagrams.md`，画图表前读 `charts.md`。
 8. 交付前先看页面：`Artifact {action: "call", url, name: "snapshot", args: {width: 400, height: 900, scheme: "dark"}}` 返回页面的一张 PNG 的路径（见下文）；再读一次页面存下的数据，`name: "info"` 可以列出它的文件和能力声明。新建的小页面只改一轮、不反复（画图表的页面把这一眼用在图表上，以计算为主的页面可以把计算当作纯函数跑一次）；从已有网页搬过来的页面按 `reference/from-a-page.md` 逐屏对照（`compare_capture`、`hovers`、`clicks`、`after_ms`）。
 9. 对于游戏、长表单等需要保留状态的页面，用 `hot.snapshot(() => state)` 登记要交接的状态，用 `hot.ready(start)` 启动。恢复输入框草稿时不会触发 `input` 事件。如果保存按钮等控件依赖输入内容，请用这两个钩子恢复表单并更新控件状态。还可以用 `hot.accept(update => …)` 让页面原地接收改动（[`hot`](../../artifact-types/page/reference/capabilities.md)）。例如，`update.changed` 里只有 `scores.json` 时，可以先调用 `update.adopt()`，再读取新比分，保留当前视图。有字段要填的页面，在 `<body>` 末尾放 `SKILL.md` 给出的保留字段脚本（每个字段都要有 `id`；密码、卡号这类机密字段，以及一改就会保存或发送的字段，不放进它的选择器）。如果字段状态由页面脚本自己管理，就改用 `hot` 自己交接，两者不要同时用。
 10. 修改页面时，大家已经存下的东西必须还能读出来：保留 `db` 的数据形状、`localStorage` 的键和 id，或者把旧数据转换过来。超过约 100 KB 的数据放在页面旁边的 `.csv` 或 `.json` 文件里，用 `fetch` 读取。

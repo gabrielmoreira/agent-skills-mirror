@@ -23,7 +23,7 @@ Phase 0 (provisional, local stand-in models): GO (2026-10-09, prompt 00a9030e). 
 | `references/eval-results.md` | Phase 0 results: one summary table per eval run, appended by `scripts/eval.ts` |
 | `references/mobile-device-check.md` | On-device checklist for mobile (Jay runs it), the OTA publish procedure, the old-build check |
 | `scripts/eval.ts` | Phase 0 runner: every case against each model through the LLM gateway; writes `output/genui-eval/` and appends `eval-results.md`. `GENUI_EVAL_CASES` runs a subset; `GENUI_EVAL_EFFORT` sends `reasoning_effort`. A Codex model needs a project gateway key (`POST /v1/projects/{projectId}/gateway/keys`) as `GENUI_EVAL_TOKEN`: a PAT has no project, so the gateway answers `provider_not_connected` |
-| `scripts/eval-prompts.json` | The 60 synthetic eval cases: prompt, optional tool result (`context`), expected UI use (`expect`), forbidden components (`forbid`), richness bar (`rich`) |
+| `scripts/eval-prompts.json` | The 62 synthetic eval cases: prompt, optional tool result (`context`), expected UI use (`expect`), forbidden components (`forbid`), richness bar (`rich`) |
 | `scripts/score.ts`, `scripts/score.test.ts` | Scores one reply (valid blocks, overuse, underuse, forbidden components, images, foreign images, interleaving, prose share, thin) and applies the go/no-go gate |
 
 ## Rules that already hold
@@ -53,6 +53,8 @@ Phase 0 (provisional, local stand-in models): GO (2026-10-09, prompt 00a9030e). 
    that can (any block fits a Stack); a non-block gives up its own children. A root
    that fails becomes a Stack of its subtrees. Only a block with no valid subtree
    has `root: null`.
+   lang-core drops a value of the wrong basic type before this pass, so it parses against `looseSchema` and
+   `coerceProps` (`packages/sdk/src/genui/coerce.ts`) restores the declared type.
 9. Every host runs `separateGenuiClosers` (`@kortix/sdk/genui/fence`) on reply text
    before it looks for fences: it moves a closer the model glued to the last
    statement (`…")````) onto its own line. `genuiToMarkdown` runs it itself. The
@@ -69,7 +71,25 @@ Phase 0 (provisional, local stand-in models): GO (2026-10-09, prompt 00a9030e). 
     without the OTA, and third-party hosts on an older `@kortix/sdk`. Ship order for a new component:
     publish the CLI on the new SDK and send the mobile OTA first; only then let the regenerated
     `kortix-genui` skill that teaches it reach sandboxes.
-13. The `kortix-genui` description leaves software installs and terminal steps out on purpose ("How do I
+13. `ConnectApps` holds no link and no status. The agent names the apps; `resolveConnectApp`
+    (`@kortix/sdk`) reads the state from the workspace's connectors, and the web and mobile cards start the
+    sign-in on a click. The sign-in names the session (`session_id` on the connect route), so its agent is
+    told when the account lands. A third-party host has no sign-in: the default component lists the names.
+14. The `kortix-genui` description leaves software installs and terminal steps out on purpose ("How do I
     install Node.js on macOS? Step by step." stays prose with code fences). `scripts/eval.ts` puts the skill
     in the system message, so it measures the reply shape, not whether the agent loads the skill: measure
     the trigger in a real session.
+15. Decisions both renderers share live in `packages/shared/src/genui-layout.ts` (metric color, numeric columns, folds, bar rows,
+    link cells, the checklist key). Web and mobile import them; never decide one in a renderer. A long list folds in the
+    renderer, so the model writes every row. A new optional argument goes last: an older client drops it and still renders.
+14. All generative UI guidance lives in the `kortix-genui` skill. The system prompt never carries a rule or a form: it
+    has one line that names the skill and when to load it (`harnessSystemPrompt` in
+    `apps/kortix-sandbox-agent-server/src/harness/pi/kortix-harness/prompt.ts`), because `HOW_YOU_WRITE` in
+    `runtime.ts` does not reach a harness agent. "Decide from the answer" in `prompt.ts` holds the one-line forms, and
+    `prompt.test.ts` parses each one. After a change to the skill or the line, send everyday questions to real sessions
+    (flag off) and to the agent chat (flag on), and count.
+15. A limit in `catalog.ts` is what the renderers can show, never a style rule: past it a block shows nothing. Ask for
+    less in the description or the skill. Text past its limit is shortened (`shorten` in `coerce.ts`), except a field
+    under 24 characters and an address. Long lists fold in the renderers (`@kortix/shared/genui-layout`).
+16. Mobile is judged as a phone screen, not against web. A table keeps its columns when they fit the width
+    (`apps/mobile/lib/genui/table-columns.ts`), else each row becomes a record. Buttons are 44pt.

@@ -13,6 +13,8 @@ export function validateRange(trace: Trace, start: number, end: number): void {
     throw new Error(message('rangeOutside', { id: trace.trace_id }));
   }
 }
+// Models write every space character as a plain space (macOS puts U+202F before PM); one for one, nothing else is forgiven.
+function plainSpaces(text: string): string { return text.replace(/\p{Zs}/gu, ' '); }
 export function validateEvidence(evidence: readonly Evidence[], traces: readonly Trace[]): void {
   for (const item of evidence) {
     const matches = traces.filter(trace => trace.trace_id === item.trace_id);
@@ -22,6 +24,6 @@ export function validateEvidence(evidence: readonly Evidence[], traces: readonly
     const text = renderTrace(trace, loadRenderBudgets()).records
       .filter(record => record.line_number >= item.line_start && record.line_number <= item.line_end)
       .map(record => record.text).join('');
-    if (!item.quote || !text.includes(item.quote)) throw new Error(message('quoteAbsent', { id: item.trace_id }));
+    if (!item.quote || !plainSpaces(text).includes(plainSpaces(item.quote))) throw new Error(message('quoteAbsent', { id: item.trace_id }));
   }
 }

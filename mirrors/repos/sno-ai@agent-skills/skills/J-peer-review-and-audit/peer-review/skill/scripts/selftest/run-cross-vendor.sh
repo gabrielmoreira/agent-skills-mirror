@@ -86,6 +86,8 @@ fi
 SH
 chmod +x "$root/bin/sno" "$root/bin/reviewer" "$root/bin/ps" "$root/agy-bin/agy"
 for agent in codex claude hermes openclaw cursor-agent gemini; do ln -s reviewer "$root/bin/$agent"; done
+mkdir "$root/no-station"
+for tool in codex claude ps; do ln -s "../bin/${tool/#c*/reviewer}" "$root/no-station/$tool"; done
 export PATH="$root/bin:$PATH" TMPDIR="$root/tmp" XDG_CONFIG_HOME="$root/config"
 export FINDINGS_FILE="$root/findings.jsonl" REVIEW_ARCHIVE_DIR="$root/archive"
 export SNO_REACH_STATE_ROOT="$root/seats" PYTHONDONTWRITEBYTECODE=1
@@ -197,6 +199,7 @@ run_case() {
         exhausted)
             export FAIL_AGENT=codex RUN_MODE=empty ;;
         batched) export MAX_FILES_PER_WAVE=1 ;;
+        no-station) PATH="$root/no-station:/usr/bin:/bin" ;;
     esac
     jq -n --arg vendor "$vendor" --arg model "$model" --argjson candidates "$candidates" --argjson skipped "$skipped" \
         '{ok:($vendor != ""),from:{model:$model,vendor:$vendor},reason:(if $vendor == "" then "current-model-unknown" else null end),candidates:$candidates,skipped:$skipped,chosen:($candidates[0] // null)}' > "$PICK_FIXTURE"
@@ -249,6 +252,14 @@ if name in ('no-candidate', 'same-fixed', 'unknown-author', 'unknown-seat', 'exh
     print('PASS', name)
     sys.exit(0)
 assert status == 0, (status, err)
+if name == 'no-station':
+    assert calls == [], calls
+    assert [r['agent'] for r in runs] == ['codex'], runs
+    assert out == 'Verdict: approve\n\nreview-from-codex\n', out
+    assert rows[-1]['outcome'] == 'success' and rows[-1]['reviewer_vendor'] == 'openai', rows
+    assert 'reviewed without Sno Station' in err, err
+    print('PASS', name)
+    sys.exit(0)
 caller = {'hermes-author':'hermes', 'seat-agy':'agy',
           'seat-hermes':'hermes', 'ancestor-hermes':'hermes',
           'codex-marker':'codex', 'claude-model-failover':'codex', 'same-local-answer':'hermes'}.get(name, 'claude-code')
@@ -330,7 +341,7 @@ if [[ ${#names[@]} == 0 ]]; then
     names=(claude-control configured-model codex-candidate-model claude-model-failover author-claude hermes-author openclaw-author cursor-author gemini-author seat-claude seat-hermes seat-agy \
     ancestor-hermes ancestor-openclaw ancestor-cursor override codex-marker unmarked unknown-author unknown-seat \
     hermes-review same-answer unknown-answer local-answer other-answer same-local-answer openclaw-skip cursor-skip agy-review agy-missing \
-    fail-next empty-next timeout-next no-candidate same-fixed exhausted batched)
+    fail-next empty-next timeout-next no-candidate same-fixed exhausted batched no-station)
 fi
 for name in "${names[@]}"; do
     tests=$((tests + 1))

@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
+Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `udecode/plate` — 26 default patterns, 0 followed patterns, 16 file(
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 16 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,15 +66,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`apps/www/src/app/(app)/pricing.md/route.ts`](apps/www/src/app/(app)/pricing.md/route.ts) |
 | 6 | ✓ | [`skills/plate-contribute/SKILL.md`](skills/plate-contribute/SKILL.md) |
 | 7 | ✓ | [`skills/plate/references/ai-and-agents.md`](skills/plate/references/ai-and-agents.md) |
-| 8 | ✓ | [`skills/plate/references/plugins.md`](skills/plate/references/plugins.md) |
-| 9 | ✓ | [`skills/plate/references/pricing.md`](skills/plate/references/pricing.md) |
-| 10 | ✓ | [`skills/plate/references/report-a-bug.md`](skills/plate/references/report-a-bug.md) |
-| 11 | ✓ | [`skills/plate/references/setup.md`](skills/plate/references/setup.md) |
-| 12 | ✓ | [`skills/plate/references/sync-and-workspace.md`](skills/plate/references/sync-and-workspace.md) |
-| 13 | ✓ | [`skills/plate/references/testing.md`](skills/plate/references/testing.md) |
-| 14 | ✓ | [`skills/plate/references/ui-and-sync.md`](skills/plate/references/ui-and-sync.md) |
-| 15 | ✓ | [`skills/plate/SKILL.md`](skills/plate/SKILL.md) |
-| 16 | ✓ | [`tooling/preset/AGENTS.md`](tooling/preset/AGENTS.md) |
+| 8 | ✓ | [`skills/plate/references/migrate.md`](skills/plate/references/migrate.md) |
+| 9 | ✓ | [`skills/plate/references/plugins.md`](skills/plate/references/plugins.md) |
+| 10 | ✓ | [`skills/plate/references/pricing.md`](skills/plate/references/pricing.md) |
+| 11 | ✓ | [`skills/plate/references/report-a-bug.md`](skills/plate/references/report-a-bug.md) |
+| 12 | ✓ | [`skills/plate/references/setup.md`](skills/plate/references/setup.md) |
+| 13 | ✓ | [`skills/plate/references/sync-and-workspace.md`](skills/plate/references/sync-and-workspace.md) |
+| 14 | ✓ | [`skills/plate/references/testing.md`](skills/plate/references/testing.md) |
+| 15 | ✓ | [`skills/plate/references/ui-and-sync.md`](skills/plate/references/ui-and-sync.md) |
+| 16 | ✓ | [`skills/plate/SKILL.md`](skills/plate/SKILL.md) |
+| 17 | ✓ | [`tooling/preset/AGENTS.md`](tooling/preset/AGENTS.md) |
 
 ---
 

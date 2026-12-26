@@ -196,7 +196,8 @@ frontmost state:
   there is no UIA-only workaround: page content (HTML, DOM,
   WebView2's accessible tree) populates only for the focused tab;
   inspecting a background tab requires activating it, which is the
-  visible flip.
+  visible flip. To activate one without a shortcut or focus change, `click`
+  its `TabItem` by `element_token`.
 
   **Prefer the windows-over-tabs pattern**: for each URL you need to
   drive backgrounded, use `launch_app({urls: [url]})`. Chromium-
@@ -767,11 +768,8 @@ downloads, file pickers, and authentication windows. Avoid `Ctrl+L`, tab
 switching shortcuts, `Start-Process`, and shell activation paths when the user
 expects background operation.
 
-WebView2 inside a non-browser host is not automatically equivalent to a
-standalone Edge target. Use CDP commands only when
-[browser inspection](BROWSER.md) confirms an exact, writable binding for
-the selected `(pid, window_id)`. Otherwise use the native UIA/PX route or
-accept the structured refusal. Use native tools for Firefox.
+The browser tools do not attach to WebView2 inside another app, or to
+Firefox. Use the native UIA/PX route there.
 
 ## Common failure modes (Windows-specific)
 

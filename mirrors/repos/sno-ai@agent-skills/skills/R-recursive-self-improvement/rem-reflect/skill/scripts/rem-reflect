@@ -4,6 +4,23 @@ set -Eeuo pipefail
 # Run from the repo or the deployed skill payload, rem-reflect.ts sits next to this file; when this file is
 # alone, fall back to the deployed skill roots where the payload lives.
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+# A scheduled run that fails tells the user. It is done here, so it also works when node itself is killed.
+scheduled_run() {
+  local code=0 said=''
+  trap : TERM # systemd stops the whole service when the kernel kills node for memory; the notice comes first
+  node --experimental-strip-types "$@" || code=$?
+  if ((code != 0)); then
+    said="$(sno reach notify --type failure --subject 'Self Learning: the scheduled run failed' \
+      --body "The run ended with exit $code. The next scheduled run tries again. What happened: sno rem-reflect status" 2>&1)" || :
+    # Without Reach, sno prints its help and exits 0, so only this line proves the notice was saved.
+    if [[ "$said" == *'delivered to '* ]]; then
+      sleep 15 || : # Reach shows it from a background process, which systemd ends together with this one
+    else
+      printf 'rem-reflect: the failure notice was not sent: %s\n' "$said" >&2
+    fi
+  fi
+  return "$code"
+}
 for cand in \
   "$DIR/rem-reflect.ts" \
   "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/rem-reflect/scripts/rem-reflect.ts" \
@@ -12,6 +29,10 @@ for cand in \
   "$HOME/.gemini/skills/rem-reflect/scripts/rem-reflect.ts" \
   "${GROK_HOME:-$HOME/.grok}/skills/rem-reflect/scripts/rem-reflect.ts"; do
   if [ -f "$cand" ]; then
+    if [[ "$*" == 'run --trigger timer' ]]; then
+      scheduled_run "$cand" "$@"
+      exit
+    fi
     exec node --experimental-strip-types "$cand" "$@"
   fi
 done

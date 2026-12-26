@@ -2,17 +2,19 @@
 name: a-stock-data
 description: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度、全市场实时快照、同花顺K线含北交所)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额/ETF申赎清单)、新闻(财联社/东财/华尔街见闻/新闻联播)、财务三表/F10/估值历史/ST名单/停复牌、公告(巨潮)、打板(涨停池/连板/炸板率/监控池/异动)、ETF期权、舆情互动(互动易/上证e互动/热榜)、筹码分布、复权因子、申万行业变迁、宏观与利率(社融/PMI/中债收益率曲线/回购定盘利率/LPR/全球宏观日历/CPI·PPI·GDP·M2等统计局数据/人民币中间价/Shibor)、指数成分/权重/估值/官方日线/交易日历、期货与大宗商品(五家期货交易所日行情/商品与股指期权/持仓排名/期货日K含大商所/实时期货/A50/上海金)、事件驱动(业绩预告/机构调研/增减持/回购/股权质押/新股申购)、可转债、公募基金(净值/重仓股/排行)等真实数据。十六层·106端点(含12备胎)·37个来源·内嵌全部可运行代码，自包含零外部文件；优先用腾讯/交易所官方等不封IP源，东财接口已内置限流防封，主源被封可查「备用源速查」降级。仅在需要调用数据接口取数时使用：A股概念解释、投资观点讨论、策略问答等无需取数的话题不要加载本skill。
 origin: custom
-version: 3.11.2
+version: 3.11.3
 ---
 
 > 📦 项目主页：https://github.com/simonlin1212/a-stock-data — 更新、反馈、支持作者
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# A股全栈数据工具包 V3.11.2
+# A股全栈数据工具包 V3.11.3
 
 十六层数据架构，106 个能力端点（94 主端点 + 12 备胎）、37 个来源。V3.11 新增的 19 个入口于 2026-12-14 实测，V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
 
+> **V3.11.3（2026-12-26）：** 修 §3.6 `lockup_expiry()` 查过去的日期时「历史解禁」混进之后的批次；§4.6 筹码成本区间的端点改取累计占比首次达到相应分位的价位；`full_valuation()` 在当年 EPS 为正、下一年预测持平或降到零时给出 0 / -100 的增速；pandas 3 下 `etf_pcf()` 的未知替代规则保留 `None`；安装命令补上 `lxml`。
+>
 > **V3.11.2（2026-12-18）：** 修 §1.6 `apply_adjust()` 遇到 `20220112` 这种 8 位日期会套上未来的复权因子；日期只认 `YYYY-MM-DD` 开头或 8 位 `YYYYMMDD`，其他写法报错并写明是 K 线还是因子、第几行。
 >
 > **V3.11.1（2026-12-14）：** 修 §1.2 `tencent_kline()` 后复权**最近一个交易日**的价格出错：腾讯旧接口会把缓存的历史和当天实时价拼在一起，
@@ -482,7 +484,7 @@ ETF期权层 (V3.3 新增)
 ## Prerequisites
 
 ```bash
-pip install mootdx requests pandas stockstats numpy baostock xlrd openpyxl
+pip install mootdx requests pandas stockstats numpy baostock xlrd openpyxl lxml
 ```
 
 | 依赖 | 版本要求 | 用途 |
@@ -495,6 +497,7 @@ pip install mootdx requests pandas stockstats numpy baostock xlrd openpyxl
 | baostock | >= 0.8 | §6.5/§6.6 估值历史·换手率·停牌·ST·退市日，§6.8 ST 名单兜底（TCP，免注册免 key；**不支持北交所**） |
 | xlrd | >= 2.0 | 读 `.xls`（§6.7 申万行业分类、§12 中证） |
 | openpyxl | any | 读 `.xlsx`（§11.1 社融、§12 国证、深交所两融） |
+| lxml | 随 pandas 版本（pandas 2.3 要 ≥ 4.9.2，pandas 3 要 ≥ 6.0） | `pandas.read_html` 解析网页表格：§2.2 同花顺一致预期 EPS；「完整调研流程」的 `full_valuation()` 用它取 EPS 算前向 PE 和 PEG |
 
 > **架构：** 除 mootdx 与 baostock（均为 TCP 客户端库）外，所有数据源均为直连 HTTP API，不经第三方数据封装。每个 HTTP 端点的底层 URL/参数完全暴露，方便调试和定制。
 
@@ -3230,13 +3233,15 @@ from datetime import datetime, timedelta
 
 def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
     """
-    限售解禁日历。
+    限售解禁日历。history 只含 trade_date 之前的解禁，upcoming 从 trade_date 当天起算。
     返回: {history: [...], upcoming: [...]}
     """
-    # 1. 历史解禁记录
+    start = datetime.strptime(trade_date, "%Y-%m-%d").date()
+    # 1. 在取最近 15 条之前限定日期，避免待解禁批次挤掉历史记录。
+    history_end = start - timedelta(days=1)
     history_data = eastmoney_datacenter(
         "RPT_LIFT_STAGE",
-        filter_str=f"(SECURITY_CODE=\"{code}\")",
+        filter_str=f"(SECURITY_CODE=\"{code}\")(FREE_DATE<='{history_end}')",
         page_size=15,
         sort_columns="FREE_DATE", sort_types="-1",
     )
@@ -3251,11 +3256,10 @@ def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
         })
 
     # 2. 未来待解禁
-    end_date = datetime.strptime(trade_date, "%Y-%m-%d") + timedelta(days=forward_days)
-    end_str = end_date.strftime("%Y-%m-%d")
+    end = start + timedelta(days=forward_days)
     upcoming_data = eastmoney_datacenter(
         "RPT_LIFT_STAGE",
-        filter_str=f"(SECURITY_CODE=\"{code}\")(FREE_DATE>='{trade_date}')(FREE_DATE<='{end_str}')",
+        filter_str=f"(SECURITY_CODE=\"{code}\")(FREE_DATE>='{start}')(FREE_DATE<='{end}')",
         page_size=20,
         sort_columns="FREE_DATE", sort_types="1",
     )
@@ -3830,7 +3834,10 @@ def chip_distribution(df: pd.DataFrame, grid_size: int = 300, decay: float = 1.0
     cum = np.cumsum(chips)
 
     def price_at(q: float) -> float:
-        return float(np.interp(q, cum, grid))
+        # 筹码集中在离散价位上，取累计占比首次达到 q 的价位，避免在空档里插值。
+        # 留 1e-12 容差：累计值本应正好等于 q 时，浮点误差（如 0.9499999999999998）会让它跳到下一个价位。
+        i = int(np.searchsorted(cum, q - 1e-12, side="left"))
+        return float(grid[min(i, len(grid) - 1)])
 
     p05, p15, p85, p95 = (price_at(q) for q in (0.05, 0.15, 0.85, 0.95))
     peak_i = int(np.argmax(chips))
@@ -3867,7 +3874,7 @@ print(f"90%成本区间 {r['cost_90'][0]:.2f}~{r['cost_90'][1]:.2f} 集中度 {r
 print(f"筹码峰 {r['peak_price']:.2f}")
 # 实测 2026-08-19（131 个交易日，窗口累计换手 46.5%）：
 #   现价 1297.99 | 获利比例 15.44% | 平均成本 1371.31
-#   90%成本区间 1207.89~1425.16 集中度 8.25% | 筹码峰 1398.99
+#   筹码峰 1398.99
 #   ← 窗口累计换手不足 100%，多数筹码仍是期初高位持仓，故均成本高于现价、获利盘偏低
 ```
 
@@ -3877,8 +3884,8 @@ print(f"筹码峰 {r['peak_price']:.2f}")
 |------|------|------|
 | `profit_ratio` | 现价**之下**的持仓占比 = 浮盈盘 | **硬约束**：必在 [0,1] |
 | `avg_cost` | 加权平均持仓成本 | **硬约束**：必落在网格最低~最高之间 |
-| `cost_90` / `cost_70` | 5%~95% / 15%~85% 分位价格区间 | **硬约束**：`cost_90` 必包含 `cost_70` |
-| `concentration_*` | `(高-低)/(高+低)`，越小越集中 | **硬约束**：90% 集中度必大于 70% |
+| `cost_90` / `cost_70` | 5%~95% / 15%~85% 分位价格区间，端点取累计占比首次达到相应分位的网格价 | **硬约束**：`cost_90` 必包含 `cost_70` |
+| `concentration_*` | `(高-低)/(高+低)`，越小越集中 | **硬约束**：90% 集中度不小于 70%，全部筹码在同一价位时两者均为 0 |
 | `peak_price` | 筹码最密集的价位（套牢/支撑区） | **启发式**：通常落在 `cost_90` 内 |
 
 > ⚠️ **下面两条是启发式，不是不变量，不要拿它们当断言去拒绝结果：**
@@ -4100,10 +4107,13 @@ def etf_pcf(code, date=None):
              "premium_ratio": _v39_num(p.get(names["premium"])), "discount_ratio": _v39_num(p.get(names["discount"])),
              "creation_cash": _v39_num(p.get(names["creation"])), "redemption_cash": _v39_num(p.get(names["redemption"])),
              "is_cash_row": p[names["name"]] == "申赎现金"} for p in parts]
-    return _v39_frame(rows, "sse" if exchange == "sh" else "szse", response.url,
-                      None if rows else [*shared, "code", "name", "quantity", "substitute_flag", "substitute_rule",
-                                         "premium_ratio", "discount_ratio", "creation_cash", "redemption_cash",
-                                         "is_cash_row"])
+    frame = _v39_frame(rows, "sse" if exchange == "sh" else "szse", response.url,
+                       None if rows else [*shared, "code", "name", "quantity", "substitute_flag", "substitute_rule",
+                                          "premium_ratio", "discount_ratio", "creation_cash", "redemption_cash",
+                                          "is_cash_row"])
+    # pandas 3 会把字符串列里的 None 推断成 NaN，未知替代规则应保留 None。
+    frame["substitute_rule"] = pd.Series([row["substitute_rule"] for row in rows], dtype=object)
+    return frame
 ```
 <!-- v311-etf-pcf:end -->
 
@@ -8140,6 +8150,7 @@ def calc_peg(pe: float, cagr: float) -> float:
 当年 EPS 为正时，`digest_years` 在 PE 已达到或低于 30x 时为 `0`；PE 高于 30x 且预期增长为正时返回消化年数。
 若当年 EPS 缺失或非正，或 PE 高于 30x 但下一年预测缺失、盈利不增长，无法得出有限消化时间，返回 `None`（JSON 中为 `null`）。
 当年 EPS 缺失或非正时，前向 PE、EPS 增速和 PEG 也返回 `None`。
+当年 EPS 为正时，下一年预测持平对应 `cagr_pct=0`，降至零对应 `-100`，缺少下一年预测才返回 `None`。
 
 ```python
 import requests
@@ -8191,7 +8202,8 @@ def full_valuation(code: str) -> dict:
     # 3. 估值指标
     positive_eps = eps_cur is not None and eps_cur > 0
     pe_fwd = price / eps_cur if positive_eps else float("inf")
-    cagr = (eps_next / eps_cur - 1) if (positive_eps and eps_next) else 0
+    has_growth_data = positive_eps and eps_next is not None
+    cagr = (eps_next / eps_cur - 1) if has_growth_data else 0
     peg = pe_fwd / (cagr * 100) if cagr > 0 else float("inf")
     digest = pe_digestion(pe_fwd, cagr) if positive_eps else float("inf")
 
@@ -8204,7 +8216,7 @@ def full_valuation(code: str) -> dict:
         "eps_cur": eps_cur,
         "eps_next": eps_next,
         "pe_fwd": round(pe_fwd, 1) if positive_eps else None,
-        "cagr_pct": round(cagr * 100, 0) if cagr else None,
+        "cagr_pct": round(cagr * 100, 0) if has_growth_data else None,
         "peg": round(peg, 2) if peg != float("inf") else None,
         "digest_years": round(digest, 1) if math.isfinite(digest) else None,
         "analyst_count": analyst_count,
@@ -9198,7 +9210,7 @@ mkdir -p ~/.claude/skills/a-stock-data
 cp SKILL.md ~/.claude/skills/a-stock-data/SKILL.md
 
 # 3. 安装 Python 依赖
-pip install mootdx requests pandas stockstats numpy baostock xlrd openpyxl
+pip install mootdx requests pandas stockstats numpy baostock xlrd openpyxl lxml
 
 # 4. (可选) 配置 iwencai API Key
 export IWENCAI_API_KEY="your_key_here"

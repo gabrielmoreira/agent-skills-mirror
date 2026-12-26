@@ -54,6 +54,8 @@ def load_workflow(path, sets=()):
             val = json.loads(val)
         except ValueError:
             pass
+        if val is None:  # NODE.INPUT=null disconnects an optional input
+            wf[nid].setdefault("inputs", {}).pop(inp, None); continue
         wf[nid].setdefault("inputs", {})[inp] = val
     return wf
 

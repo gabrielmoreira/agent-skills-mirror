@@ -1,6 +1,6 @@
 ---
 name: dsc-v3-resources
-description: "Microsoft DSC v3 command-based resources (especially Native AOT .NET executables and MSIX packages): fast-path dsc subcommands, Draft 2020-12 JsonSchemaExporter schemas, MSIX root manifest auto-discovery, schema conformance tests, PowerShell adapter pretest gotchas, and YAML expression traps. Use when authoring, packaging, or debugging DSC v3 resources."
+description: "Microsoft DSC v3 command-based resources (especially Native AOT .NET executables and MSIX packages): fast-path dsc subcommands, Draft 2020-12 JsonSchemaExporter schemas, MSIX root manifest auto-discovery, DSC 3.3.0 settings/ACL/CLI invocation and PS 5.1/7 interop gotchas, SID canonicalization, AppInstaller bootstrap, schema conformance tests, PowerShell adapter pretest gotchas, and YAML expression traps. Use when authoring, packaging, or debugging DSC v3 resources."
 ---
 
 When designing, implementing, packaging, or troubleshooting Microsoft DSC v3
@@ -125,6 +125,16 @@ hides them from `using module`).
   `Private/`, **assemble the root `.psm1` at build time** and verify visibility
   with live `dsc resource list -a Microsoft.Adapter/PowerShell`.
 
+### Authoring Intelligence via `dsc-language-server`
+The `shmuelie-powershell` plugin registers
+[`@libredsc/dsc-language-server`](https://github.com/LibreDsc/dsc-vscode-completion/tree/main/server)
+(`dsc-language-server --stdio`) for supported LSP harnesses (GitHub Copilot CLI
+and Claude Code). Install it globally with
+`npm install -g @libredsc/dsc-language-server` (requires Node.js 22+ and `dsc`
+on `PATH`) to enable schema validation, hover docs, and expression evaluation on
+`*.dsc.yaml`, `*.dsc.yml`, `*.dsc.json`, `*.dsc.config.*`, and DSC-schema
+documents.
+
 ## 5. Discovery Performance Bottleneck (`DuringDeployment` + `Microsoft.DSC/Include`)
 
 ### The Performance Cliff
@@ -167,3 +177,103 @@ resources:
 - **Separate timing diagnostics from execution failures**: isolate slow
   discovery passes from failing `test`/`set` invocations when triaging
   multi-file applies so root causes are not conflated.
+
+## 6. DSC v3.3.0 Discovery, Settings & Manifest Gotchas
+
+- **`DSC_RESOURCE_PATH` replaces `PATH` and hides built-ins**: on `dsc 3.3.0`
+  (which lacks `appendEnvPath`), setting `DSC_RESOURCE_PATH` replaces default
+  discovery and hides built-in resources such as `Microsoft.DSC/Include`.
+  Prefer adding directories to `PATH` or configuring `dsc.settings.json`.
+- **Individual manifests required (no bundle discovery in 3.3.0)**: multi-resource
+  `*.dsc.manifests.json` bundles are not discovered by `dsc 3.3.0`; always
+  export individual `*.dsc.resource.json` files.
+- **Top-level `resourcePath` and strict ACL enforcement on
+  `C:\ProgramData\dsc\dsc.settings.json`**:
+  - Only `dsc_default.settings.json` nests settings under `"1"`. Machine-wide
+    `C:\ProgramData\dsc\dsc.settings.json` must place `"resourcePath"` at the
+    top level:
+    ```json
+    {
+      "resourcePath": ["C:\\Program Files\\MyCompany\\DscResources"]
+    }
+    ```
+  - `dsc.exe` emits a `WARN` and ignores `C:\ProgramData\dsc\dsc.settings.json`
+    if the `C:\ProgramData\dsc` directory inherits `BUILTIN\Users: Write`
+    (`0x500C0006` write-mask check). Lock down the directory ACL using a **fresh**
+    `DirectorySecurity` object (calling `SetAccessRuleProtection($true, $false)`
+    on an existing ACL leaves `$acl.Access` empty unless rules are explicitly
+    added):
+    ```powershell
+    $dir = 'C:\ProgramData\dsc'
+    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    $acl = [System.Security.AccessControl.DirectorySecurity]::new()
+    $acl.SetAccessRuleProtection($true, $false)
+    $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
+    $prop = [System.Security.AccessControl.PropagationFlags]::None
+    $allow = [System.Security.AccessControl.AccessControlType]::Allow
+    $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new('NT AUTHORITY\SYSTEM', 'FullControl', $inherit, $prop, $allow))
+    $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new('BUILTIN\Administrators', 'FullControl', $inherit, $prop, $allow))
+    $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new('BUILTIN\Users', 'ReadAndExecute', $inherit, $prop, $allow))
+    Set-Acl -Path $dir -AclObject $acl
+    ```
+- **`jsonrpc` transport field rejected by 3.3.0 schema**: resource manifests
+  containing `"jsonrpc"` fail validation against `dsc 3.3.0`'s bundled schema
+  (`dsc schema --type resource-manifest`). Default exported manifests to CLI
+  transport when targeting DSC 3.3.x.
+
+## 7. Reliable `dsc.exe` Invocation & PowerShell 5.1/7 Interop
+
+- **STDIN input requires `--file -` (`-f -`)**: piping JSON into `dsc config`
+  or `dsc resource` without `--file -` fails. Always append `--file -` and write
+  BOM-less UTF-8 when supplying STDIN.
+- **Canonical schema version flag**: pass `--required-version` (not the hidden
+  undocumented alias `--version`) to `dsc resource schema`.
+- **Windows PowerShell 5.1 inline JSON quote stripping**: out-of-the-box
+  `powershell.exe` 5.1 strips double quotes from inline
+  `--parameters '{"parameters":...}'` when invoking native `dsc.exe`. Write the
+  JSON payload to a temporary UTF-8 file and pass `--parameters-file`, removing
+  the temp file in `finally`:
+  ```powershell
+  $paramFile = Join-Path ([System.IO.Path]::GetTempPath()) "dsc-params-$([guid]::NewGuid()).json"
+  try {
+      [System.IO.File]::WriteAllText($paramFile, $parametersJson, [System.Text.UTF8Encoding]::new($false))
+      & dsc config set --file $configPath --parameters-file $paramFile
+  } finally {
+      Remove-Item -LiteralPath $paramFile -Force -ErrorAction SilentlyContinue
+  }
+  ```
+- **PowerShell 7 `PSModulePath` leaking into child Windows PowerShell 5.1**:
+  spawning `powershell.exe` 5.1 from a PowerShell 7 parent inherits
+  `C:\Program Files\PowerShell\7\Modules` on `PSModulePath`, causing
+  `PowerShellGet` to load PowerShell 7's `PackageManagement` and fail looking
+  for `fullclr\Microsoft.PackageManagement.dll`. Strip PowerShell Core module
+  roots before launching Windows PowerShell 5.1:
+  ```powershell
+  $cleanModulePath = ($env:PSModulePath -split ';' | Where-Object {
+      $_ -and $_ -notmatch '[\\/]PowerShell[\\/]7([\\/]|$)'
+  }) -join ';'
+  ```
+
+## 8. Windows Resource & Bootstrap Pitfalls
+
+- **Task Scheduler principal SID canonicalization**: `schtasks /Query /XML`
+  outputs resolved SIDs (e.g., `S-1-5-18` for `SYSTEM`, `S-1-5-32-544` for
+  `BUILTIN\Administrators`). Comparing `userId` / `groupId` with raw
+  `string.Equals` falsely reports drift whenever desired state specifies account
+  names. Canonicalize both actual and desired principals to SID strings (via
+  `LookupAccountNameW` / `ConvertStringSidToSidW` / `ConvertSidToStringSidW` or
+  `NTAccount`/`SecurityIdentifier`) before comparing.
+- **Idempotent class-based DSC module discovery**: `Get-Module -ListAvailable`
+  can return an empty `ExportedDscResources` list for class-based PowerShell DSC
+  modules. Inspect `(Import-PowerShellDataFile $psd1Path).DscResourcesToExport`
+  for reliable idempotency checks.
+- **WinGet / AppInstaller bootstrap (`0x80073D02`) & unregistered alias probing**:
+  - On Windows 11, re-passing already-installed framework packages
+    (`Microsoft.WindowsAppRuntime.*`, `Microsoft.VCLibs.*`) to
+    `Add-AppxPackage -DependencyPath` fails with `0x80073D02` when shell
+    processes hold them open. Parse `DesktopAppInstaller_Dependencies.json` and
+    filter out dependencies already satisfied by `Get-AppxPackage` before
+    building `-DependencyPath`.
+  - Wrap executable probes such as `& $candidate --version` in `try`/`catch`
+    because unregistered `WindowsApps` app execution aliases can throw
+    `Access is denied` instead of returning a non-zero exit code.

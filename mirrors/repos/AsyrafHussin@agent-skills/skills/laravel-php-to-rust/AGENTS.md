@@ -1,6 +1,6 @@
 # Laravel PHP to Laravel for Rust - Complete Guide
 
-**Version:** 1.4.0
+**Version:** 1.4.2
 **Laravel for Rust:** 0.5.x (tested 0.5.0)
 **Laravel PHP:** 13.x
 **Rust:** 1.99+
@@ -11,7 +11,7 @@
 
 Port a Laravel PHP application, or the habits of a Laravel PHP developer, to Laravel for Rust (the `laravel-rust` crate). Contains 28 rules across 9 categories. Every Rust example compiles against `laravel-rust` 0.5.0, and each "Tested" note records what a test or command run on that version showed.
 
-Laravel for Rust is in beta, and its bundled docs never mention PHP, so there is no official porting guide. Check every API against the docs bundled with the installed version (`node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`); to move an app to a newer release, use the `upgrading-laravel-rust` skill that new apps ship, with the bundled `upgrade.md` guide (from 0.4.x it follows the v0.5.0 section: awaiting `queue::dispatch` returns an `Option<JobId>`, `retry_on_lost_connection` is gone, and `config::app::App` has `locale` and `fallback_locale` fields). For auditing a Laravel for Rust app, use `laravel-rust-audit`.
+Laravel for Rust is in beta, and its bundled docs never mention PHP, so there is no official porting guide. Check every API against the docs bundled with the installed version (`~/.cargo/registry/src/*/laravel-rust-<version>/docs`, with the version from `Cargo.lock`); to move an app to a newer release, use the `upgrading-laravel-rust` skill that new apps ship, with the bundled `upgrade.md` guide (from 0.4.x it follows the v0.5.0 section: awaiting `queue::dispatch` returns an `Option<JobId>`, `retry_on_lost_connection` is gone, and `config::app::App` has `locale` and `fallback_locale` fields). For auditing a Laravel for Rust app, use `laravel-rust-audit`.
 
 ## Categories
 
@@ -51,7 +51,7 @@ This guide is organized into 9 categories:
 ## Steps
 
 1. **Start from a new Laravel for Rust app**, not from an empty crate: `laravel new example-app --rust`. The `laravel` command must be the one from `https://laravel.com/install.sh` (installed in `~/.laravel/bin`): Herd and the Composer `laravel/installer` also provide a `laravel` command, which does not offer `--rust`. Check with `which -a laravel` and put `~/.laravel/bin` first in `PATH`. It comes with `AGENTS.md`, the nine skills in `.agents/skills/` (one of them, `upgrading-laravel-rust`, walks an agent through moving the app to a new `laravel-rust` release), Inertia, React, TypeScript and Tailwind. The React pages of an Inertia app usually move over with few changes; the PHP side is rewritten.
-2. **Read the docs for the installed version.** Run `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs` (apps made before 0.3 had `scripts/docs-path.sh`) and keep `<docs>/documentation.md` open. Before writing each piece, read the guide for it.
+2. **Read the docs for the installed version.** Open the crate's bundled docs in `~/.cargo/registry/src/*/laravel-rust-<version>/docs` (version from `Cargo.lock`) and keep `<docs>/documentation.md` open. Before writing each piece, read the guide for it.
 3. **Inventory the PHP app.** List routes (`php artisan route:list --json`), models and relationships, form requests, policies, jobs, listeners, scheduled tasks, mail, notifications, commands, config files and packages (`composer.json`). Mark each with the rule in this skill that covers it, and with `port-missing-features` when Laravel for Rust has no equivalent.
 4. **Port in layers**: migrations and models first, then policies, then routes with their handlers and input structs, then jobs, events and the schedule, then mail and notifications.
 5. **Port the tests with the code.** For each route, write a `#[laravel::test]` that sends the same request the PHP feature test sends and asserts the same status, redirect, JSON and database rows. A behaviour the PHP test pinned down is the fastest way to catch a difference (`test-pest-to-laravel-test`).
@@ -616,7 +616,7 @@ return new class extends Migration {
 - **Compiled into the binary**: `laravel::db::migrations!(fn migrations = "database/migrations");` in `src/app.rs` embeds the folder at compile time and defines a `migrations()` function, passed to `.with_migrations(migrations())`. (Before 0.2 it was an expression, `with_migrations(laravel::db::migrations!("database/migrations"))`; the app's `upgrading-laravel-rust` skill walks through that change.) "Subdirectories are not scanned", and the app's `build.rs` must keep `cargo::rerun-if-changed=database/migrations` so new files are picked up
 - **Commands**: `laravel make:migration create_posts_table`, `laravel migrate`, `migrate:status`, `migrate:fresh --seed`
 - **The schema builder is close to PHP's**, with Rust names: `foreign_id(..).constrained().cascade_on_delete()`, `soft_deletes()`, `timestamps()`, `enumeration`, `date_time`. On MySQL, InnoDB creates an index for a foreign key itself; on PostgreSQL and SQLite, `constrained()` adds no index, so add `table.index(..)` for the column when no existing index already covers it (`data-indexes-and-migrations` in `laravel-rust-best-practices`). On MySQL and MariaDB, DDL is not transactional: keep one table change per migration
-- **`migrate:fresh` drops the tables**, including ones Laravel did not create; on PostgreSQL see `<docs>/migrations.md` (Rebuilding the database) for what else it drops
+- **`migrate:fresh` drops the tables and their rows**, including ones Laravel did not create, so run it only on a local or test database; on PostgreSQL see `<docs>/migrations.md` (Rebuilding the database) for what else it drops
 
 ## Incorrect
 

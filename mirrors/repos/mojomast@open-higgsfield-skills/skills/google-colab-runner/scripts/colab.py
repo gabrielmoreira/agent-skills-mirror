@@ -27,7 +27,7 @@ import comfy_client  # noqa: E402
 GPUS = json.load(open(os.path.join(REF, "gpu-tiers.json")))
 MODELS = json.load(open(os.path.join(REF, "models.json")))["files"]
 NODES = json.load(open(os.path.join(REF, "custom-nodes.lock.json")))
-FILE_ROLES = ("image", "last_image", "video", "audio", "voice", "mask")
+FILE_ROLES = ("image", "image2", "ref_image", "last_image", "video", "audio", "voice", "mask")
 TEARDOWN_SENTINEL = "gcr_teardown_request.txt"
 
 
@@ -51,7 +51,9 @@ def tier_for(vram, wanted):
 
 
 def download_bytes(model_files):
-    return sum((MODELS.get(f) or {}).get("bytes") or 0 for f in model_files)
+    # files with no recorded size are priced pessimistically, so the compute-unit estimate never comes out low
+    guess = {"diffusion_models": 21e9, "text_encoders": 20e9, "checkpoints": 7e9}
+    return sum(e.get("bytes") or guess.get(e.get("dir", "").split("/")[0], 1e9) for e in (MODELS.get(f) or {} for f in model_files))
 
 
 def estimate(m, gpu=None, cu_per_hour=None, model_files=None, tier=None):
@@ -86,6 +88,7 @@ def wf_path(rid):
 
 
 def used_routes(m):
+    blocked = {rid for rid in ROUTES if direct.license_check(rid, m["brief"])[0]}
     out = []
     for s in m["shots"]:
         out += [s["still"]["route"], s["video"]["route"]] + [x["route"] for x in s.get("extra", [])]
@@ -96,7 +99,7 @@ def used_routes(m):
     for rid in out:  # include fallbacks: the runtime may need them
         while rid and rid != "-" and rid in ROUTES and rid not in seen:
             seen.append(rid); rid = ROUTES[rid]["fallback"]
-    return seen
+    return [r for r in seen if r not in blocked]
 
 
 EXT = re.compile(r"\.(safetensors|gguf|pt|pth|ckpt|bin|onnx|sft)$")
@@ -131,13 +134,18 @@ def fill(rid, values):
     """Fill a route's API workflow with every non-file value. File roles are returned separately
     so the runner can upload them (or a previous job's output) at run time."""
     r = ROUTES[rid]; wf = json.load(open(wf_path(rid))); files = []
+    rmap = direct.sidecar(r).get("role_map", {})
     for role, val in values.items():
         if val is None or role not in r["inputs"]: continue
+        if isinstance(val, str): val = rmap.get(role, {}).get(val, val)
         if role in FILE_ROLES:
             files.append({"role": role, "targets": r["inputs"][role], "from": val}); continue
         for t in r["inputs"][role]:
             nid, _, inp = t.rpartition(".")
             wf[nid].setdefault("inputs", {})[inp] = val
+    for role, ts in direct.sidecar(r).get("unset", {}).items():
+        if values.get(role) is None:
+            for t in ts: nid, _, inp = t.rpartition("."); wf[nid]["inputs"].pop(inp, None)
     loc = direct.placeholders(wf)
     if loc:
         fills = dict(direct.sidecar(r).get("placeholders", {}))
@@ -169,10 +177,12 @@ def build_jobs(m0, tier, mdir):
     for s in m["shots"]:  # tier presets are re-applied per tier
         for k in ("width", "height", "frames", "fps"):
             s["still"].pop(k, None); s["video"].pop(k, None)
-        if s["still"]["route"] == direct.TIERS[m0["tier"]]["still_route"]:
-            s["still"]["route"] = direct.TIERS[tier]["still_route"]
+        for part in ("still", "video"):
+            if s[part]["route"] == direct.TIERS[m0["tier"]][part + "_route"]:
+                s[part]["route"] = direct.TIERS[tier][part + "_route"]
     direct.apply_tier(m)
     jobs, notes, assets = [], [], set()
+    unlicensed = {rid for rid in ROUTES if direct.license_check(rid, m["brief"])[0]}
 
     def asset(v):
         if isinstance(v, str) and not v.startswith(("job:", "lastframe:")):
@@ -181,9 +191,10 @@ def build_jobs(m0, tier, mdir):
         return v
 
     def add(jid, rid, vals, kind, shot=None):
-        r2 = first_ready(rid, set())
+        r2 = first_ready(rid, unlicensed)
+        if rid in unlicensed: notes.append(f"{jid}: {rid} -> {r2}: {direct.license_check(rid, m['brief'])[0][0]}")
         if not r2:
-            notes.append(f"{jid}: route {rid} has no API workflow (UI template only); skipped"); return None
+            notes.append(f"{jid}: route {rid} has no usable API workflow; skipped"); return None
         vals = {k: (asset(v) if k in FILE_ROLES else v) for k, v in vals.items()}
         wf, files, left = fill(r2, vals)
         if left:
@@ -200,17 +211,13 @@ def build_jobs(m0, tier, mdir):
         last = None; still_img = img
         if s.get("chain_from"):
             prev = f"job:{s['chain_from']}_video"
-            if "last_image" in ROUTES.get(vd["route"], {}).get("inputs", {}): img, last = f"lastframe:{prev[4:]}", img
+            if "last_image" in ROUTES.get(first_ready(vd["route"], unlicensed), {}).get("inputs", {}): img, last = f"lastframe:{prev[4:]}", img
             else: img = f"lastframe:{prev[4:]}"
-        r_v = first_ready(vd["route"], set())
+        r_v = first_ready(vd["route"], unlicensed)
         sc = direct.sidecar(ROUTES[r_v]) if r_v else {}
-        if sc.get("fps"):  # Wan-family graphs: own fps + 4n+1 frames (mirrors direct.py video_one)
-            step = 4 if sc.get("frame_rule") == "4n+1" else 8
-            vd["fps"] = sc["fps"]; vd["frames"] = step * math.ceil(s["duration_s"] * sc["fps"] / step) + 1
-        if sc.get("duration_placeholder"):
-            vd.setdefault("params", {}).setdefault(sc["duration_placeholder"], str(max(2, round(s["duration_s"]))))
+        direct.fit_model(vd, sc, s, m["brief"]["aspect"])
         vseed = vd.get("seed") or 5000 + int(re.sub(r"\D", "", sid)[:2] or 0) * 11
-        vals = {"image": img, "last_image": last, "prompt": vd.get("prompt", ""), "seed": vseed, "width": vd["width"],
+        vals = {"image": img, "last_image": last, "prompt": direct.model_prompt(vd.get("prompt", ""), sc, s, vd["frames"] / (vd.get("fps") or 24)), "seed": vseed, "width": vd["width"],
                 "height": vd["height"], "frames": vd["frames"], "strength1": vd.get("strength1"), "strength2": vd.get("strength2"),
                 "fps": vd.get("fps"), "negative": ""}
         vals.update(vd.get("params") or {})
@@ -220,8 +227,8 @@ def build_jobs(m0, tier, mdir):
             add(f"{sid}_extra{i+1}", x["route"], {**x.get("params", {}), **src}, "extra", sid)
     au = m["audio"]
     if au.get("voiceover"):
-        text = " ".join(x["narration"] for x in m["shots"] if x.get("narration"))
-        add("voiceover", au["voiceover"]["route"], {"text": text, "seed": au["voiceover"].get("seed") or 7, **au["voiceover"].get("params", {})}, "audio")
+        for x in m["shots"]:  # one file per line, like direct.py, so each line can sit on its own shot
+            if x.get("narration"): add(f"vo_{x['id']}", au["voiceover"]["route"], {"text": x["narration"], "seconds": 120, "seed": au["voiceover"].get("seed") or 7, **au["voiceover"].get("params", {})}, "audio")
     if au.get("music") and not (au["music"].get("params") or {}).get("file"):
         add("music", au["music"]["route"], {"seconds": m["brief"]["length_s"] + 2, "seed": au["music"].get("seed") or 11, **au["music"].get("params", {})}, "audio")
     for i, fx in enumerate(au.get("sfx", [])):
@@ -417,6 +424,9 @@ def ingest(mpath, src):
                 s[part].setdefault("attempts", []).append({"n": len(s[part]["attempts"]) + 1, "route": j["route"], "seed": j.get("seed"),
                                                            "file": f, "verdict": "unjudged", "source": "google-colab package run"})
                 n += 1
+        j = state["jobs"].get(f"vo_{s['id']}"); vo = m["audio"].get("voiceover")
+        if vo and j and j.get("status") == "done" and j.get("files") and not any(x["shot"] == s["id"] for x in vo.setdefault("lines", [])):
+            vo["lines"].append({"shot": s["id"], "file": os.path.relpath(os.path.join(dst, j["files"][0]), mdir), "seconds": None}); n += 1
     m["log"].append({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "event": "google_colab_ingest", "detail": {"files": n, "tier": state.get("tier")}})
     json.dump(m, open(mpath, "w"), indent=1)
     print(f"ingested {n} outputs as unjudged attempts. Judge them with still-qa / shot-qc, then run direct.py run for continuity onward.")

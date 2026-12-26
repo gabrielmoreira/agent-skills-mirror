@@ -225,8 +225,10 @@ a site has both, and a site with both may ask once for each. `site logout` forge
 
 **Opening a site in Desktop.** Approving the code connects this computer for sharing and sync. The site's tabs
 in Desktop have their own sign-in. If signing in redirects to an external provider, Desktop opens the site's
-sign-in page in your browser. Continue with your account there to open the site or artifact in the browser.
-The Desktop tab stays signed out. If the site offers a sign-in that stays on the site, you can use it in the tab.
+Desktop confirmation page in your system browser so you can use your existing browser account (or sign in there),
+then hands a single-use PKCE code back to Desktop so the tab signs in and opens the artifact. On older sites that
+do not yet support the browser handoff, Desktop opens a dedicated sign-in window to complete the flow and then
+reloads the tab. If the site offers a sign-in that stays on the site, you can use it directly in the tab.
 
 ### Sites in Desktop
 

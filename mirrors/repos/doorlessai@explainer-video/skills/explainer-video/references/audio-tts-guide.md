@@ -2,7 +2,7 @@
 
 ## 1. Voiceover Options
 1. **Built-in Free Neural TTS (`core/audio/tts_align.py`)**:
-   - Uses `edge-tts` (`en-US-ChristopherNeural`, `en-US-AriaNeural`, `zh-CN-YunxiNeural`, `zh-CN-XiaoxiaoNeural`) with word-boundary timestamp extraction to output `48kHz` stereo WAV + aligned `captions.json` + `.srt`.
+   - Uses `edge-tts` (`en-US-ChristopherNeural`, `en-US-AriaNeural`, `zh-CN-YunxiNeural`, `zh-CN-XiaoxiaoNeural`, `pt-BR-AntonioNeural`, `pt-BR-FranciscaNeural`) with word-boundary timestamp extraction to output `48kHz` stereo WAV + aligned `captions.json` + `.srt`.
    - Automatically falls back to offline local synthesis (`say` on macOS or WPM-paced silent timing cues) when offline. The fallback prints a warning, and `captions.json` names the `engine`, the `voice` that was really used (`null` for a silent track) and the `fallbackReason`.
    - `build-film.mjs` shows the same warning and returns `voiceEngine` and `voice`. Add `--require-voice` to stop the build unless the film has the neural voice.
    - To keep the voice on the picture, give `narration` as a list: `[{ at: 0.2, text: "..." }, { at: 3.7, text: "..." }]`. Each line starts at `at` seconds in the film, and the `.srt` follows. The build stops when a line is still being spoken at the start of the next one or at the end of the film, and says by how much. The offline voice has its own speed, so its long lines are cut with a warning instead. The same list works with `tts_align.py --lines-file lines.json`; its times are film times, so mix it with `--voice-offset 0`.

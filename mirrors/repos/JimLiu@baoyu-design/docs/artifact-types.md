@@ -141,6 +141,26 @@ stays disabled until the hand-over finishes. Refreshing the page or switching ar
 When you hand an empty artifact to a local session, the agent gets your brief and instructions for taking over.
 Your message in Ask history shows just the brief, even in a new tab.
 
+### Choosing who gets a comment
+
+In every type, the agent's name beside **Send to** in a comment, a reply or an edit is a menu. It lists the session that
+has the artifact now, the other sessions on this computer, and your agent apps for a new session. Picking one checks
+**Send to** and, for a new session of an app that lists its models, lets you pick the model beside the note under the box.
+Nothing changes until you send the comment.
+
+- **An artifact is with one session at a time.** Sending moves the whole artifact, not just this comment: the comments
+  that still wait go along, later ones go there too, and the session it leaves gets nothing more from the page. To move
+  it back, pick that session the same way.
+- **Some apps start by themselves, others need one Return.** An app that cannot be started from outside, such as Claude
+  Desktop or Codex, opens with the message typed in: press Return there once. Until it takes the artifact, the comment
+  says it is waiting, with **Open it again** and **Choose another**.
+- **When it does not work**, the comment is not sent: your words stay in the box with the reason under it, and the artifact
+  stays where it was. Send again, or pick another.
+
+For a comment already written, use the same menu in the card's header: pick a session and send, with or without words of
+your own. **Send all** in the All comments panel has it too. The menu is for your own artifacts on this computer; it is
+not on a site, a shared page or a snapshot.
+
 ### Editors that use your own AI model
 
 A built-in editor can ask the model sources you set up on this computer (the Shell's AI models panel), the same way a

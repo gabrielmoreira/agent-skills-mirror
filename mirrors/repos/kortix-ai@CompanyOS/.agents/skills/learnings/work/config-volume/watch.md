@@ -2,7 +2,7 @@
 title: Config v2 watch — the alarms an agent reads during the config volume rollout
 status: alarms defined in `infra/terraform/compliance-monitoring/config-watch-alarms.tf` (plan item A4); thresholds from 7 days of prod data (A4.1, 2026-12-23)
 owner: Dimitrije
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Config v2 watch
@@ -49,6 +49,38 @@ and start are `POST /v1/{workspaces,projects}/<id>/sessions` and
 `POST /v1/{workspaces,projects}/<id>/sessions/<id>/start`. The filters match
 the logged path, not the JSON after the duration: newer API builds add
 `http_route` there, the build in prod on 2026-12-23 does not.
+
+## What the log lines mean
+
+The three error alarms count warn and error lines. The API writes a state
+that heals itself as information, so a counted line means that something did
+not heal, or that nobody expected it. A line names the storage code or the
+database code of its cause, never a statement or a value. This holds from the
+API release that contains the change of 2026-12-24; an older build also warns
+for states that heal.
+
+| Line | Level | Meaning |
+|---|---|---|
+| `[repo-sync] … storage turned folder writes away; they wait for the next pass` | info | Agents wrote at the same time. The next pass sends the files again. |
+| `[repo-sync] … storage keeps turning folder writes away; the files are not synced` | warn | The same for 15 minutes. `codes` says why. |
+| `[repo-sync] …` a stopped pass, storage or GitHub does not answer | info, warn from attempt 3 | One missed answer heals. An `unexpected` stop warns at once. |
+| `[drives] session …: folders not attached yet` | info, warn when it stays | A folder the session may use is not mounted yet. Nobody holds a folder too much. |
+| `[drives] REVOCATION: session … lost folders its box still holds` | warn, then error | Access was removed and the mount is still there. The API refuses the session's turns meanwhile. |
+| `[drives] REVOCATION: stopping the box of session …` | warn | The folder did not leave the box for 5 minutes, so the box stops (stop reason `folder_access_lost`). |
+| `[drives] the mount pass of … did not end within the prompt's budget`, `… lost the box's lease to another pass` | info | Another pass, or the drive worker, finishes the work. |
+| `[config-releases] archive busy; the box asks again`, `… session tree still building; the box asks again` | info | The reason of a 503 the box retries. A steady run of them says the build queue is too small. |
+| `[config-git-export] … export failed (tip_moved)` | info | The branch moved during the push. The next tick exports again. Every other code warns. |
+
+Two answers to know when `config-5xx-rate` moves:
+
+- The files of a session's own folder answer 409
+  `workspace_volume_sync_pending` with `Retry-After` while the box stops or
+  wakes. They answered 503 before. A 503 there is a storage failure, and a
+  `[workspace-volume]` line names its code. No alarm counts that prefix: search
+  for it.
+- The 503 of a busy archive and of a session tree that is still building still
+  count in `config-5xx-rate`. Look for the two information lines above before
+  you call it an outage.
 
 ## Commands
 

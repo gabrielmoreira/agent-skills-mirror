@@ -413,7 +413,7 @@ The site keeps the types people publish (`open-artifacts types publish`) and run
 
 | Path | Served by |
 | --- | --- |
-| `/_open-artifacts/**` (the editors, the Shell's and home page's files, `support.js`) | The platform, from static assets, before the Worker runs. `dist/assets/_headers` adds `nosniff`, and a year's cache for the hashed Shell and home files. |
+| `/_open-artifacts/**` (the editors, the Shell's and home page's files, `support.js`) | The platform, from static assets, before the Worker runs. `dist/assets/_headers` adds `nosniff`, a year's immutable cache for the hashed Shell, home, frame and editor bundles, and `no-cache` for unhashed editor assets. |
 | `/_open-artifacts/shell/index.html` | The Worker (`run_worker_first`), which answers 404. It is a template: the Shell is served with its boot at `/a/<id>`. |
 | `/_open-artifacts/**` files that do not exist | The Worker, which answers 404. |
 | `/api/open-artifacts.link.*`, `/link/device` | The Worker: the Link API (the core's routes over the artifact objects) and the computer-approval page. The Link's event stream is forwarded to the site hub. |

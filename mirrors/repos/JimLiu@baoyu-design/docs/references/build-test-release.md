@@ -108,10 +108,13 @@ is resolved from the build's working directory. See
 
 ```bash
 npm run typecheck                     # tsc -p tsconfig.json
-npm test                              # node --test across packages/*, plugins/dsh, plugins/pi, plugins/opencode, plugins/omp, plugins/doubao, plugins/hermes, plugins/zcode, plugins/orca, examples/host-plugins, examples/harness-node, examples/harness-stdio, scripts
-npm run check                         # typecheck + unit tests
+npm test                              # scripts/run-tests.mjs across packages/*, plugins/*, examples/*, scripts (shared-process pure pool + process-isolated pool)
+npm run test:unit                     # Shared-process pure unit pool only
+npm run test:integration              # Process-isolated stateful, server, Chrome and subprocess tests only
+npm run test:packaging                # No-browser packaged plugin and runtime lifecycle E2E suites (agents, doubao, grok-bot, minimax, dsh-quit, watch-exit, legacy-runtime)
+npm run check                         # typecheck + unit/integration tests
 npm run e2e                           # Full E2E suite (requires npm run build first)
-npm run e2e -- --only slides,docs     # Run selected E2E suites
+npm run e2e -- --only slides,docs     # Run selected E2E suites (docs brings docs-2/docs-3; design brings design-2/design-3; motion brings motion-2; slides brings slides-2 to slides-8)
 npm run e2e -- --no-browser           # Skip Chrome DevTools checks (E2E_BROWSER=0)
 npm run e2e -- --keep                 # Keep temp artifact directories and print their paths
 npm run e2e -- --concurrency 4        # Suites at once (default: half the cores, 2 to 8; longest suites start first)
@@ -125,7 +128,6 @@ npm run e2e -- --only harness-compat  # Agent-app hosts built from examples/harn
 npm run e2e -- --only type-packages   # Two daemons in two temporary homes: pack on one, install and open on the other, import back
 npm run e2e -- --only legacy-runtime  # The harness-kit and daemon of v0.22.0 (from git) update onto the bridge package and start it
 npm run e2e -- --only page-sample,page-sample-harness,page-sample-usage,sheets-sample,page-mcp,host-sample   # Model calls and connectors: fake model endpoints and fake apps, no real model
-npm run e2e -- --only media           # Speech, transcripts, pictures, music, sound effects and video through the `media` action, the routes Settings uses and `open-artifacts media`: a fake command source, no service, no key (needs `npm run build`)
 npm run e2e -- --only home-media      # Settings → Models' Media group in Chrome: add an own-program source (the fake), test each kind, make it the default, move pictures to another; no key in the page or its answers
 npm run test:sea                      # Build and run the single executable with no node on PATH (not in npm test or e2e)
 ```
@@ -216,8 +218,9 @@ CI and release workflows use `actions/checkout@v7` and `actions/setup-node@v7`, 
 
 Check (`.github/workflows/ci.yml`) and Check (Windows) (`.github/workflows/ci-windows.yml`) run `npm ci`,
 `npm run build` and `npm run check` on Node 24 for every pull request and push to `main`. Ubuntu then runs
-`node scripts/build-skill.mjs` and `node scripts/build-npm.mjs` to stage the packages locally. This exercises
-TypeScript declaration generation, which the workspace's `noEmit` type check skips. It also has a Postgres server and
+`node scripts/build-skill.mjs`, `node scripts/build-npm.mjs` (exercising TypeScript declaration generation, which the
+workspace's `noEmit` type check skips) and `npm run test:packaging` (the no-browser packaged plugin and runtime
+lifecycle suites). It also has a Postgres server and
 Azurite (Microsoft's Blob Storage emulator) beside it, named by `OA_TEST_DATABASE_URL` and `OA_TEST_BLOB_URL`: the
 host's catalog tests run on a real Postgres too, and its hand-over and storage tests run at all. Without the variables,
 as on Windows, those parts are skipped; the catalog's own tests still run on Postgres in WebAssembly (PGlite). To run

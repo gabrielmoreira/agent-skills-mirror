@@ -13,12 +13,12 @@ side panel](#in-a-side-panel).
 
 In a browser, the library, Settings and the toolbar around each artifact follow the browser language.
 Portuguese (`pt`, including `pt-BR` and `pt-PT`) uses Brazilian Portuguese, Chinese (`zh`) uses Simplified Chinese,
-and other languages use English. An editor opens in the browser's language too, when it has it: Slides, Design, Data,
+Korean (`ko`) uses Korean, and other languages use English. An editor opens in the browser's language too, when it has it: Slides, Design, Data,
 Whiteboard and Motion include Chinese, Portuguese and about thirty other languages; Design systems include Simplified
-and Traditional Chinese, Portuguese and nine others. Docs and Sheets include Simplified Chinese.
+and Traditional Chinese, Portuguese and nine others. Docs and Sheets include Simplified Chinese and Korean.
 
-To use another language than the browser's, choose it in **Settings → Language**: English, Simplified Chinese or
-Brazilian Portuguese, for the home page, the toolbar and the editors. On your computer it is also `open-artifacts config
+To use another language than the browser's, choose it in **Settings → Language**: English, Simplified Chinese,
+Brazilian Portuguese or Korean, for the home page, the toolbar and the editors. On your computer it is also `open-artifacts config
 set language zh-CN` (`config unset language` follows the browser again); on a site, the browser remembers it. To give
 one artifact's editor any language it has, add `?lang=ja-JP` to its address. Your content stays as written.
 
@@ -75,9 +75,13 @@ paste into any agent's chat instead of using the form, such as `/open-artifacts 
 form as you fill it in, and leaves files behind: attach them in the chat.
 
 **On the right is what it takes to start:** your material (paste a link or text, or drop files), **What to make** when
-the template offers several, the **Language**, and **Anything else** for what you want in your own words. Choices that
-work as they are wait under **More options**, which says what they are set to. **What the agent is given**, closed, is
-everything you filled in as one prompt. It changes as you type, and the agent gets exactly that text.
+the template offers several (defaulting to **Auto** so the agent decides unless you pick one), the **Language**, and
+**Anything else** for what you want in your own words. Optional choices wait under **More options** (defaulting to
+**Auto** unless you pin one down), alongside the remembered **Include Open Artifacts template attribution and repo links**
+toggle (synced with **Settings → Types** and `templateAttribution` in `settings.json`; unchecking it remembers the
+preference across templates and conversations, and adds an omit line to copied prompts). **What the agent is given**, closed, is one prompt carrying only what you filled in
+or selected—options left on **Auto** are omitted so the agent judges for itself. It changes as you type, and the agent
+gets exactly that text.
 
 **Hand to**, at the foot, is who does the work. Its menu lists who can take it on this computer, by how much is left for
 you to do:

@@ -104,16 +104,14 @@ function labelTrace(trace: Trace, all: readonly Trace[], labels: ReadonlyMap<str
     reason: outputs.map(output => output.reason).join('; '), notes: outputs.map(output => output.notes).join('; '),
     evidence: outputs.flatMap(output => output.evidence), key_ranges: outputs.flatMap(output => output.key_ranges) };
 }
-export interface LabelWrite { path: string; label: Label }
-// Return every new decision for the caller to persist beside its trace before cloud upload.
+// Every new decision is saved beside its trace as soon as it is made: a run that stops halfway keeps the labels it paid for.
 // With `labelerOn` false no CLI runs: each pending session is kept with an unknown outcome, the same
 // shape a failed labeler leaves, so the upload can still send it.
 export function labelHalf(store: string, runId: string, half: Harness | null, cli: Cli | null, traces: readonly Trace[],
-  backend: Backend, log: string[], allTraces: readonly Trace[] = traces, labelerOn = true): { labels: Map<string, Label>; writes: LabelWrite[] } {
+  backend: Backend, log: string[], allTraces: readonly Trace[] = traces, labelerOn = true): Map<string, Label> {
   const working = readLabels(store);
   const targets = labelPaths(store);
   const labels = new Map<string, Label>();
-  const writes: LabelWrite[] = [];
   const settings = loadLocalSettings(store, log);
   const pending = traces.filter(item => (half === null || item.agent_id === half) && !working.get(traceKey(item))?.decision)
     .map(trace => ({ trace, priority: eventLines(trace).size }))
@@ -127,7 +125,7 @@ export function labelHalf(store: string, runId: string, half: Harness | null, cl
     let label: Label;
     if (!labelerOn) {
       label = { decision: 'keep', outcome: 'unknown', reason: 'labeler-off', evidence: [], key_ranges: [], labeled_by: '', model: '' };
-      writes.push({ path, label });
+      writeJson(path, label);
       labels.set(key, label); working.set(key, label);
       continue;
     }
@@ -144,10 +142,12 @@ export function labelHalf(store: string, runId: string, half: Harness | null, cl
       if (!(error instanceof BackendError) && !(error instanceof CeilingReached)) throw error;
       const reason = error instanceof BackendError ? error.reason : error.ceiling;
       label = { decision: 'keep', outcome: 'unknown', reason, evidence: [], key_ranges: [], labeled_by: selectedCli, model: '' };
-      log.push(`${trace.trace_id}: ${label.reason}; labeler_${selectedCli}`);
+      // The message adds the detail, which can hold a piece of the answer: it goes to the log, never into the label, whose reason is uploaded.
+      const why = error instanceof BackendError ? error.message.replace(/\s+/g, ' ').slice(0, 230) : reason;
+      log.push(`${trace.trace_id}: ${why}; labeler_${selectedCli}`);
     }
-    writes.push({ path, label });
+    writeJson(path, label);
     labels.set(key, label); working.set(key, label);
   }
-  return { labels, writes };
+  return labels;
 }

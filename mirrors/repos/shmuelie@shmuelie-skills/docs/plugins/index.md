@@ -1,6 +1,6 @@
 ---
 title: Plugins
-description: Browse all 14 focused GitHub Copilot CLI plugins and 51 reusable skills in the Shmuelie Copilot Skills marketplace.
+description: Browse all 14 focused GitHub Copilot CLI plugins and 52 reusable skills in the Shmuelie Copilot Skills marketplace.
 ---
 
 # Plugins
@@ -15,7 +15,7 @@ skill ownership.
 | [`shmuelie-ci`](shmuelie-ci.md) | 3 | Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners |
 | [`shmuelie-copilot`](shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
 | [`shmuelie-data`](shmuelie-data.md) | 1 | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
-| [`shmuelie-devenv`](shmuelie-devenv.md) | 3 | Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis |
+| [`shmuelie-devenv`](shmuelie-devenv.md) | 4 | Shell/WSL reliability, user-mode Windows OpenSSH over Dev Tunnels, local .NET MCP servers, and read-only threat-model file analysis |
 | [`shmuelie-dotnet`](shmuelie-dotnet.md) | 6 | Core .NET and C# engineering: setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts |
 | [`shmuelie-github`](shmuelie-github.md) | 5 | Issue/PR workflows, design readiness, repository administration, and releases |
 | [`shmuelie-microsoft-store`](shmuelie-microsoft-store.md) | 2 | Microsoft Store MSIX submission, Partner Center compliance, and delta listing automation |
@@ -26,11 +26,11 @@ skill ownership.
 | [`shmuelie-typescript`](shmuelie-typescript.md) | 1 | Reliable TypeScript and Node.js command-line applications |
 | [`shmuelie-winui`](shmuelie-winui.md) | 5 | WinUI 3 apps, Windows Community Toolkit, Native AOT, system-tray shells, and Windows desktop auth |
 
-Total: **51 skills** across **14 focused plugins**.
+Total: **52 skills** across **14 focused plugins**.
 
 ## Installing
 
-Install the aggregate plugin for all 51 skills:
+Install the aggregate plugin for all 52 skills:
 
 ```text
 copilot plugin install shmuelie/shmuelie-skills

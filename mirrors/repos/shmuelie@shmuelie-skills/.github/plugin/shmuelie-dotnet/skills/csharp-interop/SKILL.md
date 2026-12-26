@@ -105,6 +105,16 @@ internal partial interface IUserConsentVerifierInterop
 - Set `<IsAotCompatible>true</IsAotCompatible>` for libraries.
 - Use `<DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>` for modern interop
   (avoids the legacy marshalling layer entirely).
+- **Transitive SDK rooting & type-forwarded crypto types**: when hosting
+  reflection-heavy third-party SDKs (such as `Microsoft.DevTunnels` / SSH
+  stacks), rooting only top-level `Contracts`/`Management` assemblies is not
+  enough — also root transport/protocol assemblies instantiated via
+  `Activator.CreateInstance` and type-forwarded crypto implementations (for
+  example, `System.Security.Cryptography.ECDiffieHellmanCng`), classify
+  deterministic AOT failures (`MissingMethodException`, `TypeLoadException`,
+  `NotSupportedException`) as non-retryable, and validate real transport
+  connections in a Release Native AOT build (see `winui3-native-aot` for the
+  full UI state and retry-loop pattern).
 - WinUI 3 apps: the WindowsAppSDK auto-initializer conflicts with AOT — may need
   `<Compile Remove="**\\*AutoInitializer*.cs" />` in certain contexts.
 - COM hosting: `<EnableComHosting>true</EnableComHosting>` for COM servers.

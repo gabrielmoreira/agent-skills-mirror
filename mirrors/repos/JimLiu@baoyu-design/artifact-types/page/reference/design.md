@@ -50,8 +50,9 @@ says the layout idea. Then nothing further down uses a colour or a font that is 
 :root {
   --ground: #f7f6f2;  --surface: #ffffff;  --ink: #1d1c1a;  --ink-quiet: #66635c;
   --line: #dedbd2;    --accent: #1f6f5c;
-  --font-text: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: ui-serif, Georgia, "Songti SC", serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: ui-serif, Georgia, "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
   --step: 8px;
   color-scheme: light;
 }
@@ -62,7 +63,12 @@ says the layout idea. Then nothing further down uses a colour or a font that is 
     color-scheme: dark;
   }
 }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.55 var(--font-text); }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 16px/1.6 var(--font-text); text-autospace: normal; font-kerning: normal;
+}
+code, pre { font-family: var(--font-mono); text-autospace: no-autospace; }
+code { font-size: 0.875em; }
 ```
 
 The values above show the shape only: choose your own for the subject.
@@ -83,6 +89,9 @@ The values above show the shape only: choose your own for the subject.
 
 ## Type
 
+If a design system or existing project theme is in use, its font stacks, type scale, leading, tracking and typography
+rules take precedence over the defaults below.
+
 Fonts from another site may not load: a page runs on its own origin, a site that hosts it allows only that origin
 unless its operator opens the network, and the person may be offline. So choose between two things that always work:
 
@@ -95,10 +104,28 @@ unless its operator opens the network, and the person may be offline. So choose 
 
 Then:
 
-- A scale of four or five sizes, and keep to it. Two weights are usually enough.
-- Running text 45 to 75 characters a line (25 to 40 for Chinese or Japanese), line height about 1.5; headings tighter,
-  with `text-wrap: balance`.
-- `font-variant-numeric: tabular-nums` wherever digits sit in a column or change in place.
+- **Scale and weights.** A scale of four or five sizes, and keep to it. Two weights are usually enough (`400` and
+  `600` — weight `600` renders crisper than `700` for CJK bolding).
+- **Proximity (inner tight, outer loose).** A heading sits noticeably closer to the block it introduces than to the
+  section above it (for example `margin-block: 2.25em 0.5em` on `h2`, resetting `margin-top: 0` on the block right
+  after a heading). Use space and weight to mark sections before reaching for horizontal divider lines.
+- **Measure and leading.** Running text reads best at `45–65ch` in Latin (`line-height: 1.55–1.65`) and `30–40ic`
+  (about `640–680px` at `16px`) in Chinese or Japanese with looser leading (`line-height: 1.75–1.85`, paragraph spacing
+  about `1em`) because Han glyphs fill nearly the full em square. Wider columns want slightly taller leading; narrow
+  mobile columns slightly tighter.
+- **Size-tuned leading and tracking.** Large display headlines take tighter leading (`1.05–1.2` Latin, `1.2–1.3` CJK)
+  and subtle negative tracking in Latin (`-0.02em` to `-0.03em`), while CJK headlines stay near `0` tracking so
+  characters do not collide. Tiny uppercase labels take positive tracking (`+0.06em` to `+0.09em`).
+- **Perceived size and figures.** Inline `<code>` looks heavy at `1em`: step it down to `0.85–0.875em` with
+  `text-autospace: no-autospace`. Set `font-variant-numeric: lining-nums tabular-nums` wherever digits sit in a
+  table, tally, timer or column.
+- **Wrapping and CJK–Latin mixed typesetting.** Put `text-wrap: balance` on headings and `text-wrap: pretty` on Latin
+  prose (keep `text-wrap: wrap` on CJK prose to preserve a clean grid edge). Set `text-autospace: normal` and
+  `font-kerning: normal` on `body` so CJK–Latin and CJK–digit boundaries get an automatic 1/8 em gap without manual
+  spaces, and `hanging-punctuation: first allow-end` on CJK prose. On bilingual pages pairing a Latin web/system face
+  with local CJK faces, you can optically balance glyph size with local `@font-face` `size-adjust: 95%` (sans) or
+  `94%` (serif) scoped to CJK `unicode-range` using separate per-weight rules (`400`, `500`, `600 900`) to avoid faux
+  bold.
 - One family can do everything. If you use two, make them clearly different, one for display and one for text.
 
 ## Layout

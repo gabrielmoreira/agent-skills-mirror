@@ -34,6 +34,8 @@ Some workflows are [persistent](../getting-started/glossary.md#persistent-workfl
 | [`/unslop`](#unslop) | Review or revise UI, landing-page, or draft copy | No |
 | [`/explain`](#explain) | An interactive HTML explainer for a code change or a topic | No |
 
+The table shows the form that most hosts use. Kimi Code and Pi take `/skill:work`, OpenCode takes `@work`, and ZCode takes `$work`. In Codex, name the workflow in your message: "Run the work workflow". See [Vendor capabilities](../guide/vendor-capabilities.md) for each host.
+
 ---
 
 ## Choosing a skill or workflow {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Trigger keywords:** None. Start it with `/architecture`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Frame the decision (new architecture / review / tradeoff analysis / investment prioritization / ADR authoring) -> Select methodology via diagnostic routing -> Analyze current architecture via Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) -> Synthesize stakeholder input (only when cross-cutting enough to justify the cost) -> Produce recommendation with explicit assumptions, tradeoffs, risks, validation steps -> Hand off to `/plan` when implementation is required.
+**Steps:** Frame the decision (new architecture / review / tradeoff analysis / investment prioritization / ADR authoring) -> Select methodology via diagnostic routing -> Analyze current architecture via `oma-code` (`code_symbols`, `code_definition`, `code_references`) -> Synthesize stakeholder input (only when cross-cutting enough to justify the cost) -> Produce recommendation with explicit assumptions, tradeoffs, risks, validation steps -> Hand off to `/plan` when implementation is required.
 
 **Rules:** Do NOT write implementation code or task plans in this workflow. Hand off to `/plan` after the architecture decision. Use MCP tools throughout; do not substitute with raw file reads or grep.
 
@@ -309,7 +311,7 @@ Cloudflare's `security-audit` skill is an opt-in engine, used at one reviewed co
 
 **Trigger keywords:** None. Start it with `/debug`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Collect error info -> Reproduce (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> Diagnose root cause (Serena REPL `s.lsp.find_referencing_symbols` to trace execution path) -> Propose minimal fix (asks only when a decision is missing) -> Write a failing regression test + apply the fix -> Scan for similar patterns (may spawn debug-investigator subagent if scope > 10 files) -> Save the bug report in `.agents/results/bugs/`.
+**Steps:** Collect error info -> Reproduce (`code_search`, `code_symbols`) -> Diagnose root cause (`code_references` to trace execution path) -> Propose minimal fix (asks only when a decision is missing) -> Write a failing regression test + apply the fix -> Scan for similar patterns (may spawn debug-investigator subagent if scope > 10 files) -> Save the bug report in `.agents/results/bugs/`.
 
 **Subagent spawn criteria:** Error spans multiple domains, scan scope > 10 files, or deep dependency tracing needed.
 
@@ -362,16 +364,16 @@ Cloudflare's `security-audit` skill is an opt-in engine, used at one reviewed co
 
 ### /docs
 
-**Description:** Documentation drift detection and sync via `oma-docs`. Verify mode finds broken refs across all repo markdown (default glob `**/*.{md,mdx}`); sync mode proposes per-doc patches for docs affected by a git diff. Executes inline (no subagent spawning); all vendors invoke `oma docs` directly.
+**Description:** Documentation drift detection and sync via `oma-docs`. Verify mode finds broken refs across all repo markdown (default glob `**/*.{md,mdx}`); sync mode proposes per-doc patches for docs affected by a git diff. The `i18n` mode lists stale or missing translations, and the `lint` mode checks the style of translated docs. Executes inline (no subagent spawning); all vendors invoke `oma docs` directly.
 
 **Trigger keywords:** None. Start it with `/docs`. The keyword hook does not open this workflow from a sentence.
 
-**Steps:** Detect mode (`verify` default; `sync` when the prompt mentions sync or supplies a git diff range) -> Preflight (`command -v oma`; for sync confirm a usable diff, fall back to `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` clean, `1` broken refs) or Sync: `oma docs sync --json` against the range -> Synthesize findings under the host-LLM contract (verify: group by CRITICAL/HIGH/MEDIUM/LOW with concrete fixes; sync: draft minimal unified-diff patches) -> Present each sync patch interactively (`[y] apply [n] skip [d] show diff [s] show full proposal`; never auto-apply) -> On apply, regenerate the index via `oma docs verify --json` -> Report mode, counts by kind, and pointers to `docs/generated/doc-refs.json` / `url-drift.json`.
+**Steps:** Detect mode (`verify` default; `sync` when the prompt mentions sync or supplies a git diff range; `i18n` for stale or missing translations; `lint` for the style of translated docs) -> Preflight (`command -v oma`; for sync confirm a usable diff, fall back to `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` clean, `1` broken refs), Sync: `oma docs sync --json` against the range, i18n: `oma docs i18n --json`, or lint: `oma docs lint --json` -> Synthesize findings under the host-LLM contract (verify: group by CRITICAL/HIGH/MEDIUM/LOW with concrete fixes; sync: draft minimal unified-diff patches) -> Settle every sync patch first: a request to update the docs covers the patches in its scope; for all others and for open choices, ask (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> Record one decision for the whole run, apply the patches, and regenerate the index once via `oma docs verify --json` -> Report mode, counts by kind, and pointers to `docs/generated/doc-refs.json` / `url-drift.json`.
 
-**Rules:** Never auto-apply sync patches (per-doc `[y]` confirmation required). Never modify `.agents/` (SSOT). If `oma docs` is missing, print an install hint and exit — do not fall back to manual greps.
+**Rules:** Apply a sync patch only when the request covers it or the user approves it. The `i18n` and `lint` modes only report: translations are corrected through `oma-translation`, and only when the edits are authorized. Never modify `.agents/` (SSOT). If `oma docs` is missing, print an install hint and exit — do not fall back to manual greps.
 
 **Files read:** target markdown (`**/*.{md,mdx}` or requested glob), `git diff` for sync `changedFiles`.
-**Files written:** `docs/generated/doc-refs.json` (always regenerated by verify), `docs/generated/url-drift.json` (when URL check runs), approved doc patches (on sync `[y]`).
+**Files written:** `docs/generated/doc-refs.json` (always regenerated by verify), `docs/generated/url-drift.json` (when URL check runs), approved doc patches (on sync).
 
 **When to use:** Checking whether docs still match the codebase (broken file paths, CLI commands, config keys, env vars), or proposing doc patches after a code change.
 
@@ -466,7 +468,7 @@ In the OMA source checkout, `oma skill eval --skill oma-unslop --live` runs the 
 | Aspect | Skills | Workflows |
 |--------|--------|-----------|
 | **What they are** | Agent expertise (what an agent knows) | Orchestrated processes (how agents work together) |
-| **Location** | `.agents/skills/oma-{name}/` | `.agents/workflows/{name}.md` |
+| **Location** | `.agents/skills/oma-{name}/` | `.agents/skills/{name}/SKILL.md` (`metadata.oma-kind: workflow`) |
 | **Activation** | Host matches the skill name and, on most hosts, the description; the skill injector may add hints | Slash command. `oma-mode`, `ultrawork`, and `work` also start when a sentence calls the mode by its name |
 | **Scope** | Single-domain execution | Multi-step, often multi-agent |
 | **Examples** | "Build a React component" | "Plan the feature -> build -> review -> commit" |
@@ -494,7 +496,7 @@ oh-my-agent uses a `UserPromptSubmit` hook that runs before each user message is
 5. If informational (e.g., "what is ultrawork?"), filter it out (no workflow triggers)
 6. If the sentence calls the mode ("use ultrawork for this", "work 모드로 고쳐줘"), inject `[OMA WORKFLOW: {workflow-name}]` and tell the agent to start that workflow immediately. A sentence that only mentions the name ("ultrawork is slow", "Add a work mode toggle") triggers nothing. When several names are called, the longest one wins, then the earliest one
 7. The same call writes the persistent-mode state file. Naming the mode inside a short question still starts it (`ultrawork로 해줄래?`). A question about the mode (`What is ultrawork?`) does not
-8. The agent reads the injected tag and loads the corresponding workflow file from `.agents/workflows/`
+8. The agent reads the injected tag and loads the corresponding workflow file from `.agents/skills/{name}/SKILL.md`
 
 ### Language section convention
 
@@ -527,7 +529,7 @@ If the input matches both an explicit mode name and an informational pattern, th
 
 ### Workflows the keyword hook does not open
 
-Every workflow other than `oma-mode`, `ultrawork`, and `work` starts from its slash command. The procedure file stays in `.agents/workflows/`. `/explain` stays slash-only because "explain" is everyday vocabulary. Skill keyword hints in the same file are separate and still inject skill context.
+Every workflow other than `oma-mode`, `ultrawork`, and `work` starts from its slash command. The procedure file lives at `.agents/skills/{name}/SKILL.md` (with `disable-model-invocation: true` and `metadata.oma-kind: workflow`). `/explain` stays slash-only because "explain" is everyday vocabulary. Skill keyword hints in the same file are separate and still inject skill context.
 
 ---
 

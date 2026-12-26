@@ -114,7 +114,18 @@ session.
 </threads>
 
 <conflicts>
-When two writers change the same file at the same time, nothing is lost:
+`/drives/README.md` says whether the folders are live.
+
+**Live folders:** the last write to a file wins and no copy is saved beside it.
+
+- Change a shared file with the read, write and edit tools. They refuse to
+  replace a change you have not read: read the file again, then redo your
+  change. A shell command (`>`, `sed -i`, a script) replaces it unseen.
+- Something is missing from a file? `kortix drive history <path>` lists its
+  versions of about 7 days, a shell command's too. Print one with
+  `kortix drive cat <path> --at <id>` and put back what was lost.
+
+**Other folders:** when two writers change the same file at the same time,
 one version stays at the path and the other is saved beside it as
 `<name> (conflict <date> <time>)<ext>`. Kortix tells the user in the web app.
 
@@ -140,8 +151,9 @@ one version stays at the path and the other is saved beside it as
 | Command | What it does |
 | --- | --- |
 | `kortix drive ls [<path>]` | List a folder (default: the top of Drive) |
-| `kortix drive cat <path>` | Print a file |
-| `kortix drive put <local> <path>` | Upload a local file |
+| `kortix drive cat <path> [--at <id>] [--show-etag]` | Print a file, now or as an earlier version |
+| `kortix drive history <path>` | A file's versions (live folders; needs write in `/Project` and memory, manage elsewhere) |
+| `kortix drive put <local> <path> [--etag <etag>]` | Upload a local file; with `--etag`, never over a change you have not read |
 | `kortix drive mkdir <path>` | Create a folder |
 | `kortix drive mv <from> <to>` | Move or rename |
 | `kortix drive rm <path> [-r]` | Delete a file, or a folder with `-r` |

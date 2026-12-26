@@ -83,7 +83,7 @@ made without them and the panel says so.
 **The cover** is the picture you choose, or the first one in the text. WeChat takes no article without a cover, so a doc
 with no picture needs one. While the cover stays the same, an update uses the copy WeChat already has.
 
-**Limits:** title 32 characters, author 16, summary 120, text under 20,000 characters and under 1 MB with its formatting.
+**Limits:** title 64 characters, author 16, summary 120, text up to 50,000 characters and under 1 MB with its formatting.
 A doc over a limit is not sent, and you are told by how much. Nothing is cut off without a word.
 
 **An update** changes the same draft. Once a draft is published or deleted it cannot be updated: send a new one.

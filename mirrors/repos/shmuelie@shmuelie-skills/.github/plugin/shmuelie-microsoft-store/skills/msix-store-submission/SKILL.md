@@ -59,6 +59,29 @@ in `Package.appxmanifest`:
 - `PublisherDisplayName` mismatch — must be identical to your Partner Center account name.
 - Emitting both `Square44x44Logo.png` and `Square44x44Logo.scale-100.png` — keep the unsuffixed base filename as `scale-100` to avoid duplicate MakePri `scale-100` candidates.
 
+### App Name Availability & Reservation Holds
+When Partner Center rejects a new app name with `"The name is not available"` even
+though no public Microsoft Store listing is visible, check these verified rules:
+
+- **No generic phrase/keyword blocklist**: descriptive phrases such as `"for Windows"`
+  are allowed in app names. Disallowed characters produce a separate character-validation
+  error rather than `"The name is not available"`.
+- **Case-insensitive, whitespace-normalized `Application`-scope matching**: availability
+  checks normalize casing and whitespace across the entire `Application` scope, not just
+  live public US Store titles. A name with no public listing can still be occupied by:
+  - an unpublished draft reservation (held for **3 months**),
+  - a hidden, private-audience, direct-link, or delisted product,
+  - a secondary or localized reserved name on an existing product — inspect **Manage app
+    names** across your own apps in Partner Center, or
+  - an add-on, IAP, or bundle sharing the `Application` scope.
+- **~20-minute failed-create reservation hold**: if a previous app creation attempt
+  failed mid-flight, Partner Center can keep a temporary reservation hold for roughly
+  **20 minutes**. Wait ~20 minutes and re-check availability; Partner Center reconciles
+  and frees the name automatically without requiring support intervention.
+- **Store protocol URI**: to open the App Installer (WinGet) Product Display Page
+  directly in the Microsoft Store client, use
+  `ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1`.
+
 ## Signing Configuration
 
 ### For Store Submission
@@ -200,7 +223,10 @@ package at install time unless you strip it.
   `store/release-notes/vX.Y.Z.txt` (drafted with `scripts/New-StoreReleaseNotes.ps1`
   from `CHANGELOG.md`) and enforce **<= 1,500 characters** in CI before tagging
   a release. Reuse the exact file as both the GitHub Release body and Partner
-  Center "What's new" text.
+  Center "What's new" text. Keep the content strictly user-visible — tag build,
+  packaging, Native AOT / NAOT, manifest, `.appxsym` PDB, dependency, and CI
+  items with `<!-- internal -->` in `CHANGELOG.md` so they are omitted from
+  Store release notes.
 
 ## Solution Configuration
 
@@ -355,5 +381,5 @@ old installer's `[Code]`/registry sections for behaviors MSIX must replicate dec
 5. Set version to 4-part format (`x.y.z.0`)
 6. Build MSIX packages for each target platform
 7. Upload to Partner Center → Packages
-8. Complete Store listing (description, screenshots, age rating, etc.)
+8. Complete Store listing (user-focused description, features, captions, screenshots, release notes, age rating, etc. — omit implementation details like Native AOT / NAOT, UI frameworks, or packaging internals; keep technical notes in `notesForCertification`; see `store-listing-automation`)
 9. Submit for certification

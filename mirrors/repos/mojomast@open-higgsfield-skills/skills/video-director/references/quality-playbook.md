@@ -10,6 +10,18 @@ These are per-model prompting and graph rules that video-director applies. The s
 - **Layout and bbox nodes do nothing.** In Kara's graph, `CreateBoundingBoxes` → `Flux3LayoutPrompt` feeds only `PreviewAny`, so it does not steer the sampler. Control composition through the prompt or an edit pass.
 - Sizes are multiples of 64 at 16:9 (1024×576, 1280×704 is allowed when the still seeds LTX). Generate stills at the video's final aspect so the i2v start frame matches.
 
+## Which model, and why (checked 2026-12-25)
+| job | default | why | alternatives |
+|---|---|---|---|
+| still | FLUX 3 Klein | close behind the top open models on Artificial Analysis, runs in little VRAM, free commercial use below $5M | Ming-Image 0.2 (MIT) for text and design; FLUX.2 4B (Apache-2.0), clearly weaker; Qwen-Image-2.1 ranks higher on Arena but is research-only |
+| edit | Qwen-Image-Edit 2511, FLUX 3 Klein for identity | Apache-2.0; Klein takes a reference picture | H3-Image where licensed |
+| video | LTX-2.5 (DFR at max tier) | usable worldwide below $10M revenue, synced audio, 16 GB+ | MiniMax H3 ranks highest but is not licensed in the US, EU, UK or South Korea |
+| upscale | RelayVSR 2x | Apache-2.0, far faster than SeedVR2, retrained for generated clips | SeedVR2 for damaged footage |
+| music | ACE Music V1 Flash | whole songs, 30 languages, 8 GB | ACE-Step 1.5 |
+| voice | Chatterbox | the only voice route tested end to end here | retired upstream; see voiceover |
+
+Leaderboard positions move monthly. Re-check before changing a default, and prefer a model with a graph that validates over one with a higher score.
+
 ## LTX-2.x video (`video.i2v`, `video.i2v_se`, `video.t2v`, `vfx.swap_ltx`, `vfx.restyle`)
 - **Frame counts must be 8n+1:** `frames = 8·ceil(dur·fps/8)+1`, so 5 s at 24 fps is 121 and 4 s is 97. `direct.py validate` rejects anything else.
 - **Width and height must be multiples of 32** at the *base* (stage-1) size. The graph upsamples the latent ×2, so a 640×352 base gives a 1280×704 final (352 = 11·32). draft is 512×288, standard is 640×352, max is 768×448.
@@ -22,7 +34,11 @@ These are per-model prompting and graph rules that video-director applies. The s
 - **Video prompts describe motion only.** Give the camera move first, then what moves and how. The still already fixes the look. One action per shot.
 - **Chaining:** `chain_from` starts shot N+1 on shot N's last frame. On the `video.i2v_se` (first and last frame) route, the approved still becomes the end target. Chain within a scene, and cut between scenes.
 - VAE decode tiling is 512/64/64/16 by default. openfield's 768/64/4096/32 gives fewer seams but uses more VRAM, so it is max tier only.
+- **DFR (`video.dfr`)** is Lightricks' production recipe for LTX-2.5 and has its own fixed sigmas and strengths; the notes above on sigmas and guide strength do not apply to it. It takes no `strength1`, so keep a static shot that drifts on `video.i2v` at 1.0.
 - **License:** the LTX-2 weights are under the **Lightricks LTX-2 Community License**. That is **not an OSI-approved open-source license**: it has use and revenue conditions. Read `licenses/LTX-2-weights-LICENSE.reference.txt` before any commercial use. The graphs themselves are MIT/Apache.
+
+## MiniMax H3 (`video.h3*`, `vfx.swap`)
+Only where licensed. 17k+5 frames at 24 fps, 768 px short edge, a fixed prompt layout and no negatives. `direct.py` applies all of these from the sidecars. Dialogue goes in `<d>` tags. See `minimax-h3-video/SKILL.md`.
 
 ## Wan-family graphs (`control.*`, `camera.fun`, `video.s2v`, `video.talk_music`)
 - Use **16 fps** and **4n+1** frames (motionfield's catalog: `CAM_FRAMES = 16·duration + 1`). The camera rig renders at 832×480 for 16:9, 480×832 for 9:16 and 624×624 for 1:1. These come from the `workflows/*.defaults.json` sidecars, and `direct.py` applies them instead of the LTX rule.
@@ -38,13 +54,13 @@ Run shot-qc on every render. A freeze (at least 0.5 s, unless the shot is static
 - **still-qa judge:** a still passes when the mean is at least `caps.pass_mean` and the minimum is at least `caps.pass_min`. Issue tags drive the fix: identity goes to edit with the reference, composition goes to a re-prompt, and artifacts go to seed+1.
 
 ## Audio
-- **ACE-Step (`audio.music`):** comma tags for genre, tempo in bpm, mood and instruments. Use `[instrumental]` for no vocals. Set the duration to the cut length plus 2 s.
+- **ACE Music V1 Flash (`audio.music`) and ACE-Step (`audio.music_ace15`):** comma tags for genre, tempo in bpm, mood and instruments. Write `[instrumental]` in the manifest for no vocals; the driver turns it into the empty lyrics box Flash expects. Set the duration to the cut length plus 2 s.
 - **Stable Audio Open (`audio.sfx`):** one sound per prompt, close-mic phrasing, 5 s or less. Its weights are under the Stability AI Community License, which is not OSI. Check it before commercial use.
 - **Chatterbox (`audio.voice`, voice change):** short sentences, about 15 words per narration line, and one line per shot. Keep `exaggeration` low for narration. The weights are MIT. Voice cloning needs consent from the speaker.
 - **Lip-sync (`video.lipsync*`):** the input must be a frontal or ¾ face that is at least 25% of the frame height, with clean vocals (stems if possible). SyncNet scoring is *not* bundled, because the Oxford VGG weights are research-only.
 
 ## Post
-- **SeedVR2 upscale (`post.upscale`):** max tier only, run once on the final cut or per hero shot. It never fixes composition.
+- **RelayVSR 2x upscale (`post.upscale`):** max tier only (SeedVR2 is `post.upscale_restore`, for damaged footage), run once on the final cut or per hero shot. It never fixes composition.
 - **FILM interpolation (`post.interp`):** use it to reach 48 or 60 fps or for slow-motion. Do not interpolate across cuts.
 - **Reframe (`post.reframe`):** subject-aware crop for 9:16 and 1:1 deliverables. Plan 9:16 safe areas at the still stage.
 
@@ -55,7 +71,7 @@ Run shot-qc on every render. A freeze (at least 0.5 s, unless the shot is static
 | video retries per shot | `caps.video_retries` (0 / 1 / 2) |
 | continuity regens per join | `caps.continuity_regens` (0 / 1 / 2) |
 | hard render ceiling | `caps.max_renders`. When it is hit, the run logs `cap_hit` and stops rendering. It never silently continues |
-| GPU-minute ceiling | `target.budget.max_gpu_minutes`. Preflight downgrades the tier if the estimate exceeds it |
+| GPU-minute ceiling | the lower of `target.budget.max_gpu_minutes` and `caps.max_gpu_minutes`. Preflight downgrades the tier if the estimate exceeds it |
 | spend gate | `gates.spend: human` stops before the first paid render (Google Colab compute units, Comfy Cloud credits) |
 | still before video | no video job runs without `still.approved` |
 
@@ -63,11 +79,14 @@ The rates in direct.py (seconds per render) are **unverified placeholders**. Rep
 
 ## Open weights only
 Every route uses weights you can download and run locally. No closed or API-only models are allowed. The weights are open, but the licenses vary. Set `brief.commercial_use` and check:
-- LTX-2: Lightricks Community License (not OSI)
+Limits that `direct.py` enforces are in `model-licenses.json`. In short:
+- MiniMax H3 and H3-Image: not licensed in the US, EU, UK or South Korea; elsewhere free below $20M revenue
+- LTX-2: Lightricks Community License (not OSI), free commercial use below $10M
+- FLUX 3 Klein: FLUX Kommunity License, free commercial use below $5M
+- ACE Music V1 Flash: free, with a notice and a separate licence above $500k
 - Stable Audio Open: Stability Community License
-- FLUX.2 Klein: check the variant license on its model card (*unverified* per variant)
+- FLUX.2 Klein: 4B is Apache-2.0, 9B is non-commercial
 - insightface buffalo_l (character-swap-h3): non-commercial
-- MiniMax H3 weights: license *unverified*
 - SeedVR2, FILM, Wan 2.1, Qwen, ACE-Step and Chatterbox: see each skill's `requirements.md`
 
 ## Do not copy

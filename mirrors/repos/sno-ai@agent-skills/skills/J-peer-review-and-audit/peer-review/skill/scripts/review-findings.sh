@@ -392,4 +392,3 @@ elif cmd in ("scores", "rank"):
                     + math.sqrt(math.log(total + 1) / (used[agent] + 1)))
         print("\n".join(sorted(args, key=lambda agent: (seen.get(agent, 0), -score(agent)))))
 PY
-

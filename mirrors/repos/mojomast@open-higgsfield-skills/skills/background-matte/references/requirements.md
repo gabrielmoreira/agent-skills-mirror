@@ -61,6 +61,17 @@ BiRefNet ~2-4 GB (estimate, unverified)
 | PlateLockTemporalStabilize | bundled: assets/comfyui-platelock (TusharTechs/platelock, MIT) |
 | SaveVideo | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/birefnet_v2_transparent.api.json
+| class_type | node pack |
+|---|---|
+| GrowMask | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| InvertMask | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| JoinImageWithAlpha | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadBackgroundRemovalModel | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| RemoveBackground | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -83,3 +94,8 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | file | license |
 |---|---|
 | (none named) | |
+
+### workflows/birefnet_v2_transparent.api.json
+| file | license |
+|---|---|
+| birefnet_v2_dis5k_bf16.safetensors | Code MIT; weights built on a DINOv3 backbone with its own licence |

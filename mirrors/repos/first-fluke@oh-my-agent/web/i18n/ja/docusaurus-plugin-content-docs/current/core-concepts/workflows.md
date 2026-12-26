@@ -34,6 +34,8 @@ description: oh-my-agent のワークフローを網羅するリファレンス�
 | [`/unslop`](#unslop) | UI、ランディングページ、下書きの文章をレビューまたは改稿する | いいえ |
 | [`/explain`](#explain) | コード変更またはトピックのインタラクティブな HTML 解説 | いいえ |
 
+表は、ほとんどのホストで使う形式です。Kimi Code と Pi では `/skill:work`、OpenCode では `@work`、ZCode では `$work` を使います。Codex では「work ワークフローを実行して」のように、メッセージでワークフローの名前を伝えてください。ホストごとの違いは[ベンダーの機能](../guide/vendor-capabilities.md)を参照してください。
+
 ---
 
 ## スキルとワークフローの選び方 {#choosing-a-skill-or-workflow}
@@ -238,7 +240,7 @@ flowchart TD
 
 **トリガーキーワード：** なし。`/architecture` で開始します。キーワードフックが文からこのワークフローを開くことはありません。
 
-**ステップ：** 判断を枠付け（新しいアーキテクチャ / レビュー / トレードオフ分析 / 投資優先順位付け / ADR 作成） -> 診断ルーティングで方法を選択 -> Serena REPL（`s.lsp.get_symbols_overview`、`s.lsp.find_symbol`、`s.lsp.find_referencing_symbols`）で現在のアーキテクチャを分析 -> 必要な場合だけステークホルダーの意見を統合 -> 前提、トレードオフ、リスク、検証手順が明確な推奨案を作成 -> 実装が必要なら `/plan` に引き渡します。
+**ステップ：** 判断を枠付け（新しいアーキテクチャ / レビュー / トレードオフ分析 / 投資優先順位付け / ADR 作成） -> 診断ルーティングで方法を選択 -> `oma-code`（`code_symbols`、`code_definition`、`code_references`）で現在のアーキテクチャを分析 -> 必要な場合だけステークホルダーの意見を統合 -> 前提、トレードオフ、リスク、検証手順が明確な推奨案を作成 -> 実装が必要なら `/plan` に引き渡します。
 
 **ルール：** このワークフローで実装コードやタスク計画を書きません。アーキテクチャの判断後は `/plan` に引き渡します。MCP ツールを使い、生のファイル読み取りや grep で代替しません。
 
@@ -315,7 +317,7 @@ Cloudflare の `security-audit` スキルは、確認済みの 1 つのコミッ
 
 **トリガーキーワード：** なし。`/debug` で開始します。キーワードフックが文からこのワークフローを開くことはありません。
 
-**ステップ：** エラー情報を収集 -> Serena REPL（`s.fs.search_for_pattern`、`s.lsp.find_symbol`）で再現 -> Serena REPL の `s.lsp.find_referencing_symbols` で実行経路を追跡して根本原因を診断 -> 最小修正を提案（決定が足りないときだけ確認） -> 失敗する回帰テストを書いて修正を適用 -> 類似パターンをスキャン（10 ファイル超なら debug-investigator サブエージェントをスポーンできる） -> `.agents/results/bugs/` にバグレポートを保存します。
+**ステップ：** エラー情報を収集 -> `code_search` と `code_symbols` で再現 -> `code_references` で実行経路を追跡して根本原因を診断 -> 最小修正を提案（決定が足りないときだけ確認） -> 失敗する回帰テストを書いて修正を適用 -> 類似パターンをスキャン（10 ファイル超なら debug-investigator サブエージェントをスポーンできる） -> `.agents/results/bugs/` にバグレポートを保存します。
 
 **サブエージェントのスポーン条件：** エラーが複数ドメインにまたがる、スキャン対象が 10 ファイルを超える、または深い依存関係の追跡が必要な場合。
 
@@ -368,16 +370,16 @@ Cloudflare の `security-audit` スキルは、確認済みの 1 つのコミッ
 
 ### /docs
 
-**説明：** `oma-docs` によるドキュメントドリフトの検出と同期です。Verify はすべてのリポジトリ Markdown（デフォルトの glob は `**/*.{md,mdx}`）で壊れた参照を探し、Sync は Git 差分で影響を受けるドキュメントごとのパッチを提案します。インラインで実行し、ベンダーに関わらず `oma docs` を直接呼び出します。
+**説明：** `oma-docs` によるドキュメントドリフトの検出と同期です。Verify はすべてのリポジトリ Markdown（デフォルトの glob は `**/*.{md,mdx}`）で壊れた参照を探し、Sync は Git 差分で影響を受けるドキュメントごとのパッチを提案します。`i18n` は古くなった翻訳や不足している翻訳を一覧にし、`lint` は翻訳済みドキュメントの文体を確認します。インラインで実行し、ベンダーに関わらず `oma docs` を直接呼び出します。
 
 **トリガーキーワード：** なし。`/docs` で開始します。キーワードフックが文からこのワークフローを開くことはありません。
 
-**ステップ：** モードを検出（デフォルトは `verify`、プロンプトが sync または Git 差分範囲を含む場合は `sync`） -> 事前確認（`command -v oma`。Sync では使用可能な差分を確認し、`HEAD~1..HEAD` にフォールバック） -> Verify：`oma docs verify --json`（終了コード `0` はクリーン、`1` は壊れた参照）または Sync：範囲に対する `oma docs sync --json` -> ホスト LLM 契約に従って結果を合成（Verify は CRITICAL / HIGH / MEDIUM / LOW 別に具体的な修正、Sync は最小の unified-diff パッチ） -> Sync パッチを文書ごとに対話的に提示（`[y] apply [n] skip [d] show diff [s] show full proposal`。自動適用しない） -> 適用したら `oma docs verify --json` でインデックスを再生成 -> モード、種類別件数、`docs/generated/doc-refs.json` / `url-drift.json` の場所を報告。
+**ステップ：** モードを検出（デフォルトは `verify`、プロンプトが sync または Git 差分範囲を含む場合は `sync`、古い翻訳や不足している翻訳には `i18n`、翻訳の文体には `lint`） -> 事前確認（`command -v oma`。Sync では使用可能な差分を確認し、`HEAD~1..HEAD` にフォールバック） -> Verify：`oma docs verify --json`（終了コード `0` はクリーン、`1` は壊れた参照）、Sync：範囲に対する `oma docs sync --json`、i18n：`oma docs i18n --json`、または lint：`oma docs lint --json` -> ホスト LLM 契約に従って結果を合成（Verify は CRITICAL / HIGH / MEDIUM / LOW 別に具体的な修正、Sync は最小の unified-diff パッチ） -> まずすべての Sync パッチの扱いを決定。ドキュメント更新の依頼は、その範囲内のパッチを含む。それ以外のパッチと判断が必要な点はユーザーに確認（`[y] apply [n] skip [d] show diff [s] show full proposal`） -> 実行全体で 1 つの決定を記録し、パッチを適用して、`oma docs verify --json` でインデックスを 1 回再生成 -> モード、種類別件数、`docs/generated/doc-refs.json` / `url-drift.json` の場所を報告。
 
-**ルール：** Sync パッチを自動適用しません（文書ごとに `[y]` の確認が必要）。`.agents/`（SSOT）を変更しません。`oma docs` がない場合はインストール案内を表示して終了し、手動 grep にフォールバックしません。
+**ルール：** Sync パッチは、依頼の範囲に含まれる場合か、ユーザーが承認した場合にだけ適用します。`i18n` と `lint` は報告だけを行います。翻訳は、変更が許可されている場合にだけ `oma-translation` で修正します。`.agents/`（SSOT）を変更しません。`oma docs` がない場合はインストール案内を表示して終了し、手動 grep にフォールバックしません。
 
 **読み込むファイル：** 対象 Markdown（`**/*.{md,mdx}` または指定 glob）、Sync の `git diff` にある `changedFiles`。
-**書き込むファイル：** Verify で常に再生成する `docs/generated/doc-refs.json`、URL チェック時の `docs/generated/url-drift.json`、Sync の `[y]` で承認されたドキュメントパッチ。
+**書き込むファイル：** Verify で常に再生成する `docs/generated/doc-refs.json`、URL チェック時の `docs/generated/url-drift.json`、Sync で承認されたドキュメントパッチ。
 
 **使用すべき場合：** 壊れたファイルパス、CLI コマンド、設定キー、環境変数など、ドキュメントがコードベースと一致するか確認するとき、またはコード変更後にパッチを提案するとき。
 

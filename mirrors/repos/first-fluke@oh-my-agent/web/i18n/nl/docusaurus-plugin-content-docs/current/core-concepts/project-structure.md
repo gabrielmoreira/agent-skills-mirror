@@ -5,7 +5,7 @@ description: Een lezersgerichte kaart van een oh-my-agent-installatie met de SSO
 
 # Projectstructuur
 
-Na de installatie van oh-my-agent krijgt je project twee kernbomen: `.agents/` (de single source of truth, inclusief de coördinatiestore `.agents/state/memories/`) en runtime-integratielagen (zoals `.claude/`, `.cursor/` en `.codex/`). Als Serena als code-intelligenceprovider is gekozen, kan er ook een optionele directory `.serena/` met Serena-onboardingmemories bestaan.
+Na de installatie van oh-my-agent krijgt je project twee kernbomen: `.agents/` (de single source of truth, inclusief de coördinatiestore `.agents/state/memories/`) en runtime-integratielagen (zoals `.claude/`, `.cursor/` en `.codex/`).
 
 ---
 
@@ -163,13 +163,16 @@ your-project/
 │   │   │   └── resources/
 │   │   │       └── triz-lite.md
 │   │   │
-│   │   └── oma-scm/
-│   │       ├── SKILL.md
-│   │       └── resources/
-│   │           ├── conventional-commits.md
-│   │           ├── merge-risk.md
-│   │           ├── merge-invariants.md
-│   │           └── ...
+│   │   ├── oma-scm/
+│   │   │   ├── SKILL.md
+│   │   │   └── resources/
+│   │   │       ├── conventional-commits.md
+│   │   │       ├── merge-risk.md
+│   │   │       ├── merge-invariants.md
+│   │   │       └── ...
+│   │   │
+│   │   └── work/                      ← One such folder for each workflow
+│   │       └── SKILL.md -> ../../workflows/work.md
 │   │
 │   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
@@ -221,11 +224,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena project configuration and cache
-    └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
-        │                                 project_purpose.md, ...); legacy coordination
-        │                                 fallback for older projects
-        └── ...
+└── .serena/                           ← Older projects only: the former coordination store, still read
 ```
 
 ---
@@ -263,6 +262,8 @@ Hier staat de skillkennis. Hier staan de skilldirectories plus gedeelde `_shared
 - `SKILL.md`: Laag 1, geladen wanneer de skill wordt gerouteerd. Bevat identiteit, routering en kernregels.
 - `resources/`: Laag 2, on demand geladen. Bevat uitvoeringsprotocollen, voorbeelden, checklists, foutoplossingshandleidingen, techstacks, snippets en templates.
 - Sommige skills hebben extra subdirectories: `stack/` (de backendvariant die bij de installatie is gekozen, of referenties die `/stack-set` genereert), `variants/` (de meegeleverde stackreferenties; een skill die zonder gekozen variant is geïnstalleerd, behoudt zijn `variants/`-map en leest de bijbehorende variant) en skillspecifieke scripts/configuratie.
+
+**`{workflow}/`**: één map per workflow. De `SKILL.md` daarin is een link naar `.agents/workflows/{workflow}.md`, zodat tools die `.agents/skills/` lezen de workflow tonen. Het is geen skill.
 
 ### workflows/
 
@@ -302,7 +303,7 @@ Agentresultaatbestanden. Voltooide agenten maken ze aan met status (completed/fa
 ### mcp.json
 
 MCP-serverconfiguratie met:
-- Serverdefinities (Serena enzovoort)
+- Serverdefinities (`oma-code` enzovoort)
 - Geheugenconfiguratie: `memoryConfig.provider`, `memoryConfig.basePath`, `memoryConfig.tools` (namen van lees-, schrijf- en edit-tools)
 
 ---
@@ -359,7 +360,7 @@ De handlerbronnen zijn de SSOT in `.agents/hooks/core/` en draaien in-process vi
 
 **`scm-guard.ts`**: pure handler (`run()`) op `PreToolUse` (Bash/shell-tools) die `git add` van vermoedelijke secretbestanden weigert. Handhaaft `forbidden_patterns` minus `allowed_exceptions` uit `.agents/skills/oma-scm/config/commit-config.yaml` (ingebouwde defaults wanneer de config ontbreekt). Draait vóór `test-filter` in de keten voor claude, codex, cursor, grok, kimi, kiro en qwen, en in de opencode-bridge (`tool.execute.before` werpt een fout om te blokkeren) en pi-bridge (`tool_call` retourneert `{ block: true, reason }`); een commando met prefix `OMA_SCM_ALLOW_SECRETS=1` omzeilt de guard na expliciete gebruikersgoedkeuring. Breed stagen (`git add -A` / `git add .`) wordt opzettelijk niet geblokkeerd; die regel hangt af van toestemming van de gebruiker, die de hook niet kan waarnemen.
 
-**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `serena` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (voor Serena is dat `serena_repl`). Niet-recursieve `grep` (pipefilters, losse bestanden), `rg` als filter op een pipe, zoeken in alleen genoemde bestanden, `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit` wordt.
+**`code-intelligence-guard.ts`**: pure handler (`run()`) op `PreToolUse` die de regel "Code Search" mechanisch afdwingt. Zolang `providers.code_intelligence` naar `oma-code` (of `gortex`) wordt opgelost en `providers.code_intelligence_guard` niet `off` is, weigert de handler de native zoektools (`Grep`, `Glob` op Claude Code) en shellcommando's waarvan het eerste binary een recursieve codezoekopdracht is (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`), en noemt de weigeringsreden de providertool die in plaats daarvan moet worden gebruikt (voor `oma-code` is dat `code_search`, `code_files` of `code_symbols`). Niet-recursieve `grep` (pipefilters, losse bestanden), `rg` als filter op een pipe, zoeken in alleen genoemde bestanden, `find` zonder naampredicaat en leesacties worden nooit aangeraakt. Wordt direct na `scm-guard` geregistreerd voor claude, codex, cursor, grok, kimi, kiro en qwen; de installer voegt de matchers van de keten samen, zodat het `PreToolUse`-item van Claude `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit` wordt.
 
 **`role-guard.ts`**: pure handler (`run()`) op `PreToolUse` die een subagent binnen de grenzen van zijn rol houdt, op de hosts die de rol in het event noemen (Claude Code en Codex). De handler weigert wijzigingen aan het project door `qa-reviewer`, `design-reviewer`, `judge` en `research-explorer`, en wijzigingen aan `.agents/` door elke rol die de installatie definieert. `.agents/results/`, `.agents/state/`, de notitiemap uit `.agents/mcp.json` en bestanden buiten het project blijven toegestaan. Waar `.agents/` de bron is en niet is geïnstalleerd (`_version.json` heeft geen `mode`), mag het worden bewerkt. De guard leest de paden van de bewerkingstools en van `apply_patch`; een bestand dat een shellcommando schrijft, wordt niet gezien. `role_guard.enabled: false` zet de guard uit.
 
@@ -400,7 +401,7 @@ Installaties ouder dan oma 8.43.0 met oude entries als `bun "$CLAUDE_PROJECT_DIR
 
 ### skills/
 
-Symlinks naar `.agents/skills/`. Hierdoor zijn skills zichtbaar voor IDE's die uit `.claude/skills/` lezen, terwijl `.agents/` de single source of truth blijft.
+Symlinks naar elke skill in `.agents/skills/` en elke workflow in `.agents/workflows/`. Claude Code leest alleen deze map; `.agents/` blijft de single source of truth. De meeste andere tools lezen `.agents/skills/` zelf en hebben zo'n map niet nodig.
 
 ### agents/
 
@@ -428,8 +429,6 @@ Hier schrijven agenten hun voortgang tijdens orchestratiesessies. Dit is de cano
 
 Paden naar memorybestanden en toolnamen kun je configureren in `.agents/mcp.json` via `memoryConfig`.
 
-Serena's eigen onboardingmemories (`code_style.md`, `project_purpose.md` en vergelijkbare kennisbestanden) blijven in `.serena/memories/` en staan los van deze coördinatieartefacten.
-
 ---
 
 ## Structuur van de oh-my-agent-bronrepository
@@ -453,7 +452,7 @@ oh-my-agent/
 │   └── i18n/             ← Translated documentation pages
 ├── action/               ← GitHub Action for automated skill updates
 ├── benchmarks/           ← Benchmark harness and results
-├── integrations/         ← dsh, orca, and serena integrations
+├── integrations/         ← dsh, grok-bot, and orca integrations
 ├── docs/                 ← Translated READMEs and specifications
 ├── plugin.json / skills/ / mcp.json / com.firstfluke.oma/
 │                         ← Agent Plugins package generated from .agents/ by `oma emit` (do not edit)

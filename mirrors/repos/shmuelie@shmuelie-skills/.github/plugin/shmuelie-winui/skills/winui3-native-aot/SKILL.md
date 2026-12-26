@@ -97,9 +97,40 @@ not only during Release MSIX publishing:
 - Use source-generated `[LoggerMessage]` for structured logging.
 
 ### 5. Third-Party SDKs, Native Sidecar DLLs, YAML & WebView2
-- When an unavoidable third-party SDK uses internal reflection on its own model
-  types, scope preservation narrowly with `<TrimmerRootAssembly Include="Sdk.AssemblyName" />`
-  plus a contract/smoke test — never disable trimming globally.
+- **Root the full transitive SDK assembly graph (including type-forwarded crypto
+  types)**: when an unavoidable third-party SDK uses internal reflection
+  (`Activator.CreateInstance`, service activation, or protocol message
+  factories), rooting only top-level `Contracts` / `Management` assemblies is
+  insufficient. Root the transport and protocol implementation assemblies as
+  well — for example, with `Microsoft.DevTunnels`, omitting
+  `Microsoft.DevTunnels.Connections`, `Microsoft.DevTunnels.Ssh`, and
+  `Microsoft.DevTunnels.Ssh.Tcp` causes
+  `ActivateService<PortForwardingService>()` to throw `MissingMethodException`
+  and `SshMessage` subclasses to fail `Activator.CreateInstance` under Release
+  Native AOT. Type-forwarded cryptography implementations (such as
+  `System.Security.Cryptography.ECDiffieHellmanCng`, forwarded from
+  `System.Security.Cryptography.Cng` into `System.Security.Cryptography`) can
+  also be trimmed away unless explicitly rooted. Scope preservation narrowly
+  with `<TrimmerRootAssembly Include="Sdk.AssemblyName" />` (and targeted
+  descriptor roots where needed) plus an end-to-end Release AOT smoke test —
+  never disable trimming globally.
+- **Fatal exceptions inside infinite retry loops & false-positive active UI
+  state**: SDK connectors configured with `EnableRetry = true` and no retry cap
+  or fatal-exception filter will retry deterministic AOT/reflection failures
+  (such as `MissingMethodException`, `TypeLoadException`, or
+  `NotSupportedException`) indefinitely. When `ConnectAsync` never throws and
+  retry callbacks do not surface errors, error banners remain hidden and
+  ViewModels, filters, or tray indicators can falsely report a `Host` or
+  `Client` session as `Connected` / `Hosting` while stuck in a permanent retry
+  loop:
+  - Classify deterministic programming/AOT exceptions (`MissingMethodException`,
+    `TypeLoadException`, `MissingMemberException`, `NotSupportedException`) as
+    **non-retryable** and abort the retry loop immediately.
+  - Enforce bounded retry counts/backoff and populate observable error state on
+    every retry and disconnect callback.
+  - Keep `Connecting`, `Retrying`, `Disconnected`, and `Faulted` states
+    explicitly distinct from genuinely active `Connected` / `Hosting` states in
+    ViewModels, status filters, and tray indicators.
 - **Adjacent native sidecar DLLs**: when AOT apps depend on native broker or
   interop binaries (for example, `msalruntime.dll` for MSAL WAM), verify the
   packaging script copies those sidecar DLLs alongside the native `.exe` in
@@ -173,3 +204,7 @@ A green build is not proof that the packaged MSIX contains the AOT binary:
 3. **Crash check**: confirm the process stays responsive (`$proc.Responding`) and
    no new `.NET Runtime` or `Application Error` events appear in the Windows
    Application Event Log.
+4. **End-to-end Release AOT transport test**: exercise real network/protocol
+   connection establishment (not just Debug/JIT runs or launch-only smoke
+   checks) whenever the app hosts reflection-heavy third-party SDKs, so trimmed
+   transport/message types or crypto implementations fail fast during testing.

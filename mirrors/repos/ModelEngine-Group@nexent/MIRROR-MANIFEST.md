@@ -7,7 +7,7 @@ ref: develop
 
 # Mirror Manifest
 
-Mirror of `ModelEngine-Group/nexent` — 26 default patterns, 0 followed patterns, 90 file(s) materialized.
+Mirror of `ModelEngine-Group/nexent` — 26 default patterns, 0 followed patterns, 94 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ModelEngine-Group/nexent` — 26 default patterns, 0 followed pattern
 | Ref           | `develop` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 90 |
+| Files         | 94 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -122,33 +122,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 61 | ✓ | [`.agents/skills/nexent-test-assets/references/test-backfill.md`](.agents/skills/nexent-test-assets/references/test-backfill.md) |
 | 62 | ✓ | [`.agents/skills/nexent-test-assets/references/test-implementation.md`](.agents/skills/nexent-test-assets/references/test-implementation.md) |
 | 63 | ✓ | [`.agents/skills/nexent-test-assets/SKILL.md`](.agents/skills/nexent-test-assets/SKILL.md) |
-| 64 | ✓ | [`.claude/skills/external-memory-plugin/SKILL.md`](.claude/skills/external-memory-plugin/SKILL.md) |
-| 65 | ✓ | [`.claude/skills/prompts-writing/examples.md`](.claude/skills/prompts-writing/examples.md) |
-| 66 | ✓ | [`.claude/skills/prompts-writing/references/best-practices.md`](.claude/skills/prompts-writing/references/best-practices.md) |
-| 67 | ✓ | [`.claude/skills/prompts-writing/references/templates.md`](.claude/skills/prompts-writing/references/templates.md) |
-| 68 | ✓ | [`.claude/skills/prompts-writing/SKILL.md`](.claude/skills/prompts-writing/SKILL.md) |
-| 69 | ✓ | [`.claude/skills/skill-creator/SKILL.md`](.claude/skills/skill-creator/SKILL.md) |
-| 70 | ✓ | [`.cursor/rules/backend/app_layer_rules.mdc`](.cursor/rules/backend/app_layer_rules.mdc) |
-| 71 | ✓ | [`.cursor/rules/backend/database_layer_rules.mdc`](.cursor/rules/backend/database_layer_rules.mdc) |
-| 72 | ✓ | [`.cursor/rules/backend/service_layer_rules.mdc`](.cursor/rules/backend/service_layer_rules.mdc) |
-| 73 | ✓ | [`.cursor/rules/copyright_header.mdc`](.cursor/rules/copyright_header.mdc) |
-| 74 | ✓ | [`.cursor/rules/english_comments.mdc`](.cursor/rules/english_comments.mdc) |
-| 75 | ✓ | [`.cursor/rules/environment_variable.mdc`](.cursor/rules/environment_variable.mdc) |
-| 76 | ✓ | [`.cursor/rules/frontend/component_layer_rules.mdc`](.cursor/rules/frontend/component_layer_rules.mdc) |
-| 77 | ✓ | [`.cursor/rules/frontend/frontend_overview_rules.mdc`](.cursor/rules/frontend/frontend_overview_rules.mdc) |
-| 78 | ✓ | [`.cursor/rules/frontend/hook_layer_rules.mdc`](.cursor/rules/frontend/hook_layer_rules.mdc) |
-| 79 | ✓ | [`.cursor/rules/frontend/page_layer_rules.mdc`](.cursor/rules/frontend/page_layer_rules.mdc) |
-| 80 | ✓ | [`.cursor/rules/frontend/service_layer_rules.mdc`](.cursor/rules/frontend/service_layer_rules.mdc) |
-| 81 | ✓ | [`.cursor/rules/frontend/type_layer_rules.mdc`](.cursor/rules/frontend/type_layer_rules.mdc) |
-| 82 | ✓ | [`.cursor/rules/frontend/ui_standards_rules.mdc`](.cursor/rules/frontend/ui_standards_rules.mdc) |
-| 83 | ✓ | [`.cursor/rules/pytest_unit_test_rules.mdc`](.cursor/rules/pytest_unit_test_rules.mdc) |
-| 84 | ✓ | [`.cursor/rules/test_asset_rules.mdc`](.cursor/rules/test_asset_rules.mdc) |
-| 85 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 86 | ✓ | [`doc/docs/en/integration/integration-in/skills.md`](doc/docs/en/integration/integration-in/skills.md) |
-| 87 | ✓ | [`doc/docs/zh/integration/integration-in/skills.md`](doc/docs/zh/integration/integration-in/skills.md) |
-| 88 | ✓ | [`docs/agentos.md`](docs/agentos.md) |
-| 89 | ✓ | [`test-e2e/infra/assets/skills/SKILL.md`](test-e2e/infra/assets/skills/SKILL.md) |
-| 90 | ✓ | [`test-e2e/infra/assets/tool-fastpath/skill/SKILL.md`](test-e2e/infra/assets/tool-fastpath/skill/SKILL.md) |
+| 64 | ✓ | [`.agents/skills/nexent-user-guide/agents/openai.yaml`](.agents/skills/nexent-user-guide/agents/openai.yaml) |
+| 65 | ✓ | [`.agents/skills/nexent-user-guide/references/screenshots.md`](.agents/skills/nexent-user-guide/references/screenshots.md) |
+| 66 | ✓ | [`.agents/skills/nexent-user-guide/references/tasks.md`](.agents/skills/nexent-user-guide/references/tasks.md) |
+| 67 | ✓ | [`.agents/skills/nexent-user-guide/scripts/capture.cjs`](.agents/skills/nexent-user-guide/scripts/capture.cjs) |
+| 68 | ✓ | [`.agents/skills/nexent-user-guide/SKILL.md`](.agents/skills/nexent-user-guide/SKILL.md) |
+| 69 | ✓ | [`.claude/skills/external-memory-plugin/SKILL.md`](.claude/skills/external-memory-plugin/SKILL.md) |
+| 70 | ✓ | [`.claude/skills/prompts-writing/examples.md`](.claude/skills/prompts-writing/examples.md) |
+| 71 | ✓ | [`.claude/skills/prompts-writing/references/best-practices.md`](.claude/skills/prompts-writing/references/best-practices.md) |
+| 72 | ✓ | [`.claude/skills/prompts-writing/references/templates.md`](.claude/skills/prompts-writing/references/templates.md) |
+| 73 | ✓ | [`.claude/skills/prompts-writing/SKILL.md`](.claude/skills/prompts-writing/SKILL.md) |
+| 74 | ✓ | [`.claude/skills/skill-creator/SKILL.md`](.claude/skills/skill-creator/SKILL.md) |
+| 75 | ✓ | [`.cursor/rules/backend/app_layer_rules.mdc`](.cursor/rules/backend/app_layer_rules.mdc) |
+| 76 | ✓ | [`.cursor/rules/backend/database_layer_rules.mdc`](.cursor/rules/backend/database_layer_rules.mdc) |
+| 77 | ✓ | [`.cursor/rules/backend/service_layer_rules.mdc`](.cursor/rules/backend/service_layer_rules.mdc) |
+| 78 | ✓ | [`.cursor/rules/copyright_header.mdc`](.cursor/rules/copyright_header.mdc) |
+| 79 | ✓ | [`.cursor/rules/english_comments.mdc`](.cursor/rules/english_comments.mdc) |
+| 80 | ✓ | [`.cursor/rules/environment_variable.mdc`](.cursor/rules/environment_variable.mdc) |
+| 81 | ✓ | [`.cursor/rules/frontend/component_layer_rules.mdc`](.cursor/rules/frontend/component_layer_rules.mdc) |
+| 82 | ✓ | [`.cursor/rules/frontend/frontend_overview_rules.mdc`](.cursor/rules/frontend/frontend_overview_rules.mdc) |
+| 83 | ✓ | [`.cursor/rules/frontend/hook_layer_rules.mdc`](.cursor/rules/frontend/hook_layer_rules.mdc) |
+| 84 | ✓ | [`.cursor/rules/frontend/page_layer_rules.mdc`](.cursor/rules/frontend/page_layer_rules.mdc) |
+| 85 | ✓ | [`.cursor/rules/frontend/service_layer_rules.mdc`](.cursor/rules/frontend/service_layer_rules.mdc) |
+| 86 | ✓ | [`.cursor/rules/frontend/type_layer_rules.mdc`](.cursor/rules/frontend/type_layer_rules.mdc) |
+| 87 | ✓ | [`.cursor/rules/frontend/ui_standards_rules.mdc`](.cursor/rules/frontend/ui_standards_rules.mdc) |
+| 88 | ✓ | [`.cursor/rules/pytest_unit_test_rules.mdc`](.cursor/rules/pytest_unit_test_rules.mdc) |
+| 89 | ✓ | [`.cursor/rules/test_asset_rules.mdc`](.cursor/rules/test_asset_rules.mdc) |
+| 90 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 91 | ✓ | [`doc/docs/en/integration/integration-in/skills.md`](doc/docs/en/integration/integration-in/skills.md) |
+| 92 | ✓ | [`doc/docs/zh/integration/integration-in/skills.md`](doc/docs/zh/integration/integration-in/skills.md) |
+| 93 | ✓ | [`test-e2e/infra/assets/skills/SKILL.md`](test-e2e/infra/assets/skills/SKILL.md) |
+| 94 | ✓ | [`test-e2e/infra/assets/tool-fastpath/skill/SKILL.md`](test-e2e/infra/assets/tool-fastpath/skill/SKILL.md) |
 
 ---
 

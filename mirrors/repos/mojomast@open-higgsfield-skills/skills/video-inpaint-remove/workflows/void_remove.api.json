@@ -1,0 +1,644 @@
+{
+ "4": {
+  "inputs": {
+   "file": "source.mp4"
+  },
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Source video (ComfyUI/input/)",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "38": {
+  "inputs": {
+   "filename_prefix": "video/VOID_pass2",
+   "format": "mp4",
+   "format.codec": "auto",
+   "codec": "auto",
+   "video": [
+    "167:165",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save Video (Pass 12",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:2": {
+  "inputs": {
+   "clip_name": "t5xxl_fp16.safetensors",
+   "type": "cogvideox",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Load CLIP",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:3": {
+  "inputs": {
+   "vae_name": "cogvideox_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Load VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:7": {
+  "inputs": {
+   "text": "",
+   "clip": [
+    "167:2",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Negative Prompt",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:136": {
+  "inputs": {
+   "cfg": 6,
+   "model": [
+    "167:143",
+    0
+   ],
+   "positive": [
+    "167:10",
+    0
+   ],
+   "negative": [
+    "167:10",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "CFGGuider (Pass 2 cfg=6)",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:138": {
+  "inputs": {
+   "scheduler": "simple",
+   "steps": 30,
+   "denoise": 1,
+   "model": [
+    "167:144",
+    0
+   ]
+  },
+  "class_type": "BasicScheduler",
+  "_meta": {
+   "title": "BasicScheduler",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:140": {
+  "inputs": {
+   "cfg": 6,
+   "model": [
+    "167:144",
+    0
+   ],
+   "positive": [
+    "167:10",
+    0
+   ],
+   "negative": [
+    "167:10",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "CFG Guider",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:141": {
+  "inputs": {
+   "noise_seed": 0
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "RandomNoise",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:31": {
+  "inputs": {
+   "width": [
+    "167:147",
+    0
+   ],
+   "height": [
+    "167:148",
+    0
+   ],
+   "length": [
+    "167:43",
+    2
+   ],
+   "batch_size": 1,
+   "optical_flow": [
+    "167:142",
+    0
+   ],
+   "video": [
+    "167:45",
+    0
+   ]
+  },
+  "class_type": "VOIDWarpedNoise",
+  "_meta": {
+   "title": "Warped Noise (from Pass 1 output)",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:35": {
+  "inputs": {
+   "noise": [
+    "167:32",
+    0
+   ],
+   "guider": [
+    "167:136",
+    0
+   ],
+   "sampler": [
+    "167:134",
+    0
+   ],
+   "sigmas": [
+    "167:137",
+    0
+   ],
+   "latent_image": [
+    "167:10",
+    2
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Pass 2 Sample",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:142": {
+  "inputs": {
+   "model_name": "raft_large_C_T_SKHT_V2-ff5fadd5.safetensors"
+  },
+  "class_type": "OpticalFlowLoader",
+  "_meta": {
+   "title": "Load Optical Flow Model",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:10": {
+  "inputs": {
+   "width": [
+    "167:147",
+    0
+   ],
+   "height": [
+    "167:148",
+    0
+   ],
+   "length": [
+    "167:43",
+    2
+   ],
+   "batch_size": 1,
+   "positive": [
+    "167:6",
+    0
+   ],
+   "negative": [
+    "167:7",
+    0
+   ],
+   "vae": [
+    "167:3",
+    0
+   ],
+   "video": [
+    "167:145",
+    0
+   ],
+   "quadmask": [
+    "167:149:75",
+    0
+   ]
+  },
+  "class_type": "VOIDInpaintConditioning",
+  "_meta": {
+   "title": "VOIDInpaintConditioning",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:32": {
+  "inputs": {
+   "warped_noise": [
+    "167:31",
+    0
+   ]
+  },
+  "class_type": "VOIDWarpedNoiseSource",
+  "_meta": {
+   "title": "Warped Noise → NOISE",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:137": {
+  "inputs": {
+   "scheduler": "simple",
+   "steps": 30,
+   "denoise": 1,
+   "model": [
+    "167:143",
+    0
+   ]
+  },
+  "class_type": "BasicScheduler",
+  "_meta": {
+   "title": "BasicScheduler",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:134": {
+  "inputs": {},
+  "class_type": "VOIDSampler",
+  "_meta": {
+   "title": "VOIDSampler",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:143": {
+  "inputs": {
+   "unet_name": "void_pass2.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Load Diffusion Model",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:144": {
+  "inputs": {
+   "unet_name": "void_pass1.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Load Diffusion Model",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:133": {
+  "inputs": {},
+  "class_type": "VOIDSampler",
+  "_meta": {
+   "title": "VOIDSampler",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:49": {
+  "inputs": {
+   "noise": [
+    "167:141",
+    0
+   ],
+   "guider": [
+    "167:140",
+    0
+   ],
+   "sampler": [
+    "167:133",
+    0
+   ],
+   "sigmas": [
+    "167:138",
+    0
+   ],
+   "latent_image": [
+    "167:10",
+    2
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "SamplerCustomAdvanced",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:45": {
+  "inputs": {
+   "samples": [
+    "167:49",
+    0
+   ],
+   "vae": [
+    "167:3",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "VAE Decode",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:6": {
+  "inputs": {
+   "text": "",
+   "clip": [
+    "167:2",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Positive Prompt",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ },
+ "167:145": {
+  "inputs": {
+   "batch_index": [
+    "167:169",
+    1
+   ],
+   "length": [
+    "167:164",
+    1
+   ],
+   "image": [
+    "167:166",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "Get Image from Batch",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:149:75": {
+  "inputs": {
+   "threshold": 0.5,
+   "refine_iterations": 2,
+   "individual_masks": false,
+   "model": [
+    "167:149:77",
+    0
+   ],
+   "image": [
+    "167:145",
+    0
+   ],
+   "conditioning": [
+    "167:149:78",
+    0
+   ]
+  },
+  "class_type": "SAM3_Detect",
+  "_meta": {
+   "title": "SAM3 Detect",
+   "cnr_id": "comfy-core",
+   "ver": "0.19.3"
+  }
+ },
+ "167:149:77": {
+  "inputs": {
+   "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple",
+  "_meta": {
+   "title": "Load Checkpoint",
+   "cnr_id": "comfy-core",
+   "ver": "0.19.3"
+  }
+ },
+ "167:149:78": {
+  "inputs": {
+   "text": "person",
+   "clip": [
+    "167:149:77",
+    1
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "CLIP Text Encode (Prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.19.3"
+  }
+ },
+ "167:43": {
+  "inputs": {
+   "image": [
+    "167:145",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Get Image Size",
+   "cnr_id": "comfy-core",
+   "ver": "0.20.1"
+  }
+ },
+ "167:147": {
+  "inputs": {
+   "value": 672
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Int (Width)",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:148": {
+  "inputs": {
+   "value": 384
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Int (Height)",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:158": {
+  "inputs": {
+   "start_index": [
+    "167:169",
+    0
+   ],
+   "duration": [
+    "167:164",
+    0
+   ],
+   "audio": [
+    "167:166",
+    1
+   ]
+  },
+  "class_type": "TrimAudioDuration",
+  "_meta": {
+   "title": "Trim Audio Duration",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:163": {
+  "inputs": {
+   "value": 5
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Int (Video duration)",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:164": {
+  "inputs": {
+   "expression": "a * b",
+   "values.a": [
+    "167:163",
+    0
+   ],
+   "values.b": [
+    "167:166",
+    2
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Math Expression",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.1"
+  }
+ },
+ "167:165": {
+  "inputs": {
+   "fps": [
+    "167:166",
+    2
+   ],
+   "bit_depth": "auto",
+   "color_space": "sRGB",
+   "chroma_subsampling": "auto",
+   "codec": "none",
+   "images": [
+    "167:36",
+    0
+   ],
+   "audio": [
+    "167:158",
+    0
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Create Video",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.1"
+  }
+ },
+ "167:166": {
+  "inputs": {
+   "video": [
+    "4",
+    0
+   ]
+  },
+  "class_type": "GetVideoComponents",
+  "_meta": {
+   "title": "Get Video Components",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.1"
+  }
+ },
+ "167:168": {
+  "inputs": {
+   "value": 0
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Int (Index)",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.0"
+  }
+ },
+ "167:169": {
+  "inputs": {
+   "expression": "a * b",
+   "values.a": [
+    "167:168",
+    0
+   ],
+   "values.b": [
+    "167:166",
+    2
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Math Expression",
+   "cnr_id": "comfy-core",
+   "ver": "0.21.1"
+  }
+ },
+ "167:36": {
+  "inputs": {
+   "samples": [
+    "167:35",
+    0
+   ],
+   "vae": [
+    "167:3",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Pass 2 VAE Decode",
+   "cnr_id": "comfy-core",
+   "ver": "0.18.1"
+  }
+ }
+}

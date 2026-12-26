@@ -113,7 +113,7 @@ $faqSchema = [
 @endphp
 
 <script type="application/ld+json">
-    {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_PRETTY_PRINT) !!}
 </script>
 
 {{-- Visible FAQ content must match the schema --}}
@@ -122,7 +122,7 @@ $faqSchema = [
     @foreach ($faqs as $faq)
         <details>
             <summary>{{ $faq->question }}</summary>
-            <div>{!! $faq->answer !!}</div>
+            <div>{{ $faq->answer }}</div>
         </details>
     @endforeach
 </section>
@@ -169,7 +169,7 @@ export default function FaqPage({ faqs, title, description }: FaqPageProps) {
         <meta head-key="description" name="description" content={description} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }}
         />
       </Head>
 
@@ -178,7 +178,7 @@ export default function FaqPage({ faqs, title, description }: FaqPageProps) {
         {faqs.map((faq) => (
           <details key={faq.id}>
             <summary>{faq.question}</summary>
-            <div dangerouslySetInnerHTML={{ __html: faq.answer }} />
+            <div>{faq.answer}</div>
           </details>
         ))}
       </section>

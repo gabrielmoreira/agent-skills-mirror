@@ -34,6 +34,8 @@ Algunos flujos de trabajo son [persistentes](../getting-started/glossary.md#pers
 | [`/unslop`](#unslop) | Revisar o reescribir textos de interfaz, de páginas de destino o borradores | No |
 | [`/explain`](#explain) | Una explicación HTML interactiva de un cambio de código o de un tema | No |
 
+La tabla muestra la forma que usa la mayoría de los hosts. Kimi Code y Pi usan `/skill:work`, OpenCode usa `@work` y ZCode usa `$work`. En Codex, nombra el flujo de trabajo en tu mensaje: «Ejecuta el flujo de trabajo work». Consulta cada host en [Capacidades de los proveedores](../guide/vendor-capabilities.md).
+
 ---
 
 ## Elegir una habilidad o un flujo de trabajo {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Palabras clave de activación:** Ninguna. Inícialo con `/architecture`. El hook de palabras clave no abre este flujo desde una frase.
 
-**Pasos:** Enmarcar la decisión (arquitectura nueva / revisión / análisis de compromisos / priorización de inversiones / redacción de ADR) -> Seleccionar metodología mediante enrutamiento diagnóstico -> Analizar la arquitectura actual con Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) -> Sintetizar los aportes de las partes interesadas (solo cuando el alcance transversal lo justifique) -> Producir la recomendación con suposiciones, compromisos, riesgos y pasos de validación explícitos -> Pasar a `/plan` cuando se requiera implementación.
+**Pasos:** Enmarcar la decisión (arquitectura nueva / revisión / análisis de compromisos / priorización de inversiones / redacción de ADR) -> Seleccionar metodología mediante enrutamiento diagnóstico -> Analizar la arquitectura actual con `oma-code` (`code_symbols`, `code_definition`, `code_references`) -> Sintetizar los aportes de las partes interesadas (solo cuando el alcance transversal lo justifique) -> Producir la recomendación con suposiciones, compromisos, riesgos y pasos de validación explícitos -> Pasar a `/plan` cuando se requiera implementación.
 
 **Reglas:** No escribas código de implementación ni planes de tareas en este flujo. Pasa a `/plan` después de decidir la arquitectura. Usa herramientas MCP durante todo el flujo; no las sustituyas por lecturas de archivos sin procesar o grep.
 
@@ -309,7 +311,7 @@ La habilidad `security-audit` de Cloudflare es un motor opcional que se usa en u
 
 **Palabras clave de activación:** Ninguna. Inícialo con `/debug`. El hook de palabras clave no abre este flujo desde una frase.
 
-**Pasos:** Recopilar información del error -> Reproducir (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> Diagnosticar la causa raíz (Serena REPL `s.lsp.find_referencing_symbols` para seguir el camino de ejecución) -> Proponer una corrección mínima (pregunta solo cuando falta una decisión) -> Escribir una prueba de regresión que falle y aplicar la corrección -> Buscar patrones similares (puede generar un subagente debug-investigator si el alcance supera 10 archivos) -> Guardar el reporte del bug en `.agents/results/bugs/`.
+**Pasos:** Recopilar información del error -> Reproducir (`code_search`, `code_symbols`) -> Diagnosticar la causa raíz (`code_references` para seguir el camino de ejecución) -> Proponer una corrección mínima (pregunta solo cuando falta una decisión) -> Escribir una prueba de regresión que falle y aplicar la corrección -> Buscar patrones similares (puede generar un subagente debug-investigator si el alcance supera 10 archivos) -> Guardar el reporte del bug en `.agents/results/bugs/`.
 
 **Criterios para generar un subagente:** El error cruza varios dominios, el alcance supera 10 archivos o se necesita seguir dependencias profundas.
 
@@ -362,16 +364,16 @@ La habilidad `security-audit` de Cloudflare es un motor opcional que se usa en u
 
 ### /docs
 
-**Descripción:** Detecta drift y sincroniza documentación mediante `oma-docs`. El modo verify encuentra referencias rotas en todo el Markdown del repositorio (glob predeterminado `**/*.{md,mdx}`); el modo sync propone parches por documento para la documentación afectada por un diff de Git. Se ejecuta inline (sin generar subagentes); todos los proveedores invocan directamente `oma docs`.
+**Descripción:** Detecta drift y sincroniza documentación mediante `oma-docs`. El modo verify encuentra referencias rotas en todo el Markdown del repositorio (glob predeterminado `**/*.{md,mdx}`); el modo sync propone parches por documento para la documentación afectada por un diff de Git. El modo `i18n` enumera traducciones obsoletas o ausentes, y el modo `lint` revisa el estilo de la documentación traducida. Se ejecuta inline (sin generar subagentes); todos los proveedores invocan directamente `oma docs`.
 
 **Palabras clave de activación:** Ninguna. Inícialo con `/docs`. El hook de palabras clave no abre este flujo desde una frase.
 
-**Pasos:** Detectar el modo (`verify` por defecto; `sync` si el prompt menciona sync o proporciona un rango de diff) -> Preflight (`command -v oma`; para sync confirma un diff utilizable y recurre a `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (salida `0` limpia, `1` con referencias rotas) o Sync: `oma docs sync --json` contra el rango -> Sintetizar hallazgos conforme al contrato del host LLM (verify: agrupar por CRITICAL/HIGH/MEDIUM/LOW con correcciones concretas; sync: redactar parches unified-diff mínimos) -> Presentar cada parche sync de forma interactiva (`[y] apply [n] skip [d] show diff [s] show full proposal`; nunca aplicar automáticamente) -> Al aplicar, regenerar el índice mediante `oma docs verify --json` -> Informar del modo, recuentos por tipo y punteros a `docs/generated/doc-refs.json` / `url-drift.json`.
+**Pasos:** Detectar el modo (`verify` por defecto; `sync` si el prompt menciona sync o proporciona un rango de diff; `i18n` para traducciones obsoletas o ausentes; `lint` para el estilo de la documentación traducida) -> Preflight (`command -v oma`; para sync confirma un diff utilizable y recurre a `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (salida `0` limpia, `1` con referencias rotas), Sync: `oma docs sync --json` contra el rango, i18n: `oma docs i18n --json` o lint: `oma docs lint --json` -> Sintetizar hallazgos conforme al contrato del host LLM (verify: agrupar por CRITICAL/HIGH/MEDIUM/LOW con correcciones concretas; sync: redactar parches unified-diff mínimos) -> Decidir primero sobre cada parche sync: una petición de actualizar la documentación cubre los parches de su alcance; para los demás y para las decisiones abiertas, preguntar (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> Registrar una sola decisión para toda la ejecución, aplicar los parches y regenerar el índice una vez mediante `oma docs verify --json` -> Informar del modo, recuentos por tipo y punteros a `docs/generated/doc-refs.json` / `url-drift.json`.
 
-**Reglas:** Nunca apliques automáticamente parches sync (se requiere confirmación `[y]` por documento). Nunca modifiques `.agents/` (protección SSOT). Si falta `oma docs`, muestra una indicación de instalación y termina; no recurras a grep manual.
+**Reglas:** Aplica un parche sync solo si la petición lo cubre o el usuario lo aprueba. Los modos `i18n` y `lint` solo informan: las traducciones las corrige `oma-translation`, y solo cuando los cambios están autorizados. Nunca modifiques `.agents/` (protección SSOT). Si falta `oma docs`, muestra una indicación de instalación y termina; no recurras a grep manual.
 
 **Archivos leídos:** Markdown objetivo (`**/*.{md,mdx}` o el glob solicitado), `git diff` para los `changedFiles` de sync.
-**Archivos escritos:** `docs/generated/doc-refs.json` (siempre lo regenera verify), `docs/generated/url-drift.json` (cuando se ejecuta la comprobación de URLs), parches de documentación aprobados (en sync `[y]`).
+**Archivos escritos:** `docs/generated/doc-refs.json` (siempre lo regenera verify), `docs/generated/url-drift.json` (cuando se ejecuta la comprobación de URLs), parches de documentación aprobados (en sync).
 
 **Cuándo usar:** Comprobar si la documentación sigue coincidiendo con el código actual (rutas de archivos, comandos CLI, claves de configuración, variables de entorno) o proponer parches después de un cambio de código.
 

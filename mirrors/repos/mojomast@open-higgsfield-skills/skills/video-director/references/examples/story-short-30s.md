@@ -13,7 +13,7 @@ Manifest: `story-short-30s.manifest.json`. It validates with `python3 scripts/di
 ## Tier: **standard**
 24 GB rules out max (needs 40); standard est fits 60 GPU-min
 
-Why standard: a 24 GB L4 on Google Colab rules out max. The human plan gate lets the user approve the beats before any render. s04 chains from s03 (the bottle reveal). s06 uses first and last frame to land on the boat light.
+Why standard: a 24 GB L4 on Google Colab rules out max. The human plan gate lets the user approve the beats before any render. s04 chains from s03 (the bottle reveal).
 
 ## Caps
 | still_retries | still_variants | video_retries | continuity_regens | max_renders | pass_mean | pass_min |
@@ -30,7 +30,7 @@ Gates: bible=auto, plan=human, spend=auto, final=auto
 | s03 | 10.0 | 5 | action | handheld drift | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
 | s04 | 15.0 | 5 | insert | static locked-off | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se | chain from s03; VO “Inside was a letter. It had her name on it.”; strength1 1.0 |
 | s05 | 20.0 | 5 | character | slow push-in | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
-| s06 | 25.0 | 5 | establishing | slow crane up | still.klein → flux3-klein-stills | video.i2v_se → ltx25-image-to-video | - | VO “Someone out there had been watching the light, too.” |
+| s06 | 25.0 | 5 | establishing | slow crane up | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se | VO “Someone out there had been watching the light, too.” |
 
 ## Audio and post
 - voiceover: `audio.voice` {}

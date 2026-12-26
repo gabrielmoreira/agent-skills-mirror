@@ -8,8 +8,8 @@
 
 ## 核心功能
 
-- **多主题设计令牌（Tokens）与对比度检查**：在 `project/tokens.json` 中统一管理 `color`（支持 Light/Dark 等多主题并自动检查 WCAG 对比度）、`type`（字体文件、字体栈、文字样式分组）、`spacing`、`radius`、`shadow` 以及自定义令牌族（`opacity`、`zIndex`、`motion` 等）。
-- **活的品牌手册**：支持 `project/README.md` 与最多 24 篇额外 Markdown 规范章节，顶部配有可视化封面（`components/Cover/preview.html`）。
+- **多主题设计令牌（Tokens）与对比度检查**：在 `project/tokens.json` 中统一管理 `color`（支持 Light/Dark 等多主题并自动检查 WCAG 对比度）、`type`（字体文件，支持可选的 `features`、`unicodeRange` 与用于中西文光学字号校准的 `sizeAdjust`，以及字体栈、文字样式分组）、`spacing`、`radius`、`shadow` 以及自定义令牌族（`opacity`、`zIndex`、`motion` 等）。
+- **活的品牌手册**：支持 `project/README.md` 与最多 24 篇额外 Markdown 规范章节（默认应用舒适版心、内紧外松的标题节奏、等宽表格数字与中英文自动留白），顶部配有可视化封面（`components/Cover/preview.html`）。
 - **组件预览**。在 `components/<Comp>/preview.html` 旁配上组件指南 `README.md` 和 TypeScript 属性表。纯 HTML 卡片可以单独显示，交互组件可以加载本地组件包及其依赖。开启系统的“减少动态效果”设置后，编辑器会静态预览 SVG 动画，保留原文件。
 - **自己写的页面**。放在 `project/` 里的 HTML 文件（如 `guides/voice.html`）会成为单独的一节，在侧栏里按顶层目录分组。组件包以外的组件也可以在预览开头标上 `page`，单独显示为一节。在页面开头写一行 `<!-- @dsCard name="Voice" group="Guides" subtitle="…" width=1280 height=720 -->`，就能指定名字、分组、说明和尺寸。页面之间的链接会跳到对应的那一节。
 - **品牌素材库分组管理**：在 `project/assets/<Group>/` 下按组整理 Logo、图标、插图、视频和 PDF，支持自定义网格平铺大小（`xl` 到 `xs`）。

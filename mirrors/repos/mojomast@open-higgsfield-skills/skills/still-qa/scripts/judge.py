@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Score a still (or a video frame) against its shot prompt with an OPEN-WEIGHTS
 vision-language model served behind an OpenAI-compatible endpoint (for example
-vLLM, llama.cpp server, Ollama or LM Studio serving Qwen2.5-VL / Qwen3-VL).
+vLLM, llama.cpp server, Ollama or LM Studio serving Qwen3.8-27B / Qwen3-VL).
 Stdlib only. Prints JSON: scores 1-5, verdict, fix.
 
-  python judge.py --endpoint http://127.0.0.1:8000/v1 --model qwen2.5-vl-7b \
+  python judge.py --endpoint http://127.0.0.1:8000/v1 --model qwen3-vl-8b-instruct \
       --image shot01.png --prompt "..." [--bible bible.md] [--ref prev_shot.png]
 """
 import argparse, base64, json, mimetypes, os, re, urllib.request
@@ -27,7 +27,7 @@ def img_part(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--endpoint", default=os.environ.get("VLM_ENDPOINT", "http://127.0.0.1:8000/v1"))
-    p.add_argument("--model", default=os.environ.get("VLM_MODEL", "qwen2.5-vl-7b-instruct"))
+    p.add_argument("--model", default=os.environ.get("VLM_MODEL", "qwen3-vl-8b-instruct"))
     p.add_argument("--image", required=True); p.add_argument("--prompt", required=True)
     p.add_argument("--bible"); p.add_argument("--ref")
     a = p.parse_args()

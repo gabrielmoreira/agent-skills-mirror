@@ -7,7 +7,7 @@ ref: next
 
 # Mirror Manifest
 
-Mirror of `open-gsd/gsd-core` — 26 default patterns, 0 followed patterns, 213 file(s) materialized.
+Mirror of `open-gsd/gsd-core` — 26 default patterns, 0 followed patterns, 215 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `open-gsd/gsd-core` — 26 default patterns, 0 followed patterns, 213 
 | Ref           | `next` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 213 |
+| Files         | 215 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -272,6 +272,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 211 | ✓ | [`skills/gsd-verify-work/SKILL.md`](skills/gsd-verify-work/SKILL.md) |
 | 212 | ✓ | [`skills/gsd-workspace/SKILL.md`](skills/gsd-workspace/SKILL.md) |
 | 213 | ✓ | [`skills/gsd-workstreams/SKILL.md`](skills/gsd-workstreams/SKILL.md) |
+| 214 | ✓ | [`tests/fixtures/install-manifest/plugin-default-commands/skills/gsd-thing/SKILL.md`](tests/fixtures/install-manifest/plugin-default-commands/skills/gsd-thing/SKILL.md) |
+| 215 | ✓ | [`tests/fixtures/install-manifest/plugin-double/skills/gsd-thing/SKILL.md`](tests/fixtures/install-manifest/plugin-double/skills/gsd-thing/SKILL.md) |
 
 ---
 

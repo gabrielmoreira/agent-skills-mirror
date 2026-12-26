@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `FreeCAD/FreeCAD` — 26 default patterns, 13 followed patterns, 44 file(s) materialized.
+Mirror of `FreeCAD/FreeCAD` — 26 default patterns, 13 followed patterns, 43 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `FreeCAD/FreeCAD` — 26 default patterns, 13 followed patterns, 44 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 13 |
-| Files         | 44 |
+| Files         | 43 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,40 +81,39 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`src/3rdParty/libE57Format/test/README.md`](src/3rdParty/libE57Format/test/README.md) |
 | 9 | ✓ | [`src/3rdParty/libkdtree/README.md`](src/3rdParty/libkdtree/README.md) |
 | 10 | ✓ | [`src/3rdParty/lru-cache/README.md`](src/3rdParty/lru-cache/README.md) |
-| 11 | ✓ | [`src/Gui/Fonts/README.md`](src/Gui/Fonts/README.md) |
-| 12 | ✓ | [`src/Mod/CAM/Path/Tool/assets/README.md`](src/Mod/CAM/Path/Tool/assets/README.md) |
-| 13 | ✓ | [`src/Mod/CAM/PathScripts/README.md`](src/Mod/CAM/PathScripts/README.md) |
-| 14 | ✓ | [`src/Mod/CAM/Roadmap/README.md`](src/Mod/CAM/Roadmap/README.md) |
-| 15 | ✓ | [`src/Mod/CAM/Tools/README.md`](src/Mod/CAM/Tools/README.md) |
-| 16 | ✓ | [`src/Mod/Draft/draftfunctions/README.md`](src/Mod/Draft/draftfunctions/README.md) |
-| 17 | ✓ | [`src/Mod/Draft/draftguitools/README.md`](src/Mod/Draft/draftguitools/README.md) |
-| 18 | ✓ | [`src/Mod/Draft/draftmake/README.md`](src/Mod/Draft/draftmake/README.md) |
-| 19 | ✓ | [`src/Mod/Draft/draftobjects/README.md`](src/Mod/Draft/draftobjects/README.md) |
-| 20 | ✓ | [`src/Mod/Draft/drafttaskpanels/README.md`](src/Mod/Draft/drafttaskpanels/README.md) |
-| 21 | ✓ | [`src/Mod/Draft/drafttests/README.md`](src/Mod/Draft/drafttests/README.md) |
-| 22 | ✓ | [`src/Mod/Draft/draftutils/README.md`](src/Mod/Draft/draftutils/README.md) |
-| 23 | ✓ | [`src/Mod/Draft/draftviewproviders/README.md`](src/Mod/Draft/draftviewproviders/README.md) |
-| 24 | ✓ | [`src/Mod/Draft/Resources/README.md`](src/Mod/Draft/Resources/README.md) |
-| 25 | ✓ | [`src/Mod/Import/importtests/fixtures/README.md`](src/Mod/Import/importtests/fixtures/README.md) |
-| 26 | ✓ | [`src/Mod/PartDesign/fcsprocket/README.md`](src/Mod/PartDesign/fcsprocket/README.md) |
-| 27 | ✓ | [`src/Mod/Plot/README.md`](src/Mod/Plot/README.md) |
-| 28 | ✓ | [`src/Mod/Start/README.md`](src/Mod/Start/README.md) |
-| 29 | ✓ | [`src/Tools/python_api/README.md`](src/Tools/python_api/README.md) |
-| 30 | ✓ | [`src/Tools/typing/README.md`](src/Tools/typing/README.md) |
-| 31 | ✓ | [`tests/visual/fonts/README.md`](tests/visual/fonts/README.md) |
-| 32 | → | [`AI_POLICY.md`](AI_POLICY.md) |
-| 33 | → | [`contrib/guidelines/architecture.md`](contrib/guidelines/architecture.md) |
-| 34 | → | [`contrib/guidelines/code-reuse.md`](contrib/guidelines/code-reuse.md) |
-| 35 | → | [`contrib/guidelines/contributing-changes.md`](contrib/guidelines/contributing-changes.md) |
-| 36 | → | [`contrib/guidelines/design-proposals.md`](contrib/guidelines/design-proposals.md) |
-| 37 | → | [`contrib/guidelines/documents-and-geometry.md`](contrib/guidelines/documents-and-geometry.md) |
-| 38 | → | [`contrib/guidelines/gui-and-translations.md`](contrib/guidelines/gui-and-translations.md) |
-| 39 | → | [`contrib/guidelines/README.md`](contrib/guidelines/README.md) |
-| 40 | → | [`contrib/guidelines/reviewing-changes.md`](contrib/guidelines/reviewing-changes.md) |
-| 41 | → | [`contrib/guidelines/testing-and-validation.md`](contrib/guidelines/testing-and-validation.md) |
-| 42 | → | [`contrib/guidelines/writing-code.md`](contrib/guidelines/writing-code.md) |
-| 43 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 44 | → | [`README.md`](README.md) |
+| 11 | ✓ | [`src/Mod/CAM/Path/Tool/assets/README.md`](src/Mod/CAM/Path/Tool/assets/README.md) |
+| 12 | ✓ | [`src/Mod/CAM/PathScripts/README.md`](src/Mod/CAM/PathScripts/README.md) |
+| 13 | ✓ | [`src/Mod/CAM/Roadmap/README.md`](src/Mod/CAM/Roadmap/README.md) |
+| 14 | ✓ | [`src/Mod/CAM/Tools/README.md`](src/Mod/CAM/Tools/README.md) |
+| 15 | ✓ | [`src/Mod/Draft/draftfunctions/README.md`](src/Mod/Draft/draftfunctions/README.md) |
+| 16 | ✓ | [`src/Mod/Draft/draftguitools/README.md`](src/Mod/Draft/draftguitools/README.md) |
+| 17 | ✓ | [`src/Mod/Draft/draftmake/README.md`](src/Mod/Draft/draftmake/README.md) |
+| 18 | ✓ | [`src/Mod/Draft/draftobjects/README.md`](src/Mod/Draft/draftobjects/README.md) |
+| 19 | ✓ | [`src/Mod/Draft/drafttaskpanels/README.md`](src/Mod/Draft/drafttaskpanels/README.md) |
+| 20 | ✓ | [`src/Mod/Draft/drafttests/README.md`](src/Mod/Draft/drafttests/README.md) |
+| 21 | ✓ | [`src/Mod/Draft/draftutils/README.md`](src/Mod/Draft/draftutils/README.md) |
+| 22 | ✓ | [`src/Mod/Draft/draftviewproviders/README.md`](src/Mod/Draft/draftviewproviders/README.md) |
+| 23 | ✓ | [`src/Mod/Draft/Resources/README.md`](src/Mod/Draft/Resources/README.md) |
+| 24 | ✓ | [`src/Mod/Import/importtests/fixtures/README.md`](src/Mod/Import/importtests/fixtures/README.md) |
+| 25 | ✓ | [`src/Mod/PartDesign/fcsprocket/README.md`](src/Mod/PartDesign/fcsprocket/README.md) |
+| 26 | ✓ | [`src/Mod/Plot/README.md`](src/Mod/Plot/README.md) |
+| 27 | ✓ | [`src/Mod/Start/README.md`](src/Mod/Start/README.md) |
+| 28 | ✓ | [`src/Tools/python_api/README.md`](src/Tools/python_api/README.md) |
+| 29 | ✓ | [`src/Tools/typing/README.md`](src/Tools/typing/README.md) |
+| 30 | ✓ | [`tests/visual/fonts/README.md`](tests/visual/fonts/README.md) |
+| 31 | → | [`AI_POLICY.md`](AI_POLICY.md) |
+| 32 | → | [`contrib/guidelines/architecture.md`](contrib/guidelines/architecture.md) |
+| 33 | → | [`contrib/guidelines/code-reuse.md`](contrib/guidelines/code-reuse.md) |
+| 34 | → | [`contrib/guidelines/contributing-changes.md`](contrib/guidelines/contributing-changes.md) |
+| 35 | → | [`contrib/guidelines/design-proposals.md`](contrib/guidelines/design-proposals.md) |
+| 36 | → | [`contrib/guidelines/documents-and-geometry.md`](contrib/guidelines/documents-and-geometry.md) |
+| 37 | → | [`contrib/guidelines/gui-and-translations.md`](contrib/guidelines/gui-and-translations.md) |
+| 38 | → | [`contrib/guidelines/README.md`](contrib/guidelines/README.md) |
+| 39 | → | [`contrib/guidelines/reviewing-changes.md`](contrib/guidelines/reviewing-changes.md) |
+| 40 | → | [`contrib/guidelines/testing-and-validation.md`](contrib/guidelines/testing-and-validation.md) |
+| 41 | → | [`contrib/guidelines/writing-code.md`](contrib/guidelines/writing-code.md) |
+| 42 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 43 | → | [`README.md`](README.md) |
 
 ---
 

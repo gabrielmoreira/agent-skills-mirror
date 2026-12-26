@@ -15,7 +15,7 @@ from urllib.parse import urlparse, parse_qs
 A = None; STATE = {"history": {}, "n": 0, "uploads": 0}
 TMP = tempfile.mkdtemp(prefix="mockcomfy-")
 VIDEO = {"SaveVideo", "VHS_VideoCombine", "CreateVideo", "SaveWEBM", "SaveAnimatedWEBP"}
-AUDIO = {"SaveAudio", "SaveAudioMP3", "SaveAudioOpus", "SaveAudioFLAC"}
+AUDIO = {"SaveAudio", "SaveAudioMP3", "SaveAudioOpus", "SaveAudioFLAC", "SaveAudioAdvanced"}
 
 
 def object_info():

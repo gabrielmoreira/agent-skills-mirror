@@ -130,6 +130,7 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 | --- | --- | --- |
 | `marketplaces` | 官方市场 `open-artifacts` | 添加过的市场，按名字：`{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}`（`source` 是 `github`、带 `url` 的 `url`，或带绝对路径 `path` 的 `directory`）。由 `open-artifacts marketplace add` 和 `remove`（以及模板库里的 **添加市场** 和 **移除**）写入；一旦写入，就包含全部市场，官方市场也在里面，可以用 `marketplace remove` 移除（模板库里它没有 **移除**）。每个市场读到的内容存在 `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`，不在这里。 |
 | `allowedMarketplaces` | 不设 | 设了之后，是唯一允许添加或读取的来源列表，写法和 `marketplace list` 显示的一样（`owner/repo/path#ref`、地址、文件夹）；GitHub 来源不带 `#ref` 时，它的任何分支或标签都允许。用于有人统一管理的电脑：之前添加、但不在列表里的市场仍然列出，带一条错误，不会被读取。`[]` 表示都不允许。 |
+| `templateAttribution` | 不设（`true`） | `false`：使用模板时不再指示 agent 在作品元信息或署名行里添加 Open Artifacts 模板与开源仓库链接。`true` 或不设：开启。和**设置 → 类型**里的开关、模板表单**更多选项**里的勾选框以及 `open-artifacts config set templateAttribution off` / `on` 同步记住。 |
 
 [匿名统计](statistics.zh-CN.md)：
 
@@ -196,7 +197,7 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），`orca.wakeIdleAgents`、`orca.wakeLine`，`language`（[界面语言](library.zh-CN.md)：`en`、`zh-CN` 或 `pt-BR`），以及 `statistics`（[匿名统计](statistics.zh-CN.md)：`on` 或 `off`）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），`orca.wakeIdleAgents`、`orca.wakeLine`，`language`（[界面语言](library.zh-CN.md)：`en`、`zh-CN`、`pt-BR` 或 `ko`），`statistics`（[匿名统计](statistics.zh-CN.md)：`on` 或 `off`），以及 `templateAttribution`（使用模板时是否在作品元信息中注明 Open Artifacts 模板与开源链接：`on` 或 `off`）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
@@ -219,9 +220,9 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | 你明确要求时，Agent 可以做什么 |
 | --- | --- |
-| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。 |
+| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板，并在 `allowedMarketplaces` 允许时按请求自动检索和安装官方市场（`open-artifacts`）的模板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。 |
 | `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，停止分享，以及把[文档发送](#发送目标)到你设置好的服务。拿到链接的人可能获得访问权限。 |
-| `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
+| `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装第三方类型与可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
 
 只有你能更改上述授权、管理远程登录。项目配置不能授予这些权限。原有的 Agent 应用沙箱、站点权限、模型和连接器授权仍然有效。
 无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)、[媒体来源](#媒体声音图片和视频)和[发送目标](#发送目标)，也只有你能批准或拒绝页面调用模型、生成媒体的请求。
@@ -268,9 +269,9 @@ open-artifacts config set agentAccess protected
 | **发送目标** | 文档可以发到哪里，比如公众号、飞书、Google Docs 或你自己的程序：添加、编辑、测试、登录、删除（见[下文](#发送目标)）。 |
 | **权限与限额** | 本机作品库的 [Agent 权限](#agent-权限)和[远程访问](#通过-https-打开自己的作品库)；**页面调用模型**里的**以后都允许**和它用的来源、你按类型允许过的类型（每一项都能撤销）、每个作品每小时的调用次数、每次回答最多输出的 token。 |
 | **用量** | 每个作品今天、本月和累计的文本模型调用次数、token 和媒体用量。按**次数**排序时计入文本和媒体调用。**导出 JSON** 和 **导出 CSV** 会分开记录这两类用量。 |
-| **类型** | 类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型（见[自己做类型](custom-types.zh-CN.md)）。你连接的网站上的类型在**模板库**里，这一节有去那里的链接。 |
+| **类型** | 模板归属开关（**在元信息中注明 Open Artifacts 模板与开源链接**，对所有模板记住生效）、类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型（见[自己做类型](custom-types.zh-CN.md)）。你连接的网站上的类型在**模板库**里，这一节有去那里的链接。 |
 | **匿名统计** | 这台电脑的[匿名统计](statistics.zh-CN.md)（不是**用量**，那是页面调用模型的次数）：开关，以及环境变量把它关掉时的原因；发送什么、从不发送什么；接下来会发送的内容和已经发送的内容，一字不差；**清空记录**会清空后者。 |
-| **语言** | 首页、工具栏和编辑器的语言：**跟随浏览器**、English、简体中文或 Português (Brasil)（[哪些编辑器带哪些语言](library.zh-CN.md)）。选完页面重新加载。作品内容保持原文。 |
+| **语言** | 首页、工具栏和编辑器的语言：**跟随浏览器**、English、简体中文、Português (Brasil) 或 한국어（[哪些编辑器带哪些语言](library.zh-CN.md)）。选完页面重新加载。作品内容保持原文。 |
 | **关于** | 正在运行的版本、**检查更新**、更新方式（**自动更新**、**有更新时提醒**或**关闭**）、有新版本时的更新或**立即重启切换**按钮，以及更新日志。点击首页标题旁边的 `v…` 版本号也会在更新日志顶部打开同样的检查与更新选项。 |
 
 在 daemon 的页面上，地址跟着分区走，形如 `#settings/<分区>`：`http://127.0.0.1:<port>/#settings/types` 打开类型，浏览器

@@ -161,7 +161,9 @@ app does not report them, the picker offers **Flash Lite**, **Flash** and **Pro*
 command has no separate reasoning effort setting: the thinking level is part of the model. The picker starts on **Default model**, and your last choice is
 kept for the next time. **Hand over** starts a conversation
 named after the artifact, whose first message is what you wrote and how to take the artifact over; that conversation
-owns the artifact at once, and what you send from the page goes to it.
+owns the artifact at once, the page immediately switches to showing Antigravity at work with the conversation's title
+and picked model (and on macOS an **Open Antigravity** button to bring the app to the front), and what you send from
+the page goes to it.
 
 The daemon starts it with the app's own command line (`agentapi new-conversation`, found as above, or set
 `OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI`), pointed at the running app by its hub file. When the app is not running, the

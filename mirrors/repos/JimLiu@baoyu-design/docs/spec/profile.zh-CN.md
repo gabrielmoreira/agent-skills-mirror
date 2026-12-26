@@ -35,7 +35,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `sessionEnv` | string | 是 | 工具进程里存放会话 id 的环境变量 |
 | `skillsDir` | 路径 | **否** | harness 在哪里找 skill |
 | `wake` | `("live" \| "inbox")[]` | 是 | 唤醒路径，按顺序 |
-| `wakesIdle` | boolean | 是 | `false`：没有任何办法在空闲会话里开启回合；消息等人的下一个回合 |
+| `wakesIdle` | boolean | 是 | `false`：没有任何办法在空闲会话里开启回合；消息等人的下一个回合。省略时，有 `hookDialect`、没有 `nudge`、`wake` 里没有 `live` 的应用逐个会话判断：会话自己的 hook 或 monitor 在听，才算叫得醒（[唤醒](../integrating/wake.zh-CN.md)） |
 | `open` | `"browser"` | 是 | 没有适配器显示时页面去哪里；省略：由 Agent 给出链接。人打开了“agent 做的作品在这个 App 里打开”（`settings.json` 的 `openInDesktop`）时，浏览器这一步先交给 Open Artifacts Desktop。浏览器打不开（没有屏幕，比如在服务器上，或者设了 `OPEN_ARTIFACTS_BROWSER=orca`）而这里有 Orca 的命令行时，在包含会话文件夹的 Orca 工作区里开一个标签页（`opened_in: "orca"`） |
 | `markers` | string[] | 是 | harness 在其 Agent 的命令里设置的环境变量（设置了它们的地方，仅限本人的命令会被拒绝） |
 | `hookDialect` | 名字或映射 | 是 | hook 格式（[见下文](#hook-方言)） |
@@ -135,7 +135,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 ### `link`
 
-从外面启动不了的应用，用户怎么把作品交给它：daemon 打开应用自己的链接，应用里出现一个新对话，第一条消息已经填好，由用户在那里发送（`artifacts.start`，`adapter` 为 `"link:<name>:<id>"`，见 [Harness API](harness-api.zh-CN.md#适配器用到的其他-http-路由)）。链接本身什么都不发送；新对话接手之前，作品的所有者不变，没有所有者的仍然没有。
+从外面启动不了的应用，用户怎么把作品交给它：daemon 打开应用自己的链接，应用里出现一个新对话，第一条消息已经填好，由用户在那里发送（`artifacts.start`，`adapter` 为 `"link:<name>:<id>"`，见 [Harness API](harness-api.zh-CN.md#适配器用到的其他-http-路由)）。链接本身什么都不发送；新对话接手之前，作品的所有者不变，没有所有者的仍然没有。如果用户是在发送评论时选的它，应用打开后作品就离开原来的所有者，评论等着新对话接手（`release`）。
 
 ```json
 {
@@ -158,6 +158,28 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 和 `start` 一样，`link` 只从随附的 profile 或用户自己的文件读取；适配器报告的 profile 里带的会被丢弃，绝不打开。daemon 设了 `OPEN_ARTIFACTS_APP_LINKS=off` 时一个都不列。
 
 随附的：`claude-code`，就是上面的例子；`codex`（`codex://new?prompt=${text}`）。在 macOS 上手动验证过终端里的 Claude Code 和 Codex；Windows 和 Linux 上没有验证。
+
+### `openSession`
+
+作品已经归某个会话所有时，用户在作品页面（空白等待页、Ask 面板、标题菜单或顶部「正在处理」状态条）点击打开按钮，daemon 如何在这台电脑上跳转到该会话或切回对应应用（`artifacts.open_session`，本地请求才会在 `owner.openable` 中返回 `"session"` 或 `"app"`）。
+
+```json
+{
+  "openSession": {
+    "url": "codex://threads/${session}",
+    "app": { "darwinBundleId": "com.google.antigravity" }
+  }
+}
+```
+
+| 键 | 含义 |
+| --- | --- |
+| `url` | 打开已有会话的深链接模板（最多 500 个字符），使用应用自己登记的自定义 scheme。`${session}` 恰好出现一次，由经过安全校验的会话 id（URL 编码）替换。系统或浏览器自带的 scheme 以及 Open Artifacts 自身的 scheme 都会被拒绝。本机有应用处理该 scheme 时优先使用，返回 `mode: "session"` |
+| `app.darwinBundleId` | 应用暂未提供按会话 id 跳转的深链接时，在 macOS 上用来唤起该应用的 bundle identifier（如 `com.google.antigravity`，经 Launch Services 检查后执行 `open -b`），返回 `mode: "app"` |
+
+和 `link`、`start` 一样，`openSession` 只从随附 profile 或用户自己的文件读取；适配器在 `hello` 里报告的会被丢弃，绝不使用。`OPEN_ARTIFACTS_APP_LINKS=off` 时不开放。随附：`codex`（`codex://threads/${session}`）、`claude-code`（`claude://resume?session=${session}`，打开 Claude 桌面端）、`antigravity`（macOS `com.google.antigravity`）。
+
+会话没在听时，页面会在等它的评论旁边给出这个入口。对已发布的作品，daemon 只告诉站点「能打开」（`link.agents`），站点页面把入口给作品的所有者。
 
 ### `agentMedia`
 

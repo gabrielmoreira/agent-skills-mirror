@@ -25,11 +25,11 @@ Gates: bible=auto, plan=auto, spend=human, final=auto
 ## Shot plan and routing
 | shot | t | dur | type | camera | still route → skill | video route → skill | fallback | notes |
 |---|---|---|---|---|---|---|---|---|
-| s01 | 0.0 | 4 | establishing | slow push-in | still.flux2_4b → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
-| s02 | 4.0 | 4 | performance | static locked-off | still.flux2_4b → flux3-klein-stills | video.lipsync_wan → lip-sync | - | +video.lipsync_wan; lyric “Neon chorus, sing it back to me”; strength1 1.0 |
-| s03 | 8.0 | 4 | broll | whip pan | still.flux2_4b → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
-| s04 | 12.0 | 4 | performance | handheld drift | still.flux2_4b → flux3-klein-stills | video.lipsync_wan → lip-sync | - | chain from s02; +video.lipsync_wan; lyric “Every light in the city knows my name” |
-| s05 | 16.0 | 4 | broll | slow crane up | still.flux2_4b → flux3-klein-stills | video.t2v → ltx25-image-to-video | video.i2v |  |
+| s01 | 0.0 | 4 | establishing | slow push-in | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
+| s02 | 4.0 | 4 | performance | static locked-off | still.klein → flux3-klein-stills | video.lipsync_wan → lip-sync | - | +video.lipsync_wan; lyric “Neon chorus, sing it back to me”; strength1 1.0 |
+| s03 | 8.0 | 4 | broll | whip pan | still.klein → flux3-klein-stills | video.i2v → ltx25-image-to-video | video.i2v_se |  |
+| s04 | 12.0 | 4 | performance | handheld drift | still.klein → flux3-klein-stills | video.lipsync_wan → lip-sync | - | chain from s02; +video.lipsync_wan; lyric “Every light in the city knows my name” |
+| s05 | 16.0 | 4 | broll | slow crane up | still.klein → flux3-klein-stills | video.t2v → ltx25-image-to-video | video.i2v |  |
 
 ## Audio and post
 - music: `audio.music` {"file": "neon-chorus-mv/inputs/neon_chorus_chorus.wav"}

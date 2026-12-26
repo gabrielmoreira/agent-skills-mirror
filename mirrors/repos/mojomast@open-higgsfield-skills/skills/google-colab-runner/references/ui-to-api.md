@@ -46,3 +46,6 @@ Model files are not needed for conversion; they are named in the graphs and list
 **Routed now:** `control.ltx`, `control.ltx_canny`, `control.ltx_depth`, `camera.ati`, `video.a2v_ltx`, `post.clean_text`, `post.clean_watermark` (see `video-director/references/routing.md`). The other converted graphs are ready to submit with `comfy_client.py run` and can be routed by adding one row each.
 
 **Caveat:** the conversion and validation are static. No converted graph has been executed on a GPU, and the role-to-node mappings in the new routing rows were read from the graphs by hand.
+
+## December 2026 graphs
+Sixteen more graphs were converted the same way with ComfyUI 0.50.0 and then slimmed by `scripts/ui_to_api/adapt.py`. Official templates keep optional branches behind If/Else switches, and ComfyUI demands the weights of every branch it can reach, so the script folds constant switches and prunes what no output needs. To rebuild after a template update: convert, then `python adapt.py <converted dir> <skills dir>`. It stops if a node it edits has gone.

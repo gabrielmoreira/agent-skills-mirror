@@ -1,6 +1,6 @@
 ---
 name: still-qa
-description: Judge loop for generated stills and video frames using an open-weights vision-language model (e.g. Qwen2.5-VL/Qwen3-VL via an OpenAI-compatible local server) - score prompt match, identity, artifacts, composition and style, then retry once with a concrete fix. Use after every keyframe and before image-to-video.
+description: Judge loop for generated stills and video frames using an open-weights vision-language model (e.g. Qwen3.8-27B or Qwen3-VL 8B via an OpenAI-compatible local server) - score prompt match, identity, artifacts, composition and style, then retry once with a concrete fix. Use after every keyframe and before image-to-video.
 ---
 
 # still-qa
@@ -16,7 +16,7 @@ This prints JSON with `scores`, `mean`, `verdict` (`pass`/`retry`), `issues` and
 4. Log every take's scores in the plan so `continuity-check` can use them.
 
 ## Judge setup
-- Serve an open-weights VLM (Qwen2.5-VL-7B-Instruct, Apache-2.0, unverified for your build) with vLLM, llama.cpp server, Ollama or LM Studio. Any OpenAI-compatible `/v1/chat/completions` endpoint works. A 7B VLM needs about 16 GB in bf16, or about 6-8 GB quantized (estimate, unverified).
+- Serve an open-weights VLM: Qwen3.8-27B (Apache-2.0, about 18 GB as a 4-bit build) if you have a second GPU or server, or Qwen3-VL-8B-Instruct (Apache-2.0) on a small one. Unload it before rendering if they share a card. Use vLLM, llama.cpp server, Ollama or LM Studio. Any OpenAI-compatible `/v1/chat/completions` endpoint works. An 8B VLM needs roughly 6-8 GB quantized (estimate, unverified).
 - In Comfyrizz-style setups, the orchestrator's own judge (for example Pi) can replace `judge.py` as long as it keeps the same rubric and JSON shape.
 - The judge must see the prompt and the bible descriptors, not only the image.
 - For video, judge 3 frames: the first, the middle and the last.

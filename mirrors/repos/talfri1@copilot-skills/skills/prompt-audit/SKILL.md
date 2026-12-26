@@ -49,8 +49,8 @@ For every paragraph or rule, ask: **Could a frontier model already know or do th
   - Accessibility or reader-need rules (ADHD, dyslexia, ESL/plain language) → **never remove the need**; `rewrite` to scope it (e.g., *"This is for your replies to me. Write docs and product text for their own readers."*).
 - **Obsolete reasoning scaffolds:** "Think step by step", `<scratchpad>` / `<thinking>` tags, "plan before acting", "use a scratchpad to verify", or soft verbosity caps (`"under 120 words"`, `"at most 5 bullets"`) tuned for older models.
   - *Fix:* Remove; use qualitative audience/outcome framing or explicit output schemas instead. (Keep *strict* technical limits enforced by code or a destination such as SMS/form fields, and keep explicit requests to *share a plan with the user* before editing—that is user-facing output, not a reasoning scaffold.)
-- **Over-specification & standing mandates:** Prescribing rigid step-by-step choreography (`STEP 1`, `STEP 2`, "always read X then Y then Z") for open-ended judgment tasks, unconditional delegation mandates ("fan out by default", "never write code yourself" where tools aren't split by harness design), or generic self-review rituals that name no concrete check ("double-check every answer before replying").
-  - *Fix:* Describe the goal, constraints, and acceptance criteria—keep exact step-by-step scripts only for genuinely fragile operations (migrations, deploys, destructive commands), and rewrite delegation mandates into when delegation actually pays vs. working directly.
+- **Over-specification & standing mandates:** Prescribing rigid step-by-step choreography (`STEP 1`, `STEP 2`), mandatory pre-edit reading ("before every edit, read `architecture.md`, `database.md`, and `deployment.md`"), broad generic style/frontend boilerplate, unconditional delegation mandates ("fan out by default", "never write code yourself" where tools aren't split by harness design), or generic self-review rituals that name no concrete check ("double-check every answer before replying").
+  - *Fix:* Describe the goal, concrete repo conventions, and acceptance criteria—turn blanket pre-read lists into contextual pointers ("Use `database.md` for schema changes"), trim broad style/frontend nudges one at a time, keep exact step-by-step scripts only for genuinely fragile operations (migrations, deploys, destructive commands), and rewrite delegation mandates into when delegation actually pays vs. working directly.
 - **Update suppressors, anti-formatting & unverifiable limits:** Rules like "don't narrate", "hold all findings", or "never use bullets/headers" (tuned for chatty older models; now make models silent on long turns or strip wanted formatting/citations), and unbacked time/token limits ("you have 10 minutes", "tokens are limited, stop early") that cause premature wrap-up.
   - *Fix:* `remove` or replace with conditional guidance on when updates/formatting are wanted; `flag` stated limits unless backed by an enforced cap.
 - **Prohibition clusters:** Long walls of "NEVER do X" without a "because" or positive alternative.
@@ -59,16 +59,16 @@ For every paragraph or rule, ask: **Could a frontier model already know or do th
 ### 2. Brittle Skills & Instruction Files
 - **Stale factual claims (verify against the repo):** Check every relative file path, directory, script name, and package/Makefile command mentioned in instructions (by reading files/manifests—never by executing scripts). Flag or rewrite any path, command, or flag that no longer exists.
 - **Cross-file contradictions:** Two rules ruling differently on the same topic (e.g., `copilot-instructions.md` vs. `AGENTS.md`, `CLAUDE.md`, memory files, or a `.instructions.md` file). Note: a narrower directory/path-scoped file intentionally overriding a general rule is not a conflict.
-- **Verbose tutorials:** `SKILL.md` or instructions explaining standard library APIs or general programming concepts instead of repo-specific footguns and workflows.
+- **Verbose tutorials & monolithic skills:** `SKILL.md` or instructions explaining standard library APIs/general concepts instead of repo-specific footguns, or bundling multiple unrelated workflows inline instead of acting as a thin progressive-disclosure router to supporting docs/scripts.
 - **Recency traps & archaeology:** One-off session stumbles encoded as permanent global rules, past-tense incident stories, PR numbers, or pinned model names. Keep the current rule and its concise *why*; leave the war story in git.
-- **Over-broad approval gates:** Unscoped rules like "ask before any change that affects others" that stall routine reversible work. Keep explicit gates for destructive, irreversible, outward-facing, or shared-resource actions (and note when a rule should be enforced in code/CI/hooks instead of prose).
+- **Over-broad approval gates & tentative stopping:** Unscoped rules like "ask before any change that affects others" or legacy "ask before running tests / every step" gates that cause newer models (e.g., GPT-6.3 Astra) to stop prematurely after a first pass. Keep explicit gates for destructive, irreversible, outward-facing, or shared-resource actions (and note when a rule should be enforced in code/CI/hooks instead of prose), while granting explicit permission for safe local workflows (e.g., disposable-fixture test loops) with clear Definition-of-Done and verification criteria.
 
 ### 3. Copilot-Specific Hygiene
 - **`applyTo` glob issues:** In `.github/instructions/*.instructions.md`, check whether `applyTo` matches zero files in the repo, uses an overly broad `**/*` (duplicating `copilot-instructions.md`), or overlaps ambiguously with another `.instructions.md` file.
 - **Always-on bloat:** Rules in `copilot-instructions.md` that only apply to one language, framework, or subdirectory—propose moving them into a path-scoped `.instructions.md` or on-demand `SKILL.md`.
 - **Skill & agent frontmatter:**
-  - Flag `SKILL.md` `description` fields that have grown into long lists of near-synonymous example phrases (these load into context every turn)—replace with crisp intent categories.
-  - Check `.agent.md` files for overly broad tool allowlists (e.g., edit/shell tools granted to a read-only reviewer agent) or stale model names.
+  - Flag `SKILL.md` `description` fields that have grown into long lists of near-synonymous example phrases (these load into context every turn and get truncated in large catalogs)—replace with crisp intent categories.
+  - Check `.agent.md` files for overly broad tool allowlists (e.g., edit/shell tools granted to a read-only reviewer agent) or stale/oversized model pins.
 
 ## What NOT to Flag (Keep List)
 Do not recommend removing:
@@ -77,7 +77,7 @@ Do not recommend removing:
 3. **Security, safety, or compliance controls**—never remove or weaken these; only `flag` if the policy itself is vague.
 4. **Working redundancy** where two files agree (only flag duplicates that actively contradict each other or meaningfully bloat always-on context).
 5. **Format-pinning examples & strict limits** for genuinely format-sensitive or length-constrained outputs.
-6. **Concrete verification & recovery lines** tied to written Definition of Done / acceptance criteria, known silent-failure checks, or concrete steps to try before giving up ("run it and read the error first"), as well as named visual anti-patterns to avoid in frontend work.
+6. **Concrete verification, blocker-reporting & recovery lines** tied to written Definition of Done / acceptance criteria, known silent-failure checks, explicit obstacle reporting ("list every blocker, failed command, and skipped step; check before substituting a different result"), concrete steps to try before giving up ("run it and read the error first"), or named visual anti-patterns to avoid in frontend work.
 7. **Length for length's sake**—never justify a deletion by character count alone.
 
 ## Step 5: Produce the Audit Report

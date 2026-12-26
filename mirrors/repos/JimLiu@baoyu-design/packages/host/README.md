@@ -123,6 +123,8 @@ is left out). It is public, sets no cookie, is readable from any origin, and is 
 `link.hello` gives the same name as `site.name`, so a linked computer can show it before it reads the document. A
 plugin's `capabilities` hook adds what one account has, in `link.hello` (never a kind of people the site has off). See [Site discovery](../../docs/spec/site-discovery.md).
 `GET /favicon.ico` is answered the same way, ahead of plugins and sign-in: a redirect to `OA_SITE_ICON`, or 404 without it.
+So are `GET /manifest.webmanifest` (the web app manifest, with the site's name) and `GET /sw.js` (the Service Worker):
+public, no cookie, 404 on a content host. See [Installable web app](../../docs/hosting.md#what-clients-see-of-your-site).
 
 DNS needs two records, both pointing at your server:
 
@@ -292,7 +294,7 @@ naming the variable and what is wrong with it.
 | `OA_OWNER_KEY` | none: the host makes one and prints it once | The owner-key sign-in secret, at least 24 characters. When it is set, `owner-key` refuses to run; change the variable instead. |
 | `OA_OWNER_NAME` | `Owner` | The name the owner-key user starts with. |
 | `OA_SITE_NAME` | the app origin's host | What a client calls this site in its list of sites and on its Share panel (its [discovery document](../../docs/spec/site-discovery.md)); at most 80 characters, one line. The site's pages are titled with it too, after a plugin's brand name ([What clients see of your site](../../docs/hosting.md#what-clients-see-of-your-site)); unset, they keep their own titles. |
-| `OA_SITE_ICON` | none | An `https` address of a picture for it, in the same document, declared as the tab icon of every page of the app origin and where `/favicon.ico` redirects. |
+| `OA_SITE_ICON` | none | An `https` address of a picture for it, in the same document, declared as the tab icon of every page of the app origin (and, unless it is an SVG, as its `apple-touch-icon`) and where `/favicon.ico` redirects. An SVG is also an icon of the web app manifest. |
 
 To make a signing key:
 
@@ -477,6 +479,15 @@ records the state in the catalog (a row of `plugin_kv` under the host's own `hos
 the 10 minutes are over), so the same cookie and callback sent again, or two sent at once, reach `finish` once. The
 built-in OIDC and GitHub sign-ins record nothing: their provider's authorization code is single use. `start` and
 `finish` get the sign-in page's language (`language`: `en` or `zh-CN`) for a `{reject}` sentence in it.
+
+**Desktop sign-in handoff.** `GET /api/open-artifacts.auth.me` advertises `desktopSignInUrl` (`<appOrigin>/auth/desktop`).
+Open Artifacts Desktop opens that address in the person's system browser with a PKCE S256 `code_challenge`, a random
+`state`, a `http://127.0.0.1:<port>/callback` `redirect_uri` (ports 1024–65535 only), and `return_to`. Someone not yet
+signed in goes through `/auth/sign-in` first; once signed in, the page asks them to confirm **Continue in Desktop**
+(`POST /auth/desktop`, same-origin) and redirects to the loopback callback with a 2-minute, single-use code (stored by
+its SHA-256 in `plugin_kv` under `host:desktop-auth`). Desktop redeems `{ code, code_verifier, redirect_uri }` at
+`POST /auth/desktop/redeem` (which deletes the code atomically on the first attempt and ignores incoming cookies) to
+receive a session cookie in its sites partition.
 
 **Directory removal.** A session from `auth.signIn` can renew without another directory check.
 Only `auth.authenticate` sessions use `auth.recheck`. See [how a plugin can end sessions and revoke tokens](../../docs/plugins.md#when-someone-leaves-your-directory).

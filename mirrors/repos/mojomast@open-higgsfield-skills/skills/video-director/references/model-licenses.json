@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "checked": "2026-12-25",
+ "note": "Licence facts direct.py uses to skip routes a production may not use. A summary, not legal advice: read the licence at the source before relying on it. commercial: yes | cap (free below revenue_cap_usd) | no. Routes that are not listed under 'routes' have no recorded restriction, which is not the same as being cleared.",
+ "eu": ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE"],
+ "families": {
+  "minimax-h3": {"name": "MiniMax H3", "license": "MiniMax H3 Community License", "commercial": "cap", "revenue_cap_usd": 20000000, "excluded_territories": ["US","EU","GB","KR"], "source": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE", "note": "Use is not licensed at all in the excluded territories, commercial or not, without a separate MiniMax licence (sold through comfy.org/minimax/license). Commercial products must show 'MiniMax H3' in their interface. Comfy says the territory rule also covers where outputs are used."},
+  "minimax-h3-image": {"name": "MiniMax H3-Image", "license": "MiniMax-H3-Image Community License", "commercial": "cap", "revenue_cap_usd": 20000000, "excluded_territories": ["US","EU","GB","KR"], "source": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image", "note": "Territory exclusion confirmed from secondary sources; the revenue cap is assumed to match MiniMax H3. Read the licence."},
+  "ltx-2": {"name": "LTX-2 / 2.3 / 2.5", "license": "Lightricks LTX-2 Community License (not OSI)", "commercial": "cap", "revenue_cap_usd": 10000000, "source": "https://huggingface.co/Lightricks/LTX-2.5", "note": "Annual revenue is counted across affiliates. Weights are gated on Hugging Face: accept the licence there first."},
+  "flux3-klein": {"name": "FLUX 3 Image Klein", "license": "FLUX Kommunity License", "commercial": "cap", "revenue_cap_usd": 5000000, "source": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy", "note": "The free commercial grant asks for content filters or output review (section 2.e, per press coverage)."},
+  "flux2-klein-9b": {"name": "FLUX.2 Klein 9B", "license": "FLUX Non-Commercial License", "commercial": "no", "source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B"},
+  "ace-music-flash": {"name": "ACE Music V1 Flash", "license": "ACE Music v1 Flash Community License", "commercial": "cap", "revenue_cap_usd": 500000, "source": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE", "note": "Running it as a music service for others always needs a separate licence."},
+  "stable-audio": {"name": "Stable Audio Open / 3", "license": "Stability AI Community License", "commercial": "cap", "revenue_cap_usd": 1000000, "source": "https://stability.ai/license", "note": "Not re-checked in December 2026; confirm on the model card."}
+ },
+ "routes": {
+  "still.klein": ["flux3-klein"], "still.klein_base": ["flux3-klein"], "still.flux2_9b": ["flux2-klein-9b"], "still.h3_image": ["minimax-h3-image"],
+  "fix.identity": ["flux3-klein"], "fix.edit_flux3": ["flux3-klein"],
+  "video.i2v": ["ltx-2"], "video.i2v_se": ["ltx-2"], "video.t2v": ["ltx-2"], "video.dfr": ["ltx-2"], "video.lipsync": ["ltx-2"], "video.redub": ["ltx-2"], "video.a2v_ltx": ["ltx-2"],
+  "video.h3": ["minimax-h3"], "video.h3_se": ["minimax-h3"], "video.h3_fast": ["minimax-h3"], "video.h3_ref": ["minimax-h3"],
+  "control.ltx": ["ltx-2"], "control.ltx_canny": ["ltx-2"], "control.ltx_depth": ["ltx-2"],
+  "vfx.restyle": ["ltx-2"], "vfx.motion": ["ltx-2"], "vfx.onetake": ["ltx-2"], "vfx.remove": ["ltx-2"], "vfx.swap": ["minimax-h3"], "vfx.swap_h3_oneclick": ["minimax-h3"], "vfx.swap_ltx": ["ltx-2"],
+  "vfx.motion_ref": ["ltx-2"], "vfx.effect_ltx": ["ltx-2"], "vfx.recipe_apply": ["ltx-2"], "transition.flf": ["ltx-2"],
+  "post.reframe": ["ltx-2"], "post.clean_text": ["ltx-2"], "post.clean_watermark": ["ltx-2"],
+  "audio.music": ["ace-music-flash"], "audio.sfx": ["stable-audio"], "audio.sfx3": ["stable-audio"]
+ }
+}

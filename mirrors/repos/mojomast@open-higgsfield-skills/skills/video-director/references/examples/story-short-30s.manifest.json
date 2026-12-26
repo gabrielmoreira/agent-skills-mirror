@@ -260,7 +260,7 @@
     "seed": null
    },
    "video": {
-    "route": "video.i2v_se",
+    "route": "video.i2v",
     "status": "pending",
     "prompt": "Slow crane up and back. The beam sweeps; far out, the small boat light blinks twice.",
     "seed": null
@@ -289,7 +289,8 @@
     "status": "pending",
     "params": {
      "prompt": "pebbles shifting under boots, small wave wash on a stony beach",
-     "seconds": 5
+     "seconds": 5,
+     "shot": "s03"
     }
    },
    {
@@ -297,7 +298,8 @@
     "status": "pending",
     "params": {
      "prompt": "distant foghorn over open sea, long reverb",
-     "seconds": 5
+     "seconds": 5,
+     "shot": "s06"
     }
    }
   ]

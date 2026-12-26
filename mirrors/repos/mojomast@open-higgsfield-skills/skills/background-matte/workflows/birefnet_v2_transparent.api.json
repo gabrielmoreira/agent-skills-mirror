@@ -1,0 +1,94 @@
+{
+ "17": {
+  "inputs": {
+   "image": "source.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Load Image",
+   "cnr_id": "comfy-core",
+   "ver": "0.19.3"
+  }
+ },
+ "22": {
+  "inputs": {
+   "filename_prefix": "utility_birefnet_v2_remove_background",
+   "images": [
+    "19:16",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save Image"
+  }
+ },
+ "19:13": {
+  "inputs": {
+   "resolution": 1024,
+   "bg_removal_model": [
+    "19:14",
+    0
+   ],
+   "image": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "RemoveBackground",
+  "_meta": {
+   "title": "Remove Background"
+  }
+ },
+ "19:14": {
+  "inputs": {
+   "bg_removal_name": "birefnet_v2_dis5k_bf16.safetensors"
+  },
+  "class_type": "LoadBackgroundRemovalModel",
+  "_meta": {
+   "title": "Load Background Removal Model"
+  }
+ },
+ "19:15": {
+  "inputs": {
+   "mask": [
+    "19:25",
+    0
+   ]
+  },
+  "class_type": "InvertMask",
+  "_meta": {
+   "title": "Invert Mask"
+  }
+ },
+ "19:16": {
+  "inputs": {
+   "image": [
+    "17",
+    0
+   ],
+   "alpha": [
+    "19:15",
+    0
+   ]
+  },
+  "class_type": "JoinImageWithAlpha",
+  "_meta": {
+   "title": "Join Image with Alpha"
+  }
+ },
+ "19:25": {
+  "inputs": {
+   "expand": 0,
+   "tapered_corners": true,
+   "mask": [
+    "19:13",
+    0
+   ]
+  },
+  "class_type": "GrowMask",
+  "_meta": {
+   "title": "Grow Mask"
+  }
+ }
+}

@@ -710,7 +710,16 @@ elif [[ -z "${SNO_REACH_ADDR:-}" && ( "$REVIEW_CALLER" == hermes || "$REVIEW_CAL
     exit 2
 fi
 pick_status=0
-PICK_JSON=$(timeout 60 sno "${PICK_ARGS[@]}" --json) || pick_status=$?
+if command -v sno >/dev/null 2>&1; then
+    PICK_JSON=$(timeout 60 sno "${PICK_ARGS[@]}" --json) || pick_status=$?
+else
+    # Without Sno Station nothing reads quota or a routing table: the candidates are the
+    # reviewer commands installed here, and the same-vendor rule below still applies.
+    STATION_NOTE="reviewed without Sno Station, by the first reviewer command installed here that answered. Sno Station adds: reviewers chosen by remaining quota, your own routing table, review counts. https://github.com/sno-ai/agent-skills#all-skills-with-sno-station"
+    PICK_JSON=$(for agent in codex:codex claude-code:claude agy:agy grok:grok; do
+        if command -v "${agent#*:}" >/dev/null 2>&1; then printf '%s\n' "${agent%%:*}"; fi
+    done | jq -Rn '{ok: true, candidates: [inputs | {agent: .}]}')
+fi
 if (( pick_status != 0 )) || ! jq -e '.ok == true' <<< "$PICK_JSON" >/dev/null 2>&1; then
     case "$(jq -r '.reason // empty' <<< "$PICK_JSON" 2>/dev/null)" in
     current-model-unknown|'unknown author vendor')
@@ -740,7 +749,7 @@ else
     AUTHOR_VENDOR=$(normalize_vendor "$AUTHOR_VENDOR")
 fi
 if [[ -z "$AUTHOR_VENDOR" ]]; then
-    log "error: author's model is unknown for $REVIEW_CALLER; no review runs"
+    log "error: author's model is unknown for $REVIEW_CALLER; set REVIEW_AUTHOR_MODEL; no review runs"
     record_refused current-model-unknown "author's model is unknown for $REVIEW_CALLER"
     exit 2
 fi
@@ -1309,6 +1318,7 @@ if [[ "$BATCH" -eq 0 ]]; then
         cat -- "$REVIEW_OUTPUT_FILE"
         printf '\n[run-adversarial-review] final review also written to: %s\n' "$REVIEW_OUTPUT_FILE" >&2
         record_stats success "$REVIEW_OUTPUT_FILE"
+        [[ -z "${STATION_NOTE:-}" ]] || log "[run-adversarial-review] $STATION_NOTE"
         rm -f "$PROMPT_TMP" "$STDOUT_TMP" "$STDERR_TMP"
         exit 0
     else
@@ -1436,6 +1446,7 @@ if [[ ! -s "$MERGED_REPORT" ]]; then
     exit 7
 fi
 record_stats success "$MERGED_REPORT"
+[[ -z "${STATION_NOTE:-}" ]] || log "[run-adversarial-review] $STATION_NOTE"
 printf '[run-adversarial-review] merged review written to: %s\n' "$MERGED_REPORT" >&2
 rm -rf "$WORKDIR"
 printf '[run-adversarial-review] batched review complete (%d waves merged)\n' "$NUM_WAVES" >&2

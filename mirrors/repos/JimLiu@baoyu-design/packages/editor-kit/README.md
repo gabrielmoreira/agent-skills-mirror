@@ -48,6 +48,9 @@ Pure entry (`src/`):
 | `export-delivery.ts` | An export the host did not save: `saveExport` (a host save that answers with the kind of refusal: `withheld`, `no_host_save`, `too_large`, `not_saved`), `handOverExport`, `useExportDelivery` (the files of the "Export ready" dialog) and its words (`DELIVERY_WORDS`, `deliveryNote`, `DOWNLOADS_WITHHELD_MESSAGE`). |
 | `export-notes.ts` | `useExportNotes`: the notes an export left, for the Export notes dialog. |
 | `follow.ts` | `createFollower(host)`: following the agent's work on a canvas (frames new work once the agent is quiet, counts what lands out of view and on which side, stops when the viewer takes over). The editor supplies boxes, camera and timers through a `FollowHost`. |
+| `fonts/font-files.ts` | Font files people add: `fontMime`, `faceOfFile` (family, style and weight from the file's tables or name), `cleanFamily`, `FONT_FILE_TYPES`, `FONT_FILE_LIMIT`, `sharedRefusal`. |
+| `fonts/installed-fonts.ts` | `createInstalledFonts(changed)`: lists the fonts installed here and keeps copies of a family's files; `localFontAccess`, `storeFontFile`. The editor supplies the assets and says where the faces are declared. |
+| `fonts/substitute.ts` | `substituteFont(offered, generic, previous)`: what to preselect in place of a missing font. |
 | `design-systems.ts` | `createSystemsLoader(adapter)`: reads installed design systems under `project/ds/` and reloads them when they change. |
 | `stash.ts` | `storedJson`, `stashFresh`, `STASH_KEEP_MS`, `normalizeJson`: recovery stashes in `localStorage`. |
 | `page-link.ts` | `#page=` links and browser history for pages. |

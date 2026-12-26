@@ -4,6 +4,7 @@ import {
   LEFT_OUT,
   nobodyWasAsked,
   type IndexedRecord,
+  type IndexQuestions,
   type StoredForms,
 } from "../src/retrospective/question-index";
 import type { TextChoice } from "../src/retrospective/consent";
@@ -29,12 +30,12 @@ function choice(
 }
 
 /** One made-up question with one chosen option. */
-function question(key: string, text: string) {
+function question(key: string, text: string, answer = "Yes") {
   return {
     key,
     question: text,
     options: [
-      { label: "Yes", preselected: null, recommended: false, chosen: true },
+      { label: answer, preselected: null, recommended: false, chosen: true },
     ],
     typed: null,
     shortened: false,
@@ -47,7 +48,7 @@ type ItemIn = {
   status?: "answered" | "cancelled" | "unreadable";
   sentByTimer?: boolean;
   text?: string;
-  questions?: Array<{ key: string; question: string }>;
+  questions?: Array<{ key: string; question: string; answer?: string }>;
 };
 
 /** One made-up listed form, as the strict schema stores it. */
@@ -63,7 +64,7 @@ function item(input: ItemIn = {}) {
   form.text = input.text;
   if (input.text === "included") {
     form.questions = (input.questions ?? []).map((one) =>
-      question(one.key, one.question),
+      question(one.key, one.question, one.answer),
     );
   }
   return form;
@@ -401,7 +402,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
   /** The record of the question that the two files share. */
   const keptRecord = (result: ReturnType<typeof collectIndexQuestions>) => {
     const project = result?.projects[0];
-    const group = project?.groups[0];
+    const group = project?.folded[0];
     if (project === undefined || group === undefined) return undefined;
     return project.forms[group.questions[0].last.form].record;
   };
@@ -448,7 +449,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
     expect(result?.used).toBe(3);
     expect(keptRecord(result)).toBe(kept);
     // One file of the two records, one of the third: two session files.
-    expect(result?.projects[0]?.groups[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
   });
 
   it("keeps the first node of one record when everything is equal", () => {
@@ -473,7 +474,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
     const project = result?.projects[0];
     expect(project?.forms).toHaveLength(2);
     const kept =
-      project && project.forms[project.groups[0].questions[0].last.form];
+      project && project.forms[project.folded[0].questions[0].last.form];
     expect(kept?.record).toBe(0);
     expect(kept?.item.node).toBe(1);
   });
@@ -486,7 +487,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
         record(
           stored({
             counts: { total: 2 },
-            items: [form(0), form(0, "2026-12-20T11:00:00Z")],
+            items: [form(1), form(1, "2026-12-20T11:00:00Z")],
           }),
           { to: "2026-12-19T00:00:00Z" },
         ),
@@ -496,18 +497,21 @@ describe("collectIndexQuestions: one session file in two records", () => {
     );
     expect(result?.projects[0]?.forms.map((one) => one.record)).toContain(1);
     expect(keptRecord(result)).toBe(1);
-    expect(result?.projects[0]?.groups[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
   });
 
   it("counts the answer of the copy that holds more text", () => {
+    // The manifest copy lists the session as a helper, not as its main.
     const cancelled = item({
       at,
+      node: 1,
       status: "cancelled",
       text: "included",
       questions: [{ key: "deploy", question: text }],
     });
     const answered = item({
       at: "2026-12-20T11:00:00Z",
+      node: 1,
       text: "included",
       questions: [{ key: "deploy", question: text }],
     });
@@ -523,9 +527,9 @@ describe("collectIndexQuestions: one session file in two records", () => {
       ],
       ON,
     );
-    const group = result?.projects[0]?.groups[0];
+    const group = result?.projects[0]?.folded[0];
     // The cancelled own copy gives no answer; the manifest copy does.
-    expect(result?.projects[0]?.groups[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
     expect(group?.answers).toBe(2);
     expect(group?.similarAnswers).toBe(2);
   });
@@ -537,8 +541,10 @@ describe("collectIndexQuestions: one session file in two records", () => {
       text: "included",
       questions: [{ key: "deploy", question: text }],
     });
+    // The manifest copy lists the session as a helper, not as its main.
     const answered = item({
       at,
+      node: 1,
       text: "included",
       questions: [{ key: "deploy", question: text }],
     });
@@ -553,7 +559,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
       ON,
     );
     expect(keptRecord(result)).toBe(1);
-    const group = result?.projects[0]?.groups[0];
+    const group = result?.projects[0]?.folded[0];
     expect(group?.sessions).toBe(2);
     expect(group?.answers).toBe(2);
   });
@@ -636,14 +642,137 @@ describe("collectIndexQuestions: one session file in two records", () => {
     );
     const project = result?.projects[0];
     expect(project?.forms.map((form) => form.record)).toEqual([0, 1]);
-    expect(project?.groups[0]?.sessions).toBe(2);
+    expect(project?.folded[0]?.sessions).toBe(2);
   });
 
   it("keeps both pairs when the first item has no time", () => {
     const noTime = stored({ items: [form(0, null as unknown as string)] });
     const result = collectIndexQuestions([record(noTime), record(noTime)], ON);
-    expect(result?.projects[0]?.groups[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
     expect(result?.projects[0]?.forms).toHaveLength(2);
+  });
+
+  /**
+   * One main session: a question at its first time and a form without text.
+   * Two of these at the same first time are two sessions (C-24).
+   */
+  const mainRecord = (wording: string, moment: string) =>
+    record(
+      stored({
+        counts: { total: 2 },
+        items: [
+          item({
+            at: moment,
+            text: "included",
+            questions: [{ key: "ask", question: wording }],
+          }),
+          item({ at: moment, text: "text-off" }),
+        ],
+      }),
+    );
+  /** A second session of the same question, so the page can show it. */
+  const secondSession = (wording: string, moment: string) =>
+    record(
+      stored({
+        items: [
+          item({
+            at: moment,
+            text: "included",
+            questions: [{ key: "ask", question: wording }],
+          }),
+        ],
+      }),
+    );
+  const DEPLOY = "Deploy the database today?";
+  const REVIEW = "Review the parser release?";
+
+  /** The wording of every question on the page, shown and folded, sorted. */
+  const pageWordings = (result: IndexQuestions | null) => {
+    const project = result?.projects[0];
+    if (project === undefined) return [];
+    return [...project.groups, ...project.folded]
+      .flatMap((group) => group.questions)
+      .map(
+        (asked) =>
+          project.forms[asked.last.form].questions[asked.last.question]
+            .question,
+      )
+      .sort();
+  };
+
+  it("keeps two main sessions that begin at the same time", () => {
+    const result = collectIndexQuestions(
+      [
+        mainRecord(DEPLOY, at),
+        mainRecord(REVIEW, at),
+        secondSession(DEPLOY, "2026-12-21T10:00:00Z"),
+        secondSession(REVIEW, "2026-12-21T10:00:00Z"),
+      ],
+      ON,
+    );
+    // Both sessions keep their questions and their forms without text.
+    expect(result?.formsWithoutText).toBe(2);
+    expect(new Set(pageWordings(result))).toEqual(new Set([DEPLOY, REVIEW]));
+    expect(result?.projects[0]?.folded.map((group) => group.sessions)).toEqual([
+      2, 2,
+    ]);
+  });
+
+  /** Every order of a few records. */
+  const orders = <T>(items: readonly T[]): T[][] =>
+    items.length <= 1
+      ? [[...items]]
+      : items.flatMap((one, at) =>
+          orders([...items.slice(0, at), ...items.slice(at + 1)]).map(
+            (rest) => [one, ...rest],
+          ),
+        );
+
+  it("keeps two main sessions in every order, and the same numbers", () => {
+    // A helper copy of A with more forms than A: it must not take the place of B.
+    const helper = record(
+      stored({
+        counts: { total: 2 },
+        items: [
+          item({
+            at,
+            node: 1,
+            text: "included",
+            questions: [{ key: "ask", question: DEPLOY }],
+          }),
+          item({
+            at: "2026-12-20T11:00:00Z",
+            node: 1,
+            text: "included",
+            questions: [{ key: "ask", question: DEPLOY }],
+          }),
+        ],
+      }),
+    );
+    const rest = [
+      secondSession(DEPLOY, "2026-12-21T10:00:00Z"),
+      secondSession(REVIEW, "2026-12-21T10:00:00Z"),
+    ];
+    const seen = orders([
+      mainRecord(DEPLOY, at),
+      mainRecord(REVIEW, at),
+      helper,
+    ]).map((three) => {
+      const result = collectIndexQuestions([...three, ...rest], ON);
+      return {
+        wordings: pageWordings(result),
+        formsWithoutText: result?.formsWithoutText,
+        forms: result?.projects[0]?.forms.length,
+      };
+    });
+    expect(seen).toHaveLength(6);
+    for (const numbers of seen) {
+      // Both main sessions keep their questions, one per session; the helper copy
+      // is left out, so the group has two sessions, not three.
+      expect(numbers.wordings).toEqual([DEPLOY, DEPLOY, REVIEW, REVIEW]);
+      expect(numbers).toEqual(seen[0]);
+      expect(numbers.formsWithoutText).toBe(2);
+    }
   });
 
   it("keeps pairs of two projects apart", () => {
@@ -674,7 +803,7 @@ describe("collectIndexQuestions: one session file in two records", () => {
     // one shared file for both.
     expect(result?.projects).toHaveLength(2);
     expect(
-      result?.projects.map((project) => project.groups[0]?.sessions),
+      result?.projects.map((project) => project.folded[0]?.sessions),
     ).toEqual([2, 2]);
   });
 });
@@ -791,8 +920,8 @@ describe("collectIndexQuestions: groups", () => {
       ON,
     );
     expect(result?.projects).toHaveLength(1);
-    expect(result?.projects[0]?.groups).toHaveLength(1);
-    expect(result?.projects[0]?.groups[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded).toHaveLength(1);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
   });
 
   it("keeps no group of one session file only", () => {
@@ -858,8 +987,8 @@ describe("collectIndexQuestions: groups", () => {
       ],
       ON,
     );
-    expect(result?.projects[0]?.groups).toHaveLength(1);
-    expect(result?.projects[0]?.groups[0]?.questions).toHaveLength(2);
+    expect(result?.projects[0]?.folded).toHaveLength(1);
+    expect(result?.projects[0]?.folded[0]?.questions).toHaveLength(2);
   });
 
   it("keeps a question of two nodes of one record apart", () => {
@@ -885,7 +1014,7 @@ describe("collectIndexQuestions: groups", () => {
       ],
       ON,
     );
-    const questions = result?.projects[0]?.groups[0]?.questions;
+    const questions = result?.projects[0]?.folded[0]?.questions;
     // Two session files, so each node keeps its own question with one attempt.
     expect(questions?.map((question) => question.attempts.length)).toEqual([
       1, 1,
@@ -911,7 +1040,7 @@ describe("collectIndexQuestions: groups", () => {
       [form("2026-12-20T10:00:00Z", false), form("2026-12-21T10:00:00Z", true)],
       ON,
     );
-    const group = result?.projects[0]?.groups[0];
+    const group = result?.projects[0]?.folded[0];
     expect(group?.sessions).toBe(2);
     expect(group?.answers).toBe(1);
     expect(group?.similarAnswers).toBeNull();
@@ -974,6 +1103,77 @@ describe("collectIndexQuestions: groups", () => {
       "alpha",
       "beta",
     ]);
+  });
+});
+
+describe("collectIndexQuestions: shown and folded groups", () => {
+  const text = "Deploy the database today?";
+
+  /** One record that asks the question once, with the one answer the helper gives. */
+  const answered = (at: string) =>
+    record(
+      stored({
+        items: [
+          item({
+            at,
+            text: "included",
+            questions: [{ key: "deploy", question: text }],
+          }),
+        ],
+      }),
+    );
+
+  it("shows a group that has a usual answer and three sessions (AC-054)", () => {
+    const result = collectIndexQuestions(
+      [
+        answered("2026-12-20T10:00:00Z"),
+        answered("2026-12-21T10:00:00Z"),
+        answered("2026-12-22T10:00:00Z"),
+      ],
+      ON,
+    );
+    expect(result?.projects[0]?.folded).toEqual([]);
+    expect(result?.projects[0]?.groups).toHaveLength(1);
+    expect(result?.projects[0]?.groups[0]?.sessions).toBe(3);
+    expect(result?.projects[0]?.groups[0]?.usualAnswer).toBe("Yes");
+  });
+
+  it("folds a group from three sessions without a usual answer", () => {
+    const withAnswer = (at: string, answer: string) =>
+      record(
+        stored({
+          items: [
+            item({
+              at,
+              text: "included",
+              questions: [{ key: "deploy", question: text, answer }],
+            }),
+          ],
+        }),
+      );
+    const result = collectIndexQuestions(
+      [
+        withAnswer("2026-12-20T10:00:00Z", "Postgres"),
+        withAnswer("2026-12-21T10:00:00Z", "MySQL"),
+        withAnswer("2026-12-22T10:00:00Z", "SQLite"),
+      ],
+      ON,
+    );
+    expect(result?.projects[0]?.groups).toEqual([]);
+    expect(result?.projects[0]?.folded).toHaveLength(1);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(3);
+    expect(result?.projects[0]?.folded[0]?.usualAnswer).toBeNull();
+  });
+
+  it("folds a group that has a usual answer but two sessions", () => {
+    const result = collectIndexQuestions(
+      [answered("2026-12-20T10:00:00Z"), answered("2026-12-21T10:00:00Z")],
+      ON,
+    );
+    expect(result?.projects[0]?.groups).toEqual([]);
+    expect(result?.projects[0]?.folded).toHaveLength(1);
+    expect(result?.projects[0]?.folded[0]?.sessions).toBe(2);
+    expect(result?.projects[0]?.folded[0]?.usualAnswer).toBe("Yes");
   });
 });
 
@@ -1255,7 +1455,7 @@ describe("collectIndexQuestions: the limits", () => {
     });
     // The cancelled form is above the limit: the question keeps one attempt.
     expect(
-      across?.projects[0]?.groups[0]?.questions.map(
+      across?.projects[0]?.folded[0]?.questions.map(
         (question) => question.attempts.length,
       ),
     ).toEqual([1, 1]);
@@ -1264,7 +1464,7 @@ describe("collectIndexQuestions: the limits", () => {
       text: ROOM,
     });
     expect(
-      all?.projects[0]?.groups[0]?.questions.map(
+      all?.projects[0]?.folded[0]?.questions.map(
         (question) => question.attempts.length,
       ),
     ).toEqual([2, 1]);

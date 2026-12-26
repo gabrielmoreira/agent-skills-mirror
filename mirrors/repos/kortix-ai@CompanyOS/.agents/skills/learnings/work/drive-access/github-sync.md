@@ -2,7 +2,7 @@
 title: GitHub sync, both ways, for a workspace served from its config volume
 status: built on branch `repo-folder-sync`; off in every workspace until a person turns it on
 owner: Dimitrije
-updated: 2026-12-19
+updated: 2026-12-24
 ---
 
 # GitHub sync
@@ -49,6 +49,9 @@ One link per workspace joins three places: the repository's default branch, the 
 | The manifest declares `config_validator` | Config changes from Kortix stay out of the repository: `validator_present` |
 | A delete of at least 10 files and 30% of that side | Waits for a person, who confirms its digest |
 | A secret, a file over the limit, a symlink, a submodule, a file of `.github/workflows` or `.github/actions` changed in Kortix | Left where it is and listed with the reason |
+| A folder at the path of a file, or a file where the path needs a folder | Left out as `path_blocked`, and decided again in every pass: the file comes in when the path is free |
+| Storage refuses the path itself (a `400`) | Left out as `storage_refused` until the file changes. `path_rejected` ("its name is not allowed") is only for a name Files does not take |
+| Agents write while a pass writes | A moved head is sent again inside the pass. A Drive that keeps commits takes one write at a time. What is still refused waits for the next pass, and warns after 15 minutes |
 | `/Project` while somebody works in it | Goes out 60 s after the last edit, at the latest after 10 min |
 | The repository or its default branch changes | Stops (`repository_changed`) until a person turns the sync off and on |
 | `config_volume` turned off | The sync turns off with it |

@@ -54,7 +54,7 @@ az acr create --resource-group open-artifacts --name <registry> --sku Basic --ro
 在克隆的根目录运行，标签里写上版本号：
 
 ```bash
-az acr build --registry <registry> --image open-artifacts-host:0.36.0 --file Dockerfile .
+az acr build --registry <registry> --image open-artifacts-host:0.37.1 --file Dockerfile .
 ```
 
 **未运行。** 镜像仓库的名字在整个 Azure 里唯一，只能用字母和数字。用免费额度的订阅不能在镜像仓库里构建，改用 Docker 构建后
@@ -93,7 +93,7 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'
 using 'open-artifacts/deploy/azure/open-artifacts-host.bicep'
 
 param registry = '<registry>'
-param image = 'open-artifacts-host:0.36.0'
+param image = 'open-artifacts-host:0.37.1'
 param appHost = 'artifacts.example.com'
 param contentHost = '{id}.example.net'
 // 密钥从 shell 里来，不写进这个文件。

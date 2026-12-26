@@ -115,7 +115,8 @@ not read, and `openPage` refuses a template (`type_not_runnable`), since its art
   `template-files.ts`: no dot files, no links, nothing outside the type folder) is copied for slides, design,
   design-system and page, never over an existing file; a docs starter (one `.md`) goes through the docs type's
   `create` action after `openPage`. `instructions` = the base type's + `templateSection` (`# Template: <name>`, the
-  notice and `TEMPLATE_INSTRUCTION_LIMIT` for an untrusted root, then the `SKILL.md` body); `adopt` and `read` give it
+  notice and `TEMPLATE_INSTRUCTION_LIMIT` for an untrusted root, language guidance, `templateAttributionLine` with
+  `OPEN_ARTIFACTS_REPO_URL` and the template's resolved `templateRepoUrl`, then the `SKILL.md` body); `adopt` and `read` give it
   again via `laterTemplateText`, or `missingTemplateLine` when no template of that uid is here; `ArtifactComments read`
   (what a woken session reads first) adds `template_note`.
 - **A page from an untrusted page template** gets `ArtifactRecord.restricted` (`templateRestriction`: the template's

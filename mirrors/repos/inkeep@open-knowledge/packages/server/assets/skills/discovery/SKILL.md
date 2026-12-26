@@ -37,9 +37,9 @@ openknowledge-cloud --brain <scope/name> exec '<shell command>'
 
 ## Folders
 
-- To put a folder of notes on this computer into a new Cloud brain, run `openknowledge-cloud brains create_from_folder --op.folder <folder>`. A folder with files is refused with `upload-consent-required`, its file count and size, and `uploadTo`, who will be able to open the files, and nothing is created: tell the user the folder, the count, the size and who will be able to open them, ask, and only after a yes run it again with `--op.uploadConsent`. When the question includes `approvalId`, include `--op.approvalId <id>` too. If `error.data.approvalExpired` is true, omit both flags and ask again.
+- To put a folder of notes on this computer into a new Cloud brain, run `openknowledge-cloud brains create_from_folder --op.folder <folder>`. A folder with files is refused with `upload-consent-required`, and nothing is created: tell the user the folder, the file count, the size, who will be able to open the files (`uploadTo`) and, if the refusal has it, what `localBrain` says, ask, and only after a yes run it again with `--op.uploadConsent`. When the question includes `approvalId`, include `--op.approvalId <id>` too. If `error.data.approvalExpired` is true, omit both flags and ask again.
 - To sync a folder with an existing Cloud brain, run `openknowledge-cloud --brain <scope/name> brains bind_folder --op.folder <folder>`. Only one of the two may hold files, so keep a new Cloud brain empty until its first folder sync. A folder with files needs the same consent.
-- `openknowledge-cloud brains sync_folder --op.folder <folder>` runs one sync pass. While the app is closed and its icon is off, sync stops about two minutes after each call; `next` says what keeps it running.
+- `openknowledge-cloud brains sync_folder --op.folder <folder>` runs one sync pass. While the app is closed and its icon is not running, sync stops about two minutes after each call; `next` says what keeps it running.
 
 ## Brain skills
 
@@ -51,7 +51,19 @@ openknowledge-cloud --brain <scope/name> exec '<shell command>'
 ## Writes
 
 - `exec` reads and writes brain files. Check `wrote`, `unchanged` and `error.code`, not only the exit code.
-- To show the user a page, give them the `url` on its `wrote` entry, which opens it in their browser. Plain `exec` prints the written paths without their `url`, so run any write whose page you may show as `openknowledge-cloud --brain <scope/name> exec --json '<shell command>'`. To open it in the app instead, run `openknowledge-cloud --brain <scope/name> open '<page>'`, where `<page>` is the `wrote` path without the leading `/brain/`, keeping its file extension, such as `notes/plan.md`. Do not build page links yourself. A page with no `url` has no browser link: a local brain's pages never get one, and a Cloud brain's page lacks it when the brain's address could not be looked up in time, though the write still landed. Open it with that command, or, without the command, tell the user the brain and the page's path.
+- Send page text on standard input, never inside the quoted shell command, where an apostrophe ends the quote and is lost:
+
+```sh
+openknowledge-cloud --brain <scope/name> exec -i 'cat > notes/page.md' <<'EOF'
+# Dana's order
+EOF
+```
+
+- Use another word than `EOF` when the text has a line with only that.
+- On an MCP connection, put the brain command in `command` and the text in `stdin`.
+- On Windows, write `openknowledge-cloud.cmd` for these writes, or PowerShell sends no text and empties the page. Use no double quotes in the command, or Windows runs what follows an `&` in a path: write `notes/Q\&A\ log.md`.
+- The example then works in Git Bash. In PowerShell, set `$text` to a single-quoted here-string with a space before every line, so that none can end it, and run `$OutputEncoding = [Text.UTF8Encoding]::new(); $text -replace '(?m)^ ' | openknowledge-cloud.cmd --brain <scope/name> exec -i 'cat > notes/page.md'`.
+- To show the user a page, give them the `url` on its `wrote` entry, which opens it in their browser. Plain `exec` prints the written paths without their `url`, so use `exec --json`, or `exec -i --json` with page text, for any write whose page you may show. To open it in the app instead, run `openknowledge-cloud --brain <scope/name> open '<page>'`, where `<page>` is the `wrote` path without the leading `/brain/`, keeping its file extension, such as `notes/plan.md`. Do not build page links yourself. A page with no `url` has no browser link: a local brain's pages never get one, and a Cloud brain's page lacks it when the brain's address could not be looked up in time, though the write still landed. Open it with that command, or, without the command, tell the user the brain and the page's path.
 - If a write's result is lost or unclear, read the target before doing anything else. Do not repeat a write that landed; if you still cannot tell, ask.
 - Keep ordinary local files local, and do not install a skill into every knowledge brain.
 

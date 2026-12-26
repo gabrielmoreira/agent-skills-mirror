@@ -104,7 +104,7 @@ open-artifacts site logout <site>
 
 `site add` 会读取站点提供什么，把它加进列表，并按它支持的协议让这台电脑登录（两种都支持时先走实时）：显示一个验证码，在浏览器里打开站点的批准页（`--no-browser` 改为打印地址），然后等你批准。名字由字母、数字、`-` 和 `_` 组成（最长 32 个字符）；`local` 和 `official` 已被占用；不写 `--name` 时用站点自己的名字生成（叫 Open Artifacts 的站点得到 `open-artifacts`）；站点的名字用不上时（比如没有英文字母或数字）用地址生成（`artifacts.example.com` 得到 `artifacts`）。地址要用 `https`；`http` 只能用于这台电脑或私有网络，其他主机要加 `--insecure-http`（之后 `site status` 会说明它是明文 http）。只支持快照的站点保存为 `sharing.sites.<name>.url`；通过 Link 连接的站点，地址和登录保存在 `remotes.json`。`site login` 登录已在列表里的站点（`site login official` 就是登录分享服务，和 `account login` 一样）；站点两种都支持时，`--sync` 选协议，每种可能各需要登录一次。`site logout` 在本机忘掉登录。
 
-**在 Desktop 里打开站点。** 批准设备码后，这台电脑可以分享和同步作品。Desktop 里的站点标签页需要单独登录。如果登录时要跳转到外部身份服务，Desktop 会在系统浏览器中打开站点的登录页。用浏览器里的账号继续，就能在浏览器中打开站点或作品。Desktop 标签页仍未登录。如果站点提供全程在本站完成的登录方式，可以在标签页里使用它。
+**在 Desktop 里打开站点。** 批准设备码后，这台电脑可以分享和同步作品。Desktop 里的站点标签页需要单独登录。如果登录需要跳转到外部身份服务，Desktop 会先在系统浏览器中打开站点的确认页，让你直接用浏览器里的账号登录或确认，再通过一次性 PKCE 票据把登录态回传给 Desktop 并自动打开作品；对于尚未支持浏览器回传的旧站点，Desktop 会回退到内置的独立登录弹窗完成认证并刷新标签页。如果站点提供全程在本站完成的登录方式，也可以直接在标签页里使用。
 
 ### 在 Desktop 里管理站点
 

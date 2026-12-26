@@ -34,6 +34,8 @@ Một số workflow là [liên tục](../getting-started/glossary.md#persistent-
 | [`/unslop`](#unslop) | Rà soát hoặc viết lại nội dung giao diện, landing page hay bản nháp | Không |
 | [`/explain`](#explain) | Explainer HTML tương tác cho một thay đổi code hoặc một chủ đề | Không |
 
+Bảng trên ghi dạng mà hầu hết các host dùng. Kimi Code và Pi dùng `/skill:work`, OpenCode dùng `@work`, còn ZCode dùng `$work`. Trong Codex, hãy nêu tên workflow trong tin nhắn: “Chạy workflow work”. Xem từng host ở [Khả năng của vendor](../guide/vendor-capabilities.md).
+
 ---
 
 ## Chọn skill hoặc workflow {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Từ khóa trigger:** Không có. Hãy khởi động bằng `/architecture`. Hook từ khóa không mở workflow này từ một câu.
 
-**Các bước:** Định khung quyết định (kiến trúc mới / review / phân tích đánh đổi / ưu tiên đầu tư / viết ADR) -> chọn methodology qua diagnostic routing -> phân tích kiến trúc hiện tại qua Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) -> tổng hợp ý kiến stakeholder (chỉ khi đủ cross-cutting để biện minh chi phí) -> tạo recommendation với assumption, tradeoff, risk và bước validation rõ ràng -> bàn giao cho `/plan` khi cần triển khai.
+**Các bước:** Định khung quyết định (kiến trúc mới / review / phân tích đánh đổi / ưu tiên đầu tư / viết ADR) -> chọn methodology qua diagnostic routing -> phân tích kiến trúc hiện tại qua `oma-code` (`code_symbols`, `code_definition`, `code_references`) -> tổng hợp ý kiến stakeholder (chỉ khi đủ cross-cutting để biện minh chi phí) -> tạo recommendation với assumption, tradeoff, risk và bước validation rõ ràng -> bàn giao cho `/plan` khi cần triển khai.
 
 **Quy tắc:** KHÔNG viết code triển khai hoặc task plan trong workflow này. Bàn giao cho `/plan` sau quyết định kiến trúc. Dùng MCP tool xuyên suốt; không thay thế bằng đọc file thô hoặc grep.
 
@@ -309,7 +311,7 @@ Skill `security-audit` của Cloudflare là engine tùy chọn, chỉ dùng tạ
 
 **Từ khóa trigger:** Không có. Hãy khởi động bằng `/debug`. Hook từ khóa không mở workflow này từ một câu.
 
-**Các bước:** Thu thập thông tin lỗi -> tái hiện (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> chẩn đoán nguyên nhân gốc (Serena REPL `s.lsp.find_referencing_symbols` để lần theo execution path) -> đề xuất sửa tối thiểu (chỉ hỏi khi thiếu một quyết định) -> viết regression test bị fail + áp dụng sửa -> quét pattern tương tự (có thể spawn subagent debug-investigator nếu phạm vi > 10 file) -> lưu bug report trong `.agents/results/bugs/`.
+**Các bước:** Thu thập thông tin lỗi -> tái hiện (`code_search`, `code_symbols`) -> chẩn đoán nguyên nhân gốc (`code_references` để lần theo execution path) -> đề xuất sửa tối thiểu (chỉ hỏi khi thiếu một quyết định) -> viết regression test bị fail + áp dụng sửa -> quét pattern tương tự (có thể spawn subagent debug-investigator nếu phạm vi > 10 file) -> lưu bug report trong `.agents/results/bugs/`.
 
 **Điều kiện spawn subagent:** Lỗi trải trên nhiều domain, phạm vi quét > 10 file hoặc cần lần theo dependency sâu.
 
@@ -362,16 +364,16 @@ Skill `security-audit` của Cloudflare là engine tùy chọn, chỉ dùng tạ
 
 ### /docs
 
-**Mô tả:** Phát hiện drift tài liệu và đồng bộ qua `oma-docs`. Chế độ verify tìm broken ref trong toàn bộ Markdown của repo (glob mặc định `**/*.{md,mdx}`); chế độ sync đề xuất patch theo từng tài liệu cho các tài liệu bị ảnh hưởng bởi một git diff. Chạy inline (không spawn subagent); mọi vendor đều gọi trực tiếp `oma docs`.
+**Mô tả:** Phát hiện drift tài liệu và đồng bộ qua `oma-docs`. Chế độ verify tìm broken ref trong toàn bộ Markdown của repo (glob mặc định `**/*.{md,mdx}`); chế độ sync đề xuất patch theo từng tài liệu cho các tài liệu bị ảnh hưởng bởi một git diff. Chế độ `i18n` liệt kê các bản dịch đã cũ hoặc còn thiếu, và chế độ `lint` kiểm tra văn phong của tài liệu đã dịch. Chạy inline (không spawn subagent); mọi vendor đều gọi trực tiếp `oma docs`.
 
 **Từ khóa trigger:** Không có. Hãy khởi động bằng `/docs`. Hook từ khóa không mở workflow này từ một câu.
 
-**Các bước:** Xác định chế độ (mặc định `verify`; `sync` khi prompt nhắc đến sync hoặc cung cấp một git diff range) -> preflight (`command -v oma`; với sync, xác nhận diff dùng được, nếu không thì dùng `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` là sạch, `1` là có broken ref) hoặc Sync: `oma docs sync --json` theo range -> tổng hợp phát hiện theo host-LLM contract (verify: nhóm theo CRITICAL/HIGH/MEDIUM/LOW kèm cách sửa cụ thể; sync: soạn patch unified-diff tối thiểu) -> trình bày từng patch sync một cách tương tác (`[y] apply [n] skip [d] show diff [s] show full proposal`; không bao giờ tự apply) -> khi apply, tạo lại index qua `oma docs verify --json` -> báo cáo chế độ, số lượng theo loại và trỏ tới `docs/generated/doc-refs.json` / `url-drift.json`.
+**Các bước:** Xác định chế độ (mặc định `verify`; `sync` khi prompt nhắc đến sync hoặc cung cấp một git diff range; `i18n` cho bản dịch đã cũ hoặc còn thiếu; `lint` cho văn phong của tài liệu đã dịch) -> preflight (`command -v oma`; với sync, xác nhận diff dùng được, nếu không thì dùng `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` là sạch, `1` là có broken ref), Sync: `oma docs sync --json` theo range, i18n: `oma docs i18n --json` hoặc lint: `oma docs lint --json` -> tổng hợp phát hiện theo host-LLM contract (verify: nhóm theo CRITICAL/HIGH/MEDIUM/LOW kèm cách sửa cụ thể; sync: soạn patch unified-diff tối thiểu) -> quyết định từng patch sync trước: yêu cầu cập nhật tài liệu bao gồm các patch trong phạm vi của nó; với các patch khác và những lựa chọn còn mở thì hỏi (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> ghi một quyết định cho cả lần chạy, apply các patch và tạo lại index một lần qua `oma docs verify --json` -> báo cáo chế độ, số lượng theo loại và trỏ tới `docs/generated/doc-refs.json` / `url-drift.json`.
 
-**Quy tắc:** Không bao giờ tự apply patch sync (cần xác nhận `[y]` cho từng tài liệu). Không bao giờ sửa `.agents/` (SSOT). Nếu thiếu `oma docs`, in gợi ý cài đặt và thoát — không fallback sang grep thủ công.
+**Quy tắc:** Chỉ apply một patch sync khi yêu cầu bao gồm nó hoặc người dùng đồng ý. Chế độ `i18n` và `lint` chỉ báo cáo: bản dịch được sửa qua `oma-translation`, và chỉ khi được phép chỉnh sửa. Không bao giờ sửa `.agents/` (SSOT). Nếu thiếu `oma docs`, in gợi ý cài đặt và thoát — không fallback sang grep thủ công.
 
 **File đọc:** Markdown mục tiêu (`**/*.{md,mdx}` hoặc glob được yêu cầu), `git diff` cho `changedFiles` của sync.
-**File ghi:** `docs/generated/doc-refs.json` (luôn được verify tạo lại), `docs/generated/url-drift.json` (khi chạy kiểm tra URL), các patch tài liệu được duyệt (khi chọn `[y]` trong sync).
+**File ghi:** `docs/generated/doc-refs.json` (luôn được verify tạo lại), `docs/generated/url-drift.json` (khi chạy kiểm tra URL), các patch tài liệu được duyệt (trong sync).
 
 **Khi sử dụng:** Kiểm tra tài liệu còn khớp với codebase hay không (đường dẫn file, lệnh CLI, config key, biến môi trường bị hỏng), hoặc đề xuất patch tài liệu sau một thay đổi code.
 

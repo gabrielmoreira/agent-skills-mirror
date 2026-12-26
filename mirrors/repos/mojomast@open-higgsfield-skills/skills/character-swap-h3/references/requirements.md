@@ -194,6 +194,29 @@ unverified (H3 int8 + qwen3vl 32B int4: likely 32 GB+)
 | Video Slice | https://github.com/comfyanonymous/ComfyUI |
 | VideoFrameSample | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/h3_character_swap_official.api.json
+| class_type | node pack |
+|---|---|
+| BasicGuider | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| BasicScheduler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CreateVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| GetVideoComponents | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSamplerSelect | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadImage | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoraLoaderModelOnly | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| MiniMaxH3ReferenceToVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveInt | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveStringMultiline | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| RandomNoise | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SamplerCustomAdvanced | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecodeAudio | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -244,3 +267,12 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | ltx-2.3_text_projection_bf16.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | ltx23_inpaint_masked_r2v_rank32_v1_3000steps.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | sam3.1_multiplex_fp16.safetensors | SAM 2/3.x (Meta): license UNVERIFIED (SAM 2 is Apache-2.0; SAM 3.x has its own license) |
+
+### workflows/h3_character_swap_official.api.json
+| file | license |
+|---|---|
+| h3_character_swap_v1.5.safetensors | Community LoRA for MiniMax H3: H3 licence terms apply; its own licence UNVERIFIED |
+| minimax_h3_audio_vae_fp32.safetensors | MiniMax H3 Community License (not licensed in US, EU, UK, KR) |
+| minimax_h3_ref2va_pruned_int8_convrot.safetensors | MiniMax H3 Community License (not licensed in US, EU, UK, KR) |
+| minimax_h3_video_vae_int8_convrot.safetensors | MiniMax H3 Community License (not licensed in US, EU, UK, KR) |
+| qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors | MiniMax H3 Community License (not licensed in US, EU, UK, KR) |

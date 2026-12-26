@@ -11,7 +11,7 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
-| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor, a [read-only preview in the desktop app](claude-code/README.md#claude-code-sessions-in-the-desktop-app) with MCP Apps | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns an artifact) |
+| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor, a [read-only preview in the desktop app](claude-code/README.md#claude-code-sessions-in-the-desktop-app) with MCP Apps | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns an artifact); where neither listens, the page asks the person to send the session a message |
 | [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser, then press **Send comments** on the card or ask Claude to read the thread with `ArtifactComments` |
 | [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks, a [read-only preview in Codex Desktop](codex/README.md#the-card-in-the-conversation) with MCP Apps | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
 | [`cursor/`](cursor/README.md) | Cursor (editor) | MCP tools, skill, hooks | at session start, after each tool call, and at the end of a turn as a follow-up message |
@@ -43,7 +43,9 @@ Numbered pins show a hollow dot while the agent request waits and a filled one o
 Closing the card on a design canvas after sending leaves that request on its original thread.
 
 Whatever the app, comments also come back in the `messages` of any Open Artifacts tool result, and an agent can
-wait for them (`ArtifactComments {action: "wait"}`). A full thread ID and its unique prefix identify the same discussion across adapters; for a request the person typed in the Ask pane (`Request: ask_…`) or in an editor's own Ask field (`Request: <id>`), `ArtifactComments {action: "reply", url, thread_id: "<the request's ID>", text}` (or the turn's final response, in apps with a `Stop` hook) puts the agent's reply under it in the Ask pane. An Ask-pane request may also name images the person added in the pane, one path a line under the artifact's `_agent/attachments/`, for the agent to open with its own tools.
+wait for them (`ArtifactComments {action: "wait"}`). In a session whose plugin hooks run, a command line call leaves them
+to the hooks, unless it reads comments: a script the agent runs would drop them with the rest of its output.
+A full thread ID and its unique prefix identify the same discussion across adapters; for a request the person typed in the Ask pane (`Request: ask_…`) or in an editor's own Ask field (`Request: <id>`), `ArtifactComments {action: "reply", url, thread_id: "<the request's ID>", text}` (or the turn's final response, in apps with a `Stop` hook) puts the agent's reply under it in the Ask pane. An Ask-pane request may also name images the person added in the pane, one path a line under the artifact's `_agent/attachments/`, for the agent to open with its own tools.
 
 While the owner session works on the artifact, the page says which one: in Antigravity, Codex and Claude Code (their
 profiles' `sessionInfo`), the Shell's bar, the Ask pane and the comment thread being worked on show the session's title
@@ -61,7 +63,8 @@ conversations of such an app that the daemon heard from in the last day and can 
 is in the box goes with the artifact;
 with neither, it offers a prompt to paste into a session; an empty artifact is handed over the same way on its own
 page too, with what the person says it should be; once a session has it, the same picker beside **Send** starts on
-that session and lets the person move the artifact to another one or to a new session). A comment that names the agent with `@` is sent
+that session and lets the person move the artifact to another one or to a new session; a comment offers the same
+choice where it names the agent it goes to, and moves the artifact when it is sent). A comment that names the agent with `@` is sent
 the same way as **Send to agent**. Docs follow-ups submitted with that box checked reach the same owner session.
 
 For an empty artifact handed to a local session, the Ask history shows the person’s brief. The agent gets the brief
@@ -76,10 +79,9 @@ checked with `types check <id> --for-share`. `/open-artifacts new-type` asks for
 artifact types](../docs/custom-types.md)); `types from` takes a page artifact or a page saved from claude.ai (a folder
 or `.html`). `types pack` writes `<id>-<version>.zip`; `types install` takes a `.zip` (or a `.oatype` from before
 0.34), a folder, an `https://` address, a GitHub repository or folder (`<owner>/<repo>[/<path>][#<ref>]`, or its
-`github.com` address, read at its newest commit) or a site's type page. `types enable`, `types disable`, `types trust`,
-`types untrust`, `types install`, `types update`, `types uninstall`, `types publish`, `types unpublish`,
+`github.com` address, read at its newest commit) or a site's type page. `types enable`, `types disable`, `types trust`, `types untrust`, `types install` (for third-party packages, folders, GitHub repositories, non-official marketplaces or site type pages), `types update`, `types uninstall`, `types publish`, `types unpublish`,
 `publish --with-type`, `marketplace add | update | remove` and `unrestrict` (lifting the limits of a page made with someone else's template) require full access in an agent session
-(`types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
+(official marketplace templates `<slug>@open-artifacts` can be searched and installed automatically on request via `quickstart` / `publish` or `types install <slug>@open-artifacts --yes`, provided the official marketplace is configured and allowed by `allowedMarketplaces`; `types publish` puts a type of this computer in a site's catalog, so artifacts of it publish there; `types install
 https://<site>/t/<id>` installs one from its page on a site, through that site's remote when there is one;
 `marketplace add` adds a list of types someone keeps, whose entries `types search` finds and `types install
 <slug>@<marketplace>` installs: [Marketplaces](../docs/custom-types.md#marketplaces)).
@@ -119,7 +121,9 @@ its shared link live (`web_share`). For `scope_missing` reconnect the site and h
 When `Artifact {action: "quickstart", intent}` returns a catalog without a create call, pick a line and call again
 with its id as `type`. Tied exact matches appear first in their group. If `note` counts omitted types, including
 templates beside a built-in match, `Artifact {action: "list", scope: "types"}` shows the full list. Marketplace
-suggestions appear only when no installed type matches exactly, with an explicitly named entry first.
+suggestions (`available` and `official_templates`) appear only when no installed type matches exactly, with an
+explicitly named entry first; passing an uninstalled official template name or `<slug>@open-artifacts` to `quickstart`
+or `publish` searches and installs it from the official marketplace automatically.
 
 The `Artifact` tool lists folders (`list` with `scope:
 "folders"`) and files one artifact (`move {url, library_folder, from?}`) on this computer and on a site; on a site a

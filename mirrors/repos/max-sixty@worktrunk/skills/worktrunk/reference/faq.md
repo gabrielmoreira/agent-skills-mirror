@@ -140,13 +140,15 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
 | `.git/wt/cache/status-explanations/shown.json` | Status explanations shown in the current footer rotation | `wt list` |
 | `.git/wt/cache/picker-preview/*.json` | Rendered preview panes for the interactive picker | `wt switch` |
 | `.git/wt/logs/{branch}/**/*.log`, `*.log.head` | Background hook output and the recorded starting commit for each log | Hooks, background `wt remove` |
-| `.git/wt/logs/commands.jsonl` | Command audit log (~2MB max) | Hooks, LLM commands |
+| `.git/wt/logs/internal-*.log` | Output of repository-wide background operations, such as trash deletion | `wt remove` |
+| `.git/wt/logs/commands.jsonl`, `commands.jsonl.old` | Command audit log (~2MB max), and the previous log once it rotates | Hooks, LLM commands |
 | `.git/wt/logs/trace.log` | Human debug trace for issue reporting | Running with `-vv` |
 | `.git/wt/logs/trace.jsonl` | Machine trace (one JSON object per record) | Running with `-vv` |
 | `.git/wt/logs/subprocess.log` | Raw uncapped subprocess stdout/stderr (may be multi-MB) | Running with `-vv` |
 | `.git/wt/logs/diagnostic.md` | Diagnostic report for issue reporting (leads with the performance profile) | Running with `-vv` |
 | `.git/wt/trash/<name>-<timestamp>` | Staged worktree contents pending background deletion | `wt remove` |
 | `.git/wt/trash.lock` | Lock for background trash deletion | `wt remove` |
+| `.git/wt/staging/relocate/`, `.git/wt/staging/promote/` | Worktrees and ignored files parked while they move; removed when the command finishes. A command that fails partway can leave a live worktree or the only copy of ignored files here | `wt step relocate`, `wt step promote` |
 
 None of this is tracked by git or pushed to remotes.
 
@@ -187,9 +189,9 @@ Worktrunk can delete **worktrees** and **branches**. Both have safeguards.
 
 ### Worktree removal
 
-`wt remove` mirrors `git worktree remove`: it refuses to remove worktrees with uncommitted changes (staged, modified, or untracked files). The `--force` flag removes the worktree anyway, after saving those changes (except ignored files and changes inside submodules) to `refs/wt-backup/<branch>` and printing a command to recover them.
+`wt remove` mirrors `git worktree remove`: it refuses to remove worktrees with uncommitted changes (staged, modified, or untracked files). The `--force` flag removes the worktree anyway, after saving those changes (except ignored files and changes inside submodules) to `refs/wt-backup/<branch>` and printing a command to recover them. It treats a detached worktree's commits the same way when they are on no branch or tag, unless they're already integrated.
 
-Removal also refuses, `--force` included, when the directory at a registered path no longer holds the worktree registered there — a clone made there after the worktree was deleted, say, or another worktree of the same repository moved onto the path. `--force` waives uncommitted changes, not the check for what the directory holds, and `git worktree remove` refuses the same cases.
+Removal also refuses, `--force` included, when the directory at a registered path no longer holds the worktree registered there — a clone made there after the worktree was deleted, say, or another worktree of the same repository moved onto the path. `--force` waives uncommitted changes, not the check for what the directory holds, and `git worktree remove` refuses the same cases. Nor does `--force` remove a worktree that has the repository itself inside its directory.
 
 Removing a worktree also deletes any worktree nested inside its directory, as `git worktree remove` does. Locking the nested worktree doesn't prevent this, and the `--force` backup doesn't include its files. `wt step prune` skips a worktree that contains another.
 

@@ -34,6 +34,8 @@ Sommige workflows zijn [persistent](../getting-started/glossary.md#persistent-wo
 | [`/unslop`](#unslop) | Teksten van een UI, landingspagina of concept beoordelen of herschrijven | Nee |
 | [`/explain`](#explain) | Een interactieve HTML-uitleg van een codewijziging of een onderwerp | Nee |
 
+De tabel toont de vorm die de meeste hosts gebruiken. Kimi Code en Pi gebruiken `/skill:work`, OpenCode gebruikt `@work` en ZCode `$work`. In Codex noem je de workflow in je bericht: "Voer de workflow work uit". Zie [Vendorcapabilities](../guide/vendor-capabilities.md) voor elke host.
+
 ---
 
 ## Een skill of workflow kiezen {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Trigger-keywords:** Geen. Start de workflow met `/architecture`. De keyword-hook opent deze workflow niet vanuit een zin.
 
-**Stappen:** Beslissing kaderen (nieuwe architectuur/review/afwegingsanalyse/investeringsprioritering/ADR) -> methode kiezen via diagnostische routering -> huidige architectuur analyseren via Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) -> stakeholderinput synthetiseren (alleen wanneer de beslissing transversaal genoeg is om de kosten te rechtvaardigen) -> aanbeveling met expliciete aannames, afwegingen, risico's en validatiestappen maken -> bij implementatie doorgeven aan `/plan`.
+**Stappen:** Beslissing kaderen (nieuwe architectuur/review/afwegingsanalyse/investeringsprioritering/ADR) -> methode kiezen via diagnostische routering -> huidige architectuur analyseren via `oma-code` (`code_symbols`, `code_definition`, `code_references`) -> stakeholderinput synthetiseren (alleen wanneer de beslissing transversaal genoeg is om de kosten te rechtvaardigen) -> aanbeveling met expliciete aannames, afwegingen, risico's en validatiestappen maken -> bij implementatie doorgeven aan `/plan`.
 
 **Regels:** Schrijf in deze workflow GEEN implementatiecode of taakplannen. Geef na de architectuurbeslissing door aan `/plan`. Gebruik MCP-tools overal; vervang ze niet door ruwe file reads of grep.
 
@@ -309,7 +311,7 @@ De skill `security-audit` van Cloudflare is een opt-in engine op één beoordeel
 
 **Trigger-keywords:** Geen. Start de workflow met `/debug`. De keyword-hook opent deze workflow niet vanuit een zin.
 
-**Stappen:** Foutinformatie verzamelen -> reproduceren (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> grondoorzaak diagnosticeren (Serena REPL `s.lsp.find_referencing_symbols` om uitvoeringspad te volgen) -> minimale fix voorstellen (vraagt alleen iets als er een beslissing ontbreekt) -> falende regressietest schrijven + fix toepassen -> vergelijkbare patronen zoeken (kan een debug-investigator-subagent spawnen wanneer scope > 10 bestanden) -> bugrapport opslaan in `.agents/results/bugs/`.
+**Stappen:** Foutinformatie verzamelen -> reproduceren (`code_search`, `code_symbols`) -> grondoorzaak diagnosticeren (`code_references` om uitvoeringspad te volgen) -> minimale fix voorstellen (vraagt alleen iets als er een beslissing ontbreekt) -> falende regressietest schrijven + fix toepassen -> vergelijkbare patronen zoeken (kan een debug-investigator-subagent spawnen wanneer scope > 10 bestanden) -> bugrapport opslaan in `.agents/results/bugs/`.
 
 **Criteria voor subagent-spawn:** Fout overspant meerdere domeinen, scope > 10 bestanden of diepe afhankelijkheidstracing is nodig.
 
@@ -362,16 +364,16 @@ De skill `security-audit` van Cloudflare is een opt-in engine op één beoordeel
 
 ### /docs
 
-**Beschrijving:** Documentatiedrift en sync via `oma-docs`. Verify vindt kapotte refs in alle repo-Markdown (standaardglob `**/*.{md,mdx}`); sync stelt per document patches voor die door een git-diff zijn geraakt. Voert inline uit (zonder subagenten); alle vendors roepen `oma docs` direct aan.
+**Beschrijving:** Documentatiedrift en sync via `oma-docs`. Verify vindt kapotte refs in alle repo-Markdown (standaardglob `**/*.{md,mdx}`); sync stelt per document patches voor die door een git-diff zijn geraakt. De modus `i18n` toont verouderde of ontbrekende vertalingen, en de modus `lint` controleert de stijl van vertaalde docs. Voert inline uit (zonder subagenten); alle vendors roepen `oma docs` direct aan.
 
 **Trigger-keywords:** Geen. Start de workflow met `/docs`. De keyword-hook opent deze workflow niet vanuit een zin.
 
-**Stappen:** Modus detecteren (`verify` standaard; `sync` wanneer de prompt sync noemt of een git-diffbereik levert) -> preflight (`command -v oma`; bij sync bruikbare diff bevestigen, terugvallen op `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` schoon, `1` kapotte refs) of Sync: `oma docs sync --json` op het bereik -> bevindingen synthetiseren volgens het host-LLM-contract (verify: groeperen op CRITICAL/HIGH/MEDIUM/LOW met concrete fixes; sync: minimale unified-diff-patches opstellen) -> elke sync-patch interactief presenteren (`[y] apply [n] skip [d] show diff [s] show full proposal`; nooit automatisch toepassen) -> na apply de index regenereren via `oma docs verify --json` -> modus, aantallen per type en verwijzingen naar `docs/generated/doc-refs.json` / `url-drift.json` rapporteren.
+**Stappen:** Modus detecteren (`verify` standaard; `sync` wanneer de prompt sync noemt of een git-diffbereik levert; `i18n` voor verouderde of ontbrekende vertalingen; `lint` voor de stijl van vertaalde docs) -> preflight (`command -v oma`; bij sync bruikbare diff bevestigen, terugvallen op `HEAD~1..HEAD`) -> Verify: `oma docs verify --json` (exit `0` schoon, `1` kapotte refs), Sync: `oma docs sync --json` op het bereik, i18n: `oma docs i18n --json` of lint: `oma docs lint --json` -> bevindingen synthetiseren volgens het host-LLM-contract (verify: groeperen op CRITICAL/HIGH/MEDIUM/LOW met concrete fixes; sync: minimale unified-diff-patches opstellen) -> eerst over elke sync-patch beslissen: een verzoek om de docs bij te werken dekt de patches binnen zijn bereik; bij alle andere en bij open keuzes vragen (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> één beslissing voor de hele run vastleggen, de patches toepassen en de index eenmaal regenereren via `oma docs verify --json` -> modus, aantallen per type en verwijzingen naar `docs/generated/doc-refs.json` / `url-drift.json` rapporteren.
 
-**Regels:** Pas sync-patches nooit automatisch toe (per document is `[y]` vereist). Wijzig `.agents/` nooit (SSOT). Ontbreekt `oma docs`, toon dan een installatiehint en stop — val niet terug op handmatige greps.
+**Regels:** Pas een sync-patch alleen toe als het verzoek die dekt of de gebruiker ermee instemt. De modi `i18n` en `lint` rapporteren alleen: `oma-translation` corrigeert vertalingen, en alleen als de wijzigingen zijn toegestaan. Wijzig `.agents/` nooit (SSOT). Ontbreekt `oma docs`, toon dan een installatiehint en stop — val niet terug op handmatige greps.
 
 **Bestanden gelezen:** doel-Markdown (`**/*.{md,mdx}` of gevraagde glob), `git diff` voor sync-`changedFiles`.
-**Bestanden geschreven:** `docs/generated/doc-refs.json` (altijd opnieuw gegenereerd door verify), `docs/generated/url-drift.json` (wanneer URL-check draait), goedgekeurde doc-patches (bij sync `[y]`).
+**Bestanden geschreven:** `docs/generated/doc-refs.json` (altijd opnieuw gegenereerd door verify), `docs/generated/url-drift.json` (wanneer URL-check draait), goedgekeurde doc-patches (bij sync).
 
 **Wanneer gebruiken:** Controleren of docs bij de codebase passen (kapotte bestandspaden, CLI-commando's, configkeys, env-vars), of patches voorstellen na een codewijziging.
 

@@ -1,6 +1,6 @@
 # Laravel PHP to Laravel for Go - Complete Guide
 
-**Version:** 1.4.0
+**Version:** 1.4.2
 **Laravel for Go:** 0.5.x (tested 0.5.0)
 **Laravel PHP:** 13.x
 **Go:** 1.27+
@@ -11,7 +11,7 @@
 
 Port a Laravel PHP (Laravel 13) application, or Laravel PHP habits, to Laravel for Go (the `go.laravel.com` module). Contains 32 rules across 9 categories. Each rule maps the PHP concepts to their Go equivalents, lists the PHP features with no equivalent and what replaces them, and shows the PHP habit that compiles in Go but behaves differently, with the version to write. Every Go example is a file of a test app that compiles against `go.laravel.com` v0.5.0, and each "Tested" note records what a test there asserted; claims that rest on the docs say so.
 
-Laravel for Go is in beta: check APIs against the docs bundled with the installed version (`.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh`). To move an app to a newer release, use the `upgrading-laravel-go` skill a new app ships in `.agents/skills/`; it applies the breaking changes in the release's `docs/upgrade.md` (`docs/upgrading.md` explains how it works). For code with no PHP original use `laravel-go-best-practices`; for tests use `laravel-go-testing`.
+Laravel for Go is in beta: check APIs against the docs bundled with the installed version (`go list -m -f '{{.Dir}}/docs' go.laravel.com` prints their path). To move an app to a newer release, use the `upgrading-laravel-go` skill a new app ships in `.agents/skills/`; it applies the breaking changes in the release's `docs/upgrade.md` (`docs/upgrading.md` explains how it works). For code with no PHP original use `laravel-go-best-practices`; for tests use `laravel-go-testing`.
 
 ## Categories
 
@@ -76,7 +76,7 @@ ShipOrder::dispatch($order->id);
 | `composer require vendor/package` | `go get` |
 
 - **Start from the starter, not from the PHP tree**: create the app with `laravel new` and port into it. The docs say "Your application's Go module is always named `app`, whatever you call your project, so imports of your own packages start with `app/`"
-- **Read the docs of the installed version, not Laravel PHP's**: "the `go.laravel.com` module bundles the complete Markdown guides for the exact version your application depends on". The starter's `.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh` prints their path. Many names match Laravel PHP and behave differently (the other rules of this skill list them)
+- **Read the docs of the installed version, not Laravel PHP's**: "the `go.laravel.com` module bundles the complete Markdown guides for the exact version your application depends on". `go list -m -f '{{.Dir}}/docs' go.laravel.com` prints their path. Many names match Laravel PHP and behave differently (the other rules of this skill list them)
 - **Nothing is discovered**: "Laravel doesn't look through your directories, so it runs only the code that `bootstrap.Options` lists." A job, a listener, a command and a feature flag each need listing; a mailable or a policy does not, because your own code calls it
 - **A forgotten job fails, a forgotten listener is silent**: "If you forget to list a job, dispatching it returns an error that tells you to add it. If you forget to list a listener, though, Laravel never calls the listener, and nothing warns you." A ported `app/Listeners` folder can be dead code that compiles
 - **Port one feature at a time, end to end**: the migration, the model, the handler, its jobs and listeners, and its Pest test as a Go feature test (see `test-pest-to-go-test`). Register each job, listener and command in the same change, and port the next feature when the test passes
@@ -1709,6 +1709,7 @@ return new class extends Migration
 - **Names are identities**: "an edited migration won't run again, and a renamed migration will run a second time". `migrate` runs entries in name order, so the PHP timestamps keep their order
 - **The starter's own migrations do not match the PHP skeleton's names**: a new v0.5.0 app lists `0001_01_01_000000_create_users_table`, `0001_01_01_000001_create_sessions_table`, `0001_01_01_000002_create_cache_table` and `0001_01_01_000003_create_jobs_table`. The PHP skeleton creates `sessions` inside its users migration and names the other two `0001_01_01_000001_create_cache_table` and `0001_01_01_000002_create_jobs_table`. On a database the PHP skeleton migrated, `migrate` skips the users entry and runs the sessions entry, which fails on the `sessions` table that is already there. Before the first `migrate`, give the entries the PHP names: have the users entry also call `session.CreateTable`, as the PHP users migration also created `sessions`, and rename the cache and jobs entries. The tables are not the same either: Go's `queue.CreateTables` also makes `job_batch_jobs`, which the PHP jobs migration does not. Compare each table and add a new migration for what is missing
 - **Forward only**: "Migrations only run forward: there's no `down` function or rollback command". Drop the `down()` methods when porting, and plan a new migration for any undo
+- **`migrate:fresh` drops every table and its rows**: run it only on a local or test database, never on the database the PHP app still uses
 - **Every migration must be listed**: "Go can't discover the functions in a directory at run time", so a file missing from `All` never runs; `migrate:status` warns about it
 - **Rows PHP migrations no longer cover**: rows in `migrations` that no Go entry lists show as `ran, not registered` in `migrate:status`. When the app has a schema dump, `migrate:status` leaves those migrations out of the table it prints (the rows stay in the database) and counts them on its "migrations are squashed into the schema dump" line instead (rests on the docs and `migrate.go`; not run here)
 - **MySQL DDL is not transactional in either framework**: keep each table change in its own migration

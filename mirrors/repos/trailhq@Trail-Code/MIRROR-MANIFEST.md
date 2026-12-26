@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 11 file(s) materialized.
+Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 11 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 11 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,15 +63,40 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 3 | ✓ | [`plugin/skills/close-share/SKILL.md`](plugin/skills/close-share/SKILL.md) |
-| 4 | ✓ | [`plugin/skills/share-session/SKILL.md`](plugin/skills/share-session/SKILL.md) |
-| 5 | ✓ | [`test/fixtures/skills/graft/SKILL.md`](test/fixtures/skills/graft/SKILL.md) |
-| 6 | ✓ | [`test/fixtures/skills/rotate-pages/SKILL.md`](test/fixtures/skills/rotate-pages/SKILL.md) |
-| 7 | ✓ | [`test/fixtures/skills/ship-docs/SKILL.md`](test/fixtures/skills/ship-docs/SKILL.md) |
-| 8 | ✓ | [`test/fixtures/skills/trail/SKILL.md`](test/fixtures/skills/trail/SKILL.md) |
-| 9 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 10 | → | [`CREDITS.md`](CREDITS.md) |
-| 11 | → | [`SECURITY.md`](SECURITY.md) |
+| 3 | ✓ | [`plugin/skills/agent/SKILL.md`](plugin/skills/agent/SKILL.md) |
+| 4 | ✓ | [`plugin/skills/auto-answer/SKILL.md`](plugin/skills/auto-answer/SKILL.md) |
+| 5 | ✓ | [`plugin/skills/away/SKILL.md`](plugin/skills/away/SKILL.md) |
+| 6 | ✓ | [`plugin/skills/back/SKILL.md`](plugin/skills/back/SKILL.md) |
+| 7 | ✓ | [`plugin/skills/badge/SKILL.md`](plugin/skills/badge/SKILL.md) |
+| 8 | ✓ | [`plugin/skills/close-share/SKILL.md`](plugin/skills/close-share/SKILL.md) |
+| 9 | ✓ | [`plugin/skills/feedback/SKILL.md`](plugin/skills/feedback/SKILL.md) |
+| 10 | ✓ | [`plugin/skills/follow/SKILL.md`](plugin/skills/follow/SKILL.md) |
+| 11 | ✓ | [`plugin/skills/invite/SKILL.md`](plugin/skills/invite/SKILL.md) |
+| 12 | ✓ | [`plugin/skills/invites/SKILL.md`](plugin/skills/invites/SKILL.md) |
+| 13 | ✓ | [`plugin/skills/join/SKILL.md`](plugin/skills/join/SKILL.md) |
+| 14 | ✓ | [`plugin/skills/leave/SKILL.md`](plugin/skills/leave/SKILL.md) |
+| 15 | ✓ | [`plugin/skills/make-private/SKILL.md`](plugin/skills/make-private/SKILL.md) |
+| 16 | ✓ | [`plugin/skills/messages/SKILL.md`](plugin/skills/messages/SKILL.md) |
+| 17 | ✓ | [`plugin/skills/mode/SKILL.md`](plugin/skills/mode/SKILL.md) |
+| 18 | ✓ | [`plugin/skills/remove/SKILL.md`](plugin/skills/remove/SKILL.md) |
+| 19 | ✓ | [`plugin/skills/request-review/SKILL.md`](plugin/skills/request-review/SKILL.md) |
+| 20 | ✓ | [`plugin/skills/require-sign-in/SKILL.md`](plugin/skills/require-sign-in/SKILL.md) |
+| 21 | ✓ | [`plugin/skills/review-pr/SKILL.md`](plugin/skills/review-pr/SKILL.md) |
+| 22 | ✓ | [`plugin/skills/room/SKILL.md`](plugin/skills/room/SKILL.md) |
+| 23 | ✓ | [`plugin/skills/rooms/SKILL.md`](plugin/skills/rooms/SKILL.md) |
+| 24 | ✓ | [`plugin/skills/rotate/SKILL.md`](plugin/skills/rotate/SKILL.md) |
+| 25 | ✓ | [`plugin/skills/share-session/SKILL.md`](plugin/skills/share-session/SKILL.md) |
+| 26 | ✓ | [`plugin/skills/start/SKILL.md`](plugin/skills/start/SKILL.md) |
+| 27 | ✓ | [`plugin/skills/stats/SKILL.md`](plugin/skills/stats/SKILL.md) |
+| 28 | ✓ | [`plugin/skills/status/SKILL.md`](plugin/skills/status/SKILL.md) |
+| 29 | ✓ | [`plugin/skills/verify/SKILL.md`](plugin/skills/verify/SKILL.md) |
+| 30 | ✓ | [`test/fixtures/skills/graft/SKILL.md`](test/fixtures/skills/graft/SKILL.md) |
+| 31 | ✓ | [`test/fixtures/skills/rotate-pages/SKILL.md`](test/fixtures/skills/rotate-pages/SKILL.md) |
+| 32 | ✓ | [`test/fixtures/skills/ship-docs/SKILL.md`](test/fixtures/skills/ship-docs/SKILL.md) |
+| 33 | ✓ | [`test/fixtures/skills/trail/SKILL.md`](test/fixtures/skills/trail/SKILL.md) |
+| 34 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 35 | → | [`CREDITS.md`](CREDITS.md) |
+| 36 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

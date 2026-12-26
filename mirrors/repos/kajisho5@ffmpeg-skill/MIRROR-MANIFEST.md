@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
+Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 2 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 0 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 23 |
+| Followed pats | 2 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,8 @@ Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 0 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/port.md`
+- `docs/plan-5.0.md`
 
 ## File Index
 
@@ -60,28 +61,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`.claude/skills/build-artifacts/SKILL.md`](.claude/skills/build-artifacts/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/ci-pipeline-synthesizer/SKILL.md`](.claude/skills/ci-pipeline-synthesizer/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/code-review/SKILL.md`](.claude/skills/code-review/SKILL.md) |
-| 5 | ✓ | [`.claude/skills/concurrent-branches/SKILL.md`](.claude/skills/concurrent-branches/SKILL.md) |
-| 6 | ✓ | [`.claude/skills/cross-surface-changes/SKILL.md`](.claude/skills/cross-surface-changes/SKILL.md) |
-| 7 | ✓ | [`.claude/skills/defect-reports/SKILL.md`](.claude/skills/defect-reports/SKILL.md) |
-| 8 | ✓ | [`.claude/skills/destructive-operations/SKILL.md`](.claude/skills/destructive-operations/SKILL.md) |
-| 9 | ✓ | [`.claude/skills/edge-probe/SKILL.md`](.claude/skills/edge-probe/SKILL.md) |
-| 10 | ✓ | [`.claude/skills/first-try-probe/SKILL.md`](.claude/skills/first-try-probe/SKILL.md) |
-| 11 | ✓ | [`.claude/skills/git-hygiene/SKILL.md`](.claude/skills/git-hygiene/SKILL.md) |
-| 12 | ✓ | [`.claude/skills/github-actions/SKILL.md`](.claude/skills/github-actions/SKILL.md) |
-| 13 | ✓ | [`.claude/skills/mcp-server-design/SKILL.md`](.claude/skills/mcp-server-design/SKILL.md) |
-| 14 | ✓ | [`.claude/skills/release-management/SKILL.md`](.claude/skills/release-management/SKILL.md) |
-| 15 | ✓ | [`.claude/skills/reproducing-ci-locally/SKILL.md`](.claude/skills/reproducing-ci-locally/SKILL.md) |
-| 16 | ✓ | [`.claude/skills/review-page-ui/SKILL.md`](.claude/skills/review-page-ui/SKILL.md) |
-| 17 | ✓ | [`.claude/skills/sibling-sweep/SKILL.md`](.claude/skills/sibling-sweep/SKILL.md) |
-| 18 | ✓ | [`.claude/skills/verify/SKILL.md`](.claude/skills/verify/SKILL.md) |
-| 19 | ✓ | [`.claude/skills/verifying-external-behavior/SKILL.md`](.claude/skills/verifying-external-behavior/SKILL.md) |
-| 20 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 21 | ✓ | [`mcp/server.py`](mcp/server.py) |
-| 22 | ✓ | [`SKILL.md`](SKILL.md) |
-| 23 | ✓ | [`skills/ffmpeg-skill/SKILL.md`](skills/ffmpeg-skill/SKILL.md) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`docs/changes-5.0.md`](docs/changes-5.0.md) |
+| 4 | ✓ | [`skills/ffmpeg-skill/SKILL.md`](skills/ffmpeg-skill/SKILL.md) |
+| 5 | → | [`docs/plan-5.0.md`](docs/plan-5.0.md) |
+| 6 | → | [`docs/port.md`](docs/port.md) |
 
 ---
 

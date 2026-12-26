@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `brycewang-stanford/Auto-Empirical-Research-Skills` — 26 default patterns, 41 followed patterns, 4136 file(s) materialized.
+Mirror of `brycewang-stanford/Auto-Empirical-Research-Skills` — 26 default patterns, 41 followed patterns, 4159 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `brycewang-stanford/Auto-Empirical-Research-Skills` — 26 default pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 41 |
-| Files         | 4136 |
+| Files         | 4159 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -4193,48 +4193,71 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4092 | ✓ | [`skills/74-brycewang-spss-amos-sem/spss-amos-sem/scripts/run_sem.R`](skills/74-brycewang-spss-amos-sem/spss-amos-sem/scripts/run_sem.R) |
 | 4093 | ✓ | [`skills/74-brycewang-spss-amos-sem/spss-amos-sem/SKILL.md`](skills/74-brycewang-spss-amos-sem/spss-amos-sem/SKILL.md) |
 | 4094 | ✓ | [`skills/74-brycewang-spss-amos-sem/spss-amos-sem/tests/test_demo.R`](skills/74-brycewang-spss-amos-sem/spss-amos-sem/tests/test_demo.R) |
-| 4095 | ✓ | [`skills/README.md`](skills/README.md) |
-| 4096 | → | [`aers_score/README.md`](aers_score/README.md) |
-| 4097 | → | [`CHANGELOG.md`](CHANGELOG.md) |
-| 4098 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 4099 | → | [`docs/archive/EMPIRICAL_TOOLS_2026-06.md`](docs/archive/EMPIRICAL_TOOLS_2026-06.md) |
-| 4100 | → | [`docs/CHOOSING_A_SKILL.md`](docs/CHOOSING_A_SKILL.md) |
-| 4101 | → | [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) |
-| 4102 | → | [`docs/demos/de-aigc.md`](docs/demos/de-aigc.md) |
-| 4103 | → | [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) |
-| 4104 | → | [`docs/EVALS.md`](docs/EVALS.md) |
-| 4105 | → | [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md) |
-| 4106 | → | [`docs/FAQ.md`](docs/FAQ.md) |
-| 4107 | → | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
-| 4108 | → | [`docs/GOLDEN_WORKFLOWS.md`](docs/GOLDEN_WORKFLOWS.md) |
-| 4109 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
-| 4110 | → | [`docs/INTEROP.md`](docs/INTEROP.md) |
-| 4111 | → | [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md) |
-| 4112 | → | [`docs/LONG_SKILL_STATUS.md`](docs/LONG_SKILL_STATUS.md) |
-| 4113 | → | [`docs/PLAN-2026-07.md`](docs/PLAN-2026-07.md) |
-| 4114 | → | [`docs/QUALITY_GATE.md`](docs/QUALITY_GATE.md) |
-| 4115 | → | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
-| 4116 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
-| 4117 | → | [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md) |
-| 4118 | → | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| 4119 | → | [`docs/SCOREBOARD_RULES.md`](docs/SCOREBOARD_RULES.md) |
-| 4120 | → | [`docs/SKILL_AUDIT.md`](docs/SKILL_AUDIT.md) |
-| 4121 | → | [`docs/SKILL_CATALOG.md`](docs/SKILL_CATALOG.md) |
-| 4122 | → | [`docs/SKILL_HYGIENE.md`](docs/SKILL_HYGIENE.md) |
-| 4123 | → | [`docs/SKILL_SUBMISSION_GUIDE.md`](docs/SKILL_SUBMISSION_GUIDE.md) |
-| 4124 | → | [`docs/TAXONOMY.md`](docs/TAXONOMY.md) |
-| 4125 | → | [`docs/TRUST.md`](docs/TRUST.md) |
-| 4126 | → | [`docs/WORKFLOW_MAP.md`](docs/WORKFLOW_MAP.md) |
-| 4127 | → | [`INSTALL.md`](INSTALL.md) |
-| 4128 | → | [`README-en.md`](README-en.md) |
-| 4129 | → | [`README-ja.md`](README-ja.md) |
-| 4130 | → | [`README-ko.md`](README-ko.md) |
-| 4131 | → | [`README-zh-CN.md`](README-zh-CN.md) |
-| 4132 | → | [`README-zh-TW.md`](README-zh-TW.md) |
-| 4133 | → | [`README.md`](README.md) |
-| 4134 | → | [`SECURITY-SCAN-REPORT.md`](SECURITY-SCAN-REPORT.md) |
-| 4135 | → | [`tools/CATALOG.md`](tools/CATALOG.md) |
-| 4136 | → | [`tools/README.md`](tools/README.md) |
+| 4095 | ✓ | [`skills/75-brycewang-identification-strategy/EVALUATION.md`](skills/75-brycewang-identification-strategy/EVALUATION.md) |
+| 4096 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/assets/example_card.json`](skills/75-brycewang-identification-strategy/identification-strategy/assets/example_card.json) |
+| 4097 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/assets/example_facts.json`](skills/75-brycewang-identification-strategy/identification-strategy/assets/example_facts.json) |
+| 4098 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/assets/facts_template.json`](skills/75-brycewang-identification-strategy/identification-strategy/assets/facts_template.json) |
+| 4099 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/chinese-proposal.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/chinese-proposal.md) |
+| 4100 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/citations.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/citations.md) |
+| 4101 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/design-did.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/design-did.md) |
+| 4102 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/design-iv.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/design-iv.md) |
+| 4103 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/design-rd.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/design-rd.md) |
+| 4104 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/design-scm-its.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/design-scm-its.md) |
+| 4105 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/design-selection.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/design-selection.md) |
+| 4106 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/handoff.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/handoff.md) |
+| 4107 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/policy-timing.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/policy-timing.md) |
+| 4108 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/repairs.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/repairs.md) |
+| 4109 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/threats.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/threats.md) |
+| 4110 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/references/variables.md`](skills/75-brycewang-identification-strategy/identification-strategy/references/variables.md) |
+| 4111 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/scripts/audit.py`](skills/75-brycewang-identification-strategy/identification-strategy/scripts/audit.py) |
+| 4112 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/scripts/check_variables.py`](skills/75-brycewang-identification-strategy/identification-strategy/scripts/check_variables.py) |
+| 4113 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/scripts/profile_data.py`](skills/75-brycewang-identification-strategy/identification-strategy/scripts/profile_data.py) |
+| 4114 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/scripts/screen_designs.py`](skills/75-brycewang-identification-strategy/identification-strategy/scripts/screen_designs.py) |
+| 4115 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md`](skills/75-brycewang-identification-strategy/identification-strategy/SKILL.md) |
+| 4116 | ✓ | [`skills/75-brycewang-identification-strategy/identification-strategy/tests/test_identification_strategy.py`](skills/75-brycewang-identification-strategy/identification-strategy/tests/test_identification_strategy.py) |
+| 4117 | ✓ | [`skills/75-brycewang-identification-strategy/README.md`](skills/75-brycewang-identification-strategy/README.md) |
+| 4118 | ✓ | [`skills/README.md`](skills/README.md) |
+| 4119 | → | [`aers_score/README.md`](aers_score/README.md) |
+| 4120 | → | [`CHANGELOG.md`](CHANGELOG.md) |
+| 4121 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 4122 | → | [`docs/archive/EMPIRICAL_TOOLS_2026-06.md`](docs/archive/EMPIRICAL_TOOLS_2026-06.md) |
+| 4123 | → | [`docs/CHOOSING_A_SKILL.md`](docs/CHOOSING_A_SKILL.md) |
+| 4124 | → | [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md) |
+| 4125 | → | [`docs/demos/de-aigc.md`](docs/demos/de-aigc.md) |
+| 4126 | → | [`docs/ECOSYSTEM.md`](docs/ECOSYSTEM.md) |
+| 4127 | → | [`docs/EVALS.md`](docs/EVALS.md) |
+| 4128 | → | [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md) |
+| 4129 | → | [`docs/FAQ.md`](docs/FAQ.md) |
+| 4130 | → | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
+| 4131 | → | [`docs/GOLDEN_WORKFLOWS.md`](docs/GOLDEN_WORKFLOWS.md) |
+| 4132 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
+| 4133 | → | [`docs/INTEROP.md`](docs/INTEROP.md) |
+| 4134 | → | [`docs/LICENSE_AUDIT.md`](docs/LICENSE_AUDIT.md) |
+| 4135 | → | [`docs/LONG_SKILL_STATUS.md`](docs/LONG_SKILL_STATUS.md) |
+| 4136 | → | [`docs/PLAN-2026-07.md`](docs/PLAN-2026-07.md) |
+| 4137 | → | [`docs/QUALITY_GATE.md`](docs/QUALITY_GATE.md) |
+| 4138 | → | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) |
+| 4139 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
+| 4140 | → | [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md) |
+| 4141 | → | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
+| 4142 | → | [`docs/SCOREBOARD_RULES.md`](docs/SCOREBOARD_RULES.md) |
+| 4143 | → | [`docs/SKILL_AUDIT.md`](docs/SKILL_AUDIT.md) |
+| 4144 | → | [`docs/SKILL_CATALOG.md`](docs/SKILL_CATALOG.md) |
+| 4145 | → | [`docs/SKILL_HYGIENE.md`](docs/SKILL_HYGIENE.md) |
+| 4146 | → | [`docs/SKILL_SUBMISSION_GUIDE.md`](docs/SKILL_SUBMISSION_GUIDE.md) |
+| 4147 | → | [`docs/TAXONOMY.md`](docs/TAXONOMY.md) |
+| 4148 | → | [`docs/TRUST.md`](docs/TRUST.md) |
+| 4149 | → | [`docs/WORKFLOW_MAP.md`](docs/WORKFLOW_MAP.md) |
+| 4150 | → | [`INSTALL.md`](INSTALL.md) |
+| 4151 | → | [`README-en.md`](README-en.md) |
+| 4152 | → | [`README-ja.md`](README-ja.md) |
+| 4153 | → | [`README-ko.md`](README-ko.md) |
+| 4154 | → | [`README-zh-CN.md`](README-zh-CN.md) |
+| 4155 | → | [`README-zh-TW.md`](README-zh-TW.md) |
+| 4156 | → | [`README.md`](README.md) |
+| 4157 | → | [`SECURITY-SCAN-REPORT.md`](SECURITY-SCAN-REPORT.md) |
+| 4158 | → | [`tools/CATALOG.md`](tools/CATALOG.md) |
+| 4159 | → | [`tools/README.md`](tools/README.md) |
 
 ---
 

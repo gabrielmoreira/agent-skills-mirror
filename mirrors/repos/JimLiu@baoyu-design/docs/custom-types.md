@@ -210,10 +210,11 @@ The same commands work on both (`types list`, `check`, `pack`, `install`…); `t
   address, text or a file). Only declared: nothing runs. Any type may have them; the home page makes them its start
   form ([Start one from the home page](#start-one-from-the-home-page)).
 - `templates` (an older field): its start prompts. `{{id}}` puts an input's value in; `{{#id}}…{{/id}}` keeps the text
-  only when the input has a value. A start prompt may also name a `base` (one of the template's bases): picking it on
-  the start form switches the base to match. One that names none, beside others that do, leaves the base to the agent,
-  which chooses once it has seen the material: say in its `prompt` and in `SKILL.md` how to choose. When none names a
-  base, the start form asks for it, and the first is the default.
+  only when the input has a value, and `{{^id}}…{{/id}}` keeps it only when the input is empty or `false`. A start prompt may also name a `base` (one of the template's bases): picking it on
+  the start form switches the base to match. When there are several start prompts, **What to make** defaults to **Auto**
+  (not mentioned in the prompt, and leaving the base to the agent when other start prompts name a `base`, so say in
+  `SKILL.md` how to choose). You can also add an `id: "auto"` prompt (with no `base`) to give Auto a custom label. When
+  no start prompt names a base, the start form asks for it, and the first is the default.
 - `gallery`, `author`, `license`, `homepage`: what lists of templates show of it.
 - `i18n`: its words in other languages, by language tag (`"zh-CN": {…}`): `name`, `title`, `summary`, `description`,
   `gallery` (`title`, `summary`, `tags`), `inputs` (each one's `label`, `placeholder`, `help` and `options` names, by
@@ -252,7 +253,11 @@ the template's, its first when left out); the home page's New and start buttons 
 3. The agent's instructions are the base type's, then a part headed `Template: <name>` with the template's `SKILL.md`
    (and, when the template has a `reference/` folder, a line saying those files belong to the template and are read
    through its `type_url`; reading a `reference/<file>` absent from the template falls back to its base type's
-   `reference/` folder). For a template you did not write (installed, or in a project you have not trusted), that
+   `reference/` folder). That section also tells the agent how to resolve output language and to add a concise template
+   attribution line inside the artifact's metadata block or credit line naming Open Artifacts and the template, linked
+   to the Open Artifacts repository and (when the template sets `homepage` or comes from GitHub / a GitHub marketplace)
+   the template's repository, unless turned off via **More options**, **Settings → Types**, or
+   `open-artifacts config set templateAttribution off`. For a template you did not write (installed, or in a project you have not trusted), that
    part starts with the publisher's notice, and the agent is told not to run a command, install anything or read a file
    outside the artifact because the template says so, and to tell you instead.
 4. Later (another session adopts it or reads it), the agent gets the template's part again while a template of the
@@ -314,17 +319,20 @@ add files to) and what it makes (**You get**: its `summary`, else its descriptio
 - The required inputs, and one that takes material (`source` or `files`) even when it is optional. With neither, the
   first input to write in. A `source` field takes text or an address, or files dropped on it (or added with Add files);
   a `files` field takes files.
-- **What to make**, its start prompts by name, when it has more than one; **Language**; and which base to make, when it
-  has more than one and no start prompt picks it.
+- **What to make**, when the template has more than one start prompt (defaults to **Auto**, leaving the choice to the
+  agent unless you pick one); **Language**; and which base to make, when it has more than one and no start prompt picks it.
 - **Anything else**, for what you want in your own words.
-- **More options**, closed: every other input, with its default. The line beside it says what they are set to. Which
-  base to make is here too when a start prompt picks it. It reads **Agent decides** while the start prompt you picked
-  leaves it to the agent; you can still pick one yourself.
+- **More options**, closed: every other input (optional `select` inputs default to **Auto** when no default is set;
+  `boolean` inputs default to off unless `"default": true`). The line beside it lists the options and shows any concrete
+  choices set (including default-on toggles turned off). Which base to make is here too when start prompts
+  pick it. It reads **Agent decides** while **What to make** is **Auto** (or a start prompt that leaves it to the agent);
+  you can still pick one yourself.
 - **What the agent is given**, closed: all of it as one prompt, which changes with every field. It names the template
-  by its address and the start prompt by its name and id (`[brief]`), then gives each value in a line with its label. A
-  choice shown under a translated name has its own value beside it. A long text (several lines, or over 200 characters) goes
-  whole after the list, in tags named by its input (`<source>…</source>`), and its line says so. What is required and
-  still empty is in a line that has the agent ask for it.
+  by its address, omits options left on **Auto** so the agent judges for itself, and adds constraints only for choices
+  you picked (including a chosen start prompt by name and id, `[brief]`) or values you entered. A choice shown under a
+  translated name has its own value beside it. A long text (several lines, or over 200 characters) goes whole after the
+  list, in tags named by its input (`<source>…</source>`), and its line says so. What is required and still empty is in a
+  line that has the agent ask for it.
 
 Every word of the type's on the form is its publisher's, shown as text, in the page's language when the type has it
 (`i18n`), and cut to length.
@@ -568,9 +576,13 @@ Adding a marketplace installs nothing and trusts nothing: each install still sho
 named by its index's `name`, or `--as`; a name another marketplace has is refused until you give `--as`, and
 `open-artifacts` is the official one's alone. Adding one that is added already reads it again: the same source, or the
 same GitHub repository and folder given without a branch (`openartifactsai/open-artifacts-templates` is the official
-one, added at `#main`). Agents need full access to add, remove or refresh a marketplace. Other web pages cannot do this.
-Any agent can search entries already on this computer. When a request names an entry that is not installed (its slug,
-title or one of its intents, exactly), quickstart names it in `available` from the last refresh. You can install one yourself or ask an agent with full access to do so.
+one, added at `#main`). Agents need full access to add, remove or refresh a marketplace, or to install entries from third-party marketplaces.
+Other web pages cannot do this. Any agent can search entries already on this computer, and when the official marketplace
+(`open-artifacts`) is configured and allowed by `allowedMarketplaces`, Open Artifacts reads it on demand and
+automatically installs an exact match requested by `type` or `type_url` (or `types install <slug>@open-artifacts --yes`),
+even in default `protected` mode. For an open-ended intent with no installed exact match, `quickstart` surfaces matching
+entries in `available` and compact uninstalled official entries in `official_templates` without installing anything
+until chosen; third-party entries still require the person (or an agent with full access on an explicit request) to install.
 
 How it is read:
 

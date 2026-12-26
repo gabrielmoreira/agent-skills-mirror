@@ -14,6 +14,16 @@ function trace(records: StoredRecord[]): Trace {
 }
 
 // --- (labeler output validation) ---
+test('a quote copied with plain spaces matches special ones; any other difference is refused', () => {
+  // macOS prints a narrow no-break space (U+202F) before PM; Claude quotes it back as a plain one.
+  const t = trace([rec(2, 'Sunday, December 27, 2026 at 3:00:00\u202fPM -> Sunday, December 27, 2026 at 4:00:00\u202fPM | alarms -120')]);
+  const label = (quote: string) => validateLabel({ decision: 'keep', outcome: 'success', reason: 'r',
+    evidence: [{ trace_id: 's.v1', line_start: 2, line_end: 2, quote }], key_ranges: [], notes: '' }, t, []);
+  assert.equal(label('at 3:00:00 PM -> Sunday, December 27, 2026 at 4:00:00 PM | alarms -120').outcome, 'success');
+  assert.equal(label('at\u00a03:00:00\u202fPM').outcome, 'success');
+  for (const wrong of ['at 5:00:00 PM', 'at 3:00:00  PM', 'at 3:00:00PM', 'at 3:00:00 pm']) assert.throws(() => label(wrong), /quote absent/);
+});
+
 test('a keep decision with empty evidence and no key_ranges is valid', () => {
   const t = trace([rec(2, 'alpha'), rec(3, 'beta')]);
   const out = validateLabel({ decision: 'keep', outcome: 'fail', reason: 'the goal was not reached', evidence: [], key_ranges: [], notes: '' }, t, []);

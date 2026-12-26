@@ -51,7 +51,7 @@ troubleshooting.
 
 | Plugins | Skills | Aggregate installs |
 |---:|---:|---:|
-| 14 | 51 | 1 |
+| 14 | 52 | 1 |
 
 ## Focused plugins
 
@@ -61,7 +61,7 @@ troubleshooting.
 | [`shmuelie-ci`](plugins/shmuelie-ci.md) | 3 | Azure Pipelines PowerShell YAML, Managed DevOps Pools for private GitHub repos, and Windows self-hosted GitHub Actions runners |
 | [`shmuelie-copilot`](plugins/shmuelie-copilot.md) | 6 | Copilot sessions, reports, playbooks, scripted batch execution, and plugin/extension authoring |
 | [`shmuelie-data`](plugins/shmuelie-data.md) | 1 | Local and cloud Parquet/Delta data analysis with LINQPad and DuckDB.NET |
-| [`shmuelie-devenv`](plugins/shmuelie-devenv.md) | 3 | Shell/WSL reliability, local .NET MCP servers, and read-only threat-model file analysis |
+| [`shmuelie-devenv`](plugins/shmuelie-devenv.md) | 4 | Shell/WSL reliability, user-mode Windows OpenSSH over Dev Tunnels, local .NET MCP servers, and read-only threat-model file analysis |
 | [`shmuelie-dotnet`](plugins/shmuelie-dotnet.md) | 6 | Core .NET and C# engineering: setup, shared APIs, interop, Roslyn, OpenAPI clients, and event contracts |
 | [`shmuelie-github`](plugins/shmuelie-github.md) | 5 | Issue/PR workflows, design readiness, repository administration, and releases |
 | [`shmuelie-microsoft-store`](plugins/shmuelie-microsoft-store.md) | 2 | Microsoft Store MSIX submission, Partner Center compliance, and delta listing automation |

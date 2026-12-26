@@ -56,7 +56,9 @@ npm run check
 
 - `npm run typecheck` 检查全部 TypeScript 源码：主进程、三个沙箱 preload、React 页面、独立通知与状态页面、
   构建与打包脚本、测试辅助代码、开发版测试和打包版测试。
-- `npm test` 重新构建应用，依次运行开发版测试。每个测试使用独立的配置目录和端口。
+- `npm test` 重新构建应用，先并行运行非 Electron 单元测试，再依次运行 Electron 开发版测试。每个 Electron 测试使用独立的配置目录和端口。
+- `npm run test:unit` 只并行运行快速的非 Electron 单元测试（不启动 Electron）。
+- `npm run test:electron` 重新构建应用并只依次运行 Electron 开发版测试。
 - `npm run check` 先运行严格类型检查，再运行 `npm test`。
 - `npm run package` 构建并签名本地 macOS 应用（Windows 上生成未签名的 x64 文件夹）；打包完成后运行 `npm run test:packaged`。
 - `npm run package:release` 生成 Developer ID 签名、公证的 ZIP / DMG（Windows 上生成未签名的安装程序和免安装 ZIP）；`npm run test:release` 无需 Apple 凭据即可

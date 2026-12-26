@@ -31,6 +31,8 @@
         "captions": {"type": "string", "enum": ["off", "sidecar", "burned", "both"]},
         "deliverables": {"type": "array", "items": {"type": "string", "enum": ["16:9", "9:16", "1:1", "4:5"]}},
         "commercial_use": {"type": "boolean"},
+        "territory": {"type": ["string", "null"], "pattern": "^[A-Za-z]{2}$", "description": "ISO 3166 two-letter country where the work is made and published. Weights with territory limits (MiniMax H3) stay blocked until it is set."},
+        "annual_revenue_usd": {"type": ["number", "null"], "minimum": 0},
         "defaults_used": {"type": "array", "items": {"type": "string"}}
       }
     },
@@ -163,7 +165,8 @@
       "properties": {
         "route": {"type": "string"}, "status": {"$ref": "#/$defs/status"},
         "params": {"type": "object"}, "seed": {"type": ["integer", "null"]},
-        "attempts": {"type": "array", "items": {"$ref": "#/$defs/attempt"}}, "file": {"type": ["string", "null"]}
+        "attempts": {"type": "array", "items": {"$ref": "#/$defs/attempt"}}, "file": {"type": ["string", "null"]},
+        "lines": {"type": "array", "description": "Voiceover only: one rendered file per shot.", "items": {"type": "object", "required": ["shot"], "properties": {"shot": {"type": "string"}, "file": {"type": ["string", "null"]}, "seconds": {"type": ["number", "null"]}}}}
       }
     },
     "shot": {
@@ -184,6 +187,7 @@
         "still": {"$ref": "#/$defs/stage_job"},
         "video": {"$ref": "#/$defs/stage_job"},
         "extra": {"type": "array", "items": {"$ref": "#/$defs/job"}},
+        "transition": {"type": ["object", "null"], "description": "Generated bridge into this shot; written by the driver.", "properties": {"file": {"type": "string"}, "duration_s": {"type": "number"}}},
         "continuity": {"type": "object", "properties": {"status": {"$ref": "#/$defs/status"}, "regens": {"type": "integer", "minimum": 0}, "findings": {"type": "array"}}},
         "status": {"$ref": "#/$defs/status"}
       }
@@ -198,7 +202,8 @@
         "strength1": {"type": "number", "minimum": 0, "maximum": 1}, "strength2": {"type": "number", "minimum": 0, "maximum": 1},
         "ref": {"type": ["string", "null"]}, "params": {"type": "object"},
         "attempts": {"type": "array", "items": {"$ref": "#/$defs/attempt"}},
-        "approved": {"type": ["string", "null"]}
+        "approved": {"type": ["string", "null"]},
+        "keep_audio": {"type": "boolean", "description": "Video only: keep the clip's own generated soundtrack in the mix (LTX-2.5, MiniMax H3)."}
       }
     }
   }

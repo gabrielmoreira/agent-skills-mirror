@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     _TERMINAL_STATUSES = thesis_store._TERMINAL_STATUSES
     _close_futures = thesis_store._close_futures
     _coerce_dt = thesis_store._coerce_dt
+    _contains_non_finite = thesis_store._contains_non_finite
     _has_unsupported_equity_short = thesis_store._has_unsupported_equity_short
     _is_futures = thesis_store._is_futures
     _load_index = thesis_store._load_index
@@ -85,6 +86,15 @@ def _read_equity_position_report(position_report_path, expected_entry=None, expe
     _validate_equity_expected_price_match("stop", expected_stop, params.get("stop_price"))
     _validate_equity_initial_stop(params.get("entry_price"), params.get("stop_price"))
 
+    # The schema accepts NaN and Infinity as numbers, so stop them here.
+    for field in ("final_position_value", "final_risk_dollars", "final_risk_pct"):
+        value = report.get(field)
+        if value is not None and _valid_finite_number(value) is None:
+            raise ValueError(f"Position report {field} must be a finite number")
+    # The save-time validator owns the error for final_recommended_shares.
+    if _contains_non_finite({k: v for k, v in report.items() if k != "final_recommended_shares"}):
+        raise ValueError("Position report contains NaN or Infinity")
+
     return report
 
 
@@ -102,6 +112,7 @@ def attach_position(
       2. If expected_entry is provided, both prices must be finite numbers
          (non-bool) and match within 0.01; zero/negative prices are allowed.
       3. The same check applies to expected_stop and report's stop_price.
+      4. The report must not contain NaN or Infinity.
 
     Raises:
         ValueError: If validation fails.
@@ -835,14 +846,16 @@ def _invalidate_legacy(
     pnl_pct = None
     pnl_dollars = None
     holding_days = None
-    compute_outcome = bool(entry_price and actual_price) and remaining is None
+    # A price of zero is a real price (total loss, or shares received for free).
+    compute_outcome = entry_price is not None and actual_price is not None and remaining is None
     if compute_outcome:
         try:
-            pnl_pct_raw = ((actual_price - entry_price) / entry_price) * 100
-            pnl_dollars_raw = actual_price - entry_price
-            pnl_pct = round(pnl_pct_raw, 2)
-            pnl_dollars = round(pnl_dollars_raw, 2)
-            outcome_finite = math.isfinite(pnl_pct) and math.isfinite(pnl_dollars)
+            pnl_dollars = round(actual_price - entry_price, 2)
+            if entry_price:
+                pnl_pct = round(((actual_price - entry_price) / entry_price) * 100, 2)
+            outcome_finite = math.isfinite(pnl_dollars) and (
+                pnl_pct is None or math.isfinite(pnl_pct)
+            )
         except OverflowError as exc:
             raise ValueError(
                 "computed pnl_dollars/pnl_pct overflowed (actual_price="
@@ -957,7 +970,7 @@ def terminate(
     history_at = event_date or now
     position = thesis.get("position")
 
-    if position and position.get("shares") and actual_price is not None and entry_price:
+    if position and position.get("shares") and actual_price is not None and entry_price is not None:
         # Cumulative path: single-owner ledger append + roll-up. For a no-trim
         # ACTIVE thesis (shares_remaining == shares) this yields the same
         # pnl_dollars/pct as the legacy block; for a PARTIALLY_CLOSED thesis it

@@ -106,8 +106,10 @@ with sqlite3.connect(sys.argv[1]) as db:
   writeFileSync(join(bin, 'grok'), `#!/usr/bin/env node
 const fs = require('node:fs');
 const args = process.argv.slice(2);
+const list = flag => (args[args.indexOf(flag) + 1] ?? '').split(',').sort().join();
 if (process.env.HOME === ${JSON.stringify(home)} || !args.includes('--no-memory')
-    || args[args.indexOf('--permission-mode') + 1] !== 'plan'
+    || args.includes('--permission-mode') || list('--tools') !== 'read_file'
+    || list('--disallowed-tools') !== 'CallMcpTool,FetchMcpResource,GetMcpTools,ListMcpResources'
     || !fs.readFileSync(args[args.indexOf('--prompt-file') + 1], 'utf8').startsWith('[sno-oneshot]')) process.exit(3);
 console.log('{"text":"Grok verdict"}');
 `, { mode: 0o700 });

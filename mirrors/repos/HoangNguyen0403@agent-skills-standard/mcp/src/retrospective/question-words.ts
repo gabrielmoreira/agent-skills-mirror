@@ -18,9 +18,14 @@ export type WordFacts = {
   all: string[]; // every word without endings, without "recommended", in order
   short: string[]; // words of the short name, without endings, in order
   shortAll: string[]; // the same before the small words and the "no" words left it
+  shortNo: boolean; // the short name, with the markers kept before it, says no
 };
 export type Reader = (text: string) => WordFacts;
 
+/**
+ * Words that say nothing about the topic. The list loses its endings before use,
+ * so base forms are enough. "Allow" and "approve" only ask for a permission.
+ */
 const COMMON_WORDS = `a an the and or of to for by as at it its is are was were be been
 being this that these those i me my we us our ours you your yours he him his she her
 they them their do does did doing done have has had having will would shall should can
@@ -29,7 +34,8 @@ out over per up via with within about after again all also any before between
 both during each either every here how just least less like more most much need
 now once one only other same some still such there through too under until
 very want what when where which while who whom whose why yes yet answer choice choose
-option pick question recommended select`;
+option pick question recommended select
+allow approval approve authorisation authorise authorization authorize grant permit`;
 /** "No" words, written as they are: a word with an ending is another word ("notes"). */
 const NO_WORDS: WordSet = new Set(
   `no non not nothing never none neither nor cannot without dont doesnt didnt
@@ -159,7 +165,11 @@ function preference(tokens: readonly Token[]): string[] {
  * the markers kept before it. A marker belongs to the short name only before an
  * opening bracket or a comma: "10 (seconds)" and "A, please", not "1. Postgres".
  */
-function shortWords(norm: string): { short: string[]; all: string[] } {
+function shortWords(norm: string): {
+  short: string[];
+  all: string[];
+  no: boolean;
+} {
   const pieces = norm.split(SHORT_CUT);
   const kept: Token[] = [];
   for (let at = 0; at < pieces.length; at += 2) {
@@ -174,10 +184,11 @@ function shortWords(norm: string): { short: string[]; all: string[] } {
     return {
       short: preference(kept),
       all: kept.map((token) => stem(token.text)),
+      no: kept.some(saysNo),
     };
   }
   // Every part is a marker ("Option A", "1, 2, 3") or there is no word ("👍").
-  return { short: [], all: [] };
+  return { short: [], all: [], no: false };
 }
 
 function readFacts(text: string): WordFacts {
@@ -195,7 +206,7 @@ function readFacts(text: string): WordFacts {
   });
   const signs = new Set<string>();
   for (const ch of norm) if ((charKind(ch) & SIGN) !== 0) signs.add(ch);
-  const { short, all } = shortWords(norm);
+  const { short, all, no: shortNo } = shortWords(norm);
   const words = tokens.map((token) => token.text);
   return {
     trimmed: norm.trim(),
@@ -207,6 +218,7 @@ function readFacts(text: string): WordFacts {
     all: stems.filter((word) => word !== RECOMMENDED),
     short,
     shortAll: all,
+    shortNo,
   };
 }
 

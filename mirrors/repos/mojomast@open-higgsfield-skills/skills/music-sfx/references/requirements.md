@@ -56,6 +56,21 @@ ACE-Step 1.5 ~8 GB; Stable Audio Open ~6-8 GB; MiniMax Music 3 unverified (estim
 | VAEDecodeAudio | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 | VAELoader | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/music_ace_music_flash.api.json
+| class_type | node pack |
+|---|---|
+| AceMusicFlashGenerateABC | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CheckpointLoaderSimple | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ConditioningZeroOut | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| EmptyAceMusicFlashLatentAudio | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| KSampler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveFloat | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveStringMultiline | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveAudioAdvanced | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SeedNode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| TextEncodeAceMusicFlash | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecodeAudio | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -85,3 +100,8 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | minimax_music3_dav.safetensors | MiniMax H3 / MiniMax open weights (local weights, not an API): license UNVERIFIED |
 | minimax_music3_dit_fp16.safetensors | MiniMax H3 / MiniMax open weights (local weights, not an API): license UNVERIFIED |
 | minimax_music3_text_encoder_pruned_int8_convrot.safetensors | MiniMax H3 / MiniMax open weights (local weights, not an API): license UNVERIFIED |
+
+### workflows/music_ace_music_flash.api.json
+| file | license |
+|---|---|
+| ace_music_v1_flash_int8_convrot.safetensors | ACE Music v1 Flash Community License (free commercial use; notify the licensor above $500k annual revenue) |

@@ -34,6 +34,8 @@ description: OMA 工作流的完整参考，涵盖斜杠命令、持久化与非
 | [`/unslop`](#unslop) | 审阅或改写界面、落地页或草稿中的文案 | 否 |
 | [`/explain`](#explain) | 针对代码变更或主题生成交互式 HTML 讲解 | 否 |
 
+表中是大多数宿主使用的形式。Kimi Code 和 Pi 使用 `/skill:work`，OpenCode 使用 `@work`，ZCode 使用 `$work`。在 Codex 中，请在消息里写出工作流的名称，例如“运行 work 工作流”。各宿主的情况见[供应商能力](../guide/vendor-capabilities.md)。
+
 ---
 
 ## 选择技能或工作流 {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **触发关键词：** 无。请用 `/architecture` 启动。关键词钩子不会从一句话打开此工作流。
 
-**步骤：** 界定决策（新架构 / 评审 / 权衡分析 / 投资优先级 / 撰写 ADR）-> 通过诊断路由选择方法论 -> 通过 Serena REPL（`s.lsp.get_symbols_overview`、`s.lsp.find_symbol`、`s.lsp.find_referencing_symbols`）分析当前架构 -> 综合利益相关者意见（仅当决策足够横切以证明成本合理时）-> 产出带有明确假设、权衡、风险、验证步骤的建议 -> 需要实现时交接给 `/plan`。
+**步骤：** 界定决策（新架构 / 评审 / 权衡分析 / 投资优先级 / 撰写 ADR）-> 通过诊断路由选择方法论 -> 通过 `oma-code`（`code_symbols`、`code_definition`、`code_references`）分析当前架构 -> 综合利益相关者意见（仅当决策足够横切以证明成本合理时）-> 产出带有明确假设、权衡、风险、验证步骤的建议 -> 需要实现时交接给 `/plan`。
 
 **规则：** 不要在此工作流中编写实现代码或任务计划。架构决策后交接给 `/plan`。始终使用 MCP 工具；不要用原始文件读取或 grep 代替。
 
@@ -309,7 +311,7 @@ Cloudflare 的 `security-audit` 技能是可选引擎，只使用一个经过审
 
 **触发关键词：** 无。请用 `/debug` 启动。关键词钩子不会从一句话打开此工作流。
 
-**步骤：** 收集错误信息 -> 复现（Serena REPL `s.fs.search_for_pattern`、`s.lsp.find_symbol`）-> 诊断根因（Serena REPL `s.lsp.find_referencing_symbols` 追踪执行路径）-> 提出最小修复方案（仅在缺少决定时询问）-> 编写会失败的回归测试 + 应用修复 -> 扫描类似模式（范围超过 10 个文件时可能启动 debug-investigator 子智能体）-> 在 `.agents/results/bugs/` 中保存 bug 报告。
+**步骤：** 收集错误信息 -> 复现（`code_search`、`code_symbols`）-> 诊断根因（`code_references` 追踪执行路径）-> 提出最小修复方案（仅在缺少决定时询问）-> 编写会失败的回归测试 + 应用修复 -> 扫描类似模式（范围超过 10 个文件时可能启动 debug-investigator 子智能体）-> 在 `.agents/results/bugs/` 中保存 bug 报告。
 
 **子智能体启动条件：** 错误跨越多个领域、扫描范围超过 10 个文件、或需要深层依赖追踪。
 
@@ -362,16 +364,16 @@ Cloudflare 的 `security-audit` 技能是可选引擎，只使用一个经过审
 
 ### /docs
 
-**说明**：通过 `oma-docs` 检测文档漂移并同步。验证模式会检查仓库中全部 Markdown（默认 glob 为 `**/*.{md,mdx}`）的损坏引用；同步模式会为受 Git diff 影响的文档提出逐文档补丁。内联执行（不启动子智能体）；所有供应商都直接调用 `oma docs`。
+**说明**：通过 `oma-docs` 检测文档漂移并同步。验证模式会检查仓库中全部 Markdown（默认 glob 为 `**/*.{md,mdx}`）的损坏引用；同步模式会为受 Git diff 影响的文档提出逐文档补丁。`i18n` 模式列出过时或缺失的翻译，`lint` 模式检查译文文档的文体。内联执行（不启动子智能体）；所有供应商都直接调用 `oma docs`。
 
 **触发关键词**：无。请用 `/docs` 启动。关键词钩子不会从一句话打开此工作流。
 
-**步骤**：检测模式（默认 `verify`；提示包含 sync 或 Git diff 范围时使用 `sync`）-> 预检（`command -v oma`；同步时确认可用 diff，回退到 `HEAD~1..HEAD`）-> 验证：运行 `oma docs verify --json`（干净时退出 `0`，有损坏引用时退出 `1`），或同步：针对范围运行 `oma docs sync --json` -> 按宿主 LLM 契约综合结果（验证：按 CRITICAL/HIGH/MEDIUM/LOW 分组并给出具体修复；同步：起草最小统一 diff 补丁）-> 逐个交互呈现同步补丁（`[y] apply [n] skip [d] show diff [s] show full proposal`，绝不自动应用）-> 应用后用 `oma docs verify --json` 重新生成索引 -> 报告模式、按类型统计的数量，以及 `docs/generated/doc-refs.json` / `url-drift.json` 的位置。
+**步骤**：检测模式（默认 `verify`；提示包含 sync 或 Git diff 范围时使用 `sync`；过时或缺失的翻译使用 `i18n`；译文的文体使用 `lint`）-> 预检（`command -v oma`；同步时确认可用 diff，回退到 `HEAD~1..HEAD`）-> 验证：运行 `oma docs verify --json`（干净时退出 `0`，有损坏引用时退出 `1`），同步：针对范围运行 `oma docs sync --json`，i18n：运行 `oma docs i18n --json`，或 lint：运行 `oma docs lint --json` -> 按宿主 LLM 契约综合结果（验证：按 CRITICAL/HIGH/MEDIUM/LOW 分组并给出具体修复；同步：起草最小统一 diff 补丁）-> 先决定每个同步补丁的处理方式：更新文档的请求涵盖其范围内的补丁；其余补丁和未定的选择则询问用户（`[y] apply [n] skip [d] show diff [s] show full proposal`）-> 为整次运行记录一个决定，应用补丁，并用 `oma docs verify --json` 重新生成一次索引 -> 报告模式、按类型统计的数量，以及 `docs/generated/doc-refs.json` / `url-drift.json` 的位置。
 
-**规则**：绝不自动应用同步补丁（每篇文档都需要 `[y]` 确认）。绝不修改 `.agents/`（SSOT）。如果缺少 `oma docs`，打印安装提示后退出，不回退到手工 grep。
+**规则**：只有在请求涵盖该补丁或用户同意时，才应用同步补丁。`i18n` 和 `lint` 模式只报告：翻译通过 `oma-translation` 修正，并且只在获准修改时进行。绝不修改 `.agents/`（SSOT）。如果缺少 `oma docs`，打印安装提示后退出，不回退到手工 grep。
 
 **读取文件**：目标 Markdown（`**/*.{md,mdx}` 或请求的 glob），以及同步模式中 `changedFiles` 对应的 `git diff`。
-**写入文件：**`docs/generated/doc-refs.json`（验证时始终重新生成）、`docs/generated/url-drift.json`（运行 URL 检查时），以及获准的文档补丁（同步选择 `[y]` 时）。
+**写入文件：**`docs/generated/doc-refs.json`（验证时始终重新生成）、`docs/generated/url-drift.json`（运行 URL 检查时），以及获准的文档补丁（同步时）。
 
 **何时使用**：检查文档是否仍与代码库一致（损坏的文件路径、CLI 命令、配置键、环境变量），或在代码变更后提出补丁。
 

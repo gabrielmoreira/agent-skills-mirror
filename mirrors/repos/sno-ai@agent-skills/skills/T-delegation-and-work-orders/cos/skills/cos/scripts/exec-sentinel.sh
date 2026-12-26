@@ -53,7 +53,14 @@ for tool in git sno sha256sum timeout; do
   command -v "$tool" >/dev/null 2>&1 || { printf 'exec-sentinel: %s is required but not installed\n' "$tool" >&2; exit 69; }
 done
 [ -n "$FROM" ] || FROM="$COS"
-[[ "$STALL_MIN" =~ ^[0-9]+$ && "$TICK" =~ ^[0-9]+$ && "$TICK" -gt 0 ]] || { printf 'stall-min and tick-secs must be nonnegative integers; tick-secs must be positive\n' >&2; exit 64; }
+invalid_interval() {
+  printf 'stall-min and tick-secs must be nonnegative integers; tick-secs must be positive\n' >&2
+  exit 64
+}
+[[ "$STALL_MIN" =~ ^[0-9]+$ && "$TICK" =~ ^[0-9]+$ ]] || invalid_interval
+STALL_MIN=$((10#$STALL_MIN))
+TICK=$((10#$TICK))
+[[ "$TICK" -gt 0 ]] || invalid_interval
 TICKS_TO_STALL=$(( (STALL_MIN * 60 + TICK - 1) / TICK ))
 [[ "$TICKS_TO_STALL" -gt 0 ]] || TICKS_TO_STALL=1
 SCRATCH="${SNO_SCRATCH:-${TMPDIR:-/tmp}}"

@@ -4676,6 +4676,126 @@ through `HomeRowOpeners.onOpenTeamPage` / `LocalTeamPageOpener` and
   `--ez knowledge.offline true`, `--ez knowledge.memoryOff true`.
   Tests: `HandbookTest`, `MemoryTest`, `KnowledgeScreensTest`.
 
+### Sidebar visits (unified visit)
+
+Steve, 2026-12-25: whatever the person opens, from any way in, tells the
+server once, and the server adds it where it is missing ("nothing ignored":
+every kind is a real sidebar item). `SidebarVisitsEffect` (in `HappyApp`,
+beside `PipelinesOffEffect`) watches the app's one back stack and, for each
+page entering it (once per `NavBackStackEntry.id`; coming back is no visit),
+sends `POST /v0/sidebar/entries/open {item, mutationId}` with **no** `spaceId`
+(`SidebarLayoutStore.visited`, `SidebarOp.VisitItem`): every space of the
+person's shows it on top of its recents where it stands nowhere or was taken
+out. It is the one place; never add a per-tap or per-screen open call.
+
+- **Keys** (`SidebarVisits.itemOf`): a conversation is `bot:`/`task:` (home's
+  row), `automaton:` (a shared row or `AgentKinds`), else `agent:<id>`, which
+  the server turns into a root conversation's own item; `channel:` (channels
+  and DMs), `space:`, `widget:` (Widgets opened on one), `project:` (flag
+  `projects`), `artifact:<id>`, `surface:<id>` (a Surface or any vault page),
+  and the pages `nav:activity` (the Feed), `nav:inbox`, `nav:artifacts`,
+  `nav:spaces` (Artifacts opened on Spaces), `nav:automations`, `nav:files`,
+  `nav:handbook`, `nav:memory`, `nav:pipelines`, `nav:plugins`,
+  `nav:widgets`. Settings and Happy Agent's sessions send nothing.
+- Visits wait (10 s) for `sidebarLayoutAvailable`, so a push or link that
+  opens the app is still visited. Locally a visit lays the item over every
+  space at once; a refused one shows no failure.
+- **Drawing the newer kinds.** `sidebarEntryRows` makes the rows of placed
+  `artifact:` (the artifacts catalog, else `GET /v0/artifacts/:id` through
+  `ReferenceReader.readEntries`; `AgentFeedRow.Artifact`, its avatar or kind's
+  glyph), `surface:` (the Surface catalog; `AgentFeedRow.Surface`) and
+  `agent:` (the catalog's title, else `GET /v0/agents/:id`;
+  `AgentFeedRow.AgentEntry`, home's mark where home lists it) entries; one
+  whose data isn't here is not drawn. `nav:spaces` is
+  `AgentFeedRow.SpacesCatalog`. All of them hold with the layout's menu (pin,
+  pin as icon, remove, split) and open through `onOpenTeamPage` /
+  `agentPlaceRoute`, a conversation through `onOpenConversation`.
+- **Activity and Inbox** (the rule on every client): `nav:activity` is the
+  Feed and `nav:inbox` the inbox (`AgentFeedRow.Inbox`).
+- **Only what the server places** (Steve, "Close this gaps"): the new sidebar
+  draws nothing outside the layout; Inbox, Plugins and Spaces stand where the
+  server places `nav:inbox`, `nav:plugins` and `nav:spaces` (it places them by
+  default, with every joined Surface as `surface:<id>`). Only bots, tasks and
+  channels the server keeps in the recents on its own show before their
+  placement arrives. A server's Projects section is the entry `nav:projects`
+  (flag `projects`): its title and its projects in the person's order (Move
+  up / Move down), drawn where placed as a card of its own, never as a tile;
+  the first project's hold also offers the layout's actions for the section.
+  Happy Agent's projects stay under the recents. The drawer and the old
+  sidebar are unchanged.
+- **Pages within pages** are visited as their page: a pipeline, run or node
+  `nav:pipelines`, a plugin's pages `nav:plugins`, a handbook page
+  `nav:handbook`, a memory entity `nav:memory`, a vault's or document's or
+  todo list's history, trash or version `surface:<id>`. Settings pages (a
+  channel's, a bot's, a conversation's details) are no visit. The one switch
+  the stack doesn't see, Artifacts' Recent/Spaces chips, visits
+  `nav:artifacts` / `nav:spaces` itself (`ArtifactsScreen.onPicked`).
+
+### Happy Cloud projects (prototype)
+
+Steve, 2026-12-25 (the cross-repo Projects contract): a Happy Cloud server's
+own projects (`/v0/projects`), made by agents, with a name and the shared
+entity avatar. Unrelated to Happy Agent's projects (`projects/`,
+`AgentCatalog.projects`, `AgentFeedSection.Projects`, folders on home); the
+code says `ServerProject*` (`serverprojects/`, `ui/serverprojects/`) and never
+reuses those names.
+
+- **When shown.** Only on a Happy Cloud server whose `GET /v0/config`
+  `featureFlags` hold `projects` (`serverProjectsOffered`); the config is read
+  on every connect and `config.updated` (`AgentSession.cloudConfig`, shared
+  with calls' `voice_calls`). Off: no section, no page, links inert.
+- **Data.** `ServerProjectsStore` (`AgentSession.serverProjects`, null off Happy
+  Cloud) reads `GET /v0/projects` when the flag turns on, on HELLO and on
+  `projects.changed` (a hint), keeps the list as the `server-projects` resource,
+  and drops it when the flag goes off.
+- **Two places** (Steve: "project is tab", then "keep projects as separate
+  section as well ... reorderable by client").
+  - **Tabs.** In the new sidebar a project is the item `project:<id>`
+    (`SidebarItem.project`), which the server places in its owner's sidebar.
+    `HomeLayoutBlocks.of` makes each project's block from the store's list
+    (`AgentFeedRow.ServerProject(tab = true)`), not listed on its own, so it
+    is drawn only where the layout puts it, as a row or a tile. Its hold is
+    the sidebar's (pin, pin as icon, remove from sidebar). Its page is
+    visited as every page is (below). A project the layout places before
+    the list holds it (an agent made it a moment ago) reads the list again
+    (`ServerProjectsStore.want`).
+  - **Projects section.** `AgentFeedSection.ServerProjects` ("Projects", no
+    +) after Recent on the old home, and in the new sidebar wherever the
+    server places `nav:projects`: every project in the person's
+    order (`ServerProjectsStore.ordered`), kept on the phone with the list
+    (no server API): projects it doesn't name yet first, newest first, gone
+    ones dropped. A row's hold is Move up / Move down
+    (`LocalServerProjectMover`).
+  - Either draws its avatar (`ServerProjectMark`: `EntityIconMark`, else its
+    ID's placeholder) and name, opens through `LocalTeamPageOpener` /
+    `agentPlaceRoute`, and is selected while its page is open
+    (`MainPanelKey.serverProject`).
+- **Page** (`ServerProjectRoute`, `ServerProjectScreen`): the bar's back and
+  name; its 72 avatar, name (22 semibold) and owner ("Owned by …", from the
+  team directory) centred; an empty body. One the list lacks is read by
+  `GET /v0/projects/:id`; a 404 is "Project not available". Words are
+  `strings_server_projects.xml`.
+- **Rename and icon** (Steve: "implement in all clients renaming and changing
+  icons"): the project's owner alone (`ServerProjectsStore.editable`:
+  `ownerUserId` is the reader) gets Edit name and icon… (`entity_icon_edit`)
+  in the project page bar's menu, a Projects row's hold (after Move up / Move
+  down, `ServerProjectActions`) and its tab's hold (`HomeLayout.entryActions`).
+  It opens the picker tasks, Spaces and channels use (`rememberEntityAvatarEdits`,
+  `editServerProject`): photo, built-in icon and colour, art, emoji, remove,
+  and the name; a name is `PATCH /v0/projects/:id` `{name}`, an icon
+  `PUT|DELETE /v0/projects/:id/avatar`. Nothing changes until the server
+  answers; its `{ project }` goes to the list at once, a refusal says why.
+- **Search.** On Happy Cloud a `POST /v0/search` `project` result is the
+  server's project (`SearchHit.ServerProject`: `id`, `name`, `avatar`,
+  `ownerUserId`, keyed `project:<id>`), never Happy Agent's `Project`; it is
+  dropped while the flag is off (`AgentFeed.serverProjects`). The phone's own
+  search finds the Projects section's rows by name under the same key, so
+  the two fuse. Either draws the project's avatar and name, "Project" under
+  it, and opens its page.
+- **Links.** `happy://projects/<id>` on such a server reads as the project's
+  name (`References.projects`) and opens its page (`ReferenceOpener`,
+  `HappyLinks.go`); elsewhere it stays what it was.
+
 ### Sharing Spaces and automata
 
 Behind health's `capabilities.shares` (`ConversationFeatures.shares`,

@@ -543,8 +543,10 @@ Ask the pass for evidence with each issue; an empty list is a correct result.
 1. Treat high issues as safety, correctness, requirement, or CI blockers.
 2. Treat medium issues by context.
 3. Treat low issues as minor improvements unrelated to PR intent.
-4. Reject an issue that names no evidence (a quoted `path:line`, a command
-   and its output, or a failing input) unless a quick check reproduces it.
+4. Reject an issue that names no evidence (a quoted line with its `path:line`
+   in the current tree, a command and its output, a live GitHub record, or a
+   concrete input whose result contradicts an acceptance criterion) unless a
+   quick check reproduces it.
 
 ### C4 — Accept / Reject and loop check
 
@@ -581,6 +583,6 @@ telemetry record.
 1. Return to C1 only after the first critique pass. After the second pass's
    C5, open and follow `idd-pr-submit-lite.instructions.md` once the floor
    has passed; never run a third pass.
-2. Treat the low-issue exit from C4 step 4 as clean once the floor has
-   passed.
+2. The low-issue exit from C4 step 4 also ends the C phase once the floor
+   has passed.
 3. Do not widen scope into review triage or merge phases from this file.

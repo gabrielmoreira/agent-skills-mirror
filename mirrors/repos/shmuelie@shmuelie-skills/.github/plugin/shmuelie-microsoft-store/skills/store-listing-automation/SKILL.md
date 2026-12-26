@@ -1,6 +1,6 @@
 ---
 name: store-listing-automation
-description: "Microsoft Store Partner Center listing automation: canonical multi-locale store/listing.json + Draft 2020-12 JSON Schema, 7 Partner Center API artwork sizes with safe-zone design rules, clean-UI screenshots, H.264/AAC-LC Fast Start trailers + WebVTT captions, Keep a Changelog release-note generation, cross-PowerShell SHA-256 delta submission bundles, and direct Partner Center Submission API automation. Use when authoring, validating, or automating Microsoft Store listings, assets, or submissions."
+description: "Microsoft Store Partner Center listing automation: canonical multi-locale store/listing.json + Draft 2020-12 JSON Schema, end-user copy rules excluding implementation jargon (e.g., Native AOT/NAOT, frameworks, packaging internals), 7 Partner Center API artwork sizes with safe-zone design rules, clean-UI screenshots, H.264/AAC-LC Fast Start trailers + WebVTT captions, Keep a Changelog release-note generation, cross-PowerShell SHA-256 delta submission bundles, and direct Partner Center Submission API automation. Use when authoring, validating, or automating Microsoft Store listings, assets, or submissions."
 ---
 
 When automating Microsoft Store Partner Center listing metadata, Store artwork,
@@ -149,6 +149,45 @@ validation, delta bundling, and Submission API merging stay identical:
   Keep `executionAlias` optional for GUI-only apps that do not expose a CLI
   execution alias.
 
+### End-User Copy Rules (No Implementation Jargon)
+Write every shopper-facing Store field for **end users**, focusing on what the
+app does for them rather than how it is built, compiled, or packaged.
+
+- **Applies to all shopper-facing copy**: `shortDescription`, `description`,
+  `features`, `keywords`, image/screenshot `description` alt captions, artwork
+  subtitles, trailer `title`, `thumbnailDescription`, and `.vtt` captions, and
+  `store/release-notes/v<Version>.txt` ("What's new").
+- **Exclude internal engineering details** that Store users do not care about:
+  - Compilation & runtime internals: `Native AOT`, `NAOT`, `AOT-compiled`,
+    `PublishAot`, `IL trimming`, `ReadyToRun` / `R2R`, `self-contained`.
+  - Implementation stacks & languages: `.NET 8/9/10`, `C#`, `WinUI 3`,
+    `Windows App SDK`, `WPF`, `Electron`, `Rust`, `source generator`, `P/Invoke`.
+  - Packaging, build, & CI plumbing: `MSIX`, `msixbundle`, `msixupload`,
+    `.appxsym`, `PDB`, `Package.appxmanifest`, `CI/CD`, `GitHub Actions`,
+    `JSON Schema`, dependency updates, and internal refactors.
+- **Translate engineering benefits into user outcomes**:
+
+| Avoid (implementation detail) | Prefer (user-visible outcome) |
+|---|---|
+| "Compiled with Native AOT and trimmed" | "Starts fast with a low memory footprint" |
+| "Self-contained .NET 10 MSIX package" | Omit, or "Installs cleanly with no extra runtimes required" |
+| "Built with WinUI 3 and Mica backdrop" | "Native Windows 11 look and feel" |
+| "Migrated to source-generated JSON serialization" | Tag `<!-- internal -->` in `CHANGELOG.md` and omit from Store release notes |
+
+- **Developer-tool domain exception**: when the app itself is a developer tool,
+  naming the technology the user directly works with or searches for is allowed
+  (for example, an MSBuild log viewer mentioning `MSBuild`, or a Git client
+  mentioning `Git`). Still **never** advertise how the app itself is compiled,
+  authored, or packaged (for example, never "compiled with Native AOT" or
+  "self-contained WinUI 3 MSIX").
+- **Where technical details *do* belong**:
+  - `notesForCertification` — visible only to Microsoft Store certification
+    reviewers, never to Store shoppers. Keep capability justifications
+    (`runFullTrust`, `privateNetworkClientServer`), execution aliases, and
+    tester steps precise and technical.
+  - `minimumHardware` and `recommendedHardware` — factual OS build and CPU
+    architecture (`x64`, `ARM64`) compatibility statements.
+
 ## 3. Partner Center Media Pipelines & Visual Design Standards
 
 ### 7 Partner Center Artwork Assets
@@ -236,7 +275,10 @@ GitHub Release body:
   limit) and offer `-IncludeDetails` to append indented detail paragraphs.
 - Drop internal-only items tagged `<!-- internal -->` (on either the synopsis
   line or any detail paragraph) completely, and defer section headers so empty
-  sections are suppressed.
+  sections are suppressed. Always tag build, packaging, Native AOT / NAOT,
+  manifest, dependency, refactor, and CI changes with `<!-- internal -->` in
+  `CHANGELOG.md` so the shared `store/release-notes/v<Version>.txt` stays
+  strictly user-focused for both Store "What's new" and GitHub Releases.
 - Strip inline Markdown (`[text](url)` -> `text`, backticks, bold/italic), drop
   reference-link definitions, write LF-terminated UTF-8 without BOM, support
   `-AsError` for CI enforcement, and ship `-SelfTest`.
@@ -268,6 +310,19 @@ and release build. Validate all of the following without network access:
   - `notesForCertification`: non-empty, justifying each declared restricted
     capability (e.g., `runFullTrust`) with concrete tester launch steps
   - `store/release-notes/v<Version>.txt`: non-empty plain text, **<= 1,500 chars**
+  - **No implementation jargon in shopper-facing copy (hard error)**: scan
+    `shortDescription`, `description`, `features`, `keywords`, image/screenshot
+    `description`, trailer `title`/`thumbnailDescription`/`.vtt` captions, and
+    `store/release-notes/v<Version>.txt` using case-insensitive word-boundary
+    patterns for internal build/packaging/framework terms (such as `Native AOT`,
+    `NAOT`, `PublishAot`, `AOT-compiled`, `WinUI`, `Windows App SDK`, `MSIX`,
+    `msixbundle`, `self-contained`, `\.NET\s*\d+`, `source generator`,
+    `ReadyToRun`, `.appxsym`). Fail validation as an **error** on matches;
+    exempt `notesForCertification`, `minimumHardware`, and
+    `recommendedHardware`. Support an explicit per-app domain allowlist (for
+    developer tools whose user-facing domain legitimately names a technology
+    such as `.NET` or `MSIX`), while keeping compilation/build internals like
+    `Native AOT` / `NAOT` disallowed.
 - **Privacy policy parity**: verify `privacyPolicyUrl`/`websiteUrl`/`supportUrl`
   are `https://`, `store/privacy-policy.txt` and `docs/privacy.md` exist and
   are non-empty, and normalize tokens between Markdown and plain text to catch
@@ -288,7 +343,9 @@ and release build. Validate all of the following without network access:
   rejection rule (bad dimensions, non-Fast-Start MP4 `mdat`-before-`moov`,
   >21 keyword words, HTML/URL in description, leading bullet, missing
   `PromotionalArt16x9` with trailers, reused thumbnail, version mismatch,
-  release notes >1,500 chars).
+  release notes >1,500 chars, implementation jargon such as `NAOT`/`Native AOT`
+  in shopper-facing fields or release notes while allowing technical terms in
+  `notesForCertification` and honoring an explicit domain allowlist).
 
 ## 6. Delta-Only Submission Bundles (`scripts/Build-StoreSubmissionBundle.ps1`)
 

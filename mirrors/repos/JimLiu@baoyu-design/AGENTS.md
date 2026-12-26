@@ -33,8 +33,11 @@ npm run desktop                # Fresh local Desktop + Vite React/CSS hot update
 npm run build -- --only cli    # Partial build: cli|support|editors|types|shell|frame|dsh|opencode|media (sea: single executable, only when asked)
 node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ (the skill also carries vendor/agent-plugins/)
 npm run typecheck              # TypeScript check across the workspace
-npm test                       # Unit tests (node --test)
-npm run check                  # typecheck + unit tests
+npm test                       # Unit & integration tests (scripts/run-tests.mjs: shared-process pure pool + isolated pool)
+npm run test:unit              # Pure shared-process unit pool only
+npm run test:integration       # Process-isolated stateful/server/subprocess pool only
+npm run test:packaging         # No-browser packaged plugin and runtime lifecycle suites (also run in Ubuntu CI)
+npm run check                  # typecheck + unit/integration tests
 npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser, --concurrency <n>)
 npm run test:sea               # Build and test the single executable (official Node 25.5+; not in npm test)
 open-artifacts doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run

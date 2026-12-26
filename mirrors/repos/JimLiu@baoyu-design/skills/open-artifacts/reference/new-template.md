@@ -43,8 +43,8 @@ Then pick where to start:
 | name | Two to four words in the person's language: "Podcast digest", "周报幻灯片". |
 | base | From what each result is: the table below. Several forms of the same work (a doc or a web page): list them, the usual one first, `--base docs,page`. |
 | scope | The person's own types folder (`--scope user`, the default), for every project. `--scope project` only when they say it belongs to this project or repository. |
-| inputs | At most three. The material it works from as one `source` input (an address, text or a file); a `select` only for a real choice the person makes each time (length, audience, form). Nothing you can work out yourself. `required` only when nothing can be made without it. Give every other input a `default` that suits most people: the start form shows the required ones and the material at once, and keeps the rest under **More options**. No field for the language: the form asks for it by itself. |
-| start prompts | One, written as the person would ask, with `{{input}}` for each value; one per form when there are several bases (each with its `base`). When the material decides the form better than the person can, put one with no `base` first, named "Auto": it leaves the base to the agent, so its `prompt` and `SKILL.md` say how to choose. |
+| inputs | At most three. The material it works from as one `source` input (an address, text or a file); a `select` only for a real choice the person may want to pin down (length, audience, form). Nothing you can work out yourself. `required` only when nothing can be made without it. Leave `default` out on optional `select` inputs so they start on **Auto** (and omit `"auto"` from `options`): the start form keeps them under **More options** and leaves them out of the prompt unless the person chooses a value, letting the agent judge what fits. No field for the language: the form asks for it by itself. |
+| start prompts | One, written as the person would ask, wrapping optional inputs in `{{#id}}…{{/id}}`; one per form when there are several modes or bases (each with its `base`). When there are several, **What to make** starts on **Auto** (left out of the prompt, and for multi-base templates whose prompts name a `base`, leaving the base to the agent too) so the agent decides unless the person picks one; you only need an explicit `id: "auto"` prompt if you want custom label text for Auto. |
 | `when` | One sentence in the person's words: "The person asks to sum up a podcast or a video interview." Agents pick templates by it, in the always-on prompt and in quickstart's catalog, so put what the material and the result are first: a list cuts the line at 160 columns (a Chinese character counts as two). |
 | `intents` | Two to five short phrases people say ("podcast summary", "播客总结"). Each is a name for the template: quickstart picks it only when the whole request is one of them (they are not searched for inside a sentence; `when` covers those). Never a built-in type's id. |
 | `description` | One sentence: what each artifact is. |
@@ -93,7 +93,7 @@ Then fill in the manifest with what section 2 decided. A template's manifest, in
   "intents": ["podcast digest", "podcast summary", "interview notes"],
   "inputs": [
     { "id": "source", "label": "Transcript or link", "type": "source", "required": true },
-    { "id": "length", "label": "Length", "type": "select", "options": ["short", "full"], "default": "full" }
+    { "id": "length", "label": "Length", "type": "select", "options": ["short", "full"] }
   ],
   "templates": [{ "id": "digest", "name": "Digest", "prompt": "Make a podcast digest of {{source}}{{#length}}, {{length}} length{{/length}}." }],
   "gallery": { "summary": "Highlights and a chaptered transcript from any podcast.", "category": "learning", "tags": ["podcast", "summary"] },
@@ -107,8 +107,8 @@ reference for every field.
 
 Input types: `text`, `longtext`, `select` (with `options`), `boolean`, `files`, `url`, `source`. Each may have
 `placeholder`, `help` and `default`. `{{id}}` puts a value into a start prompt; `{{#id}}…{{/id}}` keeps the text only
-when that input has a value. Keep `slug` equal to the folder's name and never change `uid`: it is what makes the
-template the same one everywhere.
+when that input has a value, and `{{^id}}…{{/id}}` only when it is empty or `false`. Keep `slug` equal to the folder's
+name and never change `uid`: it is what makes the template the same one everywhere.
 
 ## 4. Write its `SKILL.md`
 
@@ -122,7 +122,11 @@ Write only what this template adds, under the three headings of the draft, and k
 
 Add a part on sources whenever it works from other people's material: what is paraphrased, what may be quoted and how
 much, how the source and its author are credited. Add a part on `starter/` when there is one: what it holds and which
-parts are placeholders. End with a short "Before you finish" checklist the agent can tick through.
+parts are placeholders. End with a short "Before you finish" checklist the agent can tick through. Open Artifacts
+automatically tells agents to include a brief template attribution line in the artifact's metadata block or credit line
+(naming Open Artifacts and the template, with links to the Open Artifacts repository and the template's `homepage` or
+GitHub repository when available), so templates with a metadata card should leave room for it and set `homepage` in
+`artifact-type.json` when hosted publicly.
 
 Never repeat the base type's format, file names or commands. Long material (a style guide, a glossary, worked
 examples) goes in `reference/<file>.md`; name each file in `SKILL.md` and say when to read it. Agents are told those
@@ -193,7 +197,8 @@ These commands require `full` access. Otherwise give the person the command. Ins
 Everything in section 8 works for a template as you made it. For a marketplace, or for people who do not know the
 person, add:
 
-- `license` (MIT, or another open licence) and `author` (`{name, url}`), and `homepage`.
+- `license` (MIT, or another open licence) and `author` (`{name, url}`), and `homepage` (for example, the template's
+  GitHub repository or folder URL — agents link to it alongside the Open Artifacts repository in artifact metadata).
 - `icon.svg` (or `.png`, `.webp`; square, at most 512 KiB, a plain drawing with no scripts), named in the manifest as
   `"icon": {"file": "icon.svg"}`.
 - One to six previews: real screenshots of the example artifact as its editor shows it, `.webp` or `.png` of at most

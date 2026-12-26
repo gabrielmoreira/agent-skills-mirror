@@ -6,7 +6,7 @@ description: Carte destinée aux lecteurs d'une installation oh-my-agent, couvra
 
 # Structure du projet
 
-Après l'installation d'oh-my-agent, votre projet comprend deux arborescences principales : `.agents/` (la source unique de vérité, y compris le magasin de coordination `.agents/state/memories/`) et les couches d'intégration du runtime (par exemple `.claude/`, `.cursor/`, `.codex/`). Si Serena est choisi comme fournisseur d'intelligence du code, un répertoire `.serena/` facultatif peut aussi exister pour les mémoires d'intégration de Serena.
+Après l'installation d'oh-my-agent, votre projet comprend deux arborescences principales : `.agents/` (la source unique de vérité, y compris le magasin de coordination `.agents/state/memories/`) et les couches d'intégration du runtime (par exemple `.claude/`, `.cursor/`, `.codex/`).
 
 ---
 
@@ -164,13 +164,16 @@ your-project/
 │   │   │   └── resources/
 │   │   │       └── triz-lite.md
 │   │   │
-│   │   └── oma-scm/
-│   │       ├── SKILL.md
-│   │       └── resources/
-│   │           ├── conventional-commits.md
-│   │           ├── merge-risk.md
-│   │           ├── merge-invariants.md
-│   │           └── ...
+│   │   ├── oma-scm/
+│   │   │   ├── SKILL.md
+│   │   │   └── resources/
+│   │   │       ├── conventional-commits.md
+│   │   │       ├── merge-risk.md
+│   │   │       ├── merge-invariants.md
+│   │   │       └── ...
+│   │   │
+│   │   └── work/                      ← One such folder for each workflow
+│   │       └── SKILL.md -> ../../workflows/work.md
 │   │
 │   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
@@ -222,11 +225,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena project configuration and cache
-    └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
-        │                                 project_purpose.md, ...); legacy coordination
-        │                                 fallback for older projects
-        └── ...
+└── .serena/                           ← Older projects only: the former coordination store, still read
 ```
 
 ---
@@ -264,6 +263,8 @@ C'est ici que se trouve l'expertise des compétences. Il contient les répertoir
 - `SKILL.md` : couche 1, chargée lorsque la compétence est routée ; identité, routage et règles fondamentales
 - `resources/` : couche 2, chargée à la demande ; protocoles d'exécution, exemples, checklists, guides de résolution d'erreurs, stacks techniques, extraits et modèles
 - Certaines compétences ont d'autres sous-répertoires : `stack/` (la variante backend choisie à l'installation, ou les références générées par `/stack-set`), `variants/` (les références de stack livrées ; une compétence installée sans variante choisie conserve son répertoire `variants/` et lit celle qui correspond) et des scripts ou configurations propres à la compétence.
+
+**`{workflow}/`** : un dossier par workflow. Son `SKILL.md` est un lien vers `.agents/workflows/{workflow}.md`, afin que les outils qui lisent `.agents/skills/` affichent le workflow. Ce n'est pas une compétence.
 
 ### workflows/ {#workflows}
 
@@ -303,7 +304,7 @@ Fichiers de résultats des agents. Les agents terminés les créent avec un stat
 ### mcp.json {#mcpjson}
 
 Configuration des serveurs MCP, notamment :
-- les définitions des serveurs (Serena, etc.)
+- les définitions des serveurs (`oma-code`, etc.)
 - la configuration de la mémoire : `memoryConfig.provider`, `memoryConfig.basePath`, `memoryConfig.tools` (noms des outils de lecture/écriture/édition)
 
 ---
@@ -360,7 +361,7 @@ Les sources des handlers sont la SSOT dans `.agents/hooks/core/` et s'exécutent
 
 **`scm-guard.ts`** : handler pur (`run()`) sur `PreToolUse` (outils Bash/shell) qui refuse les `git add` de fichiers susceptibles de contenir des secrets. Il applique `forbidden_patterns` moins `allowed_exceptions` depuis `.agents/skills/oma-scm/config/commit-config.yaml` (valeurs par défaut intégrées si la configuration est absente). Il s'exécute avant `test-filter` dans la chaîne de claude, codex, cursor, grok, kimi, kiro et qwen, ainsi que dans le pont opencode (`tool.execute.before` lève une exception pour bloquer) et le pont pi (`tool_call` renvoie `{ block: true, reason }`) ; une commande préfixée par `OMA_SCM_ALLOW_SECRETS=1` contourne la protection après approbation explicite de l'utilisateur. Le staging global (`git add -A` / `git add .`) n'est volontairement pas bloqué : cette règle dépend d'un consentement utilisateur que le hook ne peut pas observer.
 
-**`code-intelligence-guard.ts`** : handler pur (`run()`) sur `PreToolUse` qui applique mécaniquement la règle « Code Search ». Tant que `providers.code_intelligence` se résout en `serena` (ou `gortex`) et que `providers.code_intelligence_guard` n'est pas `off`, il refuse les outils de recherche natifs (`Grep`, `Glob` sur Claude Code) et les commandes shell dont le binaire principal est une recherche récursive de code (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`) ; le motif du refus nomme l'outil du fournisseur à utiliser à la place (`serena_repl` pour Serena). Les `grep` non récursifs (filtres de pipe, fichiers uniques), `rg` filtrant un pipe, les recherches dans des fichiers nommés uniquement, les `find` sans prédicat de nom et les lectures ne sont jamais touchés. Il est enregistré juste après `scm-guard` pour claude, codex, cursor, grok, kimi, kiro et qwen ; l'installateur réunit les matchers de la chaîne, si bien que l'entrée `PreToolUse` de Claude devient `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
+**`code-intelligence-guard.ts`** : handler pur (`run()`) sur `PreToolUse` qui applique mécaniquement la règle « Code Search ». Tant que `providers.code_intelligence` se résout en `oma-code` (ou `gortex`) et que `providers.code_intelligence_guard` n'est pas `off`, il refuse les outils de recherche natifs (`Grep`, `Glob` sur Claude Code) et les commandes shell dont le binaire principal est une recherche récursive de code (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`) ; le motif du refus nomme l'outil du fournisseur à utiliser à la place (`code_search`, `code_files` ou `code_symbols` pour `oma-code`). Les `grep` non récursifs (filtres de pipe, fichiers uniques), `rg` filtrant un pipe, les recherches dans des fichiers nommés uniquement, les `find` sans prédicat de nom et les lectures ne sont jamais touchés. Il est enregistré juste après `scm-guard` pour claude, codex, cursor, grok, kimi, kiro et qwen ; l'installateur réunit les matchers de la chaîne, si bien que l'entrée `PreToolUse` de Claude devient `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
 
 **`role-guard.ts`** : handler pur (`run()`) sur `PreToolUse` qui maintient un sous-agent dans les limites de son rôle, sur les hôtes qui nomment le rôle dans l'événement (Claude Code et Codex). Il refuse les modifications du projet par `qa-reviewer`, `design-reviewer`, `judge` et `research-explorer`, et celles de `.agents/` par tout rôle que l'installation définit. `.agents/results/`, `.agents/state/`, le dossier de notes défini par `.agents/mcp.json` et les fichiers hors du projet restent autorisés. Là où `.agents/` est la source et n'a pas été installé (`_version.json` n'a pas de `mode`), il peut être modifié. Le garde lit les chemins des outils d'édition et de `apply_patch` ; un fichier écrit par une commande shell n'est pas vu. `role_guard.enabled: false` le désactive.
 
@@ -401,7 +402,7 @@ Les installations antérieures à oma 8.43.0 qui contiennent les anciennes entr�
 
 ### skills/ {#skills-1}
 
-Symlinks pointant vers `.agents/skills/`. Ils rendent les compétences visibles aux IDE qui lisent `.claude/skills/`, tout en conservant `.agents/` comme source unique de vérité.
+Symlinks vers chaque compétence de `.agents/skills/` et chaque workflow de `.agents/workflows/`. Claude Code ne lit que ce dossier ; `.agents/` reste la source unique de vérité. La plupart des autres outils lisent eux-mêmes `.agents/skills/` et n'ont pas besoin d'un tel dossier.
 
 ### agents/ {#agents-1}
 
@@ -429,8 +430,6 @@ Les agents y écrivent leur progression pendant les sessions d'orchestration. Il
 
 Les chemins des fichiers de mémoire et les noms des outils sont configurables dans `.agents/mcp.json` avec `memoryConfig`.
 
-Les mémoires d'intégration propres à Serena (`code_style.md`, `project_purpose.md` et les fichiers de connaissances similaires) restent dans `.serena/memories/` et sont séparées de ces artefacts de coordination.
-
 ---
 
 ## Structure du dépôt source oh-my-agent {#oh-my-agent-source-repository-structure}
@@ -454,7 +453,7 @@ oh-my-agent/
 │   └── i18n/             ← Translated documentation pages
 ├── action/               ← GitHub Action for automated skill updates
 ├── benchmarks/           ← Benchmark harness and results
-├── integrations/         ← dsh, orca, and serena integrations
+├── integrations/         ← dsh, grok-bot, and orca integrations
 ├── docs/                 ← Translated READMEs and specifications
 ├── plugin.json / skills/ / mcp.json / com.firstfluke.oma/
 │                         ← Agent Plugins package generated from .agents/ by `oma emit` (do not edit)

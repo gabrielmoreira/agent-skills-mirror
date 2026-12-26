@@ -22,7 +22,10 @@ Every connector declares the events it emits, next to its actions: `kortix event
 <fast-path>
 1. **See what exists.** `kortix connectors ls`: slugs, status, and an
    `ACCOUNTS` column.
-2. **Add an app the workspace lacks**, then hand the human the link:
+2. **Add an app the workspace lacks**, then let the human sign in. In a Kortix
+   chat, show one `ConnectApps` card with every app they need (syntax: the
+   `kortix-genui` skill): each row starts its own sign-in, so skip `connect` and
+   paste no link. Outside a Kortix chat (Slack, email, a terminal), hand them the link:
    ```sh
    kortix connectors catalog <name>          # `installed as <slug>` = it is already here
    kortix connectors catalog install <id>    # e.g. kortix:linear, kortix:gmail; live at once
@@ -31,7 +34,8 @@ Every connector declares the events it emits, next to its actions: `kortix event
    Install prints the next step. `Ready` means no sign-in is needed: call it.
    Exit 3 means the app is already installed: use that slug. When the human
    finishes signing in, Kortix tells you; do not mint a second link.
-   For an account the whole workspace uses, `connect <slug> --owner workspace`.
+   For an account the whole workspace uses, `connect <slug> --owner workspace`
+   (in a card: owner `workspace`).
    A trigger or automation runs only on that shared account: for one, mint
    the `--owner workspace` link (tool: `for_trigger=true`) and only that one.
    Never post a private link first and a shared one after it.

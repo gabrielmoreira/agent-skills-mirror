@@ -39,7 +39,7 @@ profiles that ship. The type is `HarnessProfile` in `packages/protocol/src/harne
 | `sessionEnv` | string | yes | the environment variable that holds the session id in a tool's process |
 | `skillsDir` | path | **no** | where the harness looks for skills |
 | `wake` | `("live" \| "inbox")[]` | yes | wake routes, in order |
-| `wakesIdle` | boolean | yes | `false`: nothing can start a turn in an idle session; messages wait for the person's next turn |
+| `wakesIdle` | boolean | yes | `false`: nothing can start a turn in an idle session; messages wait for the person's next turn. Left out, for an app with a `hookDialect`, no `nudge` and no `live` wake: each session is woken while its own hook or monitor listens ([Waking](../integrating/wake.md)) |
 | `open` | `"browser"` | yes | where a page goes when no adapter shows it; left out: the agent gives the link. With the person's "Open agents' artifacts in this app" on (`settings.json`'s `openInDesktop`), the browser step goes to Open Artifacts Desktop first. Where the browser does not open (no screen, as on a server, or `OPEN_ARTIFACTS_BROWSER=orca`) and Orca's command line is there, a tab in the Orca workspace that holds the session's folder (`opened_in: "orca"`) |
 | `markers` | string[] | yes | environment variables the harness sets in its agent's commands (person-only commands are refused where they are set) |
 | `hookDialect` | name or mapping | yes | the hook format ([below](#hook-dialects)) |
@@ -166,7 +166,9 @@ conversation's do. Checked by hand against Antigravity 2.37.0 on macOS; not on W
 How the person hands an artifact to an app that cannot be started from outside: the daemon opens the app's own link,
 which shows a new conversation with the first message typed in, and the person sends it there (`artifacts.start` with
 `adapter: "link:<name>:<id>"`, [Harness API](harness-api.md#other-http-routes-an-adapter-uses)). The link itself sends
-nothing, and the artifact keeps its owner, or none, until the new conversation adopts it.
+nothing, and the artifact keeps its owner, or none, until the new conversation adopts it. Picked for a comment the
+person is sending, the artifact leaves its owner once the app opened, and the comment waits for the new conversation
+(`release`).
 
 ```json
 {
@@ -195,6 +197,34 @@ is dropped and never opened. `OPEN_ARTIFACTS_APP_LINKS=off` on the daemon offers
 
 Shipped: `claude-code`, the example above, and `codex` (`codex://new?prompt=${text}`). Checked by hand on macOS for
 Claude Code in a terminal and Codex; not on Windows or Linux.
+
+### `openSession`
+
+How the daemon jumps to an existing owner session or brings its app to the front on this computer when the person clicks
+to open it from an artifact's page (the empty-artifact state, Ask pane, title menu, or top-bar working indicator;
+`artifacts.open_session`, advertised to local pages as `owner.openable: "session" | "app"`).
+
+```json
+{
+  "openSession": {
+    "url": "codex://threads/${session}",
+    "app": { "darwinBundleId": "com.google.antigravity" }
+  }
+}
+```
+
+| Key | Means |
+| --- | --- |
+| `url` | a deep-link template (at most 500 characters) of a custom scheme the app registered. `${session}` appears once and is replaced by the URL-encoded session id (when it passes the safe session-id check). Browser/system schemes and Open Artifacts' own schemes are refused. Preferred when this computer has an app for its scheme (`mode: "session"`) |
+| `app.darwinBundleId` | a macOS bundle identifier (`com.google.antigravity`) used to bring the app to the front (`open -b`) when the app has no per-session deep link yet, offered while Launch Services finds the bundle (`mode: "app"`) |
+
+Like `link` and `start`, `openSession` is read only from a shipped profile or the person's own file; one in a profile an
+adapter reports is dropped and never used. `OPEN_ARTIFACTS_APP_LINKS=off` disables it. Shipped: `codex`
+(`codex://threads/${session}`), `claude-code` (`claude://resume?session=${session}`, Claude Desktop) and `antigravity`
+(macOS `com.google.antigravity`).
+
+While the session does not listen, the page offers this beside a comment that waits for it. For a published artifact the
+daemon tells the site only that it can (`link.agents`), and the site's page offers it to the artifact's owner.
 
 ### `agentMedia`
 

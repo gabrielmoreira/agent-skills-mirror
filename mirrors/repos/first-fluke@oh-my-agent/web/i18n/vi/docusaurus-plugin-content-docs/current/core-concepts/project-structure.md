@@ -5,7 +5,7 @@ description: Bản đồ hướng người đọc về một cài đặt oh-my-a
 
 # Cấu trúc dự án
 
-Sau khi cài oh-my-agent, project của bạn có hai cây thư mục cốt lõi: `.agents/` (nguồn sự thật duy nhất, gồm cả kho điều phối `.agents/state/memories/`) và các lớp tích hợp runtime (ví dụ `.claude/`, `.cursor/`, `.codex/`). Nếu chọn Serena làm provider code-intelligence, project cũng có thể có thư mục `.serena/` tùy chọn chứa memory onboarding của Serena.
+Sau khi cài oh-my-agent, project của bạn có hai cây thư mục cốt lõi: `.agents/` (nguồn sự thật duy nhất, gồm cả kho điều phối `.agents/state/memories/`) và các lớp tích hợp runtime (ví dụ `.claude/`, `.cursor/`, `.codex/`).
 
 ---
 
@@ -163,13 +163,16 @@ your-project/
 │   │   │   └── resources/
 │   │   │       └── triz-lite.md
 │   │   │
-│   │   └── oma-scm/
-│   │       ├── SKILL.md
-│   │       └── resources/
-│   │           ├── conventional-commits.md
-│   │           ├── merge-risk.md
-│   │           ├── merge-invariants.md
-│   │           └── ...
+│   │   ├── oma-scm/
+│   │   │   ├── SKILL.md
+│   │   │   └── resources/
+│   │   │       ├── conventional-commits.md
+│   │   │       ├── merge-risk.md
+│   │   │       ├── merge-invariants.md
+│   │   │       └── ...
+│   │   │
+│   │   └── work/                      ← One such folder for each workflow
+│   │       └── SKILL.md -> ../../workflows/work.md
 │   │
 │   ├── workflows/                    ← Process definitions
 │   │   ├── oma-mode.md                ← Persistent: autonomous mode with a judge
@@ -221,11 +224,7 @@ your-project/
 │       ├── frontend-engineer.md
 │       └── ...
 │
-└── .serena/                           ← Optional: Serena project configuration and cache
-    └── memories/                       ← Serena's own onboarding knowledge (code_style.md,
-        │                                 project_purpose.md, ...); legacy coordination
-        │                                 fallback for older projects
-        └── ...
+└── .serena/                           ← Older projects only: the former coordination store, still read
 ```
 
 ---
@@ -263,6 +262,8 @@ Nơi lưu kiến thức chuyên môn của skill. Ở đây có các thư mục 
 - `SKILL.md`: Lớp 1, tải khi skill được định tuyến. Chứa identity, định tuyến và quy tắc cốt lõi.
 - `resources/`: Lớp 2, tải theo nhu cầu. Chứa execution protocol, ví dụ, checklist, error playbook, tech stack, snippet và template.
 - Một số skill có thêm thư mục con: `stack/` (variant backend được chọn khi cài đặt, hoặc tham chiếu do `/stack-set` tạo), `variants/` (các tham chiếu stack đi kèm; skill được cài mà không chọn variant vẫn giữ thư mục `variants/` của nó và đọc variant tương ứng) và script/config riêng của skill.
+
+**`{workflow}/`**: Mỗi workflow một thư mục. `SKILL.md` trong đó là link tới `.agents/workflows/{workflow}.md`, để các công cụ đọc `.agents/skills/` liệt kê workflow. Đây không phải là skill.
 
 ### workflows/
 
@@ -302,7 +303,7 @@ Tệp result của agent. Agent hoàn tất tạo tệp với status (completed/
 ### mcp.json
 
 Cấu hình MCP server gồm:
-- Định nghĩa server (Serena, v.v.)
+- Định nghĩa server (`oma-code`, v.v.)
 - Cấu hình memory: `memoryConfig.provider`, `memoryConfig.basePath`, `memoryConfig.tools` (tên tool read/write/edit)
 
 ---
@@ -359,7 +360,7 @@ Nguồn handler là SSOT tại `.agents/hooks/core/` và chạy trong process qu
 
 **`scm-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse` (tool Bash/shell), từ chối `git add` các file có vẻ chứa secret. Thực thi `forbidden_patterns` trừ `allowed_exceptions` từ `.agents/skills/oma-scm/config/commit-config.yaml` (default nhúng khi thiếu config). Chạy trước `test-filter` trong chain của claude, codex, cursor, grok, kimi, kiro và qwen, cũng như trong bridge opencode (`tool.execute.before` throw để block) và bridge pi (`tool_call` trả về `{ block: true, reason }`); lệnh có tiền tố `OMA_SCM_ALLOW_SECRETS=1` bypass guard sau khi người dùng chấp thuận rõ ràng. Staging rộng (`git add -A` / `git add .`) cố ý không bị block, vì rule đó phụ thuộc vào consent của người dùng mà hook không quan sát được.
 
-**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `serena` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với Serena là `serena_repl`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `rg` lọc pipe, tìm kiếm chỉ trong các file được chỉ định, `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
+**`code-intelligence-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, thực thi rule "Code Search" một cách cơ học. Khi `providers.code_intelligence` resolve thành `oma-code` (hoặc `gortex`) và `providers.code_intelligence_guard` không phải `off`, handler từ chối các tool tìm kiếm native (`Grep`, `Glob` trên Claude Code) và các lệnh shell có binary đứng đầu là tìm kiếm code đệ quy (`rg`, `ag`, `ack`, `fd`, `grep -r`, `find -name`/`-path`, `git grep`); lý do từ chối nêu tên tool của provider cần dùng thay thế (với `oma-code` là `code_search`, `code_files` hoặc `code_symbols`). `grep` không đệ quy (bộ lọc pipe, file đơn lẻ), `rg` lọc pipe, tìm kiếm chỉ trong các file được chỉ định, `find` không có name predicate và thao tác đọc không bao giờ bị can thiệp. Được đăng ký ngay sau `scm-guard` cho claude, codex, cursor, grok, kimi, kiro và qwen; installer gộp các matcher của chain, nên entry `PreToolUse` của Claude trở thành `Bash|Grep|Glob|Edit|Write|NotebookEdit|MultiEdit`.
 
 **`role-guard.ts`**: Handler thuần (`run()`) trên `PreToolUse`, giữ subagent trong giới hạn vai trò của nó, trên các host có nêu vai trò trong event (Claude Code và Codex). Handler từ chối việc `qa-reviewer`, `design-reviewer`, `judge` và `research-explorer` sửa dự án, và việc bất kỳ vai trò nào do bản cài đặt định nghĩa sửa `.agents/`. `.agents/results/`, `.agents/state/`, thư mục ghi chú do `.agents/mcp.json` đặt và các file ngoài dự án vẫn được phép. Ở nơi `.agents/` là mã nguồn chứ không phải do cài đặt (`_version.json` không có `mode`), có thể sửa `.agents/`. Guard đọc đường dẫn của các tool chỉnh sửa và của `apply_patch`; file do lệnh shell ghi thì không thấy được. `role_guard.enabled: false` để tắt.
 
@@ -400,7 +401,7 @@ Các cài đặt cũ hơn oma 8.43.0 có entry cũ `bun "$CLAUDE_PROJECT_DIR/.cl
 
 ### skills/
 
-Symlink trỏ tới `.agents/skills/`. Cách này giúp IDE đọc từ `.claude/skills/` nhìn thấy skill, đồng thời giữ `.agents/` là nguồn sự thật duy nhất.
+Symlink tới từng skill trong `.agents/skills/` và từng workflow trong `.agents/workflows/`. Claude Code chỉ đọc thư mục này; `.agents/` vẫn là nguồn sự thật duy nhất. Hầu hết các công cụ khác tự đọc `.agents/skills/` nên không cần thư mục như vậy.
 
 ### agents/
 
@@ -428,8 +429,6 @@ Nơi agent ghi progress trong các session orchestration. Đây là kho memory �
 
 Đường dẫn file memory và tên tool có thể cấu hình trong `.agents/mcp.json` qua `memoryConfig`.
 
-Memory onboarding riêng của Serena (`code_style.md`, `project_purpose.md` và file kiến thức tương tự) vẫn nằm trong `.serena/memories/`, tách biệt với các artifact điều phối này.
-
 ---
 
 ## Cấu trúc repository mã nguồn oh-my-agent {#oh-my-agent-source-repository-structure}
@@ -453,7 +452,7 @@ oh-my-agent/
 │   └── i18n/             ← Translated documentation pages
 ├── action/               ← GitHub Action for automated skill updates
 ├── benchmarks/           ← Benchmark harness and results
-├── integrations/         ← dsh, orca, and serena integrations
+├── integrations/         ← dsh, grok-bot, and orca integrations
 ├── docs/                 ← Translated READMEs and specifications
 ├── plugin.json / skills/ / mcp.json / com.firstfluke.oma/
 │                         ← Agent Plugins package generated from .agents/ by `oma emit` (do not edit)

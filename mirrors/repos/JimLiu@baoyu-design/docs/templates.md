@@ -76,7 +76,9 @@ When you have an example you like (a file, a link, an artifact), give it to your
 ## Use it
 
 - Ask any agent in your own words: the template says when it fits, and agents pick it.
-- Type `/open-artifacts <id> <what to make>`.
+- Type `/open-artifacts <id> <what to make>`. If `<id>` is not installed on this computer yet, Open Artifacts searches
+  the official marketplace (`open-artifacts`), installs an exact match automatically (unless the official marketplace is
+  removed or disallowed by `allowedMarketplaces`), and starts using it right away.
 - On the home page, click its card in **Templates**, under the **New** tiles or in the Templates tab (your own and the
   ones you installed are under **Installed** in the source menu). Give it your material and pick who does the work under
   **Hand to**: a conversation that is open, a new one in an app that starts by itself or that opens with everything
@@ -92,10 +94,12 @@ When you have an example you like (a file, a link, an artifact), give it to your
 
   The prompt includes the template's address, so the agent uses exactly that template and asks for any missing
   inputs. A template from a marketplace is named by its entry (`<id>@<marketplace>`), which
-  finds it whatever id it was installed under. The same prompt works on another computer: where the template is not
-  installed, the agent says so and gives a link that opens it on that computer's home page, where its owner installs it
-  with one click. You can also explicitly ask an agent with [full access](settings.md#agent-permissions) to install it.
-  An official template not installed here is installed first when you press **Start** or **Copy**.
+  finds it whatever id it was installed under. The same prompt works on another computer: for an official template
+  (`<id>@open-artifacts`), the agent searches and installs it automatically from the official marketplace and starts
+  using it; for any other marketplace, the agent says it is not installed and gives a link that opens it on that
+  computer's home page, where its owner installs it with one click (or you can explicitly ask an agent with
+  [full access](settings.md#agent-permissions) to install it).
+  An official template not installed here is also installed first when you press **Start** or **Copy**.
 - In any agent's chat, with the short line the form shows on its left (**Or say it in any conversation**):
   `/open-artifacts <id> <material>`, and only what differs from the template's defaults.
 - With no form at all: a template's details have **Ask your agent**, a prompt with the template and the language only.
@@ -103,7 +107,11 @@ When you have an example you like (a file, a link, an artifact), give it to your
 
 An artifact made with a template is an artifact of its built-in type: it opens and exports the same way on any
 computer, even one without the template. When you change the template later, artifacts made already stay as they are;
-new ones start from the new version.
+new ones start from the new version. By default, agents also add a concise template attribution line inside the
+artifact's metadata block or credit line naming Open Artifacts and the template used, with links to the Open Artifacts
+open-source repository and (when published with a `homepage` or installed from GitHub) the template's repository. You can
+turn this off under **More options** in any template's start form, in **Settings → Types**, or with
+`open-artifacts config set templateAttribution off`; your choice is remembered across all templates and conversations.
 
 ## Share it
 

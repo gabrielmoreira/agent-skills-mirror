@@ -1,8 +1,8 @@
 ---
 title: Concurrent edits by agents (A5) — agents against GitHub, persons and each other
-status: tested on branch `config-concurrent-edits` (2026-12-23); 4 of 6 cells as expected, cell 2 had bug B2 (fixed 2026-12-23 on branch `one-tree-migration`), cell 5 differs (bug B1)
+status: tested on branch `config-concurrent-edits` (2026-12-23); 4 of 6 cells as expected, cell 2 had bug B2 (fixed 2026-12-23 on branch `one-tree-migration`), cell 5 (bug B1) guarded in the file tools and recoverable since 2026-12-24
 owner: Dimitrije
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Concurrent edits by agents (A5)
@@ -23,8 +23,27 @@ Two writers change the same file at about the same time. One of them is an agent
   4. Read the file in both boxes and list storage. Wait 30 s. List the volume's commits and read the file at each one.
 - **Result, 2 boxes on one host:** sequential writes A then B: `from B`. 200 whole-file writes each, at once: `A 199`. Read-modify-write (step 3): `line 1\nadded by B\n` (A's line lost). Write a temp file and rename it over the file: B's rename only. Storage lists `notes.md` only in all four races.
 - **Result, 2 boxes on 2 hosts:** B reads A's write at once (no lag between hosts). Step 3 loses A's line in the same way. After 30 s the volume has 2 commits: the seed (`base\n`) and the final text (`line 1\nadded by B\n`). No commit holds A's write.
-- **Not covered by an automated test.** The fake Platinum of the DB suites has no mounts, and a fake that made conflict copies (or did not) would only assert the fake. The manual dev plan below has the end-to-end steps.
-- **Fix needs a decision, not a test change.** Options: (a) storage keeps a version per closed write of a shared file, so the loser is restorable; (b) the agent tools write `/Project` through the Files API with `If-Match` (cell 6 already refuses a stale write there); (c) change the expected result to "the last write wins; earlier writes are not kept". Recommendation: (b) for agent tool writes, plus (a) for shell writes, which no API sees.
+- **Not covered by an automated test:** the race itself. The fake Platinum of the DB suites has no mounts.
+
+**What protects it now (2026-12-24, branch `config-switch-errors`):**
+
+| Writer | Protection |
+|---|---|
+| The agent's file tools (`write`, `edit`) on any folder under `/drives`, memory included | They land only on content this session read. Otherwise nothing is written and the agent is told to read the file again. After a write the tool looks once more, 250 ms later, and tells the agent when another session replaced it. `apps/kortix-sandbox-agent-server/src/harness/pi/shared-files.ts` |
+| `kortix memory set` | `If-Match` on the page it read (409), as before; `--etag` for a page read earlier |
+| `kortix drive put --etag <etag>` (`cat --show-etag` names it) | `If-Match`: a changed file is refused with 409 `file_changed` |
+| Shell commands, scripts, `kortix drive put` without `--etag` | **None before the write.** The replaced bytes are recoverable, below |
+
+**Every replaced version is recoverable for about 7 days, shell writes included.** Storage keeps a history row per write of a shared volume and reads a file `at` any point, not only at the commits it lists: the probe above looked at the listed commits, so it saw no version. `GET /v1/drives/<drive_id>/files/history?path=` finds each version by asking for the file at earlier points (`apps/api/src/drives/file-history.ts`); `GET …/files/content?at=<id>` and `kortix drive cat --at` read one. Read from the storage source, tested on a fake that models it, **not yet seen on real Platinum**: do step 2 of cell 5 below before you rely on it.
+
+**What stays unprotected:**
+
+- A shell write replaces another session's change with no warning to anyone. Somebody has to notice and open the history.
+- Two tool writes, or a tool and a shell write, inside the same moment: the check and the write are two steps on a mount. The look 250 ms later catches most of them; a replacement after that is only in the history.
+- A shell write after a person's save in Files (the reverse of cell 6).
+- An agent and the agents it starts inside one session count as one reader.
+- A file made and deleted again between two of the points storage lists is not found.
+- After about 7 days (storage's retention) a replaced version is gone.
 
 ### B2 — cell 2: the change request named no conflict before the merge (fixed 2026-12-23)
 
@@ -44,7 +63,7 @@ Two writers change the same file at about the same time. One of them is an agent
 | 2 | agent session save held for a person | GitHub push to the same file before the merge | Config | the merge answers 409 naming the file; nothing lost; the change request stays open with a clear reason | save 202 held; the sync never sends the held change to GitHub; GitHub's copy lands on the volume; the merge answers 409 `MERGE_CONFLICT`, `conflicts: [file]`; the volume keeps GitHub's copy; the request stays `open` and its diff still holds the agent's text; before the merge the request and its preview name the conflict (B2, fixed) | as expected |
 | 3 | agent A save | agent B save, same base | Config | the second gets 409 `config_conflict`; never a silent overwrite | one after the other: A 200, B 409 `config_conflict`, the head holds A. At the same moment (`Promise.all`): one 200, one 409 `config_conflict`, the head holds the winner. Two different files on the same base: both 200, both in the head (the save rebases) | as expected |
 | 4 | agent session write through `/drives/project` | GitHub push | Project | the sync waits for quiet (60 s, max 10 min), then the newer wins; loser in history | while the agent writes less than 60 s apart, nothing moves (the branch tip stays the push, the folder keeps the agent's text); 60 s after the last write the newer copy wins on both sides and the other copy is a commit in the branch history (`winner: github` or `kortix`, `reason: newer`). An agent that never stops: the sync runs 10 min after the first write. Fake Platinum; the mount-write behavior it models was checked on real Platinum | as expected |
-| 5 | agent A mount write | agent B mount write | Project | Platinum keeps the last write and a `(conflict …)` copy | the last write only; no conflict copy; the overwritten write is in no version | **differs: B1** |
+| 5 | agent A mount write | agent B mount write | Project | Platinum keeps the last write and a `(conflict …)` copy | the last write only; no conflict copy; the overwritten write is in no listed version | **differs: B1**; a tool write is refused, a replaced one is in the file's history |
 | 6 | person in Files (web/API) | agent mount write | Project | `If-Match` refuses the stale write (409 `file_changed`) | the person opened version `fv_N`; the agent wrote; the save with `If-Match: "fv_N"` answers 409 `file_changed` and the agent's text stays; a re-read and a save on the new version answer 200. The same when the agent writes between the API's check and storage's write: storage refuses on `If-Match`. Fake Platinum; real Platinum answers the stale `If-Match` with 412, which the API maps to 409 `file_changed` (`apps/api/src/drives/volumes.ts`) | as expected |
 
 The reverse of cell 6 is not in the matrix: a mount write after a person's save overwrites it with no check, because a mount has no `If-Match`. It is the same class as B1.
@@ -99,8 +118,8 @@ For a person or agent with dev access. Use a throwaway dev workspace with `confi
 
 **Cell 5 — two mounts (B1):**
 1. Run the B1 repro step 3 in sessions A and B at the same moment (two terminals, or one `kortix` CLI exec per session, started together).
-2. List `/Project` in Files: look for a `(conflict …)` copy. List `GET /v1/drives/<drive_id>/versions` (project admin): look for a version that holds A's line.
-3. Expected today (B1): neither exists. Once B1 is fixed, the chosen option names what to look for.
+2. Run `kortix drive history /Project/notes.md`, then `kortix drive cat /Project/notes.md --at <id>` for the version before the last. Expected: it holds the line that was lost.
+3. Ask session A to read the file, change it from session B's shell, then ask A to edit it with its edit tool. Expected: the tool says "Not written" and B's text stays.
 
 **Cell 6 — a person's save against a mount write:**
 1. Open `/Project/README.md` in Files on `dev.kortix.com` and start an edit.
@@ -117,4 +136,4 @@ For a person or agent with dev access. Use a throwaway dev workspace with `confi
 
 - Cells 1–4 and 6 end to end on dev with real sessions, the real sync worker and a real GitHub repo: the tests use the fake Platinum and a local bare repo. The manual plan above covers them.
 - Cell 6 in the web editor: the API answer is tested; the editor's message on 409 was not opened in a browser.
-- B1 on more than two writers, and on writes through the agent's file tools instead of the shell (the tools write through the same mount, so the same result is expected, not observed).
+- B1 on more than two writers. The tool guard and the file history on real Platinum: tested on local folders and on the fake only.

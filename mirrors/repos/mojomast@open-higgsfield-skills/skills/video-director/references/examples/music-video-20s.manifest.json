@@ -101,7 +101,7 @@
    "chain_from": null,
    "transition_in": "cut",
    "still": {
-    "route": "still.flux2_4b",
+    "route": "still.klein",
     "status": "pending",
     "prompt": "Neon noir film still, vertical frame. Wide shot down a narrow rain-soaked alley at night, magenta and cyan neon signs on both walls, puddles reflecting the signs, steam from a grate at frame center, anamorphic flare.",
     "seed": null
@@ -131,7 +131,7 @@
    "chain_from": null,
    "transition_in": "cut",
    "still": {
-    "route": "still.flux2_4b",
+    "route": "still.klein",
     "status": "pending",
     "prompt": "Neon noir film still, vertical frame. Medium close-up of Kai, mid-20s singer, bleached buzz cut, silver hoop earrings, black vinyl jacket over a white tank top, singing toward camera, mouth open, rain on his face, magenta key light frame left, cyan rim frame right.",
     "seed": null
@@ -168,7 +168,7 @@
    "chain_from": null,
    "transition_in": "cut",
    "still": {
-    "route": "still.flux2_4b",
+    "route": "still.klein",
     "status": "pending",
     "prompt": "Neon noir film still, vertical frame. Close-up of a puddle reflecting a magenta neon sign reading \"CHORUS\", raindrops rippling the reflection.",
     "seed": null
@@ -198,7 +198,7 @@
    "chain_from": "s02",
    "transition_in": "cut",
    "still": {
-    "route": "still.flux2_4b",
+    "route": "still.klein",
     "status": "pending",
     "prompt": "Neon noir film still, vertical frame. Medium shot of Kai, mid-20s singer, bleached buzz cut, silver hoop earrings, black vinyl jacket, arms out mid-chorus in the alley, neon behind, wet reflections.",
     "seed": null
@@ -235,7 +235,7 @@
    "chain_from": null,
    "transition_in": "cut",
    "still": {
-    "route": "still.flux2_4b",
+    "route": "still.klein",
     "status": "pending",
     "prompt": "Neon noir film still, vertical frame. High wide shot looking down into the alley, neon grid of signs, a lone figure small at frame center, rain.",
     "seed": null

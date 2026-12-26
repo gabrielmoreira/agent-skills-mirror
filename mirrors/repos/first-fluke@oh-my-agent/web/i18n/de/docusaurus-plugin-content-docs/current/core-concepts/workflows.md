@@ -34,6 +34,8 @@ Einige Workflows sind [persistent](../getting-started/glossary.md#persistent-wor
 | [`/unslop`](#unslop) | UI-, Landingpage- oder Entwurfstexte prüfen oder überarbeiten | Nein |
 | [`/explain`](#explain) | Ein interaktiver HTML-Erklärer für eine Codeänderung oder ein Thema | Nein |
 
+Die Tabelle zeigt die Form, die die meisten Hosts verwenden. Kimi Code und Pi nehmen `/skill:work`, OpenCode nimmt `@work` und ZCode `$work`. In Codex nennen Sie den Workflow in Ihrer Nachricht: „Führe den Workflow work aus“. Alle Hosts stehen unter [Vendor-Fähigkeiten](../guide/vendor-capabilities.md).
+
 ---
 
 ## Skill oder Workflow auswählen {#choosing-a-skill-or-workflow}
@@ -232,7 +234,7 @@ flowchart TD
 
 **Trigger-Keywords:** Keine. Starten Sie ihn mit `/architecture`. Der Keyword-Hook öffnet diesen Workflow nicht aus einem Satz heraus.
 
-**Schritte:** Entscheidung rahmen (neue Architektur / Review / Tradeoff-Analyse / Investitionspriorisierung / ADR-Erstellung) -> Methodologie per diagnostischem Routing auswählen -> Aktuelle Architektur mittels Serena REPL (`s.lsp.get_symbols_overview`, `s.lsp.find_symbol`, `s.lsp.find_referencing_symbols`) analysieren -> Stakeholder-Input synthetisieren (nur wenn die Entscheidung übergreifend genug ist, um den Aufwand zu rechtfertigen) -> Empfehlung mit expliziten Annahmen, Tradeoffs, Risiken, Validierungsschritten erstellen -> An `/plan` übergeben, wenn eine Implementierung erforderlich ist.
+**Schritte:** Entscheidung rahmen (neue Architektur / Review / Tradeoff-Analyse / Investitionspriorisierung / ADR-Erstellung) -> Methodologie per diagnostischem Routing auswählen -> Aktuelle Architektur mittels `oma-code` (`code_symbols`, `code_definition`, `code_references`) analysieren -> Stakeholder-Input synthetisieren (nur wenn die Entscheidung übergreifend genug ist, um den Aufwand zu rechtfertigen) -> Empfehlung mit expliziten Annahmen, Tradeoffs, Risiken, Validierungsschritten erstellen -> An `/plan` übergeben, wenn eine Implementierung erforderlich ist.
 
 **Regeln:** Schreiben Sie in diesem Workflow KEINE Implementierungscode oder Task-Pläne. Nach der Architekturentscheidung an `/plan` übergeben. MCP-Tools durchgängig verwenden; nicht durch rohe Dateilesungen oder grep ersetzen.
 
@@ -309,7 +311,7 @@ Cloudflares Skill `security-audit` ist eine Opt-in-Engine in genau einem geprüf
 
 **Trigger-Keywords:** Keine. Starten Sie ihn mit `/debug`. Der Keyword-Hook öffnet diesen Workflow nicht aus einem Satz heraus.
 
-**Schritte:** Fehlerinformationen sammeln -> Reproduzieren (Serena REPL `s.fs.search_for_pattern`, `s.lsp.find_symbol`) -> Grundursache diagnostizieren (Serena REPL `s.lsp.find_referencing_symbols` zur Rückverfolgung des Ausführungspfads) -> Minimale Korrektur vorschlagen (Rückfrage nur, wenn eine Entscheidung fehlt) -> Fehlschlagenden Regressionstest schreiben + Korrektur anwenden -> Nach ähnlichen Mustern scannen (kann debug-investigator-Subagenten starten, wenn Umfang > 10 Dateien) -> Fehlerbericht in `.agents/results/bugs/` speichern.
+**Schritte:** Fehlerinformationen sammeln -> Reproduzieren (`code_search`, `code_symbols`) -> Grundursache diagnostizieren (`code_references` zur Rückverfolgung des Ausführungspfads) -> Minimale Korrektur vorschlagen (Rückfrage nur, wenn eine Entscheidung fehlt) -> Fehlschlagenden Regressionstest schreiben + Korrektur anwenden -> Nach ähnlichen Mustern scannen (kann debug-investigator-Subagenten starten, wenn Umfang > 10 Dateien) -> Fehlerbericht in `.agents/results/bugs/` speichern.
 
 **Kriterien für Subagenten-Start:** Fehler umfasst mehrere Domänen, Scan-Umfang > 10 Dateien oder tiefe Abhängigkeitsverfolgung erforderlich.
 
@@ -362,16 +364,16 @@ Cloudflares Skill `security-audit` ist eine Opt-in-Engine in genau einem geprüf
 
 ### /docs
 
-**Beschreibung:** Dokumentations-Drift mit `oma-docs` erkennen und synchronisieren. Der Verify-Modus findet defekte Referenzen in allen Markdown-Dateien des Repos (Standard-Glob `**/*.{md,mdx}`); der Sync-Modus schlägt pro Dokument Patches für Docs vor, die von einem Git-Diff betroffen sind. Der Workflow läuft inline (kein Subagenten-Spawning); alle Vendors rufen direkt `oma docs` auf.
+**Beschreibung:** Dokumentations-Drift mit `oma-docs` erkennen und synchronisieren. Der Verify-Modus findet defekte Referenzen in allen Markdown-Dateien des Repos (Standard-Glob `**/*.{md,mdx}`); der Sync-Modus schlägt pro Dokument Patches für Docs vor, die von einem Git-Diff betroffen sind. Der Modus `i18n` listet veraltete oder fehlende Übersetzungen auf, und der Modus `lint` prüft den Stil übersetzter Docs. Der Workflow läuft inline (kein Subagenten-Spawning); alle Vendors rufen direkt `oma docs` auf.
 
 **Trigger-Keywords:** Keine. Starten Sie ihn mit `/docs`. Der Keyword-Hook öffnet diesen Workflow nicht aus einem Satz heraus.
 
-**Schritte:** Modus erkennen (`verify` standardmäßig; `sync`, wenn der Prompt Sync erwähnt oder einen Git-Diff-Bereich angibt) -> Vorprüfung (`command -v oma`; bei Sync einen verwendbaren Diff bestätigen, sonst auf `HEAD~1..HEAD` zurückfallen) -> Verify: `oma docs verify --json` (Exit `0` sauber, `1` defekte Referenzen) oder Sync: `oma docs sync --json` über den Bereich -> Befunde nach dem Host-LLM-Vertrag synthetisieren (Verify: nach CRITICAL/HIGH/MEDIUM/LOW gruppieren und konkrete Korrekturen nennen; Sync: minimale Unified-Diff-Patches entwerfen) -> jeden Sync-Patch interaktiv anzeigen (`[y] apply [n] skip [d] show diff [s] show full proposal`; nie automatisch anwenden) -> nach dem Anwenden den Index mit `oma docs verify --json` neu erzeugen -> Modus, Zählungen nach Art sowie Verweise auf `docs/generated/doc-refs.json` und `url-drift.json` melden.
+**Schritte:** Modus erkennen (`verify` standardmäßig; `sync`, wenn der Prompt Sync erwähnt oder einen Git-Diff-Bereich angibt; `i18n` für veraltete oder fehlende Übersetzungen; `lint` für den Stil übersetzter Docs) -> Vorprüfung (`command -v oma`; bei Sync einen verwendbaren Diff bestätigen, sonst auf `HEAD~1..HEAD` zurückfallen) -> Verify: `oma docs verify --json` (Exit `0` sauber, `1` defekte Referenzen), Sync: `oma docs sync --json` über den Bereich, i18n: `oma docs i18n --json` oder Lint: `oma docs lint --json` -> Befunde nach dem Host-LLM-Vertrag synthetisieren (Verify: nach CRITICAL/HIGH/MEDIUM/LOW gruppieren und konkrete Korrekturen nennen; Sync: minimale Unified-Diff-Patches entwerfen) -> zuerst über jeden Sync-Patch entscheiden: Ein Auftrag zum Aktualisieren der Docs deckt die Patches in seinem Umfang ab; bei allen anderen und bei offenen Entscheidungen nachfragen (`[y] apply [n] skip [d] show diff [s] show full proposal`) -> eine Entscheidung für den ganzen Lauf festhalten, die Patches anwenden und den Index einmal mit `oma docs verify --json` neu erzeugen -> Modus, Zählungen nach Art sowie Verweise auf `docs/generated/doc-refs.json` und `url-drift.json` melden.
 
-**Regeln:** Sync-Patches nie automatisch anwenden (pro Dokument ist `[y]` erforderlich). `.agents/` (SSOT) nie ändern. Fehlt `oma docs`, einen Installationshinweis ausgeben und beenden — nicht auf manuelle Greps ausweichen.
+**Regeln:** Einen Sync-Patch nur anwenden, wenn der Auftrag ihn abdeckt oder der Nutzer ihm zustimmt. Die Modi `i18n` und `lint` melden nur: Übersetzungen korrigiert `oma-translation`, und nur, wenn die Änderungen erlaubt sind. `.agents/` (SSOT) nie ändern. Fehlt `oma docs`, einen Installationshinweis ausgeben und beenden — nicht auf manuelle Greps ausweichen.
 
 **Gelesene Dateien:** Zieldokumentation (`**/*.{md,mdx}` oder angeforderter Glob), bei Sync `git diff` für `changedFiles`.
-**Geschriebene Dateien:** `docs/generated/doc-refs.json` (bei Verify immer neu erzeugt), `docs/generated/url-drift.json` (bei URL-Prüfung), freigegebene Dokument-Patches (bei Sync `[y]`).
+**Geschriebene Dateien:** `docs/generated/doc-refs.json` (bei Verify immer neu erzeugt), `docs/generated/url-drift.json` (bei URL-Prüfung), freigegebene Dokument-Patches (bei Sync).
 
 **Einsatzbereich:** Prüfen, ob die Dokumentation noch zur Codebasis passt (Dateipfade, CLI-Befehle, Konfigurationsschlüssel, Umgebungsvariablen), oder Patches nach Codeänderungen vorschlagen.
 

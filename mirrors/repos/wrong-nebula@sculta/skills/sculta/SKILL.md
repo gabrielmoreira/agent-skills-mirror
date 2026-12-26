@@ -9,19 +9,26 @@ Pure-Rust headless 3D modeling engine (~1.7 MB native / ~0.8 MB WASM). Evaluates
 
 ## 1. Interface & On-Demand Reference
 
-- **MCP (preferred):** `sculta-mcp --root <project-dir>` or `npx -y -p sculta-3d sculta-mcp --root <project-dir>` (`eval`, `inspect`, `tx`, `export`; optional `--log <path>` / `SCULTA_MCP_LOG` JSONL journal; `--root` / `SCULTA_MCP_ROOT` confines file I/O). `tools/list` already embeds the compact `Sculta-Pipe` reference. Load advanced topics only when needed: `inspect({ topic: "deform"|"curves"|"uv"|"remesh"|"scene"|"stdlib"|"limits" })` or MCP `resources/read` (`sculta://spec/...`).
+- **MCP (preferred):** `sculta-mcp --root <project-dir>` or `npx -y -p sculta-3d sculta-mcp --root <project-dir>` (`eval`, `inspect`, `tx`, `export`; optional `--log <path>` / `SCULTA_MCP_LOG` JSONL journal; `--root` / `SCULTA_MCP_ROOT` confines file I/O). `tools/list` already embeds the compact `Sculta-Pipe` reference. Load advanced topics only when needed: `inspect({ topic: "patterns"|"deform"|"curves"|"uv"|"remesh"|"scene"|"stdlib"|"limits" })` or MCP `resources/read` (`sculta://spec/...`).
 - **CLI:** `sculta spec`, `sculta spec --topic <name>`, `sculta spec --gbnf`, `sculta lint --json <file>`, `sculta ledger <session.jsonl>`, `sculta convert <in> -o <out>`, or single-shot:
   ```bash
-  sculta eval --strict --critique --scene --out scene.glb --render preview.png --draw blueprint.svg < script.sculta
+  sculta eval --strict --critique --profile visual --scene --out scene.glb --render preview.png --view quad --size 1024 < script.sculta
   ```
 
-## 2. Token-Efficient Workflow
+## 2. Choose Your Workflow Mode
 
-1. **Batch into 1–2 `eval` calls.** Use persistent scalars, `def f(a=1) = expr` macros, `[expr for i in range(n)]` comprehensions, and fused `eval(out=["preview.png", "scene.glb"], scene=true)`. Prefix local helpers with `_` (`_cut = ...`); remove stale parts with `del("name")`.
-2. **Coordinates & units:** Z-up, default meters. Start mm/in parts with `units("mm")` (`--unit mm`). Primitives center at `(0,0,0)` unless `at=(x,y,z)` or `z0=Z` is set.
-3. **Skip routine checkpoints & extra PNG embeds.** `eval(strict=true)` auto-rolls back errors and non-manifold results (`WT!=ok`, `NM>0`, `SCULTA_BOOLEAN_APPROXIMATE`). Pass `inline: false` on `eval`/`export` when writing a `.png` to disk without needing it attached as a vision image in chat history. Use `mode: "shaded"|"section"|"wire"|"scale"` for diagnostic previews.
-4. **Multi-part scenes:** Always pass `scene: true` (MCP) or `--scene` (CLI) to export/render all named parts with materials intact—never boolean-merge separate objects just to preview them. Without `--scene`, only the last-modified part exports.
-5. **Key syntax & pitfalls:** `#` starts comments (`//` is floor division; `/* */` unsupported). A list of meshes acts as its boolean union wherever a mesh is expected (`union([a, b])`, `plate | cut(_holes)`). Make through-cutters taller than the target plate, overlap `add()` joins slightly (`0.02`), and apply `bevel()` before `shell()`.
+- **Mode A — Exact-Spec CAD Part** (dimensions or tolerances given): batch parametrically into **1–2 `eval` calls** with persistent scalars, `def f(a=1) = expr` macros, `[expr for i in range(n) if cond]` comprehensions, and fused `eval(out=["preview.png", "scene.glb"], scene=true)`. Verify invariants (`WT=ok NM=0 B=0`, `size`, `vol`) and preview once.
+- **Mode B — Open-Ended / Complex Multi-Part Hero Prop** (no dimensions given, e.g. tool, watch, camera, vehicle, prop): **do NOT stop at a 1-shot primitive blockout just because `WT=ok` returned in milliseconds.**
+  1. Load `sculta spec --topic patterns` (or MCP `inspect({ topic: "patterns" })`).
+  2. Decompose into real-world functional sub-parts with distinct `mat(...)` finishes (`color`, `metallic`, `roughness`, `transmission`), `group("sub/part")` hierarchy, contoured `fillet2d([(x,z,r),...])` + `extrude2d(..., plane="xz"|"yz")` profiles, `revolve`/`loft`/`sweep`, conformal `map_surface(...)` curved-surface detailing, and `inst(...)` for repeated fasteners/ticks.
+  3. Run a **2–3 pass visual refinement loop**: render `--strict --critique --profile visual --scene --view quad --size 1024`, visually inspect the PNG, and apply **targeted patch edits** (don't rewrite the whole script) to fix silhouette proportions, bevels, contacts, and add secondary/tertiary details. If `--critique` prints no `lint[...]` lines, lint is already clean (`0` findings) — skip any separate `sculta lint` pass.
+
+### Core Rules
+
+1. **Coordinates & units:** Z-up, default meters. Start mm/in parts with `units("mm")` (`--unit mm`). Primitives center at `(0,0,0)` unless `at=(x,y,z)` or `z0=Z` is set. Prefix local helpers with `_` (`_cut = ...`); remove stale parts with `del("name")`.
+2. **Skip routine checkpoints & extra PNG embeds:** `eval(strict=true)` auto-rolls back errors and non-manifold results (`WT!=ok`, `NM>0`, `SCULTA_BOOLEAN_APPROXIMATE`). Pass `inline: false` on `eval`/`export` when writing a `.png` to disk without needing it attached as a vision image in chat history. Use `mode: "shaded"|"section"|"wire"|"scale"` for diagnostic previews.
+3. **Multi-part scenes:** Always pass `scene: true` (MCP) or `--scene` (CLI) to export/render all named parts with materials intact—never boolean-merge separate objects just to preview them. Without `--scene`, only the last-modified part exports.
+4. **Key syntax & pitfalls:** `#` starts comments (`//` is floor division; `/* */` unsupported). A list of meshes acts as its boolean union wherever a mesh is expected (`union([a, b])`, `plate | cut(_holes)`). Make through-cutters taller than the target plate, overlap `add()` joins slightly (`0.02`), and apply `bevel()` before `shell()`.
 
 ## 3. Limits (Know Upfront)
 
@@ -88,3 +95,34 @@ _handle = arc_tube(center=(0.48, 0, 0.5), rx=0.26, rz=0.28, start=-85, end=85, r
 mug = _body | add(_handle)
   | mat("terracotta", color=(0.72, 0.36, 0.24), metallic=0.0, roughness=0.72)
 ```
+
+### Multi-Part Rangefinder Camera (Contoured `fillet2d` + `plane="xz"` + Multi-Material `--scene`)
+```sculta
+units("mm")
+w = 132.0
+d = 34.0
+h = 74.0
+
+_body_plan = fillet2d([(-w/2, -d/2, 9), (w/2, -d/2, 9), (w/2, d/2, 9), (-w/2, d/2, 9)], segs=8)
+body_wrap = extrude2d(_body_plan, 7.0, h - 14.0)
+  | mat("vulcanite", color=(0.11, 0.11, 0.12), metallic=0.05, roughness=0.82)
+top_plate = extrude2d(_body_plan, h - 14.0, h)
+  | mat("satin_chrome", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)
+base_plate = extrude2d(_body_plan, 0.0, 7.0)
+  | mat("satin_chrome", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)
+
+lens_barrel = revolve([
+  (18, 0), (27, 0), (27, 8), (24, 10), (24, 24), (26, 26), (26, 36), (22, 36), (22, 32), (18, 32)
+], segs=48)
+  | rot(90, 0, 0) | move(4, -d/2 + 1.0, h * 0.48)
+  | mat("black_anodized", color=(0.09, 0.09, 0.10), metallic=0.82, roughness=0.34)
+lens_glass = sphere(17.5, segs=32, rings=16) | scale(1.0, 0.28, 1.0)
+  | move(4, -d/2 - 31.0, h * 0.48)
+  | mat("coated_glass", color=(0.35, 0.52, 0.72, 0.42), metallic=0.05, roughness=0.06, transmission=0.85, ior=1.52)
+
+_crank_profile = fillet2d([(0, 0, 0), (16, 0, 1.5), (20, 6, 1.5), (17, 9, 1.5), (12, 4, 1.0), (0, 4, 0)], segs=4)
+rewind_crank = extrude2d(_crank_profile, -2.5, 2.5, plane="xz")
+  | move(-48, 0, h)
+  | mat("satin_chrome", color=(0.78, 0.80, 0.82), metallic=0.92, roughness=0.22)
+```
+Render and verify together: `sculta eval --strict --critique --profile visual --scene --render camera.png --view quad --size 1024 --out camera.glb camera.sculta`.

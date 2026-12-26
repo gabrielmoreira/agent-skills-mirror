@@ -110,7 +110,7 @@
     "seed": null
    },
    "video": {
-    "route": "video.i2v",
+    "route": "video.dfr",
     "status": "pending",
     "prompt": "Static camera. Condensation beads slide down the bottle; a thin cold vapor curls off the ice.",
     "seed": null
@@ -141,7 +141,7 @@
     "seed": null
    },
    "video": {
-    "route": "video.i2v",
+    "route": "video.dfr",
     "status": "pending",
     "prompt": "Slow orbit left around the bottle; snow sparkles; breath of vapor from the open neck.",
     "seed": null
@@ -171,7 +171,7 @@
     "seed": null
    },
    "video": {
-    "route": "video.i2v",
+    "route": "video.dfr",
     "status": "pending",
     "prompt": "Static camera. The ice around the bottle freezes outward in crystalline patterns.",
     "seed": null
@@ -210,7 +210,7 @@
     "seed": null
    },
    "video": {
-    "route": "video.i2v",
+    "route": "video.dfr",
     "status": "pending",
     "prompt": "Slow push-in; a soft light sweep passes across the bottle.",
     "seed": null
@@ -239,7 +239,8 @@
     "status": "pending",
     "params": {
      "prompt": "ice cracking and freezing, crisp close-up crackle",
-     "seconds": 4
+     "seconds": 4,
+     "shot": "s03"
     }
    }
   ]

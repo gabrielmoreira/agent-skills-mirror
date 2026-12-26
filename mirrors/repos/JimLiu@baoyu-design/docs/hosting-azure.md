@@ -59,7 +59,7 @@ az acr create --resource-group open-artifacts --name <registry> --sku Basic --ro
 From the clone's root, with the version in the tag:
 
 ```bash
-az acr build --registry <registry> --image open-artifacts-host:0.36.0 --file Dockerfile .
+az acr build --registry <registry> --image open-artifacts-host:0.37.1 --file Dockerfile .
 ```
 
 **Not run here.** The registry's name is unique across Azure: letters and digits only. A subscription on free credits
@@ -100,7 +100,7 @@ Write `site.bicepparam` beside the clone, not in it, with your values:
 using 'open-artifacts/deploy/azure/open-artifacts-host.bicep'
 
 param registry = '<registry>'
-param image = 'open-artifacts-host:0.36.0'
+param image = 'open-artifacts-host:0.37.1'
 param appHost = 'artifacts.example.com'
 param contentHost = '{id}.example.net'
 // Secrets come from the shell, never from this file.

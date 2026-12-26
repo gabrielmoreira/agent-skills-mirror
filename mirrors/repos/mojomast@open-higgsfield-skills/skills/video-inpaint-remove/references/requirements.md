@@ -61,6 +61,35 @@ Wan VACE / LTX-2.3: 24 GB+ (estimate, unverified)
 | VAEDecodeTiled | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 | VAEEncodeTiled | ComfyUI core (comfyanonymous/ComfyUI @b5a4321) |
 
+### workflows/void_remove.api.json
+| class_type | node pack |
+|---|---|
+| BasicScheduler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CFGGuider | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CLIPTextEncode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CheckpointLoaderSimple | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ComfyMathExpression | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| CreateVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| GetImageSize | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| GetVideoComponents | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| ImageFromBatch | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| LoadVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| OpticalFlowLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| PrimitiveInt | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| RandomNoise | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SAM3_Detect | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SamplerCustomAdvanced | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| SaveVideo | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| TrimAudioDuration | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| UNETLoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAEDecode | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VAELoader | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VOIDInpaintConditioning | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VOIDSampler | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VOIDWarpedNoise | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+| VOIDWarpedNoiseSource | ComfyUI core (Comfy-Org/ComfyUI @42fcf290e) |
+
 ## Model files and weight licenses
 Licenses are from public knowledge of the model family. Confirm each one on its model card before commercial use.
 
@@ -78,3 +107,13 @@ Licenses are from public knowledge of the model family. Confirm each one on its 
 | ltx-2.3-22b-dev.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | ltx-2.3-22b-distilled-lora-384-1.1.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
 | ltx-2.3-22b-ic-lora-in-outpainting-0.9.safetensors | Lightricks LTX-2 license (NOT an OSI-approved open-source license; open weights with use restrictions - read it; copy at RahmelJackson/frameforge-studio workflows/native/LTX-LICENSE.txt) |
+
+### workflows/void_remove.api.json
+| file | license |
+|---|---|
+| cogvideox_vae.safetensors | UNVERIFIED (CogVideoX VAE) |
+| raft_large_C_T_SKHT_V2-ff5fadd5.safetensors | UNVERIFIED |
+| sam3.1_multiplex_fp16.safetensors | SAM 3.x licence (Meta); read it before commercial use |
+| t5xxl_fp16.safetensors | Apache-2.0 (unverified) |
+| void_pass1.safetensors | Apache-2.0 |
+| void_pass2.safetensors | Apache-2.0 |

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Fission-AI/OpenSpec` — 26 default patterns, 0 followed patterns, 48 file(s) materialized.
+Mirror of `Fission-AI/OpenSpec` — 26 default patterns, 0 followed patterns, 52 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Fission-AI/OpenSpec` — 26 default patterns, 0 followed patterns, 48
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 48 |
+| Files         | 52 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,32 +81,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`skills/openspec-ff-change/SKILL.md`](skills/openspec-ff-change/SKILL.md) |
 | 21 | ✓ | [`skills/openspec-new-change/SKILL.md`](skills/openspec-new-change/SKILL.md) |
 | 22 | ✓ | [`skills/openspec-onboard/SKILL.md`](skills/openspec-onboard/SKILL.md) |
-| 23 | ✓ | [`skills/openspec-propose/SKILL.md`](skills/openspec-propose/SKILL.md) |
-| 24 | ✓ | [`skills/openspec-sync-specs/SKILL.md`](skills/openspec-sync-specs/SKILL.md) |
-| 25 | ✓ | [`skills/openspec-update-change/SKILL.md`](skills/openspec-update-change/SKILL.md) |
-| 26 | ✓ | [`skills/openspec-verify-change/SKILL.md`](skills/openspec-verify-change/SKILL.md) |
-| 27 | ✓ | [`skills/openspec/references/answers.md`](skills/openspec/references/answers.md) |
-| 28 | ✓ | [`skills/openspec/references/project-config.md`](skills/openspec/references/project-config.md) |
-| 29 | ✓ | [`skills/openspec/references/where-things-stand.md`](skills/openspec/references/where-things-stand.md) |
-| 30 | ✓ | [`skills/openspec/SKILL.md`](skills/openspec/SKILL.md) |
-| 31 | ✓ | [`skills/README.md`](skills/README.md) |
-| 32 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
-| 33 | ✓ | [`test/fixtures/released-output/v1.10.0-amazonq/skills/openspec-explore/SKILL.md`](test/fixtures/released-output/v1.10.0-amazonq/skills/openspec-explore/SKILL.md) |
-| 34 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-apply-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-apply-change/SKILL.md) |
-| 35 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-archive-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-archive-change/SKILL.md) |
-| 36 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-bulk-archive-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-bulk-archive-change/SKILL.md) |
-| 37 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-continue-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-continue-change/SKILL.md) |
-| 38 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-explore/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-explore/SKILL.md) |
-| 39 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-ff-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-ff-change/SKILL.md) |
-| 40 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-new-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-new-change/SKILL.md) |
-| 41 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-onboard/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-onboard/SKILL.md) |
-| 42 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-propose/SKILL.md) |
-| 43 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-sync-specs/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-sync-specs/SKILL.md) |
-| 44 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-update-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-update-change/SKILL.md) |
-| 45 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-verify-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-verify-change/SKILL.md) |
-| 46 | ✓ | [`test/fixtures/released-output/v1.9.0-agents-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.9.0-agents-skills/openspec-propose/SKILL.md) |
-| 47 | ✓ | [`test/fixtures/released-output/v1.9.0-codex-agents-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.9.0-codex-agents-skills/openspec-propose/SKILL.md) |
-| 48 | ✓ | [`website/app/llms.txt/route.ts`](website/app/llms.txt/route.ts) |
+| 23 | ✓ | [`skills/openspec-propose/references/lifecycle-actions.md`](skills/openspec-propose/references/lifecycle-actions.md) |
+| 24 | ✓ | [`skills/openspec-propose/references/list-workflows.md`](skills/openspec-propose/references/list-workflows.md) |
+| 25 | ✓ | [`skills/openspec-propose/references/older-cli.md`](skills/openspec-propose/references/older-cli.md) |
+| 26 | ✓ | [`skills/openspec-propose/references/project-recovery.md`](skills/openspec-propose/references/project-recovery.md) |
+| 27 | ✓ | [`skills/openspec-propose/SKILL.md`](skills/openspec-propose/SKILL.md) |
+| 28 | ✓ | [`skills/openspec-sync-specs/SKILL.md`](skills/openspec-sync-specs/SKILL.md) |
+| 29 | ✓ | [`skills/openspec-update-change/SKILL.md`](skills/openspec-update-change/SKILL.md) |
+| 30 | ✓ | [`skills/openspec-verify-change/SKILL.md`](skills/openspec-verify-change/SKILL.md) |
+| 31 | ✓ | [`skills/openspec/references/answers.md`](skills/openspec/references/answers.md) |
+| 32 | ✓ | [`skills/openspec/references/project-config.md`](skills/openspec/references/project-config.md) |
+| 33 | ✓ | [`skills/openspec/references/where-things-stand.md`](skills/openspec/references/where-things-stand.md) |
+| 34 | ✓ | [`skills/openspec/SKILL.md`](skills/openspec/SKILL.md) |
+| 35 | ✓ | [`skills/README.md`](skills/README.md) |
+| 36 | ✓ | [`test/AGENTS.md`](test/AGENTS.md) |
+| 37 | ✓ | [`test/fixtures/released-output/v1.10.0-amazonq/skills/openspec-explore/SKILL.md`](test/fixtures/released-output/v1.10.0-amazonq/skills/openspec-explore/SKILL.md) |
+| 38 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-apply-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-apply-change/SKILL.md) |
+| 39 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-archive-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-archive-change/SKILL.md) |
+| 40 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-bulk-archive-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-bulk-archive-change/SKILL.md) |
+| 41 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-continue-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-continue-change/SKILL.md) |
+| 42 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-explore/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-explore/SKILL.md) |
+| 43 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-ff-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-ff-change/SKILL.md) |
+| 44 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-new-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-new-change/SKILL.md) |
+| 45 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-onboard/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-onboard/SKILL.md) |
+| 46 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-propose/SKILL.md) |
+| 47 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-sync-specs/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-sync-specs/SKILL.md) |
+| 48 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-update-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-update-change/SKILL.md) |
+| 49 | ✓ | [`test/fixtures/released-output/v1.16.0-claude-skills/openspec-verify-change/SKILL.md`](test/fixtures/released-output/v1.16.0-claude-skills/openspec-verify-change/SKILL.md) |
+| 50 | ✓ | [`test/fixtures/released-output/v1.9.0-agents-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.9.0-agents-skills/openspec-propose/SKILL.md) |
+| 51 | ✓ | [`test/fixtures/released-output/v1.9.0-codex-agents-skills/openspec-propose/SKILL.md`](test/fixtures/released-output/v1.9.0-codex-agents-skills/openspec-propose/SKILL.md) |
+| 52 | ✓ | [`website/app/llms.txt/route.ts`](website/app/llms.txt/route.ts) |
 
 ---
 

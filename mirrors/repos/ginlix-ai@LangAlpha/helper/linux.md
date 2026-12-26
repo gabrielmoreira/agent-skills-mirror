@@ -30,6 +30,33 @@ for example by leaving a WSL terminal open. A user service does not start a
 stopped distribution. For a Linux server, follow the installer's lingering
 hint if the service must run after logout.
 
+## Updates
+
+A standalone helper is updated by the server it is paired with. Every ten
+minutes the server looks for machines due a check, each at most every six
+hours, and takes only one that is connected and has been idle for ten
+minutes. If it runs another release than the server serves, the server puts
+the archive in `~/.langalpha/downloads`, and a script on the machine verifies
+it and restarts the helper, unless a command is running there; the server then
+tries again later. The script waits up to ten minutes for the new helper to
+connect. If it does not, the script goes back to the release before, which
+stays on the machine. A release that failed is not tried again for a day. A
+machine that restarts during this checks the new helper when it is back.
+
+The script runs as `langalpha-helper-<deployment>-update.service`, which is
+there only until it is done. Follow one with
+`journalctl --user -u 'langalpha-helper-*-update.service'`.
+
+The owner turns this off under **Update the helper automatically** in the
+computer's details. A packaged helper is updated by
+[APT](debian/README.md#update-and-remove).
+
+What a server serves is the `helper` digest in its release manifest, so
+putting the previous manifest back moves machines back too. Change it on every
+backend host together, or two that differ move a machine back and forth. Set
+`helper_version` beside it, as `scripts/linux_release.py` does, for the app
+to say that a newer version exists.
+
 ## Check system programs
 
 On a running Linux helper, open **Computer settings →
@@ -86,6 +113,13 @@ If setup cannot read the old Python or its package inventory, it saves a
 copy under `~/.langalpha/runtime/<id>.unreadable.<suffix>` before switching.
 If the copy fails, setup leaves the old environment in place. Check available
 space and file permissions before retrying. Cached downloads stay on disk.
+
+If an update cannot install, because a package you added conflicts with it or
+the disk is too full, the computer keeps running on its former environment
+and its details say why. The next start after a day tries again. **Repair
+installation** tries at once. Setup checks for free space before it downloads
+anything: a Full update on x86_64 needs about 2.8 GB for a few seconds and
+gives most of it back.
 
 Setup also preserves completed Playwright downloads. It can reuse files
 from a retiring runtime through hard links. Shared runtimes or a filesystem

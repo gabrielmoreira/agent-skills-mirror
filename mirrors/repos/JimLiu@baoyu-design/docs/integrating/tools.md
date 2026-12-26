@@ -257,7 +257,8 @@ counts: one known by its folder alone (a command line run by hand) does not. The
 online now from the Ask pane, or to one seen lately of an app whose profile has a `nudge` (`artifacts.assign`, the
 person's call only; with `move: true` also for an artifact a session has, which then leaves that session), or have an app that declares
 `caps.sessions.start`, or one whose profile has a `start` command, start a new session for it there (`artifacts.start`,
-[starting a new session](wake.md#starting-a-new-session)). Whichever way a session becomes the owner,
+[starting a new session](wake.md#starting-a-new-session)). A comment offers the same choice, and moves the artifact when
+it is sent. Whichever way a session becomes the owner,
 `adopt` included, it gets what was sent from the artifact meanwhile, once ([wake](wake.md#where-a-wake-goes)).
 
 ## Artifacts written by a newer release

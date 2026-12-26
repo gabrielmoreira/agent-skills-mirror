@@ -149,5 +149,15 @@ for flag in --log --repo --pl --cos --work --stall-min --tick-secs --from; do
         sentinel_failed=1
     fi
 done
+
+status=0
+PATH="$tmp:$PATH" SNO_SCRATCH="$tmp/scratch" "$BASH" "$sentinel" \
+    --log "$tmp/never.log" --repo "$tmp" --pl a --cos b --stall-min 010 --tick-secs 08 \
+    >"$tmp/stdout" 2>"$tmp/stderr" || status=$?
+if [[ $status != 0 || -s "$tmp/stderr" ]] || ! grep -q 'stall=0/75$' "$tmp/stdout"; then
+    printf 'exec-sentinel: expected decimal intervals (stall=0/75), got exit %s\n' "$status" >&2
+    cat -- "$tmp/stdout" "$tmp/stderr" >&2
+    exit 1
+fi
 ((sentinel_failed == 0)) || exit 1
 printf 'exec-sentinel: missing-value checks pass\n'

@@ -426,8 +426,13 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   site's live address in a tab, or else its account page (or its address) in the system browser; this network, a
   turned-off site and an unknown id are refused, and the page never passes an address. A published artifact's `/a/<id>`
   (the daemon's redirect to its site) opens in such a tab too. For a sign-in that redirects off site,
-  `guardSiteNavigation` sends the system browser to the site's sign-in page with the return path. The browser
-  handles the entire sign-in, including the callback, in its own session. Other external links go straight to the
+  `guardSiteNavigation` delegates to `SiteAuth` (`apps/desktop/src/site-auth.ts`): it probes
+  `GET /api/open-artifacts.auth.me` for `desktopSignInUrl`; when supported, it starts an ephemeral `127.0.0.1` callback
+  server, opens `/auth/desktop` in the system browser with PKCE, and redeems the single-use code at
+  `POST /auth/desktop/redeem` inside `persist:open-artifacts-servers` so the session cookie lands in Desktop and
+  reloads waiting tabs; on older sites without `desktopSignInUrl`, it falls back to an isolated sandboxed sign-in
+  popup window in `persist:open-artifacts-servers` (blocking daemon and local origins) and closes it once navigation
+  returns to the site outside `/auth/*`. Other external links go straight to the
   browser. A site tab has no saved state or place and closes without asking. When the site cannot be reached, the same tab loads the
   local working copy (editable). An open local tab of an artifact that just got published (nothing unsaved) is loaded
   again so it shows the site's page. The library page's `PageEnv.openSite` (Desktop: `window.desktop.sites.open`) adds
@@ -589,8 +594,16 @@ when its controller is released, another replaces it or the page reloads.
     only. **Auto** clears the key and asks the agent to use the person's preferred language.
     `Tools.typeNamed` finds the type installed from that entry (`types.json`'s `marketplace`) whatever its id, else the
     one with the uid the marketplace lists (`Marketplaces.lookup`, the cache only), in `publish`, `quickstart {type}`,
-    `read {type_url}`, `adopt` and `list {type}`. None: `missingType` answers `type_missing` with `current.entry`,
-    `install_url` (`homeUrl` + `#templates/<entry>`, the template's details) and, when listed, `available`.
+    `read {type_url}`, `adopt` and `list {type}`. When a type requested in `quickstart {type}` or `publish {type_url}`
+    (bare id or `<slug>@open-artifacts`) is missing locally, `Tools.resolveType` checks the official marketplace on
+    demand (`Marketplaces.resolveOfficial`, reading/refreshing when unread or stale and allowed by
+    `allowedMarketplaces`) and automatically verifies and installs an exact match (`Daemon.installOfficialType`,
+    deduplicated per slug, refusing local id clashes and read-only sessions, broadcasting `types/changed`, auditing, and
+    counting anonymous statistics only when the person was already told), returning `installed_template` and a note.
+    Partial matches or ties return `type_missing` with official candidates in `current.available`; `read {type_url}`
+    stays read-only. For a non-official marketplace entry not installed here, `missingType` answers `type_missing` with
+    `current.entry`, `install_url` (`homeUrl` + `#templates/<entry>`, the template's details) and, when listed,
+    `available`.
   - **The always-on prompt** (MCP `instructions`, `/api/open-artifacts.tools`' `instructions`): `agentPrompt` in
     `packages/protocol/src/prompt.ts`, given the workspace's enabled, runnable types by `Tools.instructions`
     (`promptTypes`). `<installed_types>` lists the types with a page of their own; built-in ones always in full, the
@@ -694,7 +707,9 @@ when its controller is released, another replaces it or the page reloads.
   `commandWindows` uses Node to resolve the launcher relative to `process.env.PLUGIN_ROOT` and import it as a file URL.
   Passing the launcher as the first argument after `node -e` keeps `process.argv.slice(2)` identical to the Unix
   command. Both PowerShell and `cmd.exe` are covered in `packages/daemon/test/codex-plugin.test.ts`.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which Claude Code's plugin starts the first time a session uses the skill, `"when": "on-skill-invoke:open-artifacts:open-artifacts"`, and which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), a background `Stop` hook where Claude Code runs no monitor (its desktop app, `CLAUDE_CODE_ENTRYPOINT=claude-desktop`: `open-artifacts watch --rewake`, `asyncRewake` in the plugin's `hooks.json`; it long-polls `session.idle`, `idle-wait.ts`, which answers 1.5 s after the last message came to the session's inbox and takes nothing from it, then ends with exit code 2, so Claude Code starts a turn whose `UserPromptSubmit` hook takes the inbox; one wait a session, a newer one ends the older with `replaced`; `none` for a session that owns no artifact; while one is open a wake to that inbox answers `nudged: true`; it does not count as use of the daemon, and after a restart the hook asks again), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses, or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which Claude Code's plugin starts the first time a session uses the skill, `"when": "on-skill-invoke:open-artifacts:open-artifacts"`, and which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), a background `Stop` hook where Claude Code runs no monitor (its desktop app, `CLAUDE_CODE_ENTRYPOINT=claude-desktop`: `open-artifacts watch --rewake`, `asyncRewake` in the plugin's `hooks.json`; it long-polls `session.idle`, `idle-wait.ts`, which answers 1.5 s after the last message came to the session's inbox and takes nothing from it, then ends with exit code 2, so Claude Code starts a turn whose `UserPromptSubmit` hook takes the inbox; one wait a session, a newer one ends the older with `replaced`; `none` for a session that owns no artifact; while one is open a wake to that inbox answers `nudged: true`; it does not count as use of the daemon, and after a restart the hook asks again), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses (and in `structuredContent` where a result has one, which Claude Code gives its model alone; the command line sends `tools.call` with `take: false`, which leaves the inbox to the hooks of a session that has run one of a turn, `Daemon.turnHooks`, unless the call reads comments: a script's output is not the agent's to read), or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Whether a session listens** (`Daemon.wakesOwner`, `TypeApiPresence.wakesIdle`; the page's "Waiting for the agent" or "… gets this on its next turn: send it a message to start one"): `HarnessHub.idleWake` says who starts a turn in an idle session of the harness, `app` (a connected adapter that takes wakes, a nudge, a `live` wake), `none` (`wakesIdle: false`), or `session` (hooks, no adapter and no nudge: Claude Code). For `session` the daemon looks at the owner session: a turn runs, `IdleWaits.listening`, a monitor or channel bridge of it reads the Library events (`watchWakes` names itself with `?monitor=<harness>&session=…`, or `pids` and `workspace`), an MCP events stream is open, or the Orca waker claims it. `IdleWaits.listening` holds for 10 s after a wait's time was up or a turn of a session that waited before ended (its hook waits again in a moment), and for 20 s after a wait woke the session (Claude Code starts the turn); a wait whose process went away ends it at once. Each change goes to the type servers only, as a `presence` event. A monitor from before `monitor=` does not count until its session starts again: the page then asks for a message although one is not needed. `ArtifactView.owner.wakesIdle: false` says the same to the Shell, which hears of a change as `harness/changed`. `listening.test.ts` and `rewake-hook.test.ts` hold it.
+- **The agent on a site** (`POST link.agents`, `features.agents`; `LinkAgentState` in `packages/protocol/src/link.ts`): the site cannot see whether a session listens, so the daemon says it for each artifact it published there (`Daemon.agentForSite`, sent by `LinkHub.agentsChanged` as each link stream opens and when a word of it differs): the agent's name, `wakesIdle`, `unowned`, and, only while nothing starts a turn, `opens` (the session's own deep link works here) and `newIn` (the app a new session opens in); never a session's id, title or model. The catalog keeps it in `artifact_agents` (migration 21), `core/link/owner-agent.ts` turns it into the presence of `typeApi.presence`, the boot's `cloud.agent` and `ArtifactView.agent` (`opens` and `newIn` to the artifact's owner only), and `agent-changed` tells open pages. A computer that says nothing counts as before: connected means online. The owner's button posts `artifacts.open_session {id, fresh?}` to the site, which queues an `agent-session` row for the Link stream (409 while no computer is connected or it did not offer it; a row older than `AGENT_SESSION_MAX_AGE_MS` is not sent). The daemon opens what its own records and profiles say (`Daemon.openForSite`) and the event names no address; the artifact keeps its session until the new one takes it over. `link-routes.test.ts`, `app-roles.test.ts` (host), `remote-sync.test.ts` (daemon) and `e2e/host-auto.test.mjs` hold it.
 - **Owner state** (`HarnessHub.statusOf` in `harness.ts`, read by `ArtifactView.owner`, `TypeApiPresence.presence` and `Ownership.present`): a session an adapter attaches is what the adapter says. Without one, `hookStatus` says: `running` from a `UserPromptSubmit` (or a `Stop` that hands messages over) until a `Stop` with nothing left (`hookRunning`/`hookStopped`, at most `HOOK_TURN_MAX_MS`); between turns, `idle` while a hook saw the session within `ownerGoneMs` (`sessions.json`'s `seenAt`), for a harness whose profile names a `hookDialect` and no `nudge` (`hookPresence`) and a session no adapter attached in this daemon's life; else `offline`, and for an app with a `nudge` the daemon's `wakes` says whether it is there. A hook turn starting or ending, a hook that brings a session back (`remember`), and the sweep (every 5 s: a hook turn past its limit, a session whose `seenAt` passed `ownerGoneMs`) emit `changed`, so open pages follow (`harness/changed`). `hook-presence.test.ts` and `e2e/shell-hook-presence.test.mjs` hold it (issue #144: WorkBuddy's sessions read offline all along).
 - **Session info** (`packages/daemon/src/session-info.ts`): what the person knows the owner session by, its title in its app, its model and reasoning effort (`SessionInfo`), read by the strategy its profile names (`sessionInfo`: `antigravity`, the title from the running app's language server found by its hub file and the model of the latest `PLANNER_RESPONSE` in its brain transcript, labelled as `start.modelsFrom` labels it; `codex`, `session_index.jsonl` and the rollout's latest `turn_context`; `claude-code`, the transcript's `custom-title` and latest assistant `model` and `effort`). Like `sessionWorkspace` it is never taken from an adapter's profile. `HarnessHub.infos` (`SessionInfos`) keeps each session's for 15 s, reads lazily (`get` answers at once and reads in the background; `peek`, used for artifact lists, never reads) and is marked stale by `remember`; a read that finds something new emits `info`, which the daemon broadcasts as `harness/changed`. It reaches `ArtifactView.owner` (`agentName`, `sessionTitle`, `model`, `effort`) and `TypeApiPresence.session` (with the app's title), and from there `AgentStatus.session`; the type server passes it only to an owner's page and never when hosted (`agentFor`). The Shell shows it in the top bar's working line and the Ask pane (`OwnerSession.tsx`); editor-kit's `agentSessionLine` puts it under a thread's working note; the docs editor parks the agent's caret at the end of the thread it took (`workingThreadOf`) until it writes. `session-info.test.ts` (daemon) and `agent-session.test.ts` (type server) hold it.
 - **Feedback as MCP events** (Beta; [mcp-events.md](../integrating/mcp-events.md)): MCP revision `2026-07-28` and the
@@ -1075,6 +1090,12 @@ when its controller is released, another replaces it or the page reloads.
   whether a share link is on, or a guest has ever changed the artifact (`guestsWrote` in its sharing file, never taken
   back). Told to the owner's pages on this computer only: the session's `outsiders`, then an `outsiders` event. A
   whiteboard gives a connected page none of its content while it is true.
+- **A page can find and picture other artifacts** (runtime contract 1.12.0): `artifact.search(query, {cursor})` answers
+  the artifacts the person can open whose title has the words, latest first; Slides asks it when someone adds a live
+  artifact. `artifact.picture(link, {width, height, scale, timeoutMs})` answers a PNG of the artifact a link names, which
+  the host takes with its own headless Chrome from what is saved; Slides puts it in downloads and prints in place of a
+  live frame. `search` is there for the owner and editors where the host keeps such a list, `picture` for the owner on
+  this computer; free pages have neither.
 - **A refused call says which rule refused it**: a type's data action can answer with a `refusal` word beside `code` and
   `message` (a Sheet's `unknownSheetName`, `answerTooLarge`). It passes through the daemon's Artifact tool
   (`OpenArtifactsError.refusal` in `packages/protocol/src/errors.ts`), so a page reads the word and not the sentence.
@@ -1479,9 +1500,43 @@ when its controller is released, another replaces it or the page reloads.
   names, so no message begins with `/`. The link is opened without a shell (`systemOpenLink`: `open`, `rundll32
   url.dll,FileProtocolHandler`, `xdg-open`). Nothing changes hands: the record gets `handedTo {id, title, at}` (dropped by the store once there is an
   owner), a waiting start request stays in the `unowned` inbox, and the artifact's page says whom it waits for
-  (`Stage.tsx`, `StartRequest.tsx`, `AskPane.tsx`: open it again, another agent, copy the prompt).
+  (`Stage.tsx`, `StartRequest.tsx`, `AskPane.tsx`: open it again, another agent, copy the prompt). With `release` (a
+  comment the person sends as they pick the app, below) the artifact does leave its owner once the app opened:
+  `released()` in `daemon.ts` clears the owner and moves what waited to `unowned`, and `handedTo.from` keeps that
+  session's key, so that a write it was still at does not take the artifact back (`Ownership.judge`).
   `OPEN_ARTIFACTS_APP_LINKS` is `off` in the tests, or a program run with the link; `DaemonOptions.appLinks` takes a
   stand-in.
+
+- **Choosing who gets a comment** (`agent_target` in `packages/protocol/src/shell.ts`): the page draws a small button where
+  its comment box names the agent, and the Shell draws the menu over the page. `chrome_hello.agentTarget`
+  (`AgentTargetOffer`) offers it and carries the words in the person's language, so no editor has them in its own
+  language files; it is left out on a site, a shared page, a snapshot, an embed and for anyone but the owner, and a page
+  without it sends as before. `waiting` in it (`AgentWaiting`) is what a comment waits for while no session takes it up by
+  itself (none has the artifact, or its session does not listen), with the words of the ways to go on: `again` (that
+  session, or the app it waits for), `fresh` (a new session), `other` (the menu). On a site the owner has no menu and gets
+  `chrome_hello.agentWaiting` alone. The page asks `menu`, `models`, `apply`, `again` or `fresh` and gets one `agent_target_r` each;
+  `agent_target_ev` says that a choice reads differently now (its models came). A page never learns a session's key: it
+  gets `AgentTarget.pick`, a name only this Shell can resolve, and can only apply what the person picked.
+  In the Shell: `shell/agent-target.ts`, `AgentTargetMenu.tsx`. In a page: `createAgentTarget` in the runtime
+  (`ShellConnection.agentTarget`), then `collab/agent-target.ts` in editor-kit, which keeps one choice per draft (`new`,
+  `reply:<thread>`, `edit:<message>`, `all`); `connectHost` follows it for every editor, `cds/agent-target.tsx` draws it in the
+  shared comment views, `docs-editor/src/comments/AgentTarget.tsx` in the docs cards, and frame-host's comment views get
+  the Shell's messages through its inner shell. Sending applies first and writes after (`handOver` in
+  `collab/comments.ts`): a failure leaves the draft and the owner. A comment still `pending` moves with the
+  artifact and is never sent a second time; a reply with no words sends the thread as it is.
+  `packages/{runtime,editor-kit,shell}/test/agent-target.test.ts` and `e2e/comment-session.test.mjs` hold it.
+
+- **Opening an existing owner session or activating its app** (`packages/daemon/src/session-open.ts`,
+  `POST /api/open-artifacts.artifacts.open_session`; `HarnessOpenSession` in the protocol;
+  `docs/spec/profile.md#opensession`): when an artifact has an owner session on this computer (`opensAppsFor`), the
+  Shell offers a button in the empty-artifact stage, Ask pane (`OwnerSessionCard`), top-bar working pill, and title
+  menu to jump to the session (`openable: 'session'`, via a custom-scheme `${session}` deep link such as Codex's
+  `codex://threads/${session}` and Claude Desktop's `claude://resume?session=${session}`) or activate the desktop app (`openable: 'app'`, via macOS `open -b <darwinBundleId>`
+  such as Antigravity's `com.google.antigravity`). `openSessionOf` reads only from shipped or user profiles (never
+  adapter profiles) and respects `OPEN_ARTIFACTS_APP_LINKS`. Starting a session for a hook-driven app
+  (`artifacts.start` / `artifacts.assign` nudge) also calls `HarnessHub.startHookTurn` and `SessionInfos.seed` so the
+  Shell immediately shows the session working with its title and picked model, and `Artifact {action: "adopt", url}`
+  from a session-less shared MCP bridge preserves `record.owner.session` when already owned by the same harness.
 
 - **Agents' artifacts in Orca** (`packages/daemon/src/orca-open.ts`, for a Remote Orca Server: `orca-ide serve` on a
   machine without a screen, the Orca desktop a paired client): after `HarnessHub.show`'s browser step did not open the
@@ -1502,7 +1557,7 @@ when its controller is released, another replaces it or the page reloads.
   --focus` (15 s; asked again without `--focus` when this Orca does not know it). Orca puts the tab on the paired desktop and carries its loopback
   traffic back to the server. `Artifact open` answers `opened_in: "orca"`; the hub logs `shown in Orca`, the step
   logs what Orca said when it fails. Tested with a fake run (`orca-open.test.ts`), an injected step
-  (`orca-open-daemon.test.ts`) and a stand-in script (`e2e/orca-open.test.mjs`); not run against a real Remote Orca
+  (`orca-open-daemon.test.ts`) and a stand-in script (`packages/daemon/test/orca-open-e2e.test.ts`); not run against a real Remote Orca
   Server here. Finding the command line, the environment without those variables, running it and reading its `--json`
   envelope are `packages/daemon/src/orca-cli.ts` (`orcaProgram`, `orcaEnv`, `orcaRunner`, `envelopeOf`, `saidBy`,
   `unknownFlag`), shared with the waker below.
@@ -1537,7 +1592,7 @@ when its controller is released, another replaces it or the page reloads.
   screen, clock, timings) and `DaemonOptions.nudge` are for tests: `orca-wake.test.ts` (fake run and clock),
   `orca-wake-daemon.test.ts` (the hook route, the CLI's pane, the wiring, the settings), `orca-kind.test.ts`
   (`orcaKindOf`, the probe, `sameOrcaPane`, `rowHarness`), `orca-server-daemon.test.ts` (an Orca server with a screen:
-  pages, `auto`, a pane taken over, another kind of agent) and `e2e/orca-wake.test.mjs` (a stand-in script). The person's "assign artifact to a session" (`artifacts.assign`) still runs the profile's nudge.
+  pages, `auto`, a pane taken over, another kind of agent) and `packages/daemon/test/orca-wake-e2e.test.ts` (a stand-in script). The person's "assign artifact to a session" (`artifacts.assign`) still runs the profile's nudge.
 
 - **Where a new artifact goes** (`Tools.place` in `packages/daemon/src/tools.ts`, `project.ts`, `settings.ts`,
   `config.ts`): a `publish` that names no `folder` is placed by `artifactsLocation`, `home`
@@ -1585,7 +1640,7 @@ when its controller is released, another replaces it or the page reloads.
   folder exists), `dataToFile` writes `out_file` inside it, and `reachable` limits `list` (`scope: "all"` too),
   `similarTo` and `relatedTo` to it. `inFolder` makes an artifact at a workspace's top count as the workspace's (in
   every mode). A refused precondition (`if_match` conflict) carries `executionStatus: "not_executed"`, set by the
-  dispatcher only (an action's own is removed). Tested in `e2e/workspace-confinement.test.mjs`.
+  dispatcher only (an action's own is removed). Tested in `packages/daemon/test/workspace-confinement.test.ts`.
 - **Names from before 0.23** (when Open Artifacts was "Open Artifact"): the new names are the only ones written; the
   old ones are read where installs, older runtimes or a person's files still use them, and are defined only in
   `packages/harness-kit/src/legacy.ts` (exported as `@openartifactsai/harness-kit/legacy` and from `.`),
@@ -1616,7 +1671,7 @@ when its controller is released, another replaces it or the page reloads.
   (`newOrLegacy`), the host's `~/.open-artifact-host` (`dataDirOf`) and the motion type's old TTS cache. Tested in
   `packages/harness-kit/test/legacy.test.ts`, `packages/daemon/test/legacy-names.test.ts`,
   `packages/type-server/test/legacy-env.test.ts`, `packages/host/test/data-dir.test.ts` and
-  `e2e/legacy-home.test.mjs`. User docs: `docs/settings.md#names-from-before-023`.
+  `packages/daemon/test/legacy-home.test.ts`. User docs: `docs/settings.md#names-from-before-023`.
 
 - **Types people make**: `open-artifacts types new | check | from | enable | disable | trust | untrust | list` and the
   Library routes `types.new`, `types.check`, `types.from`, `types.enable`, `types.disable`, `types.trust`
@@ -1637,7 +1692,18 @@ when its controller is released, another replaces it or the page reloads.
   `type_url` (and `base`) makes an artifact of the base type with `template` in its record and marker
   (`packages/daemon/src/templates.ts`). In the instructions for the agent, `templateSection` explains how to interpret
   “Match my language” using the person's preferences and conversation, including when the prompt contains only a link
-  after the generated text. Edits preserve the existing language unless the person requests a change.
+  after the generated text. Edits preserve the existing language unless the person requests a change. `templateSection`
+  also appends `templateAttributionLine` when `templateAttributionEnabled` (`settings.templateAttribution !== false`) is
+  on, instructing the agent to credit Open Artifacts (`OPEN_ARTIFACTS_REPO_URL`) and the template (with its localized
+  names from `i18n` and its resolved `templateRepoUrl` from `homepage`, direct GitHub installs, or GitHub marketplace
+  sources, never leaking local paths) inside the artifact's metadata block or credit line unless the person asks to omit
+  or removes it; `templateResult` and `templateReadFields` expose `open_artifacts_repository` and `repository` (when
+  resolved) on `template` while attribution is on. `GET types` returns `templateAttribution`, `POST types.attribution`
+  (`SETTINGS_ROUTES`, `owner-access.ts`, person-only unless `agentAccess: "full"`) and `open-artifacts config set
+  templateAttribution on|off` persist it in `settings.json` and broadcast `types/changed`; the start form's **More
+  options** (`StartFields.tsx`, `template-attribution.ts`, `open-artifacts.template-prompt.attribution` in
+  `localStorage`) and **Settings → Types** (`TypesSection.tsx`) both read and save it, and `startPromptText` adds an
+  explicit omit line when turned off.
   `open-artifacts unrestrict <id>` (`artifacts.unrestrict`, restricted to the owner
   or full access in an agent session, `personOnly` `artifact-unrestrict`) clears `ArtifactRecord.restricted`, logs an `audit:` line, reopens the page and broadcasts
   `artifacts/changed`; frame-host reads the restriction from the Type API (`TypeApiArtifact.restricted`) at each mount.
@@ -1672,9 +1738,8 @@ when its controller is released, another replaces it or the page reloads.
   answer's `prompt`). A host that says no failure itself returns a promise from `create`; the page says its failure.
   `startRequestFor` checks the start before anything is made. The request is `request` word for word (at most
   `TEMPLATE_LIMITS.request`), with a `note` apart from it (`WakeSourceRequest.note`: the artifact is made already, and
-  the start prompt's words) that the message's text and `artifacts.start` add after the person's words and the page does
-  not show; without `request` it is `startRequestText` (the files as `- Files:`) and no note. A start prompt that names
-  no base beside one that does leaves it to the agent (`startPromptLeavesBase` in protocol's `template.ts`): the form
+  the chosen start prompt's words when one was picked) that the message's text and `artifacts.start` add after the person's words and the page does
+  not show; without `request` it is `startRequestText` (omitting optional `select` values left on Auto, keeping `default: true` booleans turned off as `no`, the files as `- Files:`) and no note. Multiple start prompts default to **Auto** (`prompt: null`, or an explicit `id: "auto"` prompt, `isAutoPrompt`) and optional `select` inputs without a default start on **Auto** (`""`, or `"auto"`, `isAutoOption`): `startPromptText` and `startCommand` omit Auto choices so the agent decides unless the person selects or enters a constraint. Leaving **What to make** on Auto—or picking a start prompt that names no base—beside prompts that name a base leaves it to the agent (`startPromptLeavesBase` in protocol's `template.ts`): the form
   sends no `base` and its prompt says so (`baseLeftToAgent`, `start.baseLeft`), the artifact is made as the first base,
   and the note (`openBaseNote`, with or without `request`) has the agent keep it or make the other one, copy `sources/`
   and delete this one. `artifacts.create` puts it in the `unowned` inbox (`stageStartRequest`: a wake whose request id starts with
@@ -1805,10 +1870,15 @@ when its controller is released, another replaces it or the page reloads.
   preview's `marketplace.verified` is true when those checks had something to check (a lock's digest or files, a
   package's sha256) and false for a folder read without a lock. `types.update` of such a type re-reads that
   marketplace first. `marketplaces.image` serves only an entry's declared previews and icon (type by extension and
-  magic bytes, sha256 against the lock, `nosniff`, a sandbox CSP; `as=json` a data URL). quickstart's `available`
-  (`ToolsOptions.available`) reads the cache only when no installed type matches, including ties. Its three slots
-  go to exact matches on entry keys and slugs before titles and intents. Within a rank the original spelling wins,
-  followed by the official marketplace and then entry key order. `marketplace
+  magic bytes, sha256 against the lock, `nosniff`, a sandbox CSP; `as=json` a data URL). `types.install` and CLI
+  `types install <slug>@open-artifacts` allow installing verified official marketplace entries from an agent session
+  even in `protected` mode when `officialMarketplaceAllowed` holds, while third-party installs, updates, uninstalls and
+  `marketplace add | update | remove` still require full access. When no installed type matches an open-ended
+  `quickstart` intent (including ties), `ToolsOptions.officialQuickstart` (`Marketplaces.officialQuickstart`) ensures
+  the official marketplace is read (`ensureOfficial`, with 24 h stale / 5 min miss / 60 s error cooldowns; third-party
+  marketplaces are never fetched), surfacing uninstalled official lines in `official_templates` and high-precision
+  official matches alongside exact cached matches in `available` (three slots: exact entry keys and slugs before titles
+  and intents, original spelling then official marketplace on ties). `marketplace
   build` runs in the CLI process (`checkType --for-share` per folder entry, deterministic JSON, `--check` exits 1).
   The library page's Templates view (`packages/library-page/src/gallery/`, the `gallery` prop of `ArtifactsPage`: the
   daemon's page, Desktop and DSH, not a site's home page) reads `marketplaces`, then `marketplaces.entries` once per
@@ -1897,7 +1967,7 @@ when its controller is released, another replaces it or the page reloads.
   page frames can be kept on a phone's home screen (`home-screen.ts`, with the pre-boot script): tags and a `data:`
   manifest whose start is the narrowest invitation the viewer is given, or the artifact's own address where there is
   none. The name form of an invitation says the same (`HOME_SCREEN_SCRIPT` in the host's `core/app/share.ts`), and both
-  pages' policies allow `manifest-src data:`. Safari keeps the first manifest a page has, so it is added once, when the
+  pages' policies allow a `data:` manifest (`manifest-src`; the Shell's also allows `'self'`, for the app's own). Safari keeps the first manifest a page has, so it is added once, when the
   invitation is known. Every card
   of the Share panel gives a viewer's QR code and **Copy preview link** the preview of the screen shown on its own
   (`previewPlace` in `place.ts`); otherwise the QR code opens what Copy link copies, with the place in view where the
@@ -1966,7 +2036,8 @@ when its controller is released, another replaces it or the page reloads.
   `link.import` and library uploads take a page by its `.artifact.json` (`importArchive`'s `markerTypes`).
 
 - **Site discovery** (`packages/host/src/core/app/discovery.ts`): `GET /.well-known/open-artifacts` on the app origin of both hosts (answered in `createAppHandler`, ahead of the cookie guard, never on a content host), built with `buildSiteDiscovery` from `OA_APP_ORIGIN`, `OA_SITE_NAME`, `OA_SITE_ICON`, `OA_PUBLIC_ACCESS`, `OA_LINK_MAX_ROLE` and `OA_SHARE_PEOPLE` (`live.people`); `link.hello` gives the same name as `site: {name}` (`siteNameOf`); the per-account `capabilities` of `link.hello` come from the plugins' `capabilities` hook (`accountCapsOf`, checked like a client reads it, fails open). Reference: `docs/spec/site-discovery.md`.
-- **Site identity on pages** (`packages/host/src/core/site-identity.ts`): the app origin's pages carry the site's name and icon. `pageSiteName` (a plugin's `ui.brand.name`, else `OA_SITE_NAME`, else none: not `siteNameOf`'s host fallback) titles the home page (`withTitle`, and `ShellCloud.siteName` in both boots for the scripts), follows the title of every `htmlPage` (`PageSite`, from `pageSite(ctx)`) and of a type's page, and names an untitled artifact's tab (`preboot.ts`, `TitleMenu.tsx`); the Shell's top bar reads `cloud.site.brand` only. `OA_SITE_ICON` goes into every `builtPage` (`withSiteIcon`, replacing the Shell's blank `data:,`; scripts untouched, CSP hashes computed after) and every `htmlPage`; `answerFavicon` redirects `GET`/`HEAD /favicon.ico` in `createAppHandler`, ahead of the plugins and the cookie guard, or answers 404 without an icon.
+- **Site identity on pages** (`packages/host/src/core/site-identity.ts`): the app origin's pages carry the site's name and icon. `pageSiteName` (a plugin's `ui.brand.name`, else `OA_SITE_NAME`, else none: not `siteNameOf`'s host fallback) titles the home page (`withTitle`, and `ShellCloud.siteName` in both boots for the scripts), follows the title of every `htmlPage` (`PageSite`, from `pageSite(ctx)`) and of a type's page, and names an untitled artifact's tab (`preboot.ts`, `TitleMenu.tsx`); the Shell's top bar reads `cloud.site.brand` only. `OA_SITE_ICON` goes into every `builtPage` (`withSiteIcon`, replacing the Shell's blank `data:,` and non-SVG `apple-touch-icon`; scripts untouched, CSP hashes computed after) and every `htmlPage`; `answerFavicon` redirects `GET`/`HEAD /favicon.ico` in `createAppHandler`, ahead of the plugins and the cookie guard, or answers 404 without an icon.
+- **PWA installability and app-shell Service Worker** (`packages/protocol/src/pwa.ts`, `packages/shell/src/pwa-icons.ts`, `packages/shell/src/lib/pwa.ts`, `packages/shell/src/shell/home-screen.ts`, `packages/host/src/core/site-identity.ts`, `packages/daemon/src/daemon.ts`): `packages/shell/vite.config.ts` generates deterministic brand PNG icons into `dist/daemon/shell/pwa/` (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`). Both cloud hosts (`createAppHandler`, public and cookie-free ahead of auth/plugins) and the local daemon serve `/manifest.webmanifest` (`webAppManifest`) and `/sw.js` (`serviceWorkerScript`, `Cache-Control: no-cache`, `Service-Worker-Allowed: /`, `PWA_SW_CSP`). Home/Library pages link `/manifest.webmanifest` statically (a folder's listing for people who are not signed in links none: `start_url` `/` would ask them to sign in); Shell pages link it synchronously during `preboot` via `appManifest` except for hosted Design `#preview-` (which keeps its single `data:` manifest from `#212`), framed embeds, standalone type servers, and WebKit (`navigator.vendor`), whose Add to Home Screen and Add to Dock would otherwise open `/` instead of the artifact. A standalone type server serves the `apple-touch-icon` its page declares from its own `shell/pwa/`. `pageCsp` allows `manifest-src 'self'` on Home/folder pages and `manifest-src 'self' data:` on Shell pages. Top-level secure non-Electron tabs register `/sw.js` (`updateViaCache: 'none'`); the worker caches only public content-hashed Shell/home bundles and built-in PWA icons (skipping `no-store`), bypasses `/api/*`, `/auth/*`, `/s/*`, `/mcp*`, `/plugins/*`, SSE/Range/non-GET/cross-origin traffic, falls back to the network when Cache Storage fails, and returns a `503` fallback page (`offlineHtml`) only when a top-level document navigation fails on the network. That page tells three cases apart: no network (`navigator.onLine`), a site that does not answer, and, from the daemon's worker (`serviceWorkerScript(version, { local: true })`), a runtime that is not running, as after its idle exit. It speaks the language kept under the Shell's `LANGUAGE_KEY`, else the browser's, and while in view asks `HEAD /sw.js` (every 3 s at the slowest on this computer, 30 s on a site) to reload once the server answers, since the `online` event tells only of the browser's own network. `owner-access.ts` allows `/manifest.webmanifest` for signed-in owners while keeping its `service-worker` header rejection. On Cloudflare Static Assets, `deploy/cloudflare/asset-headers.mjs` marks hashed `/_open-artifacts/editors/<type>/assets/*` bundles `immutable` while detaching non-hashed files to `no-cache`, and `packages/type-server/src/http.ts` (`isHashedName`) recognizes both 8-char Vite hashes and 12-hex build hashes.
 - **Sharing from the linked computer** (`link.share`, `packages/host/src/core/link/routes.ts`): `GET ?id=` answers the
   `ShareView` the site's own Share panel reads, `POST` a `ShareRequest` changes it, for the token user's own artifacts
   only. Both run the panel's code in `core/app/share.ts` (`shareViewOf`, `changeShare`: the same checks, `OA_LINK_MAX_ROLE`
@@ -2451,8 +2522,8 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `harness.ts` | The WebSocket and polling endpoints, `hello`, sessions, tool calls, `host.open`, `wake.deliver`, events. |
 | `harness-features.ts` | The feature names `hello` lists and the protocol versions (`PROTOCOL_MIN`/`PROTOCOL_MAX`). Within a version, only additions. |
 | `stdio-bridge.ts` | `harness --stdio`: JSON lines on stdin/stdout; starts the daemon, says `hello` with the token, reconnects and attaches sessions again. |
-| `idle-wait.ts` | Idle sessions whose own background hook waits for messages (`session.idle`, `watch --rewake`) |
-| `harness-profiles.ts`, `hook-dialects.ts`, `hook-reply.ts`, `nudge.ts`, `session-starter.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats and `Stop`-hook reply extraction; waking idle sessions; starting a session of an app by its profile's `start` command. |
+| `idle-wait.ts` | Idle sessions whose own background hook waits for messages (`session.idle`, `watch --rewake`), and whether a session listens that way (`listening`) |
+| `harness-profiles.ts`, `hook-dialects.ts`, `hook-reply.ts`, `nudge.ts`, `session-starter.ts`, `session-open.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats and `Stop`-hook reply extraction; waking idle sessions; starting a session of an app by its profile's `start` command; opening an owner session or activating its app (`openSession`). |
 | `orca-cli.ts`, `orca-open.ts`, `orca-wake.ts` | Orca's command line as the daemon runs it (where it is, its environment, its envelope, pane keys); agents' pages in Orca's browser; waking idle agents in Orca terminals by typing a line. |
 | `harness-skill.ts` | `skill.get` and `commands.list`: the skill and the per-type commands rendered for a harness. |
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |

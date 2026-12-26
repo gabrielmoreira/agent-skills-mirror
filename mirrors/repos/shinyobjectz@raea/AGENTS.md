@@ -4,6 +4,9 @@
 before changing where something is computed, checked or deployed. Its roles section says how a project's `moon.yml`
 tags tell you where new code goes.
 
+Before anything that runs in raea cloud (agents, renders, footage, indexing), read its [How a workspace runs](docs/system/map.md#how-a-workspace-runs):
+one server a workspace and Cloudflare, the names to use, and what one server takes. Add no other place for work to run.
+
 At the start of a change, read the nearest `moon.yml` and the relevant section of the map. Name the owning brick,
 its public entry and callers before adding a second implementation. Check the existing tests and the affected tasks
 in `.moon/tasks/check.yml`. For project pages follow [Project documents](docs/system/map.md#project-documents).

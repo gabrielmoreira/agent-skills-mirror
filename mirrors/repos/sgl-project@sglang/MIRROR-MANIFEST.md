@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sgl-project/sglang` — 26 default patterns, 0 followed patterns, 122 file(s) materialized.
+Mirror of `sgl-project/sglang` — 26 default patterns, 11 followed patterns, 135 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `sgl-project/sglang` — 26 default patterns, 0 followed patterns, 122
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 122 |
+| Followed pats | 11 |
+| Files         | 135 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,17 @@ Mirror of `sgl-project/sglang` — 26 default patterns, 0 followed patterns, 122
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `.claude/rules/unit-test-admission.md`
+- `.claude/rules/modify-component-must-read.md`
+- `.claude/rules/cookbook-first.md`
+- `.claude/rules/prefer-sgl-eval.md`
+- `.claude/rules/general-code-style.md`
+- `.claude/rules/no-dataclasses.md`
+- `.claude/rules/no-getattr-defensive.md`
+- `.claude/rules/forward-batch-init-new-purity.md`
+- `.claude/rules/schedule-batch-out-of-place-mutation.md`
+- `.claude/rules/comment-style.md`
+- `.claude/rules/kernel-benchmark.md`
 
 ## File Index
 
@@ -172,15 +182,28 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 111 | ✓ | [`.agents/skills/sglang-runtime-context/SKILL.md`](.agents/skills/sglang-runtime-context/SKILL.md) |
 | 112 | ✓ | [`.agents/skills/speculative-naming/SKILL.md`](.agents/skills/speculative-naming/SKILL.md) |
 | 113 | ✓ | [`.agents/skills/write-sglang-test/SKILL.md`](.agents/skills/write-sglang-test/SKILL.md) |
-| 114 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 115 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md) |
-| 116 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md) |
-| 117 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md) |
-| 118 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md) |
-| 119 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md) |
-| 120 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md) |
-| 121 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md) |
-| 122 | ✓ | [`python/sglang/multimodal_gen/.claude/CLAUDE.md`](python/sglang/multimodal_gen/.claude/CLAUDE.md) |
+| 114 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 115 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 116 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 117 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md) |
+| 118 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md) |
+| 119 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md) |
+| 120 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md) |
+| 121 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md) |
+| 122 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md) |
+| 123 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md) |
+| 124 | ✓ | [`python/sglang/multimodal_gen/.claude/CLAUDE.md`](python/sglang/multimodal_gen/.claude/CLAUDE.md) |
+| 125 | → | [`.claude/rules/comment-style.md`](.claude/rules/comment-style.md) |
+| 126 | → | [`.claude/rules/cookbook-first.md`](.claude/rules/cookbook-first.md) |
+| 127 | → | [`.claude/rules/forward-batch-init-new-purity.md`](.claude/rules/forward-batch-init-new-purity.md) |
+| 128 | → | [`.claude/rules/general-code-style.md`](.claude/rules/general-code-style.md) |
+| 129 | → | [`.claude/rules/kernel-benchmark.md`](.claude/rules/kernel-benchmark.md) |
+| 130 | → | [`.claude/rules/modify-component-must-read.md`](.claude/rules/modify-component-must-read.md) |
+| 131 | → | [`.claude/rules/no-dataclasses.md`](.claude/rules/no-dataclasses.md) |
+| 132 | → | [`.claude/rules/no-getattr-defensive.md`](.claude/rules/no-getattr-defensive.md) |
+| 133 | → | [`.claude/rules/prefer-sgl-eval.md`](.claude/rules/prefer-sgl-eval.md) |
+| 134 | → | [`.claude/rules/schedule-batch-out-of-place-mutation.md`](.claude/rules/schedule-batch-out-of-place-mutation.md) |
+| 135 | → | [`.claude/rules/unit-test-admission.md`](.claude/rules/unit-test-admission.md) |
 
 ---
 

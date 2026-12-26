@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 69 file(s) materialized.
+Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 71 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 69 |
+| Files         | 71 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -128,6 +128,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 67 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
 | 68 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
 | 69 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
+| 70 | ✓ | [`website/content/docs/chart.md`](website/content/docs/chart.md) |
+| 71 | ✓ | [`website/content/docs/styles.md`](website/content/docs/styles.md) |
 
 ---
 

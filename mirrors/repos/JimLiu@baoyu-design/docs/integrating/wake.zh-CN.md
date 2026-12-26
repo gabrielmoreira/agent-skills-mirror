@@ -69,6 +69,8 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 
 发布到站点的作品，站点上的页面读的是同一套状态，由站点给出。站点发给所有者 Agent 的每条请求和评论线程，都按 id 记一行，和消息本身一起写：消息排进所有者的队列时是 `waiting`，被一次 MCP 调用取走时是 `taken`。送到所有者电脑上的消息由那边 daemon 的台账接着记，每次变化 daemon 都告诉站点（`POST link.requests`，站点的 `hello` 里有 `features.requests` 才发）：被会话取走、完成、放回、失败。作品不是从这台电脑发布的，报 `failed`。每条请求的最新状态 daemon 一直留着，直到站点收下；站点连不上就稍后再试。
 
+电脑还会告诉站点，它发布在那里的每个作品现在归谁（站点的 `hello` 里有 `features.agents` 才发；`POST link.agents`，连上时发一次，之后有变化就发）：Agent 的名字；现在发消息能不能让它开始一轮（`wakesIdle`，见下文）；作品在等会话接手时带 `unowned`。会话的 id、标题和模型从不发送。所以站点上的页面和本地页面一样，只有真的有会话在听时才说「等待 Agent」；旧版本的电脑什么都不说，站点就只知道它连着。会话没在听时，电脑会附上自己能打开什么：原来的会话（`opens`），或者某个应用里的新会话（`newIn`）。作品的所有者在站点页面上会看到对应的按钮。按下后，电脑收到一个 `agent-session` 事件，里面只有作品和选了哪一种；具体打开什么，由电脑按自己的记录和 profile 决定，消息由用户自己在应用里发出。电脑不在线时按钮会直接报错，超过一分钟的请求也不会再执行。
+
 站点只转述它被告知的内容。旧版本的电脑确认消息时不说自己会回报（`link.ack` 不带 `follows`），站点随即删掉这一行：页面保持原来显示的样子。MCP 调用方的一轮什么时候结束，站点不知道，所以 MCP 取走的请求一直是 `taken`；这样的行，以及两小时没有新消息的 `taken`、`drafted`，不再列出。`done`、`stopped`、`failed` 说十分钟。
 
 站点上的页面和本地一样，从 Agent 状态的 `requests` 里读这些行。站点的 `artifacts.ask` 回答里带请求的 `id`；`GET /api/open-artifacts.artifact?id=` 给可以向 Agent 提问的人列出 `requests`；所有者的电脑回报变化时，站点的事件流发 `request/state`。staged 请求（`deliver: "stage"`）带着 staged 标记过去（`wake` 事件上的 `stage`），在所有者电脑上和本地 staged 的一样等着。
@@ -276,7 +278,7 @@ kit 据此声明 `caps.sessions.start`（daemon 的功能名是 `session.start`�
 | 你返回 | daemon |
 | --- | --- |
 | `{ session, workspace? }` | 立刻把这个会话设为作品的所有者，并把作品之前发出、还在等的消息交给它，和 `artifacts.assign` 之后一样。id 要用你挂上这个会话时用的那个 |
-| 什么都不返回 | 作品暂时仍没有所有者；新会话按 `text` 里说的调 `adopt` 后成为所有者 |
+| 什么都不返回 | 作品暂时仍没有所有者；新会话按 `text` 里说的调 `adopt` 后成为所有者。用户选你的应用时一起发出的评论会等到那时，页面上也会这样说 |
 | `false`，或者抛出异常 | 告诉用户这个应用没有开成会话；其他什么都不变 |
 
 新会话和其他会话一样要挂上（`harness.attach`），它的唤醒才能实时送到。这个调用只会因为用户在页面里选了你的应用而发生：它背后的路由（`POST /api/open-artifacts.artifacts.start`）在 Agent 的会话里和从其他源调用都会被拒绝。不用 kit 时，在 `hello` 里声明 `caps: { sessions: { start: true } }`，并回答 `session.start`（[Harness API](../spec/harness-api.zh-CN.md#sessionstart)）。轮询适配器不会被问到。`open-artifacts doctor --harness <名字> --session <id>` 会把这项 caps 列为 `sessions start (starts new sessions)`，daemon 没有这个功能时会给出警告；doctor 自己不会发这个调用。
@@ -313,6 +315,8 @@ daemon 会先整理这份列表再显示：最多 200 个模型、每个模型�
 没有适配器的 harness 通过 hook 接收唤醒：`open-artifacts hook <event> --harness <name>`，事件 `SessionStart`、`UserPromptSubmit` 和 `Stop` 由 profile 的 `hookDialect` 映射。回合运行期间有消息到达时，`Stop` 会让回合继续。Kimi Work 一轮只续一次：输入里是 `stop_hook_active: true` 的 `Stop`，它不理会回答，所以在 `kimi` 方言里这次 `Stop` 不取消息，消息留到人的下一条消息（`UserPromptSubmit`）。MiniMax Code 认 `claude-code` 方言，把 `Stop` 的 `reason` 作为一条新消息发给 agent，一轮最多续 8 次，所以它输入里是 `stop_hook_active: true` 的 `Stop` 也照样交出在等的消息，没有消息在等时就结束这一轮。Trae 认同一种方言；它的 `Stop` 那一项设了 `loop_limit: 10`，即最多连续继续几次。
 
 harness 无法在空闲会话里运行 hook 时，profile 可以给出 `nudge`：一个程序及其参数，填入 `${session}` 和 `${text}`，不经过 shell 运行。daemon 只从随 Open Artifacts 发布的 profile 文件或人自己添加的文件里读 `nudge`，绝不从适配器报告的内容里读。在 Windows 上 nudge 只运行 `.exe`：`.cmd` 或 `.bat` 会被跳过并记录日志，因为 Node 只能通过 shell 运行它们（[已知限制](limits.zh-CN.md)）。profile 里写 `"wakesIdle": false` 表示没有任何办法在空闲会话里开启回合：消息等人的下一个回合。
+
+有 hook、没有适配器也没有 `nudge`、profile 又没写 `wakesIdle` 的应用（Claude Code），只能靠会话自己运行的东西开启回合，所以 daemon 逐个会话判断（`TypeApiPresence.wakesIdle`）。下面几种情况算叫得醒：回合正在运行（结束时会取走消息）；它的后台 hook 正在等（`session.idle`）；它的 `open-artifacts watch`、`mcp --channel` 或 MCP 事件流开着。其他时候，作品页面会说明 agent 现在没在听，请人去会话里发条消息；状态变化时，打开着的页面跟着变。所有者还会看到接着做的入口：**打开原会话**（profile 里有 [`openSession`](../spec/profile.zh-CN.md#opensession) 时）和**交给别的会话**。在会话里随便发一句就会开始一轮，等着的评论会一起送到。你自己写的 monitor 读事件流时，要说明它替哪个会话听：`GET /api/open-artifacts.events?monitor=<harness>`，加上 `&session=<id>`；不知道会话 id 时，加上 `&pids=<pid>,<pid>`（它的各级父进程）和 `&workspace=<文件夹>`。
 
 没有适配器时，daemon 也是靠 hook 知道会话在不在，作品页面上显示的会话状态（`ArtifactView.owner`、`TypeApiPresence.presence`）也由它定。从 `UserPromptSubmit` 到 `Stop`，会话在运行（`Stop` 一直没来时最多算 15 分钟），这一回合动过的作品显示 agent 正在工作。两个回合之间，有 hook、没有 `nudge` 的应用（WorkBuddy、Cursor、Claude Code……）的会话，只要它的某个 hook 在一段时间内运行过，就算空闲；这段时间就是别的会话可以接手它的作品之前要等的时间（两小时，`OPEN_ARTIFACTS_OWNER_GONE_MS`）。超过这段时间，或者还没有任何 hook 运行过，就算离线：hook 只在回合开始和结束时运行，daemon 无从知道这类应用什么时候关掉。有 `nudge` 的应用，则看 nudge 能不能运行。适配器接入过的会话，适配器一断开就算离线，不管它的 hook 之前说过什么。
 

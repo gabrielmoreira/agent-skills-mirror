@@ -5,6 +5,47 @@ this file at the release's exact source commit, and its "What's Changed"
 section lists every merged pull request; this file keeps the part worth
 reading. Release engineering: [docs/releasing.md](releasing.md).
 
+## Unreleased
+
+### Fixed
+
+- Updating now also moves an AI app whose settings were left at an older
+  4.x version. Before, an app that missed one update, or that another
+  project on the same port had already updated, was skipped at every later
+  update until you clicked **Reconfigure**.
+- After an update within 4.x, an AI app set to another port is listed with
+  that port instead of "client setup needed". Its settings are still left
+  alone.
+
+## 4.6.4 (2026-12-25)
+
+### Fixed
+
+- After an update, the editor no longer stops at "Incompatible server on
+  port N" when an AI app had started the server it was using. It replaces
+  that server and both reconnect. If another editor is also connected to
+  the server, it still asks first.
+
+## 4.6.3 (2026-12-25)
+
+### Fixed
+
+- Moving, renaming or removing several files at once no longer fails with
+  `MUTATION_BUSY` when the calls come through the same server. They now
+  wait their turn, up to 60 seconds, with up to eight calls waiting per
+  editor and 24 across all editors. A call past any of these limits is
+  sent at once and can still be refused.
+- If the editor disconnects while one of these calls is waiting, the call
+  is not sent. It fails with an error that says nothing was changed and
+  that it can be retried.
+
+### Changed
+
+- [Telemetry](TELEMETRY.md) for blocked server starts now includes the
+  reason, whether it followed an update, whether the plugin was already
+  recovering, and roughly how long it lasted. Every field is a fixed word
+  or a flag. The existing opt-out applies.
+
 ## 4.6.2 (2026-12-15)
 
 ### Added

@@ -326,7 +326,7 @@ Besides the usual fields (section 3; a template has no `entry`, no `index.html` 
   help?}]`, `type` one of `text`, `longtext`, `select`, `boolean`, `files`, `url`, `source` (an address, text or a
   file). Agents ask only for those the request has not given; the home page shows them as a form.
 - `templates`: start prompts, `[{id, name, prompt}]`; `{{id}}` puts an input's value in, `{{#id}}…{{/id}}` keeps the
-  text only when that input has a value.
+  text only when that input has a value, and `{{^id}}…{{/id}}` only when it is empty or `false`.
 - `gallery` (`title`, `summary`, `category`, `tags`, `preview` pictures in the package), `author` (`{name, url}`),
   `license`, `homepage`: what a list of templates shows.
 - On `page`: `openArtifacts.capabilities` (`{"db": {}}` or `["db"]`), which each new page gets, and

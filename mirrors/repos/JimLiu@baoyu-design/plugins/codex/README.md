@@ -150,7 +150,8 @@ command line (`codex exec`) gets it the next time it is resumed.
 
 While the thread works on the artifact, the Shell's bar, the Ask pane and the comment thread name it by its title in
 Codex (`session_index.jsonl`), with the model and reasoning effort of its latest turn (its rollout file), to you on
-this computer only.
+this computer only. When the Codex desktop app is installed on this computer, the artifact's page also offers **Open
+session in Codex** (`codex://threads/<id>`) to jump straight to that thread.
 
 ## The card in the conversation
 

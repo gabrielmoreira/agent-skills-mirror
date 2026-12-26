@@ -25,8 +25,8 @@ Inspect the workspace first:
    - Check for existing `.github/agents/*.agent.md`, `.github/hooks/*.json`, and whether `python3` and `gh` are available.
    - Check whether the skill scripts are available at `.github/skills/control-session/scripts/` (or locate the installed `skills/control-session/scripts/` directory).
 2. Present a concise, approval-gated installation plan listing the exact files to copy from `assets/`:
-   - `.github/agents/control-session.agent.md` — Primary coordinator agent (`target: github-copilot`, no `edit` tool, agent-scoped `preToolUse` read-only guard hook + `sessionStart` bearings hook).
-   - `.github/agents/ship-worker.agent.md` — Subagent-only (`user-invocable: false`) implementation worker scoped to an isolated git worktree.
+   - `.github/agents/control-session.agent.md` — Primary coordinator agent (`target: github-copilot`, no `edit` tool, agent-scoped `preToolUse` read-only guard hook + `sessionStart` bearings hook; keep on a fast/low-cost model rather than token-billed flagships like `gpt-6.3-astra`).
+   - `.github/agents/ship-worker.agent.md` — Subagent-only (`user-invocable: false`) implementation worker scoped to an isolated git worktree, requiring explicit reporting of obstacles, skipped checks, and background processes.
    - `.github/agents/scout-worker.agent.md` — Subagent-only (`user-invocable: false`) read-only research worker.
    - Optional: `.github/hooks/control-session-bearings.json` — Workspace `sessionStart` hook to surface active task bearings in any Copilot session.
    - Local state initialization via `python3 <scripts>/control-session.py init` (creates `.copilot-control/` and adds `.copilot-control/` to `.git/info/exclude` so local state and worktrees stay untracked).

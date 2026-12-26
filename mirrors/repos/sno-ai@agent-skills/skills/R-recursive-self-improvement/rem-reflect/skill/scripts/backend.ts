@@ -219,7 +219,11 @@ function isolatedTurn(cli: 'grok' | 'opencode', model: string | undefined, promp
     }
     const promptFile = join(home, 'prompt');
     writeFileSync(promptFile, input, { mode: 0o600 });
-    args = ['--prompt-file', promptFile, '--output-format', 'json', '--permission-mode', 'plan', '--no-memory'];
+    // Not plan mode: there Grok writes its answer into a plan file and prints only that it will (75 of 101 sessions in
+    // one night). It gets file reading and nothing else: the copied config.toml may approve every tool, and the
+    // services connected to the user's Grok account (mail, files, posts) come with the login.
+    args = ['--prompt-file', promptFile, '--output-format', 'json', '--no-memory', '--tools', 'read_file',
+      '--disallowed-tools', 'CallMcpTool,GetMcpTools,FetchMcpResource,ListMcpResources'];
     if (model) args.push('--model', model);
   } else {
     const database = join(opencode_root, 'opencode.db');

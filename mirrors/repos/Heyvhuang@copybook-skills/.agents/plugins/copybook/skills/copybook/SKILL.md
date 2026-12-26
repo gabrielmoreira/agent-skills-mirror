@@ -5,7 +5,7 @@ description: "In Codex, when asked to install, update, or save a Copybook tip, p
 
 # Copybook
 
-Copybook has 148 tips for coding agents: prompts, rules, checklists and setups, each from a post readers saved on X. They are filed under the 7 topics below. Each topic's list is a file beside this one; each tip's text is a file in its topic skill's references/.
+Copybook has 151 tips for coding agents: prompts, rules, checklists and setups, each from a post readers saved on X. They are filed under the 7 topics below. Each topic's list is a file beside this one; each tip's text is a file in its topic skill's references/.
 
 Only for local selection below, pick and use an installed skill, a Copybook tip or both in order.
 
@@ -73,11 +73,11 @@ PR, code, and plan reviews, bug scoring, skill audits and backtests. List: [revi
 
 Tips: 1-1-on-your-week-from-git-log, 3-checks-before-a-skill-install, agent-rules-cleanup, ai-written-code-review-5-checks, blast-radius-and-4-more-prompts, bug-score-rule-for-astra, claude-api-prompt-audit, code-and-direction-review, divide-by-30-roadmap-rewrite, fake-busy-check, ios-simulator-ui-bug-check, logging-plan-and-daily-fix-list, nightly-push-review-routine, one-question-before-it-answers, parallel-cloud-pr-checks, passing-check-rule, perf-review-the-5-slowest-spots, post-quantum-encryption-map, skill-audit-name-only-unused, skill-backtest-on-codex-sessions, skill-score-by-yes-no-questions, state-machine-check, tailscale-preview-links.
 
-### Design · 37 tips
+### Design · 40 tips
 
 Image-first pages, motion libraries, reference sites, design skills. List: [design.md](design.md)
 
-Tips: 11-google-design-resources, 12-named-motions, 120-sample-motion-library, 4-person-motion-video-team, 4-starts-for-code-only-animation, 5-design-prompts, 6-chatgpt-photo-prompts, 703-video-prompts-one-remade, 8-frontend-reference-sites, awesome-design-md-shadcn-skill, better-visuals-on-opus-5-6, cinetic-studio-motion-film-skill, claude-motion-project-animation, codex-computer-use-as-mcp-server, component-stress-test, dashboard-redesign-2-skills, design-md-from-sites-you-like, design-prompt-up-to-100-rounds, every-ui-state-with-design, good-css-css-check, hallmark-audit-and-redesign, html-page-prompt-more-diagrams, huashu-art-motion-35-art-styles, image-options-in-one-grid, internet-archive-clips-and-music, learn-taste-design-corrections, lemo-opuscar-launch-films, nano-banana-3-page-redesign, pixel-art-rendering-rules, refero-style-prompt, screenshot-first-ui-rebuild, tasteskill-v2-ai-look-check, two-agents-md-lines, ui-research-skill, ui-ux-audit-as-a-senior-designer, unslop-prompt, video-sound-by-measurement.
+Tips: 11-google-design-resources, 12-named-motions, 120-sample-motion-library, 4-person-motion-video-team, 4-starts-for-code-only-animation, 5-design-prompts, 6-chatgpt-photo-prompts, 703-video-prompts-one-remade, 8-frontend-reference-sites, aaa-graphics-for-your-ai-game, add-on-for-a-better-3d-game, awesome-design-md-shadcn-skill, better-visuals-on-opus-5-6, cinetic-studio-motion-film-skill, claude-motion-project-animation, codex-computer-use-as-mcp-server, component-stress-test, dashboard-redesign-2-skills, design-md-from-sites-you-like, design-prompt-up-to-100-rounds, every-ui-state-with-design, good-css-css-check, gta-on-your-childhood-street, hallmark-audit-and-redesign, html-page-prompt-more-diagrams, huashu-art-motion-35-art-styles, image-options-in-one-grid, internet-archive-clips-and-music, learn-taste-design-corrections, lemo-opuscar-launch-films, nano-banana-3-page-redesign, pixel-art-rendering-rules, refero-style-prompt, screenshot-first-ui-rebuild, tasteskill-v2-ai-look-check, two-agents-md-lines, ui-research-skill, ui-ux-audit-as-a-senior-designer, unslop-prompt, video-sound-by-measurement.
 
 ### Long runs · 20 tips
 

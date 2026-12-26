@@ -43,9 +43,7 @@ export function reflect(store: string, config: Config, runId: string, backend: B
   const enhanced = mode === 'rem-enhanced';
   log.push(`R2 labeling ${upload && labelerOn ? 'runs' : 'off'}; R3 upload ${upload ? 'sends' : `skipped: ${reason}`}`);
   if (eligible.length && upload) {
-    const result = labelHalf(store, runId, null, null, eligible, backend, log, traces, labelerOn);
-    for (const [key, label] of result.labels) labels.set(key, label);
-    for (const write of result.writes) writeJson(write.path, write.label);
+    for (const [key, label] of labelHalf(store, runId, null, null, eligible, backend, log, traces, labelerOn)) labels.set(key, label);
   }
   const retained = eligible.filter(trace => labels.get(traceKey(trace))?.decision !== 'drop');
   const dropped = eligible.length - retained.length;

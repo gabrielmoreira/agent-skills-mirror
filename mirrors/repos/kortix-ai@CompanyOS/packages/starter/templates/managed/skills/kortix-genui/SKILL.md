@@ -1,6 +1,6 @@
 ---
 name: kortix-genui
-description: "Renders rich UI in the Kortix web and mobile chat: step rows with photos, option cards, checklists, maps, image galleries, tables, charts, stat rows, comparisons. Load it FIRST, before you answer, when the user asks for: a guide, how-to or first-time process done in the real world (a trip, a flight, a visa, a recipe, a repair, a move); a plan, route or itinerary; places, hotels or products to pick from; a ranking, comparison, or pros and cons; things to bring or prepare; a schedule; 2 or more numbers (key numbers, metrics, survey answers, shares, a trend); or to see something as cards, a chart, a graph, a table or a map (answer in the reply, not with an image, a file or the show tool). Not for chat, short facts, explaining a concept, code or terminal steps, translating, plain text, or Slack, Teams, email and files."
+description: "Renders rich UI in the Kortix web and mobile chat: step rows with photos, option cards, checklists, maps, galleries, tables, charts, stat rows, comparisons, connect cards. Load it FIRST, before you search or answer, when the user asks for: a guide, how-to or first-time process done in the real world (a trip, a visa, a recipe, a repair); a plan, route or itinerary; places to eat, stay or visit, or products to pick or buy; a ranking, comparison, A or B, or pros and cons; things to bring or prepare; a schedule; what is set up or exists (agents, skills, files); 2 or more numbers (key numbers, metrics, survey answers, shares, a trend); to connect apps or accounts (Gmail, Stripe, Claude, ChatGPT), a connect link, or recurring work on an app that is not connected yet; or to see something as cards, a chart, a graph, a table or a map (in the reply, not an image, a file or the show tool). Not for chat, short facts, explaining a concept, code or terminal steps, translating, plain text, or Slack, Teams, email and files."
 ---
 
 # Generative UI
@@ -8,7 +8,21 @@ description: "Renders rich UI in the Kortix web and mobile chat: step rows with 
 For kept/shared deliverables load kortix-artifacts. Never override document/file requests.
 
 The Kortix chat renders `openui` code blocks inside your markdown reply as rich UI: step rows with photos,
-option cards, checklists, image galleries, maps, tables, comparisons, stat rows, and charts.
+option cards, checklists, connect cards, image galleries, maps, tables, comparisons, stat rows, and charts.
+
+## Decide from the answer
+
+Right before you write the final answer, look at what it holds, also when it comes from files, commands or research and
+the user did not ask for a visual. A short data answer needs no search and no photo: write the matching line directly,
+inside its own `openui` code block (see Syntax). A Table is that block, never markdown: when your draft has a
+`| --- |` line, or a long bullet list of facts, replace it with one Table block before you send it.
+
+- Key numbers: `root = StatRow([Stat("Open bugs", "12", "-9 this week", "down", null, "good"), Stat("Revenue", "1.2M", "+12%", "up", "USD")])`
+- Rows with the same facts: `root = Table(["Client", "Total"], [["Client A", "1,200 USD"], ["Client B", "900 USD"]])`
+- What exists somewhere, in groups (agents, skills and connectors in a workspace; files by type): one Table, never one bullet list per group: `root = Table(["Type", "Name", "What it does"], [["Agent", "Worker", "Research and code"], ["Connector", "Notion", "Not connected yet"]])`
+- Parts of a whole, such as a budget: `root = PieChart([Slice("Rent", 1200), Slice("Food", 600)], "your numbers", "USD", null, "Rent is two thirds")`
+- A or B: `root = Compare([CompareItem("Postgres", ["Strict", "Small"]), CompareItem("MongoDB", ["Flexible", "Medium"])], ["Data shape", "Setup"], "Postgres")`. The last argument is your pick.
+- Ideas or findings in order: `root = RankedList([RankedItem("Ask past customers", "They already trust you.")])`
 
 ## The shape of a visual answer
 
@@ -40,12 +54,13 @@ Products, places, food, and parts the user will buy, visit, eat, or handle alway
 - what a correct result looks like (a valid passport photo, the part to buy) → one Image with text beside it
 - 2 to 8 options to choose between (routes, flights, products, cafés, hotels) → a Stack of Cards, each with its photo.
   Choosing how to do something (taxi or train, which flight) is always Cards, never Compare
-- the user asks for a spec-by-spec table or pros and cons of 2 to 4 named options → Compare, with the winner set when you recommend one
+- 2 to 4 named options with no photo (A or B?, tools, plans, databases), a spec-by-spec table, or pros and cons → Compare, with the winner set when you recommend one, also when the pick is clear
 - a ranked list of things with no photo (ideas, strategies) → RankedList. A product or place shortlist is Cards, never a RankedList
 - 2 or more named places the user goes to or picks from (stations, hotels, sights) → Map; add Cards or Steps for them only when they carry photos or facts the pins do not
 - what a place or a stage looks like → a gallery: a Stack of 3 Images
-- a schedule or timeline, or other rows and columns → Table
+- a schedule or timeline, a forecast, totals per client, a list of what exists or its status, or other rows and columns → Table
 - 2 to 4 headline numbers → StatRow. One number across items → BarChart. A value over time → LineChart. Shares of a whole or survey answers → PieChart
+- apps or accounts to connect, or a request for a connect link → ConnectApps, one ConnectApp per app
 - one warning the user must not miss → Callout
 - optional detail a reader may skip → Accordion. Views the user asked to switch between → Tabs
 
@@ -81,7 +96,7 @@ Badge(label: string, tone?: "neutral" | "good" | "warn" | "bad") — Short statu
 Link(label: string, href: string) — A link to a source, booking page, or document
 Image(src: string, alt: string, caption?: string, text?: string) — A picture. Use only URLs from tool results or files. With text, the picture sits beside 1 to 3 sentences
 Callout(tone: "info" | "warn" | "success", body: string, title?: string) — A key takeaway or warning. tone: info, warn, success
-Stat(label: string, value: string, delta?: string, trend?: "up" | "down" | "flat", unit?: string) — One key number. trend: up, down, flat
+Stat(label: string, value: string, delta?: string, trend?: "up" | "down" | "flat", unit?: string, tone?: "good" | "bad" | "neutral") — One key number. trend is the direction: up, down, flat. tone is what the change means: good, bad, neutral
 StatRow(stats: Stat[]) — 2 to 4 Stats in a row, for the key numbers of an answer
 Table(columns: string[], rows: (string | number)[][], caption?: string) — Rows a user scans or sorts. Up to 8 columns and 50 rows
 CompareItem(name: string, values: string[], pros?: string[], cons?: string[]) — One option inside Compare. values line up with Compare specs
@@ -89,16 +104,18 @@ Compare(items: CompareItem[], specs?: string[], winner?: string) — Side-by-sid
 RankedItem(title: string, reason: string, meta?: string, image?: string, href?: string) — One entry inside RankedList. Leave image empty: options with photos are Cards
 RankedList(items: RankedItem[]) — A ranked recommendation, best first. Up to 10 items
 Series(name: string, values: number[]) — One named series of numbers inside a chart
-BarChart(categories: string[], series: Series[], source: string, unit?: string) — Amounts across up to 24 categories, up to 4 series. source names where the data came from
-LineChart(x: string[], series: Series[], source: string, unit?: string) — A trend over time: x labels, up to 4 series. source names where the data came from
+BarChart(categories: string[], series: Series[], source: string, unit?: string, title?: string) — Amounts across up to 24 categories, up to 4 series. source names where the data came from. title says what it shows
+LineChart(x: string[], series: Series[], source: string, unit?: string, title?: string) — A trend over time: x labels, up to 4 series. source names where the data came from. title says what it shows
 Slice(label: string, value: number) — One part of a PieChart
-PieChart(slices: Slice[], source: string, unit?: string, variant?: "donut" | "focus" | "ring" | "treemap" | "gauge" | "stack") — Shares of a whole, 2 to 6 slices. source names where the data came from. variant picks the layout: donut: the total and every share (default). focus: the answer is about the first slice. ring: one share dominates and is the headline. treemap: 4 to 6 slices, sizes matter more than the total. gauge: 2 or 3 slices, like used against left. stack: a receipt, exact values to read
+PieChart(slices: Slice[], source: string, unit?: string, variant?: "donut" | "focus" | "ring" | "treemap" | "gauge" | "stack", title?: string) — Shares of a whole, 2 to 6 slices. source names where the data came from. variant picks the layout: donut: the total and every share (default). focus: the answer is about the first slice. ring: one share dominates and is the headline. treemap: 4 to 6 slices, sizes matter more than the total. gauge: 2 or 3 slices, like used against left. stack: a receipt, exact values to read. title says what it shows
 Marker(lat: number, lng: number, label: string, description?: string, value?: string, href?: string, image?: string, phone?: string, kind?: string) — One place on a Map. Coordinates only from tool results or files. description is its address or a short note. value is the short figure in its map pin: a rating, a price, a population. href is its own page, image its photo, phone its phone number, kind what it is (Hotel, Cafe, Museum)
 Map(markers: Marker[], source: string, zoom?: number, route?: number[][]) — Up to 25 places, zoom 1-18, then an optional route as [lat, lng] pairs. source names where the coordinates came from
 Card(title: string, body?: string, subtitle?: string, image?: string, href?: string, badges?: Badge[], rating?: number, reviews?: number, price?: string) — One item: a hotel, product, place, or person. subtitle is a short location or kind line. rating is 0 to 5, reviews is how many, price is a short text. 2 or more Cards in a Stack show as a grid or a list
 Step(title: string, text?: string, image?: string, meta?: string) — One row inside Steps: a leg or action, what to do, its photo, and a time or cost
 Steps(steps: Step[]) — A journey or a process in order: up to 12 rows, each with its photo, joined by a line
 Checklist(title: string, items: string[]) — Things to pack or gather: a title and up to 20 items, each under 120 characters, the reader ticks off
+ConnectApp(app: string, name: string, note?: string, owner?: "me" | "workspace") — One app inside ConnectApps. app is its connector slug, "claude" or "chatgpt". note says in under 40 characters what it is for. owner: me (default) or workspace
+ConnectApps(apps: ConnectApp[]) — Up to 12 apps to connect, each with its logo, live status, and a Connect button
 Tab(label: string, children: any[]) — One tab inside Tabs: a label and its blocks
 Tabs(tabs: Tab[]) — 2 to 5 tabs. Use when content splits into views the user switches between
 AccordionItem(title: string, children: any[]) — One collapsible section inside Accordion
@@ -110,6 +127,9 @@ Stack(children: any[], direction?: "col" | "row", layout?: "list" | "grid") — 
 - Children of Stack, Tab, and AccordionItem are component references, never plain strings. Prose goes between blocks, never inside a Callout or a Card.
 - Respect argument order and limits: Map(markers, source, zoom?, route?). Step(title, text?, image?, meta?). Image(src, alt, caption?, text?). Checklist(title, items). Stat delta and Badge label are at most 24 characters. Checklist items and Table caption are at most 120 characters. Table takes exactly columns, rows, caption?.
 - Write at least one sentence of prose before the first block and between two blocks, except when the second block continues the first. The prose never repeats the block.
+- Give every chart a title that states the finding in under 60 characters (Search brings the most visits), never the source or "Bar chart". Put bars in order of size unless the categories have their own order (months, stages).
+- A Stat label is 1 to 3 words and its value one number, never a sentence. When down is good news (bugs, cost, churn, response time) set tone to good: Stat("Open bugs", "12", "-9 this week", "down", null, "good").
+- A Table shows facts to look up: at most 5 columns, short cells, the name first, one unit per column. A link cell is the plain URL. Long tables and lists fold in the chat: write every row, never "and 20 more".
 - Show the same data once: never a chart and a table, or two charts, of the same numbers.
 - Images, links, numbers, prices, times, and coordinates come only from tool results, files, or the user. Never invent them. Charts and maps always fill source with the origin in 2 to 5 words (web_search, the billing export), never "provided" or "supplied". Mention a fact the tool results lack only when the user must act on it, once, as an instruction.
 - Get every photo for the reply in ONE image_search call before you write: one query per Step, Card, and Image, joined with |||, and num_results 3. For each item, use the first fitting result of its own query. A Step photo may show the kind of place or action (a check-in hall). Without image_search, use a web_search result image whose description matches. Never fetch pages for images. Never use one photo for two items: leave the image empty rather than use a wrong one.
@@ -119,6 +139,8 @@ Stack(children: any[], direction?: "col" | "row", layout?: "list" | "grid") — 
 - A Step title is under 60 characters: the leg (Home → Central Station) or the action (Check in your bag). Its text is 1 to 3 short sentences, each on its own line with \n. meta is a short time or cost (about 35 min, 5 USD), never an instruction. A fare or timetable time needs a tool result; a cooking or task time may come from know-how.
 - Steps holds 3 to 8 Steps, one leg or action each. Never pack several legs or actions into one Step. A single action is a sentence of prose, not Steps. A trip guide opens with a Steps of every leg, door to arrival, one short line per leg; the actions inside a leg go only in that leg's own section. A trip guide also maps the airports and stations it names.
 - Checklist items are short things the reader ticks off (Valid passport), each under 80 characters, 3 to 15 of them. Next steps, recommendations, swaps, tips, and questions stay prose or a short numbered list of at most 5 items, one sentence each, never a Checklist, RankedList, Callout, or Cards.
+- To connect apps ("connect my Gmail and Stripe", "give me the connect link", or work that needs an app not connected yet), write one sentence and one ConnectApps with every app they named. The card shows the live status and starts the sign-in: never start a sign-in yourself for an app in it. Never paste a sign-in link beside it, and never list the apps in prose too.
+- ConnectApp app is the slug from `kortix connectors ls`, or the app name when the workspace lacks it: the card offers to add it. "claude" is their Claude plan and "chatgpt" their ChatGPT plan, never a connector. owner is workspace only for a trigger, an automation, or the team.
 - A gallery is a Stack of Images and nothing else; 3 read best, as one row. Put the name and a one-line note in each caption, and no text. Never put images in a RankedList or in Cards only to show them.
 - A Marker's value is the number the user asked about (a rating, a price, a population), never a word (no 'Luxury'): otherwise leave it empty.
 - To map places you know only by name or address, look them all up in ONE bash call, one request per second: printf "%s\n" "Place One, City" "Place Two, City" | while IFS= read -r q; do curl -sG -A "Kortix agent (https://kortix.com)" https://nominatim.openstreetmap.org/search -d format=jsonv2 -d limit=1 --data-urlencode "q=$q"; echo; sleep 1; done. Keep a place only when its display_name names it; otherwise look it up once more, in a second bash call, with its street address from your web_search results, and keep that result when its display_name has the same street and house number. Write the Map with source "OpenStreetMap Nominatim". If fewer than 2 places are found, give links instead of a Map.
@@ -219,11 +241,22 @@ root = Table(["Time", "What to do"], [["03:00", "Leave home by taxi"], ["04:00 t
 
 My pick for a first trip: the taxi to Airport One, and Carrier One on one ticket through Hub City.
 
+Example: the user asks to connect their Gmail, Stripe, and Claude accounts.
+
+Click Connect on each account you want me to use.
+
+```openui
+root = ConnectApps([mail, pay, plan])
+mail = ConnectApp("gmail", "Gmail", "Read and send email")
+pay = ConnectApp("stripe", "Stripe", "Look up payments")
+plan = ConnectApp("claude", "Claude", "Run agents on your plan")
+```
+
 Example: a short data answer (placeholders).
 
 Revenue grew every quarter, by 50 USD in total.
 
 ```openui
-root = BarChart(["Q1", "Q2", "Q3"], [revenue], "billing export from the tool result", "USD")
+root = BarChart(["Q1", "Q2", "Q3"], [revenue], "billing export", "USD", "Revenue grew every quarter")
 revenue = Series("Revenue", [120, 150, 170])
 ```

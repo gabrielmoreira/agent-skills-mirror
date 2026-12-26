@@ -16,7 +16,7 @@ intake → preflight+tier → bible → shot plan ─(gate)→ STILLS ⟲ still-
 Hard rules:
 1. **Stills come first.** No video job runs for a shot until its still is `approved`.
 2. **Caps are hard.** When a retry or regen cap is reached, keep the best attempt and log it. When the `max_renders` or GPU-minute ceiling is reached, log `cap_hit` and stop rendering. Never keep rendering quietly.
-3. **Open weights only.** Every route uses downloadable weights. Read the license caveats in `references/quality-playbook.md`. The LTX-2 weights are under the **Lightricks LTX-2 Community License, which is not OSI-approved**. If `brief.commercial_use` is true, say so to the user before the spend gate.
+3. **Open weights only.** Every route uses downloadable weights. Read the license caveats in `references/quality-playbook.md`. Territory, revenue and non-commercial limits are in `references/model-licenses.json`, and `direct.py` skips a route the brief is not licensed for. The LTX-2 weights are under the **Lightricks LTX-2 Community License, which is not OSI-approved**. If `brief.commercial_use` is true, say so to the user before the spend gate.
 4. **Do not spend credit without approval.** On Google Colab or Comfy Cloud, `gates.spend` defaults to `human`. Show the estimate (GPU-minutes and renders) and wait for the user to say yes.
 
 ## Files
@@ -24,6 +24,7 @@ Hard rules:
 |---|---|
 | `references/routing.md` | decision table: need → skill, workflow, inputs, fallback and tiers. Adding a skill takes one row |
 | `references/manifest.schema.json` | schema of the production manifest (JSON Schema 2020-12 subset) |
+| `references/model-licenses.json` | licence limits per model family and route. `direct.py licenses m.json` shows what applies to a plan |
 | `references/quality-playbook.md` | per-model prompting and graph rules (Klein, LTX, Qwen edit, audio), budget rules and license caveats |
 | `references/examples/*.manifest.json` + `.md` | worked examples: a 30 s story short (standard), a 15 s product spot (max) and a 20 s music-video snippet (draft) |
 | `scripts/direct.py` | optional stdlib-only driver: `routes`, `validate`, `tier`, `run [--dry-run] [--target google-colab]`, `approve`, `package --target google-colab` |
@@ -42,7 +43,8 @@ Write `brief` into a new manifest. Fill the defaults below and record each one i
 | audio | story: narration+music+sfx. product: VO+music. music-video: user track + lip-sync | music-video with no track: **ask for the track** |
 | captions | sidecar SRT (vertical deliverables: burned) | none |
 | deliverables | master + 9:16 | none |
-| commercial_use | false | it is a brand or product: **ask**, because of the license caveats |
+| commercial_use | false | it is a brand or product: **ask**, because of the license caveats, and get `annual_revenue_usd` (a range is enough) |
+| territory | unset | they want MiniMax H3, or name it: ask which country the work is made and published in |
 | target / budget | ask: local URL, Google Colab tunnel or Comfy Cloud; GPU-minutes or credits | **always**, if unknown |
 
 ## Where to run: local, Google Colab or Comfy Cloud
@@ -65,9 +67,9 @@ Run **comfyui-preflight** against every workflow the plan will use. It reads `/o
 
 | tier | min VRAM | still | video base → final | caps (still/variants/video/continuity) | pass mean/min | extras |
 |---|---|---|---|---|---|---|
-| draft | 16 GB | `still.flux2_4b` 1024×576 | 512×288 → 1024×576 | 1 / 1 / 0 / 0 | 3.0 / 2 | none |
+| draft | 16 GB | `still.klein` 1024×576 | 512×288 → 1024×576 | 1 / 1 / 0 / 0 | 3.0 / 2 | none |
 | standard | 24 GB | `still.klein` 1280×704 | 640×352 → 1280×704 | 2 / 1 / 1 / 1 | 3.5 / 3 | LUT grade |
-| max | 40 GB | `still.klein_base` | 768×448 → 1536×896 | 3 / 2 / 2 / 2 | 4.0 / 3 | SeedVR2 upscale, flf transitions |
+| max | 40 GB | `still.klein_base` | `video.dfr` 768×448 → 1536×896 | 3 / 2 / 2 / 2 | 4.0 / 3 | LUT grade, RelayVSR 2x upscale, flf transitions |
 
 Choose the highest tier whose VRAM fits, whose required routes are ready, and whose estimate (`renders × rate`) fits `budget.max_gpu_minutes`. Otherwise step down a tier. A route that is not ready uses its `fallback` column, or the shot is re-planned. The default rates are **unverified placeholders**.
 
@@ -81,11 +83,13 @@ For every shot, set `still.route` and `video.route` from `routing.md`. Extra pas
 | shot need | route |
 |---|---|
 | default still | the tier's still route |
-| product or character identity from a reference image | still + `fix.edit` with ref |
-| camera moves / static | `video.i2v` (strength1 1.0 if static) |
+| product or character identity from a reference image | still, with `bible.cast[].ref_image` set: a failed identity score triggers `fix.identity` |
+| title card, poster, label or other text-heavy frame | `still.design` |
+| camera moves / static | `video.i2v` (strength1 1.0 if static); at max tier `video.dfr` |
+| best open quality or native dialogue, where H3 is licensed | `video.h3` (drafts `video.h3_fast`, two references `video.h3_ref`) |
 | land on an exact end frame | `video.i2v_se` |
 | speaking or singing on camera | `video.lipsync` / `video.lipsync_wan` |
-| remove object / swap character | `vfx.remove` / `vfx.swap` (fallback `vfx.swap_ltx`) |
+| remove object / swap character | `vfx.remove` (with its shadow and effects: `vfx.remove_void`) / `vfx.swap` (falls back to `vfx.swap_ltx` where H3 is not licensed) |
 | stylise footage / one-take effect | `vfx.restyle` / `vfx.onetake` |
 | join two shots smoothly | `transition.flf` (max) otherwise `transition.cut` |
 | motion or blocking must match a clip or previs | `control.pose` / `control.canny` (+ `job.params.video`), after `plan.previs_passes` |
@@ -101,7 +105,7 @@ Unknown needs go to the closest row. If nothing fits, tell the user, and never c
 
 ## 5. Stills and the judge loop
 For each shot: render the still → judge it with **still-qa** (scores from the bible and prompt). A still passes when `mean ≥ pass_mean` and `min ≥ pass_min`. On a fail, choose the fix from the issue tags:
-- identity: `fix.edit` with the cast reference, or swap the reference to the best previous pass
+- identity: `fix.identity`, which edits the failed still against the cast reference (`direct.py` does this when the cast has a `ref_image`)
 - composition or framing: re-prompt (rewrite the offending clause, keep the rest)
 - artifacts: seed+1
 
@@ -109,19 +113,21 @@ Stop at `still_retries`. At draft tier, keep the best-scoring attempt and log it
 
 ## 6. Video and continuity
 - Render the video from the approved still (or from the last frame of the `chain_from` shot). Use LTX frames `8n+1`, base sizes in multiples of 32, and strength1 1.0 for static shots and 0.7 otherwise. Stage 2 is always 1.0.
+- On `video.i2v_se` and `video.h3_se`, give an end frame with `chain_from` or `params.last_image`.
 - Measure every render with **shot-qc** (`qa.shot`: freeze, black, cuts, flicker, soft frames, clipping). Static cameras are exempt from the freeze check. A freeze or black flag fails the attempt. **When the measurements and the VLM disagree, the numbers win.**
-- Judge 3 frames (first, mid, last) with still-qa, and retry up to `video_retries` with a new seed.
-- Wan-family graphs (VACE, Fun Camera, S2V) use their sidecar `fps` (16) and 4n+1 frames instead of the LTX 8n+1 at 24 fps. `direct.py` handles this from `workflows/<file>.defaults.json`.
-- **continuity-check** looks at every join (last frame of A vs first frame of B): identity, wardrobe, light direction and screen direction. On a fail, regenerate B, or insert a `transition.flf` at max tier, up to `continuity_regens`.
+- Judge 3 frames (first, mid, last) with still-qa, and retry up to `video_retries` with a new seed. If every attempt fails, the best-scoring one is kept, not the last.
+- Wan-family graphs (VACE, Fun Camera, S2V) use their sidecar `fps` (16) and 4n+1 frames instead of the LTX 8n+1 at 24 fps. H3 graphs use 17k+5 at 24 fps on their own canvas and prompt layout. `direct.py` handles this from `workflows/<file>.defaults.json`.
+- **continuity-check** looks at every join (last frame of A vs first frame of B): identity, wardrobe, light direction and screen direction. On a fail, regenerate B, or insert a `transition.flf` at max tier, up to `continuity_regens`. A generated bridge replaces the last second of A and the first second of B, so the film keeps its length.
 
 ## 7. Audio
-- VO: **voiceover** (Chatterbox), one line per shot, timed to `start_s`.
-- Music: **music-sfx** ACE-Step (`audio.music`) set to the cut length plus 2 s, or the user's track.
-- SFX: Stable Audio (`audio.sfx`) per `shot.sfx`.
+- VO: **voiceover** (Chatterbox), one render per line, placed at its shot's `start_s`. A line up to 15% too long is sped up; anything longer is logged as `narration_overrun`, so shorten the line.
+- Generated sound: LTX-2.5 and H3 clips carry synced audio. Set `video.keep_audio: true` on shots where it should stay in the mix (dialogue, strong natural sound), and leave `narration` empty on those shots.
+- Music: **music-sfx** ACE Music V1 Flash (`audio.music`; `audio.music_ace15` for permissive weights) set to the cut length plus 2 s, or the user's track.
+- SFX: Stable Audio (`audio.sfx`). Set `params.shot` (or `params.at_s`) so the effect lands on its shot.
 - Lip-sync shots use the vocal stem for that shot's window.
 
 ## 8. Assembly
-Run **film-assembly** `assemble.py`: concat or xfade, the LUT grade (standard and above), and a ducked music mix. Run **subtitles-captions** `make_srt.py` to build captions from the manifest narration (or from Whisper ASR on the mix), as a sidecar or burned in. Then exports: `post.reframe` for 9:16 and 1:1, `post.interp` for 60 fps, and `post.upscale` at max tier. Gate `final`.
+Run **film-assembly** `assemble.py`: concat or xfade with every clip cut to its planned length, the LUT grade from `bible.lut` (standard and above), voice, effects and kept clip audio over ducked music, normalised to -14 LUFS. Run **subtitles-captions** `make_srt.py` to build captions from the manifest narration (or from Whisper ASR on the mix), as a sidecar or burned in. Then exports: `post.reframe` for 9:16 and 1:1, `post.interp` for 60 fps, and `post.upscale` at max tier. Gate `final` stops here so the user can watch the cut before the report.
 
 ## 9. Critique and report
 Judge the mid-frame of the final cut, then write `REPORT.md`, which covers:

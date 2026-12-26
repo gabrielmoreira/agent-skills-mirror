@@ -10,6 +10,14 @@ description: Build design and motion as code, with animations, diagrams, and vis
 - **Smallest viable path.** Do the minimum that meets the goal. No speculative architecture.
 - **Durable handoff.** Useful work leaves a readable artifact: a report, a release note, a decision, a PR, an issue, a doc, or a reusable skill.
 
+Design is calibrated by iteration with the operator as sole grader:
+reference opened live, desktop and mobile (390px) screenshots looked
+at before reporting, measured numbers every round, size nudges read
+literally ("too big" scales everything, "only X" touches only X),
+images generated at the container's exact aspect ratio, landed
+values written into DESIGN.md. Method: `.agents/skills/design-engineering`
+Part 5; references: `.agents/skills/design-tools` and `mobbin-design`.
+
 ---
 
 **Note**: This command dispatches the `forge-anything:design-engineer` agent.

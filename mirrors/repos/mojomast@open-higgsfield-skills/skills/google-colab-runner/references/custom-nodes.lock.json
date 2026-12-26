@@ -1,10 +1,10 @@
 {
  "v": 1,
  "read": "2026-10-30",
- "note": "Pinned commits (git ls-remote HEAD on 2026-10-30). The notebook clones each pack and checks out this commit.",
+ "note": "Pinned commits. Node packs: HEAD on 2026-10-30. ComfyUI: 0.50.0 plus fixes, moved forward on 2026-12-25 because the December graphs need it; every graph built only from core, GGUF, KJNodes, VideoHelperSuite and Fill-ChatterBox nodes was re-validated against it. The other packs were not re-tested with this ComfyUI. The notebook clones each pack and checks out this commit.",
  "comfyui": {
   "repo": "https://github.com/comfyanonymous/ComfyUI",
-  "commit": "b5a432157de6b8884f81104cd02926adf4d597e4"
+  "commit": "42fcf290e59d10fc02f0ffeda9a2be8232402b88"
  },
  "packs": {
   "https://github.com/BetaDoggo/comfyui-image-resize-plus": "e9ed2c0a69da0cee1f72bfa55c83ea0b8c37f143",

@@ -166,7 +166,8 @@ Every guest thread is a host thread. TotK assumes Horizon's scheduler: three app
   executable's folder, over FSR 4's inputs; FSR 3.1 runs without it. [dkb-dlss.md](dkb-dlss.md).
 - Ambient occlusion (`ao`, `vk_gtao.c`, off by default): before the game's upscaler dispatch reads its input, a
   horizon-based occlusion from the scene depth and the camera block noted for the temporal upscalers is multiplied
-  into that input, so the HUD is left alone and DLSS or FSR scale the occluded picture.
+  into that input, so the HUD is left alone and DLSS or FSR scale the occluded picture. The wardrobe moves the finished
+  picture sideways after drawing it; `note_scene_moved` (`vk_exec_draw.c`) finds that draw and the occlusion follows.
 - Occlusion queries never block the CPU; a result that is not ready counts as visible.
 - ASTC textures are uploaded as they are where the device reports `textureCompressionASTC_LDR`, and decoded by a compute shader everywhere else (`vk_astc.c`, `DKB_ASTC`). The CPU decoder (`tex_astc*.c`) is the fallback and the test oracle.
 - Draw state. A draw whose program, bound state and textures repeat reuses the previous draw's shaders and skips rebuilding its descriptor sets; descriptor sets are written through update templates (`vk_exec_draw.c`, `vk_pipeline.c`).

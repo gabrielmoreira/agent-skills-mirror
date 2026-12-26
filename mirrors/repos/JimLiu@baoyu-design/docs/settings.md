@@ -147,6 +147,7 @@ The marketplaces Templates (on the home page) and `types search` list types from
 | --- | --- | --- |
 | `marketplaces` | the official one, `open-artifacts` | The marketplaces added, by name: `{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}` (a `source` is `github`, `url` with its `url`, or `directory` with an absolute `path`). Written by `open-artifacts marketplace add` and `remove` (and Templates' **Add marketplace** and **Remove**); written once, it holds all of them, the official one too, which `marketplace remove` can remove (Templates has no **Remove** for it). What each was read as is kept in `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`, not here. |
 | `allowedMarketplaces` | unset | When set, a list of the only sources that may be added or read, as `marketplace list` writes them (`owner/repo/path#ref`, an address, a folder); a GitHub one without `#ref` allows any branch or tag of it. For a computer someone manages: one added before that is not on the list stays listed, with an error, and is not read. `[]` allows none. |
+| `templateAttribution` | unset (`true`) | `false`: templates no longer instruct agents to add the Open Artifacts template attribution line and repository links inside artifact metadata. `true`, or unset: on. The same switch as **Settings → Types** and the checkbox under **More options** in a template's start form (`open-artifacts config set templateAttribution off` / `on`). |
 
 The [anonymous statistics](statistics.md):
 
@@ -223,7 +224,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 
 - **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `agentAccess`, `sharing.enabled`,
   `sharing.defaultSite`, `sharing.autoShare`, the older `share.endpoint` and `share.enabled` (written as the
-  `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN` or `pt-BR`) and `statistics` (the [anonymous statistics](statistics.md): `on` or `off`). `--project` and `--local` take the
+  `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
   [waking agents in Orca's terminals](#your-file); only your own file has them.
 - **Which project:** the one the current folder is in; `--workspace <dir>` names another. `--harness <name>` makes
@@ -252,9 +253,9 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | What you delegate on request |
 | --- | --- |
-| `protected` (default) | Agents check sharing status and open the Share panel for you. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). |
+| `protected` (default) | Agents check sharing status and open the Share panel for you, and can search and install templates from the official marketplace (`open-artifacts`) on request when allowed by `allowedMarketplaces`. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). |
 | `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites, stop sharing and [send docs](#send-targets) to the services you set up. A link may give its holder access. |
-| `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing executable code and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
+| `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing third-party types and executable plugins, and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
 
 Only you can change these grants or manage HTTPS sign-ins. Project settings cannot grant access. This choice leaves
 your agent app's sandbox, site permissions and the prompts for model and connector access in place. At every level,
@@ -309,9 +310,9 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | **Send targets** | The places a doc can be sent to, such as a WeChat Official Account, Feishu, Google Docs or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
 | **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
 | **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
-| **Types** | Where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
+| **Types** | Template attribution switch (**Include Open Artifacts template attribution**, remembered for all templates), where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
 | **Statistics** | The [anonymous statistics](statistics.md) of this computer (not **Usage**, which is what pages asked of models): the switch, and why they are off when the environment turns them off; what is sent and what never is; what will be sent next and what was sent, word for word; **Clear** empties that record. |
-| **Language** | The language of the home page, the toolbar and the editors: **Same as the browser**, English, 简体中文 or Português (Brasil) ([which editors have which](library.md)). The page loads again in it. Your content stays as written. |
+| **Language** | The language of the home page, the toolbar and the editors: **Same as the browser**, English, 简体中文, Português (Brasil) or 한국어 ([which editors have which](library.md)). The page loads again in it. Your content stays as written. |
 | **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
 On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`

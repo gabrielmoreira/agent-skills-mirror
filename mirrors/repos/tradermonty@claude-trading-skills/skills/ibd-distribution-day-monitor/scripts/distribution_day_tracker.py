@@ -25,6 +25,7 @@ from models import DDRecord, DistributionDayRule
 
 EPSILON = 1e-12
 D25_PRIOR_SESSIONS = 50
+STALLING_TOLERANCE = 1e-9  # boundary tolerance on the max-gain comparison
 
 
 def detect_distribution_days(
@@ -59,7 +60,12 @@ def detect_distribution_days(
 
         pct_change = today["close"] / yesterday["close"] - 1
         volume_up = today["volume"] > reference["volume"]
+        kind = None
         if pct_change <= rule.min_decline_pct + EPSILON and volume_up:
+            kind = "distribution"
+        elif rule.stalling_dd and volume_up and _is_stalling(today, pct_change, rule):
+            kind = "stalling"
+        if kind is not None:
             volume_change_pct = today["volume"] / reference["volume"] - 1
             records.append(
                 DDRecord(
@@ -79,9 +85,38 @@ def detect_distribution_days(
                         if reference_basis == "previous_full_session"
                         else None
                     ),
+                    kind=kind,
                 )
             )
     return records, skipped
+
+
+def _positive_number(value: object) -> bool:
+    """Require a finite positive JSON number, excluding booleans and numeric strings."""
+    if type(value) not in (int, float):
+        return False
+    try:
+        return value > 0 and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def _is_stalling(today: dict, pct_change: float, rule: DistributionDayRule) -> bool:
+    """A day that is not a normal DD: no decline beyond the DD threshold, a gain of at most
+    stalling_max_gain_pct, and (optionally) a close in the lower half of a valid range.
+    The caller has already checked that volume is strictly above the previous session."""
+    if pct_change <= rule.min_decline_pct + EPSILON:
+        return False
+    if pct_change > rule.stalling_max_gain_pct / 100 + STALLING_TOLERANCE:
+        return False
+    if not rule.stalling_require_lower_half:
+        return True
+    high, low, close = today.get("high"), today.get("low"), today["close"]
+    if not (
+        _positive_number(low) and _positive_number(high) and low <= close <= high and low < high
+    ):
+        return False
+    return (close - low) / (high - low) < 0.5
 
 
 def enrich_records(
@@ -96,9 +131,7 @@ def enrich_records(
         # --- Display: high_since includes DD day (history[0 : k+1]) ---
         sessions_on_or_after_dd = effective_history[0 : k + 1]
         valid_highs = [
-            row["high"]
-            for row in sessions_on_or_after_dd
-            if row.get("high") is not None and row["high"] > 0
+            row["high"] for row in sessions_on_or_after_dd if _positive_number(row.get("high"))
         ]
         r.high_since = max(valid_highs) if valid_highs else r.close
 
@@ -155,7 +188,7 @@ def _complete_d25_history(history: list[dict], rule: DistributionDayRule) -> boo
     if days[: reference + 1] != list(schedule.index.date[::-1]):
         return False
     for i, row in enumerate(history[: reference + 1]):
-        if not _has_valid_volume(row) or isinstance(row["volume"], bool):
+        if not _has_valid_volume(row):
             return False
         if i <= oldest and not _has_valid_detection_pair(row, history[i + 1]):
             return False
@@ -203,18 +236,14 @@ def _has_valid_detection_pair(today: dict, yesterday: dict) -> bool:
     for row in (today, yesterday):
         for key in ("close", "volume"):
             v = row.get(key)
-            if v is None or v <= 0:
+            if not _positive_number(v):
                 return False
     return math.isfinite(today["close"] / yesterday["close"] - 1)
 
 
 def _has_valid_volume(row: dict) -> bool:
     """A volume reference must be a positive finite number."""
-    value = row.get("volume")
-    try:
-        return value is not None and math.isfinite(value) and value > 0
-    except TypeError:
-        return False
+    return _positive_number(row.get("volume"))
 
 
 def _find_invalidation_event(
@@ -249,7 +278,7 @@ def _find_invalidation_event(
     for event_index in range(dd_index - 1, min_event_index - 1, -1):
         row = effective_history[event_index]
         trigger_value = row.get(source)
-        if trigger_value is None or trigger_value <= 0:
+        if not _positive_number(trigger_value):
             continue
         if trigger_value >= threshold:
             return {

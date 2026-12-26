@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `inkeep/open-knowledge` — 26 default patterns, 4 followed patterns, 14 file(s) materialized.
+Mirror of `inkeep/open-knowledge` — 26 default patterns, 5 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -17,7 +17,7 @@ Mirror of `inkeep/open-knowledge` — 26 default patterns, 4 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
+| Followed pats | 5 |
 | Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
@@ -55,6 +55,7 @@ Mirror of `inkeep/open-knowledge` — 26 default patterns, 4 followed patterns, 
 - `PRECEDENTS.md`
 - `lint-plugins/no-comments/README.md`
 - `CONTRIBUTING.md`
+- `.changeset/README.md`
 
 ## File Index
 
@@ -62,16 +63,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.changeset/README.md`](.changeset/README.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`docs/src/app/llms.txt/route.test.ts`](docs/src/app/llms.txt/route.test.ts) |
-| 4 | ✓ | [`docs/src/app/llms.txt/route.ts`](docs/src/app/llms.txt/route.ts) |
-| 5 | ✓ | [`lint-plugins/ok-rules/README.md`](lint-plugins/ok-rules/README.md) |
-| 6 | ✓ | [`packages/cli/README.md`](packages/cli/README.md) |
-| 7 | ✓ | [`packages/server/assets/skills/discovery/SKILL.md`](packages/server/assets/skills/discovery/SKILL.md) |
-| 8 | ✓ | [`packages/server/assets/skills/write-skill/SKILL.md`](packages/server/assets/skills/write-skill/SKILL.md) |
-| 9 | ✓ | [`patches/just-bash/README.md`](patches/just-bash/README.md) |
-| 10 | ✓ | [`scripts/linux-repo/README.md`](scripts/linux-repo/README.md) |
+| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 2 | ✓ | [`docs/src/app/llms.txt/route.test.ts`](docs/src/app/llms.txt/route.test.ts) |
+| 3 | ✓ | [`docs/src/app/llms.txt/route.ts`](docs/src/app/llms.txt/route.ts) |
+| 4 | ✓ | [`lint-plugins/ok-rules/README.md`](lint-plugins/ok-rules/README.md) |
+| 5 | ✓ | [`packages/cli/README.md`](packages/cli/README.md) |
+| 6 | ✓ | [`packages/server/assets/skills/discovery/SKILL.md`](packages/server/assets/skills/discovery/SKILL.md) |
+| 7 | ✓ | [`packages/server/assets/skills/write-skill/SKILL.md`](packages/server/assets/skills/write-skill/SKILL.md) |
+| 8 | ✓ | [`patches/just-bash/README.md`](patches/just-bash/README.md) |
+| 9 | ✓ | [`scripts/linux-repo/README.md`](scripts/linux-repo/README.md) |
+| 10 | → | [`.changeset/README.md`](.changeset/README.md) |
 | 11 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 12 | → | [`lint-plugins/no-comments/README.md`](lint-plugins/no-comments/README.md) |
 | 13 | → | [`PRECEDENTS.md`](PRECEDENTS.md) |

@@ -16,14 +16,13 @@ import sys
 import yaml
 
 rules = {
-    "command returns only the first review": "The command itself brings back only the first review; following the rest is your job (below).",
-    "first review without defects is finished": "The first review says no defect: the pair is finished.",
-    "first review with defects is unfinished": "The first review lists defects: the pair is not finished.",
-    "ask reviewer with reach call": 'To learn where it stands, ask the reviewer: `sno reach call <reviewer address> "In one line: is your latest review of the fixed files clean, or what is still open?" --timeout 120`.',
-    "zero exit confirms receipt only": "Exit 0 only means the reviewer received the question; it is not a promise that it answered. Only an explicit answer from the reviewer to this question counts.",
-    "any exit without answer means unknown state": "With any exit code, if the output holds no such answer, say the state is unknown and give the two `view:` lines.",
+    "look up work by its reference": "Run `sno reach pair --status <task-reference>` from any conversation on this computer.",
+    "findings keep the review open": "`running` with findings means the review is open.",
+    "completion needs recorded results": "Report the task complete only when the current assignments show completion and give the deliverable paths.",
+    "recover the interrupted role": "open the saved progress file for the interrupted role.",
+    "preserve task and reply destination": "Carry the original work, card and reply destination into the receiver assignment.",
+    "send new work to the replacement": "tell the other member of the pair the new address before it sends any new review request or fix.",
     "report delivery failure without restarting pair": "`pair assign <address>: delivery failed`: both agents started but one of them did not get its assignment, and the command stops without waiting for a review. Report the line as printed, check both addresses with `sno reach seats --json` and `sno reach watch`, and do not start the pair again.",
-    "reviewer confirms clean after defects": "After a first review that listed defects, report the work as reviewed clean only when the reviewer's own answer says so.",
     "approval prompts off and explicit request": "Both agents run with approval prompts off. Start a pair only when the person asked for one. If you are proposing it yourself, say that the two agents will act without asking and wait for a yes.",
     "self-contained task without conversation": "Write the task as one self-contained string. The two agents are new: they have none of this conversation.",
     "task must not begin with hyphen": "The command takes exactly one nonblank task string, and the string must not begin with `-`: a task copied from a list as `- fix the login` is read as an option and refused. Start it with a word.",
@@ -34,7 +33,7 @@ rules = {
     "an agent stopped at a first-run question": "a window that has closed, or stands at a folder-trust, sign-in or first-run question, never took its task. That question is the person's to answer: ask them to open that agent once in this folder, answer it and exit.",
     "no additional reviewer during fixes": "Do not start a third reviewer and do not run `peer-review` on the same change while the pair is still exchanging fixes.",
     "missing sno means install Sno Station": "If the `sno` command itself is missing, Sno Station is not installed: stop and point the person to its install instructions at https://github.com/sno-ai/agent-skills#all-skills-with-sno-station.",
-    "missing pair means update Reach": "If `sno` runs but `pair` is not a known verb, its Reach program is older than required and `sno setup` updates it.",
+    "missing status means update Reach": "If `sno` runs but the help does not list `--status`, its Reach program is older than required and `sno setup` updates it.",
     "do not imitate the pair in either case": "In both cases do not imitate the pair by hand.",
     "relay unavailable agent reasons": "`no different-vendor pair available; no agents started`: report the agents and reasons printed by the command.",
 }
@@ -66,9 +65,9 @@ def check(path):
     checks = {
         "name is tag-team": header.get("name") == "tag-team",
         "nonblank description": isinstance(description, str) and bool(description.strip()),
-        "reach minimum version 2.7": isinstance(programs, list) and any(
+        "reach minimum version 2.12": isinstance(programs, list) and any(
             isinstance(item, dict) and item.get("name") == "reach"
-            and item.get("min_version") == "2.7" for item in programs
+            and item.get("min_version") == "2.12" for item in programs
         ),
         "required shell slot": isinstance(harness, list) and any(
             isinstance(item, dict) and item.get("slot") == "4.shell"

@@ -8,6 +8,80 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.37.1] - 2026-12-25
+
+A comment sent on a site says when the agent’s session is closed and offers ways to go on, official templates install themselves when you ask for one, and text is set better in every type.
+
+### Added
+
+- Comments: where the agent’s session is not listening (its app was closed, say), the comment offers to open that session or to hand the artifact to another one. On a site the owner gets **Open its session on your computer** and, where the app allows it, a new session there with the message filled in, also in the Ask pane. See [docs/agent-guide.md](docs/agent-guide.md).
+- Claude Code sessions open in Claude Desktop from an artifact’s page.
+- Templates: `/open-artifacts <template>` and a template’s address install an official template that is not on this computer yet, and the agent starts using it. Templates of other marketplaces are still installed by you. See [docs/templates.md](docs/templates.md).
+- Templates: an artifact made from a template credits Open Artifacts and the template, with links to their repositories, in its metadata block or credit line. Turn it off under **More options** in a start form, in **Settings → Types** or with `open-artifacts config set templateAttribution off`.
+- Custom types: a `boolean` input can be on by default (`"default": true`), and `{{^id}}…{{/id}}` in a start prompt keeps its words only when that input is empty or off. See [docs/custom-types.md](docs/custom-types.md).
+
+### Changed
+
+- Agents with the default permissions may install templates from the official marketplace when you ask for one. `allowedMarketplaces` and removing the marketplace still rule it out. See [docs/settings.md](docs/settings.md).
+- Docs: new font stacks, line heights and spacing for Latin and Chinese, Japanese or Korean text, with space between the two scripts added on screen and in HTML and PDF exports.
+- Slides, Design, Design systems, Dashboards, Sheets, Whiteboard and Motion use the same font stacks and spacing between scripts; a design system’s own typography comes first.
+
+### Fixed
+
+- Comments: one sent while a script the agent runs calls the command line is no longer lost; it waits for the session’s hooks. Claude Code also gets the messages that arrive with `ShowArtifact`.
+- A published artifact’s page no longer says “Waiting for the agent” for as long as the owner’s computer is connected when no session there listens. The page follows each change without a reload.
+- A site names the agent that has the artifact (Claude) instead of the computer (Open Artifacts daemon).
+- Docs: choosing **Comment** from a chart’s, widget’s or block’s menu keeps your typing in the comment box, not in the document.
+- Docs: a selected chart is outlined without its caption.
+
+### Integrators
+
+- Link: a site whose `hello` has `features.agents` is told who has each published artifact and whether a message starts a turn there (`POST link.agents`), with no session id, title or model. `artifacts.open_session` on the site reaches the owner’s computer as an `agent-session` event. Older hosts and daemons work as before. See [docs/integrating/wake.md](docs/integrating/wake.md).
+- Shell messages: `chrome_hello.agentWaiting` carries the words and choices a comment shows while nothing listens. Pages behave as before without it.
+- Harness profiles: the Claude Code profile has `openSession` (`claude://resume`).
+- `quickstart` answers `official_templates`, and installs an official template named exactly by `type`; `publish` does so for a `type_url`.
+- MCP results carry waiting messages in `structuredContent.messages` as well as in `content`. A tool call with `take: false` leaves them for the session’s hooks, which is what the command line does.
+- Templates: `publish`, `adopt` and `read` results name `open_artifacts_repository` and, when known, `repository` in `template`, unless template attribution is off.
+
+## [0.37.0] - 2026-12-25
+
+Choose which agent session gets a comment, put live artifacts on slides, install Open Artifacts as a web app, use it in Korean, and sign Desktop in to sites with their own sign-in.
+
+### Added
+
+- Comments: the agent’s name beside **Send to** is a menu with the session that has the artifact, the other sessions on this computer, and the agent apps for a new one, with its model where the app lists them. Nothing moves until the comment is sent. See [docs/agent-guide.md](docs/agent-guide.md).
+- Slides: put another artifact on a slide as a live frame, found by name or by pasting its link. It plays, turns its pages and is edited in place, and is a picture in print, PDF and PowerPoint.
+- Slides: edit a chart and its data in the properties panel, give a slide a look (background and ink together), drag selected words, continue numbering across paragraphs and put a text box in columns.
+- Slides on a phone or tablet: pan, zoom and pick up elements on the stage and swipe between slides. A phone opens a deck into the show, and the screen stays awake while you present.
+- Install a site or your local Open Artifacts as a web app (PWA) with its own icon. When the server can’t be reached, the page says why and opens again by itself ([#216](https://github.com/openartifactsai/open-artifacts/issues/216), thanks [@YIDAISZ](https://github.com/YIDAISZ)).
+- Korean (ko) for the home page, settings, the Shell, Docs and Sheets ([#215](https://github.com/openartifactsai/open-artifacts/issues/215), thanks [@mysoniw](https://github.com/mysoniw)).
+- Jump from an artifact’s page to the session that owns it (a Codex thread, or the Antigravity app), and see it working as soon as Desktop starts it.
+- Desktop: sign in to a site that uses its own provider (OAuth, OIDC or a plugin) in your system browser.
+- Claude Code in the desktop app: ShowArtifact shows a picture of the artifact’s first page.
+
+### Changed
+
+- Templates: in the start form, **What to make** and optional choices start as **Auto**, which leaves the choice to the agent and out of the prompt.
+- WeChat drafts take a title of up to 64 characters and a body of up to 50,000.
+- Slides: the slide menu is regrouped, with a **Move** side menu, and a right click no longer changes the slide in view. A slide can hold up to 5,000 elements.
+- Slides: PowerPoint files keep more: narration and other sounds, videos, picture outlines and equations.
+- Slides: `check` warns about a script in a slide instead of refusing the deck, reads a deck that names no `format` slide by slide, and says which limit a slide is over.
+- Editors: closing a dialog or menu gives the keyboard back to where it was, and focus rings and find marks show in every theme.
+
+### Fixed
+
+- Comments: with no Claude Code session listening, the page asks you to send it a message instead of saying “Waiting for the agent”.
+- Comments: a session that has just taken an artifact over is no longer reported as missing.
+- Antigravity: adopting an artifact no longer leaves its session shown as offline.
+- A type’s own server serves the `apple-touch-icon` its page declares.
+
+### Integrators
+
+- Shell messages: a Shell can let the person choose the session for a comment (`chrome_hello.agentTarget`, `agent_target`, `agent_target_r`, `agent_target_ev`). Pages behave as before without it.
+- Shell messages: a live card sends its parent `embed_turn` with the slide it shows, and `#slide-3` and `#slide3` now open a slide too.
+- Harness profiles: `openSession` (a deep link or a macOS bundle id) opens an owner session; the Codex and Antigravity profiles have it. `harnesses` says what each app calls its agent (`agentName`).
+- An app that wakes only through what each session runs (hooks, no adapter or `nudge`, no `wakesIdle`) is now reported per session. A monitor that reads the event stream names its session with `?monitor=`.
+
 ## [0.36.0] - 2026-12-24
 
 Start a template from its card and hand it to an agent, host a site on Azure, and more in Design, Design systems, Dashboards and Whiteboard.
@@ -1874,6 +1948,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.37.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.37.0...v0.37.1
+[0.37.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.2...v0.35.0
 [0.34.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.34.1...v0.34.2

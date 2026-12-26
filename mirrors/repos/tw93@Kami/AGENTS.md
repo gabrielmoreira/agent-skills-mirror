@@ -48,7 +48,7 @@ Only the entries whose role is not obvious from the filename:
 
 - `SKILL.md` - skill routing plus the document-side build and verify commands.
   `CHEATSHEET.md` - quick design reference. Both ship inside the package.
-- `references/design.md`, `writing.md`, `production.md`, `diagrams.md` - full specs.
+- `references/design.md` (core + print), `design-web.md` (landing pages, docs, dashboards, responsive checks), `design-deck-social.md` (slides, social cards), `writing.md`, `production.md`, `diagrams.md` - full specs.
   `production.md` Part 4 is the single source of truth for render failures, their
   verified causes, and their fixes; add pitfalls there, not here.
   `docs/release.md` - release notes, release flow, demo screenshot regeneration.
@@ -240,7 +240,7 @@ python3 scripts/mermaid_normalize.py raw.svg -o clean.svg
   positioning claims move together across pages, metadata, AI files, and download
   links. Do not leave a site-only analytics or tracking change contradicting the
   "no analytics" copy elsewhere.
-- Landing or documentation-site work follows `references/design.md` Section 11 «Landing
+- Landing or documentation-site work follows `references/design-web.md` «Landing
   Page (screen-first)»: its «Documentation site» subsection for the doc shell (sidebar
   rail, on-this-page TOC, borderless prev/next pager), then the «Responsive
   screenshot verification» subsection that closes the section (breakpoint, tablet, and baseline screenshots
@@ -406,7 +406,7 @@ Applies before handing off any user-visible typeset deliverable (rendered PDF,
 - Split the work: `python3 scripts/build.py --check-orphans <pdf>` and
   `--check-density <pdf>` catch PDF orphans and sparse pages deterministically; the
   manual pass covers what they cannot see, near-wrap and premature-wrap states inside
-  a page, plus non-PDF surfaces (README and the responsive matrix in `references/design.md`).
+  a page, plus non-PDF surfaces (README and the responsive matrix in `references/design-web.md`).
 - One confirmed defect means a whole-document sweep for that class, not a single-spot fix. Check container geometry and forced breaks before shortening copy; preserve
   facts and approved wording. Do not shrink type to dodge a wrap; deliberate layout
   changes must re-pass `python3 scripts/build.py --check` and the page-count
@@ -455,7 +455,7 @@ in one verdict. This section covers the maintenance side only.
 - Public site or AI visibility changes: check `site/index*.html`, README,
   `site/llms.txt`, `site/robots.txt`, `site/sitemap.xml`, JSON-LD, FAQ, install links, and download links
   together, then serve the page and verify the responsive matrix in
-  `references/design.md` per locale.
+  `references/design-web.md` per locale.
 
 ## Fonts
 

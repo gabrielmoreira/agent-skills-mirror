@@ -8,8 +8,8 @@
 
 ## Key features
 
-- **Multi-theme design tokens with WCAG contrast checks**: Manage `color` (multiple themes like Light/Dark with automatic contrast inspection), `type` (font files, families, text style groups), `spacing`, `radius`, `shadow`, and custom token families (`opacity`, `zIndex`, `motion`, …) in `project/tokens.json`.
-- **Living brand book**: Author `project/README.md` plus up to 24 extra Markdown guideline sections, topped by a live visual cover (`components/Cover/preview.html`).
+- **Multi-theme design tokens with WCAG contrast checks**: Manage `color` (multiple themes like Light/Dark with automatic contrast inspection), `type` (font files with optional `features`, `unicodeRange`, and `sizeAdjust` for optical multi-script calibration, families, text style groups), `spacing`, `radius`, `shadow`, and custom token families (`opacity`, `zIndex`, `motion`, …) in `project/tokens.json`.
+- **Living brand book**: Author `project/README.md` plus up to 24 extra Markdown guideline sections (rendered with tuned measure, heading proximity, tabular tables, and CJK–Latin autospacing), topped by a live visual cover (`components/Cover/preview.html`).
 - **Component previews.** Pair `components/<Comp>/preview.html` with the component's `README.md` and TypeScript props. Plain HTML cards work without a bundle. Interactive components can load a local bundle and its dependencies. With reduced motion enabled, the editor shows still previews of animated SVGs and keeps the original files.
 - **Your own pages.** An HTML file you write in `project/` (`guides/voice.html`) gets a section and a sidebar row of its own, shown live. A component outside the bundle can also have its own section when its preview starts with a `page` marker. A `<!-- @dsCard name="Voice" group="Guides" subtitle="…" width=1280 height=720 -->` comment near the top names the page, groups it and sets its size. Without a group, the sidebar groups pages by their top folder. Links between pages open the corresponding section.
 - **Organized brand asset library**: Group logos, icons, illustrations, videos, and PDFs under `project/assets/<Group>/` with configurable tile sizes (`xl` to `xs`).

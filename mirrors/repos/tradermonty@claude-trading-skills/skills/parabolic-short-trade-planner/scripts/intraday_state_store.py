@@ -21,20 +21,21 @@ from pathlib import Path
 
 def state_path(state_dir: str | Path, plan_id: str, as_of: str) -> Path:
     """Where today's per-plan state file lives."""
-    safe_plan_id = plan_id.replace("/", "_")  # defensive
+    safe_plan_id = plan_id.replace("/", "_").replace("\\", "_")  # defensive
     return Path(state_dir) / f"intraday_{safe_plan_id}_{as_of}.json"
 
 
 def load_state(state_dir: str | Path, plan_id: str, as_of: str) -> dict | None:
     """Read today's state for this plan, or ``None`` if no run has
-    persisted one yet."""
+    persisted a readable one yet."""
     p = state_path(state_dir, plan_id, as_of)
     if not p.exists():
         return None
     try:
-        return json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        state = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError, RecursionError):  # ValueError: invalid UTF-8 or JSON
         return None
+    return state if isinstance(state, dict) else None
 
 
 def save_state(

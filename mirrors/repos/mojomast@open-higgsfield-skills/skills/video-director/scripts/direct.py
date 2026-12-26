@@ -9,6 +9,7 @@ run resumes where it stopped. Steps whose status is "done" are skipped.
   python direct.py routes                              # parsed routing table
   python direct.py validate manifest.json              # schema + routing + LTX/caps rules
   python direct.py tier manifest.json                  # pick draft/standard/max from VRAM, preflight, budget
+  python direct.py licenses manifest.json              # licence terms of the planned routes, and what gets skipped
   python direct.py run manifest.json --dry-run         # print the full plan; NO network, NO subprocess
   python direct.py run manifest.json --url $COMFY_URL  # execute (resumable)
   python direct.py approve manifest.json plan          # pass a human gate (bible|plan|spend|final)
@@ -24,23 +25,26 @@ SKILL = os.path.dirname(HERE)
 SKILLS = os.path.dirname(SKILL)
 ROUTING = os.path.join(SKILL, "references", "routing.md")
 SCHEMA = os.path.join(SKILL, "references", "manifest.schema.json")
+LICENSES = json.load(open(os.path.join(SKILL, "references", "model-licenses.json")))
+LUTS = os.path.join(SKILLS, "camera-lens-lut", "assets", "comfyui-backlot", "luts")
 
 # Tier presets. width/height are the LTX two-pass *base* latent (final = 2x).
 TIERS = {
-    "draft":    {"min_vram": 16, "still_route": "still.flux2_4b", "still_wh": (1024, 576), "video_wh": (512, 288),
+    "draft":    {"min_vram": 16, "still_route": "still.klein", "video_route": "video.i2v", "still_wh": (1024, 576), "video_wh": (512, 288),
                  "caps": {"still_retries": 1, "still_variants": 1, "video_retries": 0, "continuity_regens": 0, "pass_mean": 3.0, "pass_min": 2},
                  "transition": "transition.cut", "upscale": False, "grade": False},
-    "standard": {"min_vram": 24, "still_route": "still.klein", "still_wh": (1280, 704), "video_wh": (640, 352),
+    "standard": {"min_vram": 24, "still_route": "still.klein", "video_route": "video.i2v", "still_wh": (1280, 704), "video_wh": (640, 352),
                  "caps": {"still_retries": 2, "still_variants": 1, "video_retries": 1, "continuity_regens": 1, "pass_mean": 3.5, "pass_min": 3},
                  "transition": "transition.cut", "upscale": False, "grade": True},
-    "max":      {"min_vram": 40, "still_route": "still.klein_base", "still_wh": (1280, 704), "video_wh": (768, 448),
+    "max":      {"min_vram": 40, "still_route": "still.klein_base", "video_route": "video.dfr", "still_wh": (1280, 704), "video_wh": (768, 448),
                  "caps": {"still_retries": 3, "still_variants": 2, "video_retries": 2, "continuity_regens": 2, "pass_mean": 4.0, "pass_min": 3},
                  "transition": "transition.flf", "upscale": True, "grade": True},
 }
 ORDER = ["draft", "standard", "max"]
 # Seconds per render on a 24 GB-class GPU. PLACEHOLDER ASSUMPTIONS (unverified); override in manifest.cost.rates_s_per_render.
 RATES = {"still": 20, "still.klein_base": 70, "still-fix": 30, "video": 180, "video@max": 420, "video@draft": 90,
-         "qa": 8, "audio": 40, "post": 240, "transition": 360, "vfx": 300, "video-fix": 300}
+         "qa": 8, "audio": 40, "post": 60, "transition": 360, "vfx": 300, "video-fix": 300}
+TRANSITION_S = 2  # length of a generated bridge between two shots
 STATIC = re.compile(r"\b(static|locked|tripod|still camera|no camera move)\b", re.I)
 
 
@@ -115,15 +119,44 @@ def check_routes(routes):
     return errs
 
 
+def license_check(rid, brief):
+    """(blocked, notes) for a route under this brief. Territory-limited weights are blocked until the territory is stated."""
+    blocked, notes = [], []
+    where = (brief.get("territory") or "").upper(); where = "GB" if where == "UK" else where
+    for fam in LICENSES["routes"].get(rid, []):
+        f = LICENSES["families"][fam]; ex = f.get("excluded_territories", [])
+        if ex and not where: blocked.append(f"{f['name']}: not licensed in {', '.join(ex)}; set brief.territory (where you work and publish) to use it")
+        elif where in ex or ("EU" in ex and where in LICENSES["eu"]): blocked.append(f"{f['name']}: not licensed in {where}")
+        if brief.get("commercial_use"):
+            cap, rev = f.get("revenue_cap_usd"), brief.get("annual_revenue_usd")
+            if f["commercial"] == "no": blocked.append(f"{f['name']}: non-commercial weights")
+            elif f["commercial"] == "cap" and rev is not None and rev >= cap: blocked.append(f"{f['name']}: free commercial use ends at ${cap:,} annual revenue")
+            elif f["commercial"] == "cap" and rev is None: notes.append(f"{f['name']}: commercial use is free only below ${cap:,} annual revenue ({f['license']})")
+    return blocked, notes
+
+
+def reachable(routes, m):
+    """Every route this manifest can end up using: planned routes, the driver's own repairs, tier steps and all fallbacks."""
+    ids = [r for t in ORDER[:ORDER.index(m["tier"]) + 1] for r in (TIERS[t]["still_route"], TIERS[t]["video_route"], TIERS[t]["transition"])]
+    ids += ["fix.identity"] + (["post.upscale"] if TIERS[m["tier"]]["upscale"] else [])
+    for s in m["shots"]: ids += [s["still"]["route"], s["video"]["route"]] + [x["route"] for x in s.get("extra", [])]
+    au = m["audio"]; ids += [au[k]["route"] for k in ("voiceover", "music") if isinstance(au.get(k), dict)]
+    ids += [x["route"] for x in au.get("sfx", []) + m.get("post", [])]
+    out = []
+    for rid in ids:
+        while rid in routes and rid not in out: out.append(rid); rid = routes[rid]["fallback"]
+    return out
+
+
 def resolve(routes, rid, m):
-    """Follow fallbacks until preflight says a route is ready (unknown = assume ready)."""
+    """Follow fallbacks until a route is licensed for this brief and preflight says it is ready (unknown = assume ready)."""
     ready = m["target"].get("preflight", {}).get("ready", {})
     seen = []
     while rid and rid != "-" and rid not in seen:
         seen.append(rid)
         r = routes.get(rid, {})
         ui_only = r.get("workflow") == "-" and r.get("stage") in ("still", "still-fix", "video", "video-fix", "vfx", "post", "transition")
-        if ready.get(rid, True) and not ui_only:
+        if ready.get(rid, True) and not ui_only and not license_check(rid, m["brief"])[0]:
             return rid, seen
         rid = routes[rid]["fallback"]
     return None, seen
@@ -188,6 +221,8 @@ def rules(m, routes):
                 need = [r for r in ("video", "audio") if r in routes[j["route"]]["inputs"] and r != "image"
                         and not (r == "audio" and j["route"].startswith("video.lipsync"))]
                 miss = [r for r in need if not (j.get("params") or {}).get(r)]
+                if "last_image" in routes[j["route"]]["inputs"] and not s.get("chain_from") and not (j.get("params") or {}).get("last_image"):
+                    errs.append(f"{s['id']}.video: route {j['route']} needs an end frame: set chain_from or params.last_image")
                 if miss: errs.append(f"{s['id']}.video: route {j['route']} needs params {miss} (control clip / audio stem)")
         v = s["video"]
         if routes.get(v["route"], {}).get("skill") in ("ltx25-image-to-video", "lip-sync", "one-take-vfx", "shot-transitions", "ltx-iclora-utils") and not sidecar(routes[v["route"]]):
@@ -204,6 +239,35 @@ def rules(m, routes):
 # ---------------------------------------------------------------- planning helpers
 def frames_for(dur, fps):
     return 8 * math.ceil(dur * fps / 8) + 1
+
+
+def frames_lattice(dur, fps, rule="8n+1", least=0):
+    """Smallest legal frame count covering dur seconds. Rules: 8n+1 (LTX), 4n+1 (Wan), 17k+5 (MiniMax H3)."""
+    step, off = map(int, re.fullmatch(r"(\d+)[nk]\+(\d+)", rule).groups())
+    return max(step * max(0, math.ceil((dur * fps - off) / step - 1e-9)) + off, least) if step == 17 else step * math.ceil(dur * fps / step) + off
+
+
+def fit_model(j, sc, shot, aspect):
+    """Apply a graph's sidecar to a video job: its own fps, frame lattice, native canvas, prompt layout and duration text."""
+    if sc.get("fps"):
+        j["fps"] = sc["fps"]; j["frames"] = frames_lattice(shot["duration_s"], sc["fps"], sc.get("frame_rule", "8n+1"), sc.get("min_frames", 0))
+    if sc.get("sizes"): j["width"], j["height"] = sc["sizes"].get(aspect, sc["sizes"]["16:9"])
+    if sc.get("duration_placeholder"):
+        j.setdefault("params", {}).setdefault(sc["duration_placeholder"], str(max(2, round(shot["duration_s"]))))
+
+
+def model_prompt(prompt, sc, shot, end_s=0.0):
+    """Some models read a fixed prompt layout. A prompt that already uses it (contains prompt_marker) is left alone."""
+    if not sc.get("prompt_template") or sc.get("prompt_marker", "\0") in prompt: return prompt
+    return sc["prompt_template"].replace("{sound}", shot.get("sfx") or "Quiet natural ambience of the scene.").replace("{end}", f"{end_s:.2f}").replace("{prompt}", prompt)
+
+
+def sfx_start(m, fx):
+    """Where an effect lands: params.at_s, or the start of params.shot (plus params.offset_s)."""
+    p = fx.get("params", {})
+    if p.get("at_s") is not None: return float(p["at_s"])
+    sh = next((x for x in m["shots"] if x["id"] == p.get("shot")), None)
+    return (sh["start_s"] if sh else 0.0) + float(p.get("offset_s", 0))
 
 
 def apply_tier(m):
@@ -235,8 +299,9 @@ def estimate(m, tier=None):
     exp_still = caps["still_variants"] + caps["still_retries"] * 0.5      # expect half the retries
     exp_vid = 1 + caps["video_retries"] * 0.5 + caps["continuity_regens"] * 0.25
     sec = n * (exp_still * (still_r + rates["qa"]) + exp_vid * (vid_r + 3 * rates["qa"]))
-    sec += rates["audio"] * (1 + len(m["audio"].get("sfx", []))) + (n * rates["post"] if TIERS[tier]["upscale"] else 0)
-    renders = math.ceil(n * (caps["still_variants"] + caps["still_retries"] + 1 + caps["video_retries"] + caps["continuity_regens"]) + 4)
+    clips = 1 + len(m["audio"].get("sfx", [])) + (sum(bool(s.get("narration")) for s in m["shots"]) if m["audio"].get("voiceover") else 0)
+    sec += rates["audio"] * clips + (n * rates["post"] if TIERS[tier]["upscale"] else 0)
+    renders = math.ceil(n * (caps["still_variants"] + caps["still_retries"] + 1 + caps["video_retries"] + caps["continuity_regens"]) + clips + 3)
     return round(sec / 60, 1), renders
 
 
@@ -255,6 +320,13 @@ def pick_tier(m):
 
 
 # ---------------------------------------------------------------- execution
+IDENTITY_FIX = ("In <ref_image_0>, change the main subject so that its face, hair, build, wardrobe and materials match the subject in "
+                "<ref_image_1>. Keep the pose, framing, background, lighting and everything else in <ref_image_0> unchanged.")
+
+
+def mean(scores): return sum(scores.values()) / len(scores) if scores else 0.0
+
+
 class Runner:
     def __init__(s, path, url, dry, routes, only=None):
         s.path, s.url, s.dry, s.routes = path, url, dry, routes
@@ -286,7 +358,8 @@ class Runner:
         c = s.m["cost"]; caps = s.m["caps"]
         if c["renders"] >= caps["max_renders"]:
             s.log("cap_hit", {"cap": "max_renders", "at": kind}); return False
-        lim = caps.get("max_gpu_minutes")
+        lims = [x for x in (caps.get("max_gpu_minutes"), (s.m["target"].get("budget") or {}).get("max_gpu_minutes")) if x is not None]
+        lim = min(lims) if lims else None
         if lim is not None and (c.get("actual_gpu_minutes") or 0) >= lim:
             s.log("cap_hit", {"cap": "max_gpu_minutes", "at": kind}); return False
         return True
@@ -295,18 +368,21 @@ class Runner:
         return [sys.executable, os.path.join(SKILLS, skill, "scripts", "comfy_client.py"), "--url", s.url]
 
     def render(s, rid, values, label, out):
-        r = s.routes[rid]; sets = []
+        r = s.routes[rid]; sets = []; sc = sidecar(r)
         for role, val in values.items():
+            val = sc.get("role_map", {}).get(role, {}).get(val, val) if isinstance(val, str) else val
             if val is None or role not in r["inputs"]:
                 continue
-            if role in ("image", "last_image", "video", "audio", "voice", "mask") and not str(val).startswith("<"):
+            if role in ("image", "image2", "last_image", "ref_image", "video", "audio", "voice", "mask") and not str(val).startswith("<"):
                 val = s.sh(s.client(r["skill"]) + ["upload", val], f"upload {os.path.basename(str(val))}").get("name", val)
             for t in r["inputs"][role]:
                 sets += ["--set", f"{t}={json.dumps(val) if not isinstance(val, str) else val}"]
+        for role, ts in sc.get("unset", {}).items():  # optional inputs whose default file does not exist on the server
+            if values.get(role) is None: sets += [y for t in ts for y in ("--set", f"{t}=null")]
         wf = os.path.join(SKILLS, r["skill"], "workflows", r["workflow"])
         loc = placeholders(json.load(open(wf)))
         if loc:  # {{PLACEHOLDER}} graphs (motionfield, forkfield): sidecar defaults, then UPPERCASE params, must cover all
-            sc = sidecar(r); fill = dict(sc.get("placeholders", {}))
+            fill = dict(sc.get("placeholders", {}))
             fill.update({k: v for k, v in values.items() if k.isupper() and v is not None})
             done = {x.split("=", 1)[0] for x in sets[1::2]}
             for ph, ts in loc.items():
@@ -324,6 +400,13 @@ class Runner:
         s.m["cost"]["actual_gpu_minutes"] = round((s.m["cost"].get("actual_gpu_minutes") or 0) + (0 if s.dry else (time.time() - t0) / 60), 2)
         files = res.get("files") or []
         return files[0] if files else None
+
+    def length(s, media):
+        """Seconds of a media file, or None when unknown (dry run, unreadable)."""
+        if s.dry or not media: return None
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(media)], capture_output=True, text=True)
+        try: return round(float(r.stdout.strip()), 3)
+        except ValueError: return None
 
     def judge(s, image, prompt, ref=None):
         cmd = [sys.executable, os.path.join(SKILLS, "still-qa", "scripts", "judge.py"), "--image", image, "--prompt", prompt]
@@ -351,10 +434,17 @@ class Runner:
                 try: half = f"{float(pr.stdout.strip()) / 2:.3f}"
                 except ValueError: pass
             cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", half, "-i", video, "-frames:v", "1", out]
+        elif not isinstance(where, str):
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{where:.3f}", "-i", video, "-frames:v", "1", out]
         else:
             cmd = ["ffmpeg", "-y", "-loglevel", "error", *args, "-i", video, "-frames:v", "1", out]
         s.sh(cmd, f"frame {where} of {os.path.basename(str(video))}")
         return out
+
+    def cut_frame(s, sh, out):
+        """The last frame the film shows of a shot. Clips are cut to duration_s, and models often render slightly past it."""
+        v = sh["video"]["approved"]; n = s.length(v)
+        return s.frame(v, max(0.0, min(sh["duration_s"], n if n else sh["duration_s"]) - 0.06), out)
 
     def gate(s, name):
         g = s.m["gates"].get(name, "auto")
@@ -375,16 +465,21 @@ class Runner:
         m["cost"]["estimate_gpu_minutes"] = mins
         m["caps"].setdefault("max_renders", renders)
         print(f"== {m['id']}: tier={m['tier']} shots={len(m['shots'])} est={mins} GPU-min (rates are assumptions) caps={m['caps']}")
+        for rid in reachable(s.routes, m):
+            blocked, notes = license_check(rid, m["brief"])
+            for x in blocked: print(f"   licence: skipping {rid} -> {s.routes[rid]['fallback']}: {x}")
+            for x in notes: print(f"   licence: {rid}: {x}")
         st = m["stages"]
         if st.get("preflight") != "done":
-            wfs = sorted({os.path.join(SKILLS, r["skill"], "workflows", r["workflow"]) for r in s.routes.values()
+            wfs = sorted({os.path.join(SKILLS, r["skill"], "workflows", r["workflow"]) for r in (s.routes[x] for x in reachable(s.routes, m))
                           if r["workflow"] not in ("-",) and not r["workflow"].startswith("script:")})
             pf = [sys.executable, os.path.join(SKILLS, "comfyui-preflight", "scripts", "preflight.py"), "--url", s.url]
             ready = m["target"].setdefault("preflight", {"ran": False, "ready": {}, "missing_nodes": [], "missing_weights": []})
             if s.dry:
                 s.sh(pf + [f"<{len(wfs)} routed workflows>"], "preflight (one call per workflow)")
             else:
-                for rid, r in s.routes.items():
+                for rid in reachable(s.routes, m):
+                    r = s.routes[rid]
                     if r["workflow"] == "-" or r["workflow"].startswith("script:"): continue
                     res = s.sh(pf + [os.path.join(SKILLS, r["skill"], "workflows", r["workflow"])], f"preflight {rid}")
                     ready["ready"][rid] = bool(res.get("ready"))
@@ -410,6 +505,7 @@ class Runner:
                           ("post", s.post), ("assembly", s.assemble), ("critique", s.critique)):
             if st.get(stage) == "done":
                 print(f"-- {stage}: done (resume skip)"); continue
+            if stage == "critique" and not s.gate("final"): return 3
             print(f"-- stage: {stage}")
             st[stage] = "running"; s.save()
             st[stage] = fn() or "done"; s.save()
@@ -427,22 +523,30 @@ class Runner:
             rid, chain = resolve(s.routes, j["route"], s.m)
             if not rid: j["status"] = "blocked"; s.log("no_route", {"shot": sh["id"], "tried": chain}); blocked = True; continue
             j.setdefault("attempts", []); prompt = j.get("prompt", ""); seed = j.get("seed") or 1000 + int(sh["id"][1:3]) * 7
-            ref = j.get("ref")
+            ref = j.get("ref"); repair = None
             for n in range(len(j["attempts"]) + 1, 2 + caps["still_retries"] + caps.get("still_variants", 1) - 1):
                 if not s.budget_ok("still"): j["status"] = "blocked"; return "blocked"
-                f = s.render(rid, {"prompt": prompt, "seed": seed, "width": j["width"], "height": j["height"]}, f"still {sh['id']} #{n} ({rid})", out)
+                if repair:  # identity drift: edit the failed still against the cast reference instead of re-rolling it
+                    used, (src, rp) = fix_id, repair
+                    f = s.render(fix_id, {"image": src, "ref_image": ref, "prompt": rp, "seed": seed}, f"still {sh['id']} #{n} identity repair ({fix_id})", out)
+                else:
+                    used = rid
+                    f = s.render(rid, {"prompt": prompt, "seed": seed, "width": j["width"], "height": j["height"]}, f"still {sh['id']} #{n} ({rid})", out)
                 v = s.judge(f, prompt, ref)
                 ok = s.passed(v)
-                j["attempts"].append({"n": n, "route": rid, "seed": seed, "prompt": prompt, "ref": ref, "file": f,
+                j["attempts"].append({"n": n, "route": used, "seed": seed, "prompt": repair[1] if repair else prompt, "ref": ref, "file": f,
                                       "scores": v.get("scores", {}), "verdict": "pass" if ok else "retry", "fix": v.get("fix")})
                 s.save()
                 if ok and n >= caps.get("still_variants", 1):
                     break
-                # judge loop: re-prompt with the judge's fix, new seed; on identity issues swap the reference
+                # judge loop: identity goes to an edit with the reference; everything else gets the judge's fix and a new seed
+                repair = None
+                if f and (any("identity" in str(i).lower() for i in v.get("issues", [])) or (v.get("scores") or {}).get("identity", 5) < caps.get("pass_min", 3)):
+                    ref = next((c.get("ref_image") for c in s.m.get("bible", {}).get("cast", []) if c["id"] in sh.get("cast", []) and c.get("ref_image")), ref)
+                    fix_id, _ = resolve(s.routes, "fix.identity", s.m)
+                    if ref and fix_id and "ref_image" in s.routes[fix_id]["inputs"]: repair = (f, IDENTITY_FIX)
                 fix = v.get("fix") or ""
-                if fix and not s.dry: prompt = f"{prompt} {fix}".strip()
-                if any("identity" in str(i).lower() for i in v.get("issues", [])) and sh.get("cast"):
-                    ref = next((c.get("ref_image") for c in s.m.get("bible", {}).get("cast", []) if c["id"] == sh["cast"][0]), ref)
+                if fix and not repair and not s.dry: prompt = f"{prompt} {fix}".strip()
                 seed += 1
             best = max(j["attempts"], key=lambda a: (a["verdict"] == "pass", sum((a.get("scores") or {}).values())))
             if best["verdict"] == "pass" or s.m["tier"] == "draft":
@@ -457,16 +561,12 @@ class Runner:
         rid, chain = resolve(s.routes, j["route"], s.m)
         if not rid: j["status"] = "blocked"; return False
         sc = sidecar(s.routes[rid])
-        if sc.get("fps"):  # Wan-family graphs: own fps + 4n+1 frame lattice instead of the LTX 8n+1 default
-            step = 4 if sc.get("frame_rule") == "4n+1" else 8
-            j["fps"] = sc["fps"]; j["frames"] = step * math.ceil(sh["duration_s"] * sc["fps"] / step) + 1
-        if sc.get("duration_placeholder"):
-            j.setdefault("params", {}).setdefault(sc["duration_placeholder"], str(max(2, round(sh["duration_s"]))))
+        fit_model(j, sc, sh, s.m["brief"]["aspect"])
         prev = next((x for x in s.m["shots"] if x["id"] == sh.get("chain_from")), None)
         start_img, last = sh["still"].get("approved"), None
         if prev and prev["video"].get("approved"):
             # keyframe chaining: shot N's last frame starts shot N+1; the approved still becomes the end target if the route takes one
-            chained = s.frame(prev["video"]["approved"], "last", f"{prev['video']['approved']}.chain.png")
+            chained = s.cut_frame(prev, f"{prev['video']['approved']}.chain.png")
             if "last_image" in s.routes[rid]["inputs"]:
                 start_img, last = chained, sh["still"].get("approved")
             else:
@@ -475,7 +575,7 @@ class Runner:
         start = len([a for a in j["attempts"]]) + 1
         for n in range(start, start + 1 + caps["video_retries"]):
             if not s.budget_ok("video"): return False
-            vals = {"image": start_img, "last_image": last, "prompt": j.get("prompt", ""), "seed": seed,
+            vals = {"image": start_img, "last_image": last, "prompt": model_prompt(j.get("prompt", ""), sc, sh, j["frames"] / (j.get("fps") or 24)), "seed": seed,
                     "width": j["width"], "height": j["height"], "frames": j["frames"],
                     "strength1": j.get("strength1"), "strength2": j.get("strength2"), "fps": j.get("fps"),
                     "audio": (sh.get("extra") or [{}])[0].get("params", {}).get("audio") if rid.startswith("video.lipsync") else None,
@@ -486,12 +586,14 @@ class Runner:
             frames = [s.frame(f, w, f"{f}.{w}.png") for w in ("first", "mid", "last")]
             verdicts = [s.judge(fr, j.get("prompt", ""), sh["still"].get("approved")) for fr in frames]
             ok = all(s.passed(v) for v in verdicts) and q.get("pass", True)
-            j["attempts"].append({"n": n, "route": rid, "seed": seed, "prompt": j.get("prompt", ""), "file": f,
+            j["attempts"].append({"n": n, "route": rid, "seed": seed, "prompt": vals["prompt"], "file": f,
+                                  "scores": {k: round(mean({i: v["scores"][k] for i, v in enumerate(verdicts) if k in (v.get("scores") or {})}), 2)
+                                             for k in {k for v in verdicts for k in (v.get("scores") or {})}},
                                   "verdict": "pass" if ok else "retry", "fix": next((v.get("fix") for v in verdicts if v.get("fix")), None)})
             s.save()
             if ok: j["approved"], j["seed"], j["status"] = f, seed, "done"; return True
             seed += 1
-        best = j["attempts"][-1]; j["approved"] = best["file"]
+        best = max(j["attempts"], key=lambda x: mean(x.get("scores") or {})); j["approved"], j["seed"] = best["file"], best["seed"]
         j["status"] = "done" if s.m["tier"] == "draft" else "awaiting_approval"
         return j["status"] == "done"
 
@@ -516,7 +618,7 @@ class Runner:
             c = b.setdefault("continuity", {"status": "pending", "regens": 0, "findings": []})
             if c["status"] == "done": continue
             while True:
-                fa = s.frame(a["video"]["approved"], "last", f"{a['video']['approved']}.last.png")
+                fa = s.cut_frame(a, f"{a['video']['approved']}.last.png")
                 fb = s.frame(b["video"]["approved"], "first", f"{b['video']['approved']}.first.png")
                 v = s.judge(fb, "Same characters, wardrobe, props, lighting and screen direction as the reference frame?", fa)
                 c["findings"].append({"join": f"{a['id']}->{b['id']}", "verdict": v.get("verdict"), "fix": v.get("fix")})
@@ -528,9 +630,15 @@ class Runner:
                 s.video_one(b, f"continuity regen {c['regens']}")
             if b.get("transition_in") == "flf":
                 rid, _ = resolve(s.routes, TIERS[s.m["tier"]]["transition"], s.m)
-                if rid and s.routes[rid]["workflow"] != "-":
-                    s.render(rid, {"image": fa, "last_image": fb, "prompt": f"seamless transition from {a['id']} to {b['id']}"},
-                             f"transition {a['id']}->{b['id']} ({rid})", os.path.join(s.work, "transitions"))
+                if rid and s.routes[rid]["workflow"] != "-" and not b.get("transition"):
+                    # the bridge replaces the end of A and the start of B, so the film keeps its planned length
+                    T = min(TRANSITION_S, a["duration_s"], b["duration_s"]) ; half = T / 2
+                    ca, cb = a["video"]["approved"], b["video"]["approved"]
+                    fa = s.frame(ca, a["duration_s"] - half, f"{ca}.out.png"); fb = s.frame(cb, half, f"{cb}.in.png")
+                    f = s.render(rid, {"image": fa, "last_image": fb, "seconds": TRANSITION_S, "width": 2 * a["video"].get("width", 640), "height": 2 * a["video"].get("height", 352),
+                                       "prompt": f"One continuous camera move that carries the first image into the last image. {b['video'].get('prompt', '')}"},
+                                 f"transition {a['id']}->{b['id']} ({rid})", os.path.join(s.work, "transitions"))
+                    if f: b["transition"] = {"file": f, "duration_s": T}
             s.save()
         return "done"
 
@@ -538,15 +646,25 @@ class Runner:
         au, out = s.m["audio"], os.path.join(s.work, "audio")
         vo = au.get("voiceover")
         if vo and vo["status"] != "done":
-            text = " ".join(x["narration"] for x in s.m["shots"] if x.get("narration"))
-            vo["file"] = s.render(vo["route"], {"text": text, "seed": vo.get("seed") or 7, **vo.get("params", {})}, "voiceover", out); vo["status"] = "done"
+            # one render per line, so each line sits on its own shot instead of drifting through one long read
+            lines = {x["shot"]: x for x in vo.setdefault("lines", [])}; rid, _ = resolve(s.routes, vo["route"], s.m)
+            if not rid: vo["status"] = "blocked"; s.log("no_route", {"audio": "voiceover"}); return "blocked"
+            for x in s.m["shots"]:
+                if not x.get("narration") or x["id"] in lines: continue
+                f = s.render(rid, {"text": x["narration"], "seconds": 120, "seed": vo.get("seed") or 7, **vo.get("params", {})}, f"voiceover {x['id']}", os.path.join(out, x["id"]))
+                vo["lines"].append({"shot": x["id"], "file": f, "seconds": s.length(f)}); s.save()
+            vo["status"] = "done"
         mu = au.get("music")
         if mu and mu["status"] != "done":
             p = {"seconds": s.m["brief"]["length_s"] + 2, "seed": mu.get("seed") or 11, **mu.get("params", {})}
-            mu["file"] = p.get("file") or s.render(resolve(s.routes, mu["route"], s.m)[0], p, "music", out); mu["status"] = "done"
+            rid = None if p.get("file") else resolve(s.routes, mu["route"], s.m)[0]
+            if not rid and not p.get("file"): s.log("no_route", {"audio": "music"}); mu["status"] = "blocked"
+            else: mu["file"] = p.get("file") or s.render(rid, p, "music", out); mu["status"] = "done"
         for i, fx in enumerate(au.get("sfx", [])):
             if fx["status"] != "done":
-                fx["file"] = s.render(resolve(s.routes, fx["route"], s.m)[0], {"seed": 20 + i, **fx.get("params", {})}, f"sfx {i+1}", out); fx["status"] = "done"
+                rid, _ = resolve(s.routes, fx["route"], s.m)
+                if not rid: s.log("no_route", {"audio": f"sfx {i+1}"}); fx["status"] = "blocked"; continue
+                fx["file"] = s.render(rid, {"seed": 20 + i, **fx.get("params", {})}, f"sfx {i+1}", out); fx["status"] = "done"
         return "done"
 
     def post(s):
@@ -566,12 +684,36 @@ class Runner:
 
     def assemble(s):
         m, a = s.m, s.m["assembly"]; out = os.path.join(s.work, f"{m['id']}.mp4")
-        clips = [x["video"]["approved"] for x in m["shots"]]
+        clips, durs, ins, keep, at = [], [], [], [], {}; xf = a.get("xfade", 0); shots = m["shots"]
+        clock = lambda: sum(durs) - xf * len(durs)  # film time where the next clip starts
+        for i, x in enumerate(shots):
+            head = (x.get("transition") or {}).get("duration_s", 0) / 2
+            tail = ((shots[i + 1].get("transition") or {}).get("duration_s", 0) / 2) if i + 1 < len(shots) else 0
+            if head: clips.append(x["transition"]["file"]); durs.append(2 * head); ins.append(0)
+            at[x["id"]] = clock() - head
+            if x["video"].get("keep_audio"): keep.append(len(clips))
+            clips.append(x["video"]["approved"]); durs.append(x["duration_s"] - head - tail); ins.append(head)
         cmd = [sys.executable, os.path.join(SKILLS, "film-assembly", "scripts", "assemble.py"), "--clips", *clips,
-               "--aspect", m["brief"]["aspect"], "--fps", str(m["brief"].get("fps", 24)), "--xfade", str(a.get("xfade", 0)),
-               "--durations", *[str(x["duration_s"]) for x in m["shots"]], "--out", out, "--run"]
-        if m["audio"].get("voiceover", {}).get("file"): cmd += ["--narration", m["audio"]["voiceover"]["file"]]
-        if m["audio"].get("music", {}).get("file"): cmd += ["--music", m["audio"]["music"]["file"]]
+               "--aspect", m["brief"]["aspect"], "--fps", str(m["brief"].get("fps", 24)), "--xfade", str(xf),
+               "--durations", *[f"{d:.3f}" for d in durs], "--ins", *[f"{d:.3f}" for d in ins], "--out", out, "--run"]
+        if keep: cmd += ["--keep-audio", *map(str, keep)]
+        lut = (m.get("bible") or {}).get("lut")
+        if lut and TIERS[m["tier"]]["grade"]:
+            lut = next((p for p in (lut, os.path.join(LUTS, lut)) if os.path.isfile(p)), None)
+            if lut: cmd += ["--lut", lut]
+            else: s.log("lut_missing", {"lut": m["bible"]["lut"]})
+        vo = m["audio"].get("voiceover") or {}
+        for ln in vo.get("lines", []):
+            if ln.get("seconds") is None: ln["seconds"] = s.length(ln.get("file"))
+            sh = next(x for x in shots if x["id"] == ln["shot"]); room = sh["duration_s"] - 0.2; tempo = 1.0
+            if ln.get("seconds") and ln["seconds"] > room:  # up to 15% faster is hard to hear; beyond that the line is too long
+                tempo = min(1.15, ln["seconds"] / room)
+                if ln["seconds"] / tempo > room + 0.3: s.log("narration_overrun", {"shot": ln["shot"], "seconds": ln["seconds"], "room": room})
+            if ln.get("file"): cmd += ["--voice", f"{at[ln['shot']] + 0.1:.3f}@{tempo:.3f}:{ln['file']}"]
+        if vo.get("file"): cmd += ["--narration", vo["file"]]  # one pre-recorded read supplied by the user
+        for fx in m["audio"].get("sfx", []):
+            if fx.get("file"): cmd += ["--sfx", f"{sfx_start(m, fx):.3f}:{fx['file']}"]
+        if (m["audio"].get("music") or {}).get("file"): cmd += ["--music", m["audio"]["music"]["file"]]
         if a.get("beats_file"): cmd += ["--beats", a["beats_file"]]
         s.sh(cmd, "assemble")
         cap = a.get("captions", m["brief"].get("captions", "sidecar"))
@@ -580,6 +722,7 @@ class Runner:
             c = [sys.executable, os.path.join(SKILLS, "subtitles-captions", "scripts", "make_srt.py"), "--manifest", s.path, "--out", srt]
             if cap in ("burned", "both"): c += ["--burn", out, "--burned", out.replace(".mp4", "_captioned.mp4"), "--run"]
             s.sh(c, "captions")
+            burn = cap in ("burned", "both")
         for e in a.get("exports", []):
             if e["aspect"] != m["brief"]["aspect"]:
                 if e.get("method") == "reframe":
@@ -588,6 +731,10 @@ class Runner:
                     ec = list(cmd); ec[ec.index("--aspect") + 1] = e["aspect"]
                     ec[ec.index("--out") + 1] = out.replace(".mp4", f"_{e['aspect'].replace(':', 'x')}.mp4")
                     s.sh(ec, f"export {e['aspect']}")
+                    if cap != "off" and burn:
+                        ef = ec[ec.index("--out") + 1]
+                        s.sh([sys.executable, os.path.join(SKILLS, "subtitles-captions", "scripts", "make_srt.py"), "--manifest", s.path, "--out", srt,
+                              "--burn", ef, "--burned", ef.replace(".mp4", "_captioned.mp4"), "--run"], f"captions {e['aspect']}")
         a["output"] = out
         return "done"
 
@@ -602,6 +749,10 @@ class Runner:
         for x in m["shots"]:
             lines.append(f"| {x['id']} | {x['still']['route']}/{x['still'].get('seed')} | {x['video']['route']}/{x['video'].get('seed')} | "
                          f"{len(x['still'].get('attempts', []))}+{len(x['video'].get('attempts', []))} | {x.get('continuity', {}).get('regens', 0)} |")
+        fams = sorted({f for x in m["shots"] for p in ("still", "video") for t in x[p].get("attempts", []) for f in LICENSES["routes"].get(t.get("route"), [])})
+        lines += ["", "## Weight licences used", *[f"- {LICENSES['families'][f]['name']}: {LICENSES['families'][f]['license']}. {LICENSES['families'][f].get('note', '')} {LICENSES['families'][f]['source']}" for f in fams]]
+        events = [x for x in m["log"] if x["event"] in ("cap_hit", "still_cap_reached", "continuity_cap", "narration_overrun", "lut_missing", "no_route", "tier_downgrade")]
+        if events: lines += ["", "## Compromises", *[f"- {x['event']}: {json.dumps(x.get('detail'))}" for x in events]]
         lines += ["", "Weight licenses: see each skill's references/requirements.md. LTX weights: Lightricks LTX license (not OSI)."]
         if not s.dry:
             open(rep, "w").write("\n".join(lines) + "\n")
@@ -614,7 +765,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
     sp.add_parser("routes")
-    for c in ("validate", "tier"):
+    for c in ("validate", "tier", "licenses"):
         sp.add_parser(c).add_argument("manifest")
     r = sp.add_parser("run"); r.add_argument("manifest"); r.add_argument("--url", default=os.environ.get("COMFY_URL", "http://127.0.0.1:8188"))
     r.add_argument("--dry-run", action="store_true")
@@ -643,6 +794,9 @@ def main():
     if a.cmd == "validate":
         errs = validate(m, json.load(open(SCHEMA))) + rules(m, routes) + check_routes(routes)
         print(json.dumps({"manifest": a.manifest, "valid": not errs, "errors": errs}, indent=1)); return 1 if errs else 0
+    if a.cmd == "licenses":
+        rows = {rid: dict(zip(("blocked", "notes"), license_check(rid, m["brief"]))) for rid in reachable(routes, m) if rid in LICENSES["routes"]}
+        print(json.dumps({"checked": LICENSES["checked"], "territory": m["brief"].get("territory"), "commercial_use": bool(m["brief"].get("commercial_use")), "routes": rows}, indent=1)); return 0
     if a.cmd == "tier":
         t, why = pick_tier(m); print(json.dumps({"tier": t, "reason": why, "estimates": {k: estimate(m, k) for k in ORDER}})); return 0
     if a.cmd == "approve":

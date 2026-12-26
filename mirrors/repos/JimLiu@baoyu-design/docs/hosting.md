@@ -647,8 +647,22 @@ The same name and picture mark the site's own pages in the browser, so its tabs 
   sign-in, linking, sharing and error pages and a type's page follow their own title with it ("Sign in · Acme
   Artifacts"). An artifact's page keeps the artifact's title; an untitled one shows the site's name. The Shell's top
   bar shows a plugin's brand only. With neither set, every page keeps its own title.
-- **The picture** (`OA_SITE_ICON`): every page of the app origin declares it as the tab's icon, and `/favicon.ico`
-  redirects to it. Without it, pages declare none and `/favicon.ico` answers 404.
+- **The picture** (`OA_SITE_ICON`): every page of the app origin declares it as the tab's icon (and as the
+  `apple-touch-icon` when it is not an SVG), and `/favicon.ico` redirects to it. Without it, pages declare no tab icon
+  and `/favicon.ico` answers 404.
+- **Installable web app (PWA)**: the app origin serves a public, cookie-free Web App Manifest at `/manifest.webmanifest`
+  (with the site's name, `display: "standalone"`, built-in 192/512 and maskable PNG icons, plus an SVG `OA_SITE_ICON`
+  when configured) and a versioned Service Worker at `/sw.js` (`Cache-Control: no-cache`), alongside light/dark
+  `theme-color` metadata. On secure origins (`https` and `localhost`), browsers can install the site or local Library as
+  a standalone app. The Service Worker caches only public content-hashed Shell and home bundles and built-in PWA icons;
+  `/api/*`, `/auth/*`, `/s/*`, `/mcp`, `/plugins/*`, event streams and cross-origin requests stay network-only, and
+  top-level page navigations always go to the network. When that fails, a fallback page says why (the browser is
+  offline, the site does not answer or, on your own computer, Open Artifacts is not running) and opens the page again
+  by itself as soon as it can. A hosted Design preview (`#preview-`) keeps its own standalone preview manifest unchanged.
+- **Icons on an iPhone, iPad or Mac (Safari)**: an icon made from the home page opens the library, and one made from an
+  artifact's page opens that artifact. For that, an artifact's page links no manifest in Safari and other WebKit
+  browsers. A shared folder's page for people who are not signed in links none in any browser, since the app would
+  start at the sign-in page.
 
 Neither changes an artifact's own page on its content origin.
 

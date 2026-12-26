@@ -16,7 +16,7 @@ Classify → gather context → **run bundled adversarial-review script** → ro
 
 "Owner" below means whoever owns the work, usually the user.
 
-Prerequisites: Linux, bash, python3, jq, GNU `date`, `timeout`, `sha1sum`, `pgrep` and GNU `xargs`, Sno's quota pick and answer-provider commands, plus an installed, logged-in reviewer CLI on another vendor. Without python3 the findings ledger and receipts do not work.
+Prerequisites: Linux, bash, python3, jq, GNU `date`, `timeout`, `sha1sum`, `pgrep` and GNU `xargs`, plus an installed, logged-in reviewer CLI on another vendor. Sno Station is optional: with it the reviewer is chosen by remaining quota and your routing table, and reviews are counted. Without python3 the findings ledger and receipts do not work.
 
 The bundled script's adversarial-review pass is the authoritative reviewer. It runs in a fresh, separate headless session that has none of the caller's conversation. Only an answer from a different model vendor counts: the script walks Sno's ordered reviewer candidates and discards failed, empty, unknown-vendor or same-vendor answers. There is no same-vendor fallback. The active agent gathers context, investigates root causes, and applies fixes — it never overrides, filters, softens, or rewords the nested reviewer's findings. Every authoritative finding reaches the user; tag suspected false positives `[Possible FP]` with your reasoning instead of dropping them. Findings the active agent adds on its own are labeled "Active-agent supplementary" and kept clearly separate.
 
@@ -174,8 +174,12 @@ be read is tried after all the others. Each candidate with a model gets one atte
 watchdog for each attempt. If no other-vendor reviewer answers, it writes no review text,
 records the failure, and exits 2 with `cross review was not possible: no reviewer on another vendor answered`.
 Exit 2 also covers an unreadable prompt or malformed `models.toml`.
-If the `sno` command itself is missing, Sno Station is not installed: tell the
-person to install it: https://github.com/sno-ai/agent-skills#all-skills-with-sno-station
+If the `sno` command is missing, the wrapper still reviews: it tries the reviewer commands installed
+on the machine (`codex`, `claude`, `agy`, `grok`), ordered by the same past results, skips the
+author's vendor, and reads no quota, routing table or seat. A Hermes, OpenCode or
+Antigravity author must set `REVIEW_AUTHOR_MODEL`. After
+such a review it prints one line starting `reviewed without Sno Station`; pass that line to the
+person once, after the findings.
 
 - Claude reviewer: `claude -p [--model <reviewer_claude>] --output-format stream-json`. It receives the file contents on stdin with tools disabled; the final result event becomes the report.
 - Hermes reviewer: `hermes chat --query-file <prompt> --oneshot -Q --ignore-user-config --ignore-rules [-m <model> --provider <provider>]`. The printed `session_id` is used with `sno rotate-agent-answer-provider --agent hermes --session <id>` to confirm the actual answering vendor.

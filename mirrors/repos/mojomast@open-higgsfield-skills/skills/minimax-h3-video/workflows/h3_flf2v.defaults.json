@@ -1,0 +1,25 @@
+{
+ "fps": 24,
+ "frame_rule": "17k+5",
+ "min_frames": 124,
+ "sizes": {
+  "16:9": [
+   1344,
+   768
+  ],
+  "9:16": [
+   768,
+   1344
+  ],
+  "1:1": [
+   768,
+   768
+  ],
+  "4:5": [
+   768,
+   960
+  ]
+ },
+ "prompt_marker": "integrated_multimodal_description",
+ "prompt_template": "How the reference pictures align with the target video \u2014 Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot 1) aligns with the {end}-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] {prompt}\noverall_soundscape: {sound}\nnon_diegetic_music: N/A"
+}

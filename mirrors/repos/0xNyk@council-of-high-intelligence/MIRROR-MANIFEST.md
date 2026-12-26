@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `0xNyk/council-of-high-intelligence` — 26 default patterns, 0 followed patterns, 21 file(s) materialized.
+Mirror of `0xNyk/council-of-high-intelligence` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `0xNyk/council-of-high-intelligence` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 21 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,10 +76,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 15 | ✓ | [`agents/council-sutskever.md`](agents/council-sutskever.md) |
 | 16 | ✓ | [`agents/council-taleb.md`](agents/council-taleb.md) |
 | 17 | ✓ | [`agents/council-torvalds.md`](agents/council-torvalds.md) |
-| 18 | ✓ | [`agents/council-watts.md`](agents/council-watts.md) |
-| 19 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 20 | ✓ | [`SKILL.md`](SKILL.md) |
-| 21 | ✓ | [`skills/council/SKILL.md`](skills/council/SKILL.md) |
+| 18 | ✓ | [`agents/council-wald.md`](agents/council-wald.md) |
+| 19 | ✓ | [`agents/council-watts.md`](agents/council-watts.md) |
+| 20 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 21 | ✓ | [`SKILL.md`](SKILL.md) |
+| 22 | ✓ | [`skills/council/SKILL.md`](skills/council/SKILL.md) |
 
 ---
 

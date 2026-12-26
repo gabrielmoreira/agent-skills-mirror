@@ -129,7 +129,10 @@ Linked work (https://artifacts.example.com) as Owner.
 (`Owner` is the owner-key account's name; other accounts show their name or email.)
 
 **What the computer may do once linked.** It publishes, syncs and unpublishes the artifacts you own on the site, and
-hears your agent's comments and requests. It may also read and change the sharing of those artifacts (who they are
+hears your agent's comments and requests. It tells the site which agent has each of them and whether it is listening
+(the agent's name, no session's id or title). When it is not, the artifact's page on the site gives you, the owner, a
+button that opens the agent's session or a new one in its app on this computer, where you send the message yourself; set
+`OPEN_ARTIFACTS_APP_LINKS=off` for the daemon to offer none. It may also read and change the sharing of those artifacts (who they are
 shared with, the general access, the role links and their guests, the export and ask-the-agent settings), so the Share
 panel on your computer manages a published artifact without opening the site. That goes through the site's own rules:
 its limits (`OA_LINK_MAX_ROLE`, `OA_PUBLIC_ACCESS`), its plugins' `share.change` guard, and its audit log, which names
