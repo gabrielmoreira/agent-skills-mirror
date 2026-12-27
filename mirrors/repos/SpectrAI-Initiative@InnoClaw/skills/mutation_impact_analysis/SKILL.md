@@ -13,10 +13,10 @@ Analyze mutation impact: predict structure, predict mutations from sequence and 
 
 ## Tools Used
 
-- **`pred_protein_structure_esmfold`** from `server-3` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model`
-- **`zero_shot_sequence_prediction`** from `server-1` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory`
-- **`predict_zero_shot_structure`** from `server-1` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory`
-- **`get_vep_hgvs`** from `ensembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl`
+- **`pred_protein_structure_esmfold`** from `server-3` (streamable-http) - `SCP 3/DrugSDA-Model`
+- **`zero_shot_sequence_prediction`** from `server-1` (sse) - `SCP 1/VenusFactory`
+- **`predict_zero_shot_structure`** from `server-1` (sse) - `SCP 1/VenusFactory`
+- **`get_vep_hgvs`** from `ensembl-server` (streamable-http) - `SCP 12/Origene-Ensembl`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Analyze mutation impact: predict structure, predict mutations from sequence and 
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,13 +53,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-3": "https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model",
-    "server-1": "https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory",
-    "ensembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl"
+    "server-3": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model",
+    "server-1": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/1/VenusFactory",
+    "ensembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -82,9 +80,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-3"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model", stack)
-        sessions["server-1"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory", stack)
-        sessions["ensembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl", stack)
+        sessions["server-3"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model", stack)
+        sessions["server-1"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/1/VenusFactory", stack)
+        sessions["ensembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl", stack)
 
         # Execute workflow steps
         # Step 1: Predict protein structure

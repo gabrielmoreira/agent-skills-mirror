@@ -327,13 +327,16 @@ Cloudflare) on one more host name per person, under the same wildcard as the con
   epoch. It is never a page token and is never taken as one. It stays the same while the person keeps access, so the
   page keeps its origin (and what the browser stores for it) across reloads and restarts. It stops working when they
   lose access, and when everyone is signed out (a new epoch).
+- An agent's snapshot address of a page (`Artifact call snapshot` over [remote MCP](connecting-agents.md#remote-mcp))
+  gets a page host of its own, never the person's: it reads the same files and stops with the address, after 5 minutes.
 - **DNS** needs nothing new: the content origin's wildcard covers page hosts.
 - **Certificates: page artifacts need a wildcard certificate for the content domain** (`*.oa-content.example.net`).
   Every certificate a public authority issues is written to the Certificate Transparency logs, which anyone can
   search. A certificate made for one page host would publish that host's name, and with it that someone opened that
   page and when. So the on-demand ask endpoint (`/tls-ask`) refuses page hosts by default and only answers for the
   app host and content hosts. **`OA_PAGE_HOST_ON_DEMAND_TLS=true`** makes it also say yes to a page host while it
-  names someone with access; use it only where those logs are not a concern (a private authority, a test site). The
+  names someone with access; use it only where those logs are not a concern (a private authority, a test site). Each
+  snapshot address of a page then asks for a certificate of its own, which counts towards the authority's limits. The
   start-up line `tls-ask:` says which mode is on.
 - **`OA_PAGE_NETWORK`**: `self` (default), a page reaches only its own origin; `https`, it may also fetch any https
   origin, and `network.origins()` then answers `["https:"]`.
@@ -619,6 +622,59 @@ The same two steps are available to a signed-in site admin through the API.
 | --- | --- | --- |
 | `POST /api/open-artifacts.admin.users.lookup` | `{"user":"alex@example.com"}` or a full user ID in `user` | `{id, name, email, emailVerified}` for an exact match. The email can be `null`. |
 | `POST /api/open-artifacts.admin.sessions.revoke` | `{"userId":"usr_…"}` with the ID you checked, never an email | `{sessions, tokens}` and a `user.sessions_ended` audit entry. |
+
+## Computers that sync from time to time
+
+A person's computer can keep its own copy of an artifact it published and sync it now and then instead of staying
+connected ([Connecting agents](connecting-agents.md)). On the site you see this of it:
+
+- Between syncs the computer is not connected. The pages of its artifacts say when it last synced, and what people send
+  the agent waits on the site for the next sync.
+- A sync asks once what changed (`GET /api/open-artifacts.link.changes`), then only for the artifacts that did. The
+  answer comes from the catalog alone: no artifact is opened for it.
+- What a computer sends is written whole or not at all: when one of the files was changed on the site meanwhile, none of
+  them is, and the computer joins the two versions first.
+- Docs and sheets sync the same way. The computer joins its version with the site's, and the site puts the result in the
+  artifact itself: open pages show it without a reload, and what people type there meanwhile is kept. A doc its owner
+  locked on the site takes nothing from a computer until the lock is off. A doc's versions made by a sync are the
+  owner's when all of it is their own work, else their agent's.
+- `link.hello` says `features.stores` on a site that takes docs and sheets this way.
+- News of changes is kept for each of a person's computers until that one has taken it, 30 days at most. Nothing is lost
+  with it: a computer that was away longer still finds every artifact that changed. Comments and requests for the agent
+  wait as long as it takes.
+- After you restore the site from a backup, each computer compares all of its artifacts once at its next sync.
+- On a Node host the data folder has a file `watched-artifacts.txt` while the host runs: the artifacts that were open,
+  which it looks at again after a crash for changes it had not recorded yet. It needs no backup.
+
+### Copies of artifacts shared with a person
+
+Somebody who may open an artifact on the site can keep a copy of it on their computer too, whoever owns it
+(`link.hello` says `features.shared`). There is nothing to turn on. The site reads the person's role again on each
+request, so what the owner changes in the Share panel holds at the next one (a change of somebody's sign-in groups within
+10 seconds):
+
+| Role | What their computer can do |
+| --- | --- |
+| Viewer | Take what is new. Not while the owner has turned off **Viewers can download and export**: then the computer learns only which files changed. |
+| Commenter | Take what is new. |
+| Editor | Take what is new and send changes back. |
+| None any more, or the artifact is in the trash | Nothing. The site answers as it does for an artifact that does not exist. The copy stays on the computer. |
+
+An editor's computer can do no more than the editor can on the artifact's page:
+
+- It writes the artifact's contents and uploads. The artifact's record, its history, its sharing and files a page does
+  not write are refused.
+- In comments, other people's words, reactions and names stay as they are. The editor can write as themselves or as their
+  agent, react, resolve, open again, move and delete, as on the page.
+- Only the owner locks and unlocks a doc. While it is locked, no computer changes it.
+- In a page, the documents its `db` rules keep from editors stay the owner's.
+
+A request with one change of another kind is refused whole. What a page may do, sharing and unpublishing stay the owner's.
+
+The artifact's versions name the editor, or their agent with the editor's name behind it. The audit log has the write too
+(`link.files`, with the person's user id, the token of their computer and the first 50 paths). The owner's computers and open pages hear of the change as of an edit made on
+the page. It wakes nobody's agent, also when a comment in it names one: to ask the owner's agent, a person writes on
+the artifact's page.
 
 ## What clients see of your site
 

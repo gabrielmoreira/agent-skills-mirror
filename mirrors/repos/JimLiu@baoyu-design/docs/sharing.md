@@ -82,20 +82,21 @@ Open Artifacts icon for the official site. Other sites can supply their own icon
    your browser. Approve this computer there and the card goes on by itself. On a site with both ways, live is a second
    approval, at the site's live address, and the card says so.
 2. **Choose the way.** A site with both ways shows **The version I update** (you send a version, people see that
-   version) and **Live** (people comment and edit together; the site's copy is the original). A way your plan does not
+   version) and **Live** (people comment and edit together on the site; your computer keeps a copy that syncs with it). A way your plan does not
    have is greyed, with why and **Upgrade**; one the site has not opened yet says **Coming soon**. A card not shared
    yet has one line for what it cannot have (for example **Edit: paid feature · Upgrade**). Picking the other way
    changes the confirmation below to that way's.
 3. **Share.** On a card not shared yet where this computer is signed in, opening the card (or **Share** on its row) goes
    straight to the confirmation, and so does finishing the sign-in: there is no second **Share** to press first.
    **Cancel** takes it away and leaves one sentence and **Share…** to bring it back. The confirmation says what goes (for a snapshot: how many files, how much, what is left out, whether
-   viewers may copy it; for live: that the site keeps the original, and when only people signed in can open its links),
+   viewers may copy it; for live: that this computer keeps a copy that syncs with the site, and when only people signed in can open its links),
    with the site's terms and privacy policy. When the site cannot take it (too large, a type it does not show yet, out of
    quota) it says why and offers no Share button.
 4. **Shared.** The people, the general access with the role picker and one **Copy link** for the roles the site has
    for that way ([above](#sending-an-address-or-an-invitation)); the ⋯ beside it also has **Open**, which opens it on
    the site. Under it, one line of how it keeps up: for a snapshot when it was updated, with **Update now**; for live,
-   how the sync stands.
+   how the sync stands, and **On this computer**: whether you work on a [local copy](#a-local-copy-on-your-computer) or
+   live on the site.
 5. **The card's settings.** An open site card has a gear in its row. It opens the card's settings in the panel, with
    Back: for a snapshot **Update automatically** and **Allow copies**, who is signed in there (for each
    way, when they differ) with **Manage all shares** and Sign out, and
@@ -158,7 +159,7 @@ be reached; what it offers is as last known), `unsupported` (it answers but offe
 
 | | Snapshot | Live |
 | --- | --- | --- |
-| The original | The folder on your computer. | The site's copy; the folder is a working copy that is kept in step. |
+| The original | The folder on your computer. | The site's copy. You work on a [local copy](#a-local-copy-on-your-computer) that syncs with it, or on the site itself. |
 | What people see | The version you last sent, until you send another (**Update now**, `--update`, or [automatic updates](#share)). | The artifact as it is now. |
 | What people can do | What the site gives a link: with the official site, read it, and make a copy when you allow it. | What the site's access and roles allow: comment, edit together, be named one by one. |
 | Which sites | The official site and other share services. | A site you run (the Link: [Connecting your computers and agents](connecting-agents.md)), and the official site where your account has live artifacts. This network is live too: it serves the original from your computer. |
@@ -301,6 +302,89 @@ If the command cannot confirm the requested invitation, check the site's sharing
 confirmed viewer invitation. In `--json`, check the role's `on` and `url` in `target.links`. Other roles can be on
 without their URLs being returned. `target.url` can be the ordinary address when there is no invitation.
 
+### A local copy on your computer
+
+An artifact shared live is on its site for everyone. On your own computer you choose how to work on it:
+
+- **Work on a local copy** (new live shares start this way). The artifact opens on your computer as before, and you and
+  your agent edit the copy there, also without a network. A sync joins it with the site from time to time: what you
+  changed goes up in one step, and what others changed comes down. The link you give other people is still the site's.
+- **Work live.** The artifact opens on the site, and a connection stays open: others see your changes at once, and you
+  see theirs. Choose it while you edit together. When you turn it on from a local copy, it is a local copy again by
+  itself about half an hour after you close it.
+
+**Which ones.** Every type. Docs and Sheets need a site that takes their copies: on one that has to be updated first they
+are only live, and the card says so. When the site is updated later nothing changes by itself. An artifact that is live
+from before stays live until you change it: use **Work on a local copy** in its menu on the
+[library page](library.md#local-copies).
+
+**Where you see it.** The bar over a local copy says where it stands:
+
+| It says | It means |
+| --- | --- |
+| **synced 10 minutes ago** | Both sides are the same, as far as this computer knows. |
+| **3 changes not synced** | Three files here are not on the site yet. |
+| **newer version on** the site | Someone changed it there; a sync brings it here. |
+| **3 conflicts to settle** | Both sides changed the same thing ([below](#when-both-sides-changed-the-same-thing)). |
+| **can't reach** the site | Your changes are kept here, and it tries again by itself. |
+| **sign in to sync** | This computer is signed out of the site. The button signs it in again. |
+| **last sync failed** | The menu says why, and what to do. |
+
+The button beside it syncs now. A click on the text opens a menu: **Sync now**, the two ways to work on it, and **Open
+on** the site. The same choice is on the site's card in the Share panel, as **On this computer**.
+
+**When it syncs.** By itself: when you open the artifact, when your agent has finished its turn, when you close the page,
+and two minutes after the last change. While nothing changes and nobody opens it, it asks the site for nothing. In
+**Settings → Sharing** you can turn that off (**Sync local copies by themselves**; then it syncs only when you ask) and
+have the sites checked every few minutes too (**Also check the sites**).
+
+**Comments** people write on the site come with the next sync, and so do their requests to your agent. Until then the
+site says when your computer last synced, and that what they send is delivered at the next sync.
+
+From the command line, `open-artifacts sync` syncs every local copy, `open-artifacts sync <id>` one, and `--live` or
+`--local` changes how you work on it.
+
+#### When both sides changed the same thing
+
+A sync joins changes to different slides, boards, files or settings by itself, and in a doc or a sheet the words and cells
+of both sides, also when two people wrote in the same paragraph. Changes to different parts of one slide or board are joined
+when it is certain what belongs where. When both sides changed the same thing, for example the
+same cell, or one side deleted a paragraph the other wrote in, it is a conflict: nothing of the artifact is sent until you say what to keep. You can go on working meanwhile, and your
+other artifacts still sync.
+
+**Settle conflicts** (the button in the bar, or in the Share panel) lists each one by its name, with what happened on
+each side and the settings both changed. **Compare** shows the text here, on the site, and as it was at the last sync,
+with the changed lines marked. For each one, choose:
+
+- **Keep mine**: the site gets your version. When you deleted it here, it is deleted there too.
+- **Use the site's**: your version here is replaced. When it was deleted there, it is deleted here too.
+- **Keep both**: the two stay side by side, for example as two slides. It is offered where that is possible.
+
+Nothing is chosen for you. The buttons at the top answer all that are left at once. Many cells of a sheet are listed as
+the ranges they fill, and of more than 50 conflicts only the first are listed. **Sync with these answers** then sends
+everything in one sync.
+
+**Ask** your agent **to join them** instead when you want parts of both: the agent reads the versions, joins them in the
+file, and syncs.
+
+#### An artifact someone shared with you
+
+An artifact somebody else shared with you on a site as an **Editor** can have a local copy on your computer too. Give its
+address to **Import from link…** in the library, to `open-artifacts pull <link>` or to your agent. It opens, syncs and
+settles conflicts like a copy of your own. As a commenter or a viewer you get a copy of your own that does not sync.
+
+The status and the card in the Share panel say whose artifact it is. How it is shared, its name on the site and taking it
+off are up to its owner, so the panel has a link to its page there instead of settings. **Work live** is not in the menu
+either: open the page on the site for that. Two more states can show:
+
+| It says | It means |
+| --- | --- |
+| **changes come in, none go out** | You may only view or comment on it now. Changes on the site still come here. |
+| **3 changes stay here** | The same, and three files you changed wait on your computer until you can edit it again. |
+
+When it is not shared with you any more, or was deleted, the copy stays on your computer as an artifact of your own, and
+a line above the page says so. More in [Connecting your computers and agents](connecting-agents.md#an-artifact-someone-shared-with-you).
+
 ### Turning a share into the other way
 
 On a site that offers both, a share can change its way and keep its link. This computer does the work, after your word:
@@ -311,12 +395,12 @@ open-artifacts share <id> --site official --sync live       # a snapshot becomes
 open-artifacts share <id> --site official --sync snapshot   # and back
 ```
 
-- **Snapshot to live.** The artifact is published to the site: the site's copy becomes the original, and the folder a
-  working copy. Then the share service is told that the snapshot's link now leads to the live artifact (`live_url`):
-  people who open the old link reach the live one. The snapshot's automatic updates stop. The site shows one share, the
-  live one, noting that the snapshot link redirects to it. A share service from before this cannot redirect: the live
-  share stands, the snapshot link keeps showing the snapshot, and the command says so (stop the snapshot when you no
-  longer want it).
+- **Snapshot to live.** The artifact is published to the site, and the folder stays on your computer, as a [local
+  copy](#a-local-copy-on-your-computer) that syncs with it. Then the share service is told that the snapshot's link now
+  leads to the live artifact (`live_url`): people who open the old link reach the live one. The snapshot's automatic
+  updates stop. The site shows one share, the live one, noting that the snapshot link redirects to it. A share service
+  from before this cannot redirect: the live share stands, the snapshot link keeps showing the snapshot, and the command
+  says so (stop the snapshot when you no longer want it).
 - **Live to snapshot.** In this order: the latest is brought from the site, it is sent as a new revision of the snapshot
   (or shared as a new snapshot when there was none), the snapshot link stops redirecting, and the live artifact is taken
   off the site, with its comments there and the people it was shared with. The first step that fails stops it: the
@@ -340,6 +424,14 @@ open-artifacts site login <site>
 
 which asks you to approve this computer again (a `scope_missing` answer means the same). Until you do, what you
 published stays linked and keeps syncing; change who may open it on the site.
+
+This is the same for a local copy: people, access and links are kept by the site, so changing them needs the site.
+
+**What people can keep.** An editor can have a whole copy of the artifact on their computer, with its comments and data,
+and go on working on it there without a network. A viewer or commenter can download it, viewers only while **Viewers can
+download and export** is on. The site cannot take back what was downloaded. When you lower somebody's role, stop sharing
+with them or delete the artifact, their computer gets and sends nothing new, and what it has stays there. For something that must
+not stay on other computers, turn that setting off and share it with viewers only.
 
 ### The older commands still work
 
@@ -577,7 +669,8 @@ copy also offers the files as a `.zip` to download, for someone without Open Art
 Without an agent, make the copy on the home page (`open-artifacts open`, the library page Open Artifacts Desktop shows
 as its home tab too). **Import from link…** (in the **+** menu at the top of the library; in Desktop in the **+** menu
 of the tab bar, and **File > Import from Link…**) asks for the link, either the copy link or the share page's own address, and **Make a copy** makes the
-copy in your Open Artifacts folder and opens it. It takes the link of a design canvas, a slide deck, a design system or a page shared on claude.ai too
+copy in your Open Artifacts folder and opens it. It takes the address of an artifact on a site you are signed in to
+([a copy of someone else's](#an-artifact-someone-shared-with-you)), and the link of a design canvas, a slide deck, a design system or a page shared on claude.ai too
 ([design](types/design.md#bring-a-design-over-from-claudeai), [slides](types/slides.md#bring-a-deck-over-from-claudeai), [design system](types/design-system.md#bring-a-design-system-over-from-claudeai), [page](types/page.md#bring-a-page-over-from-claudeai)). A link pasted on the page
 outside any field, or dragged onto it, opens the same dialog with the link in it; nothing is copied until you choose
 Make a copy. A copy that cannot be made says why in the dialog, or in a notice when the dialog was closed meanwhile.
@@ -634,6 +727,8 @@ sharing on.
 | `sharing.enabled` | `true` | `false` turns sharing to the web off on this computer: nothing new is shared or updated on any site, automatic sharing stops, the Share panel no longer offers it, and what is already shared keeps working. You can still stop it (`share <id> --stop`, or Stop in the panel), see it (`share list`) and read it again (`--refresh`). Sharing on this network is not affected. |
 | `sharing.defaultSite` | unset | The site used when none is named: a site's name, or `official`. Unset: [as above](#the-default-site). `""`: none, every share names its site (`site default --clear`). |
 | `sharing.autoShare` | `manual` | `auto`: every artifact created from then on is shared to the default site by itself ([above](#automatic-sharing)). `manual`: only what you share. |
+| `sharing.sync` | `auto` | `auto`: [local copies](#a-local-copy-on-your-computer) sync by themselves. `manual`: only when you ask. |
+| `sharing.syncEvery` | `0` | With `sync` at `auto`, the minutes between checks of the sites in the background, 5 to 1440. `0`: none. |
 | `sharing.sites.<name>.url` | | The address of a site that only takes snapshots, or of a Link site whose own address differs from its Link endpoint. (A site connected through the Link has its Link address in `remotes.json`; `official` has none.) |
 | `sharing.sites.<name>.enabled` | `true` | `false` turns the site off ([above](#turning-a-site-off)). |
 | `sharing.sites.<name>.agentMayPublish` | `false` | In protected mode let an agent publish and withdraw live artifacts on this site with `open-artifacts site <name> --agent-may-publish on\|off`. See [Agent permissions](#agent-permissions). |
@@ -643,13 +738,14 @@ sharing on.
 open-artifacts config set sharing.enabled false
 open-artifacts config set sharing.defaultSite work
 open-artifacts config set sharing.autoShare auto
+open-artifacts config set sharing.syncEvery 30
 open-artifacts config unset sharing.defaultSite
 ```
 
-`config set` takes `sharing.enabled`, `sharing.defaultSite` and `sharing.autoShare`; sites themselves are added and changed
-with `open-artifacts site …`, `agentMayPublish` with `open-artifacts site <name> --agent-may-publish on|off` (shown in
-`site list` as `agents may share` and in `site status`). `config list` shows the three keys, with where each value comes
-from.
+`config set` takes `sharing.enabled`, `sharing.defaultSite`, `sharing.autoShare`, `sharing.sync` and
+`sharing.syncEvery`; sites themselves are added and changed with `open-artifacts site …`, `agentMayPublish` with
+`open-artifacts site <name> --agent-may-publish on|off` (shown in `site list` as `agents may share` and in `site
+status`). `config list` shows these keys, with where each value comes from.
 
 ### The older keys
 

@@ -1,7 +1,7 @@
 # 运行时 API 与集成契约
 
 > 英文原文：[RUNTIME_API.md](../RUNTIME_API.md)。
-> 最后与英文同步日期（last synced with English revision）：2026-09-29。
+> 最后与英文同步日期（last synced with English revision）：2026-12-23。
 > 2026-10-06 补齐设备令牌意图、逐调用变更、技能详情、持久配置与账号宪章契约。
 > 2026-10-11 补齐工作区信任契约：`workspace_trusted` 与 `POST /v1/workspace/trust`。
 > 2026-10-23 补齐完整 API 入口、兼容执行限制与 ACP MCP 拒绝边界。
@@ -240,7 +240,7 @@ tree id 做 diff。不涉及第二个存储、快照或事件。
   - `snapshots_disabled`、`workspace_too_large`、`too_many_files`、
     `unsafe_location`、`snapshot_failed`：快照门槛。有 `pre_turn` 回执但没有
     `post_turn` 回执的回合保留 `pre_turn_snapshot_id`。
-  - `not_captured`：回合没有记录恢复点：压缩或清除操作，或引擎在拍快照之前
+  - `not_captured`：回合没有记录恢复点：压缩或清理操作，或引擎在拍快照之前
     就结束的回合。
   - `runtime_restarted`：进程在 delta 结算前停止。这会在启动时对账，永不重新计算。
   - `delta_failed`：diff 本身失败。
@@ -297,6 +297,22 @@ Fleet 回执产物保留自己的路由
 `truncated` 和 `files`。每个文件有 `path`、`change`、`added`、`removed`、`size`、
 `revision`、`restore_snapshot_id`、`diff` 与 `diff_truncated`。
 
+```json
+{
+  "thread_id": "thr_1a2b3c4d", "turn_id": "turn_…", "tool_call_id": "call_…",
+  "tool_name": "exec_shell",
+  "state": "captured", "reason": null, "truncated": false,
+  "files": [
+    {
+      "path": "out/result.json", "change": "created",
+      "added": 12, "removed": 0, "size": 210, "revision": "<sha256 hex>",
+      "restore_snapshot_id": "<pre tree id>",
+      "diff": "@@ -0,0 +1,12 @@\n+{}\n", "diff_truncated": false
+    }
+  ]
+}
+```
+
 - `change` 为 `created`、`updated` 或 `deleted`；类型变更是 `updated`，
   移动是删除加创建。二进制文件的行数是 `null`。
 - `size` / `revision` 属于区间末尾，绝不从当前工作树猜测。`revision` 是裸
@@ -320,11 +336,16 @@ Fleet 回执产物保留自己的路由
 完整 40 字符 `codewhale_commit`。无法提供精确 commit 的源码归档会报告 `unknown`，
 让兼容客户端可以按失败即关闭（fail closed）处理，而不是接受一对含义不明的二进制组合。
 
+`sandbox.kind` 指出命令获得的操作系统包装器（`linux-bwrap`、`macos-seatbelt`、`none`）；当受管配置以另一个用户运行工具时，`sandbox.tool_launcher` 为 true。两者都在调用该路由时计算；带启动器时，只有在启动器探测通过之后 `kind` 才是 `linux-bwrap`。
+
 同一响应还会声明 `capabilities.account_session: true` 与
 `capabilities.turn_operation_idempotency: true`。客户端在依赖 `operation_key`
 之前必须要求后者；不要因为回合返回了 2xx 就推断其受支持，因为一个较旧的宽容读取方
 可能忽略未知的请求字段。`capabilities.turn_operation_lookup: true` 单独声明
 下文那个只读操作查询；客户端在依赖基于 GET 的丢失回合响应恢复之前必须要求它。
+
+`capabilities.thread_create_idempotency: true` 单独声明 `POST /v1/threads` 支持 `operation_key`（或 `operationKey`）。这些键沿用回合操作键的校验，作用域是 Runtime 存储所有者。精确的重试返回原始线程，包括在响应丢失或重启之后；同一键配不同的有效请求会返回 HTTP 409。指纹包含解析后的模型/提供商、工作区、推理、权限与 shell 策略、工具允许名单、工具拒绝名单、归档状态、提示/任务字段、动态工具与环境。创建默认值在比较之前就已解析。操作记录只保留指纹与预留的身份，绝不保留原始键。缺失已提交的线程数据是错误，绝不能据此创建替代品。客户端在依赖创建重放之前必须要求这项能力，因为较旧的读取方可能静默忽略未知的请求字段。
+
 响应中还包含一份不含令牌的账号回执：
 
 ```json
@@ -348,6 +369,19 @@ Fleet 回执产物保留自己的路由
 永不返回。只有在请求由运行时令牌（或显式开启的不安全回环服务器）授权时，
 才会包含 `account_id` 与 `session_id`；公开的 bootstrap 响应仍然可用，但会报告
 `signed_out`。未登录状态下的本地 Work 仍然受支持，并且绝不会隐式分配云端算力。
+
+下表中的原生宿主账号路由要求在 Authorization 请求头中携带已配置的主令牌。浏览器/移动设备会话与不安全模式不能授权它们。响应使用 `Cache-Control: private, no-store`。这些路由被排除在桌面渲染器的 Engine 请求允许名单之外。
+
+| 路由 | 原生宿主操作 |
+| --- | --- |
+| `GET /v1/account/status` | 不含令牌的账号状态、确切的 API 源站/配置方案、不透明修订，以及是否允许旧版导入。 |
+| `POST /v1/account/claim` | 只为提供的那个 `expectedRevision` 续订登录认领，保留既有账号身份。 |
+| `DELETE /v1/account/claim` | 只取消提供的那个 `expectedRevision`；更新的认领会被保留。 |
+| `POST /v1/account/import` | 用 `expectedRevision` 与 `auth` 采纳宿主机已完成的浏览器授权；旧版导入要求存储未被改动，显式登录则提供 `replaceExisting`。 |
+| `POST /v1/account/lease` | 向原生主内存返回一份短期的访问凭据；刷新与持久保管由 Rust 负责。可选的 `rejectedAccessToken` 仅在该凭据仍然当前时请求续订。不返回刷新令牌。 |
+| `DELETE /v1/account/session` | 只按提供的那个 `expectedRevision` 退出登录，保留提供商凭据与本地工作。修订已变化时返回冲突，而不是退出另一个账号。 |
+
+租约是敏感的原生宿主传输，与上文那份不含令牌的运行时回执相互独立。原生客户端只在主内存中保留它，并按 Engine 连接与账号/会话身份对响应加围栏。共享账号记录使用修订随机数与未登录墓碑，因此被取消或过期的登录完成无法在退出登录后恢复账号。较旧的已认证记录仍可读取；较旧的二进制在未登录墓碑上按失败即关闭处理。
 
 `--stdio` 使用换行分隔的 RPC；请求 ID 为字符串或有符号 64 位整数，输出不含 `jsonrpc`。客户端接收 `initialize` 结果后发送不带 ID 的 `initialized` 通知，再提交业务请求。服务器在 initialize 成功时提交初始化，initialized 无授权效果；重复初始化和 initialize 之前的业务请求拒绝。无有效 envelope 的消息丢弃，不编造 null-ID 错误响应。可以在不消耗模型 token 的情况下探测它：
 
@@ -373,6 +407,17 @@ printf '%s\n' \
 可以依赖它不会悄悄变化。`goal_execution` 为 false 时，始终拒绝执行的兼容目标设置
 不会出现在方法清单中；读取和清除现有目标仍会声明。
 
+#### 单个对话的远程控制
+
+此功能处于预览阶段。服务端尚未接受当前版本时，状态为 `unavailable`，原因为 `build_not_ready`。组织要求文件存在时，不能开启远程控制。每个文件夹一次只能远程控制一个对话。
+
+主机上的客户端可以用 `GET /v1/threads/{id}/remote-control` 查看状态，用 `PUT` 请求同一路径更改设置。两种请求都需要在 `Authorization` 请求头中提供主令牌，不能使用设备、浏览器或移动端会话。
+
+- 发送 `{"enabled": true}` 开启共享，发送 `{"enabled": false}` 停止共享。
+- 单独发送 `{"remoteApprovals": false}` 可关闭远程审批，发送 `{"remoteApprovals": true}` 可重新开启。该设置默认为 `true`，按对话保存，重启后仍然有效。
+
+已关联设备发来的消息沿用主机上该对话的权限，包括 Full Access（完全访问）。需要审批时，可以在已关联设备上允许一次或拒绝，以第一个有效答复为准。关闭远程审批后，已关联设备仍可发送消息和拒绝请求，但不能批准请求，包括正在等待审批的请求。此设置不会让已获授权的操作变成需要审批的操作。仅限所有者答复的请求也可以这样处理，因为已关联设备登录的是所有者的账号。它的答复不会保存规则，也不适用于后续请求；登录其他账号的设备不能答复。组织策略仍然有效。
+
 ### 兼容执行限制
 
 HTTP 兼容路由、stdio 和 socket 均声明 `interactive_execution: false`、`goal_execution: false`、
@@ -388,7 +433,15 @@ JSON-RPC 返回 `-32602` 和 `data.error: "interactive_execution_unsupported"`�
 HTTP 返回 400，`error.code` 为 `invalid_request`，同一详情位于 `error.data`。
 兼容 `thread/goal/set` 以及 `ThreadRequest::GoalSet` 也在修改目标前拒绝，
 因为设为活动目标会启动后台工作。它不会列为可用方法，但旧客户端直接调用仍得到明确拒绝。
-读取、清除现有目标仍可用；开始目标请用完整 HTTP API。
+读取、清除现有目标仍可用；开始目标请用完整 HTTP API。例如：
+
+```json
+{"jsonrpc":"2.0","id":3,"method":"thread/message","params":{"thread_id":"thr_...","input":"Summarize this conversation","allowed_tools":[]}}
+```
+
+桥接会为每个被接纳的回合，向规范 Runtime 发送同样的空允许名单，因此启用工具的线程无法把它扩展开来。
+它只转发助手文本与终态状态。意外的批准或澄清请求会失败，并中断那个它拥有的确切回合；
+它们不能静默地等待。这是有意收窄旧的兼容行为。启用工具的客户端必须迁移到带认证的 `/v1/*` API 与 SSE，而不是打开 Full Access。
 
 `@codewhale/runtime-sdk` 当前只封装 Fleet 和线程事件读取，未封装线程创建、
 回合开始/引导/中断、审批、澄清或模型发现。完整集成请使用
@@ -651,7 +704,7 @@ Core 回合、事件时间线、审批等待器和完整 Engine 会话快照。
 完整历史、工具调用/结果配对、签名、媒体和部分执行回执通过 HTTP 同用的检查点
 守卫与会话写入租约保存。ACP 展示文本可以缩短，持久历史仍是完整 Core 快照。
 
-Codewhale 0.10.2 的 ACP v1 支持不完整。`session/new` 和 `session/load`
+Codewhale 只实现了 ACP v1 的一部分。`session/new` 和 `session/load`
 会在创建、恢复或返回缓存会话之前拒绝非空 `mcpServers`，返回 `-32602`。
 该字段可省略或为 `[]`；null 与其他非数组值无效。验证不会执行所提供的命令。
 [ACP v1 要求 stdio MCP 支持](https://agentclientprotocol.com/protocol/v1/session-setup#mcp-servers)；HTTP/SSE 能力为 false 并不代表完整合规。
@@ -660,7 +713,7 @@ Codewhale 0.10.2 的 ACP v1 支持不完整。`session/new` 和 `session/load`
 
 受信任的本地 ACP profile 将 Core 收窄到文件/搜索/git/patch，以及获准的前台
 shell 工具，外加已审查的插件工具（`extension_host` 功能）和 Codewhale 中配置的
-MCP 服务器的工具（`mcp` 功能），均受同一权限设置约束；这一点见于 0.10.2 之后的 main，0.10.2 本身不含。Shell 同时要求编辑器声明
+MCP 服务器的工具（`mcp` 功能），均受同一权限姿态约束。已审核的插件工具与已配置的 MCP 服务器都在这条传输上可用。Shell 同时要求编辑器声明
 terminal 支持、操作者允许 `allow_shell`；指定的外部沙箱不可用时不提供 shell。此接口
 不提供客户端传入的 MCP 服务器、动态工具、任务、PTY、后台 shell、解释器、子智能体
 或 RLM 生命周期。ACP 没有工具搜索，因此每个已连接的 MCP 工具及其 schema 都会随每个请求
@@ -678,7 +731,7 @@ Full Access 下 Plan 仍只读。Full Access 与普通审批姿态是服务器�
 `completed`/`failed` 和类型化图片块来自实际 Core 结果。审批请求的私有 JSON-RPC ID
 绑定同一个 Runtime 铸造的待决审批与 Core 执行 ID。插件工具通过 `exec.core` 请求核心运行
 需要审批的工具时，请求显示在该插件工具的调用上，写明嵌套工具及其输入，答复释放嵌套调用，嵌套调用在会话的
-权限设置下决定。只有精确匹配、仍有效的
+权限姿态下决定。只有精确匹配、仍有效的
 `allow-once` 响应能释放等待器；错误 ID 被忽略，无效选项拒绝，取消会撤销等待器。
 ACP 不授予记忆权限或 Native 能力。
 
@@ -861,7 +914,7 @@ codewhale serve --mobile [...] [--insecure]
 本地终端，并经由操作系统浏览器启动器的参数列表传递。同用户
 进程可能抢在浏览器之前完成交换，这正是该能力
 只能用一次、仅限回环并在十分钟后过期的原因——也是为什么同用户
-攻击者有严格比这个竞争更简单的本地途径。
+同一用户下的攻击者，本机上有比这个抢跑更容易的途径。
 Web 请求需要会话 cookie 加上一个限定于源（origin）的请求证明；
 流使用一张新的一次性票据。初始重定向把证明放在 fragment 中，客户端将其移除并
 保存到限定于源的 `sessionStorage`；只要浏览器允许会话存储，重新加载该标签页
@@ -875,7 +928,7 @@ bearer 与 Runtime 令牌 header 客户端保持其既有行为。暂时性的�
 有上限的退避重试；HTTP 401/403 会停止票据重试，直到打开新的会话。
 
 内嵌客户端提供一个响应式线程/搜索侧栏、Runtime 拥有的
-会话事实、转录与工具回执，以及底部输入框。它可以
+会话事实、对话记录与工具回执，以及底部输入框。它可以
 创建、选择、重命名与归档线程；为新线程选择提供商与模型
 而不改变 Runtime 默认值；启动或引导回合；中断
 工作；解决审批；并回答 Runtime 的用户输入请求。选择某个线程时
@@ -905,7 +958,7 @@ HTML 页面不含 Runtime bearer，本身也不受令牌门控。当
 Runtime 认证启用时，CLI 会打印一个短期有效的、一次性回环
 bootstrap URL。该能力会创建一个 30 分钟的进程内
 `Max-Age=1800; HttpOnly; SameSite=Strict` 移动端会话 cookie，以及按源站限定范围的浏览器
-证明。一个收到该主机范围 cookie 的兄弟端口无法仅凭它使用它。
+证明。同一主机上的另一个端口即使拿到了这个 cookie，也不能单靠它完成认证。
 该页面也可以一次性交换显式输入的 bearer，随后
 清除它，而不是把它存进浏览器存储或 cookie。EventSource
 连接使用单独的短期有效、一次性流票据。
@@ -921,7 +974,7 @@ bootstrap URL。该能力会创建一个 30 分钟的进程内
 获得 `remote` 宿主机服务授权的插件可通过 Engine `dsh_remote` 请求绑定单一对话的配对。
 Runtime 复用现有的 HTTP/SSE 表面提供宿主机管理与回环兑换（不新增监听器或 WebSocket）：
 
-- `GET /v1/dsh/remote/pairings` — 仅接受主 `Authorization: Bearer` 令牌（不接受移动端/Web cookie 或设备 Watch/Drive 令牌；未开启认证时返回 `409`）。返回 JSON 数组，每项包含 `grant`、`plugin_id`、`plugin_name`（来自已审核插件记录）、`session_id`、`state`（`"awaiting_host"` 或 `"paired"`）、`plugin_label`、`client_label` 与 `expires_in_seconds`，永不包含配对密钥或设备令牌。
+- `GET /v1/dsh/remote/pairings` — 仅接受主 `Authorization: Bearer` 令牌；不接受移动端/Web cookie 或设备 Watch/Drive 令牌，未开启认证时返回 `409`。返回 JSON 数组，每项包含 `grant`、`plugin_id`、`plugin_name`（来自已审核插件记录）、`session_id`、`state`、`plugin_label`、`client_label` 与 `expires_in_seconds`，永不包含配对密钥或设备令牌。`state` 为 `"awaiting_host"` 或 `"paired"`。
 - `POST /v1/dsh/remote/pairings/{grant}/present` — 仅限主 bearer。生成并返回 `{ "grant", "url", "expires_in_seconds" }`（响应头带 `Cache-Control: no-store`），其中 `url` 为 `http://<bind>/__codewhale/mobile/pair/<secret>`。每次调用都会使此前生成的链接失效，因此必须仅在人工明确操作时调用，严禁轮询。未知或已配对授权返回不带细节的 `404`；若未启用移动端控制，或 `session_id` 不是活动的 Runtime HTTP 对话（例如终端会话或已归档线程），则拒绝并返回 `409 Conflict` 且不生成密钥。
 - `DELETE /v1/dsh/remote/pairings/{grant}` — 仅限主 bearer。撤销等待中的配对或终止已配对设备；无论授权是否存在或已结束，均统一返回 `204 No Content`。
 - `GET /__codewhale/mobile/pair/{secret}` — 无需 bearer 的一次性回环兑换端点（非回环对端忽略 `X-Forwarded-For` 并返回 `403`；未知、过期、重放、已撤销或格式错误均统一返回 `401` 固定文本）。成功后签发绑定到该授权的移动端会话（`HttpOnly; SameSite=Strict` cookie，TTL 不超过授权剩余有效期，并附带同源 fragment 证明与流票据），设备令牌与配对密钥绝不写入 cookie、fragment、URL、响应体或日志。
@@ -939,9 +992,9 @@ Runtime 复用现有的 HTTP/SSE 表面提供宿主机管理与回环兑换（�
 - `GET /v1/sessions?limit=50&search=<fuzzy>&include_archived=false&archived_only=false&workspace=<path>&sort=recent|name|size`
 - `GET /v1/sessions/summary?…`（相同的查询参数；投影后的行形态）
 - `GET /v1/sessions/{id}`（加上 `?peek=true&entries=12` 可得到有界的、已脱敏的
-  只读窥视，而不是完整转录）。完整响应会在某个回合以 `Failed` 结束时携带
+  只读窥视，而不是完整对话记录）。完整响应会在某个回合以 `Failed` 结束时携带
   `turn_outcomes`：每次失败一条 `{ status, error, ended_at,
-  after_message_count }`，最旧的在前，最多 64 条，错误文本与转录中显示的一致，
+  after_message_count }`，最旧的在前，最多 64 条，错误文本与对话记录中显示的一致，
   且已对密钥脱敏
 - `PATCH /v1/sessions/{id}`（`{ "title"?: string, "archived"?: bool }`）
 - `DELETE /v1/sessions/{id}`
@@ -973,14 +1026,14 @@ Runtime 复用现有的 HTTP/SSE 表面提供宿主机管理与回环兑换（�
 `workspace`、`archived`、`updated_at`——另加 `message_count`、`total_tokens`、
 `created_at`、`parent_session_id` 与 `is_current`。有一个需要直说的注意点：
 `preview` 是该会话记录的**标题**，不是它的最后一条消息。会话
-元数据不存储最后一条消息，而为了合成一条而读取每个转录
-会让列表视图变成无界读取。完整转录
+元数据不存储最后一条消息，而为了合成一条而读取每个对话记录
+会让列表视图变成无界读取。完整对话记录
 预览位于 TUI 会话选择器中，它只读取所选的那一个会话。
 
 元数据检查最多读取每份常规会话文件的16 MiB。目录和生命周期路由超限时返回
 `413`，错误代码为 `session_metadata_too_large`，来源保持不变。存在无法读取的记录时，
 目录返回错误而不是不完整的成功列表；终端选择器保留可读行并报告检查警告。
-此限制针对元数据检查，不代表完整转录加载的上限。
+此限制针对元数据检查，不代表完整对话记录加载的上限。
 
 保存文档或检查点的原生写入依据在准备快照或排队之前捕获。归档、修剪、替换或消费
 检查点之前，现有会话写入接纳范围内的两份物理记录都必须仍匹配；变化时拒绝并保留
@@ -1022,7 +1075,7 @@ Runtime 前缀恢复验证与后续写入所需的完整文档条件保持独立
 按需运行一次。
 
 `GET /v1/sessions/{id}?peek=true` 返回一个有界的、已脱敏的、只读的视图，
-而不是转录本身：最多 12 个条目、每个最多 400 个字符
+而不是对话记录本身：最多 12 个条目、每个最多 400 个字符
 （`&entries=N` 只会调低预算，绝不会把它抬过上限），工具调用与
 结果被概括为一个名称和一个大小而不是内联展开，凭据形态的
 子串会被掩码。`omitted_before` 报告有多少更早的消息被丢弃。
@@ -1112,12 +1165,12 @@ Runtime 前缀恢复验证与后续写入所需的完整文档条件保持独立
 线程 fork 是兄弟运行时线程，不是就地（in-place）的树投影。
 `thread.forked` 事件包含 `source_thread_id`；内部的回溯感知
 fork 还可能包含 `backtrack_depth_from_tail` 与 `dropped_turn_id`，而
-锚定到具名回合的 fork（`/fork-at-turn`）会报告它们，其深度
-从该回合解析得出，并点名它丢弃的第一个用户回合（不是锚点，具名回合 fork 会保留锚点，
+锚定到已命名的回合的 fork（`/fork-at-turn`）会报告它们，其深度
+从该回合解析得出，并点名它丢弃的第一个用户回合（不是锚点，已命名的回合 fork 会保留锚点，
 也不是夹在两者之间的无提示词回合，比如一次手动压缩）。
 
 当 `thread_child_outcomes` 为 `true` 时，带有 `parent_thread_id` 的摘要行还会返回
-`parent_edge_kind`。委派为 `spawned`，分支为 `fork`，Fleet 工作线程为 `coordinates`，
+`parent_edge_kind`。委派为 `spawned`，分支为 `fork`，Fleet 智能体为 `coordinates`，
 未记录关系的旧线程为 `unknown`。Whale 主对话带有 `whale_id`，默认值为 `"default"`。
 
 `PATCH /v1/threads/{id}` 可以为尚未绑定 Whale 的根对话一次性设置 `whale_id`。
@@ -1129,13 +1182,124 @@ fork 还可能包含 `backtrack_depth_from_tail` 与 `dropped_turn_id`，而
 的 `status` 记录，通过 `item.completed` 发送。记录包括子线程 ID、最终状态、摘要
 和已登记的拉取请求。此时 `agent.completed` 仍报告工作状态，但不再附带重复的
 `item` 或 `item_id`。普通对话保持原有行为。重启后再次连接或开始回合时，
-引擎会补发缺失的报告，无需调用模型。子会话恢复后再次结束会产生新报告。
+引擎会补发缺失的报告，无需调用模型。子会话恢复后再次结束会产生新报告。`metadata.child_outcome`的结构如下：
+
+```json
+{
+  "version": 1,
+  "agent_id": "agent_7f2c",
+  "child_thread_id": "thr_subagent_…",
+  "title": "Fix the parser",
+  "edge": "spawned",
+  "state": "completed",
+  "continuable": false,
+  "summary": "Parser fixed; tests pass.",
+  "pull_request": {
+    "repository": "octo/widgets",
+    "number": 43,
+    "url": "https://github.com/octo/widgets/pull/43",
+    "state": "draft",
+    "head_sha": "…",
+    "recorded_at": "2026-12-13T10:00:00Z"
+  },
+  "pull_request_lookup": "skipped",
+  "origin_turn_id": "turn_…",
+  "terminal_seq": 17,
+  "finished_at": "2026-12-13T10:00:00Z"
+}
+```
+
+`state` 为 `completed`、`failed`、`cancelled`、`interrupted` 或 `budget_exhausted`。`child_thread_id`、`pull_request` 与 `origin_turn_id` 可以为 `null`。
+条目 ID 由父会话、子会话与终态转变派生。恢复后再次结束的子会话会发出第二条。
 
 当 `thread_pull_request_refs` 为 `true` 时，可用 `PUT /v1/threads/{id}/pull-request`
 登记 GitHub 拉取请求。必填的 `url` 必须与可选的 `repository` 和 `number` 一致。
 还可提供 `head_sha` 及 `state`（默认为 `open`，也可以是 `draft`、`merged` 或 `closed`）。
 线程和摘要通过 `pull_request` 返回该记录，分支不继承。引擎不会在后台查询 GitHub，
 报告中的 `pull_request_lookup` 为 `skipped`。
+
+### 在其他智能体上运行会话（外部智能体线程）
+
+安装、登录与可运行示例见[在 Codewhale 中运行其他智能体](OTHER_AGENTS.md)。
+
+带上 `executor` 的 `POST /v1/threads` 会把线程的回合跑在本机已安装、已登录的智能体 CLI 上，
+通过 Agent Client Protocol 与它通信，而不是走 Codewhale 自己的智能体：
+
+```json
+{
+  "workspace": "/Users/you/projects/app",
+  "permission_posture": "ask",
+  "executor": { "kind": "acp", "agent_id": "opencode", "config": { "model": "<the agent's own option value>" } }
+}
+```
+
+`agent_id` 取自 `GET /v1/agents/external` 中 `runnable: true` 那一行的 `id`；`kind` 恒为 `acp`；
+`config.model` 可选，是该智能体自己的配置值，绝不是 Codewhale 的提供商路由。
+无法驾驭该智能体时，请求被拒绝，并给出一句说明和一个稳定的 `error.code`：
+`unknown_agent`、`not_installed`、`adapter_missing`、`below_min_version` 或 `no_acp`（`424`）；
+当该智能体因为当前用户没有登录而拒绝开始会话时，是 `needs_sign_in`（`409`）。
+开始回合与 `resume` 使用同一组错误码。Codewhale 永不下载智能体或适配器。
+
+线程记录携带 `executor`；原生线程没有该字段：
+
+```json
+"executor": { "version": 1, "kind": "acp", "agent_id": "opencode",
+  "agent_name": "OpenCode", "agent_version": "1.15.10", "protocol_version": 1,
+  "foreign_session_id": "ses_…", "model": null }
+```
+
+`agent_name`、`agent_version`、`protocol_version` 与 `foreign_session_id` 在该智能体首次启动时填充（第一个回合，
+或 `POST /v1/threads/{id}/resume`）。记录中永不保存环境变量值、令牌或凭据：该智能体使用自己的登录。
+`model_provider` 不存在，`model` 是该智能体的模型值或名称。
+
+其余部分都是普通的线程 API，引擎的记录仍是唯一权威。`POST .../turns` 把提示词作为一条
+`session/prompt` 发送；该智能体的更新变成惯常的 `turn.started`、`item.started`、
+`item.delta`（`kind` 为 `agent_message` 或 `agent_reasoning`）、`item.completed` / `item.failed` 与 `turn.completed` 事件。
+条目种类对应关系：`agent_message_chunk` → `agent_message`，`agent_thought_chunk` → `agent_reasoning`，
+种类为 `execute` 的工具调用 → `command_execution`，`edit`/`delete`/`move` → `file_change`，`switch_mode` → `status`，
+其他任何 → `tool_call`，plan → 一条 `status` 条目。工具条目带 `metadata.external_agent`，
+含该智能体的 `tool_call_id`、`kind` 与 `locations`。智能体发来的一切都有上限
+（每条消息 8 MiB，每个条目 256 KiB，每个回合 512 个工具条目，控制字符被移除）；
+点名另一个会话的消息被忽略。
+
+该智能体的 `session/request_permission` 变成普通的 `approval.required`（带 `external_agent`、`options` 与 `locations`），
+并通过 `POST /v1/approvals/{id}` 作答。答案先记入 `approval.decided`，然后该智能体才收到它。
+线程的轮盘决定问什么：
+
+| 轮盘（`permission_posture` / `mode`） | 对 `session/request_permission` 的回答 |
+| --- | --- |
+| `ask` | 总是给一张审批卡 |
+| `accept_edits` | 当 `edit`、`delete` 或 `move` 的每个位置都解析到工作区内或某个已添加的文件夹内时，不问就给 `allow_once`；否则给审批卡 |
+| `auto_review` | 给审批卡（对其他智能体不存在模型审核） |
+| `full_access` | 不问就给 `allow_once`（如果它只提供 `allow_always`，就给后者） |
+| `plan`（mode） | 不问就给 `reject_once`，无论权限姿态如何 |
+
+卡上的 Allow 选择 `allow_once`（设置了 `remember` 且对方提供 `allow_always` 时改用后者）；
+Deny 选择 `reject_once`（设置 `remember` 时为 `reject_always`）；智能体没有提供的选项、已撤回的卡和被停止的回合，都回答 `cancelled`。
+自动回答以 `auto: true` 与 `decided_by: "policy"` 记录。Codewhale 只看到该智能体经 ACP 转交的东西：
+它自己的工具不受 Codewhale 沙箱约束。
+
+`POST .../interrupt` 发送 `session/cancel`，把待决审批撤为 cancelled，若 10 秒后该智能体仍未停止，就结束它的进程；
+回合为 `interrupted`。`end_turn` 或 `cancelled` 之外的停止原因会让回合以该原因失败。重启后，
+下一个回合或 resume 会用 `session/resume` 或 `session/load` 重开同一个智能体会话（其重放不会被重新记录）；
+两者都不支持的智能体会如实说明，而不是开一个新会话。外部线程上拒绝 `steer`、`compact`、`fork`、图片、
+动态工具，以及逐回合的提供商、模型、推理设置、输出额度或工具允许名单。创建线程时，
+只把 `executor.config.model` 用作该智能体的模型；Codewhale 的提供商设置、工具允许名单与系统提示词都被拒绝。
+`PATCH` 不能更改它的模型、提供商、系统提示词或工作区。用量是该智能体自己报告的，标为 `agent reported`；
+费用为 `unknown`，因为该智能体通过自己的账号计费。
+
+三个线程事件描述智能体进程本身：`executor.started`（`agent_id`、`agent_name`、`agent_version`、`protocol_version`、
+`foreign_session_id`、`reopened`）在智能体启动或被重开时发出；`executor.stopped`（`reason`）在它在回合之间退出或被停止时发出；
+每当智能体发送 ACP `usage_update`，发出 `turn.agent_usage`（`used`、`size` 是该智能体自己的上下文窗口 token 数，
+`source: "agent reported"`，`cost: "unknown"`）。`turn.completed` 携带 `turn.error`，说明回合失败或结束的原因。
+停止空闲的智能体进程是引擎调用 `stop_external_agent`；目前没有 HTTP 路由暴露它。
+
+有两种形态已被保留并当下即拒绝，`error.code` 为 `executor_not_supported` 或 `environment_not_supported`（`424`），
+这样由更高版本写入的记录不会在这里被误跑：`executor.kind: "engine"`（由另一个环境自己的引擎运行的子会话），
+以及 `POST /v1/threads` 与会话记录上的 `environment: {"id", "provider_kind"}`（缺失即表示本机；名称遵循 `codewhale_protocol::placement`）。
+摘要行在设置时携带 `environment`。
+
+引擎环境中的 `CODEWHALE_ACP_FIXTURE_AGENT=<指向 Node ACP 脚本的绝对路径>` 会添加一个 `fixture` 智能体，用于端到端验证。
 
 ### 对话模式
 
@@ -1164,7 +1328,7 @@ fork 还可能包含 `backtrack_depth_from_tail` 与 `dropped_turn_id`，而
 | `unknown_mode` | `400` | 该 id 不在 `GET /v1/modes` 中；绝不会静默改为 `standard`。 |
 | `mode_unavailable` | `424` | 该行以 `available: false` 列出；消息即其 `reason`。 |
 | `mode_locked` | `409` | 线程已有回合，模式不可再更改。 |
-| `mode_not_supported_with_executor` | `400` | `agent_preset` 与 `executor`（其他厂商的代理）同时出现。 |
+| `mode_not_supported_with_executor` | `400` | `agent_preset` 与 `executor`（其他厂商的智能体）同时出现。 |
 
 ### 已读标记
 
@@ -1254,7 +1418,7 @@ fork 还可能包含 `backtrack_depth_from_tail` 与 `dropped_turn_id`，而
 - `GET /v1/threads/{id}/turns/{turn_id}/artifacts/{artifact_id}?offset=&limit=&revision=` - 从工作区、post-turn 快照或会话产物目录读取一个引用。
 - `POST /v1/threads/{id}/compact`（手动压缩）
 - `POST /v1/threads/{id}/undo` - 以去掉最后 N 个回合的方式 fork 线程（`{"depth": N}`，默认 0 = 仅最后一个回合）；返回 fork 出的线程以及 `original_user_text`，以便 GUI 预填输入框。改用 `{"turn_id": "turn_…"}` 时，指明要去掉的用户回合及其之后的所有回合，并优先于 `depth`；Runtime 在线程的恢复保护下解析它，因此其他客户端同时追加的回合不会移动切点。该回合不是此线程的用户回合时返回 `400`
-- `POST /v1/threads/{id}/fork-at-turn` - 在一个具名用户回合处 fork（`{"turn_id": "turn_…"}`，即 `GET /v1/threads/{id}` 报告的那个）。该 fork *保留*那个回合及其之前的每个回合，丢弃其后的回合；因此指名最后一个回合会保留整个对话。回执与 `/undo` 相同（`thread`、`original_user_text`、`original_user_images`），携带*第一个被丢弃*的用户回合的提示词——即接下来被问的是什么，即使中间夹着一个无提示词回合（如一次手动 `/compact`）——这样客户端可以把它放回输入框供编辑。源线程、它的会话文档与工作区都不受影响，也没有文件回滚：fork 是一个兄弟对话，而回退工作区会把随之留下的分支一起回退。客户端应当指名回合，而不是计算 `depth`——它们渲染的转录与这里裁剪的回合列表不是同一个列表（引导、仅图片提示词与注入的交接各自只位于一侧），一个差一的客户端计数会在回答 `201` 的同时 fork 错前缀。当该回合不是该线程的用户回合时返回 `400`。
+- `POST /v1/threads/{id}/fork-at-turn` - 在一个已命名的用户回合处 fork（`{"turn_id": "turn_…"}`，即 `GET /v1/threads/{id}` 报告的那个）。该 fork *保留*那个回合及其之前的每个回合，丢弃其后的回合；因此指名最后一个回合会保留整个对话。回执与 `/undo` 相同（`thread`、`original_user_text`、`original_user_images`），携带*第一个被丢弃*的用户回合的提示词——即接下来被问的是什么，即使中间夹着一个无提示词回合（如一次手动 `/compact`）——这样客户端可以把它放回输入框供编辑。源线程、它的会话文档与工作区都不受影响，也没有文件回滚：fork 是一个兄弟对话，而回退工作区会把随之留下的分支一起回退。客户端应当指名回合，而不是计算 `depth`——它们渲染的对话记录与这里裁剪的回合列表不是同一个列表（引导、仅图片提示词与注入的交接各自只位于一侧），客户端只要数错一个回合，就会在收到 `201` 的同时 fork 出错误的前缀。当该回合不是该线程的用户回合时返回 `400`。
 - `POST /v1/threads/{id}/patch-undo` - 回滚被丢弃回合改动过的文件，随后做同样的 fork（`{"depth": N}`）；除 fork 出的线程外还返回 `patch_result`（`files_restored`、`summary`、`snapshot_label`）。所有权、准入与中止规则，以及拒绝时的 `error.code` 取值，参见 [工作区恢复端点](#工作区恢复端点)。
 - `POST /v1/threads/{id}/file-revert` - 从线程拥有的一个恢复点中恢复恰好一个文件（`{"path", "snapshot_id", "expected_hash"}`）；永不 fork 对话。参见 [工作区恢复端点](#工作区恢复端点)。
 - `POST /v1/threads/{id}/retry` - 以去掉最后 N 个回合的方式 fork，并立即启动一个新回合（`{"depth": N, "prompt": "..."}`；`prompt` 覆盖原始用户文本，省略时复用后者）
@@ -1295,7 +1459,7 @@ Runtime Chat 中继目录）。较旧的 HTTP 运行时会忽略未知字段，�
 会在转发图片字节之前检查底层 Runtime 能力。
 旧式远程 Work 命令不支持图片，并显式拒绝它们。
 
-新的内联图片要求有一个具名模型，且其精确解析后的路由报告
+新的内联图片要求有一个已命名的模型，且其精确解析后的路由报告
 `image_input: "supported"`；Auto 以及未知/不支持的图片路由
 会在分类器或提供商分发之前被拒绝。这不会改变
 能力未知的路由既有的受信任本地附件行为。
@@ -1371,6 +1535,9 @@ Runtime 的正常启动可能在之后的某次查询之前恢复一次不完整
   `client` 可选，标明作答的界面：`desktop`、`phone`、`web`、`tui` 或 `acp`。
   该回答的 `approval.decided` 事件以 `responder` 字段携带它。这是客户端自行声明的标签，
   不是经过认证的设备身份；不带该字段的回答不记录 `responder`。
+  以 `--insecure-no-auth` 启动的运行时，其调用方不能自称 `desktop`、`web` 或 `tui`，
+  否则返回 `403`；其他接受 `client` 的路由也是如此。
+  来自对话已关联设备的回答记录为 `linked_device`，客户端不能自行声明该值。
 
 `approval_id` 由 Runtime 铸造，而不是由模型或提供商铸造。它是一个
 不透明的 `approval_<32 hex>` 能力，每个提示词唯一，绑定到发起它的线程，
@@ -1394,16 +1561,16 @@ Engine 的工具执行 ID 另行以 `tool_call_id` 出现在
 表示没有可用的已捕获值；显式的 JSON `null` 则保留为已捕获的值。
 在经过身份验证的规范线程接口上，`approval.required` 事件携带同一份已捕获输入。
 `summary`（也出现在 `approval.required` 上）是
-对该受门控调用的一行描述，只由工具名与其参数构建，
+对该受门控调用的一行描述，只由工具的名称与参数构建，
 绝不来自模型文本（“Search the web for 'espresso'”、
 “Write notes/espresso.md”）；工作区内的路径为工作区相对路径。
 客户端应先展示它，并把原始参数留在其后。对任务与自动化的创建/更新，
 `summary` 还会写出所请求的信任模式、shell、自动批准、模式和工作区。
-对 shell 命令、任务门禁、shell 输入或校验器，若其 `curl`/`wget` 请求体携带凭据文件
+对 shell 命令、任务门禁、shell 输入或验证器，若其 `curl`/`wget` 请求体携带凭据文件
 或名称表明是机密的变量，或读取由这两者或 `env`/`printenv` 送入的 stdin，`summary` 显示为
 ``Upload credentials (`…`) with `…` ``；内置安全闸会拦住该调用，
 会话授权或已保存的 allow 规则都无法应答它。超过 64 KiB 或 4,096 个词、且文本中任意位置
-含有 `curl` 或 `wget` 的 shell 命令、shell 输入或校验器，以及嵌套过深而无法读取的调用，
+含有 `curl` 或 `wget` 的 shell 命令、shell 输入或验证器，以及嵌套过深而无法读取的调用，
 同样会被拦住，`summary` 保持普通内容。含有隐藏 Unicode 字符的 shell 命令
 会在创建任何审批之前被拒绝。
 
@@ -1442,9 +1609,9 @@ Runtime 重启后，线程的授权保持暂停，匹配的调用会再次提示
   不可批准时返回 `409`；成功后铸造一条绑定到精确 `(tool_name, call_digest)` 的
   一次性重试授权并返回 `{ ok, thread_id, grant }`，同时发出
   `auto_review.retry_approved`。重试用完即失效，并仍走全部非 Auto-Review 门禁
-  （在守护者审查时附带 `person_approved_retry`，守护者明确拒绝或不可用时仍阻断）。
+  （在守护者审核时附带 `person_approved_retry`，守护者明确拒绝或不可用时仍阻断）。
   子智能体与插件调用不可创建、读取或消费重试授权。若所有者在场的交互式运行时
-  触发阈值（连续 3 次阻断、累计 20 次阻断或连续 3 次审查不可用），会自动将线程的
+  触发阈值（连续 3 次阻断、累计 20 次阻断或连续 3 次审核不可用），会自动将线程的
   `permission_posture` 切至 `ask` 并发出 `auto_review.paused` 与 `thread.updated`。
 
 **用户输入**
@@ -1753,7 +1920,7 @@ shell 命令不声明路径：它在被排除路径下写入的东西（构建�
 提高线程权限之前，请先通过 `GET /v1/automations` 和 `GET /v1/triggers?thread_id=`
 检查指向它的自动化和触发器。
 
-**Operate**（常驻的具名操作；与 CWC
+**Operate**（常驻的已命名的操作；与 CWC
 `20de981` / PR #284 相同的 `OperateRecord`）
 
 - `GET /v1/operate` — 当前操作 + 计划看板
@@ -1820,8 +1987,12 @@ direction 为空、等待 lead 计划、缺少凭据或有
 进程的成功切换无需重启 Runtime API 就能可见。
 
 **桌面侧边浏览器。** 桌面宿主通过 `POST /v1/apps/mcp/desktop-browser`
-（`{url, bearer, signature}`，由启动 Engine 时提供的宿主密钥签名）注册它的侧边浏览器
-MCP 服务器。智能体对该服务器的调用受准入该回合的 Codewhale 账号约束。用户发起的回合
+（`{url, bearer, signature}`，由该监听器的所有者密钥签名：启动环境中的
+`CODEWHALE_BROWSER_OWNER_PUBLIC_KEY`，或已挂接的监听器通过所有者守护进程套接字选定的密钥）注册它的侧边浏览器
+MCP 服务器。其中声明了 `readOnlyHint: true` 且未声明 `destructiveHint: true` 的工具无需审批提示即可运行。在
+Ask 模式下，该服务器的其他工具，以及以其他方式用同一名称注册的任何服务器，仍会询问；Auto-Review
+像对待其他 MCP 服务器的工具一样对待它们（参见 [MODES.md](MODES.md)）。显式的 ask 和 deny
+规则对它们全部生效。智能体对该服务器的调用受准入该回合的 Codewhale 账号约束。用户发起的回合
 开始时，Engine 会记录当时登录的身份（账号及其登录会话，或未登录）。此后该回合、
 其子智能体或其程序发出的 `codewhale-browser` 工具调用，一旦当前登录账号不同
 （登出、登录、更换账号或新的登录会话之后），都会以权限错误拒绝，并说明没有发送任何内容。
@@ -1999,7 +2170,26 @@ OpenHarmony 构建上目前为 `false`：其所有者仅支持 Unix，那些路�
 `409 job_operation_mismatch`。持久化回执保留但活动句柄或输出已不可用时，`job` 可以为 null。
 操作包含 `id`、`store_id`、`thread_id`、规范化的 `workspace` 和 `cwd`、`purpose`、
 `status`、可为 null 的 `job_id`、`job_status` 和 `exit_code`，以及 `created_at_ms`
-和 `updated_at_ms`。不透明的回执 ID 不会暴露原始操作键。
+和 `updated_at_ms`。操作形如：
+
+```json
+{
+  "id": "opaque-receipt-id",
+  "store_id": "runtime-store-id",
+  "thread_id": "thread-id",
+  "workspace": "/canonical/workspace",
+  "cwd": "/canonical/launch-directory",
+  "purpose": "run",
+  "status": "running",
+  "job_id": "shell-job-id",
+  "job_status": null,
+  "exit_code": null,
+  "created_at_ms": 1794000000000,
+  "updated_at_ms": 1794000000000
+}
+```
+
+不透明的回执 ID 不会暴露原始操作键。
 
 `request_fingerprint` 绑定原始请求，包括请求中的工作区路径写法；操作的工作区和 cwd
 仍使用规范路径。它以操作 UUID 为键，对 UTF-8 JSON 数组
@@ -2114,7 +2304,7 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后�
   - `host_services`：`{"service", "state": "can_use" | "not_offered", "withheld_by"?:
     [{ "id", "name" }]}` 的数组。`withheld_by` 为空时省略；非空时表示该服务当前因这些已开启的对等插件未在其自身审查中包含该宿主服务而被暂时禁用（off for now）。
 - `GET /v1/apps/plugins/{selector}` — 展平上述摘要条目，并附带插件包元数据
-  （`repository`、`license`、`keywords`、`staged`）、`review`（确认 `token`、能力清单，以及交互式人工审查可选的 `host_services` 预览）、`reviewed_at`（`string | null`，最近一次记录审查的 RFC 3339 时间戳，区别于开启时间）以及 `review_history`（按时间倒序的 `{"reviewed_at": "<rfc3339>", "approved_by"?: PluginApprover}` 历史列表）。通过 `POST /v1/apps/plugins/{selector}/trust` 由人重新审查后，`approved_by` 更新为人、`cohort` 切回 `{"kind": "reviewed"}`，原有智能体审查记录仍保留在 `review_history` 中。
+  （`repository`、`license`、`keywords`、`staged`）、`review`（确认 `token`、能力清单，以及交互式人工审查可选的 `host_services` 预览）、`reviewed_at`（`string | null`，最近一次记录审查的 RFC 3339 时间戳，区别于开启时间）以及 `review_history`（按时间倒序排列的历史列表，每项为 `{"reviewed_at": "<rfc3339>", "approved_by"?: PluginApprover}`）。通过 `POST /v1/apps/plugins/{selector}/trust` 由人重新审查后，`approved_by` 更新为人、`cohort` 切回 `{"kind": "reviewed"}`，原有智能体审查记录仍保留在 `review_history` 中。
 
 **插件索引**
 - `GET /v1/apps/plugin-index` — `{workspace, items: [...], unavailable: [...],
@@ -2132,7 +2322,7 @@ POST 前保留预期指纹，并在响应及按键 GET 恢复时核对，之后�
 **钩子**
 - `GET /v1/hooks[?thread_id=...]` — `{workspace, enabled, hooks: [...],
   problems: [...]}`：Runtime API 线程为该工作区运行的钩子集合
-  （服务器工作区，或具名线程的工作区）。每个条目包含：`name`、`event`、
+  （服务器工作区，或已命名的线程的工作区）。每个条目包含：`name`、`event`、
   `command`（凭据形态的值会被掩码；每个 URL 只保留其 scheme 与 host）、`background`、`timeout_secs`，
   以及 `source`（`global` 用户配置、`plugin` 已审阅插件、`project`
   已信任并批准的 `.codewhale/hooks.toml`）。`problems` 逐行列出一加载时
@@ -2273,7 +2463,7 @@ id 或 `null`；`index` 与 `revision` 为 64 位十六进制（显式的 `revis
 `named_push` 的 Engine 会以 `400` 拒绝未知的 `branch` 字段且不推送任何内容，所以
 新客户端面对旧 Engine 时失败关闭。
 
-每一次 push，无论是否具名，都运行
+每一次 push，无论是否已命名，都运行
 `git push --no-follow-tags --no-recurse-submodules -- <remote> <commit>:refs/heads/<branch>`：
 一个源 commit、一个同名目标分支，绝不是强制推送。`push.default`、
 `remote.<name>.push`、`push.followTags` 与子模块递归都无法增加 ref，而
@@ -2406,6 +2596,7 @@ basename 校验（无分隔符、无 `..`），列表有上限，读取是
       "display_name": "Alibaba Cloud Model Studio",
       "default_model": "qwen3.8-max",
       "has_model_catalog": true,
+      "modelListRefresh": "automatic",
       "credentialState": "configured"
     }
   ]
@@ -2413,12 +2604,12 @@ basename 校验（无分隔符、无 `..`），列表有上限，读取是
 ```
 
 `current` 是活动的通用提供商 id。只有活动条目携带精确身份：活动的内置提供商
-通常会在 `model_provider_id` 中重复其规范 id，而活动的具名自定义路由会把 `current` 设为
+通常会在 `model_provider_id` 中重复其规范 id，而活动的已命名的自定义路由会把 `current` 设为
 `custom`，并在那里给出精确的已配置键（例如 `lm-studio`）。其他
 条目的精确 id 为 null；活动 `custom` 条目上的 null id 标识
 已发布的旧式根级自定义路由。请从所选条目保留这两个字段，
 并把非 null 的精确 id 作为 `POST /v1/threads` 的
-`model_provider_id` 回传；丢掉具名自定义 id 会把选择
+`model_provider_id` 回传；丢掉已命名的自定义 id 会把选择
 塌缩到旧式的根自定义路由。`credentialState` 是运行时既有结构性凭据分类的一个稳定、不涉密的
 投影：
 
@@ -2429,7 +2620,7 @@ basename 校验（无分隔符、无 `..`），列表有上限，读取是
 - `local`：该精确路由是本地且无需密钥的；
 - `legacy`：该兼容路由无法被更精确地分类。
 
-对于活动的具名自定义提供商，该状态是根据 `model_provider_id` 所指名的精确
+对于活动的已命名的自定义提供商，该状态是根据 `model_provider_id` 所指名的精确
 路由算出的，而不是来自通用自定义提供商的默认值。
 它有意把已保存密钥与已导入令牌的细节塌缩为
 `configured`，把登录/同意来源的细节塌缩为 `login_required`。
@@ -2438,6 +2629,14 @@ basename 校验（无分隔符、无 `..`），列表有上限，读取是
 元数据。`credentialState` 不是提供商金丝雀：`configured` 并不
 证明端点可达、凭据有效、模型有权使用或请求会成功。下面那条模型路由也只是
 一个选择目录；非空列表并不证明该路由当前能服务请求。
+
+`modelListRefresh` 告诉客户端何时可以刷新该提供商的模型列表：
+
+- `automatic`：随时可以，包括在后台；
+- `on_open`：已设置但当前未使用的本地服务器。只有在用户打开模型选择器或主动刷新时才刷新；
+- `manual`：尚未设置的本地服务器。只有在用户针对该提供商主动刷新时才刷新。
+
+列出提供商不会连接任何提供商。以后可能增加新的值；缺失或未知的值请按 `automatic` 处理。
 
 `lastCheck` 是本进程在该提供商上最近一次真实调用的结果，在有回合使用它之前不出现：
 回合完成后为 `{ "ok": true }`；提供商侧失败（网络、认证、授权、限流或
@@ -2465,7 +2664,7 @@ HTTP 402 之类的额度用尽、超时）后为
 对于一条精确的已配置路由，请提供 `?model_provider_id=vision-work`，
 并要求响应回显同一个 `model_provider_id`。运行时会在读取模型支持能力之前，
 在请求的提供商种类下解析该身份。
-未知或不匹配的身份返回 `400`。具名分页游标会绑定
+未知或不匹配的身份返回 `400`。已命名的分页游标会绑定
 配置身份、端点与目录快照；改动其中任何一项
 都需要重新开始分页。省略该查询参数会保留旧式目录
 投影，并省略身份回显。
@@ -2494,16 +2693,16 @@ Apps/Chat 协议把 off 当作省略，而这不证明支持一个
 兼容行为，也不声明一个运行时无法原样发送的等级。
 在自定义端点上，不会从整个提供商的默认值或一个熟悉的模型名
 推断出任何等级。`reasoning_effort_source` 标识 `catalog`、
-`codex_cli_cache` 或 `codex_app_server`；缺失、过期与无法识别的模型
-元数据保持未知。Codex roster 元数据描述的是外部 CLI 的
+`codex_cli_cache` 或 `codex_app_server`；缺失与无法识别的模型
+元数据保持未知，较旧的 roster 在新 roster 到来之前继续使用。Codex roster 元数据描述的是外部 CLI 的
 roster，并不证明另一个单独配置的 Runtime 凭据属于
 同一个账号，也不证明某个认证边界已被批准。
 
-选择具名路由时请传入 `?model_provider_id=<exact configured id>`。
+选择已命名的路由时请传入 `?model_provider_id=<exact configured id>`。
 运行时会一并校验提供商种类与精确身份，在模型列表旁返回
 `model_provider_id`，并保持活动
 配置不变。请求的身份为空或未知，或种类不匹配，都会返回
-`400`；它永不回退到另一个具名路由。
+`400`；它永不回退到另一个已命名的路由。
 
 Runtime Chat 中继以 camelCase 发布同样的强度字段
 （`reasoningEffort`、`reasoningEffortLevels`、`reasoningEffortSource`）。这些
@@ -2520,7 +2719,7 @@ Runtime Chat 中继以 camelCase 发布同样的强度字段
 }
 ```
 
-这会在那条精确的具名自定义路由上创建一个线程，而不改变
+这会在那条精确的已命名的自定义路由上创建一个线程，而不改变
 Runtime 的提供商或模型默认值。
 
 ### `PUT /v1/providers/{id}/key` —— 只写凭据
@@ -2549,6 +2748,27 @@ Runtime 的提供商或模型默认值。
 都返回 `400`。成功写入后得到 `credentialState: "local"` 对无密钥本地路由来说是诚实的
 输出：密钥被存下了，但该路由被分类为不需要密钥。
 
+若密钥只存在于正在运行的引擎内存中，发送：
+
+```json
+// 请求
+{ "key": "sk-…", "scope": "session" }
+
+// 响应
+{ "provider": "openai", "stored": false, "scope": "session",
+  "backend": "memory", "credentialState": "configured" }
+```
+
+会话密钥只匹配完全相同的提供商身份，永不回退到共享同一持久槽位的兄弟路由（例如 `deepseek` 与 `deepseek-anthropic`）。
+它绑定到设置时完整解析出的端点。被接受的配置重载会移除不兼容的绑定；被拒绝的重载保留活动覆盖层不变。
+通过旧配置快照查找无法移除较新的密钥。它永不适用于 `auth_mode = "none"` 或远程自定义端点，
+向这些路由写会话密钥会被拒绝。在这些限制内，它优先于其他凭据来源，
+但绑定到必需 Codewhale 账号所有者的路由保留该要求，不会回退。
+它永不被序列化，也不写入密钥存储或配置文档，且不改变活动提供商设置。
+只要端点不变，它在引擎进程内的配置重载中存活，但不跨引擎重启保留。运行中的回合保留它们起步时的密钥；
+清除覆盖层从下一个回合生效。响应不带 `configPath`，因为没有保存任何配置文档。
+请求体会拒绝未知字段，因此不支持 `scope` 的旧引擎会拒绝它，而不是静默存下该密钥。
+
 ### `POST /v1/providers/{id}/key/check` —— 验证 key 但不保存
 
 ```json
@@ -2559,8 +2779,10 @@ Runtime 的提供商或模型默认值。
 { "provider": "openai", "valid": true, "checked": true }
 ```
 
-只向提供商自己的 `/models` 端点询问一次是否接受该 key，不保存 key，也不切换提供商。提供商没有
-`/models` 端点可询问时 `checked` 为 `false`，key 会在未经验证的情况下被接受。提供商拒绝的 key
+使用该地址提供的免费检查方式询问提供商是否接受该 key（各提供商的方式见
+[Providers](../PROVIDERS.md)），不保存 key，也不切换提供商。提供商没有能证明 key 有效的免费检查方式时
+（例如模型列表无需 key 也会返回），`checked` 为 `false`；此时 `valid` 只表示 key 没有被拒绝，
+发送第一条消息后才能知道它是否可用。提供商拒绝的 key
 （HTTP 401 或 403）返回 `422`；其他无法询问的情况（网络错误、超时、其他状态码）返回 `502`，客户端
 可视为“无法验证”，仍可 `PUT` 该 key。该路由遵循与 `PUT` 相同的凭据可写规则和 key 形状限制，并拒绝
 OpenAI Codex。没有此路由的 Engine 返回 `404`。
@@ -2588,9 +2810,20 @@ OpenAI Codex。没有此路由的 Engine 返回 `404`。
 Client Protocol 时通过 stdin 发送一次 `initialize`。`acp` 为 `native` 表示握手
 成功，`adapter` 表示需要单独的适配器进程，`unreachable` 表示握手没有回应，或回应了其他协议版本、不是 JSON-RPC 2.0，或返回了错误；`reason` 会说明属于哪种情况。
 `auth_methods` 来自握手结果；`type: "terminal"` 表示只能在该 agent 自己的终端里
-登录。探测超时为 8 秒（`--version` 为 5 秒），不会收到任何 Codewhale 或提供商
+登录。探测超时为 30 秒（`--version` 同样如此），不会收到任何 Codewhale 或提供商
 凭据，也不会保存任何内容。`runnable` 为 `true` 表示版本符合要求，且原生握手成功或所需适配器已经安装；
 它不代表智能体已经登录。该路由只做报告，不创建会话。
+
+### `GET` / `POST /v1/agents/external/{id}/sign-in` —— 智能体自己的登录
+
+`GET` 启动智能体，读取它通过 ACP 提供的登录方式，然后停止它；不会开始登录。没有可用方式时
+`methods` 为空，可改为显示 `login_command`。需要终端或需要把凭据交给客户端的方式不会列出。
+
+`POST` 发送 `{ "method_id": "browser" }`，由智能体在 Engine 所在的电脑上完成自己的登录流程。
+只有在用户选择了该方式后才应调用。请求会保持打开，最长 10 分钟；关闭请求即取消登录并停止智能体。
+智能体的返回内容和 stderr 会被丢弃，不会返回、记录或保存任何凭据。成功时返回
+`{ "agent_id": "opencode", "status": "signed_in" }`。错误码：`sign_in_method_not_offered`、
+`sign_in_running`、`sign_in_cancelled`（`409`），`sign_in_timed_out`（`504`），`sign_in_failed`（`424`）。
 
 ### `DELETE /v1/providers/{id}/key` —— 清除 Codewhale 拥有的凭据
 
@@ -2604,6 +2837,25 @@ Client Protocol 时通过 stdin 发送一次 `initialize`。`acp` 为 `native` �
 才会去动密钥存储；被清除的标记会镜像进活动运行时配置，
 使 `GET /v1/providers` 在下一次读取时就报告 `missing`，而不是等到
 重启之后。
+
+对于 `openai-codex`，持久清除还会退出 ChatGPT 登录：它会删除 `CODEWHALE_HOME`
+下保存的所有 ChatGPT 登录信息，并请求 ChatGPT 撤销当前登录。此后
+`credentialState` 为 `login_required`，而不是 `missing`。如果原先保存了登录信息，
+响应会增加 `remoteRevoked`。其值为 `false` 时，本机已不再保存登录信息，但 ChatGPT 未确认全部撤销，
+应在 ChatGPT 设置中结束该会话。如果无法删除已保存的登录信息，该路由返回 `500`，
+可以安全重试。重试时如果已没有保存的登录信息，响应会省略 `remoteRevoked`，这并不代表
+之前的 `false` 已得到确认。
+
+在 `CODEWHALE_RUNTIME_KEY_SCOPE=session` 下，DELETE 只移除内存覆盖层，不碰持久密钥存储与配置文档：
+
+```json
+// 仅会话策略下的响应
+{ "provider": "openai", "cleared": true, "scope": "session", "backend": "memory" }
+```
+
+该响应不带 `credentialState`，也不探测或清除持久存储。移除之后，后续回合无法回退到已存储的或环境变量里的密钥。
+运行中的父回合及使用已实例化客户端的子会话会保留凭据直到它们完成；清除内存不等于在提供商侧撤销。
+该模式会校验规范提供商身份，但不对移除引擎自己的会话密钥应用持久所有权检查。
 
 清除一条本就已清空的路由会返回 `cleared: true`——一个重试
 撤销的客户端不应被告知哪里出了问题。如果配置条目
@@ -2944,7 +3196,7 @@ Fleet 流（`/v1/fleet/runs/{run_id}/events`）保留自己的结束帧，
 当该路由无法为这次调用用到的所有 token 类别定价时，`cost` 为 `null`；
 客户端不得把它读成“免费”。某币种的 `*_priced` 为 false 时，该币种未定价。
 这些回执覆盖父回合的模型调用；子智能体和压缩用量通过其他路径到达。
-因此，逐调用价格之和只是部分估算，不是整个回合的完整账单。
+因此，逐调用价格之和只是部分估算，不是整个回合的完整计费。
 
 `turn.completed` 的 `payload.turn.usage` 携带回合的权威累计 token 用量，
 包括路由到其他工作的用量；它替换运行中的 token 计数，但不提供权威的
@@ -3092,8 +3344,8 @@ for await (const event of client.fleetEvents(created.run.id, { after: cursor }))
 托管路径刻意分为两步。`POST /v1/fleet/runs` 会校验并
 持久化该运行与队列，但不启动 worker。另一个需认证的
 `POST /start` 会激活它并调度执行器驱动；它的 `202` 响应
-报告 `leased: 0`，因为驱动在拥有该运行之后才做所有租借。
-创建要求具名角色、每个角色一个任务负责人、一个 `parallel`
+报告 `leased: 0`，因为驱动在拥有该运行之后才做所有租约。
+创建要求已命名的角色、每个角色一个任务负责人、一个 `parallel`
 工作流，以及一个显式的 Runtime 目标。v0.9.4 只执行
 `this_computer`；`another_computer` 与 `cloud` 返回 `501`，而不是
 静默在本地执行。worker ID 按运行生成；调用方指定的
@@ -3101,7 +3353,7 @@ for await (const event of client.fleetEvents(created.run.id, { after: cursor }))
 托管身份为止。有效写入根重叠的并行任务会在运行被
 记账（journal）之前被拒绝。托管的 `security_policy` 覆盖也会
 失败关闭，直到那份文档能被端到端强制执行；可执行
-权威来自每个具名角色的工具姿态与有界的任务工作区
+权威来自每个已命名的角色的工具姿态与有界的任务工作区
 范围。
 
 Fleet 助手覆盖这套 HTTP 表面：
@@ -3145,7 +3397,7 @@ worker 转换。事件正文省略提示词、工具调用 ID、完成文本、
 
 通过 `GET /v1/runtime/info` 的 `fleet_mission_board` 能力选择任务运行成员和看板 API。
 
-`GET /v1/fleet/runs/{run_id}/membership` 返回协调者、任务和工作者 ID，以及会话记录是否可访问。创建运行时可传入 `coordinator_thread_id`，它必须指向 Fleet 工作区内的活跃线程。工作者状态为 `thread`、`saved_session` 或 `unavailable`。使用 `GET /v1/threads/{id}/fleet-runs` 从会话查找所属运行。
+`GET /v1/fleet/runs/{run_id}/membership` 返回协调者、任务和智能体 ID，以及会话记录是否可访问。创建运行时可传入 `coordinator_thread_id`，它必须指向 Fleet 工作区内的活跃线程。智能体状态为 `thread`、`saved_session` 或 `unavailable`。使用 `GET /v1/threads/{id}/fleet-runs` 从会话查找所属运行。
 
 `GET /v1/fleet/runs/{run_id}/board` 按顺序读取指定任务运行的 Agent Mail 事件。使用 `after` 继续读取同一看板，`limit` 的范围是 1–100。响应包括 `run_id`、`events`、`next_after` 和 `has_more`。可用 `Last-Event-ID` 连接 `/board/events` 恢复实时流。读取看板不会触发投递。
 
@@ -3156,6 +3408,37 @@ worker 转换。事件正文省略提示词、工具调用 ID、完成文本、
 ```bash
 npm test --workspace @codewhale/runtime-sdk
 ```
+
+## 线程 Fleet 成员
+
+运行时能力中的 `thread_fleet_members` 会开启 `POST /v1/threads/{id}/members`。请求体为
+`{operation_key, member_id, display_name, prompt, fleet}`。其中 `fleet` 是一份完整的 Fleet v2 文档
+（与已保存的 `fleets/*.toml` 同形，以 JSON 表达），`member_id` 指名其中的一个成员，该成员必须带有确切的 `provider` 与 `model`。
+线程的引擎把该成员作为会话的普适子会话启动，走与 `agent` 工具相同的派发路径：
+成员的提供商与模型精确绑定，绝不回退到会话路由；成员的指令作为其 Fleet 配置并入子会话的任务提示词；
+子会话保留会话的权限与启动上限。这份文档只服务于本次启动，不被保存，也不改变已选中的 Fleet。
+
+当运行时能力报告 `thread_fleet_member_durable_operations_v1` 时，成员启动是持久化的。请求体还可以携带
+`expected_store_id`（即 `/v1/runtime/info` 里的 `job_operation_store_id`；存储不同则回答
+`409 member_operation_store_changed`）与 `request_fingerprint`（与服务器自己计算的请求指纹比对，
+不匹配则回答 `400 member_request_fingerprint_mismatch`）。请求体上限为 2 MiB（`413`）。
+
+在询问引擎之前，启动先在运行时存储中以 `(store, thread, operation_key)` 为键预留，并预先生成 `agent_id`；
+子会话在该 id 下派发，并在写入接受结果之前完成持久化。每个回答都是一份回执
+`{thread_id, member_id, operation_key, request_fingerprint, runtime_store_id, agent_id, state}`：
+子会话已经存在时返回 `200`，状态为 `accepted`；当线程正在回合中途（宿主请求在回合之间处理）、
+且启动在 20 秒内尚未结算时，返回 `202`，状态为 `unknown`。之后可用
+`GET /v1/threads/{id}/members/operations/{operation_key}` 读取结果；未知的 key、或属于另一个线程的 key，回答 `404`。
+只有在线程仍持有为该成员启动的同 id 智能体时，才报告 `accepted`；否则它读作 `unknown`。
+
+用同一个 `operation_key` 与同一个请求体重复请求，会返回相同的回执，永不启动第二个子会话，包括在引擎重启或超时之后。
+同一个 key 下不同的请求体以 `409 member_operation_mismatch` 被拒绝。如果一份预留在其所属引擎停止之前未能产生子会话，
+它会被报告为 `abandoned`，重复启动回答 `409 member_operation_abandoned`；请用新的 key 重新启动。
+引擎拒绝的启动会撤回其预留，因此同一个 key 可以重试。带有仍在进行中的启动的线程，在它结算之前不能被删除或丢弃。
+子会话会出现在 `/v1/agent-runs` 中，`owner_session_id` 为该线程，`member_id` 作为 `session_name`
+（显示名可以包含空格或非 ASCII 文本，而会话名称会拒绝这类写法）；`agent.spawned`、`agent.progress`
+与 `agent.completed` 会到达该线程的事件流。用 `POST /v1/agent-runs/{id}/cancel` 停止它，这会同时停止它的后代。
+对子会话仍在运行的成员再次启动，会被现有的会话名称规则拒绝；请改为对该子会话跟进。
 
 ## 智能体运行回执
 
@@ -3282,3 +3565,28 @@ stdio JSONL 与私有 WebSocket 文本消息共用请求、通知、响应、错
 兼容执行、历史、提供商目录、输出上限预检和配置 reload 直接调用同一个已持有的 Native frontend，不经回环 HTTP。chat completions 只接收一个非空 user 文本，记录真实 manager 回合；不支持的历史、工具、图片、流及其他选项在 admission 前拒绝。usage 与 finish_reason 暂为 null，不能推测为零或已完成。
 
 目标固定为 Codex rust-v0.166.0 / 6ff1e1ca3b30fc8b914720681fcf5fe62e95f856。TCP WebSocket 监听器、完整 thread/turn/item、带工具的 turn/start、独立订阅、双向交互、持久幂等结算和完整 SDK 仍须完成。默认审批无限等待；owner 重启仍中断工作，不重新提供未决交互。
+
+## 本地鲸鱼语音
+
+拥有宿主令牌的客户端可以用 `GET /v1/whales` 列出已保存的专家，用 `POST /v1/whales` 创建一个。
+请发送小写的专家 `id`、展示用的 `name`，以及可选的 `purpose`、`soul`、`model`、`model_provider_id`、`external_agent_id`、`color`、`permission_posture`、`child_posture` 与 `home_thread_id`。
+主对话必须是用同一个 `whale_id` 创建的活动引擎线程。账号与智能体的关联归平台管理。
+引擎在个人智能体目录中保存一份原生 TOML 配置。显示名变更时，配置 ID 保持不变。
+列表响应包含 `whales` 数组与 `unreadable_profiles` 计数。详情与变更响应只包含一行。
+
+编辑前先读 `GET /v1/whales/{id}`。把它返回的带引号 SHA-256 `revision` 放进 `If-Match`，随 `PATCH /v1/whales/{id}` 发出。过期的修订返回 412。
+`DELETE /v1/whales/{id}` 让源文件退出配置发现范围，并接受一个可选的修订。已有线程保留它们当初捕获的设置。
+`POST /v1/whales/{id}/recycle` 接受一个可选的 `workspace`，创建一个主对话并返回它的 `home_thread_id`。
+每个用户动作都发送一个唯一的 `Idempotency-Key` 请求头。用同一个 key 与 workspace 重试，可恢复原来的主对话。
+新的动作可以取代一个被中断、尚未提交的预留。原 key 之后会报告它的主对话不可用。
+专家不存在时返回 HTTP 404 与 `error.code=saved_whale_not_found`。先前的对话仍可通过线程 API 访问。
+
+本地鲸鱼的 `SOUL.md` 描述它的个性与语音。用 `GET /v1/whale/soul` 读取确切的本地文件，用 `PUT /v1/whale/soul` 保存它。两个操作都需要宿主 Runtime 令牌。
+响应携带路径、文本、修订与可写状态。把返回的修订带引号放入 `If-Match`，请求体为包含 `text` 的 JSON 对象。过期的编辑返回 HTTP 412，好让编辑器保留草稿。
+文件仅当前操作系统用户可读（Unix 上为 0600 权限），是 UTF-8、常规单链接文件，上限 16 KiB。
+已存在的 `SOUL.md` 需要匹配的 `whale.toml` 身份（`id = "default"`）；缺失的本地鲸鱼只由显式保存创建。
+并发编辑返回 HTTP 409，而不是等待另一个写入方。显式导入的账号鲸鱼拥有仅可读的本地副本。
+
+根引擎在回合接纳时捕获本地鲸鱼的语音，并计入全局指令预算。指令回执包含 `whale_soul_source_path` 与 `whale_soul_revision`；内部后续调用复用捕获到的语音。它的个性在现有权限内生效。
+
+增量式的精确路由清单与带围栏的线程选择字段记录在[路由清单](../ROUTE_INVENTORY.md)。

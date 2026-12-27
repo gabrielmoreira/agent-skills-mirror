@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DougTrajano/pydantic-ai-skills` — 26 default patterns, 9 followed patterns, 20 file(s) materialized.
+Mirror of `DougTrajano/pydantic-ai-skills` — 26 default patterns, 10 followed patterns, 21 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `DougTrajano/pydantic-ai-skills` — 26 default patterns, 9 followed p
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 9 |
-| Files         | 20 |
+| Followed pats | 10 |
+| Files         | 21 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `DougTrajano/pydantic-ai-skills` — 26 default patterns, 9 followed p
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `.github/upstream-watch.md`
 - `docs/concepts.md`
 - `docs/comparison.md`
 - `docs/creating-skills.md`
@@ -78,15 +79,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`examples/skills/data-analysis/SKILL.md`](examples/skills/data-analysis/SKILL.md) |
 | 10 | ✓ | [`examples/skills/pydanticai-docs/SKILL.md`](examples/skills/pydanticai-docs/SKILL.md) |
 | 11 | ✓ | [`examples/skills/web-research/SKILL.md`](examples/skills/web-research/SKILL.md) |
-| 12 | → | [`docs/advanced.md`](docs/advanced.md) |
-| 13 | → | [`docs/comparison.md`](docs/comparison.md) |
-| 14 | → | [`docs/concepts.md`](docs/concepts.md) |
-| 15 | → | [`docs/contributing.md`](docs/contributing.md) |
-| 16 | → | [`docs/creating-skills.md`](docs/creating-skills.md) |
-| 17 | → | [`docs/migration-v2.md`](docs/migration-v2.md) |
-| 18 | → | [`docs/programmatic-skills.md`](docs/programmatic-skills.md) |
-| 19 | → | [`docs/registries.md`](docs/registries.md) |
-| 20 | → | [`docs/security.md`](docs/security.md) |
+| 12 | → | [`.github/upstream-watch.md`](.github/upstream-watch.md) |
+| 13 | → | [`docs/advanced.md`](docs/advanced.md) |
+| 14 | → | [`docs/comparison.md`](docs/comparison.md) |
+| 15 | → | [`docs/concepts.md`](docs/concepts.md) |
+| 16 | → | [`docs/contributing.md`](docs/contributing.md) |
+| 17 | → | [`docs/creating-skills.md`](docs/creating-skills.md) |
+| 18 | → | [`docs/migration-v2.md`](docs/migration-v2.md) |
+| 19 | → | [`docs/programmatic-skills.md`](docs/programmatic-skills.md) |
+| 20 | → | [`docs/registries.md`](docs/registries.md) |
+| 21 | → | [`docs/security.md`](docs/security.md) |
 
 ---
 

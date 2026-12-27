@@ -27,7 +27,8 @@ This workflow generates detailed laboratory protocols from natural language desc
 **Implementation:**
 
 ```python
-client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan")
+import os
+client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/19/Thoth-Plan")
 if not await client.connect():
     print("connection failed")
     return

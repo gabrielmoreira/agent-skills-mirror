@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Hmbown/CodeWhale` — 26 default patterns, 14 followed patterns, 65 file(s) materialized.
+Mirror of `Hmbown/CodeWhale` — 26 default patterns, 14 followed patterns, 66 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Hmbown/CodeWhale` — 26 default patterns, 14 followed patterns, 65 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 65 |
+| Files         | 66 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -104,39 +104,40 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`docs/id/PROVIDERS.md`](docs/id/PROVIDERS.md) |
 | 31 | ✓ | [`docs/INTEGRATIONS_DSH.md`](docs/INTEGRATIONS_DSH.md) |
 | 32 | ✓ | [`docs/MEDIA_MODELS.md`](docs/MEDIA_MODELS.md) |
-| 33 | ✓ | [`docs/MODELS_AND_PROVIDERS.md`](docs/MODELS_AND_PROVIDERS.md) |
-| 34 | ✓ | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
-| 35 | ✓ | [`docs/RUNTIME_API.md`](docs/RUNTIME_API.md) |
-| 36 | ✓ | [`docs/SKILLS.md`](docs/SKILLS.md) |
-| 37 | ✓ | [`docs/skills/contributor-onboarding/SKILL.md`](docs/skills/contributor-onboarding/SKILL.md) |
-| 38 | ✓ | [`docs/skills/feedback/SKILL.md`](docs/skills/feedback/SKILL.md) |
-| 39 | ✓ | [`docs/VOICE.md`](docs/VOICE.md) |
-| 40 | ✓ | [`docs/zh_hans/ACCESSIBILITY.md`](docs/zh_hans/ACCESSIBILITY.md) |
-| 41 | ✓ | [`docs/zh_hans/CATALOG_REFRESH.md`](docs/zh_hans/CATALOG_REFRESH.md) |
-| 42 | ✓ | [`docs/zh_hans/EXTENSIONS.md`](docs/zh_hans/EXTENSIONS.md) |
-| 43 | ✓ | [`docs/zh_hans/LOCALIZATION.md`](docs/zh_hans/LOCALIZATION.md) |
-| 44 | ✓ | [`docs/zh_hans/MEDIA_MODELS.md`](docs/zh_hans/MEDIA_MODELS.md) |
-| 45 | ✓ | [`docs/zh_hans/MODELS_AND_PROVIDERS.md`](docs/zh_hans/MODELS_AND_PROVIDERS.md) |
-| 46 | ✓ | [`docs/zh_hans/PROVIDERS.md`](docs/zh_hans/PROVIDERS.md) |
-| 47 | ✓ | [`docs/zh_hans/RUNTIME_API.md`](docs/zh_hans/RUNTIME_API.md) |
-| 48 | ✓ | [`docs/zh_hans/SKILLS.md`](docs/zh_hans/SKILLS.md) |
-| 49 | ✓ | [`docs/zh_hans/VOICE.md`](docs/zh_hans/VOICE.md) |
-| 50 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 51 | ✓ | [`web/app/llms.txt/route.ts`](web/app/llms.txt/route.ts) |
-| 52 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
-| 53 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
-| 54 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 55 | → | [`docs/AGENT_ETHOS.md`](docs/AGENT_ETHOS.md) |
-| 56 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| 57 | → | [`docs/BUILD_PERFORMANCE.md`](docs/BUILD_PERFORMANCE.md) |
-| 58 | → | [`docs/CACHE.md`](docs/CACHE.md) |
-| 59 | → | [`docs/CONTRIBUTORS.md`](docs/CONTRIBUTORS.md) |
-| 60 | → | [`docs/ISSUE_TRIAGE.md`](docs/ISSUE_TRIAGE.md) |
-| 61 | → | [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md) |
-| 62 | → | [`docs/PROVIDERS.md`](docs/PROVIDERS.md) |
-| 63 | → | [`docs/RELEASE_RUNBOOK.md`](docs/RELEASE_RUNBOOK.md) |
-| 64 | → | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
-| 65 | → | [`docs/zh_hans/GLOSSARY.md`](docs/zh_hans/GLOSSARY.md) |
+| 33 | ✓ | [`docs/MISTRAL_VIBE.md`](docs/MISTRAL_VIBE.md) |
+| 34 | ✓ | [`docs/MODELS_AND_PROVIDERS.md`](docs/MODELS_AND_PROVIDERS.md) |
+| 35 | ✓ | [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| 36 | ✓ | [`docs/RUNTIME_API.md`](docs/RUNTIME_API.md) |
+| 37 | ✓ | [`docs/SKILLS.md`](docs/SKILLS.md) |
+| 38 | ✓ | [`docs/skills/contributor-onboarding/SKILL.md`](docs/skills/contributor-onboarding/SKILL.md) |
+| 39 | ✓ | [`docs/skills/feedback/SKILL.md`](docs/skills/feedback/SKILL.md) |
+| 40 | ✓ | [`docs/VOICE.md`](docs/VOICE.md) |
+| 41 | ✓ | [`docs/zh_hans/ACCESSIBILITY.md`](docs/zh_hans/ACCESSIBILITY.md) |
+| 42 | ✓ | [`docs/zh_hans/CATALOG_REFRESH.md`](docs/zh_hans/CATALOG_REFRESH.md) |
+| 43 | ✓ | [`docs/zh_hans/EXTENSIONS.md`](docs/zh_hans/EXTENSIONS.md) |
+| 44 | ✓ | [`docs/zh_hans/LOCALIZATION.md`](docs/zh_hans/LOCALIZATION.md) |
+| 45 | ✓ | [`docs/zh_hans/MEDIA_MODELS.md`](docs/zh_hans/MEDIA_MODELS.md) |
+| 46 | ✓ | [`docs/zh_hans/MODELS_AND_PROVIDERS.md`](docs/zh_hans/MODELS_AND_PROVIDERS.md) |
+| 47 | ✓ | [`docs/zh_hans/PROVIDERS.md`](docs/zh_hans/PROVIDERS.md) |
+| 48 | ✓ | [`docs/zh_hans/RUNTIME_API.md`](docs/zh_hans/RUNTIME_API.md) |
+| 49 | ✓ | [`docs/zh_hans/SKILLS.md`](docs/zh_hans/SKILLS.md) |
+| 50 | ✓ | [`docs/zh_hans/VOICE.md`](docs/zh_hans/VOICE.md) |
+| 51 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 52 | ✓ | [`web/app/llms.txt/route.ts`](web/app/llms.txt/route.ts) |
+| 53 | → | [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md) |
+| 54 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 55 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 56 | → | [`docs/AGENT_ETHOS.md`](docs/AGENT_ETHOS.md) |
+| 57 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 58 | → | [`docs/BUILD_PERFORMANCE.md`](docs/BUILD_PERFORMANCE.md) |
+| 59 | → | [`docs/CACHE.md`](docs/CACHE.md) |
+| 60 | → | [`docs/CONTRIBUTORS.md`](docs/CONTRIBUTORS.md) |
+| 61 | → | [`docs/ISSUE_TRIAGE.md`](docs/ISSUE_TRIAGE.md) |
+| 62 | → | [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md) |
+| 63 | → | [`docs/PROVIDERS.md`](docs/PROVIDERS.md) |
+| 64 | → | [`docs/RELEASE_RUNBOOK.md`](docs/RELEASE_RUNBOOK.md) |
+| 65 | → | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
+| 66 | → | [`docs/zh_hans/GLOSSARY.md`](docs/zh_hans/GLOSSARY.md) |
 
 ---
 

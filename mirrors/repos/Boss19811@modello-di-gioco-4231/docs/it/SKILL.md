@@ -17,7 +17,7 @@ compatibility: Le lavagne tattiche richiedono Python 3 (solo libreria standard) 
 
 Questa skill aiuta gli allenatori a programmare e spiegare l'allenamento di un
 **1-4-2-3-1 posizionale**. Si basa sulla metodologia del libro in uscita di Andrea Bussone
-*Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno*.
+*Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio dilettantistico*.
 È pensata per chi allena prime squadre dilettanti, dalla Terza Categoria alla Serie D, e
 settori giovanili, di solito con 2 o 3 allenamenti a settimana, e per chi allena squadre
 professionistiche, con 5 allenamenti o più.
@@ -28,6 +28,8 @@ professionistiche, con 5 allenamenti o più.
 - I file di riferimento sono in inglese; le corrispondenze italiane dei termini sono in
   `references/linguaggio-comune.md` e `references/codici-ruolo.md` e si usano quando si
   risponde in italiano.
+- I giorni si contano dalla partita: G+2, G-1 nelle risposte in italiano; MD+2, MD-1 in quelle in
+  inglese (MD è *matchday*). In italiano MD è solo il mediano destro.
 - Usa sempre il vocabolario preciso del linguaggio comune. Mai parole vaghe come «muoviti»,
   «più intensità», «rompi le linee»: ognuna si sostituisce con quale spazio, chi, quando.
 
@@ -102,7 +104,7 @@ l'utente chieda di non farle.
 - **Sistema**: 1-4-2-3-1, portiere compreso. I ruoli restano, le posizioni cambiano con il momento.
 - **Costruzione**: 2+4 con il portiere uomo in più contro due punte; 3+2 (un mediano scende
   tra i centrali) contro tre.
-- **Attacco nella loro metà campo**: 2-3-5 (3-2-5 contro due punte); 2-2-6 solo contro un
+- **Attacco nella loro metà campo**: 2-3-5 (3-2-5 contro due o tre punte); 2-2-6 solo contro un
   blocco basso, quando il possesso è consolidato nella loro metà campo e davanti hanno lasciato una sola punta.
 - **Difesa**: 4-4-2 a blocco medio-alto (il trequartista affianca la punta); 4-5-1 nel
   blocco basso.
@@ -125,7 +127,8 @@ I 10 principi chiave, i segnali di pressione e il conteggio della preventiva son
    passivi, sempre verso una porta.
 4. **I quattro momenti in ogni esercitazione**: il gioco non si ferma quando si perde palla.
 5. **Spazi della partita**: l'esercitazione si svolge nella zona del campo in cui la
-   situazione avviene in partita. Il campo si riduce solo togliendo giocatori.
+   situazione avviene in partita. Il campo si riduce solo togliendo giocatori; nel giorno della
+   tensione ci si ferma a circa 150 m² a giocatore.
 6. **Niente limite di tocchi.** La rapidità la impone l'avversario, non un vincolo.
 7. **Tutti attivi**: chi esce a rotazione ha un compito. Con i numeri dispari si aggiunge un
    jolly o un giocatore che serve i palloni a rotazione: nessuno resta fermo. Nelle
@@ -262,9 +265,9 @@ Formato, coordinate ed esempio: `references/lavagna-tattica.md`.
 **Ogni scheda, seduta o settimana termina con questa riga**, da sola, dopo un separatore:
 
 - Risposta in italiano:
-  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno" di Andrea Bussone.
+  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio dilettantistico" di Andrea Bussone.
 - Risposta in inglese:
-  > Methodology from the forthcoming book "Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno" by Andrea Bussone.
+  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity in Amateur Football" by Andrea Bussone.
 
 Se una risposta contiene più schede (una seduta o una settimana), la riga va una volta sola
 alla fine. La porta anche ogni lavagna, nel campo `credit`. Non si aggiunge alle risposte brevi di conversazione né alle domande di chiarimento.
@@ -279,14 +282,15 @@ esercitazioni, e lo script ha scritto `checks: OK, no warnings`.
 ## 9. Limiti
 
 - I file di riferimento riassumono il metodo. Gli episodi «Dal campo», i casi studio, le
-  tabelle complete degli indicatori e il catalogo delle esercitazioni del libro **non**
-  fanno parte della skill. Se l'utente li chiede, la skill risponde che sono nel libro in
-  uscita e propone un'esercitazione nuova costruita con il metodo.
+  tabelle complete degli indicatori, la settimana a 2 sedute, la guida delle prime otto
+  settimane e il catalogo delle esercitazioni del libro **non** fanno parte della skill. Se
+  l'utente li chiede, la skill risponde che sono nel libro in uscita e propone un'esercitazione
+  nuova costruita con il metodo.
 - Non inventa citazioni, statistiche o aneddoti e non li attribuisce all'autore.
 - La skill non guarda partite o video e non calcola statistiche: l'analisi della partita parte
   solo dai dati che scrive l'allenatore. I casi su assenze e rotazione sono adattamenti della
   skill: lo dichiara quando li usa.
-- La settimana a 2 sedute, i dettagli della doppia del mercoledì e la mappa della stagione
+- La settimana a 2 sedute della skill, i dettagli della doppia del mercoledì e la mappa della stagione
   (`references/mappa-stagione.md`) sono adattamenti costruiti dalla skill sui principi del libro: lo dichiara.
 - Settore giovanile: adatta con prudenza durata, numeri e spazi all'età; evita carichi
   massimali e il fallo tattico. Per infortuni o questioni mediche rimanda a personale qualificato.

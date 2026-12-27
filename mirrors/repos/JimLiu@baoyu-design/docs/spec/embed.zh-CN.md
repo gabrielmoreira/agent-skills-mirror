@@ -184,7 +184,7 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 
 ## `embedLibrary(iframe, options)`
 
-选项：`url`、`harness`、`workspace`、`agentName`、`theme`、`onOpenArtifact(artifact)`（设置 `caps.artifacts`）、`onOpenSession({ session, harness })`、`onNewSession({ prompt, artifact })`、`onReady()`、`onError`、`window`。返回 `{ setTheme(theme), destroy() }`。
+选项：`url`、`view`（`templates`：只显示“模板”，地址是 `?view=templates#templates`）、`template`（配合它：直接打开 `<slug>@<marketplace>`）、`harness`、`workspace`、`agentName`、`theme`、`onOpenArtifact(artifact)`（设置 `caps.artifacts`）、`onOpenSession({ session, harness })`、`onNewSession({ prompt, artifact })`、`onReady()`、`onError`、`window`。返回 `{ setTheme(theme), destroy() }`。
 
 ## 快照视图
 

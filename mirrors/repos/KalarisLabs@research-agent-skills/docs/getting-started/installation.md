@@ -70,7 +70,7 @@ scope prompts and flags; review its choice before installing.
 ## skills.sh discovery
 
 The [collection skill](https://github.com/KalarisLabs/research-agent-skills/blob/main/skills/research-agent-skills/SKILL.md)
-indexes all 250 specialist skills. Each specialist remains separately installable.
+indexes all 249 specialist skills. Each specialist remains separately installable.
 To install the entire collection into this project for Codex, run:
 
 ```sh

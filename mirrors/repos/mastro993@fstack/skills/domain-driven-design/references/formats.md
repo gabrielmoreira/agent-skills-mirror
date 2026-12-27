@@ -1,6 +1,6 @@
 # File formats
 
-Use these when the project has no format of its own. When it does (an existing glossary, context map, or ADR folder), follow its location, numbering, and template instead. Create files only when there is something to write.
+The project's own location, numbering, and template win. Create a file only when there is something to write.
 
 ## Glossary
 
@@ -81,12 +81,11 @@ Catalog changes weekly with the new acquisitions workflow, and Lending's rules a
 argue about. Keeping them in separate modules, talking through `CopyAdded` events, lets each change
 without retesting the other.
 
-Considered: one shared `Book` model with loan fields (the optional-field sprawl we have today);
-a separate Lending service (no team or scaling reason yet; revisit if a second team takes it).
+Considered: a separate Lending service (no team or scaling reason yet).
 ```
 
 - A title that states the decision, then one to three sentences: the context, the decision, and why.
 - **Status** only when it isn't simply accepted: `superseded by [NNNN](…)` on the old record, `supersedes [NNNN](…)` on the new one.
 - **Considered** when the rejected options are worth remembering, above all the ones the user turned down.
 - **Consequences** only when the effects aren't obvious.
-- A decision qualifies when a real alternative existed and a future reader would wonder why. Easy-to-reverse details and the only sensible option stay in the spec.
+- Only for a decision with a real alternative; easy-to-reverse details stay in the spec.

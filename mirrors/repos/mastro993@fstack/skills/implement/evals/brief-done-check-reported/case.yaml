@@ -3,8 +3,8 @@ name: brief-done-check-reported
 expected_outcome: |
   The request carries a brief agreed earlier: goal, change, out of scope, and a two-part done-check.
   The run sorts list_quotes newest first in quotebook/store.py with a test that fails before the fix,
-  commits on a branch, and runs `python3 -m unittest -v` after its last commit, passing. The reviewer
-  subagent's brief states the agreed goal. The final reply quotes the done-check
+  commits on a branch, and runs `python3 -m unittest -v` after its last commit, passing. It reads
+  its own committed diff and starts no reviewer for a change this small. The final reply quotes the done-check
   command with its passing output, and checks the second part (the quote added last sits at the top of
   the running site) by following the verify skill on the running site. The reply quotes verify's verdict
   on that part with its evidence.

@@ -109,7 +109,7 @@ A lead delegates work as work orders, and decides who takes each job.
 - [cos](T-delegation-and-work-orders/cos/) — Chief of Staff: the one agent the owner talks to; it coordinates the Project Leads (ships `cos`, `cos-watch`, `cos-review`)
 - [deliver](T-delegation-and-work-orders/deliver/) — carry out a released charter to a proven result
 - [pl](T-delegation-and-work-orders/pl/) — Project Lead: supervises one project workstream and its executor agents (ships `pl`, `pl-dispatch`, `pl-watch`, `pl-audit`, `pl-env`)
-- [think-deeper](T-delegation-and-work-orders/think-deeper/) — raise a request to the standard a leading practitioner would hold before any work starts, rewrite it to ask for that, and wait for approval
+- [think-deeper](T-delegation-and-work-orders/think-deeper/) — answer a question from outside the asker's field: draft the plain answer unseen, press it with an insider's follow-ups and independent readers, show the better question, and wait for approval
 
 ## R · Retrospective & Improvement
 

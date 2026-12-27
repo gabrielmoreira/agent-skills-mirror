@@ -13,10 +13,10 @@ Develop antibody drug: target protein analysis, biotherapeutic lookup, protein p
 
 ## Tools Used
 
-- **`get_uniprotkb_entry_by_accession`** from `uniprot-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt`
-- **`get_biotherapeutic_by_name`** from `chembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL`
-- **`ComputeProtPara`** from `server-29` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio`
-- **`ComputeHydrophilicity`** from `server-29` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio`
+- **`get_uniprotkb_entry_by_accession`** from `uniprot-server` (streamable-http) - `SCP 10/Origene-UniProt`
+- **`get_biotherapeutic_by_name`** from `chembl-server` (streamable-http) - `SCP 4/Origene-ChEMBL`
+- **`ComputeProtPara`** from `server-29` (sse) - `SCP 29/SciToolAgent-Bio`
+- **`ComputeHydrophilicity`** from `server-29` (sse) - `SCP 29/SciToolAgent-Bio`
 
 ## Workflow
 
@@ -44,8 +44,6 @@ Develop antibody drug: target protein analysis, biotherapeutic lookup, protein p
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -56,13 +54,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "uniprot-server": "https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt",
-    "chembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL",
-    "server-29": "https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio"
+    "uniprot-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/10/Origene-UniProt",
+    "chembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL",
+    "server-29": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/29/SciToolAgent-Bio"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -83,9 +81,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["uniprot-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt", stack)
-        sessions["chembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL", stack)
-        sessions["server-29"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio", stack)
+        sessions["uniprot-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/10/Origene-UniProt", stack)
+        sessions["chembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL", stack)
+        sessions["server-29"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/29/SciToolAgent-Bio", stack)
 
         # Execute workflow steps
         # Step 1: Get target protein info

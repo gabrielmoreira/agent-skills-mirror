@@ -4,7 +4,7 @@
 
 The description tells the agent when to use the skill, and nothing else. It loads in every session whether the skill runs or not, so keep it to one short sentence that starts with "Use when".
 
-- **Situations**, in the words people use for them. A growing list of synonyms adds length without adding a situation: "import fails, import broken, import error, import not working" → "when an import fails or loads the wrong rows".
+- **Situations**, in the words people use for them, with no list of synonyms: "import fails, import broken, import error, import not working" → "when an import fails or loads the wrong rows".
 - **Not what the skill is or does**, since the body says that, and a reader may act on the summary and skip the body: "Checks a CSV file, splits it, and loads each part into the catalog" → "Use when loading a CSV file into the catalog".
 
 ## Who can start it
@@ -20,7 +20,6 @@ The description tells the agent when to use the skill, and nothing else. It load
 
 ## Layout
 
-- SKILL.md is readable in one sitting.
 - Reference files sit one level deep, each with its context pointer in SKILL.md.
 - A deterministic step the agent would otherwise rewrite on every run becomes a script. Say whether to run it or read it: "Run `scripts/split.py <file>`; you don't need to read it."
 

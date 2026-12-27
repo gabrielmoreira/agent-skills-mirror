@@ -1,6 +1,6 @@
 # Formats
 
-Use these when the project has no format of its own. When it does (a plans or specs folder, an issue template, a README style), follow its location and template instead.
+The project's own location and template win.
 
 ## Plan: `docs/design-system/plan.md`
 
@@ -47,7 +47,7 @@ Ideally none. Anything here blocks the slice that needs it.
 
 ## Component header
 
-Mark each component's tier where a reader of the code sees it, in the language's doc comment, with one line on what it is for:
+The tier and one line on what it is for, in the language's doc comment:
 
 ```tsx
 /**
@@ -56,14 +56,9 @@ Mark each component's tier where a reader of the code sees it, in the language's
 export function TextField(props: TextFieldProps) {
 ```
 
-```rust
-/// Organism: a dialog with a title, body, and footer actions.
-pub struct ConfirmDialog { /* … */ }
-```
-
 ## README
 
-The module's `README.md`, written for people:
+The module's `README.md`:
 
 - **What it is**: one paragraph, and a link to `DESIGN.md` as the source of truth for the look.
 - **Explore**: how to see the components (the catalog command, when the project has one; otherwise the catalog table and the tests), and where each file lives.
@@ -90,4 +85,4 @@ Each design-system issue adds these to its implementation notes and acceptance c
 - [ ] The module README's catalog lists the new components.
 ```
 
-When the user picked Issues without a plan, put each issue's component details and call sites in full, so it stands without the plan, and link `DESIGN.md` for the tokens.
+When the user picked Issues without a plan, put each issue's component details and call sites in full and link `DESIGN.md` for the tokens.

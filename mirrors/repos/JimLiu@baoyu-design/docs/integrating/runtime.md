@@ -55,6 +55,9 @@ The kit starts it as `<your Node or Electron> <runtime>/scripts/open-artifacts.m
 start that fails throws `daemon_failed` naming that file. An Electron app with its `RunAsNode` fuse off starts it itself
 ([below](#electron-apps-with-the-runasnode-fuse-off)).
 
+A home with a `host.json` ([your app carries Open Artifacts as its own](host-app.md)) also needs a daemon that started
+with that file: one of an earlier file is replaced, and a runtime too old to know the file is not used.
+
 ## When your app quits
 
 A daemon the kit starts outlives your app: other apps and open pages may be using it, and it exits by itself after 30
@@ -65,7 +68,7 @@ process runs on cannot be replaced, so an updater that replaces your app in plac
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.37.1' },
+  runtime: { dir: runtimeDir, version: '0.38.0' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```

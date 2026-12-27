@@ -17,7 +17,7 @@ screens have gone away. This page lists the machines (11-08) and the convention 
    refactor provably changes nothing (`src/onboarding/phase.test.ts`, 960 combinations).
 4. **Visible to agents and tests.** A machine a driver needs to wait on renders a hidden marker:
    `<span aria-hidden className="sr-only" data-testid="NAME" data-text={state} />`. Drivers wait for a state by name
-   instead of inferring it (`blitz/drive-arrive.mjs` waits for `onb-phase` to read `app`).
+   instead of inferring it (`onb-phase` reads `app` once onboarding is over).
 5. **Defined once across the host boundary.** A state the host reports and a screen reads is typed in
    `host/wire.ts` (types only, no imports; `tsconfig.app.json` includes that one host file), and both sides import
    it. Before 11-08 each was written out twice and could drift.
@@ -39,9 +39,16 @@ screens have gone away. This page lists the machines (11-08) and the convention 
 Left as local component state on purpose: a button's busy, a confirm dialog's open, a form's error. They're one
 boolean each, local to one component, and a shared abstraction would cost more than it saves.
 
+## Outside the app
+
+The same convention, in the language at hand:
+
+| machine | states | where |
+|---|---|---|
+| Ideate's voice | off, error, speaking, connecting, muted, listening | `apps/dashboard/voicelive.js` `voiceState`, every combination in `test/voice-echo.test.ts` |
+| a job on a render server | waiting, running, leaving, gone | `sdk/cloud/deploy/host/jobs.py` `MOVES`, `sdk/cloud/test/farm_host.py` |
+
 ## Next
 
 - `src/plugins/data.ts` keeps its own copies of `Probe` and the connect phase; move them to `wire.ts` when its owner
   is next in that file.
-- The agent turn (`src/acp/session.ts`) and a render (`src/detail/timeline/useRender.ts`)
-  are worth the same treatment once the lanes editing them land; both are in flight as of 11-08.

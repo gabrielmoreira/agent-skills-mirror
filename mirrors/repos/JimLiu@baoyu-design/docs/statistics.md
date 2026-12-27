@@ -44,7 +44,7 @@ POST https://open-artifacts.ai/api/v1/stats/installs
 | `version` | The version that was installed. |
 
 These are not counted: an update, installing a template again over the installed one, a template of any other
-marketplace, and one installed from a file, a folder, a web address or a GitHub repository. An install that nobody was
+marketplace (that of an app which [carries Open Artifacts](integrating/host-app.md) included), and one installed from a file, a folder, a web address or a GitHub repository. An install that nobody was
 shown that line for (an agent's, or `--yes` in a script) is counted only once you were told of the statistics
 ([below](#when-it-starts)). A request that fails is not sent again.
 

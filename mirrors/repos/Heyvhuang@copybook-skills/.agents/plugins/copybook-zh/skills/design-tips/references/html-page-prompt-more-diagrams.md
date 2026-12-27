@@ -43,4 +43,4 @@ The prompt has one line for each.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/make-html-pages-you-get-at-a-glance): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125333638136938823) on 24 Nov 2026, 750 saves as of 1 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/make-html-pages-you-get-at-a-glance): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125333638136938823) on 24 Nov 2026, 745 saves as of 22 Dec 2026. For Claude Code.

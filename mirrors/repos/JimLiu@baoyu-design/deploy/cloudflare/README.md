@@ -433,6 +433,7 @@ Open Artifacts' own limits on this host:
 | An uploaded archive (`artifacts.import`) | 32 MiB | 100 MiB |
 | A Link request body (`import`, `files`, `call`), told to the daemon in `link.hello` | 32 MiB | 100 MiB |
 | One file in a Link push | 16 MiB | 64 MiB |
+| A joined doc or workbook in a Link push (`doc/`, `sheet/`) | an estimated 80 MB of memory (`packages/host-cloudflare/src/store-memory.ts`), else 413 | as any other file |
 | A `/mcp` request body | 32 MiB | 32 MiB |
 | `ArtifactComments wait` | 25 s | 25 s |
 | An archive unpacked inside an artifact's object | 256 MiB, 20,000 entries including folders | 65,535 entries including folders, subject to the type server's size limits |
@@ -442,6 +443,11 @@ Open Artifacts' own limits on this host:
   a 16 MiB file is 21.4 MiB as base64 in a push. Measured under `wrangler dev`: pushes of 1, 8 and 16 MiB files
   answered 200 and read back whole (23, 128 and 232 ms locally); a push declaring about 33 MiB answered 413. A body
   with no declared length is counted as it streams and refused when it passes the cap.
+- What a workbook takes follows its cells: the Sheets engine reads the whole log at once and its memory never shrinks.
+  Measured in Node: 1 MB of log with 90,000 cells written in large edits takes 68 MB in the engine, 2 MB of the same
+  129 MB, and 2 MB of edits of one cell each 22 MB. A doc in memory is a list of characters: under `wrangler dev`, a push
+  into a tab of 1 MB of text added about 240 MB of heap. So a push is measured by what it holds before anything is
+  loaded. Opening, importing or editing one that is already on the site has no such check.
 - Cloudflare's own limits that bear on this (all read 2026-11-22): request bodies up to 100 MB on the Free and Pro
   zone plans, 200 MB on Business ("Workers limits", Request and response limits); 128 MB memory per isolate; CPU time
   10 ms per request on Workers Free, up to 5 minutes on Workers Paid (same page); 10 GB of SQLite storage per Durable
@@ -469,8 +475,10 @@ last updated Oct 30, 2026; read 2026-11-22). Prices are USD and change; check th
 - **Durable Objects:** 1 million requests a month included, then $0.15 a million; 400,000 GB-s of duration included,
   then $12.50 a million GB-s. An object costs duration only while it is in memory; a hibernated object with WebSockets
   open costs none ([Hibernation](#hibernation)). Linked daemons and Shell
-  tabs hold such WebSockets to the site hub ([The site hub](#the-site-hub)). An open event stream (an MCP client's
-  `events/stream`, a daemon or tab from before the socket) keeps the hub in memory, about 335,000 GB-s a month when one is always open. SQLite storage: 5 GB-month included, then
+  tabs hold such WebSockets to the site hub ([The site hub](#the-site-hub)). Only an open event stream (an MCP client's
+  `events/stream`, offered only while `OA_MCP_EVENTS` has `push`, off by default; a daemon or tab from before the
+  socket, or one whose network does not pass it) keeps the hub in memory: about 335,000 GB-s for a month with one always
+  open, however many there are. SQLite storage: 5 GB-month included, then
   $0.20 per GB-month; rows read and written priced as D1.
 - **D1:** 25 billion rows read and 50 million rows written a month included, then $0.001 a million read and $1.00 a
   million written; 5 GB stored included, then $0.75 per GB-month.
@@ -504,6 +512,11 @@ the artifact's own shares and links are.
 
 A Link API or `/mcp` request learns who asks in one query too: the access token, its person, their groups and the OAuth
 grant it came from. Marking the token used is one more, a write made only now and then.
+
+A computer that keeps a copy of an artifact somebody else owns asks for its manifest with the change number it has
+(`link.manifest?id=&change=<n>`). While nothing changed, the Worker answers from D1 and wakes no Durable Object, neither the
+artifact's nor the site hub's: 4 round trips, 7 when the person's access was not looked up in the last 2 seconds
+(`packages/host-cloudflare/test/round-trips.test.ts`).
 
 In one artifact's object, importing the sample whiteboard and then pushing files of 1, 8 and 16 MiB through the Link
 took 2443 SQLite statements, 2305 rows read and 528 rows written (107 of them file chunks), and no D1 query.
@@ -671,8 +684,7 @@ first use.
   backup is D1's and each artifact's export.
 - The device sign-in's rate limit across isolates (above).
 - The rooms test Worker must never be deployed (below).
-- A snapshot address of a `page` artifact (refused with a 403, as on Node), and `page` artifacts at all with one zone for
-  both (`OA_CONTENT_SAME_SITE`).
+- `page` artifacts at all with one zone for both (`OA_CONTENT_SAME_SITE`).
 
 ## Deploy to Cloudflare button
 

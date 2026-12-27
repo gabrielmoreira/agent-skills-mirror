@@ -17,6 +17,16 @@ Screen tasks started in your chat use its safety level when Hands reaches a
 button such as Send. Background screen selects where Hands operates. The task
 reports what completed and which step needs separate permission, if any.
 
+To check a permission without reading your data or opening a prompt, run
+`status` with `android-calendar`, `android-contacts`, `android-location`,
+`android-photos`, `android-notification` or `android-speech`. For example,
+`android-calendar status` reports read and write access separately. `granted`
+refers to basic Android access, such as reading events or posting notifications.
+`not_requested` means the tools have no record of asking for that permission.
+`not_granted` means they asked and access is currently off. Neither means a
+permanent refusal. If a call fails, `scope` distinguishes Android from the
+agent's own permissions and `fix` points to the relevant settings.
+
 Turn on **Settings → Appearance → Conversation → Show message times** to see when
 you sent a message or received a reply. Times are hidden by default. The last
 seven days use relative times. Tap a time for the date, seconds and time zone.
@@ -401,6 +411,11 @@ If it cannot refresh, it labels the saved or built-in list. The built-in list in
 GPT-6.2 Sol and Astra. GPT Image 2, GPT Image 2.5 Sunburst and GPT Image 2.5 Flare use
 the separate image-generation tool in Codex. The account determines which requests succeed.
 
+For direct Gemini chats, Android sends tool signatures back to Gemini even if you
+chose a model alias. Parallel calls stay together when only the first has a
+signature. For Gemini 3 and later, an older batch missing that first signature
+and its results are included as text.
+
 Tap **Details** on a red chat error banner to read, select or copy the diagnostic. For a
 Gemini HTTP error the viewer retains up to 32,768 characters returned by the service.
 If a local message cannot be saved, chat shows a setup error and restores the unsent draft.
@@ -424,6 +439,11 @@ catalogue does not know (a gateway, a relay of your own, nanoMuse Cloud) is take
 models' word, as before. When no configured provider has a capability, the page says so in one
 sentence (*Pictures need a provider with image models: Bailian, OpenAI, Gemini or
 OpenRouter.*) instead of failing.
+
+nanoMuse Cloud's WizShot character video is made in its web form, which takes HTTPS links
+for a portrait, an optional shot and a WAV voice sample. `nanomuse-media video` returns
+that form and its requirements instead of accepting a local path and ending in a generic
+`video_failed`.
 
 **Which video models a key has.** Bailian's `/models` list names no video models, so the app
 asks the host about each of the models this build knows (`VideoGen.KNOWN_DASHSCOPE_MODELS`,
@@ -500,6 +520,13 @@ A stream that ends before its terminal frame, even after text has arrived, is a 
 
 Long-press a message and tap **Read aloud** to play that message even when automatic
 reply narration is off. Muting speech or recording with the microphone suppresses playback.
+
+System playback needs an Android text-to-speech engine. If none is visible,
+**Settings → Appearance → Conversation** and the system voice picker say so. Search for
+*text-to-speech* in device settings to enable or install an engine, or choose a provider voice.
+`android-speak --status` distinguishes a missing engine (`no_engine`), a failed check (`probe_failed`)
+and an engine that is not ready (`engine_not_ready`). If a newly installed engine stays
+unavailable, restart nanoMuse and check again.
 
 You can choose voice input and voice output separately from the chat model, including
 models from different providers, using the voice groups and the voice picker.
@@ -819,15 +846,30 @@ Remote tasks use the same foreground-service tracking as local replies. A succes
 
 ## Unread replies {#unread-replies}
 
-A successful reply completed while its chat is not visible is marked unread in the Muse drawer and classic session list. Collapsed classic groups retain the unread signal. Opening the conversation clears it. Failed, cancelled and duplicate completions do not create unread indicators. This state is local, kept only for the current process, and independent of running and paused badges. The Muse drawer also shows a small progress ring for a main or side chat with an active turn tracked on this phone, including direct `@device` tasks started here. It disappears when that turn ends, independently of unread replies. It does not distinguish approval waits, show each chat's current step, or represent work started on another device. Those parts of issue #531 remain separate work.
+A successful reply completed while its chat is not visible is marked unread in the Muse drawer and classic session list. Collapsed classic groups retain the unread signal. Opening the conversation clears it. Failed, cancelled and duplicate completions do not create unread indicators. This state is local, kept only for the current process, and independent of running and paused badges.
 
 Visibility follows the resumed chat in both layouts, including a draft after its first message. Switching to another tab, covering the chat with another page, or putting the app in the background makes subsequent replies unread.
+
+In the Muse drawer, a progress ring marks a main or side chat that is working. When available, a line under the title shows the current step or the synced device doing the work. An approval request, even one still in the queue, replaces the ring with an alert. Side chats waiting for approval move to the top of the list. These indicators clear when the work ends or the other device's status expires.
+
+For protected chats and goals created from them, the drawer shows only the activity status. It hides step details and device names even while the chat is temporarily unlocked.
+
+## Deleting side chats
+
+Open the Muse drawer and clear the search field. **Delete all** appears next to
+**Side chats** when at least two side chats can be deleted. Check the count in the
+confirmation dialog. The main chat and chats linked to tracked goals are kept.
 
 ## Picking a device with @
 
 At the beginning of a message, type `@` to see online devices that accept tasks above the usual file matches. Filter by name, then tap a row or use the existing arrow keys and Return. Each device row shows its name, phone or computer icon, operating system, online state and device ID.
 
 Selection inserts the full name. Devices with identical names use `@Name [device-id]` to identify the selected device; an ambiguous unqualified name or prefix is not resolved to the first match. The delegation instruction uses the stable ID. Mentions later in a message continue to offer files only.
+
+## Avatar size
+
+**Settings → Appearance → Avatar size** changes the face at the top of the chat.
+The default is **Extra large**. The preview on the profile page has its own size.
 
 ## Emoji avatars from another device
 
@@ -871,9 +913,14 @@ After an app restart, a new task in the named app reconnects using your saved pa
 
 If several screen commands fail before an app opens, ask nanoMuse to run `nanomuse-hands status` and expand its tool result in the chat. A JSON response means the shell reached the screen operator and can report which permissions are ready. On startup, an existing Alpine sandbox can restore missing files for its bundled shell from the APK while preserving installed packages and workspace files.
 
+`android-a11y-cli status` and `android-a11y-cli service status` check the same
+service as `service ping`. If `running` is true but `draw_over_apps` is false,
+check **Settings → Hands → Display over other apps**. You do not need to restart
+the accessibility service.
+
 Choose the target by its exact package name or unique installed label with `nanomuse-hands run --app "<app>" --task "<task>"`. Use `nanomuse-hands apps` to list the choices. nanoMuse declines to open a target already visible on another display, including the main screen. Apps that require a shared task or decline to open on the separate display cannot run in this mode. The installed app shares its account and data with normal use, so changes you approve can appear on your phone.
 
-The operator stays in the named app. Home and switching to another app are unavailable. Background mode does not show the foreground mode's top capsule or tap animation. Under **Settings → Hands → Background window**, you can choose how the run appears over other apps: **Compact pill** (default, starting collapsed as a slim draggable pill with **Expand** and **Stop**), **Live preview** (starting expanded with the secure, read-only view of the separate screen), or **Chat only** (no floating window while working; progress and **Stop** stay in chat, and the overlay pops up only when approval or manual handover is needed). Drag the pill or its preview picture to move it; release to snap it to the nearest corner. When expanded, the window keeps **Stop**, **Pause** and **Take over on phone** within reach, while taps in its picture do not control the app. Notifications, audio and links that open other apps still follow the target app's and Android's settings. If the task reaches a protected screen or a password, the assistant stops taking steps. When Android can identify the original app task, **Take over on phone** remains available for one minute. Tapping it brings the same open page to your phone and ends the run. Stop or let the offer expire to keep your current app in front.
+The operator stays in the named app. Home and switching to another app are unavailable. Background mode does not show the foreground mode's top capsule or tap animation. Under **Settings → Hands → Background window**, you can choose how the run appears over other apps: **Compact pill** (a small draggable pill with **Expand** and **Stop**), **Live preview** (starting expanded with the secure, read-only view of the separate screen), or **Chat only** (the default on a new install, with no floating window while working; progress and **Stop** stay in chat, and the overlay pops up only when approval or manual handover is needed). Drag the pill or its preview picture to move it; release to snap it to the nearest corner. When expanded, the window keeps **Stop**, **Pause** and **Take over on phone** within reach, while taps in its picture do not control the app. Notifications, audio and links that open other apps still follow the target app's and Android's settings. If the task reaches a protected screen or a password, the assistant stops taking steps. When Android can identify the original app task, **Take over on phone** remains available for one minute. Tapping it brings the same open page to your phone and ends the run. Stop or let the offer expire to keep your current app in front.
 
 When an app replaces its startup window, the assistant takes a fresh screenshot. For dialogs with a system shadow, the assistant checks where the window image fits on its private display. If several positions match or there is too little detail, it asks you to take over.
 

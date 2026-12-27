@@ -1,6 +1,6 @@
 # DESIGN.md
 
-Google's [DESIGN.md format](https://github.com/google-labs-code/design.md) (format version `alpha`, CLI `@google/design.md`, checked against 0.4.0) describes a design system in one file: YAML front matter holds the tokens, which are normative, and Markdown sections explain how to apply them. When the project pins a newer CLI, read its `spec` output before trusting this summary.
+Google's [DESIGN.md format](https://github.com/google-labs-code/design.md) (format version `alpha`, CLI `@google/design.md`, checked against 0.4.0): YAML front matter holds the tokens, Markdown sections say how to apply them. When the project pins a newer CLI, its `spec` output wins over this summary.
 
 ## Tokens
 
@@ -62,7 +62,7 @@ components:
 - **Typography**: `fontFamily`, `fontSize`, `fontWeight` (a number), `lineHeight` (a unitless multiplier, preferred, or a dimension), `letterSpacing`, `fontFeature`, `fontVariation`. Typical systems have 9 to 15 levels (headline, title, body, label, caption).
 - **Names**: lowercase kebab-case. Scale levels are descriptive (`xs`, `sm`, `md`, `lg`, `xl`, `full`). Color roles follow the Material pattern: a role and its `on-` pair (`primary` / `on-primary`, `surface` / `on-surface`).
 - **References**: `"{colors.primary}"`, `"{rounded.md}"`: a dot path in braces, quoted.
-- **Components**: one key per component and variant, with `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. States are sibling keys: `button-primary-hover`, `button-primary-active`, `button-primary-disabled`. These describe the design; the module's code implements it.
+- **Components**: one key per component and variant, with `backgroundColor`, `textColor`, `typography`, `rounded`, `padding`, `size`, `height`, `width`. States are sibling keys: `button-primary-hover`, `button-primary-active`, `button-primary-disabled`.
 
 **Dark mode**: the format has no modes. Give each color that changes in dark mode a sibling named `<role>-dark`, and say so in the Colors section. The linter accepts these names, but `export` emits them as plain variables (`--color-surface-dark`), so the module's token file maps them into the dark theme by hand.
 
@@ -83,7 +83,7 @@ Unknown headings are kept, so a project may add its own (Motion, Iconography, Vo
 
 ## Writing one from the code
 
-1. Take values from the theme token files first: they are what the code already means. Without them, count the literals the code uses (colors, font sizes, paddings, radii, shadows) and keep the clusters that recur; one-offs become off-token opportunities, not tokens.
+1. Take values from the theme token files first. Without them, count the literals the code uses (colors, font sizes, paddings, radii, shadows) and keep the clusters that recur; one-offs become off-token opportunities, not tokens.
 2. Snap near-duplicates to one value (`#2F5BEA` and `#2F5BEB`; `15px` beside a 4px scale) and record each snap as a proposed change for the code.
 3. Name by role, not by hue: `danger`, not `red-600`. Keep the project's own names when the token files already use role names.
 4. Fill `components` for the atoms and molecules the system proposes, referencing tokens rather than raw values.
@@ -104,6 +104,6 @@ With Node available and the harness allowing it, run `npx -y @google/design.md@0
 | `unknown-key` | warning | A top-level key that looks like a typo (`colours`). |
 | `token-like-ignored` | warning | An unknown top-level key holding token-like values, which export silently drops. |
 
-Clean means no errors. `orphaned-tokens` warnings for `-dark` colors and for roles that only text or borders use (`muted`, `border`) are expected; list them as explained rather than inventing components to silence them. Fix every other warning or explain it.
+Clean means no errors. `orphaned-tokens` warnings for `-dark` colors and for roles that only text or borders use (`muted`, `border`) are expected; list them as explained. Fix every other warning or explain it.
 
-`npx -y @google/design.md@0.4.0 export --format <fmt> DESIGN.md` emits the tokens for code: `css-tailwind` (a Tailwind v4 `@theme` block: `--color-*`, `--radius-*`, `--spacing-*`, `--text-*`, `--font-*`), `json-tailwind` (Tailwind v3 `theme.extend`), `css-vars` (plain CSS custom properties), or `dtcg` (W3C design tokens JSON, for other stacks). `npx -y @google/design.md@0.4.0 diff <before> <after>` lists added, removed, and modified tokens per group, and exits 1 when the new file lints worse: useful in review.
+`npx -y @google/design.md@0.4.0 export --format <fmt> DESIGN.md` emits the tokens for code: `css-tailwind` (a Tailwind v4 `@theme` block: `--color-*`, `--radius-*`, `--spacing-*`, `--text-*`, `--font-*`), `json-tailwind` (Tailwind v3 `theme.extend`), `css-vars` (plain CSS custom properties), or `dtcg` (W3C design tokens JSON, for other stacks). `npx -y @google/design.md@0.4.0 diff <before> <after>` lists added, removed, and modified tokens per group, and exits 1 when the new file lints worse.

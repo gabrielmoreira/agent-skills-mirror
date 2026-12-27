@@ -1,60 +1,18 @@
 # Tactical building blocks
 
-The patterns that shape code inside one full-depth bounded context. Each exists to make the model explicit and its rules hard to break. Use a pattern only when it expresses something real: a factory or specification with no rule inside is ceremony.
-
-## Contents
-
-- [Value objects](#value-objects)
-- [Entities](#entities)
-- [Aggregates](#aggregates)
-- [Domain events](#domain-events)
-- [Domain services and application services](#domain-services-and-application-services)
-- [Repositories](#repositories)
-- [Factories](#factories)
-- [Specifications](#specifications)
-- [Supple design](#supple-design)
+For code inside one full-depth bounded context. Use a pattern only when it holds a rule.
 
 ## Value objects
 
-Defined only by their attributes: money, a date range, an address, a document type. Immutable, compared by value, validated at construction, and carrying behavior. Use far more of them than feels natural, and model *whole values*: a `FullName`, not two strings. If you are about to pass a primitive that has rules (an amount, an ID, a percentage, an email), make it a value object, and invalid states can't exist anywhere.
-
-```ts
-export class ValidityPeriod {
-  private constructor(readonly from: Date, readonly until: Date) {}
-
-  static of(from: Date, until: Date): ValidityPeriod {
-    if (until <= from) throw new DomainError("Validity must end after it starts");
-    return new ValidityPeriod(from, until);
-  }
-
-  contains(instant: Date): boolean {
-    return instant >= this.from && instant < this.until;
-  }
-
-  extendBy(days: number): ValidityPeriod { // returns a new value
-    return ValidityPeriod.of(this.from, new Date(this.until.getTime() + days * 86_400_000));
-  }
-
-  equals(other: ValidityPeriod): boolean {
-    return this.from.getTime() === other.from.getTime()
-      && this.until.getTime() === other.until.getTime();
-  }
-}
-```
+Defined only by their attributes: immutable, compared by value, validated at construction, carrying behavior. Make any primitive that has rules (an amount, an ID, a percentage, an email) a value object, and model whole values: a `FullName`, not two strings.
 
 ## Entities
 
-An identity that persists while attributes change: a customer, an order, a credential. Equality by identity. Keep entities about behavior and invariants; push descriptive data into value objects.
-
-Identity can come from the user, the application (a UUID), the database, or another context. Generate it early, in the application before saving, because events raised at creation need the ID.
+An identity that persists while attributes change; equality by identity. Generate the ID before saving, since creation events need it. Push descriptive data into value objects.
 
 ## Aggregates
 
-A cluster of entities and values changed as one unit, with a single **root** as the only entry point. Its sole purpose is to protect invariants. Outside code holds references only to the root, and only roots load from a repository.
-
-Evans's example: a purchase order whose lines must never exceed an approved total. Two people editing different lines at once each make a valid change that together breaks the limit, so the order and its lines are one aggregate, changed and locked as a whole.
-
-**Vernon's four rules**
+A cluster of entities and values changed as one unit to protect an invariant. Its **root** is the only entry point, the only thing outside code refers to, and the only thing a repository loads.
 
 | # | Rule | Why |
 | --- | --- | --- |
@@ -63,11 +21,9 @@ Evans's example: a purchase order whose lines must never exceed an approved tota
 | 3 | Reference other aggregates by identity | Hold `productId`, not `product`; keeps boundaries honest and storage flexible |
 | 4 | Use eventual consistency outside the boundary | Change one aggregate per transaction; update the others by reacting to its events |
 
-Rule 2 in practice: Vernon's team first modeled a `Product` containing all its backlog items, releases, and sprints. Two people editing unrelated backlog items failed each other's optimistic-concurrency checks. Splitting backlog items, releases, and sprints into separate aggregates that reference the product by ID removed the conflicts.
+When someone says "these must be consistent", ask the domain expert what happens if they are out of sync for a few seconds. When nothing bad, make them separate aggregates.
 
-When someone says "these must be consistent", ask the domain expert what happens if they are out of sync for a few seconds. Usually nothing bad, so they can be separate aggregates.
-
-**Bending the rules** is legitimate when the UI genuinely creates several aggregates in one gesture, there is no messaging yet, the organization mandates global transactions, or query performance needs a direct reference. Break a rule deliberately and record why in an ADR.
+Break a rule only for a stated reason (the UI creates several aggregates in one gesture, no messaging yet, mandated global transactions, query performance), and record it in an ADR.
 
 ```ts
 type CredentialStatus = "valid" | "suspended" | "revoked";
@@ -105,13 +61,13 @@ export class Credential {
 }
 ```
 
-Note what is *not* an aggregate here: a `Wallet` holding every credential. Credentials share no invariant, so one big root would only add contention and slow loads; the wallet is a read model over many small aggregates.
+A `Wallet` holding every credential is a read model, not an aggregate: credentials share no invariant.
 
 ## Domain events
 
-Something that happened that domain experts care about, named in the past tense in the language (`BacklogItemCommitted`, `CredentialRevoked`). Immutable, carrying the aggregate's identity, a timestamp, and just enough data for subscribers to act. Listen for "when…", "if that happens…", "notify…", and "after…": each usually hides one. Event Storming is a workshop built on exactly this.
+Something that happened that experts care about, in the past tense (`CredentialRevoked`). Immutable, with the aggregate's identity, a timestamp, and just enough data for subscribers.
 
-**Publishing.** The aggregate records events while handling a command; the application service publishes them after saving. To avoid saving the aggregate and losing the event, or the reverse, store events in the same transaction as the aggregate and forward them to the broker afterwards (a *transactional outbox*).
+The aggregate records events; the application service publishes them after saving. Store them in the same transaction as the aggregate and forward them afterwards (a *transactional outbox*) when none may be lost.
 
 ```ts
 export class RevokeCredential {
@@ -130,16 +86,11 @@ export class RevokeCredential {
 }
 ```
 
-**Receivers** are:
+**Receivers** are *idempotent*, *order-tolerant* (versions or timestamps when order matters), *translated at the border* (through the ACL), and *explicit about in-flight states* (requested, ready, failed).
 
-- *idempotent*: the same event processed twice has the effect of once, since messages are redelivered;
-- *order-tolerant*: they carry versions or timestamps when order matters;
-- *translated at the border*: an event from another context passes through the ACL before touching the model;
-- *explicit about in-flight states*: while waiting on another context, the model says so (requested, ready, failed).
+**Long-running processes** across contexts hold their progress as a status, with failures and timeouts as visible states.
 
-**Long-running processes.** When a workflow spans contexts, model its progress. In Vernon's example, creating a product requests a discussion from Collaboration; the product holds the discussion's availability as a status and moves it forward when the matching event arrives. Failures and timeouts become visible states, not exceptions lost in a log.
-
-**Offline is a domain concept.** On a device, eventual consistency is a fact. A credential's status carries *when it was last confirmed*, and a presentation policy decides what is acceptable ("status confirmed within 24 hours"): a specification experts can read and argue about, instead of a timeout buried in a network client.
+**Offline**: status carries *when it was last confirmed*, and a named policy decides what is acceptable ("confirmed within 24 hours").
 
 ## Domain services and application services
 
@@ -150,60 +101,26 @@ export class RevokeCredential {
 | Example | `TransferPolicy.canTransfer(a, b, amount)` | `TransferFunds.execute(cmd)` |
 | Knows | Domain types only | Repositories, transactions, security, events |
 
-Both are stateless and named in the language. The *anemic domain model* is the failure: entities as bags of getters and setters while services hold all the logic. Move behavior onto the objects that own the data.
+Both are stateless and named in the language. Logic that only touches one object's data belongs on that object.
 
 ## Repositories
 
-The illusion of an in-memory collection of aggregate roots: one per aggregate type, never one per table or child entity. The interface (a port) lives in the domain; the implementation (an adapter) lives outside.
+One per aggregate type, never per table or child entity. The interface (a port) lives in the domain, the implementation (an adapter) outside.
 
 | Flavor | Behaves like | Fits |
 | --- | --- | --- |
 | Collection-oriented | A set: add once, changes tracked automatically | ORMs with a unit of work |
 | Persistence-oriented | Explicit `save()` after each change | Document and key-value stores, mobile storage, most TypeScript |
 
-```ts
-export interface CredentialRepository {
-  nextId(): CredentialId;
-  byId(id: CredentialId): Promise<Credential | undefined>;
-  matching(spec: Specification<Credential>): Promise<Credential[]>;
-  save(credential: Credential): Promise<void>;
-}
-```
-
 ## Factories
 
-Creation of a complex object or aggregate so that it is born valid. Often a method on another aggregate root, which reads like the language and enforces the rule:
-
-```ts
-class Forum {
-  startDiscussion(id: DiscussionId, author: Author, subject: string): Discussion {
-    if (this.closed) throw new DomainError("Cannot start a discussion in a closed forum");
-    return Discussion.start(this.tenant, this.id, id, author, subject);
-  }
-}
-```
+Create a complex object so that it is born valid, often as a method on another root that enforces the rule: `forum.startDiscussion(id, author, subject)` throws when the forum is closed.
 
 ## Specifications
 
-A business rule as a named predicate object, used to validate an object, select objects from a collection, or describe what to build. The standard way to make an implicit rule explicit.
-
-```ts
-interface Specification<T> { isSatisfiedBy(candidate: T): boolean; }
-
-class CanAnswerRequest implements Specification<Credential> {
-  constructor(private request: PresentationRequest, private now: Date) {}
-
-  isSatisfiedBy(c: Credential): boolean {
-    return c.docType.equals(this.request.docType)
-      && c.isPresentable(this.now)
-      && c.hasAttributes(this.request.requestedAttributes);
-  }
-}
-```
+A business rule as a named predicate object (`CanAnswerRequest.isSatisfiedBy(credential)`), to validate, select, or describe what to build.
 
 ## Supple design
-
-Good models are discovered over many conversations, not designed up front. Evans's loan-syndication team fought special cases in lenders' shares until they saw that shares were a value with their own arithmetic (a "share pie" that adds, scales, and prorates); modeled that way, the special cases disappeared.
 
 | Practice | In code |
 | --- | --- |
@@ -214,5 +131,3 @@ Good models are discovered over many conversations, not designed up front. Evans
 | Standalone classes | Few dependencies; a class understandable alone |
 | Closure of operations | Operations returning their inputs' type (value + value = value) compose cleanly |
 | Declarative style | Specifications and values combined to describe rules, not step-by-step procedures |
-
-**Distillation** keeps effort on the core: a one-page *domain vision statement*, core modules marked as core, complex algorithms pulled out as *cohesive mechanisms* so the core stays expressive, and core concepts *segregated* from supporting code.

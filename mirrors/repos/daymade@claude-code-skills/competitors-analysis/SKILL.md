@@ -217,6 +217,15 @@ Read files in this order and capture exact sources:
 Use `nl -ba <file>` or an editor with line numbers before citing. Every technical
 claim about implementation needs `file:line` evidence.
 
+### Exercise decision-changing runtime claims before finalizing conclusions
+
+`file:line` proves what code says, not what a binary, TLS stack, or service does. Keep the four depths in [mechanism_evidence](references/mechanism_evidence.md) separate in `Analysis Boundary` and `Core Implementation Findings`:
+
+- **Exercise testable, decision-changing claims first with controls and a probe budget.** When a core promise/decision claim is cheaply testable in an authorized isolated environment today, run the original code bound to its exact commit (or a minimal probe) before concluding. Record commands, OS/runtime/architecture and commit, expected vs observed output, a **positive control** (good input passes) and a **negative control** (forbidden input is rejected — prove the checker can turn red). Start with the smallest decisive set (typically 3–8 inputs covering controls and contract/README boundary values) and stop once the decision is settled: list extra stress/fuzz probes as optional next checks with estimated cost, widening only for an explicit full audit or root-cause isolation. Apply [original-app-demo](references/original-app-demo.md) for full app journeys and `daymade-evidence-discipline` for calibration.
+- **Bundle proof as an internal regression asset — run by you, never by the user.** Package probes in a self-contained `verify/` script (fresh temp dirs, stops only self-started PIDs, exits nonzero on unexpected results), run it from a clean directory, and run a negative calibration (e.g., wrong `--expect-*` flag) once to confirm it fails. Never tell the user to run scripts or commands to accept your findings. Skip this packaging when no runtime claim was load-bearing.
+- **Keep `待验证` for true blockers, not unattempted checks.** If source facts already decide defer/reject (e.g. missing license), stop per [mechanism_evidence](references/mechanism_evidence.md) without padding test counts. Reserve `待验证` for physical, credential, or authorization/safety blockers with the exact blocker and condition to test; never label locally runnable checks `待验证`.
+- **Name the client stack and verify loopback binds.** A `curl` or Go TLS failure can come from that parser — bind verdicts to the tested stack, never equate `curl -k` with a client bypass (label `-k` explicitly when isolating proxy forwarding). Audit source first; never run untrusted binaries/install scripts on a primary workstation or touch real credentials (including screenshot secrets). Use no-network/loopback-only sandboxes/containers, in-memory or per-process (`--cacert`) trust anchors (never write system keychains), bind listeners to loopback and check `ECONNREFUSED` rather than treating timeouts under load as refusal, and verify no self-started process or temp dir remains.
+
 ## Landscape Workflow
 
 Before synthesizing existing profiles, read
@@ -294,6 +303,7 @@ their evidence versions and failure conditions, and the next decision-bearing ch
 |---|---|
 | Dependency/framework/version | Config file line citation |
 | Feature support | README/docs line citation plus code citation when technical |
+| Exercised runtime behavior | `file:line` citation plus (when decision-changing and locally testable) tested commands, environment/commit, observed output and positive/negative controls linked to a run log or `verify/` script |
 | Parser/export/storage behavior | Code line citation |
 | Pricing/cloud-hosted claim | Official page citation with retrieval date |
 | Popularity/activity | GitHub API/page citation with retrieval date |
@@ -320,6 +330,9 @@ into a requirement, claimed competitive advantage, or implementation authorizati
 ## Output Quality Bar
 
 Before finishing, run the checks in `references/analysis_checklist.md`:
+- Reply opens with a **60-second decision summary**: verdict, runtime-verified vs source-only facts, top risks, and observed results you already produced (never commands for the user to run). Save full `profile_template.md` profile in the durable research entry.
+- Runtime claims exercised per above or given an exact blocker; no runnable check parked as `待验证`.
+- "End-to-end deliverable" means you download, patch/test in isolation and deliver working artifacts plus demonstrated results (run outputs, screenshots/recordings, or a clean static light-theme HTML summary opened via `open`) — never a script for the user to run and never an automatic `report-with-html` or multi-round blind-review trigger (honor its trigger boundary).
 
 - Git clones exist under `$COMPETITORS_BASE/{product-slug}/`; supplied packages retain their bound location.
 - Source register identifies the carrier and requested edition; Git remote/commit or package/member/digest is recorded, with freshness and unresolved editions explicit.

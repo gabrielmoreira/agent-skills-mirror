@@ -8,7 +8,7 @@ description: The Software Factory contract. Sources file tickets into one ticket
 This file is the only place that defines the conventions. The references
 implement them: `references/stores/<kind>.md` maps every store operation to one
 tool, `references/sources/<name>.md` defines each source, and
-`references/execution/<role>.md` defines each loop. Never copy a rule from here
+`references/execution/<role>.md` defines each role. Never copy a rule from here
 into a reference; point here.
 
 ## 0. Configuration: factory.json
@@ -343,7 +343,7 @@ prefix. A **cycle** starts after the newest of: `[factory-worker] handoff`,
 
 ## 9. Sessions and the worker brief
 
-**Trigger sessions.** Every loop (intake, feedback, merge, groom, eval) runs
+**Trigger sessions.** Every execution trigger (intake, feedback, merge, groom, eval) runs
 in one keyed session, so its runs never overlap. Sources run in fresh
 sessions, except the ones that keep a cursor (Slack, security), which are
 keyed.
@@ -466,21 +466,21 @@ question. Never customer data, never a quote of another message.
 
 ## 14. Follow-ups
 
-A worker that hands off arms one follow-up loop on its own session, so it
+A worker that hands off arms one follow-up trigger on its own session, so it
 checks its own result instead of forgetting it:
 
 ```sh
-kortix loop "followup:<ticket id> · PR <url> · until <ISO, handoff + 3 d>
-Check: is the PR merged? Merged: run the Verified commands of the PR against the trunk build (and the deployed environment the dev-environment skill names, read-only). Report [factory-followup] dev · ok|unverified|failed on the ticket, then remove this loop.
-Not merged and still open: stay quiet. Closed or past until: report expired and remove this loop." \
+kortix remind "followup:<ticket id> · PR <url> · until <ISO, handoff + 3 d>
+Check: is the PR merged? Merged: run the Verified commands of the PR against the trunk build (and the deployed environment the dev-environment skill names, read-only). Report [factory-followup] dev · ok|unverified|failed on the ticket, then remove this trigger.
+Not merged and still open: stay quiet. Closed or past until: report expired and remove this trigger." \
   --in 2h --every 2h --name followup-<ticket id>
 ```
 
-Rules: `kortix loops ls` first, never two loops with one name; every loop has
+Rules: `kortix reminders ls` first, never two with one name; every one has
 an `until` at most 7 days away; a fire that finds nothing new writes nothing;
-the check is read-only. A loop that answers HTTP 403 or 404 (a trigger session
-may not own loops): write one line in the handoff and continue; the feedback
-and merge loops still cover the ticket. A `failed` result moves the ticket to
+the check is read-only. A `kortix remind` that answers HTTP 403 or 404 (a trigger session
+may not own one): write one line in the handoff and continue; the feedback
+and merge triggers still cover the ticket. A `failed` result moves the ticket to
 `ready` with `[factory-intake] retry · followup failed after merge <sha7>`, at
 most twice per ticket.
 
@@ -533,7 +533,7 @@ Every run ends with exactly one line in its session. Sources:
 <source>: created=<n> updated=<n> reoccurred=<n> skipped_open=<n> skipped_canceled=<n> not_filed=<n> capped=<n> dup_keys=<none|keys> injection=<n> errors=<none|codes>
 ```
 
-Each loop's reference defines its own line. A run that finds nothing writes
+Each role's reference defines its own line. A run that finds nothing writes
 that line and nothing else: no ticket, no comment, no file.
 
 ## 18. Add a source

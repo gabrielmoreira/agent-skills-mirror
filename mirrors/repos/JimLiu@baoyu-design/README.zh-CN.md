@@ -139,6 +139,8 @@ Orca 第一次装会请你批准插件可以做的事：Desktop 会问你，命�
 /open-artifacts page a team lunch poll that remembers every vote
 ```
 
+模板写在同一个位置：`/open-artifacts podcast-digest@open-artifacts <链接>`（见[模板](docs/templates.zh-CN.md#使用)）。
+
 插件会添加 `Artifact`、`ArtifactData` 和 `ArtifactComments` 三个 MCP 工具、这个 skill，以及把页面评论带回会话的
 hooks。豆包工作的插件只有 skill：它的 agent 用命令行，你发完评论后要告诉它去看。每个应用怎样收到评论、各自测过什么，见 [plugins/README.md](plugins/README.md)。
 
@@ -268,7 +270,7 @@ Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装
 | 路径 | 内容 |
 |---|---|
 | `artifact-types/` | 九种类型，各自是一个 skill：`SKILL.md`、`reference/`、`artifact-type.json`（`page` 没有自己的编辑器和 CLI）。 |
-| `skills/open-artifacts/` | 统一的 `/open-artifacts <type>` skill；`vendor/`（构建产物）里是 daemon。 |
+| `skills/open-artifacts/` | 统一的 `/open-artifacts <类型或模板>` skill；`vendor/`（构建产物）里是 daemon。 |
 | `plugins/` | 为各个 Agent 应用打包的 skill，带 hooks 和 MCP 配置（[README](plugins/README.md)）。 |
 | **平台** | |
 | `packages/daemon` | `open-artifacts` daemon：类型注册、artifact 库、Agent 工具、MCP、唤醒路由、Harness API。 |

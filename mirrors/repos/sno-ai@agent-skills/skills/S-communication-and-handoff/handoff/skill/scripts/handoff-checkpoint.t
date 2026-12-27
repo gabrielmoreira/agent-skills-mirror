@@ -83,14 +83,15 @@ locked_write() {
 without_flock() {
     local repo status
     new_repo no-flock-work
+    # HOME: on a Mac the script would find the flock that Sno installed there.
     # Without flock, the same write and verification work without a lock file.
     mkdir -- "$root/no-flock-bin"
     for tool in bash git dirname realpath stat sha256sum cut grep sed head date mktemp rm chmod awk cat mv sort; do
         ln -s -- "$(command -v "$tool")" "$root/no-flock-bin/$tool"
     done
-    status="$(PATH="$root/no-flock-bin" run --repo "$repo" "$root/no-flock.md")"
+    status="$(HOME="$root" PATH="$root/no-flock-bin" run --repo "$repo" "$root/no-flock.md")"
     [[ "$status" == 0 && ! -e "$root/no-flock.md.lock" ]] || fail 'without flock a record is written without a lock file'
-    status="$(PATH="$root/no-flock-bin" run --verify "$root/no-flock.md")"
+    status="$(HOME="$root" PATH="$root/no-flock-bin" run --verify "$root/no-flock.md")"
     [[ "$status" == 0 ]] && grep -qx MATCH "$root/out" || fail 'without flock the git record verifies normally'
     ok 'write and verify work when flock is absent'
 }

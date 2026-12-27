@@ -117,7 +117,9 @@ files.
 ### Your file
 
 `~/.agents/open-artifacts/settings.json` (`$OPEN_ARTIFACTS_HOME/settings.json` when that is set) holds your settings for
-every app and project on this computer. Only what you changed is in it. The keys about where artifacts go:
+every app and project on this computer. Only what you changed is in it. An app that offers Open Artifacts as a part of its own product has a home of its own, with
+its own `settings.json`; what that app decides (its types, its marketplaces, its folders) stands above that file
+([host apps](integrating/host-app.md)). The keys about where artifacts go:
 
 | Key | Default | Means |
 | --- | --- | --- |
@@ -128,7 +130,7 @@ every app and project on this computer. Only what you changed is in it. The keys
 
 Its other keys (types, trusted projects, sites, the port, the runtime) have commands of their own: see
 [Making your own artifact types](custom-types.md), [Connecting your computers and agents](connecting-agents.md) and
-[Runtime and updates](integrating/runtime.md); `sharing` (the sites artifacts are shared to, the default site, whether sharing to the web is on, automatic sharing) is in
+[Runtime and updates](integrating/runtime.md); `sharing` (the sites artifacts are shared to, the default site, whether sharing to the web is on, automatic sharing, when [local copies](connecting-agents.md#when-it-syncs) sync) is in
 [Sharing an artifact to the web](sharing.md#settings); the older `share`, `cloud` and `remotes` keys it replaces are still read. An install preset (`preset.json`) is a different thing: it gives a
 computer its site at install time and sets nothing on this page.
 
@@ -223,10 +225,13 @@ open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
 - **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `agentAccess`, `sharing.enabled`,
-  `sharing.defaultSite`, `sharing.autoShare`, the older `share.endpoint` and `share.enabled` (written as the
-  `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
+  `sharing.defaultSite`, `sharing.autoShare`, `sharing.sync`, `sharing.syncEvery`, the older `share.endpoint` and
+  `share.enabled` (written as the `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
   [waking agents in Orca's terminals](#your-file); only your own file has them.
+- **When local copies sync:** `sharing.sync` is `auto` (the default) or `manual`, and `sharing.syncEvery` is a number of
+  minutes from 5 to 1440, or 0 (the default) for never on a timer. They are about the
+  [copy on your computer](connecting-agents.md#when-it-syncs) of an artifact you published.
 - **Which project:** the one the current folder is in; `--workspace <dir>` names another. `--harness <name>` makes
   `list` and `get` answer for that app's sessions (`--harness claude-code`).
 - `list` gives each value a `source`: `local` (you, for this project), `project` (its file), `user` (you),
@@ -844,7 +849,7 @@ the daemon passes them to the type's server. What one page keeps in your browser
 open-artifacts doctor --harness claude-code      # in the project; --workspace <dir> names another folder
 ```
 
-Among its checks, five are about this page:
+Among its checks, six are about this page:
 
 | Check | Says |
 | --- | --- |
@@ -852,6 +857,7 @@ Among its checks, five are about this page:
 | `artifacts-location` | Where a session of that app in this folder keeps new artifacts, and who chose it. When that is your Open Artifacts folder and the app keeps its agent to the working folder (Claude Code, Codex, Copilot CLI, Cursor), a warning with the setting to add. For Claude Code and Codex doctor reads the app's own settings (`~/.claude/settings.json` and the project's `.claude/settings*.json`; `~/.codex/config.toml`) and says ok when they already allow the folder; it cannot see a `--add-dir` given on the command line. |
 | `project-settings` | The project's settings file and what it sets; a warning naming the keys that are not used, or a file that is not a JSON object; and your own entry for the project. |
 | `settings-projects` | A warning for entries of `projects` in your settings whose folder is gone, or that are not named by an absolute path. |
+| `local-copies` | For each site you have [local copies](connecting-agents.md#the-copy-on-your-computer) of: how many syncs had changes to bring since the first one, how many of them found changes on both sides, and how many asked you to choose. Counted on this computer and sent nowhere; many choices are a reason to sync more often (`sharing.syncEvery`). |
 | `media` | Who makes speech, transcripts, pictures, music, sound effects and video, and where the providers package is. A warning when a source takes its key from a variable that is not set here, or binds a tool of a connector that `connectors.json` lacks or turns off. It reads `models.json` and `connectors.json` only: no source or connector runs, nothing is sent. |
 
 Its `home` check says when the home from before 0.23 was moved, and warns when it is still in use (both folders are

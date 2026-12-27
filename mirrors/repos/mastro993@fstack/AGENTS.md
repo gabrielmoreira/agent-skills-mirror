@@ -1,17 +1,16 @@
 # fstack
 
-## Skills and workflows
+## Skills and recipes
 
-fstack holds two kinds of document, and every change keeps each one its own kind.
+- A **skill** (`skills/<name>/SKILL.md`) does one specialized action. It may call other skills, never a recipe. It names a skill that agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
+- A **recipe** (`skills/chef/recipes/<name>.md`) coordinates skills and agents toward one goal. chef routes to it, and to the next one when the work needs it.
+- What comes before or after a skill's action goes in the recipe.
 
-- A **skill** (`skills/<name>/SKILL.md`) is one specialized action. It guides that action alone, not what comes before or after it: pr-open writes and publishes a pull request, and the cleanup, review, and verify before it and the babysitting after it belong to the workflow that calls pr-open.
-- A **workflow** is orchestration toward a goal, such as fixing a bug or building a feature. Each workflow is a chef recipe, `skills/chef/recipes/<name>.md`; chef routes a task to its workflow.
+Write both as a goal and a path, and nothing else:
 
-Who calls whom:
-
-- A skill may call other skills by name, loading each from `../<name>/SKILL.md`. Its calls stay on skills: it never calls a workflow or reads a file under `skills/chef/recipes/`.
-- A workflow calls skills only, loading each from `../../<name>/SKILL.md`, and hands each step to the skill that owns it without copying that skill's steps. When the goal needs another workflow next, the workflow ends at its result and chef routes the next one.
-- When a workflow needs more from a skill, change the skill only when the change stays inside that skill's action. Anything before or after the action is a step in the workflow.
+- `**Goal:**`, one sentence. Then the path: short numbered steps, each naming the skill that does it. Then `**Reply:**`.
+- A line stays only if deleting it changes what the agent does. No reasons, narration, examples of the obvious, or rule said twice.
+- Exact commands and formats stay when the agent can't guess them.
 
 ## Packaging
 

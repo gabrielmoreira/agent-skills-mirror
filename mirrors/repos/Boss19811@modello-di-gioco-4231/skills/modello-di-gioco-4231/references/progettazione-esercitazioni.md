@@ -77,16 +77,21 @@ improves it challenges the defence, and vice versa.
 
 The order of questions follows the action: first whether two players misunderstood each other,
 then the choice, technique last. Say clearly what to obtain; leave the solution free inside
-the principles. Give the solution directly only where the situation is fixed (set pieces,
-starting positions, the line rule).
+the principles. Tell the players the answer only when the situation is always the same: set
+pieces, starting positions, the line rule.
 
 ## Space per player
 
 Count all players on the pitch, goalkeepers included.
 
+Take players away and the pitch gets smaller with them. A full match gives each player about
+320 m²; on the tension day aim at roughly half, about 150 m², and never less. Few players mean
+many brakes and changes of direction; the limited space keeps top speeds low. It is a choice of
+the method, not a law. Example: 5 v 5, goalkeepers included, on 45 × 34 m.
+
 | Dominant | Space per player (±10% is fine) | Players | Format |
 |---|---|---|---|
-| Tension | under ~80 m² | Few (e.g. 3 v 3 to 6 v 6) | Short, intense efforts, many brakes and changes of direction, long rests |
+| Tension | about 150 m² or a little more | Few (e.g. 3 v 3 to 6 v 6) | Short, intense efforts, many brakes and changes of direction, long rests |
 | Duration | ~150-300 m² (full pitch 11 v 11 ≈ 320 m²) | Many (8 v 8 to 11 v 11) | Long blocks, short rests (e.g. 4 × 8′) |
 | Speed | Medium-small pitches, actions over 15-20 m | Few, little opposition | Clean actions, full recovery between repetitions |
 
@@ -104,7 +109,7 @@ Count all players on the pitch, goalkeepers included.
 | With 2 fewer / 2 more | Same zone, direction and scoring: one player fewer or more per side (or a neutral), length changed to keep the space per player; or the extra players rotate in |
 | Questions for the breaks | One or two |
 | What to observe | 3-4 yes/no questions |
-| Series and rest | E.g. 4 × 8′, 2′ rest (Thursday, G+4) |
+| Series and rest | E.g. 4 × 8′, 2′ rest (Thursday, MD+4) |
 
 ## Writing style
 

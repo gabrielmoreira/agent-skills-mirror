@@ -1,5 +1,9 @@
 # Principles of the model
 
+> The order of choices after winning the ball and the response to a failed counter-press follow
+> A. Cervera (*Modelo Organizacional-Estratégico de entrenamiento en fútbol*, 2017). Wording and
+> role tasks are the author's.
+
 ## Contents
 - The four moments
 - Three levels of principles
@@ -67,9 +71,9 @@ Principles for ball carrier and receivers:
 - **Wait for the press, go on the signal**: moving too early frees the space too early.
   The holding midfielders stay behind their strikers and move when the GK looks at the centre-back.
 - **Follow the presser, on time**: the team-mate moves behind the opponent who stepped out.
-- **In the centre we decide**: while the ball circulates among GK, centre-backs and midfielders
-  we choose the direction; on the full-back the touchline helps the presser. Two diagonal passes
-  cut a block that has shifted to the ball side.
+- **In the centre we decide**: as long as the ball moves between GK, centre-backs and midfielders,
+  every direction is still open; once it reaches the full-back, the touchline works for the
+  presser. Two diagonal passes cut a block that has shifted to the ball side.
 - **Do not force**: if a play risks more than it gains, restart from GK or centre-backs.
 
 After the press is beaten, accelerate: the opponent is long and unbalanced, as in a counter.
@@ -96,10 +100,17 @@ ball for the second ball and rest defence. Preferred solution: cut-back from the
 |---|---|
 | One striker | 2+2: two centre-backs + two holding midfielders |
 | Two strikers | 3+2: also one full-back, usually the far one |
-| Three strikers | 4+2: both full-backs |
+| Three strikers | Still 3+2, on three conditions; otherwise 4+2 (see below) |
 
-Rule: in the back row **one more than their strikers**, in front the two holding midfielders.
-Every player kept back is one fewer in attack: with 4+2, four players attack in their half.
+Rule: **their strikers plus one**. Against one or two strikers the back row gives it alone, with
+the two holding midfielders in front. Against three, the back row is level: one holding midfielder
+marks the third striker, so one defender stays free.
+
+**3+2 against three strikers holds only if**: all three are already marked; the nearest players
+counter-press at once; the centre-backs can match their speed. If one condition is missing, or to
+defend a lead, both full-backs stay (**4+2**). The choice has a price: with 3+2 five players attack
+in their half, with 4+2 four.
+
 A fast wide player of theirs kept level with their midfielders, ready to run, **counts as a
 striker**. Each rest defender already stands between goal and his attacker, close enough to
 anticipate. The GK stays off his line.
@@ -108,7 +119,7 @@ anticipate. The GK stays off his line.
 least three team-mates are within about 10 m of the ball. The nearest (usually the front four
 and the nearest holding midfielder) press the carrier and close his nearest options; the presser
 blocks the long switch with his body. The holding midfielder joins only if behind him there are
-still more players than their strikers. The far full-back and the other midfielder tuck in.
+still more players than their strikers: against three, never the one marking the third. The far full-back and the other midfielder tuck in.
 The aim is to win the ball in the first seconds (about 5″ is a reference, not a stopwatch).
 
 **If the counter-press fails**: the nearest midfielder delays without diving in, shows the

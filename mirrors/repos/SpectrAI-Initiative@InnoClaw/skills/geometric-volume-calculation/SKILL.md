@@ -11,6 +11,7 @@ metadata:
 ## Usage
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -26,7 +27,7 @@ class GeometryClient:
 
     async def connect(self):
         try:
-            self.transport = streamablehttp_client(url=self.server_url, headers={"SCP-HUB-API-KEY": self.api_key})
+            self.transport = streamablehttp_client(url=self.server_url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
             self.read, self.write, self.get_session_id = await self._stack.enter_async_context(self.transport)
@@ -54,7 +55,7 @@ class GeometryClient:
             return {"error": "parse error"}
 
 ## Initialize and use
-client = GeometryClient("https://scp.intern-ai.org.cn/api/v1/mcp/25/Geometry_and_mathematical_calculations", "<your-api-key>")
+client = GeometryClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/25/Geometry_and_mathematical_calculations", "")
 await client.connect()
 
 # Calculate sphere volume

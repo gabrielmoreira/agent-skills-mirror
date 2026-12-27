@@ -1,6 +1,6 @@
 # Pre-publish checklist
 
-Check each item against the page. An item holds when the page meets it or the reply gives the reason it does not.
+Each item holds, or the reply gives the reason it does not.
 
 - The page has one reader, one job, and one page type.
 - The first paragraph says what the reader gets or does.

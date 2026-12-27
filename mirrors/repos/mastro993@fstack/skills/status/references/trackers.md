@@ -22,7 +22,7 @@ Read the issue, its links, and its comments on the tracker; the branch lives in 
 
 Each issue's record has three parts, read from its text and a glance at the code:
 
-- **State**: done (its work merged into the default branch, or into the integration branch when a run has one, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
+- **State**: done (its work merged into the default branch, and closed where the tracker closes issues), in flight (a branch or open PR carrying its reference), or to do.
 - **Blockers**: native links, plus "after #n" or "depends on" in the text. A blocker outside the issues at hand whose work isn't merged into the default branch leaves its dependents waiting.
 - **Footprint**: the files and modules it names or will clearly touch, plus any shared state it changes: a schema or migration, config, generated files, a lockfile, a fixture.
 
@@ -179,16 +179,16 @@ Pitfalls:
 
 ## Plan file
 
-A markdown file in the repository that plays the tracker for a project without one. Its header plays the parent: a `# <title>`, Context with the contract's links, the plan's own Acceptance criteria, and the Order of the tasks. Each `## <id>: <title>` section after it is an issue, with Context, Scope, Acceptance criteria, Implementation notes, Dependencies, and Definition of done. It lives in the project's plans or specs folder, often `docs/plans/<plan-slug>.md`.
+A markdown file in the repository that plays the tracker for a project without one. Its header plays the parent: a `# <title>`, Context, the full Spec or its link, the plan's own Acceptance criteria, and the Order of the tasks. Each `## <id>: <title>` section after it is an issue, with Context, Scope, Acceptance criteria, Implementation notes, Docs, Dependencies, and Definition of done. It lives in the project's plans or specs folder, often `docs/plans/<plan-slug>.md`.
 
 Tools: git, plus the code host's CLI for pull requests when there is one.
 
-The file stays exactly as it landed on the default branch: **state comes from git**, through the task ID that the task's branch and every commit subject carry.
+The first task's pull request adds the file, and its text never changes after that: **state comes from git**, through the task ID that the task's branch and every commit subject carry.
 
 | Need | How |
 | --- | --- |
-| Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files '*<plan-slug>.md'`. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, and a pull request's title too, so the work stays findable after a squash or rebase merge. |
-| Read | The task's section, and the header for the contract's links, as the file stands on the up-to-date default branch: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). |
+| Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files -co --exclude-standard '*<plan-slug>.md'`, else where the Read row says. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, and a pull request's title too, so the work stays findable after a squash or rebase merge. |
+| Read | The task's section, and the header for the spec: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). Until the first task merges, read it from that task's branch, else the uncommitted file in the main checkout, the first that `git worktree list` prints. |
 | State | **Done**: a merged PR, or commits on the default branch, carrying the ID (the commands under Pitfalls). **In flight**: a branch or open PR carrying the ID, not merged (Existing PR row). **To do**: neither. |
 | Blocked by | The task's Dependencies line, `Blocked by: <id>, …`. Each blocker must be done by the State row. |
 | Parent or children | The plan file is the parent, and its task sections are the children, in file order. The header's acceptance criteria are the parent's criteria. |
@@ -198,7 +198,7 @@ The file stays exactly as it landed on the default branch: **state comes from gi
 Pitfalls:
 
 - Match the ID whole: `loan-reminders-1` is also the start of `loan-reminders-12`, so a bare substring search picks up another task's work. Search the default branch with `git log origin/<default> --oneline -E --grep '(^|[^a-z0-9-])<id>([^0-9]|$)'`, and, where the code host has a CLI, its merged PRs with `gh pr list --state merged --search "<id>" --json number,title,headRefName,url` (or its equivalent), keeping those whose title or branch carries the whole ID.
-- Read the file from `origin/<default>`: runners start there, so the merged file is the one every run agrees on.
+- Once the file is on `origin/<default>`, read it from there: it is the one every run agrees on.
 
 ## Anything else
 

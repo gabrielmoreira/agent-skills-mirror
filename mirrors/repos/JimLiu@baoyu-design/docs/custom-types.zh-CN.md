@@ -195,7 +195,10 @@ open-artifacts types from ./saved-page/index.html --id cite-check --scope projec
   有多个开始提示词时，**做什么**默认是**自动**（不写进提示词；若其他开始提示词指定了 `base`，也一并把 base 交给 agent
   决定，怎么选要写在 `SKILL.md` 里）。也可以显式写一条不带 `base` 的 `id: "auto"` 提示词来自定义「自动」的显示名称。
   所有开始提示词都没写 `base` 时，由开始表单来问，默认是第一个。
-- `gallery`、`author`、`license`、`homepage`：模板列表里展示的信息。
+- `gallery`、`author`、`license`、`homepage`：模板列表里展示的信息。`gallery.preview` 是一到六张图，第一张放在卡片上。
+  `gallery.pages` 按顺序列出示例的每一页（比如一套幻灯片的每一张，最多 24 张，可以和 `preview` 用同样的文件）：鼠标在卡片上
+  移动时逐页翻看，**快速预览**和详情里看大图。没写时用 `preview`。每张是 `.webp`、`.png` 或 `.jpg`，不超过 1 MiB。还不认识
+  `gallery.pages` 的旧版本会忽略它，只显示 `preview`。
 - `i18n`：其他语言的文字，按语言标签分（`"zh-CN": {…}`）：`name`、`title`、`summary`、`description`、`gallery`
   （`title`、`summary`、`tags`）、`inputs`（按输入 id，每项的 `label`、`placeholder`、`help` 和 `options` 的显示名）和
   `templates`（按 id，每个开始提示词的 `name`）。首页用它所用语言的那一份，没有就用去掉地区的语言，再没有就用清单本身的
@@ -269,10 +272,16 @@ sandbox 的框架里，Content-Security-Policy 只放行它自己的地址和模
 open-artifacts unrestrict art_…
 ```
 
+用别人写的模板做的 **design** 和 **design system** 也一样：画板和组件预览里的脚本，只能访问作品自己的文件、模板的
+`openArtifacts.network` 和 Google Fonts，也不能把页面带到别处。编辑和导出照常。这条规则出现之前做的这两类作品
+不受限制。Slides、Docs、Sheets 等其他类型不运行模板里的代码。
+
 你也可以在审阅页面后，明确要求有[完整访问权限](settings.zh-CN.md#agent-权限)的 Agent 运行这条命令。其他网页无法解除限制。
 页面上方的提示写着它受限运行、能访问哪些网站，
 点那里的 **解除限制…**（首页作品卡片的「更多操作」菜单里也有）后，系统会请你确认。确认后，所有打开这个页面的本地
 标签页都会重新加载，解除限制。作品的标题菜单和卡片的「更多操作」菜单都写着它是用哪个模板做的。
+
+[别人分享给你的作品](connecting-agents.zh-CN.md#别人分享给你的作品)的同步副本也受限运行，而且不能访问其他网站。副本还在同步时不能解除。
 
 ### 从首页开始
 
@@ -289,7 +298,8 @@ open-artifacts unrestrict art_…
 表单上属于类型的字都是发布者写的，按纯文本显示，类型有页面所用语言的文字（`i18n`）就用那一份，超长的截断。
 
 这段话旁边的**复制提示词**按当前填写的情况复制它，可以贴进任何 agent 会话，agent 就用这个模板来做。文件带不走，要在对话里另外
-附上。**在对话里也能直接用**是同一件事的简短说法：`/open-artifacts <id> <材料>`，后面只写和模板默认值不一样的几项。
+附上。**在对话里也能直接用**是同一件事的简短说法：`/open-artifacts <模板> <材料>`，后面只写和模板默认值不一样的几项。
+`<模板>` 是它在这里的 id；来自市场的写成 `<id>@<市场>`。
 
 **开始**要等必填的都填好，然后马上建好作品，先不归任何会话，用的是同一段提示词，再交给**交给**里选中的那一个：
 
@@ -707,7 +717,9 @@ open-artifacts types unpublish trip-planner --remote work
   网站时，模板库会说明去哪里连接（「设置 → 分享」里的「添加站点」）。**设置 → 类型**里有一个去模板库的链接。
 - **网站上的 agent。** 连到网站 MCP 的 agent 会在内置类型旁边看到它能列出的已发布类型（标着 `source: "site"`，带
   `published_by` 和 `third_party_notice`），并能用它们做作品；它们的 `SKILL.md` 前面有一段说明，指出那是发布者写的
-  文字。已下架的类型不能再做新作品。agent 的工具都不能发布、修改或取消发布类型。
+  文字。已下架的类型不能再做新作品。agent 的工具都不能发布、修改或取消发布类型。对这些作品调用
+  `snapshot`，得到的和页面一样，是一个 5 分钟内有效的只读页面地址
+  （[远程 MCP](connecting-agents.zh-CN.md#远程-mcp)）；图片在有这件作品的电脑上生成。
 
 ## 把它的作品分享到网上
 

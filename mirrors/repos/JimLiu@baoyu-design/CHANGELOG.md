@@ -8,6 +8,44 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.38.0] - 2026-12-26
+
+Work on artifacts you published in a local copy that syncs with the site, keep copies of what others share with you, page through a template’s example before you use it, and carry Open Artifacts as part of your own app.
+
+### Added
+
+- Local copies: an artifact shared live to a site stays on your computer as a whole copy. You and your agent open, edit and comment on it there, also without a network, and it syncs when you open it, when the agent’s turn ends, when you close the page or two minutes after the last change. **Work live** in its menu keeps a connection open instead. See [docs/sharing.md](docs/sharing.md#a-local-copy-on-your-computer).
+- A sync joins what both sides changed: files, slides and boards by element, JSON by field, comments by thread, the words of a doc and the cells of a workbook. Where both changed the same thing it asks, in **Settle conflicts** on the page, in the command line or through the agent, and sends nothing of that artifact until then.
+- Artifacts other people share with you: as an editor you can keep a copy that syncs, with **Import from link…** in the library, `open-artifacts pull <link>` or by asking your agent. As a commenter or viewer you get a copy of your own. What others write in a synced copy runs restricted on your computer. See [docs/connecting-agents.md](docs/connecting-agents.md#an-artifact-someone-shared-with-you).
+- `open-artifacts sync` and `open-artifacts pull`, `Artifact {action: "sync"}` for agents, and the settings `sharing.sync` and `sharing.syncEvery`. The library and Desktop mark the copies that have something waiting and can sync them all.
+- Templates: move the pointer across a card’s picture to go through its example page by page, and open **Quick look** to see the pages large and go from template to template with the arrow keys. A template lists its pages in `gallery.pages`. See [docs/library.md](docs/library.md).
+- Library: **Duplicate** in a card’s More menu. The copy keeps the thumbnail, and a notice offers to open it.
+- Sites: an agent that has only the site’s MCP can look at a page it published. `snapshot` answers a read-only address that works for five minutes, also for artifacts of a type published to the site ([#219](https://github.com/openartifactsai/open-artifacts/issues/219), thanks [@agents-nils](https://github.com/agents-nils)).
+
+### Changed
+
+- What you share live from now on is worked on as a local copy, and `/a/<id>` on your computer opens it there. What you shared live before stays as it was until you choose **Work on a local copy**. A site has to be updated to take copies of Docs and Sheets; until then these are edited on the site.
+- Designs and design systems made with a template you did not write run its scripts restricted, as pages do: they reach only their own files, Google Fonts and the sites the template declares. `open-artifacts unrestrict <id>` lifts it. Artifacts made before this are not restricted.
+- `/open-artifacts` says that it takes a template too, and a marketplace’s template has one name everywhere, `<template>@<marketplace>`, so a line copied from a start form works on another computer. Command menus list types first, then templates. Existing commands keep working.
+- An idle published artifact no longer asks its site for the file list every 30 seconds.
+
+### Fixed
+
+- What you wrote in a doc or a sheet while its site was away is kept in `_agent/conflicts/` and the agent is told; it was lost without a word.
+- A site’s home page shows what was added while it opened or while it had lost the site, without a reload.
+- On Windows, a save no longer fails because another program, or Open Artifacts itself, is reading the old file (`EPERM … rename`).
+- `open-artifacts agents` and Desktop’s Agent plugins page no longer lose the other apps’ install records when `installs.json` cannot be read for a moment.
+- `open-artifacts doctor`, `types` and `marketplace build` no longer take seconds to end on macOS.
+
+### Integrators
+
+- An app with an Open Artifacts home of its own can carry it as part of its product: `createHarness({ harness, home, host })` says which types, marketplaces and templates it offers, what is installed from the start and where in the app people do things. `oa.templates` lists, installs, updates and starts templates in your own pages, `embedLibrary({ view: 'templates' })` shows ours, and `onInstallRequest` asks the person when an agent needs one. Nothing changes for an app that does not pass `host` ([#217](https://github.com/openartifactsai/open-artifacts/issues/217), [#218](https://github.com/openartifactsai/open-artifacts/issues/218), thanks [@thinkingjimmy](https://github.com/thinkingjimmy)). See [docs/integrating/host-app.md](docs/integrating/host-app.md) and [`examples/host-app`](examples/host-app/README.md).
+- Harness API: `install.request`, `install.requests` and `install.answer` (feature `install.request`, cap `installs`), and the error `invalid_host`.
+- `commands.list` gives built-in types, other types, then templates. A template’s entry has `base`, the built-in types it makes, and its `text` names a marketplace’s template by its entry.
+- Tools: `Artifact` has the action `sync`, `import` takes an artifact’s address on a site, and the results of a published artifact have `cloud` (`view_url`, `state`, and `owner` and `role` for someone else’s).
+- Link: a site says what it can do in `hello.features` (`stores` for Docs and Sheets, `shared` for copies of other people’s artifacts). `link.changes` answers what is new and `link.files` takes a push whole or not at all. Older sites and daemons work together as before.
+- A daemon started for an app goes by that app’s `host.json`; the kit replaces one that started with an earlier file.
+
 ## [0.37.1] - 2026-12-25
 
 A comment sent on a site says when the agent’s session is closed and offers ways to go on, official templates install themselves when you ask for one, and text is set better in every type.
@@ -1948,6 +1986,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.38.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.37.1...v0.38.0
 [0.37.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.36.0...v0.37.0
 [0.36.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.35.0...v0.36.0

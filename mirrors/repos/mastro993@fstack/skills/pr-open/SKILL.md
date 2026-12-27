@@ -8,18 +8,33 @@ metadata:
 
 # PR open
 
-Open or update a PR only when the user has authorized it. For a text-only request, do not commit, push, or write to GitHub; return the title and body in the reply.
+**Goal:** a pull request whose title and body let a reviewer judge the change quickly.
 
-## Read the change
+Open or update one only when the user authorized it. When they asked for the text only, write nothing to git or GitHub and put the title and body in the reply.
 
-- **Base and diff**: the branch the user named, else an open PR's `baseRefName`, else the default (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`). Run `git fetch origin`, read `git log --format='%h %s%n%b' origin/<base>..HEAD` and `git diff origin/<base>...HEAD`, and check for an open PR with `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. The PR holds what is committed: leave uncommitted changes alone and mention them in the reply. On the base branch, or with no commits ahead of it, there is no PR to open: say so and push nothing.
-- **Issue**: named by the user, the branch (`fix/42-…`, `feat/PAY-118-…`), or a commit (`Closes #42`). `gh issue view <n> --json title,body,labels,comments` holds the why and, for a bug, the repro. A tracker ticket you can't read keeps its key; the why comes from the user and the commits.
-- **Template**: `.github/pull_request_template.md` (any case) or a `PULL_REQUEST_TEMPLATE/` folder, also at the root or in `docs/`. With several, pick by change type and say which.
-- **Title rules**: a PR-title lint in `.github/workflows/`, commitlint (`scope-enum`), or CONTRIBUTING; scopes in use from `gh pr list --state merged --limit 15 --json title`.
+1. **Read the change.** The base is the branch the user named, else an open PR's base, else the default. Run `git fetch origin`, then read `git log --format='%h %s%n%b' origin/<base>..HEAD`, `git diff origin/<base>...HEAD`, and `gh pr view --json number,url,state,isDraft,baseRefName,title,body`. On the base branch, or with nothing ahead of it, say so, push nothing, and stop. Leave uncommitted changes alone and mention them.
+2. **Read the context:** the issue named by the user, branch, or commits; the repo's PR template; and its title rules (a title lint, commitlint, CONTRIBUTING, recent merged titles).
+3. **Write the body** with the **technical-writing** skill, short, with every claim from the diff, a test, or a command you ran. Fill the repo's template in its order, delete its HTML comments, and mark empty required fields `n/a`. Without one, use the default below.
+4. **Write the title** in the repo's format, else `<type>(<domain>): [<ticket>] <summary>`: a Conventional Commits type (`!` when breaking), the module most of the diff touches, the ticket when there is one (`[#42]`), and a lowercase imperative summary of about 70 characters with no period: `fix(auth): [#42] reject expired refresh tokens`.
+5. **Open it:**
 
-## Template
+   ```bash
+   git push -u origin HEAD
+   gh pr create --base <base> --title "<title>" --body-file <scratch dir>/body.md [--draft]
+   ```
 
-Use the repo's template when present. Keep its headings, order, and checkboxes; follow its HTML comments, then delete them; mark empty required fields `n/a`. Otherwise use the default:
+   Use `--draft` unless the user or caller asks for it ready. For an existing PR, use `gh pr edit`, and `gh pr ready <n>` when they want it ready. Labels and reviewers come from the user or the template.
+6. **Stack it** when its base is another open PR's branch: read the stack with `gh api repos/<owner>/<repo>/pulls/<lower> --jq .stack.number`, then add to it, or start one:
+
+   ```bash
+   gh api -X POST repos/<owner>/<repo>/stacks/<number>/add -F 'pull_requests[]=<new>'
+   gh api -X POST repos/<owner>/<repo>/stacks -F 'pull_requests[]=<lower>' -F 'pull_requests[]=<new>'
+   ```
+
+   When GitHub refuses, or it is a fork, keep the base and say they aren't linked.
+7. Read it back with `gh pr view --json title,body,url`.
+
+## Default body
 
 ```markdown
 ## Summary
@@ -49,58 +64,11 @@ Use the repo's template when present. Keep its headings, order, and checkboxes; 
 <optional: potential ramifications of merge>
 ```
 
-Link the issue in the body, whichever template you use: for a GitHub issue this PR resolves, put `Closes #<n>` when the base is the default branch and `Refs #<n>` otherwise; link another tracker's ticket when a URL is available.
+- **Issue**: `Closes #<n>` when the base is the default branch or the PR's stack lands on it, else `Refs #<n>`, in either template.
+- **Summary**: the goal or issue and what changed.
+- **Proposed changes**: notable changes only. Name callers, data, or jobs outside the diff that behave differently.
+- **Evidence**: only when something visible changed. Read [references/previews.md](references/previews.md) first. Upload it, never commit it.
+- **Verification**: the exact input or command, and the result before and after. Say what you couldn't check.
+- **Merge danger**: Door is `one-way` when a revert leaves something behind (a migration, deleted data, a published API, sent emails), with why. Blast Radius is `contained`, `moderate`, or `wide`, then what outside the diff is affected.
 
-## Sections
-
-Skip preambles and keep prose brief. Use the project's terms. Every behavior claim comes from the diff, a test, or a command you ran; when only the diff gives the why, describe what it shows instead of guessing.
-
-### Summary
-
-Keep it very short. Prefer a diff, diff sketch, tree, schema, diagram, or image over words when it shows the change faster. When words are needed, lead with the agreed goal or issue and what changed. Note lasting or rollout risks briefly.
-
-### Proposed changes
-
-For each affected surface, list the change and link the changed files. Keep only notable changes; omit minor edits. Name callers, data, or jobs outside the diff whose behavior changes.
-
-### Evidence
-
-For visible changes, add clear before/after screenshots and a short recording when motion, timing, transitions, or interaction details matter; omit Evidence when nothing visual changed. Upload evidence to GitHub and embed or link it, and never commit PR-only assets. For visual diffs (UI, styles, copy, emails, generated images, CLI output), read [references/previews.md](references/previews.md) before writing Evidence.
-
-### Verification
-
-Give the focused tests or manual checks you ran, with the exact input or command and observed before/after result for the changed behavior. A quick repro output or before/after capture is enough for a narrow fix that does not warrant a permanent CI test (`Tests kept: none` is fine). State what you could not check. `Tests pass` alone is insufficient; broad repo-wide checks are not required.
-
-### Merge danger
-
-Write **Door:** `two-way` when the change can be walked back, or `one-way` when a revert leaves something behind (a migration, deleted data, a published API, sent emails), with why when it is one-way. Write **Blast Radius:** one word for scope (`contained`, `moderate`, or `wide`), then affected callers, data, or users outside the diff and any potential ramifications of merge.
-
-## Title
-
-Follow Conventional Commits, or the title format the repo enforces; say which you followed. Use `<type>(<domain>): [<ticket>] <summary>`.
-
-- **Type**: `feat` adds behavior, `fix` corrects it, `refactor` keeps it; `perf`, `docs`, `test`, `build`, `ci`, `style`, `chore`, `revert` as usual. Breaking: `feat(api)!:`.
-- **Domain**: one the repo lists or uses, else the module most of the diff touches; left out for changes across unrelated areas.
-- **Ticket**, when the PR resolves one: `[#42]`, `[PAY-118]`, `[#42, #57]`.
-- **Summary**: imperative, lowercase, no trailing period, about 70 characters, naming the behavior a reader notices: `fix(auth): [#42] reject expired refresh tokens`.
-
-## Open it
-
-Write the body to a scratch directory, `git push -u origin HEAD`, then:
-
-```bash
-gh pr create --base <base> --title "<title>" --body-file <dir>/body.md [--draft]
-```
-
-Pass `--draft` unless the user or the caller asks for the PR ready. For an existing PR on the branch, rewrite it with `gh pr edit`; when it is a draft they want ready, run `gh pr ready <n>`. Labels, reviewers, and assignees come from the user or the template.
-
-Read back with `gh pr view --json title,body,url`: the title as written, previews on uploaded assets, and mermaid and diff blocks intact.
-
-## Reply
-
-The link and title, then a line each for what the reviewer should know and what's left to the user, dropping empty lines:
-
-**fix(checkout): [#42] reject expired coupons**, https://github.com/readwell-dev/shop/pull/57 (draft)
-
-- Previews: checkout before and after, attached.
-- Left to you: the two manual checks, and marking it ready.
+**Reply:** the title and link, whether it is a draft, what the reviewer should know, and what is left to the user.

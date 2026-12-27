@@ -47,8 +47,8 @@ export function reflect(store: string, config: Config, runId: string, backend: B
   }
   const retained = eligible.filter(trace => labels.get(traceKey(trace))?.decision !== 'drop');
   const dropped = eligible.length - retained.length;
-  for (const trace of pool.expired) log.push(`${trace.trace_id}: expired unknown`);
-  for (const trace of pool.superseded) log.push(`${trace.trace_id}: superseded by newer version`);
+  // Totals only: thousands of old versions, one line each, made the system journal drop other lines.
+  log.push(`expired: ${pool.expired.length}; superseded by a newer version: ${pool.superseded.length}`);
   const counts = [`Kept: ${retained.length}`, `Dropped: ${dropped}`, `Expired: ${pool.expired.length}`];
 
   const staging = join(store, reflectionFiles.staging);

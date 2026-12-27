@@ -36,4 +36,4 @@ Claude Code's auto memory is on by default. The longer you use it on a project, 
 
 ## Source
 
-From [Copybook](https://copybook.page/t/review-claude-code-auto-memory-against-your-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119414635485130801) on 8 Nov 2026, 473 saves as of 9 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/review-claude-code-auto-memory-against-your-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119414635485130801) on 8 Nov 2026, 475 saves as of 6 Dec 2026. For Claude Code.

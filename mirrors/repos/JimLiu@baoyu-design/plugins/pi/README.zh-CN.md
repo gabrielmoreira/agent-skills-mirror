@@ -41,7 +41,7 @@ pi install npm:pi-open-artifacts
 | 页面上的评论和请求 | 立刻送到拥有该作品的会话。你本人的话作为用户消息：Pi 空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为 `open-artifacts` 自定义消息交给模型，不会被当作你说的话；Pi 空闲时同样会被唤醒。会话关闭期间发来的消息，在你重新打开它（`pi --resume`）时送达。 |
 | 系统提示词 | 常驻的 Open Artifacts 提示词，作为 Pi 系统提示词里单独的 `<open_artifacts>` 一节。 |
 | Skill `open-artifacts` | 按 Pi 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/pi/`，启动时交给 Pi。用 `/skill:open-artifacts` 加载。 |
-| 命令 `/open-artifacts <类型> <要做什么>` | 带着你的要求运行这个 skill，并把已安装的类型作为补全。 |
+| 命令 `/open-artifacts <类型或模板> <要做什么>` | 带着你的要求运行这个 skill，并把已安装的类型和模板作为补全，类型在前。 |
 | 会话状态 | Pi 工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙。Pi 自己的 `write` 和 `edit` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 
 Pi 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览器里打开页面，agent 也会把 `view_url` 给你。

@@ -1,7 +1,7 @@
 # @openartifactsai/library-page
 
 The Open Artifacts library page as a React component: the list of artifacts (grid or list, search, filters by type,
-project, date and sharing), new artifacts from the type tiles, rename, pin, copy link, delete with undo, thumbnails, an
+project, date and sharing), new artifacts from the type tiles, rename, pin, duplicate, copy link, delete with undo, thumbnails, an
 update panel, the changelog, and the settings view (the sites artifacts are shared to, the send
 targets, model sources, access and limits, usage, types, the version and its updates). Three hosts mount it: the DSH plugin (`plugins/dsh`) in DSH's sidebar, bundled into
 its `lib/client.js`; Open Artifacts Desktop (`apps/desktop`) as its home tab, bundled into the window's page; and the
@@ -45,7 +45,7 @@ const store = createPageStore({ api, host, t });
 
 | Interface | Where it goes | What it is |
 | --- | --- | --- |
-| `PageApi` | `createPageStore({ api })`, `PageEnv.api` | The host's routes as functions: `list`, `open`, `preview`, `update` (title, pinned), `remove`, `restore`, `saveThumbnail`, `thumbnailUrl`, and `events` (library events; null where there are none), and optionally `importLink(link)` (a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai, from its link: see below) and `folders` (`FolderApi`, the library's folders: see below). `PageArtifact.folderId` names the folder an artifact is filed in. The answers are the `./library` shapes; a host's server makes them from the daemon's Library API with `artifactList`, `openAnswer`, `deleteAnswer`, `pageView` and `importedView`. |
+| `PageApi` | `createPageStore({ api })`, `PageEnv.api` | The host's routes as functions: `list`, `open`, `preview`, `update` (title, pinned), `remove`, `restore`, `saveThumbnail`, `thumbnailUrl`, and `events` (library events; null where there are none), and optionally `duplicate(id)` (copies an artifact and answers with the copy; without it a card's menu has no Duplicate), `importLink(link)` (a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai, from its link: see below) and `folders` (`FolderApi`, the library's folders: see below). `PageArtifact.folderId` names the folder an artifact is filed in, and `published.owner` whose artifact a local copy is when it is not the person's own. The answers are the `./library` shapes; a host's server makes them from the daemon's Library API with `artifactList`, `openAnswer`, `deleteAnswer`, `pageView` and `importedView`. |
 | `PageHost` | `createPageStore({ host })` | The app: `canCreate`, `create(type?, into?, start?, to?)` (start a session, empty or to make one of `type`; the host decides what it says to the agent; `into`: the folder whose page is on screen, with `PageApi.folders`, where a host that makes the artifact itself files it), optionally `targets` (who a start form can hand the artifact to, below under Use), `folderLink(id)` (a folder's link, for its Copy link; without it there is none), `away`, `pendingWindow`, `show(answer, pending, from?)` (show an opened artifact and remember the folder it opened from, when supplied), `copy`, `visible`, and optionally `capture` (take a thumbnail of a page) and `storage` (where the layout choice is kept). |
 | `Translate` | `createPageStore({ t })`, `PageEnv.t` | The page's words. `translator(lookup)` wraps the host's locale lookup and falls back to the page's own words for a key it does not know. |
 | `ExternalStore<SessionsSnapshot>` | `PageEnv.sessions` | The host's conversation list (`ids`, `byId[id].title`), for the session titles a card and the search show. `EMPTY_SESSIONS` is none. |
@@ -67,7 +67,7 @@ const store = createPageStore({ api, host, t });
 | `createSession` | `true` | The New menu's first item, **New session** (a session with no type). Off where `create` only makes an artifact of a type and starts no session, as on the daemon's own page: the menu then lists the types only. |
 | `tileGroups` | one row | `TileGroup[]` (`{ id, title, types }`): the type tiles in groups, each under its own heading, in the order `types` lists; a group's element carries `data-group="<id>"`. A type no group names goes at the end of the last group; a group with no installed type is left out. |
 | `headingTools` | none | A node the host puts first among the heading's tools (before filter and layout), such as a status button of its own. |
-| `cardActions` | none | The host's own items in each card's More menu, after Share: `{ id, label, icon?, run(artifact) }` (a desktop app's Show in Finder and Move To…). |
+| `cardActions` | none | The host's own items in each card's More menu, after Share: `{ id, label, icon?, for?(artifact), run(artifact) }` (a desktop app's Show in Finder and Move To…; a site's Keep a copy on your computer, `for` the artifacts the person may edit). |
 | `pinToSidebar` | `false` | With `PageApi.folders`: a folder's pin is a place in the host's sidebar, so its menu says **Pin to sidebar** / **Unpin from sidebar** instead of **Pin** / **Unpin**. |
 | `settingsSections` | `DEFAULT_SETTINGS_SECTIONS` | The settings view's sections, in order: a shared one by id (`sharing`, `send`, `models`, `access`, `usage`, `types`, `statistics`, `about`), or a host's own, `{ id, label, icon?, description?, render() }`, drawn with the `Settings*` blocks. |
 | `gallery` | `false` | With `PageEnv.settings` reaching this computer's daemon (its marketplaces): the **Templates** tab between Artifacts and Settings (see [Templates](#templates)), and and the home page's **Templates** shelf under the new tiles (installed templates, then the official ones not installed); the new tiles are then the built-in types only, ending with **Browse templates…** only while the shelf has nothing. The daemon's page, Desktop and DSH turn it on; a site's home page does not. |
@@ -81,9 +81,11 @@ With `PageApi.importLink`, **Import from link…**, the New menu's last item (af
 its own for it), opens a dialog for the link of an artifact shared to
 the web (its copy link `https://<share origin>/a/<id>/copy`, or the share page's own address), or of a design canvas,
 slide deck, design system or page shared on claude.ai (`https://claude.ai/artifact/<id>`, with or without its `#page-…` or `#slide-…` fragment), as the protocol's
-`importLinkKind` reads them (`sharedLinkIn` here). Make a copy calls `importLink(link)`, which sends `{ url }` to the
+`importLinkKind` reads them, or for an artifact's address on a site this computer is connected to
+(`https://<site>/a/art_…`, `artifactAddress`; `sharedLinkIn` here takes all of them, and `isHere` leaves out the library's own pages). Make a copy calls `importLink(link)`, which sends `{ url }` to the
 daemon's `artifacts.import` and answers the new artifact as `importedView` makes it (`ImportedArtifact`: `pageView`'s
-shape, with the daemon's `notes` when it sent any); the store then reloads the list, opens the copy as a card opens it,
+shape, with the daemon's `notes` when it sent any, `unlinked` when the copy of a site's artifact does not sync because the
+person may not edit it there, and `already` when it was here before: that one is not moved); the store then reloads the list, opens the copy as a card opens it,
 and says so in a notice. A copy that left something out (an upload claude.ai no longer has, or a page's capabilities and stored data) has `notes`, the
 daemon's own sentences: the dialog then stays open in a done state (`importDialog.done`: the copy and its notes) that
 says what was left out, its input off, its primary button **Open** (`openImported()`, which opens the copy and closes
@@ -97,7 +99,7 @@ chooses Make a copy. One copy runs at a time; the dialog may be closed meanwhile
 opened again, starts a new import. A failure says the page's words for the daemon's error code
 (`importFailure(error, t, link)`): the host's `importLink` throws a `RouteError` (from `./library`) whose `code` is the
 daemon's (`not_found`, `removed`, `copy_not_allowed`, `checksum_mismatch`, `too_large`, `type_missing`,
-`invalid_argument`, and for a claude.ai link `not_found` and `unsupported` in words of their own: `unsupported` names
+`invalid_argument`, for an artifact's address on a site `not_found`, `unauthorized` and `unsupported` in words of their own, and for a claude.ai link `not_found` and `unsupported` in words of their own: `unsupported` names
 the four kinds that copy and says how to bring over a Claude doc, sheet, whiteboard or dashboard, whose content stays on
 claude.ai), else its message is shown. When it closes, the keyboard goes back to the New button its menu hung from. In `PageActions`,
 `openImport(link?)`, `setImportLink`, `closeImport`, `importLink` and `openImported` run it; `PageState.importDialog`
@@ -261,7 +263,7 @@ prompt with the template's address and the language only. A language chosen in e
 (`languages.ts`); **Auto** clears the choice. See [Use it](../../docs/templates.md#use-it).
 
 Both sit in one frame (`components/StartFrame.tsx`): the template on the left, with the line that starts it from any
-conversation (`startCommand` in `start-command.ts`, following the form), the form on the right, and at the foot who takes
+conversation (`startCommand` in `start-command.ts`, following the form; a marketplace's template by its entry), the form on the right, and at the foot who takes
 the work (`components/StartTarget.tsx`) with one button. Who can be picked is the host's `PageHost.targets`
 (`choices()`, `models(adapter)`, `storage`), grouped by `startTargets` in `start-target.ts`: conversations already open,
 apps that start by themselves, apps opened with the message filled in, and Copy prompt. The form opens on the one used

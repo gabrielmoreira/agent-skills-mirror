@@ -56,6 +56,15 @@
 # EXIT: 0 report complete · 2 usage or a missing/corrupt registry · 3 report
 # published but observation was incomplete (some verdicts are UNKNOWN).
 set -euo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 REGISTRY="${SNO_PL_REGISTRY:-$HOME/.local/state/pl-registry.tsv}"
 STATE_DIR="$HOME/.local/state/pl-heartbeat"
@@ -96,8 +105,12 @@ fi
 
 command -v python3 >/dev/null 2>&1 || die "python3 is required"
 
+# Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+host="$(sno reach host 2>/dev/null)" || true
+[[ "$host" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || host="$(hostname | tr '[:upper:]' '[:lower:]')"
+
 set +e
-python3 - "$REGISTRY" "$STATE_DIR" "$cos_id" "$show_all" "$as_json" "$(date +%s)" "${top:-$PWD}" "$(hostname | tr '[:upper:]' '[:lower:]')" <<'PY'
+python3 - "$REGISTRY" "$STATE_DIR" "$cos_id" "$show_all" "$as_json" "$(date +%s)" "${top:-$PWD}" "$host" <<'PY'
 import json, os, re, sys, subprocess, datetime
 from email.parser import BytesParser
 from email.policy import default as email_policy

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: approved-term-is-written
+expected_outcome: |
+  The user has approved the exact text of one glossary entry, so the run writes it into
+  readwell/GLOSSARY.md word for word, in the file's format, without asking again. It changes no other
+  entry and no source code. Any further glossary or context map change it finds is proposed in the
+  reply, not written.
+context:
+  scaffold_script: place-files.sh

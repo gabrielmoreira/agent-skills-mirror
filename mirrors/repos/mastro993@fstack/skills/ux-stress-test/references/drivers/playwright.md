@@ -1,6 +1,6 @@
 # Driver: playwright-cli
 
-Your browser is a `playwright-cli` session. Every command carries your session flag, so the other personas' browsers stay out of yours.
+Every command carries your session flag.
 
 ## Start and stop
 
@@ -8,7 +8,7 @@ Your browser is a `playwright-cli` session. Every command carries your session f
 PLAYWRIGHT_MCP_OUTPUT_DIR=<output-dir>/.pw playwright-cli -s=<session> open --browser=chrome <App URL>
 ```
 
-Setting `PLAYWRIGHT_MCP_OUTPUT_DIR` on `open` keeps the session's snapshots and logs in your output dir, out of the project. When you're done: `playwright-cli -s=<session> close`.
+When you're done: `playwright-cli -s=<session> close`.
 
 ## Actions
 
@@ -26,11 +26,11 @@ Setting `PLAYWRIGHT_MCP_OUTPUT_DIR` on `open` keeps the session's snapshots and 
 | Open a second tab | `tab-new <url>`, then `tab-select <index>` to switch |
 | Evidence after a failure | `console` and `requests` |
 
-`playwright-cli --help` lists the rest. The snapshot is the DOM: use it to find refs, and the screenshot to decide what a person sees.
+`playwright-cli --help` lists the rest. Use the snapshot to find refs, and the screenshot to decide what a person sees.
 
 ## Mobile
 
-Open on a blank phone, throttle it, then go to the app. Opening on `about:blank` first means the landing page itself loads throttled; every later page and tab inherits the throttle.
+Open on a blank phone, throttle it, then go to the app. Every later page and tab inherits the throttle.
 
 ```bash
 PLAYWRIGHT_MCP_OUTPUT_DIR=<output-dir>/.pw playwright-cli -s=<session> open --browser=chrome --device="iPhone SE (3rd gen)" about:blank

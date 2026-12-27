@@ -27,12 +27,13 @@ This workflow analyzes protein sequences using InterProScan to identify function
 **Implementation:**
 
 ```python
+import os
 from datetime import timedelta
 
 ## Initialize client
 client = BioInfoToolsClient(
-    "https://scp.intern-ai.org.cn/api/v1/mcp/17/BioInfo-Tools",
-    "<your-api-key>"
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/17/BioInfo-Tools",
+    ""
 )
 
 if not await client.connect():

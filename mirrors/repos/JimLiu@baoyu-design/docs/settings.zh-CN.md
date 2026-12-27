@@ -101,7 +101,8 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 ### 你的文件
 
 `~/.agents/open-artifacts/settings.json`（设置了 `$OPEN_ARTIFACTS_HOME` 时是 `$OPEN_ARTIFACTS_HOME/settings.json`）保存你在
-这台电脑上对所有应用和项目的设置。里面只有你改过的内容。和作品位置有关的键：
+这台电脑上对所有应用和项目的设置。里面只有你改过的内容。把 Open Artifacts 做进自己产品的应用有它自己的主目录和自己的
+`settings.json`；这个应用决定的事（类型、市场、文件夹）优先于那个文件（[说明](integrating/host-app.zh-CN.md)）。和作品位置有关的键：
 
 | 键 | 默认 | 含义 |
 | --- | --- | --- |
@@ -111,7 +112,7 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 | `projects` | 不设 | 你对单个项目的设置，按项目文件夹：`{"~/code/shop": {"artifactsLocation": "home"}}`。由 `config set --local` 写入。这里的 `artifactsDir` 相对于项目的文件夹。 |
 
 其余的键（类型、信任的项目、站点、端口、运行时）各有自己的命令，见[自己做作品类型](custom-types.zh-CN.md)、
-[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)；`sharing`（作品分享到哪些站点、默认站点、是否允许分享到网上、自动分享）见
+[连接你的电脑和 Agent](connecting-agents.zh-CN.md) 和[运行时与更新](integrating/runtime.zh-CN.md)；`sharing`（作品分享到哪些站点、默认站点、是否允许分享到网上、自动分享、[本地副本](connecting-agents.zh-CN.md#什么时候同步)什么时候同步）见
 [把作品分享到网上](sharing.zh-CN.md#设置)；它取代的旧键 `share`、`cloud` 和 `remotes` 仍然会被读取。安装预设
 （`preset.json`）是另一回事：它在安装时给电脑指定站点，不设置这一页里的任何东西。
 
@@ -197,7 +198,9 @@ open-artifacts config set artifactsDir docs/artifacts --project   # 写进这个
 open-artifacts config unset artifactsLocation [--local | --project]
 ```
 
-- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），`orca.wakeIdleAgents`、`orca.wakeLine`，`language`（[界面语言](library.zh-CN.md)：`en`、`zh-CN`、`pt-BR` 或 `ko`），`statistics`（[匿名统计](statistics.zh-CN.md)：`on` 或 `off`），以及 `templateAttribution`（使用模板时是否在作品元信息中注明 Open Artifacts 模板与开源链接：`on` 或 `off`）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
+- **键：**`artifactsLocation`、`artifactsDir`、`homeWorkspace`、`serverPort`、`agentAccess`、`sharing.enabled`、`sharing.defaultSite`、`sharing.autoShare`、`sharing.sync`、`sharing.syncEvery`，旧的 `share.endpoint` 和 `share.enabled`（会写成取代它们的 `sharing` 键），`orca.wakeIdleAgents`、`orca.wakeLine`，`language`（[界面语言](library.zh-CN.md)：`en`、`zh-CN`、`pt-BR` 或 `ko`），`statistics`（[匿名统计](statistics.zh-CN.md)：`on` 或 `off`），以及 `templateAttribution`（使用模板时是否在作品元信息中注明 Open Artifacts 模板与开源链接：`on` 或 `off`）。`--project` 和 `--local` 只接受前两个。`sharing` 各键见[把作品分享到网上](sharing.zh-CN.md#设置)，`orca` 各键见[叫醒 Orca 终端里的 agent](#你的文件)；它们只有你自己的文件里才有。
+- **本地副本什么时候同步：**`sharing.sync` 是 `auto`（默认）或 `manual`；`sharing.syncEvery` 是 5 到 1440 之间的分钟数，0（默认）表示
+  不定时同步。它们针对你发布过的作品在[你电脑上的副本](connecting-agents.zh-CN.md#什么时候同步)。
 - **哪个项目：**当前文件夹所在的项目；`--workspace <dir>` 指定另一个。`--harness <name>` 让 `list` 和 `get` 按那个
   应用的会话来回答（`--harness claude-code`）。
 - `list` 给每个值一个 `source`：`local`（你，对这个项目）、`project`（项目的文件）、`user`（你）、`environment`、
@@ -694,7 +697,7 @@ ssh -N -L 4800:127.0.0.1:4800 you@server      # 在你的电脑上运行，然�
 open-artifacts doctor --harness claude-code      # 在项目里运行；--workspace <dir> 指定另一个文件夹
 ```
 
-它的检查里有五项和这一页有关：
+它的检查里有六项和这一页有关：
 
 | 检查 | 说明 |
 | --- | --- |
@@ -702,6 +705,7 @@ open-artifacts doctor --harness claude-code      # 在项目里运行；--worksp
 | `artifacts-location` | 这个应用在这个文件夹里的会话把新作品放在哪，是谁选的。位置是你的 Open Artifacts 文件夹、而这个应用只让 agent 写工作文件夹时（Claude Code、Codex、Copilot CLI、Cursor），给出警告和要加的设置。对 Claude Code 和 Codex，doctor 会读应用自己的设置（`~/.claude/settings.json` 和项目里的 `.claude/settings*.json`；`~/.codex/config.toml`），里面已经放行这个文件夹就报 ok；命令行上给的 `--add-dir` 它看不到。 |
 | `project-settings` | 项目的设置文件和它设了什么；有没被采用的键，或者文件不是 JSON 对象时给出警告；还有你对这个项目自己的设置。 |
 | `settings-projects` | 你的设置里 `projects` 的条目，文件夹已经不在了，或者不是用绝对路径命名的，给出警告。 |
+| `local-copies` | 你在每个站点的[本地副本](connecting-agents.zh-CN.md#你电脑上的副本)：从第一次同步到现在，有多少次同步带来或送出了改动，其中多少次两边都有改动，又有多少次要你来选。只在这台电脑上计数，不发到任何地方；经常要你选，就可以让它同步得勤一些（`sharing.syncEvery`）。 |
 | `media` | 语音、转写、图片、配乐、音效和视频各由谁来做，以及 providers 包在哪。某个来源的密钥来自一个这里没设的环境变量，或者绑定的连接器在 `connectors.json` 里没有或被关掉时，给出警告。它只读 `models.json` 和 `connectors.json`：不运行任何来源或连接器，什么都不发出去。 |
 
 它的 `home` 检查会说 0.23 之前的主目录是不是已经挪过来；旧目录还在用（两个目录都在，或者挪不动）时给出警告和

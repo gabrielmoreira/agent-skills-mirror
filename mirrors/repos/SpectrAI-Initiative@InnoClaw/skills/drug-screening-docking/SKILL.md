@@ -13,6 +13,7 @@ metadata:
 ### 1. MCP Server Definition
 
 ```python
+import os
 import json
 from contextlib import AsyncExitStack
 from mcp.client.streamable_http import streamablehttp_client
@@ -28,7 +29,7 @@ class DrugSDAClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": "<your-api-key>"}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -89,9 +90,10 @@ This workflow screens candidate molecules using drug-likeness and ADMET criteria
 **Implementation:**
 
 ```python
+import os
 ## Initialize clients for both Tool and Model servers
-tool_client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool")
-model_client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model")
+tool_client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool")
+model_client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model")
 
 if not await tool_client.connect() or not await model_client.connect():
     print("connection failed")

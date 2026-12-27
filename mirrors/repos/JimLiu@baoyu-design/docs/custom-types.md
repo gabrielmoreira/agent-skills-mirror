@@ -215,7 +215,11 @@ The same commands work on both (`types list`, `check`, `pack`, `install`…); `t
   (not mentioned in the prompt, and leaving the base to the agent when other start prompts name a `base`, so say in
   `SKILL.md` how to choose). You can also add an `id: "auto"` prompt (with no `base`) to give Auto a custom label. When
   no start prompt names a base, the start form asks for it, and the first is the default.
-- `gallery`, `author`, `license`, `homepage`: what lists of templates show of it.
+- `gallery`, `author`, `license`, `homepage`: what lists of templates show of it. `gallery.preview` is one to six
+  pictures, the first on its card. `gallery.pages` is the example page by page, in order (every slide of a deck, say; at
+  most 24 pictures, which may be the same files): the card goes through them under the pointer, and **Quick look** and
+  the details show them large. Without it, they show `preview`. Each is a `.webp`, `.png` or `.jpg` of at most 1 MiB;
+  a version of Open Artifacts from before `gallery.pages` leaves it out and shows `preview`.
 - `i18n`: its words in other languages, by language tag (`"zh-CN": {…}`): `name`, `title`, `summary`, `description`,
   `gallery` (`title`, `summary`, `tags`), `inputs` (each one's `label`, `placeholder`, `help` and `options` names, by
   input id) and `templates` (each start prompt's `name`, by id). The home page shows the ones of its language, falling
@@ -305,10 +309,18 @@ template's `openArtifacts.network`, and no capability beyond the template's. Onc
 open-artifacts unrestrict art_…
 ```
 
+The same holds for a **design** and a **design system** made with a template you did not write: the scripts in their
+artboards and component previews reach only the artifact's own files, the template's `openArtifacts.network` and Google
+Fonts, and cannot move the page elsewhere. You edit and export them as usual. Artifacts of these two types made
+before Open Artifacts had this rule are not restricted. Slides, docs, sheets and the other types run no code of a template.
+
 You can also ask an agent with [full access](settings.md#agent-permissions) to run this command after you review the page.
 Requests from other web pages are refused. A bar above the page lists the sites it may reach. **Lift restriction…** there (or in its card's
 More actions menu on the home page) asks you first. After you confirm, every local tab showing that page reloads
 without the restriction. The artifact's title menu and its card's More actions menu name the template it was made with.
+
+A synced copy of [an artifact someone shared with you](connecting-agents.md#an-artifact-someone-shared-with-you) runs
+restricted too, and reaches no other site. It cannot be lifted while the copy syncs.
 
 ### Start one from the home page
 
@@ -339,8 +351,8 @@ Every word of the type's on the form is its publisher's, shown as text, in the p
 
 **Copy prompt** beside that prompt copies it, filled in as far as it is, for any agent session: the agent makes the
 artifact with exactly that template. Files do not go with it, so attach them in the chat. **Or say it in any
-conversation** is the short way to say the same: `/open-artifacts <id> <material>`, then only what differs from the
-template's defaults.
+conversation** is the short way to say the same: `/open-artifacts <template> <material>`, then only what differs from
+the template's defaults. `<template>` is its id here, or `<id>@<marketplace>` for a marketplace's template.
 
 **Start** stays back until the required fields are filled in, then makes the artifact at once, owned by no session, with
 that same prompt, and hands it to who is picked under **Hand to**:
@@ -855,7 +867,9 @@ the install shows), its `SKILL.md` as plain text, the command that installs it, 
 - **Agents on the site.** An agent connected to the site's MCP sees the published types it may list beside the
   built-in ones (marked `source: "site"`, with `published_by` and a `third_party_notice`) and makes artifacts of them;
   their `SKILL.md` comes after a notice that it is the publisher's text. A delisted type takes no new artifacts. No
-  agent tool publishes, changes or unpublishes a type.
+  agent tool publishes, changes or unpublishes a type. `snapshot` of an artifact of one answers with a read-only page
+  address that works for 5 minutes, as for a page ([Remote MCP](connecting-agents.md#remote-mcp)); pictures are made on a
+  computer that has the artifact.
 
 ## Share an artifact of it to the web
 

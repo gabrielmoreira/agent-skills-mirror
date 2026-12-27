@@ -160,7 +160,7 @@ The Orca plugin's panel tests (`plugins/orca/test/panel.test.tsx`) need Orca ins
 `scripts/type-skills.test.mjs` (in `npm test`) keeps each built-in type's `SKILL.md` within its size budget and its
 `reference/` files reachable by name: see "What goes in `SKILL.md`" in [artifact-types.md](artifact-types.md).
 
-`examples/harness-node` and `examples/harness-stdio` (Python; skipped without `python3`) run against a real daemon in a
+`examples/harness-node`, `examples/host-app` and `examples/harness-stdio` (Python; skipped without `python3`) run against a real daemon in a
 temporary home as part of `npm test`. `open-artifacts doctor --harness <name> --session <id> --json` is the conformance
 run an agent app can put in its own CI (`docs/integrating/testing.md`).
 
@@ -253,6 +253,10 @@ The unit tests pass on Windows, and a new test has to as well. What usually brea
   the rest of the test running and leave out only that assertion (`if (process.platform !== 'win32') …`), or skip the
   one test with its reason (`{ skip: process.platform === 'win32' ? 'why' : false }`).
 - **Programs on the PATH.** A bare name finds only an `.exe`; npm's commands are `.cmd` files.
+- **Names under `localhost`.** Only browsers know `docs.type.localhost`. Ask `127.0.0.1` with `http.request` and that name
+  as the `Host` header (`fetch` does not let a caller set it).
+- **Time.** The runner can take several times as long: wait for a state (`until`), and give a period that must not end
+  during a test a minute, not 300 ms.
 - **Processes.** Windows shows no other process's environment, gives an orphan no new parent, ends a process without
   its children, and gives an ended process its exit code before it lets go of its files and its port. The desktop
   suite (`apps/desktop/test/lib/env.ts`) lists processes with PowerShell (`Win32_Process`), finds a test's daemon by

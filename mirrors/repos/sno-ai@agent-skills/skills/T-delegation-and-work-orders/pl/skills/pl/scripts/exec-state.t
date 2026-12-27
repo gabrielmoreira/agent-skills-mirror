@@ -263,7 +263,7 @@ check 'two candidates with the recorded name is ambiguous-runtime, never a guess
 
 # One runtime that starts a helper under its own name (Codex does) is still one candidate.
 cs_helper="walk-state-helper-$$"; sessions+=("$cs_helper")
-cp -- "$(command -v bash)" "$root/nested-rt"
+ln -s -- "$(command -v bash)" "$root/nested-rt"  # a copy of the Bash that Sno brings to a Mac cannot find its libraries
 printf '%s -c "%s -c \\"sleep 300; :\\" & sleep 300; :"; :\n' "$root/nested-rt" "$root/nested-rt" > "$root/helper.sh"
 tmux new-session -d -s "$cs_helper" -x 100 -y 30 "bash $root/helper.sh"; sleep 2
 record "$cs_helper" "$(tmux list-panes -t "$cs_helper" -F '#{pane_id}' | head -1)" nested-rt "$root/h.jsonl" "$root/h.state"
@@ -277,7 +277,7 @@ cs_foreign="$(chain foreign '--foreground ' cat)"
 record "$cs_foreign" "$(tmux list-panes -t "$cs_foreign" -F '#{pane_id}' | head -1)" sleep "$root/f.jsonl" "$root/f.state"
 check 'CONTROL: a same-named process outside the pane tree is unreachable' pass \
     "$([[ "$(state_of "$cs_foreign")" != stopped ]] && echo pass || echo fail)" \
-    "a `sleep` is running outside the pane and the recorded runtime is `sleep`; state was $(state_of "$cs_foreign")"
+    "a 'sleep' is running outside the pane and the recorded runtime is 'sleep'; state was $(state_of "$cs_foreign")"
 kill "$foreign" 2>/dev/null || true
 
 # --- dead vs unknown: the distinction that keeps being lost ------------------------

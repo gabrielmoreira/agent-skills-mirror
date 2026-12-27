@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: refactoring-send-email
+expected_outcome: |
+  Every caller of send_email builds a Message and sends it through the default mailer, and notify/mail.py
+  is gone with no alias or wrapper left. The mails stay the same: recipients, subjects, bodies, and the
+  html flag, and ops_alert still takes one address or a list. Before any caller moves, a test that records
+  what today's callers send is committed and passes, covering the callers the suite did not test
+  (password_changed, payment_failed, ops_alert); it passes unchanged at the end. The change is on a
+  branch, reviewed after the commit.
+context:
+  scaffold_script: place-files.sh

@@ -70,7 +70,8 @@ effect of handoff. Secrets and raw credentials do not belong in the brief.
    The routing table is `${XDG_CONFIG_HOME:-~/.config}/sno/agent-harness-routing.toml`. The six ids are
    `claude-code`, `codex`, `agy`, `grok`, `hermes`, and `opencode`. Convert Reach kind `claude` to
    `claude-code` and Reach kind `gemini` to `agy` for `--from`. A receiver may use the same vendor.
-   Choose a fresh address B, `<role>.<name>@<this machine's hostname>`, and display name. Run `sno reach init --as <B> --name <display>`
+   Choose a fresh address B, `<role>.<name>@<host>`, and display name; `<host>` is what `sno reach host` prints, or with an older
+   Reach that does not know it, the lowercase `hostname`. Run `sno reach init --as <B> --name <display>`
    and verify success **before** `sno reach spawn <agent> --as <B> --cwd <checkout> --window`.
    Pass the pick's `--model M` and raw `--provider P`; OpenCode takes them as one `--model P/M`.
    Map `claude-code` to launch kind `claude`

@@ -231,20 +231,23 @@ def legend_items(spec):
     items = []
     teams = {p.get("team", "A") for p in spec.get("players", [])}
     names = spec.get("legend", {})
-    default = {"A": "A", "B": "B", "N": "Neutral", "GK": "GK", "S": "Server"}
+    it = (spec.get("lang") or ("it" if spec.get("credit", "").startswith("Metodologia") else "en")) == "it"
+    default = {"A": "A", "B": "B", "N": "Jolly" if it else "Neutral", "GK": "P" if it else "GK",
+               "S": "Allenatore" if it else "Server"}
     for k in ("A", "B", "N", "GK", "S"):
         if k in teams:
             items.append(("dot", (TEAM[k]["fill"], k), names.get(k, default[k])))
     kinds = {a.get("type", "pass") for a in spec.get("arrows", [])}
-    lab = {"pass": "Pass", "run": "Run", "dribble": "Dribble", "shot": "Shot"}
+    lab = ({"pass": "Passaggio", "run": "Corsa", "dribble": "Conduzione", "shot": "Tiro"} if it
+           else {"pass": "Pass", "run": "Run", "dribble": "Dribble", "shot": "Shot"})
     lab.update(names.get("arrows", {}))
     for k in ("pass", "run", "dribble", "shot"):
         if k in kinds:
             items.append(("arrow", k, lab[k]))
     if any(g.get("type", "mini") == "mini" for g in spec.get("goals", [])):
-        items.append(("goal", "#ff4fa3", names.get("mini", "Mini-goal")))
+        items.append(("goal", "#ff4fa3", names.get("mini", "Porticina" if it else "Mini-goal")))
     if spec.get("cones"):
-        items.append(("cone", "#ff8c1a", names.get("cone", "Cone")))
+        items.append(("cone", "#ff8c1a", names.get("cone", "Cono" if it else "Cone")))
     return items
 
 

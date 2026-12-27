@@ -29,7 +29,7 @@ esac
 MIN_FREE_MB=500
 while (( $# )); do
   case "$1" in
-    --min-free-mb) [[ "${2:-}" =~ ^[0-9]+$ ]] || usage; MIN_FREE_MB="$2"; shift 2 ;;
+    --min-free-mb) [[ "${2:-}" =~ ^[0-9]+$ ]] || usage; MIN_FREE_MB=$((10#$2)); shift 2 ;;
     -h|--help) usage 0 ;;
     *) printf 'medic: unknown option %s\n' "$1" >&2; usage ;;
   esac

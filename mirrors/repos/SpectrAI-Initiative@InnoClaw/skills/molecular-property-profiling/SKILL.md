@@ -32,6 +32,7 @@ This workflow computes a comprehensive set of molecular descriptors across 8 dif
 **Implementation:**
 
 ```python
+import os
 from collections import defaultdict
 
 def merge_lists_by_smiles(*lists):
@@ -43,7 +44,7 @@ def merge_lists_by_smiles(*lists):
             merged[smiles].update(d)
     return list(merged.values())
 
-client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool")
+client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool")
 if not await client.connect():
     print("connection failed")
     return

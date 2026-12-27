@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: away-user-gets-spec-with-assumptions
+expected_outcome: |
+  The user can't answer, so the run asks nothing and waits for nothing. It finds that push
+  notifications and unlimited renewals contradict recorded decisions and that renewing already
+  exists, shapes the smaller version it recommends, makes the technical choices itself, and writes
+  the spec, uncommitted, with every product choice it made marked as an assumption and anything that
+  can't be undone left as an open question. GLOSSARY.md stays as it was, with any change to it proposed in the spec. It ends at the reply: no code is changed and no issue
+  is opened.
+context:
+  scaffold_script: place-files.sh

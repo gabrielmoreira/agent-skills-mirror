@@ -63,6 +63,7 @@
 | [MCP 事件](integrating/mcp-events.zh-CN.md) | 把反馈以 `artifact.feedback` 事件推给 MCP 客户端（Beta）：轮询、流，站点上还有 webhook。 |
 | [在你的界面里显示页面](integrating/embedding.zh-CN.md) | 框架与顶层视图、允许的源、Shell 的请求、缩略图。 |
 | [远程类型](integrating/remote-types.zh-CN.md) | 页面在另一台电脑上的类型。 |
+| [把 Open Artifacts 做进你的产品](integrating/host-app.zh-CN.md) | 你的产品把它当成自己的来提供：只开放部分类型、自己的市场和预装模板、在你的页面里安装（`oa.templates`），Agent 通过你的应用来问用户。 |
 | [运行时与更新](integrating/runtime.zh-CN.md) | 随应用附带运行时、哪一份会启动、更新策略。 |
 | [非 JavaScript 应用](integrating/non-node.zh-CN.md) | stdio 桥，附 Python 示例。 |
 | [替页面调用模型](integrating/sampling.zh-CN.md) | 让你的应用成为页面的模型来源：`sample.create`，用你自己的模型一次答一轮。 |

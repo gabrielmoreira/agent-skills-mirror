@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `doorlessai/explainer-video` — 26 default patterns, 2 followed patterns, 14 file(s) materialized.
+Mirror of `doorlessai/explainer-video` — 26 default patterns, 2 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `doorlessai/explainer-video` — 26 default patterns, 2 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 14 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,19 +61,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`skills/explainer-video/references/audio-tts-guide.md`](skills/explainer-video/references/audio-tts-guide.md) |
-| 3 | ✓ | [`skills/explainer-video/references/director-playbook.md`](skills/explainer-video/references/director-playbook.md) |
-| 4 | ✓ | [`skills/explainer-video/references/dual-aspect-qa.md`](skills/explainer-video/references/dual-aspect-qa.md) |
-| 5 | ✓ | [`skills/explainer-video/references/retention-hooks.md`](skills/explainer-video/references/retention-hooks.md) |
-| 6 | ✓ | [`skills/explainer-video/references/style-catalog.md`](skills/explainer-video/references/style-catalog.md) |
-| 7 | ✓ | [`skills/explainer-video/references/thumbnails.md`](skills/explainer-video/references/thumbnails.md) |
-| 8 | ✓ | [`skills/explainer-video/scripts/quick-render.sh`](skills/explainer-video/scripts/quick-render.sh) |
-| 9 | ✓ | [`skills/explainer-video/scripts/thumbnail-jpeg.swift`](skills/explainer-video/scripts/thumbnail-jpeg.swift) |
-| 10 | ✓ | [`skills/explainer-video/scripts/thumbnail.mjs`](skills/explainer-video/scripts/thumbnail.mjs) |
-| 11 | ✓ | [`skills/explainer-video/scripts/thumbnail.test.mjs`](skills/explainer-video/scripts/thumbnail.test.mjs) |
-| 12 | ✓ | [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md) |
-| 13 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| 14 | → | [`styles/INDEX.md`](styles/INDEX.md) |
+| 2 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
+| 3 | ✓ | [`skills/explainer-video/references/audio-tts-guide.md`](skills/explainer-video/references/audio-tts-guide.md) |
+| 4 | ✓ | [`skills/explainer-video/references/director-playbook.md`](skills/explainer-video/references/director-playbook.md) |
+| 5 | ✓ | [`skills/explainer-video/references/dual-aspect-qa.md`](skills/explainer-video/references/dual-aspect-qa.md) |
+| 6 | ✓ | [`skills/explainer-video/references/retention-hooks.md`](skills/explainer-video/references/retention-hooks.md) |
+| 7 | ✓ | [`skills/explainer-video/references/style-catalog.md`](skills/explainer-video/references/style-catalog.md) |
+| 8 | ✓ | [`skills/explainer-video/references/thumbnails.md`](skills/explainer-video/references/thumbnails.md) |
+| 9 | ✓ | [`skills/explainer-video/scripts/quick-render.sh`](skills/explainer-video/scripts/quick-render.sh) |
+| 10 | ✓ | [`skills/explainer-video/scripts/thumbnail-jpeg.swift`](skills/explainer-video/scripts/thumbnail-jpeg.swift) |
+| 11 | ✓ | [`skills/explainer-video/scripts/thumbnail.mjs`](skills/explainer-video/scripts/thumbnail.mjs) |
+| 12 | ✓ | [`skills/explainer-video/scripts/thumbnail.test.mjs`](skills/explainer-video/scripts/thumbnail.test.mjs) |
+| 13 | ✓ | [`skills/explainer-video/SKILL.md`](skills/explainer-video/SKILL.md) |
+| 14 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 15 | → | [`styles/INDEX.md`](styles/INDEX.md) |
 
 ---
 

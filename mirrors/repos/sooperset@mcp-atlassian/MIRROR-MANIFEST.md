@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sooperset/mcp-atlassian` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `sooperset/mcp-atlassian` — 26 default patterns, 5 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `sooperset/mcp-atlassian` — 26 default patterns, 0 followed patterns
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 3 |
+| Followed pats | 5 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,11 @@ Mirror of `sooperset/mcp-atlassian` — 26 default patterns, 0 followed patterns
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `docs/migration-v1.md`
+- `SECURITY.md`
+- `tests/README.md`
+- `tests/integration/README.md`
 
 ## File Index
 
@@ -62,6 +66,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 5 | → | [`docs/migration-v1.md`](docs/migration-v1.md) |
+| 6 | → | [`SECURITY.md`](SECURITY.md) |
+| 7 | → | [`tests/integration/README.md`](tests/integration/README.md) |
+| 8 | → | [`tests/README.md`](tests/README.md) |
 
 ---
 

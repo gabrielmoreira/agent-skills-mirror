@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `AIPexStudio/AIPex` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
+Mirror of `AIPexStudio/AIPex` — 26 default patterns, 1 followed patterns, 8 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `AIPexStudio/AIPex` — 26 default patterns, 0 followed patterns, 7 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 7 |
+| Followed pats | 1 |
+| Files         | 8 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `AIPexStudio/AIPex` — 26 default patterns, 0 followed patterns, 7 fi
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `DEVELOPMENT.md`
 
 ## File Index
 
@@ -66,6 +66,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`packages/browser-runtime/src/skill/built-in/wcag22-a11y-audit/SKILL.md`](packages/browser-runtime/src/skill/built-in/wcag22-a11y-audit/SKILL.md) |
 | 6 | ✓ | [`skill/references/tools-reference.md`](skill/references/tools-reference.md) |
 | 7 | ✓ | [`skill/SKILL.md`](skill/SKILL.md) |
+| 8 | → | [`DEVELOPMENT.md`](DEVELOPMENT.md) |
 
 ---
 

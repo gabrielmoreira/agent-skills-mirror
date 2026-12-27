@@ -51,6 +51,10 @@ def nonempty_strings(value: Any) -> bool:
     return isinstance(value, list) and bool(value) and all(nonempty_string(item) for item in value)
 
 
+def one_of(value: Any, choices: set[str]) -> bool:
+    return isinstance(value, str) and value in choices
+
+
 def section_content(text: str, heading: str) -> str:
     match = re.search(
         rf"^## {re.escape(heading)}\s*$\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL
@@ -82,9 +86,9 @@ def validate_handoff(handoff: dict[str, Any], errors: list[str]) -> None:
             if not isinstance(item, dict):
                 continue
             require(nonempty_string(item.get("claim")), f"constraint {index} claim is empty", errors)
-            require(item.get("classification") in CONSTRAINT_CLASSES, f"constraint {index} classification is invalid", errors)
+            require(one_of(item.get("classification"), CONSTRAINT_CLASSES), f"constraint {index} classification is invalid", errors)
             require(nonempty_string(item.get("evidence")), f"constraint {index} evidence is empty", errors)
-            require(item.get("state") in PREMISE_STATES, f"constraint {index} state is invalid", errors)
+            require(one_of(item.get("state"), PREMISE_STATES), f"constraint {index} state is invalid", errors)
 
     premises = handoff.get("premises")
     require(isinstance(premises, list) and bool(premises), "premises must be non-empty", errors)
@@ -94,14 +98,14 @@ def validate_handoff(handoff: dict[str, Any], errors: list[str]) -> None:
             if not isinstance(item, dict):
                 continue
             require(nonempty_string(item.get("claim")), f"premise {index} claim is empty", errors)
-            require(item.get("state") in PREMISE_STATES, f"premise {index} state is invalid", errors)
+            require(one_of(item.get("state"), PREMISE_STATES), f"premise {index} state is invalid", errors)
             require(nonempty_string(item.get("challenge")), f"premise {index} challenge is empty", errors)
             require(nonempty_string(item.get("result")), f"premise {index} result is empty", errors)
 
     selected = handoff.get("selected_direction")
     require(isinstance(selected, dict), "selected_direction must be an object", errors)
     if isinstance(selected, dict):
-        require(selected.get("disposition") in DISPOSITIONS, "selected disposition is invalid", errors)
+        require(one_of(selected.get("disposition"), DISPOSITIONS), "selected disposition is invalid", errors)
         require(nonempty_string(selected.get("recommendation")), "selected recommendation is empty", errors)
         require(nonempty_strings(selected.get("falsifiers")), "selected falsifiers must be non-empty", errors)
         split_outcomes = selected.get("split_outcomes")
@@ -141,7 +145,7 @@ def validate_handoff(handoff: dict[str, Any], errors: list[str]) -> None:
                 continue
             require(nonempty_string(item.get("source")), f"research item {index} source is empty", errors)
             require(nonempty_string(item.get("finding")), f"research item {index} finding is empty", errors)
-            require(item.get("status") in RESEARCH_STATES, f"research item {index} status is invalid", errors)
+            require(one_of(item.get("status"), RESEARCH_STATES), f"research item {index} status is invalid", errors)
 
     calibration = handoff.get("calibration")
     require(isinstance(calibration, dict), "calibration must be an object", errors)
@@ -160,6 +164,8 @@ def validate(path: Path) -> list[str]:
     errors: list[str] = []
     try:
         text = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return [f"{path} cannot be read as UTF-8"]
     except OSError as error:
         return [str(error)]
 

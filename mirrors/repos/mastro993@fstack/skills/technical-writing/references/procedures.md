@@ -1,7 +1,5 @@
 # Procedures and warnings
 
-A procedure is read one step at a time, often while the reader types. Each step holds one action, in the order the reader does it, in the controlled, neutral tone of the main rules.
-
 ## Steps
 
 Hard rules:
@@ -39,7 +37,7 @@ Result:           The command returns <result>. / You see <result>.
 
 ## Example
 
-This procedure follows every rule above:
+This procedure follows the rules:
 
 ```md
 ## Rotate the signing key

@@ -1,14 +1,16 @@
-# B6 after installation: make the requested film
+# Legacy B6 painted-world production
+
+For new stories, start with [Studio 62](b6-studio.md). This guide and its Python examples require `b6-production-v1` in `project.json`. If the renderer is `b6-studio-62`, keep the project intact and follow the Studio guide.
 
 先看所选模式的 `source_policy`。用生图模型制作的素材必须保留[结果与参考图记录](b-art-results.md)，再按当前模式核对画面。
 
 The user's outcome is a new film at the demonstrated drawing/animation quality. A gallery, prompt collection, copied asset folder or successful re-encode of V90 is not that outcome. Treat the Skill as an agent-operated production workflow: the user supplies the topic/story, duration and format; the agent performs planning, asset preparation, binding, animation, sound, inspection and delivery. Do not ask the user to fill project JSON or manually assemble the engine.
 
-## Default route
+## Set up the legacy engine
 
 > **Cross-platform `@RicksClips3000` YouTube replication guardrails (Claude Code / Antigravity / OpenCode / Codex):** Before generating brand-new B6 stories via an external image API, read [B6 & B8 cross-platform YouTube replication](b6-b8-cross-platform-production.md) and `scripts/b6_b8_youtube_stage_engine.py`: use `--size 2K` (APIMart defaults to `gpt-image-2.6-sunburst`, or optional `nano-banana-3`) persistent 2D hand-inked matte gouache stages + `StageCamera25D` hyperbolic multi-plane accordion camera (`0.95x ↔ 2.25x` intra-scene whip push-ins, pull-backs, and whip-pans over foreground tables inside the same stage rather than static medium plates or detached macro B-roll), generate closed-contour coats (`NO armholes/arms/legs`), composite rotation-safe chin-anchored meme heads (`paste_anchored_sprite`) ABOVE Sample-1 `#2B1D19` stick-arms, and render background signs (`POLICE`) deterministically onto blank lanterns.
 
-Resolve the requested ratio through the [installed workflow](b-style-installed-workflow.md) first. The `16:9` commands below illustrate landscape only; for portrait, use the query's `9:16` arguments consistently through initialization, preview, review, approval and full render. Each ratio needs its own authored plans and evidence.
+Resolve the requested ratio through the [installed workflow](b-style-installed-workflow.md) first. For this engine, add `--engine legacy` to standalone `workflow`, `style-check` and `caption-check` commands. The `16:9` commands below illustrate landscape only; for portrait, use the query's `9:16` arguments consistently through initialization, preview, review, approval and full render. Each ratio needs its own authored plans and evidence.
 
 B6 defaults to the user-approved bundled **Archivo Black** caption font, preserving the established caption geometry, outline, raster and phrase switching. New-story production does not require Arial or Arial Black. Initialization records the actual project font and provenance. Locally installed original fonts remain optional for historical V90 typography reproduction; see the [V90 recipe](b6-hong-kong-v90.md).
 
@@ -16,11 +18,11 @@ Read the [Sample 1 detailed acceptance matrix](b6-sample-1-acceptance.md), B6's 
 
 **Portrait (9:16) works best. The strict primary standard is Sample 1's portrait Eiffel V44**, installed in full at `assets/b6/reference/eiffel-portrait-v44.mp4`. `assets/b6/style-standard.json` locks its hash, relative limb stroke, brushwork, light and animation criteria. The initializer copies that standard to `quality-target.json` and the exact portrait movie into the new project, including when the requested output is landscape. Match arm thickness at comparable views and the same head width; do not inherit Sample 2's finer line weight. The installed `assets/b6/reference/hong-kong-v90-20s.mp4` is secondary binding/engineering evidence. The landscape Eiffel example can inform format adaptation but does not replace the primary portrait standard. Do not rely on an outer repository gallery path after installation. Reference clips are comparison material, never footage pasted into the new film.
 
-The normal B6 initializer now copies the **complete V90 painted engine** into a new authoring project:
+The legacy B6 initializer copies the **complete V90 painted engine** into a new authoring project.
 
 ```bash
-node scripts/autopilot.mjs doctor --style B6
-node scripts/autopilot.mjs init /absolute/new-story --style B6 --ratio 16:9
+node scripts/autopilot.mjs doctor --style B6 --engine legacy
+node scripts/autopilot.mjs init /absolute/new-story --style B6 --ratio 16:9 --engine legacy
 ```
 
 The agent handles environment setup as well: Node 20+, FFmpeg/FFprobe, the Skill's locked npm dependencies, and Python 3.9+ with NumPy/Pillow/OpenCV. Use `npm ci` in the installed Skill if its Node dependencies are absent. For missing Python packages, use a project virtual environment and the bundled `assets/b6/hong-kong-v90/requirements.txt`; select that interpreter through `B6_PYTHON` or `--python`. Run the B6-specific doctor again after setup. Follow the host's installation/network permissions, but do not send the user away to assemble the renderer or diagnose package imports. The isolated-install test still relies on an available compatible runtime; it does not imply a Skill folder bundles Node, Python or FFmpeg binaries.
@@ -126,7 +128,7 @@ Only when explicitly testing the runtime, in a fresh initialized **16:9** diagno
 Keep these three results separate:
 
 - **Package completeness:** a clean directory renders V90 without reading old workspace media.
-- **Reusable authoring:** a different duration/order/camera works through the installed default authoring entry, with current drawing/rig checks and original-speed supplied audio. Reusing existing actions does not prove arbitrary new-action fitting.
+- **Reusable authoring:** a different duration/order/camera works through the installed legacy authoring entry, with current drawing/rig checks and original-speed supplied audio. Reusing existing actions does not prove arbitrary new-action fitting.
 - **New-story quality:** a new brief produces its own character/setting as needed, correct native staging, calibrated actions, actual sound and a visually accepted preview. The Skill must do this work, not merely claim that the first two results guarantee it.
 
 The local V90 package currently establishes a 16:9 reference performance. Portrait composition, unseen characters and unseen actions require their own tests. Missing provider access/artwork or an untested native plan must be stated accurately; never silently degrade the output. Do not describe the module as universal, one-click guaranteed quality until that claim has actually passed independent new-brief tests.

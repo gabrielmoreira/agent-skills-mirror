@@ -166,6 +166,8 @@ In a new session, try one of these prompts.
 /open-artifacts page a team lunch poll that remembers every vote
 ```
 
+A template goes in the same place: `/open-artifacts podcast-digest@open-artifacts <link>` ([templates](docs/templates.md#use-it)).
+
 The plugin adds the `Artifact`, `ArtifactData` and `ArtifactComments` MCP tools, the skill, and hooks that bring
 page comments back into the session. Doubao Work's plugin is the skill alone: its agent runs the command line, and
 after you send comments you tell it to check them. How each app gets comments back, and what was tested in each, is in
@@ -318,7 +320,7 @@ See [desktop release setup](apps/desktop/RELEASING.md).
 | Path | Contents |
 |---|---|
 | `artifact-types/` | The nine types as skills: `SKILL.md`, `reference/`, `artifact-type.json` (`page` has no editor or CLI of its own). |
-| `skills/open-artifacts/` | The one `/open-artifacts <type>` skill; `vendor/` (built) carries the daemon. |
+| `skills/open-artifacts/` | The one `/open-artifacts <type or template>` skill; `vendor/` (built) carries the daemon. |
 | `plugins/` | The skill packaged per agent app, with hooks and MCP config ([README](plugins/README.md)). |
 | **Platform** | |
 | `packages/daemon` | The `open-artifacts` daemon: type registry, artifact library, agent tools, MCP, wake routing, the Harness API. |

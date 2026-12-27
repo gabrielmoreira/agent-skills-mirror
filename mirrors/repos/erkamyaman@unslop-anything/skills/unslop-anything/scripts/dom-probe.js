@@ -7,17 +7,36 @@
 (function (g) {
   var CONTROLS = "button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=switch],[tabindex]:not([tabindex='-1'])";
   var SEMANTIC = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL|OPTION)$/;
-  var VOCAB = /\bQ-\d+\b|\bTBD\b|\bTODO\b|lorem ipsum|\bassumption\b|\bmock-?up\b/i;
+  var VOCAB = /\bQ-\d+\b|\bTBD\b|lorem ipsum|\bassumption\b|\bmock-?up\b/i;
+  // a note is written TODO; "todo" is a word in any task app
+  var NOTE = /\bTODO\b/;
+
+  // Headless UI and MUI open a dialog without <dialog>, and a closed one can stay in the page
+  function openModal(doc) {
+    var found = doc.querySelectorAll ? [].slice.call(doc.querySelectorAll("[aria-modal=true]")) : [];
+
+    return found.filter(function (e) {
+      var r = e.getBoundingClientRect(), s = g.getComputedStyle(e);
+      if(doc.elementFromPoint) {
+        var mid = function (a, b, max) { return Math.min(Math.max((a + b) / 2, 0), max - 1); };
+
+        return e.contains(doc.elementFromPoint(mid(r.left, r.right, g.innerWidth), mid(r.top, r.bottom, g.innerHeight)));
+      }
+
+      return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
+    }).pop();
+  }
 
   function probe(options) {
     var o = options || {};
     var doc = g.document;
-    var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || doc.body;
+    var root = (o.root && doc.querySelector(o.root)) || doc.querySelector("dialog[open]") || openModal(doc) || doc.body;
     var min = o.minTarget || 24;
     var words = (o.vocab || []).map(function (w) { return String(w).trim().toLowerCase(); }).filter(Boolean);
     var cs = function (e) { return g.getComputedStyle(e); };
     var box = function (e) { return e.getBoundingClientRect(); };
-    var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
+    // checkVisibility knows about a closed <details>, whose content keeps its box
+    var vis = function (e) { var r = box(e), s = cs(e); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none" && (!e.checkVisibility || e.checkVisibility()); };
     var all = function (sel) { return [].slice.call(root.querySelectorAll(sel)).filter(vis); };
     var label = function (e) { var c = e.className && typeof e.className === "string" ? e.className.trim() : ""; return e.tagName.toLowerCase() + (c ? "." + c.split(/\s+/)[0] : ""); };
     var hiddenIn = function (n, stop) {
@@ -27,6 +46,20 @@
       }
       return false;
     };
+    // the text a screen reader gets: an icon font's <span aria-hidden="true">close</span> is not in it
+    var said = function (n) {
+      if(!n.childNodes) {
+        return n.textContent;
+      }
+
+      return [].map.call(n.childNodes, function (c) {
+        if(c.nodeType === 3) {
+          return c.nodeValue;
+        }
+
+        return c.nodeType === 1 && !hiddenIn(c, n) ? said(c) : "";
+      }).join("");
+    };
     var name = function (e) {
       var ids = (e.getAttribute("aria-labelledby") || "").match(/\S+/g) || [];
       var referencedName = ids.map(function (id) {
@@ -35,24 +68,71 @@
       }).filter(Boolean).join(" ");
       var tag = e.tagName, type = (e.getAttribute("type") || "").toLowerCase();
       // an input's typed value or a select's option text is not its name; only button-like inputs use value, image inputs use alt
-      var own = tag === "SELECT" || tag === "TEXTAREA" ? "" : tag === "INPUT" ? (/^(button|submit|reset)$/.test(type) ? e.value : type === "image" ? e.getAttribute("alt") : "") : e.textContent;
+      var own = tag === "SELECT" || tag === "TEXTAREA" ? "" : tag === "INPUT" ? (/^(button|submit|reset)$/.test(type) ? e.value : type === "image" ? e.getAttribute("alt") : "") : said(e);
       var tr = function (v) { return (v || "").trim(); };
       var named = tr(e.getAttribute("aria-label")) || referencedName || tr(own) || tr(e.getAttribute("title")) || (e.labels && e.labels[0] && tr(e.labels[0].textContent)) || "";
-      if (named || !e.querySelectorAll) return named;
-      return [].slice.call(e.querySelectorAll("img[alt]")).map(function (i) {
-        return hiddenIn(i, e) ? "" : (i.getAttribute("alt") || "").trim();
+      // an option's label is not the name of its select
+      if(named || !e.querySelectorAll || tag === "SELECT") {
+        return named;
+      }
+
+      return [].slice.call(e.querySelectorAll("img[alt],[aria-label]")).map(function (i) {
+        return hiddenIn(i, e) ? "" : tr(i.getAttribute("aria-label")) || tr(i.getAttribute("alt"));
       }).filter(Boolean).join(" ");
     };
 
-    var controls = all(CONTROLS);
+    // Radix keeps a native input for forms behind its checkbox and select, and a closed drawer is often inert
+    var unheard = function (e) { return !!e.closest && e.getAttribute("tabindex") === "-1" && !!e.closest("[aria-hidden=true]"); };
+    var offLimits = function (e) {
+      if(!e.closest) {
+        return false;
+      }
+
+      // a modal dialog still works inside an inert page
+      var inert = e.closest("[inert]");
+      if(inert && !inert.contains(root)) {
+        return true;
+      }
+
+      var r = box(e);
+
+      return unheard(e) && (cs(e).pointerEvents === "none" || (r.width <= 1 && r.height <= 1));
+    };
+    var controls = all(CONTROLS).filter(function (e) { return !offLimits(e); });
     var R = { viewport: [g.innerWidth, g.innerHeight], controls: controls.length };
-    R.noName = controls.filter(function (e) { return !name(e); }).map(function (e) { return e.outerHTML.slice(0, 100); });
+    R.noName = controls.filter(function (e) { return !unheard(e) && !name(e); }).map(function (e) { return e.outerHTML.slice(0, 100); });
     var inText = function (e) {
       var p = e.parentElement;
       return e.tagName === "A" && !!p && [].some.call(p.childNodes || [], function (c) { return c.nodeType === 3 && c.nodeValue.trim() !== ""; });
     };
-    R.small = controls.filter(function (e) { var r = box(e); return (r.width < min || r.height < min) && !inText(e); })
-      .map(function (e) { var r = box(e); return name(e).slice(0, 24) + " " + Math.round(r.width) + "x" + Math.round(r.height); });
+    var reach = function (e, r) {
+      return ["::before", "::after"].reduce(function (area, side) {
+        var s = g.getComputedStyle(e, side), base = e;
+        if(s.position !== "absolute" || s.content === "none" || s.display === "none" || s.pointerEvents === "none") {
+          return area;
+        }
+
+        while(base.parentElement && cs(base).position === "static") {
+          base = base.parentElement;
+        }
+
+        var left = box(base).left + base.clientLeft + parseFloat(s.left);
+        var top = box(base).top + base.clientTop + parseFloat(s.top);
+        var right = box(base).left + base.clientLeft + base.clientWidth - parseFloat(s.right);
+        var bottom = box(base).top + base.clientTop + base.clientHeight - parseFloat(s.bottom);
+        var covers = left <= r.left + 1 && top <= r.top + 1 && right >= r.right - 1 && bottom >= r.bottom - 1;
+
+        return covers ? { width: right - left, height: bottom - top } : area;
+      }, r);
+    };
+    // a visually hidden input (sr-only) is not the target, the label drawn for it is
+    var aim = function (e) {
+      var r = box(e), l = r.width <= 1 && r.height <= 1 && e.labels && e.labels[0];
+
+      return l && l.getBoundingClientRect ? box(l) : reach(e, r);
+    };
+    R.small = controls.filter(function (e) { var r = aim(e); return (r.width < min || r.height < min) && (r.width > 1 || r.height > 1) && !inText(e); })
+      .map(function (e) { var r = aim(e); return name(e).slice(0, 24) + " " + Math.round(r.width) + "x" + Math.round(r.height); });
     R.positiveTabindex = all("[tabindex]").filter(function (e) { return parseInt(e.getAttribute("tabindex"), 10) > 0; }).length;
     // a decorative role, aria-hidden or another accessible name is as good as an alt, like the img-no-alt rule
     R.imgNoAlt = all("img").filter(function (e) {
@@ -67,16 +147,38 @@
       return !SEMANTIC.test(e.tagName) && !e.getAttribute("role") && cs(e).cursor === "pointer" && !e.closest("button,a,summary,label,[role=button]") &&
         !(e.parentElement && cs(e.parentElement).cursor === "pointer");
     }).map(label).slice(0, 8);
+    // content that a scroller or a clipped box cuts off does not widen the page
+    var cut = function (e) {
+      var pos = cs(e).position;
+      for(var p = e.parentElement; p && p !== doc.body && pos !== "fixed"; p = p.parentElement) {
+        var st = cs(p);
+        // an absolute box is only cut by the ancestors that position it
+        if(pos === "absolute" && st.position === "static") {
+          continue;
+        }
+
+        if(/^(?:auto|scroll|hidden|clip)$/.test(st.overflowX)) {
+          return /^(?:auto|scroll)$/.test(st.overflowX) ? 2 : 1;
+        }
+
+        pos = st.position;
+      }
+
+      return 0;
+    };
     R.clipped = all("*").filter(function (e) {
       return !e.children.length && e.textContent.trim() && cs(e).textOverflow === "ellipsis" && e.scrollWidth > e.clientWidth + 1 && !e.getAttribute("title");
     }).map(function (e) { return e.textContent.trim().slice(0, 40); }).slice(0, 8);
 
     // overflow: what pushes the page wider than the window
-    var W = g.innerWidth;
-    R.pageOverflow = doc.documentElement ? doc.documentElement.scrollWidth - W : 0;
+    // innerWidth counts the scrollbar, and a phone browser grows it to fit content that is too wide
+    var page = doc.scrollingElement || doc.documentElement;
+    var W = (page && page.clientWidth) || g.innerWidth;
+    R.pageOverflow = page ? page.scrollWidth - W : 0;
     var overflowRoot = doc.body || root;
     R.overflowOffenders = overflowRoot ? [].slice.call(overflowRoot.querySelectorAll("*")).filter(function (e) { var r = box(e); return r.width > 0 && r.right > W + 0.5; })
-      .slice(0, 8).map(function (e) { return label(e) + " right=" + Math.round(box(e).right) + " " + cs(e).position + (e.closest("[style*='overflow']") ? " in-scroller?" : ""); }) : [];
+      .map(function (e) { return { e: e, cut: cut(e) }; }).filter(function (x) { return x.cut < 2; }).sort(function (a, b) { return a.cut - b.cut; })
+      .slice(0, 8).map(function (x) { return label(x.e) + " right=" + Math.round(box(x.e).right) + " " + cs(x.e).position + (x.cut ? " cut off" : ""); }) : [];
 
     // meaning by color alone: aria-hidden groups of empty, equal boxes with different fills
     R.meaningAlone = all("[aria-hidden=true]").filter(function (e) {
@@ -100,7 +202,8 @@
       if (m) { a = m[1].split(/[ ,/]+/).filter(Boolean); return [pct(a[0], 255), pct(a[1], 255), pct(a[2], 255), a.length > 3 ? pct(a[3], 1) : 1]; }
       m = s.match(/color\(srgb ([^)]+)\)/);
       if (m) { a = m[1].split(/[ /]+/).filter(Boolean); return [pct(a[0], 1) * 255, pct(a[1], 1) * 255, pct(a[2], 1) * 255, a.length > 3 ? pct(a[3], 1) : 1]; }
-      m = s.match(/oklch\(([^)]+)\)/i);
+      // color-mix(in oklab, ...) computes to oklab(), as every bg-black/80 in Tailwind v4 does
+      m = s.match(/okl(?:ch|ab)\(([^)]+)\)/i);
       if (m) {
         var tok = m[1].trim().split(/[ /]+/).filter(Boolean);
         if (tok.length < 3) return null;
@@ -113,9 +216,13 @@
           if (/turn$/i.test(v)) return n * 2 * Math.PI;
           return n * Math.PI / 180;
         };
-        var L = num(tok[0], 1), C = num(tok[1], 0.4), H = ang(tok[2]), al = tok.length > 3 ? num(tok[3], 1) : 1;
-        if (isNaN(L) || isNaN(C) || isNaN(H) || isNaN(al)) return null;
-        var ca = C * Math.cos(H), cb = C * Math.sin(H);
+        var polar = /oklch/i.test(m[0]);
+        var L = num(tok[0], 1), C = num(tok[1], 0.4), H = polar ? ang(tok[2]) : 0, al = tok.length > 3 ? num(tok[3], 1) : 1;
+        var ca = C * Math.cos(H), cb = polar ? C * Math.sin(H) : num(tok[2], 0.4);
+        if(isNaN(L) || isNaN(ca) || isNaN(cb) || isNaN(al)) {
+          return null;
+        }
+
         var l_ = L + 0.3963377774 * ca + 0.2158037573 * cb;
         var m_ = L - 0.1055613458 * ca - 0.0638541728 * cb;
         var s_ = L - 0.0894841775 * ca - 1.2914855480 * cb;
@@ -131,14 +238,34 @@
       return null;
     };
     var over = function (f, b) { var a = f[3]; return [f[0] * a + b[0] * (1 - a), f[1] * a + b[1] * (1 - a), f[2] * a + b[2] * (1 - a), 1]; };
+    var edges = function (e) { var r = box(e); return { el: e, left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
+    var pictures = all("img,video,canvas").map(edges);
+    // text over a hero image: the picture covers it and lies on the background that would be measured
+    var onPicture = function (e, base) {
+      var t = edges(e);
+
+      return pictures.some(function (r) {
+        return r.left <= t.left + 1 && r.top <= t.top + 1 && r.right >= t.right - 1 && r.bottom >= t.bottom - 1 &&
+          !e.contains(r.el) && (!base || base.contains(r.el)) && opacity(r.el) > 0;
+      });
+    };
     var bgOf = function (e) {
       var L = [], n, s, c, b = [255, 255, 255, 1], i;
       for (n = e; n; n = n.parentElement) {
         s = cs(n);
         if (s.backgroundImage && s.backgroundImage !== "none") return null;
         c = P(s.backgroundColor);
+        // lab() or display-p3: skipping it would measure the color behind it
+        if(!c && !/\/ 0\)$/.test(s.backgroundColor)) {
+          return null;
+        }
+
         if (c && c[3] > 0) { L.push(c); if (c[3] >= 0.99) break; }
       }
+      if(onPicture(e, n)) {
+        return null;
+      }
+
       for (i = L.length - 1; i >= 0; i--) b = over(L[i], b);
       return b;
     };
@@ -154,18 +281,28 @@
       var s = cs(e), fs = parseFloat(s.fontSize);
       sizes[fs] = (sizes[fs] || 0) + 1;
       if (fs < 12) smallText++;
-      var fg = P(s.color), bg = bgOf(e);
+      // SVG text is painted with fill, over shapes that bgOf cannot see
+      var fg = e.ownerSVGElement ? null : P(s.color), bg = fg && bgOf(e);
       if (!fg || !bg) { unchecked++; }
       else {
         fg[3] *= opacity(e);
+        // a shadow or a stroke can still paint text whose color is clear
+        if(fg[3] === 0) {
+          unchecked++;
+        }
+
         var rt = ratio(over(fg, bg), bg), big = fs >= 24 || (fs >= 18.66 && (parseInt(s.fontWeight, 10) >= 700 || /^bold$/i.test(s.fontWeight || "")));
-        if (rt < (big ? 3 : 4.5)) {
+        // text nobody can see yet, such as a tooltip at opacity 0, has no contrast to fail
+        if(fg[3] > 0 && rt < (big ? 3 : 4.5)) {
           var key = s.color + "|" + bg.map(Math.round).join(",") + "|" + fs;
           (fails[key] = fails[key] || { n: 0, ratio: +rt.toFixed(2), size: fs, color: s.color, bg: bg.map(Math.round).join(","), sample: t.slice(0, 34) }).n++;
         }
       }
       var low = t.toLowerCase();
-      if (VOCAB.test(t) || words.some(function (w) { return low.indexOf(w) >= 0; })) copy.push(t.slice(0, 80));
+      if(VOCAB.test(t) || NOTE.test(t) || words.some(function (w) { return low.indexOf(w) >= 0; })) {
+        copy.push(t.slice(0, 80));
+      }
+
       if (/\?$/.test(t) && t.length <= 120 && !e.closest("h1,h2,h3,h4,h5,h6,button,a,summary,label,legend")) questions.push(t.slice(0, 80));
     }
     R.sizes = sizes;

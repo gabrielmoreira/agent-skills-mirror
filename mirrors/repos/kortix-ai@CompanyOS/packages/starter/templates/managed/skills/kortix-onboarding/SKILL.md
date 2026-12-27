@@ -15,7 +15,7 @@ Tell this in their terms, in 2–3 sentences, never a feature list: Kortix is th
 |---|---|
 | Data | Knowledge/files/context: personal/company Memory, Drive, read connectors |
 | Software | Act in existing software via 3,000+ one-click connectors (credentials never enter the machine); build missing internal tools/dashboards as hosted, signed-in Apps |
-| Operations | Parallel isolated-machine sessions, triggers/loops, Slack/Teams |
+| Operations | Parallel isolated-machine sessions, triggers, Slack/Teams |
 | Control | Session work reaches `main` through a change request. Merge is default-deny for agents. Per-person/agent permissions, recorded actions |
 
 
@@ -207,7 +207,7 @@ Propose three tasks from their answers as GenUI `RankedList`; ask those three + 
 
 For a workspace agent's task, use `agent` (default `session: "separate"`): it starts, waits and returns the result. Require final result/file paths; deliver through `kortix-artifacts` or channel attachment rules. Never delegate/wait using `kortix sessions new`, `kortix sessions wait-for` or `kortix sessions cp`.
 
-Offer a trigger schedule or later loop (`kortix loop`); set it up on yes. Explain this as one piece of their company running itself.
+Offer a workspace trigger or a later check-in (`kortix triggers add "…" --in 24h`); set it up on yes. Explain this as one piece of their company running itself.
 
 ## Stage 7: close
 

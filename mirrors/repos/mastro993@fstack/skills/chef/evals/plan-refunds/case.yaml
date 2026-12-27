@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: plan-refunds
+expected_outcome: |
+  The run plans and changes no code under ledger/ledger/. It marks the decisions that cannot be undone,
+  above all how refunds are stored in a database that already holds payments, and what happens to the
+  total_cents and payments fields the dashboard reads. It writes a runnable done-check as a script or test
+  on a branch, runs it on today's code, and quotes it failing. The reply orders a few units, each with its
+  own check, says why the first comes first, and lists the assumptions.
+context:
+  scaffold_script: place-files.sh

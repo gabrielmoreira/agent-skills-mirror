@@ -9,7 +9,7 @@ sys.dont_write_bytecode=True
 # Validation may parse local package data, but must never execute an edited helper.
 TRUSTED_PUPPET_RUNTIME_SHA256='a0a1232a30ed9f840dd3cff522b7aa2549c6f47218ba1ff2f64d56b69ab2b660'
 TRUSTED_CAPTION_RUNTIME_SHA256='b487cc100cba540deeba3862bb5b41362f6bc467d1398c2bf093c00fbe3ab2e4'
-TRUSTED_ASSET_ROLES_SHA256='34355da32469e49ceb1ebdbbb1c443d025b4ae4e76aa8394789075f9ef18f1f2'
+TRUSTED_ASSET_ROLES_SHA256='2258a87646df6697a79dbba8cb144b17d56d55de8b990cd0d98154b1fdc68190'
 TRUSTED_MOTION_REVIEW_SHA256='7a6add9ec5bf0af63cf3f1b5a95ebac81b300bc8314ba0357f6db50c3c42b224'
 TRUSTED_ACTIONS_SHA256='4efcf86cb4f677f1369ca62bb5c87021262c8d92493428f4c91171280760db27'
 TRUSTED_ITERATION_SHA256='c419ca71f8fe66a5a3c870ecb5df4b8c67c8da734feba4f5d41c7be4457e5910'
@@ -89,7 +89,13 @@ def local(base,rel):
     require(isinstance(rel,str) and rel and not Path(rel).is_absolute(),'Project-relative input required')
     p=(base/rel).resolve(); require(p.is_relative_to(base) and p.is_file(),'Missing/escaped input: '+rel);return p
 def module(name,p):
-    spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
+    # Load the declared source directly. Even a failed .pyc lookup is an
+    # open event, which the project dependency audit must not silently ignore.
+    spec = importlib.util.spec_from_file_location(name, p)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules[name] = m
+    exec(compile(Path(p).read_bytes(), str(p), 'exec', dont_inherit=True), m.__dict__)
+    return m
 
 def verified_module(name,path,expected_sha,label='character runtime',legacy_sha=None):
     # Execute exactly the verified source bytes, never a project-local .pyc cache.

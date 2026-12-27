@@ -13,10 +13,10 @@ Map drug indications: ChEMBL drug indications, FDA indications, OpenTargets drug
 
 ## Tools Used
 
-- **`get_drug_indication_by_id`** from `chembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL`
-- **`get_indications_by_drug_name`** from `fda-drug-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug`
-- **`get_associated_drugs_by_target_name`** from `opentargets-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets`
-- **`pubmed_search`** from `search-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search`
+- **`get_drug_indication_by_id`** from `chembl-server` (streamable-http) - `SCP 4/Origene-ChEMBL`
+- **`get_indications_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`get_associated_drugs_by_target_name`** from `opentargets-server` (streamable-http) - `SCP 15/Origene-OpenTargets`
+- **`pubmed_search`** from `search-server` (streamable-http) - `SCP 7/Origene-Search`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Map drug indications: ChEMBL drug indications, FDA indications, OpenTargets drug
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,14 +53,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "chembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL",
-    "fda-drug-server": "https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug",
-    "opentargets-server": "https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets",
-    "search-server": "https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search"
+    "chembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL",
+    "fda-drug-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug",
+    "opentargets-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets",
+    "search-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -83,10 +81,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["chembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL", stack)
-        sessions["fda-drug-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug", stack)
-        sessions["opentargets-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets", stack)
-        sessions["search-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search", stack)
+        sessions["chembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL", stack)
+        sessions["fda-drug-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug", stack)
+        sessions["opentargets-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets", stack)
+        sessions["search-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search", stack)
 
         # Execute workflow steps
         # Step 1: Get ChEMBL indication data

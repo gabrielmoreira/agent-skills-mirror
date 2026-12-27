@@ -63,7 +63,7 @@ OpenCode 用自带的 Bun 直接运行服务端插件的 TypeScript。Desktop �
 | 页面上的评论和请求 | 立刻送到拥有该作品的会话，经由它所在的 OpenCode 进程和项目。你本人的话作为用户消息：会话空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为标着 "Open Artifacts" 的合成消息交给模型，不会被当作你说的话；会话空闲时同样会被唤醒。OpenCode 关着时发给会话的消息，在会话再次 attach 时送达。 |
 | 系统提示词 | 常驻的 Open Artifacts 提示词，作为 `<open_artifacts>` 一段，放在 agent 每一轮系统提示词的末尾（不加到标题、摘要和压缩里）。 |
 | Skill `open-artifacts` | 按 OpenCode 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/opencode/`，作为 `open-artifacts` skill 提供；别的应用为命令行装在 `~/.agents/skills` 或 `~/.claude/skills` 里的同名 skill 会被它取代。连上 daemon 后按已安装的类型重新渲染。 |
-| 命令 `/open-artifacts <类型> <要做什么>` | 把你的要求连同这个 skill 一起发出，模型拿到它的说明。 |
+| 命令 `/open-artifacts <类型或模板> <要做什么>` | 把你的要求连同这个 skill 一起发出，模型拿到它的说明。 |
 | 会话状态 | 会话工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙；会话改名后页面上也是新标题，会话归档或删除后就 detach。OpenCode 自己的 `write`、`edit` 和 `patch` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 | 向模型提问的页面（`sample`） | 你允许页面使用 OpenCode 后，它的调用由 OpenCode 的 `generate.text` 回答，不进任何会话：用 OpenCode 的默认模型；页面要"你在用的模型"时，用做出这个作品的会话所用的模型；页面要的思考强度，在该模型有同名 variant 时作为它的 variant。OpenCode 在这里只收一条消息，所以页面的说明和各轮对话合成一条，每段标明角色；页面的工具也在这段文字里描述。只有文字：不收图片，回答一次整段到达。OpenCode 在这里不收输出上限，也不返回 token 用量。停止调用就停止这次请求。 |
 | OpenCode Desktop 2.6.4 及以上版本里的页面 | agent 首次写入或调用 `Artifact {action: "open"}` 后，Desktop 会切到对应的本地会话标签页，在侧边浏览器里显示作品。聊天中指向本机 Open Artifacts 页面的链接也在那里打开。**Open Artifacts 作品库** 会按需启动 Open Artifacts。在首页、没有会话时，作品库在系统浏览器里打开。 |

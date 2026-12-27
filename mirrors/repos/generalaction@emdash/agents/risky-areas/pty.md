@@ -45,6 +45,19 @@
   `env` that `resolveLocalPtySpawn` returns. Do not use `new-session -e` or `set-environment`
   for task values: their arguments are visible too, and `-e` needs tmux 3.2 and fails beyond
   tmux's command size limit.
+- killing a tmux-backed terminal waits for its starting client to attach or exit before it
+  looks for the session (`TMUX_LAUNCH_TIMEOUT_MS`). The launcher creates the session in a
+  subshell that ignores signals, so a session looked for earlier appears after the kill and is
+  left behind. Closing the runtime does not wait and never ends a tmux session. TUI agents
+  follow the same rule on delete, stop and eviction, also when the client is still being spawned.
+- a terminal's tmux identity is qualified by its host and workspace path
+  (`terminalSessionIdentity`), a TUI agent's is the bare `<project>:<task>:<conversation>`.
+  Cleanup that must reach sessions the runtime has not started passes both to
+  `killTmuxSessions`. Identities are stored on running sessions: do not change their format.
+- after a restart a runtime knows no session until it is opened again, so `kill`, `stop` and
+  `delete` by key end nothing of it. Every path that ends a session for good (delete a terminal,
+  a conversation, a task or a project; archive a task) also ends its tmux session by identity,
+  naming only the leaves it removes. Detach ends no session, also when it fails.
 - confirm renderer event flow if hook/plugin payload or agent status behavior changes
 - a Git credential channel handed in with a start request belongs to the session runtime from
   the moment the request arrives, queued or not: hold it for the session that spawns with it,

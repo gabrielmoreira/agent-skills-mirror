@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 here="$(dirname "$0")"
-cp -R "$here/../../../feature-design/evals/challenges-idea-before-interview/files/." .
+cp -R "$here/../../../shape/evals/challenges-idea-before-interview/files/." .
 cp -R "$here/../splits-spec-and-waits-for-approval/files/bin" .
 cp -R "$here/files/." .
 git init -q --bare remote/readwell.git

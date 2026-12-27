@@ -38,7 +38,7 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | `packages/server-sdk` | Shared server primitives and frame-host support used by `type-server` and hosts; `./zip` (`src/zip.ts`) is the one zip reader and writer (archives, type packages, imports: `checkZip`, `unpackZip`, `zipBytes`, `archiveEntries`), which the daemon uses too; `./chrome` (`src/chrome.ts`) reaches and ends a headless Chrome (the snapshot camera, doc PDFs, Motion stills); `src/capture.ts` is the page type's `capture` (frame-host's, for a page type only: `frame/capture-action.ts`), which mirrors a web page into the folder in headless Chrome (`withChromePage` in `src/snapshot.ts`) or offline from saved browser HTML (`captureSavedPage` with `html_file` + optional `collected_file`), runs `from-a-page.md`'s collector (`src/capture-scripts.ts`, a test keeps the two identical), classifies captured scripts (`app` vs `third_party`), and records `motion` clues and screenshot scroll offsets; `src/snapshot-look.ts` and `frame/snapshot-action.ts` power page snapshots (`scroll`, `screens`, `compare_capture`, `hovers`, `clicks`, `wait_ms`, `after_ms`, plus carry-over checks against `_agent/capture/capture.json`); a hosted site's core answers `unsupported`. |
 | `packages/live-store` | Real-time JSON document sync store shared by `whiteboard`, `data`, and `motion`. |
 | `packages/harness-kit` | The SDK an agent app builds its adapter on: `createHarness` (connect, start the newest compatible runtime, reconnect, sessions, tools, wakes, pages, `runtime.status()`/`runtime.update()`), `./embed` (Shell embedding in a renderer, no Node), `./testing` (a fake daemon that lists the real daemon's features). See `packages/harness-kit/README.md`. |
-| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
+| `packages/library-page` | The Open Artifacts library page (list, filters, new, rename/pin/duplicate/delete, update panel, release notes, and the settings view: Models, Access & limits, Usage, Types, About) as a React component a host mounts. Hosts give it their routes and app through interfaces (`PageApi`, `PageHost`, `PageEnv`; `PageEnv.settings`, a `SettingsApi`, carries the settings view's calls; the optional `PageApi.importLink`, a copy of an artifact shared to the web or of a design canvas, slide deck, design system or page shared on claude.ai from its link through `artifacts.import`'s `{ url }`, turns on Import from link, its answer carrying the daemon's `notes` on what a copy left out (`ImportedArtifact`, made by `importedView`; the dialog says them before the copy opens) and its errors the daemon's code as `RouteError`), map its `--oa-page-*` tokens, and set `theme`/`platform` on its root. `./library` is the DOM-free half (route shapes, changelog parsing, the settings view's route table `SETTINGS_ROUTES` and `settingsRouteOf`); `./settings` is the settings view's DOM-free logic. Private, bundled into the DSH plugin's `lib/client.js`, into Open Artifacts Desktop's window page (its home tab, with `searchButton`/`createButton` off, `tileGroups` for the blank and agent groups, and `settingsSections` adding its own sections), and into the daemon's library page (`packages/shell/src/home/library/`, with `createSession` off, its New menu listing the types only; served at `/` and at `/_open-artifacts/home/library/`, which MCP Apps views such as Antigravity's sidebar frame). See `packages/library-page/README.md`. |
 | `packages/model-gateway` | The model gateway behind the page capability `sample` and the editor runtime's `sample`: the key-source providers (`models.json`), the command-line sources (`cliSources()`, a profile's `generate`), the round loop with page tools (sent as tools, or described in text), the framing around the page's prompt, the limits and the answer cache. The daemon runs it; on a site the Shell runs its browser-safe pieces with the viewer's key. Private; `./testing` holds fake providers. |
 | `packages/media-providers` | `@openartifactsai/media-providers`: the media gateway's built-in command source (`src/bin.ts`, built to `dist/media-providers/media.mjs`; `npm run build -- --only media`): `describe`, `run` and `providers` (its catalog) for the vendors it knows (`openai`, `elevenlabs`, `gemini`, and `speech-sdk`, which installs the Speech SDK library with npm on first use). The only vendor code of media: the daemon runs it as it runs any command source; its browser build (`src/browser.ts`, `browser-build.mjs`, no Node modules) is what a site's Shell calls vendors with. Desktop carries it in its runtime; a command-line install downloads it from the npm registry on first use (`packages/daemon/src/media/package.ts`). |
 
@@ -78,7 +78,7 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | `packages/host-cloudflare` | Cloudflare Workers + D1 + Durable Objects site (`deploy/cloudflare/README.md`). The site Worker is bundled from `src/worker.ts`, or from the file `OA_WORKER_ENTRY` names at build time ([What the build does](../../deploy/cloudflare/README.md#what-the-build-does)). |
 | `packages/host-plugin` | Plugin contract for custom auth, permissions, policy rules, webhooks, and invite emails (`packages/host-plugin/README.md`). |
 | `plugins/` | `scripts/package-plugins.sh` packages each prebuilt folder with its matching marketplace catalog in a separate release ZIP. Per-agent-app bundles (MCP stdio bridge, hooks, monitors/extensions, skill), the full adapters on `harness-kit` published to npm (`dsh/`, `pi/`, `omp/`, `opencode/`: `*-open-artifacts`), `doubao/`, a light-skill plugin for Doubao Work (a SKILL.md and a launcher, `src/launch.ts`, that runs the runtime of the computer and downloads the plugin's version the first time; no hooks, MCP or runtime; built as `open-artifacts-doubao.zip`), `grok-bot/`, a skill for Grok Bot whose Bots run `@openartifactsai/cli` with npx on the person's computer (no launcher; the command line is the profile's `cli`; built as `open-artifacts-grok-bot.zip`), `minimax/`, a light plugin for MiniMax Code (MiniMax's own manifest, `.minimax-plugin/plugin.json`, an MCP server and three hooks that all run the same kind of launcher, `src/launch.ts` on the shared `packages/daemon/src/light-launcher.ts`, and the skill as it is; no runtime), and `orca/`, an Orca app plugin (a trusted worker on `harness-kit` that attaches the agents in Orca's terminals, opens pages in Orca's browser and starts an idle agent's turn by typing one fixed line; a components panel). See `plugins/README.md`. |
-| `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`) and host plugins. See `examples/README.md`. |
+| `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`, `host-app`) and host plugins. See `examples/README.md`. |
 
 #### OpenCode Desktop
 
@@ -561,7 +561,8 @@ when its controller is released, another replaces it or the page reloads.
   - `Artifact`: `quickstart`, `list`, `publish`, `read`, `open`, `call`, `adopt`, `import`, `delete`, `share`. `import`
     (kind `write`, needs `create`) makes a local copy of an artifact shared to the web from its copy link
     (`packages/daemon/src/share-copy.ts`), or of a design canvas, a slide deck, a design system or a page shared on
-    claude.ai from its link (`packages/daemon/src/claude-artifact.ts`); `packages/daemon/src/import-link.ts` tells the two apart (see
+    claude.ai from its link (`packages/daemon/src/claude-artifact.ts`); `packages/daemon/src/import-link.ts` tells the two apart. An
+    artifact's address on a connected site makes a local copy that syncs, where the person may edit it (`replica/pull.ts`) (see
     [Sharing to the web](#sharing-to-the-web-webshare)). The hosted MCP (`packages/host`) answers it `unsupported`.
     `read {type_url}` returns a type's instructions (its `SKILL.md` body: the part every artifact needs), and
     `read {type_url, path: "reference/<file>"}` one of the reference files those instructions name, on the daemon
@@ -709,6 +710,105 @@ when its controller is released, another replaces it or the page reloads.
   command. Both PowerShell and `cmd.exe` are covered in `packages/daemon/test/codex-plugin.test.ts`.
 - **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which Claude Code's plugin starts the first time a session uses the skill, `"when": "on-skill-invoke:open-artifacts:open-artifacts"`, and which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), a background `Stop` hook where Claude Code runs no monitor (its desktop app, `CLAUDE_CODE_ENTRYPOINT=claude-desktop`: `open-artifacts watch --rewake`, `asyncRewake` in the plugin's `hooks.json`; it long-polls `session.idle`, `idle-wait.ts`, which answers 1.5 s after the last message came to the session's inbox and takes nothing from it, then ends with exit code 2, so Claude Code starts a turn whose `UserPromptSubmit` hook takes the inbox; one wait a session, a newer one ends the older with `replaced`; `none` for a session that owns no artifact; while one is open a wake to that inbox answers `nudged: true`; it does not count as use of the daemon, and after a restart the hook asks again), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses (and in `structuredContent` where a result has one, which Claude Code gives its model alone; the command line sends `tools.call` with `take: false`, which leaves the inbox to the hooks of a session that has run one of a turn, `Daemon.turnHooks`, unless the call reads comments: a script's output is not the agent's to read), or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
 - **Whether a session listens** (`Daemon.wakesOwner`, `TypeApiPresence.wakesIdle`; the page's "Waiting for the agent" or "… gets this on its next turn: send it a message to start one"): `HarnessHub.idleWake` says who starts a turn in an idle session of the harness, `app` (a connected adapter that takes wakes, a nudge, a `live` wake), `none` (`wakesIdle: false`), or `session` (hooks, no adapter and no nudge: Claude Code). For `session` the daemon looks at the owner session: a turn runs, `IdleWaits.listening`, a monitor or channel bridge of it reads the Library events (`watchWakes` names itself with `?monitor=<harness>&session=…`, or `pids` and `workspace`), an MCP events stream is open, or the Orca waker claims it. `IdleWaits.listening` holds for 10 s after a wait's time was up or a turn of a session that waited before ended (its hook waits again in a moment), and for 20 s after a wait woke the session (Claude Code starts the turn); a wait whose process went away ends it at once. Each change goes to the type servers only, as a `presence` event. A monitor from before `monitor=` does not count until its session starts again: the page then asks for a message although one is not needed. `ArtifactView.owner.wakesIdle: false` says the same to the Shell, which hears of a change as `harness/changed`. `listening.test.ts` and `rewake-hook.test.ts` hold it.
+- **Local copies of published artifacts** (`ArtifactRemote.mode: "local"`, the default of a new publish; none is `live`,
+  as is what a computer publishes that signed in with a preset's token, `LinkHub.startMode`).
+  `remote` alone does not mean "edited on the site": code that asks this asks `mode !== 'local'` (the view address, the
+  redirect of `/a/<id>`, forwarded tool calls, comments, titles, data refresh, history), while sharing uses the remote in
+  both modes and the address for other people is always the site's.
+  - *Service* (`packages/daemon/src/replica/`, `Replicas` in `types.ts`): keeps the copy, decides when it syncs and
+    syncs it. Everything else only calls it. `refusal` says why an artifact cannot be local: `site`, for a type whose files
+    only its type server writes (`store: "doc"` or `"workbook"`: Docs, Sheets) on a site whose last `hello` did not say
+    `features.stores` (kept with the remote, so that it is known offline). When the site says it later, nothing turns
+    local by itself; when it stops saying it, the copies stay and their status says why they wait.
+  - *A sync*: hash the folder; ask the site once for all its copies (`link.changes?since=&after=`); with nothing new on
+    either side, stop there; else `link.manifest`, download what differs, and join three ways, base, local and site
+    (`replica/merge/`, pure, by the type's own format). Then one atomic `link.files` with `if_match`, and only after it
+    the folder, each file only while its hash is still the one the sync began with. The site numbers an artifact's
+    changes: `remote.change` is the last one the copy has, `remote.seen` the last one the site told of, and `seen >
+    change` means something is waiting there. Events (comments, requests to the agent) have one cursor per computer, so
+    each computer with a copy gets them.
+  - *Docs and Sheets* (`replica/stores.ts`): the daemon has neither the Docs model nor the Sheets engine and never writes
+    `doc/` or `sheet/`. It asks the artifact's own type server through two reserved actions (`STORE_ACTIONS`, protocol
+    `store-sync.ts`). `open-artifacts.store.merge` joins the three versions and touches no file: a doc by the ids of its
+    blocks and characters (`type-server/src/docs/merge.ts`), a workbook by its log of edits, from where the two logs part
+    (`sheets/merge.ts`). `open-artifacts.store.apply` with `home: true` puts files in the folder as the store's one
+    writer, only while each file has the hash the sync began with, and tells the open pages, so that nobody's next
+    keystroke is refused; `refused` means that the folder moved on, and the sync starts over. It is the first write home,
+    before the other files: a stop after it finds the store as the site has it (`state.coming`). A call may take 5
+    minutes, and bodies of these two up to 256 MiB. In the request to the site, store files go with the others in the one
+    atomic `link.files`; there too the type server applies them. What the site cannot take (422 `invalid_store`, 423
+    `locked`, 413 `too_large`) becomes the copy's error and waits for the longest retry or a change here. Files of one
+    copy alone (`ownStorePath`: locks, command line sessions, a doc's versions) are never compared, sent or fetched. In
+    `live` mode nothing of this runs: calls are forwarded to the site.
+  - *Replica folder*: `<OPEN_ARTIFACTS_HOME>/replicas/<id>/` (700, files 600) keeps the contents both sides last agreed on
+    (`base/<sha256>`) and the open conflicts and their answers (`state.json`). Unpublishing or deleting removes it.
+    `replicas/counts.json` counts, for each site, the syncs with changes, the ones with changes on both sides and the ones
+    that asked the person; `doctor` shows them (`local-copies`), nothing sends them.
+  - *HTML both sides changed* (a slide, a board, a page, a preview): `Plan.joinHtml` asks `mergeHtml(base, mine, site)`
+    (`replica/merge/html-join.ts`), which pairs each side's elements with the base's and joins attributes, style
+    properties, words, children, style rules and a board's script. It reads the result again (tags close, nothing is lost
+    or doubled, every name in use exists, joining once more changes nothing). `null` where anything is unclear, and the
+    file is a conflict as a whole: it may ask too often, never join wrongly.
+  - *Conflicts*: nothing is sent and no working file is touched. The three versions are written to
+    `_agent/conflicts/<path>/{base,local,site}`, the owner's session is told once
+    (and no more once they are settled), and the answers come back through
+    `Artifact {action: "sync", answers}`, `open-artifacts sync --mine | --site | --both` or the page. The words for all of
+    them are in `replica-text.ts`. A conflict inside a store has a `#` in its path
+    (`doc/tabs/<tab>.json#<block>`, `sheet/edits.jsonl#<sheet>/<row>/<column>`): the whole file's versions are written
+    once, `replica/parts.ts` reads from them what each side has in that place (`artifacts.sync.version`), and an answer
+    holds as long as that place is as it was, whatever else changes in the file. More than 12 cells of a sheet are
+    shown as the ranges they fill (`conflicts.ts`); an answer may name a place, a range, a file or `all`, and the most
+    exact one counts.
+  - *When* (`sharing.sync`, `sharing.syncEvery`): `replica-triggers.ts` tells the service that the person or a session came
+    to an artifact (`opened`), that a turn that worked on it ended (`turnEnded`) and that its last page closed (`pages`,
+    from the event streams and sockets that pass through the daemon's port, or the type server's presence reads). The
+    service adds the quiet time after a change (`OPEN_ARTIFACTS_SYNC_QUIET_MS`, 2 min), the timer and the retries. An idle
+    copy makes no request, and the site's event stream is open only while one of its artifacts is `live`.
+  - *Surface* (`daemon.ts`): `REPLICA_ROUTES` (`artifacts.sync` GET and POST, `artifacts.sync.mode`, `artifacts.pull`) with
+    the guards of the publish routes, and `REPLICA_EVENT` on the library's and the page's events. `live` turned on from
+    `local` has `returnsToLocal` and goes back when nobody uses it (`OPEN_ARTIFACTS_LIVE_IDLE_MS`, 30 min). `shares.ts`
+    syncs before it unpublishes or makes a snapshot of a share, and refuses while a conflict waits.
+    `local-copies-*.test.ts` hold this part with a fake service.
+  - *Someone else's artifact* (`ArtifactRemote.owner` and `role`, absent for the person's own; always `local`):
+    `replica/pull.ts` makes the copy for role `editor` (`artifacts.pull`, and `artifacts.import` or `Artifact import`
+    with an artifact's address on a site, `artifactAddress`), and an artifact with no link for the others. Nothing is
+    asked of a site without `features.shared`. The site reads the role anew on each request, and `link.changes` and
+    `link.events` never name these artifacts: a copy asks `link.manifest?change=` when it is opened or synced, whose
+    answer has the role and the owner's name, and `same` in place of the files when the number is the one it has. What
+    may be sent is narrower than for an owner. `replica/editor-paths.ts` leaves out the paths a site refuses from an
+    editor (it agrees with the site's `host/src/node/editor-writes.ts`: change both together), a refusal that names a
+    path leaves that one out too (`stays` in the result), and `replica/own-comments.ts` builds the `comments.json` that
+    is sent from the site's and this person's own changes: new messages carry the name of the last `hello`, and nobody
+    else's words, reactions or names change. While the role is lower than `editor` the state is `read_only` (code
+    `not_editor`): changes come home, none go out. A 404 on a sync, while the site still says `features.shared`, ends
+    the copy: one store write takes `remote` away and sets `endedCopy`, which the Shell shows (`EndedCopyNotice.tsx`)
+    until `artifacts.sync.ended` says it was read; the sync's answer and the owner's session have it too. What only the
+    owner may do is refused by `ownersOnly` (`replica/mode.ts`) with the owner's name and the address on the site:
+    publish, unpublish, every share, shared folders, the site's name for it, a page's capabilities and `artifacts.data`;
+    so is `artifacts.sync.mode` to `live` (`unsupported`). The Share panel has one card then (`ShareTarget.owner`), with
+    no settings and no Stop. `replica-shared.test.ts`, `replica-own-comments.test.ts` and `local-copies-shared.test.ts`
+    hold it.
+  - *The site's side* (`features.sync`): each artifact in the catalog has a change number from one counter of the site that
+    only grows (`artifacts.seq`, migration 22). The counter is raised and the number written in one transaction, so whoever
+    reads a number has every lower one too. Everything that may change an artifact's manifest or title gives a new number
+    after the content is written. Page edits, Link pushes and MCP publishes report themselves (`touchContent`,
+    `touchWritten`). Comments, uploads, documents, workbooks and what actions write do not: on Node
+    `host/src/node/change-watch.ts` looks at the folders of open artifacts, listed in `<dataDir>/watched-artifacts.txt` so
+    that a start after a crash looks again; on Cloudflare `host-cloudflare/src/room-changes.ts` hears each committed write of
+    the room, with a kept flag and an alarm. A deleted artifact, or one that changes owner, leaves a removal record for 180
+    days. `link.changes` (`core/link/changes.ts`) answers from the catalog alone: the asker's artifacts above the cursor (500 a
+    page) and the events this computer has not had (200 a page). No room, type server or Durable Object starts for it.
+  - *Events per computer*: a computer is its agent token row. `wake`, `data-refresh` and `agent-session` are done for all of a
+    person's computers by the first that acknowledges them; `files` and `artifact` are news for each (`outbox_seen`). `skip`
+    passes over events of artifacts a computer does not have. The live streams follow the same rules. News nobody fetched is
+    removed after 30 days.
+  - *Atomic pushes*: `link.files` with `atomic` writes all contents aside, then checks every `if_match` and puts the files in
+    place in the artifact's own turn (`TypeServer.exclusive`), so no save of a page falls between the check and the file. One
+    mismatch means nothing is written (`refused`). When the process dies between two files the computer gets no answer and
+    compares again.
+  - *Last sync*: `link.agents` with `copy: true` keeps the time. While that computer has no stream open, pages get it as
+    `syncedAt` and say when the computer last synced instead of that it is away.
+- **When the folder of a `live` artifact is compared with its site** (`LinkHub.schedule`, `changedHere`, `siteDue`): a change in the folder and the rescan timer (`OPEN_ARTIFACTS_LINK_RESCAN_MS`, 30 s) compare the folder with `ArtifactRemote.base` on this computer first, and `link.manifest` is asked only when a file differs, on a `changes` event, once the event stream is back after it was away, and every 10 minutes (`OPEN_ARTIFACTS_LINK_SITE_CHECK_MS`) in case an event was missed; with no stream, on every rescan. So an idle artifact costs its site nothing (on Cloudflare each manifest starts the artifact's room). A pull that replaces a doc's or a sheet's file written on this computer (`doc/`, `sheet/`: the site's server writes them, so they are never pushed) keeps that file under `_agent/conflicts/` and tells the owner; the store's bookkeeping (dot files, `doc/history/`) is not kept.
 - **The agent on a site** (`POST link.agents`, `features.agents`; `LinkAgentState` in `packages/protocol/src/link.ts`): the site cannot see whether a session listens, so the daemon says it for each artifact it published there (`Daemon.agentForSite`, sent by `LinkHub.agentsChanged` as each link stream opens and when a word of it differs): the agent's name, `wakesIdle`, `unowned`, and, only while nothing starts a turn, `opens` (the session's own deep link works here) and `newIn` (the app a new session opens in); never a session's id, title or model. The catalog keeps it in `artifact_agents` (migration 21), `core/link/owner-agent.ts` turns it into the presence of `typeApi.presence`, the boot's `cloud.agent` and `ArtifactView.agent` (`opens` and `newIn` to the artifact's owner only), and `agent-changed` tells open pages. A computer that says nothing counts as before: connected means online. The owner's button posts `artifacts.open_session {id, fresh?}` to the site, which queues an `agent-session` row for the Link stream (409 while no computer is connected or it did not offer it; a row older than `AGENT_SESSION_MAX_AGE_MS` is not sent). The daemon opens what its own records and profiles say (`Daemon.openForSite`) and the event names no address; the artifact keeps its session until the new one takes it over. `link-routes.test.ts`, `app-roles.test.ts` (host), `remote-sync.test.ts` (daemon) and `e2e/host-auto.test.mjs` hold it.
 - **Owner state** (`HarnessHub.statusOf` in `harness.ts`, read by `ArtifactView.owner`, `TypeApiPresence.presence` and `Ownership.present`): a session an adapter attaches is what the adapter says. Without one, `hookStatus` says: `running` from a `UserPromptSubmit` (or a `Stop` that hands messages over) until a `Stop` with nothing left (`hookRunning`/`hookStopped`, at most `HOOK_TURN_MAX_MS`); between turns, `idle` while a hook saw the session within `ownerGoneMs` (`sessions.json`'s `seenAt`), for a harness whose profile names a `hookDialect` and no `nudge` (`hookPresence`) and a session no adapter attached in this daemon's life; else `offline`, and for an app with a `nudge` the daemon's `wakes` says whether it is there. A hook turn starting or ending, a hook that brings a session back (`remember`), and the sweep (every 5 s: a hook turn past its limit, a session whose `seenAt` passed `ownerGoneMs`) emit `changed`, so open pages follow (`harness/changed`). `hook-presence.test.ts` and `e2e/shell-hook-presence.test.mjs` hold it (issue #144: WorkBuddy's sessions read offline all along).
 - **Session info** (`packages/daemon/src/session-info.ts`): what the person knows the owner session by, its title in its app, its model and reasoning effort (`SessionInfo`), read by the strategy its profile names (`sessionInfo`: `antigravity`, the title from the running app's language server found by its hub file and the model of the latest `PLANNER_RESPONSE` in its brain transcript, labelled as `start.modelsFrom` labels it; `codex`, `session_index.jsonl` and the rollout's latest `turn_context`; `claude-code`, the transcript's `custom-title` and latest assistant `model` and `effort`). Like `sessionWorkspace` it is never taken from an adapter's profile. `HarnessHub.infos` (`SessionInfos`) keeps each session's for 15 s, reads lazily (`get` answers at once and reads in the background; `peek`, used for artifact lists, never reads) and is marked stale by `remember`; a read that finds something new emits `info`, which the daemon broadcasts as `harness/changed`. It reaches `ArtifactView.owner` (`agentName`, `sessionTitle`, `model`, `effort`) and `TypeApiPresence.session` (with the app's title), and from there `AgentStatus.session`; the type server passes it only to an owner's page and never when hosted (`agentFor`). The Shell shows it in the top bar's working line and the Ask pane (`OwnerSession.tsx`); editor-kit's `agentSessionLine` puts it under a thread's working note; the docs editor parks the agent's caret at the end of the thread it took (`workingThreadOf`) until it writes. `session-info.test.ts` (daemon) and `agent-session.test.ts` (type server) hold it.
@@ -1707,6 +1807,12 @@ when its controller is released, another replaces it or the page reloads.
   `open-artifacts unrestrict <id>` (`artifacts.unrestrict`, restricted to the owner
   or full access in an agent session, `personOnly` `artifact-unrestrict`) clears `ArtifactRecord.restricted`, logs an `audit:` line, reopens the page and broadcasts
   `artifacts/changed`; frame-host reads the restriction from the Type API (`TypeApiArtifact.restricted`) at each mount.
+  A `design` or `design-system` (`SCRIPTED_BASES`) runs its artboards' and previews' scripts in frames of the editor's
+  origin, which take the editor's policy, so `type-server` serves every file of such an artifact with
+  `restrictedEditorCsp(network)`, read from the same Type API at each mount.
+  This computer's copy of an artifact someone else owns has the same limits (`restriction.ts`: `by: 'person'`, no network, a
+  page's `COPIED_PAGE_CAPABILITIES`), set by the pull or by the sync that learns of the new owner. `artifacts.unrestrict`
+  refuses it while `remote.owner` is there. What an agent reads from it carries `SHARED_CONTENT_NOTICE`.
   The Shell says so above the page (`RestrictedNotice.tsx`, with **Lift restriction…** behind a `ConfirmDialog` for the
   local owner role) and so does the library card's More actions menu (`ArtifactTemplate.tsx` in library-page, which
   also names the template and offers **Save as template…**: `types.from` with `asTemplate`, only for an artifact of a
@@ -1719,7 +1825,8 @@ when its controller is released, another replaces it or the page reloads.
   `languages.ts`, which also keeps the person's picks in this browser). `startPromptText` (`start-prompt.ts`) makes the one
   prompt of it all, a long value after the list in tags named by its input; Copy copies that text, and Start calls the
   host's `create(type, into, start, to)` with a `StartRequest` (`base`, `prompt`, `values`, `files`, and that text as
-  `request`). `startCommand` (`start-command.ts`) makes the short line for a conversation. `StartFrame.tsx` is the frame
+  `request`). `startCommand` (`start-command.ts`) makes the short line for a conversation, naming the
+  template as its prompt's address does (`commandName`: `<slug>@<marketplace>`, else its id). `StartFrame.tsx` is the frame
   the installed and the not yet installed template's forms share, `StartFields.tsx` its fields, `StartTarget.tsx` the
   Hand to picker over `start-target.ts` (`startTargets` groups `handOverChoices`; `pickTarget` opens on the kept target,
   never on an open conversation, else the first app that starts by itself, else the first link, else Copy). It shows
@@ -1833,6 +1940,28 @@ when its controller is released, another replaces it or the page reloads.
   harness profile: `packages/protocol/test/statistics.test.ts` compares them) is `other` at the service until it knows it
   too. Tests turn them off with `OPEN_ARTIFACTS_STATISTICS=off` in every shared environment; `OPEN_ARTIFACTS_STATISTICS_DELAY_MS`
   shortens the waiting only beside `OPEN_ARTIFACTS_STATISTICS_ENDPOINT`. Sites (`packages/host`, Cloudflare) have none of it.
+- **An app that carries Open Artifacts** (`packages/protocol/src/embedding-host.ts` for the shape and the one question
+  `hostRefusal`; `embedding-host.ts`, `install-requests.ts` and `person-step.ts` in the daemon; `host.ts` and
+  `templates.ts` in the kit; guide: `docs/integrating/host-app.md`). `<home>/host.json` says what the app's product
+  offers. `embeddingHost()` reads it once per process (the daemon again at its start) and throws `invalid_host` for one
+  that does not read; the shared home never has one. `loadSettings` applies it last (`withHost`): the two folders, the
+  app's marketplaces (`hostMarketplaces`), `allowedMarketplaces` when `userAdded` is false. The type registry marks what
+  the app does not offer (`TypeInfo.blocked`), and `packageRefusal` in `type-packages.ts` asks the same of every
+  package, so no file, address or marketplace passes by. `hostTemplate` is the other half: every list, preview and
+  update shows a template with the bases the app offers and without the start prompts of the others (`TypeRegistry.list`,
+  `asOffered` in `marketplaces.ts`, `offeredManifest` in `type-packages.ts`), while `declaredBase` keeps what the
+  manifest names, for its starter folders.
+  `sameSourceOnly` is asked where something would be fetched: `entriesOf` (reading a list), `entryPlace` (pictures and
+  packages), `fetchLimited` (redirects), `Statistics.installs`. `DaemonState.host` is the file's sha256: `servesHost` in the
+  kit replaces a daemon of another file and does not use one that leaves it out.
+  Preinstall: `Daemon.preinstall` installs each entry once (`<home>/preinstalled.json`), follows a folder
+  marketplace's newer files, and tries again every five minutes what could not be read.
+  An agent that needs a template: a marketplace with `agentInstall` installs it (`installDirect`, as for the official
+  one elsewhere); else (`requestInstall`)
+  `InstallRequests` keeps one request per entry in `<home>/install-requests.json`, hands it to the app's adapter
+  (`install.request`, `caps.installs`, only the harness `host.json` names), takes `install.answer`, and tells the
+  sessions with `WakeRouter.send` (reason `task`). Every sentence that would name our home page or a terminal goes
+  through `personStep`, `personDecides`, `placeName` or `oursOnly` in `person-step.ts`: a new one must too.
 - **Marketplaces** (`packages/protocol/src/marketplace.ts` for the shapes, `packages/daemon/src/marketplaces.ts`,
   `marketplace-build.ts`, `cli-marketplace.ts`): `settings.marketplaces` (the official `open-artifacts` by default: `OFFICIAL_MARKETPLACE`, the repository
   openartifactsai/open-artifacts-templates)
@@ -1885,6 +2014,9 @@ when its controller is released, another replaces it or the page reloads.
   marketplace on its own (a failure marks that marketplace in the source menu and stays where its cards would be, with
   Retry; one still reading after 8 s says it is slow, until the daemon's own time limit answers), and `types.sites` for
   the connected sites in that menu (`sourceChips`: each source's count for the search, every category);
+  a card's `pages` (the manifest's `gallery.pages`, else its previews; each a `marketplaces.image` route) load once
+  the pointer stays on it (`useLoadedPictures`) and turn with it (`pageUnder`), and Quick look (`gallery/QuickLook.tsx`)
+  shows them large and goes through the cards listed;
   `gallery/logic.ts` caps and flattens every publisher string (no HTML)
   and picks the page language's words with `i18nFor`. `galleryEntryOf` keeps an entry's `inputs` and `templates` as
   the protocol reads a manifest's (`inputsOf`, `startPromptsOf`, `TEMPLATE_LIMITS`), their `i18n` words
@@ -2358,7 +2490,7 @@ Each change leaves an `audit:` line in `daemon.log`. No answer carries a token.
 
 | Routes | |
 | --- | --- |
-| `sites` (GET, `fresh=1` reads each site again), `sites.probe`, `sites.add`, `sites.add.wait`, `sites.add.cancel`, `sites.signin`, `sites.signout`, `sites.remove`, `sites.default`, `sites.settings` | The list (`SitesView`), what a site at an address offers before it is added, adding and signing in (a device approval, waited for in a loop), forgetting a sign-in, removing a site, the default site, and a site's switches (`enabled`, `stopShares`, `agentMayPublish`) or sharing as a whole (`enabled`, `autoShare`). |
+| `sites` (GET, `fresh=1` reads each site again), `sites.probe`, `sites.add`, `sites.add.wait`, `sites.add.cancel`, `sites.signin`, `sites.signout`, `sites.remove`, `sites.default`, `sites.settings` | The list (`SitesView`), what a site at an address offers before it is added, adding and signing in (a device approval, waited for in a loop), forgetting a sign-in, removing a site, the default site, and a site's switches (`enabled`, `stopShares`, `agentMayPublish`) or sharing as a whole (`enabled`, `autoShare`, `sync`, `syncEvery`). |
 | `shares` (GET `id`), `shares.facts`, `shares.start`, `shares.update`, `shares.settings`, `shares.stop`, `shares.refresh`, `shares.list` | An artifact's shares on every site that is on, plus the ones that linger on sites turned off (`SharesView`); what the first-share question says; start, update (a new revision, or sync now), settings (`auto`, `allow_copy`, a dashboard's `data`, and for `local` the general access and links), stop, read again (a snapshot the service took down too: on the site it was on, unless one is named, and taken back when the service restored it live), and every artifact of this computer shared anywhere or on one site. |
 
 A site turned off (`sharing.sites.<name>.enabled: false`) answers 403 `site_disabled` to everything but `shares`,
@@ -2370,10 +2502,11 @@ site, or on none).
 **Settings** (`packages/protocol/src/settings.ts`, `SharingSettings`; `packages/daemon/src/settings.ts`, `config.ts`): the
 person's own file only (`projectSettingsOf` ignores `sharing`). `sharing.enabled`, `sharing.defaultSite` (an empty string
 is "none chosen": the older keys and the install preset are not read for it), `sharing.autoShare` (`manual`|`auto`) and
-`sharing.sites.<name>` (`url`, `enabled`, `agentMayPublish`, `addedAt`). `sharingOf` reads the older keys where the new
+`sharing.sites.<name>` (`url`, `enabled`, `agentMayPublish`, `addedAt`), and `sharing.sync` (`auto`|`manual`) and
+`sharing.syncEvery` (0, or 5 to 1440 minutes) for local copies. `sharingOf` reads the older keys where the new
 ones are unset (`share.enabled`, `share.endpoint`, `cloud.default`, `cloud.publish`, `remotes.<name>.agentMayPublish`);
 the daemon writes only the new keys (`saveSharingSettings`) and leaves the older ones. `config set` takes
-`sharing.enabled`, `sharing.defaultSite` and `sharing.autoShare`, and still takes `share.enabled` and `share.endpoint`,
+`sharing.enabled`, `sharing.defaultSite`, `sharing.autoShare`, `sharing.sync` and `sharing.syncEvery`, and still takes `share.enabled` and `share.endpoint`,
 which it writes as the new keys. Install presets add `OPEN_ARTIFACTS_DEFAULT_SITE` and `OPEN_ARTIFACTS_OFFICIAL_SITE`
 (`preset.ts`). `LinkHub` keeps `remote add | list | status | remove | default | auto` and `publish | unpublish` working on
 the same data: its default and automatic-publishing writes go to `sharing.defaultSite` and `sharing.autoShare`.
@@ -2525,7 +2658,7 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `idle-wait.ts` | Idle sessions whose own background hook waits for messages (`session.idle`, `watch --rewake`), and whether a session listens that way (`listening`) |
 | `harness-profiles.ts`, `hook-dialects.ts`, `hook-reply.ts`, `nudge.ts`, `session-starter.ts`, `session-open.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats and `Stop`-hook reply extraction; waking idle sessions; starting a session of an app by its profile's `start` command; opening an owner session or activating its app (`openSession`). |
 | `orca-cli.ts`, `orca-open.ts`, `orca-wake.ts` | Orca's command line as the daemon runs it (where it is, its environment, its envelope, pane keys); agents' pages in Orca's browser; waking idle agents in Orca terminals by typing a line. |
-| `harness-skill.ts` | `skill.get` and `commands.list`: the skill and the per-type commands rendered for a harness. |
+| `harness-skill.ts` | `skill.get` and `commands.list`: the skill and the per-type commands rendered for a harness. The menu lists built-in types, other types, then templates with their `base`; a marketplace's template goes by its entry. |
 | `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |
 | `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifacts runtime …`; the single executable's entry (`scripts/build-sea.mjs`). Updates always come from `@openartifactsai/cli`, also when the running runtime is the bridge `@open-artifact/cli` 0.23.0 (`REGISTRY_SCOPES`: an `.npmrc` registry for either scope, the new one first); a runtime registered by a 0.22 adapter is copied in as well. |
@@ -2533,7 +2666,7 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `light-launcher.ts` | The launcher of a light plugin, exported as `@openartifactsai/daemon/light-launcher` and bundled with each plugin's settings (`LightPlugin`: harness, credential patterns, the lines for its agent, its folder) into the skill's `scripts/open-artifacts.mjs` (`plugins/doubao/src/`, `plugins/minimax/src/`): it picks the highest runtime here at least the plugin's version, within the pin and the Harness API range, downloads exactly that version when there is none (never for `hook`, which then exits 0), runs it with the plugin's harness and `OPEN_ARTIFACTS_PLUGIN_DIR`, the credentials taken out, and answers `runtime-path`. |
 | `minimax-package.ts` | The rules MiniMax Code loads a local plugin by, read from its code (`miniMaxPluginProblems`, `MINIMAX_LIMITS`): its limits (1024 files, 2048 entries, 16 MiB a file, 64 MiB in all; no links), portable ASCII paths, its manifest `.minimax-plugin/plugin.json` and no root `plugin.json`, the MCP file's schema, the hooks (known events, `type: "command"`, an integer timeout of 1 to 10 seconds, no `args`/`shell`/`if`/`async`) and each skill's front matter; `MINIMAX_HOOK_VARIABLES`, the variables its hooks get. The build checks `dist/plugins/minimax/` and the skill's `vendor/agent-plugins/minimax/` with it. |
 | `doubao-package.ts` | The Doubao Work plugin as the ZIP a person uploads directly (`open-artifacts-doubao.zip` on GitHub Releases, without a wrapper folder): the light skill's SKILL.md (`doubaoSkillFile`: the body rendered for harness `doubao` with the command line `node "<skill>/scripts/open-artifacts.mjs"`, a section on the launcher, front matter of `name`, a `description` of at most 300 characters and `metadata` with `generated-by`), the checks of Doubao Work's rules (`doubaoZipProblems`) and the ZIP itself (`writeDoubaoZip`, the same bytes for the same folder). |
-| `doctor.ts`, `doctor-checks.ts`, `doctor-location.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifacts doctor`: setup checks (including `node-children`, how type servers run), where artifacts go (`home-workspace`, `artifacts-location`, `project-settings`, `settings-projects`, for `--workspace` or the current folder), remote-type probes, and with `--session` the conformance run of a running app. |
+| `doctor.ts`, `doctor-checks.ts`, `doctor-location.ts`, `doctor-sync.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifacts doctor`: setup checks (including `node-children`, how type servers run), where artifacts go (`home-workspace`, `artifacts-location`, `project-settings`, `settings-projects`, for `--workspace` or the current folder), what the syncs of local copies came to (`local-copies`), remote-type probes, and with `--session` the conformance run of a running app. |
 | `local-proxy.ts` | The type servers' names on the daemon's own port: `<label>.type.localhost` and `<id>.frame.localhost` on any port, from this computer only, before the daemon's other routes. A static type's page is served by the daemon (`staticEntry`); any other goes to the type's server, and only to a managed server whose ready line said `localNames` (`Servers.byLabel`, `Servers.named`, which starts one stopped when idle). Requests stream, a WebSocket is joined after the server's 101, hop-by-hop headers are dropped; `proxiedTarget` refuses the daemon's `/__open-artifacts` routes (raw, decoded, resolved), `//`, backslashes and control characters. `Servers.addressByName` gives such a server's pages `http://<label>.type.localhost:<daemon port>`, and `retargetLocalName` moves the browser-facing answers (`ShellBoot.page`, `open`, `preview`) to the port the request came in on, so a forward to another port works; an agent's `page_url` keeps the daemon's. `typeHostLabel` (`@openartifactsai/protocol/local-names`) is a type id when it is a DNS label, else `t-` and a hash. `OPEN_ARTIFACTS_EDITOR_ADDRESSES=ports` gives the servers' own ports instead. A type server's and the SDK's `/__open-artifacts` routes answer only a literal loopback Host. |
 | `servers.ts`, `node-children.ts` | Type servers: start, ready, restart on a type change, idle stop. A server whose command is `node` runs as a child process (the daemon's executable with `ELECTRON_RUN_AS_NODE=1`) or, when the daemon runs inside an Electron process (`process.type` set, as in a utility process, which an app with the `RunAsNode` fuse off uses), in a worker thread of the daemon; decided from how the daemon runs, nothing is started to find out. `OPEN_ARTIFACTS_NODE_CHILDREN=process\|threads` forces one; the choice is in `/__open-artifacts/health` as `nodeChildren`. |
 
@@ -2541,7 +2674,7 @@ The kit (`packages/harness-kit/src/`) mirrors this from the app side: `harness.t
 (the JSON-RPC client), `runtimes.ts` (which runtime to start), `runtime-copy.ts` (copies in `<home>/runtime/<version>/`:
 the daemon's of the newest runtime a host registered, and `ensureDaemon`'s of an own runtime marked `copy`, one a
 package manager replaces in place, which then starts from its copy), `daemon.ts` (`ensureDaemon`; a host's `daemon.spawn` starts
-the process itself, as an Electron app does with `utilityProcess.fork`), `skill.ts`, `context.ts`, `legacy.ts` (the names before 0.23), `embed/` and `testing.ts`.
+the process itself, as an Electron app does with `utilityProcess.fork`), `host.ts` (`host.json`: `declareHost`, `servesHost`), `templates.ts` (`Harness.templates`, over the Library API), `skill.ts`, `context.ts`, `legacy.ts` (the names before 0.23), `embed/` and `testing.ts`.
 A runtime folder built here also answers to its names before the rename (`LEGACY_RUNTIME` in `runtimes.ts`; the folder's
 `scripts/open-artifact.mjs`, `vendor/open-artifact.mjs` and `openArtifact.protocols`, see
 `docs/references/build-test-release.md`), so the kit and daemon of 0.22 inside plugins installed then find, copy and

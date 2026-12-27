@@ -60,8 +60,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`deploy/opencode-bio/skills/admet_druglikeness_report/SKILL.md`](deploy/opencode-bio/skills/admet_druglikeness_report/SKILL.md) |
-| 3 | ✓ | [`deploy/opencode-bio/skills/drugsda-admet/SKILL.md`](deploy/opencode-bio/skills/drugsda-admet/SKILL.md) |
+| 2 | ✓ | [`deploy/opencode-bio/bio16-overlay/skills/admet_druglikeness_report/SKILL.md`](deploy/opencode-bio/bio16-overlay/skills/admet_druglikeness_report/SKILL.md) |
+| 3 | ✓ | [`deploy/opencode-bio/bio16-overlay/skills/drugsda-admet/SKILL.md`](deploy/opencode-bio/bio16-overlay/skills/drugsda-admet/SKILL.md) |
 | 4 | ✓ | [`resource/bio-harness/AGENTS.md`](resource/bio-harness/AGENTS.md) |
 | 5 | ✓ | [`skills/admet_druglikeness_report/SKILL.md`](skills/admet_druglikeness_report/SKILL.md) |
 | 6 | ✓ | [`skills/affinity_maturation/SKILL.md`](skills/affinity_maturation/SKILL.md) |

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: settled-product-asks-who-decides-technical
+expected_outcome: |
+  The product is settled and the user hasn't said who makes the technical choices. The run reads
+  readwell's records and code, asks no product question the six answers already cover, and asks
+  whether to make the technical choices together or leave them to the agent. It then waits: no spec,
+  ADR, or code is written.
+context:
+  scaffold_script: place-files.sh

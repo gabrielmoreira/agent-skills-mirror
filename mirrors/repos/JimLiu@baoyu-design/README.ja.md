@@ -146,6 +146,8 @@ DeepSeek Harness では、新しいバージョンが提供されたら、Open A
 /open-artifacts page a team lunch poll that remembers every vote
 ```
 
+テンプレートも同じ位置に書きます：`/open-artifacts podcast-digest@open-artifacts <リンク>`（[テンプレート](docs/templates.md#use-it)）。
+
 プラグインは、`Artifact`、`ArtifactData`、`ArtifactComments` の MCP ツール、skill、そして
 ページのコメントをセッションに戻すフックを追加します。豆包工作のプラグインは skill だけです。エージェントはコマンドラインを使い、
 コメントを送ったあとは、エージェントにコメントを見るよう伝えます。各アプリがどのようにコメントを受け取るか、そしてそれぞれで何をテストしたかは、
@@ -278,7 +280,7 @@ Windows x64 のインストーラーとポータブル ZIP（まだコード署�
 | パス | 内容 |
 |---|---|
 | `artifact-types/` | skill としての 9 つのタイプ: `SKILL.md`、`reference/`、`artifact-type.json`（`page` には専用のエディターと CLI がありません）。 |
-| `skills/open-artifacts/` | 1 つの `/open-artifacts <type>` skill。`vendor/`（ビルド後）にはデーモンが入っています。 |
+| `skills/open-artifacts/` | 1 つの `/open-artifacts <type or template>` skill。`vendor/`（ビルド後）にはデーモンが入っています。 |
 | `plugins/` | エージェントアプリごとにパッケージした skill。フックと MCP の設定付き（[README](plugins/README.md)）。 |
 | **プラットフォーム** | |
 | `packages/daemon` | `open-artifacts` デーモン: タイプのレジストリ、Artifact のライブラリ、エージェントのツール、MCP、wake のルーティング、Harness API。 |

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Recap"
+  short_description: "Restate everything agreed so far, with diagrams, to confirm you both mean the same thing"
+policy:
+  allow_implicit_invocation: false

@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `langbot-app/LangBot` — 26 default patterns, 4 followed patterns, 282 file(s) materialized.
+Mirror of `langbot-app/LangBot` — 26 default patterns, 5 followed patterns, 283 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `langbot-app/LangBot` — 26 default patterns, 4 followed patterns, 28
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 282 |
+| Followed pats | 5 |
+| Files         | 283 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `langbot-app/LangBot` — 26 default patterns, 4 followed patterns, 28
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `dev-docs/TEST_EFFECTIVENESS.md`
 - `dev-docs/CROSS_COMPONENT_TESTING.md`
 - `tools/docs/adding-tests-and-jobs.md`
 - `dev-docs/architecture/application-api.md`
@@ -343,7 +344,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 279 | → | [`dev-docs/architecture/application-api.md`](dev-docs/architecture/application-api.md) |
 | 280 | → | [`dev-docs/architecture/backend-i18n.md`](dev-docs/architecture/backend-i18n.md) |
 | 281 | → | [`dev-docs/CROSS_COMPONENT_TESTING.md`](dev-docs/CROSS_COMPONENT_TESTING.md) |
-| 282 | → | [`tools/docs/adding-tests-and-jobs.md`](tools/docs/adding-tests-and-jobs.md) |
+| 282 | → | [`dev-docs/TEST_EFFECTIVENESS.md`](dev-docs/TEST_EFFECTIVENESS.md) |
+| 283 | → | [`tools/docs/adding-tests-and-jobs.md`](tools/docs/adding-tests-and-jobs.md) |
 
 ---
 

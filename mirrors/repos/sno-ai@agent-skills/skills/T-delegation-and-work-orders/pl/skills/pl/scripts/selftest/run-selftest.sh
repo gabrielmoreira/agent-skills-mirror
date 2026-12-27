@@ -99,6 +99,18 @@ if [[ "$status" -ne 64 || $(<"$test_dir/stderr") != 'attempt-gate: unknown subco
     exit 1
 fi
 
+mkdir -- "$test_dir/attempt-scan"
+printf 'attempt: fix-x #08\n' >"$test_dir/attempt-scan/card.md"
+status=0
+bash "$attempt_gate" check --slug fix-x --scan "$test_dir/attempt-scan" \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -ne 3 ]] || ! grep -Fxq 'REFUSED attempts=8 slug=fix-x' "$test_dir/stdout" ||
+    grep -q 'value too great for base' "$test_dir/stderr"; then
+    printf 'attempt-gate.sh #08: expected REFUSED attempts=8 exit 3 with no bash base error, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
+
 log_watch="$selftest_dir/../log-watch.sh"
 bash "$log_watch" --help >"$test_dir/log-watch-help"
 for flag in --log --ring --from --journey --startup-deadline --since-bytes; do
@@ -276,6 +288,24 @@ for flag in --callsign --pid --checkout --runtime --session-file --stale-seconds
         exit 1
     fi
 done
+
+# A leading zero is decimal: --stale-seconds 090 means 90, so a session file
+# touched just now is reasoning, with nothing on stderr.
+printf '%s\n' '{"type":"event_msg","payload":{"type":"user_message"}}' >"$test_dir/session.jsonl"
+sleep 30 &
+sleeper=$!
+touch -- "$test_dir/session.jsonl"
+status=0
+HOME="$test_dir/home" bash "$selftest_dir/../exec-state.sh" --pid "$sleeper" \
+    --runtime codex --session-file "$test_dir/session.jsonl" --stale-seconds 090 \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+kill "$sleeper" 2>/dev/null || true
+if [[ "$status" -ne 0 || -s "$test_dir/stderr" ]] ||
+    ! grep -Fxq 'state=reasoning' "$test_dir/stdout"; then
+    printf 'exec-state.sh --stale-seconds 090: expected exit 0, state=reasoning and empty stderr, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
 
 for mode in '' --check; do
     for flag in --repo --config-dir; do

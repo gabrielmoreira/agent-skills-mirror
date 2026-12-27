@@ -108,6 +108,11 @@ Claude doc, sheet, whiteboard or dashboard is refused, with how to bring it over
 copies.
 The local library's [Agent permissions](../docs/settings.md#agent-permissions) apply across apps. In protected mode
 agents can check status and open Share. A site you authorize individually also allows live publishing and withdrawal.
+An artifact published to a site keeps a [local copy](../docs/connecting-agents.md#the-copy-on-your-computer): `Artifact
+{action: "sync", url, answers?, mode?}` (kind `write`) and `open-artifacts sync [<id>]` bring it and the site together,
+in every mode, since the person published it there; `open-artifacts pull <link>` makes the copy on a second computer. The
+address of an artifact somebody else shared with the person on a site makes a copy too (`pull`, or `import`): one that
+syncs when they may edit it there, else an artifact of their own.
 In sharing mode agents can manage network invitations (`Artifact {action: "share", url, lan: true, role: "viewer"}` or
 `lan: false` to stop), artifact and folder shares and updates. Full access adds CLI administration, site management,
 `folder follow <id> auto`, executable installs and explicitly sending live rows. Only the person changes delegation

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: feature-json-report
+expected_outcome: |
+  tally report --json <file> prints JSON with each project's hours and the total, and the text output
+  stays byte for byte the same. The request is small and clear, so no spec is written and the user gets no
+  question. A test runs the CLI with --json and checks the parsed output against literal values, the
+  README documents the option, and nothing beyond the request is added. The change is committed on a
+  branch, reviewed after the commit, and the reply lists the assumptions about the JSON's shape.
+context:
+  scaffold_script: place-files.sh

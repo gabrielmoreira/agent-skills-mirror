@@ -16,7 +16,7 @@ plugin and installer beside the raea skill. It is unchanged except for the edits
     and `says`; c5ad8911, #541).
   - `tools/lean.py`'s preflight and `TRAPS.md` follow raea's verb renames (4a13448e, #555): the preflight runs
     `raea check --world --no-render` (with `--frames` for the old `--frame` and `--at`, and reads its JSON's `{world,
-    scene}` wrapper) and the scene source's contact rule (`raea check-source scene --only contact`), the two verbs
+    scene}` wrapper) and the scene source's contact rule (check-source scene --only contact), the two verbs
     those replaced being gone.
   - `TECHNIQUES.md` (twice) and `library/recipes/sound-from-notes.py`'s docstring name `raea make sounds` where the
     source has the sample libraries' verb from before it moved under `make`.

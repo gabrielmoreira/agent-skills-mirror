@@ -65,7 +65,10 @@ ask() { # <seat> <text> <expected regex> <seconds>: the receiver's answer from i
   printf '%s\n' "$out"
   return "$status"
 }
-SEAT="preflight.rotate-agent@$(hostname -s | tr '[:upper:]' '[:lower:]')"
+# Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+HOST="$(sno reach host 2>/dev/null)" || true
+[[ "$HOST" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || HOST="$(hostname | tr '[:upper:]' '[:lower:]')"
+SEAT="preflight.rotate-agent@$HOST"
 readonly SEAT
 readonly ROOT="${SNO_REACH_STATE_ROOT:-${SNO_REACH_ROOT:-$HOME/.local/state/sno-reach}}"
 readonly STARTUP_SECONDS=90

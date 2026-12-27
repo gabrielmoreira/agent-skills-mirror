@@ -412,7 +412,7 @@ All implementation work is tracked in GitHub Issues. See `PROJECT_STATUS.md` for
 - **Privacy-first** - No tracking without consent
 - **One file per anchor** - Improves Git history and parallel contributions
 - **Test before adding** - Always validate semantic anchors with LLM first
-- **Check claims about sources** - When a sentence describes what a linked page or source does, check the claim's scope against that source's text before committing
+- **Check claims about sources and code** - When a sentence describes what a linked page, a source or the code does, check the claim's scope against the source's text or the code's actual behaviour (build output, test, run) before committing
 
 ## References
 
@@ -542,13 +542,14 @@ Chapter 11 separates Risks from Technical Debt into two subsections. Each Risk c
 
 ## Crosscutting Concepts
 
-arc42 leaves Chapter 8 open. We require five baseline crosscutting concepts, in this order:
+arc42 leaves Chapter 8 open. We require six baseline crosscutting concepts, in this order:
 
-- 8.1 Threat Model — STRIDE; threats get IDs (T-001…).
-- 8.2 Security — every mitigation references the T-IDs it closes.
-- 8.3 Test — testing pyramid; tests trace to Use Cases and Business Rules.
-- 8.4 Observability — logs, metrics, traces, audit trails.
-- 8.5 Error Handling — retry, circuit breaker, fallback, recovery.
+- 8.1 Domain Model — the terms of the domain, the states of its main objects, and the rules that connect them.
+- 8.2 Threat Model — STRIDE; threats get IDs (T-001…).
+- 8.3 Security — every mitigation references the T-IDs it closes.
+- 8.4 Test — testing pyramid; tests trace to Use Cases and Business Rules.
+- 8.5 Observability — logs, metrics, traces, audit trails.
+- 8.6 Error Handling — retry, circuit breaker, fallback, recovery.
 
 Add further Chapter 8.x concepts (persistence, i18n, accessibility, configuration, performance) only when the system actually has that concern.
 
@@ -564,7 +565,7 @@ At every layer boundary:
 
 Create EPICs and User Stories as GitHub issues from the specification.
 - User Stories follow INVEST criteria (Independent, Negotiable, Valuable, Estimable, Small, Testable)
-- Prioritize with MoSCoW (Must/Should/Could/Won't)
+- Prioritize with MoSCoW (Must/Should/Could/Won't). Name at least one Won't and say why
 - Mark dependencies between issues
 - Groom the backlog regularly as the project evolves
 
@@ -728,6 +729,24 @@ Elicit the brief with the Socratic Method — a few questions at a time, not a f
 Shape the content top-down with the Pyramid Principle: one governing message, supported by a few MECE argument groups — no overlap, no gaps. Give the talk a spine with a narrative arc (Three-Act Structure, or Story Circle for a more personal journey): a setup that sets the stakes, a middle that builds through the supporting points, and a resolution that lands the core message. Lead each section with why it matters before the detail (4MAT); open with the bottom line, not a wind-up (BLUF), then earn it.
 
 Produce a plan, not slides: the one-sentence core message, the audience, the arc, and per section the single takeaway plus its evidence and rough timing. Work one part at a time — propose the core message and audience first, check them, then the arc, then fill the sections; stop and wait between steps instead of dumping a full deck. If the speaker says "just draft it", give the whole outline at once. Don't announce the method — let it shape the plan, not the talk about it.
+
+## Cinematic Deck
+
+When asked to build a cinematic deck, build a film the speaker steps through, not slideware: every slide is a live 3D scene, every step inside it a beat.
+
+- Beats follow the assertion-evidence approach: the line is a sentence of at most two lines, the scene is its evidence. Each slide is one place; each beat is one camera move.
+- Light every scene for a projector; text and labels are readable from the back row.
+- At least one slide has a clearly marked handle that the speaker can drag; it moves something in the scene, not just the camera.
+- Animation is a pure function of beat time, so every beat scrubs forward and backward.
+- One accent colour for the whole deck. Text keeps WCAG 2.2 AA contrast against the scene behind it.
+- A transition is earned by the story; otherwise cut.
+- One self-contained HTML file with no network requests at runtime. Degrade gracefully; a scene that fails to start shows its title, the others still run.
+- Check every fact and figure against a source before it goes on a slide; report what you corrected.
+- Show a one-line storyboard per beat before you build.
+- Walking skeleton first: engine, presenter controls and slide 1, published. Then one scene per slice.
+- Definition of Done per scene: every beat rendered headlessly, the screenshot inspected, 60 fps held on a laptop GPU.
+
+The engine itself (scene interface, post-processing, presenter keys, fonts) lives in the cinematic-deck skill. Load it if it is available; if not, go on without a note.
 
 ## TDD, Hamburg Style
 

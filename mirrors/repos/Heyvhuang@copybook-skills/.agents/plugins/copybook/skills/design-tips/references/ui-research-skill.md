@@ -40,4 +40,4 @@ Once it's installed, type /ui-research and ask:
 
 ## Source
 
-From [Copybook](https://copybook.page/t/research-ui-patterns-with-the-ui-research-skill): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2133940356844581246) on 18 Dec 2026, 192 saves as of 19 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/research-ui-patterns-with-the-ui-research-skill): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2133940356844581246) on 18 Dec 2026, 203 saves as of 25 Dec 2026. For Claude Code.

@@ -164,6 +164,13 @@ A type package (`.zip`, `types install`) and an artifact archive (`open-artifact
   of both kinds of page, and a static page could also navigate its own frame or refresh to another origin. Left open:
   the page's address opened on its own in a tab has the policy but no sandbox, so there it can navigate its tab; and
   a page can put text before the agent ([limits](limits.md#security)).
+- **An artifact made with somebody else's template** brings that template's files. A page of one runs as the restricted
+  pages above. A design's artboards and a design system's previews run their scripts in frames of the editor's own
+  origin, so the editor itself is served with a policy (`restrictedEditorCsp`): its own origin, the template's
+  `openArtifacts.network` and Google Fonts, in a sandbox without popups or navigation of the page above. The person
+  lifts it (`open-artifacts unrestrict <id>`). It also registers no service worker, and no other address of its server is a
+  page to frame. The restriction is this computer's: a design published to a site is served there by the site's own rules. A guest on the local network who opens a design system's address directly
+  gets the policy without the Shell's sandbox.
 - **Links and names.** A link inside a type's or an artifact's folder that leads out of it is neither served (the
   daemon's static pages, frame-host's `artifact-type/`) nor written or read through (a page's publish, database,
   uploads and comments): the real path of the nearest existing parent must lie inside the folder. Reserved names

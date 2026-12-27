@@ -77,6 +77,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `session.start` | calls `session.start` on an adapter whose caps declare `sessions.start`, when the person picks its app for an artifact no session owns |
 | `session.models` | calls `session.models` on an adapter whose caps declare `sessions.models` too, and `session.start` then carries the `model` and `effort` the person picked from its answer |
 | `media.create` | calls `media.create` on an adapter whose caps declare `media` (speech, transcripts, pictures, music, sound effects and video for artifacts), takes its `media.progress` notifications, sends `media.cancel`, and serves the call's one-time file addresses |
+| `install.request` | in the home of an app that [carries Open Artifacts](../integrating/host-app.md), calls `install.request` on that app's adapter when an agent needs a template the person decides about, and takes `install.requests` and `install.answer` |
 
 `session.*`, `tools.list`, `tools.call`, `agent.wrote`, `artifact.open`, `inbox.take`, `inbox.wait` and `subscribe` are
 the base protocol and need no feature.
@@ -109,6 +110,7 @@ Result: `{ protocol, daemon, connection, features }`.
 | `mcp` | boolean | you answer `mcp.listTools` and `mcp.callTool`: you lend your app's MCP servers to pages as `host:<name>` ([below](#mcpcalltool)) |
 | `media` | `{ speech?, transcript?, image?, music?, sfx?, video?, remote? }` | you answer `media.create` for those kinds with your app's own models; each says what it can do ([below](#mediacreate)) |
 | `sessions` | `{ start?: boolean, models?: boolean }` | `start`: you take `session.start`: your app can start a new session whose first turn gets a message ([below](#sessionstart)). `models`: you also answer `session.models`: the models such a session can run on, for the person to pick one ([below](#sessionmodels)); it says nothing without `start` |
+| `installs` | boolean | you take `install.request`: your app asks the person about templates agents need. Only for the app the home belongs to ([below](#installrequest)) |
 
 `library` changes nothing the daemon or the Shell does: the daemon checks the value, records it, writes it in its log
 and in `GET /api/open-artifacts.harnesses`, and `doctor --session` prints it (`library (not said)` when it is left out).
@@ -132,13 +134,15 @@ no place that lists artifacts; there is no separate value for that.
 | `inbox.return` | `session`/`workspace` or `caller`, `messages` (as `session.attach`'s `inbox` gave them, at most 500) | `{ ok, returned }`; feature `inbox.return` |
 | `subscribe` | `on` | `{ ok }`; `event` notifications follow while on |
 | `skill.get` | `form?` (`entry` \| `full`), `command?`, `agentName?`, `tools?`, `toolNames?`, `opens?`, `locale?` | `{ name, description, argumentHint, body, version, etag, prompt? }` |
-| `commands.list` | `command?`, `locale?` | `{ commands }`: `text`, `type`, `title`, `description`, `templates?`, `remote?`, `origin?` |
+| `commands.list` | `command?`, `locale?` | `{ commands }`: `text`, `type`, `title`, `description`, `base?` (only on a template: the built-in types it makes), `templates?` (starting prompts), `remote?`, `origin?`. In order: built-in types, other types, templates. `text` names a marketplace's template by its entry (`<slug>@<marketplace>`) |
 | `embed.origins` | — | `{ origins, entries }`; an entry has `origin` or `pattern`, `kind` (`daemon` \| `frame` \| `server` \| `url`), `type?`, `remote` |
 | `shell.command` | `view`, `command` (a host message) | `{ ok }` |
 | `view.context` | `url`, `session?`, `workspace?` | `{ at, context, changed }`; owner session only |
 | `runtime.status` | — | `RuntimeStatus` |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url` (`open-artifacts://artifact/<id>`, or this daemon's `http://<host>:<port>/a/<id>`) | `{ url, view_url, title?, view?, embed_url?, remote? }`: what `host.open` carries, without `session` |
+| `install.requests` | — | `{ requests }`: what agents wait for and the person has not answered, as `install.request` carries it; feature `install.request` |
+| `install.answer` | `id`, `answer` (`install` \| `decline`) | `{ state: 'installed', type }`, `{ state: 'declined' }` or `{ state: 'failed', code, message }`; feature `install.request`, [below](#installrequest) |
 
 `session.status` (and `session.attach`'s `status`) is what the person sees: while a session is `running`, the pages of
 the artifacts its turn works on say its agent is working (the Shell's top bar, the library's badge, and the page
@@ -174,11 +178,12 @@ A session with `modify: false` can list media sources. It cannot call `media` wi
 | `session.start` | `text`, `artifact` (`{ id, url, title, type, root }`), `model?`, `effort?` | `{ started, session?, workspace? }`; feature `session.start`, [below](#sessionstart) |
 | `session.models` | none (`{}`) | `{ models: [{ id, label, group?, efforts?, defaultEffort? }], default? }`; feature `session.models`, [below](#sessionmodels) |
 | `media.create` | `id`, `kind`, `request`, `options`, `artifactId`, `artifact`, `session?`, `workspace?`, `inputs`, `put` | `{ files?, model?, voice?, failed?, text?, language?, segments?, revisedPrompt? }`; feature `media.create`, [below](#mediacreate) |
+| `install.request` | `id`, `entry`, `name`, `summary`, `base`, `marketplace`, `official`, `at`, `sessions` | `{ ok }`; feature `install.request`, [below](#installrequest) |
 
 Over stdio the bridge forwards `wake.deliver` only when your caps have `wake`, and `host.open` and `shell.event` only
 when they have `open`. Without them you get no such call;
 the daemon does not send it, and one that came anyway is answered `method_not_found` by the bridge. It forwards
-`sample.create` and `sample.cancel` only when your caps have `sample`, and passes your `sample.delta` on. It forwards `mcp.listTools`, `mcp.callTool` and `mcp.cancel` only when your caps have `mcp`, and `session.start` only when they have `sessions.start` (`session.models` only when they have `sessions.models` as well). It forwards `media.create` and `media.cancel` only when your caps have `media` with at least one kind, and passes your `media.progress` on.
+`sample.create` and `sample.cancel` only when your caps have `sample`, and passes your `sample.delta` on. It forwards `mcp.listTools`, `mcp.callTool` and `mcp.cancel` only when your caps have `mcp`, and `session.start` only when they have `sessions.start` (`session.models` only when they have `sessions.models` as well). It forwards `media.create` and `media.cancel` only when your caps have `media` with at least one kind, and passes your `media.progress` on. It forwards `install.request` only when your caps have `installs`.
 
 The daemon waits 30 seconds for an answer (`sample.create`: longer, `session.models`: 10 seconds, below). No answer, an error, `failed` or `held` keeps a
 wake in the inbox ([wake](../integrating/wake.md)); only `held` skips the profile's nudge.
@@ -389,6 +394,28 @@ only when its `model` is one of the models kept (its `effort` only when that mod
 time or an answer with no usable model is no models, not a failure: the person starts the session on your app's
 default, and `session.start` carries no `model`.
 
+### `install.request`
+
+An agent needs a template that is not installed and that it may not install by itself. Only in the home of an app that
+[carries Open Artifacts](../integrating/host-app.md) (`host.json`), and only to the adapter whose harness name that file
+gives and whose caps have `installs`.
+
+| Param | |
+| --- | --- |
+| `id` | the request; `install.answer` takes it |
+| `entry` | `<slug>@<marketplace>` |
+| `name`, `summary` | the publisher's words: show them as text |
+| `base` | the types it makes artifacts of; `null` for a type with a page of its own |
+| `marketplace`, `official` | where it is from; `official` only for Open Artifacts' own marketplace |
+| `at` | when it was first asked for (ISO) |
+| `sessions` | `[{ session, workspace }]`: those that wait for it |
+
+Answer `{ ok: true }` at once, ask the person in your own way, then call `install.answer`. `install` installs it before
+the call is answered; `failed` leaves the request waiting, so the person can try again; with the code `not_found` (its
+marketplace has the template no more) the request ends. The sessions that wait are told
+with a [wake](../integrating/wake.md) whose reason is `task`. There is one request per entry; it is kept until it is
+answered, and is sent again with the same `id` when your adapter connects or another session needs it: go by the `id`. `not_granted` answers any other connection.
+
 ## Events
 
 Besides `event`, the notifications are `sample.delta` and `sample.cancel` ([above](#samplecreate)), `mcp.cancel` ([above](#mcpcalltool)), and `media.progress` and `media.cancel` ([above](#mediacreate)). The notification
@@ -430,6 +457,7 @@ polling answers with an HTTP status and the same `{ code, message, fix? }` body.
 | `unsupported_protocol` | no protocol version both sides speak |
 | `unknown_session` | polling before `session.attach` |
 | `not_found` | the artifact, session, file or version does not exist |
+| `invalid_host` | what an app says its product offers (`host.json`) does not read, or is not for this home |
 | `not_granted` | session permissions, owner-only reads, person-only actions, updates turned off |
 | `conflict` | the thing changed under you, or already exists |
 | `duplicate` | a comment reply identical to the last one |

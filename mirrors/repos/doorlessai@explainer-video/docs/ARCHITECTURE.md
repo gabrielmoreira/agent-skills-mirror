@@ -12,6 +12,7 @@ Script / Topic / Audio
    │
    ├──► 2. Visual QA Gate (`core/render/readcheck.mjs`)
    │       ├─ Frame boundary check & pairwise text collision IoU
+   │       ├─ Projected 3D/GLB Box3 obstacle collision check (`registerObstacleRect`)
    │       └─ Pixel luminance & frame-to-frame motion delta verification
    │
    ├──► 3. Audio & Speech Pipeline (`core/audio/`)

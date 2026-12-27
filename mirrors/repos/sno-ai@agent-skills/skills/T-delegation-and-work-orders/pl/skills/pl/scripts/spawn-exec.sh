@@ -49,6 +49,15 @@
 #   4. Records the spawn (pid, callsign, deadlines) in
 #      ~/.local/state/agent-spawns.jsonl and prints a summary line.
 set -euo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 scripts_dir="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)"
 
@@ -319,7 +328,7 @@ on_station_message="$log.on-station.eml"
   printf 'Message-ID: <on-station-%s-%s@%s>\n' "$(date +%s%N)" "$$" "$(hostname)"
   printf 'X-Work: %s\n' "$journey"
   printf 'X-Type: status\n\n'
-  printf 'on station; charter=%s.dispatch read; fence=%s\n' "$log" "${fence:-NONE}"
+  printf 'on station; dispatch read: %s.dispatch (from %s); fence=%s\n' "$log" "$dispatch" "${fence:-NONE}"
   printf 'measured-at-spawn: fence-exists=%s fence-bytes=%s fence-sha256=%s\n' \
     "$fence_exists_at_spawn" "$fence_bytes_at_spawn" "$fence_sha_at_spawn"
   printf 'observed-by-executor: sent separately; a disagreement with the line above is a finding\n'
@@ -378,10 +387,10 @@ Read accumulated work at each task boundary and after long commands:
 Read each exact card path printed by inbox. Handle decisions and questions before
 continuing interrupted work. A ring is a prompt to read the inbox, not a card.
 
-FIRST act, before any work — READ the charter and fence, then send the on-station
+FIRST act, before any work — READ the dispatch, the charter it names and the fence, then send the on-station
 card. The prepared card records the spawner's fence measurement; send your own
 measurement separately if it differs:
-  charter: ${log}.dispatch
+  dispatch: ${log}.dispatch
   fence:   ${fence:-<none declared>}
   sno reach send --as ${addr} < '${on_station_message}'
 ACK deadline ${t_ack} (15 min): no card by then = the PL treats this

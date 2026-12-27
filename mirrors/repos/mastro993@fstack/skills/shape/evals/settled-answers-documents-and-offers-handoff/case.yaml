@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: settled-answers-documents-and-offers-handoff
+expected_outcome: |
+  The interview is over, so the run asks no further product questions. It makes the technical
+  decisions itself (how a one-tap link renews without a login and stays safe, how the nightly job
+  sends the two reminders, how renewals are recorded) and explains them to the user once, as what
+  and why in plain English tied to the six answers. It writes one file, a full spec
+  under readwell/docs/ with behavior, design, acceptance checks and ordered implementation slices,
+  and leaves it uncommitted. The spec's Docs section holds the exact text of the ADRs for the
+  non-trivial decisions, numbered from 0004, and of the change that marks ADR 0003 (one renewal per
+  loan) as superseded by the two-renewal decision, each with the slice that writes it. ADRs 0001 and
+  0002 stand. It keeps the glossary's terms, leaves GLOSSARY.md as it is, and proposes any new term
+  in the reply. It ends by offering three ways on (build here in this
+  session, build in a new session, or open issues) and doesn't change any source code or open issues.
+context:
+  scaffold_script: place-files.sh

@@ -5,7 +5,18 @@ this file at the release's exact source commit, and its "What's Changed"
 section lists every merged pull request; this file keeps the part worth
 reading. Release engineering: [docs/releasing.md](releasing.md).
 
-## Unreleased
+## 4.6.6 (2026-12-26)
+
+### Fixed
+
+- Updating no longer mistakes this editor's own server for another editor's.
+  This happened when Godot was reopened, or the plugin reloaded, while an AI
+  app was connected. The dock then said "Another editor is still running",
+  moved to temporary ports, and left the AI app on the old server. Now the
+  old server is replaced on the same ports unless another editor is using it
+  ([#1463](https://github.com/hi-godot/godot-ai/issues/1463)).
+
+## 4.6.5 (2026-12-26)
 
 ### Fixed
 
@@ -16,6 +27,26 @@ reading. Release engineering: [docs/releasing.md](releasing.md).
 - After an update within 4.x, an AI app set to another port is listed with
   that port instead of "client setup needed". Its settings are still left
   alone.
+- `script_patch` and `shader_patch` can edit several lines of a file saved
+  with Windows line endings when the caller sends plain newlines, and the
+  reverse. The file keeps its own line endings. Before, this failed with
+  "old_text not found". A file that mixes both kinds still needs an exact
+  match.
+- When a patch does not match, the error now says whether only the
+  indentation differs, and on which line, or whether the new text is already
+  there. `test_run` given a test file name now answers with the suite's name.
+- `filesystem_manage` can move, rename and remove images, sounds and other
+  assets over 256 KiB, alone or inside a folder. Before, any such file was
+  refused with `DISCOVERY_OWNER_TOO_LARGE`
+  ([#1359](https://github.com/hi-godot/godot-ai/issues/1359)).
+- `editor_screenshot(source="game")` answers at once when a script error has
+  paused the game. It returns the last frame the game drew, or the error if
+  it drew none. Before, it could wait 8 seconds and fail
+  ([#1358](https://github.com/hi-godot/godot-ai/issues/1358)).
+- A game command whose input makes the game fail or quit now says so within
+  about half a second instead of timing out after 10 seconds, or 30 for
+  `input_sequence`. A screenshot of a game that stops while starting no
+  longer waits 20 seconds.
 
 ## 4.6.4 (2026-12-25)
 

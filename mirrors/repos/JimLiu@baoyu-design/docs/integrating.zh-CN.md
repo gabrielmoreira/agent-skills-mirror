@@ -291,6 +291,10 @@ export function cardOf(report) {
 
 `on('artifact')` 报告作品库里每个 `created`、`updated` 或 `removed` 的作品，以及谁改的、改了哪些文件。只有当你的 harness 的某个会话拥有它时，`session` 和 `workspace` 才有值；`removed` 报告不带会话，所以要按链接找卡片：同一个文件里的 `followArtifacts` 会把它从每个会话里删掉。用 `open-artifacts://artifact/<id>` 链接作键：daemon 换端口重启后页面地址会变，`viewUrl(url)` 给出当前地址。
 
+## 可选：作为你产品的一部分来提供
+
+有自己的 Open Artifacts 主目录的应用，可以用 `createHarness` 的 `host` 一次说清产品提供什么：哪些类型、谁做的模板、自己的市场、一开始就装好什么，以及用户在应用的哪里做各种事。之后用 `oa.templates` 在自己的页面里列出、安装模板并开始制作；Agent 需要模板时，由 `host.onInstallRequest` 来问用户。见[把 Open Artifacts 做进你的产品](integrating/host-app.zh-CN.md)和 [`examples/host-app`](../examples/host-app/README.md)。
+
 ## 可选：替页面调用模型
 
 页面可以向模型要一段文字，由用户选谁来回答。给 `createHarness` 传 `sample`，你的应用就成了可选的一项：它用自己的模型和额度回答每一轮，授权、次数上限、缓存和工具的多轮循环仍由 daemon 负责。
@@ -345,7 +349,7 @@ const oa = await createHarness({
 
 ## 命令与 skill
 
-人通过输入命令来要一个作品。默认是 `/open-artifacts <type> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
+人通过输入命令来要一个作品。默认是 `/open-artifacts <类型或模板> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
 
 - `installSkill({ dir, agentName, tools, opens })` 写出按你的 harness 渲染的 skill，和 `skill install` 一样，并在运行时更新改变它之后重写。见 [`examples/harness-node/skill.mjs`](../examples/harness-node/skill.mjs)。
 - `opens` 说明页面怎样到达人面前，因此决定 skill 里“展示给人”那一步怎么写。`installSkill`、`renderSkill`、`localSkill` 和 `keepSkillInstalled` 都接受它：
@@ -358,7 +362,7 @@ const oa = await createHarness({
   | `link` | 什么都不会自己打开；把 `view_url` 作为链接给人 | 以上都不是 |
 
   不传时，daemon 的渲染（`skill.get`）在你的 caps 有 `open`（来自 `hello` 或 profile）时用 `host`，否则用一段通用说明：Agent 有内置浏览器就用它，否则用 `Artifact open` 在电脑的浏览器里打开。`Harness.installSkill` 对 kit 自己的渲染（daemon 没连上或没有 `skill.get` 时使用）也这样做：你给 `createHarness` 传了 `open` 回调时，它传 `opens: 'host'`。你自己传的 `opens` 总是优先。独立的辅助函数（`installSkill(client, …)`、`renderSkill`、`localSkill`）不知道你的回调，要自己传 `opens`。
-- `commands()`（`commands.list`）为命令菜单给出每个已安装类型的一项：要插入的文本（`/artifact slides `）、标题、说明和起始提示。
+- `commands()`（`commands.list`）为命令菜单给出每个已安装类型或模板的一项：要插入的文本、标题、说明和起始提示。请按给出的顺序显示：先是内置类型，然后是其他类型，最后是模板。模板带 `base`，即它做的是哪些内置类型（`["slides"]`）：在标题旁边注明，免得被当成那个类型。`text` 要原样插入：来自市场的模板在里面用条目名（`/artifact translate@open-artifacts `），`type` 则是它在这台电脑上的 id。
 - skill 和 `quickstart` 读同一组选项：你的命令、Agent 名字、Agent 怎么调用工具、页面怎么打开、你的规则、要人确认的操作类别。
 
 harness 的规则分两种。`rules` 是文本（最多 4000 个字符），daemon 把它放在 skill 最前面，并说明它优先于后面的说明；它不改变任何权限。`policy` 是 daemon 会照着执行的数据：`offer`（只在被要求时做作品，还是主动提议）、`reuse`（`quickstart` 去哪里找可复用的作品）、`artifacts`（新作品默认放哪：`home` 是人的 Open Artifacts 文件夹，`workspace` 是工作区；你的应用不让 Agent 往工作文件夹之外写时写 `workspace`，见[设置](settings.zh-CN.md)）、`roles`（每种会话能做什么）和 `confirm`（每次都要人批准的操作类别）。单个会话的权限写在 `attach({ may, role })` 里，daemon 列出 `session.may` 时会强制执行（[Agent 工具](integrating/tools.zh-CN.md)）。
@@ -408,6 +412,7 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 框架、顶层视图、源、缩略图、主题 | [integrating/embedding.zh-CN.md](integrating/embedding.zh-CN.md) |
 | 页面在另一台电脑上的类型 | [integrating/remote-types.zh-CN.md](integrating/remote-types.zh-CN.md) |
 | 哪个运行时会启动、更新、锁定版本 | [integrating/runtime.zh-CN.md](integrating/runtime.zh-CN.md) |
+| 作为你自己产品的一部分来提供：类型、自己的市场、在你的页面里安装 | [integrating/host-app.zh-CN.md](integrating/host-app.zh-CN.md) |
 | 用你应用的模型替页面调用模型 | [integrating/sampling.zh-CN.md](integrating/sampling.zh-CN.md) |
 | 自己写程序为作品生成语音、转写、图片、配乐、音效或视频（媒体来源） | [integrating/media.zh-CN.md](integrating/media.zh-CN.md) |
 | 用一份对应方式把 MCP 服务器的一个工具当作媒体来源 | [integrating/media.zh-CN.md#连接器里的工具](integrating/media.zh-CN.md#连接器里的工具) |

@@ -76,9 +76,19 @@ When you have an example you like (a file, a link, an artifact), give it to your
 ## Use it
 
 - Ask any agent in your own words: the template says when it fits, and agents pick it.
-- Type `/open-artifacts <id> <what to make>`. If `<id>` is not installed on this computer yet, Open Artifacts searches
-  the official marketplace (`open-artifacts`), installs an exact match automatically (unless the official marketplace is
-  removed or disallowed by `allowedMarketplaces`), and starts using it right away.
+- Type `/open-artifacts <template> <what to make>`. A template goes where a type's name would, and the name says which
+  it is:
+
+  | You type | What it names |
+  | --- | --- |
+  | `/open-artifacts slides …` | A type, by its id: a built-in one, or one you added. |
+  | `/open-artifacts my-template …` | A template on this computer, by its id. |
+  | `/open-artifacts podcast-digest@open-artifacts …` | A marketplace's template, by its entry, `<id>@<marketplace>`. It is found whatever id it was installed under. |
+
+  A template from a marketplace cannot take a built-in type's id, so installing one never changes what `slides` means. If
+  an official template (`<id>@open-artifacts`, or just its `<id>`) is not installed on this computer yet, Open Artifacts
+  searches the official marketplace, installs an exact match automatically (unless the official marketplace is removed or
+  disallowed by `allowedMarketplaces`), and starts using it right away.
 - On the home page, click its card in **Templates**, under the **New** tiles or in the Templates tab (your own and the
   ones you installed are under **Installed** in the source menu). Give it your material and pick who does the work under
   **Hand to**: a conversation that is open, a new one in an app that starts by itself or that opens with everything
@@ -101,7 +111,8 @@ When you have an example you like (a file, a link, an artifact), give it to your
   [full access](settings.md#agent-permissions) to install it).
   An official template not installed here is also installed first when you press **Start** or **Copy**.
 - In any agent's chat, with the short line the form shows on its left (**Or say it in any conversation**):
-  `/open-artifacts <id> <material>`, and only what differs from the template's defaults.
+  `/open-artifacts <template> <material>`, and only what differs from the template's defaults. A marketplace's template
+  is always `<id>@<marketplace>` there, installed or not, so the line works on another computer too.
 - With no form at all: a template's details have **Ask your agent**, a prompt with the template and the language only.
   Press **Copy**, paste it into your chat and say what to make, there or in the box before you copy.
 

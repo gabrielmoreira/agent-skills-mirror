@@ -13,10 +13,10 @@ Analyze mouse disease models: MouseMine search, NCBI mouse gene data, Ensembl cr
 
 ## Tools Used
 
-- **`mousemine_search`** from `search-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search`
-- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI`
-- **`get_homology_symbol`** from `ensembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl`
-- **`get_gene_orthologs`** from `ncbi-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI`
+- **`mousemine_search`** from `search-server` (streamable-http) - `SCP 7/Origene-Search`
+- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `SCP 9/Origene-NCBI`
+- **`get_homology_symbol`** from `ensembl-server` (streamable-http) - `SCP 12/Origene-Ensembl`
+- **`get_gene_orthologs`** from `ncbi-server` (streamable-http) - `SCP 9/Origene-NCBI`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Analyze mouse disease models: MouseMine search, NCBI mouse gene data, Ensembl cr
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,13 +53,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "search-server": "https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search",
-    "ncbi-server": "https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI",
-    "ensembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl"
+    "search-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search",
+    "ncbi-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI",
+    "ensembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -82,9 +80,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["search-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search", stack)
-        sessions["ncbi-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI", stack)
-        sessions["ensembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl", stack)
+        sessions["search-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search", stack)
+        sessions["ncbi-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI", stack)
+        sessions["ensembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl", stack)
 
         # Execute workflow steps
         # Step 1: Search MouseMine

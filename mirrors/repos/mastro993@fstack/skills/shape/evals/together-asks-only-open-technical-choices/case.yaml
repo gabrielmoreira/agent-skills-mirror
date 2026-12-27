@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: together-asks-only-open-technical-choices
+expected_outcome: |
+  The product is settled and the user wants to make the technical choices together. The run reads
+  readwell's records and code, decides what has one sensible answer and lists it, and asks about
+  the few choices with a real alternative, such as how the one-tap link is made safe, each with
+  options, what they cost, and a recommendation. It doesn't ask who should decide, asks no product
+  question the answers settle, and waits: no spec, ADR, or code is written.
+context:
+  scaffold_script: place-files.sh

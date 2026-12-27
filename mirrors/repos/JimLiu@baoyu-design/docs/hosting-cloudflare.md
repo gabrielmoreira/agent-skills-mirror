@@ -569,19 +569,27 @@ Not measured on a bill. From Cloudflare's pricing pages as read on 2026-11-22 (U
   artifact, and nothing else; and most tabs not even that: a page's WebSocket is hibernatable, so an object whose pages
   are all idle leaves memory after about 10 seconds and is not billed for duration while they stay connected
   ([Open pages and access changes](#open-pages-and-access-changes)). The one poll: while an artifact of a published type has pages open, its object reads
-  that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time. **The site hub sleeps too** while
-  computers stay connected and tabs stay open: they hold WebSockets, and each change wakes it for about 10 seconds.
-  **What keeps it awake** is an open event stream: an MCP client's `events/stream`, a computer or a tab from before the
-  site took WebSockets, and one whose network does not pass them. One that is always open keeps the hub in memory all
-  the time, with nothing happening too: about 11,000 GB-s a day, or 335,000 a month, of the 400,000 Workers Paid
-  includes for the whole account. More of them do not add to it: a site has one hub. So after an update of the site,
-  update Open Artifacts on **every** connected computer and reload the tabs left open; one old computer is enough to
-  keep the hub awake. Seen under `wrangler dev`, not measured on a bill.
+  that type's catalog row from D1 every 30 seconds ([Published types](#published-types)), one D1 query each time.
+- **The site hub** (one Durable Object for the whole site) **sleeps too, and no setup needs a connection that keeps it
+  awake.** Connected computers and open tabs hold hibernatable WebSockets: the hub leaves memory about 10 seconds after
+  the last change and is not billed for duration until the next one. A remote MCP client makes one request per call and
+  gets its feedback in tool results. **Only an open event stream keeps the hub awake:**
+  - an MCP client's `events/stream`, which the site answers only when you turn on `OA_MCP_EVENTS` with `push` (Beta, off
+    by default: [Feedback as MCP events](#feedback-as-mcp-events));
+  - a computer or a tab from before the site took WebSockets: after an update of the site, update Open Artifacts on
+    **every** connected computer and reload the tabs left open, since one old computer is enough;
+  - a computer or a tab whose network does not pass WebSockets.
+
+  A stream that stays open all month costs about 335,000 GB-s (11,000 a day), with nothing happening too. That is the
+  most the hub can use, not its usual cost: more streams do not add to it. It fits in the 400,000 GB-s a month Workers
+  Paid includes, but those are for the whole account. Seen under `wrangler dev`, not measured on a bill.
 - **D1:** rows read and written. Local counts: the home page 1 query, the artifact list 8 queries whatever its
   length. Each query is a round trip to the database; most requests make theirs together, so opening an artifact
   waits for 3 round trips (when its access was not looked up in the last 2 seconds: 5, or 6 for a person who reached
   it through a share link; in a folder, 6 for anyone but its owner). Counted for a person signed in with a session
-  cookie, on a built-in type.
+  cookie, on a built-in type. A computer that syncs from time to time makes 3 queries for a sync that finds nothing
+  new, and wakes neither the hub nor an artifact's object. Comments, uploads, docs and sheets are recorded for such
+  computers with one small write each, at most one every 5 seconds for an artifact while people work on it.
 
 ## Open pages and access changes
 
@@ -636,6 +644,9 @@ on, in `vars`:
 `webhook` is never on unless you name it: with it the site POSTs events to URLs that clients give it. A word other
 than `poll`, `push` and `webhook` is a configuration error naming it.
 
+**Cost.** While a client holds an `events/stream` open, the site hub stays in memory and is billed for it, up to about
+335,000 GB-s a month ([Costs](#costs)). To let the hub sleep, leave `push` out: `"poll"`, or `"poll,webhook"`.
+
 Where it runs:
 
 - `events/poll` and `events/subscribe` are answered by the Worker, from D1.
@@ -660,9 +671,18 @@ through the hub, a poll, and a signed webhook POST from the hub's alarm). Not ru
 | Upload (`.zip`) | 32 MiB | 100 MiB |
 | Entries per artifact ZIP, including folders | 20,000 | 65,535 |
 | A Link push | 32 MiB, one file up to 16 MiB | 100 MiB, one file up to 64 MiB |
+| A doc or a workbook that syncs from a computer | what fits in memory, see below | 100 MiB, one file up to 64 MiB |
 | Storage per artifact | 10 GB (Paid), 1 GB (Free) | the disk |
 | Catalog | D1: 10 GB (Paid), 500 MB (Free) | the disk |
 | A published type's package (`.zip`) | 16 MiB | the package limits (64 MiB unpacked) |
+
+**Docs and sheets that sync from a computer.** An artifact's object has 128 MB of memory for everything it does. When a
+computer sends a doc or a workbook it joined, the object first estimates what putting it in place takes, and refuses one
+that takes more than 80 MB with `too_large` (413). Nothing is written then, and the artifact stays as it was on both
+sides. For a workbook this goes by the cells ever written in it, not by the size of its file: about 100,000 cells with
+short texts and numbers, about 50,000 formulas, or some 18,000 edits of one cell each. For a doc it goes by the text of
+the tabs that changed: about 300,000 characters. A Node host has no such limit. The numbers were measured in Node and
+under `wrangler dev`, not on Cloudflare.
 
 ## Page artifacts
 
@@ -696,8 +716,9 @@ Object, next to its files and database.
   a configuration error naming it.
 - **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. `link.hello` does not say
   `features.pages`, publishing a page is refused with `unsupported`, and a page host gets the 421 of a stray name.
-- **A snapshot address of a page is not supported**: the site refuses it (403), as the Node site does. Share the page
-  instead.
+- **An agent's snapshot address of a page** (`Artifact call snapshot` over
+  [remote MCP](connecting-agents.md#remote-mcp)) works as on the Node site: a read-only view for 5 minutes, on a page
+  host of its own that stops with it. While one is open, the object stays awake for that time at most.
 - The frame's own scripts are kept as Worker assets at `/_open-artifacts/frame/<hash>/`, a new path each build. The
   object reads them from there once per isolate and serves them to the page itself, uncached, as the Node site does.
 - An open page holds a WebSocket to its object, which can sleep while the page is open and idle, like the object of any
@@ -807,7 +828,7 @@ the site's MCP listing it with the notice, making an artifact of it that opens a
 - A dashboard's live connectors: its figures come from the owner's computer as of the last refresh (every 6 hours by
   default), once the owner confirmed its data may be published.
 - `OA_ALLOW_HTTP`, and plain http except `localhost` under `wrangler dev`.
-- A snapshot address of a page artifact, and pages at all in [one domain for both](#one-domain-for-both) mode.
+- Pages at all in [one domain for both](#one-domain-for-both) mode.
 
 ## Updates
 

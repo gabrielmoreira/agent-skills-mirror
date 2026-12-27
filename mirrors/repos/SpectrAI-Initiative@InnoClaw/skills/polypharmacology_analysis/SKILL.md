@@ -13,10 +13,10 @@ Analyze a drug's multi-target pharmacology: get targets from ChEMBL, functional 
 
 ## Tools Used
 
-- **`get_target_by_name`** from `chembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL`
-- **`get_functional_enrichment`** from `string-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING`
-- **`kegg_link`** from `kegg-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG`
-- **`get_mechanism_by_id`** from `chembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL`
+- **`get_target_by_name`** from `chembl-server` (streamable-http) - `SCP 4/Origene-ChEMBL`
+- **`get_functional_enrichment`** from `string-server` (streamable-http) - `SCP 6/Origene-STRING`
+- **`kegg_link`** from `kegg-server` (streamable-http) - `SCP 5/Origene-KEGG`
+- **`get_mechanism_by_id`** from `chembl-server` (streamable-http) - `SCP 4/Origene-ChEMBL`
 
 ## Workflow
 
@@ -42,8 +42,6 @@ Analyze a drug's multi-target pharmacology: get targets from ChEMBL, functional 
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -54,13 +52,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "chembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL",
-    "string-server": "https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING",
-    "kegg-server": "https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG"
+    "chembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL",
+    "string-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/6/Origene-STRING",
+    "kegg-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/5/Origene-KEGG"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -81,9 +79,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["chembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/4/Origene-ChEMBL", stack)
-        sessions["string-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING", stack)
-        sessions["kegg-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG", stack)
+        sessions["chembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/4/Origene-ChEMBL", stack)
+        sessions["string-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/6/Origene-STRING", stack)
+        sessions["kegg-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/5/Origene-KEGG", stack)
 
         # Execute workflow steps
         # Step 1: Get drug targets from ChEMBL

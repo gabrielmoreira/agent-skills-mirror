@@ -85,7 +85,7 @@ does not, the agent sends the files through the daemon. See [Settings](../../doc
 Grok looks for skills in nested folders too, so besides `open-artifacts` it lists each type's own skill that the
 plugin carries (`slides`, `docs`, `whiteboard`, … from `skills/open-artifacts/vendor/artifact-types/`; a name another
 skill holds shows as `open-artifacts:<name>`). Each of them makes and changes its type through the same tools, so
-either way in works; `/open-artifacts <type> …` stays the one to type. A plugin's manifest cannot narrow this: a path
+either way in works; `/open-artifacts <type or template> …` stays the one to type. A plugin's manifest cannot narrow this: a path
 to the one `SKILL.md` loads no skill at all.
 
 ## Pictures

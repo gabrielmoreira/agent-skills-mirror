@@ -13,11 +13,11 @@ Complete protein characterization: validate sequence, compute all properties, pr
 
 ## Tools Used
 
-- **`is_valid_protein_sequence`** from `server-2` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool`
-- **`analyze_protein`** from `server-17` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/17/BioInfo-Tools`
-- **`ComputeProtPara`** from `server-29` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio`
-- **`pred_protein_structure_esmfold`** from `server-3` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model`
-- **`run_fpocket`** from `server-3` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model`
+- **`is_valid_protein_sequence`** from `server-2` (streamable-http) - `SCP 2/DrugSDA-Tool`
+- **`analyze_protein`** from `server-17` (streamable-http) - `SCP 17/BioInfo-Tools`
+- **`ComputeProtPara`** from `server-29` (sse) - `SCP 29/SciToolAgent-Bio`
+- **`pred_protein_structure_esmfold`** from `server-3` (streamable-http) - `SCP 3/DrugSDA-Model`
+- **`run_fpocket`** from `server-3` (streamable-http) - `SCP 3/DrugSDA-Model`
 
 ## Workflow
 
@@ -45,8 +45,6 @@ Complete protein characterization: validate sequence, compute all properties, pr
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -57,14 +55,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-2": "https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool",
-    "server-17": "https://scp.intern-ai.org.cn/api/v1/mcp/17/BioInfo-Tools",
-    "server-29": "https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio",
-    "server-3": "https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model"
+    "server-2": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool",
+    "server-17": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/17/BioInfo-Tools",
+    "server-29": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/29/SciToolAgent-Bio",
+    "server-3": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -85,10 +83,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-2"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool", stack)
-        sessions["server-17"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/17/BioInfo-Tools", stack)
-        sessions["server-29"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/29/SciToolAgent-Bio", stack)
-        sessions["server-3"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model", stack)
+        sessions["server-2"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool", stack)
+        sessions["server-17"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/17/BioInfo-Tools", stack)
+        sessions["server-29"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/29/SciToolAgent-Bio", stack)
+        sessions["server-3"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model", stack)
 
         # Execute workflow steps
         # Step 1: Validate sequence

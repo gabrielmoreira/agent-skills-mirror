@@ -35,7 +35,7 @@ Load this reference whenever adding, modifying, or removing features, artifact t
   - `docs/plugins.md` / `.zh-CN.md`
 - **Integrating Open Artifacts into an agent product**
   - `docs/integrating.md` / `.zh-CN.md` — The integrator guide: levels 0–4, from the skill and the command line to the kit, embedded pages and the library.
-  - `docs/integrating/{tools,wake,mcp-events,embedding,remote-types,runtime,non-node,sampling,connectors,send-program,security,testing,limits}.md` / `.zh-CN.md` — One topic each.
+  - `docs/integrating/{tools,wake,mcp-events,embedding,remote-types,runtime,host-app,non-node,sampling,connectors,send-program,security,testing,limits}.md` / `.zh-CN.md` — One topic each.
   - `docs/spec/{harness-api,embed,profile}.md` / `.zh-CN.md` — References: every Harness API method, feature, event and error; the Shell embed messages and `harness-kit/embed`; harness profile fields.
 
 ### Authoritative runtime skills & package docs

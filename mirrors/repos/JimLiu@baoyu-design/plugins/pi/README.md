@@ -55,7 +55,7 @@ pi install npm:pi-open-artifacts
 | Comments and requests from the page | They reach the session that owns the artifact right away. Your own words become a user message: a new turn when Pi is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes an `open-artifacts` custom message that the model reads and that is never taken for your words; it wakes an idle Pi the same way. What was sent while the session was closed comes when you open it again (`pi --resume`). |
 | System prompt | The always-on Open Artifacts prompt, as its own `<open_artifacts>` section of Pi's system prompt. |
 | Skill `open-artifacts` | Rendered for Pi (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/pi/` and given to Pi on start. `/skill:open-artifacts` loads it. |
-| Command `/open-artifacts <type> <what to make>` | Runs the skill with your request, with the installed types as completions. |
+| Command `/open-artifacts <type or template> <what to make>` | Runs the skill with your request, with the installed types, then the templates, as completions. |
 | Session state | `running` while Pi works and `idle` when it has settled, so pages say whether the agent is busy. Files Pi's own `write` and `edit` tools change are reported (`agent.wrote`), so an open page follows at once. |
 
 Pi has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent

@@ -13,6 +13,7 @@ metadata:
 ### 1. MCP Server Definition
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -33,7 +34,7 @@ class DrugSDAClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": self.api_key}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -87,10 +88,11 @@ This workflow predicts protein-ligand binding affinity using the Boltz-2 deep le
 **Implementation:**
 
 ```python
+import os
 ## Initialize client
 client = DrugSDAClient(
-    "https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model",
-    "<your-api-key>"
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model",
+    ""
 )
 
 if not await client.connect():

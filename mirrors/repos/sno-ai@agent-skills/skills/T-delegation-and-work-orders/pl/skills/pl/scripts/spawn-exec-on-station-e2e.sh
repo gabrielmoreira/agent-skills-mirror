@@ -16,6 +16,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# sno finds Sno Station through HOME; the fixture home has none, and `sno reach` there does nothing.
+mkdir -p "$root/sno"
+printf '#!/usr/bin/env bash\nHOME=%q exec %q "$@"\n' "$HOME" "$(command -v sno)" >"$root/sno/sno"
+chmod +x "$root/sno/sno"
+export PATH="$root/sno:$PATH"
 export HOME="$root/home" SNO_REACH_ROOT="$root/reach"
 mkdir -p "$HOME" "$root/repo/ai-doc" "$root/bin"
 export PL_REGISTRY="$root/registry.tsv"

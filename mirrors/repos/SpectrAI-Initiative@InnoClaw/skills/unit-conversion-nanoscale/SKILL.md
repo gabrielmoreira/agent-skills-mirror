@@ -11,6 +11,7 @@ metadata:
 ## Usage
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -25,7 +26,7 @@ class UnitClient:
 
     async def connect(self):
         try:
-            self.transport = streamablehttp_client(url=self.server_url, headers={"SCP-HUB-API-KEY": self.api_key})
+            self.transport = streamablehttp_client(url=self.server_url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
             self.read, self.write, self.get_session_id = await self._stack.enter_async_context(self.transport)
@@ -53,7 +54,7 @@ class UnitClient:
             return {"error": "parse error"}
 
 ## Initialize and use
-client = UnitClient("https://scp.intern-ai.org.cn/api/v1/mcp/27/Physical_Quantities_Conversion", "<your-api-key>")
+client = UnitClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/27/Physical_Quantities_Conversion", "")
 await client.connect()
 
 # Nanoscale unit conversions

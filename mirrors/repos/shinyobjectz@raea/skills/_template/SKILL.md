@@ -8,7 +8,7 @@ metadata:
 
 # SKILL_NAME
 
-<!-- Delete these comments as you fill each section. See docs/skills/SOP.md. -->
+<!-- Delete these comments as you fill each section. See docs/skills/RULES.md. -->
 
 ## What this is for
 

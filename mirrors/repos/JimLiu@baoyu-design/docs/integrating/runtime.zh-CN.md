@@ -33,6 +33,8 @@ const oa = await createHarness({
 
 kit 以 `<你的 Node 或 Electron> <runtime>/scripts/open-artifacts.mjs daemon run` 的方式、在后台、带 `ELECTRON_RUN_AS_NODE=1` 启动它，所以 Electron 应用不需要另外的 Node。它的输出写到 `<home>/logs/daemon.out`；启动失败时抛出 `daemon_failed`，写明这个文件。关掉了 `RunAsNode` fuse 的 Electron 应用要自己启动它（[见下文](#关掉-runasnode-fuse-的-electron-应用)）。
 
+主目录里有 `host.json` 时（[把 Open Artifacts 做进你的产品](host-app.zh-CN.md)），daemon 还必须是用这个文件启动的：用旧文件启动的会被换掉；不认识这个文件的旧运行时不会被使用。
+
 ## 应用退出时
 
 kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的页面可能还在用它，没有任何连接满 30 分钟后它才自己退出。但它跑在你的可执行文件上，它的类型服务器也是。Windows 上，正被进程运行的文件不能替换，所以只要它们还在，原地替换应用的更新程序就会失败。这时设 `daemon.endWithApp`：
@@ -40,7 +42,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.37.1' },
+  runtime: { dir: runtimeDir, version: '0.38.0' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```

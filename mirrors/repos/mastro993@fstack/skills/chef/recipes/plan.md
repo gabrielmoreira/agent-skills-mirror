@@ -1,10 +1,9 @@
 # Plan the work
 
-For work of several units or PRs, or a goal to run unattended. Ends with a done-check that fails today and units in order, each with its own check; chef routes the units next.
+**Goal:** a done-check that fails today, and units in order, each with its own check.
 
-- **Decisions.** List what the work turns on. A decision is **one-way** when it breaks something outside the repo relies on, deletes or rewrites stored data, or fixes a format or API others will build on. Settle one-way decisions before anything builds on them, with [**design**](../../design/SKILL.md), and open product decisions with [**feature-design**](../../feature-design/SKILL.md). Make the rest yourself and list them as assumptions.
-- **Done-check first.** Make it runnable and run it on today's code before any other work: a script or test committed on the branch that will carry the plan, a scenario through [**verify**](../../verify/SKILL.md), or a number through [**measure**](../../measure/SKILL.md). It fails, and that output is the **baseline**. One that passes means the work is done or the check is wrong: settle which with the user.
-  - Write it from the outside, the way the user or a caller sees the result, so any good solution passes. Aim it at what could look fine and still be wrong, such as a migration that works only for new records. Keep it short enough for the user to read every line, since that reading is how they agree what done means.
-- **Units.** Each unit ends in a state someone can check and can be kept on its own, sized to what one session carries from start to finish. Put the one most likely to change the plan first. When the user wants issues or a plan file, split with [**create-issues**](../../create-issues/SKILL.md); it asks where the plan lives. An unattended run keeps its plan where a restart finds it, on the tracker or in a plan file; a one-unit plan goes into the run's first logbook entry.
+1. Write the done-check from the user's side, on a branch, and run it. It has to fail.
+2. Settle what can't be undone first: stored data, public formats, outside callers. Use [**design**](../../design/SKILL.md), or [**shape**](../../shape/SKILL.md) for product decisions.
+3. Split into units one session can finish, the riskiest first. When the user wants issues, file them with [**create-issues**](../../create-issues/SKILL.md).
 
-**Reply:** the goal; the done-check with its failing output; the decisions, one-way ones marked; the units in order, each with its check; where the plan lives; and what comes next.
+**Reply:** the done-check with its failing output, the decisions with the hard-to-undo ones marked, and the units with their checks.

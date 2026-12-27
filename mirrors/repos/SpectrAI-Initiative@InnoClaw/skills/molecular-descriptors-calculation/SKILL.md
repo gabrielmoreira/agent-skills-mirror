@@ -27,11 +27,12 @@ This workflow calculates advanced molecular descriptors used in QSAR modeling, d
 **Implementation:**
 
 ```python
+import os
 ## Initialize client
-HEADERS = {"SCP-HUB-API-KEY": "<your-api-key>"}
+HEADERS = {"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
 
 client = ChemicalToolsClient(
-    "https://scp.intern-ai.org.cn/api/v1/mcp/31/SciToolAgent-Chem",
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/31/SciToolAgent-Chem",
     HEADERS
 )
 

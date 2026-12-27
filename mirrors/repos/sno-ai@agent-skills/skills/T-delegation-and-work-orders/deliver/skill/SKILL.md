@@ -63,6 +63,9 @@ available, run `scripts/deliver-proof` from this skill's folder instead.
    - `sno deliver-proof see <charter> <n> <evidence-file> "<what was observed>"`: when inspection is
      the proof (a produced document, a message at its receiver, a screen). The evidence file is
      a nonempty file, named relative to the current directory.
+   - `sno deliver-proof untested <charter> <n> "<why>"`: when the check cannot run here (no such
+     machine, no access). It is not a pass, and the work stays unfinished until someone tests it
+     or the owner drops the check.
 
    Prove the result where the requester would see it: read back the saved value, open the
    produced file, read the message at its receiver. Never substitute a mock's answer, a
@@ -75,7 +78,9 @@ available, run `scripts/deliver-proof` from this skill's folder instead.
 6. **Close.** Run `sno deliver-proof check <charter>` and read its output. Only when it exits 0,
    write `## Report` (what worked, which checks ran and how, anything unfinished) and set
    `status: delivered`. A failing record step is logged and repaired on its own; it does not
-   undo working results. Tell whoever dispatched you the result and what remains.
+   undo working results. Tell whoever dispatched you the result and what remains, and show them
+   the output of `sno deliver-proof receipt <charter>` unchanged, also when the work is not done.
+   Anyone can run that command themselves; it prints what was recorded, not what you say.
 
 Publish, send to other people, spend, delete, deploy and commit only within the owner's
 authorization. If `~/.config/sno/decision-rights.md` exists (the `pl` skill creates it), it

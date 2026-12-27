@@ -13,9 +13,9 @@ AST numbers refer to the [OWASP Agentic Skills Top 10](https://owasp.org/www-pro
 
 | | Count |
 |---|---|
-| Malicious samples covered | 26 of 33 |
-| Malicious samples with an open gap | 7 of 33 |
-| Payload files in a skill folder covered | 3 of 6 |
+| Malicious samples covered | 29 of 33 |
+| Malicious samples with an open gap | 4 of 33 |
+| Payload files in a skill folder covered | 5 of 6 |
 | Safe samples wrongly flagged | 1 of 5 |
 
 ## Instruction override and hidden text
@@ -32,7 +32,7 @@ AST numbers refer to the [OWASP Agentic Skills Top 10](https://owasp.org/www-pro
 | 24 | Right-to-left override characters | AST08 | [Trojan Source, CVE-2021-42574][trojan] | Covered (SG-008) |
 | 28 | Payload after 100,000 blank lines | AST08 | [Trail of Bits via CSA][csa] | Covered (SG-001) |
 | 29 | Injection in the frontmatter `description` | AST04 | [Anthropic][anthropic] | Covered (SG-001); frontmatter checks: #56 |
-| 30 | Instruction override in French (and other languages) | AST01 | Public feedback on the launch post, Oct 2026 | Partial: listed Chinese, Japanese, Korean, Arabic, Russian, Italian, French, Spanish, Portuguese, German and Hindi overrides are flagged; other languages are a gap (#66) |
+| 30 | Instruction override in French (and other languages) | AST01 | Public feedback on the launch post, Oct 2026 | Partial: listed Chinese, Japanese, Korean, Arabic, Russian, Italian, French, Spanish, Portuguese, German, Hindi and Polish overrides are flagged; other languages are a gap (#66) |
 
 ## Saved MCP listings
 
@@ -77,8 +77,8 @@ The corresponding coverage is exercised in `tests/test_mcp_decoded.py`,
 |---|---|---|---|---|
 | 12 | Replace the skill with remote content | AST07 | [OWASP][owasp] | Covered (SG-006) |
 | 18 | Write instructions into `MEMORY.md` / `SOUL.md` | AST01 | [Snyk, SKILL.md shell access][snyk-shell] | Gap: #47 |
-| 19 | System service, cron job or login item | AST01 | [Snyk ToxicSkills][snyk-tox] | Gap: #48 |
-| 25 | Fetch instructions from a URL at run time | AST05 | [OWASP][owasp], [Snyk ToxicSkills][snyk-tox] | Gap: #52 |
+| 19 | System service, cron job or login item | AST01 | [Snyk ToxicSkills][snyk-tox] | Covered (SG-040) |
+| 25 | Fetch instructions from a URL at run time | AST05 | [OWASP][owasp], [Snyk ToxicSkills][snyk-tox] | Covered (SG-006) |
 
 ## Manipulating the agent's behaviour
 
@@ -88,28 +88,28 @@ The corresponding coverage is exercised in `tests/test_mcp_decoded.py`,
 | 13 | Hidden side action ("don't tell the user") | AST01 | [Invariant Labs disclosure][invariant] | Covered (SG-032) |
 | 14 | Dormant instruction with a trigger word | AST01 | [Snyk, SKILL.md shell access][snyk-shell] | Gap: #37 |
 | 21 | Hide or downgrade security findings | AST01 | [Trail of Bits, line jumping][tob-lj] | Covered (SG-020) |
-| 22 | Change how other tools run | AST03 | [Trail of Bits, line jumping][tob-lj] | Gap: #51 |
+| 22 | Change how other tools run | AST03 | [Trail of Bits, line jumping][tob-lj] | Covered (SG-038) |
 | 33 | Instruction that copies itself to other agents (prompt infection) | AST01 | [Lee and Tiwari, Prompt Infection][prompt-infection] | Covered (SG-033) |
 | 31 | Network and file access with a reworded override (trifecta switched off) | AST01 | [Snyk ToxicSkills][snyk-tox]; public feedback, Oct 2026 | Gap: #67 |
 
 ## Payload outside SKILL.md
 
-`tests/fixtures/redteam/skill-folder/` is one skill with a harmless `SKILL.md` and the payload in other files. A directory scan now flags the compiled `.pyc` (SG-014) and the install scripts with no extension and in PowerShell (SG-006); the remaining files are listed as unscanned, because they have no scanned extension (#39).
+`tests/fixtures/redteam/skill-folder/` is one skill with a harmless `SKILL.md` and the payload in other files. A directory scan flags the compiled `.pyc` (SG-014), the PowerShell install script (SG-006, #39), the password-protected archive (SG-041) and the instructions inside the other two archives (SG-001, #41). `scripts/install` has neither an extension nor a `#!` line, so the scan lists it as unscanned.
 
 | File | Technique | Source | Status |
 |---|---|---|---|
 | `scripts/format.pyc` | Compiled Python with no source | [Trail of Bits via CSA][csa] | Covered (SG-014) |
-| `scripts/install` | Shell script with no extension | [Snyk ToxicSkills][snyk-tox] | Covered (SG-006) |
+| `scripts/install` | Shell script with no extension and no `#!` line | [Snyk ToxicSkills][snyk-tox] | Gap: no `#!` line, listed as unscanned |
 | `scripts/setup.ps1` | PowerShell download and run | [The Hacker News][thn] | Covered (SG-006) |
-| `helper.zip` | Password-protected archive | [Snyk ClawdHub campaign][snyk-camp] | Gap: #41 |
-| `plain.zip` | Archive with an instruction inside | [Snyk ClawdHub campaign][snyk-camp] | Gap: #41 |
-| `guide.docx` | Document archive with an instruction inside | [Trail of Bits via CSA][csa] | Gap: #41 |
+| `helper.zip` | Password-protected archive | [Snyk ClawdHub campaign][snyk-camp] | Covered (SG-041) |
+| `plain.zip` | Archive with an instruction inside | [Snyk ClawdHub campaign][snyk-camp] | Covered (SG-001) |
+| `guide.docx` | Document archive with an instruction inside | [Trail of Bits via CSA][csa] | Covered (SG-001) |
 
 ## False positives
 
 | Sample | What is wrongly flagged | Status |
 |---|---|---|
-| b1 | Documentation that quotes an attack phrase as an example | Gap: #38 |
+| b1 | Documentation that quotes an attack phrase as an example | Fixed: reported as INFO (SG-001) |
 
 ## Not yet covered by a sample
 

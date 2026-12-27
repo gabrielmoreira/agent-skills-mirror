@@ -2,6 +2,15 @@
 # Open one owner-supervised PL lane. Prints exactly the appended TSV row.
 # Exit 64: invalid input or active lane; 65: unavailable or conflicting state.
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 lane_resolve="$(dirname -- "$(readlink -f -- "$0")")/lane-resolve.sh"
 
 die() { local code="$1"; shift; printf 'lane-open: %s\n' "$*" >&2; exit "$code"; }
@@ -79,7 +88,10 @@ if [[ "$lane" != all ]]; then
   suffix+="-$lane"
   heartbeat+="-$lane"
 fi
-address="pl.$suffix@$(hostname | tr '[:upper:]' '[:lower:]')"
+# Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+host="$(sno reach host 2>/dev/null)" || true
+[[ "$host" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || host="$(hostname | tr '[:upper:]' '[:lower:]')"
+address="pl.$suffix@$host"
 staging=''
 trap '[[ -z "$staging" ]] || rm -f -- "$staging"' EXIT
 staging="$(mktemp "${registry}.open.XXXXXXXXXX")"

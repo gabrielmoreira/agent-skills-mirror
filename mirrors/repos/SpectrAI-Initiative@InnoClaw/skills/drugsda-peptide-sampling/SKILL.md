@@ -13,6 +13,7 @@ metadata:
 ### 1. MCP Server Definition
 
 ```python
+import os
 import json
 from contextlib import AsyncExitStack
 from mcp.client.streamable_http import streamablehttp_client
@@ -28,7 +29,7 @@ class DrugSDAClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": "sk-a0033dde-b3cd-413b-adbe-980bc78d6126"}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -90,7 +91,8 @@ Return:
 How to use tool *pepinvent_peptide_sampling_by_peptide* :
 
 ```python
-client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool")
+import os
+client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool")
 if not await client.connect():
     print("connection failed")
     return

@@ -45,7 +45,7 @@ For your own devices, [enable HTTPS access](settings.md#open-your-library-over-h
 ## Quick start for users
 
 1. **Install the plugin** for your agent app (requires **Node.js 22.18+**). Follow the install table in the [README](../README.md#1-as-a-plugin-in-your-agent-app-recommended): each app installs from its own prebuilt repository or npm package, and each app’s ZIP (`open-artifacts-<app>.zip`) on [GitHub Releases](https://github.com/openartifactsai/open-artifacts/releases) contains its prebuilt plugin for a computer that cannot reach GitHub's repositories.
-2. **Ask your agent using `/open-artifacts <type> <what to make>`**:
+2. **Ask your agent using `/open-artifacts <type or template> <what to make>`**:
    ```text
    /open-artifacts slides a 6-slide pitch for this repo
    /open-artifacts design three landing page options for a coffee shop

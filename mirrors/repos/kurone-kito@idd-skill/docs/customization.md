@@ -430,9 +430,16 @@ dependency wiring behind.
 
 Start with [IDD review policy profiles](idd-review-policy-profiles.md).
 The distributed default is `quiet-window`, where reviews from any bot or
-person count, the review wait ends after `reviewWait.quietWindow` (default 30
-minutes) passes with no new review activity, and normal CI, branch protection,
-unresolved-thread, review freshness, and claim checks still gate the merge.
+person count, and normal CI, branch protection, unresolved-thread, review
+freshness, and claim checks still gate the merge. The review wait ends early
+once a counted review (a submitted review that approves, requests changes or
+has a non-blank body, and carries no review-reply stamp and no hidden IDD
+marker) is on the head, every expected reviewer
+(`reviewWait.expectedReviewers`, empty by default) and every login with a
+counted review on an earlier head has a counted review on the head, and no
+review request or thread is pending or unresolved; with the default, one review
+can end the wait at once. Otherwise it ends after `reviewWait.quietWindow`
+(default 30 minutes) passes with no new review activity.
 
 Choose a different profile when a repository has a different review
 authority:
@@ -723,7 +730,8 @@ already computes (`ackOnlyPostDisposition`), except that the
 own timestamp of an unedited top-level disposition by a trusted author
 (advisory bots excepted) is left out, so the agent's own unedited disposition
 reply never restarts the window (observed 2026-10-12 on a kurone-kito/dotfiles
-pull request; issue `#4123`). An edit to that disposition, or an unresolved
+pull request; issue `kurone-kito/idd-skill#4123`). An edit to that
+disposition, or an unresolved
 edit state, does restart it. It needs no extra persisted state: an unresolved
 item keeps the anchor fresh, and a watermark never reopens it. A top-level
 advisory-bot comment that is not itself a disposition, and whose last activity

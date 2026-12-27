@@ -13,10 +13,10 @@ Annotate protein function: UniProt metadata, InterPro domains, functional predic
 
 ## Tools Used
 
-- **`query_uniprot`** from `server-1` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory`
-- **`query_interpro`** from `server-1` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory`
-- **`predict_protein_function`** from `server-1` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory`
-- **`get_functional_enrichment`** from `string-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING`
+- **`query_uniprot`** from `server-1` (sse) - `SCP 1/VenusFactory`
+- **`query_interpro`** from `server-1` (sse) - `SCP 1/VenusFactory`
+- **`predict_protein_function`** from `server-1` (sse) - `SCP 1/VenusFactory`
+- **`get_functional_enrichment`** from `string-server` (streamable-http) - `SCP 6/Origene-STRING`
 
 ## Workflow
 
@@ -42,8 +42,6 @@ Annotate protein function: UniProt metadata, InterPro domains, functional predic
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -54,12 +52,12 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-1": "https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory",
-    "string-server": "https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING"
+    "server-1": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/1/VenusFactory",
+    "string-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/6/Origene-STRING"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -80,8 +78,8 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-1"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/1/VenusFactory", stack)
-        sessions["string-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING", stack)
+        sessions["server-1"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/1/VenusFactory", stack)
+        sessions["string-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/6/Origene-STRING", stack)
 
         # Execute workflow steps
         # Step 1: Get UniProt metadata

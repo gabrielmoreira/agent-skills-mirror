@@ -11,6 +11,7 @@ metadata:
 ## Usage
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -25,7 +26,7 @@ class OrigeneClient:
 
     async def connect(self):
         try:
-            self.transport = streamablehttp_client(url=self.server_url, headers={"SCP-HUB-API-KEY": self.api_key})
+            self.transport = streamablehttp_client(url=self.server_url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
             self.read, self.write, self.get_session_id = await self._stack.enter_async_context(self.transport)
@@ -60,7 +61,7 @@ class OrigeneClient:
         return "".join(texts)
 
 ## Initialize and use
-client = OrigeneClient("https://scp.intern-ai.org.cn/api/v1/mcp/6/Origene-STRING", "<your-api-key>")
+client = OrigeneClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/6/Origene-STRING", "")
 await client.connect()
 
 result = await client.session.call_tool("get_ppi_enrichment", arguments={"identifiers": ["Pax6", "Sox2", "Nanog"], "species": 10090})

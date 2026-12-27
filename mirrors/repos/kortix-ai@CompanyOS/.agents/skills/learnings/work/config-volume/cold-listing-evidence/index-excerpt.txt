@@ -1,0 +1,194 @@
+Source: hosts/host-agent/internal/volimg/index.go at 686c1a31197cf1d3828617dc20682ea174ece259
+
+func LoadIndexAt(ctx context.Context, st BlockStore, org, dir, wantSha string) (*Index, error) {
+	if wantSha != "" {
+		if x, ok := rootCache.get(wantSha); ok {
+			return &Index{st: st, org: org, Root: x.Root, Sha: x.Sha, Raw: x.Raw}, nil
+		}
+	}
+	raw, err := GetFileSha(ctx, st, dir+"/index.bin", "index", org, wantSha)
+	if err != nil {
+		return nil, fmt.Errorf("volimg: load %s/index.bin: %w", dir, err)
+	}
+	sha := Sum(raw).String()
+	if wantSha != "" && sha != wantSha {
+		return nil, fmt.Errorf("volimg: %s/index.bin sha mismatch", dir)
+	}
+	root, err := DecodeRoot(raw)
+	if err != nil {
+		return nil, err
+	}
+	x := &Index{st: st, org: org, Root: root, Sha: sha, Raw: raw}
+	rootCache.put(sha, x)
+	return x, nil
+}
+
+
+
+func (x *Index) Children(ctx context.Context, dir, after string, limit int) ([]Entry, error) {
+	return x.children(ctx, dir, after, limit, nil)
+}
+
+// children is Children calling before(pi) ahead of each page it reads.
+func (x *Index) children(ctx context.Context, dir, after string, limit int, before func(int)) ([]Entry, error) {
+	prefix := childPrefix(dir)
+	from := prefix
+	if after != "" {
+		from = after + "\x00"
+	}
+	it := &Iter{x: x, ctx: ctx, before: before}
+	it.seek(from)
+	var out []Entry
+	for {
+		e := it.Next()
+		if e == nil {
+			return out, it.Err()
+		}
+		if !strings.HasPrefix(e.Path, prefix) {
+			return out, nil
+		}
+		rest := e.Path[len(prefix):]
+		if rest == "" {
+			continue // the root entry itself
+		}
+		if k := strings.IndexByte(rest, '/'); k >= 0 {
+			// A descendant whose parent row is missing or already emitted:
+			// jump past that child's whole subtree.
+			it.seek(prefix + rest[:k] + "0")
+			continue
+		}
+		out = append(out, *e)
+		if limit > 0 && len(out) >= limit {
+			return out, nil
+		}
+	}
+}
+
+// childPages lists the pages a listing of dir's children (children) is
+// likely to read, ascending. A listing seeks past each child's subtree, so it
+// reads the page the dir starts in, the pages direct children are in, and the
+// two pages around each subtree's end; a page that starts and ends inside one
+// child's subtree, with the pages on both sides in it too, is never read.
+// Page first keys are all it takes, so the plan costs no read. It is a hint
+// for a read-ahead: a page it misses the listing reads itself.
+func (x *Index) childPages(dir string) []int {
+	first := x.pageOf(childPrefix(dir))
+	if first < 0 {
+		return nil
+	}
+	prefix := childPrefix(dir)
+	pages := x.Root.Pages
+	// below names the child whose subtree key is in, "" for the dir's direct
+	// children and for keys outside the dir.
+	below := func(key string) string {
+		if !strings.HasPrefix(key, prefix) {
+			return ""
+		}
+		rest := key[len(prefix):]
+		if k := strings.IndexByte(rest, '/'); k >= 0 {
+			return rest[:k]
+		}
+		return ""
+	}
+	var out []int
+	for p := first; p < len(pages); p++ {
+		key := pages[p].FirstKey
+		if p > first && key > prefix && !strings.HasPrefix(key, prefix) {
+			// The page after the dir's last: the listing reads it to see
+			// where the dir ends.
+			out = append(out, p)
+			break
+		}
+		if c := below(key); c != "" && p > first && p+1 < len(pages) && below(pages[p-1].FirstKey) == c && below(pages[p+1].FirstKey) == c {
+			continue
+		}
+		out = append(out, p)
+	}
+	return out
+}
+
+// Walk visits dir itself (when present) and every descendant in path order.
+// Returning false from fn stops the walk.
+func (x *Index) Walk(ctx context.Context, dir string, fn func(*Entry) bool) error {
+	return x.walk(ctx, dir, fn, nil)
+}
+
+// walk is Walk calling before(pi) ahead of each page it reads. After dir's
+// own row it seeks to dir+"/": a page that holds only siblings sorting
+// between the two ("dir!", "dir-old/…", "dir.bak/…") is never read, however
+// many there are. Every descendant sorts in [dir+"/", dir+"0"), so the first
+// row past them ends the walk.
+func (x *Index) walk(ctx context.Context, dir string, fn func(*Entry) bool, before func(int)) error {
+	it := &Iter{x: x, ctx: ctx, before: before}
+	it.seek(dir)
+	if dir != "" {
+		if it.err != nil {
+			return it.err
+		}
+		// dir's own row is where the seek landed, or nowhere: every later
+		// page starts after dir. It is read in place, so no page past it
+		// is loaded before the seek to its descendants.
+		if it.pos < len(it.page) && it.page[it.pos].Path == dir && !fn(&it.page[it.pos]) {
+			return nil
+		}
+		it.seek(dir + "/")
+	}
+	for {
+		e := it.Next()
+		if e == nil {
+			return it.Err()
+		}
+		if !IsUnder(e.Path, dir) {
+			return nil
+		}
+		if !fn(e) {
+			return nil
+		}
+	}
+}
+
+// ByIno returns every row for ino (hardlinks give several).
+func (x *Index) ByIno(ctx context.Context, ino uint64) ([]InoRow, error) {
+	pages := x.Root.InoPages
+	i := sort.Search(len(pages), func(i int) bool { return pages[i].FirstIno > ino })
+	i = max(i-1, 0)
+	var out []InoRow
+	for ; i < len(pages); i++ {
+		if pages[i].FirstIno > ino {
+			break
+		}
+		rows, err := x.loadInoPage(ctx, i)
+		if err != nil {
+			return nil, err
+		}
+		j := sort.Search(len(rows), func(j int) bool { return rows[j].Ino >= ino })
+		for ; j < len(rows) && rows[j].Ino == ino; j++ {
+			out = append(out, rows[j])
+		}
+		if j < len(rows) {
+			break
+		}
+	}
+	return out, nil
+}
+
+
+
+func WriteIndex(ctx context.Context, st BlockStore, org string, base *Index, ops []EntryOp) (*Index, error) {
+	x, ups, err := BuildIndex(ctx, st, org, base, ops)
+	if err != nil {
+		return nil, err
+	}
+	if _, err := UploadAll(ctx, st, org, ups, 16); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// BuildIndex is WriteIndex without the uploads: it returns the new index and
+// the page uploads it depends on.
+
+
+func SaveIndex(ctx context.Context, st BlockStore, dir string, x *Index) error {
+	return st.PutFile(ctx, dir+"/index.bin", x.Raw)
+}

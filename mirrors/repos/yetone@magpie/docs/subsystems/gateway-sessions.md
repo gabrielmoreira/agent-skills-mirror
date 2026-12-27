@@ -190,9 +190,13 @@ session file the agent keeps, one nothing was said in too, with no limit
 (`sessions.NativeIDs`); one pass over the agents' files (`sessions.Manage`)
 reads only the agent shown and the agents with gateway sessions (#2776).
 The page asks for the agent's newest 500 rows (`?limit=500`), and the next
-500 (`&offset=`) when the reader scrolls to the list's end or clicks Show
-older sessions; `total` is the agent's rows and `more` says there are rows
-after the page. The rows are placed by their last activity first, from what
+500 (`&offset=`) only when the reader clicks Show older sessions, never as
+they scroll (or for a word typed in the filter, which is looked for in every
+session); `total` is the agent's rows and `more` says there are rows after
+the page. The rows that come in can put two folders under one that wasn't
+drawn before: folders in sight stay in sight, the new one over them open
+(`keepInSight`), and the rows in view stay where they are on screen
+(`inPlace`). The rows are placed by their last activity first, from what
 is known of them already, and only the page's are given a title, a size and
 their calls (`usage.Vias` from the page's oldest start). The agent's own are
 placed the same way: `sessions.Manage` hands the page its rows' ids, last
@@ -230,7 +234,10 @@ only while two of them have sessions, and answers an agent's own list
 otherwise; it opens on it only for a reader who picked it. Where the
 agents' tabs fit the head but not with this one too, the tabs go without
 their counts, so that nobody's became the menu for it
-(`sessions-toolbar.test.cjs`). An agent's own
+(`sessions-toolbar.test.cjs`). Where one line can't hold the tabs or the
+menu whole beside the search and the buttons, the head takes two: the agents
+and Settings, then the search with its buttons
+(`sessions-head-widths.test.cjs`). An agent's own
 list reads what changed in all its files before it is placed; here the rows
 are placed by the parses kept, a changed file by its own time (which is never
 before its last activity), and only the files of the page's rows are read,
@@ -444,7 +451,7 @@ so the change raised `settledCountVersion` to 12: each user's settled
 page cells are counted once again on the first start, not the row or log
 caches. The chart's Split by (model, model · provider), its filter and
 the agents' models still go by the model asked: their keys are made in
-request_cells.go, ledger.go and request_page.go, which are rows' and log
+request_cells.go and ledger.go, which are rows' and log
 blocks' code, so splitting them would rebuild every user's
 requests-v1.bin and log index on upgrade. The Requests page's search
 finds the served name, and a request's detail shows it. Usage › Sessions
@@ -456,6 +463,13 @@ lists a session's models by the model asked. Verification:
 `TestSpeedsNameTheRouterAndTheModelItPicked`,
 `TestNexusAutoSpeedsByTheModelItPicked`, `TestSettledCountedAsVersioned`,
 `usage-picked-model.test.cjs`, `usage-speed-picked.test.cjs`.
+
+requests-v1.bin holds every session file's rows and is only ever written
+whole. It is written once 64 session files have new rows since the last
+write (`requestDiskLeast`), or once a run for fewer files with 20,000 rows
+(`noteBuilt`). A session at work is made again for each call and counts as
+one file. Verification: `TestRequestDiskCountsAFileOnce`,
+`TestRequestDiskRowsOfAFileOnce`, `TestRequestDiskRowsWrittenOnce`.
 
 The rows of the Requests page and the sums of finished days (page-v1.json,
 heat-v1.json, requests-v1.bin) hold the prices they were counted at. What
@@ -666,7 +680,7 @@ within `settled` of now again and compares its bytes. Verification:
 The tokens a session file's call pairs by are its input with its cache
 write, its output and its cache read, and also, when it read from the
 cache, that input less the cache read (`localMatchTokens` in
-[`request_page.go`](../../internal/usage/request_page.go)): an agent that
+[`request_query.go`](../../internal/usage/request_query.go)): an agent that
 speaks OpenAI's protocol to the gateway and writes its file in Anthropic's
 shape keeps `prompt_tokens`, cache read included, as `input_tokens`, while
 the gateway records the uncached part. Qoder and Qoder CN do (#7107:
@@ -1478,6 +1492,26 @@ older than the listing's 200; any other agent, or a session not found
 so, is `Find`'s. Verification: `TestFindOneIsFindWithoutAFullPass`,
 `TestSessionsShowListsOneAgent`.
 
+The id T3 Code gives a thread (its "Copy thread ID") is no agent's session
+id, so `magpie sessions show` with one said "no session" (target_current_ on
+X). An id no agent has, or `t3code:<id>`, is looked up in T3 Code's
+`statev2.sqlite` (`FindT3Thread` in
+[`t3code_thread.go`](../../internal/sessions/t3code_thread.go)):
+`orchestration_v2_projection_provider_threads` gives the driver and the
+agent's own id (Pi's is its session file's path), and that session is shown.
+`read_session` of the Magpie Sessions MCP server takes one too. The folder is
+`$T3CODE_HOME` or `~/.t3`, `userdata` or `dev` in it; the database is opened
+with `OpenUntouched`, so nothing is written there and no `-wal` or `-shm`
+left. A thread handed from one agent to another names each session, the one
+it is in now first, and shows none. A database that can't be opened, has
+other tables, or is from before T3 Code V2 (`state.sqlite`) is
+`ErrT3Unread`: it says magpie couldn't look, not that there is none. T3 Code
+turned off in what magpie reads, it isn't opened. The titles of the rows on
+the Sessions page aren't taken from it (#8070). Verification:
+`TestT3ThreadSessions`, `TestT3ThreadLeavesNothingBehind`,
+`TestT3ThreadsUnread`, `TestSessionsShowT3CodeThread`,
+`TestSessionsMCPReadsAT3CodeThread`.
+
 The sheet's "turn i / N" counts the whole session. A first read that is cut,
 or starts past the start (a search's, `from` > 0), carries `turns`, the
 user's text messages in the whole file, and `turnsBefore`, those among the
@@ -2094,7 +2128,10 @@ The log's full blocks are kept in log-v1.bin
 ([`log_disk.go`](../../internal/usage/log_disk.go)) and mapped, not read
 into the heap, on every system: a long history's 45 MB stayed there for
 good on Windows, and the collector let the heap grow by as much again
-(#8258). A
+(#8258). A start under new code parses the whole log instead; the save
+after it, and each later one with 1 MB of full blocks in the heap
+(`logHeapMost`), moves them to the pages of the file it wrote
+(`logDiskMapped`). A
 save renames over the mapped file; a Windows that refuses has the old one
 set aside first
 ([`log_change_windows.go`](../../internal/usage/log_change_windows.go)).
@@ -2102,7 +2139,7 @@ requests-v1.bin is still read into the heap on Windows: its mapping is in
 `rowSource`'s files, and a change there has every user's call shards read
 again, so it waits for the next change that moves `rowSourceKey` anyway
 (#9673).
-`TestLogDiskBlocksMapped`, `TestRenameOverMapped`, `TestRenameAsideOfMapped`.
+`TestLogDiskBlocksMapped`, `TestLogDiskSavedBlocksMapped`, `TestRenameOverMapped`, `TestRenameAsideOfMapped`.
 
 ### Bandwidth
 
@@ -2146,7 +2183,8 @@ names of the tools and files, not the text. 32 readings of at most 2 MB
 (`pastMost`, `TestPromptPastIsBounded`) are kept, and none in a gateway at
 rest. The last six messages, the system prompt and the tools are read every
 time (`TestPromptReadOnIsTheWholePrompt`). The facts a request is routed by
-(`bodyFacts`: its turn, folder, and whether it is a compaction) are read on
+(`bodyFacts`: its turn, folder, the user's last words, and whether it is a
+compaction) are read on
 the same way (`factsPast`,
 [`facts_past.go`](../../internal/gateway/facts_past.go)), from a place where
 the model had just spoken and the user or a tool speaks next. What can't be
@@ -2240,7 +2278,11 @@ first, token_count events included, stamped at the fork's time; its
 session_meta names the parent (`forked_from_id`), and a checkpoint the
 parent's rollout holds (its total and last call alike) is the parent's,
 on Usage and Sessions both (`codexRolloutOf`, `codexCheckpointsOf` in
-[`codex_fork.go`](../../internal/sessions/codex_fork.go)). The copies
+[`codex_fork.go`](../../internal/sessions/codex_fork.go)). The parent's
+rollout is looked up by thread id in names kept for each folder
+([`codex_rollouts.go`](../../internal/sessions/codex_rollouts.go)), read
+again only when the folder changed; the day folders other than the
+thread's own are looked through at most every 10 s. The copies
 are the head of the fork only: its first turn the parent never had (a
 `turn_id` of its own) ends them, so a call of the fork's own is counted
 even when its numbers are those of one the parent made after the fork.
@@ -2403,7 +2445,8 @@ come from one folder, once. `Dirs` names T3 Code's folder of its
 instances once (`t3AgyShown`), not each profile. T3 Code's other
 providers keep their own folders (Claude Code's, Codex's through a shadow
 home linked to `~/.codex`, Pi's `~/.pi/agent`), read already; T3 Code's
-own copy of a thread (`statev2.sqlite`) is not read. T3 Code run in a WSL
+own copy of a thread (`statev2.sqlite`) is not listed, only asked for the
+session a thread's id is of (`FindT3Thread`). T3 Code run in a WSL
 distro keeps its profiles under the distro's `~/.t3`, listed read only
 with the distro's listing (`wslT3Agy`; each entry's `dir` is what `Dirs`
 names; tovelo on Discord, `TestWSLAgyCallsInT3Code`). An entry a listing
@@ -2594,8 +2637,8 @@ sessions listed, don't count it. See
 A session file that goes on its own (Claude Code's cleanup of old
 sessions, a session removed in the agent or by hand) keeps what its calls
 spent the same way, untagged. The sweep in `pruneCalls`, before it removes
-a shard no listed file owns, and for each packed session not listed (once
-a process, `goneSeen`), keeps the calls the cache holds (`keepGone` in
+a shard no listed file owns, and for each packed session not listed (once,
+`goneSeen` and `goneIsKept`), keeps the calls the cache holds (`keepGone` in
 [`kept_gone.go`](../../internal/sessions/kept_gone.go)); nothing is read
 again from the agent's files, so only what magpie read before is kept. A
 file counts as gone only when it surely is (`surelyGone`): its agent is
@@ -2607,7 +2650,7 @@ so a session removed inside a database that is still there keeps nothing.
 A shard whose calls can't be written is left for the next sweep. A file
 moved, archived or put back is listed again under its new name, and the
 calls it has are taken out of the kept ones as soon as they are read:
-`dropRelisted` in `callSourcesOf`, before the Requests page reads its
+`dropRelisted` in `callSourcesOf` and `ListCallSources`, before the Requests page reads its
 sources, and `withKept` (`keptDrop`) for the other readers, so nothing
 counts twice. A shard written before its agent's `callParseVersions` was
 raised is kept as that parser read it (`loadGoneCalls`): a file gone
@@ -2617,6 +2660,22 @@ A call-cache version raise that drops every shard keeps nothing of files
 already gone. See `TestGoneFileKeepsItsCalls`,
 `TestMovedFileCountsOnce`, `TestGoneInWSLKeepsNothing` and
 `TestGoneUnknownKeepsNothing`.
+
+A pack goes on holding a session gone until the last of its sessions is
+gone, so what was matched is kept across starts, in `kept-marks.json`
+beside the packs ([`kept_marks.go`](../../internal/sessions/kept_marks.go)):
+the packed sessions whose calls are kept, and the listed files matched
+against the kept calls. Without it each start kept the calls again, read
+every live file of the session to drop them again, and left month files
+written anew, for which the Requests page counted its whole history
+again. The marks are of the month files as magpie left them (`keptStamp`):
+when something else changed them (a backup restored, the folder removed),
+all of it is done again, and what a pack still holds comes back. A session
+listed again loses its mark. `dropRelisted` runs once for the listings
+that ask at the same time, reads one file at a time and holds only the
+calls that are kept. See `TestGoneMatchedOnceAcrossStarts`,
+`TestGoneKeptAgainOnceLost`, `TestGoneAgainKeptAgain`,
+`TestRelistedReadOnceAtOnce` and `TestRelistedHoldsOnlyKeptCalls`.
 
 ### Calls an app reports itself
 
@@ -2779,7 +2838,7 @@ arguments are never kept, not even masked.
   error); a tool not Magpie Image's is -32602. Behind the [MCP router](mcp-router.md) it sends none: the router's `tools/call` is the row. An older gateway that
   doesn't know the method just leaves the call unlisted.
 - **Counted nowhere:** `Record.IsProbe` is true for these rows, so they
-  ride the probe lane above: listed (`probeChunk`, kept as they are),
+  ride the probe lane above: listed (`probeBlocks`, kept as they are),
   never in a total, chart, budget (`budget.counts`) or `Load`. The model
   requests a call made are rows of their own and count as any. The
   index's provider hosts skip them (`sawHost`), as their host is a
@@ -2897,9 +2956,14 @@ for: `provider_test`, `api_detect` or `model_list`
   (`logSnapshot.probes`), so `Visit`, `Load`, `Summarize`, a gateway key's
   budget, a window's holds, `Vias`, the heatmap, shared days, `LastSeen`
   and the observers (`Append` skips `observeLedger`) never meet them. The
-  request page lists them as a chunk of their own (`probeChunk`) and adds
-  them to no total, cell, group, chart or filter count; `?via=` other than
-  all leaves them out.
+  request page lists them from the log's own packed blocks (`probeBlocks`,
+  marked `rowChunk.probes`) and adds them to no total, cell, group, chart
+  or filter count; `?via=` other than all leaves them out. A block is
+  relabelled only when a row's provider was renamed, and is the same one
+  from ask to ask, so a new MCP call has the last block read again and no
+  other. They were unpacked into one chunk with no serial, made again for
+  each call: 30 MB on a log of 210,000 calls, and everything kept by a
+  chunk's serial was made anew with it (12-26).
 - **A model list answered is no row:** magpie fetches lists by itself
   (start-up's `FetchNew`, the panel's and the Providers page's, and
   `KeepListsFresh`, which asks a Remote magpie every 10 minutes and
@@ -2998,6 +3062,17 @@ app's warm-up ends with only the Usage page having asked, the parses alone go
 (`letWarmGo`, `TestWarmUpLetsGoOfWhatNoPageAsked`).
 `TestCodexRowsReadWhatStateReads` holds the fields it reads to the whole
 record's, and `TestCodexIdentitiesWithoutParses` its identities to the parses'.
+
+The Requests page, the heatmap and Codex's effort keep the days settled two
+days ago under a key that names those identities too (`heatSettledKey`,
+[`heat_disk.go`](../../internal/usage/heat_disk.go)), as a row shows its
+thread's role, root and parent. A thread made a day or more after those days
+(its UUIDv7 tells, `youngThread`) is left out, or each new session and
+subagent would have every start count the whole history again. All are named
+when a call from before those days' end is such a thread's own, as a fork's
+may be, and so is one an older thread has as its parent
+(`TestNewThreadKeepsSettledDays`, `TestThreadOfSettledCallNamed`,
+`TestThreadOfSettledCallToldElsewhere`, `TestYoungParentNamed`).
 
 The parses also knew of files whose last line is after their own time (NTFS
 leaves it behind, a copy may have another's), which a read of the calls since
@@ -3285,6 +3360,11 @@ in [reference.md](../reference.md); the code is
   read the whole ledger to find nothing). The Requests page's cache trusts
   the same key. `TestCaughtUpFeedReadsNoLedger` counts a caught-up poll's
   allocations over 10 and 4,000 rows.
+  The session files' part of it is `sessions.ListCallSources`' `Sum`: the
+  sorted list of them is kept with the listings (`forgetListings`) and
+  compared with each new walk, so the same files give the same list, and
+  one that grew makes one source new. The list is shared and only read
+  (`TestCallSourceListFollowsItsFiles`).
 - **Turns.** Reads take turns, one at a time beside 16 waiting
   (`FeedReadContext`, `takeTurn`); one more is a 503 with `Retry-After: 1`,
   and one whose reader goes while it waits reads nothing and is answered

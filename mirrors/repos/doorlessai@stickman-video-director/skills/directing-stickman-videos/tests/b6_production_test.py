@@ -9,7 +9,8 @@ class Production(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory(prefix='b6-production-contract-');cls.base=Path(cls.tmp.name)/'project'
-        subprocess.run(['node',str(ROOT/'scripts/autopilot.mjs'),'init',str(cls.base),'--style','B6','--ratio','16:9'],check=True,capture_output=True)
+        # This fixture exercises the legacy project format, not the default Studio engine.
+        subprocess.run(['node',str(ROOT/'scripts/autopilot.mjs'),'init',str(cls.base),'--style','B6', '--engine', 'legacy','--ratio','16:9'],check=True,capture_output=True)
         subprocess.run(['python3',str(ROOT/'scripts/b6_production_example.py'),str(cls.base)],check=True,capture_output=True)
         cls.original=(cls.base/'project.json').read_bytes()
     @classmethod

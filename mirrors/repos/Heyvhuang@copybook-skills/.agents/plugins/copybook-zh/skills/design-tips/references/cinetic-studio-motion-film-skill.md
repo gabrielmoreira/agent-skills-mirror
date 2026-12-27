@@ -36,4 +36,4 @@ Then hand it a brief. Swap your own product into this README example:
 
 ## Source
 
-From [Copybook](https://copybook.page/t/cinetic-studio-motion-film-skill): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2133970550858916310) on 18 Dec 2026, 408 saves as of 19 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/cinetic-studio-motion-film-skill): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2133970550858916310) on 18 Dec 2026, 425 saves as of 25 Dec 2026. For Codex.

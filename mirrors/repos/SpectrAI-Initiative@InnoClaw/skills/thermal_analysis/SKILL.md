@@ -13,10 +13,10 @@ Analyze thermal system: calculate heat released, convert energy units, compute p
 
 ## Tools Used
 
-- **`calculate_heat_released`** from `server-22` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics`
-- **`convert_energy_MeV_to_J`** from `server-22` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics`
-- **`calculate_potential_energy`** from `server-22` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics`
-- **`calculate_dynamic_viscosity`** from `server-22` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics`
+- **`calculate_heat_released`** from `server-22` (streamable-http) - `SCP 22/Thermal_Fluid_Dynamics`
+- **`convert_energy_MeV_to_J`** from `server-22` (streamable-http) - `SCP 22/Thermal_Fluid_Dynamics`
+- **`calculate_potential_energy`** from `server-22` (streamable-http) - `SCP 22/Thermal_Fluid_Dynamics`
+- **`calculate_dynamic_viscosity`** from `server-22` (streamable-http) - `SCP 22/Thermal_Fluid_Dynamics`
 
 ## Workflow
 
@@ -44,8 +44,6 @@ Analyze thermal system: calculate heat released, convert energy units, compute p
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -56,11 +54,11 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-22": "https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics"
+    "server-22": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/22/Thermal_Fluid_Dynamics"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -81,7 +79,7 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-22"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics", stack)
+        sessions["server-22"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/22/Thermal_Fluid_Dynamics", stack)
 
         # Execute workflow steps
         # Step 1: Calculate heat released

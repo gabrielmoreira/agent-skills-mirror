@@ -162,6 +162,7 @@ The verifiers above check only what survived. A hunter can still file a real def
 2. **Pick the reviewer.** It must come from a different model vendor than the agents that hunted and validated.
    - With Sno Station installed, run `sno subscription-quota-check --pick review --from <parent-agent> --author-model <model that hunted> --json`. Use the first entry in `candidates[]` whose agent has a second-look command below.
    - Without Sno Station, a parent running in Claude Code uses `codex`, and a parent running in Codex uses `claude`, when that command is installed and signed in.
+   - Before you take `codex`, run `codex sandbox -- true`. When it fails, Codex cannot read a single file there and its answer comes back without the items; Ubuntu 24.04 does this until its `bwrap` is allowed to create user namespaces. Count Codex as not available, take the next reviewer, and put the error line in `REPORT.md`.
    - When no other-vendor reviewer with a listed command is available, skip the second look. In `REPORT.md`, say no other-vendor reviewer was available and list the reasons from `skipped[]` when the picker was used.
 
 3. **Write the prompt.** The parent writes `<output-dir>/agents/second-look/prompt.md` with the placeholders filled in:

@@ -28,8 +28,9 @@ This workflow validates SMILES strings and predicts their ability to reverse dis
 **Implementation:**
 
 ```python
-tool_client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool")
-model_client = DrugSDAClient("https://scp.intern-ai.org.cn/api/v1/mcp/3/DrugSDA-Model")
+import os
+tool_client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool")
+model_client = DrugSDAClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/3/DrugSDA-Model")
 
 if not await tool_client.connect() or not await model_client.connect():
     print("connection failed")

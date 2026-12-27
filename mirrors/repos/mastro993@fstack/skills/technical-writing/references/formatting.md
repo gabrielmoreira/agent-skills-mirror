@@ -1,6 +1,6 @@
 # Formatting
 
-The format the repo or a calling skill sets decides the shape; these rules hold inside it. Readers copy code samples, and translation tools skip images, so keep every sample runnable as shown and every fact in text.
+The format the repo or a calling skill sets wins.
 
 ## Text
 
@@ -19,7 +19,7 @@ Defaults:
 
 - A qualifying noun after a code term: "the `example.yaml` file", "the `--force` flag".
 - A table to compare three or more attributes, with every cell its own.
-- Absolute dates in place of seasons and local holidays, which differ by region: "this summer" → "from July 2026".
+- Absolute dates in place of seasons and local holidays: "this summer" → "from July 2026".
 
 ## Code samples
 
@@ -27,13 +27,7 @@ Hard rules:
 
 - Put code, commands, and terminal output in code blocks as real text that readers can copy and search.
 - Name each placeholder in `UPPER_SNAKE_CASE` after the value it holds, starting with that value: `PROJECT_ID`, `REGION`.
-- After the block, explain each placeholder in a list:
-
-  ```text
-  Replace the following:
-  - PLACEHOLDER_NAME: the <description>
-  ```
-
+- After the block, explain each placeholder in a list.
 - Mark omitted code with a comment in the sample's language: `# Other routes stay as they are.`
 - Wrap code lines at about 80 characters.
 
@@ -41,7 +35,7 @@ Defaults:
 
 - Use varied, fictional example names, and reserved example domains such as `example.com` and `*.example`.
 
-This sample follows every rule above:
+This sample follows the rules:
 
 ````md
 To create the bucket, run the following command:
@@ -69,4 +63,4 @@ Hard rules:
 
 Defaults:
 
-- Use screenshots sparingly, and SVG for diagrams. Put each new piece of information in the text, since translation leaves images as they are.
+- Use screenshots sparingly, and SVG for diagrams.

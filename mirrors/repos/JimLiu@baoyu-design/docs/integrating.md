@@ -405,6 +405,14 @@ which files. `session` and `workspace` are set when one of your harness's sessio
 no session, so find the card by its link: `followArtifacts` in the same file drops it from every session. Keep the `open-artifacts://artifact/<id>` link as the key: the page address can
 change when the daemon restarts on another port, and `viewUrl(url)` gives the current one.
 
+## Optional: offer it as a part of your product
+
+An app with an Open Artifacts home of its own can say once what its product offers, with `host` of `createHarness`: which
+types, whose templates, its own marketplace, what is installed from the start, and where in its pages people do things.
+It then lists, installs and starts templates in its own pages with `oa.templates`, and `host.onInstallRequest` asks the
+person when an agent needs one. See [Carry Open Artifacts as part of your app](integrating/host-app.md) and
+[`examples/host-app`](../examples/host-app/README.md).
+
 ## Optional: answer pages' model calls
 
 A page can ask a model for text, and the person picks who answers. Pass `sample` to `createHarness` and your app is one
@@ -468,8 +476,8 @@ its own instead (an image tool built into your app), say so in your profile, `ag
 
 ## Commands and the skill
 
-The person types a command to ask for an artifact. The default is `/open-artifacts <type> <what to make>`; your app may use
-its own name, given in `commands` (`createHarness({ commands: ['artifact'] })`) or the profile.
+The person types a command to ask for an artifact. The default is `/open-artifacts <type or template> <what to make>`;
+your app may use its own name, given in `commands` (`createHarness({ commands: ['artifact'] })`) or the profile.
 
 - `installSkill({ dir, agentName, tools, opens })` writes the skill rendered for your harness, as `skill install` does,
   and writes it again after a runtime update changes it. See
@@ -490,8 +498,11 @@ its own name, given in `commands` (`createHarness({ commands: ['artifact'] })`) 
   `skill.get`): it passes `opens: 'host'` when you gave `createHarness` an `open` callback. An `opens` you pass always
   wins. The standalone helpers (`installSkill(client, …)`, `renderSkill`, `localSkill`) know nothing of your callbacks:
   pass `opens` to them yourself.
-- `commands()` (`commands.list`) gives one entry per installed type for your command menu: the text to insert
-  (`/artifact slides `), a title, a description and starting prompts.
+- `commands()` (`commands.list`) gives one entry per installed type or template for your command menu: the text to
+  insert, a title, a description and starting prompts. Show them in the order given: the built-in types, the other
+  types, then the templates. A template has `base`, the built-in types it makes (`["slides"]`): say so beside its title,
+  so that nobody takes it for the type. Insert `text` as it is: a template from a marketplace is named by its entry there
+  (`/artifact translate@open-artifacts `), while `type` is its id on this computer.
 - The skill and `quickstart` read the same options: your command, agent name, how the agent calls tools, how pages open,
   your rules, and the action kinds you confirm with the person.
 
@@ -561,6 +572,7 @@ and the Shell still take the older names, and send them to a peer that speaks on
 | Frames, top-level views, origins, thumbnails, theming | [integrating/embedding.md](integrating/embedding.md) |
 | Types whose pages live on another computer | [integrating/remote-types.md](integrating/remote-types.md) |
 | Which runtime runs, updates, pins | [integrating/runtime.md](integrating/runtime.md) |
+| Offering it as a part of your own product: types, your own marketplace, installs in your pages | [integrating/host-app.md](integrating/host-app.md) |
 | Answering pages' model calls with your app's model | [integrating/sampling.md](integrating/sampling.md) |
 | A program of your own that makes speech, transcripts, pictures, music, sound effects or video for artifacts (a media source) | [integrating/media.md](integrating/media.md) |
 | One tool of an MCP server as a media source, with a mapping | [integrating/media.md#a-tool-of-a-connector](integrating/media.md#a-tool-of-a-connector) |

@@ -114,7 +114,7 @@ Read a stage's reference when you enter that stage, not before, and read each on
 | 2 | Build | the first full version. `references/build.md` | it runs and the quick check is clean | `100x/build` |
 | 3 | Depth | only when `depth.max` is above 0: the top predicted next asks behind seams, `references/depth.md`. At 0, list them with `100x run push nextAsks` and go on | each has a cut hint, or the list is written | `100x/depth` |
 | 4 | Polish | one pass on the look, measured before and after. `references/polish.md`. With more passes or `polish.judge` on, `references/polish-full.md` too | the pass has before and after counts, and its judge is answered when it had one | `100x/polish-1` and on |
-| 5 | Must not break | `references/must-not-break.md` | the check passes, after you showed it could fail | `100x/must-not-break` |
+| 5 | Must not break | `references/must-not-break.md` | the check passes, after you showed it could fail, and its `finish --check` says ready | `100x/must-not-break` |
 | 6 | Review | The `100x-judge` skill. One judge looks at everything, and a second look comes only when the first was not clean (`review.rounds`, 2). With 3 or more rounds: code, then UI and UX, then the ship test. A grind adds ship tests until one is green | `100x triage` says all rounds are done, or a grind says Green light, Stalled or Round limit | `100x/review` |
 | 7 | Ship | preview deploy only. `references/ship.md` | URL or a stated reason | `100x/ship` |
 | 8 | Finish | `references/finish.md`, then `100x finish` | `100x finish` succeeds | `100x/finish` |

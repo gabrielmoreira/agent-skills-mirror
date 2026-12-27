@@ -202,7 +202,9 @@ person, add:
 - `icon.svg` (or `.png`, `.webp`; square, at most 512 KiB, a plain drawing with no scripts), named in the manifest as
   `"icon": {"file": "icon.svg"}`.
 - One to six previews: real screenshots of the example artifact as its editor shows it, `.webp` or `.png` of at most
-  1 MiB, in `preview/` and listed in `gallery.preview` (the first is the card's picture). No mock-ups.
+  1 MiB, in `preview/` and listed in `gallery.preview` (the first is the card's picture). No mock-ups. When the
+  example has more pages than that (a deck), list a screenshot of every page, in order, in `gallery.pages` too (at most
+  24, which may be the same files): the card and its Quick look go through them.
 - `i18n`: the card's words in other languages, by language tag (`"zh-CN": {"name", "title", "description", "gallery":
   {"title", "summary", "tags"}, "inputs": {"<id>": {"label", "placeholder", "help", "options"}}, "templates": {"<id>":
   {"name"}}}`). The start prompts themselves stay as written.

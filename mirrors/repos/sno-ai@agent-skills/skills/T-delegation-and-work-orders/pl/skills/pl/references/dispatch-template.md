@@ -105,7 +105,7 @@ UI guidance, not dispatch content; selecting the block starts at `mission:`.
    FIRST act, before any work: send a complete on-station card to the PL seat with
    `sno reach send`, following the guide at
    `$HOME/.local/lib/sno-reach/current/guide/agent-reach.md`, from its own address
-   `executor.<journey>@<host>` (`<host>` is `hostname`, in lowercase), echoing the charter and fence paths it
+   `executor.<journey>@<host>` (`<host>` is what `sno reach host` prints, or with an older Reach the lowercase `hostname`), echoing the charter and fence paths it
    actually read (a missing fence file surfaces HERE, not at close-audit). This order rides IN
    the dispatch text, so it binds however the window was opened — spawn-exec, owner-pasted,
    hand-opened.

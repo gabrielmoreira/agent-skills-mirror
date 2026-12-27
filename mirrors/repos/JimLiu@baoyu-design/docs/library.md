@@ -46,6 +46,21 @@ The folder on disk, the address and the links you shared stay the same. A locked
 For a [page](types/page.md), the library keeps the name you choose without editing the HTML. A later change to
 the page's `<title>` can name it again. Editing the body alone keeps your name.
 
+## Duplicate an artifact
+
+On your computer, open the card's **More actions → Duplicate**, on the home page or in a folder. The list stays where it
+is and shows the copy, and a notice offers to **Open** it. The title menu of an open artifact has **Duplicate** too, which
+opens the copy.
+
+- The copy is named "Copy of …" (a doc: "… (copy)"), and its files are copied into a folder of their own beside the
+  original's, so changing one leaves the other as it is.
+- It is in the same library folder, keeps the template and the thumbnail of the original, and belongs to the same agent
+  session. It is not pinned, and what the original is shared as stays the original's: share the copy on its own. In a
+  library folder that is shared, it is part of what the folder shares, as anything you make there is.
+- The version history and the exported files are not copied.
+
+A site's library page has no **Duplicate**.
+
 ## The home page
 
 From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts**.
@@ -64,6 +79,30 @@ From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts*
   search, **Sort and filter** and the list or grid switch at its right; **New** stays at the top. A folder's page has
   them in its own heading.
 
+## Local copies
+
+An artifact shared live to a site can be worked on as a [local copy](sharing.md#a-local-copy-on-your-computer) that syncs
+with the site. On the library page of your computer and in Desktop:
+
+- **A mark** on its card or row says when there is something to know: a cloud with an arrow, changes here that are not on
+  the site yet; a warning sign, both sides changed the same thing, this computer is signed out of the site, or the last
+  sync failed. Point at it to read which. Open the artifact to settle it. No mark: nothing waits here.
+- **Sync all local copies**, the round arrow beside the search, syncs every one now and says how it went. It is there when
+  you have a local copy.
+- **A card's menu** has **Sync now** and **Work live** for a local copy, and **Work on a local copy** for one you work on
+  live. **Only live** there means that the site needs an update first, as some do for Docs and Sheets.
+- **Copy link** copies the address on the site, which other people can open.
+- **Someone else's artifact** of which you keep a copy has its owner's name on the card (**By Ada**). Its menu has **Sync
+  now**, and **Open on** the site instead of **Work live**. While you may not edit it there, the cloud on the card says
+  how many changes stay here.
+- **To get such a copy**, paste the artifact's address on the site into **Import from link…**. If you may edit the
+  artifact there, the copy syncs with it; else it is an artifact of your own, and the dialog says so. On the site's own
+  library page, **Keep a copy on your computer** in the menu of an artifact you may edit copies that address
+  ([more](connecting-agents.md#an-artifact-someone-shared-with-you)).
+
+**Settings → Sharing** has when they sync: **Sync local copies by themselves**, and **Also check the sites** every so many
+minutes.
+
 ## Start from a template
 
 Click a template on the home page's shelf or in **Templates**, or pick it under **New**. When it asks for something at
@@ -71,7 +110,7 @@ its start (as any type may), a form opens.
 
 **On the left is the template:** its picture, **Give it** (what to bring), **You get** (what it makes) and **About this
 template**, which opens its details in place of the form (what you filled in is not kept). Under them, **Or say it in any conversation** is one line to
-paste into any agent's chat instead of using the form, such as `/open-artifacts podcast-digest <link>`. It follows the
+paste into any agent's chat instead of using the form, such as `/open-artifacts podcast-digest@open-artifacts <link>`. It follows the
 form as you fill it in, and leaves files behind: attach them in the chat.
 
 **On the right is what it takes to start:** your material (paste a link or text, or drop files), **What to make** when
@@ -117,6 +156,12 @@ agent; this browser remembers another choice for the next template. A template w
 output language, what to translate into) shows that one instead, and what you pick there is remembered for that template.
 See [Start one from the home page](custom-types.md#start-one-from-the-home-page).
 
+To see what a template makes before you start, move the pointer across its card's picture in **Templates**: it goes
+through the pages of the template's example, the first at the left and the last at the right. **Quick look**, at the
+picture's corner, shows them large: **←** and **→** turn the page, **↑** and **↓** go to the template before or after on the
+page, so you can go through a whole category (or what a search found) without closing it. **Use** starts the one you
+are looking at, and **About this template** opens its details. Nothing is installed by looking.
+
 **Used recently**, at the top of **Templates**, has the installed templates you used last. **Use again** opens the form
 with the choices you made last time and the same agent picked. What you wrote and the files you added are not kept.
 
@@ -128,7 +173,7 @@ and **Start** (or **Copy**) installs it and goes on. A template from another mar
 what it would install, read from its files. The official templates show only while the official marketplace can be read;
 see [Templates on the home page](custom-types.md#templates-on-the-home-page).
 
-An artifact's card says, in **More actions**, which template it was made with. A page made with someone else's
+An artifact's card says, in **More actions**, which template it was made with. A page, a design or a design system made with someone else's
 template runs restricted until you lift it there (**Lift restriction…**, which asks first). **Save as template…** keeps
 an artifact of a built-in type as a template of your own ([Make one](custom-types.md#make-one)).
 

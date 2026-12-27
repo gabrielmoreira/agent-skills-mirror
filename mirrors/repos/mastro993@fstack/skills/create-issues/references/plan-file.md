@@ -1,6 +1,6 @@
 # Plan file
 
-A plan file plays the tracker: one markdown file in the repository whose header plays the parent issue and whose sections are the issues. Implementation runs read it from the default branch and take each task's state from git, so the file stays as it lands.
+One markdown file in the repository: its header is the parent issue, its sections are the issues. It stays uncommitted until the first task's pull request adds it. Runs take each task's state from git, so its text never changes after that.
 
 ## Where it lives
 
@@ -8,14 +8,14 @@ In the project's own plans or specs folder when it has one (its docs, AGENTS.md,
 
 ## IDs
 
-Each task's ID is `<plan-slug>-<n>`, numbered from 1 in the order the tasks are planned: `loan-reminders-1`. Lowercase keeps it apart from a tracker's `ABC-123` keys. The ID stands wherever the template names an issue by number: Scope's Out, Dependencies, the order.
+Each task's ID is `<plan-slug>-<n>`, numbered from 1 in the order the tasks are planned: `loan-reminders-1`. The ID stands wherever the template names an issue by number: Scope's Out, Dependencies, the order.
 
 ## Shape
 
-1. **Header**, the parent: `# <goal>`, then `## Context` (what the plan delivers, the contract's links, the tier and why), `## Acceptance criteria` (the plan's own, checked once every task is done), and `## Order` (the tasks in landing order, the tracer bullet first, which run in parallel and why).
-2. **One section per task**: `## <id>: <outcome title>`, holding the issue template from SKILL.md with each heading one level down (`### Context`, …). Implementation notes name the **footprint**: the files the task touches, plus any shared state it changes (a migration, config, generated files, a lockfile, a fixture), since the runs batch tasks by it. Dependencies reads `Blocked by: <id>, … · Parallel with: <id>, …`.
+1. **Header**, the parent: `# <goal>`, then `## Context` (what the plan delivers, the tier and why), `## Spec` (the full spec, or its link when it is already on the default branch), `## Acceptance criteria` (the plan's own, checked once every task is done), and `## Order` (the tasks in landing order, the tracer bullet first, which run in parallel and why).
+2. **One section per task**: `## <id>: <outcome title>`, holding the issue template from SKILL.md with each heading one level down (`### Context`, …). Implementation notes name the **footprint**: the files the task touches, plus any shared state it changes (a migration, config, generated files, a lockfile, a fixture). The first task's Docs also lists the plan file itself. Dependencies reads `Blocked by: <id>, … · Parallel with: <id>, …`.
 
-Write the template's checklists as plain bullets: git carries each task's state, through the branches and commits that carry its ID. Link files in the repository by paths relative to the plan file.
+Write the template's checklists as plain bullets. Link files in the repository by paths relative to the plan file.
 
 ## Example
 
@@ -24,8 +24,10 @@ Write the template's checklists as plain bullets: git carries each task's state,
 
 ## Context
 Members hear about a loan before it falls due, and choose whether to.
-Contract: [spec](../specs/loan-reminders.md) · ADRs: [0007 email sender](../adr/0007-email-sender.md)
 Tier: M, about 700 lines over the reminder job, settings, and email; trigger: size.
+
+## Spec
+…
 
 ## Acceptance criteria
 - A member with a loan due in two days gets one reminder email.
@@ -40,7 +42,6 @@ Tier: M, about 700 lines over the reminder job, settings, and email; trigger: si
 ### Context
 The daily job emails each member whose loan falls due in two days.
 > Members get an email two days before a loan is due.
-Contract: [spec, Reminders](../specs/loan-reminders.md#reminders)
 
 ### Scope
 In: the daily reminder job and its email. Out: turning reminders off (loan-reminders-2).
@@ -50,6 +51,12 @@ In: the daily reminder job and its email. Out: turning reminders off (loan-remin
 
 ### Implementation notes
 Likely touched: `src/reminders/job.js`, `src/email/templates/reminder.html`. Shared state: the `reminders` table migration.
+
+### Docs
+- `docs/plans/loan-reminders.md`: this file, as it is.
+- `docs/adr/0007-email-sender.md`, new:
+  > # Reminders go out through the existing email sender
+  > …
 
 ### Dependencies
 Blocked by: none · Parallel with: none · Feature flag: none

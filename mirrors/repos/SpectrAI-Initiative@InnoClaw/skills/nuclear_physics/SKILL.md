@@ -13,10 +13,10 @@ Nuclear physics: energy conversion MeV to J, calculate total power, photon rate,
 
 ## Tools Used
 
-- **`convert_energy_MeV_to_J`** from `server-22` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics`
-- **`calculate_total_power`** from `server-23` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/23/Optics_and_Electromagnetics`
-- **`calculate_incident_photon_rate`** from `server-23` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/23/Optics_and_Electromagnetics`
-- **`calculate_absolute_error`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
+- **`convert_energy_MeV_to_J`** from `server-22` (streamable-http) - `SCP 22/Thermal_Fluid_Dynamics`
+- **`calculate_total_power`** from `server-23` (streamable-http) - `SCP 23/Optics_and_Electromagnetics`
+- **`calculate_incident_photon_rate`** from `server-23` (streamable-http) - `SCP 23/Optics_and_Electromagnetics`
+- **`calculate_absolute_error`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Nuclear physics: energy conversion MeV to J, calculate total power, photon rate,
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,13 +53,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-22": "https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics",
-    "server-23": "https://scp.intern-ai.org.cn/api/v1/mcp/23/Optics_and_Electromagnetics",
-    "server-26": "https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis"
+    "server-22": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/22/Thermal_Fluid_Dynamics",
+    "server-23": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/23/Optics_and_Electromagnetics",
+    "server-26": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -82,9 +80,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-22"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/22/Thermal_Fluid_Dynamics", stack)
-        sessions["server-23"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/23/Optics_and_Electromagnetics", stack)
-        sessions["server-26"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis", stack)
+        sessions["server-22"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/22/Thermal_Fluid_Dynamics", stack)
+        sessions["server-23"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/23/Optics_and_Electromagnetics", stack)
+        sessions["server-26"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis", stack)
 
         # Execute workflow steps
         # Step 1: Convert nuclear energy to Joules

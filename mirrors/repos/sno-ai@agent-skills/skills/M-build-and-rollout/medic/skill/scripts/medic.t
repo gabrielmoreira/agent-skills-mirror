@@ -136,6 +136,7 @@ run run >/dev/null; expect_line WARN quota 'claude' 'wait verdict is a WARN nami
 good_setup; printf '{"vendors":[{"vendor":"claude","verdict":"unknown","reason":"usage request failed (HTTP 429)"}]}\n' >"$root/fx/quota-claude"; printf 3 >"$root/fx/quota-claude.exit"
 run run >/dev/null; expect_line WARN quota 'claude quota could not be read: usage request failed \(HTTP 429\)' 'an unreadable quota says why, so a rate limit is not taken for a missing login'
 good_setup; status="$(run run --min-free-mb 99999999999)"; expect_line WARN temp-space 'free' 'low temp space'
+good_setup; status="$(run run --min-free-mb 099999999999)"; expect_line WARN temp-space 'free' 'low temp space with a leading zero'
 # the quota reader exits 1 when a vendor is blocked but still prints the verdict: that verdict must be read
 good_setup; printf '{"vendors":[{"vendor":"claude","verdict":"wait"}]}\n' >"$root/fx/quota-claude"; printf 1 >"$root/fx/quota-claude.exit"
 run run >/dev/null; expect_line WARN quota 'claude quota reads wait' 'a blocked vendor (reader exits 1) is reported as wait, not as unreadable'

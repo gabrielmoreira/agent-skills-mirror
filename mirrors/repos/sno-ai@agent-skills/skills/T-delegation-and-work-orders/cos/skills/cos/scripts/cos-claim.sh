@@ -18,6 +18,15 @@
 # Refusals are fail-closed and name the exact next command.
 
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 case "${1:-}" in
     -h|--help)
@@ -33,7 +42,9 @@ done
 
 readonly REGISTRY="${SNO_PL_REGISTRY:-$HOME/.local/state/pl-registry.tsv}"
 readonly REACH_ROOT="${SNO_REACH_ROOT:-$HOME/.local/state/sno-reach}"
-HOST="${COS_CLAIM_HOST:-$(hostname)}"
+# Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+HOST="${COS_CLAIM_HOST:-$(sno reach host 2>/dev/null)}" || true
+[[ "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]] || HOST="$(hostname)"
 readonly HOST="${HOST,,}"
 readonly PL_LEASE_SECONDS=86400
 

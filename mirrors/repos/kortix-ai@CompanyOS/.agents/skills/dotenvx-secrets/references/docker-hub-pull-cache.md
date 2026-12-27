@@ -20,8 +20,8 @@ or needed reruns. ECR now asks Docker Hub for a tag at most once every 24 h.
 The same ECR login serves the layer caches. The action also exports
 `BUILD_CACHE=<registry>/kortix-buildcache`, and each build reads and writes
 `${BUILD_CACHE}/<image>:<tag>`: tag `dev` in `deploy-dev.yml`, `staging-amd64`
-and `staging-arm64` in `build-staging.yml`. `ci.yml` `self-host-schema` reads
-`api:dev`. The caches moved on 2026-12-13: a
+and `staging-arm64` in `build-staging.yml`. `ci.yml` `self-host-schema-non-pr`
+reads `api:dev`. The caches moved on 2026-12-13: a
 mode=max export sent one Docker Hub request per layer (143 for the API image),
 and dev deploy run 49052930230 failed on 429 in three build jobs. The
 lifecycle policy keeps each listed tag and expires every other cache image 7
@@ -176,6 +176,8 @@ images it has cached, but a new tag fails to pull until the secret is current.
   Docker Hub without a login (the per-IP limit, not the account limit):
   - `deploy-preview.yml` builds pull request code. Its build jobs get no OIDC
     token by design (`tests/unit/aws-env-action.test.ts`).
-  - `ci.yml` `self-host-schema` (weekly, and the release pull request into
-    `prod`). Its compose stack pulls more Docker Hub images than the build.
-    It logs in to ECR only to read the `api:dev` layer cache.
+  - `ci.yml` `self-host-schema` (the release pull request into `prod`). Its
+    compose stack pulls more Docker Hub images than the build, and the PR job
+    has no OIDC token, so it reads only the runner cache. The weekly
+    `self-host-schema-non-pr` job logs in to ECR only to read the `api:dev`
+    layer cache.

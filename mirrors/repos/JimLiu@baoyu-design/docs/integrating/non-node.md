@@ -143,6 +143,12 @@ You give your agent `Artifact`, `ArtifactData` and `ArtifactComments` from `tool
 them with `tools.call`, always with a `caller`. The skill text the agent needs comes from `skill.get`
 ([commands and the skill](../integrating.md#commands-and-the-skill)).
 
+## A product with types and templates of its own
+
+An app that offers Open Artifacts as a part of its product writes `host.json` into its own home before it starts the
+daemon, and takes `install.request` when its caps have `installs`
+([carry Open Artifacts as part of your app](host-app.md#not-in-javascript)).
+
 ## See also
 
 - [`examples/harness-stdio`](../../examples/harness-stdio/README.md): a complete host in Python, tested against a real daemon

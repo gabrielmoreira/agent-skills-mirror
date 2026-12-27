@@ -119,7 +119,8 @@ not read, and `openPage` refuses a template (`type_not_runnable`), since its art
   `OPEN_ARTIFACTS_REPO_URL` and the template's resolved `templateRepoUrl`, then the `SKILL.md` body); `adopt` and `read` give it
   again via `laterTemplateText`, or `missingTemplateLine` when no template of that uid is here; `ArtifactComments read`
   (what a woken session reads first) adds `template_note`.
-- **A page from an untrusted page template** gets `ArtifactRecord.restricted` (`templateRestriction`: the template's
+- **A page, design or design system from an untrusted template** (`SCRIPTED_BASES` in `templates.ts`: the bases whose
+  files hold scripts) gets `ArtifactRecord.restricted` (`templateRestriction`: the template's
   `openArtifacts.network` and capability names) and the template's `openArtifacts.capabilities` as its own. frame-host
   asks the Type API (`TypeApiArtifact.restricted`) at each mount and runs it with `installedTypeCsp`, the restricted
   sandbox and `FrameEnv.capabilityLimit`. `artifacts.unrestrict` (CLI `open-artifacts unrestrict`) clears it and reopens

@@ -48,6 +48,15 @@
 # exit 0 = you stopped it · 2 = the run ended · 3 = no output before the startup
 #      deadline · 4 = the watch died · 5 = outcome reached but a ring failed · 64 = bad usage · 69 = missing dependency
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 ACTIVITY='^( succeeded in [0-9]+ms:| exited [0-9]+ in [0-9]+ms:|codex$)|"sessionUpdate":"(tool_call|tool_call_update|agent_message_chunk)"'
 ENDED='^(tokens used: [0-9]|\[spawn-exec\] )|"stopReason":"'

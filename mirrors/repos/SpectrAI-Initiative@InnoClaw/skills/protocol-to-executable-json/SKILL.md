@@ -11,6 +11,7 @@ metadata:
 ## Usage
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -57,7 +58,7 @@ class ThothClient:
                 return {"error": "parse error", "raw": str(result)}
 
 ## Initialize and use
-client = ThothClient("https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan")
+client = ThothClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/19/Thoth-Plan")
 await client.connect()
 
 # Protocol text

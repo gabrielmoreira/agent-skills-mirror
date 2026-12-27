@@ -11,6 +11,7 @@ metadata:
 ## Usage
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -25,7 +26,7 @@ class PhysicsClient:
 
     async def connect(self):
         try:
-            self.transport = streamablehttp_client(url=self.server_url, headers={"SCP-HUB-API-KEY": self.api_key})
+            self.transport = streamablehttp_client(url=self.server_url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
             self.read, self.write, self.get_session_id = await self._stack.enter_async_context(self.transport)
@@ -53,7 +54,7 @@ class PhysicsClient:
             return {"error": "parse error"}
 
 ## Initialize and use
-client = PhysicsClient("https://scp.intern-ai.org.cn/api/v1/mcp/20/Materials_Mechanics_and_Fracture_Analysis", "<your-api-key>")
+client = PhysicsClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/20/Materials_Mechanics_and_Fracture_Analysis", "")
 await client.connect()
 
 # Calculate density from mass and volume

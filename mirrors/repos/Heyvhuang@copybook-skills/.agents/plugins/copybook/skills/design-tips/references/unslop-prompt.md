@@ -1,5 +1,7 @@
 # Unslop prompt for pages that look AI-made
 
+[See the same page before and after this prompt](https://copybook.page/design)
+
 Pages that scream AI at first glance: every slop sign listed, then a five-line plan and nine passes, each for your OK.
 
 ## Steps

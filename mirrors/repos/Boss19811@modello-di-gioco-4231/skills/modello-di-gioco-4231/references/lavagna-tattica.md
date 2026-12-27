@@ -176,7 +176,7 @@ when there are warnings. Then check what the script cannot see:
  ],
  "expect": {"A": 7, "B": 6, "GK": 1, "S": 1},
  "legend": {"A": "Attack (7)", "B": "Defence (6)", "S": "Coach / server", "arrows": {"pass": "Ball path"}},
- "credit": "Methodology from the forthcoming book \"Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno\" by Andrea Bussone."
+ "credit": "Methodology from the forthcoming book \"The Game Model. Building, Training and Testing Your Team's Identity in Amateur Football\" by Andrea Bussone."
 }
 ```
 

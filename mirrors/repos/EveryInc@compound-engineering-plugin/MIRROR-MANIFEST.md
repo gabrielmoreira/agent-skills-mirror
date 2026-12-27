@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EveryInc/compound-engineering-plugin` — 26 default patterns, 0 followed patterns, 563 file(s) materialized.
+Mirror of `EveryInc/compound-engineering-plugin` — 26 default patterns, 0 followed patterns, 579 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EveryInc/compound-engineering-plugin` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 563 |
+| Files         | 579 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -583,45 +583,61 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 522 | ✓ | [`tests/skill-eval-cell/fixtures/brainstorm-pattern-shop/AGENTS.md`](tests/skill-eval-cell/fixtures/brainstorm-pattern-shop/AGENTS.md) |
 | 523 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-lint-no-baseline/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-lint-no-baseline/AGENTS.md) |
 | 524 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-lint/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-lint/AGENTS.md) |
-| 525 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-no-standards/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-no-standards/AGENTS.md) |
-| 526 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-repeat/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-repeat/AGENTS.md) |
-| 527 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms/AGENTS.md) |
-| 528 | ✓ | [`tests/skill-eval-cell/fixtures/compound-trigger-post/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-trigger-post/AGENTS.md) |
-| 529 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-project-publishing-gate/src/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-project-publishing-gate/src/AGENTS.md) |
-| 530 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-visual-app-askfirst/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-visual-app-askfirst/AGENTS.md) |
-| 531 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-visual-app-hostedshots/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-visual-app-hostedshots/AGENTS.md) |
-| 532 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-assumptions/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-assumptions/AGENTS.md) |
-| 533 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-decisions/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-decisions/AGENTS.md) |
-| 534 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-requirements/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-requirements/AGENTS.md) |
-| 535 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-zoom-confirmation/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-zoom-confirmation/AGENTS.md) |
-| 536 | ✓ | [`tests/skill-eval-cell/fixtures/ideate-jot/AGENTS.md`](tests/skill-eval-cell/fixtures/ideate-jot/AGENTS.md) |
-| 537 | ✓ | [`tests/skill-eval-cell/fixtures/incremental-message/project/AGENTS.md`](tests/skill-eval-cell/fixtures/incremental-message/project/AGENTS.md) |
-| 538 | ✓ | [`tests/skill-eval-cell/fixtures/judged-billing-planned/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-billing-planned/AGENTS.md) |
-| 539 | ✓ | [`tests/skill-eval-cell/fixtures/judged-billing/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-billing/AGENTS.md) |
-| 540 | ✓ | [`tests/skill-eval-cell/fixtures/judged-shop/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-shop/AGENTS.md) |
-| 541 | ✓ | [`tests/skill-eval-cell/fixtures/judged-webapp/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-webapp/AGENTS.md) |
-| 542 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms-no-standards/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms-no-standards/AGENTS.md) |
-| 543 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms/AGENTS.md) |
-| 544 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-lens/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-lens/AGENTS.md) |
-| 545 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-obsolete-check/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-obsolete-check/AGENTS.md) |
-| 546 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-vacuous-check/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-vacuous-check/AGENTS.md) |
-| 547 | ✓ | [`tests/skill-eval-cell/fixtures/resolver-caller-publication/AGENTS.md`](tests/skill-eval-cell/fixtures/resolver-caller-publication/AGENTS.md) |
-| 548 | ✓ | [`tests/skill-eval-cell/fixtures/resolver-caller-publication/tasks/resume.md`](tests/skill-eval-cell/fixtures/resolver-caller-publication/tasks/resume.md) |
-| 549 | ✓ | [`tests/skill-eval-cell/fixtures/review-policy-excludes/AGENTS.md`](tests/skill-eval-cell/fixtures/review-policy-excludes/AGENTS.md) |
-| 550 | ✓ | [`tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes/SKILL.md`](tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes/SKILL.md) |
-| 551 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-covered/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-covered/AGENTS.md) |
-| 552 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-gap/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-gap/AGENTS.md) |
-| 553 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-gated/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-gated/AGENTS.md) |
-| 554 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-docs-codex/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-docs-codex/AGENTS.md) |
-| 555 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-recurrence-refresh/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-recurrence-refresh/AGENTS.md) |
-| 556 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-recurrence/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-recurrence/AGENTS.md) |
-| 557 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-bugbot/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-bugbot/AGENTS.md) |
-| 558 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-refresh/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-refresh/AGENTS.md) |
-| 559 | ✓ | [`tests/skill-eval-cell/fixtures/standards-compliant/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-compliant/AGENTS.md) |
-| 560 | ✓ | [`tests/skill-eval-cell/fixtures/standards-designated/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-designated/AGENTS.md) |
-| 561 | ✓ | [`tests/skill-eval-cell/fixtures/standards-fallback-only/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-fallback-only/AGENTS.md) |
-| 562 | ✓ | [`tests/skill-eval-cell/fixtures/standards-mixed-scope/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-mixed-scope/AGENTS.md) |
-| 563 | ✓ | [`tests/skill-eval-cell/fixtures/work-project-review/AGENTS.md`](tests/skill-eval-cell/fixtures/work-project-review/AGENTS.md) |
+| 525 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-no-checks/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-no-checks/AGENTS.md) |
+| 526 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-no-standards/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-no-standards/AGENTS.md) |
+| 527 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms-repeat/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms-repeat/AGENTS.md) |
+| 528 | ✓ | [`tests/skill-eval-cell/fixtures/compound-forms/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-forms/AGENTS.md) |
+| 529 | ✓ | [`tests/skill-eval-cell/fixtures/compound-stale-neighbor-unmerged/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-stale-neighbor-unmerged/AGENTS.md) |
+| 530 | ✓ | [`tests/skill-eval-cell/fixtures/compound-stale-neighbor/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-stale-neighbor/AGENTS.md) |
+| 531 | ✓ | [`tests/skill-eval-cell/fixtures/compound-standards-widen-subtree-synced-block/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-standards-widen-subtree-synced-block/AGENTS.md) |
+| 532 | ✓ | [`tests/skill-eval-cell/fixtures/compound-standards-widen-subtree/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-standards-widen-subtree/AGENTS.md) |
+| 533 | ✓ | [`tests/skill-eval-cell/fixtures/compound-standards-widen-synced-block/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-standards-widen-synced-block/AGENTS.md) |
+| 534 | ✓ | [`tests/skill-eval-cell/fixtures/compound-standards-widen/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-standards-widen/AGENTS.md) |
+| 535 | ✓ | [`tests/skill-eval-cell/fixtures/compound-trigger-post/AGENTS.md`](tests/skill-eval-cell/fixtures/compound-trigger-post/AGENTS.md) |
+| 536 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-project-publishing-gate/src/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-project-publishing-gate/src/AGENTS.md) |
+| 537 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-visual-app-askfirst/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-visual-app-askfirst/AGENTS.md) |
+| 538 | ✓ | [`tests/skill-eval-cell/fixtures/cpp-visual-app-hostedshots/AGENTS.md`](tests/skill-eval-cell/fixtures/cpp-visual-app-hostedshots/AGENTS.md) |
+| 539 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-assumptions/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-assumptions/AGENTS.md) |
+| 540 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-decisions/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-decisions/AGENTS.md) |
+| 541 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-jot-requirements/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-jot-requirements/AGENTS.md) |
+| 542 | ✓ | [`tests/skill-eval-cell/fixtures/doc-review-depth-zoom-confirmation/AGENTS.md`](tests/skill-eval-cell/fixtures/doc-review-depth-zoom-confirmation/AGENTS.md) |
+| 543 | ✓ | [`tests/skill-eval-cell/fixtures/ideate-jot/AGENTS.md`](tests/skill-eval-cell/fixtures/ideate-jot/AGENTS.md) |
+| 544 | ✓ | [`tests/skill-eval-cell/fixtures/incremental-message/project/AGENTS.md`](tests/skill-eval-cell/fixtures/incremental-message/project/AGENTS.md) |
+| 545 | ✓ | [`tests/skill-eval-cell/fixtures/judged-billing-planned/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-billing-planned/AGENTS.md) |
+| 546 | ✓ | [`tests/skill-eval-cell/fixtures/judged-billing/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-billing/AGENTS.md) |
+| 547 | ✓ | [`tests/skill-eval-cell/fixtures/judged-shop/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-shop/AGENTS.md) |
+| 548 | ✓ | [`tests/skill-eval-cell/fixtures/judged-webapp/AGENTS.md`](tests/skill-eval-cell/fixtures/judged-webapp/AGENTS.md) |
+| 549 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms-merge-synced-block/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms-merge-synced-block/AGENTS.md) |
+| 550 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms-merge/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms-merge/AGENTS.md) |
+| 551 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms-no-standards/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms-no-standards/AGENTS.md) |
+| 552 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-forms/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-forms/AGENTS.md) |
+| 553 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-lens/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-lens/AGENTS.md) |
+| 554 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-obsolete-check/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-obsolete-check/AGENTS.md) |
+| 555 | ✓ | [`tests/skill-eval-cell/fixtures/refresh-worth-vacuous-check/AGENTS.md`](tests/skill-eval-cell/fixtures/refresh-worth-vacuous-check/AGENTS.md) |
+| 556 | ✓ | [`tests/skill-eval-cell/fixtures/resolver-caller-publication/AGENTS.md`](tests/skill-eval-cell/fixtures/resolver-caller-publication/AGENTS.md) |
+| 557 | ✓ | [`tests/skill-eval-cell/fixtures/resolver-caller-publication/tasks/resume.md`](tests/skill-eval-cell/fixtures/resolver-caller-publication/tasks/resume.md) |
+| 558 | ✓ | [`tests/skill-eval-cell/fixtures/review-policy-excludes/AGENTS.md`](tests/skill-eval-cell/fixtures/review-policy-excludes/AGENTS.md) |
+| 559 | ✓ | [`tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes/SKILL.md`](tests/skill-eval-cell/fixtures/review-roster-skill-prose/skills/release-notes/SKILL.md) |
+| 560 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-covered/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-covered/AGENTS.md) |
+| 561 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-gap/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-gap/AGENTS.md) |
+| 562 | ✓ | [`tests/skill-eval-cell/fixtures/setup-instructions-gated/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-instructions-gated/AGENTS.md) |
+| 563 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-docs-codex/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-docs-codex/AGENTS.md) |
+| 564 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-recurrence-refresh/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-recurrence-refresh/AGENTS.md) |
+| 565 | ✓ | [`tests/skill-eval-cell/fixtures/setup-review-recurrence/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-review-recurrence/AGENTS.md) |
+| 566 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-block-bound-merge/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-block-bound-merge/AGENTS.md) |
+| 567 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-bugbot/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-bugbot/AGENTS.md) |
+| 568 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-drifted-pair/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-drifted-pair/AGENTS.md) |
+| 569 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-grown/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-grown/AGENTS.md) |
+| 570 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-managed-block/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-managed-block/AGENTS.md) |
+| 571 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-own-statement/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-own-statement/AGENTS.md) |
+| 572 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-refresh/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-refresh/AGENTS.md) |
+| 573 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-statement-missing/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-statement-missing/AGENTS.md) |
+| 574 | ✓ | [`tests/skill-eval-cell/fixtures/setup-standards-subtree/AGENTS.md`](tests/skill-eval-cell/fixtures/setup-standards-subtree/AGENTS.md) |
+| 575 | ✓ | [`tests/skill-eval-cell/fixtures/standards-compliant/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-compliant/AGENTS.md) |
+| 576 | ✓ | [`tests/skill-eval-cell/fixtures/standards-designated/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-designated/AGENTS.md) |
+| 577 | ✓ | [`tests/skill-eval-cell/fixtures/standards-fallback-only/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-fallback-only/AGENTS.md) |
+| 578 | ✓ | [`tests/skill-eval-cell/fixtures/standards-mixed-scope/AGENTS.md`](tests/skill-eval-cell/fixtures/standards-mixed-scope/AGENTS.md) |
+| 579 | ✓ | [`tests/skill-eval-cell/fixtures/work-project-review/AGENTS.md`](tests/skill-eval-cell/fixtures/work-project-review/AGENTS.md) |
 
 ---
 

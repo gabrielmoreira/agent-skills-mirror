@@ -291,6 +291,9 @@ claude plugin install cli-demo-generator@daymade-skills
 # Cloudflare 诊断
 claude plugin install cloudflare-troubleshooting@daymade-skills
 
+# 公开 SPA 迁移至 Cloudflare Workers 边缘 SSR 与交付门禁
+claude plugin install spa-to-edge-ssr@daymade-skills
+
 # UI 设计系统提取
 claude plugin install ui-designer@daymade-skills
 
@@ -706,6 +709,22 @@ claude plugin install ghostty-use@daymade-skills
 - SSL/TLS 模式故障排除（Flexible、Full、Strict）
 - DNS、缓存和防火墙诊断
 - 代理方法，配有可选的辅助脚本
+
+---
+
+### **spa-to-edge-ssr** - 公开 SPA 迁移 Cloudflare Workers 边缘 SSR
+
+将公开读多写少的 SPA（Vite / CRA / Lovable + Supabase 或 REST API）无停机迁移至 Cloudflare Workers 边缘 SSR + Native Static Assets，同时保持数据库与鉴权后端不变。
+
+**使用场景：**
+- 公开包注册表、目录、文档或内容站出现首屏冷启慢、`"Loading..."` 转圈或 `no-cache` 未缓存 HTML
+- 构建期预渲染失效（`vite-plugin-prerender`）、重复 `canonical`、HTTP 200 软 404、社交分享卡片失效或 AI Agent / `curl` 抓到空白 `#root`
+- 从 Lovable / 静态托管零停机切换至 Cloudflare Workers，配套双门禁预览验收、分页 DNS 备份与可验证的两步回滚路径
+
+**主要功能：**
+- Step 0 HTTP 空壳初筛 + 真实浏览器瀑布确认，先阻断客户端 JS 微调打地鼠与本地环回伪基准测试
+- 7 条硬不变量机制：首屏可见内容与核心动作（区分严格零 JS 与零应用包 JS）、Cache API 硬 TTL SWR + 鉴权旁路、部署安全的资产哈希 HTML 缓存键、失败闭合的按需刷新（写清单 PoP 与全局失效边界）、同源边缘读 API + 空闲预加载、直出 404+`noindex` / 单一绝对 canonical / Markdown+`Vary: Accept` 协商，以及预览先行切换与 `error 100117` 失败即时回补保护
+- 内置零依赖 Python 3.9+ 标准库门禁脚本（`scripts/verify_edge_delivery.py --mode diagnose|gate`，支持 `--bypass-route`、TTFB/总耗时分离与真实 GET 静态资源校验）及离线双向回归测试
 
 ---
 
@@ -2969,6 +2988,7 @@ claude plugin install wps-doc-scraper@daymade-skills
 - 把编码任务委托给 Codex 做生成、重构或 review
 - 运行 `codex exec` 执行非交互式编码任务
 - 通过本地 CLI 使用 Codex 的 GPT-5.5 agent 能力
+- [核实现有 Codex 会话是否采用新账号并恢复工作](daymade-codex/local-codex/SKILL.md#authentication-chatgpt-oauth)
 
 **主要功能：**
 - ChatGPT Pro OAuth 固定费率计费，通过 `~/.codex/auth.json` 认证（不用 API key）
@@ -3852,6 +3872,24 @@ Daymade Skill Evolver 组装已有 Skills，为指定现有 Skill 完成一轮�
 
 ---
 
+### **api-provider-topup** - 第三方 API 供应商查余额、扫码充值与下游恢复
+
+> **安装**：`claude plugin install api-provider-topup@daymade-skills`
+
+以依赖倒置与零密钥落盘方式完成第三方 API/数据供应商余额查询、渠道手续费对比、移动端扫码支付二维码生成（微信支付 / 支付宝 / Stripe 嵌入式结账）、过期二维码重签（SHA-256 去重闸门）、到账核验与充值后本地 API 路由/网关重置。所有账号指针与偏好保存在 Skill 包外目录，默认 fail-closed（禁止自动扣绑卡，自动验证探针额度默认 `0.0`）。
+
+**适用场景**：第三方 API 供应商充值、查余额、生成或重签充值二维码、充值到账后重置本地网关/路由，或管理非密钥供应商档案与个人偏好。
+
+```text
+用 api-provider-topup 查一下当前余额，并生成 10 美元的微信扫码充值二维码。
+```
+
+**要求**：Python 3.9+ 标准库（零第三方 pip 依赖）内置单一规范 PNG 解码/裁剪/放大流水线（支持 1/2/4/8-bit 灰度/RGB/索引色 `PLTE`+`tRNS`/灰+Alpha/RGBA，含解码前资源上限与无文本元数据输出）；仅 JPEG/WebP 或隔行/16-bit PNG 输入需要 `ffmpeg`（或 macOS `sips`）先转临时 PNG 再走同一标准库流水线；控制台结账配合已安装的交互式浏览器 Skill（如 `ego-browser`）或人工浏览器接管。
+
+📚 **文档**：[api-provider-topup](./api-provider-topup/SKILL.md)。
+
+---
+
 ### **floorplan-finder** - 查找并核对住宅户型原图
 
 > **安装**：`claude plugin install floorplan-finder@daymade-skills`
@@ -4081,6 +4119,7 @@ rollout 身份、fork／compaction lineage 与 Codex-only 搜索使用
 
 ### 快速链接
 
+- **api-provider-topup**：[第三方 API 充值流程、Schema/Hook 与二维码卡片工具](./api-provider-topup/SKILL.md)
 - **floorplan-finder**：[户型原图查找与核对](./floorplan-finder/SKILL.md)
 
 - **github-ops**：参见 `github-ops/references/api_reference.md` 了解 API 文档
@@ -4141,6 +4180,8 @@ rollout 身份、fork／compaction lineage 与 Codex-only 搜索使用
 - **image-editor**：参见 `image-editor/SKILL.md` 了解日常可验证编辑（`img_ops.py`）与局部无痕合成流程，及 `image-editor/references/methods.md` 了解 ECC 配准、调色/去涂抹模型、融合模式与验证配方
 
 ## 🛠 系统要求
+
+- **api-provider-topup**：Python 3.9+ 标准库（零第三方 pip 依赖，原生支持 1/2/4/8-bit PNG 解码/裁剪/放大）；JPEG/WebP 或隔行/16-bit PNG 需 `ffmpeg`（或 macOS `sips`）；控制台结账需交互式浏览器 Skill 或人工接管。
 
 - **floorplan-finder**：获授权的网页读取和看图工具；来源需要交互时另需浏览器，无随包运行时依赖。
 

@@ -189,6 +189,8 @@ if (oa.features.includes('view.context')) {
 
 页面开在一个对话旁边时，再传 `onMessage(message, artifact)`。模板的开始表单这时只有一个按钮，**在这个对话里开始**：页面建好作品，先调 `onOpenArtifact`，再调 `onMessage`，内容是请 Agent 接手这件作品的话，由你以用户的名义发进那个对话。旁边没有对话时不要传 `onMessage`，表单会让用户自己选交给谁。
 
+传 `view: 'templates'` 时只显示“模板”（浏览、安装、开始表单），不带首页的标题、标签页和作品库；`template: '<slug>@<marketplace>'` 让它直接打开某个模板（[把 Open Artifacts 做进你的产品](host-app.zh-CN.md#在框架里用我们的模板页)）。不认识它的旧运行时会显示整个首页，停在“模板”。`embedLibrary` 的选项只增不减。
+
 ## 给持有链接者看的只读快照
 
 向公众展示作品快照的页面（不需要账号，什么都不能写，没有智能体，没有历史，没有其他在场的人）不在框架里加载 daemon 的 Shell：它打包 `packages/shell` 的源码，用自己的启动数据挂载 Shell 的 `App`（先设 `window.__OPEN_ARTIFACTS_BOOT__`，再调 `loadBoot()`），并把能力代理指向这份快照（`resetBroker(() => provider)`），`e2e/fixtures/snapshot-shell/` 是这样做的一个小页面。启动数据里带上 `snapshot`，Shell 自己的顶栏就变成快照视图，你不必隐藏它（`?toolbar=0`）再另画一条顶栏：

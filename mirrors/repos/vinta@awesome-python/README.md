@@ -230,6 +230,7 @@ _Libraries for machine learning. Also see [awesome-machine-learning](https://git
   - [hyperopt](https://github.com/hyperopt/hyperopt) - Distributed asynchronous hyperparameter optimization with Tree-structured Parzen Estimators.
 - Experiment Tracking
   - [mlflow](https://github.com/mlflow/mlflow) - An open-source platform for tracking experiments, managing models, and evaluating LLM apps.
+  - [wandb](https://github.com/wandb/wandb) - A platform for tracking machine learning experiments and visualizing results.
 
 ### Natural Language Processing
 
@@ -615,6 +616,7 @@ _Libraries for scientific computing. Also see [Python-for-Scientists](https://gi
   - [mesa](https://github.com/mesa/mesa) - An agent-based modeling framework for building, analyzing, and visualizing complex system simulations.
 - Graphs and Networks
   - [networkx](https://github.com/networkx/networkx) - High-productivity software for complex networks.
+  - [igraph](https://github.com/igraph/python-igraph) - A Python library for creating, analyzing, and visualizing graphs and networks.
 - Computational Geometry
   - [shapely](https://github.com/shapely/shapely) - Manipulation and analysis of geometric objects in the Cartesian plane.
   - [trimesh](https://github.com/mikedh/trimesh) - Loads, analyzes, and edits triangular meshes, such as STL files.
@@ -708,6 +710,7 @@ _Libraries for testing codebases. Also see [Mocking and Test Data](#mocking-and-
   - [locust](https://github.com/locustio/locust) - Scalable user load testing tool written in Python.
 - Benchmarking
   - [pytest-benchmark](https://github.com/ionelmc/pytest-benchmark) - A pytest fixture for benchmarking code.
+  - [asv](https://github.com/airspeed-velocity/asv) - A tool for benchmarking Python code and tracking performance over time.
 - API Testing
   - [schemathesis](https://github.com/schemathesis/schemathesis) - Automatic property-based testing of web APIs from OpenAPI, GraphQL, or gRPC specs.
 - Integration Testing
@@ -971,6 +974,7 @@ _Libraries for parsing and manipulating plain text, and for comparing text or Py
   - [unidecode](https://github.com/avian2/unidecode) - ASCII transliterations of Unicode text.
 - Unique identifiers
   - [shortuuid](https://github.com/skorokithakis/shortuuid) - A generator library for concise, unambiguous and URL-safe UUIDs.
+  - [python-ulid](https://github.com/mdomke/python-ulid) - A Python implementation of ULIDs: sortable, URL-safe IDs with a timestamp prefix.
 
 ### HTML Manipulation
 
@@ -995,6 +999,7 @@ _Libraries for parsing and manipulating specific file formats._
 - Excel
   - [openpyxl](https://openpyxl.readthedocs.io/en/stable/) - A library for reading and writing Excel 2010 xlsx/xlsm/xltx/xltm files.
   - [xlsxwriter](https://github.com/jmcnamara/XlsxWriter) - A Python module for creating Excel .xlsx files.
+  - [python-calamine](https://github.com/dimastbk/python-calamine) - A fast, Rust-backed reader for Excel (.xls/.xlsx) files.
 - Word
   - [python-docx](https://github.com/python-openxml/python-docx) - Creates, reads, and updates Microsoft Word (.docx) files.
 - PowerPoint
@@ -1057,6 +1062,7 @@ _Libraries for manipulating images. Also see [Computer Vision](#computer-vision)
   - [pyvips](https://github.com/libvips/pyvips) - A binding for libvips, a fast image processing library with low memory needs.
 - Barcodes and QR Codes
   - [qrcode](https://github.com/lincolnloop/python-qrcode) - A pure Python QR Code generator.
+  - [segno](https://github.com/heuer/segno) - A pure-Python QR Code generator with no dependencies and wide output-format support.
   - [python-barcode](https://github.com/WhyNotHugo/python-barcode) - Create barcodes in Python with no extra dependencies.
 - Image Serving
   - [thumbor](https://github.com/thumbor/thumbor) - A smart imaging service. It enables on-demand crop, resizing and flipping of images.

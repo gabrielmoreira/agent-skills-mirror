@@ -12,6 +12,15 @@
 # Exit codes:  0 something moved · 1 nothing moved · 2 bad usage/paths.
 
 set -uo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 case "${1:-}" in
 	-h|--help)
@@ -45,8 +54,11 @@ if [ ! -d "$REPO" ] || [ ! -f "$REGISTRY" ]; then
 	echo "cos-since: repo or registry is unavailable" >&2
 	exit 2
 fi
+# Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+host="$(sno reach host 2>/dev/null)" || true
+[[ "$host" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || host="$(hostname | tr '[:upper:]' '[:lower:]')"
 case "$SEAT" in
-	pl.*@"$(hostname | tr '[:upper:]' '[:lower:]')") ;;
+	pl.*@"$host") ;;
 	*) echo "cos-since: registry has no strict PL address for $repo_base" >&2; exit 2 ;;
 esac
 

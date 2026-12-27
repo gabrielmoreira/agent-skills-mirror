@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 40 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 43 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 40 tips
+# Design · 43 tips
 
-Copybook's 40 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 43 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 151 tips.
+- If none fits, say so and suggest copybook, which looks through all 155 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -38,8 +38,8 @@ Copybook's 40 tips on design, most saved first. Each tip's text, where it goes a
 | [awesome-design-md and the shadcn skill](references/awesome-design-md-shadcn-skill.md) `awesome-design-md-shadcn-skill` | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
 | [Component stress test in every state](references/component-stress-test.md) `component-stress-test` | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
 | [11 Google design resources in one prompt](references/11-google-design-resources.md) `11-google-design-resources` | Your agent lacks a designer's taste: Google's free design guides and skills checked, rules written into DESIGN.md and CLAUDE.md. |
-| [6 ChatGPT photo prompts](references/6-chatgpt-photo-prompts.md) `6-chatgpt-photo-prompts` | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
 | [cinetic-studio motion film skill](references/cinetic-studio-motion-film-skill.md) `cinetic-studio-motion-film-skill` | No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source. |
+| [6 ChatGPT photo prompts](references/6-chatgpt-photo-prompts.md) `6-chatgpt-photo-prompts` | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
 | [Every UI state mocked up with Claude Design](references/every-ui-state-with-design.md) `every-ui-state-with-design` | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | [Image options in one grid: an AGENTS.md rule](references/image-options-in-one-grid.md) `image-options-in-one-grid` | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | [/learn-taste: design corrections as rules](references/learn-taste-design-corrections.md) `learn-taste-design-corrections` | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
@@ -52,6 +52,9 @@ Copybook's 40 tips on design, most saved first. Each tip's text, where it goes a
 | [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | [Refero style prompt: design plan before code](references/refero-style-prompt.md) `refero-style-prompt` | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |
+| [Turn one picture into a 3D character](references/3d-character-from-one-picture.md) `3d-character-from-one-picture` | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | [AAA graphics upgrade for an AI-made game](references/aaa-graphics-for-your-ai-game.md) `aaa-graphics-for-your-ai-game` | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
 | [Prompt add-on for a better-looking 3D game](references/add-on-for-a-better-3d-game.md) `add-on-for-a-better-3d-game` | Your AI stops at its first draft of a 3D game: the game played, compared with real references and fixed before you see it. |
+| [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Orange cones for a fire: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | [Play GTA on the street you grew up on](references/gta-on-your-childhood-street.md) `gta-on-your-childhood-street` | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
+| [Shot list prompt to remake a video you like](references/shot-list-from-a-video-you-like.md) `shot-list-from-a-video-you-like` | A video stays in your head and you want your own: every shot, line and sound written down, and what the original gets wrong. |

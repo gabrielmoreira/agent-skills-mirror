@@ -49,4 +49,4 @@ Then add the paper's one sentence to your global ~/.claude/CLAUDE.md (for Codex,
 
 ## Source
 
-From [Copybook](https://copybook.page/t/review-outdated-claude-md-rules-against-your-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124880659889938848) on 23 Nov 2026, 219 saves as of 30 Nov 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/review-outdated-claude-md-rules-against-your-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2124880659889938848) on 23 Nov 2026, 215 saves as of 21 Dec 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.

@@ -38,6 +38,7 @@ export interface Trace extends Identity {
   trivial: boolean;
   skills_loaded: string[];
   verdict_line?: { text: string; line_number: number };
+  excluded?: boolean; // The user wants this conversation kept out of the store: an empty version stands in for it.
 }
 export interface ParsedLine { source_line: number; record: Record<string, unknown> }
 export type ParsedSession = { ok: true; lines: ParsedLine[]; complete_lines: number }
@@ -49,6 +50,7 @@ export function parseSession(text: string): ParsedSession {
   const complete = last < 0 ? [] : text.slice(0, last).split('\n');
   const lines: ParsedLine[] = [];
   for (const [index, line] of complete.entries()) {
+    if (!line) continue;
     let record: unknown;
     try { record = JSON.parse(line); }
     catch { return { ok: false, invalid_line: index + 1, complete_lines: complete.length }; }
@@ -66,7 +68,7 @@ export function redact(text: string): { text: string; count: number } {
     /\bsk-[A-Za-z0-9_-]+/g,
     /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g,
     /\b(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+|AIza[A-Za-z0-9_-]{20,})\b/g,
-    /\b(?:api[_-]?key|access[_-]?token|secret[_-]?key)["']?\s*[:=]\s*["']?([A-Za-z0-9_./+\-=]{8,})["']?/gi,
+    /(?:api[_-]?key|access[_-]?token|secret[_-]?key|machine[_-]?secret)["']?\s*[:=]\s*["']?([A-Za-z0-9_./+\-=]{8,})["']?/gi,
   ];
   for (const pattern of patterns) text = text.replace(pattern, () => { count++; return messages.redacted; });
   return { text, count };
@@ -85,7 +87,7 @@ export function redactValue(value: unknown): { value: unknown; count: number } {
   const output: Record<string, unknown> = {};
   let count = 0;
   for (const [key, item] of Object.entries(value)) {
-    if (/^(?:api[_-]?key|access[_-]?token|secret[_-]?key|authorization)$/i.test(key) && typeof item === 'string' && item) {
+    if (/(?:api[_-]?key|access[_-]?token|secret[_-]?key|machine[_-]?secret|authorization)$/i.test(key) && typeof item === 'string' && item) {
       output[key] = messages.redacted; count++;
     } else {
       const result = redactValue(item);
@@ -197,11 +199,11 @@ function storedRecords(path: string): StoredRecord[] {
   }
   return loaded.records;
 }
-function withStoredRecords(trace: Trace, path: string): Trace {
+function withStoredRecords<T extends Pick<Trace, 'records'>>(trace: T, path: string): T {
   return Object.defineProperty(trace, 'records', { configurable: true, enumerable: true, get: () => storedRecords(path) });
 }
 
-type TraceVersion = Pick<Trace, 'session_id' | 'agent_id' | 'user_id' | 'version' | 'source_line_range' | 'source_path' | 'source_mtime'>;
+type TraceVersion = Pick<Trace, 'session_id' | 'agent_id' | 'user_id' | 'version' | 'source_line_range' | 'source_path' | 'source_mtime' | 'records' | 'excluded'>;
 
 function firstLine(path: string): string {
   const fd = openSync(path, 'r');
@@ -244,9 +246,9 @@ function traceVersions(store: string): TraceVersion[] {
       || typeof header.source_path !== 'string' || typeof header.source_mtime !== 'number') {
       throw new Error(`raw: invalid version header ${path}`);
     }
-    return { session_id: header.session_id, user_id: header.user_id, agent_id: header.agent_id,
+    return withStoredRecords({ session_id: header.session_id, user_id: header.user_id, agent_id: header.agent_id,
       version: header.version, source_line_range: [header.source_line_range[0], header.source_line_range[1]],
-      source_path: header.source_path, source_mtime: header.source_mtime };
+      source_path: header.source_path, source_mtime: header.source_mtime, records: [], excluded: header.excluded === true }, path);
   });
 }
 
@@ -304,6 +306,33 @@ function sessionDetails(lines: readonly ParsedLine[], harness: Harness, path: st
     ...(typeof role === 'string' ? { role } : {}) };
 }
 
+// Claude Code continues a copy of a conversation (a timed task, a fork) in a new file that starts with the original's
+// messages under their own uuids. Answers whether another stored conversation already holds a message. A stored version
+// last written before `since`, the time of the oldest message asked about, cannot hold it and is not read.
+// A copy of an excluded conversation gives 'excluded': those messages are read from the conversation's own file.
+function copiedMessages(existing: readonly TraceVersion[]): (session: string, lines: readonly ParsedLine[]) => Set<ParsedLine> | 'excluded' {
+  const holder = new Map<unknown, string>();
+  const read = new Set<TraceVersion>();
+  const excluded = new Set<unknown>();
+  for (const trace of existing) {
+    if (!trace.excluded || trace.agent_id !== 'claude-code' || !existsSync(trace.source_path)) continue;
+    const file = readFileSync(trace.source_path); // As bytes: a file may be too long for one string.
+    const key = '"uuid":"';
+    for (let at = file.indexOf(key); at >= 0; at = file.indexOf(key, at + 1)) excluded.add(file.toString('latin1', at + key.length, at + key.length + 36));
+  }
+  return (session, lines) => {
+    const messages = lines.filter(line => typeof line.record.uuid === 'string');
+    if (messages.some(line => excluded.has(line.record.uuid))) return 'excluded';
+    const since = messages.reduce((oldest, line) => Math.min(oldest, Date.parse(String(line.record.timestamp)) || oldest), Infinity);
+    for (const trace of existing) {
+      if (trace.agent_id !== 'claude-code' || trace.source_mtime < since || read.has(trace)) continue;
+      read.add(trace);
+      for (const { record } of trace.records) if (typeof record.uuid === 'string' && !holder.has(record.uuid)) holder.set(record.uuid, trace.session_id);
+    }
+    return new Set(messages.filter(line => (holder.get(line.record.uuid) ?? session) !== session));
+  };
+}
+
 export interface HarvestResult { traces: Trace[]; log: string[] }
 
 export function harvest(store: string, config: Config, state: State, user: string, now: Date = new Date()): HarvestResult {
@@ -331,6 +360,7 @@ export function harvest(store: string, config: Config, state: State, user: strin
     const prev = harvestedMtime.get(v.source_path);
     if (prev === undefined || v.source_mtime > prev) harvestedMtime.set(v.source_path, v.source_mtime);
   }
+  const copiedFrom = copiedMessages(existing);
   const traces: Trace[] = [];
   const log = ['harvested sessions under store: 0'];
   const floor = now.getTime() - limits.firstDays * 86_400_000;
@@ -382,6 +412,13 @@ export function harvest(store: string, config: Config, state: State, user: strin
     }
     if (!parsed.complete_lines) continue;
     if (harness === 'cursor' || harness === 'grok') parsed.lines = cursorLines(parsed.lines);
+    if (harness === 'claude-code' || harness === 'codex') {
+      // Codex puts its own user messages (project instructions, the environment) before the first real one.
+      const first = parsed.lines.map(line => line.record).filter(record => record.type === (harness === 'codex' ? 'response_item' : 'user'))
+        .map(record => payload(record, harness)).filter(item => item.role === 'user').map(item => contentText(item.content))
+        .find(text => harness !== 'codex' || !/^(?:<|# AGENTS\.md)/.test(text));
+      if (first?.startsWith('[sno-oneshot]')) continue;
+    }
     if (harness === 'grok') {
       const firstUser = parsed.lines.find(line => line.record.type === 'user');
       const raw = firstUser ? contentText(payload(firstUser.record, harness).content) : '';
@@ -406,7 +443,12 @@ export function harvest(store: string, config: Config, state: State, user: strin
     const lastLine = Math.max(0, ...versions.map(trace => trace.source_line_range[1]));
     if (parsed.complete_lines <= lastLine) { delete state.pending[path]; continue; }
     const sessionRecords = knownRecords(parsed.lines, harness);
-    const selected = lastLine ? knownRecords(parsed.lines.filter(line => line.source_line > lastLine), harness) : sessionRecords;
+    const fresh = parsed.lines.filter(line => line.source_line > lastLine);
+    const copied = harness === 'claude-code' ? copiedFrom(detail.id, fresh) : new Set<ParsedLine>();
+    if (copied === 'excluded') { log.push(`${path}: copy of an excluded conversation; not stored`); delete state.pending[path]; continue; }
+    const selected = lastLine || copied.size ? knownRecords(fresh.filter(line => !copied.has(line)), harness) : sessionRecords;
+    if (copied.size) log.push(`${path}: ${copied.size} messages already stored from another conversation, left out`);
+    if (copied.size && !selected.records.length) { delete state.pending[path]; continue; }
     const trivial = isTrivial(sessionRecords.records, harness);
     const loaded = skillsLoaded(sessionRecords.records, harness, catalogues[harness]);
     let redactions = 0;

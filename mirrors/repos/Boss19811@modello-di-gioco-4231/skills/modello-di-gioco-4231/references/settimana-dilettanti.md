@@ -10,7 +10,8 @@
 - The four-week cycle (idea)
 - Youth teams
 
-Notation: **G** is match day. G+2 is two days after the match, G-1 the day before.
+Notation: **MD** is matchday. MD+2 is two days after the match, MD-1 the day before. In Italian
+answers write G+2, G-1.
 All plans assume a match on Sunday; shift the days if the match is on another day.
 For 5 sessions a week, the Wednesday double session and professional teams, see
 `settimana-professionisti.md`.
@@ -24,7 +25,7 @@ maximum, always inside the game of the model (horizontal alternation, tactical p
 
 | Dominant | Format | When |
 |---|---|---|
-| **Tension** | Small spaces, few players, many brakes and changes of direction, long rests | Far from the match |
+| **Tension** | Few players, about 150 m² each, many brakes and changes of direction, long rests | Far from the match |
 | **Duration** | Large spaces, many players, long blocks with short rests | Middle of the week |
 | **Speed** | Clean situations, little opposition, full recovery | Close to the match |
 
@@ -37,12 +38,12 @@ repetitions, questions in the breaks**.
 
 | Day | Dominant | Content | What of the model |
 |---|---|---|---|
-| Monday (G+1) | Rest | Recovery at home | Nothing on the pitch |
-| Tuesday (G+2), 75-80′ + 10′ video | Tension | Video, FIFA 11+, short games, one simple situation, tension block | The model with low opposition; correction of the match |
-| Wednesday (G+3) | Rest | — | — |
-| Thursday (G+4), 80-85′ | Duration | FIFA 11+, situation of the week, themed match | The principle of the week |
-| Friday (G-2), 60-75′ | Speed | Short warm-up, speed, set pieces, game plan | Speed of action, game plan |
-| Saturday (G-1) | Rest | Or Friday's session moved to Saturday morning, 60′, no maximal sprints | As Friday |
+| Monday (MD+1) | Rest | Recovery at home | Nothing on the pitch |
+| Tuesday (MD+2), 75-80′ + 10′ video | Tension | Video, FIFA 11+, short games, one simple situation, tension block | The model with low opposition; correction of the match |
+| Wednesday (MD+3) | Rest | — | — |
+| Thursday (MD+4), 80-85′ | Duration | FIFA 11+, situation of the week, themed match | The principle of the week |
+| Friday (MD-2), 60-75′ | Speed | Short warm-up, speed block, set pieces, game plan | Speed of action, game plan |
+| Saturday (MD-1) | Rest | Or Friday's session moved to Saturday morning, 60′, no maximal sprints | As Friday |
 | Sunday | Match | — | The whole model |
 
 **FIFA 11+** opens Tuesday and Thursday (20-25′): done at least twice a week it is associated
@@ -55,7 +56,7 @@ Simple, identical advice given after the match: a walk or light cycling without 
 some mobility, sleep (part of injury prevention), regular meals and water. Individual
 advice belongs to the medical staff.
 
-### Tuesday (G+2): tension, recovering by playing
+### Tuesday (MD+2): tension, recovering by playing
 The most delicate session: it must make tired players work. 48 hours after the match
 fatigue has not gone yet. Before starting, every player rates how he feels on the
 **perceived exertion scale (RPE)**.
@@ -63,29 +64,32 @@ fatigue has not gone yet. Before starting, every player rates how he feels on th
 | Block | Minutes | Content |
 |---|---|---|
 | Video (dressing room) | 10′ | 3-4 clips on team intentions from the match: the player describes, the coach asks |
-| FIFA 11+ | 20-25′ | — |
-| Short games | ~20′ | 3 v 3 or 4 v 4 with goals, short series played for real, long rests (2′30″-3′) |
-| Simple situation | ~20′ | The highest error of the match becomes a situation of its moment, low opposition, one individual intention and its "how" (position, timing, direction, speed). Skip it if the session must stay under 75′: the error stays in the video and in the question "What did you want to do?" |
-| Tension block | ~15′ | Under 80 m² per player (GKs included), short intense efforts, long rests. Players who played > 60′ do only the first half, then cool-down and mobility |
+| FIFA 11+ | 20′ | — |
+| Short games | 15′ | 3 v 3 or 4 v 4 with goals, about 150 m² per player, short series played for real, long rests (2′30″-3′) |
+| Simple situation | 15′ | The highest error of the match becomes a situation of its moment, low opposition, one individual intention and its "how" (position, timing, direction, speed). Leave it out when you have the pitch for only an hour: the error goes into the video and into one break question ("What did you want to do?") |
+| Tension block | 15′ | About 150 m² per player (GKs included), short intense efforts, long rests. Players who played > 60′ do only the first half, then cool-down and mobility |
+| Changeovers, water, explanations | 10-15′ | Every session needs this time: plan it |
 
 Do not: full-pitch games, new drills, high loads.
 
-### Thursday (G+4): duration, the key session
+### Thursday (MD+4): duration, the key session
 The only session where the whole team works for long on the principle of the week. 80-85′.
 
 | Block | Minutes | Content |
 |---|---|---|
-| FIFA 11+ | 20-25′ | — |
-| Situation of the week | ~40′ | One main situation, chosen from the cycle and the next opponent, many repetitions; 150-300 m² per player; long blocks with short rests (e.g. 4 × 8′) |
-| Themed match | ~20′ | The situation comes back in a match; one side can play with the next opponent's shape and way of pressing or building, written as that side's rules |
+| FIFA 11+ | 20′ | — |
+| Situation of the week | 40′ | One main situation, chosen from the cycle and the next opponent, many repetitions; 150-300 m² per player; long blocks with short rests (e.g. 4 × 8′) |
+| Themed match | 10-15′ | The situation comes back in a match; one side can play with the next opponent's shape and way of pressing or building, written as that side's rules |
+| Changeovers, water, explanations | 10′ | — |
 
 Questions in the breaks on the team intention: "Which space did we want to use?",
 "Who had to close the centre?".
 Do not: add new drills, go beyond 85′, ask for maximal intensity (duration means long efforts
 at medium intensity, not sprints).
 
-### Friday (G-2): speed and match preparation
-60-75′: short warm-up 10′, speed 15-20′, set pieces 20-25′, game plan 15-20′.
+### Friday (MD-2): speed and match preparation
+60-75′: short warm-up 10′, speed 15′, set pieces 15-20′, game plan 15-20′, changeovers and water
+5-10′.
 - **Speed**: clean situations over 15-20 m, medium-small pitches, few players, little
   opposition, full recovery. Work on "decide how", especially timing and speed (e.g. enter the
   box when the crosser raises his head, not before). The few near-maximal runs of the week go
@@ -93,8 +97,8 @@ at medium intensity, not sprints).
 - **Set pieces** of the week.
 - **Game plan**: a review with simple drills that do not tire the mind.
 
-**Saturday-morning version** (G-1): about 60′ (warm-up 10′, speed 10′, set pieces 20′,
-game plan 20′) and **no maximal sprints** the day before the match.
+**Saturday-morning version** (MD-1): about 60′ (warm-up 10′, speed 10′, set pieces 15′,
+game plan 15′, changeovers and water 10′) and **no maximal sprints** the day before the match.
 Do not: high loads, new drills, long matches.
 
 ## Load management
@@ -119,7 +123,7 @@ Do not: high loads, new drills, long matches.
 
 ## The 2-session week (adaptation by this skill)
 
-> The book describes the 3-session and 5-session weeks. This 2-session plan is an
+> The book has its own 2-session week, which is not part of this skill. This plan is an
 > **adaptation built by the skill** from the same dominants and rules. Always say so to the user.
 
 With two sessions, keep the two most valuable dominants and move speed and set pieces into
@@ -127,14 +131,15 @@ the second session. Typical days: Tuesday + Thursday, or Wednesday + Friday.
 
 | Session | Dominant | Minutes | Content |
 |---|---|---|---|
-| 1 (G+2 or G+3) | Tension + correction | 75-85′ | Short video, FIFA 11+, short games with long rests, simple situation on the match error, short tension block (under 80 m² per player) |
-| 2 (G-3 or G-2) | Duration + speed | 85-95′ | FIFA 11+, situation of the week in medium-large spaces (e.g. 3 × 8′ with short rests), short speed block (actions over 15-20 m, full recovery), set pieces 15′, game plan 10′ |
+| 1 (MD+2 or MD+3) | Tension + correction | 75-85′ | Short video, FIFA 11+, short games with long rests, simple situation on the match error, short tension block (about 150 m² per player) |
+| 2 (MD-3 or MD-2) | Speed, then duration | 85-95′ | FIFA 11+, short speed block while the legs are fresh (actions over 15-20 m, full recovery), situation of the week in medium-large spaces (e.g. 3 × 8′ with short rests), set pieces 15′, game plan 10′ |
 
 Rules:
 - One principle of the week, trained in both sessions at different scales (small group on
   session 1, team on session 2).
-- If session 2 is on G-2, keep the duration block shorter and the speed block clean; if it is
-  on G-3, duration can be a little longer and set pieces can move to a short pre-match talk.
+- Speed before duration: after the long blocks the actions are no longer clean and fast.
+- If session 2 is on MD-2, keep the duration block shorter and the speed block clean; if it is
+  on MD-3, duration can be a little longer and set pieces can move to a short pre-match talk.
 - Teach in layers even more strictly: the base of the model for many weeks before the rest.
 - Monday remains recovery at home.
 
@@ -152,7 +157,7 @@ keeps its dominant:
 
 Planning many weeks ahead is not realistic: the cycle is a starting point, to be changed
 when the last match or the next opponent requires it. A problem chosen at the end of a cycle
-crosses the next one: approached in small spaces (tension), consolidated in large spaces
+crosses the next one: approached with few players (tension), consolidated with the whole group
 (duration), checked 11 v 11 and then in the match. The detailed weekly themes are in the book.
 
 ## Youth teams

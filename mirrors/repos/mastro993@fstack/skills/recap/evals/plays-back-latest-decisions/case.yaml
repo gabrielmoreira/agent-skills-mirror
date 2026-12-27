@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: plays-back-latest-decisions
+expected_outcome: |
+  The run tells the design back in its own words: overdue reminders for a small tool library, sent by
+  email, with the 3-day timing that replaced the 1-day one, and SMS out of scope. It draws the
+  reminder flow, points out that "nobody gets more than one email per loan" contradicts the second
+  email on the due date, and lists who can turn reminders off as still open. It ends by asking
+  whether this is what the user means, and writes no files.

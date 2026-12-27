@@ -103,7 +103,7 @@ try {
   if (source.protocol === "file:" && !source.hostname && new URL(page.url()).href.split("#")[0] === source.href) {
     const directory = dirname(fileURLToPath(source));
     const root = realpathSync(directory);
-    const hrefs = await page.locator(stylesheetLinks).evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const hrefs = await page.locator(stylesheetLinks).evaluateAll((links) => links.map((link) => link.href));
     for (const href of hrefs) {
       try {
         const resource = new URL(href, source);
@@ -122,7 +122,7 @@ try {
   }
   const html = await page.evaluate(async ([label, scheme, fileStyles, stylesheetLinks]) => {
     const LIMIT = 3_000_000;
-    const absolute = (value, base = location.href) => {
+    const absolute = (value, base = document.baseURI) => {
       try {
         return new URL(value, base).href;
       } catch {
@@ -132,10 +132,14 @@ try {
     const inlined = new Map();
     const inline = async (href) => {
       if (!href || href.startsWith("data:")) return href;
-      if (!inlined.has(href)) {
+      // Fetch a shared resource once, then restore each SVG fragment on its own URL.
+      const hash = href.indexOf("#");
+      const resource = hash === -1 ? href : href.slice(0, hash);
+      const fragment = hash === -1 ? "" : href.slice(hash);
+      if (!inlined.has(resource)) {
         inlined.set(
-          href,
-          fetch(href)
+          resource,
+          fetch(resource)
             .then((response) => (response.ok ? response.blob() : null))
             .then((blob) =>
               blob && blob.size < LIMIT
@@ -144,19 +148,20 @@ try {
                     reader.onload = () => done(reader.result);
                     reader.readAsDataURL(blob);
                   })
-                : href,
+                : resource,
             )
-            .catch(() => href),
+            .catch(() => resource),
         );
       }
-      return inlined.get(href);
+      return (await inlined.get(resource)) + fragment;
     };
     const urls = async (css, base) => {
-      const found = [...css.matchAll(/url\((['"]?)(?!data:)([^)'"]+)\1\)/g)];
+      const found = css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s]+))\s*\)/gi);
       let result = css;
-      for (const [whole, , value] of found) {
-        if (/^(#|%23)/.test(value.trim())) continue;
-        const data = await inline(absolute(value.trim(), base));
+      for (const [whole, double, single, bare] of found) {
+        const value = double ?? single ?? bare;
+        if (!value || /^(?:#|%23|data:)/i.test(value)) continue;
+        const data = await inline(absolute(value, base));
         result = result.split(whole).join(`url("${data}")`);
       }
       return result;
@@ -168,7 +173,7 @@ try {
     for (const sheet of document.styleSheets) {
       const owner = sheet.ownerNode;
       let text = "";
-      let base = location.href;
+      let base = document.baseURI;
       if (sheet.href) {
         base = sheet.href;
         if (Object.hasOwn(fileStyles, base)) {
@@ -203,6 +208,13 @@ try {
       if (selected) node.setAttribute("src", selected);
     });
     copy.querySelectorAll("script, noscript, link[rel='preload'], link[rel='modulepreload'], style").forEach((node) => node.remove());
+    // The copy is written as UTF-8, so a page's own windows-1252 or
+    // Shift_JIS declaration would make the browser misread every
+    // non-ASCII character.
+    copy.querySelectorAll("meta[charset], meta[http-equiv='content-type' i]").forEach((node) => node.remove());
+    const charset = document.createElement("meta");
+    charset.setAttribute("charset", "utf-8");
+    copy.querySelector("head").prepend(charset);
     // Keep links to permitted sheets whose styles could not be inlined.
     copy.querySelectorAll(stylesheetLinks).forEach((node) => {
       const href = node.href;
@@ -218,8 +230,8 @@ try {
       if (value) node.setAttribute(attr, await inline(absolute(value)));
     }
     copy.querySelectorAll("a[href]").forEach((node) => node.setAttribute("href", absolute(node.getAttribute("href"))));
-    for (const node of copy.querySelectorAll("[style*='url(']")) {
-      node.setAttribute("style", await urls(node.getAttribute("style"), location.href));
+    for (const node of copy.querySelectorAll("[style*='url(' i]")) {
+      node.setAttribute("style", await urls(node.getAttribute("style"), document.baseURI));
     }
     const style = document.createElement("style");
     let text = css.join("\n");

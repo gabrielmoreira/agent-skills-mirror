@@ -13,6 +13,7 @@ metadata:
 ### 1. MCP Server Definition
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -32,7 +33,7 @@ class SeismicClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": self.api_key}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -78,10 +79,11 @@ This workflow processes seismic waveform data from MinISEED or SAC files.
 **Implementation:**
 
 ```python
+import os
 ## Initialize client
 client = SeismicClient(
-    "https://scp.intern-ai.org.cn/api/v1/mcp/33/SeisOBS-Tool",
-    "<your-api-key>"
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/33/SeisOBS-Tool",
+    ""
 )
 
 if not await client.connect():

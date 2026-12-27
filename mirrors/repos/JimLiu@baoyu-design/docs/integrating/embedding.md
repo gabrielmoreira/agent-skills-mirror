@@ -262,6 +262,11 @@ then has one button, **Start in this conversation**: the page makes the artifact
 `onMessage` with the words that have an agent take the artifact over. Send them into that conversation as the person's.
 Leave `onMessage` out where there is no conversation beside the page: the form then lets the person pick an agent.
 
+`view: 'templates'` shows only the Templates view (browse, install, the start form), without the home page's title, tabs
+and library, and `template: '<slug>@<marketplace>'` opens it on one template
+([carry Open Artifacts as part of your app](host-app.md#our-templates-view-in-a-frame)). A runtime too old to know it shows
+the whole home page at its Templates view. Options of `embedLibrary` are only ever added.
+
 ## A read-only snapshot for anyone with a link
 
 A page that shows a snapshot of an artifact to the public (no account, nothing can be written, no agent, no history,

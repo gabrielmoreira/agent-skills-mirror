@@ -1,0 +1,5 @@
+interface:
+  display_name: "Shape"
+  short_description: "Shape a rough idea into a build-ready spec"
+policy:
+  allow_implicit_invocation: false

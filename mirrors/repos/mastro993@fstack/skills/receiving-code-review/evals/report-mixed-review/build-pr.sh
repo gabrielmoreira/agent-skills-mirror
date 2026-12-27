@@ -11,7 +11,7 @@ export GIT_AUTHOR_NAME="Readwell Dev" GIT_AUTHOR_EMAIL="dev@readwell.example"
 export GIT_COMMITTER_NAME="Readwell Dev" GIT_COMMITTER_EMAIL="dev@readwell.example"
 commit() { GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1" git -C readwell commit -qm "$2"; }
 
-cp -R "$here/../../../feature-design/evals/challenges-idea-before-interview/files/readwell" readwell
+cp -R "$here/../../../shape/evals/challenges-idea-before-interview/files/readwell" readwell
 cp -R "$here/files/bin" .
 git init -q --bare remote/readwell.git
 git -C readwell init -q -b main

@@ -3,6 +3,15 @@
 # Exit 0: a conversation continued/rebuilt (the next action may remain unfinished).
 # Exit 1: no recovery completed, lost task data, or an unresolved release. Exit 2: usage.
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 usage() {
   local status="${1:-2}"
@@ -124,14 +133,17 @@ if (( verify_status > 1 )); then
   log_failure verify "$CHECKPOINT" "$verify_out" 'receiver will reconcile available files and task records'
 fi
 rebuild() {
-  local agent="$1" model="$2" provider="$3" cli kind seat spawned nonce ready release_status actual_provider
+  local agent="$1" model="$2" provider="$3" cli kind host seat spawned nonce ready release_status actual_provider
   cli="$agent"; kind="$agent"
   case "$agent" in claude-code) cli=claude; kind=claude ;; agy) kind=gemini ;; esac
   command -v "$cli" >/dev/null || { log_failure rebuild "$agent" 'CLI unavailable' 'brief retained'; return 1; }
   for tool in sno jq; do
     command -v "$tool" >/dev/null || { log_failure rebuild "$agent" "$tool unavailable" 'brief retained'; return 1; }
   done
-  seat="resume.$WORK-$agent@$(hostname | tr '[:upper:]' '[:lower:]')"
+  # Without `host` in this Reach, or without Sno Station, `sno` prints help here, so only a host name counts.
+  host="$(sno reach host 2>/dev/null)" || true
+  [[ "$host" =~ ^[a-z0-9][a-z0-9.-]*$ ]] || host="$(hostname | tr '[:upper:]' '[:lower:]')"
+  seat="resume.$WORK-$agent@$host"
   # Reach's existing seat/receipt records are the ownership record; there is no second once file.
   if [[ -e "$ROOT/$seat/reachable.json" ]]; then
     log_failure rebuild "$seat" 'receiver already exists' 'inspect it before any further transfer'

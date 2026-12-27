@@ -51,8 +51,8 @@ call is needed.
    delete one. The computer refuses writes to files that run code.
 
 The person's own terminal in the session (`kortix sessions shell`) also sends
-the clipboard, `open <url>` and notifications to their computer when its
-Screen & keyboard switch is on. Your own tools keep this sandbox's desktop
+the clipboard, `open <url>` and (not to a Mac) notifications to their computer
+when its Screen & keyboard switch is on. Your own tools keep this sandbox's desktop
 and browser.
 </paths>
 

@@ -13,9 +13,9 @@ Analyze electrical circuit: compute capacitance, convert resistance units, calcu
 
 ## Tools Used
 
-- **`convert_resistance_kOhm_to_Ohm`** from `server-21` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/21/Electrical_Engineering_and_Circuit_Calculations`
-- **`calculate_geometric_term`** from `server-20` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/20/Materials_Mechanics_and_Fracture_Analysis`
-- **`calculate_absolute_error`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
+- **`convert_resistance_kOhm_to_Ohm`** from `server-21` (streamable-http) - `SCP 21/Electrical_Engineering_and_Circuit_Calculations`
+- **`calculate_geometric_term`** from `server-20` (streamable-http) - `SCP 20/Materials_Mechanics_and_Fracture_Analysis`
+- **`calculate_absolute_error`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
 
 ## Workflow
 
@@ -41,8 +41,6 @@ Analyze electrical circuit: compute capacitance, convert resistance units, calcu
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -53,13 +51,13 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-21": "https://scp.intern-ai.org.cn/api/v1/mcp/21/Electrical_Engineering_and_Circuit_Calculations",
-    "server-20": "https://scp.intern-ai.org.cn/api/v1/mcp/20/Materials_Mechanics_and_Fracture_Analysis",
-    "server-26": "https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis"
+    "server-21": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/21/Electrical_Engineering_and_Circuit_Calculations",
+    "server-20": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/20/Materials_Mechanics_and_Fracture_Analysis",
+    "server-26": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -80,9 +78,9 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-21"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/21/Electrical_Engineering_and_Circuit_Calculations", stack)
-        sessions["server-20"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/20/Materials_Mechanics_and_Fracture_Analysis", stack)
-        sessions["server-26"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis", stack)
+        sessions["server-21"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/21/Electrical_Engineering_and_Circuit_Calculations", stack)
+        sessions["server-20"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/20/Materials_Mechanics_and_Fracture_Analysis", stack)
+        sessions["server-26"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis", stack)
 
         # Execute workflow steps
         # Step 1: Convert resistance kOhm to Ohm

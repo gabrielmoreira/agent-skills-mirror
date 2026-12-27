@@ -13,6 +13,7 @@ metadata:
 ### 1. MCP Server Definition
 
 ```python
+import os
 import asyncio
 import json
 from contextlib import AsyncExitStack
@@ -32,7 +33,7 @@ class AtmSciClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": self.api_key}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -80,10 +81,11 @@ Calculate key atmospheric parameters for meteorology, climate science, and weath
 **Implementation:**
 
 ```python
+import os
 ## Initialize client
 client = AtmSciClient(
-    "https://scp.intern-ai.org.cn/api/v1/mcp/35/AtmSci-Tool",
-    "<your-api-key>"
+    os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/35/AtmSci-Tool",
+    ""
 )
 
 if not await client.connect():

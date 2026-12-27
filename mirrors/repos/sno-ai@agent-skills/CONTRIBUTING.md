@@ -12,11 +12,13 @@ Thanks for helping. This page is short on purpose.
 
 Pull requests are welcome, and we answer every one within a day.
 
-- **Documentation** and other non-code files: we review and merge them as you wrote them.
-- **Skill code, tests and evaluations:** we keep what your change is for and our agents rewrite it to
-  our house standard, to the same result and the same passing check. You stay the commit author: the
-  pull request is merged under your name and you appear in GitHub's contributor list and in
-  [CONTRIBUTORS.md](CONTRIBUTORS.md).
+- **Documentation, scripts, tests and evaluations:** we review your change, and when nothing is blocking
+  it merges as you wrote it, under your name. If something small is missing, we add it in a commit of
+  our own on top.
+- **A few important changes** can delete or expose someone's files, spend money or install things on their
+  machine. Our agents may rewrite such a change to the same result. We tell you why, every case your tests
+  cover stays covered, and you stay the commit author.
+- Either way you appear in GitHub's contributor list and in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 - **An idea with no code** counts too. Describe it in a pull request or an issue; if we build it, the
   commit is yours.
 

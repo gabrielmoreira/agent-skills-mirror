@@ -10,6 +10,15 @@
 # Exit 0 printed, 1 when run could read neither record, 2 bad usage. Needs bash 4+ and jq, with GNU or BSD (macOS) date and find;
 # self also needs timeout and the claude, codex, cursor-agent and/or agy or gemini command line.
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 usage() {
   local status="${1:-2}"
@@ -193,13 +202,13 @@ FAILING='(^|\n)(not ok|FAIL|FAILED|Error|error:|Traceback|[A-Za-z]+Error:)|[Ee]x
 ADMIT_ZH="$(jq -rn '"\u5199\u53cd|\u5199\u9519|\u641e\u9519|\u5f04\u9519|\u6211\u7684\u9519|\u6211\u9519\u4e86"')"
 PER_SESSION=5
 ROWS_CLAUDE='
-  .timestamp as $ts | (if .type == "assistant" then (.message.content[]? | select(.type == "text") | {k: "A", t: .text})
+  .timestamp as $ts | .uuid as $id | (if .type == "assistant" then (.message.content[]? | select(.type == "text") | {k: "A", t: .text})
   elif .type == "user" then
     (.message.content | if type == "string" then {k: "U", t: .}
      else (.[]? | if .type == "text" then {k: "U", t: .text}
            elif .type == "tool_result" then ((.content | tostring) as $c | if (.is_error == true) or ($c | test($failing; "i")) then {k: "F", t: $c[:300]} else {k: "T"} end)
            else empty end) end)
-  else empty end) | . + {ts: $ts}'
+  else empty end) | . + {ts: $ts, id: $id}'
 ROWS_CODEX='
   .timestamp as $ts | (if .type == "response_item" then .payload as $p
     | if $p.type == "message" and $p.role == "assistant" then ($p.content[]? | select(.type == "output_text") | {k: "A", t: .text})
@@ -262,7 +271,7 @@ PICK='
      | ([range($i - 1; ([$i - 40, -1] | max); -1) | select($r[.].k == "U")] | first) as $u
      | {context: ((if $u != null and $u < $i - 3 then ["USER (earlier): " + $r[$u].t[:250]] else [] end
                    + [range([$i - 3, 0] | max; $i) | $r[.] | select(.k != "T") | (if .k == "F" then "FAILING OUTPUT: " elif .k == "U" then "USER: " else "AGENT: " end) + .t[:250]]) | join("\n")),
-        said: $r[$i].t[:600]}]
+        said: $r[$i].t[:600], id: $r[$i].id}]
   | .[:$per][]'
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
@@ -270,26 +279,43 @@ trap 'rm -rf -- "$work"' EXIT
 sessions_claude=0 sessions_codex=0 sessions_cursor=0 sessions_gemini=0 sessions_grok=0 sessions_opencode=0
 not_read_lines=()
 
+# The moments of one conversation file, as JSON lines.
+moments() {
+  if (( whole )); then jq -cR 'fromjson? // empty' -- "$1" | jq -s -c --arg failing "$FAILING" "$rows"
+  else jq -cR --arg failing "$FAILING" "fromjson? // empty | $rows" -- "$1"; fi 2>/dev/null |
+    jq -s -c --arg admit "$ADMIT" --arg admit_zh "$ADMIT_ZH" --arg cut "$cutoff" --argjson per "$PER_SESSION" \
+      --arg agent "$agent" --arg file "$1" "$pick | . + {agent: \$agent, file: \$file}" 2>/dev/null || true
+}
 collect() { # <agent> <dir>
-  local agent="$1" dir="$2" f rows pick="$PICK"
+  local agent="$1" dir="$2" f out rows pick="$PICK" files=0 jobs whole=0
+  # Several files at a time: a week of a busy machine is thousands of conversations.
+  jobs="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"; (( jobs <= 8 )) || jobs=8
   [[ -d "$dir" ]] || { not_read_lines+=("not read: $agent conversations -> $dir does not exist (use --$agent-dir)"); return 0; }
-  local only=() whole=()
+  local only=()
   case "$agent" in
     claude) rows="$ROWS_CLAUDE" ;;
     codex) rows="$ROWS_CODEX" ;;
     cursor) rows="$ROWS_CURSOR"; only=(-path '*/agent-transcripts/*') ;;
     grok) rows="$ROWS_GROK"; only=(-path '*/agent-transcripts/*/*'); pick="$SKIP_ONESHOT | $PICK" ;;
     # Gemini rows need the whole file (-s): steps and messages are rewritten in place.
-    gemini) rows="$ROWS_GEMINI"; whole=(-s)
-      only=( \( -path '*/antigravity-cli/brain/*/.system_generated/logs/transcript_full.jsonl' -o -path '*/tmp/*/chats/session-*.jsonl' \) ) ;;
+    gemini) rows="$ROWS_GEMINI"; whole=1
+      # and a whole file is held in memory, so very large ones are left out.
+      only=( -size -60M \( -path '*/antigravity-cli/brain/*/.system_generated/logs/transcript_full.jsonl' -o -path '*/tmp/*/chats/session-*.jsonl' \) ) ;;
   esac
   while IFS= read -r -d '' f; do
     case "$agent" in claude) sessions_claude=$((sessions_claude + 1)) ;; codex) sessions_codex=$((sessions_codex + 1)) ;; cursor) sessions_cursor=$((sessions_cursor + 1)) ;; gemini) sessions_gemini=$((sessions_gemini + 1)) ;; grok) sessions_grok=$((sessions_grok + 1)) ;; esac
-    jq -cR 'fromjson? // empty' -- "$f" 2>/dev/null | jq ${whole[@]+"${whole[@]}"} -c --arg failing "$FAILING" "$rows" 2>/dev/null | jq -s -c --arg admit "$ADMIT" --arg admit_zh "$ADMIT_ZH" --arg cut "$cutoff" --argjson per "$PER_SESSION" "$pick" 2>/dev/null |
-      jq -c --arg agent "$agent" --arg file "$f" '. + {agent: $agent, file: $file}' >>"$work/all.jsonl" || true
+    files=$((files + 1))
+    printf -v out '%s/%s.%08d' "$work" "$agent" "$files"
+    moments "$f" >"$out" &
+    if (( files > jobs )); then wait -n || true; fi
   # The UTC suffix: BSD find (macOS) cannot read the T form and silently matches wrongly, and GNU find
   # would otherwise read the time as local.
-  done < <(find "$dir" -type f ${only[@]+"${only[@]}"} -name '*.jsonl' -newermt "${cutoff/T/ } UTC" -size -60M -print0 2>/dev/null | sort -z)
+  done < <(find "$dir" -type f ${only[@]+"${only[@]}"} -name '*.jsonl' -newermt "${cutoff/T/ } UTC" -print0 2>/dev/null | sort -z)
+  wait || true
+  # Claude Code continues a conversation as a copy in a file of its own, so one message can be in many files.
+  (( files == 0 )) || cat -- "$work/$agent".* | jq -s -c 'reduce .[] as $m ({seen: {}, out: []};
+      "\($m.id) \($m.said)" as $key | if $m.id != null and .seen[$key] then . else .seen[$key] = true | .out += [$m] end)
+    | .out[] | del(.id)' >>"$work/all.jsonl"
 }
 collect_opencode() {
   local rows cutoff_ms

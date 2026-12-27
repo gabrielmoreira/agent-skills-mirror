@@ -30,6 +30,9 @@ if [[ "$*" == 'reach terminal-info' && -n "${JOIN_SELFTEST_CODEX_HANDLE:-}" ]]; 
   jq -nc --arg handle "$JOIN_SELFTEST_CODEX_HANDLE" '{handle:$handle,identity:$handle}'
 elif [[ "$*" == 'reach terminal-info' && -n "${SNO_REACH_TERMINAL_SOCKET:-}" ]]; then
   jq -nc --arg handle "relay:$SNO_REACH_TERMINAL_SOCKET" '{handle:$handle,identity:$handle}'
+elif [[ "$*" == 'reach host' ]]; then # Reach before 2.13 answers an unknown verb with its usage on stdout.
+  [[ -z "${JOIN_SELFTEST_REACH_HOST:-}" ]] || { printf '%s\n' "$JOIN_SELFTEST_REACH_HOST"; exit 0; }
+  printf 'usage: sno reach <verb> [options]\n'; exit 64
 elif [[ "$*" == 'reach --version' ]]; then
   printf '%s\n' "${JOIN_SELFTEST_REACH_VERSION:-2.6}"
 elif [[ "$*" == 'reach register '* && -n "${OPENCODE_SESSION_ID:-}" ]]; then
@@ -200,6 +203,43 @@ rc=$?
 set -e
 [[ $rc -eq 0 && "$out" == 'joined my-repo-v2.agent@team-macbook.local' ]] || fail "mixed-case host: rc=$rc out=$out $(cat "$WORK/mixedhost.err")"
 pass "mixed-case hostname is lowercased"
+
+# 6b. A computer called my_pc: Reach takes no underscore in an address and says itself what the name becomes.
+printf '#!/usr/bin/env bash\necho my_pc\n' >"$WORK/hostbin/hostname"
+rc=0
+out="$(cd "$REPO" && env -i HOME="$FAKE_HOME" PATH="$WORK/hostbin:$FAKE_HOME/bin:$PATH" TMUX_PANE='%7' \
+  JOIN_SELFTEST_LOG="$LOG" JOIN_SELFTEST_REACH_HOST=my-pc bash "$JOIN" 2>"$WORK/mypc.err")" || rc=$?
+[[ $rc -eq 0 && "$out" == 'joined my-repo-v2.agent@my-pc' ]] || fail "my_pc: rc=$rc out=$out $(cat "$WORK/mypc.err")"
+pass 'the name Reach gives this computer is used in the address'
+
+# 6c. Without Sno Station `sno reach host` prints the general help and still exits 0.
+rc=0
+out="$(cd "$REPO" && env -i HOME="$FAKE_HOME" PATH="$FAKE_HOME/bin:$PATH" TMUX_PANE='%7' JOIN_SELFTEST_LOG="$LOG" \
+  JOIN_SELFTEST_REACH_HOST=$'The Sno command line\n' bash "$JOIN" 2>"$WORK/nohost.err")" || rc=$?
+[[ $rc -eq 0 && "$out" == "joined my-repo-v2.agent@$host" ]] || fail "help instead of a host name: rc=$rc out=$out"
+pass 'help text is not taken for the name of this computer'
+
+# 6d. The same as 6b with the installed Reach, in a mailbox folder of its own: join, then get a card.
+if command -v tmux >/dev/null && sno reach host >/dev/null 2>&1; then
+  (
+    export SNO_REACH_ROOT="$WORK/reach" SNO_REACH_STATE_ROOT="$WORK/reach" PATH="$WORK/hostbin:$PATH"
+    socket="join-talk-$$"
+    trap 'env -u TMUX tmux -L "$socket" kill-server 2>/dev/null || true' EXIT
+    printf -v command 'cd %q && PATH=%q SNO_REACH_ROOT=%q SNO_REACH_STATE_ROOT=%q bash %q >%q 2>%q; tmux wait-for -S joined; sleep 60' \
+      "$REPO" "$PATH" "$SNO_REACH_ROOT" "$SNO_REACH_ROOT" "$JOIN" "$WORK/real.out" "$WORK/real.err"
+    env -u TMUX tmux -L "$socket" new-session -d "env -u CLAUDECODE -u CLAUDE_CODE_SESSION_ID bash -c $(printf %q "$command")"
+    env -u TMUX timeout 30 tmux -L "$socket" wait-for joined
+    seat="$(sed -n 's/^joined //p' "$WORK/real.out")"
+    [[ "$seat" == my-repo-v2.agent@my-pc ]] || { cat "$WORK/real.err" >&2; exit 1; }
+    sno reach init --as sender.test@my-pc --name sender >/dev/null
+    printf 'From: sender <sender.test@my-pc>\nTo: joined <%s>\nSubject: [STATUS] First card\nDate: %s\nMessage-ID: <join-talk-%s@my-pc>\nX-Work: join-talk\nX-Type: status\n\nhere\n' \
+      "$seat" "$(date -u '+%a, %d %b %Y %H:%M:%S +0000')" "$RANDOM" | sno reach send --no-ring --as sender.test@my-pc >/dev/null
+    sno reach inbox --as "$seat" | grep -q 'First card'
+  ) || fail 'a computer called my_pc did not join the installed Reach or got no card'
+  [[ $failures -eq 0 ]] && pass 'a computer called my_pc joins the installed Reach and gets a card'
+else
+  printf 'skip a computer called my_pc with the installed Reach: needs tmux and Reach 2.13\n'
+fi
 
 # 7. A Claude Code background session carries the terminal variables of the terminal it was
 #    started or forked from, not of the window showing it: refuse before any registration.

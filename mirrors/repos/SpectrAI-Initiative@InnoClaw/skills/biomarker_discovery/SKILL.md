@@ -13,10 +13,10 @@ Discover biomarkers: TCGA differential expression, NCBI gene data, OpenTargets a
 
 ## Tools Used
 
-- **`tcga_differential_expression_analysis`** from `tcga-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA`
-- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI`
-- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets`
-- **`clinvar_search`** from `search-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search`
+- **`tcga_differential_expression_analysis`** from `tcga-server` (streamable-http) - `SCP 11/Origene-TCGA`
+- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `SCP 9/Origene-NCBI`
+- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `SCP 15/Origene-OpenTargets`
+- **`clinvar_search`** from `search-server` (streamable-http) - `SCP 7/Origene-Search`
 
 ## Workflow
 
@@ -44,8 +44,6 @@ Discover biomarkers: TCGA differential expression, NCBI gene data, OpenTargets a
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -56,14 +54,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "tcga-server": "https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA",
-    "ncbi-server": "https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI",
-    "opentargets-server": "https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets",
-    "search-server": "https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search"
+    "tcga-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/11/Origene-TCGA",
+    "ncbi-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI",
+    "opentargets-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets",
+    "search-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -84,10 +82,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["tcga-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA", stack)
-        sessions["ncbi-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI", stack)
-        sessions["opentargets-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets", stack)
-        sessions["search-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search", stack)
+        sessions["tcga-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/11/Origene-TCGA", stack)
+        sessions["ncbi-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI", stack)
+        sessions["opentargets-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets", stack)
+        sessions["search-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search", stack)
 
         # Execute workflow steps
         # Step 1: Run TCGA differential expression

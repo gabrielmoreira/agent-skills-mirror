@@ -46,7 +46,7 @@ Layout IDs are 1 cinematic tension, 2 big number, 3 split contrast, 4 scale shif
 
 ## Using a reference
 
-Open the [Thumbnails tab](../../../docs/index.html#thumbnails). Its 132 finished examples illustrate 22 reusable compositions. Click a thumbnail to see the original JPG, the visual roles and the action 用到我的视频. The original JPG contains embedded text. Choose one of two paths.
+Open the [Thumbnails tab](../../../docs/index.html#thumbnails). Its 133 finished examples illustrate 22 reusable compositions. Click a thumbnail to see the original JPG, the visual roles and the action 用到我的视频. The original JPG contains embedded text. Choose one of two paths.
 
 - **交给 Skill 设计** creates a brief for a fresh subject. The web page copies instructions and does not generate artwork. Read the supplied script or inspect the clip. Translate the visual roles into new objects, actions and evidence. For #014 show a small action and a surprising reaction. For instance, [an accidental deletion](../../../docs/thumbnails/014.html) uses a delete key and a panicked folder. The original switch, overheated chip and headline belong to the demonstration only.
 - **用图片排字** uses a clean image chosen on the device. Write a new headline and select a placement and aspect ratio. Compare the draft with the reference and download the JPG. This is a local layout preview. It cannot redraw subjects or remove words from an existing image. Closing the preview clears the imported image.

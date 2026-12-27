@@ -136,7 +136,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   - **Main process**: it reads the daemon's `remotes` and `sites` every 3 s while connected, and at once when the page
     says it changed them (`window.desktop.sites.changed()`). Adding, signing in, the default site and removing are the
     daemon's `sites.*` routes, called by the page through `library.settings`.
-  - **Sites' pages**: a published artifact's tab (the daemon's redirect to its site) and a site opened with Open are in a
+  - **Sites' pages**: a published artifact that is worked on here, in a local copy (the default), opens its page of this
+    computer. The tab of one worked on live (the daemon's redirect to its site) and a site opened with Open are in a
     partition of their own (`persist:open-artifacts-servers`: no preload, no daemon channel, never the token). Such
     tabs may load only the remotes' addresses and the live address of each enabled site (https, or http on this
     computer) at the top level. Other web addresses open in the system browser. When a site's
@@ -667,7 +668,7 @@ npm run test:electron # builds, then runs Electron tests sequentially
   refused, a slide's YouTube player is let in, a page's full screen covers the window and ends when another tab comes
   forward), `--open`, and the refusal of port 4800 and the default home.
 - `home.test.ts`: the sidebar, the tab bar and the home page in the running app: the list and its live updates,
-  opening a card, pin and fold, rename, delete and undo, the new dialog (a blank doc whose typing reaches its folder,
+  opening a card, pin and fold, rename, delete and undo, Duplicate, the new dialog (a blank doc whose typing reaches its folder,
   an empty design with the Shell's prompt, a failed create that says why), the tab bar's + menu (its types, then Import
   from link…, which opens the home tab's dialog with the keyboard in its input; the home page's heading has no button
   for it; Folder first), back and forward, folding the sidebar,
@@ -776,9 +777,10 @@ npm run test:electron # builds, then runs Electron tests sequentially
   profile, approved through the site's own forms (no browser): the switcher's rows (the daemon's sites that are on, in
   order); adding from its Add a site… (what the site offers, the name, "Make this the default site", the code, the
   wait); Settings naming the default site; choosing a site in the switcher sets only the default, and "Only on this
-  computer" clears it; automatic publishing on (the app's and an agent's new artifacts go up and open there) and off;
-  changes made on the command line (default, automatic publishing) shown; a site that stops (the tab shows the
-  editable working copy); Open site (`desktop.sites.open`: a tab in the servers' partition with no preload, no token,
+  computer" clears it; automatic publishing on (the app's and an agent's new artifacts go up, their tabs stay here on
+  the local copy) and off; an artifact worked on live and on a local copy again (its tab goes to the site's page and
+  back); changes made on the command line (default, automatic publishing) shown; a site that stops (the tab of an
+  artifact worked on live shows the editable working copy); Open site (`desktop.sites.open`: a tab in the servers' partition with no preload, no token,
   no ticket, that closes without asking; this network, an unknown id and an address refused); removing asked first.
 - `open-in-app.test.ts`: a fake agent app (harness-kit, no `open` of its own): with "Open agents' artifacts in this
   app" off, its `Artifact open` opens no tab; turned on in Settings, it opens a tab here and the browser is not used

@@ -135,7 +135,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 55 | ✓ | [`deploy/docker/cuvs-dev/README.md`](deploy/docker/cuvs-dev/README.md) |
 | 56 | ✓ | [`deploy/helm/README.md`](deploy/helm/README.md) |
 | 57 | ✓ | [`docs/.vitepress/theme/fonts/reading/README.md`](docs/.vitepress/theme/fonts/reading/README.md) |
-| 58 | ✓ | [`docs/.vitepress/theme/fonts/tosaki/README.md`](docs/.vitepress/theme/fonts/tosaki/README.md) |
+| 58 | ✓ | [`docs/.vitepress/theme/fonts/text/README.md`](docs/.vitepress/theme/fonts/text/README.md) |
 | 59 | ✓ | [`docs/en/agents/gateway/overview.md`](docs/en/agents/gateway/overview.md) |
 | 60 | ✓ | [`docs/en/agents/overview.md`](docs/en/agents/overview.md) |
 | 61 | ✓ | [`docs/en/concepts/retrieval.md`](docs/en/concepts/retrieval.md) |

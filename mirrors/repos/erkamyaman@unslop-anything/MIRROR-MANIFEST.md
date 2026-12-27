@@ -128,8 +128,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 67 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
 | 68 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
 | 69 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
-| 70 | ✓ | [`website/content/docs/chart.md`](website/content/docs/chart.md) |
-| 71 | ✓ | [`website/content/docs/styles.md`](website/content/docs/styles.md) |
+| 70 | ✓ | [`website/pages/docs/chart.md`](website/pages/docs/chart.md) |
+| 71 | ✓ | [`website/pages/docs/styles.md`](website/pages/docs/styles.md) |
 
 ---
 

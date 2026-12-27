@@ -1,0 +1,21 @@
+Source: scoped Platinum session 5fc73fd6-fec6-464e-9063-957207798e1e; revision 686c1a31197cf1d3828617dc20682ea174ece259
+Command: go test -v -count=1 -run ^TestColdConfigIndexEvidence$ ./internal/volimg
+Fixture: cold_evidence_test.go (gofmt-only normalization after execution)
+    cold_evidence_test.go:29: run=0 phase=build_persist ms=1.438262 meta_get=0 file_get=0 metadata_put=3 content_get=0 entries=633 pages=1 ino_pages=1
+    cold_evidence_test.go:38: run=0 phase=cold total_ms=0.346851 load_ms=0.025418 list_ms=0.321403 list_calls=31 meta_get=1 file_get=1 content_get=0 entries=632
+    cold_evidence_test.go:38: run=0 phase=warm total_ms=0.172259 load_ms=0.000371 list_ms=0.171859 list_calls=31 meta_get=0 file_get=0 content_get=0 entries=632
+    cold_evidence_test.go:29: run=1 phase=build_persist ms=2.394730 meta_get=0 file_get=0 metadata_put=3 content_get=0 entries=633 pages=1 ino_pages=1
+    cold_evidence_test.go:38: run=1 phase=cold total_ms=0.272810 load_ms=0.025889 list_ms=0.246901 list_calls=31 meta_get=1 file_get=1 content_get=0 entries=632
+    cold_evidence_test.go:38: run=1 phase=warm total_ms=0.132739 load_ms=0.000701 list_ms=0.132019 list_calls=31 meta_get=0 file_get=0 content_get=0 entries=632
+    cold_evidence_test.go:29: run=2 phase=build_persist ms=1.304621 meta_get=0 file_get=0 metadata_put=3 content_get=0 entries=633 pages=1 ino_pages=1
+    cold_evidence_test.go:38: run=2 phase=cold total_ms=0.731650 load_ms=0.046670 list_ms=0.684959 list_calls=31 meta_get=1 file_get=1 content_get=0 entries=632
+    cold_evidence_test.go:38: run=2 phase=warm total_ms=0.143536 load_ms=0.001102 list_ms=0.142374 list_calls=31 meta_get=0 file_get=0 content_get=0 entries=632
+    cold_evidence_test.go:29: run=3 phase=build_persist ms=1.246523 meta_get=0 file_get=0 metadata_put=3 content_get=0 entries=633 pages=1 ino_pages=1
+    cold_evidence_test.go:38: run=3 phase=cold total_ms=0.256254 load_ms=0.014041 list_ms=0.242184 list_calls=31 meta_get=1 file_get=1 content_get=0 entries=632
+    cold_evidence_test.go:38: run=3 phase=warm total_ms=0.586341 load_ms=0.000370 list_ms=0.586081 list_calls=31 meta_get=0 file_get=0 content_get=0 entries=632
+    cold_evidence_test.go:29: run=4 phase=build_persist ms=1.408868 meta_get=0 file_get=0 metadata_put=3 content_get=0 entries=633 pages=1 ino_pages=1
+    cold_evidence_test.go:38: run=4 phase=cold total_ms=0.217857 load_ms=0.013149 list_ms=0.204678 list_calls=31 meta_get=1 file_get=1 content_get=0 entries=632
+    cold_evidence_test.go:38: run=4 phase=warm total_ms=0.096575 load_ms=0.000410 list_ms=0.096085 list_calls=31 meta_get=0 file_get=0 content_get=0 entries=632
+--- PASS: TestColdConfigIndexEvidence (0.01s)
+PASS
+ok  	github.com/kortix-ai/platinum/hosts/host-agent/internal/volimg	0.018s

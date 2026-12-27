@@ -691,10 +691,37 @@ After `publish`:
 - If your change and the host's change collide, the host's version wins. Your version is kept under
   `_agent/conflicts/` in the folder. The daemon rechecks the local file after downloading the host's version
   and discards replies from a sync that stopped while the request was in flight.
-- The `doc/` and `sheet/` folders become a read-only mirror of the host.
+- The `doc/` and `sheet/` folders become a read-only mirror of the host. For a computer that keeps a local copy and syncs
+  it, they sync like the other files: it sends them joined, in one `link.files` request with `atomic: true`, and the
+  artifact's type server puts them in place (`features.stores` in `link.hello`).
 - If a local file cannot be replaced, the daemon backs off for that artifact. The next attempt checks both the
   working copy and the latest host manifest. See [how to check sync status](../../docs/connecting-agents.md#check-that-a-change-on-your-computer-reached-the-site).
 - `unpublish` takes the artifact off the host, and the folder is local only again.
+
+A computer reaches the artifacts its person owns, and of the others what it takes to keep a copy of one that is shared with
+them (`features.shared` in `link.hello`; `reachedArtifact` in `core/link/routes.ts`):
+
+| Route | For somebody who does not own the artifact |
+| --- | --- |
+| `GET link.manifest?id=` | Any role. Also says `role` and `owner: {name}`. |
+| `GET link.manifest?id=&change=<n>` | Any role. While the artifact's change number is `n`, the answer is `same: true` without `files`, and comes from the catalog alone: no folder, room or Durable Object is opened. |
+| `GET link.files?id=&path=`, `GET link.export?id=` | As the site's own download: a viewer only while the owner lets viewers download, else 403 `not_granted`. The export asks the plugins' `artifact.export` guard. |
+| `POST link.files` | An editor, with `atomic: true`; others get 403 `not_granted`. |
+| Every other route | 404 `not_found`, as for an id that does not exist. |
+
+- **The role** is read again on every request from what the pages use (`AccessCache.role`): grants, folders, groups, opened
+  links, site admins (as editors) and plugins. A share that changes counts at once. Group membership, an admin's rights and a
+  plugin's answer can be up to 10 seconds old, 2 on Cloudflare. Without a role, for an artifact in the trash and for an id
+  nobody has, the answer is the same 404.
+- **What an editor may write** is checked against the files as they are when the changes go in (`node/editor-writes.ts`,
+  `node/editor-stores.ts`): a path their page could not write is 400 `invalid_argument`; a comment they could not make or
+  change on the page is 422 `invalid_comments`; a lock set on a doc is 422 `invalid_store`, and any change to a locked one 423
+  `locked`. One refusal refuses the request, and nothing of it is written.
+- **What the site stores can differ from what was sent** in a doc or a workbook: a copy knows its person by the id of its own
+  owner, so new suggestions, deleted tabs, edits and the doc's list of people get the person's user id and name here. The
+  computer reads them back at its next sync.
+- **Who did it:** the versions, the `link.files` audit entry and `artifact-touched` name the person or their agent. No
+  agent is woken, and `link.changes`, `link.events` and `link.ack` name no artifact of others.
 
 An agent on that computer keeps using its local tools on the working copy.
 
@@ -808,8 +835,10 @@ is made on someone's own computer:
 - **An agent with a linked daemon** uses the headless Chrome on its own computer, against the local working copy.
   This covers `snapshot`, every Docs `export` format (including PDF to a local path), and Motion `stills`, just as
   without a host. These are local, read-only actions and are never sent to the host.
-- **An agent that only uses the remote MCP endpoint** gets no pictures made on the server. It can check an artifact
-  with `check` and `summary`.
+- **An agent that only uses the remote MCP endpoint** gets no pictures made on the server. `snapshot` gives it a
+  read-only page address for 5 minutes instead, to open with its own browser (a `page` artifact and a published type
+  have one too, on a page host of its own that ends with the address: `src/core/snapshot-pages.ts`). It can also check
+  an artifact with `check` and `summary`, where the type has them.
 
 ## What else hosted mode leaves out
 
@@ -926,7 +955,8 @@ backup stop working.
   itself local allows `http` and local addresses, for development. The endpoint must first echo a verification
   challenge. On Cloudflare a Worker cannot resolve names, so only the name itself is checked there.
 - **Audit log.** Sign-ins and sign-outs, share changes and joins, imports, trash and restore, owner-key changes, Link
-  device approvals and tokens, and MCP consents and tokens are written to the catalog's `audit` table.
+  device approvals and tokens, what a computer changed in an artifact its person does not own (`link.files`), and MCP
+  consents and tokens are written to the catalog's `audit` table.
 
 ## Troubleshooting
 

@@ -1,6 +1,6 @@
 # Automated reviewers
 
-How the common review bots behave, checked November 2026. Bots change: when one acts differently from this table, go by what it does on the PR and by its docs (linked below).
+Checked November 2026. When a bot acts differently, go by what it does on the PR and by its docs (linked below).
 
 REST shows a bot as `<login>[bot]`; GraphQL's `author.login` drops the `[bot]`.
 
@@ -21,7 +21,7 @@ REST shows a bot as `<login>[bot]`; GraphQL's `author.login` drops the `[bot]`.
 ## Reading a round
 
 - A review counts only for the head it covered. Match its `commit_id` (`gh api --paginate repos/<owner>/<repo>/pulls/<n>/reviews --jq '.[] | [.user.login, .state, .commit_id] | @tsv'`), its check run's head, or the commit its summary names against the PR head.
-- Bots that finish without posting a review (CodeRabbit, Bugbot) say so in their check run or in a summary comment they edit in place, so a quiet bot may still be done.
+- Bots that finish without posting a review (CodeRabbit, Bugbot) say so in their check run or in a summary comment they edit in place.
 - Bots ignore commands posted by other bots; comment as the authenticated user.
 - `@claude review` starts both Claude Code Review and claude-code-action when both are installed: one comment, two reviewers.
 - Plan limits run out (CodeRabbit's hourly allowance, Bugbot usage, Copilot quota). A rate-limit or usage-limit reply leaves that bot's review pending; tell the user instead of retrying.

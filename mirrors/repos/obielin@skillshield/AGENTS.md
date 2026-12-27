@@ -16,6 +16,7 @@ SkillShield is an offline security scanner for AI agent skills, agent rule files
 | `src/skillshield/cli.py` | The `skillshield` command |
 | `src/skillshield/ci.py`, `action.yml` | The GitHub Action |
 | `src/skillshield/sarif.py` | SARIF output |
+| `src/skillshield/frontmatter.py` | Reading the frontmatter at the top of a `SKILL.md` |
 | `src/skillshield/ignore.py`, `lock.py`, `installed.py`, `download.py` | Accepted findings, skill lock files, installed skills, GitHub downloads |
 | `tests/` | pytest tests. `tests/fixtures/redteam/` holds attack samples. |
 | `docs/` | Reference pages: rules, output formats, CI, MCP, threat coverage |

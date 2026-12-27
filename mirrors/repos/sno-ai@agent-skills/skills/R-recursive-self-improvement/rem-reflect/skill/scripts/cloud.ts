@@ -9,7 +9,7 @@ import { chunkRendering } from './chunk.ts';
 import { traceKey } from './evidence.ts';
 import type { Evidence } from './evidence.ts';
 import { lessonTrigger } from './trigger.ts';
-import { existingTraces } from './harvest.ts';
+import { existingTraces, redactValue } from './harvest.ts';
 import type { Trace } from './harvest.ts';
 import type { Label } from './labeler.ts';
 import { readLabels } from './labeler.ts';
@@ -210,9 +210,12 @@ export function sendCloudBatch(store: string, batch: {
   // and a NUL (session text, older proposal signatures) is refused by the cloud's JSON column;
   // the same replacement on every send keeps a replayed request byte-identical.
   const sent: unknown = JSON.parse(readFileSync(requestPath, 'utf8'));
+  if (!isObject(sent) || typeof sent.run_id !== 'string') throw new Error('cloud batch: pending request has no run id');
+  // A request saved before the harvest knew a kind of key still holds it. The service refuses a half-sent request whose
+  // bytes changed, so the skill catalogue, which names keys in examples, stays as saved.
+  for (const part of ['halves', 'history']) if (part in sent) sent[part] = redactValue(sent[part]).value;
   const input = JSON.stringify(sent, (_key, value: unknown) =>
     typeof value === 'string' ? value.toWellFormed().replaceAll('\0', '') : value);
-  if (!isObject(sent) || typeof sent.run_id !== 'string') throw new Error('cloud batch: pending request has no run id');
 
   const result = spawnSync('sno', ['rem', 'judge', '--json'], { input, encoding: 'utf8', maxBuffer: Infinity, timeout: waitMs, killSignal: 'SIGKILL' });
   if ((result.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT') {

@@ -41,6 +41,7 @@ await fake.close();
 | `mcpCall(params)` | sends `mcp.callTool` to your `mcp.callTool` ([connectors](connectors.md#test-it)); the call's `result` (rejects your refusal) and `cancel()` (sends `mcp.cancel`) |
 | `media(params, { files? })` | sends `media.create` to your `media.<kind>.run` ([media from your app](media-adapter.md#test-it)); the call's `result`, `files()` (what you handed over), `progress` and `cancel()` (sends `media.cancel`); `files: 'url'` hands only one-time addresses, as to an adapter on another computer |
 | `startSession(params?)` | sends `session.start` to your `startSession` ([wake](wake.md#starting-a-new-session)); `text` and `artifact` get defaults, `model` and `effort` go as given; answers `{ started, session?, workspace? }` |
+| `installRequest(request?)` | with the option `host` (your `host` and its `harness`): sends `install.request` to your `onInstallRequest` ([when an agent needs a template](host-app.md#when-an-agent-needs-a-template)); `answer` resolves with what your app said |
 | `sessionModels()` | sends `session.models` to your `sessionModels` ([wake](wake.md#letting-the-person-pick-the-model)); answers `{ models, default? }` as your adapter gave it (the fake does not cut it down as the daemon does) |
 | `calls`, `hellos`, `sessions`, `shellCommands`, `thumbnails`, `connected` | what your adapter did |
 | `waitFor(method)` | resolves with the next call of that method |

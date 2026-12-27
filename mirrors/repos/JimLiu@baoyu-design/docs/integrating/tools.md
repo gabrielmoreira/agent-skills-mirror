@@ -12,7 +12,7 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 
 | Tool | Actions | For |
 | --- | --- | --- |
-| `Artifact` | `quickstart`, `list`, `publish`, `move`, `read`, `history`, `open`, `call`, `adopt`, `import`, `delete`, `share` | making, finding, writing, showing and removing artifacts, and copying one shared to the web or a design canvas, slide deck, design system or page shared on claude.ai (`import`); `history` lists the versions and `read` with `at` gives files as one left them |
+| `Artifact` | `quickstart`, `list`, `publish`, `move`, `read`, `history`, `open`, `call`, `adopt`, `import`, `delete`, `share`, `sync` | making, finding, writing, showing and removing artifacts, and copying one shared to the web, one on a site the person is signed in to, or a design canvas, slide deck, design system or page shared on claude.ai (`import`); `history` lists the versions and `read` with `at` gives files as one left them; `sync` brings a published artifact's local copy and its site together ([agent guide](../agent-guide.md#a-published-artifact-and-its-local-copy-sync)) |
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page; `thread_id` takes an id, a unique prefix or a number (`"#12"`), and `read` answers each thread's number `n` and a message's `annotation` (marks, and `picture`: a PNG in the artifact folder, an absolute path on this computer; through a site's remote MCP, its path under the artifact folder) |
 
@@ -114,7 +114,7 @@ cannot set it: the daemon removes one a type server sends.
 | Kind | Meaning | Actions |
 | --- | --- | --- |
 | `read` | reads only | `Artifact` `quickstart`, `list`, `read`, `history`; `ArtifactData` `get`, `list`, `query`; `ArtifactComments` `read`, `wait` |
-| `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`, `import` (a new artifact, copied from a copy link or a claude.ai link); every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
+| `write` | writes the artifact's own folder or store | `Artifact` `publish`, `call`, `import` (a new artifact, copied from a copy link, an artifact's address on a site the person is signed in to, or a claude.ai link), `sync` (sends the changes made here to the site the person published the artifact to, and writes the site's into the folder); every other `ArtifactData` action, `delete` included (it removes one document); `ArtifactComments` `reply`, `resolve`, `reopen` |
 | `ui` | changes what the person sees | `Artifact` `open` |
 | `remove` | removes an artifact or takes it from another session | `Artifact` `delete`, `adopt` |
 | `person` | reports status and can change sharing when delegated | `Artifact` `share` |
@@ -144,7 +144,9 @@ set up to [send docs](../send.md) to, once agents may send. `Artifact` `import` 
 service its copy link names for that share's files (no token, no cookie, no redirect followed), or, for a claude.ai
 link, claude.ai and that artifact's content origin for a design canvas's, slide deck's, design system's or page's files (no token, no cookie, no redirect
 followed but the one to the artifact's current version on that same origin), and the person can see the link in the
-call before it runs; the hosted MCP of a site does not offer it (`unsupported`). Types say `remote` (and `origin`) wherever they are listed, so your agent and your UI can tell before
+call before it runs. For an artifact's address on a site the person is signed in to, it reads with this computer's
+sign-in to that site, and the copy syncs from then on when the person may edit it. The hosted MCP of a site does not
+offer `import` (`unsupported`). Types say `remote` (and `origin`) wherever they are listed, so your agent and your UI can tell before
 the call. A path on this computer is never sent to a remote type: such a call is refused with `unsupported`.
 [Remote types](remote-types.md) has the details.
 

@@ -47,7 +47,10 @@ def validate_sequence(items, duration, label):
 
 def prepare(config_path):
     config_path = Path(config_path).resolve()
-    cfg = json.loads(config_path.read_text())
+    # Windows editors may prefix an otherwise UTF-8 JSON file with a BOM.
+    with config_path.open(encoding='utf-8-sig') as source:
+        cfg = json.load(source)
+
     def resolve(key, default=None):
         value = cfg.get(key, default)
         if not value:
@@ -250,9 +253,10 @@ def render(config_path, output_dir=None, validate_only=False):
         cmd += ['-c:a', 'copy'] if copy_audio else ['-c:a', 'aac', '-b:a', '192k']
         subprocess.run(cmd + ['-movflags', '+faststart', str(final)], check=True, stderr=log)
     subprocess.run(['ffmpeg', '-v', 'error', '-i', str(final), '-f', 'null', '-'], check=True)
-    (out / 'captions.srt').write_text('\n\n'.join(
+    subtitles = '\n\n'.join(
         f"{i+1}\n{stamp(c['start'])} --> {stamp(c['end'])}\n{c['text'].upper()}"
-        for i, c in enumerate(cfg['cues'])) + '\n')
+        for i, c in enumerate(cfg['cues']))
+    (out / 'captions.srt').write_text(subtitles + '\n', encoding='utf-8')
     sheet = Image.new('RGB', (720, 1280), '#151117')
     for i, path in enumerate(proofs):
         tile = Image.open(path).convert('RGB')

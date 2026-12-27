@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `browser-use/browser-use` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
+Mirror of `browser-use/browser-use` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `browser-use/browser-use` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 22 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,24 +63,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`browser_use/skills/browser-use/SKILL.md`](browser_use/skills/browser-use/SKILL.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 4 | ✓ | [`skills/browser-use/SKILL.md`](skills/browser-use/SKILL.md) |
-| 5 | ✓ | [`skills/cloud/references/api-v2.md`](skills/cloud/references/api-v2.md) |
-| 6 | ✓ | [`skills/cloud/references/api-v3.md`](skills/cloud/references/api-v3.md) |
-| 7 | ✓ | [`skills/cloud/references/api-v4.md`](skills/cloud/references/api-v4.md) |
-| 8 | ✓ | [`skills/cloud/references/browser-api.md`](skills/cloud/references/browser-api.md) |
-| 9 | ✓ | [`skills/cloud/references/features.md`](skills/cloud/references/features.md) |
-| 10 | ✓ | [`skills/cloud/references/guides/chat-ui.md`](skills/cloud/references/guides/chat-ui.md) |
-| 11 | ✓ | [`skills/cloud/references/guides/subagent.md`](skills/cloud/references/guides/subagent.md) |
-| 12 | ✓ | [`skills/cloud/references/guides/tools-integration.md`](skills/cloud/references/guides/tools-integration.md) |
-| 13 | ✓ | [`skills/cloud/references/patterns.md`](skills/cloud/references/patterns.md) |
-| 14 | ✓ | [`skills/cloud/references/quickstart.md`](skills/cloud/references/quickstart.md) |
-| 15 | ✓ | [`skills/cloud/references/sessions.md`](skills/cloud/references/sessions.md) |
-| 16 | ✓ | [`skills/cloud/SKILL.md`](skills/cloud/SKILL.md) |
-| 17 | ✓ | [`skills/open-source/SKILL.md`](skills/open-source/SKILL.md) |
-| 18 | ✓ | [`skills/qa/references/browser-use-v2.md`](skills/qa/references/browser-use-v2.md) |
-| 19 | ✓ | [`skills/qa/references/methodology.md`](skills/qa/references/methodology.md) |
-| 20 | ✓ | [`skills/qa/SKILL.md`](skills/qa/SKILL.md) |
-| 21 | ✓ | [`skills/remote-browser/SKILL.md`](skills/remote-browser/SKILL.md) |
-| 22 | ✓ | [`skills/x402/SKILL.md`](skills/x402/SKILL.md) |
+| 5 | ✓ | [`skills/cloud/SKILL.md`](skills/cloud/SKILL.md) |
+| 6 | ✓ | [`skills/open-source/SKILL.md`](skills/open-source/SKILL.md) |
+| 7 | ✓ | [`skills/qa/references/browser-use-v2.md`](skills/qa/references/browser-use-v2.md) |
+| 8 | ✓ | [`skills/qa/references/methodology.md`](skills/qa/references/methodology.md) |
+| 9 | ✓ | [`skills/qa/SKILL.md`](skills/qa/SKILL.md) |
+| 10 | ✓ | [`skills/remote-browser/SKILL.md`](skills/remote-browser/SKILL.md) |
+| 11 | ✓ | [`skills/x402/SKILL.md`](skills/x402/SKILL.md) |
 
 ---
 

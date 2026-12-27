@@ -5,7 +5,7 @@ license: CC-BY-NC-ND-4.0
 compatibility: Tactical boards need Python 3 (standard library only) and permission to write files; cards, sessions and weeks work without them.
 metadata:
   author: Andrea Bussone
-  version: "1.6.1"
+  version: "1.6.7"
   language: en
 ---
 
@@ -13,7 +13,7 @@ metadata:
 
 This skill helps football coaches plan and explain training for a **positional 1-4-2-3-1**.
 It is built on the methodology of Andrea Bussone's forthcoming book
-*Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno*.
+*The Game Model. Building, Training and Testing Your Team's Identity in Amateur Football*.
 The target users are coaches of amateur first teams (from the lowest regional divisions to
 the top amateur tier) and of youth teams, who usually train 2 or 3 times a week, and coaches
 of professional teams, who train 5 times a week or more.
@@ -23,6 +23,8 @@ of professional teams, who train 5 times a week or more.
 - Reply in the language the user writes in. Italian and English are both first-class.
 - The references are in English. Italian equivalents of the key terms are in
   `references/linguaggio-comune.md` and `references/codici-ruolo.md`: use them when replying in Italian.
+- Days count from the match: MD+2, MD-1 in English answers (MD is matchday); G+2, G-1 in Italian
+  ones, where MD is the code of the right holding midfielder (*mediano destro*).
 - Always use the precise vocabulary of the shared language. Never use vague cues such as
   "move!", "more intensity", "break the lines" (in Italian «muoviti», «più intensità»,
   «rompi le linee»). Replace each one with: which space, who, when.
@@ -97,7 +99,7 @@ When you can write files in the user's workspace, every drill, session or week a
 - **System**: 1-4-2-3-1, goalkeeper counted. Roles stay, positions change by moment.
 - **Build-up**: 2+4 with the goalkeeper as the extra player against two strikers;
   3+2 (a holding midfielder drops between the centre-backs) against three.
-- **Attack in their half**: 2-3-5 (3-2-5 against two strikers); 2-2-6 only against a deep
+- **Attack in their half**: 2-3-5 (3-2-5 against two or three strikers); 2-2-6 only against a deep
   block with the ball settled in their half and a single striker of theirs left high.
 - **Defence**: 4-4-2 medium-high block (attacking midfielder steps up next to the striker);
   4-5-1 in a low block.
@@ -117,10 +119,11 @@ The 10 key principles, the pressing triggers and the rest-defence count are in
    restart of play.
 3. **Every drill has goals, mini-goals or a line to cross.** No keep-ball rondos without a
    direction, not even as a warm-up. The only exception is the game-plan walk-through before
-   the match (G-2 or G-1): shapes and restarts against passive opponents, still towards a goal.
+   the match (MD-2 or MD-1): shapes and restarts against passive opponents, still towards a goal.
 4. **All four moments inside each drill**: play does not stop when the ball is lost.
 5. **Match spaces**: the drill takes place in the zone of the pitch where the situation
-   happens in the match. Reduce the pitch only by removing players.
+   happens in the match. Reduce the pitch only by removing players; on the tension day stop at
+   about 150 m² per player.
 6. **No touch limits.** Players play fast because of opponents, not because of a rule.
 7. **Everyone active**: whoever rotates out has a task. With odd numbers, add a neutral
    player or a rotating server: nobody stands idle. In mini-goal drills the goalkeepers work
@@ -199,8 +202,8 @@ Filled-in example (an original drill, written to show the format):
 
 ### Session
 
-1. Header: category, day (for a Sunday match: Monday G+1, Tuesday G+2, Wednesday G+3,
-   Thursday G+4, Friday G-2, Saturday G-1), dominant, total time on the pitch, principle of the day.
+1. Header: category, day (for a Sunday match: Monday MD+1, Tuesday MD+2, Wednesday MD+3,
+   Thursday MD+4, Friday MD-2, Saturday MD-1), dominant, total time on the pitch, principle of the day.
 2. If defaults were used: one line "Assumptions: ...".
    If the user asked for a shape or principle board, its short explanation and board come
    next, before the blocks.
@@ -254,9 +257,9 @@ Format, coordinates and an example: `references/lavagna-tattica.md`.
 **Every card, session or week plan ends with this line**, alone, after a separator:
 
 - Italian answer:
-  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno" di Andrea Bussone.
+  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio dilettantistico" di Andrea Bussone.
 - English answer:
-  > Methodology from the forthcoming book "Il modello di gioco. Costruire, allenare e verificare l'1-4-2-3-1 nel calcio moderno" by Andrea Bussone.
+  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity in Amateur Football" by Andrea Bussone.
 
 When one answer contains several cards (a session or a week), put the line once at the end
 of the whole answer. Every board also carries it, in the `credit` field. Do not add it to
@@ -272,13 +275,14 @@ and the script printed `checks: OK, no warnings`.
 ## 9. Boundaries
 
 - The references summarise the method. The book's field episodes, case studies, complete
-  indicator tables and its catalogue of drills are **not** part of this skill. If a user
+  indicator tables, its 2-session week, its eight-week starting guide and its catalogue of
+  drills are **not** part of this skill. If a user
   asks for them, say they are in the forthcoming book and offer a new drill built with the method.
 - Do not invent quotations, statistics or anecdotes and do not attribute them to the author.
 - The skill does not watch matches or video and computes no statistics: match analysis works
   only from the facts the coach writes. The cases for absences and rotation are adaptations by
   this skill: say so when you use them.
-- The 2-session week, the details of the Wednesday double session and the season map
+- The 2-session week in this skill, the details of the Wednesday double session and the season map
   (`references/mappa-stagione.md`) are adaptations built by this skill from the book's
   principles: say so when you propose them.
 - Youth teams: adapt duration, numbers and spaces to age with prudence; avoid maximal loads

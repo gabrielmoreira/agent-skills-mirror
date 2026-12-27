@@ -38,11 +38,11 @@ ok 'same-second runs retain their own logs and rows'
 
 mkdir -p -- "$root/empty-repo"
 status="$(cd -- "$root/empty-repo" && run)"
-[[ "$status" == 0 && "$(cat "$root/out")" == 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | check CHARTER' && ! -s "$root/err" ]] || fail 'no arguments print usage to stdout and succeed'
+[[ "$status" == 0 && "$(cat "$root/out")" == 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | untested CHARTER N REASON | check CHARTER | receipt CHARTER' && ! -s "$root/err" ]] || fail 'no arguments print usage to stdout and succeed'
 status="$(run --help)"
-[[ "$status" == 0 && ! -s "$root/err" ]] && cmp -s -- "$root/out" - <<< 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | check CHARTER' || fail '--help prints usage to stdout and succeeds'
+[[ "$status" == 0 && ! -s "$root/err" ]] && cmp -s -- "$root/out" - <<< 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | untested CHARTER N REASON | check CHARTER | receipt CHARTER' || fail '--help prints usage to stdout and succeeds'
 status="$(run -h)"
-[[ "$status" == 0 && ! -s "$root/err" ]] && cmp -s -- "$root/out" - <<< 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | check CHARTER' || fail '-h prints usage to stdout and succeeds'
+[[ "$status" == 0 && ! -s "$root/err" ]] && cmp -s -- "$root/out" - <<< 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | untested CHARTER N REASON | check CHARTER | receipt CHARTER' || fail '-h prints usage to stdout and succeeds'
 [[ "$(run unknown)" == 2 ]] || fail 'unknown verb exits 2'
 ok 'no arguments and unknown verb have distinct exit contracts'
 
@@ -228,5 +228,35 @@ printf '# Work\r\n\r\n## Success checks\r\n1. a\r\n\r\n## Proof\r\n\r\n## Report
 [[ "$(run check "$root/crlf/work.md")" == 0 ]] || fail 'a charter with CRLF line endings checks'
 ! grep -qv $'\r$' "$root/crlf/work.md" || fail 'a charter with CRLF line endings keeps them'
 ok 'a charter with CRLF line endings is proven and keeps them'
+
+mkdir -p -- "$root/receipt"
+printf -- '---\ntitle: "Fix the export"\n---\n\n## Success checks\n1. The file opens\n   with every row.\n2. A price stays in one column.\n3. It works on a Mac.\n4. ~~Old check~~ dropped\n5. The mail arrives.\n' >"$root/receipt/work.md"
+run run "$root/receipt/work.md" 1 -- true >/dev/null
+run run "$root/receipt/work.md" 2 -- bash -c 'exit 3' >/dev/null
+cp -- "$root/receipt/work.md" "$root/receipt/before"
+[[ "$(run untested "$root/receipt/work.md" 3 ' ')" == 2 ]] || fail 'untested without a reason accepted'
+cmp -s -- "$root/receipt/before" "$root/receipt/work.md" || fail 'refused untested changed charter'
+[[ "$(run untested "$root/receipt/work.md" 3 'no Mac | here')" == 0 ]] || fail 'untested status'
+[[ "$(run check "$root/receipt/work.md")" == 1 ]] || fail 'untested counted as proven'
+grep -Fxq 'check 3: NOT proven (could not be tested)' "$root/out" || fail 'untested reason in check'
+cp -- "$root/receipt/work.md" "$root/receipt/before"
+[[ "$(run receipt "$root/receipt/work.md")" == 1 ]] || fail 'receipt of unfinished work exits 1'
+cmp -s -- "$root/receipt/before" "$root/receipt/work.md" || fail 'receipt changed charter'
+sed -E 's/, [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC$/, TIME/' "$root/out" | cmp -s -- - <(printf '%s\n' \
+    'DONE RECEIPT  Fix the export' '' \
+    'PASS            1. The file opens with every row.' \
+    '                run: true (exit 0), TIME' \
+    'FAIL            2. A price stays in one column.' \
+    '                run: bash -c exit 3 (exit 3), TIME' \
+    'COULD NOT TEST  3. It works on a Mac.' \
+    '                why: no Mac | here, TIME' \
+    'NOT CHECKED     5. The mail arrives.' \
+    '                nothing recorded' '' \
+    'NOT DONE  1 of 4 passed, 1 failed, 1 could not be tested, 1 not checked') || fail "receipt text: $(cat "$root/out")"
+for n in 2 3 5; do run run "$root/receipt/work.md" "$n" -- true >/dev/null; done
+[[ "$(run receipt "$root/receipt/work.md")" == 0 && "$(tail -n 1 "$root/out")" == 'DONE  4 of 4 passed, 0 failed, 0 could not be tested, 0 not checked' ]] || fail 'finished receipt'
+rm -rf -- "$root/receipt/work.proof"
+[[ "$(run receipt "$root/receipt/work.md")" == 1 && "$(tail -n 1 "$root/out")" == 'NOT DONE  0 of 4 passed, 0 failed, 0 could not be tested, 4 not checked' ]] || fail 'receipt without its logs'
+ok 'receipt tells passed, failed, untestable and unchecked apart'
 
 printf '1..%s\n' "$count"

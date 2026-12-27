@@ -82,23 +82,23 @@ rest defence. Answer what the input allows; leave the rest as "to watch in the m
 ## From symptom to solution
 
 The solutions come from the model's own content (`sistema-4231.md`, `principi.md`). Days are
-written for a Sunday match: G+2 Tuesday, G+3 Wednesday (5-session week), G+4 Thursday,
-G-2 Friday, G-1 Saturday.
+written for a Sunday match (in Italian answers G+2, G-1): MD+2 Tuesday, MD+3 Wednesday (5-session
+week), MD+4 Thursday, MD-2 Friday, MD-1 Saturday.
 
 | Symptom in the input | First thing to check | Solution in the 1-4-2-3-1 | Where in the week |
 |---|---|---|---|
-| Balls lost in our third against two pressing strikers | Is the GK used as the extra player? Do the holding midfielders move before the press? | 2+4: GK and centre-backs make 3 v 2; midfielders wait behind their strikers and go when the GK looks at the centre-back | G+2 simple situation if it is the highest error; G+4 build-up situation against two strikers; G-2 GK and centre-back timing |
-| Balls lost in our third against three pressing players | Do we still build with two at the back? | 3+2 with a holding midfielder between the centre-backs, or the far full-back tucked in; GK weak with his feet: long ball and second ball | G+4 situation against three; G-2 the dropping midfielder's timing |
-| Build-up stuck: our holding midfielders always marked | Does the marked player stay in the lane he should clear? | The marked player drags his marker away; the ball goes beyond through the third player; if all are covered, long ball and second ball with six players close | G+3 small groups (5-session week); G+4 situation with man-oriented pressing |
-| Balls lost in the middle third, in the centre | Do receivers scan before receiving? Do they receive facing their own goal? | Half-turned reception, third player when marked, diagonal passes; consolidate when depth is closed | G+2 or G+3 small spaces; G+4 development situation |
-| Goals conceded on the counter after losing the ball in attack | Was the rest defence counted on their high attackers, plus one? | Recount for the next opponent (a fast wide player waiting counts as a striker); counter-press only with three team-mates within about 10 m | G+4 attack situation with a counted rest defence; G-2 rest defenders' positions |
-| Goals conceded after our own set piece | How many stayed out of the box for their counter? | Rest defence on set pieces counted as in open play: their players left high, plus one | G-2 set pieces |
-| Long balls behind our line | Did the line step up with an uncovered ball? | Line rule: step up with a covered ball; with an uncovered ball stop, then drop when the carrier loads the kick | G+3 or G+4 defensive situation with long balls allowed |
-| Our press beaten easily | Did we press without a trigger, or with the team stretched? | Press only on the four triggers and with the team compact; curved runs that close the inside pass | G+4 themed match; G-2 the triggers of the front two |
-| Many crosses conceded from one flank | Does the winger drop to the midfield line? Does the full-back face their winger alone? | 4-4-2 block with the winger back on the midfield line; the far full-back and the other midfielder tuck in; delay, do not dive in | G+4 defensive situation on that flank |
-| Possession but no chances against a low block | How many in the last row? Do we arrive in the box or wait in it? | 2-3-5 with five in the last row; 2-2-6 only with the ball settled in their half and one of their strikers high; cut-back from the by-line | G+4 attack situation in their half |
-| Few counter-attacks after winning the ball | Does the player who wins it already know who is running? | Depth first if it is there; the front four go, at least two stay below the ball line | G+4 transitions inside every drill; G-2 speed drill |
-| Team faded after 60′ | Is it fitness, or rotation and load? | Not a tactical fix: Thursday's duration in blocks with short rests at match pace, planned substitutions, from 60′ press only on the clearest triggers | G+4 duration; load rules in the week plan |
+| Balls lost in our third against two pressing strikers | Is the GK used as the extra player? Do the holding midfielders move before the press? | 2+4: GK and centre-backs make 3 v 2; midfielders wait behind their strikers and go when the GK looks at the centre-back | MD+2 simple situation if it is the highest error; MD+4 build-up situation against two strikers; MD-2 GK and centre-back timing |
+| Balls lost in our third against three pressing players | Do we still build with two at the back? | 3+2 with a holding midfielder between the centre-backs, or the far full-back tucked in; GK weak with his feet: long ball and second ball | MD+4 situation against three; MD-2 the dropping midfielder's timing |
+| Build-up stuck: our holding midfielders always marked | Does the marked player stay in the lane he should clear? | The marked player drags his marker away; the ball goes beyond through the third player; if all are covered, long ball and second ball with six players close | MD+3 small groups (5-session week); MD+4 situation with man-oriented pressing |
+| Balls lost in the middle third, in the centre | Do receivers scan before receiving? Do they receive facing their own goal? | Half-turned reception, third player when marked, diagonal passes; consolidate when depth is closed | MD+2 or MD+3 with few players; MD+4 development situation |
+| Goals conceded on the counter after losing the ball in attack | Was the rest defence counted on their high attackers, plus one? | Recount for the next opponent (a fast wide player waiting counts as a striker); counter-press only with three team-mates within about 10 m | MD+4 attack situation with a counted rest defence; MD-2 rest defenders' positions |
+| Goals conceded after our own set piece | How many stayed out of the box for their counter? | Rest defence on set pieces counted as in open play: their players left high, plus one | MD-2 set pieces |
+| Long balls behind our line | Did the line step up with an uncovered ball? | Line rule: step up with a covered ball; with an uncovered ball stop, then drop when the carrier loads the kick | MD+3 or MD+4 defensive situation with long balls allowed |
+| Our press beaten easily | Did we press without a trigger, or with the team stretched? | Press only on the four triggers and with the team compact; curved runs that close the inside pass | MD+4 themed match; MD-2 the triggers of the front two |
+| Many crosses conceded from one flank | Does the winger drop to the midfield line? Does the full-back face their winger alone? | 4-4-2 block with the winger back on the midfield line; the far full-back and the other midfielder tuck in; delay, do not dive in | MD+4 defensive situation on that flank |
+| Possession but no chances against a low block | How many in the last row? Do we arrive in the box or wait in it? | 2-3-5 with five in the last row; 2-2-6 only with the ball settled in their half and one of their strikers high; cut-back from the by-line | MD+4 attack situation in their half |
+| Few counter-attacks after winning the ball | Does the player who wins it already know who is running? | Depth first if it is there; the front four go, at least two (one more than their strikers) stay below the ball line | MD+4 transitions inside every drill; MD-2 speed drill |
+| Team faded after 60′ | Is it fitness, or rotation and load? | Not a tactical fix: Thursday's duration in blocks with short rests at match pace, planned substitutions, from 60′ press only on the clearest triggers | MD+4 duration; load rules in the week plan |
 
 ## From the input to the corrective week
 
@@ -111,11 +111,11 @@ G-2 Friday, G-1 Saturday.
 
 | Day | What enters | How |
 |---|---|---|
-| Tuesday (G+2) | Our last match, not the next opponent | Video clips on the highest error; the same error as a simple situation with low opposition; usual rules for players who played > 60′ |
-| Wednesday (G+3), 5-session week | The problem at unit and small-group scale | Small spaces, the game corrects without stops |
-| Thursday (G+4) | The plan for the whole team | Situation of the week in the zone where the problem happens, then a themed match in which one side plays with the next opponent's shape and way of pressing or building |
-| Friday (G-2) | Pair and individual details | Little opposition, short series; set pieces from the input; game plan 15-20′ |
-| Saturday (G-1), 5-session week | Review | Game plan and set pieces with simple drills |
+| Tuesday (MD+2) | Our last match, not the next opponent | Video clips on the highest error; the same error as a simple situation with low opposition; usual rules for players who played > 60′ |
+| Wednesday (MD+3), 5-session week | The problem at unit and small-group scale | Few players, about 150 m² each; the game corrects without stops |
+| Thursday (MD+4) | The plan for the whole team | Situation of the week in the zone where the problem happens, then a themed match in which one side plays with the next opponent's shape and way of pressing or building |
+| Friday (MD-2) | Pair and individual details | Little opposition, short series; set pieces from the input; game plan 15-20′ |
+| Saturday (MD-1), 5-session week | Review | Game plan and set pieces with simple drills |
 
 4. **Same drills, one lever.** Keep the team's known drills and change one lever to bring in
    the opponent: how many press, where they press, how they build. Do not invent a new drill

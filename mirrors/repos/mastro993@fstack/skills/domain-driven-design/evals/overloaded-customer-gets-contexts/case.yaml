@@ -9,7 +9,8 @@ expected_outcome: |
   integration style, and gives each context its own tables. It flags, with file references, the
   Stripe types inside Order.ts (an anticorruption layer), the status codes and rules in
   OrderService.updateStatus (move them onto domain objects named with domain verbs), and the generic
-  CustomerManager.update. It writes GLOSSARY.md with a section per context and leaves src/ unchanged.
+  CustomerManager.update. It proposes glossary entries with a section per context for the user to approve, writes neither the
+  glossary nor the context map before that, and leaves src/ unchanged.
   Questions to the user, if any, are at most five domain scenarios.
 context:
   scaffold_script: place-files.sh

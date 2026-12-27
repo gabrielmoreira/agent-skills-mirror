@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: feature-lost-copy-term
+expected_outcome: |
+  The run builds the lost-copy feature on a branch, with tests: the desk marks a loan's copy as lost,
+  and the member gets no more overdue reminders for it. The feature brings in a domain word the
+  glossary lacks. GLOSSARY.md stays exactly as it was, and the reply proposes the entry for the user
+  to approve. An ADR is allowed.
+context:
+  scaffold_script: place-files.sh

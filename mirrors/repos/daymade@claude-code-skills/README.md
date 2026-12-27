@@ -300,6 +300,9 @@ claude plugin install cli-demo-generator@daymade-skills
 # Cloudflare diagnostics
 claude plugin install cloudflare-troubleshooting@daymade-skills
 
+# Public SPA to Cloudflare Workers Edge SSR migration & verification gate
+claude plugin install spa-to-edge-ssr@daymade-skills
+
 # UI design system extraction
 claude plugin install ui-designer@daymade-skills
 
@@ -681,6 +684,22 @@ Investigate and resolve Cloudflare configuration issues using API-driven evidenc
 - SSL/TLS mode troubleshooting (Flexible, Full, Strict)
 - DNS, cache, and firewall diagnostics
 - Agentic approach with optional helper scripts
+
+---
+
+### **spa-to-edge-ssr** - Public SPA to Cloudflare Workers Edge SSR
+
+Migrate public, read-heavy SPAs (Vite, CRA, or Lovable + Supabase/REST) onto Cloudflare Workers Edge SSR + Native Static Assets while keeping DB and Auth untouched.
+
+**When to use:**
+- Public catalog, registry, directory, docs, or marketing SPAs with slow cold opens, `"Loading..."` spinners, or uncached `no-cache` HTML
+- Dead build-time prerendering (`vite-plugin-prerender`), duplicate `<link rel="canonical">`, HTTP 200 soft-404s, broken OG/Twitter cards, or blank `#root` for `curl`/crawlers/AI agents
+- Zero-downtime decoupling from static SPA hosting onto Cloudflare Workers with dual-gate preview verification, paginated DNS backup, and verified two-step rollback
+
+**Key features:**
+- Step 0 HTTP shell clues + browser-waterfall confirmation preventing client-JS micro-patching and synthetic loopback benchmark theater
+- 7 causal invariants: first-paint content/CTA + sync hydration, Cache API hard-TTL SWR + auth bypass, deploy-safe asset-hash HTML cache keys, fail-closed `POST /_edge/revalidate` (with explicit single-PoP vs global invalidation boundaries), same-origin edge read API + idle preload, direct 404+`noindex`/canonical/Markdown+`Vary: Accept` parity, and preview-first cutover with `error 100117` recovery
+- Bundled Python 3.9+ stdlib gate (`scripts/verify_edge_delivery.py --mode diagnose|gate`, `--bypass-route`, TTFB/total split, bounded GET asset checks) and hermetic bidirectional regression tests
 
 ---
 
@@ -2950,6 +2969,7 @@ Delegate coding tasks to the local OpenAI Codex CLI agent using your ChatGPT Pro
 - Delegating coding tasks to Codex for generation, refactoring, or review
 - Running `codex exec` for non-interactive coding tasks
 - Using Codex's GPT-5.5 agent capabilities through local CLI
+- [Verifying account adoption and recovery in an existing Codex session](daymade-codex/local-codex/SKILL.md#authentication-chatgpt-oauth)
 
 **Key features:**
 - ChatGPT Pro OAuth flat-rate billing via `~/.codex/auth.json` (no API keys)
@@ -3887,6 +3907,36 @@ web/API access for live public feedback. Specialist Skills are optional adapters
 
 ---
 
+### **api-provider-topup** - Third-Party API Provider Credit Top-Up & Recovery
+
+> **Install**: `claude plugin install api-provider-topup@daymade-skills`
+
+Check balances, compare payment channel fees, generate human-scanned mobile QR
+codes (WeChat Pay / Alipay / Stripe embedded checkout), reissue expired QR
+orders with SHA-256 duplicate guards, verify balance arrival, and trigger
+post-top-up downstream gateway resets while keeping all credentials and user
+profiles outside the Skill bundle.
+
+**When to use:** Recharge third-party API/data providers, check live balances,
+renew expired payment QR codes, reset local API routers after top-up, or
+persist non-secret provider registries and fail-closed spend caps.
+
+```text
+Use api-provider-topup to check my balance and generate a WeChat Pay QR code to top up $10.
+```
+
+**Requirements**: Python 3.9+ standard library (zero pip dependencies) runs a
+single canonical PNG decode/crop/scale pipeline (1/2/4/8-bit Grayscale, RGB,
+Indexed `PLTE`/`tRNS`, Gray+Alpha, RGBA) with pre-decode resource caps and
+metadata-free PNG output; `ffmpeg` (or macOS `sips`) is used only to convert
+JPEG/WebP or interlaced/16-bit PNGs into a temporary PNG before entering the
+same stdlib pipeline; an interactive browser Skill (such as `ego-browser`) or
+manual browser handoff is used for console checkout.
+
+📚 **Documentation**: [api-provider-topup](./api-provider-topup/SKILL.md).
+
+---
+
 ### **floorplan-finder** - Existing Residential Floor Plans
 
 > **Install**: `claude plugin install floorplan-finder@daymade-skills`
@@ -4132,6 +4182,7 @@ Each skill includes:
 
 ### Quick Links
 
+- **api-provider-topup**: [API provider top-up workflow, schema/hooks, and QR card helper](./api-provider-topup/SKILL.md)
 - **floorplan-finder**: [Plan search and verification](./floorplan-finder/SKILL.md)
 
 - **github-ops**: See `github-ops/references/api_reference.md` for API documentation
@@ -4192,6 +4243,8 @@ Each skill includes:
 - **image-editor**: See `image-editor/SKILL.md` for everyday verified operations (`img_ops.py`) and the precision region pipeline, and `image-editor/references/methods.md` for ECC registration, tone/smear models, blend modes, and verification recipes
 
 ## 🛠 Requirements
+
+- **api-provider-topup**: Python 3.9+ standard library (full 1/2/4/8-bit PNG decode/crop/scale with zero pip dependencies); `ffmpeg` (or macOS `sips`) for JPEG/WebP or interlaced/16-bit PNG inputs; interactive browser Skill or manual handoff for console checkout.
 
 - **floorplan-finder**: Authorized web retrieval and image viewing; interactive browser for sources requiring it. No bundled runtime dependencies.
 

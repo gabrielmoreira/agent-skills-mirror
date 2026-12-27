@@ -1,6 +1,6 @@
 # Driver: browser-use
 
-Your browser is a private headless Chrome that you drive with short `browser-use` Python snippets. Each session gets its own Chrome process and a fresh profile, so the other personas' logins and tabs never reach yours.
+Drive a private headless Chrome with short `browser-use` Python snippets.
 
 ## Start and stop
 
@@ -8,7 +8,7 @@ Your browser is a private headless Chrome that you drive with short `browser-use
 <skill-dir>/scripts/chrome.sh start <session> <output-dir>
 ```
 
-It prints an env prefix such as `BU_NAME=uxst-mobile-r1 BU_CDP_URL=http://127.0.0.1:61234 BH_TAB_MARKER=0`. Shell state does not carry between your commands, so put that exact prefix in front of every `browser-use` call:
+It prints an env prefix such as `BU_NAME=uxst-mobile-r1 BU_CDP_URL=http://127.0.0.1:61234 BH_TAB_MARKER=0`. Put that exact prefix in front of every `browser-use` call:
 
 ```bash
 <prefix> browser-use <<'PY'
@@ -41,7 +41,7 @@ Helpers are pre-imported in every snippet. Chain several in one call when you do
 | Wait | `wait(2)`, `wait_for_load()`, `wait_for_network_idle()` |
 | Evidence after a failure | `<prefix> browser-use < <skill-dir>/scripts/failures.py`: failed requests (HTTP 400+) and JS errors since your last check. Run it right away; the buffer is short |
 
-`controls.js` and `js(...)` read the DOM. Use them to find where to click, and the screenshot to decide what a person sees.
+Use `controls.js` and `js(...)` to find where to click, and the screenshot to decide what a person sees.
 
 ## Mobile
 

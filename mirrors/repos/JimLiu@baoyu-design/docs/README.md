@@ -64,6 +64,7 @@ its agent to make artifacts, show their pages in the app, and get people's comme
 | [MCP events](integrating/mcp-events.md) | Feedback pushed to an MCP client as `artifact.feedback` events (Beta): poll, stream, and webhooks on a site. |
 | [Showing pages in your UI](integrating/embedding.md) | Frames and top-level views, allowed origins, the Shell's requests, thumbnails. |
 | [Remote types](integrating/remote-types.md) | Types whose pages live on another computer. |
+| [Carry Open Artifacts as part of your app](integrating/host-app.md) | Your product offers it as its own: only some types, your own marketplace and preinstalled templates, installs in your pages (`oa.templates`), and agents that ask through your app. |
 | [Runtime and updates](integrating/runtime.md) | Shipping the runtime with your app, which copy starts, update policy. |
 | [Apps not written in JavaScript](integrating/non-node.md) | The stdio bridge, with a Python sketch. |
 | [Answering pages' model calls](integrating/sampling.md) | Your app as a model source for pages: `sample.create`, one round at a time on your own model. |

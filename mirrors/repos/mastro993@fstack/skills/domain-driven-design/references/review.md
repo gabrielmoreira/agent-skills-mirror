@@ -1,6 +1,6 @@
 # Review checklists and anti-patterns
 
-Use these to judge an existing model, a proposed one, or a pull request. Each failed check is a finding: the problem, its `file:line`, and the change you propose.
+Each failed check is a finding: the problem, its `file:line`, and the change you propose.
 
 ## Starting a new context
 
@@ -33,7 +33,7 @@ Use these to judge an existing model, a proposed one, or a pull request. Each fa
 
 | Anti-pattern | Symptom | Remedy |
 | --- | --- | --- |
-| DDD-lite | Entities and repositories everywhere, no bounded contexts or language | Start from strategic design; tactical patterns come second |
+| DDD-lite | Entities and repositories everywhere, no bounded contexts or language | Start from strategic design |
 | Anemic domain model | Objects without behavior; logic in services | Move rules onto the objects that own the data |
 | Mega-aggregate | Locking conflicts, slow loads, "everything is in the Order" | Apply the four rules; split and use events |
 | Shared database between contexts | One team's schema change breaks another | Integrate through APIs or events; each context owns its data |

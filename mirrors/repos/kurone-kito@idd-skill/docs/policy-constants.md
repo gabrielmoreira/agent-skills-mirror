@@ -238,9 +238,22 @@ not soften.
 ## Advisory Review Defaults
 
 The distributed PR policy is `quiet-window`; its keys are listed under
-[Review Wait Defaults](#review-wait-defaults). These values apply to the
-`copilot-advisory` and `external-bot` profiles, which still work, and remain
-policy defaults until the relevant instruction files are edited.
+[Review Wait Defaults](#review-wait-defaults). The `advisoryWait` and
+advisory-convergence values below apply to the `copilot-advisory` and
+`external-bot` profiles, which still work, and remain policy defaults until
+the relevant instruction files are edited, with two exceptions that reach
+beyond those profiles. The `Human re-review response wait` row applies under
+every review profile: the `No CHANGES_REQUESTED` bullet of F2 enforces it
+whatever `reviewPolicy` selects. The advisory-bot gates of
+`pre-merge-readiness` (`advisory-wait`, `stale-request-recovery`,
+`copilot-terminal-unavailable`, and, when `advisoryWait.secondaryQuietWindow`
+is set, `secondary-quiet-window`) also run under every profile except
+`quiet-window`, so the `advisoryWait` values they read still apply under
+`human-required` and `no-advisory`. Only a `reviewWait` section in the
+readiness report, which exists only under `quiet-window`, turns them off.
+Under `human-required` and `no-advisory`, the profile choice by itself
+switches off advisory convergence (it reports `not_applicable`) but not these
+gates.
 
 The current policy schema and helper runtime now support
 `.github/idd/config.json` `advisoryWait.requestCap`,
@@ -343,14 +356,14 @@ activity to anchor on yet, it reports elapsed). It anchors on the same
 computes, except that the own timestamp of an unedited top-level disposition
 by a trusted author (advisory bots excepted) is left out, so the agent's own
 unedited disposition reply never restarts the window (observed 2026-10-12 on
-a kurone-kito/dotfiles pull request; issue `#4123`). An edit to that
-disposition, or an unresolved edit state, does restart it. It needs no
-separately persisted timestamp: a genuinely unresolved item keeps the anchor
-fresh, and a watermark never reopens it. A top-level advisory-bot comment that
-is not itself a disposition, and whose last activity is after the latest
-unedited IDD-agent disposition, is ack-only whatever its body says, so it
-does not move the anchor either; a substantive one in that position is
-ignored too, a known limit. A disposition reply inside a review thread, and a
+a kurone-kito/dotfiles pull request; issue `kurone-kito/idd-skill#4123`). An
+edit to that disposition, or an unresolved edit state, does restart it. It
+needs no separately persisted timestamp: a genuinely unresolved item keeps the
+anchor fresh, and a watermark never reopens it. A top-level advisory-bot
+comment that is not itself a disposition, and whose last activity is after the
+latest unedited IDD-agent disposition, is ack-only whatever its body says, so it
+does not move the anchor either; a substantive one in that position is ignored
+too, a known limit. A disposition reply inside a review thread, and a
 bot reply on an unresolved thread, still reopen it. Distinct from
 `settledWindow`, which bounds the PRIMARY bot's own pending state, not a
 late secondary-bot arrival. This F2 duration is separate from the

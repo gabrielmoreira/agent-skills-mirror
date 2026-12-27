@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `heydamir/unslop` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `heydamir/unslop` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `heydamir/unslop` — 26 default patterns, 0 followed patterns, 17 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,9 +73,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`skills/unslop/references/tokens.md`](skills/unslop/references/tokens.md) |
 | 13 | ✓ | [`skills/unslop/references/visuals.md`](skills/unslop/references/visuals.md) |
 | 14 | ✓ | [`skills/unslop/scripts/snapshot.mjs`](skills/unslop/scripts/snapshot.mjs) |
-| 15 | ✓ | [`skills/unslop/scripts/story-path.mjs`](skills/unslop/scripts/story-path.mjs) |
-| 16 | ✓ | [`skills/unslop/scripts/story.mjs`](skills/unslop/scripts/story.mjs) |
-| 17 | ✓ | [`skills/unslop/SKILL.md`](skills/unslop/SKILL.md) |
+| 15 | ✓ | [`skills/unslop/scripts/story-letters.mjs`](skills/unslop/scripts/story-letters.mjs) |
+| 16 | ✓ | [`skills/unslop/scripts/story-path.mjs`](skills/unslop/scripts/story-path.mjs) |
+| 17 | ✓ | [`skills/unslop/scripts/story.mjs`](skills/unslop/scripts/story.mjs) |
+| 18 | ✓ | [`skills/unslop/SKILL.md`](skills/unslop/SKILL.md) |
 
 ---
 

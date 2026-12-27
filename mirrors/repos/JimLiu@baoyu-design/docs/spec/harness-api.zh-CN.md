@@ -62,6 +62,7 @@
 | `session.start` | 用户为没有会话拥有的作品选了某个应用时，对 caps 声明了 `sessions.start` 的适配器调用 `session.start` |
 | `session.models` | 对 caps 还声明了 `sessions.models` 的适配器调用 `session.models`，之后的 `session.start` 带上用户从它的回答里选的 `model` 和 `effort` |
 | `media.create` | 对 caps 声明了 `media` 的适配器调用 `media.create`（为作品生成语音、文字稿、图片、配乐、音效和视频），接收它的 `media.progress` 通知，发送 `media.cancel`，并提供这次调用的一次性文件地址 |
+| `install.request` | 在[把 Open Artifacts 做进自己产品](../integrating/host-app.zh-CN.md)的应用的主目录里，Agent 需要一个由用户决定的模板时，对该应用的适配器调用 `install.request`，并接受 `install.requests` 和 `install.answer` |
 
 `session.*`、`tools.list`、`tools.call`、`agent.wrote`、`artifact.open`、`inbox.take`、`inbox.wait` 和 `subscribe` 是基础协议，不需要功能名。
 
@@ -93,6 +94,7 @@
 | `mcp` | boolean | 你回答 `mcp.listTools` 和 `mcp.callTool`：把你应用的 MCP 服务器以 `host:<名字>` 借给页面（[见下文](#mcpcalltool)） |
 | `media` | `{ speech?, transcript?, image?, music?, sfx?, video?, remote? }` | 你用自己应用的模型回答这几类的 `media.create`；每类写明能做什么（[见下文](#mediacreate)） |
 | `sessions` | `{ start?: boolean, models?: boolean }` | `start`：你接收 `session.start`，你的应用能新开一个会话，并把一条消息交给它的第一个回合（[见下文](#sessionstart)）。`models`：你还回答 `session.models`，列出这样的会话能用哪些模型，供用户挑选（[见下文](#sessionmodels)）；没有 `start` 时它不起作用 |
+| `installs` | boolean | 你接收 `install.request`：Agent 需要模板时，由你的应用去问用户。只对这个主目录所属的应用有效（[见下文](#installrequest)） |
 
 `library` 不改变 daemon 或 Shell 的任何行为：daemon 检查这个值、记下它、写进日志和 `GET /api/open-artifacts.harnesses`，`doctor --session` 会把它打印出来（不写时显示 `library (not said)`）。不管写哪个值或不写，作品事件、首页和 `embedLibrary` 都一样工作。你的应用没有列出作品的地方时就不写它；没有专门表示这种情况的值。
 
@@ -113,13 +115,15 @@
 | `inbox.return` | `session`/`workspace` 或 `caller`，加 `messages`（照 `session.attach` 的 `inbox` 原样，最多 500 条） | `{ ok, returned }`；功能名 `inbox.return` |
 | `subscribe` | `on` | `{ ok }`；开启期间随后有 `event` 通知 |
 | `skill.get` | `form?`（`entry` \| `full`）、`command?`、`agentName?`、`tools?`、`toolNames?`、`opens?`、`locale?` | `{ name, description, argumentHint, body, version, etag, prompt? }` |
-| `commands.list` | `command?`、`locale?` | `{ commands }`：`text`、`type`、`title`、`description`、`templates?`、`remote?`、`origin?` |
+| `commands.list` | `command?`、`locale?` | `{ commands }`：`text`、`type`、`title`、`description`、`base?`（只有模板有：它做的内置类型）、`templates?`（起始提示）、`remote?`、`origin?`。顺序：内置类型、其他类型、模板。`text` 用条目名（`<slug>@<marketplace>`）称呼市场里的模板 |
 | `embed.origins` | — | `{ origins, entries }`；一个条目有 `origin` 或 `pattern`、`kind`（`daemon` \| `frame` \| `server` \| `url`）、`type?`、`remote` |
 | `shell.command` | `view`、`command`（一条宿主消息） | `{ ok }` |
 | `view.context` | `url`、`session?`、`workspace?` | `{ at, context, changed }`；只限所有者会话 |
 | `runtime.status` | — | `RuntimeStatus` |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url`（`open-artifacts://artifact/<id>`，或这个 daemon 的 `http://<host>:<port>/a/<id>`） | `{ url, view_url, title?, view?, embed_url?, remote? }`：即 `host.open` 带的内容，没有 `session` |
+| `install.requests` | — | `{ requests }`：Agent 在等、用户还没答复的，内容和 `install.request` 一样；功能名 `install.request` |
+| `install.answer` | `id`、`answer`（`install` \| `decline`） | `{ state: 'installed', type }`、`{ state: 'declined' }` 或 `{ state: 'failed', code, message }`；功能名 `install.request`，[见下文](#installrequest) |
 
 `session.status`（以及 `session.attach` 的 `status`）就是人看到的状态：会话处于 `running` 时，这一轮正在处理的作品页面会显示 Agent 正在工作（Shell 顶栏、作品库的标记和页面本身）。这一轮对某个作品调用了作品工具或创建了它、打开了它、写了它的文件（`agent.wrote`），或者收下了它的唤醒，就算在处理它；唤醒在会话空闲时到达的，算在它引起的那一轮里。它拥有的其他作品页面保持原样，这一轮结束时全部清空。这一轮结束时（包括失败或被停止）把它设回 `idle`，否则这些页面会一直这样显示。
 
@@ -143,8 +147,9 @@
 | `session.start` | `text`、`artifact`（`{ id, url, title, type, root }`）、`model?`、`effort?` | `{ started, session?, workspace? }`；功能名 `session.start`，[见下文](#sessionstart) |
 | `session.models` | 无（`{}`） | `{ models: [{ id, label, group?, efforts?, defaultEffort? }], default? }`；功能名 `session.models`，[见下文](#sessionmodels) |
 | `media.create` | `id`、`kind`、`request`、`options`、`artifactId`、`artifact`、`session?`、`workspace?`、`inputs`、`put` | `{ files?, model?, voice?, failed?, text?, language?, segments?, revisedPrompt? }`；功能名 `media.create`，[见下文](#mediacreate) |
+| `install.request` | `id`、`entry`、`name`、`summary`、`base`、`marketplace`、`official`、`at`、`sessions` | `{ ok }`；功能名 `install.request`，[见下文](#installrequest) |
 
-在 stdio 上，桥只在你的 caps 有 `wake` 时转发 `wake.deliver`，只在有 `open` 时转发 `host.open` 和 `shell.event`。没有就收不到这些调用；守护进程不会发，万一来了，桥会回答 `method_not_found`。只在你的 caps 有 `sample` 时转发 `sample.create` 和 `sample.cancel`，并把你发的 `sample.delta` 传给 daemon。只在你的 caps 有 `mcp` 时转发 `mcp.listTools`、`mcp.callTool` 和 `mcp.cancel`。只在你的 caps 有 `sessions.start` 时转发 `session.start`（还有 `sessions.models` 时才转发 `session.models`）。只在你的 caps 的 `media` 至少有一类时转发 `media.create` 和 `media.cancel`，并把你发的 `media.progress` 传给 daemon。
+在 stdio 上，桥只在你的 caps 有 `wake` 时转发 `wake.deliver`，只在有 `open` 时转发 `host.open` 和 `shell.event`。没有就收不到这些调用；守护进程不会发，万一来了，桥会回答 `method_not_found`。只在你的 caps 有 `sample` 时转发 `sample.create` 和 `sample.cancel`，并把你发的 `sample.delta` 传给 daemon。只在你的 caps 有 `mcp` 时转发 `mcp.listTools`、`mcp.callTool` 和 `mcp.cancel`。只在你的 caps 有 `sessions.start` 时转发 `session.start`（还有 `sessions.models` 时才转发 `session.models`）。只在你的 caps 的 `media` 至少有一类时转发 `media.create` 和 `media.cancel`，并把你发的 `media.progress` 传给 daemon。只在你的 caps 有 `installs` 时转发 `install.request`。
 
 daemon 等待回答 30 秒（`sample.create` 更长，`session.models` 是 10 秒，见下文）。没有回答、出错、`failed` 或 `held` 都会让唤醒留在收件箱里（[唤醒](../integrating/wake.zh-CN.md)）；只有 `held` 不运行 profile 的 nudge。
 
@@ -298,6 +303,22 @@ daemon 原样转交 `model` 和 `effort`，不会再问一遍你的列表：请�
 
 daemon 会先整理这个回答，再给用户看。只保留前 200 个带有自己 `id` 的模型对象：`id` 必须是非空字符串，最多 200 个字符，首尾不能有空白；`id` 重复的，后一个丢弃。`label` 和 `group` 超过 200 个字符会被截断，没有 `label` 时用 `id` 代替。每个模型按同样的规则保留前 20 个 `efforts`；`defaultEffort` 只有在这些强度当中才保留；`default` 只有它的 `model` 在保留下来的模型当中才保留（它的 `effort` 只有该模型提供才保留）。出错、超时没回答，或者回答里没有可用的模型，都算没有模型可选，不算失败：用户用你应用的默认模型开会话，`session.start` 不带 `model`。
 
+### `install.request`
+
+Agent 需要一个还没安装、又不能自己安装的模板。只在[把 Open Artifacts 做进自己产品](../integrating/host-app.zh-CN.md)的应用的主目录里（有 `host.json`）才有，而且只发给 harness 名和这个文件一致、caps 里有 `installs` 的适配器。
+
+| 参数 | |
+| --- | --- |
+| `id` | 请求的编号，`install.answer` 要用 |
+| `entry` | `<slug>@<marketplace>` |
+| `name`、`summary` | 发布者写的文字：按纯文本显示 |
+| `base` | 用它做出来的作品是哪些类型；自带页面的类型是 `null` |
+| `marketplace`、`official` | 来自哪个市场；只有 Open Artifacts 自己的市场 `official` 才是 true |
+| `at` | 第一次提出的时间（ISO） |
+| `sessions` | `[{ session, workspace }]`：在等的会话 |
+
+立刻回答 `{ ok: true }`，用你自己的方式问用户，再调 `install.answer`。答 `install` 时，装好后才返回；`failed` 时请求还在，用户可以再试；错误码是 `not_found` 时（市场里不再有这个模板），请求就此结束。结果通过原因为 `task` 的[唤醒](../integrating/wake.zh-CN.md)告诉在等的会话。每个条目只有一个请求，一直保留到有答复；你的适配器重新连上，或者又有会话需要它时，会用同一个 `id` 再发一次，请按 `id` 识别。其他连接来答复，得到 `not_granted`。
+
 ## 事件
 
 除了 `event`，通知还有 `sample.delta` 和 `sample.cancel`（[见上文](#samplecreate)），`mcp.cancel`（[见上文](#mcpcalltool)），以及 `media.progress` 和 `media.cancel`（[见上文](#mediacreate)）。订阅期间，通知 `event` 携带以下之一：
@@ -337,6 +358,7 @@ WebSocket 和 stdio 桥用同一套数字回答（`@openartifactsai/protocol` �
 | `unsupported_protocol` | 双方没有共同的协议版本 |
 | `unknown_session` | 在 `session.attach` 之前轮询 |
 | `not_found` | 作品、会话、文件或版本不存在 |
+| `invalid_host` | 应用声明自己产品提供什么的文件（`host.json`）读不懂，或者不属于这个主目录 |
 | `not_granted` | 会话权限、只限所有者的读取、仅限本人的操作、更新已关闭 |
 | `conflict` | 东西在你手下变了，或已经存在 |
 | `duplicate` | 评论回复和上一条完全相同 |

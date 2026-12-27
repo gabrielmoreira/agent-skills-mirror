@@ -13,11 +13,11 @@ Explore genome via UCSC: list genomes, list tracks, get sequence, get track data
 
 ## Tools Used
 
-- **`list_genomes`** from `ucsc-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC`
-- **`list_tracks`** from `ucsc-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC`
-- **`get_sequence`** from `ucsc-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC`
-- **`get_track_data`** from `ucsc-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC`
-- **`get_cytoband`** from `ucsc-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC`
+- **`list_genomes`** from `ucsc-server` (streamable-http) - `SCP 13/Origene-UCSC`
+- **`list_tracks`** from `ucsc-server` (streamable-http) - `SCP 13/Origene-UCSC`
+- **`get_sequence`** from `ucsc-server` (streamable-http) - `SCP 13/Origene-UCSC`
+- **`get_track_data`** from `ucsc-server` (streamable-http) - `SCP 13/Origene-UCSC`
+- **`get_cytoband`** from `ucsc-server` (streamable-http) - `SCP 13/Origene-UCSC`
 
 ## Workflow
 
@@ -48,8 +48,6 @@ Explore genome via UCSC: list genomes, list tracks, get sequence, get track data
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -60,11 +58,11 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "ucsc-server": "https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC"
+    "ucsc-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/13/Origene-UCSC"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -85,7 +83,7 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["ucsc-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/13/Origene-UCSC", stack)
+        sessions["ucsc-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/13/Origene-UCSC", stack)
 
         # Execute workflow steps
         # Step 1: List available genomes

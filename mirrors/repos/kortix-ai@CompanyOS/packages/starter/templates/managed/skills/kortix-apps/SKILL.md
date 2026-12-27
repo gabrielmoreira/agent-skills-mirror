@@ -241,7 +241,7 @@ decides which agent runs or which session wakes. Every machine of a server App h
 **Pick the source in this order:** (1) a webhook (the service can call a
 URL), (2) a connector event, (3) a watcher App when the source sends nothing
 (a page, a status, a price, an API): code checks it and an agent runs only on
-a change, so "tell me whenever it changes" is a watcher App, not a loop. A
+a change, so "tell me whenever it changes" is a watcher App, not a scheduled session trigger. A
 scheduled agent run fits only when a model must judge each check. Start it with
 `kortix apps launch --template watcher --name <slug>` and edit
 `watch.js` in `$(kortix apps source <slug>)`: `check()` returns what is true now. The whole recipe:

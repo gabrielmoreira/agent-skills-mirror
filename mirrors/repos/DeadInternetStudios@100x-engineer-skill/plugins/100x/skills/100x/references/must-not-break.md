@@ -4,7 +4,7 @@ Stage 5 of every normal build, and any time the owner asks to test the one thing
 
 You cannot test everything in one night. Every app has one thing that, if it breaks, makes the owner stop using it. Test that one thing hard, once, after polish. The quick checks at build time and the screen-size runs inside each polish pass are separate and cheap.
 
-Done when `.100x/must-not-break/` holds a check that passed after you showed it could fail, its output file `.100x/must-not-break/<kind>.txt`, and the `mustNotBreak` record in `run.json`. A check that still fails is also a result. Give it `status` fail and put the exact failure in `summary`. `100x finish` looks for that output file and for numbers in the summary. It refuses a claim with nothing behind it.
+Done when `.100x/must-not-break/` holds a check that passed after you showed it could fail, its output file `.100x/must-not-break/<kind>.txt`, the `mustNotBreak` record in `run.json`, and `100x finish --check --stage must-not-break` says ready. A check that still fails is also a result. Give it `status` fail and put the exact failure in `summary`. `100x finish` looks for that output file and for numbers in the summary. It refuses a claim with nothing behind it.
 
 ## Step 1. Name the one thing
 
@@ -53,6 +53,10 @@ Read the failing output. Fix the cause in the app, not in the check. Never loose
 - `100x log must-not-break "<kind>. <result in numbers>" "<why this is the one thing>" "<command and counts>"`
 - `100x run push mustNotBreak '{"kind":"screen-sizes","status":"pass","summary":"0 broken of 212 elements across 15 viewports"}'`, once for each check, two at most. The status is `pass`, `fail` or `skipped`. A `skipped` check needs its reason in the summary.
 - Give counts with their totals. "0 broken of 212 elements looked at across 15 viewports and 3 states" is a result. "Looks good" is not.
+
+## Before the tag
+
+Run `100x finish --check --stage must-not-break`. It asks here what the finish would only ask after the review: every changed code file has a property or a waiver (`100x verify gaps` lists the rest), and every polish pass left its pictures in `.100x/shots/pass-N`, or the project has no screen and says why (`100x run set matrixSkipped "<reason>"`). Fix what it names, run it again, then tag. A missing picture found now costs one `100x shots`; found at the finish it costs another look from the judge.
 
 ## How deep this goes
 

@@ -12,7 +12,7 @@ const path = require("path");
 const VERSION = 1;
 // The package version that --version prints. The skill folder ships on its own, without the root package.json, so
 // it keeps its own copy; a test checks that it matches package.json.
-const PACKAGE_VERSION = "4.0.0";
+const PACKAGE_VERSION = "4.1.0";
 
 const STACK_BY_EXT = {
   ".swift": "swift",
@@ -331,12 +331,14 @@ function blankCentering(code) {
     return code;
   }
 
-  // tw-left-1/2 pairs with -tw-translate-x-1/2, the same prefix on both
-  return code.replace(/(?<![^\s"'`])((?:[^\s"'`:]+:)*)(tw-)?(left|right)-(?:1\/2|\[50%\])(?![^\s"'`])|(?<![\w$.-])(["']?)(left|right)\4\s*:\s*(["'`]?)50%\6/g, (str, variant, prefix, cls, keyQuote, prop, valQuote, at) => {
+  // tw-left-1/2 pairs with -tw-translate-x-1/2, the same prefix on both. Either can carry the
+  // important marker on its own: !left-1/2 -translate-x-1/2!
+  return code.replace(/(?<![^\s"'`])((?:[^\s"'`:]+:)*)!?(tw-)?(left|right)-(?:1\/2|\[50%\])!?(?![^\s"'`])|(?<![\w$.-])(["']?)(left|right)\4\s*:\s*(["'`]?)50%\6/g, (str, variant, prefix, cls, keyQuote, prop, valQuote, at) => {
     const sign = (cls || prop) === "left" ? "-" : "";
     let centered;
     if(cls) {
-      const pull = new RegExp(`(?<![^\\s"'\`])${variant.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${sign}${prefix ?? ""}translate-(?:x-)?(?:1/2|\\[50%\\])(?![^\\s"'\`])`);
+      const half = `${sign}${prefix ?? ""}translate-(?:x-)?(?:1/2|\\[50%\\])`;
+      const pull = new RegExp(`(?<![^\\s"'\`])${variant.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:!${half}|${half}!?)(?![^\\s"'\`])`);
       centered = pull.test(centeringScope(code, at, /["'`]/));
     }
 
@@ -941,7 +943,8 @@ function skipRegex(text, i) {
 // loading indicator, like a spinner. A single pulsing dot is still a live status dot, and so is
 // a dot that only bounces on hover.
 function loadingDot(code, index, classes) {
-  const resting = (name) => new RegExp(`(?:^|[\\s"'\`]|motion-safe:)(?:tw-)?animate-${name}(?![\\w-])`).test(classes);
+  // the important marker before the class keeps it a resting animation: !animate-bounce
+  const resting = (name) => new RegExp(`(?:^|[\\s"'\`]|motion-safe:)!?(?:tw-)?animate-${name}(?![\\w-])`).test(classes);
   if(resting("bounce")) {
     return true;
   }
@@ -958,7 +961,10 @@ function loadingDot(code, index, classes) {
   // the first dot of the group has no delay, the next one is the same dot with one
   const end = index + classes.length;
   const next = /["'`][^"'`\n]*\banimate-pulse\b[^"'`\n]*["'`]/.exec(code.slice(end, end + 400));
-  const bare = (text) => text.slice(1, -1).replace(delay, " ").trim().split(/\s+/).sort().join(" ");
+  // the whole delay class goes, with the tw- prefix and motion-safe:, which applies whenever the pulse
+  // runs: motion-safe:tw-[animation-delay:150ms]. A hover:, md: or before: delay isn't always the dot's
+  const delayClass = /^(?:motion-safe:)?!?(?:tw-)?\[animation-delay:[^\]\s]*\]!?$/;
+  const bare = (text) => text.slice(1, -1).split(/\s+/).filter((c) => c && !delayClass.test(c)).sort().join(" ");
 
   return Boolean(next) && delay.test(next[0]) && bare(next[0]) === bare(classes);
 }
@@ -1028,7 +1034,8 @@ function tagEnd(text, from, onExpression) {
   return end === -1 ? text.indexOf(">", from) : end;
 }
 
-const HIDDEN_CLASS = /(?:^|\s)(?:sr-only|visually-hidden|visuallyhidden)(?=\s|$)/;
+// Tailwind's sr-only takes the tw- prefix too, as in Bitwarden's tw-sr-only
+const HIDDEN_CLASS = /(?:^|\s)(?:(?:tw-)?sr-only|visually-hidden|visuallyhidden)(?=\s|$)/;
 const VOID_TAG = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
 const CHARACTER_REFERENCE = /&(?:#(\d{1,7})|#[xX]([\da-fA-F]{1,6})|([A-Za-z][A-Za-z\d]*));/y;
 // Named references that stand for a letter: Latin with a diacritic (&eacute;, &Lstrok;),
@@ -1427,8 +1434,9 @@ function isClassCard(name, attributes) {
   if (value === undefined) return false;
   const classes = value.split(/\s+/).filter((c) => c && !c.includes(":"));
   if (classes.includes("card")) return true;
-  // Tailwind's tw- prefix (tw-rounded-xl tw-border tw-shadow) draws the same box
-  const utils = classes.map((c) => c.replace(/^tw-/, ""));
+  // Tailwind's tw- prefix (tw-rounded-xl tw-border tw-shadow) draws the same box, and so does
+  // the important marker on either side (!rounded-xl, border!)
+  const utils = classes.map((c) => c.replace(/^!?(?:tw-)?/, "").replace(/!$/, ""));
 
   return utils.some((c) => /^rounded(?:-|$)/.test(c) && c !== "rounded-full" && c !== "rounded-none")
     && utils.some((c) => c === "border" || c === "ring-1")
@@ -2736,12 +2744,38 @@ function isInteractionVariant(variant) {
 
 // The classes of a list that apply at rest, without the ones behind an interaction variant.
 function restingClasses(classes) {
-  const ret = classes.split(/[\s"'`,]+/).filter((cls) => {
+  const ret = classes.split(/[\s"'`]+/).flatMap(splitClassCommas).filter((cls) => {
     const variants = cls.match(/\[[^\][]*\]:|(?<![\w\/-])[\w\/-]+:/g) ?? [];
     return !variants.some(isInteractionVariant);
   });
 
   return ret.join(" ");
+}
+
+// Split a class token at the commas between cn() arguments; a comma inside an arbitrary value,
+// bg-[rgb(97,43,211)]/10 or grid-cols-[repeat(2,[col]_1fr)], is part of the class.
+function splitClassCommas(token) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for(let i = 0; i < token.length; i++) {
+    if(token[i] === "[") {
+      depth++;
+    }
+
+    if(token[i] === "]" && depth > 0) {
+      depth--;
+    }
+
+    if(token[i] === "," && depth === 0) {
+      parts.push(token.slice(start, i));
+      start = i + 1;
+    }
+  }
+
+  parts.push(token.slice(start));
+
+  return parts;
 }
 
 function splitCssValue(value, separator) {
@@ -2859,11 +2893,15 @@ function motionLoops(code, file) {
 }
 
 // A pulse inside markup that only renders while something loads: {isLoading && (<div>...</div>)},
-// {#if loading} in Svelte or v-if="isFetching" in Vue. The flag reads like pulsesWhileLoading's,
-// and the block must still be open at the pulse, so an element after it does not count.
+// {#if loading} in Svelte, v-if="isFetching" in Vue, or *ngIf="loading" and @if (isLoading()) { in
+// Angular. The flag reads like pulsesWhileLoading's, and the block must still be open at the pulse,
+// so an element after it does not count.
 function insideLoadingBlock(code, index) {
-  const refs = String.raw`(?:!?[A-Za-z_$][\w$.]*\s*&&\s*)*([A-Za-z_$][\w$.]*)`;
-  const vueIf = String.raw`(?<![\w-])v-if\s*=\s*["']\s*${refs}\s*["']`;
+  // an Angular signal is read by calling it, ready() && isLoading(), and an observable through the
+  // async pipe, which can name its value: loading$ | async as pending
+  const refs = String.raw`(?:!?[A-Za-z_$][\w$.]*(?:\(\s*\))?\s*&&\s*)*([A-Za-z_$][\w$.]*)`;
+  const ngRead = String.raw`(?:\(\s*\))?(?:\s*\|\s*async(?:\s+as\s+[A-Za-z_$][\w$]*)?)?`;
+  const vueIf = String.raw`(?<![\w-])(?:v-if|\*ngIf)\s*=\s*["']\s*${refs}${ngRead}\s*(?:;[^"']*)?["']`;
   // a v-if after the class on the pulse's own element
   const own = ownerTag(code, index);
   const ownIf = own && new RegExp(vueIf).exec(own);
@@ -2873,19 +2911,49 @@ function insideLoadingBlock(code, index) {
 
   const from = Math.max(0, index - 1500);
   const back = code.slice(from, index);
-  const guard = new RegExp(String.raw`\{\s*${refs}\s*(?:&&|\?)\s*\(?\s*(?=<[A-Za-z>])|\{#if\s+${refs}\s*\}|<[A-Za-z][\w.:-]*\s[^<>]*?${vueIf}`, "g");
+  const guard = new RegExp(String.raw`\{\s*${refs}\s*(?:&&|\?)\s*\(?\s*(?=<[A-Za-z>])|\{#if\s+${refs}\s*\}|<[A-Za-z][\w.:-]*\s[^<>]*?${vueIf}|@if\s*\(\s*${refs}${ngRead}\s*(?:;[^()]*)?\)\s*\{`, "g");
   for(const m of back.matchAll(guard)) {
-    if(!isLoadingFlag(m[1] ?? m[2] ?? m[3])) {
+    if(!isLoadingFlag(m[1] ?? m[2] ?? m[3] ?? m[4])) {
       continue;
     }
 
     const start = from + m.index;
-    if(m[2] ? svelteBlockOpen(code, start + m[0].length, index) : tagOpenAt(code, m[1] ? start + m[0].length : start, index)) {
+    if(loadingBlockOpen(code, m, start, index)) {
       return true;
     }
   }
 
   return false;
+}
+
+// Whether the loading block that insideLoadingBlock's guard `m` opens at `start` is still open at `index`
+function loadingBlockOpen(code, m, start, index) {
+  const body = start + m[0].length;
+  if(m[2]) {
+    return svelteBlockOpen(code, body, index);
+  }
+
+  if(m[4]) {
+    return angularBlockOpen(code, body, index);
+  }
+
+  return tagOpenAt(code, m[1] ? body : start, index);
+}
+
+// An Angular @if block ends at its closing brace; } @else { closes it too, and {{ }} interpolations balance
+function angularBlockOpen(code, from, index) {
+  let depth = 0;
+  for(let i = from; i < index; i++) {
+    if(code[i] === "{") {
+      depth++;
+    }
+
+    if(code[i] === "}" && --depth < 0) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 // A pulse class switched on by a loading flag after it: { "animate-pulse": isLoading } in clsx, cn,
@@ -2988,7 +3056,7 @@ function isSkeletonFile(file) {
 const SKELETON_BG = /(?<![\w-])(?:tw-)?bg-(?:(?:n-)?(?:gray|slate|zinc|neutral|stone|muted|accent)(?:-\d+)?|base-\d+|primary\/\d+)(?![\w-])/i;
 // cal.com's light gray bg-emphasis token, only as a whole class of its own: hover:bg-emphasis,
 // bg-emphasis-red and bg-[url(/bg-emphasis.svg)] do not count.
-const SKELETON_TOKEN = /(?<![^\s"'`])bg-emphasis(?![^\s"'`])/;
+const SKELETON_TOKEN = /(?<![^\s"'`])(?:tw-)?bg-emphasis(?![^\s"'`])/;
 
 function hasSkeletonBg(text) {
   return SKELETON_BG.test(text) || SKELETON_TOKEN.test(text);
@@ -3233,8 +3301,12 @@ function insideRanges(ranges, index) {
 }
 
 // The dot in <RadioGroup.Indicator> or <DropdownMenu.ItemIndicator> is the control's selected mark,
-// and the knob of <Switch.Thumb> or <Slider.Thumb> is the control itself.
+// and the knob of <Switch.Thumb> or <Slider.Thumb>, or of a plain switch (slidingThumb), is the control itself.
 function insideSelectionIndicator(code, index) {
+  if(slidingThumb(code, index)) {
+    return true;
+  }
+
   const before = code.slice(Math.max(0, index - 1000), index);
   const open = [...before.matchAll(/<([A-Za-z][\w.]*)/g)].filter((m) => /Radio[\w.]*Indicator$|^(?:[\w.]*(?:Menu|Select|Listbox|Combobox)[\w.]*)?ItemIndicator$|(?:Switch|Slider)[\w.]*(?:Thumb|Track)$/.test(m[1])).pop();
   if(!open) {
@@ -3247,6 +3319,33 @@ function insideSelectionIndicator(code, index) {
   }
 
   return before[end - 1] !== "/" && !before.includes(`</${open[1]}`, end);
+}
+
+// A hand-written switch knob moves between two translate-x positions, one when on and one when off:
+// on ? "translate-x-5" : "translate-x-0", or data-[state=checked]:translate-x-4. A dot centered with
+// -translate-x-1/2 has only the one. Only the element's own class attributes count, and a translate
+// aimed at a child, a breakpoint or a hover is not a switch state.
+function slidingThumb(code, index) {
+  const tag = ownerTag(code, index);
+  if(!tag) {
+    return false;
+  }
+
+  let classes = "";
+  for(const attr of tag.matchAll(TAG_ATTRIBUTE)) {
+    if(/^(?:class|className|(?::|v-bind:)class|\[(?:class|ngClass)\])$/.test(attr[1])) {
+      classes += ` ${attr[0]}`;
+    }
+  }
+
+  const moves = new Set();
+  for(const m of ownElementClasses(classes).matchAll(/(?<![^\s"'`{(,])((?:[^\s"'`:]+:)*)!?(-?(?:tw-)?translate-x-(?:\[[^\]\s"'`]+\]|[\w./]+))/g)) {
+    if(!/(?:^|:)@?(?:sm|md|lg|xl|2xl|max-[^:]+|min-[^:]+|hover|focus(?:-visible|-within)?|active|group-hover|peer-hover)(?:\/[\w-]+)?:/.test(m[1])) {
+      moves.add(m[2].replace(/^-/, ""));
+    }
+  }
+
+  return moves.size >= 2;
 }
 
 // A function that says whether an index sits inside a table header element: the nearest <thead>
@@ -5044,15 +5143,17 @@ const TW_SIDE_WIDTH = /^(?:(?:sm|md|lg|xl|2xl|dark):)*border-([lrtbse])-(?:(\d{1
 const TW_SIDE_COLOR = new RegExp(String.raw`^(?:(?:sm|md|lg|xl|2xl|dark):)*border(?:-([lrtbse]))?-(?:${TW_HUE}(?:-\d{2,3})?(?:\/\d+)?|\[([^\]]+)\])$`);
 const CHAKRA_HUE = new RegExp(`^${TW_HUE}$`);
 const EDGE_QUIET_TAG = /^(?:blockquote|q|td|th|tr|thead|tbody|table|li|ol|ul|a|Link|NavLink|NuxtLink|RouterLink|router-link|nuxt-link|button|Button|input|textarea|select|hr|nav|[\w.]*(?:Alert|Callout|Toast|Admonition|Tab|NavItem|MenuItem|Quote|Timeline)[\w.]*)$/;
-// a tw- prefix (tw-border-l-4) is the same utility; it sits after any variants
+// a tw- prefix (tw-border-l-4) is the same utility; it sits after any variants.
+// The important marker on either side (!border-l-4, border-l-4!) doesn't change it either
 function bareTailwindTokens(tokens) {
-  return tokens.map((t) => t.replace(/^((?:[\w-]+:)*!?)tw-/, "$1"));
+  return tokens.map((t) => t.replace(/^((?:[\w-]+:)*)!?(?:tw-)?/, "$1").replace(/!$/, ""));
 }
 
 // The Tailwind width class of a thick, hued one-side border, or null.
 function tailwindStripe(tokens) {
   const widths = tokens.map((t) => TW_SIDE_WIDTH.exec(t)).filter((w) => w && (w[2] ? Number(w[2]) >= 3 : cssPixels(w[3] + w[4]) >= 3));
-  if (widths.length !== 1) {
+  // two widths on one side (border-l-4 !border-l-8) are still one stripe
+  if (new Set(widths.map((w) => w[1])).size !== 1) {
     return null;
   }
 
@@ -5620,7 +5721,7 @@ const rules = [
       // bg-gradient-x is something else. bg-linear-, bg-radial and bg-conic are Tailwind v4.
       // Prettier breaks a long template literal at a ${, so its first line can end there with no closing
       // quote: the classes before the first ${ are read, never the expression after it.
-      const gradientClass = String.raw`(?<![\w-])-?(?:tw-)?bg-(?:gradient-to-(?:[trbl]{1,2}|[xy])(?=[\s"'\x60]|$)|linear-|(?:radial|conic)(?=[-/!\s"'\x60]))`;
+      const gradientClass = String.raw`(?<![\w-])-?(?:tw-)?bg-(?:gradient-to-(?:[trbl]{1,2}|[xy])!?(?=[\s"'\x60]|$)|linear-|(?:radial|conic)(?=[-/!\s"'\x60]))`;
       const templateHead = String.raw`(?:[^\x60\n$]|\$(?!\{)){0,300}`;
       for (const m of matches(new RegExp(String.raw`["'\x60][^"'\x60\n]*${gradientClass}[^"'\x60\n]*["'\x60]|\x60${templateHead}${gradientClass}${templateHead}\$\{`), code)) {
         twCalls ??= tailwindCallScopes(code);
@@ -5854,12 +5955,15 @@ const rules = [
         return twCssAccent.test(value.replace(/!important/i, "").trim());
       };
       const twAccent = (text) => {
-        const tw = /(?<![\w-])(?:[\w-]+:){0,8}(?:tw-)?bg-(?:(?:indigo|violet|purple)-[5-7]00|\[(#[\da-fA-F]{3,8}|(?:rgba?|hsla?|oklch)\([^\]\s]+\))\])(?![\w-])/.exec(text);
-        if(!tw || (tw[1] && !accent(tw[1].replace(/_/g, " ")))) return null;
+        if(/(?<![\w-])(?:tw-)?(?:bg-(?:gradient|linear|radial|conic)|from|via|to)-|(?<![\w-])(?:tw-)?blur-/.test(text)) {
+          return null;
+        }
 
-        if(/(?<![\w-])(?:tw-)?(?:bg-(?:gradient|linear|radial|conic)|from|via|to)-|(?<![\w-])(?:tw-)?blur-/.test(text)) return null;
+        // the first accent color, past a neutral one before it: bg-[#111] hover:bg-[#4f46e5]
+        const tw = [...matches(/(?<![\w-])(?:[\w-]+:){0,8}(?:tw-)?bg-(?:(?:indigo|violet|purple)-[5-7]00|\[(#[\da-fA-F]{3,8}|(?:rgba?|hsla?|oklch)\([^\][\s]+\))\])(?![\w-])/, text)]
+          .find((m) => !m[1] || accent(m[1].replace(/_/g, " ")));
 
-        return tw;
+        return tw ?? null;
       };
       const hits = [];
       // The accent tokens: --primary, --accent, --brand, --main, --color-primary, --primary-600 ...
@@ -5970,7 +6074,8 @@ const rules = [
           return end === -1 || end >= at;
         };
 
-        for (const m of matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, inline)) {
+        // a double-quoted class list on a button runs past 300 characters with responsive variants
+        for (const m of matches(/"(?<=\bclass(?:Name)?=\{?")[^"\n]{0,1000}"|"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`/, inline)) {
           const tw = twAccent(m[0]);
           if (!tw) continue;
           let isAction = /(?<![\w-])(?:btn|button)(?![\w])/.test(m[0]);
@@ -7689,10 +7794,11 @@ const rules = [
       const found = [...matches(/\bonHoverIn\b|\bon(?:[Mm]ouse|[Pp]ointer)(?:[Ee]nter|[Oo]ver)\b|[@:](?:mouse|pointer)(?:enter|over)\b|\((?:mouse|pointer)(?:enter|over)\)|:hover\b|@HostListener\(\s*(["'])(?:mouse|pointer)(?:enter|over)\1|\baddEventListener\(\s*(["'`])(?:mouse|pointer)(?:enter|over)\2/, code)].map((m) => m.index);
       // The hidden half is as often a transform as an opacity: the card sits low (translate-y-2),
       // small (scale-95) or tilted (rotate-6) until hover (#499).
-      const hidden = /(?:^|\s)(?:opacity-0|hidden|invisible|translate-[xy]-(?!0(?:\.0+)?(?=\s|$))\S+|scale-(?!100\b)\S+|rotate-(?!0\b)\S+)(?=\s|$)/;
+      // Both sides read the tw- prefix and the ! modifier, before the class (v3) or after it (v4)
+      const hidden = /(?:^|\s)(?!!(?:hidden|invisible)(?![\w-]))!?(?:tw-)?(?:opacity-0|hidden|invisible|translate-[xy]-(?!0(?:\.0+)?(?=[\s!]|$))[^\s!]+|scale-(?!100\b)[^\s!]+|rotate-(?!0\b)[^\s!]+)!?(?=\s|$)/;
       // A hover reveal is as often a transform as an opacity: the card lifts (translate-y-0),
       // grows (scale-100) or straightens (rotate-0) back into place (#499).
-      const revealed = /(?:^|\s)(?:[\w./-]+:)*(?:(?:group|peer)-)?hover(?:\/[\w-]+)?(?::[\w./-]+)*?:(?:opacity-100|block|inline-block|flex|inline-flex|grid|inline-grid|visible|translate-[xy]-(?:0(?:\.0+)?|\[0(?:px|rem|em|%)?\])|scale-100|rotate-0)(?=\s|$)/;
+      const revealed = /(?:^|\s)(?:[\w./-]+:)*(?:(?:group|peer)-)?hover(?:\/[\w-]+)?(?::[\w./-]+)*?:!?(?:tw-)?(?:opacity-100|block|inline-block|flex|inline-flex|grid|inline-grid|visible|translate-[xy]-(?:0(?:\.0+)?|\[0(?:px|rem|em|%)?\])|scale-100|rotate-0)!?(?=\s|$)/;
       // A class expression is read as one scope: the strings of a quoted attribute, or the whole
       // `{...}` expression, so `className={cn("opacity-0", "group-hover:opacity-100")}` and a template
       // literal `className={`opacity-0 group-hover:opacity-100`}` report too (#1423). Quotes are
@@ -7706,8 +7812,8 @@ const rules = [
         if (!hidden.test(classes) || !revealed.test(classes)) return false;
         // A translate on one axis is not reset by the other: translate-y-2 with
         // group-hover:translate-x-0 still sits low (#499 review).
-        const hiddenAxes = [...classes.matchAll(/(?:^|\s)translate-([xy])-(?!0(?:\.0+)?(?:\s|$))/g)].map((a) => a[1]);
-        const shownAxes = [...classes.matchAll(/(?:^|\s)(?:(?:group|peer)-)?hover(?:\/[\w-]+)?(?::[\w./-]+)*?:translate-([xy])-(?:0(?:\.0+)?|\[0(?:px|rem|em|%)?\]|full)/g)].map((a) => a[1]);
+        const hiddenAxes = [...classes.matchAll(/(?:^|\s)!?(?:tw-)?translate-([xy])-(?!0(?:\.0+)?(?:[\s!]|$))/g)].map((a) => a[1]);
+        const shownAxes = [...classes.matchAll(/(?:^|\s)(?:(?:group|peer)-)?hover(?:\/[\w-]+)?(?::[\w./-]+)*?:!?(?:tw-)?translate-([xy])-(?:0(?:\.0+)?|\[0(?:px|rem|em|%)?\]|full)/g)].map((a) => a[1]);
         return !hiddenAxes.length || hiddenAxes.every((axis) => shownAxes.includes(axis));
       };
       // The `[? index, : index, else end]` of the first ternary in `text`, skipping strings,
@@ -8420,7 +8526,7 @@ const rules = [
         const tinted =
           // primary is a wash below half opacity; bg-primary/90 is the brand color itself, like bg-blue-500/50
           /(?<![\w-])(?:tw-)?bg-(?:[a-z]+-(?:50|100)|[a-z]+(?:-\d{3})?\/(?:5|10|15|20)|primary\/(?:[1-9]|[1-4]\d)|accent)(?![\w-])/.test(atRest) ||
-          /(?<![\w-])bg-\[[^\]\s"'`]+\]\/(?:5|10|15|20)(?![\w-])/.test(atRest);
+          /(?<![\w-])(?:tw-)?bg-\[[^\][\s"'`]+\]\/(?:5|10|15|20)(?![\w-])/.test(atRest);
         if (!tinted) return false;
         // 32-56px is the size-8..size-14 band, as the native branches read 28-56.
         // Height and width that differ draw a pill or a bar, not a tile: h-9 w-36, h-10 w-8.
@@ -8636,7 +8742,10 @@ const rules = [
       // its start (content: "I'm"; @apply font-['Inter'] ...) does not hold its classes.
       // Prettier breaks a long template literal at a ${, so its first line can end there with no closing
       // backtick: the classes before the first ${ are read, never the expression after it.
-      const classStrings = [...matches(/"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`|`(?:[^`\n$]|\$(?!\{)){0,300}\$\{/, code)];
+      // A blob drawn with before: and after: variants, like create-next-app's glow, runs past 300 characters
+      // in its double-quoted class attribute. A template literal keeps the shorter cap, so a long one is not
+      // read through its ${...} expressions.
+      const classStrings = [...matches(/(?<=\bclass(?:Name)?=)"[^"\n]{0,1000}"|"[^"\n]{0,300}"|'[^'\n]{0,300}'|`[^`\n]{0,300}`|`(?:[^`\n$]|\$(?!\{)){0,300}\$\{/, code)];
       let before = -1;
       const applyLines = [...applyDirectives(code, stack)].filter((a) => {
         while (before + 1 < classStrings.length && classStrings[before + 1].index < a.index) before++;
@@ -8772,9 +8881,9 @@ const rules = [
     stacks: ["js", "web", "css"],
     message: "Transition on every property (first use in this file).",
     fix: "Name the properties: transition-colors, or transition-[transform,opacity]. Never animate width, height, top, or left.",
-    find({ code: source }) {
-      // !important doesn't change what a shorthand animates, so blank it (same length) and `.3s ease !important` still ends a timing-only value
-      const code = source.replace(/!\s*important\b/gi, (imp) => imp.replace(/[^\n]/g, " "));
+    find({ code }) {
+      // !important doesn't change what a shorthand animates, so blank it (same length) when matching `re` so `.3s ease !important` still ends a timing-only value, while keeping `code` intact for !important override precedence checks.
+      const matchCode = code.replace(/!\s*important\b/gi, (imp) => imp.replace(/[^\n]/g, " "));
       // Reported once per file: it is usually a habit, not a one-off.
       // `all` may sit anywhere in the list, not just first:
       // `transition: color .2s, all .3s` counts, but a property name that
@@ -8799,8 +8908,343 @@ const rules = [
       // `_?` covers Tailwind's underscore-for-space escape, as in
       // `transition-[color,_all]`. Every step is bounded by the 500-character
       // value, so an unclosed `transition-[` cannot scan to the end of the file.
-      const first = matches(/(?<![\w-])(?:tw-)?transition-all(?![\w-])|(?<![\w-])(?:tw-)?transition-\[(?=[^\]\s"'`]{1,500}\])(?=[^\]\s"'`]{0,500}?(?<![^,\[])_?all_?(?=[,\]]))[^\]\s"'`]{1,500}\]|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition(?:-property|Property)?\1\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)[^;{}"'`<>]{0,1000}?(?<![\w-])all(?![\w-])|(?<![\w$-])(["']?)transition\2\s*:\s*["'`]?\s*(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)\s+)*(?!0*\.?0+m?s\b)\d*\.?\d+m?s\b(?:\s+(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)|\d*\.?\d+m?s\b))*\s*(?=[,;}"'`\n]|$)|\btransitions\s*\.\s*create\s*\(\s*(?:\)|(["'`])all\3(?=\s*[,)])|\[(?:[^\]]{0,500}?,)?\s*(["'`])all\4(?=\s*[,\]])[^\]]{0,500}?\](?=\s*[,)]))/, code).next();
-      return first.done ? [] : [first.value.index];
+      // A zero-duration shorthand (`transition: 0s`, `transition: all 0s`,
+      // `transition: all 0ms ease 200ms`) snaps without animating, like a 0s
+      // animation in reduced-motion; bare `transition: all` and longhand
+      // `transition-property: all` still report.
+      const re = /(?<![\w-])(?:tw-)?transition-all(?![\w-])|(?<![\w-])(?:tw-)?transition-\[(?=[^\]\s"'`]{1,500}\])(?=[^\]\s"'`]{0,500}?(?<![^,\[])_?all_?(?=[,\]]))[^\]\s"'`]{1,500}\]|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition(?:-property|Property)?\1\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)[^;{}"'`<>]{0,1000}?(?<![\w-])all(?![\w-])|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition\2\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)\s*(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)\s+)*\d*\.?\d+m?s\b(?:\s+(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)|\d*\.?\d+m?s\b))*\s*(?=[,;}"'`\n]|$)|\btransitions\s*\.\s*create\s*\(\s*(?:\)|(["'`])all\3(?=\s*[,)])|\[(?:[^\]]{0,500}?,)?\s*(["'`])all\4(?=\s*[,\]])[^\]]{0,500}?\](?=\s*[,)]))/,
+        shorthandHead = /^(?:-(?:webkit|moz|ms|o)-)?(["']?)transition\1\s*(?:=\s*(\{\s*)?(["'`])|:\s*(["'`])?)/,
+        timingWord = /^(?:ease(?:-in-out|-in|-out)?|linear|step-start|step-end|cubic-bezier|steps|allow-discrete|normal)$/i,
+        dynamicWord = /^(?:var|calc|min|max|clamp|env)$/i,
+        timeToken = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?m?s$/i,
+        zeroTime = /^[+-]?(?:0+(?:\.0*)?|\.0+)(?:e[+-]?\d+)?m?s$/i,
+        zeroDur = /^[+-]?(?:0+(?:\.0*)?|\.0+)(?:e[+-]?\d+)?(?:m?s)?$/i,
+        unitlessNum = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+      const readShorthandValue = (start, quote, jsxAttr) => {
+        if (quote) {
+          for (let i = start; i < code.length; i++) {
+            const c = code[i];
+            if (!jsxAttr && c === "\\") { i++; continue; }
+            if (quote === "`" && c === "$" && code[i + 1] === "{") return { value: null, end: i };
+            if (c === quote) {
+              const end = i + 1;
+              if (!jsxAttr) {
+                let j = end;
+                while (j < code.length && /\s/.test(code[j])) j++;
+                if (j < code.length && "+.?|&".includes(code[j])) return { value: null, end };
+              }
+              return { value: code.slice(start, i), end };
+            }
+            if (!jsxAttr && quote !== "`" && c === "\n") return { value: code.slice(start, i), end: i };
+          }
+          return { value: code.slice(start), end: code.length };
+        }
+        let i = start;
+        while (i < code.length) {
+          const c = code[i];
+          if (c === "$" && code[i + 1] === "{") return { value: null, end: i };
+          if (";{}\"'`<>:".includes(c)) break;
+          i++;
+        }
+        let end = i;
+        if (code[i] === ":") {
+          const tail = /(?:^|\s)[\w$-]+\s*$/.exec(code.slice(start, i));
+          if (tail) end = start + tail.index;
+        }
+        return { value: code.slice(start, end), end };
+      };
+      const analyzeShorthand = (value) => {
+        if (value === null) return { animates: true, allIndices: [], important: false };
+        const important = /!\s*important\s*$/i.test(value);
+        const allIndices = [];
+        let idx = 0;
+        for (const rawLayer of splitCssValue(value, ",")) {
+          const layer = rawLayer.replace(/\s*!\s*important\s*$/i, "").trim();
+          if (!layer) continue;
+          const flat = topLevelOnly(layer, "(");
+          const namesAll = /(?<![\w-])all(?![\w-])/i.test(flat);
+          const tokens = flat.trim().split(/\s+/).filter(Boolean);
+          const dynamic = /\b(?:var|calc|min|max|clamp|env)\s*\(/i.test(layer);
+          const firstTime = tokens.find((t) => timeToken.test(t));
+          const zero = firstTime !== undefined && zeroTime.test(firstTime);
+          const omittedProp = tokens.length > 0 && tokens.every((t) => timingWord.test(t) || timeToken.test(t) || dynamicWord.test(t));
+          if (namesAll) {
+            if (dynamic || !firstTime || !zero) return { animates: true, allIndices, important };
+            allIndices.push(idx);
+          } else if (dynamic && (/(?<![\w-])all(?![\w-])/i.test(layer) || omittedProp)) {
+            return { animates: true, allIndices, important };
+          } else if (!dynamic && firstTime && omittedProp) {
+            if (!zero) return { animates: true, allIndices, important };
+            allIndices.push(idx);
+          }
+          idx++;
+        }
+        return { animates: false, allIndices, important };
+      };
+      const hasDurationOverride = /transition(?:-duration|Duration)\b/i.test(code);
+      const readRestOfBlock = (start, mode, inlineQuote, stopOnShorthand) => {
+        const limit = code.length;
+        const keepDepth = mode === "jsx" ? 1 : 0;
+        const parts = [];
+        let segStart = start, depth = 0, q = "";
+        const flush = (end) => {
+          if (end > segStart) parts.push(code.slice(segStart, end));
+        };
+        for (let i = start; i < limit; i++) {
+          const c = code[i];
+          if (q) {
+            if (c === "\\" && !(mode === "jsx" && depth === 0 && q !== "`")) {
+              i++;
+              continue;
+            }
+            if (c === q) {
+              q = "";
+              if (mode === "css" && depth === 0) segStart = i + 1;
+            }
+            continue;
+          }
+          if (mode === "js-obj" && depth === 0 && (c === '"' || c === "'") &&
+              /^(["'])(?:-(?:webkit|moz|ms|o)-)?transition\1\s*:/i.test(code.slice(i, i + 48))) return null;
+          if (c === "/" && code[i + 1] === "*") {
+            if (depth <= keepDepth) { flush(i); parts.push(" "); }
+            const close = code.indexOf("*/", i + 2);
+            i = close === -1 ? limit - 1 : close + 1;
+            segStart = i + 1;
+            continue;
+          }
+          if (mode !== "css" && c === "/" && code[i + 1] === "/") {
+            if (depth <= keepDepth) { flush(i); parts.push("\n"); }
+            const nl = code.indexOf("\n", i + 2);
+            i = nl === -1 ? limit - 1 : nl;
+            segStart = i + 1;
+            continue;
+          }
+          if (depth === 0) {
+            if (mode === "jsx" && c === ">") { flush(i); return parts.join(""); }
+            if (mode === "css" && inlineQuote && c === inlineQuote) { flush(i); return parts.join(""); }
+            if (mode === "css" && c === "`") { flush(i); return parts.join(""); }
+            if (c === "}") { flush(i); return parts.join(""); }
+            if ((c === "t" || c === "T") && code.slice(i, i + 10).toLowerCase() === "transition") {
+              const prev = i > 0 ? code[i - 1] : "";
+              const wordStart = !prev || !/[\w$.-]/.test(prev)
+                || /(?:^|[^\w$-])-(?:webkit|moz|ms|o)-$/i.test(code.slice(Math.max(0, i - 10), i));
+              if (wordStart && /^["']?\s*[:=]/.test(code.slice(i + 10, i + 24))) {
+                if (stopOnShorthand) return null;
+                let end = i + 10;
+                while (end < limit && !";}".includes(code[end]) && !(inlineQuote && code[end] === inlineQuote)) end++;
+                if (/!\s*important\s*$/i.test(code.slice(i + 10, end))) return null;
+              }
+            }
+          }
+          if (c === "\"" || c === "'" || c === "`") {
+            if (mode === "css" && depth === 0) { flush(i); parts.push(" "); }
+            q = c;
+            continue;
+          }
+          if (c === "{") {
+            if (depth === keepDepth) flush(i);
+            depth++;
+            continue;
+          }
+          if (c === "}") {
+            depth--;
+            if (depth === keepDepth) {
+              parts.push(" ");
+              segStart = i + 1;
+            }
+            continue;
+          }
+        }
+        if (depth <= keepDepth) flush(limit);
+        return parts.join("");
+      };
+      const stripOuterQuotes = (raw) => {
+        const s = raw.trim();
+        if (s.length >= 2 && (s[0] === "\"" || s[0] === "'" || s[0] === "`") && s[s.length - 1] === s[0]) {
+          const q = s[0];
+          for (let i = 1; i < s.length - 1; i++) {
+            if (s[i] === "\\") { i++; continue; }
+            if (s[i] === q) return { text: s, quoted: "" };
+          }
+          return { text: s.slice(1, -1), quoted: q };
+        }
+        return { text: s, quoted: "" };
+      };
+      const readBeforeInBlock = (beforePos, inlineQuote) => {
+        const floor = 0;
+        let depth = 0, q = "", blockStart = floor;
+        for (let i = beforePos - 1; i >= floor; i--) {
+          const c = code[i];
+          if (q) {
+            if (c === q && (i === 0 || code[i - 1] !== "\\")) q = "";
+            continue;
+          }
+          if (c === "\"" || c === "'" || c === "`") {
+            if (depth === 0 && (c === "`" || (inlineQuote && c === inlineQuote))) {
+              blockStart = i + 1;
+              break;
+            }
+            q = c;
+            continue;
+          }
+          if (c === "}") { depth++; continue; }
+          if (c === "{") {
+            if (depth === 0) { blockStart = i + 1; break; }
+            depth--;
+          }
+        }
+        const slice = code.slice(blockStart, beforePos);
+        const parts = [];
+        let segStart = 0;
+        depth = 0;
+        q = "";
+        for (let i = 0; i < slice.length; i++) {
+          const c = slice[i];
+          if (q) {
+            if (c === "\\") { i++; continue; }
+            if (c === q) {
+              q = "";
+              if (depth === 0) segStart = i + 1;
+            }
+            continue;
+          }
+          if (c === "/" && slice[i + 1] === "*") {
+            if (depth === 0 && i > segStart) parts.push(slice.slice(segStart, i));
+            const close = slice.indexOf("*/", i + 2);
+            i = close === -1 ? slice.length - 1 : close + 1;
+            segStart = i + 1;
+            continue;
+          }
+          if (c === "\"" || c === "'" || c === "`") {
+            if (depth === 0 && i > segStart) { parts.push(slice.slice(segStart, i)); parts.push(" "); }
+            q = c;
+            continue;
+          }
+          if (c === "{") {
+            if (depth === 0 && i > segStart) parts.push(slice.slice(segStart, i));
+            depth++;
+            continue;
+          }
+          if (c === "}") {
+            depth = Math.max(0, depth - 1);
+            if (depth === 0) { parts.push(" "); segStart = i + 1; }
+          }
+        }
+        if (depth === 0 && slice.length > segStart) parts.push(slice.slice(segStart));
+        return parts.join("");
+      };
+      const overriddenInBlock = (beforePos, start, allIndices, shorthandImportant, mode, inlineQuote) => {
+        if (!hasDurationOverride || allIndices.length === 0 || mode === "js-assign") return false;
+        const rest = readRestOfBlock(start, mode, inlineQuote, !shorthandImportant);
+        if (rest === null) return false;
+        const parsePropertyAll = (clean, quoted) => {
+          if (mode !== "css" && !quoted) return null;
+          if (/^(?:initial|unset)$/i.test(clean)) return [0];
+          const next = [];
+          let i = 0;
+          for (const p of splitCssValue(clean, ",")) {
+            const t = p.trim();
+            if (!t) continue;
+            if (/(?<![\w-])all(?![\w-])/i.test(t) || /\b(?:var|env)\s*\(/i.test(t) || ((mode === "css" || quoted === "`") && t.includes("${"))) next.push(i);
+            i++;
+          }
+          return next;
+        };
+        const entries = [];
+        if (mode === "js-obj") {
+          const pairRe = /^\s*(["']?)(?:(?:-(?:webkit|moz|ms|o)-)?(transition(?:-duration|-property)?)|(?:(?:Webkit|Moz|Ms|O)T|t)(ransition(?:Duration|Property)?))\1\s*:\s*([\s\S]*)$/;
+          for (const item of splitCssValue(rest, ",")) {
+            const p = pairRe.exec(item);
+            if (p) entries.push([(p[2] || `t${p[3]}`).toLowerCase(), stripOuterQuotes(p[4])]);
+          }
+        } else {
+          const declRe = mode === "css"
+            ? /(?:^|[;{}])\s*(?:-(?:webkit|moz|ms|o)-)?(transition(?:-duration|-property)?)\s*:\s*([^;]*)/gi
+            : /(?<![\w$-])(transition(?:Duration|Property)?)\s*=\s*(?:\{\s*([^}]*)\s*\}|"([^"]*)"|'([^']*)')/g;
+          for (const d of matches(declRe, rest)) {
+            const val = mode === "jsx"
+              ? (d[2] !== undefined ? stripOuterQuotes(d[2]) : { text: d[3] ?? d[4] ?? "", quoted: d[3] !== undefined ? "\"" : "'" })
+              : { text: d[2].trim(), quoted: "" };
+            entries.push([d[1].toLowerCase(), val]);
+          }
+        }
+        let activeAll = allIndices.slice(), lastDurs = null;
+        let propImp = shorthandImportant, durImp = shorthandImportant;
+        if (mode === "css" && !shorthandImportant) {
+          const prior = readBeforeInBlock(beforePos, inlineQuote);
+          const priorRe = /(?:^|[;{}])\s*(?:-(?:webkit|moz|ms|o)-)?(transition(?:-duration|-property)?)\s*:\s*([^;]*)/gi;
+          for (const d of matches(priorRe, prior)) {
+            const prop = d[1].toLowerCase();
+            const text = d[2].trim();
+            if (!/!\s*important\s*$/i.test(text)) continue;
+            const clean = text.replace(/\s*!\s*important\s*$/i, "").trim();
+            if (prop === "transition") {
+              return false;
+            }
+            if (prop === "transition-property") {
+              activeAll = parsePropertyAll(clean, "");
+              propImp = true;
+            } else {
+              if (clean.includes("${")) {
+                lastDurs = ["__dynamic__"];
+              } else {
+                const durs = splitCssValue(clean, ",").map((s) => s.trim()).filter(Boolean);
+                if (durs.some((s) => unitlessNum.test(s))) continue;
+                lastDurs = durs.length === 0 ? ["__dynamic__"] : durs;
+              }
+              durImp = true;
+            }
+          }
+        }
+        for (const [prop, { text, quoted }] of entries) {
+          const isImp = /!\s*important\s*$/i.test(text);
+          const clean = text.replace(/\s*!\s*important\s*$/i, "").trim();
+          if (prop === "transition") {
+            if (isImp || (!propImp && !durImp)) return false;
+            if (!propImp && !/(?<![\w-])all(?![\w-])/i.test(clean)) activeAll = [];
+            continue;
+          }
+          if (prop === "transition-property" || prop === "transitionproperty") {
+            if (!isImp && propImp) continue;
+            activeAll = parsePropertyAll(clean, quoted);
+            if (isImp) propImp = true;
+          } else {
+            if (!isImp && durImp) continue;
+            if ((quoted === "`" || mode === "css" || !quoted) && clean.includes("${")) {
+              lastDurs = ["__dynamic__"];
+            } else {
+              const durs = splitCssValue(clean, ",").map((s) => s.trim()).filter(Boolean);
+              if (mode === "css" && durs.some((s) => unitlessNum.test(s))) continue;
+              lastDurs = durs.length === 0 ? ["__dynamic__"] : durs;
+            }
+            if (isImp) durImp = true;
+          }
+        }
+        if (!lastDurs) return false;
+        if (activeAll === null) return lastDurs.some((duration) => !zeroDur.test(duration));
+        return activeAll.some((i) => !zeroDur.test(lastDurs[i % lastDurs.length]));
+      };
+      for (const m of matches(re, matchCode)) {
+        const head = shorthandHead.exec(m[0]);
+        if (!head) return [m.index];
+        const quote = head[3] || head[4] || "";
+        const isEq = !head[0].includes(":");
+        const isAssign = isEq && m.index > 0 && code[m.index - 1] === ".";
+        const jsxAttr = isEq && !head[2] && !isAssign;
+        const mode = isAssign ? "js-assign" : isEq ? "jsx" : quote ? "js-obj" : "css";
+        const inlineQuote = mode === "css"
+          ? (/\bstyle\s*=\s*(["'])[^"']*$/i.exec(code.slice(Math.max(0, m.index - 200), m.index))?.[1] || "")
+          : "";
+        const { value, end } = readShorthandValue(m.index + head[0].length, quote, jsxAttr);
+        const { animates, allIndices, important } = analyzeShorthand(value);
+        let blockStart = end;
+        if (head[2]) {
+          while (blockStart < code.length && /\s/.test(code[blockStart])) blockStart++;
+          if (code[blockStart] === "}") blockStart++;
+        }
+        if (animates || overriddenInBlock(m.index, blockStart, allIndices, important, mode, inlineQuote)) return [m.index];
+      }
+      return [];
     },
   },
   {
@@ -8890,7 +9334,7 @@ const rules = [
       if (stack !== "css") {
         let calls;
         const callState = { next: 0 };
-        for (const m of matches(new RegExp(String.raw`["'\`][^"'\`\n]*(?<![\w-])animate-(?:(?:pulse|ping|bounce)(?![\w%-])|${ARBITRARY_LOOP})[^"'\`\n]*["'\`]`), code)) {
+        for (const m of matches(new RegExp(String.raw`["'\`][^"'\`\n]*(?<![\w-])(?:tw-)?animate-(?:(?:pulse|ping|bounce)(?![\w%-])|${ARBITRARY_LOOP})[^"'\`\n]*["'\`]`), code)) {
           calls ??= tailwindCallScopes(code);
           if (isSkeletonPulse(code, m, file, callHolding(calls, m.index, callState))) continue;
           // removing or looking up the class starts no loop: el.classList.remove("animate-pulse")
@@ -8901,7 +9345,7 @@ const rules = [
           hits.push(m.index);
         }
 
-        const classDirective = new RegExp(String.raw`(?<=[\s<])(?:class:|\[class\.)animate-(?:(?:pulse|ping|bounce)\b|${ARBITRARY_LOOP})`);
+        const classDirective = new RegExp(String.raw`(?<=[\s<])(?:class:|\[class\.)(?:tw-)?animate-(?:(?:pulse|ping|bounce)\b|${ARBITRARY_LOOP})`);
         for(const m of matches(classDirective, code)) {
           if(isSkeletonPulse(code, m, file)) continue;
 
@@ -8912,7 +9356,7 @@ const rules = [
       // is the same loop as animate-pulse in a className. A rule for a skeleton keeps
       // its pulse, and the skeleton shapes above stay quiet the same way.
       if (stack !== "dart" && stack !== "kotlin" && stack !== "swift") {
-        const applyLoop = new RegExp(String.raw`(?<![\w-])animate-(?:(?:pulse|ping|bounce)(?![\w%-])|${ARBITRARY_LOOP})`);
+        const applyLoop = new RegExp(String.raw`(?<![\w-])(?:tw-)?animate-(?:(?:pulse|ping|bounce)(?![\w%-])|${ARBITRARY_LOOP})`);
         for (const m of applyDirectives(code, stack)) {
           if (!applyLoop.test(m[0])) continue;
           if (isSkeletonPulse(code, m, file)) continue;
@@ -9435,7 +9879,7 @@ const rules = [
       // An app's download or install count is the same social proof in the bare numeric
       // branches: "1M+ downloads", "Over 500K installs" (#1189).
       // #1426: a bare 4.9/5 counts when stars, rating or reviews follow within a few words
-      const re = /\b(?:trusted|loved|used) by (?:over |more than )?[\d,.]+\s*[kKM]?\+?\s*(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients)\b|\bjoin (?:over |more than )?[\d,.]+\s*[kKM]?\+?\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|others|creators|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients)\b|\b(?:trusted|loved|used) by (?:the world(?:\\?['\u2019]|&(?:apos|rsquo|#0*39|#0*8217|#[xX]0*27|#[xX]0*2019);)s (?:best|leading|top)\s+(?:teams|companies|developers|users|customers|people|businesses|creators)\b|(?:thousands|millions) of (?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|creators)\b|teams\s+at\b|developers everywhere\b)|\bjoin (?:thousands|millions|hundreds) of (?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|creators)\b|\b(?:trusted|loved|used) by (?:millions|thousands|hundreds|billions)\b|\b[\d,.]+\s*(?:[kK]|[mM])\+?\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients|downloads|installs)\b|\b[\d,.]+\+\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients|downloads|installs)\b|\b\d+(?:\.\d+)?(?:\s?[x×]|\s+times) (?:faster|better|more productive|cheaper)\b|(?:\bup\s+to\s+|(?<![\w.-])(?:(?:\d+(?:\.\d+)?|\.\d+)[ \t]*-[ \t]*)?)(?:0*[1-9]\d*(?:\.\d+)?|0*\.0*[1-9]\d*)\s*%\s+(?:faster|better|more\s+productive|cheaper)\b|\brated\s+\d+(?:\.\d+)?\s*\/\s*5\b|\b[1-5](?:\.\d+)?\s*\/\s*5(?![\w/])(?=(?:\s+[^\s<>{}]+){0,3}?\s+(?:stars?|ratings?|reviews?)\b)|\b\d\.\d+\s+out of 5\b|\b[1-5]\s+out of 5 stars\b|(?<![★⭐]\uFE0F?)(?:[★⭐]\uFE0F?){4,5}(?![★⭐])/i;
+      const re = /\b(?:trusted|loved|used)\s+by\s+(?:over\s+|more\s+than\s+)?[\d,.]+\s*[kKM]?\+?\s*(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients)\b|\bjoin\s+(?:over\s+|more\s+than\s+)?[\d,.]+\s*[kKM]?\+?\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|others|creators|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients)\b|\b(?:trusted|loved|used)\s+by\s+(?:the\s+world(?:\\?['\u2019]|&(?:apos|rsquo|#0*39|#0*8217|#[xX]0*27|#[xX]0*2019);)s\s+(?:best|leading|top)\s+(?:teams|companies|developers|users|customers|people|businesses|creators)\b|(?:thousands|millions)\s+of\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|creators)\b|teams\s+at\b|developers\s+everywhere\b)|\bjoin\s+(?:thousands|millions|hundreds)\s+of\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|creators)\b|\b(?:trusted|loved|used)\s+by\s+(?:millions|thousands|hundreds|billions)\b|\b[\d,.]+\s*(?:[kK]|[mM])\+?\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients|downloads|installs)\b|\b[\d,.]+\+\s+(?:[A-Za-z]+\s+)?(?:teams|companies|developers|users|customers|people|businesses|engineers|startups|founders|organi[sz]ations|brands|designers|makers|members|students|marketers|subscribers|readers|clients|downloads|installs)\b|\b\d+(?:\.\d+)?(?:\s?[x×]|\s+times)\s+(?:faster|better|more\s+productive|cheaper)\b|(?:\bup\s+to\s+|(?<![\w.-])(?:(?:\d+(?:\.\d+)?|\.\d+)[ \t]*-[ \t]*)?)(?:0*[1-9]\d*(?:\.\d+)?|0*\.0*[1-9]\d*)\s*%\s+(?:faster|better|more\s+productive|cheaper)\b|\brated\s+\d+(?:\.\d+)?\s*\/\s*5\b|\b[1-5](?:\.\d+)?\s*\/\s*5(?![\w/])(?=(?:\s+[^\s<>{}]+){0,3}?\s+(?:stars?|ratings?|reviews?)\b)|\b\d\.\d+\s+out\s+of\s+5\b|\b[1-5]\s+out\s+of\s+5\s+stars\b|(?<![★⭐]\uFE0F?)(?:[★⭐]\uFE0F?){4,5}(?![★⭐])/i;
       const hits = [];
       // Built on the first star run and carried forward to the next ones,
       // so many runs do not each read the file from the start (#617).
@@ -9659,7 +10103,7 @@ const rules = [
         // `focus:border-none` removes the border like `focus:border-0` (#1104).
         const withoutRemovals = withoutMatch.replace(/(?<![\w:-])(?:[\w-]+:)*(?:focus|focus-visible):!?(?:tw-)?(?:ring-(?:0|transparent)|shadow-none|border-(?:transparent|0|none)|outline-0)(?![\w.-])!?/g, "")
           // A focus class that only sets z-index, ring offset, cursor or placeholder color draws nothing (#829).
-          .replace(/(?<![\w:-])(?:[\w-]+:)*(?:focus|focus-visible):-?(?:tw-)?(?:-?z-|ring-offset-|cursor-|placeholder-)[^\s"'`]+/g, "");
+          .replace(/(?<![\w:-])(?:[\w-]+:)*(?:focus|focus-visible):!?-?(?:tw-)?(?:-?z-|ring-offset-|cursor-|placeholder-)[^\s"'`]+/g, "");
         return /\b(?:focus|focus-visible|focus-within|group-focus-visible|peer-focus-visible):|data-\[(?:highlighted|selected|focus|focused)|aria-selected:|data-\[state=/.test(withoutRemovals);
       };
       // The last `<` before the match, walked forward as the matches ascend, and the tag it opens. A long call
@@ -9671,7 +10115,13 @@ const rules = [
       // like `outline-none` does (#283). Guard against hyphens, slashes and
       // fractional widths so `btn-outline-none`, `/docs/outline-none` and
       // `focus:outline-0.5` stay quiet.
-      for (const m of matches(/["'`][^"'`\n]*(?<![\w/-])(?:tw-)?outline-(?:none|hidden|0)(?![\w./-])[^"'`\n]*["'`]/, code)) {
+      // Prettier breaks a long template literal at a ${, so its first line can end there with no closing
+      // quote: the classes before the first ${ are read, never the expression after it. A quote in the head
+      // only counts inside an arbitrary value (before:content-['']), so a quoted class inside a markup
+      // template is still read as its own string.
+      const outlineClass = String.raw`(?<![\w/-])(?:tw-)?outline-(?:none|hidden|0)(?![\w./-])`;
+      const templateHead = String.raw`(?:[^\x60\n$"'[]|\$(?!\{)|\[[^\]\x60\n$]{0,100}\]){0,300}`;
+      for (const m of matches(new RegExp(String.raw`["'\x60][^"'\x60\n]*${outlineClass}[^"'\x60\n]*["'\x60]|\x60${templateHead}${outlineClass}${templateHead}\$\{`), code)) {
         // Focus styles often sit in another string of the same cn(...) call,
         // but a replacement on a different element is not one (#398).
         // No distance cap: a long cn(...) call may start far before the matched string. A call closed before
@@ -10395,10 +10845,10 @@ const rules = [
     find({ code, stack }) {
       const hits = [];
       const edge = (i) => /[<>"`{}]/.test(code[i]) || (code[i] === "'" && !proseApostrophe(code, i));
-      const answered = /\b(?:check(?:ing)?|contact|reach out|reload|refresh|restart|reconnect|(?:sign|log) (?:back in|in again)|go back|your (?:changes|work|data|draft|files?|progress) (?:is|are|was|were|has|have|will)|nothing (?:was|is|has been) lost|because|server|connection|offline|network|internet|timed out|expired|maintenance)\b/i;
+      const answered = /\b(?:check(?:ing)?|contact|reach\s+out|reload|refresh|restart|reconnect|(?:sign|log)\s+(?:back\s+in|in\s+again)|go\s+back|your\s+(?:changes|work|data|draft|files?|progress)\s+(?:is|are|was|were|has|have|will)|nothing\s+(?:was|is|has\s+been)\s+lost|because|server|connection|offline|network|internet|timed\s+out|expired|maintenance)\b/i;
       // The same answer in the languages the dead-end lines are read in; \b does not sit
       // in front of an umlaut or an accent, so these carry no word boundary.
-      const answeredOther = /revisa|inténtalo|intenta|recarga|neu lad|lade[^.]{0,20}\bneu\b|aktualisier|recharg|actualis|contacta|kontaktier|überprüf|versuch|vérifi|réessay|contactez|probeer (?:het )?opnieuw|spróbuj ponownie|tekrar dene|попробуйте|повторите|请重试|重试|检查|联系|再試行|確認|接続/i;
+      const answeredOther = /revisa|inténtalo|intenta|recarga|neu\s+lad|lade[^.]{0,20}\bneu\b|aktualisier|recharg|actualis|contacta|kontaktier|überprüf|versuch|vérifi|réessay|contactez|probeer\s+(?:het\s+)?opnieuw|spróbuj\s+ponownie|tekrar\s+dene|попробуйте|повторите|请重试|重试|检查|联系|再試行|確認|接続/i;
       // "There was a problem" and "Something odd happened" are the same dead end, but only as a
       // UI string: the lookbehind keeps a sentence in prose ("If there was a problem, we log it")
       // out of it.
@@ -10407,7 +10857,7 @@ const rules = [
       // Dutch, Polish, Turkish and Russian too; \b does not know Cyrillic, so that one uses lookarounds (#1437).
       // JSX and HTML text often spells the apostrophe as an entity: Something&apos;s gone wrong
       const apostrophe = String.raw`(?:['\u2019]|&(?:apos|rsquo|#0{0,3}39|#0{0,3}8217|#[xX]0{0,3}27|#[xX]0{0,3}2019);)`;
-      for (const m of matches(new RegExp(String.raw`\b(?:wh)?oops\b|something(?: went| has gone|${apostrophe}s gone)(?: (?:very|so|[a-z]+ly))? wrong|\boh no\b|\buh[- ]?oh\b|\ban (?:unexpected |unknown )?error (?:has )?occurred\b|\balgo (?:sali[oó]|ha salido) mal\b|\bse ha producido un error\b|\betwas ist schief(?:ge)?laufen\b|\bein fehler ist aufgetreten\b|\balgo deu errado\b|\bqualcosa è andato storto\b|\bune erreur est survenue\b|\ber is iets misgegaan\b|\bcoś poszło nie tak\b|\bbir şeyler ters gitti\b|(?<![а-яё])что-то пошло не так(?![а-яё])|\bquelque chose s${apostrophe}est mal pass[ée](?![a-z])|出错了|发生错误(?!时)|出现了一个错误|エラーが発生しました|問題が発生しました|(?<=[>"'\`{]\s{0,3})There(?: (?:was|has been)|${apostrophe}s been) (?:a problem|an error)\b|(?<=[>"'\`{]\s{0,3})Something odd happened\b`, "i"), code)) {
+      for (const m of matches(new RegExp(String.raw`\b(?:wh)?oops\b|something(?:\s+went|\s+has\s+gone|${apostrophe}s\s+gone)(?:\s+(?:very|so|[a-z]+ly))?\s+wrong|\boh\s+no\b|\buh(?:-|\s+)?oh\b|\ban\s+(?:unexpected\s+|unknown\s+)?error\s+(?:has\s+)?occurred\b|\balgo\s+(?:sali[oó]|ha\s+salido)\s+mal\b|\bse\s+ha\s+producido\s+un\s+error\b|\betwas\s+ist\s+schief(?:ge)?laufen\b|\bein\s+fehler\s+ist\s+aufgetreten\b|\balgo\s+deu\s+errado\b|\bqualcosa\s+è\s+andato\s+storto\b|\bune\s+erreur\s+est\s+survenue\b|\ber\s+is\s+iets\s+misgegaan\b|\bcoś\s+poszło\s+nie\s+tak\b|\bbir\s+şeyler\s+ters\s+gitti\b|(?<![а-яё])что-то\s+пошло\s+не\s+так(?![а-яё])|\bquelque\s+chose\s+s${apostrophe}est\s+mal\s+pass[ée](?![a-z])|出错了|发生错误(?!时)|出现了一个错误|エラーが発生しました|問題が発生しました|(?<=[>"'\`{]\s{0,3})There(?:\s+(?:was|has\s+been)|${apostrophe}s\s+been)\s+(?:a\s+problem|an\s+error)\b|(?<=[>"'\`{]\s{0,3})Something\s+odd\s+happened\b`, "i"), code)) {
         // Skip internal messages in log calls and error constructors.
         if (insideLogCall(code, m.index, stack)) continue;
         // entity names are case-sensitive, so &APOS; is shown as typed
@@ -10454,14 +10904,19 @@ const rules = [
       // blazing(ly) fast and lightning-fast too (#848).
       // next-gen and next-generation, but not "the next generation of" (#1425).
       // unlock (the full) potential and unlock the (full) power of, in every form, also when
-      // JSX wraps the phrase across source lines (#1106).
-      const re = /\bunlock(?:s|ed|ing)?\s+(?:(?:your|the)\s+(?:full\s+)?potential|the\s+(?:full\s+)?power\s+of\b)|\bseamless(?:ly)?\b|\beffortless(?:ly)?\b|\bsupercharg(?:e|es|ed|ing)\b|all in one place|\bnext[- ]level\b|\bnext[- ]gen(?:eration)?\b(?!\s+of\b)|\belevat(?:e|es|ed|ing) your\b|\bgame(?:[- ]?chang(?:er|ing)|[- ]changers)\b|\bbest[- ]in[- ]class\b|\bworld[- ]class\b|\bstate[- ]of[- ]the[- ]art\b|\bfuture[- ]proof\b|\bindustry[- ]leading\b|\bunparalleled\b|\brevolutioni[sz](?:e|es|ed|ing)\b|\brevolutionary\s+(?:platform|app|tool|tools?|experience|approach|solution|technology|product|way|new)\b|\bunleash(?:es|ed|ing)?\b|\bempower(?:s|ing)? you|\bstreamlin(?:e|es|ed|ing) your\b|\bcutting[- ]edge\b|\bharness(?:es|ed|ing)? the power\b|\bfast[- ]paced world\b|\bsay goodbye to\b|\ball[- ]in[- ]one\b|\bboost(?:s|ed|ing)? your productivity\b|\btransform(?:s|ed|ing)? the way you\b|\bblazing(?:ly)?[- ]fast\b|\blightning[- ]fast\b/i;
+      // JSX wraps the phrase across source lines (#1106). The other phrases can wrap the same way:
+      // "Say goodbye\n  to spreadsheets", "Take your team to the next\n  level"
+      const re = /\bunlock(?:s|ed|ing)?\s+(?:(?:your|the)\s+(?:full\s+)?potential|the\s+(?:full\s+)?power\s+of\b)|\bseamless(?:ly)?\b|\beffortless(?:ly)?\b|\bsupercharg(?:e|es|ed|ing)\b|\ball\s+in\s+one\s+place\b|\bnext(?:-|\s+)level\b|\bnext(?:-|\s+)gen(?:eration)?\b(?!\s+of\b)|\belevat(?:e|es|ed|ing)\s+your\b|\bgame(?:(?:-|\s+)?chang(?:er|ing)|(?:-|\s+)changers)\b|\bbest(?:-|\s+)in(?:-|\s+)class\b|\bworld(?:-|\s+)class\b|\bstate(?:-|\s+)of(?:-|\s+)the(?:-|\s+)art\b|\bfuture(?:-|\s+)proof\b|\bindustry(?:-|\s+)leading\b|\bunparalleled\b|\brevolutioni[sz](?:e|es|ed|ing)\b|\brevolutionary\s+(?:platform|app|tool|tools?|experience|approach|solution|technology|product|way|new)\b|\bunleash(?:es|ed|ing)?\b|\bempower(?:s|ing)?\s+you(?:r(?:s|self|selves)?)?\b|\bstreamlin(?:e|es|ed|ing)\s+your\b|\bcutting(?:-|\s+)edge\b|\bharness(?:es|ed|ing)?\s+the\s+power\b|\bfast(?:-|\s+)paced\s+world\b|\bsay\s+goodbye\s+to\b|\ball(?:-|\s+)in(?:-|\s+)one\b|\bboost(?:s|ed|ing)?\s+your\s+productivity\b|\btransform(?:s|ed|ing)?\s+the\s+way\s+you\b|\bblazing(?:ly)?(?:-|\s+)fast\b|\blightning(?:-|\s+)fast\b/i;
       const hits = [];
       for (const m of matches(re, code)) {
         // The line up to the match, at most 300 characters back.
         const back = code.slice(Math.max(0, m.index - 300), m.index);
         const before = back.slice(back.lastIndexOf("\n") + 1);
         const after = code.slice(m.index + m[0].length, m.index + m[0].length + 3);
+        // two statements are not one phrase: `queue = next` above `level++`, `package com.game.world` above `class`
+        if(m[0].includes("\n") && /=\s*$|\.$|\b(?:return|default)\s+$/.test(before)) {
+          continue;
+        }
         // A package name in a module string (`from "@unleash/..."`, `require("unleash-client")`, also
         // with the string on the next line), a name on an import line, or a name inside a multi-line
         // `import { ... }` clause is not copy.
@@ -10474,7 +10929,7 @@ const rules = [
         // Nor is unleash used as code: `const unleash = ...`, `new Unleash(...)`,
         // `unleash.isEnabled(...)`, `{ unleash }`, `{ unleash: cfg }`.
         if (/^unleash(?:es|ed|ing)?$/i.test(m[0]) && /\b(?:const|let|var|new)\s+$/.test(before)) continue;
-        if (/^all[- ]in[- ]one$/i.test(m[0]) && /^\s+(?:apps|tools|suites|platforms)\b/i.test(code.slice(m.index + m[0].length, m.index + m[0].length + 12))) continue;
+        if (/^all(?:-|\s+)in(?:-|\s+)one$/i.test(m[0]) && /^\s+(?:apps|tools|suites|platforms)\b/i.test(code.slice(m.index + m[0].length, m.index + m[0].length + 200))) continue;
         // a line of bare identifiers with a camelCase one among them is a list of names, like the HTML
         // attribute list React libraries copy from rc-util: "reversed role rowSpan rows sandbox seamless selected"
         if(m[0] === "seamless" && inNameList(code, m.index)) {
@@ -11078,7 +11533,8 @@ const rules = [
       const code = lowerHtmlNames(raw, file);
       const hits = [];
       // Arbitrary colors: hex, color functions, color: and var(--x), and v4's text-(--x) (issue #1028).
-      const colorClass = /(?:^|[\s"'`{])(?:[\w-]+:)*(?:tw-)?(?:text-(?!(?:xs|sm|base|lg|xl|[2-9]xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|inherit|current|transparent)\b)[a-z]+(?:-\d{2,3})?(?:\/\d+)?|text-(?:\[(?:#[\da-f]{3,8}|color:[^\]\s]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\([^\]\s]*\)|var\(--[^\]\s]*\))\]|\((?:color:)?--[\w-]+\))(?:\/\d+)?|bg-[a-z]+-\d{2,3}|italic|underline|font-serif|accent|highlight|brand|primary|colored)(?![\w-])/i;
+      // The important marker can lead the class too: !text-indigo-600
+      const colorClass = /(?:^|[\s"'`{])(?:[\w-]+:)*!?(?:tw-)?(?:text-(?!(?:xs|sm|base|lg|xl|[2-9]xl|left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip|inherit|current|transparent)\b)[a-z]+(?:-\d{2,3})?(?:\/\d+)?|text-(?:\[(?:#[\da-f]{3,8}|color:[^\]\s]+|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\([^\]\s]*\)|var\(--[^\]\s]*\))\]|\((?:color:)?--[\w-]+\))(?:\/\d+)?|bg-[a-z]+-\d{2,3}|italic|underline|font-serif|accent|highlight|brand|primary|colored)(?![\w-])/i;
       // MUI writes the heading level in a prop: <Typography variant="h1"> is the page's h1
       // (issue #1365), and body1 or h4 to h6 are not this heading.
       // Mantine's <Title> is an h1 unless its order names 4 to 6 (issue #1414).
@@ -11233,7 +11689,7 @@ const rules = [
       const screenReaderOnly = (tag) => {
         const cls = /^<span\b/.test(tag) && ownTagAttribute(tag, /\s(?:class|className)\s*=\s*("[^"]*"|'[^']*'|\{\s*["'`][^"'`]*["'`]\s*\})/);
 
-        return !!cls && /(?<![\w:-])(?:sr-only|visually-hidden)(?![\w-])/.test(cls[1]) && !/not-sr-only/.test(cls[1]);
+        return !!cls && /(?<![\w:-])(?:(?:tw-)?sr-only|visually-hidden)(?![\w-])/.test(cls[1]) && !/not-sr-only/.test(cls[1]);
       };
       const iconAfterLabel = new RegExp(`>([^<>{}]*?)(?:</span\\s*>)?\\s*(?:${JSX_SPACE}\\s*)?<(?:\\w+\\.)?${arrowIcon}(?=[\\s/>])`, "u");
       const closeLabelTag = new RegExp(`^\\s*</(?:${ARROW_LABEL_TAGS.join("|")})\\s*>`);
@@ -11637,7 +12093,7 @@ const rules = [
           calls ??= tailwindCallScopes(code);
           const call = callHolding(calls, m.index, state);
           const scope = call ? code.slice(call[0], call[1]) : m[1];
-          const tokens = bareTailwindTokens(scope.replace(/["'`,()]/g, " ").split(/\s+/).filter(Boolean));
+          const tokens = bareTailwindTokens(scope.replace(/![\w$.]+(?=\s*(?:&&|\|\||\?))/g, " ").replace(/["'`,()]/g, " ").split(/\s+/).filter(Boolean));
           const stripe = tailwindStripe(tokens) ?? bootstrapStripe(tokens);
           if (!stripe) continue;
           if (!tailwindBox(tokens)) continue;
@@ -11805,10 +12261,12 @@ const rules = [
           for (const [start, body] of segments) {
             if (!body.includes("@apply")) continue;
             for (const m of matches(/(?<![\w-])@apply\b([^;{}]*)/, blankLiterals(body, "css"))) {
-              const tokens = bareTailwindTokens(m[1].split(/\s+/).filter(Boolean));
+              const raw = m[1].split(/\s+/).filter(Boolean);
+              const tokens = bareTailwindTokens(raw);
               const stripe = tailwindStripe(tokens);
               if (!stripe || !tailwindBox(tokens)) continue;
-              hits.push(sheet.offset + start + m.index + m[0].indexOf(stripe));
+              // the class as written, md:!border-l-4, so the finding lands on its line
+              hits.push(sheet.offset + start + m.index + m[0].indexOf(raw[tokens.indexOf(stripe)]));
             }
           }
         }
@@ -11873,14 +12331,15 @@ const rules = [
     fix: "Delete it. If it is a real policy the user weighs, state it once where they decide, with the terms: \"Cancel from Settings, billing stops at the end of the month\".",
     find({ code, stack }) {
       // Bootstrap's form helper "We'll never share your email with anyone else." is the same note
-      const reassurance = /\bno (?:credit[- ])?card(?: (?:required|needed|necessary|details))?\b|\bno (?:sign[- ]?up|account) (?:required|needed|necessary)\b|\bcancel (?:any ?time|at any time)\b|\bno spam(?:,? ever)?\b|\bunsubscribe (?:any ?time|at any time)\b|\bno strings attached\b|\bno commitments?(?: required)?\b|\bno (?:long-term )?contracts?(?: required)?\b|\bno setup fees?\b|\bno hidden fees\b|\bwe(?:\\?(?:['\u2019]|&(?:apos|rsquo|#0{0,3}39|#0{0,3}8217|#[xX]0{0,3}27|#[xX]0{0,3}2019);)ll| will)? never (?:share|sell) your (?:e-?mail(?: address)?|data|information|info|details|personal (?:data|information))(?: with (?:anyone(?: else)?|anybody|third[- ]parties))?\b/gi;
+      const reassurance = /\bno\s+(?:credit(?:-|\s+))?card(?:\s+(?:required|needed|necessary|details))?\b|\bno\s+(?:sign(?:-|\s+)?up|account)\s+(?:required|needed|necessary)\b|\bcancel\s+(?:any\s*time|at\s+any\s+time)\b|\bno\s+spam(?:,?\s+ever)?\b|\bunsubscribe\s+(?:any\s*time|at\s+any\s+time)\b|\bno\s+strings\s+attached\b|\bno\s+commitments?(?:\s+required)?\b|\bno\s+(?:long-term\s+)?contracts?(?:\s+required)?\b|\bno\s+setup\s+fees?\b|\bno\s+hidden\s+fees\b|\bwe(?:\\?(?:['\u2019]|&(?:apos|rsquo|#0{0,3}39|#0{0,3}8217|#[xX]0{0,3}27|#[xX]0{0,3}2019);)ll|\s+will)?\s+never\s+(?:share|sell)\s+your\s+(?:e-?mail(?:\s+address)?|data|information|info|details|personal\s+(?:data|information))(?:\s+with\s+(?:anyone(?:\s+else)?|anybody|third(?:-|\s+)parties))?\b/gi;
       const hits = [];
       // a non-breaking space entity keeps the last words together (No credit card&nbsp;required); every spelling is six characters
       const nbsp = /&nbsp;|&#160;|&#[xX][aA]0;/g;
       for (const run of uiTextRuns(code, stack)) {
         const spaced = run.text.replace(nbsp, " ");
         const text = spaced.trim();
-        if (!text || text.length > 100) continue;
+        // measured as shown: the indentation of a wrapped line is one space on the page
+        if (!text || text.replace(/\s+/g, " ").length > 100) continue;
         const found = [...text.matchAll(reassurance)];
         if (!found.length) continue;
         // entity names are case-sensitive, so &APOS; is shown as typed
@@ -11950,7 +12409,7 @@ const rules = [
       const badgeName = /^(?:[\w.]*(?:Badge|Chip|Pill)|Tag|[\w.]*\.Tag|ion-badge|ion-chip|v-chip|v-badge|el-tag|el-badge|mat-chip|sl-badge|sl-tag|n-tag|a-tag|b-badge|q-badge|q-chip)$/;
       // "Most popular" is the pricing card's version of Popular (issue #1351)
       const word = String.raw`(?:New|NEW|Beta|BETA|Hot|HOT|AI|Popular|POPULAR|[Mm]ost\s+[Pp]opular|MOST\s+POPULAR|Trending|TRENDING)!?`;
-      const pillClass = /\b(?:badge|pill|chip|tag)\b|(?=.*\brounded(?:-full|-md|-sm)?\b)(?=.*\b(?:text-xs|text-\[1[01]px\]|text-\[0\.\d+rem\])\b)(?=.*\bp[xy]?-)/;
+      const pillClass = /\b(?:badge|pill|chip|tag)\b|(?=.*\brounded(?:-full|-md|-sm)?\b)(?=.*\b(?:text-xs\b|text-\[(?:1[01]px|0\.\d+rem)\](?![\w-])))(?=.*\bp[xy]?-)/;
       // #1415: a string literal child, <Badge>{"New"}</Badge>, is the same badge
       for (const m of matches(new RegExp(String.raw`>\s*(?:${word}|\{\s*(["'\`])${word}\1\s*\})\s*<\/(?<tag>[A-Za-z][\w.:-]*)\s*>`), code)) {
         const name = m.groups.tag;
@@ -12296,7 +12755,8 @@ const rules = [
       const marks = "—|&mdash;|&#8212;|&#[xX]2014;";
       // a non-breaking space next to the dash, as an entity, is the same spaced dash
       const space = String.raw`(?:\s|&nbsp;|&#160;|&#[xX][aA]0;)`;
-      const gap = `${space}?`;
+      // JSX and HTML text can wrap at the dash, so the gap can be a line break and its indentation
+      const gap = `${space}*`;
       const between = (extra) => new RegExp(String.raw`[\p{L}\p{N}%)]${gap}(?:${marks}${extra})${gap}(?=\p{L}|\p{N})`, "u");
       const dash = between("");
       // the escaped dash of a Kotlin, Dart, JS or Swift string (issue #1349)
@@ -12333,7 +12793,7 @@ const rules = [
           const after = code.slice(run.start + run.text.length);
           if (/^(?:<(?!\/)|\{)/.test(after)) m = styleDash(endDash, run.text);
         }
-        if (m && shownRun(code, stack, run.start + m.index)) hits.push(run.start + m.index + 1);
+        if (m && shownRun(code, stack, run.start + m.index)) hits.push(run.start + m.index + m[0].search(/—|&(?:mdash|#8212|#[xX]2014);|\\u/));
       }
       return hits;
     },

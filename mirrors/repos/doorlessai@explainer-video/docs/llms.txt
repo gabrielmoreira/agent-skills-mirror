@@ -1,0 +1,34 @@
+# Explainer Video
+
+> Explainer Video is an open-source toolkit for 3D explainers and code-driven animation with 133 templates. Preview in a browser and render locally without a video generation API. Your agent and voice service may cost extra.
+
+## Official resources
+
+- [Website](https://doorlessai.github.io/explainer-video/)
+- [Source and installation](https://github.com/doorlessai/explainer-video)
+- [Maintainer · Doorless Labs](https://github.com/doorlessai)
+- [MIT license](https://github.com/doorlessai/explainer-video/blob/main/LICENSE)
+
+## Guides
+
+- [Guides](https://doorlessai.github.io/explainer-video/guides/)
+- [How do I make a 3D explainer video with code?](https://doorlessai.github.io/explainer-video/guides/3d-explainer-with-code/)
+- [怎么用代码做一条 3D 科普视频？](https://doorlessai.github.io/explainer-video/zh/guides/3d-explainer-with-code/)
+- [How do I connect Explainer Video to an AI coding assistant with MCP?](https://doorlessai.github.io/explainer-video/mcp/)
+- [怎么用 MCP 把 Explainer Video 接入 AI 编码助手？](https://doorlessai.github.io/explainer-video/zh/mcp/)
+
+## Capabilities and limits
+
+- How do I make a faceless YouTube explainer with code? Start with a scene that matches your idea. Change its data, labels and timing, preview both orientations and export a local MP4. For character-led 2D stories, try Stickman Video Director. Doorless Labs maintains both projects.
+- What does the MCP server do? It opens the studio in compatible clients, lists matching styles and returns a style specification. Edit files with your own tools and run the local CLI to render.
+- Do I need a paid video API? No. The scene is rendered locally with Chromium and FFmpeg. You may pay separately for your coding agent, voice or third-party assets.
+- Can I export both landscape and portrait? Yes. Select 16:9 or 9:16 and check labels, composition and safe areas in each version before export.
+
+## Examples
+
+- [3D scale comparison](https://doorlessai.github.io/explainer-video/demos/wealth-scale-skyscraper/)
+- [MCP tool definitions](https://github.com/doorlessai/explainer-video/blob/main/core/mcp/server.mjs)
+
+## Also by Doorless Labs
+
+- [Stickman Video Director](https://doorlessai.github.io/stickman-video-director/) · Stickman Video Director is an open-source coding agent skill for 2D stickman stories and faceless YouTube explainers. B9 draws whiteboard scenes locally without an image or video generation API. Your agent and voice service may cost extra.

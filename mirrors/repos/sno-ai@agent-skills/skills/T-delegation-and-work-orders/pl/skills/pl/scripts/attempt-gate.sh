@@ -70,6 +70,7 @@ matches=$(grep -rIhoE "attempt: ${esc} #[0-9]+" -- "${scans[@]}" 2>/dev/null || 
 highest=0
 if [[ -n "$matches" ]]; then
   highest=$(printf '%s\n' "$matches" | grep -oE '[0-9]+$' | sort -un | tail -1)
+  highest=$((10#$highest))  # a tag written #08 is attempt 8, never octal
 fi
 
 case "$cmd" in

@@ -1,6 +1,6 @@
 # Style Index · 100+ YouTube 3D & Animation Styles and Developer 3D Launches
 
-> **132 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
+> **133 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
 
 ## 01 · Product & App Showcases (产品揭幕与独立开发)
 
@@ -16,6 +16,7 @@
 | 08 | [`before-after-ux-slider`](../../../styles/before-after-ux-slider/STYLE.md) | **Before & After Split Wipe**<br>改版前后滑动对比 | *The last click* | Checkout redesign launches, UX case studies | `editorial_pulse` | - |
 | 09 | [`pricing-tier-magnet`](../../../styles/pricing-tier-magnet/STYLE.md) | **SaaS Pricing & Pro-Tier Spotlight**<br>高转化定价页聚光灯演示 | *The annual switch* | SaaS pricing launches, Billing cycle walkthroughs | `bento_warm` | - |
 | 10 | [`founder-mrr-milestone`](../../../styles/founder-mrr-milestone/STYLE.md) | **Founder Revenue Milestone**<br>独立开发营收里程碑 | *Fieldnote • The first $50,000* | Founder updates, Subscription product launches | `editorial_pulse` | - |
+| 133 | [`glb-3d-showcase`](../../../styles/glb-3d-showcase/STYLE.md) | **Showcase Your Own 3D Model**<br>导入自己的 3D 模型 | *Orbital Relay · Deterministic GLB Stage* | Custom Blender or open-source .glb product showcases, Mechanical cutaways and sci-fi hardware launches | `cyber_grid` | - |
 
 ## 02 · Viral Shorts & Countdowns (爆款短视频与盘点打榜)
 

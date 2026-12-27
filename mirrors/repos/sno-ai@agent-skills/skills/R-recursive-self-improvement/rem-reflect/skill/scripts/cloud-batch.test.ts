@@ -146,6 +146,35 @@ test('a request holding half of an emoji reaches sno as well-formed JSON text', 
   assert.doesNotMatch(readFileSync(capture, 'utf8'), /\\u0000/);
 });
 
+// The service keeps the parts of a request it has not answered and refuses the same id with other bytes, so a saved
+// request without a key has to go out exactly as before.
+test('a saved request goes out without its keys under its own id, and one without keys byte for byte', t => {
+  const store = makeStore(fixtureConfig());
+  const bin = tmp('sno-bin');
+  const capture = join(bin, 'stdin.txt');
+  writeFileSync(join(bin, 'sno'), `#!/usr/bin/env node\nconst fs = require('node:fs');\nfs.writeFileSync(${JSON.stringify(capture)}, fs.readFileSync(0));\nprocess.exit(1);\n`);
+  chmodSync(join(bin, 'sno'), 0o755);
+  const oldPath = process.env.PATH;
+  process.env.PATH = `${bin}:${oldPath ?? ''}`;
+  t.after(() => { if (oldPath === undefined) delete process.env.PATH; else process.env.PATH = oldPath; });
+  const secret = 'ab12'.repeat(10);
+  const path = join(store, 'staging', '20260923-0000', 'cloud-request.json');
+  const send = (said: string, advice: string) => {
+    const saved = { schema_version: 1, run_id: '20260923-0000', halves: [{ harness: 'codex', sessions: [{ session_id: 's', chunks: [{ text: said }] }] }],
+      catalogue: [{ skill_md: 'Set api_key: "your-key-goes-here"' }], usage_reads: [], usage_shown: [], outcome_summary: {}, history: { lessons: [{ advice }] } };
+    writeJson(path, saved);
+    const before = readFileSync(path, 'utf8');
+    assert.throws(() => sendCloudBatch(store, undefined));
+    assert.equal(readFileSync(path, 'utf8'), before, 'the saved request stays as it is');
+    return { saved: JSON.stringify(saved), sent: readFileSync(capture, 'utf8') };
+  };
+  const { sent } = send(`export VENDOR_API_KEY=${secret}`, `VENDOR_API_KEY=${secret} worked`);
+  assert.ok(!sent.includes(secret));
+  assert.equal(JSON.parse(sent).run_id, '20260923-0000');
+  const plain = send('nothing to hide', 'read the log');
+  assert.equal(plain.sent, plain.saved);
+});
+
 test('an answered batch keeps only what later nights read, so the store does not grow by the session text every night', t => {
   // Each night's request kept every uploaded session's text after the cloud answered it (up to ~29 MB a night, never removed).
   const config = fixtureConfig();

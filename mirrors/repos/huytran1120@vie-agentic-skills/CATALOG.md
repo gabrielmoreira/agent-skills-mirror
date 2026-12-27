@@ -1,6 +1,6 @@
 # Vie Agentic Skill (VAS) - Catalog
 
-Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
+Tổng hợp **5,877** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** danh mục chuyên biệt.
 
 | Danh mục | Số lượng | Lệnh cài đặt nhanh |
 | :--- | :---: | :--- |
@@ -66,7 +66,7 @@ Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | **front-end** | 16 skills | `./vas install --category front-end --target codex` |
 | **frontend** | 55 skills | `./vas install --category frontend --target codex` |
 | **fullstack** | 1 skills | `./vas install --category fullstack --target codex` |
-| **game-development** | 748 skills | `./vas install --category game-development --target codex` |
+| **game-development** | 749 skills | `./vas install --category game-development --target codex` |
 | **general** | 130 skills | `./vas install --category general --target codex` |
 | **granular-workflow-bundle** | 16 skills | `./vas install --category granular-workflow-bundle --target codex` |
 | **graphics-processing** | 41 skills | `./vas install --category graphics-processing --target codex` |
@@ -3221,7 +3221,7 @@ Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | :--- | :---: | :--- |
 | `vibe-code-cleanup` | `safe` | Safe production cleanup and hardening for vibe-coded fullstack apps (Next.js,... |
 
-### GAME-DEVELOPMENT (748 skills)
+### GAME-DEVELOPMENT (749 skills)
 
 | Skill ID | Rủi ro | Mô tả tóm tắt |
 | :--- | :---: | :--- |
@@ -3438,6 +3438,7 @@ Tổng hợp **5,876** kỹ năng Agentic tiêu chuẩn hóa, chia theo **119** 
 | `fire-paper-loader` | `unknown` | Build a burning-paper ring loader whose GLSL flame is drawn by a Worker on an... |
 | `fire-smoke-skill-vfx` | `unknown` | Build the effects of a fire skill as one visual language in Three.js. Flames ... |
 | `fix-3d-physics-collisions` | `unknown` | Diagnoses and fixes 3D PhysX collision, trigger, and raycast problems. Use wh... |
+| `fly-around-city` | `safe` | Turns a city's name into a real 3D version of it that people fly through in t... |
 | `forest-floor-specimen` | `unknown` | Model an animated 3D botanical study with fern fronds, folded pinnae, a moss ... |
 | `fork` | `unknown` | Fork a deployed vibedgames game's source to build on it, or make your own dep... |
 | `fps-shooter` | `unknown` | Build a first-person shooter: move+mouse-look controller, hitscan or projecti... |

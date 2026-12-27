@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 8 followed patterns, 298 file(s) materialized.
+Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 9 followed patterns, 299 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 8 followed pat
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 298 |
+| Followed pats | 9 |
+| Files         | 299 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,6 +59,7 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 8 followed pat
 - `docs/model-capabilities-maintenance.md`
 - `docs/reference/omo-ai-publishing.md`
 - `SECURITY.md`
+- `CLA.md`
 
 ## File Index
 
@@ -357,13 +358,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 289 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
 | 290 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
 | 291 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 292 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 293 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
-| 294 | → | [`docs/reference/omo-ai-publishing.md`](docs/reference/omo-ai-publishing.md) |
-| 295 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
-| 296 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
-| 297 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 298 | → | [`SECURITY.md`](SECURITY.md) |
+| 292 | → | [`CLA.md`](CLA.md) |
+| 293 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 294 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
+| 295 | → | [`docs/reference/omo-ai-publishing.md`](docs/reference/omo-ai-publishing.md) |
+| 296 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
+| 297 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
+| 298 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 299 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

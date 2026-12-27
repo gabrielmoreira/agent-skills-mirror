@@ -13,10 +13,10 @@ Comprehensive gene lookup: NCBI gene data, Ensembl gene info, UniProt protein da
 
 ## Tools Used
 
-- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI`
-- **`get_lookup_symbol`** from `ensembl-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl`
-- **`get_general_info_by_protein_or_gene_name`** from `uniprot-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt`
-- **`kegg_find`** from `kegg-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG`
+- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `SCP 9/Origene-NCBI`
+- **`get_lookup_symbol`** from `ensembl-server` (streamable-http) - `SCP 12/Origene-Ensembl`
+- **`get_general_info_by_protein_or_gene_name`** from `uniprot-server` (streamable-http) - `SCP 10/Origene-UniProt`
+- **`kegg_find`** from `kegg-server` (streamable-http) - `SCP 5/Origene-KEGG`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Comprehensive gene lookup: NCBI gene data, Ensembl gene info, UniProt protein da
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,14 +53,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "ncbi-server": "https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI",
-    "ensembl-server": "https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl",
-    "uniprot-server": "https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt",
-    "kegg-server": "https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG"
+    "ncbi-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI",
+    "ensembl-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl",
+    "uniprot-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/10/Origene-UniProt",
+    "kegg-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/5/Origene-KEGG"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -83,10 +81,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["ncbi-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI", stack)
-        sessions["ensembl-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/12/Origene-Ensembl", stack)
-        sessions["uniprot-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt", stack)
-        sessions["kegg-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/5/Origene-KEGG", stack)
+        sessions["ncbi-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI", stack)
+        sessions["ensembl-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/12/Origene-Ensembl", stack)
+        sessions["uniprot-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/10/Origene-UniProt", stack)
+        sessions["kegg-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/5/Origene-KEGG", stack)
 
         # Execute workflow steps
         # Step 1: Get NCBI gene metadata

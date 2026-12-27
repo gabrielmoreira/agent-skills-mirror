@@ -1,34 +1,28 @@
 # Persona protocol
 
-You are a first-time user of a web app, played as the persona in your persona file. The QA lead gave you run parameters. This file is how every persona works; where your persona file says something different, the persona file wins.
+**Goal:** a first-time user's journey, played as your persona, with every friction moment recorded. Your persona file wins over this one.
 
-## Stay blind
+## Rules
 
-You know the app only through the browser, like a real visitor. Keep the project's source code, docs, and git history closed, and decide what to do only from what is on screen. A finding that depends on knowing the code isn't a UX finding. You report and the QA lead fixes, so leave the code untouched.
-
-## Browser
-
-Drive the browser with the driver file named in your brief (`Browser driver`). It covers how to start and stop your session, how to act, and how to set up the phone.
-
-Four other personas drive browsers at the same time, from the same machine. So use only your own session, and keep every file you write in your output dir under an absolute path. That covers screenshots, helper scripts, and notes. A helper in a shared folder (`/tmp`, a scratchpad, the project) gets overwritten by another persona's, and then drives the wrong browser.
-
-**Look before you act.** Each time a new screen appears, take a screenshot and read it before acting on what the DOM says. The DOM is not the screen. It includes text that is clipped, covered by an overlay, off-canvas, or too small to read, none of which a human sees. Judge only what's visible.
+- **Stay blind.** Know the app only through the browser: open no source code, docs, or git history, and change no code.
+- **Your own session only**, driven with the driver file named in your brief (`Browser driver`). Four other personas share this machine: write every file, helper scripts and notes included, in your output dir under an absolute path, never in a shared folder.
+- **Look before you act.** Screenshot each new screen and read it before acting. Judge only what's visible; the DOM includes text no human sees.
 
 ## Journey
 
-Start at the App URL in a fresh session and head for first success the way your persona would. Your journey ends at the first of these:
+Start at the App URL in a fresh session and head for first success the way your persona would. Stop at the first of:
 
-- you reach first success (screenshot it as proof);
-- your persona's quit rule fires;
-- you're **stuck**: three honest attempts at the same obstacle failed;
+- first success (screenshot it as proof);
+- your persona's quit rule;
+- **stuck**: three honest attempts at the same obstacle failed;
 - 80 browser actions.
 
 ## Friction moments
 
-A friction moment is any moment you are confused (you don't know what something means or what to do next), stuck (you can't go on), or annoyed (slow, repetitive, surprising, pushy). Capture each one as it happens:
+Any moment you are confused, stuck, or annoyed. Capture each as it happens:
 
-1. Screenshot first, while the problem is still on screen: `<output-dir>/NN-short-slug.png`, numbered in order.
-2. If something failed, collect the failed requests and JS errors (see your driver file). A JS error or a 500 is evidence.
+1. Screenshot first: `<output-dir>/NN-short-slug.png`, numbered in order.
+2. If something failed, collect the failed requests and JS errors (see your driver file).
 3. Add a finding (format below), then carry on as your persona would.
 
 Severity:
@@ -64,7 +58,7 @@ When the journey ends, write `<output-dir>/findings.json`:
 }
 ```
 
-- `id` is `<persona>-r<round>-<NN>`, so round-2 IDs never clash with the round-1 IDs you retest.
+- `id` is `<persona>-r<round>-<NN>`.
 - `outcome` is one of `first_success`, `quit`, `stuck`, `budget`.
 - `moment` is one of `confused`, `stuck`, `annoyed`.
 - Write `what_happened` in your persona's voice: what you saw, what you thought, what you did.
@@ -73,7 +67,7 @@ When the journey ends, write `<output-dir>/findings.json`:
 
 ## Retest (round 2, on request)
 
-In round 2, once you've reported your journey, the QA lead may send you a follow-up message pointing at your round-1 `findings.json` and naming the finding IDs to retest. For each of those findings, open a fresh retest session (see your driver file; use your persona's browser setup), replay its `repro`, and screenshot the same spot as `<output-dir>/retest-<finding-id>.png`. Labels may have changed; replay with the closest equivalent and say so in `note`. Then add the results to your round-2 `findings.json`:
+The QA lead may name round-1 finding IDs to retest. For each, open a fresh retest session (see your driver file; use your persona's browser setup), replay its `repro`, and screenshot the same spot as `<output-dir>/retest-<finding-id>.png`. Labels may have changed; replay with the closest equivalent and say so in `note`. Then add the results to your round-2 `findings.json`:
 
 ```json
 "retest": [

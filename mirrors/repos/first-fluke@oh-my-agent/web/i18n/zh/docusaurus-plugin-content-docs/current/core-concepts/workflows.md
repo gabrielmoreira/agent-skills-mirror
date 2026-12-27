@@ -103,7 +103,7 @@ description: OMA 工作流的完整参考，涵盖斜杠命令、持久化与非
 
 **步骤：**
 1. **步骤 0：是否需要团队** 如果一个智能体就能完成修改，而你没有要求团队，则由负责的技能或角色完成，不创建会话、计划或记录。
-2. **步骤 1：计划** 复用调用方的会话 ID，或生成一个（`YYYYMMDD-HHmmss`）。使用 `.agents/results/plan-{sessionId}.json`；只有你指定了其他计划，或其目标与本次请求相同时，才使用其他计划。否则通过 `/plan` 创建。每个任务都需要智能体、优先级层级、依赖和验收标准。计划会展示出来，只询问缺少的决定或权限。
+2. **步骤 1：计划** 确定本次运行的唯一[会话 ID](../guide/multi-agent-project.md#session-id-strategy)：调用方传入的 ID、被中断运行的 ID、钩子报告的 `sid` 或新生成的 ID。使用 `.agents/results/plan-{sessionId}.json`；只有你指定了其他计划，或其目标与本次请求相同时，才使用其他计划。否则通过 `/plan` 创建。每个任务都需要智能体、优先级层级、依赖和验收标准。计划会展示出来，只询问缺少的决定或权限。
 3. **步骤 2：启动** 为每个任务选择技能参考资料，把任务记录在 `task-board-{sessionId}.md` 或 Orca Tasks 中，并启动所有依赖已完成的任务：在 Orca 内使用 Orca worker；本会话能为该角色的 CLI 启动原生子智能体时使用原生子智能体；其余情况使用 `oma agent spawn`。
 4. **步骤 3：等待** 等待智能体完成的消息。只有宿主不发送消息时，才以逐渐加长的间隔查询 `oma agent status`。
 5. **步骤 4：检查** 对每个完成的任务检查：带有计划必需检查的回执，用于范围、密钥和角色检查的 `oma verify agent`，以及它共享的 API 契约。
@@ -468,7 +468,7 @@ Cloudflare 的 `security-audit` 技能是可选引擎，只使用一个经过审
 | 方面 | 技能 | 工作流 |
 |--------|--------|-----------|
 | **定义** | 智能体的专业知识（智能体知道什么） | 编排流程（智能体如何协作） |
-| **位置** | `.agents/skills/oma-{name}/` | `.agents/workflows/{name}.md` |
+| **位置** | `.agents/skills/oma-{name}/` | `.agents/skills/{name}/SKILL.md` (`metadata.oma-kind: workflow`) |
 | **激活方式** | 宿主匹配技能名称（多数宿主还匹配描述）；技能注入器可能添加提示 | 斜杠命令。句子用名称调用模式时，`oma-mode`、`ultrawork` 和 `work` 也会启动 |
 | **范围** | 单领域执行 | 多步骤，通常涉及多个智能体 |
 | **示例** | “构建 React 组件” | “规划功能 -> 构建 -> 审查 -> 提交” |
@@ -494,7 +494,7 @@ oh-my-agent 使用 `UserPromptSubmit` 钩子，在处理每条用户消息前运
 5. 如果属于信息性问题（例如“什么是 ultrawork？”），将其过滤，不触发工作流。
 6. 如果句子调用了该模式（“use ultrawork for this”、“work 모드로 고쳐줘”），注入 `[OMA WORKFLOW: {workflow-name}]`，并让智能体立即启动该工作流。只是提到名称的句子（“ultrawork is slow”、“Add a work mode toggle”）不会触发任何工作流。同时调用多个名称时，最长的名称优先，其次是最先出现的名称。
 7. 同一次调用会写入持久化模式状态文件。在简短的问句中点名模式仍会启动它（`ultrawork로 해줄래?`）。询问该模式本身的问题（`What is ultrawork?`）则不会。
-8. 智能体读取注入的标签，并从 `.agents/workflows/` 加载对应的工作流文件。
+8. 智能体读取注入的标签，并从 `.agents/skills/{name}/SKILL.md` 加载对应的工作流文件。
 
 ### 语言分节约定 {#language-section-convention}
 
@@ -528,7 +528,7 @@ oh-my-agent 使用 `UserPromptSubmit` 钩子，在处理每条用户消息前运
 
 ### 关键词钩子不会打开的工作流 {#workflows-the-keyword-hook-does-not-open}
 
-除 `oma-mode`、`ultrawork` 和 `work` 之外，每个工作流都从其斜杠命令启动。流程文件仍位于 `.agents/workflows/`。`/explain` 保持仅限斜杠调用，因为“explain”是日常词语。同一文件中的技能关键词提示是独立的，仍会注入技能上下文。
+除 `oma-mode`、`ultrawork` 和 `work` 之外，每个工作流都从其斜杠命令启动。流程文件位于 `.agents/skills/{name}/SKILL.md`（带有 `disable-model-invocation: true` 和 `metadata.oma-kind: workflow`）。`/explain` 保持仅限斜杠调用，因为“explain”是日常词语。同一文件中的技能关键词提示是独立的，仍会注入技能上下文。
 
 ---
 

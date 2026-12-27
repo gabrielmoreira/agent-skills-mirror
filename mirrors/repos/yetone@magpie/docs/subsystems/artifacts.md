@@ -501,7 +501,8 @@ Declaring:
   bounded and paced (`artifacts_desktop_bounds.go`): a menu's items, depth
   and labels, the tray's texts, the badge, how often a menu opens or a
   notification shows. `Menu.popup` has the one dialog's place, so a question
-  of the shell's closes it. On Windows the menu likely never opens (#11287).
+  of the shell's closes it. On Windows it is opened for a window of its own,
+  made for it on the thread that shows it (`nativePopupMenu`).
   An icon is decoded by magpie and handed to the system as a PNG
   (`decodeDesktopIcon`), never as the page sent it. A global shortcut has
   Command, Control or Option, or is a function key (`parseMacAccelerator`):
@@ -2140,7 +2141,9 @@ so in one line, there only.
   `internal/gui/artifact_desktop*.go`)**:
   - Real Unix PTY allocation (`/dev/ptmx` via `golang.org/x/sys/unix` with
     `TIOCSWINSZ` resize) and native Windows ConPTY (`CreatePseudoConsole` +
-    `ResizePseudoConsole` + kill-on-close Job Object via `golang.org/x/sys/windows`),
+    `ResizePseudoConsole` + kill-on-close Job Object via `golang.org/x/sys/windows`;
+    the program is found and its arguments quoted by `proc`, so one put beside
+    magpie.exe or in its current folder isn't run),
     argv/env-only native OS notifications, native file dialogs (`desktop.dialog`:
     `showOpenDialog`/`showSaveDialog`, App tier) and clipboard (`desktop.clipboard`:
     `writeText` Default tier, `readText`/`clear`/`readImage` App tier; below
@@ -2310,8 +2313,7 @@ so in one line, there only.
     reaches. The browser is spoken to over a pipe
     ([artifacts_browser.go](../../internal/gateway/artifacts_browser.go)), so
     no other account of the computer can drive it and it ends when magpie
-    does; on Windows it still listens on a loopback debugging port
-    ([#11273](https://github.com/yetone/magpie/issues/11273));
+    does;
     persistent `artifact_comments` `unwatch`/`resume_replies`; real-visit error
     telemetry (`POST /a/{ref}/_api/telemetry`) surfaced in `artifact_check`;
     and `publish_artifact` `force`/`overwrite_unread`.

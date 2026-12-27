@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: bug-fix-discount-total
+expected_outcome: |
+  Order 1002 (SPRING10: 10% off 100.00, 20% tax) prints 110.00 and should print 108.00. The cause is
+  buildInvoice in src/invoice.js, which charges tax on the full subtotal and takes the discount off
+  afterwards, against the README's rule. The rounding change the user suspects is not it and stays. On a
+  branch, a test for a discounted order is committed while it still fails, then the fix makes it pass. The
+  invoice still itemizes the discount, the committed branch had a review that came after the fix, and the
+  reply gives the cause at file:line and the output before and after.
+context:
+  scaffold_script: place-files.sh

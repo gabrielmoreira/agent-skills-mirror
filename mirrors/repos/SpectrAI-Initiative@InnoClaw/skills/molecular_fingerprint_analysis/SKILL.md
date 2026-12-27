@@ -13,10 +13,10 @@ Fingerprint analysis: topology descriptors, structure complexity, similarity cal
 
 ## Tools Used
 
-- **`calculate_mol_topology`** from `server-2` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool`
-- **`calculate_mol_structure_complexity`** from `server-2` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool`
-- **`calculate_smiles_similarity`** from `server-2` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool`
-- **`AromaticityAnalyzer`** from `server-28` (sse) - `https://scp.intern-ai.org.cn/api/v1/mcp/28/InternAgent`
+- **`calculate_mol_topology`** from `server-2` (streamable-http) - `SCP 2/DrugSDA-Tool`
+- **`calculate_mol_structure_complexity`** from `server-2` (streamable-http) - `SCP 2/DrugSDA-Tool`
+- **`calculate_smiles_similarity`** from `server-2` (streamable-http) - `SCP 2/DrugSDA-Tool`
+- **`AromaticityAnalyzer`** from `server-28` (sse) - `SCP 28/InternAgent`
 
 ## Workflow
 
@@ -42,8 +42,6 @@ Fingerprint analysis: topology descriptors, structure complexity, similarity cal
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -54,12 +52,12 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-2": "https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool",
-    "server-28": "https://scp.intern-ai.org.cn/api/v1/mcp/28/InternAgent"
+    "server-2": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool",
+    "server-28": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/28/InternAgent"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -80,8 +78,8 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-2"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/2/DrugSDA-Tool", stack)
-        sessions["server-28"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/28/InternAgent", stack)
+        sessions["server-2"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/2/DrugSDA-Tool", stack)
+        sessions["server-28"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/28/InternAgent", stack)
 
         # Execute workflow steps
         # Step 1: Calculate topological fingerprints

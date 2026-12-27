@@ -41,6 +41,15 @@ BUSY_WINDOW="${ENV_DOCTOR_BUSY_WINDOW:-5m}"     # traffic window
 COUNTER_REQUIRED_RE="${ENV_DOCTOR_COUNTER_REQUIRED_RE:-}"
 COUNTER_KEY_RE='queue|pending|in_?flight|active'
 set -uo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 case "${1:-}" in
   -h|--help) exec sed -n -e '1d' -e '/^#/!q' -e 's/^# \{0,1\}//p' < "$0" ;;
@@ -77,7 +86,7 @@ if [ "$EXECUTE" -eq 1 ]; then
   # aliases must map to one lock.
   PREOUT=$("$0" "$SVC"); PRERC=$?
   if [ "$PRERC" -ne 0 ]; then printf '%s\n' "$PREOUT"; exit "$PRERC"; fi
-  CANON=$(printf '%s\n' "$PREOUT" | grep -oP 'resolved target: \K[^]]+' | head -1)
+  CANON=$(printf '%s\n' "$PREOUT" | sed -n 's/.*resolved target: \([^]][^]]*\).*/\1/p' | head -1)
   [ "$CANON" = "new container" ] && CANON=""
   LOCKKEY="${CANON:-$SVC}"
   LOCK="${SNO_SCRATCH:-${TMPDIR:-/tmp}}/docker-env-doctor-$(printf '%s' "$LOCKKEY" | tr -c 'a-zA-Z0-9_-' '_').lock"
@@ -90,9 +99,9 @@ if [ "$EXECUTE" -eq 1 ]; then
     0) ;;                      # START or RESTART_OK — proceed under the held lock
     *) exit "$RC" ;;
   esac
-  VERD=$(printf '%s\n' "$OUT" | grep -oP '^VERDICT: \K.+' | head -1)
+  VERD=$(printf '%s\n' "$OUT" | sed -n 's/^VERDICT: \(..*\)/\1/p' | head -1)
   ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || die "--execute must run inside the service's repo"
-  CONT=$(printf '%s\n' "$OUT" | grep -oP 'resolved target: \K[^]]+' | head -1)
+  CONT=$(printf '%s\n' "$OUT" | sed -n 's/.*resolved target: \([^]][^]]*\).*/\1/p' | head -1)
   [ "$CONT" = "new container" ] && CONT=""
   resolve_cont() { # rebuild may create the container fresh (START path)
     local names

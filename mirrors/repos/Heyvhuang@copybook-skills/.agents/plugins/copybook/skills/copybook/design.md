@@ -1,6 +1,6 @@
-# Design · 40 tips
+# Design · 43 tips
 
-Copybook's 40 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 43 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -27,8 +27,8 @@ Copybook's 40 tips on design. The order is by saves, not by fit: read the whole 
 | awesome-design-md-shadcn-skill | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
 | component-stress-test | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
 | 11-google-design-resources | Your agent lacks a designer's taste: Google's free design guides and skills checked, rules written into DESIGN.md and CLAUDE.md. |
-| 6-chatgpt-photo-prompts | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
 | cinetic-studio-motion-film-skill | No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source. |
+| 6-chatgpt-photo-prompts | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
 | every-ui-state-with-design | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | image-options-in-one-grid | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
@@ -41,6 +41,9 @@ Copybook's 40 tips on design. The order is by saves, not by fit: read the whole 
 | 12-named-motions | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | internet-archive-clips-and-music | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | refero-style-prompt | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |
+| 3d-character-from-one-picture | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | aaa-graphics-for-your-ai-game | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
 | add-on-for-a-better-3d-game | Your AI stops at its first draft of a 3D game: the game played, compared with real references and fixed before you see it. |
+| fix-fake-looking-game-fire | Orange cones for a fire: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | gta-on-your-childhood-street | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
+| shot-list-from-a-video-you-like | A video stays in your head and you want your own: every shot, line and sound written down, and what the original gets wrong. |

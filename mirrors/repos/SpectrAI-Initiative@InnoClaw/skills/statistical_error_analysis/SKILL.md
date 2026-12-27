@@ -13,11 +13,11 @@ Analyze measurement errors: absolute error, scientific notation, max value, mean
 
 ## Tools Used
 
-- **`calculate_absolute_error`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
-- **`convert_to_scientific_notation`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
-- **`calculate_max_value`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
-- **`calculate_mean_square`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
-- **`format_scientific_notation`** from `server-26` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis`
+- **`calculate_absolute_error`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
+- **`convert_to_scientific_notation`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
+- **`calculate_max_value`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
+- **`calculate_mean_square`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
+- **`format_scientific_notation`** from `server-26` (streamable-http) - `SCP 26/Data_processing_and_statistical_analysis`
 
 ## Workflow
 
@@ -52,8 +52,6 @@ Analyze measurement errors: absolute error, scientific notation, max value, mean
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -64,11 +62,11 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "server-26": "https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis"
+    "server-26": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -89,7 +87,7 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["server-26"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/26/Data_processing_and_statistical_analysis", stack)
+        sessions["server-26"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/26/Data_processing_and_statistical_analysis", stack)
 
         # Execute workflow steps
         # Step 1: Calculate absolute error

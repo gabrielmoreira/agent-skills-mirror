@@ -1,5 +1,9 @@
 # A shared coaching language
 
+> The four phases, the intentions and the four criteria are the vocabulary of R. Verheijen, R. Marić
+> and M. Lucassen (*Analysing Football*, 2024; *Designing Training Situations*, 2025). Wording and
+> examples are the author's.
+
 Staff and players read an action the same way only if words mean the same thing to all.
 On the pitch players mostly need three things: **where the space to exploit is** (team
 intention), **what each one does to exploit it** (individual intention) and **how**
@@ -33,8 +37,8 @@ stopping play: change a lever and ask one or two questions in the break
 - **In defence**, close the centre in this order: in front of our front line, in front of our
   midfield line, in front of our back line, behind it.
 
-Short build-up exists to create the option behind one of their lines. If the best option is
-already there, the ball goes there at once.
+Short passes have one job: opening a target behind one of their lines. When that target is
+already open, skip the build-up and play it straight away.
 
 ## Individual intentions
 
@@ -47,9 +51,9 @@ already there, the ball goes there at once.
 
 ## The four criteria: position, timing, direction, speed
 
-In attack: as close as possible to the opponent's goal, as early as possible, as directly as
-possible, as fast as possible. Move away, wait, turn or slow down **only as much as needed**.
-In defence the same criteria apply to closing the centre.
+In attack, prefer the position nearer their goal, the earlier moment, the straighter line and
+the higher speed. Dropping away, waiting, turning and braking are exceptions: use **the least
+that does the job**. When defending, read the same four criteria as ways to close the centre.
 
 | Criterion | Example (attack) | Example (defence) |
 |---|---|---|
@@ -74,13 +78,13 @@ who attracts opponents and frees someone further ahead. Numbers in our half are 
 
 | Instead of | Say | Why |
 |---|---|---|
-| "Break the lines" | "Use the space behind their midfield line, with a team-mate receiving there" | Names the line and the receiver |
-| "Move!" | "Become an option behind their holding midfielder" | Says where and for what |
-| "More intensity" | "Close the centre before their midfielder turns" | Says what and when |
-| "Press!" | "Stop the ball moving inside" | Names the individual intention |
-| "Bad pass" | "What did you want to do?" | The error may start before execution |
+| "Break the lines" | "Use the space behind their midfielders: a team-mate is receiving there" | Points to the line and the receiver |
+| "Move!" | "Offer yourself between their holding midfielder and their defence" | Points to the place and the purpose |
+| "More intensity" | "Close inside before their attacking midfielder can turn" | Points to the task and the moment |
+| "Press!" | "Take away his way into the centre" | Says the intention of the single player |
+| "Bad pass" | "What did you want to do?" | The error often starts before the kick |
 
-A short correction, always the same, is worth more than a long explanation.
+Keep corrections short and always in the same words: players remember them better than a speech.
 
 ## Questions for the breaks
 
@@ -96,15 +100,15 @@ One or two per break, in this order: did two players misunderstand each other
 - "Who had to close the centre?"
 - "How many were behind the ball?"
 
-State clearly what to obtain and leave the solution free, inside the principles. Give the
-solution directly only where the situation is fixed: set pieces, starting positions, the
-line rule.
+State clearly what to obtain and leave the solution free, inside the principles. Say the answer
+outright only when the situation repeats identically: set pieces, starting positions, the line
+rule.
 
 ## Mini glossary (EN / IT)
 
 | English | Italiano | Meaning |
 |---|---|---|
-| Rest defence | Preventiva | Players kept behind the ball while attacking, counted on their high attackers |
+| Rest defence | Preventiva | Players kept behind the ball while attacking, counted on their high attackers, plus one |
 | Counter-press | Riaggressione | Immediate pressure by the nearest players after losing the ball |
 | Covered ball | Palla coperta | The carrier cannot play long: pressed, back to goal or controlling a difficult ball |
 | Uncovered ball | Palla scoperta | The carrier has head up and body open to play behind our line |

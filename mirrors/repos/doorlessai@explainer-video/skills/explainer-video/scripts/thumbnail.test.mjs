@@ -33,7 +33,7 @@ test('Old case links resolve to the gallery without restoring a studio or loadin
   }
  }
 })
-test('All 132 examples brief a new subject, independent of demo footage, claims and hooks',async()=>{
+test('All 133 examples brief a new subject, independent of demo footage, claims and hooks',async()=>{
  await import('../../../docs/thumbnails/art/046.js')
  const asset=ThumbFrames['046-art'][0]
  const topic='Recovering deleted files',evidence='Illustrative restoration from backup'
@@ -77,8 +77,8 @@ test('014 uses three matching shots and independent editable headlines',async()=
  }
 })
 test('One finished image, five hooks, three frames and three layouts for every video',async()=>{
- assert.equal(ThumbCases.length,132)
- assert.equal(new Set(ThumbCases.map(x=>x.no)).size,132)
+ assert.equal(ThumbCases.length,133)
+ assert.equal(new Set(ThumbCases.map(x=>x.no)).size,133)
  assert.deepEqual(ThumbCases.map(x=>x.slug).sort(),EXPLAINER_GALLERY_DATA.styles.map(x=>x.id).sort())
  const chosen=new Set()
  for(const t of ThumbCases){

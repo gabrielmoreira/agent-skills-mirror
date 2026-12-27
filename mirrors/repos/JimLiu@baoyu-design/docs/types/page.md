@@ -147,7 +147,9 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   `not_granted`; a site set to `OA_MEDIA=off` with no such source has no `media` (`use("media")` is `null`). What is
   made is stored as the page's uploads (`/_blob/…`) and syncs back with `_blobs/`
   ([Hosting](../hosting.md#pages-and-editors-that-make-media)). An agent makes media on this computer.
-- **Not on a site**: snapshots (pictures) are made on this computer from the working copy, as for other types.
+- **Not on a site**: snapshots (pictures) are made on this computer from the working copy, as for other types. An agent
+  that only has the site's MCP gets a page address in their place, read-only and good for 5 minutes, to open with its own
+  browser ([Remote MCP](../connecting-agents.md#remote-mcp)): `snapshot` takes `width`, `height` and `scheme` there.
   `capture` runs on this computer only: a site answers `unsupported`, because it never fetches a page for an agent.
 - **Embeds on a site**: a page shows another artifact of the same site, and each viewer sees only the ones they may
   open themselves; the others are refused (`not_found`) and the element shows its own words. A site's page cannot

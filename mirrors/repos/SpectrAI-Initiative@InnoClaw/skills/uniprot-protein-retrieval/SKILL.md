@@ -26,6 +26,7 @@ This workflow retrieves protein sequences and associated information from the Un
 **Implementation:**
 
 ```python
+import os
 from mcp.client.streamable_http import streamablehttp_client
 from mcp import ClientSession
 import json
@@ -40,7 +41,7 @@ class OrigeneClient:
         try:
             self.transport = streamablehttp_client(
                 url=self.server_url,
-                headers={"SCP-HUB-API-KEY": "<your-api-key>"}
+                headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])}
             )
             self._stack = AsyncExitStack()
             await self._stack.__aenter__()
@@ -73,7 +74,7 @@ class OrigeneClient:
             return {"error": f"Parse error: {e}", "raw": str(result)}
 
 ## Initialize client
-client = OrigeneClient("https://scp.intern-ai.org.cn/api/v1/mcp/10/Origene-UniProt")
+client = OrigeneClient(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/10/Origene-UniProt")
 if not await client.connect():
     print("Connection failed")
     return

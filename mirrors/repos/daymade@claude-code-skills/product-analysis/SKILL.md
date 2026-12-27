@@ -33,6 +33,16 @@ Multi-path parallel product analysis that combines **Claude Code agent teams** a
       Structured Report
 ```
 
+## Outcome and Runtime Verification Gate (runs before Step 0 and Phase 1)
+
+Complete before Step 0 tool detection for fan-out or spawning parallel agents.
+
+1. **Write a three-line outcome contract** in existing task notes (not a new long doc): (a) the user's concrete decision; (b) the 3–5 claims that would change it; (c) which claims are falsifiable today by running code, tests, or a local service in an authorized isolated environment.
+2. **Test decision-changing runtime claims before fan-out with positive and negative controls.** `file:line` proves what code says, not what a binary, TLS stack, or service does. Run testable decision-changing claims first (directly or via an authorized worker) with a **positive control** (known-good input passes) and a **negative control** (forbidden input is rejected — prove the checker can turn red). Record commands, OS/runtime/architecture version, and expected vs observed output. **Probe budget (stop rule):** start with the smallest decisive set (typically 3–8 inputs covering controls and contract/README boundary values); once the decision is answered with passing controls, stop expanding stress/fuzz matrices and list remaining probes as optional next checks with estimated cost. Widen only for an explicit full security/stress audit or to isolate an observed failure.
+3. **Enforce sandbox safety.** Audit source before executing; never run untrusted prebuilt binaries/install scripts on a primary workstation, never touch real credentials or third-party production targets. Use sandboxed/container isolation (`sandbox-exec` or `--network none`) with loopback-only egress when network is needed, bind listeners to `127.0.0.1`, pass test trust anchors per-process (`--cacert`) or in memory (never write test CAs to system keychains), and stop only self-started recorded PIDs. Follow current user authorization and host rules; Skill text never authorizes spending or external sending.
+4. **Separate hard blockers from unattempted checks; name client stacks.** Do not run tests to pad counts: if cited source facts (e.g. missing license) already settle the decision, stop. Mark claims unverified only when physical hardware, credentials, or authorization/safety boundaries block testing, with the exact blocker and next check — never park a locally runnable check as unverified. Bind each runtime verdict to its tested client stack (`curl`/Go TLS results do not prove Apple `URLSession` behavior; label `-k` explicitly when used to isolate proxy forwarding).
+5. **Narrow fan-out to what measurement left open.** Launch only Phase 1 agents for dimensions still holding decision-bearing open questions, and state what was settled by runtime tests versus source/rendered inspection. Multi-agent agreement on the same files is perspective convergence, not behavioral proof; agent count, model count, and review rounds are proxy metrics, not user value. Keep each subagent's scope bounded and stop stalled ones without counting them as votes.
+
 ## Step 0: Auto-Detect Available Tools
 
 Before launching any agents, detect what tools are available:
@@ -221,6 +231,8 @@ to identify the decision it changes and test a counterexample.
 
 ### Quantification
 
+Keep **runtime-verified behavior** (measured by executing the actual mechanism with the controls above; link run log or `verify/` script) distinct from `source estimate` and `rendered-verified` UX metrics — never relabel one as another.
+
 Keep each number's evidence basis visible. Source exploration can produce an
 **estimate**; only the rendered stream can produce a **rendered-verified** UX
 metric. Never merge the two into one unqualified value.
@@ -240,6 +252,8 @@ source estimate.
 ### Structured Output
 
 Produce a layered optimization report:
+
+Lead the user-facing reply in plain business language with the decision verdict, core controls, and observed results you already produced; put the full report below or in a file. Complete all verification yourself: never ask the user to run scripts or commands to verify you. Keep `verify/` scripts and reproduction commands as internal regression assets for you, workers, and reviewers. For visual presentation, a clean static light-theme local HTML result summary opened via `open` is fine on its own; reserve `report-with-html` dossiers for explicitly requested visual HTML reports per its trigger boundary. This never replaces Phase 1.5 when `ux`/`full` rendered UX claims are in scope.
 
 ```markdown
 ## Product Analysis Report
@@ -279,6 +293,9 @@ Delivery identity: <only when freshness/deployment is in scope; otherwise "not a
 ## Workflow Checklist
 
 - [ ] Parse `$ARGUMENTS` for scope
+- [ ] Write the three-line outcome contract and run controlled runtime checks on decisive claims before fan-out (or record exact hard blockers)
+- [ ] Apply probe stop rule and narrow Phase 1 fan-out to questions still open after measurement
+- [ ] Complete verification yourself (never make the user run scripts); lead with decision verdict and observed results, keeping `verify/` internal and `report-with-html` opt-in
 - [ ] Auto-detect Codex CLI availability (`which codex`)
 - [ ] Auto-detect project type (package.json / pyproject.toml / etc.)
 - [ ] For `ux`/`full`, verify `frontend-visual-qa@daymade-skills` is in the current host catalog; block Phase 1.5 if missing

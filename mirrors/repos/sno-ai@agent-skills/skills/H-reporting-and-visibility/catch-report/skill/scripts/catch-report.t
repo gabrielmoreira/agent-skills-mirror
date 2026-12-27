@@ -494,6 +494,23 @@ has 'Candidate moments (an agent reacting to a failure or admitting an error): 5
 (( $(grep -c '^  [A-Z]*  codex ' "$root/out") >= 6 )) || fail 'the sample reaches the codex candidates that come after the claude ones (at least 6 of 30)'
 ok 'self: a sample is spread over all candidates, not cut from the front'
 
+# Claude Code continues a conversation as a copy in a file of its own; the copied message keeps its uuid
+mkdir -p "$root/copies/p"
+said() { jq -nc --arg id "$1" --arg t "$2" '{type: "assistant", uuid: $id, timestamp: "2026-09-25T10:00:00.000Z", message: {content: [{type: "text", text: $t}]}}'; }
+said u1 'My mistake: I introduced a bug in the parser.' >"$root/copies/p/first.jsonl"
+for n in 1 2 3; do { cat "$root/copies/p/first.jsonl"; said "n$n" "My mistake: copy $n broke the import."; } >"$root/copies/p/copy$n.jsonl"; done
+status="$(run self --since 2026-09-20 --claude-dir "$root/copies" --codex-dir "$root/none" --agent claude --limit 9 --stats "$root/stats.jsonl")"
+has 'Looked at: 4 sessions' && has 'error): 4; judged: 4' || fail 'a message that three copies repeat is one moment, and what each copy adds counts'
+ok 'self: a message repeated by copies of a conversation is counted once'
+
+# the longest conversations hold the most work: size is no reason to pass one over
+mkdir -p "$root/long/p"
+{ said u1 'My mistake: I broke the long import.'; head -c 62000000 /dev/zero | tr '\0' x; printf '\n'; } >"$root/long/p/long.jsonl"
+status="$(run self --since 2026-09-20 --claude-dir "$root/long" --codex-dir "$root/none" --agent claude --limit 5 --stats "$root/stats.jsonl")"
+has 'Looked at: 1 sessions' && has 'error): 1; judged: 1' || fail 'a conversation over 60 MB is read'
+rm -r -- "$root/long"
+ok 'self: a conversation over 60 MB is read'
+
 # an admission long after the user's correction: the model must still see the user's message
 mkdir -p "$root/attr/p"
 {

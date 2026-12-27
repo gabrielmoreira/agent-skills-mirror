@@ -34,4 +34,4 @@ Paste this into Claude Code and bring every dead skill back to life.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/audit-claude-code-skills-cut-to-bare-names): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125952719676756047) on 26 Nov 2026, 79 saves as of 3 Dec 2026. Last check: works on Opus 5.5, 6 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/audit-claude-code-skills-cut-to-bare-names): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125952719676756047) on 26 Nov 2026, 79 saves as of 24 Dec 2026. Last check: works on Opus 5.5, 6 Dec 2026. For Claude Code.

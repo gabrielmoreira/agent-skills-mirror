@@ -112,6 +112,7 @@
 2. **严禁直接写 `<root>/doc/`**（也不要用 `Artifact publish` 传 `files`）：全部通过 `create`、`read`、`update`、`batch`、`delete`、`import`、`export` 完成。在 daemon 下用 `Artifact call` 调用，不要直接跑类型脚本：调用会经过打开着的页面的服务器。脚本连不上服务器时会自己写文件夹，写时持有文档的写锁（`doc/.write.lock`），服务器一秒内重新读入，所以打开着的页面能看到，后面的写入也不会把它覆盖。
 3. 更新时传入 `ifRev` 防止覆盖用户正在打字的内容；修改用户已有文稿时，除非明确要求直接改写，否则优先用 `"suggest": true` 提出建议。
 4. 在 Markdown 中使用 `<?oa block KEY?>` 放置芯片，并在 `blocks` 中定义对应条目（`pending`、`date`、`mention`、`dropdown`、`paragraph`）。带图注的图片或图表嵌入可用 `<figure>…</figure>`（配可选 `<figcaption>`）一步写入；脚注（`[^1]` 与 `[^1]: …`）在同一 op 或同一次 `update` 的多个 op 之间按标签自动配对，`check` 会在存在空脚注或孤立脚注段落时给出警告。
-5. **生成媒体。** 说明开头写着现在能生成什么。只在正文需要时生成图片：先出 `draft`，替代文字按图里实际的内容写。每次调用花的都是用户的账户。
+5. **发布到站点后**，文档是一份会同步的[本地副本](../connecting-agents.zh-CN.md#你电脑上的副本)：照样用这些调用，断网时也行。同步会合并两边的文字，写在同一段里也一样，打开的页面马上显示。两边把同一处文字换成了不同的说法，一边删掉了另一边写过的块，或者两边给标签页、文档、表格列改了不同的名字或设置时，它会来问（[冲突](../agent-guide.zh-CN.md#已发布的作品和它的本地副本sync)）。
+6. **生成媒体。** 说明开头写着现在能生成什么。只在正文需要时生成图片：先出 `draft`，替代文字按图里实际的内容写。每次调用花的都是用户的账户。
 
 完整 ops 语法、芯片规范、标签页与修订建议工作流见 [artifact-types/docs/SKILL.md](../../artifact-types/docs/SKILL.md) 及 `artifact-types/docs/reference/`。

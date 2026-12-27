@@ -34,6 +34,8 @@ Full statement of the principles: [PRINCIPLES.md](../PRINCIPLES.md) — read it 
 
 **Apply [Intent](../intent/SKILL.md) automatically before beginning.** For an automatically scheduled run, Intent aligns the trigger and scope inherited from Goal or Improve; for a manual diagnostic run, it aligns the operator's arc-question. The operator should never have to invoke Intent separately. If Intent is not installed, stop and say so: ACS is installed as a suite.
 
+**Cohort-first dispatch (Bar 13).** Before reading the arc (Step 1), check whether [Converge](../converge/SKILL.md) is installed and a multi-model frontier cohort is available. Whenever both are available, run `Learn` (including any Step 4c prior-learning audit) through [Converge](../converge/SKILL.md) so a single model does not cement a context-starved learning. When `Converge` is not installed (such as on a default five-skill install), or only a single model is available, or the cohort is unavailable, incomplete, or unresolved, proceed **only with visible degradation**: stamp `Cohort status: single-model learning — not cohort-converged` in both `learning.md` and the Learn trail entry (never silently claim cohort convergence).
+
 ### 0. Read the goal first (all scopes)
 
 Before forming any scope statement, read the governing goals that exist. They are the operator-held goal — what the target is for and what constraints hold across all runs. Reading it first ensures the arc is read against what the operator actually cares about, not retrofitted afterward.
@@ -143,7 +145,7 @@ Past learnings can be wrong — especially when formed earlier with incomplete c
 1. Treat every active claim and operational rule in `learning.md` as a falsifiable hypothesis, not settled truth.
 2. Ask explicitly: *"Which prior learning lacked context we now have, turned out wrong, and sent the work down a wrong turn?"*
 3. When a prior learning is falsified: **never erase or rewrite the trail**. Record an explicit `[!REVERSAL]` in this Learn run's trail entry naming both the flawed prior learning and the downstream wrong turn it triggered, then retire or replace the superseded claim/rule in `learning.md`.
-4. **Cohort-first policy (Bar 13):** Whenever `Learn` or this Step 4c prior-learning audit triggers and a multi-model frontier cohort is available, run it through [Converge](../converge/SKILL.md) (Phased Multi-Model Convergence) so a single model does not cement a context-starved learning. When only a single model is available, proceed **only with visible degradation**: stamp `Cohort status: single-model learning — not cohort-converged` in both `learning.md` and the Learn trail entry (never silently claim cohort convergence).
+4. **Cohort-first policy (Bar 13):** Apply the ingress cohort-first rule above to this audit as well; when single-model, stamp `Cohort status: single-model learning — not cohort-converged` visibly in both `learning.md` and the Learn trail entry.
 
 Include two lines in the Learn record:
 - `Prior-learning audit: not triggered` or `Prior-learning audit: FIRED — <evidence; N claims/rules challenged, M reversed>.`
@@ -164,7 +166,8 @@ The file shape is simple:
 ```markdown
 # learning.md — <target name>
 
-_Derived view of the trail at <last record id of this scope>; written by the agent; last updated: YYYY-MM-DD (run: <slug>)_
+_Derived view of the trail through <this Learn run's record id>; written by the agent; last updated: YYYY-MM-DD (run: <slug>)_
+_Cohort status: cohort-converged (<model families>) | single-model learning — not cohort-converged_
 
 ## Current claims
 
@@ -183,7 +186,7 @@ _Derived view of the trail at <last record id of this scope>; written by the age
 <From step 4, if triggered. Omit section if step 4 was not run.>
 ```
 
-Only Learn, or Work in its own runs, refreshes `learning.md`; label it with the trail revision it was derived from (the `_Derived view_` line of the shape above) and commit it as Record's commit routine describes. Never commit changes to `goal.md` from a Learn run.
+Only Learn, or Work in its own runs, refreshes `learning.md`. Create this Learn run's trail record (Step 6) before finalizing the `_Derived view_` line so `learning.md` names this Learn record's id (avoiding immediate self-staleness in `memory_check.py`), then commit both together as Record's commit routine describes. Never commit changes to `goal.md` from a Learn run.
 
 ### 5a. Bound every silence claim
 

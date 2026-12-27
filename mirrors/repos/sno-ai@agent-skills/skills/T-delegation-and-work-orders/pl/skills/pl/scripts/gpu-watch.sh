@@ -15,6 +15,15 @@
 # Exit: 0 healthy/window elapsed; 3 active then stalled; 4 never active; 2 usage/probe error.
 # Samples and verdicts append to ai-doc/ACTIVE/PL/gpu-watch.jsonl.
 set -euo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 ACTIVE_PCT="${GPU_WATCH_ACTIVE_PCT:-10}"
 SMI="${GPU_WATCH_SMI:-nvidia-smi}"
 die() { printf 'gpu-watch: %s\n' "$*" >&2; exit 2; }

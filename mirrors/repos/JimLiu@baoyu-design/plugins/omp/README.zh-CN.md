@@ -43,7 +43,7 @@ omp plugin install npm:omp-open-artifacts
 | 页面上的评论和请求 | 立刻送到拥有该作品的会话。你本人的话作为用户消息：OMP 空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为 `open-artifacts` 自定义消息交给模型，不会被当作你说的话；OMP 空闲时同样会被唤醒。会话关闭期间发来的消息，在你重新打开它（`omp --resume`）时送达。 |
 | 系统提示词 | 常驻的 Open Artifacts 提示词，在 `before_agent_start` 时加进 OMP 发给模型的系统提示词。 |
 | Skill `open-artifacts` | 按 OMP 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到本包的 `skills/` 文件夹——OMP 会扫描扩展包的这一目录；安装后的副本在 daemon 连上后再按已安装的类型重写（源码目录里保留仓库中的文件）。用 `/skill:open-artifacts` 加载。 |
-| 命令 `/open-artifacts <类型> <要做什么>` | 把 skill 和你的要求作为一条用户消息发出去，并把已安装的类型作为补全。OMP 发送消息时不会展开 `/skill:`，所以命令自己带上 skill 文本。 |
+| 命令 `/open-artifacts <类型或模板> <要做什么>` | 把 skill 和你的要求作为一条用户消息发出去，并把已安装的类型和模板作为补全，类型在前。OMP 发送消息时不会展开 `/skill:`，所以命令自己带上 skill 文本。 |
 | 会话状态 | OMP 工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙。一轮中暂时的停顿（OMP 的 `willContinue`）仍然是 `running`。OMP 自己的 `write` 和 `edit` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 
 OMP 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览器里打开页面，agent 也会把 `view_url` 给你。

@@ -13,10 +13,10 @@ Analyze orphan drugs: Monarch disease phenotypes, OpenTargets targets, FDA drug 
 
 ## Tools Used
 
-- **`get_joint_associated_diseases_by_HPO_ID_list`** from `monarch-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch`
-- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets`
-- **`get_clinical_studies_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug`
-- **`pubmed_search`** from `search-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search`
+- **`get_joint_associated_diseases_by_HPO_ID_list`** from `monarch-server` (streamable-http) - `SCP 16/Origene-Monarch`
+- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `SCP 15/Origene-OpenTargets`
+- **`get_clinical_studies_info_by_drug_name`** from `fda-drug-server` (streamable-http) - `SCP 14/Origene-FDADrug`
+- **`pubmed_search`** from `search-server` (streamable-http) - `SCP 7/Origene-Search`
 
 ## Workflow
 
@@ -46,8 +46,6 @@ Analyze orphan drugs: Monarch disease phenotypes, OpenTargets targets, FDA drug 
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -58,14 +56,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "monarch-server": "https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch",
-    "opentargets-server": "https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets",
-    "fda-drug-server": "https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug",
-    "search-server": "https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search"
+    "monarch-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/16/Origene-Monarch",
+    "opentargets-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets",
+    "fda-drug-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug",
+    "search-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -86,10 +84,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["monarch-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch", stack)
-        sessions["opentargets-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets", stack)
-        sessions["fda-drug-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/14/Origene-FDADrug", stack)
-        sessions["search-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search", stack)
+        sessions["monarch-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/16/Origene-Monarch", stack)
+        sessions["opentargets-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets", stack)
+        sessions["fda-drug-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/14/Origene-FDADrug", stack)
+        sessions["search-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search", stack)
 
         # Execute workflow steps
         # Step 1: Map phenotypes to diseases

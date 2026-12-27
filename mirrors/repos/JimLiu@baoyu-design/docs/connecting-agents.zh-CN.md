@@ -59,7 +59,7 @@ open-artifacts daemon run --port 4978
 > 的 daemon 用的端口：如果那时你的 daemon 恰好停着，试用的 daemon 就占了这个端口，你的 Agent 应用下次启动的 daemon 只能用
 > 4801，它们之前给出的页面地址就打不开了。
 
-**运行了什么。** 下面每个命令行步骤，都在写这篇指南时对同一台电脑上的一个站点运行过（`http://127.0.0.1:4977`，作品在
+**运行了什么。** 下面的命令行步骤，除了本地副本的那些（`sync`、`pull`），都在写这篇指南时对同一台电脑上的一个站点运行过（`http://127.0.0.1:4977`，作品在
 `127-0-0-1.nip.io` 上），用的是上面那样单独的 `OPEN_ARTIFACTS_HOME` 和 4978 端口；**预期：**里的内容抄自那次运行，只是把
 站点地址写成了 `https://artifacts.example.com`。各个应用的说明来自 `plugins/README.md`，那里写了每个应用是怎么检查的。
 远程 MCP 是用 curl 充当客户端运行的。
@@ -219,7 +219,10 @@ open-artifacts publish ./team-board
 ```
 Added /path/to/team-board as open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e (whiteboard, "Whiteboard element test").
 Published to work: https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+A copy stays on this computer, at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e: go on working there. It syncs by itself, or with open-artifacts sync art_0mwrwt1jtf8c269e185698c2e.
 ```
+
+在站点上编辑的作品没有最后一行（见[下文](#在站点上编辑实时)）；站点需要更新才支持 Docs 和 Sheets 的副本时，它们就是这样。
 
 标题用内容里声明的标题（文档或白板的名字），没有的话用文件夹名，站点也会让标题跟着内容走。看不出类型的文件夹会被拒绝，
 提示 `No artifact in <folder>.`，修复建议里给出带 `type_url` 的 `adopt` 调用。
@@ -238,43 +241,188 @@ work (https://artifacts.example.com): signed in as Owner, connected
 
 `daemon.log` 里有 `link: published art_0mwrwt1jtf8c269e185698c2e to work (https://artifacts.example.com/a/…)`。
 
-### 确认电脑上的改动到了站点
+### 你电脑上的副本
 
-改一下文件夹里的文件（这里把 `db/board/meta.json` 里白板的标题从 “Whiteboard element test” 改成 “Team board”），等几秒，
-然后：
+发布会把作品放到站点上，同时在你的电脑上留下一份完整的**本地副本**：文件、评论、数据和版本历史都在。你和 Agent 继续在这份
+副本里工作，不需要连着站点。副本会不时**同步**：电脑上的改动送到站点，别人在站点上的改动取回来，两边对同一个作品的改动会合并。
+
+- **两个地址。** 你电脑上的 `/a/<id>` 打开你的副本。要发给别人的是站点上的地址（`https://…/a/<id>`）。在 Agent 拿到的结果里，
+  前者是 `view_url`，后者是 `cloud.view_url`。
+- **站点上的评论和请求**在下一次同步时送到你的 Agent。你在副本里写的评论，下一次同步后出现在站点上。
+- **Docs 和 Sheets** 和其他作品一样有副本，同步取回的内容直接出现在打开的页面上，不用刷新。前提是站点支持：站点需要更新时，
+  它们在站点上编辑（见[在站点上编辑](#在站点上编辑实时)）。站点后来更新了，它们也留在那里，直到你另作选择。在这台电脑开始保留
+  本地副本之前发布的作品，以及[用令牌登录](#提前配置电脑)的电脑发布的作品也是这样。
+- **版本历史**跟着副本走，只有文档的标签页是两边各有一份：每次同步会把取回的内容记成一个版本。
+- **截图和导出**由 Agent 在你的电脑上、用这份副本完成。
+- **分享需要站点。** 谁能打开作品由站点决定。你电脑上的分享面板通过站点读取和修改，所以只有站点连得上时才能用。
+- 没人改动的副本不会给站点带来任何请求。
+
+### 什么时候同步
+
+默认自动进行，你也可以关掉：
+
+- 你打开作品，或者 Agent 开始处理它时：daemon 问站点有没有新东西，每个站点 15 秒内最多问一次（在这之内又打开作品，会等时间到了再问）；
+- Agent 的一轮结束时、你关掉作品的最后一个页面时，或者最后一次改动两分钟后，以先到的为准；
+- daemon 启动时，如果有还没送出的改动；
+- 每隔若干分钟，如果你这样设置：`open-artifacts config set sharing.syncEvery 30`（5 到 1440；默认 0，表示关闭）。别人常在
+  站点上给你的 Agent 留言、而你很少在这台电脑上打开作品时，可以用它。
+
+运行 `open-artifacts config set sharing.sync manual` 之后，只有你要求时才同步：在分享面板里，或者用命令：
 
 ```bash
-open-artifacts remote status
+open-artifacts sync
 ```
 
-**预期：**新标题和更晚的同步时间：
+它会同步所有本地副本，有东西要送出或取回的各输出一行，最后说有多少个已经是最新的：
 
 ```
-work (https://artifacts.example.com): signed in as Owner, connected
-  art_0mwrwt1jtf8c269e185698c2e  "Team board"  https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
-    in sync (2026-11-22T14:05:39.776Z)
+art_0mwrwt1jtf8c269e185698c2e "Team board": Sent 1 file to work.
+3 other local copies are up to date.
 ```
 
-`remote status` 里的标题是站点上的；时间是站点最后一次收下改动的时间。写这篇指南的那次运行里，站点 4 秒内就有了新标题
-（用这个人的会话请求它的 Library API `GET /api/open-artifacts.artifact?id=…`，回答 `"title": "Team board"`）。打开网址也能
-看到改动。如果那一行不是 `in sync`，而是 `1 change waiting` 或 `sync failed (…): …`，说明卡在哪里；细节在 `daemon.log` 里。
+`open-artifacts sync <id>` 只同步一个作品，`--json` 以 JSON 输出全部结果。也可以让 Agent 同步，效果一样
+（`Artifact {action: "sync", url}`）。
 
-如果 daemon 无法替换本地文件，会保留原文件，并尝试清理本次写入的临时文件。这个作品首次重试约等 1 秒，
-之后每次等待时间翻倍，最长约 1 分钟。等待期间的改动会在下次重试时一起同步。遇到 `EPERM` 或 `EACCES`，
-请检查应用能否在相应文件夹里替换报错中提到的文件。恢复写入权限后，可以等它自动重试，也可以对实时分享的作品
-运行 `open-artifacts share <id> --site <site> --update`。再用 `open-artifacts remote status` 确认状态回到 `in sync`。
+一次同步要么全部完成，要么什么都没发生：站点上的人不会看到一半的结果。站点没有回应时，改动留在你的副本里，daemon 会再试，
+先是 30 秒后，最后是每 30 分钟一次。站点回答说收不下某个文档或表格时（所有者在那里锁定了它、它对站点来说太大，或者站点退回了
+不支持它们的版本），副本会写明原因，保留你的改动；你再改动或要求同步时会再试，另外每 30 分钟试一次。`open-artifacts remote status` 说明每个作品的情况：`in sync`、
+`2 changes waiting for the next sync`、`sync failed (…): …`，或者在等你选择。细节在 `daemon.log` 里。
 
-### 你电脑上的文件夹会怎样
+如果 daemon 无法替换文件夹里的某个文件（`EPERM`、`EACCES`），会保留原文件，稍后再试。请检查应用能否写入那个文件，再运行
+`open-artifacts sync <id>`。
 
-- 它变成**工作副本**。作品现在以站点上的为准。Agent 在文件夹里写的文件几秒内就送到站点（看到过：白板上新加的元素 5 秒内
-  出现在站点上），别人在站点上的改动也会回到文件夹。
-- 如果同步中途失败，daemon 会记住哪些文件已经传到站点。等它重试其他文件时，你可以继续编辑已经传好的文件。
-  从站点下载到电脑的改动，Agent 下次读取作品时仍能在 `changed_files` 里看到。
-- 两边改了同一处时，以站点的版本为准，你的版本保存在文件夹的 `_agent/conflicts/` 里。
-  文件下载期间你保存的本地修改也会保留。Agent 会收到通知，知道哪些文件有冲突。
-- 在你电脑上打开这个作品（本地端口上的 `/a/<id>`），站点连得上时会跳到网址；连不上时，本地页面显示工作副本，改动先等着。
-- Agent 的截图和导出仍然在你的电脑上、用工作副本完成。
-- 分享在站点上设置：打开网址，在那里点**分享**。
+### 两边改了同一处时
+
+改的是不同的文件、幻灯片、元素或字段时，两边的改动会合并。文档里的文字也会合并，两边写在同一段里也一样（两边把同一处文字换成不同的说法时除外）；
+表格的单元格、行和格式同样如此。同一张幻灯片、画板、页面或预览两边都改过时，只要改的是不同的元素、文字或样式，而且能确定各自属于哪里，
+也会合并；拿不准时，会就整张幻灯片或整个文件来问你。两边在里面改得越多，越可能要问：各改一两处，大多能合；各改十来处，就很少能合了。
+你和站点上的人把同一处改成了不同的样子，或者一边删掉了另一边改过的东西时，同步会停下来问你。哪一边都不会自动胜出；
+每一处都有了答案之前，这个作品不会送出任何内容。期间你可以继续编辑它，
+其他作品照常同步。
+
+```bash
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+art_0mwrwt1jtf8c269e185698c2e "Launch plan": Nothing was sent to work: 1 file changed on both sides in a way that cannot be joined without a choice.
+  slides/title.html (Title): changed here and on work
+    take this computer's: --mine slides/title.html   the site's: --site slides/title.html
+    to compare: base _agent/conflicts/slides/title.html/base, local _agent/conflicts/slides/title.html/local, site _agent/conflicts/slides/title.html/site
+  Answer all of them: open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --mine <path>   (the files are in /path/to/launch-plan)
+```
+
+- `--mine <path>` 用你电脑上的版本，`--site <path>` 用站点上的版本，`--both <path>`（有这个选项时）把两份都留下，成为两项。
+  在一条命令里给每个路径一个答案。路径 `all` 回答剩下的全部：`--site slides/title.html --mine all`。还有东西在等时，命令的
+  退出码是 1。
+- 想自己合并，就读那三个版本（`base` 是两边上一次相同时的内容），在作品文件夹里把文件写成你要的样子，再用 `--mine` 回答。
+  Agent 会收到冲突的通知，可以替你做；如果某个选择会丢掉别人写的内容，它会先问你。
+- 作品的页面上也有同样的选择。
+
+在文档或表格里，一处冲突是一个位置：两边都改写了同一处文字的段落，一边删掉、另一边又写过的段落，两边都改过的名字，
+两边都填过的单元格。它的路径里有 `#`，
+命令会显示两边在那里各是什么：
+
+```
+art_0mwrwt1jtf8c269e185698c2e "Budget": Nothing was sent to work: 2 places changed on both sides in a way that cannot be joined without a choice.
+  sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1 (Costs!B2): changed here and on work; both changed value
+    here: 1300
+    on work: 1400
+    take this computer's: --mine "sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1"   the site's: --site "sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1"
+    to compare: base _agent/conflicts/sheet/edits.jsonl/base, local _agent/conflicts/sheet/edits.jsonl/local, site _agent/conflicts/sheet/edits.jsonl/site
+  …
+```
+
+单元格很多时（例如两边都往同样的行里粘贴过），按它们占的区域显示（`Costs!A2:C40`），一个区域一个答案。冲突很多时，命令只打印前
+20 处。用文件的路径（`sheet/edits.jsonl`）可以回答这个文件里的每一处；给某一处的答案，优先于给它所在区域、文件或 `all` 的答案。
+想自己合并某一处，就在页面上改文档或表格，或者让 Agent 改，再用 `--mine` 回答。它们的文件不能直接编辑。
+
+### 在站点上编辑（实时）
+
+想和别人同时编辑一个作品，就在站点上编辑：每处改动大家立刻都能看到。
+
+```bash
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --live
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --local
+```
+
+- `--live` 先同步一次，之后作品都在站点的地址打开：你电脑上的 `/a/<id>` 会跳过去。Agent 在文件夹里写的文件几秒内就到站点，
+  别人在站点上的改动也会回到文件夹。两边在同一时刻改了同一个文件时，留下站点的版本，你的版本保存在文件夹的
+  `_agent/conflicts/` 里，并通知 Agent。
+- 最后一个页面关闭、最后一次改动过去 30 分钟后，它会自动变回本地副本。`--local` 立即变回去。
+- 如果别人会在站点上按 [Data](types/data.zh-CN.md) 仪表盘的**刷新**，用 `--live` 更合适：查询在你的电脑上运行，本地副本要到下一次
+  同步才知道有人按过。
+- 站点连不上时，你电脑上的 `/a/<id>` 显示文件夹现在的内容，改动先等着。这期间在 Doc 或 Sheet 里输入的内容无法送过去：站点恢复后，
+  它的版本会回到文件夹，你输入的内容保存在 `_agent/conflicts/`，需要时可以让 Agent 重新做一遍这些修改。
+- 对实时的作品，daemon 在这些时候问站点：文件夹里有改动、站点通知文件有变化、与站点的连接断开后恢复，另外每 10 分钟问一次，
+  以防漏掉通知。如果网络不允许事件流通过，则每 30 秒问一次。
+
+### 第二台电脑
+
+你在一台电脑上发布的作品，可以在另一台电脑上也有一份副本。用同一个账号把第二台电脑连接到站点（见[上文](#把电脑连接到站点)），
+再把作品的地址交给 `pull`：
+
+```bash
+open-artifacts pull https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+Copied to this computer: open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e
+It opens at http://127.0.0.1:4800/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+两份副本各自和站点同步。给作品 Agent 的评论和请求，会送到每一台有副本的电脑上的 Agent。
+
+### 别人分享给你的作品
+
+站点上别人的作品，只要分享给了你，也可以把它的地址交给 `pull`：
+
+```bash
+open-artifacts pull https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+Copied to this computer: open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e
+It opens at http://127.0.0.1:4800/a/art_0mwrwt1jtf8c269e185698c2e
+It is Ada's artifact, which you may edit: this copy syncs with it.
+```
+
+在作品库里用**从链接导入…**，或者让 Agent 导入这个地址，结果一样。在站点的作品库页面上，作品菜单里的**在你的电脑上保留一份副本**
+会复制要粘贴的地址。得到什么样的副本，取决于你当时的角色：
+
+- **编辑者。**得到会同步的副本，和你自己作品的副本一样。几个人的副本和站点上的页面可以同时改：改的地方不同会自动合到一起，改了同一处，
+  就在后同步的那台电脑上成为一处[冲突](#两边改了同一处时)。
+- **评论者或查看者。**得到一个内容相同、属于你自己的作品，和站点没有联系，结果里会说明。所有者不允许查看者下载时，查看者得不到副本。
+
+和别人的作品同步的副本，要知道这些：
+
+- **是谁的。**副本页面上的状态、作品库里的卡片和 Agent 得到的结果里，都写着所有者的名字。
+- **只有所有者能做的事。**发布和取消发布、分享、在站点上改名、决定网页能用哪些能力、发布数据看板的数据。你的电脑会拒绝这些操作，并写明
+  所有者是谁、作品在站点上的地址。你在这里改的标题，只有把标题存在文件里的类型才会送到站点。要和别人一起实时编辑，请打开它在站点上的页面。
+- **脚本受限运行。**别人会继续往里面写内容，所以网页、设计和设计系统在你的电脑上只能访问自己的文件（设计和设计系统的编辑器还会加载
+  Google Fonts），网页也用不了模型、连接器、摄像头和麦克风。页面上方有一行提示。副本还在同步时不能解除；站点上的页面能用站点允许的能力。
+- **不会发送的内容。**站点上只有所有者能改的文件会留在你的电脑上，同步结果会列出它们。
+- **评论。**你在副本里写的评论，下次同步后出现在站点上，用的是你在那里的名字。别人的评论不会变。从副本发出的请求交给你自己的 Agent；
+  要找所有者的 Agent，请用站点上的页面。
+- **角色被降为评论者或查看者时。**站点上的改动仍会同步到副本（所有者不允许查看者下载时，查看者收不到），你的改动不再发送，留在你的电脑上。
+  副本会写明这一点，等你又成为编辑者时再发送。
+- **作品不再分享给你，或被删除时。**下次同步时，副本变成你电脑上的普通作品，里面的内容都在。它的页面会说明一次，`sync` 命令和 Agent 的
+  会话里也会说明。原来受限运行的仍然受限，直到你在它的页面上解除。之后它不会自己再连上站点。如果作品又分享给了你，先从作品库里删掉这份副本和它的文件夹，再用 `pull` 取回。
+
+站点要支持这项功能。需要更新的站点会直接说明，你的电脑上不会多出任何东西。
+
+### 留在这台电脑上的内容
+
+副本就是作品文件夹里的普通文件，站点收不回去：
+
+- 取消发布，或者作品在站点上被删除后，文件夹还在，成为只属于这台电脑的作品。[别人的作品](#别人分享给你的作品)的副本也一样：
+  收回一个人的权限只会停止同步，他已经有的内容收不回来。
+- 站点让这台电脑退出登录后（[会话被终止](hosting.zh-CN.md#成员会话)、账号被关闭、用 `--force` 移除站点），同步停止。
+  在那之前已经在这台电脑上的内容，仍然可以打开和复制。
+- 不能留在电脑上的内容，请只在站点上编辑：打开站点的地址，Agent 用[远程 MCP](#远程-mcp)。
+
+为了比较两边，daemon 还在 `<OPEN_ARTIFACTS_HOME>/replicas/<id>/` 里保存上一次同步时的内容，只有你的系统用户能读。取消发布或
+删除作品时会一起删掉。
 
 ### 取消发布
 
@@ -283,7 +431,8 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 ```
 
 **预期：** `Unpublished open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e; it opens at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e again.`
-站点上那份进了站点的回收站，网址失效。文件夹保留，带着站点上的最新改动。之后还可以再发布。
+取消之前会先同步一次，所以文件夹里有站点上的最新改动。两边改了同一处时，这次同步会等你选择，在那之前作品仍是已发布的。之后站点上
+那份进入站点的回收站，网址失效。文件夹保留。以后还可以再发布。
 
 ### Agent 会话里的命令
 
@@ -343,7 +492,9 @@ Agent 使用 `publish` 时不会附带尚未确认的实时数据。拥有完整
 
 ### 给已发布的作品改名
 
-实时同步的作品在电脑上点**重命名**，会请站点保存新名字，再同步回电脑。站点离线时请先重新连接。如果站点运行的旧版本还不支持通过 Link 改名，请在站点上打开作品改名。
+本地副本直接在电脑上改名，下一次同步后站点上就是新名字。作品在站点上的名字只有所有者能改：别人作品的副本，在这里改的名字只在这里用。
+
+在站点上编辑的作品，在电脑上点**重命名**，会请站点保存新名字，再同步回电脑。站点离线时请先重新连接。如果站点运行的旧版本还不支持通过 Link 改名，请在站点上打开作品改名。
 
 ## 默认站点和自动发布
 
@@ -355,8 +506,8 @@ Agent 使用 `publish` 时不会附带尚未确认的实时数据。拥有完整
 
   **预期：** `The default remote is work.`（`remote default --clear` 清掉这个选择；只有一个站点时，它仍然是默认站点。）
 
-- **自动发布新建的作品**：打开之后**新建**的每个作品，都会在后台发布到默认站点。Agent 的工具调用会立刻返回；发布完成前，
-  它的 `view_url` 是本地地址。失败会自动重试，并显示在 `remote status` 和分享面板里。之前建的作品、以及你取消发布过的
+- **自动发布新建的作品**：打开之后**新建**的每个作品，都会在后台发布到默认站点。Agent 的工具调用会立刻返回；发布完成后，
+  `Artifact read` 用 `cloud.view_url` 给出网址。失败会自动重试，并显示在 `remote status` 和分享面板里。之前建的作品、以及你取消发布过的
   作品，都不会动。
 
   ```bash
@@ -412,6 +563,10 @@ chmod 600 ~/.agents/open-artifacts/preset.json
 `preset.json`，最后是默认值。预设只添加一次站点：人删掉的站点不会被加回来，用过的令牌不会再发送。地址、名字和令牌是
 一组：`preset.json` 里的令牌不会和环境变量里的地址配对。仍然写成 `${…}` 的值（应用没有替换）当作没设。已经在运行的
 daemon 保留它启动时的设置：运行 `open-artifacts daemon stop`，下一次工具调用会重新启动它（或者在你自己的终端里运行 `open-artifacts daemon restart`）。
+
+用令牌登录的电脑上，新作品在站点上是**实时**的，不是[本地副本](#你电脑上的副本)：没有人在这台电脑上批准过登录，大家是在
+站点上打开它做的作品，Agent 的工具给出的也是站点上的地址。`open-artifacts sync <id> --local` 可以把一个作品改成本地副本。
+没有令牌时要由人批准这台电脑，新作品和别处一样，从本地副本开始。
 
 预设只管站点。作品在电脑上放哪，以及项目可以自带的设置文件，见[设置，以及作品存在哪里](settings.zh-CN.md)。
 
@@ -542,7 +697,13 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 `mcp add --transport http`），见应用自己的文档。
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
-（`page_url`，1440×900），给能自己打开页面的客户端用。
+（`page_url`，1440×900），给能自己打开页面的客户端用。不论用户是什么角色，那里的页面都是只读的：在上面做什么都不会保存，没有人
+看得到 Agent 在场，别的网站也不能嵌入它。
+
+`page` 作品和发布到站点的类型也有这种地址。它们的 `snapshot` 接受 `width`、`height` 和 `scheme`（`light` 或 `dark`），并原样
+返回，作为打开窗口时该用的设置；点击、滚动和等待由 Agent 在自己的浏览器里做。页面按查看者看到的样子显示，人员里只有所有者的
+名字，页面向模型、连接器或 Agent 提出的请求都会被拒绝。五分钟一到，它的两个主机都停用
+（[页面类作品](hosting.zh-CN.md#页面类作品)）；再要一次就得到新地址。
 
 在能显示 MCP Apps 的应用里，`ShowArtifact {url}` 会在对话里放一张卡片：作品的页面、**打开**和**发送评论**（发一条消息，请 Agent
 阅读评论）。不论用户是什么角色，这个页面都是只读的，地址 30 分钟内有效，需要时卡片会再要一个新的。幻灯片、数据看板和动画可以
@@ -597,7 +758,7 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 有人在站点上发的带标注评论，Agent 读到的几行和在电脑上一样（见[评论编号和标注](integrating/wake.zh-CN.md#评论编号和标注n、annotation-和-picture)）：
 `Comment: #n`、`Where:`、用文字写出的标注（`Marks (N)`）和 `Picture:`。图片能不能打开，取决于 Agent 怎么连到站点：
 
-- **通过关联的电脑**：`Picture:` 是工作副本里的一个 PNG，`<文件夹>/_comments/<消息 id>/marked.png`。daemon 先同步作品，
+- **通过关联的电脑**：`Picture:` 是那台电脑上副本里的一个 PNG，`<文件夹>/_comments/<消息 id>/marked.png`。daemon 先同步作品，
   再通知 Agent，所以 Agent 用自己的文件工具去打开时，文件已经在了。
 - **通过站点的远程 MCP**：`Picture:`（以及 `artifact.feedback` 事件里的 `picture`）是作品文件夹下的路径
   `_comments/<消息 id>/marked.png`，因为站点在 Agent 的电脑上没有文件夹。`ArtifactComments read` 给的也是这个路径；
@@ -613,7 +774,7 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
   或 Agent 发布的仪表盘**不带**数据上去；这时分享面板显示“它的实时数据还没上站点：在你发布数据之前，那边的页面没有数字。”
   和一个 **发布它的数据** 按钮。只有人能按它。
 - **什么时候刷新。** 发布的时候；有人在站点页面上按 **刷新** 的时候（所有者，或者所有者允许编辑者使用 Agent 时的编辑者）；
-  以及电脑连接期间按定时器刷新，默认每 6 小时一次。你的电脑关机时请求的刷新，会等它回来再执行。
+  以及电脑连接期间按定时器刷新，默认每 6 小时一次。你的电脑关机时请求的刷新，会等它回来再执行；作品是[本地副本](#你电脑上的副本)时，等到下一次同步。
 - **为什么只是每 6 小时。** 每次刷新都要对你的数据源跑一遍所有已发布仪表盘的所有实时查询，而大多数数据仓库按查询计费；
   你的电脑也可能在睡眠。需要更新的数字时按刷新。想改定时器，在 `<OPEN_ARTIFACTS_HOME>/settings.json` 里设分钟数，比如
   `{"cloud": {"dataRefresh": 60}}`；`0` 关掉定时器（发布和刷新照常可用）。
@@ -648,7 +809,7 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 
 ## 限制
 
-- 截图、PDF 和视频都在电脑上生成：你的电脑（Agent 用工作副本），或者某个人的浏览器。从不在站点上。
+- 截图、PDF 和视频都在电脑上生成：你的电脑（Agent 用那里的副本），或者某个人的浏览器。从不在站点上。
 - 站点上仪表盘的数字，只新到所有者电脑最后一次刷新的时候。
 - 一个作品同一时间只属于一个站点：要发布到别处，先取消发布。
 - 站点每次推送最多接收 100 MiB（Node），Cloudflare 上是 32 MiB。

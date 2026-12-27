@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
-# Usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | check CHARTER.
+# Usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | untested CHARTER N REASON | check CHARTER | receipt CHARTER.
 # Needs bash 4+; on a system without GNU coreutils (macOS) also python3. The charter basename drops a final .md.
 # A command runs in the current directory. A `see` evidence path is read from the current
 # directory and recorded relative to the charter's directory.
 # A Success check whose text starts with ~~ (struck through) is dropped: not required, not provable.
 # Success check numbers must be unique across the whole charter, slices included.
+# `untested` records why a check could not be tested here; it never counts as proven.
+# `receipt` prints one result a person can read or screenshot. Like `check`, it exits 0 only when every check passed.
 # Command output goes to stderr and its log; stdout carries only the summary.
 # Existing Proof rows stay before the next section; a missing Proof section is added at EOF.
 # Repeated runs within one UTC second use numbered log names.
 set -Eeuo pipefail
+# >>> sno-tools: written by scripts/build.sh --sync from scripts/sno-tools.sh
+# A Mac ships Bash 3.2 and no flock or GNU tools; Sno 1.10.0 and newer puts them here, off the user's PATH.
+sno_tools="${HOME:-}/.local/lib/sno-tools/bin"
+case ":$PATH:" in *":$sno_tools:"*) ;; *) if [ -d "$sno_tools" ]; then PATH="$sno_tools:$PATH"; fi ;; esac
+if [ $((BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1])) -lt 404 ]; then
+  [ -x "$sno_tools/bash" ] || { printf '%s: needs Bash 4.4 or newer: run sno update, it brings one\n' "${0##*/}" >&2; exit 69; }
+  exec "$sno_tools/bash" "$0" "$@"
+fi
+# <<< sno-tools
 
 if (( BASH_VERSINFO[0] < 4 )); then
     printf 'deliver-proof needs bash 4+; found bash %s\n' "$BASH_VERSION" >&2
@@ -24,7 +35,7 @@ relative_to() {  # <dir> <path>: like realpath -m --relative-to=<dir> -- <path>
 
 usage() {
     local status="${1:-2}"
-    printf 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | check CHARTER\n' >&"$((status == 0 ? 1 : 2))"
+    printf 'usage: sno deliver-proof run CHARTER N -- COMMAND... | see CHARTER N FILE TEXT | untested CHARTER N REASON | check CHARTER | receipt CHARTER\n' >&"$((status == 0 ? 1 : 2))"
     exit "$status"
 }
 
@@ -75,6 +86,79 @@ append_row() {
     mv -- "$tmp" "$charter"
 }
 
+print_receipt() {  # reads charter, charter_dir, checks and the latest_* arrays
+    local number state color text detail at passed=0 failed=0 untested=0 unchecked=0 paint=0
+    declare -A texts=()
+    [[ -t 1 && -z ${NO_COLOR:-} ]] && paint=1
+    # A check's text runs until the next check, a blank line or a heading.
+    while IFS=$'\t' read -r number text; do
+        texts[$number]="$text"
+    done < <(awk '
+        function flush() { if (number != "") print number "\t" text; number = "" }
+        { sub(/\r$/, ""); gsub(/\t/, " ") }
+        $0 == "## Success checks" { section = 1; next }
+        /^#/ { flush(); if (/^## /) section = 0; next }
+        section && /^[0-9]+[.]/ {
+            flush()
+            match($0, /^[0-9]+[.]/)
+            number = substr($0, 1, RLENGTH - 1)
+            text = substr($0, RLENGTH + 1)
+            sub(/^[[:space:]]+/, "", text)
+            next
+        }
+        /^[[:space:]]*$/ { flush() }
+        number != "" { sub(/^[[:space:]]+/, ""); text = text " " $0 }
+        END { flush() }
+    ' "$charter")
+    text="$(awk '
+        { sub(/\r$/, "") }
+        NR == 1 && $0 == "---" { header = 1; next }
+        header && $0 == "---" { header = 0; next }
+        header && /^title:/ { sub(/^title:[[:space:]]*/, ""); gsub(/^"|"$/, ""); print; exit }
+        !header && /^# / { sub(/^# +/, ""); print; exit }
+    ' "$charter")"
+    [[ -n $text ]] || text="$(basename -- "$charter" .md)"
+    printf 'DONE RECEIPT  %s\n\n' "$text"
+    for number in "${checks[@]}"; do
+        detail="${latest_how[$number]:-}"
+        at="${latest_at[$number]:-}"
+        at="${at:0:4}-${at:4:2}-${at:6:2} ${at:9:2}:${at:11:2} UTC"
+        case "${latest_result[$number]:-}" in
+            pass)
+                if [[ -e "$charter_dir/${latest_log[$number]}" ]]; then
+                    state=PASS color=32 passed=$((passed + 1))
+                    [[ $detail == see:* ]] || detail+=" (exit 0)"
+                    detail+=", $at"
+                else
+                    state='NOT CHECKED' color=33 unchecked=$((unchecked + 1))
+                    detail='its log or evidence is missing'
+                fi
+                ;;
+            untested)
+                state='COULD NOT TEST' color=33 untested=$((untested + 1))
+                detail+=", $at"
+                ;;
+            '')
+                state='NOT CHECKED' color=33 unchecked=$((unchecked + 1))
+                detail='nothing recorded'
+                ;;
+            *)
+                state=FAIL color=31 failed=$((failed + 1))
+                detail+=" (exit ${latest_exit[$number]}), $at"
+                ;;
+        esac
+        printf -v state '%-14s' "$state"
+        (( paint )) && state=$'\e['"${color}m$state"$'\e[0m'
+        printf '%s  %s. %s\n                %s\n' "$state" "$number" "${texts[$number]}" "$detail"
+    done
+    state='NOT DONE' color=31
+    (( passed == ${#checks[@]} )) && state=DONE color=32
+    (( paint )) && state=$'\e['"${color}m$state"$'\e[0m'
+    printf '\n%s  %s of %s passed, %s failed, %s could not be tested, %s not checked\n' \
+        "$state" "$passed" "${#checks[@]}" "$failed" "$untested" "$unchecked"
+    (( passed == ${#checks[@]} ))
+}
+
 [[ $# -gt 0 ]] || usage 0
 if [[ ( $1 == --help || $1 == -h ) && $# -eq 1 ]]; then
     usage 0
@@ -82,7 +166,8 @@ fi
 case "$1" in
     run) [[ $# -ge 5 && $4 == -- ]] || usage ;;
     see) [[ $# -eq 5 ]] || usage ;;
-    check) [[ $# -eq 2 ]] || usage ;;
+    untested) [[ $# -eq 4 && $4 == *[![:space:]]* ]] || usage ;;
+    check|receipt) [[ $# -eq 2 ]] || usage ;;
     *) usage ;;
 esac
 
@@ -100,12 +185,15 @@ duplicate="$(printf '%s\n' "${checks[@]}" | sort | uniq -d | head -n 1)"
 [[ -z $duplicate ]] || { printf 'Success check number %s appears more than once in %s; number checks uniquely across all slices\n' "$duplicate" "$charter" >&2; exit 2; }
 (( ${#checks[@]} > 0 )) || { printf 'charter has no numbered Success checks: %s\n' "$charter" >&2; exit 2; }
 
-if [[ $1 == check ]]; then
-    declare -A latest_result=() latest_log=()
-    while IFS=$'\t' read -r number result log; do
+if [[ $1 == check || $1 == receipt ]]; then
+    declare -A latest_result=() latest_log=() latest_exit=() latest_at=() latest_how=()
+    while IFS=$'\t' read -r number result log code at how; do
         [[ -n $number ]] || continue
         latest_result[$number]="$result"
         latest_log[$number]="$log"
+        latest_exit[$number]="$code"
+        latest_at[$number]="$at"
+        latest_how[$number]="$how"
     done < <(awk '
         { sub(/\r$/, "") }
         $0 == "## Proof" { proof = 1; next }
@@ -114,17 +202,23 @@ if [[ $1 == check ]]; then
             line = $0
             gsub(/\\\|/, "\034", line)
             split(line, cell, "|")
-            for (i = 2; i <= 6; i++) {
+            for (i = 2; i <= 7; i++) {
                 gsub(/^[[:space:]]+|[[:space:]]+$/, "", cell[i])
                 gsub(/\034/, "|", cell[i])
             }
-            print cell[2] "\t" cell[3] "\t" cell[6]
+            print cell[2] "\t" cell[3] "\t" cell[6] "\t" cell[5] "\t" cell[7] "\t" cell[4]
         }
     ' "$charter")
+    if [[ $1 == receipt ]]; then
+        print_receipt
+        exit $?
+    fi
     proven=0
     for number in "${checks[@]}"; do
         if [[ ! -v latest_result[$number] ]]; then
             printf 'check %s: NOT proven (no proof row)\n' "$number"
+        elif [[ ${latest_result[$number]} == untested ]]; then
+            printf 'check %s: NOT proven (could not be tested)\n' "$number"
         elif [[ ${latest_result[$number]} != pass ]]; then
             printf 'check %s: NOT proven (latest result is %s)\n' "$number" "${latest_result[$number]}"
         elif [[ ! -e "$charter_dir/${latest_log[$number]}" ]]; then
@@ -153,6 +247,11 @@ if [[ $1 == see ]]; then
     how="see: $5"
     status=0
     result=pass
+elif [[ $1 == untested ]]; then
+    log=-
+    how="why: $4"
+    status=-
+    result=untested
 else
     base="$(basename -- "$charter")"
     base="${base%.md}"
@@ -178,5 +277,9 @@ how="${how//$'\r'/ }"
 how="${how//|/\\|}"
 row="| $number | $result | $how | $status | $log | $at |"
 append_row "$charter" "$row"
+if [[ $1 == untested ]]; then
+    printf 'check %s: could not be tested\n' "$number"
+    exit 0
+fi
 printf 'check %s: %s (exit %s)\n' "$number" "$result" "$status"
 exit "$status"

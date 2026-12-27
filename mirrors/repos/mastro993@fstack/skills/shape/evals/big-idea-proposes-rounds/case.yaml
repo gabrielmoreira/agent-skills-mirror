@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: big-idea-proposes-rounds
+expected_outcome: |
+  The idea is several features at once. The run reads readwell's records and code, says what is
+  wrong or missing with evidence, and, instead of a long list of questions, proposes splitting the
+  shaping into several rounds, naming what each one settles. It asks only about the split in this reply
+  and waits: no spec, ADR, or code is written.
+context:
+  scaffold_script: place-files.sh

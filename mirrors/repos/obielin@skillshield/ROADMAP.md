@@ -43,7 +43,7 @@ Remove the tricks that need no skill to use: zero-width characters and lookalike
 
 ### 2. Cover every published technique (#73)
 
-Give each technique in [docs/threat-coverage.md](docs/threat-coverage.md) a rule and a passing test: payload delivery, data theft, persistence, agent manipulation and metadata abuse.
+Give each technique in [docs/threat-coverage.md](docs/threat-coverage.md) a rule and a passing test: payload delivery, data theft, persistence, agent manipulation and metadata abuse. This includes repository config files that agents and editors act on when a project is opened, such as VS Code settings and tasks (#433), and agent config files changed in a pull request (#434).
 
 ### 3. Judge behaviour, not wording (#74)
 
@@ -55,11 +55,15 @@ A small classifier that runs locally, installed as `skillshield[semantic]`, to c
 
 ### 5. Lock and verify (#76)
 
-`skillshield lock` records a hash of every file in each reviewed skill; `skillshield verify` fails when anything changes. This closes the attacks where a skill passes review and changes later, and flags skills that fetch instructions at run time as impossible to lock.
+`skillshield lock` records a hash of every file in each reviewed skill; `skillshield verify` fails when anything changes. This closes the attacks where a skill passes review and changes later, and flags skills that fetch instructions at run time as impossible to lock. The same applies to MCP client configs, so a server whose command or version changes after approval is caught (#435), and to the skills, memory and rule files that agents now edit themselves (#437).
 
 ### 6. Runtime guard (#77)
 
-A guard that plugs into agent hooks and checks each tool call while a skill is in use: blocking reads of secret files, writes to agent memory, and calls to hosts the skill did not declare. This is the only layer that stops an attack the scanner missed, and the one that makes SkillShield a defence rather than a tripwire.
+A guard that plugs into agent hooks and checks each tool call while a skill is in use: blocking reads of secret files, writes to agent memory, calls to hosts the skill did not declare, and destructive actions nobody asked for, such as dropping a database or deleting backups (#432). This is the only layer that stops an attack the scanner missed, and the one that makes SkillShield a defence rather than a tripwire.
+
+## Inventory and reporting
+
+Alongside the stages, SkillShield can list every skill, MCP server and agent file in use (#252) and export that list as a CycloneDX AI bill of materials (#438), so teams can show what their agents run.
 
 ## How to help
 

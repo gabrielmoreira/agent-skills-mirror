@@ -13,10 +13,10 @@ Extract and generate lab protocol: search PubMed, extract protocol from paper, a
 
 ## Tools Used
 
-- **`pubmed_search`** from `search-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search`
-- **`extract_protocol_from_pdf`** from `server-19` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan`
-- **`protocol_generation`** from `server-19` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan`
-- **`generate_executable_json`** from `server-19` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan`
+- **`pubmed_search`** from `search-server` (streamable-http) - `SCP 7/Origene-Search`
+- **`extract_protocol_from_pdf`** from `server-19` (streamable-http) - `SCP 19/Thoth-Plan`
+- **`protocol_generation`** from `server-19` (streamable-http) - `SCP 19/Thoth-Plan`
+- **`generate_executable_json`** from `server-19` (streamable-http) - `SCP 19/Thoth-Plan`
 
 ## Workflow
 
@@ -42,8 +42,6 @@ Extract and generate lab protocol: search PubMed, extract protocol from paper, a
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -54,12 +52,12 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "search-server": "https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search",
-    "server-19": "https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan"
+    "search-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search",
+    "server-19": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/19/Thoth-Plan"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -80,8 +78,8 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["search-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/7/Origene-Search", stack)
-        sessions["server-19"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/19/Thoth-Plan", stack)
+        sessions["search-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/7/Origene-Search", stack)
+        sessions["server-19"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/19/Thoth-Plan", stack)
 
         # Execute workflow steps
         # Step 1: Search PubMed for protocols

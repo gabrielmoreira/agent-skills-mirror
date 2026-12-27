@@ -272,7 +272,8 @@ the last place and without a ticket.
 
 ## `embedLibrary(iframe, options)`
 
-Options: `url`, `harness`, `workspace`, `agentName`, `theme`, `onOpenArtifact(artifact)` (sets `caps.artifacts`),
+Options: `url`, `view` (`templates`: the Templates view alone, at `?view=templates#templates`), `template` (with it: open
+on `<slug>@<marketplace>`), `harness`, `workspace`, `agentName`, `theme`, `onOpenArtifact(artifact)` (sets `caps.artifacts`),
 `onOpenSession({ session, harness })`, `onNewSession({ prompt, artifact })`, `onReady()`, `onError`, `window`. Returns
 `{ setTheme(theme), destroy() }`.
 

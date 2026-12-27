@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tobihagemann/turbo` — 26 default patterns, 14 followed patterns, 178 file(s) materialized.
+Mirror of `tobihagemann/turbo` — 26 default patterns, 14 followed patterns, 179 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tobihagemann/turbo` — 26 default patterns, 14 followed patterns, 17
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 178 |
+| Files         | 179 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,6 +54,7 @@ Mirror of `tobihagemann/turbo` — 26 default patterns, 14 followed patterns, 17
 - `README.md`
 - `docs/workflows.md`
 - `codex/SKILL-CONVENTIONS.md`
+- `claude/SKILL-CONVENTIONS.md`
 - `SKILL-CONVENTIONS.md`
 - `claude/SKILL-INDEX.md`
 - `codex/SKILL-INDEX.md`
@@ -63,7 +64,6 @@ Mirror of `tobihagemann/turbo` — 26 default patterns, 14 followed patterns, 17
 - `docs/examples.md`
 - `docs/claude-code-mod.md`
 - `docs/customization.md`
-- `claude/SKILL-CONVENTIONS.md`
 - `UPDATE.md`
 
 ## File Index
@@ -236,20 +236,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 162 | ✓ | [`codex/skills/write-skill/references/workflows.md`](codex/skills/write-skill/references/workflows.md) |
 | 163 | ✓ | [`codex/skills/write-skill/SKILL.md`](codex/skills/write-skill/SKILL.md) |
 | 164 | ✓ | [`codex/UPDATE.md`](codex/UPDATE.md) |
-| 165 | → | [`claude/SETUP.md`](claude/SETUP.md) |
-| 166 | → | [`claude/SKILL-CONVENTIONS.md`](claude/SKILL-CONVENTIONS.md) |
-| 167 | → | [`claude/SKILL-INDEX.md`](claude/SKILL-INDEX.md) |
-| 168 | → | [`codex/SETUP.md`](codex/SETUP.md) |
-| 169 | → | [`codex/SKILL-CONVENTIONS.md`](codex/SKILL-CONVENTIONS.md) |
-| 170 | → | [`codex/SKILL-INDEX.md`](codex/SKILL-INDEX.md) |
-| 171 | → | [`docs/claude-code-mod.md`](docs/claude-code-mod.md) |
-| 172 | → | [`docs/customization.md`](docs/customization.md) |
-| 173 | → | [`docs/examples.md`](docs/examples.md) |
-| 174 | → | [`docs/requirements.md`](docs/requirements.md) |
-| 175 | → | [`docs/workflows.md`](docs/workflows.md) |
-| 176 | → | [`README.md`](README.md) |
-| 177 | → | [`SKILL-CONVENTIONS.md`](SKILL-CONVENTIONS.md) |
-| 178 | → | [`UPDATE.md`](UPDATE.md) |
+| 165 | ✓ | [`docs/CLAUDE.md`](docs/CLAUDE.md) |
+| 166 | → | [`claude/SETUP.md`](claude/SETUP.md) |
+| 167 | → | [`claude/SKILL-CONVENTIONS.md`](claude/SKILL-CONVENTIONS.md) |
+| 168 | → | [`claude/SKILL-INDEX.md`](claude/SKILL-INDEX.md) |
+| 169 | → | [`codex/SETUP.md`](codex/SETUP.md) |
+| 170 | → | [`codex/SKILL-CONVENTIONS.md`](codex/SKILL-CONVENTIONS.md) |
+| 171 | → | [`codex/SKILL-INDEX.md`](codex/SKILL-INDEX.md) |
+| 172 | → | [`docs/claude-code-mod.md`](docs/claude-code-mod.md) |
+| 173 | → | [`docs/customization.md`](docs/customization.md) |
+| 174 | → | [`docs/examples.md`](docs/examples.md) |
+| 175 | → | [`docs/requirements.md`](docs/requirements.md) |
+| 176 | → | [`docs/workflows.md`](docs/workflows.md) |
+| 177 | → | [`README.md`](README.md) |
+| 178 | → | [`SKILL-CONVENTIONS.md`](SKILL-CONVENTIONS.md) |
+| 179 | → | [`UPDATE.md`](UPDATE.md) |
 
 ---
 

@@ -1,10 +1,10 @@
 # Build a feature
 
-Ends with the capability working on a branch, checked against what was asked and reviewed.
+**Goal:** the capability working and checked against what was asked.
 
-- **Product decisions belong to the user.** When behavior its users would notice is still open, shape it with [**feature-design**](../../feature-design/SKILL.md), which also settles the technical design and has the spec reviewed. A spec the user hands over gets [**spec-review**](../../spec-review/SKILL.md) before you build. A small feature with an obvious reading needs neither: list your assumptions.
-- **Technical decisions are yours.** Use [**design**](../../design/SKILL.md) when one can't be undone or has no precedent in the code.
-- **Build** with [**implement**](../../implement/SKILL.md), handing it the acceptance checks and the spec's path. A spec's slices go in its order, on one branch, with one review at the end.
-- When the user asked for issues, file them with [**create-issues**](../../create-issues/SKILL.md) from the spec and its ADRs. The run ends there.
+1. Ask the product questions only the user can answer. With no one there, take the option that serves the feature's users best and list it as an assumption; one that can't be undone waits.
+2. Shape a feature too big for one session with [**shape**](../../shape/SKILL.md). A smaller one gets no spec or ADR.
+3. Settle a technical decision that can't be undone with [**design**](../../design/SKILL.md).
+4. Build with [**implement**](../../implement/SKILL.md). When the user wants issues instead, file them with [**create-issues**](../../create-issues/SKILL.md) and stop.
 
-**Reply:** what was built, with the branch; what was chosen and why, with each ADR's path; and the open decisions.
+**Reply:** what was built, the assumptions, and the open decisions.

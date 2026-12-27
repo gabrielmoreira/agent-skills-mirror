@@ -35,8 +35,9 @@ class InstalledSpeedWorkflow(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix='b6-speed-workflow-')
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name) / 'new project'
+        # This fixture exercises the legacy project format, not the default Studio engine.
         subprocess.run(['node', str(ROOT / 'scripts/autopilot.mjs'), 'init', str(self.base),
-                        '--style', 'B6', '--ratio', '16:9'], check=True, capture_output=True)
+                        '--style', 'B6', '--engine', 'legacy', '--ratio', '16:9'], check=True, capture_output=True)
         shutil.copytree(ROOT / 'assets/b6/characters/kiosk_keeper', self.base / 'characters/keeper')
         self.project = runtime.read(self.base / 'project.json')
         # An explicit local structural fixture can use bundled diagnostic paint;

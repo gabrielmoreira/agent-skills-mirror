@@ -29,8 +29,9 @@ class HelperTrust(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory(prefix='b6-helper-trust-')
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.base = Path(cls.tmp.name) / 'project'
+        # This fixture exercises the legacy project format, not the default Studio engine.
         subprocess.run(['node', str(ROOT / 'scripts/autopilot.mjs'), 'init', str(cls.base),
-                        '--style', 'B6', '--ratio', '16:9'], check=True, capture_output=True)
+                        '--style', 'B6', '--engine', 'legacy', '--ratio', '16:9'], check=True, capture_output=True)
         subprocess.run([sys.executable, str(ROOT / 'scripts/b6_production_example.py'),
                         str(cls.base)], check=True, capture_output=True)
         cls.runtime = module('b6_helper_trust_runtime', cls.base / 'run.py')

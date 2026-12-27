@@ -7,7 +7,10 @@ description: >-
   'delegate to codex'. Also route here for local Codex upgrades (including prereleases),
   shared app-server daemon lifecycle and fault recovery:
   daemon restart, Codex hooks or spawns failing with 'Too many open files', fd exhaustion
-  diagnostics; phrases like 'codex daemon', 'daemon 重启', 'Too many open files'.
+  diagnostics; phrases like 'codex daemon', 'daemon 重启', 'Too many open files',
+  'Automatic reconnect timed out', or multiple Codex tabs losing the server.
+  Use for Codex account switching when an existing session still uses the previous login
+  or reports a usage limit after a switch.
 ---
 
 # Local Codex
@@ -27,6 +30,7 @@ Delegate coding tasks to the local OpenAI Codex CLI agent using the authorized C
 
 - Resolve the actual `CODEX_HOME` and store; the desktop app and CLI can share credentials.
 - For a session managed by a project's Account Manager, enter that project's routine-switch SOP first. Use its deployed operation with the explicit target SID or its documented current-session form; let that operation perform its own binding checks. Query and recover the original request ID. Missing deployed behavior goes to a separately scoped repair, not builds, upgrades or broad quota refreshes inside the routine switch. An unknown managed request stays with that manager; it does not authorize raw RPC or a new login.
+- When an existing session still appears to use the previous account, [bind the target session, runtime and turn](references/oauth-guide.md#check-existing-sessions-separately). In Orca, [verify selection, adoption and recovery](references/oauth-guide.md#orca-account-selection-and-session-recovery) on the execution host.
 - For other login, account switching or token recovery, read [the OAuth guide](references/oauth-guide.md). For a running native owner, [compare its account with the saved login first](references/oauth-guide.md#existing-native-owner-recovery); choose saved-login adoption, token recovery or new authorization from the observed state. Retain [independent-grant recovery](references/oauth-guide.md#remote-account-switch-and-expired-login-recovery), explicit single-owner transfers and separate access, process-adoption and business-continuation checks.
 - Before a native quota query, read [refresh ownership](references/oauth-guide.md#bind-refresh-ownership-before-native-queries); a nominally read-only query can refresh credentials.
 - For quota-driven continuation on another authorized account, use [the included-usage check](references/oauth-guide.md#quota-driven-continuation) before substantial execution; cached login or a new default file is not that check.
@@ -135,6 +139,10 @@ Keep the key path unquoted, as in `-c mcp_servers.my-server.enabled=false`.
 `-c 'mcp_servers={}'` leaves individually declared `[mcp_servers.<name>]` tables
 from `~/.codex/config.toml` in effect.
 
+For an enabled/disabled comparison of one server's tool discovery, use the
+[isolated App Server probe](references/mcp-discovery-probe.md) with a fresh
+stdio process for each sample.
+
 #### Headless read-only reviews and stateful Stop hooks
 
 When delegating an automated read-only review (`codex exec --ephemeral -s read-only`),
@@ -197,6 +205,9 @@ rather than a second parameter or output-field table.
   the scan or flood its output.
 
 ## Session Management
+
+For reconnect timeouts or several Codex clients losing their connection,
+start with [local App Server versus upstream failure](references/shared-daemon-maintenance.md#classify-reconnect-failures-at-the-local-boundary).
 
 For a session reporting `400 Bad Request` or another model-request failure, use
 [model-request diagnostics](references/model-request-diagnostics.md) before

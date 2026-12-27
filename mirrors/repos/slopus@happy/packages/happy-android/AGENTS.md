@@ -256,7 +256,8 @@ win:
   (`AppGraph.open`). Settings on the right. On a phone an agent
   connection's bar starts with the drawer's ☰, then the avatar, which is
   still the account menu and switches (Steve: the instance's picture
-  stays), with search alone on the right: Settings is the drawer's, whose
+  stays), with nothing on the right (search is the list's first item, see
+  "Agent home search"): Settings is the drawer's, whose
   header is the same menu (see "Phone drawer"). The legacy home and agent
   home share one bar (`AgentTopBar`, `BarTitle`): the account's name as
   the title. While the link is on its way (iOS 7aee3a9b8, Telegram's
@@ -680,9 +681,24 @@ win:
 - **Agent home search** looks and moves as iOS's
   (`HappyCore/Agents/Search.swift`, `SearchShown.swift`,
   `ui/connection/AgentSearch.kt`) and lists what desktop's ⌘K palette
-  lists (happy-desktop `commandPaletteResults.ts`): the results fade in
-  over home (200 ms ease-out) on its own ground, and home never moves under
-  them. Nothing typed shows the eight bots and tasks last active
+  lists (happy-desktop `commandPaletteResults.ts`). On a phone it is home's
+  first item, a pill over every section (`ui/connection/HomeSearch.kt`,
+  `HomeSearchTest`; Steve: "Think of how telegram works", which is his OK
+  for the bar moving away while it is open). Tapped, that pill itself
+  travels up into the bar's row and gives up its end to a round X, its
+  words sliding from the centre to its start; the bar's own controls and
+  the list go up with it by the same distance while the results fade in
+  over them, standing still. X, back, a pull or new work is the exact
+  reverse. One progress drives it all (`HomeSearchTravel`), read only in
+  layout and drawing, and turned round from wherever it is; the geometry is
+  pure (`homeSearchFrame`). The list's own item draws the pill at rest, so
+  it scrolls, stretches and passes under the glass as a row, and
+  `HomeSearchOverlay` draws it from that very place while it is away: never
+  both. The loading, empty and unavailable pages have it at the same place.
+  Pinned notices (`HomeAnnouncementArea`) stay over it. Animations off, it
+  only cross-fades. In the tablet's sidebar the field stays in the list,
+  the results fade in over home (200 ms ease-out) on its own ground, and
+  home never moves under them. Nothing typed shows the eight bots and tasks last active
   (`AgentSearch.recent`). A query is the node's one search (happy-agent
   API.md, "Search"): one flat card of at most 12 things found
   (`FOUND_LIMIT`), the phone's half fused with the daemon's, and quick
@@ -738,7 +754,7 @@ win:
     match's words take that line, on the phone's row too when both found
     it. The phone's own rows wear home's marks and open as home opens
     them; home's own pages draw as home draws them.
-  What a result opens leaves the search for coming back; new work, Cancel
+  What a result opens leaves the search for coming back; new work, X, Cancel
   or back, and a pull down from the results' top end it.
   The Happy CLI home has no search, as on iOS.
 - **Bot invitations** (happy-ios HappyGuest, docs/APP-CLIP.md; `guest/`,
@@ -1097,7 +1113,7 @@ messages, then `/v0/bootstrap/desktop`; the conversation adopts that chat read
 once. Saved navigation supplies the chat ID before foreground startup. A
 late navigation starts the chat immediately without cancelling the home read.
 Only `Verified` starts outbox replay, Feed, the session-owned artifact catalog,
-git watches, and open document work. Pictures use file clients. Bootstrap
+git watches, and open document work. Pictures use file clients (Happy Cloud: its shared connection). Bootstrap
 `health` is shared by capability readers; missing health disables capabilities.
 Bootstrap `config.node` updates identity when present. Neither needs a separate
 startup health/config request. People come only from bootstrap teammates (or
@@ -2502,13 +2518,15 @@ change its wire behaviour on Android alone.
   Owner invites and the member sheet (a person's teams, owner flag,
   removal) are desktop's alone. Teams lists Owners, Members (both "Built
   in"), then the custom teams; a team's page (`GET /v0/teams/:id`) lists
-  who is in it, "Directly" or "Through …". With `teams.manage` a custom
-  team has ⋮ Rename and Delete team (`PATCH` / `DELETE` with `If-Match` the
+  who is in it, "Directly" or "Through …". Every team has ⋮ Edit, greyed
+  without `teams.manage`: its picture (`PUT`/`DELETE /v0/teams/:id/image`;
+  no built-in icons) and, on a custom one, its name (`editTeam`). With
+  `teams.manage` a custom team also has Delete team (`PATCH` / `DELETE` with `If-Match` the
   version shown when asked; a stale one is read again and said), Add people (a sheet,
   `PUT /v0/teams/:id/people/:accountId` each) and Remove on a direct
   member, and Teams has New team (named in a prompt); Owners and Members
-  are read-only for everyone. Refusals read in desktop's words by `code`
-  (`TeamRefusal`). Permissions, nested teams and team pictures are edited
+  keep their names and people for everyone. Refusals read in desktop's words by `code`
+  (`TeamRefusal`). Permissions and nested teams are edited
   on desktop only. A
   member with a `userId` opens their profile (`MemberProfile.kt`,
   `agent/MemberProfiles.kt`; cluster `GET /v0/users/:id/profile`, Happy
@@ -2698,7 +2716,7 @@ change its wire behaviour on Android alone.
   stacked in order. A malformed or blank-labelled settings link, and a
   malformed button, are their label as inert text. Pages open as iOS maps them:
   general → Settings, account → Profile, sharing, voice, servers → Happy Cloud's
-  servers (Settings elsewhere), members → Members and teams → Teams on Happy Cloud; every other
+  servers (Settings elsewhere), members → Members, teams → Teams and policy → Policies on Happy Cloud; every other
   page opens `https://<name>.HAPPY_CLOUD_WEB/settings/<page>` (a plain path, never `#/`) in a Custom Tab
   on a Happy Cloud server and is inert anywhere else. A conversation's rows
   are parsed for their connection (`AgentSession.settingsPages`, through
@@ -3132,8 +3150,12 @@ all start after its lane (48 in); a column under 380 wide has neither
 (`AgentBubbleSpec.faceWidth`, iOS `AgentReplyLayout.faceWidth`; change both
 together). No other agent's face shows.
 A finished activity's card (`ConversationRow.GenUi.activity`, the `python`
-call's) is a card of its own in no bubble, with no time (`ActivityCardLane`,
-iOS `AgentCardLayout`); any other Gen UI card stays in the words' bubble.
+call's) and an artifact's (`ConversationRow.Artifact`) are cards of their own
+in no bubble, never a card in a card, with no time (`AgentCardLane`, iOS
+`AgentCardLayout`); any other Gen UI card stays in the words' bubble.
+Pictures, recordings and files an agent shows are in no bubble either
+(`AttachmentLane`, iOS `attachments`): they stand on the wallpaper under their
+call's line, which keeps a quiet bubble of its own.
 
 **Tables in the agent's bubbles** are cards of their own (`TableCard`, iOS
 `MarkdownLayout.tableCard`): each parts the message's bubble (`WordsStack`),
@@ -3497,6 +3519,21 @@ row and column. The picture dissolves in over it in 0.2 s
 (`HappyImageLoader.FADE_MS`, iOS `ImageFade`). One from the memory cache,
 or any under Reduce Motion, replaces it at once.
 
+**The order pictures are read in** (`media/PictureQueue`, iOS's): a
+connection's avatars, icons, stickers, document and chat pictures wait in one
+queue, `AgentSession.pictureQueue`. Six are read at once, at most two of them
+for pictures not on screen, and on Happy Cloud, whose reads share one HTTP/2
+connection, 16 and six (`PictureQueue.reading`, as iOS measured); the visible go first, then in the order asked, by
+where each is when a place frees. One read is shared per picture, a waiting one
+nobody wants is dropped, and one under way that nobody wants gives its place
+only to a visible one. What is kept in memory or on disk never waits. A
+composable that reads one makes a `rememberPicturePlace()`, reads inside
+`withContext(place)` and wears `Modifier.picturePlace(place)` until the bytes
+are here; a read with no place counts as visible. A chat's kept picture waits
+there a piece at a time (`KeptMedia`), its automatic download last. Recordings
+stay out of it, a plugin guide's too (`AgentPictures.file`), as do Feed and
+artifact covers, which have `FeedCovers`' own three at a time.
+
 ### Avatars
 
 Anything without a picture wears happy-ios's shader placeholder
@@ -3546,6 +3583,33 @@ again (`spaces.changed` says nothing more), and `task.updated`'s
 `changes.avatar` merges as any other change. A refusal says the server's
 reason (an alert naming the task or Space; home's messaging notice for a
 channel).
+
+**Edit** (`entity_icon_edit`) is one entry everywhere a named or pictured thing
+is shown, and opens one picker (`EntityIconPicker`, mostly through
+`rememberEntityAvatarEdits`) for its name and its picture. It is greyed, never
+hidden, for whoever may not change it: the server's `canEdit`/`canRename`, else
+the phone's own guess. Only a server's project shows none but to its owner. A
+thing whose picture can't change opens the picker without Upload and Remove
+(`onUpload` null). Where it stands:
+- Home's held entries: conversations and channels in their own rows' menus, and
+  `HomeLayout.tileActions` for a tile, which has no row; a Space (open or
+  shared), automaton, artifact, vault or project through
+  `HomeLayout.entryActions` (`EntryEdits`). A Space's row says neither whether
+  it is the person's nor its version, so it is read as it is held
+  (`SpaceEdits`). A split's hold is the pair's, and has none.
+- Open screens: a Space's window (`space.edit`), a vault's ⋮ (and its held row
+  in Files), an artifact's ⋮, a channel's details, a conversation's details
+  (`AgentPageState.editable`; without a sidebar row it is named and pictured by
+  its bot, task or automaton), a computer's page (name only, `PATCH
+  /v0/computers/:id`) and a team's page.
+- A Space is always called by its own title: a rename makes no version, so a
+  version keeps the title it was made with. A `spaces.changed` has `/v0/shares`
+  read again too.
+- Happy Cloud reads no Surface on its own, so a vault is renamed without a
+  version (`AgentSession.renameSurface`).
+- `task.created` leaves out `canEdit` and `canArchive`: `AgentCatalog` keeps
+  what it held, else gives both for the person's own task; a new bot's event
+  that says neither has the bot read again.
 
 ### Gen UI
 
@@ -3836,19 +3900,19 @@ is `packages/happy-ios`. The wire keeps its own names
   this pool; HTTPS still closes every answer. Each request says its `RequestCategory`, which
   picks its client in the connection's `TailcatClients` (iOS's, same names):
   one shared main client for `Realtime` (the event stream) and `Query`
-  (the default), and up to three for `File` (pictures and avatars, attachments, messages with
-  images, tool-call media, artifact files, and the in-app browser's
-  sockets). Each client is made on first use with a node key of its own,
+  (the default), and up to three for `File` (uploads, messages with
+  images, recordings, artifact files, and the in-app browser's
+  sockets) and `Picture` (avatars, icons, chats' pictures, previews). Each client is made on first use with a node key of its own,
   fresh on every connect: the agent and the DERP relay tell clients apart by
   node key, and a relay keeps one connection per key. A file goes to the
   file client with the fewest requests in flight; another is made only while
   every one is busy. A query has 35 s, a file 15 min (any one read or write
-  still 35 s). A failure resets only the client it happened on, so a broken
+  still 35 s), a picture 5 min and given up on after 30 s with nothing. A failure resets only the client it happened on, so a broken
   file client never drops the event stream; a stack out of connections
   (`RESOURCE_LIMIT`) is busy, not gone, and is kept. A new call site that
-  moves bytes passes `RequestCategory.File` (`TailcatClientsTest` pins the
+  moves bytes passes `RequestCategory.File`, or `Picture` where it reads one to draw (`TailcatClientsTest` pins the
   existing ones). `HttpsTransport` gives each Happy Cloud team account its own
-  `CloudHttp` pool. The event stream, ordinary `/v0/` query GETs and text
+  `CloudHttp` pool. The event stream, ordinary `/v0/` query GETs, picture GETs and text
   sends with stable IDs share HTTP/2 with HTTP/1.1 fallback. Redirects,
   cookies, caches and automatic send retries are disabled. The outbox owns
   retries. A fresh probe retires the old pool without killing active calls.
@@ -4436,71 +4500,60 @@ takes its name and picture from `canRename` and its instructions from
 
 ### New Tab
 
-Steve's New Tab (the same on desktop and iOS): every "New thread" entry is
-"New Tab" (`agent_search_new_task`), and the page is new work as it was
-(`ConversationRoute` with no agent) with two groups of cards under its block
-(`ui/conversation/NewTab.kt`, `NewTabRoutes.kt`): Start's Thread, Channel and
-DM, one picked and remembered on this phone (`NewTabStartSetting`, Thread
-when none), and under them one slot: Go to's six cards under Thread, in
-two rows of three (Spaces, Plugins, Automations; Widgets, Artifacts on its
-own tab, Activity, the `AgentFeedRoute`; each dimmed where the connection
-has no such place), a channel's finder under Channel ("+ New
-channel", Recent, "Create #name"), a person's or a DM with people under DM, people only, no bots or agents ("+ New
-group DM", Recent). Channel and DM add the In: / To: row over the composer,
-whose room is kept with Thread too: switching moves nothing and nothing
-animates but the cards' pictures: the app's own state animations, untinted
-(`NewTabAnimation`: robot, mirror ball, open hands, magic wand, sparkles,
-owl, tickets, cloud, llama, as on desktop and iOS), through `SceneAnimation` in a fixed 32 box,
-once as the page shows and again on a tap, a still with animations off.
-Each card is at least 112 high: picture, name, two lines of what it is. Wherever the page leads, it is replaced (popUpTo
-inclusive). The page opens with the keyboard down (Steve): nothing asks the
-composer for focus as new work starts, here or in a Happy CLI empty chat.
-An empty draft task left unsent stays in Recent as "New Tab"; opened again,
-from its row or reused by the next compose, it is the New Tab with its cards
-(`ConversationRoutes`: `route.agentId == null || draft`), never a bare chat.
-While the composer is open (focused, or holding words or pictures; its
-`onOpenChange`), Go to's cards step back (`NewTabGoToFade`): drawn only, their
-room kept so nothing else moves, they fade while shrinking to 0.96 from their
-top and sinking 8, on one critically damped spring (`GO_TO_STIFFNESS`, about
-0.25 s) that a change midway turns from where it is; hidden they take no
-touch and aren't read out. With animations off, a 150 ms fade. A channel's or DM's words go to `ChannelRoute(send)`, which
-sends them once as its own composer would; pictures wait in its composer.
+Every "New thread" entry is "New Tab" (`agent_search_new_task`), and plain
+compose (`openNewTab`) opens it: a list that only picks what comes next and
+goes there (Steve, 2026-12-26: "it is a list where it picks and navigates to
+next screen, no inputs on this screen"; the same on iOS, not on desktop).
+`ui/conversation/NewTab.kt` draws it and `NewTabRoutes.kt` has its routes. No
+field, composer, checkmark or keyboard, nothing remembered, and opening it
+makes no draft and asks the server for nothing. Rows: Thread, Channel and DM,
+then nine places (Spaces, Plugins, Automations, Widgets, Artifacts on its own
+tab, Activity, the `AgentFeedRoute`, Handbook, Memory, Files).
 
-The cards rest between the header's foot and the In: / To: row; scrolled,
-they pass under the header, which is clear on the New Tab (only Back and
-the pill draw, `GlassBarLayout(clear)`), up to the top of the screen, so no
-room is lost to it. The foot is measured, not assumed: the header's column
-(Back, the Shared/Private pill and what is pinned under them) reports its
-bottom in the window (`onGloballyPositioned`); `NewTabRoom` runs from the
-top of the screen and the scroll's first room is that foot. It
-reads the keyboard's lift as it places and draws, so the room follows the
-keyboard frame by frame. Start and the slot are one plain `verticalScroll`
-Column, scrolled as one piece: no pinning, no inner scroll, no edge fades;
-a finder's rows are part of it. They stand where Start and Go to's two rows
-would (measured from an unshown copy, so it grows with the font) whichever is
-picked, so switching moves nothing: while that fits it is centred, or rests
-12 over the In: row, and nothing scrolls; short of room Start rests at the
-header's foot (or that place) and the Column scrolls, under the header too.
-Under Thread it then runs on over the In: row's empty room, which is the
-room's own foot (`NewTabRoom` is laid out down to the composer and keeps
-`NewTabSpec.target` clear there itself), so a phone on its side with the
-keyboard up still shows a strip of Start to drag; the empty row never takes
-a touch. A drag scrolls the cards first; only what is left of one down past
-the top hides the keyboard (`NewTabHidesKeyboard`), not `imeNestedScroll`,
-which takes a downward drag before the scroll and swallows it where it
-can't move the keyboard. Back sits on a raised round with a light shadow
-over the clear header (`ConversationBar(floating)`). A longer finder scrolls on past the same foot. A new pick starts at
-the top, at once. The block over the cards (new work's picture and note, or
-the home cards) fades over the last `NewTabSpec.fade` (60) of the keyboard's
-travel before it would reach the header. The In: / To: row keeps its room and fades
-before it would reach the header. Cards are at least 112 and grow with the
-font, all three alike (a description may take a third line).
-`NewTabLayoutTest` and `NewTabShortScreenTest` check nothing shown intersects
-the header, with the pill and home cards at font 1.3 too, that switching moves
-nothing, and that short screens scroll Start and the slot as one instead of
-hiding. With home cards (`HomeCardsRoom`) the room still starts at the
-header's foot. `NewTabFixturesActivity` takes `--ez newTab.private true` (the pill) and
-`--ez newTab.cards true` (home cards).
+A row (`NewTabRow`) is edge to edge, at least 56 and growing with the font: a
+32 picture 16 in, 12 on the name (16/21) over one truncated line of what it is
+(13/18), a quiet chevron, and a hairline from where the words start. What the
+connection lacks stays, dimmed and untappable. The pictures are the app's own
+state animations, untinted (`NewTabAnimation`, as on desktop and iOS), once as
+the page shows and again on a tap, a still with animations off. The list rests
+at the header's foot, scrolls on under it, and from a medium window holds to
+the content column (`contentMaxWidth`).
+
+- Thread pushes new work (`ConversationRoute(keyboard = true)`), the plain
+  empty conversation with its picture and note, home cards or private panel.
+  The keyboard comes up as it opens, once, unless home cards show
+  (`ConversationScreen(opensKeyboard)`).
+  Short of room a private thread's timer never goes under the bar: only the
+  picture does, and the words under the timer are cut
+  (`NewWorkRoom(holdsTop)`, wherever there is no Task | Bot).
+- Channel and DM push their pickers (`NewTabFinderScreen`): a search field,
+  "New channel" or "New group DM" (the existing `CreateChannelRoute` and
+  `NewDirectMessageRoute`), Recent, and for DMs the people there is none with
+  yet; no bots or agents. "Create #name" makes a public channel. One open or
+  make at a time (`NewTabPickHolder` over `PageWork`): its row spins, a
+  refusal is a toast, and a retry of a name keeps its mutation ID.
+
+Back from new work or a picker is the list. Somewhere to stay (a channel, a
+DM, a place, a home card's task) takes the list's place with everything over
+it (`openFromNewTab`, `openChannelInPlace`, `openConversationInPlace`), so
+Back goes to where compose was opened. Beside the tablet's sidebar the list is
+the panel's root and wears its toggle; what takes its place wears it too
+(`MainPanel` hands the mark on), and a thread or picker over it has Back. A thread keeps its own page as its
+first message goes, so nothing on it restarts mid-send: the list under it is
+marked instead (`passOnBack`), and `goBack`, which the header, the system's
+Back, its gesture and a call all use, takes both off the stack.
+
+What says more than "compose" skips the list, straight to new work with the
+keyboard down (`composeConversation`): search's "New task with a picture" and
+an agent's draft (client tools). An unsent draft reopened from Recent is its
+own conversation, never the list. A Happy CLI empty chat also opens with the
+keyboard down.
+
+`NewTabLayoutTest` checks the pages (`NewTabSample` is them) and
+`NewTabFlowTest` the flows and Back through the whole app; `NewTabShots` (with
+`HAPPY_SHOTS_DIR`) draws them. `NewTabFixturesActivity` takes
+`--es newTab.page list|thread|channel|dm`, `--ez newTab.private true` (the
+pill) and `--ez newTab.cards true` (home cards).
 
 A draft task with no title of its own is called "New Tab" wherever it is
 listed or titled (home's rows, the agent page, search, the bar), italic in
@@ -4626,6 +4679,54 @@ above. With it, home and the phone's drawer draw the server's layout.
   both. It is carried as one. With only one of the two in the feed, that
   row stands alone. A split can't be made here; Undo of a removed one is
   the only `POST splits` (the halves come back equal).
+- **Tab folders** (Steve, 2026-12-25; happy-cluster docs/sidebar-layout.md,
+  "Folders"; `/v0/sidebar/folders`), only where health says
+  `capabilities.sidebarFolders` (`AgentSession.sidebarFoldersAvailable`,
+  `HomeLayout.folders`): an entry `folder:<id>` with its items in the read's
+  `folders` (`SidebarFolder`), the server's and not one member's: its
+  unguessable ID is its link, and everyone who has it sees the same items in
+  the same order (`sidebar.updated` refetches). It stands in list widgets and
+  the recents alone, as a split does (`SidebarItem.isGroup`), and holds no
+  split or folder. `AgentFeedRow.TabFolder` is one row (`TabFolderRow`): its
+  mark its own picture (`SidebarFolder.icon`, the read's `avatar`), else the
+  first item's (`ownPicture`: a bot's avatar, a task's,
+  channel's or Space's own icon), else `folder-outline`/`folder-open-outline`;
+  its name, the count while closed, and a chevron. A tap opens or closes it
+  (the phone's own, kept with the layout as `expanded`); open, its items are
+  drawn under it a level in (`HomeLayoutSection.nested`), and they stand
+  nowhere else in the space. Its hold: Rename folder, Copy link (its share
+  link), Pin or Unpin, Ungroup (`DELETE`), Remove from sidebar. Any other
+  entry's hold adds Add to folder (the space's folders, then New folder, a
+  prompt) and, in a folder, Remove from folder; Recent's + offers New task
+  and New folder. Carrying: a folder travels closed and lands only where a
+  split may; an entry held over the middle of a folder's row lights it and
+  goes in last (`items/move`), dropped among an open folder's items it goes
+  there (`homeLayoutFolderDrop`, `afterItem`), and dropped anywhere else an
+  item leaves its folder (`entries/move`). `happy://folders/<id>` and
+  `link.happy.page/#1/<instance>/folders/<id>` (`HappyLink.Folder`) open home
+  with the folder open, joining it (`entries/open`) where the space shown
+  hasn't it. Every change is laid over the server's last answer
+  (`SidebarOp.CreateFolder`…`DeleteFolder`). The chat picker reads a folder
+  as its items. Where health also says `capabilities.sidebarFolderShares`
+  (`AgentSession.sidebarFolderSharesAvailable`, with `capabilities.shares`),
+  the folder's hold offers Share… after Rename (Steve, 2026-12-25: "allow
+  share and pick a user to share with"): `ui/shares/SharePeopleDialog`, the
+  members but the reader (`PeoplePickerScreen` with its `extra` slot) and an
+  optional message, posting `POST /v0/shares` with `item: "folder:<id>"`
+  (`ShareItem.Folder`, `SharesStore.share`); refused, it stays up and says why.
+  A folder shared with the person comes in as its share's `Shared` row under
+  the same key, which `withFolders` folds into the folder's row: New, and
+  "Shared by <name>", until it is first opened (`folderSeen`, `POST
+  /v0/shares/seen`). Where health says `capabilities.sidebarFolderAvatars`
+  (`AgentSession.sidebarFolderAvatarsAvailable`), the hold's Rename folder is
+  Edit instead (`editFolder`, the picker every entity has):
+  the name goes as a rename does, the picture by
+  `PUT|DELETE /v0/sidebar/folders/{id}/avatar`
+  (`SidebarLayoutStore.setFolderAvatar`), whose answer is the whole sidebar;
+  greyed until the server has named a folder made here. Add to folder shows
+  each folder's mark by its name (`AlertButton.leading`), and a folder link's
+  card its name and picture, the sidebar's own, live, else read once
+  (`readFolder`). Tests: `TabFoldersTest`, `TabFoldersLayoutTest`.
 - **Fixture:** debug `ui.connection.SidebarFixturesActivity` runs the
   real store over `SidebarFixtureServer` (in memory, the server's
   refusals included), with extras `sidebar.space`, `sidebar.empty`,
@@ -4633,13 +4734,16 @@ above. With it, home and the phone's drawer draw the server's layout.
   `sidebar.latency`. It logs the server's layout after each write under the
   tag `sidebar-fixture`. Words are `strings_sidebar_layout.xml`, and the
   tests are `SidebarLayoutTest` and `SplitTabsLayoutTest`. `sidebar.split`
-  shows split tabs in the pinned list and the recents.
+  shows split tabs in the pinned list and the recents, `sidebar.folders` a
+  tab folder pinned (open) and one in the recents, shared by Ada and new; its
+  Share… posts to the fixture server's `/v0/shares` (`members`, `sharedOut`,
+  `shareIn`).
 
 ### Handbook, Memory and Files
 
 Three team pages, each a place on home and the drawer, a sidebar item
 (`nav:handbook`, `nav:memory`, `nav:files`; the keys aren't gated) and a
-"Go to" card on New Tab, as Widgets and Artifacts are. `AgentFeedRow`
+"Go to" row on New Tab, as Widgets and Artifacts are. `AgentFeedRow`
 `Handbook`, `Memory` and `Files` are `homePage` rows (`teamPage`), opened
 through `HomeRowOpeners.onOpenTeamPage` / `LocalTeamPageOpener` and
 `agentPlaceRoute`; on a tablet each is its own `MainPanelKey`.
@@ -4863,7 +4967,7 @@ Surface's bar (vault, chat, todo list, document, calendar: `LocalPageShare` read
 `PlaceScaffold` and `StackHeader`), a vault entry's menu (`surfaces/<vault>/files/<path>`),
 a workspace file's bar, every message's hold in conversations and channels (a picture's,
 video's or file's link is its message's), Spaces and automata as before, and the settings pages
-with a link (general, account, sharing, voice, members, instructions, computes, secrets,
+with a link (general, account, sharing, voice, members, instructions, computes, secrets, policy,
 providers; `SettingsPageShare`). Screens the link grammar has no URL for (home's tabs: inbox,
 feed, automations, widgets, pipelines, plugins, handbook, memory) have no Share.
 
@@ -5122,6 +5226,15 @@ words are `strings_plugins.xml` in every locale.
   Open goes to setup for a manager, else to the installation's page
   (`PluginInstallationScreen`: sign-ins, disconnect, remove).
   Store words are `strings_plugins.xml`, every locale.
+- **Policies:** each installation the reader may see has a Policies row
+  after what agents can do (`PoliciesItem`), and on its own page after the
+  sign-ins, on a Happy Cloud server only: policies never come before the
+  tools (Steve). See "Policies" below. A feature plugin has none.
+- **Plugins made on the server** (`customPlugins`, `CustomPlugin`) are listed
+  under Made by your team, after the catalog's. There is nothing to install:
+  the page says what one is, whose, and opens the policies on its
+  `installationId`. Its ID may be a catalog plugin's, so its page key is
+  `custom:<installationId>`.
 - **Feature plugins** (happy-cluster API.md, "Feature plugins"): a catalog
   entry of `kind: "feature"` (`Plugin.feature`) is one of the app's own
   features, the person's own in every team. Anyone may install it (no
@@ -5136,6 +5249,43 @@ words are `strings_plugins.xml` in every locale.
   mockups' plugins, every picture drawn) (`--ez plugins.member true` for a
   member). `StoreShots` writes the store's screenshots when
   `HAPPY_SHOTS_DIR` is set.
+
+### Policies
+
+A Happy Cloud server's policies (happy-cluster API.md, "Policies"), to read
+and look into, never to change here. `policies/Policies.kt` is the wire,
+`ui/policies/` the pages, `strings_policies.xml` the words. (`PolicyDocuments`
+is something else: the instructions and the security policy's text.)
+
+- **A policy is a category, a description and an opaque `document`.** Only
+  the server knows what the JSON means. Never model, filter, evaluate or
+  reorder it here: a server gets new kinds of policy without a new app.
+  `PoliciesTest` holds an unknown document to the character. The Deny and Off
+  marks are the `mode` and `enabled` beside it. Category names and order come
+  from `/v0/policies/schema`; one it doesn't name shows by its ID, last.
+- **Descriptions first, JSON when asked:** a policy's page has Show JSON,
+  closed each time it opens; no list ever shows it.
+- **Pages:** Settings › Policies (the Server group, after Teams;
+  `happy://settings/policy`), one policy's, a plugin installation's (its
+  tools, searched, then what applies; what applies alone where there are no
+  tools to list) and a tool's (the server's `outcomes`,
+  then the policies). What applies and what happens is only ever the answer
+  of `GET /v0/policies/applicable`, and isn't kept on the phone.
+- **Reading** is `rememberLive` over `KnowledgeSource`: again on
+  `policies.changed` and each connect, so there is no refresh button.
+  A plugin that can't list its tools (`502 provider_unavailable`) isn't a
+  missing tool: the page says so and asks again every 15 seconds
+  (`rememberLive`'s `passing`).
+- **The server's words as sent:** outcome labels and messages, a denied one
+  with no `policyIds` included, and why a policy is ignored (two lines in the
+  list, whole on its page; open one from the list, as the server answers 404
+  for its ID). "Allowed" is about policies only, never that a plugin works.
+- **Older servers:** no `example` in the schema's kinds means no documents and
+  no `applicable`. There is then no Show JSON and no tool check, and an
+  installation's policies are the server's `?kind=plugin&id=` listing.
+- `PolicyScreensTest` pins the pages over `PolicyServer` and a real server's
+  answers (`SampleServer`, `test/resources/policies`), and writes their
+  pictures with `HAPPY_SHOTS_DIR`.
 
 ### Bots on Happy Cloud
 
@@ -5412,6 +5562,16 @@ way.
     and mark white at 75%, drawn through `OnFillColors`); everyone else's
     are white, #2C2C2E in the dark (`peerBubblePalette`). A deleted message
     is one line.
+  - *Reactions*: the last thing in the bubble, for everyone from its leading
+    content edge (`BubbleReactions`, `BubbleReactionSpec`): 26 high pills, no
+    outline, 4 apart, 6 under the words, 11 over the foot, wrapped at the
+    bubble's widest; the time, and an agent's foot, on their last line where
+    it fits, else under it. A person's row carries them
+    (`ConversationRow.User.reactions`, `withReactions`); the agent's come as a
+    `ReactionBar` row that `AgentBubbles.of` moves into the last of the
+    message's words' bubbles. Only a message with no bubble (a sticker,
+    pictures alone, the agent's words on the plain page, its work) keeps the
+    bar under it. `ReactionShots` (with `HAPPY_SHOTS_DIR`) draws them all.
   - *Agent chats*: every person's bubble there is this one, through the
     same code and not a copy of its numbers (`peopleRows` in
     `ConversationScreen.kt` gives every `ConversationRow.User` its

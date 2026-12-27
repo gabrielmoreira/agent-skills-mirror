@@ -346,7 +346,7 @@ read, once; such a copy is tied to this raea's version of the shader. To change 
 
 ## Measuring a pass
 
-`RAEA_STATS=bevy_passes` (or `RAEA_BEVY_PASSES=1`) times every pass by name and prints a `raea stats` table at the run's end,
+`RAEA_STATS=bevy_passes` (or `RAEA_BEVY_PASSES=1`) times every pass by name and prints a table headed "raea stats" at the run's end,
 slowest first, kept as `stats.json` in its trace folder (the table's last line says where): the built-ins by their
 names and each of yours as `raea/pass/NAME`. A one-frame still times it too. The realistic preset's passes are frame passes (`raea/pass/ssao`, `raea/pass/bloom_down_0`, ...). The
 traced preset's are timed one by one too: its cache's `raea/cache/raea/pass/cache_upkeep`, `cache_rays` and

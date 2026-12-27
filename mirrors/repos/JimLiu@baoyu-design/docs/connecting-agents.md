@@ -73,9 +73,9 @@ open-artifacts daemon run --port 4978
 > 4800, the port your own daemon uses: if yours is stopped at that moment, the trial takes the port and your agent
 > apps' next daemon starts on 4801, so the page addresses they gave out before stop working.
 
-**What was run.** Every CLI step below was run while writing this guide against a site on the same computer
-(`http://127.0.0.1:4977`, artifacts on `127-0-0-1.nip.io`), with a separate `OPEN_ARTIFACTS_HOME` and port 4978 as
-above; the **Expect:** lines are copied from that run, with the site's address written as
+**What was run.** The CLI steps below, but for those about local copies (`sync`, `pull`), were run while writing this
+guide against a site on the same computer (`http://127.0.0.1:4977`, artifacts on `127-0-0-1.nip.io`), with a separate
+`OPEN_ARTIFACTS_HOME` and port 4978 as above; the **Expect:** lines are copied from that run, with the site's address written as
 `https://artifacts.example.com`. Per-app notes come from `plugins/README.md`, which says for each app how it was
 checked. Remote MCP was run with curl standing in for a client.
 
@@ -249,7 +249,11 @@ open-artifacts publish ./team-board
 ```
 Added /path/to/team-board as open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e (whiteboard, "Whiteboard element test").
 Published to work: https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+A copy stays on this computer, at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e: go on working there. It syncs by itself, or with open-artifacts sync art_0mwrwt1jtf8c269e185698c2e.
 ```
+
+The last line is left out for an artifact that is edited on the site
+([below](#edit-it-on-the-site-live)), as docs and sheets are on a site that needs an update for their copies.
 
 The title is the one the content declares (a document's or board's name), else the folder's name, and the site keeps
 it in step with the content. A folder whose type cannot be told is refused with `No artifact in <folder>.` and a fix
@@ -270,48 +274,224 @@ work (https://artifacts.example.com): signed in as Owner, connected
 
 and `daemon.log` has `link: published art_0mwrwt1jtf8c269e185698c2e to work (https://artifacts.example.com/a/…)`.
 
-### Check that a change on your computer reached the site
+### The copy on your computer
 
-Change a file in the folder (here the board's title in `db/board/meta.json`, from "Whiteboard element test" to "Team
-board"), wait a few seconds, then:
+Publishing puts the artifact on the site and leaves a whole **local copy** of it on your computer: its files, comments,
+data and version history. You and your agent go on working in that copy, with no connection to the site. From time to
+time the copy **syncs**: what changed on your computer goes to the site, what others changed there comes back, and
+changes to the same artifact are joined.
+
+- **Two addresses.** `/a/<id>` on your computer opens your copy. The site's address (`https://…/a/<id>`) is the one to
+  give other people. An agent's results have the first as `view_url` and the second as `cloud.view_url`.
+- **Comments and requests** made on the site reach your agent with the next sync. A comment you write in your copy is on
+  the site after the next one.
+- **Docs and Sheets** are copies like the others, and an open page shows what a sync brought without a reload. The site
+  has to take them: on one that needs an update they are edited on the site
+  ([Edit it on the site](#edit-it-on-the-site-live)). When it is updated later, they stay there until you choose
+  otherwise. So does an artifact that was published before this computer kept local copies, and what a computer
+  [signed in with a token](#set-computers-up-in-advance) publishes.
+- **Version history** goes with the copy, but a doc's tabs have one on each side: a sync adds a version with what it
+  brought.
+- **Snapshots and exports** by the agent run on your computer, from the copy.
+- **Sharing needs the site.** Who may open the artifact is decided there. The Share panel on your computer reads and
+  changes it through the site, and so works only while the site answers.
+- A copy nobody changes costs the site no requests.
+
+### When it syncs
+
+By itself, unless you turn that off:
+
+- when you open the artifact, or your agent starts to work on it: the daemon asks the site what is new, at most once in
+  15 seconds for each site (opened sooner than that, the site is asked when the time is over);
+- when your agent's turn ends, when you close the artifact's last page, or two minutes after the last change, whichever
+  comes first;
+- when the daemon starts, for changes that were not sent yet;
+- every so many minutes, if you say so: `open-artifacts config set sharing.syncEvery 30` (5 to 1440; 0, the default, is
+  off). Use it when others often write to your agent on the site and you rarely open the artifacts here.
+
+With `open-artifacts config set sharing.sync manual` nothing syncs until you ask for it, in the Share panel or with:
 
 ```bash
-open-artifacts remote status
+open-artifacts sync
 ```
 
-**Expect:** the new title and a later sync time:
+This syncs every local copy and prints a line for each that had something to send or receive, then how many were up to
+date:
 
 ```
-work (https://artifacts.example.com): signed in as Owner, connected
-  art_0mwrwt1jtf8c269e185698c2e  "Team board"  https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
-    in sync (2026-11-22T14:05:39.776Z)
+art_0mwrwt1jtf8c269e185698c2e "Team board": Sent 1 file to work.
+3 other local copies are up to date.
 ```
 
-The title in `remote status` is the site's; the time is when the site last took a change. In the run for this guide
-the site had the new title within 4 seconds (its Library API, `GET /api/open-artifacts.artifact?id=…` with the person's
-session, answered `"title": "Team board"`). Opening the web address shows the change too. A line `1 change waiting` or
-`sync failed (…): …` instead of `in sync` says what is stuck; `daemon.log` has the details.
+`open-artifacts sync <id>` syncs one, and `--json` prints all of it as JSON. Ask your agent to sync and it does the
+same (`Artifact {action: "sync", url}`).
 
-If the daemon cannot replace a local file, it keeps the original and tries to remove the temporary file it just
-wrote. It retries that artifact after about a second, then doubles the delay up to about a minute. Edits made while
-it waits are picked up on the next attempt. For `EPERM` or `EACCES`, check that the app can replace the named file
-in its folder. Once the file is writable, wait for the retry or run `open-artifacts share <id> --site <site> --update`
-for the live share. Check `open-artifacts remote status` for `in sync`.
+A sync goes through whole or not at all: nobody on the site sees half of it. When the site does not answer, the changes
+stay in your copy and the daemon tries again, first after 30 seconds and at last every 30 minutes. When the site answers
+that it cannot take a doc or a sheet (its owner locked it there, it is too large for the site, or the site went back to
+a version that takes none), the copy says why, keeps your changes, and tries again when you change something or ask, and
+every 30 minutes. `open-artifacts remote status` says how each artifact stands: `in sync`, `2 changes waiting for the next sync`, `sync failed (…): …`, or
+that it waits for a choice. `daemon.log` has the details.
 
-### What happens to the folder on your computer
+If the daemon cannot replace a file in the folder (`EPERM`, `EACCES`), it keeps the original and tries again later.
+Check that the app may write that file, then run `open-artifacts sync <id>`.
 
-- It becomes a **working copy**. The site holds the artifact now. Files the agent writes in the folder are sent to the
-  site within seconds (seen: a new whiteboard element appeared on the site within 5 s), and changes people make on the
-  site come back to the folder.
-- If a sync stops partway through, the daemon remembers which files reached the site. You can keep editing those
-  files while it retries the others. The agent still sees changes that reached your computer in `changed_files`
-  on its next read.
-- If both change the same thing, the site's version wins and yours is kept in `_agent/conflicts/` in the folder.
-  This includes edits you save while the file is downloading. The agent gets a message naming the affected files.
-- Opening the artifact on your computer (`/a/<id>` on the local port) sends you to the web address while the site can
-  be reached; when it cannot, the local page shows the working copy and changes wait.
-- Snapshots and exports by the agent still run on your computer, from the working copy.
-- Sharing is decided on the site: open the web address, then **Share** there.
+### When both sides changed the same thing
+
+Changes to different files, slides, elements or fields are joined. So are the words of a doc, also when both sides wrote
+in the same paragraph (but not when both put other words in the place of the same ones), and the cells, rows and formats
+of a workbook. One slide, artboard, page or preview that both sides changed is joined too when the changes are in
+different elements, words or styles and it is certain what belongs where; else the whole slide or file is asked about. The
+more both sides changed in it, the likelier that is: with a change or two on each side most are joined, after a dozen on
+each few are. When you and someone on the site changed the same
+thing in different ways, or one deleted what the other changed, the sync stops and asks. Neither side wins by itself,
+and nothing of the artifact is sent until every such place has an answer. You can go on editing the artifact, and your
+other artifacts sync on.
+
+```bash
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+art_0mwrwt1jtf8c269e185698c2e "Launch plan": Nothing was sent to work: 1 file changed on both sides in a way that cannot be joined without a choice.
+  slides/title.html (Title): changed here and on work
+    take this computer's: --mine slides/title.html   the site's: --site slides/title.html
+    to compare: base _agent/conflicts/slides/title.html/base, local _agent/conflicts/slides/title.html/local, site _agent/conflicts/slides/title.html/site
+  Answer all of them: open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --mine <path>   (the files are in /path/to/launch-plan)
+```
+
+- `--mine <path>` takes your computer's version, `--site <path>` the site's, and `--both <path>`, where it is offered,
+  keeps both as two items. Give one for each path, in one command. The path `all` answers every one that is left:
+  `--site slides/title.html --mine all`. The command ends with exit code 1 while something waits.
+- To join them by hand, read the three versions (`base` is what both sides last had), write the file as you want it in
+  the artifact's folder, and answer `--mine`. Your agent is told of the conflict and can do this for you. It asks you
+  when a choice would drop what someone wrote.
+- The artifact's page shows the same choice.
+
+In a doc or a workbook, a conflict is one place: a paragraph in which both replaced the same words, or that one side
+deleted and the other wrote in, a name both changed, a cell both filled in. Its path has a `#`, and the command shows what each side has there:
+
+```
+art_0mwrwt1jtf8c269e185698c2e "Budget": Nothing was sent to work: 2 places changed on both sides in a way that cannot be joined without a choice.
+  sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1 (Costs!B2): changed here and on work; both changed value
+    here: 1300
+    on work: 1400
+    take this computer's: --mine "sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1"   the site's: --site "sheet/edits.jsonl#sht_k3.0/row_k3.1/col_k3.1"
+    to compare: base _agent/conflicts/sheet/edits.jsonl/base, local _agent/conflicts/sheet/edits.jsonl/local, site _agent/conflicts/sheet/edits.jsonl/site
+  …
+```
+
+Many cells, as after both sides pasted into the same rows, are shown as the ranges they fill (`Costs!A2:C40`), each
+answered as one. Of many conflicts the command prints the first 20. A file's path (`sheet/edits.jsonl`) answers every
+place in that file, and an answer for one place counts more than one for its range, its file or `all`. To join a place by
+hand, edit the doc or the sheet on its page, or have your agent do it, and answer `--mine`. Its files are not for
+editing.
+
+### Edit it on the site (live)
+
+To work on an artifact together with others at the same time, edit it on the site: everyone sees each change as it is
+made.
+
+```bash
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --live
+open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --local
+```
+
+- `--live` syncs, then opens the artifact at the site's address from then on: `/a/<id>` on your computer leads there.
+  Files the agent writes in the folder are on the site within seconds, and changes people make on the site come back to
+  the folder. If both change the same file at the same moment, the site's version stays and yours is kept in
+  `_agent/conflicts/` in the folder; the agent is told.
+- It becomes a local copy again by itself, 30 minutes after its last page closed and its last change. `--local` does it
+  now.
+- For a [Data](types/data.md) dashboard whose **Refresh** other people press on the site, `--live` is the better choice:
+  its queries run on your computer, and a local copy hears of the press only at its next sync.
+- While the site cannot be reached, `/a/<id>` on your computer shows the folder as it is, and changes wait. What is
+  typed in a doc or a sheet meanwhile cannot be sent: once the site is back, its version returns to the folder, and what
+  was typed is kept in `_agent/conflicts/`, for your agent to make the edit again if you want it.
+- The daemon asks the site about a live artifact when something in the folder changed, when the site says that files
+  changed, after its connection to the site was away, and every 10 minutes in case it missed something. On a network
+  that passes no event stream it asks every 30 seconds.
+
+### A second computer
+
+An artifact you published from one computer can have a copy on another. Connect the second computer to the site
+([above](#connect-a-computer-to-a-site)) as the same person, then give `pull` the artifact's address:
+
+```bash
+open-artifacts pull https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+Copied to this computer: open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e
+It opens at http://127.0.0.1:4800/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+Both copies sync with the site, each when its computer does. Comments and requests for the artifact's agent reach the
+agent of each computer that has a copy.
+
+### An artifact someone shared with you
+
+`pull` takes the address of an artifact somebody else owns on the site too, when they shared it with you:
+
+```bash
+open-artifacts pull https://artifacts.example.com/a/art_0mwrwt1jtf8c269e185698c2e
+```
+
+```
+Copied to this computer: open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e
+It opens at http://127.0.0.1:4800/a/art_0mwrwt1jtf8c269e185698c2e
+It is Ada's artifact, which you may edit: this copy syncs with it.
+```
+
+You get the same with **Import from link…** in the library, or by asking your agent to import the address. On the
+site's library page, **Keep a copy on your computer** in the artifact's menu copies the address to paste there. What the
+copy is depends on your role at the moment you make it:
+
+- **Editor.** A copy that syncs, as those of your own artifacts do. Several people's copies and the page on the site can
+  change at the same time; what was changed in different places is joined, and the same place is a
+  [conflict](#when-both-sides-changed-the-same-thing) on the computer that syncs later.
+- **Commenter or viewer.** An artifact of your own with the same content, which has no link to the site. The answer says
+  so. Where the owner turned off downloads for viewers, a viewer gets none.
+
+What to know of a copy that syncs with someone else's artifact:
+
+- **Whose it is.** The owner's name is in the copy's status on its page, on its card in the library and in your agent's
+  results.
+- **What only the owner does.** Publish and unpublish it, share it, name it on the site, decide what a page may do, and
+  publish a dashboard's data. Your computer refuses these and names the owner and the artifact's address on the site. A
+  title you change here goes to the site only for the types that keep it in their files. Work live on it with others on
+  its page on the site.
+- **Scripts run restricted.** Other people go on writing in it, so a page, a design or a design system reaches only its
+  own files here (the editors also load Google Fonts), and a page gets no model, connector, camera or microphone. A bar
+  above it says so. This cannot be lifted while the copy syncs; the page on the site has what the site allows.
+- **What is not sent.** Files only the owner may change on the site stay on your computer, and the sync names them.
+- **Comments** you write in the copy are on the site after the next sync, under the name you have there. Nobody else's
+  comment changes. A request you send from the copy goes to your own agent. To ask the owner's agent, use the page on the
+  site.
+- **When your role is lowered** to commenter or viewer, changes from the site still come to the copy (not to a viewer's
+  while downloads are off for viewers), and nothing goes there. What you change waits on your computer. The copy says so,
+  and sends it when you are an editor again.
+- **When the artifact is not shared with you any more, or is deleted**, the copy becomes an ordinary artifact of your
+  computer, with everything in it, at the next sync. Its page says so once, and so do the `sync` command and your agent's
+  session. What ran restricted still does, until you lift it on its page. It does not link itself again. If the artifact is shared with you again, delete the copy from your library and
+  its folder, then pull it.
+
+The site has to be able to do this. One that needs an update says so, and nothing is made on your computer.
+
+### What stays on this computer
+
+A copy is ordinary files in the artifact's folder. The site cannot take them back:
+
+- When you unpublish the artifact, or it is deleted on the site, the folder stays, as an artifact of this computer only.
+  The same goes for a copy of [someone else's](#an-artifact-someone-shared-with-you): taking away a person's role stops
+  the syncs and takes back nothing they have.
+- When the site signs this computer out ([sessions ended](hosting.md#member-sessions), an account closed, a remote
+  removed with `--force`), syncing stops. What was on this computer until then can still be opened and copied here.
+- For content that must not stay on computers, edit it on the site only: open the site's address, and use
+  [remote MCP](#remote-mcp) for the agent.
+
+To compare the two sides, the daemon also keeps the last synced contents in `<OPEN_ARTIFACTS_HOME>/replicas/<id>/`,
+readable by your user only. It is removed when the artifact is unpublished or deleted.
 
 ### Unpublish
 
@@ -320,8 +500,9 @@ open-artifacts unpublish art_0mwrwt1jtf8c269e185698c2e
 ```
 
 **Expect:** `Unpublished open-artifacts://artifact/art_0mwrwt1jtf8c269e185698c2e; it opens at http://127.0.0.1:4978/a/art_0mwrwt1jtf8c269e185698c2e again.`
-The site's copy goes to the site's trash and its web address stops working. The folder stays, with the latest changes
-from the site. Publishing again works.
+A last sync comes first, so the folder has the latest changes from the site. When both sides changed the same thing, that
+sync waits for your choice and the artifact stays published until you made it. The site's copy then goes to the site's
+trash and its web address stops working. The folder stays. Publishing again works.
 
 ### Commands in an agent session
 
@@ -387,7 +568,10 @@ those rows, the agent can use `open-artifacts share <id> --site <site> --sync li
 
 ### Rename a published artifact
 
-For a live copy, **Rename** on this computer asks the site to save the name and syncs the result back.
+Rename a local copy on this computer; the site has the new name after the next sync. Only the owner names an artifact on
+the site: a copy of someone else's has a name of its own here.
+
+For an artifact edited on the site, **Rename** on this computer asks the site to save the name and syncs the result back.
 If the site is offline, reconnect before renaming. If it runs an older version without this Link operation,
 open the artifact on the site to rename it there.
 
@@ -406,7 +590,8 @@ open the artifact on the site to rename it there.
   is still the default.)
 
 - **Publishing by itself** sends every artifact **created after** you turn it on to the default site, in the
-  background. The agent's tool answers at once; its `view_url` is the local address until the publish finishes.
+  background. The agent's tool answers at once. Once the publish finished, `Artifact read` gives the web address as
+  `cloud.view_url`.
   Failures are retried and shown in `remote status` and the Share panel. Artifacts made earlier, and any you
   unpublished, are left alone.
 
@@ -471,6 +656,11 @@ added back, and a used token is never sent again. An address, its name and its t
 fill it in) counts as unset. A daemon that is already running keeps what it started with:
 `open-artifacts daemon stop`, and the next tool call starts it again (or `open-artifacts daemon restart` in your own
 terminal).
+
+On a computer that signed in with a token, new artifacts are **live** on the site, not
+[local copies](#the-copy-on-your-computer): nobody approved that computer, so people open what it makes on the site, and
+the agent's tools answer with the address there. `open-artifacts sync <id> --local` makes one a local copy. Without a
+token somebody approves the computer, and new artifacts start as local copies like anywhere else.
 
 A preset is about the site only. Where artifacts are kept on the computer, and the settings file a project may carry,
 are in [Settings, and where artifacts are kept](settings.md).
@@ -611,6 +801,14 @@ example a "custom connector" or `mcp add --transport http`), see the app's docum
 
 What it can and cannot do: there is no picture made on the site. `Artifact {action: "call", name: "snapshot"}` answers
 with a read-only page address valid for 5 minutes (`page_url`, 1440×900) for a client that can open pages itself.
+The page there is read-only, whatever the person's role: nothing done on it is saved, nobody sees the agent there, and
+no other site can frame it.
+
+`page` artifacts and types published to the site have one too. Their `snapshot` takes `width`, `height` and `scheme`
+(`light` or `dark`), and answers them back as the window to open: clicks, scrolling and waiting the agent does in its own
+browser. The page shows as a viewer sees it, with only the owner named among its people, and what it asks of a model, a
+connector or an agent is refused. When the five minutes are over both of its hosts stop
+([Page artifacts](hosting.md#page-artifacts)); asking again gives a new address.
 
 In an app that shows MCP Apps, `ShowArtifact {url}` puts a card in the conversation with the artifact's page, **Open** and
 **Send comments** (a message asking the agent to read them). The page is read-only, whatever the person's role, and its
@@ -677,7 +875,7 @@ A comment someone posts on the site with marks reaches the agent with the same l
 `Where:`, the marks in words (`Marks (N)`) and `Picture:`. Where the picture can be opened depends on how the agent
 reaches the site:
 
-- **Through a linked computer**, `Picture:` is a PNG in the working copy,
+- **Through a linked computer**, `Picture:` is a PNG in the copy on it,
   `<folder>/_comments/<message id>/marked.png`. The daemon syncs the artifact before it tells the agent, so the file
   is there when the agent opens it with its own file tools.
 - **Through the site's remote MCP**, `Picture:` (and `picture` in an `artifact.feedback` event) is the path under the
@@ -699,7 +897,8 @@ the page there shows them with **Data as of <time>, from <owner>'s computer**.
   site yet" and a **Publish its data** button. Only the person presses it.
 - **When it refreshes.** When it is published; when someone presses **Refresh** on the site's page (the owner, or an
   editor while the owner lets editors ask the agent); and on a timer while the computer is connected, every 6 hours by
-  default. A refresh asked for while your computer is off waits until it is back.
+  default. A refresh asked for while your computer is off waits until it is back, and one for a
+  [local copy](#the-copy-on-your-computer) until its next sync.
 - **Why only every 6 hours.** Each refresh runs every live query of every published dashboard against your data
   source, and most warehouses bill per query; your computer may also be asleep. Press Refresh when you need newer
   figures. To change the timer, set minutes in `<OPEN_ARTIFACTS_HOME>/settings.json`, for example
@@ -739,7 +938,7 @@ A page published to a site keeps its declaration, but what it reaches there diff
 
 ## Limits
 
-- Snapshots, PDFs and videos are made on a computer: yours (the agent's, from the working copy) or a person's
+- Snapshots, PDFs and videos are made on a computer: yours (the agent's, from the copy there) or a person's
   browser. Never on the site.
 - A dashboard's figures on the site are only as new as the last refresh from the owner's computer.
 - An artifact belongs to one site at a time: publish it elsewhere only after unpublishing it.

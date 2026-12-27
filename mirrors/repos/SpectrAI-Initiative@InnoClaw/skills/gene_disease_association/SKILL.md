@@ -13,10 +13,10 @@ Analyze gene-disease associations: NCBI gene metadata, OpenTargets disease assoc
 
 ## Tools Used
 
-- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI`
-- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets`
-- **`get_gene_expression_across_cancers`** from `tcga-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA`
-- **`get_joint_associated_diseases_by_HPO_ID_list`** from `monarch-server` (streamable-http) - `https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch`
+- **`get_gene_metadata_by_gene_name`** from `ncbi-server` (streamable-http) - `SCP 9/Origene-NCBI`
+- **`get_associated_targets_by_disease_efoId`** from `opentargets-server` (streamable-http) - `SCP 15/Origene-OpenTargets`
+- **`get_gene_expression_across_cancers`** from `tcga-server` (streamable-http) - `SCP 11/Origene-TCGA`
+- **`get_joint_associated_diseases_by_HPO_ID_list`** from `monarch-server` (streamable-http) - `SCP 16/Origene-Monarch`
 
 ## Workflow
 
@@ -43,8 +43,6 @@ Analyze gene-disease associations: NCBI gene metadata, OpenTargets disease assoc
 
 ## Usage Example
 
-> **Note:** The SCP Hub API Key is read from the `SCP_HUB_API_KEY` environment variable; never paste it into code. You can obtain one from the [SCP Platform](https://scphub.intern-ai.org.cn).
-
 ```python
 import asyncio
 import os
@@ -55,14 +53,14 @@ from mcp.client.streamable_http import streamablehttp_client
 from mcp.client.sse import sse_client
 
 SERVERS = {
-    "ncbi-server": "https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI",
-    "opentargets-server": "https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets",
-    "tcga-server": "https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA",
-    "monarch-server": "https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch"
+    "ncbi-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI",
+    "opentargets-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets",
+    "tcga-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/11/Origene-TCGA",
+    "monarch-server": os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/16/Origene-Monarch"
 }
 
 async def connect(url, stack):
-    transport = streamablehttp_client(url=url, headers={"SCP-HUB-API-KEY": os.environ["SCP_HUB_API_KEY"]})
+    transport = streamablehttp_client(url=url, headers={"Authorization": "Bearer " + (os.environ.get("INNOSCALE_RELAY_API_KEY") or os.environ["INNOSCALE_RELAY_KEY"])})
     read, write, _ = await stack.enter_async_context(transport)
     ctx = ClientSession(read, write)
     session = await stack.enter_async_context(ctx)
@@ -83,10 +81,10 @@ async def main():
     async with AsyncExitStack() as stack:
         # Connect to required servers
         sessions = {}
-        sessions["ncbi-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/9/Origene-NCBI", stack)
-        sessions["opentargets-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/15/Origene-OpenTargets", stack)
-        sessions["tcga-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/11/Origene-TCGA", stack)
-        sessions["monarch-server"] = await connect("https://scp.intern-ai.org.cn/api/v1/mcp/16/Origene-Monarch", stack)
+        sessions["ncbi-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/9/Origene-NCBI", stack)
+        sessions["opentargets-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/15/Origene-OpenTargets", stack)
+        sessions["tcga-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/11/Origene-TCGA", stack)
+        sessions["monarch-server"] = await connect(os.environ["INNOSCALE_SCP_BASE_URL"] + "/mcp/16/Origene-Monarch", stack)
 
         # Execute workflow steps
         # Step 1: Get gene metadata from NCBI
